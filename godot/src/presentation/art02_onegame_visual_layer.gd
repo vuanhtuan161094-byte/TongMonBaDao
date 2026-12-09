@@ -221,6 +221,7 @@ func _art02_item_card(id: StringName, title: String, detail: String, accent: Col
     top.add_child(top_text)
     stack.add_child(top)
     var info := Label.new()
+    info.name = "ItemQuantityDetail"
     info.text = detail
     info.add_theme_font_size_override("font_size",10)
     info.add_theme_color_override("font_color",accent)

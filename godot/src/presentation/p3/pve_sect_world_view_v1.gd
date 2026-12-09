@@ -250,11 +250,11 @@ func _create_hunt_controls() -> void:
 	# actions until the exclusive P3.2 writer connects the authoritative
 	# runtime+SaveService callbacks; avoid inert/misleading UI.
 	_hunt_auto_button = _make_zoom_button(
-		"PveP0HuntAuto","⚔ Tự săn","Đệ tử đã chọn tự săn gần vị trí đang đứng")
+		"PveP0HuntAuto","Tự săn","Đệ tử đã chọn tự săn gần vị trí đang đứng")
 	_hunt_hold_button = _make_zoom_button(
-		"PveP0HuntHold","◆ Giữ","Đệ tử đã chọn giữ vị trí, đánh trong tầm")
+		"PveP0HuntHold","Giữ vị trí","Đệ tử đã chọn giữ vị trí, đánh trong tầm")
 	_hunt_group_select_button = _make_zoom_button(
-		"PveP0HuntGroupSelect","☷ Nhóm: Tắt",
+		"PveP0HuntGroupSelect","Nhóm: Tắt",
 		"Bật để chạm chọn nhiều đệ tử; tắt để chạm chọn một người. Chạm đất để ra lệnh cho nhóm.")
 	_follow_button = _make_zoom_button("PveFollowSquad","Theo đội: Tắt","Theo nhóm đang săn gần đệ tử được chọn. Kéo bản đồ để ngừng theo.")
 	for entry in [[_hunt_auto_button,386.0],[_hunt_hold_button,430.0],
@@ -295,7 +295,7 @@ func refresh_hunt_controls() -> void:
 		_follow_button.text = "Theo đội: Bật" if follow_squad else "Theo đội: Tắt"
 	_hunt_group_select_button.add_theme_font_size_override("font_size",13)
 	var selection_summary := "Nhóm" if selected_actor_ids.is_empty() else "%d chọn" % selected_actor_ids.size()
-	_hunt_group_select_button.text = "☷ %s · %s" % [selection_summary,
+	_hunt_group_select_button.text = "%s · %s" % [selection_summary,
 		"Bật" if touch_group_select_enabled else "Tắt"]
 	_hunt_group_select_button.tooltip_text = (
 		"Đang chọn %d đệ tử; chạm người trên bản đồ để thêm/bỏ, chạm đất để ra lệnh cho nhóm." % selected_actor_ids.size()

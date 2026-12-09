@@ -568,8 +568,14 @@ func _facility_apply_tab() -> void:
     for index in range(nav.get_child_count()):
         var button := nav.get_child(index) as Button
         var active := index == _facility_tab_index
-        button.add_theme_stylebox_override("normal",SECT_UI_THEME.primary_button_skin(Color.WHITE,"jade" if active else "ivory"))
-        button.add_theme_color_override("font_color",SECT_UI_THEME.INK if active else SECT_UI_THEME.TEXT)
+        var skin := "jade" if active else "ivory"
+        var ink := SECT_UI_THEME.INK if active else SECT_UI_THEME.TEXT
+        button.add_theme_stylebox_override("normal",SECT_UI_THEME.primary_button_skin(Color.WHITE,skin))
+        button.add_theme_stylebox_override("hover",SECT_UI_THEME.primary_button_skin(Color(1.0,1.0,0.94),skin))
+        button.add_theme_stylebox_override("pressed",SECT_UI_THEME.primary_button_skin(Color(0.90,0.90,0.86),skin))
+        button.add_theme_color_override("font_color",ink)
+        button.add_theme_color_override("font_hover_color",ink)
+        button.add_theme_color_override("font_pressed_color",ink)
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
     var overview := _facility_tab_index == 0
     var actions := _facility_tab_index == 1
@@ -1917,6 +1923,7 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
         empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         empty.add_theme_color_override("font_color",ART05_MUTE)
         results.add_child(empty)
+        _facility_apply_light_controls(results)
         return
     var categories := ["materials","medicine","manuals","other","equipment"]
     var displayed := 0
@@ -1946,17 +1953,23 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
         results.add_child(grid)
         for record in group_records:
             var id := StringName(str(record.get("id","")))
-            var detail := "Kho %d · Dùng %d · Giữ %d" % [
+            var detail := "Kho %d · Dùng %d\nGiữ %d" % [
                 int(record.get("total",0)),int(record.get("available",0)),int(record.get("reserved",0))
             ]
             var card := _art02_item_card(id,str(record.get("name",id)),detail,ART05_GOLD)
             card.custom_minimum_size.x = 174
+            var quantity := card.find_child("ItemQuantityDetail", true, false) as Label
+            quantity.clip_text = false
+            quantity.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            quantity.add_theme_font_size_override("font_size", 12)
             card.tooltip_text = "%s\nTổng trong Kho: %d · Có thể dùng: %d · Đang dự trữ: %d" % [
                 str(record.get("name",id)),int(record.get("total",0)),
                 int(record.get("available",0)),int(record.get("reserved",0))
             ]
             grid.add_child(card)
             displayed += 1
+    # Search and sorting replace the result subtree outside the facility refresh.
+    _facility_apply_light_controls(results)
 
 func _warehouse_equipment_card(record: Dictionary) -> PanelContainer:
     var card := PanelContainer.new()

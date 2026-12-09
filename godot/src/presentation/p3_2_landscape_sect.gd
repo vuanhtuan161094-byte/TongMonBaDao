@@ -753,7 +753,7 @@ func _build_camera_controls() -> void:
     plus.position = Vector2(8, 8)
     plus.size = Vector2(44, 44)
     plus.add_theme_font_size_override("font_size", 22)
-    plus.tooltip_text = "Phóng to"
+    plus.tooltip_text = "Phóng to. Có thể cuộn lên trên bản đồ."
     plus.pressed.connect(_zoom_in)
     panel.add_child(plus)
 
@@ -771,7 +771,7 @@ func _build_camera_controls() -> void:
     minus.position = Vector2(8, 84)
     minus.size = Vector2(44, 44)
     minus.add_theme_font_size_override("font_size", 22)
-    minus.tooltip_text = "Thu nhỏ"
+    minus.tooltip_text = "Thu nhỏ. Có thể cuộn xuống trên bản đồ."
     minus.pressed.connect(_zoom_out)
     panel.add_child(minus)
 
@@ -814,7 +814,7 @@ func _build_camera_controls() -> void:
     add_child(hint_background)
     var hint := Label.new()
     camera_hint = hint
-    hint.text = "Chụm 2 ngón: zoom  •  Kéo: di chuyển  •  Chạm đúp: phóng nhanh"
+    hint.text = "Cuộn để thu phóng · Kéo chuột trái để di chuyển"
     hint.position = Vector2(698, 602)
     hint.size = Vector2(478, 26)
     hint.z_index = 20
