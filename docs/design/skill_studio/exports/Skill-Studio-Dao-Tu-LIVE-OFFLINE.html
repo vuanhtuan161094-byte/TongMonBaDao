@@ -512,14 +512,18 @@ function loadout(I,B,S,row,mode="design"){
  const all=[],take=(shard,key,suffix)=>{const q=shard.rows.find(x=>x[0].endsWith("."+key+"."+suffix));if(q)all.push(M.model(I,shard,q,mode))};
  if(B.key!=="blade/shared"){for(const k of ["active_01","active_02","active_03","active_04","ultimate","passive_01","passive_02","passive_03","passive_04","passive_05","innate"])take(B,k,stage)}
  for(const k of ["basic","mobility"])take(S,k,tier==="human"?"human":tier+".base");
- const actions=all.filter(x=>x.active&&!x.rare);
- return {chosen,actions,passives:all.filter(x=>!x.active&&!x.rare),branch:chosen.branch,tier,line,mode,rare:chosen.rare};
+ const actions=all.filter(x=>x.active&&!x.rare),passives=all.filter(x=>!x.active&&!x.rare),get=(key,field)=>passives.find(p=>p.key===key)?.raw.passive_modifiers?.[field]||0;
+  // Static, already authored source channels only; contextual replacements/typed/gear remain HOLD.
+  if(mode==="design"&&chosen.branch==="cuong_dao")for(const a of actions.filter(a=>a.branch==="cuong_dao"&&a.raw.effect==="damage")){a.wind=Math.max(.375,a.wind/(1+get("passive_03","cast_speed_factor")));a.cd=a.cd/(1+get("passive_04","cooldown_recovery_factor"))}
+  const basicRate=mode==="design"&&chosen.branch==="tram_phach_dao"?1+get("passive_04","attack_speed_factor"):1;
+  const staticDR=mode==="design"&&chosen.branch==="tran_dao"?passives.filter(p=>["passive_03","innate"].includes(p.key)||(tier==="human"&&["passive_01","passive_02","passive_05"].includes(p.key))).reduce((n,p)=>n*(p.raw.passive_modifiers.guard_factor??1),1):1;
+ return {chosen,actions,passives,basicRate,staticDR,branch:chosen.branch,tier,line,mode,rare:chosen.rare};
 }
 function create(L,options={}){
- const atk=finite(options.atk,1000,1,1e7),heroHP=finite(options.heroHP,14000,100,1e8),mobHP=finite(options.mobHP,5000,100,1e8),incoming=finite(options.incoming,650,1,1e7),pack=Math.round(finite(options.pack,3,1,6)),party=options.party!==false,respawn=options.respawn!==false,focusOnly=options.focusOnly===true;
+ const atk=finite(options.atk,1000,1,1e7),heroHP=finite(options.heroHP,14000,100,1e8),mobHP=finite(options.mobHP,5000,100,1e8),incoming=finite(options.incoming,650,1,1e7),pack=Math.round(finite(options.pack,3,1,6)),party=options.party!==false,respawn=options.respawn!==false,focusOnly=options.focusOnly===true,enemyType=["normal","elite","caster","boss"].includes(options.enemyType)?options.enemyType:"normal";
  const actionBy=Object.fromEntries(L.actions.map(a=>[a.key,a])),chosen=L.chosen;
- const st={t:0,units:[],cooldowns:{},cast:null,waves:[],recover:0,events:[],effects:[],tokens:[],marks:[],team:null,guards:{},roots:{},receipt:null,cover:null,requested:null,kills:0,totalDamage:0,totalSaved:0,casts:0,rootSeq:0,allyReady:2.5,status:L.rare?"RARE HOLD":"Đang săn",lastSkill:"—",complete:false,params:{atk,heroHP,mobHP,incoming,pack,party,respawn,focusOnly}};
- const unit=(id,kind,x,y,hp)=>({id,gen:1,kind,x,y,hp,max:hp,pose:"idle",poseUntil:0,facing:1,attackAt:0,respawnAt:0,evadeUntil:0});
+ const st={t:0,units:[],cooldowns:{},cast:null,waves:[],recover:0,events:[],effects:[],tokens:[],marks:[],team:null,guards:{},roots:{},receipt:null,cover:null,requested:null,kills:0,totalDamage:0,totalSaved:0,casts:0,rootSeq:0,allyReady:2.5,status:L.rare?"RARE HOLD":"Đang săn",lastSkill:"—",complete:false,params:{atk,heroHP,mobHP,incoming,pack,party,respawn,focusOnly,enemyType},metrics:{contacts:0,markPayoffs:0,markBonus:0,interrupts:0,ccRejected:0,ccApplied:0,enemyCasts:0,enemyMisses:0}};
+ const unit=(id,kind,x,y,hp)=>({id,gen:1,kind,x,y,hp,max:hp,pose:"idle",poseUntil:0,facing:1,attackAt:0,respawnAt:0,evadeUntil:0,intent:null,stunUntil:0,rootUntil:0,slowUntil:0,controlLock:0});
  const hero=unit("H","hero",1.8,3.2,heroHP);st.units.push(hero);
  if(party)st.units.push(unit("A","ally",2.0,4.55,heroHP*.8));
  const spawnPos=i=>({x:7.5+(i%3)*1.25,y:2+Math.floor(i/3)*2.5+(i%3)*.6});
@@ -531,7 +535,7 @@ function create(L,options={}){
  function move(a,b,speed,stop){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n<=stop+EPS)return false;const k=Math.min(speed*DT,n-stop)/n;a.x=clamp(a.x+dx*k,.6,12.4);a.y=clamp(a.y+dy*k,1.2,6.4);a.facing=dx<0?-1:1;pose(a,"walk",st.t+DT*1.5);return true}
  function attackHP(target,amount,src,tag="damage"){if(!alive(target))return 0;const d=Math.min(target.hp,Math.max(0,amount));target.hp-=d;if(d>0){fx("float",target,null,d,{tag});pose(target,target.hp<=0?"die":"hit",st.t+.4);if(target.kind==="enemy"&&src?.kind!=="enemy")st.totalDamage+=d;if(target.hp<=0){target.respawnAt=st.t+3;if(target.kind==="enemy"){st.kills++;log(target.id+" hạ gục","kill")}else log(target.id==="H"?"Đệ tử gục":"Đồng đội gục","bad")}}return d}
  function expire(){
-  st.tokens=st.tokens.filter(x=>x>st.t+EPS);st.marks=st.marks.filter(x=>x.until>st.t+EPS&&alive(find(x.target)));if(st.team&&(st.team.until<=st.t+EPS||!alive(find(st.team.target))))st.team=null;
+  st.tokens=st.tokens.filter(x=>x.until>st.t+EPS);st.marks=st.marks.filter(x=>x.until>st.t+EPS&&alive(find(x.target)));if(st.team&&(st.team.until<=st.t+EPS||!alive(find(st.team.target))))st.team=null;
   for(const [id,g] of Object.entries(st.guards)){const u=st.units.find(x=>x.id===id);if(!alive(u)||g.until<=st.t+EPS||u.gen!==g.gen||g.zone&&dist(u,g.zone)>g.zone.radius+EPS){delete st.guards[id];log("Guard "+id+" hết hiệu lực","guard")}}
   for(const [id,g] of Object.entries(st.roots))if(g.until<=st.t+EPS||!alive(hero)){delete st.roots[id]}
   if(st.receipt&&(st.receipt.until<=st.t+EPS||!alive(find(st.receipt.target))||!st.roots[st.receipt.root]))st.receipt=null;
@@ -548,21 +552,24 @@ function create(L,options={}){
  function protectTarget(a){
   if(!a.design)return a.raw.guard_target_policy==="self"?hero:([hero,ally()].filter(alive).sort((x,y)=>x.hp/x.max-y.hp/y.max||byId(x,y))[0]||hero);
   if(a.key==="active_01"||!a.advanced)return hero;
-  const z=ally();return z&&dist(hero,z)<=a.raw.range+EPS?z:hero;
+  const z=ally();if(!z||dist(hero,z)>a.raw.range+EPS)return hero;
+   const threat=u=>liveEnemies().reduce((n,q)=>n+(q.intent&&eq(q.intent.target,ref(u))?3:dist(q,u)<2.6?1:0),0)+(1-u.hp/u.max);
+   return threat(z)>threat(hero)?z:hero;
  }
+ function mobilityReach(a){return a.branch==="tram_phach_dao"&&a.key==="active_04"?(actionBy.active_01?.raw.range??2.9):(actionBy.basic?.raw.range??2.2)}
  function commit(a,z){
   if(!ready(a))return false;
   const m=a.raw,isGuard=m.effect==="guard",mob=m.effect==="mobility";
-  if(mob){if(!z||dist(hero,z)<= (actionBy.basic?.raw.range??2.2)+.2||dist(hero,z)>m.range+EPS)return false;const n=dist(hero,z),stop=(actionBy.basic?.raw.range??2.2)-.1;st.cooldowns[a.id]=st.t+a.cd;st.recover=st.t+.75;hero.evadeUntil=st.t+m.duration;st.cast={a,mob:true,target:ref(z),goal:{x:z.x+(hero.x-z.x)*stop/n,y:z.y+(hero.y-z.y)*stop/n},id:++st.rootSeq,started:st.t,release:st.t+.75};st.casts++;st.lastSkill=a.name;log(a.name+" · bộ pháp","cast");fx("dash",hero,st.cast.goal);return true}
+  if(mob){if(!z||dist(hero,z)<=mobilityReach(a)+.2||dist(hero,z)>m.range+EPS)return false;const n=dist(hero,z),stop=mobilityReach(a)-.1;st.cooldowns[a.id]=st.t+a.cd;st.recover=st.t+.75;hero.evadeUntil=st.t+m.duration;st.cast={a,mob:true,target:ref(z),goal:{x:z.x+(hero.x-z.x)*stop/n,y:z.y+(hero.y-z.y)*stop/n},id:++st.rootSeq,started:st.t,release:st.t+.75};st.casts++;st.lastSkill=a.name;log(a.name+" · bộ pháp","cast");fx("dash",hero,st.cast.goal);return true}
   if(isGuard)z=protectTarget(a);
   if(!alive(z)||dist(hero,z)>m.range+.08)return false;
   const dx=z.x-hero.x,dy=z.y-hero.y,n=Math.hypot(dx,dy)||1,id=++st.rootSeq,origin={x:hero.x,y:hero.y},center={x:z.x,y:z.y};
   if(isGuard&&a.design&&a.dual)Object.assign(center,origin);
   const heading={x:dx/n,y:dy/n};
   st.cast={id,a,target:ref(z),origin,center,heading,started:st.t,release:st.t+a.wind,mark:null,receipt:null};
-  if(a.sink){const eligible=targets(a,center,origin,heading,ref(z));st.cast.mark=st.marks.find(mark=>eligible.some(e=>eq(mark.target,ref(e))))?.target??null}
+  if(a.sink){const eligible=targets(a,center,origin,heading,ref(z));st.cast.mark=st.marks.find(mark=>eligible.some(e=>eq(mark.target,ref(e))))??null;if(st.cast.mark)st.cast.mark={target:{...st.cast.mark.target},version:st.cast.mark.version}}
   if(a.counter&&st.receipt&&eq(st.receipt.target,ref(z)))st.cast.receipt={...st.receipt};
-  st.cooldowns[a.id]=st.t+Math.max(a.key==="basic"?1.125:DT,a.cd);st.casts++;st.lastSkill=a.name;hero.facing=dx<0?-1:1;pose(hero,a.key==="basic"?"attack":"cast",st.t+a.wind+.2);log(a.name,"cast");
+  st.cooldowns[a.id]=st.t+Math.max(a.key==="basic"?1.125/L.basicRate:DT,a.cd);st.casts++;st.lastSkill=a.name;hero.facing=dx<0?-1:1;pose(hero,a.key==="basic"?"attack":"cast",st.t+a.wind+.2);log(a.name,"cast");
   return true
  }
  function applyGuard(c){
@@ -579,8 +586,8 @@ function create(L,options={}){
  function markApply(c,target){
   if(!alive(target))return;const a=c.a;if(!a.design)return;
   const q=ref(target),until=st.t+a.raw.duration,power=a.raw.power,isTeam=a.team&&!!ally();
-  if(isTeam){if(st.team&&st.team.power>=power-EPS)return;st.team={target:q,power,until:st.team?Math.min(st.team.until,until):until};log("Team opening 1 lượt · "+target.id,"mark");fx("mark",target);return}
-  const old=st.marks.find(x=>eq(x.target,q));if(old){if(old.power>=power-EPS)return;old.power=power;old.until=Math.min(old.until,until)}else{if(st.marks.length>=2)return;st.marks.push({target:q,until,power})}
+  if(isTeam){if(st.team&&(st.team.used||st.team.power>=power-EPS))return;st.team={target:q,power,used:false,version:c.id,until:st.team?Math.min(st.team.until,until):until};log("Team opening 1 lượt · "+target.id,"mark");fx("mark",target);return}
+  const old=st.marks.find(x=>eq(x.target,q));if(old){if(old.power>=power-EPS)return;old.power=power;old.version=c.id;old.until=Math.min(old.until,until)}else{if(st.marks.length>=2)return;st.marks.push({target:q,until,power,version:c.id})}
   log("Phách Ấn riêng · "+target.id,"mark");fx("mark",target)
  }
  function useCover(c,actual){
@@ -597,8 +604,8 @@ function create(L,options={}){
   if(m.shape!=="line"&&!alive(z)){log("Mất mục tiêu trước release","bad");return}
   if(z&&dist(z,c.origin)>m.range+.08&&m.shape!=="line"){log("Ngoài tầm lúc release","bad");return}
   const selected=targets(a,c.center,c.origin,c.heading,c.target);if(!selected.length){log("Không còn mục tiêu hợp lệ","bad");return}
-  if(a.spend){let n=a.key==="ultimate"?st.tokens.length:a.b?Math.min(1,st.tokens.length):0;st.tokens.sort((x,y)=>x-y).splice(0,n);if(n)log("Tiêu "+n+" Đao Thế","resource")}
-  const hits=a.design&&a.branch==="cuong_dao"&&a.advanced&&a.key==="ultimate"?(a.b?1:3):m.effect==="damage"?Math.max(1,m.hit_count):1,spaced=a.design&&a.branch==="cuong_dao"&&a.advanced&&!a.b&&a.key==="ultimate";
+  if(a.spend){let n=a.key==="ultimate"?st.tokens.length:a.b?Math.min(1,st.tokens.length):0;st.tokens.sort((x,y)=>x.until-y.until||x.root-y.root).splice(0,n);if(n)log("Tiêu "+n+" Đao Thế","resource")}
+  const hits=a.design&&a.branch==="cuong_dao"&&a.advanced&&a.key==="ultimate"?(a.b?1:3):m.effect==="damage"?Math.max(1,m.hit_count):1,spaced=a.design&&hits>1; // distinct illustrative contacts; same root and total authored ratio
   const root={c,cohort:selected.map(ref),hits,done:0,useful:new Map(),markUsed:false};for(let j=0;j<hits;j++)st.waves.push({due:st.t+(spaced?j*DT:0),root,index:j});
   st.recover=Math.max(st.recover,st.t+(spaced?(hits-1)*DT:0)+(a.key==="basic"?.375:.75))
  }
@@ -606,18 +613,21 @@ function create(L,options={}){
   const root=w.root,c=root.c,a=c.a,m=a.raw,amount=atk*m.damage_ratio/root.hits,eligible=new Set(targets(a,c.center,c.origin,c.heading,c.target).map(z=>z.id+":"+z.gen));
   for(const q of root.cohort){const z=find(q);if(!alive(z)||!eligible.has(q.id+":"+q.gen))continue;
     fx(a.key==="basic"?"slash":a.key==="ultimate"?"wave":m.shape==="line"?"line":"slash",hero,z,0,{branch:a.branch,ultimate:a.key==="ultimate",phase:w.index});
-    const d=attackHP(z,amount,hero);if(d>0){root.useful.set(q.id+":"+q.gen,z);if(a.sink&&!root.markUsed&&eq(c.mark,q)){const i=st.marks.findIndex(x=>eq(x.target,q)&&x.until>st.t+EPS);if(i>=0){st.marks.splice(i,1);root.markUsed=true;log("Tiêu một Phách Ấn riêng","mark");fx("mark",z)}}}
+    const mi=a.sink&&!root.markUsed&&c.mark&&eq(c.mark.target,q)?st.marks.findIndex(x=>eq(x.target,q)&&x.version===c.mark.version&&x.until>st.t+EPS):-1;
+     // Raw source illustration, not a final typed/gear coefficient.
+     const multiplier=mi>=0?clamp(st.marks[mi].power,1,1.15):1,before=z.hp,d=attackHP(z,amount*multiplier,hero);
+     if(d>0){st.metrics.contacts++;root.useful.set(q.id+":"+q.gen,z);if(mi>=0){st.marks.splice(mi,1);root.markUsed=true;st.metrics.markPayoffs++;st.metrics.markBonus+=Math.max(0,d-Math.min(before,amount));log("Tiêu Phách Ấn ×"+M.fmt(multiplier)+" (hệ số nguồn minh họa)","mark");fx("mark",z)}}
   }
   root.done++;
   if(root.done===root.hits){const actual=[...root.useful.values()];
-    if(a.prod){let n=Math.min(3-st.tokens.length,a.key==="active_01"?Math.min(1,actual.length):actual.length);for(let i=0;i<n;i++)st.tokens.push(st.t+24);if(n)log("Đao Thế +"+n+" ("+st.tokens.length+"/3)","resource")}
+    if(a.prod){let n=Math.min(3-st.tokens.length,a.key==="active_01"?Math.min(1,actual.length):actual.length);for(let i=0;i<n;i++)st.tokens.push({until:st.t+24,root:c.id,source:a.id});if(n)log("Đao Thế +"+n+" ("+st.tokens.length+"/3)","resource")}
     if(m.effect==="mark"&&actual.length)markApply(c,actual[0]);
     if(a.counter)useCover(c,actual);
   }
  }
  function enemyStrike(e,u){
   if(!alive(u)||u.evadeUntil>st.t+EPS){fx("float",u??hero,null,0,{text:"NÉ",tag:"guard"});return}
-  const g=st.guards[u.id],raw=incoming,without=Math.min(u.hp,raw),factor=g?1-g.power:1,loss=Math.min(u.hp,raw*factor),saved=Math.max(0,without-loss);
+  const g=st.guards[u.id],raw=incoming*(u===hero?L.staticDR:1),without=Math.min(u.hp,raw),factor=g?1-g.power:1,loss=Math.min(u.hp,raw*factor),saved=Math.max(0,without-loss);
   fx("enemy",e,u);attackHP(u,loss,e);if(saved>EPS){st.totalSaved+=saved;fx("float",u,null,saved,{text:"−"+M.fmt(saved,0)+" tổn hại",tag:"guard"});if(g.oneShot)delete st.guards[u.id];
     if(u===hero&&L.mode==="design"&&L.branch==="tran_dao"&&alive(hero)&&st.roots[g.root]&&!g.oneShot){
       if(L.line==="b"&&L.tier!=="human"&&!st.receipt&&!st.roots[g.root].used){st.receipt={root:g.root,target:ref(e),until:g.until};log("Quyền Hồi Sơn · "+e.id,"resource")}
@@ -628,33 +638,58 @@ function create(L,options={}){
  function choose(){
   const e=near(hero)[0];if(!e)return;
   let choices=[];const priority=st.requested&&L.actions.find(a=>a.id===st.requested);
-  if(priority&&priority.raw.effect==="mobility"&&ready(priority)){const d=dist(hero,e),reach=priority.raw.range,basicReach=(actionBy.basic?.raw.range??2.2)+.2;if(d>reach+EPS){move(hero,e,2.05,Math.max(basicReach+.15,reach-.1));return}if(d<=basicReach){log("Bộ pháp: đã trong tầm, không phát lệnh","bad");st.requested=null}else if(commit(priority,e)){st.requested=null;return}}
+  if(priority&&priority.raw.effect==="mobility"&&ready(priority)){const d=dist(hero,e),reach=priority.raw.range,basicReach=mobilityReach(priority)+.2;if(d>reach+EPS){move(hero,e,2.05,Math.max(basicReach+.15,reach-.1));return}if(d<=basicReach){log("Bộ pháp: đã trong tầm, không phát lệnh","bad");st.requested=null}else if(commit(priority,e)){st.requested=null;return}}
   if(priority&&st.requested)choices.push(priority);
-  if(!focusOnly){if(L.branch==="tran_dao"){const threat=near(hero).some(x=>dist(x,hero)<2.6)||ally()&&near(ally()).some(x=>dist(x,ally())<2.6);if(threat)choices.push(actionBy.ultimate,actionBy.active_01,actionBy.active_03);if(st.receipt)choices.push(actionBy.active_02,actionBy.active_04)}
+  if(!focusOnly){if(L.branch==="tran_dao"){const threat=liveEnemies().some(x=>x.intent||dist(x,hero)<2.6||ally()&&dist(x,ally())<2.6);if(threat)choices.push(actionBy.ultimate,actionBy.active_01,actionBy.active_03);if(st.receipt)choices.push(actionBy.active_02,actionBy.active_04)}
     if(L.branch==="cuong_dao")choices.push(...(st.tokens.length?[actionBy.ultimate,actionBy.active_04]:[]),actionBy.active_01,actionBy.active_03,actionBy.active_02,actionBy.active_04,actionBy.ultimate);
-    else if(L.branch==="tram_phach_dao")choices.push(...(st.marks.length?[actionBy.active_01,actionBy.active_02]:[]),actionBy.active_03,actionBy.ultimate,actionBy.active_01,actionBy.active_02);
+    else if(L.branch==="tram_phach_dao")choices.push(...(st.marks.length?[actionBy.active_01,actionBy.active_02]:[]),actionBy.active_03,actionBy.ultimate,actionBy.active_01,actionBy.active_02,actionBy.active_04);
     else if(L.branch==="tran_dao")choices.push(actionBy.active_02,actionBy.active_04);
   }else if(chosen.active&&!chosen.rare)choices.push(chosen);
   choices.push(actionBy.basic);const unique=[...new Set(choices.filter(Boolean))];
-  for(const a of unique){if(!ready(a))continue;let z=e;if(a.counter&&st.receipt&&alive(find(st.receipt.target)))z=find(st.receipt.target);if(a.sink&&st.marks.length&&alive(find(st.marks[0].target)))z=find(st.marks[0].target);if(a.raw.effect==="guard"&&a!==priority&&near(hero).every(q=>dist(q,hero)>2.6)&&(!ally()||near(ally()).every(q=>dist(q,ally())>2.6)))continue;if(commit(a,z)){if(priority===a)st.requested=null;return}}
+  for(const a of unique){if(!ready(a))continue;let z=e;
+     if(a.design&&a.branch==="cuong_dao"&&a.advanced){const legal=near(hero).filter(q=>dist(hero,q)<=a.raw.range+EPS);if(legal.length){if(a.b&&["active_01","active_02","active_04","ultimate"].includes(a.key))z=legal.sort((x,y)=>y.hp-x.hp||byId(x,y))[0];else if(!a.b&&a.raw.shape==="circle")z=legal.sort((x,y)=>liveEnemies().filter(q=>dist(q,y)<=a.raw.radius+EPS).length-liveEnemies().filter(q=>dist(q,x)<=a.raw.radius+EPS).length||byId(x,y))[0]}}
+     if(a.design&&a.branch==="tram_phach_dao"&&a.key==="active_04"){const q=a.b&&!st.team?.used?find(st.team?.target):!a.b?find(st.marks[0]?.target):null;if(alive(q))z=q}
+     if(a.counter&&st.receipt&&alive(find(st.receipt.target)))z=find(st.receipt.target);if(a.sink&&st.marks.length&&alive(find(st.marks[0].target)))z=find(st.marks[0].target);if(a.raw.effect==="guard"&&a!==priority&&near(hero).every(q=>dist(q,hero)>2.6)&&(!ally()||near(ally()).every(q=>dist(q,ally())>2.6)))continue;if(commit(a,z)){if(priority===a)st.requested=null;return}}
   const next=unique.find(a=>ready(a)&&a.raw.effect!=="guard"&&a.raw.effect!=="mobility");
   if(next){const z=next.counter&&st.receipt&&alive(find(st.receipt.target))?find(st.receipt.target):e;const reach=next.raw.shape==="line"?Math.min(next.raw.range,next.raw.radius||next.raw.range):next.raw.range;if(dist(hero,z)>reach-.1){if(ready(actionBy.mobility)&&dist(hero,z)>reach+1&&commit(actionBy.mobility,z))return;move(hero,z,2.05,Math.max(.8,reach-.15))}}
  }
  function step(){
   if(L.rare||!alive(hero)||st.complete)return st;
   st.t=+(st.t+DT).toFixed(4);expire();
-  for(const u of st.units){if(alive(u)&&u.poseUntil<=st.t)u.pose="idle";if(!alive(u)&&u.kind==="enemy"&&respawn&&u.respawnAt<=st.t+EPS){const p=spawnPos(Number(u.id.slice(1))-1);u.gen++;u.x=p.x;u.y=p.y;u.hp=u.max;u.pose="idle";u.attackAt=st.t+1;log(u.id+" tái xuất hiện (mẫu)")}}
+  for(const u of st.units){if(alive(u)&&u.poseUntil<=st.t)u.pose="idle";if(!alive(u)&&u.kind==="enemy"&&respawn&&u.respawnAt<=st.t+EPS){const p=spawnPos(Number(u.id.slice(1))-1);u.gen++;u.x=p.x;u.y=p.y;u.hp=u.max;u.pose="idle";u.intent=null;u.stunUntil=u.rootUntil=u.slowUntil=u.controlLock=0;u.attackAt=st.t+1;log(u.id+" tái xuất hiện (mẫu)")}}
   if(st.cast){const c=st.cast;if(c.mob){move(hero,c.goal,5.5,0);if(dist(hero,c.goal)<.05||st.t>=c.release+1.25){st.cast=null;st.recover=Math.max(st.recover,st.t+.25);log(dist(hero,c.goal)<.05?"Bộ pháp hoàn tất":"Bộ pháp hủy","cast")}}else if(st.t>=c.release-EPS)release(c)}
   const due=st.waves.filter(w=>w.due<=st.t+EPS);st.waves=st.waves.filter(w=>w.due>st.t+EPS);for(const w of due)settle(w);
-  for(const e of liveEnemies()){const candidates=[hero,ally()].filter(alive).sort((a,b)=>dist(e,a)-dist(e,b)||byId(a,b));const u=candidates[0];if(!u)continue;e.facing=u.x<e.x?-1:1;if(dist(e,u)>1.05){move(e,u,1.15,1.0)}else if(e.attackAt<=st.t+EPS){e.attackAt=st.t+2.25;pose(e,"attack",st.t+.45);enemyStrike(e,u)}}
-  const a=ally();if(a){const e=near(a)[0];if(e){const primary=L.actions.find(x=>x.key==="active_01"&&["damage","mark"].includes(x.raw.effect)&&x.raw.shape==="single_target"),usePrimary=!!(primary&&st.team&&eq(st.team.target,ref(e))),action=usePrimary?primary:actionBy.basic,reach=action?.raw.range??2.2;if(dist(a,e)>reach)move(a,e,1.6,reach-.1);else if(st.allyReady<=st.t+EPS&&action){st.allyReady=st.t+Math.max(1.125,action.cd);pose(a,"attack",st.t+.5);const d=attackHP(e,atk*.55*action.raw.damage_ratio,a);fx("slash",a,e,0,{branch:"shared"});if(usePrimary&&d>0&&st.team&&eq(st.team.target,ref(e))){st.team=null;log("Team opening · "+primary.name+" (ally mẫu), bonus HOLD","mark")}}}}
+  for(const e of liveEnemies()){
+    if(e.stunUntil>st.t+EPS){pose(e,"idle",st.t+DT);continue}
+    const candidates=[hero,ally()].filter(alive).sort((a,b)=>dist(e,a)-dist(e,b)||byId(a,b)),u=candidates[0];if(!u)continue;
+    const reach=enemyType==="caster"?4.1:1.1,wind=enemyType==="boss"?1.25:enemyType==="caster"?1:enemyType==="elite"?.75:.5;
+    if(e.intent){const q=find(e.intent.target);if(st.t>=e.intent.release-EPS){e.intent=null;if(alive(q)&&dist(e,q)<=reach+.15){pose(e,"attack",st.t+.45);enemyStrike(e,q)}else{st.metrics.enemyMisses++;log(e.id+" đánh hụt · mục tiêu rời tầm","bad")}}continue}
+    e.facing=u.x<e.x?-1:1;if(dist(e,u)>reach){if(e.rootUntil<=st.t+EPS)move(e,u,e.slowUntil>st.t+EPS?.575:1.15,reach-.05)}
+    else if(e.attackAt<=st.t+EPS){e.attackAt=st.t+wind+2.25;e.intent={target:ref(u),release:st.t+wind};st.metrics.enemyCasts++;pose(e,"attack",st.t+wind);log(e.id+" chuẩn bị "+(enemyType==="caster"?"thi pháp":"tấn công"),"enemy")}
+  }
+  const a=ally();if(a){const e=near(a)[0];if(e){const primary=L.actions.find(x=>x.key==="active_01"&&["damage","mark"].includes(x.raw.effect)&&x.raw.shape==="single_target"),usePrimary=!!(primary&&st.team&&!st.team.used&&eq(st.team.target,ref(e))),action=usePrimary?primary:actionBy.basic,reach=action?.raw.range??2.2;if(dist(a,e)>reach)move(a,e,1.6,reach-.1);else if(st.allyReady<=st.t+EPS&&action){st.allyReady=st.t+Math.max(1.125,action.cd);pose(a,"attack",st.t+.5);const d=attackHP(e,atk*.55*action.raw.damage_ratio,a);fx("slash",a,e,0,{branch:"shared"});if(usePrimary&&d>0&&st.team&&eq(st.team.target,ref(e))){st.team.used=true;log("Team opening · "+primary.name+" (ally mẫu), bonus HOLD; tombstone giữ tới hạn","mark")}}}}
   if(!st.cast&&st.recover<=st.t+EPS)choose();
   if(!alive(hero)){st.complete=true;st.status="Đệ tử gục — thử lại"}else if(!respawn&&!liveEnemies().length){st.complete=true;st.status="Hoàn tất lượt săn"}else st.status=st.cast?st.cast.a.name:st.recover>st.t?"Hồi phục":"Săn quái";
   return st;
  }
+ // Independent manual mechanics fixture only. No authored skill binds to this method.
+ function testCC(kind){
+   const q=near(hero)[0];if(!alive(hero)||!q||L.rare||L.mode!=="design"||st.complete)return false;
+   if(!["stun","push","root","slow","interrupt"].includes(kind))return false;
+   const hard=["stun","push","interrupt"].includes(kind);
+   if((hard&&enemyType==="boss")||(hard&&q.controlLock>st.t+EPS)){st.metrics.ccRejected++;log(q.id+" KHÁNG "+kind+" (fixture)","bad");return false}
+   if(kind==="interrupt"&&!q.intent){st.metrics.ccRejected++;log(q.id+" không có chiêu đang chuẩn bị","bad");return false}
+   if(kind==="stun"){q.stunUntil=st.t+1;q.controlLock=st.t+2}
+   if(kind==="root")q.rootUntil=st.t+2;
+   if(kind==="slow")q.slowUntil=st.t+2;
+   if(kind==="push"){const dx=q.x-hero.x,dy=q.y-hero.y,n=Math.hypot(dx,dy)||1;q.x=clamp(q.x+dx/n*1.5,.6,12.4);q.y=clamp(q.y+dy/n*1.5,1.2,6.4);q.controlLock=st.t+2}
+   if(hard&&q.intent){q.intent=null;st.metrics.interrupts++;log(q.id+" bị ngắt chiêu thật","mark")}
+   if(kind==="interrupt")q.controlLock=st.t+2;
+   st.metrics.ccApplied++;fx("mark",q);log(q.id+" · "+kind+" [CC FIXTURE — chưa gán skill]","mark");return true
+ }
  function request(id){const a=L.actions.find(x=>x.id===id);if(!a||L.rare)return false;st.requested=id;return true}
  log(L.rare?"Rare HOLD, không live cast":"Bãi săn mô phỏng · chỉ số và AI mẫu");
- return {state:st,step,request,ready,loadout:L,hero};
+ return {state:st,step,request,testCC,ready,loadout:L,hero};
 }
 return {loadout,create,DT,dist};
 })(window.TMBBladeModel);
@@ -714,17 +749,17 @@ function painter(canvas){
    if(dead&&u.kind!=="enemy")ctx.globalAlpha=.3;
    if(isEnemy)wolf(u,x,y);else human(u,x,y);ctx.globalAlpha=1;
    if(dead){if(isEnemy&&st.params.respawn)text(x,y-19,"Tái xuất "+fmt(Math.max(0,u.respawnAt-t),1)+"s",11,"#a7b8b1");continue}
-   const g=st.guards[u.id],mark=st.marks.find(v=>v.target.id===u.id&&v.target.gen===u.gen),team=st.team?.target.id===u.id&&st.team?.target.gen===u.gen;
+   const g=st.guards[u.id],mark=st.marks.find(v=>v.target.id===u.id&&v.target.gen===u.gen),team=!st.team?.used&&st.team?.target.id===u.id&&st.team?.target.gen===u.gen;
    if(g){ctx.save();ctx.shadowColor="#7bffd0";ctx.shadowBlur=12;circle(x,y-45,43,61,"rgba(119,245,190,.08)","#83e8ba",2.5);ctx.restore()}
    if(mark||team){ctx.save();ctx.shadowColor="#eab3ff";ctx.shadowBlur=12;circle(x,y-40,41,53,"rgba(190,116,237,.08)","#d5a5ff",2);ctx.restore();text(x,y-124,team?"◆ TEAM 1":"◆ PHÁCH ẤN",13,"#f1b7ff")}
    const y0=y-(isEnemy?99:125),name=isEnemy?"Thanh Lang "+u.id.slice(1):u.kind==="hero"?"Đệ tử Đao Tu":"Đồng đội";
    text(x,y0-13,name,13,isEnemy?"#f5d6b9":"#d9ffe4");bar(x-49,y0,98,8,u.hp/u.max,isEnemy?"#bf6151":"#75d19c");text(x,y0+18,fmt(u.hp,0)+" / "+fmt(u.max,0),11,"#f2ebd7", "center",500);
-   if(g)text(x,y0-30,(g.oneShot?"Cover ":"Guard ")+pct(g.power)+" · "+fmt(Math.max(0,g.until-t),1)+"s",12,"#a5ffdc")
+   if(u.intent)text(x,y0-31,"! "+fmt(Math.max(0,u.intent.release-t),1)+"s",13,"#ffca7f");if(u.stunUntil>t||u.rootUntil>t||u.slowUntil>t)text(x,y0-48,u.stunUntil>t?"CHOÁNG":u.rootUntil>t?"ĐỊNH THÂN":"CHẬM",12,"#ffb1a3");if(g)text(x,y0-30,(g.oneShot?"Cover ":"Guard ")+pct(g.power)+" · "+fmt(Math.max(0,g.until-t),1)+"s",12,"#a5ffdc")
   }
   for(const f of st.effects.filter(x=>x.type==="float")){const age=t-f.born;if(age>f.life)continue;ctx.save();ctx.globalAlpha=Math.max(.05,1-age/f.life);const tag=f.tag==="guard",str=f.text??"−"+fmt(f.amount,0);text(X(f.x),Math.max(86,Y(f.y)-145-age*36),str,tag?15:25,tag?"#9dffd1":"#ffe4a6","center",800);ctx.restore()}
   panel(16,14,450,64);text(32,33,"BÃI SĂN THANH LANG · LIVE",20,"#f7e3b5","left",800);text(32,60,(BR[L.branch]||L.branch)+" · "+L.chosen.direction+" · "+TIER[L.tier],"#".length+13,"#cce6d7","left");
   panel(WID-350,14,334,64);text(WID-333,32,fmt(t,1)+"s   ·   "+(L.mode==="design"?"B-FINAL":"SOURCE"),15,"#f4d7a4","left");text(WID-333,59,"Hạ "+st.kills+"  ·  HP gây "+fmt(st.totalDamage,0)+"  ·  bảo toàn "+fmt(st.totalSaved,0),13,"#d2e8db","left");
-  panel(16,H-62,WID-32,46);text(30,H-39,"Đao Thế "+st.tokens.length+"/3  ·  Phách Ấn "+st.marks.length+"/2  ·  Team "+(st.team?1:0)+"  ·  Hồi Sơn "+(st.receipt?1:0),14,"#f4e4bd","left");text(WID-30,H-39,"Preview liên tục • ATK/HP/quái là fixture • không Godot",12,"#c8d6cd","right");
+  panel(16,H-62,WID-32,46);text(30,H-39,"Đao Thế "+st.tokens.length+"/3  ·  Phách Ấn "+st.marks.length+"/2  ·  Team "+(st.team&&!st.team.used?1:0)+"  ·  Hồi Sơn "+(st.receipt?1:0),14,"#f4e4bd","left");text(WID-30,H-39,"Preview liên tục • ATK/HP/quái là fixture • không Godot",12,"#c8d6cd","right");
  }
  return {draw,reset(){lastPositions={}}};
 }
@@ -736,7 +771,9 @@ function render(host,{I,B,selected,family,onScope,loadShard,openScope},env={docu
  const ctr=box("bh-controls");ctr.append(label("Họ kỹ năng",fam),label("Kỹ năng / cảnh giới / hướng",ids),label("Cơ chế",mode),label("Lối chơi",style));wrap.append(ctr);
  const field=box("bh-field"),canvas=node("canvas",undefined,undefined,"blade-live-canvas");canvas.width=1280;canvas.height=610;canvas.setAttribute("role","img");canvas.setAttribute("aria-label","Bãi săn Thanh Lang, Đao Tu chiến đấu thời gian thực");field.append(canvas);wrap.append(field);
  const speed=select([["1","1×"],["2","2×"],["4","4×"]],"blade-live-speed"),party=select([["team","2 đệ tử"],["solo","Solo"]],"blade-live-party"),pack=select([["3","3 quái"],["1","1 quái"],["6","6 quái"]],"blade-live-pack"),respawn=select([["yes","Tái xuất"],["no","Một lượt"]],"blade-live-respawn"),status=node("strong","Đang đọc nguồn",undefined,"blade-live-status"),play=button("▶ Chạy",()=>run(true),"blade-live-play"),pause=button("Ⅱ Dừng",()=>run(false),"blade-live-pause"),reset=button("↺ Làm lại",()=>rebuild(true),"blade-live-reset"),cast=button("Dùng skill đã chọn",()=>{if(S&&L.chosen.active&&!L.rare){S.request(L.chosen.id);run(true)}},"blade-live-cast");play.className=cast.className="bh-primary";
- const controls=box("bh-play");controls.append(play,pause,reset,cast,speed,party,pack,respawn,status);wrap.append(controls);
+ const enemyType=select([["normal","Quái thường"],["elite","Tinh anh (mẫu)"],["caster","Quái thi pháp (mẫu)"],["boss","Boss kháng CC cứng (mẫu)"]],"blade-live-enemy-type");
+ const controls=box("bh-play");controls.append(play,pause,reset,cast,speed,party,pack,respawn,enemyType,status);wrap.append(controls);
+ const cc=box("bh-play"),ccButtons=[];cc.append(node("small","Thử CC độc lập · CHƯA GÁN KỸ NĂNG / CHƯA DUYỆT"));for(const [id,txt] of [["stun","Choáng"],["push","Đẩy lùi"],["root","Định thân"],["slow","Làm chậm"],["interrupt","Ngắt chiêu"]]){const b=button(txt,()=>{if(S&&L.mode==="design"){S.testCC(id);show();update()}},"blade-fixture-"+id);ccButtons.push(b);cc.append(b)}wrap.append(cc);
  const deck=box("bh-deck"),bottom=box("bh-details"),info=box(),log=box("box bh-log");log.dataset.testid="blade-live-log";bottom.append(info,log);wrap.append(deck,bottom);
  const config=node("details"),params=box("bh-params"),atk=input(1000,"blade-live-atk",1,1e7),heroHP=input(14000,"blade-live-hp",100,1e8),mobHP=input(5000,"blade-live-monster-hp",100,1e8),incoming=input(650,"blade-live-incoming",1,1e7);params.append(label("ATK mẫu",atk),label("HP đệ tử",heroHP),label("HP Thanh Lang mẫu",mobHP),label("Sát thương quái mẫu",incoming));config.append(node("summary","Thông số mẫu / ghi chú HOLD"),params,node("p","Tái sử dụng asset nền PvE, AS54 và Thanh Lang. Dao/vệt chém là lớp đồ họa xem thử, không phải VFX/animation chính thức. Chỉ mô phỏng đối thủ, HP và clock mẫu; không loot/EXP/gear/Save/runtime; cap/falloff/bonus chưa chốt không tự tăng. Nội tại contextual xem ở mô phỏng chi tiết.","bh-note"));wrap.append(config);
  const details=button("Xem thông số và mô phỏng từng ID",()=>{if(L)openScope?.({branch:B.key,type:"id",key:L.chosen.id},"simulation")},"blade-live-detail");wrap.append(details,node("p","B-FINAL vẫn PARKED. Live dùng tỉ lệ nguồn trung tính và cơ chế đã chọn; không phải nghiệm thu Godot.","bh-note"));
@@ -747,9 +784,9 @@ function render(host,{I,B,selected,family,onScope,loadShard,openScope},env={docu
  function loadIds(want){const rs=B.rows.filter(r=>r[2]===fam.value);fill(ids,rs.map(r=>[r[0],TIER[r[3]]+" "+r[4].toUpperCase()+(r[6]?" · Hiếm HOLD":"")+" — "+r[1]]),want||rs.find(r=>r[3]==="divine"&&r[4]!=="b"&&!r[6])?.[0]);rebuild(true)}
  function run(v){running=!!(v&&S&&!L.rare&&!S.state.complete&&env.raf);last=null;if(!running&&raf!==null){env.cancel?.(raf);raf=null}if(running&&raf===null)raf=env.raf(loop);status.textContent=L?.rare?"RARE HOLD":running?"Đang chạy":"Tạm dừng";play.disabled=!!L?.rare;cast.disabled=!!L?.rare||!L?.chosen.active}
  function loop(ts){if(!running||host.isConnected===false||wrap.parentNode!==host){running=false;raf=null;closed=true;return}const delta=last===null?0:Math.max(0,Math.min(.15,(ts-last)/1000));last=ts;carry+=delta*Number(speed.value);let n=0;while(carry>=E.DT&&n++<12){S.step();carry-=E.DT}P?.draw(S,L,delta);if(n||lastInfoTick!==S.state.t){update();lastInfoTick=S.state.t}if(S.state.complete){running=false;raf=null;status.textContent=S.state.status;return}raf=env.raf(loop)}
- function rebuild(auto){if(!shared||closed)return;run(false);const row=B.rows.find(r=>r[0]===ids.value);if(!row)return;try{L=E.loadout(I,B,shared,row,mode.value);S=E.create(L,{atk:atk.value,heroHP:heroHP.value,mobHP:mobHP.value,incoming:incoming.value,pack:pack.value,party:party.value==="team",respawn:respawn.value==="yes",focusOnly:style.value==="focus"});carry=0;lastLog=-1;lastInfoTick=-1;P?.reset();onScope?.({branch:B.key,type:"id",key:row[0]});if(L.chosen.active&&!L.rare&&L.chosen.raw.effect!=="guard")S.request(row[0]);deck.replaceChildren();buttons=L.actions.map(a=>{const b=button("",()=>{S.request(a.id);run(true)},"blade-live-slot-"+a.key);b.className="bh-skill";b.dataset.active=String(a.id===L.chosen.id);const n=node("strong",a.name),time=node("small","Sẵn sàng"),track=box("bh-cd"),fillBar=box();track.append(fillBar);b.append(n,time,track);deck.append(b);return {a,b,time,fillBar}});const m=L.chosen;info.replaceChildren(node("h3",m.name),node("p",m.id,"bh-note"),node("p",m.note),node("small","Nguồn: "+m.raw.effect+" · "+m.raw.shape+" · ratio "+pct(m.raw.damage_ratio)+" · cap "+m.raw.target_limit+" · range "+fmt(m.raw.range)+" · CD "+fmt(m.raw.cooldown)+"s · duration "+fmt(m.raw.duration)+"s"),node("p","Owner: "+m.decisions+(m.rare?" · Hiếm chỉ đọc":!m.active?" · Nội tại không cast; chỉ minh họa đội hình, không tự áp modifier mới":" · Live preview"),"bh-note"));show();update();run(auto&&!L.rare)}catch(e){status.textContent=e.message;S=null}}
- function update(){if(!S)return;const s=S.state;status.textContent=L.rare?"RARE HOLD":(running?"LIVE · ":"")+fmt(s.t,1)+"s · "+s.status;for(const v of buttons){const rem=Math.max(0,(s.cooldowns[v.a.id]??0)-s.t);v.time.textContent=rem>.01?fmt(rem,1)+"s":"Sẵn sàng";v.fillBar.style.width=(100*Math.max(0,Math.min(1,rem/Math.max(.1,v.a.cd))))+"%";v.b.disabled=L.rare||s.complete}const sig=s.events[0]?.t+":"+s.events[0]?.text+":"+s.events.length;if(sig!==lastLog){log.replaceChildren(node("strong","Sự kiện chiến đấu"),...s.events.slice(0,8).map(e=>node("div",fmt(e.t,1)+"s · "+e.text,e.kind==="bad"?"hold":"")));lastLog=sig}}
- fam.onchange=()=>loadIds();ids.onchange=()=>rebuild(true);for(const n of [mode,style,party,pack,respawn,atk,heroHP,mobHP,incoming])n.onchange=()=>rebuild(true);
+ function rebuild(auto){if(!shared||closed)return;run(false);const row=B.rows.find(r=>r[0]===ids.value);if(!row)return;try{L=E.loadout(I,B,shared,row,mode.value);S=E.create(L,{atk:atk.value,heroHP:heroHP.value,mobHP:mobHP.value,incoming:incoming.value,pack:pack.value,party:party.value==="team",respawn:respawn.value==="yes",focusOnly:style.value==="focus",enemyType:enemyType.value});carry=0;lastLog=-1;lastInfoTick=-1;P?.reset();onScope?.({branch:B.key,type:"id",key:row[0]});if(L.chosen.active&&!L.rare&&L.chosen.raw.effect!=="guard")S.request(row[0]);deck.replaceChildren();buttons=L.actions.map(a=>{const b=button("",()=>{S.request(a.id);run(true)},"blade-live-slot-"+a.key);b.className="bh-skill";b.dataset.active=String(a.id===L.chosen.id);const n=node("strong",a.name),time=node("small","Sẵn sàng"),track=box("bh-cd"),fillBar=box();track.append(fillBar);b.append(n,time,track);deck.append(b);return {a,b,time,fillBar}});const m=L.chosen;info.replaceChildren(node("h3",m.name),node("p",m.id,"bh-note"),node("p",m.note),node("small","Nguồn: "+m.raw.effect+" · "+m.raw.shape+" · ratio "+pct(m.raw.damage_ratio)+" · cap "+m.raw.target_limit+" · range "+fmt(m.raw.range)+" · CD "+fmt(m.raw.cooldown)+"s · duration "+fmt(m.raw.duration)+"s"),node("p","Owner: "+m.decisions+(m.rare?" · Hiếm chỉ đọc":!m.active?" · Nội tại không cast; chỉ minh họa đội hình, không tự áp modifier mới":" · Live preview: hệ số nguồn minh họa, CC chưa gán skill"),"bh-note"));show();update();run(auto&&!L.rare)}catch(e){status.textContent=e.message;S=null}}
+ function update(){if(!S)return;const s=S.state;for(const b of ccButtons)b.disabled=L.mode!=="design"||L.rare||s.complete;status.textContent=L.rare?"RARE HOLD":(running?"LIVE · ":"")+fmt(s.t,1)+"s · "+s.status;for(const v of buttons){const rem=Math.max(0,(s.cooldowns[v.a.id]??0)-s.t);v.time.textContent=rem>.01?fmt(rem,1)+"s":"Sẵn sàng";v.fillBar.style.width=(100*Math.max(0,Math.min(1,rem/Math.max(.1,v.a.cd))))+"%";v.b.disabled=L.rare||s.complete}const sig=s.events[0]?.t+":"+s.events[0]?.text+":"+s.events.length;if(sig!==lastLog){log.replaceChildren(node("strong","Sự kiện · ngắt "+s.metrics.interrupts+" / kháng "+s.metrics.ccRejected+" / tiêu ấn "+s.metrics.markPayoffs),...s.events.slice(0,8).map(e=>node("div",fmt(e.t,1)+"s · "+e.text,e.kind==="bad"?"hold":"")));lastLog=sig}}
+ fam.onchange=()=>loadIds();ids.onchange=()=>rebuild(true);for(const n of [mode,style,party,pack,respawn,enemyType,atk,heroHP,mobHP,incoming])n.onchange=()=>rebuild(true);
  const initialized=Promise.resolve(B.key==="blade/shared"?B:loadShard("blade/shared")).then(s=>{if(host.isConnected===false||wrap.parentNode!==host)return;shared=s;loadIds(selected?.[0])}).catch(e=>status.textContent="Không nạp được kỹ năng chung: "+e.message);
  return {initialized,stop:()=>run(false),state:()=>S?.state,loadout:()=>L,dispose(){closed=true;run(false)}}
 }
