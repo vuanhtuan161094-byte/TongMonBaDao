@@ -38,6 +38,7 @@ var _facility_action_page := 0
 var _facility_action_query := ""
 var _facility_action_all := false
 var _facility_action_signature := ""
+var _facility04_gold_styles: Dictionary = {}
 const FACILITY_PORTRAIT_PAGE := 6
 var _warehouse_inventory_query := ""
 var _warehouse_inventory_category := "all"
@@ -741,7 +742,7 @@ func _facility_apply_tab() -> void:
         IMPERIAL_UI02.skin_navigation(overview_action,true)
         overview_action.alignment = HORIZONTAL_ALIGNMENT_CENTER
         if dashboard:
-            IMPERIAL_UI02.skin_button(overview_action,true)
+            _facility04_action_skin(overview_action,true)
             overview_action.text = _facility04_primary_label()+"  ›"
     _facility_actions_sync()
 
@@ -1021,7 +1022,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
             button.custom_minimum_size = Vector2(0,60)
             button.alignment = HORIZONTAL_ALIGNMENT_CENTER
             button.add_theme_font_size_override("font_size",14)
-    var top := 322 if has_picker else 254
+    var top := 334 if has_picker else 254
     building_operation_scroll.position = Vector2(466,top)
     building_operation_scroll.size = Vector2(764,684-top)
     building_operation_content.custom_minimum_size.x = 734
@@ -1208,10 +1209,12 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         text.add_theme_constant_override("separation",0)
         header.add_child(text)
         var label := _facility_dash_label(text,headline,13)
-        label.clip_text = true
+        label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        label.max_lines_visible = 2
         label.tooltip_text = headline
-        var extra := _facility_dash_label(text,secondary,15,Color("855f30"))
-        extra.clip_text = true
+        var extra := _facility_dash_label(text,secondary,14,Color("855f30"))
+        extra.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        extra.max_lines_visible = 2
         extra.tooltip_text = secondary
         var status := _facility04_job_status(job)
         var foot := _facility_dash_label(card,name+" · "+status,12,Color("a33d32") if status == "Tạm dừng" else Color("3e6857"))
@@ -1346,6 +1349,35 @@ func _facility04_prof_level(actor: DiscipleState, site: BuildingState) -> int:
         profession = WorkforceSystem.PROF_FORGING
     return WorkforceSystem.new().profession_level_for_state(state,actor,profession) if profession != &"" else 0
 
+# CI355: the painted gold button is an ornamental silhouette, not a
+# readable filled control at 36px. Keep the approved painted icons/frames,
+# and use a solid antique-gold interaction surface with a visible focus ring.
+func _facility04_action_skin(button: Button, primary: bool) -> void:
+    IMPERIAL_UI02.skin_navigation(button,primary)
+    if not primary or button.disabled:
+        return
+    for mode in ["normal","hover","pressed","focus"]:
+        if not _facility04_gold_styles.has(mode):
+            var bg := Color("d8b468")
+            if mode == "hover":
+                bg = Color("f1d18b")
+            elif mode == "pressed":
+                bg = Color("c19a51")
+            var style := _art05_style(bg,Color("906c35"),1,6)
+            style.shadow_size = 0
+            style.content_margin_left = 9
+            style.content_margin_right = 9
+            style.content_margin_top = 4
+            style.content_margin_bottom = 4
+            if mode == "focus":
+                style.draw_center = false
+                style.border_color = Color("f7dd9a")
+                style.set_border_width_all(2)
+            _facility04_gold_styles[mode] = style
+        button.add_theme_stylebox_override(mode,_facility04_gold_styles[mode])
+    for mode in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+        button.add_theme_color_override(mode,Color("18392f"))
+
 func _facility04_portrait_style(button: Button, selected: bool) -> void:
     for mode in ["normal","hover","pressed","focus"]:
         var style := _art05_style(Color("294b40") if selected else Color("12322e"),Color("e3c078") if selected or mode == "hover" else Color("668c74"),2 if selected else 1,7)
@@ -1402,6 +1434,15 @@ func _facility04_open_crew(id: String) -> void:
     _facility_action_all = false
     _facility_action_page = 0
     _facility_action_worker = id
+    var assigned := _facility_dash_worker_ids(_facility_dashboard_site())
+    var sorted_ids: Array[String] = []
+    for raw_id in assigned:
+        if building_management_container.has_node("Person_"+str(raw_id)):
+            sorted_ids.append(str(raw_id))
+    sorted_ids.sort()
+    var index := sorted_ids.find(id)
+    if index >= 0:
+        _facility_action_page = int(index/FACILITY_PORTRAIT_PAGE)
     _facility_action_signature = ""
     _facility_set_tab(1)
     if not id.is_empty():
@@ -1434,6 +1475,41 @@ func _facility04_pack_actions() -> void:
     _facility04_pack_button_grid(recipes,2,"resources/jade_pills","Facility04RecipeGrid")
     _facility04_pack_button_grid(quality,4,"resources/gold_orb","Facility04QualityGrid")
     _facility04_pack_button_grid(forge,2,"resources/manual","Facility04ForgeActions")
+
+# Keep command controls before the repeated read-only overview. Reorder the
+# actual original nodes; no new button handlers, recipe IDs or command path.
+func _facility04_prioritize_production() -> void:
+    if selected_building not in [SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_ALCHEMY_HALL,SectMapPresentation.DEST_FORGE]:
+        return
+    var priority: Array[Node] = []
+    var names: Array[String] = []
+    if selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
+        names = ["FacilityFieldPolicyGrid","FieldPolicySummary"]
+    elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
+        names = ["AlchemyRecipeToggle","SX01Enable","SX01RecipeMode","Facility04QualityGrid","Facility04RecipeGrid","R24AdvancedRecipePicker"]
+    else:
+        var found_worker := false
+        for child in building_management_container.get_children():
+            if child is OptionButton:
+                if bool(child.get_meta("ui03_shared_worker",false)):
+                    priority.append(child)
+                    found_worker = true
+                elif found_worker and child.item_count > 0:
+                    var first := str(child.get_item_metadata(0))
+                    if not R24EarnedGear.definition(first).is_empty():
+                        priority.append(child)
+                        break
+        names = ["Facility04ForgeActions"]
+    names.append("FacilityProductionControlsIntro")
+    for key in names:
+        var node := building_management_container.get_node_or_null(key)
+        if node != null:
+            priority.append(node)
+    var index := 0
+    for node in priority:
+        node.set_meta("ui03_category","production")
+        building_management_container.move_child(node,index)
+        index += 1
 
 func _facility04_pack_button_grid(buttons: Array[Button], columns: int, icon_key: String, node_name: String) -> void:
     if buttons.is_empty():
@@ -1684,7 +1760,7 @@ func _facility_dashboard_refresh() -> void:
         scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
         building_operation_panel.add_child(scroll)
     var has_picker := selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST] and site != null
-    var top := 322 if has_picker else 254
+    var top := 334 if has_picker else 254
     scroll.position = Vector2(466,top)
     scroll.size = Vector2(764,642-top)
     var previous_scroll := scroll.scroll_vertical
@@ -1720,8 +1796,10 @@ func _facility_dashboard_refresh() -> void:
             if not bulk.is_empty():
                 batch = maxi(1,int(round(float(bulk.get("yield",0))*(1.0+0.005*float(maxi(site.level-1,0))))))
             var grid := _facility_dash_grid(column,3)
-            _facility_dash_resource(grid,resource,"×"+str(batch),"Mẻ kế tiếp · dự kiến")
+            var quote_missing := _facility04_source_quote_missing(site,resource)
+            _facility_dash_resource(grid,resource,"Chưa mở mẻ" if quote_missing else "×"+str(batch),"Thiếu báo giá công V2" if quote_missing else "Mẻ kế tiếp · dự kiến",not quote_missing)
             _facility_finite_source_card(column,site,resource)
+            _facility04_source_warning(column,site,resource)
             _facility_dash_stock(grid,resource)
             var rate_card := _facility_dash_card(grid)
             _facility_dash_label(rate_card,"SẢN LƯỢNG / PHÚT",12)
@@ -1764,10 +1842,11 @@ func _facility_dashboard_refresh() -> void:
             var chosen := system_selected_dashboard_resource(site) == id
             var options: Dictionary = BuildingSystem.MINE_ORE_OPTIONS if selected_building == SectMapPresentation.DEST_MINE else BuildingSystem.FOREST_MATERIAL_OPTIONS
             var level := int(Dictionary(options.get(str(id),{})).get("required_level",1))
-            button.text = ResourceRegistry.new().display_name(id)+"\n"+("Đã chọn" if chosen else ("Lv%d" % level if button.disabled else "Chọn"))
-            IMPERIAL_UI02.skin_navigation(button,chosen)
-            if chosen:
-                IMPERIAL_UI02.skin_button(button,true)
+            var missing := _facility04_source_quote_missing(site,id)
+            button.text = ResourceRegistry.new().display_name(id)+"\n"+("Thiếu công V2" if missing else ("Đã chọn" if chosen else ("Lv%d" % level if button.disabled else "Chọn")))
+            if missing:
+                button.tooltip_text = ResourceRegistry.new().display_name(id)+" · Chưa có báo giá công thợ V2 hợp lệ trong chế độ hiện tại."
+            _facility04_action_skin(button,chosen)
             button.alignment = HORIZONTAL_ALIGNMENT_CENTER
             for node in button.get_children():
                 if node is TextureRect:
@@ -1792,6 +1871,27 @@ func _facility_finite_source(site: BuildingState, resource: StringName) -> Dicti
         return {}
     return {"stock":int(node.get("stock",0)),"capacity":int(spec["capacity"]),"batch":int(spec["batch"]),"interval":int(spec["interval"])}
 
+# Actual admission uses this same canonical wage quote. Report missing
+# quotes for assigned V2 workers, without modifying source unlock or policy.
+func _facility04_source_quote_missing(site: BuildingState, resource: StringName) -> bool:
+    if site == null:
+        return false
+    var economy := EconomySystem.new()
+    var system := BuildingSystem.new()
+    var profession := StringName(system.definition_for(site).get("profession_id",""))
+    for id in system.assigned_worker_ids(state,site):
+        var actor: DiscipleState = state.disciples.get(id)
+        if actor != null and economy.r24_production_quote_required(state,actor):
+            return economy.r24_quote_cents(state,actor,profession,str(resource)) < 0
+    return false
+
+func _facility04_source_warning(parent: Node, site: BuildingState, resource: StringName) -> void:
+    if not _facility04_source_quote_missing(site,resource):
+        return
+    var note := _facility_dash_card(parent)
+    _facility_dash_label(note,"CHƯA CÓ BÁO GIÁ CÔNG THỢ V2",15,Color("a33d32"))
+    _facility_dash_label(note,"Không thể bắt đầu mẻ V2 cho nguồn đang chọn; mẻ cũ vẫn giữ nguyên.",13).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
 func _facility_finite_source_card(parent: Node, site: BuildingState, resource: StringName) -> void:
     var node := _facility_finite_source(site,resource)
     if node.is_empty():
@@ -1813,6 +1913,20 @@ func _refresh_building_operation_live(operation_text: String) -> void:
     if not _facility_dashboard_enabled() or selected_building not in [SectMapPresentation.DEST_ALCHEMY_HALL,SectMapPresentation.DEST_FORGE]:
         super._refresh_building_operation_live(operation_text)
         if _facility_dashboard_enabled():
+            var site := _facility_dashboard_site()
+            if site != null:
+                var jobs := _facility04_jobs(site)
+                if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD or not jobs.is_empty():
+                    var summary_grid := VBoxContainer.new()
+                    summary_grid.name = "Facility04StatusSummary"
+                    summary_grid.add_theme_constant_override("separation",6)
+                    building_operation_live_content.add_child(summary_grid)
+                    building_operation_live_content.move_child(summary_grid,0)
+                    if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD:
+                        _facility04_plot_grid(summary_grid,site)
+                    else:
+                        _facility_dash_jobs(summary_grid,site,false)
+                    _facility_dash_label(summary_grid,"CHI TIẾT MẺ & NHÂN CÔNG",16)
             var summary := building_operation_live_content.get_node_or_null("ECO06WorksiteSummary") as Label
             if summary != null:
                 summary.tooltip_text = summary.text
@@ -1900,6 +2014,7 @@ func _rebuild_building_management_controls() -> void:
         notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _facility_actions_quotes()
     _facility_actions_roster()
+    _facility04_prioritize_production()
 
 func _refresh_building_management_controls_only() -> void:
     super._refresh_building_management_controls_only()
@@ -2027,6 +2142,7 @@ func _facility_actions_quotes() -> void:
         var grid := _facility_dash_grid(production,2)
         _facility_dash_stock(grid,system_selected_dashboard_resource(site))
         _facility_finite_source_card(production,site,system_selected_dashboard_resource(site))
+        _facility04_source_warning(production,site,system_selected_dashboard_resource(site))
         var rate := _facility_dash_card(grid)
         _facility_dash_label(rate,"DỰ KIẾN / PHÚT",12)
         _facility_dash_label(rate,_worksite_rate_text(site),17).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -2151,7 +2267,8 @@ func _facility_actions_render_roster() -> void:
     _facility_action_page = clampi(_facility_action_page,0,pages-1)
     var start := _facility_action_page*FACILITY_PORTRAIT_PAGE
     var finish := mini(start+FACILITY_PORTRAIT_PAGE,ids.size())
-    if not ids.has(_facility_action_worker):
+    var selected_index := ids.find(_facility_action_worker)
+    if selected_index < start or selected_index >= finish:
         _facility_action_worker = ids[start] if start < ids.size() else ""
     var site := _facility_dashboard_site()
     var work := _facility04_worker_jobs(site)
@@ -2204,7 +2321,7 @@ func _facility_actions_sync() -> void:
             button.pressed.connect(_facility_actions_set.bind(str(entry[0])))
             nav.add_child(button)
     var picker := building_operation_panel.get_node_or_null("MineOreHero") as Control
-    var top := 322 if picker != null and picker.visible else 254
+    var top := 334 if picker != null and picker.visible else 254
     nav.position = Vector2(466,top)
     nav.size = Vector2(764,38)
     nav.show()
@@ -2214,9 +2331,7 @@ func _facility_actions_sync() -> void:
     for child in nav.get_children():
         var button := child as Button
         var active := str(button.name) == "FacilityAction_"+_facility_action_section
-        IMPERIAL_UI02.skin_navigation(button,active)
-        if active:
-            IMPERIAL_UI02.skin_button(button,true)
+        _facility04_action_skin(button,active)
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
     for child in building_management_container.get_children():
         if not child is Control:
@@ -2239,9 +2354,7 @@ func _facility_actions_style(node: Node) -> void:
             _facility04_portrait_style(button,bool(button.get_meta("ui04_selected",false)))
         elif not str(button.name).begins_with("FacilityPortrait_"):
             var primary := button.text.begins_with("Nâng cấp") or button.text.begins_with("Gieo") or button.text.begins_with("Luyện") or button.text.begins_with("Khai khoáng") or button.text.begins_with("✓ ")
-            IMPERIAL_UI02.skin_navigation(button,primary)
-            if primary and not button.disabled:
-                IMPERIAL_UI02.skin_button(button,true)
+            _facility04_action_skin(button,primary)
             button.alignment = HORIZONTAL_ALIGNMENT_CENTER
             if button.tooltip_text.is_empty():
                 button.tooltip_text = button.text
