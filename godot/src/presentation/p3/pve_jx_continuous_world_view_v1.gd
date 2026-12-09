@@ -388,9 +388,14 @@ func _draw_actor_layer(minimap: bool) -> void:
         var visual_row: Dictionary = _actor_view_rows.get(id,{})
         var aschar_drawn := false
         if side == "disciple" and visual_row.has("aschar_school"):
-            aschar_drawn = PveASCharFrameRendererV1.draw_actor(self,
-                str(visual_row.get("aschar_school","")),str(visual_row.get("aschar_sex","male")),
-                action,foot,source.project(direction)-source.project(Vector2.ZERO),float(clip["age"]),camera_zoom*0.25)
+            var school := str(visual_row.get("aschar_school",""))
+            var sex := str(visual_row.get("aschar_sex","male"))
+            var screen_facing := source.project(direction)-source.project(Vector2.ZERO)
+            aschar_drawn = PveASCharFrameRendererV1.draw_live_v3_actor(self,school,sex,
+                action,foot,screen_facing,float(clip["age"]),camera_zoom*0.25)
+            if not aschar_drawn:
+                aschar_drawn = PveASCharFrameRendererV1.draw_actor(self,school,sex,
+                    action,foot,screen_facing,float(clip["age"]),camera_zoom*0.25)
         if not aschar_drawn and side != "disciple":
             source.draw_actor(self,actor,clip,direction,foot,camera_zoom)
         if side == "disciple" and selected_actor_ids.has(id):

@@ -1346,14 +1346,26 @@ func _draw() -> void:
         var visual_row: Dictionary = _actor_view_metadata.get(str(id),{})
         if side == "disciple" and visual_row.has("aschar_school"):
             var authored_clip := _actor_clip(str(id),alive)
-            art_used = PveASCharFrameRendererV1.draw_actor(self,
-                str(visual_row.get("aschar_school","")),
-                str(visual_row.get("aschar_sex","male")),
-                str(authored_clip.get("name","idle")),at,
-                _facing.get(str(id),Vector2.RIGHT),
-                float(authored_clip.get("age",0.0)),0.22*spectator_zoom())
+            var school := str(visual_row.get("aschar_school",""))
+            var sex := str(visual_row.get("aschar_sex","male"))
+            var action := str(authored_clip.get("name","idle"))
+            var age := float(authored_clip.get("age",0.0))
+            var facing: Vector2 = _facing.get(str(id),Vector2.RIGHT)
+            var world_position: Vector2 = visual_position(str(id),actor["position"])
+            var screen_facing := point_on_map(world_position+facing)-at
+            if screen_facing.length_squared() < 0.001:
+                screen_facing = facing
+            var cue: Dictionary = _action_cues.get(str(id),{})
+            art_used = PveASCharFrameRendererV1.draw_live_v3_actor(self,school,sex,
+                action,at,screen_facing,age,0.22*spectator_zoom(),cue)
             if art_used:
-                hp_y = -72.0*spectator_zoom()
+                # The pair's maximum measured upward extent is 203 source px.
+                hp_y = -87.0*spectator_zoom()
+            else:
+                art_used = PveASCharFrameRendererV1.draw_actor(self,school,sex,
+                    action,at,facing,age,0.22*spectator_zoom())
+                if art_used:
+                    hp_y = -72.0*spectator_zoom()
         # Shared frame-by-frame monster atlas for the current live common
         # species. The presenter reads its existing action cue; combat position,
         # timing and damage remain owned by MapBattleV2.

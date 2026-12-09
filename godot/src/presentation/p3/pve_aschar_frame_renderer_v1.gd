@@ -13,6 +13,124 @@ static var _cel_cache: Dictionary = {}
 static var _cel_order: Array[String] = []
 const MAX_CACHED_CELS := 160
 
+# Owner-authorized two-actor live presentation pilot. Legacy identity registry,
+# socket previews and all other 22 actors remain unchanged.
+const LIVE_V3_ROOT := "res://assets/p3/baked_candidates/aschar_v3_pair"
+const LIVE_V3_ROOT_PX := Vector2(140.0,244.0)
+const LIVE_V3_CELL_PX := Vector2(280.0,280.0)
+# One shared gain for the two new 280px assets. Old front artwork occupied most
+# of a 384px canvas; new Idle silhouettes measure 183..196px. At 1x this maps
+# to about 70..75px, without resizing individual cels or modifying zoom.
+const LIVE_V3_SCALE_GAIN := 1.75
+static var _live_v3_cache: Dictionary = {}
+
+static func _live_v3_frames(actor_id: int) -> SpriteFrames:
+    if actor_id != 48 and actor_id != 49:
+        return null
+    if _live_v3_cache.has(actor_id):
+        return _live_v3_cache[actor_id] as SpriteFrames
+    var path := LIVE_V3_ROOT+"/AS%d/AS%d_V3.tres" % [actor_id,actor_id]
+    var frames: SpriteFrames = null
+    if ResourceLoader.exists(path,"SpriteFrames"):
+        frames = ResourceLoader.load(path,"SpriteFrames") as SpriteFrames
+    # Fail closed to the original renderer if an atlas was omitted or resized.
+    if frames != null:
+        if frames.get_animation_names().size() != 24:
+            frames = null
+        else:
+            for direction in ["front","right","back","left"]:
+                if frames == null:
+                    break
+                for verb in ["idle","walk","attack","cast","hit","downed"]:
+                    var clip := StringName(str(verb)+"_"+str(direction))
+                    if not frames.has_animation(clip) or frames.get_frame_count(clip) != 6 or frames.get_animation_speed(clip) <= 0.0:
+                        frames = null
+                        break
+                    for index in range(6):
+                        var tex := frames.get_frame_texture(clip,index) as AtlasTexture
+                        if tex == null or tex.atlas == null or tex.atlas.get_size() != Vector2(1680.0,1680.0) or tex.region.size != LIVE_V3_CELL_PX or frames.get_frame_duration(clip,index) <= 0.0:
+                            frames = null
+                            break
+                    if frames == null:
+                        break
+    _live_v3_cache[actor_id] = frames
+    return frames
+
+# Returns the same authored cel and time that draw_live_v3_actor consumes.
+# Combat receipts remain the only event source. A settled basic hit starts at
+# the contact pose (windup=0); an authored release windup reaches contact at the
+# supplied cue boundary. No added damage, event, or action lifetime.
+static func live_v3_frame(actor_id: int,action: String,facing: Vector2,age: float,
+        cue: Dictionary = {}) -> Dictionary:
+    var frames := _live_v3_frames(actor_id)
+    if frames == null:
+        return {}
+    var verb := "idle"
+    match action:
+        "run","walk": verb = "walk"
+        "attack": verb = "attack"
+        "cast": verb = "cast"
+        "hit": verb = "hit"
+        "die","death","downed": verb = "downed"
+    var clip := StringName(verb+"_"+_direction(facing))
+    var fps := frames.get_animation_speed(clip)
+    var total := 0.0
+    var contact := 0.0
+    for i in range(6):
+        var duration := frames.get_frame_duration(clip,i)/fps
+        total += duration
+        if i < 3:
+            contact += duration
+    var elapsed := maxf(0.0,age)
+    var source_time := elapsed
+    var loops := verb == "idle" or verb == "walk"
+    if loops:
+        source_time = fposmod(elapsed,total)
+    elif verb != "downed" and str(cue.get("action","")) == action:
+        var span := float(cue.get("until",0.0))-float(cue.get("started",0.0))
+        if is_finite(span) and span > 0.0:
+            if verb in ["attack","cast"] and cue.has("windup"):
+                var windup := maxf(0.0,float(cue.get("windup",0.0)))
+                if windup > 0.0 and elapsed < windup:
+                    source_time = contact*elapsed/windup
+                else:
+                    var tail := maxf(0.001,span-windup)
+                    source_time = contact+(total-contact)*clampf((elapsed-windup)/tail,0.0,1.0)
+            elif verb == "hit":
+                var impact := frames.get_frame_duration(clip,0)/fps
+                source_time = impact+(total-impact)*clampf(elapsed/span,0.0,1.0)
+            else:
+                source_time = total*clampf(elapsed/span,0.0,1.0)
+    source_time = clampf(source_time,0.0,total)
+    var index := 5
+    var end := 0.0
+    for i in range(6):
+        end += frames.get_frame_duration(clip,i)/fps
+        if source_time < end-0.000001:
+            index = i
+            break
+    return {"actor_id":actor_id,"clip":str(clip),"frame_index":index,
+        "texture":frames.get_frame_texture(clip,index),"root":LIVE_V3_ROOT_PX,
+        "baked_weapon":true,"source_time":source_time}
+
+# Actual world/combat callers opt in explicitly. Never use a legacy socket or
+# draw a separate equipment sword over the already painted representative jian.
+# Legacy weapon previews still call draw_actor() and resolve_preview_anchor().
+static func draw_live_v3_actor(canvas: CanvasItem,school: String,sex: String,action: String,
+        foot: Vector2,screen_facing: Vector2,age: float,scale: float,
+        cue: Dictionary = {}) -> bool:
+    var actor_id := BRIDGE.actor_id(school,sex)
+    var row := live_v3_frame(actor_id,action,screen_facing,age,cue)
+    if row.is_empty():
+        return false
+    var texture := row.get("texture") as Texture2D
+    if texture == null:
+        return false
+    var draw_scale := scale*LIVE_V3_SCALE_GAIN
+    canvas.draw_texture_rect(texture,Rect2(foot-LIVE_V3_ROOT_PX*draw_scale,
+        LIVE_V3_CELL_PX*draw_scale),false)
+    return true
+
 # The actual PvE world presenter uses 0.22 for its 1x AS-CHAR drawing baseline
 # (with camera/spectator zoom applied separately). Keep this shared and actor-
 # agnostic; frame dimensions, baselines, sockets, weapon scale and pivots remain

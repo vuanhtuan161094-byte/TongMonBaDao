@@ -92,6 +92,44 @@ func _run() -> void:
 		_fail("unverified bow attachments were not cleanly suppressed")
 		return
 
+	# Same consumer that the two actual PvE presenters now call. Keep the
+	# legacy anchor tests above untouched; the painted pair must not borrow
+	# those 384px hand/tip sockets or draw legacy equipment on top.
+	var directions := {"front":Vector2.DOWN,"right":Vector2.RIGHT,
+		"back":Vector2.UP,"left":Vector2.LEFT}
+	var authored_actions := ["idle","walk","attack","cast","hit","downed"]
+	var v3_clips := 0
+	for actor_id in [48,49]:
+		var v3 := ASCHAR._live_v3_frames(actor_id)
+		if v3 == null or v3.get_animation_names().size() != 24:
+			_fail("AS48/49 V3 SpriteFrames missing or invalid")
+			return
+		for direction in directions:
+			for action in authored_actions:
+				var row := ASCHAR.live_v3_frame(actor_id,action,directions[direction],0.0)
+				if row.is_empty() or row.get("clip") != action+"_"+direction or row.get("root") != Vector2(140,244) or not row.get("baked_weapon",false):
+					_fail("V3 directional/anchor mismatch: "+str(row))
+					return
+				if row.get("frame_index") != 0:
+					_fail("V3 first frame not selected")
+					return
+				v3_clips += 1
+		var held := ASCHAR.live_v3_frame(actor_id,"die",Vector2.DOWN,20.0)
+		var looped := ASCHAR.live_v3_frame(actor_id,"idle",Vector2.DOWN,1.31)
+		var contact := ASCHAR.live_v3_frame(actor_id,"attack",Vector2.RIGHT,0.0,
+			{"action":"attack","started":0.0,"until":0.45,"windup":0.0})
+		var release := ASCHAR.live_v3_frame(actor_id,"cast",Vector2.DOWN,0.3,
+			{"action":"cast","started":0.0,"until":0.6,"windup":0.3})
+		if held.get("frame_index") != 5 or looped.get("frame_index") != 0 or contact.get("frame_index") != 3 or release.get("frame_index") != 3:
+			_fail("V3 authored timing / receipt phase mismatch")
+			return
+		if ASCHAR._live_v3_frames(actor_id) != v3:
+			_fail("V3 SpriteFrames cache did not preserve shared resources")
+			return
+	if not ASCHAR.live_v3_frame(50,"idle",Vector2.DOWN,0.0).is_empty():
+		_fail("V3 pilot leaked to an unapproved actor")
+		return
+	print("ASCHAR_V3_LIVE_RESOURCE_PASS actors=2 clips=%d baked_weapon=true root=140,244 legacy_preview_preserved=true" % v3_clips)
 	print("ASCHAR_RENDERER_ANCHOR_PASS schools=%d game_scale=0.22 actor_metadata=12/12 AS50_texture=%dx%d source_canvas=384x384 weapon=curved_dao tip_right=true suppress=PASS" % [body_count,idle_texture.get_width(),idle_texture.get_height()])
 	quit(0)
 

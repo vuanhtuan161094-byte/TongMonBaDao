@@ -1,7 +1,7 @@
 {
   "schema": "ASCHAR_V3_BAKED_PAIR_V1",
   "actor_id": 48,
-  "status": "STAGED_NOT_LIVE",
+  "status": "LIVE_PVE_PILOT_SOURCE_IMPLEMENTED_ENGINE_ACCEPTANCE_PENDING",
   "source_archive_sha256": "5969b1454670c055edfee24afeb32e4e56268f570229afd12f5c8de373a3da5f",
   "source_archive_file_id": "file_0000000025888211a5310b6394549ad2",
   "sprite_frames": "res://assets/p3/baked_candidates/aschar_v3_pair/AS48/AS48_V3.tres",
@@ -386,5 +386,13 @@
     "no legacy socket substitution",
     "source art/animation archive preserved separately",
     "visual and engine acceptance pending"
+  ],
+  "live_render_scale_gain": 1.75,
+  "live_preview_sockets": "Legacy socket preview remains separate; live baked weapon does not draw props",
+  "max_upward_extent_px": 196,
+  "renderer": "PveASCharFrameRendererV1.draw_live_v3_actor",
+  "runtime_consumers": [
+    "b3_care_combat_v5_presenter.gd",
+    "pve_jx_continuous_world_view_v1.gd"
   ]
 }
