@@ -1,7 +1,7 @@
 {
   "source_pin": "1236549df520f805b39b4732581b317f204b52cb",
   "rechecked_head": "cbd91716cf7d96044dfd4cd981c144895407da00",
-  "status": "SOURCE_BOUND_CANDIDATE_FOUNDATION_SMOKE_PASS_RUNTIME_OPEN",
+  "status": "RUNTIME_BLOCKED_CI346_REPAIR_CANDIDATE",
   "combat_vfx": "HOLD",
   "modes": [
     {
@@ -135,7 +135,7 @@
   ],
   "full_binding_scope": "Non-combat Imperial UI02; live facility UI anchors and verified native R1 geometry. Gold wisp stays internal. No gameplay, combat or Save changes.",
   "evidence": {
-    "engine": "NOT_RUN",
+    "engine": "CI346_PRESENTATION_PARSE_FAIL",
     "visual": "NOT_RUN",
     "runtime_receipts": "NOT_RUN",
     "reason": "Godot executable unavailable in editing environment; existing branch CI is independent acceptance.",
@@ -149,6 +149,16 @@
     },
     "runtime_acceptance": "OPEN",
     "selection_ring_fix": "Source-confirmed lifecycle defect: creation-only set_context left hidden dock loop running and failed to restore after Off. Art05 refresh synchronizes existing ring with actual visible dock; engine/visual verification pending.",
-    "next_gate": "Existing [web-playtest] canonical internal Web build, strict Art05 parse, native R1 browser canvas and F8 telemetry. No publish. Existing browser smoke alone cannot certify all 16 modes or earned receipts."
+    "next_gate": "Existing [imperial-spatial-qa] before internal [web-playtest]; no pipeline change or public deploy. Stop if parser/spatial gate fails; visual and all-mode receipt acceptance still open.",
+    "ci346": {
+      "run_id": 48229888067,
+      "commit": "6f271db8778bd5f44396043e1a94ff4021ab59a5",
+      "status": "CANCELLED",
+      "foundation_smoke": "SUCCESS",
+      "r1_staging": "SUCCESS",
+      "diagnostic_artifact_id": 16253775046,
+      "diagnosis": "sect_isometric_world_v1.gd:23 failed to preload/resolve map01_imperial_space.gd; dependent P3/Art02/Art05 compile cascade; map01_master_source_test initialization called unresolved master_meadow_uvs and never reached quit. No Web export/browser capture.",
+      "repair": "Move new canopy extraction out of load_source into _collect_imperial_fx_blossoms with explicit types and unique canopy_extent; keep residence_extent and source/projection unchanged. Source-based candidate for parser failure, exact compiler root and resolution require fresh Godot run."
+    }
   }
 }

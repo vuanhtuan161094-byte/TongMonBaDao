@@ -283,24 +283,7 @@ func load_source(root: String = ROOT) -> bool:
     layers = next_layers
     roads = next_roads
     water = next_water
-    for row: Dictionary in scenery:
-        if not str(row.get("template","")).begins_with("IMPERIAL_TEMPLATE_blossom_"):
-            continue
-        var matrix: Array = row.get("matrix_world",[])
-        var source: Dictionary = row.get("source",{})
-        if matrix.size() != 4 or source.is_empty() or float(source.get("height",0.0)) <= 0.0 or float(source.get("actual_bound_radius",0.0)) <= 0.0:
-            continue
-        if not matrix[0] is Array or not matrix[1] is Array or not matrix[2] is Array or matrix[0].size()!=4 or matrix[1].size()!=4 or matrix[2].size()!=4:
-            continue
-        var xy := Vector2(float(matrix[0][3]),-float(matrix[1][3]))
-        var z := float(matrix[2][3])
-        var h := float(source["height"])
-        var radius := float(source["actual_bound_radius"])
-        if not xy.is_finite() or not is_finite(z) or not is_finite(h) or not is_finite(radius):
-            continue
-        var center := project_native(xy,z+h*0.65)
-        var extent := Vector2(radius*65.0,maxf(36.0,h*28.0))
-        imperial_fx_blossoms.append({"id":str(row.get("id","")),"rect":Rect2(center-extent*0.5,extent)})
+    _collect_imperial_fx_blossoms(scenery)
     bridges = next_bridges
     approaches = next_approaches
     residence_extent = extent
@@ -309,6 +292,29 @@ func load_source(root: String = ROOT) -> bool:
     ready = true
     status = "source_ready_binding_hold"
     return true
+
+# Extract VFX-only read-only anchors after the source grid is verified.
+# Keep these locals separate from the authoritative residence footprint.
+func _collect_imperial_fx_blossoms(scenery_rows: Array) -> void:
+    imperial_fx_blossoms.clear()
+    for row: Dictionary in scenery_rows:
+        if not str(row.get("template","")).begins_with("IMPERIAL_TEMPLATE_blossom_"):
+            continue
+        var matrix: Array = row.get("matrix_world",[])
+        var source: Dictionary = row.get("source",{})
+        if matrix.size() != 4 or source.is_empty() or float(source.get("height",0.0)) <= 0.0 or float(source.get("actual_bound_radius",0.0)) <= 0.0:
+            continue
+        if not matrix[0] is Array or not matrix[1] is Array or not matrix[2] is Array or matrix[0].size()!=4 or matrix[1].size()!=4 or matrix[2].size()!=4:
+            continue
+        var xy: Vector2 = Vector2(float(matrix[0][3]),-float(matrix[1][3]))
+        var z: float = float(matrix[2][3])
+        var canopy_height: float = float(source["height"])
+        var radius: float = float(source["actual_bound_radius"])
+        if not xy.is_finite() or not is_finite(z) or not is_finite(canopy_height) or not is_finite(radius):
+            continue
+        var canopy_center: Vector2 = project_native(xy,z+canopy_height*0.65)
+        var canopy_extent: Vector2 = Vector2(radius*65.0,maxf(36.0,canopy_height*28.0))
+        imperial_fx_blossoms.append({"id":str(row.get("id","")),"rect":Rect2(canopy_center-canopy_extent*0.5,canopy_extent)})
 
 func project_native(xy: Vector2, z: float) -> Vector2:
     return plane*xy + height_axis*z
