@@ -1,0 +1,390 @@
+{
+  "schema": "ASCHAR_V3_BAKED_PAIR_V1",
+  "actor_id": 49,
+  "status": "STAGED_NOT_LIVE",
+  "source_archive_sha256": "475ed937d6b5ea1df180bb72c6564ae047ef827082456e79d9022a7791c778d0",
+  "source_archive_file_id": "file_00000000c2a08207a4e47a75832d745b",
+  "sprite_frames": "res://assets/p3/baked_candidates/aschar_v3_pair/AS49/AS49_V3.tres",
+  "body_canvas_px": [
+    280,
+    280
+  ],
+  "preview_root_px": [
+    140,
+    244
+  ],
+  "weapon_mode": "BAKED_NO_SEPARATE_ATTACHMENT",
+  "authored_hand_weapon_sockets": false,
+  "atlas_size_px": [
+    1680,
+    1680
+  ],
+  "grid_columns": 6,
+  "grid_rows": 6,
+  "directions": {
+    "front": {
+      "path": "res://assets/p3/baked_candidates/aschar_v3_pair/AS49/front.png",
+      "git_blob_sha1": "7f38755565d3aeea70b0d9e8af4b75ea0f4527d4",
+      "sha256": "f4f27db2d2a92f59b0da3cfe20ceba623fdde0004fe5e845338f3fd8bd6c8dbe"
+    },
+    "right": {
+      "path": "res://assets/p3/baked_candidates/aschar_v3_pair/AS49/right.png",
+      "git_blob_sha1": "8bcff556858e860d1b3e11dd5b8b54fe95170288",
+      "sha256": "924209169a360719ca402b66d37694a98dca7c2a688953d09b486e194b858ffe"
+    },
+    "back": {
+      "path": "res://assets/p3/baked_candidates/aschar_v3_pair/AS49/back.png",
+      "git_blob_sha1": "7cebe12916bb43cbfd7718077b05ab1b2f7b80e5",
+      "sha256": "571f63f2ab0c3696781590a479b2bbb4bb5add18ae8f7535f9082a0b1ef688b0"
+    },
+    "left": {
+      "path": "res://assets/p3/baked_candidates/aschar_v3_pair/AS49/left.png",
+      "git_blob_sha1": "27916f3b2c99607293acb0a9e0c456a24f914e45",
+      "sha256": "cbb4292d0506344844dae8697b1cb1373432c48a44027f38c45b6f8ff84b03ae"
+    }
+  },
+  "clips": {
+    "idle_front": {
+      "row": 0,
+      "frames": 6,
+      "duration_ms": [
+        260,
+        240,
+        220,
+        80,
+        220,
+        280
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "walk_front": {
+      "row": 1,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        100,
+        110,
+        120,
+        100,
+        110
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "attack_front": {
+      "row": 2,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        110,
+        90,
+        60,
+        100,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "cast_front": {
+      "row": 3,
+      "frames": 6,
+      "duration_ms": [
+        110,
+        120,
+        130,
+        160,
+        110,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "hit_front": {
+      "row": 4,
+      "frames": 6,
+      "duration_ms": [
+        70,
+        80,
+        70,
+        90,
+        110,
+        130
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "downed_front": {
+      "row": 5,
+      "frames": 6,
+      "duration_ms": [
+        100,
+        100,
+        120,
+        130,
+        160,
+        400
+      ],
+      "loop": false,
+      "hold_last": true
+    },
+    "idle_right": {
+      "row": 0,
+      "frames": 6,
+      "duration_ms": [
+        260,
+        240,
+        220,
+        80,
+        220,
+        280
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "walk_right": {
+      "row": 1,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        100,
+        110,
+        120,
+        100,
+        110
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "attack_right": {
+      "row": 2,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        110,
+        90,
+        60,
+        100,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "cast_right": {
+      "row": 3,
+      "frames": 6,
+      "duration_ms": [
+        110,
+        120,
+        130,
+        160,
+        110,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "hit_right": {
+      "row": 4,
+      "frames": 6,
+      "duration_ms": [
+        70,
+        80,
+        70,
+        90,
+        110,
+        130
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "downed_right": {
+      "row": 5,
+      "frames": 6,
+      "duration_ms": [
+        100,
+        100,
+        120,
+        130,
+        160,
+        400
+      ],
+      "loop": false,
+      "hold_last": true
+    },
+    "idle_back": {
+      "row": 0,
+      "frames": 6,
+      "duration_ms": [
+        260,
+        240,
+        220,
+        80,
+        220,
+        280
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "walk_back": {
+      "row": 1,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        100,
+        110,
+        120,
+        100,
+        110
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "attack_back": {
+      "row": 2,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        110,
+        90,
+        60,
+        100,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "cast_back": {
+      "row": 3,
+      "frames": 6,
+      "duration_ms": [
+        110,
+        120,
+        130,
+        160,
+        110,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "hit_back": {
+      "row": 4,
+      "frames": 6,
+      "duration_ms": [
+        70,
+        80,
+        70,
+        90,
+        110,
+        130
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "downed_back": {
+      "row": 5,
+      "frames": 6,
+      "duration_ms": [
+        100,
+        100,
+        120,
+        130,
+        160,
+        400
+      ],
+      "loop": false,
+      "hold_last": true
+    },
+    "idle_left": {
+      "row": 0,
+      "frames": 6,
+      "duration_ms": [
+        260,
+        240,
+        220,
+        80,
+        220,
+        280
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "walk_left": {
+      "row": 1,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        100,
+        110,
+        120,
+        100,
+        110
+      ],
+      "loop": true,
+      "hold_last": false
+    },
+    "attack_left": {
+      "row": 2,
+      "frames": 6,
+      "duration_ms": [
+        120,
+        110,
+        90,
+        60,
+        100,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "cast_left": {
+      "row": 3,
+      "frames": 6,
+      "duration_ms": [
+        110,
+        120,
+        130,
+        160,
+        110,
+        140
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "hit_left": {
+      "row": 4,
+      "frames": 6,
+      "duration_ms": [
+        70,
+        80,
+        70,
+        90,
+        110,
+        130
+      ],
+      "loop": false,
+      "hold_last": false
+    },
+    "downed_left": {
+      "row": 5,
+      "frames": 6,
+      "duration_ms": [
+        100,
+        100,
+        120,
+        130,
+        160,
+        400
+      ],
+      "loop": false,
+      "hold_last": true
+    }
+  },
+  "limitations": [
+    "offline preview root not a native acceptance",
+    "no legacy socket substitution",
+    "source art/animation archive preserved separately",
+    "visual and engine acceptance pending"
+  ]
+}
