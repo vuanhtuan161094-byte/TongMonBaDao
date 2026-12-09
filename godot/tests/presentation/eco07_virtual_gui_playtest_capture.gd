@@ -340,12 +340,208 @@ func _capture_full_data(out: String,state: SimulationState) -> bool:
             return false
     screen.call("_bottom_action","home")
     await process_frame
+    var density: Dictionary = _seed_max_facility_density(state)
+    proof["facility_max_density"] = density
+    proof["roster"] = state.disciples.size()
+    proof["limits"] = "Isolated synthetic max-level and population fixture; jobs must pass canonical admission. Normal funded R24 mode in fixture only. One fully equipped profile, not 480 fully equipped profiles; no earned-Save or hardware acceptance."
+    var density_file := FileAccess.open(out.path_join("qa_full_data_manifest.json"),FileAccess.WRITE)
+    if density_file == null:
+        return _fail("QA FULL DATA density evidence write failed.")
+    density_file.store_string(JSON.stringify(proof,"  "))
+    density_file.close()
+    if not bool(density.get("ok",false)):
+        return _fail("QA FULL DATA setup rejected: "+JSON.stringify(density))
+    screen.call("_refresh_all")
+    await process_frame
     for entry in [[SectMapPresentation.DEST_MINE,"mine"],[SectMapPresentation.DEST_LINH_FOREST,"forest"],[SectMapPresentation.DEST_SPIRIT_FIELD,"field"],[SectMapPresentation.DEST_ALCHEMY_HALL,"alchemy"],[SectMapPresentation.DEST_FORGE,"forge"]]:
         screen.call("_open_player_building",StringName(entry[0]))
+        for _i in range(2):
+            await process_frame
         if not await _capture(out.path_join("full_facility_"+str(entry[1])+".png")):
             return false
+        var panel := screen.find_child("BuildingOperationPanel",true,false) as Control
+        if panel == null or not panel.is_visible_in_tree():
+            return _fail("Max facility panel missing: "+str(entry[1]))
+        var action_tab := panel.find_child("FacilityTab_1",true,false) as Button
+        if action_tab == null:
+            return _fail("Max facility actions missing: "+str(entry[1]))
+        action_tab.pressed.emit()
+        await process_frame
+        for section in ["production","crew","upgrade","advanced"]:
+            screen.call("_facility_actions_set",section)
+            await process_frame
+            if not await _capture(out.path_join("full_facility_%s_action_%s.png" % [str(entry[1]),section])):
+                return false
+        var status_tab := panel.find_child("FacilityTab_2",true,false) as Button
+        if status_tab == null:
+            return _fail("Max facility status missing: "+str(entry[1]))
+        status_tab.pressed.emit()
+        await process_frame
+        if not await _capture(out.path_join("full_facility_%s_status.png" % str(entry[1]))):
+            return false
     print("QA FULL DATA MANIFEST ",JSON.stringify(proof))
+    if not bool(density.get("full_jobs",false)):
+        return _fail("QA FULL DATA actual working slots incomplete: "+JSON.stringify(density))
     return true
+
+# Isolated density fixture. Synthetic level and roster values are never
+# exported; real producer admission owns every job, debit and receipt.
+func _seed_max_facility_density(state: SimulationState) -> Dictionary:
+    var poll: Timer = screen.get("runtime_poll_timer") as Timer
+    var autosave: Timer = screen.get("autosave_timer") as Timer
+    if poll != null:
+        poll.stop()
+    if autosave != null:
+        autosave.stop()
+    var system := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    var recruitment := RecruitmentSystem.new()
+    state.sect.economy_a_enabled = true
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    state.sect.economy_a_policy["sx_v55_bulk_production"] = false
+    state.sect.spirit_stones = 1000000000000
+    state.sect.hall_governance["sect_rank_index"] = 27
+    var hall: BuildingState = system.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+    if hall == null:
+        return {"ok":false,"reason":"main hall absent"}
+    hall.level = hall.max_level
+    for _attempt in range(5):
+        for house in SectResidenceSystemV1.all_houses(state):
+            if house.status == BuildingSystem.STATUS_ACTIVE:
+                house.level = house.max_level
+        SectResidenceSystemV1.refresh_capacity(state)
+        if SectResidenceSystemV1.current_limit(state) >= 480:
+            break
+        var house_result: Dictionary = SectResidenceSystemV1.construct(state,"qa_max_house_%d" % _attempt)
+        if not bool(house_result.get("ok",false)):
+            return {"ok":false,"reason":"house admission","result":house_result}
+        var built_house: BuildingState = state.buildings.get(str(house_result["building_id"]))
+        state.tick = maxi(state.tick,int(house_result["construction_finish_tick"]))
+        if not SectResidenceSystemV1.complete_due_construction(state,built_house):
+            return {"ok":false,"reason":"house completion","result":house_result}
+    SectResidenceSystemV1.refresh_capacity(state)
+    var cap: int = SectResidenceSystemV1.current_limit(state)
+    if cap != 480:
+        return {"ok":false,"reason":"canonical population capacity not 480","capacity":cap}
+    # Canonical recruitment establishes all identity/relationship/bed state;
+    # only this disposable fixture promotes recruits to the display boundary.
+    while state.disciples.size() < cap:
+        var candidate: CandidateState = recruitment.generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY)
+        if candidate == null:
+            return {"ok":false,"reason":"candidate generation rejected","roster":state.disciples.size()}
+        var accepted: Dictionary = recruitment.accept_candidate(state,candidate.id)
+        if not bool(accepted.get("ok",false)):
+            return {"ok":false,"reason":"candidate admission","result":accepted}
+        var recruit: DiscipleState = state.disciples.get(candidate.id)
+        recruit.v2_realm_progress = {}
+        var initialized: Dictionary = DiscipleRealmProgressV2.initialize(recruit,30,10,30,10)
+        if not bool(initialized.get("ok",false)):
+            return {"ok":false,"reason":"fixture progression rejected","result":initialized}
+    SectResidenceSystemV1.auto_assign_beds(state)
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    var forge: BuildingState = system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if forge == null:
+        var build_result: Dictionary = R24EarnedGear.start_build(state,StringName(ids.back()))
+        if not bool(build_result.get("ok",false)):
+            return {"ok":false,"reason":"forge construction admission","result":build_result}
+        forge = system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+        if forge == null:
+            return {"ok":false,"reason":"forge not created"}
+        state.tick = maxi(state.tick,int(build_result["finish_tick"]))
+        R24EarnedGear.process_site(state,forge)
+        if forge.status != BuildingSystem.STATUS_ACTIVE:
+            return {"ok":false,"reason":"forge construction did not complete"}
+    var kinds: Array[StringName] = [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_R24_FORGE]
+    var professions: Array[StringName] = [WorkforceSystem.PROF_MINING,WorkforceSystem.PROF_FORESTRY,WorkforceSystem.PROF_HERBALISM,WorkforceSystem.PROF_ALCHEMY,WorkforceSystem.PROF_FORGING]
+    var targets: Array[int] = [22,22,24,12,12]
+    var template_ids: Array = R24EarnedGear.templates().keys()
+    template_ids.sort()
+    var research_ids: Array[String] = []
+    for raw in template_ids:
+        var definition: Dictionary = R24EarnedGear.definition(str(raw))
+        if int(definition.get("realm",0)) == 1:
+            research_ids.append(str(raw))
+    var used: Dictionary = {}
+    var reports: Array[Dictionary] = []
+    var actual_total := 0
+    var full := true
+    for i in range(kinds.size()):
+        var site: BuildingState = system.primary_building(state,kinds[i])
+        if site == null:
+            return {"ok":false,"reason":"site missing","kind":str(kinds[i])}
+        site.level = site.max_level
+        var slots: int = system.worker_slots(site)
+        if slots != targets[i]:
+            return {"ok":false,"reason":"unexpected canonical slot count","kind":str(kinds[i]),"slots":slots}
+        if i == 2:
+            system.spirit_field_plots(state,site)
+            system.set_spirit_field_policy(state,site.id,BuildingSystem.FIELD_POLICY_FIXED,SpiritCropRegistry.CROP_THANH_LINH_THAO)
+        elif i == 3:
+            SX01PillPolicy.install_new_game(state)
+            system.set_alchemy_recipe(state,site.id,MedicineCatalogueV2.recipe_id(MedicineCatalogueV2.FAMILY_TUVI,1))
+            system.set_alchemy_recipe_enabled(state,site.id,true)
+            system.set_alchemy_quality(state,site.id,4)
+        var selected: Array[StringName] = []
+        for id in system.assigned_worker_ids(state,site):
+            if not used.has(id) and selected.size() < slots:
+                selected.append(id)
+                used[id] = true
+        for raw in ids:
+            if selected.size() >= slots:
+                break
+            var id := StringName(raw)
+            if used.has(id):
+                continue
+            var actor: DiscipleState = state.disciples[id]
+            if actor.worksite_building_id != &"":
+                continue
+            if not workforce.assign_group(state,id,site.worker_group_id):
+                continue
+            if not workforce.assign_worksite(state,id,site.id):
+                continue
+            selected.append(id)
+            used[id] = true
+        var rejections: Array[Dictionary] = []
+        var research_index := 0
+        for id in selected:
+            var actor: DiscipleState = state.disciples[id]
+            actor.profession_xp[str(professions[i])] = WorkforceSystem.P3_7_XP_LEVEL_SCALE*500.0*500.0
+            var result: Dictionary = {}
+            if i < 2:
+                result = system.perform_resource_job_step(state,actor,0.25,professions[i],1.0)
+            elif i == 2:
+                result = system.perform_spirit_field_step(state,actor,0.25)
+            elif i == 3:
+                result = system.perform_alchemy_step(state,actor,500,0.25,1.0)
+            elif research_index < research_ids.size():
+                result = R24EarnedGear.start_order(state,id,research_ids[research_index],"research")
+                research_index += 1
+            if not bool(result.get("ok",false)):
+                rejections.append({"id":str(id),"result":result})
+        var actual := 0
+        if i < 2:
+            actual = system.resource_timer_jobs(site).size()
+        elif i == 2:
+            for plot in system.spirit_field_plots(state,site):
+                if str(plot.get("status","")) == str(BuildingSystem.PLOT_GROWING):
+                    actual += 1
+        elif i == 3:
+            actual = system.alchemy_jobs(state,site).size()
+        else:
+            actual = (site.production_state.get("jobs",[]) as Array).size()
+        actual_total += actual
+        full = full and actual == slots and system.assigned_worker_ids(state,site).size() == slots
+        reports.append({"kind":str(kinds[i]),"level":site.level,"max_level":site.max_level,"slots":slots,"assigned":system.assigned_worker_ids(state,site).size(),"actual_jobs_or_growing_plots":actual,"rejections":rejections})
+    var errors: Array[String] = state.validate_invariants()
+    errors.append_array(system.validate_invariants(state))
+    errors.append_array(WarehouseSystem.new().validate_invariants(state))
+    errors.append_array(EquipmentSystem.new().validate_invariants(state))
+    var transaction_error: String = R24EarnedGear.validate_transaction_state(state)
+    if not transaction_error.is_empty():
+        errors.append(transaction_error)
+    return {"ok":errors.is_empty(),"full_jobs":full and actual_total == 92,"roster":state.disciples.size(),"population_capacity":cap,"target_jobs":92,"actual_jobs_or_growing_plots":actual_total,"profession_stress_level":500,"facilities":reports,"invariant_errors":errors}
+
 
 func _capture_all_facilities(out: String) -> bool:
     var destinations := [
