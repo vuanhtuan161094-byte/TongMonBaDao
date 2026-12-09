@@ -1,5 +1,7 @@
 # Thương Tu — complete school specialist dossier (W04 / ONE GAME)
 ## Resume — current owner scope and decisions
+**SM02 live candidate — owner 13:49 ICT.** [Mechanical sandbox and branch options](SM02-MECHANICAL-SANDBOX.md); compare SM02 vs S-FINAL in existing Studio/offline HTML. Runtime/owner numeric acceptance HOLD. Resume exact family only.
+
 **Owner reopened 2026-12-09 13:43 ICT — option B, mechanics not animation.** [SM01 — CC/multi-hit/geometry/charge/interrupt/protection candidate](SM01-MECHANICS-REFORGE.md). S-FINAL/D01–D26 remain historical baseline; numeric design not approved, no runtime grant. Resume from SM01F + relevant exact family, not full chat or export.
 
 **Owner exception 2026-12-09 11:02 ICT — TOTAL SPEAR SKILL SIMULATION:** [Existing Studio preview](SIMULATION.md), 35 families/183 exact IDs, 81 action previews, 90 modifier illustrations, 12 rare read-only. S-FINAL research still PARKED, all D01–D26/LOCK/HOLD retained. No new design/runtime authority. Actual browser visual gate OPEN.
