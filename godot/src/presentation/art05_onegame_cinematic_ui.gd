@@ -831,6 +831,52 @@ func _art05_style_content_tree(node: Node) -> void:
 const VIS_QUALITY = preload("res://src/presentation/uiux/sect_quality_visual_v1.gd")
 const VIS_EQUIPMENT = preload("res://src/presentation/uiux/sect_equipment_material_v1.gd")
 
+func _art05_reveal_popup(control: Control) -> void:
+    if not is_instance_valid(control) or not VIS_QUALITY.effects_enabled:
+        return
+    control.pivot_offset = control.size * 0.5
+    control.modulate.a = 0.0
+    var tween := control.create_tween()
+    tween.set_trans(Tween.TRANS_QUAD)
+    tween.set_ease(Tween.EASE_OUT)
+    if VIS_QUALITY.reduced_motion:
+        tween.tween_property(control, "modulate:a", 1.0, 0.10)
+        return
+    control.scale = Vector2(0.985, 0.985)
+    tween.set_parallel(true)
+    tween.tween_property(control, "modulate:a", 1.0, 0.18)
+    tween.tween_property(control, "scale", Vector2.ONE, 0.18)
+
+func _art05_skin_quick_assignment(panel: Panel) -> void:
+    panel.add_theme_stylebox_override("panel",_art05_style(ART05_DEEP,ART05_GOLD,2,16))
+    for node in panel.find_children("*","Label",true,false):
+        var label := node as Label
+        var color := ART05_WHITE
+        if label.text.begins_with("PHÂN CÔNG ·"):
+            color = ART05_GOLD
+            label.add_theme_font_size_override("font_size",22)
+        elif label.get_parent() == panel and label.position.y >= 90.0:
+            color = ART05_GOLD
+        elif label.get_parent() == panel:
+            color = ART05_MUTE
+        elif label.name.begins_with("QuickAssignStatus"):
+            color = ART05_MUTE
+        elif label.text.begins_with("MỎ KHOÁNG") or label.text.begins_with("LINH LÂM") or label.text.begins_with("LINH ĐIỀN"):
+            color = ART05_GOLD
+        label.add_theme_color_override("font_color",color)
+    for node in panel.find_children("*","Button",true,false):
+        var button := node as Button
+        var background := Color(0.045,0.145,0.15,0.98)
+        if button.name == "QuickAssignmentCancelPendingCommand":
+            background = Color(0.30,0.105,0.12,0.98)
+        button.add_theme_color_override("font_color",ART05_WHITE)
+        button.add_theme_color_override("font_hover_color",ART05_GOLD)
+        button.add_theme_color_override("font_disabled_color",ART05_MUTE)
+        button.add_theme_stylebox_override("normal",_art05_style(background,ART05_MUTE,1,8))
+        button.add_theme_stylebox_override("hover",_art05_style(background.lightened(0.10),ART05_GOLD,2,8))
+        button.add_theme_stylebox_override("pressed",_art05_style(background.darkened(0.10),ART05_GOLD,2,8))
+        button.add_theme_stylebox_override("disabled",_art05_style(Color(0.085,0.12,0.12,0.92),ART05_MUTE.darkened(0.18),1,8))
+
 func _refresh_disciple_summary_content() -> void:
     super._refresh_disciple_summary_content()
     if disciple_summary_panel == null or state == null or not state.disciples.has(selected_id):
@@ -930,7 +976,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     var toggle := Button.new()
     toggle.name = "VISReducedMotionToggle"
     toggle.text = "HIỆU ỨNG: %s" % VIS_QUALITY.mode_label()
-    toggle.tooltip_text = "Chỉ giảm hiệu ứng phẩm chất; không thay đổi kỹ năng, thông số hoặc Save."
+    toggle.tooltip_text = "Điều chỉnh hiệu ứng phẩm chất và chuyển cảnh hồ sơ; không thay đổi kỹ năng, thông số hoặc Save."
     toggle.position = Vector2(244,12)
     toggle.size = Vector2(158,44)
     toggle.add_theme_font_size_override("font_size",12)
@@ -940,6 +986,16 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     panel.add_child(toggle)
     if tab_name == "Trang bị":
         VIS_EQUIPMENT.apply_profile(panel, state.disciples[disciple_id] as DiscipleState, state)
+    _art05_reveal_popup(panel)
+
+func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_origin: bool = false, feedback_message: String = "") -> void:
+    super._open_disciple_quick_assignment(disciple_id,preserve_summary_origin,feedback_message)
+    if popup_layer == null:
+        return
+    var panel := popup_layer.get_node_or_null("DiscipleQuickAssignment") as Control
+    if panel != null:
+        _art05_skin_quick_assignment(panel as Panel)
+        _art05_reveal_popup(panel)
 
 func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     # Actual 1280x720 profile capture showed the old parchment shell breaking
@@ -1973,6 +2029,7 @@ func _aschar_open_school_skills(disciple_id: StringName) -> void:
     screen.close_requested.connect(Callable(self,"_aschar_close_school_skills").bind(disciple_id))
     popup_layer.add_child(screen)
     _aschar_school_screen = screen
+    _art05_reveal_popup(screen)
 
 func _aschar_close_school_skills(disciple_id: StringName) -> void:
     _aschar_school_screen = null
