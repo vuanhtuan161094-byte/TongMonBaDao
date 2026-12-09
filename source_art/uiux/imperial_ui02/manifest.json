@@ -1,0 +1,1949 @@
+{
+  "version": 1,
+  "scope": "IMPERIAL UI02 source extraction, offline candidate; combat VFX HOLD",
+  "source_format": "owner-attached WebP, not original PNG bytes",
+  "alpha_policy": "Preserve source alpha above 3; clear alpha 0..3 and associated invisible RGB only; do not use RGB chroma key. For VFX preserve soft alpha and feather only low-alpha crop boundary pixels. 4 px transparent padding.",
+  "sources": {
+    "ui": {
+      "path": "source_art/uiux/imperial_ui02/ui.webp",
+      "original_name": "Xianxia Jade UI Ornament Set-3.webp",
+      "size": [
+        1261,
+        1247
+      ],
+      "sha256": "55c89fca7ea350e7f1eb307d24648e33c5f8d59eefb39bcb4986f564a360b4cb",
+      "bytes": 582216
+    },
+    "resources": {
+      "path": "source_art/uiux/imperial_ui02/resources.webp",
+      "original_name": "Jade Ink Xianxia Resource Atlas-1.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "f1a31261f379879489ec2fc19eae72d9ae9c7a849190d2ecfb543084687b78af",
+      "bytes": 840154
+    },
+    "facilities": {
+      "path": "source_art/uiux/imperial_ui02/facilities.webp",
+      "original_name": "Xianxia Sect Icon Collection-2.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "cb0e478af5ff5f464db3fbb5764ed16b6c52c9d79047f4afaa381e8187e2a728",
+      "bytes": 1068376
+    },
+    "vfx": {
+      "path": "source_art/uiux/imperial_ui02/vfx.webp",
+      "original_name": "Xianxia VFX Element Sheet-4.webp",
+      "size": [
+        1261,
+        1247
+      ],
+      "sha256": "edac4228621eb7de43ad2d70d0ea50ec9e71b612f79a406f5fe91a4de7f24914",
+      "bytes": 1064310
+    },
+    "logo": {
+      "path": "source_art/uiux/imperial_ui02/logo.webp",
+      "original_name": "Tông Môn Bá Đạo Jade Emblem-5.webp",
+      "size": [
+        2048,
+        682
+      ],
+      "sha256": "22c51a69016dc5b63a92408188840cba58d4e6e0459298995e0b4924004b4766",
+      "bytes": 489618
+    }
+  },
+  "assets": [
+    {
+      "id": "facilities.alchemy",
+      "path": "godot/art/uiux/imperial_ui02/facilities/alchemy.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        636,
+        315,
+        938,
+        628
+      ],
+      "size": [
+        310,
+        321
+      ],
+      "alpha_bbox": [
+        10,
+        4,
+        306,
+        315
+      ],
+      "alpha_nonzero": 64456,
+      "alpha_partial": 64456,
+      "sha256": "3bf75a706d5501fe9335fdea374647fbd649eec1c477fcb54247b46067cc758a",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.body_training",
+      "path": "godot/art/uiux/imperial_ui02/facilities/body_training.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        0,
+        324,
+        317,
+        629
+      ],
+      "size": [
+        325,
+        313
+      ],
+      "alpha_bbox": [
+        4,
+        15,
+        312,
+        303
+      ],
+      "alpha_nonzero": 65622,
+      "alpha_partial": 65617,
+      "sha256": "67a63ffbe49d2b9f4a88e9de457825a3f9336447d7397520ff70c7bd3294becf",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.cultivation_altar",
+      "path": "godot/art/uiux/imperial_ui02/facilities/cultivation_altar.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        940,
+        14,
+        1254,
+        318
+      ],
+      "size": [
+        322,
+        312
+      ],
+      "alpha_bbox": [
+        7,
+        18,
+        307,
+        298
+      ],
+      "alpha_nonzero": 61509,
+      "alpha_partial": 61505,
+      "sha256": "8e7e884840365502427983da1a7cca4bdb7ae5a269577ccf5977ec7386fc682a",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.disciple",
+      "path": "godot/art/uiux/imperial_ui02/facilities/disciple.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        317,
+        938,
+        626,
+        1247
+      ],
+      "size": [
+        317,
+        317
+      ],
+      "alpha_bbox": [
+        4,
+        12,
+        313,
+        306
+      ],
+      "alpha_nonzero": 70086,
+      "alpha_partial": 70086,
+      "sha256": "59e6c9906932618be2b2b493cf0cd6f6981d7af5d017e2c094a484c23aa0b2f0",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.disciple_residence",
+      "path": "godot/art/uiux/imperial_ui02/facilities/disciple_residence.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        313,
+        26,
+        629,
+        316
+      ],
+      "size": [
+        324,
+        298
+      ],
+      "alpha_bbox": [
+        4,
+        17,
+        313,
+        290
+      ],
+      "alpha_nonzero": 61340,
+      "alpha_partial": 61336,
+      "sha256": "63914682f373500a657ca19cb93995ba4e47b1fe7185857efab6e4985f650f3f",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.field",
+      "path": "godot/art/uiux/imperial_ui02/facilities/field.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        626,
+        636,
+        943,
+        936
+      ],
+      "size": [
+        325,
+        308
+      ],
+      "alpha_bbox": [
+        4,
+        14,
+        321,
+        304
+      ],
+      "alpha_nonzero": 69738,
+      "alpha_partial": 69738,
+      "sha256": "4275e193668a688dfc069179631645d79898abaf6cd601452cde53d901f2fb3c",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.forest",
+      "path": "godot/art/uiux/imperial_ui02/facilities/forest.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        317,
+        623,
+        626,
+        935
+      ],
+      "size": [
+        317,
+        320
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        313,
+        314
+      ],
+      "alpha_nonzero": 74291,
+      "alpha_partial": 74287,
+      "sha256": "3cdeff5da1c9f1da6e059eae10bad9221f7d1967568122fc038d74bce24e3d2b",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.forge",
+      "path": "godot/art/uiux/imperial_ui02/facilities/forge.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        941,
+        317,
+        1254,
+        627
+      ],
+      "size": [
+        321,
+        318
+      ],
+      "alpha_bbox": [
+        6,
+        13,
+        316,
+        302
+      ],
+      "alpha_nonzero": 63043,
+      "alpha_partial": 63036,
+      "sha256": "7898a9ca7e6d079a7df6f3f2152f9f5e3f790fd86093380245f33f3fba473ccd",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.main_hall",
+      "path": "godot/art/uiux/imperial_ui02/facilities/main_hall.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        0,
+        4,
+        312,
+        318
+      ],
+      "size": [
+        320,
+        322
+      ],
+      "alpha_bbox": [
+        4,
+        15,
+        316,
+        312
+      ],
+      "alpha_nonzero": 66197,
+      "alpha_partial": 66197,
+      "sha256": "e1fd7ec8bf797f331bbcbbf4bc8a9cbebe8d0d8433cd08c1b0414738cee83bce",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.medicine_hall",
+      "path": "godot/art/uiux/imperial_ui02/facilities/medicine_hall.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        317,
+        320,
+        630,
+        629
+      ],
+      "size": [
+        321,
+        317
+      ],
+      "alpha_bbox": [
+        7,
+        15,
+        311,
+        313
+      ],
+      "alpha_nonzero": 68478,
+      "alpha_partial": 68477,
+      "sha256": "7871048e700e0e99efc20ac4d49b9a4ee0cb8a9167f0e8f8b3fc71cd7315a60b",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.mine",
+      "path": "godot/art/uiux/imperial_ui02/facilities/mine.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        0,
+        628,
+        317,
+        938
+      ],
+      "size": [
+        325,
+        318
+      ],
+      "alpha_bbox": [
+        4,
+        12,
+        321,
+        308
+      ],
+      "alpha_nonzero": 68594,
+      "alpha_partial": 68590,
+      "sha256": "9740a40abc09f96015e5240347c09966522493945502b7961d13e6a14022a36e",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.pve",
+      "path": "godot/art/uiux/imperial_ui02/facilities/pve.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        940,
+        935,
+        1254,
+        1251
+      ],
+      "size": [
+        322,
+        324
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        311,
+        307
+      ],
+      "alpha_nonzero": 70049,
+      "alpha_partial": 70049,
+      "sha256": "38ff9753c0c8f9c72aa31e9c766a41cfec08e55fbb082ef54103f9cfbae37acc",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.recruitment_altar",
+      "path": "godot/art/uiux/imperial_ui02/facilities/recruitment_altar.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        630,
+        0,
+        940,
+        318
+      ],
+      "size": [
+        318,
+        326
+      ],
+      "alpha_bbox": [
+        11,
+        15,
+        307,
+        322
+      ],
+      "alpha_nonzero": 63385,
+      "alpha_partial": 63385,
+      "sha256": "01001e3186bc9e2c484ff5da0a7379152cfcea8f662bce019032152e5001e44a",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.sect_gate",
+      "path": "godot/art/uiux/imperial_ui02/facilities/sect_gate.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        0,
+        940,
+        316,
+        1254
+      ],
+      "size": [
+        324,
+        322
+      ],
+      "alpha_bbox": [
+        4,
+        15,
+        320,
+        305
+      ],
+      "alpha_nonzero": 69375,
+      "alpha_partial": 69373,
+      "sha256": "af09fccfc2a2fa2844e311e1a9dcdd9196f4324f59e817f4c3338b22d23591cc",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.warehouse",
+      "path": "godot/art/uiux/imperial_ui02/facilities/warehouse.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        944,
+        622,
+        1254,
+        938
+      ],
+      "size": [
+        318,
+        324
+      ],
+      "alpha_bbox": [
+        4,
+        10,
+        307,
+        320
+      ],
+      "alpha_nonzero": 60322,
+      "alpha_partial": 60316,
+      "sha256": "6f4040bb183619ca31c9645aa2c220068d5e48eaf889d903294d125902be20b0",
+      "kind": "source_crop"
+    },
+    {
+      "id": "facilities.world_map",
+      "path": "godot/art/uiux/imperial_ui02/facilities/world_map.png",
+      "source": "facilities",
+      "source_rect_xyxy": [
+        626,
+        949,
+        940,
+        1254
+      ],
+      "size": [
+        322,
+        313
+      ],
+      "alpha_bbox": [
+        4,
+        16,
+        318,
+        294
+      ],
+      "alpha_nonzero": 60539,
+      "alpha_partial": 60507,
+      "sha256": "9cadceab9fadaa7bb4ba1633d9477024984fe6d1c0959c643931582202975733",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.blue_orb",
+      "path": "godot/art/uiux/imperial_ui02/resources/blue_orb.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        0,
+        635,
+        320,
+        925
+      ],
+      "size": [
+        328,
+        298
+      ],
+      "alpha_bbox": [
+        14,
+        17,
+        310,
+        283
+      ],
+      "alpha_nonzero": 51348,
+      "alpha_partial": 51341,
+      "sha256": "a3adac17037d8b57e8a403885642f3b316db1618b6099efa6cbe82388840ed98",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.body_orb",
+      "path": "godot/art/uiux/imperial_ui02/resources/body_orb.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        631,
+        631,
+        948,
+        923
+      ],
+      "size": [
+        325,
+        300
+      ],
+      "alpha_bbox": [
+        13,
+        15,
+        312,
+        285
+      ],
+      "alpha_nonzero": 55765,
+      "alpha_partial": 55748,
+      "sha256": "64bb95474df255f82af1c60d6ef8aa90b00663fd2ce0bb6b9e3f298802baed8c",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.cargo",
+      "path": "godot/art/uiux/imperial_ui02/resources/cargo.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        938,
+        942,
+        1254,
+        1245
+      ],
+      "size": [
+        324,
+        311
+      ],
+      "alpha_bbox": [
+        9,
+        13,
+        314,
+        291
+      ],
+      "alpha_nonzero": 65486,
+      "alpha_partial": 65452,
+      "sha256": "3dea8e1c1200d7d898dd111bc01adb17fb3348fbe7f2cf2221dff65c17a7c865",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.dark_ore",
+      "path": "godot/art/uiux/imperial_ui02/resources/dark_ore.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        939,
+        24,
+        1254,
+        308
+      ],
+      "size": [
+        323,
+        292
+      ],
+      "alpha_bbox": [
+        12,
+        17,
+        319,
+        275
+      ],
+      "alpha_nonzero": 44910,
+      "alpha_partial": 44901,
+      "sha256": "702c412a96aeede0a3df7149b63b82863228fc4bbba8e14cc28ce09ffc4f2032",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.disciple_token",
+      "path": "godot/art/uiux/imperial_ui02/resources/disciple_token.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        960,
+        620,
+        1254,
+        932
+      ],
+      "size": [
+        302,
+        320
+      ],
+      "alpha_bbox": [
+        15,
+        15,
+        286,
+        303
+      ],
+      "alpha_nonzero": 48482,
+      "alpha_partial": 48468,
+      "sha256": "ab4e5602a4d675044d028ce981aa9538b3ec36b2b9ad26ed162690a770e1a845",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.fire_core",
+      "path": "godot/art/uiux/imperial_ui02/resources/fire_core.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        630,
+        324,
+        938,
+        618
+      ],
+      "size": [
+        316,
+        302
+      ],
+      "alpha_bbox": [
+        13,
+        17,
+        298,
+        286
+      ],
+      "alpha_nonzero": 48686,
+      "alpha_partial": 48677,
+      "sha256": "5f4f9a2e2883bbda944a474539d0aab1d1bfcaaadac3938f0548baa240e0c1ef",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.gold_orb",
+      "path": "godot/art/uiux/imperial_ui02/resources/gold_orb.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        329,
+        624,
+        628,
+        926
+      ],
+      "size": [
+        307,
+        310
+      ],
+      "alpha_bbox": [
+        14,
+        16,
+        298,
+        289
+      ],
+      "alpha_nonzero": 53291,
+      "alpha_partial": 53270,
+      "sha256": "19b3f55e7d4b29721504832e6914b2ba41bb045ae118197d629e2f767cb3fdc6",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.herb",
+      "path": "godot/art/uiux/imperial_ui02/resources/herb.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        0,
+        316,
+        325,
+        625
+      ],
+      "size": [
+        333,
+        317
+      ],
+      "alpha_bbox": [
+        12,
+        14,
+        320,
+        301
+      ],
+      "alpha_nonzero": 44236,
+      "alpha_partial": 44221,
+      "sha256": "0b6d358295e1e0b5a4648a0bf6b05fb2ce4611b13526e0be97d2c56ede0cc668",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.jade_pills",
+      "path": "godot/art/uiux/imperial_ui02/resources/jade_pills.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        946,
+        326,
+        1254,
+        617
+      ],
+      "size": [
+        316,
+        299
+      ],
+      "alpha_bbox": [
+        15,
+        18,
+        296,
+        281
+      ],
+      "alpha_nonzero": 48425,
+      "alpha_partial": 48418,
+      "sha256": "7ca6dfa24725e32c4fb7f6cd52003952be99b67fb38991cc41d3527b70098d9e",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.ling_stone",
+      "path": "godot/art/uiux/imperial_ui02/resources/ling_stone.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        0,
+        0,
+        318,
+        311
+      ],
+      "size": [
+        326,
+        319
+      ],
+      "alpha_bbox": [
+        11,
+        15,
+        314,
+        308
+      ],
+      "alpha_nonzero": 51898,
+      "alpha_partial": 51883,
+      "sha256": "c56bf6028e0d873d4e6ef8818c3e1384a6db132f78a86981a1f239d4d9dbcd10",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.manual",
+      "path": "godot/art/uiux/imperial_ui02/resources/manual.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        310,
+        944,
+        628,
+        1254
+      ],
+      "size": [
+        326,
+        318
+      ],
+      "alpha_bbox": [
+        4,
+        18,
+        314,
+        298
+      ],
+      "alpha_nonzero": 62475,
+      "alpha_partial": 62426,
+      "sha256": "6425be84f5b4aa9b8bc0db6ff77f113e6da0b658bf2400044d82fee3bf62c0af",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.ore",
+      "path": "godot/art/uiux/imperial_ui02/resources/ore.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        626,
+        43,
+        936,
+        293
+      ],
+      "size": [
+        318,
+        258
+      ],
+      "alpha_bbox": [
+        13,
+        19,
+        302,
+        244
+      ],
+      "alpha_nonzero": 42441,
+      "alpha_partial": 42413,
+      "sha256": "d1be6829d8ed9db21d5cb7e0db92fb47310379901be990fb8e0f7ac3a43ab312",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.spirit_flask",
+      "path": "godot/art/uiux/imperial_ui02/resources/spirit_flask.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        329,
+        314,
+        627,
+        613
+      ],
+      "size": [
+        306,
+        307
+      ],
+      "alpha_bbox": [
+        14,
+        13,
+        293,
+        291
+      ],
+      "alpha_nonzero": 46843,
+      "alpha_partial": 46834,
+      "sha256": "cea9f05df0453409ba1f29173a7d601ff5c92d1d119e4005e5c13bb92e5a22b6",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.spirit_wood",
+      "path": "godot/art/uiux/imperial_ui02/resources/spirit_wood.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        320,
+        10,
+        625,
+        313
+      ],
+      "size": [
+        313,
+        311
+      ],
+      "alpha_bbox": [
+        12,
+        15,
+        301,
+        297
+      ],
+      "alpha_nonzero": 53031,
+      "alpha_partial": 53002,
+      "sha256": "053d2d5c1f8c053a2e84ab9f38f93bdbb844b825a6446e390fab8c64f5d817bd",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.sword",
+      "path": "godot/art/uiux/imperial_ui02/resources/sword.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        627,
+        921,
+        938,
+        1254
+      ],
+      "size": [
+        319,
+        341
+      ],
+      "alpha_bbox": [
+        10,
+        17,
+        308,
+        320
+      ],
+      "alpha_nonzero": 52047,
+      "alpha_partial": 52040,
+      "sha256": "2a0f951f7d79715bd35ec5d0df3d250f80ec0304db918af764a48b64affb4a62",
+      "kind": "source_crop"
+    },
+    {
+      "id": "resources.talisman",
+      "path": "godot/art/uiux/imperial_ui02/resources/talisman.png",
+      "source": "resources",
+      "source_rect_xyxy": [
+        0,
+        936,
+        310,
+        1250
+      ],
+      "size": [
+        318,
+        322
+      ],
+      "alpha_bbox": [
+        4,
+        14,
+        314,
+        302
+      ],
+      "alpha_nonzero": 50545,
+      "alpha_partial": 50528,
+      "sha256": "eef3517d52485199429fcdcaada1b5ff304c717e3ee564154caa39c1f9c61f5b",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.active_tab",
+      "path": "godot/art/uiux/imperial_ui02/ui/active_tab.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        660,
+        432,
+        944,
+        593
+      ],
+      "size": [
+        292,
+        169
+      ],
+      "alpha_bbox": [
+        4,
+        12,
+        281,
+        155
+      ],
+      "alpha_nonzero": 28475,
+      "alpha_partial": 28470,
+      "sha256": "8189f5de94529bbbaf84ba11ff88d91f4c05eacf4b4a813c1a73b72dbf78ddac",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.cloud_corner",
+      "path": "godot/art/uiux/imperial_ui02/ui/cloud_corner.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        0,
+        920,
+        323,
+        1240
+      ],
+      "size": [
+        331,
+        328
+      ],
+      "alpha_bbox": [
+        12,
+        13,
+        313,
+        308
+      ],
+      "alpha_nonzero": 29412,
+      "alpha_partial": 29383,
+      "sha256": "bd7454611c875641f90453bf85abd4906961c730084b71885df8873e7493331d",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.gold_button",
+      "path": "godot/art/uiux/imperial_ui02/ui/gold_button.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        0,
+        455,
+        355,
+        595
+      ],
+      "size": [
+        363,
+        148
+      ],
+      "alpha_bbox": [
+        11,
+        14,
+        359,
+        132
+      ],
+      "alpha_nonzero": 33077,
+      "alpha_partial": 33064,
+      "sha256": "cafe9c533c9a405de16ff58e7a1c3721d973d73c7f722bb16113690ae99234d2",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.gold_corner",
+      "path": "godot/art/uiux/imperial_ui02/ui/gold_corner.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        342,
+        919,
+        623,
+        1208
+      ],
+      "size": [
+        289,
+        297
+      ],
+      "alpha_bbox": [
+        16,
+        14,
+        279,
+        282
+      ],
+      "alpha_nonzero": 22370,
+      "alpha_partial": 22348,
+      "sha256": "d6126ffb0b51cfa5bb90d9bf88b848ae6eb794d91b714ea9c77391006a9230a8",
+      "kind": "source_crop",
+      "note": "Exclude unrelated adjacent divider fragment in overlapping crop."
+    },
+    {
+      "id": "ui.inactive_tab",
+      "path": "godot/art/uiux/imperial_ui02/ui/inactive_tab.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        958,
+        461,
+        1261,
+        590
+      ],
+      "size": [
+        311,
+        137
+      ],
+      "alpha_bbox": [
+        15,
+        15,
+        292,
+        126
+      ],
+      "alpha_nonzero": 26075,
+      "alpha_partial": 26068,
+      "sha256": "32f96749d4fbfa8149f1790662abd627dfeb42140eb2b9c9b3225885c8fa9b68",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.jade_button",
+      "path": "godot/art/uiux/imperial_ui02/ui/jade_button.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        355,
+        467,
+        663,
+        585
+      ],
+      "size": [
+        316,
+        126
+      ],
+      "alpha_bbox": [
+        4,
+        12,
+        312,
+        111
+      ],
+      "alpha_nonzero": 24160,
+      "alpha_partial": 24153,
+      "sha256": "eca39db5ad1bde496b273641fef905de91fd76d51b0122960de826ebab41affc",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.jade_panel",
+      "path": "godot/art/uiux/imperial_ui02/ui/jade_panel.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        335,
+        48,
+        645,
+        323
+      ],
+      "size": [
+        318,
+        283
+      ],
+      "alpha_bbox": [
+        7,
+        20,
+        311,
+        268
+      ],
+      "alpha_nonzero": 64231,
+      "alpha_partial": 64109,
+      "sha256": "9ce4fc2e4165704dfbc46deb28c664236d6b7a1fbc4e4d8ba00e4e893e4a7bdf",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.logo",
+      "path": "godot/art/uiux/imperial_ui02/ui/logo.png",
+      "source": "logo",
+      "source_rect_xyxy": [
+        0,
+        0,
+        2048,
+        682
+      ],
+      "size": [
+        2056,
+        690
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        2052,
+        686
+      ],
+      "alpha_nonzero": 786893,
+      "alpha_partial": 786893,
+      "sha256": "b0b53745e6932e356c65c670110ab9fe96d00b4b217903ff5b0fbe3a740120a8",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.lotus_divider",
+      "path": "godot/art/uiux/imperial_ui02/ui/lotus_divider.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        595,
+        997,
+        1000,
+        1124
+      ],
+      "size": [
+        413,
+        135
+      ],
+      "alpha_bbox": [
+        14,
+        16,
+        401,
+        116
+      ],
+      "alpha_nonzero": 9610,
+      "alpha_partial": 9608,
+      "sha256": "d052dd08f6d4852d2b985645e2d23b6df76f832c20c0e819e96bb54df7eb476a",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.parchment_panel",
+      "path": "godot/art/uiux/imperial_ui02/ui/parchment_panel.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        646,
+        83,
+        964,
+        323
+      ],
+      "size": [
+        326,
+        248
+      ],
+      "alpha_bbox": [
+        10,
+        14,
+        317,
+        234
+      ],
+      "alpha_nonzero": 62320,
+      "alpha_partial": 62299,
+      "sha256": "bc0cfb55c9fb51eb03758bca229cd8c074490bcd2f6b1cac3956e72a72e73f77",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.portrait_ring",
+      "path": "godot/art/uiux/imperial_ui02/ui/portrait_ring.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        965,
+        18,
+        1261,
+        412
+      ],
+      "size": [
+        304,
+        402
+      ],
+      "alpha_bbox": [
+        11,
+        19,
+        291,
+        387
+      ],
+      "alpha_nonzero": 35077,
+      "alpha_partial": 35014,
+      "sha256": "d2a7b5250631b7926ee9ce44dc62d9b4bb4a14a4cc5f83e706521ae5b02a0b01",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.progress_painted_reference",
+      "path": "godot/art/uiux/imperial_ui02/ui/progress_painted_reference.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        361,
+        686,
+        730,
+        820
+      ],
+      "size": [
+        377,
+        142
+      ],
+      "alpha_bbox": [
+        4,
+        16,
+        373,
+        127
+      ],
+      "alpha_nonzero": 26284,
+      "alpha_partial": 26276,
+      "sha256": "0fb78db2e3553cc8e4d508089499f41e3c4c35262952f00776885d405d0c2e14",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.red_badge",
+      "path": "godot/art/uiux/imperial_ui02/ui/red_badge.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        1000,
+        951,
+        1208,
+        1186
+      ],
+      "size": [
+        216,
+        243
+      ],
+      "alpha_bbox": [
+        10,
+        15,
+        200,
+        227
+      ],
+      "alpha_nonzero": 21332,
+      "alpha_partial": 21321,
+      "sha256": "70c2272c75a5d29e58946de170e6fdc3602097cfcc811916657737181fbd6fc4",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.resource_pill",
+      "path": "godot/art/uiux/imperial_ui02/ui/resource_pill.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        0,
+        677,
+        361,
+        831
+      ],
+      "size": [
+        369,
+        162
+      ],
+      "alpha_bbox": [
+        9,
+        13,
+        365,
+        147
+      ],
+      "alpha_nonzero": 33397,
+      "alpha_partial": 33383,
+      "sha256": "f308c3f94f623881ba4f729399deef0e92461c6a4bd0f14b0dbe94f7da4beecd",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.sect_emblem",
+      "path": "godot/art/uiux/imperial_ui02/ui/sect_emblem.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        0,
+        0,
+        336,
+        418
+      ],
+      "size": [
+        344,
+        426
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        336,
+        410
+      ],
+      "alpha_nonzero": 69511,
+      "alpha_partial": 69491,
+      "sha256": "0f8e1a82080b1a11a914095b4dbd1f6e520ec163e3433b5674a4379c3b1f0e8a",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.square_slot",
+      "path": "godot/art/uiux/imperial_ui02/ui/square_slot.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        728,
+        651,
+        927,
+        856
+      ],
+      "size": [
+        207,
+        213
+      ],
+      "alpha_bbox": [
+        4,
+        17,
+        196,
+        197
+      ],
+      "alpha_nonzero": 32453,
+      "alpha_partial": 32444,
+      "sha256": "0c068f31cc71ed607e752f523acaba4ac3e2603bd8074401ee83de83360aa217",
+      "kind": "source_crop"
+    },
+    {
+      "id": "ui.tooltip",
+      "path": "godot/art/uiux/imperial_ui02/ui/tooltip.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        928,
+        646,
+        1261,
+        841
+      ],
+      "size": [
+        341,
+        203
+      ],
+      "alpha_bbox": [
+        12,
+        16,
+        327,
+        186
+      ],
+      "alpha_nonzero": 43755,
+      "alpha_partial": 43725,
+      "sha256": "dbe354d11def490277d3dbbc84e6bb1cc1b6cd10fdd9ed3c2200991fcf25753a",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.achievement_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/achievement_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        947,
+        913,
+        1261,
+        1247
+      ],
+      "size": [
+        322,
+        342
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        317,
+        337
+      ],
+      "alpha_nonzero": 90488,
+      "alpha_partial": 90488,
+      "sha256": "a51f11b9cc5db353b647ff4ef942d52a7fb4d207a1d1a27193171754b77a4f14",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.alchemy_smoke_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/alchemy_smoke_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        18,
+        310,
+        301,
+        635
+      ],
+      "size": [
+        291,
+        333
+      ],
+      "alpha_bbox": [
+        15,
+        5,
+        285,
+        328
+      ],
+      "alpha_nonzero": 66513,
+      "alpha_partial": 66513,
+      "sha256": "84bec4d7ec35c46dfa6031753db232547cec45ea59618bca0cf5a0c1aced4236",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.clouds",
+      "path": "godot/art/uiux/imperial_ui02/vfx/clouds.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        311,
+        630,
+        629,
+        916
+      ],
+      "size": [
+        326,
+        294
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        321,
+        289
+      ],
+      "alpha_nonzero": 83410,
+      "alpha_partial": 83410,
+      "sha256": "7c34083e67ce732ebed05821c88bf92f1094ed1d6f05ffd23344b6850994cf57",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.forge_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/forge_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        310,
+        322,
+        628,
+        635
+      ],
+      "size": [
+        326,
+        321
+      ],
+      "alpha_bbox": [
+        10,
+        5,
+        321,
+        316
+      ],
+      "alpha_nonzero": 73486,
+      "alpha_partial": 73486,
+      "sha256": "4245e700ec3a5308cf7c76f031a6755ef193d98334ec51c3461026aebb9dcc5e",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.formation",
+      "path": "godot/art/uiux/imperial_ui02/vfx/formation.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        322,
+        0,
+        639,
+        314
+      ],
+      "size": [
+        325,
+        322
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        320,
+        317
+      ],
+      "alpha_nonzero": 82330,
+      "alpha_partial": 82330,
+      "sha256": "fe8fa782d7a6468cb2cded097fbcf497d7c1a66c0be61730b1b1549630199a69",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.gold_wisp",
+      "path": "godot/art/uiux/imperial_ui02/vfx/gold_wisp.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        948,
+        23,
+        1261,
+        310
+      ],
+      "size": [
+        321,
+        295
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        316,
+        290
+      ],
+      "alpha_nonzero": 74378,
+      "alpha_partial": 74378,
+      "sha256": "80679c671b407943bd103dc97aa8125a288dee70dcb9998da4f33b2099cd6d24",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.harvest_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/harvest_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        0,
+        938,
+        314,
+        1240
+      ],
+      "size": [
+        322,
+        310
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        317,
+        305
+      ],
+      "alpha_nonzero": 79314,
+      "alpha_partial": 79312,
+      "sha256": "fc095eab754cafdd2c0dca0a780fc375c1d9d1ac82df40f7ecbc431bc7d413d2",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.jade_flow",
+      "path": "godot/art/uiux/imperial_ui02/vfx/jade_flow.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        639,
+        0,
+        941,
+        302
+      ],
+      "size": [
+        310,
+        310
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        305,
+        305
+      ],
+      "alpha_nonzero": 73229,
+      "alpha_partial": 73229,
+      "sha256": "c924fb88ba9a01f781200c363753b2969f1cb98672981b3874dbff3ed02e572b",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.mine_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/mine_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        946,
+        305,
+        1261,
+        631
+      ],
+      "size": [
+        323,
+        334
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        318,
+        323
+      ],
+      "alpha_nonzero": 82115,
+      "alpha_partial": 82115,
+      "sha256": "5a49d259442d9560064721360663bf9aa42b5d7ca7e0771278de3f2b84144263",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.mountain_mist",
+      "path": "godot/art/uiux/imperial_ui02/vfx/mountain_mist.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        629,
+        631,
+        947,
+        916
+      ],
+      "size": [
+        326,
+        293
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        321,
+        288
+      ],
+      "alpha_nonzero": 81816,
+      "alpha_partial": 81816,
+      "sha256": "cafc059d143aa36db9a6df3517fd91ed1adbe38c4cd3613f5eff96c8ddbaffb7",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.petals_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/petals_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        0,
+        630,
+        311,
+        916
+      ],
+      "size": [
+        319,
+        294
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        314,
+        289
+      ],
+      "alpha_nonzero": 80297,
+      "alpha_partial": 80297,
+      "sha256": "e0a50444d123242507f59ba77bf4eaa9a854fafa306a148732d1d1c15d468cf6",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.pill_completion_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/pill_completion_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        630,
+        305,
+        949,
+        635
+      ],
+      "size": [
+        327,
+        338
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        322,
+        333
+      ],
+      "alpha_nonzero": 83331,
+      "alpha_partial": 83331,
+      "sha256": "01e9068b87eddcdd57680b88bb387148d6aad9164570d787ac62017b6746a974",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.reward_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/reward_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        315,
+        918,
+        620,
+        1247
+      ],
+      "size": [
+        313,
+        337
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        308,
+        332
+      ],
+      "alpha_nonzero": 79637,
+      "alpha_partial": 79637,
+      "sha256": "2b22681789b31fd74a13f5e99b49ec37d51789834fa0eaa48e658419a77cab63",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.selection_ring",
+      "path": "godot/art/uiux/imperial_ui02/vfx/selection_ring.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        0,
+        0,
+        322,
+        314
+      ],
+      "size": [
+        330,
+        322
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        325,
+        317
+      ],
+      "alpha_nonzero": 70500,
+      "alpha_partial": 70500,
+      "sha256": "e03b67dcc6dd375ac68012f3b213a2e529cb4da8b67dd5ef6aa16c05c535cb1d",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.upgrade_composite",
+      "path": "godot/art/uiux/imperial_ui02/vfx/upgrade_composite.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        622,
+        913,
+        947,
+        1247
+      ],
+      "size": [
+        333,
+        342
+      ],
+      "alpha_bbox": [
+        5,
+        5,
+        328,
+        337
+      ],
+      "alpha_nonzero": 90813,
+      "alpha_partial": 90813,
+      "sha256": "add3c632a4075ac7bc7253516aeae461c4623474eee44a80e022c30b43429450",
+      "kind": "source_crop"
+    },
+    {
+      "id": "vfx.water_reflection",
+      "path": "godot/art/uiux/imperial_ui02/vfx/water_reflection.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        947,
+        646,
+        1261,
+        916
+      ],
+      "size": [
+        322,
+        278
+      ],
+      "alpha_bbox": [
+        5,
+        17,
+        317,
+        273
+      ],
+      "alpha_nonzero": 68558,
+      "alpha_partial": 68558,
+      "sha256": "f1f59dc9f2d284e559f51197e5fba05450fb498da9dddc2478a16691a02001b9",
+      "kind": "source_crop"
+    }
+  ],
+  "derived": [
+    {
+      "id": "layers.alchemy_smoke",
+      "path": "godot/art/uiux/imperial_ui02/layers/alchemy_smoke.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        36,
+        314,
+        282,
+        470
+      ],
+      "size": [
+        254,
+        164
+      ],
+      "alpha_bbox": [
+        15,
+        4,
+        249,
+        159
+      ],
+      "alpha_nonzero": 30429,
+      "alpha_partial": 30429,
+      "sha256": "38bc29567a6cf901da61cb97c6e3cd0386f6adb879fb081700068c981a3d0bc3",
+      "kind": "derived_crop",
+      "note": "Only upper smoke plume, 19px bottom taper."
+    },
+    {
+      "id": "layers.cloud_small",
+      "path": "godot/art/uiux/imperial_ui02/layers/cloud_small.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        325,
+        697,
+        434,
+        745
+      ],
+      "size": [
+        117,
+        56
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        109,
+        52
+      ],
+      "alpha_nonzero": 3757,
+      "alpha_partial": 3757,
+      "sha256": "56443825eaca777cbff522847231415832ab031931c03a165575685f4b706b04",
+      "kind": "derived_crop",
+      "note": "Largest component plus soft source-alpha fringe; no adjacent motif."
+    },
+    {
+      "id": "layers.gold_spark",
+      "path": "godot/art/uiux/imperial_ui02/layers/gold_spark.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        1098,
+        198,
+        1175,
+        273
+      ],
+      "size": [
+        85,
+        83
+      ],
+      "alpha_bbox": [
+        6,
+        10,
+        77,
+        79
+      ],
+      "alpha_nonzero": 3883,
+      "alpha_partial": 3883,
+      "sha256": "542b525955795982f0802f4d229d625ccffa6c08bce6d585681755151543cce7",
+      "kind": "derived_crop",
+      "note": "Source flare with soft radial isolation; particle texture."
+    },
+    {
+      "id": "layers.petal_a",
+      "path": "godot/art/uiux/imperial_ui02/layers/petal_a.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        183,
+        721,
+        244,
+        771
+      ],
+      "size": [
+        69,
+        58
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        65,
+        54
+      ],
+      "alpha_nonzero": 2706,
+      "alpha_partial": 2706,
+      "sha256": "eca04e2b08ee9faf1bbf4777e8ecd31fddf169841855ecb89a6843f39ae0d498",
+      "kind": "derived_crop",
+      "note": "Largest component plus soft source-alpha fringe; no adjacent motif."
+    },
+    {
+      "id": "layers.petal_b",
+      "path": "godot/art/uiux/imperial_ui02/layers/petal_b.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        190,
+        820,
+        273,
+        893
+      ],
+      "size": [
+        91,
+        81
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        87,
+        77
+      ],
+      "alpha_nonzero": 4657,
+      "alpha_partial": 4657,
+      "sha256": "d3aeedfbf92acb13e9a8c8fb18ae791a1beade15b689a5787d8cce94ca877721",
+      "kind": "derived_crop",
+      "note": "Largest component plus soft source-alpha fringe; no adjacent motif."
+    },
+    {
+      "id": "layers.petal_c",
+      "path": "godot/art/uiux/imperial_ui02/layers/petal_c.png",
+      "source": "vfx",
+      "source_rect_xyxy": [
+        24,
+        804,
+        83,
+        858
+      ],
+      "size": [
+        67,
+        62
+      ],
+      "alpha_bbox": [
+        4,
+        5,
+        63,
+        58
+      ],
+      "alpha_nonzero": 2308,
+      "alpha_partial": 2308,
+      "sha256": "612448dee4a4887c5dcf2849cc9bcf372c74fe1e3cef2f20ce2bba1aaa4b8f16",
+      "kind": "derived_crop",
+      "note": "Largest component plus soft source-alpha fringe; no adjacent motif."
+    },
+    {
+      "id": "layers.progress_fill",
+      "path": "godot/art/uiux/imperial_ui02/layers/progress_fill.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        425,
+        760,
+        573,
+        778
+      ],
+      "size": [
+        156,
+        26
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        152,
+        22
+      ],
+      "alpha_nonzero": 2664,
+      "alpha_partial": 2664,
+      "sha256": "8118d2563c82a3121b039dcfacbd078c4d315b901121ab6344ec0fe7b7ac851d",
+      "kind": "derived_crop",
+      "note": "Texture for engine-controlled fill only."
+    },
+    {
+      "id": "layers.progress_fill_strip",
+      "path": "godot/art/uiux/imperial_ui02/layers/progress_fill_strip.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        444,
+        762,
+        554,
+        776
+      ],
+      "size": [
+        118,
+        22
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        114,
+        18
+      ],
+      "alpha_nonzero": 1540,
+      "alpha_partial": 1540,
+      "sha256": "e8b0e845c96a5f163f8f819c211992dc60390e7bfc561616a328ba3fbdc7ac08",
+      "kind": "derived_crop",
+      "note": "Center fill strip, used for 7-10px actual ProgressBar."
+    },
+    {
+      "id": "layers.progress_frame_empty",
+      "path": "godot/art/uiux/imperial_ui02/layers/progress_frame_empty.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        361,
+        686,
+        730,
+        820
+      ],
+      "size": [
+        377,
+        142
+      ],
+      "alpha_bbox": [
+        4,
+        16,
+        373,
+        127
+      ],
+      "alpha_nonzero": 26284,
+      "alpha_partial": 26276,
+      "sha256": "43fbff187e5a9aca97b66e480f5ca21a5d325d4290ef3806fafeeb8bcc0ff7e2",
+      "kind": "derived_crop",
+      "note": "Empty painted track reconstructed solely with right-side empty track pixels, no value baked in."
+    },
+    {
+      "id": "layers.progress_track",
+      "path": "godot/art/uiux/imperial_ui02/layers/progress_track.png",
+      "source": "ui",
+      "source_rect_xyxy": [
+        422,
+        755,
+        670,
+        783
+      ],
+      "size": [
+        256,
+        36
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        252,
+        32
+      ],
+      "alpha_nonzero": 6944,
+      "alpha_partial": 6944,
+      "sha256": "c63958a0126311e5f3317af6b6b5a2b6dfd58b0742361271fb1c8d0203d90c87",
+      "kind": "derived_crop",
+      "note": "Track only, for standard ProgressBar background; frame separate."
+    }
+  ],
+  "vfx_composites_policy": "Composites are static source illustration/receipt garnish. Static cauldron, hammer, mine, chest and building must not be moved as a whole to simulate work. Runtime uses independent painted particles, original icons and state-based triggers."
+}
