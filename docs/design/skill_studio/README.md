@@ -2,6 +2,7 @@
 **S01–S06 TOOLING FREEZE · W01–W04 DESIGN FREEZE · Q05 PARKED (owner 2026-12-09).** S06 closes the S01–S05 tooling implementation with compact paired editing, dependency visualization and a focused integrated acceptance fixture. Derived canonical design views remain read-only, NOT a second Atlas, another game, an owner approval or runtime authority.
 
 ## Production handoff — mandatory AI workflow
+**Owner correction 2026-12-09: one chat per complete school**, not separate signature/active/passive chats. See [school specialist routing](research/README.md#one-school--one-specialist-chat-owner-correction-2026-12-09) and [Kiếm Tu school dossier](research/sword/README.md). Full school knowledge is retrieved from all four school shards sequentially at onboarding; subsequent exact-scope packets are per task only. Other schools' owner choices linked via qualified decision IDs; no automatic design activation. Preserve all full research; one writer per school. 
 S06 is the final platform implementation. [AGENTS](../../../AGENTS.md#skill-studio--production-handoff--owner-2026-12-09) governs every later skill/build task; [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md) skills/Q05 is the sole current status/queue. No S07, new workspace, broad re-review or habitual full QA. Only proven tooling blockers may be fixed in place; no automatic W01–W04 reopening.
 
 | Step | Input / action | Output / guard |

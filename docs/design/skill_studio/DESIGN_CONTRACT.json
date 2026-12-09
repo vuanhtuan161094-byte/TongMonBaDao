@@ -287,13 +287,15 @@
         "owner_requirement": "preserve full scoped research, alternatives, exact owner choices, evidence, gaps and next task in Git; no reliance on chat memory",
         "directory": "docs/design/skill_studio/research/<school>/<branch>.md",
         "portable_backup": "same branch .backup.json via existing S04/S05 schema; derived local workspace, explicit guarded import",
-        "retrieval": "read short Resume plus exact relevant section; never load full research history or backup into model context by default",
+        "retrieval": "school onboarding: enumerate/read four school shards sequentially and school dossier/owner decisions; detailed task: exact relevant source, linked dependencies and needed history, no default all-catalogue load",
         "over_budget": "split exact ID scope, never drop evidence; keep full text durable",
         "no_new_tooling": true,
         "decision_routing": "docs/design/skill_studio/research/README.md",
         "qualified_decision_id": "wave/school/branch/local-decision-id; resolve owning record at live HEAD; cite path/ID and reviewed commit or blob",
-        "parallel": "one writer per exact research file; disjoint branch/child family files and optional separate backups; one coordinator for shared branch Resume/checkpoint/decision, serial expected-HEAD reconciliation; refresh relevant decisions before write",
-        "completeness": "12k per packet, not total permitted evidence; preserve full research; follow exact applicable LOCK/HOLD and cross-scope links; split dependent tasks/packets rather than drop governing constraints; unknown stays HOLD"
+        "parallel": "one specialist chat/writer per complete school; successors resume same school role; child family files are internal storage, not separate chat ownership; one coordinator for shared owner decisions/routing/checkpoint; serial expected-HEAD reconciliation",
+        "completeness": "12k per packet, not total permitted evidence; preserve full research; follow exact applicable LOCK/HOLD and cross-scope links; split dependent tasks/packets rather than drop governing constraints; unknown stays HOLD",
+        "school_dossier": "research/<school>/README.md; links all three branch shards and common shard, full school baseline, exact family/lineage/rare/build references, governing decisions, relevant shared rules and branch research records; create/update when school is authorized",
+        "school_scope": "one full school per chat; exact branch/family/ID is work-unit and packet scope only; school ownership not permission to change frozen decisions"
       }
     }
   }
