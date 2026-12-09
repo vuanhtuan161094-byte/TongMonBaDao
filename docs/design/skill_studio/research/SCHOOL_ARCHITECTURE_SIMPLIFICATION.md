@@ -149,3 +149,26 @@ S23-K03 Burst: A R29 650/520 raw1170, B580/420 raw1000 recommended for initial b
 S23-K04 Native AoE: A retain old cap3 only as current runtime evidence, B future native group all actual legal geometry contacts, finite optional per-root/charge budgets (MB principles already owner selected; actual implementation/scale remains OPEN). No new map/cap change now.
 S23-K05 Cast occupancy: A all delayed effects hold actor until final phase+recovery, B only directly occupied cast/travel where necessary, detached paid projectiles/fields/returns continue independently after launch+recovery if explicitly authored, no overlapping new committed active (recommended design; actual consumer missing, current V63 windup+flight pending). Compare exact skill L/H table, no unsupported detached claim. 
 **Limitations:** normalized and bare Core arithmetic + assumption-based schedule only, no real runtime QA, no actual 30-rank gear Q1–Q6/+25 monster PVE10 dataset imported; no claims actual PvE/PvP TTK or balance closure. Existing Sword gate OFF/source pending and target cap3; actual shape, detached events, named guard/interrupt/seal/anchor/relocation, per-hit status timing, Root scaling, passive/skill learning/source mapping and equipment/actual actor data require later owner-approved reconciliation. No source code changed. No external benchmark needed for internal locked mechanics. Next owner review Kiếm exact changes and frame contract, then Đao as next school only when selected. 
+
+## 6. Equal-stat sensitivity and explicit crowd geometry supplement
+To avoid comparing two buff channels (cast + CD) against one attack-speed channel as if gear budgets equal, rerun same 120s stationary schedule, exact same skill sets and neutral coefficients as §4, with ALL stats neutral for both baseline and active rotation. Also compare both rotations with the SAME +50% AS (no cast/CD bonus). Held alternative unchanged. These remain an opportunity model, no actual learned-slot/gear balance claim. 
+| Rank | Basic neutral | Active rotation neutral (same stats) | Active neutral held phases | Basic +50% AS | Active rotation +50% AS only |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 66.67 | 119.08 | 114.75 | 80 | 127.5 |
+| 20 | 127.5 | 166.33 | 146.54 | 180 | 203.83 |
+| 30 | 198.33 | 250 | 238.33 | 280 | 311.25 |
+Early actives are collectively strong, not just each in isolation: R10 neutral active rotation vs ordinary neutral +78.61%, prior +50% cast/CD vs neutral comparison exaggerated because speed channels differ. This does not prove overpowered actual PvE; actual travel/miss/interrupt, passives, Core, enemy and learned slots matter. If intended Kiếm early ordinary-main build should compete, examine ordinary coefficient variant (not force all schools same or nerf ultimates):
+| Nhân ordinary raw candidate | Basic neutral raw/s | Basic +50% AS raw/s | Neutral same 3-active rotation raw/s | Same active +50% AS raw/s |
+|---:|---:|---:|---:|---:|
+| 100 | 66.67 | 80 | 119.08 | 127.5 |
+| 110 | 73.33 | 88 | 123.5 | 132.58 |
+| 120 | 80 | 96 | 127.92 | 137.67 |
+S23-K06 additional owner choice: A keep 100% Nhân normal (precision actives stronger early; later ordinary grows); B test 110%/120% ordinary candidate and revisit actual early encounter/gear plus passives, retain 135/90 and 180/170 higher normal generations for now; C separately tune early actives after actual skill-level and gear evidence. Recommend A for now plus B sensitivity as future candidate, not change baseline implicitly. S23-K02 still 12 exact rank reworks. R8/R9 B raises pair240->400; if held, neutral Nhân pair opportunity283, gain117 raw; detached gain217. At Tiên detached gain46.4 only, held loss146.4; at Thần full stationary detached loss150. Do not auto equip merely because coefficient increased; benchmark early rotation tradeoff and real anchor utility before locking. 
+Explicit geometry case (executed actual center-point math, not game runtime): 100 hypothetical hostile centers with spacing1.25 in 10×10 grid forward of caster. Caster local (0,0), enemies x=1.25+1.25*i, y=1.25*(j−4.5), i,j=0..9; equivalent translated coordinates in legal area, no wall or HP/side restriction assumed. Line hit iff projected along axis within [0,L], perpendicular absolute<=h, circle iff Euclidean center distance<=r. 
+| Authored shape | Actual legal contacts in example | Notes |
+|---|---:|---|
+| R20 L7,h.9 | 10 | One paid group 540 each, one selected +200 only if actual priority hits. |
+| R15 G center(5,0),r3 | 16 | One pulse, actual contacts recalculated next pulse, not all 100. |
+| R10 three L4.5,h.55 rays | 6 | Sum separate ray memberships 6, union once per actor/group. |
+| R23 five L6.5,h.65 rays | 18 | Sum memberships 26, union once; glyph only actual priority. |
+All candidate valid contacts in the authored group, no arbitrary count cap (current code cap3 still exists and unchanged). The example uses spacing from actual source, but NOT actual encounter spawn distribution, movement, collision admission or proof of horde scale. R11 field is armed at release, its unpredictable entry event is not an occupied cast; L/H same in table by authored design. R15/R19 held sensitivity bounds actor occupation until last scheduled pulse, not the field's entire post-pulse remaining lifetime. 
