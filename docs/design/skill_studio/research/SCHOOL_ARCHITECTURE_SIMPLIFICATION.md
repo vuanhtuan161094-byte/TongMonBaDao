@@ -2,7 +2,7 @@
 ## Resume — scope and actual decision
 Owner 09/12/2026 selects SAS25-A, Creative Passive & Divine Skill Deep Design, from exact HEAD 16a05f9df09516d1b6f55dc5d6cd535c03ae0f68: continue Kiếm Tu creative mechanics inspired by Dota and other games, prioritize clone, exceptional crit, attack count/sequence, evasion, counter, divine law and build interactions; all LOCK, no runtime, save GitHub. **OWNER_SCOPE_SELECTED / 30 exact rank cards reviewed, 17 revised candidate rows (7, 8, 9, 11, 12, 14, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30), 13 retained / 3 separate ordinary generations / NO NUMERIC OR IMPLEMENTATION ACCEPTANCE.** No other school or global mechanic redesign authorized.
 Previous [SAS25 full exact cards and rejected proposals](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/16a05f9df09516d1b6f55dc5d6cd535c03ae0f68/docs/design/skill_studio/research/SCHOOL_ARCHITECTURE_SIMPLIFICATION.md); [SAS24 prior creative rebuild and R27](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/2bbbda4d54b740a40e35a614364bdf86e8a3eb12/docs/design/skill_studio/research/SCHOOL_ARCHITECTURE_SIMPLIFICATION.md); [SAS23 exact Core/runtime/timing evidence](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/02cdbe79036845caed3ac6dc5927719b5b9b3f23/docs/design/skill_studio/research/SCHOOL_ARCHITECTURE_SIMPLIFICATION.md); [SAS22](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/af6574c94dcbc07f4b1ff1d4b33c1e9a7914ecc8/docs/design/skill_studio/research/SCHOOL_ARCHITECTURE_SIMPLIFICATION.md), [SAS21](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/626649615bad8e3bf635af389831ea4c05d52307/docs/design/skill_studio/research/SCHOOL_ARCHITECTURE_SIMPLIFICATION.md). Consolidated new candidate below; changed rows supersede previous candidate payload for this review only, historical selections, original 183 IDs/35 families, all other 11 schools and their canonical files preserved. 17A/13P, no extra skill or forced branch. Do not infer choice of previous S25-01–05/K24-01–05 or S23-K01–06 exception/numerics from scope A. No Công Pháp, ONE GAME, all LOCK incl Core standard crit1.5, actual Q02/Boss, Root/Body/EXP/+25, ECONOMY FREEZE, PvE PARK/E03=A, W01–04 canonical freeze, tooling freeze, B2/AT/VFX HOLD, no runtime/Save/CI/VFX/learning/ID migration/new branch/main merge. Coordinator writes shared research and checkpoint only. Read Resume + exact rank, ≤8 focus IDs/12k handoff. 
-**SAS26-C MASTERY-B owner-selected principle:** 100 mastery levels with skill-specific growth/milestones; ordinary mastery carries through Nhân/Tiên/Thần; exact curves and individual cards OPEN. See §10. No implementation or historic migration grant.
+**SAS27-B basic mastery research:** preserved historical owner M17 ×3.5 reward p1.35 (corrects prior +20% example); exact 100-level table and proposed XP p1.65, 24/60/120h opportunity pace, explicit generation-specific mastery behavior and burst/stacking risks in §11. B27-01–07 OPEN; basic only, no A/P mastery or runtime. **SAS26-C MASTERY-B owner-selected principle:** 100 mastery levels with skill-specific growth/milestones; ordinary mastery carries through Nhân/Tiên/Thần; exact curves and individual cards OPEN. See §10. No implementation or historic migration grant.
 ## 1. Fresh reference mechanism review (not copying kit)
 Verified in this turn:
 - [Valve Ember Spirit](https://www.dota2.com/hero/emberspirit): rapid area-selected slashes and true return position/remnant travel. Keep R27 actual legal beats, not merely afterimages; avoid global move/rewind.
@@ -221,3 +221,227 @@ Owner explicitly selects **B — 100 cấp có mốc thành thục**: normal, ac
 - Skill-specific example budget axes (not locked): R7 fifth-wave magnitude, preserve 5 accepted contacts; R24 clone ATK e.g.45→50% of owner, keep life8s and candidate local admission2 in that test, no extra simultaneous proc/life/rate growth; R27 damage per paid beat, keep12 and .25 cadence; R9 named evade probability e.g.20→24%, preserve ICD4 and actual eligible packet; R30 charged-primary coefficient only, preserve actual existing crit1.5 and charge behavior, no silent special exception; R29 actual local beneficial effect/edge geometry within one authored budget, do not level hard-freeze duration through Q02/Boss protection. Examples illustrate differing axes, not approved changes to SAS26 cards. Qualitative ordinary milestone can improve meaningful aim/shape selection for existing paid groups, no added damage event or replacing R25 identity; exact behavior OPEN.
 - XP from actual meaningful practice receipts, one owner root budget: basic hits, valid active contribution, actual combat-passive triggers or relevant authored study for static passives. Normalize by authored eligible opportunity/cadence so rare ultimates or reactive support not forced into many times more grind than normals. No XP per incidental victim, each R27 beat, clone child, repeated cosmetic effect, idle/overheal or trivial exploit. Consider real mentor/Diễn Võ work under existing facilities/constraints, not a new job or free passive grind; no change Tu Vi/Body EXP, Core, gear, currency or offline simulation. With many disciples, avoid requiring Lv100 of every skill to make a viable build; focus investment and useful lower-level builds. Exact XP curve, milestone cost, training duration and catch-up OPEN; no fixed arbitrary time promise.
 - Next SAS26-C review should include Lv1, Lv20/40/60/80/100 growth, one budget axis, signature milestone and XP eligibility per each actual skill, plus ordinary carryover. First review Kiếm only. All numeric proposals, existing S26-01–06 and old Q02/Core/Boss exceptions remain OPEN. No runtime/Save/CI/VFX/canonical catalogue/economy/learning migration; all LOCK, ONE GAME, no Công Pháp, no main merge. Owner requested opinions; this records their explicit B and recommendations separately, not blanket acceptance of examples.
+
+## 11. SAS27-B — BASIC ATTACK MASTERY FIRST / KIẾM TU (owner scope 09/12/2026)
+**Resume:** Owner chooses SAS27-B from 43817517264419010a2edd3dced4dd62a922a248: research only Kiếm basic attack mastery Lv1–100, milestones, EXP, speed, geometry, mechanics and Nhân→Tiên→Thần progression before A/P. MASTERY-B selected: one personal persistent mastery track for normal through 3 generations, individual A/P later. All 30 SAS26 rank cards remain exactly as before, no S26-01–06 or individual owner D00/D01–30 selections inferred. Latest PR72 read/write intake 8c905b8e319087f345bc8e6d5726970771bc08b5; shared research blob unchanged from owner pin, unrelated presentation/checkpoint edits preserved. 
+**Critical historical reconciliation:** [Grandmaster owner-selected rule §2](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#L17-L28), blob 29ff635a5e18516842cb86398426b8b9fb9315c2, and [Master design §13](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md#L265), record actual owner M17 selection: basic ×3.5, active damage ×6, ultimate damage ×8 at Lv100, reward exponent1.35. This supersedes old20% example in §10 and previous chat; do not silently replace historical decision with ×1.2. The original decision applied to owned legacy node ratios; here preserve its envelope as reference for new SAS26 candidate normals, reconcile new base ratios/geometry separately before canonical acceptance. M15/16 and all actual mastery consumer/migration, utility, exact milestone numbers, XP curve/time remain OPEN. No study of A/P growth except direct normal modifier collision screen. No other school, Công Pháp, Core/EXP/Boss/Root/Body/+25, economy, tooling, runtime, Save, CI, VFX, official ID/catalogue/learning edits or merge. ONE GAME, PvE PARK/E03=A, historical decisions/LOCK preserved.
+### B27.1 — Source authority and exact boundary
+- [Combat Skills V2 §§6–7](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/docs/COMBAT_SKILLS_V2_SPEC.md#L172-L233), blob1975205ef4ce8387ec3a471a5c11f14f22e4dfb8: personal continuous mastery, five bands, possible authored gates, Thông Tuệ speeds valid XP not ceiling, matching element root increases mastery XP; meaningful actual contributions and anti-spam, Diễn Võ allowed concept only. [Master design lab XP](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/docs/design/TMB_MASTER_GAME_DESIGN_LAB_20261207.md#L23-L36), blob45fe9f5f10d9d36da15f94c99d3ecc13c39d0c30: proposed normalized total100000, XP exponent1.65, historical candidate H120 for basic (not approved). [Master design](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md#L201) blobaa4e39357fd097fdbb6cf3e6bc2a73c3b5f244a8: current learned-node record and old raw gates, existing history4096 and pending256, no free mastery/legacy gate conversion.
+- Actual [MapBattleV2 timing and reach](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/godot/src/simulation/combat/map_battle_v2.gd#L690-L773) blob9076223b7309a71d89981c64c36fb46d8bf3ab27: equipped basic CD is actual cycle, effective AS then 1.5 world factor, floor1.125, .25 step, light prep/recovery .375 nominal; rechecks actual living target and path/Euclidean reach +.08 tolerance; present normal is one direct hit. [L1608–1612](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/godot/src/simulation/combat/map_battle_v2.gd#L1608-L1612): actual positive HP damage, R24 earned practice, disciple vs monster, learned/resolved ID, one flag per encounter. Existing practice is NOT per-swing family XP. [V63 record_cast_mastery L1831–1852](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/godot/src/simulation/combat/v63_human_skill_combat_system.gd#L1831-L1852) blob1db5ec7931d50aed8cbe8a47e156a3b77008b8e0: dedup event, actual learned record, attached root factor, old level=min(12 Human/3 other,1+floor(XP/100)), XP max1e6; detached receipt path distinct. No existing family100 consumer shown. Future settlement/migration must preserve raw existing gates and idempotency, not reinterpret Lv100 as old gate levels.
+- [Legacy Sword catalogue](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/godot/data/combat/v63_sword_combat_catalog.json) blob091a54335feb8ed2b6d328974c0540ef0357c189: gate OFF, enabled=false; three actual basic ids tmb.skill.sword.basic.human / immortal.base / divine.base, all metal, raw100/108/116, reach2.2/2.376/2.552, catalogue cycle1.8/1.6667/1.5517. These are frozen legacy source, NOT SAS26 new candidate. Actual AoE cap3 unchanged; no ID edit/activation. [Stats V2](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/docs/COMBAT_STATS_V2_SPEC.md#L312-L344), blob75c00fb3c535bf8a85ec179eaaa3c2d151ffb96e: rate style, standard crit1.5 and actual attacker DEF pipeline; no AS floor redesign. [Root V2 §6](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c905b8e319087f345bc8e6d5726970771bc08b5/docs/SPIRITUAL_ROOT_V2_SPEC.md#L163-L193), blobe784cc5f640b342bb4959dc8da5435d548d403a7: matching mastery bonus P×.15%×R, same-channel additions with Thông Tuệ, no cap on attained mastery based on starting talent.
+### B27.2 — One ordinary track, level and ownership
+One personal persistent Kiếm basic family mastery XP ledger, L=highest legal threshold attained, shared across Nhân/Tiên/Thần. No extra level per minor/major realm, separate from 30 Tu Vi/Body and 30 A/P cards; no free access from mastery. R1–10 eligible Nhân, R11–20 eligible Tiên after lawful learning/ownership, R21–30 eligible Thần after lawful learning/ownership; if new form unlearned, existing legal owned form retained with same family mastery, no automatic new form or free raw XP. No Lv100 breakthrough gate. Recommend no extra realm gate on level itself (Lv100 Nhân possible); advanced mastery behavior still requires actual learned generation. Same family mastery can be retained after lawful out-of-combat form/school switch; other schools not researched, no transfer to distinct unrelated family or another disciple. If multiple forms learned, one equipped ordinary action, no additional attack from mastery, no reset/refill or sum of copied/inherited XP. All legacy learned/lineage/rare practice/raw gate records preserved; future migration only after audit and owner approval. 
+### B27.3 — Exact curves, level 1–100
+Inherited M17 magnitude M(L)=1+2.5×((L−1)/99)^1.35. Proposed family XP X(L)=round(100000×((L−1)/99)^1.65); distinct exponents, exact endpoints. Display L derived from cumulative earned normalized family XP, fractional progress to next threshold; Lv1=0, Lv100=100000. XP unit normalized personal mastery design, NOT a currency or new Tu Vi/Body EXP. Clamp at100000, no XP beyond mastery cap or overflow to other skill, no level-down on realm change. Rounding table for display only; use full precision for future calculation. M applies once to authored native ordinary damage coefficient, not ATK/DEF/HP, chance, speed, range, hit count, CC duration, secondary proc, gear, or A/P. If ordinary shape uses alternative ratios, apply M once to each explicitly authored native group with its own tradeoff. 
+| Milestone | Band completed | Cumulative XP | M | Nhân main | Tiên main/secondary | Thần main/secondary | H60 qualified h | H120 qualified h |
+|---:|---|---:|---:|---:|---|---|---:|---:|
+| 1 | Mới học | 0 | 1 | 100 | 135 / 90 | 180 / 170 | 0 | 0 |
+| 20 | Sơ Học | 6564 | 1.2692 | 126.92 | 171.35 / 114.23 | 228.46 / 215.77 | 3.94 | 7.88 |
+| 40 | Nhập Môn | 21501 | 1.7108 | 171.08 | 230.96 / 153.98 | 307.95 / 290.84 | 12.9 | 25.8 |
+| 60 | Tiểu Thành | 42570 | 2.243 | 224.3 | 302.81 / 201.87 | 403.75 / 381.32 | 25.54 | 51.08 |
+| 80 | Đại Thành | 68911 | 2.8434 | 284.34 | 383.86 / 255.91 | 511.82 / 483.38 | 41.35 | 82.69 |
+| 100 | Viên Mãn | 100000 | 3.5 | 350 | 472.5 / 315 | 630 / 595 | 60 | 120 |
+Exact full 100-level lookup (baseline narrow/precise normal, values raw % actual attacker ATK before existing crit/DEF; H60 is perfect reference qualified practice, not wall-clock promise). 
+| Lv | Cumulative XP | Delta from prev | M | Nhân primary | Tiên primary / secondary | Thần primary / secondary | Ref h60 |
+|---:|---:|---:|---:|---:|---|---|---:|
+| 1 | 0 | 0 | 1 | 100 | 135 / 90 | 180 / 170 | 0 |
+| 2 | 51 | 51 | 1.005056 | 100.506 | 135.683 / 90.455 | 180.91 / 170.86 | 0.031 |
+| 3 | 160 | 109 | 1.012889 | 101.289 | 136.74 / 91.16 | 182.32 / 172.191 | 0.096 |
+| 4 | 312 | 152 | 1.022282 | 102.228 | 138.008 / 92.005 | 184.011 / 173.788 | 0.187 |
+| 5 | 502 | 190 | 1.032856 | 103.286 | 139.436 / 92.957 | 185.914 / 175.586 | 0.301 |
+| 6 | 725 | 223 | 1.044406 | 104.441 | 140.995 / 93.997 | 187.993 / 177.549 | 0.435 |
+| 7 | 980 | 255 | 1.056798 | 105.68 | 142.668 / 95.112 | 190.224 / 179.656 | 0.588 |
+| 8 | 1264 | 284 | 1.069938 | 106.994 | 144.442 / 96.294 | 192.589 / 181.89 | 0.758 |
+| 9 | 1575 | 311 | 1.083754 | 108.375 | 146.307 / 97.538 | 195.076 / 184.238 | 0.945 |
+| 10 | 1913 | 338 | 1.098188 | 109.819 | 148.255 / 98.837 | 197.674 / 186.692 | 1.148 |
+| 11 | 2276 | 363 | 1.113196 | 111.32 | 150.282 / 100.188 | 200.375 / 189.243 | 1.366 |
+| 12 | 2664 | 388 | 1.12874 | 112.874 | 152.38 / 101.587 | 203.173 / 191.886 | 1.598 |
+| 13 | 3075 | 411 | 1.144786 | 114.479 | 154.546 / 103.031 | 206.062 / 194.614 | 1.845 |
+| 14 | 3509 | 434 | 1.161308 | 116.131 | 156.777 / 104.518 | 209.035 / 197.422 | 2.105 |
+| 15 | 3966 | 457 | 1.178281 | 117.828 | 159.068 / 106.045 | 212.091 / 200.308 | 2.38 |
+| 16 | 4444 | 478 | 1.195684 | 119.568 | 161.417 / 107.612 | 215.223 / 203.266 | 2.666 |
+| 17 | 4943 | 499 | 1.213498 | 121.35 | 163.822 / 109.215 | 218.43 / 206.295 | 2.966 |
+| 18 | 5463 | 520 | 1.231707 | 123.171 | 166.28 / 110.854 | 221.707 / 209.39 | 3.278 |
+| 19 | 6003 | 540 | 1.250294 | 125.029 | 168.79 / 112.526 | 225.053 / 212.55 | 3.602 |
+| 20 | 6564 | 561 | 1.269246 | 126.925 | 171.348 / 114.232 | 228.464 / 215.772 | 3.938 |
+| 21 | 7143 | 579 | 1.288551 | 128.855 | 173.954 / 115.97 | 231.939 / 219.054 | 4.286 |
+| 22 | 7742 | 599 | 1.308197 | 130.82 | 176.607 / 117.738 | 235.475 / 222.394 | 4.645 |
+| 23 | 8360 | 618 | 1.328173 | 132.817 | 179.303 / 119.536 | 239.071 / 225.789 | 5.016 |
+| 24 | 8996 | 636 | 1.34847 | 134.847 | 182.043 / 121.362 | 242.725 / 229.24 | 5.398 |
+| 25 | 9651 | 655 | 1.369078 | 136.908 | 184.825 / 123.217 | 246.434 / 232.743 | 5.791 |
+| 26 | 10323 | 672 | 1.389988 | 138.999 | 187.648 / 125.099 | 250.198 / 236.298 | 6.194 |
+| 27 | 11013 | 690 | 1.411194 | 141.119 | 190.511 / 127.007 | 254.015 / 239.903 | 6.608 |
+| 28 | 11721 | 708 | 1.432687 | 143.269 | 193.413 / 128.942 | 257.884 / 243.557 | 7.033 |
+| 29 | 12446 | 725 | 1.45446 | 145.446 | 196.352 / 130.901 | 261.803 / 247.258 | 7.468 |
+| 30 | 13187 | 741 | 1.476508 | 147.651 | 199.329 / 132.886 | 265.771 / 251.006 | 7.912 |
+| 31 | 13946 | 759 | 1.498823 | 149.882 | 202.341 / 134.894 | 269.788 / 254.8 | 8.368 |
+| 32 | 14721 | 775 | 1.5214 | 152.14 | 205.389 / 136.926 | 273.852 / 258.638 | 8.833 |
+| 33 | 15513 | 792 | 1.544233 | 154.423 | 208.471 / 138.981 | 277.962 / 262.52 | 9.308 |
+| 34 | 16321 | 808 | 1.567318 | 156.732 | 211.588 / 141.059 | 282.117 / 266.444 | 9.793 |
+| 35 | 17145 | 824 | 1.590648 | 159.065 | 214.738 / 143.158 | 286.317 / 270.41 | 10.287 |
+| 36 | 17985 | 840 | 1.614221 | 161.422 | 217.92 / 145.28 | 290.56 / 274.417 | 10.791 |
+| 37 | 18841 | 856 | 1.63803 | 163.803 | 221.134 / 147.423 | 294.845 / 278.465 | 11.305 |
+| 38 | 19712 | 871 | 1.662071 | 166.207 | 224.38 / 149.586 | 299.173 / 282.552 | 11.827 |
+| 39 | 20599 | 887 | 1.686342 | 168.634 | 227.656 / 151.771 | 303.541 / 286.678 | 12.359 |
+| 40 | 21501 | 902 | 1.710836 | 171.084 | 230.963 / 153.975 | 307.951 / 290.842 | 12.901 |
+| 41 | 22418 | 917 | 1.735552 | 173.555 | 234.3 / 156.2 | 312.399 / 295.044 | 13.451 |
+| 42 | 23350 | 932 | 1.760485 | 176.049 | 237.665 / 158.444 | 316.887 / 299.282 | 14.01 |
+| 43 | 24298 | 948 | 1.785632 | 178.563 | 241.06 / 160.707 | 321.414 / 303.557 | 14.579 |
+| 44 | 25260 | 962 | 1.810989 | 181.099 | 244.484 / 162.989 | 325.978 / 307.868 | 15.156 |
+| 45 | 26236 | 976 | 1.836553 | 183.655 | 247.935 / 165.29 | 330.58 / 312.214 | 15.742 |
+| 46 | 27227 | 991 | 1.862322 | 186.232 | 251.413 / 167.609 | 335.218 / 316.595 | 16.336 |
+| 47 | 28233 | 1006 | 1.888292 | 188.829 | 254.919 / 169.946 | 339.892 / 321.01 | 16.94 |
+| 48 | 29253 | 1020 | 1.91446 | 191.446 | 258.452 / 172.301 | 344.603 / 325.458 | 17.552 |
+| 49 | 30287 | 1034 | 1.940824 | 194.082 | 262.011 / 174.674 | 349.348 / 329.94 | 18.172 |
+| 50 | 31335 | 1048 | 1.96738 | 196.738 | 265.596 / 177.064 | 354.128 / 334.455 | 18.801 |
+| 51 | 32397 | 1062 | 1.994127 | 199.413 | 269.207 / 179.471 | 358.943 / 339.002 | 19.438 |
+| 52 | 33473 | 1076 | 2.021062 | 202.106 | 272.843 / 181.896 | 363.791 / 343.581 | 20.084 |
+| 53 | 34563 | 1090 | 2.048183 | 204.818 | 276.505 / 184.336 | 368.673 / 348.191 | 20.738 |
+| 54 | 35666 | 1103 | 2.075486 | 207.549 | 280.191 / 186.794 | 373.588 / 352.833 | 21.4 |
+| 55 | 36783 | 1117 | 2.102971 | 210.297 | 283.901 / 189.267 | 378.535 / 357.505 | 22.07 |
+| 56 | 37914 | 1131 | 2.130634 | 213.063 | 287.636 / 191.757 | 383.514 / 362.208 | 22.748 |
+| 57 | 39058 | 1144 | 2.158474 | 215.847 | 291.394 / 194.263 | 388.525 / 366.941 | 23.435 |
+| 58 | 40216 | 1158 | 2.186489 | 218.649 | 295.176 / 196.784 | 393.568 / 371.703 | 24.13 |
+| 59 | 41386 | 1170 | 2.214676 | 221.468 | 298.981 / 199.321 | 398.642 / 376.495 | 24.832 |
+| 60 | 42570 | 1184 | 2.243033 | 224.303 | 302.809 / 201.873 | 403.746 / 381.316 | 25.542 |
+| 61 | 43767 | 1197 | 2.271559 | 227.156 | 306.661 / 204.44 | 408.881 / 386.165 | 26.26 |
+| 62 | 44978 | 1211 | 2.300253 | 230.025 | 310.534 / 207.023 | 414.045 / 391.043 | 26.987 |
+| 63 | 46201 | 1223 | 2.329111 | 232.911 | 314.43 / 209.62 | 419.24 / 395.949 | 27.721 |
+| 64 | 47437 | 1236 | 2.358133 | 235.813 | 318.348 / 212.232 | 424.464 / 400.883 | 28.462 |
+| 65 | 48685 | 1248 | 2.387316 | 238.732 | 322.288 / 214.858 | 429.717 / 405.844 | 29.211 |
+| 66 | 49947 | 1262 | 2.41666 | 241.666 | 326.249 / 217.499 | 434.999 / 410.832 | 29.968 |
+| 67 | 51221 | 1274 | 2.446162 | 244.616 | 330.232 / 220.155 | 440.309 / 415.847 | 30.733 |
+| 68 | 52508 | 1287 | 2.47582 | 247.582 | 334.236 / 222.824 | 445.648 / 420.889 | 31.505 |
+| 69 | 53807 | 1299 | 2.505634 | 250.563 | 338.261 / 225.507 | 451.014 / 425.958 | 32.284 |
+| 70 | 55119 | 1312 | 2.535602 | 253.56 | 342.306 / 228.204 | 456.408 / 431.052 | 33.071 |
+| 71 | 56443 | 1324 | 2.565723 | 256.572 | 346.373 / 230.915 | 461.83 / 436.173 | 33.866 |
+| 72 | 57780 | 1337 | 2.595994 | 259.599 | 350.459 / 233.639 | 467.279 / 441.319 | 34.668 |
+| 73 | 59129 | 1349 | 2.626415 | 262.641 | 354.566 / 236.377 | 472.755 / 446.491 | 35.477 |
+| 74 | 60490 | 1361 | 2.656984 | 265.698 | 358.693 / 239.129 | 478.257 / 451.687 | 36.294 |
+| 75 | 61863 | 1373 | 2.6877 | 268.77 | 362.84 / 241.893 | 483.786 / 456.909 | 37.118 |
+| 76 | 63249 | 1386 | 2.718562 | 271.856 | 367.006 / 244.671 | 489.341 / 462.156 | 37.949 |
+| 77 | 64646 | 1397 | 2.749568 | 274.957 | 371.192 / 247.461 | 494.922 / 467.427 | 38.788 |
+| 78 | 66056 | 1410 | 2.780717 | 278.072 | 375.397 / 250.265 | 500.529 / 472.722 | 39.634 |
+| 79 | 67477 | 1421 | 2.812008 | 281.201 | 379.621 / 253.081 | 506.162 / 478.041 | 40.486 |
+| 80 | 68911 | 1434 | 2.84344 | 284.344 | 383.864 / 255.91 | 511.819 / 483.385 | 41.347 |
+| 81 | 70356 | 1445 | 2.875012 | 287.501 | 388.127 / 258.751 | 517.502 / 488.752 | 42.214 |
+| 82 | 71813 | 1457 | 2.906722 | 290.672 | 392.407 / 261.605 | 523.21 / 494.143 | 43.088 |
+| 83 | 73282 | 1469 | 2.938569 | 293.857 | 396.707 / 264.471 | 528.942 / 499.557 | 43.969 |
+| 84 | 74762 | 1480 | 2.970552 | 297.055 | 401.025 / 267.35 | 534.699 / 504.994 | 44.857 |
+| 85 | 76254 | 1492 | 3.002671 | 300.267 | 405.361 / 270.24 | 540.481 / 510.454 | 45.752 |
+| 86 | 77758 | 1504 | 3.034923 | 303.492 | 409.715 / 273.143 | 546.286 / 515.937 | 46.655 |
+| 87 | 79273 | 1515 | 3.067309 | 306.731 | 414.087 / 276.058 | 552.116 / 521.443 | 47.564 |
+| 88 | 80800 | 1527 | 3.099827 | 309.983 | 418.477 / 278.984 | 557.969 / 526.971 | 48.48 |
+| 89 | 82338 | 1538 | 3.132476 | 313.248 | 422.884 / 281.923 | 563.846 / 532.521 | 49.403 |
+| 90 | 83887 | 1549 | 3.165255 | 316.525 | 427.309 / 284.873 | 569.746 / 538.093 | 50.332 |
+| 91 | 85448 | 1561 | 3.198163 | 319.816 | 431.752 / 287.835 | 575.669 / 543.688 | 51.269 |
+| 92 | 87020 | 1572 | 3.231199 | 323.12 | 436.212 / 290.808 | 581.616 / 549.304 | 52.212 |
+| 93 | 88604 | 1584 | 3.264363 | 326.436 | 440.689 / 293.793 | 587.585 / 554.942 | 53.162 |
+| 94 | 90198 | 1594 | 3.297653 | 329.765 | 445.183 / 296.789 | 593.578 / 560.601 | 54.119 |
+| 95 | 91804 | 1606 | 3.331069 | 333.107 | 449.694 / 299.796 | 599.592 / 566.282 | 55.082 |
+| 96 | 93421 | 1617 | 3.364609 | 336.461 | 454.222 / 302.815 | 605.63 / 571.984 | 56.053 |
+| 97 | 95049 | 1628 | 3.398273 | 339.827 | 458.767 / 305.845 | 611.689 / 577.706 | 57.029 |
+| 98 | 96689 | 1640 | 3.43206 | 343.206 | 463.328 / 308.885 | 617.771 / 583.45 | 58.013 |
+| 99 | 98339 | 1650 | 3.465969 | 346.597 | 467.906 / 311.937 | 623.875 / 589.215 | 59.003 |
+| 100 | 100000 | 1661 | 3.5 | 350 | 472.5 / 315 | 630 / 595 | 60 |
+### B27.4 — Frame, speed, actual generation and qualitative milestone design
+**Unchanged candidate base:** all times world-effective; do not multiply 1.5 again. Simulation step .25s=15 presentation frames at60FPS. Commit t0, ordinary windup .5s (frame30), first actual primary t.5, recovery ends t1 (frame60). Nhân one contact only; Tiên secondary at t.75 (frame45), Thần t1 (frame60); actual phase cannot create damage if prerequisite actual contact absent. Snapshots at root commit: actual learned generation, mastery L, native chosen mode, actual ATK/stat channels according to existing resolver, selected target and aim; if level increases during root, new L applies next root, never reprice already committed phase. No artificial attack quotas, no attack-speed gain simply from mastery. Current legacy windup/recovery is nominal.375 and scheduler quantizes; new .5/.5 are candidate effective ticks. No claim detached multi-group implementation. 
+| Generation | Primary | Secondary (actual P) | Neutral interval | +20% AS | +40% AS | +50% AS | +100% AS | Neutral full raw/s Lv1→100 | +50AS full raw/s Lv1→100 |
+|---|---|---|---:|---:|---:|---:|---:|---|---|
+| Nhân Kiếm Kích | S1.8 100%A | none | 1.5 | 1.25 | 1.25 | 1.25 | 1.25 | 66.67 → 233.33 | 80 → 280 |
+| Tiên Phi Kiếm Lưu Quang | S2.4 135%A | forward L2.5,h.5 90%A at +0.25s | 1.75 | 1.5 | 1.25 | 1.25 | 1.25 | 128.57 → 450 | 180 → 630 |
+| Thần Kiếm Tắc Hồi Thiên | S2.8 180%A | return toward recorded origin L<=3.5,h.65 170%A at +0.5s | 1.75 | 1.5 | 1.25 | 1.25 | 1.25 | 200 → 700 | 280 → 980 |
+I_eff=q(max(1.125,I_ref/(1+AS))), q ceil .25, AS expressed decimal. Nhân reaches ideal1.25 at+20%, Tiên/Thần at+40%. Real scheduling/action/terrain/interruptions can reduce. Mastery Lv1 and100 use SAME speed; don't waste utility milestone on +AS when floor saturates, don't secretly lower floor or change windup/recovery. M17 reward curve expressly does not multiply range/shape; below are explicit additional mastery BEHAVIOR candidates awaiting choice, not automatic numerical increase. 
+**Meaningful milestones without extra free hit:**
+| Lv | Name / achievement | Nhân | Tiên | Thần |
+|---:|---|---|---|---|
+| 1 | Sơ học | Current S1.8 single100 | S2.4 135 then forward line90 | S2.8 180 then returning line170 |
+| 20 | Định Kiếm, completed Sơ Học | M1.2692, stable practice feedback | Same learned form, higher actual M | Same learned form, higher actual M |
+| 40 | Kiếm Thế, completed Nhập Môn | Authored selected reach+0.2→2.0 | +0.2→2.6, secondary unchanged | +0.2→3.0, secondary unchanged |
+| 60 | Quần Kiếm, completed Tiểu Thành | Unlock optional **quét kiếm** F2.0,90° from actual caster/commit aim at primary: nominated actual primary75%A, other actual valid contacts45%A, same one primary paid group instead of S100; no separate secondary | Unlock **Tán Quang**: keep primary135; replace ONE forward line90 by F2.5,100° centered at actual P in locked aim,65%A ALL | Unlock **Tán Kiếm Hồi Thiên**: keep primary180; replace ONE returning line170 by F3.5,90° at actual P toward recorded origin,120%A ALL |
+| 80 | Tinh Kiếm, completed Đại Thành | Quét width90→120°, same reach/ratio, precision unchanged | Optional **Truy Quang**: instead of line/fan secondary, one designated same living priority90%A at t.75 only if actual displacement from P<=.75 and legal path; no other targets | Optional **Tụ Kiếm**: instead of return line/fan, one designated same living priority170%A at t1 only if actual displacement from P<=1.0 and legal path; no other targets; visible sword convergence |
+| 100 | Viên Mãn | M3.5 final, all learned behavior choices available | M3.5, retain mastery on evolution | M3.5, final form; no extra free hit, guaranteed crit, CC or automatic new actor |
+Lv20 and100 already deliver meaningful numeric milestones, no obligation to invent extra effect at every milestone. Lv40 range explicit authored option, not formula; if R25/R29 grant selected reach4, use max, not 4+.2+4. Lv60/80 variants are same normal's optional behavior, NOT separate skills/branches/slots, no skill rank expansion. Quét Nhân only if chosen actual primary remains legal at impact, actual sweep from caster locked direction includes selected contact; if selected illegal/miss no free fallback collateral or XP. Selected actual primary coefficient75, all collateral45, never also100. Tiên/Thần main always unchanged except separate named R25/R30; secondary variants exclusive at commitment, paid only on primary actual contact. At t.75/t1 resolve based on actual legal P, target positions and fixed mode. Truy/Tụ single-target variant may select actual position of same nominated generation at secondary release, bounded displacement/path; no retarget to other target, no guaranteed homing, no tracking after event. If target invalid, dead, moved farther or blocked, secondary lost; no fallback area or refund. For all native area groups, ALL actual eligible contacts in shape with union dedupe; no arbitrary old3 applied to proposed design, no extra proc per collateral. No hit by animation. Actual path, hostile side, existing Boss rule and targetable state at phase; .08 current tolerance not extra authored range. 
+AI mode selected once at valid commitment by observable local geometry (not future RNG): compare estimated lawful raw contribution and priority threat, not auto fan everywhere; use precision if lone durable priority, crowd when additional actual contact potential justifies reduced raw (e.g. Human 75+45 vs100), tracking variant only useful when observed mobility/path makes fixed line less likely. If player build preference exists use one active policy (prefer priority or crowd) with valid fallback before commit; no new manual micro mode requirement. No extra CC, proc probability, heal or free passive slot from mastery. 
+### B27.5 — EXP opportunity normalization, training pace and anti-farm
+XP candidate one family credit/root on actual chosen primary's positive HP damage OR actual positive eligible shield absorption against meaningful legal hostile target. If primary blocked/evaded/miss/invalid/unlearned, no credit; even if collateral/return/wave hits, no extra or fallback credit. One credit on real killing blow, use actual pre-hit eligibility, not remaining HP/damage magnitude. No per-target or per-hit XP, crit doesn't multiply XP, R7 wave/return/R30 extra power/R23 assist/R27 active beats/child/clone not another normal-practice event; clone earns no free durable family XP, owner only. Preserve existing distinct old R24 encounter practice receipt; cannot count as new bonus credit or convert old practice gate. Proposed family receipt key (disciple stable ID, encounter ID, actual root action ID, family) dedup and bounded durable settlement through existing battle authority, not a new ledger implemented now. Fixed-point normalized XP sufficient precision for fractional per-root credit; do not round each0.x to integer0 or duplicate after reload; actual storage/migration/receipt pruning HOLD. No offline XP unless actual authoritative valid combat events settle. 
+Reference H=qualified hours to Lv100 under full legal primary contacts, no speed/wisdom/root bonus, no missed opportunity. For generation g use neutral interval I_ref=1.5 Nhân or1.75 Tiên/Thần: XP_root = (100000/(3600H)) × I_ref × W × (1+B_wisdom+B_matching_root+other already approved mastery-rate channel). One base opportunity value independent of actual AS; faster actual valid roots earn proportionally faster up to existing floor, not extra reward based on coefficient/damage or number of quái. This normalizes neutral reference per generation, so new form slower cadence doesn't penalize. W target quality candidate; recommend pilot use W=1 for valid meaningful actual PvE targets, test separate anti-trivial weighting e.g. encounter source threat rank within1 below disciple1, 2 below .5,3 below .25, >=4 below0; same/higher1. Compare against actual target stats and role/gear/Body (rank alone can misclassify meaningful threat), do not lock that rank rule until PvE evidence; no new actual monster/drop/EXP rule, no farming penalty outside mastery design. Exclude friendly/own actor/self, fake target, already dead, target lacking meaningful threat, scripted dummy unless legitimate authorized training receipt. PvP mastery credit HOLD until actual encounter/reward/anti-collusion law. Don't multiply mastery by damage dealt: high-mastery kill speed already increases opportunity efficiency, no snowball twice. 
+| H candidate | Lv1/20/40/60/80/100 qualified hours | XP per accepted Nhân primary | XP per accepted Tiên/Thần primary |
+|---:|---|---:|---:|
+| 24 | 0 / 1.58 / 5.16 / 10.22 / 16.54 / 24 | 1.736111 | 2.025463 |
+| 60 | 0 / 3.94 / 12.9 / 25.54 / 41.35 / 60 | 0.694444 | 0.810185 |
+| 120 | 0 / 7.88 / 25.8 / 51.08 / 82.69 / 120 | 0.347222 | 0.405093 |
+Recommend H60 as initial tuning candidate for sect-management game, historical H120 retained as longer-term alternative; H24 fast specialization variant. No user-selected H or actual calendar duration. At H60 100000/216000=.462963 XP per reference second, accepted roots .694444/.810185 before bonuses. At neutral full-contact rate one common progression reference; time formula H_real=H × I_eff/I_ref / (engagementFraction × acceptedFraction × W × (1+sumXPBonus)); fractions illustrate opportunity, not measured. 
+| H60 sensitivity | Nhân hours | Tiên hours | Thần hours |
+|---|---:|---:|---:|
+| Pure reference | 60 | 60 | 60 |
+| 50% attack rate only | 50 | 42.86 | 42.86 |
+| 50% attack rate, 70% hunt engagement, 80% accepted contacts | 89.29 | 76.53 | 76.53 |
+| Same hunt + illustrative wisdom25pp + matching root15pp | 63.78 | 54.66 | 54.66 |
+| Same hunt, low-rank target weight .5 | 127.55 | 109.33 | 109.33 |
+Example Thông Tuệ bonus25pp illustrative ONLY (exact current coefficient not verified for this mastery consumer); existing Root spec P100, resonance R1 yields +15pp matching mastery if actual skill tag matches; recommend retain native metal tag across three candidate normals consistent with source, not hard element learning gate or automatic root status. Sum .25+.15=.40, no chain multiplication; mismatched root no matching bonus, no reduced final cap. Existing Root scaling fields for effect separate and not included in M17 numerical screens. No new Thông Tuệ formula or Root changes. At H60, neutral full contacts with matching +15% only ~52.17h; if no bonus60h. 
+Diễn Võ / mentor: use existing lawful one-job scheduling, actual paid/qualified practice receipts and authorized facility/training opportunity; no fake combat, no simultaneous in-sect training and hunting or free XP per idle hour. Compare actual training equivalent contribution rate e.g. .5–.75 of reference rate as candidate; no change wages/price/warehouse/EXP or invented funded route. Mentor/catch-up HOLD; previous master lab identifies current mentor consumer Formation-only, not generic Sword. No copying Lv100 or transferring mentor mastery. Actual playable training source/gear/economy constraints require separate approval. With up to many disciples, mastery autonomous from legitimate actions and focused role investment, don't require every skill Lv100 before realm progression or next school. 
+### B27.6 — Quantitative balance and opportunity tests (paper only)
+Core bare equal realm/Body minor1 normalized A23 DEF19 HP190, post-DEF M_core=46/65. Damage=actual A×native ratio×M(L)×eligible standard crit1.5×existing mitigation; no mastery factor in A or K, no mastery double scale. No gear/Root/DR/shield/effect resist/actual PVE10 or real PvP. Same-rank both tracks scale by1.65^(r−1), so ratio same across all30 ranks within the generation; not a requirement tracks equal. 
+| Generation | Lv | Full raw % target bare HP | Primary alone % HP | Primary crit + full secondary % HP | Ideal full-contact TTK neutral (s) | +50AS (s) | Main only neutral (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nhân | 1 | 8.57 | 8.57 | 12.85 | 17 | 14.25 | 17 |
+| Nhân | 50 | 16.85 | 16.85 | 25.28 | 8 | 6.75 | 8 |
+| Nhân | 100 | 29.98 | 29.98 | 44.98 | 5 | 4.25 | 5 |
+| Tiên | 1 | 19.28 | 11.57 | 25.06 | 9.25 | 6.75 | 14.5 |
+| Tiên | 50 | 37.92 | 22.75 | 49.3 | 4.25 | 3.25 | 7.5 |
+| Tiên | 100 | 67.46 | 40.48 | 87.7 | 2.25 | 1.75 | 4 |
+| Thần | 1 | 29.98 | 15.42 | 37.69 | 5.75 | 4.25 | 11 |
+| Thần | 50 | 58.99 | 30.34 | 74.16 | 2.75 | 2.25 | 5.75 |
+| Thần | 100 | 104.94 | 53.97 | 131.93 | 1 | 1 | 2.25 |
+TTK executed deterministic event schedule, t0 commit, primary t.5+kI, secondary +.25/.5 if full contact, stop at lethal, no crit for TTK, no movement/AI/CC/gear/overkill carry; target stands and all eligible phases hit. Crit column one actual primary crit, secondary noncrit. Not actual PvP/monster TTK, cannot claim native balance. **Major risk:** at Lv100 divine 180×3.5 +170×3.5 =1225 raw, 104.94% equal bare HP; if main crit actual945+595=1540 raw 131.93%. Base total raw is new SAS26 candidate, not old 116 one hit. Preserve M17 ×3.5, flag need for specific new normal base-ratio/gear/actual HP balance and mastery/active comparisons before numeric acceptance. Do NOT silently replace M17 with +20%, invent HP cap, change Core or PvP-only multiplier. 
+Target higher by g major realms, both independent tracks equal reference minor: target HP/DEF scale 1.65^g, attacker same. Full Lv100 raw same, actual K from attacker unchanged. 
+| Attacker form | Target + major ranks | Full root % higher target bare HP | Ideal full-contact TTK (s) |
+|---|---:|---:|---:|
+| Nhân | 0 | 29.98 | 5 |
+| Nhân | 1 | 15.27 | 9.5 |
+| Nhân | 2 | 7.33 | 20 |
+| Nhân | 3 | 3.3 | 45.5 |
+| Tiên | 0 | 67.46 | 2.25 |
+| Tiên | 1 | 34.36 | 4.25 |
+| Tiên | 2 | 16.48 | 11 |
+| Tiên | 3 | 7.43 | 23.25 |
+| Thần | 0 | 104.94 | 1 |
+| Thần | 1 | 53.45 | 2.75 |
+| Thần | 2 | 25.64 | 6.25 |
+| Thần | 3 | 11.56 | 15 |
+Higher-rank matchup only illustrative, excludes victim attacking, actual higher skill form and gear, no guarantee vượt cấp or win. At lawful R10→R11 carry same L, raw100M→225M (full contacts), native neutral raw/s change (225/1.75)/(100/1.5)=1.9286× at same A; R20→R21 225M→350M, same cycle1.5556×. Actual Core and Body independent. Lv retained exactly; don't additionally multiply form by generation evolution factor or repeat old mastery. Example Lv80 M2.8434, XP68911, full Nhân 284.34, Tiên 639.77, Thần 995.2. 
+Geometry opportunity cases (specified actual contacts, not measured fit/spawn/AI):
+| Case | Precise raw×M | Crowd raw×M | Result at stated level |
+|---|---:|---:|---|
+| Nhân Lv60: nominated hit plus four collateral in crowd fan | 100×M | 255×M | 224.3 vs 571.97 |
+| Nhân Lv60: only nominated hit | 100×M | 75×M | 224.3 vs 168.23 |
+| Tiên Lv60: priority and one collateral in narrow secondary, priority and three in fan | 315×M | 395×M | 706.56 vs 886 |
+| Thần Lv80: priority and one in narrow return, priority and four in wide fan | 520×M | 780×M | 1478.59 vs 2217.88 |
+No extra root proc from area. At Tiên moving nominated target .6 cell after main may be outside original L2.5,.5 but within .75 Truy and legal path; single actual secondary90M possible, no other targets. At .8 displacement Truy fails, Thần Tụ allowed up to1 if real path; at1.1 both fail. This is authored mobility tradeoff, not guaranteed hit probability. 
+### B27.7 — Collision with SAS26 passives/forms (interfaces only; no A/P mastery researched)
+Use separate channels to avoid multiplying passive/form bonuses by basic mastery a second time or making them obsolete. Recommended candidate interface: native ordinary ratio×M at commit; then independently authored modifier replaces/adjusts native geometry or adds its own paid raw delta once, subject actual skill mastery of that separate skill LATER. Do not auto-approve S26 changes.
+- R7 five accepted owner primaries: same count; existing independent wave160/240/360 remains its own passive coefficient (future R7 mastery separate). Quét collateral, secondary, clones and R30 special do not count multiple times; if R24 optional imprint eventually accepted, own clone-specific count/wave at actual clone ATK, no inherited basic mastery multiplier on wave.
+- R24 actual clone uses snapshot owner learned normal generation and **candidate** owner L at creation, own ATK45% owner, DEF60%, HP30%, own cadence/life. M applies once to clone native coefficients, not to clone ATK or again to damage. No clone XP or owner XP from clone. At Lv100 4 full divine roots raw owner%A=2205; 6 roots=3307.5; own mitigation .9/(.9+19/23), raw post-DEF against bare same-rank HP ~139.18% / 208.76%. Extremely strong with real contacts, not guaranteed, needs actual combined balance. Alternative clone own native mastery-limited ratio OPEN; don't silently nerf locked basic M17 or rewrite R24. 
+- R25 form changes same actual ordinary groups, reach max4, shape exclusive overrides mastery quét/truy/tụ mode on form root. Earlier candidate270/300 is native180+90 /170+130. Recommended normal mastery interface primary180×M+90, secondary170×M+130, not270×M+300×M (that multiplies form bonus by basic mastery) and not fixed270/300 (form becomes weaker at high L). Actual form's own A/P mastery remains separate later. No extra hit/attack/XP, snapshot per valid committed root.
+- R29 local reach max(existing,4), AS via actual strongest existing channels and floor, not +4 or additive mastery speed; actual domain duration/eligibility unchanged, no new exception.
+- R30 B+ earlier charged base540 =180+360 at Lv1. If fixed540 at basic Lv100 uncharged primary630 would exceed charged noncrit, dead incentive. Recommended candidate interface charged primary180×M+360 (separate passive bonus, own future mastery), one eligible +60pp actual crit roll with locked1.5. Suppress R25 +90 on charged primary as prior rule, retain one existing secondary. Never apply ×3.5 again to 540, 360, crit multiplier or passive child. True guaranteed4.5 exception remains HOLD. Charge consumed even miss; one normal XP event. 
+| Basic Lv | Full normal | Main crit+secondary | Form full | Charged B+ noncrit full | Charged B+ actual crit full | Charged actual crit +form secondary | Charged actual crit +R7 wave full |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 350 | 440 | 570 | 710 | 980 | 1110 | 1340 |
+| 20 | 444.24 | 558.47 | 664.24 | 804.24 | 1098.47 | 1228.47 | 1458.47 |
+| 40 | 598.79 | 752.77 | 818.79 | 958.79 | 1292.77 | 1422.77 | 1652.77 |
+| 50 | 688.58 | 865.65 | 908.58 | 1048.58 | 1405.65 | 1535.65 | 1765.65 |
+| 60 | 785.06 | 986.93 | 1005.06 | 1145.06 | 1526.93 | 1656.93 | 1886.93 |
+| 80 | 995.2 | 1251.11 | 1215.2 | 1355.2 | 1791.11 | 1921.11 | 2151.11 |
+| 100 | 1225 | 1540 | 1445 | 1585 | 2080 | 2210 | 2440 |
+All raw upper if full actual eligible contacts; standard crit1.5 unchanged; no claim actual root or combined balance. Lv100 charged+base return=2080 raw on confirmed crit, R7 also full=2440 across distinct phases, already severe burst; need same-gear actual A/P Lv1/100 comparison and threat/telegraph/mitigation before freeze. Do not approve any of these interface proposals as new numeric lock. 
+### B27.8 — Owner decisions and closure
+B27-01 A: preserve owner M17 ×3.5 and exponent1.35 for basic, retain SAS26 base ratios as test reference, later tune base per actual PvE/PvP (recommended); B: hold current new-form ratios until specific base rebalance under same M17; C: explicitly request reconsideration of historical envelope separately (not selected here). 
+B27-02 A: five milestones numeric+authored reach Lv40, Quần/Tán Lv60, Lv80 wider Nhân or bounded priority follow-through Tiên/Thần, Lv100 mastery cap (recommended design); B: only range and one Lv60 shape option; C: no shape change, preserve original normal. MASTERY-B remains principle even if narrower behavior later selected.
+B27-03 A: H24 quick specialization, B:H60 initial pilot (recommended), C:H120 historical reference. XP curve1.65/total100000 candidate common; no actual time promise. 
+B27-04 A: meaningful root receipt and reference cadence normalization, faster actual valid hits accelerate, W meaningful target actual eligibility first (recommended); B: normalize total to elapsed eligible reference practice time with capped credits to remove AS advantage, still require actual contacts; C: test candidate rank weighting and actual threat. No time-only XP, no duplicated legacy gate, no per-target farming.
+B27-05 A: keep metal candidate normal tag and actual additive matching-root/Thông Tuệ channels, no hard mastery ceiling or extra realm gate (recommended); B: no matching-root bonus until exact new skill tag verified; C: explicit authored additional mastery gate review, no automatic ownership.
+B27-06 A: adopt candidate normal-only native scaling plus additive independent modifier interfaces above for R25/R30, clone snapshot M optional (recommended for review, not numeric lock); B: compare clone normal-only capped independent mastery and alternative form/charge values, maintain M17; C: defer all dependent interfaces to quantitative balance. 
+B27-07 next A: refine exact three normal forms using actual gear/PvE/Boss data within authorized read-only review and owner choices (no PvE reopen); B: start full A/P mastery design of the same 30 rank cards with M17 ×6/8 and separate non-damage budget (new scope only if owner selects); C: owner-selected revisions to normal. No automatic other school or runtime. 
+**Limitations:** paper calculations and 100-level table only; no actual Godot, Studio, gear/monster/PvP TTK, animation assets, new receipt or progression consumer, Save migration, runtime/CI/VFX edits. Historical ×3.5 preserved, new SAS26 base ratios high burst flagged; no automatic base nerf or Core change. All S26-01–06, exact milestone ratios/XP/time/eligibility/learning/actor/shape/crit and migration OPEN. Existing gate OFF, cap3, per-encounter legacy practice and old node12/3 caps unchanged. 
