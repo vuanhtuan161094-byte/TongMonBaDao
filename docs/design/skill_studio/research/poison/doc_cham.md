@@ -1,18 +1,23 @@
 # Độc Châm — P01 temporal ownership and signature research / R01 / ONE GAME
 
 ## Resume — current decisions and next exact task
-Scope poison/doc_cham; INDEX frozen pin `d476f4b3b19b936d2ea5522547217fb332b19e88`; previous 93692dcd; P03 static evidence `4fef34eabc12b9994104e46dcc56421352f8aa0a`, Sword governing review `c03c3d3ef5886e383efdc772e3bd79fb9114125f`, pre-write `71b8c0129551bc3784c43ade30a960de6ca9191a`. **P01–P02 D01–D08 OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED; P03 D09–D12 PENDING / NOT_GRANTED.** [School dossier](README.md). ONE GAME, S01–S06 TOOLING FREEZE, W01–W04 DESIGN FREEZE, Q05 broader PARKED, all LOCK/HOLD. Explicit Poison research only.
-| Qualified ID (prefix R01/poison/doc_cham/) | Owner selection |
+Whole Poison specialist, doc_cham. Static evidence 3181930e2496a5026c33c1238177d285e2f0a5c7; latest governing reconciliation 46d17d3fea646f587437a011a49a890c2dab9a19; write parent 3897036064c1683b436f6df4c668569d65739ec2; frozen INDEX pin d476f4b3b19b936d2ea5522547217fb332b19e88. ONE GAME, TOOLING FREEZE, W01–04 DESIGN FREEZE, Q05 broader PARKED, all LOCK/HOLD. No runtime, canonical catalogue, Atlas, register, Save, CI, VFX or main edits.
+**P01–P03 D01–D12 all B OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED. P04 structural paper package proposed, owner closure pending.** [School dossier](README.md).
+| Qualified decision prefix R01/poison/doc_cham/ | Current selection |
 |---|---|
-| P01-D01=B | Useful own-poison uptime, lawful application/extension, no free tick. |
-| P01-D02=B | A04 partial, ultimate full eligible own-live sink; A03 direct/fallback. |
-| P01-D03=B | A useful cap3 coverage/durable anchor; B highest useful own-poison prey, legal secondaries. |
-| P01-D04=B | Finite in-cast Vạn Độc Pháp Tướng, no actor/HP/AI/aura/extra packet. |
-| P02-D05=B | A02 Tiên/Thần B two separate doses, one bounded application budget. |
-| P02-D06=B | A04 at most one eligible dose per legal recipient, earliest expiry, conditional reserve for timely useful ult. |
-| P02-D07=B | Genuine residual cap, no count bonus inflation by partition. |
-| P02-D08=B | Fixed center and planned identities max3 at commit; revalidate, no replacement/redistribution. |
-Previous P01/P02 alternatives and history preserved; historical pending labels superseded by Resume. [P03 selected paper contract](doc_cham/P03-contract.md) closes A02/A04/signature interaction, not tuning or implementation. Equal split, physical admission, weighted comparator and HP margin are working candidates only; no owner coefficient selection. [P03 passives](doc_cham/P03-passives.md) all 32 passive/innate nodes (6 families +2 rare replacements), actual consumer review and D09–12 options, recommend B/B/B/B. Read exact section/packet <=8 focus IDs/12k characters; no all-school reload. Next owner P03 choices then selected passive/build study, A01/A03 detailed review before Cổ Độc. No actual Studio journal/backup generated, no runtime proof. 
+| P01-D01=B | Useful own poison uptime, legal add/extend, no free tick. |
+| P01-D02=B | A04 partial, ultimate full eligible own sink; A03 B direct. |
+| P01-D03=B | A coverage, B own-poison prey, legal cap3. |
+| P01-D04=B | Finite in-cast Tướng, no independent actor or extra damage. |
+| P02-D05=B | A02 Tiên/Thần B two doses from one budget. |
+| P02-D06=B | A04 at most one dose/target, earliest expiry, conditional reserve. |
+| P02-D07=B | Genuine residual cap, no count inflation. |
+| P02-D08=B | Ultimate commits center and cohort max3, no substitute/redistribution. |
+| P03-D09=B | Native producer P01 A vs A02 B potency, one derived innate. |
+| P03-D10=B | Direct crit, A conditional basic cadence, B native A02/A04/ult windup. |
+| P03-D11=B | A upkeep recovery A02/A03/A04, B A02 priority. |
+| P03-D12=B | Replace broad P05 with A application potency or B eligible base-hit specialization, rare replaces normal. |
+Read [P03 A02/A04/ultimate](doc_cham/P03-contract.md), [P03 passive source/history](doc_cham/P03-passives.md), [P04 A01/A03](doc_cham/P04-actives.md) and [P04 passive/build](doc_cham/P04-builds.md). 59 source IDs/11 families covered, 4 build recipes. A01 pure direct; A03 A broad short poison, B direct, working fixed center first-release roster (not signature D08). Prior alternatives retained below; current Resume supersedes historical PENDING. No coefficient or runtime approval. R24 gear live vs frozen pin mismatch HOLD; catalogue-based builds, not verified effective gear. Next: owner closes P04 paper package and opens Cổ Độc exact scope, or specifies remaining focused revision. <=8 focus IDs/12k handoff, read exact sections. No real Studio JSON backup or actual gameplay evidence.
 
 ## Existing exact mechanics and reasons for research
 A/B source labels Thực Cốt/Bạo Phệ; Master/Atlas Thấu Cốt/Vạn Độc conflict HOLD, use IDs. Độc Châm nether source at all tiers. Human A01 direct, A02 single poison, A03/A04 circle poison, ultimate circle poison 2 stacks. Tiên/Thần A keeps DoT, A02 2 stacks, A04 1 stack, ultimate 2 stacks. B A02 single 1 stack, A03 direct (no consume), A04 and ultimate consume. Source Divine active_02 A ratio1.474, power .0369 duration9, B 1.607/.0295/9; A04 A 1.206/.0322/8, B consume1.327; ultimate A 2.412/.0369/9, B consume2.653; raw cap1 or3 as authored. Source no poison tick crit or lifesteal. No invented damage scaling. M17 selected envelope not these source ratios.
@@ -95,3 +100,7 @@ Sword comparison current `W01/sword/ngu_kiem/K01-D01=C,D02=B,D04=B; K03-D09=B,D1
 ## P02 owner selection — 2026-12-09
 2026-12-09 09:36 ICT — owner exact instruction: "Chốt nghiên cứu Độc Tu P02: D05=B, D06=B, D07=B, D08=B. Kế thừa 93692dcd và HEAD mới nhất PR72. Lưu lựa chọn owner, hoàn thiện thiết kế A02, A04 và Vạn Độc Xuyên Tâm, sau đó nghiên cứu các nội tại phù hợp. Giữ mọi LOCK, TOOLING FREEZE, không sửa runtime, Save, CI, VFX, không merge main."
 D05=B,D06=B,D07=B,D08=B exact owner research selections. All prior A/C alternatives retained as historical non-selected options: bounded split instead of one native dose or second family; adaptive reserve instead of always-spend/half; residual cap instead of count inflation/full acceleration; committed cohort instead of occupancy rescan/single-only. P03 contract details working equal split, physical entry admission, weight and residual HP ceiling; NOT owner-selected numerical coefficients or implementation. No source grant, Save/schema or runtime changes. Shared coordinator unchanged.
+
+## P03 owner selection — 2026-12-09
+2026-12-09 09:56:10 ICT — owner exact: "Chốt nghiên cứu Độc Tu P03: D09=B, D10=B, D11=B, D12=B. Kế thừa 9730d832 và HEAD mới nhất PR72. Lưu lựa chọn owner, hoàn thiện nội tại, thiên phú, bốn build Độc Châm và nghiên cứu chi tiết A01/A03. Giữ mọi LOCK, TOOLING FREEZE, không sửa runtime, Save, CI, VFX, không merge main."
+D09–D12 B/B/B/B selected. Original A/C alternatives in P03-passives retained. P03 selected replacement specialization, not extra generic stats. P04 details are consultant working research proposals, not additional owner choices. No numerical/consumer/source/rare approval. 
