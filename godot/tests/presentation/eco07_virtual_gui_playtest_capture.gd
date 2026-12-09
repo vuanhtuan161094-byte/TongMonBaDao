@@ -36,6 +36,18 @@ func _run() -> void:
     if state == null or not bool(screen.get("runtime_ready")):
         _fail("Live gameplay runtime did not initialize in GUI.")
         return
+    # Owner-approved full-data UI fixture: never exported or used as an
+    # earned Save. The existing isolated user path is cleaned on every exit.
+    if OS.get_environment("TMB_UI_FULL_DATA") == "1":
+        if not await _capture_full_data(out,state):
+            return
+        screen.set("runtime_ready",false)
+        screen.queue_free()
+        await process_frame
+        _cleanup()
+        print("IMPERIAL_UI_FULL_DATA_CAPTURE PASS (synthetic fixture; visual only)")
+        quit(0)
+        return
     var cap := await _capture(out.path_join("00_map_1280x720.png"))
     if not cap:
         return
@@ -167,6 +179,173 @@ func _run() -> void:
     _cleanup()
     print("ECO07 VIRTUAL_GODOT_GUI_CAPTURE PASS ",JSON.stringify(metrics))
     quit(0)
+
+# QA only, excluded from release by export_presets.cfg tests/*.
+# Do not seed receipts, job settlement counters, learned skills or player Saves.
+# Open-point attributes have no authored ceiling; 9999 is a deliberate
+# overflow/layout stress value, not a new gameplay maximum.
+func _full_data_disciple(state: SimulationState) -> DiscipleState:
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for id in ids:
+        var actor: DiscipleState = state.disciples[id]
+        if DiscipleRealmProgressV2.progression_ready(actor) and actor.foundation_model_version == FoundationSystem.MODEL_D7:
+            return actor
+    var recruit := RecruitmentSystem.new()
+    var candidate := recruit.generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY)
+    if candidate == null or not bool(recruit.accept_candidate(state,candidate.id).get("ok",false)):
+        return null
+    var actor: DiscipleState = state.disciples.get(candidate.id)
+    if actor == null or actor.foundation_model_version != FoundationSystem.MODEL_D7 or not DiscipleRealmProgressV2.progression_ready(actor):
+        return null
+    return actor
+
+func _seed_full_data_identity(actor: DiscipleState) -> bool:
+    var foundation := FoundationSystem.new()
+    for dim: StringName in FoundationSystem.DIMENSIONS:
+        var amount: float = 9999.0-float(actor.get(str(dim)))
+        if amount > 0.0 and not foundation.add_permanent_points(actor,dim,amount):
+            return false
+    var layers: Dictionary = actor.v2_birth_profile["layers"]
+    var roots: Dictionary = layers["spiritual_root"]["current_values"]
+    for root_id in DiscipleBirthProfileV2.BASE_ROOT_IDS:
+        roots[str(root_id)] = 100
+    var talents: Dictionary = layers["profession_talent"]["talents"]
+    for talent_id in DiscipleBirthProfileV2.PROFESSION_TALENT_IDS:
+        talents[str(talent_id)] = 5
+    # Populate optional identity panels with valid catalogue IDs in this
+    # synthetic fixture only. No fabricated activation/progression receipt.
+    var bloodline: Dictionary = layers["bloodline"]
+    if str(bloodline.get("bloodline_id","none")) == "none":
+        bloodline["bloodline_id"] = str(DiscipleBirthCatalogueV2.BLOODLINES[0])
+        bloodline["birth_purity"] = 100
+        bloodline["awakened"] = false
+        bloodline["active"] = false
+    bloodline["current_purity"] = 100
+    bloodline["revealed"] = true
+    var physique: Dictionary = layers["physique"]
+    if str(physique.get("physique_id","none")) == "none":
+        physique["physique_id"] = str(DiscipleBirthCatalogueV2.PHYSIQUES[0][0])
+        physique["active"] = false
+    physique["revealed"] = true
+    var destiny: Dictionary = layers["destiny"]
+    if str(destiny.get("destiny_id","none")) == "none":
+        destiny["destiny_id"] = str(DiscipleBirthCatalogueV2.FATES[0][0])
+        destiny["origin"] = "birth"
+        destiny["active"] = false
+    destiny["revealed"] = true
+    if not DiscipleBirthProfileV2.valid_complete_birth(actor.v2_birth_profile) or not foundation.validate_disciple(actor).is_empty():
+        return false
+    actor.v2_realm_progress = {}
+    var initialized: Dictionary = DiscipleRealmProgressV2.initialize(actor,DiscipleRealmProgressV2.MAX_REALM,DiscipleRealmProgressV2.MAX_FLOOR,DiscipleRealmProgressV2.MAX_REALM,DiscipleRealmProgressV2.MAX_FLOOR)
+    if not bool(initialized.get("ok",false)):
+        return false
+    actor.hp = actor.max_hp
+    return true
+
+func _full_data_gear_item(template_id: String, grade: int, item_id: String, maxed: bool) -> Dictionary:
+    var item: Dictionary = R24EarnedGear.make_earned_item(template_id,grade,item_id,"loot","qa_only/"+item_id,"qa_only/"+item_id)
+    if item.is_empty():
+        return {}
+    if maxed:
+        var row: Dictionary = R24EarnedGear.definition(template_id)
+        var level: int = R24EarnedGear.MAX_ENHANCEMENT
+        item["r24_enhancement"] = level
+        item["stats"] = R24EarnedGear.flat_stats(row,grade,level,true)
+        var xp: int = R24EarnedGear.EnhancementV2.xp_threshold(int(row["realm"]),R24EarnedGear.EnhancementV2.xp_grade(item),level)
+        R24EarnedGear.EnhancementV2.write_progress(item,xp,0,{})
+    return item if R24EarnedGear.valid_item(item) else {}
+
+func _capture_full_data(out: String,state: SimulationState) -> bool:
+    if not state.sect.p3_7_resources_enabled or not state.sect.equipment_enabled:
+        return _fail("QA FULL DATA requires canonical Warehouse and equipment.")
+    var actor: DiscipleState = _full_data_disciple(state)
+    if actor == null or not _seed_full_data_identity(actor):
+        return _fail("QA FULL DATA could not initialize a valid high-end V2 identity.")
+    var warehouse := WarehouseSystem.new()
+    var resources: Array[StringName] = warehouse.registry.all_resource_ids()
+    # Many full-width numeric stacks and one exact safe-stack boundary.
+    # Avoid multiplying the entire catalogue by the integer ceiling.
+    for index in range(resources.size()):
+        var id: StringName = resources[index]
+        var target: int = WarehouseSystem.MAX_SAFE_STACK if index == 0 else 999999999
+        var missing: int = target-warehouse.quantity(state,id)
+        if missing > 0 and not warehouse.add(state,id,missing):
+            return _fail("QA FULL DATA resource rejected: "+str(id))
+    var templates: Dictionary = R24EarnedGear.templates()
+    var template_ids: Array = templates.keys()
+    template_ids.sort()
+    var best_slots: Dictionary = {}
+    var first_slots: Dictionary = {}
+    for index in range(template_ids.size()):
+        var template_id: String = str(template_ids[index])
+        var row: Dictionary = R24EarnedGear.definition(template_id)
+        var slot: String = str(row.get("slot",""))
+        var item_id: String = "qa_full_%05d" % index
+        var item: Dictionary = _full_data_gear_item(template_id,6,item_id,true)
+        if item.is_empty():
+            return _fail("QA FULL DATA catalogue item rejected: "+template_id)
+        state.sect.equipment_items[item_id] = item
+        if not best_slots.has(slot) or int(row["realm"]) > int(best_slots[slot]["realm"]):
+            best_slots[slot] = {"realm":int(row["realm"]),"item_id":item_id,"template":template_id}
+        if not first_slots.has(slot) or int(row["realm"]) < int(first_slots[slot]["realm"]):
+            first_slots[slot] = {"realm":int(row["realm"]),"template":template_id}
+    var gear := EquipmentSystem.new()
+    for slot: StringName in EquipmentSystem.R24_SLOTS:
+        var key: String = str(slot)
+        if not best_slots.has(key) or not first_slots.has(key):
+            return _fail("QA FULL DATA slot absent: "+key)
+        for grade in range(1,6):
+            var variant_id: String = "qa_full_%s_q%d" % [key,grade]
+            var variant: Dictionary = _full_data_gear_item(str(first_slots[key]["template"]),grade,variant_id,false)
+            if variant.is_empty():
+                return _fail("QA FULL DATA quality variant rejected: "+variant_id)
+            state.sect.equipment_items[variant_id] = variant
+        if not gear.manual_equip(state,actor.id,StringName(best_slots[key]["item_id"]),true):
+            return _fail("QA FULL DATA canonical equip rejected: "+key)
+    var errors: Array[String] = state.validate_invariants()
+    errors.append_array(warehouse.validate_invariants(state))
+    errors.append_array(gear.validate_invariants(state))
+    if not errors.is_empty():
+        return _fail("QA FULL DATA invariant rejection: "+JSON.stringify(errors))
+    var proof := {"fixture_only":true,"earned_progression":false,"source_sha":OS.get_environment("GITHUB_SHA"),
+        "resource_ids":resources.size(),"gear_templates":template_ids.size(),"gear_quality_variants":50,
+        "equipment_records":state.sect.equipment_items.size(),"equipped_slots":actor.equipped_items.size(),
+        "disciple_id":str(actor.id),"roster":state.disciples.size(),"foundation_target_points":9999,
+        "cultivation_realm_floor":[30,10],"body_realm_floor":[30,10],"root_current_max":100,"talent_grade":5,
+        "max_gear_grade":6,"max_enhancement":25,"save_exported":false,"invariants":"PASS",
+        "limits":"Synthetic UI density and bounds only; no earned receipt, combat, maximum population, or physical hardware acceptance."}
+    var proof_file := FileAccess.open(out.path_join("qa_full_data_manifest.json"),FileAccess.WRITE)
+    if proof_file == null:
+        return _fail("QA FULL DATA evidence write failed.")
+    proof_file.store_string(JSON.stringify(proof,"  "))
+    proof_file.close()
+    screen.call("_refresh_all")
+    for _frame in range(3):
+        await process_frame
+    if not await _capture(out.path_join("full_00_map.png")):
+        return false
+    screen.call("_open_player_building",SectMapPresentation.DEST_WAREHOUSE)
+    if not await _capture(out.path_join("full_01_warehouse.png")):
+        return false
+    var tabs: Array[String] = ["Tổng Quan","Thuộc tính","Công pháp","Trang bị","Hành Trang","Huyết Mạch","Thể Chất","Quan hệ"]
+    for index in range(tabs.size()):
+        screen.call("_open_disciple_deep_screen",actor.id,tabs[index])
+        for _frame in range(2):
+            await process_frame
+        var panel: Control = screen.find_child("DiscipleDeepScreen",true,false) as Control
+        if panel == null or not panel.is_visible_in_tree() or str(screen.get("disciple_profile_active_tab_name")) != tabs[index]:
+            return _fail("QA FULL DATA real profile tab did not open: "+tabs[index])
+        if not await _capture(out.path_join("full_profile_%02d.png" % index)):
+            return false
+    screen.call("_bottom_action","home")
+    await process_frame
+    for entry in [[SectMapPresentation.DEST_MINE,"mine"],[SectMapPresentation.DEST_LINH_FOREST,"forest"],[SectMapPresentation.DEST_SPIRIT_FIELD,"field"],[SectMapPresentation.DEST_ALCHEMY_HALL,"alchemy"],[SectMapPresentation.DEST_FORGE,"forge"]]:
+        screen.call("_open_player_building",StringName(entry[0]))
+        if not await _capture(out.path_join("full_facility_"+str(entry[1])+".png")):
+            return false
+    print("QA FULL DATA MANIFEST ",JSON.stringify(proof))
+    return true
 
 func _capture_all_facilities(out: String) -> bool:
     var destinations := [

@@ -1,7 +1,7 @@
 {
   "source_pin": "1236549df520f805b39b4732581b317f204b52cb",
   "rechecked_head": "cbd91716cf7d96044dfd4cd981c144895407da00",
-  "status": "WEB_EXPORT_PASS_BROWSER_MARKER_FAIL_UI_POLISH_CANDIDATE",
+  "status": "CI348_WEB_PASS_BROWSER_MARKER_FAIL_FULL_DATA_AND_OVERVIEW_POLISH_CANDIDATE",
   "combat_vfx": "HOLD",
   "modes": [
     {
@@ -149,7 +149,7 @@
     },
     "runtime_acceptance": "OPEN",
     "selection_ring_fix": "Source-confirmed lifecycle defect: creation-only set_context left hidden dock loop running and failed to restore after Off. Art05 refresh synchronizes existing ring with actual visible dock; engine/visual verification pending.",
-    "next_gate": "Existing internal [web-playtest] only; no public deploy, no weakening marker check. Compare actual navigation screenshot and native marker blocker, F8 telemetry; all-mode receipt/visual acceptance remains OPEN.",
+    "next_gate": "One internal Web build plus explicit isolated full-data capture. Preserve existing browser failure gate, distinguish synthetic density checks from earned VFX receipts, no public deployment.",
     "ci346": {
       "run_id": 48229888067,
       "commit": "6f271db8778bd5f44396043e1a94ff4021ab59a5",
@@ -176,6 +176,29 @@
       "evidence": "Owner actual CI347 full-map screenshot 00-full-map.webp: narrow district backgrounds flattened to line, text overlaps decoration, compact bottom ornaments compressed.",
       "change": "Replace compact navigation texture stretch with cached dark jade fill and gold active border; retain hand-painted glyphs and current command handlers. Non-combat reduced static loops no repeated redraw; hidden loops no animation advance; actual receipt expiry preserved. Engine and visual validation pending."
     },
-    "owner_map_c": "APPROVED_DESIGN_DIRECTION_PARKED_UNTIL_UI_VFX; preserve canonical R1 source and 528 legal plots"
+    "owner_map_c": "APPROVED_DESIGN_DIRECTION_PARKED_UNTIL_UI_VFX; preserve canonical R1 source and 528 legal plots",
+    "ci348": {
+      "run_id": 48249558849,
+      "commit": "5d7196b7af300dd22183863b687fa9008f2534d7",
+      "browser_artifact_id": 16258676796,
+      "engine": "PASS",
+      "web_export": "PASS",
+      "browser": "FAIL_NO_STABLE_VISIBLE_NATIVE_DISCIPLE_MARKER",
+      "script_faults": 0,
+      "swiftshader_fps": [
+        8,
+        8.4
+      ],
+      "p95_ms": [
+        144,
+        147
+      ],
+      "draw_calls": [
+        75,
+        174
+      ]
+    },
+    "owner_full_data": "Explicit opt-in test-only ECO07 capture through existing internal Web workflow; 9999 is a layout stress value for open points, not a gameplay cap. All registered resources, all R24 templates Q6/+25, 10 equipped slots and Q1-Q5 representatives, one valid V2 profile max realm/floor, roots/talents and actual 8 tabs/facilities; no fake earned receipts or public fixture. Code candidate; runtime NOT RUN.",
+    "overview_polish": "Disable ambient-only animation below 18% native camera zoom (baked R1 remains); reduced static FX return dirty only on visibility/anchor/quality change. Existing art corner accents plus filled button depth, no input or map changes. FPS/visual result pending."
   }
 }

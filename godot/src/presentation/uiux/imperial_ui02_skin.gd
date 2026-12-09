@@ -64,6 +64,17 @@ static func skin_panel(panel: Control, parchment: bool = false) -> void:
     var s := _style(key,Vector4(34,60,34,35),Vector4(10,10,10,10))
     if s != null:
         panel.add_theme_stylebox_override("panel",s)
+    # Small source-art corner accents at the frame edge; preserve content
+    # geometry and all original input/command handlers.
+    if not parchment and panel.size.x >= 200.0 and panel.size.y >= 120.0:
+        var corner := _picture(panel,"ImperialFrameGoldCorner","ui/gold_corner",Vector2.ZERO,Vector2(22,22))
+        if corner != null:
+            corner.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+            corner.offset_left = -25.0
+            corner.offset_top = -25.0
+            corner.offset_right = -3.0
+            corner.offset_bottom = -3.0
+            corner.modulate.a = 0.72
 
 static func skin_progress(bar: ProgressBar) -> void:
     # Native range/value retained; only visual style changes. No fixed painted value.
@@ -93,8 +104,13 @@ static func _nav_style(active: bool, state: String, external_glyph: bool) -> Sty
         style.border_color = Color("f0d89a")
     style.set_border_width_all(2 if active or state == "focus" else 1)
     style.set_corner_radius_all(7 if external_glyph else 5)
+    if state != "focus":
+        style.shadow_color = Color(0.02,0.07,0.06,0.48)
+        style.shadow_size = 2
+        style.shadow_offset = Vector2(0,2)
+        style.border_width_bottom = 2
     style.content_margin_left = 43.0 if external_glyph else 7.0
-    style.content_margin_right = 6.0
+    style.content_margin_right = 21.0 if external_glyph else 6.0
     style.content_margin_top = 3.0
     style.content_margin_bottom = 3.0
     _nav_style_cache[key] = style
@@ -110,6 +126,17 @@ static func skin_navigation(button: Button, active: bool, external_glyph: bool =
     button.alignment = HORIZONTAL_ALIGNMENT_CENTER if external_glyph else HORIZONTAL_ALIGNMENT_LEFT
     button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
     button.clip_text = true
+    # Keep the painted ornament separate from the readable filled surface.
+    # The bottom bar reserves a right margin, so it cannot overlap the label.
+    if external_glyph:
+        var accent := _picture(button,"ImperialNavGoldCorner","ui/gold_corner",Vector2.ZERO,Vector2(16,16))
+        if accent != null:
+            accent.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+            accent.offset_left = -19.0
+            accent.offset_right = -3.0
+            accent.offset_top = 3.0
+            accent.offset_bottom = 19.0
+            accent.modulate.a = 0.95 if active else 0.42
 
 static func skin_tab(button: Button, key: String, active: bool) -> void:
     skin_navigation(button,active)

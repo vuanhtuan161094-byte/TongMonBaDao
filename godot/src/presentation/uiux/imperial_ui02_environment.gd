@@ -7,12 +7,16 @@ const QUALITY = preload("res://src/presentation/uiux/sect_quality_visual_v1.gd")
 const FLOW = preload("res://src/presentation/uiux/shaders/imperial_ui02_flow.gdshader")
 const WATER_PATH := "res://art/uiux/imperial_ui02/vfx/water_reflection.png"
 const PETAL_POOL := 4
+# At 12% core overview CI348 repeatedly paid the native terrain redraw
+# cost for subpixel atmospheric motion. Keep baked R1 art at overview.
+const DETAIL_FX_MIN_ZOOM := 0.18
 var _space: SPACE
 var _petals: Array[Control] = []
 var _ridges: Array[Dictionary] = []
 var _water: Array[Dictionary] = []
 var _clock := 0.0
 var _enabled_last := false
+var _reduced_last := false
 
 func _node_fx(kind: String, opacity: float) -> Control:
     var node: Control = FX.new()
@@ -132,17 +136,21 @@ func _register_water(space: SPACE) -> void:
             mesh.hide()
             _water.append({"node":mesh,"rect":bounds,"material":mat})
 
-func _set_fx(node: Control, mode: String, rect: Rect2, active: bool) -> void:
+func _set_fx(node: Control, mode: String, rect: Rect2, active: bool) -> bool:
+    var changed: bool = node.visible != active
     if active:
+        changed = changed or not node.position.is_equal_approx(rect.position) or not node.size.is_equal_approx(rect.size)
         node.position = rect.position
         node.size = rect.size
     node.visible = active
     node.call("set_context",mode,active)
+    return changed
 
 func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: bool) -> bool:
-    var active := permitted and QUALITY.effects_enabled and camera != null and is_instance_valid(_space)
-    var dirty := _enabled_last != active
+    var active: bool = permitted and QUALITY.effects_enabled and camera != null and is_instance_valid(_space) and camera.zoom.x >= DETAIL_FX_MIN_ZOOM
+    var dirty: bool = _enabled_last != active or _reduced_last != QUALITY.reduced_motion
     _enabled_last = active
+    _reduced_last = QUALITY.reduced_motion
     if not active:
         for node in _petals:
             node.call("set_context","petals",false)
@@ -167,24 +175,29 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
             var rect: Rect2 = anchor["rect"]
             if not view.intersects(rect):
                 continue
-            _set_fx(_petals[visible_count],"petals",rect,true)
+            dirty = _set_fx(_petals[visible_count],"petals",rect,true) or dirty
             visible_count += 1
             if visible_count == _petals.size():
                 break
     for i in range(visible_count,_petals.size()):
-        _set_fx(_petals[i],"petals",Rect2(),false)
+        dirty = _set_fx(_petals[i],"petals",Rect2(),false) or dirty
     var any := visible_count > 0
     for row in _ridges:
         var rect: Rect2 = row["rect"]
         var visible_now := zoom >= 0.10 and view.intersects(rect)
-        _set_fx(row["node"],str(row["mode"]),rect,visible_now)
+        dirty = _set_fx(row["node"],str(row["mode"]),rect,visible_now) or dirty
         any = any or visible_now
     for row in _water:
         var node: Polygon2D = row["node"]
         var rect: Rect2 = row["rect"]
         var mat: ShaderMaterial = row["material"]
-        node.visible = zoom >= 0.10 and view.intersects(rect)
-        mat.set_shader_parameter("phase",0.0 if QUALITY.reduced_motion else _clock)
-        mat.set_shader_parameter("amplitude",0.0 if QUALITY.reduced_motion else 0.009)
-        any = any or node.visible
-    return dirty or any
+        var visible_now: bool = view.intersects(rect)
+        dirty = dirty or node.visible != visible_now
+        node.visible = visible_now
+        if visible_now:
+            mat.set_shader_parameter("phase",0.0 if QUALITY.reduced_motion else _clock)
+            mat.set_shader_parameter("amplitude",0.0 if QUALITY.reduced_motion else 0.009)
+        any = any or visible_now
+    # Camera movement has its own viewport invalidation. Static reduced-mode
+    # overlays need a redraw only when their actual visibility/anchor changes.
+    return dirty or (any and not QUALITY.reduced_motion)
