@@ -1,0 +1,3 @@
+# AS48 / AS49 V3 source art
+
+Owner-selected four-direction 6x6 frame-by-frame pair; preserve 22 other actors and existing Studio. AS48 four original PNGs byte-exact from the approved-method archive. AS49 original PNGs are in the exact raw/final ZIP; connector egress blocked for original image references, not present in Git. No substitution with lower-res or regenerated sheets. All eight final atlas PNGs and two SpriteFrames already tracked under godot/assets/p3/baked_candidates/aschar_v3_pair. See source_manifest.json for provenance and exact SHA. Runtime pilot is not final engine/owner acceptance.
