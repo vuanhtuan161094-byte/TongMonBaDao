@@ -572,7 +572,11 @@ func _facility_apply_light_controls(node: Node) -> void:
     for child in node.get_children():
         if child is Label:
             var label := child as Label
+            if bool(label.get_meta("ui03_owned_label",false)):
+                continue
             label.add_theme_color_override("font_color",SECT_UI_THEME.GOLD if label == building_operation_title else SECT_UI_THEME.TEXT)
+            if label.clip_text:
+                label.autowrap_mode = TextServer.AUTOWRAP_OFF
             label.add_theme_constant_override("outline_size",0)
             label.add_theme_font_override("font",SECT_UI_THEME.font_face("title" if label == building_operation_title else ("strong" if label.get_theme_font_size("font_size") >= 19 else "body")))
         elif child is Button:
@@ -587,6 +591,9 @@ func _facility_apply_light_controls(node: Node) -> void:
             button.add_theme_font_override("font",SECT_UI_THEME.font_face("body"))
         elif child is PanelContainer:
             var card := child as PanelContainer
+            if bool(card.get_meta("ui03_owned_card",false)):
+                _facility_apply_light_controls(card)
+                continue
             var style := card.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
             if style != null:
                 style.bg_color = SECT_UI_THEME.SURFACE
@@ -922,10 +929,25 @@ func _facility_dashboard_metrics() -> void:
         var system := BuildingSystem.new()
         var assigned := system.assigned_worker_ids(state,site)
         var active := system.active_worker_ids(state,site)
+        var occupied := 0
+        var occupied_label := "MẺ / CHỖ"
+        var capacity := system.worker_slots(site)
+        if site.building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
+            occupied = system.resource_timer_jobs(site).size()
+            if occupied == 0:
+                occupied = _legacy_carry_cycle_rows(site).size()
+        elif site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD:
+            occupied_label = "Ô TRỒNG / TỔNG"
+            capacity = system.spirit_plot_slots(site)
+            for plot in system.spirit_field_plots(state,site):
+                if plot is Dictionary and StringName(plot.get("status","")) == BuildingSystem.PLOT_GROWING:
+                    occupied += 1
+        elif site.building_type == BuildingSystem.TYPE_ALCHEMY_HALL:
+            occupied = system.alchemy_jobs(state,site).size()
         rows = [
             ["CẤP CÔNG TRÌNH","Lv%d / %d" % [site.level,site.max_level],"upgrade"],
-            ["ĐANG LÀM / CHỖ","%d / %d" % [active.size(),system.worker_slots(site)],"worker"],
-            ["ĐÃ GÁN / CHỜ","%d / %d" % [assigned.size(),maxi(0,assigned.size()-active.size())],"worker"],
+            [occupied_label,"%d / %d" % [occupied,capacity],"timer"],
+            ["ĐÃ GÁN / CHỜ CHỖ","%d / %d" % [assigned.size(),maxi(0,assigned.size()-active.size())],"worker"],
             ["MẺ HOÀN TẤT",str(int(site.metrics.get("production_batches",0))),"timer"],
             ["ĐÃ NHẬP KHO",str(int(site.metrics.get("units_produced",0))),"resource"]
         ]
@@ -986,6 +1008,9 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
 func _facility_dash_label(parent: Node, content: String, font_size: int, color: Color = Color("24443a")) -> Label:
     var label := Label.new()
     label.text = content
+    label.set_meta("ui03_owned_label",true)
+    label.custom_minimum_size.y = font_size+5
+    label.autowrap_mode = TextServer.AUTOWRAP_OFF
     label.add_theme_font_size_override("font_size",font_size)
     label.add_theme_font_override("font",SECT_UI_THEME.font_face("strong" if font_size >= 18 else "body"))
     label.add_theme_color_override("font_color",color)
@@ -995,6 +1020,7 @@ func _facility_dash_label(parent: Node, content: String, font_size: int, color: 
 
 func _facility_dash_card(parent: Node) -> VBoxContainer:
     var card := PanelContainer.new()
+    card.set_meta("ui03_owned_card",true)
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var style := _art05_style(Color("fff4d9"),Color("b69b64"),1,8)
     style.shadow_size = 0
@@ -1025,6 +1051,7 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     card.add_child(row)
     row.add_child(ITEM_ART.icon(id,42))
     var labels := VBoxContainer.new()
+    labels.custom_minimum_size.x = 72
     labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     row.add_child(labels)
     var resource_name := "Linh Thạch" if id == &"spirit_stone" else ResourceRegistry.new().display_name(id)
@@ -1053,6 +1080,7 @@ func _facility_dash_progress(parent: Node, title: String, detail: String, progre
     name_label.clip_text = true
     name_label.tooltip_text = title
     var status := _facility_dash_label(row,"%d%%" % int(clampf(progress,0.0,100.0)) if active else "CHỜ",16,Color("235b4d") if active else Color("8c643c"))
+    status.custom_minimum_size.x = 58
     status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
     if active:
         var bar := ProgressBar.new()
@@ -1113,9 +1141,24 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     if recipe == &"" or not registry.has(recipe):
         _facility_dash_label(parent,"ĐAN PHƯƠNG · CHỜ ĐIỀU KIỆN",16)
         return
-    var recipe_data := registry.definition(recipe)
-    _facility_dash_label(parent,str(recipe_data.get("name","Đan phương"))+("  ·  Tự động" if demand else "  ·  Cố định"),18)
-    var inputs := system.sx_v55_common_requirements(state,registry.inputs(recipe))
+    var level := 0
+    var sample := "Chưa có đệ tử"
+    for raw_id in system.assigned_worker_ids(state,site):
+        var actor: DiscipleState = state.disciples.get(raw_id)
+        if actor != null:
+            level = WorkforceSystem.new().profession_level_for_state(state,actor,WorkforceSystem.PROF_ALCHEMY)
+            sample = actor.display_name+" · nghề Lv%d" % level
+            break
+    var plan := system._v57_alchemy_plan(state,site,recipe,level)
+    if not bool(plan.get("ok",false)):
+        _facility_dash_label(parent,"ĐAN PHƯƠNG · CHƯA ĐỦ ĐIỀU KIỆN",16)
+        _facility_dash_label(parent,str(plan.get("reason",""))+" · "+sample,13).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        return
+    var output := StringName(plan.get("output_resource_id",""))
+    var output_name := ResourceRegistry.new().display_name(output)
+    _facility_dash_label(parent,output_name+("  ·  Tự động" if demand else "  ·  Cố định"),16).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _facility_dash_label(parent,"Dự kiến mẻ mới · "+sample,13)
+    var inputs: Dictionary = plan.get("requirements",{})
     var ids: Array = inputs.keys()
     ids.sort()
     var grid := _facility_dash_grid(parent,3)
@@ -1125,10 +1168,8 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
         var needed := int(inputs[raw_id])
         var available := warehouse.available_quantity(state,id)
         _facility_dash_resource(grid,id,"%s / %s" % [_compact_number(available),_compact_number(needed)],"Có / cần · mỗi mẻ",available >= needed)
-    var output := registry.output_resource_id(recipe)
     if output != &"":
-        var output_name := ResourceRegistry.new().display_name(output)
-        _facility_dash_resource(grid,output,"×"+str(registry.output_quantity(recipe)),("Phẩm cơ sở · " if not MedicineCatalogueV2.parse_recipe(recipe).is_empty() else "")+"Kho "+_compact_number(warehouse.available_quantity(state,output)))
+        _facility_dash_resource(grid,output,"×"+str(int(plan.get("output_quantity",0))),"Dự kiến · Kho "+_compact_number(warehouse.available_quantity(state,output)))
         grid.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
 
 func _facility_dash_worker_ids(site: BuildingState) -> Array:
@@ -1248,10 +1289,13 @@ func _facility_dashboard_refresh() -> void:
             var resource := system.mine_selected_ore(site) if mine else system.forest_selected_material(site)
             var batch := system.mine_ore_batch_units(site,resource) if mine else system.forest_material_batch_units(site,resource)
             var bulk := system.sx_v55_plan(state,site,resource)
+            if _facility_finite_source(site,resource).has("batch"):
+                batch = int(_facility_finite_source(site,resource)["batch"])
             if not bulk.is_empty():
                 batch = maxi(1,int(round(float(bulk.get("yield",0))*(1.0+0.005*float(maxi(site.level-1,0))))))
             var grid := _facility_dash_grid(column,3)
             _facility_dash_resource(grid,resource,"×"+str(batch),"Mẻ kế tiếp · dự kiến")
+            _facility_finite_source_card(column,site,resource)
             _facility_dash_stock(grid,resource)
             var rate_card := _facility_dash_card(grid)
             _facility_dash_label(rate_card,"SẢN LƯỢNG / PHÚT",12)
@@ -1306,6 +1350,34 @@ func _facility_dashboard_refresh() -> void:
                     button.add_theme_constant_override("icon_max_width",32)
                     node.hide()
     _facility_apply_tab()
+
+# Read the finite-node contract; do not alter stock, regrowth, jobs or receipts.
+func _facility_finite_source(site: BuildingState, resource: StringName) -> Dictionary:
+    var system := BuildingSystem.new()
+    if not EconomySystem.new().r24_funded_jobs_enabled(state) or system.sx_v55_bulk_enabled(state):
+        return {}
+    if resource == BuildingSystem.R24_DEEP_ORE:
+        return {"stock":int(system.r24_deep_node_snapshot(site,state.tick).get("stock",0)),"capacity":BuildingSystem.R24_DEEP_CAPACITY,"batch":BuildingSystem.R24_DEEP_BATCH,"interval":BuildingSystem.R24_DEEP_REGROW_TICKS}
+    var spec: Dictionary = BuildingSystem.R8_FINITE_SOURCES.get(str(resource),{})
+    if spec.is_empty():
+        return {}
+    var node := system.r8_source_node_snapshot(site,str(resource),state.tick)
+    if node.is_empty():
+        return {}
+    return {"stock":int(node.get("stock",0)),"capacity":int(spec["capacity"]),"batch":int(spec["batch"]),"interval":int(spec["interval"])}
+
+func _facility_finite_source_card(parent: Node, site: BuildingState, resource: StringName) -> void:
+    var node := _facility_finite_source(site,resource)
+    if node.is_empty():
+        return
+    var stock := int(node["stock"])
+    var capacity := int(node["capacity"])
+    var batch := int(node["batch"])
+    var card := _facility_dash_card(parent)
+    var available := stock >= batch
+    var title := _facility_dash_label(card,"NGUỒN KHAI THÁC V2  ·  %d / %d" % [stock,capacity],16,Color("235b4d") if available else Color("a33d32"))
+    title.tooltip_text = "Trữ lượng tại nguồn, không phải tồn kho."
+    _facility_dash_label(card,("Còn %d lượt khai thác" % int(stock/batch) if available else "Cạn nguồn · chờ hồi hoặc chọn loại khác")+"  ·  Hồi theo chu kỳ %d phút" % int(node["interval"]),13).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func system_selected_dashboard_resource(site: BuildingState) -> StringName:
     var system := BuildingSystem.new()
@@ -1378,12 +1450,26 @@ func _rebuild_building_management_controls() -> void:
             forge_worker_pending = false
         if selected_building == SectMapPresentation.DEST_FORGE and child is Button and not child is OptionButton and (child as Button).text == "Nâng cấp Luyện Khí Điện":
             section = "upgrade"
+            var site := _facility_dashboard_site()
+            if site != null and site.level >= site.max_level:
+                var upgrade_button := child as Button
+                upgrade_button.text = "Đã tối đa"
+                upgrade_button.disabled = true
         child.set_meta("ui03_category",section)
         if key.begins_with("Person_"):
             child.set_meta("ui03_worker_row",true)
         if key.begins_with("WorkforceSearch_") or key == "WorkforceCandidateToggle" or key == "WorkforceCapacitySummary":
             child.set_meta("ui03_legacy_toolbar",true)
     _facility_actions_pack_field()
+    var advanced_present := false
+    for child in building_management_container.get_children():
+        if str(child.get_meta("ui03_category","")) == "advanced":
+            advanced_present = true
+            break
+    if not advanced_present:
+        var notice := _facility_dash_label(building_management_container,"Không có thao tác chuyên sâu riêng cho công trình này.",16)
+        notice.set_meta("ui03_category","advanced")
+        notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _facility_actions_quotes()
     _facility_actions_roster()
 
@@ -1512,6 +1598,7 @@ func _facility_actions_quotes() -> void:
     if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
         var grid := _facility_dash_grid(production,2)
         _facility_dash_stock(grid,system_selected_dashboard_resource(site))
+        _facility_finite_source_card(production,site,system_selected_dashboard_resource(site))
         var rate := _facility_dash_card(grid)
         _facility_dash_label(rate,"DỰ KIẾN / PHÚT",12)
         _facility_dash_label(rate,_worksite_rate_text(site),17).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1548,6 +1635,7 @@ func _facility_actions_roster() -> void:
     var all := CheckButton.new()
     all.name = "FacilityPortraitAll"
     all.text = "Tất cả đệ tử"
+    all.custom_minimum_size.x = 168
     all.button_pressed = _facility_action_all
     all.toggled.connect(_facility_actions_all)
     toolbar.add_child(all)
@@ -1721,6 +1809,12 @@ func _facility_actions_style(node: Node) -> void:
             button.alignment = HORIZONTAL_ALIGNMENT_CENTER
             if button.tooltip_text.is_empty():
                 button.tooltip_text = button.text
+    elif node is CheckButton:
+        var check := node as CheckButton
+        check.clip_text = false
+        check.add_theme_color_override("font_color",Color("24443a"))
+        check.add_theme_color_override("font_hover_color",Color("24443a"))
+        check.add_theme_color_override("font_pressed_color",Color("24443a"))
     elif node is Label:
         var label := node as Label
         if str(label.name).begins_with("MineUpgradeStatus") or str(label.name).begins_with("UpgradeStatus_"):
@@ -1778,13 +1872,15 @@ func _art05_style_content_tree(node: Node) -> void:
     for child in node.get_children():
         if child is Label:
             var label := child as Label
+            if bool(label.get_meta("ui03_owned_label",false)):
+                continue
             label.add_theme_color_override("font_color",ART05_WHITE)
             label.custom_minimum_size.x = minf(label.custom_minimum_size.x,357.0)
-            label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            label.autowrap_mode = TextServer.AUTOWRAP_OFF if label.clip_text else TextServer.AUTOWRAP_WORD_SMART
             # VIS-07 screenshot review: operation details were too fine at
             # 1280x720. Enforce a restrained 13px floor inside scrolling panels.
             label.add_theme_font_size_override("font_size",maxi(13,label.get_theme_font_size("font_size")))
-            if label.text.length() > 90:
+            if label.text.length() > 90 and not label.clip_text:
                 label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         elif child is PanelContainer:
             var card := child as PanelContainer

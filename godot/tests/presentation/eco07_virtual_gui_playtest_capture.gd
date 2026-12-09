@@ -503,6 +503,7 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
             selected.append(id)
             used[id] = true
         var rejections: Array[Dictionary] = []
+        var source_retries: Array[Dictionary] = []
         var research_index := 0
         for id in selected:
             var actor: DiscipleState = state.disciples[id]
@@ -510,6 +511,17 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
             var result: Dictionary = {}
             if i < 2:
                 result = system.perform_resource_job_step(state,actor,0.25,professions[i],1.0)
+                if str(result.get("reason","")) == "source_node_depleted":
+                    # CI353 proved 24 units / 2 per job = 12 simultaneous
+                    # ordinary-source admissions, independent of Lv100.
+                    # Keep frozen earlier jobs and select another real source.
+                    var alternative := &"huyen_thiet" if i == 0 else &"forest_r01_wood2"
+                    var selection := system.select_mine_ore(state,site.id,alternative) if i == 0 else system.select_forest_material(state,site.id,alternative)
+                    var retry := {"id":str(id),"first_result":result,"selected_resource":str(alternative),"selection":selection}
+                    if bool(selection.get("ok",false)):
+                        result = system.perform_resource_job_step(state,actor,0.25,professions[i],1.0)
+                    retry["retry_result"] = result
+                    source_retries.append(retry)
             elif i == 2:
                 result = system.perform_spirit_field_step(state,actor,0.25)
             elif i == 3:
@@ -532,7 +544,7 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
             actual = (site.production_state.get("jobs",[]) as Array).size()
         actual_total += actual
         full = full and actual == slots and system.assigned_worker_ids(state,site).size() == slots
-        reports.append({"kind":str(kinds[i]),"level":site.level,"max_level":site.max_level,"slots":slots,"assigned":system.assigned_worker_ids(state,site).size(),"actual_jobs_or_growing_plots":actual,"rejections":rejections})
+        reports.append({"kind":str(kinds[i]),"level":site.level,"max_level":site.max_level,"slots":slots,"assigned":system.assigned_worker_ids(state,site).size(),"actual_jobs_or_growing_plots":actual,"rejections":rejections,"source_retries":source_retries})
     var errors: Array[String] = state.validate_invariants()
     errors.append_array(system.validate_invariants(state))
     errors.append_array(WarehouseSystem.new().validate_invariants(state))
