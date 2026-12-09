@@ -289,7 +289,11 @@
         "portable_backup": "same branch .backup.json via existing S04/S05 schema; derived local workspace, explicit guarded import",
         "retrieval": "read short Resume plus exact relevant section; never load full research history or backup into model context by default",
         "over_budget": "split exact ID scope, never drop evidence; keep full text durable",
-        "no_new_tooling": true
+        "no_new_tooling": true,
+        "decision_routing": "docs/design/skill_studio/research/README.md",
+        "qualified_decision_id": "wave/school/branch/local-decision-id; resolve owning record at live HEAD; cite path/ID and reviewed commit or blob",
+        "parallel": "one writer per exact research file; disjoint branch/child family files and optional separate backups; one coordinator for shared branch Resume/checkpoint/decision, serial expected-HEAD reconciliation; refresh relevant decisions before write",
+        "completeness": "12k per packet, not total permitted evidence; preserve full research; follow exact applicable LOCK/HOLD and cross-scope links; split dependent tasks/packets rather than drop governing constraints; unknown stays HOLD"
       }
     }
   }

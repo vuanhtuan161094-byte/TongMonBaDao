@@ -1,0 +1,34 @@
+# Skill research — cross-scope routing (not a second decision register)
+
+S01–S06 TOOLING FREEZE. W01 Ngự Kiếm scoped design research only; Q05 broader PARKED and other branches frozen unless owner explicitly opens a scope. Source/implementation, runtime, Save, CI, VFX, all LOCK/HOLD unchanged. Read [AGENTS](../../../AGENTS.md#skill-studio--production-handoff--owner-2026-12-09) and the skills/Q05 checkpoint first. This file is a **link index**, not an authority for canonical skill changes or a second progress ledger. Full decision wording, alternatives and rationale remain in the owning scoped record. Live PR72 HEAD is the revision authority; INDEX.source_ref is the frozen source pin, not live HEAD.
+
+## Current decision links
+Qualified ID format: `W01/sword/ngu_kiem/K01-D01` (wave/school/branch/local decision ID). Resolve the exact record at current HEAD; cite the qualified ID, path, section/ID, source pin and reviewed record revision (commit or blob). Never reuse local D01/D09 names as globally unique IDs. If an owner decision supersedes an older one, preserve old wording and update owning Resume; dependent research rechecks the owner record before relying on it.
+
+| Decision reference (prefix W01/sword/ngu_kiem/) | Scope / relevance | Owning record |
+|---|---|---|
+| K01-D01, K01-D04 | Game-wide research preference: optional true clone and school-specific distribution. Not a universal unlock or actor authorization. | [Current owner decisions](sword/ngu_kiem.md#resume--current-owner-decisions-and-next-task) |
+| K01-D02, K01-D03 | In-cast Divine manifestation and finite Sword field; current Sword research, other schools may compare only. | [Current owner decisions](sword/ngu_kiem.md#resume--current-owner-decisions-and-next-task) |
+| K02-D05–D08 | Vân Du recipient and alternate A04 tactical-clone candidate; branch-local, no automatic copy. | [Current owner decisions](sword/ngu_kiem.md#resume--current-owner-decisions-and-next-task) |
+| K03-D09, K03-D10 | Kiếm Trận 3→4→6 and bounded AoE falloff research; exact numbers remain HOLD, no global cap override. | [Target-cap review](sword/ngu_kiem.md#target-cap--b2at0102-review-design-paper-analysis-only) |
+
+[Shared frozen authority](../SHARED.json) (B2/AT01–02 etc.) and canonical exact references always prevail over unapproved research. [Ngự Kiếm Resume/full record](sword/ngu_kiem.md) · [portable backup](sword/ngu_kiem.backup.json). Other research files are discoverable by exact path, not automatic full-directory reads.
+
+## Parallel chats — safe ownership
+One integration branch, no branch creation/force/main merge. Owner can authorize multiple chat tasks. Every chat fetches live Draft PR72 HEAD, reads AGENTS, skills/Q05, this index and the relevant scope Resume. Assign one writer to each exact research scope and file; different branch records may be edited independently. Within the same branch, use disjoint future research child files `research/<school>/<branch>/<family-or-exact-id>.md` and corresponding existing-schema optional `.backup.json`, rather than all chats editing the branch Resume/backup. Use stable exact ID/family naming from INDEX. These are research notes, not new canonical skill files or new tools. A shared branch master/Resume, common decision, combined backup or checkpoint row has one designated coordinator; others return exact links/deltas. Each work unit remains durably committed to PR72; use the existing checkpoint as sole queue and reconcile scoped links/summary serially with expected HEAD. No parallel unsupervised writers to the same document or consumer authority.
+
+Example authorized assignments (not automatic activations): one chat Vạn Kiếm Quy Tông signature family, one A04 clone candidate, one separate passive family. Each reads governing branch decisions and only necessary linked dependencies. Do not make an incompatible assumption about A04 while signature research is pending. A dependency proposal from another chat is not owner selection; if unresolved, mark local claim dependent/HOLD and present joint choice to owner. Separate tasks may continue non-conflicting analysis; no automatic new research scope.
+
+Before write, re-fetch HEAD and relevant file/blob revisions. If unrelated commits landed, rebuild your delta on latest HEAD and preserve them. If your owned scope or a governing decision changed, compare and re-evaluate; never overwrite, silently rebase a pinned draft, or infer approval. Use expected-HEAD non-force update. Coordinator links committed work units from owning branch record/skills row (not a duplicate queue), preserving full rationale/history. Open chats do not automatically see new commits or each other's localStorage; refresh the links at start and before design selection/commit. Git-backed notes and explicit packet import are the continuity mechanism, not a real-time synchronized agent network.
+
+## Context completeness rule
+12k is a per-handoff transport limit, not a limit on how much material a design question is allowed to require. Read in layers: exact owner/LOCK/HOLD, owning Resume, current scoped source and actual consumer, necessary linked decision/evidence, then a named history section if needed. Up to 8 focus IDs per task/packet and one named comparison per retrieval; split additional dependent tasks/packets and reconcile conclusions at the coordinator. Retain all decisions, rejected alternatives, conditions, source/consumer references and blockers in durable scope records; no silent omissions to fit packet. No global all-skill/Atlas/Register/backup/history load by default. If source authority, actor ownership, cap, target, effect/receipt budget, timing, fallback or cross-scope dependency is unclear, retrieve evidence or keep HOLD instead of inventing it. Keep the combined working set bounded by meaningful scope, not an arbitrary claim that compression is lossless. No new software, no routine full QA.
+
+## Copy for a new parallel research chat
+```text
+TMB ONE GAME / PR72. Fetch current Draft HEAD and follow AGENTS Skill Studio workflow.
+Authorized task: <one exact family/ID/branch>. Writer scope/path: <own research file only>.
+Read research/README.md, relevant branch Resume and qualified linked decisions at current HEAD. Keep frozen source pin distinct. Verify applicable LOCK/HOLD, exact source/consumer and dependent decisions. If necessary open one named comparison at a time; split over-limit packets, preserve complete research and rejected alternatives in own scoped record.
+Before writing re-fetch HEAD and recheck governing decisions; expected-HEAD non-force update, no overlapping writer or silent overwrite. Return scoped commit, refs, decision/status, dependency and next owner choice to branch coordinator.
+No new tooling, no canonical implementation approval, no runtime/Save/CI/VFX/main change or unauthorized branch research.
+```
