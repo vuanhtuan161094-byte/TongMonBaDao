@@ -1084,6 +1084,10 @@ func _apply_camera(zoom: float, position: Vector2, animate: bool) -> void:
         camera_tween.set_ease(Tween.EASE_OUT)
         camera_tween.tween_property(map_layer, "scale", target_scale, CAMERA_TWEEN_SECONDS)
         camera_tween.tween_property(map_layer, "position", target_position, CAMERA_TWEEN_SECONDS)
+        # The pre-tween refresh uses the old actual transform. Finish at the
+        # settled camera as well, so a return from a close facility cannot
+        # leave far markers or hit rectangles in the previous near LOD.
+        camera_tween.finished.connect(_refresh_world_actor_visibility)
     else:
         map_layer.scale = target_scale
         map_layer.position = target_position
@@ -1904,7 +1908,9 @@ func _bottom_action(action: String) -> void:
         _clear_popup()
         _close_disciple_summary(true)
         _close_building_operation_panel(true)
-        _reset_camera(true)
+        # Native Home restores the core map and actor hit geometry together.
+        # Other camera controls retain their existing smooth tween.
+        _reset_camera(not _native_map_active())
         return
     if action == "disciples":
         var ids: Array = state.disciples.keys()
@@ -10339,7 +10345,7 @@ func _map_worksite_operation_detail(building: BuildingState) -> String:
     ]
 
 func _map_worksite_layout_for_anchor(anchor: Vector2, occupied: Array) -> Dictionary:
-    var zoom := maxf(map_layer.scale.x,0.1)
+    var zoom := maxf(map_layer.scale.x,0.001)
     var screen := map_layer.position+anchor*map_layer.scale.x if _native_map_active() else SectMapCamera.world_to_screen(anchor,map_layer.position,zoom)
     var card := SectProductionWorksiteCue.CARD_SIZE
     var bounds := SectMapCamera.VIEW_RECT.grow(-6.0)
@@ -10422,7 +10428,7 @@ func _refresh_map_worksite_cues() -> void:
             map_layer.add_child(cue)
             cue.z_index = 9
             map_worksite_cues[key] = cue
-        var actual_zoom := maxf(map_layer.scale.x,0.1)
+        var actual_zoom := maxf(map_layer.scale.x,0.001)
         cue.scale = Vector2.ONE/actual_zoom
         cue.position = anchor+Vector2(layout["offset"])/actual_zoom
         cue.display(entry["snapshot"])
@@ -10441,7 +10447,7 @@ func _refresh_map_worksite_cues() -> void:
         map_worksite_cues.erase(key)
         map_worksite_anchors.erase(key)
         map_worksite_screen_offsets.erase(key)
-    map_worksite_last_scale = maxf(map_layer.scale.x,0.1)
+    map_worksite_last_scale = maxf(map_layer.scale.x,0.001)
     if performance_logging_enabled:
         var elapsed_usec := Time.get_ticks_usec()-performance_started_usec
         performance_map_worksite_refresh_count += 1
@@ -10451,7 +10457,7 @@ func _refresh_map_worksite_cues() -> void:
 func _refresh_map_worksite_cue_transforms() -> void:
     if map_layer == null:
         return
-    var actual_zoom := maxf(map_layer.scale.x,0.1)
+    var actual_zoom := maxf(map_layer.scale.x,0.001)
     var show_cues := not _building_operation_is_open() and not _disciple_summary_is_open() and not opened_disciple_profile
     for raw_key in map_worksite_cues.keys():
         var key := str(raw_key)

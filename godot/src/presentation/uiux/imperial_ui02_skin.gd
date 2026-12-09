@@ -3,8 +3,8 @@ extends RefCounted
 const ROOT := "res://art/uiux/imperial_ui02/"
 const FX := preload("res://src/presentation/uiux/imperial_ui02_fx.gd")
 const FACILITY := {"main_hall":"main_hall","residence":"disciple_residence","guidance":"recruitment_altar","cultivation":"cultivation_altar","ren_than_duong":"body_training","medicine":"medicine_hall","alchemy_hall":"alchemy","forge":"forge","mine":"mine","linh_forest":"forest","spirit_field":"field","warehouse":"warehouse","gate":"sect_gate"}
-const GLYPHS := {"spirit_stone":"resources/ling_stone","wood":"resources/spirit_wood","leaf":"resources/herb","ore":"resources/ore","resource":"resources/cargo","recruit_order":"resources/disciple_token","bed":"facilities/disciple_residence","guide":"facilities/recruitment_altar","gate":"facilities/sect_gate","hall":"facilities/main_hall","temple":"facilities/main_hall","person":"facilities/disciple","portrait":"facilities/disciple","worker":"facilities/disciple","map":"facilities/world_map","hunt":"facilities/pve"}
-const ITEMS := {"spirit_stone":"ling_stone","thanh_thiet":"ore","huyen_thiet":"dark_ore","linh_moc":"spirit_wood","thanh_linh_thao":"herb","hoi_xuan_dan":"jade_pills","tu_khi_dan":"jade_pills"}
+const GLYPHS := {"spirit_stone":"resources/ling_stone","wood":"resources/spirit_wood","leaf":"resources/herb","ore":"resources/ore","resource":"resources/cargo","recruit_order":"resources/disciple_token","bed":"facilities/disciple_residence","guide":"facilities/recruitment_altar","gate":"facilities/sect_gate","hall":"facilities/main_hall","temple":"facilities/main_hall","person":"facilities/disciple","portrait":"facilities/disciple","worker":"facilities/disciple","map":"facilities/world_map","hunt":"facilities/pve","warehouse":"facilities/warehouse"}
+const ITEMS := {"spirit_stone":"ling_stone","thanh_thiet":"ore","huyen_thiet":"dark_ore","linh_moc":"spirit_wood","thanh_linh_thao":"herb","hoi_xuan_dan":"jade_pills","tu_khi_dan":"blue_orb","linh_tuy":"spirit_flask","yeu_dan":"fire_core"}
 static var _cache: Dictionary = {}
 static var _style_cache: Dictionary = {}
 static var _nav_style_cache: Dictionary = {}
@@ -164,19 +164,73 @@ static func _picture(parent: Control, node_name: String, key: String, at: Vector
     node.size = extent
     return node
 
+# These chips are views of the two existing ledger fields, not new currencies.
+# Keep the approved painted icon distinct from the live label and exact tooltip.
+static func _hud_balance_chip(top: Control, key: String, caption: String, icon_key: String, at: Vector2, extent: Vector2) -> void:
+    var chip := top.get_node_or_null(key) as Panel
+    if chip == null:
+        chip = Panel.new()
+        chip.name = key
+        chip.mouse_filter = Control.MOUSE_FILTER_PASS
+        top.add_child(chip)
+    chip.position = at
+    chip.size = extent
+    chip.add_theme_stylebox_override("panel",_nav_style(false,"normal",false))
+    _picture(chip,"LedgerIcon",icon_key,Vector2(5,2),Vector2(36,36))
+    for entry in [{"name":"Caption","text":caption,"font":12,"y":1,"h":16,"ink":Color("c7c5ad")},{"name":"Amount","text":"","font":19,"y":16,"h":23,"ink":Color("f4e6c6")}]:
+        var label := chip.get_node_or_null(str(entry["name"])) as Label
+        if label == null:
+            label = Label.new()
+            label.name = str(entry["name"])
+            label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            chip.add_child(label)
+        label.text = str(entry["text"])
+        label.position = Vector2(45,float(entry["y"]))
+        label.size = Vector2(extent.x-52,float(entry["h"]))
+        label.clip_text = true
+        label.add_theme_font_size_override("font_size",int(entry["font"]))
+        label.add_theme_color_override("font_color",Color(entry["ink"]))
+
+static func sync_hud_values(resource_label: Label, treasury_text: String, stone_text: String, treasury_exact: String, stone_exact: String, detail: String) -> bool:
+    var top := resource_label.get_parent() as Control
+    if top == null:
+        return false
+    var treasury := top.get_node_or_null("ImperialTreasuryChip/Amount") as Label
+    var stone := top.get_node_or_null("ImperialStoneChip/Amount") as Label
+    if treasury == null or stone == null:
+        return false
+    treasury.text = treasury_text
+    stone.text = stone_text
+    (treasury.get_parent() as Control).tooltip_text = "Quỹ tông môn: "+treasury_exact
+    (stone.get_parent() as Control).tooltip_text = "Linh Thạch: "+stone_exact
+    resource_label.text = detail
+    return true
+
 static func skin_hud(root: Control, resource_label: Label, time_label: Label) -> void:
     var top := resource_label.get_parent() as Control
     if top != null:
-        var logo := _picture(top,"ImperialUI02Logo","ui/logo",Vector2(75,2),Vector2(215,66))
+        var header := StyleBoxFlat.new()
+        header.bg_color = Color("102a2a")
+        header.border_color = Color("bda36a")
+        header.border_width_bottom = 2
+        top.add_theme_stylebox_override("panel",header)
+        _picture(top,"ImperialUI02Emblem","ui/sect_emblem",Vector2(9,1),Vector2(65,69))
+        var logo := _picture(top,"ImperialUI02Logo","ui/logo",Vector2(76,0),Vector2(218,70))
         if logo != null:
             for child in top.get_children():
                 if child is Label and (child as Label).text == "TÔNG MÔN BÁ ĐẠO":
                     child.hide()
-            time_label.position = Vector2(298,22)
-            time_label.size = Vector2(395,29)
-        if _picture(top,"ImperialUI02SpiritStone","resources/ling_stone",Vector2(834,19),Vector2(42,42)) != null:
-            resource_label.position = Vector2(880,10)
-            resource_label.size = Vector2(374,57)
+            time_label.position = Vector2(302,22)
+            time_label.size = Vector2(392,29)
+        var legacy_stone := top.get_node_or_null("ImperialUI02SpiritStone") as Control
+        if legacy_stone != null:
+            legacy_stone.hide()
+        _hud_balance_chip(top,"ImperialTreasuryChip","Quỹ tông môn","facilities/warehouse",Vector2(833,4),Vector2(205,40))
+        _hud_balance_chip(top,"ImperialStoneChip","Linh Thạch","resources/ling_stone",Vector2(1044,4),Vector2(222,40))
+        resource_label.position = Vector2(833,46)
+        resource_label.size = Vector2(433,22)
+        resource_label.add_theme_font_size_override("font_size",13)
+        resource_label.clip_text = true
     var bottom := root.get_node_or_null("PlayerBottomBar") as Control
     if bottom != null:
         var index := 0

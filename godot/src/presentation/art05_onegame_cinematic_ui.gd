@@ -49,6 +49,7 @@ func _ready() -> void:
     _r2_skin_party_picker()
     _art05_build_sect_master_dock()
     IMPERIAL_UI02.skin_hud(self,resource_label,time_label)
+    _refresh_top_bar()
     _art05_refresh_sect_master_dock()
     _art05_sync_map_chrome()
     var aura := ART06_WORLD.new()
@@ -215,7 +216,7 @@ func _art05_style_global_hud() -> void:
                 Color(0.05,0.19,0.21,0.03),ART05_GOLD,2,10))
             var icon := SECT_UI_ICON.new()
             icon.name = "Art05NavigationGlyph"
-            icon.kind = "hunt" if hunting else ["hall","person","resource","map"][mini(idx,3)]
+            icon.kind = "hunt" if hunting else ["hall","person","warehouse","map"][mini(idx,3)]
             icon.tint = ART05_GOLD
             icon.position = Vector2(10,11)
             icon.size = Vector2(30,30)
@@ -1294,6 +1295,9 @@ func _refresh_top_bar() -> void:
     if state == null or resource_label == null or time_label == null:
         return
     super._refresh_top_bar()
+    var detail := "Đệ tử %d/%d  ·  Thiết %s/%s" % [state.disciples.size(),state.sect.disciple_capacity,_compact_number(_warehouse_quantity(&"thanh_thiet")),_compact_number(_warehouse_available(&"thanh_thiet"))]
+    if IMPERIAL_UI02.sync_hud_values(resource_label,_compact_number(state.sect.treasury),_compact_number(state.sect.spirit_stones),str(state.sect.treasury),str(state.sect.spirit_stones),detail):
+        return
     resource_label.text = "Tiền %s   ·  Linh thạch %s\nĐệ tử %d/%d  ·  Thiết %d/%d" % [
         _compact_number(state.sect.treasury),
         _compact_number(state.sect.spirit_stones),
