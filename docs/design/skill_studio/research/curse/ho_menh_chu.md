@@ -1,7 +1,9 @@
 # Hộ Mệnh Chú — C01 scoped research (owned by Curse specialist)
 
 ## Resume
-See [whole-school dossier](README.md), [exact shard](../../branches/curse/ho_menh_chu.json), source pin d476f4b3b19b936d2ea5522547217fb332b19e88, reviewed HEAD 58c58973ca645ef88c5942f674db2f3764cb4744. SOURCE_PENDING / RESEARCH_PROPOSED / OWNER_SELECTION_PENDING / IMPLEMENTATION_NOT_GRANTED. Do not treat below as source override, new effect, runtime approval or separate chat. Exact family suffixes are as documented in dossier. No changes to raw coefficients, cap, timing, Boss, rare, gear, slots or sources. Family lists below show Human base plus earlier research roles; all variants/parent references retained in exact shard/catalogue.
+See [whole-school dossier](README.md), [exact shard](../../branches/curse/ho_menh_chu.json), source pin d476f4b3b19b936d2ea5522547217fb332b19e88, reviewed HEAD 58c58973ca645ef88c5942f674db2f3764cb4744. SOURCE_PENDING / C01_OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED. Do not treat below as source override, new effect, runtime approval or separate chat. Exact family suffixes are as documented in dossier. No changes to raw coefficients, cap, timing, Boss, rare, gear, slots or sources. Family lists below show Human base plus earlier research roles; all variants/parent references retained in exact shard/catalogue.
+
+**Current selection:** C01/curse/ho_menh_chu/C01-D04=B — observed-state triage, sequential allies vs precise pre-impact guard; owner research selected 2026-12-09. [C01 owner decision history](README.md#c01-owner-decision-history--2026-12-09) is authoritative for research only. Prior options below preserved; historical pending wording superseded.
 
 ## 11 families
 | Key | Name | Human raw source | Candidate role (not selected) |
@@ -25,4 +27,4 @@ C01-D04 A current lowest-HP reactive guard/heal (cleanse highest debuff) vs B ac
 | Đồng Tâm A | Hộ tống | Rotate separate legal A01/A02 casts, move by genuine mobility; no party-wide simultaneous effect | .04 actual move; .08 incoming CC |
 | Tĩnh Mệnh B | Bảo hộ chủ lực | Reserve ultimate for observable high-threat packet, one ally; long CD | .07 own incoming packet only, not ally receipt; .11 heal |
 | Tĩnh Mệnh B | Hộ thân phản kích | A04 ordinary damage when support has no useful recipient; lower rescue uptime | .01 real crit; .08 real incoming CC |
-Root OFF; Minh Mệnh review separate. .07 is wearer damage, not a guard-to-ally multiplier; .11 actual heal only. Rare P05 .028/.030 heal_factor source, rare ultimate no immunity. Actual consumers/guard stack/cleanse selector/solo legality HOLD. Next exact ultimate family and A01/02/03 individually; compare Hộ Kiếm/Hộ Quân only on actual protection attribution. All alternatives stored; no owner selection.
+Root OFF; Minh Mệnh review separate. .07 is wearer damage, not a guard-to-ally multiplier; .11 actual heal only. Rare P05 .028/.030 heal_factor source, rare ultimate no immunity. Actual consumers/guard stack/cleanse selector/solo legality HOLD. Next exact ultimate family and A01/02/03 individually; compare Hộ Kiếm/Hộ Quân only on actual protection attribution. All alternatives stored; C01 owner selection above; implementation HOLD.

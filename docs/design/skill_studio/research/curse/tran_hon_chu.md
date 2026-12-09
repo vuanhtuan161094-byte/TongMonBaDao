@@ -1,7 +1,9 @@
 # Trấn Hồn Chú — C01 scoped research (owned by Curse specialist)
 
 ## Resume
-See [whole-school dossier](README.md), [exact shard](../../branches/curse/tran_hon_chu.json), source pin d476f4b3b19b936d2ea5522547217fb332b19e88, reviewed HEAD 58c58973ca645ef88c5942f674db2f3764cb4744. SOURCE_PENDING / RESEARCH_PROPOSED / OWNER_SELECTION_PENDING / IMPLEMENTATION_NOT_GRANTED. Do not treat below as source override, new effect, runtime approval or separate chat. Exact family suffixes are as documented in dossier. No changes to raw coefficients, cap, timing, Boss, rare, gear, slots or sources. Family lists below show Human base plus earlier research roles; all variants/parent references retained in exact shard/catalogue.
+See [whole-school dossier](README.md), [exact shard](../../branches/curse/tran_hon_chu.json), source pin d476f4b3b19b936d2ea5522547217fb332b19e88, reviewed HEAD 58c58973ca645ef88c5942f674db2f3764cb4744. SOURCE_PENDING / C01_OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED. Do not treat below as source override, new effect, runtime approval or separate chat. Exact family suffixes are as documented in dossier. No changes to raw coefficients, cap, timing, Boss, rare, gear, slots or sources. Family lists below show Human base plus earlier research roles; all variants/parent references retained in exact shard/catalogue.
+
+**Current selection:** C01/curse/tran_hon_chu/C01-D02=A — control-first, soft-control window with priority vs coverage; owner research selected 2026-12-09. [C01 owner decision history](README.md#c01-owner-decision-history--2026-12-09) is authoritative for research only. Prior options below preserved; historical pending wording superseded.
 
 ## 11 families
 | Key | Name | Human raw source | Candidate role (not selected) |

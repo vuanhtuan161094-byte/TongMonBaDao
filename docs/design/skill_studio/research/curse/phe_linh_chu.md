@@ -1,7 +1,9 @@
 # Phệ Linh Chú — C01 scoped research (owned by Curse specialist)
 
 ## Resume
-See [whole-school dossier](README.md), [exact shard](../../branches/curse/phe_linh_chu.json), source pin d476f4b3b19b936d2ea5522547217fb332b19e88, reviewed HEAD 58c58973ca645ef88c5942f674db2f3764cb4744. SOURCE_PENDING / RESEARCH_PROPOSED / OWNER_SELECTION_PENDING / IMPLEMENTATION_NOT_GRANTED. Do not treat below as source override, new effect, runtime approval or separate chat. Exact family suffixes are as documented in dossier. No changes to raw coefficients, cap, timing, Boss, rare, gear, slots or sources. Family lists below show Human base plus earlier research roles; all variants/parent references retained in exact shard/catalogue.
+See [whole-school dossier](README.md), [exact shard](../../branches/curse/phe_linh_chu.json), source pin d476f4b3b19b936d2ea5522547217fb332b19e88, reviewed HEAD 58c58973ca645ef88c5942f674db2f3764cb4744. SOURCE_PENDING / C01_OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED. Do not treat below as source override, new effect, runtime approval or separate chat. Exact family suffixes are as documented in dossier. No changes to raw coefficients, cap, timing, Boss, rare, gear, slots or sources. Family lists below show Human base plus earlier research roles; all variants/parent references retained in exact shard/catalogue.
+
+**Current selection:** C01/curse/phe_linh_chu/C01-D03=B — bounded mark-consumption research, no double amplification; owner research selected 2026-12-09. [C02 Vạn Hồn Phệ Linh](phe_linh_chu/C02-van-hon-phe-linh.md) exact seven IDs + A03 Divine A static read; choices D05–D08 pending. [C01 owner decision history](README.md#c01-owner-decision-history--2026-12-09) is authoritative for research only. Prior options below preserved; historical pending wording superseded.
 
 ## 11 families
 | Key | Name | Human raw source | Candidate role (not selected) |
@@ -25,4 +27,4 @@ C01-D03 A persistent single own mark read/refresh vs B finite consume on one des
 | Thu Phóng A | Boss bền nhịp | Keep useful lawful mark uptime instead of premature hypothetical consume; weak on cleanse | .17, .05 basic fallback |
 | Dẫn Quy B | Tuyến nguyền | A02 line plus actual targets; no propagation on death; weak dispersed | .17 own mark, .04 displacement |
 | Dẫn Quy B | Quần nguyền | Ultimate legal cluster then ordinary targeted follow-up; long CD | .17, .01 real crit |
-All builds hypothesis, no actual gear ownership or typed trait. Rare passive .028/.030 outgoing source only. Next recommend exact ultimate 7 IDs + one named claim/reference (<=8); subsequent A01/A03/A04 separately. Compare Độc Tu only if exact owned DoT interaction question, not automatic synergy. All alternatives retained; no owner selection yet.
+All builds hypothesis, no actual gear ownership or typed trait. Rare passive .028/.030 outgoing source only. C02 exact ultimate 7 IDs + A03 divine.a reviewed; subsequent A01/A03/A04 separately after owner selection. Compare Độc Tu only if exact owned DoT interaction question, not automatic synergy. All alternatives retained; C01 owner selection above; detailed implementation remains HOLD.
