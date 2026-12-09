@@ -3,9 +3,9 @@
 ## Resume
 - Một specialist chịu trách nhiệm cả 3 nhánh và shared; không phân quyền họ/nhánh sang chat khác.
 - Ngày 2026-12-09. Owner yêu cầu nghiên cứu toàn trường phái; kế thừa `0166aa26e4b23f49b8381f27d22c5cc2fdd808cd`; đọc PR72 tại `58c58973ca645ef88c5942f674db2f3764cb4744`, kiểm lại nguồn trên `bc7a6119b25aee6bae84121e84ebe6df03b7d610`; HEAD trước ghi `4e145187cc21b8a0d2d1500180fcd33f036d26ac` (compare không thay đổi nguồn/governing paths). Frozen INDEX source pin `d476f4b3b19b936d2ea5522547217fb332b19e88`.
-- Status: EARLIER_BRANCH_PROPOSAL_ONLY → onboarding/source review hoàn tất; F01 proposal pending owner, NOT_GRANTED. Không phải quyết định runtime, không sửa canonical catalogue/register/Atlas/Save/CI/VFX, không merge main. Q05 broader PARKED; W01–04 và S01–06 frozen. Dossier này là lớp nghiên cứu riêng, không là nguồn runtime.
+- Status: EARLIER_BRANCH_PROPOSAL_ONLY → onboarding/source review hoàn tất; F01 D01–D05=B/B/B/B/B OWNER_RESEARCH_SELECTED; F02 studied, F02-D06–D09 PENDING; IMPLEMENTATION_NOT_GRANTED. Không phải quyết định runtime, không sửa canonical catalogue/register/Atlas/Save/CI/VFX, không merge main. Q05 broader PARKED; W01–04 và S01–06 frozen. Dossier này là lớp nghiên cứu riêng, không là nguồn runtime.
 - 183 ID duy nhất khớp catalogue, 35 family, 3×59+6; 35 Human / 68 Immortal / 80 Divine (bao gồm 12 rare). 0 alias conflict trong 4 shard; 3 label conflict A/B giữa registry và Master/Atlas giữ HOLD. Không tự ý đổi ID/tên.
-- Next exact task sau owner: Sát Phạt signature 7 node + active_03.human (8 focus IDs); làm F02 receipts và so sánh phương án, sau đó tuần tự Phong Tỏa, Tụ Linh, shared, passive/innate, build/dependencies. Không dùng hồ sơ này làm phép triển khai.
+- F02 exact study: [Vạn Tượng Tru Tiên Trận](sat_phat_tran/F02-signature.md), 7 signature nodes + active_03.human (8 focus IDs). Next: owner selects F02-D06–D09, then close paper contract and study remaining Sát Phạt families, passive/innate and builds in bounded tasks before F03/F04. F01 owner choices below; no implementation.
 - Đọc theo exact path/family, tối đa 8 focus IDs và 12k char handoff; 4 shard là nguồn đầy đủ cho 183 ID/parents/rare/numeric, không nhân bản toàn raw vào handoff. Shared routing: [research README](../README.md), [INDEX](../../INDEX.json), [SHARED](../../SHARED.json). Coordinator duy nhất sửa shared index/checkpoint.
 
 ## Canonical evidence & LOCK
@@ -136,7 +136,21 @@ Set .02 requires real armor-down for relevant tier, or actual DEF≥ATK/capacity
 Read [Ngự Kiếm owner research](../sword/ngu_kiem.md) blob `16566b0c3a14182b2d7d3b5cc9249b47212fcdd1` at reviewed head. Exact qualified references W01/sword/ngu_kiem/K01-D01=C optional true clone, D02=B in-cast manifestation, D03=A bounded stationary sword field, D04=B school-specific; K02 D05=B, D06=A, D07=A, D08=B finite clone action scope; K03 D09=B signature target 3→4→6 proposal and D10=B full limited recipient + diminishing extras within total budget, Sword-only; no Formation approval. Do not conflate Kiếm field/manifestation/actor with terrain anchor. M05C Formation specializes arrangement, maintenance, team effects; no duplicate reward.
 Other schools are dependency hypotheses for later one-by-one comparison, not cross-school owner decisions: Đao pressure (no duplicate burst); Song Đao motion/paid HP (do not refund cost); Thương line and actual armor-down (do not manufacture armor-down); Độc owner DoT (no duplicate tick); Cung range/target; Quyền body pressure/tank; Phù conditional magic and separate economic profession; Chú target status/guard; Triệu Hoán independent actor with HP/AI, not terrain node; Chưởng elemental slow/heal with source alias HOLD. Party actual membership, observed positions, eligible targets and own effect source always required. Shared origin/expiry for same channel cannot double count; no free cultivation/training/EXP/loot. Other school specialists own their own choices.
 
-## F01 — Owner decision register (all PENDING, not approved)
+## F01 — Owner research selections (current, 2026-12-09)
+
+Owner verbatim: "Chốt nghiên cứu Trận Tu F01: D01=B, D02=B, D03=B, D04=B, D05=B. Lưu quyết định owner vào hồ sơ formation. Kế thừa 0d99bb2b và HEAD mới nhất PR72. Tiếp tục F02 nghiên cứu chuyên sâu Vạn Tượng Tru Tiên Trận, giữ mọi LOCK, không triển khai runtime."
+
+| Qualified decision | Selected | Research scope |
+|---|---|---|
+| R06/formation/shared/F01-D01 | B | Fixed terrain anchor, linked geometry; one live damaging zone per caster, no independent damaging/summoned anchor. |
+| R06/formation/sat_phat_tran/F01-D02 | B | Liệt Địa periodic; Thiên Cơ timing and finite reallocated pulse budget. No exact new number or consumer approved. |
+| R06/formation/phong_toa_tran/F01-D03 | B | Soft corridor control, legal escape, preserve Boss; no hard wall or disable. |
+| R06/formation/tu_linh_tran/F01-D04 | B | Bounded occupancy-based protection, nonstacking, provenance; no default heal or capacity shield. |
+| R06/formation/tu_linh_tran/F01-D05 | B | Research up to 6 eligible party allies for Tụ Linh signature ONLY. Raw cap3 and B2/AT HOLD preserved; no offensive cap expansion. |
+
+OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED. Original A/C alternatives and initial PENDING history preserved below; not current choices. [F02 exact record](sat_phat_tran/F02-signature.md) has F02-D06–D09 PENDING. Q05 broader parked, no canonical or runtime approval.
+
+## F01 — Initial proposal and alternatives (historical, prior PENDING status)
 Namespace R06/formation; R06 is existing research order, not new wave/release. Local IDs qualified by exact scope; no canon patch.
 | Qualified decision | A | B (recommended) | C |
 |---|---|---|---|
@@ -149,5 +163,6 @@ Namespace R06/formation; R06 is existing research order, not new wave/release. L
 History: 2026-12-09 owner opened school research only, no option selected. F01 created for owner choice; recommendation B/B/B/B/B is specialist draft, not selected. Do not treat later design selection as implementation permission. After explicit owner answer, append date/qualified choices/rationale and exact affected IDs here; preserve prior history, link new scoped record when needed. No decisions silently copied across school.
 
 ## Gaps & next
+- F01 owner B/B/B/B/B recorded 2026-12-09; F02 detailed record now exists; F02-D06–D09 await owner. Original gaps below retained as history.
 - Need per-family detailed actual passive/innate consumer and full legal build/trait evidence, exact cross-school intersections; not finished by source onboarding. Need owner selection F01 before narrowing F02. Label discrepancies, source/codex, rare ownership, B2 cap and B4 provenance remain HOLD. Source reading and formula illustration are not QA, runtime or balance approval.
 - Keep shared research index and checkpoint coordinator-owned; do not overwrite parallel school files. Only own dossier path written. No Save, CI config, VFX, runtime or main change.
