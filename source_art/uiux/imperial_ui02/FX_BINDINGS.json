@@ -1,7 +1,7 @@
 {
   "source_pin": "1236549df520f805b39b4732581b317f204b52cb",
   "rechecked_head": "cbd91716cf7d96044dfd4cd981c144895407da00",
-  "status": "SOURCE_BOUND_CANDIDATE_ENGINE_AND_VISUAL_NOT_RUN",
+  "status": "SOURCE_BOUND_CANDIDATE_FOUNDATION_SMOKE_PASS_RUNTIME_OPEN",
   "combat_vfx": "HOLD",
   "modes": [
     {
@@ -138,6 +138,17 @@
     "engine": "NOT_RUN",
     "visual": "NOT_RUN",
     "runtime_receipts": "NOT_RUN",
-    "reason": "Godot executable unavailable in editing environment; existing branch CI is independent acceptance."
+    "reason": "Godot executable unavailable in editing environment; existing branch CI is independent acceptance.",
+    "foundation_smoke": {
+      "run_id": 48228586379,
+      "run_number": 345,
+      "commit": "63725f6972c2a1e5648aa145c8281d4594afceb7",
+      "status": "SUCCESS",
+      "scope": "Godot 4.7.2 foundation parser and SAFE-02 Warehouse migration; strict project import, Web export, scene capture and VFX receipts SKIPPED",
+      "artifacts": 0
+    },
+    "runtime_acceptance": "OPEN",
+    "selection_ring_fix": "Source-confirmed lifecycle defect: creation-only set_context left hidden dock loop running and failed to restore after Off. Art05 refresh synchronizes existing ring with actual visible dock; engine/visual verification pending.",
+    "next_gate": "Existing [web-playtest] canonical internal Web build, strict Art05 parse, native R1 browser canvas and F8 telemetry. No publish. Existing browser smoke alone cannot certify all 16 modes or earned receipts."
   }
 }

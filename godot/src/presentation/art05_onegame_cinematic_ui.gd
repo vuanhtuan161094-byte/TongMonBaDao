@@ -1720,6 +1720,12 @@ func _art05_refresh_sect_master_dock() -> void:
         and not _building_operation_is_open() and not _popup_is_open() and not _art05_facility_modal_open() \
         and not (build_mode_panel != null and build_mode_panel.visible) \
         and not _disciple_summary_is_open() and not _pve_hunt_overlay_is_open()
+    # The ring was started only when the dock was created. Synchronize the
+    # existing context before the early return: hidden docks must stop work,
+    # and Full/Reduced/Off must be restored on the next visible refresh.
+    var selection_ring := _art05_dock_panel.get_node_or_null("ImperialUI02SelectedRing") as Control
+    if selection_ring != null:
+        selection_ring.call("set_context","selection_ring",_art05_dock_panel.is_visible_in_tree())
     if not _art05_dock_panel.visible:
         return
     var dest := str(_art05_dock_destination)
