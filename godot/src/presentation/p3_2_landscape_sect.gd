@@ -2211,6 +2211,8 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_selector.name = "PvePartyPickerBossSelector"
     pve_party_picker_boss_selector.position = Vector2(26,558)
     pve_party_picker_boss_selector.size = Vector2(286,38)
+    pve_party_picker_boss_selector.fit_to_longest_item = false
+    pve_party_picker_boss_selector.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     pve_party_picker_boss_selector.add_theme_font_size_override("font_size",11)
     pve_party_picker_boss_selector.item_selected.connect(_refresh_v63_boss_selection_details)
     _populate_v63_boss_selector()
@@ -2225,6 +2227,7 @@ func _build_pve_party_picker() -> void:
     extra_vfx_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     extra_vfx_status.add_theme_font_size_override("font_size",12)
     extra_vfx_status.add_theme_color_override("font_color",Color("b9af9b"))
+    extra_vfx_status.mouse_filter = Control.MOUSE_FILTER_PASS
     extra_vfx_status.tooltip_text = "VFX bổ sung chưa qua duyệt mỹ thuật và chưa được phép kích hoạt trong runtime."
     pve_party_picker_panel.add_child(extra_vfx_status)
 
@@ -3259,12 +3262,12 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
         pve_party_picker_boss_start.text = "Thách Boss" if boss_preview_enabled else "Boss chưa mở"
         pve_party_picker_boss_start.tooltip_text = (
             "Thử thách Boss bằng chế độ xem trước kỹ năng đã bật trên bản lưu."
-            if boss_preview_enabled else "Săn thường vẫn khả dụng. Bật Kỹ năng trong bảng trận để mở Boss xem trước."
+            if boss_preview_enabled else "Thử thách Boss đang khóa. Săn thường vẫn khả dụng."
         )
     if pve_party_picker_boss_selector != null:
         pve_party_picker_boss_selector.disabled = pve_party_picker_join_mode or not boss_preview_enabled
         pve_party_picker_boss_selector.tooltip_text = (
-            "Danh sách Boss xem trước; yêu cầu bật Kỹ năng trong bảng trận."
+            "Danh sách Boss đang khóa. Hồ sơ Boss vẫn có thể xem bên phải."
             if not boss_preview_enabled else "Chọn Boss phù hợp với tiến độ đội hình."
         )
     if pve_party_picker_result_button != null:
