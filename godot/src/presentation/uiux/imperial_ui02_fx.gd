@@ -89,17 +89,36 @@ func _process(delta: float) -> void:
         set_process(false)
         queue_redraw()
         return
-    elapsed = fmod(elapsed+delta,120.0)
+    var was_burst: bool = burst_time > 0.0
     burst_time = maxf(0.0,burst_time-delta)
+    var motion_changed: bool = reduced_motion != QUALITY.reduced_motion
+    if motion_changed:
+        reduced_motion = QUALITY.reduced_motion
+        elapsed = 0.0
+        _configure_flow()
+        if _flow_mat != null:
+            _flow_mat.set_shader_parameter("phase",0.0)
+        queue_redraw()
     if not is_visible_in_tree():
+        # Age real receipts even while hidden, but do not advance or repaint
+        # hidden loop animation. A hidden receipt must not replay on reopen.
+        if was_burst and burst_time <= 0.0:
+            queue_redraw()
         if not running and burst_time <= 0.0:
             set_process(false)
         return
-    frame_time += delta
-    if frame_time >= 1.0/30.0:
-        frame_time = 0.0
-        if _flow_rect != null and _flow_rect.visible:
-            _flow_mat.set_shader_parameter("phase",0.0 if reduced_motion else elapsed)
+    # Reduced-mode loops are static. Only a real in-flight receipt needs
+    # animated fading; retain quality polling and expiry without redraw spam.
+    if not reduced_motion:
+        elapsed = fmod(elapsed+delta,120.0)
+    if not reduced_motion or burst_time > 0.0:
+        frame_time += delta
+        if frame_time >= 1.0/30.0:
+            frame_time = 0.0
+            if _flow_rect != null and _flow_rect.visible:
+                _flow_mat.set_shader_parameter("phase",0.0 if reduced_motion else elapsed)
+            queue_redraw()
+    if was_burst and burst_time <= 0.0:
         queue_redraw()
     if not running and burst_time <= 0.0:
         set_process(false)

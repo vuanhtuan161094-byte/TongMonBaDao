@@ -7,6 +7,7 @@ const GLYPHS := {"spirit_stone":"resources/ling_stone","wood":"resources/spirit_
 const ITEMS := {"spirit_stone":"ling_stone","thanh_thiet":"ore","huyen_thiet":"dark_ore","linh_moc":"spirit_wood","thanh_linh_thao":"herb","hoi_xuan_dan":"jade_pills","tu_khi_dan":"jade_pills"}
 static var _cache: Dictionary = {}
 static var _style_cache: Dictionary = {}
+static var _nav_style_cache: Dictionary = {}
 
 static func texture(key: String) -> Texture2D:
     if key.is_empty():
@@ -72,8 +73,46 @@ static func skin_progress(bar: ProgressBar) -> void:
         bar.add_theme_stylebox_override("background",bg)
         bar.add_theme_stylebox_override("fill",fill)
 
+# Compact navigation uses a real filled surface, not an elongated painted
+# ornament stretched across a 30px control. Retain the hand-painted glyph.
+static func _nav_style(active: bool, state: String, external_glyph: bool) -> StyleBoxFlat:
+    var key := "%s|%s|%s" % [str(active),state,str(external_glyph)]
+    if _nav_style_cache.has(key):
+        return _nav_style_cache[key] as StyleBoxFlat
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color("34483b") if active else Color("102e2b")
+    style.border_color = Color("d7bd7b") if active else Color("567466")
+    if state == "hover":
+        style.bg_color = Color("3c5040") if active else Color("21463e")
+        style.border_color = Color("d7bd7b")
+    elif state == "pressed":
+        style.bg_color = Color("24392f")
+        style.border_color = Color("e1c78b")
+    elif state == "focus":
+        style.draw_center = false
+        style.border_color = Color("f0d89a")
+    style.set_border_width_all(2 if active or state == "focus" else 1)
+    style.set_corner_radius_all(7 if external_glyph else 5)
+    style.content_margin_left = 43.0 if external_glyph else 7.0
+    style.content_margin_right = 6.0
+    style.content_margin_top = 3.0
+    style.content_margin_bottom = 3.0
+    _nav_style_cache[key] = style
+    return style
+
+static func skin_navigation(button: Button, active: bool, external_glyph: bool = false) -> void:
+    for state in ["normal","hover","pressed","focus"]:
+        button.add_theme_stylebox_override(state,_nav_style(active,state,external_glyph))
+    var ink := Color("f3dba1") if active else Color("f1ebd9")
+    for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+        button.add_theme_color_override(state,ink)
+    button.add_theme_constant_override("h_separation",6)
+    button.alignment = HORIZONTAL_ALIGNMENT_CENTER if external_glyph else HORIZONTAL_ALIGNMENT_LEFT
+    button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    button.clip_text = true
+
 static func skin_tab(button: Button, key: String, active: bool) -> void:
-    skin_button(button,active)
+    skin_navigation(button,active)
     if FACILITY.has(key):
         var tex := texture("facilities/"+str(FACILITY[key]))
         if tex != null:
@@ -116,7 +155,7 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
         var index := 0
         for child in bottom.get_children():
             if child is Button:
-                skin_button(child as Button,index == 0,true)
+                skin_navigation(child as Button,index == 0,true)
                 index += 1
 
 static func fx_node(parent: Control, name: String, at: Vector2, extent: Vector2) -> Control:

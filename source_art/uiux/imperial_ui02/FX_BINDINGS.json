@@ -1,7 +1,7 @@
 {
   "source_pin": "1236549df520f805b39b4732581b317f204b52cb",
   "rechecked_head": "cbd91716cf7d96044dfd4cd981c144895407da00",
-  "status": "RUNTIME_BLOCKED_CI346_REPAIR_CANDIDATE",
+  "status": "WEB_EXPORT_PASS_BROWSER_MARKER_FAIL_UI_POLISH_CANDIDATE",
   "combat_vfx": "HOLD",
   "modes": [
     {
@@ -135,9 +135,9 @@
   ],
   "full_binding_scope": "Non-combat Imperial UI02; live facility UI anchors and verified native R1 geometry. Gold wisp stays internal. No gameplay, combat or Save changes.",
   "evidence": {
-    "engine": "CI346_PRESENTATION_PARSE_FAIL",
-    "visual": "NOT_RUN",
-    "runtime_receipts": "NOT_RUN",
+    "engine": "CI347_GODOT_4_7_2_SPATIAL_AND_WEB_EXPORT_PASS",
+    "visual": "CI347_BROWSER_CAPTURE_AVAILABLE_NOT_ACCEPTED",
+    "runtime_receipts": "NOT_RUN_ALL_MODE",
     "reason": "Godot executable unavailable in editing environment; existing branch CI is independent acceptance.",
     "foundation_smoke": {
       "run_id": 48228586379,
@@ -149,7 +149,7 @@
     },
     "runtime_acceptance": "OPEN",
     "selection_ring_fix": "Source-confirmed lifecycle defect: creation-only set_context left hidden dock loop running and failed to restore after Off. Art05 refresh synchronizes existing ring with actual visible dock; engine/visual verification pending.",
-    "next_gate": "Existing [imperial-spatial-qa] before internal [web-playtest]; no pipeline change or public deploy. Stop if parser/spatial gate fails; visual and all-mode receipt acceptance still open.",
+    "next_gate": "Existing internal [web-playtest] only; no public deploy, no weakening marker check. Compare actual navigation screenshot and native marker blocker, F8 telemetry; all-mode receipt/visual acceptance remains OPEN.",
     "ci346": {
       "run_id": 48229888067,
       "commit": "6f271db8778bd5f44396043e1a94ff4021ab59a5",
@@ -159,6 +159,23 @@
       "diagnostic_artifact_id": 16253775046,
       "diagnosis": "sect_isometric_world_v1.gd:23 failed to preload/resolve map01_imperial_space.gd; dependent P3/Art02/Art05 compile cascade; map01_master_source_test initialization called unresolved master_meadow_uvs and never reached quit. No Web export/browser capture.",
       "repair": "Move new canopy extraction out of load_source into _collect_imperial_fx_blossoms with explicit types and unique canopy_extent; keep residence_extent and source/projection unchanged. Source-based candidate for parser failure, exact compiler root and resolution require fresh Godot run."
-    }
+    },
+    "ci347": {
+      "run_id": 48247159828,
+      "commit": "48caf152c1b2f8aff308b4c6a5be6aa713e64080",
+      "conclusion": "FAILURE",
+      "foundation_smoke": "PASS",
+      "spatial_source": "PASS",
+      "read_only_earned_binding": "PASS",
+      "web_export": "PASS",
+      "browser": "FAIL_NO_STABLE_VISIBLE_NATIVE_DISCIPLE_MARKER",
+      "browser_artifact_id": 16257082622,
+      "export_artifact_id": 16258065364
+    },
+    "ui_polish": {
+      "evidence": "Owner actual CI347 full-map screenshot 00-full-map.webp: narrow district backgrounds flattened to line, text overlaps decoration, compact bottom ornaments compressed.",
+      "change": "Replace compact navigation texture stretch with cached dark jade fill and gold active border; retain hand-painted glyphs and current command handlers. Non-combat reduced static loops no repeated redraw; hidden loops no animation advance; actual receipt expiry preserved. Engine and visual validation pending."
+    },
+    "owner_map_c": "APPROVED_DESIGN_DIRECTION_PARKED_UNTIL_UI_VFX; preserve canonical R1 source and 528 legal plots"
   }
 }

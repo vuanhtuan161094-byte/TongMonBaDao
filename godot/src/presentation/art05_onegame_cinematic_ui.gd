@@ -1344,10 +1344,6 @@ func _art05_sync_map_chrome() -> void:
         if tab != null:
             tab.visible = not modal
             var active := str(entry["key"]) == str(_art05_dock_destination)
-            tab.add_theme_color_override("font_color",ART05_GOLD if active else ART05_WHITE)
-            var tab_style := _map01_nav_style(active)
-            tab_style.bg_color = Color(0.025,0.065,0.072,0.80) if not active else Color(0.12,0.17,0.15,0.94)
-            tab.add_theme_stylebox_override("normal",tab_style)
             IMPERIAL_UI02.skin_tab(tab,str(entry["key"]),active)
     if gp1_guide_panel != null:
         # Collapsing a district card must not disable actionable onboarding.
@@ -1480,8 +1476,9 @@ func _art05_install_mockup_shell() -> void:
         var tab := get_node_or_null("MasterplanDistrict_"+key) as Button
         if tab != null:
             tab.position = Vector2(16,124+i*33)
-            tab.size = Vector2(116,30)
-            tab.add_theme_font_size_override("font_size",12)
+            # End at x=140, preserving the existing guide/card x=144 clearance.
+            tab.size = Vector2(124,30)
+            tab.add_theme_font_size_override("font_size",13)
             tab.clip_text = true
     if camera_controls_panel != null:
         camera_controls_panel.position = Vector2(18,365)
@@ -1548,7 +1545,7 @@ func _art05_activate_nav(index: int) -> void:
         var button := child as Button
         button.add_theme_color_override("font_color",ART05_GOLD if active else ART05_WHITE)
         button.add_theme_stylebox_override("normal",_map01_nav_style(active,true))
-        IMPERIAL_UI02.skin_button(button,active,true)
+        IMPERIAL_UI02.skin_navigation(button,active,true)
         var glyph := button.get_node_or_null("Art05NavigationGlyph") as Control
         if glyph != null:
             glyph.set("tint",ART05_GOLD if active else ART05_MUTE)
