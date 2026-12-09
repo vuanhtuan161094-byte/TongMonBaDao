@@ -22,6 +22,8 @@ var source_root := ""
 var layers: Dictionary = {}
 var roads: Array = []
 var water: Array = []
+# Read-only measured canopy envelopes, not placement authority.
+var imperial_fx_blossoms: Array[Dictionary] = []
 var bridges: Array = []
 var approaches: Array = []
 var residence_extent := Vector2.ZERO
@@ -171,6 +173,7 @@ func load_source(root: String = ROOT) -> bool:
     living_source_ready = false
     native_visual_ready = false
     native_sites.clear()
+    imperial_fx_blossoms.clear()
     residence_chart_ready = false
     residence_extension_ready = false
     residence_extension_meshes.clear()
@@ -280,6 +283,24 @@ func load_source(root: String = ROOT) -> bool:
     layers = next_layers
     roads = next_roads
     water = next_water
+    for row: Dictionary in scenery:
+        if not str(row.get("template","")).begins_with("IMPERIAL_TEMPLATE_blossom_"):
+            continue
+        var matrix: Array = row.get("matrix_world",[])
+        var source: Dictionary = row.get("source",{})
+        if matrix.size() != 4 or source.is_empty() or float(source.get("height",0.0)) <= 0.0 or float(source.get("actual_bound_radius",0.0)) <= 0.0:
+            continue
+        if not matrix[0] is Array or not matrix[1] is Array or not matrix[2] is Array or matrix[0].size()!=4 or matrix[1].size()!=4 or matrix[2].size()!=4:
+            continue
+        var xy := Vector2(float(matrix[0][3]),-float(matrix[1][3]))
+        var z := float(matrix[2][3])
+        var h := float(source["height"])
+        var radius := float(source["actual_bound_radius"])
+        if not xy.is_finite() or not is_finite(z) or not is_finite(h) or not is_finite(radius):
+            continue
+        var center := project_native(xy,z+h*0.65)
+        var extent := Vector2(radius*65.0,maxf(36.0,h*28.0))
+        imperial_fx_blossoms.append({"id":str(row.get("id","")),"rect":Rect2(center-extent*0.5,extent)})
     bridges = next_bridges
     approaches = next_approaches
     residence_extent = extent

@@ -1,7 +1,7 @@
 {
   "source_pin": "1236549df520f805b39b4732581b317f204b52cb",
-  "rechecked_head": "03463a07755ef1906a8de140ba64818a60335f0d",
-  "status": "OFFLINE_CANDIDATE_NOT_APPLIED_OR_ENGINE_TESTED",
+  "rechecked_head": "cbd91716cf7d96044dfd4cd981c144895407da00",
+  "status": "SOURCE_BOUND_CANDIDATE_ENGINE_AND_VISUAL_NOT_RUN",
   "combat_vfx": "HOLD",
   "modes": [
     {
@@ -16,9 +16,9 @@
       "id": 2,
       "mode": "formation",
       "type": "loop",
-      "status": "HOLD",
-      "trigger": "real active formation receipt/anchor not verified",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "R24 exact terminal setup/wage receipt, valid beneficiary, target, expiry through existing source consumer",
+      "consumer": "imperial_ui02_live_bindings.gd:formation_active; selected target facility frame"
     },
     {
       "id": 3,
@@ -48,17 +48,17 @@
       "id": 6,
       "mode": "forge",
       "type": "loop",
-      "status": "HOLD",
-      "trigger": "exact active forge job and impact anchor not verified",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Live R24 physical job, eligible worker/mentor, not blocked/terminal/due",
+      "consumer": "imperial_ui02_live_bindings.gd:forge_active; forge facility UI frame, not a physical anvil socket"
     },
     {
       "id": 7,
       "mode": "pill_completion",
       "type": "burst",
-      "status": "HOLD",
-      "trigger": "actual accepted alchemy output receipt not verified",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Canonical alchemy warehouse deposit increases both building production counters; no cold-load replay",
+      "consumer": "imperial_ui02_live_bindings.gd:observe/play_receipts"
     },
     {
       "id": 8,
@@ -72,33 +72,33 @@
       "id": 9,
       "mode": "petals",
       "type": "loop",
-      "status": "HOLD",
-      "trigger": "source-approved peach tree anchor",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Exact verified native blossom matrix, measured canopy height/radius, max four visible anchors",
+      "consumer": "map01_imperial_space.gd:imperial_fx_blossoms -> imperial_ui02_environment.gd"
     },
     {
       "id": 10,
       "mode": "clouds",
       "type": "loop",
-      "status": "HOLD",
-      "trigger": "source-approved sky / map anchor",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Source heightfield peripheral high points; atmospheric cloud above ridge, not simulated weather",
+      "consumer": "imperial_ui02_environment.gd:configure/sync"
     },
     {
       "id": 11,
       "mode": "mountain_mist",
       "type": "loop",
-      "status": "HOLD",
-      "trigger": "source-approved terrain anchor",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Source heightfield peripheral high points; actual measured terrain",
+      "consumer": "imperial_ui02_environment.gd:configure/sync"
     },
     {
       "id": 12,
       "mode": "water_reflection",
       "type": "loop",
-      "status": "HOLD",
-      "trigger": "source-approved water polygon / mask",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Verified source lake polygons, water levels, inset mask, reject bridge overlap; streams untouched",
+      "consumer": "imperial_ui02_environment.gd:_register_water/sync"
     },
     {
       "id": 13,
@@ -120,17 +120,24 @@
       "id": 15,
       "mode": "upgrade",
       "type": "burst",
-      "status": "HOLD",
-      "trigger": "actual completed level-up receipt, not button press",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Canonical upgrade_completions and level both advance; no start button or cold-load replay",
+      "consumer": "imperial_ui02_live_bindings.gd:observe/play_receipts"
     },
     {
       "id": 16,
       "mode": "achievement",
       "type": "burst",
-      "status": "HOLD",
-      "trigger": "actual achievement receipt not verified",
-      "consumer": "no runtime hook"
+      "status": "BOUND_SOURCE_CANDIDATE",
+      "trigger": "Actual newly unlocked building milestone coupled to level and completion increase; no new general achievement or reward ledger",
+      "consumer": "imperial_ui02_live_bindings.gd:observe/play_receipts"
     }
-  ]
+  ],
+  "full_binding_scope": "Non-combat Imperial UI02; live facility UI anchors and verified native R1 geometry. Gold wisp stays internal. No gameplay, combat or Save changes.",
+  "evidence": {
+    "engine": "NOT_RUN",
+    "visual": "NOT_RUN",
+    "runtime_receipts": "NOT_RUN",
+    "reason": "Godot executable unavailable in editing environment; existing branch CI is independent acceptance."
+  }
 }

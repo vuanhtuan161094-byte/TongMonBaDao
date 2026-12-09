@@ -3,6 +3,11 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## Pure presentation. Real BuildingSystem/Warehouse/Save/UI buttons are inherited unchanged.
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
 const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
+const IMPERIAL_UI02_LIVE = preload("res://src/presentation/uiux/imperial_ui02_live_bindings.gd")
+const IMPERIAL_UI02_ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
+var _imperial_ui02_live := IMPERIAL_UI02_LIVE.new()
+var _imperial_ui02_env: Node2D
+var _imperial_ui02_env_elapsed := 0.0
 const ART05_GOLD := Color("c9b88f")
 const MAP01_HUD_TOP = preload("res://art/onegame_world_r2/map01_hud_top.svg")
 const MAP01_HUD_BOTTOM = preload("res://art/onegame_world_r2/map01_hud_bottom.svg")
@@ -277,6 +282,8 @@ func _refresh_building_operation_content(rebuild_management_controls: bool = tru
         _facility_apply_light_controls(building_operation_panel)
         _facility_update()
         IMPERIAL_UI02.sync_facility(building_operation_panel,str(selected_building),_art02_working_now())
+        var live_site := _imperial_ui02_live.site_for(state,selected_building,_selected_operation_building())
+        _imperial_ui02_live.sync_panel(building_operation_panel,state,live_site)
 
 func _refresh_building_operation_metrics() -> void:
     if state == null or selected_building not in [SectMapPresentation.DEST_MAIN_HALL,SectMapPresentation.DEST_WAREHOUSE]:
@@ -1297,10 +1304,36 @@ func _refresh_top_bar() -> void:
     ]
 
 func _refresh_all() -> void:
+    var imperial_receipts := _imperial_ui02_live.observe(state)
     super._refresh_all()
+    if _building_operation_is_open() and not _pve_hunt_overlay_is_open():
+        var live_site := _imperial_ui02_live.site_for(state,selected_building,_selected_operation_building())
+        _imperial_ui02_live.play_receipts(building_operation_panel,live_site,imperial_receipts)
+    else:
+        _imperial_ui02_live.clear_panel(building_operation_panel)
     _art05_sync_map_chrome()
     if _art05_dock_panel != null:
         _art05_refresh_sect_master_dock()
+
+func _process(delta: float) -> void:
+    super._process(delta)
+    if not runtime_ready or not is_inside_tree():
+        return
+    _imperial_ui02_env_elapsed += delta
+    if _imperial_ui02_env_elapsed < 0.125:
+        return
+    var elapsed := _imperial_ui02_env_elapsed
+    _imperial_ui02_env_elapsed = 0.0
+    var permitted := _native_map_active() and not production_underlay_frozen and not _pve_hunt_overlay_is_open() and not _popup_is_open() and not _art05_facility_modal_open() and not _building_operation_is_open()
+    if permitted and _imperial_ui02_env == null:
+        _imperial_ui02_env = IMPERIAL_UI02_ENV.new()
+        _imperial_ui02_env.name = "ImperialUI02NativeEnvironment"
+        iso_world.add_child(_imperial_ui02_env)
+        _imperial_ui02_env.call("configure",iso_world.imperial_space)
+    if _imperial_ui02_env == null or iso_world == null or iso_viewport == null:
+        return
+    if bool(_imperial_ui02_env.call("sync",iso_world.camera,Vector2(iso_viewport.size),elapsed,permitted)) and not production_underlay_frozen:
+        iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 # CanvasItem z_index changes rendering, not Control input order. A map
 # shortcut added after the popup used to intercept real clicks on profiles.

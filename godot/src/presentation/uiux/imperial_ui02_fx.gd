@@ -40,9 +40,10 @@ func _tex(id: String) -> Texture2D:
     return _textures[id] as Texture2D
 
 func set_context(kind: String, active: bool) -> void:
+    var motion_changed := reduced_motion != QUALITY.reduced_motion
     reduced_motion = QUALITY.reduced_motion
     var valid := active and kind in LOOPS and QUALITY.effects_enabled
-    if loop_mode == kind and running == valid:
+    if loop_mode == (kind if valid else "") and running == valid and not motion_changed:
         return
     loop_mode = kind if valid else ""
     running = valid
@@ -54,6 +55,7 @@ func set_context(kind: String, active: bool) -> void:
 func play(kind: String) -> void:
     if kind not in BURSTS or not QUALITY.effects_enabled:
         return
+    reduced_motion = QUALITY.reduced_motion
     burst_mode = kind
     burst_time = 1.6
     set_process(true)
