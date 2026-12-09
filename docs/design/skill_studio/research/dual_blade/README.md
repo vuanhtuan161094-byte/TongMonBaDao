@@ -1,7 +1,7 @@
 # Song Đao — W03 whole-school research dossier / ONE GAME
 
 ## Resume — current owner decisions and next task
-Owner 2026-12-09 **DB01 D01=B, D02=B, D03=B, D04=B — OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED**. All 183 IDs/35 families owned by this specialist. Source pin `d476f4b3b19b936d2ea5522547217fb332b19e88`; reviewed evidence HEAD `0d99bb2b4897a41d9ab95d2f1920848989d0533e`, refreshed governing HEAD `9ad98d68cefcc85e7bd4eeab37b594255c8f6f0e`. S01–S06 TOOLING FREEZE; canonical W01–W04 DESIGN FREEZE; broader Q05 PARKED. All LOCK/HOLD, runtime/Save/CI/VFX/Atlas/register/main unchanged. [AGENTS](../../../../../AGENTS.md) · [routing](../README.md).
+Owner 2026-12-09 **DB01 D01–D04=B/B/B/B; DB02 D05–D08=B/B/B/B — OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED**. All 183 IDs/35 families owned by this specialist. Source pin `d476f4b3b19b936d2ea5522547217fb332b19e88`; reviewed evidence HEAD `4fef34eabc12b9994104e46dcc56421352f8aa0a`, refreshed governing HEAD `9582933216f0b6f2c78f365f8b77755cc58eae18`. S01–S06 TOOLING FREEZE; canonical W01–W04 DESIGN FREEZE; broader Q05 PARKED. All LOCK/HOLD, runtime/Save/CI/VFX/Atlas/register/main unchanged. [AGENTS](../../../../../AGENTS.md) · [routing](../README.md).
 
 | Qualified decision | Owner selection |
 |---|---|
@@ -10,7 +10,12 @@ Owner 2026-12-09 **DB01 D01=B, D02=B, D03=B, D04=B — OWNER_RESEARCH_SELECTED /
 | W03/dual_blade/lien_hoan/DB01-D03=B | Twelve blade motions/three bounded damage groups; A distinct A01/A02 same-target roots max2/4s with named sink; B early close forfeits remaining payoff. No twelve separate mastery/crit/root events. |
 | W03/dual_blade/huyet_nguyet/DB01-D04=B | A actual useful HP recovery; B paid burst proposed 30% remaining HP floor, atomic debit before reaction, all miss no debit. Preserve 17 source paid ratios. No resurrection clamp. |
 
-Old DB01 PENDING text below is historical; A/C not selected, rationale preserved. Next [DB02](#db02--ảnh-nhẫn-phản-chiếu-trảm-and-thiên-ảnh-phân-sát) D05–D08 PENDING, recommended B/B/B/B. No owner need repeat DB01. Up to 8 focus IDs/12k per handoff; read exact dependencies. No new journal/backup or browser import claim; Git research record only. Coordinator owns shared checkpoint/routing.
+| W03/dual_blade/anh_nhan/DB02-D05=B | One actual clone, candidate 6s lifetime, max two independently legal strikes; no guarantee or second clone. |
+| W03/dual_blade/anh_nhan/DB02-D06=B | Spawn at valid prior origin, move by own legal path to alternate angle; no teleport/free owner movement. |
+| W03/dual_blade/anh_nhan/DB02-D07=B | Split one finite A04 damage pool between owner and clone; 60/20/20 illustrative, not approved coefficient. |
+| W03/dual_blade/anh_nhan/DB02-D08=B | First strike autonomous, second conditional on real useful A03/ultimate settlement on same live target generation during clone life; no extra root or transfer of their pool. |
+
+DB01/DB02 A/C not selected; original options and rationale retained. [Ảnh Nhẫn DB02 + DB03 record](anh_nhan.md) contains all prior research and next D09–D12 PENDING (recommended B/B/B/B), no new coefficients, slots, shared actor cap or runtime approval. Read child Resume + relevant section; up to 8 focus IDs/12k per handoff, no separate specialist. Source raw shards unchanged. No new S04/S05 backup/browser state claimed. Shared coordinator owns checkpoint/routing.
 
 ## Baseline source navigation (not copied catalogue)
 All four complete shards read sequentially and enumerated: 183 unique IDs / 35 families, 35 Human + 68 Immortal + 68 ordinary Divine + 12 rare Divine. All source rows candidate source pending, cap1, single_target; no alias conflicts within dual_blade. INDEX.source_blobs compared with live tree: zero mismatches. Exact per-ID name, parent, rarity, source catalogue index, source effect/element/ratio/range/cast/CD/hit_count/HP cost and draft pointer stay in linked shards, not duplicated here. Source catalog `godot/data/combat/v63_dual_blade_combat_catalog.json` blob `ee69757422c86e45de513cb0f742c7cdb982516f`.
@@ -108,46 +113,5 @@ Exact focus candidates: `anh_nhan.active_04.divine.a`, `anh_nhan.ultimate.divine
 ## History and handoff
 2026-12-09 — owner authorizes whole school scoped research; baseline read, cross-school governing references linked, no prior school dossier at reviewed HEAD. DB01-D01–D04 proposed, zero owner selections and zero actual runtime approval. Preserve rejected options with rationale after selections. No shared coordinator files changed in specialist write. No new tooling or routine QA; source inventory checks only. Before next selection/write fetch live PR72 and source pin, verify same school/relevant cross-school blob revision. If altered, reconcile with actual record; don't auto-rebase decisions. Next owner action answer D01–D04; next exact focus A04 Divine A or signature selected by owner. Portable S04/S05 backup only when actual scoped journal/task can be generated with existing tooling, not fabricated.
 
-
 ## DB02 — Ảnh Nhẫn Phản Chiếu Trảm and Thiên Ảnh Phân Sát
-Owner DB01 B/B/B/B recorded; DB02 is research only, NOT_GRANTED. Source pin d476f4b3b19b936d2ea5522547217fb332b19e88. Evidence HEAD 0d99bb2b4897a41d9ab95d2f1920848989d0533e; governing Sword blob 2712a382116f2c257655ba3bad83ac56a9a1510a refreshed after concurrent revision. K01–K03 owner selections unchanged; K04 signature decisions pending, not shared clone authority. No canonical changes.
-
-### Eight exact focus IDs
-Prefix tmb.skill.dual_blade.anh_nhan. Shard blob abb28d445e26f362fe36276cdfbdd1108854deb9. All raw metal/single_target/cap1/hit1/source pending. Ratios and raw timing are not actual combat results.
-
-| Suffix | Ratio | Range | Cast sec | CD sec | Parent |
-|---|---:|---:|---:|---:|---|
-| active_04.divine.a | 1.5252 | 2.704 | .485 | 14.88 | active_04.immortal.a |
-| active_04.immortal.a | 1.3776 | 2.704 | .485 | 14.88 | active_04.human |
-| active_04.human | 1.2 | 2.6 | .5 | 16 | none |
-| active_04.divine.b | 1.488 | 2.639 | .515 | 15.68 | active_04.immortal.b |
-| active_01.divine.a | 0 | 3.952 | .0776 | 11.16 | active_01.immortal.a |
-| active_03.divine.a | 1.7159 | 2.704 | .4365 | 13.02 | active_03.immortal.a |
-| ultimate.divine.a | 2.4784 | 3.12 | .776 | 44.64 | ultimate.immortal.a |
-| ultimate.divine.b | 2.418 | 3.045 | .824 | 47.04 | ultimate.immortal.b |
-
-A01 range not actual traveled distance. A04 zero HP cost/duration, no summon profile. Human/Tiên A04 keep progression, Divine A alternate not overlay. Five anchored B forms and A02 Tiên B null unchanged. Prior register /pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/12 and /13; earlier return cut /pending_systems_review/final_shared_contract/quality_identity_reforge/branches/6/actions/3.
-
-### Static producer/consumer evidence
-- godot/src/simulation/combat/v63_dual_blade_skill_combat_system.gd blob df135f59279e662929de0f8fcdd8cf9cb2670292 L119–130,194–223: cap1/hit≤3, learning denied source pending, min1 HP precheck, generic release delegation. No clone producer.
-- v63_human_skill_combat_system.gd blob 1db5ec7931d50aed8cbe8a47e156a3b77008b8e0 L1240–1287: complete_earned_mobility requires living disciple, owned skill, displacement≥.1; timestamp and eligible gear/mastery. L1288–1322 world path sets pending origin/destination/skill; order event occurs before movement. map_battle_v2.gd blob 9076223b7309a71d89981c64c36fb46d8bf3ab27 L329–338,355–362,810–822: manual move/hunt policy cancels pending; arrival within .45 calls completion. Candidate ≥1 displacement and 3s from actual completion, not cast/VFX. Need exact actor/encounter/skill/origin/destination/completion/target-generation token; existing .1 gear threshold stays unchanged.
-- Base L1569–1665 rechecks legal positions/range, evenly divides raw ratio over 1–3 immediate hits for blade/dual_blade, each _deal_direct call crit/lifesteal eligible. MapBattle L1411–1526 checks living attacker/target and per-call root/gear/crit. A04/ultimate raw hit1; no delayed split or true clone. No assuming repeated calls share one crit/root budget. Consumer HOLD.
-- DB01-D04 future blocker: base L1603–1665 paid bonus applied then damage before max(1,hp-cost); MapBattle L1589–1638 settlement attacker HP. This differs from selected atomic debit before reaction and 30% floor. Static concern only, no reproduced lethal reflect; no fix in DB02.
-- Named Triệu Hoán comparison only: v63_summon_skill_combat_system.gd blob 178dc2f526a7b42a1a10cca05b7baec67c5ac2fe L4–15,244–302,312–427 separate candidate actor with valid spawn, HP/life, owner/encounter/cap, no full loadout or linked disciple. Source max one per owner/six active summons plus map cap. _deal_direct(owner,...,"v63_summon",false,...,false), distinct source_actor_id/origin cast, mastery once. Not authorization to copy summon feature gate, passives, attack channel or caps. Shared actor budget/admission/party/reward unresolved.
-
-### Concept
-Working label Lưỡng Ảnh Giáp Công, not canonical rename. Actual owned A01 completion ≥1 → candidate 3s window → alternate A04 on same target generation with legal owner/encounter/range/spawn/actor admission. Token once, no stacking; invalid ordinary lawful A04 fallback before commitment. A03/ultimate movement window is a separate dependency, resolve fan-out vs consumption explicitly; no accidental loss or new producer. Real clone own HP/position/local AI, targetable only under legal selectors, no forced taunt/guard, no guaranteed back-angle, free dodge/teleport, inherited loadout/gear, clone-of-clone, extra disciple/EXP/mastery/reward or shared HP. Death/owner defeat/exit/expiry/target generation change ends contract and forfeits unused payoff. HP ratio/cost/actor cap/clock HOLD.
-
-### DB02 owner choices (all PENDING)
-**W03/dual_blade/anh_nhan/DB02-D05 — count/action window.** A one clone, illustrative 3s and one strike. B one clone, illustrative 6s and two strike opportunities (recommended tactical window). C two clones, illustrative 6s, one strike each from same two-action pool; not twice damage, greater actor/collision impact. Numbers candidate only; HP inheritance and total cap HOLD.
-
-**W03/dual_blade/anh_nhan/DB02-D06 — placement/path.** A at valid prior origin, mostly hold; B spawn at valid prior origin then own legal path to useful alternate angle (recommended); C separately validated opposite-side cell requiring legal route/collision/occupancy proof. Invalid origin/admission before commit → ordinary A04; after admission no free replacement or refund. No owner teleport/through-wall spawn.
-
-**W03/dual_blade/anh_nhan/DB02-D07 — damage budget.** A all A04 pool assigned to finite clone action window (risk if killed/miss). B illustrative 60% initial +20% first clone strike +20% second (recommended bounded allocation; exact percentages not selected just by B). D05=A two groups, C shared 40% not per clone. C full initial A04 plus separately priced incremental finite clone allowance, independent cost/balance/admission review; not recommended within freeze. Example raw 1.5252 = .91512+.30504+.30504 premitigation, not actual HP. Crit/guard/rounding can differ. No extra mastery/crit/gear/root or redistribution after miss. Source hit1 remains. A04 cannot siphon A03/ultimate pool.
-
-**W03/dual_blade/anh_nhan/DB02-D08 — AI coordination.** A both strikes autonomous when legal on original target. B first independent legal strike; second reserved for actual useful owner A03/ultimate settlement on same live target-generation within lifetime (recommended). If unavailable/miss/death/expiry share lost. C both require named owner settlement, often idle. D05=A first independent only under B; C one opportunity each. No predictive AI, guaranteed payoff, retarget, CD reset or new skill root. Exact producer/settlement provenance HOLD.
-
-Example A01 real completion → A04 admitted at legal origin → original release → clone moves and lands first legal strike → owner A03 actual hit → second clone strike if still legal. Ultimate can substitute A03, never third action. If target dies or clone killed, no retarget/refund/extra loot. Boss normal lawful targeting, no immunity/aggro/control override. Vô Tung ultimate independent raw 2.4784 and prior 60/25/15; Hư Ảnh 2.418 and prior 15/25/60 delayed point-lock; no extra A04 pool. B13 Truy Phong actual owner .1 vs candidate 1, clone movement not trigger gear/Phù/Chân Văn/Pháp Bảo/mastery; B14 Sát Tinh actual owner crit not clone inherited. B15/B16 unchanged. Root OFF, typed identity/earned gear HOLD.
-
-Governing W01/sword/ngu_kiem/K01-D01=C,D04=B optional school-specific clones, K02-D07=A,D08=B whitelist/independent actor and finite budget; K03-D09=B,D10=B only Sword AoE, no cap override. Reviewed revised Sword blob above; first write stopped because governing revision changed; actual reread confirmed prior choices unchanged and K04 pending. Next after D05–D08 selection resolve HP inheritance, A01 token fan-out, shared actor admission and receipt/timing semantics. No S04/S05 journal/backup produced, no browser import claim. Static research only. No changes runtime, Save, CI, VFX, tooling, main, shared coordinator files.
-
+Owner B/B/B/B on 2026-12-09. Full original DB02 text moved verbatim to [Ảnh Nhẫn record](anh_nhan.md#db02--ảnh-nhẫn-phản-chiếu-trảm-and-thiên-ảnh-phân-sát), prior exact [6fd36dc9](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/6fd36dc9d7ccfad4ba67d6fc1cd8ee9d3666d19f/docs/design/skill_studio/research/dual_blade/README.md) retained. DB03 in same child; no new specialist, no second product queue.
