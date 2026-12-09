@@ -1,7 +1,7 @@
 # Ngự Kiếm — durable scoped research record / W01 / ONE GAME
 
 ## Resume — current owner decisions and next task
-Scope `sword/ngu_kiem`; INDEX pin `d476f4b3b19b936d2ea5522547217fb332b19e88`; reviewed source evidence HEAD `ccf14f1ac758ed0aee007a9b2f260d9a1bd8c8ef`; fetch live PR72 before each new task. **OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED**. S01–S06 TOOLING FREEZE; Q05 broader PARKED; other branches remain frozen. This is the research reference, not a new canonical mechanic register or status queue. [Checkpoint](../../../../CURRENT_CHECKPOINT.md) remains sole progress authority. Full past research and rejected alternatives preserved below; current selections supersede historical PENDING labels. User explicitly requires durable complete skill design notes and selections; never depend on chat memory or ask the owner to repeat a recorded decision.
+Scope `sword/ngu_kiem`; INDEX pin `d476f4b3b19b936d2ea5522547217fb332b19e88`; reviewed source evidence HEAD `ccf14f1ac758ed0aee007a9b2f260d9a1bd8c8ef`; fetch live PR72 before each new task. **OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED**. S01–S06 TOOLING FREEZE; Q05 broader PARKED; other branches remain frozen. This is the research reference, not a new canonical mechanic register or status queue. [Checkpoint](../../../../../CURRENT_CHECKPOINT.md) remains sole progress authority. Full past research and rejected alternatives preserved below; current selections supersede historical PENDING labels. User explicitly requires durable complete skill design notes and selections; never depend on chat memory or ask the owner to repeat a recorded decision.
 
 | ID | Selected research direction |
 |---|---|
