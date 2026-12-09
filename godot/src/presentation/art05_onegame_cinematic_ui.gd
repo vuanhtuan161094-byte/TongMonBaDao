@@ -71,8 +71,10 @@ func _refresh_building_operation_art() -> void:
         return
     var master_host := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
     if master_host != null and master_host.has_node("MasterFacilityArt"):
-        # The base view is already bound to the exact live renderer texture.
-        # Never replace it with a premium mockup, legacy VIS image or SVG.
+        # Owner UI02: the management room uses approved painted illustration.
+        # Keep the exact actual building texture as a separate, labelled
+        # inset; neither illustration nor the inset is map geometry authority.
+        _facility_painted_hero(master_host)
         return
     var premium := SECT_UI_THEME.facility_texture(str(selected_building))
     if premium != null:
@@ -152,6 +154,64 @@ func _refresh_building_operation_art() -> void:
     if room != null and active and selected_building != SectMapPresentation.DEST_ALCHEMY_HALL:
         room.visible = true
         host.move_child(room,host.get_child_count()-1)
+
+# Presentation-only composition. Existing live job/receipt FX remain in this
+# stage and keep their established anchors. Never draw a new building on MAP01.
+func _facility_painted_hero(stage: Control) -> void:
+    var native := stage.get_node_or_null("MasterFacilityArt") as TextureRect
+    var asset_key := str(IMPERIAL_UI02.FACILITY.get(str(selected_building),""))
+    if native == null or asset_key.is_empty():
+        return
+    var painted := IMPERIAL_UI02.texture("facilities/"+asset_key)
+    if painted == null:
+        return
+    var picture := stage.get_node_or_null("ImperialFacilityPaintedHero") as TextureRect
+    if picture == null:
+        picture = TextureRect.new()
+        picture.name = "ImperialFacilityPaintedHero"
+        picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        stage.add_child(picture)
+    picture.texture = painted
+    picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    picture.offset_left = 16
+    picture.offset_top = 12
+    picture.offset_right = -186
+    picture.offset_bottom = -12
+    var inset := stage.get_node_or_null("ImperialNativeModelInset") as Panel
+    if inset == null:
+        inset = Panel.new()
+        inset.name = "ImperialNativeModelInset"
+        inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        var inset_style := _art05_style(Color("eee7d5"),Color("b49a62"),1,8)
+        inset_style.shadow_size = 0
+        inset.add_theme_stylebox_override("panel",inset_style)
+        stage.add_child(inset)
+        var caption := Label.new()
+        caption.name = "NativeModelCaption"
+        caption.text = "Công trình thực"
+        caption.position = Vector2(4,111)
+        caption.size = Vector2(156,22)
+        caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        caption.add_theme_font_size_override("font_size",13)
+        caption.add_theme_color_override("font_color",Color("30453a"))
+        inset.add_child(caption)
+    inset.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    inset.offset_left = -178
+    inset.offset_top = -154
+    inset.offset_right = -14
+    inset.offset_bottom = -14
+    native.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    native.offset_left = -170
+    native.offset_top = -146
+    native.offset_right = -22
+    native.offset_bottom = -39
+    # Reuse node instances; do not obscure or disable live FX.
+    stage.move_child(picture,0)
+    stage.move_child(inset,1)
+    stage.move_child(native,2)
 
 func _art05_style_global_hud() -> void:
     var bottom := get_node_or_null("PlayerBottomBar") as Panel
@@ -583,14 +643,8 @@ func _facility_apply_tab() -> void:
     for index in range(nav.get_child_count()):
         var button := nav.get_child(index) as Button
         var active := index == _facility_tab_index
-        var skin := "jade" if active else "ivory"
-        var ink := SECT_UI_THEME.INK if active else SECT_UI_THEME.TEXT
-        button.add_theme_stylebox_override("normal",SECT_UI_THEME.primary_button_skin(Color.WHITE,skin))
-        button.add_theme_stylebox_override("hover",SECT_UI_THEME.primary_button_skin(Color(1.0,1.0,0.94),skin))
-        button.add_theme_stylebox_override("pressed",SECT_UI_THEME.primary_button_skin(Color(0.90,0.90,0.86),skin))
-        button.add_theme_color_override("font_color",ink)
-        button.add_theme_color_override("font_hover_color",ink)
-        button.add_theme_color_override("font_pressed_color",ink)
+        IMPERIAL_UI02.skin_navigation(button,active)
+        button.alignment = HORIZONTAL_ALIGNMENT_CENTER
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
     var overview := _facility_tab_index == 0
     var actions := _facility_tab_index == 1
@@ -621,19 +675,26 @@ func _facility_apply_tab() -> void:
     var overview_action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
     if overview_action != null:
         overview_action.visible = overview
+        IMPERIAL_UI02.skin_button(overview_action,true)
 
 func _facility_update() -> void:
     if building_operation_panel == null or selected_building == &"":
         return
     var scenery := building_operation_panel.get_node_or_null("FacilityStandardScenery") as TextureRect
     if scenery != null:
-        if iso_world != null and iso_world._master_active():
-            scenery.texture = iso_world.master_art.material_texture("meadow")
-            scenery.modulate = Color(1,1,1,0.16)
-        else:
-            var texture := SECT_UI_THEME.facility_texture(str(selected_building))
-            scenery.texture = texture if texture != null else FACILITY_SCENERY
-            scenery.modulate = Color(1,1,1,0.38)
+        scenery.hide()
+    # The generic light-control pass remains shared with other legacy views.
+    # Restore contrast only on the direct labels of this dark jade shell.
+    for child in building_operation_panel.get_children():
+        if child is Label and child != building_operation_body and child.name not in [
+            &"FacilitySectionTitle",&"FacilitySectionHint",&"R2ActionCaption",&"R2LiveCaption"
+        ]:
+            child.add_theme_color_override("font_color",Color("e7dec6"))
+    building_operation_title.add_theme_color_override("font_color",Color("f1d18b"))
+    var close := building_operation_panel.get_node_or_null("CloseBuildingOperation") as Button
+    if close != null:
+        IMPERIAL_UI02.skin_navigation(close,false)
+        close.alignment = HORIZONTAL_ALIGNMENT_CENTER
     var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
     if caption != null:
         var building := _selected_operation_building()
@@ -649,8 +710,12 @@ func _facility_fullscreen_reflow() -> void:
     building_operation_panel.position = Vector2.ZERO
     building_operation_panel.size = Vector2(1280,720)
     building_operation_panel.z_index = 90
-    building_operation_panel.add_theme_stylebox_override("panel",_art05_style(
-        SECT_UI_THEME.DEEP,_art05_accent(),1,0))
+    var shell_style := _art05_style(Color("0b2728"),Color("bda36a"),1,0)
+    shell_style.shadow_size = 0
+    building_operation_panel.add_theme_stylebox_override("panel",shell_style)
+    var stray_corner := building_operation_panel.get_node_or_null("ImperialFrameGoldCorner") as Control
+    if stray_corner != null:
+        stray_corner.hide()
     var ornament := building_operation_panel.get_node_or_null("Art05PremiumJadeFrame")
     if ornament != null:
         ornament.visible = false
@@ -708,13 +773,18 @@ func _facility_fullscreen_reflow() -> void:
     if reading_surface != null:
         reading_surface.position = Vector2(646,234)
         reading_surface.size = Vector2(602,434)
-        reading_surface.add_theme_stylebox_override("panel",_art05_style(SECT_UI_THEME.SURFACE,SECT_UI_THEME.BORDER,1,12))
+        var reading_style := _art05_style(Color("f4e6c6"),Color("bda36a"),1,12)
+        reading_style.shadow_size = 0
+        reading_surface.add_theme_stylebox_override("panel",reading_style)
     var art := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
     if art != null:
         art.position = Vector2(24,234)
         art.size = Vector2(610,343)
-        art.add_theme_stylebox_override("panel",_art05_style(
-            SECT_UI_THEME.SURFACE_LIGHT,_art05_accent(),1,10))
+        var painted_frame := IMPERIAL_UI02._style("ui/jade_panel",Vector4(34,60,34,35),Vector4(10,10,10,10))
+        if painted_frame != null:
+            art.add_theme_stylebox_override("panel",painted_frame)
+        else:
+            art.add_theme_stylebox_override("panel",_art05_style(Color("143d38"),Color("bda36a"),1,10))
     var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
     if caption != null:
         caption.position = Vector2(24,588)
@@ -729,16 +799,15 @@ func _facility_fullscreen_reflow() -> void:
         section.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     var hint := building_operation_panel.get_node_or_null("FacilitySectionHint") as Label
     if hint != null:
-        hint.position = Vector2(660,646)
-        hint.size = Vector2(350,18)
+        hint.hide() # Existing tabs and visible action already explain the route.
     var overview_action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
     if overview_action != null:
         overview_action.position = Vector2(1020,608)
         overview_action.size = Vector2(208,36)
     building_operation_body.position = Vector2(660,291)
     building_operation_body.size = Vector2(558,305)
-    building_operation_body.add_theme_font_size_override("font_size",18)
-    building_operation_body.add_theme_constant_override("line_spacing",6)
+    building_operation_body.add_theme_font_size_override("font_size",17)
+    building_operation_body.add_theme_constant_override("line_spacing",5)
     building_operation_body.add_theme_color_override("font_color",SECT_UI_THEME.TEXT)
     building_operation_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var picker := building_operation_panel.get_node_or_null("MineOreHero") as HBoxContainer
