@@ -1001,7 +1001,6 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     # Actual 1280x720 profile capture showed the old parchment shell breaking
     # the common jade/gold UI. Preserve specialized radar/equipment surfaces.
     panel.add_theme_stylebox_override("panel",_art05_style(ART05_DEEP,ART05_GOLD,2,16))
-    var names := ["Tổng Quan","Thuộc tính","Công pháp","Trang bị","Huyết Mạch","Thể Chất","Quan hệ"]
     for child in panel.get_children():
         if child is Label:
             child.add_theme_color_override("font_color",ART05_GOLD)
@@ -1009,8 +1008,7 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
             var button := child as Button
             var node_name := str(button.name)
             if node_name.begins_with("DeepDiscipleTab_"):
-                var index := int(node_name.trim_prefix("DeepDiscipleTab_"))
-                var active: bool = index >= 0 and index < names.size() and names[index] == tab_name
+                var active := button.text == _disciple_profile_tab_label(tab_name)
                 button.add_theme_stylebox_override("normal",_art05_style(ART05_GOLD if active else ART05_JADE,ART05_GOLD if active else ART05_MUTE,1,8))
                 button.add_theme_color_override("font_color",ART05_DEEP if active else ART05_WHITE)
                 button.add_theme_color_override("font_hover_color",ART05_WHITE)

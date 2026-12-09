@@ -1810,7 +1810,9 @@ func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_o
         empty.text = "Chưa có Mỏ / Linh Lâm / Linh Điền. Không thể phân công."
         empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         rows.add_child(empty)
-    panel.size.y = clampf(180.0+float(count)*83.0,420.0,546.0)
+    # Fit the last action in the common three-building view, including the
+    # command and withdrawal row. Longer lists still scroll.
+    panel.size.y = clampf(scroll.position.y + rows.get_combined_minimum_size().y + 18.0,420.0,546.0)
     scroll.size.y = panel.size.y-scroll.position.y-18.0
     _ensure_disabled_controls_readable(panel)
 
@@ -12981,7 +12983,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         tab.add_theme_color_override("font_hover_color", INK)
         var active := tab_names[index] == tab_name
         tab.add_theme_stylebox_override("normal", _style(Color(0.97, 0.88, 0.64, 1.0) if active else Color(0.88, 0.82, 0.67, 1.0), GOLD if active else Color(0.45, 0.37, 0.25, 1.0), 2 if active else 1, 7))
-        tab.pressed.connect(Callable(self, "_open_disciple_deep_screen").bind(selected_id, str(tab_names[index])))
+        if not active:
+            tab.pressed.connect(Callable(self, "_open_disciple_deep_screen").bind(selected_id, tab_names[index]))
         panel.add_child(tab)
     details_scroll.set_deferred("scroll_vertical",int(disciple_profile_tab_scroll_positions.get("%s|%s" % [str(disciple_id),tab_name],0)))
     _ensure_disabled_controls_readable(panel)
