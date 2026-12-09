@@ -2,6 +2,9 @@
 
 **One chat owns the whole school `sword`.** Owner correction 2026-12-09, evidence HEAD `749cb529b2746e9c668d26adb0af60d976c75f44`, INDEX source pin `d476f4b3b19b936d2ea5522547217fb332b19e88`. [School routing](../README.md) · [Shared rules/authority](../../SHARED.json) · [INDEX](../../INDEX.json) · [CURRENT_CHECKPOINT](../../../../../CURRENT_CHECKPOINT.md). Existing frozen detailed designs and exact rows read-only. **Ngự Kiếm paper closed D01–D26; K08–K09 Sát Kiếm D27–D35 selected; K10 D36–D41=B, D42=A selected; K11 D43–D48=B selected, Sát Kiếm paper closed; K12 Hộ Kiếm D49–54=B selected; K13–K15 D55–72 SPECIALIST_SELECTED_UNDER_OWNER_DELEGATION; SWORD DESIGN_RESEARCH_CLOSED / IMPLEMENTATION_NOT_GRANTED**. No canonical approval. This dossier is a full-school orientation and source map, not copied catalogue or proof of runtime acceptance. Read it first on every Sword successor; retrieve all necessary family details from exact source shards and branch research. Current chat remains Sword specialist through all branches, actives, passives, innate, progression, equipment and shared mechanics, not just one signature. Preserve S01–S06 TOOLING FREEZE and all LOCK/HOLD.
 
+## Current B+C resume — 2026-12-09
+Owner explicitly chose B and C after reviewing shallow LIVE mechanics. [SIMULATION — B+C research and model evidence](SIMULATION.md#owner-bc--sword-combat-mechanics-first--reopened-design-candidate-09122026): B improved K-FINAL mechanism preview; C01–C06 isolated candidate CC/identity redesign for owner review. K-FINAL and D01–D72 historical authority retained; no canonical runtime/Save/CI/VFX/rare/shared approvals. Open next: real browser/playability and owner selection of C proposals; no more research or engine change by inference.
+
 ## Complete source coverage
 | Exact branch | Source shard (all stage rows, metrics, pointers) | Reviewed shard blob | IDs | Families | Maturity |
 | --- | --- | --- | ---: | ---: | --- |
