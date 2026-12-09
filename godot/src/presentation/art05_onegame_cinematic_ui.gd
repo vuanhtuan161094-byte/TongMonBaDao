@@ -174,6 +174,7 @@ func _facility_painted_hero(stage: Control) -> void:
         picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         stage.add_child(picture)
     picture.texture = painted
+    picture.show()
     picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     picture.offset_left = 16
     picture.offset_top = 12
@@ -208,6 +209,30 @@ func _facility_painted_hero(stage: Control) -> void:
     native.offset_top = -146
     native.offset_right = -22
     native.offset_bottom = -39
+    if _facility_dashboard_enabled():
+        picture.offset_right = -12
+        picture.offset_bottom = -12
+        inset.offset_left = -128
+        inset.offset_top = -112
+        inset.offset_right = -10
+        inset.offset_bottom = -10
+        var inset_caption := inset.get_node_or_null("NativeModelCaption") as Label
+        if inset_caption != null:
+            inset_caption.position = Vector2(2,78)
+            inset_caption.size = Vector2(114,21)
+            inset_caption.add_theme_font_size_override("font_size",11)
+        native.offset_left = -122
+        native.offset_top = -106
+        native.offset_right = -16
+        native.offset_bottom = -33
+    else:
+        var inset_caption := inset.get_node_or_null("NativeModelCaption") as Label
+        if inset_caption != null:
+            inset_caption.position = Vector2(4,111)
+            inset_caption.size = Vector2(156,22)
+            inset_caption.add_theme_font_size_override("font_size",13)
+    inset.show()
+    native.show()
     # Reuse node instances; do not obscure or disable live FX.
     stage.move_child(picture,0)
     stage.move_child(inset,1)
@@ -342,11 +367,15 @@ func _refresh_building_operation_content(rebuild_management_controls: bool = tru
         _art05_tint()
         _facility_apply_light_controls(building_operation_panel)
         _facility_update()
+        _facility_dashboard_refresh()
         IMPERIAL_UI02.sync_facility(building_operation_panel,str(selected_building),_art02_working_now())
         var live_site := _imperial_ui02_live.site_for(state,selected_building,_selected_operation_building())
         _imperial_ui02_live.sync_panel(building_operation_panel,state,live_site)
 
 func _refresh_building_operation_metrics() -> void:
+    if _facility_dashboard_enabled() and state != null:
+        _facility_dashboard_metrics()
+        return
     if state == null or selected_building not in [SectMapPresentation.DEST_MAIN_HALL,SectMapPresentation.DEST_WAREHOUSE]:
         super._refresh_building_operation_metrics()
         return
@@ -648,7 +677,17 @@ func _facility_apply_tab() -> void:
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
     var overview := _facility_tab_index == 0
     var actions := _facility_tab_index == 1
-    building_operation_body.visible = overview
+    var dashboard := _facility_dashboard_enabled()
+    building_operation_body.visible = overview and not dashboard
+    var overview_dashboard := building_operation_panel.get_node_or_null("FacilityDashboard") as Control
+    if overview_dashboard != null:
+        overview_dashboard.visible = overview and dashboard
+    var crew_dashboard := building_operation_panel.get_node_or_null("FacilityDashboardCrew") as Control
+    if crew_dashboard != null:
+        crew_dashboard.visible = dashboard
+    var feedback_dashboard := building_operation_panel.get_node_or_null("FacilityDashboardFeedback") as Control
+    if feedback_dashboard != null:
+        feedback_dashboard.visible = dashboard and not building_management_feedback.is_empty()
     building_operation_scroll.visible = actions
     building_operation_live_panel.visible = _facility_tab_index == 2
     # The fullscreen layout has its own header rule; this legacy divider spans
@@ -658,7 +697,7 @@ func _facility_apply_tab() -> void:
             child.visible = false
     var picker := building_operation_panel.get_node_or_null("MineOreHero") as Control
     if picker != null:
-        picker.visible = actions and selected_building in [
+        picker.visible = (actions or (overview and dashboard)) and selected_building in [
             SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST
         ] and picker.get_child_count() > 0
     for caption_name in ["R2ActionCaption","R2LiveCaption"]:
@@ -667,14 +706,16 @@ func _facility_apply_tab() -> void:
             old_caption.visible = false
     var title := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
     if title != null:
-        var label := _building_name(selected_building)
         match _facility_tab_index:
-            0: title.text = "Tổng quan"
-            1: title.text = "Điều hành"
-            2: title.text = "Tình trạng"
+            0: title.text = "VẬN HÀNH" if dashboard else "Tổng quan"
+            1: title.text = "ĐIỀU HÀNH" if dashboard else "Điều hành"
+            2: title.text = "MẺ & NHÂN SỰ" if dashboard else "Tình trạng"
+        if dashboard:
+            title.tooltip_text = building_operation_body.tooltip_text
     var overview_action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
     if overview_action != null:
         overview_action.visible = overview
+        overview_action.text = "Điều hành  ›" if dashboard else "Mở điều hành  ›"
         IMPERIAL_UI02.skin_button(overview_action,true)
 
 func _facility_update() -> void:
@@ -835,7 +876,452 @@ func _facility_fullscreen_reflow() -> void:
         building_operation_live_scroll.size = Vector2(551,316)
     if building_operation_live_content != null:
         building_operation_live_content.custom_minimum_size.x = 521
+    if _facility_dashboard_enabled():
+        _facility_dashboard_layout(has_picker)
     _facility_apply_tab()
+
+
+# UI03: structured read-only dashboards for the five production facilities.
+# Existing state, selection signals, upgrade/production controls and receipt
+# ownership are deliberately untouched. No values are baked into the artwork.
+func _facility_dashboard_enabled() -> bool:
+    return selected_building in [
+        SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,
+        SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_ALCHEMY_HALL,
+        SectMapPresentation.DEST_FORGE
+    ]
+
+func _facility_dashboard_site() -> BuildingState:
+    return _imperial_ui02_live.site_for(state,selected_building,_selected_operation_building())
+
+func _facility_dashboard_metrics() -> void:
+    for child in building_operation_metrics.get_children():
+        building_operation_metrics.remove_child(child)
+        child.queue_free()
+    var site := _facility_dashboard_site()
+    var rows: Array = []
+    if site == null:
+        rows = [["CÔNG TRÌNH","Chưa xây","upgrade"]]
+    elif selected_building == SectMapPresentation.DEST_FORGE:
+        rows = [
+            ["CẤP CÔNG TRÌNH","Lv%d / %d" % [site.level,site.max_level],"upgrade"],
+            ["CÔNG VIỆC",str(Array(site.production_state.get("jobs",[])).size()),"timer"],
+            ["BẢN VẼ HIẾM",str(Dictionary(site.production_state.get("rare_blueprints",{})).size()),"resource"],
+            ["HỖ TRỢ RÈN",str(state.sect.forge_support_points),"resource"]
+        ]
+    else:
+        var system := BuildingSystem.new()
+        var assigned := system.assigned_worker_ids(state,site)
+        var active := system.active_worker_ids(state,site)
+        rows = [
+            ["CẤP CÔNG TRÌNH","Lv%d / %d" % [site.level,site.max_level],"upgrade"],
+            ["ĐANG LÀM / CHỖ","%d / %d" % [active.size(),system.worker_slots(site)],"worker"],
+            ["ĐÃ GÁN / CHỜ","%d / %d" % [assigned.size(),maxi(0,assigned.size()-active.size())],"worker"],
+            ["MẺ HOÀN TẤT",str(int(site.metrics.get("production_batches",0))),"timer"],
+            ["ĐÃ NHẬP KHO",str(int(site.metrics.get("units_produced",0))),"resource"]
+        ]
+    for entry in rows:
+        var card := SECT_UI_THEME.metric_card(str(entry[0]),str(entry[1]),str(entry[2]),ART05_GOLD)
+        card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        card.custom_minimum_size = Vector2(0,72)
+        var value := card.find_child("MetricValue",true,false) as Label
+        if value != null:
+            value.tooltip_text = str(entry[1])
+            value.add_theme_font_size_override("font_size",20)
+        building_operation_metrics.add_child(card)
+
+func _facility_dashboard_layout(has_picker: bool) -> void:
+    var surface := building_operation_panel.get_node_or_null("FacilityReadingSurface") as Panel
+    surface.position = Vector2(452,234)
+    surface.size = Vector2(796,462)
+    var art := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
+    art.position = Vector2(24,234)
+    art.size = Vector2(416,306)
+    var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
+    caption.position = Vector2(24,544)
+    caption.size = Vector2(416,33)
+    var section := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
+    section.position = Vector2(466,239)
+    section.size = Vector2(750,33)
+    section.add_theme_font_size_override("font_size",20)
+    var action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
+    action.position = Vector2(1024,650)
+    action.size = Vector2(208,36)
+    var picker := building_operation_panel.get_node_or_null("MineOreHero") as HBoxContainer
+    if picker != null:
+        picker.position = Vector2(466,276)
+        picker.size = Vector2(764,64)
+        for raw_button in picker.get_children():
+            var button := raw_button as Button
+            if button == null:
+                continue
+            button.custom_minimum_size = Vector2(0,64)
+            button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+            button.add_theme_font_size_override("font_size",13)
+    var top := 350 if has_picker else 276
+    building_operation_scroll.position = Vector2(466,top)
+    building_operation_scroll.size = Vector2(764,642-top)
+    building_operation_content.custom_minimum_size.x = 734
+    building_management_container.custom_minimum_size.x = 734
+    building_operation_live_panel.position = Vector2(464,276)
+    building_operation_live_panel.size = Vector2(770,366)
+    building_operation_live_scroll.position = Vector2(9,8)
+    building_operation_live_scroll.size = Vector2(752,350)
+    building_operation_live_content.custom_minimum_size.x = 724
+
+func _facility_dash_label(parent: Node, content: String, font_size: int, color: Color = Color("24443a")) -> Label:
+    var label := Label.new()
+    label.text = content
+    label.add_theme_font_size_override("font_size",font_size)
+    label.add_theme_font_override("font",SECT_UI_THEME.font_face("strong" if font_size >= 18 else "body"))
+    label.add_theme_color_override("font_color",color)
+    label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    parent.add_child(label)
+    return label
+
+func _facility_dash_card(parent: Node) -> VBoxContainer:
+    var card := PanelContainer.new()
+    card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var style := _art05_style(Color("fff4d9"),Color("b69b64"),1,8)
+    style.shadow_size = 0
+    style.content_margin_left = 10
+    style.content_margin_right = 10
+    style.content_margin_top = 6
+    style.content_margin_bottom = 6
+    card.add_theme_stylebox_override("panel",style)
+    parent.add_child(card)
+    var box := VBoxContainer.new()
+    box.add_theme_constant_override("separation",3)
+    card.add_child(box)
+    return box
+
+func _facility_dash_grid(parent: Node, columns: int) -> GridContainer:
+    var grid := GridContainer.new()
+    grid.columns = columns
+    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    grid.add_theme_constant_override("h_separation",8)
+    grid.add_theme_constant_override("v_separation",6)
+    parent.add_child(grid)
+    return grid
+
+func _facility_dash_resource(parent: Node, id: StringName, value: String, detail: String, good: bool = true) -> void:
+    var card := _facility_dash_card(parent)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation",8)
+    card.add_child(row)
+    row.add_child(ITEM_ART.icon(id,42))
+    var labels := VBoxContainer.new()
+    labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    row.add_child(labels)
+    var resource_name := ResourceRegistry.new().display_name(id)
+    var title := _facility_dash_label(labels,resource_name,13)
+    title.clip_text = true
+    title.tooltip_text = resource_name
+    var number := _facility_dash_label(labels,value,19,Color("24443a") if good else Color("a33d32"))
+    number.clip_text = true
+    number.tooltip_text = value
+    var note := _facility_dash_label(card,detail,12,Color("5d6651"))
+    note.clip_text = true
+    note.tooltip_text = detail
+
+func _facility_dash_stock(parent: Node, id: StringName) -> void:
+    var warehouse := WarehouseSystem.new()
+    var total := warehouse.quantity(state,id)
+    var available := warehouse.available_quantity(state,id)
+    _facility_dash_resource(parent,id,_compact_number(available),"Tồn "+_compact_number(total)+" · khả dụng",true)
+
+func _facility_dash_progress(parent: Node, title: String, detail: String, progress: float, active: bool) -> void:
+    var card := _facility_dash_card(parent)
+    var row := HBoxContainer.new()
+    card.add_child(row)
+    var name_label := _facility_dash_label(row,title,15)
+    name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    name_label.clip_text = true
+    name_label.tooltip_text = title
+    var status := _facility_dash_label(row,"%d%%" % int(clampf(progress,0.0,100.0)) if active else "CHỜ",16,Color("235b4d") if active else Color("8c643c"))
+    status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    if active:
+        var bar := ProgressBar.new()
+        bar.max_value = 100.0
+        bar.value = clampf(progress,0.0,100.0)
+        bar.show_percentage = false
+        bar.custom_minimum_size.y = 13
+        IMPERIAL_UI02.skin_progress(bar)
+        card.add_child(bar)
+    var info := _facility_dash_label(card,detail,13)
+    info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    info.tooltip_text = detail
+
+func _facility_dash_jobs(parent: Node, site: BuildingState, overview: bool) -> void:
+    var alchemy := selected_building == SectMapPresentation.DEST_ALCHEMY_HALL
+    var jobs: Array = BuildingSystem.new().alchemy_jobs(state,site) if alchemy else Array(site.production_state.get("jobs",[]))
+    _facility_dash_label(parent,("MẺ ĐANG LUYỆN" if alchemy else "CÔNG VIỆC")+"  ·  %d" % jobs.size(),16)
+    if jobs.is_empty():
+        _facility_dash_progress(parent,"Chưa có công việc","Mở Điều hành để chọn công việc.",0.0,false)
+        return
+    var shown := 0
+    var kinds := {"craft":"Rèn trang bị","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Luyện Huyền Tinh","enhance_ward":"Chế Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Học bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù"}
+    for raw in jobs:
+        if not raw is Dictionary:
+            continue
+        if overview and shown >= 2:
+            break
+        var job: Dictionary = raw
+        var worker_id := StringName(job.get("worker_id",""))
+        var worker: DiscipleState = state.disciples.get(worker_id)
+        var worker_name := worker.display_name if worker != null else str(worker_id)
+        var kind := str(job.get("kind",""))
+        var title := str(kinds.get(kind,kind if not kind.is_empty() else "Công việc"))
+        if alchemy:
+            var output_id := StringName(job.get("output_resource_id",""))
+            title = "%s ×%d" % [ResourceRegistry.new().display_name(output_id),int(job.get("output_quantity",0))] if output_id != &"" else "Mẻ luyện đan"
+        var blocked := str(job.get("blocked_reason",""))
+        var start := int(job.get("started_tick",state.tick))
+        var finish := int(job.get("finish_tick",state.tick))
+        var timing_known := job.has("finish_tick")
+        var active := timing_known and job.has("started_tick") and finish > start and state.tick >= start and blocked.is_empty()
+        var progress := 100.0*float(clampi(state.tick-start,0,maxi(1,finish-start)))/float(maxi(1,finish-start))
+        var eta := ("Còn %d phút mô phỏng" % (finish-state.tick) if finish > state.tick else "Chờ hoàn tất / ghi nhận") if timing_known else "Chưa có ETA"
+        if not blocked.is_empty():
+            eta = "Tạm dừng: "+blocked
+        _facility_dash_progress(parent,title,worker_name+"  ·  "+eta,progress,active)
+        shown += 1
+    if overview and jobs.size() > shown:
+        _facility_dash_label(parent,"+ %d công việc · xem Mẻ & nhân sự" % (jobs.size()-shown),13)
+
+func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
+    var system := BuildingSystem.new()
+    var registry := AlchemyRecipeRegistry.new()
+    var recipe := StringName(site.production_state.get("recipe_id","hoi_xuan_dan"))
+    var demand := SX01PillPolicy.active(state) and str(state.sect.sx01_pill_policy.get("recipe_mode","")) == "demand"
+    if demand:
+        recipe = SX01PillPolicy.planned_recipe(state,site)
+    if recipe == &"" or not registry.has(recipe):
+        _facility_dash_label(parent,"ĐAN PHƯƠNG · CHỜ ĐIỀU KIỆN",16)
+        return
+    var recipe_data := registry.definition(recipe)
+    _facility_dash_label(parent,str(recipe_data.get("name","Đan phương"))+("  ·  Tự động" if demand else "  ·  Cố định"),18)
+    var inputs := system.sx_v55_common_requirements(state,registry.inputs(recipe))
+    var ids: Array = inputs.keys()
+    ids.sort()
+    var grid := _facility_dash_grid(parent,3)
+    var warehouse := WarehouseSystem.new()
+    for raw_id in ids:
+        var id := StringName(raw_id)
+        var needed := int(inputs[raw_id])
+        var available := warehouse.available_quantity(state,id)
+        _facility_dash_resource(grid,id,"%s / %s" % [_compact_number(available),_compact_number(needed)],"Có / cần · mỗi mẻ",available >= needed)
+    var output := registry.output_resource_id(recipe)
+    if output != &"":
+        var output_name := ResourceRegistry.new().display_name(output)
+        _facility_dash_resource(grid,output,"×"+str(registry.output_quantity(recipe)),("Phẩm cơ sở · " if not MedicineCatalogueV2.parse_recipe(recipe).is_empty() else "")+"Kho "+_compact_number(warehouse.available_quantity(state,output)))
+        grid.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
+
+func _facility_dash_worker_ids(site: BuildingState) -> Array:
+    if site == null:
+        return []
+    if selected_building == SectMapPresentation.DEST_FORGE:
+        var ids: Array = []
+        for actor in _disciples_in_work_group(&"forge_hall"):
+            ids.append(actor.id)
+        return ids
+    return BuildingSystem.new().assigned_worker_ids(state,site)
+
+func _facility_dash_clear(parent: Node) -> void:
+    for child in parent.get_children():
+        parent.remove_child(child)
+        child.queue_free()
+
+func _facility_dash_crew(site: BuildingState) -> void:
+    var panel := building_operation_panel.get_node_or_null("FacilityDashboardCrew") as Panel
+    if panel == null:
+        panel = Panel.new()
+        panel.name = "FacilityDashboardCrew"
+        panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        building_operation_panel.add_child(panel)
+    panel.position = Vector2(24,584)
+    panel.size = Vector2(416,112)
+    panel.add_theme_stylebox_override("panel",_art05_style(Color("143d38"),Color("bda36a"),1,8))
+    _facility_dash_clear(panel)
+    var box := VBoxContainer.new()
+    box.position = Vector2(10,5)
+    box.size = Vector2(396,100)
+    panel.add_child(box)
+    var ids := _facility_dash_worker_ids(site)
+    var header := HBoxContainer.new()
+    box.add_child(header)
+    var title := _facility_dash_label(header,"NHÂN SỰ  ·  %d" % ids.size(),15,Color("f4e6c6"))
+    title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var manage := Button.new()
+    manage.text = "Phân công ›"
+    manage.custom_minimum_size = Vector2(100,26)
+    IMPERIAL_UI02.skin_navigation(manage,false)
+    manage.pressed.connect(_facility_set_tab.bind(1))
+    header.add_child(manage)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation",8)
+    box.add_child(row)
+    var shown := 0
+    for raw_id in ids:
+        if shown >= 5:
+            break
+        var actor: DiscipleState = state.disciples.get(StringName(raw_id))
+        if actor == null:
+            continue
+        var column := VBoxContainer.new()
+        column.custom_minimum_size.x = 62
+        row.add_child(column)
+        var portrait := TextureRect.new()
+        portrait.texture = _disciple_visual_portrait_texture(actor)
+        if portrait.texture == null:
+            portrait.texture = IMPERIAL_UI02.glyph("worker")
+        portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        portrait.custom_minimum_size = Vector2(62,44)
+        portrait.tooltip_text = actor.display_name+" · "+SectMapPresentation.action_label(actor.current_action)
+        column.add_child(portrait)
+        var label := _facility_dash_label(column,actor.display_name,11,Color("e7dec6"))
+        label.clip_text = true
+        label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        label.tooltip_text = actor.display_name
+        shown += 1
+    if shown == 0:
+        _facility_dash_label(row,"Chưa phân công",14,Color("e7dec6"))
+    elif ids.size() > shown:
+        var extra := _facility_dash_label(row,"+%d" % (ids.size()-shown),19,Color("f1d18b"))
+        extra.tooltip_text = "Xem toàn bộ ở Điều hành hoặc Tình trạng"
+    panel.show()
+
+func _facility_dashboard_refresh() -> void:
+    if not _facility_dashboard_enabled() or state == null:
+        return
+    var site := _facility_dashboard_site()
+    var scroll := building_operation_panel.get_node_or_null("FacilityDashboard") as ScrollContainer
+    if scroll == null:
+        scroll = ScrollContainer.new()
+        scroll.name = "FacilityDashboard"
+        scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+        building_operation_panel.add_child(scroll)
+    var has_picker := selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST] and site != null
+    var top := 350 if has_picker else 276
+    scroll.position = Vector2(466,top)
+    scroll.size = Vector2(764,642-top)
+    var previous_scroll := scroll.scroll_vertical
+    _facility_dash_clear(scroll)
+    var column := VBoxContainer.new()
+    column.custom_minimum_size.x = 734
+    column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    column.add_theme_constant_override("separation",8)
+    scroll.add_child(column)
+    _facility_dash_crew(site)
+    var feedback := building_operation_panel.get_node_or_null("FacilityDashboardFeedback") as Label
+    if feedback == null:
+        feedback = _facility_dash_label(building_operation_panel,"",13)
+        feedback.name = "FacilityDashboardFeedback"
+    feedback.position = Vector2(466,652)
+    feedback.size = Vector2(550,32)
+    feedback.clip_text = true
+    feedback.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+    feedback.text = building_management_feedback
+    feedback.tooltip_text = building_management_feedback
+    feedback.add_theme_color_override("font_color",Color("24443a"))
+    if site == null:
+        _facility_dash_progress(column,"Chưa xây công trình","Mở Điều hành để xem điều kiện xây dựng.",0.0,false)
+    else:
+        var system := BuildingSystem.new()
+        if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
+            var mine := selected_building == SectMapPresentation.DEST_MINE
+            var resource := system.mine_selected_ore(site) if mine else system.forest_selected_material(site)
+            var batch := system.mine_ore_batch_units(site,resource) if mine else system.forest_material_batch_units(site,resource)
+            var bulk := system.sx_v55_plan(state,site,resource)
+            if not bulk.is_empty():
+                batch = maxi(1,int(round(float(bulk.get("yield",0))*(1.0+0.005*float(maxi(site.level-1,0))))))
+            var grid := _facility_dash_grid(column,3)
+            _facility_dash_resource(grid,resource,"×"+str(batch),"Mẻ kế tiếp · dự kiến")
+            _facility_dash_stock(grid,resource)
+            var rate_card := _facility_dash_card(grid)
+            _facility_dash_label(rate_card,"SẢN LƯỢNG / PHÚT",12)
+            var rate_text := _worksite_rate_text(site)
+            var rate := _facility_dash_label(rate_card,rate_text,17)
+            rate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            rate.tooltip_text = rate_text
+            var snapshot := _map_worksite_snapshot(site)
+            _facility_dash_progress(column,"TIẾN ĐỘ MẺ",str(snapshot.get("detail","Chưa có mẻ")),float(snapshot.get("progress",0.0)),bool(snapshot.get("active",false)))
+        elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
+            var plots := system.spirit_field_plots(state,site)
+            var growing := 0
+            for raw in plots:
+                if raw is Dictionary and StringName(raw.get("status","")) == BuildingSystem.PLOT_GROWING:
+                    growing += 1
+            _facility_dash_label(column,"Ô TRỒNG  %d / %d  ·  %s" % [growing,plots.size(),_spirit_field_policy_label(site)],17)
+            var grid := _facility_dash_grid(column,3)
+            for id in [&"linh_coc",&"thanh_linh_thao",&"tu_van_thao"]:
+                _facility_dash_stock(grid,id)
+            var snapshot := _map_worksite_snapshot(site)
+            _facility_dash_progress(column,"THU HOẠCH GẦN NHẤT",str(snapshot.get("detail","Chưa trồng")),float(snapshot.get("progress",0.0)),bool(snapshot.get("active",false)))
+        elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
+            _facility_dash_recipe(column,site)
+            _facility_dash_jobs(column,site,true)
+        elif selected_building == SectMapPresentation.DEST_FORGE:
+            _facility_dash_label(column,"VẬT TƯ PHỔ BIẾN",16)
+            var grid := _facility_dash_grid(column,4)
+            for id in [&"thanh_thiet",&"linh_moc",&"tinh_lang_bi",&"yeu_dan"]:
+                _facility_dash_stock(grid,id)
+            _facility_dash_jobs(column,site,true)
+        if site.is_upgrading():
+            var progress := 100.0*site.upgrade_progress/maxf(1.0,site.upgrade_required_work)
+            _facility_dash_progress(column,"NÂNG CẤP  Lv%d › %d" % [site.level,site.upgrade_target_level],_upgrade_eta_text(site),progress,true)
+    scroll.set_deferred("scroll_vertical",previous_scroll)
+    var picker := building_operation_panel.get_node_or_null("MineOreHero") as HBoxContainer
+    if has_picker and picker != null:
+        for raw_button in picker.get_children():
+            var button := raw_button as Button
+            if button == null:
+                continue
+            var id := StringName(str(button.name).trim_prefix("MineOre_").trim_prefix("ForestMaterial_"))
+            var chosen := system_selected_dashboard_resource(site) == id
+            var options: Dictionary = BuildingSystem.MINE_ORE_OPTIONS if selected_building == SectMapPresentation.DEST_MINE else BuildingSystem.FOREST_MATERIAL_OPTIONS
+            var level := int(Dictionary(options.get(str(id),{})).get("required_level",1))
+            button.text = ResourceRegistry.new().display_name(id)+"\n"+("Đã chọn" if chosen else ("Lv%d" % level if button.disabled else "Chọn"))
+            IMPERIAL_UI02.skin_navigation(button,chosen)
+            button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+            for node in button.get_children():
+                if node is TextureRect:
+                    button.icon = node.texture
+                    button.expand_icon = true
+                    button.add_theme_constant_override("icon_max_width",32)
+                    node.hide()
+    _facility_apply_tab()
+
+func system_selected_dashboard_resource(site: BuildingState) -> StringName:
+    var system := BuildingSystem.new()
+    return system.mine_selected_ore(site) if selected_building == SectMapPresentation.DEST_MINE else system.forest_selected_material(site)
+
+func _refresh_building_operation_live(operation_text: String) -> void:
+    if not _facility_dashboard_enabled() or selected_building not in [SectMapPresentation.DEST_ALCHEMY_HALL,SectMapPresentation.DEST_FORGE]:
+        super._refresh_building_operation_live(operation_text)
+        if _facility_dashboard_enabled():
+            var summary := building_operation_live_content.get_node_or_null("ECO06WorksiteSummary") as Label
+            if summary != null:
+                summary.tooltip_text = summary.text
+                summary.text = "MẺ ĐANG CHẠY · CHƯA NHẬP KHO"
+                summary.custom_minimum_size = Vector2(0,20)
+        return
+    _facility_dash_clear(building_operation_live_content)
+    var site := _facility_dashboard_site()
+    if site == null:
+        _facility_dash_label(building_operation_live_content,"Chưa xây công trình",17)
+        return
+    if selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
+        _facility_dash_recipe(building_operation_live_content,site)
+    _facility_dash_jobs(building_operation_live_content,site,false)
+    var ids := _facility_dash_worker_ids(site)
+    _facility_dash_label(building_operation_live_content,"NHÂN SỰ  ·  %d" % ids.size(),16)
+    for id in ids:
+        var actor: DiscipleState = state.disciples.get(StringName(id))
+        if actor != null:
+            _add_live_worker_card(actor.display_name,SectMapPresentation.action_label(actor.current_action),actor)
+
 
 func _art05_repack_galleries() -> void:
     if building_operation_live_content == null:
