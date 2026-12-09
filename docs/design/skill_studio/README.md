@@ -51,7 +51,7 @@ See [Ngự Kiếm scoped research record](research/sword/ngu_kiem.md#resume--cur
 ### K01/K02 — Sword identity and special-mechanic owner options
 K01 C/B/A/B; K02 B/A/A/B (research selected, implementation NOT_GRANTED). Phân Thân is a game-wide optional mechanic, not exclusive to Sword. See [current choices and full options](research/sword/ngu_kiem.md#resume--current-owner-decisions-and-next-task).
 
-### K02/K03 — Ngự Kiếm signature, independent Phân Thân and Divine manifestation
+### K02 — Ngự Kiếm signature, independent Phân Thân and Divine manifestation
 [Full scope record and cap analysis](research/sword/ngu_kiem.md) · [Studio-compatible journal/task backup](research/sword/ngu_kiem.backup.json) · [cross-scope decision links / parallel chat rules](research/README.md). D09=B/D10=B research selected, B2/AT01–02 cap3/consumer HOLD. Current exact-ID handoffs 8,588 / 9,369 / 7,698 chars, earlier versions retained. No further tooling. Read current Resume + exact relevant section and required linked dependencies, not full history. 12k per handoff, not permission to omit material context.
 
 ### Design thinking: core loop before individual skill numbers
