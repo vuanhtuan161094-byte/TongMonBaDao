@@ -282,7 +282,15 @@
         "exact_refs",
         "unresolved_blocker",
         "next_authorized_action"
-      ]
+      ],
+      "research_persistence": {
+        "owner_requirement": "preserve full scoped research, alternatives, exact owner choices, evidence, gaps and next task in Git; no reliance on chat memory",
+        "directory": "docs/design/skill_studio/research/<school>/<branch>.md",
+        "portable_backup": "same branch .backup.json via existing S04/S05 schema; derived local workspace, explicit guarded import",
+        "retrieval": "read short Resume plus exact relevant section; never load full research history or backup into model context by default",
+        "over_budget": "split exact ID scope, never drop evidence; keep full text durable",
+        "no_new_tooling": true
+      }
     }
   }
 }
