@@ -1,0 +1,24 @@
+# TOTAL SPEAR SKILL SIMULATION — owner-scoped existing Studio preview
+
+> Chọn A — TOTAL SPEAR SKILL SIMULATION. Mở ngoại lệ TOOLING FREEZE chỉ cho mô phỏng Thương Tu trên Skill Studio hiện hữu. Kế thừa S-FINAL, D01–D26 và HEAD mới nhất PR72. Hoàn thiện 35 họ/183 ID, mô phỏng riêng 81 ID hành động thông thường, minh họa 90 ID nội tại/thiên phú, 12 rare chỉ tham chiếu. Tích hợp Studio thật, thông tin skill đầy đủ, có phát lại và tình huống thất bại. Không tạo Studio thứ hai, không mở lại thiết kế, không sửa gameplay runtime, Save, CI, VFX chiến đấu hoặc merge main.
+
+Owner 2026-12-09 11:02 ICT; review 1bc36f5ed5a27ceb507c6d99f4f8058083a4cb2f; write parent 54b34191b710d7df694e3c470ba1e8b00abfc530; INDEX pin d476f4b3b19b936d2ea5522547217fb332b19e88, catalogue dbebe1ee832ff330ef9f5b5e6b3606dd96f46600. Explicit TOOLING FREEZE exception only this Spear preview. Research S-FINAL/PARKED, all D01–D26, 183/35, six directions, 12 builds and all LOCK/HOLD unchanged. No new Studio, game, canonical overlay, source edit, design research, runtime, Save, CI, combat VFX, main merge, force, or shared status queue. 
+
+## Integration and access
+One existing Studio.html adds **▶ Mô phỏng** only on spear groups; exact node detail opens the selected ID, preserving existing family/scope navigation and other schools. SpearSimulation.js reads existing selected shard's exact source_rows, plus missing slot, guard_mode, guard_target_policy, guard_capacity_ratio, passive_modifiers, projectile_speed, ai_profile, animation_key and vfx_key derived by exact ID from frozen catalogue (no duplicate ratio/range/cast/CD/cap values). Fails closed on changed INDEX/catalogue pin. No browser storage or network writes. From repo root run `python -m http.server 8765 --bind 127.0.0.1 --directory docs/design/skill_studio`; open http://127.0.0.1:8765/Studio.html, Thương Tu → branch/common → Mô phỏng. Choose family, exact ID, source vs S-FINAL, scenario, neutral ATK/HP and illustrative shield scalar. Play/pause/step/replay/seek, event timeline; source fields, exact name/ID/parent/locator, decisions and HOLD. 
+
+| Scope | IDs | Preview |
+|---|---:|---|
+| basic/mobility | 6 | direct one target, legal route and S6 admission failure |
+| active | 60 | exact family/tier/direction profile, hit, eligibility and failure |
+| normal ultimate | 15 | cap3/4/6 and falloff, guard wait, strict bend, self/ally capacity, one relay |
+| passive/innate normal | 90 | raw modifier, conditional scope and numerical example, no separate cast |
+| rare | 12 | exact read-only reference, no playback |
+| Total | 183 | 35 families |
+
+## Focused evidence
+183 exact shard/catalogue rows matched all present source fields. 841 source/design training scenario cases across all IDs: cap/no repeated hit, monotonic timestamps, finite scene/HP, shield conservation/one relay, rare playback disabled. Special arithmetic and veto: 3/4/6, 4.1D=12,305.74 at ATK1000 Thần A, bend anchor/tie/terrain, relay 8000→5000→500 and .8 cap, strict 10.25 guard wait. Actual module and HTML parse. This is schematic SVG chibi, not independent final sprites or combat VFX, actual Godot combat/AI/consumer/balance, HP or scheduler evidence. Timing neutral world1.5/.25 where applicable; movement times illustrative, playback presentation. Hồi Lưu A lifetime/A04 feedback UNKNOWN, R24 mismatch, guard factor/cap/provenance, B2/AT/M/RD, Root/typed/source/codex/rare remain HOLD. Actual browser visual acceptance OPEN, no Studio journal/portable import backup. Focused integrated UI check on committed candidate recorded separately at integration; no CI or Save changes.
+
+
+## Exact candidate integrated evidence
+Candidate 5acae29538487349f22ad2cda3416ff58a73a135; actual Studio.html blob 27da8496e4ba227641b32bb2db0bdc7707fa353a, SpearSimulation.js blob 48517308224ab27541f3d8d895b3019edb36dfe8. Re-read exact candidate files; actual bootstrap + six modules and four pinned Spear shards + Sword branch in simulated DOM/fetch/rAF. 13/13 focused UI checks: non-Spear unchanged, exact simulator in Studio, playback finish, replay reset, miss visual, rare disabled, bend anchor failure, relay timeline, mobility fail, source mode, passive scope, existing Workbench, no storage writes. Re-executed 841 source/design cases across 183 IDs/35 families (81 action,90 modifier,12 rare). Pure scene/model + simulated UI, **not real Chromium or Godot**. No visual browser acceptance claimed. Original candidate code blobs retained unchanged when attached to live parent 54b34191b710d7df694e3c470ba1e8b00abfc530; parallel research changes preserved. Owner exception stops at Studio presentation; S-FINAL remains PARKED.
