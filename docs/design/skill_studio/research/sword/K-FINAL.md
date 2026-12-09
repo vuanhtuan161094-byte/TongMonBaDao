@@ -1,0 +1,27 @@
+# K-FINAL — Total Sword design research closure
+## Resume
+Owner delegation 2026-12-09: "tự nghiên cứu và hoàn thành nốt phần hộ kiếm". D55–72 **SPECIALIST_SELECTED_UNDER_OWNER_DELEGATION / IMPLEMENTATION_NOT_GRANTED**; not individual owner votes. D01–54 explicit choices preserved, especially D42=A. Inherited e2865e5c2c15056e85058ec669a50b66952088b0; reviewed f66436f06d4be6c06243d091b6fca2f6e406e4a2 (defense evidence 750e28634bd86755ee520683e3c57d98da292105; parallel presentation/art and Spear offline export compared, no governing source changes); pre-write dd76075d6c709f41221d04b25105f1a375c8aa54; frozen INDEX d476f4b3b19b936d2ea5522547217fb332b19e88. ONE GAME, S01–06 TOOLING FREEZE, W01–04 canonical DESIGN FREEZE, Q05 PARKED; EXP/Core/Boss/+25/economy LOCK, B1–7/AT01–05/M15–22/RD01–09, M17 ×3.5/6/8 p1.35 only, Root OFF, D7/typed/source/codex/rare HOLD. No runtime/Save/CI/VFX/tooling/main/canonical/coordinator edits or QA.
+**SWORD DESIGN_RESEARCH_CLOSED / IMPLEMENTATION_NOT_GRANTED.** 183 distinct exact IDs/35 families,171 ordinary including6 common+12 rare HOLD; six directions,12 builds. [K07 Ngự](ngu_kiem/K07-builds-rare.md#k07-explicit-owner-selection-and-paper-closure--2026-12-09), [K11 Sát](sat_kiem/K11-builds-rare.md#k11-explicit-owner-selection-and-paper-closure--2026-12-09), [K15 Hộ](ho_kiem/K15-builds-rare.md). D01–54 explicit retained, D55–60 delegated B, D61–72 specialist selections. D42=A. One specialist, no further authorized scope.
+## Source census and roles
+All183 unique shard IDs and catalogue pointers checked at 8aa7c6257f87d8acec50235eb40231e5e8af3be2, source unchanged per comparison/current catalogue pin 091a54335feb8ed2b6d328974c0540ef0357c189. Shards Ngự b27c9b63f3fd75c22f165cc21172abff7f3e653a, Sát337fcd524923f251057e10bc665eea0c4a6440a3, Hộ9207423a47638ab3105e51a97ee331f6209fad36, common0a1623dd8de13bf5d35e0e2596cb2f32d8a82873. INDEX9c4568a7a45c1f5a65af5c9ea10bd847e9c63b43, SHARED7eb8be48e3ae3ea9cde8454f81447399ba1c6521. Each branch20 active+7U+27 passive+5 innate=59 IDs/11 families; common6/2. Parent/replaces preserved, labels conflict HOLD. No new overlay.
+| Direction | Contract | Builds |
+|---|---|---|
+| Ngự A Vân Du | Remote chosen target, optional real move/mark, bounded true clone candidate, same original U target | B01 Sát Tinh set01, B02 Truy Phong set04 |
+| Ngự B Kiếm Trận | Fixed first-release cohort and finite field;3→4→6 and100/100/100/75/50/25 paper only cap3 HOLD | B03 Sát Tinh set01, B04 Hộ Sơn set07 |
+| Sát A Đoạn Ảnh | Concentrated original-target strike, useful precommit choice, rare reach/short warning | B05 Sát Tinh set01, B06 Hộ Sơn set07 |
+| Sát B Tĩnh Phong | Original target70/30→50/30/20, D42=A independent lawful phase crit, no extra root/budget | B07 Sát Tinh set01, B08 Truy Phong set04 |
+| Hộ A Thiết Bích | Targeted rescue A01 single/A03 group/U cap3, ordinary advanced U+20% time, no allied counter | B09 Hộ Sơn set07, B10 Tịnh Thần set08 |
+| Hộ B Hồi Kiếm | Actual own guard margin→one3s same-attacker A02 receipt,10% Human/15% B effective CD on lawful positive hit, separate strongest reflect | B11 Hộ Sơn set07, B12 Tịnh Thần set08 |
+## Six common IDs
+| Exact ID | Ratio | Range | Cast | CD | Duration |
+|---|---:|---:|---:|---:|---:|
+| tmb.skill.sword.basic.human | 1 | 2.2 | 0 | 1.8 | 0 |
+| tmb.skill.sword.basic.immortal.base | 1.08 | 2.376 | 0 | 1.6667 | 0 |
+| tmb.skill.sword.basic.divine.base | 1.16 | 2.552 | 0 | 1.5517 | 0 |
+| tmb.skill.sword.mobility.human | 0 | 6 | 0.08 | 10 | 0.35 |
+| tmb.skill.sword.mobility.immortal.base | 0 | 6.48 | 0.0741 | 9.2593 | 0.378 |
+| tmb.skill.sword.mobility.divine.base | 0 | 6.96 | 0.069 | 8.6207 | 0.406 |
+Tâm Kiếm Nhập Môn basic single cap1, Đạp Kiếm Tầm Phong mobility zero damage; stage replacement not extra slots/roots, metal/source pending, actual owned stage and displacement, no exact A04 P01 or Hộ guard receipt from common movement. Native world timing ×1.5 once, common range-gap coordinator HOLD. 
+## Dependencies and blockers
+[K11 11-school ledger](sat_kiem/K11-builds-rare.md) and [K07](ngu_kiem/K07-builds-rare.md) retained; only relevant defense dependencies refreshed. [Đao B-FINAL](../blade/B-FINAL.md) e03117925423afe0f7a655190edcf86a654158be, [TD03](../blade/tran_dao/TD03-passives.md) fa1340b96d40081ad4f5983f5f49ca37ba71bbf4: closed/parked, dual B U partition/one-shot reserve and exclusive cover/self not Hộ, no A04 sink. [Thương dossier](../spear/README.md) f8d8037e8dda0ca9d1cfc4d988452432463adae7 H02 D21–26=B closed capacity/relay, not DR; owner-specific simulation/offline exports do not authorize Sword tooling. Other9 prior boundaries Song Đao clone/HP roots, Cung recipients, Trận zones, Chú debuff/resist, Phù virtual vs earned, Quyền body/guard, Độc ticks/heal, Triệu Hoán actors, Chưởng alias/spatial; no blanket sync. Parallel art/presentation/Studio changes preserved.
+Separate implementation gates: B2/AT cap/multihit/phase/roster/receipt dedup; Ngự clone HP/admission/lifecycle/mark/real movement; Hộ mixed guard provenance/expiry/shadow, scoped passive classifier vs global product, reflect/CD/party; Hộ missing rare U R24 route, 12 rare HOLD; gear trace D7 typed/Root/family mastery/economy/Save; actual B3 moving/solo/party/Boss balance. No native QA/CI/Save/gameplay or acquisition proof. No new Studio backup; historical Ngự backup retained, Markdown authoritative. Stop; only separately authorized all-school sync or runtime planning next.
