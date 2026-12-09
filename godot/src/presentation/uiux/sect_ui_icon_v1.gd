@@ -2,6 +2,7 @@ extends Control
 ## Shared Source A-compatible presentation icon atlas.
 ## The atlas is original AI-generated artwork; it is not Source A or a licensed source asset.
 
+const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const ICON_ATLAS: Texture2D = preload("res://art/uiux/sect_management_icons_generated_v1.png")
 const ICON_CELLS := {
 	"gold": Vector2i(0, 0), "spirit_stone": Vector2i(0, 0),
@@ -32,6 +33,13 @@ func _draw() -> void:
 		return
 	var offset := (size - Vector2(24.0, 24.0) * scale_factor) * 0.5
 	draw_set_transform(offset, 0.0, Vector2(scale_factor, scale_factor))
+	var painted := IMPERIAL_UI02.glyph(kind)
+	if painted != null:
+		var ratio := minf(24.0/painted.get_width(),24.0/painted.get_height())
+		var extent := painted.get_size()*ratio
+		draw_texture_rect(painted,Rect2((Vector2(24,24)-extent)*0.5,extent),false)
+		draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+		return
 	if ICON_CELLS.has(kind):
 		var cell: Vector2i = ICON_CELLS[kind]
 		var atlas_size := ICON_ATLAS.get_size()

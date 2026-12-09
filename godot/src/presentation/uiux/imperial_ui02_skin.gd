@@ -1,0 +1,151 @@
+extends RefCounted
+## Presentation-only integration. Existing buttons, values and command connections remain authoritative.
+const ROOT := "res://art/uiux/imperial_ui02/"
+const FX := preload("res://src/presentation/uiux/imperial_ui02_fx.gd")
+const FACILITY := {"main_hall":"main_hall","residence":"disciple_residence","guidance":"recruitment_altar","cultivation":"cultivation_altar","ren_than_duong":"body_training","medicine":"medicine_hall","alchemy_hall":"alchemy","forge":"forge","mine":"mine","linh_forest":"forest","spirit_field":"field","warehouse":"warehouse","gate":"sect_gate"}
+const GLYPHS := {"spirit_stone":"resources/ling_stone","wood":"resources/spirit_wood","leaf":"resources/herb","ore":"resources/ore","resource":"resources/cargo","recruit_order":"resources/disciple_token","bed":"facilities/disciple_residence","guide":"facilities/recruitment_altar","gate":"facilities/sect_gate","hall":"facilities/main_hall","temple":"facilities/main_hall","person":"facilities/disciple","portrait":"facilities/disciple","worker":"facilities/disciple","map":"facilities/world_map","hunt":"facilities/pve"}
+const ITEMS := {"spirit_stone":"ling_stone","thanh_thiet":"ore","huyen_thiet":"dark_ore","linh_moc":"spirit_wood","thanh_linh_thao":"herb","hoi_xuan_dan":"jade_pills","tu_khi_dan":"jade_pills"}
+static var _cache: Dictionary = {}
+static var _style_cache: Dictionary = {}
+
+static func texture(key: String) -> Texture2D:
+    if key.is_empty():
+        return null
+    if not _cache.has(key):
+        var path := ROOT+key+".png"
+        _cache[key] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+    return _cache[key] as Texture2D
+
+static func glyph(kind: String) -> Texture2D:
+    return texture(str(GLYPHS.get(kind,"")))
+
+static func item(resource_id: StringName) -> Texture2D:
+    return texture("resources/"+str(ITEMS[str(resource_id)])) if ITEMS.has(str(resource_id)) else null
+
+static func _style(key: String, m: Vector4, content: Vector4, tint: Color = Color.WHITE) -> StyleBoxTexture:
+    var cache_key := "%s|%s|%s|%s" % [key,str(m),str(content),str(tint)]
+    if _style_cache.has(cache_key):
+        return _style_cache[cache_key] as StyleBoxTexture
+    var tex := texture(key)
+    if tex == null:
+        return null
+    var s := StyleBoxTexture.new()
+    s.texture = tex
+    s.modulate_color = tint
+    s.set_texture_margin(SIDE_LEFT,m.x)
+    s.set_texture_margin(SIDE_TOP,m.y)
+    s.set_texture_margin(SIDE_RIGHT,m.z)
+    s.set_texture_margin(SIDE_BOTTOM,m.w)
+    s.set_content_margin(SIDE_LEFT,content.x)
+    s.set_content_margin(SIDE_TOP,content.y)
+    s.set_content_margin(SIDE_RIGHT,content.z)
+    s.set_content_margin(SIDE_BOTTOM,content.w)
+    _style_cache[cache_key] = s
+    return s
+
+static func skin_button(button: Button, primary: bool, glyph_offset: bool = false) -> void:
+    var key := "ui/gold_button" if primary else "ui/jade_button"
+    var inset := Vector4(43,2,5,2) if glyph_offset else Vector4(5,2,5,2)
+    var margin := Vector4(28,14,28,14)
+    for state in ["normal","hover","pressed"]:
+        var tint := Color.WHITE
+        if state == "hover": tint = Color(1.12,1.12,1.12)
+        elif state == "pressed": tint = Color(0.82,0.87,0.84)
+        var s := _style(key,margin,inset,tint)
+        if s != null:
+            button.add_theme_stylebox_override(state,s)
+    var foreground := Color("23332a") if primary else Color("f7f1d8")
+    for state in ["font_color","font_hover_color","font_pressed_color"]:
+        button.add_theme_color_override(state,foreground)
+
+static func skin_panel(panel: Control, parchment: bool = false) -> void:
+    var key := "ui/parchment_panel" if parchment else "ui/jade_panel"
+    var s := _style(key,Vector4(34,60,34,35),Vector4(10,10,10,10))
+    if s != null:
+        panel.add_theme_stylebox_override("panel",s)
+
+static func skin_progress(bar: ProgressBar) -> void:
+    # Native range/value retained; only visual style changes. No fixed painted value.
+    var bg := _style("layers/progress_track",Vector4(6,2,6,2),Vector4(1,1,1,1))
+    var fill := _style("layers/progress_fill_strip",Vector4(3,2,3,2),Vector4(0,0,0,0))
+    if bg != null and fill != null:
+        bar.add_theme_stylebox_override("background",bg)
+        bar.add_theme_stylebox_override("fill",fill)
+
+static func skin_tab(button: Button, key: String, active: bool) -> void:
+    skin_button(button,active)
+    if FACILITY.has(key):
+        var tex := texture("facilities/"+str(FACILITY[key]))
+        if tex != null:
+            button.icon = tex
+            button.expand_icon = true
+            button.add_theme_constant_override("icon_max_width",22)
+
+static func _picture(parent: Control, node_name: String, key: String, at: Vector2, extent: Vector2) -> TextureRect:
+    var tex := texture(key)
+    if tex == null:
+        return null
+    var node := parent.get_node_or_null(node_name) as TextureRect
+    if node == null:
+        node = TextureRect.new()
+        node.name = node_name
+        node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        parent.add_child(node)
+    node.texture = tex
+    node.position = at
+    node.size = extent
+    return node
+
+static func skin_hud(root: Control, resource_label: Label, time_label: Label) -> void:
+    var top := resource_label.get_parent() as Control
+    if top != null:
+        var logo := _picture(top,"ImperialUI02Logo","ui/logo",Vector2(75,2),Vector2(215,66))
+        if logo != null:
+            for child in top.get_children():
+                if child is Label and (child as Label).text == "TÔNG MÔN BÁ ĐẠO":
+                    child.hide()
+            time_label.position = Vector2(298,22)
+            time_label.size = Vector2(395,29)
+        if _picture(top,"ImperialUI02SpiritStone","resources/ling_stone",Vector2(834,19),Vector2(42,42)) != null:
+            resource_label.position = Vector2(880,10)
+            resource_label.size = Vector2(374,57)
+    var bottom := root.get_node_or_null("PlayerBottomBar") as Control
+    if bottom != null:
+        var index := 0
+        for child in bottom.get_children():
+            if child is Button:
+                skin_button(child as Button,index == 0,true)
+                index += 1
+
+static func fx_node(parent: Control, name: String, at: Vector2, extent: Vector2) -> Control:
+    var n := parent.get_node_or_null(name) as Control
+    if n == null:
+        n = FX.new()
+        n.name = name
+        n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        parent.add_child(n)
+    n.position = at
+    n.size = extent
+    return n
+
+static func skin_dock(dock: Control, manage: Button) -> void:
+    skin_panel(dock)
+    skin_button(manage,true)
+    var ring := fx_node(dock,"ImperialUI02SelectedRing",Vector2(8,6),Vector2(86,86))
+    dock.move_child(ring,0)
+    ring.call("set_context","selection_ring",true)
+
+static func sync_facility(panel: Control, destination: String, active: bool) -> void:
+    if panel == null:
+        return
+    var stage := panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
+    if stage == null:
+        return
+    # Verified Art02 working authority covers mine/forest/field/alchemy only.
+    var mode := str({"mine":"mine","linh_forest":"jade_flow","spirit_field":"jade_flow","alchemy_hall":"alchemy"}.get(destination,""))
+    var extent := Vector2(84,84)
+    var n := fx_node(stage,"ImperialUI02FacilityFlow",Vector2(maxf(0,stage.size.x-90),maxf(0,stage.size.y-90)),extent)
+    n.call("set_context",mode,active and not mode.is_empty())
+    n.visible = active and not mode.is_empty()

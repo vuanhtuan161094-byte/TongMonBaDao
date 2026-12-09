@@ -1,5 +1,6 @@
 extends RefCounted
 ## ART-01 original code-drawn SVG item atlas, presentation only.
+const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const ATLAS: Texture2D = preload("res://art/uiux/items/art01_resource_atlas.svg")
 const CELLS := {
     "thanh_thiet":Vector2i(0,0),
@@ -45,6 +46,10 @@ static func icon(resource_id: StringName, dimensions: int = 40) -> TextureRect:
     node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var painted := IMPERIAL_UI02.item(resource_id)
+    if painted != null:
+        node.texture = painted
+        return node
     var region := AtlasTexture.new()
     region.atlas = ATLAS
     var cell: Vector2i = cell_for(resource_id)

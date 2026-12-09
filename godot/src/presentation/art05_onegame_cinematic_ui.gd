@@ -2,6 +2,7 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## ART-05: screenshot-led responsive OneGame polish, Godot 4.7.2.
 ## Pure presentation. Real BuildingSystem/Warehouse/Save/UI buttons are inherited unchanged.
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
+const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const ART05_GOLD := Color("c9b88f")
 const MAP01_HUD_TOP = preload("res://art/onegame_world_r2/map01_hud_top.svg")
 const MAP01_HUD_BOTTOM = preload("res://art/onegame_world_r2/map01_hud_bottom.svg")
@@ -42,6 +43,7 @@ func _ready() -> void:
         _art05_dock_collapsed = true
     _r2_skin_party_picker()
     _art05_build_sect_master_dock()
+    IMPERIAL_UI02.skin_hud(self,resource_label,time_label)
     _art05_refresh_sect_master_dock()
     _art05_sync_map_chrome()
     var aura := ART06_WORLD.new()
@@ -274,6 +276,7 @@ func _refresh_building_operation_content(rebuild_management_controls: bool = tru
         _art05_tint()
         _facility_apply_light_controls(building_operation_panel)
         _facility_update()
+        IMPERIAL_UI02.sync_facility(building_operation_panel,str(selected_building),_art02_working_now())
 
 func _refresh_building_operation_metrics() -> void:
     if state == null or selected_building not in [SectMapPresentation.DEST_MAIN_HALL,SectMapPresentation.DEST_WAREHOUSE]:
@@ -340,6 +343,10 @@ func _art05_reflow() -> void:
     building_operation_panel.size = Vector2(832,554)
     building_operation_panel.add_theme_stylebox_override("panel",_art05_style(
         Color(0.023,0.095,0.110,0.965),_art05_accent(),2,15))
+    IMPERIAL_UI02.skin_panel(building_operation_panel)
+    var old_painted_frame := building_operation_panel.get_node_or_null("Art05PremiumJadeFrame") as Control
+    if old_painted_frame != null:
+        old_painted_frame.hide()
     building_operation_title.position = Vector2(19,10)
     building_operation_title.size = Vector2(650,35)
     building_operation_title.add_theme_font_size_override("font_size",26)
@@ -830,6 +837,7 @@ func _art05_style_content_tree(node: Node) -> void:
         elif child is ProgressBar:
             var bar := child as ProgressBar
             bar.custom_minimum_size.y = 7
+            IMPERIAL_UI02.skin_progress(bar)
         _art05_style_content_tree(child)
 
 
@@ -1307,6 +1315,7 @@ func _art05_sync_map_chrome() -> void:
             var tab_style := _map01_nav_style(active)
             tab_style.bg_color = Color(0.025,0.065,0.072,0.80) if not active else Color(0.12,0.17,0.15,0.94)
             tab.add_theme_stylebox_override("normal",tab_style)
+            IMPERIAL_UI02.skin_tab(tab,str(entry["key"]),active)
     if gp1_guide_panel != null:
         # Collapsing a district card must not disable actionable onboarding.
         # The canonical guide handles its own progression, dismissal and modals.
@@ -1506,6 +1515,7 @@ func _art05_activate_nav(index: int) -> void:
         var button := child as Button
         button.add_theme_color_override("font_color",ART05_GOLD if active else ART05_WHITE)
         button.add_theme_stylebox_override("normal",_map01_nav_style(active,true))
+        IMPERIAL_UI02.skin_button(button,active,true)
         var glyph := button.get_node_or_null("Art05NavigationGlyph") as Control
         if glyph != null:
             glyph.set("tint",ART05_GOLD if active else ART05_MUTE)
@@ -1588,6 +1598,7 @@ func _art05_build_sect_master_dock() -> void:
     close.add_theme_color_override("font_color",ART05_GOLD)
     close.pressed.connect(_art05_collapse_dock)
     _art05_dock_panel.add_child(close)
+    IMPERIAL_UI02.skin_dock(_art05_dock_panel,_art05_dock_manage)
 
 func _art05_open_district_link(index: int) -> void:
     if index < 0 or index >= _art05_district_links.size():

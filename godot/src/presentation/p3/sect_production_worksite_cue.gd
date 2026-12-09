@@ -189,7 +189,9 @@ func display(snapshot: Dictionary) -> void:
         var source_color := Color(0.88,0.61,0.27,1.0) if title_text.begins_with("Mỏ") else (Color(0.25,0.70,0.53,1.0) if title_text.begins_with("Linh Lâm") else Color(0.36,0.68,0.91,1.0))
         fill.bg_color = PENDING_COLOR if waiting else source_color
         if art03_flow != null:
-            art03_flow.call("set_activity",active and not waiting,source_color)
+            var fx_mode := "mine" if title_text.begins_with("Mỏ") else "jade_flow"
+            var receipt_mode := "harvest" if title_text.begins_with("Linh Điền") else "reward"
+            art03_flow.call("set_activity",active and not waiting,source_color,fx_mode,receipt_mode)
     progress.tooltip_text = "Chờ scheduler kết toán, chưa nhập kho" if waiting else detail_text
     percentage.text = "%d%%" % roundi(fraction) if active else "—"
     percentage.tooltip_text = progress.tooltip_text

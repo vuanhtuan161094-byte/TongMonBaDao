@@ -1,6 +1,10 @@
 extends Control
 ## ART-03: atmospheric production flow only; warehouse receipt flare triggered from
 ## canonical show_delivered(amount) after accepted settlement.
+const IMPERIAL_UI02_FX = preload("res://src/presentation/uiux/imperial_ui02_fx.gd")
+var _painted_work: Control
+var _painted_receipt: Control
+var _receipt_mode := "reward"
 var working := false
 var tint := Color(0.40,0.85,0.73,1.0)
 var elapsed := 0.0
@@ -8,15 +12,34 @@ var receipt_flash := 0.0
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
+    if ResourceLoader.exists("res://art/uiux/imperial_ui02/vfx/jade_flow.png"):
+        _painted_work = IMPERIAL_UI02_FX.new()
+        _painted_work.name = "ImperialPaintedWork"
+        _painted_work.position = Vector2(139,34)
+        _painted_work.size = Vector2(55,55)
+        _painted_work.modulate.a = 0.45
+        add_child(_painted_work)
+        _painted_receipt = IMPERIAL_UI02_FX.new()
+        _painted_receipt.name = "ImperialPaintedReceipt"
+        _painted_receipt.position = Vector2(72,-59)
+        _painted_receipt.size = Vector2(55,55)
+        add_child(_painted_receipt)
     set_process(false)
 
-func set_activity(is_working: bool, color: Color) -> void:
+func set_activity(is_working: bool, color: Color, fx_mode: String = "jade_flow", receipt_mode: String = "reward") -> void:
     working = is_working
     tint = color
+    _receipt_mode = receipt_mode
+    if _painted_work != null:
+        _painted_work.call("set_context",fx_mode,working)
+        return
     set_process(working or receipt_flash > 0.0)
     queue_redraw()
 
 func show_receipt_burst() -> void:
+    if _painted_receipt != null:
+        _painted_receipt.call("play",_receipt_mode)
+        return
     receipt_flash = 1.0
     set_process(true)
     queue_redraw()
@@ -29,6 +52,8 @@ func _process(delta: float) -> void:
     queue_redraw()
 
 func _draw() -> void:
+    if _painted_work != null:
+        return
     if working:
         for i in range(10):
             var x := 12.0+float((i*41)%178)
