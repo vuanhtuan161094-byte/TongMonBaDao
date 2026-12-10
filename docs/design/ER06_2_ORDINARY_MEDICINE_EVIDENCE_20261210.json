@@ -1,0 +1,3367 @@
+{
+  "status": "DESIGN_ONLY_NO_ACTIVATION",
+  "assumptions": {
+    "oldIncomeReference": "ER05 aggregate ordinary net / 360; unchanged proxy, not recalculated individual earnings",
+    "medicine": "R1-R2 retain reconstructed early plans; R3+ Q1 heal/tuvi only; ordinary local herbs, replace nonlocal nonherb inputs by 2 herbs per unit (except ordinary ore for tuvi); heal adds 2 grain; preserve 36 output, 3 nominal ticks, 180 LT pricing reference; no stat/XP/potency change; no claim of actual affordability",
+    "capacity": "30-day whole batches; conservative 480-minute daily service/growth envelope, no transport/rest, field seed supply and source gates assumed, all grown rows at L100 except R1 at L1; grain yield5 cycle10 and Tu Van yield3 cycle24 fixed early reference; integer per-ID plots/frontage, no capacity sharing across IDs",
+    "prices": "ER06 primary research price + R24 references; not quotes; internal ceil(1.2*ceil((raw+180)/36)); no separate new fees",
+    "gear": "unchanged ordinary kit BOM ER05 crosswalk, 10 items, raw cost only; days at 30% of aggregate proxy not actual time or priority budget"
+  },
+  "rows": [
+    {
+      "r": 1,
+      "t": 1,
+      "sourceGate": 1,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 3,
+            "linh_moc": 1
+          },
+          "existingMapped": {
+            "thanh_linh_thao": 3,
+            "linh_moc": 1
+          },
+          "ordinaryCandidate": {
+            "thanh_linh_thao": 3,
+            "linh_moc": 1
+          },
+          "changedFromOriginal": {},
+          "A": {
+            "cost": 20,
+            "work": 180,
+            "n": 36,
+            "internal": 8
+          },
+          "B": {
+            "cost": 20,
+            "work": 180,
+            "n": 36,
+            "internal": 8
+          }
+        },
+        "tuvi": {
+          "old": {
+            "thanh_linh_thao": 2,
+            "linh_coc": 1,
+            "thanh_thiet": 2,
+            "linh_moc": 1
+          },
+          "existingMapped": {
+            "thanh_linh_thao": 2,
+            "linh_coc": 1,
+            "thanh_thiet": 2,
+            "linh_moc": 1
+          },
+          "ordinaryCandidate": {
+            "thanh_linh_thao": 2,
+            "linh_coc": 1,
+            "thanh_thiet": 2,
+            "linh_moc": 1
+          },
+          "changedFromOriginal": {},
+          "A": {
+            "cost": 34,
+            "work": 180,
+            "n": 36,
+            "internal": 8
+          },
+          "B": {
+            "cost": 34,
+            "work": 180,
+            "n": 36,
+            "internal": 8
+          }
+        }
+      },
+      "income": 93.56277777777777,
+      "oldBasket": 20,
+      "aBasket": 20,
+      "bBasket": 20,
+      "bShare": 0.2137602204105384,
+      "gear": {
+        "oldQuote": 2206,
+        "rawCost": 258,
+        "nominalSeconds": 6981,
+        "rawOnlyDaysAt30Pct": 9.191689477653151
+      }
+    },
+    {
+      "r": 2,
+      "t": 1,
+      "sourceGate": 1,
+      "q": {
+        "heal": {
+          "old": {
+            "tu_van_thao": 2,
+            "thanh_linh_thao": 2,
+            "linh_moc": 1
+          },
+          "existingMapped": {
+            "tu_van_thao": 2,
+            "thanh_linh_thao": 2,
+            "linh_moc": 1
+          },
+          "ordinaryCandidate": {
+            "tu_van_thao": 2,
+            "thanh_linh_thao": 2,
+            "linh_moc": 1
+          },
+          "changedFromOriginal": {},
+          "A": {
+            "cost": 29,
+            "work": 180,
+            "n": 36,
+            "internal": 8
+          },
+          "B": {
+            "cost": 29,
+            "work": 180,
+            "n": 36,
+            "internal": 8
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 2,
+            "linh_coc": 2,
+            "thanh_thiet": 2,
+            "linh_moc": 1
+          },
+          "existingMapped": {
+            "tu_van_thao": 2,
+            "linh_coc": 2,
+            "thanh_thiet": 2,
+            "linh_moc": 1
+          },
+          "ordinaryCandidate": {
+            "tu_van_thao": 2,
+            "linh_coc": 2,
+            "thanh_thiet": 2,
+            "linh_moc": 1
+          },
+          "changedFromOriginal": {},
+          "A": {
+            "cost": 41,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          },
+          "B": {
+            "cost": 41,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        }
+      },
+      "income": 103.31481481481482,
+      "oldBasket": 22.5,
+      "aBasket": 22,
+      "bBasket": 22,
+      "bShare": 0.21294138734540238,
+      "gear": {
+        "oldQuote": 2978,
+        "rawCost": 288,
+        "nominalSeconds": 7726,
+        "rawOnlyDaysAt30Pct": 9.29198781143574
+      }
+    },
+    {
+      "r": 3,
+      "t": 1,
+      "sourceGate": 1,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r03.essence": 1
+          },
+          "existingMapped": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r03.essence": 1
+          },
+          "ordinaryCandidate": {
+            "thanh_linh_thao": 8,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 2,
+            "tmb.monster.material.r03.essence": 1
+          },
+          "A": {
+            "cost": 90.92,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          },
+          "B": {
+            "cost": 56,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 3,
+            "linh_coc": 2,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r03.essence": 1
+          },
+          "existingMapped": {
+            "tu_van_thao": 3,
+            "linh_coc": 2,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r03.essence": 1
+          },
+          "ordinaryCandidate": {
+            "thanh_linh_thao": 5,
+            "linh_coc": 2,
+            "thanh_thiet": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 3,
+            "tmb.monster.material.r03.essence": 1
+          },
+          "A": {
+            "cost": 92.42,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          },
+          "B": {
+            "cost": 46,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        }
+      },
+      "income": 108.72685185185185,
+      "oldBasket": 27,
+      "aBasket": 25,
+      "bBasket": 22.5,
+      "bShare": 0.20694060038322334,
+      "gear": {
+        "oldQuote": 3980,
+        "rawCost": 421.63,
+        "nominalSeconds": 8172,
+        "rawOnlyDaysAt30Pct": 12.926276346604217
+      }
+    },
+    {
+      "r": 4,
+      "t": 2,
+      "sourceGate": 10,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r04.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r04_main01": 6,
+            "tmb.monster.material.r04.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r04_main01": 8,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r04.essence": 1
+          },
+          "A": {
+            "cost": 112.9,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          },
+          "B": {
+            "cost": 72,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 3,
+            "linh_coc": 2,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r04.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r04_main01": 3,
+            "linh_coc": 2,
+            "ore_r04_c1": 1,
+            "tmb.monster.material.r04.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r04_main01": 5,
+            "linh_coc": 2,
+            "ore_r04_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 3,
+            "tmb.monster.material.r04.essence": 1
+          },
+          "A": {
+            "cost": 106.9,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          },
+          "B": {
+            "cost": 58,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        }
+      },
+      "income": 115.76833333333333,
+      "oldBasket": 29.5,
+      "aBasket": 25.5,
+      "bBasket": 22.5,
+      "bShare": 0.1943536660860051,
+      "gear": {
+        "oldQuote": 5238,
+        "rawCost": 504.46999999999997,
+        "nominalSeconds": 8746,
+        "rawOnlyDaysAt30Pct": 14.525273174875108
+      }
+    },
+    {
+      "r": 5,
+      "t": 2,
+      "sourceGate": 10,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r05.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r04_main01": 6,
+            "tmb.monster.material.r05.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r04_main01": 8,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r05.essence": 1
+          },
+          "A": {
+            "cost": 129.13,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          },
+          "B": {
+            "cost": 72,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 3,
+            "linh_coc": 2,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r05.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r04_main01": 3,
+            "linh_coc": 2,
+            "ore_r04_c1": 1,
+            "tmb.monster.material.r05.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r04_main01": 5,
+            "linh_coc": 2,
+            "ore_r04_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 3,
+            "tmb.monster.material.r05.essence": 1
+          },
+          "A": {
+            "cost": 123.13,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          },
+          "B": {
+            "cost": 58,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        }
+      },
+      "income": 122.37296296296296,
+      "oldBasket": 29.5,
+      "aBasket": 27.5,
+      "bBasket": 22.5,
+      "bShare": 0.18386414331415496,
+      "gear": {
+        "oldQuote": 6879,
+        "rawCost": 585.62,
+        "nominalSeconds": 9309,
+        "rawOnlyDaysAt30Pct": 15.951780682612657
+      }
+    },
+    {
+      "r": 6,
+      "t": 2,
+      "sourceGate": 10,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r06.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r04_main01": 6,
+            "tmb.monster.material.r06.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r04_main01": 8,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 4,
+            "tu_van_thao": 2,
+            "tmb.monster.material.r06.essence": 1
+          },
+          "A": {
+            "cost": 149.41,
+            "work": 180,
+            "n": 36,
+            "internal": 12
+          },
+          "B": {
+            "cost": 72,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 3,
+            "linh_coc": 2,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r06.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r04_main01": 3,
+            "linh_coc": 2,
+            "ore_r04_c1": 1,
+            "tmb.monster.material.r06.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r04_main01": 5,
+            "linh_coc": 2,
+            "ore_r04_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 3,
+            "tmb.monster.material.r06.essence": 1
+          },
+          "A": {
+            "cost": 143.41,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          },
+          "B": {
+            "cost": 58,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        }
+      },
+      "income": 128.92055555555555,
+      "oldBasket": 34,
+      "aBasket": 28,
+      "bBasket": 22.5,
+      "bShare": 0.17452608626328878,
+      "gear": {
+        "oldQuote": 9017,
+        "rawCost": 687.02,
+        "nominalSeconds": 9864,
+        "rawOnlyDaysAt30Pct": 17.763394338459946
+      }
+    },
+    {
+      "r": 7,
+      "t": 3,
+      "sourceGate": 19,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 4,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r07.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 4,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r07.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 8,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 4,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r07.essence": 1
+          },
+          "A": {
+            "cost": 127.72,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          },
+          "B": {
+            "cost": 72,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 3,
+            "linh_coc": 2,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r07.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 3,
+            "linh_coc": 2,
+            "ore_r07_c1": 1,
+            "tmb.monster.material.r07.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 5,
+            "linh_coc": 2,
+            "ore_r07_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 3,
+            "tmb.monster.material.r07.essence": 1
+          },
+          "A": {
+            "cost": 96.94,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          },
+          "B": {
+            "cost": 63,
+            "work": 180,
+            "n": 36,
+            "internal": 9
+          }
+        }
+      },
+      "income": 140.315,
+      "oldBasket": 30.5,
+      "aBasket": 25.5,
+      "bBasket": 22.5,
+      "bShare": 0.16035349036097352,
+      "gear": {
+        "oldQuote": 11720,
+        "rawCost": 534.73,
+        "nominalSeconds": 10736,
+        "rawOnlyDaysAt30Pct": 12.703084726033094
+      }
+    },
+    {
+      "r": 8,
+      "t": 3,
+      "sourceGate": 19,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r08.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r08.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 9,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r08.essence": 1
+          },
+          "A": {
+            "cost": 244.24,
+            "work": 180,
+            "n": 36,
+            "internal": 15
+          },
+          "B": {
+            "cost": 80,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 4,
+            "linh_coc": 3,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r08.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 4,
+            "linh_coc": 3,
+            "ore_r07_c1": 1,
+            "tmb.monster.material.r08.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 6,
+            "linh_coc": 3,
+            "ore_r07_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 4,
+            "tmb.monster.material.r08.essence": 1
+          },
+          "A": {
+            "cost": 217.46,
+            "work": 180,
+            "n": 36,
+            "internal": 15
+          },
+          "B": {
+            "cost": 75,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        }
+      },
+      "income": 143.12433333333334,
+      "oldBasket": 42.5,
+      "aBasket": 37.5,
+      "bBasket": 25,
+      "bShare": 0.17467330269951767,
+      "gear": {
+        "oldQuote": 15428,
+        "rawCost": 1077.3,
+        "nominalSeconds": 10961,
+        "rawOnlyDaysAt30Pct": 25.090073199758717
+      }
+    },
+    {
+      "r": 9,
+      "t": 3,
+      "sourceGate": 19,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r09.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r09.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 9,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r09.essence": 1
+          },
+          "A": {
+            "cost": 283.85,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          },
+          "B": {
+            "cost": 80,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 4,
+            "linh_coc": 3,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r09.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 4,
+            "linh_coc": 3,
+            "ore_r07_c1": 1,
+            "tmb.monster.material.r09.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 6,
+            "linh_coc": 3,
+            "ore_r07_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 4,
+            "tmb.monster.material.r09.essence": 1
+          },
+          "A": {
+            "cost": 257.07,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          },
+          "B": {
+            "cost": 75,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        }
+      },
+      "income": 149.27033333333333,
+      "oldBasket": 45,
+      "aBasket": 40,
+      "bBasket": 25,
+      "bShare": 0.16748137048888928,
+      "gear": {
+        "oldQuote": 20129,
+        "rawCost": 1275.32,
+        "nominalSeconds": 11504,
+        "rawOnlyDaysAt30Pct": 28.478978854918708
+      }
+    },
+    {
+      "r": 10,
+      "t": 3,
+      "sourceGate": 19,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r10.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r10.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 9,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 5,
+            "huyet_linh_sam": 2,
+            "tmb.monster.material.r10.essence": 1
+          },
+          "A": {
+            "cost": 333.37,
+            "work": 180,
+            "n": 36,
+            "internal": 18
+          },
+          "B": {
+            "cost": 80,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 4,
+            "linh_coc": 3,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r10.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r07_main01": 4,
+            "linh_coc": 3,
+            "ore_r07_c1": 1,
+            "tmb.monster.material.r10.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r07_main01": 6,
+            "linh_coc": 3,
+            "ore_r07_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 4,
+            "tmb.monster.material.r10.essence": 1
+          },
+          "A": {
+            "cost": 306.59000000000003,
+            "work": 180,
+            "n": 36,
+            "internal": 17
+          },
+          "B": {
+            "cost": 75,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        }
+      },
+      "income": 155.66366666666667,
+      "oldBasket": 48,
+      "aBasket": 43,
+      "bBasket": 25,
+      "bShare": 0.16060266686081745,
+      "gear": {
+        "oldQuote": 26222,
+        "rawCost": 1522.95,
+        "nominalSeconds": 12044,
+        "rawOnlyDaysAt30Pct": 32.61197753275759
+      }
+    },
+    {
+      "r": 11,
+      "t": 4,
+      "sourceGate": 31,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 5,
+            "kim_cot_thao": 2,
+            "linh_thu_cot_ngoc": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 5,
+            "kim_cot_thao": 2,
+            "linh_thu_cot_ngoc": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 9,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 5,
+            "kim_cot_thao": 2,
+            "linh_thu_cot_ngoc": 1
+          },
+          "A": {
+            "cost": 413.22,
+            "work": 180,
+            "n": 36,
+            "internal": 21
+          },
+          "B": {
+            "cost": 98,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 4,
+            "linh_coc": 3,
+            "huyen_thiet": 1,
+            "linh_thu_cot_ngoc": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 4,
+            "linh_coc": 3,
+            "ore_r11_c1": 1,
+            "linh_thu_cot_ngoc": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 6,
+            "linh_coc": 3,
+            "ore_r11_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 4,
+            "linh_thu_cot_ngoc": 1
+          },
+          "A": {
+            "cost": 328.46000000000004,
+            "work": 180,
+            "n": 36,
+            "internal": 18
+          },
+          "B": {
+            "cost": 97,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        }
+      },
+      "income": 179.4595833333333,
+      "oldBasket": 85.5,
+      "aBasket": 46.5,
+      "bBasket": 25,
+      "bShare": 0.13930713275737575,
+      "gear": {
+        "oldQuote": 37505,
+        "rawCost": 3444.6,
+        "nominalSeconds": 13423,
+        "rawOnlyDaysAt30Pct": 63.980979932807536
+      }
+    },
+    {
+      "r": 12,
+      "t": 4,
+      "sourceGate": 31,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 5,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r12.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 5,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r12.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 9,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 5,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r12.essence": 1
+          },
+          "A": {
+            "cost": 548.62,
+            "work": 180,
+            "n": 36,
+            "internal": 26
+          },
+          "B": {
+            "cost": 98,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 4,
+            "linh_coc": 3,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r12.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 4,
+            "linh_coc": 3,
+            "ore_r11_c1": 1,
+            "tmb.monster.material.r12.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 6,
+            "linh_coc": 3,
+            "ore_r11_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 4,
+            "tmb.monster.material.r12.essence": 1
+          },
+          "A": {
+            "cost": 463.86,
+            "work": 180,
+            "n": 36,
+            "internal": 22
+          },
+          "B": {
+            "cost": 97,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        }
+      },
+      "income": 182.59013888888887,
+      "oldBasket": 68,
+      "aBasket": 57,
+      "bBasket": 25,
+      "bShare": 0.13691867563129018,
+      "gear": {
+        "oldQuote": 48436,
+        "rawCost": 4798.54,
+        "nominalSeconds": 13688,
+        "rawOnlyDaysAt30Pct": 87.60129890183616
+      }
+    },
+    {
+      "r": 13,
+      "t": 4,
+      "sourceGate": 31,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 6,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r13.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 6,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r13.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 10,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 6,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r13.essence": 1
+          },
+          "A": {
+            "cost": 564.66,
+            "work": 180,
+            "n": 36,
+            "internal": 26
+          },
+          "B": {
+            "cost": 108,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 5,
+            "linh_coc": 4,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r13.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 5,
+            "linh_coc": 4,
+            "ore_r11_c1": 1,
+            "tmb.monster.material.r13.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 7,
+            "linh_coc": 4,
+            "ore_r11_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 5,
+            "tmb.monster.material.r13.essence": 1
+          },
+          "A": {
+            "cost": 483.9,
+            "work": 180,
+            "n": 36,
+            "internal": 23
+          },
+          "B": {
+            "cost": 111,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        }
+      },
+      "income": 190.77722222222224,
+      "oldBasket": 70.5,
+      "aBasket": 59,
+      "bBasket": 27,
+      "bShare": 0.14152632943019636,
+      "gear": {
+        "oldQuote": 62233,
+        "rawCost": 4859.0599999999995,
+        "nominalSeconds": 14381,
+        "rawOnlyDaysAt30Pct": 84.89937361494935
+      }
+    },
+    {
+      "r": 14,
+      "t": 4,
+      "sourceGate": 31,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 6,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r14.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 6,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r14.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 10,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 6,
+            "kim_cot_thao": 2,
+            "tmb.monster.material.r14.essence": 1
+          },
+          "A": {
+            "cost": 662.89,
+            "work": 180,
+            "n": 36,
+            "internal": 29
+          },
+          "B": {
+            "cost": 108,
+            "work": 180,
+            "n": 36,
+            "internal": 10
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 5,
+            "linh_coc": 4,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r14.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r11_main01": 5,
+            "linh_coc": 4,
+            "ore_r11_c1": 1,
+            "tmb.monster.material.r14.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r11_main01": 7,
+            "linh_coc": 4,
+            "ore_r11_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 5,
+            "tmb.monster.material.r14.essence": 1
+          },
+          "A": {
+            "cost": 582.13,
+            "work": 180,
+            "n": 36,
+            "internal": 27
+          },
+          "B": {
+            "cost": 111,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        }
+      },
+      "income": 196.17777777777778,
+      "oldBasket": 80,
+      "aBasket": 68.5,
+      "bBasket": 27,
+      "bShare": 0.13763026733121886,
+      "gear": {
+        "oldQuote": 80084,
+        "rawCost": 5841.3,
+        "nominalSeconds": 14857,
+        "rawOnlyDaysAt30Pct": 99.25181241504305
+      }
+    },
+    {
+      "r": 15,
+      "t": 5,
+      "sourceGate": 43,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r15.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r15_main01": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r15.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r15_main01": 10,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r15.essence": 1
+          },
+          "A": {
+            "cost": 909.35,
+            "work": 180,
+            "n": 36,
+            "internal": 38
+          },
+          "B": {
+            "cost": 118,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 5,
+            "linh_coc": 4,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r15.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r15_main01": 5,
+            "linh_coc": 4,
+            "ore_r15_c1": 1,
+            "tmb.monster.material.r15.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r15_main01": 7,
+            "linh_coc": 4,
+            "ore_r15_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 5,
+            "tmb.monster.material.r15.essence": 1
+          },
+          "A": {
+            "cost": 406.65,
+            "work": 180,
+            "n": 36,
+            "internal": 21
+          },
+          "B": {
+            "cost": 131,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        }
+      },
+      "income": 213.44111111111113,
+      "oldBasket": 101,
+      "aBasket": 61,
+      "bBasket": 27.5,
+      "bShare": 0.12884115837311358,
+      "gear": {
+        "oldQuote": 102499,
+        "rawCost": 4416.5599999999995,
+        "nominalSeconds": 15811,
+        "rawOnlyDaysAt30Pct": 68.97390380901314
+      }
+    },
+    {
+      "r": 16,
+      "t": 5,
+      "sourceGate": 43,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r16.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r15_main01": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r16.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r15_main01": 10,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r16.essence": 1
+          },
+          "A": {
+            "cost": 1379.0900000000001,
+            "work": 180,
+            "n": 36,
+            "internal": 53
+          },
+          "B": {
+            "cost": 118,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 5,
+            "linh_coc": 4,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r16.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r15_main01": 5,
+            "linh_coc": 4,
+            "ore_r15_c1": 1,
+            "tmb.monster.material.r16.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r15_main01": 7,
+            "linh_coc": 4,
+            "ore_r15_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 5,
+            "tmb.monster.material.r16.essence": 1
+          },
+          "A": {
+            "cost": 876.39,
+            "work": 180,
+            "n": 36,
+            "internal": 36
+          },
+          "B": {
+            "cost": 131,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        }
+      },
+      "income": 213.39444444444445,
+      "oldBasket": 139,
+      "aBasket": 98.5,
+      "bBasket": 27.5,
+      "bShare": 0.12886933430527714,
+      "gear": {
+        "oldQuote": 132304,
+        "rawCost": 9113.960000000001,
+        "nominalSeconds": 15801,
+        "rawOnlyDaysAt30Pct": 142.36484340423317
+      }
+    },
+    {
+      "r": 17,
+      "t": 5,
+      "sourceGate": 43,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r17.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r15_main01": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r17.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r15_main01": 10,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 6,
+            "tien_tuy_lien": 2,
+            "tmb.monster.material.r17.essence": 1
+          },
+          "A": {
+            "cost": 1570.93,
+            "work": 180,
+            "n": 36,
+            "internal": 59
+          },
+          "B": {
+            "cost": 118,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 5,
+            "linh_coc": 4,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r17.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r15_main01": 5,
+            "linh_coc": 4,
+            "ore_r15_c1": 1,
+            "tmb.monster.material.r17.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r15_main01": 7,
+            "linh_coc": 4,
+            "ore_r15_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 5,
+            "tmb.monster.material.r17.essence": 1
+          },
+          "A": {
+            "cost": 1068.23,
+            "work": 180,
+            "n": 36,
+            "internal": 42
+          },
+          "B": {
+            "cost": 131,
+            "work": 180,
+            "n": 36,
+            "internal": 11
+          }
+        }
+      },
+      "income": 218.9711111111111,
+      "oldBasket": 158,
+      "aBasket": 113.5,
+      "bBasket": 27.5,
+      "bShare": 0.12558734282553763,
+      "gear": {
+        "oldQuote": 169870,
+        "rawCost": 11032.24,
+        "nominalSeconds": 16270,
+        "rawOnlyDaysAt30Pct": 167.94057054710413
+      }
+    },
+    {
+      "r": 18,
+      "t": 6,
+      "sourceGate": 52,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 7,
+            "bat_hoai_tuy_dich": 2,
+            "dai_la_kim_cot": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r18_main01": 7,
+            "bat_hoai_tuy_dich": 2,
+            "dai_la_kim_cot": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r18_main01": 13,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 7,
+            "bat_hoai_tuy_dich": 2,
+            "dai_la_kim_cot": 1
+          },
+          "A": {
+            "cost": 2718.12,
+            "work": 180,
+            "n": 36,
+            "internal": 98
+          },
+          "B": {
+            "cost": 190,
+            "work": 180,
+            "n": 36,
+            "internal": 14
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 6,
+            "linh_coc": 5,
+            "huyen_thiet": 1,
+            "dai_la_kim_cot": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r18_main01": 6,
+            "linh_coc": 5,
+            "ore_r18_c1": 1,
+            "dai_la_kim_cot": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r18_main01": 8,
+            "linh_coc": 5,
+            "ore_r18_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 6,
+            "dai_la_kim_cot": 1
+          },
+          "A": {
+            "cost": 1360.04,
+            "work": 180,
+            "n": 36,
+            "internal": 52
+          },
+          "B": {
+            "cost": 189,
+            "work": 180,
+            "n": 36,
+            "internal": 14
+          }
+        }
+      },
+      "income": 233.23416666666662,
+      "oldBasket": 1037.5,
+      "aBasket": 153,
+      "bBasket": 35,
+      "bShare": 0.15006377710526977,
+      "gear": {
+        "oldQuote": 217974,
+        "rawCost": 14156.4,
+        "nominalSeconds": 16739,
+        "rawOnlyDaysAt30Pct": 202.32027182981344
+      }
+    },
+    {
+      "r": 19,
+      "t": 6,
+      "sourceGate": 52,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 7,
+            "bat_hoai_tuy_dich": 2,
+            "tmb.monster.material.r19.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r18_main01": 7,
+            "bat_hoai_tuy_dich": 2,
+            "tmb.monster.material.r19.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r18_main01": 13,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 7,
+            "bat_hoai_tuy_dich": 2,
+            "tmb.monster.material.r19.essence": 1
+          },
+          "A": {
+            "cost": 3017.88,
+            "work": 180,
+            "n": 36,
+            "internal": 107
+          },
+          "B": {
+            "cost": 190,
+            "work": 180,
+            "n": 36,
+            "internal": 14
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 6,
+            "linh_coc": 5,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r19.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r18_main01": 6,
+            "linh_coc": 5,
+            "ore_r18_c1": 1,
+            "tmb.monster.material.r19.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r18_main01": 8,
+            "linh_coc": 5,
+            "ore_r18_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 6,
+            "tmb.monster.material.r19.essence": 1
+          },
+          "A": {
+            "cost": 1659.8,
+            "work": 180,
+            "n": 36,
+            "internal": 63
+          },
+          "B": {
+            "cost": 189,
+            "work": 180,
+            "n": 36,
+            "internal": 14
+          }
+        }
+      },
+      "income": 238.69416666666666,
+      "oldBasket": 369.5,
+      "aBasket": 179.5,
+      "bBasket": 35,
+      "bShare": 0.14663114934382562,
+      "gear": {
+        "oldQuote": 279522,
+        "rawCost": 17154,
+        "nominalSeconds": 17207,
+        "rawOnlyDaysAt30Pct": 239.5534034137128
+      }
+    },
+    {
+      "r": 20,
+      "t": 6,
+      "sourceGate": 52,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 7,
+            "bat_hoai_tuy_dich": 2,
+            "tmb.monster.material.r20.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r18_main01": 7,
+            "bat_hoai_tuy_dich": 2,
+            "tmb.monster.material.r20.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r18_main01": 13,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 7,
+            "bat_hoai_tuy_dich": 2,
+            "tmb.monster.material.r20.essence": 1
+          },
+          "A": {
+            "cost": 3392.58,
+            "work": 180,
+            "n": 36,
+            "internal": 120
+          },
+          "B": {
+            "cost": 190,
+            "work": 180,
+            "n": 36,
+            "internal": 14
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 6,
+            "linh_coc": 5,
+            "huyen_thiet": 1,
+            "tmb.monster.material.r20.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r18_main01": 6,
+            "linh_coc": 5,
+            "ore_r18_c1": 1,
+            "tmb.monster.material.r20.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r18_main01": 8,
+            "linh_coc": 5,
+            "ore_r18_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 6,
+            "tmb.monster.material.r20.essence": 1
+          },
+          "A": {
+            "cost": 2034.5,
+            "work": 180,
+            "n": 36,
+            "internal": 75
+          },
+          "B": {
+            "cost": 189,
+            "work": 180,
+            "n": 36,
+            "internal": 14
+          }
+        }
+      },
+      "income": 244.15416666666667,
+      "oldBasket": 402,
+      "aBasket": 210,
+      "bBasket": 35,
+      "bShare": 0.14335204873969656,
+      "gear": {
+        "oldQuote": 358243,
+        "rawCost": 20901,
+        "nominalSeconds": 17675,
+        "rawOnlyDaysAt30Pct": 285.35249244841884
+      }
+    },
+    {
+      "r": 21,
+      "t": 7,
+      "sourceGate": 61,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 7,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r21.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 7,
+            "ore_r21_c1": 2,
+            "tmb.monster.material.r21.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 13,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 7,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r21.essence": 1
+          },
+          "A": {
+            "cost": 1525,
+            "work": 180,
+            "n": 36,
+            "internal": 58
+          },
+          "B": {
+            "cost": 242,
+            "work": 180,
+            "n": 36,
+            "internal": 15
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 6,
+            "linh_coc": 5,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r21.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 6,
+            "linh_coc": 5,
+            "ore_r21_c1": 1,
+            "tmb.monster.material.r21.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 8,
+            "linh_coc": 5,
+            "ore_r21_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 6,
+            "tmb.monster.material.r21.essence": 1
+          },
+          "A": {
+            "cost": 1452,
+            "work": 180,
+            "n": 36,
+            "internal": 56
+          },
+          "B": {
+            "cost": 239,
+            "work": 180,
+            "n": 36,
+            "internal": 15
+          }
+        }
+      },
+      "income": 247.50833333333333,
+      "oldBasket": 2429.5,
+      "aBasket": 141,
+      "bBasket": 37.5,
+      "bShare": 0.15151005016666105,
+      "gear": {
+        "oldQuote": 484150,
+        "rawCost": 45618,
+        "nominalSeconds": 15515,
+        "rawOnlyDaysAt30Pct": 614.3631527557994
+      }
+    },
+    {
+      "r": 22,
+      "t": 7,
+      "sourceGate": 61,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 7,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r22.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 7,
+            "ore_r21_c1": 2,
+            "tmb.monster.material.r22.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 13,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 7,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r22.essence": 1
+          },
+          "A": {
+            "cost": 3203.35,
+            "work": 180,
+            "n": 36,
+            "internal": 113
+          },
+          "B": {
+            "cost": 242,
+            "work": 180,
+            "n": 36,
+            "internal": 15
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 6,
+            "linh_coc": 5,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r22.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 6,
+            "linh_coc": 5,
+            "ore_r21_c1": 1,
+            "tmb.monster.material.r22.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 8,
+            "linh_coc": 5,
+            "ore_r21_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 6,
+            "tmb.monster.material.r22.essence": 1
+          },
+          "A": {
+            "cost": 3130.35,
+            "work": 180,
+            "n": 36,
+            "internal": 111
+          },
+          "B": {
+            "cost": 239,
+            "work": 180,
+            "n": 36,
+            "internal": 15
+          }
+        }
+      },
+      "income": 261.72999999999996,
+      "oldBasket": 2570,
+      "aBasket": 278.5,
+      "bBasket": 37.5,
+      "bShare": 0.14327742329881943,
+      "gear": {
+        "oldQuote": 614781,
+        "rawCost": 48311.159999999996,
+        "nominalSeconds": 16694,
+        "rawOnlyDaysAt30Pct": 615.2798685668437
+      }
+    },
+    {
+      "r": 23,
+      "t": 7,
+      "sourceGate": 61,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 8,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r23.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 8,
+            "ore_r21_c1": 2,
+            "tmb.monster.material.r23.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 14,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 8,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r23.essence": 1
+          },
+          "A": {
+            "cost": 3953.18,
+            "work": 180,
+            "n": 36,
+            "internal": 138
+          },
+          "B": {
+            "cost": 260,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 7,
+            "linh_coc": 6,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r23.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 7,
+            "linh_coc": 6,
+            "ore_r21_c1": 1,
+            "tmb.monster.material.r23.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 9,
+            "linh_coc": 6,
+            "ore_r21_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 7,
+            "tmb.monster.material.r23.essence": 1
+          },
+          "A": {
+            "cost": 3884.18,
+            "work": 180,
+            "n": 36,
+            "internal": 136
+          },
+          "B": {
+            "cost": 261,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          }
+        }
+      },
+      "income": 272.26166666666666,
+      "oldBasket": 2632,
+      "aBasket": 341,
+      "bBasket": 40,
+      "bShare": 0.14691748746610186,
+      "gear": {
+        "oldQuote": 781368,
+        "rawCost": 59288.78999999999,
+        "nominalSeconds": 17501,
+        "rawOnlyDaysAt30Pct": 725.8800051421119
+      }
+    },
+    {
+      "r": 24,
+      "t": 7,
+      "sourceGate": 61,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 8,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r24.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 8,
+            "ore_r21_c1": 2,
+            "tmb.monster.material.r24.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 14,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 8,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r24.essence": 1
+          },
+          "A": {
+            "cost": 4867.98,
+            "work": 180,
+            "n": 36,
+            "internal": 170
+          },
+          "B": {
+            "cost": 260,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 7,
+            "linh_coc": 6,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r24.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r21_main01": 7,
+            "linh_coc": 6,
+            "ore_r21_c1": 1,
+            "tmb.monster.material.r24.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r21_main01": 9,
+            "linh_coc": 6,
+            "ore_r21_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 7,
+            "tmb.monster.material.r24.essence": 1
+          },
+          "A": {
+            "cost": 4798.98,
+            "work": 180,
+            "n": 36,
+            "internal": 167
+          },
+          "B": {
+            "cost": 261,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          }
+        }
+      },
+      "income": 281.2683333333333,
+      "oldBasket": 2707.5,
+      "aBasket": 419,
+      "bBasket": 40,
+      "bShare": 0.14221295204460746,
+      "gear": {
+        "oldQuote": 993627,
+        "rawCost": 73010.7,
+        "nominalSeconds": 18233,
+        "rawOnlyDaysAt30Pct": 865.2555981536018
+      }
+    },
+    {
+      "r": 25,
+      "t": 8,
+      "sourceGate": 73,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 8,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r25.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r25_main01": 8,
+            "ore_r25_c1": 2,
+            "tmb.monster.material.r25.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r25_main01": 14,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 8,
+            "than_mach_tinh": 2,
+            "tmb.monster.material.r25.essence": 1
+          },
+          "A": {
+            "cost": 6095.47,
+            "work": 180,
+            "n": 36,
+            "internal": 210
+          },
+          "B": {
+            "cost": 274,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 7,
+            "linh_coc": 6,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r25.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r25_main01": 7,
+            "linh_coc": 6,
+            "ore_r25_c1": 1,
+            "tmb.monster.material.r25.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r25_main01": 9,
+            "linh_coc": 6,
+            "ore_r25_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 7,
+            "tmb.monster.material.r25.essence": 1
+          },
+          "A": {
+            "cost": 5987.47,
+            "work": 180,
+            "n": 36,
+            "internal": 207
+          },
+          "B": {
+            "cost": 308,
+            "work": 180,
+            "n": 36,
+            "internal": 17
+          }
+        }
+      },
+      "income": 313.9433333333333,
+      "oldBasket": 2804,
+      "aBasket": 519,
+      "bBasket": 42,
+      "bShare": 0.13378210505080534,
+      "gear": {
+        "oldQuote": 1264157,
+        "rawCost": 92196.95999999999,
+        "nominalSeconds": 18908,
+        "rawOnlyDaysAt30Pct": 978.9129673083253
+      }
+    },
+    {
+      "r": 26,
+      "t": 8,
+      "sourceGate": 73,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 8,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r26.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r25_main01": 8,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r26.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r25_main01": 14,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 8,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r26.essence": 1
+          },
+          "A": {
+            "cost": 12087.45,
+            "work": 180,
+            "n": 36,
+            "internal": 410
+          },
+          "B": {
+            "cost": 274,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 7,
+            "linh_coc": 6,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r26.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r25_main01": 7,
+            "linh_coc": 6,
+            "ore_r25_c1": 1,
+            "tmb.monster.material.r26.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r25_main01": 9,
+            "linh_coc": 6,
+            "ore_r25_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 7,
+            "tmb.monster.material.r26.essence": 1
+          },
+          "A": {
+            "cost": 3735.13,
+            "work": 180,
+            "n": 36,
+            "internal": 131
+          },
+          "B": {
+            "cost": 308,
+            "work": 180,
+            "n": 36,
+            "internal": 17
+          }
+        }
+      },
+      "income": 325.57833333333326,
+      "oldBasket": 6015,
+      "aBasket": 467,
+      "bBasket": 42,
+      "bShare": 0.12900121322569585,
+      "gear": {
+        "oldQuote": 1608394,
+        "rawCost": 58411.86,
+        "nominalSeconds": 20366,
+        "rawOnlyDaysAt30Pct": 598.0318100610709
+      }
+    },
+    {
+      "r": 27,
+      "t": 8,
+      "sourceGate": 73,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 8,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r27.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r25_main01": 8,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r27.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r25_main01": 14,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 8,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r27.essence": 1
+          },
+          "A": {
+            "cost": 17555.87,
+            "work": 180,
+            "n": 36,
+            "internal": 592
+          },
+          "B": {
+            "cost": 274,
+            "work": 180,
+            "n": 36,
+            "internal": 16
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 7,
+            "linh_coc": 6,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r27.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r25_main01": 7,
+            "linh_coc": 6,
+            "ore_r25_c1": 1,
+            "tmb.monster.material.r27.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r25_main01": 9,
+            "linh_coc": 6,
+            "ore_r25_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 7,
+            "tmb.monster.material.r27.essence": 1
+          },
+          "A": {
+            "cost": 9203.55,
+            "work": 180,
+            "n": 36,
+            "internal": 314
+          },
+          "B": {
+            "cost": 308,
+            "work": 180,
+            "n": 36,
+            "internal": 17
+          }
+        }
+      },
+      "income": 322.7083333333333,
+      "oldBasket": 6471.5,
+      "aBasket": 924,
+      "bBasket": 42,
+      "bShare": 0.13014848289218853,
+      "gear": {
+        "oldQuote": 2046859,
+        "rawCost": 140438.25,
+        "nominalSeconds": 20120,
+        "rawOnlyDaysAt30Pct": 1450.6210458360235
+      }
+    },
+    {
+      "r": 28,
+      "t": 9,
+      "sourceGate": 82,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r28.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r28_main01": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r28.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r28_main01": 15,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r28.essence": 1
+          },
+          "A": {
+            "cost": 19862.260000000002,
+            "work": 180,
+            "n": 36,
+            "internal": 669
+          },
+          "B": {
+            "cost": 383,
+            "work": 180,
+            "n": 36,
+            "internal": 20
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 8,
+            "linh_coc": 7,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r28.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r28_main01": 8,
+            "linh_coc": 7,
+            "ore_r28_c1": 1,
+            "tmb.monster.material.r28.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r28_main01": 10,
+            "linh_coc": 7,
+            "ore_r28_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 8,
+            "tmb.monster.material.r28.essence": 1
+          },
+          "A": {
+            "cost": 11544.94,
+            "work": 180,
+            "n": 36,
+            "internal": 392
+          },
+          "B": {
+            "cost": 428,
+            "work": 180,
+            "n": 36,
+            "internal": 21
+          }
+        }
+      },
+      "income": 355.95962962962955,
+      "oldBasket": 6659.5,
+      "aBasket": 1118.5,
+      "bBasket": 52,
+      "bShare": 0.1460839816416968,
+      "gear": {
+        "oldQuote": 2604969,
+        "rawCost": 176054.01,
+        "nominalSeconds": 20679,
+        "rawOnlyDaysAt30Pct": 1648.632741332507
+      }
+    },
+    {
+      "r": 29,
+      "t": 9,
+      "sourceGate": 82,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r28_main01": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r28_main01": 15,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "A": {
+            "cost": 22653.989999999998,
+            "work": 180,
+            "n": 36,
+            "internal": 762
+          },
+          "B": {
+            "cost": 383,
+            "work": 180,
+            "n": 36,
+            "internal": 20
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 8,
+            "linh_coc": 7,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r28_main01": 8,
+            "linh_coc": 7,
+            "ore_r28_c1": 1,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r28_main01": 10,
+            "linh_coc": 7,
+            "ore_r28_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 8,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "A": {
+            "cost": 14336.67,
+            "work": 180,
+            "n": 36,
+            "internal": 485
+          },
+          "B": {
+            "cost": 428,
+            "work": 180,
+            "n": 36,
+            "internal": 21
+          }
+        }
+      },
+      "income": 362.1779629629629,
+      "oldBasket": 6891.5,
+      "aBasket": 1351,
+      "bBasket": 52,
+      "bShare": 0.14357582547151726,
+      "gear": {
+        "oldQuote": 3314803,
+        "rawCost": 217930.05000000005,
+        "nominalSeconds": 21212,
+        "rawOnlyDaysAt30Pct": 2005.7363348589124
+      }
+    },
+    {
+      "r": 30,
+      "t": 9,
+      "sourceGate": 82,
+      "q": {
+        "heal": {
+          "old": {
+            "thanh_linh_thao": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r28_main01": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r28_main01": 15,
+            "linh_coc": 2
+          },
+          "changedFromOriginal": {
+            "thanh_linh_thao": 9,
+            "hon_don_tuy_hoa": 2,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "A": {
+            "cost": 22653.989999999998,
+            "work": 180,
+            "n": 36,
+            "internal": 762
+          },
+          "B": {
+            "cost": 383,
+            "work": 180,
+            "n": 36,
+            "internal": 20
+          }
+        },
+        "tuvi": {
+          "old": {
+            "tu_van_thao": 8,
+            "linh_coc": 7,
+            "than_mach_tinh": 1,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "existingMapped": {
+            "v56g_herb_r28_main01": 8,
+            "linh_coc": 7,
+            "ore_r28_c1": 1,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "ordinaryCandidate": {
+            "v56g_herb_r28_main01": 10,
+            "linh_coc": 7,
+            "ore_r28_c1": 1
+          },
+          "changedFromOriginal": {
+            "tu_van_thao": 8,
+            "tmb.monster.material.r29.essence": 1
+          },
+          "A": {
+            "cost": 14336.67,
+            "work": 180,
+            "n": 36,
+            "internal": 485
+          },
+          "B": {
+            "cost": 428,
+            "work": 180,
+            "n": 36,
+            "internal": 21
+          }
+        }
+      },
+      "income": 371.9662962962962,
+      "oldBasket": 6891.5,
+      "aBasket": 1351,
+      "bBasket": 52,
+      "bShare": 0.13979761208950636,
+      "gear": {
+        "oldQuote": 4217843,
+        "rawCost": 217930.05000000005,
+        "nominalSeconds": 22051,
+        "rawOnlyDaysAt30Pct": 1952.955166188893
+      }
+    }
+  ],
+  "earlyDemand": {
+    "days": 30,
+    "req": {
+      "thanh_linh_thao": 55,
+      "linh_moc": 25,
+      "linh_coc": 20,
+      "thanh_thiet": 40
+    },
+    "orders": 25,
+    "plots": 2,
+    "forestArea": 1,
+    "mineArea": 1,
+    "fieldPlotCap": 4,
+    "sourceAreaCap": 2,
+    "occupiedMinutes": 451,
+    "detail": [
+      {
+        "k": "thanh_linh_thao",
+        "n": 55,
+        "p": 1,
+        "y": 3,
+        "growth": 10,
+        "active": 2,
+        "cycle": 12,
+        "plots": 4
+      },
+      {
+        "k": "linh_moc",
+        "n": 25,
+        "area": 1,
+        "b": 2,
+        "duration": 10
+      },
+      {
+        "k": "linh_coc",
+        "n": 20,
+        "p": 1,
+        "y": 5,
+        "cycle": 10
+      },
+      {
+        "k": "thanh_thiet",
+        "n": 40,
+        "area": 1,
+        "b": 2,
+        "duration": 10
+      }
+    ]
+  },
+  "mixed": [
+    {
+      "n": 12,
+      "cohorts": [
+        {
+          "r": 1,
+          "n": 4,
+          "h": 2
+        },
+        {
+          "r": 10,
+          "n": 3,
+          "h": 1
+        },
+        {
+          "r": 20,
+          "n": 2,
+          "h": 1
+        },
+        {
+          "r": 30,
+          "n": 3,
+          "h": 2
+        }
+      ],
+      "days": 30,
+      "req": {
+        "thanh_linh_thao": 20,
+        "linh_moc": 9,
+        "linh_coc": 85,
+        "thanh_thiet": 14,
+        "v56g_herb_r07_main01": 39,
+        "ore_r07_c1": 5,
+        "v56g_herb_r18_main01": 45,
+        "ore_r18_c1": 4,
+        "v56g_herb_r28_main01": 80,
+        "ore_r28_c1": 5
+      },
+      "orders": 27,
+      "plots": 5,
+      "forestArea": 1,
+      "mineArea": 4,
+      "fieldPlotCap": 24,
+      "sourceAreaCap": 22,
+      "occupiedMinutes": 286,
+      "detail": [
+        {
+          "k": "thanh_linh_thao",
+          "n": 20,
+          "p": 1,
+          "y": 7,
+          "growth": 8,
+          "active": 2,
+          "cycle": 10,
+          "plots": 24
+        },
+        {
+          "k": "linh_moc",
+          "n": 9,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "linh_coc",
+          "n": 85,
+          "p": 1,
+          "y": 5,
+          "cycle": 10
+        },
+        {
+          "k": "thanh_thiet",
+          "n": 14,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "v56g_herb_r07_main01",
+          "n": 39,
+          "p": 1,
+          "y": 8,
+          "growth": 20,
+          "active": 2,
+          "cycle": 22,
+          "plots": 24
+        },
+        {
+          "k": "ore_r07_c1",
+          "n": 5,
+          "area": 1,
+          "b": 6,
+          "duration": 9
+        },
+        {
+          "k": "v56g_herb_r18_main01",
+          "n": 45,
+          "p": 1,
+          "y": 9,
+          "growth": 57,
+          "active": 2,
+          "cycle": 59,
+          "plots": 24
+        },
+        {
+          "k": "ore_r18_c1",
+          "n": 4,
+          "area": 1,
+          "b": 4,
+          "duration": 16
+        },
+        {
+          "k": "v56g_herb_r28_main01",
+          "n": 80,
+          "p": 1,
+          "y": 9,
+          "growth": 138,
+          "active": 2,
+          "cycle": 140,
+          "plots": 24
+        },
+        {
+          "k": "ore_r28_c1",
+          "n": 5,
+          "area": 1,
+          "b": 2,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "n": 60,
+      "cohorts": [
+        {
+          "r": 1,
+          "n": 24,
+          "h": 12
+        },
+        {
+          "r": 10,
+          "n": 18,
+          "h": 9
+        },
+        {
+          "r": 20,
+          "n": 12,
+          "h": 6
+        },
+        {
+          "r": 30,
+          "n": 6,
+          "h": 3
+        }
+      ],
+      "days": 30,
+      "req": {
+        "thanh_linh_thao": 110,
+        "linh_moc": 50,
+        "linh_coc": 332,
+        "thanh_thiet": 80,
+        "v56g_herb_r07_main01": 252,
+        "ore_r07_c1": 30,
+        "v56g_herb_r18_main01": 225,
+        "ore_r18_c1": 20,
+        "v56g_herb_r28_main01": 145,
+        "ore_r28_c1": 10
+      },
+      "orders": 126,
+      "plots": 5,
+      "forestArea": 1,
+      "mineArea": 4,
+      "fieldPlotCap": 24,
+      "sourceAreaCap": 22,
+      "occupiedMinutes": 1075,
+      "detail": [
+        {
+          "k": "thanh_linh_thao",
+          "n": 110,
+          "p": 1,
+          "y": 7,
+          "growth": 8,
+          "active": 2,
+          "cycle": 10,
+          "plots": 24
+        },
+        {
+          "k": "linh_moc",
+          "n": 50,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "linh_coc",
+          "n": 332,
+          "p": 1,
+          "y": 5,
+          "cycle": 10
+        },
+        {
+          "k": "thanh_thiet",
+          "n": 80,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "v56g_herb_r07_main01",
+          "n": 252,
+          "p": 1,
+          "y": 8,
+          "growth": 20,
+          "active": 2,
+          "cycle": 22,
+          "plots": 24
+        },
+        {
+          "k": "ore_r07_c1",
+          "n": 30,
+          "area": 1,
+          "b": 6,
+          "duration": 9
+        },
+        {
+          "k": "v56g_herb_r18_main01",
+          "n": 225,
+          "p": 1,
+          "y": 9,
+          "growth": 57,
+          "active": 2,
+          "cycle": 59,
+          "plots": 24
+        },
+        {
+          "k": "ore_r18_c1",
+          "n": 20,
+          "area": 1,
+          "b": 4,
+          "duration": 16
+        },
+        {
+          "k": "v56g_herb_r28_main01",
+          "n": 145,
+          "p": 1,
+          "y": 9,
+          "growth": 138,
+          "active": 2,
+          "cycle": 140,
+          "plots": 24
+        },
+        {
+          "k": "ore_r28_c1",
+          "n": 10,
+          "area": 1,
+          "b": 2,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "n": 120,
+      "cohorts": [
+        {
+          "r": 1,
+          "n": 48,
+          "h": 12
+        },
+        {
+          "r": 10,
+          "n": 36,
+          "h": 9
+        },
+        {
+          "r": 20,
+          "n": 24,
+          "h": 6
+        },
+        {
+          "r": 30,
+          "n": 12,
+          "h": 3
+        }
+      ],
+      "days": 30,
+      "req": {
+        "thanh_linh_thao": 190,
+        "linh_moc": 90,
+        "linh_coc": 632,
+        "thanh_thiet": 160,
+        "v56g_herb_r07_main01": 432,
+        "ore_r07_c1": 60,
+        "v56g_herb_r18_main01": 385,
+        "ore_r18_c1": 40,
+        "v56g_herb_r28_main01": 245,
+        "ore_r28_c1": 20
+      },
+      "orders": 226,
+      "plots": 5,
+      "forestArea": 1,
+      "mineArea": 4,
+      "fieldPlotCap": 24,
+      "sourceAreaCap": 22,
+      "occupiedMinutes": 1980,
+      "detail": [
+        {
+          "k": "thanh_linh_thao",
+          "n": 190,
+          "p": 1,
+          "y": 7,
+          "growth": 8,
+          "active": 2,
+          "cycle": 10,
+          "plots": 24
+        },
+        {
+          "k": "linh_moc",
+          "n": 90,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "linh_coc",
+          "n": 632,
+          "p": 1,
+          "y": 5,
+          "cycle": 10
+        },
+        {
+          "k": "thanh_thiet",
+          "n": 160,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "v56g_herb_r07_main01",
+          "n": 432,
+          "p": 1,
+          "y": 8,
+          "growth": 20,
+          "active": 2,
+          "cycle": 22,
+          "plots": 24
+        },
+        {
+          "k": "ore_r07_c1",
+          "n": 60,
+          "area": 1,
+          "b": 6,
+          "duration": 9
+        },
+        {
+          "k": "v56g_herb_r18_main01",
+          "n": 385,
+          "p": 1,
+          "y": 9,
+          "growth": 57,
+          "active": 2,
+          "cycle": 59,
+          "plots": 24
+        },
+        {
+          "k": "ore_r18_c1",
+          "n": 40,
+          "area": 1,
+          "b": 4,
+          "duration": 16
+        },
+        {
+          "k": "v56g_herb_r28_main01",
+          "n": 245,
+          "p": 1,
+          "y": 9,
+          "growth": 138,
+          "active": 2,
+          "cycle": 140,
+          "plots": 24
+        },
+        {
+          "k": "ore_r28_c1",
+          "n": 20,
+          "area": 1,
+          "b": 2,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "n": 240,
+      "cohorts": [
+        {
+          "r": 1,
+          "n": 96,
+          "h": 12
+        },
+        {
+          "r": 10,
+          "n": 72,
+          "h": 9
+        },
+        {
+          "r": 20,
+          "n": 48,
+          "h": 6
+        },
+        {
+          "r": 30,
+          "n": 24,
+          "h": 3
+        }
+      ],
+      "days": 30,
+      "req": {
+        "thanh_linh_thao": 350,
+        "linh_moc": 170,
+        "linh_coc": 1232,
+        "thanh_thiet": 320,
+        "v56g_herb_r07_main01": 792,
+        "ore_r07_c1": 120,
+        "v56g_herb_r18_main01": 705,
+        "ore_r18_c1": 80,
+        "v56g_herb_r28_main01": 445,
+        "ore_r28_c1": 40
+      },
+      "orders": 426,
+      "plots": 5,
+      "forestArea": 1,
+      "mineArea": 4,
+      "fieldPlotCap": 24,
+      "sourceAreaCap": 22,
+      "occupiedMinutes": 3806,
+      "detail": [
+        {
+          "k": "thanh_linh_thao",
+          "n": 350,
+          "p": 1,
+          "y": 7,
+          "growth": 8,
+          "active": 2,
+          "cycle": 10,
+          "plots": 24
+        },
+        {
+          "k": "linh_moc",
+          "n": 170,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "linh_coc",
+          "n": 1232,
+          "p": 1,
+          "y": 5,
+          "cycle": 10
+        },
+        {
+          "k": "thanh_thiet",
+          "n": 320,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "v56g_herb_r07_main01",
+          "n": 792,
+          "p": 1,
+          "y": 8,
+          "growth": 20,
+          "active": 2,
+          "cycle": 22,
+          "plots": 24
+        },
+        {
+          "k": "ore_r07_c1",
+          "n": 120,
+          "area": 1,
+          "b": 6,
+          "duration": 9
+        },
+        {
+          "k": "v56g_herb_r18_main01",
+          "n": 705,
+          "p": 1,
+          "y": 9,
+          "growth": 57,
+          "active": 2,
+          "cycle": 59,
+          "plots": 24
+        },
+        {
+          "k": "ore_r18_c1",
+          "n": 80,
+          "area": 1,
+          "b": 4,
+          "duration": 16
+        },
+        {
+          "k": "v56g_herb_r28_main01",
+          "n": 445,
+          "p": 1,
+          "y": 9,
+          "growth": 138,
+          "active": 2,
+          "cycle": 140,
+          "plots": 24
+        },
+        {
+          "k": "ore_r28_c1",
+          "n": 40,
+          "area": 1,
+          "b": 2,
+          "duration": 24
+        }
+      ]
+    },
+    {
+      "n": 480,
+      "cohorts": [
+        {
+          "r": 1,
+          "n": 192,
+          "h": 12
+        },
+        {
+          "r": 10,
+          "n": 144,
+          "h": 9
+        },
+        {
+          "r": 20,
+          "n": 96,
+          "h": 6
+        },
+        {
+          "r": 30,
+          "n": 48,
+          "h": 3
+        }
+      ],
+      "days": 30,
+      "req": {
+        "thanh_linh_thao": 670,
+        "linh_moc": 330,
+        "linh_coc": 2432,
+        "thanh_thiet": 640,
+        "v56g_herb_r07_main01": 1512,
+        "ore_r07_c1": 240,
+        "v56g_herb_r18_main01": 1345,
+        "ore_r18_c1": 160,
+        "v56g_herb_r28_main01": 845,
+        "ore_r28_c1": 80
+      },
+      "orders": 826,
+      "plots": 6,
+      "forestArea": 1,
+      "mineArea": 4,
+      "fieldPlotCap": 24,
+      "sourceAreaCap": 22,
+      "occupiedMinutes": 7442,
+      "detail": [
+        {
+          "k": "thanh_linh_thao",
+          "n": 670,
+          "p": 1,
+          "y": 7,
+          "growth": 8,
+          "active": 2,
+          "cycle": 10,
+          "plots": 24
+        },
+        {
+          "k": "linh_moc",
+          "n": 330,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "linh_coc",
+          "n": 2432,
+          "p": 1,
+          "y": 5,
+          "cycle": 10
+        },
+        {
+          "k": "thanh_thiet",
+          "n": 640,
+          "area": 1,
+          "b": 6,
+          "duration": 6
+        },
+        {
+          "k": "v56g_herb_r07_main01",
+          "n": 1512,
+          "p": 1,
+          "y": 8,
+          "growth": 20,
+          "active": 2,
+          "cycle": 22,
+          "plots": 24
+        },
+        {
+          "k": "ore_r07_c1",
+          "n": 240,
+          "area": 1,
+          "b": 6,
+          "duration": 9
+        },
+        {
+          "k": "v56g_herb_r18_main01",
+          "n": 1345,
+          "p": 1,
+          "y": 9,
+          "growth": 57,
+          "active": 2,
+          "cycle": 59,
+          "plots": 24
+        },
+        {
+          "k": "ore_r18_c1",
+          "n": 160,
+          "area": 1,
+          "b": 4,
+          "duration": 16
+        },
+        {
+          "k": "v56g_herb_r28_main01",
+          "n": 845,
+          "p": 2,
+          "y": 9,
+          "growth": 138,
+          "active": 2,
+          "cycle": 140,
+          "plots": 24
+        },
+        {
+          "k": "ore_r28_c1",
+          "n": 80,
+          "area": 1,
+          "b": 2,
+          "duration": 24
+        }
+      ]
+    }
+  ],
+  "high": {
+    "days": 30,
+    "req": {
+      "v56g_herb_r28_main01": 275,
+      "linh_coc": 150,
+      "ore_r28_c1": 20
+    },
+    "orders": 25,
+    "plots": 2,
+    "forestArea": 0,
+    "mineArea": 1,
+    "fieldPlotCap": 24,
+    "sourceAreaCap": 22,
+    "occupiedMinutes": 437,
+    "detail": [
+      {
+        "k": "v56g_herb_r28_main01",
+        "n": 275,
+        "p": 1,
+        "y": 9,
+        "growth": 138,
+        "active": 2,
+        "cycle": 140,
+        "plots": 24
+      },
+      {
+        "k": "linh_coc",
+        "n": 150,
+        "p": 1,
+        "y": 5,
+        "cycle": 10
+      },
+      {
+        "k": "ore_r28_c1",
+        "n": 20,
+        "area": 1,
+        "b": 2,
+        "duration": 24
+      }
+    ]
+  },
+  "high480": {
+    "days": 30,
+    "req": {
+      "v56g_herb_r28_main01": 8375,
+      "linh_coc": 5650,
+      "ore_r28_c1": 800
+    },
+    "orders": 825,
+    "plots": 12,
+    "forestArea": 0,
+    "mineArea": 2,
+    "fieldPlotCap": 24,
+    "sourceAreaCap": 22,
+    "occupiedMinutes": 16197,
+    "detail": [
+      {
+        "k": "v56g_herb_r28_main01",
+        "n": 8375,
+        "p": 11,
+        "y": 9,
+        "growth": 138,
+        "active": 2,
+        "cycle": 140,
+        "plots": 24
+      },
+      {
+        "k": "linh_coc",
+        "n": 5650,
+        "p": 1,
+        "y": 5,
+        "cycle": 10
+      },
+      {
+        "k": "ore_r28_c1",
+        "n": 800,
+        "area": 2,
+        "b": 2,
+        "duration": 24
+      }
+    ]
+  },
+  "summary": {
+    "above35A": 15,
+    "above35B": 0,
+    "maxB": 0.2137602204105384,
+    "q1plans": 60,
+    "changed": 56
+  },
+  "sourceHead": "3f626f8ae2754b58e840b34197175fb0e8b5b70c",
+  "sourceBlobs": {
+    "godot/src/simulation/building/medicine_catalogue_v2.gd": "44a93e0f85d124fecbfa289c26dc51e96aaeceb5",
+    "docs/design/ER05_DEMAND_BOM_CASH_EVIDENCE_20261210.json": "2cf9a948a9e8310e52bd83c944a777f7a1860a41",
+    "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json": "1d4e2a58a2d4a80022a828fa04cdf97c6b735c5f",
+    "godot/data/equipment/r24_earned_gear.json": "56148d608a228c5f84cfeea75d07a7a691d9872e"
+  }
+}
