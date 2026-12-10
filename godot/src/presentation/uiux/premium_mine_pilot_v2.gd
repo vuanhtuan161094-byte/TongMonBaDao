@@ -151,7 +151,8 @@ func _draw() -> void:
     # positions and profession sprite, not identity-specific physical NPCs.
     # All other worker IDs, portraits and jobs remain in the real list.
     for i in range(mini(FLOOR_POINTS.size(),_active_ids.size())):
-        var foot := area.position+FLOOR_POINTS[i]*area.size
+        var normalized_foot: Vector2 = FLOOR_POINTS[i]
+        var foot: Vector2 = area.position+normalized_foot*area.size
         var extent := area.size.x*0.125
         var current := (_frame+i*2)%8 if QUALITY.effects_enabled and not QUALITY.reduced_motion else 0
         var src := Rect2(Vector2(current%4,int(current/4))*SPRITE_CELL,Vector2.ONE*SPRITE_CELL)
