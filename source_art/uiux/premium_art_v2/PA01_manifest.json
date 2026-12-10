@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "PA01_mine",
+  "status": "OWNER_SELECTED_PILOT_CANDIDATE_NOT_VISUALLY_ACCEPTED_BINARY_TRANSFER_PENDING",
+  "source": {
+    "path": "source_art/uiux/premium_art_v2/PA01_mine.png",
+    "origin": "ImageGen chat generation 7c3b2400-6582-4905-a750-d655f6d920e0",
+    "original_attachment": "a_highly_detailed_cinematic_hand_painted_fantasy.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "bytes": 2995871,
+    "sha256": "abe415ef4a4b34d23cc4af3a0c323b9549d27fecb1c86b3ae383e3fba0dc5f0d"
+  },
+  "runtime": {
+    "path": "godot/art/uiux/premium_art_v2/PA01_mine.webp",
+    "width": 1280,
+    "height": 720,
+    "format": "WebP RGB",
+    "quality": 91,
+    "bytes": 354930,
+    "sha256": "e72619b6aacaa9d3b5cc99e99cfc45bb6aa0c17a95529856e9e0643b7e597929",
+    "transform": "Pillow ImageOps.fit Lanczos centered 16:9; no retouch or extra elements"
+  },
+  "scope": "Existing mine room only. Dynamic source-derived AT13 work sprites for live jobs, display-only. Both source and runtime binary are available in chat TMB_PA01_MINE_ART_DELIVERY.zip; neither binary is claimed present in repository."
+}

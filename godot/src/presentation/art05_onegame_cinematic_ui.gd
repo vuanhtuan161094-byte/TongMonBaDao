@@ -3,6 +3,7 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## Pure presentation. Real BuildingSystem/Warehouse/Save/UI buttons are inherited unchanged.
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
 const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
+const PREMIUM_MINE_PILOT = preload("res://src/presentation/uiux/premium_mine_pilot_v2.gd")
 const IMPERIAL_UI02_LIVE = preload("res://src/presentation/uiux/imperial_ui02_live_bindings.gd")
 const IMPERIAL_UI02_ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
 var _imperial_ui02_live := IMPERIAL_UI02_LIVE.new()
@@ -381,6 +382,7 @@ func _refresh_building_operation_content(rebuild_management_controls: bool = tru
         _imperial_ui02_live.sync_panel(building_operation_panel,state,live_site)
         if _facility_dashboard_enabled():
             _facility04_sync_fx()
+        _premium_mine_sync()
 
 func _refresh_building_operation_metrics() -> void:
     if _facility_dashboard_enabled() and state != null:
@@ -1171,14 +1173,15 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
     if jobs.is_empty():
         _facility_dash_progress(parent,"Chưa có mẻ","Chọn công việc trong Điều hành.",0.0,false)
         return
-    var grid := _facility_dash_grid(parent,3)
+    var mine := site.building_type == BuildingSystem.TYPE_MINE
+    var grid := _facility_dash_grid(parent,4 if mine else 3)
     grid.name = "Facility04Jobs"
     var kinds := {"craft":"Rèn","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Huyền Tinh","enhance_ward":"Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù"}
     var shown := 0
     for raw in jobs:
         if not raw is Dictionary:
             continue
-        if overview and shown >= 6:
+        if overview and shown >= (8 if mine else 6):
             break
         var job: Dictionary = raw
         var worker: DiscipleState = state.disciples.get(StringName(job.get("worker_id","")))
@@ -1195,17 +1198,19 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         var card := _facility_dash_card(grid)
         var frame := card.get_parent() as PanelContainer
         frame.name = "Facility04Job_%d" % shown
-        frame.custom_minimum_size = Vector2(0,89)
+        frame.custom_minimum_size = Vector2(0,76 if mine else 89)
+        if mine:
+            PREMIUM_MINE_PILOT.apply_card(frame)
         var header := HBoxContainer.new()
         header.add_theme_constant_override("separation",5)
         card.add_child(header)
         if output != &"" and site.building_type != BuildingSystem.TYPE_R24_FORGE:
-            header.add_child(ITEM_ART.icon(output,39))
+            header.add_child(PREMIUM_MINE_PILOT.item_slot(output,42) if mine else ITEM_ART.icon(output,39))
         else:
             _facility04_picture(header,icon if icon != null else IMPERIAL_UI02.texture("resources/cargo"),Vector2(39,39))
         var text := VBoxContainer.new()
         text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        text.custom_minimum_size.x = 90
+        text.custom_minimum_size.x = 76 if mine else 90
         text.add_theme_constant_override("separation",0)
         header.add_child(text)
         var label := _facility_dash_label(text,headline,13)
@@ -1533,6 +1538,42 @@ func _facility04_pack_button_grid(buttons: Array[Button], columns: int, icon_key
         button.tooltip_text = button.text+"\n"+button.tooltip_text
         grid.add_child(button)
 
+# Owner-selected PA01 pilot. Never replace the approved art until its real
+# file imports. Scope is the existing Mine room, not MAP01 or another scene.
+func _premium_mine_sync() -> void:
+    var stage := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
+    if stage == null:
+        return
+    var pilot := stage.get_node_or_null("PremiumMinePilot") as Control
+    var active := selected_building == SectMapPresentation.DEST_MINE and PREMIUM_MINE_PILOT.room_texture() != null
+    if not active:
+        if pilot != null:
+            pilot.hide()
+        return
+    if pilot == null:
+        pilot = PREMIUM_MINE_PILOT.new()
+        pilot.name = "PremiumMinePilot"
+        stage.add_child(pilot)
+        stage.move_child(pilot,0)
+        pilot.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        pilot.offset_left = 7
+        pilot.offset_top = 7
+        pilot.offset_right = -7
+        pilot.offset_bottom = -7
+    for key in ["MasterFacilityArt","ImperialFacilityPaintedHero","ImperialNativeModelInset","WorksiteIllustration","WorksiteIllustrationCaption","Art02FacilityAmbient","PremiumScenePicture","VIS08OriginalBuildingSprite","ASBuildV3FacilitySprite"]:
+        var old := stage.get_node_or_null(key) as CanvasItem
+        if old != null:
+            old.hide()
+    pilot.show()
+    pilot.call("sync_jobs",state,_facility_dashboard_site())
+    # Existing approved 9-slice artwork and existing real activity FX.
+    # Avoid a second FX authority; the overlay remains an illustration only.
+    var frame := stage.get_parent() as Panel
+    if frame != null:
+        var trim := IMPERIAL_UI02._style("ui/jade_panel",Vector4(34,60,34,35),Vector4(7,7,7,7))
+        if trim != null:
+            frame.add_theme_stylebox_override("panel",trim)
+
 func _facility04_sync_fx() -> void:
     var stage := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
     if stage == null:
@@ -1590,7 +1631,7 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation",8)
     card.add_child(row)
-    row.add_child(ITEM_ART.icon(id,48))
+    row.add_child(PREMIUM_MINE_PILOT.item_slot(id,52) if selected_building == SectMapPresentation.DEST_MINE else ITEM_ART.icon(id,48))
     var labels := VBoxContainer.new()
     labels.custom_minimum_size.x = 72
     labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
