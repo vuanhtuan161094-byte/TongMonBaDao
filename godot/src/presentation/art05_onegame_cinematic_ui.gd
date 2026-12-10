@@ -975,7 +975,8 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     var surface := building_operation_panel.get_node_or_null("FacilityReadingSurface") as Panel
     surface.position = Vector2(452,212)
     surface.size = Vector2(796,484)
-    var surface_style := _art05_style(Color("f4e6c6"),Color("d0ad69"),2,10)
+    var mine := selected_building == SectMapPresentation.DEST_MINE
+    var surface_style := _art05_style(Color("fff1d4") if mine else Color("f4e6c6"),Color("c29a55") if mine else Color("d0ad69"),2,10)
     surface_style.shadow_size = 0
     surface.add_theme_stylebox_override("panel",surface_style)
     var corner := surface.get_node_or_null("Facility04Cloud") as TextureRect
@@ -987,9 +988,9 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     corner.size = Vector2(126,126)
     var art := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
     art.position = Vector2(24,212)
-    art.size = Vector2(416,300)
+    art.size = Vector2(416,278 if mine else 300)
     var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
-    caption.position = Vector2(24,514)
+    caption.position = Vector2(24,492 if mine else 514)
     caption.size = Vector2(416,28)
     var section := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
     section.position = Vector2(466,217)
@@ -1174,14 +1175,14 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         _facility_dash_progress(parent,"Chưa có mẻ","Chọn công việc trong Điều hành.",0.0,false)
         return
     var mine := site.building_type == BuildingSystem.TYPE_MINE
-    var grid := _facility_dash_grid(parent,4 if mine else 3)
+    var grid := _facility_dash_grid(parent,3)
     grid.name = "Facility04Jobs"
     var kinds := {"craft":"Rèn","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Huyền Tinh","enhance_ward":"Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù"}
     var shown := 0
     for raw in jobs:
         if not raw is Dictionary:
             continue
-        if overview and shown >= (8 if mine else 6):
+        if overview and shown >= 6:
             break
         var job: Dictionary = raw
         var worker: DiscipleState = state.disciples.get(StringName(job.get("worker_id","")))
@@ -1198,7 +1199,7 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         var card := _facility_dash_card(grid)
         var frame := card.get_parent() as PanelContainer
         frame.name = "Facility04Job_%d" % shown
-        frame.custom_minimum_size = Vector2(0,76 if mine else 89)
+        frame.custom_minimum_size = Vector2(0,108 if mine else 89)
         if mine:
             PREMIUM_MINE_PILOT.apply_card(frame)
         var header := HBoxContainer.new()
@@ -1222,9 +1223,20 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         extra.max_lines_visible = 2
         extra.tooltip_text = secondary
         var status := _facility04_job_status(job)
-        var foot := _facility_dash_label(card,name+" · "+status,12,Color("a33d32") if status == "Tạm dừng" else Color("3e6857"))
-        foot.clip_text = true
-        foot.tooltip_text = foot.text
+        if mine:
+            var worker_label := _facility_dash_label(card,name,13,Color("24443a"))
+            worker_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            worker_label.tooltip_text = name
+            var detail_row := HBoxContainer.new()
+            card.add_child(detail_row)
+            var timing := _facility_dash_label(detail_row,status,12,Color("a33d32") if status == "Tạm dừng" else Color("3e6857"))
+            timing.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            timing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            _facility_dash_label(detail_row,"%d%%" % int(_facility04_job_fraction(job)*100.0),12,Color("855f30"))
+        else:
+            var foot := _facility_dash_label(card,name+" · "+status,12,Color("a33d32") if status == "Tạm dừng" else Color("3e6857"))
+            foot.clip_text = true
+            foot.tooltip_text = foot.text
         _facility04_bar(card,_facility04_job_fraction(job))
         frame.tooltip_text = headline+" "+secondary+"\n"+name+"\n"+status+"\n"+str(job.get("blocked_reason",""))
         shown += 1
@@ -1410,7 +1422,8 @@ func _facility04_portrait(parent: Node, actor: DiscipleState, site: BuildingStat
     button.add_child(col)
     var stage := Control.new()
     stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    stage.custom_minimum_size.y = 56 if extent.y <= 100 else 71
+    var mine := site != null and site.building_type == BuildingSystem.TYPE_MINE
+    stage.custom_minimum_size.y = (82 if extent.y >= 145 else 68) if mine else (56 if extent.y <= 100 else 71)
     col.add_child(stage)
     var ring := _facility04_picture(stage,IMPERIAL_UI02.texture("ui/portrait_ring"),Vector2.ZERO)
     ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1421,17 +1434,27 @@ func _facility04_portrait(parent: Node, actor: DiscipleState, site: BuildingStat
     avatar.offset_top = 1
     avatar.offset_bottom = -1
     var name := _facility_dash_label(col,actor.display_name,13,Color("f4e6c6"))
-    name.clip_text = true
+    name.clip_text = not mine
     name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    if mine:
+        name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        name.custom_minimum_size.y = 32
+        name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        name.tooltip_text = actor.display_name
     var status := _facility04_worker_status(actor,site,work)
     var note := _facility_dash_label(col,status,11,Color("a7e0b5") if work.has(str(actor.id)) else Color("e3be7d"))
-    note.clip_text = true
+    note.clip_text = not mine
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    if extent.y > 100:
+    if mine:
+        note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    if extent.y > 100 and (not mine or extent.y >= 145):
         var level := _facility_dash_label(col,"Nghề Lv%d" % _facility04_prof_level(actor,site),11,Color("b8caba"))
         level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     button.tooltip_text = "%s · Nghề Lv%d · Thể lực %.0f\n%s" % [actor.display_name,_facility04_prof_level(actor,site),actor.stamina,status]
     return button
+
+func _facility_portrait_page_size() -> int:
+    return 4 if selected_building == SectMapPresentation.DEST_MINE else FACILITY_PORTRAIT_PAGE
 
 func _facility04_open_crew(id: String) -> void:
     _facility_action_section = "crew"
@@ -1447,7 +1470,7 @@ func _facility04_open_crew(id: String) -> void:
     sorted_ids.sort()
     var index := sorted_ids.find(id)
     if index >= 0:
-        _facility_action_page = int(index/FACILITY_PORTRAIT_PAGE)
+        _facility_action_page = int(index/_facility_portrait_page_size())
     _facility_action_signature = ""
     _facility_set_tab(1)
     if not id.is_empty():
@@ -1611,9 +1634,11 @@ func _facility_dash_card(parent: Node) -> VBoxContainer:
     style.content_margin_top = 6
     style.content_margin_bottom = 6
     card.add_theme_stylebox_override("panel",style)
+    if selected_building == SectMapPresentation.DEST_MINE:
+        PREMIUM_MINE_PILOT.apply_card(card)
     parent.add_child(card)
     var box := VBoxContainer.new()
-    box.add_theme_constant_override("separation",3)
+    box.add_theme_constant_override("separation",4 if selected_building == SectMapPresentation.DEST_MINE else 3)
     card.add_child(box)
     return box
 
@@ -1637,21 +1662,28 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     row.add_child(labels)
     var resource_name := "Linh Thạch" if id == &"spirit_stone" else ResourceRegistry.new().display_name(id)
+    var mine := selected_building == SectMapPresentation.DEST_MINE
     var title := _facility_dash_label(labels,resource_name,14)
-    title.clip_text = true
+    title.clip_text = not mine
     title.tooltip_text = resource_name
-    var number := _facility_dash_label(labels,value,21,Color("24443a") if good else Color("a33d32"))
-    number.clip_text = true
+    var number := _facility_dash_label(labels,value,17 if mine else 21,Color("24443a") if good else Color("a33d32"))
+    number.clip_text = not mine
     number.tooltip_text = value
     var note := _facility_dash_label(card,detail,12,Color("5d6651"))
-    note.clip_text = true
+    note.clip_text = not mine
     note.tooltip_text = detail
+    if mine:
+        for label in [title,number,note]:
+            label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _facility_dash_stock(parent: Node, id: StringName) -> void:
     var warehouse := WarehouseSystem.new()
     var total := warehouse.quantity(state,id)
     var available := warehouse.available_quantity(state,id)
-    _facility_dash_resource(parent,id,_compact_number(available),"Tồn "+_compact_number(total)+" · khả dụng",true)
+    if selected_building == SectMapPresentation.DEST_MINE:
+        _facility_dash_resource(parent,id,str(available),"Tồn %d · khả dụng" % total,true)
+    else:
+        _facility_dash_resource(parent,id,_compact_number(available),"Tồn "+_compact_number(total)+" · khả dụng",true)
 
 func _facility_dash_progress(parent: Node, title: String, detail: String, progress: float, active: bool) -> void:
     var card := _facility_dash_card(parent)
@@ -1748,13 +1780,14 @@ func _facility_dash_crew(site: BuildingState) -> void:
         panel.name = "FacilityDashboardCrew"
         panel.mouse_filter = Control.MOUSE_FILTER_PASS
         building_operation_panel.add_child(panel)
-    panel.position = Vector2(24,546)
-    panel.size = Vector2(416,150)
-    panel.add_theme_stylebox_override("panel",_art05_style(Color("143b35"),Color("d0ad69"),1,9))
+    var mine := site != null and site.building_type == BuildingSystem.TYPE_MINE
+    panel.position = Vector2(24,526 if mine else 546)
+    panel.size = Vector2(416,170 if mine else 150)
+    panel.add_theme_stylebox_override("panel",_art05_style(Color("143b35"),Color("d0ad69"),2 if mine else 1,9))
     _facility_dash_clear(panel)
     var box := VBoxContainer.new()
     box.position = Vector2(10,6)
-    box.size = Vector2(396,138)
+    box.size = Vector2(396,158 if mine else 138)
     box.add_theme_constant_override("separation",4)
     panel.add_child(box)
     var ids := _facility_dash_worker_ids(site)
@@ -1775,12 +1808,12 @@ func _facility_dash_crew(site: BuildingState) -> void:
     var work := _facility04_worker_jobs(site)
     var shown := 0
     for raw_id in ids:
-        if shown >= 4:
+        if shown >= (3 if mine else 4):
             break
         var actor: DiscipleState = state.disciples.get(StringName(raw_id))
         if actor == null:
             continue
-        var portrait := _facility04_portrait(row,actor,site,work,false,Vector2(94,100))
+        var portrait := _facility04_portrait(row,actor,site,work,false,Vector2(126,126) if mine else Vector2(94,100))
         portrait.pressed.connect(_facility04_open_crew.bind(str(actor.id)))
         shown += 1
     if shown == 0:
@@ -2112,7 +2145,8 @@ func _facility_actions_pack_field() -> void:
                 button.tooltip_text = button.text+"\n"+button.tooltip_text
 
 func _facility_actions_cost_grid(parent: Node, costs: Dictionary) -> void:
-    var grid := _facility_dash_grid(parent,3)
+    var mine := selected_building == SectMapPresentation.DEST_MINE
+    var grid := _facility_dash_grid(parent,2 if mine else 3)
     var keys: Array = costs.keys()
     keys.sort()
     for raw_id in keys:
@@ -2121,7 +2155,8 @@ func _facility_actions_cost_grid(parent: Node, costs: Dictionary) -> void:
         if need <= 0:
             continue
         var available := EconomySystem.new().r24_available_cash(state) if id == &"spirit_stones" else _warehouse_available(id)
-        _facility_dash_resource(grid,&"spirit_stone" if id == &"spirit_stones" else id,"%s / %s" % [_compact_number(available),_compact_number(need)],"Khả dụng / cần",available >= need)
+        var amount := "Có: %d\nCần: %d" % [available,need] if mine else "%s / %s" % [_compact_number(available),_compact_number(need)]
+        _facility_dash_resource(grid,&"spirit_stone" if id == &"spirit_stones" else id,amount,"Đủ vật tư" if mine and available >= need else ("Thiếu vật tư" if mine else "Khả dụng / cần"),available >= need)
         var card := grid.get_child(grid.get_child_count()-1) as Control
         if card != null:
             card.tooltip_text = "%d / %d" % [available,need]
@@ -2187,8 +2222,11 @@ func _facility_actions_quotes() -> void:
         var rate := _facility_dash_card(grid)
         _facility_dash_label(rate,"DỰ KIẾN / PHÚT",12)
         _facility_dash_label(rate,_worksite_rate_text(site),17).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        var snapshot := _map_worksite_snapshot(site)
-        _facility_dash_progress(production,"TIẾN ĐỘ",str(snapshot.get("detail","Chưa có mẻ")),float(snapshot.get("progress",0.0)),bool(snapshot.get("active",false)))
+        if selected_building == SectMapPresentation.DEST_MINE and not _facility04_jobs(site).is_empty():
+            _facility_dash_jobs(production,site,true)
+        else:
+            var snapshot := _map_worksite_snapshot(site)
+            _facility_dash_progress(production,"TIẾN ĐỘ",str(snapshot.get("detail","Chưa có mẻ")),float(snapshot.get("progress",0.0)),bool(snapshot.get("active",false)))
     elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
         _facility_dash_recipe(production,site)
     elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
@@ -2228,12 +2266,15 @@ func _facility_actions_roster() -> void:
     toolbar.add_child(all)
     var grid := GridContainer.new()
     grid.name = "FacilityPortraitGrid"
-    grid.columns = FACILITY_PORTRAIT_PAGE
+    grid.columns = _facility_portrait_page_size()
+    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     grid.add_theme_constant_override("h_separation",5)
     box.add_child(grid)
     var detail := _facility_dash_label(box,"",15)
     detail.name = "Facility04WorkerDetail"
-    detail.clip_text = true
+    detail.clip_text = selected_building != SectMapPresentation.DEST_MINE
+    if selected_building == SectMapPresentation.DEST_MINE:
+        detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var pages := HBoxContainer.new()
     box.add_child(pages)
     for pair in [["FacilityPortraitPrev","‹",-1],["FacilityPortraitPage","",0],["FacilityPortraitNext","›",1]]:
@@ -2304,10 +2345,11 @@ func _facility_actions_render_roster() -> void:
             continue
         if query.is_empty() or actor.display_name.to_lower().contains(query):
             ids.append(id)
-    var pages := maxi(1,ceili(float(ids.size())/float(FACILITY_PORTRAIT_PAGE)))
+    var page_size := _facility_portrait_page_size()
+    var pages := maxi(1,ceili(float(ids.size())/float(page_size)))
     _facility_action_page = clampi(_facility_action_page,0,pages-1)
-    var start := _facility_action_page*FACILITY_PORTRAIT_PAGE
-    var finish := mini(start+FACILITY_PORTRAIT_PAGE,ids.size())
+    var start := _facility_action_page*page_size
+    var finish := mini(start+page_size,ids.size())
     var selected_index := ids.find(_facility_action_worker)
     if selected_index < start or selected_index >= finish:
         _facility_action_worker = ids[start] if start < ids.size() else ""
@@ -2320,7 +2362,7 @@ func _facility_actions_render_roster() -> void:
         for index in range(start,finish):
             var id := ids[index]
             var actor: DiscipleState = state.disciples.get(StringName(id))
-            var button := _facility04_portrait(grid,actor,site,work,id == _facility_action_worker,Vector2(115,122))
+            var button := _facility04_portrait(grid,actor,site,work,id == _facility_action_worker,Vector2(166,158) if selected_building == SectMapPresentation.DEST_MINE else Vector2(115,122))
             button.name = "FacilityPortrait_"+id
             button.pressed.connect(_facility_actions_pick.bind(id))
         if ids.is_empty():
@@ -2374,6 +2416,8 @@ func _facility_actions_sync() -> void:
         var active := str(button.name) == "FacilityAction_"+_facility_action_section
         _facility04_action_skin(button,active)
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+        if selected_building == SectMapPresentation.DEST_MINE:
+            button.add_theme_font_size_override("font_size",16)
     for child in building_management_container.get_children():
         if not child is Control:
             continue
@@ -2399,6 +2443,10 @@ func _facility_actions_style(node: Node) -> void:
             button.alignment = HORIZONTAL_ALIGNMENT_CENTER
             if button.tooltip_text.is_empty():
                 button.tooltip_text = button.text
+    elif node is OptionButton and selected_building == SectMapPresentation.DEST_MINE:
+        var option := node as OptionButton
+        option.custom_minimum_size.y = maxi(40,int(option.custom_minimum_size.y))
+        option.add_theme_font_size_override("font_size",15)
     elif node is CheckButton:
         var check := node as CheckButton
         check.clip_text = false

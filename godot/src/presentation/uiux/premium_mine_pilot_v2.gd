@@ -30,17 +30,17 @@ static func theme_for_cards() -> Theme:
         _card_theme = Theme.new()
         _card_theme.set_type_variation(&"PremiumMineCard",&"PanelContainer")
         var fill := StyleBoxFlat.new()
-        fill.bg_color = Color("f6ebd2")
-        fill.border_color = Color("a78b52")
+        fill.bg_color = Color("fff6df")
+        fill.border_color = Color("b89154")
         fill.set_border_width_all(1)
-        fill.set_corner_radius_all(7)
+        fill.set_corner_radius_all(9)
         fill.shadow_color = Color(0.04,0.12,0.09,0.16)
         fill.shadow_size = 2
         fill.shadow_offset = Vector2(0,1)
-        fill.content_margin_left = 6.0
-        fill.content_margin_right = 6.0
-        fill.content_margin_top = 3.0
-        fill.content_margin_bottom = 3.0
+        fill.content_margin_left = 8.0
+        fill.content_margin_right = 8.0
+        fill.content_margin_top = 5.0
+        fill.content_margin_bottom = 5.0
         _card_theme.set_stylebox(&"panel",&"PremiumMineCard",fill)
     return _card_theme
 
@@ -97,7 +97,7 @@ func _layout_caption() -> void:
     queue_redraw()
 
 func _room_rect() -> Rect2:
-    var width := maxf(0.0,minf(size.x,(size.y-35.0)*16.0/9.0))
+    var width := maxf(0.0,minf(size.x,(size.y-28.0)*16.0/9.0))
     return Rect2(Vector2((size.x-width)*0.5,0),Vector2(width,width*9.0/16.0))
 
 func sync_jobs(state: SimulationState, site: BuildingState) -> void:
