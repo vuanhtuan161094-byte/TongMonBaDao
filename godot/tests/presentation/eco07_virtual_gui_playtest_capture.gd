@@ -353,12 +353,15 @@ func _capture_full_data(out: String,state: SimulationState) -> bool:
         return _fail("QA FULL DATA setup rejected: "+JSON.stringify(density))
     screen.call("_refresh_all")
     await process_frame
+    var pa01_proof: Dictionary = {}
     for entry in [[SectMapPresentation.DEST_MINE,"mine"],[SectMapPresentation.DEST_LINH_FOREST,"forest"],[SectMapPresentation.DEST_SPIRIT_FIELD,"field"],[SectMapPresentation.DEST_ALCHEMY_HALL,"alchemy"],[SectMapPresentation.DEST_FORGE,"forge"]]:
         screen.call("_open_player_building",StringName(entry[0]))
         for _i in range(2):
             await process_frame
         if not await _capture(out.path_join("full_facility_"+str(entry[1])+".png")):
             return false
+        if str(entry[1]) == "mine":
+            pa01_proof = await _capture_pa01_live_motion(out,state)
         var panel := screen.find_child("BuildingOperationPanel",true,false) as Control
         if panel == null or not panel.is_visible_in_tree():
             return _fail("Max facility panel missing: "+str(entry[1]))
@@ -380,9 +383,70 @@ func _capture_full_data(out: String,state: SimulationState) -> bool:
         if not await _capture(out.path_join("full_facility_%s_status.png" % str(entry[1]))):
             return false
     print("QA FULL DATA MANIFEST ",JSON.stringify(proof))
+    print("QA PA01 MOTION MANIFEST ",JSON.stringify(pa01_proof))
+    if not bool(pa01_proof.get("ok",false)):
+        return _fail("PA01 actual native room/22-job/motion evidence incomplete: "+JSON.stringify(pa01_proof))
     if not bool(density.get("full_jobs",false)):
         return _fail("QA FULL DATA actual working slots incomplete: "+JSON.stringify(density))
     return true
+
+# Selected mine-only visual evidence from the existing full MAX fixture.
+# No new game, no artificial job admission, no forced animation frame/tick.
+func _capture_pa01_live_motion(out: String,state: SimulationState) -> Dictionary:
+    var proof: Dictionary = {
+        "capture":"Godot actual viewport frames (isolated FULL MAX fixture)",
+        "width":1280,"height":720,"expected_actual_jobs":22,
+        "roster":state.disciples.size(),"tick":state.tick,
+        "frames":[],"ok":false
+    }
+    var pilot := screen.find_child("PremiumMinePilot",true,false) as Control
+    var site: BuildingState = screen.call("_facility_dashboard_site")
+    proof["level"] = site.level if site != null else 0
+    proof["assigned"] = BuildingSystem.new().assigned_worker_ids(state,site).size() if site != null else 0
+    proof["actual_job_rows"] = BuildingSystem.new().resource_timer_jobs(site).size() if site != null else 0
+    proof["room_visible"] = pilot != null and pilot.is_visible_in_tree()
+    proof["imported_pa01"] = ResourceLoader.exists("res://art/uiux/premium_art_v2/PA01_mine.webp","Texture2D")
+    var active_ids: Array = []
+    if pilot != null:
+        active_ids = Array(pilot.get("_active_ids")).duplicate()
+    proof["live_worker_ids"] = active_ids
+    proof["active_jobs"] = active_ids.size()
+    proof["sprite_atlas_loaded"] = pilot != null and pilot.get("_work_texture") != null
+    if bool(proof["room_visible"]) and bool(proof["imported_pa01"]):
+        var start_ms := Time.get_ticks_msec()
+        var seen_frames: Dictionary = {}
+        for index in range(10):
+            if index > 0:
+                await create_timer(0.14).timeout
+            await RenderingServer.frame_post_draw
+            var raster := root.get_texture().get_image()
+            var name := "pa01_live_%02d.png" % index
+            if raster == null or raster.is_empty() or raster.get_size() != Vector2i(1280,720):
+                proof["error"] = "missing actual framebuffer: "+name
+                break
+            var frame_ms := Time.get_ticks_msec()-start_ms
+            var frame_index := int(pilot.get("_frame"))
+            if raster.save_png(out.path_join(name)) != OK:
+                proof["error"] = "PNG write failed: "+name
+                break
+            seen_frames[frame_index] = true
+            proof["frames"].append({"file":name,"elapsed_ms":frame_ms,"atlas_frame":frame_index,"tick":state.tick})
+        proof["distinct_atlas_frames"] = seen_frames.size()
+        proof["ok"] = (
+            int(proof["level"]) == 100 and int(proof["roster"]) == 480 and
+            int(proof["assigned"]) == 22 and int(proof["actual_job_rows"]) == 22 and
+            active_ids.size() == 22 and bool(proof["sprite_atlas_loaded"]) and
+            proof["frames"].size() == 10 and seen_frames.size() >= 3 and
+            int(proof["tick"]) == state.tick
+        )
+    var manifest := FileAccess.open(out.path_join("pa01_runtime_manifest.json"),FileAccess.WRITE)
+    if manifest == null:
+        proof["ok"] = false
+        proof["error"] = "PA01 manifest write failed"
+    else:
+        manifest.store_string(JSON.stringify(proof,"  "))
+        manifest.close()
+    return proof
 
 # Isolated density fixture. Synthetic level and roster values are never
 # exported; real producer admission owns every job, debit and receipt.
