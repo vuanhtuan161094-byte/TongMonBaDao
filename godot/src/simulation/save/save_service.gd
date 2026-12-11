@@ -426,6 +426,11 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
                 for id in exact:
                     if WarehouseSystem.v3_unit_scale(StringName(id)) == 0 or not WarehouseSystem.v3_integer(exact[id],1,WarehouseSystem.MAX_SAFE_STACK):
                         return false
+                if int(raw_job.get("quality_roll",{}).get("schema",0)) == 4:
+                    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+                    var authored: Dictionary = adapter.recipe_plan(StringName(raw_job.get("recipe_id","")),int(raw_job.get("quality_roll",{}).get("minimum",0))) if adapter != null else {}
+                    if authored.is_empty() or not raw_job.get("v3_base_herbs",{}) is Dictionary or adapter.grade_profile(authored,exact,raw_job["v3_base_herbs"]).is_empty():
+                        return false
         var plots: Variant = production.get("plots",[])
         if production.has("v3_plot_capacity"):
             if not WarehouseSystem.v3_integer(production["v3_plot_capacity"],8,24) or not plots is Array or plots.size() != int(production["v3_plot_capacity"]):
@@ -448,6 +453,10 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
                     continue
                 if not WarehouseSystem.v3_integer(plot.get("v3_harvest_seconds",0),1,120) or not WarehouseSystem.v3_integer(plot.get("v3_profession_level",-1),0,100):
                     return false
+                if plot.has("v3_grade_schema"):
+                    var score: Variant = plot.get("v3_grade_score",-1.0)
+                    if int(plot["v3_grade_schema"]) != 1 or not (score is float or score is int) or not is_finite(float(score)) or float(score) < 0.0 or float(score) > 1.0 or ResourceRegistry.v3_crop_grade(StringName(plot.get("crop_id",""))) != 1:
+                        return false
                 if plot.has("v3_seed_reserved"):
                     var receipt_id := str(plot.get("v3_seed_receipt",""))
                     var receipt: Variant = data.get("sect",{}).get("economy_a_receipts",{}).get(receipt_id,{})

@@ -191,7 +191,12 @@ func _v3_actual_transaction_fixture() -> bool:
     var seed_before := int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0))
     if not _check(not plots.is_empty() and bool(buildings.set_spirit_plot_crop(state,field.id,StringName(plots[0]["plot_id"]),&"thanh_linh_thao").get("ok",false)),"V3 select real plot"):
         return false
-    var herbs_before := wh.v3_quantity(state,&"thanh_linh_thao")
+    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+    if not _check(adapter != null,"V3 graded crop adapter"):
+        return false
+    var herbs_before := 0
+    for grade in range(1,5):
+        herbs_before += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
     var planted := buildings.perform_spirit_field_step(state,worker,1.0)
     if not _check(bool(planted.get("ok",false)) and int(planted.get("paid_spirit_stones",0)) == 10,"V3 sow/care transaction: "+str(planted)):
         return false
@@ -212,8 +217,21 @@ func _v3_actual_transaction_fixture() -> bool:
         return false
     state.tick = int(harvested["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
-    if not _check(wh.v3_quantity(state,&"thanh_linh_thao") >= herbs_before+600,"V3 real harvest into same Warehouse"):
+    var herbs_after := 0
+    for grade in range(1,5):
+        herbs_after += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
+    if not _check(herbs_after >= herbs_before+600,"V3 actual harvest partitions the same physical output"):
         return false
+    var crop_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(plant["economy_a_wage_job_id"]),{})
+    var crop_delivery: Dictionary = crop_receipt.get("delivery",{})
+    var received := 0
+    for id in crop_delivery.get("outputs_v3",{}):
+        if not _check(ResourceRegistry.v3_crop_base(StringName(id)) == &"thanh_linh_thao","V3 harvested grade source"):
+            return false
+        received += int(crop_delivery["outputs_v3"][id])
+    if not _check(int(crop_delivery.get("grade_schema",0)) == 1 and received == herbs_after-herbs_before and crop_delivery.get("outputs",{}).is_empty(),"V3 no double counting graded receipt"):
+        return false
+    print("V3 ACTUAL GRADED CROP PASS "+JSON.stringify(crop_delivery))
     var mature_seeds := int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0))
     if not _check(mature_seeds == maxi(1,seed_before),"V3 one seed conserved by mature harvest"):
         return false
@@ -232,6 +250,27 @@ func _v3_actual_transaction_fixture() -> bool:
     if not _check(buildings.cancel_spirit_plot(state,field.id,StringName(cancelled["plot_id"])) and int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0)) == mature_seeds+1 and not buildings.cancel_spirit_plot(state,field.id,StringName(cancelled["plot_id"])),"V3 cancel conserves one packet without replay"):
         return false
     print("V3 FIELD SEED NURSERY PASS "+JSON.stringify({"plots":8,"harvest_seeds":mature_seeds,"nursery":nursery_receipt,"seed_cancel_replay":true}))
+    # A second real crop, if needed, supplies ordinary Q1; no test grant.
+    for attempt in range(4):
+        if wh.v3_available_quantity(state,&"thanh_linh_thao") >= 300:
+            break
+        var next_crop := buildings.perform_spirit_field_step(state,worker,1.0)
+        if not _check(bool(next_crop.get("ok",false)),"V3 ordinary crop supply"):
+            return false
+        state.tick = int(next_crop["finish_tick"])
+        buildings._process_spirit_field_plots(state,field)
+        var next_plot: Dictionary = {}
+        for p in buildings.spirit_field_plots(state,field):
+            if str(p["plot_id"]) == str(next_crop["plot_id"]):
+                next_plot = p
+                break
+        state.tick = int(next_plot["finish_tick"])
+        buildings._process_spirit_field_plots(state,field)
+        var next_harvest := buildings.perform_spirit_field_step(state,worker,1.0)
+        if not _check(bool(next_harvest.get("ok",false)),"V3 second actual harvest"):
+            return false
+        state.tick = int(next_harvest["finish_tick"])
+        buildings._process_spirit_field_plots(state,field)
     var alchemists := buildings.active_worker_ids(state,hall)
     if not alchemists.is_empty():
         worker = state.disciples[alchemists[0]]
@@ -266,6 +305,8 @@ func _v3_actual_transaction_fixture() -> bool:
     if not _check(wh.quantity(state,pill) == pill_stock+30,"V3 no duplicate brew after reload"):
         return false
     print("V3 LIVE TRANSACTION FIXTURE PASS "+JSON.stringify({"mine":mine_receipt,"trade":trade_receipt,"alchemy":brew,"herbs_earned":true,"cold_load":true,"tick":state.tick}))
+    if not _v3_graded_medicine_contract_fixture(state):
+        return false
     return _v3_forge_transaction_fixture(state,StringName(alchemy_job["worker_id"]))
 
 
@@ -356,6 +397,52 @@ func _v3_forge_transaction_fixture(state: SimulationState, worker_id: StringName
     if not _check(loaded != null and loaded.sect.equipment_items.has(item_id) and wh.v3_quantity(loaded,&"refined:thanh_thiet") == refined_before+100,"V3 earned gear cold reload"):
         return false
     print("V3 LIVE FORGE FIXTURE PASS "+JSON.stringify({"refinement":refinement,"craft":crafted,"item_id":item_id,"grade":int(item["r24_grade"]),"tick":state.tick,"actual_research_learn":true,"cold_reload":true}))
+    return true
+
+
+# Exact formula/stock contract check on an isolated state snapshot. These
+# fixtures do not grant a player high-grade stock or claim earned Q4 gameplay.
+func _v3_graded_medicine_contract_fixture(earned_state: SimulationState) -> bool:
+    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+    var row: Dictionary = adapter.recipe_plan(&"sx02_recipe_heal_r01",3)
+    var q4 := str(ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",4))
+    var exact := {q4:300,"thanh_linh_thao":100,"linh_moc":50,"refined:thanh_thiet":50}
+    var base := {q4:300}
+    var profile: Dictionary = adapter.grade_profile(row,exact,base)
+    if not _check(not profile.is_empty() and is_equal_approx(float(profile["purity"]),1.0) and is_equal_approx(float(profile["bonus"]),0.5),"V3 Q4 purity and yield bonus"):
+        return false
+    var mix: Array = adapter.graded_medicine_mix(123,"formula-contract",30,3,1.0,profile)
+    if not _check(mix.size() == 4 and int(mix[0]) == 0 and int(mix[3]) == 0 and int(mix[1])+int(mix[2]) == 45,"V3 graded output no unpaid promotion"):
+        return false
+    var invalid := exact.duplicate(true)
+    invalid[q4] = 400
+    invalid.erase("thanh_linh_thao")
+    if not _check(adapter.grade_profile(row,invalid,base).is_empty(),"V3 high grade cannot silently satisfy catalyst"):
+        return false
+    var wh := WarehouseSystem.new()
+    var test_state := P37Factory.create_state(287)
+    if not _check(wh.add_v3_requirements(test_state,{q4:300}) and wh.v3_quantity(test_state,StringName(q4)) == 300,"V3 graded stock contract setup"):
+        return false
+    var raw_before := wh.v3_quantity(test_state,&"thanh_linh_thao")
+    var grade_before := wh.v3_quantity(test_state,StringName(q4))
+    if not _check(wh.consume_v3_requirements(test_state,{q4:50}) and wh.v3_quantity(test_state,StringName(q4)) == grade_before-50 and wh.v3_quantity(test_state,&"thanh_linh_thao") == raw_before,"V3 exact grade debit does not debit or duplicate base stock"):
+        return false
+    var economy := EconomySystem.new()
+    var harvested_high := &""
+    for grade in range(2,5):
+        var id := ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade)
+        if wh.available_quantity(earned_state,id) > 0:
+            harvested_high = id
+            break
+    # Only sell actual earned grade stock, if that deterministic harvest
+    # delivered one; zero high-grade drops is a valid gameplay result.
+    if harvested_high != &"":
+        var before := wh.v3_quantity(earned_state,harvested_high)
+        var sale := economy.sell_to_npc_v1(earned_state,harvested_high,1,"qa_v3_harvested_grade_sale")
+        if not _check(bool(sale.get("ok",false)) and wh.v3_quantity(earned_state,harvested_high) == before-100 and int(sale.get("receipt",{}).get("crop_grade",0)) == ResourceRegistry.v3_crop_grade(harvested_high),"V3 exact harvested grade trade"):
+            return false
+        print("V3 ACTUAL GRADED SALE "+JSON.stringify(sale["receipt"]))
+    print("V3 GRADED HERB FORMULA AND STOCK CONTRACT PASS "+JSON.stringify({"purity":profile["purity"],"output_bonus":profile["bonus"],"count":45}))
     return true
 
 func _legacy_state() -> SimulationState:

@@ -9,6 +9,13 @@ extends RefCounted
 static func routes_for_ingredient(resource_id: StringName) -> Dictionary:
     if not ResourceRegistry.new().has(resource_id):
         return {"ok":false,"reason":"unknown_ingredient"}
+    var grade := ResourceRegistry.v3_crop_grade(resource_id)
+    if grade > 1:
+        var base := ResourceRegistry.v3_crop_base(resource_id)
+        var source := routes_for_ingredient(base)
+        if not bool(source.get("ok",false)):
+            return source
+        return {"ok":true,"ingredient_id":str(resource_id),"graded_crop":[{"kind":"graded_crop_harvest","base_id":str(base),"grade":grade,"source":source}]}
     var refined_base := ResourceRegistry.v3_refined_base(resource_id)
     if not refined_base.is_empty():
         var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
@@ -156,7 +163,7 @@ static func routes_for_requirements(requirements: Dictionary) -> Dictionary:
             return source
         if source.get("spirit_fields",[]).is_empty() and source.get("mines",[]).is_empty() \
                 and source.get("forests",[]).is_empty() and source.get("npc_markets",[]).is_empty() \
-                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty() and source.get("regional_expeditions",[]).is_empty() and source.get("refinement",[]).is_empty():
+                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty() and source.get("regional_expeditions",[]).is_empty() and source.get("refinement",[]).is_empty() and source.get("graded_crop",[]).is_empty():
             return {"ok":false,"reason":"ingredient_without_authored_source","ingredient_id":str(raw_id)}
         inputs.append({"ingredient_id":str(raw_id),"quantity":int(requirements[raw_id]),
             "source":source})
@@ -172,6 +179,8 @@ static func guidance_text(recipe_id: StringName) -> String:
         var row: Dictionary = raw_row
         var source: Dictionary = row.get("source",{})
         var choices: Array[String] = []
+        for graded in source.get("graded_crop",[]):
+            choices.append("Linh Điền: thu hoạch phẩm Q%d của %s"%[int(graded["grade"]),resources.display_name(StringName(graded["base_id"]))])
         for processed in source.get("refinement",[]):
             choices.append("Luyện Khí Điện Lv%d: %s 200 → 100 tinh luyện; 30 công / 2 phút" % [int(processed["facility_level"]),resources.display_name(StringName(processed["raw_id"]))])
         for crop in source.get("spirit_fields",[]):

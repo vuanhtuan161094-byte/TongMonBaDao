@@ -1,0 +1,69 @@
+# Linh Điền V3 — R1–R3 detailed closure contract
+Date 2026-12-11. Owner authorized design + implementation under TOTAL LINH ĐIỀN V3 CLOSURE. Status: PARTIAL RUNTIME + NEW QUANTITATIVE DESIGN CANDIDATE, not owner acceptance or an earned R1→R3 run.
+
+## Authority and boundaries
+Exact source: original archive TMB_ECONOMY_V3_DESIGN_R1_R30(1).zip SHA256 659000281cb1f0eafe4ec761bddac642c961bc1b72dc104fb446d86270846c06; SPEC §§2–5, LD07_LD12.json (exact blob a734532e41654f00d7544b224959f59257a79eb5), materials, medicine, facility and profession tables. 48 LD07–12 choices are candidate selections, not individual owner votes. D08 current lifecycle in docs/P3_7_SPIRIT_FIELD_SPEC.md supersedes historical continuous worker occupancy: crop occupies plot while growth is autonomous; one active job per worker, actual sow/harvest/delivery. V3 spec wording about competing work interpreted as no concurrent *active* jobs. No passive wages or EXP, no direct innate-root yield multiplier, no new combat effects. Core/Save v5/+25/29 protected gates retained. Current R2 Tu Van unlock Lv10 with paid Linh Tuyen milestone remains stricter than V3 proposed Lv4; explicitly reconcile with owner locks before altering gate. No R4+ activation.
+
+## LD01–06 ordinary field, grades and shared consumers
+Source values: R1 Thanh Linh Thao and Linh Coc 600 units/3 nominal minutes, 20 active standard seconds, 10 LT care; R2 Tu Van Thao 600/4, 30 work, 15 LT. Eight plots per physical commissioned field; grandfather larger legacy plot count. One seed packet reserved per crop (paid first packet included in authored combined care fee, reused seed subsequently conserved). Nursery: 100 same ordinary units, 60 work, 6 nominal minutes, one additional packet, no harvest. Field-local seed bank remains existing authority. Proposed transfer: explicit origin/destination field ID, empty plot not required for seed move, atomic subtract/add of same crop packet and one receipt; reserve_min per crop per field, seed reserved by plot excluded from available. Optional sale/market for seed HOLD until actual source/merchant mapping and quote; no free universal seeds.
+
+Grade score s=.6P/100+.15(L-1)/99+.10soil+.10tool+.05tech. Once per 100-unit lot after bounty; Q1=.8-.42s, Q2=.17+.23s, Q3=.027+.173s, Q4=.003+.017s. Bounty 1/2/3/4 with .942-.05p,.048+.04p,.008+.01p,.002. New code uses exclusive grade IDs (original base Q1; grade:<base>:q2..q4); independent reserve/lock; never add an aggregate duplicate. Old pending job without grade schema yields Q1. Existing ordinary consumers remain Q1; no silently consume precious grades to satisfy protected Body gate. Ordinary auto-demand uses Q1 forecast; high grades counted only if explicitly allocated to a new alchemy job.
+
+Medicine: exact base group weighted 70% primary/30% auxiliary, only one group 100%; normalized grade scores 0,1/3,2/3,1; output B=0,.10,.25,.50 (break .0,.05,.10,.20) with same weighting. Catalyst excluded. p=1-(.2/A)(1-.85U) for paid Q2–Q4, A=.75..2.5. Count stochastic once, failed target downgrades by one. Q1 guaranteed, no output above paid grade, no extra potency. New code default conserve / explicit premium mode, base/catalyst exact allocation persisted before delivery. Explicit NPC sale by grade at base liquidation floor only (same existing price/market quota); no premium auto-valuation until actual benefit and demand observed. Future buyer quote use incremental expected output value at actual admitted recipe/A/real output prices, not generic rarity multiplier. Do not auto-use when protected reserve, no relevant demand or marginal return <= premium. Grade-specific price pending economic validation.
+
+## LD07–12: numerical closure proposals (new numbers, not in ZIP)
+These are a coherent early-tier commissioning proposal for review/integration, not evidence of an existing mapped leyline or approved individual LD-D votes. Costs use V3 exact units, LT current working currency (no 100x denomination), paid standard work, one real active worker/plot. All project admissions reserve real inputs, no production on cancel/reload. Existing stricter gates are not bypassed.
+
+### Soil and Qi, paid commissioning
+Proposed shared initial flow 8 Qi/min for the single actual founding region, sufficient for eight ordinary R1 plots at full occupancy; shared cap/buffer 4 minutes of flow (32). One regional source, not per annex. Commission a regional source against the actual physical founding leyline/site and receipt before enabling. Later regional capacity projects: +4 Qi/min per verified branch at preparation R1/R2 with main hall/site gate L4/L7, candidate costs 500 Linh Moc +500 Thanh Thiet +100 LT +240 work /8min; next 700 Thanh Truc Moc +700 Huyen Thiet +150 LT +360 work /12min. Source proof and actual region footprint required, no new free capacity when adding plots or annex. No consuming Linh Tuyen heart already reserved for old milestone. New projects not enabled merely by reaching a numeric level. Finite source reserves full expected cycle at admission, fixed-point Qi*1000 ledger, accrual min(cap,previous+elapsed*flow), monotonic timestamp, no reload refill, unused reserve refunded only before plant completion/cancel, sunk used Qi never refunded. Draw =1+.25(tier-1) points/min/plot; ceil once per frozen cycle, including selected technique. Shortage defers optional work, not already accepted crop. Formation may reduce eligible draw <=15% once, actual commissioned array, no duplicate speed effect.
+
+| Soil upgrade (per existing empty plot) | Match | Gate (field/profession/prep) | Exact input + LT | Work/min |
+|---|---|---|---|---|
+| ordinary soil | 0 | existing field | included in normal field | — |
+| cultivated compatible | .35 | L1/P0/R1 | 100 wood +100 ore +100 matching ordinary crop +10 LT | 60/3 |
+| irrigated compatible | .70 | L4/P5/R1 | 200 wood +200 ore +200 matching crop +20 LT | 120/6 |
+| spiritual compatible | 1 | L7/P10/R2 | 300 wood +300 ore +100 refined same ore +300 matching crop +30 LT | 180/9 |
+
+Use currently commissioned material identities, no future-tier dependency; R1 Linh Moc/Thanh Thiet, R2/3 actual accessible Thanh Truc Moc/Huyen Thiet. Wood/Water environment for Thanh Linh Thao, Earth/Water for Linh Coc, Wood for Tu Van (registry affinities); other elements reserved for actual species. One selected affinity per plot, match one compatible element only, mismatch score 0 and cannot bypass unlock. Reattune at half current upgrade material/time and full plot reservation (candidate), no free reroll. No daily penalty or water-click loop. A soil recovery/rest job only if a future explicit depletion model is adopted; no arbitrary decay in R1–R3.
+
+### Techniques and clock
+One selected technique per plot, frozen for next paid cycle:
+- Normal: unchanged.
+- Thuc Sinh: biological time x0.90, Qi draw x1.25.
+- Duong Linh: tech score=1, +0.05 total normalized grade score (not another +5% multiplier); cycle x1.10.
+- Phong Thu: baseline lot yield x1.10 before stochastic rounding, care/Qi x1.25.
+- Di Bien: baseline lot yield x.80, cycle x1.25, mutation chance capped1% only with eligible commissioned research.
+Source time split 25% active/75% biological, active speed=1+.8P/100 multiplied by single role tool cap combined2.1; biological speed=1+.5F. Existing minute scheduler uses one active plant/harvest tick and passive remainder; full fixed-point carry/progress contract must preserve all productive seconds and monotonic scheduler time without two simultaneous jobs. Proposed internal progress in milliseconds, persist fractional work remainder and one admission/phase receipt; only completion rounding, no duplicate wage. Profession source threshold 24P² and nominal EXP/h=2400+600(tier-1) are candidate migration; current earned XP and learning talent only retained until conversion approved, not blind reset. Do not use generic worker speed twice.
+
+### Tools
+One real role tool per disciple, no combat slot/stats or duplicated existing gear speed. Use existing Forge queue and valid worker; R1 Hoe 100 Linh Moc +200 Thanh Thiet, 120 work/4min; R2 Hoe 100 Thanh Truc Moc +200 Huyen Thiet, 150/5; R3 Hoe 200 Thanh Truc Moc +300 Huyen Thiet +100 refined Huyen Thiet, 180/6. R1/R2/R3 candidate gates forge L1/4/7, profession 0/2/5, preparation R1/R1/R2, actual source gates stricter. Equipped role tool active speed +10/+18/+25%; quality tool component .35/.7/1 (3.5/7/10 score points). Exactly one applicable active speed channel; ordinary combat gear/affix rules remain untouched. Replacing tool moves actual owned item; no hidden breakage or arbitrary maintenance. Actual new item definitions, ownership/Forge delivery/consumer and salvage required before activation.
+
+### Mutations, named variants and exact consumers
+Keep only five ZIP mutation candidates, R1–R3 first three. Normal eligible chance .05%→.2% by P, special technique <=1%. At most ONE existing 100-unit lot converted, not extra output. One research plot/species/sect, 30 valid Human cycles; persistent researched count, receipt IDs, no extra sample guarantee if any sample already earned; at 30 if none, replace one normal lot. Research gate max(base gate,min(base+4,realm cap)), profession base+10; no realm bypass. Variant sample ID distinct from ordinary grade; initial sample obtained by actual paid research/normal eligible mutation. Propagate exactly 100 sample +60 work/6min →1 variant packet; mature variant 1.5x ordinary cycle, .5x base yield, exact seed return. Variant cannot mutate into itself or generate seed from nil. Research/mutation seed and alternate BOM stay HOLD until registered and actual admission/consumer exists.
+
+| Variant (source) | Exact alternative per one authorized batch |
+|---|---|
+| Ngoc Linh Thao / Thanh Linh Thao | R1–3 Heal Q3/4: replace 100 Thanh Linh Thao in base +50 matching refined ore catalyst with 100 Ngoc Linh Thao; only if both exact components exist |
+| Ngoc Tuy Linh Coc / Linh Coc | R1–3 TuVi Q3/4: replace 100 Linh Coc +50 matching refined ore with 100 Ngoc Tuy Linh Coc; only if both exist |
+| Tu Kim Linh Thao / Tu Van Thao | R2–3 TuVi Q2–4: replace 100 base Tu Van +100 additional Tu Van catalyst with 100 Tu Kim; only if both exist |
+| Long Huyet Sam | R7–10 Body Q3/4, source rule retained HOLD |
+| Cuu Diep Tien Lien | R15–17 Body Q4, source rule retained HOLD |
+
+No double credit, no protected body-gate substitution, no rare luck required for ordinary progress. Variant grade/special BOM is a distinct alternative selection, not higher potency; for first slice use actual variant as grade Q1 in purity unless explicit tested alternate mapping says otherwise. Compute marginal saved catalyst + herb opportunity cost from existing market/production cost, not arbitrary rarity multiplier. Physical source and actual recipe alternative proof precede registry activation.
+
+### Long-lived crop families (new candidate species, separate from five mutations)
+Designed for low active labor / long occupancy, not higher instantaneous throughput. Exact named IDs proposed, not registered. Foundational species seed must come from a real paid survey/commissioned seed vendor or named research receipt; no free new IDs. Seed packet on replant only after valid paid rejuvenation or harvest as specified; one plot held for whole lifespan.
+
+| Species | Prep/facility/prof gate | Maturity / interval / cap | Yield/active work | Actual consumer proposal |
+|---|---|---|---|---|
+| Thanh Linh Qua (fruit tree R1) | R1/L4/P5 | 30 /10min /5 fruit harvests | 600/harvest, 20 standard work; initial planting 60 work, care 30 LT, 10 LT/harvest | one 100-unit lot substitutes one 100 Thanh Linh Thao base in R1 Heal Q1–Q4; grade by ordinary score, no extra effect |
+| Tu Van Linh Diep (leaf shrub R2) | R1/L10/P10, old paid Linh Tuyen gate | 60 /20min /5 leaf harvests | 800/harvest, 25 work; initial 90 work, 50 LT, 15 LT/harvest | one 100 lot substitutes Tu Van base in R2/3 Heal or TuVi, no catalyst reduction |
+| Huyen Can (mature root R3) | R2/L10/P15, same actual source gate | 120min / one harvest | 3000 units, 60 harvest work; initial120 work, 90 LT | one 100 lot substitutes Tu Van base in R3 Body only, no protected gate substitution |
+
+Qi draw per tier during maturity and occupied intervals, reserve paid maturity and each harvest interval separately; no new passive output after fifth harvest. Rejuvenation consumes 100 same harvested material, 60 work/6min + original planting care; resets to full maturity (not instant); root returns a single packet and clears plot. No early harvest until explicit lower-grade consumer exists. Ready harvest holds plot; no forced expiry. Candidate prices/use limits need compare real player demand, grades, labor opportunity, finite land and supply; do not activate species if named source or alternate BOM cannot be proven. Sentient/ancient plant events remain HOLD until specific content and consumer.
+
+## Admission and acceptance sequence
+1. Batch06 grade harvest + exact grade allocation + same Warehouse/trade/Save, verify exact CI. No more grade formulas until actual high-grade purchase/use and earned completion tested.
+2. Commission regional Qi source and paid soil/tool/tech orders in same field/forge authority. Synchronize exact physical source, budget, clock, Lv10 milestone, actual UI and seed transfer. No fake stock or mock UI.
+3. Register three special variant seeds and actual alternative BOM consumers, then separate perennial species; all scarce optional sources and use receipts. No R4+ activation.
+4. Measure actual 6/15/30-disciple strategies: ordinary survival / high-grade specialization / surplus merchant, real wages, cultivation needs, treasury, expenses, actual purchases, output stock. No unlimited free economy or macro prerequisites. Full R1→R3 and grade/variant playthrough not yet accepted. CI is evidence for tested transactions only.

@@ -6105,9 +6105,16 @@ func _build_economy_a_market_controls() -> void:
     for item in EconomySystem.R24_SALE_PRICES.keys():
         if WarehouseSystem.new().quantity(state,StringName(item)) > 0:
             trade_ids.append(item)
+    if bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)):
+        var wh := WarehouseSystem.new()
+        for base in ResourceRegistry.V3_GRADED_CROPS:
+            for grade in range(2,5):
+                var id := ResourceRegistry.v3_crop_grade_id(StringName(base),grade)
+                if wh.quantity(state,id) > 0 and not trade_ids.has(str(id)):
+                    trade_ids.append(str(id))
     for raw_id in trade_ids:
         var resource_id := StringName(raw_id)
-        var price := economy.market_sell_price(resource_id)
+        var price := economy.market_sell_price(resource_id,state)
         if price > 0:
             var quote := economy.sell_quote_v1(state,resource_id,1)
             var sellable := int(quote.get("max_quantity",0))
@@ -8141,6 +8148,15 @@ func _build_v3_field_nursery(field: BuildingState, active_ids: Array) -> void:
     var buildings := BuildingSystem.new()
     var wh := WarehouseSystem.new()
     var seeds: Dictionary = field.production_state.get("r9_seeds",{})
+    for base in ResourceRegistry.V3_GRADED_CROPS:
+        var parts: Array[String] = []
+        for grade in range(1,5):
+            var id := ResourceRegistry.v3_crop_grade_id(StringName(base),grade)
+            parts.append("Q%d %d"%[grade,wh.v3_quantity(state,id)])
+        var line := Label.new()
+        line.text = ResourceRegistry.new().display_name(StringName(base))+" · "+" / ".join(parts)
+        line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        building_management_container.add_child(line)
     var worker_picker := OptionButton.new()
     for worker_id in active_ids:
         var actor: DiscipleState = state.disciples.get(worker_id)
@@ -8778,6 +8794,14 @@ func _build_alchemy_management() -> void:
             pick.tooltip_text = "Phẩm Q%d cần Điện Lv%d, nghề Lv%d và nguyên liệu xúc tác thật trong Kho." % [grade,required_hall,required_prof]
             pick.pressed.connect(Callable(self,"_v57_alchemy_quality_from_ui").bind(hall.id,grade))
             building_management_container.add_child(pick)
+        if v3_adapter != null:
+            var use_high := bool(hall.production_state.get("v3_use_graded_herbs",false))
+            var grade_policy := Button.new()
+            grade_policy.text = "Nguyên liệu: ưu tiên cao phẩm" if use_high else "Nguyên liệu: chỉ Q1 · giữ cao phẩm"
+            grade_policy.disabled = not _runtime_ui_write_ready()
+            grade_policy.tooltip_text = "Cao phẩm chỉ thay thế nguyên liệu chính/phụ, không thay xúc tác. Tăng thành đan đúng phẩm và số viên, không tăng hiệu lực mỗi viên."
+            grade_policy.pressed.connect(Callable(self,"_v3_herb_policy_from_ui").bind(hall.id,not use_high))
+            building_management_container.add_child(grade_policy)
     for pill_key in ["target_hoi_xuan_dan", "target_tu_khi_dan"]:
         for delta in [-6, 6]:
             var button := Button.new()
@@ -8786,6 +8810,14 @@ func _build_alchemy_management() -> void:
             button.custom_minimum_size = Vector2(164, 30)
             button.pressed.connect(Callable(self, "_sx01_adjust_target_from_ui").bind(pill_key, delta))
             building_management_container.add_child(button)
+
+func _v3_herb_policy_from_ui(hall_id: StringName, use_high: bool) -> void:
+    if not _runtime_ui_write_ready():
+        return
+    if BuildingSystem.new().set_v3_herb_grade_policy(state,hall_id,use_high):
+        building_management_feedback = "Đã đổi nguyên liệu cho mẻ mới; mẻ đang luyện không đổi."
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
 
 func _v57_alchemy_quality_from_ui(hall_id: StringName, grade: int) -> void:
     if not _runtime_ui_write_ready():

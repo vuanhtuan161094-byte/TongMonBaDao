@@ -1679,6 +1679,8 @@ func _ensure_alchemy_state(hall: BuildingState) -> Dictionary:
             if raw_job.has("inputs_v3"):
                 jobs.back()["inputs_v3"] = raw_job.get("inputs_v3",{}).duplicate(true)
                 jobs.back()["unit_schema"] = int(raw_job.get("unit_schema",0))
+                if raw_job.has("v3_base_herbs"):
+                    jobs.back()["v3_base_herbs"] = raw_job["v3_base_herbs"].duplicate(true)
             seen_workers[worker_id] = true
     data["jobs"] = jobs
     hall.production_state = data
@@ -1847,6 +1849,14 @@ func alchemy_plan_has_inputs(state: SimulationState, plan: Dictionary) -> bool:
         return warehouse.can_consume_v3_requirements(state,plan.get("requirements_v3",{}))
     return warehouse.can_consume_requirements(state,plan.get("requirements",{}))
 
+func set_v3_herb_grade_policy(state: SimulationState, hall_id: StringName, enabled: bool) -> bool:
+    var hall: BuildingState = state.buildings.get(str(hall_id))
+    if not _v3_active(state) or hall == null or hall.building_type != TYPE_ALCHEMY_HALL:
+        return false
+    hall.production_state["v3_use_graded_herbs"] = enabled
+    state.building_event_count += 1
+    return true
+
 func v3_alchemy_requirements(state: SimulationState, hall: BuildingState) -> Dictionary:
     if hall == null or not _v3_active(state) or not bool(hall.production_state.get("recipe_enabled",true)):
         return {}
@@ -1856,7 +1866,8 @@ func v3_alchemy_requirements(state: SimulationState, hall: BuildingState) -> Dic
     var row: Dictionary = adapter.recipe_plan(recipe,grade) if adapter != null else {}
     if row.is_empty() or hall.level < maxi(alchemy_registry.required_hall_level(recipe),int(row["facility_level"])):
         return {}
-    return adapter.merged_medicine_bom(row)
+    var allocated: Dictionary = adapter.graded_medicine_plan(state,row,bool(hall.production_state.get("v3_use_graded_herbs",false)))
+    return allocated.get("inputs_v3",{}) if not allocated.is_empty() else adapter.merged_medicine_bom(row)
 
 func _v3_alchemy_plan(state: SimulationState, hall: BuildingState, recipe_id: StringName, profession_level: int, quality: int) -> Dictionary:
     if not _v3_active(state) or quality not in [1,2,3,4]:
@@ -1875,7 +1886,11 @@ func _v3_alchemy_plan(state: SimulationState, hall: BuildingState, recipe_id: St
     var output := MedicineCatalogueV2.item_id(str(row["family"]),int(row["realm"]),quality)
     if output == &"":
         return {"ok":false,"reason":"v3_recipe_output_missing"}
-    return {"ok":true,"unit_schema":3,"requirements":cover,"requirements_v3":exact,
+    var graded: Dictionary = adapter.graded_medicine_plan(state,row,bool(hall.production_state.get("v3_use_graded_herbs",false)))
+    if graded.is_empty() or adapter.grade_profile(row,graded["inputs_v3"],graded["base_herbs"]).is_empty():
+        return {"ok":false,"reason":"v3_graded_allocation_invalid"}
+    return {"ok":true,"unit_schema":3,"requirements":cover,"requirements_v3":graded["inputs_v3"],
+        "v3_base_herbs":graded["base_herbs"],
         "output_resource_id":str(output),"output_quantity":int(row["output"]),
         "cycle_ticks":int(row["cycle_minutes"]),"selected_quality":quality,
         "standard_work":int(row["standard_work"]),"prep_realm":int(row["prep_realm"]),
@@ -2147,6 +2162,7 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
     if v3_exact:
         job["inputs"] = {}
         job["inputs_v3"] = plan["requirements_v3"].duplicate(true)
+        job["v3_base_herbs"] = plan["v3_base_herbs"].duplicate(true)
         job["unit_schema"] = 3
     if not labor.is_empty():
         var parsed := MedicineCatalogueV2.parse_item(output_id)
@@ -2162,7 +2178,7 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
                 if candidate == &"" or not bool(MedicineCatalogueV2.definition(candidate).get("craftable",false)):
                     ceiling = grade-1
                     break
-            job["quality_roll"] = {"schema":3 if v3_exact else 2,"minimum":minimum,"maximum":minimum if v3_exact else ceiling,
+            job["quality_roll"] = {"schema":4 if v3_exact else 2,"minimum":minimum,"maximum":minimum if v3_exact else ceiling,
                 "factor":profession_modifiers.production_quality_factor(state,disciple,PROF_ALCHEMY,profession_level,hall.level)}
     var jobs: Array = data.get("jobs", [])
     jobs.append(job)
@@ -2229,17 +2245,24 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
                 remaining.append(job)
                 continue
             var quality_schema := int(profile.get("schema",1))
-            if quality_schema not in [1,2,3]:
+            if quality_schema not in [1,2,3,4]:
                 remaining.append(job)
                 continue
             var mix: Array = []
-            if quality_schema == 3:
+            if quality_schema in [3,4]:
                 var adapter = load(V3_DATA_SCRIPT)
                 var authored: Dictionary = adapter.recipe_plan(StringName(job["recipe_id"]),minimum) if adapter != null else {}
-                if int(job.get("unit_schema",0)) != 3 or authored.is_empty() or minimum != maximum or output_quantity != int(authored["output"]) or int(labor.get("seconds",0)) != int(authored["standard_work"]) or not R24EarnedGear.persisted_values_match(job.get("inputs_v3",{}),adapter.merged_medicine_bom(authored)):
+                if int(job.get("unit_schema",0)) != 3 or authored.is_empty() or minimum != maximum or output_quantity != int(authored["output"]) or int(labor.get("seconds",0)) != int(authored["standard_work"]):
                     remaining.append(job)
                     continue
-                mix = adapter.medicine_mix(state.seed,paid_job_id,output_quantity,minimum,float(profile.get("factor",0.0)))
+                if quality_schema == 3:
+                    if not R24EarnedGear.persisted_values_match(job.get("inputs_v3",{}),adapter.merged_medicine_bom(authored)):
+                        remaining.append(job)
+                        continue
+                    mix = adapter.medicine_mix(state.seed,paid_job_id,output_quantity,minimum,float(profile.get("factor",0.0)))
+                else:
+                    var graded_profile: Dictionary = adapter.grade_profile(authored,job.get("inputs_v3",{}),job.get("v3_base_herbs",{}))
+                    mix = adapter.graded_medicine_mix(state.seed,paid_job_id,output_quantity,minimum,float(profile.get("factor",0.0)),graded_profile)
             else:
                 mix = alchemy_quality_mix(state.seed,paid_job_id,output_quantity,minimum,maximum,float(profile.get("factor",0.0)),quality_schema == 2)
             if mix.is_empty():
@@ -2276,6 +2299,8 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
                 if int(job.get("unit_schema",0)) == 3:
                     delivery["inputs_v3"] = job.get("inputs_v3",{}).duplicate(true)
                     delivery["unit_schema"] = 3
+                    if job.has("v3_base_herbs"):
+                        delivery["base_herbs_v3"] = job["v3_base_herbs"].duplicate(true)
                 EconomySystem.new().settle_production_income(state,worker,str(job.get("job_id","")),int(job.get("r24_wage_cents",-1)),delivery,labor,quality)
         if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,mentor,str(job["job_id"])+":mentor",int(job["r24_mentor_wage_cents"]))
@@ -2656,6 +2681,9 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
             staged["v3_seed_receipt"] = seed_receipt_id
             staged["v3_harvest_seconds"] = maxi(1,int(standard_seconds)-planting_seconds)
             staged["v3_profession_level"] = clampi(WorkforceSystem.new().profession_level_for_state(state,disciple,PROF_HERBALISM),0,100)
+            var grade_adapter = load(V3_DATA_SCRIPT)
+            staged["v3_grade_schema"] = 1
+            staged["v3_grade_score"] = grade_adapter.crop_score(int(staged["v3_profession_level"]),field.level)
             staged["production_plan_id"] = "v3:"+str(crop_id)
         staged["r9_plant_wage"] = int(wage_cents/2)
         staged["r9_plant_xp"] = WorkforceSystem.r24_workload_base_xp(float(planting_seconds))*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*gear_xp
@@ -3417,7 +3445,21 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
     var income_worker: DiscipleState = state.disciples.get(worker_id)
     if not bool(EconomySystem.new().labor_delivery_preview(state,income_worker,wage_job_id,labor,lucky).get("ok",false)):
         return false
-    if not _deposit_resource(state, field, str(crop_registry.output_resource_id(crop_id)), quantity):
+    var graded_outputs: Dictionary = {}
+    if int(plot.get("v3_grade_schema",0)) == 1:
+        var adapter = load(V3_DATA_SCRIPT)
+        if adapter == null:
+            return false
+        graded_outputs = adapter.crop_grade_outputs(state.seed,wage_job_id,crop_id,quantity,float(plot.get("v3_grade_score",-1.0)))
+        if graded_outputs.is_empty() or not warehouse.add_v3_requirements(state,graded_outputs):
+            return false
+        field.metrics["production_batches"] = int(field.metrics.get("production_batches",0))+1
+        field.metrics["units_produced"] = int(field.metrics.get("units_produced",0))+quantity
+        field.metrics["v3_units_produced"] = int(field.metrics.get("v3_units_produced",0))+quantity*100
+        state.building_event_count += 1
+        SectHallSystemV1.record_prestige(state,1)
+        SectHallSystemV1.record_office_event(state,SectHallSystemV1.OFFICE_STEWARD,true)
+    elif not _deposit_resource(state, field, str(crop_registry.output_resource_id(crop_id)), quantity):
         return false
     # New engine versions settle actual profession EXP at harvest once.
     # Old in-flight plots have no profession_xp_gain and were already paid on
@@ -3437,7 +3479,11 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
             var delivery := {"profession":"herbalism","site_id":str(field.id),"outputs":{str(crop_registry.output_resource_id(crop_id)):quantity},
                 "seed_lt":int(plot.get("paid_spirit_stones",0)),"elapsed_ticks":maxi(0,state.tick-int(plot.get("started_tick",state.tick)))}
             if int(plot.get("v3_field_schema",0)) == 3:
-                delivery["outputs_v3"] = {str(crop_registry.output_resource_id(crop_id)):quantity*100}
+                delivery["outputs_v3"] = {str(crop_registry.output_resource_id(crop_id)):quantity*100} if graded_outputs.is_empty() else graded_outputs
+                if not graded_outputs.is_empty():
+                    delivery["outputs"] = {}
+                    delivery["grade_schema"] = 1
+                    delivery["grade_score"] = float(plot["v3_grade_score"])
                 delivery["unit_schema"] = 3
                 if int(plot.get("v3_seed_reserved",0)) == 1:
                     delivery["seed_packets_returned"] = 1
@@ -3575,7 +3621,7 @@ func _normalize_plot(value: Variant, index: int) -> Dictionary:
     if value.has("profession_xp_gain"):
         normalized["profession_xp_gain"] = maxf(float(value.get("profession_xp_gain",0.0)),0.0)
     if str(value.get("r9_phase","")) in ["plant","grow","ready","harvest","propagate"]:
-        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed","v3_field_schema","v3_harvest_seconds","v3_profession_level","v3_seed_reserved","v3_seed_origin","v3_seed_receipt","v3_nursery_schema"]:
+        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed","v3_field_schema","v3_harvest_seconds","v3_profession_level","v3_seed_reserved","v3_seed_origin","v3_seed_receipt","v3_nursery_schema","v3_grade_schema","v3_grade_score"]:
             if value.has(key):
                 normalized[key] = value[key]
     if bool(value.get("earned_labor_crop",false)):
@@ -3781,6 +3827,8 @@ func _select_missing_graded_recipe_crop(state: SimulationState,
                 continue
             var output_id := str(crop_registry.output_resource_id(planted_id))
             var pending_lots := maxi(int(raw_plot.get("routine_yield",0)),0)
+            if int(raw_plot.get("v3_grade_schema",0)) == 1:
+                pending_lots = floori(float(pending_lots)*(0.8-0.42*float(raw_plot.get("v3_grade_score",0.0))))
             growing[output_id] = int(growing.get(output_id,0))+pending_lots*(100 if exact_v3 else 1)
     var selected: StringName = &""
     var best_deficit_per_yield := 0.0

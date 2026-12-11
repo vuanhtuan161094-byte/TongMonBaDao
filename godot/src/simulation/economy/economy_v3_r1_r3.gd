@@ -375,3 +375,141 @@ static func frozen_gear_matches(job: Dictionary) -> bool:
         var chosen := "r02_hung_bi" if actual.has("r02_hung_bi") else "r02_xa_lan"
         expected[chosen] = int(expected.get(chosen,0))+amount
     return int(job.get("unit_schema",0)) == 3 and R24EarnedGear.persisted_values_match(actual,expected) and int(job.get("labor_contract",{}).get("seconds",-1)) == work
+
+
+# Exactly one quality draw per harvested 100-unit lot, after bounty.
+# The frozen score is normalized to 0..1; soil/tool/tech have no hidden default.
+static func crop_score(profession: int, level: int, soil: float = 0.0, tool: float = 0.0, tech: float = 0.0) -> float:
+    return 0.60*float(clampi(profession,0,100))/100.0+0.15*float(clampi(level,1,100)-1)/99.0+0.10*clampf(soil,0.0,1.0)+0.10*clampf(tool,0.0,1.0)+0.05*clampf(tech,0.0,1.0)
+
+static func crop_grade_outputs(seed: int, job_id: String, crop_id: StringName, lots: int, score: float) -> Dictionary:
+    if lots <= 0 or lots > 100000 or not is_finite(score) or score < 0.0 or score > 1.0 or ResourceRegistry.v3_crop_grade(crop_id) != 1 or job_id.is_empty():
+        return {}
+    var rng := RandomNumberGenerator.new()
+    rng.seed = (str(seed)+":"+job_id+":v3-crop-grade").sha256_text().substr(0,8).hex_to_int()
+    var a := 0.8-0.42*score
+    var b := a+0.17+0.23*score
+    var c := b+0.027+0.173*score
+    var output: Dictionary = {}
+    for i in range(lots):
+        var draw := rng.randf()
+        var grade := 1 if draw < a else (2 if draw < b else (3 if draw < c else 4))
+        var key := str(ResourceRegistry.v3_crop_grade_id(crop_id,grade))
+        output[key] = int(output.get(key,0))+100
+    return output
+
+static func crop_stock(state: SimulationState, crop_id: StringName, ignore_rules: bool = false) -> Dictionary:
+    var wh := WarehouseSystem.new()
+    var result: Dictionary = {}
+    for grade in range(1,5):
+        var id := ResourceRegistry.v3_crop_grade_id(crop_id,grade)
+        if id != &"":
+            result[str(id)] = wh.v3_available_quantity(state,id,ignore_rules)
+    return result
+
+# The optional premium mode is an explicit user choice, not an automatic
+# profitability claim. Normal mode uses Q1 and preserves every high grade.
+# Catalysts are allocated first at Q1; the base-herb allocation alone
+# contributes to U and bonus B. Never satisfy a catalyst with a duplicate lot.
+static func graded_medicine_plan(state: SimulationState, row: Dictionary, premium: bool) -> Dictionary:
+    if row.is_empty():
+        return {}
+    var wh := WarehouseSystem.new()
+    var full: Dictionary = merged_medicine_bom(row)
+    var base_herbs: Dictionary = {}
+    if not premium:
+        for herb in row.get("primary_herbs",[])+row.get("aux_herbs",[]):
+            base_herbs[str(herb)] = int(row["base_bom"].get(herb,0))
+        return {"inputs_v3":full,"base_herbs":base_herbs}
+    for herb in row.get("primary_herbs",[])+row.get("aux_herbs",[]):
+        var key := str(herb)
+        var remaining := int(row["base_bom"].get(key,0))
+        if remaining <= 0:
+            return {}
+        full[key] = int(full[key])-remaining
+        if full[key] == 0:
+            full.erase(key)
+        if ResourceRegistry.v3_crop_grade(StringName(key)) != 1:
+            base_herbs[key] = remaining
+            full[key] = int(full.get(key,0))+remaining
+            continue
+        for grade in [4,3,2,1]:
+            var id := ResourceRegistry.v3_crop_grade_id(StringName(key),grade)
+            var available := maxi(0,wh.v3_available_quantity(state,id)-int(full.get(str(id),0)))
+            var taken := mini(remaining,available)
+            if taken > 0:
+                full[str(id)] = int(full.get(str(id),0))+taken
+                base_herbs[str(id)] = taken
+                remaining -= taken
+            if remaining == 0:
+                break
+        # A read plan may report missing Q1, but cannot admit it.
+        if remaining > 0:
+            full[key] = int(full.get(key,0))+remaining
+            base_herbs[key] = int(base_herbs.get(key,0))+remaining
+    return {"inputs_v3":full,"base_herbs":base_herbs}
+
+# Validate frozen allocations against exactly the source-authored BOM. This
+# also protects old and new jobs across reload and rejects fabricated purity.
+static func grade_profile(row: Dictionary, inputs: Dictionary, base_herbs: Dictionary) -> Dictionary:
+    if row.is_empty() or inputs.is_empty() or base_herbs.is_empty():
+        return {}
+    var normalized: Dictionary = {}
+    var base_normalized: Dictionary = {}
+    var sums: Array = [[0.0,0.0,0],[0.0,0.0,0]]
+    var primary: Array = row.get("primary_herbs",[])
+    var aux: Array = row.get("aux_herbs",[])
+    var bonuses := [0.0,0.05,0.10,0.20] if str(row["family"]) == "break" else [0.0,0.10,0.25,0.50]
+    for id in inputs:
+        if not WarehouseSystem.v3_integer(inputs[id],1,MAX_SAFE_STACK):
+            return {}
+        var grade := ResourceRegistry.v3_crop_grade(StringName(id))
+        var base := str(ResourceRegistry.v3_crop_base(StringName(id))) if grade > 0 else str(id)
+        normalized[base] = int(normalized.get(base,0))+int(inputs[id])
+        # Any graded units must be assigned to base herbs, not catalysts.
+        if grade > 1 and int(base_herbs.get(id,0)) != int(inputs[id]):
+            return {}
+    if not R24EarnedGear.persisted_values_match(normalized,merged_medicine_bom(row)):
+        return {}
+    for id in base_herbs:
+        var n: Variant = base_herbs[id]
+        if not WarehouseSystem.v3_integer(n,1,MAX_SAFE_STACK) or int(n) > int(inputs.get(id,0)):
+            return {}
+        var grade := maxi(1,ResourceRegistry.v3_crop_grade(StringName(id)))
+        var base := str(ResourceRegistry.v3_crop_base(StringName(id))) if ResourceRegistry.v3_crop_grade(StringName(id)) > 0 else str(id)
+        var group := 0 if primary.has(base) else (1 if aux.has(base) else -1)
+        if group < 0:
+            return {}
+        base_normalized[base] = int(base_normalized.get(base,0))+int(n)
+        sums[group][0] += float(n)*float(grade-1)/3.0
+        sums[group][1] += float(n)*float(bonuses[grade-1])
+        sums[group][2] += int(n)
+    for herb in primary+aux:
+        if int(base_normalized.get(str(herb),0)) != int(row["base_bom"].get(herb,0)):
+            return {}
+    var purity := 0.0
+    var bonus := 0.0
+    for group in range(2):
+        var n := int(sums[group][2])
+        if n <= 0:
+            continue
+        var weight := 1.0 if int(sums[1-group][2]) == 0 else (0.7 if group == 0 else 0.3)
+        purity += weight*float(sums[group][0])/float(n)
+        bonus += weight*float(sums[group][1])/float(n)
+    return {"purity":clampf(purity,0.0,1.0),"bonus":clampf(bonus,0.0,0.5)}
+
+static func graded_medicine_mix(seed: int, job_id: String, count: int, target: int, factor: float, profile: Dictionary) -> Array:
+    if profile.is_empty() or count <= 0 or count > 1000000 or target < 1 or target > 4 or not is_finite(factor) or factor < 0.75 or factor > 2.5:
+        return []
+    var rng := RandomNumberGenerator.new()
+    rng.seed = (str(seed)+":"+job_id+":v3-graded-medicine").sha256_text().substr(0,8).hex_to_int()
+    var expected := float(count)*(1.0+float(profile["bonus"]))
+    var n := floori(expected)
+    if rng.randf() < expected-float(n):
+        n += 1
+    var chance := 1.0-(0.2/factor)*(1.0-0.85*float(profile["purity"])) if target > 1 else 1.0
+    var mix: Array = [0,0,0,0]
+    for i in range(n):
+        var grade := target if target == 1 or rng.randf() < chance else target-1
+        mix[grade-1] = int(mix[grade-1])+1
+    return mix

@@ -24,6 +24,28 @@ static func v3_refined_base(resource_id: StringName) -> String:
     var base := id.trim_prefix("refined:")
     return base if V3_REFINED_BASES.has(base) else ""
 
+# Grades are mutually exclusive stock IDs inside the existing Warehouse.
+# The original ID is Q1; no aggregate duplicate or extra inventory exists.
+const V3_GRADED_CROPS := ["thanh_linh_thao","linh_coc","tu_van_thao"]
+
+static func v3_crop_grade_id(base: StringName, grade: int) -> StringName:
+    if not V3_GRADED_CROPS.has(str(base)) or grade < 1 or grade > 4:
+        return &""
+    return base if grade == 1 else StringName("grade:%s:q%d"%[str(base),grade])
+
+static func v3_crop_grade(resource_id: StringName) -> int:
+    var key := str(resource_id)
+    if V3_GRADED_CROPS.has(key):
+        return 1
+    var parts := key.split(":")
+    if parts.size() == 3 and parts[0] == "grade" and V3_GRADED_CROPS.has(parts[1]) and parts[2] in ["q2","q3","q4"]:
+        return int(parts[2].substr(1))
+    return 0
+
+static func v3_crop_base(resource_id: StringName) -> StringName:
+    var grade := v3_crop_grade(resource_id)
+    return resource_id if grade == 1 else (StringName(str(resource_id).split(":")[1]) if grade > 1 else &"")
+
 var _v63_definitions: Dictionary = {}
 
 func _init() -> void:
@@ -319,10 +341,21 @@ const R24_MONSTER_MATERIALS := {"tmb.monster.material.r03.essence":{"name":"Tinh
 const R24_ENHANCEMENT_RESOURCES := {"r24.enhance.crystal.1":{"name":"Phàm Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"nhan","realm_rank":1,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.1":{"name":"Phàm Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"nhan","realm_rank":1,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.2":{"name":"Linh Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"nhan","realm_rank":7,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.2":{"name":"Linh Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"nhan","realm_rank":7,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.3":{"name":"Huyền Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"tien","realm_rank":13,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.3":{"name":"Huyền Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"tien","realm_rank":13,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.4":{"name":"Thiên Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"tien","realm_rank":19,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.4":{"name":"Thiên Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"tien","realm_rank":19,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.5":{"name":"Thần Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"than","realm_rank":25,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.5":{"name":"Thần Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"than","realm_rank":25,"market_value":0,"tags":["r24_source","enhancement_material"]}}
 
 func has(resource_id: StringName) -> bool:
-    return not v3_refined_base(resource_id).is_empty() or DEFINITIONS.has(str(resource_id)) or R24_ENHANCEMENT_RESOURCES.has(str(resource_id)) or R24_MONSTER_MATERIALS.has(str(resource_id)) or _v63_definitions.has(str(resource_id)) or not MedicineCatalogueV2.definition(resource_id).is_empty()
+    return v3_crop_grade(resource_id) > 1 or not v3_refined_base(resource_id).is_empty() or DEFINITIONS.has(str(resource_id)) or R24_ENHANCEMENT_RESOURCES.has(str(resource_id)) or R24_MONSTER_MATERIALS.has(str(resource_id)) or _v63_definitions.has(str(resource_id)) or not MedicineCatalogueV2.definition(resource_id).is_empty()
 
 func definition(resource_id: StringName) -> Dictionary:
     var id := str(resource_id)
+    var grade := v3_crop_grade(resource_id)
+    if grade > 1:
+        var crop_base := str(v3_crop_base(resource_id))
+        var crop: Dictionary = DEFINITIONS[crop_base].duplicate(true)
+        crop["name"] = str(crop["name"])+" · Q%d"%grade
+        crop["family"] = "v3_graded_herb"
+        crop["tags"] = ["herb","v3_graded_crop"]
+        crop["market_value"] = 0
+        crop["base_id"] = crop_base
+        crop["grade"] = grade
+        return crop
     var base := v3_refined_base(resource_id)
     if not base.is_empty():
         var raw: Dictionary = DEFINITIONS[base]
@@ -370,6 +403,9 @@ func all_resource_ids() -> Array[StringName]:
     var ids: Array = DEFINITIONS.keys()
     for base in V3_REFINED_BASES:
         ids.append("refined:"+str(base))
+    for crop in V3_GRADED_CROPS:
+        for grade in range(2,5):
+            ids.append(str(v3_crop_grade_id(StringName(crop),grade)))
     ids.append_array(R24_MONSTER_MATERIALS.keys())
     ids.append_array(R24_ENHANCEMENT_RESOURCES.keys())
     for id in _v63_definitions.keys():
