@@ -121,9 +121,131 @@ func _run() -> void:
         return
     print("V3 EXACT WAREHOUSE AND SAVE BRIDGE PASS")
 
+    if not _v3_actual_transaction_fixture():
+        return
+
     _cleanup()
     print("SAFE-02 WAREHOUSE MIGRATION PASS")
     quit(0)
+
+
+# Real live bootstrap, existing worksite/job admission and completion owners.
+# Isolated fixture of actual engine transactions (not a longitudinal playtest).
+# No grant of materials, money, realms, skills or rare items.
+func _v3_actual_transaction_fixture() -> bool:
+    _cleanup()
+    var runtime := LiveGameRuntimeV2.new()
+    const NOW := 1814000000
+    var opened := runtime.start(SAVE_PATH,NOW,20261211)
+    if not _check(bool(opened.get("ok",false)) and bool(opened.get("created",false)),"V3 real New Game bootstrap: "+str(opened.get("reason",""))):
+        return false
+    var state := runtime.state()
+    var wh := WarehouseSystem.new()
+    var buildings := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    var economy := EconomySystem.new()
+    if not _check(bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)),"V3 live policy not active"):
+        return false
+    var mine := buildings.primary_building(state,BuildingSystem.TYPE_MINE)
+    if not _check(mine != null and not buildings.active_worker_ids(state,mine).is_empty(),"V3 actual Mine worker"):
+        return false
+    var worker: DiscipleState = state.disciples[buildings.active_worker_ids(state,mine)[0]]
+    var ore_before := wh.v3_quantity(state,&"thanh_thiet")
+    var mined := workforce.perform_work(state,worker,WorkforceSystem.PROF_MINING)
+    var job := buildings.active_resource_timer_for_worker(state,worker.id)
+    if not _check(bool(mined.get("ok",false)) and int(job.get("v3_output_units",0)) == 300 and int(job.get("labor_contract",{}).get("seconds",0)) == 25,"V3 Mine admission exact source: "+str(mined)):
+        return false
+    var mine_id := str(job["job_id"])
+    state.tick = int(job["finish_tick"])
+    buildings._process_resource_timers(state,mine)
+    var mine_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+mine_id,{})
+    if not _check(wh.v3_quantity(state,&"thanh_thiet") == ore_before+300 and int(mine_receipt.get("labor_gross",0)) == 25 and int(mine_receipt.get("delivery",{}).get("outputs_v3",{}).get("thanh_thiet",0)) == 300,"V3 actual Mine delivery/one wage"):
+        return false
+    var total_before := state.sect.spirit_stones
+    for actor in state.disciples.values():
+        total_before += actor.spirit_stones
+    var sale := economy.sell_to_npc_v1(state,&"thanh_thiet",3,"qa_v3_earned_mine_sale")
+    var trade_receipt: Dictionary = sale.get("receipt",{})
+    var total_after := state.sect.spirit_stones
+    for actor in state.disciples.values():
+        total_after += actor.spirit_stones
+    if not _check(bool(sale.get("ok",false)) and int(trade_receipt.get("quantity_v3",0)) == 300 and wh.v3_quantity(state,&"thanh_thiet") == ore_before and total_after-total_before == int(trade_receipt.get("earned",0)) and int(trade_receipt.get("earned",0)) > 0,"V3 earned external sale: "+str(sale)):
+        return false
+    var repeat := economy.sell_to_npc_v1(state,&"thanh_thiet",3,"qa_v3_earned_mine_sale")
+    if not _check(bool(repeat.get("already_settled",false)) and wh.v3_quantity(state,&"thanh_thiet") == ore_before,"V3 sale replay"):
+        return false
+    # Real crop selection at an existing plot, using the existing seed
+    # purchase/reuse, phased growth, harvest and payroll transactions.
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var hall := buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    if not _check(field != null and hall != null,"V3 actual Field/Alchemy facilities"):
+        return false
+    var field_workers := buildings.active_worker_ids(state,field)
+    if not field_workers.is_empty():
+        worker = state.disciples[field_workers[0]]
+    elif not _check(workforce.assign_group(state,worker.id,field.worker_group_id) and workforce.assign_worksite(state,worker.id,field.id),"V3 assign actual Field worker"):
+        return false
+    var plots := buildings.spirit_field_plots(state,field)
+    if not _check(not plots.is_empty() and bool(buildings.set_spirit_plot_crop(state,field.id,StringName(plots[0]["plot_id"]),&"thanh_linh_thao").get("ok",false)),"V3 select real plot"):
+        return false
+    var herbs_before := wh.v3_quantity(state,&"thanh_linh_thao")
+    var planted := buildings.perform_spirit_field_step(state,worker,1.0)
+    if not _check(bool(planted.get("ok",false)) and int(planted.get("paid_spirit_stones",0)) == 10,"V3 sow/care transaction: "+str(planted)):
+        return false
+    state.tick = int(planted["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    plots = buildings.spirit_field_plots(state,field)
+    var plant: Dictionary = {}
+    for p in plots:
+        if str(p["plot_id"]) == str(planted["plot_id"]):
+            plant = p
+            break
+    if not _check(str(plant.get("r9_phase","")) == "grow" and int(plant.get("v3_field_schema",0)) == 3,"V3 plant/grow snapshot"):
+        return false
+    state.tick = int(plant["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var harvested := buildings.perform_spirit_field_step(state,worker,1.0)
+    if not _check(bool(harvested.get("ok",false)) and str(harvested.get("work_kind","")) == "r9_harvest","V3 harvest admission: "+str(harvested)):
+        return false
+    state.tick = int(harvested["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    if not _check(wh.v3_quantity(state,&"thanh_linh_thao") >= herbs_before+600,"V3 real harvest into same Warehouse"):
+        return false
+    var alchemists := buildings.active_worker_ids(state,hall)
+    if not alchemists.is_empty():
+        worker = state.disciples[alchemists[0]]
+    elif not _check(workforce.assign_group(state,worker.id,hall.worker_group_id) and workforce.assign_worksite(state,worker.id,hall.id),"V3 assign actual alchemy worker"):
+        return false
+    var recipe := &"sx02_recipe_heal_r01"
+    if not _check(buildings.set_alchemy_recipe(state,hall.id,recipe) and bool(buildings.set_alchemy_quality(state,hall.id,1).get("ok",false)),"V3 select existing recipe"):
+        return false
+    var herb_stock := wh.v3_quantity(state,&"thanh_linh_thao")
+    var wood_stock := wh.v3_quantity(state,&"linh_moc")
+    var pill := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,1,1)
+    var pill_stock := wh.quantity(state,pill)
+    var alchemy_level := workforce.profession_level_for_state(state,worker,WorkforceSystem.PROF_ALCHEMY)
+    var order := buildings.perform_alchemy_step(state,worker,alchemy_level,1.0,1.0)
+    var alchemy_job: Dictionary = order.get("job",{})
+    if not _check(bool(order.get("ok",false)) and int(alchemy_job.get("unit_schema",0)) == 3 and wh.v3_quantity(state,&"thanh_linh_thao") == herb_stock-300 and wh.v3_quantity(state,&"linh_moc") == wood_stock-50,"V3 exact fractional alchemy admission: "+str(order.get("reason",""))):
+        return false
+    # Cold-load the real in-flight job before completion.
+    var service := SaveService.new()
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 save in-flight alchemy"):
+        return false
+    state = service.load_from_path(SAVE_PATH)
+    if not _check(state != null,"V3 reload in-flight alchemy"):
+        return false
+    hall = buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    state.tick = int(alchemy_job["finish_tick"])
+    buildings._process_alchemy_jobs(state,hall)
+    var brew: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(alchemy_job["job_id"]),{})
+    if not _check(wh.quantity(state,pill) == pill_stock+30 and int(brew.get("labor_gross",0)) == 60 and int(brew.get("delivery",{}).get("inputs_v3",{}).get("linh_moc",0)) == 50,"V3 exact brew delivery after cold reload"):
+        return false
+    buildings._process_alchemy_jobs(state,hall)
+    if not _check(wh.quantity(state,pill) == pill_stock+30,"V3 no duplicate brew after reload"):
+        return false
+    print("V3 LIVE TRANSACTION FIXTURE PASS "+JSON.stringify({"mine":mine_receipt,"trade":trade_receipt,"alchemy":brew,"herbs_earned":true,"cold_load":true,"tick":state.tick}))
+    return true
 
 func _legacy_state() -> SimulationState:
     var state := P37Factory.create_state(283)

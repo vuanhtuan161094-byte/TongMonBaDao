@@ -640,7 +640,56 @@ func r24_deep_node_snapshot(mine: BuildingState, tick: int) -> Dictionary:
 
 # Pure snapshot; changing selector, worker or saving cannot refill a node.
 # Initial stock is natural worksite capacity, not granted Warehouse items.
+# Economy V3 uses the same worksite/worker/receipt authority. Old nodes and
+# pending jobs are not reset. A new V3 node record is the exact-unit version
+# of the existing r8_source_nodes entry, not another stock source.
+const V3_DATA_SCRIPT := "res://src/simulation/economy/economy_v3_r1_r3.gd"
+
+func _v3_active(state: SimulationState) -> bool:
+    return state != null and state.sect.economy_a_enabled and state.sect.p3_7_resources_enabled \
+        and bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)) \
+        and bool(state.sect.economy_a_policy.get("r24_funded_jobs",false)) and not sx_v55_bulk_enabled(state)
+
+func _v3_material(state: SimulationState, id: StringName) -> Dictionary:
+    if not _v3_active(state):
+        return {}
+    var adapter = load(V3_DATA_SCRIPT)
+    return adapter.material_plan(id) if adapter != null else {}
+
+func _v3_extraction_node(site: BuildingState, resource: String, tick: int) -> Dictionary:
+    var adapter = load(V3_DATA_SCRIPT)
+    if adapter == null:
+        return {}
+    var material: Dictionary = adapter.material_plan(StringName(resource))
+    if material.is_empty() or (str(material.get("family","")) == "wood" and site.building_type != TYPE_LINH_FOREST) or (str(material.get("family","")) == "ore" and site.building_type != TYPE_MINE):
+        return {}
+    return adapter.extraction_snapshot(site,material,tick,R8_FINITE_SOURCES.get(resource,{}))
+
+func _v3_node_converted(site: BuildingState, resource: String) -> bool:
+    return int(site.production_state.get("r8_source_nodes",{}).get(resource,{}).get("schema",0)) == 3
+
+func _v3_producer_ready(state: SimulationState, site: BuildingState, actor: DiscipleState, profession: StringName, plan: Dictionary) -> bool:
+    if plan.is_empty() or actor == null or site == null or site.status != STATUS_ACTIVE or actor.hp <= 0.0 or actor.injury_level != 0 or not EconomySystem.new().live_labor_enabled(state,actor):
+        return false
+    if site.level < int(plan.get("facility_level",1)) or int(actor.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(plan.get("prep_realm",1)) or WorkforceSystem.new().profession_level_for_state(state,actor,profession) < int(plan.get("profession_min",0)):
+        return false
+    return true
+
+func _v3_extraction_ready(state: SimulationState, site: BuildingState, actor: DiscipleState, profession: StringName, plan: Dictionary) -> bool:
+    if not _v3_producer_ready(state,site,actor,profession,plan):
+        return false
+    var resource := str(plan["id"])
+    # A pre-V3 reservation must finish or cancel before the same node is
+    # converted, so no old cancellation can overwrite its new stock.
+    for pending in resource_timer_jobs(site):
+        if str(pending.get("resource_id","")) == resource and not pending.has("v3_output_units"):
+            return false
+    var node := _v3_extraction_node(site,resource,state.tick)
+    return not node.is_empty() and int(node.get("stock_v3",0)) >= int(plan["units"])
+
 func r8_source_node_snapshot(site: BuildingState, resource_id: String, tick: int) -> Dictionary:
+    if site != null and _v3_node_converted(site,resource_id):
+        return _v3_extraction_node(site,resource_id,tick)
     if site == null or not R8_FINITE_SOURCES.has(resource_id):
         return {}
     if (resource_id == "linh_moc" and site.building_type != TYPE_LINH_FOREST) or (resource_id != "linh_moc" and site.building_type != TYPE_MINE):
@@ -909,6 +958,11 @@ func work_available(state: SimulationState, profession_id: StringName, disciple:
             if not can_disciple_work(state,producer,disciple) or disciple_has_active_timed_recipe(state,disciple.id):
                 return false
             var resource := mine_selected_ore(producer) if producer.building_type == TYPE_MINE else forest_selected_material(producer)
+            var v3_plan := _v3_material(state,resource)
+            if not v3_plan.is_empty():
+                return _v3_extraction_ready(state,producer,disciple,profession_id,v3_plan)
+            if _v3_node_converted(producer,str(resource)):
+                return false
             if _r8_ordinary_finite(state,disciple,str(resource)):
                 var spec: Dictionary = R8_FINITE_SOURCES[str(resource)]
                 if int(r8_source_node_snapshot(producer,str(resource),state.tick).get("stock",0)) < int(spec["batch"]):
@@ -1610,6 +1664,9 @@ func _ensure_alchemy_state(hall: BuildingState) -> Dictionary:
                 "mentor_id": str(raw_job.get("mentor_id","")),
                 "r24_mentor_wage_cents": int(raw_job.get("r24_mentor_wage_cents",-1))
             })
+            if raw_job.has("inputs_v3"):
+                jobs.back()["inputs_v3"] = raw_job.get("inputs_v3",{}).duplicate(true)
+                jobs.back()["unit_schema"] = int(raw_job.get("unit_schema",0))
             seen_workers[worker_id] = true
     data["jobs"] = jobs
     hall.production_state = data
@@ -1731,7 +1788,13 @@ func set_alchemy_quality(state: SimulationState, hall_id: StringName, quality: i
     var recipe := StringName(data.get("recipe_id",""))
     if quality > 0 and MedicineCatalogueV2.parse_recipe(recipe).is_empty():
         return {"ok":false,"reason":"quality_requires_graded_recipe"}
-    if quality > 0 and hall.level < int(V57_QUALITY_HALL_LEVEL[quality-1]):
+    var required_quality_level := int(V57_QUALITY_HALL_LEVEL[maxi(0,quality-1)])
+    if _v3_active(state) and quality in [1,2]:
+        var adapter = load(V3_DATA_SCRIPT)
+        var v3: Dictionary = adapter.recipe_plan(recipe,quality) if adapter != null else {}
+        if not v3.is_empty():
+            required_quality_level = maxi(alchemy_registry.required_hall_level(recipe),int(v3["facility_level"]))
+    if quality > 0 and hall.level < required_quality_level:
         return {"ok":false,"reason":"quality_requires_hall_upgrade"}
     data["v57_selected_quality"] = quality
     hall.production_state = data
@@ -1765,11 +1828,46 @@ static func alchemy_quality_mix(seed: int, job_id: String, quantity: int,
         counts[grade-1] = int(counts[grade-1])+1
     return counts
 
+# Actual new admissions use exact V3 input units. Whole-lot cover is
+# retained solely for the existing source-demand UI and old read models.
+func alchemy_plan_has_inputs(state: SimulationState, plan: Dictionary) -> bool:
+    if int(plan.get("unit_schema",0)) == 3:
+        return warehouse.can_consume_v3_requirements(state,plan.get("requirements_v3",{}))
+    return warehouse.can_consume_requirements(state,plan.get("requirements",{}))
+
+func _v3_alchemy_plan(state: SimulationState, hall: BuildingState, recipe_id: StringName, profession_level: int, quality: int) -> Dictionary:
+    if not _v3_active(state) or quality not in [1,2]:
+        return {}
+    var adapter = load(V3_DATA_SCRIPT)
+    var row: Dictionary = adapter.recipe_plan(recipe_id,quality) if adapter != null else {}
+    if row.is_empty():
+        return {}
+    # Existing source/gate authority remains stricter where applicable.
+    if hall.level < maxi(alchemy_registry.required_hall_level(recipe_id),int(row["facility_level"])) or profession_level < maxi(alchemy_registry.required_profession_level(recipe_id),int(row["profession_min"])):
+        return {"ok":false,"reason":"v3_alchemy_level_required"}
+    var exact: Dictionary = adapter.merged_medicine_bom(row)
+    var cover: Dictionary = adapter.whole_lot_cover(exact)
+    if cover.is_empty():
+        return {"ok":false,"reason":"v3_recipe_source_unmapped"}
+    var output := MedicineCatalogueV2.item_id(str(row["family"]),int(row["realm"]),quality)
+    if output == &"":
+        return {"ok":false,"reason":"v3_recipe_output_missing"}
+    return {"ok":true,"unit_schema":3,"requirements":cover,"requirements_v3":exact,
+        "output_resource_id":str(output),"output_quantity":int(row["output"]),
+        "cycle_ticks":int(row["cycle_minutes"]),"selected_quality":quality,
+        "standard_work":int(row["standard_work"]),"prep_realm":int(row["prep_realm"]),
+        "reference_batch_cost_CT":float(row["reference_batch_cost_CT"])}
+
 func _v57_alchemy_plan(state: SimulationState, hall: BuildingState,
         recipe_id: StringName, profession_level: int) -> Dictionary:
     var requirements := alchemy_registry.inputs(recipe_id)
     var requested := int(hall.production_state.get("v57_selected_quality",0))
     var high_recipe := MedicineCatalogueV2.parse_recipe(recipe_id)
+    var v3_plan := _v3_alchemy_plan(state,hall,recipe_id,profession_level,maxi(1,requested))
+    if not v3_plan.is_empty():
+        return v3_plan
+    # Q3/Q4 keep the existing authored compatibility path until exact
+    # refined material sources are commissioned; never silently call those V3.
     # Demand mode uses the existing authored standard Q1 batch, not the
     # legacy single-pill pilot. Fixed/manual and in-flight jobs untouched.
     if requested == 0 and not high_recipe.is_empty() and EconomySystem.new().live_business_enabled(state) and str(state.sect.sx01_pill_policy.get("recipe_mode","")) == "demand":
@@ -1845,6 +1943,15 @@ func alchemy_batch_cost_reference(state: SimulationState, hall_id: StringName,
     if not bool(proof.get("ok",false)):
         return {"ok":false,"reason":"unverified_source",
             "ingredient_id":str(proof.get("ingredient_id",""))}
+    if int(plan.get("unit_schema",0)) == 3:
+        var batch_cost := float(plan["reference_batch_cost_CT"])
+        var labor_cost := int(plan["standard_work"])
+        return {"ok":true,"pricing_status":"V3_REFERENCE_ONLY","missing_reference_prices":[],
+            "materials_reference_lt":maxf(0.0,batch_cost-labor_cost),"wage_policy_lt":0,
+            "funded_wage_reference_cents":0,"labor_reference_lt":labor_cost,"total_reference_lt":batch_cost,
+            "output_quantity":int(plan["output_quantity"]),"per_pill_reference_lt":batch_cost/float(plan["output_quantity"]),
+            "cycle_ticks":int(plan["cycle_ticks"]),"source_provenance":proof,"excludes":["actual_market_price","quality_premium"],
+            "requirements_v3":plan["requirements_v3"],"unit_schema":3}
     var resources := ResourceRegistry.new()
     var material_value := 0
     var unpriced: Array[String] = []
@@ -1912,8 +2019,10 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
         if not bool(proof.get("ok",false)):
             return {"ok":false,"reason":"recipe_source_unavailable",
                 "ingredient_id":str(proof.get("ingredient_id",""))}
-    if not warehouse.can_consume_requirements(state,requirements):
+    if not alchemy_plan_has_inputs(state,plan):
         return {"ok": false, "reason": "insufficient_or_reserved_inputs"}
+    if int(plan.get("unit_schema",0)) == 3 and int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(plan.get("prep_realm",1)):
+        return {"ok":false,"reason":"v3_alchemy_preparation_realm"}
     var output_id := StringName(plan.get("output_resource_id",""))
     var quality := int(MedicineCatalogueV2.parse_item(output_id).get("quality",0))
     var wage_cents := -1
@@ -1927,8 +2036,12 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
             return {"ok":false,"reason":"paid_producer_unavailable"}
     if int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3 and wage_cents < 0:
         return {"ok":false,"reason":"r24_requires_eligible_paid_alchemist"}
+    var v3_exact := int(plan.get("unit_schema",0)) == 3
+    var standard_work := int(plan["standard_work"]) if v3_exact else int(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60
     var labor := economy.labor_snapshot(state,disciple,PROF_ALCHEMY,
-        int(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60,true,wage_cents) if wage_cents >= 0 else {}
+        standard_work,true,0 if v3_exact else wage_cents) if wage_cents >= 0 else {}
+    if v3_exact and labor.is_empty():
+        return {"ok":false,"reason":"v3_alchemy_paid_worker_required"}
     if not labor.is_empty():
         wage_cents = 0
     if not economy.r24_can_admit(state,wage_cents):
@@ -1963,7 +2076,12 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         if mentor_wage < 0 or economy.r24_available_cash(state) < ceili(float(learner_wage)/100.0)+ceili(float(mentor_wage)/100.0):
             return {"ok":false,"completed":false,"reason":"alchemy_mentor_unfunded"}
     var requirements: Dictionary = check.get("requirements", {}).duplicate(true)
-    if not warehouse.consume_requirements(state, requirements):
+    var exact_plan: Dictionary = check.get("plan",{})
+    var v3_exact := int(exact_plan.get("unit_schema",0)) == 3
+    if v3_exact and mentor_id != &"":
+        return {"ok":false,"completed":false,"reason":"v3_alchemy_mentor_contract_pending"}
+    var consumed := warehouse.consume_v3_requirements(state,exact_plan.get("requirements_v3",{})) if v3_exact else warehouse.consume_requirements(state,requirements)
+    if not consumed:
         return {"ok": false, "completed": false, "reason": "input_commit_failed"}
     # Only the newly committed job uses this choice; older snapshots keep their
     # recipe_id/output and cannot change when the next target changes.
@@ -1976,12 +2094,14 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
     var gear_speed := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_work_speed",paid_wage)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_xp",paid_wage)
     var duration := maxi(1,int(ceil(float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id))) * alchemy_factor / maxf(work_speed*gear_speed,0.25))))
+    if v3_exact:
+        duration = maxi(1,ceili(float(plan["cycle_ticks"])/clampf(work_speed*gear_speed,0.25,2.1)))
     var labor: Dictionary = check.get("labor_contract",{}).duplicate(true)
     # Preserve the authored productive cycle, not rounded occupancy.
     var xp_snapshot := maxf(profession_xp_gain,0.0)*gear_xp
     if paid_wage >= 0:
         # Same authored base cycle, before speed and tick rounding.
-        var standard_seconds := float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60.0
+        var standard_seconds := float(plan["standard_work"]) if v3_exact else float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60.0
         xp_snapshot *= WorkforceSystem.r24_workload_base_xp(standard_seconds)/WorkforceSystem.BASE_WORK_XP
     var output_id := StringName(plan.get("output_resource_id",""))
     if output_id == &"":
@@ -2002,6 +2122,10 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         "mentor_id":str(mentor_id),
         "r24_mentor_wage_cents":mentor_wage
     }
+    if v3_exact:
+        job["inputs"] = {}
+        job["inputs_v3"] = plan["requirements_v3"].duplicate(true)
+        job["unit_schema"] = 3
     if not labor.is_empty():
         var parsed := MedicineCatalogueV2.parse_item(output_id)
         if not parsed.is_empty():
@@ -2016,7 +2140,7 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
                 if candidate == &"" or not bool(MedicineCatalogueV2.definition(candidate).get("craftable",false)):
                     ceiling = grade-1
                     break
-            job["quality_roll"] = {"schema":2,"minimum":minimum,"maximum":ceiling,
+            job["quality_roll"] = {"schema":3 if v3_exact else 2,"minimum":minimum,"maximum":minimum if v3_exact else ceiling,
                 "factor":profession_modifiers.production_quality_factor(state,disciple,PROF_ALCHEMY,profession_level,hall.level)}
     var jobs: Array = data.get("jobs", [])
     jobs.append(job)
@@ -2083,10 +2207,19 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
                 remaining.append(job)
                 continue
             var quality_schema := int(profile.get("schema",1))
-            if quality_schema not in [1,2]:
+            if quality_schema not in [1,2,3]:
                 remaining.append(job)
                 continue
-            var mix := alchemy_quality_mix(state.seed,paid_job_id,output_quantity,minimum,maximum,float(profile.get("factor",0.0)),quality_schema == 2)
+            var mix: Array = []
+            if quality_schema == 3:
+                var adapter = load(V3_DATA_SCRIPT)
+                var authored: Dictionary = adapter.recipe_plan(StringName(job["recipe_id"]),minimum) if adapter != null else {}
+                if int(job.get("unit_schema",0)) != 3 or authored.is_empty() or minimum != maximum or output_quantity != int(authored["output"]) or int(labor.get("seconds",0)) != int(authored["standard_work"]) or not R24EarnedGear.persisted_values_match(job.get("inputs_v3",{}),adapter.merged_medicine_bom(authored)):
+                    remaining.append(job)
+                    continue
+                mix = adapter.medicine_mix(state.seed,paid_job_id,output_quantity,minimum,float(profile.get("factor",0.0)))
+            else:
+                mix = alchemy_quality_mix(state.seed,paid_job_id,output_quantity,minimum,maximum,float(profile.get("factor",0.0)),quality_schema == 2)
             if mix.is_empty():
                 remaining.append(job)
                 continue
@@ -2116,9 +2249,12 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             worker.metrics["alchemy_completions"] = int(worker.metrics.get("alchemy_completions", 0)) + 1
             state.sect.workforce_event_count += 1
             if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible", false)):
-                EconomySystem.new().settle_production_income(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)),
-                    {"profession":"alchemy","site_id":str(hall.id),"outputs":outputs,"inputs":job.get("inputs",{}),
-                    "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))},labor,quality)
+                var delivery := {"profession":"alchemy","site_id":str(hall.id),"outputs":outputs,"inputs":job.get("inputs",{}),
+                    "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))}
+                if int(job.get("unit_schema",0)) == 3:
+                    delivery["inputs_v3"] = job.get("inputs_v3",{}).duplicate(true)
+                    delivery["unit_schema"] = 3
+                EconomySystem.new().settle_production_income(state,worker,str(job.get("job_id","")),int(job.get("r24_wage_cents",-1)),delivery,labor,quality)
         if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,mentor,str(job["job_id"])+":mentor",int(job["r24_mentor_wage_cents"]))
             var transmissions: Dictionary = data.get("mentor_transmissions",{})
@@ -2302,7 +2438,7 @@ func _r9_start_harvest(state: SimulationState, field: BuildingState, data: Dicti
     plot["r9_phase"] = "harvest"
     plot["assigned_worker_id"] = str(worker.id)
     plot["finish_tick"] = state.tick+1
-    var active_seconds := float(R9_ACTIVE_SECONDS.get(str(plot["crop_id"]),12))*0.5
+    var active_seconds := float(plot.get("v3_harvest_seconds",float(R9_ACTIVE_SECONDS.get(str(plot["crop_id"]),12))*0.5))
     if bool(plot.get("earned_labor_crop",false)):
         # A previously admitted phased plot survives a later policy switch.
         plot["labor_contract"] = {"version":2,"worker_id":str(worker.id),"profession":"herbalism",
@@ -2328,8 +2464,13 @@ func start_r9_seed_propagation(state: SimulationState, field_id: StringName, wor
     var plots: Array = data["plots"]
     var index := _first_empty_plot_index(plots)
     var economy := EconomySystem.new()
+    var v3_plan := _v3_material(state,crop_id)
+    if not v3_plan.is_empty() and not _v3_producer_ready(state,field,worker,PROF_HERBALISM,v3_plan):
+        return {"ok":false,"reason":"v3_nursery_worker_gate"}
+    var nursery_seconds := 60 if not v3_plan.is_empty() else 120
+    var nursery_minutes := 6.0 if not v3_plan.is_empty() else 2.0
     var wage := economy.r24_service_wage_cents(state,worker,PROF_HERBALISM,crop_registry.cost(crop_id)*100)
-    var labor := economy.labor_snapshot(state,worker,PROF_HERBALISM,120) if wage >= 0 else {}
+    var labor := economy.labor_snapshot(state,worker,PROF_HERBALISM,nursery_seconds) if wage >= 0 else {}
     if not labor.is_empty():
         wage = 0
     if index < 0 or wage < 0 or not economy.r24_can_admit(state,wage) or _r9_seed_count(data,str(crop_id)) >= WarehouseSystem.MAX_SAFE_STACK:
@@ -2339,8 +2480,8 @@ func start_r9_seed_propagation(state: SimulationState, field_id: StringName, wor
     if state.sect.economy_a_receipts.has("wage:"+id) or not warehouse.consume(state,crop_registry.output_resource_id(crop_id),1):
         return {"ok":false,"reason":"nursery_input_unavailable"}
     var workforce := WorkforceSystem.new()
-    var xp := workforce.expected_profession_xp_gain(state,worker,PROF_HERBALISM,WorkforceSystem.r24_workload_base_xp(120.0))*R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_xp",wage)
-    var duration := maxi(1,ceili(2.0/R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_work_speed",wage)))
+    var xp := workforce.expected_profession_xp_gain(state,worker,PROF_HERBALISM,WorkforceSystem.r24_workload_base_xp(float(nursery_seconds)))*R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_xp",wage)
+    var duration := maxi(1,ceili(nursery_minutes/R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_work_speed",wage)))
     plots[index] = {"plot_id":str(plots[index]["plot_id"]),"crop_id":str(crop_id),"status":str(PLOT_GROWING),
         "started_tick":state.tick,"finish_tick":state.tick+duration,"assigned_worker_id":str(worker.id),"paid_spirit_stones":0,
         "routine_yield":1,"rare_factor":1.0,"economy_a_wage_job_id":id,"r24_wage_cents":wage,"r9_phase":"propagate","profession_xp_gain":xp,
@@ -2377,11 +2518,20 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
 
     # ECO-03: use the exact authored crop cost. A failed preflight cannot
     # debit cash, reserve a plot or leave an orphan seed receipt.
-    var phased := _r9_field_enabled(state,data,disciple)
+    var v3_crop := _v3_material(state,crop_id)
+    if not v3_crop.is_empty() and (not _v3_producer_ready(state,field,disciple,PROF_HERBALISM,v3_crop) or mentor_id != &""):
+        return {"ok":false,"reason":"v3_crop_worker_gate_or_mentor"}
+    var phased := _r9_field_enabled(state,data,disciple) or not v3_crop.is_empty()
     if phased and not _r9_worker_ready(state,field,disciple):
         return {"ok":false,"reason":"plant_worker_unavailable"}
     var reuse_seed := phased and _r9_seed_count(data,str(crop_id)) > 0
     var seed_preflight := {"ok":true,"cost":0} if reuse_seed else EconomySystem.new().field_seed_preflight_v1(state,crop_id)
+    if not v3_crop.is_empty():
+        # A returned seed is reused, but actual seed/care expense is charged
+        # once per newly admitted V3 cycle. No seed is granted on load.
+        var care_cost := int(v3_crop["external_seed_or_care_cost_CT"])
+        seed_preflight = {"ok":EconomySystem.new().r24_available_cash(state) >= care_cost,
+            "cost":care_cost,"reason":"insufficient_v3_crop_care_cash"}
     if not bool(seed_preflight.get("ok",false)):
         return {"ok":false,"completed":false,
             "reason":str(seed_preflight.get("reason","invalid_field_seed"))}
@@ -2395,8 +2545,10 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     var wage_cents := -1
     if DiscipleRealmProgressV2.owns_v2_progression(disciple):
         wage_cents = economy.r24_quote_cents(state,disciple,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)))
-    var labor := economy.labor_snapshot(state,disciple,PROF_HERBALISM,
-        maxi(1,int(float(R9_ACTIVE_SECONDS.get(str(crop_id),12))*0.5))) if phased and wage_cents >= 0 else {}
+    var planting_seconds := maxi(1,int(float(v3_crop.get("standard_work",R9_ACTIVE_SECONDS.get(str(crop_id),12)))*0.5))
+    var labor := economy.labor_snapshot(state,disciple,PROF_HERBALISM,planting_seconds) if phased and wage_cents >= 0 else {}
+    if not v3_crop.is_empty() and labor.is_empty():
+        return {"ok":false,"reason":"v3_crop_labor_unavailable"}
     if not labor.is_empty():
         wage_cents = 0
     if not economy.r24_can_admit(state,wage_cents,plant_cost) \
@@ -2421,6 +2573,10 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     var base_crop_yield := int(bulk_crop_plan.get("yield",crop_registry.base_yield(crop_id)))
     var duration := maxi(1, int(ceil(float(base_crop_cycle) * spirit_field_cycle_time_factor(field) / total_speed)))
     var routine_yield := maxi(1, int(round(float(base_crop_yield) * spirit_field_yield_factor(field))))
+    if not v3_crop.is_empty():
+        var v3_adapter = load(V3_DATA_SCRIPT)
+        var yield_roll := _stable_plot_roll(state.seed,str(field.id),"v3-lots:"+str(crop_id),plant_sequence)
+        routine_yield = v3_adapter.crop_lots(v3_crop,field.level,yield_roll)
     var base_crop_xp := crop_registry.base_work_xp(crop_id)
     if not bulk_crop_plan.is_empty():
         # 49 EXP/active hour baseline; one XP receipt after real harvest.
@@ -2453,14 +2609,24 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     }
     if phased:
         var staged: Dictionary = plots[plot_index]
-        var standard_seconds := float(R9_ACTIVE_SECONDS[str(crop_id)])
+        var standard_seconds := float(v3_crop.get("standard_work",R9_ACTIVE_SECONDS[str(crop_id)]))
         staged["r9_phase"] = "plant"
         staged["earned_labor_crop"] = not labor.is_empty()
         staged["labor_contract"] = labor
         staged["r11_reused_seed"] = reuse_seed
         staged["r9_growth_ticks"] = int(R9_GROWTH_TICKS[str(crop_id)])
+        if not v3_crop.is_empty():
+            # Preserve the current real minute scheduler (one tick sowing
+            # and one harvesting); the remaining nominal cycle is growth.
+            # Biological growth alone receives the facility modifier.
+            var f := float(clampi(field.level,1,100)-1)/99.0
+            staged["r9_growth_ticks"] = maxi(1,ceili((float(v3_crop["cycle_minutes"])-2.0)/(1.0+0.5*f)))
+            staged["v3_field_schema"] = 3
+            staged["v3_harvest_seconds"] = maxi(1,int(standard_seconds)-planting_seconds)
+            staged["v3_profession_level"] = clampi(WorkforceSystem.new().profession_level_for_state(state,disciple,PROF_HERBALISM),0,100)
+            staged["production_plan_id"] = "v3:"+str(crop_id)
         staged["r9_plant_wage"] = int(wage_cents/2)
-        staged["r9_plant_xp"] = WorkforceSystem.r24_workload_base_xp(standard_seconds*0.5)*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*gear_xp
+        staged["r9_plant_xp"] = WorkforceSystem.r24_workload_base_xp(float(planting_seconds))*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*gear_xp
         staged["finish_tick"] = state.tick+1
         plots[plot_index] = staged
         duration = 1
@@ -2550,6 +2716,15 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var policy := state.sect.economy_a_policy
     var base_duration := clampi(int(policy.get("resource_duration_ticks",10)),1,1440)
     var selected_resource := mine_selected_ore(producer) if producer.building_type == TYPE_MINE else forest_selected_material(producer)
+    var v3_plan := _v3_material(state,selected_resource)
+    var v3_node: Dictionary = {}
+    if not v3_plan.is_empty():
+        if not _v3_extraction_ready(state,producer,actor,profession_id,v3_plan):
+            return {"ok":false,"reason":"v3_source_stock_gate_or_legacy_job"}
+        v3_node = _v3_extraction_node(producer,str(selected_resource),state.tick)
+        base_duration = int(v3_plan["cycle_minutes"])
+    elif _v3_node_converted(producer,str(selected_resource)):
+        return {"ok":false,"reason":"v3_source_requires_live_paid_production"}
     var deep := selected_resource == R24_DEEP_ORE
     if deep and (not _r24_deep_mine_enabled(state,producer) or not DiscipleRealmProgressV2.owns_v2_progression(actor)):
         return {"ok":false,"reason":"deep_vein_requires_funded_v2_timer"}
@@ -2560,7 +2735,7 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
             return {"ok":false,"reason":"deep_vein_depleted"}
         # R23 active extraction: 120 seconds. Existing timer is one minute/tick.
         base_duration = 2
-    var finite := _r8_ordinary_finite(state,actor,str(selected_resource))
+    var finite := v3_plan.is_empty() and _r8_ordinary_finite(state,actor,str(selected_resource))
     var finite_spec: Dictionary = R8_FINITE_SOURCES.get(str(selected_resource),{}) if finite else {}
     var finite_node: Dictionary = r8_source_node_snapshot(producer,str(selected_resource),state.tick) if finite else {}
     if finite and int(finite_node.get("stock",0)) < int(finite_spec["batch"]):
@@ -2575,7 +2750,7 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var raw_work_duration := maxf(float(definition.get("base_work_duration", 4.0)), 0.1)
     var building_time_factor := _resource_job_duration(producer) / raw_work_duration
     var economy := EconomySystem.new()
-    var wage_cents := economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
+    var wage_cents := 0 if not v3_plan.is_empty() else economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
     if economy.r24_production_quote_required(state,actor):
         if wage_cents < 0:
             return {"ok":false,"reason":"r24_production_quote_unavailable"}
@@ -2583,15 +2758,17 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
             return {"ok":false,"reason":"paid_producer_unavailable"}
     # Use the same authored seconds as the existing XP workload. A finite
     # source's occupation/wait is not another productive second.
-    var active_seconds := int(finite_spec["seconds"]) if finite else base_duration*60
+    var active_seconds := int(v3_plan["standard_work"]) if not v3_plan.is_empty() else (int(finite_spec["seconds"]) if finite else base_duration*60)
     var labor := economy.labor_snapshot(state,actor,profession_id,active_seconds) if wage_cents >= 0 and bulk_plan.is_empty() else {}
     if not labor.is_empty():
         wage_cents = 0
+    if not v3_plan.is_empty() and labor.is_empty():
+        return {"ok":false,"reason":"v3_source_labor_unavailable"}
     if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
         return {"ok":false,"reason":"insufficient_funded_wage"}
     var mentor_wage := -1
     if mentor_id != &"":
-        if not bulk_plan.is_empty() or R24EarnedGear.occupied_job_slots(resource_timer_jobs(producer))+2 > worker_slots(producer):
+        if not v3_plan.is_empty() or not bulk_plan.is_empty() or R24EarnedGear.occupied_job_slots(resource_timer_jobs(producer))+2 > worker_slots(producer):
             return {"ok":false,"reason":"resource_mentor_capacity_or_bulk"}
         mentor_wage = R24EarnedGear.production_mentor_quote(state,producer,actor,mentor_id,profession_id,str(selected_resource),wage_cents)
         if mentor_wage < 0:
@@ -2599,8 +2776,16 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var gear_speed := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_work_speed",wage_cents,deep)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_xp",wage_cents)
     var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed*gear_speed,0.25))))
+    if not v3_plan.is_empty():
+        # V3 facility level raises node capacity/recovery, not a second
+        # extraction speed multiplier. Work/gear speed applied once.
+        duration = maxi(1,ceili(float(base_duration)/clampf(speed*gear_speed,0.25,2.1)))
     # The frozen standard active seconds exclude scheduler rounding and pauses.
     var output_units := mine_ore_batch_units(producer,selected_resource) if producer.building_type == TYPE_MINE else forest_material_batch_units(producer,selected_resource)
+    if not v3_plan.is_empty():
+        # Whole-lot projection for old presentation only. Exact output is
+        # frozen separately and settled to the same Warehouse.
+        output_units = floori(float(v3_plan["units"])/100.0)
     if finite:
         # Fixed physical batch; facility and profession improve service time,
         # not resource creation above the node's actual available stock.
@@ -2614,9 +2799,13 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         # V5.5-D early-phase target ~49 profession EXP/active hour at Lv1.
         xp_snapshot *= 4.9
     elif wage_cents >= 0:
-        var standard_seconds := float(finite_spec["seconds"]) if finite else float(base_duration)*60.0
+        var standard_seconds := float(active_seconds)
         xp_snapshot *= WorkforceSystem.r24_workload_base_xp(standard_seconds)/WorkforceSystem.BASE_WORK_XP
     var data := producer.production_state.duplicate(true)
+    if not v3_plan.is_empty():
+        v3_node["stock_v3"] = int(v3_node["stock_v3"])-int(v3_plan["units"])
+        v3_node["stock"] = floori(float(v3_node["stock_v3"])/100.0)
+        _r8_store_node(data,str(selected_resource),v3_node)
     if finite:
         finite_node["stock"] = int(finite_node["stock"])-output_units
         _r8_store_node(data,str(selected_resource),finite_node)
@@ -2637,6 +2826,10 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         "profession_xp_gain":xp_snapshot,
         "started_tick":state.tick,"finish_tick":state.tick+duration
     }
+    if not v3_plan.is_empty():
+        job["v3_output_units"] = int(v3_plan["units"])
+        job["v3_node_reserved"] = int(v3_plan["units"])
+        job["production_plan_id"] = "v3:"+str(selected_resource)
     if finite:
         job["r8_node_reserved"] = output_units
     if not bulk_plan.is_empty():
@@ -2677,6 +2870,14 @@ func cancel_resource_timer(state: SimulationState, disciple_id: StringName) -> b
                     node["stock"] = mini(R24_DEEP_CAPACITY,int(node["stock"])+R24_DEEP_BATCH)
                     data["r24_deep_node"] = node
                 var resource := str(cancelled.get("resource_id",""))
+                var v3_reserved := int(cancelled.get("v3_node_reserved",0))
+                if v3_reserved > 0 and not state.sect.economy_a_receipts.has("wage:"+str(cancelled.get("job_id",""))):
+                    var exact_node := _v3_extraction_node(building,resource,state.tick)
+                    if exact_node.is_empty() or not _v3_node_converted(building,resource):
+                        return false
+                    exact_node["stock_v3"] = mini(int(exact_node["capacity_v3"]),int(exact_node["stock_v3"])+mini(v3_reserved,int(exact_node["batch_v3"])))
+                    exact_node["stock"] = floori(float(exact_node["stock_v3"])/100.0)
+                    _r8_store_node(data,resource,exact_node)
                 var reserved := int(cancelled.get("r8_node_reserved",0))
                 if reserved > 0 and R8_FINITE_SOURCES.has(resource) and not state.sect.economy_a_receipts.has("wage:"+str(cancelled.get("job_id",""))):
                     var spec: Dictionary = R8_FINITE_SOURCES[resource]
@@ -2763,9 +2964,23 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         if not bool(EconomySystem.new().labor_delivery_preview(state,worker,job_id,labor).get("ok",false)):
             remaining.append(job)
             continue
-        if job_id.is_empty() or units <= 0 or not warehouse.add(state,resource_id,units):
+        var exact_outputs: Dictionary = {}
+        if job.has("v3_output_units"):
+            var adapter = load(V3_DATA_SCRIPT)
+            var authored: Dictionary = adapter.material_plan(resource_id) if adapter != null else {}
+            var exact := int(job.get("v3_output_units",0))
+            if authored.is_empty() or exact <= 0 or exact != int(authored.get("units",0)) or exact != int(job.get("v3_node_reserved",0)) or str(job.get("production_plan_id","")) != "v3:"+str(resource_id) or not _v3_node_converted(building,str(resource_id)) or int(labor.get("seconds",0)) != int(authored.get("standard_work",-1)):
+                remaining.append(job)
+                continue
+            exact_outputs[str(resource_id)] = exact
+        var deposited := false
+        if not job_id.is_empty() and units > 0:
+            deposited = warehouse.add_v3_requirements(state,exact_outputs) if not exact_outputs.is_empty() else warehouse.add(state,resource_id,units)
+        if not deposited:
             remaining.append(job)
             continue
+        if not exact_outputs.is_empty():
+            building.metrics["v3_units_produced"] = int(building.metrics.get("v3_units_produced",0))+int(job["v3_output_units"])
         building.metrics["production_batches"] = int(building.metrics.get("production_batches",0))+1
         building.metrics["units_produced"] = int(building.metrics.get("units_produced",0))+units
         var profession := str(job.get("profession_id",""))
@@ -2777,9 +2992,12 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         worker.metrics["%s_completions" % profession] = int(worker.metrics.get("%s_completions" % profession,0))+1
         state.sect.workforce_event_count += 1
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_production_income(state,worker,job_id,int(job.get("r24_wage_cents",-1)),
-                {"profession":profession,"site_id":str(building.id),"outputs":{str(resource_id):units},
-                "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))},labor)
+            var delivery := {"profession":profession,"site_id":str(building.id),"outputs":{str(resource_id):units},
+                "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))}
+            if not exact_outputs.is_empty():
+                delivery["outputs_v3"] = exact_outputs
+                delivery["unit_schema"] = 3
+            EconomySystem.new().settle_production_income(state,worker,job_id,int(job.get("r24_wage_cents",-1)),delivery,labor)
             if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
                 EconomySystem.new().settle_work_wage(state,mentor,job_id+":mentor",int(job["r24_mentor_wage_cents"]))
                 state.sect.economy_a_receipts["mentor:"+job_id] = {"kind":"mentor_transmission","mentor_id":str(mentor_id),"learner_id":str(worker_id),"profession":profession,"resource_id":str(resource_id),"tick":state.tick}
@@ -3127,6 +3345,11 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
         return false
     var roll := _stable_plot_roll(state.seed, str(field.id), str(plot.get("plot_id", "")), int(plot.get("started_tick", 0)))
     var lucky := lucky_harvest_multiplier(float(plot.get("rare_factor", 1.0)), roll)
+    if int(plot.get("v3_field_schema",0)) == 3:
+        var v3_adapter = load(V3_DATA_SCRIPT)
+        if v3_adapter == null:
+            return false
+        lucky = v3_adapter.crop_bounty(int(plot.get("v3_profession_level",0)),roll)
     var quantity := maxi(int(plot.get("routine_yield", crop_registry.base_yield(crop_id))), 1) * lucky
     var cash_snapshot: Dictionary = plot.get("sx_v55_r12_work",{})
     var wage_job_id := str(plot.get("economy_a_wage_job_id", ""))
@@ -3166,9 +3389,12 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
         state.sect.workforce_event_count += 1
     if state.sect.economy_a_enabled and wage_job_id != "" and state.disciples.has(worker_id):
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_production_income(state, state.disciples[worker_id], wage_job_id,int(plot.get("r24_wage_cents",-1)),
-                {"profession":"herbalism","site_id":str(field.id),"outputs":{str(crop_registry.output_resource_id(crop_id)):quantity},
-                "seed_lt":int(plot.get("paid_spirit_stones",0)),"elapsed_ticks":maxi(0,state.tick-int(plot.get("started_tick",state.tick)))},labor,lucky)
+            var delivery := {"profession":"herbalism","site_id":str(field.id),"outputs":{str(crop_registry.output_resource_id(crop_id)):quantity},
+                "seed_lt":int(plot.get("paid_spirit_stones",0)),"elapsed_ticks":maxi(0,state.tick-int(plot.get("started_tick",state.tick)))}
+            if int(plot.get("v3_field_schema",0)) == 3:
+                delivery["outputs_v3"] = {str(crop_registry.output_resource_id(crop_id)):quantity*100}
+                delivery["unit_schema"] = 3
+            EconomySystem.new().settle_production_income(state,state.disciples[worker_id],wage_job_id,int(plot.get("r24_wage_cents",-1)),delivery,labor,lucky)
         else:
             EconomySystem.new().sx_v55_r12_settle(
                 state,state.disciples[worker_id],wage_job_id,cash_snapshot)
@@ -3292,7 +3518,7 @@ func _normalize_plot(value: Variant, index: int) -> Dictionary:
     if value.has("profession_xp_gain"):
         normalized["profession_xp_gain"] = maxf(float(value.get("profession_xp_gain",0.0)),0.0)
     if str(value.get("r9_phase","")) in ["plant","grow","ready","harvest","propagate"]:
-        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed"]:
+        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed","v3_field_schema","v3_harvest_seconds","v3_profession_level"]:
             if value.has(key):
                 normalized[key] = value[key]
     if bool(value.get("earned_labor_crop",false)):
@@ -3353,7 +3579,12 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
         if worker != null and DiscipleRealmProgressV2.owns_v2_progression(worker):
             wage_cents = economy.r24_quote_cents(state,worker,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)))
         var seed_cost := 0 if _r9_field_enabled(state,data,worker) and _r9_seed_count(data,str(crop_id)) > 0 else crop_registry.cost(crop_id)
-        if wage_cents >= 0 and _r9_field_enabled(state,data,worker) and economy.live_labor_enabled(state,worker):
+        var v3_plan := _v3_material(state,crop_id)
+        if not v3_plan.is_empty():
+            if worker != null and not _v3_producer_ready(state,field,worker,PROF_HERBALISM,v3_plan):
+                continue
+            seed_cost = int(v3_plan["external_seed_or_care_cost_CT"])
+        if wage_cents >= 0 and (_r9_field_enabled(state,data,worker) or not v3_plan.is_empty()) and economy.live_labor_enabled(state,worker):
             wage_cents = 0
         var committed_cost := seed_cost+int((maxi(0,wage_cents)+99)/100)
         if available_cash >= committed_cost:

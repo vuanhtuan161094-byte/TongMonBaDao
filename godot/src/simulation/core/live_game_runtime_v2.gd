@@ -62,6 +62,13 @@ func start(
     if not bool(attached.get("ok",false)):
         return attached
 
+    # Owner-approved V3 is an admission version for new ordinary jobs in
+    # the existing live state. Historical jobs and wallet balances persist.
+    var economy := EconomySystem.new()
+    if economy.live_business_enabled(live_state) and not bool(live_state.sect.economy_a_policy.get("economy_v3_r1_r3",false)):
+        var v3_activation := economy.configure_v1(live_state,"economy_v3_r1_r3",true)
+        if not bool(v3_activation.get("ok",false)):
+            return {"ok":false,"reason":"v3_live_activation_failed","detail":v3_activation}
     owner.durable_path = save_path
     var advanced := owner.update_to(now,max_catch_up_steps)
     if not bool(advanced.get("ok",false)):

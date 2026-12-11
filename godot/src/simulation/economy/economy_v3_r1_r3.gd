@@ -1,7 +1,7 @@
 extends RefCounted
-## V3 R1-R3 source-backed admission adapter. Never activates a recipe or mutates
-## Warehouse, jobs, money, XP, protected gates, prices or Save. All normal live
-## callers keep the current catalogue until the complete unit migration is proven.
+## V3 R1-R3 data/plan helpers. Actual writes remain in the canonical building,
+## Warehouse and economy systems. New jobs freeze their unit version; no
+## reinterpretation of already admitted work or combat effects.
 const ROOT := "res://data/economy/v3_r1_r3/"
 const SCALE := WarehouseSystem.V3_BULK_SCALE
 const MAX_SAFE_STACK := WarehouseSystem.MAX_SAFE_STACK
@@ -161,3 +161,108 @@ static func preflight_v3_warehouse(state: SimulationState, bom: Dictionary) -> D
     result["ok"] = result["blocked"].is_empty() and result["missing_v3"].is_empty() and warehouse.can_consume_v3_requirements(state,bom)
     result["reason"] = "" if bool(result["ok"]) else "v3_stock_or_source_blocked"
     return result
+
+const POLICY_KEY := "economy_v3_r1_r3"
+static var _material_index: Dictionary = {}
+static var _medicine_index: Dictionary = {}
+
+# No new economy, separate wallet or alternate scheduler. Only a real live
+# state which already owns the normal funded-work contract can opt in.
+static func enabled(state: SimulationState) -> bool:
+    return state != null and state.sect.economy_a_enabled and state.sect.p3_7_resources_enabled \
+        and bool(state.sect.economy_a_policy.get(POLICY_KEY,false)) \
+        and bool(state.sect.economy_a_policy.get("r24_funded_jobs",false)) \
+        and not bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false))
+
+static func material_plan(id: StringName) -> Dictionary:
+    if _material_index.is_empty():
+        for row in table("materials"):
+            _material_index[str(row["id"])] = row
+    return Dictionary(_material_index.get(str(id),{})).duplicate(true)
+
+static func recipe_plan(id: StringName, quality: int) -> Dictionary:
+    if _medicine_index.is_empty():
+        for row in table("medicine"):
+            _medicine_index[str(row["id"])] = row
+    return Dictionary(_medicine_index.get("%s:q%d" % [str(id),quality],{})).duplicate(true)
+
+# Legacy read-model demand cover only, NOT a material debit or paid BOM.
+# The exact versioned quantities stay in requirements_v3.
+static func whole_lot_cover(bom: Dictionary) -> Dictionary:
+    var cover: Dictionary = {}
+    for key in bom:
+        var scale := WarehouseSystem.v3_unit_scale(StringName(key))
+        if scale <= 0 or not WarehouseSystem.v3_integer(bom[key],1,MAX_SAFE_STACK):
+            return {}
+        @warning_ignore("integer_division")
+        cover[str(key)] = (int(bom[key])+scale-1)/scale
+    return cover
+
+static func extraction_snapshot(site: BuildingState, material: Dictionary, tick: int, old_spec: Dictionary) -> Dictionary:
+    if site == null or material.is_empty() or not str(material.get("family","")) in ["wood","ore"]:
+        return {}
+    var key := str(material["id"])
+    var level_factor := float(clampi(site.level,1,100)-1)/99.0
+    var batch := int(material["units"])
+    var capacity := batch*(6+floori(6.0*level_factor))
+    var interval := maxi(1,ceili(float(material["regrow_minutes_per_batch"])/(1.0+0.5*level_factor)))
+    var raw: Dictionary = site.production_state.get("r8_source_nodes",{}).get(key,{})
+    var stock := capacity
+    var last := tick
+    if not raw.is_empty():
+        var old_tick := int(raw.get("last_regrow_tick",tick))
+        if old_tick < 0 or old_tick > tick:
+            return {}
+        if int(raw.get("schema",0)) == 3:
+            if not WarehouseSystem.v3_integer(raw.get("stock_v3",-1),0,MAX_SAFE_STACK):
+                return {}
+            stock = mini(capacity,int(raw["stock_v3"]))
+            last = old_tick
+            @warning_ignore("integer_division")
+            var steps: int = (tick-last)/interval
+            stock = mini(capacity,stock+steps*batch)
+            last += steps*interval
+        elif int(raw.get("schema",0)) == 0 and not old_spec.is_empty():
+            # Migrate the existing physical node, never reset a depleted one.
+            if not WarehouseSystem.v3_integer(raw.get("stock",-1),0,int(old_spec["capacity"])):
+                return {}
+            @warning_ignore("integer_division")
+            var old_steps: int = (tick-old_tick)/int(old_spec["interval"])
+            var old_stock := mini(int(old_spec["capacity"]),int(raw["stock"])+old_steps*int(old_spec["regrow"]))
+            stock = mini(capacity,old_stock*SCALE)
+            last = tick
+        else:
+            return {}
+    @warning_ignore("integer_division")
+    var whole: int = stock/SCALE
+    return {"schema":3,"stock_v3":stock,"stock":whole,"capacity_v3":capacity,
+        "batch_v3":batch,"regrow_ticks":interval,"last_regrow_tick":last}
+
+static func crop_lots(material: Dictionary, field_level: int, roll: float) -> int:
+    var f := float(clampi(field_level,1,100)-1)/99.0
+    var exact := float(material.get("units",0))/100.0*(1.0+f)
+    var n := floori(exact)
+    return maxi(1,n+(1 if roll < exact-float(n) else 0))
+
+static func crop_bounty(profession_level: int, roll: float) -> int:
+    var p := float(clampi(profession_level,0,100))/100.0
+    var a := 0.942-0.05*p
+    var b := a+0.048+0.04*p
+    var c := b+0.008+0.01*p
+    return 1 if roll < a else (2 if roll < b else (3 if roll < c else 4))
+
+# No free promotion beyond the paid target. Source-grade purity is not yet
+# present in the canonical stock; use the source design's all-Q1 case (U=0).
+# The frozen schema distinguishes this from historical V5.7 promotion rolls.
+static func medicine_mix(seed: int, job_id: String, count: int, target: int, factor: float) -> Array:
+    if count <= 0 or count > 1000000 or target < 1 or target > 4 or not is_finite(factor) or factor < 0.75 or factor > 2.5:
+        return []
+    var mix: Array = [0,0,0,0]
+    var rng := RandomNumberGenerator.new()
+    rng.seed = (str(seed)+":"+job_id+":v3-medicine").sha256_text().substr(0,8).hex_to_int()
+    for index in range(count):
+        var grade := target
+        if target > 1 and rng.randf() < 0.20/factor:
+            grade -= 1
+        mix[grade-1] = int(mix[grade-1])+1
+    return mix

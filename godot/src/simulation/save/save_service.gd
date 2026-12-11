@@ -357,6 +357,8 @@ func _is_payload_shape_valid(data: Dictionary) -> bool:
     var sect_payload: Dictionary = data["sect"]
     if not WarehouseSystem.v3_wire_valid(sect_payload):
         return false
+    if not _v3_job_wire_valid(data):
+        return false
     if sect_payload.has("equipment_items"):
         var raw_equipment = sect_payload["equipment_items"]
         if not raw_equipment is Dictionary:
@@ -381,6 +383,56 @@ func _is_payload_shape_valid(data: Dictionary) -> bool:
                     return false
                 seen[key] = true
 
+    return true
+
+# Validate newly introduced unit-version fields before normalizers can
+# erase malformed quantities. Legacy jobs have no V3 marker and retain the
+# exact historical loader path. No job is re-admitted or repriced here.
+func _v3_job_wire_valid(data: Dictionary) -> bool:
+    var policy: Variant = data.get("sect",{}).get("economy_a_policy",{})
+    if policy is Dictionary and policy.has("economy_v3_r1_r3") and not policy["economy_v3_r1_r3"] is bool:
+        return false
+    for raw_site in data.get("buildings",[]):
+        if not raw_site is Dictionary:
+            continue
+        var production: Variant = raw_site.get("production_state",{})
+        if not production is Dictionary:
+            continue
+        var nodes: Variant = production.get("r8_source_nodes",{})
+        if nodes is Dictionary:
+            for key in nodes:
+                var node: Variant = nodes[key]
+                if not node is Dictionary or int(node.get("schema",0)) != 3:
+                    continue
+                if WarehouseSystem.v3_unit_scale(StringName(key)) != 100 or not WarehouseSystem.v3_integer(node.get("stock_v3",-1),0,WarehouseSystem.MAX_SAFE_STACK) or not WarehouseSystem.v3_integer(node.get("last_regrow_tick",-1),0,int(data["tick"])):
+                    return false
+        var resource_jobs: Variant = production.get("economy_a_jobs",[])
+        if resource_jobs is Array:
+            for raw_job in resource_jobs:
+                if not raw_job is Dictionary or not raw_job.has("v3_output_units"):
+                    continue
+                var n: Variant = raw_job.get("v3_output_units",0)
+                var id := StringName(raw_job.get("resource_id",""))
+                if WarehouseSystem.v3_unit_scale(id) != 100 or not WarehouseSystem.v3_integer(n,1,WarehouseSystem.MAX_SAFE_STACK) or raw_job.get("v3_node_reserved",0) != n or not nodes is Dictionary or int(nodes.get(str(id),{}).get("schema",0)) != 3:
+                    return false
+        var jobs: Variant = production.get("jobs",[])
+        if jobs is Array:
+            for raw_job in jobs:
+                if not raw_job is Dictionary or not raw_job.has("inputs_v3"):
+                    continue
+                var exact: Variant = raw_job.get("inputs_v3",{})
+                if int(raw_job.get("unit_schema",0)) != 3 or not exact is Dictionary or exact.is_empty():
+                    return false
+                for id in exact:
+                    if WarehouseSystem.v3_unit_scale(StringName(id)) == 0 or not WarehouseSystem.v3_integer(exact[id],1,WarehouseSystem.MAX_SAFE_STACK):
+                        return false
+        var plots: Variant = production.get("plots",[])
+        if plots is Array:
+            for plot in plots:
+                if not plot is Dictionary or int(plot.get("v3_field_schema",0)) != 3:
+                    continue
+                if not WarehouseSystem.v3_integer(plot.get("v3_harvest_seconds",0),1,120) or not WarehouseSystem.v3_integer(plot.get("v3_profession_level",-1),0,100):
+                    return false
     return true
 
 # This tag is reserved by the version-2 wire format, never exposed to state/UI.

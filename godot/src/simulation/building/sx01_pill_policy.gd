@@ -249,7 +249,9 @@ static func funded_demand_plan(state: SimulationState, hall: BuildingState,
                     wage = 0
                 if wage < 0 or not economy.r24_can_admit(state,wage) or bool(warehouse.rule(state,output).get("locked",false)):
                     continue
-                if require_inputs and not warehouse.can_consume_requirements(state,plan.get("requirements",{})):
+                if int(plan.get("unit_schema",0)) == 3 and (int(actor.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(plan.get("prep_realm",1)) or not economy.live_labor_enabled(state,actor)):
+                    continue
+                if require_inputs and not buildings.alchemy_plan_has_inputs(state,plan):
                     continue
                 plan["recipe_id"] = str(recipe)
                 return plan

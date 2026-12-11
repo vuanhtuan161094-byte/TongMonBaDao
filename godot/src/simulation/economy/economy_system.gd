@@ -247,9 +247,20 @@ func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictio
         if not (value is int or value is float) or int(value) != value or int(value) not in [0,25,50,75]:
             return {"ok":false,"reason":"policy_out_of_bounds"}
         policy[key] = int(value)
+    elif key == "economy_v3_r1_r3":
+        if not (value is bool) or not bool(value) or not live_business_enabled(state):
+            return {"ok":false,"reason":"v3_requires_live_funded_economy"}
+        var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+        if adapter == null or adapter.table("materials").size() != 11 or adapter.table("medicine").size() != 48:
+            return {"ok":false,"reason":"v3_authored_tables_unavailable"}
+        if bool(policy.get(key,false)):
+            return {"ok":true,"already_enabled":true,"key":key,"value":true}
+        policy[key] = true
     elif key in ["auto_hp_service","r24_funded_jobs"]:
         if not (value is bool):
             return {"ok":false,"reason":"policy_type"}
+        if key == "r24_funded_jobs" and not bool(value) and bool(policy.get("economy_v3_r1_r3",false)):
+            return {"ok":false,"reason":"v3_exact_job_authority_required"}
         policy[key] = value
     else:
         if not (value is int or value is float) or int(value) != value:
@@ -511,15 +522,34 @@ func settle_production_income(state: SimulationState, worker: DiscipleState, job
     var output_quote_lt := 0
     var input_quote_lt := 0
     var unpriced_output_units := 0
+    var outputs_v3: Dictionary = delivered.get("outputs_v3",{})
+    var inputs_v3: Dictionary = delivered.get("inputs_v3",{})
     for resource in delivered.get("outputs",{}):
+        if outputs_v3.has(str(resource)):
+            continue # whole-lot read projection, not another delivery
         var quantity := maxi(0,int(delivered["outputs"][resource]))
         var price := market_sell_price(StringName(str(resource)),state)
         if price > 0:
             output_quote_lt += quantity*price
         else:
             unpriced_output_units += quantity
+    for resource in outputs_v3:
+        var id := StringName(resource)
+        var scale := WarehouseSystem.v3_unit_scale(id)
+        var amount := maxi(0,int(outputs_v3[resource]))
+        var price := market_sell_price(id,state)
+        if scale > 0 and price > 0:
+            output_quote_lt += floori(float(amount)*float(price)/float(scale))
+        elif scale > 0:
+            unpriced_output_units += ceili(float(amount)/float(scale))
     for resource in delivered.get("inputs",{}):
-        input_quote_lt += maxi(0,int(delivered["inputs"][resource]))*maxi(0,market_purchase_price(state,StringName(str(resource))))
+        if not inputs_v3.has(str(resource)):
+            input_quote_lt += maxi(0,int(delivered["inputs"][resource]))*maxi(0,market_purchase_price(state,StringName(str(resource))))
+    for resource in inputs_v3:
+        var id := StringName(resource)
+        var scale := WarehouseSystem.v3_unit_scale(id)
+        if scale > 0:
+            input_quote_lt += ceili(float(maxi(0,int(inputs_v3[resource])))*float(maxi(0,market_purchase_price(state,id)))/float(scale))
     var receipt := {"kind":"wage","job_id":job_id,"worker_id":str(worker.id),
         "paid":0,"due":0,"tick":state.tick,"delivery":delivered.duplicate(true),
         "output_npc_sell_quote_lt":output_quote_lt,"input_npc_buy_quote_lt":input_quote_lt,"unpriced_output_units":unpriced_output_units,
@@ -1039,6 +1069,16 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                     for item_id in quantities:
                         totals[str(item_id)] = int(totals.get(str(item_id),0))+maxi(0,int(quantities[item_id]))
                     row[category] = totals
+                # Keep exact V3 quantities separate from legacy whole-lot
+                # summaries; neither reference value nor a projection is cash.
+                for category in ["inputs_v3","outputs_v3"]:
+                    var exact: Dictionary = delivery.get(category,{})
+                    if exact.is_empty():
+                        continue
+                    var exact_totals: Dictionary = row.get(category,{})
+                    for item_id in exact:
+                        exact_totals[str(item_id)] = int(exact_totals.get(str(item_id),0))+maxi(0,int(exact[item_id]))
+                    row[category] = exact_totals
                 deliveries[profession] = row
     # New R24 internal study fees are transfers from reserved personal cash,
     # recorded only by the authoritative completed study operation.
@@ -2427,6 +2467,11 @@ func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: i
     state.sect.economy_a_market_stock[str(resource_id)] = merchant_stock+quantity
     state.sect.spirit_stones += earned
     var receipt := {"kind":"market","request_id":request_id,"resource_id":str(resource_id),"quantity":quantity,"unit_price":unit_price,"earned":earned,"day":day,"tick":state.tick,"r24_funded_buyer":bool(quote["r24_funded_buyer"])}
+    if bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)) and WarehouseSystem.v3_unit_scale(resource_id) == WarehouseSystem.V3_BULK_SCALE:
+        # Existing NPC sells complete legacy lots, equivalent to 100 V3
+        # units. A fractional remainder is never sold or rounded upward.
+        receipt["quantity_v3"] = quantity*WarehouseSystem.V3_BULK_SCALE
+        receipt["unit_schema"] = 3
     _split_business_revenue(state,earned,receipt)
     state.sect.economy_a_receipts[receipt_id] = receipt
     state.sect.economy_a_event_count += 1
