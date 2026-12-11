@@ -36,6 +36,7 @@ on:
       - 'tools/wiki/tests/test_game_audit.py'
       # The actual Imperial generators are inputs to the conditional Blender job.
       - 'tools/art/original_world_factory/imperial_review.py'
+      - 'tools/art/original_world_factory/render_field_v9_source.py'
       - 'tools/art/original_world_factory/complete_imperial_native_source.py'
       # Explicit single-skill Blender authoring input, not broad Labs triggers.
       - 'tools/vfx/studio_v2/imperial/masterpiece/render_masterpiece.py'
@@ -1068,5 +1069,68 @@ jobs:
             ${{ runner.temp }}/imperial-worker-packet/worker_packet.json
             ${{ runner.temp }}/imperial-worker-packet/AT13_EIGHT_PROFESSION_CONTACT.jpg
             ${{ runner.temp }}/imperial-worker-packet/active_clips.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  imperial_field_v9:
+    name: Imperial Field V9 / exact Blender source transfer
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-blender]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve immutable R1 source
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
+          run-id: 47763750605
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/field-v9-r1
+      - name: Retrieve completed R1 source registration
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
+          run-id: 47791142987
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/field-v9-r1-living
+      - name: Stage exact owner V9 archive from Drive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/field-v9-fetch"
+          "$RUNNER_TEMP/field-v9-fetch/bin/pip" install --disable-pip-version-check gdown==5.2.0
+          "$RUNNER_TEMP/field-v9-fetch/bin/gdown" 1AQCjD3pS5kNLLsMqXMAzBo-7o-Nfdo5c -O "$RUNNER_TEMP/field-v9.zip"
+          echo "6920a9713901015164245fb77fe90ea7b3391f6a2bb4c05a829f5458f9132464  $RUNNER_TEMP/field-v9.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/field-v9-source" "$RUNNER_TEMP/field-v9-evidence"
+          python3 - "$RUNNER_TEMP/field-v9.zip" "$RUNNER_TEMP/field-v9-source" <<'PY'
+          import sys,zipfile
+          from pathlib import Path
+          target=Path(sys.argv[2]).resolve()
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for info in z.infolist():
+                  dest=(target/info.filename).resolve()
+                  assert dest.is_relative_to(target)
+                  assert (info.external_attr >> 16) & 0o170000 != 0o120000
+              z.extractall(target)
+          PY
+      - name: Render exact V9 geometry and residual R1 layer in Blender
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+          blender --version
+          python3 -m py_compile tools/art/original_world_factory/render_field_v9_source.py
+          blender -b "$RUNNER_TEMP/field-v9-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_field_v9_source.py -- "$RUNNER_TEMP/field-v9-source" "$RUNNER_TEMP/field-v9-r1-living/complete_manifest.json" "$RUNNER_TEMP/field-v9-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imperial-field-v9-blender-${{ github.sha }}
+          path: ${{ runner.temp }}/field-v9-evidence/
           if-no-files-found: warn
           retention-days: 14
