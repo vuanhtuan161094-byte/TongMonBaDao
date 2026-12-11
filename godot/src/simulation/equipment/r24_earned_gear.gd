@@ -3936,7 +3936,142 @@ static func _complete_affix(state: SimulationState, job: Dictionary) -> bool:
 # The existing production + combat policies authorize a bounded self-gear
 # demand. Only personally learned ordinary recipes, empty unlocked nonweapon
 # slots and actual paid work qualify. Do not auto research or mass manufacture.
+# V3 uses the existing forge queue, worker reservation, scheduler clock,
+# warehouse and terminal receipt. The data helper does not create items.
+const V3_PRODUCTION_DATA := "res://src/simulation/economy/economy_v3_r1_r3.gd"
+
+static func v3_production_active(state: SimulationState) -> bool:
+    return enabled(state) and bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)) and EconomySystem.new().live_business_enabled(state)
+
+static func v3_refinement_candidate(state: SimulationState, worker: DiscipleState) -> String:
+    if not v3_production_active(state) or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or not _available(state,worker):
+        return ""
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or worker.work_group_id != site.worker_group_id or not buildings.active_worker_ids(state,site).has(worker.id) or occupied_job_slots(site.production_state.get("jobs",[])) >= buildings.worker_slots(site):
+        return ""
+    var hall := buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    if hall == null or not bool(state.sect.sx01_pill_policy.get("auto_production",false)) or str(state.sect.sx01_pill_policy.get("recipe_mode","")) != "fixed":
+        return ""
+    var demand := buildings.v3_alchemy_requirements(state,hall)
+    var adapter = load(V3_PRODUCTION_DATA)
+    if adapter == null:
+        return ""
+    var wh := WarehouseSystem.new()
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+    for id in demand:
+        if ResourceRegistry.v3_refined_base(StringName(id)).is_empty():
+            continue
+        var pending := 0
+        for job in site.production_state.get("jobs",[]):
+            if str(job.get("kind","")) == "v3_refine_material" and str(job.get("template_id","")) == str(id):
+                pending += int(job.get("v3_output_units",0))
+        if wh.v3_available_quantity(state,StringName(id))+pending >= int(demand[id]):
+            continue
+        if bool(wh.rule(state,StringName(id)).get("locked",false)):
+            continue
+        var plan: Dictionary = adapter.refinement_plan(StringName(id))
+        if not plan.is_empty() and site.level >= int(plan["facility_level"]) and level >= int(plan["profession_min"]) and realm(worker) >= int(plan["prep_realm"]) and wh.can_consume_v3_requirements(state,plan["inputs_v3"]):
+            return str(id)
+    return ""
+
+static func _v3_start_production(state: SimulationState, worker_id: StringName, template_id: String, grade: int, material: bool) -> Dictionary:
+    if not v3_production_active(state):
+        return {"ok":false,"reason":"v3_forge_inactive"}
+    var worker: DiscipleState = state.disciples.get(worker_id)
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or not _available(state,worker) or worker.work_group_id != site.worker_group_id or not buildings.active_worker_ids(state,site).has(worker_id):
+        return {"ok":false,"reason":"no_eligible_forge_worker"}
+    var data := site.production_state.duplicate(true)
+    var jobs: Array = data.get("jobs",[])
+    if occupied_job_slots(jobs) >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"forge_station_full"}
+    for pending in jobs:
+        if str(pending.get("kind","")) == "upgrade":
+            return {"ok":false,"reason":"forge_upgrade_pending"}
+    var adapter = load(V3_PRODUCTION_DATA)
+    if adapter == null:
+        return {"ok":false,"reason":"v3_source_data_missing"}
+    var wh := WarehouseSystem.new()
+    var plan: Dictionary = {}
+    if material:
+        plan = adapter.refinement_plan(StringName(template_id))
+    else:
+        var row := definition(template_id)
+        if row.is_empty() or not data.get("blueprints",{}).has(template_id) or not data.get("learned",{}).get(str(worker_id),{}).has(template_id):
+            return {"ok":false,"reason":"blueprint_not_learned"}
+        if grade < 1 or grade > 4:
+            return {"ok":false,"reason":"v3_Q5_Q6_rare_source_hold"}
+        plan = adapter.gear_admission(state,template_id,grade)
+        if grade == 1 and (plan.is_empty() or not wh.can_consume_v3_requirements(state,plan.get("inputs_v3",{}))):
+            var alternate: Dictionary = adapter.gear_admission(state,template_id,1,true)
+            if not alternate.is_empty() and bool(alternate.get("fiber_alternative",false)) and wh.can_consume_v3_requirements(state,alternate.get("inputs_v3",{})):
+                plan = alternate
+    if plan.is_empty():
+        return {"ok":false,"reason":"v3_forge_recipe_or_source_missing"}
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+    if site.level < int(plan["facility_level"]) or level < int(plan["profession_min"]) or realm(worker) < int(plan["prep_realm"]):
+        return {"ok":false,"reason":"v3_forge_level_profession_or_realm_required",
+            "required_level":int(plan["facility_level"]),"required_profession":int(plan["profession_min"]),"required_realm":int(plan["prep_realm"])}
+    var economy := EconomySystem.new()
+    var standard := int(plan["standard_work"])
+    var contract := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,standard,not material,0)
+    if contract.is_empty() or not economy.r24_can_admit(state,0):
+        return {"ok":false,"reason":"v3_forge_labor_unavailable"}
+    var sequence := int(data.get("sequence",0))+1
+    var id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    if data.get("settled_jobs",{}).has(id) or state.sect.economy_a_receipts.has("wage:"+id):
+        return {"ok":false,"reason":"forge_job_sequence_conflict"}
+    var exact: Dictionary = plan["inputs_v3"].duplicate(true)
+    if not wh.consume_v3_requirements(state,exact):
+        return {"ok":false,"reason":"insufficient_or_reserved_v3_inputs","requirements_v3":exact}
+    var speed := clampf(ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed"),0.25,2.1)
+    var duration := maxi(1,ceili(float(plan["cycle_minutes"])/speed))
+    var xp := WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING,WorkforceSystem.r24_workload_base_xp(float(standard)))*forge_gear_factor(state,worker,"profession_xp")
+    var job := {"job_id":id,"worker_id":str(worker_id),"kind":"v3_refine_material" if material else "craft",
+        "template_id":template_id,"item_id":"","target":0,"distribution":"v3_q%d"%grade,
+        "inputs":{},"inputs_v3":exact,"unit_schema":3,"quality_schema":QUALITY_SCHEMA,
+        "v3_grade":grade,"v3_fiber_alternative":bool(plan.get("fiber_alternative",false)),
+        "started_tick":state.tick,"finish_tick":state.tick+duration,"r24_wage_cents":0,
+        "fee":0,"forge_xp":xp,"mentor_id":"","labor_contract":contract,"item_snapshots":{}}
+    if material:
+        job["v3_output_units"] = int(plan["output_v3"])
+    else:
+        # Salvage remains conservative in legacy whole lots; exact paid
+        # inputs are retained separately. Never return unspent raw material.
+        job["paid_base_bom"] = _admitted_base_bom(_salvage_basis(template_id),adapter.whole_lot_floor(exact))
+    _init_work_clock(job)
+    job["work_has_passive"] = false
+    jobs.append(job)
+    data["jobs"] = jobs
+    data["sequence"] = sequence
+    site.production_state = data
+    worker.current_action = &"HOLD"
+    state.building_event_count += 1
+    return {"ok":true,"job_id":id,"finish_tick":job["finish_tick"],"requirements_v3":exact,"quality":grade}
+
+static func _v3_frozen_job_valid(job: Dictionary) -> bool:
+    if int(job.get("unit_schema",0)) != 3:
+        return not job.has("inputs_v3") and str(job.get("kind","")) != "v3_refine_material"
+    var adapter = load(V3_PRODUCTION_DATA)
+    if adapter == null or not job.get("inputs",{}).is_empty() or int(job.get("r24_wage_cents",-1)) != 0 or not str(job.get("mentor_id","")).is_empty() or int(job.get("fee",-1)) != 0:
+        return false
+    var contract: Dictionary = job.get("labor_contract",{})
+    if str(contract.get("profession","")) != "forging" or str(contract.get("worker_id","")) != str(job.get("worker_id","")):
+        return false
+    if str(job.get("kind","")) == "v3_refine_material":
+        var plan: Dictionary = adapter.refinement_plan(StringName(job.get("template_id","")))
+        return not plan.is_empty() and int(job.get("v3_output_units",0)) == int(plan["output_v3"]) and int(contract.get("seconds",0)) == int(plan["standard_work"]) and not bool(contract.get("premium",false)) and persisted_values_match(job.get("inputs_v3",{}),plan["inputs_v3"])
+    if str(job.get("kind","")) != "craft" or not bool(contract.get("premium",false)) or not adapter.frozen_gear_matches(job):
+        return false
+    var basis := _admitted_base_bom(_salvage_basis(str(job["template_id"])),adapter.whole_lot_floor(job["inputs_v3"]))
+    return persisted_values_match(basis,job.get("paid_base_bom",{}))
+
 static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) -> String:
+    var refine_candidate := v3_refinement_candidate(state,worker)
+    if not refine_candidate.is_empty():
+        return refine_candidate
     if not enabled(state) or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT or not _available(state,worker):
         return ""
     var buildings := BuildingSystem.new()
@@ -4005,13 +4140,25 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
             for material in row["bom"]:
                 if str(material).begins_with("tmb.monster.material."):
                     required = maxi(30,required)
-        if site.level < required or realm(worker) < int(row["realm"]) or not warehouse.can_consume_requirements(state,row["bom"]):
+        var v3_exact := false
+        var inputs_ready := warehouse.can_consume_requirements(state,row["bom"])
+        if v3_production_active(state):
+            var adapter = load(V3_PRODUCTION_DATA)
+            var v3_row: Dictionary = adapter.gear_row(id) if adapter != null else {}
+            if not v3_row.is_empty():
+                v3_exact = true
+                var plan: Dictionary = adapter.gear_admission(state,id,1)
+                if plan.is_empty() or not warehouse.can_consume_v3_requirements(state,plan.get("inputs_v3",{})):
+                    plan = adapter.gear_admission(state,id,1,true)
+                inputs_ready = not plan.is_empty() and warehouse.can_consume_v3_requirements(state,plan.get("inputs_v3",{})) and level >= int(plan["profession_min"]) and realm(worker) >= int(plan["prep_realm"])
+                required = int(plan.get("facility_level",required))
+        if site.level < required or (not v3_exact and realm(worker) < int(row["realm"])) or not inputs_ready:
             continue
         if live_demand:
             # Actual solvent customer demand, not the craftsman's own slots.
             # Price the highest basic grade to avoid an unaffordable roll.
             var demanded := false
-            var maximum_price := EconomySystem.merchant_gear_grade_quote(int(row.get("value",0)),3)
+            var maximum_price := EconomySystem.merchant_gear_grade_quote(int(row.get("value",0)),1 if v3_exact else 3)
             for raw_customer in customers:
                 var customer: DiscipleState = raw_customer
                 if realm(customer) < int(row["realm"]) or bool(customer.locked_equipment_slots.get(slot,false)) or not str(customer.equipped_items.get(slot,"")).is_empty() or not economy.merchant_auto_investment_can_spend(state,customer,maximum_price,"merchant-demand:"+id):
@@ -4122,6 +4269,19 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
     return {"ok":false,"reason":"personal_enhancement_no_funded_order"}
 
 static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"", enhancement_packs: int = 1, enhancement_protected: bool = false) -> Dictionary:
+    if v3_production_active(state):
+        if kind in ["craft","v3_refine_material"] and not ResourceRegistry.v3_refined_base(StringName(template_id)).is_empty():
+            return _v3_start_production(state,worker_id,template_id,0,true)
+        if kind == "craft":
+            var adapter = load(V3_PRODUCTION_DATA)
+            var v3_row: Dictionary = adapter.gear_row(template_id) if adapter != null else {}
+            if not v3_row.is_empty():
+                var grade := 1 if distribution == "basic" else (4 if distribution == "specialized" else (int(distribution.trim_prefix("v3_q")) if distribution.begins_with("v3_q") else 0))
+                if mentor_id != &"":
+                    return {"ok":false,"reason":"v3_forge_mentor_not_supported"}
+                return _v3_start_production(state,worker_id,template_id,grade,false)
+            if distribution.begins_with("v3_q"):
+                return {"ok":false,"reason":"v3_only_R1_R3"}
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"forge_not_enabled"}
     var worker: DiscipleState = state.disciples[worker_id]
@@ -4137,6 +4297,13 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         for material in row["bom"]:
             if str(material).begins_with("tmb.monster.material."):
                 minimum_level = maxi(30,minimum_level)
+    if v3_production_active(state) and kind in ["research","learn"]:
+        var adapter = load(V3_PRODUCTION_DATA)
+        var v3_row: Dictionary = adapter.gear_row(template_id) if adapter != null else {}
+        if not v3_row.is_empty():
+            minimum_level = int(v3_row["grade_variants"][0]["facility_level"])
+            if realm(worker) < maxi(1,int(v3_row["realm"])-1):
+                return {"ok":false,"reason":"v3_blueprint_preparation_realm"}
     if site.level < minimum_level:
         return {"ok":false,"reason":"forge_level_required","required_level":minimum_level}
     var data := site.production_state.duplicate(true)
@@ -4479,11 +4646,14 @@ static func cancel_order_quote(state: SimulationState, job_id: String) -> Dictio
             return {"ok":false,"reason":"forge_cancel_payee_unavailable"}
         var returned: Dictionary = job.get("inputs",{}).duplicate(true) if unstarted else {}
         var warehouse := WarehouseSystem.new()
+        var exact_return: Dictionary = job.get("inputs_v3",{}).duplicate(true) if unstarted and int(job.get("unit_schema",0)) == 3 else {}
+        if not exact_return.is_empty() and not bool(warehouse._v3_changes(state,exact_return,false).get("ok",false)):
+            return {"ok":false,"reason":"forge_cancel_exact_return_capacity"}
         for material in returned:
             if int(returned[material]) > WarehouseSystem.MAX_SAFE_STACK-warehouse.quantity(state,StringName(material)):
                 return {"ok":false,"reason":"forge_cancel_return_capacity"}
         return {"ok":true,"job_id":job_id,"job":job.duplicate(true),"tick":state.tick,
-            "items":returned,"fee_refund":0,"wage_due_cents":due,"payee_id":payee_id,
+            "items":returned,"items_v3":exact_return,"fee_refund":0,"wage_due_cents":due,"payee_id":payee_id,
             "wage_released_cents":maxi(0,int(job.get("r24_wage_cents",-1))-due),"personal_refund":personal_refund}
     return {"ok":false,"reason":"forge_job_missing"}
 
@@ -4495,11 +4665,16 @@ static func cancel_order(state: SimulationState, job_id: String, confirmed: Dict
         return {"ok":false,"reason":"forge_cancel_confirmation_required_or_stale"}
     var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     var before := state.sect.warehouse_resources.duplicate(true)
+    var before_parts := state.sect.warehouse_bulk_remainders.duplicate(true)
     var events := state.sect.warehouse_event_count
     var warehouse := WarehouseSystem.new()
+    var exact_return: Dictionary = quote.get("items_v3",{})
+    if not exact_return.is_empty() and not warehouse.add_v3_requirements(state,exact_return):
+        return {"ok":false,"reason":"forge_cancel_exact_return_failed"}
     for material in quote["items"]:
         if not warehouse.add(state,StringName(material),int(quote["items"][material])):
             state.sect.warehouse_resources = before
+            state.sect.warehouse_bulk_remainders = before_parts
             state.sect.warehouse_event_count = events
             return {"ok":false,"reason":"forge_cancel_return_failed"}
     var data := site.production_state.duplicate(true)
@@ -4518,6 +4693,7 @@ static func cancel_order(state: SimulationState, job_id: String, confirmed: Dict
             wage_result = economy.settle_work_wage(state,payee,job_id,int(quote["wage_due_cents"]),delivery)
         if not bool(wage_result.get("ok",false)) or bool(wage_result.get("already_settled",false)):
             state.sect.warehouse_resources = before
+            state.sect.warehouse_bulk_remainders = before_parts
             state.sect.warehouse_event_count = events
             return {"ok":false,"reason":"forge_cancel_wage_settlement_failed"}
     var refund := int(quote.get("personal_refund",0))
@@ -4533,6 +4709,8 @@ static func cancel_order(state: SimulationState, job_id: String, confirmed: Dict
     var settled: Dictionary = data.get("settled_jobs",{})
     settled[job_id] = {"status":"cancelled","kind":str(job["kind"]),"worker_id":str(job["worker_id"]),
         "tick":state.tick,"returned":quote["items"].duplicate(true),"fee_refund":0,"wage_due_cents":int(quote["wage_due_cents"]),"payee_id":str(quote["payee_id"])}
+    if not exact_return.is_empty():
+        settled[job_id]["returned_v3"] = exact_return.duplicate(true)
     if job.has("handoffs"):
         settled[job_id]["handoffs"] = job["handoffs"].duplicate(true)
         settled[job_id]["original_wage_cents"] = int(job["original_wage_cents"])
@@ -4599,6 +4777,8 @@ static func paid_reassignment_quote(state: SimulationState, job_id: String, repl
             if not persisted_values_match(state.sect.equipment_items.get(str(reserved_id),{}),job["item_snapshots"][reserved_id]):
                 return {"ok":false,"reason":"forge_handoff_item_snapshot_conflict"}
         var kind := str(job["kind"])
+        if int(job.get("unit_schema",0)) == 3:
+            return {"ok":false,"reason":"v3_forge_handoff_exact_contract_required"}
         if kind not in ["enhance_crystal","enhance_ward","craft"] or not str(job.get("mentor_id","")).is_empty() or int(job.get("r24_wage_cents",-1)) < 0 or not state.sect.economy_a_enabled or int(job.get("work_last_tick",-1)) != state.tick:
             return {"ok":false,"reason":"forge_handoff_specialized_quote_required"}
         if not _valid_handoff_history(state,job):
@@ -4859,8 +5039,10 @@ static func validate_transaction_state(state: SimulationState) -> String:
                 return "forge_job_identity_or_timer:"+id
             if id != "r24-forge-build:"+str(site.id) and (not id.begins_with(prefix) or not id.trim_prefix(prefix).is_valid_int() or int(id.trim_prefix(prefix)) <= 0 or int(id.trim_prefix(prefix)) > sequence):
                 return "forge_job_sequence:"+id
-            if kind not in ["build","upgrade","research","learn","rare_learn","craft","enhance","enhance_crystal","enhance_ward","promote","ascend","transfer","reroll","refine","inscribe","artifact_research","artifact_learn","artifact_craft","artifact_refine","artifact_attune","talisman_research","talisman_learn","talisman_craft","talisman_attune","formation_setup"]:
+            if kind not in ["build","upgrade","research","learn","rare_learn","craft","enhance","enhance_crystal","enhance_ward","promote","ascend","transfer","reroll","refine","inscribe","artifact_research","artifact_learn","artifact_craft","artifact_refine","artifact_attune","talisman_research","talisman_learn","talisman_craft","talisman_attune","formation_setup","v3_refine_material"]:
                 return "forge_job_kind:"+id
+            if not _v3_frozen_job_valid(job):
+                return "forge_v3_exact_contract:"+id
             if int(job.get("r24_wage_cents",-1)) < -1 or int(job.get("fee",0)) < 0 or not job.get("inputs",{}) is Dictionary:
                 return "forge_job_payment:"+id
             var registry := ResourceRegistry.new()
@@ -4968,7 +5150,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             continue
         if settled.has(identity):
             continue
-        if not _valid_handoff_history(state,job) or not _special_snapshot_matches(data,job):
+        if not _valid_handoff_history(state,job) or not _special_snapshot_matches(data,job) or not _v3_frozen_job_valid(job):
             job["blocked_reason"] = "transaction_snapshot_or_handoff_conflict"
             remaining.append(job)
             continue
@@ -5018,8 +5200,11 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         var income_contract: Dictionary = job.get("labor_contract",{})
         var income_quality := 1
         if not income_contract.is_empty() and kind == "craft":
-            var quality_roll := craft_quality_roll(state.seed,job_id,float(job.get("craft_quality_factor",0.0)))
-            income_quality = new_grade(quality_roll,str(job["distribution"]))
+            if int(job.get("unit_schema",0)) == 3:
+                income_quality = int(job["v3_grade"])
+            else:
+                var quality_roll := craft_quality_roll(state.seed,job_id,float(job.get("craft_quality_factor",0.0)))
+                income_quality = new_grade(quality_roll,str(job["distribution"]))
         if not bool(EconomySystem.new().labor_delivery_preview(state,worker,job_id,income_contract,income_quality).get("ok",false)):
             job["blocked_reason"] = "labor_income_delivery_blocked"
             remaining.append(job)
@@ -5050,6 +5235,10 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 continue
         elif kind.begins_with("artifact_"):
             if not complete_artifact_order(state,data,job,worker):
+                remaining.append(job)
+                continue
+        elif kind == "v3_refine_material":
+            if not WarehouseSystem.new().add_v3_requirements(state,{template_id:int(job["v3_output_units"])}):
                 remaining.append(job)
                 continue
         elif row.is_empty():
@@ -5099,13 +5288,15 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 continue
             if not state.sect.equipment_items.has(id):
                 var six := int(job.get("quality_schema",0)) == QUALITY_SCHEMA
-                if six:
+                if int(job.get("unit_schema",0)) == 3:
+                    grade = int(job["v3_grade"])
+                elif six:
                     grade = new_grade(roll,str(job["distribution"]))
                 var delivered := make_earned_item(template_id,grade,id,"craft",job_id,str(state.seed)+":"+job_id,six)
                 if delivered.is_empty() or (not six and not migrate_quality(delivered)):
                     remaining.append(job)
                     continue
-                delivered["r24_paid_base_bom"] = _admitted_base_bom(job.get("paid_base_bom",{}),job.get("inputs",{}))
+                delivered["r24_paid_base_bom"] = job["paid_base_bom"].duplicate(true) if int(job.get("unit_schema",0)) == 3 else _admitted_base_bom(job.get("paid_base_bom",{}),job.get("inputs",{}))
                 delivered["r24_paid_base_bom_receipt"] = job_id
                 state.sect.equipment_items[id] = delivered
                 state.sect.equipment_event_count += 1
@@ -5202,6 +5393,11 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             mentor.current_action = &"EVALUATE"
         if int(job.get("r24_wage_cents",-1)) >= 0:
             var delivery := {"kind":"forge_completed","order_kind":kind,"template_id":template_id,"site_id":str(site.id),"elapsed_ticks":int(job.get("work_done_ticks",0)),"inputs":job.get("inputs",{}).duplicate(true)}
+            if int(job.get("unit_schema",0)) == 3:
+                delivery["inputs_v3"] = job["inputs_v3"].duplicate(true)
+                delivery["unit_schema"] = 3
+                if kind == "v3_refine_material":
+                    delivery["outputs_v3"] = {template_id:int(job["v3_output_units"])}
             if not income_contract.is_empty():
                 delivery["profession"] = str(income_contract["profession"])
                 if kind == "craft":
@@ -5223,7 +5419,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         if kind == "formation_setup":
             var setup_xp := life_profession_xp(state,worker,"formation",float(job.get("formation_xp",0.0)),int(job.get("started_tick",-1)),data,str(site.id))
             worker.profession_xp["formation"] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORMATION)+setup_xp
-        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine","artifact_craft","artifact_refine"] and float(job.get("forge_xp",0.0)) > 0.0:
+        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine","artifact_craft","artifact_refine","v3_refine_material"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             var forge_xp := float(job["forge_xp"])
             if int(job.get("r24_wage_cents",-1)) >= 0:
@@ -5232,6 +5428,14 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         var settlement := {"status":"completed","kind":kind,"worker_id":str(worker_id),"tick":state.tick}
         if kind == "talisman_craft":
             settlement["template_id"] = template_id
+        if int(job.get("unit_schema",0)) == 3:
+            settlement["unit_schema"] = 3
+            settlement["inputs_v3"] = job["inputs_v3"].duplicate(true)
+            settlement["template_id"] = template_id
+            if kind == "v3_refine_material":
+                settlement["outputs_v3"] = {template_id:int(job["v3_output_units"])}
+            else:
+                settlement["v3_grade"] = int(job["v3_grade"])
         if job.has("handoffs"):
             settlement["handoffs"] = job["handoffs"].duplicate(true)
             settlement["original_wage_cents"] = int(job["original_wage_cents"])

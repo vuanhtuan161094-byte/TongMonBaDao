@@ -7181,7 +7181,29 @@ func _build_r24_forge_controls() -> void:
             continue
         item_picker.add_item("R%d · %s · %s +%d"%[int(R24EarnedGear.definition(str(item["recipe_id"])).get("realm",0)),str(item["name"]),equipment_system.quality_name(StringName(item["quality"])),int(item.get("r24_enhancement",0))])
         item_picker.set_item_metadata(item_picker.item_count-1,str(raw_id))
-    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 3–5"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 4–6"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]:
+    var v3_active := R24EarnedGear.v3_production_active(state)
+    var v3_adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd") if v3_active else null
+    if v3_adapter != null:
+        var refine_picker := OptionButton.new()
+        var wh := WarehouseSystem.new()
+        for base in ResourceRegistry.V3_REFINED_BASES:
+            var refined := "refined:"+str(base)
+            var plan: Dictionary = v3_adapter.refinement_plan(StringName(refined))
+            if plan.is_empty() or site.level < int(plan["facility_level"]):
+                continue
+            refine_picker.add_item("%s · có %d · cần 200 thô"%[ResourceRegistry.new().display_name(StringName(refined)),wh.v3_quantity(state,StringName(refined))])
+            refine_picker.set_item_metadata(refine_picker.item_count-1,refined)
+        building_management_container.add_child(refine_picker)
+        var refine_button := Button.new()
+        refine_button.text = "Tinh luyện ×100 · 2 phút · 30 công"
+        refine_button.disabled = worker_picker.item_count == 0 or refine_picker.item_count == 0 or not _runtime_ui_write_ready()
+        refine_button.pressed.connect(Callable(self,"_r24_forge_action").bind("v3_refine_material",worker_picker,refine_picker,null))
+        building_management_container.add_child(refine_button)
+    var forge_actions := [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn thường / V3 Q1" if v3_active else "Rèn phẩm 1–3"],["specialized","Rèn phẩm 3–5 (R4+) / V3 Q4" if v3_active else "Rèn phẩm 3–5"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 4–6 (R4+)" if v3_active else "Rèn phẩm 4–6"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]
+    if v3_adapter != null:
+        for grade in range(2,5):
+            forge_actions.append(["v3_q%d"%grade,"Rèn V3 Q%d · R1–R3"%grade])
+    for pair in forge_actions:
         var action := Button.new()
         action.text = str(pair[1])
         action.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready() or (str(pair[0]) != "upgrade" and recipe_picker.item_count == 0) or (str(pair[0]) == "specialized" and site.level < 20) or (str(pair[0]) in ["rare_learn","chase"] and site.level < 75)
@@ -7711,7 +7733,8 @@ func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker:
         result = R24EarnedGear.start_order(state,worker_id,str(item.get("recipe_id","")),kind,item_id,"basic",&"",enhancement_packs,enhancement_protected)
     elif recipe_picker != null and recipe_picker.selected >= 0:
         var template_id := str(recipe_picker.get_item_metadata(recipe_picker.selected))
-        result = R24EarnedGear.start_order(state,worker_id,template_id,"craft" if kind in ["specialized","chase"] else kind,"",kind if kind in ["specialized","chase"] else "basic")
+        var graded := kind in ["specialized","chase"] or kind.begins_with("v3_q")
+        result = R24EarnedGear.start_order(state,worker_id,template_id,"craft" if graded else kind,"",kind if graded else "basic")
     building_management_feedback = "Đã nhận công việc · hoàn thành dự kiến phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason","missing_selection"))
     if bool(result.get("ok",false)):
         building_management_feedback += await _persist_ui_action_feedback()
@@ -8697,16 +8720,21 @@ func _build_alchemy_management() -> void:
     if not MedicineCatalogueV2.parse_recipe(selected_recipe).is_empty():
         _add_management_section_label("PHẨM ĐAN · CHỌN Q1–Q4 CHO MẺ MỚI")
         var current_grade := int(hall.production_state.get("v57_selected_quality",0))
+        var v3_adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd") if bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)) else null
         for grade in range(1,5):
             var pick := Button.new()
             pick.name = "V57AlchemyQuality_Q%d" % grade
             pick.text = ("✓ " if current_grade == grade else "")+"Q%d" % grade
             pick.custom_minimum_size = Vector2(92,30)
-            pick.disabled = hall.level < int(BuildingSystem.V57_QUALITY_HALL_LEVEL[grade-1])
-            pick.tooltip_text = "Phẩm Q%d cần Điện Lv%d, nghề Lv%d và nguyên liệu xúc tác thật trong Kho." % [
-                grade,int(BuildingSystem.V57_QUALITY_HALL_LEVEL[grade-1]),
-                int(BuildingSystem.V57_QUALITY_PROF_LEVEL[grade-1])
-            ]
+            var required_hall := int(BuildingSystem.V57_QUALITY_HALL_LEVEL[grade-1])
+            var required_prof := int(BuildingSystem.V57_QUALITY_PROF_LEVEL[grade-1])
+            var v3_row: Dictionary = v3_adapter.recipe_plan(selected_recipe,grade) if v3_adapter != null else {}
+            if not v3_row.is_empty():
+                var registry := AlchemyRecipeRegistry.new()
+                required_hall = maxi(registry.required_hall_level(selected_recipe),int(v3_row["facility_level"]))
+                required_prof = maxi(registry.required_profession_level(selected_recipe),int(v3_row["profession_min"]))
+            pick.disabled = hall.level < required_hall
+            pick.tooltip_text = "Phẩm Q%d cần Điện Lv%d, nghề Lv%d và nguyên liệu xúc tác thật trong Kho." % [grade,required_hall,required_prof]
             pick.pressed.connect(Callable(self,"_v57_alchemy_quality_from_ui").bind(hall.id,grade))
             building_management_container.add_child(pick)
     for pill_key in ["target_hoi_xuan_dan", "target_tu_khi_dan"]:

@@ -9,6 +9,13 @@ extends RefCounted
 static func routes_for_ingredient(resource_id: StringName) -> Dictionary:
     if not ResourceRegistry.new().has(resource_id):
         return {"ok":false,"reason":"unknown_ingredient"}
+    var refined_base := ResourceRegistry.v3_refined_base(resource_id)
+    if not refined_base.is_empty():
+        var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+        var plan: Dictionary = adapter.refinement_plan(resource_id) if adapter != null else {}
+        if plan.is_empty():
+            return {"ok":false,"reason":"refinement_source_missing"}
+        return {"ok":true,"ingredient_id":str(resource_id),"refinement":[{"kind":"forge_refinement","raw_id":refined_base,"inputs_v3":plan["inputs_v3"],"output_v3":plan["output_v3"],"standard_work":plan["standard_work"],"cycle_minutes":plan["cycle_minutes"],"facility_level":plan["facility_level"]}]}
     var crop_sources: Array[Dictionary] = []
     var crop_registry := SpiritCropRegistry.new()
     for crop_id in crop_registry.all_crop_ids():
@@ -149,7 +156,7 @@ static func routes_for_requirements(requirements: Dictionary) -> Dictionary:
             return source
         if source.get("spirit_fields",[]).is_empty() and source.get("mines",[]).is_empty() \
                 and source.get("forests",[]).is_empty() and source.get("npc_markets",[]).is_empty() \
-                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty() and source.get("regional_expeditions",[]).is_empty():
+                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty() and source.get("regional_expeditions",[]).is_empty() and source.get("refinement",[]).is_empty():
             return {"ok":false,"reason":"ingredient_without_authored_source","ingredient_id":str(raw_id)}
         inputs.append({"ingredient_id":str(raw_id),"quantity":int(requirements[raw_id]),
             "source":source})
@@ -165,6 +172,8 @@ static func guidance_text(recipe_id: StringName) -> String:
         var row: Dictionary = raw_row
         var source: Dictionary = row.get("source",{})
         var choices: Array[String] = []
+        for processed in source.get("refinement",[]):
+            choices.append("Luyện Khí Điện Lv%d: %s 200 → 100 tinh luyện; 30 công / 2 phút" % [int(processed["facility_level"]),resources.display_name(StringName(processed["raw_id"]))])
         for crop in source.get("spirit_fields",[]):
             choices.append("Linh Điền Lv%d" % int(crop.get("field_level",1)))
         for mine in source.get("mines",[]):

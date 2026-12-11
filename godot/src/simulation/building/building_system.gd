@@ -1789,7 +1789,7 @@ func set_alchemy_quality(state: SimulationState, hall_id: StringName, quality: i
     if quality > 0 and MedicineCatalogueV2.parse_recipe(recipe).is_empty():
         return {"ok":false,"reason":"quality_requires_graded_recipe"}
     var required_quality_level := int(V57_QUALITY_HALL_LEVEL[maxi(0,quality-1)])
-    if _v3_active(state) and quality in [1,2]:
+    if _v3_active(state) and quality in [1,2,3,4]:
         var adapter = load(V3_DATA_SCRIPT)
         var v3: Dictionary = adapter.recipe_plan(recipe,quality) if adapter != null else {}
         if not v3.is_empty():
@@ -1835,8 +1835,19 @@ func alchemy_plan_has_inputs(state: SimulationState, plan: Dictionary) -> bool:
         return warehouse.can_consume_v3_requirements(state,plan.get("requirements_v3",{}))
     return warehouse.can_consume_requirements(state,plan.get("requirements",{}))
 
+func v3_alchemy_requirements(state: SimulationState, hall: BuildingState) -> Dictionary:
+    if hall == null or not _v3_active(state) or not bool(hall.production_state.get("recipe_enabled",true)):
+        return {}
+    var adapter = load(V3_DATA_SCRIPT)
+    var recipe := StringName(hall.production_state.get("recipe_id",""))
+    var grade := maxi(1,int(hall.production_state.get("v57_selected_quality",0)))
+    var row: Dictionary = adapter.recipe_plan(recipe,grade) if adapter != null else {}
+    if row.is_empty() or hall.level < maxi(alchemy_registry.required_hall_level(recipe),int(row["facility_level"])):
+        return {}
+    return adapter.merged_medicine_bom(row)
+
 func _v3_alchemy_plan(state: SimulationState, hall: BuildingState, recipe_id: StringName, profession_level: int, quality: int) -> Dictionary:
-    if not _v3_active(state) or quality not in [1,2]:
+    if not _v3_active(state) or quality not in [1,2,3,4]:
         return {}
     var adapter = load(V3_DATA_SCRIPT)
     var row: Dictionary = adapter.recipe_plan(recipe_id,quality) if adapter != null else {}
@@ -1866,8 +1877,7 @@ func _v57_alchemy_plan(state: SimulationState, hall: BuildingState,
     var v3_plan := _v3_alchemy_plan(state,hall,recipe_id,profession_level,maxi(1,requested))
     if not v3_plan.is_empty():
         return v3_plan
-    # Q3/Q4 keep the existing authored compatibility path until exact
-    # refined material sources are commissioned; never silently call those V3.
+    # Only unconverted recipe realms use the legacy compatibility path.
     # Demand mode uses the existing authored standard Q1 batch, not the
     # legacy single-pill pilot. Fixed/manual and in-flight jobs untouched.
     if requested == 0 and not high_recipe.is_empty() and EconomySystem.new().live_business_enabled(state) and str(state.sect.sx01_pill_policy.get("recipe_mode","")) == "demand":

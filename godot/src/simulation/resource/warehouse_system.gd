@@ -15,7 +15,7 @@ const V3_BULK_IDS := [
 const V3_DISCRETE_IDS := ["yeu_dan","r02_tinh_hoa","tmb.monster.material.r03.essence"]
 
 static func v3_unit_scale(resource_id: StringName) -> int:
-    if V3_BULK_IDS.has(str(resource_id)):
+    if V3_BULK_IDS.has(str(resource_id)) or not ResourceRegistry.v3_refined_base(resource_id).is_empty():
         return V3_BULK_SCALE
     if V3_DISCRETE_IDS.has(str(resource_id)):
         return 1

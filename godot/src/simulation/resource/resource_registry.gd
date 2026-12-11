@@ -14,6 +14,16 @@ const TAG_MONSTER_CORE := &"monster_core"
 const TAG_TECHNIQUE_MATERIAL := &"technique_material"
 const V63_ARCHIVE_CATALOGUE_PATH := "res://data/combat/v63_archive_catalog.json"
 
+# V3 processed stock is a distinct, paid variant of these exact registered raw IDs.
+const V3_REFINED_BASES := ["linh_moc","thanh_thiet","ore_r01_c2","forest_r01_wood2","ore_r02_c2","forest_r02_wood","forest_r02_wood2","huyen_thiet"]
+
+static func v3_refined_base(resource_id: StringName) -> String:
+    var id := str(resource_id)
+    if not id.begins_with("refined:"):
+        return ""
+    var base := id.trim_prefix("refined:")
+    return base if V3_REFINED_BASES.has(base) else ""
+
 var _v63_definitions: Dictionary = {}
 
 func _init() -> void:
@@ -309,10 +319,14 @@ const R24_MONSTER_MATERIALS := {"tmb.monster.material.r03.essence":{"name":"Tinh
 const R24_ENHANCEMENT_RESOURCES := {"r24.enhance.crystal.1":{"name":"Phàm Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"nhan","realm_rank":1,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.1":{"name":"Phàm Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"nhan","realm_rank":1,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.2":{"name":"Linh Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"nhan","realm_rank":7,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.2":{"name":"Linh Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"nhan","realm_rank":7,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.3":{"name":"Huyền Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"tien","realm_rank":13,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.3":{"name":"Huyền Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"tien","realm_rank":13,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.4":{"name":"Thiên Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"tien","realm_rank":19,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.4":{"name":"Thiên Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"tien","realm_rank":19,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.5":{"name":"Thần Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"than","realm_rank":25,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.5":{"name":"Thần Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"than","realm_rank":25,"market_value":0,"tags":["r24_source","enhancement_material"]}}
 
 func has(resource_id: StringName) -> bool:
-    return DEFINITIONS.has(str(resource_id)) or R24_ENHANCEMENT_RESOURCES.has(str(resource_id)) or R24_MONSTER_MATERIALS.has(str(resource_id)) or _v63_definitions.has(str(resource_id)) or not MedicineCatalogueV2.definition(resource_id).is_empty()
+    return not v3_refined_base(resource_id).is_empty() or DEFINITIONS.has(str(resource_id)) or R24_ENHANCEMENT_RESOURCES.has(str(resource_id)) or R24_MONSTER_MATERIALS.has(str(resource_id)) or _v63_definitions.has(str(resource_id)) or not MedicineCatalogueV2.definition(resource_id).is_empty()
 
 func definition(resource_id: StringName) -> Dictionary:
     var id := str(resource_id)
+    var base := v3_refined_base(resource_id)
+    if not base.is_empty():
+        var raw: Dictionary = DEFINITIONS[base]
+        return {"name":str(raw["name"])+" tinh luyện","family":"refined_"+str(raw["family"]),"realm_grade":str(raw["realm_grade"]),"realm_rank":int(raw["realm_rank"]),"market_value":0,"tags":["v3_refined","crafting_material"],"source_provenance":"V3_PAID_REFINEMENT"}
     if DEFINITIONS.has(id):
         return DEFINITIONS[id]
     if R24_ENHANCEMENT_RESOURCES.has(id):
@@ -354,6 +368,8 @@ func has_tag(resource_id: StringName, tag: StringName) -> bool:
 func all_resource_ids() -> Array[StringName]:
     var result: Array[StringName] = []
     var ids: Array = DEFINITIONS.keys()
+    for base in V3_REFINED_BASES:
+        ids.append("refined:"+str(base))
     ids.append_array(R24_MONSTER_MATERIALS.keys())
     ids.append_array(R24_ENHANCEMENT_RESOURCES.keys())
     for id in _v63_definitions.keys():

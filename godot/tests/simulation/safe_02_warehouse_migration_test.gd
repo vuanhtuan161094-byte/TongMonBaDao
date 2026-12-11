@@ -99,7 +99,7 @@ func _run() -> void:
     var v3_adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
     if not _check(v3_adapter != null and v3_adapter.table("medicine").size() == 48 and v3_adapter.preflight_v3_warehouse(precise,{"linh_moc":50,"thanh_linh_thao":300}).get("ok",false),"V3 exact source-backed admission read"):
         return
-    if not _check(not wh.consume_v3_requirements(precise,{"linh_moc":1.5}) and not wh.add_v3_requirements(precise,{"refined:linh_moc":100}),"V3 invalid/refined not admitted"):
+    if not _check(not wh.consume_v3_requirements(precise,{"linh_moc":1.5}) and not wh.add_v3_requirements(precise,{"refined:thanh_linh_thao":100}),"V3 invalid/uncommissioned refined ID not admitted"):
         return
     var precise_wire := precise.sect.to_dict()
     var corrupt := precise_wire.duplicate(true)
@@ -245,6 +245,96 @@ func _v3_actual_transaction_fixture() -> bool:
     if not _check(wh.quantity(state,pill) == pill_stock+30,"V3 no duplicate brew after reload"):
         return false
     print("V3 LIVE TRANSACTION FIXTURE PASS "+JSON.stringify({"mine":mine_receipt,"trade":trade_receipt,"alchemy":brew,"herbs_earned":true,"cold_load":true,"tick":state.tick}))
+    return _v3_forge_transaction_fixture(state,StringName(alchemy_job["worker_id"]))
+
+
+# Continue the actual New Game fixture with the existing founding resources
+# and earned work. No injection of refined stock, blueprints, cash or levels.
+func _v3_forge_transaction_fixture(state: SimulationState, worker_id: StringName) -> bool:
+    var buildings := BuildingSystem.new()
+    var wh := WarehouseSystem.new()
+    var workforce := WorkforceSystem.new()
+    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+    if not _check(adapter != null,"V3 source data"):
+        return false
+    # Catalogue verification is NOT earned equipment or a high-realm playtest.
+    var variants := 0
+    for row in adapter.table("gear"):
+        for grade in range(1,5):
+            var plan: Dictionary = adapter.gear_admission(state,str(row["id"]),grade)
+            if not _check(not plan.is_empty(),"V3 source gear variant "+str(row["id"])+":"+str(grade)):
+                return false
+            variants += 1
+    if not _check(variants == 1308 and adapter.gear_admission(state,"design.gear.r01.weapon",5).is_empty(),"V3 1308 plans / Q5 HOLD"):
+        return false
+    for row in adapter.table("medicine"):
+        var requirements: Dictionary = adapter.merged_medicine_bom(row)
+        if not _check(not adapter.whole_lot_cover(requirements).is_empty() and bool(MedicineResourceSourceV1.routes_for_requirements(requirements).get("ok",false)),"V3 medicine source "+str(row["id"])):
+            return false
+    print("V3 ALL 48 MEDICINE / 1308 GEAR PLANS SOURCE CONTRACT PASS")
+    var started := R24EarnedGear.start_build(state,worker_id)
+    if not _check(bool(started.get("ok",false)),"V3 paid forge construction: "+str(started)):
+        return false
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    state.tick = int(started["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    if not _check(site.status == BuildingSystem.STATUS_ACTIVE and workforce.assign_group(state,worker_id,site.worker_group_id) and workforce.assign_worksite(state,worker_id,site.id),"V3 actual assigned forge"):
+        return false
+    var raw_before := wh.v3_quantity(state,&"thanh_thiet")
+    var refined_before := wh.v3_quantity(state,&"refined:thanh_thiet")
+    var order := R24EarnedGear.start_order(state,worker_id,"refined:thanh_thiet","v3_refine_material")
+    if not _check(bool(order.get("ok",false)) and wh.v3_quantity(state,&"thanh_thiet") == raw_before-200 and wh.v3_quantity(state,&"refined:thanh_thiet") == refined_before,"V3 actual refinement admission: "+str(order)):
+        return false
+    var quote := R24EarnedGear.cancel_order_quote(state,str(order["job_id"]))
+    if not _check(bool(quote.get("ok",false)) and bool(R24EarnedGear.cancel_order(state,str(order["job_id"]),quote).get("ok",false)) and wh.v3_quantity(state,&"thanh_thiet") == raw_before and wh.v3_quantity(state,&"refined:thanh_thiet") == refined_before,"V3 unstarted cancellation exact return"):
+        return false
+    order = R24EarnedGear.start_order(state,worker_id,"refined:thanh_thiet","v3_refine_material")
+    if not _check(bool(order.get("ok",false)),"V3 restart refinement"):
+        return false
+    var service := SaveService.new()
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 refine in-flight save"):
+        return false
+    state = service.load_from_path(SAVE_PATH)
+    if not _check(state != null,"V3 refine cold load"):
+        return false
+    site = buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    state.tick = int(order["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var refinement: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(order["job_id"]),{})
+    if not _check(wh.v3_quantity(state,&"thanh_thiet") == raw_before-200 and wh.v3_quantity(state,&"refined:thanh_thiet") == refined_before+100 and int(refinement.get("labor_base",0)) == 30,"V3 exact refinement delivery: "+str(refinement)):
+        return false
+    R24EarnedGear.process_site(state,site)
+    if not _check(wh.v3_quantity(state,&"refined:thanh_thiet") == refined_before+100,"V3 refinement replay"):
+        return false
+    var template := "design.gear.r01.weapon"
+    var research := R24EarnedGear.start_order(state,worker_id,template,"research")
+    if not _check(bool(research.get("ok",false)),"V3 real paid research: "+str(research)):
+        return false
+    state.tick = int(research["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var learn := R24EarnedGear.start_order(state,worker_id,template,"learn")
+    if not _check(bool(learn.get("ok",false)),"V3 real blueprint learning: "+str(learn)):
+        return false
+    state.tick = int(learn["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var ore := wh.v3_quantity(state,&"thanh_thiet")
+    var wood := wh.v3_quantity(state,&"linh_moc")
+    var craft := R24EarnedGear.start_order(state,worker_id,template,"craft")
+    if not _check(bool(craft.get("ok",false)) and wh.v3_quantity(state,&"thanh_thiet") == ore-300 and wh.v3_quantity(state,&"linh_moc") == wood-100,"V3 actual Q1 sword input: "+str(craft)):
+        return false
+    state.tick = int(craft["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var item_id := "r24_item:"+str(craft["job_id"])
+    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+    var crafted: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(craft["job_id"]),{})
+    if not _check(not item.is_empty() and int(item.get("r24_grade",0)) == 1 and R24EarnedGear.valid_item(item) and int(crafted.get("labor_base",0)) == 180,"V3 earned Q1 sword/standard work: "+str(crafted)):
+        return false
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 crafted item save"):
+        return false
+    var loaded := service.load_from_path(SAVE_PATH)
+    if not _check(loaded != null and loaded.sect.equipment_items.has(item_id) and wh.v3_quantity(loaded,&"refined:thanh_thiet") == refined_before+100,"V3 earned gear cold reload"):
+        return false
+    print("V3 LIVE FORGE FIXTURE PASS "+JSON.stringify({"refinement":refinement,"craft":crafted,"item_id":item_id,"grade":int(item["r24_grade"]),"tick":state.tick,"actual_research_learn":true,"cold_reload":true}))
     return true
 
 func _legacy_state() -> SimulationState:

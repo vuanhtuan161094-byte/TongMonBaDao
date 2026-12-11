@@ -266,3 +266,112 @@ static func medicine_mix(seed: int, job_id: String, count: int, target: int, fac
             grade -= 1
         mix[grade-1] = int(mix[grade-1])+1
     return mix
+
+static var _gear_index: Dictionary = {}
+
+static func refinement_plan(id: StringName) -> Dictionary:
+    var base := ResourceRegistry.v3_refined_base(id)
+    if base.is_empty():
+        return {}
+    var row := material_plan(StringName(base))
+    if row.is_empty() or str(row["family"]) not in ["wood","ore"]:
+        return {}
+    return {"output_id":str(id),"inputs_v3":{base:200},"output_v3":100,
+        "standard_work":30,"cycle_minutes":2,"facility_level":int(row["facility_level"]),
+        "profession_min":int(row["profession_min"]),"prep_realm":int(row["prep_realm"])}
+
+static func whole_lot_floor(bom: Dictionary) -> Dictionary:
+    var result: Dictionary = {}
+    for key in bom:
+        var scale := WarehouseSystem.v3_unit_scale(StringName(key))
+        if scale > 0:
+            @warning_ignore("integer_division")
+            var whole: int = int(bom[key])/scale
+            if whole > 0:
+                result[str(key)] = whole
+    return result
+
+static func gear_row(id: String) -> Dictionary:
+    if _gear_index.is_empty():
+        for row in table("gear"):
+            _gear_index[str(row["id"])] = row
+    return Dictionary(_gear_index.get(id,{})).duplicate(true)
+
+# Resolve the documented R2 hide choice to ONE real material. Never treat
+# a selector as inventory or combine protected reserve with available stock.
+static func resolve_gear_bom(state: SimulationState, raw: Dictionary) -> Dictionary:
+    var result := raw.duplicate(true)
+    var wh := WarehouseSystem.new()
+    for key in raw:
+        var id := str(key)
+        if id.begins_with("HOLD:"):
+            return {}
+        if id == "choice:r02_hung_bi|r02_xa_lan":
+            var amount := int(raw[key])
+            var a := wh.v3_available_quantity(state,&"r02_hung_bi")
+            var b := wh.v3_available_quantity(state,&"r02_xa_lan")
+            var chosen := "r02_hung_bi" if a >= b else "r02_xa_lan"
+            result.erase(key)
+            result[chosen] = int(result.get(chosen,0))+amount
+        elif WarehouseSystem.v3_unit_scale(StringName(id)) == 0:
+            return {}
+    return result
+
+# Explicit paid grade, existing template identity/effects retained. The
+# source supplies grade BOMs, not a new forge probability table. Do not
+# award a more expensive grade on a cheaper BOM. Q5/Q6 remain HOLD.
+static func gear_admission(state: SimulationState, id: String, quality: int, alternative: bool = false) -> Dictionary:
+    var row := gear_row(id)
+    if row.is_empty() or quality < 1 or quality > 4:
+        return {}
+    var variant: Dictionary = row["grade_variants"][quality-1].duplicate(true)
+    var raw: Dictionary = variant["bom"].duplicate(true)
+    if alternative and quality == 1 and row.get("Q1_alternative_without_animal") is Dictionary:
+        var alt: Dictionary = row["Q1_alternative_without_animal"]
+        raw = alt["bom"].duplicate(true)
+        variant["cycle_minutes"] = int(alt["cycle_minutes"])
+        variant["standard_work"] = int(alt["standard_work"])
+    elif quality == 4:
+        # Use the authored deterministic refinement route for Q4. No
+        # protected gate core/essence is spent on optional gear.
+        var alt: Variant = variant.get("alternate_Q4_without_essence")
+        if not alt is Dictionary or alt.is_empty():
+            return {}
+        raw = alt.duplicate(true)
+    var exact := resolve_gear_bom(state,raw)
+    if exact.is_empty() or whole_lot_cover(exact).is_empty():
+        return {}
+    variant["inputs_v3"] = exact
+    variant["source_bom"] = raw
+    variant["prep_realm"] = maxi(1,int(row["realm"])-1)
+    variant["realm"] = int(row["realm"])
+    variant["fiber_alternative"] = alternative
+    return variant
+
+# Validate a frozen exact craft against source BOMs, including a resolved
+# R2 selector, without reselecting stock on completion/reload.
+static func frozen_gear_matches(job: Dictionary) -> bool:
+    var id := str(job.get("template_id",""))
+    var row := gear_row(id)
+    var q := int(job.get("v3_grade",0))
+    if row.is_empty() or q < 1 or q > 4:
+        return false
+    var variant: Dictionary = row["grade_variants"][q-1]
+    var expected: Dictionary = variant["bom"].duplicate(true)
+    var work := int(variant["standard_work"])
+    if q == 1 and bool(job.get("v3_fiber_alternative",false)):
+        var alt: Variant = row.get("Q1_alternative_without_animal")
+        if not alt is Dictionary:
+            return false
+        expected = alt["bom"].duplicate(true)
+        work = int(alt["standard_work"])
+    elif q == 4:
+        expected = variant["alternate_Q4_without_essence"].duplicate(true)
+    var actual: Dictionary = job.get("inputs_v3",{})
+    const CHOICE := "choice:r02_hung_bi|r02_xa_lan"
+    if expected.has(CHOICE):
+        var amount := int(expected[CHOICE])
+        expected.erase(CHOICE)
+        var chosen := "r02_hung_bi" if actual.has("r02_hung_bi") else "r02_xa_lan"
+        expected[chosen] = int(expected.get(chosen,0))+amount
+    return int(job.get("unit_schema",0)) == 3 and R24EarnedGear.persisted_values_match(actual,expected) and int(job.get("labor_contract",{}).get("seconds",-1)) == work
