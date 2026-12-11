@@ -3,6 +3,9 @@
 import hashlib,json,math,sys,struct
 from pathlib import Path
 import bpy
+# CI375: Debian/Ubuntu Blender glTF importer needs the system NumPy package.
+# Fail before any costly render if the dependency is missing.
+import numpy
 from mathutils import Vector,Matrix
 from bpy_extras.object_utils import world_to_camera_view
 
