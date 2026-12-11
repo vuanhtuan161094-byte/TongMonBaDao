@@ -9,7 +9,9 @@ Evaluate what a family can become through substantive redesign before discarding
 - Ngự Kiếm: real nonactor swords, not cloned living units. Clear distinction in HP, movement, state ownership and command.
 Keep Thân/Hộ as separate review candidates.
 
-## 2. Three OPEN clone inheritance options
+## 2. Three clone inheritance options — B+C research direction selected
+**Owner 2026-12-11 16:29 ICT:** B+C chosen: develop independent inherited passives and selected active/cooperative alternatives. A remains comparator. Exact inherited skill lists, states, coefficients, actor limits, activation budgets, lifecycle, modes and runtime still OPEN; do not treat this direction as final P24 approval. Review each skill's potential clone interaction in SWR03.
+
 A: exact prior P24 comparator: 25%/3s owner ordinary trigger, max2, 8s, clone HP30% DEF60% ATK45% snapshot; own basic 1+u cap2; Lv40 own AS+40% reach4; Lv80 every third actual own primary x2. No copied owner procs. Do not erase this already chosen design baseline.
 B (recommend research): inherit all lawfully learned personal passive mechanics that have actual eligible clone events; inherit passive mastery at owner's lawful snapshot, raw damage/ATK-based capacity use clone's own stats; clone-specific event counters, HP, effects, target and cooldown. No mandatory reduced coefficient or arbitrary global proc limit. Explicitly define self/group/unique-owner effects and source/receipt provenance. Study paired attacks and owner-command synergy in F07/F19/F29. P24/P28 special lifecycle arbitration separately below. Baseline stats/life remain for first comparison; their final design not presumed. No automatic owner skill-XP/reward from clone child contacts.
 C: additionally allow selected active skill(s) or one genuinely paid coordinated skill command. Study independently scheduled or shared action budget, not simply copy whole loadout/cooldowns with no cost. Actual old P24 numeric/normal-only restrictions would need explicit owner selection before runtime.
