@@ -3228,10 +3228,10 @@ func _art05_install_mockup_shell() -> void:
             tab.add_theme_font_size_override("font_size",13)
             tab.clip_text = true
     if camera_controls_panel != null:
-        camera_controls_panel.position = Vector2(18,365)
+        camera_controls_panel.position = Vector2(18,329)
         if focus_readout != null:
             focus_readout.visible = false
-        camera_controls_panel.size = Vector2(58,252)
+        camera_controls_panel.size = Vector2(58,288)
         camera_controls_panel.add_theme_stylebox_override("panel",_art05_style(
             Color(0.032,0.15,0.16,0.96),ART05_GOLD,1,12))
         for c in camera_controls_panel.get_children():

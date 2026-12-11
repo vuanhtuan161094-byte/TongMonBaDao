@@ -943,6 +943,25 @@ func _v3_field_visual_r1(earned: SimulationState, worker_id: StringName) -> bool
     var second := buildings.perform_spirit_field_step(state,actor,1.0)
     if not _check(bool(second.get("ok",false)) and str(second.get("plot_id","")) == "plot_002","Field art actual second planting "+str(second)):
         return false
+    var ids:=state.disciples.keys()
+    ids.sort()
+    var indoor:=0
+    var workforce:=WorkforceSystem.new()
+    var jobs:=preload("res://src/presentation/p3/at13_job_binding.gd").build_index(state)
+    for id in ids:
+        if StringName(id)==worker_id or jobs.has(str(id)):
+            continue
+        var member: DiscipleState=state.disciples[id]
+        if not preload("res://src/presentation/p3/at13_job_binding.gd").ready_worker(member) or member.active_job_id!=&"" or member.worksite_building_id!=&"" or not member.work_cycle_state.is_empty() or not member.work_progress.is_empty() or member.current_action not in [&"IDLE",&"EVALUATE",&"HOLD"]:
+            continue
+        if not workforce.assign_group(state,member.id,field.worker_group_id):
+            continue
+        indoor+=1
+        if indoor>=2:
+            break
+    if not _check(indoor>0,"V9 isolated visual fixture requires an existing idle herbalist (no manufactured actor)"):
+        return false
+    print("V9 INDOOR VISUAL FIXTURE actual admitted idle members=",indoor)
     return _v3_field_visual_snapshot(state,"r1")
 
 # Explicit visual evidence only. These are disposable fixture Saves.

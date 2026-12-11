@@ -711,6 +711,29 @@ func _qa_forest_visual_regrowth(state: SimulationState,site: BuildingState) -> D
 
 
 # Exact native OneGame screen with actual SAFE02 crop/soil/perennial receipts.
+func _v9_click_roof(roof: Button) -> void:
+    var position:=roof.get_global_rect().get_center()
+    var motion:=InputEventMouseMotion.new()
+    motion.position=position
+    motion.global_position=position
+    root.push_input(motion,true)
+    for down in [true,false]:
+        var event:=InputEventMouseButton.new()
+        event.button_index=MOUSE_BUTTON_LEFT
+        event.position=position
+        event.global_position=position
+        event.pressed=down
+        event.button_mask=MOUSE_BUTTON_MASK_LEFT if down else 0
+        root.push_input(event,true)
+        await process_frame
+
+func _v9_clear_field_overlay(iso: Node) -> bool:
+    var bounds: Rect2=screen.call("_field_v9_screen_bounds")
+    if bounds.size==Vector2.ZERO:
+        return false
+    var cue:=screen.get("map_worksite_cues").get(iso.get("field_v9").field_id) as Control
+    return cue==null or not cue.is_visible_in_tree() or not cue.get_global_rect().intersects(bounds)
+
 func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var field := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
     if field == null or not BuildingSystem.new()._v3_active(state):
@@ -760,8 +783,10 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         if not iso.field_v9.active or iso.field_v9.field_id!=str(field.id) or iso.field_v9.exact_plots(field).size()!=8:
             return _fail("V9 runtime did not activate the exact primary eight-plot Field.")
         var roof:=screen.find_child("FieldV9RoofToggle",true,false) as Button
-        if roof==null or not roof.is_visible_in_tree():
-            return _fail("V9 real roof control unavailable.")
+        if roof==null or not roof.is_visible_in_tree() or not SectMapCamera.VIEW_RECT.encloses(roof.get_global_rect()):
+            return _fail("V9 real roof control is outside the interactive viewport.")
+        if not _v9_clear_field_overlay(iso):
+            return _fail("V9 progress overlay covers the garden.")
         var before:=JSON.stringify(state.to_dict())
         var actor_ids: Array=iso.field_v9.actors.keys()
         for id in field_jobs:
@@ -770,20 +795,37 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         for id in actor_ids:
             if bool(iso.field_v9.actors[id].get("inside",false)) and screen.get("actor_nodes").has(id):
                 return _fail("V9 indoor actor visible through closed roof: "+str(id))
-        roof.pressed.emit()
+        await _v9_click_roof(roof)
         for _frame in range(24):
             await process_frame
         if not iso.field_v9.roof_open:
             return _fail("V9 roof button did not open.")
+        if not _v9_clear_field_overlay(iso):
+            return _fail("V9 progress overlay covers the open interior.")
+        var indoor_ids: Array[String]=[]
+        for raw_id in actor_ids:
+            var id:=str(raw_id)
+            var binding: Dictionary=iso.field_v9.actors[id]
+            if not bool(binding.get("inside",false)):
+                continue
+            var actual:=screen.get("actor_nodes").get(id) as Control
+            if actual==null or not actual.is_visible_in_tree() or not SectMapCamera.VIEW_RECT.intersects(actual.get_global_rect()):
+                return _fail("V9 indoor bound disciple not visible after opening: "+id)
+            indoor_ids.append(id)
+        if OS.get_environment("TMB_FIELD_VISUAL_SOURCE").ends_with("r1.json") and indoor_ids.is_empty():
+            return _fail("V9 idle interior fixture has no visible genuine disciple.")
         if not await _capture(out.path_join("00a_v9_open.png")):
             return false
         for sample in range(6):
             await create_timer(0.15).timeout
             if not await _capture(out.path_join("v9_open_frame_%02d.png"%sample)):
                 return false
-        roof.pressed.emit()
+        await _v9_click_roof(roof)
         for _frame in range(24):
             await process_frame
+        for id in indoor_ids:
+            if screen.get("actor_nodes").has(id):
+                return _fail("V9 indoor actor was not hidden on closing: "+id)
         if iso.field_v9.roof_open or JSON.stringify(state.to_dict())!=before:
             return _fail("V9 roof toggle modified canonical state or failed to close.")
         if not await _capture(out.path_join("00b_v9_closed.png")):
@@ -791,7 +833,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var evidence:=FileAccess.open(out.path_join("field_v9_runtime_receipt.json"),FileAccess.WRITE)
         if evidence==null:
             return _fail("V9 runtime receipt unavailable.")
-        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"new interior paths not certified; no new animation"},"  "))
+        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"physical_viewport_click":true,"indoor_visible_then_hidden":indoor_ids,"unobscured_field":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"new interior paths not certified; no new animation"},"  "))
         evidence.close()
     var actual_bindings: Dictionary = screen.get("at13_active_jobs")
     for id in field_jobs:

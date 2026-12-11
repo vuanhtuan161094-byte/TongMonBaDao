@@ -464,6 +464,15 @@ func _point_over_building_management(screen_point: Vector2) -> bool:
     return _building_operation_is_open() and building_operation_panel.get_global_rect().has_point(screen_point)
 
 func _input(event: InputEvent) -> void:
+    # Physical map picking runs before Controls. Let the visible V9 roof
+    # control receive the actual press/release instead of picking terrain.
+    if field_v9_roof_button!=null and field_v9_roof_button.is_visible_in_tree():
+        if event is InputEventMouseButton and field_v9_roof_button.get_global_rect().has_point((event as InputEventMouseButton).position):
+            _clear_pointer_state()
+            return
+        if event is InputEventScreenTouch and field_v9_roof_button.get_global_rect().has_point((event as InputEventScreenTouch).position):
+            _clear_pointer_state()
+            return
     if event is InputEventMouseButton and _point_over_building_management((event as InputEventMouseButton).position):
         _clear_pointer_state()
         return
@@ -743,7 +752,7 @@ func _build_camera_controls() -> void:
     var panel := Panel.new()
     camera_controls_panel = panel
     panel.position = Vector2(1204, 150)
-    panel.size = Vector2(60, 252)
+    panel.size = Vector2(60, 288)
     panel.z_index = 20
     panel.mouse_filter = Control.MOUSE_FILTER_STOP
     panel.add_theme_stylebox_override("panel", _style(Color(0.91, 0.86, 0.72, 0.92), INK, 2, 14))
@@ -797,9 +806,10 @@ func _build_camera_controls() -> void:
 
     field_v9_roof_button=Button.new()
     field_v9_roof_button.name="FieldV9RoofToggle"
-    field_v9_roof_button.position=Vector2(-108,134)
-    field_v9_roof_button.size=Vector2(100,36)
-    field_v9_roof_button.text="Mở mái"
+    field_v9_roof_button.position=Vector2(8,236)
+    field_v9_roof_button.size=Vector2(44,44)
+    field_v9_roof_button.add_theme_font_size_override("font_size",12)
+    field_v9_roof_button.text="Mở\nmái"
     field_v9_roof_button.tooltip_text="Tới Linh Điền chính và xem sinh hoạt trong nhà."
     field_v9_roof_button.visible=_native_map_active() and iso_world.field_v9.active
     field_v9_roof_button.pressed.connect(_toggle_field_v9_roof)
@@ -1116,13 +1126,14 @@ func _toggle_field_v9_roof() -> void:
         return
     iso_world.field_v9.roof_open=not iso_world.field_v9.roof_open
     if field_v9_roof_button!=null:
-        field_v9_roof_button.text="Đóng mái" if iso_world.field_v9.roof_open else "Mở mái"
+        field_v9_roof_button.text="Đóng\nmái" if iso_world.field_v9.roof_open else "Mở\nmái"
     for row: Dictionary in iso_world.imperial_native_rows:
         if bool(row.get("field_v9",false)):
             _focus_world_point(row["world"],2.0)
             break
     iso_world.queue_redraw()
     _sync_actor_positions()
+    _refresh_map_worksite_cue_transforms()
 
 func _refresh_world_actor_visibility() -> void:
     # Materialize a bounded set of sect NPCs in the camera viewport. Selected
@@ -1134,7 +1145,7 @@ func _refresh_world_actor_visibility() -> void:
     if field_v9_roof_button!=null:
         field_v9_roof_button.visible=field_v9_active
         if field_v9_active:
-            field_v9_roof_button.text="Đóng mái" if iso_world.field_v9.roof_open else "Mở mái"
+            field_v9_roof_button.text="Đóng\nmái" if iso_world.field_v9.roof_open else "Mở\nmái"
     var view := SectMapCamera.VIEW_RECT
     var visible_ids: Dictionary = {}
     var candidates: Array[Dictionary] = []
@@ -10803,6 +10814,53 @@ func _map_worksite_layout_for_anchor(anchor: Vector2, occupied: Array) -> Dictio
             return {"offset":box.position-screen,"rect":box}
     return {}
 
+# Actual projected alpha bounds, not the oversized transparent texture.
+func _field_v9_screen_bounds() -> Rect2:
+    if not _native_map_active() or not iso_world.field_v9.active:
+        return Rect2()
+    var art: Dictionary=iso_world.field_v9.pack["opened" if iso_world.field_v9.roof_open else "closed"]
+    var pivot: Array=art["world_zero_px"]
+    var alpha: Array=art["alpha_bounds"]
+    var origin:=Vector2(float(alpha[0])-float(pivot[0]),float(alpha[1])-float(pivot[1]))
+    var extent:=Vector2(float(alpha[2])-float(alpha[0]),float(alpha[3])-float(alpha[1]))
+    var zoom:=maxf(map_layer.scale.x,0.001)
+    return Rect2(map_layer.position+origin*zoom,extent*zoom)
+
+func _field_v9_cue_layout(anchor: Vector2,occupied: Array) -> Dictionary:
+    var footprint:=_field_v9_screen_bounds().grow(8.0)
+    var screen:=map_layer.position+anchor*map_layer.scale.x
+    var card:=SectProductionWorksiteCue.CARD_SIZE
+    var bounds:=SectMapCamera.VIEW_RECT.grow(-8.0)
+    var blocked:=occupied.duplicate()
+    blocked.append(footprint)
+    # Preserve the left navigation/zoom controls and the starter guide.
+    blocked.append(Rect2(0,72,150,570))
+    if gp1_guide_panel!=null and gp1_guide_panel.is_visible_in_tree():
+        blocked.append(gp1_guide_panel.get_global_rect())
+    var cx:=clampf(footprint.get_center().x-card.x*0.5,bounds.position.x,bounds.end.x-card.x)
+    var cy:=clampf(footprint.get_center().y-card.y*0.5,bounds.position.y,bounds.end.y-card.y)
+    var options: Array[Vector2]=[
+        Vector2(footprint.end.x+8,cy),
+        Vector2(footprint.position.x-card.x-8,cy),
+        Vector2(cx,footprint.end.y+8),
+        Vector2(cx,footprint.position.y-card.y-8),
+        Vector2(bounds.end.x-card.x,cy),
+        Vector2(bounds.end.x-card.x,bounds.end.y-card.y)]
+    for pos in options:
+        var box:=Rect2(pos,card)
+        if not bounds.encloses(box):
+            continue
+        var collides:=false
+        for used in blocked:
+            if used is Rect2 and box.grow(5.0).intersects(used):
+                collides=true
+                break
+        if not collides:
+            return {"offset":box.position-screen,"rect":box}
+    # When fully zoomed there may be no safe space: keep real progress in
+    # Field management rather than covering the garden with an overlay.
+    return {}
+
 func _map_worksite_panel_exclusions() -> Array:
     var blocked: Array = []
     for panel in [building_operation_panel,disciple_summary_panel,b3_hunt_panel]:
@@ -10855,7 +10913,8 @@ func _refresh_map_worksite_cues() -> void:
         var building: BuildingState = entry["building"]
         var key := str(building.id)
         var anchor := Vector2(entry["anchor"])
-        var layout := _map_worksite_layout_for_anchor(anchor,occupied)
+        var is_v9:=_native_map_active() and iso_world.field_v9.active and key==iso_world.field_v9.field_id
+        var layout := _field_v9_cue_layout(anchor,occupied) if is_v9 else _map_worksite_layout_for_anchor(anchor,occupied)
         if layout.is_empty():
             continue
         occupied.append(layout["rect"])
@@ -10906,9 +10965,23 @@ func _refresh_map_worksite_cue_transforms() -> void:
             continue
         var anchor := Vector2(map_worksite_anchors[key])
         var screen_offset := Vector2(map_worksite_screen_offsets.get(key,Vector2.ZERO))
+        var can_show:=show_cues
+        if _native_map_active() and iso_world.field_v9.active and key==iso_world.field_v9.field_id:
+            var occupied:=_map_worksite_panel_exclusions()
+            for other_key in map_worksite_cues:
+                if other_key==raw_key:
+                    continue
+                var other:=map_worksite_cues[other_key] as Control
+                if is_instance_valid(other) and other.is_visible_in_tree():
+                    occupied.append(other.get_global_rect())
+            var layout:=_field_v9_cue_layout(anchor,occupied)
+            can_show=can_show and not layout.is_empty()
+            if not layout.is_empty():
+                screen_offset=Vector2(layout["offset"])
+                map_worksite_screen_offsets[key]=screen_offset
         cue.scale = Vector2.ONE/actual_zoom
         cue.position = anchor+screen_offset/actual_zoom
-        cue.visible = show_cues
+        cue.visible = can_show
 
 func _build_living_cue_layer() -> void:
     living_cue_layer = LivingCueLayer.new()
