@@ -48,6 +48,28 @@ func load_pack() -> bool:
         var tex:=load(ROOT+name) as Texture2D
         if tex==null or tex.get_size()!=Vector2(float(size[0]),float(size[1])):
             return false
+    # In an exported PCK the original PNG bytes can be replaced by imported
+    # Texture2D resources. Confirm the actual resource paths in the running
+    # Web game, not just the staging directory on the runner. No extra asset
+    # preload, fixture or mutation of plot/worker/Save state.
+    if OS.has_feature("web"):
+        var required: Dictionary={}
+        for raw_asset in PAINT.SOURCES.values():
+            var asset:=str(raw_asset)
+            required[PAINT.ROOT+asset+".png"]=true
+            required[PAINT.ROOT+"icons/"+asset+".png"]=true
+        required[PAINT.ROOT+"bed.png"]=true
+        required[PAINT.ROOT+"architecture.png"]=true
+        for grain in PAINT.GRAINS:
+            required[PAINT.OLD+str(grain)+".svg"]=true
+        if pack.get("painterly",{}).is_empty() or required.size()!=22:
+            push_warning("MAP01 FIELD V9 WEB PACK HOLD: incomplete painterly contract")
+            return false
+        for path in required:
+            if not ResourceLoader.exists(str(path),"Texture2D"):
+                push_warning("MAP01 FIELD V9 WEB PACK HOLD: missing "+str(path))
+                return false
+        print("MAP01 FIELD V9 WEB PACK READY manifest="+FileAccess.get_sha256(ROOT+"manifest.json")+" textures="+str(required.size()+3))
     loaded=true
     return true
 

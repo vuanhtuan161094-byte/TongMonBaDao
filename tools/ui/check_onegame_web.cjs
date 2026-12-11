@@ -9,6 +9,9 @@ const masterMarker=masterDigest?'MAP01 MASTER ACTIVE '+masterDigest+' textures=3
 const imperialPath='godot/art/map01/imperial/manifest.json';
 const imperialDigest=fs.existsSync(imperialPath)?crypto.createHash('sha256').update(fs.readFileSync(imperialPath)).digest('hex'):null;
 const imperialMarker=imperialDigest?'MAP01 IMPERIAL R1 ACTIVE 5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475 manifest='+imperialDigest:null;
+const fieldV9Path='godot/art/map01/imperial_native/field_v9/manifest.json';
+const fieldV9Digest=fs.existsSync(fieldV9Path)?crypto.createHash('sha256').update(fs.readFileSync(fieldV9Path)).digest('hex'):null;
+const fieldV9Marker=fieldV9Digest?'MAP01 FIELD V9 WEB PACK READY manifest='+fieldV9Digest+' textures=25':null;
 const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
 const measurePerf=process.env.ONEGAME_PERF==='1';
 // The existing internal Imperial living build requires the actual native canvas.
@@ -66,12 +69,12 @@ function disciplePanelDelta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -92,6 +95,7 @@ function disciplePanelDelta(a,b){
  if(requireNative&&(result.native_draws<1||result.native_view_state!=='drawn'))throw Error('Imperial native canvas not drawn at launch: '+JSON.stringify(result.native_holds));
  if(masterMarker&&result.master_activations<1)throw Error('MASTER not active on Web launch');
  if(imperialMarker&&result.imperial_activations<1)throw Error('IMPERIAL R1 modules not active on Web launch');
+ if(fieldV9Marker&&result.field_v9_pack_activations<1)throw Error('V9 resources not verified in the running exported PCK at launch');
  if(measurePerf){
    await canvas.focus();
    await page.keyboard.press('F8');
@@ -110,10 +114,12 @@ function disciplePanelDelta(a,b){
  const imperialBeforeReload=result.imperial_activations;
  const nativeBeforeReload=result.native_draws;
  const masterBeforeReload=result.master_activations;
+ const fieldV9BeforeReload=result.field_v9_pack_activations;
  // Use the existing real map controls, not a lab or simulated transaction.
  let beforeNav=main;
  if(requireNative){
-   await canvas.click({position:{x:48,y:570}});
+   // CI384 camera panel is at (18,295); Toan (reset) y=184+22.
+   await canvas.click({position:{x:48,y:501}});
    await page.waitForTimeout(1000);
    const whole=await canvas.screenshot();
    fs.writeFileSync(path.join(out,'00-full-map.png'),whole);
@@ -121,6 +127,26 @@ function disciplePanelDelta(a,b){
    result.screens.push({screen:'00-full-map',...stats(whole),changed});
    if(changed<=.08||result.native_view_state!=='drawn')throw Error('Native full-map camera did not visibly respond');
    beforeNav=whole;
+   if(fieldV9Marker){
+     // Cận sits at y=282+22 within the same camera panel. Prove the
+     // accepted native camera actually works in the exported game.
+     const previous=result.native_closeups.length;
+     await canvas.click({position:{x:48,y:599}});
+     let closeShot;
+     for(let i=0;i<10;i++){
+       await page.waitForTimeout(350);
+       closeShot=await canvas.screenshot();
+       if(result.native_closeups.slice(previous).some(t=>/zoom=\s*1\.20*(?:\s|$)/.test(t)))break;
+     }
+     fs.writeFileSync(path.join(out,'00-web-closeup.png'),closeShot);
+     const closeDelta=delta(whole,closeShot);
+     result.screens.push({screen:'00-web-closeup',...stats(closeShot),changed:closeDelta});
+     if(!result.native_closeups.slice(previous).some(t=>/zoom=\s*1\.20*(?:\s|$)/.test(t))||closeDelta<=.08)
+       throw Error('V9 native close-up physical click did not reach 120% in Web');
+     await canvas.click({position:{x:48,y:501}});
+     await page.waitForTimeout(1000);
+     beforeNav=await canvas.screenshot();
+   }
  }
  // Coordinates of the actual CI248 1280x720 bottom bar.
  await nav(beforeNav,470,'01-disciples');
@@ -130,6 +156,7 @@ function disciplePanelDelta(a,b){
  if(requireNative&&(result.native_draws<=nativeBeforeReload||result.native_view_state!=='drawn'))throw Error('Imperial native canvas not drawn after reload: '+JSON.stringify(result.native_holds));
  if(masterMarker&&result.master_activations<=masterBeforeReload)throw Error('MASTER not active after Web reload');
  if(imperialMarker&&result.imperial_activations<=imperialBeforeReload)throw Error('IMPERIAL R1 modules not active after Web reload');
+ if(fieldV9Marker&&result.field_v9_pack_activations<=fieldV9BeforeReload)throw Error('V9 resources not verified after Web reload');
  await nav(reload,650,'03-warehouse');
  if(requireNative){
    // CI292 proved Warehouse back preserves its local camera. Return to

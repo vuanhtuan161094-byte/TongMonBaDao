@@ -1239,6 +1239,11 @@ func _focus_native_closeup() -> void:
         # Center the head/body rather than the foot, leaving room above.
         center.y-=38.0
     _apply_camera(NATIVE_CLOSE_ZOOM,SectMapCamera.VIEW_RECT.get_center()-center*NATIVE_CLOSE_ZOOM,true)
+    # Browser smoke observes the real settled camera after physical input.
+    # This diagnostic never changes the selected ID or camera target.
+    if OS.has_feature("web") and camera_tween!=null and camera_tween.is_valid():
+        camera_tween.finished.connect(func() -> void:
+            print("MAP01 NATIVE WEB CLOSEUP zoom=",map_layer.scale.x," kind=",native_close_kind),CONNECT_ONE_SHOT)
 
 func _native_actor_display_factor(key: String,zoom: float) -> float:
     if not _native_map_active():

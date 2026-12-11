@@ -225,6 +225,33 @@ jobs:
           cp "$PROOF/imperial-evaluated-routes.json" "$NATIVE_RUNTIME/living/evaluated_routes.json"
           /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$PACK" --verify
 
+      # Owner 11/12: V9 native CI384 is accepted. Use the same exact source
+      # transfer as the accepted native visual gate, never bake again or
+      # omit the sidecar from the canonical Web export.
+      - name: Retrieve exact CI377 V9 Blender runtime layers
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-field-v9-blender-bef59f98f94ad8cea1c3f61fbb8c9ab702df56f0
+          run-id: 48747201240
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/field-v9-ci377
+
+      - name: Stage accepted Linh Dien V9 painterly source for canonical Web
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/field-v9-runtime-fetch"
+          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/pip" install --disable-pip-version-check gdown==5.2.0
+          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/gdown" 1AQCjD3pS5kNLLsMqXMAzBo-7o-Nfdo5c -O "$RUNNER_TEMP/field-v9-runtime.zip"
+          /usr/bin/python3 tools/art/original_world_factory/stage_field_v9_runtime.py --render "$RUNNER_TEMP/field-v9-ci377" --archive "$RUNNER_TEMP/field-v9-runtime.zip" --native godot/art/map01/imperial_native
+          V9=godot/art/map01/imperial_native/field_v9
+          PROOF="$RUNNER_TEMP/one-game-export-proof"
+          test -s "$V9/manifest.json"
+          test -s "$V9/painterly/painterly_receipt.json"
+          cp "$V9/manifest.json" "$PROOF/field-v9-manifest.json"
+          cp "$V9/painterly/painterly_receipt.json" "$PROOF/field-v9-painterly-receipt.json"
+          (cd "$V9" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$PROOF/field-v9-source-SHA256SUMS.txt"
+
       - name: Preserve exact original R1 runtime modules for source integration
         uses: actions/upload-artifact@v4
         with:
