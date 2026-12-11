@@ -118,7 +118,7 @@ static func draw_pvo03_actor(canvas: CanvasItem,school: String,sex: String,actio
     var x_scale := -draw_scale if screen_facing.x < 0.0 else draw_scale
     var region := Rect2(Vector2(float(index),float(row_index))*PVO03_CELL,PVO03_CELL)
     canvas.draw_set_transform(foot,0.0,Vector2(x_scale,draw_scale))
-    canvas.draw_texture_rect_region(texture,Rect2(-PVO03_ANCHOR,PVO03_CELL),region,Color.WHITE,true)
+    canvas.draw_texture_rect_region(texture,Rect2(-PVO03_ANCHOR,PVO03_CELL),region,Color.WHITE)
     canvas.draw_set_transform(Vector2.ZERO)
     var receipt := str(actor_id)+"/"+verb
     _pvo03_drawn[receipt] = int(_pvo03_drawn.get(receipt,0))+1
