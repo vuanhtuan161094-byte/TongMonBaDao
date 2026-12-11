@@ -45,7 +45,12 @@ jobs:
           test "$GITHUB_REF" = "refs/heads/integration/pve-p0-playable-ui-20261103"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
+      # The internal game-only playtest never publishes the Wiki. Keep its
+      # entire strict inventory gate mandatory for actual public deployment.
+      # An outdated encyclopedia is not a blocker to inspecting the game
+      # on the isolated runner. Never report Wiki validation as PASS here.
       - name: Validate current player encyclopedia
+        if: ${{ inputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
@@ -57,7 +62,12 @@ jobs:
           node tools/wiki/tests/test_unified_wiki.cjs
           node --check wiki/characters.js
 
+      - name: Prepare canonical game Web export directory
+        shell: bash
+        run: mkdir -p _site/play
+
       - name: Assemble ONE Pages site (game + existing Wiki)
+        if: ${{ inputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
