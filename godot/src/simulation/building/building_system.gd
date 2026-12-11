@@ -2809,7 +2809,7 @@ func _v3_special_work_plan(plan: Dictionary, action: String) -> Dictionary:
         "rejuvenate":
             if str(plan["type"]) != "perennial" or int(plan["cap"]) <= 1:
                 return {}
-            return {"inputs_v3":{str(plan["id"]):100},"cost":int(plan["care"]),"work":60,"minutes":6}
+            return {"inputs_v3":{str(plan["id"]):100},"cost":int(plan["care"]),"work":int(plan.get("rejuvenate_work",60)),"minutes":int(plan.get("rejuvenate_minutes",6))}
     return {}
 
 func start_v3_special_field_action(state: SimulationState, field_id: StringName, plot_id: StringName, worker_id: StringName, species: StringName, action: String) -> Dictionary:
@@ -2885,7 +2885,7 @@ func start_v3_special_field_action(state: SimulationState, field_id: StringName,
     var soil_grade := clampi(int(soil.get("soil",0)),0,3)
     var soil_match := crop_registry.affinity_elements(StringName(plan["base"])).has(str(soil.get("element","")))
     var score: float = adapter.crop_score(profession,field.level,float([0.0,0.35,0.7,1.0][soil_grade]) if soil_match else 0.0,float([0.0,0.35,0.7,1.0][clampi(worker.v3_herbalism_tool,0,3)]),0.0)
-    var snapshot := {"action":action,"species":str(species),"inputs_v3":exact.duplicate(true),"cost":int(work["cost"]),"work":int(work["work"]),"count":int(old.get("v3_special",{}).get("count",0)) if action == "harvest" else 0,"grade_score":score,"receipt_id":receipt_id,"first_segment":int(segment.get("minutes",0)),"remaining":int(segment.get("remaining",0)),"qi":int(segment.get("qi",0))}
+    var snapshot := {"action":action,"species":str(species),"plan_version":int(plan["plan_version"]),"inputs_v3":exact.duplicate(true),"cost":int(work["cost"]),"work":int(work["work"]),"count":int(old.get("v3_special",{}).get("count",0)) if action == "harvest" else 0,"grade_score":score,"receipt_id":receipt_id,"first_segment":int(segment.get("minutes",0)),"remaining":int(segment.get("remaining",0)),"qi":int(segment.get("qi",0))}
     state.sect.economy_a_receipts[receipt_id] = {"kind":"v3_special_admitted","site_id":str(field.id),"plot_id":str(plot_id),"job_id":id,"snapshot":snapshot.duplicate(true),"tick":state.tick}
     if action == "survey":
         state.sect.economy_a_receipts[survey_key] = {"kind":"v3_special_survey","species":str(species),"job_id":id,"site_id":str(field.id),"tick":state.tick}
@@ -2903,11 +2903,12 @@ func start_v3_special_field_action(state: SimulationState, field_id: StringName,
 func _v3_process_special_plot(state: SimulationState, field: BuildingState, data: Dictionary, plot: Dictionary) -> Dictionary:
     var adapter = load(V3_DATA_SCRIPT)
     var species := StringName(plot.get("crop_id",""))
-    var plan: Dictionary = adapter.special_field_plan(species) if adapter != null else {}
-    if plan.is_empty():
-        return {}
     var phase := str(plot.get("r9_phase",""))
     var snapshot: Dictionary = plot.get("v3_special",{})
+    # Passive maturity/interval/cap remain identical in v1 and v2.
+    var plan: Dictionary = adapter.special_field_plan(species,int(snapshot.get("plan_version",1))) if adapter != null else {}
+    if plan.is_empty():
+        return {}
     if phase == "v3_special_grow":
         var remaining := int(snapshot.get("remaining",-1))
         if remaining < 0:
@@ -2960,7 +2961,7 @@ func _v3_process_special_plot(state: SimulationState, field: BuildingState, data
         return {}
     if not outputs.is_empty() and not warehouse.add_v3_requirements(state,outputs):
         return {}
-    var delivery := {"profession":"herbalism","site_id":str(field.id),"special_crop":str(species),"action":action,"inputs_v3":work["inputs_v3"],"outputs_v3":outputs,"cost_lt":int(work["cost"]),"unit_schema":3,"elapsed_ticks":state.tick-int(plot["started_tick"])}
+    var delivery := {"profession":"herbalism","site_id":str(field.id),"special_crop":str(species),"action":action,"plan_version":int(plan["plan_version"]),"inputs_v3":work["inputs_v3"],"outputs_v3":outputs,"cost_lt":int(work["cost"]),"unit_schema":3,"elapsed_ticks":state.tick-int(plot["started_tick"])}
     if action in ["survey","nursery"] or returns_seed:
         delivery["seed_packets_returned" if returns_seed else "seed_packets_created"] = 1
     if not bool(economy.settle_production_income(state,worker,id,0,delivery,labor).get("ok",false)):
@@ -3874,6 +3875,7 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
             if phase == "v3_project":
                 if not _v3_complete_field_project(state,field,data,plot,worker):
                     continue
+                # A paid project must reach the shared terminal release (CI368).
             elif phase == "plant":
                 if int(plot.get("v3_seed_reserved",0)) == 1:
                     var seed_receipt: Dictionary = state.sect.economy_a_receipts.get(str(plot.get("v3_seed_receipt","")),{})
@@ -3899,7 +3901,7 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
                 data["plots"] = plots
                 field.production_state = data
                 continue
-            if phase == "propagate":
+            elif phase == "propagate":
                 if _r9_seed_count(data,crop) >= WarehouseSystem.MAX_SAFE_STACK:
                     continue
                 var outputs := {}

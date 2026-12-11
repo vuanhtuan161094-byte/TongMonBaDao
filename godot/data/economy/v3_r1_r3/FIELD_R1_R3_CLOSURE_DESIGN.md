@@ -86,3 +86,16 @@ Necessary balance screen (authored base output; no bounty or price premium; excl
 | Huyen Can | 3000 in 1 harvest | 120+60=180 s | 90 | 5×600 R2 source: 150 s / 75 LT |
 
 Survey, nursery, rejuvenation and long plot occupancy worsen this baseline; special BOM use may add value but the three current perennial plans do not provide the promised low-active-labor niche by nominal base arithmetic. R1 ordinary observed NPC floor: 600 units × 6 LT/100 = 36 LT gross external sale, 10 LT care, 20 LT standard labor (6 LT tax at 30%), existing 25% trade sharing, 27 LT retained sale before other costs. Do not infer full net profit or arbitrary rare premiums. Candidate future adjustment must create lower work per 100 units and reasonable recurring care with lower throughput as the tradeoff, preserve actual input and receipts, and freeze per-admission plan versions before changing terms; no reinterpretation of pending special jobs. Current prices/work/EXP/LOCK unchanged. Actual Q2–Q4 consumption/special BOM marginal cost, R1–R3 special play, and visual evidence remain open.
+
+
+## Batch09 — targeted root fix and perennial economy (owner A, 11/12)
+CI368 exact a0fdadb9 [failure log](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/48704990837/job/149713792532) proves worker_already_has_plot: paid soil receipt and environment committed but plot_001 still v3_project with assigned worker. Cash 624, Qi 32000/32000, two seeds, healthy worker. Root: independent propagate/harvest if/else rejects successful v3_project before shared terminal release. Chain it with elif; no gate bypass or compensation. Completed older stuck project with matching receipt can release without re-paying.
+
+Perennial plan v2 new admissions only (unversioned admitted work uses exact v1; raw Save validates 1/2 and receipt match). Yield, maturity, harvest interval/cap, gates, grade formula, prices and consumers unchanged. Active work/care per lifecycle excluding survey, nursery, and rejuvenation:
+| Species | Plant s | Harvest s | Plant LT | Harvest LT | Total s / LT | Paid rejuvenation |
+|---|---:|---:|---:|---:|---:|---:|
+| Thanh Linh Qua | 30 | 8 | 20 | 5 | 70 / 45 | 100 Q1 + 20 LT + 25s / 1 tick |
+| Tu Van Linh Diep | 45 | 16 | 35 | 8 | 125 / 75 | 100 Q1 + 35 LT + 35s / 1 tick |
+| Huyen Can | 60 | 40 | 55 | 0 | 100 / 55 | none; seed returns |
+
+Ordinary equivalent 100/200/150s and 50/100/75 LT. Lower work/care, lower throughput and long occupancy; first survey still costs 100 base plus paid new plant terms. No claim of actual ROI or full balance. Same SAFE02 checks improved actual harvest, versioned plan contract and a separate controlled Lv4/P5 R1 tree clone with real materials/cash/seed, five harvests and rejuvenation; fixture levels are not earned progression. New CI pending; higher-tier earned, actual alternative BOM use and visual acceptance remain open. No new workflow, no Save schema change, formation Qi/subminute clock HOLD.

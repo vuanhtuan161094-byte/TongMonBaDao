@@ -536,6 +536,12 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
     var soil_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(project["job_id"]),{})
     if not _check(int(env.get("soil",0)) == 1 and worker.v3_herbalism_tool == 1 and int(soil_receipt.get("labor_base",0)) == 60,"V3 soil and tool persisted actual delivery"):
         return false
+    if not _check(str(buildings.spirit_field_plots(state,field)[0].get("status","")) == "empty" and not buildings.disciple_has_active_spirit_plot(state,worker.id,field),"V3 paid soil releases plot and worker"):
+        return false
+    var after_project := JSON.stringify(state.to_dict())
+    buildings._process_spirit_field_plots(state,field)
+    if not _check(JSON.stringify(state.to_dict()) == after_project,"V3 soil terminal replay no duplicate wages, XP or material"):
+        return false
     if not _check(buildings.set_v3_field_technique(state,field.id,&"plot_001","duong_linh"),"V3 choose real technique"):
         return false
     var seeded := buildings.perform_spirit_field_step(state,worker,1.0)
@@ -612,7 +618,97 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
         if not _check(usable > 0,"V3 special source without consumer "+str(id)):
             return false
         count += 1
+    var economics: Dictionary = {}
+    for row in [["thanh_linh_qua",160,80,100,50,70,45],["tu_van_linh_diep",215,125,200,100,125,75],["huyen_can",180,90,150,75,100,55]]:
+        var id := StringName(row[0])
+        var legacy_plan: Dictionary = adapter.special_field_plan(id,1)
+        var current: Dictionary = adapter.special_field_plan(id)
+        var old_work := int(legacy_plan["plant_work"])+int(legacy_plan["cap"])*int(legacy_plan["harvest_work"])
+        var old_care := int(legacy_plan["care"])+int(legacy_plan["cap"])*int(legacy_plan["harvest_cost"])
+        var new_work := int(current["plant_work"])+int(current["cap"])*int(current["harvest_work"])
+        var new_care := int(current["care"])+int(current["cap"])*int(current["harvest_cost"])
+        if not _check(old_work == int(row[1]) and old_care == int(row[2]) and new_work == int(row[5]) and new_care == int(row[6]) and new_work < int(row[3]) and new_care < int(row[4]),"V3 perennial lower-work/care "+str(id)):
+            return false
+        for key in ["yield","maturity","interval","cap","facility","profession","prep"]:
+            if not _check(legacy_plan[key] == current[key],"V3 perennial preserved biological/source gate "+str(id)+":"+key):
+                return false
+        if int(current["cap"]) > 1:
+            if not _check(int(buildings._v3_special_work_plan(legacy_plan,"rejuvenate")["work"]) == 60 and int(buildings._v3_special_work_plan(current,"rejuvenate")["work"]) < 60,"V3 old/new rejuvenation contracts "+str(id)):
+                return false
+        economics[str(id)] = {"old_work":old_work,"new_work":new_work,"old_care":old_care,"new_care":new_care}
+    print("V3 PERENNIAL ECONOMIC CONTRACT PASS "+JSON.stringify(economics))
     print("V3 LIVE FIELD ENVIRONMENT PASS "+JSON.stringify({"tool":tool_receipt,"soil":soil_receipt,"environment":frozen,"special_source_contracts":count,"earned_special_harvest":false}))
+    return _v3_perennial_gated_transaction_fixture(state,worker_id)
+
+
+# Isolated clone of earned R1 transaction state; Lv4/P5 are controlled fixture
+# preconditions only. All subsequent seed/material/cash/Qi/harvests are real.
+func _v3_perennial_gated_transaction_fixture(earned: SimulationState, worker_id: StringName) -> bool:
+    var state := SimulationState.from_dict(earned.to_dict().duplicate(true))
+    var buildings := BuildingSystem.new()
+    var wh := WarehouseSystem.new()
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var worker: DiscipleState = state.disciples[worker_id]
+    field.level = 4
+    worker.profession_xp["herbalism"] = maxf(float(worker.profession_xp.get("herbalism",0.0)),600.0)
+    var species := &"thanh_linh_qua"
+    var service := SaveService.new()
+    var base_before := wh.v3_quantity(state,&"thanh_linh_thao")
+    var survey := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"survey")
+    if not _check(bool(survey.get("ok",false)) and wh.v3_quantity(state,&"thanh_linh_thao") == base_before-100,"V3 perennial paid survey fixture: "+str(survey)):
+        return false
+    state.tick = int(survey["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    if not _check(int(field.production_state.get("r9_seeds",{}).get(str(species),0)) == 1 and int(state.sect.economy_a_receipts.get("wage:"+str(survey["job_id"]),{}).get("labor_base",0)) == 30,"V3 perennial seed from paid survey"):
+        return false
+    var plant := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"plant")
+    if not _check(bool(plant.get("ok",false)) and int(field.production_state.get("r9_seeds",{}).get(str(species),0)) == 0,"V3 perennial real seed debit: "+str(plant)):
+        return false
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 perennial v2 in-flight save"):
+        return false
+    state = service.load_from_path(SAVE_PATH)
+    if not _check(state != null,"V3 perennial v2 cold reload"):
+        return false
+    field = buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    state.tick = int(plant["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    if not _check(int(state.sect.economy_a_receipts.get("wage:"+str(plant["job_id"]),{}).get("labor_base",0)) == 30 and not buildings.disciple_has_active_spirit_plot(state,worker_id,field),"V3 perennial planting releases worker"):
+        return false
+    var harvested_total := 0
+    for cycle in range(5):
+        for segment in range(10):
+            var plot: Dictionary = buildings.spirit_field_plots(state,field)[0]
+            if str(plot.get("r9_phase","")) == "v3_special_ready":
+                break
+            state.tick = maxi(state.tick,int(plot["finish_tick"]))
+            buildings._process_spirit_field_plots(state,field)
+        var pick := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"harvest")
+        if not _check(bool(pick.get("ok",false)),"V3 perennial harvest "+str(cycle)+": "+str(pick)):
+            return false
+        state.tick = int(pick["finish_tick"])
+        buildings._process_spirit_field_plots(state,field)
+        var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(pick["job_id"]),{})
+        var units := 0
+        for id in receipt.get("delivery",{}).get("outputs_v3",{}):
+            if not _check(ResourceRegistry.v3_crop_base(StringName(id)) == species,"V3 perennial grade identity"):
+                return false
+            units += int(receipt["delivery"]["outputs_v3"][id])
+        if not _check(units == 600 and int(receipt.get("labor_base",0)) == 8 and int(receipt.get("delivery",{}).get("plan_version",0)) == 2,"V3 perennial revised harvest "+str(cycle)):
+            return false
+        harvested_total += units
+    var spent: Dictionary = buildings.spirit_field_plots(state,field)[0]
+    if not _check(str(spent.get("r9_phase","")) == "v3_special_spent" and harvested_total == 3000 and not buildings.disciple_has_active_spirit_plot(state,worker_id,field),"V3 perennial five-harvest cap"):
+        return false
+    var before := wh.v3_quantity(state,species)
+    var renew := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"rejuvenate")
+    if not _check(bool(renew.get("ok",false)) and wh.v3_quantity(state,species) == before-100,"V3 perennial paid rejuvenation: "+str(renew)):
+        return false
+    state.tick = int(renew["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var regrown: Dictionary = buildings.spirit_field_plots(state,field)[0]
+    if not _check(str(regrown.get("r9_phase","")) == "v3_special_grow" and int(regrown.get("v3_special",{}).get("count",-1)) == 0 and int(state.sect.economy_a_receipts.get("wage:"+str(renew["job_id"]),{}).get("labor_base",0)) == 25,"V3 perennial rejuvenation restarts maturity"):
+        return false
+    print("V3 PERENNIAL GATED TRANSACTION PASS "+JSON.stringify({"species":str(species),"harvested":harvested_total,"harvests":5,"work":70,"care":45,"rejuvenation_work":25,"rejuvenation_input":100,"gate_fixture":true,"earned_level":false}))
     return true
 
 func _legacy_state() -> SimulationState:

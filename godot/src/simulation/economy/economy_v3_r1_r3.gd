@@ -613,7 +613,12 @@ static func field_duration(base_minutes: int, standard_seconds: int, profession:
     return maxi(1,ceili((float(passive)+float(active)/field_active_speed(profession,tool))/60.0))
 
 
-static func special_field_plan(id: StringName) -> Dictionary:
+const SPECIAL_FIELD_PLAN_VERSION := 2
+
+# Unversioned admitted work keeps v1; new work uses v2.
+static func special_field_plan(id: StringName, version: int = SPECIAL_FIELD_PLAN_VERSION) -> Dictionary:
+    if version not in [1,2]:
+        return {}
     var spec: Dictionary = ResourceRegistry.V3_SPECIAL_HERBS.get(str(id),{})
     if spec.is_empty():
         return {}
@@ -624,7 +629,7 @@ static func special_field_plan(id: StringName) -> Dictionary:
     var realm_rank := int(spec["realm"])
     var gate := maxi(int(ordinary["facility_level"]),int(SpiritCropRegistry.new().definition(base)["required_field_level"]))
     if str(spec["type"]) == "mutation":
-        return {"id":str(id),"base":str(base),"type":"mutation","realm":realm_rank,"facility":gate+4,"profession":int(ordinary["profession_min"])+10,"prep":int(ordinary["prep_realm"]),
+        return {"id":str(id),"base":str(base),"type":"mutation","plan_version":version,"realm":realm_rank,"facility":gate+4,"profession":int(ordinary["profession_min"])+10,"prep":int(ordinary["prep_realm"]),
             "maturity":maxi(1,ceili(float(ordinary["cycle_minutes"])*1.5)-2),"interval":0,"cap":1,"yield":int(ordinary["units"])/2,"plant_work":int(ordinary["standard_work"])/2,"harvest_work":int(ordinary["standard_work"])-int(ordinary["standard_work"])/2,"care":int(ordinary["external_seed_or_care_cost_CT"]),"harvest_cost":0}
     var values: Dictionary = {
         "thanh_linh_qua":{"facility":4,"profession":5,"prep":1,"maturity":30,"interval":10,"cap":5,"yield":600,"plant_work":60,"harvest_work":20,"care":30,"harvest_cost":10},
@@ -634,6 +639,15 @@ static func special_field_plan(id: StringName) -> Dictionary:
     if values.is_empty():
         return {}
     var result := values.duplicate(true)
+    if version == 2:
+        # Lower work/care in exchange for long plot occupancy, no extra output.
+        var revised: Dictionary = {
+            "thanh_linh_qua":{"plant_work":30,"harvest_work":8,"care":20,"harvest_cost":5,"rejuvenate_work":25,"rejuvenate_minutes":1},
+            "tu_van_linh_diep":{"plant_work":45,"harvest_work":16,"care":35,"harvest_cost":8,"rejuvenate_work":35,"rejuvenate_minutes":1},
+            "huyen_can":{"plant_work":60,"harvest_work":40,"care":55,"harvest_cost":0}
+        }.get(str(id),{})
+        result.merge(revised,true)
+    result["plan_version"] = version
     result["id"] = str(id)
     result["base"] = str(base)
     result["type"] = "perennial"

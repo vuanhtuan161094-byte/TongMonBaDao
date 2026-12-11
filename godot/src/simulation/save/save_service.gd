@@ -505,9 +505,11 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
                         return false
                 if phase.begins_with("v3_special_"):
                     var special: Variant = plot.get("v3_special",{})
+                    if not special is Dictionary or not WarehouseSystem.v3_integer(special.get("plan_version",1),1,2):
+                        return false
                     var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
-                    var plan: Dictionary = adapter.special_field_plan(StringName(plot.get("crop_id",""))) if adapter != null else {}
-                    if not special is Dictionary or plan.is_empty() or phase not in ["v3_special_work","v3_special_grow","v3_special_ready","v3_special_spent"] or not WarehouseSystem.v3_integer(special.get("count",-1),0,int(plan["cap"])):
+                    var plan: Dictionary = adapter.special_field_plan(StringName(plot.get("crop_id","")),int(special.get("plan_version",1))) if adapter != null else {}
+                    if plan.is_empty() or phase not in ["v3_special_work","v3_special_grow","v3_special_ready","v3_special_spent"] or not WarehouseSystem.v3_integer(special.get("count",-1),0,int(plan["cap"])):
                         return false
                     if phase == "v3_special_work":
                         var admission: Variant = data.get("sect",{}).get("economy_a_receipts",{}).get(str(special.get("receipt_id","")),{})
