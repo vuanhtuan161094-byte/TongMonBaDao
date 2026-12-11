@@ -539,13 +539,61 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
     if not _check(buildings.set_v3_field_technique(state,field.id,&"plot_001","duong_linh"),"V3 choose real technique"):
         return false
     var seeded := buildings.perform_spirit_field_step(state,worker,1.0)
-    if not _check(bool(seeded.get("ok",false)),"V3 improved plot sow"):
-        return false
+    if not bool(seeded.get("ok",false)):
+        # Only on a failed admission: expose actual gate and conserved state.
+        # Do not grant cash, force a crop, refill Qi or relax a worker gate.
+        var main_hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+        print("V3 FIELD IMPROVED SOW BLOCKER "+JSON.stringify({"result":seeded,"tick":state.tick,"field_id":str(field.id),"field_status":str(field.status),"field_level":field.level,"worker_id":str(worker.id),"worksite":str(worker.worksite_building_id),"group":str(worker.work_group_id),"active_workers":buildings.active_worker_ids(state,field),"worker_hp":worker.hp,"worker_injury":worker.injury_level,"worker_region":str(worker.region_id),"worker_busy":R24EarnedGear.worker_busy(state,worker.id),"worker_cycle":worker.work_cycle_state,"available_cash":EconomySystem.new().r24_available_cash(state),"sect_cash":state.sect.spirit_stones,"qi":buildings.v3_field_qi(state),"raw_qi":main_hall.production_state.get("v3_field_qi_source",{}) if main_hall != null else {},"environment":field.production_state.get("v3_plot_environment",{}),"preferences":field.production_state.get("plot_crop_preferences",{}),"seed_stock":field.production_state.get("r9_seeds",{}),"plant_sequence":field.production_state.get("plant_sequence",0),"plots":field.production_state.get("plots",[])}))
+        return _check(false,"V3 improved plot sow: "+str(seeded))
     var frozen: Dictionary = buildings.spirit_field_plots(state,field)[0].get("v3_environment",{})
     if not _check(int(frozen.get("soil",0)) == 1 and int(frozen.get("tool_grade",0)) == 1 and str(frozen.get("technique","")) == "duong_linh" and float(frozen.get("grade_score",0.0)) >= 0.12-0.000001,"V3 real soil/tool/tech quality snapshot"):
         return false
     if not _check(buildings.cancel_spirit_plot(state,field.id,&"plot_001") and not buildings.cancel_spirit_plot(state,field.id,&"plot_001"),"V3 soil crop cancellation no replay"):
         return false
+    # Prove actual delivery after the paid improvement, not just admission.
+    # The existing cancelled packet and paid care remain authoritative.
+    var graded_before := 0
+    for grade in range(1,5):
+        graded_before += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
+    var improved := buildings.perform_spirit_field_step(state,worker,1.0)
+    if not _check(bool(improved.get("ok",false)) and str(improved.get("plot_id","")) == "plot_001","V3 improved resow after lawful cancel: "+str(improved)):
+        return false
+    state.tick = int(improved["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var growing: Dictionary = buildings.spirit_field_plots(state,field)[0]
+    if not _check(str(growing.get("r9_phase","")) == "grow" and str(growing.get("assigned_worker_id","")).is_empty(),"V3 improved crop releases worker during passive growth"):
+        return false
+    state.tick = int(growing["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var picked := buildings.perform_spirit_field_step(state,worker,1.0)
+    if not _check(bool(picked.get("ok",false)) and str(picked.get("work_kind","")) == "r9_harvest","V3 improved real harvest: "+str(picked)):
+        return false
+    state.tick = int(picked["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var harvested: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(growing["economy_a_wage_job_id"]),{}).get("delivery",{})
+    var actual_units := 0
+    for id in harvested.get("outputs_v3",{}):
+        if not _check(ResourceRegistry.v3_crop_base(StringName(id)) == &"thanh_linh_thao","V3 improved crop output identity"):
+            return false
+        actual_units += int(harvested["outputs_v3"][id])
+    var graded_after := 0
+    for grade in range(1,5):
+        graded_after += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
+    if not _check(actual_units > 0 and graded_after-graded_before == actual_units and float(harvested.get("grade_score",0.0)) >= 0.12-0.000001,"V3 improved earned delivery: "+str(harvested)):
+        return false
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 improved crop delivery save"):
+        return false
+    state = service.load_from_path(SAVE_PATH)
+    if not _check(state != null,"V3 improved crop delivery cold reload"):
+        return false
+    field = buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    buildings._process_spirit_field_plots(state,field)
+    var replay_total := 0
+    for grade in range(1,5):
+        replay_total += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
+    if not _check(replay_total == graded_after,"V3 improved harvest cold replay no duplicate"):
+        return false
+    print("V3 IMPROVED FIELD ACTUAL HARVEST PASS "+JSON.stringify(harvested))
     # Source-contract checks for all special species, not earned high-level
     # crop acceptance. No grant of rare samples or progressed worker levels.
     var count := 0
