@@ -38,6 +38,8 @@ var native_far_lod := false
 var native_lod_screen_scale := 1.0
 var native_lod_color := Color("e2d8bb")
 var native_lod_selected := false
+# Native presentation magnification only; world foot, action and route stay fixed.
+var native_display_scale := 1.0
 
 func _init() -> void:
     custom_minimum_size = ACTOR_SIZE
@@ -64,6 +66,7 @@ func reset_for_reuse() -> void:
     _ensure_built()
     if native_far_lod:
         set_native_map_lod(false,1.0,Color.WHITE,false)
+    set_native_display_scale(1.0)
     clear_baked_visual()
     for key in visual_components.keys().duplicate():
         var component := visual_components[key] as Sprite2D
@@ -86,8 +89,19 @@ func reset_for_reuse() -> void:
         click_button.tooltip_text = ""
     _refresh_placeholder_mode()
 
-# Preserve the original 64px AT13 / authored body at near zoom. Screen
-# radius is derived from the actual camera scale, not a new world scale.
+# Use a single foot-anchored transform for the authored body, AT13 job
+# sprite and its click area. In particular, NEVER multiply actor.position
+# or alter the canonical foot point to compensate for the visual scale.
+func set_native_display_scale(value: float) -> void:
+    var factor:=clampf(value,1.0,1.65)
+    if is_equal_approx(native_display_scale,factor) and scale.is_equal_approx(Vector2.ONE*factor):
+        return
+    pivot_offset=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+    native_display_scale=factor
+    scale=Vector2.ONE*factor
+
+# Distant marker radius is derived from the actual camera scale, not from
+# magnification of the near sprite. The marker always uses unit actor scale.
 func set_native_map_lod(far: bool,screen_scale: float,marker_color: Color,selected: bool) -> void:
     _ensure_built()
     var zoom:=maxf(screen_scale,0.001)
@@ -98,6 +112,8 @@ func set_native_map_lod(far: bool,screen_scale: float,marker_color: Color,select
     native_lod_screen_scale=zoom
     native_lod_color=marker_color
     native_lod_selected=selected
+    if far:
+        set_native_display_scale(1.0)
     if changed:
         if far:
             visual_root.hide()

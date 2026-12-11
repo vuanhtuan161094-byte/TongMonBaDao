@@ -734,6 +734,68 @@ func _v9_clear_field_overlay(iso: Node) -> bool:
     var cue:=screen.get("map_worksite_cues").get(iso.get("field_v9").field_id) as Control
     return cue==null or not cue.is_visible_in_tree() or not cue.get_global_rect().intersects(bounds)
 
+# Use the exact same visible controls and genuine runtime actor nodes.
+# No screen magnification, synthesized body or modified Save fixture.
+func _v9_closeup_evidence(iso: Node,out: String,state: SimulationState,indoor_ids: Array[String],field_jobs: Dictionary) -> bool:
+    var close:=screen.find_child("NativeCloseupButton",true,false) as Button
+    if close==null or not close.is_visible_in_tree() or not SectMapCamera.VIEW_RECT.encloses(close.get_global_rect()):
+        return _fail("Native close-up control outside viewport.")
+    var before:=JSON.stringify(state.to_dict())
+    var rows: Array[Dictionary]=[]
+    var expected: Array[String]=[]
+    if not indoor_ids.is_empty():
+        expected.append("field_interior")
+    if not field_jobs.is_empty():
+        expected.append("field_work")
+    for kind in expected:
+        await _v9_click_roof(close)
+        for _frame in range(30):
+            await process_frame
+        if str(screen.get("native_close_kind"))!=kind:
+            return _fail("Native close-up missed actual "+kind)
+        var map:=screen.get("map_layer") as Control
+        if map==null or absf(map.scale.x-1.20)>0.01:
+            return _fail("Native close-up camera did not settle at 120%.")
+        var ids: Array=screen.get("native_close_ids")
+        if ids.is_empty():
+            return _fail("Native close-up selected no actual actor.")
+        var actors: Array[Dictionary]=[]
+        for raw_id in ids:
+            var id:=str(raw_id)
+            var binding: Dictionary=iso.get("field_v9").actors.get(id,{})
+            var actor:=screen.get("actor_nodes").get(id) as ModularDiscipleActor
+            if binding.is_empty() or actor==null or not actor.is_visible_in_tree() or actor.native_far_lod:
+                return _fail("Native close-up actor missing: "+id)
+            var foot:=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+            var expected_foot: Vector2=map.get_global_transform()*Vector2(binding["world"])
+            var actual_foot: Vector2=actor.get_global_transform()*foot
+            var error:=actual_foot.distance_to(expected_foot)
+            if error>0.20:
+                return _fail("Native magnification displaced real actor foot: "+id+" "+str(error))
+            var target_factor:=1.35 if bool(binding.get("inside",false)) else 1.65
+            if absf(actor.native_display_scale-target_factor)>0.01:
+                return _fail("Native close-up sprite scale mismatch: "+id)
+            var hit:=actor.click_button.get_global_rect()
+            if not SectMapCamera.VIEW_RECT.encloses(hit) or hit.size.y<90.0:
+                return _fail("Native close-up hit area too small/offscreen: "+id)
+            var hit_center: Vector2=actor.click_button.get_global_transform()*(actor.click_button.size*0.5)
+            if not hit.grow(0.5).has_point(hit_center):
+                return _fail("Native close-up hit transform disagrees: "+id)
+            actors.append({"id":id,"name":actor.display_name,"inside":binding["inside"],"visual_factor":actor.native_display_scale,"foot_error_px":error,"hit_height_px":hit.size.y,"baked":actor.baked_visual_active(),"at13":actor.has_node("AT13WorkerVisual")})
+        if not _v9_clear_field_overlay(iso):
+            return _fail("Native close-up blocked by field progress overlay.")
+        if not await _capture(out.path_join("00c_closeup_"+kind+".png")):
+            return false
+        rows.append({"kind":kind,"camera_zoom":map.scale.x,"actors":actors})
+    if rows.is_empty() or JSON.stringify(state.to_dict())!=before:
+        return _fail("Native close-up did not preserve canonical state.")
+    var receipt:=FileAccess.open(out.path_join("field_v9_closeup_receipt.json"),FileAccess.WRITE)
+    if receipt==null:
+        return _fail("Close-up receipt unavailable.")
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_fixture":true,"state_unchanged":true,"physical_click":true,"views":rows},"  "))
+    receipt.close()
+    return true
+
 func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var field := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
     if field == null or not BuildingSystem.new()._v3_active(state):
@@ -820,6 +882,8 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             await create_timer(0.15).timeout
             if not await _capture(out.path_join("v9_open_frame_%02d.png"%sample)):
                 return false
+        if not await _v9_closeup_evidence(iso,out,state,indoor_ids,field_jobs):
+            return false
         await _v9_click_roof(roof)
         for _frame in range(24):
             await process_frame

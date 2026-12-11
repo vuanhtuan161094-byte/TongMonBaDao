@@ -14,6 +14,8 @@ var imperial_idle_positions: Dictionary = {}
 const IMPERIAL_IDLE_ROUTES := ["approach:guidance","approach:body_training","approach:medicine"]
 const ZOOM_STEP := 1.12
 const CAMERA_TWEEN_SECONDS := 0.22
+const NATIVE_CLOSE_ZOOM := 1.20
+const NATIVE_FIELD_OVERVIEW_ZOOM := 0.474074
 const FOCUS_MARKER_SIZE := Vector2(82.0, 82.0)
 # Full HUD stays at 1 Hz; motion refreshes at actual quarter-step boundaries.
 const B3_HUNT_REFRESH_SECONDS := 1.0
@@ -178,6 +180,10 @@ var focus_marker_tween: Tween
 var zoom_readout: Label
 const FIELD_V9_CROP_ART := preload("res://src/presentation/uiux/field_v9_painterly.gd")
 var field_v9_roof_button: Button
+var native_close_button: Button
+var native_close_cycle := 0
+var native_close_kind := ""
+var native_close_ids: Array[String] = []
 var focus_readout: Label
 var focus_target_button: Button
 var focus_marker: Panel
@@ -467,11 +473,11 @@ func _point_over_building_management(screen_point: Vector2) -> bool:
 func _input(event: InputEvent) -> void:
     # Physical map picking runs before Controls. Let the visible V9 roof
     # control receive the actual press/release instead of picking terrain.
-    if field_v9_roof_button!=null and field_v9_roof_button.is_visible_in_tree():
-        if event is InputEventMouseButton and field_v9_roof_button.get_global_rect().has_point((event as InputEventMouseButton).position):
+    if _native_map_active() and camera_controls_panel!=null and camera_controls_panel.is_visible_in_tree():
+        if event is InputEventMouseButton and camera_controls_panel.get_global_rect().has_point((event as InputEventMouseButton).position):
             _clear_pointer_state()
             return
-        if event is InputEventScreenTouch and field_v9_roof_button.get_global_rect().has_point((event as InputEventScreenTouch).position):
+        if event is InputEventScreenTouch and camera_controls_panel.get_global_rect().has_point((event as InputEventScreenTouch).position):
             _clear_pointer_state()
             return
     if event is InputEventMouseButton and _point_over_building_management((event as InputEventMouseButton).position):
@@ -753,7 +759,7 @@ func _build_camera_controls() -> void:
     var panel := Panel.new()
     camera_controls_panel = panel
     panel.position = Vector2(1204, 150)
-    panel.size = Vector2(60, 288)
+    panel.size = Vector2(60, 332)
     panel.z_index = 20
     panel.mouse_filter = Control.MOUSE_FILTER_STOP
     panel.add_theme_stylebox_override("panel", _style(Color(0.91, 0.86, 0.72, 0.92), INK, 2, 14))
@@ -815,6 +821,17 @@ func _build_camera_controls() -> void:
     field_v9_roof_button.visible=_native_map_active() and iso_world.field_v9.active
     field_v9_roof_button.pressed.connect(_toggle_field_v9_roof)
     panel.add_child(field_v9_roof_button)
+
+    native_close_button=Button.new()
+    native_close_button.name="NativeCloseupButton"
+    native_close_button.position=Vector2(8,282)
+    native_close_button.size=Vector2(44,44)
+    native_close_button.text="Cận"
+    native_close_button.add_theme_font_size_override("font_size",12)
+    native_close_button.tooltip_text="Xem cận đệ tử (120%). Tại Linh Điền mở mái, bấm lại để đổi giữa nội thất và ruộng."
+    native_close_button.visible=_native_map_active()
+    native_close_button.pressed.connect(_focus_native_closeup)
+    panel.add_child(native_close_button)
 
     focus_readout = Label.new()
     focus_readout.text = ""
@@ -1059,6 +1076,9 @@ func _refresh_focus_readout() -> void:
         focus_readout.text = focused_label if has_focus_target else ""
 
 func _show_full_map() -> void:
+    native_close_cycle=0
+    native_close_kind=""
+    native_close_ids.clear()
     if not _native_map_active():
         _reset_camera(true)
         return
@@ -1128,13 +1148,107 @@ func _toggle_field_v9_roof() -> void:
     iso_world.field_v9.roof_open=not iso_world.field_v9.roof_open
     if field_v9_roof_button!=null:
         field_v9_roof_button.text="Đóng\nmái" if iso_world.field_v9.roof_open else "Mở\nmái"
+    native_close_cycle=0
+    native_close_kind=""
+    native_close_ids.clear()
     for row: Dictionary in iso_world.imperial_native_rows:
         if bool(row.get("field_v9",false)):
-            _focus_world_point(row["world"],2.0)
+            # Roof returns to the accepted whole-garden framing, even
+            # when previously inspecting a small part at 120%.
+            var center: Vector2=row["world"]
+            _apply_camera(NATIVE_FIELD_OVERVIEW_ZOOM,SectMapCamera.VIEW_RECT.get_center()-center*NATIVE_FIELD_OVERVIEW_ZOOM,true)
             break
     iso_world.queue_redraw()
     _sync_actor_positions()
     _refresh_map_worksite_cue_transforms()
+
+# Same camera/viewport, no second scene or detail-game. Focus actual
+# occupants, not invented actors or a decorative room position.
+func _focus_native_closeup() -> void:
+    if not _native_map_active() or map_layer==null:
+        return
+    native_close_ids.clear()
+    native_close_kind=""
+    var center: Vector2=(SectMapCamera.VIEW_RECT.get_center()-map_layer.position)/maxf(map_layer.scale.x,0.001)
+    var field=iso_world.field_v9
+    var field_in_view: bool=field.active and SectMapCamera.VIEW_RECT.intersects(_field_v9_screen_bounds())
+    var chosen:=str(focused_id) if focused_kind==&"disciple" and has_focus_target else ""
+    if not chosen.is_empty() and actor_virtual_positions.has(chosen) and (not field.active or field.actor_visible(chosen)):
+        var current:=actor_nodes.get(chosen) as ModularDiscipleActor
+        var top_left: Vector2=current.position if is_instance_valid(current) else actor_virtual_positions[chosen]
+        center=top_left+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+        native_close_ids.append(chosen)
+        native_close_kind="disciple"
+    elif field_in_view:
+        var indoor: Array[String]=[]
+        var outdoor: Array[String]=[]
+        var ids: Array=field.actors.keys()
+        ids.sort()
+        for raw_id in ids:
+            var key:=str(raw_id)
+            if not field.actor_visible(key):
+                continue
+            if bool(field.actors[key].get("inside",false)):
+                indoor.append(key)
+            else:
+                outdoor.append(key)
+        var groups: Array[Dictionary]=[]
+        if not indoor.is_empty():
+            groups.append({"kind":"field_interior","ids":indoor})
+        if not outdoor.is_empty():
+            groups.append({"kind":"field_work","ids":outdoor})
+        if not groups.is_empty():
+            var group: Dictionary=groups[posmod(native_close_cycle,groups.size())]
+            native_close_cycle+=1
+            native_close_kind=str(group["kind"])
+            center=Vector2.ZERO
+            for key: String in group["ids"]:
+                center+=Vector2(field.actors[key]["world"])
+                native_close_ids.append(key)
+            center/=float(native_close_ids.size())
+        else:
+            for row: Dictionary in iso_world.imperial_native_rows:
+                if bool(row.get("field_v9",false)):
+                    center=row["world"]
+                    break
+            native_close_kind="field"
+    else:
+        # Anywhere else on native MAP01, inspect the selected disciple or
+        # nearest currently rendered person without changing selection.
+        var best:=INF
+        for raw_id in actor_nodes.keys():
+            var key:=str(raw_id)
+            var actor:=actor_nodes[key] as ModularDiscipleActor
+            if not is_instance_valid(actor) or not actor.is_visible_in_tree():
+                continue
+            var foot:=actor.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+            var distance:=foot.distance_squared_to(center)
+            if distance<best:
+                best=distance
+                native_close_ids.assign([key])
+                native_close_kind="disciple"
+        if not native_close_ids.is_empty():
+            var actor:=actor_nodes[native_close_ids[0]] as ModularDiscipleActor
+            center=actor.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+        elif has_focus_target and focused_world_point.is_finite():
+            center=focused_world_point
+            native_close_kind="target"
+        else:
+            native_close_kind="map"
+    if not native_close_ids.is_empty():
+        # Center the head/body rather than the foot, leaving room above.
+        center.y-=38.0
+    _apply_camera(NATIVE_CLOSE_ZOOM,SectMapCamera.VIEW_RECT.get_center()-center*NATIVE_CLOSE_ZOOM,true)
+
+func _native_actor_display_factor(key: String,zoom: float) -> float:
+    if not _native_map_active():
+        return 1.0
+    var limit:=1.45
+    if iso_world.field_v9.active and iso_world.field_v9.actors.has(key):
+        # Close indoor anchors were previously accepted; don't move them
+        # or let a much wider silhouette dominate its neighboring actor.
+        limit=1.35 if bool(iso_world.field_v9.actors[key].get("inside",false)) else 1.65
+    return lerpf(1.0,limit,smoothstep(0.22,0.46,zoom))
 
 func _refresh_world_actor_visibility() -> void:
     # Materialize a bounded set of sect NPCs in the camera viewport. Selected
@@ -1147,6 +1261,8 @@ func _refresh_world_actor_visibility() -> void:
         field_v9_roof_button.visible=field_v9_active
         if field_v9_active:
             field_v9_roof_button.text="Đóng\nmái" if iso_world.field_v9.roof_open else "Mở\nmái"
+    if native_close_button!=null:
+        native_close_button.visible=_native_map_active()
     var view := SectMapCamera.VIEW_RECT
     var visible_ids: Dictionary = {}
     var candidates: Array[Dictionary] = []
@@ -1174,10 +1290,15 @@ func _refresh_world_actor_visibility() -> void:
         if not idle_in_sect and not travelling_to_work and not visual_transition and not at13_working:
             continue
         var local_top_left: Vector2 = actor_virtual_positions[key]
+        var factor:=_native_actor_display_factor(key,screen_transform.x.length())
+        var extent:=actor_size*factor
+        # Match the actual foot-pivot transform for culling; the target
+        # and physical route coordinates are still the original ones.
+        local_top_left+=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT*(1.0-factor)
         var screen_top_left: Vector2 = screen_transform * local_top_left
         var screen_size := Vector2(
-            absf(screen_transform.x.x)*actor_size.x+absf(screen_transform.y.x)*actor_size.y,
-            absf(screen_transform.x.y)*actor_size.x+absf(screen_transform.y.y)*actor_size.y
+            absf(screen_transform.x.x)*extent.x+absf(screen_transform.y.x)*extent.y,
+            absf(screen_transform.x.y)*extent.x+absf(screen_transform.y.y)*extent.y
         )
         var rect := Rect2(screen_top_left,screen_size)
         var in_view:=view.encloses(rect)
@@ -3528,8 +3649,11 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
             actor.set_native_map_lod(true,scale_now,marker,StringName(key)==selected_id and focused_kind!=&"building")
             return
         actor.set_native_map_lod(false,scale_now,Color.WHITE,false)
-    elif actor.native_far_lod:
-        actor.set_native_map_lod(false,1.0,Color.WHITE,false)
+        actor.set_native_display_scale(_native_actor_display_factor(key,scale_now))
+    else:
+        if actor.native_far_lod:
+            actor.set_native_map_lod(false,1.0,Color.WHITE,false)
+        actor.set_native_display_scale(1.0)
     AT13_VISUAL.sync_actor(actor,row,true)
 
 func _sync_actor_positions() -> void:
