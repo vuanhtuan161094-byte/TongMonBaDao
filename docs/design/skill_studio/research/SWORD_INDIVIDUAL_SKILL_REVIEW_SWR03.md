@@ -3,6 +3,8 @@
 Parent 5c5752dad9952b72a73741208bfa1b60776c4a6d. This is a sequential review ledger, not a new game, new school, runtime catalogue or final V4/V5. [V4](SWORD_POWER_MECHANICS_OVERHAUL_V4.md) remains current candidate/comparator. [SWR02](SWORD_CLONE_INHERITANCE_REVIEW_SWR02.md) retains A exact P24 baseline as comparison; B+C direction now selected, details still open. Preserve ONE GAME, existing M17/E/B27/B29/Core/EXP/Body/Boss/+25, Root OFF, actual cap3, Save v5, CSD03/04, other schools, VFX/CI/gear/economy and all LOCK/HOLD. No code or production activation. Prior D09/D11–14, six KGC adaptations remain OPEN. Keep all five style candidates pending actual review; do not discard a role solely because old design is weak.
 
 ## Review cadence
+**SWR03-SK01-R3 (owner 11/12/2026 16:40 ICT) — M01-C SELECTED / GEOMETRIC TARGETING REVIEW.** Owner explicitly selects separate 100 mastery levels per age, inherited earned power, realm cap10..100 per age; challenges the earlier no-growth Immortal/Divine curve and arbitrary low target/armor count. Design direction: actual enemies intersecting an area/line are valid contacts and each can receive its lawful armor effect; no arbitrary 1/2/3-target truncation in the proposed geometry-based F01 design. This is not permission to change the existing runtime cap3 or other LOCK/HOLD. Old B one-track recommendation superseded. Exact additive damage, geometry, effect magnitude and mastery milestones are OPEN candidates; D01/M02 not selected. Preserve CSD03/04, ONE GAME, Save v5, Core/M17 existing authority, Root OFF, other schools, CI/VFX and main. No runtime edit.
+
 **SWR03-SK01-R2 (owner 11/12/2026 16:35 ICT) — MASTERING BY REALM / REVISE SPECIALIZATION.** Owner rejects confusing apparent power/level loss on evolution, asks how concurrent Human/Immortal copies work, proposes R1 mastery cap10 rising by10 per realm to R10 cap100, R11 evolution, requests new Lv40/80/100. Adopt Human realm-cap direction for F01 design review; no regression, duplicate family, or automatic reset of earned mastery. Prior SK01-D01 remains OPEN, prior Lv40 duration and Lv80 trade-off are superseded as recommended candidate only. Distinguish one persistent 100-level track (recommended) from new age-local tracks with inherited power; later age cap policy and late-first-learn skill caps remain explicitly OPEN for owner review. No runtime, Save, migration or M17 changes; CSD03/04 protected.
 
 One family each turn: exact previous card and applicable selected baseline, actual fantasy/role, age transitions, mastery, parameters and actual event order, relevant cross-game evidence, single/pack/Boss and team AI use, inherited clone behavior, alternative A/B/C and one recorded owner decision. All fresh numbers are proposals, not blanket approved. Ordinary basic E is referenced but gets a distinct later review; first family SK01=F01. Do not infer P02 final design from F01 review, or change whole-school armor/gear math. After explicit F01 response, record decision and review next family P02 (logical R2 sequence). No pre-approval of remaining families.
@@ -77,4 +79,64 @@ Replace weak Lv40 duration-only and Lv80 mutually exclusive loss of fracture wit
 - Clone B+C: if F01 selected among a clone's lawful actives, same inherited lawful mastery at snapshot, own ATK and actual independent action/cooldown; own opening charge and own follow-up hit. Master and clone cannot spend each other's charge by default; synchronized paid attack option only after explicit design. Shared armor strongest across sources, private source separately. No copied owner XP.
 M02 options: A retain old duration + exclusive Phá Thế + numeric endpoint as comparator; B cumulative Phá Hộ/Khai Mạch/Liệt Giáp above; C two mutually exclusive specialization styles team opener versus duelist, both retain meaningful baseline armor effect, with separate detailed numbers before selection. D01 armor A/B/C remains a separate OPEN choice; no implicit approval.
 ### 4. Verification / status
-Computed all 11 raw values in JS using existing M17; monotonic at each earned level and across same-L evolution. Max100 candidate primary720/900/1110; paid Khai Mạch180 and follow-through210/300/390 only when lawful actual contacts and conditions. These are design arithmetic not native gameplay or balanced DPS. Raw possible new pressure must be compared with P02/F20, actual contact/time/cap/guard, clone multiple independent actors and single/pack/Boss; no new coefficients final until owner chooses. No runtime/Save/CI/VFX changes, no P02 next review until F01 direction resolved. 
+Computed all 11 raw values in JS using existing M17; monotonic at each earned level and across same-L evolution. Max100 candidate primary720/900/1110; paid Khai Mạch180 and follow-through210/300/390 only when lawful actual contacts and conditions. These are design arithmetic not native gameplay or balanced DPS. Raw possible new pressure must be compared with P02/F20, actual contact/time/cap/guard, clone multiple independent actors and single/pack/Boss; no new coefficients final until owner chooses. No runtime/Save/CI/VFX changes, no P02 next review until F01 direction resolved.
+
+## SK01-R3 — Three mastery tracks, continuous power and geometry-first fracture
+**SWR03-SK01-R3 (owner 11/12/2026 16:40 ICT) — M01-C SELECTED / GEOMETRIC TARGETING REVIEW.** Owner explicitly selects separate 100 mastery levels per age, inherited earned power, realm cap10..100 per age; challenges the earlier no-growth Immortal/Divine curve and arbitrary low target/armor count. Design direction: actual enemies intersecting an area/line are valid contacts and each can receive its lawful armor effect; no arbitrary 1/2/3-target truncation in the proposed geometry-based F01 design. This is not permission to change the existing runtime cap3 or other LOCK/HOLD. Old B one-track recommendation superseded. Exact additive damage, geometry, effect magnitude and mastery milestones are OPEN candidates; D01/M02 not selected. Preserve CSD03/04, ONE GAME, Save v5, Core/M17 existing authority, Root OFF, other schools, CI/VFX and main. No runtime edit.
+Owner: "đọc cái này có thấy phi lí k?... số mục tiêu là có trong phạm vi là bị đánh pahỉ k.? vạy sao số lượng địch giảm giáp lại ít thế.? - M01-C: Mỗi tầng Nhân – Tiên – Thần có 100 cấp riêng. R11 mở Tiên Lv1–10, nhưng kế thừa toàn bộ sức mạnh đã luyện ở Nhân, không bị tụt sát thương."
+Exact read parent 3c5b646e54ae83a17bf0a41f73e55a32e481f9a8. This revises SK01-R2 recommendation, not previous exact evidence or code.
+
+### 1. Owner-selected mastery direction
+- One F01 family, one equipped manifestation, one shared skill cooldown. 100 local levels in Nhân, 100 in Tiên, 100 in Thần (300 lifetime progression levels displayed by stage, not 300 simultaneous skills). For F01 realm R, unlocked current age local cap=10*(1+((R-1) mod 10)). R1/R11/R21 cap10, R10/R20/R30 cap100. Earn levels, no free grant. Existing lawful learning/evolution gates retained. Later-first-learn families need explicit cap/availability review, not blindly use this F01 example.
+- Keep actual earned mastery and previously unlocked effects on evolution. Display new era Lv1, not loss of prior Lv or force same-age refarm. No simultaneous Human+Immortal old-copy casting. If prior age unfinished, keep actual partial power; candidate permit later legitimate practice to fill unfinished tracks (allocate one receipt to one age track only; exact allocation UI/rate and XP at cap OPEN). No mandatory max100 gate unless separately selected.
+- Prior CSD03 single-track reference helper/XP staging and source remain intact but are not approved implementation for C. New aggregation is a design proposal, not silent change of locked M17 scaling. M17's curve shape is retained for each *separate local contribution* below, not reapply the multiplier to all prior power.
+
+### 2. Candidate continuous damage
+For every lawfully unlocked age i, local contribution D_i=b_i*M(L_i), b=[120,150,185] %ATK, M(L)=1+5*((L-1)/99)^1.35. New total D=sum of actual earned prior contributions + current contribution, once per actual direct hit. Never multiply cumulative inherited D by new M. Only current manifestation executed. Base coefficients are inherited reference numbers repurposed as incremental budgets, not finalized new global damage envelope. Table assumes all predecessors at100 (partial predecessor example Human L70=488.5 -> Immortal L1=638.5, never regress).
+|Age|Earliest rank|Local level|Candidate total %ATK|
+|---|---|---:|---:|
+|Nhan|R1|1|120.0|
+|Nhan|R1|10|143.6|
+|Nhan|R2|20|184.6|
+|Nhan|R3|30|234.4|
+|Nhan|R4|40|290.6|
+|Nhan|R5|50|352.2|
+|Nhan|R6|60|418.3|
+|Nhan|R7|70|488.5|
+|Nhan|R8|80|562.4|
+|Nhan|R9|90|639.7|
+|Nhan|R10|100|720.0|
+|Tien|R11|1|870.0|
+|Tien|R11|10|899.5|
+|Tien|R12|20|950.8|
+|Tien|R13|30|1013.0|
+|Tien|R14|40|1083.3|
+|Tien|R15|50|1160.2|
+|Tien|R16|60|1242.9|
+|Tien|R17|70|1330.7|
+|Tien|R18|80|1423.0|
+|Tien|R19|90|1519.6|
+|Tien|R20|100|1620.0|
+|Than|R21|1|1805.0|
+|Than|R21|10|1841.3|
+|Than|R22|20|1904.6|
+|Than|R23|30|1981.3|
+|Than|R24|40|2068.0|
+|Than|R25|50|2162.9|
+|Than|R26|60|2264.9|
+|Than|R27|70|2373.2|
+|Than|R28|80|2487.1|
+|Than|R29|90|2606.1|
+|Than|R30|100|2730.0|
+Full prior progression: R10 720, R11 entry870/cap10 899.5, R20 1620, R21 entry1805/cap10 1841.3, R30 2730. Existing Core ATK/DEF/crit/guard etc unchanged. No actual runtime HP result. F01 2730/(5*1.5)=364% ATK/sec cooldown-only at R30 before AoE and armor; highlights serious potential short-CD/ultimate balance issue. Review all families with the same selected mastery structure; exact incremental budgets may need lower than this illustration. Do not approve total multiplier or balance by extrapolation.
+
+### 3. Geometry-first F01: attack and fracture every real contact
+- Direction fixed at commitment, actual weapon sweep/line at impact, real range/terrain/path/target legality. An enemy inside the actual strike shape can receive one hit from that paid strike, not merely in the radius from the caster. Outside shape no hit. For F01 use a directed line/strip, not a full-radius omnidirectional burst. No arbitrary maximum 1/2 additional targets or selected-only armor on a successful line. Six real legal enemies inside => six independent target contacts; no same-generation double hit from cosmetics. Each positive eligible contact gets same selected armor-offer logic; actual resistance/tier/cleanse/guard/status legality per enemy remains. No guaranteed application on immune target.
+- Nhân real short blade thrust/sweep; Tiên projected sword line; Thần longer/wider sword fracture wave. Candidate use total length x full width in cells: initial forms 2.0x0.8 / 3.5x1.2 / 5.0x1.6; at local100 2.6x1.0 / 4.5x1.6 / 6.2x2.0. These are proposed illustrative geometry, not approved balance/native collision specs. Later age cannot lose already earned extent. Preserve fixed aim and actual legal contacts, no targets merely because in front half-plane.
+- Damage distribution H01 OPEN: A all true contacts full selected per-target damage, same armor offer; B priority full and other real contacts e.g.70% of primary raw, all receive same armor offer (number still unrestricted); C exclusive narrow/high damage vs wider/lower damage, same per-contact legal fracture. Recommend A for simplest readable initial design, adjust geometry/cooldown/coefficients if too strong; B if precision identity needs damage concentration. Actual native cap3 (AT/B2/consumer/perf) unchanged pending independent explicit authority and implementation. Geometry-only target policy is candidate goal, not native support claim. No global cap removal for all skills inferred.
+- D01 shared vs personal armor channels remains OPEN. If D01-B selected: cumulative shared S=8+12*u_N + (2+8*u_T when Tiên unlocked) + (2+8*u_D when Thần unlocked); effective private total E=12+18*u_N+(5+10*u_T)+(5+10*u_D), in percentage points. With completed predecessors, Human Lv100 S20/E30, Immortal Lv1 S22/E35 -> Lv100 S30/E45, Divine Lv1 S32/E50 -> Lv100 S40/E60. Prior unfinished contribution retained exactly. Proposed no regression across evolution (previous Immortal Lv1 values 15/25 were below Human max). Same armor arbitration, actual shared S=max(active offers), source residual p=(E-S)/(1-S) for E>=S, no additive duplication from owner/clones. Not approval of source effects or gear ordering.
+- M02 revision remains OPEN, previous separate extra aftershock packet replaced in preferred candidate with expanding one real strike footprint at local Lv100. Lv40 Phá Hộ and Lv80 Khai Mạch from R2 are review inputs, not approved; inherited when earned, each current-age 40/80/100 should add a meaningful new mechanic or upgrade rather than erase previous effects. If Khai Mạch retained in area design, one source/target-specific charge per actually admitted hit, consumed by next eligible own direct primary on that target (one per target, no recursion); not artificially limited to one enemy or free damage on a miss. Further age-specific milestones remain for F01 owner review.
+- Clone B+C: inherit eligible selected F01 mastery contribution and area rule at actual clone ATK; each actual separately paid action can hit true contacts, same-target shared fracture strongest; distinct own private marks and local charges. No free clone casts or production activation.
+
+### 4. Status
+M01-C direction OWNER_SELECTED. F01 D01 (armor audience), H01 (damage distribution), M02 (new milestone details), incremental damage budget/XP/source mapping and native target-cap reconciliation OPEN. Arithmetic actually computed in JS, no gameplay/CI/VFX evidence. Do not proceed to P02 before owner finishes F01 decisions. No runtime, Save, CI, VFX, economy, other school or main changes.
