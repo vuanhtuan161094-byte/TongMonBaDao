@@ -4,6 +4,7 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
 const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const PREMIUM_MINE_PILOT = preload("res://src/presentation/uiux/premium_mine_pilot_v2.gd")
+const FIELD_LIVING_PLOT_ART = preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
 const IMPERIAL_UI02_LIVE = preload("res://src/presentation/uiux/imperial_ui02_live_bindings.gd")
 const IMPERIAL_UI02_ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
 var _imperial_ui02_live := IMPERIAL_UI02_LIVE.new()
@@ -1276,7 +1277,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         var card := _facility_dash_card(grid)
         var frame := card.get_parent() as PanelContainer
         frame.name = "Facility04Plot_%02d" % (index+1)
-        frame.custom_minimum_size = Vector2(0,92 if system._v3_active(state) else 68)
+        frame.custom_minimum_size = Vector2(0,140 if system._v3_active(state) else 68)
         var style := _art05_style(Color("e9f0d5") if growing_now else Color("eee5cb"),Color("81a475") if growing_now else Color("b5a87e"),1,6)
         style.shadow_size = 0
         style.content_margin_left = 5
@@ -1293,10 +1294,20 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
             _facility04_picture(top,IMPERIAL_UI02.texture("resources/herb"),Vector2(27,27)).modulate.a = 0.38
         var number := _facility_dash_label(top,"%02d" % (index+1),16,Color("3d6751"))
         number.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        if system._v3_active(state):
+            var illustration := FIELD_LIVING_PLOT_ART.new() as Control
+            illustration.name = "FieldLivingPlotArt"
+            illustration.custom_minimum_size = Vector2(0,64)
+            illustration.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            card.add_child(illustration)
+            illustration.call("bind_plot",state,site,plot)
         var status := str(_field_plot_read(plot)["text"])
         var caption := _facility_dash_label(card,status,12)
         caption.clip_text = true
         caption.tooltip_text = status
+        if system._v3_active(state) and bool(_field_plot_read(plot)["ready"]):
+            caption.add_theme_color_override("font_color",Color("865b20"))
         if system._v3_active(state):
             var env: Dictionary = site.production_state.get("v3_plot_environment",{}).get(str(plot.get("plot_id","")),{})
             var selected := StringName(site.production_state.get("plot_crop_preferences",{}).get(str(plot.get("plot_id","")),""))
@@ -1306,7 +1317,10 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
             crop_caption.tooltip_text = name_text
             var soil_caption := _facility_dash_label(card,"Đất %d · %s"%[int(env.get("soil",0)),_field_technique_display(str(env.get("technique","normal")))],11)
             soil_caption.clip_text = true
-        _facility04_bar(card,_facility04_job_fraction(plot) if growing_now and str(plot.get("r9_phase","")) != "v3_special_spent" else 0.0)
+        var progress := _facility04_job_fraction(plot) if growing_now and str(plot.get("r9_phase","")) != "v3_special_spent" else 0.0
+        if system._v3_active(state):
+            progress = FIELD_LIVING_PLOT_ART.growth_fraction(plot,state.tick)
+        _facility04_bar(card,progress)
         var actor: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
         frame.tooltip_text = "%s · %s\n%s" % [crop_name,status,actor.display_name if actor != null else "Không giữ đệ tử"]
         frame.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1697,6 +1711,8 @@ func _facility_dash_stock(parent: Node, id: StringName) -> void:
         for grade in range(1,5):
             parts.append("Q%d %d"%[grade,warehouse.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(id,grade))])
         _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" Q1"," / ".join(parts),true)
+    elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD and BuildingSystem.new()._v3_active(state) and ResourceRegistry.V3_SPECIAL_HERBS.has(str(id)):
+        _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" đv","Tồn %d đv · khả dụng"%warehouse.v3_quantity(state,id),true)
     elif selected_building == SectMapPresentation.DEST_MINE:
         _facility_dash_resource(parent,id,str(available),"Tồn %d · khả dụng" % total,true)
     else:
@@ -1909,6 +1925,11 @@ func _facility_dashboard_refresh() -> void:
             var grid := _facility_dash_grid(column,3)
             for id in [&"linh_coc",&"thanh_linh_thao",&"tu_van_thao"]:
                 _facility_dash_stock(grid,id)
+            if system._v3_active(state):
+                _facility_dash_label(column,"LINH THỰC ĐẶC BIỆT · tồn thực",15)
+                var special_grid := _facility_dash_grid(column,3)
+                for id in ResourceRegistry.V3_SPECIAL_HERBS:
+                    _facility_dash_stock(special_grid,StringName(id))
         elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
             _facility_dash_recipe(column,site)
             _facility_dash_jobs(column,site,true)

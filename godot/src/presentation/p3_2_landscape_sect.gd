@@ -8280,9 +8280,13 @@ func _build_v3_field_environment_controls(field: BuildingState, workers: OptionB
         var plan: Dictionary = adapter.special_field_plan(StringName(specials.get_item_metadata(specials.selected)))
         if not plan.is_empty():
             special_quote.text = "Trưởng thành %dp · %d đv/lượt · tối đa %d lượt · mỗi %dp\nGieo: %d LT / %ds công · thu: %d LT / %ds công\nĐiền Lv%d · nghề Lv%d · cảnh giới %d · cần hạt thật." % [int(plan["maturity"]),int(plan["yield"]),int(plan["cap"]),int(plan["interval"]),int(plan["care"]),int(plan["plant_work"]),int(plan["harvest_cost"]),int(plan["harvest_work"]),int(plan["facility"]),int(plan["profession"]),int(plan["prep"])]
+            if int(plan["cap"]) == 1:
+                special_quote.text += "\nThu xong tự trả hạt và giải phóng ô."
+            else:
+                special_quote.text += "\nHết lượt thu: tái sinh có phí hoặc dọn cây."
     specials.item_selected.connect(update_quote)
     update_quote.call(specials.selected)
-    for pair in [["survey","Khảo giống cây lâu năm"],["nursery","Nhân giống đặc biệt · 100 nguyên liệu"],["plant","Gieo hạt đặc biệt"],["harvest","Thu hoạch cây đã chín"],["rejuvenate","Tái sinh cây đã hết lượt thu"],["clear","Dọn cây hết vòng đời"]]:
+    for pair in [["survey","Khảo giống cây lâu năm"],["nursery","Nhân giống đặc biệt · 100 nguyên liệu"],["plant","Gieo hạt đặc biệt"],["harvest","Thu hoạch cây đã chín"],["rejuvenate","Tái sinh cây đã hết lượt thu"],["clear","Dọn cây lâu năm đã hết lượt thu"]]:
         var action := Button.new()
         action.name = "V3FieldSpecial_"+str(pair[0])
         action.text = str(pair[1])

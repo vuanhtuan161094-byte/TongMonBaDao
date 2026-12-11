@@ -137,13 +137,50 @@ jobs:
         env:
           TMB_FIELD_VISUAL_DIR: ${{ contains(github.event.head_commit.message, '[field-visual]') && format('{0}/field-transaction-snapshots', runner.temp) || '' }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
+      - name: Reuse exact R1 runtime modules for explicit Field capture
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: godot/art/map01/imperial
+      - name: Reuse exact R1 native source for explicit Field capture
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: godot/art/map01/imperial_native
+      - name: Reuse exact R1 completed living source for explicit Field capture
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
+          run-id: 47791142987
+          github-token: ${{ github.token }}
+          path: godot/art/map01/imperial_native/living
+      - name: Reuse exact CI291 evaluated routes for explicit Field capture
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
+          run-id: 47868804332
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/field-ci291
       - name: Explicit Linh Dien native visual acceptance
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
         timeout-minutes: 12
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 python3-pil
+          echo "84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901  godot/art/map01/imperial_native/living/complete_manifest.json" | sha256sum -c -
+          echo "5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1  $RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" | sha256sum -c -
+          cp "$RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" godot/art/map01/imperial_native/living/evaluated_routes.json
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial_native --verify --native-world
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial --verify
           bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
           for tag in r1 perennial; do

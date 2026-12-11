@@ -599,7 +599,7 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
         replay_total += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
     if not _check(replay_total == graded_after,"V3 improved harvest cold replay no duplicate"):
         return false
-    if not _v3_field_visual_snapshot(state,"r1"):
+    if not _v3_field_visual_r1(state,worker_id):
         return false
     print("V3 IMPROVED FIELD ACTUAL HARVEST PASS "+JSON.stringify(harvested))
     # Source-contract checks for all special species, not earned high-level
@@ -687,6 +687,8 @@ func _v3_perennial_gated_transaction_fixture(earned: SimulationState, worker_id:
         var pick := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"harvest")
         if not _check(bool(pick.get("ok",false)),"V3 perennial harvest "+str(cycle)+": "+str(pick)):
             return false
+        if cycle == 4 and not _v3_field_visual_snapshot(state,"perennial"):
+            return false
         state.tick = int(pick["finish_tick"])
         buildings._process_spirit_field_plots(state,field)
         var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(pick["job_id"]),{})
@@ -704,11 +706,6 @@ func _v3_perennial_gated_transaction_fixture(earned: SimulationState, worker_id:
     var before := wh.v3_quantity(state,species)
     var renew := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"rejuvenate")
     if not _check(bool(renew.get("ok",false)) and wh.v3_quantity(state,species) == before-100,"V3 perennial paid rejuvenation: "+str(renew)):
-        return false
-    # Capture an actually admitted active rejuvenation, before completion.
-    # Existing R1 snapshot shows harvested grade stock; this one shows a
-    # real worker job on a tree that has delivered all five harvests.
-    if not _v3_field_visual_snapshot(state,"perennial"):
         return false
     state.tick = int(renew["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
@@ -858,7 +855,10 @@ func _v3_mutation_and_late_field_fixture(earned: SimulationState, worker_id: Str
     var picked := _v3_finish_special_growth(state,field,worker_id,species)
     if not _check(int(picked.get("outputs_v3",{}).get(str(species),0)) == 300 and wh.v3_quantity(state,species) == start_stock+300 and int(field.production_state.get("r9_seeds",{}).get(str(species),0)) == 1,"V3 actual mutant harvest and returned seed: "+str(picked)):
         return false
-    if not _check(bool(buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"clear").get("ok",false)),"V3 clear spent mutation"):
+    var released: Dictionary = buildings.spirit_field_plots(state,field)[0]
+    if not _check(str(released.get("status","")) == "empty" and not buildings.disciple_has_active_spirit_plot(state,worker_id,field),"V3 one-harvest mutation returns seed and automatically clears plot"):
+        return false
+    if not _check(not bool(buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"clear").get("ok",false)),"V3 reject redundant clear on already empty plot"):
         return false
     print("V3 ACTUAL MUTATION LIFECYCLE PASS "+JSON.stringify({"species":str(species),"paid_research_cycles":research_cycles,"output":picked,"gate_fixture":true}))
     # R2 ordinary crop and R3 perennial actual transactions with controlled
@@ -918,6 +918,32 @@ func _v3_finish_special_growth(state: SimulationState, field: BuildingState, wor
     state.tick = int(harvest["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
     return state.sect.economy_a_receipts.get("wage:"+str(harvest["job_id"]),{}).get("delivery",{})
+
+# Explicit GUI evidence from canonical transactions on a disposable clone.
+# No new assets/stock/experience injected: a growing herb and an admitted
+# grain planting, with the actual earned inventory and restored soil.
+func _v3_field_visual_r1(earned: SimulationState, worker_id: StringName) -> bool:
+    if OS.get_environment("TMB_FIELD_VISUAL_DIR").is_empty():
+        return true
+    var state := SimulationState.from_dict(earned.to_dict().duplicate(true))
+    var buildings := BuildingSystem.new()
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var actor: DiscipleState = state.disciples[worker_id]
+    if not _check(bool(buildings.set_spirit_plot_crop(state,field.id,&"plot_001",&"thanh_linh_thao").get("ok",false)),"Field art choose first real crop"):
+        return false
+    var first := buildings.perform_spirit_field_step(state,actor,1.0)
+    if not _check(bool(first.get("ok",false)) and str(first.get("plot_id","")) == "plot_001","Field art actual first planting "+str(first)):
+        return false
+    state.tick = int(first["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    if not _check(str(buildings.spirit_field_plots(state,field)[0].get("r9_phase","")) == "grow","Field art actual growing phase"):
+        return false
+    if not _check(bool(buildings.set_spirit_plot_crop(state,field.id,&"plot_002",&"linh_coc").get("ok",false)),"Field art choose real second crop"):
+        return false
+    var second := buildings.perform_spirit_field_step(state,actor,1.0)
+    if not _check(bool(second.get("ok",false)) and str(second.get("plot_id","")) == "plot_002","Field art actual second planting "+str(second)):
+        return false
+    return _v3_field_visual_snapshot(state,"r1")
 
 # Explicit visual evidence only. These are disposable fixture Saves.
 func _v3_field_visual_snapshot(state: SimulationState, tag: String) -> bool:

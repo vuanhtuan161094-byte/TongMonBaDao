@@ -729,12 +729,17 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         if str(entry.get("building_id","")) == str(field.id) and str(entry.get("profession","")) == "herbalism":
             field_jobs[id] = entry
     var iso = screen.get("iso_world")
-    if iso != null:
-        for entry in iso.display_instances:
-            if str(entry.get("building_id","")) == str(field.id):
-                screen.call("_focus_world_point",entry["world"],2.0)
-                break
-        screen.call("_art05_collapse_dock")
+    if iso == null or not bool(iso.imperial_native_active):
+        return _fail("Field visual evidence requires exact native R1; fallback forbidden.")
+    var focused := false
+    for entry in iso.imperial_native_rows:
+        if str(entry.get("building_id","")) == str(field.id):
+            screen.call("_focus_world_point",entry["world"],2.0)
+            focused = true
+            break
+    if not focused:
+        return _fail("Exact native Field instance was not found.")
+    screen.call("_art05_collapse_dock")
     for _frame in range(24):
         await process_frame
     if not await _capture(out.path_join("00_field_native_map.png")):
@@ -745,7 +750,13 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             return _fail("Actual Field map did not retain admitted worker binding: "+str(id))
     if OS.get_environment("TMB_FIELD_VISUAL_SOURCE").ends_with("perennial.json") and field_jobs.is_empty():
         return _fail("Perennial active paid job did not bind a map worker.")
-    print("V3 FIELD NATIVE WORK BINDINGS ",JSON.stringify(field_jobs))
+    # Report candidate vs genuinely positioned native workers separately.
+    var physically_bound := 0
+    var positions: Dictionary = screen.get("imperial_actor_valid")
+    for id in field_jobs:
+        if bool(positions.get(id,false)):
+            physically_bound += 1
+    print("V3 FIELD NATIVE WORK BINDINGS ",JSON.stringify({"jobs":field_jobs,"physically_bound":physically_bound,"holds":iso.imperial_space.living_holds}))
     screen.call("_open_player_building",SectMapPresentation.DEST_SPIRIT_FIELD)
     for _i in range(3):
         await process_frame
@@ -756,8 +767,28 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var plots := panel.find_child("Facility04Plots",true,false) as GridContainer
     if qi == null or plots == null or plots.get_child_count() != BuildingSystem.new().spirit_field_plots(state,field).size():
         return _fail("Field dashboard did not bind actual Qi and all plots.")
+    var art_rows: Array = []
+    for panel_row in plots.get_children():
+        var art_node := panel_row.find_child("FieldLivingPlotArt",true,false)
+        if art_node == null:
+            return _fail("Missing actual living plot illustration.")
+        art_rows.append(art_node.call("evidence"))
+    var nonempty_art := 0
+    var worker_art := 0
+    for row in art_rows:
+        if str(row.get("stage","")) != "empty":
+            nonempty_art += 1
+        if bool(row.get("worker",false)):
+            worker_art += 1
+    if nonempty_art == 0 or worker_art == 0:
+        return _fail("Living plot art did not bind the actual active source state.")
     if not await _capture(out.path_join("01_field_overview.png")):
         return false
+    # Actual animation phases, no synthetic changes to SimulationState.
+    for sample in range(3):
+        await create_timer(0.20).timeout
+        if not await _capture(out.path_join("01_field_motion_%02d.png"%sample)):
+            return false
     var actions := panel.find_child("FacilityTab_1",true,false) as Button
     if actions == null:
         return _fail("Field management tab missing.")
@@ -799,7 +830,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var receipt := FileAccess.open(out.path_join("field_visual_receipt.json"),FileAccess.WRITE)
     if receipt == null:
         return _fail("Field visual receipt unavailable.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":int(field.metrics.get("v3_units_produced",0)),"source_fixture":true,"earned_progression":false,"clock_only_rebase":true,"field_worker_bindings":field_jobs,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":int(field.metrics.get("v3_units_produced",0)),"source_fixture":true,"earned_progression":false,"clock_only_rebase":true,"field_worker_bindings":field_jobs,"native_physically_bound_workers":physically_bound,"living_plot_art":art_rows,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
     receipt.close()
     return true
 
