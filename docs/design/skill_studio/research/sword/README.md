@@ -10,6 +10,9 @@ OWNER 2026-12-11 — SWORD LEGACY ARCHITECTURE RETIRED. Kiếm Tu has ONE unifie
 
 Five flexible playstyles: Sát Kiếm – Phá Giới; Thân Kiếm – Vô Ảnh; Ngự Kiếm – Vạn Kiếm; Hộ Kiếm – Trấn Thế; Kiếm Thể – Kiếm Linh. These are mixable build styles, NOT branches or mandatory lineage choices.
 
+## Conversion status
+[C06/RGC01](../../../TMB_C06_COMBAT_FOUNDATION_CONVERSION.md): broad research closed, F08 contact kernel native source written; test not run, live integration and exact source/ID/Save migration HOLD. Do not start V5 or old architecture research.
+
 ## Compatibility boundary
 Current native catalogue and consumer remain unchanged pending exact mapping, learned ownership, skill slots, mastery, source/actor, cap and Save migration. Do not use them as desired architecture. No reset, no merge main, ONE GAME. R19's 390 research references remain intact. No V5 or runtime acceptance inferred.
 
