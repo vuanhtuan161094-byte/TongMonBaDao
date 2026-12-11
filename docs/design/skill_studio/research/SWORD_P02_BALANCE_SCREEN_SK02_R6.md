@@ -35,3 +35,6 @@ R5 risks: mark damage plus Cộng+30%, 2 starter marks and refund1s/6s. R30 solo
 |Cooldown reward / recipient interval|1s/6s|.75s/8s|.5s/8s|
 |Tái Mạch starter|2|1|1|
 Keep probabilities25→35/35→45/45→55%, quantity1/2/2–3, threshold3/5/8, typed Thực/Hư/Cộng and mastery identities. C reward .5/8=6.25% authored-time credit cap, not exact DPS. One per recipient globally across targets. No ultimate refund, no arbitrary target cap. C Divine100 Thực240+Hư160+Cộng240 solo or Cộng288 split144/144 on actual cooperative paid strikes. P02 not yet accepted. Preserve F01, all LOCK/HOLD, CSD03/04, no Save/runtime/CI/VFX/main changes. No unrun results, no native proof. Owner decision next.
+
+## Owner provisional decision — 2026-12-11 18:01 ICT
+Owner quoted C (60/70/80%) and said "tạm chốt skill này. t k hài lòng lắm đâu. tiếp túc skill tiếp". Record SK02-D05=C PROVISIONAL OWNER_SELECTED. R5 Thực/Hư/Cộng mechanics with exact C envelope; user dissatisfaction retained as a required quality revisit in final cross-kit review. Do not reopen isolated P02 loop now or infer approval for runtime, native status/cooldown/clone/Save, all other families, or final school. Earlier R5 numerical alternative superseded as working candidate; old OPEN text above is historical. F01 remains accepted. Next F03 [SK03-R1](SWORD_F03_MOVEMENT_REVIEW_SK03.md).
