@@ -966,7 +966,7 @@ func _facility_dashboard_metrics() -> void:
             [occupied_label,"%d / %d" % [occupied,capacity],"timer"],
             ["ĐÃ GÁN / CHỜ CHỖ","%d / %d" % [assigned.size(),maxi(0,assigned.size()-active.size())],"worker"],
             ["MẺ HOÀN TẤT",str(int(site.metrics.get("production_batches",0))),"timer"],
-            ["ĐÃ NHẬP KHO",str(int(site.metrics.get("units_produced",0))),"resource"]
+            ["ĐÃ NHẬP KHO",str(int(site.metrics.get("v3_units_produced",0))) if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and system._v3_active(state) else str(int(site.metrics.get("units_produced",0))),"resource"]
         ]
     for entry in rows:
         _facility04_metric(str(entry[0]),str(entry[1]),str(entry[2]))
@@ -1249,15 +1249,20 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
     var ready := 0
     for raw in plots:
         if raw is Dictionary and StringName(raw.get("status","")) == BuildingSystem.PLOT_GROWING:
-            if int(raw.get("finish_tick",state.tick)) <= state.tick:
+            if bool(_field_plot_read(raw)["ready"]):
                 ready += 1
             else:
                 growing += 1
-    _facility_dash_label(parent,"%d ĐANG TRỒNG  ·  %d CHỜ THU  ·  %d Ô" % [growing,ready,plots.size()],17)
+    _facility_dash_label(parent,"%d Ô ĐANG DÙNG  ·  %d CHỜ THU  ·  %d Ô" % [growing,ready,plots.size()],17)
+    var system := BuildingSystem.new()
+    if system._v3_active(state):
+        var qi := system.v3_field_qi(state)
+        var source_label := _facility_dash_label(parent,"LINH KHÍ  %.1f / %.1f  ·  +%.1f/phút  ·  khả dụng %d LT" % [float(qi.get("stored",0))/1000.0,float(qi.get("capacity",0))/1000.0,float(qi.get("flow",0))/1000.0,EconomySystem.new().r24_available_cash(state)],14)
+        source_label.name = "V3FieldQiReadout"
     var policy := _facility_dash_label(parent,_spirit_field_policy_label(site),13)
     policy.clip_text = true
     policy.tooltip_text = policy.text
-    var grid := _facility_dash_grid(parent,6)
+    var grid := _facility_dash_grid(parent,4 if system._v3_active(state) else 6)
     grid.name = "Facility04Plots"
     grid.add_theme_constant_override("h_separation",5)
     grid.add_theme_constant_override("v_separation",5)
@@ -1271,7 +1276,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         var card := _facility_dash_card(grid)
         var frame := card.get_parent() as PanelContainer
         frame.name = "Facility04Plot_%02d" % (index+1)
-        frame.custom_minimum_size = Vector2(0,68)
+        frame.custom_minimum_size = Vector2(0,92 if system._v3_active(state) else 68)
         var style := _art05_style(Color("e9f0d5") if growing_now else Color("eee5cb"),Color("81a475") if growing_now else Color("b5a87e"),1,6)
         style.shadow_size = 0
         style.content_margin_left = 5
@@ -1288,15 +1293,22 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
             _facility04_picture(top,IMPERIAL_UI02.texture("resources/herb"),Vector2(27,27)).modulate.a = 0.38
         var number := _facility_dash_label(top,"%02d" % (index+1),16,Color("3d6751"))
         number.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        var status := "Trống"
-        if growing_now:
-            var remaining := maxi(0,int(plot.get("finish_tick",state.tick))-state.tick)
-            status = "Thu hoạch" if remaining == 0 else "%dp · ×%d" % [remaining,int(plot.get("routine_yield",0))]
+        var status := str(_field_plot_read(plot)["text"])
         var caption := _facility_dash_label(card,status,12)
         caption.clip_text = true
-        _facility04_bar(card,_facility04_job_fraction(plot) if growing_now else 0.0)
+        caption.tooltip_text = status
+        if system._v3_active(state):
+            var env: Dictionary = site.production_state.get("v3_plot_environment",{}).get(str(plot.get("plot_id","")),{})
+            var selected := StringName(site.production_state.get("plot_crop_preferences",{}).get(str(plot.get("plot_id","")),""))
+            var name_text := crop_name if growing_now else (ResourceRegistry.new().display_name(selected) if selected != &"" else "Theo nhu cầu")
+            var crop_caption := _facility_dash_label(card,name_text,12)
+            crop_caption.clip_text = true
+            crop_caption.tooltip_text = name_text
+            var soil_caption := _facility_dash_label(card,"Đất %d · %s"%[int(env.get("soil",0)),_field_technique_display(str(env.get("technique","normal")))],11)
+            soil_caption.clip_text = true
+        _facility04_bar(card,_facility04_job_fraction(plot) if growing_now and str(plot.get("r9_phase","")) != "v3_special_spent" else 0.0)
         var actor: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
-        frame.tooltip_text = "%s · %s\n%s" % [crop_name,status,actor.display_name if actor != null else "Chưa phân công"]
+        frame.tooltip_text = "%s · %s\n%s" % [crop_name,status,actor.display_name if actor != null else "Không giữ đệ tử"]
         frame.mouse_filter = Control.MOUSE_FILTER_PASS
 
 func _facility04_forge_header(parent: Node, site: BuildingState) -> void:
@@ -1512,7 +1524,7 @@ func _facility04_prioritize_production() -> void:
     var priority: Array[Node] = []
     var names: Array[String] = []
     if selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
-        names = ["FacilityFieldPolicyGrid","FieldPolicySummary"]
+        names = ["FacilityFieldPolicyGrid","FieldPolicySummary","FacilityPlotChoices","V3FieldWorker","V3FieldOrdinary","V3FieldNursery"]
     elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
         names = ["AlchemyRecipeToggle","SX01Enable","SX01RecipeMode","Facility04QualityGrid","Facility04RecipeGrid","R24AdvancedRecipePicker"]
     else:
@@ -1680,7 +1692,12 @@ func _facility_dash_stock(parent: Node, id: StringName) -> void:
     var warehouse := WarehouseSystem.new()
     var total := warehouse.quantity(state,id)
     var available := warehouse.available_quantity(state,id)
-    if selected_building == SectMapPresentation.DEST_MINE:
+    if selected_building == SectMapPresentation.DEST_SPIRIT_FIELD and BuildingSystem.new()._v3_active(state) and ResourceRegistry.v3_crop_grade(id) == 1:
+        var parts: Array[String] = []
+        for grade in range(1,5):
+            parts.append("Q%d %d"%[grade,warehouse.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(id,grade))])
+        _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" Q1"," / ".join(parts),true)
+    elif selected_building == SectMapPresentation.DEST_MINE:
         _facility_dash_resource(parent,id,str(available),"Tồn %d · khả dụng" % total,true)
     else:
         _facility_dash_resource(parent,id,_compact_number(available),"Tồn "+_compact_number(total)+" · khả dụng",true)
@@ -2048,6 +2065,8 @@ func _rebuild_building_management_controls() -> void:
                 category = "upgrade"
             elif heading.begins_with("PHÂN CÔNG"):
                 category = "crew"
+            elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD and (heading.begins_with("ĐẤT & LINH KHÍ") or heading.begins_with("CÔNG CỤ LINH THỰC") or heading.begins_with("LINH THỰC ĐẶC BIỆT") or heading.begins_with("ĐIỀU PHỐI HẠT GIỐNG")):
+                category = "advanced"
             elif heading.begins_with("TRUYỀN NGHỀ") or heading.begins_with("Ô RUỘNG") or heading.begins_with("TRẬN PHÁP") or heading.begins_with("CHẾ PHÙ") or heading.begins_with("PHÁP BẢO"):
                 category = "advanced"
             else:
@@ -2056,6 +2075,8 @@ func _rebuild_building_management_controls() -> void:
                 forge_worker_pending = true
         var key := str(child.name)
         var section := category
+        if selected_building == SectMapPresentation.DEST_SPIRIT_FIELD and key in ["V3FieldWorker","V3FieldOrdinary"]:
+            child.set_meta("ui03_shared_worker",true)
         if key.begins_with("Person_") or key.begins_with("Workforce"):
             section = "crew"
         elif key.begins_with("V57BuildProducer_"):
@@ -2128,7 +2149,7 @@ func _facility_actions_pack_field() -> void:
         var grid := GridContainer.new()
         grid.name = "FacilityPlotChoices"
         grid.columns = 3
-        grid.set_meta("ui03_category","advanced")
+        grid.set_meta("ui03_category","production")
         grid.add_theme_constant_override("h_separation",6)
         grid.add_theme_constant_override("v_separation",6)
         var index := plot_rows[0].get_index()
@@ -2416,8 +2437,12 @@ func _facility_actions_sync() -> void:
         var active := str(button.name) == "FacilityAction_"+_facility_action_section
         _facility04_action_skin(button,active)
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-        if selected_building == SectMapPresentation.DEST_MINE:
-            button.add_theme_font_size_override("font_size",16)
+        if selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
+            button.text = str({"FacilityAction_production":"Canh tác","FacilityAction_crew":"Nhân lực","FacilityAction_upgrade":"Nâng cấp","FacilityAction_advanced":"Đất & giống"}.get(str(button.name),button.text))
+        else:
+            button.text = str({"FacilityAction_production":"Sản xuất","FacilityAction_crew":"Nhân lực","FacilityAction_upgrade":"Nâng cấp","FacilityAction_advanced":"Chuyên sâu"}.get(str(button.name),button.text))
+            if selected_building == SectMapPresentation.DEST_MINE:
+                button.add_theme_font_size_override("font_size",16)
     for child in building_management_container.get_children():
         if not child is Control:
             continue

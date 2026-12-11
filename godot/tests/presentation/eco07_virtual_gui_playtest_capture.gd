@@ -22,6 +22,17 @@ func _run() -> void:
         _fail("Cannot create QA output directory: " + out)
         return
     _cleanup()
+    var field_source := OS.get_environment("TMB_FIELD_VISUAL_SOURCE")
+    if not field_source.is_empty():
+        if not FileAccess.file_exists(field_source):
+            _fail("Exact isolated field transaction source missing.")
+            return
+        var copied := FileAccess.open(SAVE_PATH,FileAccess.WRITE)
+        if copied == null:
+            _fail("Cannot copy Field fixture to isolated GUI Save.")
+            return
+        copied.store_buffer(FileAccess.get_file_as_bytes(field_source))
+        copied.close()
     ProjectSettings.set_setting("runtime/live_save_path",SAVE_PATH)
     DisplayServer.window_set_size(Vector2i(1280,720))
     var scene := load("res://scenes/p3/p3_2_landscape_sect.tscn") as PackedScene
@@ -35,6 +46,16 @@ func _run() -> void:
     var state: SimulationState = screen.get("state")
     if state == null or not bool(screen.get("runtime_ready")):
         _fail("Live gameplay runtime did not initialize in GUI.")
+        return
+    if not field_source.is_empty():
+        if not await _capture_field_v3(out,state):
+            return
+        screen.set("runtime_ready",false)
+        screen.queue_free()
+        await process_frame
+        _cleanup()
+        print("V3 FIELD NATIVE CAPTURE PASS")
+        quit(0)
         return
     # Owner-approved full-data UI fixture: never exported or used as an
     # earned Save. The existing isolated user path is cleaned on every exit.
@@ -674,6 +695,74 @@ func _qa_forest_visual_regrowth(state: SimulationState,site: BuildingState) -> D
     state.tick = next_tick
     return {"ok":true,"from_tick":previous,"to_tick":next_tick,"stock_before":int(before["stock"]),"stock_after_natural_regrowth":int(after["stock"])}
 
+
+# Exact native OneGame screen with actual SAFE02 crop/soil/perennial receipts.
+func _capture_field_v3(out: String,state: SimulationState) -> bool:
+    var field := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    if field == null or not BuildingSystem.new()._v3_active(state):
+        return _fail("V3 Field snapshot not active in native scene.")
+    if int(field.metrics.get("v3_units_produced",0)) <= 0:
+        return _fail("V3 native source has no actual harvest.")
+    for timer_name in ["runtime_poll_timer","autosave_timer"]:
+        var timer := screen.get(timer_name) as Timer
+        if timer != null:
+            timer.stop()
+    screen.call("_open_player_building",SectMapPresentation.DEST_SPIRIT_FIELD)
+    for _i in range(3):
+        await process_frame
+    var panel := screen.find_child("BuildingOperationPanel",true,false) as Control
+    if panel == null or not panel.is_visible_in_tree() or panel.size.distance_to(Vector2(1280,720)) > 2.0:
+        return _fail("Actual Field full-screen management missing.")
+    var qi := panel.find_child("V3FieldQiReadout",true,false) as Label
+    var plots := panel.find_child("Facility04Plots",true,false) as GridContainer
+    if qi == null or plots == null or plots.get_child_count() != BuildingSystem.new().spirit_field_plots(state,field).size():
+        return _fail("Field dashboard did not bind actual Qi and all plots.")
+    if not await _capture(out.path_join("01_field_overview.png")):
+        return false
+    var actions := panel.find_child("FacilityTab_1",true,false) as Button
+    if actions == null:
+        return _fail("Field management tab missing.")
+    actions.pressed.emit()
+    await process_frame
+    for section in ["production","crew","advanced","upgrade"]:
+        screen.call("_facility_actions_set",section)
+        await process_frame
+        if section == "advanced":
+            var picker := panel.find_child("V3FieldSpecies",true,false) as OptionButton
+            var quote := panel.find_child("V3FieldSpecialQuote",true,false) as Label
+            var plot_picker := panel.find_child("V3FieldPlot",true,false) as OptionButton
+            if picker == null or quote == null or plot_picker == null or not picker.is_visible_in_tree() or not plot_picker.is_visible_in_tree():
+                return _fail("Field special and plot controls hidden in advanced tab.")
+            if picker.item_count != 6 or plot_picker.item_count != BuildingSystem.new().spirit_field_plots(state,field).size():
+                return _fail("Field controls lost actual species/plot bindings.")
+            for index in range(picker.item_count):
+                if str(picker.get_item_metadata(index)) == "thanh_linh_qua":
+                    picker.select(index)
+                    picker.item_selected.emit(index)
+                    break
+            if not quote.text.contains("20 LT / 30s") or not quote.text.contains("5 lượt"):
+                return _fail("Perennial quote does not reflect v2 terms.")
+            var scroll := panel.find_child("BuildingOperationScroll",true,false) as ScrollContainer
+            if scroll != null:
+                scroll.ensure_control_visible(quote)
+            if not await _capture(out.path_join("03b_field_perennial_quote.png")):
+                return false
+            if scroll != null:
+                scroll.scroll_vertical = 0
+        if not await _capture(out.path_join("02_field_"+section+".png")):
+            return false
+    var status := panel.find_child("FacilityTab_2",true,false) as Button
+    if status == null:
+        return _fail("Field status tab missing.")
+    status.pressed.emit()
+    if not await _capture(out.path_join("04_field_status.png")):
+        return false
+    var receipt := FileAccess.open(out.path_join("field_visual_receipt.json"),FileAccess.WRITE)
+    if receipt == null:
+        return _fail("Field visual receipt unavailable.")
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":int(field.metrics.get("v3_units_produced",0)),"source_fixture":true,"earned_progression":false,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
+    receipt.close()
+    return true
 
 func _capture_all_facilities(out: String) -> bool:
     var destinations := [

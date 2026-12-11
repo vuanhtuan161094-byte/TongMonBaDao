@@ -599,6 +599,8 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
         replay_total += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
     if not _check(replay_total == graded_after,"V3 improved harvest cold replay no duplicate"):
         return false
+    if not _v3_field_visual_snapshot(state,"r1"):
+        return false
     print("V3 IMPROVED FIELD ACTUAL HARVEST PASS "+JSON.stringify(harvested))
     # Source-contract checks for all special species, not earned high-level
     # crop acceptance. No grant of rare samples or progressed worker levels.
@@ -708,8 +710,19 @@ func _v3_perennial_gated_transaction_fixture(earned: SimulationState, worker_id:
     var regrown: Dictionary = buildings.spirit_field_plots(state,field)[0]
     if not _check(str(regrown.get("r9_phase","")) == "v3_special_grow" and int(regrown.get("v3_special",{}).get("count",-1)) == 0 and int(state.sect.economy_a_receipts.get("wage:"+str(renew["job_id"]),{}).get("labor_base",0)) == 25,"V3 perennial rejuvenation restarts maturity"):
         return false
+    if not _v3_field_visual_snapshot(state,"perennial"):
+        return false
     print("V3 PERENNIAL GATED TRANSACTION PASS "+JSON.stringify({"species":str(species),"harvested":harvested_total,"harvests":5,"work":70,"care":45,"rejuvenation_work":25,"rejuvenation_input":100,"gate_fixture":true,"earned_level":false}))
     return true
+
+# Explicit visual evidence only. These are disposable fixture Saves.
+func _v3_field_visual_snapshot(state: SimulationState, tag: String) -> bool:
+    var directory := OS.get_environment("TMB_FIELD_VISUAL_DIR")
+    if directory.is_empty():
+        return true
+    if not _check(DirAccess.make_dir_recursive_absolute(directory) == OK,"V3 field visual snapshot directory"):
+        return false
+    return _check(SaveService.new().save_to_path(state,directory.path_join(tag+".json")) == OK,"V3 field visual snapshot "+tag)
 
 func _legacy_state() -> SimulationState:
     var state := P37Factory.create_state(283)

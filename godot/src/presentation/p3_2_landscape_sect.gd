@@ -8107,7 +8107,7 @@ func _build_spirit_field_management() -> void:
         group_button.add_theme_font_size_override("font_size", 11)
         group_button.disabled = has_plot
         if has_plot:
-            group_button.tooltip_text = "Ô đang trồng giữ đệ tử tới khi thu hoạch xong."
+            group_button.tooltip_text = "Đệ tử đang thực hiện công việc; sinh trưởng thụ động không giữ đệ tử."
         elif in_group:
             group_button.pressed.connect(Callable(self, "_assign_building_group").bind(
                 disciple.id, &"", "Đã rút %s khỏi Đội Linh Thực." % disciple.display_name
@@ -8140,7 +8140,7 @@ func _build_spirit_field_management() -> void:
 
         var plant_button := Button.new()
         plant_button.name = "FieldPlant_%s" % str(disciple.id)
-        plant_button.text = "Gieo trồng"
+        plant_button.text = "Canh tác / thu" if v3_field else "Gieo trồng"
         plant_button.custom_minimum_size = Vector2(82, 34)
         plant_button.add_theme_font_size_override("font_size", 10)
         var reason := _spirit_field_start_reason(disciple, field, active_ids)
@@ -8172,6 +8172,7 @@ func _build_v3_field_nursery(field: BuildingState, active_ids: Array) -> void:
         line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         building_management_container.add_child(line)
     var worker_picker := OptionButton.new()
+    worker_picker.name = "V3FieldWorker"
     for worker_id in active_ids:
         var actor: DiscipleState = state.disciples.get(worker_id)
         if actor == null or not buildings._r9_worker_ready(state,field,actor):
@@ -8180,15 +8181,17 @@ func _build_v3_field_nursery(field: BuildingState, active_ids: Array) -> void:
         worker_picker.set_item_metadata(worker_picker.item_count-1,str(worker_id))
     building_management_container.add_child(worker_picker)
     var crop_picker := OptionButton.new()
+    crop_picker.name = "V3FieldOrdinary"
     for crop_id in spirit_crop_registry.eligible_crop_ids(field.level):
         var plan := buildings._v3_material(state,crop_id)
         if plan.is_empty():
             continue
-        crop_picker.add_item("%s · %d hạt · Kho %d"%[spirit_crop_registry.display_name(crop_id),int(seeds.get(str(crop_id),0)),wh.v3_available_quantity(state,spirit_crop_registry.output_resource_id(crop_id))])
+        crop_picker.add_item("%s · %d hạt · Kho %d · %d LT nền/vụ"%[spirit_crop_registry.display_name(crop_id),int(seeds.get(str(crop_id),0)),wh.v3_available_quantity(state,spirit_crop_registry.output_resource_id(crop_id)),int(plan["external_seed_or_care_cost_CT"])])
         crop_picker.set_item_metadata(crop_picker.item_count-1,str(crop_id))
     building_management_container.add_child(crop_picker)
     var nursery := Button.new()
-    nursery.text = "Nhân giống · 6 phút · 60 công"
+    nursery.name = "V3FieldNursery"
+    nursery.text = "Nhân giống · 6 phút · 60 giây công"
     nursery.disabled = worker_picker.item_count == 0 or crop_picker.item_count == 0 or not _runtime_ui_write_ready()
     nursery.pressed.connect(Callable(self,"_v3_field_nursery_from_ui").bind(field.id,worker_picker,crop_picker))
     building_management_container.add_child(nursery)
@@ -8201,23 +8204,24 @@ func _build_v3_field_environment_controls(field: BuildingState, workers: OptionB
     var buildings := BuildingSystem.new()
     var wh := WarehouseSystem.new()
     var source := buildings.v3_field_qi(state)
-    _add_management_section_label("LINH KHÍ · DÙNG CHUNG TÔNG MÔN")
+    _add_management_section_label("ĐẤT & LINH KHÍ · DÙNG CHUNG TÔNG MÔN")
     var qi := Label.new()
     qi.text = "Nguồn %s · %.1f / %.1f · +%.1f/phút"%[str(source.get("site_id","chưa cấp")),float(source.get("stored",0))/1000.0,float(source.get("capacity",0))/1000.0,float(source.get("flow",0))/1000.0]
     qi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     building_management_container.add_child(qi)
     var plots := OptionButton.new()
+    plots.name = "V3FieldPlot"
     for plot in buildings.spirit_field_plots(state,field):
         var id := str(plot["plot_id"])
         var env: Dictionary = field.production_state.get("v3_plot_environment",{}).get(id,{})
         var special: Dictionary = plot.get("v3_special",{})
         var crop := StringName(plot.get("crop_id",""))
         var phase := str(plot.get("r9_phase",""))
-        var desc := spirit_crop_registry.display_name(crop)+" · "+phase if crop != &"" else "trống"
+        var desc := spirit_crop_registry.display_name(crop)+" · "+str(_field_plot_read(plot)["text"]) if crop != &"" else "Trống"
         if phase.begins_with("v3_special_"):
             var plan: Dictionary = adapter.special_field_plan(crop)
-            desc += " · thu %d/%d · còn %d phút"%[int(special.get("count",0)),int(plan.get("cap",1)),int(special.get("remaining",0))]
-        plots.add_item("%s · Đất %d · %s · %s"%[id,int(env.get("soil",0)),str(env.get("technique","normal")),desc])
+            desc += " · thu %d/%d"%[int(special.get("count",0)),int(plan.get("cap",1))]
+        plots.add_item("Ô %02d · Đất %d · %s · %s"%[int(id.trim_prefix("plot_")),int(env.get("soil",0)),_field_technique_display(str(env.get("technique","normal"))),desc])
         plots.set_item_metadata(plots.item_count-1,id)
     building_management_container.add_child(plots)
     var elements := OptionButton.new()
@@ -8232,11 +8236,13 @@ func _build_v3_field_environment_controls(field: BuildingState, workers: OptionB
         button.pressed.connect(Callable(self,"_v3_field_project_ui").bind(field.id,workers,plots,ordinary,elements,str(pair[0]) == "branch"))
         building_management_container.add_child(button)
     var techniques := OptionButton.new()
+    techniques.name = "V3FieldTechnique"
     for pair in [["normal","Thường"],["thuc_sinh","Thúc Sinh"],["duong_linh","Dưỡng Linh"],["phong_thu","Phong Thu"],["di_bien","Dị Biến (cần đủ nghề và cấp Điền)"]]:
         techniques.add_item(pair[1])
         techniques.set_item_metadata(techniques.item_count-1,pair[0])
     building_management_container.add_child(techniques)
     var tech_button := Button.new()
+    tech_button.name = "V3FieldApplyTechnique"
     tech_button.text = "Áp dụng kỹ thuật cho vụ tiếp theo"
     tech_button.disabled = plots.item_count == 0 or not _runtime_ui_write_ready()
     tech_button.pressed.connect(Callable(self,"_v3_field_tech_ui").bind(field.id,plots,techniques))
@@ -8257,14 +8263,28 @@ func _build_v3_field_environment_controls(field: BuildingState, workers: OptionB
     building_management_container.add_child(equip)
     _add_management_section_label("LINH THỰC ĐẶC BIỆT · NGUỒN GIỐNG THẬT")
     var specials := OptionButton.new()
+    specials.name = "V3FieldSpecies"
     var seeds: Dictionary = field.production_state.get("r9_seeds",{})
     for id in ResourceRegistry.V3_SPECIAL_HERBS:
         var plan: Dictionary = adapter.special_field_plan(StringName(id))
         specials.add_item("%s · %d hạt · %d Q1 · Điền %d / nghề %d"%[ResourceRegistry.new().display_name(StringName(id)),int(seeds.get(id,0)),wh.v3_quantity(state,StringName(id)),int(plan["facility"]),int(plan["profession"])])
         specials.set_item_metadata(specials.item_count-1,id)
     building_management_container.add_child(specials)
+    var special_quote := Label.new()
+    special_quote.name = "V3FieldSpecialQuote"
+    special_quote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    building_management_container.add_child(special_quote)
+    var update_quote := func(_index: int) -> void:
+        if specials.selected < 0:
+            return
+        var plan: Dictionary = adapter.special_field_plan(StringName(specials.get_item_metadata(specials.selected)))
+        if not plan.is_empty():
+            special_quote.text = "Trưởng thành %dp · %d đv/lượt · tối đa %d lượt · mỗi %dp\nGieo: %d LT / %ds công · thu: %d LT / %ds công\nĐiền Lv%d · nghề Lv%d · cảnh giới %d · cần hạt thật." % [int(plan["maturity"]),int(plan["yield"]),int(plan["cap"]),int(plan["interval"]),int(plan["care"]),int(plan["plant_work"]),int(plan["harvest_cost"]),int(plan["harvest_work"]),int(plan["facility"]),int(plan["profession"]),int(plan["prep"])]
+    specials.item_selected.connect(update_quote)
+    update_quote.call(specials.selected)
     for pair in [["survey","Khảo giống cây lâu năm"],["nursery","Nhân giống đặc biệt · 100 nguyên liệu"],["plant","Gieo hạt đặc biệt"],["harvest","Thu hoạch cây đã chín"],["rejuvenate","Tái sinh cây đã hết lượt thu"],["clear","Dọn cây hết vòng đời"]]:
         var action := Button.new()
+        action.name = "V3FieldSpecial_"+str(pair[0])
         action.text = str(pair[1])
         action.disabled = (workers.item_count == 0 and str(pair[0]) != "clear") or plots.item_count == 0 or not _runtime_ui_write_ready()
         action.pressed.connect(Callable(self,"_v3_special_field_ui").bind(field.id,plots,workers,specials,str(pair[0])))
@@ -8428,6 +8448,10 @@ func _spirit_field_start_reason(disciple: DiscipleState, field: BuildingState, a
     if buildings.disciple_has_active_spirit_plot(state, disciple.id):
         return "Đệ tử đang phụ trách một ô Linh Điền; chờ thu hoạch trước khi gieo nơi khác."
 
+    if buildings._v3_active(state):
+        if not buildings._r9_worker_ready(state,field,disciple):
+            return "Đệ tử chưa rảnh hoặc chưa đủ điều kiện làm việc."
+        return "" if buildings.work_available(state,WorkforceSystem.PROF_HERBALISM,disciple) else "Chưa có vụ thu hoặc ô có đủ giống, linh khí, phí và điều kiện."
     var has_empty := false
     for raw_plot in buildings.spirit_field_plots(state, field):
         if raw_plot is Dictionary and StringName(raw_plot.get("status", "")) == BuildingSystem.PLOT_EMPTY:
@@ -9593,6 +9617,71 @@ func _mine_operation_text() -> String:
 func _mining_member_status(disciple: DiscipleState, has_active_slot: bool, mine: BuildingState = null) -> String:
     return _resource_job_member_status(disciple,WorkforceSystem.PROF_MINING,has_active_slot,mine)
 
+# Read only: infrastructure and passive/spent phases are not harvests.
+func _field_plot_read(plot: Dictionary) -> Dictionary:
+    var phase := str(plot.get("r9_phase",""))
+    var occupied := StringName(plot.get("status","")) == BuildingSystem.PLOT_GROWING
+    var crop := StringName(plot.get("crop_id",""))
+    var eta := maxi(0,int(plot.get("finish_tick",state.tick))-state.tick)
+    var count := maxi(0,int(plot.get("routine_yield",0)))
+    var status := "Trống"
+    var ready := false
+    var unit := "lô"
+    var special: Dictionary = plot.get("v3_special",{})
+    if int(plot.get("v3_field_schema",0)) == 3:
+        count *= 100
+        unit = "đv"
+    if occupied:
+        match phase:
+            "v3_project":
+                status = "Mở linh khí" if bool(plot.get("v3_project",{}).get("branch",false)) else "Cải tạo đất"
+                count = 0
+            "propagate":
+                status = "Nhân giống"
+                count = 0
+            "plant":
+                status = "Gieo hạt"
+            "grow":
+                status = "Sinh trưởng"
+            "ready":
+                status = "Chờ thu"
+                ready = true
+            "harvest":
+                status = "Đang thu"
+            "v3_special_work","v3_special_grow","v3_special_ready","v3_special_spent":
+                var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+                var plan: Dictionary = adapter.special_field_plan(crop,int(special.get("plan_version",1))) if adapter != null else {}
+                count = int(plan.get("yield",0))
+                unit = "đv"
+                match phase:
+                    "v3_special_work":
+                        var action := str(special.get("action",""))
+                        status = str({"survey":"Khảo giống","nursery":"Nhân giống","plant":"Gieo cây","harvest":"Đang thu","rejuvenate":"Tái sinh"}.get(action,"Đang làm"))
+                        if action != "harvest":
+                            count = 0
+                    "v3_special_grow":
+                        status = "Sinh trưởng"
+                        eta += maxi(0,int(special.get("remaining",0)))
+                    "v3_special_ready":
+                        status = "Chờ thu"
+                        ready = true
+                    "v3_special_spent":
+                        status = "Hết lượt"
+                        count = 0
+                        eta = 0
+            _:
+                ready = eta == 0
+                status = "Chờ thu" if ready else "Đang trồng"
+    var label := status
+    if occupied and not ready and phase != "v3_special_spent":
+        label += " · %dp" % eta
+    if count > 0:
+        label += " · %d %s" % [count,unit]
+    return {"status":status,"text":label,"ready":ready,"remaining":eta,"quantity":count,"unit":unit}
+
+func _field_technique_display(id: String) -> String:
+    return str({"normal":"Thường","thuc_sinh":"Thúc Sinh","duong_linh":"Dưỡng Linh","phong_thu":"Phong Thu","di_bien":"Dị Biến"}.get(id,id))
+
 func _spirit_field_operation_text() -> String:
     var buildings := BuildingSystem.new()
     var field := _selected_operation_building()
@@ -9624,19 +9713,11 @@ func _spirit_field_operation_text() -> String:
         var worker_name := str(worker_id)
         if state.disciples.has(worker_id):
             worker_name = (state.disciples[worker_id] as DiscipleState).display_name
-        var remaining := maxi(int(plot.get("finish_tick", state.tick)) - state.tick, 0)
         var crop_name := spirit_crop_registry.display_name(crop_id)
-        var routine_yield := maxi(int(plot.get("routine_yield",spirit_crop_registry.base_yield(crop_id))),1)
-        plot_lines.append("• %s · %s · %s · thu hoạch ×%d · còn %d phút mô phỏng · đã trả %d Linh Thạch" % [
-            plot_name,
-            crop_name,
-            worker_name,
-            routine_yield,
-            remaining,
-            int(plot.get("paid_spirit_stones", 0))
-        ])
+        var view := _field_plot_read(plot)
+        plot_lines.append("• %s · %s · %s · %s · đã trả %d LT" % [plot_name,crop_name,worker_name if worker_id != &"" else "Không giữ đệ tử",str(view["text"]),int(plot.get("paid_spirit_stones",0))])
         if worker_id != &"":
-            member_plot_status[str(worker_id)] = "Chăm sóc %s · %s ×%d · còn %d nhịp" % [plot_name,crop_name,routine_yield,remaining]
+            member_plot_status[str(worker_id)] = "%s · %s · %s" % [plot_name,crop_name,str(view["text"])]
 
     for disciple in field_members:
         var level := workforce.profession_level_for_state(state,disciple,WorkforceSystem.PROF_HERBALISM)
@@ -9651,6 +9732,10 @@ func _spirit_field_operation_text() -> String:
 
     var crop_lines: Array[String] = []
     for crop_id in spirit_crop_registry.eligible_crop_ids(field.level):
+        var v3_plan := buildings._v3_material(state,crop_id)
+        if not v3_plan.is_empty():
+            crop_lines.append("• %s · phí nền %d LT · %d phút · %d đv · %ds công (chưa tính kỹ thuật)" % [spirit_crop_registry.display_name(crop_id),int(v3_plan["external_seed_or_care_cost_CT"]),int(v3_plan["cycle_minutes"]),int(v3_plan["units"]),int(v3_plan["standard_work"])])
+            continue
         var bulk_crop := buildings.sx_v55_plan(state,field,crop_id)
         crop_lines.append("• %s · phí %d LT · chu kỳ nền %d nhịp · sản lượng nền %d · %s" % [
             spirit_crop_registry.display_name(crop_id),
@@ -9661,7 +9746,7 @@ func _spirit_field_operation_text() -> String:
         ])
 
     var batches := maxi(int(field.metrics.get("production_batches",0)),0)
-    var units := maxi(int(field.metrics.get("units_produced",0)),0)
+    var units := maxi(int(field.metrics.get("v3_units_produced",0) if buildings._v3_active(state) else field.metrics.get("units_produced",0)),0)
 
     return (
         "LINH ĐIỀN %02d · Lv%d\n"
@@ -9975,6 +10060,10 @@ func _warehouse_pending_field_harvest() -> Dictionary:
                 continue
             var crop_id := StringName(plot.get("crop_id",""))
             if not crops.has(crop_id):
+                continue
+            # V3 pending yields are not Q1 stock. Projects/nursery produce
+            # no crop; special/graded output is reported on the Field view.
+            if int(plot.get("v3_field_schema",0)) == 3 or str(plot.get("r9_phase","")).begins_with("v3_") or str(plot.get("r9_phase","")) == "propagate":
                 continue
             var units := maxi(int(plot.get("routine_yield",0)),0)
             if units <= 0:
@@ -10636,6 +10725,13 @@ func _map_worksite_snapshot(building: BuildingState) -> Dictionary:
     result["progress"] = 100.0*float(elapsed)/float(total)
     result["active"] = true
     result["waiting"] = finish_tick <= state.tick
+    if int(nearest.get("v3_field_schema",0)) == 3 or str(nearest.get("r9_phase","")).begins_with("v3_"):
+        var view := _field_plot_read(nearest)
+        result["detail"] = "%s · %s" % [harvest_name,str(view["text"])]
+        result["display_detail"] = result["detail"]
+        result["active"] = str(nearest.get("r9_phase","")) != "v3_special_spent"
+        result["waiting"] = bool(view["ready"])
+        result["received"] = int(building.metrics.get("v3_units_produced",0))
     return result
 
 func _map_worksite_operation_detail(building: BuildingState) -> String:
