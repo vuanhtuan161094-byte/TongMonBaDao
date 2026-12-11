@@ -279,6 +279,7 @@ var imperial_space := IMPERIAL_SPACE.new()
 var imperial_spatial_audit: Dictionary = {}
 var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
+var field_v9 := preload("res://src/presentation/p3/map01_field_v9.gd").new()
 var imperial_native_textures: Dictionary = {}
 const IMPERIAL_NATIVE_MIN_ZOOM := 0.025
 var imperial_native_active := false
@@ -734,7 +735,21 @@ func prepare_imperial_space(source_root: String = IMPERIAL_SPACE.ROOT) -> bool:
 func update_imperial_living_bindings(state: SimulationState, jobs: Dictionary) -> void:
     if pve_landscape or not imperial_space.living_source_ready:
         return
-    imperial_living_bindings = imperial_space.bind_live_jobs(state,jobs)
+    imperial_living_bindings = imperial_space.bind_live_jobs(state,jobs).duplicate(true)
+    if imperial_native_active and field_v9.active:
+        if field_v9.update(state,jobs,imperial_space):
+            queue_redraw()
+        # Preserve annexes and all non-Field jobs; old primary Field anchors
+        # cannot survive after their physical source has been replaced.
+        for key in imperial_living_bindings.keys():
+            var previous: Dictionary=imperial_living_bindings[key]
+            if str(previous.get("building_id",""))==field_v9.field_id and str(previous.get("profession",""))=="herbalism":
+                imperial_living_bindings.erase(key)
+        for key in field_v9.actors:
+            var actor: Dictionary=field_v9.actors[key]
+            if not bool(actor.get("visual_only",false)):
+                imperial_living_bindings[key]=actor
+        art_source_status["field_v9"]="active_candidate"
     art_source_status["imperial_living_candidates"] = imperial_living_bindings.size()
     art_source_status["imperial_living_holds"] = imperial_space.living_holds.duplicate()
 
@@ -3336,9 +3351,13 @@ func draw_ellipse_shadow(p: Vector2) -> void:
 # the current renderer, not an invented set of native producer instances.
 func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> void:
     var previous := imperial_native_active
+    var previous_v9:=field_v9.active
+    var previous_v9_id:=field_v9.field_id
+    field_v9.prepare(state,rows)
+    var v9_unchanged:=previous_v9==field_v9.active and previous_v9_id==field_v9.field_id
     # Static native art is independent of jobs and simulation clocks; unchanged
     # canonical placement rows reuse the exact existing registered draw data.
-    if previous and not pve_landscape and map_layout_version==SectResidenceSiteV1.ISOMETRIC_LAYOUT and imperial_space.native_visual_ready and imperial_space.residence_extension_ready and rows==imperial_native_input_rows:
+    if previous and not pve_landscape and map_layout_version==SectResidenceSiteV1.ISOMETRIC_LAYOUT and imperial_space.native_visual_ready and imperial_space.residence_extension_ready and rows==imperial_native_input_rows and v9_unchanged:
         return
     imperial_native_input_rows.clear()
     imperial_native_active = false
@@ -3366,6 +3385,18 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
     var warehouse_draw: Dictionary = {}
     for art: Dictionary in imperial_space.native_static_rows:
         var draw_art := art.duplicate()
+        if field_v9.active:
+            if str(art["feature"])=="common_agroforestry":
+                draw_art=field_v9.layer("residual",art)
+            elif str(art["feature"])=="spirit_field":
+                draw_art=field_v9.layer("closed",art)
+                # Shared paved court must precede the replacement garden.
+                var common_depth:=float(art["depth"])
+                for other: Dictionary in imperial_space.native_static_rows:
+                    if str(other["feature"])=="common_agroforestry":
+                        common_depth=float(other["depth"])
+                        break
+                draw_art["draw_depth"]=maxf(float(art["depth"]),common_depth+0.05)
         draw_rows.append(draw_art)
         if str(draw_art["feature"]) == "common_logistics":
             logistics_depth = float(draw_art["depth"])
@@ -3417,6 +3448,9 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
                 reason="native_feature_unbound:"+key
                 break
             used_features[key]=true
+            if field_v9.active and key=="spirit_field" and str(raw["building_id"])==field_v9.field_id:
+                art=field_v9.layer("closed",art)
+                row["field_v9"]=true
             row["native_door"] = imperial_space.native_approach_world(key)
         row["world"]=art["world"]
         row["native_rect"]=art["rect"]
@@ -3481,7 +3515,7 @@ func native_pick_world(point: Vector2) -> Dictionary:
         var rect: Rect2=row["native_rect"]
         if not rect.has_point(point):
             continue
-        var path := str(row["native_path"])
+        var path := field_v9.field_path() if field_v9.active and bool(row.get("field_v9",false)) else str(row["native_path"])
         if not imperial_native_pick_masks.has(path):
             var tex := _native_texture(path)
             if tex==null:
@@ -3611,12 +3645,17 @@ func _draw_native_view() -> void:
         var rect: Rect2=art.get("draw_rect",art["rect"])
         if not rect.intersects(view):
             continue
-        var tex := _native_texture(str(art["path"]))
+        var v9:=field_v9.active and bool(art.get("field_v9",false))
+        var tex := _native_texture(field_v9.field_path() if v9 else str(art["path"]))
         if tex!=null:
             if art.has("draw_region"):
                 draw_texture_rect_region(tex,rect,art["draw_region"],Color.WHITE,false,true)
             else:
                 draw_texture_rect(tex,rect,false)
+            if v9:
+                for plant: Dictionary in field_v9.plants:
+                    if (plant["rect"] as Rect2).intersects(view):
+                        draw_texture_rect(plant["texture"],plant["rect"],false,plant["tint"])
             visible_art+=1
         else:
             missing_art+=1

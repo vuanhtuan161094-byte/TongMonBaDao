@@ -170,13 +170,34 @@ jobs:
           run-id: 47868804332
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/field-ci291
-      - name: Explicit Linh Dien native visual acceptance
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
-        timeout-minutes: 12
+      - name: Retrieve exact CI377 V9 Blender runtime layers
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-runtime]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-field-v9-blender-bef59f98f94ad8cea1c3f61fbb8c9ab702df56f0
+          run-id: 48747201240
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/field-v9-ci377
+      - name: Stage exact CI377 V9 alongside unchanged R1 source
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-runtime]') }}
+        shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 python3-pil
+          sudo apt-get install -y python3-pil
+          python3 -m venv "$RUNNER_TEMP/field-v9-runtime-fetch"
+          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/pip" install --disable-pip-version-check gdown==5.2.0
+          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/gdown" 1AQCjD3pS5kNLLsMqXMAzBo-7o-Nfdo5c -O "$RUNNER_TEMP/field-v9-runtime.zip"
+          /usr/bin/python3 tools/art/original_world_factory/stage_field_v9_runtime.py --render "$RUNNER_TEMP/field-v9-ci377" --archive "$RUNNER_TEMP/field-v9-runtime.zip" --native godot/art/map01/imperial_native
+      - name: Explicit Linh Dien native visual acceptance
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        timeout-minutes: 12
+        env:
+          TMB_FIELD_V9_RUNTIME: ${{ contains(github.event.head_commit.message, '[field-v9-runtime]') && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 python3-pil ffmpeg
           echo "84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901  godot/art/map01/imperial_native/living/complete_manifest.json" | sha256sum -c -
           echo "5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1  $RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" | sha256sum -c -
           cp "$RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" godot/art/map01/imperial_native/living/evaluated_routes.json
@@ -190,6 +211,10 @@ jobs:
             mkdir -p "$OUT"
             DATA="$(mktemp -d "$RUNNER_TEMP/field-gui.XXXXXX")"
             XDG_DATA_HOME="$DATA" TMB_FIELD_VISUAL_SOURCE="$RUNNER_TEMP/field-transaction-snapshots/$tag.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 150s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
+            if [[ "$TMB_FIELD_V9_RUNTIME" == 1 ]]; then
+              test -s "$OUT/field_v9_runtime_receipt.json"
+              ffmpeg -hide_banner -loglevel error -framerate 6 -i "$OUT/v9_open_frame_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/v9_runtime_open.mp4"
+            fi
           done
       - uses: actions/upload-artifact@v4
         if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}

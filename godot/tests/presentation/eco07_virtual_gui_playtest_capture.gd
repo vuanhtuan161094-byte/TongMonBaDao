@@ -715,8 +715,20 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var field := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
     if field == null or not BuildingSystem.new()._v3_active(state):
         return _fail("V3 Field snapshot not active in native scene.")
-    if int(field.metrics.get("v3_units_produced",0)) <= 0:
-        return _fail("V3 native source has no actual harvest.")
+    # CI372: BuildingState restores only its defined metrics, so the
+    # transient v3_units_produced counter is not the persisted authority.
+    # Require actual paid, same-site V3 output receipts after cold reload.
+    var delivered_units:=0
+    for raw in state.sect.economy_a_receipts.values():
+        if not raw is Dictionary or str(raw.get("kind",""))!="wage":
+            continue
+        var delivery: Dictionary=raw.get("delivery",{})
+        if str(delivery.get("profession",""))!="herbalism" or str(delivery.get("site_id",""))!=str(field.id) or int(delivery.get("unit_schema",0))!=3:
+            continue
+        for amount in delivery.get("outputs_v3",{}).values():
+            delivered_units+=maxi(0,int(amount))
+    if delivered_units<=0:
+        return _fail("V3 native source has no persisted same-site harvest receipt.")
     for timer_name in ["runtime_poll_timer","autosave_timer"]:
         var timer := screen.get(timer_name) as Timer
         if timer != null:
@@ -744,6 +756,43 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         await process_frame
     if not await _capture(out.path_join("00_field_native_map.png")):
         return false
+    if OS.get_environment("TMB_FIELD_V9_RUNTIME")=="1":
+        if not iso.field_v9.active or iso.field_v9.field_id!=str(field.id) or iso.field_v9.exact_plots(field).size()!=8:
+            return _fail("V9 runtime did not activate the exact primary eight-plot Field.")
+        var roof:=screen.find_child("FieldV9RoofToggle",true,false) as Button
+        if roof==null or not roof.is_visible_in_tree():
+            return _fail("V9 real roof control unavailable.")
+        var before:=JSON.stringify(state.to_dict())
+        var actor_ids: Array=iso.field_v9.actors.keys()
+        for id in field_jobs:
+            if not actor_ids.has(id) or str(iso.field_v9.actors[id].get("job_id",""))!=str(field_jobs[id]["job_id"]):
+                return _fail("V9 lost actual primary work binding: "+str(id))
+        for id in actor_ids:
+            if bool(iso.field_v9.actors[id].get("inside",false)) and screen.get("actor_nodes").has(id):
+                return _fail("V9 indoor actor visible through closed roof: "+str(id))
+        roof.pressed.emit()
+        for _frame in range(24):
+            await process_frame
+        if not iso.field_v9.roof_open:
+            return _fail("V9 roof button did not open.")
+        if not await _capture(out.path_join("00a_v9_open.png")):
+            return false
+        for sample in range(6):
+            await create_timer(0.15).timeout
+            if not await _capture(out.path_join("v9_open_frame_%02d.png"%sample)):
+                return false
+        roof.pressed.emit()
+        for _frame in range(24):
+            await process_frame
+        if iso.field_v9.roof_open or JSON.stringify(state.to_dict())!=before:
+            return _fail("V9 roof toggle modified canonical state or failed to close.")
+        if not await _capture(out.path_join("00b_v9_closed.png")):
+            return false
+        var evidence:=FileAccess.open(out.path_join("field_v9_runtime_receipt.json"),FileAccess.WRITE)
+        if evidence==null:
+            return _fail("V9 runtime receipt unavailable.")
+        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"new interior paths not certified; no new animation"},"  "))
+        evidence.close()
     var actual_bindings: Dictionary = screen.get("at13_active_jobs")
     for id in field_jobs:
         if not actual_bindings.has(id) or str(actual_bindings[id].get("job_id","")) != str(field_jobs[id]["job_id"]):
@@ -830,7 +879,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var receipt := FileAccess.open(out.path_join("field_visual_receipt.json"),FileAccess.WRITE)
     if receipt == null:
         return _fail("Field visual receipt unavailable.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":int(field.metrics.get("v3_units_produced",0)),"source_fixture":true,"earned_progression":false,"clock_only_rebase":true,"field_worker_bindings":field_jobs,"native_physically_bound_workers":physically_bound,"living_plot_art":art_rows,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":delivered_units,"source_fixture":true,"earned_progression":false,"clock_only_rebase":true,"field_worker_bindings":field_jobs,"native_physically_bound_workers":physically_bound,"living_plot_art":art_rows,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
     receipt.close()
     return true
 

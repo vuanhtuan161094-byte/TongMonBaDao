@@ -176,6 +176,7 @@ var mouse_panning := false
 var camera_tween: Tween
 var focus_marker_tween: Tween
 var zoom_readout: Label
+var field_v9_roof_button: Button
 var focus_readout: Label
 var focus_target_button: Button
 var focus_marker: Panel
@@ -794,6 +795,16 @@ func _build_camera_controls() -> void:
     reset.pressed.connect(_show_full_map)
     panel.add_child(reset)
 
+    field_v9_roof_button=Button.new()
+    field_v9_roof_button.name="FieldV9RoofToggle"
+    field_v9_roof_button.position=Vector2(-108,134)
+    field_v9_roof_button.size=Vector2(100,36)
+    field_v9_roof_button.text="Mở mái"
+    field_v9_roof_button.tooltip_text="Tới Linh Điền chính và xem sinh hoạt trong nhà."
+    field_v9_roof_button.visible=_native_map_active() and iso_world.field_v9.active
+    field_v9_roof_button.pressed.connect(_toggle_field_v9_roof)
+    panel.add_child(field_v9_roof_button)
+
     focus_readout = Label.new()
     focus_readout.text = ""
     focus_readout.position = Vector2(-156, 228)
@@ -1100,12 +1111,30 @@ func _apply_camera(zoom: float, position: Vector2, animate: bool) -> void:
     _refresh_world_actor_visibility()
     _refresh_zoom_readout()
 
+func _toggle_field_v9_roof() -> void:
+    if not _native_map_active() or not iso_world.field_v9.active:
+        return
+    iso_world.field_v9.roof_open=not iso_world.field_v9.roof_open
+    if field_v9_roof_button!=null:
+        field_v9_roof_button.text="Đóng mái" if iso_world.field_v9.roof_open else "Mở mái"
+    for row: Dictionary in iso_world.imperial_native_rows:
+        if bool(row.get("field_v9",false)):
+            _focus_world_point(row["world"],2.0)
+            break
+    iso_world.queue_redraw()
+    _sync_actor_positions()
+
 func _refresh_world_actor_visibility() -> void:
     # Materialize a bounded set of sect NPCs in the camera viewport. Selected
     # and working disciples take priority; off-screen and remote disciples keep
     # their canonical simulation state without allocating presentation actors.
     if map_layer == null or state == null:
         return
+    var field_v9_active:=_native_map_active() and iso_world.field_v9.active
+    if field_v9_roof_button!=null:
+        field_v9_roof_button.visible=field_v9_active
+        if field_v9_active:
+            field_v9_roof_button.text="Đóng mái" if iso_world.field_v9.roof_open else "Mở mái"
     var view := SectMapCamera.VIEW_RECT
     var visible_ids: Dictionary = {}
     var candidates: Array[Dictionary] = []
@@ -1117,6 +1146,8 @@ func _refresh_world_actor_visibility() -> void:
         var disciple_id := StringName(raw_id)
         var key := str(disciple_id)
         if not actor_virtual_positions.has(key):
+            continue
+        if field_v9_active and not iso_world.field_v9.actor_visible(key):
             continue
         var disciple: DiscipleState = state.disciples[disciple_id]
         if disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty():
@@ -1174,7 +1205,11 @@ func _refresh_world_actor_visibility() -> void:
         var key := str(candidate.get("key",""))
         var destination := str(candidate.get("destination",SectMapPresentation.DEST_COURTYARD))
         var count := int(destination_counts.get(destination,0))
-        if count >= MAX_VISIBLE_ACTORS_PER_DESTINATION:
+        # Retain the existing global viewport pool. V9 can use more than six
+        # distinct indoor display anchors within that same performance bound.
+        var field_cap:=field_v9_active and iso_world.field_v9.actors.has(key)
+        var cap:=MAX_VISIBLE_SECT_DISCIPLE_ACTORS if field_cap else MAX_VISIBLE_ACTORS_PER_DESTINATION
+        if count >= cap:
             continue
         destination_counts[destination] = count + 1
         visible_ids[key] = true
@@ -3575,7 +3610,8 @@ func _sync_actor_positions() -> void:
         if actor_status_labels.has(key):
             var status := actor_status_labels[key] as Label
             if is_instance_valid(status):
-                status.text = SectMapPresentation.action_label(disciple.current_action)
+                var field_label: String=iso_world.field_v9.activity_label(key) if _native_map_active() and iso_world.field_v9.active else ""
+                status.text = field_label if not field_label.is_empty() else SectMapPresentation.action_label(disciple.current_action)
 
     if focused_kind == &"disciple":
         _refresh_focused_disciple_point()
@@ -14879,6 +14915,13 @@ func _native_clamp_position(candidate: Vector2,zoom: float) -> Vector2:
 
 func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: StringName,site: StringName,index: int,idle_ordinal: int=-1) -> Vector2:
     var key:=str(disciple.id)
+    if iso_world.field_v9.active and iso_world.field_v9.actors.has(key):
+        var field_actor: Dictionary=iso_world.field_v9.actors[key]
+        imperial_idle_positions.erase(key)
+        imperial_actor_cursor.erase(key)
+        actor_destinations[key]=str(SectMapPresentation.DEST_SPIRIT_FIELD)
+        imperial_actor_valid[key]=not bool(field_actor.get("visual_only",false))
+        return Vector2(field_actor["world"])
     if job.is_empty() and idle_ordinal>=0 and idle_ordinal<IMPERIAL_IDLE_ROUTES.size() and _is_idle_wandering_actor(disciple) and disciple.active_job_id==&"":
         var route_id: String=IMPERIAL_IDLE_ROUTES[idle_ordinal]
         var plan: Dictionary=imperial_idle_positions.get(key,{})
