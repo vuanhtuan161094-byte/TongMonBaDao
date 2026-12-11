@@ -82,6 +82,6 @@ func v3_candidate_preflight(state: SimulationState, recipe_id: StringName, quali
     var plan: Dictionary = adapter.medicine_plan(recipe_id,quality)
     if plan.is_empty():
         return {"ok":false,"reason":"v3_candidate_not_found","activation_allowed":false}
-    var result: Dictionary = adapter.preflight_legacy_warehouse(state,adapter.merged_medicine_bom(plan))
+    var result: Dictionary = adapter.preflight_v3_warehouse(state,adapter.merged_medicine_bom(plan))
     result["candidate_plan"] = plan
     return result

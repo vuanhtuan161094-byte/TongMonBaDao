@@ -3,14 +3,10 @@ extends RefCounted
 ## Warehouse, jobs, money, XP, protected gates, prices or Save. All normal live
 ## callers keep the current catalogue until the complete unit migration is proven.
 const ROOT := "res://data/economy/v3_r1_r3/"
-const SCALE := 100
-const MAX_SAFE_STACK := 9000000000000000
-const BULK_IDS := [
-    "thanh_linh_thao","linh_coc","tu_van_thao","linh_moc","forest_r01_wood2",
-    "forest_r02_wood","forest_r02_wood2","thanh_thiet","ore_r01_c2","ore_r02_c2",
-    "huyen_thiet","tinh_lang_bi","r02_hung_bi","r02_xa_lan","tmb.monster.material.r03.bone"
-]
-const DISCRETE_IDS := ["yeu_dan","r02_tinh_hoa","tmb.monster.material.r03.essence"]
+const SCALE := WarehouseSystem.V3_BULK_SCALE
+const MAX_SAFE_STACK := WarehouseSystem.MAX_SAFE_STACK
+const BULK_IDS := WarehouseSystem.V3_BULK_IDS
+const DISCRETE_IDS := WarehouseSystem.V3_DISCRETE_IDS
 const TABLE_COUNTS := {
     "materials":11,"medicine":48,"gear":327,"loot":12,"body":3,
     "realms":3,"facilities":100,"professions":101
@@ -141,3 +137,27 @@ static func rebase_bulk_quantity(id: String, old_quantity: int) -> Dictionary:
     if old_quantity > int(MAX_SAFE_STACK / SCALE):
         return {"ok":false,"reason":"bulk_stack_overflow"}
     return {"ok":true,"quantity":old_quantity*SCALE,"scale":SCALE}
+
+# Exact canonical Warehouse view; stock presence is not a commissioned source.
+static func preflight_v3_warehouse(state: SimulationState, bom: Dictionary) -> Dictionary:
+    var result := {"ok":false,"activation_allowed":false,"requirements_v3":bom.duplicate(true),"missing_v3":{},"blocked":{}}
+    if state == null or not state.sect.p3_7_resources_enabled or bom.is_empty():
+        result["reason"] = "warehouse_authority_unavailable_or_empty"
+        return result
+    var warehouse := WarehouseSystem.new()
+    var resources := ResourceRegistry.new()
+    for raw_id in bom:
+        var key := str(raw_id)
+        var id := StringName(key)
+        var raw: Variant = bom[raw_id]
+        if not WarehouseSystem.v3_integer(raw,1,MAX_SAFE_STACK):
+            result["blocked"][key] = "invalid_quantity"
+        elif WarehouseSystem.v3_unit_scale(id) == 0:
+            result["blocked"][key] = "unmapped_or_unresolved_material"
+        elif not resources.has(id):
+            result["blocked"][key] = "unregistered_resource"
+        elif warehouse.v3_available_quantity(state,id) < int(raw):
+            result["missing_v3"][key] = int(raw)-warehouse.v3_available_quantity(state,id)
+    result["ok"] = result["blocked"].is_empty() and result["missing_v3"].is_empty() and warehouse.can_consume_v3_requirements(state,bom)
+    result["reason"] = "" if bool(result["ok"]) else "v3_stock_or_source_blocked"
+    return result

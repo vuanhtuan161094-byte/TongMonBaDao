@@ -84,6 +84,8 @@ var equipment_policy: StringName = &"balanced"
 # When enabled, forge_materials and technique_materials are legacy-empty bridges only.
 var p3_7_resources_enabled: bool = false
 var warehouse_resources: Dictionary = {}
+# Fractional component of the same canonical stock; never an independent inventory.
+var warehouse_bulk_remainders: Dictionary = {}
 var warehouse_rules: Dictionary = {}
 var warehouse_event_count: int = 0
 
@@ -222,9 +224,11 @@ func to_dict() -> Dictionary:
         data["equipment_forge_index"] = equipment_forge_index
         data["equipment_event_count"] = equipment_event_count
         data["equipment_policy"] = str(equipment_policy)
-    if p3_7_resources_enabled or warehouse_event_count > 0 or not warehouse_resources.is_empty() or not warehouse_rules.is_empty():
+    if p3_7_resources_enabled or warehouse_event_count > 0 or not warehouse_resources.is_empty() or not warehouse_rules.is_empty() or not warehouse_bulk_remainders.is_empty():
         data["p3_7_resources_enabled"] = p3_7_resources_enabled
         data["warehouse_resources"] = warehouse_resources.duplicate(true)
+        if not warehouse_bulk_remainders.is_empty():
+            data["warehouse_bulk_remainders"] = warehouse_bulk_remainders.duplicate(true)
         data["warehouse_rules"] = warehouse_rules.duplicate(true)
         data["warehouse_event_count"] = warehouse_event_count
     if workforce_enabled or workforce_event_count > 0 or forge_support_points > 0 or not work_groups.is_empty():
@@ -432,6 +436,12 @@ static func from_dict(data: Dictionary) -> SectState:
     state.equipment_policy = StringName(data.get("equipment_policy", "balanced"))
     state.p3_7_resources_enabled = bool(data.get("p3_7_resources_enabled", false))
     state.warehouse_resources = _int_dictionary(data.get("warehouse_resources", {}))
+    # Raw SaveService validation precedes this decode; preserve invalid data for invariant checks.
+    var raw_remainders: Variant = data.get("warehouse_bulk_remainders",{})
+    if raw_remainders is Dictionary:
+        for key in raw_remainders:
+            var value: Variant = raw_remainders[key]
+            state.warehouse_bulk_remainders[str(key)] = int(value) if (value is int or value is float) and is_finite(value) and value >= 1 and value < 100 and value == int(value) else value
     state.warehouse_rules = _warehouse_rule_dictionary(data.get("warehouse_rules", {}))
     state.warehouse_event_count = maxi(int(data.get("warehouse_event_count", 0)), 0)
     state.workforce_enabled = bool(data.get("workforce_enabled", false))
