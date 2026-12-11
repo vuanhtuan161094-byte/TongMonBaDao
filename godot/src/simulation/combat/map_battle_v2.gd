@@ -1893,6 +1893,11 @@ func _begin_telegraphed_aoe(actor: Dictionary, target: Dictionary) -> void:
     _event("telegraph",{"caster":actor["id"],"center":center,"radius":radius,
         "release_at":now+cast_time,"skill":"area_slam"})
 
+# CSD04: one native pending-cast lane, no separate battle clock.
+# Arena-only candidate entry is intentionally not called by player/AI learning.
+func _begin_sword_v4_f08_candidate(owner_id: String, target_id: String) -> Dictionary:
+    return preload("res://src/simulation/combat/sword_v4_f08_flight.gd").begin_arena_candidate(self,owner_id,target_id)
+
 func _release_casts() -> void:
     var actor_ids: Array = actors.keys()
     actor_ids.sort()
@@ -1930,6 +1935,10 @@ func _release_casts() -> void:
     var remaining: Array = []
     for cast_value in pending_casts:
         var cast: Dictionary = cast_value
+        if str(cast.get("sword_v4_family","")) == "F08":
+            if preload("res://src/simulation/combat/sword_v4_f08_flight.gd").advance(self,cast):
+                remaining.append(cast)
+            continue
         if now+0.000001 < float(cast["ready"]):
             remaining.append(cast)
             continue
@@ -2027,6 +2036,8 @@ func _actor_casting(actor_id: String) -> bool:
         return true
     for cast in pending_casts:
         if str(cast["caster"]) == actor_id:
+            if str(cast.get("sword_v4_family","")) == "F08" and not preload("res://src/simulation/combat/sword_v4_f08_flight.gd").occupies(cast,now):
+                continue
             return true
     return false
 
