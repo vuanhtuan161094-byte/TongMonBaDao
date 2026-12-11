@@ -254,6 +254,8 @@ var sect_draw_view_position := Vector2.ZERO
 var sect_draw_view_zoom := 1.0
 # Chunk-local immutable ArrayMesh, cached in memory; purely visual, no save data.
 var ground_chunk_meshes: Dictionary = {}
+# PVO02: second, cached painterly ground material; R6 visual layer only.
+var pve_painterly_edge_meshes: Dictionary = {}
 var sect_paving_meshes: Dictionary = {}
 # Cached only for the V4 MASTER presentation, never part of road authority.
 var master_road_meshes: Dictionary = {}
@@ -579,6 +581,7 @@ func apply_pve_navigation(navigation: Dictionary,rebuild: bool = true) -> void:
     preview_roads = pve_path_cells.duplicate(true)
     pve_mini_texture = _pve_minimap_texture(pve_navigation,pve_path_cells)
     ground_chunk_meshes.clear()
+    pve_painterly_edge_meshes.clear()
     if rebuild:
         _cache_static_overlays()
         _update_chunks()
@@ -1437,6 +1440,7 @@ func _refresh_residence_road_paths(state: SimulationState) -> void:
     # Player construction/relocation is infrequent. Rebuild cached ground and
     # Source A road/vegetation overlays only when a doorway route really moves.
     ground_chunk_meshes.clear()
+    pve_painterly_edge_meshes.clear()
     sect_paving_meshes.clear()
     _load_verified_source_art()
 
@@ -2047,6 +2051,62 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
     ground_chunk_meshes[chunk_id] = mesh
     return mesh
 
+# PVO02. Feather the existing original hand-painted forest-floor material
+# into the open R6 stone field. The same 20 large VISUAL clearings used by
+# _pve_meadow_scenery are retained. Neither these weights nor the vertices
+# are navigation, camp, spawn, or collision authority.
+static func pve_painterly_edge_alpha(cell: Vector2) -> float:
+    var column := clampi(floori(cell.x*5.0/float(GRID.x)),0,4)
+    var row := clampi(floori(cell.y*4.0/float(GRID.y)),0,3)
+    var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),
+        roundi((float(row)+0.5)*GRID.y/4.0))
+    var nearest := minf(cell.distance_to(centre),cell.distance_to(Vector2(PVE_SPAWN_CELL)))
+    # A gently irregular fringe, sampled in world coordinates; shared
+    # vertices give continuous material transitions across chunk boundaries.
+    var fringe := sin(cell.x*0.23+cell.y*0.14)*0.65+cos(cell.y*0.29-cell.x*0.11)*0.35
+    return 0.88*smoothstep(10.5,17.5,nearest+fringe)
+
+func _pve_painterly_edge_mesh(chunk_id: Vector2i) -> ArrayMesh:
+    if pve_painterly_edge_meshes.has(chunk_id):
+        return pve_painterly_edge_meshes[chunk_id] as ArrayMesh
+    var mesh := ArrayMesh.new()
+    var vertices := PackedVector2Array()
+    var colors := PackedColorArray()
+    var uvs := PackedVector2Array()
+    var indices := PackedInt32Array()
+    var origin := chunk_id*CHUNK
+    var corners: Array[Vector2] = [Vector2(-0.5,-0.5),Vector2(0.5,-0.5),
+        Vector2(0.5,0.5),Vector2(-0.5,0.5)]
+    for iy in range(origin.y,mini(origin.y+CHUNK,GRID.y)):
+        for ix in range(origin.x,mini(origin.x+CHUNK,GRID.x)):
+            var cell := Vector2i(ix,iy)
+            var weights := PackedFloat32Array()
+            var maximum := 0.0
+            for corner in corners:
+                var weight := pve_painterly_edge_alpha(Vector2(cell)+corner)
+                weights.append(weight)
+                maximum = maxf(maximum,weight)
+            if maximum <= 0.001:
+                continue
+            var base := vertices.size()
+            for i in range(4):
+                vertices.append(project(Vector2(cell)+corners[i]))
+                colors.append(Color(1.0,1.0,1.0,weights[i]))
+            # Original authored tile has periodic boundaries. Use the
+            # existing cell-global material UVs, not a screenshot backdrop.
+            uvs.append_array(master_meadow_uvs(cell))
+            indices.append_array(PackedInt32Array([base,base+1,base+2,base,base+2,base+3]))
+    if not vertices.is_empty():
+        var arrays := []
+        arrays.resize(Mesh.ARRAY_MAX)
+        arrays[Mesh.ARRAY_VERTEX] = vertices
+        arrays[Mesh.ARRAY_COLOR] = colors
+        arrays[Mesh.ARRAY_TEX_UV] = uvs
+        arrays[Mesh.ARRAY_INDEX] = indices
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES)
+    pve_painterly_edge_meshes[chunk_id] = mesh
+    return mesh
+
 # Presentation boundary only. The saved 48x48 buildable grid remains intact.
 # Horizontal top/bottom, gently sloping sides, full coverage of all saved lots.
 const SECT_ESTATE_MID_Y := SectResidenceSiteV1.ESTATE_CENTER.y
@@ -2484,6 +2544,14 @@ func _draw() -> void:
         draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
     if stone_field:
         _draw_pve_stone_details()
+        # Quiet stone remains visible around the visual clearings; the
+        # already-authored meadow painting covers the surrounding fringes.
+        # Draw after stone details, before vegetation, actors, and VFX.
+        if pve_ground_texture != null:
+            for chunk_id in active_chunks:
+                var painted_edge := _pve_painterly_edge_mesh(chunk_id)
+                if painted_edge.get_surface_count() > 0:
+                    draw_mesh(painted_edge,pve_ground_texture)
     if _master_active():
         _draw_master_roads()
         _draw_sect_estate_border()
