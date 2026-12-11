@@ -1,6 +1,7 @@
 class_name V63LearningSystem
 extends RefCounted
 
+const SwordV4G1Progression = preload("res://src/simulation/combat/sword_v4_g1_progression.gd")
 const CATALOGUE_PATH := "res://data/combat/v63_learning_catalog.json"
 const MAX_OPERATION_ID_LENGTH := 160
 const MAX_MASTERY_DELTA := 1000000.0
@@ -33,7 +34,7 @@ static func _auto_direct_source_blocked(learner: DiscipleState, key: String) -> 
 static func uses_r24_skill_study(state: SimulationState, skill_id: String) -> bool:
     return EconomySystem.new().r24_funded_jobs_enabled(state) and r24_skill_routes().has(skill_id)
 
-static func direct_skill_source_reason(disciple: DiscipleState, route: Dictionary) -> String:
+static func _direct_skill_practice_reason(disciple: DiscipleState, route: Dictionary) -> String:
     if not DiscipleRealmProgressV2.progression_ready(disciple) or R24EarnedGear.realm(disciple) < int(route["required_realm"]):
         return "r24_skill_realm_required"
     var parent_id := str(route.get("required_parent_node",""))
@@ -50,6 +51,12 @@ static func direct_skill_source_reason(disciple: DiscipleState, route: Dictionar
         return "r24_skill_distinct_%s_practice_required:%d/%d"%[practice_kind,encounters.size(),int(route["practice_receipts"])]
     if float(known.get("mastery_xp",0.0)) < float(route["previous_mastery"]):
         return "r24_skill_predecessor_mastery_required"
+    return ""
+
+static func direct_skill_source_reason(disciple: DiscipleState, route: Dictionary) -> String:
+    var reason := _direct_skill_practice_reason(disciple,route)
+    if not reason.is_empty():
+        return reason
     if int(route["required_realm"]) >= 11:
         var skill := V63HumanSkillCombatSystem.skill_definition(str(route["id"]))
         var main := definition(disciple.active_technique_main)
@@ -57,6 +64,49 @@ static func direct_skill_source_reason(disciple: DiscipleState, route: Dictionar
         if str(main.get("school","")) != str(skill.get("school","")) or int(mastery.get("mastery_stage",0)) < 3:
             return "r24_skill_main_mastery_3_required"
     return ""
+
+# Read-only CSD03 G1 source preflight, using the SAME realm, known source,
+# distinct practice and raw mastery checks as canonical R24. The caller's
+# calibration thresholds are NOT an authored paid study route or entitlement.
+# Intentionally cannot pass uses_r24_skill_study/start_study or grant anything.
+static func sword_v4_g1_source_preflight(disciple: DiscipleState, family_id: String, practice_min: int, raw_mastery_min: float = 0.0) -> Dictionary:
+    var realm := SwordV4G1Progression.first_learn_realm(family_id)
+    var map_id := SwordV4G1Progression.practice_map(family_id)
+    if disciple == null or realm <= 0 or practice_min < 1 or practice_min > 64 or not is_finite(raw_mastery_min) or raw_mastery_min < 0.0 or raw_mastery_min > 1000000.0:
+        return {"ok":false,"can_learn":false,"reason":"invalid_v4_preflight"}
+    if map_id != "hunt_r01" and not HuntingMapV2.R24_REGIONS.has(map_id):
+        return {"ok":false,"can_learn":false,"reason":"v4_source_map_unavailable"}
+    var route := {"required_realm":realm,"required_parent_node":"","source_skill_id":SwordV4G1Progression.COMMON_SOURCE_ID,"practice_kind":"damage","required_map":map_id,"practice_receipts":practice_min,"previous_mastery":raw_mastery_min}
+    var reason := _direct_skill_practice_reason(disciple,route)
+    if reason.is_empty() and realm >= 11:
+        var main := definition(disciple.active_technique_main)
+        var mastery: Dictionary = disciple.known_techniques.get(str(disciple.active_technique_main),{})
+        if str(main.get("school","")) != "sword" or int(mastery.get("mastery_stage",0)) < 3:
+            reason = "r24_skill_main_mastery_3_required"
+    return {"ok":true,"can_learn":false,"practice_ready":reason.is_empty(),"practice_reason":reason,"reason":"v4_entitlement_and_paid_quote_pending","family_id":family_id,"realm":realm,"required_map":map_id,"source_skill_id":SwordV4G1Progression.COMMON_SOURCE_ID,"practice_min":practice_min,"raw_mastery_min":raw_mastery_min}
+
+# Stage a DETACHED candidate family record with existing exactly-once history.
+# No DiscipleState mutation and no Save schema/owner activation. Only the future
+# authorized canonical producer may pass a meaningful accepted root and global
+# simulation clock. A fixture or caller-supplied boolean is not a source grant.
+static func stage_sword_v4_g1_practice(record: Dictionary, family_id: String, disciple_id: String, encounter_id: String, event_id: String, clock_ms: int, meaningful: bool) -> Dictionary:
+    if str(record.get("family_id","")) != family_id or str(record.get("owner_id","")) != disciple_id or disciple_id.is_empty() or encounter_id.is_empty() or event_id.length() > 512:
+        return {"ok":false,"reason":"candidate_identity"}
+    var prefix := "%s/%s/"%[encounter_id,disciple_id]
+    var suffix := event_id.substr(prefix.length()) if event_id.begins_with(prefix) else ""
+    if not suffix.is_valid_int() or int(suffix) <= 0 or int(suffix) > 9007199254740991 or str(int(suffix)) != suffix:
+        return {"ok":false,"reason":"candidate_receipt_identity"}
+    var next := record.duplicate(true)
+    var receipt_status := record_cast_receipt(next,"family_practice_receipts",disciple_id,event_id)
+    if receipt_status != 1:
+        return {"ok":false,"reason":"duplicate_receipt" if receipt_status == 0 else "invalid_receipt_history"}
+    var transition := SwordV4G1Progression.practice_candidate(family_id,int(record.get("credit_ms",-1)),int(record.get("last_practice_ms",-2)),clock_ms,meaningful)
+    if not bool(transition.get("ok",false)):
+        return transition
+    next["credit_ms"] = transition["credit_ms"]
+    next["last_practice_ms"] = transition["last_practice_ms"]
+    # XP and level are derived from credit, not independently mutable counters.
+    return {"ok":true,"record":next,"xp":transition["xp"],"level":transition["level"],"preview_only":true}
 
 static func r24_legacy_effects() -> Dictionary:
     if _r24_legacy_effects.is_empty():
