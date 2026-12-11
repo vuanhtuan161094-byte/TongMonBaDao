@@ -1,6 +1,8 @@
 class_name V63HumanSkillCombatSystem
 extends RefCounted
 
+const ContactGeometryV1 = preload("res://src/simulation/combat/combat_contact_geometry_v1.gd")
+
 const CATALOGUE_PATH := "res://data/combat/v63_human_combat_catalog.json"
 const MAX_SKILLS_PER_DISCIPLE := 12
 const MAX_TARGETS := 3
@@ -1927,9 +1929,7 @@ static func _cast_targets(battle: MapBattleV2, caster: Dictionary, cast: Diction
                     or (allies and not _same_p0_support_party(caster,candidate)):
                 continue
             var offset: Vector2 = candidate["position"] - origin
-            var along := offset.dot(direction)
-            var across := absf(offset.cross(direction))
-            if along >= 0.0 and along <= length and across <= 0.85:
+            if ContactGeometryV1.directed_strip_contains(offset, direction, length, 0.85):
                 result.append(candidate)
                 if result.size() >= mini(int(cast.get("maximum", MAX_TARGETS)), MAX_TARGETS):
                     break

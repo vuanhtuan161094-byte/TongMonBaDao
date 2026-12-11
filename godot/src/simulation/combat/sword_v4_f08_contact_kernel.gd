@@ -1,4 +1,6 @@
 extends RefCounted
+
+const ContactGeometryV1 = preload("res://src/simulation/combat/combat_contact_geometry_v1.gd")
 # RGC01 / Sword V4 F08: native contact-selection kernel, not a cast or damage
 # authority. The actual combat scheduler supplies legal swept segments, live
 # actor generation keys and persistent per-cast admission/receipt ledgers.
@@ -38,11 +40,8 @@ static func select_segment_contacts(start: Vector2, finish: Vector2, owner_side:
         var position: Vector2 = point
         if not position.is_finite():
             continue
-        var fraction := (position - start).dot(delta) / length_sq
-        # Bounded swept segment. Do not pay for targets beyond either end.
-        if fraction < 0.0 or fraction > 1.0:
-            continue
-        if position.distance_squared_to(start + delta * fraction) > HALF_WIDTH * HALF_WIDTH + 0.000001:
+        var fraction := ContactGeometryV1.swept_segment_fraction(start, finish, position, HALF_WIDTH)
+        if fraction < 0.0:
             continue
         candidates.append({"generation_key":key, "actor_id":actor_id, "fraction":fraction})
     candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
