@@ -176,6 +176,7 @@ var mouse_panning := false
 var camera_tween: Tween
 var focus_marker_tween: Tween
 var zoom_readout: Label
+const FIELD_V9_CROP_ART := preload("res://src/presentation/uiux/field_v9_painterly.gd")
 var field_v9_roof_button: Button
 var focus_readout: Label
 var focus_target_button: Button
@@ -8235,6 +8236,9 @@ func _build_v3_field_nursery(field: BuildingState, active_ids: Array) -> void:
             continue
         crop_picker.add_item("%s · %d hạt · Kho %d · %d LT nền/vụ"%[spirit_crop_registry.display_name(crop_id),int(seeds.get(str(crop_id),0)),wh.v3_available_quantity(state,spirit_crop_registry.output_resource_id(crop_id)),int(plan["external_seed_or_care_cost_CT"])])
         crop_picker.set_item_metadata(crop_picker.item_count-1,str(crop_id))
+        var crop_icon:=FIELD_V9_CROP_ART.icon_for(str(crop_id))
+        if crop_icon!=null:
+            crop_picker.set_item_icon(crop_picker.item_count-1,crop_icon)
     building_management_container.add_child(crop_picker)
     var nursery := Button.new()
     nursery.name = "V3FieldNursery"
@@ -8316,6 +8320,9 @@ func _build_v3_field_environment_controls(field: BuildingState, workers: OptionB
         var plan: Dictionary = adapter.special_field_plan(StringName(id))
         specials.add_item("%s · %d hạt · %d Q1 · Điền %d / nghề %d"%[ResourceRegistry.new().display_name(StringName(id)),int(seeds.get(id,0)),wh.v3_quantity(state,StringName(id)),int(plan["facility"]),int(plan["profession"])])
         specials.set_item_metadata(specials.item_count-1,id)
+        var crop_icon:=FIELD_V9_CROP_ART.icon_for(str(id))
+        if crop_icon!=null:
+            specials.set_item_icon(specials.item_count-1,crop_icon)
     building_management_container.add_child(specials)
     var special_quote := Label.new()
     special_quote.name = "V3FieldSpecialQuote"
@@ -8345,6 +8352,9 @@ func _build_v3_field_environment_controls(field: BuildingState, workers: OptionB
     for id in ResourceRegistry.V3_GRADED_CROPS+ResourceRegistry.V3_SPECIAL_HERBS.keys():
         seed_crop.add_item("%s · %d hạt · giữ %d"%[ResourceRegistry.new().display_name(StringName(id)),int(seeds.get(id,0)),int(field.production_state.get("v3_seed_reserves",{}).get(id,0))])
         seed_crop.set_item_metadata(seed_crop.item_count-1,str(id))
+        var crop_icon:=FIELD_V9_CROP_ART.icon_for(str(id))
+        if crop_icon!=null:
+            seed_crop.set_item_icon(seed_crop.item_count-1,crop_icon)
     building_management_container.add_child(seed_crop)
     var reserve := SpinBox.new()
     reserve.min_value = 0
@@ -8460,6 +8470,9 @@ func _build_spirit_plot_crop_preferences(field: BuildingState) -> void:
             " · Đang trồng" if locked else " · Đổi cây"
         ]
         choice.disabled = locked
+        var crop_icon:=FIELD_V9_CROP_ART.icon_for(str(raw_plot.get("crop_id","")) if locked else str(selected_crop))
+        if crop_icon!=null:
+            choice.icon=crop_icon
         choice.tooltip_text = "Chọn giống riêng cho ô trống này; bấm để chuyển giữa các loại cây thật đã mở khóa. Chi phí Linh Thạch chỉ bị trừ khi đệ tử gieo thành công."
         if not locked:
             choice.pressed.connect(Callable(self,"_cycle_spirit_plot_crop_from_ui").bind(field.id,plot_id))

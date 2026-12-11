@@ -3,6 +3,7 @@ extends RefCounted
 ## production, jobs, route authority, simulation time or animation.
 const ROOT := "res://art/map01/imperial_native/field_v9/"
 const ART := preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
+const PAINT := preload("res://src/presentation/uiux/field_v9_painterly.gd")
 const AT13 := preload("res://src/presentation/p3/at13_job_binding.gd")
 const EXPECTED_SOURCE := "84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"
 const SHIFT := Vector3(16.5,124.0,0.395)
@@ -113,31 +114,10 @@ func point(space: RefCounted, xyz: Array) -> Vector2:
     return space.project_native(Vector2(SHIFT.x+float(xyz[0]),SHIFT.y-float(xyz[1])),SHIFT.z+float(xyz[2]))
 
 func stage(plot: Dictionary,tick: int) -> String:
-    if str(plot.get("status",""))!="growing":
-        return "empty"
-    var phase:=str(plot.get("r9_phase",""))
-    if phase in ["propagate","v3_project"]:
-        return "empty"
-    if phase=="v3_special_work":
-        return str({"survey":"empty","nursery":"empty","plant":"seed","harvest":"mature","rejuvenate":"sprout"}.get(str(plot.get("v3_special",{}).get("action","")),"empty"))
-    if phase=="plant":
-        return "seed"
-    if phase=="v3_special_spent":
-        return "spent"
-    if phase in ["ready","harvest","v3_special_ready"]:
-        return "mature"
-    if phase not in ["grow","v3_special_grow",""]:
-        return "empty"
-    var fraction:=ART.growth_fraction(plot,tick)
-    return "sprout" if fraction<0.34 else ("leaf" if fraction<0.80 else "mature")
+    return PAINT.stage_for(plot,ART.growth_fraction(plot,tick))
 
 func botanical(crop: String) -> Texture2D:
-    if crop.is_empty() or crop!=crop.get_file():
-        return null
-    if not texture_cache.has(crop):
-        var path: String="res://art/uiux/field_living_v1/"+crop+".svg"
-        texture_cache[crop]=load(path) if ResourceLoader.exists(path,"Texture2D") else null
-    return texture_cache[crop] as Texture2D
+    return PAINT.texture_for(crop)
 
 func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
     actors.clear()
@@ -165,22 +145,22 @@ func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
         var visual:=stage(plot,state.tick)
         var id:=str(plot["plot_id"])
         parts.append(id+":"+crop+":"+visual)
-        var tex:=botanical(crop) if visual!="empty" else null
+        # Nursery/survey activity belongs to the existing indoor stations;
+        # do not show a mature plant outdoors while seed work occurs inside.
+        var tex:=botanical(crop) if PAINT.plant_stage(visual) and visual!="nursery" else null
         if tex!=null:
             var bed: Array=slot["bed_bounds"]
             var center: Array=slot["center"]
-            var tree:=crop in ["thanh_linh_qua","tu_van_linh_diep","huyen_can"]
-            var extent:=float({"seed":12,"sprout":24,"leaf":38,"mature":52,"spent":20}.get(visual,24))
-            if tree and visual=="mature":
-                extent=72.0
-            var count:=2 if tree else 3
-            for a in range(count):
-                for b in range(1 if tree else 3):
-                    var x:=lerpf(float(bed[0])+0.75,float(bed[2])-0.75,float(a)/float(count-1))
-                    var y:=float(center[1]) if tree else lerpf(float(bed[1])+0.8,float(bed[3])-0.8,float(b)/2.0)
+            var grid:=PAINT.arrangement(crop,visual)
+            var width:=PAINT.map_width(crop,visual)
+            for x_index in range(grid.x):
+                for y_index in range(grid.y):
+                    var x:=lerpf(float(bed[0])+0.65,float(bed[2])-0.65,float(x_index)/float(maxi(1,grid.x-1))) if grid.x>1 else float(center[0])
+                    var y:=lerpf(float(bed[1])+0.70,float(bed[3])-0.70,float(y_index)/float(maxi(1,grid.y-1))) if grid.y>1 else float(center[1])
                     var at:=point(space,[x,y,float(center[2])])
-                    var size:=Vector2.ONE*extent
-                    plants.append({"texture":tex,"rect":Rect2(at-Vector2(size.x*0.5,size.y*0.88),size),"depth":at.y,"tint":Color("b4a07d") if visual=="spent" else Color.WHITE,"plot_id":id})
+                    var variation:=0.92+0.04*float((x_index+y_index*3+i)%5)
+                    var rect:=PAINT.plant_rect(tex,at,width*variation)
+                    plants.append({"texture":tex,"rect":rect,"depth":at.y,"tint":PAINT.tint(visual),"plot_id":id,"crop":crop,"stage":visual,"art_source":PAINT.source_label(crop)})
         var worker_id:=str(plot.get("assigned_worker_id",""))
         var wage:=str(plot.get("economy_a_wage_job_id",""))
         if worker_id.is_empty() or wage.is_empty() or actors.has(worker_id) or str(plot.get("status",""))!="growing":

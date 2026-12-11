@@ -5,6 +5,7 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const PREMIUM_MINE_PILOT = preload("res://src/presentation/uiux/premium_mine_pilot_v2.gd")
 const FIELD_LIVING_PLOT_ART = preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
+const FIELD_V9_PAINT = preload("res://src/presentation/uiux/field_v9_painterly.gd")
 const IMPERIAL_UI02_LIVE = preload("res://src/presentation/uiux/imperial_ui02_live_bindings.gd")
 const IMPERIAL_UI02_ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
 var _imperial_ui02_live := IMPERIAL_UI02_LIVE.new()
@@ -243,6 +244,37 @@ func _facility_painted_hero(stage: Control) -> void:
             inset_caption.add_theme_font_size_override("font_size",13)
     inset.show()
     native.show()
+    # The V9 primary Field uses the exact native architecture artwork,
+    # not the retired facility painting. Crop cards are live state, this
+    # large portrait intentionally shows architecture only.
+    var v9_hero:=stage.get_node_or_null("V9ArchitectureCaption") as Label
+    var selected_site:=_selected_operation_building()
+    var v9_texture:=FIELD_V9_PAINT.hero() if selected_building==SectMapPresentation.DEST_SPIRIT_FIELD and selected_site!=null and iso_world!=null and iso_world.field_v9.active and str(selected_site.id)==iso_world.field_v9.field_id else null
+    if v9_texture!=null:
+        picture.texture=v9_texture
+        picture.offset_left=12
+        picture.offset_right=-12
+        picture.offset_top=6
+        picture.offset_bottom=-26
+        inset.hide()
+        native.hide()
+        if v9_hero==null:
+            v9_hero=Label.new()
+            v9_hero.name="V9ArchitectureCaption"
+            v9_hero.mouse_filter=Control.MOUSE_FILTER_IGNORE
+            v9_hero.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+            v9_hero.add_theme_font_size_override("font_size",12)
+            v9_hero.add_theme_color_override("font_color",ART05_WHITE)
+            stage.add_child(v9_hero)
+        v9_hero.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+        v9_hero.offset_top=-26
+        v9_hero.offset_bottom=-4
+        v9_hero.offset_left=8
+        v9_hero.offset_right=-8
+        v9_hero.text="Kiến trúc V9 · cây trồng thực tế bên phải"
+        v9_hero.show()
+    elif v9_hero!=null:
+        v9_hero.hide()
     # Reuse node instances; do not obscure or disable live FX.
     stage.move_child(picture,0)
     stage.move_child(inset,1)
@@ -1289,7 +1321,11 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         top.add_theme_constant_override("separation",3)
         card.add_child(top)
         if crop != &"":
-            top.add_child(ITEM_ART.icon(crop,27))
+            var plant_icon:=FIELD_V9_PAINT.icon_for(str(crop))
+            if plant_icon!=null:
+                _facility04_picture(top,plant_icon,Vector2(27,27))
+            else:
+                top.add_child(ITEM_ART.icon(crop,27))
         else:
             _facility04_picture(top,IMPERIAL_UI02.texture("resources/herb"),Vector2(27,27)).modulate.a = 0.38
         var number := _facility_dash_label(top,"%02d" % (index+1),16,Color("3d6751"))

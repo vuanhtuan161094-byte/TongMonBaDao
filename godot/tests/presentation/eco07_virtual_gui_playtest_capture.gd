@@ -873,6 +873,57 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             worker_art += 1
     if nonempty_art == 0 or worker_art == 0:
         return _fail("Living plot art did not bind the actual active source state.")
+    if OS.get_environment("TMB_FIELD_V9_RUNTIME")=="1":
+        var paint=preload("res://src/presentation/uiux/field_v9_painterly.gd")
+        var all_ids: Array=SpiritCropRegistry.new().all_crop_ids()
+        all_ids.append_array(ResourceRegistry.V3_SPECIAL_HERBS.keys())
+        var verified: Dictionary={}
+        for raw_id in all_ids:
+            var crop:=str(raw_id)
+            var source: String=paint.source_label(crop)
+            if paint.texture_for(crop)==null or paint.icon_for(crop)==null:
+                return _fail("Painterly crop art absent: "+crop)
+            if crop in paint.GRAINS:
+                if not source.begins_with("grain_svg:"):
+                    return _fail("Grain morphology replaced by wrong species: "+crop)
+            elif not source.begins_with("v9:"):
+                return _fail("V9 crop silently fell back: "+crop)
+            verified[crop]=source
+        var actual_painterly:=0
+        for row in art_rows:
+            if not bool(row.get("v9_bed",false)):
+                return _fail("V9 bed not used in Field overview.")
+            if str(row.get("art_source","")).begins_with("v9:"):
+                actual_painterly+=1
+        if actual_painterly==0:
+            return _fail("No actual V9 crop in Field overview.")
+        var map_plots: Dictionary={}
+        for plant in iso.field_v9.plants:
+            var plot_id:=str(plant["plot_id"])
+            map_plots[plot_id]={"crop":plant["crop"],"stage":plant["stage"],"art_source":plant["art_source"]}
+        var source_plots: Array=iso.field_v9.exact_plots(field)
+        var visible_v9:=0
+        for index in range(source_plots.size()):
+            var plot: Dictionary=source_plots[index]
+            var row: Dictionary=art_rows[index]
+            var map_row: Dictionary=map_plots.get(str(plot["plot_id"]),{})
+            if map_row.is_empty():
+                continue
+            if map_row["crop"]!=row["crop"] or map_row["stage"]!=row["stage"] or map_row["art_source"]!=row["art_source"]:
+                return _fail("MAP01 and management disagree on plot art: "+str(plot["plot_id"]))
+            if str(map_row["art_source"]).begins_with("v9:"):
+                visible_v9+=1
+        if visible_v9==0:
+            return _fail("No V9 painterly crop actually drawn on native map.")
+        var hero:=panel.find_child("V9ArchitectureCaption",true,false) as Label
+        if hero==null or not hero.is_visible_in_tree():
+            return _fail("V9 architecture hero not active.")
+        var receipt:=FileAccess.open(out.path_join("field_v9_painterly_receipt.json"),FileAccess.WRITE)
+        if receipt==null:
+            return _fail("Painterly receipt unavailable.")
+        receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"registry_art":verified,"map_plots":map_plots,"overview":art_rows,"shared_actual_bindings":true,"native_architecture":true,"source_fixture":true},"  "))
+        receipt.close()
+        print("FIELD V9 PAINTERLY LIVE PASS ",JSON.stringify({"registry":verified,"map_plots":map_plots}))
     if not await _capture(out.path_join("01_field_overview.png")):
         return false
     # Actual animation phases, no synthetic changes to SimulationState.

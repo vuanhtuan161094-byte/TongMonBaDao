@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Stage the exact CI377 Blender sidecar without rewriting immutable R1."""
-import argparse,hashlib,json,shutil,zipfile
+import argparse,hashlib,json,shutil,zipfile,io
 from pathlib import Path
-from PIL import Image
+from PIL import Image,ImageDraw,ImageChops
 
 SOURCE="5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"
 COMPLETE="84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"
@@ -12,6 +12,68 @@ SHA={"common_agroforestry_residual":"d26f20ce2dd8ad953b8087dbeed4d69b9d1f6eab442
      "V9_A_empty_closed":"982e29bcb6c349b6a0ae3e44921821bd33cff29658f1e6e5c08bc8870f60b62f",
      "V9_A_empty_open":"e8a2af87dc51d743a84823db6e293d47117225b3e4954ada58a3682d9314b2a8"}
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+PAINTERLY_SOURCES={
+    "amber_tree":"281086acd48901ea747cc1cffa8be0271c7c5bbc57bfc3a9a0aeca6b750eb20f",
+    "azure_lily":"0c10768032be5a133775abf28e4c38fb1017d24df8d27e0461014837a12c1e45",
+    "golden_root":"d98cee4003d8a0a1591c9949574af8cffbe5efa81a3626d16fa29fbfe6319bbf",
+    "jade_root":"05716bc52a274388ffa31f2556f8b74d965f26764181023db9d91244582aa786",
+    "lavender_root":"176ed9ac10f9375b20ec8d6c590cc416a6e7d720b4a0a6aaf4f3ddfcb8050bd6",
+    "ruby_lily":"f8b7b6955e6e4e1ec651a18657927b76483a1541bf8a74c1b0cf74232c781f43",
+    "violet_herb":"1ded5e475a0dde0a1b9bd2ad4aadf461dd0f5fe4385e15e9948d9f1041c7ba76",
+}
+def stage_painterly(archive,render,out):
+    target=out/"painterly";target.mkdir(parents=True,exist_ok=True)
+    icon_dir=target/"icons";icon_dir.mkdir(exist_ok=True)
+    evidence={"source_archive_sha256":ARCHIVE,"source_pngs":{},"variants":{},"ui_crops":{},
+              "grain_fallback":["linh_coc","ngoc_tuy_linh_coc"],
+              "stage_rule":"actual phase; size/density/tint of existing mature source, not independent growth drawings"}
+    with zipfile.ZipFile(archive) as z:
+        for name,expected in PAINTERLY_SOURCES.items():
+            raw=z.read("assets/sprites/"+name+".png")
+            assert hashlib.sha256(raw).hexdigest()==expected
+            path=target/(name+".png");path.write_bytes(raw)
+            with Image.open(path) as image:
+                assert image.mode=="RGBA" and image.getbbox()
+            evidence["source_pngs"][name]=expected
+    # Restrained hue-only variants of existing source; preserve every alpha,
+    # all geometry, lightness and green leaves. No newly drawn artwork.
+    for name,base,dest_hue in [("blood_root","lavender_root",248),
+                               ("violet_gold_herb","violet_herb",32)]:
+        original=Image.open(target/(base+".png")).convert("RGBA")
+        hsv=original.convert("RGB").convert("HSV")
+        pixels=[]
+        for h,s,v in hsv.getdata():
+            if 135<=h<=221 and s>=28:
+                h=dest_hue
+            pixels.append((h,s,v))
+        hsv.putdata(pixels)
+        variant=hsv.convert("RGB").convert("RGBA")
+        variant.putalpha(original.getchannel("A"))
+        path=target/(name+".png");variant.save(path)
+        evidence["variants"][name]={"source":base,"sha256":sha(path),"alpha_preserved":True}
+    for name in list(PAINTERLY_SOURCES)+list(evidence["variants"]):
+        im=Image.open(target/(name+".png")).convert("RGBA")
+        im.thumbnail((40,40),Image.Resampling.LANCZOS)
+        tile=Image.new("RGBA",(40,40))
+        tile.alpha_composite(im,((40-im.width)//2,(40-im.height)//2))
+        tile.save(icon_dir/(name+".png"))
+    # Crop the exact CI377 native architecture and one empty LD07 bed.
+    # The cut-out is from the accepted render, not a mockup or new building.
+    path=render/"V9_A_empty_closed.png"
+    assert sha(path)==SHA["V9_A_empty_closed"]
+    im=Image.open(path).convert("RGBA")
+    im.crop(im.getchannel("A").getbbox()).save(target/"architecture.png")
+    bed=im.crop((145,1020,420,1210))
+    mask=Image.new("L",bed.size)
+    ImageDraw.Draw(mask).polygon([(15,74),(126,7),(246,76),(250,100),(126,163),(15,103)],fill=255)
+    bed.putalpha(ImageChops.multiply(bed.getchannel("A"),mask))
+    bed.crop(bed.getchannel("A").getbbox()).save(target/"bed.png")
+    for name in ["architecture","bed"]:
+        evidence["ui_crops"][name]=sha(target/(name+".png"))
+    (target/"painterly_receipt.json").write_text(json.dumps(evidence,indent=2))
+    return evidence
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--render",type=Path,required=True)
@@ -54,6 +116,7 @@ def main():
         pack[key]=row
     assert pack["closed"]["size"]==pack["opened"]["size"]
     assert pack["closed"]["world_zero_px"]==pack["opened"]["world_zero_px"]
+    pack["painterly"]=stage_painterly(a.archive,a.render,out)
     (out/"manifest.json").write_text(json.dumps(pack,separators=(",",":")))
     print("FIELD_V9_RUNTIME_SOURCE_STAGED exact CI377; original R1 manifests unchanged",flush=True)
 if __name__=="__main__":main()

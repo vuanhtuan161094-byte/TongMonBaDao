@@ -2,6 +2,7 @@ extends Control
 ## Original, layered botanical plot illustration in the real facility.
 ## UI-only: uses actual admitted phase and worker, no clock or Save writes.
 const ROOT := "res://art/uiux/field_living_v1/"
+const PAINT := preload("res://src/presentation/uiux/field_v9_painterly.gd")
 const BED = preload("res://art/uiux/field_living_v1/soil_bed.svg")
 const WORKER = preload("res://src/presentation/p3/at13_worker_visual.gd")
 const V3_DATA = preload("res://src/simulation/economy/economy_v3_r1_r3.gd")
@@ -44,38 +45,18 @@ func bind_plot(state: SimulationState,site: BuildingState,plot: Dictionary) -> v
     var phase := str(plot.get("r9_phase",""))
     work_phase = phase
     var occupied := str(plot.get("status","")) == "growing"
-    stage = "empty"
-    if occupied:
-        if phase == "v3_project":
-            stage = "soil"
-        elif phase == "propagate":
-            stage = "nursery"
-        elif phase == "v3_special_spent":
-            stage = "spent"
-        elif phase == "v3_special_work":
-            var action := str(plot.get("v3_special",{}).get("action",""))
-            stage = str({"survey":"soil","nursery":"nursery","plant":"seed","harvest":"mature","rejuvenate":"sprout"}.get(action,"soil"))
-            work_phase = action
-        elif phase == "plant":
-            stage = "seed"
-        elif phase in ["ready","harvest","v3_special_ready"]:
-            stage = "mature"
-        else:
-            stage = "sprout" if fraction < 0.34 else ("leaf" if fraction < 0.80 else "mature")
+    stage=PAINT.stage_for(plot,fraction)
+    if phase=="v3_special_work":
+        work_phase=str(plot.get("v3_special",{}).get("action",""))
     var actor: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
     var id := str(plot.get("economy_a_wage_job_id",""))
     worker = occupied and actor != null and actor.hp > 0.0 and actor.injury_level == 0 and actor.region_id == &"sect" and actor.active_pve_encounter_id.is_empty() and phase in ["plant","harvest","propagate","v3_project","v3_special_work"] and state.tick < int(plot.get("finish_tick",-1)) and not state.sect.economy_a_receipts.has("wage:"+id)
-    crop_texture = null
-    if not crop_id.is_empty():
-        var path := ROOT+crop_id+".svg"
-        if not textures.has(path):
-            textures[path] = load(path) if ResourceLoader.exists(path) else null
-        crop_texture = textures[path] as Texture2D
+    crop_texture=PAINT.texture_for(crop_id)
     set_process(worker or stage in ["sprout","leaf","mature"])
     queue_redraw()
 
 func evidence() -> Dictionary:
-    return {"crop":crop_id,"stage":stage,"fraction":fraction,"soil":soil,"worker":worker,"phase":work_phase}
+    return {"crop":crop_id,"stage":stage,"fraction":fraction,"soil":soil,"worker":worker,"phase":work_phase,"art_source":PAINT.source_label(crop_id),"v9_bed":PAINT.bed()!=null}
 
 func _process(delta: float) -> void:
     if not is_visible_in_tree():
@@ -92,24 +73,34 @@ func _draw() -> void:
     if s <= 0.0:
         return
     var origin := Vector2((size.x-160.0*s)*0.5,(size.y-68.0*s)*0.5)
-    var bed := Rect2(origin+Vector2(0,5)*s,Vector2(160,60)*s)
+    var soil_art:=PAINT.bed()
     var tint := Color.WHITE.lerp(Color("c8e2a7"),float(clampi(soil,0,3))*0.09)
-    draw_texture_rect(BED,bed,false,tint)
-    if crop_texture != null and stage in ["seed","nursery","sprout","leaf","mature","spent"]:
-        var plant_size := float({"seed":12,"nursery":18,"sprout":27,"leaf":38,"mature":51,"spent":18}[stage])
-        var tree := crop_id in ["thanh_linh_qua","tu_van_linh_diep","huyen_can"]
-        if tree and stage == "mature":
-            plant_size = 60.0
-        var anchors: Array[Vector2] = [Vector2(53,36),Vector2(88,39),Vector2(118,44),Vector2(33,46),Vector2(70,51),Vector2(99,55)]
-        if tree:
-            anchors = [Vector2(58,43),Vector2(96,51)]
-        for index in range(anchors.size()):
-            var bend := sin(elapsed*1.8+float(index)*0.9)*0.8 if stage in ["sprout","leaf","mature"] else 0.0
-            var extent := Vector2.ONE*plant_size*(0.88+0.05*float(index%3))
-            var base := anchors[index]+Vector2(bend,0)
-            var rect := Rect2(origin+(base-Vector2(extent.x*0.5,extent.y*0.88))*s,extent*s)
-            var color := Color("b4a07d") if stage == "spent" else Color.WHITE
-            draw_texture_rect(crop_texture,rect,false,color)
+    # Exact V9 bed cut-out: aspect-preserving, with room for plants above it.
+    var bed:=Rect2(origin+Vector2(32,10)*s,Vector2(96,60)*s)
+    if soil_art!=null:
+        var width:=60.0*float(soil_art.get_width())/maxf(1.0,float(soil_art.get_height()))
+        bed=Rect2(origin+Vector2((160.0-width)*0.5,8)*s,Vector2(width,60)*s)
+        draw_texture_rect(soil_art,bed,false,tint)
+    else:
+        bed=Rect2(origin+Vector2(0,5)*s,Vector2(160,60)*s)
+        draw_texture_rect(BED,bed,false,tint)
+    if crop_texture!=null and PAINT.plant_stage(stage):
+        var grid:=PAINT.arrangement(crop_id,stage)
+        var plant_width:=PAINT.map_width(crop_id,stage)*0.44*s
+        # Use the same species/stage as MAP01, with a small projected grid
+        # over the actual soil diamond rather than inventing another bed.
+        var rows: Array[Dictionary]=[]
+        for a in range(grid.x):
+            for b in range(grid.y):
+                var fx:=float(a)/float(maxi(1,grid.x-1))-0.5 if grid.x>1 else 0.0
+                var fy:=float(b)/float(maxi(1,grid.y-1))-0.5 if grid.y>1 else 0.0
+                var base:=bed.position+bed.size*Vector2(0.5+(fx-fy)*0.39,0.55+(fx+fy)*0.34)
+                var bend:=sin(elapsed*1.8+float(a*3+b))*0.7*s if stage in ["sprout","leaf","mature"] else 0.0
+                base.x+=bend
+                rows.append({"base":base,"rect":PAINT.plant_rect(crop_texture,base,plant_width*(0.9+0.06*float((a+b)%3)))})
+        rows.sort_custom(func(a: Dictionary,b: Dictionary)->bool:return (a["base"] as Vector2).y<(b["base"] as Vector2).y)
+        for row in rows:
+            draw_texture_rect(crop_texture,row["rect"],false,PAINT.tint(stage))
     if worker:
         var tex := WORKER.texture_for("03_linh_thuc","work")
         if tex != null:
