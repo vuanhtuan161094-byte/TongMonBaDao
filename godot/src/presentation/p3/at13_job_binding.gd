@@ -83,7 +83,7 @@ static func build_index(state: SimulationState) -> Dictionary:
                 if not raw is Dictionary or str(raw.get("status","")) != "growing":
                     continue
                 var phase := str(raw.get("r9_phase",""))
-                if phase not in ["","plant","harvest","propagate"] or state.tick < int(raw.get("started_tick",state.tick+1)) or state.tick >= int(raw.get("finish_tick",-1)):
+                if phase not in ["","plant","harvest","propagate","v3_project","v3_special_work"] or state.tick < int(raw.get("started_tick",state.tick+1)) or state.tick >= int(raw.get("finish_tick",-1)):
                     continue
                 var worker: DiscipleState = state.disciples.get(StringName(raw.get("assigned_worker_id","")))
                 var wage_id := str(raw.get("economy_a_wage_job_id",""))

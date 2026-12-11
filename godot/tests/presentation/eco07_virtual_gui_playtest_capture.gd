@@ -27,12 +27,26 @@ func _run() -> void:
         if not FileAccess.file_exists(field_source):
             _fail("Exact isolated field transaction source missing.")
             return
-        var copied := FileAccess.open(SAVE_PATH,FileAccess.WRITE)
-        if copied == null:
-            _fail("Cannot copy Field fixture to isolated GUI Save.")
+        # SAFE02 intentionally uses a fixed deterministic future wall clock.
+        # Rebase only the disposable GUI copy, just before scene startup.
+        # Never change the original transaction snapshot or production clock.
+        var fixture := SaveService.new().load_from_path(field_source)
+        if fixture == null:
+            _fail("Field source failed canonical Save validation.")
             return
-        copied.store_buffer(FileAccess.get_file_as_bytes(field_source))
-        copied.close()
+        var payload := fixture.to_dict().duplicate(true)
+        var old_wall := fixture.runtime_last_wall_unix
+        var old_remainder := fixture.runtime_unconsumed_wall_seconds
+        if old_remainder != 0.0:
+            _fail("Field fixture has unexpected offline backlog.")
+            return
+        fixture.runtime_last_wall_unix = int(Time.get_unix_time_from_system())
+        var expected := payload.duplicate(true)
+        expected["runtime_last_wall_unix"] = fixture.runtime_last_wall_unix
+        if fixture.to_dict() != expected or SaveService.new().save_to_path(fixture,SAVE_PATH) != OK:
+            _fail("Field fixture clock-only copy failed.")
+            return
+        print("V3 FIELD FIXTURE CLOCK HANDOFF ",JSON.stringify({"source_wall":old_wall,"gui_wall":fixture.runtime_last_wall_unix,"tick":fixture.tick,"only_wall_rebased":true,"original_sha256":FileAccess.get_sha256(field_source)}))
     ProjectSettings.set_setting("runtime/live_save_path",SAVE_PATH)
     DisplayServer.window_set_size(Vector2i(1280,720))
     var scene := load("res://scenes/p3/p3_2_landscape_sect.tscn") as PackedScene
@@ -707,6 +721,31 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var timer := screen.get(timer_name) as Timer
         if timer != null:
             timer.stop()
+    # Framebuffer of the existing native MAP01, not a generated field mockup.
+    var live_index := preload("res://src/presentation/p3/at13_job_binding.gd").build_index(state)
+    var field_jobs: Dictionary = {}
+    for id in live_index:
+        var entry: Dictionary = live_index[id]
+        if str(entry.get("building_id","")) == str(field.id) and str(entry.get("profession","")) == "herbalism":
+            field_jobs[id] = entry
+    var iso = screen.get("iso_world")
+    if iso != null:
+        for entry in iso.display_instances:
+            if str(entry.get("building_id","")) == str(field.id):
+                screen.call("_focus_world_point",entry["world"],2.0)
+                break
+        screen.call("_art05_collapse_dock")
+    for _frame in range(24):
+        await process_frame
+    if not await _capture(out.path_join("00_field_native_map.png")):
+        return false
+    var actual_bindings: Dictionary = screen.get("at13_active_jobs")
+    for id in field_jobs:
+        if not actual_bindings.has(id) or str(actual_bindings[id].get("job_id","")) != str(field_jobs[id]["job_id"]):
+            return _fail("Actual Field map did not retain admitted worker binding: "+str(id))
+    if OS.get_environment("TMB_FIELD_VISUAL_SOURCE").ends_with("perennial.json") and field_jobs.is_empty():
+        return _fail("Perennial active paid job did not bind a map worker.")
+    print("V3 FIELD NATIVE WORK BINDINGS ",JSON.stringify(field_jobs))
     screen.call("_open_player_building",SectMapPresentation.DEST_SPIRIT_FIELD)
     for _i in range(3):
         await process_frame
@@ -760,7 +799,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var receipt := FileAccess.open(out.path_join("field_visual_receipt.json"),FileAccess.WRITE)
     if receipt == null:
         return _fail("Field visual receipt unavailable.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":int(field.metrics.get("v3_units_produced",0)),"source_fixture":true,"earned_progression":false,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":int(field.metrics.get("v3_units_produced",0)),"source_fixture":true,"earned_progression":false,"clock_only_rebase":true,"field_worker_bindings":field_jobs,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
     receipt.close()
     return true
 

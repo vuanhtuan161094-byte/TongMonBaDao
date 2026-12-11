@@ -705,15 +705,219 @@ func _v3_perennial_gated_transaction_fixture(earned: SimulationState, worker_id:
     var renew := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"rejuvenate")
     if not _check(bool(renew.get("ok",false)) and wh.v3_quantity(state,species) == before-100,"V3 perennial paid rejuvenation: "+str(renew)):
         return false
+    # Capture an actually admitted active rejuvenation, before completion.
+    # Existing R1 snapshot shows harvested grade stock; this one shows a
+    # real worker job on a tree that has delivered all five harvests.
+    if not _v3_field_visual_snapshot(state,"perennial"):
+        return false
     state.tick = int(renew["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
     var regrown: Dictionary = buildings.spirit_field_plots(state,field)[0]
     if not _check(str(regrown.get("r9_phase","")) == "v3_special_grow" and int(regrown.get("v3_special",{}).get("count",-1)) == 0 and int(state.sect.economy_a_receipts.get("wage:"+str(renew["job_id"]),{}).get("labor_base",0)) == 25,"V3 perennial rejuvenation restarts maturity"):
         return false
-    if not _v3_field_visual_snapshot(state,"perennial"):
-        return false
     print("V3 PERENNIAL GATED TRANSACTION PASS "+JSON.stringify({"species":str(species),"harvested":harvested_total,"harvests":5,"work":70,"care":45,"rejuvenation_work":25,"rejuvenation_input":100,"gate_fixture":true,"earned_level":false}))
+    return _v3_special_consumer_fixture(state,worker_id) and _v3_mutation_and_late_field_fixture(earned,worker_id)
+
+
+# Actual crop -> existing alchemy consumer, with exact debit, frozen job,
+# cold load and receipt replay. The source tree was earned by paid work
+# in the controlled gate scenario above, not granted into Warehouse.
+func _v3_special_consumer_fixture(state: SimulationState, worker_id: StringName) -> bool:
+    var buildings := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    var wh := WarehouseSystem.new()
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var actor: DiscipleState = state.disciples[worker_id]
+    var hall := buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    # Earn any remaining normal Q1 from the actual field; plot 1 is now
+    # growing passively and the worker can tend a different ordinary plot.
+    for attempt in range(5):
+        if wh.v3_available_quantity(state,&"thanh_linh_thao") >= 200:
+            break
+        if not _check(not _v3_paid_crop(state,field,actor,&"plot_002",&"thanh_linh_thao").is_empty(),"V3 ordinary supply for alternate brew"):
+            return false
+    if wh.v3_available_quantity(state,&"linh_moc") < 50:
+        var forest := buildings.primary_building(state,BuildingSystem.TYPE_LINH_FOREST)
+        if not _check(forest != null and workforce.assign_group(state,worker_id,forest.worker_group_id) and workforce.assign_worksite(state,worker_id,forest.id),"V3 assign real wood source for alternate brew"):
+            return false
+        var gathered := workforce.perform_work(state,actor,WorkforceSystem.PROF_FORESTRY)
+        var job := buildings.active_resource_timer_for_worker(state,worker_id)
+        if not _check(bool(gathered.get("ok",false)) and not job.is_empty(),"V3 actual alternate brew wood"):
+            return false
+        state.tick = int(job["finish_tick"])
+        buildings._process_resource_timers(state,forest)
+    if not _check(hall != null and workforce.assign_group(state,worker_id,hall.worker_group_id) and workforce.assign_worksite(state,worker_id,hall.id),"V3 assign alternate alchemist"):
+        return false
+    if not _check(buildings.set_alchemy_recipe(state,hall.id,&"sx02_recipe_heal_r01") and bool(buildings.set_alchemy_quality(state,hall.id,1).get("ok",false)) and buildings.set_v3_herb_grade_policy(state,hall.id,false) and buildings.set_v3_special_alchemy(state,hall.id,&"thanh_linh_qua"),"V3 choose real alternate BOM"):
+        return false
+    var requirements := buildings.v3_alchemy_requirements(state,hall)
+    if not _check(int(requirements.get("thanh_linh_qua",0)) == 100 and int(requirements.get("thanh_linh_thao",0)) == 200 and int(requirements.get("linh_moc",0)) == 50,"V3 exact alternate quote: "+str(requirements)):
+        return false
+    var prior: Dictionary = {}
+    for id in requirements:
+        prior[id] = wh.v3_quantity(state,StringName(id))
+    var pill := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,1,1)
+    var pills_before := wh.quantity(state,pill)
+    var level := workforce.profession_level_for_state(state,actor,WorkforceSystem.PROF_ALCHEMY)
+    var result := buildings.perform_alchemy_step(state,actor,level,1.0,1.0)
+    var job: Dictionary = result.get("job",{})
+    if not _check(bool(result.get("ok",false)) and str(job.get("v3_special_ingredient","")) == "thanh_linh_qua","V3 real alternate brew admission: "+str(result)):
+        return false
+    for id in requirements:
+        if not _check(wh.v3_quantity(state,StringName(id)) == int(prior[id])-int(requirements[id]),"V3 exact alternate debit "+str(id)):
+            return false
+    var service := SaveService.new()
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 alternate brew cold-save"):
+        return false
+    state = service.load_from_path(SAVE_PATH)
+    if not _check(state != null,"V3 alternate brew cold-load"):
+        return false
+    hall = buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    state.tick = int(job["finish_tick"])
+    buildings._process_alchemy_jobs(state,hall)
+    var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(job["job_id"]),{})
+    var delivery: Dictionary = receipt.get("delivery",{})
+    if not _check(str(delivery.get("special_ingredient","")) == "thanh_linh_qua" and int(delivery.get("inputs_v3",{}).get("thanh_linh_qua",0)) == 100 and wh.quantity(state,pill) == pills_before+30,"V3 actual alternate brew delivery: "+str(receipt)):
+        return false
+    buildings._process_alchemy_jobs(state,hall)
+    if not _check(wh.quantity(state,pill) == pills_before+30,"V3 alternate brew no double delivery"):
+        return false
+    print("V3 EARNED SPECIAL BOM CONSUMPTION PASS "+JSON.stringify(delivery))
     return true
+
+# Existing paid ordinary plant/grow/harvest transaction; no forced stock,
+# output, mutations, seeds, worker experience or receipt manipulation.
+func _v3_paid_crop(state: SimulationState, field: BuildingState, actor: DiscipleState, plot_id: StringName, crop: StringName) -> Dictionary:
+    var buildings := BuildingSystem.new()
+    if not bool(buildings.set_spirit_plot_crop(state,field.id,plot_id,crop).get("ok",false)):
+        return {}
+    var sow := buildings.perform_spirit_field_step(state,actor,1.0)
+    if not bool(sow.get("ok",false)) or str(sow.get("plot_id","")) != str(plot_id):
+        print("V3 paid crop admission ",JSON.stringify(sow))
+        return {}
+    state.tick = int(sow["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var growing: Dictionary = {}
+    for plot in buildings.spirit_field_plots(state,field):
+        if str(plot["plot_id"]) == str(plot_id):
+            growing = plot
+            break
+    if str(growing.get("r9_phase","")) != "grow":
+        return {}
+    state.tick = int(growing["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var pick := buildings.perform_spirit_field_step(state,actor,1.0)
+    if not bool(pick.get("ok",false)) or str(pick.get("work_kind","")) != "r9_harvest" or str(pick.get("plot_id","")) != str(plot_id):
+        return {}
+    state.tick = int(pick["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    return state.sect.economy_a_receipts.get("wage:"+str(growing["economy_a_wage_job_id"]),{}).get("delivery",{})
+
+# One bounded controlled-gate scenario: 30 maximum genuine research cycles,
+# actual seed propagation and R2/R3 sources. The prerequisites are fixture
+# gates only; this does not prove natural R1->R3 leveling or market ROI.
+func _v3_mutation_and_late_field_fixture(earned: SimulationState, worker_id: StringName) -> bool:
+    var state := SimulationState.from_dict(earned.to_dict().duplicate(true))
+    var buildings := BuildingSystem.new()
+    var wh := WarehouseSystem.new()
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var actor: DiscipleState = state.disciples[worker_id]
+    var hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+    field.level = 5
+    actor.profession_xp["herbalism"] = maxf(float(actor.profession_xp.get("herbalism",0.0)),2400.0)
+    var species := &"ngoc_linh_thao"
+    var start_stock := wh.v3_quantity(state,species)
+    if not _check(buildings.set_v3_field_technique(state,field.id,&"plot_001","di_bien"),"V3 research technique"):
+        return false
+    var research_cycles := 0
+    for cycle in range(30):
+        var receipt := _v3_paid_crop(state,field,actor,&"plot_001",&"thanh_linh_thao")
+        if not _check(not receipt.is_empty(),"V3 paid mutation cycle "+str(cycle)):
+            return false
+        research_cycles += 1
+        var mutation: Dictionary = receipt.get("mutation",{})
+        if not _check(bool(mutation.get("research",false)) and int(mutation.get("cycles",0)) == research_cycles,"V3 research progresses on paid delivery"):
+            return false
+        if bool(mutation.get("sample",false)):
+            if not _check(int(receipt.get("outputs_v3",{}).get(str(species),0)) == 100 and wh.v3_quantity(state,species) == start_stock+100,"V3 real converted mutation lot"):
+                return false
+            break
+    var progress: Dictionary = hall.production_state.get("v3_mutation_progress",{}).get(str(species),{})
+    if not _check(bool(progress.get("found",false)) and research_cycles <= 30 and wh.v3_quantity(state,species) == start_stock+100,"V3 research guarantee within 30 paid cycles"):
+        return false
+    var nursery := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"nursery")
+    if not _check(bool(nursery.get("ok",false)) and wh.v3_quantity(state,species) == start_stock,"V3 mutation paid propagation: "+str(nursery)):
+        return false
+    state.tick = int(nursery["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var plant := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"plant")
+    if not _check(bool(plant.get("ok",false)),"V3 mutation real seed planting: "+str(plant)):
+        return false
+    state.tick = int(plant["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var picked := _v3_finish_special_growth(state,field,worker_id,species)
+    if not _check(int(picked.get("outputs_v3",{}).get(str(species),0)) == 300 and wh.v3_quantity(state,species) == start_stock+300 and int(field.production_state.get("r9_seeds",{}).get(str(species),0)) == 1,"V3 actual mutant harvest and returned seed: "+str(picked)):
+        return false
+    if not _check(bool(buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"clear").get("ok",false)),"V3 clear spent mutation"):
+        return false
+    print("V3 ACTUAL MUTATION LIFECYCLE PASS "+JSON.stringify({"species":str(species),"paid_research_cycles":research_cycles,"output":picked,"gate_fixture":true}))
+    # R2 ordinary crop and R3 perennial actual transactions with controlled
+    # field/profession/realm gates. Do not grant any source materials.
+    field.level = 10
+    actor.profession_xp["herbalism"] = maxf(float(actor.profession_xp.get("herbalism",0.0)),5400.0)
+    actor.v2_realm_progress["cultivation"]["realm"] = 2
+    if not _check(bool(DiscipleRealmProgressV2.sync_live_hp(actor).get("ok",false)) and buildings.set_v3_field_technique(state,field.id,&"plot_001","normal"),"V3 controlled late Field prerequisites"):
+        return false
+    var r2 := _v3_paid_crop(state,field,actor,&"plot_001",&"tu_van_thao")
+    var r2_units := 0
+    for id in r2.get("outputs_v3",{}):
+        if ResourceRegistry.v3_crop_base(StringName(id)) == &"tu_van_thao":
+            r2_units += int(r2["outputs_v3"][id])
+    if not _check(r2_units > 0,"V3 actual R2 crop delivery: "+str(r2)):
+        return false
+    for attempt in range(4):
+        if wh.v3_available_quantity(state,&"tu_van_thao") >= 100:
+            break
+        if not _check(not _v3_paid_crop(state,field,actor,&"plot_001",&"tu_van_thao").is_empty(),"V3 R3 actual Q1 supply"):
+            return false
+    var root_crop := &"huyen_can"
+    var survey := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,root_crop,"survey")
+    if not _check(bool(survey.get("ok",false)),"V3 R3 paid survey: "+str(survey)):
+        return false
+    state.tick = int(survey["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    plant = buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,root_crop,"plant")
+    if not _check(bool(plant.get("ok",false)),"V3 R3 paid planting: "+str(plant)):
+        return false
+    state.tick = int(plant["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var root_delivery := _v3_finish_special_growth(state,field,worker_id,root_crop)
+    var root_units := 0
+    for id in root_delivery.get("outputs_v3",{}):
+        if ResourceRegistry.v3_crop_base(StringName(id)) == root_crop:
+            root_units += int(root_delivery["outputs_v3"][id])
+    if not _check(root_units == 3000 and int(field.production_state.get("r9_seeds",{}).get(str(root_crop),0)) == 1,"V3 R3 actual root harvest and seed: "+str(root_delivery)):
+        return false
+    print("V3 R2 R3 GATED FIELD TRANSACTIONS PASS "+JSON.stringify({"r2_units":r2_units,"r3_units":root_units,"gate_fixture":true,"earned_level":false}))
+    return true
+
+func _v3_finish_special_growth(state: SimulationState, field: BuildingState, worker_id: StringName, species: StringName) -> Dictionary:
+    var buildings := BuildingSystem.new()
+    for segment in range(40):
+        var plot: Dictionary = buildings.spirit_field_plots(state,field)[0]
+        if str(plot.get("r9_phase","")) == "v3_special_ready":
+            break
+        if str(plot.get("r9_phase","")) != "v3_special_grow":
+            return {}
+        state.tick = maxi(state.tick+1,int(plot["finish_tick"]))
+        buildings._process_spirit_field_plots(state,field)
+    var harvest := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"harvest")
+    if not bool(harvest.get("ok",false)):
+        print("V3 special harvest admission ",JSON.stringify(harvest))
+        return {}
+    state.tick = int(harvest["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    return state.sect.economy_a_receipts.get("wage:"+str(harvest["job_id"]),{}).get("delivery",{})
 
 # Explicit visual evidence only. These are disposable fixture Saves.
 func _v3_field_visual_snapshot(state: SimulationState, tag: String) -> bool:

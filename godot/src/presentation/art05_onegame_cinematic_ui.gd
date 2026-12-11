@@ -1354,7 +1354,7 @@ func _facility04_worker_jobs(site: BuildingState) -> Dictionary:
             if plot is Dictionary and StringName(plot.get("status","")) == BuildingSystem.PLOT_GROWING:
                 var id := str(plot.get("assigned_worker_id",""))
                 if not id.is_empty():
-                    result[id] = _facility04_job_status(plot)
+                    result[id] = str(_field_plot_read(plot)["text"])
     return result
 
 func _facility04_worker_status(actor: DiscipleState, site: BuildingState, work: Dictionary) -> String:
