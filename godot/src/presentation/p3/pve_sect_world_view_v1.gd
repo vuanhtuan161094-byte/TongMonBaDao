@@ -821,6 +821,9 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 	var font := ThemeDB.fallback_font
 	for index in range(topology.get("camp_positions",[]).size()):
 		var center: Vector2 = topology["camp_positions"][index]
+		# Keep the close-up battlefield quiet; the minimap retains every camp.
+		if world.is_pve_open_field() and world.camera.zoom.x >= 0.85 and index != camp_index:
+			continue
 		var point := _world_to_screen(center)
 		if not map_rect().grow(22).has_point(point):
 			continue

@@ -337,6 +337,7 @@ const PVE_FEEDBACK_LIMIT := 96
 const PVE_FEEDBACK_LIFETIME := 0.95
 const PVE_CORPSE_SECONDS := 1.15
 var pve_ground_texture: Texture2D
+var pve_open_field_ground_texture: Texture2D
 var pve_ambient_mask: Texture2D
 var pve_daylight: CanvasModulate
 var pve_weather: Dictionary = {}
@@ -437,6 +438,7 @@ func configure_pve_landscape() -> void:
 func _seed_pve_landscape() -> void:
     lab_geometry = SectIsoMapModelV1.new(GRID,PVE_SPAWN_CELL)
     _prepare_pve_ground_art()
+    _prepare_pve_open_field_ground_art()
     # One tiny atmospheric alpha mask, shared by shadow and sun patches.
     # It is not a replacement for authored vegetation or skill source art.
     var mask := Image.create(64,64,false,Image.FORMAT_RGBA8)
@@ -475,6 +477,19 @@ func _prepare_pve_ground_art() -> void:
             var earth := Color(0.45,0.55,0.34).lerp(Color(0.83,0.83,0.65),c.get_luminance())
             source.set_pixel(x,y,c.lerp(earth,0.36))
     pve_ground_texture = ImageTexture.create_from_image(source)
+
+# PVO01: quieter existing ground artwork, with original texture as fallback.
+# This is a view-only derivative, not a new map or navigation authority.
+func _prepare_pve_open_field_ground_art() -> void:
+    pve_open_field_ground_texture = PVE_STONE_CLEARING
+    var image := PVE_STONE_CLEARING.get_image()
+    if image == null or image.is_empty():
+        return
+    if image.is_compressed() and image.decompress() != OK:
+        return
+    image.convert(Image.FORMAT_RGBA8)
+    image.adjust_bcs(1.02,0.77,0.64)
+    pve_open_field_ground_texture = ImageTexture.create_from_image(image)
 
 static func pve_stream_center_x(y: float) -> float:
     return 97.0+sin(y*0.052)*17.0+sin(y*0.117)*5.0
@@ -1033,25 +1048,25 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
                     nearest = minf(nearest,Vector2(cell).distance_to(centre))
             # Cluster vegetation into coherent groves, with small accents
             # on the edges of each combat clearing instead of uniform scatter.
-            if nearest < 13.0 or Vector2(cell-PVE_SPAWN_CELL).length() < 13.0:
+            if nearest < 15.0 or Vector2(cell-PVE_SPAWN_CELL).length() < 15.0:
                 continue
             var grove := 0.5+0.5*sin(float(x)*0.16+sin(float(y)*0.13)*2.0)*cos(float(y)*0.19)
-            var threshold := int(12.0+grove*28.0)
-            if nearest < 17.0:
-                threshold = 12
+            var threshold := int(8.0+grove*23.0)
+            if nearest < 18.0:
+                threshold = 8
             if roll%100 >= threshold:
                 continue
             var palette: Array = PVE_BAMBOO_ASSETS
-            var height := 32.0+float(roll%20)
-            if nearest >= 17.0:
-                height = 58.0+float(roll%30)
+            var height := 28.0+float(roll%16)
+            if nearest >= 18.0:
+                height = 52.0+float(roll%26)
                 if roll%5 == 0 and grove > 0.50:
                     palette = PVE_TREE_ASSETS
                     height += 12.0
             result.append({"id":str(palette[roll%palette.size()]),"cell":cell,"height":height,"scale":1.0})
             # A companion bamboo at the base reads as a grove, not one
             # identical sapling on every grid. Keep the inner ring untouched.
-            if nearest > 18.0 and grove > 0.72 and roll%4 == 0:
+            if nearest > 20.0 and grove > 0.76 and roll%4 == 0:
                 var companion := cell+Vector2i(1,-1)
                 if companion.x < GRID.x and companion.y >= 0:
                     result.append({"id":str(PVE_BAMBOO_ASSETS[(roll+1)%PVE_BAMBOO_ASSETS.size()]),"cell":companion,"height":height*0.62,"scale":1.0})
@@ -1067,7 +1082,7 @@ func _draw_pve_stone_details() -> void:
                 var cell := origin+Vector2i(dx,dy)
                 var seed := posmod(cell.x*7919+cell.y*104729+cell.x*cell.y*1543,65521)
                 var roll := posmod(seed*seed+seed*3137+19,65521)
-                if roll%100 >= 64:
+                if roll%100 >= 38:
                     continue
                 # Wide irregular offsets break the repeated diagonal rows.
                 var jitter := Vector2(0.45+float(seed%101)/100.0*3.10,0.45+float(roll%103)/102.0*3.10)
@@ -1080,7 +1095,7 @@ func _draw_pve_stone_details() -> void:
                 var variant := posmod(int(seed/101)+int(roll/103),6)
                 var scale_factor := 0.68+float(posmod(seed+roll,73))/100.0
                 var extent := Vector2(104.0,52.0)*scale_factor
-                var alpha := 0.42+float(posmod(seed,19))/100.0
+                var alpha := 0.25+float(posmod(seed,15))/100.0
                 # Fine cracks and mineral/moss traces dominate; broad patches stay subdued.
                 if variant >= 3:
                     extent *= 0.82
@@ -1931,7 +1946,7 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
         # Ground-only material variation. No new colliders, trees, roads or
         # props; low-frequency meadow and dry-earth patches retain readability.
         var patch := 0.50+0.30*sin(x*0.27+y*0.09)+0.19*cos(y*0.31-x*0.10)
-        return Color(0.91,0.92,0.94).lerp(Color.WHITE,clampf(patch,0.0,1.0))
+        return Color(0.91,0.95,0.92).lerp(Color(0.99,1.0,0.97),clampf(patch,0.0,1.0))
     var path_weight := 0.0
     var blocked_weight := 0.0
     for dy in range(-1,2):
@@ -2463,7 +2478,7 @@ func _draw() -> void:
     # Visibility still uses the original active_chunks and the existing camera.
     var stone_field := pve_landscape and is_pve_open_field()
     for chunk_id in active_chunks:
-        var ground := PVE_STONE_CLEARING if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
+        var ground := (pve_open_field_ground_texture if pve_open_field_ground_texture != null else PVE_STONE_CLEARING) if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
         if _master_active():
             ground = master_art.material_texture("meadow")
         draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
@@ -2836,9 +2851,19 @@ func _draw_pve_actor(data: Dictionary) -> void:
         draw_set_transform(Vector2.ZERO)
     var drawn := false
     if side == "disciple" and row.has("aschar_school"):
-        drawn = PveASCharFrameRendererV1.draw_actor(self,
-            str(row.get("aschar_school","")),str(row.get("aschar_sex","male")),
-            action,foot,project(facing),age,0.155*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
+        var school := str(row.get("aschar_school",""))
+        var sex := str(row.get("aschar_sex","male"))
+        var screen_facing := project(facing)
+        # PVO01: existing V3 AS48/49 six-action left/right cels only.
+        # Keep their authored pivots, receipt cue and baked weapons; do not
+        # duplicate the legacy attachment. Unsupported actors use old art.
+        if is_pve_open_field():
+            var side_facing := Vector2.RIGHT if screen_facing.x >= 0.0 else Vector2.LEFT
+            drawn = PveASCharFrameRendererV1.draw_live_v3_actor(self,school,sex,
+                action,foot,side_facing,age,0.19*crowd_scale,visual)
+        if not drawn:
+            drawn = PveASCharFrameRendererV1.draw_actor(self,school,sex,
+                action,foot,screen_facing,age,0.155*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
     # Source-painted frame-by-frame assets replace the shared wolf tint proxy
     # for these three live species. Art does not create or move combat events.
     if not drawn and side == "monster":
@@ -2987,6 +3012,17 @@ func _draw_pve_damage_feedback() -> void:
     draw_set_transform(Vector2.ZERO)
 
 
+# Give scarce nameplate screen space to selected, boss and endangered actors.
+func _pve_nameplate_priority(id: String) -> int:
+    if pve_selected_actor_ids.has(id):
+        return 4
+    var actor: Dictionary = pve_battle.actors.get(id,{})
+    if str(actor.get("tier","")) == "boss":
+        return 3
+    if str(actor.get("side","")) == "disciple" and float(actor.get("hp",0.0))/maxf(1.0,float(actor.get("max_hp",1.0))) < 0.30:
+        return 2
+    return 1
+
 func _draw_pve_nameplates() -> void:
     if pve_battle == null or camera == null:
         return
@@ -2994,7 +3030,13 @@ func _draw_pve_nameplates() -> void:
     var zoom := maxf(camera.zoom.x,0.01)
     var ids: Array = pve_battle.actors.keys()
     ids.sort_custom(func(a: Variant,b: Variant) -> bool:
-        return int(pve_selected_actor_ids.has(str(a))) > int(pve_selected_actor_ids.has(str(b))))
+        if not is_pve_open_field():
+            return int(pve_selected_actor_ids.has(str(a))) > int(pve_selected_actor_ids.has(str(b)))
+        var pa := _pve_nameplate_priority(str(a))
+        var pb := _pve_nameplate_priority(str(b))
+        if pa != pb:
+            return pa > pb
+        return str(a) < str(b))
     var occupied: Array[Rect2] = []
     for raw_id in ids:
         var id := str(raw_id)
@@ -3015,9 +3057,16 @@ func _draw_pve_nameplates() -> void:
         var width := 44.0 if tier == "boss" else (34.0 if ally else 28.0)
         var height := 3.0 if tier != "boss" else 6.0
         var offset := 55.0 if ally else (94.0 if tier == "boss" else (44.0 if str(actor.get("species_id","")) == "truc_thu" else 60.0))
+        if is_pve_open_field():
+            height = 7.0 if tier == "boss" else 4.0
+            if ally:
+                var identity: Dictionary = pve_view_rows.get(id,{})
+                var art_id: int = PveASCharFrameRendererV1.BRIDGE.actor_id(str(identity.get("aschar_school","")),str(identity.get("aschar_sex","male")))
+                if art_id in [48,49]:
+                    offset = 76.0
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
-        var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,20 if show_name else 7))
+        var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,17.0+height if show_name else height+4.0))
         var name := str((pve_view_rows.get(id,{}) as Dictionary).get("display_name",id))
         if show_name:
             var text_width := font.get_string_size(name,HORIZONTAL_ALIGNMENT_LEFT,-1,11).x
