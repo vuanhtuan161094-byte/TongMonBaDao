@@ -2178,6 +2178,10 @@ func merchant_consume_pill(state: SimulationState, actor: DiscipleState, resourc
     return used
 
 func market_sell_price(resource_id: StringName, state: SimulationState = null) -> int:
+    if ResourceRegistry.V3_SPECIAL_HERBS.has(str(resource_id)):
+        if not live_business_enabled(state) or not bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)):
+            return 0
+        return market_sell_price(ResourceRegistry.v3_special_base(resource_id),state)
     if ResourceRegistry.v3_crop_grade(resource_id) > 1:
         # Explicit surplus liquidation, same base price until measured
         # marginal grade valuation is accepted. No speculative rarity mint.
@@ -3136,7 +3140,7 @@ func validate_v1(state: SimulationState) -> Array[String]:
     if state.sect.economy_a_market_units_bought < 0 or (state.sect.economy_a_market_stock_day == day and state.sect.economy_a_market_units_bought > effective_market_daily_units(state)):
         errors.append("Economy-A market buy quota invalid.")
     for raw_id in state.sect.economy_a_market_stock.keys():
-        var known_product := ResourceRegistry.v3_crop_grade(StringName(raw_id)) > 1 or str(raw_id) in ["yeu_dan","ore_r01_c2","ore_r02_c2"] or R24_SOURCE_WAGE_CENTS.has(str(raw_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(raw_id)) or not MedicineCatalogueV2.parse_item(StringName(raw_id)).is_empty()
+        var known_product := ResourceRegistry.V3_SPECIAL_HERBS.has(str(raw_id)) or ResourceRegistry.v3_crop_grade(StringName(raw_id)) > 1 or str(raw_id) in ["yeu_dan","ore_r01_c2","ore_r02_c2"] or R24_SOURCE_WAGE_CENTS.has(str(raw_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(raw_id)) or not MedicineCatalogueV2.parse_item(StringName(raw_id)).is_empty()
         if (not V2_MARKET_CATALOG.has(str(raw_id)) and not R24_SALE_PRICES.has(str(raw_id)) and not known_product) or int(state.sect.economy_a_market_stock[raw_id]) < 0 or int(state.sect.economy_a_market_stock[raw_id]) > WarehouseSystem.MAX_SAFE_STACK:
             errors.append("Economy-A merchant stock invalid.")
     for raw_id in state.sect.economy_a_auto_spend_by_disciple.keys():

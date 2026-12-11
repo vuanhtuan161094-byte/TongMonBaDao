@@ -6107,10 +6107,12 @@ func _build_economy_a_market_controls() -> void:
             trade_ids.append(item)
     if bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)):
         var wh := WarehouseSystem.new()
-        for base in ResourceRegistry.V3_GRADED_CROPS:
+        for base in ResourceRegistry.V3_GRADED_CROPS+ResourceRegistry.V3_SPECIAL_HERBS.keys():
+            if ResourceRegistry.V3_SPECIAL_HERBS.has(str(base)) and wh.quantity(state,StringName(base)) > 0 and not trade_ids.has(str(base)):
+                trade_ids.append(str(base))
             for grade in range(2,5):
                 var id := ResourceRegistry.v3_crop_grade_id(StringName(base),grade)
-                if wh.quantity(state,id) > 0 and not trade_ids.has(str(id)):
+                if id != &"" and wh.quantity(state,id) > 0 and not trade_ids.has(str(id)):
                     trade_ids.append(str(id))
     for raw_id in trade_ids:
         var resource_id := StringName(raw_id)
@@ -7206,6 +7208,18 @@ func _build_r24_forge_controls() -> void:
         refine_button.disabled = worker_picker.item_count == 0 or refine_picker.item_count == 0 or not _runtime_ui_write_ready()
         refine_button.pressed.connect(Callable(self,"_r24_forge_action").bind("v3_refine_material",worker_picker,refine_picker,null))
         building_management_container.add_child(refine_button)
+        var tools_picker := OptionButton.new()
+        for id in ResourceRegistry.V3_FIELD_TOOL_IDS:
+            var plan: Dictionary = v3_adapter.field_tool_plan(StringName(id))
+            if site.level >= int(plan["facility_level"]):
+                tools_picker.add_item("%s · %d công · %d phút"%[ResourceRegistry.new().display_name(StringName(id)),int(plan["standard_work"]),int(plan["cycle_minutes"])])
+                tools_picker.set_item_metadata(tools_picker.item_count-1,str(id))
+        building_management_container.add_child(tools_picker)
+        var tool_button := Button.new()
+        tool_button.text = "Rèn công cụ Linh Thực"
+        tool_button.disabled = worker_picker.item_count == 0 or tools_picker.item_count == 0 or not _runtime_ui_write_ready()
+        tool_button.pressed.connect(Callable(self,"_r24_forge_action").bind("v3_field_tool",worker_picker,tools_picker,null))
+        building_management_container.add_child(tool_button)
     var forge_actions := [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn thường / V3 Q1" if v3_active else "Rèn phẩm 1–3"],["specialized","Rèn phẩm 3–5 (R4+) / V3 Q4" if v3_active else "Rèn phẩm 3–5"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 4–6 (R4+)" if v3_active else "Rèn phẩm 4–6"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]
     if v3_adapter != null:
         for grade in range(2,5):
@@ -8178,6 +8192,167 @@ func _build_v3_field_nursery(field: BuildingState, active_ids: Array) -> void:
     nursery.disabled = worker_picker.item_count == 0 or crop_picker.item_count == 0 or not _runtime_ui_write_ready()
     nursery.pressed.connect(Callable(self,"_v3_field_nursery_from_ui").bind(field.id,worker_picker,crop_picker))
     building_management_container.add_child(nursery)
+    _build_v3_field_environment_controls(field,worker_picker,crop_picker)
+
+func _build_v3_field_environment_controls(field: BuildingState, workers: OptionButton, ordinary: OptionButton) -> void:
+    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+    if adapter == null:
+        return
+    var buildings := BuildingSystem.new()
+    var wh := WarehouseSystem.new()
+    var source := buildings.v3_field_qi(state)
+    _add_management_section_label("LINH KHÍ · DÙNG CHUNG TÔNG MÔN")
+    var qi := Label.new()
+    qi.text = "Nguồn %s · %.1f / %.1f · +%.1f/phút"%[str(source.get("site_id","chưa cấp")),float(source.get("stored",0))/1000.0,float(source.get("capacity",0))/1000.0,float(source.get("flow",0))/1000.0]
+    qi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    building_management_container.add_child(qi)
+    var plots := OptionButton.new()
+    for plot in buildings.spirit_field_plots(state,field):
+        var id := str(plot["plot_id"])
+        var env: Dictionary = field.production_state.get("v3_plot_environment",{}).get(id,{})
+        var special: Dictionary = plot.get("v3_special",{})
+        var crop := StringName(plot.get("crop_id",""))
+        var phase := str(plot.get("r9_phase",""))
+        var desc := spirit_crop_registry.display_name(crop)+" · "+phase if crop != &"" else "trống"
+        if phase.begins_with("v3_special_"):
+            var plan: Dictionary = adapter.special_field_plan(crop)
+            desc += " · thu %d/%d · còn %d phút"%[int(special.get("count",0)),int(plan.get("cap",1)),int(special.get("remaining",0))]
+        plots.add_item("%s · Đất %d · %s · %s"%[id,int(env.get("soil",0)),str(env.get("technique","normal")),desc])
+        plots.set_item_metadata(plots.item_count-1,id)
+    building_management_container.add_child(plots)
+    var elements := OptionButton.new()
+    for pair in [["wood","Mộc"],["water","Thủy"],["earth","Thổ"]]:
+        elements.add_item(pair[1])
+        elements.set_item_metadata(elements.item_count-1,pair[0])
+    building_management_container.add_child(elements)
+    for pair in [["soil","Cải tạo đất ô đã chọn"],["branch","Mở rộng nguồn linh khí +4/phút"]]:
+        var button := Button.new()
+        button.text = str(pair[1])
+        button.disabled = workers.item_count == 0 or plots.item_count == 0 or ordinary.item_count == 0 or not _runtime_ui_write_ready()
+        button.pressed.connect(Callable(self,"_v3_field_project_ui").bind(field.id,workers,plots,ordinary,elements,str(pair[0]) == "branch"))
+        building_management_container.add_child(button)
+    var techniques := OptionButton.new()
+    for pair in [["normal","Thường"],["thuc_sinh","Thúc Sinh"],["duong_linh","Dưỡng Linh"],["phong_thu","Phong Thu"],["di_bien","Dị Biến (cần đủ nghề và cấp Điền)"]]:
+        techniques.add_item(pair[1])
+        techniques.set_item_metadata(techniques.item_count-1,pair[0])
+    building_management_container.add_child(techniques)
+    var tech_button := Button.new()
+    tech_button.text = "Áp dụng kỹ thuật cho vụ tiếp theo"
+    tech_button.disabled = plots.item_count == 0 or not _runtime_ui_write_ready()
+    tech_button.pressed.connect(Callable(self,"_v3_field_tech_ui").bind(field.id,plots,techniques))
+    building_management_container.add_child(tech_button)
+    _add_management_section_label("CÔNG CỤ LINH THỰC")
+    var tools := OptionButton.new()
+    tools.add_item("Tháo công cụ")
+    tools.set_item_metadata(0,0)
+    for grade in range(1,4):
+        var id := StringName("tool:herbalism:r%d"%grade)
+        tools.add_item("Linh Sừ R%d · Kho %d"%[grade,wh.quantity(state,id)])
+        tools.set_item_metadata(tools.item_count-1,grade)
+    building_management_container.add_child(tools)
+    var equip := Button.new()
+    equip.text = "Trang bị / tháo Linh Sừ cho đệ tử đã chọn"
+    equip.disabled = workers.item_count == 0 or not _runtime_ui_write_ready()
+    equip.pressed.connect(Callable(self,"_v3_field_tool_ui").bind(workers,tools))
+    building_management_container.add_child(equip)
+    _add_management_section_label("LINH THỰC ĐẶC BIỆT · NGUỒN GIỐNG THẬT")
+    var specials := OptionButton.new()
+    var seeds: Dictionary = field.production_state.get("r9_seeds",{})
+    for id in ResourceRegistry.V3_SPECIAL_HERBS:
+        var plan: Dictionary = adapter.special_field_plan(StringName(id))
+        specials.add_item("%s · %d hạt · %d Q1 · Điền %d / nghề %d"%[ResourceRegistry.new().display_name(StringName(id)),int(seeds.get(id,0)),wh.v3_quantity(state,StringName(id)),int(plan["facility"]),int(plan["profession"])])
+        specials.set_item_metadata(specials.item_count-1,id)
+    building_management_container.add_child(specials)
+    for pair in [["survey","Khảo giống cây lâu năm"],["nursery","Nhân giống đặc biệt · 100 nguyên liệu"],["plant","Gieo hạt đặc biệt"],["harvest","Thu hoạch cây đã chín"],["rejuvenate","Tái sinh cây đã hết lượt thu"],["clear","Dọn cây hết vòng đời"]]:
+        var action := Button.new()
+        action.text = str(pair[1])
+        action.disabled = (workers.item_count == 0 and str(pair[0]) != "clear") or plots.item_count == 0 or not _runtime_ui_write_ready()
+        action.pressed.connect(Callable(self,"_v3_special_field_ui").bind(field.id,plots,workers,specials,str(pair[0])))
+        building_management_container.add_child(action)
+    _add_management_section_label("ĐIỀU PHỐI HẠT GIỐNG")
+    var seed_crop := OptionButton.new()
+    for id in ResourceRegistry.V3_GRADED_CROPS+ResourceRegistry.V3_SPECIAL_HERBS.keys():
+        seed_crop.add_item("%s · %d hạt · giữ %d"%[ResourceRegistry.new().display_name(StringName(id)),int(seeds.get(id,0)),int(field.production_state.get("v3_seed_reserves",{}).get(id,0))])
+        seed_crop.set_item_metadata(seed_crop.item_count-1,str(id))
+    building_management_container.add_child(seed_crop)
+    var reserve := SpinBox.new()
+    reserve.min_value = 0
+    reserve.max_value = 1000000
+    reserve.step = 1
+    building_management_container.add_child(reserve)
+    var reserve_button := Button.new()
+    reserve_button.text = "Lưu số hạt giữ lại"
+    reserve_button.disabled = not _runtime_ui_write_ready()
+    reserve_button.pressed.connect(Callable(self,"_v3_seed_reserve_ui").bind(field.id,seed_crop,reserve))
+    building_management_container.add_child(reserve_button)
+    var destinations := OptionButton.new()
+    for candidate in state.buildings.values():
+        if candidate is BuildingState and candidate.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and candidate.id != field.id:
+            destinations.add_item(candidate.display_name+" · "+str(candidate.id))
+            destinations.set_item_metadata(destinations.item_count-1,str(candidate.id))
+    building_management_container.add_child(destinations)
+    var transfer := Button.new()
+    transfer.text = "Chuyển 1 hạt sang Linh Điền đã chọn"
+    transfer.disabled = destinations.item_count == 0 or not _runtime_ui_write_ready()
+    transfer.pressed.connect(Callable(self,"_v3_seed_transfer_ui").bind(field.id,seed_crop,destinations))
+    building_management_container.add_child(transfer)
+
+func _v3_field_project_ui(field_id: StringName, workers: OptionButton, plots: OptionButton, crops: OptionButton, elements: OptionButton, branch: bool) -> void:
+    if not _runtime_ui_write_ready() or workers.selected < 0 or plots.selected < 0 or crops.selected < 0 or elements.selected < 0:
+        return
+    var result := BuildingSystem.new().start_v3_field_project(state,field_id,StringName(plots.get_item_metadata(plots.selected)),StringName(workers.get_item_metadata(workers.selected)),StringName(crops.get_item_metadata(crops.selected)),str(elements.get_item_metadata(elements.selected)),branch)
+    building_management_feedback = "Đã nhận dự án · phút %d"%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể nhận dự án: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _v3_field_tech_ui(field_id: StringName, plots: OptionButton, techniques: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or plots.selected < 0 or techniques.selected < 0:
+        return
+    var ok := BuildingSystem.new().set_v3_field_technique(state,field_id,StringName(plots.get_item_metadata(plots.selected)),str(techniques.get_item_metadata(techniques.selected)))
+    building_management_feedback = "Đã chọn kỹ thuật cho vụ mới." if ok else "Không thể đổi kỹ thuật."
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _v3_field_tool_ui(workers: OptionButton, tools: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or workers.selected < 0 or tools.selected < 0:
+        return
+    var result := BuildingSystem.new().equip_v3_field_tool(state,StringName(workers.get_item_metadata(workers.selected)),int(tools.get_item_metadata(tools.selected)))
+    building_management_feedback = "Đã chuyển công cụ thật giữa Kho và đệ tử." if bool(result.get("ok",false)) else "Chưa thể trang bị: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _v3_special_field_ui(field_id: StringName, plots: OptionButton, workers: OptionButton, species: OptionButton, action: String) -> void:
+    if not _runtime_ui_write_ready() or plots.selected < 0 or species.selected < 0 or (workers.selected < 0 and action != "clear"):
+        return
+    var worker_id := StringName(workers.get_item_metadata(workers.selected)) if workers.selected >= 0 else &""
+    var result := BuildingSystem.new().start_v3_special_field_action(state,field_id,StringName(plots.get_item_metadata(plots.selected)),worker_id,StringName(species.get_item_metadata(species.selected)),action)
+    building_management_feedback = "Đã nhận thao tác "+action+"." if bool(result.get("ok",false)) else "Chưa thể thao tác: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _v3_seed_reserve_ui(field_id: StringName, crops: OptionButton, reserve: SpinBox) -> void:
+    if not _runtime_ui_write_ready() or crops.selected < 0:
+        return
+    var ok := BuildingSystem.new().set_v3_seed_reserve(state,field_id,StringName(crops.get_item_metadata(crops.selected)),int(reserve.value))
+    building_management_feedback = "Đã lưu lượng hạt dự trữ." if ok else "Không thể lưu dự trữ."
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _v3_seed_transfer_ui(field_id: StringName, crops: OptionButton, destinations: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or crops.selected < 0 or destinations.selected < 0:
+        return
+    var destination := StringName(destinations.get_item_metadata(destinations.selected))
+    var id := "ui:%s:%s:%d"%[str(field_id),str(destination),state.sect.economy_a_event_count+1]
+    var result := BuildingSystem.new().transfer_v3_field_seed(state,field_id,destination,StringName(crops.get_item_metadata(crops.selected)),1,id)
+    building_management_feedback = "Đã chuyển một hạt." if bool(result.get("ok",false)) else "Không thể chuyển: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
 
 func _v3_field_nursery_from_ui(field_id: StringName, worker_picker: OptionButton, crop_picker: OptionButton) -> void:
     if not _runtime_ui_write_ready() or worker_picker.selected < 0 or crop_picker.selected < 0:
@@ -8802,6 +8977,25 @@ func _build_alchemy_management() -> void:
             grade_policy.tooltip_text = "Cao phẩm chỉ thay thế nguyên liệu chính/phụ, không thay xúc tác. Tăng thành đan đúng phẩm và số viên, không tăng hiệu lực mỗi viên."
             grade_policy.pressed.connect(Callable(self,"_v3_herb_policy_from_ui").bind(hall.id,not use_high))
             building_management_container.add_child(grade_policy)
+            var special_picker := OptionButton.new()
+            special_picker.add_item("Không dùng linh thực đặc biệt")
+            special_picker.set_item_metadata(0,"")
+            var choice := str(hall.production_state.get("v3_special_ingredient",""))
+            var row: Dictionary = v3_adapter.recipe_plan(selected_recipe,maxi(1,current_grade))
+            var wh := WarehouseSystem.new()
+            for id in ResourceRegistry.V3_SPECIAL_HERBS:
+                if v3_adapter.special_medicine_row(row,StringName(id)).is_empty():
+                    continue
+                special_picker.add_item("%s · Q1 %d"%[ResourceRegistry.new().display_name(StringName(id)),wh.v3_quantity(state,StringName(id))])
+                special_picker.set_item_metadata(special_picker.item_count-1,str(id))
+                if str(id) == choice:
+                    special_picker.select(special_picker.item_count-1)
+            building_management_container.add_child(special_picker)
+            var apply_special := Button.new()
+            apply_special.text = "Dùng phương án BOM linh thực cho mẻ mới"
+            apply_special.disabled = not _runtime_ui_write_ready()
+            apply_special.pressed.connect(Callable(self,"_v3_special_alchemy_ui").bind(hall.id,special_picker))
+            building_management_container.add_child(apply_special)
     for pill_key in ["target_hoi_xuan_dan", "target_tu_khi_dan"]:
         for delta in [-6, 6]:
             var button := Button.new()
@@ -8810,6 +9004,15 @@ func _build_alchemy_management() -> void:
             button.custom_minimum_size = Vector2(164, 30)
             button.pressed.connect(Callable(self, "_sx01_adjust_target_from_ui").bind(pill_key, delta))
             building_management_container.add_child(button)
+
+func _v3_special_alchemy_ui(hall_id: StringName, picker: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or picker.selected < 0:
+        return
+    var ok := BuildingSystem.new().set_v3_special_alchemy(state,hall_id,StringName(picker.get_item_metadata(picker.selected)))
+    building_management_feedback = "Đã chọn BOM thay thế cho mẻ mới." if ok else "Không thể chọn BOM."
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
 
 func _v3_herb_policy_from_ui(hall_id: StringName, use_high: bool) -> void:
     if not _runtime_ui_write_ready():

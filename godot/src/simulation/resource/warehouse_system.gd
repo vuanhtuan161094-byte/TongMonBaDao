@@ -15,9 +15,9 @@ const V3_BULK_IDS := [
 const V3_DISCRETE_IDS := ["yeu_dan","r02_tinh_hoa","tmb.monster.material.r03.essence"]
 
 static func v3_unit_scale(resource_id: StringName) -> int:
-    if V3_BULK_IDS.has(str(resource_id)) or ResourceRegistry.v3_crop_grade(resource_id) > 1 or not ResourceRegistry.v3_refined_base(resource_id).is_empty():
+    if V3_BULK_IDS.has(str(resource_id)) or ResourceRegistry.V3_SPECIAL_HERBS.has(str(resource_id)) or ResourceRegistry.v3_crop_grade(resource_id) > 1 or not ResourceRegistry.v3_refined_base(resource_id).is_empty():
         return V3_BULK_SCALE
-    if V3_DISCRETE_IDS.has(str(resource_id)):
+    if V3_DISCRETE_IDS.has(str(resource_id)) or ResourceRegistry.v3_field_tool_grade(resource_id) > 0:
         return 1
     return 0
 

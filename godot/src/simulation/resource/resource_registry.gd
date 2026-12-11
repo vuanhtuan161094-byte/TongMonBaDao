@@ -27,18 +27,40 @@ static func v3_refined_base(resource_id: StringName) -> String:
 # Grades are mutually exclusive stock IDs inside the existing Warehouse.
 # The original ID is Q1; no aggregate duplicate or extra inventory exists.
 const V3_GRADED_CROPS := ["thanh_linh_thao","linh_coc","tu_van_thao"]
+const V3_FIELD_TOOL_IDS := ["tool:herbalism:r1","tool:herbalism:r2","tool:herbalism:r3"]
+# Source and consumer contract in the V3 adapter. Special resources never
+# enter the legacy protected-gate or automatic ordinary seed catalogue.
+const V3_SPECIAL_HERBS := {
+    "ngoc_linh_thao":{"name":"Ngọc Linh Thảo","base":"thanh_linh_thao","realm":1,"type":"mutation"},
+    "ngoc_tuy_linh_coc":{"name":"Ngọc Tủy Linh Cốc","base":"linh_coc","realm":1,"type":"mutation"},
+    "tu_kim_linh_thao":{"name":"Tử Kim Linh Thảo","base":"tu_van_thao","realm":2,"type":"mutation"},
+    "thanh_linh_qua":{"name":"Thanh Linh Quả","base":"thanh_linh_thao","realm":1,"type":"perennial"},
+    "tu_van_linh_diep":{"name":"Tử Vân Linh Diệp","base":"tu_van_thao","realm":2,"type":"perennial"},
+    "huyen_can":{"name":"Huyền Căn","base":"tu_van_thao","realm":3,"type":"perennial"}
+}
+
+static func v3_special_base(id: StringName) -> StringName:
+    return StringName(V3_SPECIAL_HERBS.get(str(id),{}).get("base",""))
+
+static func v3_graded_crop_base(id: String) -> bool:
+    return V3_GRADED_CROPS.has(id) or str(V3_SPECIAL_HERBS.get(id,{}).get("type","")) == "perennial"
+
+
+static func v3_field_tool_grade(id: StringName) -> int:
+    return V3_FIELD_TOOL_IDS.find(str(id))+1
+
 
 static func v3_crop_grade_id(base: StringName, grade: int) -> StringName:
-    if not V3_GRADED_CROPS.has(str(base)) or grade < 1 or grade > 4:
+    if not v3_graded_crop_base(str(base)) or grade < 1 or grade > 4:
         return &""
     return base if grade == 1 else StringName("grade:%s:q%d"%[str(base),grade])
 
 static func v3_crop_grade(resource_id: StringName) -> int:
     var key := str(resource_id)
-    if V3_GRADED_CROPS.has(key):
+    if v3_graded_crop_base(key):
         return 1
     var parts := key.split(":")
-    if parts.size() == 3 and parts[0] == "grade" and V3_GRADED_CROPS.has(parts[1]) and parts[2] in ["q2","q3","q4"]:
+    if parts.size() == 3 and parts[0] == "grade" and v3_graded_crop_base(parts[1]) and parts[2] in ["q2","q3","q4"]:
         return int(parts[2].substr(1))
     return 0
 
@@ -341,14 +363,17 @@ const R24_MONSTER_MATERIALS := {"tmb.monster.material.r03.essence":{"name":"Tinh
 const R24_ENHANCEMENT_RESOURCES := {"r24.enhance.crystal.1":{"name":"Phàm Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"nhan","realm_rank":1,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.1":{"name":"Phàm Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"nhan","realm_rank":1,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.2":{"name":"Linh Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"nhan","realm_rank":7,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.2":{"name":"Linh Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"nhan","realm_rank":7,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.3":{"name":"Huyền Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"tien","realm_rank":13,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.3":{"name":"Huyền Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"tien","realm_rank":13,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.4":{"name":"Thiên Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"tien","realm_rank":19,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.4":{"name":"Thiên Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"tien","realm_rank":19,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.crystal.5":{"name":"Thần Giai Huyền Tinh","family":"enhancement_crystal","realm_grade":"than","realm_rank":25,"market_value":0,"tags":["r24_source","enhancement_material"]},"r24.enhance.ward.5":{"name":"Thần Giai Hộ Luyện Phù","family":"enhancement_ward","realm_grade":"than","realm_rank":25,"market_value":0,"tags":["r24_source","enhancement_material"]}}
 
 func has(resource_id: StringName) -> bool:
-    return v3_crop_grade(resource_id) > 1 or not v3_refined_base(resource_id).is_empty() or DEFINITIONS.has(str(resource_id)) or R24_ENHANCEMENT_RESOURCES.has(str(resource_id)) or R24_MONSTER_MATERIALS.has(str(resource_id)) or _v63_definitions.has(str(resource_id)) or not MedicineCatalogueV2.definition(resource_id).is_empty()
+    return V3_SPECIAL_HERBS.has(str(resource_id)) or v3_field_tool_grade(resource_id) > 0 or v3_crop_grade(resource_id) > 1 or not v3_refined_base(resource_id).is_empty() or DEFINITIONS.has(str(resource_id)) or R24_ENHANCEMENT_RESOURCES.has(str(resource_id)) or R24_MONSTER_MATERIALS.has(str(resource_id)) or _v63_definitions.has(str(resource_id)) or not MedicineCatalogueV2.definition(resource_id).is_empty()
 
 func definition(resource_id: StringName) -> Dictionary:
     var id := str(resource_id)
+    var tool := v3_field_tool_grade(resource_id)
+    if tool > 0:
+        return {"name":"Linh Sừ R%d"%tool,"family":"v3_role_tool","realm_grade":"luyen_khi","realm_rank":tool,"market_value":0,"tags":["profession_tool","herbalism"],"source_provenance":"V3_PAID_FORGE"}
     var grade := v3_crop_grade(resource_id)
     if grade > 1:
         var crop_base := str(v3_crop_base(resource_id))
-        var crop: Dictionary = DEFINITIONS[crop_base].duplicate(true)
+        var crop: Dictionary = definition(StringName(crop_base)).duplicate(true)
         crop["name"] = str(crop["name"])+" · Q%d"%grade
         crop["family"] = "v3_graded_herb"
         crop["tags"] = ["herb","v3_graded_crop"]
@@ -356,6 +381,9 @@ func definition(resource_id: StringName) -> Dictionary:
         crop["base_id"] = crop_base
         crop["grade"] = grade
         return crop
+    if V3_SPECIAL_HERBS.has(id):
+        var spec: Dictionary = V3_SPECIAL_HERBS[id]
+        return {"name":str(spec["name"]),"family":"v3_special_herb","realm_grade":"luyen_khi","realm_rank":int(spec["realm"]),"market_value":0,"tags":["herb","v3_special_crop"],"source_provenance":"V3_PAID_SPECIAL_FIELD"}
     var base := v3_refined_base(resource_id)
     if not base.is_empty():
         var raw: Dictionary = DEFINITIONS[base]
@@ -401,6 +429,12 @@ func has_tag(resource_id: StringName, tag: StringName) -> bool:
 func all_resource_ids() -> Array[StringName]:
     var result: Array[StringName] = []
     var ids: Array = DEFINITIONS.keys()
+    ids.append_array(V3_FIELD_TOOL_IDS)
+    ids.append_array(V3_SPECIAL_HERBS.keys())
+    for special in V3_SPECIAL_HERBS:
+        if v3_graded_crop_base(str(special)):
+            for grade in range(2,5):
+                ids.append(str(v3_crop_grade_id(StringName(special),grade)))
     for base in V3_REFINED_BASES:
         ids.append("refined:"+str(base))
     for crop in V3_GRADED_CROPS:

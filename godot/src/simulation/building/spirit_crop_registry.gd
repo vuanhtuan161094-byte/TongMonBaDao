@@ -120,9 +120,19 @@ const R24_ADVANCED_CROPS := {
 }
 
 func has(crop_id: StringName) -> bool:
-    return DEFINITIONS.has(str(crop_id)) or R24_ADVANCED_CROPS.has(str(crop_id))
+    return DEFINITIONS.has(str(crop_id)) or R24_ADVANCED_CROPS.has(str(crop_id)) or ResourceRegistry.V3_SPECIAL_HERBS.has(str(crop_id))
 
 func definition(crop_id: StringName) -> Dictionary:
+    if ResourceRegistry.V3_SPECIAL_HERBS.has(str(crop_id)):
+        var spec: Dictionary = ResourceRegistry.V3_SPECIAL_HERBS[str(crop_id)]
+        var base: Dictionary = DEFINITIONS[str(spec["base"])].duplicate(true)
+        base["name"] = str(spec["name"])
+        base["output_resource_id"] = str(crop_id)
+        base["realm_rank"] = int(spec["realm"])
+        base["v3_special_only"] = true
+        # Exact durations, gates and use are owned by the V3 adapter;
+        # these rows only preserve real identity and plot save decoding.
+        return base
     return DEFINITIONS.get(str(crop_id), R24_ADVANCED_CROPS.get(str(crop_id), {}))
 
 func all_crop_ids() -> Array[StringName]:

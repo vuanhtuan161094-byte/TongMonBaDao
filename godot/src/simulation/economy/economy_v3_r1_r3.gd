@@ -238,9 +238,9 @@ static func extraction_snapshot(site: BuildingState, material: Dictionary, tick:
     return {"schema":3,"stock_v3":stock,"stock":whole,"capacity_v3":capacity,
         "batch_v3":batch,"regrow_ticks":interval,"last_regrow_tick":last}
 
-static func crop_lots(material: Dictionary, field_level: int, roll: float) -> int:
+static func crop_lots(material: Dictionary, field_level: int, roll: float, yield_factor: float = 1.0) -> int:
     var f := float(clampi(field_level,1,100)-1)/99.0
-    var exact := float(material.get("units",0))/100.0*(1.0+f)
+    var exact := float(material.get("units",0))/100.0*(1.0+f)*yield_factor
     var n := floori(exact)
     return maxi(1,n+(1 if roll < exact-float(n) else 0))
 
@@ -513,3 +513,190 @@ static func graded_medicine_mix(seed: int, job_id: String, count: int, target: i
         var grade := target if target == 1 or rng.randf() < chance else target-1
         mix[grade-1] = int(mix[grade-1])+1
     return mix
+
+
+# Batch07: source and environment contracts. The single intake is attached
+# to the existing primary Field, recorded in the existing Main Hall state.
+# This is a simulation infrastructure intake, not a new mapped leyline POI.
+const FIELD_TECHNIQUES := ["normal","thuc_sinh","duong_linh","phong_thu","di_bien"]
+const FIELD_SOURCE_KEY := "v3_field_qi_source"
+const FIELD_ENV_KEY := "v3_plot_environment"
+
+static func field_qi_snapshot(state: SimulationState, hall: BuildingState, intake: BuildingState) -> Dictionary:
+    if state == null or hall == null or intake == null or hall.building_type != BuildingSystem.TYPE_MAIN_HALL or intake.building_type != BuildingSystem.TYPE_SPIRIT_FIELD:
+        return {}
+    if hall.status != BuildingSystem.STATUS_ACTIVE or intake.status != BuildingSystem.STATUS_ACTIVE:
+        return {}
+    var raw: Variant = hall.production_state.get(FIELD_SOURCE_KEY,{})
+    if not raw is Dictionary:
+        return {}
+    if raw.is_empty():
+        if state.sect.economy_a_receipts.has("v3-qi:intake:"+str(intake.id)):
+            return {} # Never reset a previously commissioned source.
+        # Initial source is part of an existing commissioned founding Field.
+        # No second source for an annex and no item/currency grant.
+        return {"schema":1,"site_id":str(intake.id),"branches":0,"flow":8000,"capacity":32000,"stored":32000,"tick":state.tick}
+    if int(raw.get("schema",0)) != 1 or str(raw.get("site_id","")) != str(intake.id):
+        return {}
+    var branches := int(raw.get("branches",-1))
+    var flow := 8000+4000*branches
+    var capacity := 4*flow
+    if branches < 0 or branches > 2 or int(raw.get("flow",0)) != flow or int(raw.get("capacity",0)) != capacity or not WarehouseSystem.v3_integer(raw.get("stored",-1),0,capacity) or not WarehouseSystem.v3_integer(raw.get("tick",-1),0,state.tick):
+        return {}
+    var result: Dictionary = raw.duplicate(true)
+    # Bound elapsed before multiplication: at most four minutes to refill.
+    result["stored"] = mini(capacity,int(raw["stored"])+mini(4,state.tick-int(raw["tick"]))*flow)
+    result["tick"] = state.tick
+    return result
+
+static func field_soil_plan(crop: StringName, target: int, element: String, reattune: bool = false) -> Dictionary:
+    if ResourceRegistry.v3_crop_grade(crop) != 1 or target < 1 or target > 3 or not SpiritCropRegistry.new().affinity_elements(crop).has(element):
+        return {}
+    var late := target == 3
+    var wood := "forest_r02_wood" if late else "linh_moc"
+    var ore := "huyen_thiet" if late else "thanh_thiet"
+    var exact := {wood:100*target,ore:100*target,str(crop):100*target}
+    if late:
+        exact["refined:"+ore] = 100
+    if reattune:
+        for id in exact:
+            exact[id] = ceili(float(exact[id])*0.5)
+    return {"target":target,"element":element,"crop":str(crop),"inputs_v3":exact,"cost":5*target if reattune else 10*target,"work":30*target if reattune else 60*target,"minutes":ceili(1.5*target) if reattune else 3*target,"facility":int([1,4,7][target-1]),"profession":int([0,5,10][target-1]),"prep":2 if late else 1}
+
+static func field_branch_plan(target: int) -> Dictionary:
+    if target == 1:
+        return {"target":1,"inputs_v3":{"linh_moc":500,"thanh_thiet":500},"cost":100,"work":240,"minutes":8,"facility":4,"profession":0,"prep":1}
+    if target == 2:
+        return {"target":2,"inputs_v3":{"forest_r02_wood":700,"huyen_thiet":700},"cost":150,"work":360,"minutes":12,"facility":7,"profession":0,"prep":2}
+    return {}
+
+static func field_cycle_environment(field: BuildingState, crop: Dictionary, crop_id: StringName, plot_id: String, profession: int, tool_grade: int = 0) -> Dictionary:
+    var raw: Dictionary = field.production_state.get(FIELD_ENV_KEY,{}).get(plot_id,{})
+    var soil := clampi(int(raw.get("soil",0)),0,3)
+    var compatible := SpiritCropRegistry.new().affinity_elements(crop_id).has(str(raw.get("element","")))
+    var soil_factor := float([0.0,0.35,0.7,1.0][soil]) if compatible else 0.0
+    var technique := str(raw.get("technique","normal"))
+    if not FIELD_TECHNIQUES.has(technique):
+        return {}
+    var growth_factor := 0.9 if technique == "thuc_sinh" else (1.1 if technique == "duong_linh" else (1.25 if technique == "di_bien" else 1.0))
+    var yield_factor := 1.1 if technique == "phong_thu" else (0.8 if technique == "di_bien" else 1.0)
+    var qi_factor := 1.25 if technique in ["thuc_sinh","phong_thu"] else 1.0
+    var care_factor := 1.25 if technique == "phong_thu" else 1.0
+    var f := float(clampi(field.level,1,100)-1)/99.0
+    var tool := float([0.0,0.35,0.7,1.0][clampi(tool_grade,0,3)])
+    var growth := maxi(1,ceili((float(crop["cycle_minutes"])-2.0)*growth_factor/(1.0+0.5*f)))
+    # Current minute scheduler has one tick for sowing and one for harvest.
+    # Reserve the actual admitted cycle, not a hypothetical faster cycle.
+    var cycle := growth+2
+    var tier := maxi(1,int(crop.get("first_realm",1)))
+    var qi := ceili(float(cycle)*(1.0+0.25*float(tier-1))*qi_factor)*1000
+    return {"schema":1,"soil":soil,"element":str(raw.get("element","")),"technique":technique,"tool_grade":tool_grade,
+        "growth_ticks":growth,"yield_factor":yield_factor,"care":ceili(float(crop["external_seed_or_care_cost_CT"])*care_factor),
+        "qi":qi,"grade_score":crop_score(profession,field.level,soil_factor,tool,1.0 if technique == "duong_linh" else 0.0)}
+
+
+static func field_tool_plan(id: StringName) -> Dictionary:
+    var grade := ResourceRegistry.v3_field_tool_grade(id)
+    if grade < 1 or grade > 3:
+        return {}
+    var exact: Dictionary = [{"linh_moc":100,"thanh_thiet":200},{"forest_r02_wood":100,"huyen_thiet":200},{"forest_r02_wood":200,"huyen_thiet":300,"refined:huyen_thiet":100}][grade-1]
+    return {"output_id":str(id),"inputs_v3":exact,"output_v3":1,"standard_work":int([120,150,180][grade-1]),"cycle_minutes":int([4,5,6][grade-1]),"facility_level":int([1,4,7][grade-1]),"profession_min":int([0,2,5][grade-1]),"prep_realm":2 if grade == 3 else 1}
+
+static func field_active_speed(profession: int, tool: int) -> float:
+    return minf(2.1,(1.0+0.8*float(clampi(profession,0,100))/100.0)*(1.0+float([0.0,0.10,0.18,0.25][clampi(tool,0,3)])))
+
+# Active seconds are frozen standard work for pay. Only occupancy changes.
+# A short operation still occupies at least one tick of the current scheduler.
+static func field_duration(base_minutes: int, standard_seconds: int, profession: int, tool: int) -> int:
+    var active := mini(base_minutes*60,standard_seconds)
+    var passive := maxi(0,base_minutes*60-active)
+    return maxi(1,ceili((float(passive)+float(active)/field_active_speed(profession,tool))/60.0))
+
+
+static func special_field_plan(id: StringName) -> Dictionary:
+    var spec: Dictionary = ResourceRegistry.V3_SPECIAL_HERBS.get(str(id),{})
+    if spec.is_empty():
+        return {}
+    var base := StringName(spec["base"])
+    var ordinary := material_plan(base)
+    if ordinary.is_empty():
+        return {}
+    var realm_rank := int(spec["realm"])
+    var gate := maxi(int(ordinary["facility_level"]),int(SpiritCropRegistry.new().definition(base)["required_field_level"]))
+    if str(spec["type"]) == "mutation":
+        return {"id":str(id),"base":str(base),"type":"mutation","realm":realm_rank,"facility":gate+4,"profession":int(ordinary["profession_min"])+10,"prep":int(ordinary["prep_realm"]),
+            "maturity":maxi(1,ceili(float(ordinary["cycle_minutes"])*1.5)-2),"interval":0,"cap":1,"yield":int(ordinary["units"])/2,"plant_work":int(ordinary["standard_work"])/2,"harvest_work":int(ordinary["standard_work"])-int(ordinary["standard_work"])/2,"care":int(ordinary["external_seed_or_care_cost_CT"]),"harvest_cost":0}
+    var values: Dictionary = {
+        "thanh_linh_qua":{"facility":4,"profession":5,"prep":1,"maturity":30,"interval":10,"cap":5,"yield":600,"plant_work":60,"harvest_work":20,"care":30,"harvest_cost":10},
+        "tu_van_linh_diep":{"facility":10,"profession":10,"prep":1,"maturity":60,"interval":20,"cap":5,"yield":800,"plant_work":90,"harvest_work":25,"care":50,"harvest_cost":15},
+        "huyen_can":{"facility":10,"profession":15,"prep":2,"maturity":120,"interval":0,"cap":1,"yield":3000,"plant_work":120,"harvest_work":60,"care":90,"harvest_cost":0}
+    }.get(str(id),{})
+    if values.is_empty():
+        return {}
+    var result := values.duplicate(true)
+    result["id"] = str(id)
+    result["base"] = str(base)
+    result["type"] = "perennial"
+    result["realm"] = realm_rank
+    result["facility"] = maxi(gate,int(values["facility"]))
+    return result
+
+static func mutation_for_base(base: StringName) -> StringName:
+    for id in ResourceRegistry.V3_SPECIAL_HERBS:
+        var spec: Dictionary = ResourceRegistry.V3_SPECIAL_HERBS[id]
+        if str(spec["type"]) == "mutation" and str(spec["base"]) == str(base):
+            return StringName(id)
+    return &""
+
+# Transform only the exact authorized alternate BOM. No other row, catalyst,
+# protected gate or potency changes. Base herb groups retain the same weight.
+static func special_medicine_row(row: Dictionary, special: StringName) -> Dictionary:
+    if row.is_empty() or special == &"":
+        return {}
+    var id := str(special)
+    var plan := special_field_plan(special)
+    if plan.is_empty():
+        return {}
+    var family := str(row.get("family",""))
+    var realm_rank := int(row.get("realm",0))
+    var quality := int(row.get("quality",0))
+    var base := str(plan["base"])
+    var catalyst := ""
+    var reduction := 0
+    if id == "ngoc_linh_thao" and family == "heal" and realm_rank in [1,2,3] and quality in [3,4]:
+        catalyst = "refined:thanh_thiet" if realm_rank == 1 else "refined:huyen_thiet"
+        reduction = 50
+    elif id == "ngoc_tuy_linh_coc" and family == "tuvi" and realm_rank in [1,2,3] and quality in [3,4]:
+        catalyst = "refined:thanh_thiet" if realm_rank == 1 else "refined:huyen_thiet"
+        reduction = 50
+    elif id == "tu_kim_linh_thao" and family == "tuvi" and realm_rank in [2,3] and quality in [2,3,4]:
+        catalyst = "tu_van_thao"
+        reduction = 100
+    elif id == "thanh_linh_qua" and family == "heal" and realm_rank == 1:
+        pass
+    elif id == "tu_van_linh_diep" and family in ["heal","tuvi"] and realm_rank in [2,3]:
+        pass
+    elif id == "huyen_can" and family == "body" and realm_rank == 3:
+        pass
+    else:
+        return {}
+    var result := row.duplicate(true)
+    var bom: Dictionary = result["base_bom"]
+    var catalysts: Dictionary = result["catalysts"]
+    if int(bom.get(base,0)) < 100 or (reduction > 0 and int(catalysts.get(catalyst,0)) < reduction):
+        return {}
+    bom[base] = int(bom[base])-100
+    bom[id] = 100
+    var group := "primary_herbs" if result["primary_herbs"].has(base) else "aux_herbs"
+    if not result[group].has(base):
+        return {}
+    if int(bom[base]) == 0:
+        bom.erase(base)
+        result[group].erase(base)
+    result[group].append(id)
+    if reduction > 0:
+        catalysts[catalyst] = int(catalysts[catalyst])-reduction
+        if int(catalysts[catalyst]) == 0:
+            catalysts.erase(catalyst)
+    result["special_ingredient"] = id
+    return result

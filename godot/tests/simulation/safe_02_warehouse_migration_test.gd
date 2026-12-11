@@ -197,8 +197,12 @@ func _v3_actual_transaction_fixture() -> bool:
     var herbs_before := 0
     for grade in range(1,5):
         herbs_before += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
+    var source_before := buildings.v3_field_qi(state)
     var planted := buildings.perform_spirit_field_step(state,worker,1.0)
     if not _check(bool(planted.get("ok",false)) and int(planted.get("paid_spirit_stones",0)) == 10,"V3 sow/care transaction: "+str(planted)):
+        return false
+    var source_after := buildings.v3_field_qi(state)
+    if not _check(int(source_before.get("stored",0)) == 32000 and int(source_after.get("stored",0)) == 29000 and str(source_after.get("site_id","")) == str(field.id),"V3 actual crop reserves shared founding Qi"):
         return false
     state.tick = int(planted["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
@@ -397,7 +401,7 @@ func _v3_forge_transaction_fixture(state: SimulationState, worker_id: StringName
     if not _check(loaded != null and loaded.sect.equipment_items.has(item_id) and wh.v3_quantity(loaded,&"refined:thanh_thiet") == refined_before+100,"V3 earned gear cold reload"):
         return false
     print("V3 LIVE FORGE FIXTURE PASS "+JSON.stringify({"refinement":refinement,"craft":crafted,"item_id":item_id,"grade":int(item["r24_grade"]),"tick":state.tick,"actual_research_learn":true,"cold_reload":true}))
-    return true
+    return _v3_environment_fixture(loaded,worker_id)
 
 
 # Exact formula/stock contract check on an isolated state snapshot. These
@@ -443,6 +447,124 @@ func _v3_graded_medicine_contract_fixture(earned_state: SimulationState) -> bool
             return false
         print("V3 ACTUAL GRADED SALE "+JSON.stringify(sale["receipt"]))
     print("V3 GRADED HERB FORMULA AND STOCK CONTRACT PASS "+JSON.stringify({"purity":profile["purity"],"output_bonus":profile["bonus"],"count":45}))
+    return true
+
+
+# Continue the earned fixture: collect the actual material if required.
+# No stock, cash, level, skill or special seed is injected into this state.
+func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> bool:
+    var buildings := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    var wh := WarehouseSystem.new()
+    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+    if not _check(adapter != null,"V3 environment adapter"):
+        return false
+    for pair in [[BuildingSystem.TYPE_MINE,WorkforceSystem.PROF_MINING,"thanh_thiet",300],[BuildingSystem.TYPE_LINH_FOREST,WorkforceSystem.PROF_FORESTRY,"linh_moc",200]]:
+        if wh.v3_available_quantity(state,StringName(pair[2])) >= int(pair[3]):
+            continue
+        var source := buildings.primary_building(state,StringName(pair[0]))
+        if not _check(source != null and workforce.assign_group(state,worker_id,source.worker_group_id) and workforce.assign_worksite(state,worker_id,source.id),"V3 assign actual environment source"):
+            return false
+        var actor: DiscipleState = state.disciples[worker_id]
+        var order := workforce.perform_work(state,actor,StringName(pair[1]))
+        var job := buildings.active_resource_timer_for_worker(state,worker_id)
+        if not _check(bool(order.get("ok",false)) and not job.is_empty(),"V3 paid source work for environment"):
+            return false
+        state.tick = int(job["finish_tick"])
+        buildings._process_resource_timers(state,source)
+    var forge := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if not _check(workforce.assign_group(state,worker_id,forge.worker_group_id) and workforce.assign_worksite(state,worker_id,forge.id),"V3 assign tool crafter"):
+        return false
+    var tool_id := &"tool:herbalism:r1"
+    var ore := wh.v3_quantity(state,&"thanh_thiet")
+    var wood := wh.v3_quantity(state,&"linh_moc")
+    var order := R24EarnedGear.start_order(state,worker_id,str(tool_id),"v3_field_tool")
+    if not _check(bool(order.get("ok",false)) and wh.v3_quantity(state,&"thanh_thiet") == ore-200 and wh.v3_quantity(state,&"linh_moc") == wood-100,"V3 actual paid field tool: "+str(order)):
+        return false
+    var service := SaveService.new()
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 in-flight tool Save"):
+        return false
+    state = service.load_from_path(SAVE_PATH)
+    if not _check(state != null,"V3 tool cold reload"):
+        return false
+    forge = buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    state.tick = int(order["finish_tick"])
+    R24EarnedGear.process_site(state,forge)
+    var tool_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(order["job_id"]),{})
+    if not _check(wh.quantity(state,tool_id) == 1 and int(tool_receipt.get("labor_base",0)) == 120,"V3 actual role tool output"):
+        return false
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    if not _check(workforce.assign_group(state,worker_id,field.worker_group_id) and workforce.assign_worksite(state,worker_id,field.id),"V3 assign actual field project worker"):
+        return false
+    var worker: DiscipleState = state.disciples[worker_id]
+    if not _check(bool(buildings.equip_v3_field_tool(state,worker_id,1).get("ok",false)) and worker.v3_herbalism_tool == 1 and wh.quantity(state,tool_id) == 0,"V3 owned tool transfer"):
+        return false
+    if not _check(not bool(buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,&"ngoc_linh_thao","plant").get("ok",false)),"V3 no free special seed"):
+        return false
+    if wh.v3_available_quantity(state,&"thanh_linh_thao") < 100:
+        var planted := buildings.perform_spirit_field_step(state,worker,1.0)
+        if not _check(bool(planted.get("ok",false)),"V3 earn soil herb"):
+            return false
+        state.tick = int(planted["finish_tick"])
+        buildings._process_spirit_field_plots(state,field)
+        var crop: Dictionary = {}
+        for row in buildings.spirit_field_plots(state,field):
+            if str(row["plot_id"]) == str(planted["plot_id"]):
+                crop = row
+                break
+        state.tick = int(crop["finish_tick"])
+        buildings._process_spirit_field_plots(state,field)
+        var harvest := buildings.perform_spirit_field_step(state,worker,1.0)
+        if not _check(bool(harvest.get("ok",false)),"V3 earn soil herb harvest"):
+            return false
+        state.tick = int(harvest["finish_tick"])
+        buildings._process_spirit_field_plots(state,field)
+    var before := wh.v3_quantity(state,&"thanh_linh_thao")
+    var project := buildings.start_v3_field_project(state,field.id,&"plot_001",worker_id,&"thanh_linh_thao","wood")
+    if not _check(bool(project.get("ok",false)) and wh.v3_quantity(state,&"thanh_linh_thao") == before-100,"V3 real soil paid admission: "+str(project)):
+        return false
+    if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 soil job save"):
+        return false
+    state = service.load_from_path(SAVE_PATH)
+    if not _check(state != null,"V3 soil cold reload"):
+        return false
+    field = buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    worker = state.disciples[worker_id]
+    state.tick = int(project["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var env: Dictionary = field.production_state.get("v3_plot_environment",{}).get("plot_001",{})
+    var soil_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(project["job_id"]),{})
+    if not _check(int(env.get("soil",0)) == 1 and worker.v3_herbalism_tool == 1 and int(soil_receipt.get("labor_base",0)) == 60,"V3 soil and tool persisted actual delivery"):
+        return false
+    if not _check(buildings.set_v3_field_technique(state,field.id,&"plot_001","duong_linh"),"V3 choose real technique"):
+        return false
+    var seeded := buildings.perform_spirit_field_step(state,worker,1.0)
+    if not _check(bool(seeded.get("ok",false)),"V3 improved plot sow"):
+        return false
+    var frozen: Dictionary = buildings.spirit_field_plots(state,field)[0].get("v3_environment",{})
+    if not _check(int(frozen.get("soil",0)) == 1 and int(frozen.get("tool_grade",0)) == 1 and str(frozen.get("technique","")) == "duong_linh" and float(frozen.get("grade_score",0.0)) >= 0.12-0.000001,"V3 real soil/tool/tech quality snapshot"):
+        return false
+    if not _check(buildings.cancel_spirit_plot(state,field.id,&"plot_001") and not buildings.cancel_spirit_plot(state,field.id,&"plot_001"),"V3 soil crop cancellation no replay"):
+        return false
+    # Source-contract checks for all special species, not earned high-level
+    # crop acceptance. No grant of rare samples or progressed worker levels.
+    var count := 0
+    for id in ResourceRegistry.V3_SPECIAL_HERBS:
+        var plan: Dictionary = adapter.special_field_plan(StringName(id))
+        if not _check(not plan.is_empty() and WarehouseSystem.v3_unit_scale(StringName(id)) == 100,"V3 special plan "+str(id)):
+            return false
+        var usable := 0
+        for row in adapter.table("medicine"):
+            var alt: Dictionary = adapter.special_medicine_row(row,StringName(id))
+            if alt.is_empty():
+                continue
+            usable += 1
+            if not _check(int(alt["base_bom"].get(id,0)) == 100 and bool(MedicineResourceSourceV1.routes_for_requirements(adapter.merged_medicine_bom(alt)).get("ok",false)),"V3 special exact consumer "+str(id)):
+                return false
+        if not _check(usable > 0,"V3 special source without consumer "+str(id)):
+            return false
+        count += 1
+    print("V3 LIVE FIELD ENVIRONMENT PASS "+JSON.stringify({"tool":tool_receipt,"soil":soil_receipt,"environment":frozen,"special_source_contracts":count,"earned_special_harvest":false}))
     return true
 
 func _legacy_state() -> SimulationState:

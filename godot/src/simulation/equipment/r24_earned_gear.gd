@@ -3995,8 +3995,9 @@ static func _v3_start_production(state: SimulationState, worker_id: StringName, 
         return {"ok":false,"reason":"v3_source_data_missing"}
     var wh := WarehouseSystem.new()
     var plan: Dictionary = {}
+    var field_tool := ResourceRegistry.v3_field_tool_grade(StringName(template_id)) > 0
     if material:
-        plan = adapter.refinement_plan(StringName(template_id))
+        plan = adapter.field_tool_plan(StringName(template_id)) if field_tool else adapter.refinement_plan(StringName(template_id))
     else:
         var row := definition(template_id)
         if row.is_empty() or not data.get("blueprints",{}).has(template_id) or not data.get("learned",{}).get(str(worker_id),{}).has(template_id):
@@ -4029,7 +4030,7 @@ static func _v3_start_production(state: SimulationState, worker_id: StringName, 
     var speed := clampf(ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed"),0.25,2.1)
     var duration := maxi(1,ceili(float(plan["cycle_minutes"])/speed))
     var xp := WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING,WorkforceSystem.r24_workload_base_xp(float(standard)))*forge_gear_factor(state,worker,"profession_xp")
-    var job := {"job_id":id,"worker_id":str(worker_id),"kind":"v3_refine_material" if material else "craft",
+    var job := {"job_id":id,"worker_id":str(worker_id),"kind":("v3_field_tool" if field_tool else "v3_refine_material") if material else "craft",
         "template_id":template_id,"item_id":"","target":0,"distribution":"v3_q%d"%grade,
         "inputs":{},"inputs_v3":exact,"unit_schema":3,"quality_schema":QUALITY_SCHEMA,
         "v3_grade":grade,"v3_fiber_alternative":bool(plan.get("fiber_alternative",false)),
@@ -4053,15 +4054,15 @@ static func _v3_start_production(state: SimulationState, worker_id: StringName, 
 
 static func _v3_frozen_job_valid(job: Dictionary) -> bool:
     if int(job.get("unit_schema",0)) != 3:
-        return not job.has("inputs_v3") and str(job.get("kind","")) != "v3_refine_material"
+        return not job.has("inputs_v3") and str(job.get("kind","")) not in ["v3_refine_material","v3_field_tool"]
     var adapter = load(V3_PRODUCTION_DATA)
     if adapter == null or not job.get("inputs",{}).is_empty() or int(job.get("r24_wage_cents",-1)) != 0 or not str(job.get("mentor_id","")).is_empty() or int(job.get("fee",-1)) != 0:
         return false
     var contract: Dictionary = job.get("labor_contract",{})
     if str(contract.get("profession","")) != "forging" or str(contract.get("worker_id","")) != str(job.get("worker_id","")):
         return false
-    if str(job.get("kind","")) == "v3_refine_material":
-        var plan: Dictionary = adapter.refinement_plan(StringName(job.get("template_id","")))
+    if str(job.get("kind","")) in ["v3_refine_material","v3_field_tool"]:
+        var plan: Dictionary = adapter.field_tool_plan(StringName(job.get("template_id",""))) if str(job["kind"]) == "v3_field_tool" else adapter.refinement_plan(StringName(job.get("template_id","")))
         return not plan.is_empty() and int(job.get("v3_output_units",0)) == int(plan["output_v3"]) and int(contract.get("seconds",0)) == int(plan["standard_work"]) and not bool(contract.get("premium",false)) and persisted_values_match(job.get("inputs_v3",{}),plan["inputs_v3"])
     if str(job.get("kind","")) != "craft" or not bool(contract.get("premium",false)) or not adapter.frozen_gear_matches(job):
         return false
@@ -4271,6 +4272,8 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
 static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"", enhancement_packs: int = 1, enhancement_protected: bool = false) -> Dictionary:
     if v3_production_active(state):
         if kind in ["craft","v3_refine_material"] and not ResourceRegistry.v3_refined_base(StringName(template_id)).is_empty():
+            return _v3_start_production(state,worker_id,template_id,0,true)
+        if kind == "v3_field_tool" and ResourceRegistry.v3_field_tool_grade(StringName(template_id)) > 0:
             return _v3_start_production(state,worker_id,template_id,0,true)
         if kind == "craft":
             var adapter = load(V3_PRODUCTION_DATA)
@@ -5039,7 +5042,7 @@ static func validate_transaction_state(state: SimulationState) -> String:
                 return "forge_job_identity_or_timer:"+id
             if id != "r24-forge-build:"+str(site.id) and (not id.begins_with(prefix) or not id.trim_prefix(prefix).is_valid_int() or int(id.trim_prefix(prefix)) <= 0 or int(id.trim_prefix(prefix)) > sequence):
                 return "forge_job_sequence:"+id
-            if kind not in ["build","upgrade","research","learn","rare_learn","craft","enhance","enhance_crystal","enhance_ward","promote","ascend","transfer","reroll","refine","inscribe","artifact_research","artifact_learn","artifact_craft","artifact_refine","artifact_attune","talisman_research","talisman_learn","talisman_craft","talisman_attune","formation_setup","v3_refine_material"]:
+            if kind not in ["build","upgrade","research","learn","rare_learn","craft","enhance","enhance_crystal","enhance_ward","promote","ascend","transfer","reroll","refine","inscribe","artifact_research","artifact_learn","artifact_craft","artifact_refine","artifact_attune","talisman_research","talisman_learn","talisman_craft","talisman_attune","formation_setup","v3_refine_material","v3_field_tool"]:
                 return "forge_job_kind:"+id
             if not _v3_frozen_job_valid(job):
                 return "forge_v3_exact_contract:"+id
@@ -5237,7 +5240,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             if not complete_artifact_order(state,data,job,worker):
                 remaining.append(job)
                 continue
-        elif kind == "v3_refine_material":
+        elif kind in ["v3_refine_material","v3_field_tool"]:
             if not WarehouseSystem.new().add_v3_requirements(state,{template_id:int(job["v3_output_units"])}):
                 remaining.append(job)
                 continue
@@ -5396,7 +5399,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             if int(job.get("unit_schema",0)) == 3:
                 delivery["inputs_v3"] = job["inputs_v3"].duplicate(true)
                 delivery["unit_schema"] = 3
-                if kind == "v3_refine_material":
+                if kind in ["v3_refine_material","v3_field_tool"]:
                     delivery["outputs_v3"] = {template_id:int(job["v3_output_units"])}
             if not income_contract.is_empty():
                 delivery["profession"] = str(income_contract["profession"])
@@ -5419,7 +5422,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         if kind == "formation_setup":
             var setup_xp := life_profession_xp(state,worker,"formation",float(job.get("formation_xp",0.0)),int(job.get("started_tick",-1)),data,str(site.id))
             worker.profession_xp["formation"] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORMATION)+setup_xp
-        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine","artifact_craft","artifact_refine","v3_refine_material"] and float(job.get("forge_xp",0.0)) > 0.0:
+        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine","artifact_craft","artifact_refine","v3_refine_material","v3_field_tool"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             var forge_xp := float(job["forge_xp"])
             if int(job.get("r24_wage_cents",-1)) >= 0:
@@ -5432,7 +5435,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             settlement["unit_schema"] = 3
             settlement["inputs_v3"] = job["inputs_v3"].duplicate(true)
             settlement["template_id"] = template_id
-            if kind == "v3_refine_material":
+            if kind in ["v3_refine_material","v3_field_tool"]:
                 settlement["outputs_v3"] = {template_id:int(job["v3_output_units"])}
             else:
                 settlement["v3_grade"] = int(job["v3_grade"])

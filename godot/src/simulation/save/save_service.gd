@@ -392,12 +392,45 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
     var policy: Variant = data.get("sect",{}).get("economy_a_policy",{})
     if policy is Dictionary and policy.has("economy_v3_r1_r3") and not policy["economy_v3_r1_r3"] is bool:
         return false
+    for raw_actor in data.get("disciples",[]):
+        if raw_actor is Dictionary and raw_actor.has("v3_herbalism_tool") and not WarehouseSystem.v3_integer(raw_actor["v3_herbalism_tool"],0,3):
+            return false
+    var source_count := 0
+    var building_ids: Dictionary = {}
+    for raw_building in data.get("buildings",[]):
+        if raw_building is Dictionary:
+            building_ids[str(raw_building.get("id",""))] = str(raw_building.get("building_type",""))
     for raw_site in data.get("buildings",[]):
         if not raw_site is Dictionary:
             continue
         var production: Variant = raw_site.get("production_state",{})
         if not production is Dictionary:
             continue
+        if production.has("v3_field_qi_source"):
+            source_count += 1
+            var source: Variant = production["v3_field_qi_source"]
+            if source_count > 1 or str(raw_site.get("building_type","")) != str(BuildingSystem.TYPE_MAIN_HALL) or not source is Dictionary or int(source.get("schema",0)) != 1 or not WarehouseSystem.v3_integer(source.get("branches",-1),0,2):
+                return false
+            var flow := 8000+4000*int(source["branches"])
+            var intake := str(source.get("site_id",""))
+            var source_receipt: Variant = data.get("sect",{}).get("economy_a_receipts",{}).get("v3-qi:intake:"+intake,{})
+            if str(building_ids.get(intake,"")) != str(BuildingSystem.TYPE_SPIRIT_FIELD) or not source_receipt is Dictionary or str(source_receipt.get("hall_id","")) != str(raw_site.get("id","")) or int(source.get("flow",0)) != flow or int(source.get("capacity",0)) != flow*4 or not WarehouseSystem.v3_integer(source.get("stored",-1),0,flow*4) or not WarehouseSystem.v3_integer(source.get("tick",-1),0,int(data["tick"])):
+                return false
+        if production.has("v3_seed_reserves"):
+            var reserves: Variant = production["v3_seed_reserves"]
+            if not reserves is Dictionary or str(raw_site.get("building_type","")) != str(BuildingSystem.TYPE_SPIRIT_FIELD):
+                return false
+            for id in reserves:
+                if not SpiritCropRegistry.new().has(StringName(id)) or not WarehouseSystem.v3_integer(reserves[id],0,WarehouseSystem.MAX_SAFE_STACK):
+                    return false
+        if production.has("v3_mutation_progress"):
+            var progress: Variant = production["v3_mutation_progress"]
+            if str(raw_site.get("building_type","")) != str(BuildingSystem.TYPE_MAIN_HALL) or not progress is Dictionary:
+                return false
+            for species in progress:
+                var item: Variant = progress[species]
+                if str(ResourceRegistry.V3_SPECIAL_HERBS.get(str(species),{}).get("type","")) != "mutation" or not item is Dictionary or not WarehouseSystem.v3_integer(item.get("cycles",-1),0,30) or not item.get("found",null) is bool:
+                    return false
         var nodes: Variant = production.get("r8_source_nodes",{})
         if nodes is Dictionary:
             for key in nodes:
@@ -429,9 +462,25 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
                 if int(raw_job.get("quality_roll",{}).get("schema",0)) == 4:
                     var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
                     var authored: Dictionary = adapter.recipe_plan(StringName(raw_job.get("recipe_id","")),int(raw_job.get("quality_roll",{}).get("minimum",0))) if adapter != null else {}
+                    if not str(raw_job.get("v3_special_ingredient","")).is_empty() and not authored.is_empty():
+                        authored = adapter.special_medicine_row(authored,StringName(raw_job["v3_special_ingredient"]))
                     if authored.is_empty() or not raw_job.get("v3_base_herbs",{}) is Dictionary or adapter.grade_profile(authored,exact,raw_job["v3_base_herbs"]).is_empty():
                         return false
         var plots: Variant = production.get("plots",[])
+        if production.has("v3_plot_environment"):
+            var envs: Variant = production["v3_plot_environment"]
+            if str(raw_site.get("building_type","")) != str(BuildingSystem.TYPE_SPIRIT_FIELD) or not envs is Dictionary or not plots is Array:
+                return false
+            var plot_ids: Dictionary = {}
+            for row in plots:
+                if row is Dictionary:
+                    plot_ids[str(row.get("plot_id",""))] = true
+            for plot_id in envs:
+                var env: Variant = envs[plot_id]
+                if not plot_ids.has(str(plot_id)) or not env is Dictionary or not WarehouseSystem.v3_integer(env.get("soil",0),0,3) or str(env.get("technique","normal")) not in ["normal","thuc_sinh","duong_linh","phong_thu","di_bien"]:
+                    return false
+                if int(env.get("soil",0)) > 0 and str(env.get("element","")) not in ["wood","water","earth"]:
+                    return false
         if production.has("v3_plot_capacity"):
             if not WarehouseSystem.v3_integer(production["v3_plot_capacity"],8,24) or not plots is Array or plots.size() != int(production["v3_plot_capacity"]):
                 return false
@@ -446,6 +495,26 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
             for plot in plots:
                 if not plot is Dictionary:
                     continue
+                var phase := str(plot.get("r9_phase",""))
+                if phase == "v3_project":
+                    var project: Variant = plot.get("v3_project",{})
+                    if not project is Dictionary:
+                        return false
+                    var admission: Variant = data.get("sect",{}).get("economy_a_receipts",{}).get(str(project.get("receipt_id","")),{})
+                    if not admission is Dictionary or str(admission.get("kind","")) != "v3_field_project_admitted" or str(admission.get("site_id","")) != str(raw_site.get("id","")) or str(admission.get("job_id","")) != str(plot.get("economy_a_wage_job_id","")) or str(admission.get("plot_id","")) != str(plot.get("plot_id","")) or not R24EarnedGear.persisted_values_match(admission.get("plan",{}),project):
+                        return false
+                if phase.begins_with("v3_special_"):
+                    var special: Variant = plot.get("v3_special",{})
+                    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+                    var plan: Dictionary = adapter.special_field_plan(StringName(plot.get("crop_id",""))) if adapter != null else {}
+                    if not special is Dictionary or plan.is_empty() or phase not in ["v3_special_work","v3_special_grow","v3_special_ready","v3_special_spent"] or not WarehouseSystem.v3_integer(special.get("count",-1),0,int(plan["cap"])):
+                        return false
+                    if phase == "v3_special_work":
+                        var admission: Variant = data.get("sect",{}).get("economy_a_receipts",{}).get(str(special.get("receipt_id","")),{})
+                        if not admission is Dictionary or str(admission.get("kind","")) != "v3_special_admitted" or str(admission.get("site_id","")) != str(raw_site.get("id","")) or str(admission.get("plot_id","")) != str(plot.get("plot_id","")) or str(admission.get("job_id","")) != str(plot.get("economy_a_wage_job_id","")) or str(special.get("species","")) != str(plot.get("crop_id","")) or not R24EarnedGear.persisted_values_match(admission.get("snapshot",{}),special):
+                            return false
+                    elif not str(plot.get("assigned_worker_id","")).is_empty() or not WarehouseSystem.v3_integer(special.get("remaining",-1),0,int(plan["maturity"])):
+                        return false
                 if plot.has("v3_nursery_schema"):
                     if int(plot["v3_nursery_schema"]) != 3 or str(plot.get("r9_phase","")) != "propagate" or int(plot.get("labor_contract",{}).get("seconds",-1)) != 60:
                         return false
@@ -462,7 +531,17 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
                     var receipt: Variant = data.get("sect",{}).get("economy_a_receipts",{}).get(receipt_id,{})
                     if not WarehouseSystem.v3_integer(plot["v3_seed_reserved"],1,1) or str(plot.get("v3_seed_origin","")) not in ["reused","paid_with_care"] or receipt_id.is_empty() or seen_seed_receipts.has(receipt_id) or not receipt is Dictionary or str(receipt.get("kind","")) != "field_seed" or int(receipt.get("seed_packets_reserved",0)) != 1 or str(receipt.get("plot_id","")) != str(plot.get("plot_id","")) or str(receipt.get("crop_id","")) != str(plot.get("crop_id","")) or str(receipt.get("site_id","")) != str(raw_site.get("id","")):
                         return false
+                    if plot.has("v3_environment"):
+                        var env: Variant = plot["v3_environment"]
+                        if not env is Dictionary or not R24EarnedGear.persisted_values_match(receipt.get("environment",{}),env) or not WarehouseSystem.v3_integer(env.get("qi",0),1000,64000) or int(env.get("care",-1)) != int(plot.get("paid_spirit_stones",0)) or int(env.get("growth_ticks",0)) != int(plot.get("r9_growth_ticks",-1)) or not is_equal_approx(float(env.get("grade_score",-1.0)),float(plot.get("v3_grade_score",-2.0))):
+                            return false
                     seen_seed_receipts[receipt_id] = true
+    var intake_receipts := 0
+    for id in data.get("sect",{}).get("economy_a_receipts",{}):
+        if str(id).begins_with("v3-qi:intake:"):
+            intake_receipts += 1
+    if intake_receipts != source_count:
+        return false
     return true
 
 # This tag is reserved by the version-2 wire format, never exposed to state/UI.

@@ -71,6 +71,8 @@ var locked_equipment_slots: Dictionary = {}
 var comprehension: float = 0.0
 var sect_rank: StringName = &""
 var profession_xp: Dictionary = {}
+# Owned noncombat role tool, equipped by transferring one actual Warehouse item.
+var v3_herbalism_tool: int = 0
 var profession_traits: Array = []
 var profession_trait_grades: Dictionary = {}
 var work_preferences: Dictionary = {}
@@ -190,6 +192,7 @@ func _init(definition: Dictionary = {}) -> void:
     comprehension = maxf(float(definition.get("comprehension", comprehension)), 0.0)
     sect_rank = StringName(definition.get("sect_rank", sect_rank))
     profession_xp = _float_dictionary(definition.get("profession_xp", {}))
+    v3_herbalism_tool = int(definition.get("v3_herbalism_tool",0))
     profession_traits = _string_array(definition.get("profession_traits", []))
     profession_trait_grades = _int_dictionary(definition.get("profession_trait_grades", {}))
     work_preferences = _int_dictionary(definition.get("work_preferences", {}))
@@ -305,6 +308,9 @@ func to_dict() -> Dictionary:
         data["comprehension"] = comprehension
         data["sect_rank"] = str(sect_rank)
         data["profession_xp"] = profession_xp.duplicate(true)
+    if v3_herbalism_tool > 0:
+        data["v3_herbalism_tool"] = v3_herbalism_tool
+    if comprehension > 0.0 or sect_rank != &"" or not profession_xp.is_empty() or not profession_traits.is_empty() or not work_preferences.is_empty() or work_group_id != &"" or worksite_building_id != &"" or not direct_command.is_empty() or not work_progress.is_empty() or not work_cycle_state.is_empty():
         data["profession_traits"] = profession_traits.duplicate()
         if not profession_trait_grades.is_empty():
             data["profession_trait_grades"] = profession_trait_grades.duplicate(true)
@@ -390,6 +396,7 @@ static func from_dict(data: Dictionary) -> DiscipleState:
         "comprehension": data.get("comprehension", 0.0),
         "sect_rank": data.get("sect_rank", ""),
         "profession_xp": data.get("profession_xp", {}),
+        "v3_herbalism_tool": data.get("v3_herbalism_tool",0),
         "profession_traits": data.get("profession_traits", []),
         "profession_trait_grades": data.get("profession_trait_grades", {}),
         "work_preferences": data.get("work_preferences", {}),

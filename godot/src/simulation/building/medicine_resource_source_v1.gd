@@ -9,6 +9,12 @@ extends RefCounted
 static func routes_for_ingredient(resource_id: StringName) -> Dictionary:
     if not ResourceRegistry.new().has(resource_id):
         return {"ok":false,"reason":"unknown_ingredient"}
+    if ResourceRegistry.V3_SPECIAL_HERBS.has(str(resource_id)):
+        var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+        var plan: Dictionary = adapter.special_field_plan(resource_id) if adapter != null else {}
+        if plan.is_empty():
+            return {"ok":false,"reason":"special_source_missing"}
+        return {"ok":true,"ingredient_id":str(resource_id),"special_crop":[{"kind":"special_field","plan":plan}]}
     var grade := ResourceRegistry.v3_crop_grade(resource_id)
     if grade > 1:
         var base := ResourceRegistry.v3_crop_base(resource_id)
@@ -163,7 +169,7 @@ static func routes_for_requirements(requirements: Dictionary) -> Dictionary:
             return source
         if source.get("spirit_fields",[]).is_empty() and source.get("mines",[]).is_empty() \
                 and source.get("forests",[]).is_empty() and source.get("npc_markets",[]).is_empty() \
-                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty() and source.get("regional_expeditions",[]).is_empty() and source.get("refinement",[]).is_empty() and source.get("graded_crop",[]).is_empty():
+                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty() and source.get("regional_expeditions",[]).is_empty() and source.get("refinement",[]).is_empty() and source.get("graded_crop",[]).is_empty() and source.get("special_crop",[]).is_empty():
             return {"ok":false,"reason":"ingredient_without_authored_source","ingredient_id":str(raw_id)}
         inputs.append({"ingredient_id":str(raw_id),"quantity":int(requirements[raw_id]),
             "source":source})
@@ -179,6 +185,9 @@ static func guidance_text(recipe_id: StringName) -> String:
         var row: Dictionary = raw_row
         var source: Dictionary = row.get("source",{})
         var choices: Array[String] = []
+        for special in source.get("special_crop",[]):
+            var plan: Dictionary = special["plan"]
+            choices.append("Linh Điền Lv%d, nghề Lv%d: %s · %s"%[int(plan["facility"]),int(plan["profession"]),resources.display_name(StringName(plan["id"])),"nghiên cứu dị biến + hạt thật" if str(plan["type"]) == "mutation" else "khảo giống trả phí + sinh trưởng dài hạn"])
         for graded in source.get("graded_crop",[]):
             choices.append("Linh Điền: thu hoạch phẩm Q%d của %s"%[int(graded["grade"]),resources.display_name(StringName(graded["base_id"]))])
         for processed in source.get("refinement",[]):
