@@ -72,3 +72,16 @@ func validate_definitions() -> Array[String]:
         if output_id == &"" or not resources.has(output_id) or output_quantity(recipe_id) <= 0:
             errors.append("Alchemy recipe %s has invalid output." % recipe_id)
     return errors
+
+# V3 R1-R3 candidate admission is deliberately separate from the active
+# definition() contract until all shared unit/source/Save consumers migrate.
+func v3_candidate_preflight(state: SimulationState, recipe_id: StringName, quality: int) -> Dictionary:
+    var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+    if adapter == null:
+        return {"ok":false,"reason":"v3_adapter_unavailable","activation_allowed":false}
+    var plan: Dictionary = adapter.medicine_plan(recipe_id,quality)
+    if plan.is_empty():
+        return {"ok":false,"reason":"v3_candidate_not_found","activation_allowed":false}
+    var result: Dictionary = adapter.preflight_legacy_warehouse(state,adapter.merged_medicine_bom(plan))
+    result["candidate_plan"] = plan
+    return result

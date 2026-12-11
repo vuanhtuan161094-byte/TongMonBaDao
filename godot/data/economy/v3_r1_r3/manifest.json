@@ -1,0 +1,57 @@
+{
+  "status": "SOURCE_VERIFIED_R1_R3_CANDIDATE_NOT_ACTIVATED",
+  "source_archive": "TMB_ECONOMY_V3_DESIGN_R1_R30(1).zip",
+  "source_archive_bytes": 335987,
+  "source_archive_sha256": "659000281cb1f0eafe4ec761bddac642c961bc1b72dc104fb446d86270846c06",
+  "source_pin": "8329df79c4b88937229298dfea059100651442c0",
+  "reviewed_runtime_pin": "1a90407087f9ffd8b9a3e868fea6dcc36551552a",
+  "source_reproduction": {
+    "generator_exit": 0,
+    "generated_json_files_byte_equal": 13,
+    "run_log_byte_equal": true
+  },
+  "archive_file_sha256": {
+    "validation.json": "e0de076b7526df38fd44c6cdf234f1206cd45007d80a64759104cdff25dd424a",
+    "capacity_cases.json": "3e33b03bbf42fb281d10baba175253711f150ae2e651dcedbca24b58aa10f40b",
+    "protected_body_gates.json": "08212ab48f36a5bda0edf1053b648089fd72e31d9d1634d3089aecd3d03eb4ea",
+    "monster_loot.json": "89044b5060afa4588bc1610438a630fa699a46eaf2610cd8fbfc431f56d1079d",
+    "medicine_476.json": "4ad55012fee12f1113e9f6501f05113637f1dc5235a034dc8b993e69708848cd",
+    "generate.py": "c099e8e00421a4581845bdeed0436607b5480421e341a91fa4d3052312f74740",
+    "realms.json": "abbb38b403556f2c739ee6c254ca23ab0d0c36126bd82a973cc04f04fd8ca2b8",
+    "profession_levels.json": "f838c5f6ad3b8a8fc13df53455adb611ae5a0facdb414c2a667ddb6b978ac7ec",
+    "SPEC.md": "e248f0fe768605357a59032c5c3128df5d21801d700347f9a534f5e0dabab04f",
+    "materials.json": "747c2723d78e101c741519d086055394017e5b16fbdce6dd82c63a14dfc27fe1",
+    "LD07_LD12.json": "5a79ec1e040e6555c66ea876cbe53e5e46d0511dfff86ceac9191fa2161f142d",
+    "rare_premium_bounds.json": "5e9b10bd1b2df67c78d0944fe942e6fc12df5da78db07cd8c75e284f117350bf",
+    "run.log": "6e38e1f837b530880fe1fec2073c08854d2461c5ecbf56be09a7bd4464d0a369",
+    "cash_sensitivity.json": "2083c61191ed9a32688320c1fda0d920c5c7298dcc6fc1db2b792469647b2641",
+    "facility_levels.json": "c08e6e192d2e146e53490f718130c6e6f26b9a349cb7a9e8a3a242e4ae0cde90",
+    "gear_3310.json": "4fdaf493457b208d074ab2f29b7fa2eda4899a04b764aa77eb20e3293d7631d1",
+    "quality_value_cases.json": "d9d899c5db4d960e96ccc8aa3eb10642c5588c94acb6cadb9d5983491db66c27"
+  },
+  "staged_table_normalization": "filter source rows R1-R3 (facilities/professions full), compact UTF-8 JSON, convert integral floats to integers only; every Git blob SHA matches independently computed local source projection",
+  "table_blob_sha": {
+    "materials": "b0bcb8c28ebf8850c87c10bbd25d2993928b6484",
+    "medicine": "65559afc775cc55943a2225c18001ab17168ed45",
+    "gear": "0294af675a4f8b89b666b8a1dc18e2c5f7271204",
+    "loot": "d36daed07edaccf7c734485c482b457d4aa6d790",
+    "body": "01d17ee670f5ce66c7dfddfcaa12a40675d5b0d8",
+    "realms": "8dc798547f693a3b1f7ef4a6ec66d42ab536caf4",
+    "facilities": "d137dcc3dffe7b498a1bda259979d292cb57b2cd",
+    "professions": "200a9b186f1868d27e52adec32ce655b7f48221e"
+  },
+  "counts": {
+    "materials": 11,
+    "medicine": 48,
+    "gear": 327,
+    "gear_grade_variants": 1962,
+    "gear_q5_q6_hold": 654,
+    "loot": 12,
+    "body": 3,
+    "realms": 3,
+    "facilities": 100,
+    "professions": 101
+  },
+  "activation": "NONE; preserve live unit version, all Save v5, Core/EXP/Boss/+25, actual wage and market authority",
+  "archive_status": "Original full ZIP recovered in user upload; exact full archive bytes not transferred through GitHub connector. This commit durably retains exact normalized R1-R3 tables and the full original per-file digest manifest."
+}
