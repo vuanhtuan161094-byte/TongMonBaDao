@@ -24,6 +24,107 @@ const LIVE_V3_CELL_PX := Vector2(280.0,280.0)
 const LIVE_V3_SCALE_GAIN := 1.75
 static var _live_v3_cache: Dictionary = {}
 
+# PVO03 owner-supplied 72-cel side-view pair. Read only imported lossless
+# textures. Both must exist with the exact atlas dimensions or the entire
+# candidate is bypassed; V3 and the other 22 identities remain available.
+const PVO03_ROOT := "res://assets/p3/baked_candidates/pvo03_pair"
+const PVO03_CELL := Vector2(240.0,160.0)
+const PVO03_ANCHOR := Vector2(120.0,148.0)
+const PVO03_GAIN := 2.5
+const PVO03_ACTIONS := ["idle","run","attack","cast","hit","die"]
+const PVO03_TIMINGS := [
+    [0.14,0.14,0.14,0.14,0.14,0.14],
+    [0.085,0.085,0.085,0.085,0.085,0.085],
+    [0.11,0.12,0.10,0.10,0.13,0.24],
+    [0.12,0.13,0.12,0.12,0.13,0.22],
+    [0.08,0.11,0.10,0.10,0.10,0.20],
+    [0.10,0.12,0.13,0.15,0.18,0.65]
+]
+static var _pvo03_checked := false
+static var _pvo03_textures: Dictionary = {}
+static var _pvo03_drawn: Dictionary = {}
+
+static func pvo03_pair_ready() -> bool:
+    if not _pvo03_checked:
+        _pvo03_checked = true
+        for actor_id in [48,49]:
+            var path := PVO03_ROOT+("/male_right.webp" if actor_id == 48 else "/female_right.webp")
+            if not ResourceLoader.exists(path,"Texture2D"):
+                _pvo03_textures.clear()
+                break
+            var texture := ResourceLoader.load(path,"Texture2D") as Texture2D
+            if texture == null or texture.get_size() != PVO03_CELL*6.0:
+                _pvo03_textures.clear()
+                break
+            _pvo03_textures[actor_id] = texture
+    return _pvo03_textures.size() == 2
+
+# Receipts record only actual draw calls; they are not gameplay state or Save.
+static func pvo03_draw_receipts() -> Dictionary:
+    return _pvo03_drawn.duplicate()
+
+static func draw_pvo03_actor(canvas: CanvasItem,school: String,sex: String,action: String,
+        foot: Vector2,screen_facing: Vector2,age: float,scale: float,cue: Dictionary = {}) -> bool:
+    var actor_id := BRIDGE.actor_id(school,sex)
+    if actor_id not in [48,49] or not pvo03_pair_ready():
+        return false
+    var texture := _pvo03_textures.get(actor_id) as Texture2D
+    if texture == null:
+        return false
+    var verb := action
+    if verb == "walk":
+        verb = "run"
+    elif verb in ["death","downed"]:
+        verb = "die"
+    if verb not in PVO03_ACTIONS:
+        verb = "idle"
+    var row_index: int = PVO03_ACTIONS.find(verb)
+    var durations: Array = PVO03_TIMINGS[row_index]
+    var total := 0.0
+    var contact := 0.0
+    for i in range(6):
+        total += float(durations[i])
+        if i < 3:
+            contact += float(durations[i])
+    var elapsed := maxf(0.0,age)
+    var source_time := elapsed
+    if verb in ["idle","run"]:
+        source_time = fposmod(elapsed,total)
+    elif verb != "die" and str(cue.get("action","")) == action:
+        var span := float(cue.get("until",0.0))-float(cue.get("started",0.0))
+        if is_finite(span) and span > 0.0:
+            if verb in ["attack","cast"] and cue.has("windup"):
+                var windup := maxf(0.0,float(cue.get("windup",0.0)))
+                if windup > 0.0 and elapsed < windup:
+                    source_time = contact*elapsed/windup
+                else:
+                    source_time = contact+(total-contact)*clampf((elapsed-windup)/maxf(0.001,span-windup),0.0,1.0)
+            elif verb == "hit":
+                var impact := float(durations[0])
+                source_time = impact+(total-impact)*clampf(elapsed/span,0.0,1.0)
+            else:
+                source_time = total*clampf(elapsed/span,0.0,1.0)
+    source_time = clampf(source_time,0.0,total)
+    var index := 5
+    var frame_end := 0.0
+    for i in range(6):
+        frame_end += float(durations[i])
+        if source_time < frame_end-0.000001:
+            index = i
+            break
+    # Mirrored left is explicit: the supplied source has no authored left
+    # frames. Baked sword, one shared scale and a fixed ground pivot.
+    var draw_scale := scale*PVO03_GAIN
+    var x_scale := -draw_scale if screen_facing.x < 0.0 else draw_scale
+    var region := Rect2(Vector2(float(index),float(row_index))*PVO03_CELL,PVO03_CELL)
+    canvas.draw_set_transform(foot,0.0,Vector2(x_scale,draw_scale))
+    canvas.draw_texture_rect_region(texture,Rect2(-PVO03_ANCHOR,PVO03_CELL),region,Color.WHITE,true)
+    canvas.draw_set_transform(Vector2.ZERO)
+    var receipt := str(actor_id)+"/"+verb
+    _pvo03_drawn[receipt] = int(_pvo03_drawn.get(receipt,0))+1
+    return true
+
+
 static func _live_v3_frames(actor_id: int) -> SpriteFrames:
     if actor_id != 48 and actor_id != 49:
         return null

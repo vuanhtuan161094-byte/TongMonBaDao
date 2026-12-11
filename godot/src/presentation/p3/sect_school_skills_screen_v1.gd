@@ -235,13 +235,16 @@ func refresh() -> void:
             tier_button.name = "SchoolTier_"+tiers[i]
             tier_button.pressed.connect(Callable(self,"_choose_tier").bind(tiers[i]))
     var scroll := ScrollContainer.new()
+    scroll.name = "SchoolSkillScroll"
     scroll.position = Vector2(12,162 if _skill_page == "v63" else 121)
     scroll.size = Vector2(480,254 if _skill_page == "v63" else 295)
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    scroll.follow_focus = true
+    scroll.clip_contents = true
     right.add_child(scroll)
     var stack := VBoxContainer.new()
     stack.name = "SchoolSkillList"
-    stack.custom_minimum_size.x = 454
+    stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     stack.add_theme_constant_override("separation",5)
     scroll.add_child(stack)
     var displayed := 0
@@ -385,6 +388,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
     var title := Label.new()
     title.name = "SchoolBasicGroupInHunt" if pve_supported else "SchoolBasicGroupPending"
     title.text = heading
+    title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     title.custom_minimum_size.y = 22
     title.add_theme_font_size_override("font_size",12)
     title.add_theme_color_override("font_color",GOLD if pve_supported else Color(0.91,0.72,0.48))
@@ -414,7 +418,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         var element_names := {"metal":"Kim","wood":"Mộc","water":"Thủy","fire":"Hỏa","earth":"Thổ"}
         var status := "Săn thường: Tự thi triển" if pve_supported else "Săn thường: Chưa hỗ trợ"
         var text := Label.new()
-        text.custom_minimum_size = Vector2(310,68)
+        text.custom_minimum_size = Vector2(290,68)
         text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         text.text = str(definition.get("name",id))+"\n"
@@ -443,6 +447,8 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         var action := Button.new()
         action.name = "BasicSkillLearn_"+id
         action.custom_minimum_size = Vector2(112,44)
+        action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        action.clip_text = true
         action.text = "ĐÃ HỌC" if known else ("HỌC" if can_learn else "CHƯA ĐỦ")
         action.disabled = known or not can_learn
         _style_action_button(action)

@@ -2922,13 +2922,16 @@ func _draw_pve_actor(data: Dictionary) -> void:
         var school := str(row.get("aschar_school",""))
         var sex := str(row.get("aschar_sex","male"))
         var screen_facing := project(facing)
-        # PVO01: existing V3 AS48/49 six-action left/right cels only.
-        # Keep their authored pivots, receipt cue and baked weapons; do not
-        # duplicate the legacy attachment. Unsupported actors use old art.
+        # PVO03: exact owner-supplied side-view pair, then preserved V3.
+        # Real action, facing, clock and crowd scale remain authoritative.
+        # No added gameplay events or duplicate legacy weapon attachment.
         if is_pve_open_field():
             var side_facing := Vector2.RIGHT if screen_facing.x >= 0.0 else Vector2.LEFT
-            drawn = PveASCharFrameRendererV1.draw_live_v3_actor(self,school,sex,
+            drawn = PveASCharFrameRendererV1.draw_pvo03_actor(self,school,sex,
                 action,foot,side_facing,age,0.19*crowd_scale,visual)
+            if not drawn:
+                drawn = PveASCharFrameRendererV1.draw_live_v3_actor(self,school,sex,
+                    action,foot,side_facing,age,0.19*crowd_scale,visual)
         if not drawn:
             drawn = PveASCharFrameRendererV1.draw_actor(self,school,sex,
                 action,foot,screen_facing,age,0.155*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))

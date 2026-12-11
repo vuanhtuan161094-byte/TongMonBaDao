@@ -131,7 +131,7 @@ func _run() -> void:
         _fail("Player skill card is not inside its scrollable skill list")
         return
     var skill_scroll := scroll_node as ScrollContainer
-    _scroll_item_into_view(skill_scroll,skill_button)
+    await _scroll_item_into_view(skill_scroll,skill_button)
     await process_frame
     await process_frame
     if not skill_scroll.get_global_rect().encloses(skill_button.get_global_rect()):
@@ -159,7 +159,7 @@ func _run() -> void:
         _fail("Saved Hỏa Cầu card was not restored in the school screen")
         return
     var learned_scroll := learned_scroll_node as ScrollContainer
-    _scroll_item_into_view(learned_scroll,learned_skill_button)
+    await _scroll_item_into_view(learned_scroll,learned_skill_button)
     for _frame in range(3):
         await process_frame
     if not learned_scroll.get_global_rect().encloses(learned_skill_button.get_global_rect()):
@@ -365,7 +365,10 @@ func _run() -> void:
         if elapsed_ticks >= 30 and hunter_hits.size() >= 4:
             break
     var final_frame := await _capture("04_live_world_end.png")
+    var pvo03_pair_ready := PveASCharFrameRendererV1.pvo03_pair_ready()
+    var pvo03_art_draws := PveASCharFrameRendererV1.pvo03_draw_receipts()
     var report := {
+        "pvo03_pair_ready":pvo03_pair_ready,"pvo03_actual_draw_receipts":pvo03_art_draws,
         "source_sha":OS.get_environment("GITHUB_SHA"),"new_game":true,
         "real_party_members":ids,"observed_positive_hit":observed_hit,
         "observed_skill_cast":observed_cast,"unique_hit_receipts":hit_receipts.size(),
@@ -398,15 +401,24 @@ func _run() -> void:
     print("ONEGAME_PVE_CAPTURE "+JSON.stringify(report))
     _cleanup()
     quit(0 if observed_hit and not hunter_hits.is_empty() and captured_hit and final_frame \
-        and skill_cast_receipts.size() > 0 and captured_skill_cast and p2_vfx_cues_seen > 0 else 1)
+        and skill_cast_receipts.size() > 0 and captured_skill_cast and p2_vfx_cues_seen > 0
+        and pvo03_pair_ready and not pvo03_art_draws.is_empty() else 1)
 
 func _scroll_item_into_view(scroll: ScrollContainer,control: Control) -> void:
-    var view := scroll.get_global_rect()
-    var item := control.get_global_rect()
-    if item.position.y < view.position.y:
-        scroll.scroll_vertical -= ceili(view.position.y-item.position.y)
-    elif item.end.y > view.end.y:
-        scroll.scroll_vertical += ceili(item.end.y-view.end.y)
+    # New/refresh-built VBox cards receive their final minimum sizes and
+    # scroll range on deferred layout. Use Godot's real scroll API only after
+    # layout, and keep the original full-rectangle visibility gate.
+    await process_frame
+    await process_frame
+    for _attempt in range(12):
+        if scroll.get_global_rect().encloses(control.get_global_rect()):
+            return
+        scroll.ensure_control_visible(control)
+        await process_frame
+        await process_frame
+    var bar := scroll.get_v_scroll_bar()
+    print("PVO03_SCROLL_VISIBILITY view=",scroll.get_global_rect()," item=",control.get_global_rect(),
+        " vertical=",scroll.scroll_vertical," max=",bar.max_value," page=",bar.page)
 
 func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
         ids: Array,runtime: LiveGameRuntimeV2) -> Dictionary:
