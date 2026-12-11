@@ -186,6 +186,9 @@ func _v3_actual_transaction_fixture() -> bool:
     elif not _check(workforce.assign_group(state,worker.id,field.worker_group_id) and workforce.assign_worksite(state,worker.id,field.id),"V3 assign actual Field worker"):
         return false
     var plots := buildings.spirit_field_plots(state,field)
+    if not _check(plots.size() == 8 and int(field.production_state.get("v3_plot_capacity",0)) == 8,"V3 exact eight-plot field"):
+        return false
+    var seed_before := int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0))
     if not _check(not plots.is_empty() and bool(buildings.set_spirit_plot_crop(state,field.id,StringName(plots[0]["plot_id"]),&"thanh_linh_thao").get("ok",false)),"V3 select real plot"):
         return false
     var herbs_before := wh.v3_quantity(state,&"thanh_linh_thao")
@@ -211,6 +214,24 @@ func _v3_actual_transaction_fixture() -> bool:
     buildings._process_spirit_field_plots(state,field)
     if not _check(wh.v3_quantity(state,&"thanh_linh_thao") >= herbs_before+600,"V3 real harvest into same Warehouse"):
         return false
+    var mature_seeds := int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0))
+    if not _check(mature_seeds == maxi(1,seed_before),"V3 one seed conserved by mature harvest"):
+        return false
+    var nursery_stock := wh.v3_quantity(state,&"thanh_linh_thao")
+    var nursery := buildings.start_r9_seed_propagation(state,field.id,worker.id,&"thanh_linh_thao")
+    if not _check(bool(nursery.get("ok",false)) and wh.v3_quantity(state,&"thanh_linh_thao") == nursery_stock-100,"V3 paid nursery: "+str(nursery)):
+        return false
+    state.tick = int(nursery["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var nursery_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(nursery["job_id"]),{})
+    if not _check(int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0)) == mature_seeds+1 and int(nursery_receipt.get("labor_base",0)) == 60 and int(nursery_receipt.get("delivery",{}).get("inputs_v3",{}).get("thanh_linh_thao",0)) == 100,"V3 real nursery output and wage"):
+        return false
+    var cancelled := buildings.perform_spirit_field_step(state,worker,1.0)
+    if not _check(bool(cancelled.get("ok",false)) and int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0)) == mature_seeds,"V3 reused packet reserved"):
+        return false
+    if not _check(buildings.cancel_spirit_plot(state,field.id,StringName(cancelled["plot_id"])) and int(field.production_state.get("r9_seeds",{}).get("thanh_linh_thao",0)) == mature_seeds+1 and not buildings.cancel_spirit_plot(state,field.id,StringName(cancelled["plot_id"])),"V3 cancel conserves one packet without replay"):
+        return false
+    print("V3 FIELD SEED NURSERY PASS "+JSON.stringify({"plots":8,"harvest_seeds":mature_seeds,"nursery":nursery_receipt,"seed_cancel_replay":true}))
     var alchemists := buildings.active_worker_ids(state,hall)
     if not alchemists.is_empty():
         worker = state.disciples[alchemists[0]]

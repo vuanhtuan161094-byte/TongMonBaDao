@@ -1,0 +1,256 @@
+{
+  "status": "candidate_selection_under_C_not_individually_owner_locked",
+  "decisions": [
+    {
+      "id": "LD-D49",
+      "choice": "B",
+      "rule": "Separate physical seed packets; no perpetual fee-only pseudo seed."
+    },
+    {
+      "id": "LD-D50",
+      "choice": "B",
+      "rule": "Return exactly one seed packet on valid mature ordinary harvest."
+    },
+    {
+      "id": "LD-D51",
+      "choice": "C",
+      "rule": "Funded purchase, actual discovery, quest or approved breeding."
+    },
+    {
+      "id": "LD-D52",
+      "choice": "B",
+      "rule": "Nursery jobs occupy existing field plots, no invisible land."
+    },
+    {
+      "id": "LD-D53",
+      "choice": "A",
+      "rule": "No inherited quality ladder; keep one grade system and named species."
+    },
+    {
+      "id": "LD-D54",
+      "choice": "B",
+      "rule": "Only selected paid propagation/crossing pairs with a real consumer."
+    },
+    {
+      "id": "LD-D55",
+      "choice": "C",
+      "rule": "Species eligibility, real sample, paid cycles and explicit generation cap."
+    },
+    {
+      "id": "LD-D56",
+      "choice": "C",
+      "rule": "Warehouse seed reserve and protected special seed packets."
+    },
+    {
+      "id": "LD-D57",
+      "choice": "C",
+      "rule": "Tier and element-specific soil."
+    },
+    {
+      "id": "LD-D58",
+      "choice": "C",
+      "rule": "Paid soil improvement and shared leyline/array capacity."
+    },
+    {
+      "id": "LD-D59",
+      "choice": "B",
+      "rule": "Recovery/rest automatically scheduled; avoid daily micromanagement."
+    },
+    {
+      "id": "LD-D60",
+      "choice": "C",
+      "rule": "Environment gates, growth, quality and approved mutation effects."
+    },
+    {
+      "id": "LD-D61",
+      "choice": "A",
+      "rule": "Do not add direct innate-root production multiplier; talent EXP only."
+    },
+    {
+      "id": "LD-D62",
+      "choice": "C",
+      "rule": "Shared physical regional Qi capacity allocated to sites."
+    },
+    {
+      "id": "LD-D63",
+      "choice": "C",
+      "rule": "Reserve actual cycle Qi; defer unstarted optional jobs, never duplicate."
+    },
+    {
+      "id": "LD-D64",
+      "choice": "C",
+      "rule": "Array support through explicit bounded eligible consumer."
+    },
+    {
+      "id": "LD-D65",
+      "choice": "C",
+      "rule": "Defined repeat fruit/leaf/sap; one-time mature roots."
+    },
+    {
+      "id": "LD-D66",
+      "choice": "B",
+      "rule": "Species-specific maturation milestones."
+    },
+    {
+      "id": "LD-D67",
+      "choice": "B",
+      "rule": "Early harvest only with an approved lower-grade use."
+    },
+    {
+      "id": "LD-D68",
+      "choice": "B",
+      "rule": "Hard per-species age and harvest cap."
+    },
+    {
+      "id": "LD-D69",
+      "choice": "C",
+      "rule": "Real optional exploration/trade/rare cultivation sources."
+    },
+    {
+      "id": "LD-D70",
+      "choice": "B",
+      "rule": "Only specific treasures can propagate, no infinite generic trees."
+    },
+    {
+      "id": "LD-D71",
+      "choice": "C",
+      "rule": "Paid Qi/environment/specialist nurturing."
+    },
+    {
+      "id": "LD-D72",
+      "choice": "B",
+      "rule": "Limited optional sentient events HOLD pending concrete consumer."
+    },
+    {
+      "id": "LD-D73",
+      "choice": "C",
+      "rule": "Species-specific lifecycle."
+    },
+    {
+      "id": "LD-D74",
+      "choice": "C",
+      "rule": "Optional paid technique/care, no forced micro-clicks."
+    },
+    {
+      "id": "LD-D75",
+      "choice": "C",
+      "rule": "Separate growth time, standard labor, tool and transport."
+    },
+    {
+      "id": "LD-D76",
+      "choice": "B",
+      "rule": "Ready stock occupies plot; no free harvest or mandatory decay."
+    },
+    {
+      "id": "LD-D77",
+      "choice": "C",
+      "rule": "Demand forecast plus funds and real committed jobs."
+    },
+    {
+      "id": "LD-D78",
+      "choice": "B",
+      "rule": "Central policies, no shared worker on a second plot."
+    },
+    {
+      "id": "LD-D79",
+      "choice": "C",
+      "rule": "Surplus sales with grade and essential reserves, funded buyers only."
+    },
+    {
+      "id": "LD-D80",
+      "choice": "B",
+      "rule": "Only authorized elapsed simulation; same reservations and receipts, no new offline faucet."
+    },
+    {
+      "id": "LD-D81",
+      "choice": "A",
+      "rule": "Two R1 starter crops, Tu Van when preparing R2."
+    },
+    {
+      "id": "LD-D82",
+      "choice": "B",
+      "rule": "One-time seed packets from founding allocation or real purchase."
+    },
+    {
+      "id": "LD-D83",
+      "choice": "C",
+      "rule": "Realm prep, site, skill, actual discovered/funded seed."
+    },
+    {
+      "id": "LD-D84",
+      "choice": "B",
+      "rule": "No Q4 mandatory for normal progression."
+    },
+    {
+      "id": "LD-D85",
+      "choice": "C",
+      "rule": "Capacity, soil, Qi, professions, tools; bounded independent effects."
+    },
+    {
+      "id": "LD-D86",
+      "choice": "C",
+      "rule": "Existing standard work, legitimate sales and optional 70/30 policy."
+    },
+    {
+      "id": "LD-D87",
+      "choice": "C",
+      "rule": "Full specialization through finite actual trade demand."
+    },
+    {
+      "id": "LD-D88",
+      "choice": "C",
+      "rule": "Ordinary production/hunting sufficient; rare and Boss optional except protected gates."
+    },
+    {
+      "id": "LD-D89",
+      "choice": "C",
+      "rule": "Interior plus real management, not extra duplicate game."
+    },
+    {
+      "id": "LD-D90",
+      "choice": "C",
+      "rule": "Real movement and operations, not static icons."
+    },
+    {
+      "id": "LD-D91",
+      "choice": "C",
+      "rule": "Harvest summary/history and optional rarity effects."
+    },
+    {
+      "id": "LD-D92",
+      "choice": "C",
+      "rule": "Facility and zone, plot override when needed."
+    },
+    {
+      "id": "LD-D93",
+      "choice": "C",
+      "rule": "Output, time, grade, XP and actual income."
+    },
+    {
+      "id": "LD-D94",
+      "choice": "C",
+      "rule": "Source, use, discovered variant and recipe cross-reference."
+    },
+    {
+      "id": "LD-D95",
+      "choice": "C",
+      "rule": "Explicit odds, conditions and actual caps."
+    },
+    {
+      "id": "LD-D96",
+      "choice": "C",
+      "rule": "Quantitative model plus actual earned playtest R1-R30 before PASS."
+    }
+  ],
+  "facility_upgrade_cost_multipliers": {
+    "herbalism": 1,
+    "forestry": 1,
+    "mining": 1,
+    "alchemy": 1.2,
+    "forging": 1.2,
+    "talisman": 1.15,
+    "formation": 1.15,
+    "logistics": 0.8
+  },
+  "scope": "SPEC.md contains concrete seed, soil, Qi, mutation, mature crop, physical source, tools, cash and migration contracts"
+}

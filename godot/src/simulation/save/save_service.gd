@@ -427,12 +427,33 @@ func _v3_job_wire_valid(data: Dictionary) -> bool:
                     if WarehouseSystem.v3_unit_scale(StringName(id)) == 0 or not WarehouseSystem.v3_integer(exact[id],1,WarehouseSystem.MAX_SAFE_STACK):
                         return false
         var plots: Variant = production.get("plots",[])
+        if production.has("v3_plot_capacity"):
+            if not WarehouseSystem.v3_integer(production["v3_plot_capacity"],8,24) or not plots is Array or plots.size() != int(production["v3_plot_capacity"]):
+                return false
+            var seeds: Variant = production.get("r9_seeds",{})
+            if not seeds is Dictionary:
+                return false
+            for crop_id in seeds:
+                if not SpiritCropRegistry.new().has(StringName(crop_id)) or not WarehouseSystem.v3_integer(seeds[crop_id],0,WarehouseSystem.MAX_SAFE_STACK):
+                    return false
         if plots is Array:
+            var seen_seed_receipts: Dictionary = {}
             for plot in plots:
-                if not plot is Dictionary or int(plot.get("v3_field_schema",0)) != 3:
+                if not plot is Dictionary:
+                    continue
+                if plot.has("v3_nursery_schema"):
+                    if int(plot["v3_nursery_schema"]) != 3 or str(plot.get("r9_phase","")) != "propagate" or int(plot.get("labor_contract",{}).get("seconds",-1)) != 60:
+                        return false
+                if int(plot.get("v3_field_schema",0)) != 3:
                     continue
                 if not WarehouseSystem.v3_integer(plot.get("v3_harvest_seconds",0),1,120) or not WarehouseSystem.v3_integer(plot.get("v3_profession_level",-1),0,100):
                     return false
+                if plot.has("v3_seed_reserved"):
+                    var receipt_id := str(plot.get("v3_seed_receipt",""))
+                    var receipt: Variant = data.get("sect",{}).get("economy_a_receipts",{}).get(receipt_id,{})
+                    if not WarehouseSystem.v3_integer(plot["v3_seed_reserved"],1,1) or str(plot.get("v3_seed_origin","")) not in ["reused","paid_with_care"] or receipt_id.is_empty() or seen_seed_receipts.has(receipt_id) or not receipt is Dictionary or str(receipt.get("kind","")) != "field_seed" or int(receipt.get("seed_packets_reserved",0)) != 1 or str(receipt.get("plot_id","")) != str(plot.get("plot_id","")) or str(receipt.get("crop_id","")) != str(plot.get("crop_id","")) or str(receipt.get("site_id","")) != str(raw_site.get("id","")):
+                        return false
+                    seen_seed_receipts[receipt_id] = true
     return true
 
 # This tag is reserved by the version-2 wire format, never exposed to state/UI.

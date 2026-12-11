@@ -8050,7 +8050,8 @@ func _build_spirit_field_management() -> void:
     building_management_container.add_child(policy_summary)
     var xp_note := Label.new()
     xp_note.name = "FieldProfessionXpGuide"
-    xp_note.text = "EXP khi thu hoạch nhập Kho: Linh Cốc +8 · Thanh Linh Thảo +10 · Tử Vân Thảo +16 (Lv10), trước hệ số."
+    var v3_field := bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false))
+    xp_note.text = "V3 · EXP theo công thực tế gieo/thu hoạch; không nhận EXP chỉ vì cây đang lớn." if v3_field else "EXP khi thu hoạch nhập Kho: Linh Cốc +8 · Thanh Linh Thảo +10 · Tử Vân Thảo +16 (Lv10), trước hệ số."
     xp_note.tooltip_text = "Đây là EXP Linh Thực cơ bản, không phải Tu Vi. Số EXP chốt từ lúc gieo nhưng chỉ cộng khi sản phẩm vào Linh Kho thật; hủy ô mới không nhận EXP. Ô trồng từ save cũ không được cộng lại EXP."
     xp_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     xp_note.add_theme_font_size_override("font_size", 10)
@@ -8132,6 +8133,46 @@ func _build_spirit_field_management() -> void:
             "Đã ra lệnh gieo trồng: %s." % disciple.display_name
         ))
         row.add_child(plant_button)
+    if v3_field:
+        _build_v3_field_nursery(field,active_ids)
+
+func _build_v3_field_nursery(field: BuildingState, active_ids: Array) -> void:
+    _add_management_section_label("NHÂN GIỐNG · 100 nguyên liệu → 1 hạt")
+    var buildings := BuildingSystem.new()
+    var wh := WarehouseSystem.new()
+    var seeds: Dictionary = field.production_state.get("r9_seeds",{})
+    var worker_picker := OptionButton.new()
+    for worker_id in active_ids:
+        var actor: DiscipleState = state.disciples.get(worker_id)
+        if actor == null or not buildings._r9_worker_ready(state,field,actor):
+            continue
+        worker_picker.add_item(actor.display_name)
+        worker_picker.set_item_metadata(worker_picker.item_count-1,str(worker_id))
+    building_management_container.add_child(worker_picker)
+    var crop_picker := OptionButton.new()
+    for crop_id in spirit_crop_registry.eligible_crop_ids(field.level):
+        var plan := buildings._v3_material(state,crop_id)
+        if plan.is_empty():
+            continue
+        crop_picker.add_item("%s · %d hạt · Kho %d"%[spirit_crop_registry.display_name(crop_id),int(seeds.get(str(crop_id),0)),wh.v3_available_quantity(state,spirit_crop_registry.output_resource_id(crop_id))])
+        crop_picker.set_item_metadata(crop_picker.item_count-1,str(crop_id))
+    building_management_container.add_child(crop_picker)
+    var nursery := Button.new()
+    nursery.text = "Nhân giống · 6 phút · 60 công"
+    nursery.disabled = worker_picker.item_count == 0 or crop_picker.item_count == 0 or not _runtime_ui_write_ready()
+    nursery.pressed.connect(Callable(self,"_v3_field_nursery_from_ui").bind(field.id,worker_picker,crop_picker))
+    building_management_container.add_child(nursery)
+
+func _v3_field_nursery_from_ui(field_id: StringName, worker_picker: OptionButton, crop_picker: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or worker_picker.selected < 0 or crop_picker.selected < 0:
+        return
+    var worker_id := StringName(worker_picker.get_item_metadata(worker_picker.selected))
+    var crop_id := StringName(crop_picker.get_item_metadata(crop_picker.selected))
+    var result := BuildingSystem.new().start_r9_seed_propagation(state,field_id,worker_id,crop_id)
+    building_management_feedback = "Đã nhận việc nhân giống · hoàn thành phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Chưa thể nhân giống: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
 
 func _build_spirit_plot_crop_preferences(field: BuildingState) -> void:
     _add_management_section_label("Ô RUỘNG · CHỌN CÂY RIÊNG")

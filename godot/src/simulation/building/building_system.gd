@@ -765,6 +765,10 @@ func worker_slots(building: BuildingState) -> int:
 func spirit_plot_slots(building: BuildingState) -> int:
     if building == null or building.building_type != TYPE_SPIRIT_FIELD:
         return 0
+    # V3 fixes physical land at eight plots per commissioned field. Keep
+    # any already-earned larger legacy footprint; never shrink a saved field.
+    if building.production_state.has("v3_plot_capacity"):
+        return maxi(8,int(building.production_state["v3_plot_capacity"]))
     return 4 + int(floor(float(building.level) / 5.0))
 
 func guidance_elder_slots(building: BuildingState) -> int:
@@ -1138,13 +1142,21 @@ func cancel_spirit_plot(state: SimulationState, field_id: StringName, plot_id: S
             if phase == "propagate":
                 if not crop_registry.has(crop) or not warehouse.add(state,crop_registry.output_resource_id(crop),1):
                     return false
-            elif phase == "plant" and bool(plot.get("r11_reused_seed",false)):
+            elif phase == "plant" and (bool(plot.get("r11_reused_seed",false)) or int(plot.get("v3_seed_reserved",0)) == 1):
+                # V3 packets are conserved even when first purchased as part
+                # of the sowing/care fee. The already-paid fee is not refunded.
                 if _r9_seed_count(data,str(crop)) >= WarehouseSystem.MAX_SAFE_STACK:
                     return false
+                if int(plot.get("v3_seed_reserved",0)) == 1:
+                    var seed_receipt: Dictionary = state.sect.economy_a_receipts.get(str(plot.get("v3_seed_receipt","")),{})
+                    if str(seed_receipt.get("kind","")) != "field_seed" or str(seed_receipt.get("crop_id","")) != str(crop) or int(seed_receipt.get("seed_packets_reserved",0)) != 1:
+                        return false
                 _r9_seed_change(data,str(crop),1)
             elif phase != "plant":
                 return false
             state.sect.economy_a_receipts["cancel:"+id] = {"kind":"field_cancelled","job_id":id,"site_id":str(field.id),"crop_id":str(crop),"phase":phase,"tick":state.tick}
+            if phase == "plant" and int(plot.get("v3_seed_reserved",0)) == 1:
+                state.sect.economy_a_receipts["cancel:"+id]["seed_packets_returned"] = 1
             state.sect.economy_a_event_count += 1
         plots[index] = _empty_plot(str(plot_id))
         data["plots"] = plots
@@ -2481,6 +2493,8 @@ func start_r9_seed_propagation(state: SimulationState, field_id: StringName, wor
     var nursery_minutes := 6.0 if not v3_plan.is_empty() else 2.0
     var wage := economy.r24_service_wage_cents(state,worker,PROF_HERBALISM,crop_registry.cost(crop_id)*100)
     var labor := economy.labor_snapshot(state,worker,PROF_HERBALISM,nursery_seconds) if wage >= 0 else {}
+    if not v3_plan.is_empty() and labor.is_empty():
+        return {"ok":false,"reason":"v3_nursery_labor_unavailable"}
     if not labor.is_empty():
         wage = 0
     if index < 0 or wage < 0 or not economy.r24_can_admit(state,wage) or _r9_seed_count(data,str(crop_id)) >= WarehouseSystem.MAX_SAFE_STACK:
@@ -2496,6 +2510,8 @@ func start_r9_seed_propagation(state: SimulationState, field_id: StringName, wor
         "started_tick":state.tick,"finish_tick":state.tick+duration,"assigned_worker_id":str(worker.id),"paid_spirit_stones":0,
         "routine_yield":1,"rare_factor":1.0,"economy_a_wage_job_id":id,"r24_wage_cents":wage,"r9_phase":"propagate","profession_xp_gain":xp,
         "labor_contract":labor}
+    if not v3_plan.is_empty():
+        plots[index]["v3_nursery_schema"] = 3
     data["plots"] = plots
     data["plant_sequence"] = sequence
     field.production_state = data
@@ -2535,6 +2551,9 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     if phased and not _r9_worker_ready(state,field,disciple):
         return {"ok":false,"reason":"plant_worker_unavailable"}
     var reuse_seed := phased and _r9_seed_count(data,str(crop_id)) > 0
+    # V3 first paid admission includes one purchased packet in the authored
+    # seed/care charge. A reused packet is debited from the existing field
+    # seed stock. Neither path grants a free packet on Save/load.
     var seed_preflight := {"ok":true,"cost":0} if reuse_seed else EconomySystem.new().field_seed_preflight_v1(state,crop_id)
     if not v3_crop.is_empty():
         # A returned seed is reused, but actual seed/care expense is charged
@@ -2632,6 +2651,9 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
             var f := float(clampi(field.level,1,100)-1)/99.0
             staged["r9_growth_ticks"] = maxi(1,ceili((float(v3_crop["cycle_minutes"])-2.0)/(1.0+0.5*f)))
             staged["v3_field_schema"] = 3
+            staged["v3_seed_reserved"] = 1
+            staged["v3_seed_origin"] = "reused" if reuse_seed else "paid_with_care"
+            staged["v3_seed_receipt"] = seed_receipt_id
             staged["v3_harvest_seconds"] = maxi(1,int(standard_seconds)-planting_seconds)
             staged["v3_profession_level"] = clampi(WorkforceSystem.new().profession_level_for_state(state,disciple,PROF_HERBALISM),0,100)
             staged["production_plan_id"] = "v3:"+str(crop_id)
@@ -2662,6 +2684,10 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
             "wage_due_estimate":ceili(float(wage_cents)/100.0) if wage_cents >= 0 else int(seed_preflight.get("wage_due_estimate",0)),
             "day":int(state.tick/EconomySystem.V2_DAY_TICKS),"tick":state.tick
         }
+        if not v3_crop.is_empty():
+            state.sect.economy_a_receipts[seed_receipt_id]["unit_schema"] = 3
+            state.sect.economy_a_receipts[seed_receipt_id]["seed_packets_reserved"] = 1
+            state.sect.economy_a_receipts[seed_receipt_id]["seed_origin"] = "reused" if reuse_seed else "paid_with_care"
         state.sect.economy_a_event_count += 1
     # A real accepted sowing action is the teaching event. Do not keep the
     # mentor occupied or pay extra wages during passive crop growth.
@@ -3276,6 +3302,10 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
             var crop := str(plot["crop_id"])
             var economy := EconomySystem.new()
             if phase == "plant":
+                if int(plot.get("v3_seed_reserved",0)) == 1:
+                    var seed_receipt: Dictionary = state.sect.economy_a_receipts.get(str(plot.get("v3_seed_receipt","")),{})
+                    if str(seed_receipt.get("kind","")) != "field_seed" or str(seed_receipt.get("crop_id","")) != crop or int(seed_receipt.get("seed_packets_reserved",0)) != 1:
+                        continue
                 var wage := int(plot["r9_plant_wage"])
                 var receipt := economy.settle_production_income(state,worker,id,wage,{"profession":"herbalism","site_id":str(field.id),"elapsed_ticks":1},plot.get("labor_contract",{}))
                 if not bool(receipt.get("ok",false)):
@@ -3301,7 +3331,12 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
                     continue
                 var outputs := {}
                 outputs["seed:"+crop] = 1
-                var receipt := economy.settle_production_income(state,worker,id,int(plot["r24_wage_cents"]),{"profession":"herbalism","site_id":str(field.id),"inputs":{str(crop_registry.output_resource_id(StringName(crop))):1},"outputs":outputs,"elapsed_ticks":int(plot["finish_tick"])-int(plot["started_tick"])},plot.get("labor_contract",{}))
+                var delivery := {"profession":"herbalism","site_id":str(field.id),"inputs":{str(crop_registry.output_resource_id(StringName(crop))):1},"outputs":outputs,"elapsed_ticks":int(plot["finish_tick"])-int(plot["started_tick"])}
+                if int(plot.get("v3_nursery_schema",0)) == 3:
+                    delivery["inputs_v3"] = {str(crop_registry.output_resource_id(StringName(crop))):100}
+                    delivery["unit_schema"] = 3
+                    delivery["seed_packets_created"] = 1
+                var receipt := economy.settle_production_income(state,worker,id,int(plot["r24_wage_cents"]),delivery,plot.get("labor_contract",{}))
                 if not bool(receipt.get("ok",false)):
                     continue
                 if not bool(receipt.get("already_settled",false)):
@@ -3404,6 +3439,9 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
             if int(plot.get("v3_field_schema",0)) == 3:
                 delivery["outputs_v3"] = {str(crop_registry.output_resource_id(crop_id)):quantity*100}
                 delivery["unit_schema"] = 3
+                if int(plot.get("v3_seed_reserved",0)) == 1:
+                    delivery["seed_packets_returned"] = 1
+                    delivery["seed_receipt"] = str(plot.get("v3_seed_receipt",""))
             EconomySystem.new().settle_production_income(state,state.disciples[worker_id],wage_job_id,int(plot.get("r24_wage_cents",-1)),delivery,labor,lucky)
         else:
             EconomySystem.new().sx_v55_r12_settle(
@@ -3446,6 +3484,12 @@ func _ensure_spirit_field_state(state: SimulationState, field: BuildingState) ->
     var current = field.production_state
     if current is Dictionary and current.has("plots"):
         var data: Dictionary = current.duplicate(true)
+        if _v3_active(state):
+            # Lazy compatible admission of the V3 footprint. Existing jobs,
+            # preferences and earned plots are never truncated by migration.
+            var previous: Array = data.get("plots",[])
+            desired_slots = maxi(8,maxi(previous.size(),int(data.get("v3_plot_capacity",0))))
+            data["v3_plot_capacity"] = desired_slots
         if not VALID_FIELD_POLICIES.has(StringName(data.get("policy_mode", ""))):
             data["policy_mode"] = str(FIELD_POLICY_AUTO_DEMAND)
         data["fixed_crop_id"] = str(data.get("fixed_crop_id", ""))
@@ -3474,6 +3518,9 @@ func _ensure_spirit_field_state(state: SimulationState, field: BuildingState) ->
         "plant_sequence": 0,
         "plots": []
     }
+    if _v3_active(state):
+        desired_slots = maxi(8,desired_slots)
+        migrated["v3_plot_capacity"] = desired_slots
     var plots: Array = []
     for index in range(desired_slots):
         plots.append(_empty_plot("plot_%03d" % [index + 1]))
@@ -3528,7 +3575,7 @@ func _normalize_plot(value: Variant, index: int) -> Dictionary:
     if value.has("profession_xp_gain"):
         normalized["profession_xp_gain"] = maxf(float(value.get("profession_xp_gain",0.0)),0.0)
     if str(value.get("r9_phase","")) in ["plant","grow","ready","harvest","propagate"]:
-        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed","v3_field_schema","v3_harvest_seconds","v3_profession_level"]:
+        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed","v3_field_schema","v3_harvest_seconds","v3_profession_level","v3_seed_reserved","v3_seed_origin","v3_seed_receipt","v3_nursery_schema"]:
             if value.has(key):
                 normalized[key] = value[key]
     if bool(value.get("earned_labor_crop",false)):
@@ -3647,7 +3694,8 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
                 var graded_recipe := StringName(graded_hall.production_state.get("recipe_id", ""))
                 var graded_rule := MedicineCatalogueV2.recipe_definition(graded_recipe)
                 if not graded_rule.is_empty() and graded_hall.level >= int(graded_rule.get("required_hall_level", 1)):
-                    var needed_crop := _select_missing_graded_recipe_crop(state, eligible, graded_recipe)
+                    var exact := v3_alchemy_requirements(state,graded_hall)
+                    var needed_crop := _select_missing_graded_recipe_crop(state,eligible,graded_recipe,exact,not exact.is_empty())
                     if needed_crop != &"":
                         return needed_crop
 
@@ -3661,7 +3709,8 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
             var funded := SX01PillPolicy.funded_demand_plan(state,hall,null,false)
             if funded.is_empty():
                 return &""
-            return _select_missing_graded_recipe_crop(state,eligible,StringName(funded["recipe_id"]),funded.get("requirements",{}))
+            var exact := int(funded.get("unit_schema",0)) == 3
+            return _select_missing_graded_recipe_crop(state,eligible,StringName(funded["recipe_id"]),funded.get("requirements_v3",{}) if exact else funded.get("requirements",{}),exact)
         var pill_plan := SX01PillPolicy.stock_plan(state, hall)
         var herb_needed := (int(pill_plan["deficit_hxd"]) * 3 + int(pill_plan["deficit_tqd"]) * 2) * (
             SX_V55_COMMON_SCALE if sx_v55_bulk_enabled(state) else 1)
@@ -3698,7 +3747,7 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
         var quantity := float(warehouse.quantity(state, crop_registry.output_resource_id(crop_id))) if state.sect.p3_7_resources_enabled else 0.0
         for field_item in _buildings_of_type(state,TYPE_SPIRIT_FIELD):
             for pending in _ensure_spirit_field_state(state,field_item).get("plots",[]):
-                if pending is Dictionary and str(pending.get("status","")) == str(PLOT_GROWING) and str(pending.get("crop_id","")) == str(crop_id):
+                if pending is Dictionary and str(pending.get("status","")) == str(PLOT_GROWING) and str(pending.get("crop_id","")) == str(crop_id) and str(pending.get("r9_phase","")) != "propagate":
                     quantity += float(pending.get("routine_yield",0))
         var score := (target - quantity) / maxf(target, 1.0)
         if score > best_score or (is_equal_approx(score,best_score) and best != &"" and str(crop_id) < str(best)):
@@ -3710,7 +3759,7 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
 # stock and already-growing plots. Deficit/yield normalizes unlike crops;
 # stable ID tie-break preserves deterministic Save/Reload behavior.
 func _select_missing_graded_recipe_crop(state: SimulationState,
-        eligible: Array[StringName], recipe_id: StringName, actual_requirements: Dictionary = {}) -> StringName:
+        eligible: Array[StringName], recipe_id: StringName, actual_requirements: Dictionary = {}, exact_v3: bool = false) -> StringName:
     var requirements := actual_requirements.duplicate(true) if not actual_requirements.is_empty() else sx_v55_common_requirements(state,AlchemyRecipeRegistry.new().inputs(recipe_id))
     var hall := primary_building(state,TYPE_ALCHEMY_HALL)
     if actual_requirements.is_empty() and hall != null and int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3:
@@ -3731,7 +3780,8 @@ func _select_missing_graded_recipe_crop(state: SimulationState,
             if not crop_registry.has(planted_id):
                 continue
             var output_id := str(crop_registry.output_resource_id(planted_id))
-            growing[output_id] = int(growing.get(output_id, 0)) + maxi(int(raw_plot.get("routine_yield", 0)), 0)
+            var pending_lots := maxi(int(raw_plot.get("routine_yield",0)),0)
+            growing[output_id] = int(growing.get(output_id,0))+pending_lots*(100 if exact_v3 else 1)
     var selected: StringName = &""
     var best_deficit_per_yield := 0.0
     for crop_id in eligible:
@@ -3739,11 +3789,15 @@ func _select_missing_graded_recipe_crop(state: SimulationState,
         var needed := int(requirements.get(str(resource_id), 0))
         if needed <= 0:
             continue
-        var have := warehouse.available_quantity(state, resource_id)
+        if bool(warehouse.rule(state,resource_id).get("locked",false)):
+            continue
+        var have := warehouse.v3_available_quantity(state,resource_id) if exact_v3 else warehouse.available_quantity(state,resource_id)
         var outstanding := maxi(0, needed - have - int(growing.get(str(resource_id), 0)))
         if outstanding <= 0:
             continue
-        var score := float(outstanding) / float(maxi(crop_registry.base_yield(crop_id), 1))
+        var authored := _v3_material(state,crop_id)
+        var expected := int(authored.get("units",0)) if exact_v3 else crop_registry.base_yield(crop_id)
+        var score := float(outstanding)/float(maxi(expected,1))
         if selected == &"" or score > best_deficit_per_yield or (is_equal_approx(score, best_deficit_per_yield) and str(crop_id) < str(selected)):
             selected = crop_id
             best_deficit_per_yield = score
