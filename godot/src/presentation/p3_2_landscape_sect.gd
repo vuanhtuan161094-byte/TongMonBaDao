@@ -1131,6 +1131,11 @@ func _show_full_map() -> void:
     var zoom := minf((view.size.x-32.0)/bounds.size.x,(view.size.y-32.0)/bounds.size.y)
     zoom=clampf(zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM)
     _apply_camera(zoom,view.get_center()-bounds.get_center()*zoom,true)
+    # Report the actual settled visibility eligibility only on physical overview.
+    # This distinguishes a valid empty worksite/roof state from a missing marker.
+    if OS.has_feature("web") and camera_tween!=null and camera_tween.is_valid():
+        camera_tween.finished.connect(func() -> void:
+            _refresh_world_actor_visibility(true),CONNECT_ONE_SHOT)
 
 func _reset_camera(animate: bool = true) -> void:
     _stop_native_follow()
@@ -1373,7 +1378,7 @@ func _native_actor_display_factor(key: String,zoom: float) -> float:
         limit=1.35 if bool(iso_world.field_v9.actors[key].get("inside",false)) else 1.65
     return lerpf(1.0,limit,smoothstep(0.22,0.46,zoom))
 
-func _refresh_world_actor_visibility() -> void:
+func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
     # Materialize a bounded set of sect NPCs in the camera viewport. Selected
     # and working disciples take priority; off-screen and remote disciples keep
     # their canonical simulation state without allocating presentation actors.
@@ -1391,6 +1396,8 @@ func _refresh_world_actor_visibility() -> void:
     var view := SectMapCamera.VIEW_RECT
     var visible_ids: Dictionary = {}
     var candidates: Array[Dictionary] = []
+    var eligible_count:=0
+    var roof_hidden_count:=0
     var screen_transform: Transform2D = map_layer.get_global_transform()
     var actor_size := DiscipleActorVisualCatalog.ACTOR_BOX_SIZE
     var ids: Array = state.disciples.keys()
@@ -1401,6 +1408,7 @@ func _refresh_world_actor_visibility() -> void:
         if not actor_virtual_positions.has(key):
             continue
         if field_v9_active and not iso_world.field_v9.actor_visible(key):
+            roof_hidden_count+=1
             continue
         var disciple: DiscipleState = state.disciples[disciple_id]
         if disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty():
@@ -1414,6 +1422,7 @@ func _refresh_world_actor_visibility() -> void:
         var at13_working := at13_active_jobs.has(key)
         if not idle_in_sect and not travelling_to_work and not visual_transition and not at13_working:
             continue
+        eligible_count+=1
         var local_top_left: Vector2 = actor_virtual_positions[key]
         var factor:=_native_actor_display_factor(key,screen_transform.x.length())
         var extent:=actor_size*factor
@@ -1484,6 +1493,16 @@ func _refresh_world_actor_visibility() -> void:
             actor.visible = true
             _at13_sync_visual(key,actor)
     _refresh_actor_status_label_visibility()
+    if report_overview and OS.has_feature("web") and _native_map_active():
+        var actual_visible:=0
+        var actual_far:=0
+        for value in actor_nodes.values():
+            var actor:=value as ModularDiscipleActor
+            if is_instance_valid(actor) and actor.is_visible_in_tree():
+                actual_visible+=1
+                if actor.native_far_lod and actor.click_button!=null and actor.click_button.is_visible_in_tree():
+                    actual_far+=1
+        print("MAP01 NATIVE OVERVIEW ACTORS "+JSON.stringify({"zoom":map_layer.scale.x,"eligible":eligible_count,"candidates":candidates.size(),"visible":actual_visible,"far":actual_far,"roof_hidden":roof_hidden_count,"tick":state.tick}))
 
 func _selected_worker_is_inside_producer(disciple: DiscipleState) -> bool:
     # Indoor workers are represented by their real building roster/timer panel,

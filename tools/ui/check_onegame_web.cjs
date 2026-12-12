@@ -33,19 +33,20 @@ function delta(a,b){
  const i=4*(y*p.width+x);n++;if(Math.abs(p.data[i]-q.data[i])+Math.abs(p.data[i+1]-q.data[i+1])+Math.abs(p.data[i+2]-q.data[i+2])>48)diff++;}
  return diff/n;
 }
-// Real canvas marker colors and footprint verified against CI297/298/299.
-// Do not assume camera position or inject an actor ID.
-function nativeCreamMarkers(pixels){
+// Real native marker palette from _at13_sync_visual and foot marker footprint.
+// Detect only actual pixels; the subsequent physical pick must emit far=true.
+function nativeActorMarkers(pixels){
  const {width:w,height:h,data:d}=pixels;
- const x0=420,x1=Math.min(990,w-1),y0=110,y1=Math.min(620,h-1);
+ const x0=144,x1=Math.min(1268,w-5),y0=216,y1=Math.min(620,h-5);
  const seen=new Uint8Array(w*h),found=[];
- const cream=p=>d[p*4]===226&&d[p*4+1]===216&&d[p*4+2]===187&&d[p*4+3]===255;
+ const palette=new Set([0xe2d8bb,0xa8d38a,0xdfbd70,0xafd5e3,0xa4b0a5]);
+ const core=p=>d[p*4+3]===255&&palette.has((d[p*4]<<16)|(d[p*4+1]<<8)|d[p*4+2]);
  const dark=p=>d[p*4]===35&&d[p*4+1]===49&&d[p*4+2]===40&&d[p*4+3]===255;
  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
-   const p=y*w+x;if(seen[p]||!cream(p))continue;
+   const p=y*w+x;if(seen[p]||!core(p))continue;
    const stack=[p];seen[p]=1;let n=0,sx=0,sy=0,l=x,r=x,t=y,b=y;
    while(stack.length){const q=stack.pop(),qx=q%w,qy=Math.floor(q/w);n++;sx+=qx;sy+=qy;l=Math.min(l,qx);r=Math.max(r,qx);t=Math.min(t,qy);b=Math.max(b,qy);
-     for(const [nx,ny] of [[qx-1,qy],[qx+1,qy],[qx,qy-1],[qx,qy+1]]){if(nx<x0||nx>=x1||ny<y0||ny>=y1)continue;const k=ny*w+nx;if(!seen[k]&&cream(k)){seen[k]=1;stack.push(k);}}
+     for(const [nx,ny] of [[qx-1,qy],[qx+1,qy],[qx,qy-1],[qx,qy+1]]){if(nx<x0||nx>=x1||ny<y0||ny>=y1)continue;const k=ny*w+nx;if(!seen[k]&&core(k)){seen[k]=1;stack.push(k);}}
    }
    if(n<12||n>40||r-l<3||r-l>7||b-t<3||b-t>7)continue;
    const cx=Math.round(sx/n),cy=Math.round(sy/n);let halo=0;
@@ -55,7 +56,7 @@ function nativeCreamMarkers(pixels){
  return found;
 }
 function stableNativeMarker(a,b){
- const first=nativeCreamMarkers(a),second=nativeCreamMarkers(b);
+ const first=nativeActorMarkers(a),second=nativeActorMarkers(b);
  return second.filter(m=>first.some(n=>Math.abs(m.x-n.x)<=1&&Math.abs(m.y-n.y)<=1)).sort((m,n)=>n.halo-m.halo||n.pixels-m.pixels||m.y-n.y||m.x-n.x)[0]||null;
 }
 function disciplePanelDelta(a,b){
@@ -69,12 +70,13 @@ function disciplePanelDelta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ const observeConsole=m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
+ page.on('console',observeConsole);
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -215,22 +217,63 @@ function disciplePanelDelta(a,b){
    await page.waitForTimeout(1200);
    await canvas.click({position:{x:1242,y:151}});
    await page.waitForTimeout(500);
-   let actorBefore,marker=null;
-   for(let i=0;i<4&&!marker;i++){
-     const first=await canvas.screenshot();
-     await page.waitForTimeout(350);
-     actorBefore=await canvas.screenshot();
-     marker=stableNativeMarker(PNG.sync.read(first),PNG.sync.read(actorBefore));
+   async function findFarMarker(targetCanvas,targetPage){
+     let shot,marker=null;
+     for(let i=0;i<4&&!marker;i++){
+       const first=await targetCanvas.screenshot();
+       await targetPage.waitForTimeout(350);
+       shot=await targetCanvas.screenshot();
+       marker=stableNativeMarker(PNG.sync.read(first),PNG.sync.read(shot));
+     }
+     return {shot,marker};
    }
+   let pickCanvas=canvas,pickPage=page;
+   let {shot:actorBefore,marker}=await findFarMarker(canvas,page);
    fs.writeFileSync(path.join(out,'06-native-disciple-before.png'),actorBefore);
-   if(!marker)throw Error('No stable visible native disciple marker in unobstructed canvas');
+   result.native_disciple_scope='post_hall';
+   if(!marker){
+     // CI389: the live state can advance after Hall/Warehouse, and all
+     // disciples may be in legitimate non-map actions or under the roof.
+     // Retry with the real full-map control; never waive a missing expected actor.
+     const startOverview=result.native_overview_actors.length;
+     await canvas.click({position:{x:48,y:501}});
+     for(let i=0;i<10&&result.native_overview_actors.length===startOverview;i++)
+       await page.waitForTimeout(350);
+     ({shot:actorBefore,marker}=await findFarMarker(canvas,page));
+     fs.writeFileSync(path.join(out,'06b-native-full-overview.png'),actorBefore);
+     result.native_disciple_scope='post_hall_full_overview';
+     if(!marker){
+       const proof=result.native_overview_actors.slice(startOverview).at(-1);
+       if(!proof||proof.eligible!==0||proof.candidates!==0||proof.visible!==0||proof.far!==0)
+         throw Error('Expected native far actor missing after physical overview: '+JSON.stringify(proof));
+       // Isolated new browser context, not a reset of the first context's Save.
+       // Still require a real visible marker and physical far=true profile pick.
+       result.native_disciple_unavailable_after_hall=proof;
+       result.native_disciple_scope='fresh_isolated_after_zero_eligible';
+       pickPage=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+       pickPage.on('console',observeConsole);
+       pickPage.on('pageerror',e=>result.faults.push(String(e)));
+       pickPage.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
+       await pickPage.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
+       pickCanvas=pickPage.locator('canvas').first();
+       await pickCanvas.waitFor({state:'visible',timeout:90000});
+       for(let i=0;i<60;i++){
+         await pickPage.waitForTimeout(1000);
+         const readyShot=await pickCanvas.screenshot({timeout:30000}),s=stats(readyShot);
+         if(s.width===1280&&s.height===720&&s.colors>=90&&s.visible>.75)break;
+       }
+       ({shot:actorBefore,marker}=await findFarMarker(pickCanvas,pickPage));
+       fs.writeFileSync(path.join(out,'06c-native-isolated-disciple-before.png'),actorBefore);
+     }
+   }
+   if(!marker)throw Error('No stable visible native disciple marker in actual canvas');
    result.native_disciple_click=marker;
    const startPicks=result.native_disciple_picks.length;
-   await canvas.click({position:{x:marker.x,y:marker.y}});
+   await pickCanvas.click({position:{x:marker.x,y:marker.y}});
    let actorAfter,actorChanged=0,panelChanged=0;
    for(let i=0;i<8;i++){
-     await page.waitForTimeout(350);
-     actorAfter=await canvas.screenshot();
+     await pickPage.waitForTimeout(350);
+     actorAfter=await pickCanvas.screenshot();
      actorChanged=delta(actorBefore,actorAfter);
      panelChanged=disciplePanelDelta(actorBefore,actorAfter);
      if(result.native_disciple_picks.slice(startPicks).some(t=>/disciple=\s*\S+\s+far=\s*true/.test(t))&&panelChanged>.12)break;
