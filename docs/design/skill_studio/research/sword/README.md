@@ -12,7 +12,7 @@ Continue the unified school candidate; do not restart the retired three-branch t
 - [Common learning, mastery and specialization](../SWORD_LEARNING_MASTERY_SPECIALIZATION_CONTRACT.md) — CG-D01–05=B OWNER_SELECTED 13:28, source/fee/XP implementation HOLD.
 - [E/F01/P02/F03/P04 — five standard cards](../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md) — OWNER_SELECTED 13:28 all five cards incl. E/P04 and fast-only P02 weight; exact accepted F01/P02/F03 maintained.
 - [Fixed 12-section skill review form](../SWORD_SKILL_REVIEW_STANDARD_FORM.md) — reuses S06 18 fields, explicit missing-field audit, no tooling change.
-- [F05 — Hoành Kiếm Hộ Thể standard card](../SWORD_F05_HOANH_KIEM_HO_THE_STANDARD_CARD.md) — OPEN, two shared-CD applications and real guard/taunt/return, next owner review.
+- [F05 — Hoành Kiếm Hộ Thể standard card](../SWORD_F05_HOANH_KIEM_HO_THE_STANDARD_CARD.md) — OPEN, streamlined single cast and ordinary combat during guard; fixed taunt/actual return, no Phá/Tàng/elective specs; fee adequacy WATCH.
 - [P04 — complete skill form](../SWORD_P04_COMPLETE_SKILL_FORM.md) — historical input, final values selected in five standard cards; source/XP HOLD.
 - [P04 — consolidated base card (R12)](../SWORD_P04_FINAL_DESIGN_CARD_R12.md) — historical input, final selection via five standard cards.
 - [P04-R12 — extreme build synergy research](../SWORD_P04_EXTREME_BUILD_SYNERGY_R12.md) — input; not final approval.
