@@ -1,0 +1,78 @@
+name: F10 R6 spatial native ordinary S
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'godot/labs/combat_lab/sword_batch6_20261124/f10_r6_spatial/**'
+      - 'tools/vfx/stage_f10_r6_spatial.py'
+      - '.github/workflows/sword-f10-r6-spatial-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tmb-f10-r6-spatial-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/vfx/stage_f10_refoundation.py
+            /tools/vfx/stage_f10_r6_spatial.py
+            /godot/project.godot
+            /godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/
+            /godot/labs/combat_lab/sword_batch6_20261124/f10_r6_spatial/
+            /godot/assets/p3/baked_candidates/aschar48/directional_sheets/AS48_right_6clips_4x6.png
+            /godot/assets/p3/baked_candidates/aschar48/AS48_KIEMTU_JIAN_CANDIDATE.png
+            /godot/assets/p3/baked_candidates/aschar48/AS48_4dir_weapon_sockets_v9_3_candidate.json
+            /godot/assets/actors/v5_sa_monster_1113031_1/
+      - name: Stage true spatial scene and unchanged fixture routes
+        run: python tools/vfx/stage_f10_r6_spatial.py --stage "$RUNNER_TEMP/f10-r6-stage"
+      - name: Install pinned Godot
+        run: |
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+      - name: Native ordinary S G1 dark and light 1x capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          G="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          S="$RUNNER_TEMP/f10-r6-stage"
+          O="$RUNNER_TEMP/f10-r6-native"
+          R="res://labs/combat_lab/sword_batch6_20261124/f10_r6_spatial"
+          mkdir -p "$O"
+          "$G" --headless --path "$S" --editor --import > "$O/import.log" 2>&1
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load (script|resource)' "$O/import.log"; then cat "$O/import.log"; exit 1; fi
+          "$G" --headless --path "$S" --check-only --script "$R/f10_spatial.gd"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends xvfb ffmpeg; fi
+          for case in S_CLEAN S_CLEAN_LIGHT; do
+            export TMB_F10_CASE="$case"
+            tag=dark
+            if [ "$case" = S_CLEAN_LIGHT ]; then tag=light; fi
+            xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$S" --resolution 1280x720 --fixed-fps 60 --write-movie "$O/$tag.avi" --quit-after 180 "$R/f10_spatial.tscn" > "$O/$tag.log" 2>&1
+            cat "$O/$tag.log"
+            grep -Fq "F10_R6_READY case=$case" "$O/$tag.log"
+            grep -Fq "F10_R6_RECEIPT case=$case max_visible=36" "$O/$tag.log"
+            grep -Fq "F10_ACTOR_COMMAND case=$case occupied=false" "$O/$tag.log"
+            for beat in GATHER DEPLOY STAGE COMMAND CONVERGE KNOT CLOSURE FADE DONE; do grep -Fq "beat=$beat " "$O/$tag.log"; done
+            if grep -Eiq 'SCRIPT ERROR|Parse Error|Shader.*(error|failed)|ERROR:' "$O/$tag.log"; then exit 1; fi
+            ffmpeg -y -hide_banner -loglevel error -i "$O/$tag.avi" -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart "$O/F10_R6_$tag.mp4"
+            for stamp in 0.40 0.70 0.89 1.19 1.45 1.55 1.71 1.89 1.97 2.08 2.22; do
+              ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/F10_R6_$tag.mp4" -frames:v 1 "$O/F10_R6_${tag}_${stamp}.png"
+              test -s "$O/F10_R6_${tag}_${stamp}.png"
+            done
+            rm "$O/$tag.avi"
+          done
+          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nREVISION=R6_SPATIAL\nNATIVE_ORDINARY_S_G1=2/2\nGEOMETRY=TRUE_3D\nPROJECTION=GROUND_ANCHORS_PRESERVED\nVISIBLE_SWORDS=36\nFIXTURE_CLOCK=UNCHANGED\nREVIEW_SPEED=1x\nCAPTURE_FPS=60_NOT_BENCHMARK\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f10-r6-spatial-native-${{ github.sha }}
+          path: ${{ runner.temp }}/f10-r6-native/
+          if-no-files-found: warn
