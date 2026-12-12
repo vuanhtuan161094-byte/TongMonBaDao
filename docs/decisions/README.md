@@ -100,3 +100,7 @@ Các spec/code/test bị ảnh hưởng.
 
 ### Owner 15:34 ICT — F08 adversarial review, not approval
 Owner requests review of F08 at d278309d. [F08 §13](../design/skill_studio/research/SWORD_F08_PHI_KIEM_HOI_QUANG_STANDARD_CARD.md#13-adversarial-review--2026-12-12-1534-ict-f08-remains-open) withdraws immediate B acceptance recommendation; F08 remains OPEN original candidate unchanged. R2 focused redesign recommended (recall window, early categorical mode, AI fallback, distinct age evolution) but no new skill or value selected. P07 R2 and prior eight unchanged; R3 PARKED. 60 timing/damage arithmetic profiles, 165 assertions, no native runtime test. No gameplay/Save/CI/economy/asset/main edits.
+
+
+### Owner 15:39 ICT — F08 R2 redesign scope, independent spiritual blade
+Owner selects B focused F08-R2 after d61234a3, clarifies normal attack and no weapon loss; no actual weapon removal/recall lock. [R2 full card OPEN](../design/skill_studio/research/SWORD_F08_PHI_KIEM_HOI_QUANG_STANDARD_CARD.md) replaces original candidate, prior R1/critique pinned at d61234a375d056d5c503409f7fe3de589c49026b. New numeric proposals not selected. Executed 720 timing/level cases, 9072 static return-path/waypoint cases and 7776 synthetic event-right/dedup cases; 112032 assertions, zero failures. These model flag/geometry invariants, not actual continuous movement, collision, stochastic admission, damage settlement, AI, frame time or runtime. Prior nine and CG unchanged; R3 PARKED, fee PARKED, no gameplay/Save/CI/economy/main edits.
