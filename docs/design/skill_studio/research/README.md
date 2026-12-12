@@ -1,11 +1,14 @@
 # Skill research — cross-scope routing (not a second decision register)
 
-S01–S06 TOOLING FREEZE; Q05 PARKED outside explicit owner scope. OWNER 2026-12-11 — SWORD LEGACY ARCHITECTURE RETIRED. Kiếm Tu has ONE unified design target: SAS47–49/V4 (15 active families, 13 learned automatic passive families, ordinary spine, 30 realm milestones, Lv40/80/100 mastery, five flexible non-exclusive playstyles). Never use the former three fixed branches, Tiên/Thần A/B lineages, 12 legacy builds, old W01/K-FINAL or 183-ID/35-family topology as a design target, research queue, or fallback proposal. A/B/C decision alternatives are not class branches. V4-D01–08=B and D10=B; D15=C research-only; D09/D11–14 and six KGC adaptations OPEN. Exact P24, no F29 lifetime extension, every LOCK/HOLD retained. Native IDs/shards and current consumers are read-only migration evidence until explicit mapping/implementation authorization; no destructive runtime/Save changes. Other 11 schools are not implicitly redesigned. Old research content is removed from active sword dossier; immutable Git history is audit-only, not onboarding. Read [AGENTS](../../../../AGENTS.md#skill-studio--production-handoff--owner-2026-12-09) and CURRENT_CHECKPOINT. This is a link index, not a second decision register.
+**COMBAT DECISION RESET (owner 2026-12-12 09:21 ICT).** [Single active authority](../../../decisions/README.md#combat-decision-reset--owner-2026-12-12). All pre-reset Combat mechanics choices, LOCK/HOLDs, numeric caps, votes and proposals are SUPERSEDED as design authority, even if described below as approved/locked; use only as historical evidence or candidate inputs. No automatic revival via old docs, code, Studio, CI, handoff or chat. Native code/data is unchanged implementation evidence, not design approval. Owner's new explicit direction: remove global three-target AoE cap; geometry/eligibility determines victims. No automatic runtime change from this documentation reset. Preserve project/Save/transaction, progression/economy, assets and non-combat authorities.
 
-## Current decision links
+
+S01–S06 tooling freeze; Q05 parked except owner-scoped review. Unified Sword V4 is the current review candidate only; other schools and old design records are reference work, not approved Combat rules. No new old-topology onboarding.
+
+## Current candidate and historical reference links
 Qualified decisions must resolve to the latest owning record and exact revision. For Sword use V4-Dxx/SASxx and current F/P family references. Older W01 qualified IDs may be looked up only for historical migration audit; never promote local decision names or old topology into current scope.
 
-| Current Sword authority | Scope |
+| Sword reference | Scope |
 |---|---|
 | [SAS47–49 / V4](SWORD_POWER_MECHANICS_OVERHAUL_V4.md) | Latest design, selected and OPEN decisions, exact mechanisms |
 | [SAS40](SWORD_SKILL_TREE_V2.md) | 30-realm tree and mastery foundation; V4 overrides conflicting details |

@@ -1,8 +1,11 @@
 # SKILL STUDIO — S06 / ONE GAME / PR72
+
+**COMBAT DECISION RESET (owner 2026-12-12 09:21 ICT).** [Single active authority](../../decisions/README.md#combat-decision-reset--owner-2026-12-12). All pre-reset Combat mechanics choices, LOCK/HOLDs, numeric caps, votes and proposals are SUPERSEDED as design authority, even if described below as approved/locked; use only as historical evidence or candidate inputs. No automatic revival via old docs, code, Studio, CI, handoff or chat. Native code/data is unchanged implementation evidence, not design approval. Owner's new explicit direction: remove global three-target AoE cap; geometry/eligibility determines victims. No automatic runtime change from this documentation reset. Preserve project/Save/transaction, progression/economy, assets and non-combat authorities.
+
 **S01–S06 TOOLING FREEZE · W01–W04 DESIGN FREEZE · Q05 PARKED (owner 2026-12-09).** S06 closes the S01–S05 tooling implementation with compact paired editing, dependency visualization and a focused integrated acceptance fixture. Derived canonical design views remain read-only, NOT a second Atlas, another game, an owner approval or runtime authority.
 
 ## Production handoff — mandatory AI workflow
-**Owner correction 2026-12-11: OWNER 2026-12-11 — SWORD LEGACY ARCHITECTURE RETIRED. Kiếm Tu has ONE unified design target: SAS47–49/V4 (15 active families, 13 learned automatic passive families, ordinary spine, 30 realm milestones, Lv40/80/100 mastery, five flexible non-exclusive playstyles). Never use the former three fixed branches, Tiên/Thần A/B lineages, 12 legacy builds, old W01/K-FINAL or 183-ID/35-family topology as a design target, research queue, or fallback proposal. A/B/C decision alternatives are not class branches. V4-D01–08=B and D10=B; D15=C research-only; D09/D11–14 and six KGC adaptations OPEN. Exact P24, no F29 lifetime extension, every LOCK/HOLD retained. Native IDs/shards and current consumers are read-only migration evidence until explicit mapping/implementation authorization; no destructive runtime/Save changes. Other 11 schools are not implicitly redesigned. Old research content is removed from active sword dossier; immutable Git history is audit-only, not onboarding.** See [current Kiếm Tu dossier](research/sword/README.md) and [V4](research/SWORD_POWER_MECHANICS_OVERHAUL_V4.md). One specialist chat per whole school; use latest scope-specific decisions for other schools.
+**Current candidate:** unified Kiếm Tu V4, no retired three-branch topology. All older Combat choices are reference-only; no skill implementation before the complete reviewed design and separate scope approval.
 S06 is the final platform implementation. [AGENTS](../../../AGENTS.md#skill-studio--production-handoff--owner-2026-12-09) governs every later skill/build task; [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md) skills/Q05 is the sole current status/queue. No S07, new workspace, broad re-review or habitual full QA. Only proven tooling blockers may be fixed in place; no automatic W01–W04 reopening.
 
 | Step | Input / action | Output / guard |
@@ -46,7 +49,7 @@ Kiếm Tu is no longer a branch-by-branch research task. Use the unified V4 targ
 
 No restart of old Sword research. The other-school historical order remains a proposal, not authority. Review the latest specific school decisions and current checkpoint before work.
 
-### Current Sword design and conversion authority
+### Current Sword candidate and historical conversion references
 [Unified Sword V4](research/SWORD_POWER_MECHANICS_OVERHAUL_V4.md) · [current dossier](research/sword/README.md). Prior W01 branch-design research is removed from active dossier. Exact old evidence may be consulted only by immutable historical link for an explicitly required source/migration audit. No runtime/Save/CI change or new decision inferred.
 
 ### Design thinking: core loop before individual skill numbers

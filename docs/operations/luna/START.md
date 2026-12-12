@@ -1,4 +1,7 @@
 # Start ONE GAME — TMB
+
+**COMBAT DECISION RESET (owner 2026-12-12 09:21 ICT).** [Single active authority](../../decisions/README.md#combat-decision-reset--owner-2026-12-12). All pre-reset Combat mechanics choices, LOCK/HOLDs, numeric caps, votes and proposals are SUPERSEDED as design authority, even if described below as approved/locked; use only as historical evidence or candidate inputs. No automatic revival via old docs, code, Studio, CI, handoff or chat. Native code/data is unchanged implementation evidence, not design approval. Owner's new explicit direction: remove global three-target AoE cap; geometry/eligibility determines victims. No automatic runtime change from this documentation reset. Preserve project/Save/transaction, progression/economy, assets and non-combat authorities.
+
 ## Mandatory read route
 1. Fetch live PR72 HEAD on `integration/pve-p0-playable-ui-20261103`. [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md#tmb-current-status) current markers + [NEXT_CHAT_HANDOFF](../../../NEXT_CHAT_HANDOFF.md) + [AGENTS](../../../AGENTS.md). Historical SHAs are not latest runtime.
 2. [Master](../../GAME_SYSTEM_ARCHITECTURE.md#master-game-design--active-integration-map) and [Decision register](../../decisions/README.md): check exact design scope/namespace, supersession and HOLD; design approval is not implementation.
@@ -9,7 +12,7 @@
 ## Ownership / tools
 - [Product contract](PRODUCT_CONTRACT.md), [Unified gameplay](ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md), [Cross-system transaction contract](ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md). UI/UX owns presentation; art owner owns source/visual gate; shared state/CI coordinated.
 - `python tools/luna/tmb_context.py --domain pve boss` (or economy/skills/equipment/etc) bounded discovery; `--history` only for trace. Existing keys kept; dependency graph is read guidance, not automatic broad scan. Use `.agents/skills/tmb-luna-final/SKILL.md` and applicable legacy policy for scoped execution/gates.
-- ONE GAME, Web only, EXP/Core/Boss/+25 LOCK, ECONOMY FREEZE, VFX HOLD. No new branch, force, cancellation, merge, rig, Codex Cloud, public release inference or personal Save access.
+- ONE GAME, Web only, EXP/progression, economy/equipment +25 and non-combat LOCKs; Combat design RESET, ECONOMY FREEZE, VFX HOLD. No new branch, force, cancellation, merge, rig, Codex Cloud, public release inference or personal Save access.
 - CURRENT_CHECKPOINT is sole active status; NEXT_CHAT_HANDOFF is pointer. Archive exact original before compaction, keep existing source files/IDs and links.
 
 ## Active context boundary

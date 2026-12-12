@@ -101,7 +101,7 @@
         "pve",
         "save"
       ],
-      "contract": "Legacy build/loadout route name, not building construction. Loadout routing alias only; select equipment or skills when actually affected.",
+      "contract": "Legacy build/loadout route name, not building construction. Loadout routing alias only; select equipment or skills when actually affected. Pre-reset Combat-mechanic statements are historical under the decision reset; retain actual non-combat/source/receipt contracts.",
       "skill_studio": {
         "index": "docs/design/skill_studio/INDEX.json",
         "canonical_sources": [
@@ -117,11 +117,10 @@
         "godot/data/combat/"
       ],
       "documents": [
+        "docs/decisions/README.md",
         "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
         "docs/equipment/R24_EQ08_LOOT_AND_CROSS_SYSTEM_INTEGRATION_20261204.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
-        "docs/COMBAT_STATS_V2_SPEC.md",
-        "docs/COMBAT_SKILLS_V2_SPEC.md",
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/P3_7_DISCIPLE_LOADOUT_HUNTING_PROGRESSION_SPEC.md",
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
@@ -140,7 +139,7 @@
         "uiux",
         "art"
       ],
-      "contract": "PVE:M01–13/D13. Existing HP0 versus finite victory receipt; R2 empty materials not proven deficit. No automatic 200 species/600 camps activation. D13/M09 prevail over old direct-Warehouse/no-bag and no-direct-Tu-Vi design; actual live source, earned receipts and locked EXP/Boss are not changed."
+      "contract": "PVE:M01–13/D13. Existing HP0 versus finite victory receipt; R2 empty materials not proven deficit. No automatic 200 species/600 camps activation. D13/M09 prevail over old direct-Warehouse/no-bag and no-direct-Tu-Vi design; actual live source, earned receipts and locked EXP/Boss are not changed. Pre-reset Combat-mechanic statements are historical under the decision reset; retain actual non-combat/source/receipt contracts."
     },
     "save": {
       "owner": "shared-coordinate-before-write",
@@ -301,10 +300,10 @@
         "godot/data/combat/"
       ],
       "documents": [
+        "docs/decisions/README.md",
         "docs/REALM_LADDER_V2_SPEC.md",
         "docs/CULTIVATION_BREAKTHROUGH_V2_SPEC.md",
         "docs/BODY_CULTIVATION_V2_SPEC.md",
-        "docs/DV2_REALM_BODY_COMBAT_CURVES_V1_PROPOSAL.md",
         "docs/DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md",
         "docs/design/TMB_NUMERIC_SYSTEMS_MASTER_V1_20261105.md",
         "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md",
@@ -328,12 +327,10 @@
         "godot/data/combat/"
       ],
       "documents": [
+        "docs/decisions/README.md",
         "docs/design/skill_studio/README.md",
-        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
-        "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md",
-        "docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json",
+        "docs/design/skill_studio/research/sword/README.md",
         "docs/TECHNIQUE_V2_SPEC.md",
-        "docs/COMBAT_SKILLS_V2_SPEC.md",
         "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
       ],
@@ -348,14 +345,14 @@
         "vfx",
         "save"
       ],
-      "contract": "SKILL:M01–M14 design directions locked; M17 Grandmaster damage envelope only owner selected. Total Skill Atlas source/quantitative candidate AT01–05, M15–22 utility/learning/AI/mastery and W01 RD01–09 pending; runtime activation separately approved. No actual cap/element/Save changes; no research candidate treated as runtime acceptance.",
+      "contract": "Combat mechanics RESET; prior skill votes and numeric designs reference-only. Current unified Sword candidate for individually scoped review, no automatic old branch or global cap revival. Learning/source/economy non-combat protections remain; separate runtime approval.",
       "skill_studio": {
         "index": "docs/design/skill_studio/INDEX.json",
         "canonical_sources": [
-          "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
-          "docs/design/TMB_TOTAL_SKILL_ATLAS.html"
+          "docs/decisions/README.md",
+          "docs/design/skill_studio/INDEX.json"
         ],
-        "route": "Q05 PARKED. Exact branch/ID/pointer; no new design/runtime."
+        "route": "Existing S06 tooling frozen; scoped design review only. Old atlas/register source identity and decisions reference-only for mechanics."
       }
     },
     "combat": {
@@ -365,13 +362,7 @@
         "godot/data/combat/"
       ],
       "documents": [
-        "docs/COMBAT_STATS_V2_SPEC.md",
-        "docs/DV2_REALM_BODY_COMBAT_CURVES_V1_PROPOSAL.md",
-        "docs/design/TMB_COMBAT_R8_CINEMATIC_PACING_20261202.md",
-        "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
-        "docs/COMBAT_SKILLS_V2_SPEC.md",
-        "docs/DV2_02_GROUP_MAP_COMBAT_CONTRACT.md",
-        "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md"
+        "docs/decisions/README.md"
       ],
       "depends": [
         "disciples",
@@ -382,7 +373,7 @@
         "save",
         "vfx"
       ],
-      "contract": "Combat V2 owns math/events, fixed pace, EXP/Core/Boss LOCK; no VFX-origin damage. R8.1 overrides prior per-slot floors and speed controls. Consult skills separately only for proven affected nodes; no design review for bounded Save seam."
+      "contract": "COMBAT DECISION RESET 2026-12-12: read docs/decisions/README.md#combat-decision-reset--owner-2026-12-12 first. Pre-reset mechanics/caps/votes are historical, not authority. Inspect actual source/data; no global AoE cap3 in new design; native unchanged. Keep non-combat source/receipt/Save contracts. No VFX-origin damage; no runtime activation from this reset."
     },
     "equipment": {
       "owner": "gameplay",
@@ -536,7 +527,7 @@
         "art",
         "uiux"
       ],
-      "contract": "2D source-first authoring only under VFX HOLD; actual visual/native/owner/runtime gates. Existing Art-First V4/V4.3 and explicit owner scope govern; no GIF default, no full-skill design ingestion or runtime activation."
+      "contract": "2D source-first authoring only under VFX HOLD; actual visual/native/owner/runtime gates. Existing Art-First V4/V4.3 and explicit owner scope govern; no GIF default, no full-skill design ingestion or runtime activation. Pre-reset Combat-mechanic statements are historical under the decision reset; retain actual non-combat/source/receipt contracts."
     }
   },
   "historical_segments": [
@@ -552,7 +543,7 @@
     "CURRENT_CHECKPOINT.md",
     "NEXT_CHAT_HANDOFF.md"
   ],
-  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Both context commands share one filter and preserve ordered read_first. Select affected domains; dependencies are impact-review links, not recursive full-repo reading. Global retrieval includes common core/explicit execution documents and Godot runtime source/data/scenes; scoped retrieval includes that domain's documents and roots. Lexical results are evidence leads, not precedence. Historical evidence via --history or exact pins. No age-based deletion.",
+  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Both context commands share one filter and preserve ordered read_first. Select affected domains; dependencies are impact-review links, not recursive full-repo reading. Global retrieval includes common core/explicit execution documents and Godot runtime source/data/scenes; scoped retrieval includes that domain's documents and roots. Lexical results are evidence leads, not precedence. Historical evidence via --history or exact pins. No age-based deletion. Combat design authority reset 2026-12-12: all prior mechanic decisions and historical docs are reference only. Actual runtime is unchanged; only the active reset section in docs/decisions/README.md governs.",
   "status_authority": {
     "progress": "CURRENT_CHECKPOINT.md#tmb-current-status",
     "handoff": "NEXT_CHAT_HANDOFF.md",

@@ -1,5 +1,8 @@
 # GAME SYSTEM ARCHITECTURE — TÔNG MÔN BÁ ĐẠO
 
+**COMBAT DECISION RESET (owner 2026-12-12 09:21 ICT).** [Single active authority](decisions/README.md#combat-decision-reset--owner-2026-12-12). All pre-reset Combat mechanics choices, LOCK/HOLDs, numeric caps, votes and proposals are SUPERSEDED as design authority, even if described below as approved/locked; use only as historical evidence or candidate inputs. No automatic revival via old docs, code, Studio, CI, handoff or chat. Native code/data is unchanged implementation evidence, not design approval. Owner's new explicit direction: remove global three-target AoE cap; geometry/eligibility determines victims. No automatic runtime change from this documentation reset. Preserve project/Save/transaction, progression/economy, assets and non-combat authorities.
+
+
 > **Active scope / precedence — 2026-12-07.** Master integration map below is current; original scoped structural contracts remain binding only where not superseded by the Decision register. Historical phase names, Windows/Android targets, fixed FE layout and evidence are not new authorization. Current status exclusively in CURRENT_CHECKPOINT.
 <!-- TMB_MASTER_DESIGN_BEGIN -->
 ## MASTER GAME DESIGN — active integration map
@@ -15,11 +18,11 @@
 | Buildings and professions | Instances, jobs, occupancy, production, physical logistics, paid time; supplies canonical stock |
 | Economy and resources | ResourceRegistry, Warehouse, EconomySystem, actual source/consumer/receipts; internal transfers not external inflow |
 | Progression, skill, equipment | Existing learning/progression/gear gates and ownership; consumes stock/time/funding and supplies combat effects |
-| Combat / PvE | Combat V2 events/math, HuntingMapV2/HuntingPveRunV2, HP0 vs finite claim, source and eligibility; EXP/Core/Boss LOCK |
+| Combat / PvE | Combat V2 events/math, HuntingMapV2/HuntingPveRunV2, HP0 vs finite claim, source and eligibility; EXP/progression and non-combat LOCKs; Combat design RESET |
 | Presentation/art/VFX | Read actual state and send commands, render event receipts, source/owner gates; no gameplay ownership |
 | Save/CI/Web | Single SimulationState, RuntimeOwner, SaveService, scheduler, exact evidence and canonical Web pipeline |
 
-Review directly affected dependencies before any proposal/write: producer→consumer, stock/ownership, actor/receipt, Save/replay, UI and affected tests. Cycles in dependency graph reflect real seams; not recursive mandatory whole-repo reading. Original scoped detail below remains preserved and binding where applicable, but latest explicit owner decisions routed by register supersede conflicts. Historical platform/FE-phase references are not current Web/release gates. EXP/Core/Boss/+25 LOCK, ECONOMY FREEZE, VFX HOLD. Design acceptance ≠ implemented ≠ verified earned or owner/Web.
+Review directly affected dependencies before any proposal/write: producer→consumer, stock/ownership, actor/receipt, Save/replay, UI and affected tests. Cycles in dependency graph reflect real seams; not recursive mandatory whole-repo reading. Original scoped detail below remains preserved and binding where applicable, but latest explicit owner decisions routed by register supersede conflicts. Historical platform/FE-phase references are not current Web/release gates. EXP/progression, economy/equipment +25 and non-combat LOCKs; Combat design RESET, ECONOMY FREEZE, VFX HOLD. Design acceptance ≠ implemented ≠ verified earned or owner/Web.
 <!-- TMB_MASTER_DESIGN_END -->
 
 ---
