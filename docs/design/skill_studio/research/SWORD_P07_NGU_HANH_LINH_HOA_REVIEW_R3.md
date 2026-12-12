@@ -16,3 +16,5 @@ If later implemented with approval: use indexed source cooldown + target-generat
 A (recommended): keep R2 Hỏa Thương/Phản Viêm/Tàn Hỏa and ordinary Ngũ Hành, leave new Mộc/Thủy reactions parked as optional research; review P07 and move to F08 only after explicit approval.
 B: retain one specific paid Mộc/Thủy reaction per P07 wound as R3 candidate, only after concrete producer cards and native implementation authorization.
 C: simplify P07 further to finite ordinary burn with special flames, no heal/release/elemental hooks. All remain OPEN; no decision inferred from performance concern. No implementation work.
+
+**PARKED — 2026-12-12 15:25 ICT.** Owner selects exact R2 at a8182fa3 and retains basic Ngũ Hành matchup only. All R3 additions remain unselected research, not implementation requirements.

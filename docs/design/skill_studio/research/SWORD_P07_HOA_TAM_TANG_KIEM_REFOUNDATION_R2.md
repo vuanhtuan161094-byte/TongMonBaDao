@@ -2,6 +2,8 @@
 2026-12-12 ICT | reviewed source 5b7305ab0f01624bd038e3e032b01048f4fe38dd | OPEN revised proposal, NOT OWNER_SELECTED.
 Owner 15:12 ICT: “Chọn C — Nghiên cứu sâu các cơ chế nội tại Hỏa đặc sắc từ nhiều game, đề xuất lại P07.” Reject recommendation of old repeated hit-count charge as too similar to P02/P04, not an owner acceptance of any new values. Prior P07 at5b7305ab is historical alternative; current recommended proposal this card. F07 exact selected unchanged, E/F01/P02/F03/P04/F05/F06/F07 and CG-D01–05 remain selected (8/29 including E), P12 direction only. Fee PARKED. No gameplay/data/Save/CI/economy/Studio/VFX/asset/main edits, no Codex Cloud.
 
+**OWNER_SELECTED — 2026-12-12 15:25 ICT, at a8182fa324d746aa388b95955c0cdc7861804ab0.** Owner explicitly: “Chọn A — Chốt P07-R2 tại a8182fa3, giữ Ngũ Hành khắc chế cơ bản, tạm gác phản ứng nguyên tố R3. Tiếp tục F08 Phi Kiếm Hồi Quang. Không code gameplay.” Exact R2 card selected; historical OPEN text below describes proposal before decision. CF02 FD06 1.25/.8 basic matchup retained; R3 PARKED, no elemental reaction engine or Mộc/Thủy hooks. Nine selected E/F01/P02/F03/P04/F05/F06/F07/P07; actual source/XP/Save/native/balance remain HOLD. F08 separate OPEN, fees PARKED. No runtime permission.
+
 ## Cross-game mechanics audit — retrieved 2026-12-12
 These are mechanic references, not copying numeric formulas, no assumption all live patches unchanged.
 |Game/source|Verified mechanic|Transferable idea / reason not to copy literally|
