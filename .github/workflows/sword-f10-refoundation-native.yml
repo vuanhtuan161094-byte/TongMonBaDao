@@ -4,6 +4,8 @@ on:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths:
       - 'godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/**'
+      - '!godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/r5/**'
+      - '!godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/r5_art/**'
       - 'tools/vfx/stage_f10_refoundation.py'
       - 'tools/vfx/check_f10_alpha_probe.py'
       - '.github/workflows/sword-f10-refoundation-native.yml'
