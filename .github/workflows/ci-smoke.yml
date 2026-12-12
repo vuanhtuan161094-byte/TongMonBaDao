@@ -38,6 +38,7 @@ on:
       - 'tools/art/original_world_factory/imperial_review.py'
       - 'tools/art/original_world_factory/render_field_v9_source.py'
       - 'tools/art/original_world_factory/redesign_vegetation_r1.py'
+      - 'tools/art/original_world_factory/extend_vegetation_r3.py'
       - 'tools/art/original_world_factory/complete_imperial_native_source.py'
       # Explicit single-skill Blender authoring input, not broad Labs triggers.
       - 'tools/vfx/studio_v2/imperial/masterpiece/render_masterpiece.py'
@@ -1165,6 +1166,75 @@ jobs:
         with:
           name: imperial-vegetation-r1-${{ github.sha }}
           path: ${{ runner.temp }}/veg-r1-result/
+          if-no-files-found: warn
+          retention-days: 14
+
+  imperial_vegetation_coverage:
+    name: Imperial VEG-R4 / exact CI396 source and remaining 17 scenery chunks
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[vegetation-coverage]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve exact CI396 VEG-R3 editable source and three accepted renders
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-vegetation-r1-a6ad1b7df8ae747a1d9de787e42dbe57af99d505
+          run-id: 48945076741
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/veg-r4-accepted
+      - name: Retrieve exact CI282 native geometry
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/veg-r4-native
+      - name: Retrieve exact CI285 scenery registration
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
+          run-id: 47791142987
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/veg-r4-living
+      - name: Bake exactly the missing 17 chunks, reuse 3 images byte-for-byte
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          ACCEPTED="$RUNNER_TEMP/veg-r4-accepted"
+          SOURCE="$ACCEPTED/TMB_IMPERIAL_VEGETATION_R1.blend"
+          echo "f9c744ddd6ec096740b8186b0ce62a242ede46071971f39387eb27a3e563b04d  $SOURCE" | sha256sum -c -
+          SCRIPT=tools/art/original_world_factory/extend_vegetation_r3.py
+          NATIVE="$RUNNER_TEMP/veg-r4-native"
+          LIVING="$RUNNER_TEMP/veg-r4-living"
+          OUT="$RUNNER_TEMP/veg-r4-result"
+          /usr/bin/python3 -m py_compile "$SCRIPT"
+          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --accepted "$ACCEPTED" --out "$OUT" --plan-only
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          RELEASE=https://download.blender.org/release/Blender5.0
+          ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+          DIR="$RUNNER_TEMP/tmb-veg-blender"
+          mkdir -p "$DIR"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
+          (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+          tar -xJf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
+          "$DIR/blender" --version | grep -Fx "Blender 5.0.1"
+          "$DIR/blender" -b "$SOURCE" -t 4 --python-exit-code 1 --python "$SCRIPT" -- --native "$NATIVE" --living "$LIVING" --accepted "$ACCEPTED" --out "$OUT"
+          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --accepted "$ACCEPTED" --out "$OUT" --verify
+          echo "f9c744ddd6ec096740b8186b0ce62a242ede46071971f39387eb27a3e563b04d  $SOURCE" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imperial-vegetation-coverage-${{ github.sha }}
+          path: ${{ runner.temp }}/veg-r4-result/
           if-no-files-found: warn
           retention-days: 14
 
