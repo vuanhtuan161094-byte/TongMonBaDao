@@ -18,6 +18,7 @@ var imperial_manifest_sha256 := ""
 var ready := false
 var status := "not_checked"
 var _attempted := false
+var _defer_decode := false
 var _sites: Dictionary = {}
 var _decor: Dictionary = {}
 var _materials: Dictionary = {}
@@ -38,10 +39,11 @@ static func projection_matches(pixel_scale: Variant, projection: Variant) -> boo
             return false
     return float(projection[0]) == 50.0 and float(projection[1]) == 26.0
 
-func load_all() -> bool:
+func load_all(defer_decode: bool = false) -> bool:
     if _attempted:
         return ready
     _attempted = true
+    _defer_decode = defer_decode
     if not FileAccess.file_exists(MANIFEST):
         return _reject("master_pack_absent")
     if FileAccess.get_sha256(MANIFEST) != MANIFEST_SHA:
@@ -92,7 +94,9 @@ func load_all() -> bool:
     if FileAccess.file_exists(IMPERIAL_MANIFEST):
         if not _apply_imperial(next_sites,next_decor):
             return _reject("imperial_runtime_pack_invalid")
-    # Retain every texture; CanvasItem only retains draw commands.
+    # Strict CI validation still decodes every accepted entry. The production
+    # native renderer registers metadata first, and retains only entries it
+    # actually asks for. Do not eagerly decode the unused V4 compatibility set.
     _sites = next_sites
     _decor = next_decor
     _materials = next_materials
@@ -173,23 +177,52 @@ func _load_entry(raw: Variant, expected_file: String, root_path: String = ROOT) 
         return {}
     if not ResourceLoader.exists(path,"Texture2D"):
         return {}
-    var tex := ResourceLoader.load(path) as Texture2D
-    if tex == null or tex.get_size() != size:
+    var entry: Dictionary={"path":path,"size":size,"anchor":anchor}
+    return entry if _defer_decode else _materialize(entry)
+
+func _materialize(row: Dictionary) -> Dictionary:
+    if row.is_empty():
         return {}
-    return {"texture":tex,"anchor":anchor}
+    if row.has("texture"):
+        return row
+    var path:=str(row["path"])
+    var tex:=ResourceLoader.load(path,"Texture2D") as Texture2D
+    if tex==null or tex.get_size()!=Vector2(row["size"]):
+        push_error("MAP01 MASTER texture dimension/load mismatch: "+path)
+        return {}
+    row["texture"]=tex
+    return row
 
 func entry_for_site(kind: String,view: String) -> Dictionary:
     if not ready:
         return {}
     var pair: Dictionary = _sites.get(kind,{})
-    return pair.get(view,{})
+    return _materialize(pair.get(view,{}))
 
 func entry_for_decor(kind: String) -> Dictionary:
-    return _decor.get(kind,{}) if ready else {}
+    return _materialize(_decor.get(kind,{})) if ready else {}
 
 func material_texture(kind: String) -> Texture2D:
-    var row: Dictionary = _materials.get(kind,{})
-    return row.get("texture") as Texture2D if ready else null
+    var row: Dictionary = _materialize(_materials.get(kind,{})) if ready else {}
+    return row.get("texture") as Texture2D
+
+func resident_texture_stats() -> Dictionary:
+    var entries: Array=[]
+    for pair: Dictionary in _sites.values():
+        entries.append_array(pair.values())
+    entries.append_array(_decor.values())
+    entries.append_array(_materials.values())
+    var resident:=0
+    var bytes:=0
+    var seen: Dictionary={}
+    for row: Dictionary in entries:
+        var tex:=row.get("texture") as Texture2D
+        if tex==null or seen.has(tex.get_instance_id()):
+            continue
+        seen[tex.get_instance_id()]=true
+        resident+=1
+        bytes+=tex.get_width()*tex.get_height()*4
+    return {"registered":entries.size(),"resident":resident,"rgba_bytes":bytes,"lazy":_defer_decode}
 
 func draw_site(world: Node2D,at: Vector2,kind: String,view: String,tint: Color = Color.WHITE) -> bool:
     var row := entry_for_site(kind,view)

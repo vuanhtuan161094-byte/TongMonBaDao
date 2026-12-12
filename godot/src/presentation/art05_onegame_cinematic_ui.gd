@@ -10,6 +10,7 @@ const IMPERIAL_UI02_LIVE = preload("res://src/presentation/uiux/imperial_ui02_li
 const IMPERIAL_UI02_ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
 var _imperial_ui02_live := IMPERIAL_UI02_LIVE.new()
 var _imperial_ui02_env: Node2D
+var _imperial_ui02_env_clip: Control
 var _imperial_ui02_env_elapsed := 0.0
 const ART05_GOLD := Color("c9b88f")
 const MAP01_HUD_TOP = preload("res://art/onegame_world_r2/map01_hud_top.svg")
@@ -3102,21 +3103,49 @@ func _process(delta: float) -> void:
     super._process(delta)
     if not runtime_ready or not is_inside_tree():
         return
+    # Keep the approved animated environmental layer above the retained
+    # native terrain and below the original actor/UI overlay. It uses the
+    # SAME actual camera transform and viewport clip, not a new map.
+    # A changing petal or water phase must not request a redraw of 10k+
+    # static world primitives in the native SubViewport.
+    var permitted := _native_map_active() and not production_underlay_frozen and not _pve_hunt_overlay_is_open() and not _popup_is_open() and not _art05_facility_modal_open() and not _building_operation_is_open()
+    if permitted and _imperial_ui02_env == null and iso_view_container!=null and iso_viewport!=null:
+        _imperial_ui02_env_clip=Control.new()
+        _imperial_ui02_env_clip.name="ImperialNativeEnvironmentClip"
+        _imperial_ui02_env_clip.mouse_filter=Control.MOUSE_FILTER_IGNORE
+        _imperial_ui02_env_clip.clip_contents=true
+        _imperial_ui02_env_clip.position=iso_view_container.position
+        _imperial_ui02_env_clip.size=iso_view_container.size
+        _imperial_ui02_env_clip.z_index=iso_view_container.z_index
+        add_child(_imperial_ui02_env_clip)
+        move_child(_imperial_ui02_env_clip,iso_view_container.get_index()+1)
+        _imperial_ui02_env=IMPERIAL_UI02_ENV.new()
+        _imperial_ui02_env.name="ImperialUI02NativeEnvironment"
+        _imperial_ui02_env_clip.add_child(_imperial_ui02_env)
+        _imperial_ui02_env.call("configure",iso_world.imperial_space)
+    if _imperial_ui02_env == null or iso_world == null or iso_viewport == null:
+        return
+    _imperial_ui02_env_clip.visible=permitted
+    # The previous child inherited the SubViewport canvas transform.
+    # Apply that exact transform in the screen-space clipped parent.
+    var camera_transform:=iso_world.get_canvas_transform()
+    if not _imperial_ui02_env.transform.is_equal_approx(camera_transform):
+        _imperial_ui02_env.transform=camera_transform
     _imperial_ui02_env_elapsed += delta
     if _imperial_ui02_env_elapsed < 0.125:
         return
     var elapsed := _imperial_ui02_env_elapsed
     _imperial_ui02_env_elapsed = 0.0
-    var permitted := _native_map_active() and not production_underlay_frozen and not _pve_hunt_overlay_is_open() and not _popup_is_open() and not _art05_facility_modal_open() and not _building_operation_is_open()
-    if permitted and _imperial_ui02_env == null:
-        _imperial_ui02_env = IMPERIAL_UI02_ENV.new()
-        _imperial_ui02_env.name = "ImperialUI02NativeEnvironment"
-        iso_world.add_child(_imperial_ui02_env)
-        _imperial_ui02_env.call("configure",iso_world.imperial_space)
-    if _imperial_ui02_env == null or iso_world == null or iso_viewport == null:
-        return
-    if bool(_imperial_ui02_env.call("sync",iso_world.camera,Vector2(iso_viewport.size),elapsed,permitted)) and not production_underlay_frozen:
-        iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+    var probe:=runtime_perf_probe_enabled and _native_map_active()
+    var started:=Time.get_ticks_usec() if probe else 0
+    var dirty:=bool(_imperial_ui02_env.call("sync",iso_world.camera,Vector2(iso_viewport.size),elapsed,permitted))
+    if probe:
+        _native_perf_add("environment_sync_calls",1)
+        _native_perf_add("environment_sync_usec",Time.get_ticks_usec()-started)
+        if dirty:
+            _native_perf_add("environment_dirty_events",1)
+    # No UPDATE_ONCE here. Camera, placement, and actual production art
+    # still invalidate the original map via the existing canonical paths.
 
 # CanvasItem z_index changes rendering, not Control input order. A map
 # shortcut added after the popup used to intercept real clicks on profiles.

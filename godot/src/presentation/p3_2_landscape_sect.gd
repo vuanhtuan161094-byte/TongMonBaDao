@@ -10572,6 +10572,8 @@ func _process(_delta: float) -> void:
                 performance_hunt_refresh_usec_total += refresh_elapsed_usec
                 performance_hunt_refresh_usec_max = maxi(performance_hunt_refresh_usec_max,refresh_elapsed_usec)
         return
+    var native_probe:=runtime_perf_probe_enabled and _native_map_active()
+    var native_process_started:=Time.get_ticks_usec() if native_probe else 0
     npc_motion_elapsed += _delta
     if npc_motion_elapsed >= 0.5:
         npc_motion_elapsed = 0.0
@@ -10580,10 +10582,13 @@ func _process(_delta: float) -> void:
     if npc_ambient_elapsed >= npc_ambient_delay:
         npc_ambient_elapsed = 0.0
         _show_next_idle_ambient_line()
+    var camera_started:=Time.get_ticks_usec() if native_probe else 0
     var following_motion:=_update_native_follow()
     if iso_world != null:
         if iso_world.set_legacy_transform(map_layer.scale.x,map_layer.position):
             iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+            if native_probe:
+                _native_perf_add("camera_update_requests",1)
             # Panning/zooming changes this transform every rendered frame.
             # Move the at-most-four cached cues cheaply, then rescan producer
             # state once after the camera movement settles.
@@ -10592,7 +10597,12 @@ func _process(_delta: float) -> void:
             map_worksite_refresh_elapsed = 0.0
             # Actor culling/materialization is throttled below; do not scan a
             # large roster on every camera tween/pan frame.
+    if native_probe:
+        _native_perf_add("camera_usec",Time.get_ticks_usec()-camera_started)
+    var cue_started:=Time.get_ticks_usec() if native_probe else 0
     _refresh_living_cue_positions()
+    if native_probe:
+        _native_perf_add("cue_usec",Time.get_ticks_usec()-cue_started)
     # Keep culling responsive while dragging/tweening; when the map is idle,
     # sync from the canonical tick already refreshes actors immediately.
     # Avoid rebuilding/sorting the visible actor pool eight times per second
@@ -10604,7 +10614,11 @@ func _process(_delta: float) -> void:
     var actor_visibility_interval := 0.12 if camera_moving else 0.40
     if actor_visibility_refresh_elapsed >= actor_visibility_interval:
         actor_visibility_refresh_elapsed = 0.0
+        var cull_started:=Time.get_ticks_usec() if native_probe else 0
         _refresh_world_actor_visibility()
+        if native_probe:
+            _native_perf_add("cull_calls",1)
+            _native_perf_add("cull_usec",Time.get_ticks_usec()-cull_started)
         # The actor's projected ground tile can change while a planned
         # Residence lot is selected. Keep the displayed button/label aligned
         # with the transaction guard without rebuilding UI every frame.
@@ -10625,6 +10639,12 @@ func _process(_delta: float) -> void:
                 _refresh_map_worksite_cues()
     # The full-screen hunt path above already owns its one-second refresh.
     # Hidden B3 modals should not poll and rebuild presentation in production.
+    if native_probe:
+        _native_perf_add("native_frame_calls",1)
+        _native_perf_add("native_frame_usec",Time.get_ticks_usec()-native_process_started)
+
+func _native_perf_add(key: String,amount: int) -> void:
+    runtime_perf_probe_totals[key]=int(runtime_perf_probe_totals.get(key,0))+amount
 
 func _open_raw_frame_log() -> void:
     var path := OS.get_environment(RAW_FRAME_LOG_ENV)

@@ -283,6 +283,17 @@ var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
 var field_v9 := preload("res://src/presentation/p3/map01_field_v9.gd").new()
 var imperial_native_textures: Dictionary = {}
+# A bounded grace cache for original native textures, separate from VEG-R4.
+# Never evict current draw resources; keep up to 32 MiB of older resources.
+const NATIVE_BASE_GRACE_BYTES := 32*1024*1024
+var _native_base_epoch := 0
+var _native_base_touched: Dictionary = {}
+var _native_base_sizes: Dictionary = {}
+var _native_base_visible_bytes := 0
+var _native_base_retained_bytes := 0
+var _native_base_evictions := 0
+var _native_base_loads := 0
+var _native_static_draw_count := 0
 const ENV_R1_ROOT := "res://art/map01/imperial_native/"
 const ENV_R1_BUDGET := 112 * 1024 * 1024
 var _env_r1_checked := false
@@ -836,7 +847,7 @@ func _load_verified_source_art() -> void:
     decoration_items_by_chunk.clear()
     master_road_meshes.clear()
     if _master_required():
-        if master_art.load_all():
+        if master_art.load_all(true):
             _load_master_perimeter()
             terrain_overlays_by_chunk.clear()
             road_overlays_by_chunk.clear()
@@ -3710,8 +3721,49 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
 
 func _native_texture(path: String) -> Texture2D:
     if not imperial_native_textures.has(path):
-        imperial_native_textures[path]=ResourceLoader.load(path,"Texture2D") if ResourceLoader.exists(path,"Texture2D") else null
+        var tex:=ResourceLoader.load(path,"Texture2D") as Texture2D if ResourceLoader.exists(path,"Texture2D") else null
+        imperial_native_textures[path]=tex
+        if tex!=null:
+            _native_base_sizes[path]=tex.get_width()*tex.get_height()*4
+            _native_base_loads+=1
+    _native_base_touched[path]=_native_base_epoch
     return imperial_native_textures[path] as Texture2D
+
+func _trim_native_base_cache() -> void:
+    _native_base_visible_bytes=0
+    _native_base_retained_bytes=0
+    var grace:=0
+    var inactive: Array[Dictionary]=[]
+    for key in imperial_native_textures:
+        var bytes:=int(_native_base_sizes.get(key,0))
+        _native_base_retained_bytes+=bytes
+        var epoch:=int(_native_base_touched.get(key,-1))
+        if epoch==_native_base_epoch:
+            _native_base_visible_bytes+=bytes
+        else:
+            inactive.append({"path":str(key),"epoch":epoch,"bytes":bytes})
+            grace+=bytes
+    inactive.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
+        if int(a["epoch"])==int(b["epoch"]):
+            return str(a["path"])<str(b["path"])
+        return int(a["epoch"])<int(b["epoch"]))
+    for row: Dictionary in inactive:
+        if grace<=NATIVE_BASE_GRACE_BYTES:
+            break
+        var path:=str(row["path"])
+        var bytes:=int(row["bytes"])
+        imperial_native_textures.erase(path)
+        _native_base_sizes.erase(path)
+        _native_base_touched.erase(path)
+        grace-=bytes
+        _native_base_retained_bytes-=bytes
+        _native_base_evictions+=1
+
+func native_static_cache_stats() -> Dictionary:
+    return {"static_draws":_native_static_draw_count,"base_visible_bytes":_native_base_visible_bytes,
+        "base_retained_bytes":_native_base_retained_bytes,"base_grace_budget":NATIVE_BASE_GRACE_BYTES,
+        "base_entries":imperial_native_textures.size(),"base_loads":_native_base_loads,"base_evictions":_native_base_evictions,
+        "master":master_art.resident_texture_stats()}
 
 # Whole-image close-view LOD. Logical rectangles, pick masks, route
 # anchors, facility icons and fixed source regions retain canonical data.
@@ -4010,6 +4062,8 @@ func _refresh_native_annex_road(state: SimulationState) -> void:
 func _draw_native_view() -> void:
     if camera==null:
         return
+    _native_base_epoch+=1
+    _native_static_draw_count+=1
     _env_r1_used.clear()
     _env_r1_bytes=0
     _veg_r4_used.clear()
@@ -4067,6 +4121,7 @@ func _draw_native_view() -> void:
         else:
             missing_art+=1
     _draw_placement_preview()
+    _trim_native_base_cache()
     var used := _env_r1_used.keys()
     used.sort()
     var vegetation_low: Array[String]=[]
@@ -4087,7 +4142,7 @@ func _draw_native_view() -> void:
         "missing":_veg_r4_failures.duplicate(),"detail_cache_bytes":_detail_loaded_bytes,
         "low_loaded_bytes":_veg_r4_low_loaded_bytes,"annex_loaded_bytes":_veg_r4_annex_loaded_bytes,
         "reserve_bytes":_veg_r4_reserved_bytes,"cache_bytes":_detail_loaded_bytes+_veg_r4_low_loaded_bytes+_veg_r4_annex_loaded_bytes,
-        "budget":ENV_R1_BUDGET}
+        "budget":ENV_R1_BUDGET,"static_cache":native_static_cache_stats()}
     if _env_r1_active or not _veg_r4_variants.is_empty():
         var signature:=JSON.stringify(_native_lod_receipt)
         if signature!=_env_r1_last_receipt:

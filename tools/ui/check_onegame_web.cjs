@@ -108,6 +108,12 @@ function disciplePanelDelta(a,b){
    if(!samples.length)throw Error('Actual Godot FPS sample missing at '+target);
    const last=samples.at(-1);
    result.perf_by_zoom[String(Math.round(target*100))]={godot:last,wall,sample_count:samples.length,scope:'Chromium SwiftShader; actual camera; not hardware GPU'};
+   const cache=last.native_texture_lod?.static_cache;
+   if(vegR4&&cache){
+     const baseGrace=cache.base_retained_bytes-cache.base_visible_bytes;
+     if(baseGrace>cache.base_grace_budget||!cache.master?.lazy||cache.master.resident>cache.master.registered)
+       throw Error('Native original texture grace cache violation at '+target+': '+JSON.stringify(cache));
+   }
    if(vegR4){const lod=last.native_texture_lod;if(!lod||lod.veg_groups!==20||lod.cache_bytes>lod.budget||lod.reserve_bytes+lod.detail_cache_bytes>lod.budget||lod.missing.length)throw Error('VEG-R4 LOD budget/pack failure at '+target+': '+JSON.stringify(lod));}
  }
  await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
