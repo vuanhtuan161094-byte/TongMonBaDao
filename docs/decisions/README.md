@@ -113,3 +113,7 @@ Owner selects B focused F08-R2 after d61234a3, clarifies normal attack and no we
 
 ### Owner 15:50 ICT — P09 traditional evasion redesign direction
 Owner selects A after 1b524f44, asks traditional passive and pros/cons, no approval or gameplay. [P09 R2 OPEN](../design/skill_studio/research/SWORD_P09_LUU_ANH_KIEM_BO_STANDARD_CARD.md) supersedes historical R1 proposal: conditional direct paid contact evasion 15→20/20→25/25→30%, no CD, occupation, displacement, no extra proc or general accuracy stat. Executed 1875 arithmetic mitigation/share profiles, 72 binomial probability checks (distributions), 6912 synthetic contact/admission and root/phase/generation dedup profiles; 63084 invariant assertions, zero failures. Synthetic flags and deterministic uniform samples are not native stochastic RNG, damage settlement, CC, gear, Save, actual hit-rate or performance verification. Ten prior skills and CG retained; P07 R3 and fees PARKED. No gameplay/Save/CI/economy/assets/main edits.
+
+
+### Owner 15:56 ICT — P09 no movement, richer passive review
+Owner clarifies stationary dodge and dissatisfaction with scalar-only P09. [R3 Liên Ảnh review](../design/skill_studio/research/SWORD_P09_LIEN_ANH_REVIEW_R3.md) proposed alternative; R2 canonical OPEN unchanged, ten selected unchanged. No R3 approval. 75 analytic rate/level profiles and 192 abstract event-right flag combinations, 1260 invariant assertions, zero failures. No stochastic runtime, actual hit rates, performance or Save tests. No gameplay/Save/CI/economy/main.
