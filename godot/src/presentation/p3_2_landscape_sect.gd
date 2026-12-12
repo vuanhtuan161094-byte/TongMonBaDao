@@ -1359,6 +1359,7 @@ func _report_native_premium_actor(key: String) -> void:
     proof["disciple"]=key
     proof["zoom"]=map_layer.scale.x
     proof["surface_detail"]=iso_world.native_premium_surface_active()
+    proof["surface_policy"]=iso_world.native_premium_surface_policy()
     proof["contact_shadow"]=actor.native_contact_shadow
     print("MAP01 NATIVE PREMIUM REGISTRATION "+JSON.stringify(proof))
 

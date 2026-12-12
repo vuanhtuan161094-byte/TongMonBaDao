@@ -177,7 +177,7 @@ function disciplePanelDelta(a,b){
      result.screens.push({screen:'00-web-follow',...stats(following)});
      if(!result.native_follow_events.slice(followStart).some(t=>/START disciple=\s*\S+/.test(t)))throw Error('Native follow physical click did not select a visible disciple');
      const premium=result.native_premium_registration.slice(premiumStart).at(-1);
-     if(!premium||!premium.surface_detail||!premium.contact_shadow||Math.abs(premium.zoom-2.4)>1e-6)
+     if(!premium||!premium.surface_detail||premium.surface_policy!=='R1_GRASS_STONE_WOOD_V2'||!premium.contact_shadow||Math.abs(premium.zoom-2.4)>1e-6)
        throw Error('Native premium close-view runtime registration missing: '+JSON.stringify(premium));
      if(premium.kind==='authored_sprite'){
        if(!premium.imported?.every(v=>v>0)||!premium.authored?.every(v=>v>0)||

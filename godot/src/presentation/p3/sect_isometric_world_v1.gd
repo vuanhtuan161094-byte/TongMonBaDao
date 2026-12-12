@@ -284,7 +284,10 @@ var imperial_living_bindings: Dictionary = {}
 var field_v9 := preload("res://src/presentation/p3/map01_field_v9.gd").new()
 var imperial_native_textures: Dictionary = {}
 const NATIVE_PREMIUM_SHADER = preload("res://art/onegame_world_r2/native_premium_surface.gdshader")
-const NATIVE_PREMIUM_GRAIN = preload("res://art/onegame_world_r2/terrain_grain.svg")
+const NATIVE_PREMIUM_GRASS = preload("res://art/onegame_world_r2/native_detail_grass.svg")
+const NATIVE_PREMIUM_STONE = preload("res://art/onegame_world_r2/native_detail_stone.svg")
+const NATIVE_PREMIUM_WOOD = preload("res://art/onegame_world_r2/native_detail_wood.svg")
+const NATIVE_PREMIUM_SURFACE_POLICY := "R1_GRASS_STONE_WOOD_V2"
 var _native_premium_surface: ShaderMaterial
 const IMPERIAL_NATIVE_MIN_ZOOM := 0.025
 const IMPERIAL_NATIVE_MAX_ZOOM := 2.40
@@ -1524,6 +1527,11 @@ func set_legacy_transform(zoom: float, legacy_position: Vector2) -> bool:
 func native_premium_surface_active() -> bool:
     return _native_premium_surface!=null and material==_native_premium_surface
 
+func native_premium_surface_policy() -> String:
+    if not native_premium_surface_active():
+        return "OFF"
+    return NATIVE_PREMIUM_SURFACE_POLICY
+
 func _sync_native_premium_surface() -> void:
     if not imperial_native_active or pve_landscape or camera==null or camera.zoom.x<=0.72:
         if native_premium_surface_active():
@@ -1534,7 +1542,9 @@ func _sync_native_premium_surface() -> void:
     if _native_premium_surface==null:
         _native_premium_surface=ShaderMaterial.new()
         _native_premium_surface.shader=NATIVE_PREMIUM_SHADER
-        _native_premium_surface.set_shader_parameter("surface_grain",NATIVE_PREMIUM_GRAIN)
+        _native_premium_surface.set_shader_parameter("grass_detail",NATIVE_PREMIUM_GRASS)
+        _native_premium_surface.set_shader_parameter("stone_detail",NATIVE_PREMIUM_STONE)
+        _native_premium_surface.set_shader_parameter("wood_detail",NATIVE_PREMIUM_WOOD)
     _native_premium_surface.set_shader_parameter("close_strength",smoothstep(0.72,2.40,camera.zoom.x))
     if material!=_native_premium_surface:
         material=_native_premium_surface
