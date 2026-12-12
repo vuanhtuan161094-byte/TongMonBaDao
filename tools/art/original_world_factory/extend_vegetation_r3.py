@@ -4,6 +4,9 @@ Only render the remaining 17 registered scenery groups. No source rebuild,
 geometry modification, runtime activation or edits to canonical assets."""
 import argparse, math, shutil, sys
 from pathlib import Path
+# Blender --python does not automatically add the script directory to sys.path.
+# Import the exact sibling source from the checked-out commit, not a global module.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from redesign_vegetation_r1 import (
     SOURCE,GEOMETRY,LIVING,SCHEMA,CROPS,inputs,sha,load,dump,geometry_digest,limits,
 )
