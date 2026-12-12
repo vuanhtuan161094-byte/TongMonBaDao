@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VEG-R1: editable vegetation derivative of the exact CI272 R1 source.
+"""VEG-R3: new botanical topology, editable derivative of exact CI272 R1.
 No changes to source file, placements, architecture, terrain, routes or runtime.
 Actual mesh reconstruction, followed by native-camera scenery chunk renders."""
 import argparse,array,hashlib,json,math,random,sys
@@ -46,285 +46,273 @@ def geometry_digest(objects,include_materials=True):
             h.update(str([m.name if m else None for m in me.materials]).encode())
             h.update(str([p.material_index for p in me.polygons]).encode())
     return h.hexdigest()
-def parts(mesh):
-    parent=list(range(len(mesh.vertices)))
-    def root(i):
-        while parent[i]!=i:
-            parent[i]=parent[parent[i]];i=parent[i]
-        return i
-    for e in mesh.edges:
-        a,b=e.vertices;parent[root(a)]=root(b)
-    groups={}
-    for i in range(len(parent)):groups.setdefault(root(i),[[],[]])[0].append(i)
-    for f in mesh.polygons:groups[root(f.vertices[0])][1].append(f)
-    return [v for v in groups.values() if v[1]]
 def limits(coords):
     return ([min(v[j] for v in coords) for j in range(3)],
             [max(v[j] for v in coords) for j in range(3)],
             max(math.hypot(v[0],v[1]) for v in coords))
-def constrain(v,lo,hi,rad):
-    # Box/radius are both convex. Contract toward the nearest point in
-    # the box if the point is outside the approved horizontal footprint.
-    q=[min(hi[j],max(lo[j],v[j])) for j in range(3)]
-    r=math.hypot(q[0],q[1])
-    if r>rad:
-        anchor=[min(hi[j],max(lo[j],0)) for j in range(2)]
-        assert math.hypot(*anchor)<=rad+1e-7
-        low,high=0.,1.
-        for _ in range(32):
-            mid=(low+high)*.5
-            trial=[anchor[j]+(q[j]-anchor[j])*mid for j in range(2)]
-            if math.hypot(*trial)<=rad:low=mid
-            else:high=mid
-        q[:2]=[anchor[j]+(q[j]-anchor[j])*low for j in range(2)]
-    return q
-def classify(kind,name):
-    name=name.lower()
-    if kind in {"pine","gold","blossom","white","willow"}:
-        if "canopy volumes" in name:return "canopy"
-        if "canopy highlights" in name:return "crown"
-        if "trailing foliage" in name:return "trailing"
-    if kind=="bamboo" and "leaf clusters" in name:return "bamboo"
-    if kind=="shrub" and "understory" in name:return "shrub"
-    if kind=="reed" and "riverbank reeds" in name:return "reed"
-    if kind=="lotus" and "lotus petals" in name:return "petal"
-    if kind=="lotus" and "floating leaf" in name:return "lotus_leaf"
-    if kind=="rock" and "scholar stone" in name:return "stone"
-    if kind=="rock" and "moss pockets" in name:return "moss"
-    return ""
-def palette(bpy,old,role,cache):
-    key=(old.name,role)
-    if key in cache:return cache[key]
-    node=next((n for n in old.node_tree.nodes if n.type=="BSDF_PRINCIPLED"),None) if old.use_nodes else None
-    color=tuple(node.inputs["Base Color"].default_value if node else old.diffuse_color)
-    mats=[]
-    # Lower contrast between adjacent leaves; reserve stronger relief for
-    # stone and bark rather than making the canopy look like sharp facets.
-    for idx,mul in enumerate((.85,1.0,1.10)):
-        m=bpy.data.materials.new("VEG_R1_"+role+"_"+old.name+"_"+str(idx));m.use_nodes=True
-        p=m.node_tree.nodes.get("Principled BSDF")
-        c=tuple(min(1,max(.002,x*mul)) for x in color[:3])+(1,)
-        m.diffuse_color=c;p.inputs["Base Color"].default_value=c;p.inputs["Roughness"].default_value=.83
-        if role in {"bark","stone","lotus_leaf","canopy","crown","trailing","bamboo","shrub"}:
-            n,l=m.node_tree.nodes,m.node_tree.links
-            tc=n.new("ShaderNodeTexCoord");stretch=n.new("ShaderNodeVectorMath");stretch.operation="MULTIPLY"
-            stretch.inputs[1].default_value=(6,6,.32) if role=="bark" else (1.4,1.4,3.2) if role=="stone" else (3,3,.2) if role=="lotus_leaf" else (1.4,1.4,2.1)
-            l.new(tc.outputs["Object"],stretch.inputs[0])
-            noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=5.5;noise.inputs["Detail"].default_value=3;l.new(stretch.outputs["Vector"],noise.inputs["Vector"])
-            bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.21 if role in {"bark","stone","lotus_leaf"} else .08;bump.inputs["Distance"].default_value=.025 if role in {"bark","stone","lotus_leaf"} else .009;l.new(noise.outputs["Fac"],bump.inputs["Height"]);l.new(bump.outputs["Normal"],p.inputs["Normal"])
-            ramp=n.new("ShaderNodeValToRGB");ramp.color_ramp.elements[0].position=.15;ramp.color_ramp.elements[0].color=tuple(x*.73 for x in c[:3])+(1,);ramp.color_ramp.elements[1].position=.85;ramp.color_ramp.elements[1].color=c;l.new(noise.outputs["Fac"],ramp.inputs[0]);l.new(ramp.outputs["Color"],p.inputs["Base Color"])
-        mats.append(m)
-    cache[key]=mats;return mats
-def rebuild(bpy,ob,kind,role,rng,cache):
-    """Replace smooth ellipsoid masses with angular cores and folded leaf
-    meshes, constrained to each original connected component envelope."""
-    old=ob.data;coords=[tuple(v.co) for v in old.vertices]
-    # All geometry targets are authored in template coordinates.
-    assert max(abs(ob.matrix_world[i][j]-(1 if i==j else 0)) for i in range(4) for j in range(4))<1e-5,ob.name
-    verts=[];faces=[];indices=[]
-    mats=palette(bpy,old.materials[0],role,cache)
-    def face(ids,shade):
+
+# R3: entirely new indexed meshes, fitted only to old physical envelopes.
+def add(a,b):return tuple(x+y for x,y in zip(a,b))
+def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+def mul(v,s):return tuple(x*s for x in v)
+def lerp(a,b,t):return add(a,mul(sub(b,a),t))
+def cross(a,b):return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+def length(v):return math.sqrt(sum(x*x for x in v))
+def norm(v):
+    q=length(v)
+    return mul(v,1/q) if q>1e-10 else (0,0,1)
+def radial(a,r,z):return (math.cos(a)*r,math.sin(a)*r,z)
+def bezier(a,b,c,d,t):
+    u=1-t
+    return tuple(u*u*u*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t*t*t*d[i] for i in range(3))
+def curve(a,b,c,d,n=7):return [bezier(a,b,c,d,i/(n-1)) for i in range(n)]
+
+PALETTES={
+    "pine":((.028,.105,.048),(.075,.195,.082),(.16,.32,.12)),
+    "gold":((.35,.16,.025),(.58,.32,.045),(.78,.52,.10)),
+    "blossom":((.29,.075,.115),(.55,.20,.29),(.83,.40,.49)),
+    "white":((.38,.41,.30),(.73,.74,.58),(.91,.87,.72)),
+    "willow":((.047,.16,.042),(.15,.32,.072),(.32,.49,.14)),
+    "bamboo":((.036,.16,.055),(.10,.30,.10),(.26,.46,.15)),
+    "shrub":((.024,.13,.063),(.07,.25,.095),(.18,.40,.16)),
+    "reed":((.11,.23,.050),(.25,.39,.10),(.43,.56,.18)),
+    "lotus":((.032,.20,.12),(.10,.36,.20),(.23,.49,.26)),
+    "rock":((.15,.20,.175),(.26,.31,.255),(.39,.42,.35))}
+WOOD=((.095,.047,.026),(.18,.094,.043),(.27,.15,.075))
+MOSS=((.046,.13,.034),(.12,.23,.060),(.24,.35,.115))
+PETAL=((.38,.08,.15),(.73,.25,.36),(.92,.57,.58))
+BAMBOO=((.10,.22,.055),(.23,.38,.09),(.40,.54,.18))
+GOLD=((.36,.16,.022),(.61,.34,.065),(.90,.60,.15))
+
+class Botanical:
+    def __init__(self,kind,variant):
+        self.kind=kind;self.rng=random.Random(seed("botanical_r3_"+kind+"_"+str(variant)))
+        self.verts=[];self.faces=[];self.shades=[]
+        self.colors=tuple(PALETTES[kind])+WOOD+MOSS+PETAL+BAMBOO+GOLD
+        self.stats={"stems":0,"branches":0,"leaves":0,"flowers":0,"rocks":0}
+    def v(self,p):
+        assert all(math.isfinite(x) for x in p)
+        self.verts.append(tuple(p));return len(self.verts)-1
+    def f(self,ids,shade):
         if len(set(ids))<3:return
-        # Bound projection may collapse a blade tip. Reject zero-area
-        # triangles explicitly before handing topology to Blender.
-        origin=verts[ids[0]]
-        area=0.
-        for j in range(1,len(ids)-1):
-            u=[verts[ids[j]][i]-origin[i] for i in range(3)]
-            v=[verts[ids[j+1]][i]-origin[i] for i in range(3)]
-            c=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
-            area+=math.sqrt(sum(x*x for x in c))*.5
-        if area>1e-10:faces.append(tuple(ids));indices.append(shade)
-    def add(v):verts.append(tuple(v));return len(verts)-1
-    def blade(base,tip,angle,width,relief,lo,hi,rad,shade,round_tip=False):
-        # Curved, multi-section, shallow-ridged leaves/petals. No single
-        # four-triangle spike. Consistent winding and smooth normals.
-        left=(-math.sin(angle),math.cos(angle),0.)
-        def point(t,side,profile):
-            q=[base[j]+(tip[j]-base[j])*t for j in range(3)]
-            q[0]+=left[0]*side*width[0]*profile
-            q[1]+=left[1]*side*width[1]*profile
-            q[2]+=math.sin(math.pi*t)*relief*(1 if side==0 else .28)
-            return add(constrain(q,lo,hi,rad))
-        start=point(0,0,0);end=point(1,0,0)
-        rings=[]
-        for t,profile in ((.22,.65),(.49,1.),(.76,.92 if round_tip else .62),(.91,.56 if round_tip else .28)):
-            rings.append([point(t,-1,profile),point(t,0,profile),point(t,1,profile)])
-        face([start,rings[0][1],rings[0][0]],shade)
-        face([start,rings[0][2],rings[0][1]],shade)
+        p=self.verts[ids[0]]
+        area=sum(length(cross(sub(self.verts[ids[i]],p),sub(self.verts[ids[i+1]],p))) for i in range(1,len(ids)-1))
+        if area>1e-10:self.faces.append(tuple(ids));self.shades.append(shade)
+    def tube(self,points,r0,r1,base=3,sides=9):
+        rows=[];prior=None
+        for i,p in enumerate(points):
+            t=i/(len(points)-1)
+            tangent=norm(sub(points[min(i+1,len(points)-1)],points[max(i-1,0)]))
+            u=norm(cross(tangent,(0,0,1))) if prior is None else norm(sub(prior,mul(tangent,sum(a*b for a,b in zip(prior,tangent)))))
+            if abs(sum(a*b for a,b in zip(u,tangent)))>.99:u=norm(cross(tangent,(0,1,0)))
+            v=norm(cross(tangent,u));prior=u
+            radius=r0*(1-t)**1.15+r1*t
+            rows.append([self.v(add(p,mul(add(mul(u,math.cos(j*2*math.pi/sides)),mul(v,math.sin(j*2*math.pi/sides))),radius*(1+.045*math.sin(j*2*math.pi/sides+i*.3))))) for j in range(sides)])
+        self.f(list(reversed(rows[0])),base)
+        for a,b in zip(rows,rows[1:]):
+            for j in range(sides):
+                shade=base+int(j in (1,2,3,4))+int(j in (2,3))
+                self.f((a[j],a[(j+1)%sides],b[(j+1)%sides],b[j]),shade)
+        self.f(rows[-1],base+1);self.stats["stems"]+=1
+    def leaf(self,base,tip,width,camber,shade,rounded=False):
+        d=norm(sub(tip,base));side=norm(cross(d,(0,0,1)))
+        if abs(d[2])>.96:side=norm(cross(d,(0,1,0)))
+        normal=norm(cross(side,d));normal=mul(normal,-1) if normal[2]<0 else normal
+        start=self.v(base);rings=[]
+        for t,w in ((.18,.52),(.40,.96),(.65,1 if rounded else .80),(.84,.72 if rounded else .43)):
+            p=add(lerp(base,tip,t),mul(normal,camber*math.sin(math.pi*t)))
+            rings.append([self.v(add(add(p,mul(side,s*width*w)),mul(normal,-abs(s)*camber*.33))) for s in (-1,0,1)])
+        end=self.v(tip)
+        self.f((start,rings[0][0],rings[0][1]),shade);self.f((start,rings[0][1],rings[0][2]),shade)
         for a,b in zip(rings,rings[1:]):
-            for j in range(2):
-                face([a[j],a[j+1],b[j+1],b[j]],shade)
-        face([rings[-1][0],rings[-1][1],end],shade)
-        face([rings[-1][1],rings[-1][2],end],shade)
-    for ids,polys in parts(old):
-        points=[coords[i] for i in ids];lo,hi,rad=limits(points)
-        center=[(x+y)/2 for x,y in zip(lo,hi)]
-        rr=[max(1e-6,(y-x)/2) for x,y in zip(lo,hi)]
-        # Shared-edge stone subdivision; preserve the external envelope.
-        # Gentle continuous surface relief rather than an inward pyramid
-        # on each old triangle. Material texture supplies geological grain.
-        if role=="stone":
-            remap={i:add(coords[i]) for i in ids};edges={}
-            def midpoint(i,j):
-                key=tuple(sorted((i,j)))
-                if key not in edges:
-                    q=[(coords[i][k]+coords[j][k])*.5 for k in range(3)]
-                    amount=.025*math.sin(q[0]*9+q[1]*5)*math.sin(q[2]*13)
-                    v=[q[k]+(q[k]-center[k])*amount for k in range(3)]
-                    edges[key]=add(constrain(v,lo,hi,rad))
-                return edges[key]
-            for f in polys:
-                ii=list(f.vertices)
-                for j in range(1,len(ii)-1):
-                    a,b,c=ii[0],ii[j],ii[j+1]
-                    ab,bc,ca=midpoint(a,b),midpoint(b,c),midpoint(c,a)
-                    # Smooth surface, subtle strata instead of random facets.
-                    shade=1
-                    face([remap[a],ab,ca],shade);face([ab,remap[b],bc],shade)
-                    face([ca,bc,remap[c]],shade);face([ab,bc,ca],shade)
-            continue
-        # Floating leaf: real notch and scalloped disk; retain water height.
-        if role=="lotus_leaf":
-            remap={}
-            for i in ids:
-                x,y,z=coords[i];ang=math.atan2(y-center[1],x-center[0]);d=math.hypot(x-center[0],y-center[1])
-                factor=(.43 if abs(ang)<.19 and d>rr[0]*.6 else 1-.045*(1+math.cos(7*ang)))
-                remap[i]=add(constrain([center[0]+(x-center[0])*factor,center[1]+(y-center[1])*factor,z],lo,hi,rad))
-            for f in polys:face([remap[i] for i in f.vertices],1 if f.normal.z<.7 else 2)
-            continue
-        # Willow source tubes have real top/bottom attachments. Replace the
-        # thick dangling silhouette with a slim curved stem and alternating
-        # narrow leaf blades, still inside the original component envelope.
-        if role=="trailing":
-            ordered=sorted(points,key=lambda q:q[2])
-            bins=[ordered[:max(1,len(ordered)//3)],ordered[max(1,len(ordered)//3):max(2,2*len(ordered)//3)],ordered[max(2,2*len(ordered)//3):]]
-            centers=[[sum(p[j] for p in group)/len(group) for j in range(3)] for group in bins if group]
-            def axis(z):
-                for u,v in zip(centers,centers[1:]):
-                    if z<=v[2]:
-                        t=max(0.,min(1.,(z-u[2])/max(1e-8,v[2]-u[2])))
-                        return [u[j]+(v[j]-u[j])*t for j in range(3)]
-                return centers[-1]
-            remap={}
-            for i in ids:
-                p=coords[i];q=axis(p[2]);t=(p[2]-lo[2])/max(hi[2]-lo[2],1e-8)
-                bend=math.sin(math.pi*t)*.12
-                new=[q[0]+(p[0]-q[0])*.42+rr[0]*bend,q[1]+(p[1]-q[1])*.42-rr[1]*bend,p[2]]
-                remap[i]=add(constrain(new,lo,hi,rad))
-            for f in polys:face([remap[i] for i in f.vertices],0)
-            for k in range(11):
-                t=.12+.76*k/10;z=lo[2]+(hi[2]-lo[2])*t
-                q=axis(z);ang=k*2.399963+rng.uniform(-.18,.18)
-                tip=[q[0]+rr[0]*math.cos(ang)*.88,q[1]+rr[1]*math.sin(ang)*.88,z-rr[2]*.30]
-                blade([q[0],q[1],z],tip,ang,(rr[0]*.19,rr[1]*.19),rr[2]*.035,lo,hi,rad,1+k%2)
-            continue
-        # Coherent, irregular core supports the leaves without showing a
-        # large sphere. Blossoms use small five-petal clusters on top.
-        flowering=kind in {"blossom","white"} and role in {"canopy","crown"}
-        core=(.51 if flowering else .59) if role=="canopy" else .38 if role=="crown" else .53 if role in {"shrub","moss"} else .65 if role=="bamboo" else .50
-        if role=="reed":core=.94
-        phase=rng.uniform(0,2*math.pi);remap={}
-        for i in ids:
-            p=coords[i];ang=math.atan2((p[1]-center[1])/rr[1],(p[0]-center[0])/rr[0])
-            f=core*(1+.10*math.sin(3*ang+phase)+.07*math.cos(5*ang-phase))
-            q=[center[j]+(p[j]-center[j])*f for j in range(3)]
-            if role=="reed":q[2]=p[2]
-            remap[i]=add(constrain(q,lo,hi,rad))
-        for f in polys:face([remap[i] for i in f.vertices],0 if role in {"canopy","reed","moss"} else 1)
-        if flowering:
-            # Small cupped blossoms, five softly rounded overlapping petals.
-            # Vary center, angle and height; no large upward diamond tips.
-            for k in range(5 if role=="canopy" else 4):
-                ang=k*2.399963+phase
-                c=[center[0]+rr[0]*.55*math.cos(ang),center[1]+rr[1]*.55*math.sin(ang),center[2]+rr[2]*rng.uniform(.12,.58)]
-                for j in range(5):
-                    theta=ang+2*math.pi*j/5+rng.uniform(-.12,.12)
-                    dx,dy=math.cos(theta),math.sin(theta)
-                    tip=[c[0]+rr[0]*.37*dx,c[1]+rr[1]*.37*dy,c[2]+rr[2]*.10]
-                    blade(c,tip,theta,(rr[0]*.17,rr[1]*.17),rr[2]*.11,lo,hi,rad,1+(k+j)%2,True)
-            continue
-        count={"canopy":19,"crown":15,"shrub":13,"moss":9,"reed":9,"bamboo":11,"petal":5}.get(role,9)
-        for k in range(count):
-            ang=k*2.3999632297+phase+rng.uniform(-.28,.28);dx,dy=math.cos(ang),math.sin(ang)
-            base=[center[0]+rr[0]*.14*dx,center[1]+rr[1]*.14*dy,center[2]+rr[2]*rng.uniform(-.35,.38)]
-            tip=[center[0]+rr[0]*dx*rng.uniform(.70,1),center[1]+rr[1]*dy*rng.uniform(.70,1),center[2]+rr[2]*rng.uniform(-.28,.58)]
-            if role=="reed":
-                q=points[(k*len(points)//count)%len(points)]
-                base=list(q);tip=[q[0]+rr[0]*dx*.68,q[1]+rr[1]*dy*.68,q[2]+rr[2]*.55]
-            if role=="petal":
-                ang=math.atan2(center[1],center[0])+rng.uniform(-.45,.45);dx,dy=math.cos(ang),math.sin(ang)
-                base=[center[0]-rr[0]*dx*.65,center[1]-rr[1]*dy*.65,center[2]-rr[2]*.28]
-                tip=[center[0]+rr[0]*dx*.84,center[1]+rr[1]*dy*.84,center[2]+rr[2]*.55]
-            if kind=="pine":width=.19
-            elif kind in {"bamboo","willow","reed"}:width=.22
-            elif kind=="gold":width=.40
-            elif role=="petal":width=.47
-            else:width=.38
-            blade(base,tip,ang,(rr[0]*width,rr[1]*width),rr[2]*(.09 if role!="petal" else .18),lo,hi,rad,1+(k%5==0),kind=="gold" or role=="petal")
-    me=bpy.data.meshes.new("VEG_R1_"+ob.name)
-    me.from_pydata(verts,[],faces);me.validate(verbose=False);me.update()
-    for m in mats:me.materials.append(m)
-    assert len(me.polygons)==len(indices) and len(me.vertices)>0,ob.name
-    for f,i in zip(me.polygons,indices):
-        f.material_index=i;f.use_smooth=True
-    ob.data=me
-    # Geometry must stay within original object box and radius.
-    lo,hi,rad=limits(coords);a,b,r=limits([tuple(v.co) for v in me.vertices])
-    assert all(a[j]>=lo[j]-2e-5 and b[j]<=hi[j]+2e-5 for j in range(3)) and r<=rad+2e-5,ob.name
-    return {"role":role,"vertices_before":len(coords),"vertices_after":len(me.vertices),"faces_after":len(me.polygons)}
-def smooth_trunk(bpy,kind,variant,stems,lo,hi,rad):
-    """Rebuild the three known main trunk spans with matching tapered joint
-    rings. Root and branch rods/attachments remain unchanged; centerline
-    deviation is at most .035 source units. Reuse actual source objects."""
-    from mathutils import Vector
-    if kind not in {"pine","gold","blossom","white","willow"}:return {}
-    h={"pine":4.9,"gold":4.3,"blossom":3.65,"white":3.65,"willow":4.45}[kind]*(.88+.115*variant)
-    sign=-1 if variant%2 else 1;bend=.44 if kind=="pine" else .27
-    knots=[Vector(v) for v in ((0,0,-.18),(bend*sign,-.12,h*.32),(-.75*bend*sign,.19,h*.69),(.27*sign,.05,h*.98))]
-    radii=[(.17-.035*i)*(h/4) for i in range(3)]
-    radii=[radii[0],(radii[0]+radii[1])*.5,(radii[1]+radii[2])*.5,radii[2]*.70]
-    tangents=[(knots[min(i+1,3)]-knots[max(i-1,0)]).normalized() for i in range(4)]
-    used=set();changes={}
-    for i,(p,q) in enumerate(zip(knots,knots[1:])):
-        mid=(p+q)*.5
-        matches=[]
-        for ob in stems:
-            if ob.name in used:continue
-            v=ob.data.vertices
-            if not v:continue
-            mean=sum((x.co for x in v),Vector((0,0,0)))/len(v)
-            if (mean-mid).length<.0002:matches.append(ob)
-        assert len(matches)==1,(kind,variant,i,[o.name for o in matches])
-        ob=matches[0];used.add(ob.name)
-        original=ob.data;verts=[];faces=[];max_offset=0.
-        for k in range(9):
-            t=k/8;s=1-t
-            linear=p.lerp(q,t)
-            # Hermite curve, softly limited so existing branch attachments
-            # still intersect the trunk. All joint centers remain exact.
-            length=(q-p).length
-            curve=(2*t**3-3*t**2+1)*p+(t**3-2*t*t+t)*length*tangents[i]+(-2*t**3+3*t*t)*q+(t**3-t*t)*length*tangents[i+1]
-            offset=curve-linear
-            if offset.length>.035:offset=offset.normalized()*.035
-            center=linear+offset;max_offset=max(max_offset,offset.length)
-            tangent=tangents[i].lerp(tangents[i+1],t).normalized()
-            u=tangent.cross(Vector((0,1,0))).normalized();v=tangent.cross(u).normalized()
-            r=radii[i]*s+radii[i+1]*t
-            for j in range(12):
-                ang=2*math.pi*j/12
-                pos=center+r*(math.cos(ang)*u+math.sin(ang)*v)
-                verts.append(constrain(pos,lo,hi,rad))
-        faces.append(tuple(reversed(range(12))))
-        for k in range(8):
-            for j in range(12):faces.append((k*12+j,k*12+(j+1)%12,(k+1)*12+(j+1)%12,(k+1)*12+j))
-        faces.append(tuple(range(96,108)))
-        me=bpy.data.meshes.new("VEG_R2_continuous_"+ob.name);me.from_pydata(verts,[],faces);me.validate(verbose=False);me.update()
-        for m in original.materials:me.materials.append(m)
-        for f in me.polygons:f.use_smooth=len(f.vertices)==4
-        ob.data=me
-        changes[ob.name]={"span":i,"centerline_max_offset":max_offset,"root_or_joint":[list(p),list(q)],"vertices":len(me.vertices)}
-    return changes
+            for j in (0,1):self.f((a[j],b[j],b[j+1],a[j+1]),shade)
+        self.f((rings[-1][0],end,rings[-1][1]),shade);self.f((rings[-1][1],end,rings[-1][2]),shade)
+        self.stats["leaves"]+=1
+    def flower(self,p,a,r):
+        for j in range(5):
+            t=a+j*2*math.pi/5
+            self.leaf(p,add(p,radial(t,r,self.rng.uniform(.012,.026))),r*.48,r*.17,2 if j<3 else 1,True)
+        self.stats["flowers"]+=1
+    def spray(self,points,kind,scale=1):
+        r=self.rng
+        for i,p in enumerate(points[1:],1):
+            t=i/(len(points)-1)
+            for j in (-1,1):
+                ahead=sub(points[min(i+1,len(points)-1)],points[i-1]);a=math.atan2(ahead[1],ahead[0])+j*r.uniform(.62,1.12)
+                size=scale*(1.06-.43*t)*r.uniform(.78,1.22)
+                if kind in ("blossom","white"):
+                    self.flower(add(p,radial(a,.047*scale,.012)),a,.069*size)
+                    if i%3==0:self.leaf(p,add(p,radial(a,.13*size,-.025)),.030*size,.012*size,7,True)
+                elif kind=="pine":
+                    for m in range(4):
+                        b=a+(m-1.5)*.26
+                        self.leaf(p,add(p,radial(b,.15*size,r.uniform(-.022,.026))),.015*size,.012*size,r.choices((0,1,2),(2,5,2))[0])
+                else:
+                    ln={"gold":.15,"willow":.15,"bamboo":.18,"shrub":.19}.get(kind,.17)*size
+                    w={"gold":.065,"willow":.025,"bamboo":.032,"shrub":.055}.get(kind,.045)*size
+                    dz=-.085*size if kind=="willow" else r.uniform(-.015,.045)*size
+                    self.leaf(p,add(p,radial(a,ln,dz)),w,.023*size,r.choices((0,1,2),(2,5,2))[0],kind in ("gold","shrub"))
+    def tree(self):
+        r=self.rng;kind=self.kind;phase=r.uniform(0,2*math.pi);sign=-1 if r.random()<.5 else 1;tall=kind=="pine"
+        a=(0,0,-.105);b=radial(phase,.13,.29);c=radial(phase+sign*1.1,.19,.65);d=radial(phase+sign*.9,.09,.96 if tall else .86)
+        self.tube(curve(a,b,c,d,20),.085 if tall else .105,.014,3,12)
+        for i in range(5):
+            ang=phase+i*2*math.pi/5+r.uniform(-.20,.20)
+            self.tube(curve((0,0,.15),radial(ang,.09,.07),radial(ang,.17,-.01),radial(ang,.24,-.08),6),.048,.009,3,8)
+        count=12 if tall else 10
+        for i in range(count):
+            t=.38+.55*i/(count-1);root=bezier(a,b,c,d,t)
+            angle=phase+i*2.399963+r.uniform(-.30,.30)
+            span=((.95-.57*i/(count-1)) if tall else (.70+.16*math.sin(i*1.4))*(1-.27*i/(count-1)))*r.uniform(.86,1.13)
+            b1=add(root,radial(angle,.20*span,.08 if i<4 else .035))
+            c1=add(root,radial(angle,.68*span,.105 if kind=="willow" else .07))
+            end=add(root,radial(angle,span,.13 if kind!="pine" else .052))
+            self.tube(curve(root,b1,c1,end,10),.046*(1-.55*i/count),.006,3,9);self.stats["branches"]+=1
+            for j in range(4):
+                u=.32+.64*j/3;q=bezier(root,b1,c1,end,u)
+                side=(-1 if j%2 else 1);ang=angle+side*r.uniform(.38,1.12)
+                reach=r.uniform(.17,.31)*(1-.27*j/3)
+                if kind=="willow":
+                    fall=r.uniform(.30,.52)*(1-.32*i/count)
+                    twig=curve(q,add(q,radial(ang,reach*.52,.035)),add(q,radial(ang,reach+.12,-fall*.44)),add(q,radial(ang,reach+.06,-fall)),13)
+                    self.tube(twig,.009,.0018,0,6);self.spray(twig,kind,1.0)
+                    for k in (4,8):
+                        v=twig[k];aa=ang+side*.64;dd=r.uniform(.12,.20)
+                        stem=curve(v,add(v,radial(aa,.035,-.035)),add(v,radial(aa,.075,-dd*.45)),add(v,radial(aa,.10,-dd)),6)
+                        self.tube(stem,.0035,.001,0,5);self.spray(stem,kind,.70)
+                else:
+                    twig=curve(q,add(q,radial(ang,reach*.3,.025)),add(q,radial(ang,reach*.75,.05)),add(q,radial(ang,reach,r.uniform(.018,.075))),7)
+                    self.tube(twig,.011,.0018,3,6);self.spray(twig,kind,1.14 if kind in ("gold","blossom","white") else 1)
+                    for k in (3,5):
+                        v=twig[k];aa=ang+(-1 if k==3 else 1)*.65
+                        stem=curve(v,add(v,radial(aa,.04,.01)),add(v,radial(aa,.10,.032)),add(v,radial(aa,.16,.035)),5)
+                        self.tube(stem,.004,.001,3,5);self.spray(stem,kind,.84)
+    def bamboo(self):
+        r=self.rng
+        for i in range(7):
+            ang=i*2.399963+r.uniform(-.25,.25);a=radial(ang,r.uniform(.12,.34),-.06)
+            d=add(a,radial(ang,r.uniform(.10,.22),r.uniform(.76,1.0)));b=add(a,radial(ang,.05,.29));c=lerp(a,d,.68)
+            self.tube(curve(a,b,c,d,18),.028,.012,12,9)
+            for j in range(1,10):
+                t=j/10;q=bezier(a,b,c,d,t);e=bezier(a,b,c,d,min(1,t+.009))
+                self.tube([q,e],.030*(1-.30*t),.029*(1-.30*t),12,9)
+                if j<4:continue
+                ang2=ang+j*2.399963;span=r.uniform(.21,.39)*(1-.25*t)
+                twig=curve(q,add(q,radial(ang2,.075,.027)),add(q,radial(ang2,span*.68,.095)),add(q,radial(ang2,span,.075)),8)
+                self.tube(twig,.007,.001,0,6);self.spray(twig,"bamboo",1.12)
+                for k in (3,6):
+                    v=twig[k];aa=ang2+(-1 if k==3 else 1)*.72
+                    stem=curve(v,add(v,radial(aa,.04,.015)),add(v,radial(aa,.10,.035)),add(v,radial(aa,.17,.05)),5)
+                    self.tube(stem,.003,.001,0,5);self.spray(stem,"bamboo",.90)
+    def shrub(self):
+        r=self.rng
+        for i in range(14):
+            a=i*2.399963+r.uniform(-.22,.22)
+            stem=curve((0,0,-.08),radial(a,.10,.25),radial(a,.35,.55),radial(a,r.uniform(.42,.80),r.uniform(.58,.97)),9)
+            self.tube(stem,.018,.002,3,7);self.spray(stem,"shrub",1.2)
+            for k in (4,7):
+                q=stem[k];ang=a+(-1 if k==4 else 1)*.7
+                self.spray(curve(q,add(q,radial(ang,.04,.03)),add(q,radial(ang,.10,.12)),add(q,radial(ang,.22,.15)),6),"shrub",1.0)
+    def reed(self):
+        r=self.rng
+        for i in range(19):
+            a=i*2.399963+r.uniform(-.14,.14);h=r.uniform(.58,1);root=radial(a,r.uniform(.01,.20),-.09)
+            stem=curve(root,radial(a,.12,h*.42),radial(a,.31,h*.80),radial(a,r.uniform(.35,.80),h),12)
+            rows=[]
+            for j,p in enumerate(stem):
+                t=j/(len(stem)-1);w=.052*(1-t)**.82+.001;side=radial(a+math.pi/2,w,0)
+                rows.append([self.v(sub(p,side)),self.v(add(p,(0,0,.012*(1-t)))),self.v(add(p,side))])
+            for u,v in zip(rows,rows[1:]):
+                self.f((u[0],v[0],v[1],u[1]),i%3);self.f((u[1],v[1],v[2],u[2]),min(2,i%3+1))
+            self.stats["leaves"]+=1
+    def lotus(self):
+        n=48;center=self.v((0,0,0));inner=[];outer=[]
+        for i in range(n):
+            a=2*math.pi*i/n;notch=1-.66*math.exp(-((min(a,2*math.pi-a))/.24)**2)
+            rr=(.95+.025*math.cos(8*a))*notch
+            inner.append(self.v(radial(a,rr*.48,.035+.012*math.sin(6*a))))
+            outer.append(self.v(radial(a,rr,.020+.027*math.cos(6*a))))
+        for i in range(n):
+            j=(i+1)%n
+            self.f((center,inner[i],inner[j]),1);self.f((inner[i],outer[i],outer[j],inner[j]),1 if i%5 else 2)
+        for ring,count in enumerate((10,8,5)):
+            for j in range(count):
+                a=j*2*math.pi/count+ring*.28
+                self.leaf((0,0,.20+.09*ring),radial(a,.68-.16*ring,.62+.16*ring),.23-.035*ring,.07,9+((j+ring)%3),True)
+                self.stats["flowers"]+=1
+        self.tube([(0,0,.22),(0,0,.68)],.12,.15,15,12)
+    def rock(self):
+        r=self.rng;phase=r.uniform(0,2*math.pi);n=22;rows=[]
+        for j,(z,rr) in enumerate(((-.12,.53),(.03,.86),(.21,1.0),(.39,.82),(.59,.67),(.77,.48),(.96,.23))):
+            row=[]
+            for i in range(n):
+                a=2*math.pi*i/n
+                radius=rr*(1+.10*math.sin(3*a+phase)+.065*math.sin(5*a-phase+j*.3))
+                row.append(self.v(add(radial(a,radius,z+.026*math.sin(3*a+j*.4)),(.15*z,-.11*z,0))))
+            rows.append(row)
+        self.f(tuple(reversed(rows[0])),0)
+        for k,(u,v) in enumerate(zip(rows,rows[1:])):
+            for j in range(n):self.f((u[j],u[(j+1)%n],v[(j+1)%n],v[j]),1 if k%3 else 0)
+        self.f(rows[-1],2);self.stats["rocks"]+=1
+        for i in range(22):
+            a=phase+i*2.399963;root=radial(a,r.uniform(.61,.79),.035)
+            self.leaf(root,add(root,radial(a+r.uniform(-.8,.8),r.uniform(.08,.17),.045)),.06,.014,6+i%3,True)
+    def build(self):
+        if self.kind in {"pine","gold","blossom","white","willow"}:self.tree()
+        else:getattr(self,self.kind)()
+        assert self.faces and len(self.faces)==len(self.shades)
+        assert len(self.verts)<120000 and len(self.faces)<120000,(self.kind,len(self.verts),len(self.faces))
+        return self
+
+def material_set(bpy,kind,colors):
+    mats=[]
+    for i,col in enumerate(colors):
+        m=bpy.data.materials.new("BOT_R3_"+kind+"_"+str(i));m.use_nodes=True
+        bs=next(n for n in m.node_tree.nodes if n.type=="BSDF_PRINCIPLED")
+        rgba=(*col,1);m.diffuse_color=rgba;bs.inputs["Base Color"].default_value=rgba;bs.inputs["Roughness"].default_value=.88
+        n,l=m.node_tree.nodes,m.node_tree.links
+        tc=n.new("ShaderNodeTexCoord");vec=n.new("ShaderNodeVectorMath");vec.operation="MULTIPLY"
+        vec.inputs[1].default_value=(3.6,3.6,.48) if 3<=i<=5 else (1.1,1.1,2.4) if kind=="rock" and i<3 else (1,1,1.5)
+        l.new(tc.outputs["Object"],vec.inputs[0])
+        noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=7 if 3<=i<=5 else 4;noise.inputs["Detail"].default_value=2
+        l.new(vec.outputs["Vector"],noise.inputs["Vector"])
+        ramp=n.new("ShaderNodeValToRGB");ramp.color_ramp.elements[0].position=.20;ramp.color_ramp.elements[0].color=(*[x*.79 for x in col],1)
+        ramp.color_ramp.elements[1].position=.83;ramp.color_ramp.elements[1].color=(*[min(1,x*1.08) for x in col],1)
+        l.new(noise.outputs["Fac"],ramp.inputs[0]);l.new(ramp.outputs["Color"],bs.inputs["Base Color"])
+        if 3<=i<=5 or kind=="rock" and i<3:
+            bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.17;bump.inputs["Distance"].default_value=.018
+            l.new(noise.outputs["Fac"],bump.inputs["Height"]);l.new(bump.outputs["Normal"],bs.inputs["Normal"])
+        mats.append(m)
+    return mats
+
+def new_template(bpy,name,kind,variant,collection,original,lo,hi,rad,cache):
+    b=Botanical(kind,variant).build()
+    low,high,radius=limits(b.verts);scales=[rad/max(radius,1e-8)]
+    for i in (0,1):
+        if high[i]>0:scales.append(hi[i]/high[i])
+        if low[i]<0:scales.append(lo[i]/low[i])
+    s=min(scales)*.995
+    assert s>0 and high[2]>low[2]
+    def zfit(z):
+        if lo[2]<=0<=hi[2] and low[2]<0<high[2]:
+            return z*(hi[2]/high[2] if z>=0 else lo[2]/low[2])
+        return lo[2]+(z-low[2])/(high[2]-low[2])*(hi[2]-lo[2])
+    points=[(x*s,y*s,zfit(z)) for x,y,z in b.verts]
+    a,c,rr=limits(points)
+    assert rr<=rad+1e-6 and all(a[i]>=lo[i]-1e-6 and c[i]<=hi[i]+1e-6 for i in range(3))
+    assert abs(a[2]-lo[2])<1e-6 and abs(c[2]-hi[2])<1e-6
+    for ob in original:assert list(ob.users_collection)==[collection],(name,ob.name)
+    me=bpy.data.meshes.new("BOT_R3_"+name);me.from_pydata(points,[],b.faces)
+    me.validate(verbose=False);me.update()
+    assert len(me.polygons)==len(b.shades) and len(me.vertices)==len(points)
+    if kind not in cache:cache[kind]=material_set(bpy,kind,b.colors)
+    for m in cache[kind]:me.materials.append(m)
+    for poly,shade in zip(me.polygons,b.shades):poly.material_index=shade;poly.use_smooth=True
+    ob=bpy.data.objects.new("BOT_R3_"+name,me);collection.objects.link(ob)
+    for old in original:collection.objects.unlink(old)
+    assert [q for q in collection.objects if q.type=="MESH"]==[ob]
+    return [ob],{"new_mesh":ob.name,"replaced_objects":len(original),"vertices":len(points),"faces":len(me.polygons),"geometry_reused":False,"botanical":b.stats}
+
 def render(a):
     import bpy
     from mathutils import Vector
@@ -348,39 +336,26 @@ def render(a):
     out={"schema":SCHEMA,"source_blend_sha256":SOURCE,"geometry_sha256":GEOMETRY,"living_manifest_sha256":LIVING,
          "core_grid":[184,160],"placement_digest":instance_digest,"placements":825,"protected_digest":protected_digest,
          "templates":{},"renders":{},"source_unchanged":False,"runtime_activated":False,
-         "art_revision":"VEG_R1_ORGANIC_CORRECTION_R2"}
+         "art_revision":"VEG_R3_TOTAL_BOTANICAL_REBUILD"}
     cache={};total=0
     for name,rows in sorted(g["scenery_templates"].items()):
         kind=name.removeprefix("IMPERIAL_TEMPLATE_").rsplit("_",1)[0]
         col=bpy.data.collections[name];obs=[o for o in col.objects if o.type=="MESH"]
         assert {o.name for o in obs}=={r["name"] for r in rows},name
         old_points=[tuple(o.matrix_world@v.co) for o in obs for v in o.data.vertices]
-        lo,hi,rad=limits(old_points);changes={};stems=[]
-        for ob in obs:
-            role=classify(kind,ob.name)
-            if role:
-                changes[ob.name]=rebuild(bpy,ob,kind,role,random.Random(seed(name+ob.name)),cache)
-            elif kind!="lantern" and any(m and m.name.split(".")[0]=="bark" for m in ob.data.materials):
-                stems.append(ob)
-        stem_before=geometry_digest(stems,False)
-        for ob in stems:
-            # Same root/trunk/branch mesh; unique offline bark material.
-            ob.data=ob.data.copy()
-            for i,m in enumerate(list(ob.data.materials)):
-                if m and m.name.split(".")[0]=="bark":ob.data.materials[i]=palette(bpy,m,"bark",cache)[1]
-        assert geometry_digest(stems,False)==stem_before
-        trunk_changes=smooth_trunk(bpy,kind,int(name.rsplit("_",1)[1]),stems,lo,hi,rad)
+        lo,hi,rad=limits(old_points);changes={}
+        if kind!="lantern":
+            obs,changes=new_template(bpy,name,kind,int(name.rsplit("_",1)[1]),col,obs,lo,hi,rad,cache)
+            total+=1
         new_points=[tuple(o.matrix_world@v.co) for o in obs for v in o.data.vertices]
         a0,b0,r0=limits(new_points)
         assert all(a0[j]>=lo[j]-3e-5 and b0[j]<=hi[j]+3e-5 for j in range(3)) and r0<=rad+3e-5,name
-        # No lifted water roots. The original floating leaf base is retained.
         if kind=="lotus":assert abs(a0[2]-lo[2])<3e-5,name
-        if kind=="lantern":assert not changes and not stems
-        else:assert changes,name;total+=1
-        out["templates"][name]={"kind":kind,"old_bounds":[lo,hi],"new_bounds":[a0,b0],"old_radius":rad,"new_radius":r0,"geometry_changes":changes,"bark_objects":len(stems),"trunk_changes":trunk_changes}
-        print("VEG_R1_TEMPLATE",name,len(changes),len(stems),flush=True)
+        out["templates"][name]={"kind":kind,"old_bounds":[lo,hi],"new_bounds":[a0,b0],"old_radius":rad,"new_radius":r0,"geometry_changes":changes}
+        print("VEG_R3_TEMPLATE",name,changes,flush=True)
+    bpy.context.view_layer.update()
     assert total==30 and geometry_digest(protected)==protected_digest and validate_instances()==instance_digest
-    assert sum(len(t["trunk_changes"]) for t in out["templates"].values())==45
+    assert all(not t["geometry_changes"].get("geometry_reused",True) for t in out["templates"].values() if t["kind"]!="lantern")
     assert sum(1 for r in ids.values() if r["source"]["kind"]!="lantern")==807
     out["source_unchanged"]=sha(src)==SOURCE;assert out["source_unchanged"]
     # Save a new editable candidate, never overwrite or relabel the frozen R1.
@@ -429,7 +404,8 @@ def verify(a):
     assert r["source_blend_sha256"]==SOURCE and r["geometry_sha256"]==GEOMETRY and r["living_manifest_sha256"]==LIVING
     assert r["placements"]==825 and r["core_grid"]==[184,160] and set(r["templates"])==set(g["scenery_templates"])
     assert sum(bool(t["geometry_changes"]) for t in r["templates"].values())==30
-    assert r["art_revision"]=="VEG_R1_ORGANIC_CORRECTION_R2" and sum(len(t["trunk_changes"]) for t in r["templates"].values())==45
+    assert r["art_revision"]=="VEG_R3_TOTAL_BOTANICAL_REBUILD"
+    assert all(t["geometry_changes"]["geometry_reused"] is False and t["geometry_changes"]["faces"]>0 for t in r["templates"].values() if t["kind"]!="lantern")
     assert sha(a.out/"TMB_IMPERIAL_VEGETATION_R1.blend")==r["candidate_blend_sha256"]
     assert set(r["renders"])==set(CROPS)
     for k,row in r["renders"].items():
@@ -445,7 +421,7 @@ def verify(a):
             crop=im.crop(tuple(round(v*scale) for v in box)).resize((672,672),Image.Resampling.LANCZOS)
             bg=Image.new("RGBA",crop.size,(34,53,44,255));bg.alpha_composite(crop);panels.append(bg.convert("RGB"))
         sheet=Image.new("RGB",(1344,708),(28,41,36));sheet.paste(panels[0],(0,36));sheet.paste(panels[1],(672,36))
-        d=ImageDraw.Draw(sheet);d.text((12,10),"CI285 original source - "+k,fill="white");d.text((684,10),"VEG-R1 R2 organic correction - "+row["focus_id"],fill="white")
+        d=ImageDraw.Draw(sheet);d.text((12,10),"CI285 original source - "+k,fill="white");d.text((684,10),"VEG-R3 new botanical topology - "+row["focus_id"],fill="white")
         sheet.save(a.out/("compare_"+k+".png"))
     print("VEG_R1_SOURCE_VERIFY_PASS 30 templates / 825 unchanged placements / 3 actual source chunks",flush=True)
 if __name__=="__main__":
