@@ -283,6 +283,15 @@ var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
 var field_v9 := preload("res://src/presentation/p3/map01_field_v9.gd").new()
 var imperial_native_textures: Dictionary = {}
+const ENV_R1_ROOT := "res://art/map01/imperial_native/"
+const ENV_R1_BUDGET := 112 * 1024 * 1024
+var _env_r1_checked := false
+var _env_r1_variants: Dictionary = {}
+var _env_r1_textures: Dictionary = {}
+var _env_r1_used: Dictionary = {}
+var _env_r1_bytes := 0
+var _env_r1_active := false
+var _env_r1_last_receipt := ""
 const NATIVE_PREMIUM_SHADER = preload("res://art/onegame_world_r2/native_premium_surface.gdshader")
 const NATIVE_PREMIUM_GRASS = preload("res://art/onegame_world_r2/native_detail_grass.svg")
 const NATIVE_PREMIUM_STONE = preload("res://art/onegame_world_r2/native_detail_stone.svg")
@@ -797,12 +806,10 @@ func draw_imperial_native_ground(view: Rect2) -> bool:
         draw_mesh(row["mesh"] as ArrayMesh,null)
     for row: Dictionary in imperial_space.visible_layer_tiles("ground",view):
         var path := str(row["path"])
-        if not imperial_native_textures.has(path):
-            var texture := ResourceLoader.load(path,"Texture2D") as Texture2D
-            if texture == null:
-                return false
-            imperial_native_textures[path] = texture
-        draw_texture_rect(imperial_native_textures[path] as Texture2D,row["rect"],false)
+        var texture := _env_r1_texture(path)
+        if texture == null:
+            return false
+        draw_texture_rect(texture,row["rect"],false)
     return true
 
 func _load_verified_source_art() -> void:
@@ -1528,12 +1535,29 @@ func native_premium_surface_active() -> bool:
     return _native_premium_surface!=null and material==_native_premium_surface
 
 func native_premium_surface_policy() -> String:
+    if _env_r1_active:
+        return "R1_BAKED_ENVIRONMENT_R1"
     if not native_premium_surface_active():
         return "OFF"
     return NATIVE_PREMIUM_SURFACE_POLICY
 
 func _sync_native_premium_surface() -> void:
-    if not imperial_native_active or pve_landscape or camera==null or camera.zoom.x<=0.72:
+    if not _env_r1_checked:
+        _env_r1_checked=true
+        var manifest_path := ENV_R1_ROOT+"environment_r1/manifest.json"
+        if FileAccess.file_exists(manifest_path):
+            var receipt: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+            if receipt is Dictionary and receipt.get("schema","")=="tmb.map01.environment_r1.candidate.v1" and receipt.get("source_unchanged",false) and receipt.get("source_blend_sha256","")=="5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475":
+                _env_r1_variants=receipt.get("variants",{})
+    var active := imperial_native_active and not pve_landscape and camera!=null and camera.zoom.x>=1.8-0.000001 and not _env_r1_variants.is_empty()
+    if active!=_env_r1_active:
+        _env_r1_active=active
+        queue_redraw()
+    if not active:
+        _env_r1_textures.clear()
+        _env_r1_last_receipt=""
+    # Verified source candidate is shaded offline; do not stack classifier.
+    if active or not imperial_native_active or pve_landscape or camera==null or camera.zoom.x<=0.72:
         if native_premium_surface_active():
             material=null
         return
@@ -3651,6 +3675,33 @@ func _native_texture(path: String) -> Texture2D:
         imperial_native_textures[path]=ResourceLoader.load(path,"Texture2D") if ResourceLoader.exists(path,"Texture2D") else null
     return imperial_native_textures[path] as Texture2D
 
+# Whole-image close-view LOD. Logical rectangles, pick masks, route
+# anchors, facility icons and fixed source regions retain canonical data.
+func _env_r1_texture(path: String) -> Texture2D:
+    if not _env_r1_active or not path.begins_with(ENV_R1_ROOT):
+        return _native_texture(path)
+    var rel := path.trim_prefix(ENV_R1_ROOT)
+    if not _env_r1_variants.has(rel):
+        return _native_texture(path)
+    var row: Dictionary = _env_r1_variants[rel]
+    var size: Array = row.get("size",[])
+    if size.size()!=2:
+        return _native_texture(path)
+    var bytes := int(size[0])*int(size[1])*4
+    if not _env_r1_used.has(rel):
+        if _env_r1_bytes+bytes>ENV_R1_BUDGET:
+            return _native_texture(path)
+        _env_r1_used[rel]=true
+        _env_r1_bytes+=bytes
+    if not _env_r1_textures.has(rel):
+        var candidate := ResourceLoader.load(ENV_R1_ROOT+"environment_r1/"+rel,"Texture2D",ResourceLoader.CACHE_MODE_IGNORE) as Texture2D
+        if candidate==null or candidate.get_width()!=int(size[0]) or candidate.get_height()!=int(size[1]):
+            _env_r1_used.erase(rel)
+            _env_r1_bytes-=bytes
+            return _native_texture(path)
+        _env_r1_textures[rel]=candidate
+    return _env_r1_textures[rel] as Texture2D
+
 func native_facility_texture(kind: String, id: String = "") -> Texture2D:
     for row: Dictionary in imperial_native_rows:
         if str(row["destination"])==kind and (id.is_empty() or str(row["building_id"])==id):
@@ -3785,6 +3836,8 @@ func _refresh_native_annex_road(state: SimulationState) -> void:
 func _draw_native_view() -> void:
     if camera==null:
         return
+    _env_r1_used.clear()
+    _env_r1_bytes=0
     var half := _view_size()*.5/camera.zoom.x+Vector2(220,220)
     var view := Rect2(camera.position-half,half*2.0)
     # The approved alpha terrain has a real edge. Use a quiet UI matte for
@@ -3801,7 +3854,8 @@ func _draw_native_view() -> void:
         if not rect.intersects(view):
             continue
         var v9:=field_v9.active and bool(art.get("field_v9",false))
-        var tex := _native_texture(field_v9.field_path() if v9 else str(art["path"]))
+        var path := field_v9.field_path() if v9 else str(art["path"])
+        var tex := _native_texture(path) if v9 or art.has("draw_region") else _env_r1_texture(path)
         if tex!=null:
             if art.has("draw_region"):
                 draw_texture_rect_region(tex,rect,art["draw_region"],Color.WHITE,false,true)
@@ -3821,6 +3875,17 @@ func _draw_native_view() -> void:
         else:
             missing_art+=1
     _draw_placement_preview()
+    # Retain only actually submitted close textures, not a full-map HD cache.
+    for key in _env_r1_textures.keys():
+        if not _env_r1_used.has(key):
+            _env_r1_textures.erase(key)
+    if _env_r1_active:
+        var used := _env_r1_used.keys()
+        used.sort()
+        var signature := str(camera.zoom.x)+JSON.stringify(used)
+        if signature!=_env_r1_last_receipt:
+            _env_r1_last_receipt=signature
+            print("MAP01 ENV_R1 DRAW "+JSON.stringify({"zoom":camera.zoom.x,"paths":used,"decoded_bytes":_env_r1_bytes,"budget":ENV_R1_BUDGET}))
     # Distinguish actual native CanvasItem draw from source-pack registration.
     if not imperial_native_draw_logged and visible_art>0 and missing_art==0:
         imperial_native_draw_logged=true

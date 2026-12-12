@@ -287,6 +287,42 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      # Explicit owner-authorized source derivative only. Canonical manifests,
+      # CI291 route receipt and CI252 Save remain immutable.
+      - name: Bake and verify ENV-R1 close-view source candidate
+        if: ${{ contains(github.event.head_commit.message, '[env-r1]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          SCRIPT=tools/art/original_world_factory/bake_environment_r1.py
+          NATIVE="$RUNNER_TEMP/imperial-native-source"
+          LIVING="$RUNNER_TEMP/imperial-living-source"
+          RAW="$RUNNER_TEMP/environment-r1-raw"
+          OUT=godot/art/map01/imperial_native/environment_r1
+          /usr/bin/python3 -m py_compile "$SCRIPT"
+          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --out "$RAW" --plan-only
+          BLENDER_RELEASE=https://download.blender.org/release/Blender5.0
+          BLENDER_ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+          BLENDER_DIR="$RUNNER_TEMP/tmb-blender-5.0.1"
+          mkdir -p "$BLENDER_DIR"
+          curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/$BLENDER_ARCHIVE" -o "$BLENDER_DIR/$BLENDER_ARCHIVE"
+          curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/blender-5.0.1.sha256" -o "$BLENDER_DIR/blender-5.0.1.sha256"
+          (cd "$BLENDER_DIR" && awk -v name="$BLENDER_ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+          tar -xJf "$BLENDER_DIR/$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
+          "$BLENDER_DIR/blender" --version | grep -Fx "Blender 5.0.1"
+          "$BLENDER_DIR/blender" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python "$SCRIPT" -- --native "$NATIVE" --living "$LIVING" --out "$RAW"
+          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --out "$RAW" --pack "$OUT"
+          cp "$RAW/render_receipt.json" "$RUNNER_TEMP/one-game-export-proof/environment-r1-render-receipt.json"
+          cp "$OUT/manifest.json" "$RUNNER_TEMP/one-game-export-proof/environment-r1-manifest.json"
+      - name: Preserve exact ENV-R1 source candidate
+        if: ${{ contains(github.event.head_commit.message, '[env-r1]') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: map01-environment-r1-${{ github.sha }}
+          path: godot/art/map01/imperial_native/environment_r1/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Import and export the CURRENT Godot main game to Web
         shell: bash
         run: |
@@ -373,7 +409,9 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 2
-          ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+          ENV_R1=0
+          if [[ -f godot/art/map01/imperial_native/environment_r1/manifest.json ]]; then ENV_R1=1; fi
+          ONEGAME_ENV_R1="$ENV_R1" ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
       # Owner-approved, explicit full-data visual fixture. Same canonical
       # scene and already imported R1 assets, separate XDG directory, no
       # production Save or public Web fixture. Run even if the existing

@@ -14,6 +14,7 @@ const fieldV9Digest=fs.existsSync(fieldV9Path)?crypto.createHash('sha256').updat
 const fieldV9Marker=fieldV9Digest?'MAP01 FIELD V9 WEB PACK READY manifest='+fieldV9Digest+' textures=25':null;
 const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
 const measurePerf=process.env.ONEGAME_PERF==='1';
+const envR1=process.env.ONEGAME_ENV_R1==='1';
 // The existing internal Imperial living build requires the actual native canvas.
 const requireNative=measurePerf;
 if(!url||!out||!process.env.CHROME_EXECUTABLE)throw Error('browser smoke config missing');
@@ -70,12 +71,12 @@ function disciplePanelDelta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],native_premium_registration:[],native_premium_frames:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],native_premium_registration:[],native_premium_frames:[],native_environment_draws:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- const observeConsole=m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE PREMIUM REGISTRATION ')){try{result.native_premium_registration.push(JSON.parse(t.slice('MAP01 NATIVE PREMIUM REGISTRATION '.length)));}catch(e){result.faults.push('invalid native premium registration receipt');}}if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
+ const observeConsole=m=>{const t=m.text();if(t.startsWith('MAP01 ENV_R1 DRAW ')){try{result.native_environment_draws.push(JSON.parse(t.slice('MAP01 ENV_R1 DRAW '.length)));}catch(e){result.faults.push('invalid environment receipt');}}if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE PREMIUM REGISTRATION ')){try{result.native_premium_registration.push(JSON.parse(t.slice('MAP01 NATIVE PREMIUM REGISTRATION '.length)));}catch(e){result.faults.push('invalid native premium registration receipt');}}if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
  page.on('console',observeConsole);
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
@@ -177,8 +178,23 @@ function disciplePanelDelta(a,b){
      result.screens.push({screen:'00-web-follow',...stats(following)});
      if(!result.native_follow_events.slice(followStart).some(t=>/START disciple=\s*\S+/.test(t)))throw Error('Native follow physical click did not select a visible disciple');
      const premium=result.native_premium_registration.slice(premiumStart).at(-1);
-     if(!premium||!premium.surface_detail||premium.surface_policy!=='R1_GRASS_STONE_WOOD_V2'||!premium.contact_shadow||Math.abs(premium.zoom-2.4)>1e-6)
+     if(!premium||!premium.surface_detail||premium.surface_policy!==(envR1?'R1_BAKED_ENVIRONMENT_R1':'R1_GRASS_STONE_WOOD_V2')||!premium.contact_shadow||Math.abs(premium.zoom-2.4)>1e-6)
        throw Error('Native premium close-view runtime registration missing: '+JSON.stringify(premium));
+     if(envR1&&!result.native_environment_draws.some(d=>Math.abs(d.zoom-2.4)<1e-6&&d.paths.some(p=>p.startsWith('ground_'))&&d.paths.some(p=>p.includes('hall')||p.startsWith('living/'))&&d.decoded_bytes<=d.budget))throw Error('No actual ground and feature ENV-R1 draw at 240%');
+     if(measurePerf){
+       const start=result.perf_samples.length;
+       await canvas.focus();await page.keyboard.press('F8');
+       result.browser_raf_close_240=await page.evaluate(()=>new Promise(resolve=>{
+         const ds=[];let last=performance.now(),start=last;
+         function step(t){ds.push(t-last);last=t;if(t-start>=6500){const s=ds.slice(1).sort((a,b)=>a-b);resolve({frames:s.length,mean_ms:s.reduce((a,v)=>a+v,0)/Math.max(1,s.length),p95_ms:s[Math.max(0,Math.ceil(s.length*.95)-1)],max_ms:s[s.length-1]});}else requestAnimationFrame(step);}
+         requestAnimationFrame(step);
+       }));
+       fs.writeFileSync(path.join(out,'00-perf-close-240.png'),await canvas.screenshot());
+       await page.keyboard.press('F8');
+       result.perf_close_240=result.perf_samples.slice(start).filter(s=>Math.abs(Number(s.native_zoom)-2.4)<1e-6);
+       if(!result.perf_close_240.length)throw Error('240% Godot performance receipt missing');
+       result.perf_close_scope='Actual 240% camera and follow; Chromium SwiftShader, not physical GPU acceptance';
+     }
      if(premium.kind==='authored_sprite'){
        if(!premium.imported?.every(v=>v>0)||!premium.authored?.every(v=>v>0)||
           premium.foot_error_px>0.01||premium.grip_error_world_px>0.01||
