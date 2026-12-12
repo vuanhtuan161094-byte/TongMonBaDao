@@ -1097,6 +1097,76 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  # Owner VEG-R1: source authoring only; do not replace the running ENV-R1
+  # Web job, its immutable inputs, or any normal build's active assets.
+  imperial_vegetation_r1:
+    name: Imperial VEG-R1 / real source templates and native chunk captures
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[vegetation-r1]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve exact CI272 original Blender scene
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
+          run-id: 47763750605
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/veg-r1-original
+      - name: Retrieve exact CI282 native geometry
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/veg-r1-native
+      - name: Retrieve exact CI285 scenery registration
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
+          run-id: 47791142987
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/veg-r1-living
+      - name: Reconstruct and verify all source templates without moving placements
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          SOURCE="$RUNNER_TEMP/veg-r1-original/TMB_IMPERIAL_TOTAL_ART.blend"
+          echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $SOURCE" | sha256sum -c -
+          SCRIPT=tools/art/original_world_factory/redesign_vegetation_r1.py
+          NATIVE="$RUNNER_TEMP/veg-r1-native"
+          LIVING="$RUNNER_TEMP/veg-r1-living"
+          OUT="$RUNNER_TEMP/veg-r1-result"
+          /usr/bin/python3 -m py_compile "$SCRIPT"
+          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --out "$OUT" --plan-only
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          RELEASE=https://download.blender.org/release/Blender5.0
+          ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+          DIR="$RUNNER_TEMP/tmb-veg-blender"
+          mkdir -p "$DIR"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
+          (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+          tar -xJf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
+          "$DIR/blender" --version | grep -Fx "Blender 5.0.1"
+          "$DIR/blender" -b "$SOURCE" -t 4 --python-exit-code 1 --python "$SCRIPT" -- --native "$NATIVE" --living "$LIVING" --out "$OUT"
+          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --out "$OUT" --verify
+          echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $SOURCE" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imperial-vegetation-r1-${{ github.sha }}
+          path: ${{ runner.temp }}/veg-r1-result/
+          if-no-files-found: warn
+          retention-days: 14
+
   imperial_field_v9:
     name: Imperial Field V9 / exact Blender source transfer
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-blender]') }}
