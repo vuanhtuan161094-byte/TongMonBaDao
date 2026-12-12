@@ -157,6 +157,7 @@ func render_fixture() -> void:
     for s in effects:
         s.visible=false
     actor.position=HOME
+    actor.modulate=Color.WHITE
     for i in range(mobs.size()):
         mobs[i].position=TARGET+Vector2(float(i)*104.0+16.0*sin(t*2.2+float(i)),float(i%2)*52.0)
     var target: Vector2=mobs[0].position+Vector2(0,-69)
@@ -166,9 +167,21 @@ func render_fixture() -> void:
     if sid=="F03":
         var step: float=ease_motion((t-0.30)/0.70)
         actor.position=HOME+Vector2(218.0*step,-32.0*sin(step*PI))
+        # Fixture reset is an invisible scene transition, not a teleport ability.
+        actor.modulate.a=minf(clampf(t/.12,0.0,1.0),clampf((DURATION-t)/.24,0.0,1.0))
+    if sid=="F07" and t>=.58 and t<1.90:
+        var attack_pose: float=fmod((t-.58)/.66,1.0)
+        n=1 if attack_pose<.23 else (2 if attack_pose<.64 else 3)
+    if sid in ["F03","F08","F10"]:
+        # Static selected review target; no per-frame retargeting of authored flight.
+        mobs[0].position=TARGET
+        target=TARGET+Vector2(0,-69)
     pose(n)
     var origin := weapon_tip()
     var heading := (target-origin).angle()
+    var blade_root: Vector2=sword.to_global(Vector2.ZERO)
+    var blade_mid: Vector2=blade_root.lerp(origin,.57)
+    var blade_angle: float=(origin-blade_root).angle()
     var u: float=clampf((t-0.48)/0.62,0.0,1.0)
     match sid:
         "F01":
@@ -184,13 +197,13 @@ func render_fixture() -> void:
         "P02":
             if t<0.68:
                 label_phase("admitted mark fixture")
-                fx(0,0,fmod(t*1.6,1.0),target+Vector2(0,-22),0.64)
+                fx(0,0,fmod(t*1.6,1.0),target+Vector2(0,-22),0.88)
             elif t<1.45:
                 label_phase("full aperture fixture")
-                fx(0,1,fmod(t*1.5,1.0),target+Vector2(0,-22),0.86)
+                fx(0,1,fmod(t*1.5,1.0),target+Vector2(0,-22),1.12)
             elif t<2.0:
                 label_phase("paid aperture spend")
-                fx(0,2,(t-1.45)/.55,target,0.96)
+                fx(0,2,(t-1.45)/.55,target,1.10)
         "F03":
             if t<0.30:
                 label_phase("departure / feet")
@@ -199,20 +212,22 @@ func render_fixture() -> void:
                 label_phase("follow body path")
                 fx(0,1,(t-.30)/.75,actor.position+Vector2(-35,-22),1.02,0.0)
             elif t<1.70:
-                label_phase("separate return shot fixture")
+                label_phase("Thuy Anh anchor / independent shot fixture")
                 var v: float=(t-1.05)/.65
-                fx(0,2,v,origin.lerp(target,ease_motion(v)),0.90,(target-origin).angle())
+                var anchor: Vector2=HOME+Vector2(0,-65)
+                fx(0,0,fmod(t*1.4,1.0),anchor,0.66,0.0,.65)
+                fx(1,2,v,anchor.lerp(target,ease_motion(v)),1.04,(target-anchor).angle())
         "P04":
             if t<0.75:
                 label_phase("FULL entry / no cast")
-                fx(0,0,fmod(t*1.4,1.0),torso,0.85)
+                fx(0,0,fmod(t*1.4,1.0),torso,1.05)
             elif t<1.32:
                 label_phase("one paid child emission fixture")
                 var v: float=(t-.75)/.57
-                fx(0,1,v,origin.lerp(target,ease_motion(v)),0.76,heading)
+                fx(0,1,v,origin.lerp(target,ease_motion(v)),0.92,heading)
             elif t<1.85:
                 label_phase("child contact")
-                fx(0,2,(t-1.32)/.53,target,0.78)
+                fx(0,2,(t-1.32)/.53,target,0.92)
         "F05":
             if t<0.80:
                 label_phase("self guard")
@@ -239,64 +254,83 @@ func render_fixture() -> void:
         "F07":
             if t<0.58:
                 label_phase("stance arm / weapon")
-                fx(0,0,t/.58,origin,0.90,heading)
+                fx(0,0,t/.58,blade_mid,0.90,blade_angle)
             elif t<1.90:
                 label_phase("transformed E / flame edge fixture")
-                fx(0,0,fmod(t*1.5,1.0),origin,0.65,heading,.78)
+                fx(0,0,fmod(t*1.5,1.0),blade_mid,0.82,blade_angle,.94)
                 var attack: float=fmod((t-.58)/.66,1.0)
-                fx(1,1,attack,origin.lerp(origin+Vector2(95,0),attack),1.32,heading)
+                fx(1,1,attack,blade_mid.lerp(origin,.65),1.32,blade_angle)
             elif t<2.42:
                 label_phase("stance expiry fixture")
-                fx(0,2,(t-1.90)/.52,origin,0.85,heading)
+                fx(0,2,(t-1.90)/.52,blade_mid,0.85,blade_angle)
         "P07":
             if t<0.85:
                 label_phase("admitted wound / victim")
-                fx(0,0,fmod(t*1.5,1.0),target,0.62)
+                fx(0,0,fmod(t*1.5,1.0),target,0.82)
             elif t<1.46 and episode%2==0:
                 label_phase("authorized ignition fixture")
                 fx(0,1,(t-.85)/.61,target,1.12)
             elif t>=.85 and t<1.65 and episode%2==1:
                 label_phase("alternative death ember fixture")
                 var v: float=(t-.85)/.80
-                fx(0,2,v,target.lerp(target+Vector2(112,-38),ease_motion(v)),0.70)
+                fx(0,2,v,target.lerp(target+Vector2(112,-38),ease_motion(v)),0.86)
         "F08":
+            # One fixed release anchor for this review fixture; body keeps equipped Jian.
+            var release_anchor: Vector2=HOME+Vector2(72,-68)
+            var return_anchor: Vector2=HOME+Vector2(30,-64)
             if t<0.40:
                 label_phase("independent spirit sword")
-                fx(0,0,t/.40,origin,0.86)
-            elif t<1.12:
+                fx(0,0,t/.40,release_anchor,0.90)
+            elif t<1.06:
                 label_phase("outbound path")
-                var v: float=(t-.40)/.72
-                fx(0,1,fmod(v*1.6,1.0),origin.lerp(target,ease_motion(v))+Vector2(0,-24*sin(v*PI)),0.95,heading)
-                if t>.92:
-                    fx(1,2,(t-.92)/.20,target,0.86)
+                var v: float=clampf((t-.40)/.66,0.0,1.0)
+                var pos: Vector2=release_anchor.lerp(target,v)+Vector2(0,-24*sin(v*PI))
+                var tangent: Vector2=target-release_anchor+Vector2(0,-24*PI*cos(v*PI))
+                fx(0,1,fmod(v*1.6,1.0),pos,1.04,tangent.angle())
             elif t<2.18:
                 label_phase("return path / equipped blade stays")
-                var v: float=(t-1.12)/1.06
-                var pos: Vector2=target.lerp(origin,ease_motion(v))+Vector2(0,-60*sin(v*PI))
-                fx(0,1,fmod(v*1.8,1.0),pos,0.95,(origin-target).angle())
+                var v: float=clampf((t-1.06)/1.12,0.0,1.0)
+                var pos: Vector2=target.lerp(return_anchor,v)+Vector2(0,-60*sin(v*PI))
+                var tangent: Vector2=return_anchor-target+Vector2(0,-60*PI*cos(v*PI))
+                fx(0,1,fmod(v*1.8,1.0),pos,1.04,tangent.angle())
+                if t<1.39:
+                    fx(1,2,(t-1.06)/.33,target,1.0)
         "F10":
             var mode: int=episode%4
-            if mode==3:
+            var groups: int=3 if mode==0 else (6 if mode==1 else 12)
+            var release_anchor: Vector2=HOME+Vector2(50,-76)
+            if t<1.72:
+                label_phase("tri-sword groups "+str(groups)+" / command at midflight")
+                for i in range(groups):
+                    var a: float=TAU*float(i)/float(groups)
+                    # Spread staging points on an ellipse around the chosen fixture center,
+                    # then make a single inward command; keep 3 swords per sprite.
+                    var waypoint: Vector2=Vector2(755,315)+Vector2(cos(a)*263.0,sin(a)*145.0)
+                    var final_center: Vector2=target
+                    var pos: Vector2=waypoint
+                    var direction: float=(final_center-waypoint).angle()
+                    var size: float=0.82 if groups<12 else 0.66
+                    if t<.82:
+                        var v: float=ease_motion(t/.82)
+                        pos=release_anchor.lerp(waypoint,v)
+                        direction=(waypoint-release_anchor).angle()
+                    elif t<1.02:
+                        pos=waypoint
+                    else:
+                        var v: float=ease_motion((t-1.02)/.70)
+                        pos=waypoint.lerp(final_center,v)
+                        size*=lerpf(1.0,.66,v)
+                    var fade: float=clampf((1.72-t)/.10,0.0,1.0)
+                    fx(i,0,fmod(t*2.0+float(i)*.07,1.0),pos,size,direction,fade)
+            elif mode==3:
                 label_phase("exclusive rare giant fixture")
-                if t<2.15:
-                    fx(0,2,clampf(t/1.8,0.0,1.0),target+Vector2(0,-105*(1.0-ease_motion(t/1.5))),2.10,0.0,1.0 if t<1.65 else clampf((2.15-t)/.5,0.0,1.0))
-            else:
-                var groups: int=[3,6,12][mode]
-                if t<1.72:
-                    label_phase("tri-sword groups "+str(groups)+" / command at midflight")
-                    var v: float=clampf((t-.28)/1.44,0.0,1.0)
-                    for i in range(groups):
-                        var a: float=TAU*float(i)/float(groups)
-                        var start: Vector2=torso+Vector2(cos(a)*108.0,sin(a)*69.0-68)
-                        var cmd: Vector2=Vector2(588,350)+Vector2(cos(a)*155.0,sin(a)*88.0)
-                        var end: Vector2=target+Vector2(cos(a)*45.0,sin(a)*23.0)
-                        var pos: Vector2=start.lerp(cmd,ease_motion(v*2.0)) if v<.5 else cmd.lerp(end,ease_motion((v-.5)*2.0))
-                        var direction: float=(cmd-start).angle() if v<.5 else (end-cmd).angle()
-                        fx(i,0,fmod(t*2.0+float(i)*.07,1.0),pos,0.76 if groups<12 else 0.58,direction,.96)
-                elif t<2.42:
-                    label_phase("one closure group fixture")
-                    fx(0,1,(t-1.72)/.70,target,2.12,0.0,1.0-(t-1.72)*.55)
-    
+                if t<2.42:
+                    var v: float=clampf((t-1.72)/.70,0.0,1.0)
+                    fx(0,2,v,target+Vector2(0,-105*(1.0-ease_motion(v))),2.10,0.0,clampf((2.42-t)/.12,0.0,1.0))
+            elif t<2.42:
+                label_phase("one closure group fixture")
+                fx(0,1,(t-1.72)/.70,target,2.12,0.0,1.0-(t-1.72)*.55)
+
 func _draw() -> void:
     var background := Color("c7d3c5") if bright else Color("16252f")
     var ground := Color("aabca9") if bright else Color("2b3d42")

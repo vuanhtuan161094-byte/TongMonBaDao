@@ -73,7 +73,7 @@ jobs:
               test -s "$O/${id}_${stamp}.png"
             done
             if [ "$id" = F10 ]; then
-              for stamp in 6.12 8.65; do ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/$id.mp4" -frames:v 1 "$O/${id}_${stamp}.png"; done
+              for stamp in 6.12 8.65 9.90 10.10; do ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/$id.mp4" -frames:v 1 "$O/${id}_${stamp}.png"; done
             fi
             rm "$O/$id.avi"
           done

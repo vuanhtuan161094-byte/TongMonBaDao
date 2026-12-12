@@ -53,6 +53,16 @@ def refine(cell, sid, clip):
     ink = Image.new("RGBA",cell.size,tuple(bytes.fromhex(low))+(0,))
     ink.putalpha(ink_alpha)
     ink.alpha_composite(core)
+    # Close fine interior gaps only on thin readable material; source silhouettes stay bounded.
+    # Original pixels are composited on top, not repainted or removed.
+    if sid in ("F10","P02","P04","F08","P07"):
+        kernel = 7 if sid == "F10" and clip in (0,2) else 3
+        closed = a.filter(ImageFilter.MaxFilter(kernel)).filter(ImageFilter.MinFilter(kernel))
+        gap = ImageChops.subtract(closed,a).point(lambda x:min(230,int(x*1.35)))
+        fill = Image.new("RGBA",cell.size,tuple(bytes.fromhex(mid))+(0,))
+        fill.putalpha(gap)
+        fill.alpha_composite(ink)
+        return fill
     return ink
 
 def main():
