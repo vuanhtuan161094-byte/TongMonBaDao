@@ -1,5 +1,12 @@
 name: F10 Sword Refoundation native review
 on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/**'
+      - 'tools/vfx/stage_f10_refoundation.py'
+      - 'tools/vfx/check_f10_alpha_probe.py'
+      - '.github/workflows/sword-f10-refoundation-native.yml'
   workflow_dispatch:
   workflow_call:
 permissions:

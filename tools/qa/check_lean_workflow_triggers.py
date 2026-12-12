@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep the deployment branch to one automatic CI smoke workflow."""
+"""Validate CI safety and canonical smoke; allow multiple scoped automatic workflows."""
 
 from pathlib import Path
 import re
@@ -55,8 +55,10 @@ def main() -> int:
             errors.append(f"{path.name}: deep/manual workflow must expose workflow_dispatch or workflow_call")
 
     push_workflows = sorted(name for name, events in event_map.items() if "push" in events)
-    if push_workflows != ["ci-smoke.yml"]:
-        errors.append(f"expected only ci-smoke.yml to trigger on push; found {push_workflows}")
+    # Owner 2026-12-12 22:55 ICT: no project-wide automatic workflow count limit.
+    # Canonical smoke remains mandatory; independent specialist CI may run concurrently.
+    if "ci-smoke.yml" not in push_workflows:
+        errors.append("ci-smoke.yml: canonical push smoke must remain enabled")
 
     smoke = WORKFLOWS / "ci-smoke.yml"
     smoke_text = smoke.read_text(encoding="utf-8") if smoke.exists() else ""
@@ -106,7 +108,8 @@ def main() -> int:
         return 1
 
     print(
-        f"LEAN_CI PASS workflows={len(files)} automatic=ci-smoke.yml "
+        f"LEAN_CI PASS workflows={len(files)} automatic={len(push_workflows)} "
+        f"push_workflows={','.join(push_workflows)} "
         f"dispatch_or_call={len(event_map)}"
     )
     return 0

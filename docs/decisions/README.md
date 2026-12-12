@@ -1,6 +1,9 @@
 # TMB — Decision Register / ADR index
 07/12/2026 | source pin `cb0a850f90427a13db265ad943e086d66fce331d`. This is an index of existing authority, not a new design or runtime database. [Master](../GAME_SYSTEM_ARCHITECTURE.md) · [Dependencies](../operations/luna/GAMEPLAY_INDEX.json) · [Current implementation](../../CURRENT_CHECKPOINT.md#tmb-current-status).
 
+## Owner CI policy — parallel workflows permitted (2026-12-12 22:55 ICT)
+Owner: “Bỏ cái 1uy tắc chỉ 1 cl chạy 1 duej án” (remove the one-CI-per-project restriction). The previous requirement that only ci-smoke.yml may trigger on push is **SUPERSEDED**. Multiple independent, task-scoped CI workflows/jobs may trigger and run concurrently on PR72; do not serialize distinct workflows merely to enforce a count of one. Use relevant branch/path filters and existing workflows where suitable; do not automatically enable every historical workflow or duplicate captures. Keep canonical smoke, strict test gates, Save v5 and its concurrency protection, one canonical Web build, expected-HEAD writes, nonoverlapping writer coordination, no force/cancellation/main merge/public deploy and all other effective LOCKs. CI success is not owner art or gameplay approval. This is CI governance only, not new gameplay/asset/production authorization.
+
 ## Combat decision reset — owner 2026-12-12
 
 Owner instruction 2026-12-12 09:21 ICT: “xóa tất cả các quyết định combat, hoặc thông tin cũ gây nhầm lẫn đã”; preceding explicit instruction: “AoE native đang giới hạn ba mục tiêu sao lại có cái giới hạn này. xóa đi.” This section is the sole active cross-school Combat design authority, superseding every pre-reset Combat mechanic decision, whether labelled LOCK, HOLD, OWNER_SELECTED, OWNER_LOCKED, ACCEPTED, default, old proposal or current runtime restriction. It is a design-authority reset, not a gameplay wipe.

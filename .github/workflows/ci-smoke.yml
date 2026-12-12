@@ -74,13 +74,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  f10_ethereal_native_review:
-    name: F10 explicit ethereal native visual review
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[f10-ethereal-review]') }}
-    permissions:
-      contents: read
-    uses: ./.github/workflows/sword-f10-refoundation-native.yml
-
   publish_web_after_smoke:
     name: Build canonical Web after smoke (public deployment only on explicit release)
     if: ${{ always() && github.event_name == 'push' && needs.smoke.result == 'success' && (needs.imperial_art_closure.result == 'success' || needs.imperial_art_closure.result == 'skipped') && (contains(github.event.head_commit.message, '[web-deploy]') || contains(github.event.head_commit.message, '[web-playtest]')) }}
@@ -108,7 +101,7 @@ jobs:
       XDG_CACHE_HOME: /tmp/tmb-godot-cache
     steps:
       - uses: actions/checkout@v4
-      - name: Enforce lean workflow topology
+      - name: Validate CI safety and canonical smoke
         run: python3 tools/qa/check_lean_workflow_triggers.py
       - name: Install pinned Godot 4.7.2
         shell: bash
