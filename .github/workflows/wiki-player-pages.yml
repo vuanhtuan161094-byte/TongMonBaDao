@@ -12,6 +12,9 @@ on:
       publish:
         type: boolean
         default: true
+      map01_art_closure:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -318,6 +321,22 @@ jobs:
           cp godot/art/map01/imperial_native/vegetation_r4/manifest.json "$PROOF/vegetation-r4-runtime-manifest.json"
           cp godot/art/map01/imperial_native/environment_r1/manifest.json "$PROOF/environment-r1-manifest.json"
 
+      - name: Retrieve same-run verified ART-C1 candidate
+        if: ${{ inputs.map01_art_closure }}
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-art-closure-${{ github.sha }}
+          path: ${{ runner.temp }}/art-c1-pack
+
+      - name: Stage ART-C1 material variants without replacing immutable assets
+        if: ${{ inputs.map01_art_closure }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NATIVE=godot/art/map01/imperial_native
+          /usr/bin/python3 tools/art/original_world_factory/bake_map01_art_closure.py --native "$NATIVE" --living "$NATIVE/living" --out "$RUNNER_TEMP/art-c1-stage" --pack "$RUNNER_TEMP/art-c1-pack" --mode stage
+          cp "$NATIVE/environment_closure/manifest.json" "$RUNNER_TEMP/one-game-export-proof/art-closure-manifest.json"
+
       - name: Import and export the CURRENT Godot main game to Web
         shell: bash
         run: |
@@ -407,7 +426,9 @@ jobs:
           ENV_R1=0
           if [[ -f godot/art/map01/imperial_native/environment_r1/manifest.json ]]; then ENV_R1=1; fi
           test -s godot/art/map01/imperial_native/vegetation_r4/manifest.json
-          ONEGAME_VEG_R4=1 ONEGAME_ENV_R1="$ENV_R1" ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+          ART_C1=0
+          if [[ -f godot/art/map01/imperial_native/environment_closure/manifest.json ]]; then ART_C1=1; fi
+          ONEGAME_ART_C1="$ART_C1" ONEGAME_VEG_R4=1 ONEGAME_ENV_R1="$ENV_R1" ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
       # Owner-approved, explicit full-data visual fixture. Same canonical
       # scene and already imported R1 assets, separate XDG directory, no
       # production Save or public Web fixture. Run even if the existing

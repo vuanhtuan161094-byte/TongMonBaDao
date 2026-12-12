@@ -16,6 +16,7 @@ const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
 const measurePerf=process.env.ONEGAME_PERF==='1';
 const envR1=process.env.ONEGAME_ENV_R1==='1';
 const vegR4=process.env.ONEGAME_VEG_R4==='1';
+const artC1=process.env.ONEGAME_ART_C1==='1';
 // The existing internal Imperial living build requires the actual native canvas.
 const requireNative=measurePerf;
 if(!url||!out||!process.env.CHROME_EXECUTABLE)throw Error('browser smoke config missing');
@@ -108,6 +109,10 @@ function disciplePanelDelta(a,b){
    if(!samples.length)throw Error('Actual Godot FPS sample missing at '+target);
    const last=samples.at(-1);
    result.perf_by_zoom[String(Math.round(target*100))]={godot:last,wall,sample_count:samples.length,scope:'Chromium SwiftShader; actual camera; not hardware GPU'};
+   if(artC1){
+     const lod=last.native_texture_lod;
+     if(!lod||lod.art_c1_variants!==38||lod.art_c1_missing.length||lod.art_c1_base.length+lod.paths.length===0)throw Error('ART-C1 real draw missing at '+target+': '+JSON.stringify(lod));
+   }
    const cache=last.native_texture_lod?.static_cache;
    if(vegR4&&cache){
      const baseGrace=cache.base_retained_bytes-cache.base_visible_bytes;
@@ -436,6 +441,23 @@ function disciplePanelDelta(a,b){
    if(visible.size!==20)throw Error('All twenty new core scenery chunks not actually drawn in full overview: '+visible.size);
    for(const zoom of ['12','120','180','240'])if(!result.perf_by_zoom[zoom])throw Error('Missing measured FPS at '+zoom+'%');
    result.ci392_overview_comparison={baseline_fps:12.1008704659084,current_fps:result.perf_by_zoom['12'].godot.fps,scope:'separate CI SwiftShader runs; not controlled A/B or hardware acceptance'};
+   if(artC1){
+     const baseline={'12':[18.4141945350416,647760606],'120':[18.0689683333674,477683278],'180':[17.8891820580475,402733462],'240':[18.0128985219773,402733462]};
+     const observed=new Set(allDraws.flatMap(d=>[...(d.art_c1_base||[]),...d.paths]));
+     result.art_c1_drawn_paths=[...observed].sort();
+     if(allDraws.some(d=>d.art_c1_variants!==38||d.art_c1_missing?.length)||!result.art_c1_drawn_paths.some(p=>p.startsWith('ground_'))||!result.art_c1_drawn_paths.some(p=>p.startsWith('living/')))throw Error('ART-C1 registration/draw blocker');
+     result.art_c1_perf_comparison={};
+     const regressions=[];
+     for(const [zoom,[fps,bytes]] of Object.entries(baseline)){
+       const s=result.perf_by_zoom[zoom].godot;
+       const row={baseline_fps:fps,fps:s.fps,ratio:s.fps/fps,baseline_texture_bytes:bytes,texture_bytes:s.render_texture_memory_bytes};
+       result.art_c1_perf_comparison[zoom]=row;
+       // Separate software CI runs vary; flag material regressions rather
+       // than claiming exact hardware parity. Budget remains hard.
+       if(row.ratio<.90||row.texture_bytes==null||row.texture_bytes>bytes+32*1024*1024)regressions.push(zoom);
+     }
+     if(regressions.length)throw Error('ART-C1 performance regression vs CI402 at '+regressions.join(', '));
+   }
  }
  if(result.faults.length)throw Error(result.faults.join(' | '));
  result.verdict='ONEGAME_MAIN_BROWSER_SMOKE_PASS';console.log(result.verdict);
