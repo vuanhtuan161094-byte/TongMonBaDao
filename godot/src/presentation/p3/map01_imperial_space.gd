@@ -1166,7 +1166,7 @@ func native_annex_scenery_rows() -> Array[Dictionary]:
                 var at:=project_native(xy,z)
                 var region: Rect2=template["region"]
                 var dest:=Rect2(at-Vector2(template["pivot"]),region.size)
-                result.append({"feature":"annex_scenery","kind":"scenery","path":groups[str(template["group"])]["path"],"rect":dest,"draw_rect":dest,"draw_region":region,"world":at,"depth":xy.x+xy.y})
+                result.append({"feature":"annex_scenery","kind":"scenery","annex_source_id":str(template["id"]),"path":groups[str(template["group"])]["path"],"rect":dest,"draw_rect":dest,"draw_region":region,"world":at,"depth":xy.x+xy.y})
                 reserved.append(safe)
     return result
 

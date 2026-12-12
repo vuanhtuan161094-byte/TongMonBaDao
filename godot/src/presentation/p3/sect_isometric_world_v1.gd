@@ -292,6 +292,20 @@ var _env_r1_used: Dictionary = {}
 var _env_r1_bytes := 0
 var _env_r1_active := false
 var _env_r1_last_receipt := ""
+var _veg_r4_variants: Dictionary = {}
+var _veg_r4_annex: Dictionary = {}
+var _veg_r4_low_textures: Dictionary = {}
+var _veg_r4_annex_textures: Dictionary = {}
+var _veg_r4_reserved_bytes := 0
+var _veg_r4_low_loaded_bytes := 0
+var _veg_r4_annex_loaded_bytes := 0
+var _veg_r4_used: Dictionary = {}
+var _veg_r4_failures: Array[String] = []
+var _detail_selected: Dictionary = {}
+var _detail_sizes: Dictionary = {}
+var _detail_loaded_bytes := 0
+var _native_lod_receipt: Dictionary = {}
+const VEG_R4_RECEIPT_SHA := "2fc88c2b3168b1ace5f52a45e2939ce663a88941dbf37cd6c30aaf6cafdd85bb"
 const NATIVE_PREMIUM_SHADER = preload("res://art/onegame_world_r2/native_premium_surface.gdshader")
 const NATIVE_PREMIUM_GRASS = preload("res://art/onegame_world_r2/native_detail_grass.svg")
 const NATIVE_PREMIUM_STONE = preload("res://art/onegame_world_r2/native_detail_stone.svg")
@@ -1523,13 +1537,17 @@ func set_legacy_transform(zoom: float, legacy_position: Vector2) -> bool:
     )/z
     # Called every main-scene frame. A static camera does not need to
     # recalculate visible chunks or re-render thousands of ground tiles.
-    if is_equal_approx(camera.zoom.x,z) and camera.position.is_equal_approx(next_position):
+    var settled := _native_lod_settled_zoom(z)
+    if is_equal_approx(camera.zoom.x,z) and camera.position.is_equal_approx(next_position) and (not settled or absf(camera.zoom.x-z)<0.000001):
         return false
     camera.zoom = Vector2.ONE*z
     camera.position = next_position
     _sync_native_premium_surface()
     _update_chunks()
     return true
+
+func _native_lod_settled_zoom(z: float) -> bool:
+    return absf(z-0.12)<0.000001 or absf(z-1.2)<0.000001 or absf(z-1.8)<0.000001 or absf(z-2.4)<0.000001
 
 func native_premium_surface_active() -> bool:
     return _native_premium_surface!=null and material==_native_premium_surface
@@ -1549,12 +1567,31 @@ func _sync_native_premium_surface() -> void:
             var receipt: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
             if receipt is Dictionary and receipt.get("schema","")=="tmb.map01.environment_r1.candidate.v1" and receipt.get("source_unchanged",false) and receipt.get("source_blend_sha256","")=="5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475":
                 _env_r1_variants=receipt.get("variants",{})
+        var veg_path := ENV_R1_ROOT+"vegetation_r4/manifest.json"
+        if FileAccess.file_exists(veg_path):
+            var veg: Variant=JSON.parse_string(FileAccess.get_file_as_string(veg_path))
+            if veg is Dictionary and veg.get("schema","")=="tmb.map01.vegetation_r4.runtime.v1" and veg.get("source_receipt_sha256","")==VEG_R4_RECEIPT_SHA and int(veg.get("placements",0))==825 and int(veg.get("budget",0))==ENV_R1_BUDGET and bool(veg.get("source_unchanged",false)):
+                var rows: Dictionary=veg.get("variants",{})
+                var annex: Dictionary=veg.get("annex",{})
+                var reserve:=int(veg.get("reserved_bytes",0))
+                if rows.size()==20 and annex.size()==7 and reserve>0 and reserve<25*1024*1024:
+                    _veg_r4_variants=rows
+                    _veg_r4_annex=annex
+                    _veg_r4_reserved_bytes=reserve
+                    print("MAP01 VEG_R4 PACK "+JSON.stringify({"groups":rows.size(),"annex":annex.size(),"reserve":reserve,"source_receipt_sha256":VEG_R4_RECEIPT_SHA}))
     var active := imperial_native_active and not pve_landscape and camera!=null and camera.zoom.x>=1.8-0.000001 and not _env_r1_variants.is_empty()
     if active!=_env_r1_active:
         _env_r1_active=active
         queue_redraw()
-    if not active:
+    if not imperial_native_active or pve_landscape:
         _env_r1_textures.clear()
+        _detail_sizes.clear()
+        _detail_selected.clear()
+        _detail_loaded_bytes=0
+        _veg_r4_low_textures.clear()
+        _veg_r4_annex_textures.clear()
+        _veg_r4_low_loaded_bytes=0
+        _veg_r4_annex_loaded_bytes=0
         _env_r1_last_receipt=""
     # Verified source candidate is shaded offline; do not stack classifier.
     if active or not imperial_native_active or pve_landscape or camera==null or camera.zoom.x<=0.72:
@@ -1855,7 +1892,8 @@ func _update_chunks() -> void:
     if camera == null:
         return
     if imperial_native_active:
-        var changed := not sect_draw_view_initialized or camera.position.distance_squared_to(sect_draw_view_position)>=SECT_REDRAW_WORLD_DISTANCE*SECT_REDRAW_WORLD_DISTANCE or absf(camera.zoom.x-sect_draw_view_zoom)>=SECT_REDRAW_ZOOM_DELTA
+        var settled := _native_lod_settled_zoom(camera.zoom.x) and absf(camera.zoom.x-sect_draw_view_zoom)>=0.000001
+        var changed := not sect_draw_view_initialized or camera.position.distance_squared_to(sect_draw_view_position)>=SECT_REDRAW_WORLD_DISTANCE*SECT_REDRAW_WORLD_DISTANCE or absf(camera.zoom.x-sect_draw_view_zoom)>=SECT_REDRAW_ZOOM_DELTA or settled
         if changed:
             sect_draw_view_initialized = true
             sect_draw_view_position = camera.position
@@ -3677,30 +3715,166 @@ func _native_texture(path: String) -> Texture2D:
 
 # Whole-image close-view LOD. Logical rectangles, pick masks, route
 # anchors, facility icons and fixed source regions retain canonical data.
+func _native_lod_rel(path: String) -> String:
+    return path.trim_prefix(ENV_R1_ROOT) if path.begins_with(ENV_R1_ROOT) else ""
+
+func _native_lod_rect(raw: Array) -> Rect2:
+    return Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3]))
+
+func _native_lod_candidate(candidates: Dictionary,key: String,bytes: int,rect: Rect2,priority: int) -> void:
+    var distance:=rect.get_center().distance_squared_to(camera.position)
+    if not candidates.has(key) or distance<float(candidates[key]["distance"]):
+        candidates[key]={"key":key,"bytes":bytes,"distance":distance,"priority":priority}
+
+# One shared bounded cache for NEW vegetation HD and environment HD.
+# Reserve all low and annex textures up front, even if not loaded yet.
+# Existing canonical building/terrain/actor caches are outside this budget.
+func _prepare_native_detail(view: Rect2) -> void:
+    _detail_selected.clear()
+    var candidates: Dictionary={}
+    if _env_r1_active:
+        for row: Dictionary in imperial_space.visible_layer_tiles("ground",view):
+            var rel:=_native_lod_rel(str(row["path"]))
+            if _env_r1_variants.has(rel):
+                var size: Array=_env_r1_variants[rel]["size"]
+                _native_lod_candidate(candidates,"env:"+rel,int(size[0])*int(size[1])*4,row["rect"],0)
+    for art: Dictionary in imperial_native_draw_rows:
+        if bool(art.get("field_v9",false)) or str(art.get("feature",""))=="annex_scenery":
+            continue
+        var rel:=_native_lod_rel(str(art["path"]))
+        var rect: Rect2=art.get("draw_rect",art["rect"])
+        if _veg_r4_variants.has(rel):
+            var crop:=_native_lod_rect(_veg_r4_variants[rel]["crop"])
+            rect=Rect2((art["rect"] as Rect2).position+crop.position,crop.size)
+            if camera.zoom.x>=1.19 and rect.intersects(view):
+                _native_lod_candidate(candidates,"veg:"+rel,int(_veg_r4_variants[rel]["hd"]["bytes"]),rect,1)
+        elif _env_r1_active and _env_r1_variants.has(rel) and rect.intersects(view):
+            var size: Array=_env_r1_variants[rel]["size"]
+            _native_lod_candidate(candidates,"env:"+rel,int(size[0])*int(size[1])*4,rect,0)
+    var ordered: Array=candidates.values()
+    ordered.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
+        if int(a["priority"])!=int(b["priority"]):
+            return int(a["priority"])<int(b["priority"])
+        if is_equal_approx(float(a["distance"]),float(b["distance"])):
+            return str(a["key"])<str(b["key"])
+        return float(a["distance"])<float(b["distance"]))
+    var reserved:=_veg_r4_reserved_bytes
+    for row: Dictionary in ordered:
+        var bytes:=int(row["bytes"])
+        if bytes>0 and reserved+bytes<=ENV_R1_BUDGET:
+            _detail_selected[str(row["key"])]=bytes
+            reserved+=bytes
+    # Evict before acquiring new detail. The previous CanvasItem draw may
+    # keep a transient GPU reference; this is retained-resource accounting,
+    # not a guarantee of driver VRAM peak.
+    for key in _env_r1_textures.keys():
+        if not _detail_selected.has(key):
+            _env_r1_textures.erase(key)
+            _detail_loaded_bytes-=int(_detail_sizes.get(key,0))
+            _detail_sizes.erase(key)
+    _detail_loaded_bytes=maxi(0,_detail_loaded_bytes)
+
+func _native_detail_texture(key: String,path: String,size: Array) -> Texture2D:
+    if not _detail_selected.has(key) or size.size()!=2:
+        return null
+    var bytes:=int(size[0])*int(size[1])*4
+    if bytes!=int(_detail_selected[key]):
+        return null
+    if not _env_r1_textures.has(key):
+        if _veg_r4_reserved_bytes+_detail_loaded_bytes+bytes>ENV_R1_BUDGET:
+            return null
+        var tex := ResourceLoader.load(path,"Texture2D",ResourceLoader.CACHE_MODE_IGNORE) as Texture2D if ResourceLoader.exists(path,"Texture2D") else null
+        if tex==null or tex.get_width()!=int(size[0]) or tex.get_height()!=int(size[1]):
+            return null
+        _env_r1_textures[key]=tex
+        _detail_sizes[key]=bytes
+        _detail_loaded_bytes+=bytes
+    return _env_r1_textures[key] as Texture2D
+
 func _env_r1_texture(path: String) -> Texture2D:
-    if not _env_r1_active or not path.begins_with(ENV_R1_ROOT):
+    var rel:=_native_lod_rel(path)
+    if not _env_r1_active or not _env_r1_variants.has(rel):
         return _native_texture(path)
-    var rel := path.trim_prefix(ENV_R1_ROOT)
-    if not _env_r1_variants.has(rel):
+    var row: Dictionary=_env_r1_variants[rel]
+    var size: Array=row["size"]
+    var tex:=_native_detail_texture("env:"+rel,ENV_R1_ROOT+"environment_r1/"+rel,size)
+    if tex==null:
         return _native_texture(path)
-    var row: Dictionary = _env_r1_variants[rel]
-    var size: Array = row.get("size",[])
-    if size.size()!=2:
-        return _native_texture(path)
-    var bytes := int(size[0])*int(size[1])*4
     if not _env_r1_used.has(rel):
-        if _env_r1_bytes+bytes>ENV_R1_BUDGET:
-            return _native_texture(path)
         _env_r1_used[rel]=true
-        _env_r1_bytes+=bytes
-    if not _env_r1_textures.has(rel):
-        var candidate := ResourceLoader.load(ENV_R1_ROOT+"environment_r1/"+rel,"Texture2D",ResourceLoader.CACHE_MODE_IGNORE) as Texture2D
-        if candidate==null or candidate.get_width()!=int(size[0]) or candidate.get_height()!=int(size[1]):
-            _env_r1_used.erase(rel)
-            _env_r1_bytes-=bytes
-            return _native_texture(path)
-        _env_r1_textures[rel]=candidate
-    return _env_r1_textures[rel] as Texture2D
+        _env_r1_bytes+=int(size[0])*int(size[1])*4
+    return tex
+
+func _veg_r4_low_texture(rel: String,row: Dictionary) -> Texture2D:
+    if not _veg_r4_low_textures.has(rel):
+        var size: Array=row["size"]
+        var path:=ENV_R1_ROOT+str(row["file"])
+        var bytes:=int(row["bytes"])
+        if _veg_r4_low_loaded_bytes+_veg_r4_annex_loaded_bytes+bytes>_veg_r4_reserved_bytes:
+            return null
+        var tex:=ResourceLoader.load(path,"Texture2D",ResourceLoader.CACHE_MODE_IGNORE) as Texture2D if ResourceLoader.exists(path,"Texture2D") else null
+        if tex==null or tex.get_width()!=int(size[0]) or tex.get_height()!=int(size[1]):
+            return null
+        _veg_r4_low_textures[rel]=tex
+        _veg_r4_low_loaded_bytes+=bytes
+    return _veg_r4_low_textures[rel] as Texture2D
+
+func _veg_r4_annex_texture(ident: String) -> Texture2D:
+    if not _veg_r4_annex.has(ident):
+        return null
+    if not _veg_r4_annex_textures.has(ident):
+        var row: Dictionary=_veg_r4_annex[ident]
+        var path:=ENV_R1_ROOT+str(row["file"])
+        var size: Array=row["size"]
+        var bytes:=int(row["bytes"])
+        if _veg_r4_low_loaded_bytes+_veg_r4_annex_loaded_bytes+bytes>_veg_r4_reserved_bytes:
+            return null
+        var tex:=ResourceLoader.load(path,"Texture2D",ResourceLoader.CACHE_MODE_IGNORE) as Texture2D if ResourceLoader.exists(path,"Texture2D") else null
+        if tex==null or tex.get_width()!=int(size[0]) or tex.get_height()!=int(size[1]):
+            return null
+        _veg_r4_annex_textures[ident]=tex
+        _veg_r4_annex_loaded_bytes+=bytes
+    return _veg_r4_annex_textures[ident] as Texture2D
+
+# 0 = not a new vegetation row; 1 = handled but culled;
+# 2 = actually drawn; -1 = missing sidecar, never count as new art.
+func _draw_veg_r4(art: Dictionary,view: Rect2) -> int:
+    if _veg_r4_variants.is_empty():
+        return 0
+    var rel:=_native_lod_rel(str(art["path"]))
+    if str(art.get("feature",""))=="annex_scenery":
+        var dest: Rect2=art.get("draw_rect",art["rect"])
+        if not dest.intersects(view):
+            return 1
+        var ident:=str(art.get("annex_source_id",""))
+        var tex:=_veg_r4_annex_texture(ident)
+        if tex==null:
+            _veg_r4_failures.append("annex:"+ident)
+            return -1
+        draw_texture_rect(tex,dest,false)
+        return 2
+    if not _veg_r4_variants.has(rel):
+        return 0
+    var row: Dictionary=_veg_r4_variants[rel]
+    var crop:=_native_lod_rect(row["crop"])
+    var dest:=Rect2((art["rect"] as Rect2).position+crop.position,crop.size)
+    if not dest.intersects(view):
+        return 1
+    var hd: Dictionary=row["hd"]
+    var tex:=_native_detail_texture("veg:"+rel,ENV_R1_ROOT+str(hd["file"]),hd["size"])
+    var level:="hd"
+    if tex==null:
+        tex=_veg_r4_low_texture(rel,row["low"])
+        level="low"
+    if tex==null:
+        _veg_r4_failures.append(rel)
+        return -1
+    draw_texture_rect(tex,dest,false)
+    _veg_r4_used[rel]=level
+    return 2
+
+func native_texture_lod_receipt() -> Dictionary:
+    return _native_lod_receipt.duplicate(true)
 
 func native_facility_texture(kind: String, id: String = "") -> Texture2D:
     for row: Dictionary in imperial_native_rows:
@@ -3838,8 +4012,14 @@ func _draw_native_view() -> void:
         return
     _env_r1_used.clear()
     _env_r1_bytes=0
-    var half := _view_size()*.5/camera.zoom.x+Vector2(220,220)
+    _veg_r4_used.clear()
+    _veg_r4_failures.clear()
+    var actual_half:=_view_size()*.5/camera.zoom.x
+    var half := actual_half+Vector2(220,220)
     var view := Rect2(camera.position-half,half*2.0)
+    # Select expensive details only for the actual camera plus a small
+    # prefetch margin. The wider canonical draw cull stays unchanged.
+    _prepare_native_detail(Rect2(camera.position-actual_half,actual_half*2.0).grow(48.0))
     # The approved alpha terrain has a real edge. Use a quiet UI matte for
     # outside-world pixels instead of the engine default gray; no fake land.
     draw_rect(view,Color("233b31"))
@@ -3850,15 +4030,27 @@ func _draw_native_view() -> void:
     var visible_art := 0
     var missing_art := 0
     for art: Dictionary in imperial_native_draw_rows:
+        var veg:=_draw_veg_r4(art,view)
+        if veg!=0:
+            if veg==2:
+                visible_art+=1
+            elif veg<0:
+                missing_art+=1
+            continue
         var rect: Rect2=art.get("draw_rect",art["rect"])
         if not rect.intersects(view):
             continue
         var v9:=field_v9.active and bool(art.get("field_v9",false))
         var path := field_v9.field_path() if v9 else str(art["path"])
-        var tex := _native_texture(path) if v9 or art.has("draw_region") else _env_r1_texture(path)
+        var tex := _native_texture(path) if v9 else _env_r1_texture(path)
         if tex!=null:
             if art.has("draw_region"):
-                draw_texture_rect_region(tex,rect,art["draw_region"],Color.WHITE,false,true)
+                var source_region: Rect2=art["draw_region"]
+                var rel:=_native_lod_rel(path)
+                if _env_r1_used.has(rel):
+                    var scale:=float(_env_r1_variants[rel]["scale"])
+                    source_region=Rect2(source_region.position*scale,source_region.size*scale)
+                draw_texture_rect_region(tex,rect,source_region,Color.WHITE,false,true)
             else:
                 draw_texture_rect(tex,rect,false)
             if v9:
@@ -3875,17 +4067,32 @@ func _draw_native_view() -> void:
         else:
             missing_art+=1
     _draw_placement_preview()
-    # Retain only actually submitted close textures, not a full-map HD cache.
-    for key in _env_r1_textures.keys():
-        if not _env_r1_used.has(key):
-            _env_r1_textures.erase(key)
-    if _env_r1_active:
-        var used := _env_r1_used.keys()
-        used.sort()
-        var signature := str(camera.zoom.x)+JSON.stringify(used)
+    var used := _env_r1_used.keys()
+    used.sort()
+    var vegetation_low: Array[String]=[]
+    var vegetation_hd: Array[String]=[]
+    for key in _veg_r4_used:
+        if _veg_r4_used[key]=="hd":
+            vegetation_hd.append(str(key))
+        else:
+            vegetation_low.append(str(key))
+    vegetation_low.sort()
+    vegetation_hd.sort()
+    var hall_center:=Vector2.ZERO
+    if imperial_space.native_feature_rows.has("main_hall"):
+        hall_center=(imperial_space.native_feature_rows["main_hall"]["rect"] as Rect2).get_center()
+    _native_lod_receipt={"zoom":camera.zoom.x,"center":[camera.position.x,camera.position.y],
+        "hall_center":[hall_center.x,hall_center.y],"paths":used,"decoded_bytes":_env_r1_bytes,
+        "veg_groups":_veg_r4_variants.size(),"veg_low":vegetation_low,"veg_hd":vegetation_hd,
+        "missing":_veg_r4_failures.duplicate(),"detail_cache_bytes":_detail_loaded_bytes,
+        "low_loaded_bytes":_veg_r4_low_loaded_bytes,"annex_loaded_bytes":_veg_r4_annex_loaded_bytes,
+        "reserve_bytes":_veg_r4_reserved_bytes,"cache_bytes":_detail_loaded_bytes+_veg_r4_low_loaded_bytes+_veg_r4_annex_loaded_bytes,
+        "budget":ENV_R1_BUDGET}
+    if _env_r1_active or not _veg_r4_variants.is_empty():
+        var signature:=JSON.stringify(_native_lod_receipt)
         if signature!=_env_r1_last_receipt:
             _env_r1_last_receipt=signature
-            print("MAP01 ENV_R1 DRAW "+JSON.stringify({"zoom":camera.zoom.x,"paths":used,"decoded_bytes":_env_r1_bytes,"budget":ENV_R1_BUDGET}))
+            print("MAP01 ENV_R1 DRAW "+signature)
     # Distinguish actual native CanvasItem draw from source-pack registration.
     if not imperial_native_draw_logged and visible_art>0 and missing_art==0:
         imperial_native_draw_logged=true

@@ -208,8 +208,12 @@ jobs:
         run: |
           set -euo pipefail
           PACK=godot/art/map01/imperial
-          sudo apt-get update -qq
-          sudo apt-get install -y python3-pil
+          if ! /usr/bin/python3 -c 'from PIL import Image'; then
+            UBUNTU_SOURCES=/etc/apt/sources.list.d/ubuntu.sources
+            test -s "$UBUNTU_SOURCES"
+            sudo apt-get -o Dir::Etc::sourcelist="$UBUNTU_SOURCES" -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist="$UBUNTU_SOURCES" -o Dir::Etc::sourceparts=- install -y python3-pil
+          fi
           # CI291 proved these exact immutable inputs. Reuse the complete receipt
           # including five HOLDs; no Blender startup, bake or repeated route evaluation.
           test -s "$PACK/manifest.json"
@@ -287,41 +291,32 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # Explicit owner-authorized source derivative only. Canonical manifests,
-      # CI291 route receipt and CI252 Save remain immutable.
-      - name: Bake and verify ENV-R1 close-view source candidate
-        if: ${{ contains(github.event.head_commit.message, '[env-r1]') }}
+      # VEG-R4 owner-approved exact source integration. No repeat Blender
+      # bake and no old-geometry ENV scenery mixed with CI399.
+      - name: Retrieve exact CI399 complete VEG-R4 source
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-vegetation-coverage-29addd80968ab55a47eaba3417908820f6fbeeae
+          run-id: 48948522907
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/veg-r4-coverage
+
+      - name: Retrieve exact CI393 ENV-R1 source (ground and hall)
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-environment-r1-bfdcc8e16977eeb547517331db627a288c7a75be
+          run-id: 48935081754
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/env-r1-accepted
+
+      - name: Stage 20 exact CI399 scenery LODs and verified ENV-R1 detail
         shell: bash
         run: |
           set -euo pipefail
-          SCRIPT=tools/art/original_world_factory/bake_environment_r1.py
-          NATIVE="$RUNNER_TEMP/imperial-native-source"
-          LIVING="$RUNNER_TEMP/imperial-living-source"
-          RAW="$RUNNER_TEMP/environment-r1-raw"
-          OUT=godot/art/map01/imperial_native/environment_r1
-          /usr/bin/python3 -m py_compile "$SCRIPT"
-          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --out "$RAW" --plan-only
-          BLENDER_RELEASE=https://download.blender.org/release/Blender5.0
-          BLENDER_ARCHIVE=blender-5.0.1-linux-x64.tar.xz
-          BLENDER_DIR="$RUNNER_TEMP/tmb-blender-5.0.1"
-          mkdir -p "$BLENDER_DIR"
-          curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/$BLENDER_ARCHIVE" -o "$BLENDER_DIR/$BLENDER_ARCHIVE"
-          curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/blender-5.0.1.sha256" -o "$BLENDER_DIR/blender-5.0.1.sha256"
-          (cd "$BLENDER_DIR" && awk -v name="$BLENDER_ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
-          tar -xJf "$BLENDER_DIR/$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
-          "$BLENDER_DIR/blender" --version | grep -Fx "Blender 5.0.1"
-          "$BLENDER_DIR/blender" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python "$SCRIPT" -- --native "$NATIVE" --living "$LIVING" --out "$RAW"
-          /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --out "$RAW" --pack "$OUT"
-          cp "$RAW/render_receipt.json" "$RUNNER_TEMP/one-game-export-proof/environment-r1-render-receipt.json"
-          cp "$OUT/manifest.json" "$RUNNER_TEMP/one-game-export-proof/environment-r1-manifest.json"
-      - name: Preserve exact ENV-R1 source candidate
-        if: ${{ contains(github.event.head_commit.message, '[env-r1]') }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: map01-environment-r1-${{ github.sha }}
-          path: godot/art/map01/imperial_native/environment_r1/
-          if-no-files-found: error
-          retention-days: 14
+          /usr/bin/python3 tools/art/original_world_factory/stage_vegetation_r4_runtime.py --runtime godot/art/map01/imperial_native --coverage "$RUNNER_TEMP/veg-r4-coverage" --environment "$RUNNER_TEMP/env-r1-accepted"
+          PROOF="$RUNNER_TEMP/one-game-export-proof"
+          cp godot/art/map01/imperial_native/vegetation_r4/manifest.json "$PROOF/vegetation-r4-runtime-manifest.json"
+          cp godot/art/map01/imperial_native/environment_r1/manifest.json "$PROOF/environment-r1-manifest.json"
 
       - name: Import and export the CURRENT Godot main game to Web
         shell: bash
@@ -397,7 +392,7 @@ jobs:
           if-no-files-found: error
 
       - name: Browser smoke — actual main OneGame canvas and navigation
-        timeout-minutes: 8
+        timeout-minutes: 12
         shell: bash
         run: |
           set -euo pipefail
@@ -411,7 +406,8 @@ jobs:
           sleep 2
           ENV_R1=0
           if [[ -f godot/art/map01/imperial_native/environment_r1/manifest.json ]]; then ENV_R1=1; fi
-          ONEGAME_ENV_R1="$ENV_R1" ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+          test -s godot/art/map01/imperial_native/vegetation_r4/manifest.json
+          ONEGAME_VEG_R4=1 ONEGAME_ENV_R1="$ENV_R1" ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
       # Owner-approved, explicit full-data visual fixture. Same canonical
       # scene and already imported R1 assets, separate XDG directory, no
       # production Save or public Web fixture. Run even if the existing

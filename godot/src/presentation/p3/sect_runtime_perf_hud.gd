@@ -128,6 +128,13 @@ func _process(delta: float) -> void:
         record["native_far_actor_count"] = far_count
         record["native_tween_count"] = (host.get("actor_position_tweens") as Dictionary).size()
         record["native_zoom"] = float(host.get("map_zoom"))
+        if is_instance_valid(world) and world.camera!=null:
+            record["native_actual_zoom"]=world.camera.zoom.x
+            record["native_texture_lod"]=world.native_texture_lod_receipt()
+        var vram:=int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))
+        var texture_mem:=int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))
+        record["render_video_memory_bytes"]=vram if vram>0 else null
+        record["render_texture_memory_bytes"]=texture_mem if texture_mem>0 else null
         if not _probe_baseline.is_empty():
             var totals: Dictionary = host.get("runtime_perf_probe_totals")
             var probe: Dictionary = {"window_ms":Time.get_ticks_msec()-_probe_started_msec}

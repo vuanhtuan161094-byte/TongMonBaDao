@@ -15,6 +15,7 @@ const fieldV9Marker=fieldV9Digest?'MAP01 FIELD V9 WEB PACK READY manifest='+fiel
 const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
 const measurePerf=process.env.ONEGAME_PERF==='1';
 const envR1=process.env.ONEGAME_ENV_R1==='1';
+const vegR4=process.env.ONEGAME_VEG_R4==='1';
 // The existing internal Imperial living build requires the actual native canvas.
 const requireNative=measurePerf;
 if(!url||!out||!process.env.CHROME_EXECUTABLE)throw Error('browser smoke config missing');
@@ -71,12 +72,12 @@ function disciplePanelDelta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],native_premium_registration:[],native_premium_frames:[],native_environment_draws:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],native_premium_registration:[],native_premium_frames:[],native_environment_draws:[],veg_r4_pack_activations:0,perf_by_zoom:{},perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- const observeConsole=m=>{const t=m.text();if(t.startsWith('MAP01 ENV_R1 DRAW ')){try{result.native_environment_draws.push(JSON.parse(t.slice('MAP01 ENV_R1 DRAW '.length)));}catch(e){result.faults.push('invalid environment receipt');}}if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE PREMIUM REGISTRATION ')){try{result.native_premium_registration.push(JSON.parse(t.slice('MAP01 NATIVE PREMIUM REGISTRATION '.length)));}catch(e){result.faults.push('invalid native premium registration receipt');}}if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
+ const observeConsole=m=>{const t=m.text();if(t.startsWith('MAP01 VEG_R4 PACK ')){try{const v=JSON.parse(t.slice('MAP01 VEG_R4 PACK '.length));if(v.groups===20&&v.annex===7&&v.source_receipt_sha256==='2fc88c2b3168b1ace5f52a45e2939ce663a88941dbf37cd6c30aaf6cafdd85bb')result.veg_r4_pack_activations++;else result.faults.push('invalid VEG-R4 pack');}catch(e){result.faults.push('invalid VEG-R4 pack JSON');}}if(t.startsWith('MAP01 ENV_R1 DRAW ')){try{result.native_environment_draws.push(JSON.parse(t.slice('MAP01 ENV_R1 DRAW '.length)));}catch(e){result.faults.push('invalid environment receipt');}}if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE PREMIUM REGISTRATION ')){try{result.native_premium_registration.push(JSON.parse(t.slice('MAP01 NATIVE PREMIUM REGISTRATION '.length)));}catch(e){result.faults.push('invalid native premium registration receipt');}}if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
  page.on('console',observeConsole);
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
@@ -93,13 +94,32 @@ function disciplePanelDelta(a,b){
  fs.writeFileSync(path.join(out,name+'.png'),shot);const changed=delta(before,shot);result.screens.push({screen:name,...stats(shot),changed});
  if(changed<=.08)throw Error('no visible main content navigation: '+name);
  }
+ async function measureZoom(target,name){
+   const start=result.perf_samples.length;
+   await canvas.focus();await page.keyboard.press('F8');
+   const wall=await page.evaluate(()=>new Promise(resolve=>{
+     const ds=[];let last=performance.now(),start=last;
+     function step(t){ds.push(t-last);last=t;if(t-start>=6500){const s=ds.slice(1).sort((a,b)=>a-b);resolve({frames:s.length,mean_ms:s.reduce((a,v)=>a+v,0)/Math.max(1,s.length),p95_ms:s[Math.max(0,Math.ceil(s.length*.95)-1)],max_ms:s[s.length-1]});}else requestAnimationFrame(step);}
+     requestAnimationFrame(step);
+   }));
+   const samples=result.perf_samples.slice(start).filter(s=>Math.abs(Number(s.native_actual_zoom??s.native_zoom)-target)<1e-5);
+   fs.writeFileSync(path.join(out,name+'.png'),await canvas.screenshot());
+   await page.keyboard.press('F8');
+   if(!samples.length)throw Error('Actual Godot FPS sample missing at '+target);
+   const last=samples.at(-1);
+   result.perf_by_zoom[String(Math.round(target*100))]={godot:last,wall,sample_count:samples.length,scope:'Chromium SwiftShader; actual camera; not hardware GPU'};
+   if(vegR4){const lod=last.native_texture_lod;if(!lod||lod.veg_groups!==20||lod.cache_bytes>lod.budget||lod.reserve_bytes+lod.detail_cache_bytes>lod.budget||lod.missing.length)throw Error('VEG-R4 LOD budget/pack failure at '+target+': '+JSON.stringify(lod));}
+ }
  await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
  const main=await ready('00-main');
  if(requireNative&&(result.native_draws<1||result.native_view_state!=='drawn'))throw Error('Imperial native canvas not drawn at launch: '+JSON.stringify(result.native_holds));
  if(masterMarker&&result.master_activations<1)throw Error('MASTER not active on Web launch');
  if(imperialMarker&&result.imperial_activations<1)throw Error('IMPERIAL R1 modules not active on Web launch');
  if(fieldV9Marker&&result.field_v9_pack_activations<1)throw Error('V9 resources not verified in the running exported PCK at launch');
- if(measurePerf){
+ if(vegR4&&result.veg_r4_pack_activations<1)throw Error('CI399 VEG-R4 pack not registered in actual Web');
+ if(measurePerf&&vegR4){
+   await measureZoom(.12,'00-perf-12');
+ }else if(measurePerf){
    await canvas.focus();
    await page.keyboard.press('F8');
    const wall=await page.evaluate(()=>new Promise(resolve=>{
@@ -152,6 +172,7 @@ function disciplePanelDelta(a,b){
      result.screens.push({screen:'00-web-closeup',...stats(closeShot),changed:closeDelta});
      if(!reachedZoom(previous,1.2)||closeDelta<=.08)
        throw Error('V9 native close-up physical click did not reach 120% in Web');
+     if(measurePerf&&vegR4)await measureZoom(1.2,'00-perf-120');
      let priorShot=closeShot;
      for(const target of [1.8,2.4]){
        const start=result.native_closeups.length;
@@ -168,6 +189,7 @@ function disciplePanelDelta(a,b){
        result.screens.push({screen:name,...stats(shot),changed});
        if(!reachedZoom(start,target)||changed<=.02)throw Error('Native physical zoom failed: '+target);
        priorShot=shot;
+       if(measurePerf&&vegR4)await measureZoom(target,'00-perf-'+Math.round(target*100));
      }
      const followStart=result.native_follow_events.length;
      const premiumStart=result.native_premium_registration.length;
@@ -180,8 +202,8 @@ function disciplePanelDelta(a,b){
      const premium=result.native_premium_registration.slice(premiumStart).at(-1);
      if(!premium||!premium.surface_detail||premium.surface_policy!==(envR1?'R1_BAKED_ENVIRONMENT_R1':'R1_GRASS_STONE_WOOD_V2')||!premium.contact_shadow||Math.abs(premium.zoom-2.4)>1e-6)
        throw Error('Native premium close-view runtime registration missing: '+JSON.stringify(premium));
-     if(envR1&&!result.native_environment_draws.some(d=>Math.abs(d.zoom-2.4)<1e-6&&d.paths.some(p=>p.startsWith('ground_'))&&d.paths.some(p=>p.includes('hall')||p.startsWith('living/'))&&d.decoded_bytes<=d.budget))throw Error('No actual ground and feature ENV-R1 draw at 240%');
-     if(measurePerf){
+     if(envR1&&!vegR4&&!result.native_environment_draws.some(d=>Math.abs(d.zoom-2.4)<1e-6&&d.paths.some(p=>p.startsWith('ground_'))&&d.paths.some(p=>p.includes('hall')||p.startsWith('living/'))&&d.decoded_bytes<=d.budget))throw Error('No actual ground and feature ENV-R1 draw at 240%');
+     if(measurePerf&&!vegR4){
        const start=result.perf_samples.length;
        await canvas.focus();await page.keyboard.press('F8');
        result.browser_raf_close_240=await page.evaluate(()=>new Promise(resolve=>{
@@ -219,6 +241,43 @@ function disciplePanelDelta(a,b){
      await page.waitForTimeout(1000);
      if(!result.native_follow_events.slice(followStart).some(t=>/STOP disciple=\s*\S+/.test(t)))throw Error('Overview did not release native follow');
      beforeNav=await canvas.screenshot();
+     if(vegR4){
+       // ENV-R1 is a palace-approach source pack, not a whole-map
+       // replacement. The actor-follow camera may legitimately see none
+       // of those four assets. Move the real camera to the Hall via
+       // physical drag and wheel, using the registered world center
+       // from the renderer (not a test-only scene or injected state).
+       await page.waitForTimeout(600);
+       const overview=result.native_environment_draws.at(-1);
+       if(!overview||!overview.center||!overview.hall_center)throw Error('Native camera registration missing for palace proof');
+       const dx=(overview.center[0]-overview.hall_center[0])*overview.zoom;
+       const dy=(overview.center[1]-overview.hall_center[1])*overview.zoom;
+       await page.mouse.move(680,360);await page.mouse.down();
+       await page.mouse.move(680+dx,360+dy,{steps:12});await page.mouse.up();
+       await page.waitForTimeout(600);
+       const palaceStart=result.native_environment_draws.length;
+       for(let i=0;i<48;i++){
+         const last=result.native_environment_draws.at(-1);
+         if(last&&Math.abs(last.zoom-2.4)<1e-6)break;
+         await page.mouse.move(640,357);await page.mouse.wheel(0,-120);
+         await page.waitForTimeout(180);
+       }
+       await page.waitForTimeout(1000);
+       fs.writeFileSync(path.join(out,'00-web-palace-env-240.png'),await canvas.screenshot());
+       const palace=result.native_environment_draws.slice(palaceStart).find(d=>Math.abs(d.zoom-2.4)<1e-6&&d.paths.some(p=>p.startsWith('ground_'))&&d.paths.some(p=>p==='main_hall_0.png'||p==='living/common_hall.png')&&d.cache_bytes<=d.budget&&d.missing.length===0);
+       if(!palace)throw Error('No actual palace ground + hall ENV-R1 draw at 240%: '+JSON.stringify(result.native_environment_draws.slice(-4)));
+       result.env_r1_palace_proof=palace;
+       const allDraws=result.native_environment_draws.filter(d=>d.veg_groups===20);
+       if(!allDraws.length||allDraws.some(d=>d.cache_bytes>d.budget||d.reserve_bytes+d.detail_cache_bytes>d.budget||d.missing.length))throw Error('VEG-R4 cache or missing texture failure');
+       if(!allDraws.some(d=>d.zoom<.2&&d.veg_low.length>0&&d.veg_hd.length===0))throw Error('New low vegetation not actually submitted at overview');
+       if(!allDraws.some(d=>d.zoom>=1.19&&d.veg_hd.length>0))throw Error('New HD vegetation not actually submitted in close view');
+       const visible=new Set(allDraws.flatMap(d=>[...d.veg_low,...d.veg_hd]));
+       result.veg_r4_actual_drawn_groups=[...visible].sort();
+       if(visible.size!==20)throw Error('All twenty new core scenery chunks not actually drawn in full overview: '+visible.size);
+       for(const zoom of ['12','120','180','240'])if(!result.perf_by_zoom[zoom])throw Error('Missing measured FPS at '+zoom+'%');
+       await canvas.click({position:{x:48,y:501}});await page.waitForTimeout(1000);
+       beforeNav=await canvas.screenshot();
+     }
    }
  }
  // Coordinates of the actual CI248 1280x720 bottom bar.
