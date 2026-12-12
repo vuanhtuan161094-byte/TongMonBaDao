@@ -37,6 +37,7 @@ on:
       # The actual Imperial generators are inputs to the conditional Blender job.
       - 'tools/art/original_world_factory/imperial_review.py'
       - 'tools/art/original_world_factory/render_field_v9_source.py'
+      - 'tools/art/original_world_factory/redesign_vegetation_r1.py'
       - 'tools/art/original_world_factory/complete_imperial_native_source.py'
       # Explicit single-skill Blender authoring input, not broad Labs triggers.
       - 'tools/vfx/studio_v2/imperial/masterpiece/render_masterpiece.py'
