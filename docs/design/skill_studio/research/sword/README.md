@@ -2,25 +2,26 @@
 
 **COMBAT DECISION RESET (owner 2026-12-12 09:21 ICT).** [Single active authority](../../../../decisions/README.md#combat-decision-reset--owner-2026-12-12). All pre-reset Combat mechanics choices, LOCK/HOLDs, numeric caps, votes and proposals are SUPERSEDED as design authority, even if described below as approved/locked; use only as historical evidence or candidate inputs. No automatic revival via old docs, code, Studio, CI, handoff or chat. Native code/data is unchanged implementation evidence, not design approval. Owner's new explicit direction: remove global three-target AoE cap; geometry/eligibility determines victims. No automatic runtime change from this documentation reset. Preserve project/Save/transaction, progression/economy, assets and non-combat authorities.
 
-Continue the unified school candidate; do not restart the retired three-branch topology. Existing ordinary spine, 15 active/13 passive family work and all individual review records are available as draft/reference work. No pre-reset choice or number is automatically binding. Owner 09:57 ICT selected CF02 FD01–08=B directions, dissatisfied especially Ngũ Hành. Owner 10:05 ICT selected C TOTAL SWORD SKILL REFOUNDATION, SW-E01/E02=B research direction. Owner 10:14 ICT selected SW06-D01–06=B design directions only. Owner 10:32 clarified random skill effects during actual combat, not acquisition; [SWR07-R1 core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) E/P02/F03/P04 candidates originally OPEN, rest incomplete; F01 incl. STUN100 and P02 selected by 10:54; F03-R9 selected 11:15; P04 current focused review. SWR07 rarity/discovery/pity and related ballots PARKED, not approved. [SWR06 accepted directions](../SWORD_TOTAL_REFOUNDATION_SWR06.md#10-owner-acceptance--2026-12-12-1014-ict), E+28 inventory; no individual skill or rarity approval inferred from SWR06 direction ballot. SWR05 remains candidate input; no individual skill or old ballot implicitly approved. Complete grouped and whole-school design before coding.
+Continue the unified school candidate; do not restart the retired three-branch topology. Existing ordinary spine, 15 active/13 passive family work and all individual review records are available as draft/reference work. No pre-reset choice or number is automatically binding. Owner 09:57 ICT selected CF02 FD01–08=B directions, dissatisfied especially Ngũ Hành. Owner 10:05 ICT selected C TOTAL SWORD SKILL REFOUNDATION, SW-E01/E02=B research direction. Owner 10:14 ICT selected SW06-D01–06=B design directions only. Owner 10:32 clarified random skill effects during actual combat, not acquisition; [SWR07-R1 core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) E/P02/F03/P04 candidates originally OPEN, rest incomplete; F01 incl. STUN100 and P02 selected by 10:54; F03-R9 selected 11:15; CG-D01–05=B and E/P04 complete card incl. fast-only P02 weight25% and three P04 specialties selected 13:28; F05 current focused review. SWR07 rarity/discovery/pity and related ballots PARKED, not approved. [SWR06 accepted directions](../SWORD_TOTAL_REFOUNDATION_SWR06.md#10-owner-acceptance--2026-12-12-1014-ict), E+28 inventory; no individual skill or rarity approval inferred from SWR06 direction ballot. SWR05 remains candidate input; no individual skill or old ballot implicitly approved. Complete grouped and whole-school design before coding.
 
 ## Current authority and scoped retrieval
 - [CF02 owner acceptance](../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md#12-owner-acceptance--2026-12-12-0957-ict) — post-reset foundation directions.
 - [F01-R8 — OWNER_SELECTED incl. STUN100](../SWORD_F01_COMBAT_RANDOM_REVIEW_R8.md#10-owner-confirmation--2026-12-12-1054-ict) — owner B and explicit 100% base stun selected; no runtime approval.
 - [P02-R8 — OWNER_SELECTED design](../SWORD_P02_KIEM_HUYET_REVIEW_R8.md#8-owner-acceptance--2026-12-12-1054-ict) — B 10:54, no runtime approval.
 - [F03-R9 — OWNER_SELECTED design](../SWORD_F03_YEN_HOI_KIEM_BO_REVIEW_R9.md#10-owner-acceptance--2026-12-12-1115-ict) — owner B 11:15, no runtime approval.
-- [Common learning, mastery and specialization](../SWORD_LEARNING_MASTERY_SPECIALIZATION_CONTRACT.md) — CG-D01–05 OPEN, native source/fee/XP design audit, no runtime grant.
-- [E/F01/P02/F03/P04 — five standard cards](../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md) — complete 12-section reader view, selected mechanics unchanged, shared and E/P04 extensions explicit OPEN.
+- [Common learning, mastery and specialization](../SWORD_LEARNING_MASTERY_SPECIALIZATION_CONTRACT.md) — CG-D01–05=B OWNER_SELECTED 13:28, source/fee/XP implementation HOLD.
+- [E/F01/P02/F03/P04 — five standard cards](../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md) — OWNER_SELECTED 13:28 all five cards incl. E/P04 and fast-only P02 weight; exact accepted F01/P02/F03 maintained.
 - [Fixed 12-section skill review form](../SWORD_SKILL_REVIEW_STANDARD_FORM.md) — reuses S06 18 fields, explicit missing-field audit, no tooling change.
-- [P04 — complete skill form](../SWORD_P04_COMPLETE_SKILL_FORM.md) — R12 base and optional specialization candidates; all new values OPEN, source/XP HOLD, next F05 after owner acceptance.
-- [P04 — consolidated base card (R12)](../SWORD_P04_FINAL_DESIGN_CARD_R12.md) — exact base proposal, no final owner selection.
+- [F05 — Hoành Kiếm Hộ Thể standard card](../SWORD_F05_HOANH_KIEM_HO_THE_STANDARD_CARD.md) — OPEN, two shared-CD applications and real guard/taunt/return, next owner review.
+- [P04 — complete skill form](../SWORD_P04_COMPLETE_SKILL_FORM.md) — historical input, final values selected in five standard cards; source/XP HOLD.
+- [P04 — consolidated base card (R12)](../SWORD_P04_FINAL_DESIGN_CARD_R12.md) — historical input, final selection via five standard cards.
 - [P04-R12 — extreme build synergy research](../SWORD_P04_EXTREME_BUILD_SYNERGY_R12.md) — input; not final approval.
 - [P04-R11 — foundation refinement input](../SWORD_P04_FOUNDATION_REFINEMENT_R11.md) — not selected as final.
 - [P04-R10 — adversarial review input](../SWORD_P04_ADVERSARIAL_REVIEW_R10.md) — not selected as final.
 - [P04-R9 — historical alternative](../SWORD_P04_KIEM_TAM_CUC_HAN_REVIEW_R9.md) — unchanged recommendation withdrawn, not selected.
 - [P04-R8 — historical alternative](../SWORD_P04_KIEM_TAM_REVIEW_R8.md) — not selected.
 - [F03-R8 — historical alternative](../SWORD_F03_YEN_HOI_KIEM_BO_REVIEW_R8.md) — not selected.
-- [SWR07-R1 — early core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) — combat RNG, E candidate OPEN; F01 §3, P02 §4 and F03 §5 superseded by owner-selected R8/R9; P04 §6 superseded as proposal by P04 final R12 card (R8–R12 research inputs).
+- [SWR07-R1 — early core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) — combat RNG, early E candidate superseded by selected standard card; F01 §3, P02 §4 and F03 §5 superseded by owner-selected R8/R9; P04 §6 superseded as proposal by P04 final R12 card (R8–R12 research inputs).
 - [SWR07 — historical candidate](../SWORD_LINKED_GROUPS_I_II_GACHA_SWR07.md) — acquisition rarity/variants parked; family proposals not final.
 - [SWR06 — owner directions](../SWORD_TOTAL_REFOUNDATION_SWR06.md#10-owner-acceptance--2026-12-12-1014-ict) — directions accepted, individual family proposals OPEN.
 - [SWR05](../SWORD_CF03_FIVE_ELEMENT_REDESIGN_SWR05.md) — candidate input only.
@@ -28,10 +29,10 @@ Continue the unified school candidate; do not restart the retired three-branch t
 - [Individual family review ledger](../SWORD_INDIVIDUAL_SKILL_REVIEW_SWR03.md) — historical F01/P02 reviews.
 - [F03 path sword review](../SWORD_F03_PATH_SWORD_REDESIGN_SK03_R2.md) — historical candidate.
 - [P04 tempo review](../SWORD_P04_TEMPO_REVIEW_SK04_R1.md) — historical candidate, speed proposals not active locks.
-- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md#sk05-r4--game-context-design-audit) — current review reference, not approval.
-- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md#sk05-r3--công-thủ-nhất-kiếm) — current review reference, not approval.
-- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md#sk05-r2--tiệt-kiếm-phản-lưu) — current review reference, not approval.
-- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md) — current review reference, not approval.
+- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md#sk05-r4--game-context-design-audit) — historical research input, not current F05 card.
+- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md#sk05-r3--công-thủ-nhất-kiếm) — historical research input, not current F05 card.
+- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md#sk05-r2--tiệt-kiếm-phản-lưu) — historical research input, not current F05 card.
+- [F05 review record](../SWORD_F05_GUARD_REVIEW_SK05_R1.md) — historical research input, not current F05 card.
 - [Exact pre-reset dossier](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/07a7d3a98c350f07715c84aab02752799b692d3b/docs/design/skill_studio/research/sword/README.md) — all earlier receipts/decisions preserved in immutable Git history. Read exact necessary sections only.
 
 Runtime CSD source and existing IDs/data remain unchanged. Non-combat Save, economy, source/transaction and release safeguards preserved. No new approval inferred; use new explicit owner decisions and adversarial review in the decision register.
