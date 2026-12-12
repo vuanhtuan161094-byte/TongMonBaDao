@@ -1,0 +1,22 @@
+# Kiếm Tu — post-reset source-first VFX batch 10
+2026-12-12 ICT | owner: "tạm dừng đã. làm vfx 10 skill của kiếm đã." | base exact skill design 448c4c293ed53cb651b6b5943a9209aaffb700ea; live parent 448c4c293ed53cb651b6b5943a9209aaffb700ea.
+Pause skill design at OPEN F11, keep twelve exact selected incl E/F10. This is explicit scope to create ten source-only VFX candidates; not blanket removal of VFX HOLD or gameplay/native migration/approval. Batch chosen F01/P02/F03/P04/F05/F06/F07/P07/F08/F10 (7 active,3 passive); E and P09 deferred, F11 not accepted. F10 prioritized over P09 due signature. No other school, new Studio, new gameplay/Save/CI, no main merge/Cloud.
+## Actual binary deliverables
+Ten actual lossless RGBA atlases, each 1536×576 with 8×3 grid, 192×192 cells, 3 distinct material/event clips×8 source-derived samples; 240 nonempty samples in total, not 240 new hand-painted frames. Total atlas bytes 2287273. Source: six historical owner source-approved sword atlases, prior SP01-A blade, and mikodrak CC0 archive fire frames already in repository. Source art unchanged, no unlicensed assets, no new third-party license, no ImageGen or paid service invoked. [Exact provenance and phase semantics](manifest.json) lists Git blob IDs, source paths/CC0 member names, per-frame alpha/edge statistics and candidate receipt mappings. Prior source approval does not approve current derivative palettes or post-reset skill mapping.
+|Family|Bytes|Visual role|
+|---|---:|---|
+|[F01](F01_source_atlas.png)|279490|gather, slash, actual contact|
+|[P02](P02_source_atlas.png)|145874|mark, full aperture, spend|
+|[F03](F03_source_atlas.png)|284099|departure, path, actual detached shot|
+|[P04](P04_source_atlas.png)|130043|FULL, actual child blade, contact|
+|[F05](F05_source_atlas.png)|323406|self guard, actual absorption, return|
+|[F06](F06_source_atlas.png)|251028|sever, contact, conditional backlash study|
+|[F07](F07_source_atlas.png)|226663|stance arm, fire edge, fade|
+|[P07](P07_source_atlas.png)|174064|wound, ignition, ember|
+|[F08](F08_source_atlas.png)|158604|manifest, independent flight, contact|
+|[F10](F10_source_atlas.png)|314002|tri-sword material, convergence, exclusive giant|
+[Actual source contact sheet](review_dark_light.png) rows above order, sample columns on dark/light. Offline compositing only, not native gameplay. Source candidates use derived motion/transforms/recombined painted or CC0 frames; no new independently authored poses or claimed exact original style. Candidate centered anchors and material size, not final native pivots or frame timing.
+## Technical and visual disposition
+All source PNG CRCs checked during decode; used ZIP members verified CRC; all ten output atlases decoded back pixel-identical to original composed raster, 240/240 nonempty cells, max alpha255 per atlas, zero cells with alpha>3 on cell border. These are actual source checks, not native technical/art PASS. Preview inspected: on light backgrounds several pale gold/cyan thin lines lose contrast; F03 thin return shot, P02/P04 gold marks, F06 violet backlash are not yet semantic/contrast approved; F07/P07 external fire source appears too yellow/lime in several poses, needs stronger distinct fire material; F10 tri-sword and giant identifiable but need actual formation and closure timing; F05 shield arc needs torso/anchor review. G3 source review OPEN / REWORK BEFORE G3.5. Exact art approval required, no unreviewed native capture or gameplay activation.
+## Native gating / handoff
+Art-First V4, Spirit Pixel transfer, existing Studio V2/Factory only. Post-reset design family IDs are not newly bound legacy canonical runtime IDs; do not infer old names/shapes/target cap or fabricate receipts. Passive P02/P04/P07 render only admitted actual state/contact events, no invented cast; F03 use actual body path; F05 guard and earned counter; F06 actual successful cancel; F07 actual E stance and expiry; F08 real flight; F10 3/6/12 paid groups, 9/18/36 visible swords, command-time geometry and mutually exclusive rare giant. Do not bake extra attacks or damage into VFX. Actual source/canonical phase mapping, anchor/receipt integration and G3.5–G3.7 native proof HOLD, production G8/PvE HOLD. Current container has no Godot executable and GitHub direct DNS failed; source assets created/published via repository connector and exact blob references, no runtime capture or FPS test. No CI triggered intentionally in this source-only turn. No code or Save modifications.

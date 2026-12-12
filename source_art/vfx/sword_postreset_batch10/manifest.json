@@ -1,0 +1,2013 @@
+{
+  "schema": "tmb.sword.postreset.source_batch.v1",
+  "baseRef": "448c4c293ed53cb651b6b5943a9209aaffb700ea",
+  "scope": "F01,P02,F03,P04,F05,F06,F07,P07,F08,F10; E/P09 deferred, F11 OPEN paused",
+  "status": "SOURCE_DERIVED_CANDIDATES_ONLY",
+  "sourcePolicy": "Existing original source and CC0 only. Not new original painted masters, not independent 24 drawn poses, not native motion or runtime integration.",
+  "review": {
+    "path": "source_art/vfx/sword_postreset_batch10/review_dark_light.png",
+    "blob": "26fda0674f5a0c47a30bcd1784aab5241372bedb",
+    "order": [
+      "F01",
+      "P02",
+      "F03",
+      "P04",
+      "F05",
+      "F06",
+      "F07",
+      "P07",
+      "F08",
+      "F10"
+    ],
+    "columns": "gather/material sample frame2; active/material frame10; terminal frame18 and21",
+    "native": false
+  },
+  "records": [
+    {
+      "id": "F01",
+      "name": "Liên Kiếm Phá Giới",
+      "type": "active",
+      "path": "source_art/vfx/sword_postreset_batch10/F01_source_atlas.png",
+      "blob": "e3a1f4bb119cbe029891e9b834b7032ea4d759db",
+      "bytes": 279490,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "gather",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "commit/charge, owner weapon",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "cut",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "one actual paid F01 phase, oriented to real target",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "fracture",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual positive contact; no visual stun without actual status",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "05",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+          "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "08",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_08_24f.png",
+          "blob": "3e9bc90d21f0b0e08531d894d5c0dd071bd3dc07",
+          "source": "owner-approved historical source, candidate reuse only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 624,
+          "maxAlpha": 125,
+          "edge": 0
+        },
+        {
+          "nonzero": 1222,
+          "maxAlpha": 154,
+          "edge": 0
+        },
+        {
+          "nonzero": 1874,
+          "maxAlpha": 182,
+          "edge": 0
+        },
+        {
+          "nonzero": 2412,
+          "maxAlpha": 211,
+          "edge": 0
+        },
+        {
+          "nonzero": 2258,
+          "maxAlpha": 239,
+          "edge": 0
+        },
+        {
+          "nonzero": 2000,
+          "maxAlpha": 147,
+          "edge": 0
+        },
+        {
+          "nonzero": 2070,
+          "maxAlpha": 155,
+          "edge": 0
+        },
+        {
+          "nonzero": 2062,
+          "maxAlpha": 163,
+          "edge": 0
+        },
+        {
+          "nonzero": 1947,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 6217,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6132,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6047,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6353,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6382,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6423,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6779,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 636,
+          "maxAlpha": 250,
+          "edge": 0
+        },
+        {
+          "nonzero": 659,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 674,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 6316,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3855,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3815,
+          "maxAlpha": 226,
+          "edge": 0
+        },
+        {
+          "nonzero": 2114,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 211,
+          "maxAlpha": 125,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Kiếm Huyệt",
+      "type": "passive",
+      "path": "source_art/vfx/sword_postreset_batch10/P02_source_atlas.png",
+      "blob": "1b41317e2b1cda21539f4ab2666ec85c49cb120e",
+      "bytes": 145874,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "mark",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "one actual admitted mark; repeat only actual count",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "aperture",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "actual full aperture; loop while actual state",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "spend",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual paid aperture payout, at victim",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "05",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+          "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "blade",
+          "path": "source_art/vfx/sp01_a/jade-blade.png",
+          "blob": "783bb88d992c09df61011b7756c513bc2a26f450",
+          "source": "historical source-derived blade, reuse candidate only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 836,
+          "maxAlpha": 212,
+          "edge": 0
+        },
+        {
+          "nonzero": 840,
+          "maxAlpha": 237,
+          "edge": 0
+        },
+        {
+          "nonzero": 379,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 349,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 383,
+          "maxAlpha": 232,
+          "edge": 0
+        },
+        {
+          "nonzero": 385,
+          "maxAlpha": 247,
+          "edge": 0
+        },
+        {
+          "nonzero": 379,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 370,
+          "maxAlpha": 245,
+          "edge": 0
+        },
+        {
+          "nonzero": 2501,
+          "maxAlpha": 215,
+          "edge": 0
+        },
+        {
+          "nonzero": 2524,
+          "maxAlpha": 238,
+          "edge": 0
+        },
+        {
+          "nonzero": 977,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 940,
+          "maxAlpha": 248,
+          "edge": 0
+        },
+        {
+          "nonzero": 1005,
+          "maxAlpha": 224,
+          "edge": 0
+        },
+        {
+          "nonzero": 1054,
+          "maxAlpha": 230,
+          "edge": 0
+        },
+        {
+          "nonzero": 1007,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1008,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 1290,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 1280,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 1277,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 5859,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3823,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3795,
+          "maxAlpha": 248,
+          "edge": 0
+        },
+        {
+          "nonzero": 2424,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1038,
+          "maxAlpha": 139,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Yến Hồi Kiếm Bộ",
+      "type": "active",
+      "path": "source_art/vfx/sword_postreset_batch10/F03_source_atlas.png",
+      "blob": "2026835c2f1b4c8d0e1905e1f574895626e4a208",
+      "bytes": 284099,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "departure",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "actual departure at feet",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "path",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "follow actual movement, rotate tangent",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "return_shot",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual separate paid water shot only",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "08",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_08_24f.png",
+          "blob": "3e9bc90d21f0b0e08531d894d5c0dd071bd3dc07",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "03",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_03_24f.png",
+          "blob": "4423dbb445519d3e5bdff663a88e9877c5a8cfcc",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "04",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_04_24f.png",
+          "blob": "a5083123dac0131dfb3ae75f119558a0dc72d59f",
+          "source": "owner-approved historical source, candidate reuse only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 3550,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3734,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3752,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3770,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3996,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 4008,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 4056,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 4912,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 8694,
+          "maxAlpha": 235,
+          "edge": 0
+        },
+        {
+          "nonzero": 4059,
+          "maxAlpha": 239,
+          "edge": 0
+        },
+        {
+          "nonzero": 5244,
+          "maxAlpha": 240,
+          "edge": 0
+        },
+        {
+          "nonzero": 5221,
+          "maxAlpha": 240,
+          "edge": 0
+        },
+        {
+          "nonzero": 5308,
+          "maxAlpha": 241,
+          "edge": 0
+        },
+        {
+          "nonzero": 5378,
+          "maxAlpha": 240,
+          "edge": 0
+        },
+        {
+          "nonzero": 5456,
+          "maxAlpha": 240,
+          "edge": 0
+        },
+        {
+          "nonzero": 5794,
+          "maxAlpha": 241,
+          "edge": 0
+        },
+        {
+          "nonzero": 512,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 527,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 502,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 508,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 530,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 513,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2392,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1543,
+          "maxAlpha": 255,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "Kiếm Tâm Thông Minh",
+      "type": "passive",
+      "path": "source_art/vfx/sword_postreset_batch10/P04_source_atlas.png",
+      "blob": "009b05156cc3b25f38e967c58a250364e16046d5",
+      "bytes": 130043,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "full",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "actual FULL entry; no attack from aura",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "linked_blade",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "one child per actual paid emission",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "linked_contact",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual child contact only",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "05",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+          "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "blade",
+          "path": "source_art/vfx/sp01_a/jade-blade.png",
+          "blob": "783bb88d992c09df61011b7756c513bc2a26f450",
+          "source": "historical source-derived blade, reuse candidate only"
+        },
+        {
+          "key": "04",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_04_24f.png",
+          "blob": "a5083123dac0131dfb3ae75f119558a0dc72d59f",
+          "source": "owner-approved historical source, candidate reuse only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 1989,
+          "maxAlpha": 232,
+          "edge": 0
+        },
+        {
+          "nonzero": 1983,
+          "maxAlpha": 246,
+          "edge": 0
+        },
+        {
+          "nonzero": 792,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 850,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 914,
+          "maxAlpha": 245,
+          "edge": 0
+        },
+        {
+          "nonzero": 941,
+          "maxAlpha": 230,
+          "edge": 0
+        },
+        {
+          "nonzero": 950,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 944,
+          "maxAlpha": 248,
+          "edge": 0
+        },
+        {
+          "nonzero": 1733,
+          "maxAlpha": 242,
+          "edge": 0
+        },
+        {
+          "nonzero": 1749,
+          "maxAlpha": 250,
+          "edge": 0
+        },
+        {
+          "nonzero": 1816,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1835,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 1782,
+          "maxAlpha": 247,
+          "edge": 0
+        },
+        {
+          "nonzero": 1764,
+          "maxAlpha": 250,
+          "edge": 0
+        },
+        {
+          "nonzero": 3572,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2823,
+          "maxAlpha": 245,
+          "edge": 0
+        },
+        {
+          "nonzero": 384,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 398,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 407,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 3841,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2306,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2272,
+          "maxAlpha": 226,
+          "edge": 0
+        },
+        {
+          "nonzero": 1276,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 125,
+          "maxAlpha": 133,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Hoành Kiếm Hộ Thể",
+      "type": "active",
+      "path": "source_art/vfx/sword_postreset_batch10/F05_source_atlas.png",
+      "blob": "04e91fc8a9ab505db9ca961d38c02a4338633435",
+      "bytes": 323406,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "guard",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "actual self ward, loop while capacity/time remains",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "absorb",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "one actual guard prevention, target self",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "return",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual finite paid return blade, not automatic on every hit",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "08",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_08_24f.png",
+          "blob": "3e9bc90d21f0b0e08531d894d5c0dd071bd3dc07",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "05",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+          "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "blade",
+          "path": "source_art/vfx/sp01_a/jade-blade.png",
+          "blob": "783bb88d992c09df61011b7756c513bc2a26f450",
+          "source": "historical source-derived blade, reuse candidate only"
+        },
+        {
+          "key": "04",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_04_24f.png",
+          "blob": "a5083123dac0131dfb3ae75f119558a0dc72d59f",
+          "source": "owner-approved historical source, candidate reuse only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 7226,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 7375,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 7563,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 8159,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 7426,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 8113,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 7264,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 7963,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 2268,
+          "maxAlpha": 201,
+          "edge": 0
+        },
+        {
+          "nonzero": 2338,
+          "maxAlpha": 204,
+          "edge": 0
+        },
+        {
+          "nonzero": 853,
+          "maxAlpha": 183,
+          "edge": 0
+        },
+        {
+          "nonzero": 3159,
+          "maxAlpha": 232,
+          "edge": 0
+        },
+        {
+          "nonzero": 2144,
+          "maxAlpha": 237,
+          "edge": 0
+        },
+        {
+          "nonzero": 2032,
+          "maxAlpha": 233,
+          "edge": 0
+        },
+        {
+          "nonzero": 1344,
+          "maxAlpha": 227,
+          "edge": 0
+        },
+        {
+          "nonzero": 699,
+          "maxAlpha": 248,
+          "edge": 0
+        },
+        {
+          "nonzero": 1204,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1215,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1276,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1278,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1253,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1217,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2704,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2092,
+          "maxAlpha": 254,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Trảm Pháp Kiếm",
+      "type": "active",
+      "path": "source_art/vfx/sword_postreset_batch10/F06_source_atlas.png",
+      "blob": "c0e769f22e8906e881bbf1c2bda5556233ac3e4b",
+      "bytes": 251028,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "sever",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "actual released directional sword",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "contact",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "actual lawful sword contact",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "backlash_candidate",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual successful cancellation only; lightning-specific source still requires review",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "06",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_06_24f.png",
+          "blob": "f302cc7e3669d2a07efd1524a432e8fb7e1dd3b1",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "05",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+          "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "blade",
+          "path": "source_art/vfx/sp01_a/jade-blade.png",
+          "blob": "783bb88d992c09df61011b7756c513bc2a26f450",
+          "source": "historical source-derived blade, reuse candidate only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 1684,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1627,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1563,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1547,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1553,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1614,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1720,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1792,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1183,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 3777,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3731,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3678,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3887,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3899,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3924,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 4131,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2114,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 2067,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 1275,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 8737,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 5478,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 5429,
+          "maxAlpha": 243,
+          "edge": 0
+        },
+        {
+          "nonzero": 3234,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 711,
+          "maxAlpha": 206,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Hỏa Kiếm Nhập Thân",
+      "type": "active",
+      "path": "source_art/vfx/sword_postreset_batch10/F07_source_atlas.png",
+      "blob": "68f3f64f91b4f6816bd1856b318e3e2b347abfdf",
+      "bytes": 226663,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "arm",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "actual stance arm at weapon",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "fire_edge",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "actual transformed E primary, flame arc follows real facing",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "fade",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual stance expiry",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "fireSlash",
+          "path": "source_art/external_vfx/cc0_20261127/mikodrak.zip",
+          "blob": "2bc69a608ad6354f744e395110fb33d036d19f6e",
+          "members": [
+            "fx2_swordFire/spell_decap_1_zoomblur_7.png",
+            "fx2_swordFire/spell_decap_1_zoomblur_11.png",
+            "fx2_swordFire/spell_decap_1_zoomblur_15.png",
+            "fx2_swordFire/spell_decap_1_zoomblur_19.png",
+            "fx2_swordFire/spell_decap_1_zoomblur_23.png",
+            "fx2_swordFire/spell_decap_1_zoomblur_27.png",
+            "fx2_swordFire/spell_decap_1_zoomblur_31.png",
+            "fx2_swordFire/spell_decap_1_zoomblur_35.png"
+          ],
+          "license": "CC0 (existing supplemental_sources.json)",
+          "source": "mikodrak source frames"
+        },
+        {
+          "key": "fireEnd",
+          "path": "source_art/external_vfx/cc0_20261127/mikodrak.zip",
+          "blob": "2bc69a608ad6354f744e395110fb33d036d19f6e",
+          "members": [
+            "fx5_fire_scissors/spell_twoflames_1.png",
+            "fx5_fire_scissors/spell_twoflames_2.png",
+            "fx5_fire_scissors/spell_twoflames_3.png",
+            "fx5_fire_scissors/spell_twoflames_5.png",
+            "fx5_fire_scissors/spell_twoflames_7.png",
+            "fx5_fire_scissors/spell_twoflames_9.png",
+            "fx5_fire_scissors/spell_twoflames_11.png",
+            "fx5_fire_scissors/spell_twoflames_13.png"
+          ],
+          "license": "CC0 (existing supplemental_sources.json)",
+          "source": "mikodrak source frames"
+        },
+        {
+          "key": "blade",
+          "path": "source_art/vfx/sp01_a/jade-blade.png",
+          "blob": "783bb88d992c09df61011b7756c513bc2a26f450",
+          "source": "historical source-derived blade, reuse candidate only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 3213,
+          "maxAlpha": 236,
+          "edge": 0
+        },
+        {
+          "nonzero": 3276,
+          "maxAlpha": 246,
+          "edge": 0
+        },
+        {
+          "nonzero": 3315,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3594,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 3590,
+          "maxAlpha": 247,
+          "edge": 0
+        },
+        {
+          "nonzero": 3098,
+          "maxAlpha": 248,
+          "edge": 0
+        },
+        {
+          "nonzero": 2763,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2552,
+          "maxAlpha": 211,
+          "edge": 0
+        },
+        {
+          "nonzero": 2572,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 3324,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 4904,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 7511,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6814,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 4543,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 2140,
+          "maxAlpha": 240,
+          "edge": 0
+        },
+        {
+          "nonzero": 1472,
+          "maxAlpha": 92,
+          "edge": 0
+        },
+        {
+          "nonzero": 2992,
+          "maxAlpha": 140,
+          "edge": 0
+        },
+        {
+          "nonzero": 3126,
+          "maxAlpha": 183,
+          "edge": 0
+        },
+        {
+          "nonzero": 3275,
+          "maxAlpha": 229,
+          "edge": 0
+        },
+        {
+          "nonzero": 3358,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3304,
+          "maxAlpha": 242,
+          "edge": 0
+        },
+        {
+          "nonzero": 2414,
+          "maxAlpha": 199,
+          "edge": 0
+        },
+        {
+          "nonzero": 1855,
+          "maxAlpha": 132,
+          "edge": 0
+        },
+        {
+          "nonzero": 1421,
+          "maxAlpha": 18,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "Hỏa Tâm Tàng Kiếm",
+      "type": "passive",
+      "path": "source_art/vfx/sword_postreset_batch10/P07_source_atlas.png",
+      "blob": "445507515fa92cce6516186c75da790a162a8d3a",
+      "bytes": 174064,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "wound",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "actual admitted fire wound at victim, loop from actual lifetime",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "ignition",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "actual heal/offensive-release ignition only under mode",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "ember",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual authorized death ember, follow real trajectory",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "fireWound",
+          "path": "source_art/external_vfx/cc0_20261127/mikodrak.zip",
+          "blob": "2bc69a608ad6354f744e395110fb33d036d19f6e",
+          "members": [
+            "fx3_fireBall/spell_decap_2_ball_2.png",
+            "fx3_fireBall/spell_decap_2_ball_4.png",
+            "fx3_fireBall/spell_decap_2_ball_6.png",
+            "fx3_fireBall/spell_decap_2_ball_8.png",
+            "fx3_fireBall/spell_decap_2_ball_10.png",
+            "fx3_fireBall/spell_decap_2_ball_12.png",
+            "fx3_fireBall/spell_decap_2_ball_15.png",
+            "fx3_fireBall/spell_decap_2_ball_17.png"
+          ],
+          "license": "CC0 (existing supplemental_sources.json)",
+          "source": "mikodrak source frames"
+        },
+        {
+          "key": "fireEnd",
+          "path": "source_art/external_vfx/cc0_20261127/mikodrak.zip",
+          "blob": "2bc69a608ad6354f744e395110fb33d036d19f6e",
+          "members": [
+            "fx5_fire_scissors/spell_twoflames_1.png",
+            "fx5_fire_scissors/spell_twoflames_2.png",
+            "fx5_fire_scissors/spell_twoflames_3.png",
+            "fx5_fire_scissors/spell_twoflames_5.png",
+            "fx5_fire_scissors/spell_twoflames_7.png",
+            "fx5_fire_scissors/spell_twoflames_9.png",
+            "fx5_fire_scissors/spell_twoflames_11.png",
+            "fx5_fire_scissors/spell_twoflames_13.png"
+          ],
+          "license": "CC0 (existing supplemental_sources.json)",
+          "source": "mikodrak source frames"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 471,
+          "maxAlpha": 188,
+          "edge": 0
+        },
+        {
+          "nonzero": 747,
+          "maxAlpha": 225,
+          "edge": 0
+        },
+        {
+          "nonzero": 922,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 1543,
+          "maxAlpha": 242,
+          "edge": 0
+        },
+        {
+          "nonzero": 1839,
+          "maxAlpha": 217,
+          "edge": 0
+        },
+        {
+          "nonzero": 1442,
+          "maxAlpha": 227,
+          "edge": 0
+        },
+        {
+          "nonzero": 551,
+          "maxAlpha": 206,
+          "edge": 0
+        },
+        {
+          "nonzero": 214,
+          "maxAlpha": 66,
+          "edge": 0
+        },
+        {
+          "nonzero": 4811,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 5185,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 5313,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 6114,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 6462,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 4989,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3203,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 2295,
+          "maxAlpha": 71,
+          "edge": 0
+        },
+        {
+          "nonzero": 366,
+          "maxAlpha": 136,
+          "edge": 0
+        },
+        {
+          "nonzero": 593,
+          "maxAlpha": 180,
+          "edge": 0
+        },
+        {
+          "nonzero": 745,
+          "maxAlpha": 227,
+          "edge": 0
+        },
+        {
+          "nonzero": 1227,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1476,
+          "maxAlpha": 242,
+          "edge": 0
+        },
+        {
+          "nonzero": 1149,
+          "maxAlpha": 195,
+          "edge": 0
+        },
+        {
+          "nonzero": 442,
+          "maxAlpha": 107,
+          "edge": 0
+        },
+        {
+          "nonzero": 175,
+          "maxAlpha": 23,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Phi Kiếm Hồi Quang",
+      "type": "active",
+      "path": "source_art/vfx/sword_postreset_batch10/F08_source_atlas.png",
+      "blob": "8533f8355f023727089426449fed91ebd480e891",
+      "bytes": 158604,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "manifest",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "actual independent spirit sword release",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "flight",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "one actual outward/return/authorized third path; rotate tangent",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "contact",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual contact only; Hàn Quang status needs separate receipt",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "04",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_04_24f.png",
+          "blob": "a5083123dac0131dfb3ae75f119558a0dc72d59f",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "05",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+          "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+          "source": "owner-approved historical source, candidate reuse only"
+        },
+        {
+          "key": "blade",
+          "path": "source_art/vfx/sp01_a/jade-blade.png",
+          "blob": "783bb88d992c09df61011b7756c513bc2a26f450",
+          "source": "historical source-derived blade, reuse candidate only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 1313,
+          "maxAlpha": 199,
+          "edge": 0
+        },
+        {
+          "nonzero": 1683,
+          "maxAlpha": 242,
+          "edge": 0
+        },
+        {
+          "nonzero": 2119,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2532,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 2419,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 2268,
+          "maxAlpha": 243,
+          "edge": 0
+        },
+        {
+          "nonzero": 2303,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2311,
+          "maxAlpha": 238,
+          "edge": 0
+        },
+        {
+          "nonzero": 1725,
+          "maxAlpha": 243,
+          "edge": 0
+        },
+        {
+          "nonzero": 1763,
+          "maxAlpha": 250,
+          "edge": 0
+        },
+        {
+          "nonzero": 1816,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 1832,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 1804,
+          "maxAlpha": 248,
+          "edge": 0
+        },
+        {
+          "nonzero": 1765,
+          "maxAlpha": 250,
+          "edge": 0
+        },
+        {
+          "nonzero": 3693,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 2894,
+          "maxAlpha": 246,
+          "edge": 0
+        },
+        {
+          "nonzero": 510,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 523,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 549,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 5082,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3092,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 3050,
+          "maxAlpha": 226,
+          "edge": 0
+        },
+        {
+          "nonzero": 1702,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 165,
+          "maxAlpha": 103,
+          "edge": 0
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "Bách Kiếm Quy Tông / Vạn Kiếm Ngự Lệnh",
+      "type": "active",
+      "path": "source_art/vfx/sword_postreset_batch10/F10_source_atlas.png",
+      "blob": "4edfba6654783222f29ed911ff497c367310b833",
+      "bytes": 314002,
+      "grid": [
+        8,
+        3
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "canvasAnchor": [
+        96,
+        96
+      ],
+      "samples": 24,
+      "nonempty": 24,
+      "maxAlpha": 255,
+      "edgeFrames": 0,
+      "clips": [
+        {
+          "id": "tri_sword",
+          "frames": [
+            0,
+            7
+          ],
+          "receipt": "one actual tri-sword formation (3 visual swords, 1 paid lane)",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "convergence",
+          "frames": [
+            8,
+            15
+          ],
+          "receipt": "one real paid closure group, use actual shape geometry, no baked target count",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        },
+        {
+          "id": "giant",
+          "frames": [
+            16,
+            23
+          ],
+          "receipt": "actual rare exclusive giant at named target; not simultaneous circle",
+          "anchor": "candidate centered material; exact native anchor HOLD"
+        }
+      ],
+      "sources": [
+        {
+          "key": "blade",
+          "path": "source_art/vfx/sp01_a/jade-blade.png",
+          "blob": "783bb88d992c09df61011b7756c513bc2a26f450",
+          "source": "historical source-derived blade, reuse candidate only"
+        },
+        {
+          "key": "05",
+          "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+          "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+          "source": "owner-approved historical source, candidate reuse only"
+        }
+      ],
+      "status": "DERIVED_SOURCE_CANDIDATE_NOT_G3_APPROVED",
+      "frameStats": [
+        {
+          "nonzero": 5197,
+          "maxAlpha": 233,
+          "edge": 0
+        },
+        {
+          "nonzero": 5197,
+          "maxAlpha": 249,
+          "edge": 0
+        },
+        {
+          "nonzero": 5197,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 5197,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 5197,
+          "maxAlpha": 244,
+          "edge": 0
+        },
+        {
+          "nonzero": 5197,
+          "maxAlpha": 249,
+          "edge": 0
+        },
+        {
+          "nonzero": 5197,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 5197,
+          "maxAlpha": 241,
+          "edge": 0
+        },
+        {
+          "nonzero": 2946,
+          "maxAlpha": 251,
+          "edge": 0
+        },
+        {
+          "nonzero": 2911,
+          "maxAlpha": 253,
+          "edge": 0
+        },
+        {
+          "nonzero": 1878,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 13624,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 8498,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 8436,
+          "maxAlpha": 239,
+          "edge": 0
+        },
+        {
+          "nonzero": 4994,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 1057,
+          "maxAlpha": 154,
+          "edge": 0
+        },
+        {
+          "nonzero": 2711,
+          "maxAlpha": 200,
+          "edge": 0
+        },
+        {
+          "nonzero": 2703,
+          "maxAlpha": 235,
+          "edge": 0
+        },
+        {
+          "nonzero": 2712,
+          "maxAlpha": 252,
+          "edge": 0
+        },
+        {
+          "nonzero": 6592,
+          "maxAlpha": 255,
+          "edge": 0
+        },
+        {
+          "nonzero": 4957,
+          "maxAlpha": 254,
+          "edge": 0
+        },
+        {
+          "nonzero": 4927,
+          "maxAlpha": 237,
+          "edge": 0
+        },
+        {
+          "nonzero": 3777,
+          "maxAlpha": 196,
+          "edge": 0
+        },
+        {
+          "nonzero": 2513,
+          "maxAlpha": 79,
+          "edge": 0
+        }
+      ]
+    }
+  ]
+}

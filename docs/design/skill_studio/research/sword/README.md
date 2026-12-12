@@ -50,3 +50,6 @@ Continue the unified school candidate; do not restart the retired three-branch t
 Runtime CSD source and existing IDs/data remain unchanged. Non-combat Save, economy, source/transaction and release safeguards preserved. No new approval inferred; use new explicit owner decisions and adversarial review in the decision register.
 
 - [P09 R4 Thừa Hư research history](../SWORD_P09_THUA_HU_REVIEW_R4.md) — original exploratory card at f7a60c50; complete R4 canonical card above, not approved.
+
+
+**Owner 16:49 ICT — design paused at OPEN F11.** Twelve selected remain exact; P12 not started. [Scoped ten-family source VFX batch](../../../../source_art/vfx/sword_postreset_batch10/README.md) (F10 prioritized, E/P09 deferred), G3 candidates/rework only; existing VFX native/PvE HOLD and design/implementation distinction preserved.
