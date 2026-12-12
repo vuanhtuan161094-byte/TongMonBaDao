@@ -117,3 +117,7 @@ Owner selects A after 1b524f44, asks traditional passive and pros/cons, no appro
 
 ### Owner 15:56 ICT — P09 no movement, richer passive review
 Owner clarifies stationary dodge and dissatisfaction with scalar-only P09. [R3 Liên Ảnh review](../design/skill_studio/research/SWORD_P09_LIEN_ANH_REVIEW_R3.md) proposed alternative; R2 canonical OPEN unchanged, ten selected unchanged. No R3 approval. 75 analytic rate/level profiles and 192 abstract event-right flag combinations, 1260 invariant assertions, zero failures. No stochastic runtime, actual hit rates, performance or Save tests. No gameplay/Save/CI/economy/main.
+
+
+### Owner 15:59 ICT — P09 R3 dissatisfaction; offensive-opening alternative R4
+Owner says “skill chán vậy?” Withdraw recommendation of R3 immediate progression; [R4 Thừa Hư review](../design/skill_studio/research/SWORD_P09_THUA_HU_REVIEW_R4.md) OPEN, no prior P09 proposal accepted. Stationary dodge retained, rare actual dodge earns one existing E primary opening, no added attack. 1200 arithmetic rate/budget profiles and 768 abstract event-right flag combinations, 8640 assertions, zero failures; not runtime, RNG distribution validation, AI or balance proof. Ten selected unchanged, no runtime/Save/CI/main edits.

@@ -46,3 +46,5 @@ Continue the unified school candidate; do not restart the retired three-branch t
 - [Exact pre-reset dossier](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/07a7d3a98c350f07715c84aab02752799b692d3b/docs/design/skill_studio/research/sword/README.md) — all earlier receipts/decisions preserved in immutable Git history. Read exact necessary sections only.
 
 Runtime CSD source and existing IDs/data remain unchanged. Non-combat Save, economy, source/transaction and release safeguards preserved. No new approval inferred; use new explicit owner decisions and adversarial review in the decision register.
+
+- [P09 R4 Thừa Hư review](../SWORD_P09_THUA_HU_REVIEW_R4.md) — OPEN alternative after owner dissatisfaction R3; stationary dodge and rare actual attacker opening amplifies one already lawful E primary only, no extra attack; R3 immediate recommendation withdrawn; R2/R3 not selected.
