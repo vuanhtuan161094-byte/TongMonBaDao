@@ -65,6 +65,9 @@ var sword_texture: Texture2D
 var glow_texture: Texture2D
 var impact_texture: Texture2D
 var giant_texture: Texture2D
+var body_material: ShaderMaterial
+var glow_material: ShaderMaterial
+var alpha_probe := false
 var impact_fore: Sprite2D
 var hud: Node2D
 var clean_view := false
@@ -79,6 +82,9 @@ func _ready() -> void:
     case_name=OS.get_environment("TMB_F10_CASE")
     if case_name.is_empty():
         case_name="S"
+    if case_name=="ALPHA_PROBE":
+        setup_alpha_probe()
+        return
     match case_name:
         "N": tier=0
         "T": tier=1
@@ -89,6 +95,7 @@ func _ready() -> void:
         "S_REAL": tier=2; speed=1.0
         "S_BUSY": tier=2; busy_case=true
         "S_CLEAN": tier=2; speed=1.0; clean_view=true
+        "S_CLEAN_LIGHT": tier=2; speed=1.0; clean_view=true; bright=true
         _: push_error("F10_INVALID_CASE"); get_tree().quit(1); return
     groups=[3,6,12][tier]
     prep=[.35,.45,.55][tier]
@@ -101,15 +108,17 @@ func _ready() -> void:
     core_r=[.75,1.0,1.25][tier]
     aim=ORIGIN+Vector2([4.0,5.6,6.4][tier]*PX,-25)
     final_center=aim+Vector2(0 if tier==0 else 32,-16 if tier>0 else 0)
-    sword_texture=load(ROOT+"spirit_jian.svg") as Texture2D
+    sword_texture=load(ROOT+"spirit_energy_mask.svg") as Texture2D
     glow_texture=load(ROOT+"qi_glow.svg") as Texture2D
-    impact_texture=load(ROOT+"closure_burst.svg") as Texture2D
-    giant_texture=load(ROOT+"celestial_jian.svg") as Texture2D
+    impact_texture=load(ROOT+"ethereal_impact.svg") as Texture2D
+    giant_texture=load(ROOT+"celestial_energy_mask.svg") as Texture2D
+    body_material=make_energy_material("ethereal_body.gdshader",bright)
+    glow_material=make_energy_material("ethereal_emission.gdshader",bright)
     var body_tex := load(AS48+"directional_sheets/AS48_right_6clips_4x6.png") as Texture2D
     var weapon_tex := load(AS48+"AS48_KIEMTU_JIAN_CANDIDATE.png") as Texture2D
     var monster := load("res://assets/actors/v5_sa_monster_1113031_1/animations.tres") as SpriteFrames
     var meta: Variant=JSON.parse_string(FileAccess.get_file_as_string(AS48+"AS48_4dir_weapon_sockets_v9_3_candidate.json"))
-    if sword_texture==null or glow_texture==null or impact_texture==null or giant_texture==null or body_tex==null or weapon_tex==null or monster==null or not (meta is Dictionary):
+    if sword_texture==null or glow_texture==null or impact_texture==null or giant_texture==null or body_material==null or glow_material==null or body_tex==null or weapon_tex==null or monster==null or not (meta is Dictionary):
         push_error("F10_REAL_ASSETS_MISSING"); get_tree().quit(1); return
     for entry in meta.get("body_frames",[]):
         var clip: String=str(entry.get("clip",""))
@@ -172,15 +181,14 @@ func _ready() -> void:
     for i in range(MAX_BLADES):
         var blade := Sprite2D.new()
         blade.name="SpiritJian%02d" % (i+1)
-        blade.texture=sword_texture
-        blade.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+        attach_energy_layers(blade,sword_texture,body_material,glow_material)
         blade.z_index=10
         blade.visible=false
         add_child(blade)
         blades.append(blade)
     giant=Sprite2D.new()
     giant.name="ExclusiveGiant"
-    giant.texture=giant_texture
+    attach_energy_layers(giant,giant_texture,body_material,glow_material)
     giant.rotation=PI/2.0
     giant.scale=Vector2.ONE*GIANT_SCALE
     giant.z_index=12
@@ -211,8 +219,80 @@ func _ready() -> void:
     if last_pose!="idle_right:0":
         get_tree().quit(1); return
     ready_ok=true
-    print("F10_REFOUNDATION_READY case=",case_name," groups=",groups," swords=",groups*3," asset=ORIGINAL_SVG actor=AS48_RIGHT fixture=true")
+    print("F10_ETHEREAL_READY case=",case_name," body=BLEND_MIX emission=BLEND_ADD masks=2 shared_materials=2 metal=0 sprite_pool=36 light_layer_pool=37")
+    print("F10_REFOUNDATION_READY case=",case_name," groups=",groups," swords=",groups*3," asset=ETHEREAL_MASK_SHADER actor=AS48_RIGHT fixture=true")
     render_frame(-prep)
+
+func make_energy_material(file: String,light_bg: bool) -> ShaderMaterial:
+    var shader := load(ROOT+file) as Shader
+    if shader==null:
+        push_error("F10_ETHEREAL_SHADER_MISSING "+file)
+        return null
+    var mat := ShaderMaterial.new()
+    mat.shader=shader
+    mat.set_shader_parameter("bright_scene",1.0 if light_bg else 0.0)
+    mat.set_shader_parameter("phase_clock",0.0)
+    return mat
+
+func attach_energy_layers(blade: Sprite2D,mask: Texture2D,mix_mat: ShaderMaterial,add_mat: ShaderMaterial) -> void:
+    blade.texture=mask
+    blade.material=mix_mat
+    blade.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    var rim := Sprite2D.new()
+    rim.name="QiEmission"
+    rim.texture=mask
+    rim.material=add_mat
+    rim.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    rim.z_index=1
+    # Inherit the parent's exact pose, visibility and alpha; no second sword actor.
+    blade.add_child(rim)
+
+func setup_alpha_probe() -> void:
+    # One targeted native material check in the same lab, not a gameplay recording.
+    alpha_probe=true
+    var normal_mask := load(ROOT+"spirit_energy_mask.svg") as Texture2D
+    var rare_mask := load(ROOT+"celestial_energy_mask.svg") as Texture2D
+    if normal_mask==null or rare_mask==null:
+        push_error("F10_ALPHA_PROBE_MASK_MISSING")
+        get_tree().quit(1)
+        return
+    for light_bg in [false,true]:
+        var bm := make_energy_material("ethereal_body.gdshader",light_bg)
+        var gm := make_energy_material("ethereal_emission.gdshader",light_bg)
+        if bm==null or gm==null:
+            get_tree().quit(1)
+            return
+        bm.set_shader_parameter("phase_clock",.63)
+        gm.set_shader_parameter("phase_clock",.63)
+        for rare in [false,true]:
+            var row: int=(2 if light_bg else 0)+(1 if rare else 0)
+            var blade := Sprite2D.new()
+            attach_energy_layers(blade,rare_mask if rare else normal_mask,bm,gm)
+            blade.position=Vector2(960,126+row*151)
+            blade.scale=Vector2.ONE*(.64 if rare else 1.0)
+            blade.z_index=2
+            add_child(blade)
+    print("F10_ALPHA_PROBE_READY rows=4 same_materials=true")
+    queue_redraw()
+
+func draw_alpha_probe() -> void:
+    draw_rect(Rect2(0,0,1280,720),Color("18272e"))
+    var font:=ThemeDB.fallback_font
+    draw_string(font,Vector2(100,33),"F10 - ACTUAL GODOT ALPHA TRANSMISSION",HORIZONTAL_ALIGNMENT_LEFT,-1,24,Color("defff1"))
+    draw_string(font,Vector2(100,55),"BASELINE / no effect",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color.WHITE)
+    draw_string(font,Vector2(740,55),"SAME BACKGROUND / energy shader",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color.WHITE)
+    for row in range(4):
+        var light_bg: bool=row>=2
+        var y: float=126.0+float(row)*151.0
+        var c0:=Color("a9c7b9") if light_bg else Color("263b44")
+        var c1:=Color("e3ead7") if light_bg else Color("526f72")
+        for x in [320.0,960.0]:
+            draw_rect(Rect2(x-220.0,y-62.0,440,124),c0)
+            for stripe in range(55):
+                if stripe%2==1:
+                    draw_rect(Rect2(x-220.0+float(stripe)*8.0,y-62.0,8,124),c1)
+        var label: String=("LIGHT" if light_bg else "DARK")+" / "+("CELESTIAL" if row%2==1 else "SPIRIT")
+        draw_string(font,Vector2(105,y+80),label,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("defff1"))
 
 func world_dist(a: Vector2,b: Vector2) -> float:
     var v: Vector2=b-a
@@ -307,10 +387,12 @@ func announce(p: String) -> void:
         print("F10_PHASE case=",case_name," phase=",p," t=",phase_time," visible=",active_count," staged=",stage_count," no_gameplay=true")
 
 func _process(delta: float) -> void:
-    if not ready_ok:
+    if alpha_probe or not ready_ok:
         return
     elapsed+=delta
     phase_time=(elapsed-.24)*speed-prep
+    body_material.set_shader_parameter("phase_clock",phase_time)
+    glow_material.set_shader_parameter("phase_clock",phase_time)
     render_frame(phase_time)
     queue_redraw()
     hud.queue_redraw()
@@ -357,7 +439,8 @@ func render_frame(t: float) -> void:
                 stage_count+=1
             # When a formation reaches its final center it is an arrived energy carrier.
             # Hold a tiny fade at arrival; the actual terminal flash is only at closure.
-            var terminal_fade: float=1.0
+            # Cosmetic dissolve limits opacity buildup when all groups share the origin.
+            var terminal_fade: float=lerpf(.14,1.0,smoothstep(0.0,.15,t))
             var visual_scale: float=1.0
             if t>=command:
                 var approach: float=clampf((t-command)/maxf(.001,inbound[i]),0.0,1.0)
@@ -394,7 +477,7 @@ func render_frame(t: float) -> void:
         var burst: float=clampf(1.0-u*2.7,0.0,1.0)
         impact_fore.position=final_center+Vector2(0,-54)
         impact_fore.scale=Vector2.ONE*(.29+.34*minf(1.0,u*4.0)) if mode!="giant" else Vector2(.27,.46)*(1.0+u*.32)
-        impact_fore.modulate=Color(1.0,.98,.85,burst*.82)
+        impact_fore.modulate=Color(.90,1.0,.96,burst*.68)
         impact_fore.visible=burst>.01
         if mode=="giant":
             giant.position=final_center+Vector2(0,-223)
@@ -423,10 +506,10 @@ func tapered_trail(a: Vector2,b: Vector2,width: float,alpha: float) -> void:
     var n: Vector2=d.normalized().orthogonal()
     var mid: Vector2=a.lerp(b,.60)
     # Nested tapered ribbons, not a flat streak: shadow, jade envelope, ivory edge.
-    draw_colored_polygon(PackedVector2Array([a,mid+n*width*.63,b+n*width,b-n*width,mid-n*width*.63]),Color(.12,.37,.45,alpha*.36))
-    draw_colored_polygon(PackedVector2Array([a.lerp(b,.10),mid+n*width*.36,b+n*width*.56,b-n*width*.56,mid-n*width*.36]),Color(.37,.88,.78,alpha*.66))
-    draw_colored_polygon(PackedVector2Array([a.lerp(b,.22),b+n*width*.20,b-n*width*.20]),Color(.98,1.0,.83,alpha*.97))
-    draw_line(mid+n*width*.5,b+n*width*.6,Color(.92,.78,.42,alpha*.56),1.15,true)
+    draw_colored_polygon(PackedVector2Array([a,mid+n*width*.63,b+n*width,b-n*width,mid-n*width*.63]),Color(.27,.70,.70,alpha*.16))
+    draw_colored_polygon(PackedVector2Array([a.lerp(b,.10),mid+n*width*.36,b+n*width*.56,b-n*width*.56,mid-n*width*.36]),Color(.37,.88,.78,alpha*.31))
+    draw_colored_polygon(PackedVector2Array([a.lerp(b,.22),b+n*width*.20,b-n*width*.20]),Color(.85,1.0,.93,alpha*.66))
+    draw_line(mid+n*width*.5,b+n*width*.6,Color(.58,.89,.84,alpha*.28),1.1,true)
 
 func arc_band(c: Vector2,r: float,ratio: float,start: float,length: float,alpha: float,thickness: float) -> void:
     var points:=PackedVector2Array()
@@ -483,6 +566,9 @@ func ground_ring(c: Vector2,r: float,ratio: float,angle: float,alpha: float,widt
     draw_polyline(pts,Color(.68,.92,.77,alpha),width,true)
 
 func _draw() -> void:
+    if alpha_probe:
+        draw_alpha_probe()
+        return
     var bg:=Color("24343b") if not bright else Color("b8c5b5")
     var earth:=Color("354847") if not bright else Color("a0b29a")
     var ink:=Color("e9f5ed") if not bright else Color("172f32")
@@ -539,7 +625,7 @@ func _draw() -> void:
             aura(cue_anchor,62,command_fade*.84)
             ground_ring(ORIGIN,28.0+35.0*(1.0-command_fade),.5,0,command_fade*.60,2.0)
         if mode=="giant" and t>=command:
-            aura(giant.position,146,.58)
+            aura(giant.position,146,.38)
             var tip_pos: Vector2=giant.position+Vector2(0,190)
             tapered_trail(giant.position-Vector2(0,130),tip_pos-Vector2(0,35),30.0,.38)
     elif t<closure+.48:

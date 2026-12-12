@@ -21,7 +21,9 @@ paths=[actor+"directional_sheets/AS48_right_6clips_4x6.png",
        actor+"AS48_KIEMTU_JIAN_CANDIDATE.png",
        actor+"AS48_4dir_weapon_sockets_v9_3_candidate.json",monster]
 paths+=re.findall(r'path="res://([^"\s]+)"',(godot/monster).read_text())
-paths += [str(p.relative_to(godot)) for p in (godot/root).iterdir() if p.suffix in {".gd",".tscn",".svg"}]
+retired={"spirit_jian.svg","celestial_jian.svg","closure_burst.svg"}
+paths += [str(p.relative_to(godot)) for p in (godot/root).iterdir() if p.suffix in {".gd",".tscn",".svg",".gdshader"} and p.name not in retired]
+assert all(any(p.endswith(name) for p in paths) for name in ("spirit_energy_mask.svg","celestial_energy_mask.svg","ethereal_body.gdshader","ethereal_emission.gdshader","ethereal_impact.svg"))
 for p in sorted(set(paths)):
     out=stage/p
     out.parent.mkdir(parents=True,exist_ok=True)

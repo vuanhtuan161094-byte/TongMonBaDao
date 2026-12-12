@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="120" viewBox="0 0 384 120">
+<!-- RGB authoring channels only: R body, G rim, B inner current; alpha coverage. No visible metal. -->
+<path d="M16 60 Q37 53 57 54 Q73 37 87 30 Q85 42 108 47 Q141 37 179 43 Q277 44 373 60 Q277 76 179 77 Q141 83 108 73 Q85 78 87 90 Q73 83 57 66 Q37 67 16 60Z" fill="none" stroke="#00ff00" stroke-width="12" stroke-linejoin="round" opacity=".10"/>
+<path d="M16 60 Q37 53 57 54 Q73 37 87 30 Q85 42 108 47 Q141 37 179 43 Q277 44 373 60 Q277 76 179 77 Q141 83 108 73 Q85 78 87 90 Q73 83 57 66 Q37 67 16 60Z" fill="#ff0000" stroke="#ffff00" stroke-width="3.7" stroke-linejoin="round"/>
+<path d="M27 60 C49 60 69 57 88 55 C108 52 123 55 145 57 C198 67 264 45 360 60 C271 64 226 77 161 66 C112 56 91 68 56 64Z" fill="#ff006c"/>
+<path d="M95 49 C130 39 162 47 193 50 C244 54 278 48 347 58 C284 53 249 61 200 56 C160 48 131 50 107 54Z" fill="#ff00c2"/>
+<path d="M100 70 C141 74 162 66 197 64 C259 56 290 70 347 62 C280 78 247 66 196 73 C153 80 124 71 100 70Z" fill="#ff008f"/>
+<path d="M65 60 Q79 49 94 60 Q79 71 65 60Z M101 60 Q116 54 131 60 Q116 66 101 60Z" fill="#ff00ef"/>
+<path d="M22 60 C47 58 76 62 109 60 S181 56 219 60 S298 57 368 60" stroke="#ff00ff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+</svg>

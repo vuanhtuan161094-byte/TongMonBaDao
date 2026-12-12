@@ -1,12 +1,7 @@
 name: F10 Sword Refoundation native review
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/**'
-      - 'tools/vfx/stage_f10_refoundation.py'
-      - '.github/workflows/sword-f10-refoundation-native.yml'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
@@ -22,6 +17,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/vfx/stage_f10_refoundation.py
+            /tools/vfx/check_f10_alpha_probe.py
             /godot/project.godot
             /godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/
             /godot/assets/p3/baked_candidates/aschar48/directional_sheets/AS48_right_6clips_4x6.png
@@ -36,7 +32,7 @@ jobs:
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum -c -
           unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           chmod +x "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
-      - name: Native import and nine targeted F10 recordings
+      - name: Native import, alpha transmission and ten targeted F10 recordings
         shell: bash
         run: |
           set -euo pipefail
@@ -49,13 +45,23 @@ jobs:
           if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load (script|resource)' "$O/import.log"; then cat "$O/import.log"; exit 1; fi
           "$G" --headless --path "$S" --check-only --script "$R/f10_review.gd"
           if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends xvfb ffmpeg; fi
-          for case in N T S S_LIGHT ELLIPSE GIANT S_REAL S_BUSY S_CLEAN; do
+          export TMB_F10_CASE=ALPHA_PROBE
+          xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$S" --resolution 1280x720 --fixed-fps 30 --write-movie "$O/probe.avi" --quit-after 8 "$R/f10_review.tscn" > "$O/alpha_probe.log" 2>&1
+          cat "$O/alpha_probe.log"
+          grep -Fq 'F10_ALPHA_PROBE_READY' "$O/alpha_probe.log"
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Shader.*(error|failed)|ERROR:' "$O/alpha_probe.log"; then exit 1; fi
+          ffmpeg -y -hide_banner -loglevel error -ss 0.12 -i "$O/probe.avi" -frames:v 1 "$O/F10_ALPHA_PROBE.png"
+          rm "$O/probe.avi"
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python tools/vfx/check_f10_alpha_probe.py "$O/F10_ALPHA_PROBE.png"
+          for case in N T S S_LIGHT ELLIPSE GIANT S_REAL S_BUSY S_CLEAN S_CLEAN_LIGHT; do
             export TMB_F10_CASE="$case"
             frames=190
-            if [[ "$case" == S_REAL || "$case" == S_CLEAN ]]; then frames=100; fi
+            if [[ "$case" == S_REAL || "$case" == S_CLEAN || "$case" == S_CLEAN_LIGHT ]]; then frames=100; fi
             xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$S" --resolution 1280x720 --fixed-fps 30 --write-movie "$O/$case.avi" --quit-after "$frames" "$R/f10_review.tscn" > "$O/$case.log" 2>&1
             cat "$O/$case.log"
             grep -Fq "F10_REFOUNDATION_READY case=$case" "$O/$case.log"
+            grep -Fq "F10_ETHEREAL_READY case=$case" "$O/$case.log"
             grep -Fq "F10_RECEIPT case=$case" "$O/$case.log"
             grep -Fq "F10_ACTOR_RECEIPT case=$case" "$O/$case.log"
             grep -Fq "F10_ACTOR_COMMAND case=$case occupied=false" "$O/$case.log"
@@ -66,7 +72,7 @@ jobs:
             case "$case" in
               N) stamps="0.8 1.8 2.08 2.65 3.1" ;;
               T) stamps="1.1 2.45 2.80 3.25 3.75" ;;
-              S_REAL|S_CLEAN) stamps="0.65 0.85 1.20 1.55 1.78 1.95 2.03" ;;
+              S_REAL|S_CLEAN|S_CLEAN_LIGHT) stamps="0.65 0.85 1.20 1.55 1.78 1.95 2.03" ;;
               *) stamps="1.1 1.60 2.25 2.60 3.05 3.35 3.60 4.05 4.15" ;;
             esac
             for stamp in $stamps; do
@@ -78,7 +84,7 @@ jobs:
             fi
             rm "$O/$case.avi"
           done
-          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nF10_VARIANTS=9/9\nART_REVISION=CINEMATIC_R3\nACTOR=AS48_RIGHT\nCOMMAND_NONBLOCKING_FIXTURE=PASS\nSOURCE=ORIGINAL_SVG\nOLD_ATLAS=0\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nF10_VARIANTS=10/10\nART_REVISION=ETHEREAL_R4\nALPHA_TRANSMISSION=PASS\nACTOR=AS48_RIGHT\nCOMMAND_NONBLOCKING_FIXTURE=PASS\nSOURCE=ORIGINAL_RGB_ALPHA_MASKS_AND_SHADERS\nMETAL_MATERIAL=0\nOLD_ATLAS=0\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

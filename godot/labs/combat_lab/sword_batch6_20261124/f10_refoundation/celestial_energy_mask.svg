@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="216" viewBox="0 0 600 216">
+<!-- R body / G edge / B flowing energy. Distinct celestial sword silhouette; no metal guard or hilt. -->
+<path d="M14 108 C54 92 86 101 112 97 Q140 43 180 25 Q174 65 215 80 Q248 56 302 67 Q443 72 588 108 Q443 144 302 149 Q248 160 215 136 Q174 151 180 191 Q140 173 112 119 C86 115 54 124 14 108Z" fill="none" stroke="#00ff00" opacity=".10" stroke-width="18" stroke-linejoin="round"/>
+<path d="M14 108 C54 92 86 101 112 97 Q140 43 180 25 Q174 65 215 80 Q248 56 302 67 Q443 72 588 108 Q443 144 302 149 Q248 160 215 136 Q174 151 180 191 Q140 173 112 119 C86 115 54 124 14 108Z" fill="#ff0000" stroke="#ffff00" stroke-width="5.4" stroke-linejoin="round"/>
+<path d="M58 108 C120 95 148 122 207 105 S306 84 373 104 S493 93 568 108 C492 111 440 132 373 116 S275 112 213 120 S120 111 58 108Z" fill="#ff0078"/>
+<path d="M180 86 C239 74 262 69 317 84 S434 89 481 95 L562 105 C499 98 455 102 407 102 S281 85 218 96Z" fill="#ff00b3"/>
+<path d="M180 130 C239 142 262 147 317 132 S434 127 481 121 L562 111 C499 118 455 114 407 114 S281 131 218 120Z" fill="#ff00b3"/>
+<path d="M128 108 Q159 76 198 108 Q159 140 128 108Z M220 108 Q249 93 278 108 Q249 123 220 108Z" fill="#ff00df"/>
+<path d="M29 108 C100 99 147 114 211 108 S312 97 367 108 S483 103 580 108" stroke="#ff00ff" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

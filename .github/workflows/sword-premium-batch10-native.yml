@@ -1,11 +1,5 @@
 name: Premium Sword post-reset BATCH10 native art review
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/build_premium_sword_batch10.py'
-      - 'godot/labs/combat_lab/sword_batch6_20261124/premium_batch10_review.*'
-      - '.github/workflows/sword-premium-batch10-native.yml'
   workflow_dispatch:
 permissions:
   contents: read
