@@ -66,12 +66,12 @@ func blade_center(i: int,j: int,t: float) -> Vector2:
     return group_position(i,t)+n*side*14.0-f*absf(side)*17.0+Vector2(0,-42)
 
 func blade_scale() -> float:
-    return 112.0/320.0
+    return 120.0/320.0
 
 func brush_tint(alpha: float) -> Color:
     # Dark teal on light terrain, luminous jade on dark terrain.
     # Keep the authored transparent coverage, no white opaque fill.
-    return Color(.34,.75,.77,clampf(alpha,0.0,1.0)) if bright else Color(1.0,1.0,1.0,clampf(alpha,0.0,1.0))
+    return Color(.36,.71,.76,clampf(alpha,0.0,1.0)) if bright else Color(1.0,1.0,1.0,clampf(alpha,0.0,1.0))
 
 func mark_r5(name: String,t: float) -> void:
     if r5_steps.has(name):
@@ -101,11 +101,11 @@ func render_frame(t: float) -> void:
             var blade_tip: Vector2=equipped.to_global(tip+equipped.offset)
             gather_front.position=hand.lerp(blade_tip,.27)
             gather_front.rotation=lerpf(-.65,.23,q)
-            gather_front.scale=Vector2.ONE*lerpf(.86,.36,q)
+            gather_front.scale=Vector2.ONE*lerpf(1.02,.53,q)
             gather_front.modulate=brush_tint(smoothstep(0.0,.20,q)*.93)
             gather_front.visible=true
             knot_front.position=blade_tip
-            knot_front.scale=Vector2.ONE*lerpf(.10,.27,q)
+            knot_front.scale=Vector2.ONE*lerpf(.13,.33,q)
             knot_front.modulate=brush_tint(q*q*.94)
             knot_front.visible=q>.16
         return
@@ -118,7 +118,8 @@ func render_frame(t: float) -> void:
                 continue
             # Formation position remains exactly the paid route. All 36 begin at t=0.
             # Only presentation opacity is ramped as the shared-origin shapes separate.
-            var reveal: float=lerpf(.12,1.0,smoothstep(0.0,.115,t))
+            var reveal: float=lerpf(.10,1.0,smoothstep(.025,.215,t))
+            # Alpha only: damp shared-origin overlap without hiding or delaying any released lane.
             var approach: float=0.0
             if t>=command:
                 approach=clampf((t-command)/maxf(.001,inbound[i]),0.0,1.0)
@@ -128,8 +129,8 @@ func render_frame(t: float) -> void:
                 var central: bool=j==1
                 blade.position=blade_center(i,j,t)
                 blade.rotation=group_heading(i,t)
-                blade.scale=Vector2.ONE*blade_scale()*(1.0 if central else .74)*lerpf(1.0,.68,approach*approach*approach)
-                blade.modulate=Color(1,1,1,alpha*(1.0 if central else .83))
+                blade.scale=Vector2.ONE*blade_scale()*(1.0 if central else .72)*lerpf(1.0,.68,approach*approach*approach)
+                blade.modulate=Color(1,1,1,alpha*(1.0 if central else .78))
                 blade.visible=true
                 active_count+=1
         max_active=maxi(max_active,active_count)
@@ -143,9 +144,9 @@ func render_frame(t: float) -> void:
                 mark_r5("KNOT",t)
                 var density: float=float(arrived_count)/float(groups)
                 knot_front.position=final_center+Vector2(0,-42)
-                knot_front.scale=Vector2.ONE*(.29+.51*sqrt(density))
+                knot_front.scale=Vector2.ONE*(.35+.65*sqrt(density))
                 knot_front.rotation=.22*sin((t-command)*12.0)
-                knot_front.modulate=brush_tint(.40+.53*density)
+                knot_front.modulate=brush_tint(.48+.50*density)
                 knot_front.visible=true
             if t<command+.09:
                 var q: float=clampf((t-command)/.09,0.0,1.0)
@@ -166,12 +167,12 @@ func render_frame(t: float) -> void:
         # Peak is at the authorized closure, followed by purely cosmetic decay.
         var burst: float=1.0-smoothstep(.08,.36,dt)
         impact_fore.position=final_center+Vector2(0,-42)
-        impact_fore.scale=Vector2.ONE*(.58+.62*smoothstep(0.0,.13,dt))
+        impact_fore.scale=Vector2.ONE*(.83+.51*smoothstep(0.0,.13,dt))
         impact_fore.modulate=brush_tint(burst*.96)
         impact_fore.visible=burst>.015
         knot_front.position=impact_fore.position
         knot_front.rotation=.13
-        knot_front.scale=Vector2.ONE*(.34+.17*u)
+        knot_front.scale=Vector2.ONE*(.48+.18*u)
         knot_front.modulate=brush_tint((1.0-smoothstep(0.0,.18,dt))*.76)
         knot_front.visible=dt<.18
         return
@@ -223,15 +224,15 @@ func _draw() -> void:
         var q: float=clampf((t+prep)/prep,0.0,1.0)
         var hand: Vector2=cue_anchor
         var blade_tip: Vector2=equipped.to_global(tip+equipped.offset)
-        paint_at("gather",hand+Vector2(-18,15),Vector2(210,125)*lerpf(1.0,.66,q),-.32+q*.40,smoothstep(0.0,.18,q)*.65)
-        paint_ribbon(hand,blade_tip,30.0,q*.86)
+        paint_at("gather",hand+Vector2(-18,15),Vector2(236,146)*lerpf(1.0,.69,q),-.32+q*.40,smoothstep(0.0,.18,q)*.73)
+        paint_ribbon(hand,blade_tip,35.0,q*.90)
         return
     if t<closure:
-        if t<.115:
-            # One compressed origin ribbon, not 36 long overlapping needle trails.
-            var q: float=clampf(t/.115,0.0,1.0)
+        if t<.175:
+            # One broader origin brush while all lanes remain released.
+            var q: float=clampf(t/.175,0.0,1.0)
             var f: Vector2=(aim-ORIGIN).normalized()
-            paint_ribbon(ORIGIN+Vector2(0,-42)-f*15.0,ORIGIN+Vector2(0,-42)+f*(35.0+105.0*q),54.0,(1.0-q)*.84)
+            paint_ribbon(ORIGIN+Vector2(0,-42)-f*15.0,ORIGIN+Vector2(0,-42)+f*(35.0+115.0*q),62.0,(1.0-q)*.88)
         for i in range(groups):
             if t>=command+inbound[i]:
                 continue
@@ -241,7 +242,7 @@ func _draw() -> void:
             if t<command and t>=arrivals[i]:
                 # Stationary staged blades. A short living current instead of a mechanical ring.
                 var breathe: float=.78+.22*sin(t*12.0+float(i)*.71)
-                paint_ribbon(center-f*78.0,center-f*17.0,25.0,.45*breathe)
+                paint_ribbon(center-f*78.0,center-f*17.0,29.0,.38*breathe)
             elif t>=.035:
                 var leg: float=0.0 if t<command else command
                 var previous: Vector2=group_position(i,maxf(leg,t-.07))+Vector2(0,-42)
@@ -249,10 +250,10 @@ func _draw() -> void:
                 var rear: Vector2=previous-f*43.0
                 var length: float=minf((head-rear).length(),124.0)
                 var tangent: Vector2=(head-rear).normalized()
-                var a: float=.76*smoothstep(.035,.14,t)
+                var a: float=.83*smoothstep(.055,.23,t)
                 if t>=command:
                     a*=lerpf(1.0,.54,smoothstep(.66,1.0,clampf((t-command)/maxf(.001,inbound[i]),0.0,1.0)))
-                paint_ribbon(head-tangent*length,head,32.0,a)
+                paint_ribbon(head-tangent*length,head,39.0,a)
         if t>=command:
             # One soft, inward drawing current at the actual selected center, not a rotating wheel.
             var f: float=clampf((t-command)/(closure-command),0.0,1.0)
@@ -264,11 +265,11 @@ func _draw() -> void:
         # Feathered authored qi waves remain within the selected circle. No hard rune ring.
         var radius: float=area_r*PX*(.20+.80*(1.0-pow(1.0-u,3.1)))
         var opacity: float=1.0-smoothstep(.04,.48,dt)
-        paint_at("wave",final_center,Vector2(radius*2.0,radius*2.0*Y_RATIO),0.0,opacity*.95)
-        paint_at("wave",final_center,Vector2(radius*1.24,radius*1.24*Y_RATIO),.0,opacity*.56)
+        paint_at("wave",final_center,Vector2(radius*2.0,radius*2.0*Y_RATIO),0.0,opacity*.98)
+        paint_at("wave",final_center,Vector2(radius*1.24,radius*1.24*Y_RATIO),.0,opacity*.63)
         # Distinct fading brush fragments, no persistent damage field.
         for i in range(9):
             var a: float=TAU*float(i)/9.0+.17
             var d:=Vector2(cos(a),sin(a)*Y_RATIO)
             var p: Vector2=final_center+d*radius*.73+Vector2(0,-18.0*(1.0-u))
-            paint_ribbon(p-d*(30.0*(1.0-u)+8.0),p,11.0,opacity*.58)
+            paint_ribbon(p-d*(30.0*(1.0-u)+8.0),p,15.0,opacity*.68)

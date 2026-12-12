@@ -70,10 +70,10 @@ jobs:
             done
             rm "$O/$tag.avi"
           done
-          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nREVISION=STORYBOARD_R5\nNATIVE_ORDINARY_S_G1=2/2\nSOURCE_RGBA=6/6_BYTE_EXACT\nVISIBLE_SWORDS=36\nFIXTURE_CLOCK=UNCHANGED\nREVIEW_SPEED=1x\nCAPTURE_FPS=60_NOT_BENCHMARK\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nREVISION=STORYBOARD_R5B_FLUID\nNATIVE_ORDINARY_S_G1=2/2\nSOURCE_RGBA=6/6_BYTE_EXACT\nVISIBLE_SWORDS=36\nFIXTURE_CLOCK=UNCHANGED\nREVIEW_SPEED=1x\nCAPTURE_FPS=60_NOT_BENCHMARK\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: f10-storyboard-r5-native-${{ github.sha }}
+          name: f10-storyboard-r5b-fluid-native-${{ github.sha }}
           path: ${{ runner.temp }}/f10-r5-native/
           if-no-files-found: warn
