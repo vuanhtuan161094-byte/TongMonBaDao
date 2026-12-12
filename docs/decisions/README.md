@@ -14,6 +14,9 @@ Owner instruction 2026-12-12 09:21 ICT: “xóa tất cả các quyết định 
 
 [Immutable pre-reset register](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/07a7d3a98c350f07715c84aab02752799b692d3b/docs/decisions/README.md) · [pre-reset checkpoint/evidence](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/07a7d3a98c350f07715c84aab02752799b692d3b/CURRENT_CHECKPOINT.md) · [pre-reset AGENTS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/07a7d3a98c350f07715c84aab02752799b692d3b/AGENTS.md).
 
+## Combat foundation review after reset
+Owner 2026-12-12 09:25 ICT selected A: review Combat foundations from scratch after the reset. [CF01 source audit and new foundation alternatives](../design/TMB_COMBAT_FOUNDATION_REVIEW_CF01.md). This is review scope only. FD01–FD08 remain OPEN except the already explicit universal AoE cap removal direction. No pre-reset choice reactivated, no final numerical/mechanical approval or runtime authorization. Always provide A/B/C options and clickable choice buttons when supported.
+
 ## Rules
 - Latest explicit owner instruction for exact scope → latest applicable locked canonical decision → existing authorized runtime contract/evidence. Unresolved conflict is PENDING/UNKNOWN, not a new default. Evidence can establish implementation discrepancy but cannot amend a design lock.
 - Preserve original ID and choice, namespace PVE:M01 vs SKILL:M01; D1 work package ≠ D01 owner decision. Record supersession and affected scope; no invented approval.
