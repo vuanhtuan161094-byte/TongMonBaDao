@@ -9,11 +9,12 @@ Continue the unified school candidate; do not restart the retired three-branch t
 - [F01-R8 — OWNER_SELECTED incl. STUN100](../SWORD_F01_COMBAT_RANDOM_REVIEW_R8.md#10-owner-confirmation--2026-12-12-1054-ict) — owner B and explicit 100% base stun selected; no runtime approval.
 - [P02-R8 — OWNER_SELECTED design](../SWORD_P02_KIEM_HUYET_REVIEW_R8.md#8-owner-acceptance--2026-12-12-1054-ict) — B 10:54, no runtime approval.
 - [F03-R9 — OWNER_SELECTED design](../SWORD_F03_YEN_HOI_KIEM_BO_REVIEW_R9.md#10-owner-acceptance--2026-12-12-1115-ict) — owner B 11:15, no runtime approval.
-- [P04-R10 — current focused adversarial review](../SWORD_P04_ADVERSARIAL_REVIEW_R10.md) — owner requested re-audit; B clean foundation candidate for research, all values OPEN.
+- [P04-R11 — current focused foundation refinement](../SWORD_P04_FOUNDATION_REFINEMENT_R11.md) — owner B research only; all P04 values OPEN, fast E stress not adopted.
+- [P04-R10 — adversarial review input](../SWORD_P04_ADVERSARIAL_REVIEW_R10.md) — not selected as final.
 - [P04-R9 — historical alternative](../SWORD_P04_KIEM_TAM_CUC_HAN_REVIEW_R9.md) — unchanged recommendation withdrawn, not selected.
 - [P04-R8 — historical alternative](../SWORD_P04_KIEM_TAM_REVIEW_R8.md) — not selected.
 - [F03-R8 — historical alternative](../SWORD_F03_YEN_HOI_KIEM_BO_REVIEW_R8.md) — not selected.
-- [SWR07-R1 — early core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) — combat RNG, E candidate OPEN; F01 §3, P02 §4 and F03 §5 superseded by owner-selected R8/R9; P04 §6 superseded as proposal by P04-R10 (R8/R9 historical inputs).
+- [SWR07-R1 — early core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) — combat RNG, E candidate OPEN; F01 §3, P02 §4 and F03 §5 superseded by owner-selected R8/R9; P04 §6 superseded as proposal by P04-R11 (R8/R9/R10 historical inputs).
 - [SWR07 — historical candidate](../SWORD_LINKED_GROUPS_I_II_GACHA_SWR07.md) — acquisition rarity/variants parked; family proposals not final.
 - [SWR06 — owner directions](../SWORD_TOTAL_REFOUNDATION_SWR06.md#10-owner-acceptance--2026-12-12-1014-ict) — directions accepted, individual family proposals OPEN.
 - [SWR05](../SWORD_CF03_FIVE_ELEMENT_REDESIGN_SWR05.md) — candidate input only.
