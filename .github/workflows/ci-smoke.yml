@@ -1216,8 +1216,16 @@ jobs:
           OUT="$RUNNER_TEMP/veg-r4-result"
           /usr/bin/python3 -m py_compile "$SCRIPT"
           /usr/bin/python3 "$SCRIPT" --native "$NATIVE" --living "$LIVING" --accepted "$ACCEPTED" --out "$OUT" --plan-only
-          sudo apt-get update -qq
-          sudo apt-get install -y python3-pil
+          # Reuse runner Pillow if available. Otherwise query only Ubuntu's
+          # signed distribution sources; the unrelated Microsoft feed returned
+          # HTTP 403 in CI397 before any render could start.
+          if ! /usr/bin/python3 -c 'from PIL import Image, ImageDraw'; then
+            UBUNTU_SOURCES=/etc/apt/sources.list.d/ubuntu.sources
+            test -s "$UBUNTU_SOURCES"
+            sudo apt-get -o Dir::Etc::sourcelist="$UBUNTU_SOURCES" -o Dir::Etc::sourceparts=- update -qq
+            sudo apt-get -o Dir::Etc::sourcelist="$UBUNTU_SOURCES" -o Dir::Etc::sourceparts=- install -y python3-pil
+          fi
+          /usr/bin/python3 -c 'from PIL import Image, ImageDraw; print("VEG_R4_PIL_READY", Image.__version__)'
           RELEASE=https://download.blender.org/release/Blender5.0
           ARCHIVE=blender-5.0.1-linux-x64.tar.xz
           DIR="$RUNNER_TEMP/tmb-veg-blender"
