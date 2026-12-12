@@ -34,6 +34,7 @@ on:
       - 'wiki/data/game_system_audit.json'
       - 'wiki/data/game_items_audit.json'
       - 'tools/wiki/tests/test_game_audit.py'
+      - 'tools/ui/check_onegame_web.cjs'
       # The actual Imperial generators are inputs to the conditional Blender job.
       - 'tools/art/original_world_factory/imperial_review.py'
       - 'tools/art/original_world_factory/render_field_v9_source.py'
