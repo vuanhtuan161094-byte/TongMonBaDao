@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "scope": "authoring resource library only",
+  "runtime": "HOLD",
+  "files": [
+    {
+      "file": "maneki/LICENSE",
+      "repo": "francosae/maneki-vfx",
+      "ref": "38e2a71403ebbf30bab5836360419b0c7c5a9a32",
+      "path": "LICENSE",
+      "git_blob": "7ec22ee1fa2fad16c5dcfd21851294044c86ae38",
+      "license": "MIT",
+      "purpose": "retained reference/license"
+    },
+    {
+      "file": "maneki/THIRD_PARTY.md",
+      "repo": "francosae/maneki-vfx",
+      "ref": "38e2a71403ebbf30bab5836360419b0c7c5a9a32",
+      "path": "THIRD_PARTY.md",
+      "git_blob": "34a6eb185f4aca75d1782a24ff7f987f4e965414",
+      "license": "MIT",
+      "purpose": "retained reference/license"
+    },
+    {
+      "file": "maneki/painterly_spark.png",
+      "repo": "francosae/maneki-vfx",
+      "ref": "38e2a71403ebbf30bab5836360419b0c7c5a9a32",
+      "path": "addons/maneki_vfx/styles/kit/painterly/spark.png",
+      "git_blob": "1240bd1b53996cec3f9a5792739f83940f8f46b3",
+      "license": "MIT",
+      "purpose": "secondary material candidate only"
+    },
+    {
+      "file": "maneki/pixel_streak.png",
+      "repo": "francosae/maneki-vfx",
+      "ref": "38e2a71403ebbf30bab5836360419b0c7c5a9a32",
+      "path": "addons/maneki_vfx/styles/kit/pixel_art/streak.png",
+      "git_blob": "7129aaa52bb625e388f889f2b998535c9cded3cf",
+      "license": "MIT",
+      "purpose": "secondary material candidate only"
+    },
+    {
+      "file": "maneki/ramp.png",
+      "repo": "francosae/maneki-vfx",
+      "ref": "38e2a71403ebbf30bab5836360419b0c7c5a9a32",
+      "path": "addons/maneki_vfx/styles/kit/ramp.png",
+      "git_blob": "c1820a2edeb1dc4a7f42ce69cad25ace86c64014",
+      "license": "MIT",
+      "purpose": "secondary material candidate only"
+    },
+    {
+      "file": "maneki/pixel_noise.png",
+      "repo": "francosae/maneki-vfx",
+      "ref": "38e2a71403ebbf30bab5836360419b0c7c5a9a32",
+      "path": "addons/maneki_vfx/styles/kit/pixel_art/noise.png",
+      "git_blob": "e7eb9ce19e368e8c3f69cdc4c151ce6858749d86",
+      "license": "MIT",
+      "purpose": "secondary material candidate only"
+    },
+    {
+      "file": "maneki/flipbook_spark.png",
+      "repo": "francosae/maneki-vfx",
+      "ref": "38e2a71403ebbf30bab5836360419b0c7c5a9a32",
+      "path": "addons/maneki_vfx/styles/kit/flipbook_drawn/spark.png",
+      "git_blob": "3aa65a441d025651c9518d4ebc6cab55f00fc1dc",
+      "license": "MIT",
+      "purpose": "secondary material candidate only"
+    },
+    {
+      "file": "reeboo/LICENSE",
+      "repo": "REEBO0/godot-stylized-2d-vfx-lite",
+      "ref": "0fb078c21e463fe16e93ee25dbb8ca970196e2d3",
+      "path": "LICENSE",
+      "git_blob": "7050d25c27a14e6de3c1b6602fecf376b90f7c60",
+      "license": "MIT",
+      "purpose": "retained reference/license"
+    },
+    {
+      "file": "reeboo/spark.png",
+      "repo": "REEBO0/godot-stylized-2d-vfx-lite",
+      "ref": "0fb078c21e463fe16e93ee25dbb8ca970196e2d3",
+      "path": "addons/reeboo_fx2d/textures/spark.png",
+      "git_blob": "818fed862ac976aa9b023d3db39ca5f2eaa78c2b",
+      "license": "MIT",
+      "purpose": "secondary material candidate only"
+    },
+    {
+      "file": "reeboo/twinkle.png",
+      "repo": "REEBO0/godot-stylized-2d-vfx-lite",
+      "ref": "0fb078c21e463fe16e93ee25dbb8ca970196e2d3",
+      "path": "addons/reeboo_fx2d/textures/twinkle.png",
+      "git_blob": "39e92a5d904499483e679421f510cdcffeeb42aa",
+      "license": "MIT",
+      "purpose": "secondary material candidate only"
+    },
+    {
+      "file": "reeboo/fx2d_common.gdshaderinc",
+      "repo": "REEBO0/godot-stylized-2d-vfx-lite",
+      "ref": "0fb078c21e463fe16e93ee25dbb8ca970196e2d3",
+      "path": "addons/reeboo_fx2d/shaders/fx2d_common.gdshaderinc",
+      "git_blob": "95486ff6a22bcf25e49073397c757a537ed0f7ec",
+      "license": "MIT",
+      "purpose": "retained reference/license"
+    },
+    {
+      "file": "reeboo/fx2d_slash.gdshader",
+      "repo": "REEBO0/godot-stylized-2d-vfx-lite",
+      "ref": "0fb078c21e463fe16e93ee25dbb8ca970196e2d3",
+      "path": "addons/reeboo_fx2d/shaders/fx2d_slash.gdshader",
+      "git_blob": "a73063e4510a5287764999d5cfac24530c8f7bb9",
+      "license": "MIT",
+      "purpose": "retained reference/license"
+    }
+  ],
+  "exclusions": [
+    "KanaWorks conditional artwork",
+    "GDQuest noncommercial art",
+    "unverified Effekseer art",
+    "unverified CC0 packs"
+  ],
+  "approved_art": false
+}

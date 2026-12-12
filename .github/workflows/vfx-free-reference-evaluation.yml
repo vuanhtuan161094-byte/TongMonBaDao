@@ -1,0 +1,76 @@
+name: VFX free upstream reference evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/vfx-free-reference-evaluation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: tmb-vfx-free-upstream-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  upstream_reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact public Pixel VFX Codex sources (no TMB checkout)
+        shell: bash
+        run: |
+          set -euo pipefail
+          R="$RUNNER_TEMP/reference/pixel"
+          O="$RUNNER_TEMP/vfx-free-reference"
+          mkdir -p "$R/engine" "$R/tools" "$R/fx" "$O"
+          B="https://raw.githubusercontent.com/888wing/pixel-vfx-codex/7636ee640563ecdb018e3afb6e8a92f260e4f4bc"
+          fetch() { curl -fsSL --retry 2 "$B/$1" -o "$R/$1"; test "$(git hash-object "$R/$1")" = "$2"; }
+          fetch engine/pxfx.js 4669db8ca910ac09010926b5227711e05f24c8ce
+          fetch engine/kit.js 0112f31a2231655a32e93fb7e2f878777917c428
+          fetch tools/snap.mjs 5c2ee95bf9e165a32c66cf0423ed2bac777a636d
+          fetch fx/sword-rain.js fcc34108b51a2b3aa2138c94888dbce52b334e80
+          fetch LICENSE 0af764bfd81cf6cebee104a6822ebfb6d2e4b7f1
+          cp "$R/LICENSE" "$O/PIXEL_LICENSE.txt"
+          echo "PIXEL_REF=7636ee640563ecdb018e3afb6e8a92f260e4f4bc" > "$O/receipt.txt"
+      - name: Render actual upstream Sword Rain in isolated Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          R="$RUNNER_TEMP/reference/pixel"
+          O="$RUNNER_TEMP/vfx-free-reference"
+          # Reviewed snap.mjs; no npm or repository credentials. Confine upstream JS
+          # with no network, no capabilities, read-only source and output-only mount.
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 1024m --user "$(id -u):$(id -g)" -v "$R:/src:ro" -v "$O:/out:rw" -w /src node:22.16.0-bookworm-slim node tools/snap.mjs sword-rain --raw --times 0.35,0.65,1.15,1.65,2.2,2.75,3.0,3.15,3.65,4.5 --modes 25d --scale 2 --night --out /out | tee "$O/pixel_dark.log"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 1024m --user "$(id -u):$(id -g)" -v "$R:/src:ro" -v "$O:/out:rw" -w /src node:22.16.0-bookworm-slim node tools/snap.mjs sword-rain --raw --times 0.35,0.65,1.15,1.65,2.2,2.75,3.0,3.15,3.65,4.5 --modes 25d --scale 2 --out /out | tee "$O/pixel_light.log"
+          test -s "$O/sword-rain-night.png"
+          test -s "$O/sword-rain.png"
+          printf 'PIXEL_REFERENCE=RENDERED_20_SAMPLES\nCLOCK=UPSTREAM_RAW_NOT_F10\nSOURCE=EXTERNAL_SAMPLE_NOT_TMB\n' >> "$O/receipt.txt"
+      - name: Maneki exact spec and layer structure
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/vfx-free-reference"; mkdir -p "$O"
+          B="https://raw.githubusercontent.com/francosae/maneki-vfx/38e2a71403ebbf30bab5836360419b0c7c5a9a32"
+          curl -fsSL --retry 2 "$B/addons/maneki_vfx/examples/styles/painterly/slash.vfx.json" -o "$O/maneki_painterly_slash.vfx.json"
+          test "$(git hash-object "$O/maneki_painterly_slash.vfx.json")" = 4669baadc344df71903d2ee39fb89c20191df569
+          curl -fsSL --retry 2 "$B/LICENSE" -o "$O/MANEKI_LICENSE.txt"
+          test "$(git hash-object "$O/MANEKI_LICENSE.txt")" = 7ec22ee1fa2fad16c5dcfd21851294044c86ae38
+          python - "$O" <<'PY'
+          import json, sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          j=json.loads((p/'maneki_painterly_slash.vfx.json').read_text())
+          layers=j['layers']
+          assert len(layers)==4 and len({x['id'] for x in layers})==4
+          assert {x['role'] for x in layers}=={'core','smoke','sparks','debris'}
+          assert all(0<=x['start']<=j['duration'] for x in layers)
+          (p/'maneki_structure.json').write_text(json.dumps({'duration':j['duration'],'roles':[x['role'] for x in layers],'status':'SOURCE_STRUCTURE_ONLY','native_runtime':'NOT_EXECUTED'},indent=2))
+          PY
+          printf 'MANEKI_SOURCE=STRUCTURE_PASS_ONLY\nMANEKI_NATIVE=NOT_EXECUTED\nEFFEKSEER_NATIVE=NOT_EXECUTED\nF10_G3=HOLD\n' >> "$O/receipt.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vfx-free-upstream-reference-${{ github.sha }}
+          path: ${{ runner.temp }}/vfx-free-reference/
+          if-no-files-found: warn
+          retention-days: 7
