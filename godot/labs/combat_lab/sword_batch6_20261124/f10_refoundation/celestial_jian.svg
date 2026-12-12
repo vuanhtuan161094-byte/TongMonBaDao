@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="216" viewBox="0 0 600 216">
+<defs><linearGradient id="m" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fff9d9"/><stop offset=".14" stop-color="#bdf4df"/><stop offset=".4" stop-color="#2b6874"/><stop offset=".495" stop-color="#22566a"/><stop offset=".5" stop-color="#fffde3"/><stop offset=".58" stop-color="#b1e9db"/><stop offset=".83" stop-color="#508b97"/><stop offset="1" stop-color="#203c51"/></linearGradient><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fff1bd"/><stop offset=".24" stop-color="#d9af5a"/><stop offset=".5" stop-color="#77512e"/><stop offset=".75" stop-color="#bc954e"/><stop offset="1" stop-color="#f7de9d"/></linearGradient><linearGradient id="jade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#c6ffe5"/><stop offset=".35" stop-color="#68bca9"/><stop offset="1" stop-color="#174857"/></linearGradient><linearGradient id="a"><stop stop-color="#f7df99" stop-opacity="0"/><stop offset=".36" stop-color="#eed19a" stop-opacity=".72"/><stop offset=".74" stop-color="#9be0ca" stop-opacity=".6"/><stop offset="1" stop-color="#ffffdf"/></linearGradient></defs>
+<!-- Separate rare celestial sword, not a scaled normal blade. -->
+<path d="M11 108 29 90 51 96 92 91 95 55 134 35 176 20 196 41 180 65 220 63 244 49 427 70 590 108 427 146 244 167 220 153 180 151 196 175 176 196 134 181 95 161 92 125 51 120 29 126Z" fill="#162f3a" stroke="#172730" stroke-width="5" stroke-linejoin="round"/>
+<path d="M176 86 229 72 248 57 426 76 582 108 426 140 248 159 229 144 176 130Z" fill="url(#m)" stroke="#a2d3ca" stroke-width="2.5"/>
+<path d="M186 85 230 73 248 57 426 76 578 108 266 96 237 108Z" fill="#e4fff0" opacity=".8"/>
+<path d="M186 131 230 143 248 159 426 140 578 108 266 120 237 108Z" fill="#34596a" opacity=".78"/>
+<path d="M181 108H583M248 57 426 76 582 108 426 140 248 159" fill="none" stroke="#f4ffdf" stroke-width="3"/>
+<path d="M249 67 423 85 544 103M249 149 423 131 544 113" stroke="#dfcb86" stroke-width="1.9" fill="none"/>
+<path d="M233 108 257 85 281 108 257 131Z M304 108 319 94 334 108 319 122Z M355 108 367 97 379 108 367 119Z M401 108 412 100 423 108 412 116Z" fill="url(#jade)" stroke="#f7e4ad" stroke-width="1.8"/>
+<path d="M257 94 269 108 257 122 245 108Z M319 101 326 108 319 115 312 108Z" fill="#c1ffe8"/>
+<path d="M42 98H104V118H42Z" fill="url(#jade)" stroke="#28404b" stroke-width="3"/><path d="M46 98 56 118M57 98 67 118M68 98 78 118M79 98 89 118M90 98 100 118" stroke="#d3b76e" stroke-width="3"/>
+<path d="M88 92 103 57 137 40 177 25 189 42 166 72 214 71 241 108 214 145 166 144 189 174 177 191 137 176 103 159 88 124 113 108Z" fill="url(#gold)" stroke="#5e412b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M109 64 139 49 174 35 180 42 153 82 211 82 229 108 211 134 153 134 180 174 174 181 139 167 109 152 124 108Z" fill="none" stroke="#ffe6ad" stroke-width="2.5"/>
+<path d="M127 81 163 65 201 108 163 151 127 135 142 108Z" fill="url(#jade)" stroke="#e4cb86" stroke-width="3"/>
+<path d="M161 78 188 108 161 138 137 108Z" fill="#79d1b5" stroke="#e8ffe5" stroke-width="2.5"/><path d="M161 91 176 108 161 125 146 108Z" fill="#e0fff0"/>
+<path d="M12 108 30 91 50 108 30 125Z" fill="url(#gold)" stroke="#66482e" stroke-width="3"/><path d="M21 108 30 98 41 108 30 118Z" fill="url(#jade)"/>
+<path d="M211 51 Q419 38 590 108 Q430 67 248 57Z" fill="url(#a)" opacity=".86"/><path d="M211 165 Q419 178 590 108 Q430 149 248 159Z" fill="url(#a)" opacity=".7"/>
+</svg>

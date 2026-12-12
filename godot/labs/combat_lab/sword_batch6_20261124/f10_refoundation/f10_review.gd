@@ -9,7 +9,13 @@ const ORIGIN := Vector2(230,470)
 const PX := 76.0
 const Y_RATIO := 0.76
 const MAX_BLADES := 36
-const BLADE_LENGTH := 98.0
+const BLADE_LENGTH := 112.0
+const BLADE_TEX_WIDTH := 384.0
+const GIANT_TEX_WIDTH := 600.0
+const GIANT_SCALE := .67
+const JADE := Color("89e2cc")
+const IVORY := Color("fff5cc")
+const GOLD := Color("d9b36d")
 const CAMERA_BASE := Vector2(640,360)
 var case_name := "S"
 var tier := 2
@@ -58,6 +64,10 @@ var inbound: Array[float] = []
 var sword_texture: Texture2D
 var glow_texture: Texture2D
 var impact_texture: Texture2D
+var giant_texture: Texture2D
+var impact_fore: Sprite2D
+var hud: Node2D
+var clean_view := false
 var ready_ok := false
 var reported: Dictionary = {}
 var active_count := 0
@@ -78,6 +88,7 @@ func _ready() -> void:
         "GIANT": tier=2; mode="giant"; bright=true
         "S_REAL": tier=2; speed=1.0
         "S_BUSY": tier=2; busy_case=true
+        "S_CLEAN": tier=2; speed=1.0; clean_view=true
         _: push_error("F10_INVALID_CASE"); get_tree().quit(1); return
     groups=[3,6,12][tier]
     prep=[.35,.45,.55][tier]
@@ -93,16 +104,17 @@ func _ready() -> void:
     sword_texture=load(ROOT+"spirit_jian.svg") as Texture2D
     glow_texture=load(ROOT+"qi_glow.svg") as Texture2D
     impact_texture=load(ROOT+"closure_burst.svg") as Texture2D
+    giant_texture=load(ROOT+"celestial_jian.svg") as Texture2D
     var body_tex := load(AS48+"directional_sheets/AS48_right_6clips_4x6.png") as Texture2D
     var weapon_tex := load(AS48+"AS48_KIEMTU_JIAN_CANDIDATE.png") as Texture2D
     var monster := load("res://assets/actors/v5_sa_monster_1113031_1/animations.tres") as SpriteFrames
     var meta: Variant=JSON.parse_string(FileAccess.get_file_as_string(AS48+"AS48_4dir_weapon_sockets_v9_3_candidate.json"))
-    if sword_texture==null or glow_texture==null or impact_texture==null or body_tex==null or weapon_tex==null or monster==null or not (meta is Dictionary):
+    if sword_texture==null or glow_texture==null or impact_texture==null or giant_texture==null or body_tex==null or weapon_tex==null or monster==null or not (meta is Dictionary):
         push_error("F10_REAL_ASSETS_MISSING"); get_tree().quit(1); return
     for entry in meta.get("body_frames",[]):
         var clip: String=str(entry.get("clip",""))
         if clip in ["idle_right","cast_right","attack_right"]:
-            rows[clip+":"+str(entry.get("frame",-1))]=entry
+            rows[clip+":"+str(int(entry.get("frame",-1)))]=entry
     var j: Dictionary=meta.get("weapon_asset",{})
     var g: Array=j.get("asset_grip_px",[])
     var p: Array=j.get("asset_tip_px",[])
@@ -168,13 +180,24 @@ func _ready() -> void:
         blades.append(blade)
     giant=Sprite2D.new()
     giant.name="ExclusiveGiant"
-    giant.texture=sword_texture
+    giant.texture=giant_texture
     giant.rotation=PI/2.0
-    giant.scale=Vector2.ONE*1.38
+    giant.scale=Vector2.ONE*GIANT_SCALE
     giant.z_index=12
     giant.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
     giant.visible=false
     add_child(giant)
+    impact_fore=Sprite2D.new()
+    impact_fore.name="ClosureForeground"
+    impact_fore.texture=impact_texture
+    impact_fore.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    impact_fore.z_index=11
+    impact_fore.visible=false
+    add_child(impact_fore)
+    hud=Node2D.new()
+    hud.z_index=30
+    hud.draw.connect(draw_review_hud)
+    add_child(hud)
     var base_angle: float=(aim-ORIGIN).angle()
     for i in range(groups):
         var a: float=base_angle+TAU*float(i)/float(groups)
@@ -185,6 +208,8 @@ func _ready() -> void:
         if arrivals[i]>command+.0001 or command+inbound[i]>closure+.0001:
             push_error("F10_FIXTURE_PATH_DEADLINE_INVALID "+str(i)); get_tree().quit(1); return
     pose("idle_right",0)
+    if last_pose!="idle_right:0":
+        get_tree().quit(1); return
     ready_ok=true
     print("F10_REFOUNDATION_READY case=",case_name," groups=",groups," swords=",groups*3," asset=ORIGINAL_SVG actor=AS48_RIGHT fixture=true")
     render_frame(-prep)
@@ -288,6 +313,7 @@ func _process(delta: float) -> void:
     phase_time=(elapsed-.24)*speed-prep
     render_frame(phase_time)
     queue_redraw()
+    hud.queue_redraw()
 
 func group_position(i: int,t: float) -> Vector2:
     if t<command:
@@ -306,17 +332,18 @@ func blade_center(i: int,j: int,t: float) -> Vector2:
     var a: float=group_heading(i,t)
     var forward := Vector2.from_angle(a)
     var side := forward.orthogonal()
-    var width: float=16.0
+    var width: float=19.0 if tier<2 else 17.0
     var v: float=float(j-1)
     return group_position(i,t)+side*v*width-forward*absf(v)*11.0+Vector2(0,-36)
 
 func blade_scale() -> float:
-    return (BLADE_LENGTH if tier<2 else 83.0)/320.0
+    return (BLADE_LENGTH if tier<2 else 99.0)/BLADE_TEX_WIDTH
 
 func render_frame(t: float) -> void:
     for blade in blades:
         blade.visible=false
     giant.visible=false
+    impact_fore.visible=false
     active_count=0
     stage_count=0
     for m in mobs:
@@ -331,14 +358,19 @@ func render_frame(t: float) -> void:
             # When a formation reaches its final center it is an arrived energy carrier.
             # Hold a tiny fade at arrival; the actual terminal flash is only at closure.
             var terminal_fade: float=1.0
+            var visual_scale: float=1.0
+            if t>=command:
+                var approach: float=clampf((t-command)/maxf(.001,inbound[i]),0.0,1.0)
+                visual_scale=lerpf(1.0,.68,approach*approach)
+                terminal_fade=lerpf(1.0,.38,approach*approach*approach)
             if t>=command+inbound[i]:
-                terminal_fade=clampf((closure-t)/.085,0.0,1.0)*.42
+                terminal_fade=clampf((closure-t)/.085,0.0,1.0)*.36
             var a: float=group_heading(i,t)
             for j in range(3):
                 var b: Sprite2D=blades[i*3+j]
                 b.position=blade_center(i,j,t)
                 b.rotation=a
-                b.scale=Vector2.ONE*blade_scale()
+                b.scale=Vector2.ONE*blade_scale()*visual_scale
                 b.modulate=Color(1,1,1,terminal_fade)
                 b.visible=true
                 active_count+=1
@@ -352,17 +384,23 @@ func render_frame(t: float) -> void:
             announce("04_COMMAND")
         if mode=="giant" and t>=command:
             var q: float=clampf((t-command)/(closure-command),0.0,1.0)
-            giant.position=final_center+Vector2(0,-420.0+235.0*q)
-            giant.modulate=Color(1.0,1.0,1.0,clampf(q*3.0,0.0,1.0))
+            # Giant tip reaches named target only at the closure clock.
+            giant.position=final_center+Vector2(0,-223.0-112.0*(1.0-q*q))
+            giant.modulate=Color(1.0,1.0,1.0,clampf(q*3.5,0.0,1.0))
             giant.visible=true
     elif t<closure+.48:
         announce("05_GIANT" if mode=="giant" else ("05_ELLIPSE" if mode=="ellipse" else "05_CLOSURE"))
         var u: float=(t-closure)/.48
+        var burst: float=clampf(1.0-u*2.7,0.0,1.0)
+        impact_fore.position=final_center+Vector2(0,-54)
+        impact_fore.scale=Vector2.ONE*(.29+.34*minf(1.0,u*4.0)) if mode!="giant" else Vector2(.27,.46)*(1.0+u*.32)
+        impact_fore.modulate=Color(1.0,.98,.85,burst*.82)
+        impact_fore.visible=burst>.01
         if mode=="giant":
-            giant.position=final_center+Vector2(0,-185)
+            giant.position=final_center+Vector2(0,-223)
             giant.modulate=Color(1,1,1,1.0-u)
             giant.visible=true
-            mobs[1].modulate=Color(1.35,1.23,1.05,1.0)
+            mobs[1].modulate=Color(1.45,1.30,1.05,1.0).lerp(Color.WHITE,u)
         else:
             for m in mobs:
                 m.modulate=Color(1.20,1.17,1.03,1.0).lerp(Color.WHITE,u)
@@ -383,16 +421,66 @@ func tapered_trail(a: Vector2,b: Vector2,width: float,alpha: float) -> void:
     if d.length()<1.0 or alpha<.01:
         return
     var n: Vector2=d.normalized().orthogonal()
-    var points:=PackedVector2Array([a,b+n*width,b-n*width])
-    draw_colored_polygon(points,Color(.20,.59,.73,alpha*.35))
-    draw_colored_polygon(PackedVector2Array([a,b+n*width*.35,b-n*width*.35]),Color(.82,.99,.91,alpha*.85))
+    var mid: Vector2=a.lerp(b,.60)
+    # Nested tapered ribbons, not a flat streak: shadow, jade envelope, ivory edge.
+    draw_colored_polygon(PackedVector2Array([a,mid+n*width*.63,b+n*width,b-n*width,mid-n*width*.63]),Color(.12,.37,.45,alpha*.36))
+    draw_colored_polygon(PackedVector2Array([a.lerp(b,.10),mid+n*width*.36,b+n*width*.56,b-n*width*.56,mid-n*width*.36]),Color(.37,.88,.78,alpha*.66))
+    draw_colored_polygon(PackedVector2Array([a.lerp(b,.22),b+n*width*.20,b-n*width*.20]),Color(.98,1.0,.83,alpha*.97))
+    draw_line(mid+n*width*.5,b+n*width*.6,Color(.92,.78,.42,alpha*.56),1.15,true)
+
+func arc_band(c: Vector2,r: float,ratio: float,start: float,length: float,alpha: float,thickness: float) -> void:
+    var points:=PackedVector2Array()
+    var inner: float=maxf(1.0,r-thickness)
+    for k in range(25):
+        var a: float=start+length*float(k)/24.0
+        points.append(c+Vector2(cos(a)*r,sin(a)*r*ratio))
+    for k in range(24,-1,-1):
+        var a: float=start+length*float(k)/24.0
+        points.append(c+Vector2(cos(a)*inner,sin(a)*inner*ratio))
+    draw_colored_polygon(points,Color(.47,.86,.76,alpha*.42))
+    var rim:=PackedVector2Array()
+    for k in range(25):
+        var a: float=start+length*float(k)/24.0
+        rim.append(c+Vector2(cos(a)*r,sin(a)*r*ratio))
+    draw_polyline(rim,Color(.99,.87,.57,alpha*.82),1.7,true)
+
+func rune_diamond(p: Vector2,a: float,size: float,alpha: float) -> void:
+    var f:=Vector2.from_angle(a)
+    var n:=f.orthogonal()
+    var pts:=PackedVector2Array([p+f*size,p+n*size*.49,p-f*size,p-n*size*.49])
+    draw_colored_polygon(pts,Color(.17,.42,.43,alpha*.55))
+    pts.append(pts[0])
+    draw_polyline(pts,Color(.97,.84,.49,alpha),1.4,true)
+    draw_line(p-f*size*.42,p+f*size*.42,Color(.88,1.0,.83,alpha),1.4,true)
+
+func formation_seal(t: float) -> void:
+    # Ground artwork shows existing waypoints only. Not a hitbox or additional AoE.
+    var arrived: float=float(stage_count)/float(groups)
+    if t<command and arrived<=0.0:
+        return
+    var q: float=clampf((t-command)/maxf(.001,closure-command),0.0,1.0)
+    var opacity: float=(.18+.56*arrived) if t<command else (.78*(1.0-q))
+    var r: float=stage_r*PX
+    ground_ring(aim,r,Y_RATIO,0,opacity*.65,2.1)
+    ground_ring(aim,r*.91,Y_RATIO,0,opacity*.42,1.1)
+    for i in range(groups):
+        var a: float=TAU*float(i)/float(groups)+(aim-ORIGIN).angle()
+        arc_band(aim,r*1.035,Y_RATIO,a-.14,.28,opacity,7.0)
+        if t>=arrivals[i] and t<command:
+            var w: Vector2=waypoints[i]
+            rune_diamond(w,a,12.0 if tier<2 else 10.0,opacity)
+            aura(w+Vector2(0,-25),36.0,opacity*.47)
+    if t>=command and q<.44:
+        var c: Vector2=aim.lerp(final_center,q/.44)
+        ground_ring(c,r*lerpf(.83,.28,q/.44),Y_RATIO,0,(1.0-q/.44)*.65,2.3)
 
 func ground_ring(c: Vector2,r: float,ratio: float,angle: float,alpha: float,width: float) -> void:
     var pts:=PackedVector2Array()
     for k in range(65):
         var a: float=TAU*float(k)/64.0
         pts.append(c+Vector2(cos(a)*r,sin(a)*r*ratio).rotated(angle))
-    draw_polyline(pts,Color(.56,.86,.82,alpha),width,true)
+    draw_polyline(pts,Color(.18,.36,.40,alpha*.58),width+3.0,true)
+    draw_polyline(pts,Color(.68,.92,.77,alpha),width,true)
 
 func _draw() -> void:
     var bg:=Color("24343b") if not bright else Color("b8c5b5")
@@ -426,6 +514,7 @@ func _draw() -> void:
             var v: Vector2=hand+Vector2(cos(a),sin(a))*(64.0-49.0*q)
             draw_circle(v,1.3+q,Color(.85,1.0,.88,q*.9))
     elif t<closure:
+        formation_seal(t)
         # Trails are short and separate, so no baked fog covers the actors or formation.
         for i in range(groups):
             var moving: bool=(t<arrivals[i] and t<command) or (t>=command and t<command+inbound[i])
@@ -435,10 +524,11 @@ func _draw() -> void:
                     var a: float=group_heading(i,t)
                     var v := Vector2.from_angle(a)
                     var rear: Vector2=center-v*BLADE_LENGTH*.34
-                    var prev: Vector2=blade_center(i,j,maxf(0.0,t-.055))-v*BLADE_LENGTH*.34
-                    tapered_trail(prev-v*17.0,rear,4.8,.76)
+                    var leg_start: float=0.0 if t<command else command
+                    var prev: Vector2=blade_center(i,j,maxf(leg_start,t-.078))-v*BLADE_LENGTH*.34
+                    tapered_trail(prev-v*22.0,rear,7.8 if tier<2 else 6.2,.83)
                 elif t<command:
-                    aura(center,19.0,.24)
+                    aura(center,27.0,.32)
         if t>=0.0 and t<.11:
             var release_fade: float=1.0-t/.11
             aura(cue_anchor,58.0,release_fade*.72)
@@ -449,39 +539,56 @@ func _draw() -> void:
             aura(cue_anchor,62,command_fade*.84)
             ground_ring(ORIGIN,28.0+35.0*(1.0-command_fade),.5,0,command_fade*.60,2.0)
         if mode=="giant" and t>=command:
-            aura(giant.position,99,.50)
+            aura(giant.position,146,.58)
+            var tip_pos: Vector2=giant.position+Vector2(0,190)
+            tapered_trail(giant.position-Vector2(0,130),tip_pos-Vector2(0,35),30.0,.38)
     elif t<closure+.48:
         var u: float=clampf((t-closure)/.48,0.0,1.0)
         var a: float=1.0-u
         var c: Vector2=final_center-Vector2(0,31)
         if mode=="giant":
             # Exclusive named-target core, no ordinary area closure.
-            aura(c,105+u*80,a*.9)
-            draw_texture_rect(impact_texture,Rect2(c-Vector2(100,135),Vector2(200,270)),false,Color(1,.93,.74,a))
-            ground_ring(final_center,core_r*PX*(.65+.35*u),Y_RATIO,0,a*.9,2.5)
+            aura(c,105+u*80,a*.78)
+            draw_texture_rect(impact_texture,Rect2(c-Vector2(90,150),Vector2(180,300)),false,Color(1,.92,.71,a*.82))
+            var rr: float=core_r*PX*(.48+.52*minf(1.0,u*3.4))
+            ground_ring(final_center,rr,Y_RATIO,0,a*.9,3.2)
+            for i in range(4):
+                arc_band(final_center,rr,Y_RATIO,float(i)*TAU/4.0+.12,.65,a*.85,12.0)
         else:
             var sx: float=1.5 if mode=="ellipse" else 1.0
             var sy: float=(1.0/1.5) if mode=="ellipse" else 1.0
-            var rr: float=area_r*PX*(.35+.65*u)
-            ground_ring(final_center,rr*sx,Y_RATIO*sy/sx,0,a*.95,3.5)
-            ground_ring(final_center,rr*.65*sx,Y_RATIO*sy/sx,0,a*.42,1.8)
+            var rr: float=area_r*PX*(.26+.74*(1.0-pow(1.0-u,3.0)))
+            ground_ring(final_center,rr*sx,Y_RATIO*sy/sx,0,a*.95,4.2)
+            ground_ring(final_center,rr*.65*sx,Y_RATIO*sy/sx,0,a*.55,2.0)
+            for i in range(6 if tier<2 else 12):
+                var k: float=TAU*float(i)/float(6 if tier<2 else 12)
+                arc_band(final_center,rr*sx,Y_RATIO*sy/sx,k+.035,TAU/float(6 if tier<2 else 12)*.65,a*.86,14.0 if tier==2 else 10.0)
             aura(c,115+u*140,a*.82)
-            draw_texture_rect(impact_texture,Rect2(c-Vector2.ONE*(75+u*90),Vector2.ONE*(150+u*180)),false,Color(1,1,1,a))
-        for i in range(22):
-            var a0: float=TAU*float(i)/22.0
-            var d:=Vector2(cos(a0),sin(a0)*.78)
-            var pos: Vector2=c+d*(18.0+u*145.0)
-            draw_line(pos,pos+d*(13.0*(1-u)+3.0),Color(.91,.99,.83,a),1.8,true)
-    draw_rect(Rect2(0,0,1280,132),Color("14242c") if not bright else Color("d1ddc9"))
+            draw_texture_rect(impact_texture,Rect2(c-Vector2.ONE*(87+u*100),Vector2.ONE*(174+u*200)),false,Color(1,1,1,a*.9))
+        var sparks: int=[12,20,28][tier]
+        for i in range(sparks):
+            var a0: float=TAU*float(i)/float(sparks)
+            var d:=Vector2(cos(a0),sin(a0)*.67)
+            var n: Vector2=d.orthogonal()
+            var reach: float=85.0 if mode=="giant" else area_r*PX*.67
+            var pos: Vector2=c+d*(18.0+u*reach)+Vector2(0,-26.0*sin(PI*u))
+            var length: float=19.0*(1.0-u)+5.0
+            draw_colored_polygon(PackedVector2Array([pos+d*length,pos+n*2.0,pos-d*3.0,pos-n*2.0]),Color(.99,.91,.63,a*.92))
+            draw_line(pos,pos+d*length*.65,Color(.98,1.0,.88,a),1.2,true)
+func draw_review_hud() -> void:
+    if clean_view or not ready_ok:
+        return
+    var ink:=Color("e9f5ed") if not bright else Color("172f32")
+    hud.draw_rect(Rect2(0,0,1280,132),Color("14242c") if not bright else Color("d1ddc9"))
     var name: String=["NHAN  /  TAN KIEM","TIEN  /  CHUYEN KIEM","THAN  /  VAN KIEM NGU LENH"][tier]
     var label: String=phase.replace("_"," ")
-    draw_string(ThemeDB.fallback_font,Vector2(36,43),"F10   |   "+name,HORIZONTAL_ALIGNMENT_LEFT,-1,26,ink)
-    draw_string(ThemeDB.fallback_font,Vector2(36,83),label+"  |  "+str(groups*3)+" LINH KIEM  /  "+str(groups)+" NHOM",HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
-    draw_string(ThemeDB.fallback_font,Vector2(36,111),"MODE: "+mode.to_upper()+"    "+str(speed)+"x    |    "+actor_pose+"    |    NO GAMEPLAY",HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
+    hud.draw_string(ThemeDB.fallback_font,Vector2(36,43),"F10   |   "+name,HORIZONTAL_ALIGNMENT_LEFT,-1,26,ink)
+    hud.draw_string(ThemeDB.fallback_font,Vector2(36,83),label+"  |  "+str(groups*3)+" LINH KIEM  /  "+str(groups)+" NHOM",HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
+    hud.draw_string(ThemeDB.fallback_font,Vector2(36,111),"MODE: "+mode.to_upper()+"    "+str(speed)+"x    |    "+actor_pose+"    |    NO GAMEPLAY",HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
     var stages: Array[String]=["GATHER","DEPLOY","STAGE","COMMAND","CLOSURE","FADE"]
     var names: Array[String]=["01_","02_","03_","04_","05_","06_"]
     for i in range(6):
         var x: float=35.0+i*204.0
         var selected: bool=phase.begins_with(names[i])
-        draw_rect(Rect2(x,657,185,5),Color("e5c477") if selected else Color(.55,.65,.61,.4))
-        draw_string(ThemeDB.fallback_font,Vector2(x,688),stages[i],HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
+        hud.draw_rect(Rect2(x,657,185,5),Color("e5c477") if selected else Color(.55,.65,.61,.4))
+        hud.draw_string(ThemeDB.fallback_font,Vector2(x,688),stages[i],HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)

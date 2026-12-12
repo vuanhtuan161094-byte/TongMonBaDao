@@ -36,7 +36,7 @@ jobs:
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum -c -
           unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           chmod +x "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
-      - name: Native import and eight targeted F10 recordings
+      - name: Native import and nine targeted F10 recordings
         shell: bash
         run: |
           set -euo pipefail
@@ -49,10 +49,10 @@ jobs:
           if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load (script|resource)' "$O/import.log"; then cat "$O/import.log"; exit 1; fi
           "$G" --headless --path "$S" --check-only --script "$R/f10_review.gd"
           if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends xvfb ffmpeg; fi
-          for case in N T S S_LIGHT ELLIPSE GIANT S_REAL S_BUSY; do
+          for case in N T S S_LIGHT ELLIPSE GIANT S_REAL S_BUSY S_CLEAN; do
             export TMB_F10_CASE="$case"
             frames=190
-            if [ "$case" = S_REAL ]; then frames=100; fi
+            if [[ "$case" == S_REAL || "$case" == S_CLEAN ]]; then frames=100; fi
             xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$S" --resolution 1280x720 --fixed-fps 30 --write-movie "$O/$case.avi" --quit-after "$frames" "$R/f10_review.tscn" > "$O/$case.log" 2>&1
             cat "$O/$case.log"
             grep -Fq "F10_REFOUNDATION_READY case=$case" "$O/$case.log"
@@ -66,8 +66,8 @@ jobs:
             case "$case" in
               N) stamps="0.8 1.8 2.08 2.65 3.1" ;;
               T) stamps="1.1 2.45 2.80 3.25 3.75" ;;
-              S_REAL) stamps="0.65 1.20 1.55 1.78 2.03" ;;
-              *) stamps="1.1 2.60 3.05 3.60 4.15" ;;
+              S_REAL|S_CLEAN) stamps="0.65 0.85 1.20 1.55 1.78 1.95 2.03" ;;
+              *) stamps="1.1 1.60 2.25 2.60 3.05 3.35 3.60 4.05 4.15" ;;
             esac
             for stamp in $stamps; do
               ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/F10_$case.mp4" -frames:v 1 "$O/F10_${case}_${stamp}.png"
@@ -78,7 +78,7 @@ jobs:
             fi
             rm "$O/$case.avi"
           done
-          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nF10_VARIANTS=8/8\nACTOR=AS48_RIGHT\nCOMMAND_NONBLOCKING_FIXTURE=PASS\nSOURCE=ORIGINAL_SVG\nOLD_ATLAS=0\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nF10_VARIANTS=9/9\nART_REVISION=CINEMATIC_R3\nACTOR=AS48_RIGHT\nCOMMAND_NONBLOCKING_FIXTURE=PASS\nSOURCE=ORIGINAL_SVG\nOLD_ATLAS=0\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
