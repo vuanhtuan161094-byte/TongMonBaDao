@@ -9,7 +9,9 @@ Continue the unified school candidate; do not restart the retired three-branch t
 - [F01-R8 — OWNER_SELECTED incl. STUN100](../SWORD_F01_COMBAT_RANDOM_REVIEW_R8.md#10-owner-confirmation--2026-12-12-1054-ict) — owner B and explicit 100% base stun selected; no runtime approval.
 - [P02-R8 — OWNER_SELECTED design](../SWORD_P02_KIEM_HUYET_REVIEW_R8.md#8-owner-acceptance--2026-12-12-1054-ict) — B 10:54, no runtime approval.
 - [F03-R9 — OWNER_SELECTED design](../SWORD_F03_YEN_HOI_KIEM_BO_REVIEW_R9.md#10-owner-acceptance--2026-12-12-1115-ict) — owner B 11:15, no runtime approval.
-- [P04 — final consolidated design card (R12)](../SWORD_P04_FINAL_DESIGN_CARD_R12.md) — owner-selected fast75%/.25/Tam/five additional Quy Tông direction; integer reach and fast P02 extension pending explicit final acceptance. Next F05 on acceptance.
+- [Fixed 12-section skill review form](../SWORD_SKILL_REVIEW_STANDARD_FORM.md) — reuses S06 18 fields, explicit missing-field audit, no tooling change.
+- [P04 — complete skill form](../SWORD_P04_COMPLETE_SKILL_FORM.md) — R12 base and optional specialization candidates; all new values OPEN, source/XP HOLD, next F05 after owner acceptance.
+- [P04 — consolidated base card (R12)](../SWORD_P04_FINAL_DESIGN_CARD_R12.md) — exact base proposal, no final owner selection.
 - [P04-R12 — extreme build synergy research](../SWORD_P04_EXTREME_BUILD_SYNERGY_R12.md) — input; not final approval.
 - [P04-R11 — foundation refinement input](../SWORD_P04_FOUNDATION_REFINEMENT_R11.md) — not selected as final.
 - [P04-R10 — adversarial review input](../SWORD_P04_ADVERSARIAL_REVIEW_R10.md) — not selected as final.
