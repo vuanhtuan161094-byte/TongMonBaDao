@@ -6,7 +6,8 @@ Continue the unified school candidate; do not restart the retired three-branch t
 
 ## Current authority and scoped retrieval
 - [CF02 owner acceptance](../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md#12-owner-acceptance--2026-12-12-0957-ict) — post-reset foundation directions.
-- [SWR07-R1 — current core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) — combat RNG, E+4 working cards, OPEN.
+- [F01-R8 — current focused family review](../SWORD_F01_COMBAT_RANDOM_REVIEW_R8.md) — all values OPEN; owner 10:41 B review scope only.
+- [SWR07-R1 — early core review](../SWORD_CORE_RANDOM_EFFECT_REVIEW_SWR07R1.md) — combat RNG, E/P02/F03/P04 candidates OPEN; F01 §3 superseded as current proposal by R8.
 - [SWR07 — historical candidate](../SWORD_LINKED_GROUPS_I_II_GACHA_SWR07.md) — acquisition rarity/variants parked; family proposals not final.
 - [SWR06 — owner directions](../SWORD_TOTAL_REFOUNDATION_SWR06.md#10-owner-acceptance--2026-12-12-1014-ict) — directions accepted, individual family proposals OPEN.
 - [SWR05](../SWORD_CF03_FIVE_ELEMENT_REDESIGN_SWR05.md) — candidate input only.
