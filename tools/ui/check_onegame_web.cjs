@@ -75,12 +75,12 @@ function disciplePanelDelta(a,b){
  const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],native_premium_registration:[],native_premium_frames:[],native_environment_draws:[],veg_r4_pack_activations:0,perf_by_zoom:{},perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
- const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+ let page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
  const observeConsole=m=>{const t=m.text();if(t.startsWith('MAP01 VEG_R4 PACK ')){try{const v=JSON.parse(t.slice('MAP01 VEG_R4 PACK '.length));if(v.groups===20&&v.annex===7&&v.source_receipt_sha256==='2fc88c2b3168b1ace5f52a45e2939ce663a88941dbf37cd6c30aaf6cafdd85bb')result.veg_r4_pack_activations++;else result.faults.push('invalid VEG-R4 pack');}catch(e){result.faults.push('invalid VEG-R4 pack JSON');}}if(t.startsWith('MAP01 ENV_R1 DRAW ')){try{result.native_environment_draws.push(JSON.parse(t.slice('MAP01 ENV_R1 DRAW '.length)));}catch(e){result.faults.push('invalid environment receipt');}}if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE PREMIUM REGISTRATION ')){try{result.native_premium_registration.push(JSON.parse(t.slice('MAP01 NATIVE PREMIUM REGISTRATION '.length)));}catch(e){result.faults.push('invalid native premium registration receipt');}}if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
  page.on('console',observeConsole);
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
- const canvas=page.locator('canvas').first();
+ let canvas=page.locator('canvas').first();
  async function ready(name){
  await canvas.waitFor({state:'visible',timeout:90000});let shot;
  for(let i=0;i<60;i++){await page.waitForTimeout(1000);shot=await canvas.screenshot({timeout:30000});const s=stats(shot);if(s.width===1280&&s.height===720&&s.colors>=90&&s.visible>.75)break;}
@@ -117,9 +117,9 @@ function disciplePanelDelta(a,b){
  if(imperialMarker&&result.imperial_activations<1)throw Error('IMPERIAL R1 modules not active on Web launch');
  if(fieldV9Marker&&result.field_v9_pack_activations<1)throw Error('V9 resources not verified in the running exported PCK at launch');
  if(vegR4&&result.veg_r4_pack_activations<1)throw Error('CI399 VEG-R4 pack not registered in actual Web');
- if(measurePerf&&vegR4){
-   await measureZoom(.12,'00-perf-12');
- }else if(measurePerf){
+ // The functional camera/follow test must not age the live disciples
+ // through four performance windows before trying to follow one.
+ if(measurePerf&&!vegR4){
    await canvas.focus();
    await page.keyboard.press('F8');
    const wall=await page.evaluate(()=>new Promise(resolve=>{
@@ -172,7 +172,6 @@ function disciplePanelDelta(a,b){
      result.screens.push({screen:'00-web-closeup',...stats(closeShot),changed:closeDelta});
      if(!reachedZoom(previous,1.2)||closeDelta<=.08)
        throw Error('V9 native close-up physical click did not reach 120% in Web');
-     if(measurePerf&&vegR4)await measureZoom(1.2,'00-perf-120');
      let priorShot=closeShot;
      for(const target of [1.8,2.4]){
        const start=result.native_closeups.length;
@@ -189,7 +188,6 @@ function disciplePanelDelta(a,b){
        result.screens.push({screen:name,...stats(shot),changed});
        if(!reachedZoom(start,target)||changed<=.02)throw Error('Native physical zoom failed: '+target);
        priorShot=shot;
-       if(measurePerf&&vegR4)await measureZoom(target,'00-perf-'+Math.round(target*100));
      }
      const followStart=result.native_follow_events.length;
      const premiumStart=result.native_premium_registration.length;
@@ -241,43 +239,7 @@ function disciplePanelDelta(a,b){
      await page.waitForTimeout(1000);
      if(!result.native_follow_events.slice(followStart).some(t=>/STOP disciple=\s*\S+/.test(t)))throw Error('Overview did not release native follow');
      beforeNav=await canvas.screenshot();
-     if(vegR4){
-       // ENV-R1 is a palace-approach source pack, not a whole-map
-       // replacement. The actor-follow camera may legitimately see none
-       // of those four assets. Move the real camera to the Hall via
-       // physical drag and wheel, using the registered world center
-       // from the renderer (not a test-only scene or injected state).
-       await page.waitForTimeout(600);
-       const overview=result.native_environment_draws.at(-1);
-       if(!overview||!overview.center||!overview.hall_center)throw Error('Native camera registration missing for palace proof');
-       const dx=(overview.center[0]-overview.hall_center[0])*overview.zoom;
-       const dy=(overview.center[1]-overview.hall_center[1])*overview.zoom;
-       await page.mouse.move(680,360);await page.mouse.down();
-       await page.mouse.move(680+dx,360+dy,{steps:12});await page.mouse.up();
-       await page.waitForTimeout(600);
-       const palaceStart=result.native_environment_draws.length;
-       for(let i=0;i<48;i++){
-         const last=result.native_environment_draws.at(-1);
-         if(last&&Math.abs(last.zoom-2.4)<1e-6)break;
-         await page.mouse.move(640,357);await page.mouse.wheel(0,-120);
-         await page.waitForTimeout(180);
-       }
-       await page.waitForTimeout(1000);
-       fs.writeFileSync(path.join(out,'00-web-palace-env-240.png'),await canvas.screenshot());
-       const palace=result.native_environment_draws.slice(palaceStart).find(d=>Math.abs(d.zoom-2.4)<1e-6&&d.paths.some(p=>p.startsWith('ground_'))&&d.paths.some(p=>p==='main_hall_0.png'||p==='living/common_hall.png')&&d.cache_bytes<=d.budget&&d.missing.length===0);
-       if(!palace)throw Error('No actual palace ground + hall ENV-R1 draw at 240%: '+JSON.stringify(result.native_environment_draws.slice(-4)));
-       result.env_r1_palace_proof=palace;
-       const allDraws=result.native_environment_draws.filter(d=>d.veg_groups===20);
-       if(!allDraws.length||allDraws.some(d=>d.cache_bytes>d.budget||d.reserve_bytes+d.detail_cache_bytes>d.budget||d.missing.length))throw Error('VEG-R4 cache or missing texture failure');
-       if(!allDraws.some(d=>d.zoom<.2&&d.veg_low.length>0&&d.veg_hd.length===0))throw Error('New low vegetation not actually submitted at overview');
-       if(!allDraws.some(d=>d.zoom>=1.19&&d.veg_hd.length>0))throw Error('New HD vegetation not actually submitted in close view');
-       const visible=new Set(allDraws.flatMap(d=>[...d.veg_low,...d.veg_hd]));
-       result.veg_r4_actual_drawn_groups=[...visible].sort();
-       if(visible.size!==20)throw Error('All twenty new core scenery chunks not actually drawn in full overview: '+visible.size);
-       for(const zoom of ['12','120','180','240'])if(!result.perf_by_zoom[zoom])throw Error('Missing measured FPS at '+zoom+'%');
-       await canvas.click({position:{x:48,y:501}});await page.waitForTimeout(1000);
-       beforeNav=await canvas.screenshot();
-     }
+
    }
  }
  // Coordinates of the actual CI248 1280x720 bottom bar.
@@ -380,6 +342,94 @@ function disciplePanelDelta(a,b){
    fs.writeFileSync(path.join(out,'07-native-disciple-pick.png'),actorAfter);
    result.screens.push({screen:'07-native-disciple-pick',...stats(actorAfter),changed:actorChanged,profile_panel_changed:panelChanged});
    if(!result.native_disciple_picks.slice(startPicks).some(t=>/disciple=\s*\S+\s+far=\s*true/.test(t))||panelChanged<=.12)throw Error('Native visible far disciple profile selection not proven: '+JSON.stringify(result.native_disciple_picks));
+ }
+ // CI400: all four FPS windows passed but the original selected disciple
+ // legitimately left the visible map before the delayed Follow click.
+ // Complete all functional input/Save reload/pick gates FIRST. Close their
+ // QA contexts, then measure a fresh isolated instance of the SAME export.
+ // Do not reset production Save, freeze simulation, inject camera state,
+ // or run two game instances during the benchmark.
+ if(vegR4){
+   for(const context of browser.contexts())await context.close();
+   page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+   page.on('console',observeConsole);
+   page.on('pageerror',e=>result.faults.push(String(e)));
+   page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
+   canvas=page.locator('canvas').first();
+   const previousPack=result.veg_r4_pack_activations;
+   const drawStart=result.native_environment_draws.length;
+   const draw=()=>result.native_environment_draws.slice(drawStart).at(-1);
+   const reachedZoom=(start,target)=>result.native_closeups.slice(start).some(t=>{
+     const match=t.match(/\bzoom=\s*(\S+)/);
+     return match&&Math.abs(Number(match[1])-target)<=1e-6;
+   });
+   result.native_perf_context='isolated sequential real Web; functional gates completed first';
+   await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
+   const perfMain=await ready('08-perf-main');
+   if(result.veg_r4_pack_activations<=previousPack||!draw())throw Error('CI399 vegetation not activated in independent performance context');
+   if(measurePerf)await measureZoom(.12,'00-perf-12');
+   await canvas.click({position:{x:48,y:501}});
+   await page.waitForTimeout(1000);
+   const perfWhole=await canvas.screenshot();
+   fs.writeFileSync(path.join(out,'08-perf-overview.png'),perfWhole);
+   if(delta(perfMain,perfWhole)<=.08)throw Error('Performance overview did not visibly respond');
+   let zoomStart=result.native_closeups.length;
+   await canvas.click({position:{x:48,y:599}});
+   for(let i=0;i<20&&!reachedZoom(zoomStart,1.2);i++)await page.waitForTimeout(300);
+   if(!reachedZoom(zoomStart,1.2))throw Error('Performance context did not reach physical 120%');
+   if(measurePerf)await measureZoom(1.2,'00-perf-120');
+   for(const target of [1.8,2.4]){
+     zoomStart=result.native_closeups.length;
+     await canvas.click({position:{x:48,y:325}});
+     for(let i=0;i<20&&!reachedZoom(zoomStart,target);i++)await page.waitForTimeout(300);
+     if(!reachedZoom(zoomStart,target))throw Error('Performance context did not reach physical '+target);
+     if(measurePerf)await measureZoom(target,'00-perf-'+Math.round(target*100));
+   }
+   // The palace asset test is not the disciple test. At full-map zoom
+   // the camera can be clamped because the world fits the viewport.
+   // Zoom on the registered Hall's actual screen point, then recenter
+   // it with bounded physical mouse drags once the camera can pan.
+   await canvas.click({position:{x:48,y:501}});
+   await page.waitForTimeout(1200);
+   const palaceStart=result.native_environment_draws.length;
+   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+   const hallScreen=d=>({x:640+(d.hall_center[0]-d.center[0])*d.zoom,y:357+(d.hall_center[1]-d.center[1])*d.zoom});
+   for(let i=0;i<64;i++){
+     const d=draw();
+     if(!d||!d.center||!d.hall_center)throw Error('Native camera registration missing for palace proof');
+     const at=hallScreen(d),dx=at.x-640,dy=at.y-357;
+     if(d.zoom>=.24&&(Math.abs(dx)>45||Math.abs(dy)>35)){
+       await page.mouse.move(640,357);await page.mouse.down();
+       await page.mouse.move(640-clamp(dx,-330,330),357-clamp(dy,-155,155),{steps:8});await page.mouse.up();
+       await page.waitForTimeout(400);
+       // Refresh actual settled camera after the drag, never assume movement.
+       const fresh=draw();if(!fresh)throw Error('Palace pan receipt missing');
+       if(Math.abs(fresh.zoom-2.4)<1e-6&&Math.hypot(...Object.values(hallScreen(fresh)).map((v,j)=>v-[640,357][j]))<70)break;
+     }
+     const fresh=draw(),aim=hallScreen(fresh);
+     if(Math.abs(fresh.zoom-2.4)<1e-6){
+       if(Math.abs(aim.x-640)<=45&&Math.abs(aim.y-357)<=35)break;
+       continue;
+     }
+     await page.mouse.move(clamp(aim.x,150,955),clamp(aim.y,215,620));
+     await page.mouse.wheel(0,-120);
+     await page.waitForTimeout(330);
+   }
+   await page.waitForTimeout(1000);
+   fs.writeFileSync(path.join(out,'00-web-palace-env-240.png'),await canvas.screenshot());
+   const palace=draw();
+   const palaceAim=palace&&hallScreen(palace);
+   if(!palace||result.native_environment_draws.length<=palaceStart||Math.abs(palace.zoom-2.4)>=1e-6||Math.abs(palaceAim.x-640)>70||Math.abs(palaceAim.y-357)>70||!palace.paths.some(p=>p.startsWith('ground_'))||!palace.paths.some(p=>p==='main_hall_0.png'||p==='living/common_hall.png')||palace.cache_bytes>palace.budget||palace.missing.length)throw Error('No actual palace ground + hall ENV-R1 draw at 240%: '+JSON.stringify(palace));
+   result.env_r1_palace_proof=palace;
+   const allDraws=result.native_environment_draws.slice(drawStart).filter(d=>d.veg_groups===20);
+   if(!allDraws.length||allDraws.some(d=>d.cache_bytes>d.budget||d.reserve_bytes+d.detail_cache_bytes>d.budget||d.missing.length))throw Error('VEG-R4 cache or missing texture failure');
+   if(!allDraws.some(d=>d.zoom<.2&&d.veg_low.length>0&&d.veg_hd.length===0))throw Error('New low vegetation not actually submitted at overview');
+   if(!allDraws.some(d=>d.zoom>=1.19&&d.veg_hd.length>0))throw Error('New HD vegetation not actually submitted in close view');
+   const visible=new Set(allDraws.flatMap(d=>[...d.veg_low,...d.veg_hd]));
+   result.veg_r4_actual_drawn_groups=[...visible].sort();
+   if(visible.size!==20)throw Error('All twenty new core scenery chunks not actually drawn in full overview: '+visible.size);
+   for(const zoom of ['12','120','180','240'])if(!result.perf_by_zoom[zoom])throw Error('Missing measured FPS at '+zoom+'%');
+   result.ci392_overview_comparison={baseline_fps:12.1008704659084,current_fps:result.perf_by_zoom['12'].godot.fps,scope:'separate CI SwiftShader runs; not controlled A/B or hardware acceptance'};
  }
  if(result.faults.length)throw Error(result.faults.join(' | '));
  result.verdict='ONEGAME_MAIN_BROWSER_SMOKE_PASS';console.log(result.verdict);
