@@ -43,6 +43,7 @@ Illustrative S100 750% base + one Liệt=937.5%, one Thiên=1312.5%, 2 Thiên=18
 A reliable shred + random control only (no child blades); B above one weighted offensive/control lottery with real additional strikes and P04 synergy (recommend); C higher-risk proc-forward build (e.g. reduce no-effect from80 to65% by reallocating to meaningful outcomes, exact distribution to test separately), no universal proc inflation. F01 numbers not final.
 
 ## 4. P02 — Kiếm Huyệt (source-target random buildup, not another F01 damage lottery)
+> **Current P02 proposal supersedes this section:** [P02-R8](SWORD_P02_KIEM_HUYET_REVIEW_R8.md). Owner 10:47 selected F01-R8 design and P02 review scope; P02 overflow and 8s filled-window corrections are OPEN, not accepted. Other family cards unaffected.
 Candidate raw aperture 80/140/220% ATK at own Lv100, first N1=56%, successors entry >=prior100 (80/140%). Need 3 marks on actual surviving enemy gen, one record per actual source+target. On first eligible positive real E primary or F01 base contact per root/gen (not every F01 phase), ONE categorical roll:
 |Age local100|0 marks|1 mark|2 marks|
 |---|---:|---:|---:|
