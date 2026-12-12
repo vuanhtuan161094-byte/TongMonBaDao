@@ -181,6 +181,9 @@ var zoom_readout: Label
 const FIELD_V9_CROP_ART := preload("res://src/presentation/uiux/field_v9_painterly.gd")
 var field_v9_roof_button: Button
 var native_close_button: Button
+var native_follow_button: Button
+var native_follow_id := ""
+var native_follow_moved := false
 var native_close_cycle := 0
 var native_close_kind := ""
 var native_close_ids: Array[String] = []
@@ -759,13 +762,14 @@ func _build_camera_controls() -> void:
     var panel := Panel.new()
     camera_controls_panel = panel
     panel.position = Vector2(1204, 150)
-    panel.size = Vector2(60, 332)
+    panel.size = Vector2(60, 346 if _native_map_active() else 332)
     panel.z_index = 20
     panel.mouse_filter = Control.MOUSE_FILTER_STOP
     panel.add_theme_stylebox_override("panel", _style(Color(0.91, 0.86, 0.72, 0.92), INK, 2, 14))
     add_child(panel)
 
     var plus := Button.new()
+    plus.name="NativeCameraPlus"
     plus.text = "+"
     plus.position = Vector2(8, 8)
     plus.size = Vector2(44, 44)
@@ -784,6 +788,7 @@ func _build_camera_controls() -> void:
     panel.add_child(zoom_readout)
 
     var minus := Button.new()
+    minus.name="NativeCameraMinus"
     minus.text = "−"
     minus.position = Vector2(8, 84)
     minus.size = Vector2(44, 44)
@@ -825,13 +830,24 @@ func _build_camera_controls() -> void:
     native_close_button=Button.new()
     native_close_button.name="NativeCloseupButton"
     native_close_button.position=Vector2(8,282)
-    native_close_button.size=Vector2(44,44)
+    native_close_button.size=Vector2(44,30)
     native_close_button.text="Cận"
     native_close_button.add_theme_font_size_override("font_size",12)
-    native_close_button.tooltip_text="Xem cận đệ tử (120%). Tại Linh Điền mở mái, bấm lại để đổi giữa nội thất và ruộng."
+    native_close_button.tooltip_text="Xem cận 120%; nút + lên 180%, 240%. Tại Linh Điền mở mái, bấm Cận lại để đổi nhóm."
     native_close_button.visible=_native_map_active()
     native_close_button.pressed.connect(_focus_native_closeup)
     panel.add_child(native_close_button)
+
+    native_follow_button=Button.new()
+    native_follow_button.name="NativeFollowButton"
+    native_follow_button.position=Vector2(8,314)
+    native_follow_button.size=Vector2(44,28)
+    native_follow_button.text="Theo"
+    native_follow_button.add_theme_font_size_override("font_size",12)
+    native_follow_button.tooltip_text="Theo đệ tử đã chọn hoặc một đệ tử đang xem cận."
+    native_follow_button.visible=_native_map_active()
+    native_follow_button.pressed.connect(_toggle_native_follow)
+    panel.add_child(native_follow_button)
 
     focus_readout = Label.new()
     focus_readout.text = ""
@@ -969,15 +985,34 @@ func _handle_mouse_motion(motion: InputEventMouseMotion) -> void:
     get_viewport().set_input_as_handled()
 
 func _zoom_in() -> void:
-    _zoom_at(_camera_center(), map_zoom * ZOOM_STEP, true)
+    var requested := map_zoom * ZOOM_STEP
+    if _native_map_active() and map_zoom >= 1.20-0.000001:
+        requested=1.80 if map_zoom < 1.80-0.000001 else SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM
+    _zoom_at(_camera_center(),requested,true)
+    _log_native_zoom_settled()
 
 func _zoom_out() -> void:
-    _zoom_at(_camera_center(), map_zoom / ZOOM_STEP, true)
+    var requested := map_zoom / ZOOM_STEP
+    if _native_map_active() and map_zoom > 1.20+0.000001:
+        requested=1.80 if map_zoom > 1.80+0.000001 else 1.20
+    _zoom_at(_camera_center(),requested,true)
+    _log_native_zoom_settled()
+
+func _log_native_zoom_settled() -> void:
+    if _native_map_active() and OS.has_feature("web") and camera_tween!=null and camera_tween.is_valid():
+        camera_tween.finished.connect(func() -> void:
+            print("MAP01 NATIVE WEB CLOSEUP zoom=",map_layer.scale.x," kind=zoom"),CONNECT_ONE_SHOT)
 
 func _zoom_at(screen_point: Vector2, requested_zoom: float, animate: bool) -> void:
     if _native_map_active():
-        var zoom := clampf(requested_zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
+        var zoom := clampf(requested_zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM)
         var anchor := (screen_point-map_layer.position)/maxf(map_layer.scale.x,.0001)
+        if not native_follow_id.is_empty():
+            var subject := _native_follow_center(native_follow_id)
+            if subject.is_finite():
+                _apply_camera(zoom,SectMapCamera.VIEW_RECT.get_center()-subject*zoom,animate)
+                return
+            _stop_native_follow()
         _apply_camera(zoom,screen_point-anchor*zoom,animate)
         return
     var transform := SectMapCamera.zoom_around_screen_point(map_layer.position, map_zoom, requested_zoom, screen_point)
@@ -985,6 +1020,7 @@ func _zoom_at(screen_point: Vector2, requested_zoom: float, animate: bool) -> vo
     _apply_camera(float(transform["zoom"]), target_position, animate)
 
 func _pan_camera(delta: Vector2) -> void:
+    _stop_native_follow()
     if _native_map_active():
         _apply_camera(map_zoom,map_layer.position+delta,false)
         return
@@ -997,9 +1033,10 @@ func _map_focus_zoom() -> float:
     return 0.32 if _native_map_active() else SectMapCamera.FOCUS_ZOOM
 
 func _focus_world_point(world_point: Vector2, requested_zoom: float = SectMapCamera.FOCUS_ZOOM) -> void:
+    _stop_native_follow()
     var target_zoom := maxf(map_zoom, requested_zoom)
     if _native_map_active():
-        target_zoom=clampf(maxf(map_zoom,requested_zoom*_map_focus_zoom()/SectMapCamera.FOCUS_ZOOM),SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
+        target_zoom=clampf(maxf(map_zoom,requested_zoom*_map_focus_zoom()/SectMapCamera.FOCUS_ZOOM),SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM)
         _apply_camera(target_zoom,SectMapCamera.VIEW_RECT.get_center()-world_point*target_zoom,true)
         return
     var transform := SectMapCamera.focus_transform(world_point, target_zoom)
@@ -1018,6 +1055,10 @@ func _focus_current_target() -> void:
     _pulse_focus_marker()
 
 func _set_focus_target(world_point: Vector2, kind: StringName, target_id: StringName, label: String, focus_now: bool) -> void:
+    if kind!=focused_kind or target_id!=focused_id:
+        _stop_native_follow()
+        native_close_ids.clear()
+        native_close_kind=""
     focused_world_point = world_point
     focused_kind = kind
     focused_id = target_id
@@ -1076,6 +1117,7 @@ func _refresh_focus_readout() -> void:
         focus_readout.text = focused_label if has_focus_target else ""
 
 func _show_full_map() -> void:
+    _stop_native_follow()
     native_close_cycle=0
     native_close_kind=""
     native_close_ids.clear()
@@ -1087,10 +1129,11 @@ func _show_full_map() -> void:
     if bounds.size.x<=0.0 or bounds.size.y<=0.0:
         return
     var zoom := minf((view.size.x-32.0)/bounds.size.x,(view.size.y-32.0)/bounds.size.y)
-    zoom=clampf(zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
+    zoom=clampf(zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM)
     _apply_camera(zoom,view.get_center()-bounds.get_center()*zoom,true)
 
 func _reset_camera(animate: bool = true) -> void:
+    _stop_native_follow()
     if _native_map_active():
         # Native asset dimensions are unchanged. Camera overview fits the
         # original R1; users can pan to the full-size annex or zoom to workers.
@@ -1112,7 +1155,7 @@ func _reset_camera(animate: bool = true) -> void:
     _apply_camera(float(transform["zoom"]), target_position, animate)
 
 func _apply_camera(zoom: float, position: Vector2, animate: bool) -> void:
-    map_zoom = clampf(zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM) if _native_map_active() else SectMapCamera.clamp_zoom(zoom)
+    map_zoom = clampf(zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM) if _native_map_active() else SectMapCamera.clamp_zoom(zoom)
     var target_scale := Vector2.ONE * map_zoom
     var target_position := _native_clamp_position(position,map_zoom) if _native_map_active() else SectMapCamera.clamp_position(position, map_zoom)
 
@@ -1143,6 +1186,7 @@ func _apply_camera(zoom: float, position: Vector2, animate: bool) -> void:
     _refresh_zoom_readout()
 
 func _toggle_field_v9_roof() -> void:
+    _stop_native_follow()
     if not _native_map_active() or not iso_world.field_v9.active:
         return
     iso_world.field_v9.roof_open=not iso_world.field_v9.roof_open
@@ -1165,6 +1209,7 @@ func _toggle_field_v9_roof() -> void:
 # Same camera/viewport, no second scene or detail-game. Focus actual
 # occupants, not invented actors or a decorative room position.
 func _focus_native_closeup() -> void:
+    _stop_native_follow()
     if not _native_map_active() or map_layer==null:
         return
     native_close_ids.clear()
@@ -1245,6 +1290,79 @@ func _focus_native_closeup() -> void:
         camera_tween.finished.connect(func() -> void:
             print("MAP01 NATIVE WEB CLOSEUP zoom=",map_layer.scale.x," kind=",native_close_kind),CONNECT_ONE_SHOT)
 
+# Presentation only: follow the actual actor's interpolated foot. Never
+# invent a worker, change a route, or follow hidden roof/PvE actors.
+func _native_follow_center(key: String) -> Vector2:
+    if not _native_map_active() or state==null or not actor_virtual_positions.has(key):
+        return Vector2.INF
+    var disciple: DiscipleState=state.disciples.get(StringName(key))
+    if disciple==null or disciple.region_id!=&"sect" or not disciple.active_pve_encounter_id.is_empty():
+        return Vector2.INF
+    if iso_world.field_v9.active and not iso_world.field_v9.actor_visible(key):
+        return Vector2.INF
+    var phase:=StringName(disciple.work_cycle_state.get("phase",""))
+    var travelling:=disciple.work_group_id!=&"" and phase==&"travel_out"
+    var transition:=Time.get_ticks_msec()<int(actor_transition_deadline_msec.get(key,0))
+    if not _is_idle_map_actor(disciple) and not travelling and not transition and not at13_active_jobs.has(key):
+        return Vector2.INF
+    var actor:=actor_nodes.get(key) as ModularDiscipleActor
+    var top_left: Vector2=actor.position if is_instance_valid(actor) and actor.is_visible_in_tree() else actor_virtual_positions[key]
+    return top_left+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT-Vector2(0,38.0)
+
+func _stop_native_follow() -> void:
+    if native_follow_id.is_empty():
+        return
+    print("MAP01 NATIVE FOLLOW STOP disciple=",native_follow_id)
+    native_follow_id=""
+    native_follow_moved=false
+    if native_follow_button!=null:
+        native_follow_button.text="Theo"
+        native_follow_button.tooltip_text="Theo đệ tử đã chọn hoặc một đệ tử đang xem cận."
+
+func _toggle_native_follow() -> void:
+    if not native_follow_id.is_empty():
+        _stop_native_follow()
+        return
+    var key:=native_close_ids[0] if native_close_ids.size()==1 else (str(focused_id) if has_focus_target and focused_kind==&"disciple" else "")
+    var center:=_native_follow_center(key)
+    if not center.is_finite():
+        if native_follow_button!=null:
+            native_follow_button.tooltip_text="Chọn một đệ tử đang hiện trên bản đồ để theo dõi."
+        return
+    native_follow_id=key
+    native_follow_moved=false
+    native_follow_button.text="Dừng"
+    native_follow_button.tooltip_text="Dừng theo đệ tử; kéo bản đồ hoặc Toàn cũng dừng."
+    var target_zoom:=maxf(map_zoom,NATIVE_CLOSE_ZOOM)
+    _apply_camera(target_zoom,SectMapCamera.VIEW_RECT.get_center()-center*target_zoom,true)
+    print("MAP01 NATIVE FOLLOW START disciple=",key)
+
+func _update_native_follow() -> bool:
+    if native_follow_id.is_empty():
+        return false
+    if not _native_map_active() or build_mode_active:
+        _stop_native_follow()
+        return false
+    if _popup_is_open() or _building_operation_is_open() or _disciple_summary_is_open() or camera_controls_panel==null or not camera_controls_panel.is_visible_in_tree():
+        return false
+    if camera_tween!=null and camera_tween.is_running():
+        return false
+    var center:=_native_follow_center(native_follow_id)
+    if not center.is_finite():
+        _stop_native_follow()
+        return false
+    var target:=_native_clamp_position(SectMapCamera.VIEW_RECT.get_center()-center*map_layer.scale.x,map_layer.scale.x)
+    if map_layer.position.distance_squared_to(target)<=0.25:
+        return false
+    # Use the existing frame camera sync and bounded actor culling.
+    map_layer.position=target
+    if not native_follow_moved:
+        var actor:=actor_nodes.get(native_follow_id) as ModularDiscipleActor
+        if is_instance_valid(actor) and actor.is_visible_in_tree():
+            native_follow_moved=true
+            print("MAP01 NATIVE FOLLOW MOVE disciple=",native_follow_id," center_error=", (target+center*map_layer.scale.x).distance_to(SectMapCamera.VIEW_RECT.get_center()))
+    return true
+
 func _native_actor_display_factor(key: String,zoom: float) -> float:
     if not _native_map_active():
         return 1.0
@@ -1268,6 +1386,8 @@ func _refresh_world_actor_visibility() -> void:
             field_v9_roof_button.text="Đóng\nmái" if iso_world.field_v9.roof_open else "Mở\nmái"
     if native_close_button!=null:
         native_close_button.visible=_native_map_active()
+    if native_follow_button!=null:
+        native_follow_button.visible=_native_map_active()
     var view := SectMapCamera.VIEW_RECT
     var visible_ids: Dictionary = {}
     var candidates: Array[Dictionary] = []
@@ -1316,7 +1436,7 @@ func _refresh_world_actor_visibility() -> void:
                 in_view=in_view or view.intersects(existing.get_global_rect())
         if not in_view:
             continue
-        var is_selected := disciple_id == selected_id and focused_kind != &"building"
+        var is_selected := key==native_follow_id or (disciple_id == selected_id and focused_kind != &"building")
         var priority := 4
         if is_selected:
             priority = 0
@@ -10384,6 +10504,7 @@ func _process(_delta: float) -> void:
     _record_raw_performance_frame(_delta,"pve" if hunt_overlay_open else "production")
     _set_production_underlay_frozen(hunt_overlay_open)
     if hunt_overlay_open:
+        _stop_native_follow()
         # The shared clock accrues whole wall seconds, which can represent four
         # 250ms Combat V2 frames at once. Drain that debt one render update at a
         # time so simulation timing stays intact without a four-frame CPU burst.
@@ -10417,6 +10538,7 @@ func _process(_delta: float) -> void:
     if npc_ambient_elapsed >= npc_ambient_delay:
         npc_ambient_elapsed = 0.0
         _show_next_idle_ambient_line()
+    var following_motion:=_update_native_follow()
     if iso_world != null:
         if iso_world.set_legacy_transform(map_layer.scale.x,map_layer.position):
             iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -10433,7 +10555,7 @@ func _process(_delta: float) -> void:
     # sync from the canonical tick already refreshes actors immediately.
     # Avoid rebuilding/sorting the visible actor pool eight times per second
     # when neither input nor the camera has moved.
-    var camera_moving := mouse_panning or not touch_points.is_empty()
+    var camera_moving := following_motion or mouse_panning or not touch_points.is_empty()
     if camera_tween != null and camera_tween.is_running():
         camera_moving = true
     actor_visibility_refresh_elapsed += _delta

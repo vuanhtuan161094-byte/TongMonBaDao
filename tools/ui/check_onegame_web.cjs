@@ -69,12 +69,12 @@ function disciplePanelDelta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -132,25 +132,50 @@ function disciplePanelDelta(a,b){
      // accepted native camera actually works in the exported game.
      const previous=result.native_closeups.length;
       // Godot's float32 zoom may log 1.20000004768372 for the exact 120% target.
-      const reached120=()=>result.native_closeups.slice(previous).some(t=>{
+      const reachedZoom=(start,target)=>result.native_closeups.slice(start).some(t=>{
         const match=t.match(/\bzoom=\s*(\S+)/);
         const zoom=match?Number(match[1]):NaN;
-        return Number.isFinite(zoom)&&Math.abs(zoom-1.2)<=1e-6;
+        return Number.isFinite(zoom)&&Math.abs(zoom-target)<=1e-6;
       });
      await canvas.click({position:{x:48,y:599}});
      let closeShot;
      for(let i=0;i<10;i++){
        await page.waitForTimeout(350);
        closeShot=await canvas.screenshot();
-       if(reached120())break;
+       if(reachedZoom(previous,1.2))break;
      }
      fs.writeFileSync(path.join(out,'00-web-closeup.png'),closeShot);
      const closeDelta=delta(whole,closeShot);
      result.screens.push({screen:'00-web-closeup',...stats(closeShot),changed:closeDelta});
-     if(!reached120()||closeDelta<=.08)
+     if(!reachedZoom(previous,1.2)||closeDelta<=.08)
        throw Error('V9 native close-up physical click did not reach 120% in Web');
+     let priorShot=closeShot;
+     for(const target of [1.8,2.4]){
+       const start=result.native_closeups.length;
+       await canvas.click({position:{x:48,y:325}});
+       let shot;
+       for(let i=0;i<10;i++){
+         await page.waitForTimeout(350);
+         shot=await canvas.screenshot();
+         if(reachedZoom(start,target))break;
+       }
+       const name='00-web-closeup-'+Math.round(target*100);
+       fs.writeFileSync(path.join(out,name+'.png'),shot);
+       const changed=delta(priorShot,shot);
+       result.screens.push({screen:name,...stats(shot),changed});
+       if(!reachedZoom(start,target)||changed<=.02)throw Error('Native physical zoom failed: '+target);
+       priorShot=shot;
+     }
+     const followStart=result.native_follow_events.length;
+     await canvas.click({position:{x:48,y:622}});
+     await page.waitForTimeout(1000);
+     const following=await canvas.screenshot();
+     fs.writeFileSync(path.join(out,'00-web-follow.png'),following);
+     result.screens.push({screen:'00-web-follow',...stats(following)});
+     if(!result.native_follow_events.slice(followStart).some(t=>/START disciple=\s*\S+/.test(t)))throw Error('Native follow physical click did not select a visible disciple');
      await canvas.click({position:{x:48,y:501}});
      await page.waitForTimeout(1000);
+     if(!result.native_follow_events.slice(followStart).some(t=>/STOP disciple=\s*\S+/.test(t)))throw Error('Overview did not release native follow');
      beforeNav=await canvas.screenshot();
    }
  }

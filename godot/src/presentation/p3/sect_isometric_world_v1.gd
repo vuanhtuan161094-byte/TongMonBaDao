@@ -284,6 +284,7 @@ var imperial_living_bindings: Dictionary = {}
 var field_v9 := preload("res://src/presentation/p3/map01_field_v9.gd").new()
 var imperial_native_textures: Dictionary = {}
 const IMPERIAL_NATIVE_MIN_ZOOM := 0.025
+const IMPERIAL_NATIVE_MAX_ZOOM := 2.40
 var imperial_native_active := false
 var imperial_native_draw_logged := false
 var imperial_native_input_rows: Array[Dictionary] = []
@@ -1501,7 +1502,7 @@ func set_selected_visual_site(id: StringName) -> void:
 func set_legacy_transform(zoom: float, legacy_position: Vector2) -> bool:
     if camera == null:
         return false
-    var z := clampf(zoom,IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM) if imperial_native_active else SectMapCamera.clamp_zoom(zoom)
+    var z := clampf(zoom,IMPERIAL_NATIVE_MIN_ZOOM,IMPERIAL_NATIVE_MAX_ZOOM) if imperial_native_active else SectMapCamera.clamp_zoom(zoom)
     # Both the real actor Control overlay and native world share projection.
     var legacy_center := MAP_SCREEN_OFFSET+VIEW_SIZE*0.5
     var next_position := (legacy_center-legacy_position)/z if imperial_native_active else project(CENTER_CELL)-(

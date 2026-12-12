@@ -3268,7 +3268,7 @@ func _art05_install_mockup_shell() -> void:
         camera_controls_panel.position = Vector2(18,295)
         if focus_readout != null:
             focus_readout.visible = false
-        camera_controls_panel.size = Vector2(58,332)
+        camera_controls_panel.size = Vector2(58,346 if _native_map_active() else 332)
         camera_controls_panel.add_theme_stylebox_override("panel",_art05_style(
             Color(0.032,0.15,0.16,0.96),ART05_GOLD,1,12))
         for c in camera_controls_panel.get_children():
