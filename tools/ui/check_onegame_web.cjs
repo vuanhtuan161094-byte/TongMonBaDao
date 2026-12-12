@@ -131,17 +131,23 @@ function disciplePanelDelta(a,b){
      // Cận sits at y=282+22 within the same camera panel. Prove the
      // accepted native camera actually works in the exported game.
      const previous=result.native_closeups.length;
+      // Godot's float32 zoom may log 1.20000004768372 for the exact 120% target.
+      const reached120=()=>result.native_closeups.slice(previous).some(t=>{
+        const match=t.match(/\bzoom=\s*(\S+)/);
+        const zoom=match?Number(match[1]):NaN;
+        return Number.isFinite(zoom)&&Math.abs(zoom-1.2)<=1e-6;
+      });
      await canvas.click({position:{x:48,y:599}});
      let closeShot;
      for(let i=0;i<10;i++){
        await page.waitForTimeout(350);
        closeShot=await canvas.screenshot();
-       if(result.native_closeups.slice(previous).some(t=>/zoom=\s*1\.20*(?:\s|$)/.test(t)))break;
+       if(reached120())break;
      }
      fs.writeFileSync(path.join(out,'00-web-closeup.png'),closeShot);
      const closeDelta=delta(whole,closeShot);
      result.screens.push({screen:'00-web-closeup',...stats(closeShot),changed:closeDelta});
-     if(!result.native_closeups.slice(previous).some(t=>/zoom=\s*1\.20*(?:\s|$)/.test(t))||closeDelta<=.08)
+     if(!reached120()||closeDelta<=.08)
        throw Error('V9 native close-up physical click did not reach 120% in Web');
      await canvas.click({position:{x:48,y:501}});
      await page.waitForTimeout(1000);
