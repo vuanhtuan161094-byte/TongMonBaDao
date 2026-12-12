@@ -70,12 +70,12 @@ function disciplePanelDelta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],field_v9_manifest_sha256:fieldV9Digest,field_v9_pack_activations:0,native_closeups:[],native_follow_events:[],native_overview_actors:[],native_premium_registration:[],native_premium_frames:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- const observeConsole=m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
+ const observeConsole=m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(fieldV9Marker&&t.includes(fieldV9Marker))result.field_v9_pack_activations++;if(t.includes('MAP01 NATIVE WEB CLOSEUP zoom='))result.native_closeups.push(t);if(t.includes('MAP01 NATIVE FOLLOW '))result.native_follow_events.push(t);if(t.startsWith('MAP01 NATIVE PREMIUM REGISTRATION ')){try{result.native_premium_registration.push(JSON.parse(t.slice('MAP01 NATIVE PREMIUM REGISTRATION '.length)));}catch(e){result.faults.push('invalid native premium registration receipt');}}if(t.startsWith('MAP01 NATIVE OVERVIEW ACTORS ')){try{result.native_overview_actors.push(JSON.parse(t.slice('MAP01 NATIVE OVERVIEW ACTORS '.length)));}catch(e){result.faults.push('invalid native overview receipt');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);};
  page.on('console',observeConsole);
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
@@ -169,12 +169,36 @@ function disciplePanelDelta(a,b){
        priorShot=shot;
      }
      const followStart=result.native_follow_events.length;
+     const premiumStart=result.native_premium_registration.length;
      await canvas.click({position:{x:48,y:622}});
      await page.waitForTimeout(1000);
      const following=await canvas.screenshot();
      fs.writeFileSync(path.join(out,'00-web-follow.png'),following);
      result.screens.push({screen:'00-web-follow',...stats(following)});
      if(!result.native_follow_events.slice(followStart).some(t=>/START disciple=\s*\S+/.test(t)))throw Error('Native follow physical click did not select a visible disciple');
+     const premium=result.native_premium_registration.slice(premiumStart).at(-1);
+     if(!premium||!premium.surface_detail||!premium.contact_shadow||Math.abs(premium.zoom-2.4)>1e-6)
+       throw Error('Native premium close-view runtime registration missing: '+JSON.stringify(premium));
+     if(premium.kind==='authored_sprite'){
+       if(!premium.imported?.every(v=>v>0)||!premium.authored?.every(v=>v>0)||
+          premium.foot_error_px>0.01||premium.grip_error_world_px>0.01||
+          Math.abs(premium.authored_world_scale-55/338)>1e-6)
+         throw Error('Native authored body/grip registration failed: '+JSON.stringify(premium));
+     }else if(premium.kind!=='at13_actual_job'){
+       throw Error('Unknown actual native premium body: '+JSON.stringify(premium));
+     }
+     // Preserve a short real animation/follow sequence, not a synthetic
+     // preview. Timestamp every actual canvas raster; no frame interpolation.
+     const motionDir=path.join(out,'premium-motion');
+     fs.mkdirSync(motionDir,{recursive:true});
+     const motionStart=Date.now();
+     for(let index=0;index<12;index++){
+       const shot=await canvas.screenshot();
+       const file='frame_'+String(index).padStart(2,'0')+'.png';
+       fs.writeFileSync(path.join(motionDir,file),shot);
+       result.native_premium_frames.push({file,elapsed_ms:Date.now()-motionStart});
+       if(index<11)await page.waitForTimeout(130);
+     }
      await canvas.click({position:{x:48,y:501}});
      await page.waitForTimeout(1000);
      if(!result.native_follow_events.slice(followStart).some(t=>/STOP disciple=\s*\S+/.test(t)))throw Error('Overview did not release native follow');

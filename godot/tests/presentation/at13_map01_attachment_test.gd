@@ -50,6 +50,32 @@ func _run() -> void:
     if actor.has_node("AT13WorkerVisual") or actor.fallback_visual.visible != original:
         _fail("unsupported logistics commodity fallback")
         return
+    # The existing native MAP01 bridge must normalize real imported pixels
+    # back to the unchanged authored source canvas for male/female bodies.
+    # This tests actual imported resources, not invented job admission.
+    for sex: String in ["male","female"]:
+        var baked:=ModularDiscipleActor.new()
+        if not baked.set_baked_visual(SectASCharCandidateBridgeV1.scene_for("dual_blade",sex),true):
+            _fail("native premium missing actual "+sex+" body")
+            return
+        root.add_child(baked)
+        await process_frame
+        baked.baked_sprite.play(&"idle_front")
+        baked.baked_sprite.set_frame_and_progress(0,0.0)
+        baked.baked_sprite.call("refresh_native_registration")
+        var receipt: Dictionary=baked.baked_sprite.call("native_registration_receipt")
+        if receipt.get("authored",[])!=[384.0,384.0] or int(receipt.get("visible_props",0))!=2 or float(receipt.get("foot_error_px",99.0))>0.01 or float(receipt.get("grip_error_world_px",99.0))>0.01:
+            _fail("native premium source registration "+sex+" "+JSON.stringify(receipt))
+            return
+        baked.baked_sprite.flip_h=true
+        baked.baked_sprite.call("refresh_native_registration")
+        receipt=baked.baked_sprite.call("native_registration_receipt")
+        if not bool(receipt.get("mirrored",false)) or float(receipt.get("grip_error_world_px",99.0))>0.01:
+            _fail("native premium mirror registration "+sex)
+            return
+        print("MAP01_NATIVE_PREMIUM_IMPORT_PASS ",sex," ",JSON.stringify(receipt))
+        baked.queue_free()
+        await process_frame
     actor.queue_free()
     await process_frame
     print("AT13_MAP01_ASSET_AND_ATTACHMENT_PASS 8 jobs, 2 walk sets, 6 directional idle fallbacks")

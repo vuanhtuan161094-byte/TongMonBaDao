@@ -42,6 +42,7 @@ if set(entries) != set(range(48, 72)):
 
 socket_root = project / "assets/p3/baked_candidates/weapon_library_v1/candidate/actor_sockets"
 frame_paths = set()
+close_frame_paths = set()
 for actor in range(50, 72):
     manifest = socket_root / f"AS{actor}_weapon_sockets_v9_3_candidate.json"
     if not manifest.is_file():
@@ -58,9 +59,14 @@ for actor in range(50, 72):
         if canvas != [384, 384]:
             raise SystemExit(f"AS{actor}: authored source canvas must stay 384x384, got {canvas}")
         frame_paths.add(path)
+        if str(row.get("clip", "")).startswith(("idle_", "walk_")):
+            close_frame_paths.add(path)
 
 if len(frame_paths) != 22 * 96:
     raise SystemExit(f"expected 2112 unique canonical frame PNGs, got {len(frame_paths)}")
+
+if len(close_frame_paths) != 22 * 32 or not close_frame_paths <= frame_paths:
+    raise SystemExit(f"expected 704 unique authored idle/walk frames, got {len(close_frame_paths)}")
 
 total_source_bytes = 0
 for res_path in sorted(frame_paths):
@@ -80,13 +86,16 @@ for res_path in sorted(frame_paths):
         raise SystemExit(f"not a texture import: {meta}")
     if not re.search(r"(?m)^compress/mode=0$", text):
         raise SystemExit(f"ASCHAR frame imports must stay lossless: {meta}")
-    text, count = re.subn(r"(?m)^process/size_limit=.*$", "process/size_limit=160", text)
+    # Preserve a little more real source detail in the near-view idle/walk
+    # clips. Other actions and all source PNGs stay unchanged.
+    target = 192 if res_path in close_frame_paths else 160
+    text, count = re.subn(r"(?m)^process/size_limit=.*$", f"process/size_limit={target}", text)
     if count != 1:
         raise SystemExit(f"unexpected size-limit importer field count ({count}): {meta}")
     meta.write_text(text, encoding="utf-8")
     total_source_bytes += source.stat().st_size
 
-print(f"AS50-AS71: Web import capped at 160px from 384px source frames ({len(frame_paths)} PNGs, {total_source_bytes} source bytes); source artwork and lossless mode preserved.")
+print(f"AS50-AS71: {len(close_frame_paths)} idle/walk frames capped at 192px, {len(frame_paths)-len(close_frame_paths)} other frames at 160px; {total_source_bytes} original bytes and lossless mode preserved.")
 
 factory = project / "data/presentation/pve_factory_r2.json"
 factory_data = json.loads(factory.read_text(encoding="utf-8"))

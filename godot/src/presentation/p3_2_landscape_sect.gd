@@ -1341,6 +1341,26 @@ func _toggle_native_follow() -> void:
     var target_zoom:=maxf(map_zoom,NATIVE_CLOSE_ZOOM)
     _apply_camera(target_zoom,SectMapCamera.VIEW_RECT.get_center()-center*target_zoom,true)
     print("MAP01 NATIVE FOLLOW START disciple=",key)
+    if OS.has_feature("web") and camera_tween!=null and camera_tween.is_valid():
+        camera_tween.finished.connect(func() -> void:
+            _report_native_premium_actor(key),CONNECT_ONE_SHOT)
+
+func _report_native_premium_actor(key: String) -> void:
+    var actor:=actor_nodes.get(key) as ModularDiscipleActor
+    if not is_instance_valid(actor) or not actor.is_visible_in_tree():
+        return
+    var proof: Dictionary={}
+    if actor.baked_visual_active() and actor.baked_sprite.is_visible_in_tree() and actor.baked_sprite.has_method("native_registration_receipt"):
+        proof=actor.baked_sprite.call("native_registration_receipt")
+    elif actor.has_node("AT13WorkerVisual"):
+        proof={"kind":"at13_actual_job"}
+    if proof.is_empty():
+        return
+    proof["disciple"]=key
+    proof["zoom"]=map_layer.scale.x
+    proof["surface_detail"]=iso_world.native_premium_surface_active()
+    proof["contact_shadow"]=actor.native_contact_shadow
+    print("MAP01 NATIVE PREMIUM REGISTRATION "+JSON.stringify(proof))
 
 func _update_native_follow() -> bool:
     if native_follow_id.is_empty():
@@ -3777,6 +3797,7 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         # Hysteresis prevents flicker on the zoom threshold. At 5/12% the
         # original AT13 body is only 3/8 pixels high, as in CI296.
         var far:=scale_now<0.22 if actor.native_far_lod else scale_now<=0.18
+        actor.set_native_contact_shadow(not far and scale_now>=0.65)
         if far:
             var marker:=Color("e2d8bb")
             if not row.is_empty():
@@ -3795,6 +3816,7 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         actor.set_native_map_lod(false,scale_now,Color.WHITE,false)
         actor.set_native_display_scale(_native_actor_display_factor(key,scale_now))
     else:
+        actor.set_native_contact_shadow(false)
         if actor.native_far_lod:
             actor.set_native_map_lod(false,1.0,Color.WHITE,false)
         actor.set_native_display_scale(1.0)
@@ -4324,7 +4346,7 @@ func _materialize_modular_actor(key: String) -> void:
     # Fail closed to existing modular body if an AS-CHAR pack is unavailable.
     var candidate_scene := SectASCharCandidateBridgeV1.scene_for_disciple(disciple)
     if candidate_scene != null:
-        actor.set_baked_visual(candidate_scene)
+        actor.set_baked_visual(candidate_scene,_native_map_active())
     actor.sync_action(disciple.current_action)
     var target: Vector2 = actor_virtual_positions[key]
     var spawn_position := target

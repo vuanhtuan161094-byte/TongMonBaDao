@@ -283,6 +283,9 @@ var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
 var field_v9 := preload("res://src/presentation/p3/map01_field_v9.gd").new()
 var imperial_native_textures: Dictionary = {}
+const NATIVE_PREMIUM_SHADER = preload("res://art/onegame_world_r2/native_premium_surface.gdshader")
+const NATIVE_PREMIUM_GRAIN = preload("res://art/onegame_world_r2/terrain_grain.svg")
+var _native_premium_surface: ShaderMaterial
 const IMPERIAL_NATIVE_MIN_ZOOM := 0.025
 const IMPERIAL_NATIVE_MAX_ZOOM := 2.40
 var imperial_native_active := false
@@ -1514,8 +1517,27 @@ func set_legacy_transform(zoom: float, legacy_position: Vector2) -> bool:
         return false
     camera.zoom = Vector2.ONE*z
     camera.position = next_position
+    _sync_native_premium_surface()
     _update_chunks()
     return true
+
+func native_premium_surface_active() -> bool:
+    return _native_premium_surface!=null and material==_native_premium_surface
+
+func _sync_native_premium_surface() -> void:
+    if not imperial_native_active or pve_landscape or camera==null or camera.zoom.x<=0.72:
+        if native_premium_surface_active():
+            material=null
+        return
+    if material!=null and not native_premium_surface_active():
+        return
+    if _native_premium_surface==null:
+        _native_premium_surface=ShaderMaterial.new()
+        _native_premium_surface.shader=NATIVE_PREMIUM_SHADER
+        _native_premium_surface.set_shader_parameter("surface_grain",NATIVE_PREMIUM_GRAIN)
+    _native_premium_surface.set_shader_parameter("close_strength",smoothstep(0.72,2.40,camera.zoom.x))
+    if material!=_native_premium_surface:
+        material=_native_premium_surface
 
 func set_pve_camera(center_cell: Vector2, requested_zoom: float = 0.55) -> void:
     if camera == null:
@@ -3482,6 +3504,7 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
         return
     imperial_native_input_rows.clear()
     imperial_native_active = false
+    _sync_native_premium_surface()
     imperial_native_rows.clear()
     imperial_native_draw_rows.clear()
     var reason := ""
@@ -3603,6 +3626,7 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
     imperial_native_input_rows=rows.duplicate(true)
     draw_revision += 1
     imperial_native_active=true
+    _sync_native_premium_surface()
     imperial_native_last_reason="native_visual_active_route_holds_retained"
     art_source_status["imperial_native_view"]=imperial_native_last_reason
     art_source_status["imperial_native_producer_bindings"]=imperial_space.producer_annex_bindings.size()

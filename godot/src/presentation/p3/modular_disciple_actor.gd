@@ -40,6 +40,7 @@ var native_lod_color := Color("e2d8bb")
 var native_lod_selected := false
 # Native presentation magnification only; world foot, action and route stay fixed.
 var native_display_scale := 1.0
+var native_contact_shadow := false
 
 func _init() -> void:
     custom_minimum_size = ACTOR_SIZE
@@ -67,6 +68,7 @@ func reset_for_reuse() -> void:
     if native_far_lod:
         set_native_map_lod(false,1.0,Color.WHITE,false)
     set_native_display_scale(1.0)
+    set_native_contact_shadow(false)
     clear_baked_visual()
     for key in visual_components.keys().duplicate():
         var component := visual_components[key] as Sprite2D
@@ -141,8 +143,20 @@ func set_native_map_lod(far: bool,screen_scale: float,marker_color: Color,select
     if repaint:
         queue_redraw()
 
+func set_native_contact_shadow(enabled: bool) -> void:
+    if native_contact_shadow!=enabled:
+        native_contact_shadow=enabled
+        queue_redraw()
+
 func _draw() -> void:
     if not native_far_lod:
+        if native_contact_shadow:
+            # Soft contact only; the unchanged ground root stays authoritative.
+            draw_set_transform(DiscipleActorVisualCatalog.ACTOR_FOOT_POINT+Vector2(0,1.0),0.0,Vector2(1.0,0.30))
+            draw_circle(Vector2.ZERO,13.0,Color(0.10,0.15,0.11,0.10),true,true)
+            draw_circle(Vector2.ZERO,9.0,Color(0.10,0.15,0.11,0.15),true,true)
+            draw_circle(Vector2.ZERO,5.0,Color(0.08,0.12,0.09,0.14),true,true)
+            draw_set_transform(Vector2.ZERO)
         return
     var root:=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
     var inv:=1.0/native_lod_screen_scale
@@ -198,7 +212,7 @@ func set_animation_library(library: AnimationLibrary) -> void:
 # A verified baked pilot can supply map pixels while this actor keeps the
 # existing public direction, hit area, identity and action APIs. The modular
 # appearance remains the authority whenever a real production body exists.
-func set_baked_visual(packed: PackedScene) -> bool:
+func set_baked_visual(packed: PackedScene,native_registration: bool = false) -> bool:
     _ensure_built()
     if packed == null or production_body_active():
         return false
@@ -226,6 +240,8 @@ func set_baked_visual(packed: PackedScene) -> bool:
         native_height = maxf(1.0, float(baked_sprite.get_meta("visible_height_px")))
         screen_height = 55.0
     baked_sprite.scale = Vector2.ONE * (screen_height / maxf(native_height, 1.0))
+    if native_registration and baked_sprite.has_method("enable_native_map_registration"):
+        baked_sprite.call("enable_native_map_registration")
     baked_sprite.z_index = 1
     # Keep the interactive area over the body, not the surrounding building.
     click_button.position = Vector2(20.0,5.0)
@@ -438,6 +454,8 @@ func _play_shared_animation() -> void:
             baked_clip = standing_direction
         if baked_sprite.animation != baked_clip or not baked_sprite.is_playing():
             baked_sprite.play(baked_clip)
+        if baked_sprite.has_method("refresh_native_registration"):
+            baked_sprite.call("refresh_native_registration")
         return
     if animation_player == null:
         return
