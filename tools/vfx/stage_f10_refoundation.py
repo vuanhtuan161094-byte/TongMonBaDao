@@ -15,11 +15,11 @@ assert repo not in stage.parents and stage!=repo
 godot=repo/"godot"
 stage.mkdir(parents=True,exist_ok=True)
 root="labs/combat_lab/sword_batch6_20261124/f10_refoundation"
-actor="labs/character_family/aschar_v9_batch1/"
+actor="assets/p3/baked_candidates/aschar48/"
 monster="assets/actors/v5_sa_monster_1113031_1/animations.tres"
-paths=[actor+"assets/atlases/AS48_attack_front_consistency_v2_atlas.png",
-       actor+"assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png",
-       actor+"meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json",monster]
+paths=[actor+"directional_sheets/AS48_right_6clips_4x6.png",
+       actor+"AS48_KIEMTU_JIAN_CANDIDATE.png",
+       actor+"AS48_4dir_weapon_sockets_v9_3_candidate.json",monster]
 paths+=re.findall(r'path="res://([^"\s]+)"',(godot/monster).read_text())
 paths += [str(p.relative_to(godot)) for p in (godot/root).iterdir() if p.suffix in {".gd",".tscn",".svg"}]
 for p in sorted(set(paths)):

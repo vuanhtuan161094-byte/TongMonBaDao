@@ -24,9 +24,9 @@ jobs:
             /tools/vfx/stage_f10_refoundation.py
             /godot/project.godot
             /godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/
-            /godot/labs/character_family/aschar_v9_batch1/assets/atlases/AS48_attack_front_consistency_v2_atlas.png
-            /godot/labs/character_family/aschar_v9_batch1/assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png
-            /godot/labs/character_family/aschar_v9_batch1/meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json
+            /godot/assets/p3/baked_candidates/aschar48/directional_sheets/AS48_right_6clips_4x6.png
+            /godot/assets/p3/baked_candidates/aschar48/AS48_KIEMTU_JIAN_CANDIDATE.png
+            /godot/assets/p3/baked_candidates/aschar48/AS48_4dir_weapon_sockets_v9_3_candidate.json
             /godot/assets/actors/v5_sa_monster_1113031_1/
       - name: Stage existing AS48 and original F10 components
         run: python tools/vfx/stage_f10_refoundation.py --stage "$RUNNER_TEMP/f10-stage"
@@ -36,7 +36,7 @@ jobs:
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum -c -
           unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
           chmod +x "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
-      - name: Native import and seven targeted F10 recordings
+      - name: Native import and eight targeted F10 recordings
         shell: bash
         run: |
           set -euo pipefail
@@ -49,7 +49,7 @@ jobs:
           if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load (script|resource)' "$O/import.log"; then cat "$O/import.log"; exit 1; fi
           "$G" --headless --path "$S" --check-only --script "$R/f10_review.gd"
           if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends xvfb ffmpeg; fi
-          for case in N T S S_LIGHT ELLIPSE GIANT S_REAL; do
+          for case in N T S S_LIGHT ELLIPSE GIANT S_REAL S_BUSY; do
             export TMB_F10_CASE="$case"
             frames=190
             if [ "$case" = S_REAL ]; then frames=100; fi
@@ -57,6 +57,9 @@ jobs:
             cat "$O/$case.log"
             grep -Fq "F10_REFOUNDATION_READY case=$case" "$O/$case.log"
             grep -Fq "F10_RECEIPT case=$case" "$O/$case.log"
+            grep -Fq "F10_ACTOR_RECEIPT case=$case" "$O/$case.log"
+            grep -Fq "F10_ACTOR_COMMAND case=$case occupied=false" "$O/$case.log"
+            if [ "$case" = S_BUSY ]; then grep -Fq "busy=true body=BUSY_E_FIXTURE gesture=false" "$O/$case.log"; fi
             grep -Fq 'phase=04_COMMAND' "$O/$case.log"
             if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load resource|ERROR:' "$O/$case.log"; then exit 1; fi
             ffmpeg -y -hide_banner -loglevel error -i "$O/$case.avi" -c:v libx264 -crf 18 -pix_fmt yuv420p "$O/F10_$case.mp4"
@@ -70,9 +73,12 @@ jobs:
               ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/F10_$case.mp4" -frames:v 1 "$O/F10_${case}_${stamp}.png"
               test -s "$O/F10_${case}_${stamp}.png"
             done
+            if [[ "$case" == S || "$case" == S_BUSY ]]; then
+              ffmpeg -y -hide_banner -loglevel error -i "$O/F10_$case.mp4" -vf "crop=400:320:40:200,scale=800:640:flags=lanczos" -c:v libx264 -crf 18 -pix_fmt yuv420p "$O/F10_${case}_ACTOR_CROP.mp4"
+            fi
             rm "$O/$case.avi"
           done
-          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nF10_VARIANTS=7/7\nSOURCE=ORIGINAL_SVG\nOLD_ATLAS=0\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nF10_VARIANTS=8/8\nACTOR=AS48_RIGHT\nCOMMAND_NONBLOCKING_FIXTURE=PASS\nSOURCE=ORIGINAL_SVG\nOLD_ATLAS=0\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

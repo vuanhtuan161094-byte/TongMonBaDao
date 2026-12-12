@@ -2,7 +2,9 @@ extends Node2D
 ## F10 source-first REFOUNDATION. Presentation fixture only.
 ## No legacy VFX atlas, combat simulation, hit numbers, loot, Save or production IDs.
 const ROOT := "res://labs/combat_lab/sword_batch6_20261124/f10_refoundation/"
-const AS48 := "res://labs/character_family/aschar_v9_batch1/"
+const AS48 := "res://assets/p3/baked_candidates/aschar48/"
+const BODY_FOOT := Vector2(128,240)
+const BODY_SCALE := .64
 const ORIGIN := Vector2(230,470)
 const PX := 76.0
 const Y_RATIO := 0.76
@@ -29,9 +31,23 @@ var phase := ""
 var actor: Node2D
 var body: Sprite2D
 var body_atlas: AtlasTexture
+var hand_atlas: AtlasTexture
+var hand_cover: Sprite2D
 var equipped: Sprite2D
 var giant: Sprite2D
-var rows: Array = []
+var rows: Dictionary = {}
+var last_pose := ""
+var pose_count: Dictionary = {}
+var actor_pose := ""
+var recovery := .70
+var busy_case := false
+var socket_offset := Vector2.ZERO
+var command_gesture := false
+var occupied := false
+var cue_anchor := Vector2.ZERO
+var last_command_seen := false
+var release_seen := false
+var idle_seen := false
 var grip := Vector2.ZERO
 var tip := Vector2.ZERO
 var blades: Array[Sprite2D] = []
@@ -61,9 +77,11 @@ func _ready() -> void:
         "ELLIPSE": tier=2; mode="ellipse"
         "GIANT": tier=2; mode="giant"; bright=true
         "S_REAL": tier=2; speed=1.0
+        "S_BUSY": tier=2; busy_case=true
         _: push_error("F10_INVALID_CASE"); get_tree().quit(1); return
     groups=[3,6,12][tier]
     prep=[.35,.45,.55][tier]
+    recovery=[.40,.55,.70][tier]
     command=[.50,.75,.75][tier]
     closure=[.70,1.05,1.15][tier]
     move_speed=[16.0,18.0,20.0][tier]
@@ -75,34 +93,38 @@ func _ready() -> void:
     sword_texture=load(ROOT+"spirit_jian.svg") as Texture2D
     glow_texture=load(ROOT+"qi_glow.svg") as Texture2D
     impact_texture=load(ROOT+"closure_burst.svg") as Texture2D
-    var body_tex := load(AS48+"assets/atlases/AS48_attack_front_consistency_v2_atlas.png") as Texture2D
-    var weapon_tex := load(AS48+"assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png") as Texture2D
+    var body_tex := load(AS48+"directional_sheets/AS48_right_6clips_4x6.png") as Texture2D
+    var weapon_tex := load(AS48+"AS48_KIEMTU_JIAN_CANDIDATE.png") as Texture2D
     var monster := load("res://assets/actors/v5_sa_monster_1113031_1/animations.tres") as SpriteFrames
-    var meta: Variant=JSON.parse_string(FileAccess.get_file_as_string(AS48+"meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json"))
+    var meta: Variant=JSON.parse_string(FileAccess.get_file_as_string(AS48+"AS48_4dir_weapon_sockets_v9_3_candidate.json"))
     if sword_texture==null or glow_texture==null or impact_texture==null or body_tex==null or weapon_tex==null or monster==null or not (meta is Dictionary):
         push_error("F10_REAL_ASSETS_MISSING"); get_tree().quit(1); return
-    rows=meta.get("body_frames",[])
-    var j: Dictionary=meta.get("weapon_assets",{}).get("jian_silver_candidate",{})
+    for entry in meta.get("body_frames",[]):
+        var clip: String=str(entry.get("clip",""))
+        if clip in ["idle_right","cast_right","attack_right"]:
+            rows[clip+":"+str(entry.get("frame",-1))]=entry
+    var j: Dictionary=meta.get("weapon_asset",{})
     var g: Array=j.get("asset_grip_px",[])
     var p: Array=j.get("asset_tip_px",[])
-    if rows.size()!=4 or g.size()!=2 or p.size()!=2 or not monster.has_animation(&"walk"):
+    if rows.size()!=12 or g.size()!=2 or p.size()!=2 or body_tex.get_size()!=Vector2(1024,1536) or not monster.has_animation(&"walk"):
         push_error("F10_SOURCE_METADATA_INVALID"); get_tree().quit(1); return
     grip=Vector2(float(g[0]),float(g[1]))
     tip=Vector2(float(p[0]),float(p[1]))
     actor=Node2D.new()
     actor.position=ORIGIN
-    actor.scale=Vector2.ONE*.36
+    actor.scale=Vector2.ONE*BODY_SCALE
     actor.z_index=5
     add_child(actor)
     equipped=Sprite2D.new()
     equipped.texture=weapon_tex
     equipped.centered=false
     equipped.offset=-grip
+    equipped.z_index=2
     equipped.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
     actor.add_child(equipped)
     body=Sprite2D.new()
     body.centered=false
-    body.position=-Vector2(200,429)
+    body.position=-BODY_FOOT
     body.z_index=1
     body.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
     body_atlas=AtlasTexture.new()
@@ -110,6 +132,16 @@ func _ready() -> void:
     body_atlas.filter_clip=true
     body.texture=body_atlas
     actor.add_child(body)
+    # Crop exact pixels from the active body cel above the weapon, matching the original hand mask.
+    hand_cover=Sprite2D.new()
+    hand_cover.centered=false
+    hand_cover.z_index=3
+    hand_cover.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    hand_atlas=AtlasTexture.new()
+    hand_atlas.atlas=body_tex
+    hand_atlas.filter_clip=true
+    hand_cover.texture=hand_atlas
+    actor.add_child(hand_cover)
     for i in range(3):
         var m := AnimatedSprite2D.new()
         m.sprite_frames=monster
@@ -152,23 +184,96 @@ func _ready() -> void:
         inbound.append(world_dist(w,final_center)/move_speed)
         if arrivals[i]>command+.0001 or command+inbound[i]>closure+.0001:
             push_error("F10_FIXTURE_PATH_DEADLINE_INVALID "+str(i)); get_tree().quit(1); return
-    pose(0)
+    pose("idle_right",0)
     ready_ok=true
-    print("F10_REFOUNDATION_READY case=",case_name," groups=",groups," swords=",groups*3," asset=ORIGINAL_SVG actor=AS48_FRONT fixture=true")
+    print("F10_REFOUNDATION_READY case=",case_name," groups=",groups," swords=",groups*3," asset=ORIGINAL_SVG actor=AS48_RIGHT fixture=true")
     render_frame(-prep)
 
 func world_dist(a: Vector2,b: Vector2) -> float:
     var v: Vector2=b-a
     return Vector2(v.x,v.y/Y_RATIO).length()/PX
 
-func pose(n: int) -> void:
-    body_atlas.region=Rect2(float(n)*400.0,0,400,440)
-    var socket: Dictionary=rows[n].get("grip_sockets",{}).get("main_hand",{})
+func pose(clip: String,n: int) -> void:
+    var key: String=clip+":"+str(n)
+    if last_pose==key:
+        return
+    var entry: Dictionary=rows.get(key,{})
+    if entry.is_empty():
+        push_error("F10_MISSING_ACTOR_POSE "+key)
+        get_tree().quit(1)
+        return
+    var region: Array=entry.get("atlas_region_px",[])
+    var socket: Dictionary=entry.get("grip_sockets",{}).get("main_hand",{})
     var g: Array=socket.get("body_grip_px",[])
-    if g.size()==2:
-        equipped.position=Vector2(float(g[0]),float(g[1]))-Vector2(200,429)
-        equipped.rotation_degrees=float(socket.get("rotation_deg",0.0))
-        equipped.scale=Vector2.ONE*.19
+    var mask: Array=socket.get("hand_mask_rect_px",[])
+    if region.size()!=4 or g.size()!=2 or mask.size()!=4:
+        push_error("F10_ACTOR_SOCKET_INVALID "+key)
+        get_tree().quit(1)
+        return
+    body_atlas.region=Rect2(float(region[0]),float(region[1]),float(region[2]),float(region[3]))
+    equipped.position=Vector2(float(g[0]),float(g[1]))-BODY_FOOT
+    equipped.rotation_degrees=float(socket.get("rotation_deg",0.0))
+    equipped.scale=Vector2.ONE*.19*float(socket.get("scale_multiplier",1.0))
+    equipped.visible=bool(entry.get("weapon_visible",true))
+    hand_cover.visible=equipped.visible and str(socket.get("draw_order",""))=="WEAPON_FRONT_WITH_HAND_MASK"
+    hand_atlas.region=Rect2(float(region[0])+float(mask[0]),float(region[1])+float(mask[1]),float(mask[2]),float(mask[3]))
+    hand_cover.position=Vector2(float(mask[0]),float(mask[1]))-BODY_FOOT
+    last_pose=key
+    pose_count[key]=true
+    socket_offset=equipped.position
+    print("F10_ACTOR_CEL case=",case_name," cel=",key," t=",phase_time," socket=",socket_offset," weapon_visible=",equipped.visible)
+
+func animate_actor(t: float) -> void:
+    # Same F10 gameplay clock. These are authored *presentation* cels, never action locks.
+    # Before release: use the four actual cast-right source cels, not a melee swing.
+    occupied=t>=-prep and t<recovery
+    command_gesture=false
+    if t< -prep:
+        actor_pose="READY"
+        pose("idle_right",0)
+    elif t<0.0:
+        var q: float=clampf((t+prep)/prep,0.0,.9999)
+        actor_pose="GATHER"
+        pose("cast_right",clampi(int(q*4.0),0,3))
+    elif t<recovery:
+        var q: float=t/recovery
+        actor_pose="RELEASE" if q<.36 else "RECOVER"
+        # Release cue is the same authoritative zero of the formation clock.
+        # A short cast follow-through and actual recovery cels, not a second attack.
+        if q<.36:
+            pose("attack_right",2)
+            release_seen=true
+        elif q<.74:
+            pose("attack_right",3)
+        else:
+            pose("idle_right",0)
+    else:
+        idle_seen=true
+        if busy_case and t>=command-.12 and t<command+.16:
+            # A separate ordinary-attack animation fixture is already playing.
+            # The command does not interrupt, replace or restart it.
+            actor_pose="BUSY_E_FIXTURE"
+            var q: float=clampf((t-(command-.12))/.28,0.0,.999)
+            pose("attack_right",clampi(int(q*4.0),0,3))
+        elif not busy_case and t>=command and t<command+.10:
+            # Optional cosmetic gesture only in the idle fixture, no added occupation.
+            actor_pose="FREE_COMMAND_GESTURE"
+            command_gesture=true
+            pose("cast_right",2 if t<command+.065 else 3)
+        else:
+            actor_pose="FREE_IDLE"
+            pose("idle_right",int(maxf(0.0,t-recovery)*5.0)%4)
+    # Exact foot anchor is never translated, rotated or rescaled by a pose.
+    if actor.position!=ORIGIN or actor.scale!=Vector2.ONE*BODY_SCALE or not equipped.visible:
+        push_error("F10_ACTOR_ANCHOR_OR_WEAPON_LOST")
+        get_tree().quit(1)
+    cue_anchor=equipped.to_global(grip+equipped.offset)
+    if t>=command and not last_command_seen:
+        last_command_seen=true
+        print("F10_ACTOR_COMMAND case=",case_name," occupied=",occupied," busy=",busy_case," body=",actor_pose," gesture=",command_gesture," source=FIXTURE_ONLY")
+        if occupied or (busy_case and (command_gesture or actor_pose!="BUSY_E_FIXTURE")):
+            push_error("F10_COMMAND_ANIMATION_OVERWRITES_BODY")
+            get_tree().quit(1)
 
 func announce(p: String) -> void:
     phase=p
@@ -216,7 +321,7 @@ func render_frame(t: float) -> void:
     stage_count=0
     for m in mobs:
         m.modulate=Color.WHITE
-    pose(0 if t<-.20 else (1 if t<0.0 else (2 if t<.12 else 3)))
+    animate_actor(t)
     if t<0:
         announce("01_GATHER")
     elif t<closure:
@@ -265,8 +370,9 @@ func render_frame(t: float) -> void:
         announce("06_DISSIPATE")
         if not reported.has("receipt"):
             reported["receipt"]=true
-            if max_active!=groups*3 or not reported.has("04_COMMAND"):
+            if max_active!=groups*3 or not reported.has("04_COMMAND") or not release_seen or not idle_seen or not last_command_seen or pose_count.size()<6:
                 push_error("F10_COUNT_OR_COMMAND_INVALID"); get_tree().quit(1); return
+            print("F10_ACTOR_RECEIPT case=",case_name," distinct_cels=",pose_count.size()," foot=FIXED weapon=RETAINED command=NONBLOCKING busy=",busy_case)
             print("F10_RECEIPT case=",case_name," groups=",groups," max_visible=",max_active," mode=",mode," event_source=FIXTURE_ONLY production=HOLD")
 
 func aura(center: Vector2,r: float,alpha: float) -> void:
@@ -308,8 +414,13 @@ func _draw() -> void:
     var t: float=phase_time
     if t<0:
         var q: float=clampf((t+prep)/prep,0.0,1.0)
-        var hand: Vector2=equipped.to_global(tip+equipped.offset)
-        aura(hand,30.0+60.0*q,.65*q)
+        var hand: Vector2=cue_anchor
+        var blade_tip: Vector2=equipped.to_global(tip+equipped.offset)
+        aura(hand,23.0+35.0*q,.52*q)
+        aura(blade_tip,23.0+25.0*q,.65*q)
+        # Concentrate along the equipped blade; never spawn extra payable swords in prep.
+        draw_line(hand,blade_tip,Color(.55,.92,.92,.65*q),2.0+2.2*q,true)
+        draw_line(hand,blade_tip,Color(.95,1.0,.87,.70*q),1.1,true)
         for i in range(16):
             var a: float=TAU*float(i)/16.0+q*1.8
             var v: Vector2=hand+Vector2(cos(a),sin(a))*(64.0-49.0*q)
@@ -328,8 +439,15 @@ func _draw() -> void:
                     tapered_trail(prev-v*17.0,rear,4.8,.76)
                 elif t<command:
                     aura(center,19.0,.24)
+        if t>=0.0 and t<.11:
+            var release_fade: float=1.0-t/.11
+            aura(cue_anchor,58.0,release_fade*.72)
+            aura(equipped.to_global(tip+equipped.offset),37.0,release_fade*.78)
         if t>=command and t<command+.10:
-            aura(equipped.to_global(tip+equipped.offset),62,.7*(1.0-(t-command)/.10))
+            var command_fade: float=1.0-(t-command)/.10
+            # Signal at actual equipped-hand socket, even when E is already being animated.
+            aura(cue_anchor,62,command_fade*.84)
+            ground_ring(ORIGIN,28.0+35.0*(1.0-command_fade),.5,0,command_fade*.60,2.0)
         if mode=="giant" and t>=command:
             aura(giant.position,99,.50)
     elif t<closure+.48:
@@ -359,7 +477,7 @@ func _draw() -> void:
     var label: String=phase.replace("_"," ")
     draw_string(ThemeDB.fallback_font,Vector2(36,43),"F10   |   "+name,HORIZONTAL_ALIGNMENT_LEFT,-1,26,ink)
     draw_string(ThemeDB.fallback_font,Vector2(36,83),label+"  |  "+str(groups*3)+" LINH KIEM  /  "+str(groups)+" NHOM",HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
-    draw_string(ThemeDB.fallback_font,Vector2(36,111),"MODE: "+mode.to_upper()+"     REVIEW SPEED: "+str(speed)+"x    |    NO GAMEPLAY",HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
+    draw_string(ThemeDB.fallback_font,Vector2(36,111),"MODE: "+mode.to_upper()+"    "+str(speed)+"x    |    "+actor_pose+"    |    NO GAMEPLAY",HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
     var stages: Array[String]=["GATHER","DEPLOY","STAGE","COMMAND","CLOSURE","FADE"]
     var names: Array[String]=["01_","02_","03_","04_","05_","06_"]
     for i in range(6):
