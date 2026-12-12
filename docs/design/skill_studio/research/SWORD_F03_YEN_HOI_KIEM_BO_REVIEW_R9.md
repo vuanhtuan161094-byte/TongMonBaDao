@@ -1,5 +1,5 @@
 # F03-R9 — Yến Hồi Kiếm Bộ / Kiếm Bộ Biến Ảo
-2026-12-12 11:00 ICT | source 58623bad5be608f7269dd0dccc50136d8801311d | write base 810c38d49058510d62f11c20fc77c6bd0c432c63 | OPEN FAMILY REVIEW
+2026-12-12 11:00 ICT | source 58623bad5be608f7269dd0dccc50136d8801311d | write base 810c38d49058510d62f11c20fc77c6bd0c432c63 | OWNER_SELECTED FAMILY DESIGN
 Owner 2026-12-12 11:00 ICT selects C — Nghiên cứu sâu riêng F03 Kiếm Bộ biến ảo: improve movement and distinctive random combat effects; not approval of F03-R8, no gameplay code. F01-R8 incl. STUN100 and P02-R8 OWNER_SELECTED unchanged. F03-R9 is new focused OPEN proposal, not a reopening of whole school, acquisition or other skills. All combat effect probabilities, failure conditions and durations explicit.
 ONE GAME, Save v5, actual owned source, progression, economy, equipment +25 and exact-once loot/XP protections, S06 freeze, no runtime/CI/VFX/tooling changes, no merge main/Codex Cloud. F01/P02 accepted numbers untouched; E/P04 still separate candidates. This is a scoped design correction, no code gameplay.
 
@@ -120,3 +120,7 @@ Risks and counterplay: wide AoE and homing still hit; hard CC interrupts or bloc
 A — retain R8 immediate Thủy Ảnh/Hồi Yến, lower complexity. R8 not already approved.
 B — approve F03-R9 as design (recommended): base card, explicit odds and no CC/evasion, actual defensive eligibility, delayed Thủy Ảnh anchor choice, Vô Tung Phản Yến one flexible step/pursuit or conditional real spatial counter, exact timing/distance/coefficients, mastery, F01/P02 interface. Full-kit, lawful source and runtime acceptance remain separate. Next P04 only on explicit scope. 
 C — further simplify or strengthen one F03 rare effect, retain F03-only review, no gameplay code or acquisition scope. No other skill changed, no merge main, always clickable options.
+
+## 10. Owner acceptance — 2026-12-12 11:15 ICT
+Owner 2026-12-12 11:15 ICT explicitly selects B — Chốt thiết kế F03-R9 at 93544400, including coefficients, probabilities, timing, Thủy Ảnh, Vô Tung Phản Yến, actual routes, conditional spatial avoidance/counter, mastery and F01/P02 interfaces. F03-R9 OWNER_SELECTED mechanical/numeric design; F01-R8/STUN100 and P02-R8 remain selected and unchanged. Owner directs focused P04 Kiếm Tâm Thông Minh review with all numerical effects explicit; no gameplay code or main merge. P04-R8 all new values OPEN, no other family approval, acquisition gacha PARKED. Actual learned-source mapping, whole-kit balance, implementation authorization and native evidence remain separate.
+F03-R9 option B §9 selected as written. Earlier OPEN language historical. No other numbers changed. [P04-R8](SWORD_P04_KIEM_TAM_REVIEW_R8.md) next review only.
