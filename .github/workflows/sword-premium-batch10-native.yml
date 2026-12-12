@@ -1,0 +1,93 @@
+name: Premium Sword post-reset BATCH10 native art review
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'tools/vfx/build_premium_sword_batch10.py'
+      - 'godot/labs/combat_lab/sword_batch6_20261124/premium_batch10_review.*'
+      - '.github/workflows/sword-premium-batch10-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tmb-premium-sword-batch10-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source_art/vfx/sword_postreset_batch10/
+            /tools/vfx/build_premium_sword_batch10.py
+            /godot/project.godot
+            /godot/labs/combat_lab/sword_batch6_20261124/premium_batch10_review.gd
+            /godot/labs/combat_lab/sword_batch6_20261124/premium_batch10_review.tscn
+            /godot/labs/character_family/aschar_v9_batch1/assets/atlases/AS48_attack_front_consistency_v2_atlas.png
+            /godot/labs/character_family/aschar_v9_batch1/assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png
+            /godot/labs/character_family/aschar_v9_batch1/meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json
+            /godot/assets/actors/v5_sa_monster_1113031_1/
+      - name: Build ten source-derived premium atlases and stage actual existing art
+        run: |
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python tools/vfx/build_premium_sword_batch10.py --stage "$RUNNER_TEMP/premium-stage" --output "$RUNNER_TEMP/premium-source"
+      - name: Install pinned official Godot 4.7.2
+        run: |
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+      - name: Native Godot import, script check, ten visual recordings
+        shell: bash
+        run: |
+          set -euo pipefail
+          G="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          S="$RUNNER_TEMP/premium-stage"
+          O="$RUNNER_TEMP/premium-native"
+          mkdir -p "$O"
+          "$G" --headless --path "$S" --editor --import > "$O/import.log" 2>&1
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load (script|resource)' "$O/import.log"; then cat "$O/import.log"; exit 1; fi
+          "$G" --headless --path "$S" --check-only --script res://labs/combat_lab/sword_batch6_20261124/premium_batch10_review.gd
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends xvfb ffmpeg
+          fi
+          for id in F01 P02 F03 P04 F05 F06 F07 P07 F08 F10; do
+            export TMB_PREMIUM_SWORD_ID="$id"
+            frames=156
+            if [ "$id" = F10 ]; then frames=312; fi
+            xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$S" --resolution 1280x720 --fixed-fps 30 --write-movie "$O/$id.avi" --quit-after "$frames" res://labs/combat_lab/sword_batch6_20261124/premium_batch10_review.tscn > "$O/$id.log" 2>&1
+            grep -Fq "PREMIUM_BATCH10_NATIVE_READY id=$id" "$O/$id.log"
+            grep -Fq "PREMIUM_BATCH10_PHASE id=$id" "$O/$id.log"
+            if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load resource' "$O/$id.log"; then cat "$O/$id.log"; exit 1; fi
+            if [ "$id" = F10 ]; then
+              for group in 3 6 12; do grep -Fq "tri-sword groups $group /" "$O/$id.log"; done
+              grep -Fq 'exclusive rare giant fixture' "$O/$id.log"
+            fi
+            ffmpeg -y -hide_banner -loglevel error -i "$O/$id.avi" -c:v libx264 -crf 19 -pix_fmt yuv420p "$O/$id.mp4"
+            for stamp in 0.35 0.96 1.35 1.84 3.56 4.44; do
+              ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/$id.mp4" -frames:v 1 "$O/${id}_${stamp}.png"
+              test -s "$O/${id}_${stamp}.png"
+            done
+            if [ "$id" = F10 ]; then
+              for stamp in 6.12 8.65; do ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/$id.mp4" -frames:v 1 "$O/${id}_${stamp}.png"; done
+            fi
+            rm "$O/$id.avi"
+          done
+          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nNATIVE_CAPTURE=10/10\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_OWNER_REVIEW=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+          echo "PREMIUM_BATCH10_NATIVE_CAPTURE_PASS=10/10"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premium-sword-batch10-source-${{ github.sha }}
+          path: ${{ runner.temp }}/premium-source/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premium-sword-batch10-native-${{ github.sha }}
+          path: ${{ runner.temp }}/premium-native/
+          if-no-files-found: warn
