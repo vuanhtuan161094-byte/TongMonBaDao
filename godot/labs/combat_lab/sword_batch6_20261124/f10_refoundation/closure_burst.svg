@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384">
+<defs><radialGradient id="g"><stop stop-color="#fffdf0"/><stop offset=".16" stop-color="#c7fffb" stop-opacity=".96"/><stop offset=".34" stop-color="#63d4e0" stop-opacity=".55"/><stop offset=".7" stop-color="#4d91b8" stop-opacity=".12"/><stop offset="1" stop-color="#4b8cbb" stop-opacity="0"/></radialGradient><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4994aa" stop-opacity="0"/><stop offset=".48" stop-color="#92e8e9"/><stop offset=".53" stop-color="#fffde1"/><stop offset="1" stop-color="#72b6c9" stop-opacity="0"/></linearGradient></defs>
+<circle cx="192" cy="192" r="190" fill="url(#g)"/>
+<g fill="url(#s)"><path d="M18 162 148 177 186 188 303 65 205 184 372 172 219 198 334 302 202 215 184 366 178 215 34 278 164 201Z"/><path d="M85 35 169 164 187 170 224 22 202 170 347 105 219 185 362 229 211 204 273 360 194 219 113 354 172 210 20 216 169 187Z"/></g>
+<path d="M92 182 187 192 278 83 204 193 298 210 202 206 171 309 186 209 83 251 179 199Z" fill="#fcffdf" opacity=".96"/>
+<g fill="#e9fff1"><path d="m35 97 22 20-27-9z M328 63l-12 29-5-25z M344 255l-21-12 14 25z M73 316l18-33 2 32z M236 48l-9 26 17-19z"/></g></svg>

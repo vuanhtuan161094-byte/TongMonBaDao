@@ -1,0 +1,81 @@
+name: F10 Sword Refoundation native review
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/**'
+      - 'tools/vfx/stage_f10_refoundation.py'
+      - '.github/workflows/sword-f10-refoundation-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tmb-f10-refoundation-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/vfx/stage_f10_refoundation.py
+            /godot/project.godot
+            /godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/
+            /godot/labs/character_family/aschar_v9_batch1/assets/atlases/AS48_attack_front_consistency_v2_atlas.png
+            /godot/labs/character_family/aschar_v9_batch1/assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png
+            /godot/labs/character_family/aschar_v9_batch1/meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json
+            /godot/assets/actors/v5_sa_monster_1113031_1/
+      - name: Stage existing AS48 and original F10 components
+        run: python tools/vfx/stage_f10_refoundation.py --stage "$RUNNER_TEMP/f10-stage"
+      - name: Install pinned Godot
+        run: |
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+      - name: Native import and seven targeted F10 recordings
+        shell: bash
+        run: |
+          set -euo pipefail
+          G="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          S="$RUNNER_TEMP/f10-stage"
+          O="$RUNNER_TEMP/f10-native"
+          R="res://labs/combat_lab/sword_batch6_20261124/f10_refoundation"
+          mkdir -p "$O"
+          "$G" --headless --path "$S" --editor --import > "$O/import.log" 2>&1
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load (script|resource)' "$O/import.log"; then cat "$O/import.log"; exit 1; fi
+          "$G" --headless --path "$S" --check-only --script "$R/f10_review.gd"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends xvfb ffmpeg; fi
+          for case in N T S S_LIGHT ELLIPSE GIANT S_REAL; do
+            export TMB_F10_CASE="$case"
+            frames=190
+            if [ "$case" = S_REAL ]; then frames=100; fi
+            xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$S" --resolution 1280x720 --fixed-fps 30 --write-movie "$O/$case.avi" --quit-after "$frames" "$R/f10_review.tscn" > "$O/$case.log" 2>&1
+            cat "$O/$case.log"
+            grep -Fq "F10_REFOUNDATION_READY case=$case" "$O/$case.log"
+            grep -Fq "F10_RECEIPT case=$case" "$O/$case.log"
+            grep -Fq 'phase=04_COMMAND' "$O/$case.log"
+            if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load resource|ERROR:' "$O/$case.log"; then exit 1; fi
+            ffmpeg -y -hide_banner -loglevel error -i "$O/$case.avi" -c:v libx264 -crf 18 -pix_fmt yuv420p "$O/F10_$case.mp4"
+            case "$case" in
+              N) stamps="0.8 1.8 2.08 2.65 3.1" ;;
+              T) stamps="1.1 2.45 2.80 3.25 3.75" ;;
+              S_REAL) stamps="0.65 1.20 1.55 1.78 2.03" ;;
+              *) stamps="1.1 2.60 3.05 3.60 4.15" ;;
+            esac
+            for stamp in $stamps; do
+              ffmpeg -y -hide_banner -loglevel error -ss "$stamp" -i "$O/F10_$case.mp4" -frames:v 1 "$O/F10_${case}_${stamp}.png"
+              test -s "$O/F10_${case}_${stamp}.png"
+            done
+            rm "$O/$case.avi"
+          done
+          printf 'SOURCE_SHA=%s\nGODOT=4.7.2\nF10_VARIANTS=7/7\nSOURCE=ORIGINAL_SVG\nOLD_ATLAS=0\nEVENT_SOURCE=VISUAL_FIXTURE_ONLY\nART_ACCEPTANCE=PENDING\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f10-refoundation-native-${{ github.sha }}
+          path: ${{ runner.temp }}/f10-native/
+          if-no-files-found: warn

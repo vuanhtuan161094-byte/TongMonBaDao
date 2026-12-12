@@ -1,0 +1,369 @@
+extends Node2D
+## F10 source-first REFOUNDATION. Presentation fixture only.
+## No legacy VFX atlas, combat simulation, hit numbers, loot, Save or production IDs.
+const ROOT := "res://labs/combat_lab/sword_batch6_20261124/f10_refoundation/"
+const AS48 := "res://labs/character_family/aschar_v9_batch1/"
+const ORIGIN := Vector2(230,470)
+const PX := 76.0
+const Y_RATIO := 0.76
+const MAX_BLADES := 36
+const BLADE_LENGTH := 98.0
+const CAMERA_BASE := Vector2(640,360)
+var case_name := "S"
+var tier := 2
+var groups := 12
+var mode := "circle"
+var bright := false
+var speed := 0.45
+var prep := .55
+var command := .75
+var closure := 1.15
+var move_speed := 20.0
+var stage_r := 3.0
+var area_r := 4.0
+var core_r := 1.25
+var aim := Vector2(755,460)
+var final_center := Vector2(755,460)
+var elapsed := 0.0
+var phase := ""
+var actor: Node2D
+var body: Sprite2D
+var body_atlas: AtlasTexture
+var equipped: Sprite2D
+var giant: Sprite2D
+var rows: Array = []
+var grip := Vector2.ZERO
+var tip := Vector2.ZERO
+var blades: Array[Sprite2D] = []
+var mobs: Array[AnimatedSprite2D] = []
+var waypoints: Array[Vector2] = []
+var arrivals: Array[float] = []
+var inbound: Array[float] = []
+var sword_texture: Texture2D
+var glow_texture: Texture2D
+var impact_texture: Texture2D
+var ready_ok := false
+var reported: Dictionary = {}
+var active_count := 0
+var stage_count := 0
+var max_active := 0
+var phase_time := 0.0
+
+func _ready() -> void:
+    case_name=OS.get_environment("TMB_F10_CASE")
+    if case_name.is_empty():
+        case_name="S"
+    match case_name:
+        "N": tier=0
+        "T": tier=1
+        "S": tier=2
+        "S_LIGHT": tier=2; bright=true
+        "ELLIPSE": tier=2; mode="ellipse"
+        "GIANT": tier=2; mode="giant"; bright=true
+        "S_REAL": tier=2; speed=1.0
+        _: push_error("F10_INVALID_CASE"); get_tree().quit(1); return
+    groups=[3,6,12][tier]
+    prep=[.35,.45,.55][tier]
+    command=[.50,.75,.75][tier]
+    closure=[.70,1.05,1.15][tier]
+    move_speed=[16.0,18.0,20.0][tier]
+    stage_r=[1.0,2.0,3.0][tier]
+    area_r=[2.5,3.2,4.0][tier]
+    core_r=[.75,1.0,1.25][tier]
+    aim=ORIGIN+Vector2([4.0,5.6,6.4][tier]*PX,-25)
+    final_center=aim+Vector2(0 if tier==0 else 32,-16 if tier>0 else 0)
+    sword_texture=load(ROOT+"spirit_jian.svg") as Texture2D
+    glow_texture=load(ROOT+"qi_glow.svg") as Texture2D
+    impact_texture=load(ROOT+"closure_burst.svg") as Texture2D
+    var body_tex := load(AS48+"assets/atlases/AS48_attack_front_consistency_v2_atlas.png") as Texture2D
+    var weapon_tex := load(AS48+"assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png") as Texture2D
+    var monster := load("res://assets/actors/v5_sa_monster_1113031_1/animations.tres") as SpriteFrames
+    var meta: Variant=JSON.parse_string(FileAccess.get_file_as_string(AS48+"meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json"))
+    if sword_texture==null or glow_texture==null or impact_texture==null or body_tex==null or weapon_tex==null or monster==null or not (meta is Dictionary):
+        push_error("F10_REAL_ASSETS_MISSING"); get_tree().quit(1); return
+    rows=meta.get("body_frames",[])
+    var j: Dictionary=meta.get("weapon_assets",{}).get("jian_silver_candidate",{})
+    var g: Array=j.get("asset_grip_px",[])
+    var p: Array=j.get("asset_tip_px",[])
+    if rows.size()!=4 or g.size()!=2 or p.size()!=2 or not monster.has_animation(&"walk"):
+        push_error("F10_SOURCE_METADATA_INVALID"); get_tree().quit(1); return
+    grip=Vector2(float(g[0]),float(g[1]))
+    tip=Vector2(float(p[0]),float(p[1]))
+    actor=Node2D.new()
+    actor.position=ORIGIN
+    actor.scale=Vector2.ONE*.36
+    actor.z_index=5
+    add_child(actor)
+    equipped=Sprite2D.new()
+    equipped.texture=weapon_tex
+    equipped.centered=false
+    equipped.offset=-grip
+    equipped.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    actor.add_child(equipped)
+    body=Sprite2D.new()
+    body.centered=false
+    body.position=-Vector2(200,429)
+    body.z_index=1
+    body.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    body_atlas=AtlasTexture.new()
+    body_atlas.atlas=body_tex
+    body_atlas.filter_clip=true
+    body.texture=body_atlas
+    actor.add_child(body)
+    for i in range(3):
+        var m := AnimatedSprite2D.new()
+        m.sprite_frames=monster
+        m.animation=&"walk"
+        m.frame=0
+        m.pause()
+        m.offset=Vector2(0,-135)
+        m.scale=Vector2.ONE*.47
+        m.position=final_center+Vector2(float(i-1)*88.0 if i!=1 else 0.0, float(i%2)*20)
+        if i==1:
+            m.position=final_center
+        m.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+        m.z_index=4
+        add_child(m)
+        mobs.append(m)
+    for i in range(MAX_BLADES):
+        var blade := Sprite2D.new()
+        blade.name="SpiritJian%02d" % (i+1)
+        blade.texture=sword_texture
+        blade.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+        blade.z_index=10
+        blade.visible=false
+        add_child(blade)
+        blades.append(blade)
+    giant=Sprite2D.new()
+    giant.name="ExclusiveGiant"
+    giant.texture=sword_texture
+    giant.rotation=PI/2.0
+    giant.scale=Vector2.ONE*1.38
+    giant.z_index=12
+    giant.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    giant.visible=false
+    add_child(giant)
+    var base_angle: float=(aim-ORIGIN).angle()
+    for i in range(groups):
+        var a: float=base_angle+TAU*float(i)/float(groups)
+        var w: Vector2=aim+Vector2(cos(a),sin(a)*Y_RATIO)*PX*stage_r
+        waypoints.append(w)
+        arrivals.append(world_dist(ORIGIN,w)/move_speed)
+        inbound.append(world_dist(w,final_center)/move_speed)
+        if arrivals[i]>command+.0001 or command+inbound[i]>closure+.0001:
+            push_error("F10_FIXTURE_PATH_DEADLINE_INVALID "+str(i)); get_tree().quit(1); return
+    pose(0)
+    ready_ok=true
+    print("F10_REFOUNDATION_READY case=",case_name," groups=",groups," swords=",groups*3," asset=ORIGINAL_SVG actor=AS48_FRONT fixture=true")
+    render_frame(-prep)
+
+func world_dist(a: Vector2,b: Vector2) -> float:
+    var v: Vector2=b-a
+    return Vector2(v.x,v.y/Y_RATIO).length()/PX
+
+func pose(n: int) -> void:
+    body_atlas.region=Rect2(float(n)*400.0,0,400,440)
+    var socket: Dictionary=rows[n].get("grip_sockets",{}).get("main_hand",{})
+    var g: Array=socket.get("body_grip_px",[])
+    if g.size()==2:
+        equipped.position=Vector2(float(g[0]),float(g[1]))-Vector2(200,429)
+        equipped.rotation_degrees=float(socket.get("rotation_deg",0.0))
+        equipped.scale=Vector2.ONE*.19
+
+func announce(p: String) -> void:
+    phase=p
+    if not reported.has(p):
+        reported[p]=true
+        print("F10_PHASE case=",case_name," phase=",p," t=",phase_time," visible=",active_count," staged=",stage_count," no_gameplay=true")
+
+func _process(delta: float) -> void:
+    if not ready_ok:
+        return
+    elapsed+=delta
+    phase_time=(elapsed-.24)*speed-prep
+    render_frame(phase_time)
+    queue_redraw()
+
+func group_position(i: int,t: float) -> Vector2:
+    if t<command:
+        return ORIGIN.lerp(waypoints[i],clampf(t/arrivals[i],0.0,1.0))
+    return waypoints[i].lerp(final_center,clampf((t-command)/maxf(.001,inbound[i]),0.0,1.0))
+
+func group_heading(i: int,t: float) -> float:
+    var out: float=(waypoints[i]-ORIGIN).angle()
+    var back: float=(final_center-waypoints[i]).angle()
+    if t<command:
+        return out
+    # Single command turns the group, not a repeated homing operation.
+    return lerp_angle(out,back,clampf((t-command)/.045,0.0,1.0))
+
+func blade_center(i: int,j: int,t: float) -> Vector2:
+    var a: float=group_heading(i,t)
+    var forward := Vector2.from_angle(a)
+    var side := forward.orthogonal()
+    var width: float=16.0
+    var v: float=float(j-1)
+    return group_position(i,t)+side*v*width-forward*absf(v)*11.0+Vector2(0,-36)
+
+func blade_scale() -> float:
+    return (BLADE_LENGTH if tier<2 else 83.0)/320.0
+
+func render_frame(t: float) -> void:
+    for blade in blades:
+        blade.visible=false
+    giant.visible=false
+    active_count=0
+    stage_count=0
+    for m in mobs:
+        m.modulate=Color.WHITE
+    pose(0 if t<-.20 else (1 if t<0.0 else (2 if t<.12 else 3)))
+    if t<0:
+        announce("01_GATHER")
+    elif t<closure:
+        for i in range(groups):
+            if t>=arrivals[i] and t<command:
+                stage_count+=1
+            # When a formation reaches its final center it is an arrived energy carrier.
+            # Hold a tiny fade at arrival; the actual terminal flash is only at closure.
+            var terminal_fade: float=1.0
+            if t>=command+inbound[i]:
+                terminal_fade=clampf((closure-t)/.085,0.0,1.0)*.42
+            var a: float=group_heading(i,t)
+            for j in range(3):
+                var b: Sprite2D=blades[i*3+j]
+                b.position=blade_center(i,j,t)
+                b.rotation=a
+                b.scale=Vector2.ONE*blade_scale()
+                b.modulate=Color(1,1,1,terminal_fade)
+                b.visible=true
+                active_count+=1
+        max_active=maxi(max_active,active_count)
+        if t<command:
+            if stage_count==groups:
+                announce("03_STAGED")
+            else:
+                announce("02_DEPLOY")
+        else:
+            announce("04_COMMAND")
+        if mode=="giant" and t>=command:
+            var q: float=clampf((t-command)/(closure-command),0.0,1.0)
+            giant.position=final_center+Vector2(0,-420.0+235.0*q)
+            giant.modulate=Color(1.0,1.0,1.0,clampf(q*3.0,0.0,1.0))
+            giant.visible=true
+    elif t<closure+.48:
+        announce("05_GIANT" if mode=="giant" else ("05_ELLIPSE" if mode=="ellipse" else "05_CLOSURE"))
+        var u: float=(t-closure)/.48
+        if mode=="giant":
+            giant.position=final_center+Vector2(0,-185)
+            giant.modulate=Color(1,1,1,1.0-u)
+            giant.visible=true
+            mobs[1].modulate=Color(1.35,1.23,1.05,1.0)
+        else:
+            for m in mobs:
+                m.modulate=Color(1.20,1.17,1.03,1.0).lerp(Color.WHITE,u)
+    else:
+        announce("06_DISSIPATE")
+        if not reported.has("receipt"):
+            reported["receipt"]=true
+            if max_active!=groups*3 or not reported.has("04_COMMAND"):
+                push_error("F10_COUNT_OR_COMMAND_INVALID"); get_tree().quit(1); return
+            print("F10_RECEIPT case=",case_name," groups=",groups," max_visible=",max_active," mode=",mode," event_source=FIXTURE_ONLY production=HOLD")
+
+func aura(center: Vector2,r: float,alpha: float) -> void:
+    draw_texture_rect(glow_texture,Rect2(center-Vector2.ONE*r,Vector2.ONE*r*2.0),false,Color(1,1,1,clampf(alpha,0.0,1.0)))
+
+func tapered_trail(a: Vector2,b: Vector2,width: float,alpha: float) -> void:
+    var d: Vector2=b-a
+    if d.length()<1.0 or alpha<.01:
+        return
+    var n: Vector2=d.normalized().orthogonal()
+    var points:=PackedVector2Array([a,b+n*width,b-n*width])
+    draw_colored_polygon(points,Color(.20,.59,.73,alpha*.35))
+    draw_colored_polygon(PackedVector2Array([a,b+n*width*.35,b-n*width*.35]),Color(.82,.99,.91,alpha*.85))
+
+func ground_ring(c: Vector2,r: float,ratio: float,angle: float,alpha: float,width: float) -> void:
+    var pts:=PackedVector2Array()
+    for k in range(65):
+        var a: float=TAU*float(k)/64.0
+        pts.append(c+Vector2(cos(a)*r,sin(a)*r*ratio).rotated(angle))
+    draw_polyline(pts,Color(.56,.86,.82,alpha),width,true)
+
+func _draw() -> void:
+    var bg:=Color("24343b") if not bright else Color("b8c5b5")
+    var earth:=Color("354847") if not bright else Color("a0b29a")
+    var ink:=Color("e9f5ed") if not bright else Color("172f32")
+    draw_rect(Rect2(0,0,1280,720),bg)
+    draw_rect(Rect2(0,184,1280,460),earth)
+    for i in range(9):
+        var y: float=196.0+float(i)*53.0
+        draw_line(Vector2(0,y),Vector2(1280,y+14),Color(.06,.11,.14,.13) if bright else Color(.80,.92,.87,.045),1)
+    if not ready_ok:
+        return
+    for m in mobs:
+        draw_set_transform(m.position,0.0,Vector2(1,.31))
+        draw_circle(Vector2.ZERO,30,Color(0,0,0,.22))
+    draw_set_transform(actor.position,0.0,Vector2(1,.31))
+    draw_circle(Vector2.ZERO,30,Color(0,0,0,.25))
+    draw_set_transform(Vector2.ZERO)
+    var t: float=phase_time
+    if t<0:
+        var q: float=clampf((t+prep)/prep,0.0,1.0)
+        var hand: Vector2=equipped.to_global(tip+equipped.offset)
+        aura(hand,30.0+60.0*q,.65*q)
+        for i in range(16):
+            var a: float=TAU*float(i)/16.0+q*1.8
+            var v: Vector2=hand+Vector2(cos(a),sin(a))*(64.0-49.0*q)
+            draw_circle(v,1.3+q,Color(.85,1.0,.88,q*.9))
+    elif t<closure:
+        # Trails are short and separate, so no baked fog covers the actors or formation.
+        for i in range(groups):
+            var moving: bool=(t<arrivals[i] and t<command) or (t>=command and t<command+inbound[i])
+            for j in range(3):
+                var center: Vector2=blade_center(i,j,t)
+                if moving:
+                    var a: float=group_heading(i,t)
+                    var v := Vector2.from_angle(a)
+                    var rear: Vector2=center-v*BLADE_LENGTH*.34
+                    var prev: Vector2=blade_center(i,j,maxf(0.0,t-.055))-v*BLADE_LENGTH*.34
+                    tapered_trail(prev-v*17.0,rear,4.8,.76)
+                elif t<command:
+                    aura(center,19.0,.24)
+        if t>=command and t<command+.10:
+            aura(equipped.to_global(tip+equipped.offset),62,.7*(1.0-(t-command)/.10))
+        if mode=="giant" and t>=command:
+            aura(giant.position,99,.50)
+    elif t<closure+.48:
+        var u: float=clampf((t-closure)/.48,0.0,1.0)
+        var a: float=1.0-u
+        var c: Vector2=final_center-Vector2(0,31)
+        if mode=="giant":
+            # Exclusive named-target core, no ordinary area closure.
+            aura(c,105+u*80,a*.9)
+            draw_texture_rect(impact_texture,Rect2(c-Vector2(100,135),Vector2(200,270)),false,Color(1,.93,.74,a))
+            ground_ring(final_center,core_r*PX*(.65+.35*u),Y_RATIO,0,a*.9,2.5)
+        else:
+            var sx: float=1.5 if mode=="ellipse" else 1.0
+            var sy: float=(1.0/1.5) if mode=="ellipse" else 1.0
+            var rr: float=area_r*PX*(.35+.65*u)
+            ground_ring(final_center,rr*sx,Y_RATIO*sy/sx,0,a*.95,3.5)
+            ground_ring(final_center,rr*.65*sx,Y_RATIO*sy/sx,0,a*.42,1.8)
+            aura(c,115+u*140,a*.82)
+            draw_texture_rect(impact_texture,Rect2(c-Vector2.ONE*(75+u*90),Vector2.ONE*(150+u*180)),false,Color(1,1,1,a))
+        for i in range(22):
+            var a0: float=TAU*float(i)/22.0
+            var d:=Vector2(cos(a0),sin(a0)*.78)
+            var pos: Vector2=c+d*(18.0+u*145.0)
+            draw_line(pos,pos+d*(13.0*(1-u)+3.0),Color(.91,.99,.83,a),1.8,true)
+    draw_rect(Rect2(0,0,1280,132),Color("14242c") if not bright else Color("d1ddc9"))
+    var name: String=["NHAN  /  TAN KIEM","TIEN  /  CHUYEN KIEM","THAN  /  VAN KIEM NGU LENH"][tier]
+    var label: String=phase.replace("_"," ")
+    draw_string(ThemeDB.fallback_font,Vector2(36,43),"F10   |   "+name,HORIZONTAL_ALIGNMENT_LEFT,-1,26,ink)
+    draw_string(ThemeDB.fallback_font,Vector2(36,83),label+"  |  "+str(groups*3)+" LINH KIEM  /  "+str(groups)+" NHOM",HORIZONTAL_ALIGNMENT_LEFT,-1,19,ink)
+    draw_string(ThemeDB.fallback_font,Vector2(36,111),"MODE: "+mode.to_upper()+"     REVIEW SPEED: "+str(speed)+"x    |    NO GAMEPLAY",HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
+    var stages: Array[String]=["GATHER","DEPLOY","STAGE","COMMAND","CLOSURE","FADE"]
+    var names: Array[String]=["01_","02_","03_","04_","05_","06_"]
+    for i in range(6):
+        var x: float=35.0+i*204.0
+        var selected: bool=phase.begins_with(names[i])
+        draw_rect(Rect2(x,657,185,5),Color("e5c477") if selected else Color(.55,.65,.61,.4))
+        draw_string(ThemeDB.fallback_font,Vector2(x,688),stages[i],HORIZONTAL_ALIGNMENT_LEFT,-1,14,ink)
