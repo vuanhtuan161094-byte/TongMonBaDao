@@ -9,6 +9,8 @@ Continue the unified school candidate; do not restart the retired three-branch t
 - [F01-R8 — OWNER_SELECTED incl. STUN100](../SWORD_F01_COMBAT_RANDOM_REVIEW_R8.md#10-owner-confirmation--2026-12-12-1054-ict) — owner B and explicit 100% base stun selected; no runtime approval.
 - [P02-R8 — OWNER_SELECTED design](../SWORD_P02_KIEM_HUYET_REVIEW_R8.md#8-owner-acceptance--2026-12-12-1054-ict) — B 10:54, no runtime approval.
 - [F03-R9 — OWNER_SELECTED design](../SWORD_F03_YEN_HOI_KIEM_BO_REVIEW_R9.md#10-owner-acceptance--2026-12-12-1115-ict) — owner B 11:15, no runtime approval.
+- [Common learning, mastery and specialization](../SWORD_LEARNING_MASTERY_SPECIALIZATION_CONTRACT.md) — CG-D01–05 OPEN, native source/fee/XP design audit, no runtime grant.
+- [E/F01/P02/F03/P04 — five standard cards](../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md) — complete 12-section reader view, selected mechanics unchanged, shared and E/P04 extensions explicit OPEN.
 - [Fixed 12-section skill review form](../SWORD_SKILL_REVIEW_STANDARD_FORM.md) — reuses S06 18 fields, explicit missing-field audit, no tooling change.
 - [P04 — complete skill form](../SWORD_P04_COMPLETE_SKILL_FORM.md) — R12 base and optional specialization candidates; all new values OPEN, source/XP HOLD, next F05 after owner acceptance.
 - [P04 — consolidated base card (R12)](../SWORD_P04_FINAL_DESIGN_CARD_R12.md) — exact base proposal, no final owner selection.
