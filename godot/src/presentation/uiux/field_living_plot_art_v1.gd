@@ -140,7 +140,14 @@ func _draw() -> void:
         draw_texture_rect(BED,bed,false,tint)
     if crop_texture!=null and PAINT.plant_stage(stage) and crop_bounds.size.x>0.0 and crop_bounds.size.y>0.0:
         var single:=stage=="nursery" or (PAINT.is_tree(crop_id) and stage in ["leaf","mature","spent"])
-        var offsets: Array[Vector2]=[Vector2(0,0)] if single else [Vector2(-17,-2),Vector2(17,-2),Vector2(0,7)]
+        # Typed arrays cannot receive the untyped array produced by a ternary.
+        var offsets: Array[Vector2]=[]
+        if single:
+            offsets.append(Vector2.ZERO)
+        else:
+            offsets.append(Vector2(-17,-2))
+            offsets.append(Vector2(17,-2))
+            offsets.append(Vector2(0,7))
         var width:=float({"seed":20,"nursery":42,"sprout":29,"leaf":38,"mature":43,"spent":43}.get(stage,29))
         if single and PAINT.is_tree(crop_id):
             width=58.0
