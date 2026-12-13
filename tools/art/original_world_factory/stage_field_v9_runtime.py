@@ -82,7 +82,7 @@ def main():
     a=ap.parse_args()
     assert sha(a.archive)==ARCHIVE
     with zipfile.ZipFile(a.archive) as z:
-        layout=json.loads(z.read("layout.json"))
+        layout_bytes=z.read("layout.json");layout=json.loads(layout_bytes)
         replacement=json.loads(z.read("source_replacement_members.json"))
         assert hashlib.sha256(z.read("Huyen_Ngoc_Linh_Vien_V9.glb")).hexdigest()==MODEL
     r=json.loads((a.render/"field_v9_blender_receipt.json").read_text())
@@ -98,7 +98,8 @@ def main():
     out=a.native/"field_v9";out.mkdir(parents=True,exist_ok=True)
     pack={"schema":"tmb.field_v9.runtime_candidate.v1","original_complete_manifest_sha256":COMPLETE,
           "source_model_sha256":MODEL,"source_ci":377,"layout":layout,
-          "route_status":"HOLD_NEW_INTERIOR_WALKING; visual staging only"}
+          "layout_sha256":hashlib.sha256(layout_bytes).hexdigest(),
+          "route_status":"GLB_STATIC_IDLE_SUBSET_CANDIDATE; all other new routes HOLD"}
     for key,name in [("residual","common_agroforestry_residual"),("closed","V9_A_empty_closed"),("opened","V9_A_empty_open")]:
         row=dict(r["renders"][name])
         src=a.render/row["file"]

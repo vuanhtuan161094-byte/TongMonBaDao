@@ -18,6 +18,8 @@ var actors: Dictionary = {}
 var plants: Array[Dictionary] = []
 var texture_cache: Dictionary = {}
 var signature := ""
+var idle_walks: Dictionary={}
+const IDLE_ROUTE_SOURCE := "res://data/presentation/field_v9_idle_routes.json"
 
 func load_pack() -> bool:
     if attempted:
@@ -70,8 +72,56 @@ func load_pack() -> bool:
                 push_warning("MAP01 FIELD V9 WEB PACK HOLD: missing "+str(path))
                 return false
         print("MAP01 FIELD V9 WEB PACK READY manifest="+FileAccess.get_sha256(ROOT+"manifest.json")+" textures="+str(required.size()+3))
+    _load_idle_walks()
     loaded=true
     return true
+
+# Exact source-bound local idle routes only. Missing/old proof fails closed
+# to the previously accepted stationary anchors; paid jobs are unchanged.
+func _load_idle_walks() -> void:
+    idle_walks.clear()
+    if not FileAccess.file_exists(IDLE_ROUTE_SOURCE):
+        return
+    var proof: Variant=JSON.parse_string(FileAccess.get_file_as_string(IDLE_ROUTE_SOURCE))
+    if not proof is Dictionary or str(proof.get("schema",""))!="tmb.field_v9.idle_routes.v1":
+        return
+    if str(proof.get("model_sha256",""))!=str(pack.get("source_model_sha256","")) or str(proof.get("layout_sha256",""))!=str(pack.get("layout_sha256","")):
+        return
+    if str(proof.get("model_sha256",""))!="a53828f6fc805d843de216502fb2e50dbcc3e0b4920f62b5bc9f9a0c549433bc" or str(proof.get("layout_sha256",""))!="1e580868f3d07257f782a990938fbba6589d224e12e30df82e809af1ca9f8c01":
+        return
+    if not is_equal_approx(float(proof.get("radius",0)),0.22) or not is_equal_approx(float(proof.get("body_height",0)),1.6) or not is_equal_approx(float(proof.get("sample_step",0)),0.1):
+        return
+    var anchors: Dictionary=layout.get("interior",{}).get("anchors",{})
+    var rows: Dictionary=proof.get("records",{})
+    for key in rows:
+        var row: Dictionary=rows[key]
+        var station: Dictionary=anchors.get(key,{})
+        if str(station.get("type",""))!="idle_visual" or str(row.get("status",""))!="GLB_STATIC_CLEAR" or not row.get("reasons",[]).is_empty():
+            continue
+        if float(row.get("min_station_separation",0))<0.58 or float(row.get("max_support_step",1))>0.30 or float(row.get("max_support_spread",1))>0.28 or float(row.get("max_anchor_z_offset",1))>0.10:
+            continue
+        var points: Array=row.get("points",[])
+        var pos: Array=station.get("position",[])
+        if points.size()!=2 or pos.size()!=3 or points[0].size()!=3 or points[1].size()!=3:
+            continue
+        var a:=Vector3(float(points[0][0]),float(points[0][1]),float(points[0][2]))
+        var b:=Vector3(float(points[1][0]),float(points[1][1]),float(points[1][2]))
+        var original:=Vector3(float(pos[0]),float(pos[1]),float(pos[2]))
+        if not a.is_equal_approx(original) or not a.is_finite() or not b.is_finite() or a.distance_to(b)<0.70 or a.distance_to(b)>1.51:
+            continue
+        idle_walks[str(key)]=points
+
+func idle_motion(station: String,space: RefCounted,fraction: float) -> Dictionary:
+    if not active or not roof_open or not idle_walks.has(station):
+        return {}
+    var points: Array=idle_walks[station]
+    var a:=point(space,points[0])
+    var b:=point(space,points[1])
+    var length:=a.distance_to(b)
+    if length<1.0:
+        return {}
+    var t:=clampf(fraction,0.0,1.0)
+    return {"route_id":"field_v9_idle:"+station,"phase":"field_v9_idle","path":PackedVector2Array([a,b]),"distances":PackedFloat64Array([0.0,length]),"length":length,"point":a.lerp(b,t),"distance":length*t}
 
 # Never normalize or resize saved plots for presentation. Legacy/larger
 # earned fields retain their previous renderer until they have matching art.
@@ -216,6 +266,14 @@ func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
         if str(anchors[key].get("type",""))=="idle_visual":
             idle_slots.append(str(key))
     idle_slots.sort()
+    # Prefer long, separated source-clear stations. Remaining existing
+    # anchors retain stationary staging, not an unverified walking route.
+    var preferred: Array=["rest_east_1","sorting_west_2","rest_east_2","sorting_west_1","sorting_east_1","rest_west_1","rest_west_2","reading_east_1","reading_west_2","reading_west_1"]
+    for i in range(preferred.size()-1,-1,-1):
+        var station: String=preferred[i]
+        if idle_walks.has(station) and idle_slots.has(station):
+            idle_slots.erase(station)
+            idle_slots.push_front(station)
     var ids:=state.disciples.keys()
     ids.sort()
     for raw_id in ids:

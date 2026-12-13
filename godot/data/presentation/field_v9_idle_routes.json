@@ -1,0 +1,304 @@
+{
+  "schema": "tmb.field_v9.idle_routes.v1",
+  "archive_sha256": "6920a9713901015164245fb77fe90ea7b3391f6a2bb4c05a829f5458f9132464",
+  "model_sha256": "a53828f6fc805d843de216502fb2e50dbcc3e0b4920f62b5bc9f9a0c549433bc",
+  "layout_sha256": "1e580868f3d07257f782a990938fbba6589d224e12e30df82e809af1ca9f8c01",
+  "source_meshes": 263,
+  "interior_meshes_tested": 32,
+  "support_triangles": 2328,
+  "obstacle_primitives": 28892,
+  "radius": 0.22,
+  "margin": 0.02,
+  "body_height": 1.6,
+  "sample_step": 0.1,
+  "min_station_separation": 0.58,
+  "obstacle_slab": [
+    0.67,
+    2.3
+  ],
+  "scope": "interior idle presentation only; static exact GLB geometry, no paid job travel or full native collision acceptance",
+  "records": {
+    "reading_east_1": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        2.77,
+        7.15,
+        0.6
+      ],
+      "points": [
+        [
+          2.77,
+          7.15,
+          0.6
+        ],
+        [
+          2.62368226,
+          6.41441104,
+          0.6
+        ]
+      ],
+      "length": 0.75,
+      "samples": 9,
+      "min_station_separation": 0.86917,
+      "max_support_step": 0,
+      "max_support_spread": 0,
+      "max_anchor_z_offset": 0.0215,
+      "reasons": []
+    },
+    "reading_west_2": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        -2.77,
+        7.15,
+        0.6
+      ],
+      "points": [
+        [
+          -2.77,
+          7.15,
+          0.6
+        ],
+        [
+          -3.05701257,
+          6.45709035,
+          0.6
+        ]
+      ],
+      "length": 0.75,
+      "samples": 9,
+      "min_station_separation": 1.164088,
+      "max_support_step": 0,
+      "max_support_spread": 0,
+      "max_anchor_z_offset": 0.0215,
+      "reasons": []
+    },
+    "rest_east_1": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        5.35,
+        9.65,
+        0.6
+      ],
+      "points": [
+        [
+          5.35,
+          9.65,
+          0.6
+        ],
+        [
+          5.92402515,
+          8.2641807,
+          0.6
+        ]
+      ],
+      "length": 1.5,
+      "samples": 16,
+      "min_station_separation": 1.718255,
+      "max_support_step": 0.064,
+      "max_support_spread": 0.064,
+      "max_anchor_z_offset": 0.0425,
+      "reasons": []
+    },
+    "rest_west_1": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        -5.35,
+        9.65,
+        0.6
+      ],
+      "points": [
+        [
+          -5.35,
+          9.65,
+          0.6
+        ],
+        [
+          -4.64289322,
+          10.35710678,
+          0.6
+        ]
+      ],
+      "length": 1,
+      "samples": 11,
+      "min_station_separation": 0.728013,
+      "max_support_step": 0.064,
+      "max_support_spread": 0.064,
+      "max_anchor_z_offset": 0.0425,
+      "reasons": []
+    },
+    "sorting_east_1": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        2.77,
+        10.75,
+        0.6
+      ],
+      "points": [
+        [
+          2.77,
+          10.75,
+          0.6
+        ],
+        [
+          2.77,
+          9.25,
+          0.6
+        ]
+      ],
+      "length": 1.5,
+      "samples": 16,
+      "min_station_separation": 1.26,
+      "max_support_step": 0,
+      "max_support_spread": 0,
+      "max_anchor_z_offset": 0.0215,
+      "reasons": []
+    },
+    "sorting_west_2": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        -2.77,
+        10.75,
+        0.6
+      ],
+      "points": [
+        [
+          -2.77,
+          10.75,
+          0.6
+        ],
+        [
+          -3.06263548,
+          9.27882208,
+          0.6
+        ]
+      ],
+      "length": 1.5,
+      "samples": 16,
+      "min_station_separation": 1.235789,
+      "max_support_step": 0,
+      "max_support_spread": 0,
+      "max_anchor_z_offset": 0.0215,
+      "reasons": []
+    },
+    "rest_east_2": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        5.35,
+        13.15,
+        0.6
+      ],
+      "points": [
+        [
+          5.35,
+          13.15,
+          0.6
+        ],
+        [
+          5.92402515,
+          11.7641807,
+          0.6
+        ]
+      ],
+      "length": 1.5,
+      "samples": 16,
+      "min_station_separation": 1.651938,
+      "max_support_step": 0.064,
+      "max_support_spread": 0.064,
+      "max_anchor_z_offset": 0.0425,
+      "reasons": []
+    },
+    "rest_west_2": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        -5.35,
+        13.15,
+        0.6
+      ],
+      "points": [
+        [
+          -5.35,
+          13.15,
+          0.6
+        ],
+        [
+          -4.64289322,
+          13.85710678,
+          0.6
+        ]
+      ],
+      "length": 1,
+      "samples": 11,
+      "min_station_separation": 0.658622,
+      "max_support_step": 0.064,
+      "max_support_spread": 0.064,
+      "max_anchor_z_offset": 0.0425,
+      "reasons": []
+    },
+    "reading_west_1": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        -4.03,
+        7.15,
+        0.6
+      ],
+      "points": [
+        [
+          -4.03,
+          7.15,
+          0.6
+        ],
+        [
+          -4.03,
+          6.4,
+          0.6
+        ]
+      ],
+      "length": 0.75,
+      "samples": 9,
+      "min_station_separation": 0.936002,
+      "max_support_step": 0,
+      "max_support_spread": 0,
+      "max_anchor_z_offset": 0.0215,
+      "reasons": []
+    },
+    "sorting_west_1": {
+      "status": "GLB_STATIC_CLEAR",
+      "anchor": [
+        -4.03,
+        10.75,
+        0.6
+      ],
+      "points": [
+        [
+          -4.03,
+          10.75,
+          0.6
+        ],
+        [
+          -4.03,
+          9.25,
+          0.6
+        ]
+      ],
+      "length": 1.5,
+      "samples": 16,
+      "min_station_separation": 1.26,
+      "max_support_step": 0,
+      "max_support_spread": 0,
+      "max_anchor_z_offset": 0.0215,
+      "reasons": []
+    }
+  },
+  "untested_anchors": [
+    "nursery_1",
+    "nursery_2",
+    "reading_east_2",
+    "sorting_east_2",
+    "survey_1",
+    "survey_2",
+    "tea_east_1",
+    "tea_east_2",
+    "tea_west_1",
+    "tea_west_2"
+  ]
+}

@@ -4124,12 +4124,30 @@ func _advance_native_idle_walks() -> void:
         if actor!=null and is_instance_valid(actor) and actor_position_tweens.has(actor.get_instance_id()):
             continue
         var fraction:=0.75 if float(plan["fraction"])<0.5 else 0.2
-        var motion:=iso_world.imperial_space.native_motion_at_fraction(str(plan["route_id"]),fraction)
+        var is_field:=str(plan.get("route_id","")).begins_with("field_v9_idle:")
+        var motion: Dictionary={}
+        if is_field:
+            var binding: Dictionary=iso_world.field_v9.actors.get(key,{})
+            var station:=str(plan.get("field_station",""))
+            if not iso_world.field_v9.roof_open or not bool(binding.get("visual_only",false)) or str(binding.get("station",""))!=station:
+                imperial_idle_positions.erase(key)
+                continue
+            # Advance only materialized, visible, real idle actors. Off-screen
+            # actors retain their last staging, not a fabricated travel phase.
+            if actor==null or not is_instance_valid(actor) or not actor.visible or not SectMapCamera.VIEW_RECT.intersects(actor.get_global_rect()):
+                continue
+            fraction=1.0 if float(plan["fraction"])<0.5 else 0.0
+            motion=iso_world.field_v9.idle_motion(station,iso_world.imperial_space,fraction)
+            if not motion.is_empty():
+                binding["world"]=motion["point"]
+                binding["idle_route_id"]=motion["route_id"]
+        else:
+            motion=iso_world.imperial_space.native_motion_at_fraction(str(plan["route_id"]),fraction)
         if motion.is_empty():
             continue
-        motion["phase"]="idle"
+        motion["phase"]="field_v9_idle" if is_field else "idle"
         plan["fraction"]=fraction
-        plan["due"]=now+6500
+        plan["due"]=now+(2800 if is_field else 6500)
         var point: Vector2=motion["point"]
         var target:=point-DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
         actor_virtual_positions[key]=target
@@ -15359,10 +15377,24 @@ func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: Str
     var key:=str(disciple.id)
     if iso_world.field_v9.active and iso_world.field_v9.actors.has(key):
         var field_actor: Dictionary=iso_world.field_v9.actors[key]
-        imperial_idle_positions.erase(key)
-        imperial_actor_cursor.erase(key)
         actor_destinations[key]=str(SectMapPresentation.DEST_SPIRIT_FIELD)
         imperial_actor_valid[key]=not bool(field_actor.get("visual_only",false))
+        var station:=str(field_actor.get("station",""))
+        if bool(field_actor.get("visual_only",false)) and iso_world.field_v9.roof_open and iso_world.field_v9.idle_walks.has(station):
+            var route_id:="field_v9_idle:"+station
+            var plan: Dictionary=imperial_idle_positions.get(key,{})
+            if str(plan.get("route_id",""))!=route_id:
+                plan={"route_id":route_id,"field_station":station,"fraction":0.0,"due":Time.get_ticks_msec()+900+posmod(index,3)*350}
+                imperial_idle_positions[key]=plan
+                imperial_actor_cursor.erase(key)
+            var idle_motion: Dictionary=iso_world.field_v9.idle_motion(station,iso_world.imperial_space,float(plan["fraction"]))
+            if not idle_motion.is_empty():
+                imperial_actor_motion[key]=idle_motion
+                field_actor["world"]=idle_motion["point"]
+                field_actor["idle_route_id"]=route_id
+                return Vector2(idle_motion["point"])
+        imperial_idle_positions.erase(key)
+        imperial_actor_cursor.erase(key)
         return Vector2(field_actor["world"])
     if job.is_empty() and idle_ordinal>=0 and idle_ordinal<IMPERIAL_IDLE_ROUTES.size() and _is_idle_wandering_actor(disciple) and disciple.active_job_id==&"":
         var route_id: String=IMPERIAL_IDLE_ROUTES[idle_ordinal]

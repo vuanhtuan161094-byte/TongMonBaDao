@@ -767,7 +767,11 @@ func _v9_closeup_evidence(iso: Node,out: String,state: SimulationState,indoor_id
             if binding.is_empty() or actor==null or not actor.is_visible_in_tree() or actor.native_far_lod:
                 return _fail("Native close-up actor missing: "+id)
             var foot:=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
-            var expected_foot: Vector2=map.get_global_transform()*Vector2(binding["world"])
+            var target_world:=Vector2(binding["world"])
+            var cursor: Dictionary=screen.get("imperial_actor_cursor").get(id,{})
+            if bool(binding.get("visual_only",false)) and str(cursor.get("route_id","")).begins_with("field_v9_idle:") and str(cursor.get("route_id",""))==str(binding.get("idle_route_id","")):
+                target_world=Vector2(cursor["point"])
+            var expected_foot: Vector2=map.get_global_transform()*target_world
             var actual_foot: Vector2=actor.get_global_transform()*foot
             var error:=actual_foot.distance_to(expected_foot)
             if error>0.20:
@@ -903,6 +907,31 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             return _fail("V9 idle interior fixture has no visible genuine disciple.")
         if not await _capture(out.path_join("00a_v9_open.png")):
             return false
+        if OS.get_environment("TMB_FIELD_VISUAL_SOURCE").ends_with("r1.json"):
+            if iso.field_v9.idle_walks.size()!=10:
+                return _fail("Exact V9 static idle route proof absent.")
+            # Observe an actual authored-body idle walk on the live map. No
+            # fixture injection, artificial delta, forced job or Save write.
+            var arrived: Dictionary={}
+            for attempt in range(20):
+                await create_timer(0.20).timeout
+                for id in indoor_ids:
+                    var cursor: Dictionary=screen.get("imperial_actor_cursor").get(id,{})
+                    if str(cursor.get("phase",""))!="field_v9_idle" or int(cursor.get("samples",0))<2 or absf(float(cursor.get("distance",0))-float(cursor.get("target_distance",-1)))>0.05 or absf(float(cursor.get("from_distance",0))-float(cursor.get("target_distance",0)))<1.0:
+                        continue
+                    var actor:=screen.get("actor_nodes").get(id) as ModularDiscipleActor
+                    if actor!=null and actor.baked_visual_active() and (actor.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT).distance_to(Vector2(cursor["point"]))<0.1:
+                        arrived[id]=cursor.duplicate()
+                if not arrived.is_empty():
+                    break
+            if arrived.is_empty() or JSON.stringify(state.to_dict())!=before:
+                return _fail("V9 source-clear idle walk did not arrive or changed state.")
+            var walk_receipt:=FileAccess.open(out.path_join("field_v9_idle_walk_receipt.json"),FileAccess.WRITE)
+            if walk_receipt==null:
+                return _fail("V9 idle walk receipt unavailable.")
+            walk_receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"route_count":iso.field_v9.idle_walks.size(),"arrivals":arrived,"state_unchanged":true,"body":"existing authored AS-CHAR","scope":"local idle only"}, "  "))
+            walk_receipt.close()
+            print("FIELD V9 EXACT IDLE WALK ARRIVAL PASS ",JSON.stringify(arrived))
         for sample in range(6):
             await create_timer(0.15).timeout
             if not await _capture(out.path_join("v9_open_frame_%02d.png"%sample)):
@@ -922,7 +951,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var evidence:=FileAccess.open(out.path_join("field_v9_runtime_receipt.json"),FileAccess.WRITE)
         if evidence==null:
             return _fail("V9 runtime receipt unavailable.")
-        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"physical_viewport_click":true,"indoor_visible_then_hidden":indoor_ids,"unobscured_field":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"new interior paths not certified; existing body cels with paid-job prop clips only"},"  "))
+        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"physical_viewport_click":true,"indoor_visible_then_hidden":indoor_ids,"unobscured_field":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"only exact GLB static-clear idle subset candidate; paid/other paths HOLD"},"  "))
         evidence.close()
     var actual_bindings: Dictionary = screen.get("at13_active_jobs")
     for id in field_jobs:
