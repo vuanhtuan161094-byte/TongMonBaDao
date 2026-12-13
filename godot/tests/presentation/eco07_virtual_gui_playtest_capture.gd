@@ -873,8 +873,8 @@ func _v9_ten_worker_body_atlases(out: String,motion_source: Script) -> bool:
     for profile in motion_source.ROWS:
         if not clips.has(str(profile)):
             return _fail("LD05 actual job profile has no authored clip: "+str(profile))
-    # CI432 and CI433 proved five actual paid profiles. Verify default and
-    # original fallback using the real imported resolver, then restore review.
+    # CI434 proved all ten actual paid profiles. Verify default and original
+    # fallback using the real imported resolver, then restore review.
     var default_live: Array[String]=[]
     var rollback_live: Array[String]=[]
     OS.unset_environment("TMB_FIELD_WORKER_ART_CANDIDATE")
@@ -886,8 +886,11 @@ func _v9_ten_worker_body_atlases(out: String,motion_source: Script) -> bool:
         if motion_source.body_candidate_texture(str(profile))!=null:
             rollback_live.append(str(profile))
     OS.set_environment("TMB_FIELD_WORKER_ART_CANDIDATE","1")
-    if default_live.size()!=5 or not default_live.has("sow") or not default_live.has("harvest_fruit") or not default_live.has("harvest_leaf") or not default_live.has("harvest_root") or not default_live.has("harvest_grain") or not rollback_live.is_empty():
-        return _fail("LD05 partial activation or original fallback policy disagrees with CI432/433 evidence.")
+    if default_live.size()!=10 or not rollback_live.is_empty():
+        return _fail("LD05 final activation or original fallback disagrees with CI434.")
+    for profile in motion_source.ROWS:
+        if not default_live.has(str(profile)):
+            return _fail("LD05 missing default paid profile "+str(profile))
     var receipt:=FileAccess.open(out.path_join("field_ten_body_atlas_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("LD05 body atlas receipt unavailable.")
@@ -1285,16 +1288,20 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             for key in paint.BOTANICAL_REGIONS:
                 if paint.botanical_texture(str(key))!=null:
                     botanical_default.append(str(key))
-            var default_ok: bool=botanical_default.size()==3 and paint.stage_source("linh_coc","seed")=="growth_v3:seed" and paint.stage_source("thanh_linh_thao","sprout")=="growth_v3:lily_sprout" and paint.stage_source("linh_coc","mature")=="growth_v3:grain_mature" and not paint.botanical_candidate_enabled()
+            var default_ok: bool=botanical_default.size()==16 and paint.botanical_candidate_enabled() and paint.stage_source("linh_coc","seed")=="growth_v3:seed" and paint.stage_source("ngoc_linh_thao","nursery")=="growth_v3:nursery" and paint.stage_source("thanh_linh_thao","sprout")=="growth_v3:lily_sprout" and paint.stage_source("linh_coc","mature")=="growth_v3:grain_mature" and paint.stage_source("thanh_linh_qua","mature")=="growth_v3:tree_fruit" and paint.stage_source("thanh_linh_qua","regrow")=="growth_v3:tree_regrow" and paint.stage_source("thanh_linh_qua","spent")=="growth_v3:tree_spent"
+            var default_interval: Dictionary={"status":"growing","r9_phase":"v3_special_grow","crop_id":"thanh_linh_qua","v3_special":{"count":1,"remaining":8}}
+            default_ok=default_ok and paint.stage_for(default_interval,0.95)=="regrow"
+            default_interval["v3_special"]["count"]=0
+            default_ok=default_ok and paint.stage_for(default_interval,0.95)=="leaf"
             OS.set_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE","0")
-            var rollback_ok:=true
+            var rollback_ok: bool=not paint.botanical_candidate_enabled() and paint.stage_source("thanh_linh_qua","mature")=="v9:amber_tree"
             for key in paint.BOTANICAL_REGIONS:
                 if paint.botanical_texture(str(key))!=null:
                     rollback_ok=false
             OS.set_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE","1")
             if not default_ok or not rollback_ok:
-                return _fail("LD06 default botanical selection or original fallback disagrees with CI432/433 evidence.")
-            print("FIELD BOTANICAL PARTIAL DEFAULT PASS ",botanical_default)
+                return _fail("LD06 default botanical selection or original fallback disagrees with CI434 evidence.")
+            print("FIELD BOTANICAL FINAL DEFAULT PASS ",botanical_default)
         var all_ids: Array=SpiritCropRegistry.new().all_crop_ids()
         all_ids.append_array(ResourceRegistry.V3_SPECIAL_HERBS.keys())
         var verified: Dictionary={}

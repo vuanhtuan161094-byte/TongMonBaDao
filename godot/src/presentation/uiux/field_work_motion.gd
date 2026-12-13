@@ -5,12 +5,12 @@ extends RefCounted
 const PROPS_PATH := "res://art/uiux/field_growth_v2/work_props.svg"
 static var _props_texture: Texture2D
 # Ten independent occupational clips, 40 authored body cels, one facing.
-# Preserve all approved AT13 originals. CI432/433 verified five paid native
-# clips; remaining five stay review-only pending actual job proof.
+# Preserve all approved AT13 originals. CI434 verified all ten paid native
+# occupations; all are live by default, with explicit original fallback.
 # No new simulation event or asset overwrite.
 const BODY_ROOT := "res://art/map01/at13/03_linh_thuc/"
 const BODY_ROWS := ["sow","harvest_leaf","harvest_root","harvest_fruit","harvest_grain","nursery","survey","soil","qi_branch","rejuvenate"]
-const BODY_LIVE_ROWS := ["sow","harvest_leaf","harvest_root","harvest_fruit","harvest_grain"]
+const BODY_LIVE_ROWS := ["sow","harvest_leaf","harvest_root","harvest_fruit","harvest_grain","nursery","survey","soil","qi_branch","rejuvenate"]
 const BODY_GROUPS := {
     "v1":["sow","harvest_leaf","harvest_root","harvest_fruit"],
     "v2a":["harvest_grain","nursery","survey"],
