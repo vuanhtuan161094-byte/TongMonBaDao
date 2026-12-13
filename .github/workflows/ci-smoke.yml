@@ -49,6 +49,7 @@ on:
       - 'tools/art/original_world_factory/compose_living_world.py'
       - 'tools/art/original_world_factory/living_layout.json'
       - 'tools/art/original_world_factory/render_forge_interior.py'
+      - 'tools/art/original_world_factory/render_mining_architecture_r2.py'
       - 'tools/art/original_world_factory/package_forge_review.py'
       - 'tools/art/original_world_factory/prepare_native_masterplan.py'
       - 'tools/art/original_world_factory/render_native_masterplan.py'
@@ -1373,6 +1374,49 @@ jobs:
             ${{ runner.temp }}/art-c1-raw/render_receipt.json
           if-no-files-found: warn
           retention-days: 7
+
+  imperial_mining_architecture:
+    name: Imperial Mining R2 / exact parcel and physical interior geometry
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-architecture]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve immutable Imperial R1 Blender source
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
+          run-id: 47763750605
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mining-r1
+      - name: Retrieve exact R1 living source registration
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
+          run-id: 47791142987
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mining-r1-living
+      - name: Build and render physical mine model from exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy
+          blender --version
+          python3 -m py_compile tools/art/original_world_factory/render_mining_architecture_r2.py
+          blender -b "$RUNNER_TEMP/mining-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_mining_architecture_r2.py -- "$RUNNER_TEMP/mining-r1-living" "$RUNNER_TEMP/mining-architecture-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imperial-mining-architecture-${{ github.sha }}
+          path: ${{ runner.temp }}/mining-architecture-evidence/
+          if-no-files-found: warn
+          retention-days: 14
 
   imperial_field_v9:
     name: Imperial Field V9 / exact Blender source transfer
