@@ -144,6 +144,12 @@ func _draw() -> void:
     elif key == "idle":
         source.position = Vector2(dir*CELL,0)
     var body := texture_for(job,key)
+    var candidate: Texture2D=null
+    if mode=="work" and not field_profile.is_empty():
+        candidate=FIELD_MOTION.body_candidate_texture(field_profile)
+        if candidate!=null:
+            body=candidate
+            source=FIELD_MOTION.body_rect(field_profile,frame)
     var cargo := texture_for(job,"cargo")
     var cargo_source := Rect2(Vector2(frame if has_walk and moving else 0,dir)*CELL,Vector2.ONE*CELL)
     if show_cargo and cargo != null and dir != 2:
@@ -153,7 +159,7 @@ func _draw() -> void:
     if show_cargo and cargo != null and dir == 2:
         draw_texture_rect_region(cargo,rect,cargo_source)
     # Ground props only; not a new body, hand socket, or production event.
-    if mode=="work" and not field_profile.is_empty():
+    if mode=="work" and not field_profile.is_empty() and candidate==null:
         var props:=FIELD_MOTION.props_texture()
         if props!=null:
             draw_texture_rect_region(props,Rect2(-9,-22,28,28),FIELD_MOTION.source_rect(field_profile,frame))

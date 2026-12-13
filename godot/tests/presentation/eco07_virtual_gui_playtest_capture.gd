@@ -1002,6 +1002,18 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var prop_atlas: Texture2D=motion_source.props_texture()
         if prop_atlas==null or prop_atlas.get_size()!=Vector2(512,640):
             return _fail("Field work-prop atlas missing or wrong imported size.")
+        if motion_source.body_candidate_enabled():
+            var body_atlas: Texture2D=motion_source.body_candidate_texture("sow")
+            if body_atlas==null or body_atlas.get_size()!=Vector2(1024,1024):
+                return _fail("LD05 exact review atlas missing or wrong size.")
+            var candidate_jobs:=0
+            for row in art_rows:
+                if bool(row.get("worker",false)) and str(row.get("work_profile","")) in motion_source.BODY_ROWS:
+                    if str(row.get("body_source",""))!="field_worker_candidate_v1:"+str(row["work_profile"]):
+                        return _fail("LD05 candidate body not bound to actual worker.")
+                    candidate_jobs+=1
+            if candidate_jobs==0:
+                return _fail("LD05 native review did not include an actual supported paid operation.")
         var paint=preload("res://src/presentation/uiux/field_v9_painterly.gd")
         var all_ids: Array=SpiritCropRegistry.new().all_crop_ids()
         all_ids.append_array(ResourceRegistry.V3_SPECIAL_HERBS.keys())
@@ -1075,9 +1087,12 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         return false
     # Observe frame changes in the live Control alongside actual captures.
     var motion_frames: Dictionary={}
+    var motion_bodies: Dictionary={}
     for row in art_rows:
         if bool(row.get("worker",false)):
-            motion_frames[str(row.get("work_job_id",""))]=[]
+            var paid_id:=str(row.get("work_job_id",""))
+            motion_frames[paid_id]=[]
+            motion_bodies[paid_id]=str(row.get("body_source",""))
     for sample in range(6):
         await create_timer(0.20).timeout
         await process_frame
@@ -1097,7 +1112,11 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
                     return _fail("Unexpected paid Field job during frozen capture: "+job_id)
                 var frames: Array=motion_frames[job_id]
                 var frame_no:=int(live.get("work_frame",-1))
-                if frame_no<0 or frame_no>7:
+                var body_name:=str(live.get("body_source",""))
+                if body_name!=str(motion_bodies.get(job_id,"")):
+                    return _fail("Field body source changed during the same paid job.")
+                var last_frame:=3 if body_name.begins_with("field_worker_candidate_v1:") else 7
+                if frame_no<0 or frame_no>last_frame:
                     return _fail("Invalid actual Field work frame: "+str(frame_no))
                 if not frames.has(frame_no):
                     frames.append(frame_no)
@@ -1111,7 +1130,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var motion_receipt:=FileAccess.open(out.path_join("field_work_motion_receipt.json"),FileAccess.WRITE)
     if motion_receipt==null:
         return _fail("Field work motion receipt unavailable.")
-    motion_receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"frames":motion_frames,"source_fixture":true,"body":"existing AT13 eight cels","props":"original discrete phase props","route_hold":true},"  "))
+    motion_receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"frames":motion_frames,"source_fixture":true,"body_sources":motion_bodies,"props":"legacy phase props only; candidate holds own tool","route_hold":"paid/exterior and uncertified interior routes HOLD; existing idle subset only"},"  "))
     motion_receipt.close()
     # The compact V3 Overview must show all eight primary plot cards at
     # 1280x720 and every plot header must select the existing advanced

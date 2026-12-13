@@ -199,6 +199,7 @@ jobs:
         timeout-minutes: 12
         env:
           TMB_FIELD_V9_RUNTIME: ${{ contains(github.event.head_commit.message, '[field-v9-runtime]') && '1' || '0' }}
+          TMB_FIELD_WORKER_ART_CANDIDATE: ${{ contains(github.event.head_commit.message, '[field-worker-art]') && '1' || '0' }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq

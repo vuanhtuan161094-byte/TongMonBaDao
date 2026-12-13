@@ -103,7 +103,7 @@ static func _texture_bounds(tex: Texture2D) -> Rect2:
     return crop_bounds_cache[id]
 
 func evidence() -> Dictionary:
-    return {"crop":crop_id,"stage":stage,"fraction":fraction,"soil":soil,"worker":worker,"phase":work_phase,"art_source":PAINT.source_label(crop_id),"stage_source":PAINT.stage_source(crop_id,stage),"work_profile":work_profile,"work_job_id":work_job_id,"work_frame":animation_frame,"v9_bed":PAINT.bed()!=null}
+    return {"crop":crop_id,"stage":stage,"fraction":fraction,"soil":soil,"worker":worker,"phase":work_phase,"art_source":PAINT.source_label(crop_id),"stage_source":PAINT.stage_source(crop_id,stage),"work_profile":work_profile,"work_job_id":work_job_id,"work_frame":animation_frame,"body_source":FIELD_MOTION.body_source(work_profile) if worker else "","v9_bed":PAINT.bed()!=null}
 
 func _process(delta: float) -> void:
     if not is_visible_in_tree():
@@ -155,12 +155,13 @@ func _draw() -> void:
             var dest:=Rect2(base-Vector2(extent.x*0.5,extent.y*0.94)*s,extent*s)
             draw_texture_rect_region(crop_texture,dest,crop_bounds,PAINT.tint(stage))
     if worker:
-        var tex := WORKER.texture_for("03_linh_thuc","work")
+        var candidate:=FIELD_MOTION.body_candidate_texture(work_profile)
+        var tex:=candidate if candidate!=null else WORKER.texture_for("03_linh_thuc","work")
         if tex != null:
-            var source := Rect2(Vector2(animation_frame%4,int(animation_frame/4.0))*256,Vector2(256,256))
+            var source:=FIELD_MOTION.body_rect(work_profile,animation_frame) if candidate!=null else Rect2(Vector2(animation_frame%4,int(animation_frame/4.0))*256,Vector2(256,256))
             var dest := Rect2(origin+Vector2(103,2)*s,Vector2(53,53)*s)
             draw_texture_rect_region(tex,dest,source)
-            if not work_profile.is_empty():
+            if not work_profile.is_empty() and candidate==null:
                 var props:=FIELD_MOTION.props_texture()
                 if props!=null:
                     draw_texture_rect_region(props,Rect2(origin+Vector2(128,33)*s,Vector2(24,24)*s),FIELD_MOTION.source_rect(work_profile,animation_frame))

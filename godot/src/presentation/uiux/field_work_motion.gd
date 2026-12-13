@@ -4,6 +4,36 @@ extends RefCounted
 ## SVG cels; they never grant seed, output, water, Qi or work.
 const PROPS_PATH := "res://art/uiux/field_growth_v2/work_props.svg"
 static var _props_texture: Texture2D
+# LD05 independent illustrated review asset. Default gameplay retains AT13;
+# only the explicit native review may select these four new action rows.
+const BODY_CANDIDATE_PATH := "res://art/map01/at13/03_linh_thuc/field_work_candidate_v1.png"
+const BODY_ROWS := ["sow","harvest_leaf","harvest_root","harvest_fruit"]
+const BODY_TIMINGS := {
+    "sow":[220,190,360,350],
+    "harvest_leaf":[210,300,280,370],
+    "harvest_root":[240,330,320,400],
+    "harvest_fruit":[260,360,300,350]
+}
+static var _body_candidate: Texture2D
+
+static func body_candidate_enabled() -> bool:
+    return OS.get_environment("TMB_FIELD_WORKER_ART_CANDIDATE")=="1"
+
+static func body_candidate_texture(key: String) -> Texture2D:
+    if not body_candidate_enabled() or key not in BODY_ROWS:
+        return null
+    if _body_candidate==null and ResourceLoader.exists(BODY_CANDIDATE_PATH,"Texture2D"):
+        var tex:=load(BODY_CANDIDATE_PATH) as Texture2D
+        if tex!=null and tex.get_size()==Vector2(1024,1024):
+            _body_candidate=tex
+    return _body_candidate
+
+static func body_source(key: String) -> String:
+    return "field_worker_candidate_v1:"+key if body_candidate_texture(key)!=null else "at13_work_original"
+
+static func body_rect(key: String,frame: int) -> Rect2:
+    return Rect2(Vector2(clampi(frame,0,3),BODY_ROWS.find(key))*256.0,Vector2.ONE*256.0)
+
 const CELL := 64
 const ROWS := ["sow","harvest_grain","harvest_leaf","harvest_root","harvest_fruit","nursery","survey","soil","qi_branch","rejuvenate"]
 const TIMINGS := {
@@ -73,7 +103,19 @@ static func frame_at(key: String,ms: float) -> int:
 static func frame_for_job(key: String,job_id: String,now_ms: int) -> int:
     if key.is_empty() or job_id.is_empty():
         return 0
-    return frame_at(key,float(now_ms+posmod(job_id.hash(),1000)))
+    var ms:=float(now_ms+posmod(job_id.hash(),1000))
+    if body_candidate_texture(key)!=null:
+        var timings: Array=BODY_TIMINGS[key]
+        var total:=0.0
+        for duration in timings:
+            total+=float(duration)
+        var t:=fposmod(ms,total)
+        for i in range(timings.size()):
+            t-=float(timings[i])
+            if t<0.0:
+                return i
+        return 3
+    return frame_at(key,ms)
 
 static func source_rect(key: String,frame: int) -> Rect2:
     return Rect2(Vector2(clampi(frame,0,7),ROWS.find(key))*CELL,Vector2.ONE*CELL)

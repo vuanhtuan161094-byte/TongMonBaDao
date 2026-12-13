@@ -1,0 +1,72 @@
+{
+  "schema": "tmb.field_worker.art_candidate.v1",
+  "status": "NATIVE_REVIEW_ONLY_DEFAULT_AT13_UNCHANGED",
+  "source": "ImageGen 1bfd795d-c160-4a43-9fa5-1e9e299a12d9, four independent illustrated occupational action rows based on actual AT13 herbalism character; new art, not an exact identity match",
+  "source_sha256": "eebefceec8aa1ec6d0ab1136e03e6b60d98cd2a8898f9106f803e2208bff5c22",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "original_at13_blob": "1f2d230910446a36388e5c8151767d9c07b77ea4",
+  "archive": "LD05_Field_Worker_Source_Candidate.zip",
+  "archive_sha256": "c1760812fe24e2f33c27dbb30836a668556e65f6cbb77a60442c39fef9801888",
+  "archive_bytes": 5269358,
+  "archive_contents": "exact source PNG, 16 registered RGBA cels, 4 GIFs, processing Python script, contact sheet, per-cel receipt and atlas; exact private Drive copy verified by SHA256",
+  "atlas": "godot/art/map01/at13/03_linh_thuc/field_work_candidate_v1.png",
+  "atlas_sha256": "125a1e8517a5ed0b49ee86766dd9021a1a1d9a62a9c8f445c21be834606fa3c0",
+  "atlas_git_blob": "ee2e4ef68be4d3e4cced07537b6ec4589d434c28",
+  "atlas_bytes": 1117617,
+  "atlas_size": [
+    1024,
+    1024
+  ],
+  "cell_size": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    236
+  ],
+  "uniform_scale": 0.75,
+  "profiles": [
+    "sow",
+    "harvest_leaf",
+    "harvest_root",
+    "harvest_fruit"
+  ],
+  "timing_ms": {
+    "sow": [
+      220,
+      190,
+      360,
+      350
+    ],
+    "harvest_leaf": [
+      210,
+      300,
+      280,
+      370
+    ],
+    "harvest_root": [
+      240,
+      330,
+      320,
+      400
+    ],
+    "harvest_fruit": [
+      260,
+      360,
+      300,
+      350
+    ]
+  },
+  "technical": {
+    "unique_rgba_cells": 16,
+    "atlas_rgba_roundtrip": true,
+    "alpha_boundary_contact": false,
+    "source_archive_crc": true,
+    "source_manual_contact_points": true
+  },
+  "limitations": "4 authored cels per clip, one facing, softer face/costume variation; not full four-direction AS48 identity master or all ten paid profiles. Owner visual and native review remain separate. No automatic production activation."
+}
