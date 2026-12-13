@@ -873,8 +873,8 @@ func _v9_ten_worker_body_atlases(out: String,motion_source: Script) -> bool:
     for profile in motion_source.ROWS:
         if not clips.has(str(profile)):
             return _fail("LD05 actual job profile has no authored clip: "+str(profile))
-    # CI431 paid runtime evidence covers only sow and fruit harvest. Verify
-    # the real imported resolver with no review override, then restore it.
+    # CI432 and CI433 proved five actual paid profiles. Verify default and
+    # original fallback using the real imported resolver, then restore review.
     var default_live: Array[String]=[]
     var rollback_live: Array[String]=[]
     OS.unset_environment("TMB_FIELD_WORKER_ART_CANDIDATE")
@@ -886,8 +886,8 @@ func _v9_ten_worker_body_atlases(out: String,motion_source: Script) -> bool:
         if motion_source.body_candidate_texture(str(profile))!=null:
             rollback_live.append(str(profile))
     OS.set_environment("TMB_FIELD_WORKER_ART_CANDIDATE","1")
-    if default_live.size()!=2 or not default_live.has("sow") or not default_live.has("harvest_fruit") or not rollback_live.is_empty():
-        return _fail("LD05 partial activation or original fallback policy disagrees with CI431 evidence.")
+    if default_live.size()!=5 or not default_live.has("sow") or not default_live.has("harvest_fruit") or not default_live.has("harvest_leaf") or not default_live.has("harvest_root") or not default_live.has("harvest_grain") or not rollback_live.is_empty():
+        return _fail("LD05 partial activation or original fallback policy disagrees with CI432/433 evidence.")
     var receipt:=FileAccess.open(out.path_join("field_ten_body_atlas_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("LD05 body atlas receipt unavailable.")
@@ -963,10 +963,29 @@ func _capture_field_occupation(out: String,state: SimulationState,profile: Strin
     screen.call("_art05_collapse_dock")
     for i in range(24):
         await process_frame
-    var indoor_ids: Array[String]=[]
-    if not await _v9_closeup_evidence(iso,out,state,indoor_ids,matches):
-        return false
+    # CI433 blocker: nursery/survey are canonical indoor paid jobs.
+    # Open the existing roof physically; never relabel or move a worker.
     var binding: Dictionary=iso.field_v9.actors.get(actor_id,{})
+    var indoor:=bool(binding.get("inside",false))
+    if indoor!=(profile in ["nursery","survey"]):
+        return _fail("LD05 actual station type disagrees with occupation "+profile)
+    var roof:=screen.find_child("FieldV9RoofToggle",true,false) as Button
+    var indoor_ids: Array[String]=[]
+    var outdoor_jobs: Dictionary=matches
+    if indoor:
+        if roof==null or not roof.is_visible_in_tree() or not SectMapCamera.VIEW_RECT.encloses(roof.get_global_rect()) or iso.field_v9.roof_open or screen.get("actor_nodes").has(actor_id):
+            return _fail("LD05 indoor paid job must be occluded with the roof closed "+profile)
+        await _v9_click_roof(roof)
+        for i in range(24):
+            await process_frame
+        if not iso.field_v9.roof_open:
+            return _fail("LD05 physical roof control did not reveal indoor occupation "+profile)
+        indoor_ids.append(actor_id)
+        outdoor_jobs={}
+    if not await _v9_closeup_evidence(iso,out,state,indoor_ids,outdoor_jobs):
+        return false
+    if actor_id not in screen.get("native_close_ids"):
+        return _fail("LD05 close-up missed the exact admitted worker "+profile)
     var actual: Dictionary=screen.get("at13_active_jobs")
     var positions: Dictionary=screen.get("imperial_actor_valid")
     if str(binding.get("job_id",""))!=job_id or str(binding.get("work_profile",""))!=profile or str(actual.get(actor_id,{}).get("job_id",""))!=job_id or not bool(positions.get(actor_id,false)):
@@ -981,6 +1000,12 @@ func _capture_field_occupation(out: String,state: SimulationState,profile: Strin
     var map_frames: Array[int]=await _field_occupation_frames(out,visual,profile,job_id,true)
     if map_frames.size()!=4:
         return _fail("LD05 native map did not render all four frames "+profile+" "+str(map_frames))
+    if indoor:
+        await _v9_click_roof(roof)
+        for i in range(24):
+            await process_frame
+        if iso.field_v9.roof_open or screen.get("actor_nodes").has(actor_id) or JSON.stringify(state.to_dict())!=before:
+            return _fail("LD05 closing roof did not occlude paid indoor worker or changed state "+profile)
     screen.call("_open_player_building",SectMapPresentation.DEST_SPIRIT_FIELD)
     for i in range(3):
         await process_frame
@@ -1013,7 +1038,7 @@ func _capture_field_occupation(out: String,state: SimulationState,profile: Strin
     var receipt:=FileAccess.open(out.path_join("field_paid_occupation_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("LD05 occupation receipt unavailable.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"snapshot_sha":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"profile":profile,"actor_id":actor_id,"job_id":job_id,"body_source":motion.body_source(profile),"map_frames":map_frames,"overview_frames":overview_frames,"overview":art_rows,"map_plants":iso.field_v9.plants,"state_unchanged":true,"source_fixture":true,"earned_progression":false,"scope":"real paid admission in controlled fixture; not earned level journey"}, "  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"snapshot_sha":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"profile":profile,"actor_id":actor_id,"job_id":job_id,"body_source":motion.body_source(profile),"indoor_station":str(binding.get("station","")) if indoor else "","roof_occlusion_verified":indoor,"map_frames":map_frames,"overview_frames":overview_frames,"overview":art_rows,"map_plants":iso.field_v9.plants,"state_unchanged":true,"source_fixture":true,"earned_progression":false,"scope":"real paid admission in controlled fixture; not earned level journey"}, "  "))
     receipt.close()
     print("FIELD PAID OCCUPATION PASS ",profile," job=",job_id," map=",map_frames," overview=",overview_frames)
     return true
@@ -1245,6 +1270,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             if candidate_jobs==0:
                 return _fail("LD05 native review did not include an actual supported paid operation.")
         var paint=preload("res://src/presentation/uiux/field_v9_painterly.gd")
+        var botanical_default: Array[String]=[]
         if paint.botanical_candidate_enabled():
             if FileAccess.get_sha256(paint.BOTANICAL_ATLAS)!=paint.BOTANICAL_SHA256:
                 return _fail("LD06 review atlas does not match the authored source receipt.")
@@ -1255,6 +1281,20 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
                     return _fail("LD06 atlas region absent: "+str(key))
             if paint.stage_source("thanh_linh_qua","regrow")!="growth_v3:tree_regrow":
                 return _fail("Fruit interval must show the authored fruit-free tree.")
+            OS.unset_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE")
+            for key in paint.BOTANICAL_REGIONS:
+                if paint.botanical_texture(str(key))!=null:
+                    botanical_default.append(str(key))
+            var default_ok: bool=botanical_default.size()==3 and paint.stage_source("linh_coc","seed")=="growth_v3:seed" and paint.stage_source("thanh_linh_thao","sprout")=="growth_v3:lily_sprout" and paint.stage_source("linh_coc","mature")=="growth_v3:grain_mature" and not paint.botanical_candidate_enabled()
+            OS.set_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE","0")
+            var rollback_ok:=true
+            for key in paint.BOTANICAL_REGIONS:
+                if paint.botanical_texture(str(key))!=null:
+                    rollback_ok=false
+            OS.set_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE","1")
+            if not default_ok or not rollback_ok:
+                return _fail("LD06 default botanical selection or original fallback disagrees with CI432/433 evidence.")
+            print("FIELD BOTANICAL PARTIAL DEFAULT PASS ",botanical_default)
         var all_ids: Array=SpiritCropRegistry.new().all_crop_ids()
         all_ids.append_array(ResourceRegistry.V3_SPECIAL_HERBS.keys())
         var verified: Dictionary={}
@@ -1325,7 +1365,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var receipt:=FileAccess.open(out.path_join("field_v9_painterly_receipt.json"),FileAccess.WRITE)
         if receipt==null:
             return _fail("Painterly receipt unavailable.")
-        receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"registry_art":verified,"growth_art":growth_verified,"map_plots":map_plots,"overview":art_rows,"shared_actual_bindings":true,"native_architecture":true,"source_fixture":true},"  "))
+        receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"registry_art":verified,"growth_art":growth_verified,"default_botanical_regions":botanical_default,"map_plots":map_plots,"overview":art_rows,"shared_actual_bindings":true,"native_architecture":true,"source_fixture":true},"  "))
         receipt.close()
         print("FIELD V9 PAINTERLY LIVE PASS ",JSON.stringify({"registry":verified,"map_plots":map_plots}))
     if not await _capture(out.path_join("01_field_overview.png")):

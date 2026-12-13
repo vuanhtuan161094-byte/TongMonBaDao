@@ -4,8 +4,10 @@ extends RefCounted
 const ROOT := "res://art/map01/imperial_native/field_v9/painterly/"
 const OLD := "res://art/uiux/field_living_v1/"
 const STAGES := "res://art/uiux/field_growth_v2/"
-# LD06: independent illustrated source, explicitly enabled only for native
-# review. Original V9 medicinal sprites and fallback SVGs stay untouched.
+# LD06: independent illustrated source. CI432/433 verified these three
+# independent stages on actual plots; the linked tree lifecycle and other
+# stages remain review-only. Original V9 and fallback SVGs stay untouched.
+const BOTANICAL_LIVE_KEYS := ["seed","lily_sprout","grain_mature"]
 const BOTANICAL_ATLAS := "res://art/uiux/field_growth_v3/field_botanical_v3.png"
 const BOTANICAL_SHA256 := "ddf6c93481b24bb540efc02ce0f56ef0c28dc44295bea57c9ce40addd249789c"
 const BOTANICAL_REGIONS := {"seed":[58,70,139,115],"nursery":[266,38,236,179],"grain_sprout":[561,24,157,208],"grain_leaf":[778,0,235,255],"lily_sprout":[47,315,161,138],"lily_leaf":[266,272,236,224],"shrub_sprout":[574,301,132,166],"shrub_leaf":[778,275,236,218],"root_sprout":[35,558,186,163],"root_leaf":[266,531,236,217],"tree_sprout":[554,540,172,200],"tree_leaf":[783,512,226,255],"tree_fruit":[10,776,236,239],"tree_regrow":[266,775,236,241],"tree_spent":[522,772,236,248],"grain_mature":[786,768,219,255]}
@@ -14,22 +16,27 @@ static var botanical_regions: Dictionary={}
 static func botanical_candidate_enabled() -> bool:
     return OS.get_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE")=="1"
 
+static func _botanical_key_enabled(key: String) -> bool:
+    var override:=OS.get_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE")
+    return override!="0" and (override=="1" or key in BOTANICAL_LIVE_KEYS)
+
 static func botanical_key(crop: String,stage: String) -> String:
-    if not botanical_candidate_enabled() or (not SOURCES.has(crop) and crop not in GRAINS):
+    if not SOURCES.has(crop) and crop not in GRAINS:
         return ""
+    var key: String=""
     if stage in ["seed","nursery"]:
-        return stage
-    if stage in ["sprout","leaf"]:
-        return growth_family(crop)+"_"+stage
-    if is_tree(crop):
-        return str({"mature":"tree_fruit","regrow":"tree_regrow","spent":"tree_spent"}.get(stage,""))
-    # Keep the distinct Ngoc Tuy grain identity and all medicinal mature art.
-    if crop=="linh_coc" and stage=="mature":
-        return "grain_mature"
-    return ""
+        key=stage
+    elif stage in ["sprout","leaf"]:
+        key=growth_family(crop)+"_"+stage
+    elif is_tree(crop):
+        key=str({"mature":"tree_fruit","regrow":"tree_regrow","spent":"tree_spent"}.get(stage,""))
+    elif crop=="linh_coc" and stage=="mature":
+        # Keep the distinct Ngoc Tuy grain identity and medicinal mature art.
+        key="grain_mature"
+    return key if _botanical_key_enabled(key) else ""
 
 static func botanical_texture(key: String) -> Texture2D:
-    if not botanical_candidate_enabled() or not BOTANICAL_REGIONS.has(key):
+    if not _botanical_key_enabled(key) or not BOTANICAL_REGIONS.has(key):
         return null
     if not botanical_regions.has(key):
         var atlas:=get_texture(BOTANICAL_ATLAS)
