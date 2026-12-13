@@ -1,15 +1,15 @@
 {
   "format": "maneki-vfx/0",
-  "name": "f10_r9_formation",
-  "comment": "A triad-local hovering air accent, not a new blade or ground ring. Source only. Do not tile a bright aura on all 36 swords.",
+  "name": "f10_r9b_formation",
+  "comment": "A triad-local hovering air accent, not a new blade or ground ring. Source only. Do not tile a bright aura on all 36 swords. R9B: real source render review showed binary-looking thin curves and weak center. Keep independent secondary layers, feather both ends, retain continuous textured alpha, dark rim/colored body and localized hot core. No change to canonical skill clock.",
   "space": "2d",
   "duration": 0.3,
   "palette": {
-    "core": "#f5ffec",
-    "primary": "#8acded",
-    "secondary": "#286888",
-    "accent": "#a6ffe0",
-    "dark": "#1a3154"
+    "core": "#f8fff1",
+    "primary": "#77b9ee",
+    "secondary": "#245d9e",
+    "accent": "#9ff4e3",
+    "dark": "#203d6c"
   },
   "preview": {
     "extent": 235,
@@ -27,18 +27,17 @@
         "curve": [
           [
             0,
-            82
+            76
           ],
           [
-            0.52,
-            99
+            0.5,
+            110
           ],
           [
             1,
-            84
+            120
           ]
-        ],
-        "ease": "out"
+        ]
       },
       "opacity": {
         "curve": [
@@ -47,12 +46,12 @@
             0
           ],
           [
-            0.42,
-            0.28
+            0.4,
+            0.3
           ],
           [
-            0.74,
-            0.26
+            0.8,
+            0.24
           ],
           [
             1,
@@ -63,15 +62,156 @@
       "material": {
         "nodes": [
           {
-            "id": "g",
-            "op": "shape",
-            "shape": "glow",
-            "radius": 1,
-            "thickness": 0.72
+            "id": "polar",
+            "op": "polar"
+          },
+          {
+            "id": "lobes",
+            "op": "noise",
+            "uv": "polar",
+            "scale": [
+              13,
+              3
+            ],
+            "octaves": 2,
+            "seed": 300,
+            "speed": [
+              0.17,
+              -0.45
+            ]
+          },
+          {
+            "id": "edge_warp",
+            "op": "remap",
+            "in": "lobes",
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              -0.22,
+              0.25
+            ]
+          },
+          {
+            "id": "rad",
+            "op": "math",
+            "fn": "add",
+            "a": "polar.y",
+            "b": "edge_warp"
+          },
+          {
+            "id": "body",
+            "op": "remap",
+            "in": "rad",
+            "from": [
+              0.91,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "power": 1.2
+          },
+          {
+            "id": "streak",
+            "op": "noise",
+            "uv": "polar",
+            "scale": [
+              20,
+              2
+            ],
+            "octaves": 3,
+            "seed": 311,
+            "speed": [
+              0.12,
+              -0.75
+            ]
+          },
+          {
+            "id": "fibres",
+            "op": "remap",
+            "in": "streak",
+            "from": [
+              0.18,
+              0.85
+            ],
+            "to": [
+              0.35,
+              1
+            ]
+          },
+          {
+            "id": "strength",
+            "op": "math",
+            "fn": "multiply",
+            "a": "body",
+            "b": "fibres"
+          },
+          {
+            "id": "dry",
+            "op": "erode",
+            "in": "strength",
+            "amount": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.85,
+                  0.08
+                ],
+                [
+                  1,
+                  0.5
+                ]
+              ]
+            },
+            "softness": 0.15
+          },
+          {
+            "id": "a",
+            "op": "math",
+            "fn": "multiply",
+            "a": "strength",
+            "b": "dry"
+          },
+          {
+            "id": "tone",
+            "op": "gradient_map",
+            "in": "strength",
+            "gradient": [
+              [
+                0,
+                "$dark"
+              ],
+              [
+                0.24,
+                "$secondary"
+              ],
+              [
+                0.55,
+                "$primary"
+              ],
+              [
+                0.84,
+                "$accent"
+              ],
+              [
+                1,
+                "$core"
+              ]
+            ]
           }
         ],
-        "color": "$secondary",
-        "alpha": "g",
+        "color": "tone",
+        "alpha": "a",
         "emission": 1,
         "blend": "mix"
       }
@@ -82,28 +222,28 @@
       "role": "trail",
       "start": 0,
       "life": 0.3,
-      "rotation": -125,
+      "rotation": -123,
       "mesh": {
         "shape": "arc",
-        "angle": 72,
-        "inner": 30,
-        "outer": 50,
-        "taper": 0.55,
+        "angle": 106,
+        "inner": 35,
+        "outer": 52,
+        "taper": 0.26,
         "segments": 48
       },
       "scale": {
         "curve": [
           [
             0,
-            0.86
+            0.72
           ],
           [
-            0.45,
-            1.1
+            0.51,
+            1.03
           ],
           [
             1,
-            1.24
+            1.3
           ]
         ],
         "ease": "out"
@@ -115,12 +255,12 @@
             0
           ],
           [
-            0.34,
-            0.58
+            0.28,
+            0.56
           ],
           [
-            0.72,
-            0.42
+            0.62,
+            0.36
           ],
           [
             1,
@@ -131,48 +271,109 @@
       "material": {
         "nodes": [
           {
-            "id": "edge",
-            "op": "mask",
-            "axis": "v",
-            "start": 0,
-            "end": 1,
-            "feather_start": 0.37,
-            "feather_end": 0.37
-          },
-          {
-            "id": "grain",
+            "id": "wobble",
             "op": "noise",
             "scale": [
-              8,
+              7,
               2
             ],
             "octaves": 2,
-            "seed": 9
+            "seed": 317,
+            "speed": [
+              0.7,
+              0
+            ]
           },
           {
-            "id": "veins",
+            "id": "offset",
             "op": "remap",
-            "in": "grain",
+            "in": "wobble",
             "from": [
-              0.18,
-              0.8
+              0,
+              1
             ],
             "to": [
-              0.34,
+              -0.15,
+              0.15
+            ]
+          },
+          {
+            "id": "v",
+            "op": "math",
+            "fn": "add",
+            "a": "uv.y",
+            "b": "offset"
+          },
+          {
+            "id": "warped",
+            "op": "combine",
+            "x": "uv.x",
+            "y": "v"
+          },
+          {
+            "id": "width",
+            "op": "mask",
+            "uv": "warped",
+            "axis": "v",
+            "start": 0.05,
+            "end": 0.95,
+            "feather_start": 0.43,
+            "feather_end": 0.43
+          },
+          {
+            "id": "fibres",
+            "op": "noise",
+            "scale": [
+              5,
+              19
+            ],
+            "octaves": 3,
+            "seed": 320,
+            "speed": [
+              1.2,
+              0
+            ]
+          },
+          {
+            "id": "fibre",
+            "op": "remap",
+            "in": "fibres",
+            "from": [
+              0.1,
+              0.84
+            ],
+            "to": [
+              0.13,
               1
             ]
           },
           {
-            "id": "shape",
+            "id": "body",
             "op": "math",
             "fn": "multiply",
-            "a": "edge",
-            "b": "veins"
+            "a": "width",
+            "b": "fibre"
           },
           {
-            "id": "body",
+            "id": "ends",
+            "op": "mask",
+            "axis": "u",
+            "start": 0,
+            "end": 1,
+            "feather_start": 0.21,
+            "feather_end": 0.3
+          },
+          {
+            "id": "full",
+            "op": "math",
+            "fn": "multiply",
+            "a": "body",
+            "b": "ends"
+          },
+          {
+            "id": "dry",
             "op": "erode",
-            "in": "shape",
+            "in": "full",
             "amount": {
               "curve": [
                 [
@@ -180,40 +381,47 @@
                   0
                 ],
                 [
-                  0.54,
-                  0.015
+                  0.58,
+                  0
                 ],
                 [
-                  0.83,
-                  0.2
+                  0.86,
+                  0.08
                 ],
                 [
                   1,
-                  0.8
+                  0.62
                 ]
               ]
             },
-            "softness": 0.15
+            "softness": 0.18
+          },
+          {
+            "id": "a",
+            "op": "math",
+            "fn": "multiply",
+            "a": "full",
+            "b": "dry"
           },
           {
             "id": "ramp",
             "op": "gradient_map",
-            "in": "edge",
+            "in": "body",
             "gradient": [
               [
                 0,
+                "$dark"
+              ],
+              [
+                0.23,
                 "$secondary"
               ],
               [
-                0.28,
-                "$secondary"
-              ],
-              [
-                0.63,
+                0.55,
                 "$primary"
               ],
               [
-                0.9,
+                0.83,
                 "$accent"
               ],
               [
@@ -224,7 +432,7 @@
           }
         ],
         "color": "ramp",
-        "alpha": "body",
+        "alpha": "a",
         "emission": 1,
         "blend": "mix"
       }
@@ -235,28 +443,28 @@
       "role": "trail",
       "start": 0.035,
       "life": 0.265,
-      "rotation": 54,
+      "rotation": 47,
       "mesh": {
         "shape": "arc",
-        "angle": 88,
-        "inner": 22,
-        "outer": 43,
-        "taper": 0.55,
+        "angle": 121,
+        "inner": 28,
+        "outer": 44,
+        "taper": 0.23,
         "segments": 48
       },
       "scale": {
         "curve": [
           [
             0,
-            0.88
+            0.76
           ],
           [
-            0.5,
-            1.03
+            0.51,
+            1.08
           ],
           [
             1,
-            1.29
+            1.32
           ]
         ],
         "ease": "out"
@@ -268,12 +476,12 @@
             0
           ],
           [
-            0.3,
-            0.62
+            0.28,
+            0.52
           ],
           [
-            0.7,
-            0.42
+            0.62,
+            0.28
           ],
           [
             1,
@@ -284,48 +492,109 @@
       "material": {
         "nodes": [
           {
-            "id": "edge",
-            "op": "mask",
-            "axis": "v",
-            "start": 0,
-            "end": 1,
-            "feather_start": 0.37,
-            "feather_end": 0.37
-          },
-          {
-            "id": "grain",
+            "id": "wobble",
             "op": "noise",
             "scale": [
-              8,
+              7,
               2
             ],
             "octaves": 2,
-            "seed": 39
+            "seed": 334,
+            "speed": [
+              0.7,
+              0
+            ]
           },
           {
-            "id": "veins",
+            "id": "offset",
             "op": "remap",
-            "in": "grain",
+            "in": "wobble",
             "from": [
-              0.18,
-              0.8
+              0,
+              1
             ],
             "to": [
-              0.34,
+              -0.15,
+              0.15
+            ]
+          },
+          {
+            "id": "v",
+            "op": "math",
+            "fn": "add",
+            "a": "uv.y",
+            "b": "offset"
+          },
+          {
+            "id": "warped",
+            "op": "combine",
+            "x": "uv.x",
+            "y": "v"
+          },
+          {
+            "id": "width",
+            "op": "mask",
+            "uv": "warped",
+            "axis": "v",
+            "start": 0.05,
+            "end": 0.95,
+            "feather_start": 0.43,
+            "feather_end": 0.43
+          },
+          {
+            "id": "fibres",
+            "op": "noise",
+            "scale": [
+              5,
+              19
+            ],
+            "octaves": 3,
+            "seed": 337,
+            "speed": [
+              1.2,
+              0
+            ]
+          },
+          {
+            "id": "fibre",
+            "op": "remap",
+            "in": "fibres",
+            "from": [
+              0.1,
+              0.84
+            ],
+            "to": [
+              0.13,
               1
             ]
           },
           {
-            "id": "shape",
+            "id": "body",
             "op": "math",
             "fn": "multiply",
-            "a": "edge",
-            "b": "veins"
+            "a": "width",
+            "b": "fibre"
           },
           {
-            "id": "body",
+            "id": "ends",
+            "op": "mask",
+            "axis": "u",
+            "start": 0,
+            "end": 1,
+            "feather_start": 0.21,
+            "feather_end": 0.3
+          },
+          {
+            "id": "full",
+            "op": "math",
+            "fn": "multiply",
+            "a": "body",
+            "b": "ends"
+          },
+          {
+            "id": "dry",
             "op": "erode",
-            "in": "shape",
+            "in": "full",
             "amount": {
               "curve": [
                 [
@@ -333,40 +602,47 @@
                   0
                 ],
                 [
-                  0.54,
-                  0.015
+                  0.58,
+                  0
                 ],
                 [
-                  0.83,
-                  0.2
+                  0.86,
+                  0.08
                 ],
                 [
                   1,
-                  0.8
+                  0.62
                 ]
               ]
             },
-            "softness": 0.15
+            "softness": 0.18
+          },
+          {
+            "id": "a",
+            "op": "math",
+            "fn": "multiply",
+            "a": "full",
+            "b": "dry"
           },
           {
             "id": "ramp",
             "op": "gradient_map",
-            "in": "edge",
+            "in": "body",
             "gradient": [
               [
                 0,
+                "$dark"
+              ],
+              [
+                0.23,
                 "$secondary"
               ],
               [
-                0.28,
-                "$secondary"
-              ],
-              [
-                0.63,
+                0.55,
                 "$primary"
               ],
               [
-                0.9,
+                0.83,
                 "$accent"
               ],
               [
@@ -377,7 +653,7 @@
           }
         ],
         "color": "ramp",
-        "alpha": "body",
+        "alpha": "a",
         "emission": 1,
         "blend": "mix"
       }
