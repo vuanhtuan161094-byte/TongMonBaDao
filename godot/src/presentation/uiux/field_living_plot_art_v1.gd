@@ -5,6 +5,7 @@ const ROOT := "res://art/uiux/field_living_v1/"
 const PAINT := preload("res://src/presentation/uiux/field_v9_painterly.gd")
 const BED = preload("res://art/uiux/field_living_v1/soil_bed.svg")
 const WORKER = preload("res://src/presentation/p3/at13_worker_visual.gd")
+const AT13_BINDING = preload("res://src/presentation/p3/at13_job_binding.gd")
 const V3_DATA = preload("res://src/simulation/economy/economy_v3_r1_r3.gd")
 static var textures: Dictionary = {}
 var crop_texture: Texture2D
@@ -38,6 +39,20 @@ static func growth_fraction(plot: Dictionary,tick: int) -> float:
         return clampf(1.0-float(until)/float(maxi(1,int(plot.get("r9_growth_ticks",1)))),0.0,1.0)
     return clampf(float(tick-int(plot.get("started_tick",tick)))/float(maxi(1,int(plot.get("finish_tick",tick))-int(plot.get("started_tick",tick)))),0.0,1.0)
 
+# Display the actual paid operation clock separately from botanical maturity.
+# A planting seed stays a seed even as the work bar advances.
+static func progress_fraction(plot: Dictionary,tick: int) -> float:
+    if str(plot.get("status",""))!="growing":
+        return 0.0
+    var phase:=str(plot.get("r9_phase",""))
+    if phase=="v3_special_spent":
+        return 0.0
+    if phase in ["plant","harvest","propagate","v3_project","v3_special_work"]:
+        var start:=int(plot.get("started_tick",tick))
+        var finish:=int(plot.get("finish_tick",tick))
+        return clampf(float(tick-start)/float(maxi(1,finish-start)),0.0,1.0)
+    return growth_fraction(plot,tick)
+
 func bind_plot(state: SimulationState,site: BuildingState,plot: Dictionary) -> void:
     crop_id = str(plot.get("crop_id",""))
     soil = int(site.production_state.get("v3_plot_environment",{}).get(str(plot.get("plot_id","")),{}).get("soil",0))
@@ -50,7 +65,7 @@ func bind_plot(state: SimulationState,site: BuildingState,plot: Dictionary) -> v
         work_phase=str(plot.get("v3_special",{}).get("action",""))
     var actor: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
     var id := str(plot.get("economy_a_wage_job_id",""))
-    worker = occupied and actor != null and actor.hp > 0.0 and actor.injury_level == 0 and actor.region_id == &"sect" and actor.active_pve_encounter_id.is_empty() and phase in ["plant","harvest","propagate","v3_project","v3_special_work"] and state.tick < int(plot.get("finish_tick",-1)) and not state.sect.economy_a_receipts.has("wage:"+id)
+    worker = occupied and AT13_BINDING.ready_worker(actor) and not id.is_empty() and phase in ["plant","harvest","propagate","v3_project","v3_special_work"] and state.tick >= int(plot.get("started_tick",state.tick+1)) and state.tick < int(plot.get("finish_tick",-1)) and not state.sect.economy_a_receipts.has("wage:"+id)
     crop_texture=PAINT.texture_for(crop_id)
     set_process(worker or stage in ["sprout","leaf","mature"])
     queue_redraw()
@@ -63,9 +78,13 @@ func _process(delta: float) -> void:
         return
     elapsed += delta
     redraw_elapsed += delta
-    if redraw_elapsed >= 0.125:
-        redraw_elapsed = fmod(redraw_elapsed,0.125)
-        animation_frame = int(floor(elapsed/0.14))%8
+    var next_frame:=int(floor(elapsed/0.14))%8
+    var work_changed:=worker and next_frame!=animation_frame
+    animation_frame=next_frame
+    var plant_changed:=stage in ["sprout","leaf","mature"] and redraw_elapsed>=0.125
+    if plant_changed:
+        redraw_elapsed=fmod(redraw_elapsed,0.125)
+    if work_changed or plant_changed:
         queue_redraw()
 
 func _draw() -> void:

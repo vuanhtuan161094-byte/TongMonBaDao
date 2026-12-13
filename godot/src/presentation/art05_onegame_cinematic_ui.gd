@@ -1000,7 +1000,7 @@ func _facility_dashboard_metrics() -> void:
             [occupied_label,"%d / %d" % [occupied,capacity],"timer"],
             ["ĐÃ GÁN / CHỜ CHỖ","%d / %d" % [assigned.size(),maxi(0,assigned.size()-active.size())],"worker"],
             ["MẺ HOÀN TẤT",str(int(site.metrics.get("production_batches",0))),"timer"],
-            ["ĐÃ NHẬP KHO",str(int(site.metrics.get("v3_units_produced",0))) if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and system._v3_active(state) else str(int(site.metrics.get("units_produced",0))),"resource"]
+            ["ĐÃ NHẬP KHO",str(_field_v3_delivered_units(site)) if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and system._v3_active(state) else str(int(site.metrics.get("units_produced",0))),"resource"]
         ]
     for entry in rows:
         _facility04_metric(str(entry[0]),str(entry[1]),str(entry[2]))
@@ -1287,7 +1287,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
                 ready += 1
             else:
                 growing += 1
-    _facility_dash_label(parent,"%d Ô ĐANG DÙNG  ·  %d CHỜ THU  ·  %d Ô" % [growing,ready,plots.size()],17)
+    _facility_dash_label(parent,"%d Ô ĐANG DÙNG  ·  %d CHỜ THU  ·  %d TRỐNG" % [growing+ready,ready,maxi(0,plots.size()-growing-ready)],17)
     var system := BuildingSystem.new()
     if system._v3_active(state):
         var qi := system.v3_field_qi(state)
@@ -1356,7 +1356,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
             soil_caption.clip_text = true
         var progress := _facility04_job_fraction(plot) if growing_now and str(plot.get("r9_phase","")) != "v3_special_spent" else 0.0
         if system._v3_active(state):
-            progress = FIELD_LIVING_PLOT_ART.growth_fraction(plot,state.tick)
+            progress = FIELD_LIVING_PLOT_ART.progress_fraction(plot,state.tick)
         _facility04_bar(card,progress)
         var actor: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
         frame.tooltip_text = "%s · %s\n%s" % [crop_name,status,actor.display_name if actor != null else "Không giữ đệ tử"]

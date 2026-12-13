@@ -179,6 +179,12 @@ var camera_tween: Tween
 var focus_marker_tween: Tween
 var zoom_readout: Label
 const FIELD_V9_CROP_ART := preload("res://src/presentation/uiux/field_v9_painterly.gd")
+const FIELD_V9_PLOT_PROGRESS := preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
+# Read-only display cache. The canonical wage delivery receipts survive reload.
+var _field_v3_receipt_state_id:=0
+var _field_v3_receipt_count:=-1
+var _field_v3_receipt_tick:=-1
+var _field_v3_receipt_totals: Dictionary={}
 var field_v9_roof_button: Button
 var native_close_button: Button
 var native_follow_button: Button
@@ -5698,9 +5704,8 @@ func _field_worker_status(disciple: DiscipleState, field: BuildingState) -> Stri
             continue
         var crop_id := StringName(plot.get("crop_id", ""))
         var crop_name := spirit_crop_registry.display_name(crop_id)
-        var quantity := maxi(0, int(plot.get("routine_yield", 0)))
-        var remaining := maxi(0, int(plot.get("finish_tick", state.tick)) - state.tick)
-        return "Chăm luống · %s ×%d · còn %d nhịp" % [crop_name, quantity, remaining]
+        var view:=_field_plot_read(plot)
+        return "%s · %s" % [crop_name,str(view["text"])]
     return SectMapPresentation.action_label(disciple.current_action)
 
 func _add_live_worker_message(text: String) -> void:
@@ -9973,6 +9978,33 @@ func _mining_member_status(disciple: DiscipleState, has_active_slot: bool, mine:
     return _resource_job_member_status(disciple,WorkforceSystem.PROF_MINING,has_active_slot,mine)
 
 # Read only: infrastructure and passive/spent phases are not harvests.
+# One scan for all Field instances per receipt/tick snapshot; never write
+# metrics, grant stock or mix old whole lots with V3 fixed-point units.
+func _field_v3_delivered_units(field: BuildingState) -> int:
+    if state==null or field==null:
+        return 0
+    var state_id:=state.get_instance_id()
+    var receipts: Dictionary=state.sect.economy_a_receipts
+    if _field_v3_receipt_state_id!=state_id or _field_v3_receipt_count!=receipts.size() or _field_v3_receipt_tick!=state.tick:
+        _field_v3_receipt_state_id=state_id
+        _field_v3_receipt_count=receipts.size()
+        _field_v3_receipt_tick=state.tick
+        _field_v3_receipt_totals.clear()
+        for raw in receipts.values():
+            if not raw is Dictionary or str(raw.get("kind",""))!="wage":
+                continue
+            var delivery: Dictionary=raw.get("delivery",{})
+            if str(delivery.get("profession",""))!="herbalism" or int(delivery.get("unit_schema",0))!=3:
+                continue
+            var site_id:=str(delivery.get("site_id",""))
+            if site_id.is_empty():
+                continue
+            var units:=0
+            for amount in delivery.get("outputs_v3",{}).values():
+                units+=maxi(0,int(amount))
+            _field_v3_receipt_totals[site_id]=int(_field_v3_receipt_totals.get(site_id,0))+units
+    return int(_field_v3_receipt_totals.get(str(field.id),0))
+
 func _field_plot_read(plot: Dictionary) -> Dictionary:
     var phase := str(plot.get("r9_phase",""))
     var occupied := StringName(plot.get("status","")) == BuildingSystem.PLOT_GROWING
@@ -9983,6 +10015,7 @@ func _field_plot_read(plot: Dictionary) -> Dictionary:
     var ready := false
     var unit := "lô"
     var special: Dictionary = plot.get("v3_special",{})
+    var harvest_note:=""
     if int(plot.get("v3_field_schema",0)) == 3:
         count *= 100
         unit = "đv"
@@ -10008,6 +10041,10 @@ func _field_plot_read(plot: Dictionary) -> Dictionary:
                 var plan: Dictionary = adapter.special_field_plan(crop,int(special.get("plan_version",1))) if adapter != null else {}
                 count = int(plan.get("yield",0))
                 unit = "đv"
+                var completed:=int(special.get("count",0))
+                var cap:=int(plan.get("cap",0))
+                if cap>1 and phase in ["v3_special_grow","v3_special_ready","v3_special_spent"]:
+                    harvest_note=" · Thu %d/%d" % [completed,cap]
                 match phase:
                     "v3_special_work":
                         var action := str(special.get("action",""))
@@ -10015,8 +10052,11 @@ func _field_plot_read(plot: Dictionary) -> Dictionary:
                         if action != "harvest":
                             count = 0
                     "v3_special_grow":
-                        status = "Sinh trưởng"
-                        eta += maxi(0,int(special.get("remaining",0)))
+                        var remaining:=maxi(0,int(special.get("remaining",0)))
+                        status = "Đợt quả/lá tiếp" if completed>0 else "Sinh trưởng"
+                        if remaining>0 and eta==0:
+                            status="Chờ cấp linh khí"
+                        eta += remaining
                     "v3_special_ready":
                         status = "Chờ thu"
                         ready = true
@@ -10032,7 +10072,7 @@ func _field_plot_read(plot: Dictionary) -> Dictionary:
         label += " · %dp" % eta
     if count > 0:
         label += " · %d %s" % [count,unit]
-    return {"status":status,"text":label,"ready":ready,"remaining":eta,"quantity":count,"unit":unit}
+    return {"status":status,"text":label+harvest_note,"ready":ready,"remaining":eta,"quantity":count,"unit":unit}
 
 func _field_technique_display(id: String) -> String:
     return str({"normal":"Thường","thuc_sinh":"Thúc Sinh","duong_linh":"Dưỡng Linh","phong_thu":"Phong Thu","di_bien":"Dị Biến"}.get(id,id))
@@ -10101,7 +10141,7 @@ func _spirit_field_operation_text() -> String:
         ])
 
     var batches := maxi(int(field.metrics.get("production_batches",0)),0)
-    var units := maxi(int(field.metrics.get("v3_units_produced",0) if buildings._v3_active(state) else field.metrics.get("units_produced",0)),0)
+    var units := _field_v3_delivered_units(field) if buildings._v3_active(state) else maxi(0,int(field.metrics.get("units_produced",0)))
 
     return (
         "LINH ĐIỀN %02d · Lv%d\n"
@@ -11066,6 +11106,8 @@ func _map_worksite_snapshot(building: BuildingState) -> Dictionary:
             return result
         result["detail"] = "Chờ lượt khai thác tiếp" if int(result["received"]) > 0 else ("Đã giao người · chờ lượt đầu" if not assigned.is_empty() else "Chưa phân công")
         return result
+    if building.building_type==BuildingSystem.TYPE_SPIRIT_FIELD and BuildingSystem.new()._v3_active(state):
+        result["received"]=_field_v3_delivered_units(building)
     var plot_data = building.production_state.get("plots",[])
     if not (plot_data is Array):
         result["detail"] = "Chờ đồng bộ ô đất"
@@ -11108,7 +11150,8 @@ func _map_worksite_snapshot(building: BuildingState) -> Dictionary:
         result["display_detail"] = result["detail"]
         result["active"] = str(nearest.get("r9_phase","")) != "v3_special_spent"
         result["waiting"] = bool(view["ready"])
-        result["received"] = int(building.metrics.get("v3_units_produced",0))
+        result["received"] = _field_v3_delivered_units(building)
+        result["progress"] = 100.0*FIELD_V9_PLOT_PROGRESS.progress_fraction(nearest,state.tick)
     return result
 
 func _map_worksite_operation_detail(building: BuildingState) -> String:

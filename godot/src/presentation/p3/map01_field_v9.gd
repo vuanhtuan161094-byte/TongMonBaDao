@@ -208,7 +208,7 @@ func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
                 continue
             occupied[station]=true
         var pos: Array=slot["access"] if station.is_empty() else anchors[station]["position"]
-        actors[worker_id]={"disciple_id":worker_id,"job_id":wage,"building_id":field_id,"profession":"herbalism","mode":"work","source_slot":i,"world":point(space,pos),"plot_id":id,"station":station,"inside":not station.is_empty(),"visual_only":false,"binding":"FIELD_V9_ACTUAL_JOB","activity":action if not action.is_empty() else phase}
+        actors[worker_id]={"disciple_id":worker_id,"job_id":wage,"building_id":field_id,"profession":"herbalism","mode":"work","source_slot":i,"world":point(space,pos),"plot_id":id,"station":station,"inside":not station.is_empty(),"visual_only":false,"binding":"FIELD_V9_ACTUAL_JOB","activity":action if not action.is_empty() else ("qi_branch" if phase=="v3_project" and bool(plot.get("v3_project",{}).get("branch",false)) else phase)}
     # Only genuine healthy, local, unassigned idle members of the herbalism
     # crew. Stable allocation, no fabricated job/worker or walking route.
     var idle_slots: Array=[]
@@ -253,4 +253,4 @@ func activity_label(key: String) -> String:
         if activity.begins_with("rest"):
             return "Nghỉ ngơi"
         return "Sinh hoạt"
-    return str({"propagate":"Nhân giống","nursery":"Nhân giống","survey":"Khảo giống","plant":"Gieo trồng","harvest":"Thu hoạch","rejuvenate":"Tái sinh","v3_project":"Cải tạo đất"}.get(activity,"Linh Điền"))
+    return str({"propagate":"Nhân giống","nursery":"Nhân giống","survey":"Khảo giống","plant":"Gieo trồng","harvest":"Thu hoạch","rejuvenate":"Tái sinh","v3_project":"Cải tạo đất","qi_branch":"Mở linh khí"}.get(activity,"Linh Điền"))

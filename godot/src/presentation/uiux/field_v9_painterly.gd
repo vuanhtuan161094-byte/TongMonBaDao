@@ -80,12 +80,16 @@ static func stage_for(plot: Dictionary, fraction: float) -> String:
     if phase=="propagate":
         return "nursery"
     if phase=="v3_special_work":
-        return str({"survey":"soil","nursery":"nursery","plant":"seed","harvest":"mature","rejuvenate":"sprout"}.get(str(plot.get("v3_special",{}).get("action","")),"soil"))
+        return str({"survey":"soil","nursery":"nursery","plant":"seed","harvest":"mature","rejuvenate":"spent"}.get(str(plot.get("v3_special",{}).get("action","")),"soil"))
     if phase=="plant":
         return "seed"
     if phase=="v3_special_spent":
         return "spent"
     if phase in ["ready","harvest","v3_special_ready"]:
+        return "mature"
+    # A perennial's subsequent fruit/leaf interval is not a new seedling.
+    # Keep its mature silhouette until the paid rejuvenation completes.
+    if phase=="v3_special_grow" and int(plot.get("v3_special",{}).get("count",0))>0:
         return "mature"
     return "sprout" if fraction<0.34 else ("leaf" if fraction<0.80 else "mature")
 
@@ -110,13 +114,13 @@ static func is_large_root(crop: String) -> bool:
 
 static func arrangement(crop: String, stage: String) -> Vector2i:
     if is_tree(crop):
-        return Vector2i(2,2) if stage=="mature" else Vector2i(2,1)
+        return Vector2i(2,2) if stage in ["mature","spent"] else Vector2i(2,1)
     if is_large_root(crop):
-        return Vector2i(4,3) if stage in ["leaf","mature"] else Vector2i(3,2)
+        return Vector2i(4,3) if stage in ["leaf","mature","spent"] else Vector2i(3,2)
     return Vector2i(5,4) if stage in ["leaf","mature"] else (Vector2i(4,3) if stage=="sprout" else Vector2i(3,3))
 
 static func map_width(crop: String,stage: String) -> float:
-    var width:=float({"seed":13,"nursery":17,"sprout":24,"leaf":34,"mature":43,"spent":20}.get(stage,24))
+    var width:=float({"seed":13,"nursery":17,"sprout":24,"leaf":34,"mature":43,"spent":43}.get(stage,24))
     if is_tree(crop):
         width*=1.9
     elif is_large_root(crop):

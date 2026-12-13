@@ -814,6 +814,31 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             delivered_units+=maxi(0,int(amount))
     if delivered_units<=0:
         return _fail("V3 native source has no persisted same-site harvest receipt.")
+    # Production UI must display precisely the same persisted output after
+    # the existing cold-load path; the check is against independent receipts.
+    if int(screen.call("_field_v3_delivered_units",field))!=delivered_units:
+        return _fail("V3 Field UI delivery counter differs from persisted receipts.")
+    var worksite_view: Dictionary=screen.call("_map_worksite_snapshot",field)
+    if int(worksite_view.get("received",-1))!=delivered_units:
+        return _fail("V3 MAP01 worksite delivery counter differs from persisted receipts.")
+    # Isolated phase-mapping cases only: no fabricated production or fixtures.
+    var phase_art=preload("res://src/presentation/uiux/field_v9_painterly.gd")
+    var phase_progress=preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
+    var interval: Dictionary={"status":"growing","r9_phase":"v3_special_grow","crop_id":"thanh_linh_qua","v3_special":{"count":1,"remaining":8}}
+    if phase_art.stage_for(interval,0.0)!="mature":
+        return _fail("V3 perennial became a seedling during repeat harvest interval.")
+    interval["v3_special"]={"count":0,"remaining":8}
+    if phase_art.stage_for(interval,0.0)!="sprout":
+        return _fail("V3 first maturity must keep early growth stage.")
+    interval["r9_phase"]="v3_special_work"
+    interval["v3_special"]={"action":"rejuvenate"}
+    interval["started_tick"]=10
+    interval["finish_tick"]=14
+    if phase_art.stage_for(interval,0.0)!="spent" or not is_equal_approx(phase_progress.progress_fraction(interval,12),0.5):
+        return _fail("V3 paid rejuvenation must display spent plant and actual work progress.")
+    interval["r9_phase"]="v3_special_spent"
+    if phase_progress.progress_fraction(interval,14)!=0.0:
+        return _fail("V3 spent plant must not show ongoing growth progress.")
     for timer_name in ["runtime_poll_timer","autosave_timer"]:
         var timer := screen.get(timer_name) as Timer
         if timer != null:
