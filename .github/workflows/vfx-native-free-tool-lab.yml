@@ -97,7 +97,7 @@ jobs:
           RUN apt-get update -qq && apt-get install -y --no-install-recommends bash ca-certificates coreutils libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libegl1 libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers libasound2t64 libpulse0 libfontconfig1 libfreetype6 fonts-dejavu-core libudev1 libdbus-1-3 libxkbcommon0 xvfb xauth ffmpeg python3 python3-pil && rm -rf /var/lib/apt/lists/*
           EOF
           docker build -t tmb-vfx-native-lab:local "$D"
-          docker image inspect ubuntu:24.04 --format '{{json .RepoDigests}}' >> "$RUNNER_TEMP/native-lab-output/provenance.txt"
+          docker image inspect tmb-vfx-native-lab:local --format 'LAB_IMAGE_ID={{.Id}}' >> "$RUNNER_TEMP/native-lab-output/provenance.txt"
       - name: Run actual tool in disposable network-disabled container
         shell: bash
         env:
