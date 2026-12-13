@@ -23,6 +23,9 @@ func _run() -> void:
         return
     _cleanup()
     var field_source := OS.get_environment("TMB_FIELD_VISUAL_SOURCE")
+    var mine_source:=OS.get_environment("TMB_MINING_VISUAL_SOURCE")
+    if not mine_source.is_empty():
+        field_source=mine_source
     if not field_source.is_empty():
         if not FileAccess.file_exists(field_source):
             _fail("Exact isolated field transaction source missing.")
@@ -64,7 +67,10 @@ func _run() -> void:
     if not field_source.is_empty():
         var tag:=field_source.get_file().get_basename()
         var extras:=["harvest_leaf","harvest_root","harvest_grain","nursery","survey","soil","qi_branch","rejuvenate"]
-        if tag in extras:
+        if not mine_source.is_empty():
+            if not await _capture_mining_living(out,state,mine_source):
+                return
+        elif tag in extras:
             if not await _capture_field_occupation(out,state,tag):
                 return
         elif not await _capture_field_v3(out,state):
@@ -73,7 +79,7 @@ func _run() -> void:
         screen.queue_free()
         await process_frame
         _cleanup()
-        print("V3 FIELD NATIVE CAPTURE PASS")
+        print("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS")
         quit(0)
         return
     # Owner-approved full-data UI fixture: never exported or used as an
@@ -1044,6 +1050,105 @@ func _capture_field_occupation(out: String,state: SimulationState,profile: Strin
     receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"snapshot_sha":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"profile":profile,"actor_id":actor_id,"job_id":job_id,"body_source":motion.body_source(profile),"indoor_station":str(binding.get("station","")) if indoor else "","roof_occlusion_verified":indoor,"map_frames":map_frames,"overview_frames":overview_frames,"overview":art_rows,"map_plants":iso.field_v9.plants,"state_unchanged":true,"source_fixture":true,"earned_progression":false,"scope":"real paid admission in controlled fixture; not earned level journey"}, "  "))
     receipt.close()
     print("FIELD PAID OCCUPATION PASS ",profile," job=",job_id," map=",map_frames," overview=",overview_frames)
+    return true
+
+# KK07: one exact existing paid job, same Save and native MAP01/PA01.
+func _capture_mining_living(out: String,state: SimulationState,source: String) -> bool:
+    for timer_name in ["runtime_poll_timer","autosave_timer"]:
+        var timer:=screen.get(timer_name) as Timer
+        if timer!=null:
+            timer.stop()
+    var before:=JSON.stringify(state.to_dict())
+    var mine:=BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_MINE)
+    if mine==null:
+        return _fail("KK actual primary mine missing.")
+    var jobs: Dictionary=preload("res://src/presentation/p3/at13_job_binding.gd").build_index(state)
+    var worker_id: String=""
+    for id in jobs:
+        if bool(jobs[id].get("mine_paid_job",false)) and str(jobs[id].get("building_id",""))==str(mine.id):
+            worker_id=str(id)
+            break
+    if worker_id.is_empty():
+        return _fail("KK paid mining job missing.")
+    var job: Dictionary=jobs[worker_id]
+    var job_id:=str(job["job_id"])
+    screen.call("_open_player_building",SectMapPresentation.DEST_MINE)
+    for i in range(8):
+        await process_frame
+    var entry:=screen.find_child("MiningRoomEntry",true,false) as Button
+    if entry==null or not entry.is_visible_in_tree() or entry.disabled:
+        return _fail("KK player entry missing.")
+    if not await _capture(out.path_join("00_mine_overview.png")):
+        return false
+    await _v9_click_roof(entry)
+    for i in range(6):
+        await process_frame
+    var room:=screen.find_child("MiningLivingRoom",true,false) as Control
+    if room==null or not room.is_visible_in_tree():
+        return _fail("KK room not visible after real input.")
+    var canvas:=room.find_child("MiningRoomCanvas",true,false) as Control
+    if canvas==null:
+        return _fail("KK actual room canvas absent.")
+    var evidence: Dictionary=canvas.call("evidence")
+    if str(evidence.get("site_id",""))!=str(mine.id) or str(evidence.get("rows",{}).get(worker_id,{}).get("job_id",""))!=job_id or str(evidence.get("rows",{}).get(worker_id,{}).get("resource_id",""))!=str(job["resource_id"]):
+        return _fail("KK room does not bind exact paid worker/ore.")
+    if not await _capture(out.path_join("01_mine_room.png")):
+        return false
+    var zoom:=room.find_child("MiningRoomZoom",true,false) as Button
+    if zoom==null or zoom.disabled:
+        return _fail("KK zoom control missing.")
+    await _v9_click_roof(zoom)
+    for i in range(4):
+        await process_frame
+    if not is_equal_approx(float(canvas.call("evidence")["zoom"]),2.4):
+        return _fail("KK room zoom did not reach 240%.")
+    var seen_room: Array[int]=[]
+    var deadline:=Time.get_ticks_msec()+12000
+    while seen_room.size()<8 and Time.get_ticks_msec()<deadline:
+        await process_frame
+        await RenderingServer.frame_post_draw
+        var proof: Dictionary=canvas.call("evidence")
+        var frame_no:=int(proof.get("frames",{}).get(worker_id,-1))
+        if frame_no<0 or frame_no>7 or frame_no in seen_room:
+            continue
+        if root.get_texture().get_image().save_png(out.path_join("room_frame_%02d.png"%frame_no))!=OK:
+            return _fail("KK room frame save failed.")
+        seen_room.append(frame_no)
+    if seen_room.size()!=8:
+        return _fail("KK all eight live room cels not observed "+str(seen_room))
+    var map_button:=room.find_child("MiningRoomMap",true,false) as Button
+    if map_button==null or map_button.disabled:
+        return _fail("KK primary paid job has no certified map binding.")
+    await _v9_click_roof(map_button)
+    await create_timer(0.45).timeout
+    for i in range(12):
+        await process_frame
+    var map_layer:=screen.get("map_layer") as Control
+    var actor:=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+    if map_layer==null or absf(map_layer.scale.x-2.4)>0.01 or actor==null or not actor.is_visible_in_tree() or not bool(screen.get("imperial_actor_valid").get(worker_id,false)):
+        return _fail("KK actual MAP01 worker/240% unavailable.")
+    var visual:=actor.get_node_or_null("AT13WorkerVisual")
+    if visual==null or str(visual.get("mine_job_id"))!=job_id:
+        return _fail("KK native actor lost exact paid animation identity.")
+    var seen_map: Array[int]=[]
+    deadline=Time.get_ticks_msec()+12000
+    while seen_map.size()<8 and Time.get_ticks_msec()<deadline:
+        await process_frame
+        await RenderingServer.frame_post_draw
+        var frame_no:=int(visual.get("frame"))
+        if frame_no<0 or frame_no>7 or frame_no in seen_map:
+            continue
+        if root.get_texture().get_image().save_png(out.path_join("map_frame_%02d.png"%frame_no))!=OK:
+            return _fail("KK map frame save failed.")
+        seen_map.append(frame_no)
+    if seen_map.size()!=8 or JSON.stringify(state.to_dict())!=before:
+        return _fail("KK all eight native cels or unchanged state failed.")
+    var receipt:=FileAccess.open(out.path_join("mining_living_receipt.json"),FileAccess.WRITE)
+    if receipt==null:
+        return _fail("KK receipt missing.")
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"PA01 illustrative floor stations","physical_map":"existing certified R1 source slot"}, "  "))
+    receipt.close()
+    print("KK LIVING MINING PAID MAP AND ROOM PASS ",worker_id," ",job_id)
     return true
 
 func _capture_field_v3(out: String,state: SimulationState) -> bool:

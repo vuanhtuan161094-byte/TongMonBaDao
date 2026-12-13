@@ -122,12 +122,15 @@ static func build_index(state: SimulationState) -> Dictionary:
             if not kind.is_empty():
                 result[str(raw.get("worker_id",""))] = row(kind,"work",str(site.id),outside)
                 result[str(raw.get("worker_id",""))]["job_id"] = str(raw.get("job_id",""))
+                if kind=="mining":
+                    result[str(raw.get("worker_id",""))]["mine_paid_job"]=true
+                    result[str(raw.get("worker_id",""))]["resource_id"]=str(raw.get("resource_id",""))
     for worker in state.disciples.values():
         if not (worker is DiscipleState) or not ready_worker(worker):
             continue
         var id := str(worker.id)
         # Do not erase an exact paid Field job with legacy cycle presentation.
-        if result.has(id) and not str(result[id].get("field_work_profile","")).is_empty():
+        if result.has(id) and (not str(result[id].get("field_work_profile","")).is_empty() or bool(result[id].get("mine_paid_job",false))):
             continue
         var cycle: Dictionary = worker.work_cycle_state
         var kind := str(cycle.get("profession_id",cycle.get("profession","")))

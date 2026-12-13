@@ -156,6 +156,10 @@ func _v3_actual_transaction_fixture() -> bool:
     if not _check(bool(mined.get("ok",false)) and int(job.get("v3_output_units",0)) == 300 and int(job.get("labor_contract",{}).get("seconds",0)) == 25,"V3 Mine admission exact source: "+str(mined)):
         return false
     var mine_id := str(job["job_id"])
+    var mine_visual_dir:=OS.get_environment("TMB_MINING_VISUAL_DIR")
+    if not mine_visual_dir.is_empty():
+        if not _check(DirAccess.make_dir_recursive_absolute(mine_visual_dir)==OK and SaveService.new().save_to_path(state,mine_visual_dir.path_join("mine.json"))==OK,"KK actual admitted Mine visual snapshot"):
+            return false
     state.tick = int(job["finish_tick"])
     buildings._process_resource_timers(state,mine)
     var mine_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+mine_id,{})

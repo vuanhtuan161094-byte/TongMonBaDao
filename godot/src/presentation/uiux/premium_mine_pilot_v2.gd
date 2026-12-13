@@ -9,11 +9,17 @@ const QUALITY = preload("res://src/presentation/uiux/sect_quality_visual_v1.gd")
 const ITEM_ART = preload("res://src/presentation/uiux/sect_item_visual_v1.gd")
 const FLOOR_POINTS := [Vector2(0.23,0.81),Vector2(0.37,0.76),Vector2(0.53,0.90),Vector2(0.68,0.79),Vector2(0.83,0.87)]
 const SPRITE_CELL := 256.0
-const WORK_MS := 140.0 # same existing AT13 mining work atlas
+const MOTION := preload("res://src/presentation/uiux/mining_work_motion.gd")
 static var _card_theme: Theme
 static var _room_texture: Texture2D
 var _work_texture: Texture2D
 var _active_ids: Array[String] = []
+var _active_rows: Dictionary={}
+var _frames: Dictionary={}
+var page:=0
+var focus_id: String=""
+var room_zoom:=1.0
+var detailed:=false
 var _caption: Label
 var _elapsed := 0.0
 var _frame := 0
@@ -107,54 +113,91 @@ func sync_jobs(state: SimulationState, site: BuildingState) -> void:
         _frame = 0
         _site_key = key
     _active_ids.clear()
+    _active_rows.clear()
     if state != null and site != null and site.building_type == BuildingSystem.TYPE_MINE and site.status == BuildingSystem.STATUS_ACTIVE:
         for raw in BuildingSystem.new().resource_timer_jobs(site):
             if raw is Dictionary and JOB_BINDING.live_job(state,site,raw):
                 var id := str(raw.get("worker_id",""))
                 if not _active_ids.has(id):
                     _active_ids.append(id)
+                    var worker: DiscipleState=state.disciples.get(StringName(id))
+                    _active_rows[id]={"worker_id":id,"name":worker.display_name if worker!=null else id,"job_id":str(raw.get("job_id","")),"resource_id":str(raw.get("resource_id","")),"amount":MOTION.amount_text(raw),"remaining":maxi(0,int(raw.get("finish_tick",state.tick))-state.tick),"progress":clampf(float(state.tick-int(raw.get("started_tick",state.tick)))/float(maxi(1,int(raw.get("finish_tick",state.tick))-int(raw.get("started_tick",state.tick)))),0.0,1.0)}
     _active_ids.sort()
+    page=clampi(page,0,maxi(0,ceili(float(_active_ids.size())/float(FLOOR_POINTS.size()))-1))
+    if focus_id not in _active_ids:
+        focus_id=""
+        room_zoom=1.0
     _work_texture = WORKER_ART.texture_for("01_khai_khoang","work") if not _active_ids.is_empty() else null
     if _work_texture != null and (_work_texture.get_width() < 1024 or _work_texture.get_height() < 512):
         _work_texture = null
     var shown := mini(FLOOR_POINTS.size(),_active_ids.size()) if _work_texture != null else 0
     if _caption != null:
-        _caption.text = "%d mẻ đang chạy · minh họa %d vị trí" % [_active_ids.size(),shown] if shown > 0 else ("%d mẻ đang chạy · chưa có sprite" % _active_ids.size() if not _active_ids.is_empty() else "Chưa có mẻ khai thác đang chạy")
+        _caption.text = "%d mẻ thật · %d vị trí hiển thị" % [_active_ids.size(),shown] if shown > 0 else ("%d mẻ đang chạy · chưa có sprite" % _active_ids.size() if not _active_ids.is_empty() else "Chưa có mẻ khai thác đang chạy")
     _sync_processing()
     queue_redraw()
 
 func _sync_processing() -> void:
     set_process(is_visible_in_tree() and _work_texture != null and not _active_ids.is_empty())
 
-func _process(delta: float) -> void:
-    if not QUALITY.effects_enabled or QUALITY.reduced_motion:
-        if _frame != 0:
-            _frame = 0
-            queue_redraw()
-        return
-    _elapsed = fmod(_elapsed+delta*1000.0,WORK_MS*8.0)
-    var next := int(floor(_elapsed/WORK_MS)) % 8
-    if next != _frame:
-        _frame = next
+func visible_ids() -> Array[String]:
+    var result: Array[String]=[]
+    var start:=page*FLOOR_POINTS.size()
+    for i in range(start,mini(start+FLOOR_POINTS.size(),_active_ids.size())):
+        result.append(_active_ids[i])
+    return result
+
+func select_view(index: int,selected: String,zoom_value: float) -> void:
+    page=clampi(index,0,maxi(0,ceili(float(_active_ids.size())/float(FLOOR_POINTS.size()))-1))
+    focus_id=selected if selected in visible_ids() else ""
+    room_zoom=clampf(zoom_value,1.0,2.4) if not focus_id.is_empty() else 1.0
+    queue_redraw()
+
+func evidence() -> Dictionary:
+    return {"site_id":_site_key,"active_ids":_active_ids.duplicate(),"visible_ids":visible_ids(),"rows":_active_rows.duplicate(true),"frames":_frames.duplicate(),"zoom":room_zoom,"focus_id":focus_id,"page":page,"art_source":SOURCE_PATH,"scope":"PA01 selected-site illustration; not physical MAP01 geometry"}
+
+func _process(_delta: float) -> void:
+    var next: Dictionary={}
+    var now:=Time.get_ticks_msec()
+    for id in visible_ids():
+        next[id]=MOTION.frame_for_job(str(_active_rows[id]["job_id"]),now)
+    _frame=int(next.get(_active_ids[0],0)) if not _active_ids.is_empty() else 0
+    if next!=_frames:
+        _frames=next
         queue_redraw()
 
 func _draw() -> void:
-    var art := room_texture()
-    var area := _room_rect()
-    if art == null or area.size.x < 4.0:
+    var art:=room_texture()
+    var area:=_room_rect()
+    if art==null or area.size.x<4.0:
         return
+    var ids:=visible_ids()
+    var focused:=ids.find(focus_id)
+    var zoom_value:=room_zoom if focused>=0 else 1.0
+    # Crop around the chosen real job's illustrative floor position. The
+    # containing Control clips the zoom; no additional world or fake route.
+    var focus:=area.get_center()
+    if focused>=0:
+        focus=area.position+Vector2(FLOOR_POINTS[focused])*area.size-Vector2(0,area.size.x*0.075)
+    var shift:=area.get_center()-focus*zoom_value if zoom_value>1.0 else Vector2.ZERO
+    draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
     draw_texture_rect(art,area,false)
+    if _work_texture!=null:
+        for i in range(ids.size()):
+            var id:=ids[i]
+            var normalized_foot: Vector2=FLOOR_POINTS[i]
+            var foot: Vector2=area.position+normalized_foot*area.size
+            var extent:=area.size.x*0.125
+            var current:=int(_frames.get(id,MOTION.frame_for_job(str(_active_rows[id]["job_id"]),Time.get_ticks_msec())))
+            var pivot:=MOTION.PIVOT*(extent/MOTION.CELL)
+            draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
+            draw_texture_rect_region(_work_texture,Rect2(foot-pivot,Vector2.ONE*extent),MOTION.source_rect(current))
+            if detailed:
+                var font:=get_theme_default_font()
+                var name:=str(_active_rows[id]["name"])
+                var text_width:=minf(160.0,font.get_string_size(name,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+12.0)
+                var tag:=Rect2(foot+Vector2(-text_width*0.5,3),Vector2(text_width,19))
+                draw_rect(tag,Color("102523e8"))
+                draw_rect(tag,Color("c7ab6c"),false,0.7)
+                draw_string(font,tag.position+Vector2(6,13),name,HORIZONTAL_ALIGNMENT_LEFT,text_width-12.0,12,Color("f2e8d0"))
+    draw_set_transform(Vector2.ZERO)
     draw_rect(area,Color("c5a261"),false,1.0)
-    if _work_texture == null:
-        return
-    # Render only actual admitted, unblocked jobs; illustrative worksite
-    # positions and profession sprite, not identity-specific physical NPCs.
-    # All other worker IDs, portraits and jobs remain in the real list.
-    for i in range(mini(FLOOR_POINTS.size(),_active_ids.size())):
-        var normalized_foot: Vector2 = FLOOR_POINTS[i]
-        var foot: Vector2 = area.position+normalized_foot*area.size
-        var extent := area.size.x*0.125
-        var current := (_frame+i*2)%8 if QUALITY.effects_enabled and not QUALITY.reduced_motion else 0
-        var src := Rect2(Vector2(current%4,int(current/4))*SPRITE_CELL,Vector2.ONE*SPRITE_CELL)
-        var pivot := Vector2(128.0,236.0)*(extent/SPRITE_CELL)
-        draw_texture_rect_region(_work_texture,Rect2(foot-pivot,Vector2.ONE*extent),src)

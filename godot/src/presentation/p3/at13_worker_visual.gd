@@ -7,6 +7,7 @@ const CELL := 256
 const PIVOT := Vector2(128,236)
 const NODE_NAME := "AT13WorkerVisual"
 const FIELD_MOTION := preload("res://src/presentation/uiux/field_work_motion.gd")
+const MINE_MOTION := preload("res://src/presentation/uiux/mining_work_motion.gd")
 static var cache: Dictionary = {}
 var job := ""
 var mode := ""
@@ -20,6 +21,7 @@ var t_ms := 0.0
 var frame := 0
 var field_profile := ""
 var field_job_id := ""
+var mine_job_id := ""
 var field_face_left := false
 var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
@@ -68,11 +70,15 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
     if next_profile not in FIELD_MOTION.ROWS:
         next_profile=""
     var next_field_job:=str(row.get("job_id","")) if not next_profile.is_empty() else ""
-    if job != next_job or mode != next_mode or field_profile!=next_profile or field_job_id!=next_field_job:
+    var next_mine_job:=str(row.get("job_id","")) if next_job=="01_khai_khoang" and next_mode=="work" and bool(row.get("mine_paid_job",false)) else ""
+    if job != next_job or mode != next_mode or field_profile!=next_profile or field_job_id!=next_field_job or mine_job_id!=next_mine_job:
         t_ms = 0.0
         frame = 0
     field_profile=next_profile
     field_job_id=next_field_job
+    mine_job_id=next_mine_job
+    if not mine_job_id.is_empty():
+        frame=MINE_MOTION.frame_for_job(mine_job_id,Time.get_ticks_msec())
     field_face_left=bool(row.get("field_face_left",false))
     if not field_profile.is_empty():
         frame=FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec())
@@ -119,7 +125,10 @@ func _process(delta: float) -> void:
     t_ms = fmod(t_ms + delta*1000.0, cycle_ms)
     var next := 0
     if mode == "work":
-        next = FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec()) if not field_profile.is_empty() else int(floor(t_ms / work_ms)) % 8
+        if not mine_job_id.is_empty():
+            next=MINE_MOTION.frame_for_job(mine_job_id,Time.get_ticks_msec())
+        else:
+            next = FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec()) if not field_profile.is_empty() else int(floor(t_ms / work_ms)) % 8
     elif has_walk and moving and mode in ["move","carry"]:
         var u := fmod(t_ms,720.0)
         if job == "01_khai_khoang":

@@ -4,6 +4,7 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
 const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const PREMIUM_MINE_PILOT = preload("res://src/presentation/uiux/premium_mine_pilot_v2.gd")
+const MINING_ROOM = preload("res://src/presentation/uiux/mining_living_room_v1.gd")
 const FIELD_LIVING_PLOT_ART = preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
 const FIELD_V9_PAINT = preload("res://src/presentation/uiux/field_v9_painterly.gd")
 const IMPERIAL_UI02_LIVE = preload("res://src/presentation/uiux/imperial_ui02_live_bindings.gd")
@@ -1678,10 +1679,32 @@ func _premium_mine_sync() -> void:
         return
     var pilot := stage.get_node_or_null("PremiumMinePilot") as Control
     var active := selected_building == SectMapPresentation.DEST_MINE and PREMIUM_MINE_PILOT.room_texture() != null
+    var open_room:=building_operation_panel.get_node_or_null("MiningLivingRoom") as Control
+    var entry:=building_operation_panel.get_node_or_null("MiningRoomEntry") as Button
     if not active:
         if pilot != null:
             pilot.hide()
+        if entry!=null:
+            entry.hide()
+        if open_room!=null:
+            _mining_close_room()
         return
+    if entry==null:
+        entry=Button.new()
+        entry.name="MiningRoomEntry"
+        entry.text="Vào mỏ  ·  Xem thợ"
+        entry.add_theme_font_size_override("font_size",16)
+        entry.pressed.connect(_mining_open_room)
+        building_operation_panel.add_child(entry)
+    entry.position=Vector2(24,492)
+    entry.size=Vector2(416,29)
+    IMPERIAL_UI02.skin_navigation(entry,true)
+    entry.show()
+    var caption:=building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
+    if caption!=null:
+        caption.hide()
+    if open_room!=null:
+        open_room.call("sync_site",state,_facility_dashboard_site(),iso_world.imperial_living_bindings if _native_map_active() else {})
     if pilot == null:
         pilot = PREMIUM_MINE_PILOT.new()
         pilot.name = "PremiumMinePilot"
@@ -1705,6 +1728,48 @@ func _premium_mine_sync() -> void:
         var trim := IMPERIAL_UI02._style("ui/jade_panel",Vector4(34,60,34,35),Vector4(7,7,7,7))
         if trim != null:
             frame.add_theme_stylebox_override("panel",trim)
+
+# Same existing management scene: no new Save, scheduler, building or map.
+func _mining_open_room() -> void:
+    if selected_building!=SectMapPresentation.DEST_MINE or not _building_operation_is_open() or _facility_dashboard_site()==null:
+        return
+    var existing:=building_operation_panel.get_node_or_null("MiningLivingRoom") as Control
+    if existing!=null:
+        return
+    var room:=MINING_ROOM.new()
+    building_operation_panel.add_child(room)
+    room.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    room.back_requested.connect(_mining_close_room)
+    room.map_requested.connect(_mining_focus_worker)
+    room.sync_site(state,_facility_dashboard_site(),iso_world.imperial_living_bindings if _native_map_active() else {})
+
+func _mining_close_room() -> void:
+    if building_operation_panel==null:
+        return
+    var room:=building_operation_panel.get_node_or_null("MiningLivingRoom")
+    if room!=null:
+        building_operation_panel.remove_child(room)
+        room.queue_free()
+
+func _hide_building_operation_panel() -> void:
+    _mining_close_room()
+    super._hide_building_operation_panel()
+
+func _mining_focus_worker(worker_id: String) -> void:
+    if not _native_map_active() or state==null:
+        return
+    var job: Dictionary=AT13_BINDING.build_index(state).get(worker_id,{})
+    var target: Dictionary=iso_world.imperial_living_bindings.get(worker_id,{})
+    var worker: DiscipleState=state.disciples.get(StringName(worker_id))
+    if worker==null or not bool(job.get("mine_paid_job",false)) or str(target.get("job_id",""))!=str(job.get("job_id","")) or str(target.get("building_id",""))!=str(job.get("building_id","")) or not target.has("world"):
+        return
+    var foot: Vector2=target["world"]
+    _close_building_operation_panel(true)
+    _set_focus_target(foot,&"disciple",StringName(worker_id),worker.display_name,false)
+    native_close_ids.assign([worker_id])
+    native_close_kind="mining_work"
+    var zoom_value:=SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM
+    _apply_camera(zoom_value,SectMapCamera.VIEW_RECT.get_center()-(foot-Vector2(0,38))*zoom_value,true)
 
 func _facility04_sync_fx() -> void:
     var stage := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control

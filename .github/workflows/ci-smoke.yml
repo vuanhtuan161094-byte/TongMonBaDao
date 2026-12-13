@@ -143,9 +143,10 @@ jobs:
         env:
           TMB_FIELD_VISUAL_DIR: ${{ contains(github.event.head_commit.message, '[field-visual]') && format('{0}/field-transaction-snapshots', runner.temp) || '' }}
           TMB_FIELD_FULL_OCCUPATION: ${{ contains(github.event.head_commit.message, '[field-occupation]') && '1' || '0' }}
+          TMB_MINING_VISUAL_DIR: ${{ contains(github.event.head_commit.message, '[mining-visual]') && format('{0}/mining-transaction-snapshots', runner.temp) || '' }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
       - name: Reuse exact R1 runtime modules for explicit Field capture
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]')) }}
         uses: actions/download-artifact@v4
         with:
           name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
@@ -153,7 +154,7 @@ jobs:
           github-token: ${{ github.token }}
           path: godot/art/map01/imperial
       - name: Reuse exact R1 native source for explicit Field capture
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]')) }}
         uses: actions/download-artifact@v4
         with:
           name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
@@ -161,7 +162,7 @@ jobs:
           github-token: ${{ github.token }}
           path: godot/art/map01/imperial_native
       - name: Reuse exact R1 completed living source for explicit Field capture
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]')) }}
         uses: actions/download-artifact@v4
         with:
           name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
@@ -169,7 +170,7 @@ jobs:
           github-token: ${{ github.token }}
           path: godot/art/map01/imperial_native/living
       - name: Reuse exact CI291 evaluated routes for explicit Field capture
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]')) }}
         uses: actions/download-artifact@v4
         with:
           name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
@@ -241,6 +242,36 @@ jobs:
         with:
           name: field-visual-evidence-${{ github.sha }}
           path: ${{ runner.temp }}/field-visual-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Explicit KK living mining native acceptance
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-visual]') }}
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 python3-pil ffmpeg
+          echo "84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901  godot/art/map01/imperial_native/living/complete_manifest.json" | sha256sum -c -
+          echo "5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1  $RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" | sha256sum -c -
+          cp "$RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" godot/art/map01/imperial_native/living/evaluated_routes.json
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial_native --verify --native-world
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial --verify
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          OUT="$RUNNER_TEMP/mining-visual-evidence"
+          mkdir -p "$OUT"
+          test -s "$RUNNER_TEMP/mining-transaction-snapshots/mine.json"
+          DATA="$(mktemp -d "$RUNNER_TEMP/mining-gui.XXXXXX")"
+          XDG_DATA_HOME="$DATA" TMB_MINING_VISUAL_SOURCE="$RUNNER_TEMP/mining-transaction-snapshots/mine.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 150s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
+          test -s "$OUT/mining_living_receipt.json"
+          for view in room map; do
+            ffmpeg -hide_banner -loglevel error -framerate 6 -i "$OUT/${view}_frame_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/${view}_work_cycle.mp4"
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-visual]') }}
+        with:
+          name: mining-visual-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/mining-visual-evidence/
           if-no-files-found: warn
           retention-days: 14
       - name: Explicit Imperial native spatial numerical contract
