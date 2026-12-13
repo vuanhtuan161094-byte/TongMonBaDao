@@ -249,6 +249,43 @@
               "repository_binary_uploaded": false
             },
             "limitations": "Spectral material derived from original Jian, not a newly painted master. Original AS48 four front cels. Native isolated visual fixture only. No commercial-quality or owner approval, no live PvE, no performance or all-facing certification."
+          },
+          "spectral_studio": {
+            "status": "OPEN_VISUAL_REVIEW",
+            "candidate": "Premium Spectral Sword R2",
+            "owner_scope": "2026-12-14: one spectral sword, all layer stages, reference 1000024176.mp4; no gameplay",
+            "source_basis": "G02 exact original actor/Jian/socket bytes; G03 selected painted materials; new hand-specified diamond cross-section projected into CanvasItem meshes, not R4 metal sprite",
+            "scope": "First Tien phase only; no N/3/5-phase assembly, no actual gameplay contact or new hit volume",
+            "native": {
+              "engine": "Godot 4.7.2 official",
+              "renderer": "GL Compatibility llvmpipe",
+              "clips": 10,
+              "frames": 1360,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "release_frame": 12,
+              "synthetic_contact_frame": 26,
+              "ground_path_cells": 3.5,
+              "mesh_layers": 9,
+              "receipt_sha256": "29d53ccd300f94fbad541285fc26d7fdaf6711e899e551d94a25b3305b868df5",
+              "combined_video_sha256": "64a03b708c38c9b15cb39035760a68b4be79791e3e33c2b8abb02dc76eaf3dbb",
+              "layer_board_sha256": "dc7a3d7f04e4eb2320a852fa6c397f22eea0fe8ff6337652778023857466144d"
+            },
+            "source_sha256": {
+              "review": "a286859bce35f153db4b5143dd888ff09384d0709e116e805c4f59947965e6f7",
+              "energy_shader": "f764a0f2bc18c05916dedc6f78f98a72e34720f899d47e30d88dc9b0151f1577",
+              "ground_shader": "4f3139c46ae99b03ed785607bce39098ba511122d50726d81d1a58f04e9fbe32"
+            },
+            "archive": {
+              "name": "F01_Premium_Spectral_Sword_R2.zip",
+              "sha256": "7854f3e7da7277388646859a8e5b692d10bd7e5f43723013f51af0e94ce4aa2b",
+              "bytes": 8682682,
+              "files": 67,
+              "repository_binary_uploaded": false
+            },
+            "limitations": "Native isolated authoring test. Not reference-quality final VFX; flow/ribbon and impact still slender/simple; front-only actor poses; simulated depth and additive spill, not true volumetric or physical lighting. One transient shader cache read error during concurrent capture; sequential rerender and final logs checked. Owner visual approval pending. No gameplay/Save changes."
           }
         },
         "G05": {
