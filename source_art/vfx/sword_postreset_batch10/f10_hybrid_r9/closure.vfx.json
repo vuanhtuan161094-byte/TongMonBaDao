@@ -1,0 +1,586 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "f10_r9_closure",
+  "comment": "One ordinary circular closure with interrupted painted arc bands, peak at contact, visual-only .48s residue. Project/clip to actual game AoE later; not a second hit.",
+  "space": "2d",
+  "duration": 0.48,
+  "palette": {
+    "core": "#f5ffec",
+    "primary": "#8acded",
+    "secondary": "#286888",
+    "accent": "#a6ffe0",
+    "dark": "#1a3154"
+  },
+  "preview": {
+    "extent": 235,
+    "background": "#19202c"
+  },
+  "events": [],
+  "layers": [
+    {
+      "id": "terminal_light",
+      "type": "sprite",
+      "role": "glow",
+      "start": 0,
+      "life": 0.24,
+      "size": {
+        "curve": [
+          [
+            0,
+            44
+          ],
+          [
+            0.23,
+            116
+          ],
+          [
+            1,
+            76
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            0.82
+          ],
+          [
+            0.2,
+            0.68
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "g",
+            "op": "shape",
+            "shape": "glow",
+            "radius": 1,
+            "thickness": 0.72
+          }
+        ],
+        "color": "$primary",
+        "alpha": "g",
+        "emission": 1,
+        "blend": "mix"
+      }
+    },
+    {
+      "id": "terminal_core",
+      "type": "sprite",
+      "role": "core",
+      "start": 0,
+      "life": 0.18,
+      "size": {
+        "curve": [
+          [
+            0,
+            46
+          ],
+          [
+            0.16,
+            72
+          ],
+          [
+            1,
+            18
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            1
+          ],
+          [
+            0.3,
+            0.88
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "g",
+            "op": "shape",
+            "shape": "glow",
+            "radius": 1,
+            "thickness": 0.72
+          }
+        ],
+        "color": "$core",
+        "alpha": "g",
+        "emission": 1,
+        "blend": "mix"
+      }
+    },
+    {
+      "id": "sweep_a",
+      "type": "mesh_shell",
+      "role": "core",
+      "start": 0,
+      "life": 0.39,
+      "rotation": 12,
+      "mesh": {
+        "shape": "arc",
+        "angle": 124,
+        "inner": 77,
+        "outer": 100,
+        "taper": 0.55,
+        "segments": 48
+      },
+      "scale": {
+        "curve": [
+          [
+            0,
+            0.28
+          ],
+          [
+            0.25,
+            1.38
+          ],
+          [
+            1,
+            1.96
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            0.88
+          ],
+          [
+            0.2,
+            0.92
+          ],
+          [
+            0.66,
+            0.34
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "edge",
+            "op": "mask",
+            "axis": "v",
+            "start": 0,
+            "end": 1,
+            "feather_start": 0.37,
+            "feather_end": 0.37
+          },
+          {
+            "id": "grain",
+            "op": "noise",
+            "scale": [
+              8,
+              2
+            ],
+            "octaves": 2,
+            "seed": 17
+          },
+          {
+            "id": "veins",
+            "op": "remap",
+            "in": "grain",
+            "from": [
+              0.18,
+              0.8
+            ],
+            "to": [
+              0.34,
+              1
+            ]
+          },
+          {
+            "id": "shape",
+            "op": "math",
+            "fn": "multiply",
+            "a": "edge",
+            "b": "veins"
+          },
+          {
+            "id": "body",
+            "op": "erode",
+            "in": "shape",
+            "amount": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.54,
+                  0.015
+                ],
+                [
+                  0.83,
+                  0.2
+                ],
+                [
+                  1,
+                  0.8
+                ]
+              ]
+            },
+            "softness": 0.15
+          },
+          {
+            "id": "ramp",
+            "op": "gradient_map",
+            "in": "edge",
+            "gradient": [
+              [
+                0,
+                "$secondary"
+              ],
+              [
+                0.28,
+                "$secondary"
+              ],
+              [
+                0.63,
+                "$primary"
+              ],
+              [
+                0.9,
+                "$accent"
+              ],
+              [
+                1,
+                "$core"
+              ]
+            ]
+          }
+        ],
+        "color": "ramp",
+        "alpha": "body",
+        "emission": 1,
+        "blend": "mix"
+      }
+    },
+    {
+      "id": "sweep_b",
+      "type": "mesh_shell",
+      "role": "core",
+      "start": 0.013,
+      "life": 0.407,
+      "rotation": 170,
+      "mesh": {
+        "shape": "arc",
+        "angle": 102,
+        "inner": 76,
+        "outer": 100,
+        "taper": 0.55,
+        "segments": 48
+      },
+      "scale": {
+        "curve": [
+          [
+            0,
+            0.31
+          ],
+          [
+            0.3,
+            1.34
+          ],
+          [
+            1,
+            1.93
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            0.68
+          ],
+          [
+            0.19,
+            0.82
+          ],
+          [
+            0.63,
+            0.28
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "edge",
+            "op": "mask",
+            "axis": "v",
+            "start": 0,
+            "end": 1,
+            "feather_start": 0.37,
+            "feather_end": 0.37
+          },
+          {
+            "id": "grain",
+            "op": "noise",
+            "scale": [
+              8,
+              2
+            ],
+            "octaves": 2,
+            "seed": 47
+          },
+          {
+            "id": "veins",
+            "op": "remap",
+            "in": "grain",
+            "from": [
+              0.18,
+              0.8
+            ],
+            "to": [
+              0.34,
+              1
+            ]
+          },
+          {
+            "id": "shape",
+            "op": "math",
+            "fn": "multiply",
+            "a": "edge",
+            "b": "veins"
+          },
+          {
+            "id": "body",
+            "op": "erode",
+            "in": "shape",
+            "amount": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.54,
+                  0.015
+                ],
+                [
+                  0.83,
+                  0.2
+                ],
+                [
+                  1,
+                  0.8
+                ]
+              ]
+            },
+            "softness": 0.15
+          },
+          {
+            "id": "ramp",
+            "op": "gradient_map",
+            "in": "edge",
+            "gradient": [
+              [
+                0,
+                "$secondary"
+              ],
+              [
+                0.28,
+                "$secondary"
+              ],
+              [
+                0.63,
+                "$primary"
+              ],
+              [
+                0.9,
+                "$accent"
+              ],
+              [
+                1,
+                "$core"
+              ]
+            ]
+          }
+        ],
+        "color": "ramp",
+        "alpha": "body",
+        "emission": 1,
+        "blend": "mix"
+      }
+    },
+    {
+      "id": "broken_residue",
+      "type": "mesh_shell",
+      "role": "trail",
+      "start": 0.1,
+      "life": 0.38,
+      "rotation": 272,
+      "mesh": {
+        "shape": "arc",
+        "angle": 69,
+        "inner": 83,
+        "outer": 100,
+        "taper": 0.55,
+        "segments": 48
+      },
+      "scale": {
+        "curve": [
+          [
+            0,
+            1.08
+          ],
+          [
+            0.56,
+            1.62
+          ],
+          [
+            1,
+            1.94
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            0
+          ],
+          [
+            0.2,
+            0.4
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "edge",
+            "op": "mask",
+            "axis": "v",
+            "start": 0,
+            "end": 1,
+            "feather_start": 0.37,
+            "feather_end": 0.37
+          },
+          {
+            "id": "grain",
+            "op": "noise",
+            "scale": [
+              8,
+              2
+            ],
+            "octaves": 2,
+            "seed": 71
+          },
+          {
+            "id": "veins",
+            "op": "remap",
+            "in": "grain",
+            "from": [
+              0.18,
+              0.8
+            ],
+            "to": [
+              0.34,
+              1
+            ]
+          },
+          {
+            "id": "shape",
+            "op": "math",
+            "fn": "multiply",
+            "a": "edge",
+            "b": "veins"
+          },
+          {
+            "id": "body",
+            "op": "erode",
+            "in": "shape",
+            "amount": {
+              "curve": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.54,
+                  0.015
+                ],
+                [
+                  0.83,
+                  0.2
+                ],
+                [
+                  1,
+                  0.8
+                ]
+              ]
+            },
+            "softness": 0.15
+          },
+          {
+            "id": "ramp",
+            "op": "gradient_map",
+            "in": "edge",
+            "gradient": [
+              [
+                0,
+                "$secondary"
+              ],
+              [
+                0.28,
+                "$secondary"
+              ],
+              [
+                0.63,
+                "$primary"
+              ],
+              [
+                0.9,
+                "$accent"
+              ],
+              [
+                1,
+                "$core"
+              ]
+            ]
+          }
+        ],
+        "color": "ramp",
+        "alpha": "body",
+        "emission": 1,
+        "blend": "mix"
+      }
+    }
+  ]
+}

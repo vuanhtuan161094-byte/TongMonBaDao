@@ -1,0 +1,82 @@
+name: F10 hybrid R9 source bake
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/**'
+      - '.github/workflows/f10-hybrid-r9-source-bake.yml'
+permissions:
+  contents: read
+concurrency:
+  group: tmb-f10-hybrid-r9-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  source_bake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/
+      - name: Stage pinned Maneki art-source tool
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/native-lab-work"
+          O="$RUNNER_TEMP/native-lab-output"
+          mkdir -p "$W" "$O"
+          REF=38e2a71403ebbf30bab5836360419b0c7c5a9a32
+          printf 'SOURCE_SHA=%s\nMANEKI_REF=%s\nSCOPE=SOURCE_ART_ONLY\n' "$GITHUB_SHA" "$REF" > "$O/provenance.txt"
+          curl -fsSL --retry 3 -o "$W/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $W/godot.zip" | sha256sum -c -
+          unzip -oq "$W/godot.zip" -d "$W"
+          mv "$W/Godot_v4.7.2-stable_linux.x86_64" "$W/godot"
+          chmod +x "$W/godot"
+          rm "$W/godot.zip"
+          curl -fsSL --retry 3 "https://codeload.github.com/francosae/maneki-vfx/tar.gz/$REF" -o "$W/source.tgz"
+          mkdir "$W/src" "$W/maneki"
+          tar -xzf "$W/source.tgz" -C "$W/src" --strip-components=1
+          test "$(git hash-object "$W/src/addons/maneki_vfx/maneki_vfx.gd")" = b66cac79cf6b077d345f73a923a4a9b744f78856
+          test "$(git hash-object "$W/src/addons/maneki_vfx/tools/validate.gd")" = 384de2a36bcdb271067242737909c67de793ead5
+          cp -a "$W/src/addons" "$W/src/project.godot" "$W/maneki/"
+          cp "$W/src/LICENSE" "$O/LICENSE.txt"
+          cp "$W/src/THIRD_PARTY.md" "$O/THIRD_PARTY.md"
+          rm -rf "$W/src" "$W/source.tgz"
+          mkdir "$W/maneki/f10_source"
+          cp source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/*.vfx.json "$W/maneki/f10_source/"
+          cp source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/*.vfx.json "$O/"
+          cp source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/bake_f10.gd source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/bake_f10.tscn "$W/maneki/"
+          cp source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/run.sh source_art/vfx/sword_postreset_batch10/f10_hybrid_r9/prepare_review.py "$W/"
+      - name: Prepare isolated Linux software-rendering runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only official Ubuntu package installation uses network. The actual external
+          # tools run without network, secrets, host checkout, Docker socket or privileged mode.
+          D="$RUNNER_TEMP/native-lab-docker"
+          mkdir -p "$D"
+          cat > "$D/Dockerfile" <<'EOF'
+          FROM ubuntu:24.04
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update -qq && apt-get install -y --no-install-recommends bash ca-certificates coreutils libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libegl1 libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers libasound2t64 libpulse0 libfontconfig1 libfreetype6 fonts-dejavu-core libudev1 libdbus-1-3 libxkbcommon0 xvfb xauth ffmpeg python3 python3-pil && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker build -t tmb-vfx-native-lab:local "$D"
+          docker image inspect tmb-vfx-native-lab:local --format 'LAB_IMAGE_ID={{.Id}}' >> "$RUNNER_TEMP/native-lab-output/provenance.txt"
+      - name: Run native Maneki source production in network-disabled container
+        shell: bash
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/native-lab-work"
+          O="$RUNNER_TEMP/native-lab-output"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 5g --cpus 3 --shm-size 512m --tmpfs /tmp:rw,exec,size=1024m --user "$(id -u):$(id -g)" -v "$W:/work:rw" -v "$O:/out:rw" -w /work tmb-vfx-native-lab:local bash /work/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f10-hybrid-r9-source-${{ github.sha }}
+          path: ${{ runner.temp }}/native-lab-output/
+          if-no-files-found: warn
+          retention-days: 7
