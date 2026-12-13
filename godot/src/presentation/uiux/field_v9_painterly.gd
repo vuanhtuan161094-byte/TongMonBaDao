@@ -4,6 +4,44 @@ extends RefCounted
 const ROOT := "res://art/map01/imperial_native/field_v9/painterly/"
 const OLD := "res://art/uiux/field_living_v1/"
 const STAGES := "res://art/uiux/field_growth_v2/"
+# LD06: independent illustrated source, explicitly enabled only for native
+# review. Original V9 medicinal sprites and fallback SVGs stay untouched.
+const BOTANICAL_ATLAS := "res://art/uiux/field_growth_v3/field_botanical_v3.png"
+const BOTANICAL_SHA256 := "ddf6c93481b24bb540efc02ce0f56ef0c28dc44295bea57c9ce40addd249789c"
+const BOTANICAL_REGIONS := {"seed":[58,70,139,115],"nursery":[266,38,236,179],"grain_sprout":[561,24,157,208],"grain_leaf":[778,0,235,255],"lily_sprout":[47,315,161,138],"lily_leaf":[266,272,236,224],"shrub_sprout":[574,301,132,166],"shrub_leaf":[778,275,236,218],"root_sprout":[35,558,186,163],"root_leaf":[266,531,236,217],"tree_sprout":[554,540,172,200],"tree_leaf":[783,512,226,255],"tree_fruit":[10,776,236,239],"tree_regrow":[266,775,236,241],"tree_spent":[522,772,236,248],"grain_mature":[786,768,219,255]}
+static var botanical_regions: Dictionary={}
+
+static func botanical_candidate_enabled() -> bool:
+    return OS.get_environment("TMB_FIELD_BOTANICAL_ART_CANDIDATE")=="1"
+
+static func botanical_key(crop: String,stage: String) -> String:
+    if not botanical_candidate_enabled() or (not SOURCES.has(crop) and crop not in GRAINS):
+        return ""
+    if stage in ["seed","nursery"]:
+        return stage
+    if stage in ["sprout","leaf"]:
+        return growth_family(crop)+"_"+stage
+    if is_tree(crop):
+        return str({"mature":"tree_fruit","regrow":"tree_regrow","spent":"tree_spent"}.get(stage,""))
+    # Keep the distinct Ngoc Tuy grain identity and all medicinal mature art.
+    if crop=="linh_coc" and stage=="mature":
+        return "grain_mature"
+    return ""
+
+static func botanical_texture(key: String) -> Texture2D:
+    if not botanical_candidate_enabled() or not BOTANICAL_REGIONS.has(key):
+        return null
+    if not botanical_regions.has(key):
+        var atlas:=get_texture(BOTANICAL_ATLAS)
+        if atlas==null or atlas.get_size()!=Vector2(1024,1024):
+            return null
+        var coords: Array=BOTANICAL_REGIONS[key]
+        var region:=AtlasTexture.new()
+        region.atlas=atlas
+        region.region=Rect2(float(coords[0]),float(coords[1]),float(coords[2]),float(coords[3]))
+        region.filter_clip=true
+        botanical_regions[key]=region
+    return botanical_regions[key] as Texture2D
 const SOURCES := {
     "thanh_linh_thao":"azure_lily",
     "tu_van_thao":"violet_herb",
@@ -66,6 +104,9 @@ static func stage_path(crop: String,stage: String) -> String:
     return ""
 
 static func stage_texture(crop: String,stage: String) -> Texture2D:
+    var candidate:=botanical_texture(botanical_key(crop,stage))
+    if candidate!=null:
+        return candidate
     var path:=stage_path(crop,stage)
     if not path.is_empty():
         var tex:=get_texture(path)
@@ -74,6 +115,9 @@ static func stage_texture(crop: String,stage: String) -> Texture2D:
     return texture_for(crop) if plant_stage(stage) else null
 
 static func stage_source(crop: String,stage: String) -> String:
+    var key:=botanical_key(crop,stage)
+    if botanical_texture(key)!=null:
+        return "growth_v3:"+key
     var path:=stage_path(crop,stage)
     if not path.is_empty() and get_texture(path)!=null:
         return "growth_v2:"+path.get_file().get_basename()
@@ -124,12 +168,16 @@ static func stage_for(plot: Dictionary, fraction: float) -> String:
         return "mature"
     # A perennial's subsequent fruit/leaf interval is not a new seedling.
     # Keep its mature silhouette until the paid rejuvenation completes.
-    if phase=="v3_special_grow" and int(plot.get("v3_special",{}).get("count",0))>0:
-        return "mature"
+    if phase=="v3_special_grow":
+        if int(plot.get("v3_special",{}).get("count",0))>0:
+            # A living mature tree in its next fruit interval is not ripe.
+            return "regrow" if botanical_candidate_enabled() and is_tree(str(plot.get("crop_id",""))) else "mature"
+        if botanical_candidate_enabled() and is_tree(str(plot.get("crop_id",""))):
+            return "sprout" if fraction<0.34 else "leaf"
     return "sprout" if fraction<0.34 else ("leaf" if fraction<0.80 else "mature")
 
 static func plant_stage(stage: String) -> bool:
-    return stage in ["seed","nursery","sprout","leaf","mature","spent"]
+    return stage in ["seed","nursery","sprout","leaf","mature","regrow","spent"]
 
 static func tint(stage: String) -> Color:
     # Early stages use separate original vector silhouettes.
@@ -145,13 +193,20 @@ static func is_large_root(crop: String) -> bool:
 
 static func arrangement(crop: String, stage: String) -> Vector2i:
     if is_tree(crop):
-        return Vector2i(2,2) if stage in ["mature","spent"] else Vector2i(2,1)
+        return Vector2i(2,2) if stage in ["mature","regrow","spent"] else Vector2i(2,1)
     if is_large_root(crop):
         return Vector2i(4,3) if stage in ["leaf","mature","spent"] else Vector2i(3,2)
     return Vector2i(5,4) if stage in ["leaf","mature"] else (Vector2i(4,3) if stage=="sprout" else Vector2i(3,3))
 
 static func map_width(crop: String,stage: String) -> float:
-    var width:=float({"seed":13,"nursery":17,"sprout":24,"leaf":34,"mature":43,"spent":43}.get(stage,24))
+    var width:=float({"seed":13,"nursery":17,"sprout":24,"leaf":34,"mature":43,"regrow":43,"spent":43}.get(stage,24))
+    if botanical_texture(botanical_key(crop,stage))!=null:
+        width=float({"seed":17,"nursery":24,"sprout":30,"leaf":39,"mature":43,"regrow":43,"spent":43}.get(stage,24))
+        if is_tree(crop):
+            width*=float({"seed":1.0,"nursery":1.0,"sprout":1.15,"leaf":1.6,"mature":1.9,"regrow":1.9,"spent":1.9}.get(stage,1.0))
+        elif is_large_root(crop) and stage not in ["seed","nursery"]:
+            width*=1.12
+        return width
     if is_tree(crop):
         width*=1.9
     elif is_large_root(crop):

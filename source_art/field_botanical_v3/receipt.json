@@ -1,0 +1,126 @@
+{
+  "schema": "tmb.field_botanical.v3",
+  "status": "AUTHORED_SOURCE_NATIVE_REVIEW_PENDING",
+  "source_imagegen": "46ce531f-d860-4a00-a7c1-a840ad10ce2a",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "source_sha256": "823d404b298337959063cf115d6279efced00f49cf080d5e000e7f2ab675e83f",
+  "source_archive": "LD06_Botanical_Source_V3.zip",
+  "archive_sha256": "81cdfdc82fcf8a75aab23a7c8f90eb0d3d1f55b05475c5752967d13bdc85a7b2",
+  "archive_bytes": 3677793,
+  "archive_drive_id": "13QtainnRqpqULNYsjsE-riMA-Wej5rGc",
+  "atlas_sha256": "ddf6c93481b24bb540efc02ce0f56ef0c28dc44295bea57c9ce40addd249789c",
+  "atlas_git_blob": "fe5b9e261bb9dea4d3b7cbad4697cbff65aff3d0",
+  "atlas_bytes": 876377,
+  "atlas_size": [
+    1024,
+    1024
+  ],
+  "regions": {
+    "seed": [
+      58,
+      70,
+      139,
+      115
+    ],
+    "nursery": [
+      266,
+      38,
+      236,
+      179
+    ],
+    "grain_sprout": [
+      561,
+      24,
+      157,
+      208
+    ],
+    "grain_leaf": [
+      778,
+      0,
+      235,
+      255
+    ],
+    "lily_sprout": [
+      47,
+      315,
+      161,
+      138
+    ],
+    "lily_leaf": [
+      266,
+      272,
+      236,
+      224
+    ],
+    "shrub_sprout": [
+      574,
+      301,
+      132,
+      166
+    ],
+    "shrub_leaf": [
+      778,
+      275,
+      236,
+      218
+    ],
+    "root_sprout": [
+      35,
+      558,
+      186,
+      163
+    ],
+    "root_leaf": [
+      266,
+      531,
+      236,
+      217
+    ],
+    "tree_sprout": [
+      554,
+      540,
+      172,
+      200
+    ],
+    "tree_leaf": [
+      783,
+      512,
+      226,
+      255
+    ],
+    "tree_fruit": [
+      10,
+      776,
+      236,
+      239
+    ],
+    "tree_regrow": [
+      266,
+      775,
+      236,
+      241
+    ],
+    "tree_spent": [
+      522,
+      772,
+      236,
+      248
+    ],
+    "grain_mature": [
+      786,
+      768,
+      219,
+      255
+    ]
+  },
+  "technical": {
+    "distinct_sprites": 16,
+    "rgba_roundtrip": true,
+    "archive_crc": true,
+    "private_source_archive_verified": true
+  },
+  "scope": "Shared early morphology by family, explicit ripe vs fruit-free repeat vs spent tree, ordinary ripe grain only. Original mature medicinal sprites and Ngoc Tuy mature grain retained. No production activation until native/owner review. Directional reflection is presentation only; foot unchanged. Source cannot prove physical hand contact or new paid travel."
+}

@@ -3795,6 +3795,10 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         # or carry animation at an unrelated or blocked native location.
         row = {}
     if not row.is_empty():
+        if _native_map_active() and iso_world.field_v9.active:
+            var field_actor: Dictionary=iso_world.field_v9.actors.get(key,{})
+            if not field_actor.is_empty() and not bool(field_actor.get("visual_only",false)) and str(field_actor.get("job_id",""))==str(row.get("job_id","")):
+                row["field_face_left"]=bool(field_actor.get("field_face_left",false))
         # Do not show stationary work while the existing actor tween is walking.
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
         if bool(row["moving"]) and str(row.get("mode","")) == "work":

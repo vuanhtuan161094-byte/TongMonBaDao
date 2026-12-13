@@ -258,7 +258,12 @@ func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
                 continue
             occupied[station]=true
         var pos: Array=slot["access"] if station.is_empty() else anchors[station]["position"]
-        actors[worker_id]={"disciple_id":worker_id,"job_id":wage,"building_id":field_id,"profession":"herbalism","mode":"work","source_slot":i,"world":point(space,pos),"plot_id":id,"station":station,"inside":not station.is_empty(),"visual_only":false,"binding":"FIELD_V9_ACTUAL_JOB","work_profile":str(job.get("field_work_profile","")),"activity":action if not action.is_empty() else ("qi_branch" if phase=="v3_project" and bool(plot.get("v3_project",{}).get("branch",false)) else phase)}
+        # Keep the exact source-certified access foot. Orient the single
+        # authored facing toward the real bed instead of moving through a rail.
+        var foot_world:=point(space,pos)
+        var center_world:=point(space,slot["center"])
+        var face_left:=station.is_empty() and center_world.x<foot_world.x
+        actors[worker_id]={"disciple_id":worker_id,"job_id":wage,"building_id":field_id,"profession":"herbalism","mode":"work","source_slot":i,"world":foot_world,"plot_id":id,"station":station,"inside":not station.is_empty(),"visual_only":false,"binding":"FIELD_V9_ACTUAL_JOB","work_profile":str(job.get("field_work_profile","")),"field_face_left":face_left,"bed_center_world":center_world,"activity":action if not action.is_empty() else ("qi_branch" if phase=="v3_project" and bool(plot.get("v3_project",{}).get("branch",false)) else phase)}
     # Only genuine healthy, local, unassigned idle members of the herbalism
     # crew. Stable allocation, no fabricated job/worker or walking route.
     var idle_slots: Array=[]

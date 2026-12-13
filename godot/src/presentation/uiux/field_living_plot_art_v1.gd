@@ -82,7 +82,7 @@ func bind_plot(state: SimulationState,site: BuildingState,plot: Dictionary) -> v
     crop_bounds=_texture_bounds(crop_texture)
     if not work_profile.is_empty():
         animation_frame=FIELD_MOTION.frame_for_job(work_profile,work_job_id,Time.get_ticks_msec())
-    set_process(worker or stage in ["sprout","leaf","mature"])
+    set_process(worker or stage in ["sprout","leaf","mature","regrow"])
     queue_redraw()
 
 # Read the alpha bounds once per imported texture. Thumbnails are enlarged
@@ -90,6 +90,9 @@ func bind_plot(state: SimulationState,site: BuildingState,plot: Dictionary) -> v
 static func _texture_bounds(tex: Texture2D) -> Rect2:
     if tex==null:
         return Rect2()
+    # LD06 atlas regions are already tight and preserve their ground margin.
+    if tex is AtlasTexture:
+        return Rect2(Vector2.ZERO,tex.get_size())
     var id:=tex.get_instance_id()
     if not crop_bounds_cache.has(id):
         var bounds:=Rect2(Vector2.ZERO,tex.get_size())
@@ -113,7 +116,7 @@ func _process(delta: float) -> void:
     var next_frame:=FIELD_MOTION.frame_for_job(work_profile,work_job_id,Time.get_ticks_msec()) if not work_profile.is_empty() else int(floor(elapsed/0.14))%8
     var work_changed:=worker and next_frame!=animation_frame
     animation_frame=next_frame
-    var plant_changed:=stage in ["sprout","leaf","mature"] and redraw_elapsed>=0.125
+    var plant_changed:=stage in ["sprout","leaf","mature","regrow"] and redraw_elapsed>=0.125
     if plant_changed:
         redraw_elapsed=fmod(redraw_elapsed,0.125)
     if work_changed or plant_changed:
@@ -139,7 +142,7 @@ func _draw() -> void:
         bed=Rect2(origin+Vector2(center_x-62,20)*s,Vector2(124,47)*s)
         draw_texture_rect(BED,bed,false,tint)
     if crop_texture!=null and PAINT.plant_stage(stage) and crop_bounds.size.x>0.0 and crop_bounds.size.y>0.0:
-        var single:=stage=="nursery" or (PAINT.is_tree(crop_id) and stage in ["leaf","mature","spent"])
+        var single:=stage=="nursery" or (PAINT.is_tree(crop_id) and stage in ["leaf","mature","regrow","spent"])
         # Typed arrays cannot receive the untyped array produced by a ternary.
         var offsets: Array[Vector2]=[]
         if single:
@@ -148,7 +151,7 @@ func _draw() -> void:
             offsets.append(Vector2(-17,-2))
             offsets.append(Vector2(17,-2))
             offsets.append(Vector2(0,7))
-        var width:=float({"seed":20,"nursery":42,"sprout":29,"leaf":38,"mature":43,"spent":43}.get(stage,29))
+        var width:=float({"seed":20,"nursery":42,"sprout":29,"leaf":38,"mature":43,"regrow":43,"spent":43}.get(stage,29))
         if single and PAINT.is_tree(crop_id):
             width=58.0
         for i in range(offsets.size()):
@@ -157,7 +160,7 @@ func _draw() -> void:
             if extent.y>48.0:
                 extent*=48.0/extent.y
             var base:=origin+Vector2(center_x+offset.x,51.0+offset.y)*s
-            if stage in ["sprout","leaf","mature"]:
+            if stage in ["sprout","leaf","mature","regrow"]:
                 base.x+=sin(elapsed*1.8+float(i)*1.3)*0.45*s
             var dest:=Rect2(base-Vector2(extent.x*0.5,extent.y*0.94)*s,extent*s)
             draw_texture_rect_region(crop_texture,dest,crop_bounds,PAINT.tint(stage))
@@ -166,8 +169,15 @@ func _draw() -> void:
         var tex:=candidate if candidate!=null else WORKER.texture_for("03_linh_thuc","work")
         if tex != null:
             var source:=FIELD_MOTION.body_rect(work_profile,animation_frame) if candidate!=null else Rect2(Vector2(animation_frame%4,int(animation_frame/4.0))*256,Vector2(256,256))
-            var dest := Rect2(origin+Vector2(103,2)*s,Vector2(53,53)*s)
-            draw_texture_rect_region(tex,dest,source)
+            var dest := Rect2(origin+Vector2(86 if candidate!=null else 103,2)*s,Vector2(53,53)*s)
+            if candidate!=null:
+                # Crop is on the left in this real card; same candidate
+                # faces the bed in the miniature as in the native world.
+                draw_set_transform(Vector2(2.0*dest.get_center().x,0),0.0,Vector2(-1,1))
+                draw_texture_rect_region(tex,dest,source)
+                draw_set_transform(Vector2.ZERO)
+            else:
+                draw_texture_rect_region(tex,dest,source)
             if not work_profile.is_empty() and candidate==null:
                 var props:=FIELD_MOTION.props_texture()
                 if props!=null:

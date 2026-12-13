@@ -785,7 +785,13 @@ func _v9_closeup_evidence(iso: Node,out: String,state: SimulationState,indoor_id
             var hit_center: Vector2=actor.click_button.get_global_transform()*(actor.click_button.size*0.5)
             if not hit.grow(0.5).has_point(hit_center):
                 return _fail("Native close-up hit transform disagrees: "+id)
-            actors.append({"id":id,"name":actor.display_name,"inside":binding["inside"],"visual_factor":actor.native_display_scale,"foot_error_px":error,"hit_height_px":hit.size.y,"baked":actor.baked_visual_active(),"at13":actor.has_node("AT13WorkerVisual")})
+            var visual:=actor.get_node_or_null("AT13WorkerVisual")
+            var face_left:=bool(binding.get("field_face_left",false))
+            if kind=="field_work" and not bool(binding.get("inside",false)):
+                var center:=Vector2(binding["bed_center_world"])
+                if visual==null or bool(visual.get("field_face_left"))!=face_left or face_left!=(center.x<target_world.x):
+                    return _fail("Actual Field work body facing disagrees with source bed: "+id)
+            actors.append({"id":id,"name":actor.display_name,"inside":binding["inside"],"visual_factor":actor.native_display_scale,"foot_error_px":error,"hit_height_px":hit.size.y,"baked":actor.baked_visual_active(),"at13":actor.has_node("AT13WorkerVisual"),"field_face_left":face_left})
         if not _v9_clear_field_overlay(iso):
             return _fail("Native close-up blocked by field progress overlay.")
         if not await _capture(out.path_join("00c_closeup_"+kind+".png")):
@@ -829,8 +835,20 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var phase_art=preload("res://src/presentation/uiux/field_v9_painterly.gd")
     var phase_progress=preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
     var interval: Dictionary={"status":"growing","r9_phase":"v3_special_grow","crop_id":"thanh_linh_qua","v3_special":{"count":1,"remaining":8}}
-    if phase_art.stage_for(interval,0.0)!="mature":
-        return _fail("V3 perennial became a seedling during repeat harvest interval.")
+    var repeat_stage: String="regrow" if phase_art.botanical_candidate_enabled() else "mature"
+    if phase_art.stage_for(interval,0.0)!=repeat_stage:
+        return _fail("V3 perennial lost its mature living silhouette during repeat interval.")
+    if phase_art.botanical_candidate_enabled():
+        var first: Dictionary=interval.duplicate(true)
+        first["v3_special"]["count"]=0
+        if phase_art.stage_for(first,0.95)!="leaf":
+            return _fail("Immature fruit tree displayed ripe fruit before the ready phase.")
+        first["r9_phase"]="v3_special_ready"
+        if phase_art.stage_for(first,1.0)!="mature":
+            return _fail("Ready fruit tree did not display ripe stage.")
+        first["r9_phase"]="v3_special_spent"
+        if phase_art.stage_for(first,1.0)!="spent":
+            return _fail("Spent fruit tree did not display its spent stage.")
     interval["v3_special"]={"count":0,"remaining":8}
     if phase_art.stage_for(interval,0.0)!="sprout":
         return _fail("V3 first maturity must keep early growth stage.")
@@ -1015,6 +1033,16 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             if candidate_jobs==0:
                 return _fail("LD05 native review did not include an actual supported paid operation.")
         var paint=preload("res://src/presentation/uiux/field_v9_painterly.gd")
+        if paint.botanical_candidate_enabled():
+            if FileAccess.get_sha256(paint.BOTANICAL_ATLAS)!=paint.BOTANICAL_SHA256:
+                return _fail("LD06 review atlas does not match the authored source receipt.")
+            for key in paint.BOTANICAL_REGIONS:
+                var botanical: Texture2D=paint.botanical_texture(str(key))
+                var dims: Array=paint.BOTANICAL_REGIONS[key]
+                if not botanical is AtlasTexture or botanical.get_size()!=Vector2(float(dims[2]),float(dims[3])):
+                    return _fail("LD06 atlas region absent: "+str(key))
+            if paint.stage_source("thanh_linh_qua","regrow")!="growth_v3:tree_regrow":
+                return _fail("Fruit interval must show the authored fruit-free tree.")
         var all_ids: Array=SpiritCropRegistry.new().all_crop_ids()
         all_ids.append_array(ResourceRegistry.V3_SPECIAL_HERBS.keys())
         var verified: Dictionary={}
@@ -1034,10 +1062,15 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             for stage_key in ["seed","nursery","sprout","leaf","mature","spent"]:
                 var tex: Texture2D=paint.stage_texture(crop,stage_key)
                 var provenance: String=paint.stage_source(crop,stage_key)
-                if tex==null or (stage_key in ["seed","nursery","sprout","leaf"] and (not provenance.begins_with("growth_v2:") or tex==paint.texture_for(crop))):
-                    return _fail("Missing distinct growth texture: "+crop+" "+stage_key)
-                if stage_key in ["mature","spent"] and (provenance!=source or tex!=paint.texture_for(crop)):
-                    return _fail("Mature source replaced: "+crop+" "+stage_key)
+                var authored_key: String=paint.botanical_key(crop,stage_key)
+                if not authored_key.is_empty():
+                    if not tex is AtlasTexture or provenance!="growth_v3:"+authored_key or tex==paint.texture_for(crop):
+                        return _fail("LD06 authored stage not used: "+crop+" "+stage_key)
+                else:
+                    if tex==null or (stage_key in ["seed","nursery","sprout","leaf"] and (not provenance.begins_with("growth_v2:") or tex==paint.texture_for(crop))):
+                        return _fail("Missing distinct growth texture: "+crop+" "+stage_key)
+                    if stage_key in ["mature","spent"] and (provenance!=source or tex!=paint.texture_for(crop)):
+                        return _fail("Mature source replaced: "+crop+" "+stage_key)
                 stages[stage_key]=provenance
             growth_verified[crop]=stages
         var actual_painterly:=0

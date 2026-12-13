@@ -20,6 +20,7 @@ var t_ms := 0.0
 var frame := 0
 var field_profile := ""
 var field_job_id := ""
+var field_face_left := false
 var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
 
@@ -72,6 +73,7 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
         frame = 0
     field_profile=next_profile
     field_job_id=next_field_job
+    field_face_left=bool(row.get("field_face_left",false))
     if not field_profile.is_empty():
         frame=FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec())
     job = next_job
@@ -155,7 +157,14 @@ func _draw() -> void:
     if show_cargo and cargo != null and dir != 2:
         draw_texture_rect_region(cargo,rect,cargo_source)
     if body != null:
-        draw_texture_rect_region(body,rect,source)
+        # Reflect the single-facing occupational candidate around its fixed
+        # foot pivot; this is not a new authored direction or a route.
+        if candidate!=null and field_face_left:
+            draw_set_transform(Vector2.ZERO,0.0,Vector2(-1,1))
+            draw_texture_rect_region(body,rect,source)
+            draw_set_transform(Vector2.ZERO)
+        else:
+            draw_texture_rect_region(body,rect,source)
     if show_cargo and cargo != null and dir == 2:
         draw_texture_rect_region(cargo,rect,cargo_source)
     # Ground props only; not a new body, hand socket, or production event.
