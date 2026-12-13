@@ -4,35 +4,75 @@ extends RefCounted
 ## SVG cels; they never grant seed, output, water, Qi or work.
 const PROPS_PATH := "res://art/uiux/field_growth_v2/work_props.svg"
 static var _props_texture: Texture2D
-# LD05 independent illustrated review asset. Default gameplay retains AT13;
-# only the explicit native review may select these four new action rows.
-const BODY_CANDIDATE_PATH := "res://art/map01/at13/03_linh_thuc/field_work_candidate_v1.png"
-const BODY_ROWS := ["sow","harvest_leaf","harvest_root","harvest_fruit"]
+# Ten independent occupational clips, 40 authored body cels, one facing.
+# Preserve all approved AT13 originals. Explicit native review only until
+# the owner visual/native gate; no new simulation event or asset overwrite.
+const BODY_ROOT := "res://art/map01/at13/03_linh_thuc/"
+const BODY_ROWS := ["sow","harvest_leaf","harvest_root","harvest_fruit","harvest_grain","nursery","survey","soil","qi_branch","rejuvenate"]
+const BODY_GROUPS := {
+    "v1":["sow","harvest_leaf","harvest_root","harvest_fruit"],
+    "v2a":["harvest_grain","nursery","survey"],
+    "v2b":["soil","qi_branch","rejuvenate"]
+}
+const BODY_FILES := {
+    "v1":"field_work_candidate_v1.png",
+    "v2a":"field_work_candidate_v2a.png",
+    "v2b":"field_work_candidate_v2b.png"
+}
+const BODY_SHA256 := {
+    "v1":"125a1e8517a5ed0b49ee86766dd9021a1a1d9a62a9c8f445c21be834606fa3c0",
+    "v2a":"06b444231d9db9965b75b91bea288ea1f8526aec7ae808573fb32ea992fb9733",
+    "v2b":"89b4d4ee37625bdc0d21a7a4a60e14a792da1624f9535da7b1ffbaff3397b912"
+}
 const BODY_TIMINGS := {
     "sow":[220,190,360,350],
     "harvest_leaf":[210,300,280,370],
     "harvest_root":[240,330,320,400],
-    "harvest_fruit":[260,360,300,350]
+    "harvest_fruit":[260,360,300,350],
+    "harvest_grain":[190,280,280,400],
+    "nursery":[220,300,320,500],
+    "survey":[280,320,350,470],
+    "soil":[210,220,230,400],
+    "qi_branch":[280,350,390,430],
+    "rejuvenate":[260,330,350,360]
 }
-static var _body_candidate: Texture2D
+static var _body_candidates: Dictionary={}
 
 static func body_candidate_enabled() -> bool:
     return OS.get_environment("TMB_FIELD_WORKER_ART_CANDIDATE")=="1"
 
+static func body_atlas_id(key: String) -> String:
+    for id in BODY_GROUPS:
+        if key in BODY_GROUPS[id]:
+            return str(id)
+    return ""
+
 static func body_candidate_texture(key: String) -> Texture2D:
-    if not body_candidate_enabled() or key not in BODY_ROWS:
+    if not body_candidate_enabled():
         return null
-    if _body_candidate==null and ResourceLoader.exists(BODY_CANDIDATE_PATH,"Texture2D"):
-        var tex:=load(BODY_CANDIDATE_PATH) as Texture2D
-        if tex!=null and tex.get_size()==Vector2(1024,1024):
-            _body_candidate=tex
-    return _body_candidate
+    var id:=body_atlas_id(key)
+    if id.is_empty():
+        return null
+    if not _body_candidates.has(id):
+        var path:=BODY_ROOT+str(BODY_FILES[id])
+        if not ResourceLoader.exists(path,"Texture2D"):
+            return null
+        var tex:=load(path) as Texture2D
+        var expected:=Vector2(1024,256*BODY_GROUPS[id].size())
+        if tex==null or tex.get_size()!=expected:
+            return null
+        _body_candidates[id]=tex
+    return _body_candidates[id] as Texture2D
 
 static func body_source(key: String) -> String:
-    return "field_worker_candidate_v1:"+key if body_candidate_texture(key)!=null else "at13_work_original"
+    return "field_worker_candidate_"+body_atlas_id(key)+":"+key if body_candidate_texture(key)!=null else "at13_work_original"
 
 static func body_rect(key: String,frame: int) -> Rect2:
-    return Rect2(Vector2(clampi(frame,0,3),BODY_ROWS.find(key))*256.0,Vector2.ONE*256.0)
+    var id:=body_atlas_id(key)
+    if id.is_empty():
+        return Rect2()
+    var row: int=BODY_GROUPS[id].find(key)
+    return Rect2(Vector2(clampi(frame,0,3),row)*256.0,Vector2.ONE*256.0)
 
 const CELL := 64
 const ROWS := ["sow","harvest_grain","harvest_leaf","harvest_root","harvest_fruit","nursery","survey","soil","qi_branch","rejuvenate"]

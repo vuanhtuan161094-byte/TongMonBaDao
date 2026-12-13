@@ -1,0 +1,103 @@
+{
+  "schema": "tmb.field_worker.art_candidate.remaining.v2",
+  "status": "AUTHORED_SOURCE_NATIVE_REVIEW_PENDING",
+  "source_imagegen": "67238ac9-f9fe-4daa-9151-1802451b57b2",
+  "source_size": [
+    1024,
+    1536
+  ],
+  "source_sha256": "087a68b957e166759ac34348c6230f24ef91826e3ca1fd2d3fe8687bc4c0bfa0",
+  "archive": "LD05_Field_Worker_Remaining_Six.zip",
+  "archive_sha256": "5ea9458fc575114bc423004c9f56134257a769da9e407be62bdbfb279e3ff50c",
+  "archive_bytes": 7138304,
+  "archive_drive_id": "1FmOXHOod8muysG0JjMvfkwASQsXYX678",
+  "atlas_files": [
+    {
+      "path": "godot/art/map01/at13/03_linh_thuc/field_work_candidate_v2a.png",
+      "sha256": "06b444231d9db9965b75b91bea288ea1f8526aec7ae808573fb32ea992fb9733",
+      "git_blob": "80b1f775a5f2c74cfc4b4539b0c998d126a26266",
+      "bytes": 793824,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "profiles": [
+        "harvest_grain",
+        "nursery",
+        "survey"
+      ]
+    },
+    {
+      "path": "godot/art/map01/at13/03_linh_thuc/field_work_candidate_v2b.png",
+      "sha256": "89b4d4ee37625bdc0d21a7a4a60e14a792da1624f9535da7b1ffbaff3397b912",
+      "git_blob": "56b251dfa45d155adeb1631551501c260c1526c3",
+      "bytes": 780722,
+      "dimensions": [
+        1024,
+        768
+      ],
+      "profiles": [
+        "soil",
+        "qi_branch",
+        "rejuvenate"
+      ]
+    }
+  ],
+  "uniform_scale": 0.89,
+  "cell_size": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    236
+  ],
+  "timing_ms": {
+    "harvest_grain": [
+      190,
+      280,
+      280,
+      400
+    ],
+    "nursery": [
+      220,
+      300,
+      320,
+      500
+    ],
+    "survey": [
+      280,
+      320,
+      350,
+      470
+    ],
+    "soil": [
+      210,
+      220,
+      230,
+      400
+    ],
+    "qi_branch": [
+      280,
+      350,
+      390,
+      430
+    ],
+    "rejuvenate": [
+      260,
+      330,
+      350,
+      360
+    ]
+  },
+  "technical": {
+    "new_distinct_cels": 24,
+    "combined_distinct_cels": 40,
+    "combined_profiles": 10,
+    "atlas_rgba_roundtrip": true,
+    "no_alpha_boundary_contact": true,
+    "source_archive_crc": true,
+    "source_registration": "per-column measured empty gaps, manually reviewed foot contacts, common scale; no pose synthesis"
+  },
+  "limitations": "one facing mirrored toward certified bed as before; ten source body clips, not four-direction AS48 character master. Actual paid scene fixtures cover sow/fruit only until additional evidence. Original AT13 retained, default-off until owner/native acceptance."
+}

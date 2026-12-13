@@ -806,6 +806,76 @@ func _v9_closeup_evidence(iso: Node,out: String,state: SimulationState,indoor_id
     receipt.close()
     return true
 
+# Inspect the imported, real production renderer's selected source rectangles
+# and actual frame clock for every authored clip. This is an asset/clock
+# acceptance gate, not a claim that ten paid jobs are simultaneously live.
+func _v9_ten_worker_body_atlases(out: String,motion_source: Script) -> bool:
+    var groups: Dictionary={"v1":["sow","harvest_leaf","harvest_root","harvest_fruit"],"v2a":["harvest_grain","nursery","survey"],"v2b":["soil","qi_branch","rejuvenate"]}
+    var seen: Dictionary={}
+    var clips: Dictionary={}
+    var clock_id:="ld05_source_clock_only"
+    for raw_id in groups:
+        var id:=str(raw_id)
+        var keys: Array=groups[id]
+        var path: String=motion_source.BODY_ROOT+str(motion_source.BODY_FILES[id])
+        if FileAccess.get_sha256(path)!=str(motion_source.BODY_SHA256[id]):
+            return _fail("LD05 authored atlas SHA mismatch: "+id)
+        for row_index in range(keys.size()):
+            var profile:=str(keys[row_index])
+            var texture: Texture2D=motion_source.body_candidate_texture(profile)
+            if texture==null or texture.get_size()!=Vector2(1024,256*keys.size()) or motion_source.body_source(profile)!="field_worker_candidate_"+id+":"+profile:
+                return _fail("LD05 missing exact body source: "+profile)
+            var image:=texture.get_image()
+            if image==null or image.is_empty():
+                return _fail("LD05 imported body pixels unavailable: "+profile)
+            if image.is_compressed() and image.decompress()!=OK:
+                return _fail("LD05 imported body pixels cannot decompress: "+profile)
+            image.convert(Image.FORMAT_RGBA8)
+            var durations: Array=motion_source.BODY_TIMINGS[profile]
+            if durations.size()!=4:
+                return _fail("LD05 body timing is not four authored cels: "+profile)
+            var cycle:=0
+            for value in durations:
+                if int(value)<=0:
+                    return _fail("LD05 nonpositive body frame duration: "+profile)
+                cycle+=int(value)
+            var elapsed:=0
+            var hashes: Array[String]=[]
+            for frame_index in range(4):
+                var expected:=Rect2(Vector2(frame_index,row_index)*256.0,Vector2.ONE*256.0)
+                var rect: Rect2=motion_source.body_rect(profile,frame_index)
+                if rect!=expected:
+                    return _fail("LD05 body source rectangle disagrees with authored atlas: "+profile)
+                var cel:=image.get_region(Rect2i(rect))
+                var bounds:=cel.get_used_rect()
+                if bounds.size.x<=0 or bounds.size.y<=0 or bounds.position.x<=0 or bounds.position.y<=0 or bounds.end.x>=256 or bounds.end.y>=256:
+                    return _fail("LD05 empty or clipped imported body cel: "+profile)
+                var context:=HashingContext.new()
+                if context.start(HashingContext.HASH_SHA256)!=OK or context.update(cel.get_data())!=OK:
+                    return _fail("LD05 imported body hash unavailable: "+profile)
+                var hash:=context.finish().hex_encode()
+                if seen.has(hash):
+                    return _fail("LD05 duplicated imported body cel: "+profile)
+                seen[hash]=profile
+                hashes.append(hash)
+                var ms:=cycle+elapsed+int(float(durations[frame_index])*0.5)-posmod(clock_id.hash(),1000)
+                if int(motion_source.frame_for_job(profile,clock_id,ms))!=frame_index:
+                    return _fail("LD05 body clock does not visit authored frame: "+profile)
+                elapsed+=int(durations[frame_index])
+            clips[profile]={"atlas":id,"frames":hashes,"timings_ms":durations,"cycle_ms":cycle}
+    if clips.size()!=10 or seen.size()!=40 or motion_source.BODY_ROWS.size()!=10:
+        return _fail("LD05 ten-work authored frame coverage incomplete.")
+    for profile in motion_source.ROWS:
+        if not clips.has(str(profile)):
+            return _fail("LD05 actual job profile has no authored clip: "+str(profile))
+    var receipt:=FileAccess.open(out.path_join("field_ten_body_atlas_receipt.json"),FileAccess.WRITE)
+    if receipt==null:
+        return _fail("LD05 body atlas receipt unavailable.")
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"clips":clips,"distinct_imported_cels":seen.size(),"scope":"imported source and exact frame clock; paid runtime coverage separately reported"}, "  "))
+    receipt.close()
+    print("FIELD TEN BODY ATLAS CLOCK PASS profiles=",clips.size()," unique_cels=",seen.size())
+    return true
+
 func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var field := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
     if field == null or not BuildingSystem.new()._v3_active(state):
@@ -1021,13 +1091,13 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         if prop_atlas==null or prop_atlas.get_size()!=Vector2(512,640):
             return _fail("Field work-prop atlas missing or wrong imported size.")
         if motion_source.body_candidate_enabled():
-            var body_atlas: Texture2D=motion_source.body_candidate_texture("sow")
-            if body_atlas==null or body_atlas.get_size()!=Vector2(1024,1024):
-                return _fail("LD05 exact review atlas missing or wrong size.")
+            if not _v9_ten_worker_body_atlases(out,motion_source):
+                return false
             var candidate_jobs:=0
             for row in art_rows:
-                if bool(row.get("worker",false)) and str(row.get("work_profile","")) in motion_source.BODY_ROWS:
-                    if str(row.get("body_source",""))!="field_worker_candidate_v1:"+str(row["work_profile"]):
+                if bool(row.get("worker",false)):
+                    var profile:=str(row.get("work_profile",""))
+                    if profile not in motion_source.ROWS or str(row.get("body_source",""))!=motion_source.body_source(profile) or not str(row.get("body_source","")).begins_with("field_worker_candidate_"):
                         return _fail("LD05 candidate body not bound to actual worker.")
                     candidate_jobs+=1
             if candidate_jobs==0:
@@ -1148,7 +1218,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
                 var body_name:=str(live.get("body_source",""))
                 if body_name!=str(motion_bodies.get(job_id,"")):
                     return _fail("Field body source changed during the same paid job.")
-                var last_frame:=3 if body_name.begins_with("field_worker_candidate_v1:") else 7
+                var last_frame:=3 if body_name.begins_with("field_worker_candidate_") else 7
                 if frame_no<0 or frame_no>last_frame:
                     return _fail("Invalid actual Field work frame: "+str(frame_no))
                 if not frames.has(frame_no):
