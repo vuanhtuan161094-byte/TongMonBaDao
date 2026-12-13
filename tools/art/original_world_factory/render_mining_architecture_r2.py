@@ -128,9 +128,24 @@ def crystal(name,x,y,z,r,h,mat,lean=0):
 # walls on the far side, low foreground retaining walls for camera clearance.
 # World placement stays within original central mine feature.
 floor_z=.42
-floor=cube("bedrock_floor",0,10.9,.24,16.8,14.0,.36,slate,.0,True)
-# An exposed front landing, not a certified connection to the old road.
-cube("entry_landing",0,3.7,.24,4.0,1.0,.36,edge,.0,True)
+# CI437 OPEN/DETAIL: the old landing overlapped the main floor by .30
+# source units at exactly the same Z, producing a black seam. Use one
+# manifold extrusion with a continuous entrance tongue, not two coplanar slabs.
+outline=[(-8.4,3.9),(-2.0,3.9),(-2.0,3.2),(2.0,3.2),(2.0,3.9),(8.4,3.9),(8.4,17.9),(-8.4,17.9)]
+n=len(outline)
+verts=[tuple(point(x,y,z)) for z in (.06,floor_z) for x,y in outline]
+faces=[tuple(reversed(range(n))),tuple(range(n,n*2))]
+faces.extend((i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n))
+floor_mesh=bpy.data.meshes.new("KK_continuous_floor")
+floor_mesh.from_pydata(verts,[],faces);floor_mesh.update()
+floor=bpy.data.objects.new("KK_continuous_floor_and_landing",floor_mesh)
+candidate.objects.link(floor)
+floor.data.materials.append(slate)
+new_objects.append(floor);walkables.append(floor)
+# Verify closed manifold edge incidence, not just the visual seam.
+from collections import Counter
+edges=Counter(tuple(sorted((face[i],face[(i+1)%len(face)]))) for face in faces for i in range(len(face)))
+assert all(v==2 for v in edges.values()), "KK floor must be one closed solid"
 # Floor patterns are below the walking surface; do not add invisible obstacles.
 for side in (-1,1):
     cube("low_cut_edge",side*8.04,10.9,.58,.52,13.8,.32,edge,.055)
@@ -183,15 +198,38 @@ for row in range(5):
         foot=point(side*3.25,yy,floor_z)
         anchors.append({"id":sid,"xyz":[foot.x,-foot.y,foot.z],"local":[side*3.25,yy,floor_z],"ore_appearance":ore,
                         "facing":"left" if side==-1 else "right","status":"ART_ANCHOR_NOT_CANONICAL_JOB"})
-        routes.append({"id":"aisle_to_"+sid,"waypoints_local":[[0,4.3,floor_z],[0,yy,floor_z],[side*3.25,yy,floor_z]]})
+        routes.append({"id":"aisle_to_"+sid,"waypoints_local":[[0,3.45,floor_z],[0,4.3,floor_z],[0,yy,floor_z],[side*3.25,yy,floor_z]]})
 # Render registration and verification use real evaluated triangles.
 # Include any original common mining object overlapping the new work envelope.
 bpy.context.view_layer.update()
 def bounds(o):
     pts=[o.matrix_world@Vector(v) for v in o.bound_box]
     return tuple(min(v[i] for v in pts) for i in range(3)),tuple(max(v[i] for v in pts) for i in range(3))
+# CI437 CONTEXT: the historical feature selection window cut through both
+# side hoists. The central portal is at local x=0; the two hoists are at
+# local x=+/-13.6. Preserve feature-owned hoist pieces with common scenery.
+# No broad name-only deletion: classify only the already locked members.
+roof_parts=("curving hip seam","Natural split mountain stone","curved glazed roof",
+            "eave edge","glazed tile ribs","bronze ridge pearl","ridge ornament",
+            "round timber","upturned ridge fin","gilded upturned eave","ridge cap")
+retained_feature=set()
+for name in feature_names:
+    ob=original_mine[name];lo,hi=bounds(ob)
+    mid_x=(lo[0]+hi[0])/2-ox
+    if name.startswith(roof_parts) and not name.startswith("Natural split mountain stone") and abs(mid_x)>8.0:
+        retained_feature.add(name)
+# The four round timber members belong to the side hoists, never the portal.
+timbers={n for n in feature_names if n.startswith("round timber")}
+assert len(timbers)==4 and timbers<=retained_feature
+assert any((sum(bounds(original_mine[n])[i][0] for i in (0,1))/2-ox)<-8 for n in retained_feature)
+assert any((sum(bounds(original_mine[n])[i][0] for i in (0,1))/2-ox)>8 for n in retained_feature)
+replacement_names=feature_names-retained_feature
+assert retained_feature and replacement_names and not retained_feature&replacement_names
+assert replacement_names|retained_feature==feature_names
+assert all(name in replacement_names for name in feature_names if name.startswith(("mine shadow portal","mine stone buttress","mine heavy lintel","cut quarry terrace","Natural split mountain stone")))
+open_preserved=common_names|retained_feature
 near_common=[]
-for name in common_names:
+for name in open_preserved:
     o=original_mine[name];lo,hi=bounds(o)
     if hi[0]>=ox-8.5 and lo[0]<=ox+8.5 and hi[1]>=oy+3.1 and lo[1]<=oy+18 and hi[2]>=oz+.3:
         near_common.append(o)
@@ -255,6 +293,8 @@ assert len(anchors)==len(routes)==10
 receipt={"schema":"tmb.mining.architecture.r2","status":"SOURCE_CANDIDATE_NOT_RUNTIME",
          "source_sha256":SOURCE_HASH,"complete_manifest_sha256":MANIFEST_HASH,
          "source_feature_members":sorted(feature_names),"preserved_common_members":sorted(common_names),
+         "open_retained_feature_members":sorted(retained_feature),"open_replacement_members":sorted(replacement_names),
+         "entry_floor":{"single_manifold_solid":True,"outline_local":outline,"first_route_y":3.45,"previous_route_y":4.3},
          "local_origin_blender":[ox,oy,oz],"parcel":plot["rect"],"native_projection":[25,13],
          "new_meshes":len(new_objects),"existing_exterior_slots":source_slots,
          "candidate_anchors":anchors,"candidate_routes":routes,
@@ -263,7 +303,8 @@ receipt={"schema":"tmb.mining.architecture.r2","status":"SOURCE_CANDIDATE_NOT_RU
          "clear_anchors":sum(a["status"]=="SOURCE_CLEAR" for a in anchors),
          "clear_routes":sum(a["status"]=="SOURCE_CLEAR" for a in routes),
          "renders":{},"limits":["OPEN is proposed new cutaway geometry; CLOSED is the original locked quarry feature.",
-         "Candidate routes end at the local aisle only. No connection to the existing certified exterior/warehouse network or worker capacity granted.",
+         "Candidate routes include the continuous entrance landing and local aisle only. No connection to the existing certified exterior/warehouse network or worker capacity granted.",
+         "OPEN geometry layer excludes original hoist fragments; the context preserves them. Future runtime staging must retain both side hoists as original objects using the explicit replacement and retained lists.",
          "Four appearance keys are illustrative new material samples, not gameplay nodes or availability claims.",
          "Ray probes are evaluated-mesh source evidence, not full continuous swept collision, actual Godot navigation, or hand contact.",
          "No runtime activation, Save, economy, or map registration changes."]}
@@ -324,7 +365,7 @@ detail_pts=[o.matrix_world@Vector(v) for o in new_objects for v in o.bound_box]
 frame(detail_pts,native_ppu*1.8)
 render("mine_R2_OPEN_detail",new_objects,native_ppu*1.8)
 # Same exact parcel with preserved surrounding mining compound for seam review.
-context_objects=[original_mine[n] for n in common_names]+new_objects
+context_objects=[original_mine[n] for n in sorted(open_preserved)]+new_objects
 context_pts=[o.matrix_world@Vector(v) for o in context_objects for v in o.bound_box]
 frame(context_pts,native_ppu)
 render("mine_R2_OPEN_context",context_objects,native_ppu,True)
@@ -332,6 +373,8 @@ assert sha(SOURCE)==SOURCE_HASH and sha(LIVING/"complete_manifest.json")==MANIFE
 receipt["source_unchanged"]=True
 receipt["complete"]=True
 receipt["geometry_gate"]="PASS_SOURCE_PROBES" if receipt["clear_anchors"]==10 and receipt["clear_routes"]==10 else "HOLD_BLOCKED_ANCHORS_OR_ROUTES"
+receipt["preserved_side_hoist_feature_count"]=len(retained_feature)
+receipt["seam_correction"]="single continuous manifold floor; visual review of revised render required"
 dump()
 print("KK_R2_ARCHITECTURE_COMPLETE",receipt["new_meshes"],receipt["clear_anchors"],receipt["clear_routes"],receipt["geometry_gate"],flush=True)
 # Keep artifact even if a physical route fails. CI must not advertise success.
