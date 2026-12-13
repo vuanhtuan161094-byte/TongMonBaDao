@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="192" viewBox="0 0 512 192">
 <defs>
  <linearGradient id="upper" x1="0" y1="0" x2="0.08" y2="1">
-  <stop offset="0" stop-color="#337da7" stop-opacity=".91"/><stop offset=".19" stop-color="#79dfe9" stop-opacity=".90"/><stop offset=".39" stop-color="#53c0d8" stop-opacity=".53"/><stop offset=".76" stop-color="#247da9" stop-opacity=".42"/><stop offset="1" stop-color="#aefaf0" stop-opacity=".85"/>
+  <stop offset="0" stop-color="#21649b" stop-opacity=".96"/><stop offset=".19" stop-color="#79dfe9" stop-opacity=".90"/><stop offset=".39" stop-color="#369ac8" stop-opacity=".65"/><stop offset=".76" stop-color="#22699f" stop-opacity=".55"/><stop offset="1" stop-color="#aefaf0" stop-opacity=".85"/>
  </linearGradient>
  <linearGradient id="lower" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#effff2" stop-opacity=".96"/><stop offset=".19" stop-color="#7fe7e3" stop-opacity=".80"/><stop offset=".43" stop-color="#3c97ce" stop-opacity=".48"/><stop offset=".72" stop-color="#235d9b" stop-opacity=".62"/><stop offset="1" stop-color="#50bbc8" stop-opacity=".85"/>
+  <stop offset="0" stop-color="#effff2" stop-opacity=".96"/><stop offset=".19" stop-color="#7fe7e3" stop-opacity=".80"/><stop offset=".43" stop-color="#2674b4" stop-opacity=".65"/><stop offset=".72" stop-color="#174a8a" stop-opacity=".79"/><stop offset="1" stop-color="#50bbc8" stop-opacity=".85"/>
  </linearGradient>
  <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b1ffef" stop-opacity="0"/><stop offset=".22" stop-color="#d1ffed" stop-opacity=".63"/><stop offset=".59" stop-color="#63cbe8" stop-opacity=".32"/><stop offset=".84" stop-color="#b9fff6" stop-opacity=".80"/><stop offset="1" stop-color="#ffffe9" stop-opacity=".96"/></linearGradient>
  <linearGradient id="guard" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#e9fff2" stop-opacity=".95"/><stop offset=".28" stop-color="#6de5dc" stop-opacity=".89"/><stop offset=".61" stop-color="#3b83b3" stop-opacity=".60"/><stop offset="1" stop-color="#c4fff1" stop-opacity=".85"/></linearGradient>
@@ -14,7 +14,7 @@
 </defs>
 <!-- One stable spectral jian. Continuous optical facets, translucent interior, selective hard edge. -->
 <path d="M151 80 Q175 76 184 70 Q272 75 350 80 Q427 85 483 96 Q423 107 350 112 Q272 117 184 122 Q169 117 154 112Z" fill="none" stroke="#65d4e9" stroke-width="16" stroke-linejoin="round" opacity=".09"/>
-<path d="M154 80 Q175 76 184 70 Q272 75 350 80 Q427 85 483 96 Q423 107 350 112 Q272 117 184 122 Q169 117 154 112Z" fill="none" stroke="#20577e" stroke-width="4.5" stroke-opacity=".80" stroke-linejoin="round"/>
+<path d="M154 80 Q175 76 184 70 Q272 75 350 80 Q427 85 483 96 Q423 107 350 112 Q272 117 184 122 Q169 117 154 112Z" fill="none" stroke="#193f76" stroke-width="6" stroke-opacity=".94" stroke-linejoin="round"/>
 <path d="M154 80 Q175 76 184 70 Q272 75 350 80 Q427 85 483 96 L158 96Z" fill="url(#upper)"/>
 <path d="M158 96 L483 96 Q423 107 350 112 Q272 117 184 122 Q169 117 154 112Z" fill="url(#lower)"/>
 <g clip-path="url(#bladeClip)">
@@ -26,19 +26,19 @@
  <path d="M192 106 C227 103 251 110 282 104 M308 103 C343 102 377 98 407 99" stroke="#a5ecf2" stroke-width="2.5" opacity=".75" fill="none" stroke-linecap="round"/>
  <path d="M206 85 Q236 86 261 88 M286 108 L306 106 M367 92 L399 94" stroke="#fffde9" stroke-width="2.4" opacity=".78" fill="none" stroke-linecap="round"/>
 </g>
-<path d="M184 70 Q272 75 350 80 Q427 85 483 96" fill="none" stroke="#5bcadf" stroke-width="4.8" stroke-opacity=".85" stroke-linecap="round"/>
+<path d="M184 70 Q272 75 350 80 Q427 85 483 96" fill="none" stroke="#398fbd" stroke-width="4.0" stroke-opacity=".88" stroke-linecap="round"/>
 <path d="M184 72 Q272 77 350 82 Q427 87 481 96" fill="none" stroke="#eaffef" stroke-width="2.8" stroke-opacity=".94" stroke-linecap="round"/>
-<path d="M184 122 Q272 117 350 112 Q423 107 483 96" fill="none" stroke="#57bfe3" stroke-width="4" stroke-opacity=".9" stroke-linecap="round"/>
+<path d="M184 122 Q272 117 350 112 Q423 107 483 96" fill="none" stroke="#2c7eb5" stroke-width="4.6" stroke-opacity=".92" stroke-linecap="round"/>
 <path d="M184 119 Q272 114 350 110 Q423 105 481 96" fill="none" stroke="#adf9ed" stroke-width="2.1" stroke-opacity=".85" stroke-linecap="round"/>
 <path d="M164 96 C255 94 369 95 483 96" fill="none" stroke="#faffeb" stroke-width="3.6" stroke-linecap="round" opacity=".96"/>
 <!-- Dissolved jade hilt: no dense metal slabs; quiet warm seals mark the grip and guard. -->
-<path d="M51 89 L65 84 L77 89 L137 85 L153 89 L153 103 L137 107 L77 103 L65 108 L51 103 L46 96Z" fill="url(#grip)" stroke="#2c6288" stroke-width="3" stroke-opacity=".78"/>
+<path d="M51 89 L65 84 L77 89 L137 85 L153 89 L153 103 L137 107 L77 103 L65 108 L51 103 L46 96Z" fill="url(#grip)" stroke="#1c4e80" stroke-width="4" stroke-opacity=".91"/>
 <path d="M70 90 L139 88 L139 104 L70 102Z" fill="url(#grip)" opacity=".66"/>
 <g stroke="#a1efde" stroke-width="2.3" stroke-opacity=".75"><path d="M80 88 L89 104 M93 88 L102 104 M106 88 L115 105 M119 88 L128 105"/></g>
 <path d="M52 90 L65 85 L75 91 L75 101 L65 107 L52 102 L46 96Z" fill="url(#gem)" stroke="#80d9e3" stroke-width="2.6"/>
 <path d="M55 95 L65 90 L71 96 L65 102Z" fill="#efffe4" opacity=".86"/>
 <path d="M134 87 L141 84 L149 89 L149 103 L141 108 L134 105Z" fill="url(#guard)" stroke="#5bbbd3" stroke-width="1.8"/>
-<path d="M151 83 C153 73 145 63 129 53 C146 55 164 63 177 77 L187 88 L174 96 L187 104 L177 115 C164 129 146 137 129 139 C145 129 153 119 151 109 L141 104 L139 96 L141 88Z" fill="url(#guard)" stroke="#2a668b" stroke-width="3.2" stroke-opacity=".85" stroke-linejoin="round"/>
+<path d="M151 83 C153 73 145 63 129 53 C146 55 164 63 177 77 L187 88 L174 96 L187 104 L177 115 C164 129 146 137 129 139 C145 129 153 119 151 109 L141 104 L139 96 L141 88Z" fill="url(#guard)" stroke="#1a4c78" stroke-width="4.0" stroke-opacity=".96" stroke-linejoin="round"/>
 <path d="M130 54 C148 63 164 74 174 86 L165 93 M130 138 C148 129 164 118 174 106 L165 99" fill="none" stroke="#c4ffed" stroke-width="3.7" stroke-linecap="round" opacity=".95"/>
 <path d="M136 58 Q153 68 161 82 M136 134 Q153 124 161 110" fill="none" stroke="#ffeac2" stroke-width="2.4" stroke-linecap="round" opacity=".86"/>
 <path d="M153 82 Q161 73 170 83 L179 96 L170 109 Q161 119 153 110 L144 96Z" fill="url(#gem)" stroke="#abf5e5" stroke-width="2.5" stroke-opacity=".9"/>

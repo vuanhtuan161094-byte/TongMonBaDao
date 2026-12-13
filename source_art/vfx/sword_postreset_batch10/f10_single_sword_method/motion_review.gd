@@ -43,7 +43,7 @@ func _process(_delta:float)->void:
         player.show()
         player.seek(minf(t,float(player.duration())))
         var anchor:Vector2=blade_node.to_global(Vector2(65.0/512.0-0.5,0.0))
-        var id:String="outbound_body" if t>=0.035 and t<=0.60 else ("inbound_body" if t>=0.785 and t<=1.05 else "")
+        var id:String="outbound_body" if t>=0.035 and t<=0.60 else ("inbound_body" if t>=0.815 and t<=1.05 else "")
         if id!="":
             var ribbon:MeshInstance2D=ribbons[id]
             if ribbon.mesh==null or ribbon.mesh.get_surface_count()==0:
