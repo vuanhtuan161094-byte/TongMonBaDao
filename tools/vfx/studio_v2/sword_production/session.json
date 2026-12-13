@@ -286,6 +286,66 @@
               "repository_binary_uploaded": false
             },
             "limitations": "Native isolated authoring test. Not reference-quality final VFX; flow/ribbon and impact still slender/simple; front-only actor poses; simulated depth and additive spill, not true volumetric or physical lighting. One transient shader cache read error during concurrent capture; sequential rerender and final logs checked. Owner visual approval pending. No gameplay/Save changes."
+          },
+          "spectral_r3_motion": {
+            "status": "OPEN_VISUAL_REVIEW",
+            "owner_feedback": "2026-12-14 ICT: sword appearance accepted; continue production and verify multiple directions. No final skill or production approval.",
+            "source": {
+              "name": "spectral_ivory_gold_jian_vfx_asset.png",
+              "sha256": "0aa257108578f3b51bc5c83cd36ee1b1811e72c9ae52f336fb9599964b5c072b",
+              "body_sha256": "a86b5fc94b7ead1feeee33a8337fc591eae8b97ae6aed43b452d3385950efbca",
+              "method": "Painted source decomposition, emission mask, rectified ribbon, independent animated UV/mesh layers; some crossings baked in original body remain."
+            },
+            "native": {
+              "engine": "Godot 4.7.2",
+              "renderer": "GL Compatibility",
+              "clips": 12,
+              "frames": 1662,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "direction_fixtures": 6,
+              "sequence_modes": [
+                "TIEN",
+                "THAN"
+              ],
+              "release_frames": [
+                [
+                  12,
+                  27,
+                  42
+                ],
+                [
+                  12,
+                  27,
+                  42,
+                  57,
+                  72
+                ]
+              ],
+              "ground_reach_cells": [
+                3.5,
+                5
+              ],
+              "cross_angles_deg": [
+                30,
+                -30
+              ],
+              "transverse_length_cells": 3.6,
+              "terminal_radius_cells": 1.4,
+              "receipt_sha256": "67a87f7308e62f81de8feaf293a12b4ec735dd5c2760cdb5d85cff0388199654",
+              "video_sha256": "bc3460975227838019b8afeeb4d3465d965edad52ba3f24348b4021f93cd0338",
+              "board_sha256": "685df47153e22e9a7bba7e976c50a345cf8b210b8dd190b1ee32d6b97ec6b915"
+            },
+            "archive": {
+              "name": "F01_Spectral_Sword_R3_Motion_Source.zip",
+              "sha256": "f92d5a9814d3ab6935338d4da28f4e66723ca10b38364e36ba14f4a81340e870",
+              "bytes": 16424584,
+              "files": 140,
+              "repository_binary_uploaded": false
+            },
+            "limitations": "2D screen rotation/foreshortening; not true 3D multiview. Native authoring fixture; release timing and path geometry checked, contact events synthetic. Third visual sweep reversed along its same undirected strip, not a gameplay decision. Direction 6 is a stress test, not another phase. Nhân melee not rebuilt in this batch; bright-background contrast, low transverse vs vertical differentiation, final climax and crowded gameplay remain open. No gameplay/Save changes."
           }
         },
         "G05": {
