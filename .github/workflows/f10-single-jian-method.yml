@@ -47,8 +47,8 @@ jobs:
           rm -rf "$W/m" "$W/m.tgz"
           cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/jian.svg source_art/vfx/sword_postreset_batch10/f10_single_sword_method/assets.json source_art/vfx/sword_postreset_batch10/f10_single_sword_method/*.vfx.json "$W/lab/source/"
           cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/project.godot source_art/vfx/sword_postreset_batch10/f10_single_sword_method/rasterize.gd source_art/vfx/sword_postreset_batch10/f10_single_sword_method/motion_review.gd source_art/vfx/sword_postreset_batch10/f10_single_sword_method/motion_review.tscn "$W/lab/"
-          cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/run.sh source_art/vfx/sword_postreset_batch10/f10_single_sword_method/review_native.py tools/vfx/studio_v2/import_master.py tools/vfx/prepare_g3_source_review.py "$W/"
-          cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/jian.svg source_art/vfx/sword_postreset_batch10/f10_single_sword_method/assets.json source_art/vfx/sword_postreset_batch10/f10_single_sword_method/*.vfx.json "$O/"
+          cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/run.sh source_art/vfx/sword_postreset_batch10/f10_single_sword_method/review_native.py source_art/vfx/sword_postreset_batch10/f10_single_sword_method/bake_mesh.py tools/vfx/studio_v2/import_master.py tools/vfx/prepare_g3_source_review.py "$W/"
+          cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/bake_mesh.py source_art/vfx/sword_postreset_batch10/f10_single_sword_method/assets.json source_art/vfx/sword_postreset_batch10/f10_single_sword_method/*.vfx.json "$O/"
       - name: Prepare isolated Linux software-rendering runtime
         shell: bash
         run: |
@@ -60,7 +60,7 @@ jobs:
           cat > "$D/Dockerfile" <<'EOF'
           FROM ubuntu:24.04
           ENV DEBIAN_FRONTEND=noninteractive
-          RUN apt-get update -qq && apt-get install -y --no-install-recommends bash ca-certificates coreutils libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libegl1 libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers libasound2t64 libpulse0 libfontconfig1 libfreetype6 fonts-dejavu-core libudev1 libdbus-1-3 libxkbcommon0 xvfb xauth ffmpeg python3 python3-pil && rm -rf /var/lib/apt/lists/*
+          RUN apt-get update -qq && apt-get install -y --no-install-recommends bash ca-certificates coreutils libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libegl1 libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers libasound2t64 libpulse0 libfontconfig1 libfreetype6 fonts-dejavu-core libudev1 libdbus-1-3 libxkbcommon0 xvfb xauth ffmpeg python3 python3-pil python3-numpy && rm -rf /var/lib/apt/lists/*
           EOF
           docker build -t tmb-vfx-native-lab:local "$D"
           docker image inspect tmb-vfx-native-lab:local --format 'LAB_IMAGE_ID={{.Id}}' >> "$RUNNER_TEMP/native-lab-output/provenance.txt"

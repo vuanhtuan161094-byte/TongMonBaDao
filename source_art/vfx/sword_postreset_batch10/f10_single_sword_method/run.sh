@@ -5,10 +5,10 @@ mkdir -p "$HOME" /out
 G=/work/godot
 P=/work/lab
 "$G" --version | tee /out/godot_version.txt
-"$G" --headless --path "$P" --script res://rasterize.gd > /out/raster.log 2>&1
-cp "$P/source/jian.png" /out/jian.png
+python3 /work/bake_mesh.py --out /out | tee /out/mesh_bake.log
+cp /out/jian.png /out/jian_roll_atlas.png "$P/source/"
 timeout 240 "$G" --headless --path "$P" --editor --import > /out/import.log 2>&1
-python3 /work/import_master.py --source /out/jian.png --out /out/studio --name jian --size 256 96 --anchor 256 96 --origin original --provenance 'original hand-authored layered jian SVG, source-only, exact workflow SHA' --sampling lanczos > /out/studio.log
+python3 /work/import_master.py --source /out/jian.png --out /out/studio --name jian --size 256 96 --anchor 256 96 --origin original --provenance 'original editable mesh and offline spectral material bake, source-only, exact workflow SHA' --sampling lanczos > /out/studio.log
 python3 /work/prepare_g3_source_review.py --source /out/jian.png --motif-width 104 --out /out/jian_g3_104.png --manifest /out/jian_g3_104.json
 python3 /work/prepare_g3_source_review.py --source /out/jian.png --motif-width 76 --out /out/jian_g3_76.png --manifest /out/jian_g3_76.json
 for spec in single_jian; do

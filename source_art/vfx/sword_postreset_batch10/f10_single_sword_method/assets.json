@@ -2,7 +2,15 @@
   "assets": {
     "jian": {
       "path": "jian.png",
-      "description": "C original spectral jian; substantially widened translucent two-facet body, readable warm-edged guard, true source pivot256,96 and pommel65,96. Native fourfold camera view is review only.",
+      "description": "Offline orthographic source bake from original closed 3D mesh; 512x192; source-only material view.",
+      "tiles": "none",
+      "srgb": true,
+      "filter": "linear"
+    },
+    "jian_roll": {
+      "path": "jian_roll_atlas.png",
+      "kind": "texture",
+      "description": "24 deterministic views of the same editable jian mesh, 6x4 grid, one fixed source pivot and pommel, 2D runtime candidate only.",
       "tiles": "none",
       "srgb": true,
       "filter": "linear"
