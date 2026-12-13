@@ -28,8 +28,103 @@
           }
         },
         "G02": {
-          "status": "OPEN",
-          "note": "Exact original actor/weapon/socket source and anchor verification required; do not reuse capture-derived pose proxies."
+          "status": "COMPLETE",
+          "evidence": {
+            "actor_source_blob": "21b0a0742c63d77b3e5979ff5526da8aa1db1de2",
+            "weapon_source_blob": "134101c95d4cd9a4b8261400d9f64889ed2d7942",
+            "socket_source_blob": "321b22589eb3eb6e80b346d415a7ef001dc162f2",
+            "anchor_review": {
+              "status": "G02_COMPLETE_ANCHOR_FOUNDATION_ONLY",
+              "engine": "4.7.2.stable.official.ed1daf0bf",
+              "renderer": "GL Compatibility / llvmpipe",
+              "source_artifact": 16683935384,
+              "source_sha": "3a803092aca309ec7d2bd3eefe15b589b1d54fc1",
+              "asset_checks": "Exact Git blobs, 4/4 original pose SHA256 and atlas pixel identity, weapon SHA256 verified",
+              "limitations": "Front-only authored cels, retimed presentation fixture, grid not actual PvE; no new animation, VFX, gameplay, art approval or runtime integration. Socket error checks math, not anatomical hand registration.",
+              "modes": {
+                "nhan": {
+                  "zoom": 2.4,
+                  "release_frames": {
+                    "12": 2
+                  },
+                  "pose_count": 4,
+                  "socket_math_error_px": 0,
+                  "video_sha256": "c1703cc6bb4a31e1773f803d19c3eedf7db1ea2f027ac89515cb0e19f45b7d01"
+                },
+                "tien": {
+                  "zoom": 1,
+                  "release_frames": {
+                    "12": 2,
+                    "27": 2,
+                    "42": 2
+                  },
+                  "pose_count": 4,
+                  "socket_math_error_px": 0,
+                  "video_sha256": "c26b570f8b17a512c1095801ec2a181da6efb5f3af469db68b991c7ca06aa340"
+                },
+                "than": {
+                  "zoom": 1,
+                  "release_frames": {
+                    "12": 2,
+                    "27": 2,
+                    "42": 2,
+                    "57": 2,
+                    "72": 2
+                  },
+                  "pose_count": 4,
+                  "socket_math_error_px": 0,
+                  "video_sha256": "8b24be29656e2bfe283287404872ee2479edfa972f7cb4d71dee3542780a76fc"
+                }
+              }
+            }
+          }
+        },
+        "G03": {
+          "status": "COMPLETE",
+          "evidence": {
+            "master_manifest": "99bb9b4e5adb5e023e103863a6fe117acbad4c4c97a49a49645bc87c58bee57f",
+            "dark_light_review": {
+              "native_1.0.png": "fff2e376f8ac41847c3b085b806ab42c928352c50201a372bbab57b797251522",
+              "native_2.4.png": "f62d96e052368ee93beaff033f6a6e88c1006adf11e43beec52501ddc36d5932",
+              "native_components_2.4.png": "8b75b25676b08daba071eaab86607790a63adadf3479108da682ccaae872322c",
+              "native_geometry.png": "ae1c724b947bc9f6c666c1407b999523776349805cbac34a5ba58d0bec7decdb"
+            },
+            "source_provenance": [
+              {
+                "file": "kim_element_sword_energy_vfx_sheet.png",
+                "sha256": "60aab6f70790118e6154b3f8e6126d45218eb7ec84581c1672d553cf2983164d"
+              },
+              {
+                "file": "golden_sword_energy_vfx_asset_grid.png",
+                "sha256": "ca708a6abebb3ddc23e2ef4a4c493299c034ccc19a9c83ad3f9a98836442f93a"
+              },
+              {
+                "file": "ivory_gold_sword_slash_vfx_kit.png",
+                "sha256": "86a2bc7c38430b2957a901416348ffb49c18c6438200f45c5968b4a6d65e1fbc"
+              },
+              {
+                "file": "metallic_gold_sword_impact_vfx_kit.png",
+                "sha256": "3855c6b260f1db8952ec12d6e16f7f136f105ccfaff72156f074fa5b80181572"
+              },
+              {
+                "file": "ink_gold_xianxia_sword_vfx_kit.png",
+                "sha256": "e04f06629588a9ae58ed8a3236e6e8a6e1407f381c31d88bd6a2eb9f8ed994ca"
+              }
+            ],
+            "receipt": "a2d0eebf07e0e7c128ec206ea469a4ed1861df41ceb546e5cc6cae830cc35888",
+            "scope": "Source material production and static native preflight only; no owner visual approval or production activation",
+            "hold_cut": 24,
+            "local_archive": {
+              "name": "F01_G03_Material_Production_R2.zip",
+              "sha256": "793e8fc1a31256ea077de97fdc60fb8311da9d80da2fa62e7ab7cc938fafddd5",
+              "bytes": 40554180,
+              "repository_binary_uploaded": false
+            }
+          }
+        },
+        "G04": {
+          "status": "PENDING",
+          "note": "Motion work only after G03 source review; no gameplay."
         }
       }
     },
