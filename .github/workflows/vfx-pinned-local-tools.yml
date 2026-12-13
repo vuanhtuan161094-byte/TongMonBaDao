@@ -1,0 +1,40 @@
+name: VFX pinned local source tools
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/vfx-pinned-local-tools.yml'
+permissions:
+  contents: read
+concurrency:
+  group: vfx-local-tools-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and verify exact official source-authoring tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/vfx-toolpack"
+          mkdir -p "$P" "$RUNNER_TEMP/maneki-stage"
+          curl -fsSL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip" -o "$P/godot.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $P/godot.zip" | sha256sum -c -
+          curl -fsSL --retry 3 "https://codeload.github.com/francosae/maneki-vfx/tar.gz/38e2a71403ebbf30bab5836360419b0c7c5a9a32" -o "$RUNNER_TEMP/m.tgz"
+          tar -xzf "$RUNNER_TEMP/m.tgz" -C "$RUNNER_TEMP/maneki-stage" --strip-components=1
+          cd "$RUNNER_TEMP/maneki-stage"
+          test "$(git hash-object addons/maneki_vfx/maneki_vfx.gd)" = b66cac79cf6b077d345f73a923a4a9b744f78856
+          test "$(git hash-object addons/maneki_vfx/tools/validate.gd)" = 384de2a36bcdb271067242737909c67de793ead5
+          tar -czf "$P/maneki-addon.tgz" addons/maneki_vfx LICENSE THIRD_PARTY.md
+          cd "$P"
+          sha256sum godot.zip maneki-addon.tgz > SHA256SUMS
+          printf 'GODOT=4.7.2-stable\nMANEKI=38e2a71403ebbf30bab5836360419b0c7c5a9a32\nSOURCE_ONLY=1\nSOURCE_SHA=%s\n' "$GITHUB_SHA" > provenance.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vfx-pinned-local-tools-${{ github.sha }}
+          path: ${{ runner.temp }}/vfx-toolpack/
+          compression-level: 0
+          retention-days: 7
