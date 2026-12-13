@@ -2,7 +2,8 @@ extends RefCounted
 ## Presentation-only profile of the real paid job. The approved AT13 body
 ## cels and foot pivot remain unchanged. Props are new, decorative, discrete
 ## SVG cels; they never grant seed, output, water, Qi or work.
-const PROPS := preload("res://art/uiux/field_growth_v2/work_props.svg")
+const PROPS_PATH := "res://art/uiux/field_growth_v2/work_props.svg"
+static var _props_texture: Texture2D
 const CELL := 64
 const ROWS := ["sow","harvest_grain","harvest_leaf","harvest_root","harvest_fruit","nursery","survey","soil","qi_branch","rejuvenate"]
 const TIMINGS := {
@@ -17,6 +18,15 @@ const TIMINGS := {
     "qi_branch":[210,170,150,150,200,190,160,220],
     "rejuvenate":[180,150,130,120,180,160,180,200]
 }
+# The canonical push smoke seeds script classes only, not imported SVGs.
+# Pure job/profile/timing logic must compile without the decorative atlas.
+# Only presentation requests this texture after editor import. Never cache
+# a failed lookup, and never invoke a missing resource loader.
+static func props_texture() -> Texture2D:
+    if _props_texture==null and ResourceLoader.exists(PROPS_PATH,"Texture2D"):
+        _props_texture=load(PROPS_PATH) as Texture2D
+    return _props_texture
+
 static func profile(plot: Dictionary) -> String:
     if str(plot.get("status",""))!="growing" or str(plot.get("economy_a_wage_job_id","")).is_empty():
         return ""

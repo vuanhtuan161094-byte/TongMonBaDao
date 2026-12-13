@@ -972,15 +972,21 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     var panel := screen.find_child("BuildingOperationPanel",true,false) as Control
     if panel == null or not panel.is_visible_in_tree() or panel.size.distance_to(Vector2(1280,720)) > 2.0:
         return _fail("Actual Field full-screen management missing.")
-    var qi := panel.find_child("V3FieldQiReadout",true,false) as Label
-    var plots := panel.find_child("Facility04Plots",true,false) as GridContainer
-    if qi == null or plots == null or plots.get_child_count() != BuildingSystem.new().spirit_field_plots(state,field).size():
-        return _fail("Field dashboard did not bind actual Qi and all plots.")
+    # The panel also contains duplicate plot grids on the inactive status
+    # and action tabs. Those nodes intentionally do not animate when hidden.
+    # Inspect the actual visible Overview, never the first global name match.
+    var dashboard:=panel.get_node_or_null("FacilityDashboard") as ScrollContainer
+    if dashboard==null or not dashboard.is_visible_in_tree():
+        return _fail("Actual Field Overview dashboard missing or hidden.")
+    var qi := dashboard.find_child("V3FieldQiReadout",true,false) as Label
+    var plots := dashboard.find_child("Facility04Plots",true,false) as GridContainer
+    if qi == null or not qi.is_visible_in_tree() or plots == null or not plots.is_visible_in_tree() or plots.get_child_count() != BuildingSystem.new().spirit_field_plots(state,field).size():
+        return _fail("Visible Field dashboard did not bind actual Qi and all plots.")
     var art_rows: Array = []
     for panel_row in plots.get_children():
-        var art_node := panel_row.find_child("FieldLivingPlotArt",true,false)
-        if art_node == null:
-            return _fail("Missing actual living plot illustration.")
+        var art_node := panel_row.find_child("FieldLivingPlotArt",true,false) as Control
+        if art_node == null or not art_node.is_visible_in_tree():
+            return _fail("Missing visible living plot illustration.")
         art_rows.append(art_node.call("evidence"))
     var nonempty_art := 0
     var worker_art := 0
@@ -992,6 +998,10 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
     if nonempty_art == 0 or worker_art == 0:
         return _fail("Living plot art did not bind the actual active source state.")
     if OS.get_environment("TMB_FIELD_V9_RUNTIME")=="1":
+        var motion_source=preload("res://src/presentation/uiux/field_work_motion.gd")
+        var prop_atlas: Texture2D=motion_source.props_texture()
+        if prop_atlas==null or prop_atlas.get_size()!=Vector2(512,640):
+            return _fail("Field work-prop atlas missing or wrong imported size.")
         var paint=preload("res://src/presentation/uiux/field_v9_painterly.gd")
         var all_ids: Array=SpiritCropRegistry.new().all_crop_ids()
         all_ids.append_array(ResourceRegistry.V3_SPECIAL_HERBS.keys())
@@ -1065,19 +1075,30 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         return false
     # Observe frame changes in the live Control alongside actual captures.
     var motion_frames: Dictionary={}
+    for row in art_rows:
+        if bool(row.get("worker",false)):
+            motion_frames[str(row.get("work_job_id",""))]=[]
     for sample in range(6):
         await create_timer(0.20).timeout
-        for panel_row in plots.get_children():
-            var living:=panel_row.find_child("FieldLivingPlotArt",true,false)
-            if living==null:
+        await process_frame
+        # Refresh can rebuild this grid. Resolve the current visible nodes,
+        # rather than retaining a stale/hidden Control from another tab.
+        var visible_grid:=dashboard.find_child("Facility04Plots",true,false) as GridContainer
+        if visible_grid==null or not visible_grid.is_visible_in_tree():
+            return _fail("Visible Field Overview grid disappeared during animation.")
+        for panel_row in visible_grid.get_children():
+            var living:=panel_row.find_child("FieldLivingPlotArt",true,false) as Control
+            if living==null or not living.is_visible_in_tree():
                 continue
             var live: Dictionary=living.call("evidence")
             if bool(live.get("worker",false)):
                 var job_id:=str(live.get("work_job_id",""))
                 if not motion_frames.has(job_id):
-                    motion_frames[job_id]=[]
+                    return _fail("Unexpected paid Field job during frozen capture: "+job_id)
                 var frames: Array=motion_frames[job_id]
                 var frame_no:=int(live.get("work_frame",-1))
+                if frame_no<0 or frame_no>7:
+                    return _fail("Invalid actual Field work frame: "+str(frame_no))
                 if not frames.has(frame_no):
                     frames.append(frame_no)
         if not await _capture(out.path_join("01_field_motion_%02d.png"%sample)):

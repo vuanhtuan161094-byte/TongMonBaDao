@@ -137,4 +137,6 @@ func _draw() -> void:
             var dest := Rect2(origin+Vector2(103,2)*s,Vector2(53,53)*s)
             draw_texture_rect_region(tex,dest,source)
             if not work_profile.is_empty():
-                draw_texture_rect_region(FIELD_MOTION.PROPS,Rect2(origin+Vector2(128,33)*s,Vector2(24,24)*s),FIELD_MOTION.source_rect(work_profile,animation_frame))
+                var props:=FIELD_MOTION.props_texture()
+                if props!=null:
+                    draw_texture_rect_region(props,Rect2(origin+Vector2(128,33)*s,Vector2(24,24)*s),FIELD_MOTION.source_rect(work_profile,animation_frame))

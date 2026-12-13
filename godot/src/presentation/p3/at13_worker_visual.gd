@@ -152,7 +152,9 @@ func _draw() -> void:
         draw_texture_rect_region(cargo,rect,cargo_source)
     # Ground props only; not a new body, hand socket, or production event.
     if mode=="work" and not field_profile.is_empty():
-        draw_texture_rect_region(FIELD_MOTION.PROPS,Rect2(-9,-22,28,28),FIELD_MOTION.source_rect(field_profile,frame))
+        var props:=FIELD_MOTION.props_texture()
+        if props!=null:
+            draw_texture_rect_region(props,Rect2(-9,-22,28,28),FIELD_MOTION.source_rect(field_profile,frame))
     if show_badge and get_global_transform().x.length()*SIZE >= 36.0:
         var icon := texture_for(job,"job_icon")
         if icon != null:
