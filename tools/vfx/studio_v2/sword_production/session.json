@@ -414,6 +414,93 @@
               "repository_binary_uploaded": false
             },
             "limitations": "No live PvE, collision, actual hit or Web performance verification. Human melee target at visible physical blade reach inside aim range; not proof of max-range hit. Midpoint cross-sweep contacts, transverse broadside blade pose and flight heights are visual fixture choices. Central target obscured briefly by final impact; energy volume and melee animation still below reference. Scene declared count includes quit tick; actual encoded total used. No final owner approval."
+          },
+          "kim_mach_r2": {
+            "status": "OPEN_VISUAL_REVIEW",
+            "owner_feedback": "Improve sword appearance and trailing motion; long strips must chop down, terminal circle must stab downward; slower visual cadence and larger readable Human slash.",
+            "source_basis": "Retained local Kim Mach R1 and approved R3 artwork, AS48/Jian/socket sources byte-identical; no gameplay changes.",
+            "native": {
+              "engine": "Godot 4.7.2 official",
+              "renderer": "GL Compatibility",
+              "cases": 38,
+              "encoded_frames": 6826,
+              "resolution": "1280x720",
+              "fps": 60,
+              "directional_cases": 24,
+              "cadence_review_cases": 3,
+              "locked_release_frames": [
+                [
+                  12
+                ],
+                [
+                  12,
+                  27,
+                  42
+                ],
+                [
+                  12,
+                  27,
+                  42,
+                  57,
+                  72
+                ]
+              ],
+              "locked_action_end_frames": [
+                30,
+                60,
+                90
+              ],
+              "review_only_release_frames": [
+                [
+                  18
+                ],
+                [
+                  18,
+                  44,
+                  70
+                ],
+                [
+                  18,
+                  44,
+                  70,
+                  100,
+                  133
+                ]
+              ],
+              "review_only_action_end_frames": [
+                42,
+                90,
+                156
+              ],
+              "aim_reach_cells": [
+                2.6,
+                3.5,
+                5
+              ],
+              "strip_width_cells": [
+                1,
+                1.2,
+                1.6
+              ],
+              "cross_angles_deg": [
+                30,
+                -30
+              ],
+              "transverse_length_cells": 3.6,
+              "terminal_radius_cells": 1.4,
+              "checks": "Independent receipt/ffprobe checks on 38 cases; all 24 directional fixtures, three misses, mixed phase miss and multi-target case; synthetic event input, original source byte hashes, geometry and locked times. Fixed cadence batch environment and rerendered.",
+              "receipt_sha256": "23f297150e7b451261be32e025c91c3b720acfa22f91dd7638968c93f1924da7",
+              "combined_sha256": "d68686bc78b57404da0d95aff18023773f519660d1e24c9dfaa5a6042e27e822",
+              "cadence_review_video_sha256": "db526b1e2f63de50c8c54613c69cf08785adf119a11f05f2b10d92d53d5a5c1e"
+            },
+            "archive": {
+              "name": "F01_Kim_Mach_R2_Source.zip",
+              "sha256": "6e26aa3b8fb2ed5674990ccd9325f246114ff04b20e3639435be228a4d8f0647",
+              "bytes": 41931674,
+              "files": 221,
+              "repository_binary_uploaded": false
+            },
+            "limitations": "Original front/mirror actor cels only, not eight-way animation. Isolated Godot visual fixture, synthetic contacts and visual flight times not live gameplay/collision. Review cadence not approved. Peripheral effects can approach frame boundary at 240%; locked cadence can overlap swords; energy remains thin vs reference. No performance or owner visual approval."
           }
         },
         "G05": {
