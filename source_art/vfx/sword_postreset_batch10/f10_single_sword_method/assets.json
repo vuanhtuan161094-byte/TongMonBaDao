@@ -1,0 +1,11 @@
+{
+  "assets": {
+    "jian": {
+      "path": "jian.png",
+      "description": "Original manually authored 512x192 blue-jade jian; tip points right; center pivot 256,96. Separate facets, cutting edge, guard and hilt.",
+      "tiles": "none",
+      "srgb": true,
+      "filter": "linear"
+    }
+  }
+}

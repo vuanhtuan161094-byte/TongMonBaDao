@@ -1,0 +1,524 @@
+{
+  "format": "maneki-vfx/0",
+  "name": "f10_single_jian_effekseer_comparison",
+  "comment": "Same Maneki blade and exact transforms. Maneki ribbons omitted; native Effekseer original upstream Parent Ribbon sample attached in lab only. No source-effect authoring or production rights inferred.",
+  "space": "2d",
+  "duration": 1.33,
+  "palette": {
+    "core": "#f5fff2",
+    "primary": "#7bdde5",
+    "secondary": "#245b8f",
+    "accent": "#c3fff0",
+    "dark": "#123858"
+  },
+  "preview": {
+    "extent": 500,
+    "center": [
+      0,
+      0
+    ],
+    "background": "#1b2533"
+  },
+  "events": [],
+  "layers": [
+    {
+      "id": "arrival_qi",
+      "type": "sprite",
+      "role": "ambient",
+      "start": 1.05,
+      "life": 0.28,
+      "position": [
+        85,
+        56
+      ],
+      "size": {
+        "curve": [
+          [
+            0,
+            15
+          ],
+          [
+            0.19642857,
+            28
+          ],
+          [
+            0.57142857,
+            24
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "ease": "out"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            0
+          ],
+          [
+            0.19642857,
+            0.54
+          ],
+          [
+            0.5,
+            0.31
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ease": "linear"
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "shape",
+            "op": "shape",
+            "shape": "glow",
+            "radius": 1,
+            "thickness": 0.7,
+            "softness": 0.25
+          }
+        ],
+        "color": "$accent",
+        "alpha": "shape",
+        "blend": "mix",
+        "emission": 1
+      }
+    },
+    {
+      "id": "jian",
+      "type": "sprite",
+      "role": "core",
+      "start": 0,
+      "life": 1.17,
+      "position": {
+        "curve": [
+          [
+            0,
+            [
+              -420,
+              80
+            ]
+          ],
+          [
+            0.51282051,
+            [
+              340,
+              -120
+            ]
+          ],
+          [
+            0.64102564,
+            [
+              340,
+              -120
+            ]
+          ],
+          [
+            0.8974359,
+            [
+              85,
+              56
+            ]
+          ],
+          [
+            1,
+            [
+              85,
+              56
+            ]
+          ]
+        ],
+        "ease": "linear"
+      },
+      "rotation": {
+        "curve": [
+          [
+            0,
+            -14.743562836470735
+          ],
+          [
+            0.64102564,
+            -14.743562836470735,
+            "in_out"
+          ],
+          [
+            0.67521368,
+            145.38671423435974
+          ],
+          [
+            1,
+            145.38671423435974
+          ]
+        ],
+        "ease": "linear"
+      },
+      "size": {
+        "curve": [
+          [
+            0,
+            [
+              110,
+              41.25
+            ]
+          ],
+          [
+            0.04700855,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.64102564,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.65641026,
+            [
+              105,
+              32
+            ]
+          ],
+          [
+            0.68376068,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.8974359,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.94871795,
+            [
+              76,
+              27
+            ]
+          ],
+          [
+            1,
+            [
+              16,
+              8
+            ]
+          ]
+        ],
+        "ease": "linear"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            0.25
+          ],
+          [
+            0.04273504,
+            1
+          ],
+          [
+            0.8974359,
+            1
+          ],
+          [
+            0.94871795,
+            0.6
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ease": "linear"
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "art",
+            "op": "texture",
+            "texture": "jian",
+            "channel": "rgba"
+          }
+        ],
+        "color": "art",
+        "alpha": 1,
+        "blend": "mix",
+        "emission": 1
+      }
+    },
+    {
+      "id": "ridge_flow",
+      "type": "sprite",
+      "role": "glow",
+      "start": 0,
+      "life": 1.17,
+      "position": {
+        "curve": [
+          [
+            0,
+            [
+              -420,
+              80
+            ]
+          ],
+          [
+            0.51282051,
+            [
+              340,
+              -120
+            ]
+          ],
+          [
+            0.64102564,
+            [
+              340,
+              -120
+            ]
+          ],
+          [
+            0.8974359,
+            [
+              85,
+              56
+            ]
+          ],
+          [
+            1,
+            [
+              85,
+              56
+            ]
+          ]
+        ],
+        "ease": "linear"
+      },
+      "rotation": {
+        "curve": [
+          [
+            0,
+            -14.743562836470735
+          ],
+          [
+            0.64102564,
+            -14.743562836470735,
+            "in_out"
+          ],
+          [
+            0.67521368,
+            145.38671423435974
+          ],
+          [
+            1,
+            145.38671423435974
+          ]
+        ],
+        "ease": "linear"
+      },
+      "size": {
+        "curve": [
+          [
+            0,
+            [
+              110,
+              41.25
+            ]
+          ],
+          [
+            0.04700855,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.64102564,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.65641026,
+            [
+              105,
+              32
+            ]
+          ],
+          [
+            0.68376068,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.8974359,
+            [
+              121,
+              45.375
+            ]
+          ],
+          [
+            0.94871795,
+            [
+              76,
+              27
+            ]
+          ],
+          [
+            1,
+            [
+              16,
+              8
+            ]
+          ]
+        ],
+        "ease": "linear"
+      },
+      "opacity": {
+        "curve": [
+          [
+            0,
+            0
+          ],
+          [
+            0.05982906,
+            0.52
+          ],
+          [
+            0.34188034,
+            0.2
+          ],
+          [
+            0.61538462,
+            0.11
+          ],
+          [
+            0.67521368,
+            0.65
+          ],
+          [
+            0.82051282,
+            0.3
+          ],
+          [
+            0.8974359,
+            0.3
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ease": "linear"
+      },
+      "material": {
+        "nodes": [
+          {
+            "id": "art",
+            "op": "texture",
+            "texture": "jian",
+            "channel": "rgba"
+          },
+          {
+            "id": "ridge",
+            "op": "mask",
+            "axis": "v",
+            "start": 0.475,
+            "end": 0.528,
+            "feather_start": 0.022,
+            "feather_end": 0.022
+          },
+          {
+            "id": "sweep",
+            "op": "mask",
+            "axis": "u",
+            "start": {
+              "curve": [
+                [
+                  0,
+                  0.3
+                ],
+                [
+                  0.51282051,
+                  0.86
+                ],
+                [
+                  0.64102564,
+                  0.34
+                ],
+                [
+                  0.8974359,
+                  0.9
+                ],
+                [
+                  1,
+                  0.94
+                ]
+              ],
+              "ease": "linear"
+            },
+            "end": {
+              "curve": [
+                [
+                  0,
+                  0.47
+                ],
+                [
+                  0.51282051,
+                  0.99
+                ],
+                [
+                  0.64102564,
+                  0.51
+                ],
+                [
+                  0.8974359,
+                  1.03
+                ],
+                [
+                  1,
+                  1.04
+                ]
+              ],
+              "ease": "linear"
+            },
+            "feather_start": 0.065,
+            "feather_end": 0.075
+          },
+          {
+            "id": "lightmask",
+            "op": "math",
+            "fn": "multiply",
+            "a": "ridge",
+            "b": "sweep"
+          },
+          {
+            "id": "alpha",
+            "op": "math",
+            "fn": "multiply",
+            "a": "lightmask",
+            "b": "art.a"
+          }
+        ],
+        "color": "$core",
+        "alpha": "alpha",
+        "emission": 1,
+        "blend": "mix"
+      }
+    }
+  ]
+}
