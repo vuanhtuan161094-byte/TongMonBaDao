@@ -346,6 +346,74 @@
               "repository_binary_uploaded": false
             },
             "limitations": "2D screen rotation/foreshortening; not true 3D multiview. Native authoring fixture; release timing and path geometry checked, contact events synthetic. Third visual sweep reversed along its same undirected strip, not a gameplay decision. Direction 6 is a stress test, not another phase. Nhân melee not rebuilt in this batch; bright-background contrast, low transverse vs vertical differentiation, final climax and crowded gameplay remain open. No gameplay/Save changes."
+          },
+          "total_vfx_polish": {
+            "status": "OPEN_VISUAL_REVIEW",
+            "basis": "7b887f0b3cf2e5f30d4cbc099ae1d3b98b18a86a",
+            "scope": "Authoring-only continuation. All three forms, unchanged original painted sword and AS48/Jian/socket sources; no gameplay or Save modifications.",
+            "native": {
+              "engine": "Godot 4.7.2 official",
+              "renderer": "GL Compatibility llvmpipe",
+              "clips": 9,
+              "actual_encoded_frames": 1206,
+              "resolution": "1280x720",
+              "fps": 60,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "forms": [
+                "NHAN",
+                "TIEN",
+                "THAN"
+              ],
+              "release_frames": [
+                [
+                  12
+                ],
+                [
+                  12,
+                  27,
+                  42
+                ],
+                [
+                  12,
+                  27,
+                  42,
+                  57,
+                  72
+                ]
+              ],
+              "aim_reach_cells": [
+                2.6,
+                3.5,
+                5
+              ],
+              "max_strip_width_cells": [
+                1,
+                1.2,
+                1.6
+              ],
+              "transverse_length_cells": 3.6,
+              "terminal_radius_cells": 1.4,
+              "checks": "Independent verification of encoded frame count, release timing, synthetic-contact count, projected path length/trace, original asset hashes, and final Godot logs; no-contact fixture and one-caster 13-wolf visibility fixture.",
+              "receipt_sha256": "f23779237283511d24c2eedfe015a90db38ccef0143c63d934404df4fdc48bd1",
+              "combined_sha256": "1e3ff9a1958c2ef9b8d59bab7bbd84b34c0c1259cb963feb76142f2e11411949"
+            },
+            "source_sha256": {
+              "polish_gd": "f572cb6ffbaafda5cbc3d720afb833cfecf7607f2b36473220de539b9581fa6c",
+              "energy_shader": "d8507a76e13f12faff0a606d7caf47ad76d359438c11250f99544d5e3e6f610f",
+              "painted_body_shader": "6c322e875b02b76bbcf3c7c0c6553dc005732e5c23b070939ef7b84ad21a24bb",
+              "seal_shader": "0455cc414bb5eb5375be66b4ac1fdee9752baf2dba30e17f1fc82c22e457ca89"
+            },
+            "archive": {
+              "name": "F01_Total_VFX_Polish_Source.zip",
+              "sha256": "35e441b86e64529992b23c68a11b48ff589b1c5594376f63edee83877f9ec651",
+              "bytes": 13489837,
+              "files": 87,
+              "repository_binary_uploaded": false
+            },
+            "limitations": "No live PvE, collision, actual hit or Web performance verification. Human melee target at visible physical blade reach inside aim range; not proof of max-range hit. Midpoint cross-sweep contacts, transverse broadside blade pose and flight heights are visual fixture choices. Central target obscured briefly by final impact; energy volume and melee animation still below reference. Scene declared count includes quit tick; actual encoded total used. No final owner approval."
           }
         },
         "G05": {
