@@ -1,0 +1,82 @@
+{
+  "schema": "tmb.sword.production.session.v1",
+  "base": "e734fe257a8f7095bc9535ab16f168a7016c6dd3",
+  "active_skill": "F01",
+  "production": "HOLD",
+  "save": "v5",
+  "rejected": "S01 local 2026-12-13; preserve for comparison, never promote",
+  "queue": [
+    {
+      "id": "F01",
+      "status": "ACTIVE",
+      "stages": {
+        "G01": {
+          "status": "COMPLETE",
+          "evidence": {
+            "design_blob": "653eedcc021dc6cd6065371578d095a9b9d1ec8d",
+            "reference_sha256": "f7418e5fe6ae37492d627fc8d6e13db91a9074ffa964ae7d7049b57089b901c4",
+            "baseline_sha256": "592d978cb2a60fe2437e713d9b6f12b90664c2c9e9eec5b181bd941e1b5bf648",
+            "rejected_sha256": "1cd54f4d432cf462b8fcacea1716507070f6b686991ac96d0f96aa4058124681",
+            "atlas_sha256": "a7233569a80ceef64c513e7daa86906daed71bcc92289df4b6f5863100a02b99",
+            "prior_native_artifact": 16611951751,
+            "prior_source_artifact": 16611886605,
+            "boards": {
+              "F01_old_source_frames.jpg": "778e012a4516a0e12052f1ca0cd5275abacbe51bd58c61f8e1442dffd1c4fb47",
+              "F01_preproduction_comparison.jpg": "d03a7877c3cf0a48b1e34028fd607793eb4ff55cace324fd6da3157398fb3572",
+              "reference_melee_samples.jpg": "b6df4a0fec6358e340ef9e065550893b6d3f81732385ead07689007e340886f5"
+            }
+          }
+        },
+        "G02": {
+          "status": "OPEN",
+          "note": "Exact original actor/weapon/socket source and anchor verification required; do not reuse capture-derived pose proxies."
+        }
+      }
+    },
+    {
+      "id": "F05",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "F06",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "F07",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "F03",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "F08",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "P02",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "P04",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "P07",
+      "status": "LOCKED",
+      "stages": {}
+    },
+    {
+      "id": "F10",
+      "status": "LOCKED",
+      "stages": {}
+    }
+  ]
+}
