@@ -123,8 +123,71 @@
           }
         },
         "G04": {
-          "status": "PENDING",
-          "note": "Motion work only after G03 source review; no gameplay."
+          "status": "COMPLETE",
+          "evidence": {
+            "motion_source": {
+              "sha256": "a5190b5200201a986fc181de78b22cbf995154331eeb724529eb2543713f1e35",
+              "provenance_sha256": "c416be39dec194edf4dfe634dd87d61dec8080381d274c9a1017c07012a71ed0",
+              "method": "36 subdivided textured quads; changing UV reveal and non-affine vertex positions; 3 independent MIX layers; exact AS48 and Jian sockets; 64-sector ground ring."
+            },
+            "key_pose_review": {
+              "nhan": "9fe3097a5b773fb7771dab42558b611caafdff5ec71e34462f27eb0a35d8ce07",
+              "tien": "dc250b1552f55dc63682418edfdc0106121277249603654512545096be8f2106",
+              "than": "17b70e4c8423dc6743a2d2399ac9c1a9b4957c5186f9572f52bc9e7c83760a20"
+            },
+            "release_contact_mapping": {
+              "design_blob": "653eedcc021dc6cd6065371578d095a9b9d1ec8d",
+              "release_frames_60fps": [
+                [
+                  12
+                ],
+                [
+                  12,
+                  27,
+                  42
+                ],
+                [
+                  12,
+                  27,
+                  42,
+                  57,
+                  72
+                ]
+              ],
+              "aim_reach_cells": [
+                2.6,
+                3.5,
+                5
+              ],
+              "max_strip_width": [
+                1,
+                1.2,
+                1.6
+              ],
+              "cross_angles_deg": [
+                30,
+                -30
+              ],
+              "transverse_length": 3.6,
+              "final_radius": 1.4,
+              "contacts": "Synthetic fixture +6 frames, not actual hit timing; separate no-contact diagnostic."
+            },
+            "receipt_sha256": "93e32eaef1cd8e2d86a681a2263ae084078bded394105981593d6fa3d384272b",
+            "combined_video_sha256": "f1e479e69d025538e251c3d6d66673cdeadae84b7bdd93fe2f3e073d5ac0f974",
+            "rendered_frames": 919,
+            "native_clips": 7,
+            "scope": "Native motion candidate technical proof only. Not commercial art approval, actual gameplay, all directions, PvE, performance or final G05 composition. Needs stronger layered depth, impact, shader/particle work. No new character art.",
+            "archive": {
+              "name": "F01_G04_Motion_Choreography_R3.zip",
+              "sha256": "163ab0606ec5c343b3e7b8637407821fcbcb3f4bde2651aeb7d8c8d390373dfd",
+              "bytes": 6852605,
+              "repository_binary_uploaded": false
+            }
+          }
+        },
+        "G05": {
+          "status": "OPEN",
+          "note": "Continue F01 only: layered shader/ribbon/particle/impact composition using G04 candidate. No automatic activation."
         }
       }
     },
