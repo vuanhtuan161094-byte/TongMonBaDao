@@ -169,7 +169,7 @@ func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
         parts.append(id+":"+crop+":"+visual)
         # Nursery/survey activity belongs to the existing indoor stations;
         # do not show a mature plant outdoors while seed work occurs inside.
-        var tex:=botanical(crop) if PAINT.plant_stage(visual) and visual!="nursery" else null
+        var tex:=PAINT.stage_texture(crop,visual) if PAINT.plant_stage(visual) and visual!="nursery" else null
         if tex!=null:
             var bed: Array=slot["bed_bounds"]
             var center: Array=slot["center"]
@@ -182,7 +182,7 @@ func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
                     var at:=point(space,[x,y,float(center[2])])
                     var variation:=0.92+0.04*float((x_index+y_index*3+i)%5)
                     var rect:=PAINT.plant_rect(tex,at,width*variation)
-                    plants.append({"texture":tex,"rect":rect,"depth":at.y,"tint":PAINT.tint(visual),"plot_id":id,"crop":crop,"stage":visual,"art_source":PAINT.source_label(crop)})
+                    plants.append({"texture":tex,"rect":rect,"depth":at.y,"tint":PAINT.tint(visual),"plot_id":id,"crop":crop,"stage":visual,"art_source":PAINT.source_label(crop),"stage_source":PAINT.stage_source(crop,visual)})
         var worker_id:=str(plot.get("assigned_worker_id",""))
         var wage:=str(plot.get("economy_a_wage_job_id",""))
         if worker_id.is_empty() or wage.is_empty() or actors.has(worker_id) or str(plot.get("status",""))!="growing":
@@ -208,7 +208,7 @@ func update(state: SimulationState,jobs: Dictionary,space: RefCounted) -> bool:
                 continue
             occupied[station]=true
         var pos: Array=slot["access"] if station.is_empty() else anchors[station]["position"]
-        actors[worker_id]={"disciple_id":worker_id,"job_id":wage,"building_id":field_id,"profession":"herbalism","mode":"work","source_slot":i,"world":point(space,pos),"plot_id":id,"station":station,"inside":not station.is_empty(),"visual_only":false,"binding":"FIELD_V9_ACTUAL_JOB","activity":action if not action.is_empty() else ("qi_branch" if phase=="v3_project" and bool(plot.get("v3_project",{}).get("branch",false)) else phase)}
+        actors[worker_id]={"disciple_id":worker_id,"job_id":wage,"building_id":field_id,"profession":"herbalism","mode":"work","source_slot":i,"world":point(space,pos),"plot_id":id,"station":station,"inside":not station.is_empty(),"visual_only":false,"binding":"FIELD_V9_ACTUAL_JOB","work_profile":str(job.get("field_work_profile","")),"activity":action if not action.is_empty() else ("qi_branch" if phase=="v3_project" and bool(plot.get("v3_project",{}).get("branch",false)) else phase)}
     # Only genuine healthy, local, unassigned idle members of the herbalism
     # crew. Stable allocation, no fabricated job/worker or walking route.
     var idle_slots: Array=[]

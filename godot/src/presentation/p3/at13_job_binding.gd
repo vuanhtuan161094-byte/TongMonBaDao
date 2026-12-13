@@ -2,6 +2,7 @@ extends RefCounted
 ## AT13 MAP01 presentation-only resolver. Never writes simulation, receipts or Save.
 ## Indoor jobs use existing workshop door staging; no new physical worksite.
 const FOLDERS := {"mining":"01_khai_khoang", "forestry":"02_linh_lam", "herbalism":"03_linh_thuc", "alchemy":"04_luyen_dan", "forging":"05_luyen_khi", "talisman":"06_che_phu", "artifact":"07_luyen_phap_bao", "formation":"08_tran_phap"}
+const FIELD_MOTION := preload("res://src/presentation/uiux/field_work_motion.gd")
 const RESOURCE_ACTION := {"mining":&"WORK_MINING", "forestry":&"WORK_FORESTRY", "herbalism":&"WORK_HERBALISM"}
 const RESOURCE_TYPE := {"mining":BuildingSystem.TYPE_MINE, "forestry":BuildingSystem.TYPE_LINH_FOREST, "herbalism":BuildingSystem.TYPE_SPIRIT_FIELD}
 
@@ -91,6 +92,9 @@ static func build_index(state: SimulationState) -> Dictionary:
                     continue
                 result[str(worker.id)] = row("herbalism","work",str(site.id),true)
                 result[str(worker.id)]["job_id"] = wage_id
+                var profile:=FIELD_MOTION.profile(raw)
+                if not profile.is_empty():
+                    result[str(worker.id)]["field_work_profile"]=profile
             continue
         var bucket := "jobs"
         if site.building_type in [BuildingSystem.TYPE_MINE, BuildingSystem.TYPE_LINH_FOREST]:
@@ -122,6 +126,9 @@ static func build_index(state: SimulationState) -> Dictionary:
         if not (worker is DiscipleState) or not ready_worker(worker):
             continue
         var id := str(worker.id)
+        # Do not erase an exact paid Field job with legacy cycle presentation.
+        if result.has(id) and not str(result[id].get("field_work_profile","")).is_empty():
+            continue
         var cycle: Dictionary = worker.work_cycle_state
         var kind := str(cycle.get("profession_id",cycle.get("profession","")))
         if not RESOURCE_ACTION.has(kind) or worker.current_action != RESOURCE_ACTION[kind]:

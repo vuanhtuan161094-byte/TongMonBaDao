@@ -3,6 +3,7 @@ extends RefCounted
 ## read from canonical plots. No production/seed/yield/quality rules here.
 const ROOT := "res://art/map01/imperial_native/field_v9/painterly/"
 const OLD := "res://art/uiux/field_living_v1/"
+const STAGES := "res://art/uiux/field_growth_v2/"
 const SOURCES := {
     "thanh_linh_thao":"azure_lily",
     "tu_van_thao":"violet_herb",
@@ -43,6 +44,40 @@ static func source_label(crop: String) -> String:
     if not asset.is_empty():
         return "v9:"+asset
     return "grain_svg:"+crop if crop in GRAINS else ("legacy:"+crop if texture_for(crop)!=null else "")
+
+static func growth_family(crop: String) -> String:
+    if crop in GRAINS:
+        return "grain"
+    if crop=="thanh_linh_qua":
+        return "tree"
+    if crop in ["tu_van_linh_diep","tu_van_thao","tu_kim_linh_thao"]:
+        return "shrub"
+    if crop in ["huyet_linh_sam","kim_cot_thao","ngoc_linh_thao","huyen_can"]:
+        return "root"
+    return "lily"
+
+static func stage_path(crop: String,stage: String) -> String:
+    if crop.is_empty() or (not SOURCES.has(crop) and crop not in GRAINS):
+        return ""
+    if stage in ["seed","nursery"]:
+        return STAGES+stage+".svg"
+    if stage in ["sprout","leaf"]:
+        return STAGES+growth_family(crop)+"_"+stage+".svg"
+    return ""
+
+static func stage_texture(crop: String,stage: String) -> Texture2D:
+    var path:=stage_path(crop,stage)
+    if not path.is_empty():
+        var tex:=get_texture(path)
+        if tex!=null:
+            return tex
+    return texture_for(crop) if plant_stage(stage) else null
+
+static func stage_source(crop: String,stage: String) -> String:
+    var path:=stage_path(crop,stage)
+    if not path.is_empty() and get_texture(path)!=null:
+        return "growth_v2:"+path.get_file().get_basename()
+    return source_label(crop) if plant_stage(stage) else ""
 
 static func bed() -> Texture2D:
     return get_texture(ROOT+"bed.png")
@@ -97,12 +132,8 @@ static func plant_stage(stage: String) -> bool:
     return stage in ["seed","nursery","sprout","leaf","mature","spent"]
 
 static func tint(stage: String) -> Color:
-    # The V9 archive has mature artwork, not authored ontogeny frames.
-    # Present actual stages with size, density and restrained colour only.
+    # Early stages use separate original vector silhouettes.
     match stage:
-        "seed": return Color("9cb999")
-        "nursery","sprout": return Color("c3dfab")
-        "leaf": return Color("d6ebbf")
         "spent": return Color("b2a17d")
     return Color.WHITE
 

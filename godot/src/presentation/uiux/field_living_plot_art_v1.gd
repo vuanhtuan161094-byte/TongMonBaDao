@@ -6,6 +6,7 @@ const PAINT := preload("res://src/presentation/uiux/field_v9_painterly.gd")
 const BED = preload("res://art/uiux/field_living_v1/soil_bed.svg")
 const WORKER = preload("res://src/presentation/p3/at13_worker_visual.gd")
 const AT13_BINDING = preload("res://src/presentation/p3/at13_job_binding.gd")
+const FIELD_MOTION = preload("res://src/presentation/uiux/field_work_motion.gd")
 const V3_DATA = preload("res://src/simulation/economy/economy_v3_r1_r3.gd")
 static var textures: Dictionary = {}
 var crop_texture: Texture2D
@@ -15,6 +16,8 @@ var fraction := 0.0
 var soil := 0
 var worker := false
 var work_phase := ""
+var work_profile := ""
+var work_job_id := ""
 var elapsed := 0.0
 var redraw_elapsed := 0.0
 var animation_frame := 0
@@ -66,19 +69,26 @@ func bind_plot(state: SimulationState,site: BuildingState,plot: Dictionary) -> v
     var actor: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
     var id := str(plot.get("economy_a_wage_job_id",""))
     worker = occupied and AT13_BINDING.ready_worker(actor) and not id.is_empty() and phase in ["plant","harvest","propagate","v3_project","v3_special_work"] and state.tick >= int(plot.get("started_tick",state.tick+1)) and state.tick < int(plot.get("finish_tick",-1)) and not state.sect.economy_a_receipts.has("wage:"+id)
-    crop_texture=PAINT.texture_for(crop_id)
+    var next_profile:=FIELD_MOTION.profile(plot) if worker else ""
+    var next_job_id:=id if worker else ""
+    if next_job_id!=work_job_id or next_profile!=work_profile:
+        elapsed=0.0
+        animation_frame=0
+    work_job_id=next_job_id
+    work_profile=next_profile
+    crop_texture=PAINT.stage_texture(crop_id,stage)
     set_process(worker or stage in ["sprout","leaf","mature"])
     queue_redraw()
 
 func evidence() -> Dictionary:
-    return {"crop":crop_id,"stage":stage,"fraction":fraction,"soil":soil,"worker":worker,"phase":work_phase,"art_source":PAINT.source_label(crop_id),"v9_bed":PAINT.bed()!=null}
+    return {"crop":crop_id,"stage":stage,"fraction":fraction,"soil":soil,"worker":worker,"phase":work_phase,"art_source":PAINT.source_label(crop_id),"stage_source":PAINT.stage_source(crop_id,stage),"work_profile":work_profile,"work_job_id":work_job_id,"work_frame":animation_frame,"v9_bed":PAINT.bed()!=null}
 
 func _process(delta: float) -> void:
     if not is_visible_in_tree():
         return
     elapsed += delta
     redraw_elapsed += delta
-    var next_frame:=int(floor(elapsed/0.14))%8
+    var next_frame:=FIELD_MOTION.frame_at(work_profile,elapsed*1000.0) if not work_profile.is_empty() else int(floor(elapsed/0.14))%8
     var work_changed:=worker and next_frame!=animation_frame
     animation_frame=next_frame
     var plant_changed:=stage in ["sprout","leaf","mature"] and redraw_elapsed>=0.125
@@ -126,3 +136,5 @@ func _draw() -> void:
             var source := Rect2(Vector2(animation_frame%4,int(animation_frame/4.0))*256,Vector2(256,256))
             var dest := Rect2(origin+Vector2(103,2)*s,Vector2(53,53)*s)
             draw_texture_rect_region(tex,dest,source)
+            if not work_profile.is_empty():
+                draw_texture_rect_region(FIELD_MOTION.PROPS,Rect2(origin+Vector2(128,33)*s,Vector2(24,24)*s),FIELD_MOTION.source_rect(work_profile,animation_frame))

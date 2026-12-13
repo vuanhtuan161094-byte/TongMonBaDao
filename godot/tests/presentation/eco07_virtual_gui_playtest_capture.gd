@@ -877,7 +877,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var before:=JSON.stringify(state.to_dict())
         var actor_ids: Array=iso.field_v9.actors.keys()
         for id in field_jobs:
-            if not actor_ids.has(id) or str(iso.field_v9.actors[id].get("job_id",""))!=str(field_jobs[id]["job_id"]):
+            if not actor_ids.has(id) or str(iso.field_v9.actors[id].get("job_id",""))!=str(field_jobs[id]["job_id"]) or str(iso.field_v9.actors[id].get("work_profile",""))!=str(field_jobs[id].get("field_work_profile","")):
                 return _fail("V9 lost actual primary work binding: "+str(id))
         for id in actor_ids:
             if bool(iso.field_v9.actors[id].get("inside",false)) and screen.get("actor_nodes").has(id):
@@ -922,7 +922,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var evidence:=FileAccess.open(out.path_join("field_v9_runtime_receipt.json"),FileAccess.WRITE)
         if evidence==null:
             return _fail("V9 runtime receipt unavailable.")
-        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"physical_viewport_click":true,"indoor_visible_then_hidden":indoor_ids,"unobscured_field":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"new interior paths not certified; no new animation"},"  "))
+        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"physical_viewport_click":true,"indoor_visible_then_hidden":indoor_ids,"unobscured_field":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"new interior paths not certified; existing body cels with paid-job prop clips only"},"  "))
         evidence.close()
     var actual_bindings: Dictionary = screen.get("at13_active_jobs")
     for id in field_jobs:
@@ -967,6 +967,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var all_ids: Array=SpiritCropRegistry.new().all_crop_ids()
         all_ids.append_array(ResourceRegistry.V3_SPECIAL_HERBS.keys())
         var verified: Dictionary={}
+        var growth_verified: Dictionary={}
         for raw_id in all_ids:
             var crop:=str(raw_id)
             var source: String=paint.source_label(crop)
@@ -978,6 +979,16 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             elif not source.begins_with("v9:"):
                 return _fail("V9 crop silently fell back: "+crop)
             verified[crop]=source
+            var stages: Dictionary={}
+            for stage_key in ["seed","nursery","sprout","leaf","mature","spent"]:
+                var tex: Texture2D=paint.stage_texture(crop,stage_key)
+                var provenance: String=paint.stage_source(crop,stage_key)
+                if tex==null or (stage_key in ["seed","nursery","sprout","leaf"] and (not provenance.begins_with("growth_v2:") or tex==paint.texture_for(crop))):
+                    return _fail("Missing distinct growth texture: "+crop+" "+stage_key)
+                if stage_key in ["mature","spent"] and (provenance!=source or tex!=paint.texture_for(crop)):
+                    return _fail("Mature source replaced: "+crop+" "+stage_key)
+                stages[stage_key]=provenance
+            growth_verified[crop]=stages
         var actual_painterly:=0
         for row in art_rows:
             if not bool(row.get("v9_bed",false)):
@@ -989,7 +1000,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var map_plots: Dictionary={}
         for plant in iso.field_v9.plants:
             var plot_id:=str(plant["plot_id"])
-            map_plots[plot_id]={"crop":plant["crop"],"stage":plant["stage"],"art_source":plant["art_source"]}
+            map_plots[plot_id]={"crop":plant["crop"],"stage":plant["stage"],"art_source":plant["art_source"],"stage_source":plant["stage_source"]}
         var source_plots: Array=iso.field_v9.exact_plots(field)
         var visible_v9:=0
         for index in range(source_plots.size()):
@@ -998,28 +1009,60 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             var map_row: Dictionary=map_plots.get(str(plot["plot_id"]),{})
             if map_row.is_empty():
                 continue
-            if map_row["crop"]!=row["crop"] or map_row["stage"]!=row["stage"] or map_row["art_source"]!=row["art_source"]:
+            if map_row["crop"]!=row["crop"] or map_row["stage"]!=row["stage"] or map_row["art_source"]!=row["art_source"] or map_row["stage_source"]!=row["stage_source"]:
                 return _fail("MAP01 and management disagree on plot art: "+str(plot["plot_id"]))
             if str(map_row["art_source"]).begins_with("v9:"):
                 visible_v9+=1
         if visible_v9==0:
-            return _fail("No V9 painterly crop actually drawn on native map.")
+            return _fail("No V9 crop identity actually bound on native map.")
+        for row in art_rows:
+            if bool(row.get("worker",false)):
+                var matched:=false
+                for job in field_jobs.values():
+                    if str(job.get("job_id",""))==str(row.get("work_job_id","")) and str(job.get("field_work_profile",""))==str(row.get("work_profile","")) and not str(row.get("work_profile","")).is_empty():
+                        matched=true
+                if not matched:
+                    return _fail("Field overview animation not bound to the exact live paid work profile.")
         var hero:=panel.find_child("V9ArchitectureCaption",true,false) as Label
         if hero==null or not hero.is_visible_in_tree():
             return _fail("V9 architecture hero not active.")
         var receipt:=FileAccess.open(out.path_join("field_v9_painterly_receipt.json"),FileAccess.WRITE)
         if receipt==null:
             return _fail("Painterly receipt unavailable.")
-        receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"registry_art":verified,"map_plots":map_plots,"overview":art_rows,"shared_actual_bindings":true,"native_architecture":true,"source_fixture":true},"  "))
+        receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"registry_art":verified,"growth_art":growth_verified,"map_plots":map_plots,"overview":art_rows,"shared_actual_bindings":true,"native_architecture":true,"source_fixture":true},"  "))
         receipt.close()
         print("FIELD V9 PAINTERLY LIVE PASS ",JSON.stringify({"registry":verified,"map_plots":map_plots}))
     if not await _capture(out.path_join("01_field_overview.png")):
         return false
-    # Actual animation phases, no synthetic changes to SimulationState.
-    for sample in range(3):
+    # Observe frame changes in the live Control alongside actual captures.
+    var motion_frames: Dictionary={}
+    for sample in range(6):
         await create_timer(0.20).timeout
+        for panel_row in plots.get_children():
+            var living:=panel_row.find_child("FieldLivingPlotArt",true,false)
+            if living==null:
+                continue
+            var live: Dictionary=living.call("evidence")
+            if bool(live.get("worker",false)):
+                var job_id:=str(live.get("work_job_id",""))
+                if not motion_frames.has(job_id):
+                    motion_frames[job_id]=[]
+                var frames: Array=motion_frames[job_id]
+                var frame_no:=int(live.get("work_frame",-1))
+                if not frames.has(frame_no):
+                    frames.append(frame_no)
         if not await _capture(out.path_join("01_field_motion_%02d.png"%sample)):
             return false
+    if motion_frames.is_empty():
+        return _fail("No actual Field animation frames observed.")
+    for job_id in motion_frames:
+        if motion_frames[job_id].size()<2:
+            return _fail("Field work animation did not advance for "+str(job_id))
+    var motion_receipt:=FileAccess.open(out.path_join("field_work_motion_receipt.json"),FileAccess.WRITE)
+    if motion_receipt==null:
+        return _fail("Field work motion receipt unavailable.")
+    motion_receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"frames":motion_frames,"source_fixture":true,"body":"existing AT13 eight cels","props":"original discrete phase props","route_hold":true},"  "))
+    motion_receipt.close()
     var actions := panel.find_child("FacilityTab_1",true,false) as Button
     if actions == null:
         return _fail("Field management tab missing.")

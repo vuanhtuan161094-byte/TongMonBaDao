@@ -6,6 +6,7 @@ const SIZE := 64.0
 const CELL := 256
 const PIVOT := Vector2(128,236)
 const NODE_NAME := "AT13WorkerVisual"
+const FIELD_MOTION := preload("res://src/presentation/uiux/field_work_motion.gd")
 static var cache: Dictionary = {}
 var job := ""
 var mode := ""
@@ -17,6 +18,8 @@ var cargo_only := false
 var moving := false
 var t_ms := 0.0
 var frame := 0
+var field_profile := ""
+var field_job_id := ""
 var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
 
@@ -60,9 +63,15 @@ static func sync_actor(actor: ModularDiscipleActor, binding: Dictionary, badges:
 func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> void:
     var next_job := str(row["job"])
     var next_mode := str(row["mode"])
-    if job != next_job or mode != next_mode:
+    var next_profile:=str(row.get("field_work_profile","")) if next_job=="03_linh_thuc" and next_mode=="work" else ""
+    if next_profile not in FIELD_MOTION.ROWS:
+        next_profile=""
+    var next_field_job:=str(row.get("job_id","")) if not next_profile.is_empty() else ""
+    if job != next_job or mode != next_mode or field_profile!=next_profile or field_job_id!=next_field_job:
         t_ms = 0.0
         frame = 0
+    field_profile=next_profile
+    field_job_id=next_field_job
     job = next_job
     mode = next_mode
     dir = int(DIRECTIONS.get(str(actor.facing),0))
@@ -101,10 +110,12 @@ func _process(delta: float) -> void:
         return
     var work_ms := 160.0 if job == "08_tran_phap" else (150.0 if job == "07_luyen_phap_bao" else 140.0)
     var cycle_ms := work_ms*8.0 if mode == "work" else 720.0
+    if not field_profile.is_empty():
+        cycle_ms=FIELD_MOTION.duration_ms(field_profile)
     t_ms = fmod(t_ms + delta*1000.0, cycle_ms)
     var next := 0
     if mode == "work":
-        next = int(floor(t_ms / work_ms)) % 8
+        next = FIELD_MOTION.frame_at(field_profile,t_ms) if not field_profile.is_empty() else int(floor(t_ms / work_ms)) % 8
     elif has_walk and moving and mode in ["move","carry"]:
         var u := fmod(t_ms,720.0)
         if job == "01_khai_khoang":
@@ -139,6 +150,9 @@ func _draw() -> void:
         draw_texture_rect_region(body,rect,source)
     if show_cargo and cargo != null and dir == 2:
         draw_texture_rect_region(cargo,rect,cargo_source)
+    # Ground props only; not a new body, hand socket, or production event.
+    if mode=="work" and not field_profile.is_empty():
+        draw_texture_rect_region(FIELD_MOTION.PROPS,Rect2(-9,-22,28,28),FIELD_MOTION.source_rect(field_profile,frame))
     if show_badge and get_global_transform().x.length()*SIZE >= 36.0:
         var icon := texture_for(job,"job_icon")
         if icon != null:

@@ -1,0 +1,61 @@
+extends RefCounted
+## Presentation-only profile of the real paid job. The approved AT13 body
+## cels and foot pivot remain unchanged. Props are new, decorative, discrete
+## SVG cels; they never grant seed, output, water, Qi or work.
+const PROPS := preload("res://art/uiux/field_growth_v2/work_props.svg")
+const CELL := 64
+const ROWS := ["sow","harvest_grain","harvest_leaf","harvest_root","harvest_fruit","nursery","survey","soil","qi_branch","rejuvenate"]
+const TIMINGS := {
+    "sow":[150,120,110,90,180,150,130,190],
+    "harvest_grain":[170,140,100,100,160,170,150,160],
+    "harvest_leaf":[180,140,120,100,160,150,150,160],
+    "harvest_root":[180,160,130,100,190,200,160,170],
+    "harvest_fruit":[190,140,140,110,170,170,160,190],
+    "nursery":[180,140,170,140,170,180,160,200],
+    "survey":[200,180,140,140,200,160,180,220],
+    "soil":[140,130,110,90,150,140,120,180],
+    "qi_branch":[210,170,150,150,200,190,160,220],
+    "rejuvenate":[180,150,130,120,180,160,180,200]
+}
+static func profile(plot: Dictionary) -> String:
+    if str(plot.get("status",""))!="growing" or str(plot.get("economy_a_wage_job_id","")).is_empty():
+        return ""
+    var phase:=str(plot.get("r9_phase",""))
+    var action:=str(plot.get("v3_special",{}).get("action","")) if phase=="v3_special_work" else phase
+    match action:
+        "plant": return "sow"
+        "propagate","nursery": return "nursery"
+        "survey": return "survey"
+        "rejuvenate": return "rejuvenate"
+        "v3_project": return "qi_branch" if bool(plot.get("v3_project",{}).get("branch",false)) else "soil"
+        "harvest":
+            var crop:=str(plot.get("crop_id",""))
+            if crop=="thanh_linh_qua":
+                return "harvest_fruit"
+            if crop in ["linh_coc","ngoc_tuy_linh_coc"]:
+                return "harvest_grain"
+            if crop in ["huyet_linh_sam","kim_cot_thao","ngoc_linh_thao","huyen_can"]:
+                return "harvest_root"
+            return "harvest_leaf"
+    return ""
+
+static func duration_ms(key: String) -> float:
+    var total:=0.0
+    for n in TIMINGS.get(key,[]):
+        total+=float(n)
+    return total
+
+static func frame_at(key: String,ms: float) -> int:
+    var total:=duration_ms(key)
+    if total<=0.0:
+        return 0
+    var t:=fposmod(ms,total)
+    var frames: Array=TIMINGS[key]
+    for i in range(frames.size()):
+        t-=float(frames[i])
+        if t<0.0:
+            return i
+    return 7
+
+static func source_rect(key: String,frame: int) -> Rect2:
+    return Rect2(Vector2(clampi(frame,0,7),ROWS.find(key))*CELL,Vector2.ONE*CELL)
