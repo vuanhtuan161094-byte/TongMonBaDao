@@ -2,7 +2,7 @@
   "assets": {
     "jian": {
       "path": "jian.png",
-      "description": "Original revised spectral blue-jade jian, 512x192, translucent facets, localized white ridge and thin colored edge. Pivot 256,96; pommel source anchor 65,96. Native material preserves identity.",
+      "description": "C original spectral jian; substantially widened translucent two-facet body, readable warm-edged guard, true source pivot256,96 and pommel65,96. Native fourfold camera view is review only.",
       "tiles": "none",
       "srgb": true,
       "filter": "linear"

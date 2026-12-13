@@ -16,9 +16,9 @@ for spec in single_jian; do
 done
 : > /out/status.tsv
 failed=0
-for tag in maneki_dark maneki_light; do
-  mode="${tag%_*}"
-  bg="${tag##*_}"
+for tag in maneki_dark maneki_light maneki_dark_close maneki_light_close; do
+  mode="maneki"
+  bg="${tag#maneki_}"
   rc=0
   timeout 180 xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$P" --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3 --resolution 1280x720 --fixed-fps 60 --write-movie "/out/$tag.avi" --quit-after 115 res://motion_review.tscn -- "$mode" "$bg" > "/out/$tag.log" 2>&1 || rc=$?
   if [ "$rc" = 0 ]; then

@@ -7,16 +7,19 @@ var player:Node2D
 var blade_node:Node2D
 var ribbons:Dictionary={}
 var bg:String
+var closeup:bool=false
+var camera:Camera2D
 var ticks:int=0
 var samples:Array=[]
 var anchor_errors:Array=[]
 var max_error:float=0.0
 func _ready()->void:
     var args:=OS.get_cmdline_user_args()
-    if args.size()!=2 or args[0]!="maneki" or args[1] not in ["dark","light"]:
+    if args.size()!=2 or args[0]!="maneki" or args[1] not in ["dark","light","dark_close","light_close"]:
         get_tree().quit(2); return
     bg=args[1]
-    RenderingServer.set_default_clear_color(Color("#1b2533") if bg=="dark" else Color("#d6cbb9"))
+    closeup=bg.ends_with("_close")
+    RenderingServer.set_default_clear_color(Color("#1b2533") if bg.begins_with("dark") else Color("#d6cbb9"))
     var loaded:Dictionary=Vfx.load_effect("res://source/single_jian.vfx.json",{"seed":261213})
     if not loaded.ok:
         push_error("JIAN_PREMIUM_LOAD "+JSON.stringify(loaded.errors)); get_tree().quit(3); return
@@ -33,6 +36,13 @@ func _ready()->void:
     if blade_node==null or ribbons.size()!=2:
         push_error("JIAN_PREMIUM_MISSING_LAYER"); get_tree().quit(4); return
     player.seek(0)
+    if closeup:
+        camera=Camera2D.new()
+        camera.zoom=Vector2(4,4)
+        camera.position=blade_node.global_position
+        add_child(camera)
+        camera.make_current()
+        camera.force_update_scroll()
     player.hide()
     print("JIAN_PREMIUM_READY renderer=",RenderingServer.get_current_rendering_method()," actual_maneki=true")
 
@@ -42,6 +52,9 @@ func _process(_delta:float)->void:
     if ticks>=LEAD:
         player.show()
         player.seek(minf(t,float(player.duration())))
+        if closeup:
+            camera.global_position=blade_node.global_position-Vector2(36,0).rotated(blade_node.global_rotation)
+            camera.force_update_scroll()
         var anchor:Vector2=blade_node.to_global(Vector2(65.0/512.0-0.5,0.0))
         var id:String="outbound_body" if t>=0.035 and t<=0.60 else ("inbound_body" if t>=0.815 and t<=1.05 else "")
         if id!="":
@@ -58,7 +71,7 @@ func _process(_delta:float)->void:
             anchor_errors.append({"t":t,"ribbon":id,"error_px":error,"anchor":[anchor.x,anchor.y],"head":[head.x,head.y]})
         samples.append({"frame":ticks,"t":t,"center":[blade_node.global_position.x,blade_node.global_position.y],"angle":blade_node.global_rotation_degrees,"visible":blade_node.visible})
     if ticks>=LEAD+90:
-        var report:Dictionary={"scope":"ONE_BLADE_NATIVE_SOURCE_TOOL_ONLY","mode":"maneki","background":bg,"renderer":RenderingServer.get_current_rendering_method(),"fps":FPS,"canvas":[1280,720],"lead_frames":LEAD,"samples":samples,"anchor_errors":anchor_errors,"max_anchor_error_px":max_error,"effekseer_active_ticks":0,"G3_full_skill":"HOLD","art":"OWNER_REVIEW_PENDING"}
+        var report:Dictionary={"scope":"ONE_BLADE_NATIVE_SOURCE_TOOL_ONLY","mode":"maneki","background":bg,"camera_zoom":4 if closeup else 1,"renderer":RenderingServer.get_current_rendering_method(),"fps":FPS,"canvas":[1280,720],"lead_frames":LEAD,"samples":samples,"anchor_errors":anchor_errors,"max_anchor_error_px":max_error,"effekseer_active_ticks":0,"G3_full_skill":"HOLD","art":"OWNER_REVIEW_PENDING"}
         var f:=FileAccess.open("/out/maneki_"+bg+"_receipt.json",FileAccess.WRITE)
         if f==null:
             get_tree().quit(7); return
