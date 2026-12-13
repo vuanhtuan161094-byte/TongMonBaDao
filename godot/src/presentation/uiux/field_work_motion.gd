@@ -5,10 +5,12 @@ extends RefCounted
 const PROPS_PATH := "res://art/uiux/field_growth_v2/work_props.svg"
 static var _props_texture: Texture2D
 # Ten independent occupational clips, 40 authored body cels, one facing.
-# Preserve all approved AT13 originals. Explicit native review only until
-# the owner visual/native gate; no new simulation event or asset overwrite.
+# Preserve all approved AT13 originals. CI431 verified the two paid native
+# clips below; the remaining eight stay review-only pending actual job proof.
+# No new simulation event or asset overwrite.
 const BODY_ROOT := "res://art/map01/at13/03_linh_thuc/"
 const BODY_ROWS := ["sow","harvest_leaf","harvest_root","harvest_fruit","harvest_grain","nursery","survey","soil","qi_branch","rejuvenate"]
+const BODY_LIVE_ROWS := ["sow","harvest_fruit"]
 const BODY_GROUPS := {
     "v1":["sow","harvest_leaf","harvest_root","harvest_fruit"],
     "v2a":["harvest_grain","nursery","survey"],
@@ -48,7 +50,8 @@ static func body_atlas_id(key: String) -> String:
     return ""
 
 static func body_candidate_texture(key: String) -> Texture2D:
-    if not body_candidate_enabled():
+    var review_override:=OS.get_environment("TMB_FIELD_WORKER_ART_CANDIDATE")
+    if review_override=="0" or (review_override!="1" and key not in BODY_LIVE_ROWS):
         return null
     var id:=body_atlas_id(key)
     if id.is_empty():

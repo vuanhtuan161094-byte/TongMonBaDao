@@ -868,10 +868,25 @@ func _v9_ten_worker_body_atlases(out: String,motion_source: Script) -> bool:
     for profile in motion_source.ROWS:
         if not clips.has(str(profile)):
             return _fail("LD05 actual job profile has no authored clip: "+str(profile))
+    # CI431 paid runtime evidence covers only sow and fruit harvest. Verify
+    # the real imported resolver with no review override, then restore it.
+    var default_live: Array[String]=[]
+    var rollback_live: Array[String]=[]
+    OS.unset_environment("TMB_FIELD_WORKER_ART_CANDIDATE")
+    for profile in motion_source.BODY_ROWS:
+        if motion_source.body_candidate_texture(str(profile))!=null:
+            default_live.append(str(profile))
+    OS.set_environment("TMB_FIELD_WORKER_ART_CANDIDATE","0")
+    for profile in motion_source.BODY_ROWS:
+        if motion_source.body_candidate_texture(str(profile))!=null:
+            rollback_live.append(str(profile))
+    OS.set_environment("TMB_FIELD_WORKER_ART_CANDIDATE","1")
+    if default_live.size()!=2 or not default_live.has("sow") or not default_live.has("harvest_fruit") or not rollback_live.is_empty():
+        return _fail("LD05 partial activation or original fallback policy disagrees with CI431 evidence.")
     var receipt:=FileAccess.open(out.path_join("field_ten_body_atlas_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("LD05 body atlas receipt unavailable.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"clips":clips,"distinct_imported_cels":seen.size(),"scope":"imported source and exact frame clock; paid runtime coverage separately reported"}, "  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"clips":clips,"distinct_imported_cels":seen.size(),"default_live_profiles":default_live,"rollback_live_profiles":rollback_live,"scope":"imported source, exact frame clock and default resolver; paid runtime coverage separately reported"}, "  "))
     receipt.close()
     print("FIELD TEN BODY ATLAS CLOCK PASS profiles=",clips.size()," unique_cels=",seen.size())
     return true
