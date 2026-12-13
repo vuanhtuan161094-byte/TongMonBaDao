@@ -24,14 +24,14 @@ jobs:
             /source_art/vfx/sword_postreset_batch10/f10_single_sword_method/
             /tools/vfx/studio_v2/import_master.py
             /tools/vfx/prepare_g3_source_review.py
-      - name: Stage exact Maneki and Effekseer art tools
+      - name: Stage exact Maneki art tool
         shell: bash
         run: |
           set -euo pipefail
           W="$RUNNER_TEMP/native-lab-work"
           O="$RUNNER_TEMP/native-lab-output"
           mkdir -p "$W/lab/source" "$O"
-          printf 'SOURCE_SHA=%s\nSCOPE=ONE_BLADE_SOURCE_ART\nMANEKI_REF=38e2a71403ebbf30bab5836360419b0c7c5a9a32\nEFFEKSEER_REF=8706d2917c2487efac3a4943c16a10dfcfc5b127\n' "$GITHUB_SHA" > "$O/provenance.txt"
+          printf 'SOURCE_SHA=%s\nSCOPE=ONE_BLADE_SOURCE_ART\nMANEKI_REF=38e2a71403ebbf30bab5836360419b0c7c5a9a32\n' "$GITHUB_SHA" > "$O/provenance.txt"
           curl -fsSL --retry 3 -o "$W/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $W/godot.zip" | sha256sum -c -
           unzip -oq "$W/godot.zip" -d "$W"
@@ -44,20 +44,7 @@ jobs:
           test "$(git hash-object "$W/m/addons/maneki_vfx/tools/validate.gd")" = 384de2a36bcdb271067242737909c67de793ead5
           cp -a "$W/m/addons" "$W/lab/"
           cp "$W/m/LICENSE" "$O/MANEKI_LICENSE.txt"; cp "$W/m/THIRD_PARTY.md" "$O/MANEKI_THIRD_PARTY.md"
-          curl -fsSL --retry 3 "https://codeload.github.com/effekseer/EffekseerForGodot4/tar.gz/8706d2917c2487efac3a4943c16a10dfcfc5b127" -o "$W/e.tgz"
-          mkdir "$W/e"; tar -xzf "$W/e.tgz" -C "$W/e" --strip-components=1
-          curl -fsSL --retry 3 "https://github.com/effekseer/EffekseerForGodot4/releases/download/1.80.7/EffekseerForGodot4-180_7.zip" -o "$W/plugin.zip"
-          echo "581e02b4ad773df39674c6c5d57bc6c132adf6fe38ae60a75bf230f251d56fef  $W/plugin.zip" | sha256sum -c -
-          unzip -oq "$W/plugin.zip" -d "$W/release"
-          EXT="$(find "$W/release" -type f -name effekseer.gdextension -print -quit)"
-          test -n "$EXT"; ADDON="$(dirname "$EXT")"
-          test -f "$ADDON/bin/linux/libeffekseer.x86_64.so"
-          cp -a "$ADDON" "$W/lab/addons/effekseer"
-          mkdir -p "$W/lab/effects"
-          cp -a "$W/e/Demo/effects/samples" "$W/lab/effects/"
-          test "$(git hash-object "$W/lab/effects/samples/Simple_Ribbon_Parent.efkefc")" = 18fd1d06aec8fb6cfaad1f1bc2713e2e09c64954
-          cp "$W/e/LICENSE" "$O/EFFEKSEER_LICENSE.txt"
-          rm -rf "$W/m" "$W/e" "$W/m.tgz" "$W/e.tgz" "$W/release" "$W/plugin.zip"
+          rm -rf "$W/m" "$W/m.tgz"
           cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/jian.svg source_art/vfx/sword_postreset_batch10/f10_single_sword_method/assets.json source_art/vfx/sword_postreset_batch10/f10_single_sword_method/*.vfx.json "$W/lab/source/"
           cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/project.godot source_art/vfx/sword_postreset_batch10/f10_single_sword_method/rasterize.gd source_art/vfx/sword_postreset_batch10/f10_single_sword_method/motion_review.gd source_art/vfx/sword_postreset_batch10/f10_single_sword_method/motion_review.tscn "$W/lab/"
           cp source_art/vfx/sword_postreset_batch10/f10_single_sword_method/run.sh source_art/vfx/sword_postreset_batch10/f10_single_sword_method/review_native.py tools/vfx/studio_v2/import_master.py tools/vfx/prepare_g3_source_review.py "$W/"
@@ -77,7 +64,7 @@ jobs:
           EOF
           docker build -t tmb-vfx-native-lab:local "$D"
           docker image inspect tmb-vfx-native-lab:local --format 'LAB_IMAGE_ID={{.Id}}' >> "$RUNNER_TEMP/native-lab-output/provenance.txt"
-      - name: Render one actual moving jian using native tools
+      - name: Render premium moving jian with native Maneki
         shell: bash
         run: |
           set -euo pipefail

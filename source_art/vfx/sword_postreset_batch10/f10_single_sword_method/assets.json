@@ -2,7 +2,7 @@
   "assets": {
     "jian": {
       "path": "jian.png",
-      "description": "Original manually authored 512x192 blue-jade jian; tip points right; center pivot 256,96. Separate facets, cutting edge, guard and hilt.",
+      "description": "Original revised spectral blue-jade jian, 512x192, translucent facets, localized white ridge and thin colored edge. Pivot 256,96; pommel source anchor 65,96. Native material preserves identity.",
       "tiles": "none",
       "srgb": true,
       "filter": "linear"

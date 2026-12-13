@@ -11,12 +11,12 @@ timeout 240 "$G" --headless --path "$P" --editor --import > /out/import.log 2>&1
 python3 /work/import_master.py --source /out/jian.png --out /out/studio --name jian --size 256 96 --anchor 256 96 --origin original --provenance 'original hand-authored layered jian SVG, source-only, exact workflow SHA' --sampling lanczos > /out/studio.log
 python3 /work/prepare_g3_source_review.py --source /out/jian.png --motif-width 104 --out /out/jian_g3_104.png --manifest /out/jian_g3_104.json
 python3 /work/prepare_g3_source_review.py --source /out/jian.png --motif-width 76 --out /out/jian_g3_76.png --manifest /out/jian_g3_76.json
-for spec in single_jian single_jian_effekseer; do
+for spec in single_jian; do
   timeout 90 "$G" --headless --path "$P" --script res://addons/maneki_vfx/tools/validate.gd -- "res://source/$spec.vfx.json" > "/out/${spec}_validate.log" 2>&1
 done
 : > /out/status.tsv
 failed=0
-for tag in maneki_dark maneki_light effekseer_dark; do
+for tag in maneki_dark maneki_light; do
   mode="${tag%_*}"
   bg="${tag##*_}"
   rc=0

@@ -9,8 +9,8 @@ rows=[]
 def frame(video,t):
     raw=subprocess.check_output(["ffmpeg","-v","error","-ss",f"{t:.4f}","-i",str(video),"-frames:v","1","-f","image2pipe","-vcodec","png","-"])
     return Image.open(BytesIO(raw)).convert("RGB")
-beats=[.10,.27,.49,.65,.75,.82,.98,1.06,1.22]
-for tag in ("maneki_dark","maneki_light","effekseer_dark"):
+beats=[.05,.15,.30,.50,.62,.74,.78,.80,.87,1.02,1.10,1.24]
+for tag in ("maneki_dark","maneki_light"):
     video=p/(tag+".mp4")
     receipt=p/(tag+"_receipt.json")
     if not video.exists() or not receipt.exists(): continue
@@ -20,7 +20,7 @@ for tag in ("maneki_dark","maneki_light","effekseer_dark"):
     assert (vs["width"],vs["height"])==(1280,720),vs
     assert vs["r_frame_rate"]=="60/1",vs
     baseline=frame(video,.10)
-    sh=Image.new("RGB",(3*360,3*210+38),(21,25,33))
+    sh=Image.new("RGB",(3*360,4*210+38),(21,25,33))
     d=ImageDraw.Draw(sh)
     d.text((12,12),tag+" / actual Compatibility movie / 1x crops; no game scene",fill="#ffffff")
     changed=[]
@@ -40,6 +40,6 @@ for tag in ("maneki_dark","maneki_light","effekseer_dark"):
     sh.save(p/(tag+"_motion_sheet.png"))
     if max(x["changed_pixels"] for x in changed)<80:
         raise RuntimeError(tag+" no meaningful visible render")
-    rows.append({"tag":tag,"size":[1280,720],"fps":60,"duration":float(probe["format"]["duration"]),"visible_samples":changed,"video_sha256":hashlib.sha256(video.read_bytes()).hexdigest(),"effekseer_active_ticks":r["effekseer_active_ticks"]})
+    rows.append({"tag":tag,"size":[1280,720],"fps":60,"duration":float(probe["format"]["duration"]),"visible_samples":changed,"video_sha256":hashlib.sha256(video.read_bytes()).hexdigest(),"anchor_samples":len(r["anchor_errors"]),"max_anchor_error_px":r["max_anchor_error_px"]})
 (p/"native_review.json").write_text(json.dumps({"scope":"actual native single rigid blade source tool","results":rows,"G3_full_skill":"HOLD","art":"MANUAL_OWNER_PENDING"},indent=2))
-if len(rows)!=3: sys.exit(2)
+if len(rows)!=2: sys.exit(2)
