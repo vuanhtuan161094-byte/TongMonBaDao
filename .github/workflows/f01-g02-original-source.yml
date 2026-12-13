@@ -1,0 +1,50 @@
+name: F01 G02 original character source handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/f01-g02-original-source.yml'
+permissions:
+  contents: read
+concurrency:
+  group: f01-g02-source-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /godot/labs/character_family/aschar_v9_batch1/assets/atlases/AS48_attack_front_consistency_v2_atlas.png
+            /godot/labs/character_family/aschar_v9_batch1/assets/frames/AS48/attack_front_consistency_v2/
+            /godot/labs/character_family/aschar_v9_batch1/assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png
+            /godot/labs/character_family/aschar_v9_batch1/meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json
+            /godot/labs/character_family/aschar_v9_batch1/scripts/aschar_weapon_socket_v1.gd
+            /tools/vfx/studio_v2/sword_production/
+      - name: Verify and package original sources (no game build)
+        shell: bash
+        run: |
+          set -euo pipefail
+          R="godot/labs/character_family/aschar_v9_batch1"
+          O="$RUNNER_TEMP/f01-g02-source"
+          mkdir -p "$O"
+          test "$(git hash-object "$R/assets/atlases/AS48_attack_front_consistency_v2_atlas.png")" = 21b0a0742c63d77b3e5979ff5526da8aa1db1de2
+          test "$(git hash-object "$R/assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png")" = 134101c95d4cd9a4b8261400d9f64889ed2d7942
+          test "$(git hash-object "$R/meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json")" = 321b22589eb3eb6e80b346d415a7ef001dc162f2
+          cp "$R/assets/atlases/AS48_attack_front_consistency_v2_atlas.png" "$O/body_atlas.png"
+          cp "$R/assets/frames/AS48/attack_front_consistency_v2/attack_front_0"[0-3].png "$O/"
+          cp "$R/assets/weapons/AS48_KIEMTU_JIAN_CANDIDATE.png" "$O/jian.png"
+          cp "$R/meta/AS48_ATTACK_FRONT_SOCKET_V9_3.json" "$O/socket.json"
+          cp "$R/scripts/aschar_weapon_socket_v1.gd" "$O/socket_math.gd"
+          printf 'SOURCE_SHA=%s\nASSET_SOURCE=EXACT_GIT_BYTES\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/provenance.txt"
+          (cd "$O"; sha256sum *.png *.json *.gd provenance.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f01-g02-original-source-${{ github.sha }}
+          path: ${{ runner.temp }}/f01-g02-source/
+          if-no-files-found: error
+          retention-days: 7
