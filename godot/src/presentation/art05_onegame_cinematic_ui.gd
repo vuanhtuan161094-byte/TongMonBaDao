@@ -1287,16 +1287,21 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
                 ready += 1
             else:
                 growing += 1
-    _facility_dash_label(parent,"%d Ô ĐANG DÙNG  ·  %d CHỜ THU  ·  %d TRỐNG" % [growing+ready,ready,maxi(0,plots.size()-growing-ready)],17)
     var system := BuildingSystem.new()
+    var v3:=system._v3_active(state)
+    var overview:=parent.get_parent()!=null and str(parent.get_parent().name)=="FacilityDashboard"
+    var summary:=_facility_dash_label(parent,"%d Ô ĐANG DÙNG  ·  %d CHỜ THU  ·  %d TRỐNG" % [growing+ready,ready,maxi(0,plots.size()-growing-ready)],15 if v3 else 17)
+    summary.name="FieldPlotSummary"
+    if v3:
+        parent.add_theme_constant_override("separation",4)
     if system._v3_active(state):
         var qi := system.v3_field_qi(state)
         var source_label := _facility_dash_label(parent,"LINH KHÍ  %.1f / %.1f  ·  +%.1f/phút  ·  khả dụng %d LT" % [float(qi.get("stored",0))/1000.0,float(qi.get("capacity",0))/1000.0,float(qi.get("flow",0))/1000.0,EconomySystem.new().r24_available_cash(state)],14)
         source_label.name = "V3FieldQiReadout"
-    var policy := _facility_dash_label(parent,_spirit_field_policy_label(site),13)
+    var policy := _facility_dash_label(parent,_spirit_field_policy_label(site),12 if v3 else 13)
     policy.clip_text = true
     policy.tooltip_text = policy.text
-    var grid := _facility_dash_grid(parent,4 if system._v3_active(state) else 6)
+    var grid := _facility_dash_grid(parent,4 if v3 else 6)
     grid.name = "Facility04Plots"
     grid.add_theme_constant_override("h_separation",5)
     grid.add_theme_constant_override("v_separation",5)
@@ -1310,8 +1315,15 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         var card := _facility_dash_card(grid)
         var frame := card.get_parent() as PanelContainer
         frame.name = "Facility04Plot_%02d" % (index+1)
-        frame.custom_minimum_size = Vector2(0,140 if system._v3_active(state) else 68)
-        var style := _art05_style(Color("e9f0d5") if growing_now else Color("eee5cb"),Color("81a475") if growing_now else Color("b5a87e"),1,6)
+        var read:=_field_plot_read(plot)
+        var harvest_ready:=bool(read["ready"])
+        var spent:=str(plot.get("r9_phase",""))=="v3_special_spent"
+        var paper:=Color("f5e6bd") if harvest_ready else (Color("e7deca") if spent else (Color("e9f0d5") if growing_now else Color("eee5cb")))
+        var edge:=Color("ba8c3d") if harvest_ready else (Color("a39878") if spent else (Color("81a475") if growing_now else Color("b5a87e")))
+        frame.custom_minimum_size = Vector2(0,128 if v3 else 68)
+        if v3:
+            card.add_theme_constant_override("separation",1)
+        var style := _art05_style(paper,edge,1,6)
         style.shadow_size = 0
         style.content_margin_left = 5
         style.content_margin_right = 5
@@ -1321,39 +1333,55 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         var top := HBoxContainer.new()
         top.add_theme_constant_override("separation",3)
         card.add_child(top)
+        var icon_size:=22 if v3 else 27
         if crop != &"":
             var plant_icon:=FIELD_V9_PAINT.icon_for(str(crop))
             if plant_icon!=null:
-                _facility04_picture(top,plant_icon,Vector2(27,27))
+                _facility04_picture(top,plant_icon,Vector2(icon_size,icon_size))
             else:
-                top.add_child(ITEM_ART.icon(crop,27))
+                top.add_child(ITEM_ART.icon(crop,icon_size))
         else:
-            _facility04_picture(top,IMPERIAL_UI02.texture("resources/herb"),Vector2(27,27)).modulate.a = 0.38
-        var number := _facility_dash_label(top,"%02d" % (index+1),16,Color("3d6751"))
-        number.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        if system._v3_active(state):
+            _facility04_picture(top,IMPERIAL_UI02.texture("resources/herb"),Vector2(icon_size,icon_size)).modulate.a = 0.38
+        var preference:=StringName(site.production_state.get("plot_crop_preferences",{}).get(str(plot.get("plot_id","")),""))
+        var name_text:=crop_name if growing_now else (ResourceRegistry.new().display_name(preference) if preference!=&"" else "Theo nhu cầu")
+        var heading:="%02d · %s"%[index+1,name_text] if v3 else "%02d"%(index+1)
+        if v3 and overview:
+            var open:=Button.new()
+            open.name="FieldPlotOpen_%02d"%(index+1)
+            open.text=heading+"  ›"
+            open.tooltip_text="Mở điều hành đúng ô "+str(plot.get("plot_id",""))
+            open.clip_text=true
+            open.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+            open.custom_minimum_size=Vector2(0,24)
+            _facility04_action_skin(open,false)
+            open.add_theme_font_size_override("font_size",12)
+            open.alignment=HORIZONTAL_ALIGNMENT_LEFT
+            open.pressed.connect(_field_overview_open_plot.bind(site.id,str(plot.get("plot_id",""))))
+            top.add_child(open)
+        else:
+            var number:=_facility_dash_label(top,heading,12 if v3 else 16,Color("3d6751"))
+            number.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+            number.clip_text=v3
+            number.tooltip_text=heading
+        if v3:
             var illustration := FIELD_LIVING_PLOT_ART.new() as Control
             illustration.name = "FieldLivingPlotArt"
-            illustration.custom_minimum_size = Vector2(0,64)
+            illustration.custom_minimum_size = Vector2(0,60)
             illustration.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
             card.add_child(illustration)
             illustration.call("bind_plot",state,site,plot)
-        var status := str(_field_plot_read(plot)["text"])
+        var status := str(read["text"])
         var caption := _facility_dash_label(card,status,12)
         caption.clip_text = true
         caption.tooltip_text = status
-        if system._v3_active(state) and bool(_field_plot_read(plot)["ready"]):
+        if harvest_ready:
             caption.add_theme_color_override("font_color",Color("865b20"))
-        if system._v3_active(state):
+        if v3:
             var env: Dictionary = site.production_state.get("v3_plot_environment",{}).get(str(plot.get("plot_id","")),{})
-            var selected := StringName(site.production_state.get("plot_crop_preferences",{}).get(str(plot.get("plot_id","")),""))
-            var name_text := crop_name if growing_now else (ResourceRegistry.new().display_name(selected) if selected != &"" else "Theo nhu cầu")
-            var crop_caption := _facility_dash_label(card,name_text,12)
-            crop_caption.clip_text = true
-            crop_caption.tooltip_text = name_text
             var soil_caption := _facility_dash_label(card,"Đất %d · %s"%[int(env.get("soil",0)),_field_technique_display(str(env.get("technique","normal")))],11)
             soil_caption.clip_text = true
+            soil_caption.tooltip_text=soil_caption.text
         var progress := _facility04_job_fraction(plot) if growing_now and str(plot.get("r9_phase","")) != "v3_special_spent" else 0.0
         if system._v3_active(state):
             progress = FIELD_LIVING_PLOT_ART.progress_fraction(plot,state.tick)
@@ -1361,6 +1389,24 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         var actor: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
         frame.tooltip_text = "%s · %s\n%s" % [crop_name,status,actor.display_name if actor != null else "Không giữ đệ tử"]
         frame.mouse_filter = Control.MOUSE_FILTER_PASS
+
+# A plot card only selects the existing canonical advanced control.
+# No new order signal or direct simulation write is introduced here.
+func _field_overview_open_plot(site_id: StringName,plot_id: String) -> void:
+    var site:=_facility_dashboard_site()
+    if site==null or site.id!=site_id or selected_building!=SectMapPresentation.DEST_SPIRIT_FIELD:
+        return
+    var picker:=building_management_container.find_child("V3FieldPlot",true,false) as OptionButton
+    if picker==null:
+        return
+    for i in range(picker.item_count):
+        if str(picker.get_item_metadata(i))==plot_id:
+            picker.select(i)
+            picker.item_selected.emit(i)
+            _facility_set_tab(1)
+            _facility_actions_set("advanced")
+            building_operation_scroll.call_deferred("ensure_control_visible",picker)
+            return
 
 func _facility04_forge_header(parent: Node, site: BuildingState) -> void:
     var grid := _facility_dash_grid(parent,3)

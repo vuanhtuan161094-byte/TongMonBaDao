@@ -10,6 +10,8 @@ const FIELD_MOTION = preload("res://src/presentation/uiux/field_work_motion.gd")
 const V3_DATA = preload("res://src/simulation/economy/economy_v3_r1_r3.gd")
 static var textures: Dictionary = {}
 var crop_texture: Texture2D
+var crop_bounds := Rect2()
+static var crop_bounds_cache: Dictionary={}
 var stage := "empty"
 var crop_id := ""
 var fraction := 0.0
@@ -77,8 +79,28 @@ func bind_plot(state: SimulationState,site: BuildingState,plot: Dictionary) -> v
     work_job_id=next_job_id
     work_profile=next_profile
     crop_texture=PAINT.stage_texture(crop_id,stage)
+    crop_bounds=_texture_bounds(crop_texture)
+    if not work_profile.is_empty():
+        animation_frame=FIELD_MOTION.frame_for_job(work_profile,work_job_id,Time.get_ticks_msec())
     set_process(worker or stage in ["sprout","leaf","mature"])
     queue_redraw()
+
+# Read the alpha bounds once per imported texture. Thumbnails are enlarged
+# representative botanical illustrations, not a second count of live crops.
+static func _texture_bounds(tex: Texture2D) -> Rect2:
+    if tex==null:
+        return Rect2()
+    var id:=tex.get_instance_id()
+    if not crop_bounds_cache.has(id):
+        var bounds:=Rect2(Vector2.ZERO,tex.get_size())
+        var image:=tex.get_image()
+        if image!=null and not image.is_empty():
+            if not image.is_compressed() or image.decompress()==OK:
+                var used:=image.get_used_rect()
+                if used.size.x>0 and used.size.y>0:
+                    bounds=Rect2(used)
+        crop_bounds_cache[id]=bounds
+    return crop_bounds_cache[id]
 
 func evidence() -> Dictionary:
     return {"crop":crop_id,"stage":stage,"fraction":fraction,"soil":soil,"worker":worker,"phase":work_phase,"art_source":PAINT.source_label(crop_id),"stage_source":PAINT.stage_source(crop_id,stage),"work_profile":work_profile,"work_job_id":work_job_id,"work_frame":animation_frame,"v9_bed":PAINT.bed()!=null}
@@ -88,7 +110,7 @@ func _process(delta: float) -> void:
         return
     elapsed += delta
     redraw_elapsed += delta
-    var next_frame:=FIELD_MOTION.frame_at(work_profile,elapsed*1000.0) if not work_profile.is_empty() else int(floor(elapsed/0.14))%8
+    var next_frame:=FIELD_MOTION.frame_for_job(work_profile,work_job_id,Time.get_ticks_msec()) if not work_profile.is_empty() else int(floor(elapsed/0.14))%8
     var work_changed:=worker and next_frame!=animation_frame
     animation_frame=next_frame
     var plant_changed:=stage in ["sprout","leaf","mature"] and redraw_elapsed>=0.125
@@ -104,32 +126,34 @@ func _draw() -> void:
     var origin := Vector2((size.x-160.0*s)*0.5,(size.y-68.0*s)*0.5)
     var soil_art:=PAINT.bed()
     var tint := Color.WHITE.lerp(Color("c8e2a7"),float(clampi(soil,0,3))*0.09)
-    # Exact V9 bed cut-out: aspect-preserving, with room for plants above it.
-    var bed:=Rect2(origin+Vector2(32,10)*s,Vector2(96,60)*s)
+    # Show the real V9 bed and a few enlarged representatives of the
+    # actual stage, rather than dozens of unreadable miniature plants.
+    # The authoritative plot density on MAP01 is not changed.
+    var center_x:=66.0 if worker else 80.0
+    var bed:=Rect2(origin+Vector2(center_x-48,22)*s,Vector2(96,45)*s)
     if soil_art!=null:
-        var width:=60.0*float(soil_art.get_width())/maxf(1.0,float(soil_art.get_height()))
-        bed=Rect2(origin+Vector2((160.0-width)*0.5,8)*s,Vector2(width,60)*s)
+        var width:=45.0*float(soil_art.get_width())/maxf(1.0,float(soil_art.get_height()))
+        bed=Rect2(origin+Vector2(center_x-width*0.5,22)*s,Vector2(width,45)*s)
         draw_texture_rect(soil_art,bed,false,tint)
     else:
-        bed=Rect2(origin+Vector2(0,5)*s,Vector2(160,60)*s)
+        bed=Rect2(origin+Vector2(center_x-62,20)*s,Vector2(124,47)*s)
         draw_texture_rect(BED,bed,false,tint)
-    if crop_texture!=null and PAINT.plant_stage(stage):
-        var grid:=PAINT.arrangement(crop_id,stage)
-        var plant_width:=PAINT.map_width(crop_id,stage)*0.44*s
-        # Use the same species/stage as MAP01, with a small projected grid
-        # over the actual soil diamond rather than inventing another bed.
-        var rows: Array[Dictionary]=[]
-        for a in range(grid.x):
-            for b in range(grid.y):
-                var fx:=float(a)/float(maxi(1,grid.x-1))-0.5 if grid.x>1 else 0.0
-                var fy:=float(b)/float(maxi(1,grid.y-1))-0.5 if grid.y>1 else 0.0
-                var base:=bed.position+bed.size*Vector2(0.5+(fx-fy)*0.39,0.55+(fx+fy)*0.34)
-                var bend:=sin(elapsed*1.8+float(a*3+b))*0.7*s if stage in ["sprout","leaf","mature"] else 0.0
-                base.x+=bend
-                rows.append({"base":base,"rect":PAINT.plant_rect(crop_texture,base,plant_width*(0.9+0.06*float((a+b)%3)))})
-        rows.sort_custom(func(a: Dictionary,b: Dictionary)->bool:return (a["base"] as Vector2).y<(b["base"] as Vector2).y)
-        for row in rows:
-            draw_texture_rect(crop_texture,row["rect"],false,PAINT.tint(stage))
+    if crop_texture!=null and PAINT.plant_stage(stage) and crop_bounds.size.x>0.0 and crop_bounds.size.y>0.0:
+        var single:=stage=="nursery" or (PAINT.is_tree(crop_id) and stage in ["leaf","mature","spent"])
+        var offsets: Array[Vector2]=[Vector2(0,0)] if single else [Vector2(-17,-2),Vector2(17,-2),Vector2(0,7)]
+        var width:=float({"seed":20,"nursery":42,"sprout":29,"leaf":38,"mature":43,"spent":43}.get(stage,29))
+        if single and PAINT.is_tree(crop_id):
+            width=58.0
+        for i in range(offsets.size()):
+            var offset: Vector2=offsets[i]
+            var extent:=Vector2(width,width*crop_bounds.size.y/crop_bounds.size.x)
+            if extent.y>48.0:
+                extent*=48.0/extent.y
+            var base:=origin+Vector2(center_x+offset.x,51.0+offset.y)*s
+            if stage in ["sprout","leaf","mature"]:
+                base.x+=sin(elapsed*1.8+float(i)*1.3)*0.45*s
+            var dest:=Rect2(base-Vector2(extent.x*0.5,extent.y*0.94)*s,extent*s)
+            draw_texture_rect_region(crop_texture,dest,crop_bounds,PAINT.tint(stage))
     if worker:
         var tex := WORKER.texture_for("03_linh_thuc","work")
         if tex != null:

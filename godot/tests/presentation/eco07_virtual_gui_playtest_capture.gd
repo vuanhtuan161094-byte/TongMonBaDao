@@ -1113,6 +1113,27 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         return _fail("Field work motion receipt unavailable.")
     motion_receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"frames":motion_frames,"source_fixture":true,"body":"existing AT13 eight cels","props":"original discrete phase props","route_hold":true},"  "))
     motion_receipt.close()
+    # The compact V3 Overview must show all eight primary plot cards at
+    # 1280x720 and every plot header must select the existing advanced
+    # picker without issuing any simulation order.
+    if plots.get_child_count()==8:
+        dashboard.scroll_vertical=0
+        await process_frame
+        var viewport:=dashboard.get_global_rect()
+        for card in plots.get_children():
+            if not (card is Control) or not viewport.grow(1.0).encloses(card.get_global_rect()):
+                return _fail("Primary Field plot card clipped in compact Overview.")
+        var before_select:=JSON.stringify(state.to_dict())
+        var open_plot:=dashboard.find_child("FieldPlotOpen_08",true,false) as Button
+        if open_plot==null or not open_plot.is_visible_in_tree():
+            return _fail("Field quick plot selector missing.")
+        open_plot.pressed.emit()
+        await process_frame
+        var selected_plot:=panel.find_child("V3FieldPlot",true,false) as OptionButton
+        if selected_plot==null or not selected_plot.is_visible_in_tree() or str(selected_plot.get_item_metadata(selected_plot.selected))!="plot_008" or JSON.stringify(state.to_dict())!=before_select:
+            return _fail("Plot quick selection did not bind the existing advanced picker or changed state.")
+        if not await _capture(out.path_join("01b_field_selected_plot.png")):
+            return false
     var actions := panel.find_child("FacilityTab_1",true,false) as Button
     if actions == null:
         return _fail("Field management tab missing.")

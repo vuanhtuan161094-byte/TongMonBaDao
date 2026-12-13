@@ -8562,6 +8562,10 @@ func _build_v3_field_nursery(field: BuildingState, active_ids: Array) -> void:
     building_management_container.add_child(nursery)
     _build_v3_field_environment_controls(field,worker_picker,crop_picker)
 
+# UI-only remembered selection by building. It must survive ordinary
+# management-control refreshes but never become a Save or plot preference.
+var field_management_plot_selection: Dictionary={}
+
 func _build_v3_field_environment_controls(field: BuildingState, workers: OptionButton, ordinary: OptionButton) -> void:
     var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
     if adapter == null:
@@ -8589,6 +8593,14 @@ func _build_v3_field_environment_controls(field: BuildingState, workers: OptionB
         plots.add_item("Ô %02d · Đất %d · %s · %s"%[int(id.trim_prefix("plot_")),int(env.get("soil",0)),_field_technique_display(str(env.get("technique","normal"))),desc])
         plots.set_item_metadata(plots.item_count-1,id)
     building_management_container.add_child(plots)
+    var remembered:=str(field_management_plot_selection.get(str(field.id),""))
+    for i in range(plots.item_count):
+        if str(plots.get_item_metadata(i))==remembered:
+            plots.select(i)
+            break
+    plots.item_selected.connect(func(index: int) -> void:
+        if index>=0 and index<plots.item_count:
+            field_management_plot_selection[str(field.id)]=str(plots.get_item_metadata(index)))
     var elements := OptionButton.new()
     for pair in [["wood","Mộc"],["water","Thủy"],["earth","Thổ"]]:
         elements.add_item(pair[1])

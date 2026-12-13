@@ -72,6 +72,8 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
         frame = 0
     field_profile=next_profile
     field_job_id=next_field_job
+    if not field_profile.is_empty():
+        frame=FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec())
     job = next_job
     mode = next_mode
     dir = int(DIRECTIONS.get(str(actor.facing),0))
@@ -115,7 +117,7 @@ func _process(delta: float) -> void:
     t_ms = fmod(t_ms + delta*1000.0, cycle_ms)
     var next := 0
     if mode == "work":
-        next = FIELD_MOTION.frame_at(field_profile,t_ms) if not field_profile.is_empty() else int(floor(t_ms / work_ms)) % 8
+        next = FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec()) if not field_profile.is_empty() else int(floor(t_ms / work_ms)) % 8
     elif has_walk and moving and mode in ["move","carry"]:
         var u := fmod(t_ms,720.0)
         if job == "01_khai_khoang":

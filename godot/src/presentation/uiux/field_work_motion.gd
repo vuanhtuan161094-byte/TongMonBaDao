@@ -67,5 +67,13 @@ static func frame_at(key: String,ms: float) -> int:
             return i
     return 7
 
+# Stable presentation phase per admitted job. A rebuilt UI card, a newly
+# materialized map actor and the existing actor use the same phase. This
+# clock does not advance a simulation tick or grant a production event.
+static func frame_for_job(key: String,job_id: String,now_ms: int) -> int:
+    if key.is_empty() or job_id.is_empty():
+        return 0
+    return frame_at(key,float(now_ms+posmod(job_id.hash(),1000)))
+
 static func source_rect(key: String,frame: int) -> Rect2:
     return Rect2(Vector2(clampi(frame,0,7),ROWS.find(key))*CELL,Vector2.ONE*CELL)
