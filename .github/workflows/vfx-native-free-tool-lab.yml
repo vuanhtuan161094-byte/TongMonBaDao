@@ -1,0 +1,116 @@
+name: VFX native free tool lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/vfx-native-free-tool-lab.yml'
+      - 'tools/vfx/free_native_lab/**'
+permissions:
+  contents: read
+concurrency:
+  group: tmb-vfx-native-free-lab-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [maneki, effekseer]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/vfx/free_native_lab/
+      - name: Stage exact engine and upstream resources
+        shell: bash
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/native-lab-work"
+          O="$RUNNER_TEMP/native-lab-output"
+          mkdir -p "$W" "$O"
+          cp tools/vfx/free_native_lab/run.sh "$W/run.sh"
+          echo "SOURCE_SHA=$GITHUB_SHA TOOL=$TOOL" > "$O/provenance.txt"
+          curl -fsSL --retry 3 -o "$W/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $W/godot.zip" | sha256sum -c -
+          unzip -oq "$W/godot.zip" -d "$W"
+          mv "$W/Godot_v4.7.2-stable_linux.x86_64" "$W/godot"
+          chmod +x "$W/godot"
+          rm "$W/godot.zip"
+          if [ "$TOOL" = maneki ]; then
+            REF=38e2a71403ebbf30bab5836360419b0c7c5a9a32
+            curl -fsSL --retry 3 "https://codeload.github.com/francosae/maneki-vfx/tar.gz/$REF" -o "$W/source.tgz"
+            mkdir "$W/src"
+            tar -xzf "$W/source.tgz" -C "$W/src" --strip-components=1
+            test "$(git hash-object "$W/src/addons/maneki_vfx/tools/render.gd")" = 4b251977f89286081380d3c79eaea724e873d1cb
+            test "$(git hash-object "$W/src/addons/maneki_vfx/tools/validate.gd")" = 384de2a36bcdb271067242737909c67de793ead5
+            test "$(git hash-object "$W/src/addons/maneki_vfx/examples/styles/painterly/slash.vfx.json")" = 4669baadc344df71903d2ee39fb89c20191df569
+            test "$(git hash-object "$W/src/addons/maneki_vfx/examples/styles/painterly/impact.vfx.json")" = e9b9277516608c209b80c42f8f04a84dcb715324
+            test "$(git hash-object "$W/src/addons/maneki_vfx/examples/magic/summoning_circle_3d.vfx.json")" = d6d3e0f9c322bd5e0405a302ffa41fefd6cf69d3
+            mkdir "$W/maneki"
+            cp -a "$W/src/addons" "$W/src/project.godot" "$W/maneki/"
+            cp "$W/src/LICENSE" "$O/LICENSE.txt"
+            cp "$W/src/THIRD_PARTY.md" "$O/THIRD_PARTY.md"
+            echo "MANEKI_REF=$REF" >> "$O/provenance.txt"
+            rm -rf "$W/src" "$W/source.tgz"
+          else
+            REF=8706d2917c2487efac3a4943c16a10dfcfc5b127
+            curl -fsSL --retry 3 "https://codeload.github.com/effekseer/EffekseerForGodot4/tar.gz/$REF" -o "$W/source.tgz"
+            mkdir "$W/src"
+            tar -xzf "$W/source.tgz" -C "$W/src" --strip-components=1
+            curl -fsSL --retry 3 "https://github.com/effekseer/EffekseerForGodot4/releases/download/1.80.7/EffekseerForGodot4-180_7.zip" -o "$W/plugin.zip"
+            echo "581e02b4ad773df39674c6c5d57bc6c132adf6fe38ae60a75bf230f251d56fef  $W/plugin.zip" | sha256sum -c -
+            unzip -oq "$W/plugin.zip" -d "$W/release"
+            EXT="$(find "$W/release" -type f -name effekseer.gdextension -print -quit)"
+            test -n "$EXT"
+            ADDON="$(dirname "$EXT")"
+            test -f "$ADDON/bin/linux/libeffekseer.x86_64.so"
+            mkdir -p "$W/effekseer/addons" "$W/effekseer/effects"
+            cp -a "$ADDON" "$W/effekseer/addons/effekseer"
+            for name in samples effect-materials; do cp -a "$W/src/Demo/effects/$name" "$W/effekseer/effects/"; done
+            test "$(git hash-object "$W/effekseer/effects/samples/Simple_Ribbon_Sword.efkefc")" = 3b3350b105caaf4c5fcf26073a049617d253bda5
+            test "$(git hash-object "$W/effekseer/effects/samples/Simple_Ring_Shape1.efkefc")" = 564d2699419aa250dd79acbedc284c82d629c7a7
+            test "$(git hash-object "$W/effekseer/effects/effect-materials/ef_holy01.efkefc")" = 442d6905254c5850d2c74dd59788350a74603778
+            cp tools/vfx/free_native_lab/reference_capture.gd tools/vfx/free_native_lab/reference_capture.tscn "$W/effekseer/"
+            cp tools/vfx/free_native_lab/effekseer_project.godot "$W/effekseer/project.godot"
+            cp "$W/src/LICENSE" "$O/LICENSE.txt"
+            echo "EFFEKSEER_REF=$REF RELEASE=1.80.7 OFFICIAL_SHA256=581e02b4ad773df39674c6c5d57bc6c132adf6fe38ae60a75bf230f251d56fef" >> "$O/provenance.txt"
+            rm -rf "$W/src" "$W/source.tgz" "$W/plugin.zip" "$W/release"
+          fi
+      - name: Prepare isolated Linux software-rendering runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only official Ubuntu package installation uses network. The actual external
+          # tools run without network, secrets, host checkout, Docker socket or privileged mode.
+          D="$RUNNER_TEMP/native-lab-docker"
+          mkdir -p "$D"
+          cat > "$D/Dockerfile" <<'EOF'
+          FROM ubuntu:24.04
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update -qq && apt-get install -y --no-install-recommends bash ca-certificates coreutils libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libgl1 libegl1 libgl1-mesa-dri libvulkan1 mesa-vulkan-drivers libasound2t64 libpulse0 libfontconfig1 libfreetype6 fonts-dejavu-core libudev1 libdbus-1-3 libxkbcommon0 xvfb xauth ffmpeg python3 python3-pil && rm -rf /var/lib/apt/lists/*
+          EOF
+          docker build -t tmb-vfx-native-lab:local "$D"
+          docker image inspect ubuntu:24.04 --format '{{json .RepoDigests}}' >> "$RUNNER_TEMP/native-lab-output/provenance.txt"
+      - name: Run actual tool in disposable network-disabled container
+        shell: bash
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/native-lab-work"
+          O="$RUNNER_TEMP/native-lab-output"
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 5g --cpus 3 --shm-size 512m --tmpfs /tmp:rw,exec,size=1024m --user "$(id -u):$(id -g)" -v "$W:/work:rw" -v "$O:/out:rw" -w /work tmb-vfx-native-lab:local bash /work/run.sh "$TOOL"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vfx-native-${{ matrix.tool }}-${{ github.sha }}
+          path: ${{ runner.temp }}/native-lab-output/
+          if-no-files-found: warn
+          retention-days: 7
