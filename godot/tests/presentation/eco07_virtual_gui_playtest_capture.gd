@@ -62,7 +62,12 @@ func _run() -> void:
         _fail("Live gameplay runtime did not initialize in GUI.")
         return
     if not field_source.is_empty():
-        if not await _capture_field_v3(out,state):
+        var tag:=field_source.get_file().get_basename()
+        var extras:=["harvest_leaf","harvest_root","harvest_grain","nursery","survey","soil","qi_branch","rejuvenate"]
+        if tag in extras:
+            if not await _capture_field_occupation(out,state,tag):
+                return
+        elif not await _capture_field_v3(out,state):
             return
         screen.set("runtime_ready",false)
         screen.queue_free()
@@ -889,6 +894,128 @@ func _v9_ten_worker_body_atlases(out: String,motion_source: Script) -> bool:
     receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"clips":clips,"distinct_imported_cels":seen.size(),"default_live_profiles":default_live,"rollback_live_profiles":rollback_live,"scope":"imported source, exact frame clock and default resolver; paid runtime coverage separately reported"}, "  "))
     receipt.close()
     print("FIELD TEN BODY ATLAS CLOCK PASS profiles=",clips.size()," unique_cels=",seen.size())
+    return true
+
+# Observe every frame on the live renderer, not a manually driven atlas.
+func _field_occupation_frames(out: String,node: Node,profile: String,job_id: String,is_map: bool) -> Array[int]:
+    var seen: Array[int]=[]
+    var deadline:=Time.get_ticks_msec()+8000
+    while seen.size()<4 and Time.get_ticks_msec()<deadline:
+        await process_frame
+        await RenderingServer.frame_post_draw
+        if not is_instance_valid(node):
+            return []
+        var frame_no: int=-1
+        if is_map:
+            if str(node.get("field_profile"))!=profile or str(node.get("field_job_id"))!=job_id:
+                return []
+            frame_no=int(node.get("frame"))
+        else:
+            var row: Dictionary=node.call("evidence")
+            if not bool(row.get("worker",false)) or str(row.get("work_profile",""))!=profile or str(row.get("work_job_id",""))!=job_id or not str(row.get("body_source","")).begins_with("field_worker_candidate_"):
+                return []
+            frame_no=int(row.get("work_frame",-1))
+        if frame_no<0 or frame_no>3:
+            return []
+        if frame_no in seen:
+            continue
+        var raster:=root.get_texture().get_image()
+        if raster==null or raster.is_empty() or raster.get_size()!=Vector2i(1280,720):
+            return []
+        var prefix: String="map" if is_map else "overview"
+        if raster.save_png(out.path_join(prefix+"_frame_%02d.png"%frame_no))!=OK:
+            return []
+        seen.append(frame_no)
+    return seen
+
+func _capture_field_occupation(out: String,state: SimulationState,profile: String) -> bool:
+    var field:=BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    if field==null or not BuildingSystem.new()._v3_active(state):
+        return _fail("Occupation fixture missing canonical field.")
+    for timer_name in ["runtime_poll_timer","autosave_timer"]:
+        var timer:=screen.get(timer_name) as Timer
+        if timer!=null:
+            timer.stop()
+    var before:=JSON.stringify(state.to_dict())
+    var jobs: Dictionary=preload("res://src/presentation/p3/at13_job_binding.gd").build_index(state)
+    var matches: Dictionary={}
+    for id in jobs:
+        var job: Dictionary=jobs[id]
+        if str(job.get("building_id",""))==str(field.id) and str(job.get("profession",""))=="herbalism" and str(job.get("field_work_profile",""))==profile:
+            matches[str(id)]=job
+    if matches.size()!=1:
+        return _fail("LD05 expected exactly one real paid occupation "+profile+" got "+str(matches))
+    var actor_id: String=str(matches.keys()[0])
+    var job_id: String=str(matches[actor_id].get("job_id",""))
+    if job_id.is_empty():
+        return _fail("LD05 missing paid job identity "+profile)
+    var iso=screen.get("iso_world")
+    if iso==null or not bool(iso.imperial_native_active) or not iso.field_v9.active or iso.field_v9.field_id!=str(field.id) or iso.field_v9.exact_plots(field).size()!=8:
+        return _fail("LD05 exact V9 native geometry absent.")
+    var focus_ok:=false
+    for entry in iso.imperial_native_rows:
+        if str(entry.get("building_id",""))==str(field.id):
+            screen.call("_focus_world_point",entry["world"],2.0)
+            focus_ok=true
+            break
+    if not focus_ok:
+        return _fail("LD05 exact field focus absent.")
+    screen.call("_art05_collapse_dock")
+    for i in range(24):
+        await process_frame
+    var indoor_ids: Array[String]=[]
+    if not await _v9_closeup_evidence(iso,out,state,indoor_ids,matches):
+        return false
+    var binding: Dictionary=iso.field_v9.actors.get(actor_id,{})
+    var actual: Dictionary=screen.get("at13_active_jobs")
+    var positions: Dictionary=screen.get("imperial_actor_valid")
+    if str(binding.get("job_id",""))!=job_id or str(binding.get("work_profile",""))!=profile or str(actual.get(actor_id,{}).get("job_id",""))!=job_id or not bool(positions.get(actor_id,false)):
+        return _fail("LD05 paid native actor not bound "+profile)
+    var actor:=screen.get("actor_nodes").get(actor_id) as ModularDiscipleActor
+    if actor==null or not actor.is_visible_in_tree() or actor.native_far_lod:
+        return _fail("LD05 close-up actor absent "+profile)
+    var visual:=actor.get_node_or_null("AT13WorkerVisual") as Node2D
+    var motion=preload("res://src/presentation/uiux/field_work_motion.gd")
+    if visual==null or not visual.is_visible_in_tree() or str(visual.get("field_job_id"))!=job_id or not motion.body_source(profile).begins_with("field_worker_candidate_"):
+        return _fail("LD05 actual renderer missing candidate "+profile)
+    var map_frames: Array[int]=await _field_occupation_frames(out,visual,profile,job_id,true)
+    if map_frames.size()!=4:
+        return _fail("LD05 native map did not render all four frames "+profile+" "+str(map_frames))
+    screen.call("_open_player_building",SectMapPresentation.DEST_SPIRIT_FIELD)
+    for i in range(3):
+        await process_frame
+    var panel:=screen.find_child("BuildingOperationPanel",true,false) as Control
+    if panel==null or not panel.is_visible_in_tree():
+        return _fail("LD05 real Field management missing "+profile)
+    var dashboard:=panel.get_node_or_null("FacilityDashboard") as ScrollContainer
+    if dashboard==null or not dashboard.is_visible_in_tree():
+        return _fail("LD05 visible Field overview missing.")
+    var grid:=dashboard.find_child("Facility04Plots",true,false) as GridContainer
+    if grid==null or not grid.is_visible_in_tree() or grid.get_child_count()!=8:
+        return _fail("LD05 actual eight-plot overview missing.")
+    var living: Control=null
+    var art_rows: Array=[]
+    for tile in grid.get_children():
+        var art:=tile.find_child("FieldLivingPlotArt",true,false) as Control
+        if art==null or not art.is_visible_in_tree():
+            return _fail("LD05 visible plot art absent.")
+        var row: Dictionary=art.call("evidence")
+        art_rows.append(row)
+        if bool(row.get("worker",false)) and str(row.get("work_job_id",""))==job_id and str(row.get("work_profile",""))==profile:
+            living=art
+    if living==null:
+        return _fail("LD05 real overview lost the paid job "+profile)
+    if not await _capture(out.path_join("01_field_overview.png")):
+        return false
+    var overview_frames: Array[int]=await _field_occupation_frames(out,living,profile,job_id,false)
+    if overview_frames.size()!=4 or JSON.stringify(state.to_dict())!=before:
+        return _fail("LD05 overview did not visit all four frames or presentation changed state "+profile+" "+str(overview_frames))
+    var receipt:=FileAccess.open(out.path_join("field_paid_occupation_receipt.json"),FileAccess.WRITE)
+    if receipt==null:
+        return _fail("LD05 occupation receipt unavailable.")
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"snapshot_sha":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"profile":profile,"actor_id":actor_id,"job_id":job_id,"body_source":motion.body_source(profile),"map_frames":map_frames,"overview_frames":overview_frames,"overview":art_rows,"map_plants":iso.field_v9.plants,"state_unchanged":true,"source_fixture":true,"earned_progression":false,"scope":"real paid admission in controlled fixture; not earned level journey"}, "  "))
+    receipt.close()
+    print("FIELD PAID OCCUPATION PASS ",profile," job=",job_id," map=",map_frames," overview=",overview_frames)
     return true
 
 func _capture_field_v3(out: String,state: SimulationState) -> bool:

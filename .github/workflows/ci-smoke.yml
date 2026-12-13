@@ -142,6 +142,7 @@ jobs:
         id: foundation_save
         env:
           TMB_FIELD_VISUAL_DIR: ${{ contains(github.event.head_commit.message, '[field-visual]') && format('{0}/field-transaction-snapshots', runner.temp) || '' }}
+          TMB_FIELD_FULL_OCCUPATION: ${{ contains(github.event.head_commit.message, '[field-occupation]') && '1' || '0' }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
       - name: Reuse exact R1 runtime modules for explicit Field capture
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
@@ -201,6 +202,7 @@ jobs:
           TMB_FIELD_V9_RUNTIME: ${{ contains(github.event.head_commit.message, '[field-v9-runtime]') && '1' || '0' }}
           TMB_FIELD_WORKER_ART_CANDIDATE: ${{ contains(github.event.head_commit.message, '[field-worker-art]') && '1' || '0' }}
           TMB_FIELD_BOTANICAL_ART_CANDIDATE: ${{ contains(github.event.head_commit.message, '[field-botanical-art]') && '1' || '0' }}
+          TMB_FIELD_FULL_OCCUPATION: ${{ contains(github.event.head_commit.message, '[field-occupation]') && '1' || '0' }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -223,6 +225,17 @@ jobs:
               ffmpeg -hide_banner -loglevel error -framerate 6 -i "$OUT/v9_open_frame_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/v9_runtime_open.mp4"
             fi
           done
+          if [[ "$TMB_FIELD_FULL_OCCUPATION" == 1 ]]; then
+            for tag in harvest_leaf harvest_root harvest_grain nursery survey soil qi_branch rejuvenate; do
+              test -s "$RUNNER_TEMP/field-transaction-snapshots/$tag.json"
+              OUT="$RUNNER_TEMP/field-visual-evidence/$tag"
+              mkdir -p "$OUT"
+              DATA="$(mktemp -d "$RUNNER_TEMP/field-gui.XXXXXX")"
+              XDG_DATA_HOME="$DATA" TMB_FIELD_VISUAL_SOURCE="$RUNNER_TEMP/field-transaction-snapshots/$tag.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 120s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
+              test -s "$OUT/field_paid_occupation_receipt.json"
+              ffmpeg -hide_banner -loglevel error -framerate 4 -i "$OUT/map_frame_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/map_work_cycle.mp4"
+            done
+          fi
       - uses: actions/upload-artifact@v4
         if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-visual]') }}
         with:

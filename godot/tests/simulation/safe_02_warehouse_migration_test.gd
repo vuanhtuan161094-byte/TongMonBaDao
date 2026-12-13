@@ -523,6 +523,8 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
     var project := buildings.start_v3_field_project(state,field.id,&"plot_001",worker_id,&"thanh_linh_thao","wood")
     if not _check(bool(project.get("ok",false)) and wh.v3_quantity(state,&"thanh_linh_thao") == before-100,"V3 real soil paid admission: "+str(project)):
         return false
+    if not _v3_field_visual_snapshot(state,"soil"):
+        return false
     if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 soil job save"):
         return false
     state = service.load_from_path(SAVE_PATH)
@@ -574,6 +576,8 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
     var picked := buildings.perform_spirit_field_step(state,worker,1.0)
     if not _check(bool(picked.get("ok",false)) and str(picked.get("work_kind","")) == "r9_harvest","V3 improved real harvest: "+str(picked)):
         return false
+    if not _v3_field_visual_snapshot(state,"harvest_leaf"):
+        return false
     state.tick = int(picked["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
     var harvested: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(growing["economy_a_wage_job_id"]),{}).get("delivery",{})
@@ -599,7 +603,7 @@ func _v3_environment_fixture(state: SimulationState, worker_id: StringName) -> b
         replay_total += wh.v3_quantity(state,ResourceRegistry.v3_crop_grade_id(&"thanh_linh_thao",grade))
     if not _check(replay_total == graded_after,"V3 improved harvest cold replay no duplicate"):
         return false
-    if not _v3_field_visual_r1(state,worker_id):
+    if not _v3_field_visual_r1(state,worker_id) or not _v3_field_visual_extras(state,worker_id):
         return false
     print("V3 IMPROVED FIELD ACTUAL HARVEST PASS "+JSON.stringify(harvested))
     # Source-contract checks for all special species, not earned high-level
@@ -659,6 +663,8 @@ func _v3_perennial_gated_transaction_fixture(earned: SimulationState, worker_id:
     var survey := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"survey")
     if not _check(bool(survey.get("ok",false)) and wh.v3_quantity(state,&"thanh_linh_thao") == base_before-100,"V3 perennial paid survey fixture: "+str(survey)):
         return false
+    if not _v3_field_visual_snapshot(state,"survey"):
+        return false
     state.tick = int(survey["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
     if not _check(int(field.production_state.get("r9_seeds",{}).get(str(species),0)) == 1 and int(state.sect.economy_a_receipts.get("wage:"+str(survey["job_id"]),{}).get("labor_base",0)) == 30,"V3 perennial seed from paid survey"):
@@ -706,6 +712,8 @@ func _v3_perennial_gated_transaction_fixture(earned: SimulationState, worker_id:
     var before := wh.v3_quantity(state,species)
     var renew := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"rejuvenate")
     if not _check(bool(renew.get("ok",false)) and wh.v3_quantity(state,species) == before-100,"V3 perennial paid rejuvenation: "+str(renew)):
+        return false
+    if not _v3_field_visual_snapshot(state,"rejuvenate"):
         return false
     state.tick = int(renew["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
@@ -784,7 +792,7 @@ func _v3_special_consumer_fixture(state: SimulationState, worker_id: StringName)
 
 # Existing paid ordinary plant/grow/harvest transaction; no forced stock,
 # output, mutations, seeds, worker experience or receipt manipulation.
-func _v3_paid_crop(state: SimulationState, field: BuildingState, actor: DiscipleState, plot_id: StringName, crop: StringName) -> Dictionary:
+func _v3_paid_crop(state: SimulationState, field: BuildingState, actor: DiscipleState, plot_id: StringName, crop: StringName, visual_tag: String="") -> Dictionary:
     var buildings := BuildingSystem.new()
     if not bool(buildings.set_spirit_plot_crop(state,field.id,plot_id,crop).get("ok",false)):
         return {}
@@ -805,6 +813,8 @@ func _v3_paid_crop(state: SimulationState, field: BuildingState, actor: Disciple
     buildings._process_spirit_field_plots(state,field)
     var pick := buildings.perform_spirit_field_step(state,actor,1.0)
     if not bool(pick.get("ok",false)) or str(pick.get("work_kind","")) != "r9_harvest" or str(pick.get("plot_id","")) != str(plot_id):
+        return {}
+    if not visual_tag.is_empty() and not _v3_field_visual_snapshot(state,visual_tag):
         return {}
     state.tick = int(pick["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
@@ -844,6 +854,8 @@ func _v3_mutation_and_late_field_fixture(earned: SimulationState, worker_id: Str
         return false
     var nursery := buildings.start_v3_special_field_action(state,field.id,&"plot_001",worker_id,species,"nursery")
     if not _check(bool(nursery.get("ok",false)) and wh.v3_quantity(state,species) == start_stock,"V3 mutation paid propagation: "+str(nursery)):
+        return false
+    if not _v3_field_visual_snapshot(state,"nursery"):
         return false
     state.tick = int(nursery["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
@@ -915,6 +927,8 @@ func _v3_finish_special_growth(state: SimulationState, field: BuildingState, wor
     if not bool(harvest.get("ok",false)):
         print("V3 special harvest admission ",JSON.stringify(harvest))
         return {}
+    if species==&"huyen_can" and not _v3_field_visual_snapshot(state,"harvest_root"):
+        return {}
     state.tick = int(harvest["finish_tick"])
     buildings._process_spirit_field_plots(state,field)
     return state.sect.economy_a_receipts.get("wage:"+str(harvest["job_id"]),{}).get("delivery",{})
@@ -964,8 +978,65 @@ func _v3_field_visual_r1(earned: SimulationState, worker_id: StringName) -> bool
     print("V9 INDOOR VISUAL FIXTURE actual admitted idle members=",indoor)
     return _v3_field_visual_snapshot(state,"r1")
 
+# Extra occupations use separate disposable clones and the actual paid
+# APIs. Controlled Hall/Field gates are not an earned progression claim.
+func _v3_field_visual_extras(earned: SimulationState, worker_id: StringName) -> bool:
+    if OS.get_environment("TMB_FIELD_FULL_OCCUPATION")!="1" or OS.get_environment("TMB_FIELD_VISUAL_DIR").is_empty():
+        return true
+    var buildings:=BuildingSystem.new()
+    var grain:=SimulationState.from_dict(earned.to_dict().duplicate(true))
+    var field:=buildings.primary_building(grain,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var actor: DiscipleState=grain.disciples[worker_id]
+    if not _check(not _v3_paid_crop(grain,field,actor,&"plot_001",&"linh_coc","harvest_grain").is_empty(),"LD05 actual paid grain harvest fixture"):
+        return false
+    var state:=SimulationState.from_dict(earned.to_dict().duplicate(true))
+    field=buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var hall:=buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+    if not _check(field!=null and hall!=null,"LD05 actual branch intake buildings"):
+        return false
+    field.level=maxi(field.level,4)
+    hall.level=maxi(hall.level,4)
+    var workforce:=WorkforceSystem.new()
+    var wh:=WarehouseSystem.new()
+    for pair in [[BuildingSystem.TYPE_MINE,WorkforceSystem.PROF_MINING,"thanh_thiet"],[BuildingSystem.TYPE_LINH_FOREST,WorkforceSystem.PROF_FORESTRY,"linh_moc"]]:
+        var material:=StringName(pair[2])
+        if wh.v3_available_quantity(state,material)>=500:
+            continue
+        var site:=buildings.primary_building(state,StringName(pair[0]))
+        if not _check(site!=null and workforce.assign_group(state,worker_id,site.worker_group_id) and workforce.assign_worksite(state,worker_id,site.id),"LD05 assign real branch material source"):
+            return false
+        actor=state.disciples[worker_id]
+        for attempt in range(8):
+            if wh.v3_available_quantity(state,material)>=500:
+                break
+            var order:=workforce.perform_work(state,actor,StringName(pair[1]))
+            var job:=buildings.active_resource_timer_for_worker(state,worker_id)
+            if not _check(bool(order.get("ok",false)) and not job.is_empty(),"LD05 paid branch material admission "+str(order)):
+                return false
+            state.tick=int(job["finish_tick"])
+            buildings._process_resource_timers(state,site)
+        if not _check(wh.v3_available_quantity(state,material)>=500,"LD05 paid branch material insufficient "+str(material)):
+            return false
+    if not _check(workforce.assign_group(state,worker_id,field.worker_group_id) and workforce.assign_worksite(state,worker_id,field.id),"LD05 assign actual branch worker"):
+        return false
+    var before_qi:=buildings.v3_field_qi(state)
+    var before_wood:=wh.v3_quantity(state,&"linh_moc")
+    var before_ore:=wh.v3_quantity(state,&"thanh_thiet")
+    var branch:=buildings.start_v3_field_project(state,field.id,&"plot_001",worker_id,&"thanh_linh_thao","wood",true)
+    if not _check(bool(branch.get("ok",false)) and wh.v3_quantity(state,&"linh_moc")==before_wood-500 and wh.v3_quantity(state,&"thanh_thiet")==before_ore-500,"LD05 real paid Qi branch admission "+str(branch)):
+        return false
+    if not _v3_field_visual_snapshot(state,"qi_branch"):
+        return false
+    state.tick=int(branch["finish_tick"])
+    buildings._process_spirit_field_plots(state,field)
+    var after_qi:=buildings.v3_field_qi(state)
+    return _check(int(after_qi.get("branches",0))==int(before_qi.get("branches",0))+1 and state.sect.economy_a_receipts.has("wage:"+str(branch["job_id"])),"LD05 actual branch completion and receipt")
+
+
 # Explicit visual evidence only. These are disposable fixture Saves.
 func _v3_field_visual_snapshot(state: SimulationState, tag: String) -> bool:
+    if tag not in ["r1","perennial"] and OS.get_environment("TMB_FIELD_FULL_OCCUPATION")!="1":
+        return true
     var directory := OS.get_environment("TMB_FIELD_VISUAL_DIR")
     if directory.is_empty():
         return true
