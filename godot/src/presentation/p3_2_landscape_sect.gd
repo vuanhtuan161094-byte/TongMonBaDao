@@ -15459,7 +15459,7 @@ func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: Str
         var route_id: String="%s:%d"%[role,int(target.get("source_slot",-1))]
         # Return along the same proven route when the next paid job
         # uses the same station; the tween still requires a verified join.
-        var paid_return:=bool(job.get("mine_paid_job",false)) and bool(target.get("mining_r61",false)) and cursor.get("phase","")=="haul_back"
+        var paid_return: bool=bool(job.get("mine_paid_job",false)) and bool(target.get("mining_r61",false)) and str(cursor.get("phase",""))=="haul_back"
         if cursor.get("route_id","")==route_id and (cursor.get("phase","")=="travel_out" or paid_return):
             var arrival:=iso_world.imperial_space.native_motion_at_fraction(route_id,0.0)
             if not arrival.is_empty():
