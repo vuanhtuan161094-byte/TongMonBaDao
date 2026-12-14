@@ -69,7 +69,7 @@ render() {
   if grep -E 'SCRIPT ERROR|Parse Error' "$out/logs/$stem.log"; then exit 3; fi
   ffmpeg -nostdin -hide_banner -loglevel error -y -i "$cache/$stem.avi" -an -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p "$out/videos/$stem.mp4"
   rm "$cache/$stem.avi"
-  ffmpeg -nostdin -hide_banner -loglevel error -y -ss .18 -i "$out/videos/$stem.mp4" -frames:v 1 "$out/frames/$stem.png"
+  ffmpeg -nostdin -hide_banner -loglevel error -y -ss 0.18 -i "$out/videos/$stem.mp4" -frames:v 1 "$out/frames/$stem.png"
 }
 for id in L01 L02 L03 L04 L05 L06; do render "E01_$id" slow; done
 render E01_COMPOSITE slow

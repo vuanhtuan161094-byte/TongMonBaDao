@@ -27,7 +27,7 @@ def png(path,color,alpha=None):
 u=sat((x+.95)/1.9)
 arc=-.24+.64*np.power((x+.06),2)+.075*x
 d=y-arc
-taper=np.power(np.sin(np.pi*u),.58)
+taper=np.power(np.maximum(0.0,np.sin(np.pi*u)),.58)
 end=gauss(x,.83)*sat((x+.97)/.12)*sat((.98-x)/.12)
 layer_names=["Blade glint","Cutting core","Translucent qi volume","Trailing ribbon","Internal turbulence","Silver filaments"]
 # blend, lifetime frames, rgba, panner1/panner2, distortion amplitude, size
