@@ -789,6 +789,77 @@
               "builder": "91817f9be5a9a68cbe6ad9545c317f2cccc568e427d199249866e89e881e2d95"
             },
             "limitations": "Original procedural RGBA not an independently hand-illustrated or Blender render source. Source G3 final art not accepted. True mapped fixture length is corrected but actual live hit mapping unverified. Main energy still reads as narrow projected stream/thrust, impact cross-stroke and weak charge; four actor cels, front/mirror only. No actual PvE collision, crowd or Web performance proof. Do not promote as VFX MASTER or proceed to Tiên/Thần."
+          },
+          "kim_mach_r6_true3d_human": {
+            "status": "ART_REWORK_REQUIRED_OWNER_VISUAL_PENDING",
+            "owner_scope": "A — TRUE 3D VFX PRODUCTION: independent Blender original source, Human only, preserve approved weapon, all locks, no gameplay; no R4/R5 energy assets",
+            "style_bible": "4ed45382e827d7af3d820b605d027a9c0a4df0bf",
+            "source": {
+              "method": "Blender actual 3D swept mesh, separate translucent node material, animated visible poses, variable-radius strands and camera projection; RGBA flipbook in isolated Godot; no prior R4.x/R5 energy asset",
+              "engine": "Blender 4.0.2 Cycles CPU on GitHub Actions; not installed locally",
+              "first_pass": {
+                "commit": "173415d1731f288b462044b9a240e3a791024c46",
+                "run": 49203018809,
+                "artifact": 16713197065,
+                "status": "SOURCE_RENDER_SUCCESS_ART_REJECTED_THIN_LINES"
+              },
+              "final_pass": {
+                "commit": "b5710e66f8bad45cfb1554565d984ab6324875b5",
+                "run": 49203456014,
+                "artifact": 16712988101,
+                "source_zip_sha256": "bf178890197e403ecfec5f7549bf577c12941c196bceecbe16c73dd44d16edc2",
+                "blend_sha256": "58a5a1b6bb11031e0cb6aa028c19aad86e0065c95eadef48fdef18687d166e9a",
+                "source_audit_sha256": "9ffe9e945db117dee466d3a63bbbf1d4f1cd1def4e263a2d8594f3bbf54fb301",
+                "actual_rgba_frames": 38,
+                "pose_groups": {
+                  "charge": 12,
+                  "cut": 18,
+                  "contact": 8
+                },
+                "image_size": [
+                  480,
+                  360
+                ],
+                "source_max_projected_alpha_extent_cells": 2.5972080989765707
+              }
+            },
+            "native": {
+              "engine": "Godot 4.7.2 official",
+              "renderer": "GL Compatibility",
+              "scope": "isolated fixture; synthetic receipts, no live collision",
+              "cases": 9,
+              "encoded_frames": 798,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "direction_indices": [
+                0,
+                4
+              ],
+              "original_body_cels": 4,
+              "unchanged_inherited_files": 9,
+              "review_release": 18,
+              "review_contact": 21,
+              "review_end": 42,
+              "original_release": 12,
+              "original_contact": 15,
+              "original_end": 30,
+              "fixture_length": 2.6,
+              "fixture_width": 1,
+              "miss_contacts": 0,
+              "range_overlay_frames": 0,
+              "native_audit_sha256": "3782a2051f1af61f0ca792add0b824f31f8e70658ac267fc9538bd4036d47fed",
+              "far_240_sha256": "2adada7c3eb979dc8af4e7a0516b363efbc07d99d905742691b455a02a035912"
+            },
+            "archive": {
+              "name": "F01_True3D_VFX_Production.zip",
+              "sha256": "9879c062c53527e55fc4796b2e863df54d7d17d7f7f49f6c8feb3c086eb6bc6f",
+              "bytes": 10519689,
+              "files": 101,
+              "repository_binary_uploaded": false
+            },
+            "limitations": "Actual authored Blender mesh/flipbook, not hand-illustrated; broad shear now legible but still fan-shaped, charge simple, impact small. Four original body cels/front mirror only. 2.5972 alpha extent is projected image measurement, not actual world hit range or verified width coverage. Near/edge/far and miss contacts explicitly provided by fixture; no live collision/gameplay, Web measured FPS, or owner art approval. Keep Tiên/Thần and PvE HOLD."
           }
         },
         "G05": {
