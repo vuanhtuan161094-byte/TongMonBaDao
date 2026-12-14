@@ -21,8 +21,8 @@ func _layer(key: String, at: Vector2, extent: Vector2) -> TextureRect:
 
 func _ready() -> void:
     mouse_filter=Control.MOUSE_FILTER_IGNORE
-    receipt_glow=_layer("vfx/gold_wisp",Vector2(54,-33),Vector2(68,40))
-    receipt_accent=_layer("layers/gold_spark",Vector2(86,-27),Vector2(20,20))
+    receipt_glow=_layer("vfx/gold_wisp",Vector2(52,-34),Vector2(78,38))
+    receipt_accent=_layer("layers/gold_spark",Vector2(88,-29),Vector2(23,23))
 
 func set_activity(is_working: bool, _color: Color, _fx_mode: String="jade_flow", _receipt_mode: String="reward") -> void:
     working=is_working
@@ -33,17 +33,17 @@ func show_receipt_burst(event: Dictionary={}) -> void:
     if receipt_tween!=null and receipt_tween.is_valid():
         receipt_tween.kill()
     var has_output: bool=int(event.get("amount",0))>0
-    receipt_glow.position=Vector2(54,-33)
-    receipt_glow.modulate=Color(1.0,0.94,0.72,0.42) if has_output else Color(0.80,0.94,0.86,0.34)
+    receipt_glow.position=Vector2(52,-34)
+    receipt_glow.modulate=Color(1.0,0.91,0.63,0.52) if has_output else Color(0.68,0.90,0.82,0.29)
     receipt_glow.show()
-    receipt_accent.position=Vector2(86,-27)
+    receipt_accent.position=Vector2(88,-29)
     receipt_accent.modulate=Color(1.0,0.88,0.58,0.84)
     receipt_accent.visible=has_output and receipt_accent.texture!=null
     receipt_tween=create_tween().set_parallel(true)
-    receipt_tween.tween_property(receipt_glow,"position",Vector2(54,-47),0.72).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-    receipt_tween.tween_property(receipt_glow,"modulate:a",0.0,0.72)
-    receipt_tween.tween_property(receipt_accent,"position",Vector2(105,-43),0.50)
-    receipt_tween.tween_property(receipt_accent,"modulate:a",0.0,0.50)
+    receipt_tween.tween_property(receipt_glow,"position",Vector2(52,-51),0.78).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    receipt_tween.tween_property(receipt_glow,"modulate:a",0.0,0.78)
+    receipt_tween.tween_property(receipt_accent,"position",Vector2(114,-49),0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    receipt_tween.tween_property(receipt_accent,"modulate:a",0.0,0.55)
     receipt_tween.chain().tween_callback(func()->void:
         receipt_glow.hide()
         receipt_accent.hide()

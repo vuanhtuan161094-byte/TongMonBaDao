@@ -21,6 +21,7 @@ var zoom:=1.0
 var signature: String=""
 var map_ids: Dictionary={}
 var site_id: String=""
+var row_controls: Dictionary={}
 
 func _style(fill: Color,border: Color,radius: int=8) -> StyleBoxFlat:
     var s:=StyleBoxFlat.new()
@@ -119,16 +120,22 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary) 
     if not picked.is_empty():
         page=floori(float(ids.find(picked))/5.0)
     header.text="KHAI KHOÁNG  ·  Lv%d  ·  %d mẻ thật"%[site.level if site!=null else 0,ids.size()]
-    var next_signature:=JSON.stringify([rows,ids,map_ids,page,picked,zoom])
+    var structure: Array=[]
+    for id in ids:
+        var row: Dictionary=rows[id]
+        structure.append([id,row["job_id"],row["resource_id"],row["amount"]])
+    var next_signature:=JSON.stringify([structure,map_ids,page,picked,zoom])
     if next_signature!=signature:
         signature=next_signature
         _rebuild()
+    _refresh_rows(rows)
 
 func _rebuild() -> void:
     var proof: Dictionary=canvas.call("evidence")
     var ids: Array=proof["active_ids"]
     var rows: Dictionary=proof["rows"]
     canvas.call("select_view",page,picked,zoom)
+    row_controls.clear()
     for child in cards.get_children():
         cards.remove_child(child)
         child.queue_free()
@@ -154,6 +161,7 @@ func _rebuild() -> void:
         label.position=Vector2(68,7)
         label.size=Vector2(290,48)
         label.clip_text=true
+        label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
         label.mouse_filter=Control.MOUSE_FILTER_IGNORE
         label.add_theme_font_size_override("font_size",16)
         label.add_theme_color_override("font_color",Color("f2e8d0"))
@@ -170,6 +178,8 @@ func _rebuild() -> void:
         progress.add_theme_stylebox_override("background",_style(Color("102927"),Color("52624b"),3))
         progress.add_theme_stylebox_override("fill",_style(Color("c6a463"),Color("c6a463"),3))
         button.add_child(progress)
+        row_controls[id]={"button":button,"label":label,"progress":progress}
+    _refresh_rows(rows)
     var page_count:=maxi(1,ceili(float(ids.size())/5.0))
     pages.text="%d / %d"%[page+1,page_count]
     prev_button.disabled=page==0
@@ -179,6 +189,20 @@ func _rebuild() -> void:
     map_button.disabled=not map_ids.has(picked)
     map_button.tooltip_text="Vị trí nguồn MAP01 đã được xác minh." if not map_button.disabled else "Chưa có vị trí MAP01 được chứng nhận cho mẻ này."
     detail.text="Chọn thợ để xem cận. Mẻ chưa hoàn tất không nhập kho." if not picked.is_empty() else "Chưa có mẻ khai thác thật."
+
+func _refresh_rows(rows: Dictionary) -> void:
+    for id in row_controls:
+        if not rows.has(id):
+            continue
+        var row: Dictionary=rows[id]
+        var refs: Dictionary=row_controls[id]
+        var button: Button=refs["button"]
+        var label: Label=refs["label"]
+        var progress: ProgressBar=refs["progress"]
+        var activity: String="Đang về Kho" if bool(row.get("hauling",false)) else "còn %d phút"%int(row["remaining"])
+        label.text="%s\n%s ×%s  ·  %s"%[str(row["name"]),ResourceRegistry.new().display_name(StringName(row["resource_id"])),str(row["amount"]),activity]
+        button.tooltip_text=label.text+"\n"+str(row["job_id"])
+        progress.value=float(row["progress"])
 
 func _pick(id: String) -> void:
     picked=id

@@ -795,7 +795,7 @@ func _facility_apply_tab() -> void:
         overview_action.alignment = HORIZONTAL_ALIGNMENT_CENTER
         if dashboard:
             _facility04_action_skin(overview_action,true)
-            overview_action.text = _facility04_primary_label()+"  ›"
+            overview_action.text = "Xem điều kiện xây  ›" if _facility_dashboard_site()==null else _facility04_primary_label()+"  ›"
     _facility_actions_sync()
 
 func _facility_update() -> void:
@@ -1032,7 +1032,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     surface.position = Vector2(452,212)
     surface.size = Vector2(796,484)
     var mine := selected_building == SectMapPresentation.DEST_MINE
-    var surface_style := _art05_style(Color("fff1d4") if mine else Color("f4e6c6"),Color("c29a55") if mine else Color("d0ad69"),2,10)
+    var surface_style := _art05_style(Color("f2e4c5") if mine else Color("e9dbbc"),Color("b99a62"),1,10)
     surface_style.shadow_size = 0
     surface.add_theme_stylebox_override("panel",surface_style)
     var corner := surface.get_node_or_null("Facility04Cloud") as TextureRect
@@ -1042,6 +1042,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         corner.modulate.a = 0.16
     corner.position = Vector2(650,346)
     corner.size = Vector2(126,126)
+    corner.hide() # No decorative watermark behind production controls.
     var art := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
     art.position = Vector2(24,212)
     art.size = Vector2(416,278 if mine else 300)
@@ -1050,11 +1051,11 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     caption.size = Vector2(416,28)
     var section := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
     section.position = Vector2(466,217)
-    section.size = Vector2(750,31)
+    section.size = Vector2(526,31)
     section.add_theme_font_size_override("font_size",21)
     var action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
-    action.position = Vector2(1012,650)
-    action.size = Vector2(220,36)
+    action.position = Vector2(1000,217)
+    action.size = Vector2(232,31)
     var nav := building_operation_panel.get_node_or_null("FacilityStandardNav") as HBoxContainer
     if nav != null:
         nav.position = Vector2(24,84)
@@ -1088,8 +1089,12 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     building_management_container.custom_minimum_size.x = 734
     building_operation_live_panel.position = Vector2(464,254)
     building_operation_live_panel.size = Vector2(770,430)
-    building_operation_live_scroll.position = Vector2(9,8)
-    building_operation_live_scroll.size = Vector2(752,414)
+    # The outer reading surface is already the panel. Remove the second large ivory box.
+    var live_surface := StyleBoxFlat.new()
+    live_surface.bg_color = Color(0,0,0,0)
+    building_operation_live_panel.add_theme_stylebox_override("panel",live_surface)
+    building_operation_live_scroll.position = Vector2(2,4)
+    building_operation_live_scroll.size = Vector2(764,422)
     building_operation_live_content.custom_minimum_size.x = 724
     if building_operation_metrics != null:
         building_operation_metrics.position = Vector2(24,132)
@@ -1205,10 +1210,12 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     row.add_child(col)
     var caption := _facility_dash_label(col,title,12,Color("c9d7c3"))
     caption.clip_text = true
+    caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     caption.tooltip_text = title
     var value := _facility_dash_label(col,amount,23,Color("f5dda0"))
     value.name = "MetricValue"
     value.clip_text = true
+    value.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     value.tooltip_text = amount
 
 func _facility04_jobs(site: BuildingState) -> Array:
@@ -1347,6 +1354,7 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         else:
             var foot := _facility_dash_label(card,name+" · "+status,12,Color("a33d32") if status == "Tạm dừng" else Color("3e6857"))
             foot.clip_text = true
+            foot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
             foot.tooltip_text = foot.text
         _facility04_bar(card,_facility04_job_fraction(job))
         if site.building_type==BuildingSystem.TYPE_R24_FORGE:
@@ -2015,9 +2023,9 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     var note := _facility_dash_label(card,detail,12,Color("5d6651"))
     note.clip_text = not mine
     note.tooltip_text = detail
-    if mine:
-        for label in [title,number,note]:
-            label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    for label in [title,number,note]:
+        label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        label.clip_text = false
 
 func _facility_dash_stock(parent: Node, id: StringName) -> void:
     var warehouse := WarehouseSystem.new()
@@ -2187,7 +2195,7 @@ func _facility_dashboard_refresh() -> void:
     var has_picker := selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST] and site != null
     var top := 334 if has_picker else 254
     scroll.position = Vector2(466,top)
-    scroll.size = Vector2(764,642-top)
+    scroll.size = Vector2(764,(646 if not building_management_feedback.is_empty() else 684)-top)
     var previous_scroll := scroll.scroll_vertical
     _facility_dash_clear(scroll)
     var column := VBoxContainer.new()
@@ -2506,7 +2514,7 @@ func _facility_actions_pack_field() -> void:
     if not plot_rows.is_empty():
         var grid := GridContainer.new()
         grid.name = "FacilityPlotChoices"
-        grid.columns = 3
+        grid.columns = 4
         grid.set_meta("ui03_category","production")
         grid.add_theme_constant_override("h_separation",6)
         grid.add_theme_constant_override("v_separation",6)
@@ -2515,13 +2523,21 @@ func _facility_actions_pack_field() -> void:
         building_management_container.move_child(grid,index)
         for row in plot_rows:
             building_management_container.remove_child(row)
-            row.custom_minimum_size = Vector2(230,36)
+            row.custom_minimum_size = Vector2(172,48)
             row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             grid.add_child(row)
             var button := row.get_child(0) as Button
             if button != null:
+                var original_text: String = button.text
+                var parts: PackedStringArray = original_text.split(" · ")
+                if parts.size()>=3:
+                    button.text = parts[0]+"\n"+parts[1]
+                button.custom_minimum_size = Vector2(0,48)
                 button.clip_text = true
-                button.tooltip_text = button.text+"\n"+button.tooltip_text
+                button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+                button.expand_icon = true
+                button.add_theme_constant_override("icon_max_width",26)
+                button.tooltip_text = original_text+"\n"+button.tooltip_text
 
 func _facility_actions_cost_grid(parent: Node, costs: Dictionary) -> void:
     var mine := selected_building == SectMapPresentation.DEST_MINE

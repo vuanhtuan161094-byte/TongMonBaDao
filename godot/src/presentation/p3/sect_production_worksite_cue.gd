@@ -64,6 +64,7 @@ func _ready() -> void:
     heading.add_theme_font_size_override("font_size",14)
     heading.add_theme_color_override("font_color",INK)
     heading.clip_text = true
+    heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(heading)
 
@@ -85,6 +86,7 @@ func _ready() -> void:
     detail.add_theme_font_size_override("font_size",13)
     detail.add_theme_color_override("font_color",INK)
     detail.clip_text = true
+    detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(detail)
 
@@ -134,6 +136,7 @@ func _ready() -> void:
     receipt.add_theme_color_override("font_color",Color(0.08,0.31,0.21))
     receipt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     receipt.clip_text = true
+    receipt.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     # Green text alone disappears against terrain. Keep the receipt tied to
     # a real Warehouse-settled production delta, only improve readability.
     var receipt_background := StyleBoxFlat.new()
@@ -142,7 +145,7 @@ func _ready() -> void:
     receipt_background.set_border_width_all(1)
     receipt_background.set_corner_radius_all(5)
     receipt.add_theme_stylebox_override("normal",receipt_background)
-    receipt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    receipt.mouse_filter = Control.MOUSE_FILTER_PASS
     receipt.visible = false
     add_child(receipt)
     receipt_icon = TextureRect.new()
@@ -212,6 +215,8 @@ func display(snapshot: Dictionary) -> void:
     received.text = received_text
     received.tooltip_text = "%s: %d" % [str(snapshot.get("received_label","Đã nhập kho")),received_count]
     progress.value = fraction
+    progress.visible = active or waiting
+    percentage.visible = active or waiting
     var fill := progress.get_theme_stylebox("fill") as StyleBoxFlat
     if fill != null:
         var source_color := Color(0.88,0.61,0.27,1.0) if title_text.begins_with("Mỏ") else (Color(0.25,0.70,0.53,1.0) if title_text.begins_with("Linh Lâm") else Color(0.36,0.68,0.91,1.0))
@@ -221,7 +226,7 @@ func display(snapshot: Dictionary) -> void:
             var receipt_mode := "harvest" if title_text.begins_with("Linh Điền") else "reward"
             art03_flow.call("set_activity",active and not waiting,source_color,fx_mode,receipt_mode)
     progress.tooltip_text = "Chờ scheduler kết toán, chưa nhập kho" if waiting else detail_text
-    percentage.text = "%d%%" % roundi(fraction) if active else "—"
+    percentage.text = "%d%%" % roundi(fraction) if active or waiting else "—"
     percentage.tooltip_text = progress.tooltip_text
 
 func show_delivered(amount: int) -> void:
