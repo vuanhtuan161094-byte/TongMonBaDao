@@ -120,12 +120,22 @@ func _run() -> void:
             "one authentic V2 hunter cannot enter real distributed Source A world: "+str(opened)):
         return
     var initial_monster_aggro_matches := true
+    var initial_variants := 0
+    var pvf = preload("res://src/simulation/combat/pve_foundation_v1.gd")
     for actor in session.battle.actors.values():
+        if str(actor.get("side","")) == "monster":
+            var life: Dictionary = actor.get("pvf01_life",{})
+            if not _ok(not life.is_empty() and pvf.valid_saved_life(actor)
+                    and int(life.get("generation",0)) == 1
+                    and str(life.get("life_id","")) == str(actor["id"]),
+                    "PVF02 actual initial admitted world monster missing life proof"):
+                return
+            initial_variants += 1
         if str(actor.get("side","")) == "monster" and not is_equal_approx(
                 float(actor.get("aggro_range",-1.0)),PveDistributedWorldV1.MONSTER_AGGRO_RANGE):
             initial_monster_aggro_matches = false
-    if not _ok(initial_monster_aggro_matches,
-            "distributed camp actors did not use the local monster aggro rule"):
+    if not _ok(initial_variants == 10 and initial_monster_aggro_matches,
+            "distributed camp actors did not use actual PVF02 life proof or local aggro rule"):
         return
     for _step in range(14):
         var natural_step := session.advance(false)
@@ -471,6 +481,27 @@ func _test_second_generation(runtime: LiveGameRuntimeV2,
             and str(old_receipt.get("kill_id","")) != "p0_natural_one_hunter:slot:"+slot_id+":g2",
             "same registered monster slot did not respawn as distinct generation 2"):
         return false
+    # PVF02: the second life must use the actual new generation's frozen
+    # variation, and rehydrating that active life must not reroll or heal it.
+    var pvf = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+    var gen2_actor: Dictionary = session.battle.actors[new_actor_id]
+    var gen2_life: Dictionary = gen2_actor.get("pvf01_life",{})
+    if not _ok(not gen2_life.is_empty() and pvf.valid_saved_life(gen2_actor)
+            and int(gen2_life.get("generation",0)) == 2
+            and str(gen2_life.get("life_id","")) == new_actor_id,
+            "PVF02 paid respawn did not instantiate distinct generation-2 life"):
+        return false
+    var restored := HuntingPveRunV2.restore_state(runtime.state(),session.save_state())
+    if not _ok(bool(restored.get("ok",false)),"PVF02 active generation-2 restore "+str(restored.get("reason",""))):
+        return false
+    var restored_session: HuntingPveRunV2 = restored["session"]
+    var restored_actor: Dictionary = restored_session.battle.actors.get(new_actor_id,{})
+    if not _ok(restored_actor.get("pvf01_life",{}) == gen2_life
+            and restored_actor.get("stats",{}) == gen2_actor["stats"]
+            and float(restored_actor.get("hp",-1.0)) == float(gen2_actor["hp"]),
+            "PVF02 generation-2 active snapshot rerolled or healed a life"):
+        return false
+    print("PVF02_WORLD_NEW_LIFE_REPLAY_PASS "+JSON.stringify({"generation":2,"life_id":new_actor_id,"role":gen2_life["role"],"micro_grade":gen2_life["micro_grade"],"element":gen2_life["element"],"hp":gen2_actor["hp"],"same_life_restore":true}))
     # Cold-load ledger corruption must fail closed, not silently award again.
     var corrupted := session.save_state()
     var bad_registry: Dictionary = corrupted["camp_population"]
