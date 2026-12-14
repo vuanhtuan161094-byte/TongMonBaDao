@@ -1,0 +1,42 @@
+name: F01 Godot 4.7.2 recovery
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/f01-godot-engine-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: f01-engine-recovery-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Recover exact pinned official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/f01-engine" "$RUNNER_TEMP/f01-bin"
+          O="$RUNNER_TEMP/f01-engine"
+          curl --fail --location --retry 3 --connect-timeout 15 --max-time 240 -o "$O/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          cd "$O"
+          printf '%s  godot.zip\n' 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4' > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          unzip -q godot.zip -d "$RUNNER_TEMP/f01-bin"
+          G="$RUNNER_TEMP/f01-bin/Godot_v4.7.2-stable_linux.x86_64"
+          chmod +x "$G"
+          "$G" --version | tee "$O/version.txt"
+          grep -q '^4\.7\.2\.stable\.official' "$O/version.txt"
+          command -v xvfb-run
+          command -v ffmpeg
+          printf 'SOURCE_SHA=%s\nENGINE_RECOVERY=PASS\nR3_RENDER=NOT_RUN\nGAMEPLAY=UNCHANGED\nPRODUCTION=HOLD\n' "$GITHUB_SHA" > "$O/receipt.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f01-godot-472-recovery-${{ github.sha }}
+          path: ${{ runner.temp }}/f01-engine/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
