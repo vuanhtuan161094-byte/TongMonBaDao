@@ -7909,6 +7909,12 @@ func _build_r24_forge_controls() -> void:
             inscribe.disabled = site.level < 100 or worker_picker.item_count == 0 or not _runtime_ui_write_ready()
             inscribe.pressed.connect(Callable(self,"_r24_forge_action").bind("inscribe",worker_picker,imprint_picker,item_picker))
             building_management_container.add_child(inscribe)
+        else:
+            # No unlocked imprint: the unparented OptionButton owns a PopupMenu/Window.
+            imprint_picker.free()
+    else:
+        # Empty storage: never leave an unparented picker (and its popup viewport).
+        item_picker.free()
 
     _build_r24_life_formation_controls(site)
     _build_r24_artifact_controls(site,worker_picker)
@@ -8035,6 +8041,7 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
         items.add_item("R%d · %s · %s · %s%s"%[int(row["realm"]),str(row["name"]),use_label,"Kho" if owner.is_empty() else owner,scope_label])
         items.set_item_metadata(items.item_count-1,str(id))
     if items.item_count == 0:
+        items.free()
         return
     building_management_container.add_child(items)
     var owners := OptionButton.new()
@@ -8094,6 +8101,7 @@ func _build_r24_artifact_controls(site: BuildingState, worker_picker: OptionButt
         items.add_item("%s · R%d +%d · %s"%[str(row["name"]),int(row["realm"]),int(item["level"]),"Kho" if owner.is_empty() else owner])
         items.set_item_metadata(items.item_count-1,str(id))
     if items.item_count == 0:
+        items.free()
         return
     building_management_container.add_child(items)
     var refine := Button.new()
