@@ -1,5 +1,6 @@
 name: CHG01 free source comparison
 on:
+  workflow_dispatch:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths: ['.github/workflows/chg01-free-source-comparison.yml']
