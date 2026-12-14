@@ -12,6 +12,17 @@ const SPRITE_CELL := 256.0
 const MOTION := preload("res://src/presentation/uiux/mining_work_motion.gd")
 static var _card_theme: Theme
 static var _room_texture: Texture2D
+# CI450's exact registered high-density R6.1 interior, not a new room layout.
+const CI450_ROOT := "res://art/map01/imperial_native/mining_r61/"
+const CI450_DETAIL := CI450_ROOT+"mine_R6_1_OPEN_detail_240.png"
+const CI450_MANIFEST := "27fce9af0b7e7b19d377bdc6185902097ca27a02c979aff0b9d1da04ddcca469"
+const CI450_RECEIPT := "9c1b0442390018e98e7f9addd4493d119e3b1191601d1613b3427c5b6e01e16f"
+const CI450_DETAIL_SHA := "4da8e5783336e90cf62b4ffe7c4db6b2baccf67fddc36d694af39d92600241ad"
+const DETAIL_NATIVE_ORIGIN := Vector2(445.14485677083337,3018.912353515625)
+const DETAIL_REGION := Rect2(100,329,1890,1400)
+static var _physical_detail: Texture2D
+var physical_room:=false
+var physical_bindings: Dictionary={}
 var _work_texture: Texture2D
 var _active_ids: Array[String] = []
 var _active_rows: Dictionary={}
@@ -136,6 +147,36 @@ func sync_jobs(state: SimulationState, site: BuildingState) -> void:
     _sync_processing()
     queue_redraw()
 
+func bind_physical(site: BuildingState,bindings: Dictionary) -> void:
+    physical_room=false
+    physical_bindings.clear()
+    if site!=null and site.building_type==BuildingSystem.TYPE_MINE and site.instance_index==1:
+        if _physical_detail==null and FileAccess.file_exists(CI450_ROOT+"manifest.json") and FileAccess.file_exists(CI450_ROOT+"routes.json") and ResourceLoader.exists(CI450_DETAIL,"Texture2D"):
+            if FileAccess.get_sha256(CI450_ROOT+"manifest.json")==CI450_MANIFEST and FileAccess.get_sha256(CI450_ROOT+"routes.json")==CI450_RECEIPT:
+                if not FileAccess.file_exists(CI450_DETAIL) or FileAccess.get_sha256(CI450_DETAIL)==CI450_DETAIL_SHA:
+                    var tex:=load(CI450_DETAIL) as Texture2D
+                    if tex!=null and tex.get_size()==Vector2(2048,2048):
+                        _physical_detail=tex
+        physical_room=_physical_detail!=null
+        if physical_room:
+            for id in _active_ids:
+                var binding: Dictionary=bindings.get(id,{})
+                if bool(binding.get("mining_r61",false)) and str(binding.get("building_id",""))==_site_key and str(binding.get("job_id",""))==str(_active_rows[id]["job_id"]) and str(binding.get("ore_appearance",""))==str(_active_rows[id]["resource_id"]):
+                    physical_bindings[id]=binding
+            if _caption!=null:
+                _caption.text="%d mẻ thật · %d vị trí khớp quặng"%[_active_ids.size(),physical_bindings.size()]
+    queue_redraw()
+
+func _physical_view(area: Rect2) -> Rect2:
+    var factor:=minf(area.size.x/DETAIL_REGION.size.x,area.size.y/DETAIL_REGION.size.y)
+    var extent:=DETAIL_REGION.size*factor
+    return Rect2(area.get_center()-extent*0.5,extent)
+
+func _physical_foot(id: String,area: Rect2) -> Vector2:
+    var view:=_physical_view(area)
+    var world: Vector2=physical_bindings[id]["world"]
+    return view.position+((world-DETAIL_NATIVE_ORIGIN)*2.4-DETAIL_REGION.position)*(view.size.x/DETAIL_REGION.size.x)
+
 func _sync_processing() -> void:
     set_process(is_visible_in_tree() and _work_texture != null and not _active_ids.is_empty())
 
@@ -148,17 +189,19 @@ func visible_ids() -> Array[String]:
 
 func select_view(index: int,selected: String,zoom_value: float) -> void:
     page=clampi(index,0,maxi(0,ceili(float(_active_ids.size())/float(FLOOR_POINTS.size()))-1))
-    focus_id=selected if selected in visible_ids() else ""
+    focus_id=selected if selected in visible_ids() and (not physical_room or physical_bindings.has(selected)) else ""
     room_zoom=clampf(zoom_value,1.0,2.4) if not focus_id.is_empty() else 1.0
     queue_redraw()
 
 func evidence() -> Dictionary:
-    return {"site_id":_site_key,"active_ids":_active_ids.duplicate(),"visible_ids":visible_ids(),"rows":_active_rows.duplicate(true),"frames":_frames.duplicate(),"zoom":room_zoom,"focus_id":focus_id,"page":page,"art_source":SOURCE_PATH,"scope":"PA01 selected-site illustration; not physical MAP01 geometry"}
+    return {"site_id":_site_key,"active_ids":_active_ids.duplicate(),"visible_ids":visible_ids(),"rows":_active_rows.duplicate(true),"frames":_frames.duplicate(),"zoom":room_zoom,"focus_id":focus_id,"page":page,"art_source":CI450_DETAIL if physical_room else SOURCE_PATH,"scope":"CI450 registered primary mine interior" if physical_room else "PA01 selected-site illustration; not physical MAP01 geometry","physical_room":physical_room,"physical_bound_ids":physical_bindings.keys()}
 
 func _process(_delta: float) -> void:
     var next: Dictionary={}
     var now:=Time.get_ticks_msec()
     for id in visible_ids():
+        if physical_room and not physical_bindings.has(id):
+            continue
         next[id]=MOTION.frame_for_job(str(_active_rows[id]["job_id"]),now)
     _frame=int(next.get(_active_ids[0],0)) if not _active_ids.is_empty() else 0
     if next!=_frames:
@@ -166,31 +209,41 @@ func _process(_delta: float) -> void:
         queue_redraw()
 
 func _draw() -> void:
-    var art:=room_texture()
+    var art:=_physical_detail if physical_room else room_texture()
     var area:=_room_rect()
     if art==null or area.size.x<4.0:
         return
     var ids:=visible_ids()
     var focused:=ids.find(focus_id)
+    if physical_room and not physical_bindings.has(focus_id):
+        focused=-1
     var zoom_value:=room_zoom if focused>=0 else 1.0
     # Crop around the chosen real job's illustrative floor position. The
     # containing Control clips the zoom; no additional world or fake route.
     var focus:=area.get_center()
     if focused>=0:
-        focus=area.position+Vector2(FLOOR_POINTS[focused])*area.size-Vector2(0,area.size.x*0.075)
+        focus=(_physical_foot(focus_id,area) if physical_room else area.position+Vector2(FLOOR_POINTS[focused])*area.size)-Vector2(0,area.size.x*0.075)
     var shift:=area.get_center()-focus*zoom_value if zoom_value>1.0 else Vector2.ZERO
     draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
-    draw_texture_rect(art,area,false)
+    if physical_room:
+        draw_texture_rect_region(art,_physical_view(area),DETAIL_REGION)
+    else:
+        draw_texture_rect(art,area,false)
     if _work_texture!=null:
         for i in range(ids.size()):
             var id:=ids[i]
+            if physical_room and not physical_bindings.has(id):
+                continue
             var normalized_foot: Vector2=FLOOR_POINTS[i]
-            var foot: Vector2=area.position+normalized_foot*area.size
-            var extent:=area.size.x*0.125
+            var foot: Vector2=_physical_foot(id,area) if physical_room else area.position+normalized_foot*area.size
+            var extent:=64.0*2.4*_physical_view(area).size.x/DETAIL_REGION.size.x if physical_room else area.size.x*0.125
             var current:=int(_frames.get(id,MOTION.frame_for_job(str(_active_rows[id]["job_id"]),Time.get_ticks_msec())))
             var pivot:=MOTION.PIVOT*(extent/MOTION.CELL)
             draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
+            if physical_room and str(physical_bindings[id].get("facing",""))=="left":
+                draw_set_transform(shift+Vector2(2.0*foot.x*zoom_value,0),0.0,Vector2(-zoom_value,zoom_value))
             draw_texture_rect_region(_work_texture,Rect2(foot-pivot,Vector2.ONE*extent),MOTION.source_rect(current))
+            draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
             if detailed:
                 var font:=get_theme_default_font()
                 var name:=str(_active_rows[id]["name"])

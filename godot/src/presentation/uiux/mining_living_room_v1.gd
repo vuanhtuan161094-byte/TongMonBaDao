@@ -103,6 +103,7 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary) 
         picked=""
         zoom=1.0
     canvas.call("sync_jobs",state,site)
+    canvas.call("bind_physical",site,bindings)
     var evidence: Dictionary=canvas.call("evidence")
     var rows: Dictionary=evidence["rows"]
     var ids: Array=evidence["active_ids"]
@@ -172,7 +173,7 @@ func _rebuild() -> void:
     pages.text="%d / %d"%[page+1,page_count]
     prev_button.disabled=page==0
     next_button.disabled=page+1>=page_count
-    zoom_button.disabled=picked.is_empty()
+    zoom_button.disabled=picked.is_empty() or (bool(proof.get("physical_room",false)) and picked not in proof.get("physical_bound_ids",[]))
     zoom_button.text="Toàn cảnh" if zoom>1.0 else "Cận 240%"
     map_button.disabled=not map_ids.has(picked)
     map_button.tooltip_text="Vị trí nguồn MAP01 đã được xác minh." if not map_button.disabled else "Chưa có vị trí MAP01 được chứng nhận cho mẻ này."

@@ -149,6 +149,8 @@ static func build_index(state: SimulationState) -> Dictionary:
                 haul["destination"] = "warehouse"
                 result[id] = haul
             "mining", "harvesting", "tending": result[id] = row(kind,"work",str(site.id),true)
+        if result.has(id) and kind=="mining":
+            result[id]["resource_id"]=str(cycle.get("resource_id",str(system.mine_selected_ore(site))))
         if result.has(id) and cycle.has("job_id"):
             result[id]["job_id"] = str(cycle["job_id"])
     # Paid formation mentorship has no persisted spatial worksite. Use existing

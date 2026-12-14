@@ -23,6 +23,7 @@ var field_profile := ""
 var field_job_id := ""
 var mine_job_id := ""
 var field_face_left := false
+var mine_face_left := false
 var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
 
@@ -80,6 +81,7 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
     if not mine_job_id.is_empty():
         frame=MINE_MOTION.frame_for_job(mine_job_id,Time.get_ticks_msec())
     field_face_left=bool(row.get("field_face_left",false))
+    mine_face_left=bool(row.get("mine_face_left",false))
     if not field_profile.is_empty():
         frame=FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec())
     job = next_job
@@ -168,7 +170,7 @@ func _draw() -> void:
     if body != null:
         # Reflect the single-facing occupational candidate around its fixed
         # foot pivot; this is not a new authored direction or a route.
-        if candidate!=null and field_face_left:
+        if (candidate!=null and field_face_left) or (job=="01_khai_khoang" and key=="work" and mine_face_left):
             draw_set_transform(Vector2.ZERO,0.0,Vector2(-1,1))
             draw_texture_rect_region(body,rect,source)
             draw_set_transform(Vector2.ZERO)

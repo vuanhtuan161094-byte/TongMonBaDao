@@ -3684,7 +3684,7 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
             row["native_route_status"]=producer["status"]
             draw_rows.append(art)
         else:
-            art = imperial_space.native_feature_rows.get(key,{})
+            art = imperial_space.mining_r61_feature if key=="mine" and imperial_space.mining_r61_active else imperial_space.native_feature_rows.get(key,{})
             if art.is_empty() or used_features.has(key):
                 reason="native_feature_unbound:"+key
                 break

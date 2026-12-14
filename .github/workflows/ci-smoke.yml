@@ -51,6 +51,7 @@ on:
       - 'tools/art/original_world_factory/render_forge_interior.py'
       - 'tools/art/original_world_factory/render_mining_architecture_r2.py'
       - 'tools/art/original_world_factory/stage_mining_r61_and_verify_connection.py'
+      - 'tools/art/original_world_factory/stage_mining_r61_runtime.py'
       - 'tools/art/original_world_factory/package_forge_review.py'
       - 'tools/art/original_world_factory/prepare_native_masterplan.py'
       - 'tools/art/original_world_factory/render_native_masterplan.py'
@@ -246,9 +247,19 @@ jobs:
           path: ${{ runner.temp }}/field-visual-evidence/
           if-no-files-found: warn
           retention-days: 14
+      - name: Retrieve exact CI450 connected mine runtime source
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-visual]') && contains(github.event.head_commit.message, '[mining-r61]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-mining-architecture-2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4
+          run-id: 49199738549
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mining-ci450
       - name: Explicit KK living mining native acceptance
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-visual]') }}
         timeout-minutes: 10
+        env:
+          TMB_MINING_R61_RUNTIME: ${{ contains(github.event.head_commit.message, '[mining-r61]') && '1' || '0' }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -258,6 +269,9 @@ jobs:
           cp "$RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" godot/art/map01/imperial_native/living/evaluated_routes.json
           /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial_native --verify --native-world
           /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial --verify
+          if [[ "$TMB_MINING_R61_RUNTIME" == 1 ]]; then
+            /usr/bin/python3 tools/art/original_world_factory/stage_mining_r61_runtime.py --source "$RUNNER_TEMP/mining-ci450" --native godot/art/map01/imperial_native
+          fi
           bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
           OUT="$RUNNER_TEMP/mining-visual-evidence"

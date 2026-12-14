@@ -1092,6 +1092,9 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var evidence: Dictionary=canvas.call("evidence")
     if str(evidence.get("site_id",""))!=str(mine.id) or str(evidence.get("rows",{}).get(worker_id,{}).get("job_id",""))!=job_id or str(evidence.get("rows",{}).get(worker_id,{}).get("resource_id",""))!=str(job["resource_id"]):
         return _fail("KK room does not bind exact paid worker/ore.")
+    var require_r61:=OS.get_environment("TMB_MINING_R61_RUNTIME")=="1"
+    if require_r61 and (not bool(evidence.get("physical_room",false)) or worker_id not in evidence.get("physical_bound_ids",[])):
+        return _fail("CI450 actual paid worker not bound to physical room.")
     if not await _capture(out.path_join("01_mine_room.png")):
         return false
     var zoom:=room.find_child("MiningRoomZoom",true,false) as Button
@@ -1127,6 +1130,19 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var actor:=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
     if map_layer==null or absf(map_layer.scale.x-2.4)>0.01 or actor==null or not actor.is_visible_in_tree() or not bool(screen.get("imperial_actor_valid").get(worker_id,false)):
         return _fail("KK actual MAP01 worker/240% unavailable.")
+    var mine_binding: Dictionary={}
+    if require_r61:
+        var world=screen.get("iso_world")
+        if world==null or not world.imperial_space.mining_r61_active or world.imperial_space.living_slots.get("mining",[]).size()!=10:
+            return _fail("CI450 mine art/routes not active.")
+        mine_binding=world.imperial_living_bindings.get(worker_id,{})
+        if not bool(mine_binding.get("mining_r61",false)) or str(mine_binding.get("ore_appearance",""))!=str(job["resource_id"]) or str(mine_binding.get("job_id",""))!=job_id:
+            return _fail("CI450 exact paid worker/ore station binding missing.")
+        var station_route: Dictionary=world.imperial_space.native_motion_routes.get("mining:%d"%int(mine_binding.get("source_slot",-1)),{})
+        if station_route.is_empty() or (station_route.get("path",PackedVector2Array()) as PackedVector2Array).size()<2000:
+            return _fail("CI450 exact route not consumed by station.")
+        if not await _capture(out.path_join("02_connected_mine_240.png")):
+            return false
     var visual:=actor.get_node_or_null("AT13WorkerVisual")
     if visual==null or str(visual.get("mine_job_id"))!=job_id:
         return _fail("KK native actor lost exact paid animation identity.")
@@ -1146,7 +1162,7 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var receipt:=FileAccess.open(out.path_join("mining_living_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("KK receipt missing.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"PA01 illustrative floor stations","physical_map":"existing certified R1 source slot"}, "  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"CI450 registered high-density interior" if require_r61 else "PA01 illustrative floor stations","physical_map":"CI450 primary mine exact sampled route" if require_r61 else "existing certified R1 source slot","mining_r61":require_r61,"station":mine_binding.get("station",""),"station_ore":mine_binding.get("ore_appearance",""),"paid_timer_delivery":"existing V3 direct warehouse settlement; no invented haul"}, "  "))
     receipt.close()
     print("KK LIVING MINING PAID MAP AND ROOM PASS ",worker_id," ",job_id)
     return true

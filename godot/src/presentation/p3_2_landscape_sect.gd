@@ -1403,6 +1403,8 @@ func _native_actor_display_factor(key: String,zoom: float) -> float:
         # Close indoor anchors were previously accepted; don't move them
         # or let a much wider silhouette dominate its neighboring actor.
         limit=1.35 if bool(iso_world.field_v9.actors[key].get("inside",false)) else 1.65
+    elif bool(iso_world.imperial_living_bindings.get(key,{}).get("mining_r61",false)):
+        limit=1.0
     return lerpf(1.0,limit,smoothstep(0.22,0.46,zoom))
 
 func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
@@ -3799,6 +3801,10 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
             var field_actor: Dictionary=iso_world.field_v9.actors.get(key,{})
             if not field_actor.is_empty() and not bool(field_actor.get("visual_only",false)) and str(field_actor.get("job_id",""))==str(row.get("job_id","")):
                 row["field_face_left"]=bool(field_actor.get("field_face_left",false))
+        if _native_map_active() and iso_world.imperial_space.mining_r61_active:
+            var mine_actor: Dictionary=iso_world.imperial_living_bindings.get(key,{})
+            if bool(mine_actor.get("mining_r61",false)) and str(mine_actor.get("job_id",""))==str(row.get("job_id","")) and str(row.get("profession",""))=="mining":
+                row["mine_face_left"]=str(mine_actor.get("facing",""))=="left"
         # Do not show stationary work while the existing actor tween is walking.
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
         if bool(row["moving"]) and str(row.get("mode","")) == "work":

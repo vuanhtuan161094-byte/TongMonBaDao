@@ -41,6 +41,10 @@ var native_route_rows: Dictionary = {}
 var native_route_paths: Dictionary = {}
 var native_motion_routes: Dictionary = {}
 var living_motion_roles: Dictionary = {}
+var mining_r61_active := false
+var mining_r61_feature: Dictionary = {}
+const MINING_R61_MANIFEST := "27fce9af0b7e7b19d377bdc6185902097ca27a02c979aff0b9d1da04ddcca469"
+const MINING_R61_RECEIPT := "9c1b0442390018e98e7f9addd4493d119e3b1191601d1613b3427c5b6e01e16f"
 const EVALUATED_INPUT_SHA := "56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062"
 const LIVING_RECEIPT_SHA := "08b959060ffe48d1436ac01fbdea9378cd0ce25a78ed4e111556ebb569a5d4f4"
 const LIVING_BASE_SHA := "c9f529f7c098330e525315cf4934fb7e1287236445b81716e6f5fdb11fac9552"
@@ -472,6 +476,8 @@ func audit_translation(houses: Array[Dictionary]) -> Dictionary:
 # The existing native-space core owns source coordinates. These are exact
 # CI278 source slots, not forty runtime actors or a second scheduler.
 func load_living_source(root: String) -> bool:
+    mining_r61_active = false
+    mining_r61_feature.clear()
     living_source_ready = false
     residence_chart_ready = false
     residence_extension_ready = false
@@ -528,7 +534,114 @@ func load_living_source(root: String) -> bool:
     living_source_ready = true
     # An external source-only inspection need not contain a runtime receipt.
     native_visual_ready = _register_native_art(root,complete) and load_evaluated_routes(root.path_join("evaluated_routes.json"))
+    if native_visual_ready:
+        var mine_root := root.get_base_dir().path_join("mining_r61")
+        if FileAccess.file_exists(mine_root.path_join("manifest.json")):
+            mining_r61_active = _install_mining_r61(mine_root)
+            if not mining_r61_active:
+                push_warning("CI450 sidecar rejected; original mine retained")
     return true
+
+func _install_mining_r61(root: String) -> bool:
+    var mp:=root.path_join("manifest.json")
+    var rp:=root.path_join("routes.json")
+    if FileAccess.get_sha256(mp)!=MINING_R61_MANIFEST or not FileAccess.file_exists(rp) or FileAccess.get_sha256(rp)!=MINING_R61_RECEIPT:
+        return false
+    var m:=_json(mp)
+    var r:=_json(rp)
+    if m.get("schema")!="tmb.mining.r61.layer_candidate.v2" or m.get("original_complete_manifest_sha256")!=LIVING_COMPLETE_SHA or r.get("geometry_gate")!="PASS_SOURCE_SAMPLED_CONNECTION" or int(r.get("clear_station_routes",0))!=10 or not bool(r.get("source_unchanged",false)):
+        return false
+    var art_rows: Dictionary={}
+    for key in ["open_context_connected","open_geometry","detail_review"]:
+        var row: Dictionary=m.get("layers",{}).get(key,{})
+        var file:=str(row.get("file",""))
+        var path:=root.path_join(file)
+        var bounds: Array=row.get("native_rect",[])
+        var dimensions: Array=row.get("size",[])
+        if file.is_empty() or file!=file.get_file() or bounds.size()!=4 or dimensions.size()!=2 or not ResourceLoader.exists(path,"Texture2D"):
+            return false
+        if FileAccess.file_exists(path) and FileAccess.get_sha256(path)!=str(row.get("sha256","")):
+            return false
+        var tex:=load(path) as Texture2D
+        if tex==null or tex.get_size()!=_vec(dimensions):
+            return false
+        art_rows[key]={"path":path,"rect":_rect(bounds)}
+    var stations: Array=r.get("station_routes",[])
+    if stations.size()!=10:
+        return false
+    var new_slots: Array=[]
+    var projected_paths: Array[PackedVector2Array]=[]
+    var seen: Dictionary={}
+    var ore_counts: Dictionary={}
+    var accepted_ores:=["thanh_thiet","ore_r01_c2","huyen_thiet","ore_r02_c2","than_mach_tinh"]
+    for rec: Dictionary in stations:
+        var station:=str(rec.get("station",""))
+        var ore:=str(rec.get("ore_appearance",""))
+        var facing:=str(rec.get("facing",""))
+        var samples: Array=rec.get("samples_xyz",[])
+        if station.is_empty() or seen.has(station) or ore not in accepted_ores or facing not in ["left","right"] or rec.get("status")!="SOURCE_SAMPLED_CLEAR" or not rec.get("local_holds",[]).is_empty() or not rec.get("camera_occluders",[]).is_empty() or samples.size()<2000:
+            return false
+        var points:=PackedVector2Array()
+        for xyz: Array in samples:
+            if xyz.size()!=3 or xyz[2]==null or not _vec(xyz).is_finite() or not is_finite(float(xyz[2])):
+                return false
+            points.append(project_native(_vec(xyz),float(xyz[2])))
+        if points[0].distance_to(points[-1])<1.0:
+            return false
+        seen[station]=true
+        ore_counts[ore]=int(ore_counts.get(ore,0))+1
+        new_slots.append({"xyz":samples[0],"station":station,"ore_appearance":ore,"facing":facing,"foot_support_checked":true,"camera_clearance_checked":true})
+        projected_paths.append(points)
+    for ore in accepted_ores:
+        if int(ore_counts.get(ore,0))!=2:
+            return false
+    var old_feature: Dictionary=native_feature_rows.get("mine",{})
+    if old_feature.is_empty():
+        return false
+    var common: Dictionary={}
+    for row: Dictionary in native_static_rows:
+        if str(row.get("feature",""))=="common_mining":
+            common=row
+            break
+    if common.is_empty():
+        return false
+    var connected: Dictionary=old_feature.duplicate()
+    connected.merge(art_rows["open_context_connected"],true)
+    connected.erase("draw_region")
+    connected.erase("draw_rect")
+    connected["draw_depth"]=maxf(float(old_feature["depth"]),float(common["depth"]))+0.05
+    connected["mining_r61"]=true
+    var new_draw: Array[Dictionary]=[]
+    for row: Dictionary in native_static_rows:
+        var key:=str(row.get("feature",""))
+        if key=="mine":
+            new_draw.append(connected)
+        elif key!="common_mining":
+            new_draw.append(row)
+    if new_draw.size()!=native_static_rows.size()-1:
+        return false
+    var pick: Dictionary=old_feature.duplicate()
+    pick.merge(art_rows["open_geometry"],true)
+    pick.erase("draw_region")
+    pick.erase("draw_rect")
+    pick["mining_r61"]=true
+    # Original feature templates for expanded producers stay untouched.
+    native_static_rows=new_draw
+    mining_r61_feature=pick
+    living_slots["mining"]=new_slots
+    for key in native_motion_routes.keys():
+        if str(key).begins_with("mining:"):
+            native_motion_routes.erase(key)
+    for i in range(projected_paths.size()):
+        _cache_native_motion_route("mining:%d"%i,projected_paths[i])
+    print("MAP01 CI450 MINE PRIMARY ACTIVE, 10 exact routes")
+    return true
+
+func _mine_slot_matches(role: String,job: Dictionary,slot: int) -> bool:
+    if role!="mining" or not mining_r61_active:
+        return true
+    var slots: Array=living_slots.get("mining",[])
+    return slot>=0 and slot<slots.size() and str(job.get("resource_id",""))==str(slots[slot].get("ore_appearance",""))
 
 # Resolve only actual canonical AT13 rows. Local source slots prove support,
 # not travel to the worksite. Do not turn them into fake routes or occupancy.
@@ -544,7 +657,7 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
         var row: Dictionary = jobs[key]
         var worker: DiscipleState = state.disciples.get(StringName(str(key)))
         var cycle_site := str(worker.work_cycle_state.get("building_id","")) if worker!=null else ""
-        parts.append(str(key)+":"+str(row.get("job_id",""))+":"+str(row.get("profession",""))+":"+str(row.get("mode",""))+":"+str(row.get("building_id",""))+":"+str(row.get("destination",""))+":"+cycle_site)
+        parts.append(str(key)+":"+str(row.get("job_id",""))+":"+str(row.get("profession",""))+":"+str(row.get("mode",""))+":"+str(row.get("building_id",""))+":"+str(row.get("destination",""))+":"+cycle_site+":"+str(row.get("resource_id","")))
     var signature := "|".join(parts)
     if signature == living_signature:
         return living_targets
@@ -599,6 +712,8 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
             "building_id":building_id,"profession":role,"mode":mode,"source_slot":ordinal,
             "xy":_vec(xyz),"height":float(xyz[2]),"world":project_native(_vec(xyz),float(xyz[2])),
             "binding":"SOURCE_SLOT_CANDIDATE","shared_forge":role == "artifact"}
+        if role=="mining" and mining_r61_active:
+            living_targets[str(key)].merge({"mining_r61":true,"station":slot["station"],"ore_appearance":slot["ore_appearance"],"facing":slot["facing"]},true)
     return living_targets
 
 # Preserve occupied source slots through real phase transitions. Allocate
@@ -627,7 +742,7 @@ func _reserve_native_motion_slots(state: SimulationState,jobs: Dictionary,ids: A
             continue
         var slot:=int(old_slots.get(str(key),-1))
         var occupied: Dictionary=used[role]
-        if old_roles.get(str(key),"")==role and native_motion_routes.has("%s:%d"%[role,slot]) and not occupied.has(slot):
+        if old_roles.get(str(key),"")==role and native_motion_routes.has("%s:%d"%[role,slot]) and not occupied.has(slot) and _mine_slot_matches(role,row,slot):
             occupied[slot]=true
             living_motion_slots[str(key)]=slot
             living_motion_roles[str(key)]=role
@@ -640,7 +755,7 @@ func _reserve_native_motion_slots(state: SimulationState,jobs: Dictionary,ids: A
         var occupied: Dictionary=used[role]
         var slots: Array=living_slots.get(role,[])
         for slot in range(slots.size()):
-            if not occupied.has(slot) and native_motion_routes.has("%s:%d"%[role,slot]):
+            if not occupied.has(slot) and native_motion_routes.has("%s:%d"%[role,slot]) and _mine_slot_matches(role,jobs[key],slot):
                 occupied[slot]=true
                 living_motion_slots[str(key)]=slot
                 living_motion_roles[str(key)]=role
