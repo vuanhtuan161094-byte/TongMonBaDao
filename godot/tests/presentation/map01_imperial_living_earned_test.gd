@@ -8,7 +8,8 @@ func _initialize() -> void:
 
 func _run() -> void:
     var args := OS.get_cmdline_user_args()
-    assert(args.size() == 3)
+    assert(args.size() == 3 or (args.size() == 4 and args[3] == "--require-mining-r61"))
+    var require_mining: bool = args.size() == 4
     var source_root := args[0]
     var living_root := args[1]
     var save_path := args[2]
@@ -25,10 +26,14 @@ func _run() -> void:
     assert(world.prepare_imperial_space(source_root),world.imperial_space.status)
     assert(world.imperial_space.load_living_source(living_root))
     assert(world.imperial_space.native_visual_ready)
-    # Derived union only; no new evaluated route or simulated phase.
+    var mining_r61: bool = world.imperial_space.mining_r61_active
+    assert(not require_mining or mining_r61,"Locked CI450 mining source must be active in the canonical Web pack.")
+    # CI450 replaces only the primary mining paths; forestry and all other
+    # immutable CI291 paths keep their original derived-union contract.
     var route_count:=0
     for role: String in ["mining","forestry"]:
-        for slot in range(5):
+        var count: int = 10 if mining_r61 and role=="mining" else 5
+        for slot in range(count):
             var id: String="%s:%d"%[role,slot]
             if role=="forestry" and slot==2:
                 assert(not world.imperial_space.native_motion_routes.has(id))
@@ -36,6 +41,14 @@ func _run() -> void:
             var motion: Dictionary=world.imperial_space.native_motion_routes.get(id,{})
             assert(not motion.is_empty())
             var path: PackedVector2Array=motion["path"]
+            if mining_r61 and role=="mining":
+                var anchor: Dictionary=world.imperial_space.living_slots["mining"][slot]
+                var xyz: Array=anchor["xyz"]
+                var point: Vector2=world.imperial_space.project_native(Vector2(float(xyz[0]),float(xyz[1])),float(xyz[2]))
+                assert(path.size()>1 and path[0].distance_to(point)<0.01)
+                assert(path[0].distance_to(path[-1])>1.0 and float(motion["length"])>0.0)
+                route_count+=1
+                continue
             var connector: PackedVector2Array=world.imperial_space.native_route_paths[id]
             var haul_id: String="lam_thanh_vu" if role=="mining" else "tran_mac"
             var haul: PackedVector2Array=world.imperial_space.native_route_paths[haul_id]
@@ -45,7 +58,14 @@ func _run() -> void:
             var sample:=world.imperial_space.native_motion_at_fraction(id,0.5)
             assert(Vector2(sample["point"]).is_finite())
             route_count+=1
-    assert(route_count==9)
+    assert(route_count==(14 if mining_r61 else 9))
+    if mining_r61:
+        var ore_counts: Dictionary={}
+        for slot: Dictionary in world.imperial_space.living_slots["mining"]:
+            var ore: String=str(slot["ore_appearance"])
+            ore_counts[ore]=int(ore_counts.get(ore,0))+1
+        assert(ore_counts=={"thanh_thiet":2,"ore_r01_c2":2,"huyen_thiet":2,"ore_r02_c2":2,"than_mach_tinh":2})
+        print("IMPERIAL_LOCKED_MINING_PACK_PASS 10 exact routes / 5 ores")
     print("IMPERIAL_NATIVE_MOTION_ROUTE_UNION_PASS derived=",route_count," immutable receipt remains ",world.imperial_space.native_route_rows.size())
     world.refresh_from_state(state)
     assert(world.imperial_native_active)
