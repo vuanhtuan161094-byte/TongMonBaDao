@@ -103,11 +103,8 @@ func _runtime_signature_test() -> bool:
     if not bool(battle.setup("pvf02_line",party,[source]).get("ok",false)):
         return false
     var actor: Dictionary = battle.actors["mob_00"]
-    if not F.matches_source(actor,raw,42) or F.matches_source(actor,raw,43):
-        # Different seeds can legitimately select same role/grade, so only
-        # the positive exact-source proof is a required condition.
-        if not F.matches_source(actor,raw,42):
-            return false
+    if not F.matches_source(actor,raw,42):
+        return false
     var corrupted: Dictionary = actor.duplicate(true)
     corrupted["stats"]["attack"] = float(corrupted["stats"]["attack"])*2.0
     if F.matches_source(corrupted,raw,42):

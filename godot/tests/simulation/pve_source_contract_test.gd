@@ -283,6 +283,26 @@ func _ordinary_runtime_acceptance() -> bool:
         var begun := session.begin(state,region,encounter,battle_seed,party)
         if not _check(bool(begun.get("ok",false)),region+" actual begin "+str(begun)):
             return false
+        var frame_source := HuntingMapV2.spawn(region,int(session.spawn_data["level"]),encounter,battle_seed,false)
+        var frame_adapter = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+        if not _check(bool(frame_source.get("ok",false)) and frame_source["monsters"].size() == session.spawn_data["monsters"].size(),region+" PVF02 native roster retained"):
+            return false
+        for raw_mob in frame_source["monsters"]:
+            var actual: Dictionary = session.battle.actors.get(str(raw_mob["id"]),{})
+            if not _check(actual.has("pvf01_life") and frame_adapter.matches_source(actual,raw_mob,battle_seed),region+" PVF02 actual admitted actor source proof"):
+                return false
+        # One isolated in-progress session restore exercises the real finite
+        # admission/identity validator before any rewards are claimed.
+        if region == "hunt_r02":
+            var restored := HuntingPveRunV2.restore_state(state,session.save_state())
+            if not _check(bool(restored.get("ok",false)),region+" PVF02 finite restore "+str(restored.get("reason",""))):
+                return false
+            var restored_session: HuntingPveRunV2 = restored["session"]
+            for raw_mob in frame_source["monsters"]:
+                var actual_id := str(raw_mob["id"])
+                var before_life: Dictionary = session.battle.actors[actual_id]["pvf01_life"]
+                if not _check(restored_session.battle.actors[actual_id].get("pvf01_life",{}) == before_life,region+" PVF02 no reroll on restore"):
+                    return false
         for mob in session.spawn_data["monsters"]:
             if not _check(str(mob["tier"]) == "normal",region+" no Boss/Elite fixture"):
                 return false
@@ -382,11 +402,8 @@ func _pvf02_runtime_signature_test() -> bool:
     if not bool(battle.setup("pvf02_line",party,[source]).get("ok",false)):
         return false
     var actor: Dictionary = battle.actors["mob_00"]
-    if not pvf.matches_source(actor,raw,42) or pvf.matches_source(actor,raw,43):
-        # Different seeds can legitimately select same role/grade, so only
-        # the positive exact-source proof is a required condition.
-        if not pvf.matches_source(actor,raw,42):
-            return false
+    if not pvf.matches_source(actor,raw,42):
+        return false
     var corrupted: Dictionary = actor.duplicate(true)
     corrupted["stats"]["attack"] = float(corrupted["stats"]["attack"])*2.0
     if pvf.matches_source(corrupted,raw,42):

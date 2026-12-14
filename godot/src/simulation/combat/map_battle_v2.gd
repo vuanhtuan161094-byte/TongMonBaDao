@@ -1982,6 +1982,8 @@ func _release_casts() -> void:
         if bool(cast.get("pvf01_signature",false)):
             if not PVF.blocked(caster,"stun",now):
                 PVF.release_signature(self,caster,cast)
+            else:
+                _event("skill_cancel",{"caster":caster["id"],"skill_id":str(cast["skill_id"]),"cast_id":str(cast["cast_id"]),"reason":"pvf01_stun"})
             continue
         if cast.has("r24_leader_action"):
             R24EarnedGear.leader_release(self,cast,caster)
