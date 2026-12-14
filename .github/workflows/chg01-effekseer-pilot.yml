@@ -1,0 +1,45 @@
+name: CHG01 Effekseer native authoring pilot
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths: ['.github/workflows/chg01-effekseer-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Acquire official pinned Linux tool and Godot runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/efk-pilot"
+          cd "$RUNNER_TEMP/efk-pilot"
+          python - <<'PY'
+          import json, urllib.request, subprocess, pathlib, zipfile
+          def release(repo,tag):
+              r=urllib.request.Request('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,headers={'User-Agent':'TMB-CHG01-isolated-pilot'})
+              with urllib.request.urlopen(r,timeout=25) as f: j=json.load(f)
+              pathlib.Path(repo.split('/')[-1]+'-release.json').write_text(json.dumps(j,indent=2))
+              return j['assets']
+          def download(asset,target):
+              assert asset['size'] < 230_000_000
+              subprocess.run(['curl','-fLsS','--retry','1','--max-time','100',asset['browser_download_url'],'-o',target],check=True)
+              with zipfile.ZipFile(target) as z:
+                  pathlib.Path(target+'.inventory.txt').write_text('\n'.join(x.filename for x in z.infolist()))
+          a=release('effekseer/Effekseer','1807')
+          tool=next(x for x in a if 'linux' in x['name'].lower() and x['name'].endswith('.zip'))
+          download(tool,'Effekseer_Linux_1807.zip')
+          a=release('effekseer/EffekseerForGodot4','1.80.7')
+          plug=next(x for x in a if x['name'].endswith('.zip') and ('godot' in x['name'].lower() or 'plugin' in x['name'].lower()))
+          download(plug,'EffekseerForGodot4_1807.zip')
+          PY
+          sha256sum *.zip > SHA256SUMS.txt
+          # Full original release files remain separate from the canonical game.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chg01-effekseer-toolkit-${{ github.sha }}
+          path: ${{ runner.temp }}/efk-pilot/
+          retention-days: 3
+          if-no-files-found: error
