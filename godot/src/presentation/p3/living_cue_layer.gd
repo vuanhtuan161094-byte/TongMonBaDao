@@ -6,6 +6,7 @@ signal cue_pressed(cue: Dictionary)
 const DISCIPLE_OFFSET := Vector2(-66.0, -82.0)
 const BUILDING_OFFSET := Vector2(-66.0, -88.0)
 const CUE_SIZE := Vector2(132.0, 32.0)
+const SKIN = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 
 var buttons: Dictionary = {}
 var cue_by_key: Dictionary = {}
@@ -39,12 +40,18 @@ func show_cues(cues: Array[Dictionary], anchor_positions: Dictionary) -> void:
             button.pressed.connect(Callable(self, "_on_cue_pressed").bind(key))
             add_child(button)
             buttons[key] = button
-            button.scale = Vector2(0.92, 0.92)
-            var tween := create_tween()
-            tween.tween_property(button, "scale", Vector2.ONE, 0.12)
+            if not _production_notice(cue):
+                button.scale = Vector2(0.92, 0.92)
+                var tween := create_tween()
+                tween.tween_property(button, "scale", Vector2.ONE, 0.12)
 
-        button.text = str(cue.get("text", ""))
-        button.tooltip_text = str(cue.get("reason", ""))
+        var compact: bool = _production_notice(cue)
+        button.text = "" if compact else str(cue.get("text",""))
+        button.tooltip_text = str(cue.get("text",""))+"\n"+str(cue.get("reason","")) if compact else str(cue.get("reason",""))
+        if compact:
+            button.icon = SKIN.texture("resources/cargo" if str(cue.get("semantic_group",""))=="forge_materials" else "facilities/disciple")
+            button.expand_icon = true
+            button.add_theme_constant_override("icon_max_width",24)
         button.modulate = _severity_modulate(int(cue.get("severity", LivingCueResolver.SEVERITY_INFO)))
         _place_button(button, cue, anchor_positions.get(key, Vector2.ZERO))
 
@@ -77,7 +84,17 @@ func visible_count() -> int:
             count += 1
     return count
 
+func _production_notice(cue: Dictionary) -> bool:
+    return str(cue.get("semantic_group","")) in ["mine_staffing","forge_staffing","forge_materials"]
+
 func _place_button(button: Button, cue: Dictionary, anchor: Vector2) -> void:
+    if _production_notice(cue):
+        var zoom: float = maxf(get_global_transform().x.length(),0.001)
+        button.size = Vector2(34,34)
+        button.scale = Vector2.ONE/zoom
+        button.position = anchor+Vector2(-17,-62)/zoom
+        button.visible = zoom < 1.8
+        return
     var offset := BUILDING_OFFSET if StringName(cue.get("target_kind", "")) == LivingCueResolver.TARGET_BUILDING else DISCIPLE_OFFSET
     button.position = anchor + offset
 

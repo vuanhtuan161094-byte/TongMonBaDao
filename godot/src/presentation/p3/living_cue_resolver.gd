@@ -103,6 +103,7 @@ func resolve_state_cues(
     if state.sect.workforce_enabled:
         var mining_members := _count_group_members(state, &"mining_crew")
         var forge_members := _count_group_members(state, &"forge_hall")
+        var forge_site: BuildingState = BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
 
         if mining_members <= 0:
             cues.append(_cue(
@@ -111,7 +112,7 @@ func resolve_state_cues(
                 SectMapPresentation.DEST_MINE,
                 SEVERITY_OPERATIONAL,
                 "Thiếu người",
-                "No disciple is assigned to mining_crew.",
+                "Chưa phân công đệ tử Khai Khoáng.",
                 "mine_staffing"
             ))
 
@@ -122,17 +123,18 @@ func resolve_state_cues(
                 SectMapPresentation.DEST_FORGE,
                 SEVERITY_OPERATIONAL,
                 "Thiếu người",
-                "No disciple is assigned to forge_hall.",
+                "Chưa phân công đệ tử Luyện Khí.",
                 "forge_staffing"
             ))
-        elif state.sect.equipment_enabled and not _has_craftable_recipe(state, equipment_system):
+        # Legacy recipe feasibility is not the reserved-input status of a real R24 order.
+        elif (forge_site == null or forge_site.status != BuildingSystem.STATUS_ACTIVE) and state.sect.equipment_enabled and not _has_craftable_recipe(state, equipment_system):
             cues.append(_cue(
                 "forge_missing_materials",
                 TARGET_BUILDING,
                 SectMapPresentation.DEST_FORGE,
                 SEVERITY_OPERATIONAL,
                 "Thiếu vật liệu",
-                "Forge has staff but no real recipe is currently craftable.",
+                "Chưa đủ điều kiện chế tạo công thức cũ; xem vật tư trong quản lý.",
                 "forge_materials"
             ))
 

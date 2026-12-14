@@ -346,6 +346,9 @@ var iso_world: SectIsometricWorldV1
 var selected_production_instance_id: StringName = &""
 var map_worksite_cues: Dictionary = {}
 var map_worksite_receipt_baseline: Dictionary = {}
+var production_receipt_state_id: int = 0
+var production_receipt_last_tick: int = -1
+var production_recent_receipts: Dictionary = {}
 var map_worksite_refresh_elapsed := 0.0
 var map_worksite_cues_dirty := false
 var actor_visibility_refresh_elapsed := 0.0
@@ -1099,7 +1102,10 @@ func _set_focus_target(world_point: Vector2, kind: StringName, target_id: String
 func _position_focus_marker(world_point: Vector2) -> void:
     if focus_marker == null:
         return
-    focus_marker.position = world_point - FOCUS_MARKER_SIZE * 0.5
+    var work: Dictionary = at13_active_jobs.get(str(focused_id),{})
+    var compact: bool = (focused_kind==&"building" and focused_id in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]) or (focused_kind==&"disciple" and str(work.get("job","")) in ["01_khai_khoang","03_linh_thuc","05_luyen_khi"])
+    focus_marker.scale = Vector2.ONE*(0.55 if compact else 1.0)
+    focus_marker.position = world_point - FOCUS_MARKER_SIZE * focus_marker.scale * 0.5
     focus_marker.visible = true
 
 func _pulse_focus_marker() -> void:
@@ -11126,10 +11132,23 @@ func _pve_hunt_overlay_is_open() -> bool:
 
 func _map_worksite_is_supported(building: BuildingState) -> bool:
     return building != null and building.building_type in [
-        BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD
+        BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,
+        BuildingSystem.TYPE_R24_FORGE
     ]
 
+func _production_forge_terminals(building: BuildingState) -> Dictionary:
+    var ids: Dictionary = {}
+    var records: Dictionary = building.production_state.get("settled_jobs",{})
+    for raw_id in records:
+        var raw: Variant = records[raw_id]
+        if raw is Dictionary and str(raw.get("status","")) == "completed" and not AT13_BINDING.forge_activity(str(raw.get("kind",""))).is_empty():
+            ids[str(raw_id)] = true
+    return ids
+
 func _map_worksite_metrics(building: BuildingState) -> Dictionary:
+    if building.building_type == BuildingSystem.TYPE_R24_FORGE:
+        var terminal_ids: Dictionary = _production_forge_terminals(building)
+        return {"batches":terminal_ids.size(),"units":0,"settled":terminal_ids}
     return {
         "batches":maxi(0,int(building.metrics.get("production_batches",0))),
         "units":maxi(0,int(building.metrics.get("units_produced",0)))
@@ -11137,6 +11156,9 @@ func _map_worksite_metrics(building: BuildingState) -> Dictionary:
 
 func _seed_map_worksite_receipts() -> void:
     map_worksite_receipt_baseline.clear()
+    production_recent_receipts.clear()
+    production_receipt_state_id = state.get_instance_id() if state != null else 0
+    production_receipt_last_tick = state.tick if state != null else -1
     if state == null:
         return
     for raw_building in state.buildings.values():
@@ -11144,25 +11166,106 @@ func _seed_map_worksite_receipts() -> void:
             var building: BuildingState = raw_building
             map_worksite_receipt_baseline[str(building.id)] = _map_worksite_metrics(building)
 
+func _production_forge_event(building: BuildingState, ids: Array[String]) -> Dictionary:
+    if ids.is_empty():
+        return {}
+    if ids.size() != 1:
+        return {"text":"%d đơn hoàn tất" % ids.size(),"detail":"Đã quyết toán %d đơn Luyện Khí" % ids.size(),"icon":"resources/manual","amount":0}
+    var id: String = ids[0]
+    var record: Dictionary = building.production_state.get("settled_jobs",{}).get(id,{})
+    var kind: String = str(record.get("kind",""))
+    var outputs: Dictionary = record.get("outputs_v3",{})
+    if kind in ["v3_refine_material","v3_field_tool"] and outputs.size() == 1:
+        var resource_id: String = str(outputs.keys()[0])
+        var amount: int = int(outputs[outputs.keys()[0]])
+        if amount > 0:
+            return {"text":"+%d → Kho" % amount,"detail":"+%d %s · đã nhập kho (đơn vị V3)" % [amount,ResourceRegistry.new().display_name(StringName(resource_id))],"icon":"resources/cargo","resource_id":resource_id,"amount":amount,"job_id":id}
+    if kind == "craft":
+        var item: Dictionary = state.sect.equipment_items.get("r24_item:"+id,{})
+        if not item.is_empty() and str(item.get("location","")) == "storage" and str(item.get("r24_craft_job","")) == id:
+            return {"text":"+1 trang bị","detail":"+1 %s · kho trang bị" % str(item.get("name","Trang bị")),"icon":"resources/sword","amount":1,"job_id":id}
+    var names: Dictionary = {"research":"Nghiên cứu xong","learn":"Học bản vẽ xong","rare_learn":"Học bản vẽ xong","craft":"Đơn rèn hoàn tất","enhance":"Đơn cường hóa xong","v3_refine_material":"Tinh luyện xong","v3_field_tool":"Chế công cụ xong"}
+    var caption: String = str(names.get(kind,"Đơn hoàn tất"))
+    return {"text":caption,"detail":caption+" · "+id,"icon":"resources/manual" if AT13_BINDING.forge_activity(kind)=="study" else "resources/sword","amount":0,"job_id":id}
+
 func _map_worksite_deliveries() -> Dictionary:
-    var deliveries := {}
+    var deliveries: Dictionary = {}
     if state == null:
+        _seed_map_worksite_receipts()
         return deliveries
+    if production_receipt_state_id != state.get_instance_id() or state.tick < production_receipt_last_tick:
+        _seed_map_worksite_receipts()
+        return deliveries
+    production_receipt_last_tick = state.tick
+    var now: int = Time.get_ticks_msec()
+    for stale_key in production_recent_receipts.keys():
+        if now-int(production_recent_receipts[stale_key].get("seen_msec",0)) >= 2600:
+            production_recent_receipts.erase(stale_key)
     for raw_building in state.buildings.values():
         if not (raw_building is BuildingState):
             continue
         var building: BuildingState = raw_building
         if not _map_worksite_is_supported(building):
             continue
-        var key := str(building.id)
-        var current := _map_worksite_metrics(building)
+        var key: String = str(building.id)
+        var current: Dictionary = _map_worksite_metrics(building)
         if map_worksite_receipt_baseline.has(key):
             var previous: Dictionary = map_worksite_receipt_baseline[key]
-            # Both counters advance only after the canonical Warehouse credit.
-            if int(current["batches"]) > int(previous.get("batches",0)) and int(current["units"]) > int(previous.get("units",0)):
-                deliveries[key] = int(current["units"])-int(previous.get("units",0))
+            var event: Dictionary = {}
+            if building.building_type == BuildingSystem.TYPE_R24_FORGE:
+                var old_ids: Dictionary = previous.get("settled",{})
+                var new_ids: Array[String] = []
+                for raw_id in Dictionary(current.get("settled",{})).keys():
+                    if not old_ids.has(raw_id):
+                        new_ids.append(str(raw_id))
+                event = _production_forge_event(building,new_ids)
+            elif int(current["batches"]) > int(previous.get("batches",0)) and int(current["units"]) > int(previous.get("units",0)):
+                # Aggregate counters cannot prove which item was delivered;
+                # never label the delta with the next selected ore or crop.
+                var amount: int = int(current["units"])-int(previous.get("units",0))
+                event = {"text":"+%d → Kho" % amount,"detail":"+%d đơn vị sản xuất đã nhập kho (tổng)" % amount,"icon":"resources/cargo","amount":amount}
+            if not event.is_empty():
+                event["seen_msec"] = now
+                deliveries[key] = event
+                production_recent_receipts[key] = event
         map_worksite_receipt_baseline[key] = current
     return deliveries
+
+func _production_receipt_for_site(site_id: String) -> Dictionary:
+    var event: Dictionary = production_recent_receipts.get(site_id,{})
+    if event.is_empty() or Time.get_ticks_msec()-int(event.get("seen_msec",0)) >= 2600:
+        return {}
+    return event
+
+func _production_forge_snapshot(building: BuildingState) -> Dictionary:
+    var result: Dictionary = {"heading":"Luyện Khí","worker":"Chưa phân công","detail":"Chưa có đơn","received":_production_forge_terminals(building).size(),"received_label":"Đã xong","progress":0.0,"active":false,"waiting":false}
+    var best: Dictionary = {}
+    var active: bool = false
+    for raw in building.production_state.get("jobs",[]):
+        if not raw is Dictionary:
+            continue
+        var job: Dictionary = raw
+        var id: String = str(job.get("job_id",""))
+        if id.is_empty() or AT13_BINDING.forge_activity(str(job.get("kind",""))).is_empty() or building.production_state.get("settled_jobs",{}).has(id):
+            continue
+        var live: bool = AT13_BINDING.live_job(state,building,job)
+        if best.is_empty() or live:
+            best = job
+            active = live
+        if live:
+            break
+    if best.is_empty():
+        return result
+    var names: Dictionary = {"v3_refine_material":"Tinh luyện","v3_field_tool":"Chế công cụ","craft":"Rèn","enhance":"Cường hóa","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Học bản vẽ hiếm"}
+    var task: String = str(names.get(str(best.get("kind","")),"Đơn Luyện Khí"))
+    var worker: DiscipleState = state.disciples.get(StringName(best.get("worker_id","")))
+    var blocked: String = str(best.get("blocked_reason",""))
+    var remaining: int = maxi(0,int(best.get("finish_tick",state.tick))-state.tick)
+    var status: String = "Tạm dừng" if not blocked.is_empty() else ("Còn %dp" % remaining if active else ("Chờ quyết toán" if remaining==0 else "Chờ thợ"))
+    var total: int = int(best.get("work_total_ticks",0))
+    var fraction: float = clampf(float(best.get("work_done_ticks",0))/float(total),0.0,1.0) if total>0 else clampf(float(state.tick-int(best.get("started_tick",state.tick)))/float(maxi(1,int(best.get("finish_tick",state.tick))-int(best.get("started_tick",state.tick)))),0.0,1.0)
+    result.merge({"worker":worker.display_name if worker!=null else "Chưa rõ thợ","detail":task+" · "+status+(" · "+blocked if not blocked.is_empty() else ""),"display_detail":task+" · "+status,"progress":fraction*100.0,"active":active,"waiting":not active},true)
+    return result
 
 func _sect_production_type_name(building_type: StringName) -> String:
     match building_type:
@@ -11177,6 +11280,8 @@ func _sect_production_type_name(building_type: StringName) -> String:
 func _map_worksite_snapshot(building: BuildingState) -> Dictionary:
     if not _map_worksite_is_supported(building) or state == null:
         return {}
+    if building.building_type == BuildingSystem.TYPE_R24_FORGE:
+        return _production_forge_snapshot(building)
     var type_title := _sect_production_type_name(building.building_type)
     var result := {
         "heading":type_title,"worker":"Chưa phân công","detail":"Chưa có người",
@@ -11276,9 +11381,9 @@ func _map_worksite_operation_detail(building: BuildingState) -> String:
     if snapshot.is_empty():
         return ""
     var percentage := int(roundf(float(snapshot.get("progress",0.0)))) if bool(snapshot.get("active",false)) else 0
-    return "TIẾN ĐỘ TẠI %s\n%s\nNgười thực hiện: %s\nMẻ/ETA: %s\nTiến độ: %d%% · ĐÃ NHẬP KHO: %d" % [
+    return "TIẾN ĐỘ TẠI %s\n%s\nNgười thực hiện: %s\nMẻ/ETA: %s\nTiến độ: %d%% · %s: %d" % [
         building.display_name,str(snapshot.get("heading","")),str(snapshot.get("worker","")),
-        str(snapshot.get("detail","")),percentage,int(snapshot.get("received",0))
+        str(snapshot.get("detail","")),percentage,str(snapshot.get("received_label","ĐÃ NHẬP KHO")),int(snapshot.get("received",0))
     ]
 
 func _map_worksite_layout_for_anchor(anchor: Vector2, occupied: Array) -> Dictionary:
@@ -11366,7 +11471,8 @@ func _refresh_map_worksite_cues() -> void:
         var building: BuildingState = state.buildings[raw_id]
         if not _map_worksite_is_supported(building):
             continue
-        var anchor := _iso_actor_point(building.building_type,building.id) if _native_map_active() else SectIsometricWorldV1.virtual_legacy_point(building.building_type,building.id,
+        var destination: StringName = SectMapPresentation.DEST_FORGE if building.building_type==BuildingSystem.TYPE_R24_FORGE else building.building_type
+        var anchor := _iso_actor_point(destination,building.id) if _native_map_active() else SectIsometricWorldV1.virtual_legacy_point(destination,building.id,
             SectResidenceSiteV1.UNSELECTED,int(state.sect.world_layout_version))
         var screen := map_layer.position+anchor*map_layer.scale.x if _native_map_active() else SectMapCamera.world_to_screen(anchor,map_layer.position,map_layer.scale.x)
         if not SectMapCamera.VIEW_RECT.grow(95.0).has_point(screen):
@@ -11421,7 +11527,7 @@ func _refresh_map_worksite_cues() -> void:
         # modal management, profile or combat surface.
         cue.visible = not _building_operation_is_open() and not _disciple_summary_is_open() and not opened_disciple_profile and not (native_close_kind=="forge_work" and map_zoom>=1.8)
         if deliveries.has(key):
-            cue.show_delivered(int(deliveries[key]))
+            cue.show_receipt(deliveries[key])
         retained[key] = true
     for key in map_worksite_cues.keys():
         if retained.has(key):

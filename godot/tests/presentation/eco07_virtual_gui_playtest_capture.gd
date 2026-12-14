@@ -1326,10 +1326,28 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
         premium_proof.append(material_art)
     var wh:=WarehouseSystem.new()
     var material_before: int=wh.v3_quantity(state,&"refined:thanh_thiet")
+    screen.call("_seed_map_worksite_receipts")
     state.tick=int(first["finish_tick"])
     R24EarnedGear.process_site(state,site)
     if wh.v3_quantity(state,&"refined:thanh_thiet")!=material_before+100 or not state.sect.economy_a_receipts.has("wage:"+first_id):
         return _fail("Forge B2 material receipt mismatch.")
+    var pu_state_before: String=JSON.stringify(state.to_dict())
+    var pu_events: Dictionary=screen.call("_map_worksite_deliveries")
+    var pu_event: Dictionary=pu_events.get(str(site.id),{})
+    if int(pu_event.get("amount",0))!=100 or str(pu_event.get("job_id",""))!=first_id or str(pu_event.get("resource_id",""))!="refined:thanh_thiet":
+        return _fail("PU real forge receipt missing: "+JSON.stringify(pu_event))
+    var pu_replay: Dictionary=screen.call("_map_worksite_deliveries")
+    if not pu_replay.is_empty() or JSON.stringify(state.to_dict())!=pu_state_before:
+        return _fail("PU receipt replay or presentation mutation.")
+    screen.call("_open_player_building",SectMapPresentation.DEST_FORGE)
+    for pu_frame in range(4):
+        await process_frame
+    var pu_feedback: Control=screen.find_child("ProductionReceiptFeedback",true,false) as Control
+    if pu_feedback==null or not pu_feedback.is_visible_in_tree():
+        return _fail("PU actual management receipt missing.")
+    if not await _capture(out.path_join("pu_forge_receipt.png")):
+        return false
+    screen.call("_close_building_operation_panel",true)
     var crew_admission: Dictionary=_forge_b2_admit_fixture_worker(state,site,worker_key)
     if not bool(crew_admission.get("ok",false)):
         return _fail("Forge B2 canonical crew admission: "+JSON.stringify(crew_admission))

@@ -200,7 +200,14 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         var operation:=HBoxContainer.new()
         content.add_child(operation)
         if bool(row["material"]):
-            operation.add_child(ITEM.icon(StringName(row["template_id"]),32))
+            var item_icon := TextureRect.new()
+            var painted: Texture2D = SKIN.item(StringName(row["template_id"]))
+            item_icon.texture = painted if painted!=null else SKIN.texture("resources/cargo")
+            item_icon.custom_minimum_size = Vector2(30,30)
+            item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+            item_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            operation.add_child(item_icon)
         var operation_text: Label=_label(operation,str(row["operation"]),16,Color("23443a"))
         operation_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
         var product: Label=_label(content,str(row["product"]),14,Color("795722"))
@@ -213,12 +220,16 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         progress.custom_minimum_size.y=8
         SKIN.skin_progress(progress)
         content.add_child(progress)
-        var details: Label=_label(content,str(row["inputs"]),12,Color("645638"))
-        details.max_lines_visible=2
-        details.tooltip_text=details.text
+        var details: Label=_label(content,"Vật tư đã giữ · xem chi tiết",12,Color("645638"))
+        details.tooltip_text=str(row["inputs"])
+        details.mouse_filter=Control.MOUSE_FILTER_PASS
         var map_button:=Button.new()
         map_button.name="ForgeMap_"+str(row["worker_id"])
-        map_button.text="Tới thợ trên MAP01"
+        map_button.text="Xem thợ"
+        map_button.icon=SKIN.glyph("map")
+        map_button.expand_icon=true
+        map_button.add_theme_constant_override("icon_max_width",24)
+        map_button.tooltip_text="Theo dõi đúng đệ tử đang làm đơn "+str(row["job_id"])
         map_button.disabled=not bool(row["map_available"])
         map_button.pressed.connect(_request_map.bind(str(row["worker_id"])))
         SKIN.skin_navigation(map_button,false)

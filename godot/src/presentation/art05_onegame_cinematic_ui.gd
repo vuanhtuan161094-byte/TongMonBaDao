@@ -973,9 +973,15 @@ func _facility_dashboard_metrics() -> void:
     if site == null:
         rows = [["CÔNG TRÌNH","Chưa xây","upgrade"]]
     elif selected_building == SectMapPresentation.DEST_FORGE:
+        var forge_rows: Array[Dictionary] = FORGE_ROOM.rows_for(state,site)
+        var active_orders: int = 0
+        for order in forge_rows:
+            if bool(order.get("active",false)):
+                active_orders += 1
         rows = [
-            ["CẤP CÔNG TRÌNH","Lv%d / %d" % [site.level,site.max_level],"upgrade"],
-            ["CÔNG VIỆC",str(Array(site.production_state.get("jobs",[])).size()),"timer"],
+            ["CẤP","Lv%d / %d" % [site.level,site.max_level],"upgrade"],
+            ["LÀM / ĐƠN","%d / %d" % [active_orders,forge_rows.size()],"timer"],
+            ["ĐÃ XONG",str(_production_forge_terminals(site).size()),"resource"],
             ["BẢN VẼ HIẾM",str(Dictionary(site.production_state.get("rare_blueprints",{})).size()),"resource"],
             ["HỖ TRỢ RÈN",str(state.sect.forge_support_points),"resource"]
         ]
@@ -1001,9 +1007,9 @@ func _facility_dashboard_metrics() -> void:
         rows = [
             ["CẤP CÔNG TRÌNH","Lv%d / %d" % [site.level,site.max_level],"upgrade"],
             [occupied_label,"%d / %d" % [occupied,capacity],"timer"],
-            ["ĐÃ GÁN / CHỜ CHỖ","%d / %d" % [assigned.size(),maxi(0,assigned.size()-active.size())],"worker"],
-            ["MẺ HOÀN TẤT",str(int(site.metrics.get("production_batches",0))),"timer"],
-            ["ĐÃ NHẬP KHO",str(_field_v3_delivered_units(site)) if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and system._v3_active(state) else str(int(site.metrics.get("units_produced",0))),"resource"]
+            ["GÁN / CHỜ","%d / %d" % [assigned.size(),maxi(0,assigned.size()-active.size())],"worker"],
+            ["MẺ ĐÃ XONG",str(int(site.metrics.get("production_batches",0))),"timer"],
+            ["NHẬP KHO",str(_field_v3_delivered_units(site)) if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and system._v3_active(state) else str(int(site.metrics.get("units_produced",0))),"resource"]
         ]
     for entry in rows:
         _facility04_metric(str(entry[0]),str(entry[1]),str(entry[2]))
@@ -1121,6 +1127,35 @@ func _facility04_picture(parent: Node, texture: Texture2D, extent: Vector2) -> T
     picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
     parent.add_child(picture)
     return picture
+
+func _production_raster_texture(id: StringName) -> Texture2D:
+    var painted: Texture2D = IMPERIAL_UI02.item(id)
+    if painted == null and selected_building==SectMapPresentation.DEST_SPIRIT_FIELD:
+        painted = FIELD_V9_PAINT.icon_for(str(id))
+    return painted if painted!=null else IMPERIAL_UI02.texture("resources/cargo")
+
+func _production_input_row(parent: Node, job: Dictionary, output_icon: Texture2D) -> void:
+    var exact: Dictionary = job.get("inputs_v3",{})
+    var inputs: Dictionary = exact if not exact.is_empty() else job.get("inputs",{})
+    if inputs.is_empty():
+        return
+    var line := HBoxContainer.new()
+    line.name = "ProductionInputOutput"
+    line.add_theme_constant_override("separation",3)
+    parent.add_child(line)
+    var keys: Array = inputs.keys()
+    keys.sort()
+    for i in range(mini(2,keys.size())):
+        var key: StringName = StringName(keys[i])
+        _facility04_picture(line,_production_raster_texture(key),Vector2(20,20))
+        var amount := _facility_dash_label(line,str(inputs[keys[i]]),11)
+        amount.tooltip_text = ResourceRegistry.new().display_name(key)+" ×"+str(inputs[keys[i]])
+    if keys.size()>2:
+        _facility_dash_label(line,"+%d" % (keys.size()-2),11)
+    _facility_dash_label(line,"→",13)
+    _facility04_picture(line,output_icon if output_icon!=null else IMPERIAL_UI02.texture("resources/cargo"),Vector2(22,22))
+    line.tooltip_text = FORGE_ROOM.input_text(job)
+    line.mouse_filter = Control.MOUSE_FILTER_PASS
 
 func _facility04_metric(title: String, amount: String, kind: String) -> void:
     var panel := PanelContainer.new()
@@ -1251,7 +1286,12 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         header.add_theme_constant_override("separation",5)
         card.add_child(header)
         if output != &"" and (site.building_type != BuildingSystem.TYPE_R24_FORGE or kind in ["v3_refine_material","v3_field_tool"]):
-            header.add_child(PREMIUM_MINE_PILOT.item_slot(output,42) if mine else ITEM_ART.icon(output,39))
+            if mine:
+                header.add_child(PREMIUM_MINE_PILOT.item_slot(output,42))
+            elif site.building_type==BuildingSystem.TYPE_R24_FORGE:
+                _facility04_picture(header,_production_raster_texture(output),Vector2(39,39))
+            else:
+                header.add_child(ITEM_ART.icon(output,39))
         else:
             _facility04_picture(header,icon if icon != null else IMPERIAL_UI02.texture("resources/cargo"),Vector2(39,39))
         var text := VBoxContainer.new()
@@ -1268,6 +1308,8 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         extra.max_lines_visible = 2
         extra.tooltip_text = secondary
         var status := _facility04_job_status(job)
+        if site.building_type==BuildingSystem.TYPE_R24_FORGE and not AT13_BINDING.live_job(state,site,job) and status.begins_with("Còn"):
+            status = "Chờ thợ"
         if mine:
             var worker_label := _facility_dash_label(card,name,13,Color("24443a"))
             worker_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1283,6 +1325,8 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
             foot.clip_text = true
             foot.tooltip_text = foot.text
         _facility04_bar(card,_facility04_job_fraction(job))
+        if site.building_type==BuildingSystem.TYPE_R24_FORGE:
+            _production_input_row(card,job,_production_raster_texture(output) if output!=&"" else icon)
         frame.tooltip_text = headline+" "+secondary+"\n"+name+"\n"+status+"\n"+str(job.get("blocked_reason",""))
         if site.building_type==BuildingSystem.TYPE_R24_FORGE:
             frame.set_meta("forge_job_id",str(job.get("job_id","")))
@@ -1353,7 +1397,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
             if plant_icon!=null:
                 _facility04_picture(top,plant_icon,Vector2(icon_size,icon_size))
             else:
-                top.add_child(ITEM_ART.icon(crop,icon_size))
+                _facility04_picture(top,_production_raster_texture(crop),Vector2(icon_size,icon_size))
         else:
             _facility04_picture(top,IMPERIAL_UI02.texture("resources/herb"),Vector2(icon_size,icon_size)).modulate.a = 0.38
         var preference:=StringName(site.production_state.get("plot_crop_preferences",{}).get(str(plot.get("plot_id","")),""))
@@ -1456,7 +1500,10 @@ func _facility04_worker_jobs(site: BuildingState) -> Dictionary:
         if raw is Dictionary:
             var id := str(raw.get("worker_id",""))
             if not id.is_empty():
-                result[id] = _facility04_job_status(raw)
+                var status: String = _facility04_job_status(raw)
+                if site.building_type==BuildingSystem.TYPE_R24_FORGE and not AT13_BINDING.live_job(state,site,raw) and status.begins_with("Còn"):
+                    status = "Chờ thợ"
+                result[id] = status
             var mentor := str(raw.get("mentor_id",""))
             if not mentor.is_empty():
                 result[mentor] = "Truyền nghề"
@@ -1919,7 +1966,12 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation",8)
     card.add_child(row)
-    row.add_child(PREMIUM_MINE_PILOT.item_slot(id,52) if selected_building == SectMapPresentation.DEST_MINE else ITEM_ART.icon(id,48))
+    if selected_building==SectMapPresentation.DEST_MINE:
+        row.add_child(PREMIUM_MINE_PILOT.item_slot(id,52))
+    elif selected_building in [SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
+        _facility04_picture(row,_production_raster_texture(id),Vector2(42,42))
+    else:
+        row.add_child(ITEM_ART.icon(id,48))
     var labels := VBoxContainer.new()
     labels.custom_minimum_size.x = 72
     labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2126,6 +2178,25 @@ func _facility_dashboard_refresh() -> void:
     feedback.text = building_management_feedback
     feedback.tooltip_text = building_management_feedback
     feedback.add_theme_color_override("font_color",Color("24443a"))
+    if site != null and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
+        var event: Dictionary = _production_receipt_for_site(str(site.id))
+        if not event.is_empty():
+            var feedback_card := _facility_dash_card(column)
+            var frame: PanelContainer = feedback_card.get_parent() as PanelContainer
+            frame.name = "ProductionReceiptFeedback"
+            frame.tooltip_text = str(event.get("detail",""))
+            var row := HBoxContainer.new()
+            feedback_card.add_child(row)
+            _facility04_picture(row,SectProductionWorksiteCue.receipt_texture(event),Vector2(28,28))
+            var message := _facility_dash_label(row,str(event.get("detail",event.get("text",""))),13,Color("235b4d"))
+            message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            message.clip_text = true
+            message.tooltip_text = frame.tooltip_text
+            var lifetime: float = maxf(0.05,float(2600-Time.get_ticks_msec()+int(event.get("seen_msec",0)))/1000.0)
+            var receipt_fade: Tween = frame.create_tween()
+            receipt_fade.tween_interval(maxf(0.0,lifetime-0.25))
+            receipt_fade.tween_property(frame,"modulate:a",0.0,minf(0.25,lifetime))
+            receipt_fade.tween_callback(frame.hide)
     if site == null:
         _facility_dash_progress(column,"Chưa xây công trình","Mở Điều hành để xem điều kiện xây dựng.",0.0,false)
     else:
@@ -2171,12 +2242,12 @@ func _facility_dashboard_refresh() -> void:
             _facility_dash_recipe(column,site)
             _facility_dash_jobs(column,site,true)
         elif selected_building == SectMapPresentation.DEST_FORGE:
-            _facility04_forge_header(column,site)
             _facility_dash_jobs(column,site,true)
             _facility_dash_label(column,"KHO VẬT TƯ",16)
             var grid := _facility_dash_grid(column,4)
             for id in [&"thanh_thiet",&"linh_moc",&"tinh_lang_bi",&"yeu_dan"]:
                 _facility_dash_stock(grid,id)
+            _facility04_forge_header(column,site)
         if site.is_upgrading():
             var progress := 100.0*site.upgrade_progress/maxf(1.0,site.upgrade_required_work)
             _facility_dash_progress(column,"NÂNG CẤP  Lv%d › %d" % [site.level,site.upgrade_target_level],_upgrade_eta_text(site),progress,true)

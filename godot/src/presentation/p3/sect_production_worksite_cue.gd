@@ -3,7 +3,8 @@ extends Control
 
 # Small, read-only map badge. Never schedules work, mutates BuildingState,
 # pays wages, settles inventory, or infers the outcome of a growing crop.
-const CARD_SIZE := Vector2(202.0,110.0)
+const CARD_SIZE := Vector2(184.0,62.0)
+const SKIN = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const ART03_FLOW = preload("res://src/presentation/uiux/sect_worksite_fx_v1.gd")
 const INK := Color(0.16,0.14,0.11,1.0)
 const PAPER := Color(0.96,0.92,0.80,0.97)
@@ -21,11 +22,13 @@ var receipt_tween: Tween
 var delivery_item_label := "sản phẩm"
 var last_display_signature := ""
 var art03_flow: Control
+var status_icon: TextureRect
+var receipt_icon: TextureRect
 
 func _ready() -> void:
     size = CARD_SIZE
     custom_minimum_size = CARD_SIZE
-    mouse_filter = Control.MOUSE_FILTER_IGNORE
+    mouse_filter = Control.MOUSE_FILTER_PASS
 
     var background := Panel.new()
     background.name = "Background"
@@ -46,10 +49,18 @@ func _ready() -> void:
     art03_flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(art03_flow)
 
+    status_icon = TextureRect.new()
+    status_icon.position = Vector2(5,7)
+    status_icon.size = Vector2(27,27)
+    status_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    status_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    status_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(status_icon)
+
     heading = Label.new()
     heading.name = "WorksiteHeading"
-    heading.position = Vector2(8,4)
-    heading.size = Vector2(186,20)
+    heading.position = Vector2(36,3)
+    heading.size = Vector2(141,20)
     heading.add_theme_font_size_override("font_size",14)
     heading.add_theme_color_override("font_color",INK)
     heading.clip_text = true
@@ -65,11 +76,12 @@ func _ready() -> void:
     worker.clip_text = true
     worker.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(worker)
+    worker.hide()
 
     detail = Label.new()
     detail.name = "WorksiteDetail"
-    detail.position = Vector2(8,47)
-    detail.size = Vector2(186,20)
+    detail.position = Vector2(36,23)
+    detail.size = Vector2(141,20)
     detail.add_theme_font_size_override("font_size",13)
     detail.add_theme_color_override("font_color",INK)
     detail.clip_text = true
@@ -85,11 +97,12 @@ func _ready() -> void:
     received.clip_text = true
     received.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(received)
+    received.hide()
 
     progress = ProgressBar.new()
     progress.name = "WorksiteProgress"
-    progress.position = Vector2(8,95)
-    progress.size = Vector2(150,6)
+    progress.position = Vector2(7,49)
+    progress.size = Vector2(133,6)
     progress.max_value = 100.0
     progress.show_percentage = false
     progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,7 +118,7 @@ func _ready() -> void:
 
     percentage = Label.new()
     percentage.name = "WorksitePercentage"
-    percentage.position = Vector2(162,88)
+    percentage.position = Vector2(143,42)
     percentage.size = Vector2(36,20)
     percentage.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
     percentage.add_theme_font_size_override("font_size",13)
@@ -115,8 +128,8 @@ func _ready() -> void:
 
     receipt = Label.new()
     receipt.name = "WorksiteSettledReceipt"
-    receipt.position = Vector2(9,-27)
-    receipt.size = Vector2(190,24)
+    receipt.position = Vector2(29,-27)
+    receipt.size = Vector2(152,24)
     receipt.add_theme_font_size_override("font_size",13)
     receipt.add_theme_color_override("font_color",Color(0.08,0.31,0.21))
     receipt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -132,6 +145,18 @@ func _ready() -> void:
     receipt.mouse_filter = Control.MOUSE_FILTER_IGNORE
     receipt.visible = false
     add_child(receipt)
+    receipt_icon = TextureRect.new()
+    receipt_icon.position = Vector2(4,-27)
+    receipt_icon.size = Vector2(25,24)
+    receipt_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    receipt_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    receipt_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    receipt_icon.hide()
+    add_child(receipt_icon)
+
+static func receipt_texture(event: Dictionary) -> Texture2D:
+    var tex: Texture2D = SKIN.item(StringName(event.get("resource_id","")))
+    return tex if tex != null else SKIN.texture(str(event.get("icon","resources/cargo")))
 
 # Preserve exact quantities in the snapshot, panel and warehouse; compress
 # the tiny world badge ONLY when a value cannot fit at 1280x720.
@@ -164,7 +189,7 @@ func display(snapshot: Dictionary) -> void:
     if delivery_item_label.is_empty():
         delivery_item_label = "sản phẩm"
     var received_count := maxi(0,int(snapshot.get("received",0)))
-    var received_text := "Đã nhập: %s" % _map_quantity(received_count)
+    var received_text := "%s: %s" % [str(snapshot.get("received_label","Đã nhập")),_map_quantity(received_count)]
     var fraction := clampf(float(snapshot.get("progress",0.0)),0.0,100.0)
     var active := bool(snapshot.get("active",false))
     # A full timer is NOT a completed warehouse receipt.
@@ -177,12 +202,15 @@ func display(snapshot: Dictionary) -> void:
     last_display_signature = signature
     heading.text = title_text
     heading.tooltip_text = title_text
+    var icon_key: String = "resources/ore" if title_text.begins_with("Mỏ") else ("resources/spirit_wood" if title_text.begins_with("Linh Lâm") else ("resources/sword" if title_text.begins_with("Luyện Khí") else "resources/herb"))
+    status_icon.texture = SKIN.texture(icon_key)
+    tooltip_text = title_text+"\n"+worker_text+"\n"+detail_text+"\n"+str(snapshot.get("received_label","Đã nhập kho"))+": "+str(received_count)
     worker.text = worker_text
     worker.tooltip_text = worker_text
     detail.text = display_detail
     detail.tooltip_text = detail_text
     received.text = received_text
-    received.tooltip_text = "Đã nhập kho: %d" % received_count
+    received.tooltip_text = "%s: %d" % [str(snapshot.get("received_label","Đã nhập kho")),received_count]
     progress.value = fraction
     var fill := progress.get_theme_stylebox("fill") as StyleBoxFlat
     if fill != null:
@@ -197,20 +225,30 @@ func display(snapshot: Dictionary) -> void:
     percentage.tooltip_text = progress.tooltip_text
 
 func show_delivered(amount: int) -> void:
-    if amount <= 0:
+    if amount > 0:
+        show_receipt({"text":"+%d → Kho" % amount,"detail":"+%d đơn vị sản xuất đã nhập kho (tổng)" % amount,"icon":"resources/cargo","amount":amount})
+
+func show_receipt(event: Dictionary) -> void:
+    if event.is_empty():
         return
     if receipt_tween != null and receipt_tween.is_valid():
         receipt_tween.kill()
     if art03_flow != null:
         art03_flow.call("show_receipt_burst")
-    receipt.text = "+%d %s → Kho" % [amount,delivery_item_label]
-    receipt.tooltip_text = "+%d %s đã nhập kho" % [amount,delivery_item_label]
+    receipt.text = str(event.get("text","Đơn hoàn tất"))
+    receipt.tooltip_text = str(event.get("detail",receipt.text))
+    receipt_icon.texture = receipt_texture(event)
     receipt.visible = true
+    receipt_icon.visible = receipt_icon.texture != null
     receipt.modulate.a = 1.0
+    receipt_icon.modulate.a = 1.0
     receipt_tween = create_tween()
-    receipt_tween.tween_interval(2.3)
-    receipt_tween.tween_property(receipt,"modulate:a",0.0,0.5)
+    receipt_tween.tween_interval(1.9)
+    receipt_tween.tween_property(receipt,"modulate:a",0.0,0.4)
+    receipt_tween.parallel().tween_property(receipt_icon,"modulate:a",0.0,0.4)
     receipt_tween.tween_callback(func() -> void:
         if is_instance_valid(receipt):
             receipt.visible = false
+        if is_instance_valid(receipt_icon):
+            receipt_icon.visible = false
     )
