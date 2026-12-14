@@ -113,7 +113,7 @@ def tube(name,points,radii,mat,sides=7):
     o=bpy.data.objects.new(name,mesh);sc.collection.objects.link(o);o.data.materials.append(mat)
     return o
 def strand(name,fn,width,mat,n=48):
-    points=[fn(i/n) for i in range(n+1)];rad=[max(.0004,width*(sin(pi*i/n)**.45)) for i in range(n+1)]
+    points=[fn(i/n) for i in range(n+1)];rad=[max(.0004,width*(max(0.,sin(pi*i/n))**.45)) for i in range(n+1)]
     return tube(name,points,rad,mat)
 def visible_only(objs,f):
     for o in objs:
@@ -161,7 +161,7 @@ for k in range(18):
     def pos(u,v,shell=0):
         # Folded curved shell: depth varies across the actual 3D swept surface.
         # Tight at grip; opens mid-stroke; sharp tip, irregular trailing silhouette.
-        envelope=sin(pi*u)**.62
+        envelope=max(0.,sin(pi*u))**.62
         a=theta+v*trail*(.38+.62*envelope)
         x=.045+(length-.045)*u-.25*v*envelope
         y=.46*envelope*sin(a*1.66)+.045*envelope*sin(7*u+4*v+theta)+shell*.045*envelope
