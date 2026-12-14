@@ -129,7 +129,11 @@ def mesh(name,vertices,faces,m):
 # An OPEN-only solid stone ramp connects the exact CI291 approach endpoint
 # to the original threshold. A flat entry lip prevents the first foot ring
 # from straddling a gap. No original exterior is replaced in CLOSED.
-# CI469: all five entry routes hit the original threshold bevel at\n# y=-89.1526316. Extend the ramp over the bevel by 0.75 m, keeping\n# the landing slightly above the original floor to avoid coincident faces.\n# Preserve the CI291 entry, original CLOSED geometry and every probe limit.\nsections=[(-91.18,.880),(-90.825,.880),(-89.40,FLOOR+.025),(-88.65,FLOOR+.025)]
+# CI469: all five entry routes hit the original threshold bevel at
+# y=-89.1526316. Extend the ramp over the bevel by 0.75 m, keeping
+# the landing slightly above the original floor to avoid coincident faces.
+# Preserve the CI291 entry, original CLOSED geometry and every probe limit.
+sections=[(-91.18,.880),(-90.825,.880),(-89.40,FLOOR+.025),(-88.65,FLOOR+.025)]
 verts=[]
 for y,z in sections:verts += [(141.45,y,.79),(144.55,y,.79),(141.45,y,z),(144.55,y,z)]
 end=(len(sections)-1)*4
