@@ -24,23 +24,41 @@ python3 "$lab/author.py" "$jade" "$out/source" | tee "$out/logs/author.log"
 for layer in L01 L02 L03 L04 L05 L06; do
   mat="$out/source/$layer/Materials/Energy.efkmat"
   cp "$mat" "$cache/$layer.before"
-  (
-    cd "$tool"
-    ./EffekseerMaterialEditor "$mat" > "$out/logs/$layer-editor.log" 2>&1 &
-    pid=$!
-    trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
-    wid=$(timeout 25 xdotool search --sync --onlyvisible --pid "$pid" | tail -1 || true)
-    if [[ -z "$wid" ]]; then wid=$(timeout 20 xdotool search --sync --onlyvisible --name 'Effekseer' | tail -1); fi
-    sleep 2
-    xdotool windowfocus --sync "$wid"
-    for attempt in 1 2 3; do
-      xdotool key --clearmodifiers ctrl+s
-      sleep 2
-      if python3 "$lab/check_material.py" "$mat" "$cache/$layer.before" >> "$out/logs/material-saves.log" 2>&1; then break; fi
-    done
-    python3 "$lab/check_material.py" "$mat" "$cache/$layer.before" | tee -a "$out/logs/material-saves.log"
-    import -window "$wid" "$out/editor/$layer.png" || true
-  )
+  saved=0
+  # The GUI occasionally misses Ctrl+S during startup. Retry a clean editor
+  # process, rather than bypassing the compiled material proof.
+  for launch in 1 2 3; do
+    cp "$cache/$layer.before" "$mat"
+    if (
+      cd "$tool" || exit 1
+      ./EffekseerMaterialEditor "$mat" > "$out/logs/$layer-editor-$launch.log" 2>&1 &
+      pid=$!
+      trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+      wid=$(timeout 25 xdotool search --sync --onlyvisible --pid "$pid" | tail -1 || true)
+      if [[ -z "$wid" ]]; then
+        wid=$(timeout 20 xdotool search --sync --onlyvisible --name 'Effekseer' | tail -1 || true)
+      fi
+      [[ -n "$wid" ]] || exit 1
+      sleep 4
+      for attempt in 1 2 3 4; do
+        xdotool windowfocus --sync "$wid" || exit 1
+        xdotool key --clearmodifiers ctrl+s || exit 1
+        sleep 3
+        if python3 "$lab/check_material.py" "$mat" "$cache/$layer.before" >> "$out/logs/material-saves.log" 2>&1; then
+          import -window "$wid" "$out/editor/$layer.png" || true
+          exit 0
+        fi
+      done
+      import -window "$wid" "$out/editor/$layer-failed-$launch.png" || true
+      exit 1
+    ); then
+      saved=1
+      break
+    fi
+    echo "MATERIAL_EDITOR_RETRY $layer launch=$launch" | tee -a "$out/logs/material-saves.log"
+  done
+  [[ "$saved" -eq 1 ]] || { echo "Material Editor failed all launches for $layer"; exit 1; }
+  python3 "$lab/check_material.py" "$mat" "$cache/$layer.before" | tee -a "$out/logs/material-saves.log"
 done
 for name in E01_L01 E01_L02 E01_L03 E01_L04 E01_L05 E01_L06 E01_COMPOSITE; do
   (cd "$tool"; ./Effekseer -cui -in "$out/source/$name.efkproj" -o "$out/source/$name.efkefc" -e "$out/source/$name.efk") > "$out/logs/$name-export.log" 2>&1
