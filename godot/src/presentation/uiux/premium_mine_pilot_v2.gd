@@ -242,7 +242,8 @@ func _draw() -> void:
             draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
             if physical_room and str(physical_bindings[id].get("facing",""))=="left":
                 draw_set_transform(shift+Vector2(2.0*foot.x*zoom_value,0),0.0,Vector2(-zoom_value,zoom_value))
-            draw_texture_rect_region(_work_texture,Rect2(foot-pivot,Vector2.ONE*extent),MOTION.source_rect(current))
+            var work_art:=MOTION.ore_work_texture(_work_texture,str(_active_rows[id]["resource_id"])) if physical_room else _work_texture
+            draw_texture_rect_region(work_art,Rect2(foot-pivot,Vector2.ONE*extent),MOTION.source_rect(current))
             draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
             if detailed:
                 var font:=get_theme_default_font()
@@ -253,4 +254,14 @@ func _draw() -> void:
                 draw_rect(tag,Color("c7ab6c"),false,0.7)
                 draw_string(font,tag.position+Vector2(6,13),name,HORIZONTAL_ALIGNMENT_LEFT,text_width-12.0,12,Color("f2e8d0"))
     draw_set_transform(Vector2.ZERO)
+    if physical_room:
+        # Control clips its entire size, including the reserved caption
+        # strip. Mask only the area outside the actual camera viewport.
+        var panel_fill:=Color("0c2827")
+        if area.position.x>0.0:
+            draw_rect(Rect2(Vector2.ZERO,Vector2(area.position.x,size.y)),panel_fill)
+        if area.end.x<size.x:
+            draw_rect(Rect2(Vector2(area.end.x,0),Vector2(size.x-area.end.x,size.y)),panel_fill)
+        if area.end.y<size.y:
+            draw_rect(Rect2(Vector2(0,area.end.y),Vector2(size.x,size.y-area.end.y)),panel_fill)
     draw_rect(area,Color("c5a261"),false,1.0)

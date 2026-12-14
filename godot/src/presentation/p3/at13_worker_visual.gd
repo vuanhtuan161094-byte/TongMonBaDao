@@ -24,6 +24,7 @@ var field_job_id := ""
 var mine_job_id := ""
 var field_face_left := false
 var mine_face_left := false
+var mine_r61_ore := ""
 var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
 
@@ -82,6 +83,7 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
         frame=MINE_MOTION.frame_for_job(mine_job_id,Time.get_ticks_msec())
     field_face_left=bool(row.get("field_face_left",false))
     mine_face_left=bool(row.get("mine_face_left",false))
+    mine_r61_ore=str(row.get("mine_r61_ore",""))
     if not field_profile.is_empty():
         frame=FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec())
     job = next_job
@@ -157,6 +159,8 @@ func _draw() -> void:
     elif key == "idle":
         source.position = Vector2(dir*CELL,0)
     var body := texture_for(job,key)
+    if job=="01_khai_khoang" and key=="work" and not mine_r61_ore.is_empty():
+        body=MINE_MOTION.ore_work_texture(body,mine_r61_ore)
     var candidate: Texture2D=null
     if mode=="work" and not field_profile.is_empty():
         candidate=FIELD_MOTION.body_candidate_texture(field_profile)

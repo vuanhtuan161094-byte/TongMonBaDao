@@ -1095,6 +1095,25 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var require_r61:=OS.get_environment("TMB_MINING_R61_RUNTIME")=="1"
     if require_r61 and (not bool(evidence.get("physical_room",false)) or worker_id not in evidence.get("physical_bound_ids",[])):
         return _fail("CI450 actual paid worker not bound to physical room.")
+    if require_r61:
+        var motion=preload("res://src/presentation/uiux/mining_work_motion.gd")
+        var worker_art=preload("res://src/presentation/p3/at13_worker_visual.gd")
+        var atlas: Texture2D=worker_art.texture_for("01_khai_khoang","work")
+        if atlas==null:
+            return _fail("KK original work atlas missing.")
+        var original_bytes: PackedByteArray=atlas.get_image().get_data()
+        for ore in motion.ORE_PALETTE:
+            var variant: Texture2D=motion.ore_work_texture(atlas,ore)
+            if variant==null or variant==atlas or variant.get_size()!=atlas.get_size() or motion.ore_work_texture(atlas,ore)!=variant:
+                return _fail("KK ore-specific sprite cache invalid "+str(ore))
+        if atlas.get_image().get_data()!=original_bytes or motion.ore_work_texture(atlas,"huyen_thiet")!=atlas:
+            return _fail("KK original sprite atlas changed.")
+        var worker_card:=room.find_child("MiningRoomWorker_"+worker_id,true,false) as Button
+        if worker_card==null:
+            return _fail("KK worker card missing.")
+        var bars:=worker_card.find_children("*","ProgressBar",true,false)
+        if bars.size()!=1 or not worker_card.get_global_rect().encloses((bars[0] as ProgressBar).get_global_rect()):
+            return _fail("KK progress bar exceeds worker card.")
     if not await _capture(out.path_join("01_mine_room.png")):
         return false
     var zoom:=room.find_child("MiningRoomZoom",true,false) as Button
@@ -1114,7 +1133,17 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
         var frame_no:=int(proof.get("frames",{}).get(worker_id,-1))
         if frame_no<0 or frame_no>7 or frame_no in seen_room:
             continue
-        if root.get_texture().get_image().save_png(out.path_join("room_frame_%02d.png"%frame_no))!=OK:
+        var room_image:=root.get_texture().get_image()
+        if require_r61:
+            var area: Rect2=canvas.call("_room_rect")
+            var screen_pt:=Vector2i(canvas.get_global_transform_with_canvas()*Vector2(canvas.size.x-12.0,area.end.y+12.0))
+            if not Rect2i(Vector2i.ZERO,room_image.get_size()).has_point(screen_pt):
+                return _fail("KK room caption sample outside capture.")
+            var sampled:=room_image.get_pixelv(screen_pt)
+            var expected:=Color("0c2827")
+            if absf(sampled.r-expected.r)>0.025 or absf(sampled.g-expected.g)>0.025 or absf(sampled.b-expected.b)>0.025:
+                return _fail("KK zoom art leaks into caption band.")
+        if room_image.save_png(out.path_join("room_frame_%02d.png"%frame_no))!=OK:
             return _fail("KK room frame save failed.")
         seen_room.append(frame_no)
     if seen_room.size()!=8:
@@ -1146,6 +1175,8 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var visual:=actor.get_node_or_null("AT13WorkerVisual")
     if visual==null or str(visual.get("mine_job_id"))!=job_id:
         return _fail("KK native actor lost exact paid animation identity.")
+    if require_r61 and str(visual.get("mine_r61_ore"))!=str(job["resource_id"]):
+        return _fail("KK MAP01 sprite ore mismatch.")
     var seen_map: Array[int]=[]
     deadline=Time.get_ticks_msec()+12000
     while seen_map.size()<8 and Time.get_ticks_msec()<deadline:
@@ -1162,7 +1193,7 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var receipt:=FileAccess.open(out.path_join("mining_living_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("KK receipt missing.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"CI450 registered high-density interior" if require_r61 else "PA01 illustrative floor stations","physical_map":"CI450 primary mine exact sampled route" if require_r61 else "existing certified R1 source slot","mining_r61":require_r61,"station":mine_binding.get("station",""),"station_ore":mine_binding.get("ore_appearance",""),"paid_timer_delivery":"existing V3 direct warehouse settlement; no invented haul"}, "  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"CI450 registered high-density interior" if require_r61 else "PA01 illustrative floor stations","physical_map":"CI450 primary mine exact sampled route" if require_r61 else "existing certified R1 source slot","mining_r61":require_r61,"station":mine_binding.get("station",""),"station_ore":mine_binding.get("ore_appearance",""),"paid_timer_delivery":"existing V3 direct warehouse settlement; no invented haul","ore_palette_cache_checked":require_r61,"room_crop_checked":require_r61,"worker_progress_bounds_checked":require_r61}, "  "))
     receipt.close()
     print("KK LIVING MINING PAID MAP AND ROOM PASS ",worker_id," ",job_id)
     return true

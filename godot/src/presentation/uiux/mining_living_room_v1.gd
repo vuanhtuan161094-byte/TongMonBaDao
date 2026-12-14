@@ -152,7 +152,7 @@ func _rebuild() -> void:
         button.add_child(icon)
         var label:=Label.new()
         label.position=Vector2(68,7)
-        label.size=Vector2(290,60)
+        label.size=Vector2(290,48)
         label.clip_text=true
         label.mouse_filter=Control.MOUSE_FILTER_IGNORE
         label.add_theme_font_size_override("font_size",16)
@@ -160,8 +160,8 @@ func _rebuild() -> void:
         label.text="%s\n%s ×%s  ·  còn %d phút"%[str(row["name"]),ResourceRegistry.new().display_name(StringName(row["resource_id"])),str(row["amount"]),int(row["remaining"])]
         button.add_child(label)
         var progress:=ProgressBar.new()
-        progress.position=Vector2(68,65)
-        progress.size=Vector2(288,9)
+        progress.position=Vector2(68,55)
+        progress.size=Vector2(288,12)
         progress.max_value=1.0
         progress.value=float(row["progress"])
         progress.show_percentage=false
