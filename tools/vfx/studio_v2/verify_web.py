@@ -13,7 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('url', help='HTTP root of the local --studio export')
 ap.add_argument('out',type=Path)
 ap.add_argument('--samples',type=int,default=120)
-ap.add_argument('--mode',choices=['measure','check'],required=True)
+ap.add_argument('--mode',choices=['measure','check','components'],required=True)
 args = ap.parse_args()
 out=args.out
 out.mkdir(exist_ok=True,parents=True)
@@ -187,6 +187,15 @@ def check():
         assert snap['history']==0
         result['replay'].append([snap['nodes'],snap['objects'],snap['history']])
     assert len(set(r[0] for r in result['replay']))==1
+    start_video()
+    for cfg,ms in [(settings(zoom=5),1800),(settings(zoom=5,wire=True,speed=.25),3300),
+                   (settings(bright=True),1700),(settings(factory=True,scene='moving',wire=True),1800),
+                   (settings(factory=True,scene='multi',speed=.25),3400),(settings(factory=True,scene='miss'),1700)]:
+        command(settings=cfg,time=0,play=True)
+        page.wait_for_timeout(ms)
+    end_video()
+
+def start_video():
     frame.evaluate("""()=>{
         window.parts=[]
         window.rec=new MediaRecorder(document.querySelector('canvas').captureStream(60),
@@ -194,11 +203,8 @@ def check():
         rec.ondataavailable=e=>parts.push(e.data)
         rec.start()
     }""")
-    for cfg,ms in [(settings(zoom=5),1800),(settings(zoom=5,wire=True,speed=.25),3300),
-                   (settings(bright=True),1700),(settings(factory=True,scene='moving',wire=True),1800),
-                   (settings(factory=True,scene='multi',speed=.25),3400),(settings(factory=True,scene='miss'),1700)]:
-        command(settings=cfg,time=0,play=True)
-        page.wait_for_timeout(ms)
+
+def end_video():
     data=frame.evaluate("""()=>new Promise(resolve=>{
         rec.onstop=()=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1])
         r.readAsDataURL(new Blob(parts));rec.stream.getTracks().forEach(t=>t.stop())}
@@ -208,6 +214,89 @@ def check():
                     '-pix_fmt','yuv420p','-fps_mode','vfr','-movflags','faststart',str(out/'review.mp4')],
                    input=base64.b64decode(data),check=True)
 
+def components():
+    page.select_option('#fixture',index=2)
+    frame.wait_for_function('f01.live===37')
+    start=state()
+    result['device']=frame.evaluate("""()=>{
+        const gl=document.querySelector('canvas').getContext('webgl2')
+        return [gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
+                gl.drawingBufferWidth,gl.drawingBufferHeight]
+    }""")
+    page.screenshot(path=str(out/'studio.png'),full_page=True)
+    with page.expect_download() as info:
+        page.click('#writeMix')
+    info.value.save_as(out/'mix.json')
+    page.click('#append')
+    frame.wait_for_function('f01.tracks===9')
+    page.set_input_files('#mixFile',out/'mix.json')
+    frame.wait_for_function('f01.tracks===8')
+    with page.expect_download() as info:
+        page.click('#writeMix')
+    assert json.loads(info.value.path().read_text())==json.loads((out/'mix.json').read_text())
+    result['roundtrip']=True
+    result['gates']=[]
+    for scene,t,live in [('mid',.599,1),('mid',.78,37),('miss',.78,0),('outside',.78,0),('mid',2,0)]:
+        page.select_option('#scene',scene)
+        frame.wait_for_function('!f01.command')
+        command(time=t,play=False)
+        s=state()
+        result['gates'].append([scene,t,s['live'],s['tracks'],s['nodes']])
+        assert s['live']==live and s['trace']==start['trace'],result
+    command(time=0,play=True)
+    data=frame.evaluate("""limit=>new Promise(resolve=>{
+        let values=[],prev=0,last=0
+        function collect(){
+            if(last!==f01.stamp){
+                let now=performance.now()
+                if(prev)values.push([now-prev,f01.nodes,f01.objects,f01.draws,f01.live])
+                prev=now;last=f01.stamp
+            }
+            if(values.length===limit)resolve(values)
+            else requestAnimationFrame(collect)
+        }
+        requestAnimationFrame(collect)
+    })""",args.samples)
+    ms=sorted(d[0] for d in data)
+    result['playback']=dict(fps=round(1000/statistics.mean(ms),2),samples=len(ms),
+        peak_draws=max(d[3] for d in data),nodes=sorted(set(d[1] for d in data)),
+        peak_objects=max(d[2] for d in data),peak_active=max(d[4] for d in data),
+        **{'p'+str(q):round(ms[math.ceil(len(ms)*q/100)-1],2) for q in (50,95,99)})
+    persist()
+    result['previews']=[]
+    start_video()
+    keys=page.locator('#part option').evaluate_all('os=>os.map(o=>o.value)')
+    for key in keys:
+        page.evaluate("""key=>{
+          document.querySelector('#part').value=key
+          document.querySelector('#solo').click()
+          document.querySelector('#again').click()
+        }""",key)
+        frame.wait_for_function('!f01.command && f01.time>.26 && f01.live>0')
+        result['previews'].append([key,state()['live']])
+        frame.wait_for_function('f01.time>1.48')
+    page.click('#demo')
+    page.click('#again')
+    page.wait_for_timeout(4200)
+    page.check('#bright')
+    page.select_option('#speed',index=2)
+    page.click('#again')
+    page.wait_for_timeout(5600)
+    page.select_option('#zoom',index=1)
+    command(time=.78,play=False)
+    page.screenshot(path=str(out/'zoom.png'))
+    page.wait_for_timeout(500)
+    end_video()
+    page.select_option('#fixture',index=0)
+    frame.wait_for_function('!f01.command && f01.poolSize===0')
+    page.wait_for_timeout(500)
+    result['exit_nodes']=state()['nodes']
+    assert result['exit_nodes']<=start['nodes']-start['poolSize']
+    assert len(result['previews'])==len(keys)>=18
+    assert state()['trace']==start['trace']
+
+if args.mode=='components':
+    components()
 if args.mode=='check':
     check()
 persist()
