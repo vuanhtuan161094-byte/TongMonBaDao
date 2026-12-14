@@ -1,0 +1,38 @@
+name: F01 Human True 3D Source
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/f01-human-true3d.yml'
+      - 'tools/vfx/studio_v2/sword_production/f01_true3d/build_blender.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Render original 3D source and save editable animation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/f01_true3d"
+          blender -b -t 4 --python-exit-code 1 --python tools/vfx/studio_v2/sword_production/f01_true3d/build_blender.py -- "$RUNNER_TEMP/f01_true3d" 2>&1 | tee "$RUNNER_TEMP/f01_true3d/blender.log"
+          grep 'F01_3D_DONE 38' "$RUNNER_TEMP/f01_true3d/blender.log"
+          test -s "$RUNNER_TEMP/f01_true3d/F01_True3D_Master.blend"
+          test "$(find "$RUNNER_TEMP/f01_true3d" -maxdepth 1 -name '*.png' | wc -l)" -eq 38
+      - name: Preserve actual source
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f01-true3d-source-${{ github.sha }}
+          path: ${{ runner.temp }}/f01_true3d/
+          if-no-files-found: error
+          retention-days: 7
