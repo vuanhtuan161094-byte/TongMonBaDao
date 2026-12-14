@@ -264,7 +264,7 @@ func _render() -> void:
         if ranked.enabled(boss_actor):
             var remaining := float(boss_actor.get("pvf04_stagger_until",-1.0))-battle.now
             if boss_id.is_empty():
-                var empowered := bool(boss_actor.get("pvf04_phase_pending",false)) or not boss_actor.get("pvf04_once",{}).is_empty()
+                var empowered: bool = bool(boss_actor.get("pvf04_phase_pending",false)) or not bool(boss_actor.get("pvf04_once",{}).is_empty())
                 _boss_state.text = "HP %.0f / %.0f · %s" % [_boss_hp.value,_boss_hp.max_value,"Cường hóa" if empowered else "Thường"]
             if remaining>0.0:
                 _boss_state.text += " · Phá thế %.1fs"%remaining

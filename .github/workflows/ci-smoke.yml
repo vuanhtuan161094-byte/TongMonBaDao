@@ -1076,12 +1076,12 @@ jobs:
         run: |
           set -euo pipefail
           blender -b "$RUNNER_TEMP/forge-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_forge_physical_b2.py -- godot/art/map01/imperial_native/living "$RUNNER_TEMP/forge-ci291/imperial-evaluated-routes.json" "$RUNNER_TEMP/forge-b2-source"
-      - name: Reuse exact CI472 geometry-approved B2 source for runtime-only acceptance
+      - name: Reuse exact CI487 FA01-08-R2 geometry-approved B2 source for runtime-only acceptance
         if: ${{ contains(github.event.head_commit.message, '[forge-runtime]') && !contains(github.event.head_commit.message, '[forge-physical]') }}
         uses: actions/download-artifact@v4
         with:
-          name: forge-b2-physical-source-239589082378d556e4d63f72b6c2a2fc8233e9cc
-          run-id: 49219078237
+          name: forge-b2-physical-source-0bfbc91fea58a72e380340f5cd2ee108f82a1ac0
+          run-id: 49240049458
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/forge-b2-source
       - uses: actions/upload-artifact@v4
@@ -1124,7 +1124,7 @@ jobs:
           /usr/bin/python3 tools/art/original_world_factory/stage_mining_r61_runtime.py --source "$RUNNER_TEMP/forge-ci450" --native "$NATIVE"
           RECEIPT_SHA=$(sha256sum "$RUNNER_TEMP/forge-b2-source/forge_physical_receipt.json" | cut -d' ' -f1)
           if [[ "${{ contains(github.event.head_commit.message, '[forge-runtime]') && !contains(github.event.head_commit.message, '[forge-physical]') }}" == "true" ]]; then
-            test "$RECEIPT_SHA" = "dd45250b2ed769aa05b822ac5ec9bdbb7150bff864106e4ff498743e81aaf4ee"
+            test "$RECEIPT_SHA" = "3ca916339b673caecc73d92e393de31839d35c2ddef382b0aa0aa2f71d235194"
           fi
           /usr/bin/python3 tools/art/original_world_factory/stage_forge_physical_b2.py --source "$RUNNER_TEMP/forge-b2-source" --native "$NATIVE" --receipt-sha "$RECEIPT_SHA"
           bash tools/ui/stage_facility_fonts.sh
@@ -1150,12 +1150,10 @@ jobs:
             test -s "$OUT/${leg}_02.png"
             ffmpeg -hide_banner -loglevel error -framerate 3 -start_number 1 -i "$OUT/${leg}_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/${leg}_sampled.mp4"
           done
-          if [[ "${{ contains(github.event.head_commit.message, '[forge-physical]') }}" == "true" ]]; then
-            for activity in material study craft enhance tool; do
-              test -s "$OUT/art_${activity}_06.png"
-              ffmpeg -hide_banner -loglevel error -framerate 5 -start_number 1 -i "$OUT/art_${activity}_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/art_${activity}_240_sampled.mp4"
-            done
-          fi
+          for activity in material study craft enhance tool; do
+            test -s "$OUT/art_${activity}_06.png"
+            ffmpeg -hide_banner -loglevel error -framerate 5 -start_number 1 -i "$OUT/art_${activity}_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/art_${activity}_240_sampled.mp4"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
