@@ -1,0 +1,42 @@
+{
+  "provenance": "Original TMB F01. Authored UV fields, no sampled concept pixels.",
+  "license": "Project-owned original masks. No external asset licence required.",
+  "source": "tools/vfx/studio_v2/sword_production/sharp_masks.py",
+  "files": {
+    "shape.png": {
+      "size": [
+        1024,
+        512
+      ],
+      "sha256": "8d8be1daf1c70064e8ccf20dc0c2c8cb3f7fc5260d7f1b63e4c0a38b02ec6004"
+    },
+    "flow.png": {
+      "size": [
+        512,
+        256
+      ],
+      "sha256": "adfa2e627930b8e6e5556ade297c86d864bda90c21de4b5197647dcc18a70c6e"
+    },
+    "erosion.png": {
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "c20b52cbfbb3836d34fc5a9d22c213b3283406f6538dcdaf5b6426286fefa10a"
+    },
+    "spark.png": {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "9d25b3bfcf229ad6e242217ed262834b41b588601554f7aa0509779ca086e380"
+    },
+    "halo.png": {
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "0e25074965767a4c9063a9f5c464b8d58bbbc796442b02d073d09f7b2e512df3"
+    }
+  }
+}
