@@ -1,0 +1,571 @@
+{
+  "schema": "tmb.sword.bc01.art.source.v1",
+  "ownerScope": "TOTAL SWORD ART PRODUCTION C",
+  "master": "6b561ec299b0191014ace0a0aa869574e2001bed",
+  "writeParent": "eac0be3d622ab3cc777333be42e77702491bdff4",
+  "status": "PARTIAL_SOURCE_PRODUCTION__NOT_G3_APPROVED",
+  "runtime": false,
+  "saveChange": false,
+  "gameplayChange": false,
+  "oneStudio": true,
+  "sourceArt": "source only; no native asset import",
+  "selected": [
+    "E",
+    "F01",
+    "P02",
+    "F03",
+    "P04",
+    "F05",
+    "F06",
+    "F07",
+    "P07",
+    "F08",
+    "P09",
+    "F10"
+  ],
+  "artLibrary": [
+    {
+      "id": "K01",
+      "name": "Bạch Kim Linh Kiếm",
+      "status": "BLOCKED_EXACT_APPROVED_SOURCE_NOT_IN_REPO",
+      "notes": "Do not replace existing held sword; R2 binary not verified in GitHub or Library."
+    },
+    {
+      "id": "K02",
+      "name": "Huyền Thủy",
+      "status": "PAINTED_R1_SOURCE_CANDIDATE",
+      "notes": "Detached blade crop; no inventory swap."
+    },
+    {
+      "id": "K03",
+      "name": "Xích Viêm",
+      "status": "REWORK_REQUIRED",
+      "notes": "Fire coat must be independently authored, R0 too rigid; no water recolor."
+    },
+    {
+      "id": "K04",
+      "name": "Huyền Thổ Trọng Kiếm",
+      "status": "REWORK_REQUIRED",
+      "notes": "Heavy earth guard overlay, not weapon swap; R0 geometric."
+    },
+    {
+      "id": "K05",
+      "name": "Thiên Đạo triệu kiếm",
+      "status": "PAINTED_R1_SOURCE_CANDIDATE",
+      "notes": "Source-derived silver blade silhouette, not a final celestial master."
+    },
+    {
+      "id": "K06",
+      "name": "Vô Ảnh",
+      "status": "MATERIAL_STUDY_ONLY",
+      "notes": "Afterimage material, not separate blade or actor; P09 native stationary actor binding pending."
+    }
+  ],
+  "ritualLibrary": [
+    {
+      "id": "PT01",
+      "name": "Thái Cực Tứ Kiếm",
+      "status": "REWORK_REQUIRED; existing RIT01 R2 local candidate preserved"
+    },
+    {
+      "id": "PT02",
+      "name": "Huyền Thủy Ngự Kiếm",
+      "status": "PAINTED_R1_WATER_VOLUME_STUDY; not a final ritual"
+    },
+    {
+      "id": "PT03",
+      "name": "Liệt Diễm Phần Thiên",
+      "status": "REWORK_REQUIRED"
+    },
+    {
+      "id": "PT04",
+      "name": "Huyền Hoàng Trấn Sơn",
+      "status": "REWORK_REQUIRED"
+    },
+    {
+      "id": "PT05",
+      "name": "Vạn Kiếm Thiên Đồ",
+      "status": "REWORK_REQUIRED; formation study separate"
+    },
+    {
+      "id": "PT06",
+      "name": "Ngũ Hành Thiên Luân",
+      "status": "OUT_OF_SCOPE; true multi-element only"
+    }
+  ],
+  "moduleRegistry": [
+    {
+      "id": "CHG01",
+      "status": "HOLD",
+      "anchor": "actual hand/blade; no dependency",
+      "events": [
+        "approved preparation only"
+      ]
+    },
+    {
+      "id": "RIT01",
+      "status": "SOURCE_STUDIES_ONLY",
+      "anchor": "appropriate ground or local plane",
+      "events": [
+        "optional real arm/ritual",
+        "end"
+      ]
+    },
+    {
+      "id": "ATK01",
+      "status": "SOURCE_STUDIES_ONLY",
+      "anchor": "approved actor and blade; actual committed geometry",
+      "events": [
+        "paid attack release",
+        "actual sweep",
+        "end"
+      ]
+    },
+    {
+      "id": "PRJ",
+      "status": "SOURCE_STUDIES_ONLY",
+      "anchor": "actual projectile origin and trajectory",
+      "events": [
+        "lawful release",
+        "move",
+        "actual contact/expiry"
+      ]
+    },
+    {
+      "id": "IMP01",
+      "status": "EXISTING_R4_ISOLATED_OWNER_ACCEPTED; NO REPLACEMENT",
+      "anchor": "actual target contact",
+      "events": [
+        "positive admitted contact",
+        "actual status if any"
+      ]
+    },
+    {
+      "id": "TER",
+      "status": "N_A_DEFAULT; NO NEW TERRAIN",
+      "anchor": "actual terrain event only",
+      "events": [
+        "authorized actual terrain"
+      ]
+    },
+    {
+      "id": "AFT",
+      "status": "SOURCE_STUDIES_ONLY",
+      "anchor": "original effect/path/actor",
+      "events": [
+        "actual finish",
+        "cosmetic decay"
+      ]
+    },
+    {
+      "id": "COM01",
+      "status": "HOLD_NATIVE_COMPOSITION",
+      "anchor": "lawful root receipts",
+      "events": [
+        "review only"
+      ]
+    }
+  ],
+  "material": {
+    "mask": "R=body weight, G=local core weight, B=accent/saturation weight, A=source alpha (derived from painted luminance for R1, not independent authored layer)",
+    "palette": {
+      "Kim": [
+        "#485768",
+        "#AFC3D5",
+        "#F9F9F2",
+        "#D8B67C"
+      ],
+      "Moc": [
+        "#174A3A",
+        "#329B71",
+        "#83D9A5",
+        "#E3FFEB"
+      ],
+      "Thuy": [
+        "#163D72",
+        "#307FC5",
+        "#71DAF2",
+        "#EFFCFF"
+      ],
+      "Hoa": [
+        "#711D26",
+        "#E43D25",
+        "#FFA348",
+        "#FFF0CF"
+      ],
+      "Tho": [
+        "#493A2D",
+        "#996B37",
+        "#D1A35E",
+        "#F9E2B1"
+      ],
+      "Loi": [
+        "#38216E",
+        "#7255CC",
+        "#BDB1FF",
+        "#F6F0FF"
+      ]
+    },
+    "blend": "MIX volume, optional localized ADD emission separately; shader source candidate not native verified"
+  },
+  "drafts": [
+    {
+      "path": "review_rejected_r0/sword_library.png",
+      "sha": "25a82b7bc18586d607c5d6e5dda6efaeb9cdbcb1",
+      "width": 768,
+      "height": 320,
+      "bytes": 86364,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/sword_library_mask.png",
+      "sha": "5aa20e9fab9d6391290e8081702bcaa87fee34a7",
+      "width": 768,
+      "height": 320,
+      "bytes": 68749,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/ritual_library.png",
+      "sha": "6788277dfc9e0a4df1328657865eb3b83fcac385",
+      "width": 768,
+      "height": 512,
+      "bytes": 198183,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/ritual_library_mask.png",
+      "sha": "ab457b182721213cd71123e2da55fbc96c8c7ecb",
+      "width": 768,
+      "height": 512,
+      "bytes": 175724,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/modules_1.png",
+      "sha": "9ab27fb5c70a06f8237d987beab274e7ce2541ad",
+      "width": 576,
+      "height": 768,
+      "bytes": 107201,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/modules_1_mask.png",
+      "sha": "895eb14fa997e3be57f1d2af58f209c2c18fe37f",
+      "width": 576,
+      "height": 768,
+      "bytes": 100807,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/modules_2.png",
+      "sha": "c2a730027d7b3ef801feb09e31dc6f7e32af0c44",
+      "width": 576,
+      "height": 768,
+      "bytes": 111804,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/modules_2_mask.png",
+      "sha": "d981c381c171582015fae6aa83bcf7b098bc09d9",
+      "width": 576,
+      "height": 768,
+      "bytes": 105100,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/modules_3.png",
+      "sha": "f2761394825a968797f6a0fddc7d121e037e04da",
+      "width": 576,
+      "height": 768,
+      "bytes": 124005,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    },
+    {
+      "path": "review_rejected_r0/modules_3_mask.png",
+      "sha": "2f075eccce6efeb32154c7e525cce19300a10cbc",
+      "width": 576,
+      "height": 768,
+      "bytes": 114351,
+      "status": "REJECTED_STATIC_RASTER_STUDY_DO_NOT_IMPORT"
+    }
+  ],
+  "painted": [
+    {
+      "path": "painted_r1/painted_module_studies.png",
+      "sha": "2cf6be32da18c7131c56c43ab2226ef48aae8986",
+      "width": 768,
+      "height": 768,
+      "bytes": 462973,
+      "status": "SOURCE_STUDY_NOT_G3_APPROVED"
+    },
+    {
+      "path": "painted_r1/painted_module_studies_mask.png",
+      "sha": "d89a1d16bf9b6489ac06d0fff838cbf62a09a0b7",
+      "width": 768,
+      "height": 768,
+      "bytes": 353081,
+      "status": "SOURCE_STUDY_NOT_G3_APPROVED"
+    },
+    {
+      "path": "painted_r1/K02_K05_K06_painted_sources.png",
+      "sha": "68de16c003fa5736211989e00aac3127a91acba6",
+      "width": 768,
+      "height": 256,
+      "bytes": 44193,
+      "status": "SOURCE_STUDY_NOT_G3_APPROVED"
+    },
+    {
+      "path": "painted_r1/F10_9_18_36_formation_study.png",
+      "sha": "8508292553227c10c2cdb72c994bf9665a65080d",
+      "width": 1152,
+      "height": 384,
+      "bytes": 105241,
+      "status": "SOURCE_STUDY_NOT_G3_APPROVED"
+    }
+  ],
+  "paintedSource": {
+    "sourceArt": [
+      {
+        "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_03_24f.png",
+        "sha": "4423dbb445519d3e5bdff663a88e9877c5a8cfcc",
+        "dimensions": [
+          2048,
+          3072
+        ]
+      },
+      {
+        "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_04_24f.png",
+        "sha": "a5083123dac0131dfb3ae75f119558a0dc72d59f",
+        "dimensions": [
+          2048,
+          3072
+        ],
+        "isolatedCrop": [
+          62,
+          246,
+          160,
+          33
+        ],
+        "trim": [
+          120,
+          15
+        ]
+      },
+      {
+        "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+        "sha": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+        "dimensions": [
+          2048,
+          3072
+        ]
+      },
+      {
+        "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_08_24f.png",
+        "sha": "3e9bc90d21f0b0e08531d894d5c0dd071bd3dc07",
+        "dimensions": [
+          2048,
+          3072
+        ]
+      },
+      {
+        "path": "source_art/vfx/sp01_a/jade-blade.png",
+        "sha": "783bb88d992c09df61011b7756c513bc2a26f450"
+      }
+    ],
+    "sourcePolicy": "Existing historical source-approved originals only, transformed/composited. Reuse not art approval. No ImageGen or paid service.",
+    "moduleCells": {
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        256,
+        256
+      ],
+      "rowMajor": [
+        "E_Kim_contact (wave material only, not actual contact)",
+        "E_Thuy_projection",
+        "F01_Kim_cut_source (baked sword, no final swept master)",
+        "F03_Thuy_wake",
+        "P02_local_aperture (oversize study)",
+        "PT02_Thuy_ritual_volume",
+        "P09_afterimage material only (wrong sword silhouette for actual stationary actor; rework)",
+        "F08_Thuy_return_study",
+        "AFT_Thuy_residue"
+      ]
+    },
+    "bladeCells": {
+      "grid": [
+        3,
+        1
+      ],
+      "cell": [
+        256,
+        256
+      ],
+      "rowMajor": [
+        "K02",
+        "K05",
+        "K06 material only"
+      ]
+    },
+    "F10Study": {
+      "grid": [
+        3,
+        1
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "groups": [
+        3,
+        6,
+        12
+      ],
+      "visibleSwords": [
+        9,
+        18,
+        36
+      ],
+      "note": "Static count/spacing source study, not actual W/C/C′ paths, closure, choreography or giant outcome. Spacing and overlap need art revision."
+    }
+  },
+  "nativeProof": "NOT_RUN: no Godot/Blender in local container; direct GitHub DNS unavailable; connector can write binary Git objects. No performance, live receipt, or FPS claims.",
+  "quality": "R0 visual self-review rejected: stiff edges, UI-like ritual, overly geometric silhouettes, inaccurate F10 study. R1 better painted volume but only source candidates; exact K01, independent K03/K04, final PT and animated 36 tier compositions OPEN.",
+  "records": [
+    {
+      "id": "E",
+      "action": "I",
+      "release": "primary .4I; authorized projection .64I",
+      "effectState": "Actual contact and flight; I=max(.25,T0/(1+AS))",
+      "visualTail": "0.12/0.16/0.20",
+      "gate": "I",
+      "moduleIds": "ATK01, PRJ only if admitted, IMP01, AFT",
+      "anchorsAndConditions": "Actual root/weapon pose; paid projection; actual impact; Vô Ảnh exact profile; no second contact on visual trail.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "F01",
+      "action": "0.65/1.25/1.80",
+      "release": "0.30 / 0.30,0.65,1.00 / 0.35,0.65,0.95,1.25,1.55",
+      "effectState": "Actual swept base + lawful children",
+      "visualTail": "0.45/0.40/0.65",
+      "gate": "6 first release",
+      "moduleIds": "ATK01, IMP01, PRJ only actual child, optional RIT01, AFT",
+      "anchorsAndConditions": "1/3/5 paid phases. Preserve R8; long shape chops, circle thrusts; STUN100 conditional only. No range frame; target impact local.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "P02",
+      "action": "0",
+      "release": "actual mark/grant/spend",
+      "effectState": "Partial inactivity 5; full 8 at100; same-sequence payout",
+      "visualTail": "0.20/0.25/0.30",
+      "gate": "exact event",
+      "moduleIds": "IMP01 local event, AFT",
+      "anchorsAndConditions": "Never pre-draw full marks, no independent cast, no count inflation, no fake consumption.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "F03",
+      "action": "0.60/0.80/1.00",
+      "release": "0.10; actual path 0.10–0.50 / 0.10–0.40–0.70 / 0.10–0.35–0.60–0.85",
+      "effectState": "Movement 0.40/0.60/0.75; reserve 1.5/2/2.5 after recovery",
+      "visualTail": "0.20/0.25/0.30",
+      "gate": "9/8/7 first release",
+      "moduleIds": "AFT path, PRJ only when exact card admits, ATK01",
+      "anchorsAndConditions": "Use actual body transform history and direction. Reserve action is separate, not free overlap. No cosmetic teleport.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "P04",
+      "action": "0",
+      "release": "actual primary; children +.05 or +.05/.10 or +.03/.06/.09/.12/.15",
+      "effectState": "FULL 4/5/6; actual child flight speed20",
+      "visualTail": "0.12/0.15/0.18",
+      "gate": "state gate; no rest CD",
+      "moduleIds": "PRJ, IMP01, AFT",
+      "anchorsAndConditions": "No new root; exact selected E child timing, specialty and state, never decorative extra swords interpreted as hits.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "F05",
+      "action": "0.50 all",
+      "release": "0.25 arm; valid guard end +.10 return",
+      "effectState": "Guard max2/3/4; return reach3/5/7 speed20; nominal max2.25/3.35/4.45 from arm to return",
+      "visualTail": "0.25/0.35/0.45",
+      "gate": "14/13/12 at100 arm",
+      "moduleIds": "RIT01 optional, IMP01 absorption, PRJ conditional return, AFT",
+      "anchorsAndConditions": "Self-only. Actual arm, absorption, end, return; no ally ward, no extra retaliation.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "F06",
+      "action": "0.50 all",
+      "release": "0.12 launch",
+      "effectState": "Max flight centerline .15/.20/.25; conditional backlash/status separately",
+      "visualTail": "0.20/0.25/0.30",
+      "gate": "10/9/8 launch",
+      "moduleIds": "PRJ, IMP01, AFT",
+      "anchorsAndConditions": "No telegraph, no decorative interruption, lightning cannot imply a new elemental hit or cancel.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "F07",
+      "action": "0.50 all",
+      "release": "0.25 arm; lawful transformed E thereafter",
+      "effectState": "Stance 4/5/6; committed E exact F07",
+      "visualTail": "0.35/0.45/0.55",
+      "gate": "24/22/20 arm",
+      "moduleIds": "RIT01 optional, ATK01, IMP01, AFT",
+      "anchorsAndConditions": "No additional root, no permanent fire blade, no damage outside lawful E; no generic tint of a water arc.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "P07",
+      "action": "0",
+      "release": "actual wound, tick, ignition, rare ember",
+      "effectState": "Wound 3/4/5, ticks1s; actual early ignition; finite rare transfer",
+      "visualTail": "0.25/0.30/0.35",
+      "gate": "ICD4 on actual offer",
+      "moduleIds": "IMP01 wound/ignition, AFT, PRJ only actual ember",
+      "anchorsAndConditions": "No stack-count mechanic, no E conversion, no artificial ignition or extra tick.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "F08",
+      "action": "0.50 all",
+      "release": "0.15 launch; exact R2 recall",
+      "effectState": "Nominal lifetime incl rare1.65/2.933334/4.066667 from commit; E1.50/2.783334/3.916667 after release",
+      "visualTail": "0.25/0.35/0.45 proposed V only",
+      "gate": "14/13/12 launch",
+      "moduleIds": "RIT01 optional, PRJ, IMP01, AFT",
+      "anchorsAndConditions": "Normal E after .50; no disarm, no visual extra path, no fake recall or time change.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "P09",
+      "action": "0",
+      "release": "actual evade/grant, later E primary",
+      "effectState": "Opening 4/5/6 if granted; no extra attack or movement",
+      "visualTail": "0.15/0.20/0.25",
+      "gate": "grant6/5/4, dodge no CD",
+      "moduleIds": "AFT actor-bound, IMP01 real consume, ATK01 only existing E",
+      "anchorsAndConditions": "Exact R4 stationary evade and attacker-specific E payout; no extra action, no forced displacement.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    },
+    {
+      "id": "F10",
+      "action": "0.75/1.00/1.25",
+      "release": "0.40/0.50/0.65 launch; 1.10/1.65/2.00 command; 1.45/2.05/2.75 closure",
+      "effectState": "1.05/1.55/2.10 after launch",
+      "visualTail": "0.45/0.45/0.75; visual end1.90/2.50/3.50",
+      "gate": "32/28/25 launch",
+      "moduleIds": "RIT01, PRJ, ATK01, IMP01, AFT, COM01",
+      "anchorsAndConditions": "Body free at .75/1/1.25. Preserve W/C/C′, actual command, phase budgets, falloff, route ceilings, exclusive rare outcomes and target fallback. No terrain by default, no duplicate hit at staging or tail.",
+      "status": "BRIEF_COMPLETE__ART_AND_NATIVE_OPEN"
+    }
+  ]
+}
