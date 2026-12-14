@@ -42,7 +42,7 @@ jobs:
       - name: Install isolated Linux authoring dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates curl unzip bash xvfb x11-xkb-utils libgl1 libglx-mesa0 libgl1-mesa-dri libgtk-3-0t64 libasound2t64 libicu76 libfontconfig1 libxrender1 libxi6 libxrandr2 libxcursor1 libxinerama1 libgomp1 libssl3t64 ffmpeg chromium python3 python3-venv
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip bash xvfb xauth x11-xkb-utils libgl1 libopengl0 libglu1-mesa libglx-mesa0 libgl1-mesa-dri libgtk-3-0t64 libasound2t64 libicu76 libfontconfig1 libxrender1 libxi6 libxrandr2 libxcursor1 libxinerama1 libgomp1 libssl3t64 ffmpeg chromium python3 python3-venv
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
