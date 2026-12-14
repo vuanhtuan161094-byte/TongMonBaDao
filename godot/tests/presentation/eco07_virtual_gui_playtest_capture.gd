@@ -1135,7 +1135,8 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
         var pose: Dictionary=contact_art.tool_pose(5,Vector2.ZERO,64.0,delta,str(bound["facing"])=="left")
         if Vector2(pose.get("tip",Vector2.ZERO)).distance_to(delta)>0.01:
             return _fail("KK strike tip misses registered contact.")
-        var head_tip:=Vector2(pose["head_socket"])+(contact_art.HEAD_TIP-contact_art.HEAD_SOCKET).rotated(float(pose["angle"]))*float(pose["head_scale"])
+        var blade_offset: Vector2=Vector2(contact_art.HEAD_TIP)-Vector2(contact_art.HEAD_SOCKET)
+        var head_tip: Vector2=Vector2(pose["head_socket"])+blade_offset.rotated(float(pose["angle"]))*float(pose["head_scale"])
         if head_tip.distance_to(delta)>0.01:
             return _fail("KK assembled head tip misses contact.")
         var worker_card:=room.find_child("MiningRoomWorker_"+worker_id,true,false) as Button
