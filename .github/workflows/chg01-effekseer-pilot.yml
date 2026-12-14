@@ -17,25 +17,12 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/efk-pilot"
           cd "$RUNNER_TEMP/efk-pilot"
-          python - <<'PY'
-          import json, urllib.request, subprocess, pathlib, zipfile
-          def release(repo,tag):
-              r=urllib.request.Request('https://api.github.com/repos/'+repo+'/releases/tags/'+tag,headers={'User-Agent':'TMB-CHG01-isolated-pilot'})
-              with urllib.request.urlopen(r,timeout=25) as f: j=json.load(f)
-              pathlib.Path(repo.split('/')[-1]+'-release.json').write_text(json.dumps(j,indent=2))
-              return j['assets']
-          def download(asset,target):
-              assert asset['size'] < 230_000_000
-              subprocess.run(['curl','-fLsS','--retry','1','--max-time','100',asset['browser_download_url'],'-o',target],check=True)
-              with zipfile.ZipFile(target) as z:
-                  pathlib.Path(target+'.inventory.txt').write_text('\n'.join(x.filename for x in z.infolist()))
-          a=release('effekseer/Effekseer','1807')
-          tool=next(x for x in a if 'linux' in x['name'].lower() and x['name'].endswith('.zip'))
-          download(tool,'Effekseer_Linux_1807.zip')
-          a=release('effekseer/EffekseerForGodot4','1.80.7')
-          plug=next(x for x in a if x['name'].endswith('.zip') and ('godot' in x['name'].lower() or 'plugin' in x['name'].lower()))
-          download(plug,'EffekseerForGodot4_1807.zip')
-          PY
+          curl -fLsS --retry 2 https://github.com/effekseer/Effekseer/releases/download/1807/Effekseer1.80.7Linux.zip -o Effekseer_Linux_1807.zip
+          curl -fLsS --retry 2 https://github.com/effekseer/EffekseerForGodot4/releases/download/1.80.7/EffekseerForGodot4-180_7.zip -o EffekseerForGodot4_1807.zip
+          echo '462a18b289ebee09a792d38f7d5824c5333c0559aff29cb76ddfcf401c9a0505  Effekseer_Linux_1807.zip' | sha256sum -c -
+          echo '581e02b4ad773df39674c6c5d57bc6c132adf6fe38ae60a75bf230f251d56fef  EffekseerForGodot4_1807.zip' | sha256sum -c -
+          unzip -Z1 Effekseer_Linux_1807.zip > Effekseer_Linux_1807.zip.inventory.txt
+          unzip -Z1 EffekseerForGodot4_1807.zip > EffekseerForGodot4_1807.zip.inventory.txt
           sha256sum *.zip > SHA256SUMS.txt
           # Full original release files remain separate from the canonical game.
       - uses: actions/upload-artifact@v4
@@ -53,7 +40,7 @@ jobs:
       - name: Install isolated Linux authoring dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates curl unzip bash xvfb xkbcomp libgl1 libglx-mesa0 libgl1-mesa-dri libgtk-3-0t64 libasound2t64 libicu76 libfontconfig1 libxrender1 libxi6 libxrandr2 libxcursor1 libxinerama1 libgomp1 libssl3t64 ffmpeg chromium python3 python3-venv
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip bash xvfb x11-xkb-utils libgl1 libglx-mesa0 libgl1-mesa-dri libgtk-3-0t64 libasound2t64 libicu76 libfontconfig1 libxrender1 libxi6 libxrandr2 libxcursor1 libxinerama1 libgomp1 libssl3t64 ffmpeg chromium python3 python3-venv
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
@@ -63,7 +50,6 @@ jobs:
             godot/labs/combat_lab/sword_batch6_20261124/f01_sharp_energy
             godot/labs/character_family/aschar_v9_batch1
             godot/art/onegame_world_r2
-            godot/export_presets.cfg
       - name: Install Godot and browser driver
         shell: bash
         run: |
