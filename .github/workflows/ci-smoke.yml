@@ -1377,7 +1377,7 @@ jobs:
 
   imperial_mining_architecture:
     name: Imperial Mining R2 / exact parcel and physical interior geometry
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-architecture]') }}
+    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[mining-architecture]') || contains(github.event.head_commit.message, '[mining-route]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -1402,6 +1402,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/mining-r1-living
       - name: Build and render physical mine model from exact source
+        if: ${{ contains(github.event.head_commit.message, '[mining-architecture]') }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1410,6 +1411,31 @@ jobs:
           blender --version
           python3 -m py_compile tools/art/original_world_factory/render_mining_architecture_r2.py
           blender -b "$RUNNER_TEMP/mining-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_mining_architecture_r2.py -- "$RUNNER_TEMP/mining-r1-living" "$RUNNER_TEMP/mining-architecture-evidence"
+      - name: Retrieve exact accepted CI447 mining geometry and layers
+        if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-mining-architecture-b025b203fa54443cb6e65f15282e78d8f12aac08
+          run-id: 49195408591
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mining-r61
+      - name: Retrieve exact CI291 warehouse route receipt
+        if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
+          run-id: 47868804332
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/mining-ci291
+      - name: LMI01 exact native layers and LMI02 full physical connection gate
+        if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy
+          python3 -m py_compile tools/art/original_world_factory/stage_mining_r61_and_verify_connection.py
+          blender -b "$RUNNER_TEMP/mining-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/stage_mining_r61_and_verify_connection.py -- --render "$RUNNER_TEMP/mining-r61" --living "$RUNNER_TEMP/mining-r1-living" --routes "$RUNNER_TEMP/mining-ci291/imperial-evaluated-routes.json" --out "$RUNNER_TEMP/mining-architecture-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
