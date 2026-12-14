@@ -735,6 +735,19 @@ func _facility_apply_tab() -> void:
         IMPERIAL_UI02.skin_navigation(button,active)
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+        if _facility_dashboard_enabled() and index < 3:
+            var nav_icon: String=["facilities/forge","resources/manual","facilities/disciple"][index]
+            if index==0:
+                nav_icon="facilities/"+str(IMPERIAL_UI02.FACILITY.get(str(selected_building),"warehouse"))
+            button.icon=IMPERIAL_UI02.texture(nav_icon)
+            button.expand_icon=true
+            button.add_theme_constant_override("icon_max_width",22)
+            button.tooltip_text=["Tổng quan công trình","Lệnh sản xuất và điều động","Mẻ đang làm và nhân sự"][index]
+            button.set_meta("pu_nav_icon",true)
+        elif button.has_meta("pu_nav_icon"):
+            button.icon=null
+            button.tooltip_text=""
+            button.remove_meta("pu_nav_icon")
     var overview := _facility_tab_index == 0
     var actions := _facility_tab_index == 1
     var dashboard := _facility_dashboard_enabled()
@@ -1175,7 +1188,17 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     row.add_theme_constant_override("separation",8)
     panel.add_child(row)
     var key := str({"worker":"facilities/disciple","upgrade":"resources/gold_orb","timer":"resources/manual","resource":"resources/cargo"}.get(kind,"resources/cargo"))
-    _facility04_picture(row,IMPERIAL_UI02.texture(key),Vector2(42,42))
+    if title.begins_with("Ô TRỒNG"):
+        key="resources/herb"
+    elif title=="BẢN VẼ HIẾM":
+        key="resources/manual"
+    elif title=="HỖ TRỢ RÈN":
+        key="resources/sword"
+    elif title in ["MẺ ĐÃ XONG","ĐÃ XONG"]:
+        key="facilities/warehouse"
+    elif title=="LÀM / ĐƠN":
+        key="facilities/forge"
+    _facility04_picture(row,IMPERIAL_UI02.texture(key),Vector2(36,36))
     var col := VBoxContainer.new()
     col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     col.add_theme_constant_override("separation",0)
@@ -1247,7 +1270,8 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         more.pressed.connect(_facility_set_tab.bind(2))
         row.add_child(more)
     if jobs.is_empty():
-        _facility_dash_progress(parent,"Chưa có mẻ","Chọn công việc trong Điều hành.",0.0,false)
+        var empty := _facility_dash_label(parent,"Chưa có đơn đang làm. Mở Điều hành để bắt đầu.",14,Color("5c6850"))
+        empty.tooltip_text="Không có mẻ đang thực hiện; không có tiến độ hoặc thành phẩm để hiển thị."
         return
     var mine := site.building_type == BuildingSystem.TYPE_MINE
     var grid := _facility_dash_grid(parent,3)
@@ -1808,12 +1832,16 @@ func _forge_room_sync() -> void:
     if entry==null:
         entry=Button.new()
         entry.name="ForgeRoomEntry"
-        entry.text="Vào xưởng  ·  Xem thợ"
+        entry.text="Xem xưởng & đệ tử  ›"
+        entry.icon=IMPERIAL_UI02.glyph("map")
+        entry.expand_icon=true
+        entry.add_theme_constant_override("icon_max_width",24)
+        entry.tooltip_text="Mở nội thất; chọn đơn thật để theo dõi đệ tử tại trạm."
         entry.add_theme_font_size_override("font_size",16)
         entry.pressed.connect(_forge_open_room)
         building_operation_panel.add_child(entry)
-    entry.position=Vector2(24,514)
-    entry.size=Vector2(416,29)
+    entry.position=Vector2(24,509)
+    entry.size=Vector2(416,34)
     IMPERIAL_UI02.skin_navigation(entry,true)
     entry.show()
     var caption: Label=building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
@@ -2116,7 +2144,8 @@ func _facility_dash_crew(site: BuildingState) -> void:
     var header := HBoxContainer.new()
     box.add_child(header)
     var capacity := BuildingSystem.new().worker_slots(site) if site != null else 0
-    var title := _facility_dash_label(header,"NHÂN SỰ  ·  %d / %d" % [ids.size(),capacity],16,Color("f4e6c6"))
+    var title := _facility_dash_label(header,"%d đệ tử · %d chỗ" % [ids.size(),capacity],15,Color("f4e6c6"))
+    title.tooltip_text="Đệ tử đã phân công / sức chứa làm việc; không phải số mẻ đang chạy."
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var manage := Button.new()
     manage.text = "Phân công ›"
@@ -2172,7 +2201,7 @@ func _facility_dashboard_refresh() -> void:
         feedback = _facility_dash_label(building_operation_panel,"",13)
         feedback.name = "FacilityDashboardFeedback"
     feedback.position = Vector2(466,652)
-    feedback.size = Vector2(550,32)
+    feedback.size = Vector2(530,32)
     feedback.clip_text = true
     feedback.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     feedback.text = building_management_feedback

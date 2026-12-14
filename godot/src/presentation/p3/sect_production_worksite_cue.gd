@@ -70,7 +70,7 @@ func _ready() -> void:
     worker = Label.new()
     worker.name = "WorksiteWorker"
     worker.position = Vector2(8,25)
-    worker.size = Vector2(186,20)
+    worker.size = Vector2(168,20)
     worker.add_theme_font_size_override("font_size",13)
     worker.add_theme_color_override("font_color",INK)
     worker.clip_text = true
@@ -91,7 +91,7 @@ func _ready() -> void:
     received = Label.new()
     received.name = "WorksiteReceived"
     received.position = Vector2(8,69)
-    received.size = Vector2(186,20)
+    received.size = Vector2(168,20)
     received.add_theme_font_size_override("font_size",13)
     received.add_theme_color_override("font_color",INK)
     received.clip_text = true
@@ -234,7 +234,7 @@ func show_receipt(event: Dictionary) -> void:
     if receipt_tween != null and receipt_tween.is_valid():
         receipt_tween.kill()
     if art03_flow != null:
-        art03_flow.call("show_receipt_burst")
+        art03_flow.call("show_receipt_burst",event)
     receipt.text = str(event.get("text","Đơn hoàn tất"))
     receipt.tooltip_text = str(event.get("detail",receipt.text))
     receipt_icon.texture = receipt_texture(event)

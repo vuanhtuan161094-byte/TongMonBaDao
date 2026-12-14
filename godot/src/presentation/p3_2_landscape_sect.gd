@@ -4073,7 +4073,8 @@ func _refresh_actor_status_label_visibility() -> void:
     # tags over the sect actors, especially while a management panel is open.
     # Keep at most one brief ambient speech bubble on the unobstructed map.
     var allow_ambient := not opened_disciple_profile \
-        and not _disciple_summary_is_open() and not _building_operation_is_open()
+        and not _disciple_summary_is_open() and not _building_operation_is_open() \
+        and not (_native_map_active() and map_zoom >= 1.8)
     var bubble_shown := false
     var visible_rects: Array[Rect2] = []
     var now_msec := Time.get_ticks_msec()
@@ -4237,7 +4238,7 @@ func _advance_native_idle_walks() -> void:
         _refresh_world_actor_visibility()
 
 func _show_next_idle_ambient_line() -> void:
-    if state == null or actor_nodes.is_empty():
+    if state == null or actor_nodes.is_empty() or (_native_map_active() and map_zoom >= 1.8):
         npc_ambient_delay = 4.0
         return
     var keys: Array = actor_nodes.keys()
