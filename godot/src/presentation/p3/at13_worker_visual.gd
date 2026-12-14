@@ -71,6 +71,9 @@ static func sync_actor(actor: ModularDiscipleActor, binding: Dictionary, badges:
 func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> void:
     var next_job := str(row["job"])
     var next_mode := str(row["mode"])
+    # Read actual order kind, never display smithing during blueprint study.
+    if next_job=="05_luyen_khi" and next_mode=="work" and str(row.get("forge_activity",""))=="study":
+        next_mode="idle"
     var next_profile:=str(row.get("field_work_profile","")) if next_job=="03_linh_thuc" and next_mode=="work" else ""
     if next_profile not in FIELD_MOTION.ROWS:
         next_profile=""

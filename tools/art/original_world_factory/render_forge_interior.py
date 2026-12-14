@@ -177,9 +177,12 @@ for ob in interior:move_to(ob,'INTERIOR')
 assert mesh_digest(selected)==source_digest
 inside_lo,inside_hi=bounds(interior)
 assert inside_lo.x>=FX-4.70 and inside_hi.x<=FX+4.70 and inside_lo.y>=FY-2.49 and inside_hi.y<=FY+2.49,(inside_lo[:],inside_hi[:])
+# CI266 F04 head was occluded by the front pillar. Move only that
+# candidate marker toward the open central aisle; the existing evaluated
+# head-ray gate must still prove the new position. No accepted source mesh changes.
 # Art sockets only: real existing profession 'forging' is a future presentation input.
 # No new tasks, worker count, production slots, collision or gameplay assignments.
-sockets=[('F01','hearth',(-3.20,.23)),('F02','anvil',(-1.75,-.65)),('F03','bench',(2.98,.25)),('F04','materials',(2.72,-1.30))]
+sockets=[('F01','hearth',(-3.20,.23)),('F02','anvil',(-1.75,-.65)),('F03','bench',(2.98,.25)),('F04','materials',(2.15,-.85))]
 for id,role,(x,y) in sockets:
     ob=bpy.data.objects.new(id+' '+role,None);cols['ANCHORS'].objects.link(ob)
     ob.empty_display_type='CIRCLE';ob.empty_display_size=.23;ob.location=(FX+x,FY+y,Z+.05)

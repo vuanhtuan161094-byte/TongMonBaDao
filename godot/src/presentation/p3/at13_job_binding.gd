@@ -82,6 +82,20 @@ static func paid_mine_haul_due(state: SimulationState,job: Dictionary) -> bool:
     var seconds:=paid_mine_haul_seconds(state,job)
     return seconds>0.0 and seconds<=PAID_MINE_HAUL_WINDOW_SECONDS
 
+# Actual R24/V3 order kinds. A study is not hammering; a material
+# refinement is not a finished equipment craft. Presentation only.
+static func forge_activity(kind: String) -> String:
+    match kind:
+        "research","learn","rare_learn":
+            return "study"
+        "v3_refine_material":
+            return "material"
+        "craft","v3_field_tool","enhance_crystal","enhance_ward","inscribe":
+            return "craft"
+        "enhance","promote","ascend","transfer","reroll","refine":
+            return "enhance"
+    return ""
+
 static func build_index(state: SimulationState) -> Dictionary:
     var result: Dictionary = {}
     if state == null:
@@ -134,10 +148,18 @@ static func build_index(state: SimulationState) -> Dictionary:
                 match str(raw.get("kind","")):
                     "artifact_craft", "artifact_refine": kind = "artifact"
                     "talisman_craft": kind = "talisman"
-                    "craft", "enhance", "enhance_crystal", "enhance_ward", "promote", "ascend", "transfer", "reroll", "refine", "inscribe": kind = "forging"
+                    _:
+                        if not forge_activity(str(raw.get("kind",""))).is_empty():
+                            kind = "forging"
             if not kind.is_empty():
                 result[str(raw.get("worker_id",""))] = row(kind,"work",str(site.id),outside)
                 result[str(raw.get("worker_id",""))]["job_id"] = str(raw.get("job_id",""))
+                if kind=="forging":
+                    var forge_row: Dictionary=result[str(raw.get("worker_id",""))]
+                    forge_row["forge_live_job"]=true
+                    forge_row["forge_activity"]=forge_activity(str(raw.get("kind","")))
+                    forge_row["forge_order_kind"]=str(raw.get("kind",""))
+                    forge_row["forge_template_id"]=str(raw.get("template_id",""))
                 if kind=="mining":
                     result[str(raw.get("worker_id",""))]["mine_paid_job"]=true
                     result[str(raw.get("worker_id",""))]["resource_id"]=str(raw.get("resource_id",""))
@@ -152,7 +174,7 @@ static func build_index(state: SimulationState) -> Dictionary:
             continue
         var id := str(worker.id)
         # Do not erase an exact paid Field job with legacy cycle presentation.
-        if result.has(id) and (not str(result[id].get("field_work_profile","")).is_empty() or bool(result[id].get("mine_paid_job",false))):
+        if result.has(id) and (not str(result[id].get("field_work_profile","")).is_empty() or bool(result[id].get("mine_paid_job",false)) or bool(result[id].get("forge_live_job",false))):
             continue
         var cycle: Dictionary = worker.work_cycle_state
         var kind := str(cycle.get("profession_id",cycle.get("profession","")))

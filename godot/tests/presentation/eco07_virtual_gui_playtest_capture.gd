@@ -24,8 +24,11 @@ func _run() -> void:
     _cleanup()
     var field_source := OS.get_environment("TMB_FIELD_VISUAL_SOURCE")
     var mine_source:=OS.get_environment("TMB_MINING_VISUAL_SOURCE")
+    var forge_source: String=OS.get_environment("TMB_FORGE_VISUAL_SOURCE")
     if not mine_source.is_empty():
         field_source=mine_source
+    if not forge_source.is_empty():
+        field_source=forge_source
     if not field_source.is_empty():
         if not FileAccess.file_exists(field_source):
             _fail("Exact isolated field transaction source missing.")
@@ -67,7 +70,10 @@ func _run() -> void:
     if not field_source.is_empty():
         var tag:=field_source.get_file().get_basename()
         var extras:=["harvest_leaf","harvest_root","harvest_grain","nursery","survey","soil","qi_branch","rejuvenate"]
-        if not mine_source.is_empty():
+        if not forge_source.is_empty():
+            if not await _capture_forge_living(out,state,tag):
+                return
+        elif not mine_source.is_empty():
             if not await _capture_mining_living(out,state,mine_source):
                 return
         elif tag in extras:
@@ -79,7 +85,7 @@ func _run() -> void:
         screen.queue_free()
         await process_frame
         _cleanup()
-        print("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS")
+        print("FORGE B1 NATIVE CAPTURE PASS" if not forge_source.is_empty() else ("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS"))
         quit(0)
         return
     # Owner-approved full-data UI fixture: never exported or used as an
@@ -1053,6 +1059,113 @@ func _capture_field_occupation(out: String,state: SimulationState,profile: Strin
     return true
 
 # KK07: one exact existing paid job, same Save and native MAP01/PA01.
+
+# Exact admitted SAFE02 snapshots; no new economy path or seeded output.
+func _capture_forge_living(out: String,state: SimulationState,tag: String) -> bool:
+    const ROOM=preload("res://src/presentation/uiux/forge_living_room_v1.gd")
+    const BIND=preload("res://src/presentation/p3/at13_job_binding.gd")
+    for timer_name in ["runtime_poll_timer","autosave_timer"]:
+        var timer: Timer=screen.get(timer_name) as Timer
+        if timer!=null:
+            timer.stop()
+    var before: String=JSON.stringify(state.to_dict())
+    var site: BuildingState=BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site==null or site.status!=BuildingSystem.STATUS_ACTIVE:
+        return _fail("Forge actual active site missing.")
+    var rows: Array[Dictionary]=ROOM.rows_for(state,site)
+    var expected: String=str({"material":"v3_refine_material","research":"research","learn":"learn","craft":"craft"}.get(tag,""))
+    var order: Dictionary={}
+    var crafted_id: String=""
+    if tag=="completed":
+        if not rows.is_empty():
+            return _fail("Forge completed fixture still has open orders.")
+        for item_id in state.sect.equipment_items:
+            var item: Dictionary=state.sect.equipment_items[item_id]
+            if str(item.get("recipe_id",""))=="design.gear.r01.weapon" and int(item.get("r24_grade",0))==1 and R24EarnedGear.valid_item(item):
+                var receipt_id: String=str(item_id).trim_prefix("r24_item:")
+                if int(state.sect.economy_a_receipts.get("wage:"+receipt_id,{}).get("labor_base",0))==180:
+                    crafted_id=str(item_id)
+                    break
+        if crafted_id.is_empty():
+            return _fail("Forge actual earned Q1 sword and wage missing.")
+    else:
+        for row in rows:
+            if str(row["kind"])==expected and bool(row["active"]):
+                order=row
+                break
+        if order.is_empty():
+            return _fail("Forge expected actual admitted order missing "+tag)
+    screen.call("_open_player_building",SectMapPresentation.DEST_FORGE)
+    for i in range(8):
+        await process_frame
+    var entry: Button=screen.find_child("ForgeRoomEntry",true,false) as Button
+    if entry==null or not entry.is_visible_in_tree() or entry.disabled:
+        return _fail("Forge actual player room entry missing.")
+    if not await _capture(out.path_join("00_forge_management.png")):
+        return false
+    await _v9_click_roof(entry)
+    for i in range(6):
+        await process_frame
+    var room: Control=screen.find_child("ForgeLivingRoom",true,false) as Control
+    if room==null or not room.is_visible_in_tree():
+        return _fail("Forge actual room not visible.")
+    var evidence: Dictionary=room.call("evidence")
+    if Array(evidence["rows"]).size()!=rows.size():
+        return _fail("Forge rendered order count differs from canonical data.")
+    var map_proven: bool=false
+    var start_frame: int=int(evidence["preview_frame"])
+    if tag=="completed":
+        if not await _capture(out.path_join("01_completed.png")):
+            return false
+    else:
+        var worker_id: String=str(order["worker_id"])
+        var job_id: String=str(order["job_id"])
+        var rendered: Dictionary={}
+        for row: Dictionary in evidence["rows"]:
+            if str(row["job_id"])==job_id:
+                rendered=row
+                break
+        var study: bool=str(order["activity"])=="study"
+        if rendered.is_empty() or not bool(rendered.get("active",false)) or str(rendered.get("kind",""))!=expected or (study and int(evidence["animated_count"])!=0) or (not study and int(evidence["animated_count"])<=0):
+            return _fail("Forge incorrect active order/preview motion.")
+        for i in range(1,7):
+            await create_timer(0.19).timeout
+            if not await _capture(out.path_join("frame_%02d.png"%i)):
+                return false
+        var sampled: Dictionary=room.call("evidence")
+        if not study and int(sampled["preview_frame"])==start_frame:
+            await create_timer(0.17).timeout
+            sampled=room.call("evidence")
+            if int(sampled["preview_frame"])==start_frame:
+                return _fail("Forge actual occupation preview did not advance.")
+        var binding: Dictionary=BIND.build_index(state).get(worker_id,{})
+        var world: SectIsometricWorldV1=screen.get("iso_world")
+        var target: Dictionary=world.imperial_living_bindings.get(worker_id,{})
+        if not bool(binding.get("forge_live_job",false)) or str(binding.get("job_id",""))!=job_id or str(target.get("job_id",""))!=job_id or str(target.get("building_id",""))!=str(site.id):
+            return _fail("Forge actual native worker/source binding missing.")
+        var map_button: Button=room.find_child("ForgeMap_"+worker_id,true,false) as Button
+        if map_button==null or map_button.disabled:
+            return _fail("Forge actual native map entry unavailable.")
+        await _v9_click_roof(map_button)
+        for i in range(18):
+            await process_frame
+        var actor: ModularDiscipleActor=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+        var visual: Node=actor.get_node_or_null("AT13WorkerVisual") if actor!=null else null
+        if actor==null or not actor.is_visible_in_tree() or visual==null or str(visual.get("mode"))!=("idle" if study else "work"):
+            return _fail("Forge actual native occupation visual missing or wrong activity.")
+        if not await _capture(out.path_join("07_native_worker_240.png")):
+            return false
+        map_proven=true
+    if JSON.stringify(state.to_dict())!=before:
+        return _fail("Forge read-only inspector mutated canonical state.")
+    var proof: FileAccess=FileAccess.open(out.path_join("forge_living_receipt.json"),FileAccess.WRITE)
+    if proof==null:
+        return _fail("Forge receipt missing.")
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"tag":tag,"site":str(site.id),"order":order,"rendered_rows":evidence["rows"],"native_worker_proven":map_proven,"earned_q1_item":crafted_id,"read_only":true,"physical_interior":false,"limits":"exact isolated admitted transaction snapshot; existing source slot only"}, "  "))
+    proof.close()
+    print("FORGE B1 ACTUAL JOB VIEW PASS ",tag)
+    return true
+
 func _capture_mining_living(out: String,state: SimulationState,source: String) -> bool:
     for timer_name in ["runtime_poll_timer","autosave_timer"]:
         var timer:=screen.get(timer_name) as Timer

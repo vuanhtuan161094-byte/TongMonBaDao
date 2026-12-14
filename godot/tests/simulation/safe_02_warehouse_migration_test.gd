@@ -361,6 +361,8 @@ func _v3_forge_transaction_fixture(state: SimulationState, worker_id: StringName
     order = R24EarnedGear.start_order(state,worker_id,"refined:thanh_thiet","v3_refine_material")
     if not _check(bool(order.get("ok",false)),"V3 restart refinement"):
         return false
+    if not _v3_forge_visual_snapshot(state,"material"):
+        return false
     var service := SaveService.new()
     if not _check(service.save_to_path(state,SAVE_PATH) == OK,"V3 refine in-flight save"):
         return false
@@ -380,10 +382,14 @@ func _v3_forge_transaction_fixture(state: SimulationState, worker_id: StringName
     var research := R24EarnedGear.start_order(state,worker_id,template,"research")
     if not _check(bool(research.get("ok",false)),"V3 real paid research: "+str(research)):
         return false
+    if not _v3_forge_visual_snapshot(state,"research"):
+        return false
     state.tick = int(research["finish_tick"])
     R24EarnedGear.process_site(state,site)
     var learn := R24EarnedGear.start_order(state,worker_id,template,"learn")
     if not _check(bool(learn.get("ok",false)),"V3 real blueprint learning: "+str(learn)):
+        return false
+    if not _v3_forge_visual_snapshot(state,"learn"):
         return false
     state.tick = int(learn["finish_tick"])
     R24EarnedGear.process_site(state,site)
@@ -391,6 +397,8 @@ func _v3_forge_transaction_fixture(state: SimulationState, worker_id: StringName
     var wood := wh.v3_quantity(state,&"linh_moc")
     var craft := R24EarnedGear.start_order(state,worker_id,template,"craft")
     if not _check(bool(craft.get("ok",false)) and wh.v3_quantity(state,&"thanh_thiet") == ore-300 and wh.v3_quantity(state,&"linh_moc") == wood-100,"V3 actual Q1 sword input: "+str(craft)):
+        return false
+    if not _v3_forge_visual_snapshot(state,"craft"):
         return false
     state.tick = int(craft["finish_tick"])
     R24EarnedGear.process_site(state,site)
@@ -405,7 +413,17 @@ func _v3_forge_transaction_fixture(state: SimulationState, worker_id: StringName
     if not _check(loaded != null and loaded.sect.equipment_items.has(item_id) and wh.v3_quantity(loaded,&"refined:thanh_thiet") == refined_before+100,"V3 earned gear cold reload"):
         return false
     print("V3 LIVE FORGE FIXTURE PASS "+JSON.stringify({"refinement":refinement,"craft":crafted,"item_id":item_id,"grade":int(item["r24_grade"]),"tick":state.tick,"actual_research_learn":true,"cold_reload":true}))
+    if not _v3_forge_visual_snapshot(loaded,"completed"):
+        return false
     return _v3_environment_fixture(loaded,worker_id)
+
+func _v3_forge_visual_snapshot(state: SimulationState,tag: String) -> bool:
+    var directory: String=OS.get_environment("TMB_FORGE_VISUAL_DIR")
+    if directory.is_empty():
+        return true
+    if not _check(DirAccess.make_dir_recursive_absolute(directory)==OK,"V3 forge visual snapshot directory"):
+        return false
+    return _check(SaveService.new().save_to_path(state,directory.path_join(tag+".json"))==OK,"V3 real forge visual snapshot "+tag)
 
 
 # Exact formula/stock contract check on an isolated state snapshot. These

@@ -4,6 +4,7 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
 const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const PREMIUM_MINE_PILOT = preload("res://src/presentation/uiux/premium_mine_pilot_v2.gd")
+const FORGE_ROOM = preload("res://src/presentation/uiux/forge_living_room_v1.gd")
 const MINING_ROOM = preload("res://src/presentation/uiux/mining_living_room_v1.gd")
 const FIELD_LIVING_PLOT_ART = preload("res://src/presentation/uiux/field_living_plot_art_v1.gd")
 const FIELD_V9_PAINT = preload("res://src/presentation/uiux/field_v9_painterly.gd")
@@ -418,6 +419,7 @@ func _refresh_building_operation_content(rebuild_management_controls: bool = tru
         if _facility_dashboard_enabled():
             _facility04_sync_fx()
         _premium_mine_sync()
+        _forge_room_sync()
 
 func _refresh_building_operation_metrics() -> void:
     if _facility_dashboard_enabled() and state != null:
@@ -1177,6 +1179,9 @@ func _facility04_job_status(job: Dictionary) -> String:
     return "Còn %d phút" % (finish-state.tick)
 
 func _facility04_job_fraction(job: Dictionary) -> float:
+    # R24 orders already persist actual active-work ticks, including pauses.
+    if int(job.get("work_total_ticks",0))>0:
+        return clampf(float(job.get("work_done_ticks",0))/float(job["work_total_ticks"]),0.0,1.0)
     if not job.has("finish_tick") or not job.has("started_tick"):
         return 0.0
     var start := int(job["started_tick"])
@@ -1212,7 +1217,7 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
     var mine := site.building_type == BuildingSystem.TYPE_MINE
     var grid := _facility_dash_grid(parent,3)
     grid.name = "Facility04Jobs"
-    var kinds := {"craft":"Rèn","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Huyền Tinh","enhance_ward":"Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù"}
+    var kinds := {"craft":"Rèn","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Huyền Tinh","enhance_ward":"Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù","v3_refine_material":"Tinh luyện","v3_field_tool":"Chế công cụ","promote":"Tấn phẩm","ascend":"Thăng cấp","transfer":"Chuyển cường hóa","reroll":"Tẩy luyện","refine":"Tinh chỉnh"}
     var shown := 0
     for raw in jobs:
         if not raw is Dictionary:
@@ -1230,6 +1235,11 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         if site.building_type == BuildingSystem.TYPE_R24_FORGE:
             var template := R24EarnedGear.definition(str(job.get("template_id","")))
             secondary = str(template.get("name",""))
+            if int(job.get("v3_grade",0))>0:
+                secondary += " · Q%d"%int(job["v3_grade"])
+            if kind in ["v3_refine_material","v3_field_tool"]:
+                output=StringName(job.get("template_id",""))
+                secondary=ResourceRegistry.new().display_name(output)+" · ×%d"%int(job.get("v3_output_units",0))
             icon = IMPERIAL_UI02.texture("resources/manual" if kind in ["research","learn","rare_learn"] else "resources/sword")
         var card := _facility_dash_card(grid)
         var frame := card.get_parent() as PanelContainer
@@ -1240,7 +1250,7 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         var header := HBoxContainer.new()
         header.add_theme_constant_override("separation",5)
         card.add_child(header)
-        if output != &"" and site.building_type != BuildingSystem.TYPE_R24_FORGE:
+        if output != &"" and (site.building_type != BuildingSystem.TYPE_R24_FORGE or kind in ["v3_refine_material","v3_field_tool"]):
             header.add_child(PREMIUM_MINE_PILOT.item_slot(output,42) if mine else ITEM_ART.icon(output,39))
         else:
             _facility04_picture(header,icon if icon != null else IMPERIAL_UI02.texture("resources/cargo"),Vector2(39,39))
@@ -1274,6 +1284,9 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
             foot.tooltip_text = foot.text
         _facility04_bar(card,_facility04_job_fraction(job))
         frame.tooltip_text = headline+" "+secondary+"\n"+name+"\n"+status+"\n"+str(job.get("blocked_reason",""))
+        if site.building_type==BuildingSystem.TYPE_R24_FORGE:
+            frame.set_meta("forge_job_id",str(job.get("job_id","")))
+            frame.tooltip_text+="\n"+FORGE_ROOM.input_text(job)
         shown += 1
     if overview and jobs.size() > shown:
         _facility_dash_label(parent,"+%d công việc trong Tình trạng" % (jobs.size()-shown),13,Color("5c6850"))
@@ -1410,19 +1423,19 @@ func _field_overview_open_plot(site_id: StringName,plot_id: String) -> void:
             return
 
 func _facility04_forge_header(parent: Node, site: BuildingState) -> void:
-    var grid := _facility_dash_grid(parent,3)
+    var grid := _facility_dash_grid(parent,2)
     var jobs := _facility04_jobs(site)
     var research := 0
     var crafting := 0
+    var refining := 0
     for raw in jobs:
         if not raw is Dictionary:
             continue
-        var kind := str(raw.get("kind",""))
-        if kind in ["research","learn","rare_learn"]:
-            research += 1
-        elif kind in ["craft","specialized","chase","enhance","enhance_crystal","enhance_ward","inscribe"]:
-            crafting += 1
-    for entry in [["resources/manual","NGHIÊN CỨU / HỌC",str(research)],["resources/sword","CHẾ TẠO / CƯỜNG HÓA",str(crafting)],["resources/gold_orb","BẢN VẼ HIẾM",str(Dictionary(site.production_state.get("rare_blueprints",{})).size())]]:
+        match AT13_BINDING.forge_activity(str(raw.get("kind",""))):
+            "study": research+=1
+            "material": refining+=1
+            "craft","enhance": crafting+=1
+    for entry in [["resources/manual","NGHIÊN CỨU / HỌC",str(research)],["resources/ore","TINH LUYỆN",str(refining)],["resources/sword","CHẾ TẠO / CƯỜNG HÓA",str(crafting)],["resources/gold_orb","BẢN VẼ HIẾM",str(Dictionary(site.production_state.get("rare_blueprints",{})).size())]]:
         var card := _facility_dash_card(grid)
         var row := HBoxContainer.new()
         card.add_child(row)
@@ -1730,6 +1743,76 @@ func _premium_mine_sync() -> void:
             frame.add_theme_stylebox_override("panel",trim)
 
 # Same existing management scene: no new Save, scheduler, building or map.
+
+# Same canonical facility panel and actual admitted jobs; no second scene
+# authority. The room art is explicitly illustrative until a native physical
+# forge interior has a registered route/visibility receipt.
+func _forge_room_sync() -> void:
+    if building_operation_panel==null:
+        return
+    var site: BuildingState=_facility_dashboard_site() if selected_building==SectMapPresentation.DEST_FORGE else null
+    var entry: Button=building_operation_panel.get_node_or_null("ForgeRoomEntry") as Button
+    var active: bool=site!=null and site.building_type==BuildingSystem.TYPE_R24_FORGE and site.status==BuildingSystem.STATUS_ACTIVE
+    if not active:
+        if entry!=null:
+            entry.hide()
+        _forge_close_room()
+        return
+    if entry==null:
+        entry=Button.new()
+        entry.name="ForgeRoomEntry"
+        entry.text="Vào xưởng  ·  Xem thợ"
+        entry.add_theme_font_size_override("font_size",16)
+        entry.pressed.connect(_forge_open_room)
+        building_operation_panel.add_child(entry)
+    entry.position=Vector2(24,514)
+    entry.size=Vector2(416,29)
+    IMPERIAL_UI02.skin_navigation(entry,true)
+    entry.show()
+    var caption: Label=building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
+    if caption!=null:
+        caption.hide()
+    var room: Control=building_operation_panel.get_node_or_null("ForgeLivingRoom") as Control
+    if room!=null:
+        room.call("sync_site",state,site,iso_world.imperial_living_bindings if _native_map_active() else {})
+
+func _forge_open_room() -> void:
+    if selected_building!=SectMapPresentation.DEST_FORGE or not _building_operation_is_open():
+        return
+    var site: BuildingState=_facility_dashboard_site()
+    if site==null or site.status!=BuildingSystem.STATUS_ACTIVE or building_operation_panel.has_node("ForgeLivingRoom"):
+        return
+    var room:=FORGE_ROOM.new()
+    building_operation_panel.add_child(room)
+    room.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    room.back_requested.connect(_forge_close_room)
+    room.map_requested.connect(_forge_focus_worker)
+    room.sync_site(state,site,iso_world.imperial_living_bindings if _native_map_active() else {})
+
+func _forge_close_room() -> void:
+    if building_operation_panel==null:
+        return
+    var room: Node=building_operation_panel.get_node_or_null("ForgeLivingRoom")
+    if room!=null:
+        building_operation_panel.remove_child(room)
+        room.queue_free()
+
+func _forge_focus_worker(worker_id: String) -> void:
+    if not _native_map_active() or state==null:
+        return
+    var job: Dictionary=AT13_BINDING.build_index(state).get(worker_id,{})
+    var target: Dictionary=iso_world.imperial_living_bindings.get(worker_id,{})
+    var worker: DiscipleState=state.disciples.get(StringName(worker_id))
+    if worker==null or not bool(job.get("forge_live_job",false)) or str(target.get("job_id",""))!=str(job.get("job_id","")) or str(target.get("building_id",""))!=str(job.get("building_id","")) or not target.has("world"):
+        return
+    var foot: Vector2=target["world"]
+    _close_building_operation_panel(true)
+    _set_focus_target(foot,&"disciple",StringName(worker_id),worker.display_name,false)
+    native_close_ids.assign([worker_id])
+    native_close_kind="forge_work"
+    var zoom_value: float=SectIsometricWorldV1.IMPERIAL_NATIVE_MAX_ZOOM
+    _apply_camera(zoom_value,SectMapCamera.VIEW_RECT.get_center()-(foot-Vector2(0,38))*zoom_value,true)
+
 func _mining_open_room() -> void:
     if selected_building!=SectMapPresentation.DEST_MINE or not _building_operation_is_open() or _facility_dashboard_site()==null:
         return
@@ -1753,6 +1836,7 @@ func _mining_close_room() -> void:
 
 func _hide_building_operation_panel() -> void:
     _mining_close_room()
+    _forge_close_room()
     super._hide_building_operation_panel()
 
 func _mining_focus_worker(worker_id: String) -> void:
