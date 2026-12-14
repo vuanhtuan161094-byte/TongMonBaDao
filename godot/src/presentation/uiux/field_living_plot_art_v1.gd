@@ -7,6 +7,7 @@ const BED = preload("res://art/uiux/field_living_v1/soil_bed.svg")
 const WORKER = preload("res://src/presentation/p3/at13_worker_visual.gd")
 const AT13_BINDING = preload("res://src/presentation/p3/at13_job_binding.gd")
 const FIELD_MOTION = preload("res://src/presentation/uiux/field_work_motion.gd")
+const PRODUCTION_FX = preload("res://src/presentation/uiux/production_raster_fx.gd")
 const V3_DATA = preload("res://src/simulation/economy/economy_v3_r1_r3.gd")
 static var textures: Dictionary = {}
 var crop_texture: Texture2D
@@ -182,3 +183,6 @@ func _draw() -> void:
                 var props:=FIELD_MOTION.props_texture()
                 if props!=null:
                     draw_texture_rect_region(props,Rect2(origin+Vector2(128,33)*s,Vector2(24,24)*s),FIELD_MOTION.source_rect(work_profile,animation_frame))
+            if not work_job_id.is_empty() and not work_profile.is_empty():
+                var worker_foot: Vector2=dest.position+dest.size*Vector2(0.5,236.0/256.0)
+                PRODUCTION_FX.field(self,worker_foot,work_profile,animation_frame,candidate!=null,candidate!=null,dest.size.x/64.0)

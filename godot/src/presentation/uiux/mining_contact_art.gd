@@ -3,6 +3,7 @@ extends RefCounted
 ## pivot, station roots and paid job clock. No harvest/deposit event here.
 ## Contact centroids extracted from actual visible triangles in the exact
 ## CI447 R6.1 GLB, retained unchanged by CI450 ramp integration.
+const RASTER_FX = preload("res://src/presentation/uiux/production_raster_fx.gd")
 const SOURCE_GLB_SHA := "3765f00ac79fff6ff27a26ff7465755f3bbd606f34d35b769910a6850bb1005a"
 const CELL := 256.0
 const PIVOT := Vector2(128,236)
@@ -138,16 +139,5 @@ static func draw_tool(canvas: CanvasItem,base: Texture2D,frame: int,foot: Vector
         points.append(socket+(p-HEAD_SOCKET).rotated(float(pose["angle"]))*float(pose["head_scale"]))
     canvas.draw_polygon(points,PackedColorArray([Color.WHITE]),PackedVector2Array([Vector2.ZERO,Vector2(1,0),Vector2.ONE,Vector2(0,1)]),_head)
     if frame==STRIKE or frame==6:
-        # Local, short-lived mineral flecks at the fixed physical contact.
-        # Not an extraction, reward, cargo, damage or simulation event.
         var tint: Color=ORE_TINTS.get(ore,Color("c4b8a2"))
-        var strength: float=1.0 if frame==STRIKE else 0.55
-        var radius:=extent*0.09
-        for i in range(5):
-            var angle:=float(i)*1.29+0.28
-            var d:=Vector2.from_angle(angle)
-            var at:=contact+d*radius*(0.32 if frame==STRIKE else 0.82)
-            var tangent:=d.orthogonal()
-            canvas.draw_colored_polygon(PackedVector2Array([at+d*radius*0.40,at+tangent*radius*0.13,at-tangent*radius*0.13]),Color(tint.r,tint.g,tint.b,strength))
-        if frame==STRIKE:
-            canvas.draw_circle(contact,maxf(0.5,extent*0.028),Color(1.0,0.93,0.76,0.85),true,-1.0,true)
+        RASTER_FX.mine(canvas,contact,extent,frame,tint)

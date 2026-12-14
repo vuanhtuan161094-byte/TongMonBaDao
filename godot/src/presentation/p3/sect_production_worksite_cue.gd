@@ -219,11 +219,19 @@ func display(snapshot: Dictionary) -> void:
     percentage.visible = active or waiting
     var fill := progress.get_theme_stylebox("fill") as StyleBoxFlat
     if fill != null:
-        var source_color := Color(0.88,0.61,0.27,1.0) if title_text.begins_with("Mỏ") else (Color(0.25,0.70,0.53,1.0) if title_text.begins_with("Linh Lâm") else Color(0.36,0.68,0.91,1.0))
+        var source_color: Color=Color("75bc85")
+        if title_text.begins_with("Mỏ"):
+            source_color=Color("d4ae72")
+        elif title_text.begins_with("Linh Lâm"):
+            source_color=Color("68b09a")
+        elif title_text.begins_with("Luyện Khí"):
+            source_color=Color("d7a465")
+        elif title_text.begins_with("Linh Điền"):
+            source_color=Color("73b889")
         fill.bg_color = PENDING_COLOR if waiting else source_color
         if art03_flow != null:
             var fx_mode := "mine" if title_text.begins_with("Mỏ") else "jade_flow"
-            var receipt_mode := "harvest" if title_text.begins_with("Linh Điền") else "reward"
+            var receipt_mode: String="harvest" if title_text.begins_with("Linh Điền") else ("forest" if title_text.begins_with("Linh Lâm") else "reward")
             art03_flow.call("set_activity",active and not waiting,source_color,fx_mode,receipt_mode)
     progress.tooltip_text = "Chờ scheduler kết toán, chưa nhập kho" if waiting else detail_text
     percentage.text = "%d%%" % roundi(fraction) if active or waiting else "—"

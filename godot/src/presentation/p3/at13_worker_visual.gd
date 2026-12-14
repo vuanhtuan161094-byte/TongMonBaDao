@@ -10,6 +10,7 @@ const FIELD_MOTION := preload("res://src/presentation/uiux/field_work_motion.gd"
 const MINE_MOTION := preload("res://src/presentation/uiux/mining_work_motion.gd")
 const MINE_CONTACT = preload("res://src/presentation/uiux/mining_contact_art.gd")
 const FORGE_MOTION = preload("res://src/presentation/uiux/forge_work_motion.gd")
+const PRODUCTION_FX = preload("res://src/presentation/uiux/production_raster_fx.gd")
 static var cache: Dictionary = {}
 var job := ""
 var mode := ""
@@ -224,6 +225,8 @@ func _draw() -> void:
         var props:=FIELD_MOTION.props_texture()
         if props!=null:
             draw_texture_rect_region(props,Rect2(-9,-22,28,28),FIELD_MOTION.source_rect(field_profile,frame))
+    if mode=="work" and not field_profile.is_empty() and not field_job_id.is_empty() and body!=null:
+        PRODUCTION_FX.field(self,Vector2.ZERO,field_profile,frame,field_face_left,candidate!=null,1.0)
     if not forge_profile.is_empty():
         FORGE_MOTION.draw_activity(self,Vector2.ZERO,forge_contact_delta,forge_station,forge_profile,frame)
     if show_badge and get_global_transform().x.length()*SIZE >= 36.0:
