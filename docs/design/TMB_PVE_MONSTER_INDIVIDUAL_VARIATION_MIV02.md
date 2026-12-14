@@ -14,6 +14,9 @@ Source blobs:
 - docs/design/TMB_PVE_MONSTER_INDIVIDUAL_VARIATION_MIV01.md 1804a9a27b81d23edab04409623768f4ed603445
 - docs/design/TMB_COMBAT_FOUNDATION_DESIGN_CF02.md e010eaacfb289d51102816b963df67d983bef23e
 
+**Continuation ECO01–02 (14/12/2026):** [Detailed 25 local and9 named encounters](TMB_PVE_ENCOUNTER_DEEP_DESIGN_ECO01.md), [whole-roster balance and progression](TMB_PVE_ECOSYSTEM_BALANCE_AND_PROGRESSION.md). 94/94 first-pass detailed candidates; previous evidence remains historical. New numeric/AI/skill/phase/balance proposals OPEN, no runtime approval.
+
+
 ## 1. Completeness and source reconciliation
 - Actual dossier inspection: all 60 unique exact species headings, counts 10+15+16+19, 780 secondary, 600 elemental, 720 typed numeric fields read from NEW columns, exact basic and every signature ref found in respective profile. All 60 have identity/role/lore, morphology, ecology/AI, basic/signature/trait, counterplay/art, source/loot. No runtime proof. [MMD01](TMB_PVE_MONSTER_MASTER_DESIGN.md) R1–3; [MMD02](TMB_PVE_MONSTER_MASTER_DESIGN_MMD02.md) R4–10; [MMD03](TMB_PVE_MONSTER_MASTER_DESIGN_MMD03.md) R11–20; [MMD04](TMB_PVE_MONSTER_MASTER_DESIGN_MMD04.md) R21–29 and R30 fallback. Primary HP/ATK/DEF source vs candidate tables retained raw/rounded display.
 - 38 distinct direct ordinary/legacy encounter identities INCLUDING legacy Boss; 32 direct R24 normal, 6 legacy finite incl Boss, 22 no direct ordinary/legacy source; separate leader variant does not grant direct ordinary route. 3 continuous HP0 R1 species distinct from finite. R30 repeats R29.4 Vô Tướng Yêu Long; no new R30 species or conversion to R30.10. Local leader/named bosses own exact level/stat/affinity, never random. No extra source/loot or population/admission. Existing finite random roster weights and leader replacement unchanged.

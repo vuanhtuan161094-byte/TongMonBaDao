@@ -1083,3 +1083,7 @@ Owner B and explicit feedback on decimals, random individual variation and sourc
 
 ## MMD04 + MIV02 — TOTAL BESTIARY CLOSURE (14/12/2026 ICT)
 Owner C explicitly authorizes design closure of 60 anchor species and individual variation. [MMD04 19 Thần giới](TMB_PVE_MONSTER_MASTER_DESIGN_MMD04.md), [MIV02 normalized 60, source audit, all 600 logical camp keys and weighted balance](TMB_PVE_MONSTER_INDIVIDUAL_VARIATION_MIV02.md). 52 curated alternate affinity candidates,8 fixed, source/role/level separation; 22 direct source HOLD. 67875 varied stat triples,35400 deterministic prototype comparisons,814740 neutral arithmetic terms (not battles), separate elemental/typed and fixed leader/named checks. All numbers and runtime adoption OPEN. No new species/loot/earned source/physical camps, no gameplay, Save, economy, CI or art change. Remaining 25 local leader/9 named deep variants separate.
+
+
+## ECO01–02 — TOTAL PVE ECOSYSTEM CLOSURE (14/12/2026)
+Owner C completes first detailed research pass 94 profiles, [25 leaders/9 named/38 skill refs](TMB_PVE_ENCOUNTER_DEEP_DESIGN_ECO01.md), [60+34 profile pressure, source roster and progression](TMB_PVE_ECOSYSTEM_BALANCE_AND_PROGRESSION.md). Source170 D rows matched; 124200 individual and28242 wave arithmetic terms, not battles or earned proof. Six ordinary and eight local leader D5 pressure risks, no source HP/ATK/loot adjustment. All new numerical mechanics OPEN, no runtime/Save/economy/CI/asset changes.

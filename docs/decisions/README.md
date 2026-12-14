@@ -158,3 +158,7 @@ Owner explicitly selects C — TOTAL PVE REFOUNDATION, MB01–MB08, 94 profiles/
 
 ### PvE bestiary research scope — owner 2026-12-14
 Owner explicitly selects C — TOTAL BESTIARY CLOSURE, extending 5126ec86: complete all60 species first-pass deep dossiers and MIV02 individual variation, bloodline/affinity/stats/local level/balance for review. [MMD04](../design/TMB_PVE_MONSTER_MASTER_DESIGN_MMD04.md) and [MIV02](../design/TMB_PVE_MONSTER_INDIVIDUAL_VARIATION_MIV02.md). Scope OWNER_AUTHORIZED_RESEARCH; MIV-D01–05, new zone weights, role/affinity/rounding choices, MB-D01–08 and all specific mechanics remain OPEN. Separate 25 local leader and9 named deep variants not granted runtime. E03=A, post-reset CF02, effective non-combat LOCKs and Q order preserved. No source/loot/Save/runtime/data/CI/asset changes, no main merge or Codex Cloud.
+
+
+### PvE ecosystem research scope — owner 2026-12-14
+Owner explicitly selects C — TOTAL PVE ECOSYSTEM CLOSURE, extends e8041599: 60 species balance,25 local leaders,9 named bosses, combinations/ecology/conquest quantitative design to review. [ECO01](../design/TMB_PVE_ENCOUNTER_DEEP_DESIGN_ECO01.md) [ECO02](../design/TMB_PVE_ECOSYSTEM_BALANCE_AND_PROGRESSION.md). 94 first-pass deep profiles. Scope OWNER_AUTHORIZED_RESEARCH, ECO-D01–06, MIV-D01–05 and all specific new numbers OPEN, no inferred approval. CF02/E03=A, actual source/admission/receipt, effective non-combat LOCKs and Q order preserved. No runtime/data/Save/CI/asset/source, main merge or Codex Cloud.

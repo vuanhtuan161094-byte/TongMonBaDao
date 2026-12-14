@@ -2,6 +2,9 @@
 2026-12-14 ICT. **OWNER_AUTHORIZED_RESEARCH / CANDIDATE_OPEN / IMPLEMENTATION_NOT_GRANTED.**
 Owner: “Chọn C — TOTAL PVE REFOUNDATION. Mở lại phạm vi nghiên cứu PvE chuyên sâu. Kế thừa HEAD mới nhất PR72, 94 hồ sơ nguồn và CF02. Thực hiện MB01–MB08 theo lô lớn, thiết kế định lượng, nghiên cứu các game tham chiếu, không tự thay đổi LOCK, chưa sửa runtime, không merge main, không Codex Cloud.”
 
+**Continuation ECO01–02 (14/12/2026):** [Detailed 25 local and9 named encounters](TMB_PVE_ENCOUNTER_DEEP_DESIGN_ECO01.md), [whole-roster balance and progression](TMB_PVE_ECOSYSTEM_BALANCE_AND_PROGRESSION.md). 94/94 first-pass detailed candidates; previous evidence remains historical. New numeric/AI/skill/phase/balance proposals OPEN, no runtime approval.
+
+
 Exact source pin `6b390fa34b8d195698105a4098f711e04f5684d5`. [Combat reset](../decisions/README.md#combat-decision-reset--owner-2026-12-12), [CF02 §12](TMB_COMBAT_FOUNDATION_DESIGN_CF02.md#12-owner-acceptance--2026-12-12-0957-ict): FD01–08=B design directions, not numeric approval. Pre-reset Combat choices historical, non-combat contracts and E03=A preserved. Existing [94-profile encyclopedia](TMB_PVE_MONSTER_ENCYCLOPEDIA.md), [Boss](TMB_PVE_MONSTER_ENCYCLOPEDIA_BOSSES.md), [PVE10](TMB_PVE10_MONSTER_EQUIPMENT_POWER_BALANCE.md), [scoped research](TMB_PVE_FARMING_RESEARCH.md). Source blobs:
 - docs/design/D16_MONSTER_ANCHOR_COMBAT_CANDIDATE.json 917114e1b31a162b157feb249e3e5c1c4465fbe2
 - godot/data/combat/r24_local_leaders.json 95a2752ef71e4da4f1ff03d4bc1a587e525cafec

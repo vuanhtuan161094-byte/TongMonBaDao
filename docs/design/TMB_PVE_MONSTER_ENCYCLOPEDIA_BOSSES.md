@@ -1,5 +1,8 @@
 # PVE09 — BÁCH KHOA: 25 THỦ LĨNH VÀ 9 BOSS ĐỊNH DANH
 
+**Continuation ECO01–02 (14/12/2026):** [Detailed 25 local and9 named encounters](TMB_PVE_ENCOUNTER_DEEP_DESIGN_ECO01.md), [whole-roster balance and progression](TMB_PVE_ECOSYSTEM_BALANCE_AND_PROGRESSION.md). 94/94 first-pass detailed candidates; previous evidence remains historical. New numeric/AI/skill/phase/balance proposals OPEN, no runtime approval.
+
+
 09/12/2026 · evidence pin `cbd91716cf7d96044dfd4cd981c144895407da00` · **READ-ONLY / IMPLEMENTATION_NOT_GRANTED**
 
 [60 loài và Atlas bản đồ](TMB_PVE_MONSTER_ENCYCLOPEDIA.md) · [Nguồn rơi và công dụng](TMB_PVE_MONSTER_ENCYCLOPEDIA_LOOT_INDEX.md) · [Hồ sơ PvE chính](TMB_PVE_FARMING_RESEARCH.md).
