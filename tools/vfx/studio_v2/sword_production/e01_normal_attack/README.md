@@ -1,0 +1,8 @@
+# E01 — PREMIUM NORMAL ATTACK candidate R1
+Owner 2026-12-14 17:02 ICT: E only; all other skill VFX paused. Exact BC01/E card from 6b561ec2 and live source pin 3f6814c10fb76c361645cc85c77f5d5b2665cde5. Keep ONE GAME, ONE STUDIO, Save and combat/VFX HOLD. No native installation in the game, no combat/economy changes.
+
+- Three tier fixtures use the existing AS48 four-frame performer and exact grip transform. The held weapon is the existing *candidate* (not an assertion of missing approved K01).
+- Normal recording: 4 seconds base cadence then 4 seconds at I=.25. Slow recording: .25 interval at .25x display playback. Primary .4I; T/S standard split projection .64I. N no projection; T3/S5 cells at 12 cells/s are staged visualization paths, not runtime geometry proof. No fan/focus/Vô Ảnh, passive effects or other skills.
+- Real painted R1 source crops for normal silver wake and detached water blade, body/core separated; original Jade Effekseer 1.80.7 trail on projected blade only. V05 impact source used locally as candidate; existing IMP01 R4 remains untouched. Artwork and four-frame actor are candidates, not premium approval.
+- Render via actual Godot 4.7.2 Movie Maker at 1280x720 60fps; six videos, six stills, exact synthetic hit/miss/launch/settle receipts and limited QA. No gameplay claims or hardware FPS claims. Native movie output is isolated evidence, not canonical Web release.
+- One scoped job in existing CHG01 evidence workflow; [E01-only] push skips unrelated pilot jobs. Do not modify or activate F01, F07, F10 or any other skill. Only review actual finished artifact before closing visual gate.
