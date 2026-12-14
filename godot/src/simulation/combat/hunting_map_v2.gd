@@ -1,6 +1,8 @@
 class_name HuntingMapV2
 extends RefCounted
 
+const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+
 # Each existing map has FIVE selectable PvE grades; this is not a global
 # Evil Hunter Tycoon-style difficulty switch. Monster and reward numbers PILOT.
 # Encounter-level rare tier odds, NOT a global exclusion of Elite/Boss.
@@ -502,7 +504,7 @@ static func _ordinary_r1_victory_roster(state: SimulationState,spawn_data: Dicti
         return {"ok":false,"reason":"ordinary_r1_victory_roster_mismatch"}
     for mob in canonical["monsters"]:
         var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
-        if str(actual.get("side","")) != "monster" or str(actual.get("tier","")) != "normal" or str(actual.get("species_id","")) != str(mob["species_id"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])):
+        if str(actual.get("side","")) != "monster" or str(actual.get("tier","")) != "normal" or str(actual.get("species_id","")) != str(mob["species_id"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or not PVF.matches_source(actual,mob,int(spawn_data.get("reward_seed",0))):
             return {"ok":false,"reason":"ordinary_r1_victory_roster_mismatch"}
     return {"ok":true,"ordinary":true,"spawn_data":canonical}
 
@@ -551,7 +553,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
             if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or bool(actual.get("v63_summon_no_reward",false)):
                 return {"ok":false,"reason":"r24_victory_roster_mismatch"}
-            if str(actual.get("tier","")) != str(mob["tier"]) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id","")):
+            if str(actual.get("tier","")) != str(mob["tier"]) or not PVF.matches_source(actual,mob,int(spawn_data.get("reward_seed",0))) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id","")):
                 return {"ok":false,"reason":"r24_leader_roster_mismatch"}
         spawn_data = canonical
     var gear_plan: Dictionary = {"ok":true,"gear":{}}
@@ -567,7 +569,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             verified = false
         for mob in mobs:
             var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
-            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or str(actual.get("tier","")) != str(mob["tier"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or bool(actual.get("v63_summon_no_reward",false)) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id","")) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])):
+            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or str(actual.get("tier","")) != str(mob["tier"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or bool(actual.get("v63_summon_no_reward",false)) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id","")) or not PVF.matches_source(actual,mob,int(spawn_data.get("reward_seed",0))):
                 verified = false
                 break
         if verified:

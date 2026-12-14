@@ -1373,7 +1373,7 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
                     str(row.get("tier","")) != str(original["tier"]) or \
                     str(row.get("race_id","")) != str(original["race_id"]):
                     return {"ok":false,"reason":"monster_provenance_mismatch"}
-                if not PVF.matches_source(row,original):
+                if not PVF.matches_source(row,original,int(saved.get("reward_seed",0))):
                     return {"ok":false,"reason":"monster_stat_content_incompatible"}
                 if str(row.get("r24_local_leader_id","")) != str(original.get("r24_local_leader_id","")):
                     return {"ok":false,"reason":"local_leader_provenance_mismatch"}

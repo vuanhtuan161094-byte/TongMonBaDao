@@ -1,6 +1,8 @@
 class_name PveDistributedWorldV1
 extends RefCounted
 
+const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+
 # PVE-P0: one persistent 192x192 Source A world with at most 30 independent
 # hunters and a 200-slot registry. Only the zones near active hunters load
 # monster actors. Offscreen monster AI is dormant; spawn timers stay canonical.
@@ -107,6 +109,7 @@ static func _validate_dormant_actor(session: HuntingPveRunV2,slot_id: String,row
         and float(row.get("hp",0.0)) <= float(row.get("max_hp",0.0)) \
         and float(row.get("max_hp",0.0)) > 0.0 \
         and row.get("stats",{}) is Dictionary \
+        and PVF.valid_saved_life(row) and PVF.valid_effects(row) and PVF.valid_dots(row,b.now,1000000000.0) \
         and str(row.get("tier","")) == "normal" \
         and HuntingMapV2.REGION_CONTENT[PveMultiCampPopulationV1.ZONE]["normal"].has(
             str(row.get("species_id","")))

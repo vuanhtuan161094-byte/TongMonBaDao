@@ -228,16 +228,31 @@ static func valid_saved_life(actor: Dictionary) -> bool:
 
 # Existing finite Save compatibility check: native identity first; then compare
 # the frozen baseline, not current HP or current catalogue re-roll.
-static func matches_source(actor: Dictionary, original: Dictionary) -> bool:
+static func matches_source(actor: Dictionary, original: Dictionary, seed: int) -> bool:
     if not actor.has("pvf01_life"):
-        return is_equal_approx(float(actor["max_hp"]),float(original["stats"]["max_hp"]))
+        return is_equal_approx(float(actor.get("max_hp",0.0)),float(original["stats"]["max_hp"]))
     if not valid_saved_life(actor):
         return false
     var life: Dictionary = actor["pvf01_life"]
     if str(life["life_id"]) != str(original.get("encounter_id","")) or int(life["generation"]) != 0 or int(life["realm"]) != int(original["realm_index"]) or int(life["floor"]) != int(original["floor_index"]):
         return false
-    for channel in CORE:
-        if not is_equal_approx(float(life["source_core"][channel]),float(original["stats"][channel])):
+    # Immutable V1 ticket bands and core factors verify proof even when
+    # subsequent tuning versions change. Never trust a claimed factor alone.
+    var roll := ticket(seed,str(life["life_id"]),0,str(life["profile_id"]),"role",100)
+    var role := "balanced" if roll < 50 else ("vital" if roll < 65 else ("fierce" if roll < 80 else ("armored" if roll < 90 else "nimble")))
+    var grade := ticket(seed,str(life["life_id"]),0,str(life["profile_id"]),"micro",5)-2
+    if str(life["role"]) != role or int(life["micro_grade"]) != grade:
+        return false
+    var role_factors: Dictionary = {
+        "balanced":[1.0,1.0,1.0],"vital":[1.12,0.94,1.0],
+        "fierce":[0.88,1.06,1.0],"armored":[1.0,0.94,1.15],"nimble":[1.0,1.06,0.85]
+    }
+    var factors: Array = role_factors[role]
+    for i in range(CORE.size()):
+        var channel: String = CORE[i]
+        var baseline := float(original["stats"][channel])
+        var expected := maxi(1,int(floorf(baseline*float(factors[i])*(1.0+(0.02 if i == 0 else -0.01)*grade)+0.5)))
+        if not is_equal_approx(float(life["source_core"][channel]),baseline) or not is_equal_approx(float(actor["stats"][channel]),float(expected)):
             return false
     return true
 
@@ -246,7 +261,7 @@ static func _contact(battle, origin: Vector2, at: Vector2, reach: float) -> bool
         return false
     if not battle.world_mode or Vector2i(origin.floor()) == Vector2i(at.floor()):
         return true
-    var path: Array = battle._world_path(origin,at)
+    var path: Array[Vector2i] = battle._world_path(origin,at)
     return battle._world_route_distance(origin,path) <= reach+0.08
 
 static func _pack_allies(battle, actor: Dictionary, reach: float) -> Array:
@@ -304,8 +319,8 @@ static func try_signature(battle, actor: Dictionary, target: Dictionary) -> bool
     actor["next_skill"] = battle.now+windup+cooldown
     battle._event("telegraph",{"caster":actor["id"],"center":center,
         "radius":float(spec["extent"]) if shape == "circle" else reach,
-        "shape":shape,"skill":str(spec["id"]),"skill_id":str(spec["id"]),
-        "cast_id":cast_id,"release_at":battle.now+windup})
+        "shape":shape,"origin":origin,"direction":direction,"extent":float(spec["extent"]),"width":float(spec["width"]),
+        "skill":str(spec["id"]),"skill_id":str(spec["id"]),"cast_id":cast_id,"release_at":battle.now+windup})
     return true
 
 static func valid_cast(actor: Dictionary, cast: Dictionary) -> bool:
@@ -362,6 +377,10 @@ static func release_signature(battle, caster: Dictionary, cast: Dictionary) -> v
         caster["v63_capacity_shield_remaining"] = maxf(remaining,float(caster["max_hp"])*amount)
         caster["v63_capacity_shield_until"] = battle.now+duration
         caster["v63_capacity_shield_skill_id"] = skill_id
+        caster["v63_capacity_shield_origin_cast_id"] = str(cast["cast_id"])
+        caster["v63_capacity_shield_origin_caster_id"] = str(caster["id"])
+        caster["v63_capacity_shield_absorption_sequence"] = 0
+        caster["v63_capacity_shield_caster_position_at_cast"] = caster["position"]
         battle._event("status_applied",{"caster":caster["id"],"target":caster["id"],"skill_id":skill_id,"status":"capacity_shield","until":battle.now+duration,"capacity":caster["v63_capacity_shield_remaining"]})
         return
     if shape == "guard":
@@ -375,7 +394,18 @@ static func release_signature(battle, caster: Dictionary, cast: Dictionary) -> v
             apply_effect(battle,caster,ally,spec,"attack_buff")
         return
     var loss_sum := 0.0
-    var targets := _targets(battle,caster,cast,spec)
+    var targets: Array = []
+    if shape == "dash_single":
+        var target: Dictionary = battle.actors.get(str(cast["target_id"]),{})
+        if not target.is_empty() and float(target["hp"]) > 0.0 and _contact(battle,caster["position"],target["position"],float(spec["range"])):
+            var start: Vector2 = caster["position"]
+            var at: Vector2 = target["position"]
+            var reach := float(caster.get("range",1.5))
+            displace(battle,caster,at-start,minf(float(spec["extent"]),maxf(0.0,start.distance_to(at)-reach*0.8)))
+            if _contact(battle,caster["position"],target["position"],reach):
+                targets.append(target)
+    else:
+        targets = _targets(battle,caster,cast,spec)
     for enemy in targets:
         var hit_context := {"cast_id":str(cast["cast_id"]),"event_id":str(cast["cast_id"])+"/hit/"+str(enemy["id"]),
             "pvf01_penetration":amount if effect == "pen" else 0.0}
@@ -383,7 +413,20 @@ static func release_signature(battle, caster: Dictionary, cast: Dictionary) -> v
         loss_sum += damage
         if damage > 0.0:
             battle._event("skill_hit",{"caster":caster["id"],"target":enemy["id"],"skill_id":skill_id,"cast_id":str(cast["cast_id"]),"damage":damage})
-            if float(enemy["hp"]) > 0.0 and effect not in ["heal_loss","pen","push","poison","burn"]:
+            if float(enemy["hp"]) <= 0.0:
+                continue
+            if effect == "push":
+                if roll_effect(battle,caster,enemy,spec,"knockback"):
+                    displace(battle,enemy,(enemy["position"] as Vector2)-(caster["position"] as Vector2),amount)
+            elif effect in ["poison","burn"]:
+                apply_dot(battle,caster,enemy,spec,effect)
+            elif effect == "root_poison":
+                var root_spec := spec.duplicate(true)
+                root_spec["amount"] = 0.0
+                root_spec["duration"] = 0.8
+                apply_effect(battle,caster,enemy,root_spec,"root")
+                apply_dot(battle,caster,enemy,spec,"poison")
+            elif effect not in ["heal_loss","pen"]:
                 apply_effect(battle,caster,enemy,spec,effect)
     if effect == "heal_loss" and loss_sum > 0.0 and float(caster["hp"]) > 0.0:
         var heal := minf(float(caster["max_hp"])-float(caster["hp"]),minf(loss_sum*amount,float(caster["max_hp"])*float(spec.get("heal_cap",1.0))))
@@ -391,15 +434,12 @@ static func release_signature(battle, caster: Dictionary, cast: Dictionary) -> v
             caster["hp"] = float(caster["hp"])+heal
             battle._event("heal",{"caster":caster["id"],"target":caster["id"],"amount":heal,"skill_id":skill_id})
 
-# Lightweight finite typed effects; held movement/DoT never masquerade as a
-# completed action. Same category strongest active amount, no stack inflation.
+# Lightweight typed effects, strongest active category without stacking.
 static func apply_effect(battle, caster: Dictionary, target: Dictionary, spec: Dictionary, effect: String) -> void:
     if not ["attack_buff","slow","weaken","stun","root","shred","mark"].has(effect):
         return
     var resist_key := "attack_down" if effect == "weaken" else ("defense_down" if effect == "shred" else effect)
-    var typed: Dictionary = target.get("pvf01_life",{}).get("typed_resistances",{})
-    var probability := 1.0 if effect == "attack_buff" else clampf(float(spec["chance"])+float(caster["stats"].get("effect_hit",0.0))-float(target["stats"].get("effect_resistance",0.0))-float(typed.get(resist_key,0.0)),0.0,1.0)
-    if probability < 1.0 and not battle.rng.chance(probability):
+    if effect != "attack_buff" and not roll_effect(battle,caster,target,spec,resist_key):
         return
     var statuses: Dictionary = target.get("pvf01_effects",{})
     var old: Dictionary = statuses.get(effect,{})
@@ -429,5 +469,97 @@ static func valid_effects(actor: Dictionary) -> bool:
             return false
         var row = statuses[key]
         if not row is Dictionary or not is_finite(float(row.get("amount",-1.0))) or float(row.get("amount",-1.0)) < 0.0 or float(row.get("amount",-1.0)) > 1.0 or not is_finite(float(row.get("until",-1.0))) or float(row.get("until",-1.0)) < 0.0 or str(row.get("caster","")).is_empty():
+            return false
+    return true
+
+static func displace(battle, actor: Dictionary, direction: Vector2, distance: float) -> bool:
+    if direction.length_squared() < 0.000001 or distance <= 0.0 or float(actor.get("hp",0.0)) <= 0.0:
+        return false
+    var start: Vector2 = actor["position"]
+    var at := start
+    var unit := direction.normalized()
+    var remaining := distance
+    # Stop before every blocked sub-cell; never cross a wall or move outside
+    # the authoritative map. Existing world body avoidance resolves crowding.
+    while remaining > 0.000001:
+        var step := minf(0.25,remaining)
+        var next := at+unit*step
+        if not battle.is_world_position_allowed(next):
+            break
+        if battle.world_mode:
+            next = battle._world_monster_step(actor,next,start+unit*distance)
+            if not battle.is_world_position_allowed(next) or next.distance_to(at) > step+0.001 or (next-at).dot(unit) <= 0.000001:
+                break
+        at = next
+        actor["position"] = at
+        remaining -= step
+    if start.distance_to(at) > 0.00001:
+        battle._event("move",{"actor_id":actor["id"],"position":at,"pvf01_displacement":true})
+        return true
+    return false
+
+static func roll_effect(battle, caster: Dictionary, target: Dictionary, spec: Dictionary, typed_key: String) -> bool:
+    var typed: Dictionary = target.get("pvf01_life",{}).get("typed_resistances",{})
+    var p := clampf(float(spec["chance"])+float(caster["stats"].get("effect_hit",0.0))-float(target["stats"].get("effect_resistance",0.0))-float(typed.get(typed_key,0.0)),0.0,1.0)
+    return p >= 1.0 or (p > 0.0 and battle.rng.chance(p))
+
+# Native hit settlement owns HP and death. One timed snapshot per source and
+# DoT family; the same source refreshes instead of accumulating stacks.
+static func apply_dot(battle, caster: Dictionary, target: Dictionary, spec: Dictionary, effect: String) -> void:
+    if not roll_effect(battle,caster,target,spec,effect):
+        return
+    var rows: Dictionary = target.get("pvf01_dots",{})
+    var key := effect+"/"+str(caster["id"])
+    var attack := float(caster["stats"]["attack"])*(1.0+status(caster,"attack_buff",battle.now))*(1.0-status(caster,"weaken",battle.now))
+    rows[key] = {"source":str(caster["id"]),"family":effect,"skill_id":str(spec["id"]),"element":str(spec["element"]),
+        "attack":attack,"penetration":float(caster["stats"].get("defense_penetration",0.0)),
+        "ratio":float(spec["amount"]),"next_tick":battle.now+1.0,"until":battle.now+float(spec["duration"])}
+    target["pvf01_dots"] = rows
+    battle._event("status_applied",{"caster":caster["id"],"target":target["id"],"status":effect,"skill_id":spec["id"],"until":rows[key]["until"]})
+
+static func tick_dots(battle) -> void:
+    var ids: Array = battle.actors.keys()
+    ids.sort()
+    for id in ids:
+        var target: Dictionary = battle.actors[id]
+        if not target.has("pvf01_dots") or float(target["hp"]) <= 0.0:
+            continue
+        var rows: Dictionary = target["pvf01_dots"]
+        var keys: Array = rows.keys()
+        keys.sort()
+        for key in keys:
+            var row: Dictionary = rows[key]
+            var caster: Dictionary = battle.actors.get(str(row["source"]),{})
+            if caster.is_empty() or float(caster["hp"]) <= 0.0:
+                rows.erase(key)
+                continue
+            if float(row["next_tick"]) <= battle.now+0.000001 and float(row["next_tick"]) <= float(row["until"])+0.000001:
+                battle._deal_direct(caster,target,float(row["ratio"]),"dot",false,str(row["element"]),false,str(row["skill_id"]),{"pvf01_dot_attack":float(row["attack"]),"pvf01_dot_penetration":float(row["penetration"])})
+                battle._event("status_tick",{"caster":caster["id"],"target":target["id"],"status":row["family"],"skill_id":row["skill_id"]})
+                row["next_tick"] = float(row["next_tick"])+1.0
+            if battle.now >= float(row["until"]):
+                rows.erase(key)
+            if float(target["hp"]) <= 0.0:
+                rows.clear()
+                break
+        if rows.is_empty():
+            target.erase("pvf01_dots")
+
+static func valid_dots(actor: Dictionary, now: float, max_time: float) -> bool:
+    var rows = actor.get("pvf01_dots",{})
+    if not rows is Dictionary or rows.size() > 80:
+        return false
+    for key in rows:
+        var row = rows[key]
+        if not row is Dictionary or not ["burn","poison"].has(str(row.get("family",""))) or str(key) != str(row.get("family",""))+"/"+str(row.get("source","")) or str(row.get("source","")).is_empty():
+            return false
+        if not str(row.get("skill_id","")).begins_with("tmb.monster.skill.") or not CombatStatsV2.ELEMENTS.has(str(row.get("element",""))):
+            return false
+        for field in ["attack","penetration","ratio","next_tick","until"]:
+            if not is_finite(float(row.get(field,-1.0))) or float(row.get(field,-1.0)) < 0.0:
+                return false
+        if float(row["attack"]) <= 0.0 or float(row["ratio"]) > 0.2 or float(row["penetration"]) > 1.0 or float(row["until"]) > max_time+90.0 or float(row["next_tick"]) > float(row["until"])+1.0:
+            return false
+        if float(actor.get("hp",0.0)) > 0.0 and float(row["until"]) > now and float(row["next_tick"]) <= now:
             return false
     return true

@@ -794,6 +794,7 @@ func step(viewed_map: bool = false) -> Dictionary:
     var performance_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     now += STEP_SECONDS
     _process_status_effects()
+    PVF.tick_dots(self)
     R24EarnedGear.leader_tick_poison(self)
     V63HumanSkillCombatSystem.process_status_effects(self)
     _release_casts()
@@ -806,7 +807,11 @@ func step(viewed_map: bool = false) -> Dictionary:
             continue
         if _count_alive("disciple") == 0 or (_count_alive("monster") == 0 and not continuous_mode):
             break
-        if PVF.blocked(actor,"stun",now) or now < float(actor.get("pvf01_recover_until",-1.0)):
+        if PVF.blocked(actor,"stun",now):
+            if world_mode:
+                _cancel_world_basic(actor,"pvf01_stun")
+            continue
+        if now < float(actor.get("pvf01_recover_until",-1.0)):
             continue
         # A world basic attack commits its target before HP is changed.
         # Release once, then observe the recovery phase; no double action.
@@ -873,7 +878,7 @@ func step(viewed_map: bool = false) -> Dictionary:
         var distance := (actor["position"] as Vector2).distance_to(target["position"])
         var basic_attack_range := float(actor["range"])
         var attack_range := V63HumanSkillCombatSystem.preferred_offensive_range(actor)
-        if world_mode and _spread_world_monster(actor,target,basic_attack_range):
+        if world_mode and not PVF.blocked(actor,"root",now) and _spread_world_monster(actor,target,basic_attack_range):
             continue
         # No advancing into basic-attack range while an equipped ranged spell
         # already covers the target. Cast cooldown never causes a melee rush.
@@ -1438,7 +1443,11 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var t_stats: Dictionary = V63HumanSkillCombatSystem.effective_defense_stats(target,target["stats"])
     a_stats["attack"] = float(a_stats["attack"])*(1.0+PVF.status(attacker,"attack_buff",now))*(1.0-PVF.status(attacker,"weaken",now))
     t_stats["defense"] = float(t_stats["defense"])*(1.0-PVF.status(target,"shred",now))
-    ratio *= 1.0+PVF.status(target,"mark",now,str(attacker["id"]))
+    if kind not in ["dot","v63_poison","r24_special_packet"]:
+        ratio *= 1.0+PVF.status(target,"mark",now,str(attacker["id"]))
+    if kind == "dot" and attacker.has("pvf01_life") and cast_event_context.has("pvf01_dot_attack"):
+        a_stats["attack"] = maxf(0.0,float(cast_event_context["pvf01_dot_attack"]))
+        a_stats["defense_penetration"] = clampf(float(cast_event_context.get("pvf01_dot_penetration",0.0)),0.0,1.0)
     if attacker.has("pvf01_life"):
         a_stats["defense_penetration"] = maxf(float(a_stats.get("defense_penetration",0.0)),clampf(float(cast_event_context.get("pvf01_penetration",0.0)),0.0,1.0))
     t_stats["defense"] = float(t_stats.get("defense",0.0))*R24EarnedGear.sustained_talisman_factor(target,"design.phu.06")
@@ -1634,7 +1643,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         if V63PveMasteryReceipts.queue_cast(attacker,resolved_skill_id,practice_id,true):
             attacker["r24_basic_practice_recorded"] = true
     if shield_absorbed > 0.0:
-        var shield_event := "v63_palm_guard_absorbed" if shield_skill_id.begins_with("tmb.skill.palm.") else "v63_spear_shield_absorbed"
+        var shield_event := "pvf01_shield_absorbed" if shield_skill_id.begins_with("tmb.monster.skill.") else ("v63_palm_guard_absorbed" if shield_skill_id.begins_with("tmb.skill.palm.") else "v63_spear_shield_absorbed")
         var shield_absorption_sequence := int(target.get("v63_capacity_shield_absorption_sequence",0))+1
         target["v63_capacity_shield_absorption_sequence"] = shield_absorption_sequence
         var shield_origin_cast_id := str(target.get("v63_capacity_shield_origin_cast_id",""))

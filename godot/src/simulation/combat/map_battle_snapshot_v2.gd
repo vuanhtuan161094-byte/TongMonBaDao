@@ -174,7 +174,7 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
             return {"ok":false,"reason":"invalid_actor_hp"}
         if absf(max_hp-float(stats.get("max_hp",-1.0))) > 0.00001:
             return {"ok":false,"reason":"max_hp_stat_snapshot_mismatch"}
-        if not PVF.valid_saved_life(actor) or not PVF.valid_effects(actor):
+        if not PVF.valid_saved_life(actor) or not PVF.valid_effects(actor) or not PVF.valid_dots(actor,battle.now,max_time):
             return {"ok":false,"reason":"invalid_pvf01_actor_snapshot"}
         if actor.has("pvf01_recover_until") and (not is_finite(float(actor["pvf01_recover_until"])) or float(actor["pvf01_recover_until"]) < 0.0 or float(actor["pvf01_recover_until"]) > max_time+90.0):
             return {"ok":false,"reason":"invalid_pvf01_recovery"}

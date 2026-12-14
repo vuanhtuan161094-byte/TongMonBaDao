@@ -3,10 +3,10 @@
   "source_profile_commit": "4aca7487",
   "status": "FIRST_PASS_RUNTIME_NOT_BALANCED",
   "notes": [
-    "Source-admitted normal/elite actors only. Native boss/leader actions and ranked boss escorts unchanged.",
-    "Complex dash, projectile flight, displacement, exact DoT snapshot and variant art remain separate. Dash signatures and root_poison disabled rather than pretend exact. Stationary single attacks resolve range at release, not simulated projectile.",
-    "No new AoE target cap; existing legacy generic cap unchanged.",
-    "Alternate affinity maps authored basic/active packet only when equal to native element; physical remains physical. Existing VFX event fallback; bespoke art HOLD."
+    "PVF02 source-admitted normal/elite lives only; 36 first-pass action consumers, lateral U Minh Miêu held.",
+    "One canonical battle/HP/death settlement. Source-native rank and named boss/escort lifecycle unchanged.",
+    "Cone/line/circle shape targeting, real bounded movement, typed effects and snapshot DoT; single projectile release checks range/path, exact flight/visual art still HOLD.",
+    "No tuning sweep, no source/loot/admission edits, no global new AoE cap. Existing world pace and fixed source floor retained."
   ],
   "actions": {
     "truc_thu": {
@@ -26,8 +26,8 @@
       "duration": 3,
       "chance": 0.7,
       "heal_cap": 1,
-      "enabled": false,
-      "implementation": "HOLD_COMPLEX_MOTION_OR_COMBINED_EFFECT"
+      "enabled": true,
+      "implementation": "FIRST_PASS_PATH_CHECKED_DASH"
     },
     "thanh_lang": {
       "id": "tmb.monster.skill.thanh_lang.signature",
@@ -47,7 +47,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "hac_lang": {
       "id": "tmb.monster.skill.hac_lang.signature",
@@ -67,7 +67,7 @@
       "chance": 0.75,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "nham_giap_thu": {
       "id": "tmb.monster.skill.nham_giap_thu.signature",
@@ -87,7 +87,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "huyet_lang_dau_dan": {
       "id": "tmb.monster.skill.huyet_lang_dau_dan.signature",
@@ -107,7 +107,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "thiet_boi_hung": {
       "id": "tmb.monster.skill.thiet_boi_hung.signature",
@@ -127,7 +127,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "bich_thuy_xa": {
       "id": "tmb.monster.skill.bich_thuy_xa.signature",
@@ -147,7 +147,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_RANGE_CHECKED_RELEASE_PROJECTILE_FLIGHT_HOLD"
     },
     "xich_diem_bao": {
       "id": "tmb.monster.skill.xich_diem_bao.signature",
@@ -166,8 +166,8 @@
       "duration": 3,
       "chance": 0.75,
       "heal_cap": 1,
-      "enabled": false,
-      "implementation": "HOLD_COMPLEX_MOTION_OR_COMBINED_EFFECT"
+      "enabled": true,
+      "implementation": "FIRST_PASS_PATH_CHECKED_DASH"
     },
     "bich_nhan_toan_nghe": {
       "id": "tmb.monster.skill.bich_nhan_toan_nghe.signature",
@@ -187,7 +187,7 @@
       "chance": 0.75,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "bach_ho_tran_vuc": {
       "id": "tmb.monster.skill.bach_ho_tran_vuc.signature",
@@ -207,7 +207,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "cot_giap_ma_tuong": {
       "id": "tmb.monster.skill.cot_giap_ma_tuong.signature",
@@ -227,7 +227,7 @@
       "chance": 0.7,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_ONLY_EFFECT_HOLD"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "anh_duc_ma_sat": {
       "id": "tmb.monster.skill.anh_duc_ma_sat.signature",
@@ -247,7 +247,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_ONLY_EFFECT_HOLD"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "vo_dau_quy_tuong": {
       "id": "tmb.monster.skill.vo_dau_quy_tuong.signature",
@@ -267,7 +267,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "hac_lan_ngu_yeu": {
       "id": "tmb.monster.skill.hac_lan_ngu_yeu.signature",
@@ -287,7 +287,7 @@
       "chance": 0.75,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "kim_vu_ung": {
       "id": "tmb.monster.skill.kim_vu_ung.signature",
@@ -307,7 +307,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "bach_cot_cuu_anh": {
       "id": "tmb.monster.skill.bach_cot_cuu_anh.signature",
@@ -327,7 +327,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "u_minh_mieu": {
       "id": "tmb.monster.skill.u_minh_mieu.signature",
@@ -347,7 +347,7 @@
       "chance": 0.75,
       "heal_cap": 1,
       "enabled": false,
-      "implementation": "HOLD_COMPLEX_MOTION_OR_COMBINED_EFFECT"
+      "implementation": "HOLD_LATERAL_EVADE"
     },
     "liet_hoa_su": {
       "id": "tmb.monster.skill.liet_hoa_su.signature",
@@ -367,7 +367,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_ONLY_EFFECT_HOLD"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "hac_vu_yeu_tuong": {
       "id": "tmb.monster.skill.hac_vu_yeu_tuong.signature",
@@ -387,7 +387,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "bach_cot_yeu_nhan": {
       "id": "tmb.monster.skill.bach_cot_yeu_nhan.signature",
@@ -406,8 +406,8 @@
       "duration": 3,
       "chance": 0.75,
       "heal_cap": 1,
-      "enabled": false,
-      "implementation": "HOLD_COMPLEX_MOTION_OR_COMBINED_EFFECT"
+      "enabled": true,
+      "implementation": "FIRST_PASS_PATH_CHECKED_DASH"
     },
     "hac_giac_yeu_vien": {
       "id": "tmb.monster.skill.hac_giac_yeu_vien.signature",
@@ -427,7 +427,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "quy_hoa_phap_su": {
       "id": "tmb.monster.skill.quy_hoa_phap_su.signature",
@@ -447,7 +447,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_RANGE_CHECKED_RELEASE_PROJECTILE_FLIGHT_HOLD"
     },
     "dia_nguc_ma_soai": {
       "id": "tmb.monster.skill.dia_nguc_ma_soai.signature",
@@ -467,7 +467,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "bang_phach_giao": {
       "id": "tmb.monster.skill.bang_phach_giao.signature",
@@ -487,7 +487,7 @@
       "chance": 0.85,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "huyen_uyen_ma_quan": {
       "id": "tmb.monster.skill.huyen_uyen_ma_quan.signature",
@@ -507,7 +507,7 @@
       "chance": 0.75,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_ONLY_EFFECT_HOLD"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "bat_tu_huyet_ma": {
       "id": "tmb.monster.skill.bat_tu_huyet_ma.signature",
@@ -527,7 +527,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_RANGE_CHECKED_RELEASE_PROJECTILE_FLIGHT_HOLD"
     },
     "cuu_thien_phuong_hoang": {
       "id": "tmb.monster.skill.cuu_thien_phuong_hoang.signature",
@@ -547,7 +547,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_ONLY_EFFECT_HOLD"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "huyet_nguyet_quy_vuong": {
       "id": "tmb.monster.skill.huyet_nguyet_quy_vuong.signature",
@@ -567,7 +567,7 @@
       "chance": 1,
       "heal_cap": 0.08,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "hu_khong_thien_chu": {
       "id": "tmb.monster.skill.hu_khong_thien_chu.signature",
@@ -586,8 +586,8 @@
       "duration": 4,
       "chance": 0.75,
       "heal_cap": 1,
-      "enabled": false,
-      "implementation": "HOLD_COMPLEX_MOTION_OR_COMBINED_EFFECT"
+      "enabled": true,
+      "implementation": "FIRST_PASS_INDEPENDENT_ROOT_AND_POISON"
     },
     "hu_khong_linh_mieu": {
       "id": "tmb.monster.skill.hu_khong_linh_mieu.signature",
@@ -606,8 +606,8 @@
       "duration": 3,
       "chance": 0.8,
       "heal_cap": 1,
-      "enabled": false,
-      "implementation": "HOLD_COMPLEX_MOTION_OR_COMBINED_EFFECT"
+      "enabled": true,
+      "implementation": "FIRST_PASS_PATH_CHECKED_DASH"
     },
     "hon_don_hung_thu": {
       "id": "tmb.monster.skill.hon_don_hung_thu.signature",
@@ -627,7 +627,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_ONLY_EFFECT_HOLD"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "cuu_u_yeu_ton": {
       "id": "tmb.monster.skill.cuu_u_yeu_ton.signature",
@@ -647,7 +647,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "hu_khong_yeu_lien": {
       "id": "tmb.monster.skill.hu_khong_yeu_lien.signature",
@@ -667,7 +667,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "cuu_u_huyet_hat": {
       "id": "tmb.monster.skill.cuu_u_huyet_hat.signature",
@@ -687,7 +687,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_ONLY_EFFECT_HOLD"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "diet_gioi_ma_su": {
       "id": "tmb.monster.skill.diet_gioi_ma_su.signature",
@@ -707,7 +707,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "hon_nguyen_lan_thu": {
       "id": "tmb.monster.skill.hon_nguyen_lan_thu.signature",
@@ -727,7 +727,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     },
     "vo_tuong_yeu_long": {
       "id": "tmb.monster.skill.vo_tuong_yeu_long.signature",
@@ -747,7 +747,7 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "DIRECT_GEOMETRY_AND_SUPPORTED_EFFECTS"
+      "implementation": "FIRST_PASS_GEOMETRY_EFFECT"
     }
   }
 }

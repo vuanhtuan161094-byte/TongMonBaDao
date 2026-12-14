@@ -33,7 +33,9 @@ func _run() -> void:
     var generated := HuntingMapV2.spawn("thanh_truc_lam",1,"pvf02_smoke",42)
     if not _check(bool(generated.get("ok",false)),"PVF02 source"):
         return
-    var original: Dictionary = generated["monsters"][0].duplicate(true)
+    var original: Dictionary = MonsterCatalogueV2.create_actor("hac_lang",1,1,"pvf02_smoke/mob_00")
+    original["id"] = "mob_00"
+    original["position"] = Vector2(9.5,9.0)
     var first: Dictionary = original.duplicate(true)
     if not _check(pvf.prepare_new_life(first,42,0),"PVF02 new life"):
         return
@@ -44,6 +46,8 @@ func _run() -> void:
     var leader: Dictionary = r24["monsters"][0].duplicate(true)
     var fixed: Dictionary = leader.duplicate(true)
     if not _check(pvf.prepare_new_life(fixed,42,0) and fixed == leader,"PVF02 leader unchanged"):
+        return
+    if not _check(_pvf02_runtime_signature_test(),"PVF02 real four-target signature and mid-cast Save"):
         return
     var registry := ResourceRegistry.new()
     var regions: Array = HuntingMapV2.REGION_CONTENT.keys()
@@ -358,4 +362,61 @@ func _ordinary_runtime_acceptance() -> bool:
     if not _check(not body_gate_realms.is_empty(),"Linh Tuy actual body gate consumer"):
         return false
     print("PVE_ORDINARY_RUNTIME_FIXTURE_PASS "+JSON.stringify({"checks":checks,"regions":receipts.size(),"actual_wins":receipts.size(),"material_routes":material_routes,"distinct_species":all_species.keys(),"r2_equipment":r2_gear,"equipment_count":total_gear,"material_delta":_finite_loot_delta(starting_items,_finite_loot_totals(loaded)),"linh_tuy_body_gate_realms":body_gate_realms,"isolated_save_reload":true,"earned_progression":false,"receipts":receipts}))
+    return true
+
+# Actual battle fixture: four legal targets inside Hac Lang's authored line.
+# Timers only isolate the action; no fabricated production HP/loot.
+func _pvf02_runtime_signature_test() -> bool:
+    var pvf = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+    var source := MonsterCatalogueV2.create_actor("hac_lang",1,1,"pvf02_line/mob_00")
+    source["id"] = "mob_00"
+    source["position"] = Vector2(9.5,9.0)
+    var raw := source.duplicate(true)
+    if not pvf.prepare_new_life(source,42,0):
+        return false
+    var party: Array = []
+    for i in range(4):
+        var stats: Dictionary = CombatStatsV2.derive(2,1,2,1,0.0)["stats"]
+        party.append({"id":"hunter_%d"%i,"party_id":"fixture","role":"ranged","position":Vector2(10.5+i,9.0),"basic_range":6.0,"stats":stats,"hp":stats["max_hp"]})
+    var battle := MapBattleV2.new(42)
+    if not bool(battle.setup("pvf02_line",party,[source]).get("ok",false)):
+        return false
+    var actor: Dictionary = battle.actors["mob_00"]
+    if not pvf.matches_source(actor,raw,42) or pvf.matches_source(actor,raw,43):
+        # Different seeds can legitimately select same role/grade, so only
+        # the positive exact-source proof is a required condition.
+        if not pvf.matches_source(actor,raw,42):
+            return false
+    var corrupted: Dictionary = actor.duplicate(true)
+    corrupted["stats"]["attack"] = float(corrupted["stats"]["attack"])*2.0
+    if pvf.matches_source(corrupted,raw,42):
+        return false
+    for i in range(4):
+        battle.actors["hunter_%d"%i]["next_basic"] = 20.0
+        battle.actors["hunter_%d"%i]["next_skill"] = 20.0
+    actor["next_basic"] = 20.0
+    actor["next_skill"] = 0.0
+    battle.step()
+    if battle.pending_casts.size() != 1 or not bool(battle.pending_casts[0].get("pvf01_signature",false)):
+        return false
+    var saved := MapBattleSnapshotV2.save(battle)
+    var loaded := MapBattleSnapshotV2.load(saved)
+    if not bool(loaded.get("ok",false)):
+        push_error("PVF02 mid-cast restore: "+str(loaded))
+        return false
+    var replay: MapBattleV2 = loaded["battle"]
+    var due := float(battle.pending_casts[0]["ready"])
+    while battle.now < due:
+        battle.step()
+        replay.step()
+    var hits := {}
+    for event in battle.events:
+        if str(event.get("type","")) == "skill_hit" and str(event.get("skill_id","")) == "tmb.monster.skill.hac_lang.signature" and float(event.get("damage",0.0)) > 0.0:
+            hits[str(event["target"])] = true
+    if hits.size() != 4 or not battle.pending_casts.is_empty() or not replay.pending_casts.is_empty():
+        return false
+    for i in range(4):
+        var id := "hunter_%d"%i
+        if float(battle.actors[id]["hp"]) >= float(battle.actors[id]["max_hp"]) or not is_equal_approx(float(battle.actors[id]["hp"]),float(replay.actors[id]["hp"])):
+            return false
     return true
