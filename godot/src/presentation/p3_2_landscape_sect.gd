@@ -3806,6 +3806,8 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
             if bool(mine_actor.get("mining_r61",false)) and str(mine_actor.get("job_id",""))==str(row.get("job_id","")) and str(row.get("profession",""))=="mining":
                 row["mine_face_left"]=str(mine_actor.get("facing",""))=="left"
                 row["mine_r61_ore"]=str(mine_actor.get("ore_appearance",""))
+                if mine_actor.has("contact_world"):
+                    row["mine_contact_delta"]=Vector2(mine_actor["contact_world"])-Vector2(mine_actor["world"])
         # Do not show stationary work while the existing actor tween is walking.
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
         if bool(row["moving"]) and str(row.get("mode","")) == "work":

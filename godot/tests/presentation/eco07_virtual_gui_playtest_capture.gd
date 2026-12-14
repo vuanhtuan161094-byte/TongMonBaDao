@@ -1108,6 +1108,36 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
                 return _fail("KK ore-specific sprite cache invalid "+str(ore))
         if atlas.get_image().get_data()!=original_bytes or motion.ore_work_texture(atlas,"huyen_thiet")!=atlas:
             return _fail("KK original sprite atlas changed.")
+        var contact_art=preload("res://src/presentation/uiux/mining_contact_art.gd")
+        var physical_body: Texture2D=contact_art.body_texture(atlas)
+        if physical_body==null or physical_body==atlas or physical_body.get_size()!=atlas.get_size() or atlas.get_image().get_data()!=original_bytes:
+            return _fail("KK physical sprite separation changed original or failed.")
+        var physical_proof: Dictionary=contact_art.evidence()
+        if int(physical_proof.get("contact_count",0))!=10 or int(physical_proof.get("masked_pixels",0))<1000 or not bool(physical_proof.get("head_ready",false)):
+            return _fail("KK physical contact source or tool art missing.")
+        # The character's protected central/left region and foot pivot are
+        # untouched. Masks only affect the explicitly separated prop area.
+        var before_img:=atlas.get_image()
+        var after_img:=physical_body.get_image()
+        if before_img.is_compressed() and before_img.decompress()!=OK:
+            return _fail("KK original atlas cannot be decoded.")
+        before_img.convert(Image.FORMAT_RGBA8)
+        after_img.convert(Image.FORMAT_RGBA8)
+        for cel in range(8):
+            var start:=Vector2i((cel%4)*256,floori(float(cel)/4.0)*256)
+            if before_img.get_region(Rect2i(start,Vector2i(142,256))).get_data()!=after_img.get_region(Rect2i(start,Vector2i(142,256))).get_data():
+                return _fail("KK protected character pixels changed.")
+        var bindings: Dictionary=canvas.get("physical_bindings")
+        var bound: Dictionary=bindings.get(worker_id,{})
+        if not bound.has("contact_world") or not bound.has("contact_mesh") or not bound.has("contact_xyz"):
+            return _fail("KK room lacks exact source contact.")
+        var delta:=Vector2(bound["contact_world"])-Vector2(bound["world"])
+        var pose: Dictionary=contact_art.tool_pose(5,Vector2.ZERO,64.0,delta,str(bound["facing"])=="left")
+        if Vector2(pose.get("tip",Vector2.ZERO)).distance_to(delta)>0.01:
+            return _fail("KK strike tip misses registered contact.")
+        var head_tip:=Vector2(pose["head_socket"])+(contact_art.HEAD_TIP-contact_art.HEAD_SOCKET).rotated(float(pose["angle"]))*float(pose["head_scale"])
+        if head_tip.distance_to(delta)>0.01:
+            return _fail("KK assembled head tip misses contact.")
         var worker_card:=room.find_child("MiningRoomWorker_"+worker_id,true,false) as Button
         if worker_card==null:
             return _fail("KK worker card missing.")
@@ -1177,6 +1207,10 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
         return _fail("KK native actor lost exact paid animation identity.")
     if require_r61 and str(visual.get("mine_r61_ore"))!=str(job["resource_id"]):
         return _fail("KK MAP01 sprite ore mismatch.")
+    if require_r61:
+        var target:=Vector2(mine_binding.get("contact_world",Vector2.ZERO))-Vector2(mine_binding["world"])
+        if not bool(visual.get("mine_physical_active")) or Vector2(visual.get("mine_contact_delta")).distance_to(target)>0.01:
+            return _fail("KK MAP01 physical contact binding mismatch.")
     var seen_map: Array[int]=[]
     deadline=Time.get_ticks_msec()+12000
     while seen_map.size()<8 and Time.get_ticks_msec()<deadline:
@@ -1193,7 +1227,7 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var receipt:=FileAccess.open(out.path_join("mining_living_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("KK receipt missing.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"CI450 registered high-density interior" if require_r61 else "PA01 illustrative floor stations","physical_map":"CI450 primary mine exact sampled route" if require_r61 else "existing certified R1 source slot","mining_r61":require_r61,"station":mine_binding.get("station",""),"station_ore":mine_binding.get("ore_appearance",""),"paid_timer_delivery":"existing V3 direct warehouse settlement; no invented haul","ore_palette_cache_checked":require_r61,"room_crop_checked":require_r61,"worker_progress_bounds_checked":require_r61}, "  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"CI450 registered high-density interior" if require_r61 else "PA01 illustrative floor stations","physical_map":"CI450 primary mine exact sampled route" if require_r61 else "existing certified R1 source slot","mining_r61":require_r61,"station":mine_binding.get("station",""),"station_ore":mine_binding.get("ore_appearance",""),"paid_timer_delivery":"existing V3 direct warehouse settlement; no invented haul","ore_palette_cache_checked":require_r61,"room_crop_checked":require_r61,"worker_progress_bounds_checked":require_r61,"physical_contact_bound":require_r61,"contact_xyz":mine_binding.get("contact_xyz",[]),"contact_mesh":mine_binding.get("contact_mesh",""),"contact_triangle":mine_binding.get("contact_triangle",-1),"strike_frame":5,"contact_scope":"projected source triangle; presentation only; visual hand/rock contact acceptance separate"}, "  "))
     receipt.close()
     print("KK LIVING MINING PAID MAP AND ROOM PASS ",worker_id," ",job_id)
     return true

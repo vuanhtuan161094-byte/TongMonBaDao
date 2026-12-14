@@ -8,6 +8,7 @@ const PIVOT := Vector2(128,236)
 const NODE_NAME := "AT13WorkerVisual"
 const FIELD_MOTION := preload("res://src/presentation/uiux/field_work_motion.gd")
 const MINE_MOTION := preload("res://src/presentation/uiux/mining_work_motion.gd")
+const MINE_CONTACT = preload("res://src/presentation/uiux/mining_contact_art.gd")
 static var cache: Dictionary = {}
 var job := ""
 var mode := ""
@@ -25,6 +26,8 @@ var mine_job_id := ""
 var field_face_left := false
 var mine_face_left := false
 var mine_r61_ore := ""
+var mine_contact_delta := Vector2.ZERO
+var mine_physical_active := false
 var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
 
@@ -84,6 +87,8 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
     field_face_left=bool(row.get("field_face_left",false))
     mine_face_left=bool(row.get("mine_face_left",false))
     mine_r61_ore=str(row.get("mine_r61_ore",""))
+    mine_contact_delta=Vector2(row.get("mine_contact_delta",Vector2.ZERO))
+    mine_physical_active=next_job=="01_khai_khoang" and next_mode=="work" and not mine_r61_ore.is_empty() and mine_contact_delta.is_finite() and mine_contact_delta.length()>=15.0 and mine_contact_delta.length()<=80.0
     if not field_profile.is_empty():
         frame=FIELD_MOTION.frame_for_job(field_profile,field_job_id,Time.get_ticks_msec())
     job = next_job
@@ -159,8 +164,17 @@ func _draw() -> void:
     elif key == "idle":
         source.position = Vector2(dir*CELL,0)
     var body := texture_for(job,key)
+    var original_mine_atlas: Texture2D=null
+    var physical_draw:=false
     if job=="01_khai_khoang" and key=="work" and not mine_r61_ore.is_empty():
-        body=MINE_MOTION.ore_work_texture(body,mine_r61_ore)
+        if mine_physical_active:
+            original_mine_atlas=body
+            var separated:=MINE_CONTACT.body_texture(body)
+            if separated!=null:
+                body=separated
+                physical_draw=true
+        if not physical_draw:
+            body=MINE_MOTION.ore_work_texture(body,mine_r61_ore)
     var candidate: Texture2D=null
     if mode=="work" and not field_profile.is_empty():
         candidate=FIELD_MOTION.body_candidate_texture(field_profile)
@@ -180,6 +194,8 @@ func _draw() -> void:
             draw_set_transform(Vector2.ZERO)
         else:
             draw_texture_rect_region(body,rect,source)
+    if physical_draw:
+        MINE_CONTACT.draw_tool(self,original_mine_atlas,frame,Vector2.ZERO,SIZE,mine_contact_delta,mine_face_left,mine_r61_ore)
     if show_cargo and cargo != null and dir == 2:
         draw_texture_rect_region(cargo,rect,cargo_source)
     # Ground props only; not a new body, hand socket, or production event.

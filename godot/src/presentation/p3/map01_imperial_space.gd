@@ -41,6 +41,7 @@ var native_route_rows: Dictionary = {}
 var native_route_paths: Dictionary = {}
 var native_motion_routes: Dictionary = {}
 var living_motion_roles: Dictionary = {}
+const MINE_CONTACT = preload("res://src/presentation/uiux/mining_contact_art.gd")
 var mining_r61_active := false
 var mining_r61_feature: Dictionary = {}
 const MINING_R61_MANIFEST := "27fce9af0b7e7b19d377bdc6185902097ca27a02c979aff0b9d1da04ddcca469"
@@ -590,7 +591,17 @@ func _install_mining_r61(root: String) -> bool:
             return false
         seen[station]=true
         ore_counts[ore]=int(ore_counts.get(ore,0))+1
-        new_slots.append({"xyz":samples[0],"station":station,"ore_appearance":ore,"facing":facing,"foot_support_checked":true,"camera_clearance_checked":true})
+        # Use exact contact centroids from the accepted source GLB. These
+        # are visual tool targets, never new worker positions or routes.
+        var contact: Dictionary=MINE_CONTACT.CONTACTS.get(station,{})
+        var contact_xyz: Array=contact.get("xyz",[])
+        if contact_xyz.size()!=3 or str(contact.get("ore",""))!=ore:
+            return false
+        var contact_world:=project_native(_vec(contact_xyz),float(contact_xyz[2]))
+        var reach:=contact_world-points[0]
+        if not contact_world.is_finite() or reach.length()<15.0 or reach.length()>80.0 or (reach.x<0.0)!=(facing=="left"):
+            return false
+        new_slots.append({"xyz":samples[0],"station":station,"ore_appearance":ore,"facing":facing,"foot_support_checked":true,"camera_clearance_checked":true,"contact_world":contact_world,"contact_xyz":contact_xyz,"contact_mesh":contact["mesh"],"contact_triangle":contact["triangle"]})
         projected_paths.append(points)
     for ore in accepted_ores:
         if int(ore_counts.get(ore,0))!=2:
@@ -713,7 +724,7 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
             "xy":_vec(xyz),"height":float(xyz[2]),"world":project_native(_vec(xyz),float(xyz[2])),
             "binding":"SOURCE_SLOT_CANDIDATE","shared_forge":role == "artifact"}
         if role=="mining" and mining_r61_active:
-            living_targets[str(key)].merge({"mining_r61":true,"station":slot["station"],"ore_appearance":slot["ore_appearance"],"facing":slot["facing"]},true)
+            living_targets[str(key)].merge({"mining_r61":true,"station":slot["station"],"ore_appearance":slot["ore_appearance"],"facing":slot["facing"],"contact_world":slot["contact_world"],"contact_xyz":slot["contact_xyz"],"contact_mesh":slot["contact_mesh"],"contact_triangle":slot["contact_triangle"]},true)
     return living_targets
 
 # Preserve occupied source slots through real phase transitions. Allocate

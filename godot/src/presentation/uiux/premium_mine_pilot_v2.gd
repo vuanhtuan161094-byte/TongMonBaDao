@@ -10,6 +10,7 @@ const ITEM_ART = preload("res://src/presentation/uiux/sect_item_visual_v1.gd")
 const FLOOR_POINTS := [Vector2(0.23,0.81),Vector2(0.37,0.76),Vector2(0.53,0.90),Vector2(0.68,0.79),Vector2(0.83,0.87)]
 const SPRITE_CELL := 256.0
 const MOTION := preload("res://src/presentation/uiux/mining_work_motion.gd")
+const MINE_CONTACT = preload("res://src/presentation/uiux/mining_contact_art.gd")
 static var _card_theme: Theme
 static var _room_texture: Texture2D
 # CI450's exact registered high-density R6.1 interior, not a new room layout.
@@ -242,9 +243,22 @@ func _draw() -> void:
             draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
             if physical_room and str(physical_bindings[id].get("facing",""))=="left":
                 draw_set_transform(shift+Vector2(2.0*foot.x*zoom_value,0),0.0,Vector2(-zoom_value,zoom_value))
-            var work_art:=MOTION.ore_work_texture(_work_texture,str(_active_rows[id]["resource_id"])) if physical_room else _work_texture
+            var physical_draw:=false
+            var work_art: Texture2D=_work_texture
+            if physical_room:
+                if physical_bindings[id].has("contact_world"):
+                    var separated:=MINE_CONTACT.body_texture(_work_texture)
+                    if separated!=null:
+                        work_art=separated
+                        physical_draw=true
+                if not physical_draw:
+                    work_art=MOTION.ore_work_texture(_work_texture,str(_active_rows[id]["resource_id"]))
             draw_texture_rect_region(work_art,Rect2(foot-pivot,Vector2.ONE*extent),MOTION.source_rect(current))
             draw_set_transform(shift,0.0,Vector2.ONE*zoom_value)
+            if physical_draw:
+                var delta:=Vector2(physical_bindings[id]["contact_world"])-Vector2(physical_bindings[id]["world"])
+                var contact:=foot+delta*(extent/64.0)
+                MINE_CONTACT.draw_tool(self,_work_texture,current,foot,extent,contact,str(physical_bindings[id]["facing"])=="left",str(_active_rows[id]["resource_id"]))
             if detailed:
                 var font:=get_theme_default_font()
                 var name:=str(_active_rows[id]["name"])
