@@ -21,6 +21,12 @@ var triangles := PackedInt32Array()
 
 func trail_point(s: float) -> Vector2:
 	# The cels are discrete. Interpolate their registered anchors only for the motion path.
+	if s>.256:
+		# Continue the registered tip along the SAME stroke, leaving a short trailing edge.
+		var progress := smoothstep(.256,.493,s)
+		var edge_u := .42+.55*progress
+		var edge := Arc.edge(edge_u)+Arc.motion(Vector2(edge_u,.72),minf(s,.493)-RELEASE)
+		return tips[2].lerp(edge,smoothstep(.256,.287,s))
 	var u := smoothstep(.176,.256,s)
 	return tips[1].bezier_interpolate(tips[1]+Vector2(15,2),tips[2]+Vector2(6,-18),tips[2],u)
 
@@ -28,10 +34,10 @@ func sample(s: float, contact_enabled: bool) -> void:
 	clock = s
 	hit = contact_enabled
 	var tick := int(floor(s/STEP))
-	if last_tick < 0 or tick < last_tick or tick-last_tick > 64 or s >= .47:
+	if last_tick < 0 or tick < last_tick or tick-last_tick > 64 or s >= .71:
 		history.clear()
 		last_tick = tick-65
-	if layers.ribbon and s >= .176 and s < .47:
+	if layers.ribbon and s >= .176 and s < .71:
 		for k in range(maxi(last_tick+1,tick-64),tick+1):
 			var p := trail_point(k*STEP)
 			if history.size() and history[-1].distance_to(p) > 22.:
@@ -54,6 +60,8 @@ func ribbon() -> void:
 	for i in history.size():
 		var age := clock-(last_tick-history.size()+1+i)*STEP
 		var taper := sin(PI*clampf((clock-age-.176)/.08,0,1))
+		if clock-age>.256:
+			taper = .39*sin(PI*clampf((clock-age-.256)/.237,0,1))
 		var fade := pow(clampf(1.-age/.182,0,1),1.5)*taper
 		var p := history[i]
 		var color := Color(WARM,fade*.48)

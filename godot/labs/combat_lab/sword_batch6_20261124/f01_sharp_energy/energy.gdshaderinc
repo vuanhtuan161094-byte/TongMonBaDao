@@ -16,9 +16,9 @@ uniform vec4 heart : source_color = vec4(1.,.98,.91,1.);
 
 void vertex(){
     float t = seconds - .20;
-    float open = smoothstep(.0,.15,t);
+    float open = smoothstep(.0,.15,max(t,.04));
     // Lead the trailing bevel. The advancing point curls back at the end of the cut.
-    VERTEX.xy += vec2(11.,-16.) * (1.-smoothstep(0.,.105,t)) * (1.-UV.x);
+    VERTEX.xy += vec2(11.,-16.) * (1.-smoothstep(0.,.105,max(t,.04))) * (1.-UV.x);
     VERTEX.y += (1.-open)*UV.x*(7.-UV.y*3.) - 6.*smoothstep(.12,.33,t)*UV.x;
     VERTEX.x += (open-1.)*UV.x*13. + 3.*smoothstep(.13,.36,t)*UV.x;
 }

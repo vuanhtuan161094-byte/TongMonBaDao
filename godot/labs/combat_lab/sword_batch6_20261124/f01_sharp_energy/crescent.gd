@@ -16,8 +16,8 @@ static func point(u: float, v: float) -> Vector2:
 
 static func motion(uv: Vector2, t: float) -> Vector2:
 	# CPU twin of the vertex shader for wireframe and particle emission.
-	var opened := smoothstep(0,.15,t)
-	var hilt := (1.-smoothstep(0.,.105,t)) * (1.-uv.x)
+	var opened := smoothstep(0,.15,maxf(t,.04))
+	var hilt := (1.-smoothstep(0.,.105,maxf(t,.04))) * (1.-uv.x)
 	return Vector2(11.,-16.)*hilt + Vector2((opened-1.)*13.+3.*smoothstep(.13,.36,t),
 		(1.-opened)*(7.-uv.y*3.)-6.*smoothstep(.12,.33,t))*uv.x
 
