@@ -1,0 +1,171 @@
+import sys, json, struct, copy, hashlib, math
+from pathlib import Path
+import xml.etree.ElementTree as ET
+import numpy as np
+from PIL import Image
+jade, out = map(Path,sys.argv[1:3])
+out.mkdir(parents=True,exist_ok=True)
+N=768
+y,x=np.mgrid[-1:1:complex(0,N),-1:1:complex(0,N)].astype(np.float32)
+rng=np.random.default_rng(20261214)
+def noise():
+    z=np.zeros_like(x)
+    for dim,amp in [(9,.5),(25,.26),(67,.14),(160,.07),(384,.03)]:
+        a=Image.fromarray(np.uint8(rng.random((dim,dim))*255))
+        z+=amp*np.asarray(a.resize((N,N),Image.Resampling.BICUBIC),dtype=np.float32)/255
+    return z
+def gauss(z,s):return np.exp(-np.square(z/np.maximum(s,.001)))
+def sat(z):return np.clip(z,0,1)
+def rgb(rgb):return np.asarray(rgb,dtype=np.float32)/255
+def png(path,color,alpha=None):
+    color=sat(color)
+    if color.ndim==2:color=np.repeat(color[...,None],3,axis=2)
+    if alpha is not None:color=np.dstack((color,sat(alpha)))
+    Image.fromarray(np.uint8(color*255+.5)).save(path,optimize=True)
+# The same moving stroke coordinate is shared by the arc layers. Six independent
+# source maps describe different physical features, not six tints of one image.
+u=sat((x+.95)/1.9)
+arc=-.24+.64*np.power((x+.06),2)+.075*x
+d=y-arc
+taper=np.power(np.sin(np.pi*u),.58)
+end=gauss(x,.83)*sat((x+.97)/.12)*sat((.98-x)/.12)
+layer_names=["Blade glint","Cutting core","Translucent qi volume","Trailing ribbon","Internal turbulence","Silver filaments"]
+# blend, lifetime frames, rgba, panner1/panner2, distortion amplitude, size
+settings=[
+ (2,6,(224,238,250,230),(-.60,.03),(-1.20,.02),(.008,.012),(7.1,4.0)),
+ (2,8,(236,246,255,240),(-.85,.00),(-1.35,.03),(.012,.017),(7.1,4.0)),
+ (1,11,(211,228,248,220),(-.55,.06),(-1.1,.05),(.026,.045),(7.1,4.0)),
+ (1,12,(179,209,242,155),(-.75,-.05),(-1.30,.04),(.036,.050),(7.1,4.0)),
+ (1,10,(197,222,245,130),(-1.25,.08),(-1.80,.12),(.047,.062),(7.1,4.0)),
+ (2,12,(222,242,255,180),(-1.30,-.06),(-1.75,.04),(.014,.023),(7.1,4.0)),
+]
+mat_orig=(jade/"Materials/Jade.efkmat").read_bytes()
+assert mat_orig[:4]==b"EFKM"
+start=mat_orig.rfind(b"DATA");assert start>0
+length=struct.unpack_from("<I",mat_orig,start+4)[0]
+assert start+8+length==len(mat_orig)
+graph=json.loads(mat_orig[start+8:].decode("utf8").rstrip("\0"))
+def create_material(path,k):
+    g=copy.deepcopy(graph);nodes={n["GUID"]:n for n in g["Nodes"]}
+    _,_,_,pan1,pan2,dist,_=settings[k]
+    for guid,val in [(360,pan1),(630,pan2),(510,dist)]:
+        nodes[guid]["Props"][0].update({"Value1":val[0],"Value2":val[1]})
+    nodes[750]["Props"][0].update({"Value1":.49+.018*k,"Value2":.57+.022*k,"Value3":.68+.019*k})
+    data=json.dumps(g,separators=(",",":"),ensure_ascii=False).encode("utf8")
+    path.write_bytes(mat_orig[:start+4]+struct.pack("<I",len(data))+data)
+    return {"panner1":pan1,"panner2":pan2,"distortion":dist,"graph_nodes":len(g["Nodes"]),"graph_links":len(g["Links"])}
+def create_texture(k,tex):
+    n=noise();n2=noise();n3=noise()
+    wave=np.sin(42*x+19*y+9*n)*.5+.5
+    turbulence=sat(.28+.72*n2)
+    pale=rgb((225,240,255));blue=rgb((66,111,167));mid=rgb((151,194,230))
+    if k==0:
+        # Straight narrow blade glint, not a second sweeping arc.
+        center=-.13-.36*x
+        v=y-center
+        a=end*(.85*gauss(v,.012)+.24*gauss(v,.041))*(.5+.5*taper)
+        col=np.broadcast_to(pale,(*x.shape,3))
+    elif k==1:
+        a=end*(.92*gauss(d-.006,.012+.012*taper)+.28*gauss(d+.005,.039*taper+.006))
+        col=np.broadcast_to(pale,(*x.shape,3))
+    elif k==2:
+        # Wide translucent curved sheet, shaded from dark internal folds to edge.
+        thickness=.05+.245*taper
+        q=(d+.085*taper)/thickness
+        a=end*taper*gauss(q,.69)*sat(.32+.76*n)*(.85-.21*wave)
+        a+=.20*end*gauss(d+.016,.045)
+        mix=sat(.24+.53*gauss(q-.38,.5)+.36*n3)
+        col=blue[None,None,:]*(1-mix[...,None])+pale[None,None,:]*mix[...,None]
+    elif k==3:
+        off=-.115-.09*np.sin(np.pi*u)+.02*np.sin(12*x)
+        a=.73*end*taper*gauss(d-off,.033+.025*taper)*(.33+.67*n)
+        a+=.26*end*gauss(d-off+.095,.018)*taper
+        col=np.broadcast_to(mid,(*x.shape,3))
+    elif k==4:
+        # Delicate coherent internal flow striations, with no opaque fill.
+        folds=.065*np.sin(9*x+3*n)+.055*np.sin(19*x+5*n2)
+        a=.72*end*taper*gauss(d+.115+folds,.051)*sat((n3-.16)*1.9)
+        a*=.55+.45*wave
+        col=blue+(pale-blue)*sat(.3+.6*n2)[...,None]
+    else:
+        a=np.zeros_like(x)
+        for i in range(7):
+            off=-.06-i*.037+.033*np.sin((8+i*.7)*x+i*.68)
+            strand=gauss(d-off,.0045+.001*(i%3))
+            gate=gauss(x-.18*np.sin(i*2.1),.38+.025*i)
+            a+=strand*gate*(.48-i*.041)*(.36+.64*n)
+        a*=end*taper
+        col=np.broadcast_to(pale,(*x.shape,3))
+    a=sat(a);png(tex/"Jade.png",col,a)
+    # Offset field is signed around .5; six independently seeded anisotropic maps.
+    c1=sat(.5+(n-.5)*1.25+.07*np.sin(17*x+4*n2))
+    c2=sat(.5+(n2-.5)*1.3+.06*np.sin(9*y+4*n3))
+    png(tex/"Current.png",np.stack((c1,c2,n3),axis=-1))
+    silk=sat(.14+.52*n+ .24*np.power(.5+.5*np.sin(65*x+22*y+11*n2),6))
+    png(tex/"Silk.png",np.stack((silk*.92,silk,silk),axis=-1))
+    # Veil controls opacity without baking a dark background.
+    veil=sat((.72+.28*turbulence)*sat((x+.99)/.075)*sat((.99-x)/.075))
+    png(tex/"Veil.png",veil)
+    assert (a>.03).sum()>200
+template=ET.parse(jade/"Jade.efkproj").getroot()
+original=template.find("Root/Children/Node")
+assert original is not None
+def settext(n,path,value):
+    target=n
+    for p in path.split("/"):
+        child=target.find(p)
+        if child is None:child=ET.SubElement(target,p)
+        target=child
+    target.text=str(value)
+def fcurve(n,path,axes):
+    keys=n.find(path);assert keys is not None,path
+    keys.clear()
+    for axis,arr in zip("XYZ",axes):
+        a=ET.SubElement(keys,axis)
+        for i,(t,v) in enumerate(arr):
+            q=ET.SubElement(a,"Key"+str(i))
+            for field,val in [("Frame",t),("Value",v),("LeftX",t),("LeftY",v),("RightX",t),("RightY",v),("InterpolationType",1)]:ET.SubElement(q,field).text=str(round(val,5))
+        ET.SubElement(a,"Sampling").text="1"
+def curve(vals):return list(zip([0,25,50,75,100],vals))
+nodes=[];records=[]
+for k,name in enumerate(layer_names):
+    id="L%02d"%(k+1);folder=out/id
+    tex=folder/"Texture";mat=folder/"Materials";tex.mkdir(parents=True,exist_ok=True);mat.mkdir(exist_ok=True)
+    create_texture(k,tex)
+    props=create_material(mat/"Energy.efkmat",k)
+    blend,life,rgba,p1,p2,dist,size=settings[k]
+    n=copy.deepcopy(original)
+    settext(n,"Name",id+" "+name)
+    settext(n,"CommonValues/MaxGeneration/Infinite","False")
+    settext(n,"CommonValues/MaxGeneration/Value",1)
+    for field in ["Center","Min","Max"]:
+        settext(n,"CommonValues/Generation/GenerationTime/"+field,1)
+        settext(n,"CommonValues/Life/"+field,life)
+    # Scale and motion curves remain in Effekseer, not Godot sprite animation.
+    sx,sy=size
+    if k==0:
+        sc=[.68,.9,1,.92,.7];rot=[-17,-6,12,27,40];px=[-.55,-.32,-.07,.14,.25]
+    else:
+        sc=[.70,.91,1,1.03,1.06];rot=[-13,-5,8,19,29];px=[-.22,-.12,0,.12,.22]
+    fcurve(n,"LocationValues/LocationFCurve/FCurve/Keys",[curve(px),curve([.03,.015,0,-.025,-.06]),curve([0]*5)])
+    fcurve(n,"RotationValues/RotationFCurve/FCurve/Keys",[curve([0]*5),curve([0]*5),curve(rot)])
+    fcurve(n,"ScalingValues/FCurve/FCurve/Keys",[curve([sx*v for v in sc]),curve([sy*v for v in sc]),curve([1]*5)])
+    settext(n,"RendererCommonValues/MaterialFile/Path",id+"/Materials/Energy.efkmat")
+    settext(n,"RendererCommonValues/AlphaBlend",blend)
+    settext(n,"RendererCommonValues/FadeInType",1)
+    settext(n,"RendererCommonValues/FadeIn/Frame",1)
+    settext(n,"RendererCommonValues/FadeOutType",1)
+    settext(n,"RendererCommonValues/FadeOut/Frame",max(2,life//2))
+    for key,val in zip("RGBA",rgba):settext(n,"DrawingValues/ColorAll/Fixed/"+key,val)
+    nodes.append(n);records.append({"id":id,"name":name,"life_frames":life,"blend":blend,**props})
+def project(name,items):
+    p=copy.deepcopy(template);r=p.find("Root");r.find("Name").text=name
+    c=r.find("Children");c.clear()
+    for n in items:c.append(copy.deepcopy(n))
+    p.find("EndFrame").text="15";p.find("IsLoop").text="True"
+    ET.ElementTree(p).write(out/(name+".efkproj"),encoding="utf-8",xml_declaration=True)
+for i,n in enumerate(nodes):project("E01_L%02d"%(i+1),[n])
+# Alpha volumes below the bright accents; six separate tracks, no actor.
+project("E01_COMPOSITE",[nodes[i] for i in [3,2,4,0,1,5]])
+(out/"manifest.json").write_text(json.dumps({"scope":"E01 human energy only","editor":"1.80.7","fps":60,"attack_interval_frames":15,"layers":records,"gameplay":False,"actor_animation":False,"source":"six new texture fields; native Jade graph topology re-authored per material"},indent=2))
+print("AUTHOR_OK: 6 layers, 24 texture maps, 6 material graphs, 7 Effekseer projects")
