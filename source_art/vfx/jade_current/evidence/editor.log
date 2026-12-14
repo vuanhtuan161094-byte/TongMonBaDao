@@ -1,0 +1,13 @@
+Effekseer1.80.7Linux.zip: OK
+plugin.zip: OK
+EffekseerForWebGL1.80.7.zip: OK
+[2026-12-14 09:39:32.400] [info] SetCurrentDir : /tmp/eff/Effekseer1.80.7Linux/Effekseer1.80.7Linux/Tool/bin/
+[2026-12-14 09:39:32.400] [info] Start MaterialEditor
+[2026-12-14 09:39:32.549] [warning] Failed ipc_mem_open_existing : EfkStorage 2 No such file or directory
+[2026-12-14 09:39:32.549] [warning] Failed ipc_mem_open_existing : EfkCmdToMatEdit 2 No such file or directory
+[2026-12-14 09:39:32.549] [warning] Failed ipc_mem_open_existing : EfkCmdFromMatEdit 2 No such file or directory
+Material file [ untitled.mtl ] not found.
+Failed to load material file(s). Use default material.
+
+Material file [ untitled.mtl ] not found.
+Failed to load material file(s). Use default material.

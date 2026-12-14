@@ -1,0 +1,54 @@
+{
+  "name": "Jade Current",
+  "gate": "owner art pending / VFX HOLD",
+  "editor": "Effekseer 1.80.7",
+  "material": "Materials/Jade.efkmat",
+  "source": "Jade.efkefc",
+  "runtime": "Jade.efk",
+  "runtime_roundtrip_sha256": "1bd469f1867962c41a23565688b3f8cce3d379c6ccbee71a0a118a4ba947ee35",
+  "duration_frames": 240,
+  "tracks": 10,
+  "uv": "rotated billboard sprite",
+  "loop": true,
+  "dependencies": [
+    "Materials/Jade.efkmat",
+    "Texture/Current.png",
+    "Texture/Jade.png",
+    "Texture/Silk.png",
+    "Texture/Spindrift.png",
+    "Texture/Thread.png",
+    "Texture/Veil.png"
+  ],
+  "videos": {
+    "Jade-loop.mp4": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "60/1",
+      "duration": "12.000000",
+      "nb_frames": "720"
+    },
+    "Jade-1x.mp4": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "60/1",
+      "duration": "4.000000",
+      "nb_frames": "240"
+    },
+    "Jade-quarter.mp4": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "15/1",
+      "duration": "16.000000",
+      "nb_frames": "240"
+    },
+    "Godot-Web.mp4": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "87000/12659",
+      "duration": "12.659000",
+      "nb_frames": "87"
+    }
+  },
+  "web": "Godot 4.7.2.stable.ed1daf0bf + EffekseerForGodot4 1.80.7 nothreads, Chromium SwiftShader",
+  "game_integration": false
+}

@@ -1,0 +1,13 @@
+# Ngọc Lưu · Jade Current
+
+Một dòng linh lực độc lập, hướng từ trái sang phải. Bản gửi duyệt mỹ thuật. VFX và PvE HOLD.
+
+- Mở Jade.efkefc trong Effekseer Editor 1.80.7. Giữ nguyên Materials/ và Texture/ cạnh tệp. Jade.efk là runtime xuất từ cùng nguồn. Jade.efkproj là nguồn XML trước khi Editor lưu dưới dạng nhị phân.
+- Mở Materials/Jade.efkmat trong Material Editor. Graph 21 node, 22 kết nối. Hai Panner kéo trường biến dạng Current và sợi Silk ở hai vận tốc khác nhau. Veil điều khiển độ tan ở đuôi. Không bật bloom. Chỉnh màu nền sâu, thân ngọc và lõi bạc ở Color All của ba node đầu.
+- Texture/Jade.png là texture RGBA nguyên bản tạo bằng ImageGen cho nhiệm vụ này. Năm map còn lại được tính riêng cho chuyển động, sợi và alpha. Không dùng ảnh mẫu của Effekseer làm mỹ thuật. Graph được soạn bằng dữ liệu node trong định dạng của Editor rồi lưu bằng chính Material Editor. Không dùng mesh bên ngoài. Mười lớp sprite dùng UV chuẩn của Effekseer và F-Curve riêng, gồm sáu sợi bạc và một lớp hạt kéo theo dòng.
+- Chu kỳ 240 bước ở 60 Hz. Effekseer phát lại từng lớp theo GenerationTime, không cần sự kiện gameplay. Dùng Stop khi gỡ emitter. Không thay đổi game hoặc đăng ký kỹ năng.
+- evidence/Jade-1x.mp4 và Jade-quarter.mp4 là cùng 240 khung do EffekseerForWebGL 1.80.7 dựng lần lượt ở 60 và 15 hình/giây. Jade-loop.mp4 lặp ba lần. dark.png và light.png cùng thời điểm, đổi nền trong WebGL. Godot-Web.mp4 là bản quay riêng từ canvas Godot Web thật trên Chromium SwiftShader, tốc độ khung hình biến thiên. Đây không phải phép đo GPU phần cứng.
+- Trong ZIP, giải nén rồi chạy `python3 -m http.server 8000 --bind 127.0.0.1 --directory Web` tại thư mục chứa README. Mở http://127.0.0.1:8000/ và bấm vào canvas. B đổi nền, S đổi tốc độ 1× và 0,25× của emitter.
+- Tái lập trên Linux x86-64 có bash, curl, unzip, xkbcomp, X11, GTK3, Mesa GLX, libasound, libicu và Godot 4.7.2 official. Chạy `bash restore.sh` để tải công cụ có kiểm SHA và so runtime. Dùng `bash restore.sh edit` trong phiên đồ họa để mở cả hai editor. Dùng `bash restore.sh web` để xuất lại với template dlink không luồng. Có thể chỉ định GODOT_TPZ cho kho template ngoại tuyến. Không cần thêm plugin vào game.
+- Fixture tái dùng tools/vfx/free_native_lab trong thư mục tạm với EffekseerForGodot4 1.80.7. ZIP kèm các tệp nền của fixture. Bản Git dùng trực tiếp tệp trong repo.
+- Nhật ký Material Editor có cảnh báo untitled.mtl của đối tượng xem trước mặc định. Tệp này không có trong danh sách dependency của hiệu ứng. Bốn texture graph, hai texture phụ và material đều có trong gói. Các cảnh báo ReadPixels phát sinh trong quá trình chụp WebGL.
