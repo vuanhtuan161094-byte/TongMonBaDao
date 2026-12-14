@@ -122,16 +122,30 @@ def render_connection_layers(scene,collection,r,out,result):
     from bpy_extras.object_utils import world_to_camera_view
     pack=out/"candidate_layers";manifest=read(pack/"manifest.json")
     model=pack/"Imperial_Mine_R61_connected_candidate.blend"
-    bpy.data.libraries.write(str(model),{collection},fake_user=True,compress=True)
-    assert model.stat().st_size>10000
-    manifest["connected_source"]={"file":model.name,"sha256":sha(model),"collection":collection.name}
+    # CI449 completed all geometry probes, then failed when iterating
+    # collection.all_objects after libraries.write: a null RNA object was
+    # exposed by Blender's library serialization. Snapshot valid linked IDs
+    # before rendering, prove exact mesh/light membership, and save last.
+    collection_name=collection.name
+    linked=[o for o in collection.all_objects if o is not None]
+    mesh_names={o.name for o in linked if o.type=="MESH"}
+    light_names={o.name for o in linked if o.type=="LIGHT"}
+    assert len(mesh_names)==r["new_meshes"]+1 and RAMP_NAME in mesh_names
+    assert len(light_names)==r["local_light_count"]
+    scene_objects={o.name:o for o in scene.objects if o is not None}
+    retained=set(r["preserved_common_members"])|set(r["open_retained_feature_members"])
+    assert (retained|mesh_names|light_names)<=set(scene_objects)
+    assert not set(r["open_replacement_members"])&set(scene_objects)
     rot=scene.camera.rotation_euler.to_matrix()
     right,up,toward=(rot@Vector(v) for v in ((1,0,0),(0,1,0),(0,0,1)))
-    allowed=set(r["preserved_common_members"])|set(r["open_retained_feature_members"])|{o.name for o in collection.all_objects if o.type=="MESH"}
-    for o in scene.objects:
-        if o.type not in {"LIGHT","CAMERA"}:o.hide_render=o.hide_render or o.name not in allowed
-    for o in collection.all_objects:
-        if o.type in {"MESH","LIGHT"}:o.hide_render=False
+    allowed=retained|mesh_names
+    for name,o in scene_objects.items():
+        if o.type not in {"LIGHT","CAMERA"}:
+            o.hide_render=o.hide_render or name not in allowed
+    for name in mesh_names|light_names:scene_objects[name].hide_render=False
+    assert all(not scene_objects[name].hide_render for name in mesh_names|light_names)
+    bpy.context.view_layer.update()
+    print("LMI_CONNECTED_RENDER_MEMBERS",len(mesh_names),len(light_names),len(retained),flush=True)
     cam=bpy.data.objects.new("KK_LMI_CONNECTION_CAMERA",bpy.data.cameras.new("KK_LMI_CONNECTION_CAMERA"))
     scene.collection.objects.link(cam);cam.rotation_euler=rot.to_euler();cam.data.type="ORTHO";cam.data.clip_end=1000
     scene.camera=cam;scene.render.engine="CYCLES";scene.cycles.device="CPU"
@@ -161,6 +175,12 @@ def render_connection_layers(scene,collection,r,out,result):
     capture("open_context_connected","mine_R61_connected_context",n,native,(n/2-zero[0])/native,(zero[1]-n/2)/native,40,zero)
     focus=Vector((154.,-127.1,.55))
     capture("ramp_detail_240","mine_R61_entrance_ramp_240",640,native*2.4,focus.dot(right),focus.dot(up),80)
+    # Both real images and their registration have passed before serialization.
+    # Do not iterate transient Blender RNA collection entries after writing.
+    bpy.data.libraries.write(str(model),{collection},fake_user=True,compress=True)
+    assert model.stat().st_size>10000
+    manifest["connected_source"]={"file":model.name,"sha256":sha(model),"collection":collection_name}
+    manifest["render_membership"]={"candidate_meshes":len(mesh_names),"candidate_lights":len(light_names),"retained_members":len(retained)}
     manifest["schema"]="tmb.mining.r61.layer_candidate.v2"
     manifest["connection_geometry_gate"]=result["geometry_gate"]
     manifest["activation"]="HOLD_NOT_RUNTIME"
