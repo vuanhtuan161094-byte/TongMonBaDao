@@ -501,6 +501,64 @@
               "repository_binary_uploaded": false
             },
             "limitations": "Original front/mirror actor cels only, not eight-way animation. Isolated Godot visual fixture, synthetic contacts and visual flight times not live gameplay/collision. Review cadence not approved. Peripheral effects can approach frame boundary at 240%; locked cadence can overlap swords; energy remains thin vs reference. No performance or owner visual approval."
+          },
+          "kim_mach_r4_human": {
+            "status": "ART_REWORK_REQUIRED_OWNER_VISUAL_PENDING",
+            "style_bible": "72514e681b6b6c02650a4b7722823a0891b19b89",
+            "scope": "Human only, original projected 3D swept shell and material flow, no Blender executable; offline 8 changing RGBA source studies and Blender-importable OBJ, actual runtime uses original flow texture and mesh. No gameplay/Save changes.",
+            "native": {
+              "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+              "renderer": "GL Compatibility Mesa llvmpipe",
+              "cases": 6,
+              "encoded_frames": 936,
+              "resolution": "1280x720",
+              "fps": 60,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "direction_index": 0,
+              "original_cels": 4,
+              "fixture_release_review": 18,
+              "fixture_contact_review": 21,
+              "review_end": 42,
+              "fixture_release_original": 12,
+              "fixture_contact_original": 15,
+              "original_end": 30,
+              "aim_reach": 2.6,
+              "width": 1,
+              "miss_contacts": 0,
+              "original_inherited_files_verified": 50,
+              "rgba_pose_studies": 8,
+              "checks": "Strict local Godot import/check, 6 video/ffprobe receipts, contact/miss, light/dark, programmed target movement, same-camera comparison; no eight directions or native PvE/Web performance.",
+              "receipt_sha256": "c0b953355e1c264bd78e21993d2e1cce948799c0b48470fbf2092409160b1a8f",
+              "comparison_sha256": "40f7bf1ddd632102aa88886ddc01f15523f970da1b88f999d92ea1bb50246421",
+              "walk_240_sha256": "578cddf3c8b22d78050b9bc189b4d1d5b9353262f4cd59441d872adc1bea26fc"
+            },
+            "archive": {
+              "name": "F01_R4_Volumetric_Energy_Master.zip",
+              "sha256": "576bd21170e63b35768db87379e45054ee3d1c2deb326655b96e57a7880c9e40",
+              "bytes": 9460451,
+              "files": 101,
+              "repository_binary_uploaded": false
+            },
+            "source_sha256": {
+              "script": "53f70b67f2f0fba7ebffa67e0cba49c7963e02aa0968d224e92bacc50429f2d6",
+              "volume_shader": "89aedebf54217b844bd3264a70a9fac580b8e49b188b655e641df09e1f82a01d",
+              "glint_shader": "028af4a08794c37c8f48c990032153f2475535d8d6d4e4f91a2607ae749162da",
+              "flow_texture": "6a6f67eeb6e58e2655c20925c66da243c59b20340e480c15d5af13ad44e89261",
+              "volume_obj": "8f771f0ce5b4abbe606465ddf57d4bc55c310bf0c6d5eb45bb50b6634c3fa109"
+            },
+            "art_rubric": {
+              "silhouette": 4,
+              "material": 3.5,
+              "choreography": 3.5,
+              "composition": 4,
+              "contact": 3.5,
+              "decay": 4,
+              "element_identity": 3.5
+            },
+            "limitations": "Charge weak at 1x, four source cels, early edge can separate from blade, impact/material not yet comparable to professional references. No Blender render, no actual gameplay target walk/collision, no Web FPS, no owner approval. Do not expand to Immortal/Divine until Human accepted."
           }
         },
         "G05": {
