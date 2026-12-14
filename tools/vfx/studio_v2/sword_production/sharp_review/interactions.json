@@ -1,0 +1,112 @@
+{
+  "impact_difference_bbox_in_stage": [
+    769,
+    144,
+    1003,
+    318
+  ],
+  "scrub": {
+    "seek": -1,
+    "count": 1,
+    "stamp": 178,
+    "time": 0.34133780002593994,
+    "nodes": 7,
+    "objects": 1385,
+    "memory": 0,
+    "history": 65,
+    "draws": 55,
+    "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+  },
+  "pause": [
+    0.40180444717407227,
+    0.6112544536590576,
+    0.6112544536590576
+  ],
+  "replay": [
+    {
+      "seek": -1,
+      "count": 1,
+      "stamp": 228,
+      "time": 0.7149999737739563,
+      "nodes": 7,
+      "objects": 1410,
+      "memory": 0,
+      "history": 0,
+      "draws": 47,
+      "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+    },
+    {
+      "seek": -1,
+      "count": 1,
+      "stamp": 244,
+      "time": 0.7149999737739563,
+      "nodes": 7,
+      "objects": 1419,
+      "memory": 0,
+      "history": 0,
+      "draws": 47,
+      "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+    },
+    {
+      "seek": -1,
+      "count": 1,
+      "stamp": 261,
+      "time": 0.7149999737739563,
+      "nodes": 7,
+      "objects": 1419,
+      "memory": 0,
+      "history": 0,
+      "draws": 47,
+      "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+    },
+    {
+      "seek": -1,
+      "count": 1,
+      "stamp": 278,
+      "time": 0.7149999737739563,
+      "nodes": 7,
+      "objects": 1419,
+      "memory": 0,
+      "history": 0,
+      "draws": 47,
+      "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+    },
+    {
+      "seek": -1,
+      "count": 1,
+      "stamp": 294,
+      "time": 0.7149999737739563,
+      "nodes": 7,
+      "objects": 1419,
+      "memory": 0,
+      "history": 0,
+      "draws": 47,
+      "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+    },
+    {
+      "seek": -1,
+      "count": 1,
+      "stamp": 311,
+      "time": 0.7149999737739563,
+      "nodes": 7,
+      "objects": 1419,
+      "memory": 0,
+      "history": 0,
+      "draws": 47,
+      "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+    }
+  ],
+  "final": {
+    "seek": -1,
+    "count": 1,
+    "stamp": 948,
+    "time": 0.3499999940395355,
+    "nodes": 7,
+    "objects": 1419,
+    "memory": 0,
+    "history": 65,
+    "draws": 55,
+    "layers": "{\"body\":true,\"charge\":true,\"core\":true,\"dissolve\":true,\"filaments\":true,\"halo\":true,\"ribbon\":true,\"sparks\":true}"
+  },
+  "errors": []
+}
