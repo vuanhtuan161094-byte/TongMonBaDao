@@ -10,7 +10,7 @@ stage=$(mktemp -d)
 mkdir -p "$stage/actor"
 cp "$root/tools/vfx/free_native_lab/effekseer_project.godot" "$stage/project.godot"
 sed 's/type="Node"/type="Node2D"/' "$root/tools/vfx/free_native_lab/reference_capture.tscn" > "$stage/reference_capture.tscn"
-cp "$root/tools/vfx/studio_v2/sword_production/jade_application/reference_capture.gd" "$stage/"
+cp "$root/tools/vfx/studio_v2/sword_production/jade_application/"{reference_capture.gd,light_core_2d.gdshader} "$stage/"
 cp -r "$source"/{Jade.efkefc,Materials,Texture} "$stage/"
 cp -r "$JADE_CACHE/EffekseerForGodot4-180_7/addons" "$stage/"
 as48="$root/godot/labs/character_family/aschar_v9_batch1"
