@@ -5,6 +5,8 @@
 
 **Continuation (MMD03 + MIV01, 14/12/2026):** [16 R11–R20 dossiers](TMB_PVE_MONSTER_MASTER_DESIGN_MMD03.md), cumulative41/60; [individual variation & integer presentation review](TMB_PVE_MONSTER_INDIVIDUAL_VARIATION_MIV01.md). All numeric designs OPEN, previous raw data preserved, no runtime activation.
 
+**Continuation (MMD04 + MIV02, 14/12/2026 ICT):** [19 Thần giới dossiers](TMB_PVE_MONSTER_MASTER_DESIGN_MMD04.md) completes 60/60 first-pass species profiles. [MIV02 unified 60-species variation, curated affinity, source/location atlas and balance](TMB_PVE_MONSTER_INDIVIDUAL_VARIATION_MIV02.md). All proposed numeric mechanics OPEN; preserve raw historical evidence, fixed source/LOCKs and no runtime approval. 25 local leader and9 named deep reviews separate.
+
 Owner: “làm sâu từng quái. đưa ra các thông số quái cần có. nhìn chung là toàn diện. tham khảo các thông tin quái tu tiên khắp nơi. sơn hải kinh hay j j. các thuộc tính, chỉ số ,... kháng ,.... cấp quái mỗi địa điểm ,....”
 Read pin `2605401f509ffa89a78a7d1e54d3cbc9961f095e`. [PVE-X R1](TMB_PVE_X_MONSTER_BOSS_REFOUNDATION.md), [CF02](TMB_COMBAT_FOUNDATION_DESIGN_CF02.md), [reset authority](../decisions/README.md#combat-decision-reset--owner-2026-12-12). Preserve E03=A, exact 60 species/25 local leader/9 named IDs, all effective non-combat LOCKs, Save v5, one world/scheduler/Warehouse/receipt, current Q order, source/drop/economy/EXP/Core/+25/admission/population/art/VFX. No new numeric approval, runtime/data/Save/CI/asset/source activation or main merge. 50 species not deeply reviewed yet. 30 maps/600 historical logical camps indexed, not new approved physical topology. All proposed cards OPEN; prior combat votes historical.
 Source blobs:

@@ -1,5 +1,8 @@
 # MIV01 — Monster individual variation / review of MMD01–03
 14/12/2026 ICT. **OWNER_REQUESTED DESIGN / OPEN NUMBERS / NO IMPLEMENTATION**. Owner feedback: “sao chỉ số nó cứ , bn hp để làm j vậy. với quái thì có quái cảnh giới này ,... lv này. cùng cảnh giới nhưng dmg, thuộc tính kahcs nhau này. m làm ntn. để nó random cũng đc. cho đa dạng. ... rà soát lại thông tin ok chưa”.
+
+**Continuation MIV02 (14/12/2026 ICT):** [Total 60-species candidate coverage, zone-weighted floors, curated affinity and balance](TMB_PVE_MONSTER_INDIVIDUAL_VARIATION_MIV02.md). This extends the OPEN design proposal; MIV01 arithmetic remains historical evidence and no numeric vote or implementation is inferred.
+
 Source pin `63d43e723a00f89a0ca371b4eb3eed2c5e114cac`. [MMD01](TMB_PVE_MONSTER_MASTER_DESIGN.md), [MMD02](TMB_PVE_MONSTER_MASTER_DESIGN_MMD02.md), [MMD03](TMB_PVE_MONSTER_MASTER_DESIGN_MMD03.md), [CF02](TMB_COMBAT_FOUNDATION_DESIGN_CF02.md), [reset](../decisions/README.md#combat-decision-reset--owner-2026-12-12). Preserve all effective noncombat LOCKs, exact60 IDs E03=A, 30×10 progression/Body/gear+25/EXP/economy/Save v5, existing source access/population/HP0 receipts, no main merge/CodeX Cloud. Owner permits researching randomness, not deployment or numeric vote. No runtime/data/CI/asset changes. 
 - docs/design/D16_MONSTER_ANCHOR_COMBAT_CANDIDATE.json 917114e1b31a162b157feb249e3e5c1c4465fbe2
 - docs/design/D16_MONSTER_WORLD_CAMPS_CANDIDATE.json 22b66b1f577d9424eaf0271404a2f859810b7e11
