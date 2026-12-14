@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KK-R5.1: focused lode relief and mine floor art corrections on the accepted R5 source layout.
+"""KK-R6: master xianxia cave relief, mineral-bearing rock and layered local light on the R5.1 source layout.
 Offline source production. Never edit the original .blend, route receipt,
 canonical map, economy or Save. A new geometry check is not gameplay proof.
 blender -b R1.blend -t 4 --python-exit-code 1 --python this.py -- LIVING OUT
@@ -45,7 +45,7 @@ right,up,toward=(rot@Vector(a) for a in [(1,0,0),(0,1,0),(0,0,1)])
 # Local coordinates are the exact original parcel axes, not a V4 grid.
 # Excavation replaces only the selected feature in the proposed OPEN state.
 # The CLOSED state uses the unmodified original source, including its shell.
-candidate=bpy.data.collections.new("KK_R5_1_MINE_INTERIOR")
+candidate=bpy.data.collections.new("KK_R6_MINE_INTERIOR")
 scene.collection.children.link(candidate)
 new_objects=[]
 walkables=[]
@@ -368,26 +368,46 @@ for i in range(7):
 def cliff_relief(name,axis,lo,hi,columns,seed):
     import bmesh
     rd=random.Random(seed)
-    levels=(0.0,.16,.34,.55,.76,1.0)
+    levels=(0.0,.095,.20,.31,.43,.55,.67,.78,.90,1.0)
     rows=len(levels);verts=[];faces=[];mat_ids=[]
+    # Sculpted coherent mountain ridges, uneven profiles and a rounded blind
+    # alcove. The inner wall stays on the far side of the R5.1 work envelope.
+    # Keep the same outer wall footprint; increase visual depth vertically.
     for shell in (0,1):
         for i in range(columns+1):
             u=i/columns;t=lo+(hi-lo)*u
-            height=(3.85+1.06*math.sin(math.pi*u)+.31*math.sin(u*math.tau*3.0+.7)
-                    if axis=="rear" else 2.65+1.92*u+.42*math.sin(u*math.tau*2.4))
-            height+=.20*math.sin(i*2.31)+.09*math.sin(i*4.11)
+            if axis=="rear":
+                height=3.75+1.85*math.exp(-((u-.27)/.20)**2)+1.30*math.exp(-((u-.72)/.16)**2)
+                height+=.46*math.sin(math.tau*2.2*u+.3)+.26*math.sin(math.tau*5.1*u)
+            else:
+                height=2.20+3.04*u+1.05*math.exp(-((u-.78)/.19)**2)
+                height+=.40*math.sin(math.tau*2.5*u+.4)+.22*math.sin(math.tau*5.5*u)
+            height+=.105*math.sin(i*2.31)
             for j,v in enumerate(levels):
                 z=floor_z-.19+height*v
-                if j not in (0,rows-1):z+=rd.uniform(-.115,.115)
-                n=.14*math.sin(i*1.79+j*2.11)+rd.uniform(-.065,.065)
+                if j not in (0,rows-1):z+=.07*math.sin(i*.77+j*1.24)+rd.uniform(-.035,.035)
+                ridge=.12*math.sin(math.tau*3.0*u+.64*j)+.055*math.sin(i*1.89+j*2.17)
+                # Alternating exposed strata are physically sculpted, not a
+                # checkerboard of disconnected triangular material swatches.
+                cleavage=.075*math.sin(math.tau*(3.4*v+.21*u+.12*math.sin(u*math.tau*1.6)))
                 if axis=="rear":
-                    # Overhanging crown closes the blind alcove overhead.
-                    recess=max(0.0,1.0-abs(t)/2.35)
-                    relief=1.14*recess*max(0.0,1.0-v/.76)
-                    depth=(16.91+relief+.13*math.sin(u*math.tau*3.2+j*.7)+n) if shell==0 else 18.76
+                    # Concave alcove beneath an irregular stone crown. It is
+                    # closed at the back and remains barred/non-navigable.
+                    recess=max(0.0,1.0-(t/2.55)**2)
+                    local_z=z-floor_z
+                    arch=max(0.0,1.0-(max(0.0,local_z)/3.15)**2)
+                    relief=1.22*recess*arch
+                    if shell==0:
+                        depth=16.98+relief+ridge+cleavage
+                        depth=min(18.43,max(16.62,depth))
+                    else:
+                        depth=18.68+.065*math.sin(i*.91+j*.41)
                     x,y=t,depth
                 else:
-                    depth=(-7.50+.19*math.sin(u*math.tau*3.1+j*.8)+n) if shell==0 else -8.62
+                    if shell==0:
+                        depth=min(-7.23,max(-7.85,-7.53+ridge+cleavage))
+                    else:
+                        depth=-8.58-.035*math.sin(i*.77+j*.65)
                     x,y=depth,t
                 verts.append(tuple(point(x,y,z)))
     stride=(columns+1)*rows
@@ -399,9 +419,11 @@ def cliff_relief(name,axis,lo,hi,columns,seed):
             for j in range(rows-1):
                 a,b,c,e=ix(shell,i,j),ix(shell,i+1,j),ix(shell,i+1,j+1),ix(shell,i,j+1)
                 mid=lo+(hi-lo)*(i+.5)/columns
-                mat=2 if shell or j==0 else (1 if (i+j*2)%5 in (1,2) else 0)
-                if shell==0 and axis=="rear" and abs(mid)<1.65 and j<3:mat=3
-                elif shell==0 and (i*3+j*5)%19==0:mat=4
+                layer=j+.34*math.sin(i*.19)+.21*math.sin(i*.55+j*.38)
+                mat=2 if j==0 else (1 if int(layer)%4==2 else 0)
+                if shell:mat=1 if j>=rows-3 else 0
+                if not shell and axis=="rear" and abs(mid)<1.83 and j<5:mat=3
+                elif not shell and int(layer)%6==4 and math.sin(i*.21)>.35:mat=4
                 if (i+j)%2:
                     emit((a,b,e),mat);emit((b,c,e),mat)
                 else:
@@ -420,8 +442,8 @@ def cliff_relief(name,axis,lo,hi,columns,seed):
     bm.to_mesh(mesh);bm.free();mesh.update()
     o=bpy.data.objects.new("KK_"+name,mesh);candidate.objects.link(o);new_objects.append(o)
     return o
-rear_cliff=cliff_relief("rear_continuous_geological_mass","rear",-8.2,8.2,26,4811)
-side_cliff=cliff_relief("left_continuous_geological_mass","left",4.15,17.65,22,4812)
+rear_cliff=cliff_relief("rear_continuous_geological_mass","rear",-8.2,8.2,48,4811)
+side_cliff=cliff_relief("left_continuous_geological_mass","left",4.15,17.65,40,4812)
 # Rockfall and closed timber barrier signal a blind, non-navigable recess.
 # All props lie beyond the last worker waypoint at y14.8.
 for i,x in enumerate((-1.52,1.52)):
@@ -432,7 +454,10 @@ for h in (.48,1.02):
 for i in range(5):
     rock("closed_adit_scree",-.95+i*.48,17.10,floor_z,.24+.035*(i%2),.36+.08*(i%3),dark,5130+i)
 # Separate cool mineral bounce from amber working lanterns.
-point_light("deep_recess_cool_bounce",0,17.34,floor_z+1.55,(.22,.52,.69),36,.46)
+point_light("deep_recess_cool_bounce",0,17.34,floor_z+1.55,(.16,.46,.59),42,.51)
+# Low-power mineral bounce at the back wall; no global emissive wash.
+point_light("lingmai_recess_reflection",-2.40,16.35,floor_z+2.05,(.18,.66,.43),24,.45)
+point_light("warm_hoist_task_fill",4.65,15.95,floor_z+1.62,(1.0,.57,.30),34,.36)
 for yy in (7.75,12.45):
     cube("foreground_lamp_plinth",6.73,yy-.58,floor_z+.26,.36,.36,.52,dark,.025)
     cube("foreground_lamp",6.73,yy-.58,floor_z+.65,.23,.23,.29,amber,.03)
@@ -454,14 +479,16 @@ def ore_bank(side):
     n=26;profile=6
     for i in range(n+1):
         y=4.48+11.15*i/n;u=i/n
-        h=(.62 if side==1 else .92)+.17*math.sin(u*math.tau*3.1)+.10*math.sin(i*2.3)
-        front=4.90+.12*math.sin(i*1.8)
-        ring=[(front,-.06),(front+.23,h*.35),(5.48,h*.72),(5.93,h),(6.16,h*.34),(6.22,-.06)]
+        h=(.62 if side==1 else .92)+.18*math.sin(u*math.tau*3.1)+.10*math.sin(i*2.3)
+        front=4.94+.13*math.sin(i*.83)+.065*math.sin(i*2.2)
+        # A sloping outcrop blends into each host rather than a string of
+        # separate display pedestals. Same side-bank envelope.
+        ring=[(front,-.06),(front+.21,h*.30),(5.48,h*.76),(5.90,h),(6.16,h*.47),(6.22,-.06)]
         vertices.extend((side*x,y,floor_z+z) for x,z in ring)
     for i in range(n):
         for j in range(profile):
             k=(j+1)%profile;a=i*profile+j;b=i*profile+k;c=(i+1)*profile+k;e=(i+1)*profile+j
-            faces.extend([(a,b,c),(a,c,e)]);indices.extend([1 if (i+j)%4==0 else 0,0 if (i+j)%3 else 2])
+            faces.extend([(a,b,c),(a,c,e)]);indices.extend([1 if j==2 and i%7<4 else 0,1 if j==2 and i%7<4 else 0])
     faces.extend([tuple(reversed(range(profile))),tuple(range(n*profile,(n+1)*profile))]);indices.extend([2,2])
     o=mesh_local("continuous_ore_bank_"+str(side),vertices,faces,[stone,strata,dark],indices)
     import bmesh
@@ -526,6 +553,47 @@ for name,controls,mat,w in (
     ("jade_lingmai_branch",[(-4.90,2.42),(-4.75,2.10),(-4.25,1.84),(-3.65,1.72)],(cavity,wall_mica,wall_jade),.055),
     ("oxidized_rear_seam",[(2.22,2.50),(3.18,2.23),(4.16,2.59),(5.26,2.34),(6.48,2.65)],(dark,seam_stone,wall_ochre),.085)):
     vein_ribbon(name,controls,lambda x,z:wall_project(rear_tree,x,z),mat,w)
+# Secondary veins on the exposed mountain, including a side-wall seam that
+# follows actual rock triangles. These are non-interactive decorative art.
+def side_project(tree,y,z):
+    hit,norm,idx,dist=tree.ray_cast(point(-6.80,y,floor_z+z),Vector((-1,0,0)),3.0)
+    assert hit is not None,("missing side cliff surface",y,z)
+    return hit,norm
+left_tree=surface_tree(side_cliff)
+for name,controls,mat,w in (
+    ("jade_lingmai_upper_fork",[(-4.03,2.82),(-3.90,3.10),(-3.60,3.38),(-3.24,3.48)],(cavity,wall_mica,wall_jade),.065),
+    ("jade_lingmai_lower_fork",[(-3.26,2.70),(-3.15,2.37),(-2.93,2.13),(-2.64,1.98)],(cavity,wall_mica,wall_jade),.051)):
+    vein_ribbon(name,controls,lambda x,z:wall_project(rear_tree,x,z),mat,w)
+for name,controls,w in (
+    ("left_mica_strata",[(7.0,1.65),(8.1,1.82),(9.4,1.68),(10.7,2.0),(12.2,1.86),(13.6,2.15)],.072),
+    ("left_mica_fork",[(10.7,2.0),(11.2,2.34),(12.05,2.50),(13.25,2.77)],.046)):
+    vein_ribbon(name,controls,lambda y,z:side_project(left_tree,y,z),(dark,wall_mica,wall_ochre),w)
+# Crystalline growths embedded into the rear seam, along the surface normal
+# (no floating vertical crystals and no additional mineable resource node).
+def embedded_shard(name,x,z,r,length,angle):
+    hit,n=wall_project(rear_tree,x,z);n=n.normalized()
+    # The projection front normal faces the aisle; force inward-facing ray
+    # convention for closed solid if a triangulated normal flips.
+    if n.y>0:n=-n
+    u=n.cross(Vector((0,0,1))).normalized()
+    if u.length<.1:u=Vector((1,0,0))
+    v=n.cross(u).normalized();p=hit-n*.075
+    vs=[];faces=[];mi=[];count=6
+    for scale,height in ((1.0,0.0),(.84,length*.65),(.48,length*.89)):
+        for i in range(count):
+            a=angle+i*math.tau/count
+            q=p+n*height+u*(r*scale*math.cos(a))+v*(r*scale*math.sin(a))
+            vs.append((q.x-ox,q.y-oy,q.z-oz))
+    q=p+n*length;vs.append((q.x-ox,q.y-oy,q.z-oz))
+    faces.append(tuple(reversed(range(count))));mi.append(0)
+    for j in range(2):
+        for i in range(count):
+            k=(i+1)%count;faces.append((j*count+i,j*count+k,(j+1)*count+k,(j+1)*count+i));mi.append(1 if i%3==0 else 0)
+    for i in range(count):faces.append((2*count+i,2*count+(i+1)%count,3*count));mi.append(1)
+    return mesh_local(name,vs,faces,[ore_materials["than_mach_tinh"],ore_facets["than_mach_tinh"][0]],mi)
+decorative_shards=[]
+for i,(x,z,r,h) in enumerate(((-3.92,2.84,.095,.30),(-3.75,2.94,.072,.23),(-3.63,3.08,.08,.28),(-3.45,3.36,.105,.33),(-3.25,2.70,.12,.37),(-3.11,2.53,.065,.22))):
+    decorative_shards.append(embedded_shard("rear_lingmai_shard_"+str(i),x,z,r,h,i*.9))
 # Hoists gain a winding drum, axle rings and hemp rope, not new machinery.
 for side in (-1,1):
     x=side*4.3;z=floor_z+1.63;y=16.3
@@ -537,6 +605,34 @@ for side in (-1,1):
         bpy.ops.mesh.primitive_torus_add(major_segments=16,minor_segments=5,location=point(t,y,z),rotation=(0,math.pi/2,0),major_radius=.194,minor_radius=.023)
         finish(bpy.context.object,"KK_hoist_hemp_coil",rope_mat)
     rod("hoist_hanging_rope",(x,y+.19,z),(x,y+.19,floor_z+.68),.032,rope_mat,8)
+# Irregular rooted ore outcrop with cleavage ledges, not a separate pointed
+# display boulder. The prior max radius/height remain the upper bounds.
+def ore_host(name,x,y,z,side,r,h,seed):
+    rd=random.Random(seed);n=14;verts=[];faces=[];mi=[]
+    angles=[i*math.tau/n for i in range(n)]
+    radial=[r*(.89+.10*rd.random()) for i in range(n)]
+    for j,(scale,level) in enumerate(((.90,-.025),(1,.23),(.89,.53),(.68,.78),(.43,.94))):
+        for i,t in enumerate(angles):
+            rr=radial[i]*scale
+            xx=rr*math.cos(t)
+            yy=rr*math.sin(t)
+            zz=h*level
+            if j not in (0,4):zz+=.045*h*math.sin(i*1.31+j*.9)
+            if j==4:zz+=.025*h*math.sin(i*1.8)
+            verts.append((x+xx,y+yy,z+zz))
+    faces.append(tuple(reversed(range(n))));mi.append(2)
+    for j in range(4):
+        for i in range(n):
+            k=(i+1)%n
+            faces.extend([(j*n+i,j*n+k,(j+1)*n+k),(j*n+i,(j+1)*n+k,(j+1)*n+i)])
+            m=1 if j==2 else (2 if j==0 else 0);mi.extend([m,m])
+    faces.append(tuple(range(4*n,5*n)));mi.append(0)
+    ob=mesh_local(name,verts,faces,[stone,strata,dark],mi)
+    import bmesh
+    bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    assert all(e.is_manifold for e in bm.edges),name
+    bm.to_mesh(ob.data);bm.free();ob.data.update()
+    return ob
 # Ten physical art stations, not an increase in gameplay slot capacity.
 # All five canonical ore IDs are represented twice. No new ore source.
 anchors=[];routes=[]
@@ -551,13 +647,13 @@ for row in range(5):
         x=side*5.45
         h=.94+.09*(row%3) if side==1 else 1.30+.10*(row%3)
         first=len(new_objects)
-        host=rock(sid+"_host",x,yy,floor_z,1.08,h,stone,400+row*3+col)
+        host=ore_host(sid+"_host",x,yy,floor_z,side,1.08,h,400+row*3+col)
         # Attach lode ribbons to evaluated host triangles, then seed crystals
         # from actual rock hits. The host overlaps the continuous ore bank.
         ht=surface_tree(host)
         def host_project(u,v):return top_project(ht,x+side*u,yy+v,floor_z+h+2.0)
-        main=[(-.30,-.50),(-.18,-.29),(-.34,-.10),(-.12,.11),(-.28,.31),(.03,.52)]
-        branch=[(-.12,.11),(.12,.02),(.29,.17),(.43,.28)]
+        main=[(-.35,-.51),(-.27,-.33),(-.39,-.13),(-.16,.10),(-.29,.29),(.02,.53)]
+        branch=[(-.16,.10),(.04,.03),(.26,.16),(.47,.28)]
         vein_ribbon(sid+"_primary_lode",main,host_project,vein_materials[ore],.105 if ore=="than_mach_tinh" else .080)
         vein_ribbon(sid+"_branch_lode",branch,host_project,vein_materials[ore],.060)
         p=ORE_PROFILES[ore];count=p["count"]
@@ -571,7 +667,7 @@ for row in range(5):
             if ore=="than_mach_tinh":height*=1.38;width*=.78
             if ore=="ore_r01_c2":height*=.70;width*=1.20
             hit,_=top_project(ht,x+dx,yy+dy,floor_z+h+2.0)
-            base_z=hit.z-oz-min(.14,height*.36)
+            base_z=hit.z-oz-min(.22,height*.43)
             crystal(sid+"_vein_"+str(k),x+dx,yy+dy,base_z,width,height,ore,-side*.07*math.cos(k*1.9),k*1.7)
         for k in range(4):
             # Small mineral debris at the toe of the bank, no new path object.
@@ -693,22 +789,24 @@ for i,(a,route) in enumerate(zip(anchors,routes)):
     assert a["local"]==[side*3.25,yy,.42]
     assert route["waypoints_local"]==[[0,3.45,.42],[0,4.3,.42],[0,yy,.42],[side*3.25,yy,.42]]
 assert Counter(a["ore_appearance"] for a in anchors)==dict.fromkeys(ORE_PROFILES,2)
-assert len(vein_receipts)==23 and all(v["surface_hits"]==4*v["cross_sections"] for v in vein_receipts)
-receipt={"schema":"tmb.mining.architecture.r5.1","status":"SOURCE_CANDIDATE_NOT_RUNTIME",
-         "art_revision":"R5_1_FOCUSED_LODE_AND_FLOOR_VISUAL_CORRECTION",
+assert len(vein_receipts)==27 and all(v["surface_hits"]==4*v["cross_sections"] for v in vein_receipts)
+assert len(decorative_shards)==6
+receipt={"schema":"tmb.mining.architecture.r6","status":"SOURCE_CANDIDATE_NOT_RUNTIME",
+         "art_revision":"R6_MASTER_CAVE_ART",
          "r2_roots_and_waypoints_unchanged":True,
          "ore_profiles":ORE_PROFILES,"ore_station_counts":dict(Counter(a["ore_appearance"] for a in anchors)),
          "station_mesh_names":station_mesh_names,"local_light_count":len(art_lights),
-         "material_policy":"connected physical ore banks, surface-projected mineral lodes, patchy weathered mine dust, physical mining tools and R4 localized lighting; no floor displacement",
+         "material_policy":"sculpted asymmetrical layered mountain masses, rooted ore outcrops, projected lode network and embedded jade shards, warm/cool localized light; retained R5.1 floor and tools; no floor displacement",
          "ore_bank_meshes":[o.name for o in bank_meshes],
          "projected_veins":vein_receipts,
          "surface_projection_hits":sum(v["surface_hits"] for v in vein_receipts),
          "r5_1_visual_correction":{"relief_border":.006,"relief_core":.012,"projection_spacing_max":.038,"broken_weathered_core":True,"floor_bump_only":True},
          "tool_art":{"picks":10,"baskets":5,"hoist_drums":2,"scope":"static physical art only, not worker animation or new gameplay"},
-         "wall_veins":"three decorative surface-projected lode segments, no additional mineable node",
+         "wall_veins":"seven decorative surface-projected lode segments, no additional mineable node",
+         "master_cave_art":{"rear_columns":48,"side_columns":40,"vertical_levels":10,"ore_host_profiles":10,"embedded_decorative_shards":[o.name for o in decorative_shards],"unchanged_work_surface":True,"source_cutaway_only":True},
          "cave_relief_meshes":[rear_cliff.name,side_cliff.name],
          "blind_recess":"physical recessed rear mass, closed timber barrier; no navigable adit or new job route",
-         "standalone_lighting":"original light energy x0.52 and world background x0.60; CLOSED and context use original fill",
+         "standalone_lighting":"original light energy x0.48 and world background x0.58; local warm task and cool mineral bounce; CLOSED and context use original fill",
          "detail_pixel_factor":2.4,
          "source_sha256":SOURCE_HASH,"complete_manifest_sha256":MANIFEST_HASH,
          "source_feature_members":sorted(feature_names),"preserved_common_members":sorted(common_names),
@@ -735,20 +833,20 @@ dump()
 bpy.ops.object.select_all(action="DESELECT")
 for o in new_objects:o.select_set(True)
 bpy.context.view_layer.objects.active=new_objects[0]
-model=OUT/"Imperial_Mine_R5_1.glb"
+model=OUT/"Imperial_Mine_R6.glb"
 bpy.ops.export_scene.gltf(filepath=str(model),export_format="GLB",use_selection=True,export_apply=True)
 assert model.stat().st_size>10000
 receipt["model"]={"file":model.name,"sha256":sha(model),"coordinate_system":"Blender source coordinates; glTF Y-up export","material_scope":"basic PBR fallback; use native baked PNGs or editable shader collection for full look"}
 # Save a standalone appendable collection with dependent material graphs and
 # lights, not a second copy of the locked 184x160 master scene.
-source_model=OUT/"Imperial_Mine_R5_1_editable.blend"
+source_model=OUT/"Imperial_Mine_R6_editable.blend"
 bpy.data.libraries.write(str(source_model),{candidate},fake_user=True,compress=True)
 assert source_model.stat().st_size>10000
 receipt["editable_source"]={"file":source_model.name,"sha256":sha(source_model),"collection":candidate.name,"kind":"appendable Blender collection with shader graphs and local lights"}
 dump()
 # Aligned closed/open native layers at 25:13 and a higher-density close-up.
 # The old source is kept intact; output is independently addressable.
-cam=bpy.data.objects.new("KK_R5_1_CAMERA",bpy.data.cameras.new("KK_R5_1_CAMERA"))
+cam=bpy.data.objects.new("KK_R6_CAMERA",bpy.data.cameras.new("KK_R6_CAMERA"))
 scene.collection.objects.link(cam);cam.rotation_euler=rot.to_euler();cam.data.type="ORTHO";cam.data.clip_end=1000;scene.camera=cam
 scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=40
 scene.cycles.use_denoising=True;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.055;scene.cycles.max_bounces=4
@@ -784,8 +882,8 @@ def render(name,objects,ppu,context=False):
     cave_view=open_lighting and not context
     for o in original:
         if o.type=="LIGHT":
-            o.data.energy=source_light_energy[o.name]*(.52 if cave_view else 1.0)
-    for n,strength in world_fill:n.inputs["Strength"].default_value=strength*(.60 if cave_view else 1.0)
+            o.data.energy=source_light_energy[o.name]*(.48 if cave_view else 1.0)
+    for n,strength in world_fill:n.inputs["Strength"].default_value=strength*(.58 if cave_view else 1.0)
     bpy.context.view_layer.update()
     n=scene.render.resolution_x
     zero=px((0,0,0));ax=px((1,0,0));ay=px((0,-1,0));factor=ppu/(25*math.sqrt(2))
@@ -799,11 +897,11 @@ def render(name,objects,ppu,context=False):
     dump()
 native_ppu=25*math.sqrt(2)
 frame(pts,native_ppu)
-render("mine_R5_1_CLOSED_original",feature,native_ppu)
-render("mine_R5_1_OPEN_geometry",new_objects,native_ppu)
+render("mine_R6_CLOSED_original",feature,native_ppu)
+render("mine_R6_OPEN_geometry",new_objects,native_ppu)
 detail_pts=[o.matrix_world@Vector(v) for o in new_objects for v in o.bound_box]
 frame(detail_pts,native_ppu*2.4)
-render("mine_R5_1_OPEN_detail_240",new_objects,native_ppu*2.4)
+render("mine_R6_OPEN_detail_240",new_objects,native_ppu*2.4)
 # Five actual camera crops at native 240% scale (not enlarged screenshots,
 # thumbnails, generated concept art or synthetic sprite sheets).
 for ore,p in ore_review_centres.items():
@@ -819,12 +917,18 @@ ppu=native_ppu*2.4;n=384;centre=point(4.30,16.3,floor_z+1.25)
 scene.render.resolution_x=n;scene.render.resolution_y=n;cam.data.ortho_scale=n/ppu
 cam.location=right*centre.dot(right)+up*centre.dot(up)+toward*200
 bpy.context.view_layer.update()
-render("mine_R5_1_hoist_detail_240",new_objects,ppu)
+render("mine_R6_hoist_detail_240",new_objects,ppu)
+# Additional native-density evidence of the actual blind alcove and lodes.
+ppu=native_ppu*2.4;n=640;centre=point(-2.4,17.0,floor_z+2.55)
+scene.render.resolution_x=n;scene.render.resolution_y=n;cam.data.ortho_scale=n/ppu
+cam.location=right*centre.dot(right)+up*centre.dot(up)+toward*200
+bpy.context.view_layer.update()
+render("mine_R6_lingmai_recess_240",new_objects,ppu)
 # Same exact parcel with preserved surrounding mining compound for seam review.
 context_objects=[original_mine[n] for n in sorted(open_preserved)]+new_objects
 context_pts=[o.matrix_world@Vector(v) for o in context_objects for v in o.bound_box]
 frame(context_pts,native_ppu)
-render("mine_R5_1_OPEN_context",context_objects,native_ppu,True)
+render("mine_R6_OPEN_context",context_objects,native_ppu,True)
 assert sha(SOURCE)==SOURCE_HASH and sha(LIVING/"complete_manifest.json")==MANIFEST_HASH
 receipt["source_unchanged"]=True
 receipt["complete"]=True
@@ -832,6 +936,6 @@ receipt["geometry_gate"]="PASS_SOURCE_PROBES" if receipt["clear_anchors"]==10 an
 receipt["preserved_side_hoist_feature_count"]=len(retained_feature)
 receipt["seam_correction"]="single continuous manifold floor; visual review of revised render required"
 dump()
-print("KK_R5_1_PREMIUM_CAVE_ARCHITECTURE_COMPLETE",receipt["new_meshes"],receipt["clear_anchors"],receipt["clear_routes"],receipt["ore_station_counts"],receipt["geometry_gate"],flush=True)
+print("KK_R6_PREMIUM_CAVE_ARCHITECTURE_COMPLETE",receipt["new_meshes"],receipt["clear_anchors"],receipt["clear_routes"],receipt["ore_station_counts"],receipt["geometry_gate"],flush=True)
 # Keep artifact even if a physical route fails. CI must not advertise success.
 assert receipt["geometry_gate"]=="PASS_SOURCE_PROBES", "KK_R2 source geometry requires clearance correction"
