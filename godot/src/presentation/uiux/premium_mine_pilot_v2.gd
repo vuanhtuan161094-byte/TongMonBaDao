@@ -162,6 +162,7 @@ func bind_physical(site: BuildingState,bindings: Dictionary) -> void:
         if physical_room:
             for id in _active_ids:
                 var binding: Dictionary=bindings.get(id,{})
+                _active_rows[id]["hauling"]=bool(binding.get("mine_paid_haul",false)) and str(binding.get("job_id",""))==str(_active_rows[id]["job_id"])
                 if bool(binding.get("mining_r61",false)) and str(binding.get("building_id",""))==_site_key and str(binding.get("job_id",""))==str(_active_rows[id]["job_id"]) and str(binding.get("ore_appearance",""))==str(_active_rows[id]["resource_id"]):
                     physical_bindings[id]=binding
             if _caption!=null:

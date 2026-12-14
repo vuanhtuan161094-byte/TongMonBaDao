@@ -157,7 +157,8 @@ func _rebuild() -> void:
         label.mouse_filter=Control.MOUSE_FILTER_IGNORE
         label.add_theme_font_size_override("font_size",16)
         label.add_theme_color_override("font_color",Color("f2e8d0"))
-        label.text="%s\n%s ×%s  ·  còn %d phút"%[str(row["name"]),ResourceRegistry.new().display_name(StringName(row["resource_id"])),str(row["amount"]),int(row["remaining"])]
+        var activity: String="Đang về Kho" if bool(row.get("hauling",false)) else "còn %d phút"%int(row["remaining"])
+        label.text="%s\n%s ×%s  ·  %s"%[str(row["name"]),ResourceRegistry.new().display_name(StringName(row["resource_id"])),str(row["amount"]),activity]
         button.add_child(label)
         var progress:=ProgressBar.new()
         progress.position=Vector2(68,55)

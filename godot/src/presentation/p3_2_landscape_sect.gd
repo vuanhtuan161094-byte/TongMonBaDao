@@ -3846,6 +3846,15 @@ func _sync_actor_positions() -> void:
     var performance_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     _reconcile_live_actors()
     at13_active_jobs = AT13_BINDING.build_index(state)
+    if _native_map_active() and iso_world.imperial_space.mining_r61_active:
+        for key in at13_active_jobs:
+            var paid_row: Dictionary=at13_active_jobs[key]
+            if AT13_BINDING.paid_mine_haul_due(state,paid_row):
+                paid_row["mode"]="carry"
+                paid_row["cargo"]=true
+                paid_row["destination"]="warehouse"
+                paid_row["mine_paid_haul"]=true
+                paid_row["mine_haul_seconds"]=AT13_BINDING.paid_mine_haul_seconds(state,paid_row)
     if iso_world != null:
         iso_world.update_imperial_living_bindings(state,at13_active_jobs)
     imperial_actor_motion.clear()
@@ -4269,6 +4278,8 @@ func _animate_actor_position(actor: Control, target: Vector2) -> void:
     var duration:=maxf(travel_distance/125.0,0.65)
     if _native_map_active():
         duration=maxf(absf(route_to-route_from)/125.0,0.65)
+        if motion.has("paid_haul_seconds"):
+            duration=minf(duration,maxf(0.1,float(motion["paid_haul_seconds"])-0.5))
         var route_id: String=motion["route_id"]
         var phase:=str(motion.get("phase",""))
         print("MAP01 IMPERIAL NATIVE WALK disciple=",key," phase=",phase," route=",route_id," distance=",absf(route_to-route_from))
@@ -10924,6 +10935,12 @@ func _advance_simulation() -> void:
         runtime_session.multicamp_battle_frame_budget = 1
     var started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     await super._advance_simulation()
+    if is_inside_tree() and state!=null and _native_map_active() and iso_world.imperial_space.mining_r61_active and not visible_pve:
+        for key in at13_active_jobs:
+            var paid_row: Dictionary=at13_active_jobs[key]
+            if int(paid_row.get("mine_reserved_v3",0))>0 and AT13_BINDING.paid_mine_haul_due(state,paid_row)!=bool(paid_row.get("mine_paid_haul",false)):
+                _sync_actor_positions()
+                break
     if limit_battle_frame and runtime_session != null:
         runtime_session.multicamp_battle_frame_budget = -1
     if visible_pve and is_inside_tree() and runtime_session != null and b3_pve_world_view != null:
@@ -15440,9 +15457,10 @@ func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: Str
         var cursor: Dictionary=imperial_actor_cursor.get(key,{})
         var role:=str(target.get("profession",""))
         var route_id: String="%s:%d"%[role,int(target.get("source_slot",-1))]
-        # Complete the final segment of an actual preceding travel phase,
-        # never invent travel for paid work-only timer rows.
-        if cursor.get("route_id","")==route_id and cursor.get("phase","")=="travel_out":
+        # Return along the same proven route when the next paid job
+        # uses the same station; the tween still requires a verified join.
+        var paid_return:=bool(job.get("mine_paid_job",false)) and bool(target.get("mining_r61",false)) and cursor.get("phase","")=="haul_back"
+        if cursor.get("route_id","")==route_id and (cursor.get("phase","")=="travel_out" or paid_return):
             var arrival:=iso_world.imperial_space.native_motion_at_fraction(route_id,0.0)
             if not arrival.is_empty():
                 arrival["phase"]="travel_out"

@@ -688,7 +688,10 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
         var building_id := str(row.get("building_id",""))
         # Only actual canonical travel or haul phases may move a worker.
         if role in ["mining","forestry"] and living_motion_slots.has(str(key)) and mode in ["move","carry"]:
-            if not native_worker_motion(state,state.disciples[id],row).is_empty():
+            var verified_motion:=native_worker_motion(state,state.disciples[id],row)
+            if not verified_motion.is_empty():
+                if bool(row.get("mine_paid_haul",false)):
+                    living_targets[str(key)]={"building_id":building_id,"job_id":str(row.get("job_id","")),"profession":role,"source_slot":int(living_motion_slots[str(key)]),"world":verified_motion["point"],"ore_appearance":str(row.get("resource_id","")),"mine_paid_haul":true}
                 continue
             living_holds[str(key)] = "actual_native_travel_phase_missing"
             continue
@@ -1434,6 +1437,16 @@ func native_motion_at_fraction(id: String,fraction: float) -> Dictionary:
 # Route geometry is independent of the historical actor who earned the
 # receipt. Only the actual role, original worksite and source slot qualify.
 func native_worker_motion(state: SimulationState, disciple: DiscipleState, job: Dictionary) -> Dictionary:
+    if mining_r61_active and bool(job.get("mine_paid_haul",false)) and str(job.get("profession",""))=="mining" and str(job.get("mode",""))=="carry" and int(job.get("mine_reserved_v3",0))>0:
+        var paid_site=state.buildings.get(StringName(str(job.get("building_id",""))))
+        var paid_slot:=int(living_motion_slots.get(str(disciple.id),-1))
+        if paid_site is BuildingState and paid_site.building_type==BuildingSystem.TYPE_MINE and paid_site.instance_index==1 and living_motion_roles.get(str(disciple.id),"")=="mining" and _mine_slot_matches("mining",job,paid_slot):
+            var paid_motion:=native_motion_at_fraction("mining:%d"%paid_slot,1.0)
+            if not paid_motion.is_empty():
+                paid_motion["phase"]="haul_back"
+                paid_motion["paid_haul_seconds"]=float(job.get("mine_haul_seconds",0.0))
+                return paid_motion
+        return {}
     var cycle: Dictionary=disciple.work_cycle_state
     var phase:=str(cycle.get("phase",""))
     var role:=str(job.get("profession",""))

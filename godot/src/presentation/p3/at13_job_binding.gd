@@ -66,6 +66,22 @@ static func live_job(state: SimulationState, site: BuildingState, job: Dictionar
     var mentor_id := StringName(job.get("mentor_id",""))
     return mentor_id == &"" or ready_worker(state.disciples.get(mentor_id))
 
+# Presentation timing only: the same reserved V3 lot travels along the
+# existing certified route in the final 30 seconds of its original timer.
+const PAID_MINE_HAUL_WINDOW_SECONDS := 30.0
+
+static func paid_mine_haul_seconds(state: SimulationState,job: Dictionary) -> float:
+    if state==null or int(job.get("mine_reserved_v3",0))<=0 or not HuntingPveRunV2.active_multicamp_id(state).is_empty():
+        return -1.0
+    var finish:=int(job.get("mine_finish_tick",-1))
+    if state.tick<int(job.get("mine_started_tick",0)) or state.tick>=finish:
+        return -1.0
+    return float(finish-state.tick)*60.0-clampf(state.runtime_unconsumed_wall_seconds,0.0,59.999)
+
+static func paid_mine_haul_due(state: SimulationState,job: Dictionary) -> bool:
+    var seconds:=paid_mine_haul_seconds(state,job)
+    return seconds>0.0 and seconds<=PAID_MINE_HAUL_WINDOW_SECONDS
+
 static func build_index(state: SimulationState) -> Dictionary:
     var result: Dictionary = {}
     if state == null:
@@ -125,6 +141,12 @@ static func build_index(state: SimulationState) -> Dictionary:
                 if kind=="mining":
                     result[str(raw.get("worker_id",""))]["mine_paid_job"]=true
                     result[str(raw.get("worker_id",""))]["resource_id"]=str(raw.get("resource_id",""))
+                    var reserved:=int(raw.get("v3_node_reserved",0))
+                    if site.instance_index==1 and reserved>0 and reserved==int(raw.get("v3_output_units",0)) and str(raw.get("production_plan_id",""))=="v3:"+str(raw.get("resource_id","")) and not raw.get("labor_contract",{}).is_empty():
+                        var paid: Dictionary=result[str(raw.get("worker_id",""))]
+                        paid["mine_reserved_v3"]=reserved
+                        paid["mine_started_tick"]=int(raw.get("started_tick",0))
+                        paid["mine_finish_tick"]=int(raw.get("finish_tick",-1))
     for worker in state.disciples.values():
         if not (worker is DiscipleState) or not ready_worker(worker):
             continue

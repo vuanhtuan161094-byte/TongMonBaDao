@@ -1228,9 +1228,67 @@ func _capture_mining_living(out: String,state: SimulationState,source: String) -
     var receipt:=FileAccess.open(out.path_join("mining_living_receipt.json"),FileAccess.WRITE)
     if receipt==null:
         return _fail("KK receipt missing.")
-    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"CI450 registered high-density interior" if require_r61 else "PA01 illustrative floor stations","physical_map":"CI450 primary mine exact sampled route" if require_r61 else "existing certified R1 source slot","mining_r61":require_r61,"station":mine_binding.get("station",""),"station_ore":mine_binding.get("ore_appearance",""),"paid_timer_delivery":"existing V3 direct warehouse settlement; no invented haul","ore_palette_cache_checked":require_r61,"room_crop_checked":require_r61,"worker_progress_bounds_checked":require_r61,"physical_contact_bound":require_r61,"contact_xyz":mine_binding.get("contact_xyz",[]),"contact_mesh":mine_binding.get("contact_mesh",""),"contact_triangle":mine_binding.get("contact_triangle",-1),"strike_frame":5,"contact_scope":"projected source triangle; presentation only; visual hand/rock contact acceptance separate"}, "  "))
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_save_sha":FileAccess.get_sha256(source),"site":str(mine.id),"worker":worker_id,"job_id":job_id,"ore":job["resource_id"],"room_frames":seen_room,"map_frames":seen_map,"room_zoom":2.4,"map_zoom":map_layer.scale.x,"state_unchanged":true,"room_source":"CI450 registered high-density interior" if require_r61 else "PA01 illustrative floor stations","physical_map":"CI450 primary mine exact sampled route" if require_r61 else "existing certified R1 source slot","mining_r61":require_r61,"station":mine_binding.get("station",""),"station_ore":mine_binding.get("ore_appearance",""),"paid_timer_delivery":"existing V3 exact-once warehouse settlement; certified paid-lot haul presentation separately tested","ore_palette_cache_checked":require_r61,"room_crop_checked":require_r61,"worker_progress_bounds_checked":require_r61,"physical_contact_bound":require_r61,"contact_xyz":mine_binding.get("contact_xyz",[]),"contact_mesh":mine_binding.get("contact_mesh",""),"contact_triangle":mine_binding.get("contact_triangle",-1),"strike_frame":5,"contact_scope":"projected source triangle; presentation only; visual hand/rock contact acceptance separate"}, "  "))
     receipt.close()
     print("KK LIVING MINING PAID MAP AND ROOM PASS ",worker_id," ",job_id)
+    if require_r61:
+        return await _capture_paid_mine_haul(out,state,mine,worker_id,job_id)
+    return true
+
+# Isolated Godot fixture: move the clock to the last 26 seconds of the
+# already admitted real lot. No new source, worker, cargo or award is created.
+func _capture_paid_mine_haul(out: String,state: SimulationState,mine: BuildingState,worker_id: String,job_id: String) -> bool:
+    var buildings:=BuildingSystem.new()
+    var warehouse:=WarehouseSystem.new()
+    var job:=buildings.active_resource_timer_for_worker(state,StringName(worker_id))
+    var ore:=StringName(job.get("resource_id",""))
+    var reserved:=int(job.get("v3_node_reserved",0))
+    if str(job.get("job_id",""))!=job_id or reserved<=0 or reserved!=int(job.get("v3_output_units",0)):
+        return _fail("KK haul exact original reserved V3 lot missing.")
+    var initial_stock:=warehouse.v3_quantity(state,ore)
+    var finish:=int(job["finish_tick"])
+    state.tick=finish-1
+    state.runtime_unconsumed_wall_seconds=34.0
+    var before_haul:=JSON.stringify(state.to_dict())
+    screen.set("native_follow_id",worker_id)
+    screen.call("_sync_actor_positions")
+    var paid_row: Dictionary=screen.get("at13_active_jobs").get(worker_id,{})
+    var motion: Dictionary=screen.get("imperial_actor_motion").get(worker_id,{})
+    if str(paid_row.get("job_id",""))!=job_id or not bool(paid_row.get("cargo",false)) or str(paid_row.get("mode",""))!="carry" or str(motion.get("phase",""))!="haul_back" or not str(motion.get("route_id","")).begins_with("mining:"):
+        return _fail("KK paid haul actual cargo/route binding missing.")
+    var deadline:=Time.get_ticks_msec()+29000
+    var samples: Array[float]=[]
+    var target:=float(motion["distance"])
+    while Time.get_ticks_msec()<deadline:
+        await process_frame
+        var cursor: Dictionary=screen.get("imperial_actor_cursor").get(worker_id,{})
+        if str(cursor.get("route_id",""))!=str(motion["route_id"]) or cursor.get("phase","")!="haul_back":
+            continue
+        var distance:=float(cursor.get("distance",0.0))
+        if samples.is_empty() or (samples.size()<3 and distance>samples.back()+target*0.2):
+            samples.append(distance)
+            if not await _capture(out.path_join("haul_%02d.png"%samples.size())):
+                return false
+        if absf(distance-target)<0.05:
+            break
+    var end_cursor: Dictionary=screen.get("imperial_actor_cursor").get(worker_id,{})
+    if samples.size()<2 or absf(float(end_cursor.get("distance",-1.0))-target)>0.05 or JSON.stringify(state.to_dict())!=before_haul or warehouse.v3_quantity(state,ore)!=initial_stock or state.sect.economy_a_receipts.has("wage:"+job_id):
+        return _fail("KK haul did not traverse route unchanged before settlement.")
+    state.tick=finish
+    state.runtime_unconsumed_wall_seconds=0.0
+    buildings._process_resource_timers(state,mine)
+    var receipt: Dictionary=state.sect.economy_a_receipts.get("wage:"+job_id,{})
+    if int(receipt.get("delivery",{}).get("outputs_v3",{}).get(str(ore),0))!=reserved or warehouse.v3_quantity(state,ore)!=initial_stock+reserved:
+        return _fail("KK haul original exact warehouse delivery failed.")
+    buildings._process_resource_timers(state,mine)
+    if warehouse.v3_quantity(state,ore)!=initial_stock+reserved:
+        return _fail("KK haul warehouse delivery duplicated.")
+    var proof:=FileAccess.open(out.path_join("mining_paid_haul_receipt.json"),FileAccess.WRITE)
+    if proof==null:
+        return _fail("KK haul receipt missing.")
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"job_id":job_id,"worker":worker_id,"ore":str(ore),"reserved_v3":reserved,"route_id":motion["route_id"],"samples":samples,"arrival_distance":target,"stock_before":initial_stock,"stock_after":initial_stock+reserved,"replay_unchanged":true,"clock":"isolated fixture tick step; original timer owns settlement"}, "  "))
+    proof.close()
+    print("KK PAID HAUL ROUTE AND EXACT WAREHOUSE DELIVERY PASS ",job_id)
     return true
 
 func _capture_field_v3(out: String,state: SimulationState) -> bool:
