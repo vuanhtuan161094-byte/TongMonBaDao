@@ -2096,7 +2096,7 @@ static func status_context_bonus(actor: Dictionary, other: Dictionary, channel: 
             total += value
     return total
 
-static func status_check_plan(caster: Dictionary, target: Dictionary, effect: String, tier: String, element: String, skill_id: String, root_id: String, now: float) -> Dictionary:
+static func status_check_plan(caster: Dictionary, target: Dictionary, effect: String, tier: String, element: String, skill_id: String, root_id: String, now: float, base_probability: float = 1.0) -> Dictionary:
     if effect not in ["slow","mark","poison"] or tier not in ["human","immortal","divine"] or float(target.get("hp",0.0)) <= 0.0 or str(caster.get("side","")) == str(target.get("side","")):
         return {"check":false}
     if bool(caster.get("is_v63_summon",false)) or bool(target.get("is_v63_summon",false)):
@@ -2117,7 +2117,7 @@ static func status_check_plan(caster: Dictionary, target: Dictionary, effect: St
         attack["effect_hit"] = float(attack.get("effect_hit",0.0))+status_context_bonus(caster,target,"effect_hit",effect,element,false)
     if incoming:
         defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+status_context_bonus(target,caster,"effect_resistance",effect,element,true)
-    var before := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    var before := CombatStatsV2.ordinary_status_chance(base_probability,attack,defense)
     if owned:
         var phu := ready_talisman(caster,"design.phu.11",now)
         if not phu.is_empty() and str(phu.get("effect_tier","")) == tier:
@@ -2133,7 +2133,7 @@ static func status_check_plan(caster: Dictionary, target: Dictionary, effect: St
         if not imprint.is_empty() and str(imprint.get("effect_tier","")) == tier:
             defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+0.12
             resist_cv = imprint
-    var after := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    var after := CombatStatsV2.ordinary_status_chance(base_probability,attack,defense)
     # Don't spend a finite charge/cooldown when probability is already capped.
     if is_equal_approx(before,after):
         hit_phu = {}
@@ -5564,12 +5564,12 @@ static func leader_try_begin(battle: MapBattleV2, actor: Dictionary, target: Dic
     battle._event("telegraph",{"caster":str(actor["id"]),"center":center,"radius":radius,"release_at":battle.now+delay,"skill":str(skill["id"]),"shape":shape})
     return true
 
-static func leader_control_chance(caster: Dictionary, target: Dictionary, tier: String, now: float, effect: String = "") -> Dictionary:
+static func leader_control_chance(caster: Dictionary, target: Dictionary, tier: String, now: float, effect: String = "", base_probability: float = 1.0) -> Dictionary:
     var defense: Dictionary = target.get("stats",{}).duplicate(true)
     var attack: Dictionary = caster.get("stats",{})
     if bool(target.get("r24_earned_practice",false)):
         defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+status_context_bonus(target,caster,"effect_resistance",effect,"",true)
-    var before := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    var before := CombatStatsV2.ordinary_status_chance(base_probability,attack,defense)
     var phu: Dictionary = {}
     var imprint: Dictionary = {}
     if bool(target.get("r24_earned_practice",false)):
@@ -5580,13 +5580,13 @@ static func leader_control_chance(caster: Dictionary, target: Dictionary, tier: 
             imprint = {}
         phu = ready_talisman(target,"design.phu.05",now)
         if not phu.is_empty() and str(phu.get("effect_tier","")) == tier:
-            var before_phu := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+            var before_phu := CombatStatsV2.ordinary_status_chance(base_probability,attack,defense)
             defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+0.10
-            if is_equal_approx(before_phu,CombatStatsV2.ordinary_status_chance(1.0,attack,defense)):
+            if is_equal_approx(before_phu,CombatStatsV2.ordinary_status_chance(base_probability,attack,defense)):
                 phu = {}
         else:
             phu = {}
-    var chance := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    var chance := CombatStatsV2.ordinary_status_chance(base_probability,attack,defense)
     if is_equal_approx(before,chance):
         phu = {}
         imprint = {}

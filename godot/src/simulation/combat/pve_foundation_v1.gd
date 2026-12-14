@@ -535,7 +535,10 @@ static func apply_effect(battle, caster: Dictionary, target: Dictionary, spec: D
         return
     statuses[effect] = {"amount":amount,"until":until,"caster":str(caster["id"])}
     target["pvf01_effects"] = statuses
-    battle._event("status_applied",{"caster":caster["id"],"target":target["id"],"skill_id":str(spec["id"]),"status":effect,"until":until})
+    var event := {"caster":caster["id"],"target":target["id"],"skill_id":str(spec["id"]),"status":effect,"until":until}
+    if spec.has("pvf04_root"):
+        event["cast_id"] = str(spec["pvf04_root"])
+    battle._event("status_applied",event)
 
 static func status(actor: Dictionary, key: String, now: float, source: String = "") -> float:
     var row: Dictionary = actor.get("pvf01_effects",{}).get(key,{})
@@ -586,7 +589,31 @@ static func displace(battle, actor: Dictionary, direction: Vector2, distance: fl
 
 static func roll_effect(battle, caster: Dictionary, target: Dictionary, spec: Dictionary, typed_key: String) -> bool:
     var typed: Dictionary = target.get("pvf01_life",{}).get("typed_resistances",{})
-    var p := clampf(float(spec["chance"])+float(caster["stats"].get("effect_hit",0.0))-float(target["stats"].get("effect_resistance",0.0))-float(typed.get(typed_key,0.0)),0.0,1.0)
+    var base := float(spec["chance"])-float(typed.get(typed_key,0.0))
+    var p := clampf(base+float(caster["stats"].get("effect_hit",0.0))-float(target["stats"].get("effect_resistance",0.0)),0.0,1.0)
+    var root := str(spec.get("pvf04_root",""))
+    if not root.is_empty() and bool(target.get("r24_earned_practice",false)):
+        var named := str(caster.get("v63_boss_id",""))
+        var tier := str(spec.get("pvf04_tier","human"))
+        var plan: Dictionary = {}
+        if not named.is_empty():
+            plan = R24EarnedGear.status_check_plan(caster,target,typed_key,tier,str(spec["element"]),str(spec["id"]),root,battle.now,base)
+            if bool(plan.get("check",false)):
+                p = float(plan["chance"])
+                R24EarnedGear.commit_status_check(caster,target,plan,battle.now,root)
+        elif not str(caster.get("r24_local_leader_id","")).is_empty():
+            plan = R24EarnedGear.leader_control_chance(caster,target,tier,battle.now,typed_key,base)
+            p = float(plan["chance"])
+            var phu: Dictionary = plan.get("phu",{})
+            var imprint: Dictionary = plan.get("chanvan",{})
+            if not phu.is_empty():
+                R24EarnedGear.commit_talisman(target,phu,battle.now)
+            if not imprint.is_empty():
+                R24EarnedGear.commit_chanvan(target,imprint,battle.now)
+        if not plan.is_empty() and plan.has("chance"):
+            var passed: bool = p >= 1.0 or (p > 0.0 and battle.rng.chance(p))
+            battle._event("r24_status_check",{"caster":caster["id"],"target":target["id"],"skill_id":spec["id"],"cast_id":root,"status":typed_key,"chance":p,"base_chance":plan["base_chance"],"passed":passed})
+            return passed
     return p >= 1.0 or (p > 0.0 and battle.rng.chance(p))
 
 # Native hit settlement owns HP and death. One timed snapshot per source and

@@ -62,6 +62,8 @@ func _run() -> void:
     if not _check(_pvf03_lateral_test(),"PVF03 U Mieu sidestep, single contact and root refusal"):
         return
     print("PVF03_MONSTER_COMBAT_PASS "+JSON.stringify({"source_admitted_signatures":37,"projectile_hit_replay":2,"projectile_miss":true,"terrain":true,"lateral":true,"source_floor_proof":true,"v1_snapshot_compatibility":true}))
+    if not _check(_pvf04_ranked_test(),"PVF04 all actual leader/Boss source profiles, action schedules and snapshot replay"):
+        return
     var registry := ResourceRegistry.new()
     var regions: Array = HuntingMapV2.REGION_CONTENT.keys()
     regions.append_array(HuntingMapV2.R24_REGIONS.keys())
@@ -696,3 +698,174 @@ func _pvf03_lateral_test() -> bool:
             break
         rooted.step()
     return rooted_actor["position"] == before and float(rooted.actors["hunter"]["hp"]) == rooted_hp and _pvf03_event_count(rooted,"skill_hit",skill_id) == 0
+
+
+# PVF04: actual source constructors + native MapBattleV2 scheduler. Timers
+# and high target HP isolate each action; no earned progression/reward claim.
+func _pvf04_fixture(profile: Dictionary, skill: Dictionary) -> Dictionary:
+    var ranked = preload("res://src/simulation/combat/pve_ranked_actions_v1.gd")
+    var id := str(profile["id"])
+    var region := id.split("/")[0] if str(profile["kind"]) == "local_leader" else str(V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES[id]["region"])
+    var encounter := "pvf04_"+str(profile["species"])
+    var source := HuntingMapV2.spawn(region,5,encounter,42,str(profile["kind"]) == "local_leader")
+    if not bool(source.get("ok",false)):
+        return {}
+    if str(profile["kind"]) == "named_boss":
+        var installed := V63HumanSkillCombatSystem.install_boss_spawn(source,id,true,true)
+        if not bool(installed.get("ok",false)):
+            push_error("PVF04 source "+id+" "+str(installed))
+            return {}
+        source = installed["spawn_data"]
+    var leader: Dictionary = source["monsters"][0].duplicate(true)
+    if ranked.identity(leader) != id:
+        return {}
+    leader["position"] = Vector2(10.0,9.0)
+    var ally: Dictionary = source["monsters"][1].duplicate(true)
+    if bool(skill.get("same_species",false)):
+        ally = MonsterCatalogueV2.create_actor("hac_lang",1,1,encounter+"/mob_01")
+        ally["id"] = "mob_01"
+    ally["position"] = Vector2(9.0,9.0)
+    # Fixture-only injury: legal living ally, never a spawned HP0 actor.
+    ally["hp"] = float(ally["stats"]["max_hp"])*0.4
+    var realm := mini(30,int(profile["realm"])+2)
+    var stats: Dictionary = CombatStatsV2.derive(realm,1,realm,1,0.0)["stats"]
+    # This is deliberately not an earned power/balance test. Only the
+    # intended fixture defenders' HP changes; exact boss core stays native.
+    stats["max_hp"] = float(stats["max_hp"])*100.0
+    var party: Array = []
+    for i in range(4):
+        var at := Vector2(11.4+float(i)*0.4,9.0)
+        party.append({"id":"hunter_%d"%i,"party_id":"fixture","role":"ranged","position":at,"basic_range":9.0,"stats":stats.duplicate(true),"hp":stats["max_hp"]})
+    var battle := MapBattleV2.new(42)
+    if not bool(battle.setup(encounter,party,[leader,ally]).get("ok",false)):
+        return {}
+    var caster: Dictionary = battle.actors[str(leader["id"])]
+    if not ranked.bind(caster):
+        return {}
+    if caster["stats"] != leader["stats"]:
+        return {}
+    caster["hp"] = float(caster["max_hp"])*0.3
+    if str(profile["kind"]) == "named_boss":
+        ranked.observe_damage(battle,caster,float(caster["max_hp"]))
+        if int(caster["v63_boss_phase"]) != 3:
+            return {}
+    else:
+        ranked.observe_damage(battle,caster,float(caster["max_hp"]))
+        if not bool(caster["pvf04_phase_pending"]):
+            return {}
+    for actor in battle.actors.values():
+        actor["next_basic"] = 90.0
+        actor["next_skill"] = 90.0
+    # Actual ready/legal target including the fixture's self, injured ally,
+    # and explicit cleanse test stimulus. This is not a manufactured skill.
+    if str(skill["effect"]) == "cleanse":
+        caster["pvf01_effects"] = {"slow":{"amount":0.2,"until":12.0,"caster":"hunter_0"},"mark":{"amount":0.1,"until":12.0,"caster":"hunter_0"}}
+    var selected: Dictionary = ranked.legal_target(battle,caster,skill)
+    if selected.is_empty():
+        push_error("PVF04 no legal fixture target "+id+" "+str(skill["id"]))
+        return {}
+    return {"battle":battle,"caster_id":str(leader["id"]),"target_id":str(selected["id"]),"ally_id":str(ally["id"])}
+
+func _pvf04_ranked_test() -> bool:
+    var ranked = preload("res://src/simulation/combat/pve_ranked_actions_v1.gd")
+    var db: Dictionary = ranked.registry()
+    if db.size() != 34:
+        return false
+    var profiles := 0
+    var leader_count := 0
+    var boss_count := 0
+    var actions := 0
+    var scheduled_packets := 0
+    var replays := 0
+    var protected_actions := 0
+    var utility_actions := 0
+    for profile in db.values():
+        profiles += 1
+        var local := str(profile["kind"]) == "local_leader"
+        if local:
+            leader_count += 1
+        else:
+            boss_count += 1
+            var exact := V63HumanSkillCombatSystem.boss_skill_definitions(str(profile["id"]))
+            if exact.size() != profile["actions"].size():
+                return false
+            for key in profile["actions"]:
+                if not exact.has(key):
+                    return false
+        for spec in profile["actions"].values():
+            var fixture := _pvf04_fixture(profile,spec)
+            if fixture.is_empty():
+                push_error("PVF04 source fixture "+str(spec["id"]))
+                return false
+            var battle: MapBattleV2 = fixture["battle"]
+            var id := str(fixture["caster_id"])
+            var caster: Dictionary = battle.actors[id]
+            var target: Dictionary = battle.actors[str(fixture["target_id"])]
+            var ally: Dictionary = battle.actors[str(fixture["ally_id"])]
+            var hp_before := float(caster["hp"])
+            var ally_before := float(ally["hp"])
+            var defender_hp := float(battle.actors["hunter_0"]["hp"])
+            var skill_id := str(spec["id"])
+            if not ranked.begin_action(battle,caster,target,spec) or battle.pending_casts.size() != 1:
+                return false
+            var saved := MapBattleSnapshotV2.save(battle)
+            var restored := MapBattleSnapshotV2.load(saved)
+            if not bool(restored.get("ok",false)):
+                push_error("PVF04 snapshot "+skill_id+" "+str(restored.get("reason","")))
+                return false
+            var replay: MapBattleV2 = restored["battle"]
+            # Freeze the other ranked action(s) without touching production
+            # cooldowns. Release must go through the native battle step.
+            for action_id in profile["actions"]:
+                if str(action_id) != skill_id:
+                    caster["pvf04_ready"][action_id] = 90.0
+                    replay.actors[id]["pvf04_ready"][action_id] = 90.0
+            for i in range(40):
+                if battle.pending_casts.is_empty():
+                    break
+                if not bool(battle.step().get("ok",false)) or not bool(replay.step().get("ok",false)):
+                    push_error("PVF04 battle step "+skill_id)
+                    return false
+            if not battle.pending_casts.is_empty() or not replay.pending_casts.is_empty():
+                push_error("PVF04 schedule did not end "+skill_id)
+                return false
+            var releases := _pvf03_event_count(battle,"skill_release",skill_id)
+            if releases != spec["offsets"].size():
+                push_error("PVF04 release count "+skill_id+" "+str(releases))
+                return false
+            if float(spec["ratio"]) > 0.0 and _pvf03_event_count(battle,"skill_hit",skill_id) <= 0:
+                push_error("PVF04 expected actual HP loss "+skill_id+" "+str(defender_hp))
+                return false
+            for actor_id in battle.actors:
+                if not is_equal_approx(float(battle.actors[actor_id]["hp"]),float(replay.actors[actor_id]["hp"])):
+                    push_error("PVF04 HP replay "+skill_id)
+                    return false
+            if bool(spec.get("once",false)) and not caster["pvf04_once"].has(skill_id):
+                return false
+            if float(spec["ratio"]) == 0.0:
+                utility_actions += 1
+                match str(spec["effect"]):
+                    "shield":
+                        if float(caster.get("v63_capacity_shield_remaining",0.0)) <= 0.0:
+                            return false
+                    "heal_self","heal_slow":
+                        if float(caster["hp"]) <= hp_before:
+                            return false
+                    "heal_allies":
+                        if float(ally["hp"]) <= ally_before:
+                            return false
+                    "cleanse":
+                        if not caster.get("pvf01_effects",{}).is_empty():
+                            return false
+                    "attack_buff":
+                        if float(ally.get("pvf01_effects",{}).get("attack_buff",{}).get("amount",0.0)) <= 0.0:
+                            return false
+            if int(spec.get("break_points",0)) > 0:
+                protected_actions += 1
+            actions += 1
+            scheduled_packets += releases
+            replays += 1
+    if profiles != 34 or leader_count != 25 or boss_count != 9 or actions != 88:
+        return false
+    print("PVF04_RANKED_ACTIONS_PASS "+JSON.stringify({"profiles":profiles,"leaders":leader_count,"named_bosses":boss_count,"actions":actions,"scheduled_packets":scheduled_packets,"snapshot_replays":replays,"protected_windups":protected_actions,"utility_actions":utility_actions,"earned_progression":false,"fixture_only":true}))
+    return true

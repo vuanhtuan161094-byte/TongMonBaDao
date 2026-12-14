@@ -64,7 +64,7 @@ static func valid_actor(actor: Dictionary, now: float, max_time: float) -> bool:
         return false
     var basic: Dictionary = p["basic"]
     for key in ["range","basic_interval","basic_ratio"]:
-        var source_key := "interval" if key == "basic_interval" else ("ratio" if key == "basic_ratio" else key)
+        var source_key: String = "interval" if key == "basic_interval" else ("ratio" if key == "basic_ratio" else str(key))
         if not is_equal_approx(float(actor.get(key,-1.0)),float(basic[source_key])):
             return false
     if str(actor.get("basic_element","")) != str(basic["element"]):
@@ -122,7 +122,7 @@ static func allies(battle, caster: Dictionary, spec: Dictionary, injured: bool) 
             continue
         if injured and float(other["hp"]) >= float(other["max_hp"]):
             continue
-        if bool(spec.get("same_species",false)) and str(other.get("species_id","")) != str(caster.get("species_id","")):
+        if bool(spec.get("same_species",false)) and not ["hac_lang_vuong","hac_lang","thanh_lang","huyet_lang_dau_dan"].has(str(other.get("species_id",""))):
             continue
         if PVF._contact(battle,caster["position"],other["position"],float(spec["range"])):
             result.append(other)
@@ -166,7 +166,7 @@ static func select_target(battle, caster: Dictionary, spec: Dictionary, candidat
 static func legal_target(battle, caster: Dictionary, spec: Dictionary) -> Dictionary:
     var kind := str(spec["shape"])
     var effect := str(spec["effect"])
-    if kind == "self":
+    if kind in ["self","shield"]:
         if effect in ["heal_self","shield"] and float(caster["hp"]) >= float(caster["max_hp"])*0.85:
             return {}
         if effect == "cleanse" and not has_cleanse(caster,battle.now):
@@ -427,10 +427,14 @@ static func impact(battle, caster: Dictionary, cast: Dictionary, spec: Dictionar
     var element := str(elements[packet]) if packet < elements.size() else str(spec["element"])
     var payload := spec.duplicate(true)
     payload["element"] = element
+    payload["pvf04_root"] = str(cast["cast_id"])
+    var realm := int(definition(caster)["realm"])
+    payload["pvf04_tier"] = "human" if realm <= 10 else ("immortal" if realm <= 20 else "divine")
     for target in targets:
         if float(caster["hp"]) <= 0.0 or float(target["hp"]) <= 0.0 or str(target["side"]) == str(caster["side"]):
             continue
-        var loss: float = battle._deal_direct(caster,target,ratio,"learned_skill",effect!="heal_loss",element,true,str(spec["id"]),{"cast_id":str(cast["cast_id"]),"event_id":packet_id+"/hit/"+str(target["id"]),"pvf01_penetration":float(spec["amount"]) if effect == "pen" else 0.0})
+        var damage_kind := "v63_skill" if not str(caster.get("v63_boss_id","")).is_empty() else "learned_skill"
+        var loss: float = battle._deal_direct(caster,target,ratio,damage_kind,effect!="heal_loss",element,true,str(spec["id"]),{"cast_id":str(cast["cast_id"]),"event_id":packet_id+"/hit/"+str(target["id"]),"pvf01_penetration":float(spec["amount"]) if effect == "pen" else 0.0})
         loss_sum += loss
         if loss <= 0.0:
             continue
@@ -447,7 +451,18 @@ static func impact(battle, caster: Dictionary, cast: Dictionary, spec: Dictionar
         elif effect in ["poison","burn"]:
             PVF.apply_dot(battle,caster,target,payload,effect)
         elif effect in ["mark","shred","slow","root","stun","silence"]:
-            PVF.apply_effect(battle,caster,target,payload,effect)
+            var adjusted := payload.duplicate(true)
+            if bool(target.get("r24_earned_practice",false)) and effect in ["slow","root","stun","silence"]:
+                adjusted["duration"] = float(payload["duration"])*clampf(1.0+R24EarnedGear.status_context_bonus(target,caster,"control_duration",effect,element,true,str(payload["pvf04_tier"])),0.25,1.0)
+            PVF.apply_effect(battle,caster,target,adjusted,effect)
+            # Preserve the existing earned Immortal seal contract; only when
+            # this exact named mark actually lands. No extra RNG or charge.
+            if str(spec["id"]) == "tmb.bossskill.loi_nguc_tien_tuong.immortal_2" and bool(target.get("r24_earned_practice",false)) and PVF.status(target,"mark",battle.now,str(caster["id"])) > 0.0:
+                var seal_factor := clampf(1.0+R24EarnedGear.status_context_bonus(target,caster,"control_duration","seal","lightning",true,"immortal"),0.25,1.0)
+                var seal_until: float = battle.now+float(spec["duration"])*seal_factor
+                if seal_until > float(target.get("next_skill",0.0)):
+                    target["next_skill"] = seal_until
+                    battle._event("r24_seal_applied",{"caster":caster["id"],"target":target["id"],"skill_id":spec["id"],"cast_id":cast["cast_id"],"tier":"immortal","until":seal_until})
         if float(spec.get("extra_mark",0.0)) > 0.0:
             payload["amount"] = spec["extra_mark"]
             payload["chance"] = spec["extra_mark_chance"]
