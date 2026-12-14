@@ -9,7 +9,7 @@ bash "$source/restore.sh" | tee "$out/effekseer-roundtrip.log"
 stage=$(mktemp -d)
 mkdir -p "$stage/actor"
 cp "$root/tools/vfx/free_native_lab/effekseer_project.godot" "$stage/project.godot"
-cp "$root/tools/vfx/free_native_lab/reference_capture.tscn" "$stage/"
+sed 's/type="Node"/type="Node2D"/' "$root/tools/vfx/free_native_lab/reference_capture.tscn" > "$stage/reference_capture.tscn"
 cp "$root/tools/vfx/studio_v2/sword_production/jade_application/reference_capture.gd" "$stage/"
 cp -r "$source"/{Jade.efkefc,Materials,Texture} "$stage/"
 cp -r "$JADE_CACHE/EffekseerForGodot4-180_7/addons" "$stage/"

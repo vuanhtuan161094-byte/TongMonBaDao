@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
-    paths: ['.github/workflows/chg01-effekseer-pilot.yml', 'tools/vfx/studio_v2/sword_production/e01_normal_attack/**']
+    paths: ['.github/workflows/chg01-effekseer-pilot.yml', 'tools/vfx/studio_v2/sword_production/e01_normal_attack/**', 'tools/vfx/studio_v2/sword_production/jade_application/**']
 permissions:
   contents: read
 jobs:
