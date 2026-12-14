@@ -2,7 +2,7 @@ import copy,hashlib,json,shutil,sys
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 master,out=map(Path,sys.argv[1:3])
 assert hashlib.sha256((master/"E01_COMPOSITE.efkproj").read_bytes()).hexdigest()=="6233b2389de050bc149efb55d0c2afd97161948b7959f2ee6812c9c4c6ada5df"
 out.mkdir(parents=True,exist_ok=True)
@@ -12,7 +12,7 @@ y,x=np.mgrid[-1:1:complex(0,N),-1:1:complex(0,N)].astype(np.float32)
 r=np.hypot(x,y);th=np.arctan2(y,x);pi=np.pi
 u=np.clip((x+.94)/1.88,0,1);taper=np.maximum(0,np.sin(pi*u))**.65
 end=np.clip((x+.96)/.12,0,1)*np.clip((.97-x)/.12,0,1)
-arc=-.24+.64*(x+.06)**2+.075*x;d=y-arc
+arc=-.29+.70*(x+.08)**2+.115*x;d=y-arc
 def sat(v):return np.clip(v,0,1)
 def g(v,w):return np.exp(-np.square(v/np.maximum(w,.001)))
 def setv(n,path,val):
@@ -35,58 +35,137 @@ def texture(shape,k,folder,base):
     n=np.asarray(Image.open(tex/"Current.png").convert("RGB").resize((N,N)),dtype=np.float32)[...,2]/255
     silk=np.asarray(Image.open(tex/"Silk.png").convert("RGB").resize((N,N)),dtype=np.float32)[...,1]/255
     wave=.5+.5*np.sin(37*x+15*y+9*n)
+    # Distinct fields: blade sheath, etched ritual, converging flow, occluded
+    # ribbon, curved fluid sheet, cutting rim, directional contact and erosion.
+    edge_gate=end*(.42+.58*taper)
+    edgebreak=.64+.36*np.power(.5+.5*np.sin(20*x+4*n),3)
     if shape=="COAT":
-        v=y-.018*np.sin(5*x)
-        a=[.78*end*taper*g(v,.07+.16*taper)*(.48+.52*n),.93*end*g(v,.017+.012*taper)+.31*end*taper*g(v,.065)][k]
+        bend=.026*np.sin(5*x)
+        w=.045+.24*taper*(.88+.12*np.sin(7*x))
+        z=y-bend
+        shell=g(z-w,.027+.027*taper)+g(z+w,.030+.025*taper)
+        inside=g(z,w*.72+.025)
+        a=[end*taper*(.55*inside*(.38+.62*n)+.48*shell),
+           end*(.96*g(z-w*.72,.014+.012*taper)+.74*g(z+w*.72,.013+.010*taper))*(.65+.35*wave),
+           .63*end*taper*g(z-.09*np.sin(15*x+4*n),.046)*(.34+.66*silk)][k]
     elif shape=="SEAL":
-        fine=np.power(.5+.5*np.cos(32*th),18);gate=.55+.45*np.power(.5+.5*np.cos(4*th),6)
-        runes=np.power(.5+.5*np.cos(12*th+.3),14)*g(r-.69,.036)
-        a=[.60*g(r-.71,.12)*(.46+.54*silk)+.30*g(r-.43,.12),.88*g(r-.76,.012)*gate+.76*g(r-.64,.014)+.60*g(r-.45,.014),.82*fine*g(r-.82,.038)+.85*runes+.50*np.power(.5+.5*np.cos(8*th),16)*g(r-.49,.04)][k]
+        # Broken rings, four sword-like compass points, eight carved diamonds.
+        # Broad underglow is kept separate from the thin carved metal lines.
+        sector=.5+.5*np.cos(4*th)
+        outer_gate=sat((sector-.10)*3.2)
+        inner_gate=sat((.5+.5*np.cos(8*th+.7)-.16)*3.7)
+        tick=np.power(.5+.5*np.cos(48*th),40)*g(r-.825,.030)
+        sword_angle=np.arctan2(np.sin(4*th),np.cos(4*th))/4
+        sword_w=.018+.085*g(r-.60,.12)
+        sword= g(sword_angle,sword_w)*sat((r-.34)/.10)*sat((.88-r)/.10)
+        petal=.42+.078*np.cos(4*th)
+        diamonds=np.zeros_like(x)
+        for i in range(8):
+            ang=i*pi/4+pi/8
+            xx=x*np.cos(ang)+y*np.sin(ang)-.63
+            yy=-x*np.sin(ang)+y*np.cos(ang)
+            diamonds+=g(np.abs(xx)/.060+np.abs(yy)/.037-1,.12)
+        # Individually shaped, decorative inscription-like strokes, not text.
+        marks=Image.new("L",(N,N));draw=ImageDraw.Draw(marks)
+        for i in range(12):
+            ang=(i+.5)*2*pi/12;ca=np.cos(ang);sa=np.sin(ang)
+            def point(a,b):
+                return (round((1+.72*ca+a*ca-b*sa)*(N-1)/2),round((1+.72*sa+a*sa+b*ca)*(N-1)/2))
+            for seg in [((-.025,-.021),(.025,-.021)),((-.026,.021),(.025,.021)),((-.025,-.021),(.012,.021)),((.023,-.021),(.023,.008))] if i%2==0 else [((-.03,0),(.03,0)),((0,-.026),(0,.026)),((-.021,-.023),(.022,.023))]:
+                draw.line([point(*seg[0]),point(*seg[1])],fill=255,width=3)
+        glyph=np.asarray(marks,dtype=np.float32)/255
+        a=[.56*g(r-.71,.105)*(.42+.58*silk)+.32*g(r-.43,.11)+.20*g(r,.28)*(.4+.6*n),
+           .90*g(r-.785,.010)*outer_gate+.76*g(r-.68,.011)*inner_gate+.63*g(r-petal,.012)+.49*sword,
+           .77*tick+.86*diamonds+.92*glyph+.58*g(r-.52,.010)*inner_gate][k]
     elif shape=="GATHER":
-        spiral=np.power(.5+.5*np.cos(3*(th-9*r)),7)
-        a=[.70*g(r-.40,.27)*(.18+.82*spiral)*(.55+.45*n),.92*g(r-.35,.10)*spiral+.82*g(r,.10),.84*g(r-.55,.25)*np.power(.5+.5*np.cos(7*th-14*r),20)][k]
+        # Curved inflow strands have sharp tips and a broader dimmer rear.
+        phase=th-10.2*r+.8*n
+        spiral=np.power(.5+.5*np.cos(3*phase),9)
+        tendrils=np.power(.5+.5*np.cos(6*phase+.7),20)
+        a=[.78*g(r-.41,.31)*(.15+.85*spiral)*(.48+.52*n),
+           .93*g(r-.37,.16)*spiral+.74*g(r,.075)+.36*g(r,.19),
+           .88*g(r-.56,.27)*tendrils*(.52+.48*wave)][k]
     elif shape=="RIBBON":
-        twist=2*pi*2.2*u;v=.21*taper*np.sin(twist);front=.5+.5*np.cos(twist)
-        a=[end*taper*((.36+.59*front)*g(y-v,.04+.05*taper)+(.30+.60*(1-front))*g(y+v,.045+.04*taper))*(.64+.36*n),end*taper*((.36+.58*front)*g(y-v,.013+.013*taper)+(.35+.54*(1-front))*g(y+v,.013+.013*taper))][k]
-    elif shape=="CUT":
-        q=(d+.125*taper)/(.075+.39*taper);fold=.075*np.sin(12*x+4*n)+.034*np.sin(25*x+8*n)
-        a=[.95*end*taper*g(q,.80)*(.43+.57*n)*(.78+.22*wave),.74*end*taper*g(d+.15+fold,.05+.06*taper)*(.55+.45*silk)][k]
-    elif shape=="EDGE":
-        if k==0:a=.99*end*g(d,.013+.021*taper)+.40*end*g(d+.018,.043+.021*taper)
+        # Two projected helical sheets. Front/back are separate masks, with
+        # opposite highlight edges; the axial crossings are not solid lines.
+        phase=2*pi*(1.65*u+.07)+.14*np.sin(5*x)
+        z=np.cos(phase);v=.34*taper*np.sin(phase)
+        front=sat(.5+.5*z);back=1-front
+        v1=y-v;v2=y+v
+        w=.035+.068*taper*(.72+.28*np.abs(z))
+        if k==0:
+            a=.86*end*taper*(front*g(v1,w)+back*g(v2,w))*(.57+.43*n)
+        elif k==1:
+            a=.54*end*taper*(back*g(v1,w*.82)+front*g(v2,w*.82))*(.42+.58*silk)
         else:
+            a=.94*end*taper*(front*g(v1-w*.66,.013+.010*taper)+back*g(v2+w*.66,.013+.010*taper))*(.68+.32*wave)
+    elif shape=="CUT":
+        # Sharp leading edge, layered transparent sheet behind it, and
+        # elongated flow ridges. No flat opaque fan or round smoke blob.
+        trailing=.12+.42*taper*(1.04-.25*u)
+        q=(d+.115*taper)/trailing
+        fold=.042*np.sin(14*x+4*n)+.023*np.sin(28*x+6*n)
+        gap=sat((.28+.70*n+.18*wave)-.13)
+        soft_edge=sat((.075-d)/.13)
+        a=[.96*end*taper*g(q,.75)*gap*soft_edge,
+           .73*end*taper*g(d+.13+fold,.038+.07*taper)*(.47+.53*silk)*soft_edge,
+           .53*end*taper*g(d+.25+.06*np.sin(8*x+4*n),.06+.045*taper)*np.power(.5+.5*np.sin(16*x+3*n),3)][k]
+    elif shape=="EDGE":
+        if k==0:
+            a=end*(1.0*g(d-.008,.010+.014*taper)+.30*g(d+.014,.032+.020*taper))*edgebreak
+        elif k==1:
             a=np.zeros_like(x)
-            for i in range(7):
-                off=-.07-i*.042+.032*np.sin((8+i*.72)*x+i*.67)
-                a+=g(d-off,.006+.002*(i%3))*g(x-.19*np.sin(i*2.1),.45+.023*i)*(.85-i*.073)
-            a*=end*taper*(.63+.37*n)
+            for i in range(8):
+                off=-.042-i*.038+.029*np.sin((7.5+i*.63)*x+i*.76)
+                gate=g(x-.25*np.sin(i*1.91),.36+.028*i)
+                a+=g(d-off,.0045+.0013*(i%3))*gate*(.86-i*.067)
+            a*=end*taper*(.61+.39*n)
+        else:
+            a=.83*g(d-.005,.018+.012*taper)*g(x-.35,.23)*end
     elif shape=="CONTACT":
-        spoke=np.power(.5+.5*np.cos(11*th+1.4*r),25);fine=np.power(.5+.5*np.cos(19*th-2*r),32)
-        a=[.66*g(r,.28)*(.53+.47*n),g(r,.09)+.88*g(r-.40,.21)*spoke,.75*g(r-.61,.24)*fine*(.50+.50*n)][k]
+        # Small asymmetric release: sparks leave along the cutting tangent,
+        # rather than an evenly spaced starburst.
+        angle=th-.16
+        fan=.23+.77*np.power(.5+.5*np.cos(angle),1.8)
+        spoke=np.power(.5+.5*np.cos(9*th+1.7*r),30)
+        fine=np.power(.5+.5*np.cos(17*th-2.4*r+.6*n),40)
+        a=[.65*g(r,.25)*(.42+.58*n),
+           .96*g(r,.073)+.83*g(r-.34,.22)*spoke*fan,
+           .79*g(r-.59,.25)*fine*fan*(.48+.52*n)][k]
     elif shape=="DECAY":
-        strands=np.power(.5+.5*np.sin(45*x+7*y+8*n),9);clusters=np.power(.5+.5*np.cos(17*th+8*r),13)
-        a=[.62*end*taper*g(d+.17+.07*np.sin(12*x),.08)*strands,.66*g(r-.59,.18)*clusters*sat((n-.15)*2.4)][k]
+        # Eroding remains follow the cutting arc; independent moving motes
+        # below break away from this trailing surface.
+        breakup=np.power(.5+.5*np.sin(36*x+8*y+7*n),6)
+        a=[.64*edge_gate*g(d+.13+.055*np.sin(11*x),.05+.04*taper)*breakup*(.33+.67*n),
+           .70*edge_gate*g(d+.24+.08*np.sin(9*x+2*n),.032+.026*taper)*np.power(.5+.5*np.sin(23*x+9*n),7)][k]
+    elif shape=="MOTE":
+        # Shared tiny painted droplet, animated by independent native
+        # trajectories (no Godot drawing or animated character).
+        a=.93*g(y,.095+.12*taper)*g(x-.08,.44)+.45*g(y,.044)*g(x+.24,.58)
     else:raise ValueError(shape)
     a=sat(a)*sat((.98-np.abs(y))/.10)*sat((.98-np.abs(x))/.10)
     if shape in ("SEAL","GATHER","CONTACT"):a*=sat((.98-r)/.08)
-    core=(251,242,209);body=(197,149,83);fil=(245,199,113)
-    pal=np.array(core if shape in ("EDGE","CONTACT") and k==0 else (body if k==0 else (core if k==1 else fil)),dtype=np.float32)/255
+    core=(255,247,221);body=(165,107,49);fil=(236,185,100)
+    pal=np.array(core if shape in ("EDGE","CONTACT","MOTE") and k==0 else (body if k==0 else (core if k==1 else fil)),dtype=np.float32)/255
     if shape in ("CUT","COAT","RIBBON") and k==0:
-        mix=sat(.20+.52*g(d if shape=="CUT" else y,.12)+.27*n)
+        mix=sat(.18+.58*g(d if shape=="CUT" else y,.13)+.24*n)
         col=np.array(body,dtype=np.float32)/255*(1-mix[...,None])+np.array(core,dtype=np.float32)/255*mix[...,None]
-    else:col=pal*(.83+.17*n[...,None])
+    elif shape=="RIBBON" and k==1:
+        col=(np.array((138,90,45),dtype=np.float32)/255)*(.78+.22*n[...,None])
+    else:col=pal*(.79+.21*n[...,None])
     im=np.dstack((sat(col),a));assert np.isfinite(im).all() and int((a>.04).sum())>500,(shape,k)
     Image.fromarray(np.uint8(im*255+.5),"RGBA").save(tex/"Jade.png")
     mat=folder/"Materials";mat.mkdir(exist_ok=True);src=master/base/"Materials/Energy.efkmat"
     shutil.copy2(src,mat/"Energy.efkmat");assert (mat/"Energy.efkmat").read_bytes()==src.read_bytes()
 configs={
- "L02_COAT":("COAT",20,(5.8,1.8),[.83,.97,1,1],[0]*4,("L03","L02"),(1,2),(210,240)),
- "L03_SEAL":("SEAL",26,(5.5,5.5),[.60,.92,1,1.07],[-10,-3,7,14],("L03","L02","L06"),(1,2,2),(165,226,220)),
- "L04_GATHER":("GATHER",12,(3.4,3.4),[1.2,.92,.64,.34],[-30,-8,17,38],("L03","L02","L06"),(1,2,2),(218,245,235)),
- "L05_RIBBON":("RIBBON",22,(5.9,2.4),[.85,1,1.02,1.06],[0]*4,("L04","L06"),(1,2),(225,235)),
- "L06_CUT":("CUT",18,(7.6,4.3),[.71,.98,1.09,1.13],[-23,-8,15,29],("L03","L05"),(1,1),(220,195)),
- "L07_EDGE":("EDGE",18,(7.6,4.3),[.71,.98,1.09,1.13],[-23,-8,15,29],("L02","L06"),(2,2),(245,220)),
- "L08_CONTACT":("CONTACT",15,(3.3,3.3),[.24,.82,1.13,1.28],[0,6,14,22],("L03","L02","L06"),(1,2,2),(190,248,228)),
- "L09_DECAY":("DECAY",25,(7.4,4.1),[.86,1,1.15,1.23],[18,23,32,43],("L05","L06"),(1,2),(150,195)),
+ "L02_COAT":("COAT",20,(5.75,2.75),[.85,.98,1,1],[0]*4,("L03","L02","L05"),(1,2,1),(235,245,190)),
+ "L03_SEAL":("SEAL",26,(5.4,5.4),[.56,.87,1,1.04],[-11,-2,5,10],("L03","L02","L06"),(1,2,2),(160,232,225)),
+ "L04_GATHER":("GATHER",12,(3.8,3.8),[1.12,.93,.60,.22],[-35,-6,24,50],("L03","L02","L06"),(1,2,2),(230,248,240)),
+ "L05_RIBBON":("RIBBON",22,(5.75,2.65),[.85,.98,1,1.03],[0]*4,("L04","L03","L06"),(1,1,2),(235,170,250)),
+ "L06_CUT":("CUT",18,(7.4,4.5),[.68,.96,1.06,1.10],[-26,-7,12,27],("L03","L05","L04"),(1,1,1),(235,212,180)),
+ "L07_EDGE":("EDGE",18,(7.4,4.5),[.68,.96,1.06,1.10],[-26,-7,12,27],("L02","L06","L01"),(2,2,2),(249,235,240)),
+ "L08_CONTACT":("CONTACT",15,(3.0,3.0),[.22,.70,1.08,1.26],[0,4,9,14],("L03","L02","L06"),(1,2,2),(185,249,205)),
+ "L09_DECAY":("DECAY",25,(7.4,4.5),[.95,1.04,1.12,1.16],[20,26,33,39],("L05","L06"),(1,2),(160,180)),
 }
 records=[]
 for key,(shape,life,size,sc,rot,bases,blends,alphas) in configs.items():
@@ -100,12 +179,53 @@ for key,(shape,life,size,sc,rot,bases,blends,alphas) in configs.items():
         setv(n,"RendererCommonValues/AlphaBlend",blends[k]);setv(n,"RendererCommonValues/FadeIn/Frame",max(1,life//8))
         setv(n,"RendererCommonValues/FadeOut/Frame",max(3,life//2 if shape in ("EDGE","CONTACT") else life//3))
         for c,v in zip("RGBA",(255,240,190,alphas[k])):setv(n,"DrawingValues/ColorAll/Fixed/"+c,v)
-        curves(n,"LocationValues/LocationFCurve/FCurve/Keys",frames,[(0,0,0)]*4)
-        curves(n,"RotationValues/RotationFCurve/FCurve/Keys",frames,[(0,0,v) for v in rot])
-        curves(n,"ScalingValues/FCurve/FCurve/Keys",frames,[(size[0]*v,size[1]*v,1) for v in sc])
+        drift=[(-.38,.09,0),(-.16,.03,0),(.06,-.02,0),(.20,-.07,0)] if shape in ("CUT","EDGE") else ([(.07,-.01,0),(.22,-.05,0),(.38,-.11,0),(.56,-.18,0)] if shape=="DECAY" else [(0,0,0)]*4)
+        # Seal inscribed accents counter-rotate. Ribbon depth is modulated
+        # in three independently moving fields rather than a single sine.
+        rz=[-v*.75 for v in rot] if shape=="SEAL" and k==2 else rot
+        twist=[.75,1.10,.63,.88] if shape=="RIBBON" and k==1 else ([1.08,.73,1.05,.71] if shape=="RIBBON" and k!=1 else [1]*4)
+        curves(n,"LocationValues/LocationFCurve/FCurve/Keys",frames,drift)
+        curves(n,"RotationValues/RotationFCurve/FCurve/Keys",frames,[(0,0,v) for v in rz])
+        curves(n,"ScalingValues/FCurve/FCurve/Keys",frames,[(size[0]*v,size[1]*v*z,1) for v,z in zip(sc,twist)])
         children.append(n);nodes.append(ident)
+    if shape in ("GATHER","CONTACT","DECAY"):
+        # Actual independently animated native Effekseer nodes. A single
+        # reusable droplet texture is not a baked star-shaped overlay.
+        part_id=name+"_MOTE";base="L06"
+        texture("MOTE",0,out/part_id,base)
+        count={"GATHER":8,"CONTACT":11,"DECAY":9}[shape]
+        for j in range(count):
+            q=copy.deepcopy(ET.parse(master/("E01_"+base+".efkproj")).getroot().find("Root/Children/Node"))
+            ident=part_id+"_"+str(j+1)
+            setv(q,"Name",ident);setv(q,"RendererCommonValues/MaterialFile/Path",part_id+"/Materials/Energy.efkmat")
+            for field in ("Center","Min","Max"):setv(q,"CommonValues/Life/"+field,life)
+            setv(q,"RendererCommonValues/AlphaBlend",2)
+            setv(q,"RendererCommonValues/FadeIn/Frame",max(1,life//7))
+            setv(q,"RendererCommonValues/FadeOut/Frame",max(3,life//2))
+            for channel,value in zip("RGBA",(255,241,208,200-j%4*17)):setv(q,"DrawingValues/ColorAll/Fixed/"+channel,value)
+            ang=2*pi*j/count
+            if shape=="GATHER":
+                rr=1.20+.43*(j%3)/2
+                pts=[(rr*np.cos(ang+.90*f)*(1-f),rr*np.sin(ang+.90*f)*(1-f),0) for f in (0,.27,.67,.98)]
+                angles=[float(np.degrees(ang+.90*f)+180) for f in (0,.27,.67,.98)]
+                widths=[.32,.28,.20,.08]
+            elif shape=="CONTACT":
+                ang=-1.0+2.05*j/(count-1)
+                rr=.95+.76*(j%4)/3
+                pts=[(rr*np.cos(ang)*f,rr*np.sin(ang)*f+.15*f*f,0) for f in (0,.22,.65,1)]
+                angles=[float(np.degrees(ang))]*4
+                widths=[.34,.44,.26,.09]
+            else:
+                t=j/(count-1);xx=-2.2+4.4*t;yy=-.45+.8*(2*t-1)**2
+                pts=[(xx+(.20+.58*t)*f,yy-(.25+.5*t)*f,0) for f in (0,.27,.65,1)]
+                angles=[-12+18*t]*4
+                widths=[.29,.24,.16,.07]
+            curves(q,"LocationValues/LocationFCurve/FCurve/Keys",frames,pts)
+            curves(q,"RotationValues/RotationFCurve/FCurve/Keys",frames,[(0,0,z) for z in angles])
+            curves(q,"ScalingValues/FCurve/FCurve/Keys",frames,[(w,w*.54,1) for w in widths])
+            children.append(q);nodes.append(ident)
     proj.find("EndFrame").text=str(life+2);proj.find("IsLoop").text="False"
     ET.ElementTree(proj).write(out/(name+".efkproj"),encoding="utf-8",xml_declaration=True)
     records.append({"effect":name,"nodes":nodes,"life_frames":life,"material":"byte-identical E01 R2 compiled material"})
-(out/"manifest.json").write_text(json.dumps({"skill":"F01","form":"NHAN","master":"7f357f788012be2ea2fd6313226a4f3b05c85e07","effects":records,"K01":"HOLD: exact spectral artwork archive absent; no replacement","held_sword":"G02 original reference only; no asset edits","IMP01":"unchanged; L08 is isolated contact accent, not replacement","locked_base_release_frame":12,"locked_action_end_frame":30,"gameplay":False,"actor_animation":False},indent=2))
-print("F01_SOURCE_OK",len(records),"native effects",sum(len(x["nodes"]) for x in records),"independent alpha fields")
+(out/"manifest.json").write_text(json.dumps({"skill":"F01","form":"NHAN","revision":"R2_PREMIUM_NATIVE","master":"7f357f788012be2ea2fd6313226a4f3b05c85e07","effects":records,"K01":"HOLD: exact spectral artwork archive absent; no replacement","held_sword":"G02 original reference only; no asset edits","IMP01":"unchanged; L08 is isolated contact accent, not replacement","locked_base_release_frame":12,"locked_action_end_frame":30,"gameplay":False,"actor_animation":False},indent=2))
+print("F01_SOURCE_OK",len(records),"native effects",sum(len(x["nodes"]) for x in records),"native nodes including animated motes")

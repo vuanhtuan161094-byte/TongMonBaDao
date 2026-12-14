@@ -34,26 +34,26 @@ func setup()->void:
 		var tip:Vector2=actor.to_global(socket*Vector2(p[0],p[1]))
 		var angle:float=(tip-grip).angle()
 		var length:float=grip.distance_to(tip)
-		var mid:Vector2=grip.lerp(tip,0.57)
-		var cut:Vector2=grip.lerp(tip,0.90)
-		track(0,"F01_L03_SEAL",actor.position+Vector2(55,-14),Vector2(46,19))
-		track(0,"F01_L04_GATHER",grip,Vector2(37,37))
-		track(1,"F01_L02_COAT",mid,Vector2.ONE*length/4.65,angle)
-		track(3,"F01_L05_RIBBON",mid,Vector2.ONE*length/4.65,angle)
+		var mid:Vector2=grip.lerp(tip,0.53)
+		var cut:Vector2=grip.lerp(tip,0.65)
+		track(0,"F01_L03_SEAL",actor.position+Vector2(30,-7),Vector2(43,17))
+		track(0,"F01_L04_GATHER",grip,Vector2(44,44))
+		track(1,"F01_L02_COAT",mid,Vector2(length/4.65,length/5.55),angle)
+		track(3,"F01_L05_RIBBON",mid,Vector2(length/4.65,length/4.85),angle)
 		# One physical slash, locked base release frame 12; no falling sword.
-		track(12,"F01_L06_CUT",cut,Vector2(64,64),angle)
-		track(12,"F01_L07_EDGE",cut,Vector2(64,64),angle)
+		track(12,"F01_L06_CUT",cut,Vector2(57,57),angle)
+		track(12,"F01_L07_EDGE",cut,Vector2(57,57),angle)
 		if case_id=="F01_COMPOSITE_HIT":
 			# Isolated illustrative contact accent. IMP01 remains untouched.
-			track(16,"F01_L08_CONTACT",tip,Vector2(47,47))
-		track(22,"F01_L09_DECAY",cut,Vector2(64,64),angle)
+			track(16,"F01_L08_CONTACT",tip,Vector2(41,41),angle)
+		track(22,"F01_L09_DECAY",cut,Vector2(57,57),angle)
 	else:
 		var size:=Vector2(79,79)
 		match case_id:
-			"F01_L02_COAT","F01_L05_RIBBON":size=Vector2(101,101)
+			"F01_L02_COAT","F01_L05_RIBBON":size=Vector2(96,100)
 			"F01_L03_SEAL":size=Vector2(95,49)
 			"F01_L04_GATHER","F01_L08_CONTACT":size=Vector2(111,111)
-			"F01_L06_CUT","F01_L07_EDGE","F01_L09_DECAY":size=Vector2(91,91)
+			"F01_L06_CUT","F01_L07_EDGE","F01_L09_DECAY":size=Vector2(85,85)
 		track(4,case_id,Vector2(640,365),size)
 func _ready()->void:
 	for arg in OS.get_cmdline_user_args():
@@ -124,7 +124,7 @@ func finish()->void:
 		push_error("F01_RECEIPT_WRITE")
 		get_tree().quit(4)
 		return
-	f.store_string(JSON.stringify({"case":case_id,"mode":mode,"events":events,"frames":TOTAL,"active_frames":active_frames,"peak_emitters":peak,"native":true,"character_animation":false,"static_original_held_reference":composite,"K01_replaced":false,"gameplay":false,"contact":"illustrative only"},"  "))
+	f.store_string(JSON.stringify({"case":case_id,"mode":mode,"events":events,"frames":TOTAL,"active_frames":active_frames,"peak_emitters":peak,"native":true,"revision":"R2_PREMIUM_NATIVE","character_animation":false,"static_original_held_reference":composite,"K01_replaced":false,"gameplay":false,"contact":"illustrative only"},"  "))
 	f.close()
 	clear_items()
 	print("F01_DONE ",case_id," ",mode," active=",active_frames," events=",events.size())
@@ -135,6 +135,6 @@ func _draw()->void:
 	var fg:=Color("514637") if bright else Color("e9e2d2")
 	draw_rect(Rect2(0,0,1280,720),bg)
 	var title:String=case_id.replace("F01_","").replace("_"," ")
-	draw_string(ThemeDB.fallback_font,Vector2(32,42),"F01 / NHAN / "+title,HORIZONTAL_ALIGNMENT_LEFT,-1,23,fg)
+	draw_string(ThemeDB.fallback_font,Vector2(32,42),"F01 R2 / NHAN / "+title,HORIZONTAL_ALIGNMENT_LEFT,-1,23,fg)
 	var suffix:String=" / original held reference; K01 not replaced" if composite else " / isolated energy layer"
 	draw_string(ThemeDB.fallback_font,Vector2(32,686),"Native Effekseer | "+("1x" if mode=="fast" else "0.25x")+suffix,HORIZONTAL_ALIGNMENT_LEFT,-1,16,fg)
