@@ -50,6 +50,7 @@ on:
       - 'tools/art/original_world_factory/living_layout.json'
       - 'tools/art/original_world_factory/render_forge_interior.py'
       - 'tools/art/original_world_factory/render_mining_architecture_r2.py'
+      - 'tools/art/original_world_factory/stage_mining_r61_and_verify_connection.py'
       - 'tools/art/original_world_factory/package_forge_review.py'
       - 'tools/art/original_world_factory/prepare_native_masterplan.py'
       - 'tools/art/original_world_factory/render_native_masterplan.py'
