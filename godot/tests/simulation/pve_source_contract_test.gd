@@ -16,6 +16,18 @@ func _check(value: bool, detail: String) -> bool:
     return false
 
 func _run() -> void:
+    # PVF01 lean checks in the existing source gate, not a second CI pipeline.
+    var frame := HuntingMapV2.preview_foundation("hunt_r02",5,"pvf01_smoke",42,true)
+    if not _check(bool(frame.get("ok",false)) and bool(frame.get("preview_only",false)) and frame.get("individuals",[]).size() == 7,"PVF01 source roster"):
+        return
+    if not _check(frame == HuntingMapV2.preview_foundation("hunt_r02",5,"pvf01_smoke",42,true),"PVF01 deterministic preview"):
+        return
+    var frame_leader: Dictionary = frame["individuals"][0]
+    if not _check(bool(frame_leader.get("fixed_rank",false)) and frame_leader.get("profile_id","") == "hunt_r02/c10/leader/thiet_boi_hung","PVF01 fixed leader identity"):
+        return
+    var fallback := HuntingMapV2.preview_foundation("hunt_r30",5,"pvf01_fallback",42)
+    if not _check(bool(fallback.get("ok",false)) and fallback.get("individuals",[]).size() == 7 and fallback["individuals"][0]["source_realm"] == 29,"PVF01 R30 fallback"):
+        return
     var registry := ResourceRegistry.new()
     var regions: Array = HuntingMapV2.REGION_CONTENT.keys()
     regions.append_array(HuntingMapV2.R24_REGIONS.keys())

@@ -669,3 +669,21 @@ static func enhancement_boss_supply(spawn_data: Dictionary, battle: MapBattleV2)
                 return {}
             has_boss = true
     return R24EarnedGear.EnhancementV2.boss_supply(realm,level) if has_boss else {}
+
+# PVF01 reads the exact existing finite constructor. No admission, settlement,
+# source spawn or real battle caller is changed. local_leaders is preview-only.
+static func preview_foundation(region_id: String, level: int, encounter_id: String, seed: int, local_leaders: bool = false) -> Dictionary:
+    var source := spawn(region_id,level,encounter_id,seed,local_leaders)
+    if not bool(source.get("ok",false)):
+        return source
+    var framework = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+    var registry: Dictionary = framework.load_registry()
+    if registry.is_empty():
+        return {"ok":false,"reason":"missing_pve_foundation_registry"}
+    var previews: Array = []
+    for actor in source["monsters"]:
+        var result: Dictionary = framework.preview_individual(registry,actor,seed,0)
+        if not bool(result.get("ok",false)):
+            return result
+        previews.append(result)
+    return {"ok":true,"preview_only":true,"region_id":region_id,"difficulty":level,"source_has_boss":bool(source.get("has_boss",false)),"individuals":previews}
