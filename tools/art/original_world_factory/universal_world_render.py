@@ -262,7 +262,16 @@ def water_mat(name,colors,radial=False):
         noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=8;noise.inputs["Detail"].default_value=3
         l.new(v.outputs["Vector"],noise.inputs["Vector"]);l.new(noise.outputs["Fac"],r.inputs["Fac"]);r.color_ramp.elements.new(.50).color=(*colors[1],1)
     r.color_ramp.elements[0].color=(*colors[0],1);r.color_ramp.elements[1].color=(*colors[2],1)
-    l.new(r.outputs["Color"],p.inputs["Base Color"])
+    # Baked illustration uses a bounded diffuse/emissive mix, not a mirror-like
+    # reflection of the large studio lights. This retains painted depth colors
+    # and readable flow without a white reflection ring or white curtain.
+    diffuse=n.new("ShaderNodeBsdfDiffuse");diffuse.inputs["Roughness"].default_value=.65
+    emission=n.new("ShaderNodeEmission");emission.inputs["Strength"].default_value=.75
+    l.new(r.outputs["Color"],diffuse.inputs["Color"])
+    l.new(r.outputs["Color"],emission.inputs["Color"])
+    mix=n.new("ShaderNodeMixShader");mix.inputs[0].default_value=.38
+    l.new(diffuse.outputs[0],mix.inputs[1]);l.new(emission.outputs[0],mix.inputs[2])
+    l.new(mix.outputs[0],n.get("Material Output").inputs["Surface"])
     return m
 def disk(name,c,rx,ry,material,rng,n=76,irregular=True):
     x,y,z=c;vs=[(x,y,z)];edge=[]
@@ -280,7 +289,7 @@ def ripple(cx,cy,rx,ry,start,span,w,z,k):
         if i:fs.append((2*i-2,2*i,2*i+1,2*i-1))
     mesh("thin broken surface glint",vs,fs,k,False)
 def pond(rng):
-    water_mat("pond_water",[(.025,.095,.085),(.064,.22,.17),(.17,.31,.18)],True)
+    water_mat("pond_water",[(.018,.075,.068),(.043,.155,.125),(.115,.215,.135)],True)
     # Two separate non-coplanar surfaces: a single upward fan over a thin irregular wet bank.
     disk("underlying wet silt bank",(0,0,.014),2.65,1.75,"wet_silt",rng)
     edge=disk("continuous opaque pond surface",(0,0,.036),2.50,1.61,"pond_water",rng)
@@ -304,8 +313,8 @@ def pond(rng):
         x=rng.uniform(-1.6,1.6);y=rng.uniform(-.78,.78);r=rng.uniform(.12,.40)
         ripple(x,y,r,r*.55,rng.uniform(0,pi),rng.uniform(.8,2.1),.0045,.040,"glint")
 def falls(rng):
-    water_mat("flow",[(.06,.20,.19),(.13,.35,.33),(.37,.58,.52)])
-    water_mat("plunge",[(.04,.14,.12),(.10,.27,.22),(.21,.39,.27)],True)
+    water_mat("flow",[(.025,.115,.13),(.075,.255,.285),(.24,.45,.46)])
+    water_mat("plunge",[(.022,.09,.083),(.055,.19,.17),(.135,.25,.16)],True)
     # Break the symmetrical doorway shape: offset tiers and a broad curved cascade.
     for x,y,h,r,e in [(-.92,.34,1.62,.78,.82),(.50,.50,2.06,.79,.77),(-.32,.91,1.94,.64,.82),(.91,-.20,1.02,.54,.76),(-.62,-.48,.52,.48,.9)]:
         rock(x,y,h,r,rng,e,.15 if x>0 else -.16)
@@ -322,15 +331,15 @@ def falls(rng):
         for i in range(cols):
             k=j*(cols+1)+i;fs.append((k,k+cols+1,k+cols+2,k+1))
     o=mesh("continuous broad falling sheet",vs,fs,"flow",True)
-    for j in range(20):
-        u=rng.uniform(-.90,.90);t0=rng.uniform(.015,.85);t1=min(.99,t0+rng.uniform(.09,.28));w=rng.uniform(.013,.042)
+    for j in range(16):
+        u=rng.uniform(-.90,.90);t0=rng.uniform(.015,.85);t1=min(.99,t0+rng.uniform(.09,.25));w=rng.uniform(.008,.024)
         vv=[];ff=[]
         for k in range(11):
             t=t0+(t1-t0)*k/10
             for s in (-1,1):
                 x,y,z=wp(t,max(-1,min(1,u+s*w)));vv.append((x,y-.008,z+.005))
             if k:ff.append((2*k-2,2*k,2*k+1,2*k-1))
-        mesh("discontinuous highlights on falling sheet",vv,ff,"glint" if j%3 else "foam",True)
+        mesh("discontinuous highlights on falling sheet",vv,ff,"glint" if t0<.72 or j%3 else "foam",True)
     disk("wet rock basin",(0,-1.05,.024),1.0,.59,"wet_silt",rng)
     disk("continuous plunge water",(0,-1.05,.041),.89,.49,"plunge",rng)
     for r in (.19,.34,.49,.67):
@@ -479,7 +488,7 @@ for index,(name,kind) in enumerate(families[realm]):
         records.append(dict(id=prefix+f"_r{r}",family=prefix,realm=realm,rotation=r,raw=path.name,
           blend=blend.name,anchor=anchor,mesh_objects=len(objects),source_kind=kind,
           layer="ground_detail" if kind in ("trail","steps") else "depth_object",
-          sha256=hashlib.sha256(path.read_bytes()).hexdigest(),blend_sha256=hashlib.sha256(blend.read_bytes()).hexdigest(),art_revision="PREMIUM_R4"))
+          sha256=hashlib.sha256(path.read_bytes()).hexdigest(),blend_sha256=hashlib.sha256(blend.read_bytes()).hexdigest(),art_revision="PREMIUM_R4_WATER_POLISH" if kind in ("moon_lotus_pond","falls") else "PREMIUM_R4"))
     records.sort(key=lambda r:(order[r["family"]],r["rotation"]))
     (out/"raw.json").write_text(json.dumps(records,indent=2))
     print("UWL_RENDERED",prefix,flush=True)
