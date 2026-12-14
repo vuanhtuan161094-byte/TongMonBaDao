@@ -64,6 +64,8 @@ func _run() -> void:
     print("PVF03_MONSTER_COMBAT_PASS "+JSON.stringify({"source_admitted_signatures":37,"projectile_hit_replay":2,"projectile_miss":true,"terrain":true,"lateral":true,"source_floor_proof":true,"v1_snapshot_compatibility":true}))
     if not _check(_pvf04_ranked_test(),"PVF04 all actual leader/Boss source profiles, action schedules and snapshot replay"):
         return
+    if not _check(preload("res://tests/simulation/pvf05_tactical_fixture.gd").run(),"PVF05 finite tactical dodge, HOLD, packet geometry and snapshot replay"):
+        return
     var registry := ResourceRegistry.new()
     var regions: Array = HuntingMapV2.REGION_CONTENT.keys()
     regions.append_array(HuntingMapV2.R24_REGIONS.keys())
@@ -735,7 +737,7 @@ func _pvf04_fixture(profile: Dictionary, skill: Dictionary) -> Dictionary:
     var party: Array = []
     for i in range(4):
         var at := Vector2(11.4+float(i)*0.4,9.0)
-        party.append({"id":"hunter_%d"%i,"party_id":"fixture","role":"ranged","position":at,"basic_range":9.0,"stats":stats.duplicate(true),"hp":stats["max_hp"]})
+        party.append({"id":"hunter_%d"%i,"party_id":"fixture","role":"ranged","position":at,"basic_range":9.0,"stats":stats.duplicate(true),"hp":stats["max_hp"],"hunt_policy":"hold"})
     var battle := MapBattleV2.new(42)
     if not bool(battle.setup(encounter,party,[leader,ally]).get("ok",false)):
         return {}

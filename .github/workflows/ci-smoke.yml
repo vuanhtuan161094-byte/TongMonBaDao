@@ -902,6 +902,10 @@ jobs:
             capture_script=res://tests/presentation/onegame_pve_two_team_movie_capture.gd
             capture_fps=60
           fi
+          if [[ "${{ contains(github.event.head_commit.message, '[pvf05-native]') }}" == "true" ]]; then
+            capture_script=res://tests/presentation/pvf05_native_movie_capture.gd
+            capture_fps=24
+          fi
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$capture_script"
           # Retain raster evidence and movie on an organic-combat failure.
           set +e

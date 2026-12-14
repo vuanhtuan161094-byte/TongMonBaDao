@@ -100,7 +100,7 @@ func _process(delta: float) -> void:
         if float(cue.get("age",0.0)) < SUMMON_CUE_SECONDS:
             alive_cues.append(cue)
     _summon_cues = alive_cues
-    if not _summon_cues.is_empty() or _has_living_summons():
+    if not _summon_cues.is_empty() or _has_living_summons() or not battle.pending_casts.is_empty():
         queue_redraw()
     elif _poll_accumulator == 0.0:
         set_process(false)
@@ -180,12 +180,15 @@ func _draw() -> void:
     var scale_y := stage_rect.size.y/GRID_SIZE.y
     for cast_value in battle.pending_casts:
         var cast: Dictionary = cast_value
+        if not cast.has("center") or not cast.has("radius") or cast.has("skill_id") or bool(cast.get("cancelled",false)):
+            continue
         var center := point_on_map(cast["center"])
         var radius := Vector2(float(cast["radius"])*scale_x,float(cast["radius"])*scale_y)
         draw_set_transform(center,0.0,radius)
         draw_circle(Vector2.ZERO,1.0,WARNING)
         draw_arc(Vector2.ZERO,1.0,0.0,TAU,40,Color(0.94,0.36,0.26,0.74),0.08)
         draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+    preload("res://src/presentation/p3/pve_tactical_overlay_v1.gd").draw_packets(self,point_on_map,battle)
     var ids: Array = battle.actors.keys()
     ids.sort()
     for id in ids:

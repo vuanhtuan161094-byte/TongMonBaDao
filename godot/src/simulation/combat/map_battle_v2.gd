@@ -3,6 +3,7 @@ extends RefCounted
 
 const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
 const PVF04 = preload("res://src/simulation/combat/pve_ranked_actions_v1.gd")
+const PVF05 = preload("res://src/simulation/combat/pve_tactical_v1.gd")
 
 # DV2-02D: deterministic, event-driven, group-versus-group map battle.
 # Local world coordinates (0..36, 0..20), never pixel/screen coordinates.
@@ -838,6 +839,11 @@ func step(viewed_map: bool = false) -> Dictionary:
                 actor["hunt_policy"] = str(actor.get("hunt_after_move","auto"))
             else:
                 _move_world_actor(actor,ordered_position,_effective_move_speed(actor))
+                continue
+        # Use current authoritative cast geometry after recovery and casting
+        # checks. Finite only; keep the open-world movement lane unchanged.
+        if not continuous_mode and str(actor["side"]) == "disciple" and not pending_casts.is_empty():
+            if PVF05.try_evade(self,actor,PVF05.packets(self)):
                 continue
         var holding := world_mode and str(actor["side"]) == "disciple" \
                 and str(actor.get("hunt_policy","auto")) == "hold"

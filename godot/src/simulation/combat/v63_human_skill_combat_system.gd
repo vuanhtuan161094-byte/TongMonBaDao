@@ -741,7 +741,26 @@ static func try_cast(battle: MapBattleV2, actor: Dictionary, target: Dictionary,
 
 static func _try_human_cast(battle: MapBattleV2, actor: Dictionary, enemy: Dictionary) -> bool:
     var ready: Dictionary = actor.get("v63_skill_ready",{})
-    for raw_id in actor.get("v63_skill_loadout",[]):
+    var loadout: Array = actor.get("v63_skill_loadout",[])
+    var counters: Dictionary = {}
+    var priority: Array = []
+    if not battle.continuous_mode and not battle.pending_casts.is_empty():
+        var tactics = preload("res://src/simulation/combat/pve_tactical_v1.gd")
+        var warnings: Array[Dictionary] = tactics.packets(battle)
+        if not warnings.is_empty():
+            var stats := effective_attack_stats(actor,actor.get("stats",{}))
+            for raw in loadout:
+                var key := str(raw)
+                if battle.now < float(ready.get(key,0.0)):
+                    continue
+                var counter: Dictionary = tactics.counter_target(battle,actor,skill_definition(key),float(stats.get("cast_speed",0.0)),warnings)
+                if not counter.is_empty():
+                    counters[key] = counter
+                    priority.append(raw)
+    for raw in loadout:
+        if not counters.has(str(raw)):
+            priority.append(raw)
+    for raw_id in priority:
         var id := str(raw_id)
         var skill := skill_definition(id)
         var slot := str(skill.get("slot",""))
@@ -770,7 +789,9 @@ static func _try_human_cast(battle: MapBattleV2, actor: Dictionary, enemy: Dicti
             if _try_mobility(battle,actor,enemy,id,skill,ready):
                 return true
             continue
-        var target := _support_target(battle,actor,skill) if effect in ["guard","heal","cleanse"] else _lineage_enemy_target(battle,actor,skill,enemy)
+        var target: Dictionary = counters.get(id,{})
+        if target.is_empty():
+            target = _support_target(battle,actor,skill) if effect in ["guard","heal","cleanse"] else _lineage_enemy_target(battle,actor,skill,enemy)
         if target.is_empty() or (effect not in ["guard","heal","cleanse"] and str(target.side) == str(actor.side)):
             continue
         if (actor["position"] as Vector2).distance_to(target["position"]) > float(skill.range):

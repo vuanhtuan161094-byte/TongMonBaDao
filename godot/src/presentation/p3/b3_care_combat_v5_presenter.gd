@@ -1286,6 +1286,7 @@ func _draw() -> void:
         draw_circle(Vector2.ZERO,1.0,WARNING)
         draw_arc(Vector2.ZERO,1.0,0.0,TAU,40,Color(0.94,0.36,0.26,0.74),0.08)
         draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+    preload("res://src/presentation/p3/pve_tactical_overlay_v1.gd").draw_packets(self,point_on_map,battle)
     # Art cues are observations of real V2 casts/hits; draw BELOW actor silhouettes and HP.
     if enable_source_vl_art and not jxqy2.active:
         for cue in _effect_cues:

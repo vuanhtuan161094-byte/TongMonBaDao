@@ -223,14 +223,20 @@ func _render() -> void:
         _apply_compact_visibility()
         return
     var boss_actor: Dictionary = {}
+    var leader_actor: Dictionary = {}
+    var ranked = preload("res://src/simulation/combat/pve_ranked_actions_v1.gd")
     var party_ids: Array[String] = []
     for raw_id in battle.actors.keys():
         var actor: Dictionary = battle.actors[raw_id]
         if str(actor.get("side", "")) == "monster" and not str(actor.get("v63_boss_id", "")).is_empty():
             boss_actor = actor
+        elif ranked.enabled(actor) and float(actor.get("hp",0.0))>0.0:
+            leader_actor = actor
         elif str(actor.get("side", "")) == "disciple":
             party_ids.append(str(raw_id))
     party_ids.sort()
+    if boss_actor.is_empty():
+        boss_actor = leader_actor
     if boss_actor.is_empty():
         _boss_name.text = "Đối thủ · %d còn sống" % battle._count_alive("monster")
         _boss_hp.hide()
@@ -241,7 +247,10 @@ func _render() -> void:
         var boss_display_name := str(definition.get("name_vi","")).strip_edges()
         if boss_display_name.is_empty():
             boss_display_name = str(definition.get("name",definition.get("display_name",boss_id))).strip_edges()
-        _boss_name.text = "Boss · "+boss_display_name
+        if boss_id.is_empty() and ranked.enabled(boss_actor):
+            var profile: Dictionary = ranked.definition(boss_actor)
+            boss_display_name = str(profile.get("name",_combat_event_actor_name(str(boss_actor["id"]))))
+        _boss_name.text = ("Thủ lĩnh · " if boss_id.is_empty() else "Boss · ")+boss_display_name
         _boss_hp.show()
         _boss_hp.max_value = maxf(1.0, float(boss_actor.get("max_hp", 1.0)))
         _boss_hp.value = maxf(0.0, float(boss_actor.get("hp", 0.0)))
@@ -252,6 +261,13 @@ func _render() -> void:
             counter = " · phản kích mở"
         _boss_state.text = "HP %.0f / %.0f · Phase %d%s · %.1fs" % [
             _boss_hp.value, _boss_hp.max_value, phase, counter, battle.now]
+        if ranked.enabled(boss_actor):
+            var remaining := float(boss_actor.get("pvf04_stagger_until",-1.0))-battle.now
+            if boss_id.is_empty():
+                var empowered := bool(boss_actor.get("pvf04_phase_pending",false)) or not boss_actor.get("pvf04_once",{}).is_empty()
+                _boss_state.text = "HP %.0f / %.0f · %s" % [_boss_hp.value,_boss_hp.max_value,"Cường hóa" if empowered else "Thường"]
+            if remaining>0.0:
+                _boss_state.text += " · Phá thế %.1fs"%remaining
     var visible_row_count := mini(6, party_ids.size())
     if not party_ids.has(selected_actor_id):
         selected_actor_id = party_ids[0] if not party_ids.is_empty() else ""
@@ -399,6 +415,19 @@ func _render_skills() -> void:
 func _latest_event_text() -> String:
     if battle == null:
         return ""
+    var tactical = preload("res://src/simulation/combat/pve_tactical_v1.gd")
+    for row in tactical.packets(battle):
+        if not bool(row["primary"]):
+            continue
+        var shape := str(row["shape"])
+        var mode := "Né vùng đỏ" if shape in tactical.AREA_SHAPES else ("Đạn đang bay" if shape=="flight" else ("Khóa mục tiêu" if shape in ["single","dash_single","projectile"] else "Chiêu hỗ trợ"))
+        var remain := maxf(0.0,float(row["release_at"])-battle.now)
+        var detail := "%s · %.1fs"%[mode,remain]
+        if int(row["total"])>1:
+            detail += " · Nhịp %d/%d"%[int(row["packet"]),int(row["total"])]
+        if int(row["break_required"])>0:
+            detail += " · Phá thế %d/%d"%[int(row["break_score"]),int(row["break_required"])]
+        return str(row["name"])+"\n"+detail
     for cast_value in battle.pending_casts:
         if not (cast_value is Dictionary):
             continue
