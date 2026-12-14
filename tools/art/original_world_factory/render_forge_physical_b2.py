@@ -220,10 +220,22 @@ def hearth(prefix,x,y):
     cube(prefix+" stone footing",x,y,FLOOR+.15,1.7,1.03,.30,stone)
     cube(prefix+" forge body",x,y,FLOOR+.47,1.55,.93,.37,stone)
     cube(prefix+" coal bed",x,y,FLOOR+.69,1.25,.68,.09,coal)
-    for i in range(5):
-        for j in range(3):
-            cyl(prefix+" ember",x-.48+i*.24,y-.23+j*.23,FLOOR+.76,.085,.07,hot if (i+j)%3 else coal,10)
+    # Irregular charcoal and glowing seams, inside the exact old coal bed.
+    for i in range(7):
+        for j in range(4):
+            phase=i*2.31+j*1.73
+            xx=x-.54+i*.18+.024*math.sin(phase)
+            yy=y-.25+j*.165+.018*math.cos(phase)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1,location=(xx,yy,FLOOR+.747))
+            o=bpy.context.object;o.scale=(.085+.018*math.sin(phase),.078+.012*math.cos(phase),.043)
+            o.rotation_euler.z=phase
+            bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+            finish(o,prefix+" irregular charcoal",hot if (i+2*j)%4==0 else coal)
     for dx in (-.77,.77):cube(prefix+" copper rim",x+dx,y,FLOOR+.72,.08,.95,.13,edge)
+    for dy in (-.43,.43):cube(prefix+" bronze retaining lip",x,y+dy,FLOOR+.70,1.43,.052,.075,edge,.01)
+    # Recessed dark mouth and trim on the existing front face.
+    cube(prefix+" dark firebox door",x,y-.474,FLOOR+.47,.64,.025,.22,coal,.015)
+    cube(prefix+" copper latch",x+.17,y-.493,FLOOR+.48,.16,.028,.035,edge,.006)
 def vat(prefix,x,y):
     cyl(prefix+" vat",x,y,FLOOR+.25,.37,.5,wood)
     cyl(prefix+" water",x,y,FLOOR+.505,.32,.025,water)
@@ -238,10 +250,27 @@ vat("F01 quench",140.88,-83.77)
 anvil("F02 smith",143.00,-83.72)
 z=table("F03 finishing bench",146.35,-83.70)
 ingots("F03 finish",146.35,-83.70,z)
+# All new props sit inside existing tabletops / anvil footprints.
+cube("F03 sharpening block",146.92,-83.73,z+.045,.28,.28,.09,stone,.012)
+for i in range(2):
+    cube("F03 file handle",145.78+i*.12,-83.93,z+.026,.09,.12,.052,wood,.008)
+    cube("F03 steel file",145.78+i*.12,-83.78,z+.023,.043,.23,.046,steel,.004)
 z=table("F04 blueprint desk",139.60,-87.47,w=1.6,h=.60)
 cube("F04 unmarked plan",139.60,-87.47,z+.012,.64,.42,.018,paper,.002)
-cyl("F04 rolled plan",140.14,-87.43,z+.06,.07,.12,paper)
+roll=cyl("F04 rolled plan",140.16,-87.49,z+.054,.054,.27,paper)
+roll.rotation_euler.y=math.pi/2
+cube("F04 bound ledger",139.05,-87.53,z+.037,.27,.32,.074,panel_mat,.006)
+cube("F04 ledger gold spine",138.932,-87.53,z+.039,.026,.30,.078,edge,.004)
+cyl("F04 ink stone",140.13,-87.70,z+.035,.087,.07,stone,16)
+cyl("F04 black ink well",140.13,-87.70,z+.073,.051,.01,coal,16)
+brush=cube("F04 bamboo brush",139.94,-87.25,z+.019,.25,.028,.038,wood,.005)
+brush.rotation_euler.z=.18
 anvil("F05 tool maker",146.35,-87.47)
+# Toolmaker has a small fixed vise on the rear half of its striking face.
+cube("F05 vise base",146.06,-87.43,FLOOR+1.006,.24,.26,.043,steel,.006)
+for dy in (-.065,.065):
+    cube("F05 vise jaw",146.06,-87.43+dy,FLOOR+1.067,.24,.063,.12,steel,.006)
+cube("F05 vise brass screw",146.06,-87.43,FLOOR+1.048,.045,.33,.045,edge,.005)
 # Decoration remains inside the approved hall footprint and outside routes.
 for x,y in ((138.80,-87.25),(147.04,-83.75)):
     cube("banded material crate",x,y,FLOOR+.20,.45,.42,.40,wood)
@@ -350,7 +379,7 @@ receipt={"schema":"tmb.forge.physical.b2","source_sha256":SOURCE_SHA,"complete_m
          "closed_members":sorted(features),"open_retained_members":sorted(o.name for o in kept),
          "open_removed_members":sorted(o.name for o in removed),"new_meshes":len(props),
          "probe_radius":RADIUS,"body_height":HEIGHT,"sample_step":STEP,"max_step":MAX_STEP,"max_spread":MAX_SPREAD,
-         "premium_art":{"revision":"FA01-08-R1","material_only":True,"same_geometry":True,"contact_profiles":5,"no_item_variants":True},
+         "premium_art":{"revision":"FA01-08-R2","material_only":False,"same_geometry":True,"contact_profiles":5,"no_item_variants":True},
          "entry_xyz":entry,"stations":stations,"entry_routes":local,"pair_routes":pairs,
          "clear_stations":clear_stations,"clear_routes":clear_routes,"capacity_unchanged":True,
          "geometry_gate":"PASS_SOURCE_SAMPLED_CLEAR" if clear_stations==5 and clear_routes==15 else "HOLD_GEOMETRY",

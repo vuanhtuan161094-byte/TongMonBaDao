@@ -27,7 +27,9 @@ def main():
     assert set(stations)=={"F01","F02","F03","F04","F05"}
     assert all(s["status"]=="SOURCE_CLEAR" and s["camera_clear"] and s["foot_body_clear"] and not s["hold"] for s in stations.values())
     if r.get("premium_art"):
-        assert r["premium_art"]=={"revision":"FA01-08-R1","material_only":True,"same_geometry":True,"contact_profiles":5,"no_item_variants":True}
+        assert r["premium_art"] in (
+            {"revision":"FA01-08-R1","material_only":True,"same_geometry":True,"contact_profiles":5,"no_item_variants":True},
+            {"revision":"FA01-08-R2","material_only":False,"same_geometry":True,"contact_profiles":5,"no_item_variants":True})
         for s in stations.values():
             c=s["contact_xyz"]
             assert len(c)==3 and all(math.isfinite(v) for v in c)

@@ -11419,7 +11419,7 @@ func _refresh_map_worksite_cues() -> void:
         cue.display(entry["snapshot"])
         # Keep real worksite receipts/progress, but do not paint through a
         # modal management, profile or combat surface.
-        cue.visible = not _building_operation_is_open() and not _disciple_summary_is_open() and not opened_disciple_profile
+        cue.visible = not _building_operation_is_open() and not _disciple_summary_is_open() and not opened_disciple_profile and not (native_close_kind=="forge_work" and map_zoom>=1.8)
         if deliveries.has(key):
             cue.show_delivered(int(deliveries[key]))
         retained[key] = true
@@ -11443,7 +11443,9 @@ func _refresh_map_worksite_cue_transforms() -> void:
     if map_layer == null:
         return
     var actual_zoom := maxf(map_layer.scale.x,0.001)
-    var show_cues := not _building_operation_is_open() and not _disciple_summary_is_open() and not opened_disciple_profile
+    # Focused craft inspection prioritizes the worker and station. Warnings
+    # remain in their actual facility panels and return on leaving close-up.
+    var show_cues := not _building_operation_is_open() and not _disciple_summary_is_open() and not opened_disciple_profile and not (native_close_kind=="forge_work" and map_zoom>=1.8)
     for raw_key in map_worksite_cues.keys():
         var key := str(raw_key)
         var cue := map_worksite_cues[raw_key] as SectProductionWorksiteCue

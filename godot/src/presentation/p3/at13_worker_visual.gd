@@ -228,7 +228,7 @@ func _draw() -> void:
         FORGE_MOTION.draw_activity(self,Vector2.ZERO,forge_contact_delta,forge_station,forge_profile,frame)
     if show_badge and get_global_transform().x.length()*SIZE >= 36.0:
         if not forge_profile.is_empty():
-            FORGE_MOTION.draw_badge(self,Vector2(0,-SIZE-10),forge_profile)
+            FORGE_MOTION.draw_badge(self,Vector2(0,-57),forge_profile,.68)
         else:
             var icon := texture_for(job,"job_icon")
             if icon != null:

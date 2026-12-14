@@ -9,6 +9,7 @@ var premium_art: bool=false
 var roof_open: bool=false
 var stations: Dictionary={}
 var assigned: Dictionary={}
+var assigned_jobs: Dictionary={}
 var paths: Dictionary={}
 var art: Dictionary={}
 var receipt_sha: String=""
@@ -19,6 +20,7 @@ func reset() -> void:
     roof_open=false
     stations.clear()
     assigned.clear()
+    assigned_jobs.clear()
     paths.clear()
     art.clear()
     receipt_sha=""
@@ -67,7 +69,7 @@ func load_pack(root: String,space) -> bool:
         if not native_rect.position.is_finite() or not native_rect.size.is_finite() or native_rect.size.x<=0 or native_rect.size.y<=0:
             return false
         new_art[k]={"path":path,"rect":native_rect}
-    var premium: bool=str(m.get("premium_art",{}).get("revision",""))=="FA01-08-R1"
+    var premium: bool=str(m.get("premium_art",{}).get("revision","")) in ["FA01-08-R1","FA01-08-R2"]
     var new_stations: Dictionary={}
     for raw: Dictionary in m.get("stations",[]):
         var id: String=str(raw.get("id",""))
@@ -142,7 +144,9 @@ func bind(state: SimulationState,jobs: Dictionary,targets: Dictionary,holds: Dic
     if not active:
         return
     var previous: Dictionary=assigned.duplicate()
+    var previous_jobs: Dictionary=assigned_jobs.duplicate()
     assigned.clear()
+    assigned_jobs.clear()
     var used: Dictionary={}
     var ids: Array=jobs.keys()
     ids.sort()
@@ -156,7 +160,9 @@ func bind(state: SimulationState,jobs: Dictionary,targets: Dictionary,holds: Dic
         eligible.append(id)
         var prior: String=str(previous.get(id,""))
         var profile: String=str(row.get("forge_activity",""))
-        if stations.has(prior) and not used.has(prior) and profile in stations[prior]["activity"]:
+        # Preserve a station only for the SAME admitted job. A new tool or
+        # enhancement must be evaluated against its own preferred station.
+        if str(previous_jobs.get(id,""))==str(row.get("job_id","")) and stations.has(prior) and not used.has(prior) and profile in stations[prior]["activity"]:
             assigned[id]=prior
             used[prior]=true
     var station_ids: Array=stations.keys()
@@ -176,6 +182,7 @@ func bind(state: SimulationState,jobs: Dictionary,targets: Dictionary,holds: Dic
                     break
         if not assigned.has(key):
             continue
+        assigned_jobs[key]=str(job["job_id"])
         var station: String=str(assigned[key])
         var s: Dictionary=stations[station]
         var xyz: Array=s["xyz"]

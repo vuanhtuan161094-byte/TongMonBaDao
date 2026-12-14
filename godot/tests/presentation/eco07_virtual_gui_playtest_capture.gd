@@ -1266,7 +1266,7 @@ func _forge_b2_roof_capture(out: String,world: SectIsometricWorldV1,opened: bool
 
 # New art acceptance only: capture actual live profile at 240%, after arrival.
 # No extra transaction, synthetic worker or repeat of the physical route gate.
-func _forge_premium_capture(out: String,worker_id: String,station: String,profile: String) -> Dictionary:
+func _forge_premium_capture(out: String,worker_id: String,station: String,profile: String,tag: String="") -> Dictionary:
     screen.call("_forge_focus_worker",worker_id)
     var deadline: int=Time.get_ticks_msec()+5000
     var visual: Node=null
@@ -1288,12 +1288,12 @@ func _forge_premium_capture(out: String,worker_id: String,station: String,profil
         var f: int=int(visual.get("frame"))
         if not frames.has(f):
             frames.append(f)
-        if not await _capture(out.path_join("art_"+profile+"_%02d.png"%i)):
+        if not await _capture(out.path_join("art_"+(profile if tag.is_empty() else tag)+"_%02d.png"%i)):
             return {}
     if frames.size()<2:
         _fail("Forge premium stationary animation did not advance "+station)
         return {}
-    return {"profile":profile,"station":station,"zoom":float(screen.get("map_zoom")),"distinct_animation_frames":frames.size(),"capture_elapsed_ms":Time.get_ticks_msec()-started,"contact_delta":str(visual.get("forge_contact_delta"))}
+    return {"profile":profile,"station":station,"zoom":float(screen.get("map_zoom")),"distinct_animation_frames":frames.size(),"capture_elapsed_ms":Time.get_ticks_msec()-started,"contact_delta":str(visual.get("forge_contact_delta")),"tag":profile if tag.is_empty() else tag}
 
 func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingState,order: Dictionary) -> bool:
     var world: SectIsometricWorldV1=screen.get("iso_world")
@@ -1378,6 +1378,15 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     R24EarnedGear.process_site(state,site)
     if JSON.stringify(state.to_dict())!=settled:
         return _fail("Forge B2 duplicate settlement mutated state.")
+    # Original B2 earned chain is already verified above. The two remaining
+    # station captures extend ONLY this disposable visual fixture. Any needed
+    # material shortfall is explicitly recorded; not earned-progression proof.
+    var extra_visual: Dictionary={}
+    if world.imperial_space.forge_b2.premium_art and OS.get_environment("TMB_FORGE_PREMIUM_ALL")=="1":
+        extra_visual=await _forge_premium_extra_stations(out,state,site,worker_id,template,item_id)
+        if extra_visual.is_empty():
+            return false
+        premium_proof.append_array(extra_visual["motions"])
     screen.call("_sync_actor_positions")
     screen.call("_open_player_building",SectMapPresentation.DEST_FORGE)
     for i in range(6):
@@ -1387,10 +1396,78 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     var proof: FileAccess=FileAccess.open(out.path_join("forge_b2_cycle_receipt.json"),FileAccess.WRITE)
     if proof==null:
         return _fail("Forge B2 cycle receipt missing.")
-    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"premium_art_motion":premium_proof,"crew_admission":crew_admission,"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"premium_art_motion":premium_proof,"extra_station_visual_fixture":extra_visual,"crew_admission":crew_admission,"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
     proof.close()
     print("FORGE B2 REAL STATION CYCLE PASS")
     return true
+
+# Visual-only supplemental paid-order coverage; never touch a player's Save.
+func _forge_premium_extra_stations(out: String,state: SimulationState,site: BuildingState,worker_id: String,template: String,item_id: String) -> Dictionary:
+    var wh:=WarehouseSystem.new()
+    var worker_key:=StringName(worker_id)
+    var funding: Dictionary={}
+    var motions: Array[Dictionary]=[]
+    var v3_shortfall: Dictionary={}
+    for raw_id in {"thanh_thiet":200,"linh_moc":100}:
+        var required: int=200 if str(raw_id)=="thanh_thiet" else 100
+        var missing: int=maxi(0,required-wh.v3_available_quantity(state,StringName(raw_id)))
+        if missing>0:
+            v3_shortfall[str(raw_id)]=missing
+    if not v3_shortfall.is_empty() and not wh.add_v3_requirements(state,v3_shortfall):
+        _fail("Forge F05 isolated visual fixture funding refused.")
+        return {}
+    funding["tool_v3_shortfall"]=v3_shortfall
+    var tool_id: String="tool:herbalism:r1"
+    var before_tool: int=wh.quantity(state,StringName(tool_id))
+    var ore: int=wh.v3_quantity(state,&"thanh_thiet")
+    var wood: int=wh.v3_quantity(state,&"linh_moc")
+    var tool: Dictionary=R24EarnedGear.start_order(state,worker_key,tool_id,"v3_field_tool")
+    if not bool(tool.get("ok",false)) or wh.v3_quantity(state,&"thanh_thiet")!=ore-200 or wh.v3_quantity(state,&"linh_moc")!=wood-100:
+        _fail("Forge F05 actual tool admission "+JSON.stringify(tool))
+        return {}
+    screen.call("_sync_actor_positions")
+    var tool_art: Dictionary=await _forge_premium_capture(out,worker_id,"F05","craft","tool")
+    if tool_art.is_empty():
+        return {}
+    motions.append(tool_art)
+    state.tick=int(tool["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    if wh.quantity(state,StringName(tool_id))!=before_tool+1 or not state.sect.economy_a_receipts.has("wage:"+str(tool["job_id"])):
+        _fail("Forge F05 actual output receipt missing.")
+        return {}
+    # Enhancement is a real admitted order on the previously crafted Q1
+    # sword. Seed only quote shortfalls in this disposable visual extension.
+    var item: Dictionary=state.sect.equipment_items.get(item_id,{})
+    var quote: Dictionary=R24EarnedGear.enhancement_quote(template,int(item.get("r24_grade",0)),int(item.get("r24_enhancement",0)),1,false,int(R24EarnedGear.enhancement_progress(item)["xp"]),R24EarnedGear.current_quality(item))
+    if not bool(quote.get("ok",false)):
+        _fail("Forge F03 enhancement quote missing.")
+        return {}
+    var enhance_shortfall: Dictionary={}
+    var bom: Dictionary=quote["bom"]
+    for raw_id in bom:
+        var resource_id:=StringName(raw_id)
+        var missing: int=maxi(0,int(bom[raw_id])-wh.available_quantity(state,resource_id))
+        if missing>0:
+            if not wh.add(state,resource_id,missing):
+                _fail("Forge F03 isolated visual funding refused "+str(resource_id))
+                return {}
+            enhance_shortfall[str(raw_id)]=missing
+    funding["enhancement_warehouse_shortfall"]=enhance_shortfall
+    var enhancement: Dictionary=R24EarnedGear.start_order(state,worker_key,template,"enhance",item_id)
+    if not bool(enhancement.get("ok",false)) or not R24EarnedGear.item_reserved(state,item_id):
+        _fail("Forge F03 actual enhancement admission "+JSON.stringify(enhancement))
+        return {}
+    screen.call("_sync_actor_positions")
+    var finish_art: Dictionary=await _forge_premium_capture(out,worker_id,"F03","enhance","enhance")
+    if finish_art.is_empty():
+        return {}
+    motions.append(finish_art)
+    state.tick=int(enhancement["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    if not state.sect.economy_a_receipts.has("wage:"+str(enhancement["job_id"])) or R24EarnedGear.item_reserved(state,item_id):
+        _fail("Forge F03 actual enhancement settlement missing.")
+        return {}
+    return {"motions":motions,"tool_job":tool["job_id"],"enhancement_job":enhancement["job_id"],"seeded_shortfall":funding,"scope":"isolated visual-only extension, real admission and settlement; not earned progression"}
 
 func _capture_mining_living(out: String,state: SimulationState,source: String) -> bool:
     for timer_name in ["runtime_poll_timer","autosave_timer"]:

@@ -1143,7 +1143,7 @@ jobs:
           mkdir -p "$OUT"
           test -s "$RUNNER_TEMP/forge-b2-snapshots/material.json"
           DATA="$(mktemp -d "$RUNNER_TEMP/forge-b2-gui.XXXXXX")"
-          XDG_DATA_HOME="$DATA" TMB_FORGE_PHYSICAL=1 TMB_FORGE_VISUAL_SOURCE="$RUNNER_TEMP/forge-b2-snapshots/material.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 180s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
+          XDG_DATA_HOME="$DATA" TMB_FORGE_PHYSICAL=1 TMB_FORGE_PREMIUM_ALL=1 TMB_FORGE_VISUAL_SOURCE="$RUNNER_TEMP/forge-b2-snapshots/material.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 180s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
           test -s "$OUT/forge_b2_cycle_receipt.json"
           for leg in walk_study walk_anvil; do
             test -s "$OUT/${leg}_01.png"
@@ -1151,7 +1151,7 @@ jobs:
             ffmpeg -hide_banner -loglevel error -framerate 3 -start_number 1 -i "$OUT/${leg}_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/${leg}_sampled.mp4"
           done
           if [[ "${{ contains(github.event.head_commit.message, '[forge-physical]') }}" == "true" ]]; then
-            for activity in material study craft; do
+            for activity in material study craft enhance tool; do
               test -s "$OUT/art_${activity}_06.png"
               ffmpeg -hide_banner -loglevel error -framerate 5 -start_number 1 -i "$OUT/art_${activity}_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/art_${activity}_240_sampled.mp4"
             done

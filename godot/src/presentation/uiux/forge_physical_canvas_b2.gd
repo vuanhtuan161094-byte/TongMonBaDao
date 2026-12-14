@@ -66,4 +66,4 @@ func _draw() -> void:
         if premium:
             MOTION.draw_activity(self,foot,contact,station,profile,f,ratio)
             if sprite_size>=36.0:
-                MOTION.draw_badge(self,foot+Vector2(0,-74.0)*ratio,profile,ratio)
+                MOTION.draw_badge(self,foot+Vector2(0,-57.0)*ratio,profile,ratio*.68)
