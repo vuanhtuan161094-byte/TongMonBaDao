@@ -65,23 +65,23 @@ def body_material(name,fade,phase,outer=False):
         v=n.new('ShaderNodeVectorMath');v.operation='ADD';l.new(vm.outputs[0],v.inputs[0]);v.inputs[1].default_value=shift
         t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=2.;t.inputs['Detail'].default_value=detail;t.inputs['Roughness'].default_value=.62;l.new(v.outputs[0],t.inputs['Vector'])
         return t.outputs['Fac']
-    flow=noise((1.4,12.,1.),(-phase*.65,phase*.11,0.),2.4)
+    flow=noise((1.25,18.,1.),(-phase*.52,phase*.13,0.),2.4)
     fracture=noise((5.,26.,1.),(-phase*.41,-phase*.07,0.),1.6)
     u=sep.outputs['X'];v=sep.outputs['Y'];inv=op('SUBTRACT',1.,v)
     taper=op('POWER',op('MAXIMUM',op('SINE',op('MULTIPLY',u,pi)),0),.40)
     core=op('POWER',inv,10.)
-    body=op('POWER',inv,.92)
-    wisps=op('POWER',op('MAXIMUM',op('SUBTRACT',flow,.29),0),1.18)
-    broken=op('ADD',.22,op('MULTIPLY',fracture,.78))
-    coverage=op('ADD',op('MULTIPLY',op('MULTIPLY',wisps,broken),1.78),op('MULTIPLY',core,.58))
-    alpha=op('MULTIPLY',op('MULTIPLY',op('MULTIPLY',taper,body),coverage),fade*(.62 if outer else 1.))
+    body=op('POWER',inv,.63)
+    wisps=op('POWER',op('MAXIMUM',op('SUBTRACT',flow,.13),0),.76)
+    broken=op('ADD',.37,op('MULTIPLY',fracture,.63))
+    coverage=op('ADD',op('ADD',.15,op('MULTIPLY',op('MULTIPLY',wisps,broken),1.42)),op('MULTIPLY',core,.42))
+    alpha=op('MULTIPLY',op('MULTIPLY',op('MULTIPLY',taper,body),coverage),fade*(.54 if outer else 1.))
     # Cool pale gold at the edge, warmer bronze in the turbulent wake.
-    ramp=n.new('ShaderNodeValToRGB');l.new(inv,ramp.inputs[0]);cr=ramp.color_ramp
+    ramp=n.new('ShaderNodeValToRGB');l.new(op('ADD',op('MULTIPLY',inv,.88),op('MULTIPLY',flow,.12)),ramp.inputs[0]);cr=ramp.color_ramp
     cr.elements.remove(cr.elements[1]);cr.elements[0].color=(.18,.038,.008,1)
-    for p,c in [(.18,(.30,.077,.013,1)),(.39,(.78,.29,.045,1)),(.62,(1,.67,.24,1)),(.86,(1,.87,.57,1)),(.96,(1,.98,.87,1)),(1.,(1,1,.97,1))]:
+    for p,c in [(.18,(.30,.077,.013,1)),(.39,(.71,.22,.028,1)),(.62,(1,.55,.10,1)),(.86,(1,.82,.42,1)),(.96,(1,.98,.87,1)),(1.,(1,1,.97,1))]:
         cr.elements.new(p).color=c
     mix=n.new('ShaderNodeMixShader');l.new(alpha,mix.inputs[0])
-    trans=n.new('ShaderNodeBsdfTransparent');em=n.new('ShaderNodeEmission');l.new(ramp.outputs[0],em.inputs['Color']);em.inputs['Strength'].default_value=1.55 if not outer else .90
+    trans=n.new('ShaderNodeBsdfTransparent');em=n.new('ShaderNodeEmission');l.new(ramp.outputs[0],em.inputs['Color']);em.inputs['Strength'].default_value=1.32 if not outer else .96
     l.new(trans.outputs[0],mix.inputs[1]);l.new(em.outputs[0],mix.inputs[2]);o=n.new('ShaderNodeOutputMaterial');l.new(mix.outputs[0],o.inputs['Surface'])
     return m
 def surface(name,fn,mat,nu=56,nv=16):
@@ -140,7 +140,7 @@ for k in range(12):
         def p(u,v=0,j=j,phase=phase):
             rad=(.28-.18*q)*(.43+.57*sin(pi*u))*(1-.42*u)
             ang=phase+u*(1.22*pi+.15*j)
-            width=(.080-.025*q)*max(0.,sin(pi*u))**.55
+            width=(.112-.040*q)*max(0.,sin(pi*u))**.55
             rr=rad-width*v
             return(-.48+u*.97,rr*cos(ang-v*.32),rr*sin(ang-v*.32))
         m=body_material('Charge flowing sheet',alpha,q*3.2)
@@ -174,7 +174,7 @@ for k in range(18):
         y=max(-.49,min(.49,lip_y+v*.24*env*cos(5.4*u+theta)+layer*.045*env))
         lip_z=.90+u*(.94*sin(theta)-.12)+.27*sin(pi*u)-.09*sin(2*pi*u)
         ripple=.072*sin(10.1*u+v*3.3+k*.27)+.038*sin(21*u-v*4)
-        wake=(.53*env+.14*u)*v*spread*(.77+.23*sin(5.6*u+.7))
+        wake=(.63*env+.10*u)*v*spread*(.70+.24*sin(5.6*u+.7)+.06*sin(15.3*u+k*.27))
         z=lip_z+wake+v*env*ripple+layer*.045*env
         return (x,y,z)
     if fade>.001:
@@ -192,7 +192,16 @@ for k in range(18):
         # Bright leading line is narrow and tapered, with a separate translucent
         # soft edge shell. Same geometry and same one attack.
         m=mat_flat('Ivory cutting crest',(1,.96,.83),fade*.94,1.75)
-        objs.append(strand('Primary razor crest',lambda u:pos(u,.009),.0175,m,72))
+        lip_pts=[pos(u/72,.009) for u in range(73)]
+        lip_rad=[max(.0004,.016*(max(0.,sin(pi*u/72))**.40)*(.80+.20*sin(u*.22+k*.3))) for u in range(73)]
+        objs.append(tube('Primary razor crest',lip_pts,lip_rad,m,7))
+        # Inner hot flow is a translucent surface, not another blade.
+        warm=body_material('Inner broad incandescent current',fade*.66,k/3.8+.2)
+        def current(u,v):
+            x=.045+.88*u
+            vv=.15+(.16+.05*sin(u*8.+k*.41))*v
+            return pos(x,vv,0)
+        objs.append(surface('Inner broad flow band',current,warm,64,10))
         # Unequal thin flows run along the interior, NOT an evenly-spaced grid.
         for j,(v0,lo,hi,w,alpha) in enumerate([(.23,.04,.74,.010,.66),(.46,.27,.98,.008,.48),(.92,.14,.66,.0055,.29)]):
             m=mat_flat('Inner moving filament',(1,.74+.06*(j%2),.34+.13*(j%2)),fade*alpha,1.42)
@@ -218,9 +227,9 @@ for k in range(18):
 for k in range(8):
     f=31+k;q=k/7;objs=[];fade=(1-q)**1.75
     if fade>.001:
-        m=mat_flat('Local white hot split',(1,.97,.84),fade*.98,2.35)
+        m=mat_flat('Local white hot split',(1,.97,.84),fade*.93,1.7)
         L=.145+.085*ease(q*2)
-        objs.append(strand('Contact cutting notch',lambda u:(-L+2*L*u,.014*sin(pi*u),.16-.33*u),.027*max(.25,1-q),m,32))
+        objs.append(strand('Contact cutting notch',lambda u:(-L+2*L*u,.014*sin(pi*u),.16-.33*u),.019*max(.25,1-q),m,32))
         m=body_material('Local pressure veil',fade*.85,q*3)
         def bloom(u,v):
             x=-.10+(.38+.08*q)*u
@@ -230,10 +239,10 @@ for k in range(8):
         objs.append(surface('Tapered local pressure veil',bloom,m,40,12))
         # concentrated bright seed; radius smaller than a quarter cell.
         if k<4:
-            rr=(.056+.025*q)*(1-q)
+            rr=(.036+.019*q)*(1-q)
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=rr,location=(.015,0,.015))
             seed=bpy.context.object;seed.name='Contact incandescent seed';seed.scale=(1.0,.62,.82)
-            seed.data.materials.append(mat_flat('Contact seed',(1,.91,.61),fade*.76,2.0))
+            seed.data.materials.append(mat_flat('Contact seed',(1,.91,.61),fade*.53,1.6))
             objs.append(seed)
         for j in range(11):
             a=(j-5)*.16
@@ -247,7 +256,7 @@ for k in range(8):
 # animated visibility of each 3D pose, camera markers, actual mesh and material nodes.
 for name,f in [('charge',1),('cut',13),('hit',31)]:
     mk=sc.timeline_markers.new(name.upper(),frame=f);mk.camera=cams[name]
-meta={'revision':'CINEMATIC_SHEAR_R61','blender_version':bpy.app.version_string,'engine':sc.render.engine,'image_size':[W,H],
+meta={'revision':'CINEMATIC_SHEAR_R61','material_pass':'DENSE_FLOW_B','blender_version':bpy.app.version_string,'engine':sc.render.engine,'image_size':[W,H],
       'source':'R6.1 original kinetic shear crest, separated peeling 3D wake surfaces, directional flow materials and local contact; no external textures',
       'cameras':{},'cut_length_cells':2.6,'fixture_width_cells':1.,'poses':[]}
 for name,cam in cams.items():
