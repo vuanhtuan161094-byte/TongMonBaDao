@@ -11,6 +11,7 @@ AS48 = 'labs/character_family/aschar_v9_batch1'
 parser = argparse.ArgumentParser()
 parser.add_argument('output',type=Path,help='Studio V2 authoring output directory, outside the project')
 parser.add_argument('--godot',default='godot')
+parser.add_argument('--studio',action='store_true',help='Instrument the temporary copy for Studio V2')
 args = parser.parse_args()
 out = args.output.resolve()
 out.mkdir(exist_ok=True,parents=True)
@@ -24,6 +25,11 @@ with tempfile.TemporaryDirectory(prefix='f01-export-') as tmp:
         (stage/item).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source/item,stage/item)
     shutil.copytree(source/LAB,stage/LAB,ignore=shutil.ignore_patterns('*.import','*.uid'))
+    if args.studio:
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from studio_stage import install
+        install(source,stage,LAB,out)
     for file,before,after in [
             ('project.godot','res://scenes/p3/p3_2_landscape_sect.tscn','res://'+LAB+'/review.tscn'),
             ('export_presets.cfg','exclude_filter="labs/*,','exclude_filter="')]:

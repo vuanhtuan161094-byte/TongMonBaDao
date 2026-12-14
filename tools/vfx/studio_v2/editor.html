@@ -1,5 +1,7 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TMB VFX Studio — Authoring</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>TMB VFX Studio — Authoring</title>
 <style>body{margin:20px auto;max-width:1160px;background:#151b24;color:#e6e9ed;font:15px system-ui}h1{font-size:25px}button,input,select{background:#263447;color:inherit;border:1px solid #54677a;padding:6px;border-radius:4px}button{cursor:pointer}section{background:#202a36;padding:14px;margin:10px 0;border-radius:8px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}canvas{width:100%;max-width:620px;border:1px solid #54677a}label{display:block;margin:6px 0}table{border-collapse:collapse;width:100%}td,th{padding:5px;text-align:left}input[type=number]{width:62px}input.frames{width:145px}small{color:#aab8c8}#status{white-space:pre-wrap}</style>
+<link rel="stylesheet" href="workspace.css"><script type="module" src="workspace.mjs"></script>
+<div id="studio">Xuất bản chỉnh lớp bằng python tools/vfx/studio_v2/sword_production/export_sharp.py --studio /tmp/studio-web rồi mở editor.html qua HTTP. Pilot cũ ở dưới.</div><details id="legacy"><summary>V2 · Pilot 24 cel và compiler R2</summary>
 <h1>TMB VFX Studio V2 · Authoring Lab</h1><p>Chỉnh atlas và timeline nguồn, xuất project JSON cho compiler. Không phải preview Godot; không tạo damage hay receipt.</p>
 <details><summary>F01 · Phá Phong / Sharp Energy — Godot Web</summary>
 <p>DESIGN-DRIVEN VFX PREVIEW — NOT LIVE COMBAT IMPLEMENTATION.</p>
@@ -25,4 +27,4 @@ el("export").onclick=()=>{try{validate();let url=URL.createObjectURL(new Blob([J
 el("motionFile").onchange=async e=>{try{el("motionText").value=JSON.stringify(JSON.parse(await e.target.files[0].text()),null,2)}catch(err){status(err.message)}};
 el("motionExport").onclick=()=>{try{let m=JSON.parse(el("motionText").value);if(m.schema!=="tmb.studio.motion.v2")throw Error("Sai motion schema");let url=URL.createObjectURL(new Blob([JSON.stringify(m,null,2)],{type:"application/json"}));let a=document.createElement("a");a.href=url;a.download="motion.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Đã xuất cấu hình R2; compiler kiểm tra giới hạn.")}catch(err){status(err.message)}};
 function tick(ms){if(playing&&project){if(last)t=(t+Math.min(.1,(ms-last)/1000))%duration();last=ms;draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick);draw();
-</script></html>
+</script></details></html>
