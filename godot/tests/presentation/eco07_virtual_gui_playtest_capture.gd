@@ -1265,7 +1265,11 @@ func _capture_paid_mine_haul(out: String,state: SimulationState,mine: BuildingSt
         if str(cursor.get("route_id",""))!=str(motion["route_id"]) or cursor.get("phase","")!="haul_back":
             continue
         var distance:=float(cursor.get("distance",0.0))
-        if samples.is_empty() or (samples.size()<3 and distance>samples.back()+target*0.2):
+        if samples.is_empty() or (samples.size()<5 and distance>samples.back()+target*0.18):
+            var carrying_actor: ModularDiscipleActor=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+            var carrying_visual: Node=carrying_actor.get_node_or_null("AT13WorkerVisual") if carrying_actor!=null else null
+            if carrying_actor==null or not carrying_actor.is_visible_in_tree() or carrying_visual==null or not bool(carrying_visual.get("show_cargo")):
+                return _fail("KK actual moving haul cargo visual missing.")
             samples.append(distance)
             if not await _capture(out.path_join("haul_%02d.png"%samples.size())):
                 return false
@@ -1274,6 +1278,14 @@ func _capture_paid_mine_haul(out: String,state: SimulationState,mine: BuildingSt
     var end_cursor: Dictionary=screen.get("imperial_actor_cursor").get(worker_id,{})
     if samples.size()<2 or absf(float(end_cursor.get("distance",-1.0))-target)>0.05 or JSON.stringify(state.to_dict())!=before_haul or warehouse.v3_quantity(state,ore)!=initial_stock or state.sect.economy_a_receipts.has("wage:"+job_id):
         return _fail("KK haul did not traverse route unchanged before settlement.")
+    var arrived: ModularDiscipleActor=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+    if arrived==null or not arrived.is_visible_in_tree() or (arrived.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT).distance_to(Vector2(end_cursor["point"]))>0.1:
+        return _fail("KK actual visible warehouse arrival missing.")
+    var cargo_visual: Node=arrived.get_node_or_null("AT13WorkerVisual")
+    if cargo_visual==null or not bool(cargo_visual.get("show_cargo")):
+        return _fail("KK warehouse arrival cargo visual missing.")
+    if not await _capture(out.path_join("haul_%02d.png"%(samples.size()+1))):
+        return false
     state.tick=finish
     state.runtime_unconsumed_wall_seconds=0.0
     buildings._process_resource_timers(state,mine)
@@ -1283,10 +1295,54 @@ func _capture_paid_mine_haul(out: String,state: SimulationState,mine: BuildingSt
     buildings._process_resource_timers(state,mine)
     if warehouse.v3_quantity(state,ore)!=initial_stock+reserved:
         return _fail("KK haul warehouse delivery duplicated.")
+    # Admit the next lot through the real profession owner, not a visual job.
+    var worker: DiscipleState=state.disciples.get(StringName(worker_id))
+    if worker==null:
+        return _fail("KK actual worker missing after warehouse delivery.")
+    var admitted: Dictionary=WorkforceSystem.new().perform_work(state,worker,WorkforceSystem.PROF_MINING)
+    var next_job: Dictionary=buildings.active_resource_timer_for_worker(state,worker.id)
+    var next_id: String=str(next_job.get("job_id",""))
+    if not bool(admitted.get("ok",false)) or not bool(admitted.get("started",false)) or next_id.is_empty() or next_id==job_id or str(next_job.get("resource_id",""))!=str(ore) or int(next_job.get("v3_node_reserved",0))<=0 or warehouse.v3_quantity(state,ore)!=initial_stock+reserved:
+        return _fail("KK next real paid mining lot not admitted: "+str(admitted))
+    var before_return: String=JSON.stringify(state.to_dict())
+    screen.call("_sync_actor_positions")
+    var returning: Dictionary=screen.get("imperial_actor_motion").get(worker_id,{})
+    var returning_row: Dictionary=screen.get("at13_active_jobs").get(worker_id,{})
+    if str(returning_row.get("job_id",""))!=next_id or str(returning.get("route_id",""))!=str(motion["route_id"]) or str(returning.get("phase",""))!="travel_out" or absf(float(returning.get("distance",-1.0)))>0.05 or bool(returning_row.get("cargo",false)):
+        return _fail("KK next paid lot missing certified empty return route.")
+    var return_samples: Array[float]=[]
+    var return_deadline: int=Time.get_ticks_msec()+maxi(30000,ceili(target/125.0*1000.0)+5000)
+    while Time.get_ticks_msec()<return_deadline:
+        await process_frame
+        var cursor: Dictionary=screen.get("imperial_actor_cursor").get(worker_id,{})
+        if str(cursor.get("route_id",""))!=str(motion["route_id"]) or str(cursor.get("phase",""))!="travel_out":
+            continue
+        var distance: float=float(cursor.get("distance",-1.0))
+        if distance<0.0:
+            continue
+        if return_samples.is_empty() or (return_samples.size()<5 and distance<return_samples.back()-target*0.18):
+            var walking: ModularDiscipleActor=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+            var walk_visual: Node=walking.get_node_or_null("AT13WorkerVisual") if walking!=null else null
+            if walking==null or not walking.is_visible_in_tree() or walk_visual==null or bool(walk_visual.get("show_cargo")):
+                return _fail("KK empty return actor/cargo state incorrect.")
+            return_samples.append(distance)
+            if not await _capture(out.path_join("return_%02d.png"%return_samples.size())):
+                return false
+        if absf(distance)<0.05:
+            break
+    await process_frame
+    await process_frame
+    var return_cursor: Dictionary=screen.get("imperial_actor_cursor").get(worker_id,{})
+    var returned: ModularDiscipleActor=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+    var work_visual: Node=returned.get_node_or_null("AT13WorkerVisual") if returned!=null else null
+    if return_samples.size()<2 or str(return_cursor.get("phase",""))!="travel_out" or absf(float(return_cursor.get("distance",-1.0)))>0.05 or returned==null or not returned.is_visible_in_tree() or (returned.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT).distance_to(Vector2(return_cursor["point"]))>0.1 or work_visual==null or str(work_visual.get("mode"))!="work" or bool(work_visual.get("show_cargo")) or JSON.stringify(state.to_dict())!=before_return or warehouse.v3_quantity(state,ore)!=initial_stock+reserved or state.sect.economy_a_receipts.has("wage:"+next_id):
+        return _fail("KK actual empty return/resumed next lot not verified.")
+    if not await _capture(out.path_join("return_%02d.png"%(return_samples.size()+1))):
+        return false
     var proof:=FileAccess.open(out.path_join("mining_paid_haul_receipt.json"),FileAccess.WRITE)
     if proof==null:
         return _fail("KK haul receipt missing.")
-    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"job_id":job_id,"worker":worker_id,"ore":str(ore),"reserved_v3":reserved,"route_id":motion["route_id"],"samples":samples,"arrival_distance":target,"stock_before":initial_stock,"stock_after":initial_stock+reserved,"replay_unchanged":true,"clock":"isolated fixture tick step; original timer owns settlement"}, "  "))
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"job_id":job_id,"worker":worker_id,"ore":str(ore),"reserved_v3":reserved,"route_id":motion["route_id"],"samples":samples,"arrival_distance":target,"stock_before":initial_stock,"stock_after":initial_stock+reserved,"replay_unchanged":true,"next_job_id":next_id,"return_samples":return_samples,"return_arrival_distance":float(return_cursor["distance"]),"next_lot_resumed_work":true,"return_state_unchanged":true,"clock":"isolated fixture tick step; original timer owns settlement"}, "  "))
     proof.close()
     print("KK PAID HAUL ROUTE AND EXACT WAREHOUSE DELIVERY PASS ",job_id)
     return true

@@ -264,8 +264,14 @@ jobs:
           TMB_MINING_R61_RUNTIME: ${{ contains(github.event.head_commit.message, '[mining-r61]') && '1' || '0' }}
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 python3-pil ffmpeg
+          # Mining QA needs only Ubuntu packages; do not depend on unrelated
+          # third-party mirrors (CI456: Microsoft resolute InRelease 403).
+          ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ ! -s "$ubuntu_sources" ]]; then ubuntu_sources=/etc/apt/sources.list; fi
+          test -s "$ubuntu_sources"
+          apt_source_opts=(-o "Dir::Etc::sourcelist=$ubuntu_sources" -o "Dir::Etc::sourceparts=-")
+          sudo apt-get "${apt_source_opts[@]}" -o Acquire::Retries=3 update -qq
+          sudo apt-get "${apt_source_opts[@]}" -o Acquire::Retries=3 install -y xvfb xauth libgl1-mesa-dri libgl1 python3-pil ffmpeg
           echo "84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901  godot/art/map01/imperial_native/living/complete_manifest.json" | sha256sum -c -
           echo "5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1  $RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" | sha256sum -c -
           cp "$RUNNER_TEMP/field-ci291/imperial-evaluated-routes.json" godot/art/map01/imperial_native/living/evaluated_routes.json
@@ -280,11 +286,19 @@ jobs:
           mkdir -p "$OUT"
           test -s "$RUNNER_TEMP/mining-transaction-snapshots/mine.json"
           DATA="$(mktemp -d "$RUNNER_TEMP/mining-gui.XXXXXX")"
-          XDG_DATA_HOME="$DATA" TMB_MINING_VISUAL_SOURCE="$RUNNER_TEMP/mining-transaction-snapshots/mine.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 150s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
+          XDG_DATA_HOME="$DATA" TMB_MINING_VISUAL_SOURCE="$RUNNER_TEMP/mining-transaction-snapshots/mine.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 210s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
           test -s "$OUT/mining_living_receipt.json"
           for view in room map; do
             ffmpeg -hide_banner -loglevel error -framerate 6 -i "$OUT/${view}_frame_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/${view}_work_cycle.mp4"
           done
+          if [[ "$TMB_MINING_R61_RUNTIME" == 1 ]]; then
+            test -s "$OUT/mining_paid_haul_receipt.json"
+            for leg in haul return; do
+              test -s "$OUT/${leg}_01.png"
+              test -s "$OUT/${leg}_02.png"
+              ffmpeg -hide_banner -loglevel error -framerate 2 -start_number 1 -i "$OUT/${leg}_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/${leg}_route_sampled.mp4"
+            done
+          fi
       - uses: actions/upload-artifact@v4
         if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-visual]') }}
         with:
