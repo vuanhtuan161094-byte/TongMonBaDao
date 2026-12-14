@@ -1361,6 +1361,8 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
                 var slot: Dictionary = slot_map[slot_id]
                 if not HuntingMapV2.REGION_CONTENT[PveMultiCampPopulationV1.ZONE]["normal"].has(str(row.get("species_id",""))) or str(row.get("tier","")) != "normal" or str(row.get("race_id","")) != "yeu_thu" or generation != int(slot.get("generation",0)) or actor_id != "%s/%s/g%d" % [id,slot_id,generation]:
                     return {"ok":false,"reason":"multicamp_monster_provenance_mismatch"}
+                if not PVF.matches_world_source(row,int(saved.get("reward_seed",0))):
+                    return {"ok":false,"reason":"pvf03_world_life_source_mismatch"}
                 seen_slots[slot_id] = true
             else:
                 if not expected.has(actor_id):

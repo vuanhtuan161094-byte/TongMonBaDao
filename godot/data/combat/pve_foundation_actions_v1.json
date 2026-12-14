@@ -3,10 +3,9 @@
   "source_profile_commit": "4aca7487",
   "status": "FIRST_PASS_RUNTIME_NOT_BALANCED",
   "notes": [
-    "PVF02 source-admitted normal/elite lives only; 36 first-pass action consumers, lateral U Minh Miêu held.",
-    "One canonical battle/HP/death settlement. Source-native rank and named boss/escort lifecycle unchanged.",
-    "Cone/line/circle shape targeting, real bounded movement, typed effects and snapshot DoT; single projectile release checks range/path, exact flight/visual art still HOLD.",
-    "No tuning sweep, no source/loot/admission edits, no global new AoE cap. Existing world pace and fixed source floor retained."
+    "37 direct ordinary/elite signature consumers; source-admitted lives only. PVF03 two authored finite projectile flights and one lateral strike, existing named/leader/legacy boss native actions retained.",
+    "Source V1 core and action snapshots remain readable. V2 life floor rolls within source realm, frozen R30 fallback. No loot/EXP/admission/physical camp changes.",
+    "Projectile speed in actual combat-sim tiles/s, fixed launch aim, intended-target-only swept contact, terrain checks; no extra hit or retarget. First-pass native events, bespoke art separate."
   ],
   "actions": {
     "truc_thu": {
@@ -132,7 +131,7 @@
     "bich_thuy_xa": {
       "id": "tmb.monster.skill.bich_thuy_xa.signature",
       "name": "Bích Xà Thủy Tiễn",
-      "shape": "single",
+      "shape": "projectile",
       "range": 5,
       "extent": 0,
       "width": 0,
@@ -147,7 +146,8 @@
       "chance": 0.8,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "FIRST_PASS_RANGE_CHECKED_RELEASE_PROJECTILE_FLIGHT_HOLD"
+      "implementation": "PVF03_FINITE_SINGLE_PROJECTILE",
+      "projectile_speed": 8
     },
     "xich_diem_bao": {
       "id": "tmb.monster.skill.xich_diem_bao.signature",
@@ -332,7 +332,7 @@
     "u_minh_mieu": {
       "id": "tmb.monster.skill.u_minh_mieu.signature",
       "name": "U Miêu Hoán Ảnh",
-      "shape": "dash_single",
+      "shape": "lateral_single",
       "range": 4.5,
       "extent": 2,
       "width": 0,
@@ -346,8 +346,8 @@
       "duration": 3,
       "chance": 0.75,
       "heal_cap": 1,
-      "enabled": false,
-      "implementation": "HOLD_LATERAL_EVADE"
+      "enabled": true,
+      "implementation": "PVF03_PATH_CHECKED_LATERAL_STRIKE"
     },
     "liet_hoa_su": {
       "id": "tmb.monster.skill.liet_hoa_su.signature",
@@ -432,7 +432,7 @@
     "quy_hoa_phap_su": {
       "id": "tmb.monster.skill.quy_hoa_phap_su.signature",
       "name": "Quỷ Hỏa Thực Mạch",
-      "shape": "single",
+      "shape": "projectile",
       "range": 6,
       "extent": 0,
       "width": 0,
@@ -447,7 +447,8 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "FIRST_PASS_RANGE_CHECKED_RELEASE_PROJECTILE_FLIGHT_HOLD"
+      "implementation": "PVF03_FINITE_SINGLE_PROJECTILE",
+      "projectile_speed": 8.5
     },
     "dia_nguc_ma_soai": {
       "id": "tmb.monster.skill.dia_nguc_ma_soai.signature",
@@ -527,7 +528,7 @@
       "chance": 1,
       "heal_cap": 1,
       "enabled": true,
-      "implementation": "FIRST_PASS_RANGE_CHECKED_RELEASE_PROJECTILE_FLIGHT_HOLD"
+      "implementation": "DIRECT_SINGLE_LIFE_LOSS_HEAL"
     },
     "cuu_thien_phuong_hoang": {
       "id": "tmb.monster.skill.cuu_thien_phuong_hoang.signature",

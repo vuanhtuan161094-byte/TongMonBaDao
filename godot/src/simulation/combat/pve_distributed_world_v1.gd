@@ -110,6 +110,7 @@ static func _validate_dormant_actor(session: HuntingPveRunV2,slot_id: String,row
         and float(row.get("max_hp",0.0)) > 0.0 \
         and row.get("stats",{}) is Dictionary \
         and PVF.valid_saved_life(row) and PVF.valid_effects(row) and PVF.valid_dots(row,b.now,1000000000.0) \
+        and PVF.matches_world_source(row,int(session.spawn_data.get("reward_seed",0))) \
         and str(row.get("tier","")) == "normal" \
         and HuntingMapV2.REGION_CONTENT[PveMultiCampPopulationV1.ZONE]["normal"].has(
             str(row.get("species_id","")))

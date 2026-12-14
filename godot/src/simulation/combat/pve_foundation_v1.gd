@@ -119,6 +119,26 @@ static func packet_element(element: String, native: String, actual: String) -> S
         return ""
     return actual if element == native else element
 
+# MIV02 core band: exact source anchor, no fabricated edge/deep physical
+# habitats. R30's explicit fallback remains at R29.4. Immutable V2 ticket.
+static func floor_for(seed: int, life_id: String, generation: int, species: String, anchor: int, region: String) -> int:
+    if region == "hunt_r30":
+        return anchor
+    var roll := ticket(seed,life_id,generation,species,"floor_v2",100)
+    if anchor == 1:
+        return 1 if roll < 60 else (2 if roll < 90 else 3)
+    if anchor == 10:
+        return 8 if roll < 10 else (9 if roll < 40 else 10)
+    return anchor-1 if roll < 25 else (anchor if roll < 75 else anchor+1)
+
+static func core_value(baseline: float, role: String, grade: int, channel: int, source_floor: int, floor_index: int) -> int:
+    var role_factors: Dictionary = {
+        "balanced":[1.0,1.0,1.0],"vital":[1.12,0.94,1.0],
+        "fierce":[0.88,1.06,1.0],"armored":[1.0,0.94,1.15],"nimble":[1.0,1.06,0.85]
+    }
+    var factors: Array = role_factors[role]
+    return maxi(1,int(floorf(baseline*pow(1.03,floor_index-source_floor)*float(factors[channel])*(1.0+(0.02 if channel == 0 else -0.01)*grade)+0.5)))
+
 # Only real source constructors invoke this for fresh lives, never restore.
 # Native legacy boss, local leader, named boss and boss escort rosters stay fixed.
 static func prepare_new_life(row: Dictionary, seed: int, generation: int) -> bool:
@@ -139,17 +159,24 @@ static func prepare_new_life(row: Dictionary, seed: int, generation: int) -> boo
     var basic: Dictionary = p["basic"].duplicate(true)
     var native := str(p["native_element"])
     var actual := str(v["preview_element"])
-    # Fixed version-1 metadata is frozen in the actor snapshot. Future tuning
-    # must not reconstruct existing actors from the latest catalogue.
+    # Use raw source core, apply the floor/role/micro product exactly once.
+    # Do not multiply already-rounded V1 candidate stats a second time.
+    var source_floor := int(v["source_floor"])
+    var source_region := str(row.get("region_id",""))
+    var rolled_floor := floor_for(seed,str(v["life_id"]),generation,str(p["id"]),source_floor,source_region)
     var factors: Dictionary = {}
-    for channel in CORE:
+    for i in range(CORE.size()):
+        var channel: String = CORE[i]
+        stats[channel] = core_value(float(original[channel]),str(v["role"]),int(v["micro_grade"]),i,source_floor,rolled_floor)
         factors[channel] = float(stats[channel])/float(original[channel])
     var skill: Dictionary = action.duplicate(true)
     skill["element"] = packet_element(str(skill["element"]),native,actual)
     basic["element"] = packet_element(str(basic["element"]),native,actual)
-    row["pvf01_life"] = {"version":1,"profile_id":str(p["id"]),
+    row["pvf01_life"] = {"version":2,"profile_id":str(p["id"]),
         "life_id":str(v["life_id"]),"generation":generation,"realm":int(v["source_realm"]),
-        "floor":int(v["source_floor"]),"role":str(v["role"]),"micro_grade":int(v["micro_grade"]),
+        "source_floor":source_floor,"source_region":source_region,"floor":rolled_floor,
+        "level":10*(int(v["source_realm"])-1)+rolled_floor,
+        "role":str(v["role"]),"micro_grade":int(v["micro_grade"]),
         "native_element":native,"element":actual,"source_core":{},
         "core_factors":factors,"basic":basic,"signature":skill,
         "typed_resistances":v["typed_resistances"]}
@@ -169,6 +196,11 @@ static func bind_actor(actor: Dictionary, row: Dictionary) -> void:
     if not life is Dictionary or life.is_empty():
         return
     actor["pvf01_life"] = life.duplicate(true)
+    # Expose actual level to consumers without rewriting the source roster.
+    if int(life.get("version",1)) == 2:
+        actor["realm_index"] = int(life["realm"])
+        actor["floor_index"] = int(life["floor"])
+        actor["combat_level"] = int(life["level"])
     var basic: Dictionary = life["basic"]
     actor["range"] = float(basic["range"])
     actor["basic_interval"] = float(basic["interval"])
@@ -180,8 +212,9 @@ static func valid_saved_life(actor: Dictionary) -> bool:
     if not actor.has("pvf01_life"):
         return true
     var life = actor["pvf01_life"]
-    if not life is Dictionary or int(life.get("version",0)) != 1 or str(actor.get("side","")) != "monster" or str(actor.get("tier","")) == "boss":
+    if not life is Dictionary or int(life.get("version",0)) not in [1,2] or str(actor.get("side","")) != "monster" or str(actor.get("tier","")) == "boss":
         return false
+    var version := int(life["version"])
     if str(life.get("profile_id","")) != str(actor.get("species_id","")) or str(life.get("life_id","")).is_empty():
         return false
     if str(life.get("element","")) != str(actor.get("primary_element","")) or not CombatStatsV2.ELEMENTS.has(str(life.get("element",""))):
@@ -192,15 +225,28 @@ static func valid_saved_life(actor: Dictionary) -> bool:
         return false
     if actor.has("slot_generation") and (int(life.get("generation",-1)) != int(actor["slot_generation"]) or str(life["life_id"]) != str(actor["id"])):
         return false
+    if version == 2:
+        var anchor := int(life.get("source_floor",0))
+        var floor_index := int(life["floor"])
+        var realm := int(life["realm"])
+        if anchor < 1 or anchor > 10 or floor_index < clampi(anchor-1,1,8) or floor_index > clampi(anchor+1,3,10):
+            return false
+        if str(life.get("source_region","")) == "hunt_r30" and (realm != 29 or anchor != 4 or floor_index != 4):
+            return false
+        if int(life.get("level",0)) != 10*(realm-1)+floor_index or int(actor.get("realm_index",0)) != realm or int(actor.get("floor_index",0)) != floor_index or int(actor.get("combat_level",0)) != int(life["level"]):
+            return false
     var core = life.get("source_core",{})
     var factors = life.get("core_factors",{})
     if not core is Dictionary or not factors is Dictionary:
         return false
-    for channel in CORE:
+    for i in range(CORE.size()):
+        var channel: String = CORE[i]
         var value := float(core.get(channel,0.0))
         var factor := float(factors.get(channel,0.0))
         var actual := float(actor.get("stats",{}).get(channel,0.0))
         if not is_finite(value) or value <= 0.0 or not is_finite(factor) or factor < 0.7 or factor > 1.3 or not is_equal_approx(actual,value*factor):
+            return false
+        if version == 2 and not is_equal_approx(actual,float(core_value(value,str(life["role"]),int(life["micro_grade"]),i,int(life["source_floor"]),int(life["floor"])))):
             return false
     var basic = life.get("basic",{})
     var action = life.get("signature",{})
@@ -220,7 +266,17 @@ static func valid_saved_life(actor: Dictionary) -> bool:
             return false
     if float(action["ratio"]) > 3.0 or float(action["range"]) > 12.0 or float(action["extent"]) > 12.0 or float(action["chance"]) > 1.0 or float(action["cooldown"]) <= 0.0:
         return false
-    if not ["single","line","circle","cone","shield","guard","pack_buff","dash_single"].has(str(action.get("shape",""))):
+    var shape := str(action.get("shape",""))
+    if not ["single","line","circle","cone","shield","guard","pack_buff","dash_single","projectile","lateral_single"].has(shape):
+        return false
+    if shape in ["projectile","lateral_single"] and version != 2:
+        return false
+    if shape == "projectile":
+        var speed := float(action.get("projectile_speed",0.0))
+        var species := str(actor["species_id"])
+        if not ((species == "bich_thuy_xa" and is_equal_approx(speed,8.0)) or (species == "quy_hoa_phap_su" and is_equal_approx(speed,8.5))):
+            return false
+    if shape == "lateral_single" and (str(actor["species_id"]) != "u_minh_mieu" or not is_equal_approx(float(action["extent"]),2.0)):
         return false
     if not CombatStatsV2.ELEMENTS.has(str(action.get("element",""))) and not str(action.get("element","")).is_empty():
         return false
@@ -228,33 +284,47 @@ static func valid_saved_life(actor: Dictionary) -> bool:
 
 # Existing finite Save compatibility check: native identity first; then compare
 # the frozen baseline, not current HP or current catalogue re-roll.
-static func matches_source(actor: Dictionary, original: Dictionary, seed: int) -> bool:
+static func matches_source(actor: Dictionary, original: Dictionary, seed: int, generation: int = 0) -> bool:
     if not actor.has("pvf01_life"):
         return is_equal_approx(float(actor.get("max_hp",0.0)),float(original["stats"]["max_hp"]))
     if not valid_saved_life(actor):
         return false
     var life: Dictionary = actor["pvf01_life"]
-    if str(life["life_id"]) != str(original.get("encounter_id","")) or int(life["generation"]) != 0 or int(life["realm"]) != int(original["realm_index"]) or int(life["floor"]) != int(original["floor_index"]):
+    if str(life["life_id"]) != str(original.get("encounter_id","")) or int(life["generation"]) != generation or int(life["realm"]) != int(original["realm_index"]):
         return false
-    # Immutable V1 ticket bands and core factors verify proof even when
-    # subsequent tuning versions change. Never trust a claimed factor alone.
-    var roll := ticket(seed,str(life["life_id"]),0,str(life["profile_id"]),"role",100)
+    var anchor := int(original["floor_index"])
+    var floor_index := anchor
+    if int(life["version"]) == 2:
+        var region := str(original.get("region_id",""))
+        if int(life["source_floor"]) != anchor or str(life.get("source_region","")) != region:
+            return false
+        floor_index = floor_for(seed,str(life["life_id"]),generation,str(life["profile_id"]),anchor,region)
+    if int(life["floor"]) != floor_index:
+        return false
+    # Versioned deterministic source proof; no trust in a claimed multiplier.
+    var roll := ticket(seed,str(life["life_id"]),generation,str(life["profile_id"]),"role",100)
     var role := "balanced" if roll < 50 else ("vital" if roll < 65 else ("fierce" if roll < 80 else ("armored" if roll < 90 else "nimble")))
-    var grade := ticket(seed,str(life["life_id"]),0,str(life["profile_id"]),"micro",5)-2
+    var grade := ticket(seed,str(life["life_id"]),generation,str(life["profile_id"]),"micro",5)-2
     if str(life["role"]) != role or int(life["micro_grade"]) != grade:
         return false
-    var role_factors: Dictionary = {
-        "balanced":[1.0,1.0,1.0],"vital":[1.12,0.94,1.0],
-        "fierce":[0.88,1.06,1.0],"armored":[1.0,0.94,1.15],"nimble":[1.0,1.06,0.85]
-    }
-    var factors: Array = role_factors[role]
     for i in range(CORE.size()):
         var channel: String = CORE[i]
         var baseline := float(original["stats"][channel])
-        var expected := maxi(1,int(floorf(baseline*float(factors[i])*(1.0+(0.02 if i == 0 else -0.01)*grade)+0.5)))
+        var expected := core_value(baseline,role,grade,i,anchor,floor_index)
         if not is_equal_approx(float(life["source_core"][channel]),baseline) or not is_equal_approx(float(actor["stats"][channel]),float(expected)):
             return false
     return true
+
+# Continuous source is exactly the existing R1 constructor. Pre-PVF saves
+# continue using native validation; V1/V2 lives retain their own source proof.
+static func matches_world_source(actor: Dictionary, seed: int) -> bool:
+    if not actor.has("pvf01_life"):
+        return true
+    var source := MonsterCatalogueV2.create_actor(str(actor.get("species_id","")),1,1,str(actor.get("id","")))
+    if not bool(source.get("ok",false)):
+        return false
+    source["region_id"] = PveMultiCampPopulationV1.ZONE
+    return matches_source(actor,source,seed,int(actor.get("slot_generation",0)))
 
 static func _contact(battle, origin: Vector2, at: Vector2, reach: float) -> bool:
     if origin.distance_to(at) > reach+0.08:
@@ -365,13 +435,15 @@ static func release_signature(battle, caster: Dictionary, cast: Dictionary) -> v
         return
     var spec: Dictionary = caster["pvf01_life"]["signature"]
     var shape := str(spec["shape"])
-    var effect := str(spec["effect"])
     var amount := float(spec["amount"])
     var duration := float(spec["duration"])
     var skill_id := str(spec["id"])
     battle._event("skill_release",{"caster":caster["id"],"target":str(cast["target_id"]),
         "skill_id":skill_id,"cast_id":str(cast["cast_id"]),"shape":shape,"center":cast["center"],"release_at":battle.now})
     caster["pvf01_recover_until"] = battle.now+float(spec["recovery"])*(battle.WORLD_COMBAT_TIME_FACTOR if battle.world_mode else 1.0)
+    if shape == "projectile":
+        launch_projectile(battle,caster,cast,spec)
+        return
     if shape == "shield":
         var remaining := float(caster.get("v63_capacity_shield_remaining",0.0)) if battle.now < float(caster.get("v63_capacity_shield_until",-1.0)) else 0.0
         caster["v63_capacity_shield_remaining"] = maxf(remaining,float(caster["max_hp"])*amount)
@@ -393,9 +465,14 @@ static func release_signature(battle, caster: Dictionary, cast: Dictionary) -> v
         for ally in _pack_allies(battle,caster,float(spec["range"])):
             apply_effect(battle,caster,ally,spec,"attack_buff")
         return
-    var loss_sum := 0.0
     var targets: Array = []
-    if shape == "dash_single":
+    if shape == "lateral_single":
+        var target: Dictionary = battle.actors.get(str(cast["target_id"]),{})
+        if not target.is_empty() and float(target["hp"]) > 0.0 and str(target["side"]) != str(caster["side"]) and _contact(battle,caster["position"],target["position"],float(spec["range"])) and lateral_strike(battle,caster,target,cast,spec):
+            targets.append(target)
+    elif shape == "dash_single":
+        if blocked(caster,"root",battle.now):
+            return
         var target: Dictionary = battle.actors.get(str(cast["target_id"]),{})
         if not target.is_empty() and float(target["hp"]) > 0.0 and _contact(battle,caster["position"],target["position"],float(spec["range"])):
             var start: Vector2 = caster["position"]
@@ -406,7 +483,16 @@ static func release_signature(battle, caster: Dictionary, cast: Dictionary) -> v
                 targets.append(target)
     else:
         targets = _targets(battle,caster,cast,spec)
+    settle_targets(battle,caster,cast,spec,targets)
+
+static func settle_targets(battle, caster: Dictionary, cast: Dictionary, spec: Dictionary, targets: Array) -> void:
+    var loss_sum := 0.0
+    var effect := str(spec["effect"])
+    var amount := float(spec["amount"])
+    var skill_id := str(spec["id"])
     for enemy in targets:
+        if float(caster["hp"]) <= 0.0 or float(enemy["hp"]) <= 0.0 or str(caster["side"]) == str(enemy["side"]):
+            continue
         var hit_context := {"cast_id":str(cast["cast_id"]),"event_id":str(cast["cast_id"])+"/hit/"+str(enemy["id"]),
             "pvf01_penetration":amount if effect == "pen" else 0.0}
         var damage: float = battle._deal_direct(caster,enemy,float(spec["ratio"]),"learned_skill",effect!="heal_loss",str(spec["element"]),true,skill_id,hit_context)
@@ -562,4 +648,153 @@ static func valid_dots(actor: Dictionary, now: float, max_time: float) -> bool:
             return false
         if float(actor.get("hp",0.0)) > 0.0 and float(row["until"]) > now and float(row["next_tick"]) <= now:
             return false
+    return true
+
+static func clear_segment(battle, start: Vector2, finish: Vector2) -> bool:
+    if not battle.is_world_position_allowed(start) or not battle.is_world_position_allowed(finish):
+        return false
+    if not battle.world_mode:
+        return true
+    var count := maxi(1,ceili(start.distance_to(finish)/0.125))
+    var previous := start
+    for i in range(1,count+1):
+        var at := start.lerp(finish,float(i)/float(count))
+        if not battle.is_world_position_allowed(at):
+            return false
+        var before := Vector2i(previous.floor())
+        var after := Vector2i(at.floor())
+        if before.x != after.x and before.y != after.y:
+            var first := Vector2(float(after.x)+0.5,float(before.y)+0.5)
+            var second := Vector2(float(before.x)+0.5,float(after.y)+0.5)
+            if not battle.is_world_position_allowed(first) or not battle.is_world_position_allowed(second):
+                return false
+        previous = at
+    return true
+
+# Sidestep perpendicular to the committed direction. A blocked side can use
+# the other side; no teleport, clone, i-frame, or free attack if both fail.
+static func lateral_strike(battle, caster: Dictionary, target: Dictionary, cast: Dictionary, spec: Dictionary) -> bool:
+    if blocked(caster,"root",battle.now):
+        return false
+    var start: Vector2 = caster["position"]
+    var direction: Vector2 = cast["direction"]
+    var lateral := Vector2(-direction.y,direction.x)
+    for sign_value in [1.0,-1.0]:
+        var side := lateral*float(sign_value)
+        var finish := start+side*float(spec["extent"])
+        if not clear_segment(battle,start,finish) or not _contact(battle,finish,target["position"],float(spec["range"])):
+            continue
+        if displace(battle,caster,side,float(spec["extent"])) and _contact(battle,caster["position"],target["position"],float(spec["range"])):
+            return true
+        # A partially blocked movement is a failed strike, not a second dash.
+        if caster["position"] != start:
+            return false
+    return false
+
+const PROJECTILE_CONTACT_RADIUS := 0.35
+
+static func flight_event(battle, caster: Dictionary, cast: Dictionary, kind: String, at: Vector2, reason: String = "") -> void:
+    var spec: Dictionary = caster["pvf01_life"]["signature"]
+    battle._event(kind,{"caster":caster["id"],"attacker":caster["id"],"target":str(cast["target_id"]),
+        "target_id":str(cast["target_id"]),"skill_id":str(spec["id"]),"cast_id":str(cast["cast_id"]),
+        "position":at,"source_position":cast.get("flight_origin",caster["position"]),
+        "target_position":cast.get("flight_aim",cast["center"]),"element":str(spec["element"]),
+        "projectile_speed":float(spec["projectile_speed"]),"reason":reason})
+
+# Reuse the existing pending-cast lane. Launch changes phase, never target HP.
+# Flight is bounded by the authored range; no retargeting, splash or wall-pass.
+static func launch_projectile(battle, caster: Dictionary, cast: Dictionary, spec: Dictionary) -> void:
+    var target: Dictionary = battle.actors.get(str(cast["target_id"]),{})
+    var origin: Vector2 = caster["position"]
+    if target.is_empty() or float(target["hp"]) <= 0.0 or str(target["side"]) == str(caster["side"]):
+        flight_event(battle,caster,cast,"projectile_miss",origin,"target_unavailable")
+        return
+    var aim: Vector2 = target["position"]
+    if origin.distance_to(aim) > float(spec["range"])+0.00001 or not battle.is_world_position_allowed(aim):
+        flight_event(battle,caster,cast,"projectile_miss",origin,"out_of_range")
+        return
+    cast["pvf03_flight"] = true
+    cast["flight_origin"] = origin
+    cast["flight_aim"] = aim
+    cast["flight_pos"] = origin
+    cast["flight_distance"] = origin.distance_to(aim)
+    cast["flight_traveled"] = 0.0
+    cast["flight_launch_at"] = battle.now
+    cast["ready"] = battle.now+battle.STEP_SECONDS
+    flight_event(battle,caster,cast,"projectile_launch",origin)
+    # The snake retreats one existing movement step after release. No extra hit.
+    if str(caster["species_id"]) == "bich_thuy_xa" and not blocked(caster,"root",battle.now):
+        var away := (origin-aim).normalized()
+        var distance: float = battle._effective_move_speed(caster)*battle.STEP_SECONDS
+        if clear_segment(battle,origin,origin+away*distance):
+            displace(battle,caster,away,distance)
+
+static func valid_flight(battle, caster: Dictionary, cast: Dictionary) -> bool:
+    if not bool(cast.get("pvf03_flight",false)) or not valid_cast(caster,cast):
+        return false
+    var spec: Dictionary = caster["pvf01_life"]["signature"]
+    if str(spec["shape"]) != "projectile":
+        return false
+    for key in ["flight_origin","flight_aim","flight_pos"]:
+        if not cast.get(key) is Vector2 or not battle.is_world_position_allowed(cast[key]):
+            return false
+    for key in ["flight_distance","flight_traveled","flight_launch_at"]:
+        if not is_finite(float(cast.get(key,-1.0))) or float(cast.get(key,-1.0)) < 0.0:
+            return false
+    var origin: Vector2 = cast["flight_origin"]
+    var aim: Vector2 = cast["flight_aim"]
+    var position: Vector2 = cast["flight_pos"]
+    var distance := float(cast["flight_distance"])
+    var traveled := float(cast["flight_traveled"])
+    if not is_equal_approx(distance,origin.distance_to(aim)) or distance > float(spec["range"])+0.00001 or traveled > distance or float(cast["flight_launch_at"]) > battle.now:
+        return false
+    var expected := origin.lerp(aim,traveled/distance) if distance > 0.000001 else origin
+    if not position.is_equal_approx(expected):
+        return false
+    return float(cast.get("ready",-1.0)) >= battle.now and float(cast["ready"]) <= battle.now+battle.STEP_SECONDS+0.00001
+
+# True elapsed flight at STEP_SECONDS, swept in bounded substeps. Only the
+# intended living target can receive the root hit, once. Existing settlement
+# still controls evasion, HP loss, shields, resistance and loss-based healing.
+static func advance_projectile(battle, cast: Dictionary) -> bool:
+    var caster: Dictionary = battle.actors.get(str(cast["caster"]),{})
+    if caster.is_empty():
+        return false
+    if float(caster["hp"]) <= 0.0:
+        flight_event(battle,caster,cast,"projectile_miss",cast["flight_pos"],"source_down")
+        return false
+    if battle.now+0.000001 < float(cast["ready"]):
+        return true
+    var target: Dictionary = battle.actors.get(str(cast["target_id"]),{})
+    var at: Vector2 = cast["flight_pos"]
+    if target.is_empty() or float(target["hp"]) <= 0.0 or str(target["side"]) == str(caster["side"]):
+        flight_event(battle,caster,cast,"projectile_miss",at,"target_unavailable")
+        return false
+    var spec: Dictionary = caster["pvf01_life"]["signature"]
+    var origin: Vector2 = cast["flight_origin"]
+    var aim: Vector2 = cast["flight_aim"]
+    var distance := float(cast["flight_distance"])
+    var from := float(cast["flight_traveled"])
+    var to := minf(distance,from+float(spec["projectile_speed"])*battle.STEP_SECONDS)
+    var count := maxi(1,ceili((to-from)/0.125))
+    var previous := at
+    for i in range(1,count+1):
+        var progress := lerpf(from,to,float(i)/float(count))
+        at = origin.lerp(aim,progress/distance) if distance > 0.000001 else origin
+        if not clear_segment(battle,previous,at):
+            flight_event(battle,caster,cast,"projectile_miss",previous,"terrain")
+            return false
+        var target_at: Vector2 = target["position"]
+        if at.distance_to(target_at) <= PROJECTILE_CONTACT_RADIUS and clear_segment(battle,at,target_at):
+            flight_event(battle,caster,cast,"projectile_impact",at)
+            settle_targets(battle,caster,cast,spec,[target])
+            return false
+        previous = at
+    cast["flight_pos"] = at
+    cast["flight_traveled"] = to
+    if to >= distance-0.000001:
+        flight_event(battle,caster,cast,"projectile_miss",at,"target_left_trajectory")
+        return false
+    cast["ready"] = battle.now+battle.STEP_SECONDS
+    flight_event(battle,caster,cast,"projectile_step",at)
     return true

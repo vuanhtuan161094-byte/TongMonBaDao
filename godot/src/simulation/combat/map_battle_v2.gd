@@ -1971,6 +1971,10 @@ func _release_casts() -> void:
             if preload("res://src/simulation/combat/sword_v4_f08_flight.gd").advance(self,cast):
                 remaining.append(cast)
             continue
+        if bool(cast.get("pvf03_flight",false)):
+            if PVF.advance_projectile(self,cast):
+                remaining.append(cast)
+            continue
         if now+0.000001 < float(cast["ready"]):
             remaining.append(cast)
             continue
@@ -1982,6 +1986,8 @@ func _release_casts() -> void:
         if bool(cast.get("pvf01_signature",false)):
             if not PVF.blocked(caster,"stun",now):
                 PVF.release_signature(self,caster,cast)
+                if bool(cast.get("pvf03_flight",false)):
+                    remaining.append(cast)
             else:
                 _event("skill_cancel",{"caster":caster["id"],"skill_id":str(cast["skill_id"]),"cast_id":str(cast["cast_id"]),"reason":"pvf01_stun"})
             continue
@@ -2074,6 +2080,8 @@ func _actor_casting(actor_id: String) -> bool:
         return true
     for cast in pending_casts:
         if str(cast["caster"]) == actor_id:
+            if bool(cast.get("pvf03_flight",false)):
+                continue
             if str(cast.get("sword_v4_family","")) == "F08" and not preload("res://src/simulation/combat/sword_v4_f08_flight.gd").occupies(cast,now):
                 continue
             return true

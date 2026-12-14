@@ -427,6 +427,8 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
         if (not battle.actors.has(caster_id) or is_nan(ready_at) or is_inf(ready_at) or
             ready_at < battle.now or ready_at > max_time+90.0):
             return {"ok":false,"reason":"orphan_or_past_due_cast"}
+        if bool(cast.get("pvf03_flight",false)) and (not bool(cast.get("pvf01_signature",false)) or not cast.has("center")):
+            return {"ok":false,"reason":"invalid_pvf03_flight_provenance"}
         if cast.has("center"):
             var center = _decode_vec2(cast["center"])
             if not (center is Vector2) or not battle.is_world_position_allowed(center):
@@ -434,6 +436,8 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
             cast["center"] = center
             if bool(cast.get("pvf01_signature",false)) and not PVF.valid_cast(battle.actors[caster_id],cast):
                 return {"ok":false,"reason":"invalid_pvf01_cast"}
+            if bool(cast.get("pvf03_flight",false)) and not PVF.valid_flight(battle,battle.actors[caster_id],cast):
+                return {"ok":false,"reason":"invalid_pvf03_flight"}
         else:
             var target_id := str(cast.get("target_id",""))
             if not battle.actors.has(target_id):
