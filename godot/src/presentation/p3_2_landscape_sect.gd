@@ -1221,6 +1221,9 @@ func _toggle_forge_b2_roof() -> void:
     var center: Vector2=rect.get_center()
     _apply_camera(1.2,SectMapCamera.VIEW_RECT.get_center()-center*1.2,true)
     iso_world.queue_redraw()
+    # A static camera does not request another SubViewport render on its own.
+    if iso_viewport != null:
+        iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
     _sync_actor_positions()
     _refresh_map_worksite_cue_transforms()
 

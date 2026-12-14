@@ -5,6 +5,7 @@ extends SceneTree
 # Render the actual canonical OneGame scene 1280x720; export audit PNGs.
 const SAVE_PATH := "user://eco07_virtual_gui_isolated_playtest.json"
 var screen: Control
+var forge_disposal_pending: bool=false
 
 func _init() -> void:
     call_deferred("_run")
@@ -81,11 +82,16 @@ func _run() -> void:
                 return
         elif not await _capture_field_v3(out,state):
             return
+        if not forge_source.is_empty():
+            print("FORGE NATIVE CAPTURE PASS")
+            forge_disposal_pending=true
+            call_deferred("_dispose_forge_capture",0)
+            return
         screen.set("runtime_ready",false)
         screen.queue_free()
         await process_frame
         _cleanup()
-        print("FORGE B1 NATIVE CAPTURE PASS" if not forge_source.is_empty() else ("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS"))
+        print("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS")
         quit(0)
         return
     # Owner-approved full-data UI fixture: never exported or used as an
@@ -1215,6 +1221,49 @@ func _forge_b2_walk(out: String,worker_id: String,expected_station: String,tag: 
     _fail("Forge B2 no actual verified station-transition arrival "+tag)
     return {}
 
+# The admission API, not the visual station count, owns the paid slots.
+# In the disposable fixture an in-flight worker can be the overflow member
+# of an over-assigned crew after live startup. Release an idle slot only by
+# the existing workforce API, never by increasing capacity or clearing a job.
+func _forge_b2_admit_fixture_worker(state: SimulationState,site: BuildingState,worker_id: StringName) -> Dictionary:
+    var buildings:=BuildingSystem.new()
+    var assigned: Array[StringName]=buildings.assigned_worker_ids(state,site)
+    var before: Array[StringName]=buildings.active_worker_ids(state,site)
+    var released: Array[String]=[]
+    if not assigned.has(worker_id):
+        return {"ok":false,"reason":"worker_not_assigned","assigned":assigned,"active":before}
+    if not before.has(worker_id):
+        var workforce:=WorkforceSystem.new()
+        for i in range(before.size()-1,-1,-1):
+            var candidate_id: StringName=before[i]
+            var candidate: DiscipleState=state.disciples.get(candidate_id)
+            if candidate==null or not candidate.direct_command.is_empty() or not R24EarnedGear._available(state,candidate):
+                continue
+            if workforce.assign_group(state,candidate_id,&""):
+                released.append(str(candidate_id))
+            if buildings.active_worker_ids(state,site).has(worker_id):
+                break
+    var after: Array[StringName]=buildings.active_worker_ids(state,site)
+    var worker: DiscipleState=state.disciples.get(worker_id)
+    var result: Dictionary={"ok":after.has(worker_id) and R24EarnedGear._available(state,worker),"assigned_before":assigned,"active_before":before,"active_after":after,"released_idle":released,"slots":buildings.worker_slots(site),"available":R24EarnedGear._available(state,worker),"group":str(worker.work_group_id) if worker!=null else ""}
+    print("FORGE B2 ACTUAL CREW ADMISSION ",JSON.stringify(result))
+    return result
+
+# Wait for the actual static map pass and the camera tween, not merely the
+# logical roof flag. A stale closed-roof SubViewport is not visual acceptance.
+func _forge_b2_roof_capture(out: String,world: SectIsometricWorldV1,opened: bool) -> bool:
+    var expected: String="open" if opened else "closed"
+    var deadline: int=Time.get_ticks_msec()+4000
+    while Time.get_ticks_msec()<deadline:
+        await process_frame
+        var camera_motion: Tween=screen.get("camera_tween") as Tween
+        if camera_motion!=null and camera_motion.is_running():
+            continue
+        if world.imperial_space.forge_b2.roof_open==opened and world.forge_b2_last_drawn_layer==expected:
+            await RenderingServer.frame_post_draw
+            return await _capture(out.path_join("roof_"+expected+".png"))
+    return _fail("Forge B2 actual roof draw missing: "+expected+" actual="+world.forge_b2_last_drawn_layer)
+
 func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingState,order: Dictionary) -> bool:
     var world: SectIsometricWorldV1=screen.get("iso_world")
     if not world.imperial_space.forge_b2.active:
@@ -1230,11 +1279,11 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     if roof==null or not roof.is_visible_in_tree():
         return _fail("Forge B2 roof control missing.")
     await _v9_click_roof(roof)
-    if world.imperial_space.forge_b2.roof_open or not await _capture(out.path_join("roof_closed.png")):
-        return _fail("Forge B2 closed roof failed.")
+    if not await _forge_b2_roof_capture(out,world,false):
+        return false
     await _v9_click_roof(roof)
-    if not world.imperial_space.forge_b2.roof_open or not await _capture(out.path_join("roof_open.png")):
-        return _fail("Forge B2 open roof failed.")
+    if not await _forge_b2_roof_capture(out,world,true):
+        return false
     screen.call("_forge_focus_worker",worker_id)
     for i in range(8):
         await process_frame
@@ -1244,6 +1293,9 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     R24EarnedGear.process_site(state,site)
     if wh.v3_quantity(state,&"refined:thanh_thiet")!=material_before+100 or not state.sect.economy_a_receipts.has("wage:"+first_id):
         return _fail("Forge B2 material receipt mismatch.")
+    var crew_admission: Dictionary=_forge_b2_admit_fixture_worker(state,site,worker_key)
+    if not bool(crew_admission.get("ok",false)):
+        return _fail("Forge B2 canonical crew admission: "+JSON.stringify(crew_admission))
     var template: String="design.gear.r01.weapon"
     var research: Dictionary=R24EarnedGear.start_order(state,worker_key,template,"research")
     if not bool(research.get("ok",false)):
@@ -1288,7 +1340,7 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     var proof: FileAccess=FileAccess.open(out.path_join("forge_b2_cycle_receipt.json"),FileAccess.WRITE)
     if proof==null:
         return _fail("Forge B2 cycle receipt missing.")
-    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"crew_admission":crew_admission,"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
     proof.close()
     print("FORGE B2 REAL STATION CYCLE PASS")
     return true
@@ -2315,8 +2367,41 @@ func _cleanup() -> void:
             DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
     ProjectSettings.set_setting("runtime/live_save_path",LiveGameRuntimeV2.DEFAULT_SAVE_PATH)
 
+# Run after the capture coroutine unwinds; free scene-owned viewports and
+# drain rendered frames before quitting the strict GL process. Do not hide
+# renderer errors or write back the disposable Save.
+func _dispose_forge_capture(exit_code: int) -> void:
+    if screen!=null and is_instance_valid(screen):
+        for timer_name in ["runtime_poll_timer","autosave_timer"]:
+            var timer: Timer=screen.get(timer_name) as Timer
+            if timer!=null:
+                timer.stop()
+        var deadline: int=Time.get_ticks_msec()+6000
+        while bool(screen.get("runtime_poll_pending")) and Time.get_ticks_msec()<deadline:
+            await process_frame
+        if bool(screen.get("runtime_poll_pending")):
+            push_error("FORGE native teardown pending runtime save")
+            exit_code=1
+        screen.set("runtime_ready",false)
+        if screen.has_method("_forge_close_room"):
+            screen.call("_forge_close_room")
+        screen.queue_free()
+        screen=null
+        for i in range(6):
+            await process_frame
+        await RenderingServer.frame_post_draw
+        await process_frame
+    _cleanup()
+    print("FORGE NATIVE TEARDOWN DRAINED exit=",exit_code)
+    quit(exit_code)
+
 func _fail(message: String) -> bool:
     push_error("ECO07 VIRTUAL-GUI: "+message)
+    if not OS.get_environment("TMB_FORGE_VISUAL_SOURCE").is_empty() and screen!=null and is_instance_valid(screen):
+        if not forge_disposal_pending:
+            forge_disposal_pending=true
+            call_deferred("_dispose_forge_capture",1)
+        return false
     if screen != null and is_instance_valid(screen):
         screen.set("runtime_ready",false)
         screen.queue_free()

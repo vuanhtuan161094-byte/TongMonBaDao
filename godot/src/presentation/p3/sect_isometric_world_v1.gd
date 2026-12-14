@@ -336,6 +336,8 @@ var imperial_native_repeat_overridden := false
 var imperial_native_repeat_before := CanvasItem.TEXTURE_REPEAT_PARENT_NODE
 var imperial_native_rows: Array[Dictionary] = []
 var imperial_native_draw_rows: Array[Dictionary] = []
+# Evidence of the actual texture submitted by the native draw pass, not the UI toggle.
+var forge_b2_last_drawn_layer: String = ""
 var imperial_native_pick_masks: Dictionary = {}
 var imperial_annex_road: ArrayMesh
 var imperial_annex_signature := ""
@@ -4105,6 +4107,7 @@ func _refresh_native_annex_road(state: SimulationState) -> void:
 func _draw_native_view() -> void:
     if camera==null:
         return
+    forge_b2_last_drawn_layer=""
     _native_base_epoch+=1
     _native_static_draw_count+=1
     _env_r1_used.clear()
@@ -4154,6 +4157,8 @@ func _draw_native_view() -> void:
                 draw_texture_rect_region(tex,rect,source_region,Color.WHITE,false,true)
             else:
                 draw_texture_rect(tex,rect,false)
+            if imperial_space.forge_b2.active and str(original_art.get("feature",""))=="forge":
+                forge_b2_last_drawn_layer="open" if forge_open else "closed"
             if v9:
                 for plant: Dictionary in field_v9.plants:
                     if (plant["rect"] as Rect2).intersects(view):

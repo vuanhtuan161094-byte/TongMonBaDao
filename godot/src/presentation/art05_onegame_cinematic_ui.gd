@@ -1810,6 +1810,8 @@ func _forge_focus_worker(worker_id: String) -> void:
     if bool(target.get("forge_b2",false)):
         iso_world.imperial_space.forge_b2.roof_open=true
         iso_world.queue_redraw()
+        if iso_viewport != null:
+            iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
     _set_focus_target(foot,&"disciple",StringName(worker_id),worker.display_name,false)
     native_close_ids.assign([worker_id])
     native_close_kind="forge_work"
