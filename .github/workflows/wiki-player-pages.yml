@@ -452,6 +452,23 @@ jobs:
           ART_C1=0
           if [[ -f godot/art/map01/imperial_native/environment_closure/manifest.json ]]; then ART_C1=1; fi
           ONEGAME_ART_C1="$ART_C1" ONEGAME_VEG_R4=1 ONEGAME_ENV_R1="$ENV_R1" ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+      # Opt-in read-only route inventory on the same imported canonical scene.
+      - name: Production UX audit (isolated native GUI)
+        if: ${{ !cancelled() && !inputs.publish && contains(github.event.head_commit.message, '[ux-audit]') }}
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _site/play/index.pck
+          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.7.2-stable_linux.x86_64"
+          command -v xvfb-run >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1; }
+          DATA="$(mktemp -d "$RUNNER_TEMP/production-ux-audit.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          OUT="$RUNNER_TEMP/one-game-web-browser-proof/qa-ux-audit"
+          mkdir -p "$OUT"
+          XDG_DATA_HOME="$DATA" TMB_UI_AUDIT=1 GODOT_BIN="$GODOT" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 420s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          test -s "$OUT/ux_audit_manifest.json"
+
       # Owner-approved, explicit full-data visual fixture. Same canonical
       # scene and already imported R1 assets, separate XDG directory, no
       # production Save or public Web fixture. Run even if the existing

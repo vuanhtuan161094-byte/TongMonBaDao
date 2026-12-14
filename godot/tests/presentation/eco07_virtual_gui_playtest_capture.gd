@@ -94,6 +94,16 @@ func _run() -> void:
         print("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS")
         quit(0)
         return
+    if OS.get_environment("TMB_UI_AUDIT") == "1":
+        if not await _capture_ui_audit(out,state):
+            return
+        screen.set("runtime_ready",false)
+        screen.queue_free()
+        await process_frame
+        _cleanup()
+        print("UX AUDIT ROUTE CAPTURE COMPLETE; combat and visual review remain separate")
+        quit(0)
+        return
     # Owner-approved full-data UI fixture: never exported or used as an
     # earned Save. The existing isolated user path is cleaned on every exit.
     if OS.get_environment("TMB_UI_FULL_DATA") == "1":
@@ -2238,6 +2248,89 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         return _fail("Field visual receipt unavailable.")
     receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_sha256":FileAccess.get_sha256(OS.get_environment("TMB_FIELD_VISUAL_SOURCE")),"field_id":str(field.id),"level":field.level,"tick":state.tick,"plot_count":BuildingSystem.new().spirit_field_plots(state,field).size(),"v3_units_delivered":delivered_units,"source_fixture":true,"earned_progression":false,"clock_only_rebase":true,"field_worker_bindings":field_jobs,"native_physically_bound_workers":physically_bound,"living_plot_art":art_rows,"actual_runtime_scene":"res://scenes/p3/p3_2_landscape_sect.tscn","viewport":[1280,720]},"  "))
     receipt.close()
+    return true
+
+# Read-only player routes on the actual scene, isolated starter Save.
+# Captures are evidence for review, not automatic aesthetic acceptance.
+func _capture_ui_audit(out: String,state: SimulationState) -> bool:
+    if not await _capture(out.path_join("ux01_map.png")):
+        return false
+    if not await _capture_all_facilities(out):
+        return false
+    screen.call("_close_top_management_screen")
+    await process_frame
+    screen.call("_bottom_action","home")
+    await process_frame
+    if not await _capture_full_hall(out):
+        return false
+    screen.call("_enter_build_mode")
+    await process_frame
+    var build: Control = screen.get("build_mode_panel") as Control
+    if build == null or not build.is_visible_in_tree():
+        return _fail("UX04 actual build mode is not visible")
+    if not await _capture(out.path_join("ux04_construction.png")):
+        return false
+    screen.call("_leave_build_mode",true)
+    screen.call("_bottom_action","home")
+    await process_frame
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    if ids.is_empty():
+        return _fail("UX audit requires a real starter disciple")
+    var actor_id := StringName(ids[0])
+    var tabs: Array[String] = ["Tổng Quan","Thuộc tính","Công pháp","Trang bị","Hành Trang","Huyết Mạch","Thể Chất","Quan hệ"]
+    for index in range(tabs.size()):
+        screen.call("_open_disciple_deep_screen",actor_id,tabs[index])
+        await process_frame
+        var panel := screen.find_child("DiscipleDeepScreen",true,false) as Control
+        if panel == null or not panel.is_visible_in_tree() or str(screen.get("disciple_profile_active_tab_name")) != tabs[index]:
+            return _fail("UX06-09 actual profile tab not visible: "+tabs[index])
+        if not await _capture(out.path_join("ux06_09_profile_%02d.png" % index)):
+            return false
+    screen.call("_bottom_action","home")
+    await process_frame
+    screen.call("_aschar_open_school_skills",actor_id)
+    await process_frame
+    var school := screen.find_child("SectSchoolSkillsScreenV1",true,false) as Control
+    if school == null or not school.is_visible_in_tree():
+        return _fail("UX08 actual school skills screen not visible")
+    if not await _capture(out.path_join("ux08_school.png")):
+        return false
+    screen.call("_bottom_action","home")
+    await process_frame
+    screen.call("_open_pve_party_picker")
+    await process_frame
+    var picker := screen.get("pve_party_picker_shade") as Control
+    if picker == null or not picker.is_visible_in_tree():
+        return _fail("UX10 actual PvE party picker not visible")
+    if not await _capture(out.path_join("ux10_pve_party.png")):
+        return false
+    screen.call("_open_pve_result_history")
+    await process_frame
+    var history := screen.get("pve_party_picker_history_panel") as Control
+    if history == null or not history.is_visible_in_tree():
+        return _fail("UX10 actual PvE result history not visible")
+    if not await _capture(out.path_join("ux10_pve_history.png")):
+        return false
+    screen.call("_close_top_management_screen")
+    screen.call("_close_pve_party_picker")
+    screen.call("_bottom_action","home")
+    await process_frame
+    var help := screen.find_child("OneGamePlaybookButton",true,false) as Button
+    if help == null or not help.is_visible_in_tree():
+        return _fail("UX12 actual playbook entry not visible")
+    help.pressed.emit()
+    await process_frame
+    var playbook := screen.find_child("OneGamePlaybook",true,false) as Control
+    if playbook == null or not playbook.is_visible_in_tree():
+        return _fail("UX12 actual playbook not visible")
+    if not await _capture(out.path_join("ux12_playbook.png")):
+        return false
+    var manifest := FileAccess.open(out.path_join("ux_audit_manifest.json"),FileAccess.WRITE)
+    if manifest == null:
+        return _fail("Cannot write UX audit manifest")
+    manifest.store_string(JSON.stringify({"fixture":"isolated starter Save","viewport":[1280,720],"captured_routes":["UX01 map","UX02 facilities","UX03 warehouse","UX04 construction","UX05 hall and recruitment","UX06 profile","UX07 cultivation","UX08 school","UX09 equipment and inventory","UX10 picker and history","UX12 playbook"],"not_exercised":["UX11 live combat","full-data density","device input"],"aesthetic_acceptance":"pending human review"}, "\t"))
+    manifest.close()
     return true
 
 func _capture_all_facilities(out: String) -> bool:
