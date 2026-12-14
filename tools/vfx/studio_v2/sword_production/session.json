@@ -559,6 +559,59 @@
               "element_identity": 3.5
             },
             "limitations": "Charge weak at 1x, four source cels, early edge can separate from blade, impact/material not yet comparable to professional references. No Blender render, no actual gameplay target walk/collision, no Web FPS, no owner approval. Do not expand to Immortal/Divine until Human accepted."
+          },
+          "kim_mach_r41_human": {
+            "status": "ART_REWORK_REQUIRED_OWNER_VISUAL_PENDING",
+            "style_bible": "72514e681b6b6c02650a4b7722823a0891b19b89",
+            "scope": "Human only. Connected cutting lip to blade, coherent cel root offset, two-depth convergence, longitudinal original flow, separate material and directional contact. New isolated scene, 70 inherited non-evidence files unchanged. No gameplay/Save/other skill changes.",
+            "basis_archive_sha256": "576bd21170e63b35768db87379e45054ee3d1c2deb326655b96e57a7880c9e40",
+            "native": {
+              "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+              "renderer": "GL Compatibility",
+              "cases": 5,
+              "encoded_frames": 438,
+              "resolution": "1280x720",
+              "fps": 60,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "direction_index": 0,
+              "original_body_cels": 4,
+              "rgba_source_studies": 12,
+              "review_release": 18,
+              "review_contact": 21,
+              "review_end": 42,
+              "original_release": 12,
+              "original_contact": 15,
+              "original_end": 30,
+              "aim_reach": 2.6,
+              "width": 1,
+              "miss_contacts": 0,
+              "unchanged_inherited_files": 70,
+              "capture_postroll_frames": 24,
+              "checks": "Local strict import/check and five fixture videos, ffprobe and receipt audit; same-camera comparison with R4; dark/light 1x, walking fixture, miss, original cadence.",
+              "receipt_sha256": "d132d6c9b2e89b1cabbf8966206004338c3662bc7e220f49086dd576bfa4c133",
+              "comparison_sha256": "7befe5fe94385d024e17aad81181828a6f0c432051222b632d34ffb8c65e4b0d",
+              "comparison_board_sha256": "95a2aa0dda760d91476c84c48ef1a3762e7f410ef45b2491cf2bd5233251ba77",
+              "walk_240_sha256": "306b294fc4617c8dfb08e4c9d306f6468bd95cb48f33e8b0a1b3f10de846bb91"
+            },
+            "archive": {
+              "name": "F01_R41_Premium_Energy_Polish.zip",
+              "sha256": "f98c1ba92f8d7de2eed2017ce28c8b583b287592f095a44ceb96f28cc357b28f",
+              "bytes": 15048743,
+              "files": 233,
+              "repository_binary_uploaded": false
+            },
+            "source_sha256": {
+              "script": "40f6c54ed752de588e05b0da0852ae5ca0cdd2cfbdaa042310b16b7b81d29614",
+              "volume_shader": "47af0a2cc5069c0aaf0100586df1c7aeb4dd0022d2d63e10e05d0b6d17d81e2f",
+              "glint_shader": "ce45f262f874b1f5a7ecb5267aaa5361fdc689ca56754329028a7929724a3bd9",
+              "stream_shader": "a7dc1f6c237582162f1225e86ebd3296e9e86f789807a784cf63af3c30dd97ce",
+              "flow_texture": "1de67114c074f17ce1134a79003edee9939484752174ff5030de851308fcb922",
+              "build_master": "ca946a0092d9f40315c563d67c88d4fe1c4a25d9bd9eb0c38f555d1688073022"
+            },
+            "limitations": "Not Blender rendered; analytical projected mesh and 12 RGBA source studies, runtime uses original flow texture. No new character cels; root motion only, four existing authored cels. Follow-through still hook-like, streams somewhat repetitive and bright terrain charge weak. Direction 0 only, programmed motion and synthetic contact. No live PvE, crowd or Web performance proof. Owner visual approval pending. Do not advance to Tiên/Thần."
           }
         },
         "G05": {
