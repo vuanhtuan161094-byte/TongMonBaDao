@@ -612,6 +612,62 @@
               "build_master": "ca946a0092d9f40315c563d67c88d4fe1c4a25d9bd9eb0c38f555d1688073022"
             },
             "limitations": "Not Blender rendered; analytical projected mesh and 12 RGBA source studies, runtime uses original flow texture. No new character cels; root motion only, four existing authored cels. Follow-through still hook-like, streams somewhat repetitive and bright terrain charge weak. Direction 0 only, programmed motion and synthetic contact. No live PvE, crowd or Web performance proof. Owner visual approval pending. Do not advance to Tiên/Thần."
+          },
+          "kim_mach_r42_human": {
+            "status": "ART_REWORK_REQUIRED_OWNER_VISUAL_PENDING",
+            "style_bible": "72514e681b6b6c02650a4b7722823a0891b19b89",
+            "owner_feedback": "R4.1 appears distorted; contact not clear; clarify skill range. Human only.",
+            "basis_archive_sha256": "f98c1ba92f8d7de2eed2017ce28c8b583b287592f095a44ceb96f28cc357b28f",
+            "scope": "Original bounded sweep capped at 1.28 rad, stable contact pose and tapered width; energy erodes rather than folding in recovery; separate original seven-cell true-alpha contact flipbook in front of blade; optional short strip telegraph derived from fixture a/b/width. No gameplay/Save changes.",
+            "native": {
+              "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+              "renderer": "GL Compatibility Mesa llvmpipe",
+              "cases": 7,
+              "encoded_frames": 618,
+              "resolution": "1280x720",
+              "fps": 60,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "direction_indices": [
+                0,
+                4
+              ],
+              "original_cels": 4,
+              "rgba_cut_studies": 8,
+              "contact_flipbook_cells": 7,
+              "review_release": 18,
+              "review_contact": 21,
+              "review_end": 42,
+              "original_release": 12,
+              "original_contact": 15,
+              "original_end": 30,
+              "fixture_preview_length": 2.6,
+              "fixture_preview_width": 1,
+              "fixture_preview_authority": "Inherited art fixture only, not verified current live hit geometry or full-range contact.",
+              "miss_contacts": 0,
+              "miss_visible_contact_frames": 0,
+              "range_off_frames": 0,
+              "unchanged_inherited_non_evidence_files": 164,
+              "checks": "Strict Godot import/check, seven native captures and receipt/ffprobe checks; verified strip corners and cadence, mirrored front, bright/dark, synthetic hit/miss, preview toggle, same-camera R4.1 comparison. No live PvE/Web performance proof.",
+              "receipt_sha256": "a89f5a8234a90ebb740c717a32d6ac3ec61d376ea922784a9ec0408b3fd1178c",
+              "comparison_sha256": "924708857b83200f3daf37d5dd7855a49776c229d662972a8b82fb51a0c08903",
+              "comparison_board_sha256": "5f8c67f02793e57b21edfc59e9af8898dde84fe857695c955a6b540667d8af77",
+              "walk_240_sha256": "cdec949e01500e8b4814df573126e9dff69d5e1e18df7e9c8ecd2800d7e63644"
+            },
+            "archive": {
+              "name": "F01_R42_Clean_Cut_Contact.zip",
+              "sha256": "d9427cf4a2622ab77414145e84a91d9147a1d7cb5e1bb96ae05a425b87e32023",
+              "bytes": 19489517,
+              "files": 337,
+              "repository_binary_uploaded": false
+            },
+            "source_sha256": {
+              "script": "38c2025831eaa7cbb9908cec408afb4d864c66c51dcf8d4191f6cb1451bf9aed",
+              "volume_shader": "6988fb14d9624317b31e3713c54ea86eb503b9c5fbabd22bb821cec45a79faa8"
+            },
+            "limitations": "Improved recovery silhouette and contact readability. Early release still slightly leaf-like; charge/volume insufficient vs reference, original four body cels limit movement. Rectangular telegraph is candidate, not final art/UX approval. Only front and horizontal mirror, synthetic contact at near physical blade reach, not proof of live damage range. No Blender render, crowd, actual PvE or Web FPS. Keep Tiên/Thần and all other skills HOLD."
           }
         },
         "G05": {
