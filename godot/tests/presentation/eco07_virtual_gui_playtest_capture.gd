@@ -1112,6 +1112,9 @@ func _capture_forge_living(out: String,state: SimulationState,tag: String) -> bo
     var evidence: Dictionary=room.call("evidence")
     if Array(evidence["rows"]).size()!=rows.size():
         return _fail("Forge rendered order count differs from canonical data.")
+    var physical_required: bool=OS.get_environment("TMB_FORGE_PHYSICAL")=="1"
+    if physical_required and not bool(evidence.get("physical_interior",false)):
+        return _fail("Forge B2 real source room missing.")
     var map_proven: bool=false
     var start_frame: int=int(evidence["preview_frame"])
     if tag=="completed":
@@ -1143,6 +1146,8 @@ func _capture_forge_living(out: String,state: SimulationState,tag: String) -> bo
         var target: Dictionary=world.imperial_living_bindings.get(worker_id,{})
         if not bool(binding.get("forge_live_job",false)) or str(binding.get("job_id",""))!=job_id or str(target.get("job_id",""))!=job_id or str(target.get("building_id",""))!=str(site.id):
             return _fail("Forge actual native worker/source binding missing.")
+        if physical_required and (not bool(target.get("forge_b2",false)) or int(evidence.get("physical_actor_count",0))<1):
+            return _fail("Forge B2 actual physical station/room actor missing.")
         var map_button: Button=room.find_child("ForgeMap_"+worker_id,true,false) as Button
         if map_button==null or map_button.disabled:
             return _fail("Forge actual native map entry unavailable.")
@@ -1161,9 +1166,131 @@ func _capture_forge_living(out: String,state: SimulationState,tag: String) -> bo
     var proof: FileAccess=FileAccess.open(out.path_join("forge_living_receipt.json"),FileAccess.WRITE)
     if proof==null:
         return _fail("Forge receipt missing.")
-    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"tag":tag,"site":str(site.id),"order":order,"rendered_rows":evidence["rows"],"native_worker_proven":map_proven,"earned_q1_item":crafted_id,"read_only":true,"physical_interior":false,"limits":"exact isolated admitted transaction snapshot; existing source slot only"}, "  "))
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"tag":tag,"site":str(site.id),"order":order,"rendered_rows":evidence["rows"],"native_worker_proven":map_proven,"earned_q1_item":crafted_id,"read_only":true,"physical_interior":bool(evidence.get("physical_interior",false)),"limits":"exact isolated admitted transaction snapshot; physical source if staged"}, "  "))
     proof.close()
     print("FORGE B1 ACTUAL JOB VIEW PASS ",tag)
+    if physical_required and tag=="material":
+        return await _capture_forge_b2_cycle(out,state,site,order)
+    return true
+
+
+# Reuse the real admitted SAFE02 material order, then run the original
+# process_site/start_order chain. Only the disposable clock is advanced.
+# Movement must be actual existing Godot tween samples on the B2 pair routes.
+func _forge_b2_job(site: BuildingState,id: String) -> Dictionary:
+    for raw in site.production_state.get("jobs",[]):
+        if raw is Dictionary and str(raw.get("job_id",""))==id:
+            return raw
+    return {}
+
+func _forge_b2_walk(out: String,worker_id: String,expected_station: String,tag: String) -> Dictionary:
+    var world: SectIsometricWorldV1=screen.get("iso_world")
+    var target: Dictionary=world.imperial_living_bindings.get(worker_id,{})
+    if str(target.get("station",""))!=expected_station:
+        _fail("Forge B2 expected station "+expected_station)
+        return {}
+    var samples: Array=[]
+    var started: int=Time.get_ticks_msec()
+    var last_count: int=-1
+    var frame: int=0
+    while Time.get_ticks_msec()-started<9000:
+        await process_frame
+        var cursor: Dictionary=screen.get("imperial_actor_cursor").get(worker_id,{})
+        var actor: ModularDiscipleActor=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+        if actor==null or not actor.is_visible_in_tree():
+            _fail("Forge B2 actual worker left visible route.")
+            return {}
+        if str(cursor.get("phase",""))=="forge_station" and str(cursor.get("route_id","")).begins_with("forge_b2:"):
+            var count: int=int(cursor.get("samples",0))
+            if count!=last_count:
+                samples.append(Vector2(cursor["point"]))
+                last_count=count
+            var finished: bool=not screen.get("actor_position_tweens").has(actor.get_instance_id())
+            if frame<4 and (frame==0 or count>=frame*8 or finished):
+                frame+=1
+                if not await _capture(out.path_join(tag+"_%02d.png"%frame)):
+                    return {}
+            if finished and samples.size()>=2 and absf(float(cursor["distance"])-float(cursor["target_distance"]))<=.05 and (actor.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT).distance_to(Vector2(target["world"]))<.1:
+                return {"route_id":cursor["route_id"],"samples":samples.size(),"tween_samples":count,"distance":absf(float(cursor["target_distance"])-float(cursor["from_distance"])),"station":expected_station}
+    _fail("Forge B2 no actual verified station-transition arrival "+tag)
+    return {}
+
+func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingState,order: Dictionary) -> bool:
+    var world: SectIsometricWorldV1=screen.get("iso_world")
+    if not world.imperial_space.forge_b2.active:
+        return _fail("Forge B2 source not active.")
+    var worker_id: String=str(order["worker_id"])
+    var worker_key: StringName=StringName(worker_id)
+    var first_id: String=str(order["job_id"])
+    var first: Dictionary=_forge_b2_job(site,first_id)
+    var source_station: Dictionary=world.imperial_living_bindings.get(worker_id,{})
+    if first.is_empty() or source_station.get("station")!="F01":
+        return _fail("Forge B2 real material order not at hearth.")
+    var roof: Button=screen.find_child("ForgeB2RoofToggle",true,false) as Button
+    if roof==null or not roof.is_visible_in_tree():
+        return _fail("Forge B2 roof control missing.")
+    await _v9_click_roof(roof)
+    if world.imperial_space.forge_b2.roof_open or not await _capture(out.path_join("roof_closed.png")):
+        return _fail("Forge B2 closed roof failed.")
+    await _v9_click_roof(roof)
+    if not world.imperial_space.forge_b2.roof_open or not await _capture(out.path_join("roof_open.png")):
+        return _fail("Forge B2 open roof failed.")
+    screen.call("_forge_focus_worker",worker_id)
+    for i in range(8):
+        await process_frame
+    var wh:=WarehouseSystem.new()
+    var material_before: int=wh.v3_quantity(state,&"refined:thanh_thiet")
+    state.tick=int(first["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    if wh.v3_quantity(state,&"refined:thanh_thiet")!=material_before+100 or not state.sect.economy_a_receipts.has("wage:"+first_id):
+        return _fail("Forge B2 material receipt mismatch.")
+    var template: String="design.gear.r01.weapon"
+    var research: Dictionary=R24EarnedGear.start_order(state,worker_key,template,"research")
+    if not bool(research.get("ok",false)):
+        return _fail("Forge B2 canonical research admission "+str(research))
+    screen.call("_sync_actor_positions")
+    var to_study: Dictionary=await _forge_b2_walk(out,worker_id,"F04","walk_study")
+    if to_study.is_empty():
+        return false
+    state.tick=int(research["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var learn: Dictionary=R24EarnedGear.start_order(state,worker_key,template,"learn")
+    if not bool(learn.get("ok",false)):
+        return _fail("Forge B2 canonical learn admission "+str(learn))
+    state.tick=int(learn["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var ore: int=wh.v3_quantity(state,&"thanh_thiet")
+    var wood: int=wh.v3_quantity(state,&"linh_moc")
+    var craft: Dictionary=R24EarnedGear.start_order(state,worker_key,template,"craft")
+    if not bool(craft.get("ok",false)) or wh.v3_quantity(state,&"thanh_thiet")!=ore-300 or wh.v3_quantity(state,&"linh_moc")!=wood-100:
+        return _fail("Forge B2 canonical craft admission "+str(craft))
+    screen.call("_sync_actor_positions")
+    var to_anvil: Dictionary=await _forge_b2_walk(out,worker_id,"F02","walk_anvil")
+    if to_anvil.is_empty():
+        return false
+    state.tick=int(craft["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var job_id: String=str(craft["job_id"])
+    var item_id: String="r24_item:"+job_id
+    var item: Dictionary=state.sect.equipment_items.get(item_id,{})
+    if item.is_empty() or not R24EarnedGear.valid_item(item) or int(item.get("r24_grade",0))!=1 or int(state.sect.economy_a_receipts.get("wage:"+job_id,{}).get("labor_base",0))!=180:
+        return _fail("Forge B2 actual Q1 output and labor receipt missing.")
+    var settled: String=JSON.stringify(state.to_dict())
+    R24EarnedGear.process_site(state,site)
+    if JSON.stringify(state.to_dict())!=settled:
+        return _fail("Forge B2 duplicate settlement mutated state.")
+    screen.call("_sync_actor_positions")
+    screen.call("_open_player_building",SectMapPresentation.DEST_FORGE)
+    for i in range(6):
+        await process_frame
+    if not await _capture(out.path_join("completed_management.png")):
+        return false
+    var proof: FileAccess=FileAccess.open(out.path_join("forge_b2_cycle_receipt.json"),FileAccess.WRITE)
+    if proof==null:
+        return _fail("Forge B2 cycle receipt missing.")
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
+    proof.close()
+    print("FORGE B2 REAL STATION CYCLE PASS")
     return true
 
 func _capture_mining_living(out: String,state: SimulationState,source: String) -> bool:

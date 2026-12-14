@@ -3712,6 +3712,16 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
             sect_draw_view_initialized=false
             queue_redraw()
         return
+    if imperial_space.forge_b2.active:
+        var forge_draw: Dictionary={}
+        var common_depth: float=-INF
+        for art: Dictionary in draw_rows:
+            if str(art["feature"])=="forge":
+                forge_draw=art
+            elif str(art["feature"])=="common_manufacturing":
+                common_depth=float(art["depth"])
+        if not forge_draw.is_empty() and is_finite(common_depth):
+            forge_draw["draw_depth"]=maxf(float(forge_draw["depth"]),common_depth+.05)
     draw_rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
         var da := float(a.get("draw_depth",a["depth"]))
         var db := float(b.get("draw_depth",b["depth"]))
@@ -3973,9 +3983,14 @@ func native_pick_world(point: Vector2) -> Dictionary:
     for i in range(imperial_native_rows.size()-1,-1,-1):
         var row: Dictionary=imperial_native_rows[i]
         var rect: Rect2=row["native_rect"]
+        var forge_open: bool=imperial_space.forge_b2.active and imperial_space.forge_b2.roof_open and str(row.get("destination",""))=="forge"
+        if forge_open:
+            rect=imperial_space.forge_b2.art["open"]["rect"]
         if not rect.has_point(point):
             continue
         var path := field_v9.field_path() if field_v9.active and bool(row.get("field_v9",false)) else str(row["native_path"])
+        if forge_open:
+            path=str(imperial_space.forge_b2.art["open"]["path"])
         if not imperial_native_pick_masks.has(path):
             var tex := _native_texture(path)
             if tex==null:
@@ -4113,7 +4128,9 @@ func _draw_native_view() -> void:
         draw_mesh(imperial_annex_road,master_art.material_texture("paving"))
     var visible_art := 0
     var missing_art := 0
-    for art: Dictionary in imperial_native_draw_rows:
+    for original_art: Dictionary in imperial_native_draw_rows:
+        var forge_open: bool=imperial_space.forge_b2.active and imperial_space.forge_b2.roof_open and str(original_art.get("feature",""))=="forge"
+        var art: Dictionary=imperial_space.forge_b2.layer(original_art,camera.zoom.x>=1.8) if forge_open else original_art
         var veg:=_draw_veg_r4(art,view)
         if veg!=0:
             if veg==2:
@@ -4126,7 +4143,7 @@ func _draw_native_view() -> void:
             continue
         var v9:=field_v9.active and bool(art.get("field_v9",false))
         var path := field_v9.field_path() if v9 else str(art["path"])
-        var tex := _native_texture(path) if v9 else _env_r1_texture(path)
+        var tex := _native_texture(path) if v9 or forge_open else _env_r1_texture(path)
         if tex!=null:
             if art.has("draw_region"):
                 var source_region: Rect2=art["draw_region"]

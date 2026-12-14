@@ -1774,7 +1774,7 @@ func _forge_room_sync() -> void:
         caption.hide()
     var room: Control=building_operation_panel.get_node_or_null("ForgeLivingRoom") as Control
     if room!=null:
-        room.call("sync_site",state,site,iso_world.imperial_living_bindings if _native_map_active() else {})
+        room.call("sync_site",state,site,iso_world.imperial_living_bindings if _native_map_active() else {},iso_world.imperial_space.forge_b2.room_art() if _native_map_active() else {})
 
 func _forge_open_room() -> void:
     if selected_building!=SectMapPresentation.DEST_FORGE or not _building_operation_is_open():
@@ -1787,7 +1787,7 @@ func _forge_open_room() -> void:
     room.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     room.back_requested.connect(_forge_close_room)
     room.map_requested.connect(_forge_focus_worker)
-    room.sync_site(state,site,iso_world.imperial_living_bindings if _native_map_active() else {})
+    room.sync_site(state,site,iso_world.imperial_living_bindings if _native_map_active() else {},iso_world.imperial_space.forge_b2.room_art() if _native_map_active() else {})
 
 func _forge_close_room() -> void:
     if building_operation_panel==null:
@@ -1807,6 +1807,9 @@ func _forge_focus_worker(worker_id: String) -> void:
         return
     var foot: Vector2=target["world"]
     _close_building_operation_panel(true)
+    if bool(target.get("forge_b2",false)):
+        iso_world.imperial_space.forge_b2.roof_open=true
+        iso_world.queue_redraw()
     _set_focus_target(foot,&"disciple",StringName(worker_id),worker.display_name,false)
     native_close_ids.assign([worker_id])
     native_close_kind="forge_work"

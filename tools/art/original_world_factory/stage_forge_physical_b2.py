@@ -46,6 +46,7 @@ def main():
         assert len(row["native_rect"])==4 and all(math.isfinite(v) for v in row["native_rect"])
     out=a.native/"forge_b2";out.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(rp,out/"manifest.json")
+    (out/"pin.json").write_text(json.dumps({"receipt_sha256":a.receipt_sha,"schema":"tmb.forge.physical.b2.pin.v1"}),encoding="utf-8")
     for k in ("open","detail"):
         row=r["layers"][k];shutil.copyfile(a.source/row["file"],out/row["file"])
     print("FORGE_B2 EXACT SOURCE STAGED; 5 STATIONS / 15 SAMPLED ROUTES; NOT NATIVE ACCEPTANCE")

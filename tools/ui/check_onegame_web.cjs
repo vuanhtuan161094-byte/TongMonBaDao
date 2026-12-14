@@ -329,6 +329,10 @@ function disciplePanelDelta(a,b){
        // Still require a real visible marker and physical far=true profile pick.
        result.native_disciple_unavailable_after_hall=proof;
        result.native_disciple_scope='fresh_isolated_after_zero_eligible';
+       // CI466: the old software-rendered context continued drawing during
+       // isolated boot and timed out the screenshot. Its evidence is already
+       // saved; close it before opening the next QA context, not its Save.
+       await page.context().close();
        pickPage=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
        pickPage.on('console',observeConsole);
        pickPage.on('pageerror',e=>result.faults.push(String(e)));

@@ -138,9 +138,9 @@ for i in range(len(sections)-1):
     faces += [(j,k,k+2,j+2),(j+1,j+3,k+3,k+1),(j,j+1,k+1,k),(j+2,k+2,k+3,j+3)]
 ramp=mesh("entry stone ramp",verts,faces,stone)
 # Correct outward normals for the closed manifold.
-bpy.context.view_layer.objects.active=ramp;ramp.select_set(True)
-bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode="OBJECT")
-ramp.select_set(False);walks.add(ramp.name)
+import bmesh
+bm=bmesh.new();bm.from_mesh(ramp.data);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(ramp.data);bm.free()
+walks.add(ramp.name)
 
 def table(prefix,x,y,w=1.75,d=.72,h=.72):
     for dx in (-w*.40,w*.40):
@@ -251,6 +251,7 @@ for row in stations:
 def sample_route(id,points):
     sampled=[];holds=[];prev=None
     for a,b in zip(points,points[1:]):
+        if math.dist(a,b)<1e-8:continue
         n=max(1,math.ceil(math.dist(a,b)/STEP))
         for i in range(n+1):
             if sampled and i==0:continue

@@ -54,6 +54,8 @@ on:
       - 'tools/art/original_world_factory/render_mining_architecture_r2.py'
       - 'tools/art/original_world_factory/stage_mining_r61_and_verify_connection.py'
       - 'tools/art/original_world_factory/stage_mining_r61_runtime.py'
+      - 'tools/art/original_world_factory/render_forge_physical_b2.py'
+      - 'tools/art/original_world_factory/stage_forge_physical_b2.py'
       - 'tools/art/original_world_factory/package_forge_review.py'
       - 'tools/art/original_world_factory/prepare_native_masterplan.py'
       - 'tools/art/original_world_factory/render_native_masterplan.py'
@@ -1012,6 +1014,127 @@ jobs:
         with:
           name: imperial-living-world-${{ github.sha }}
           path: ${{ runner.temp }}/imperial-living-world/
+          if-no-files-found: warn
+          retention-days: 14
+
+
+  imperial_forge_b2:
+    name: Living Forge B2 / physical source and actual native station cycle
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[forge-physical]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install official Ubuntu Blender and native capture dependencies
+        run: |
+          set -euo pipefail
+          ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ ! -s "$ubuntu_sources" ]]; then ubuntu_sources=/etc/apt/sources.list; fi
+          test -s "$ubuntu_sources"
+          apt_source_opts=(-o "Dir::Etc::sourcelist=$ubuntu_sources" -o "Dir::Etc::sourceparts=-")
+          sudo apt-get "${apt_source_opts[@]}" -o Acquire::Retries=3 update -qq
+          sudo apt-get "${apt_source_opts[@]}" -o Acquire::Retries=3 install -y blender python3-pil xvfb xauth libgl1-mesa-dri libgl1 ffmpeg
+          blender --version
+          python3 -m py_compile tools/art/original_world_factory/render_forge_physical_b2.py tools/art/original_world_factory/stage_forge_physical_b2.py
+      - name: Retrieve immutable CI272 Imperial Blender source
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
+          run-id: 47763750605
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/forge-r1
+      - name: Retrieve exact CI285 living geometry registration
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
+          run-id: 47791142987
+          github-token: ${{ github.token }}
+          path: godot/art/map01/imperial_native/living
+      - name: Retrieve exact CI291 route proof
+        uses: actions/download-artifact@v4
+        with:
+          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
+          run-id: 47868804332
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/forge-ci291
+      - name: Author and render exact B2 workshop, validate 5 stations and 15 routes
+        id: forge_geometry
+        run: |
+          set -euo pipefail
+          blender -b "$RUNNER_TEMP/forge-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_forge_physical_b2.py -- godot/art/map01/imperial_native/living "$RUNNER_TEMP/forge-ci291/imperial-evaluated-routes.json" "$RUNNER_TEMP/forge-b2-source"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forge-b2-physical-source-${{ github.sha }}
+          path: ${{ runner.temp }}/forge-b2-source/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Install pinned Godot
+        run: bash tools/qa/install_godot_linux.sh
+      - name: Retrieve exact CI282 native source
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: godot/art/map01/imperial_native
+      - name: Retrieve exact CI282 closed runtime modules
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: godot/art/map01/imperial
+      - name: Retrieve locked CI450 mining source
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-mining-architecture-2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4
+          run-id: 49199738549
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/forge-ci450
+      - name: Stage exact B2 candidate beside locked Imperial and mining
+        run: |
+          set -euo pipefail
+          NATIVE=godot/art/map01/imperial_native
+          cp "$RUNNER_TEMP/forge-ci291/imperial-evaluated-routes.json" "$NATIVE/living/evaluated_routes.json"
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$NATIVE" --verify --native-world
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial --verify
+          /usr/bin/python3 tools/art/original_world_factory/stage_mining_r61_runtime.py --source "$RUNNER_TEMP/forge-ci450" --native "$NATIVE"
+          RECEIPT_SHA=$(sha256sum "$RUNNER_TEMP/forge-b2-source/forge_physical_receipt.json" | cut -d' ' -f1)
+          /usr/bin/python3 tools/art/original_world_factory/stage_forge_physical_b2.py --source "$RUNNER_TEMP/forge-b2-source" --native "$NATIVE" --receipt-sha "$RECEIPT_SHA"
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+      - name: Use original SAFE02 admission and settlement authority
+        env:
+          TMB_FORGE_VISUAL_DIR: ${{ runner.temp }}/forge-b2-snapshots
+          XDG_DATA_HOME: ${{ runner.temp }}/forge-b2-transaction-data
+        run: |
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
+      - name: Actual B2 Godot room, roof and station-to-station cycle
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/forge-b2-native"
+          mkdir -p "$OUT"
+          test -s "$RUNNER_TEMP/forge-b2-snapshots/material.json"
+          DATA="$(mktemp -d "$RUNNER_TEMP/forge-b2-gui.XXXXXX")"
+          XDG_DATA_HOME="$DATA" TMB_FORGE_PHYSICAL=1 TMB_FORGE_VISUAL_SOURCE="$RUNNER_TEMP/forge-b2-snapshots/material.json" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 180s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
+          test -s "$OUT/forge_b2_cycle_receipt.json"
+          for leg in walk_study walk_anvil; do
+            test -s "$OUT/${leg}_01.png"
+            test -s "$OUT/${leg}_02.png"
+            ffmpeg -hide_banner -loglevel error -framerate 3 -start_number 1 -i "$OUT/${leg}_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/${leg}_sampled.mp4"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forge-b2-native-${{ github.sha }}
+          path: ${{ runner.temp }}/forge-b2-native/
           if-no-files-found: warn
           retention-days: 14
 

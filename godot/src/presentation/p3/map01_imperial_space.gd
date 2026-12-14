@@ -42,6 +42,7 @@ var native_route_paths: Dictionary = {}
 var native_motion_routes: Dictionary = {}
 var living_motion_roles: Dictionary = {}
 const MINE_CONTACT = preload("res://src/presentation/uiux/mining_contact_art.gd")
+var forge_b2 := preload("res://src/presentation/p3/map01_forge_b2.gd").new()
 var mining_r61_active := false
 var mining_r61_feature: Dictionary = {}
 const MINING_R61_MANIFEST := "27fce9af0b7e7b19d377bdc6185902097ca27a02c979aff0b9d1da04ddcca469"
@@ -477,6 +478,7 @@ func audit_translation(houses: Array[Dictionary]) -> Dictionary:
 # The existing native-space core owns source coordinates. These are exact
 # CI278 source slots, not forty runtime actors or a second scheduler.
 func load_living_source(root: String) -> bool:
+    forge_b2.reset()
     mining_r61_active = false
     mining_r61_feature.clear()
     living_source_ready = false
@@ -541,6 +543,9 @@ func load_living_source(root: String) -> bool:
             mining_r61_active = _install_mining_r61(mine_root)
             if not mining_r61_active:
                 push_warning("CI450 sidecar rejected; original mine retained")
+        var forge_root: String=root.get_base_dir().path_join("forge_b2")
+        if FileAccess.file_exists(forge_root.path_join("manifest.json")) and not forge_b2.load_pack(forge_root,self):
+            push_warning("Forge B2 source rejected; existing exterior retained")
     return true
 
 func _install_mining_r61(root: String) -> bool:
@@ -728,6 +733,7 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
             "binding":"SOURCE_SLOT_CANDIDATE","shared_forge":role == "artifact"}
         if role=="mining" and mining_r61_active:
             living_targets[str(key)].merge({"mining_r61":true,"station":slot["station"],"ore_appearance":slot["ore_appearance"],"facing":slot["facing"],"contact_world":slot["contact_world"],"contact_xyz":slot["contact_xyz"],"contact_mesh":slot["contact_mesh"],"contact_triangle":slot["contact_triangle"]},true)
+    forge_b2.bind(state,jobs,living_targets,living_holds)
     return living_targets
 
 # Preserve occupied source slots through real phase transitions. Allocate

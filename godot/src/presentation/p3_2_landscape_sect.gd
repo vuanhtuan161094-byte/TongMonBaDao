@@ -186,6 +186,7 @@ var _field_v3_receipt_count:=-1
 var _field_v3_receipt_tick:=-1
 var _field_v3_receipt_totals: Dictionary={}
 var field_v9_roof_button: Button
+var forge_b2_roof_button: Button
 var native_close_button: Button
 var native_follow_button: Button
 var native_follow_id := ""
@@ -854,6 +855,18 @@ func _build_camera_controls() -> void:
     native_follow_button.visible=_native_map_active()
     native_follow_button.pressed.connect(_toggle_native_follow)
     panel.add_child(native_follow_button)
+    forge_b2_roof_button=Button.new()
+    forge_b2_roof_button.name="ForgeB2RoofToggle"
+    forge_b2_roof_button.position=Vector2(8,346)
+    forge_b2_roof_button.size=Vector2(44,40)
+    forge_b2_roof_button.text="Mái\nxưởng"
+    forge_b2_roof_button.add_theme_font_size_override("font_size",11)
+    forge_b2_roof_button.tooltip_text="Mở / đóng mái Luyện Khí Điện và xem các trạm vật lý."
+    forge_b2_roof_button.visible=_native_map_active() and iso_world.imperial_space.forge_b2.active
+    forge_b2_roof_button.pressed.connect(_toggle_forge_b2_roof)
+    panel.add_child(forge_b2_roof_button)
+    if forge_b2_roof_button.visible:
+        panel.size.y=390
 
     focus_readout = Label.new()
     focus_readout.text = ""
@@ -1196,6 +1209,21 @@ func _apply_camera(zoom: float, position: Vector2, animate: bool) -> void:
     _refresh_world_actor_visibility()
     _refresh_zoom_readout()
 
+func _toggle_forge_b2_roof() -> void:
+    _stop_native_follow()
+    if not _native_map_active() or not iso_world.imperial_space.forge_b2.active:
+        return
+    var pack=iso_world.imperial_space.forge_b2
+    pack.roof_open=not pack.roof_open
+    native_close_ids.clear()
+    native_close_kind="forge"
+    var rect: Rect2=pack.art["open"]["rect"]
+    var center: Vector2=rect.get_center()
+    _apply_camera(1.2,SectMapCamera.VIEW_RECT.get_center()-center*1.2,true)
+    iso_world.queue_redraw()
+    _sync_actor_positions()
+    _refresh_map_worksite_cue_transforms()
+
 func _toggle_field_v9_roof() -> void:
     _stop_native_follow()
     if not _native_map_active() or not iso_world.field_v9.active:
@@ -1403,7 +1431,7 @@ func _native_actor_display_factor(key: String,zoom: float) -> float:
         # Close indoor anchors were previously accepted; don't move them
         # or let a much wider silhouette dominate its neighboring actor.
         limit=1.35 if bool(iso_world.field_v9.actors[key].get("inside",false)) else 1.65
-    elif bool(iso_world.imperial_living_bindings.get(key,{}).get("mining_r61",false)):
+    elif bool(iso_world.imperial_living_bindings.get(key,{}).get("mining_r61",false)) or bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false)):
         limit=1.0
     return lerpf(1.0,limit,smoothstep(0.22,0.46,zoom))
 
@@ -1418,6 +1446,11 @@ func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
         field_v9_roof_button.visible=field_v9_active
         if field_v9_active:
             field_v9_roof_button.text="Đóng\nmái" if iso_world.field_v9.roof_open else "Mở\nmái"
+    if forge_b2_roof_button!=null:
+        forge_b2_roof_button.visible=_native_map_active() and iso_world.imperial_space.forge_b2.active
+        if forge_b2_roof_button.visible:
+            forge_b2_roof_button.text="Đóng\nxưởng" if iso_world.imperial_space.forge_b2.roof_open else "Mở\nxưởng"
+            camera_controls_panel.size.y=390
     if native_close_button!=null:
         native_close_button.visible=_native_map_active()
     if native_follow_button!=null:
@@ -1437,6 +1470,9 @@ func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
         if not actor_virtual_positions.has(key):
             continue
         if field_v9_active and not iso_world.field_v9.actor_visible(key):
+            roof_hidden_count+=1
+            continue
+        if _native_map_active() and iso_world.imperial_space.forge_b2.active and not iso_world.imperial_space.forge_b2.roof_open and bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false)):
             roof_hidden_count+=1
             continue
         var disciple: DiscipleState = state.disciples[disciple_id]
@@ -3811,7 +3847,12 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         # Do not show stationary work while the existing actor tween is walking.
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
         if bool(row["moving"]) and str(row.get("mode","")) == "work":
-            row["mode"] = "move"
+            # AT13 forging has no authored walk atlas. Restore the original
+            # modular disciple walk instead of sliding an idle smith sprite.
+            if _native_map_active() and bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false)):
+                row={}
+            else:
+                row["mode"] = "move"
     if _native_map_active():
         var scale_now:=maxf(map_layer.get_global_transform().x.length(),0.001)
         # Hysteresis prevents flicker on the zoom threshold. At 5/12% the
@@ -15454,6 +15495,14 @@ func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: Str
     var target: Dictionary=iso_world.imperial_living_bindings.get(key,{})
     if str(job.get("mode",""))=="work" and not target.is_empty():
         imperial_actor_valid[key]=true
+        if bool(target.get("forge_b2",false)):
+            var actor: Control=actor_nodes.get(key) as Control
+            if actor!=null and is_instance_valid(actor):
+                var from_point: Vector2=actor.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+                var forge_motion: Dictionary=iso_world.imperial_space.forge_b2.motion_to(from_point,str(target["station"]),iso_world.imperial_space)
+                if not forge_motion.is_empty():
+                    imperial_actor_motion[key]=forge_motion
+            return Vector2(target["world"])
         var cursor: Dictionary=imperial_actor_cursor.get(key,{})
         var role:=str(target.get("profession",""))
         var route_id: String="%s:%d"%[role,int(target.get("source_slot",-1))]

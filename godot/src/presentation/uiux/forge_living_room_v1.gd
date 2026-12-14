@@ -10,6 +10,9 @@ const WORKER=preload("res://src/presentation/p3/at13_worker_visual.gd")
 const ITEM=preload("res://src/presentation/uiux/sect_item_visual_v1.gd")
 const SKIN=preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const ART_PATH="res://art/uiux/premium/forge_scene.webp"
+const PHYSICAL_CANVAS=preload("res://src/presentation/uiux/forge_physical_canvas_b2.gd")
+var physical_canvas: Control
+var art_caption: Label
 const KIND_NAMES={"research":"Nghiên cứu bản vẽ","learn":"Học bản vẽ","rare_learn":"Học bản vẽ hiếm","v3_refine_material":"Tinh luyện vật liệu","v3_field_tool":"Chế công cụ","craft":"Rèn trang bị","enhance":"Cường hóa","enhance_crystal":"Luyện Huyền Tinh","enhance_ward":"Chế Hộ Luyện Phù","promote":"Tấn phẩm","ascend":"Thăng cấp","transfer":"Chuyển cường hóa","reroll":"Tẩy luyện","refine":"Tinh chỉnh","inscribe":"Khắc phù"}
 
 var header: Label
@@ -115,8 +118,14 @@ func _ready() -> void:
         artwork.texture=load(ART_PATH) as Texture2D
     add_child(artwork)
     _at(artwork,Vector2(26,84),Vector2(724,532))
-    var caption: Label=_label(self,"Không gian xưởng minh họa · vị trí vật lý đang kiểm chứng",14,Color("d7c5a0"))
-    _at(caption,Vector2(28,626),Vector2(716,44))
+    physical_canvas=PHYSICAL_CANVAS.new()
+    physical_canvas.name="ForgePhysicalCanvas"
+    physical_canvas.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    add_child(physical_canvas)
+    _at(physical_canvas,Vector2(26,84),Vector2(724,532))
+    physical_canvas.hide()
+    art_caption=_label(self,"Không gian xưởng minh họa · vị trí vật lý đang kiểm chứng",14,Color("d7c5a0"))
+    _at(art_caption,Vector2(28,626),Vector2(716,44))
     var title: Label=_label(self,"ĐƠN HÀNG THẬT",19,Color("f5e8c6"))
     _at(title,Vector2(770,76),Vector2(476,32))
     var scroll:=ScrollContainer.new()
@@ -133,7 +142,7 @@ func _ready() -> void:
 func _request_map(id: String) -> void:
     map_requested.emit(id)
 
-func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary) -> void:
+func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,physical: Dictionary={}) -> void:
     if cards==null:
         return
     var rows: Array[Dictionary]=rows_for(state,site)
@@ -143,6 +152,10 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary) 
             active_count+=1
         var binding: Dictionary=bindings.get(str(row["worker_id"]),{})
         row["map_available"]=bool(row["active"]) and str(binding.get("job_id",""))==str(row["job_id"]) and str(binding.get("building_id",""))==str(row["building_id"]) and binding.has("world")
+    physical_canvas.call("configure",physical,bindings,rows)
+    var image: TextureRect=get_node("ForgeRoomIllustration") as TextureRect
+    image.visible=not physical_canvas.visible
+    art_caption.text="Nội thất vật lý B2 · thợ tại trạm theo đơn hàng thật" if physical_canvas.visible else "Không gian xưởng minh họa · vị trí vật lý đang kiểm chứng"
     header.text="LUYỆN KHÍ ĐIỆN  ·  Lv%d  ·  %d đang làm / %d đơn"%[site.level if site!=null else 0,active_count,rows.size()]
     var next_signature: String=JSON.stringify(rows)
     if next_signature==signature:
@@ -218,10 +231,12 @@ func _process(delta: float) -> void:
         return
     elapsed=fmod(elapsed,0.14)
     preview_frame=(preview_frame+1)%8
+    if physical_canvas!=null:
+        physical_canvas.call("set_frame",preview_frame)
     for row in animated:
         var atlas: AtlasTexture=row["atlas"]
         var frame: int=(preview_frame+int(row["offset"]))%8
         atlas.region=Rect2(Vector2(float(frame%4)*256.0,float(floori(float(frame)/4.0))*256.0),Vector2(256,256))
 
 func evidence() -> Dictionary:
-    return {"rows":visible_rows.duplicate(true),"animated_count":animated.size(),"preview_frame":preview_frame,"physical_interior":false,"art":"existing illustrative forge_scene"}
+    return {"rows":visible_rows.duplicate(true),"animated_count":animated.size(),"preview_frame":preview_frame,"physical_interior":physical_canvas!=null and physical_canvas.visible,"physical_actor_count":physical_canvas.get("people").size() if physical_canvas!=null and physical_canvas.visible else 0,"art":"exact B2 source" if physical_canvas!=null and physical_canvas.visible else "existing illustrative forge_scene"}
