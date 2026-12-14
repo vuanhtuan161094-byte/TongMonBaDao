@@ -745,17 +745,21 @@ func _pvf04_fixture(profile: Dictionary, skill: Dictionary) -> Dictionary:
     if caster["stats"] != leader["stats"]:
         return {}
     caster["hp"] = float(caster["max_hp"])*0.3
+    # Fixture starts below the candidate threshold; only a real positive
+    # native damage packet may latch the phase. No direct observe call.
+    var loss: float = battle._deal_direct(battle.actors["hunter_0"],caster,0.001,"basic",false,"",false)
+    if loss <= 0.0 or float(caster["hp"]) <= 0.0:
+        push_error("PVF04 actual phase damage "+id)
+        return {}
     if str(profile["kind"]) == "named_boss":
-        ranked.observe_damage(battle,caster,float(caster["max_hp"]))
         if int(caster["v63_boss_phase"]) != 3:
             return {}
-    else:
-        ranked.observe_damage(battle,caster,float(caster["max_hp"]))
-        if not bool(caster["pvf04_phase_pending"]):
-            return {}
+    elif not bool(caster["pvf04_phase_pending"]):
+        return {}
     for actor in battle.actors.values():
         actor["next_basic"] = 90.0
         actor["next_skill"] = 90.0
+    caster["next_skill"] = 0.0
     # Actual ready/legal target including the fixture's self, injured ally,
     # and explicit cleanse test stimulus. This is not a manufactured skill.
     if str(skill["effect"]) == "cleanse":
@@ -800,13 +804,18 @@ func _pvf04_ranked_test() -> bool:
             var battle: MapBattleV2 = fixture["battle"]
             var id := str(fixture["caster_id"])
             var caster: Dictionary = battle.actors[id]
-            var target: Dictionary = battle.actors[str(fixture["target_id"])]
             var ally: Dictionary = battle.actors[str(fixture["ally_id"])]
             var hp_before := float(caster["hp"])
             var ally_before := float(ally["hp"])
             var defender_hp := float(battle.actors["hunter_0"]["hp"])
             var skill_id := str(spec["id"])
-            if not ranked.begin_action(battle,caster,target,spec) or battle.pending_casts.size() != 1:
+            # All other authored skills temporarily on cooldown; the
+            # selected skill must be committed by the actual AI step.
+            for action_id in profile["actions"]:
+                if str(action_id) != skill_id:
+                    caster["pvf04_ready"][action_id] = 90.0
+            if not bool(battle.step().get("ok",false)) or battle.pending_casts.size() != 1 or str(battle.pending_casts[0].get("skill_id","")) != skill_id:
+                push_error("PVF04 AI admission "+skill_id)
                 return false
             var saved := MapBattleSnapshotV2.save(battle)
             var restored := MapBattleSnapshotV2.load(saved)
@@ -814,12 +823,7 @@ func _pvf04_ranked_test() -> bool:
                 push_error("PVF04 snapshot "+skill_id+" "+str(restored.get("reason","")))
                 return false
             var replay: MapBattleV2 = restored["battle"]
-            # Freeze the other ranked action(s) without touching production
-            # cooldowns. Release must go through the native battle step.
-            for action_id in profile["actions"]:
-                if str(action_id) != skill_id:
-                    caster["pvf04_ready"][action_id] = 90.0
-                    replay.actors[id]["pvf04_ready"][action_id] = 90.0
+            # The saved timers and chosen pending action must replay.
             for i in range(40):
                 if battle.pending_casts.is_empty():
                     break
@@ -861,11 +865,67 @@ func _pvf04_ranked_test() -> bool:
                         if float(ally.get("pvf01_effects",{}).get("attack_buff",{}).get("amount",0.0)) <= 0.0:
                             return false
             if int(spec.get("break_points",0)) > 0:
+                if not _pvf04_break_test(profile,spec):
+                    push_error("PVF04 break pressure "+skill_id)
+                    return false
                 protected_actions += 1
             actions += 1
             scheduled_packets += releases
             replays += 1
     if profiles != 34 or leader_count != 25 or boss_count != 9 or actions != 88:
         return false
-    print("PVF04_RANKED_ACTIONS_PASS "+JSON.stringify({"profiles":profiles,"leaders":leader_count,"named_bosses":boss_count,"actions":actions,"scheduled_packets":scheduled_packets,"snapshot_replays":replays,"protected_windups":protected_actions,"utility_actions":utility_actions,"earned_progression":false,"fixture_only":true}))
+    print("PVF04_RANKED_ACTIONS_PASS "+JSON.stringify({"profiles":profiles,"leaders":leader_count,"named_bosses":boss_count,"actions":actions,"scheduled_packets":scheduled_packets,"snapshot_replays":replays,"protected_windups":protected_actions,"break_cancel_replays":protected_actions,"native_ai_commits":actions,"native_damage_phase_latches":actions,"utility_actions":utility_actions,"earned_progression":false,"fixture_only":true}))
     return true
+
+
+# Actual normalized status producer -> _event -> ranked pending cast. This
+# isolates the protected-window contract, NOT a full earned-school build.
+func _pvf04_break_test(profile: Dictionary, skill: Dictionary) -> bool:
+    var pvf = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+    var fixture := _pvf04_fixture(profile,skill)
+    if fixture.is_empty():
+        return false
+    var battle: MapBattleV2 = fixture["battle"]
+    var id := str(fixture["caster_id"])
+    var skill_id := str(skill["id"])
+    var boss: Dictionary = battle.actors[id]
+    for action_id in profile["actions"]:
+        if str(action_id) != skill_id:
+            boss["pvf04_ready"][action_id] = 90.0
+    if not bool(battle.step().get("ok",false)) or battle.pending_casts.size() != 1 or str(battle.pending_casts[0].get("skill_id","")) != skill_id:
+        return false
+    var cast: Dictionary = battle.pending_casts[0]
+    var hunter: Dictionary = battle.actors["hunter_0"]
+    hunter["stats"]["effect_hit"] = 2.0
+    var pulse := {"id":"fixture.control","amount":0.2,"duration":2.0,"chance":1.0,"element":"water","pvf04_root":"fixture/root0"}
+    pvf.apply_effect(battle,hunter,boss,pulse,"slow")
+    pvf.apply_effect(battle,hunter,boss,pulse,"slow")
+    if int(cast["break_score"]) != 10:
+        return false
+    pulse["amount"] = 0.0
+    pvf.apply_effect(battle,hunter,boss,pulse,"root")
+    if int(cast["break_score"]) != 25:
+        return false
+    # Unproven and non-control roots must not accrue pressure.
+    battle._event("hit",{"caster":"hunter_0","target":id,"cast_id":"fixture/no_control","damage":1.0})
+    battle._event("status_applied",{"caster":"hunter_0","target":id,"status":"stun"})
+    if int(cast["break_score"]) != 25:
+        return false
+    var required := int(skill["break_points"])
+    for i in range(1,ceili(float(required)/25.0)):
+        pulse["pvf04_root"] = "fixture/root%d"%i
+        pvf.apply_effect(battle,hunter,boss,pulse,"root")
+    if not bool(cast["cancelled"]) or int(cast["break_score"]) != required or int(cast["break_roots"].size()) != ceili(float(required)/25.0):
+        return false
+    var restored := MapBattleSnapshotV2.load(MapBattleSnapshotV2.save(battle))
+    if not bool(restored.get("ok",false)):
+        push_error("PVF04 break snapshot "+skill_id+" "+str(restored.get("reason","")))
+        return false
+    var replay: MapBattleV2 = restored["battle"]
+    if not bool(battle.step().get("ok",false)) or not bool(replay.step().get("ok",false)):
+        return false
+    if not battle.pending_casts.is_empty() or not replay.pending_casts.is_empty():
+        return false
+    if _pvf03_event_count(battle,"skill_release",skill_id) != 0 or _pvf03_event_count(replay,"skill_release",skill_id) != 0 or _pvf03_event_count(battle,"skill_cancel",skill_id) != 1 or _pvf03_event_count(replay,"skill_cancel",skill_id) != 1:
+        return false
+    return float(boss["pvf04_stagger_until"]) > battle.now and is_equal_approx(float(boss["pvf04_stagger_until"]),float(replay.actors[id]["pvf04_stagger_until"]))

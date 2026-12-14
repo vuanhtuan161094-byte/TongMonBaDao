@@ -29,7 +29,7 @@ static func bind(actor: Dictionary, recovery: Dictionary = {}) -> bool:
     var p: Dictionary = registry().get(id,{})
     if p.is_empty() or str(actor.get("side","")) != "monster" or str(actor.get("tier","")) != "boss" or str(actor.get("species_id","")) != str(p["species"]):
         return false
-    var old_once: Dictionary = recovery.get("pvf04_once",{})
+    var old_once = recovery.get("pvf04_once",{})
     if not valid_once(old_once,p):
         return false
     actor["pvf04_version"] = 1
@@ -188,7 +188,7 @@ static func legal_target(battle, caster: Dictionary, spec: Dictionary) -> Dictio
     return caster if kind == "self_circle" else select_target(battle,caster,spec,candidates)
 
 static func try_begin(battle, caster: Dictionary) -> bool:
-    if not enabled(caster) or PVF.blocked(caster,"silence",battle.now) or battle.now < float(caster.get("pvf04_stagger_until",-1.0)):
+    if not enabled(caster) or PVF.blocked(caster,"silence",battle.now) or battle.now < float(caster.get("pvf04_stagger_until",-1.0)) or battle.now < float(caster.get("next_skill",0.0)):
         return false
     var p := definition(caster)
     var phase := int(caster.get("v63_boss_phase",1))
@@ -305,10 +305,13 @@ static func observe_control(battle, kind: String, payload: Dictionary) -> void:
                 cast["cancelled"] = true
             continue
         var root := str(payload.get("cast_id",""))
-        if root.is_empty() or cast["break_roots"].has(root):
+        # Same root contributes the strongest actually landed category,
+        # never one point award per child or repeated status.
+        var previous := int(cast["break_roots"].get(root,0))
+        if root.is_empty() or points <= previous:
             continue
         cast["break_roots"][root] = points
-        cast["break_score"] = int(cast["break_score"])+points
+        cast["break_score"] = int(cast["break_score"])+points-previous
         battle._event("boss_break_progress",{"caster":target["id"],"cast_id":cast["cast_id"],"skill_id":spec["id"],"points":cast["break_score"],"required":need})
         if int(cast["break_score"]) >= need:
             cast["cancelled"] = true
