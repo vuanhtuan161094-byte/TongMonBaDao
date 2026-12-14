@@ -1,0 +1,61 @@
+name: VFX CC0 source sampling
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths: ['.github/workflows/vfx-cc0-source-sampling.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download bounded CC0 source samples
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          cat > SOURCES.txt <<'EOF'
+          Review-only samples; no import into production.
+          Poly Haven / Rob Tuytel / Rocks Ground 01 / CC0:
+          https://polyhaven.com/a/rocks_ground_01
+          https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rocks_ground_01/rocks_ground_01_diff_4k.jpg
+          Unity Labs Paris / Thomas Iche / free VFX image sequences and flipbooks / CC0:
+          https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks
+          https://unity3d.com/files/labs/downloads/vfx/assets01/WispySmoke02/WispySmoke02-flipbooks.zip
+          https://unity3d.com/files/labs/downloads/vfx/assets01/Explosion01-nofire/Explosion01-nofire-flipbooks.zip
+          EOF
+          fetch() {
+            local filename="$1" url="$2"
+            if curl --fail --location --silent --show-error --max-time 35 --max-filesize 60000000 "$url" -o "$filename.tmp"; then
+              mv "$filename.tmp" "$filename"
+              file "$filename" | tee -a FILE_TYPES.txt
+              sha256sum "$filename" | tee -a SHA256SUMS.txt
+            else
+              rm -f "$filename.tmp"
+              printf '%s: DOWNLOAD_FAILED\n' "$filename" >> FAILURES.txt
+            fi
+          }
+          fetch rocks_ground_01_diff_4k.jpg https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rocks_ground_01/rocks_ground_01_diff_4k.jpg &
+          fetch WispySmoke02-flipbooks.zip https://unity3d.com/files/labs/downloads/vfx/assets01/WispySmoke02/WispySmoke02-flipbooks.zip &
+          fetch Explosion01-nofire-flipbooks.zip https://unity3d.com/files/labs/downloads/vfx/assets01/Explosion01-nofire/Explosion01-nofire-flipbooks.zip &
+          wait
+          python - <<'PY'
+          import pathlib, zipfile
+          for f in pathlib.Path('.').glob('*.zip'):
+              if zipfile.is_zipfile(f):
+                  with zipfile.ZipFile(f) as z:
+                      with open(f.stem+'.inventory.txt','w') as out:
+                          for n in z.infolist():
+                              print(n.filename,n.file_size,file=out)
+              else:
+                  f.rename(f.with_suffix('.invalid'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vfx-cc0-review-source-${{ github.sha }}
+          path: ${{ runner.temp }}/source/
+          retention-days: 3
+          if-no-files-found: error
