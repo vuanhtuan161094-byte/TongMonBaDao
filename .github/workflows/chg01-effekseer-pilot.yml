@@ -1,5 +1,6 @@
 name: CHG01 Effekseer native authoring pilot
 on:
+  workflow_dispatch:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths: ['.github/workflows/chg01-effekseer-pilot.yml']
