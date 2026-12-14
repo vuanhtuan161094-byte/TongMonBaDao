@@ -150,3 +150,7 @@ Owner selects B at 27be5812, not exact approval; [F10 canonical R2 OPEN](../desi
 
 ### Owner 16:49 ICT — pause skill design, ten Kiếm Tu VFX source candidates
 Owner: “tạm dừng đã. làm vfx 10 skill của kiếm đã.” Twelve selected through F10, F11 OPEN parked. [Actual source batch10](../../source_art/vfx/sword_postreset_batch10/README.md) creates ten RGBA derivative candidate atlases from exact existing sources, 240 nonempty samples verified lossless/no edge alpha>3, not native art approval or implementation. F10 prioritized instead of P09; E deferred. Visual source review/rework required; G3.5+ and PvE/runtime HOLD. No gameplay/Save/CI/economy/main.
+
+
+## PVE-X scoped research reopening — owner 2026-12-14
+Owner explicitly selects C — TOTAL PVE REFOUNDATION, MB01–MB08, 94 profiles/CF02, quantitative design and game references, no LOCK change, runtime/merge/Codex Cloud. [Scoped R1 dossier](../design/TMB_PVE_X_MONSTER_BOSS_REFOUNDATION.md). Scope OWNER_AUTHORIZED_RESEARCH; MB-D01–08 and all specific mechanics OPEN. E03=A and effective non-combat LOCKs preserved; pre-reset Combat decisions historical. No automatic implementation granted.
