@@ -20,6 +20,7 @@ var cards: VBoxContainer
 var visible_rows: Array[Dictionary]=[]
 var animated: Array[Dictionary]=[]
 var signature: String=""
+var row_controls: Dictionary={}
 var preview_frame: int=0
 var elapsed: float=0.0
 
@@ -117,22 +118,22 @@ func _ready() -> void:
     if ResourceLoader.exists(ART_PATH,"Texture2D"):
         artwork.texture=load(ART_PATH) as Texture2D
     add_child(artwork)
-    _at(artwork,Vector2(26,84),Vector2(724,532))
+    _at(artwork,Vector2(24,84),Vector2(834,532))
     physical_canvas=PHYSICAL_CANVAS.new()
     physical_canvas.name="ForgePhysicalCanvas"
     physical_canvas.mouse_filter=Control.MOUSE_FILTER_IGNORE
     add_child(physical_canvas)
-    _at(physical_canvas,Vector2(26,84),Vector2(724,532))
+    _at(physical_canvas,Vector2(24,84),Vector2(834,532))
     physical_canvas.hide()
     art_caption=_label(self,"Không gian xưởng minh họa · vị trí vật lý đang kiểm chứng",14,Color("d7c5a0"))
-    _at(art_caption,Vector2(28,626),Vector2(716,44))
-    var title: Label=_label(self,"ĐƠN HÀNG THẬT",19,Color("f5e8c6"))
-    _at(title,Vector2(770,76),Vector2(476,32))
+    _at(art_caption,Vector2(28,626),Vector2(824,44))
+    var title: Label=_label(self,"ĐỆ TỬ & ĐƠN",18,Color("f5e8c6"))
+    _at(title,Vector2(882,76),Vector2(370,32))
     var scroll:=ScrollContainer.new()
     scroll.name="ForgeOrdersScroll"
     scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
     add_child(scroll)
-    _at(scroll,Vector2(766,114),Vector2(488,552))
+    _at(scroll,Vector2(878,114),Vector2(376,552))
     cards=VBoxContainer.new()
     cards.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     cards.add_theme_constant_override("separation",8)
@@ -155,13 +156,20 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
     physical_canvas.call("configure",physical,bindings,rows)
     var image: TextureRect=get_node("ForgeRoomIllustration") as TextureRect
     image.visible=not physical_canvas.visible
-    art_caption.text="Nội thất vật lý B2 · thợ tại trạm theo đơn hàng thật" if physical_canvas.visible else "Không gian xưởng minh họa · vị trí vật lý đang kiểm chứng"
+    art_caption.text="Trạm làm việc · chọn đệ tử để theo dõi trên bản đồ" if physical_canvas.visible else "Minh họa xưởng · chưa có nội thất vật lý"
     header.text="LUYỆN KHÍ ĐIỆN  ·  Lv%d  ·  %d đang làm / %d đơn"%[site.level if site!=null else 0,active_count,rows.size()]
-    var next_signature: String=JSON.stringify(rows)
+    var shape: Array=[]
+    for row in rows:
+        shape.append([row["job_id"],row["worker_id"],row["activity"],row["active"],row["product"],row["operation"]])
+    var next_signature: String=JSON.stringify(shape)
+    visible_rows=rows
     if next_signature==signature:
+        for row in rows:
+            _refresh_card(row)
+        set_process(not animated.is_empty() or (physical_canvas.visible and active_count>0))
         return
     signature=next_signature
-    visible_rows=rows
+    row_controls.clear()
     animated.clear()
     for child in cards.get_children():
         cards.remove_child(child)
@@ -179,7 +187,7 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         panel.add_child(line)
         var preview:=TextureRect.new()
         preview.name="ForgeWorkerPreview"
-        preview.custom_minimum_size=Vector2(78,78)
+        preview.custom_minimum_size=Vector2(64,64)
         preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
         preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         preview.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -199,20 +207,20 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         line.add_child(content)
         var operation:=HBoxContainer.new()
         content.add_child(operation)
-        if bool(row["material"]):
-            var item_icon := TextureRect.new()
-            var painted: Texture2D = SKIN.item(StringName(row["template_id"]))
-            item_icon.texture = painted if painted!=null else SKIN.texture("resources/cargo")
-            item_icon.custom_minimum_size = Vector2(30,30)
-            item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-            item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-            item_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-            operation.add_child(item_icon)
+        var item_icon := TextureRect.new()
+        var painted: Texture2D = SKIN.item(StringName(row["template_id"]))
+        var fallback: String="resources/cargo" if bool(row["material"]) else ("resources/manual" if str(row["activity"])=="study" else "resources/sword")
+        item_icon.texture = painted if painted!=null else SKIN.texture(fallback)
+        item_icon.custom_minimum_size = Vector2(30,30)
+        item_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        item_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        operation.add_child(item_icon)
         var operation_text: Label=_label(operation,str(row["operation"]),16,Color("23443a"))
         operation_text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
         var product: Label=_label(content,str(row["product"]),14,Color("795722"))
         product.tooltip_text=product.text
-        _label(content,str(row["worker_name"])+" · "+str(row["status"]),14,Color("23443a"))
+        var status_label: Label=_label(content,str(row["worker_name"])+" · "+str(row["status"]),13,Color("23443a"))
         var progress:=ProgressBar.new()
         progress.max_value=100
         progress.value=float(row["progress"])*100.0
@@ -220,12 +228,12 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         progress.custom_minimum_size.y=8
         SKIN.skin_progress(progress)
         content.add_child(progress)
-        var details: Label=_label(content,"Vật tư đã giữ · xem chi tiết",12,Color("645638"))
+        var details: Label=_label(content,"Vật tư ⓘ",12,Color("645638"))
         details.tooltip_text=str(row["inputs"])
         details.mouse_filter=Control.MOUSE_FILTER_PASS
         var map_button:=Button.new()
         map_button.name="ForgeMap_"+str(row["worker_id"])
-        map_button.text="Xem thợ"
+        map_button.text="Theo dõi ›"
         map_button.icon=SKIN.glyph("map")
         map_button.expand_icon=true
         map_button.add_theme_constant_override("icon_max_width",24)
@@ -234,8 +242,27 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         map_button.pressed.connect(_request_map.bind(str(row["worker_id"])))
         SKIN.skin_navigation(map_button,false)
         content.add_child(map_button)
+        row_controls[str(row["job_id"])]={"panel":panel,"status":status_label,"progress":progress,"details":details,"map":map_button}
+        _refresh_card(row)
     # Study also animates in the physical room, without using a smithing atlas.
     set_process(not animated.is_empty() or (physical_canvas.visible and active_count>0))
+
+func _refresh_card(row: Dictionary) -> void:
+    var refs: Dictionary=row_controls.get(str(row["job_id"]),{})
+    if refs.is_empty():
+        return
+    var panel: PanelContainer=refs["panel"]
+    var status_label: Label=refs["status"]
+    var progress: ProgressBar=refs["progress"]
+    var details: Label=refs["details"]
+    var map_button: Button=refs["map"]
+    status_label.text=str(row["worker_name"])+" · "+str(row["status"])
+    status_label.add_theme_color_override("font_color",Color("a33d32") if not str(row["blocked_reason"]).is_empty() else Color("23443a"))
+    progress.value=float(row["progress"])*100.0
+    progress.tooltip_text="%d%% · %s"%[roundi(progress.value),str(row["status"])]
+    panel.tooltip_text=str(row["inputs"])+"\n"+str(row["blocked_reason"])+"\n"+str(row["job_id"])
+    details.tooltip_text=str(row["inputs"])
+    map_button.disabled=not bool(row["map_available"])
 
 func _process(delta: float) -> void:
     if not is_visible_in_tree() or (animated.is_empty() and (physical_canvas==null or not physical_canvas.visible)):

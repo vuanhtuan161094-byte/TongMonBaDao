@@ -1339,15 +1339,9 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     var pu_replay: Dictionary=screen.call("_map_worksite_deliveries")
     if not pu_replay.is_empty() or JSON.stringify(state.to_dict())!=pu_state_before:
         return _fail("PU receipt replay or presentation mutation.")
-    screen.call("_open_player_building",SectMapPresentation.DEST_FORGE)
-    for pu_frame in range(4):
-        await process_frame
-    var pu_feedback: Control=screen.find_child("ProductionReceiptFeedback",true,false) as Control
-    if pu_feedback==null or not pu_feedback.is_visible_in_tree():
-        return _fail("PU actual management receipt missing.")
-    if not await _capture(out.path_join("pu_forge_receipt.png")):
-        return false
-    screen.call("_close_building_operation_panel",true)
+    # Management changes the camera selection and actor culling. Keep the
+    # original contiguous station sequence; capture a real final receipt
+    # after the route/occupation checks without weakening either gate.
     var crew_admission: Dictionary=_forge_b2_admit_fixture_worker(state,site,worker_key)
     if not bool(crew_admission.get("ok",false)):
         return _fail("Forge B2 canonical crew admission: "+JSON.stringify(crew_admission))
@@ -1385,6 +1379,7 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
         if craft_art.is_empty():
             return false
         premium_proof.append(craft_art)
+    screen.call("_seed_map_worksite_receipts")
     state.tick=int(craft["finish_tick"])
     R24EarnedGear.process_site(state,site)
     var job_id: String=str(craft["job_id"])
@@ -1396,6 +1391,12 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     R24EarnedGear.process_site(state,site)
     if JSON.stringify(state.to_dict())!=settled:
         return _fail("Forge B2 duplicate settlement mutated state.")
+    var final_state: String=JSON.stringify(state.to_dict())
+    var craft_events: Dictionary=screen.call("_map_worksite_deliveries")
+    var final_receipt: Dictionary=craft_events.get(str(site.id),{})
+    var craft_replay: Dictionary=screen.call("_map_worksite_deliveries")
+    if str(final_receipt.get("job_id",""))!=job_id or int(final_receipt.get("amount",0))!=1 or not craft_replay.is_empty() or JSON.stringify(state.to_dict())!=final_state:
+        return _fail("PU actual craft receipt/replay mismatch.")
     # Original B2 earned chain is already verified above. The two remaining
     # station captures extend ONLY this disposable visual fixture. Any needed
     # material shortfall is explicitly recorded; not earned-progression proof.
@@ -1405,16 +1406,22 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
         if extra_visual.is_empty():
             return false
         premium_proof.append_array(extra_visual["motions"])
+        final_receipt=extra_visual["pu_receipt"]
     screen.call("_sync_actor_positions")
     screen.call("_open_player_building",SectMapPresentation.DEST_FORGE)
-    for i in range(6):
+    for i in range(4):
         await process_frame
+    var pu_feedback: Control=screen.find_child("ProductionReceiptFeedback",true,false) as Control
+    if pu_feedback==null or not pu_feedback.is_visible_in_tree():
+        return _fail("PU actual management receipt missing after station cycle.")
+    if not await _capture(out.path_join("pu_forge_receipt.png")):
+        return false
     if not await _capture(out.path_join("completed_management.png")):
         return false
     var proof: FileAccess=FileAccess.open(out.path_join("forge_b2_cycle_receipt.json"),FileAccess.WRITE)
     if proof==null:
         return _fail("Forge B2 cycle receipt missing.")
-    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"premium_art_motion":premium_proof,"extra_station_visual_fixture":extra_visual,"crew_admission":crew_admission,"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"premium_art_motion":premium_proof,"extra_station_visual_fixture":extra_visual,"crew_admission":crew_admission,"pu_material_receipt":pu_event,"pu_final_receipt":final_receipt,"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
     proof.close()
     print("FORGE B2 REAL STATION CYCLE PASS")
     return true
@@ -1480,12 +1487,20 @@ func _forge_premium_extra_stations(out: String,state: SimulationState,site: Buil
     if finish_art.is_empty():
         return {}
     motions.append(finish_art)
+    screen.call("_seed_map_worksite_receipts")
     state.tick=int(enhancement["finish_tick"])
     R24EarnedGear.process_site(state,site)
     if not state.sect.economy_a_receipts.has("wage:"+str(enhancement["job_id"])) or R24EarnedGear.item_reserved(state,item_id):
         _fail("Forge F03 actual enhancement settlement missing.")
         return {}
-    return {"motions":motions,"tool_job":tool["job_id"],"enhancement_job":enhancement["job_id"],"seeded_shortfall":funding,"scope":"isolated visual-only extension, real admission and settlement; not earned progression"}
+    var before_feedback: String=JSON.stringify(state.to_dict())
+    var events: Dictionary=screen.call("_map_worksite_deliveries")
+    var pu_receipt: Dictionary=events.get(str(site.id),{})
+    var receipt_replay: Dictionary=screen.call("_map_worksite_deliveries")
+    if str(pu_receipt.get("job_id",""))!=str(enhancement["job_id"]) or int(pu_receipt.get("amount",-1))!=0 or not receipt_replay.is_empty() or JSON.stringify(state.to_dict())!=before_feedback:
+        _fail("PU final enhancement service receipt/replay mismatch.")
+        return {}
+    return {"pu_receipt":pu_receipt,"motions":motions,"tool_job":tool["job_id"],"enhancement_job":enhancement["job_id"],"seeded_shortfall":funding,"scope":"isolated visual-only extension, real admission and settlement; not earned progression"}
 
 func _capture_mining_living(out: String,state: SimulationState,source: String) -> bool:
     for timer_name in ["runtime_poll_timer","autosave_timer"]:
