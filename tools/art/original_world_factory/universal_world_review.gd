@@ -1,0 +1,121 @@
+extends SceneTree
+# Read-only native art evidence fixture. No game scene, Save, navigation or gameplay.
+class ArtCanvas extends Node2D:
+	var art: Array = []
+	var textures: Dictionary = {}
+	var surface: Texture2D
+	var view_zoom: float = 1.0
+	var offset: Vector2 = Vector2.ZERO
+	var visible_count: int = 0
+	func _draw() -> void:
+		var center := Vector2(640,360)
+		draw_rect(Rect2(0,0,1280,720),Color("#26372f"))
+		if surface == null:
+			return
+		var step := 512.0 * view_zoom
+		var base := center - Vector2(step,step) + offset
+		for y in range(-1,3):
+			for x in range(-1,3):
+				var rect := Rect2(base+Vector2(x,y)*step,Vector2(step,step))
+				if rect.intersects(Rect2(0,0,1280,720)):
+					draw_texture_rect(surface,rect,false)
+		visible_count=0
+		for row: Dictionary in art:
+			var pt: Vector2 = center + (row["position"]-center)*view_zoom+offset
+			var asset: Dictionary = row["asset"]
+			var lod_key := "1" if view_zoom < 1.0 else "0"
+			var lod: Dictionary = asset["lod"][lod_key]
+			var rr: Array = lod["rect"]
+			var pivot: Array = asset["pivot"]
+			var size: Array = asset["size"]
+			var scale := view_zoom*0.50
+			var rect := Rect2(pt-Vector2(pivot[0],pivot[1])*scale,Vector2(size[0],size[1])*scale)
+			if not rect.intersects(Rect2(0,0,1280,720)):
+				continue
+			if asset["layer"] == "depth_object":
+				draw_set_transform(pt,0.0,Vector2(1,.35))
+				draw_circle(Vector2.ZERO,24.0*view_zoom,Color(0.02,0.04,0.025,.18))
+				draw_set_transform(Vector2.ZERO)
+			draw_texture_rect_region(textures[lod["page"]],rect,Rect2(rr[0],rr[1],rr[2],rr[3]))
+			visible_count+=1
+
+var canvas: ArtCanvas
+var folder: String
+var data: Dictionary
+func _initialize() -> void:
+	call_deferred("_run")
+func _texture(path: String) -> Texture2D:
+	var image := Image.load_from_file(path)
+	assert(image != null and not image.is_empty(),path)
+	return ImageTexture.create_from_image(image)
+func _run() -> void:
+	folder=OS.get_cmdline_user_args()[0]
+	data=JSON.parse_string(FileAccess.get_file_as_string(folder+"/registry.json"))
+	root.size=Vector2i(1280,720)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps=0
+	canvas=ArtCanvas.new()
+	root.add_child(canvas)
+	var results: Array = []
+	for realm in range(1,4):
+		canvas.textures.clear()
+		canvas.art.clear()
+		canvas.surface=null
+		var raw_bytes: int=0
+		for page: Dictionary in data["pages"]:
+			if int(page["realm"])==realm:
+				canvas.textures[page["file"]]=_texture(folder+"/"+str(page["file"]))
+				raw_bytes+=int(page["rgba8_bytes"])
+		var surface: Dictionary=data["surfaces"][realm-1]
+		canvas.surface=_texture(folder+"/"+str(surface["chunk"]))
+		raw_bytes+=int(surface["rgba8_bytes"])
+		var available: Array=[]
+		for asset: Dictionary in data["assets"]:
+			if int(asset["realm"])==realm and int(asset["rotation"])==0:
+				available.append(asset)
+		assert(available.size()==6)
+		# Repeat raster modules in a visual stress gallery, not a physical world layout.
+		for i in range(144):
+			var x:=float(i%12)
+			var y:=float(i/12)
+			var pos:=Vector2(100+x*99.0+sin(float(i)*2.1)*20.0,90+y*51.0)
+			canvas.art.append({"position":pos,"asset":available[(i*5+i/12)%6]})
+		canvas.art.sort_custom(func(a,b):
+			var a_layer: int=0 if a["asset"]["layer"]=="ground_detail" else 1
+			var b_layer: int=0 if b["asset"]["layer"]=="ground_detail" else 1
+			return a_layer<b_layer if a_layer!=b_layer else a["position"].y<b["position"].y)
+		for zoom in [1.0,1.8,2.4,0.65]:
+			canvas.view_zoom=zoom
+			canvas.offset=Vector2.ZERO
+			canvas.queue_redraw()
+			for i in range(8):
+				await process_frame
+				await RenderingServer.frame_post_draw
+			var tag: String="r%02d_%03d"%[realm,roundi(zoom*100)]
+			var error:=root.get_texture().get_image().save_png(folder+"/"+tag+"_godot.png")
+			assert(error==OK)
+			var samples: Array[float]=[]
+			var visible_max: int=0
+			for i in range(120):
+				canvas.offset=Vector2(sin(i*.07)*34.0,cos(i*.06)*24.0)
+				canvas.queue_redraw()
+				var start:=Time.get_ticks_usec()
+				await process_frame
+				await RenderingServer.frame_post_draw
+				samples.append(float(Time.get_ticks_usec()-start)/1000.0)
+				visible_max=maxi(visible_max,canvas.visible_count)
+			samples.sort()
+			var sum_ms: float=0.0
+			for ms in samples:sum_ms+=ms
+			results.append({"realm":realm,"zoom":zoom,"samples":samples.size(),"mean_ms":sum_ms/samples.size(),"p95_ms":samples[113],"fixture_fps":1000.0/(sum_ms/samples.size()),"peak_visible_objects":visible_max,"resident_rgba8_estimate":raw_bytes,"renderer":RenderingServer.get_video_adapter_name(),"art_only":true})
+		canvas.textures.clear()
+		canvas.surface=null
+		canvas.art.clear()
+		canvas.queue_redraw()
+		await process_frame
+		await RenderingServer.frame_post_draw
+	var f:=FileAccess.open(folder+"/godot_performance.json",FileAccess.WRITE)
+	f.store_string(JSON.stringify({"scope":"isolated native art gallery; not Web or combat benchmark","results":results}, "\t"))
+	f.close()
+	print("UWL_GODOT_REVIEW ", JSON.stringify(results))
+	quit()

@@ -1,0 +1,72 @@
+name: UWL original environment R1-R3
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'tools/art/original_world_factory/universal_world_*'
+      - '.github/workflows/universal-world-art-r1-r3.yml'
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        realm: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender CPU
+        run: sudo apt-get update -qq && sudo apt-get install -y blender
+      - name: Render editable original source and RGBA assets
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          DIR=$(printf 'uwl/r%02d' "$REALM")
+          mkdir -p "$DIR"
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/original_world_factory/universal_world_render.py -- "$REALM" "$DIR"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uwl-blender-r${{ matrix.realm }}
+          path: uwl/
+          if-no-files-found: error
+          retention-days: 14
+  review:
+    needs: blender
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: uwl-blender-r*
+          path: raw
+      - name: Install pinned Godot and raster tooling
+        run: |
+          bash tools/qa/install_godot_linux.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil xvfb libgl1-mesa-dri
+      - name: Pack registry, atlas, LOD and static chunk sources
+        run: /usr/bin/python3 tools/art/original_world_factory/universal_world_pack.py --input raw --out uwl-review
+      - name: Native Godot visual and frame-time evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/uwl-fixture"
+          cp tools/art/original_world_factory/universal_world_review.gd "$RUNNER_TEMP/uwl-fixture/review.gd"
+          printf '[application]\nconfig/name="UWL independent art fixture"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/uwl-fixture/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/uwl-fixture" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://review.gd -- "$GITHUB_WORKSPACE/uwl-review" 2>&1 | tee uwl-review/godot.log
+          test -s uwl-review/godot_performance.json
+          test "$(find uwl-review -name '*_godot.png' | wc -l)" -eq 12
+          if grep -E 'SCRIPT ERROR|Parse Error' uwl-review/godot.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uwl-r1-r3-review
+          path: uwl-review/
+          if-no-files-found: error
+          retention-days: 14
