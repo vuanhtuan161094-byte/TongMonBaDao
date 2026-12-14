@@ -1075,3 +1075,7 @@ Owner requested comprehensive individual monster review, mythology/ecology, stat
 
 ## MMD02 — TOTAL NHÂN GIỚI (14/12/2026)
 Owner B explicitly authorizes R4–R10 research under MMD01. [MMD02 dossier](TMB_PVE_MONSTER_MASTER_DESIGN_MMD02.md): 15/15 R4–R10 candidate cards, cumulative25/60, 7 leader reference tables, 146 logical camp rows, exact source versus proposed 16+10+12, classical provenance, AI and skills. 555 assertions, 40 source triples matched, 150 neutral arithmetic cases. All mechanics OPEN; no activation or runtime/Save changes.
+
+
+## MMD03 + MIV01 — Tiên giới and individual variation (14/12/2026)
+Owner B and explicit feedback on decimals, random individual variation and source review. [MMD03](TMB_PVE_MONSTER_MASTER_DESIGN_MMD03.md) adds 16/16 Tiên species, cumulative41/60, 7 separate local-leader +3 named source refs, 200 logical camp rows. [MIV01](TMB_PVE_MONSTER_INDIVIDUAL_VARIATION_MIV01.md) audits 375 source/candidate triples and proposes integer primary display, weighted tradeoffs, per-location bounded floor roll, curated individual affinities, replay-safe per-life RNG without loot RNG changes. 8875 primary triples,16000 replay pairs,12000 weighted neutral terms. All design OPEN; no runtime, source, reward, Save, CI or asset changes. 19 species pending.
