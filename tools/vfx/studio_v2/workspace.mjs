@@ -1,3 +1,5 @@
+import {mountLibrary} from './components.mjs'
+let libraryRows,catalog
 import {anchors,fromPilot,sample,source,checkImage,validate} from './tracks.mjs'
 const $=id=>document.getElementById(id)
 const nativeDefaults=()=>({
@@ -64,12 +66,12 @@ ${['cols','rowsN','framesN'].map((k,i)=>`<label>${['Cột','Hàng','Số cel'][i
 <small>Chọn sự kiện để tua. Định vị tổng hợp, chỉ để kiểm tra. Không tính trúng đòn.</small>
 <div id="trace" class="bar"></div><pre id="details"></pre></section></div>
 <section><h2>Preview · Godot 2D</h2><div class="controls">
-${row('fixture','Fixture',['Sharp Energy','Factory · KVHP'])}
+${row('fixture','Fixture',['Sharp Energy','Factory · KVHP','Components · V01–V18'])}
 ${row('scene','Vị trí',['near','mid','far','outside','moving','multi','miss'])}
 ${row('zoom','Camera',[1,5])}${row('speed','Tốc độ',[1,.5,.25])}
 ${row('count','Số FX',[0,1,6,30])}
 ${['wire','bright','hit','lod'].map((k,i)=>`<label><input type="checkbox" id="${k}"> ${['Wire / UV','Nền sáng','Chạm thử','LOD phụ'][i]}</label>`).join('')}</div>
-<div id="material"><h3>MIX   /   ADD</h3><div class="controls" id="switches"></div>
+<div id="library" hidden></div><div id="material"><h3>MIX   /   ADD</h3><div class="controls" id="switches"></div>
 <h3>SHADER   /   MESH   /   RIBBON</h3>
 ${Object.keys(ranges).map(k=>`<label>${ranges[k][0]}   <output id="o${k}"></output>
 <input type="range" id="${k}" min="${ranges[k][1]}" max="${ranges[k][2]}" step="${ranges[k][3]}"></label>`).join('')}
@@ -258,11 +260,15 @@ function sync(){
       sync()
     }
   }
-  $('fixture').selectedIndex=+cfg.factory
+  const composing=!!cfg.library
+  $('fixture').selectedIndex=composing?2:+cfg.factory
+  $('scrub').max=composing?2:.84
+  $('library').hidden=!composing
+  for(const key of ['count','wire','hit','lod'])$(key).closest('label').hidden=composing
   if(cfg.factory){$('zoom').value=1;$('count').value=1;$('hit').checked=false;$('lod').checked=false}
-  $('scene').disabled=!cfg.factory
+  $('scene').disabled=!cfg.factory&&!composing
   for(const n of ['zoom','hit','count','lod'])$(n).disabled=cfg.factory
-  $('material').hidden=cfg.factory
+  $('material').hidden=cfg.factory||composing
   $('switches').replaceChildren()
   for(const key of Object.keys(cfg.layers)){
     const l=document.createElement('label'), box=document.createElement('input')
@@ -272,9 +278,16 @@ function sync(){
     $('switches').append(l)
   }
   $('boundary').textContent=cfg.factory?'KVHP · camera 1× · aim 7 ô, vùng tròn R1,4 · thông số cũ, không tính va chạm.':'Sharp · contact 0,32 s tổng hợp · không phải combat. LOD giảm tia phụ và quầng.'
+  if(composing)$('boundary').textContent='2 giây · contact theo bản ghi KVHP · miss / outside tắt cả nhánh · lớp con trễ theo lúc cha bắt đầu.'
   send({settings:cfg})
 }
-$('fixture').onchange=e=>{cfg.factory=e.target.selectedIndex===1;sync()}
+$('fixture').onchange=e=>{
+  cfg.factory=e.target.selectedIndex===1
+  if(e.target.selectedIndex===2){
+    cfg.library=libraryRows();cfg.zoom=1;cfg.count=1;cfg.scene='mid'
+  }else delete cfg.library
+  sync();send({time:cfg.library ? .78 : .342,play:false})
+}
 $('default').onclick=()=>{cfg=nativeDefaults();sync()}
 $('saveSettings').onclick=()=>save(cfg,'review-settings.json')
 $('go').onclick=()=>send({play:!bridge?.running})
@@ -289,6 +302,7 @@ function connected(){
   }
   sockets=JSON.parse(bridge.sockets)
   events=JSON.parse(bridge.trace)
+  prepareComponents()
   sync()
   send({time:.342,play:false})
   for(const e of events){
@@ -301,6 +315,7 @@ function connected(){
         $('details').textContent+=' · Chỉ đối chiếu bản ghi, không phát KVHP'
         send({play:false});return
       }
+      delete cfg.library
       cfg.factory=true
       if(e.visual_phase==='contact')cfg.scene='multi'
       sync();send({time:e.at+.002,play:false})
@@ -312,7 +327,7 @@ function connected(){
   setInterval(()=>{
     $('scrub').value=bridge.time
     $('seconds').value=bridge.time.toFixed(3)+' s'
-    $('stats').textContent=`${bridge.nodes} nodes   ·   ${bridge.objects} objects   ·   ${bridge.draws} draws   ·   ribbon ${bridge.history}   ·   ${cfg.factory?'contact '+bridge.contacts+' · neo '+bridge.foot:'Sharp / review'}`
+    $('stats').textContent=`${bridge.nodes} nodes   ·   ${bridge.objects} objects   ·   ${bridge.draws} draws   ·   ribbon ${bridge.history}   ·   ${cfg.library?'FX '+bridge.live+' / '+bridge.poolSize+' · tracks '+bridge.tracks:cfg.factory?'contact '+bridge.contacts+' · neo '+bridge.foot:'Sharp / review'}`
   },150)
 }
 function review(sp){
@@ -397,5 +412,13 @@ guard(async()=>{
   review(await fetchJSON('sp01_a.json'))
   document.querySelector('#legacy a').href='index.html'
   $('web').src='index.html'
+  catalog=await fetchJSON("components.json")
   connected()
 })()
+function prepareComponents(){
+  libraryRows=mountLibrary(catalog,(rows,seek)=>{
+    cfg.library=rows
+    sync()
+    if(seek)send({time:rows.length===1 ? .58 : .78,play:false})
+  },save,events.find(e=>e.visual_phase==='contact'&&e.skill_id.includes('ngu_kiem.active_02'))?.at??0)
+}

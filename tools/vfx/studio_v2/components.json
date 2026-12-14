@@ -1,0 +1,270 @@
+{
+  "V01": {
+    "title": "Energy · Linh lưu",
+    "source": "godot/assets/p3/vfx/factory_r2/f5ba5f731f4b_paf02_r2_line_paint.webp",
+    "width": 292,
+    "motion": "flow",
+    "cols": 1,
+    "rows": 1,
+    "review": "Vệt phụ khi đổi hướng",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V02": {
+    "title": "Charge · Tụ khí",
+    "source": "godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/r5_art/r5_gather.png",
+    "width": 225,
+    "motion": "gather",
+    "cols": 1,
+    "rows": 1,
+    "review": "Bổ sung biến thể tụ hướng tâm",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V03": {
+    "title": "Slash · Song hồ",
+    "source": "godot/assets/p3/vfx/factory_r2/8057d42d5d1c_release_r1.png",
+    "width": 370,
+    "motion": "sweep",
+    "cols": 1,
+    "rows": 1,
+    "review": "Kiểm tra mép giao nhau ở 5×",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V04": {
+    "title": "Trail · Dư quang",
+    "source": "godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/r5_art/r5_trail.png",
+    "width": 340,
+    "motion": "flow",
+    "cols": 1,
+    "rows": 1,
+    "review": "Cần ribbon bám quỹ đạo cong",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V05": {
+    "title": "Impact · Địa bộc",
+    "source": "godot/assets/p3/vfx/factory_r2/9d2c9ea4656e_impact_master.webp",
+    "width": 335,
+    "motion": "burst",
+    "cols": 1,
+    "rows": 1,
+    "review": "Thêm chuỗi co tàn riêng",
+    "rights": "internal candidate · commercial clearance pending",
+    "bounds": [
+      0.032,
+      0.27,
+      0.968,
+      0.86
+    ]
+  },
+  "V06": {
+    "title": "Shockwave · Sóng khí",
+    "source": "godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/r5_art/r5_wave.png",
+    "width": 390,
+    "motion": "wave",
+    "cols": 1,
+    "rows": 1,
+    "review": "Cần sóng mặt đất bất đối xứng",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V07": {
+    "title": "Ground · Địa liệt",
+    "source": "godot/assets/p3/vfx/factory_r2/8584c825d4e3_seismic_ground_master.webp",
+    "width": 420,
+    "motion": "decal",
+    "cols": 1,
+    "rows": 1,
+    "review": "Thiếu rạn đất nguội dạng nhánh",
+    "rights": "internal candidate · commercial clearance pending",
+    "bounds": [
+      0.05,
+      0.55,
+      0.96,
+      0.87
+    ]
+  },
+  "V08": {
+    "title": "Debris · Nham thạch",
+    "source": "godot/assets/p3/vfx/factory_r2/43fa47dcf854_molten_shard_master.webp",
+    "width": 46,
+    "motion": "scatter",
+    "cols": 1,
+    "rows": 1,
+    "review": "Cần thêm hình mảnh đá",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V09": {
+    "title": "Dust & Smoke · Độc vụ",
+    "source": "godot/labs/combat_lab/assets/poison_vfx/venom_smoke_corrosion.png",
+    "width": 367,
+    "motion": "mist",
+    "cols": 1,
+    "rows": 1,
+    "review": "Thiếu bụi đất trung tính",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V10": {
+    "title": "Formation · Tử trận",
+    "source": "godot/assets/p3/vfx/factory_r2/84757696990b_talisman_foot_array.webp",
+    "width": 390,
+    "motion": "decal",
+    "cols": 1,
+    "rows": 1,
+    "review": "Kiểm độ rõ trận văn trên nền sáng",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V11": {
+    "title": "Rune · Linh phù",
+    "source": "godot/assets/p3/vfx/factory_r2/9d5502fb68db_paf01_r6_illustrated_source.webp",
+    "width": 185,
+    "motion": "float",
+    "cols": 1,
+    "rows": 1,
+    "review": "Cần triện đơn sắc ở tỷ lệ nhỏ",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V12": {
+    "title": "Projectile · Linh kiếm",
+    "source": "godot/labs/combat_lab/sword_batch6_20261124/f10_refoundation/r5_art/r5_sword.png",
+    "width": 244,
+    "motion": "flight",
+    "cols": 1,
+    "rows": 1,
+    "review": "Cần đầu tan khi dừng",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V13": {
+    "title": "Aura · Kim cang",
+    "source": "godot/assets/p3/vfx/factory_r2/f5f243932b19_fist07_kim_cang_guardian_r5.webp",
+    "width": 280,
+    "motion": "float",
+    "cols": 1,
+    "rows": 1,
+    "review": "Kiểm vùng che nhân vật",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V14": {
+    "title": "Distortion · Khúc xạ",
+    "source": "godot/assets/p3/vfx/factory_r2/48b423fee97a_fist08_counterforce_master.png",
+    "width": 362,
+    "motion": "wave",
+    "cols": 1,
+    "rows": 1,
+    "review": "Cần đối chiếu GPU di động",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V15": {
+    "title": "Particle · Tinh hỏa",
+    "source": "source_art/vfx/resource_library/r1/maneki/painterly_spark.png",
+    "width": 42,
+    "motion": "scatter",
+    "cols": 1,
+    "rows": 1,
+    "review": "Kiểm tương phản nền sáng",
+    "rights": "MIT · keep LICENSE + THIRD_PARTY"
+  },
+  "V16": {
+    "title": "Element · Hỏa liên",
+    "source": "godot/assets/p3/vfx/factory_r2/53f45b473dbf_tal07_lotus_flipbook.webp",
+    "width": 310,
+    "motion": "flip",
+    "cols": 4,
+    "rows": 3,
+    "review": "Cần đồng bộ nét giữa năm hành",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V17": {
+    "title": "Aftermath · Linh tàn",
+    "source": "godot/assets/p3/vfx/factory_r2/f544f6aad076_poi16_r2_fade_08.png",
+    "width": 309,
+    "motion": "fade",
+    "cols": 4,
+    "rows": 2,
+    "review": "Thiếu tàn tro dài",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V18": {
+    "title": "Ink Wash · Mặc giới",
+    "source": "godot/labs/combat_lab/poison06/assets/realm_inkpaint_atlas_a.webp",
+    "width": 410,
+    "motion": "flip",
+    "cols": 2,
+    "rows": 2,
+    "review": "Cần nét cọ khô và loang mực đơn sắc",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V16-19": {
+    "title": "Kim · Long ảnh",
+    "source": "godot/assets/p3/vfx/factory_r2/24f50f3158cd_thunder_ghost_master.webp",
+    "width": 340,
+    "motion": "flow",
+    "cols": 1,
+    "rows": 1,
+    "review": "Kiểm silhouette",
+    "rights": "internal candidate · commercial clearance pending",
+    "bounds": [
+      0.045,
+      0.26,
+      0.956,
+      0.73
+    ]
+  },
+  "V16-20": {
+    "title": "Mộc · Linh thảo",
+    "source": "godot/assets/p3/vfx/factory_r2/c1b6b55dafaa_poi16_r2_herb_12.png",
+    "width": 240,
+    "motion": "flip",
+    "cols": 4,
+    "rows": 3,
+    "review": "Kiểm lá nhỏ",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V16-21": {
+    "title": "Thủy · Băng lưu",
+    "source": "godot/assets/p3/vfx/factory_r2/dd5125b5052a_peak_r2.png",
+    "width": 340,
+    "motion": "flow",
+    "cols": 1,
+    "rows": 1,
+    "review": "Kiểm tương phản",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V16-22": {
+    "title": "Thổ · Sơn ấn",
+    "source": "godot/assets/p3/vfx/factory_r2/674211671da0_f9_mountain_cast.png",
+    "width": 340,
+    "motion": "flip",
+    "cols": 4,
+    "rows": 2,
+    "review": "Kiểm viền",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V07-23": {
+    "title": "Ground · Lôi ngân",
+    "source": "godot/assets/p3/vfx/factory_r2/9fb973773fb7_tal04_r3_local_fracture.webp",
+    "width": 330,
+    "motion": "decal",
+    "cols": 1,
+    "rows": 1,
+    "review": "Vết nứt năng lượng",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V12-24": {
+    "title": "Projectile · Phi lưu",
+    "source": "godot/assets/p3/vfx/factory_r2/dff69fd5be83_peak_r2.png",
+    "width": 290,
+    "motion": "flight",
+    "cols": 1,
+    "rows": 1,
+    "review": "Kiểm đuôi",
+    "rights": "internal candidate · commercial clearance pending"
+  },
+  "V08-25": {
+    "title": "Debris · Tàn kim",
+    "source": "godot/assets/p3/vfx/factory_r2/f5e857dc62b0_tal06_foot_ember.webp",
+    "width": 280,
+    "motion": "mist",
+    "cols": 1,
+    "rows": 1,
+    "review": "Mảnh xa",
+    "rights": "internal candidate · commercial clearance pending"
+  }
+}

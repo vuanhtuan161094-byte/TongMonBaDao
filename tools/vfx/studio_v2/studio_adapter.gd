@@ -7,12 +7,15 @@ var trace: Array = []
 var contact_track: Dictionary
 var config := {}
 var factory := false
+var composing := false
+var components := preload("component_player.gd").new()
 
 var target := Sprite2D.new()
 var impact_layer := Node2D.new()
 
 func _ready() -> void:
 	super()
+	add_child(components)
 	var records: Array = JSON.parse_string(FileAccess.get_file_as_string(get_script().resource_path.get_base_dir()+"/trace.json"))
 	var pilot: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(get_script().resource_path.get_base_dir()+"/pilot.json"))
 	for phase in pilot.phases:
@@ -59,6 +62,17 @@ func _process(delta: float) -> void:
 		if cmd.has("settings"):
 			config = cmd.settings
 			factory = config.factory
+			composing = config.has("library")
+			DURATION = 2. if composing else .84
+			seconds = minf(seconds,DURATION)
+			var contact_time := -1.
+			if composing and not config.scene in ["miss","outside"]:
+				for e in trace:
+					if e.visual_phase=="contact" and "ngu_kiem.active_02" in e.skill_id:
+						contact_time = e.at
+						break
+			components.configure(config.get("library",[]),contact_time)
+			bridge.anchor = contact_time
 			if not is_equal_approx(Arc.taper,config.taper):
 				Arc.taper = config.taper
 				arc = Arc.mesh()
@@ -74,7 +88,8 @@ func _process(delta: float) -> void:
 			bright = config.bright
 			speed = config.speed
 			geometry = config.wire and not factory
-			bridge.count = 0 if factory else config.count
+			bridge.count = 0 if factory or composing else config.count
+			count = int(bridge.count) if int(bridge.count) in [0,1,6,30] else 1
 			layout()
 		if cmd.has("time"):
 			seconds = clampf(cmd.time,0,DURATION)
@@ -91,6 +106,17 @@ func sample() -> void:
 		p.life = config.get("life",.182)
 		p.lod = config.get("lod",false)
 	super()
+	actor.visible = not composing
+	components.visible = composing
+	if composing:
+		components.display(seconds,config.zoom)
+		bridge.live = components.active
+		bridge.poolSize = components.pool.size()
+		bridge.tracks = components.tracks.size()
+	elif bridge:
+		bridge.live = 0
+		bridge.poolSize = 0
+		bridge.tracks = 0
 	target.visible = factory
 	impact_layer.visible = factory
 	if factory:
@@ -147,13 +173,30 @@ func draw_contacts() -> void:
 		impact_layer.draw_arc(Vector2.ZERO,25*sqrt(2.)*1.4,0,TAU,64,tone)
 
 func _input(event: InputEvent) -> void:
-	if factory and event is InputEventKey and event.keycode in [KEY_C,KEY_G,KEY_Z]:
+	if composing and event is InputEventKey and event.keycode not in [KEY_SPACE,KEY_R]:
 		return
-	if factory and event is InputEventMouseButton and event.position.y>644:
+	if (composing or factory) and event is InputEventKey and event.keycode in [KEY_C,KEY_G,KEY_Z]:
+		return
+	if (composing or factory) and event is InputEventMouseButton and event.position.y>644:
 		return
 	super(event)
 
 func _overlay() -> void:
+	if composing:
+		overlay.draw_rect(Rect2(0,0,1280,80),INK)
+		overlay.draw_rect(Rect2(0,560,1280,160),INK)
+		var title := "COMPOSITE    /    "+str(config.library.size())+" TRACKS"
+		if config.library.size()==1 and components.library.has(config.library[0].id):
+			title = config.library[0].id+"    /    "+components.library[config.library[0].id].title
+		label_line(42,49,title,24,GOLD)
+		label_line(890,46,"STUDIO V2    /    COMPONENT LAB",18)
+		overlay.draw_rect(Rect2(42,620,1196,4),GREY)
+		if bridge.anchor >= 0:
+			overlay.draw_rect(Rect2(42+598*bridge.anchor,611,2,22),GOLD)
+		overlay.draw_circle(Vector2(42+598*seconds,622),6,GOLD)
+		label_line(42,676,"%.3f s     /     %s×     /     %s× camera     /     %d sprites" % [seconds,speed,config.zoom,components.active],18)
+		label_line(920,676,"CANDIDATE    ·    VFX HOLD",17,GOLD)
+		return
 	super()
 	if factory:
 		overlay.draw_rect(Rect2(0,0,1280,80),INK)

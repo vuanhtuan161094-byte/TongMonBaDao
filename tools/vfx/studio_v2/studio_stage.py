@@ -68,3 +68,18 @@ def install(source, stage, lab, output):
     if len(videos)!=4:
         raise ValueError('Check Style Bible reference table')
     (output/'reference.json').write_text(json.dumps(dict(videos=videos,material=material,phases=run['phase_samples'],start=run['video_start_seconds'])))
+    # Import only the curated selection. Source paths never come from an editor document.
+    library = read(HERE/'components.json')
+    for key, item in library.items():
+        src = source.parent/item['source']
+        item['sha256'] = hashlib.sha256(src.read_bytes()).hexdigest()
+        item['file'] = key + src.suffix
+        shutil.copyfile(src,dest/item['file'])
+    for folder in [dest,output]:
+        (folder/'components.json').write_text(json.dumps(library,ensure_ascii=False))
+    for name in ['LICENSE','THIRD_PARTY.md']:
+        shutil.copyfile(source.parent/'source_art/vfx/resource_library/r1/maneki'/name,output/('maneki-'+name))
+    shutil.copyfile(HERE/'components.mjs',output/'components.mjs')
+    for name in ['component_player.gd','refraction.gdshader','feather.gdshader']:
+        shutil.copyfile(HERE/name,dest/name)
+    replace(dest/'review.gd','const DURATION := .84','var DURATION := .84')
