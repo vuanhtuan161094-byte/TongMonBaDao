@@ -82,9 +82,10 @@ $('fullscreen').onclick=guard(()=>$('web').requestFullscreen())
 function tab(n){
   document.querySelectorAll('[data-tab]').forEach((b,i)=>b.classList.toggle('on',i===n))
   ;['timeline','native','qa'].forEach((id,i)=>$(id).hidden=i!==n)
-  if(n!==0)running=false
+  if(n!==0){running=false;draw()}
   if(n!==1 && bridge)send({play:false})
   if(n!==2 && $('old'))$('old').pause()
+  if(n===2 && doc)checklist()
 }
 document.querySelectorAll('[data-tab]').forEach((b,i)=>b.onclick=()=>tab(i))
 tab(0)
@@ -196,8 +197,9 @@ function bound(){
   return validate(next)
 }
 function bind(){
+  if(doc.skill!==pilot.skill_id)throw Error('Binding KVHP chỉ dùng cho pilot KVHP')
   const next=bound()
-  next.markers=doc.markers
+  if(doc.markers)next.markers=doc.markers
   doc=next;idx=3;edit();seek(.69)
 }
 $('bind').onclick=guard(bind)
@@ -281,7 +283,10 @@ $('one').onclick=()=>send({time:(bridge?.time||0)+1/60,play:false})
 $('scrub').oninput=e=>send({time:+e.target.value,play:false})
 function connected(){
   bridge=$('web').contentWindow?.f01
-  if(!bridge?.trace)return setTimeout(connected,180)
+  if(!bridge?.trace){
+    if(performance.now()>60000)return note('Godot chưa kết nối được. Kiểm tra WebGL và tệp Web.')
+    return setTimeout(connected,180)
+  }
   sockets=JSON.parse(bridge.sockets)
   events=JSON.parse(bridge.trace)
   sync()
@@ -313,7 +318,7 @@ function connected(){
 function review(sp){
   $('qa').innerHTML=`<div class="split"><section>
     <h2>Factory · nguồn và bản ghi 1280 × 720</h2>
-    <video id="old" muted controls src="sword_batch1_native_1280x720.mp4"></video>
+    <video id="old" muted controls preload="auto"></video>
     <div class="bar" id="phases"></div>
     <canvas id="matched" width="1280" height="720"></canvas>
     <small id="basis"></small>
@@ -328,6 +333,11 @@ function review(sp){
     <button id="report">Xuất phiếu tự kiểm</button>
     </section></div>`
   const v=$('old')
+  // Local static servers often lack Range support. Seek the original bytes in memory.
+  fetch('sword_batch1_native_1280x720.mp4').then(response=>{
+    if(!response.ok)throw Error('Video Factory không khả dụng')
+    return response.blob()
+  }).then(blob=>{v.src=URL.createObjectURL(blob)}).catch(err=>note(err.message))
   v.onerror=()=>note('Không phát được nguồn video Factory trong trình duyệt này.')
   for(const [name,e] of Object.entries(data.phases)){
     const b=document.createElement('button')
@@ -358,8 +368,13 @@ function review(sp){
     d.append(label,link,document.createElement('br'),times)
     $('refs').append(d)
   }
-  $('sourceGate').textContent=data.material.status+' · '+sp.sampling
-  const key='studio.G3.'+pilot.skill_id+'.'+sha.atlas
+  $('sourceGate').textContent=data.material.status+' · '+sp.sampling+' · '+sp.jobs.find(j=>j.skill_id===pilot.skill_id).state
+  checklist()
+}
+function checklist(){
+  $('checks').replaceChildren()
+  const key='studio.G3.'+doc.skill+'.'+doc.sources.map(s=>s.sha).join('.')
+  $('checks').append(document.createTextNode(doc.skill))
   const checks=JSON.parse(localStorage.getItem(key)||'{}')
   for(const item of ['G3 · Nguồn và alpha','G3.5 · Tụ lực','G3.5 · Đỉnh','G3.5 · Chạm','Ngữ nghĩa','Tương phản sáng/tối']){
     const l=document.createElement('label'),box=document.createElement('input')
@@ -367,7 +382,7 @@ function review(sp){
     box.onchange=()=>{checks[item]=box.checked;localStorage.setItem(key,JSON.stringify(checks))}
     l.append(box,' '+item);$('checks').append(l)
   }
-  $('report').onclick=()=>save({skill:pilot.skill_id,sha,checks,owner:'PENDING',pve:'HOLD'},'G3.json')
+  $('report').onclick=()=>save({skill:doc.skill,sources:doc.sources,sha,checks,owner:'PENDING',pve:'HOLD'},'G3.json')
 }
 guard(async()=>{
   ;[pilot,data,sha]=await Promise.all(['pilot.json','reference.json','build.json'].map(fetchJSON))
@@ -380,6 +395,7 @@ guard(async()=>{
   doc=fromPilot(pilot,a)
   edit();seek(.19)
   review(await fetchJSON('sp01_a.json'))
+  document.querySelector('#legacy a').href='index.html'
   $('web').src='index.html'
   connected()
 })()
