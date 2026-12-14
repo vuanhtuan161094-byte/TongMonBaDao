@@ -3847,6 +3847,11 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
                 row["mine_r61_ore"]=str(mine_actor.get("ore_appearance",""))
                 if mine_actor.has("contact_world"):
                     row["mine_contact_delta"]=Vector2(mine_actor["contact_world"])-Vector2(mine_actor["world"])
+        if _native_map_active() and bool(row.get("forge_live_job",false)):
+            var forge_target: Dictionary=iso_world.imperial_living_bindings.get(key,{})
+            if bool(forge_target.get("forge_b2",false)) and str(forge_target.get("job_id",""))==str(row.get("job_id","")) and forge_target.has("forge_contact_world"):
+                row["forge_station"]=str(forge_target.get("station",""))
+                row["forge_contact_delta"]=Vector2(forge_target["forge_contact_world"])-Vector2(forge_target["world"])
         # Do not show stationary work while the existing actor tween is walking.
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
         if bool(row["moving"]) and str(row.get("mode","")) == "work":

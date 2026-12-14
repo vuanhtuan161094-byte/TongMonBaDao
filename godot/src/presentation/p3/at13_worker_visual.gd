@@ -9,6 +9,7 @@ const NODE_NAME := "AT13WorkerVisual"
 const FIELD_MOTION := preload("res://src/presentation/uiux/field_work_motion.gd")
 const MINE_MOTION := preload("res://src/presentation/uiux/mining_work_motion.gd")
 const MINE_CONTACT = preload("res://src/presentation/uiux/mining_contact_art.gd")
+const FORGE_MOTION = preload("res://src/presentation/uiux/forge_work_motion.gd")
 static var cache: Dictionary = {}
 var job := ""
 var mode := ""
@@ -28,6 +29,9 @@ var mine_face_left := false
 var mine_r61_ore := ""
 var mine_contact_delta := Vector2.ZERO
 var mine_physical_active := false
+var forge_profile: String=""
+var forge_station: String=""
+var forge_contact_delta: Vector2=Vector2.ZERO
 var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
 
@@ -71,17 +75,25 @@ static func sync_actor(actor: ModularDiscipleActor, binding: Dictionary, badges:
 func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> void:
     var next_job := str(row["job"])
     var next_mode := str(row["mode"])
-    # Read actual order kind, never display smithing during blueprint study.
-    if next_job=="05_luyen_khi" and next_mode=="work" and str(row.get("forge_activity",""))=="study":
+    var next_forge: String=str(row.get("forge_activity","")) if next_job=="05_luyen_khi" and next_mode=="work" else ""
+    var next_station: String=str(row.get("forge_station",""))
+    var next_contact: Vector2=Vector2(row.get("forge_contact_delta",Vector2.ZERO))
+    if not FORGE_MOTION.valid(next_forge,next_station,next_contact):
+        next_forge=""
+    # Existing non-physical fallback retains its original atlas behavior.
+    if next_job=="05_luyen_khi" and next_mode=="work" and str(row.get("forge_activity",""))=="study" and next_forge.is_empty():
         next_mode="idle"
     var next_profile:=str(row.get("field_work_profile","")) if next_job=="03_linh_thuc" and next_mode=="work" else ""
     if next_profile not in FIELD_MOTION.ROWS:
         next_profile=""
     var next_field_job:=str(row.get("job_id","")) if not next_profile.is_empty() else ""
     var next_mine_job:=str(row.get("job_id","")) if next_job=="01_khai_khoang" and next_mode=="work" and bool(row.get("mine_paid_job",false)) else ""
-    if job != next_job or mode != next_mode or field_profile!=next_profile or field_job_id!=next_field_job or mine_job_id!=next_mine_job:
+    if job != next_job or mode != next_mode or field_profile!=next_profile or field_job_id!=next_field_job or mine_job_id!=next_mine_job or forge_profile!=next_forge or forge_station!=next_station:
         t_ms = 0.0
         frame = 0
+    forge_profile=next_forge
+    forge_station=next_station
+    forge_contact_delta=next_contact
     field_profile=next_profile
     field_job_id=next_field_job
     mine_job_id=next_mine_job
@@ -167,6 +179,12 @@ func _draw() -> void:
     elif key == "idle":
         source.position = Vector2(dir*CELL,0)
     var body := texture_for(job,key)
+    if not forge_profile.is_empty():
+        # The old work sheet contains a second anvil. Reuse the character's
+        # idle sheet, with a shared lean and actual station-contact tool FX.
+        body=texture_for(job,"idle")
+        source=Rect2(Vector2(dir*CELL,0),Vector2.ONE*CELL)
+        rect=FORGE_MOTION.body_rect(rect,forge_profile,frame,1.0)
     var original_mine_atlas: Texture2D=null
     var physical_draw:=false
     if job=="01_khai_khoang" and key=="work" and not mine_r61_ore.is_empty():
@@ -206,7 +224,12 @@ func _draw() -> void:
         var props:=FIELD_MOTION.props_texture()
         if props!=null:
             draw_texture_rect_region(props,Rect2(-9,-22,28,28),FIELD_MOTION.source_rect(field_profile,frame))
+    if not forge_profile.is_empty():
+        FORGE_MOTION.draw_activity(self,Vector2.ZERO,forge_contact_delta,forge_station,forge_profile,frame)
     if show_badge and get_global_transform().x.length()*SIZE >= 36.0:
-        var icon := texture_for(job,"job_icon")
-        if icon != null:
-            draw_texture_rect(icon,Rect2(-12,-SIZE-24,24,24),false)
+        if not forge_profile.is_empty():
+            FORGE_MOTION.draw_badge(self,Vector2(0,-SIZE-10),forge_profile)
+        else:
+            var icon := texture_for(job,"job_icon")
+            if icon != null:
+                draw_texture_rect(icon,Rect2(-12,-SIZE-24,24,24),false)

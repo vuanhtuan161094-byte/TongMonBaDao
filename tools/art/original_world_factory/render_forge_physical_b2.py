@@ -85,7 +85,7 @@ collection=bpy.data.collections.new("LK_B2_PHYSICAL_FORGE")
 scene.collection.children.link(collection)
 props=[]
 walks={threshold.name}
-def mat(name,color,rough=.62,metal=0.,glow=0.):
+def mat(name,color,rough=.62,metal=0.,glow=0.,pattern="grain",tones=None):
     m=bpy.data.materials.new("LK_B2_"+name);m.diffuse_color=(*color,1);m.use_nodes=True
     p=m.node_tree.nodes.get("Principled BSDF")
     p.inputs["Base Color"].default_value=(*color,1)
@@ -94,19 +94,75 @@ def mat(name,color,rough=.62,metal=0.,glow=0.):
     if glow:
         p.inputs["Emission Color"].default_value=(*color,1)
         p.inputs["Emission Strength"].default_value=glow
-    # Small physical material relief, no geometry displacement.
-    noise=m.node_tree.nodes.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=8
-    bump=m.node_tree.nodes.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.16;bump.inputs["Distance"].default_value=.035
-    m.node_tree.links.new(noise.outputs["Fac"],bump.inputs["Height"]);m.node_tree.links.new(bump.outputs["Normal"],p.inputs["Normal"])
+    # FA01: world-space material detail remains a shader, not displacement.
+    n=m.node_tree.nodes;links=m.node_tree.links
+    pos=n.new("ShaderNodeNewGeometry").outputs["Position"]
+    grain=n.new("ShaderNodeVectorMath");grain.operation="MULTIPLY"
+    grain.inputs[1].default_value=(2.4,17.,3.5) if pattern=="wood" else ((11.,11.,2.) if pattern=="lacquer" else (1.,1.,1.))
+    links.new(pos,grain.inputs[0])
+    noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=8 if pattern!="wood" else 3
+    noise.inputs["Detail"].default_value=3;noise.inputs["Roughness"].default_value=.72
+    links.new(grain.outputs["Vector"],noise.inputs["Vector"])
+    palette=n.new("ShaderNodeValToRGB")
+    dark,light=tones or (tuple(v*.58 for v in color),tuple(min(1.,v*1.28) for v in color))
+    palette.color_ramp.elements[0].position=.22;palette.color_ramp.elements[0].color=(*dark,1)
+    palette.color_ramp.elements[1].position=.79;palette.color_ramp.elements[1].color=(*light,1)
+    links.new(noise.outputs["Fac"],palette.inputs["Fac"])
+    color_out=palette.outputs["Color"];height_out=noise.outputs["Fac"]
+    if pattern=="floor":
+        tiles=n.new("ShaderNodeTexBrick");tiles.offset=.5;tiles.offset_frequency=2
+        tiles.inputs["Scale"].default_value=1.
+        tiles.inputs["Brick Width"].default_value=1.12;tiles.inputs["Row Height"].default_value=.82
+        tiles.inputs["Mortar Size"].default_value=.022;tiles.inputs["Mortar Smooth"].default_value=.006
+        tiles.inputs["Color1"].default_value=(*dark,1);tiles.inputs["Color2"].default_value=(*light,1)
+        tiles.inputs["Mortar"].default_value=(.105,.135,.125,1)
+        links.new(pos,tiles.inputs["Vector"])
+        mix=n.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.28
+        links.new(tiles.outputs["Color"],mix.inputs[1]);links.new(palette.outputs["Color"],mix.inputs[2])
+        color_out=mix.outputs[0]
+        # A negative micro-bevel in the mortar, still exactly the same mesh.
+        height_out=tiles.outputs["Fac"]
+    elif pattern=="paper":
+        rulings=n.new("ShaderNodeTexWave");rulings.wave_type="BANDS";rulings.bands_direction="X"
+        rulings.inputs["Scale"].default_value=10.;rulings.inputs["Distortion"].default_value=.18
+        links.new(pos,rulings.inputs["Vector"])
+        ink=n.new("ShaderNodeValToRGB");ink.color_ramp.elements[0].position=.08;ink.color_ramp.elements[0].color=(.14,.20,.17,1)
+        ink.color_ramp.elements[1].position=.17;ink.color_ramp.elements[1].color=(.74,.58,.30,1)
+        links.new(rulings.outputs["Fac"],ink.inputs["Fac"]);color_out=ink.outputs["Color"]
+    links.new(color_out,p.inputs["Base Color"])
+    if glow:links.new(color_out,p.inputs["Emission Color"])
+    bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.23 if pattern=="floor" else .19
+    bump.inputs["Distance"].default_value=.026 if pattern=="floor" else .018
+    bump.invert=pattern=="floor"
+    links.new(height_out,bump.inputs["Height"]);links.new(bump.outputs["Normal"],p.inputs["Normal"])
     return m
-stone=mat("carved warm slate",(.24,.28,.27),.84)
-wood=mat("dark lacquered timber",(.16,.065,.028),.69)
-edge=mat("polished brass",(.48,.29,.095),.38,.65)
-steel=mat("dark forged steel",(.20,.25,.27),.37,.72)
-hot=mat("ember core",(.94,.21,.035),.55,0.,1.8)
-coal=mat("charcoal",(.045,.038,.03),.94)
-paper=mat("unmarked blueprint parchment",(.69,.59,.38),.86)
-water=mat("quench water",(.09,.24,.25),.24)
+stone=mat("worked basalt",(.19,.23,.22),.81,tones=((.10,.13,.12),(.32,.37,.34)))
+wood=mat("oil finished aged rosewood",(.20,.095,.043),.52,pattern="wood",tones=((.055,.023,.012),(.31,.145,.052)))
+edge=mat("antique engraved bronze",(.47,.28,.10),.34,.72,tones=((.20,.095,.025),(.68,.43,.17)))
+steel=mat("tempered steel",(.25,.31,.33),.28,.82,tones=((.075,.11,.14),(.47,.57,.59)))
+hot=mat("heterogeneous live embers",(.72,.12,.018),.67,0.,2.1,tones=((.08,.013,.004),(.95,.28,.035)))
+coal=mat("charcoal",(.035,.033,.027),.96,tones=((.014,.012,.01),(.10,.076,.044)))
+paper=mat("ruled parchment",(.65,.49,.25),.85,pattern="paper")
+water=mat("blue green quench water",(.065,.17,.16),.23,.12)
+floor_mat=mat("honed green grey stone tiles",(.34,.39,.34),.71,pattern="floor",tones=((.29,.34,.30),(.51,.55,.47)))
+panel_mat=mat("deep jade lacquered screen",(.045,.115,.10),.52,pattern="lacquer",tones=((.014,.040,.036),(.095,.19,.15)))
+pillar_mat=mat("red lacquered hardwood",(.31,.075,.035),.50,pattern="lacquer",tones=((.11,.026,.013),(.44,.12,.055)))
+kiln_mat=mat("heat aged firebrick",(.25,.16,.11),.83,tones=((.09,.065,.05),(.35,.23,.15)))
+# Only OPEN gets original-mesh material overrides after the unchanged CLOSED
+# reference render. Shared data is copied; no transform, shape or route edits.
+def premium_original_surfaces():
+    for o in kept:
+        name=o.name
+        material=None
+        if name.startswith(("marble hall threshold",)):material=floor_mat
+        elif name.startswith(("raised hall podium","projecting marble podium cornice","carved marble post","carved column plinth","post cornice","balustrade square foot","carved finial","kiln masonry base")):material=stone
+        elif name.startswith(("recessed screen","recessed side screen","kiln dark recessed hatch")):material=panel_mat
+        elif name.startswith(("golden lattice upright","lattice transom","side transom","side upright","furnace reinforced bronze hoop","kiln copper collar","kiln gilded lintel","chimney cap")):material=edge
+        elif name.startswith("round timber"):material=pillar_mat
+        elif name.startswith("tall furnace chimney"):material=kiln_mat
+        if material is not None:
+            o.data=o.data.copy()
+            o.data.materials.clear();o.data.materials.append(material)
 def finish(o,name,m):
     o.name="LK_B2_"+name
     for c in list(o.users_collection):c.objects.unlink(o)
@@ -197,6 +253,12 @@ stations=[
  {"id":"F03","activity":["enhance","craft"],"label":"Finishing bench","xy":[146.35,-84.98]},
  {"id":"F04","activity":["study"],"label":"Blueprint desk","xy":[139.60,-86.17]},
  {"id":"F05","activity":["craft","enhance"],"label":"Tool maker","xy":[146.35,-86.17]}]
+# FA02–05: contact points are the tops of the existing furniture, not new
+# feet, work slots, actors or paths. y in the receipt is native-positive.
+contacts={"F01":[139.60,83.72,FLOOR+.79],"F02":[143.,83.72,FLOOR+.985],
+          "F03":[146.35,83.70,FLOOR+.785],"F04":[139.60,87.47,FLOOR+.685],
+          "F05":[146.35,87.47,FLOOR+.985]}
+for row in stations:row["contact_xyz"]=contacts[row["id"]]
 bpy.context.view_layer.update()
 for o in props:
     lo,hi=bounds(o)
@@ -288,6 +350,7 @@ receipt={"schema":"tmb.forge.physical.b2","source_sha256":SOURCE_SHA,"complete_m
          "closed_members":sorted(features),"open_retained_members":sorted(o.name for o in kept),
          "open_removed_members":sorted(o.name for o in removed),"new_meshes":len(props),
          "probe_radius":RADIUS,"body_height":HEIGHT,"sample_step":STEP,"max_step":MAX_STEP,"max_spread":MAX_SPREAD,
+         "premium_art":{"revision":"FA01-08-R1","material_only":True,"same_geometry":True,"contact_profiles":5,"no_item_variants":True},
          "entry_xyz":entry,"stations":stations,"entry_routes":local,"pair_routes":pairs,
          "clear_stations":clear_stations,"clear_routes":clear_routes,"capacity_unchanged":True,
          "geometry_gate":"PASS_SOURCE_SAMPLED_CLEAR" if clear_stations==5 and clear_routes==15 else "HOLD_GEOMETRY",
@@ -320,7 +383,7 @@ def render(key,objects,frame_objects,factor):
     zero=px((0,0,0));ax=px((1,0,0));ay=px((0,-1,0))
     assert abs(ax[0]-zero[0]-25*factor)<.07 and abs(ax[1]-zero[1]-13*factor)<.07
     assert abs(ay[0]-zero[0]+25*factor)<.07 and abs(ay[1]-zero[1]-13*factor)<.07
-    scene.cycles.samples=40 if factor>1 else 24;scene.cycles.adaptive_threshold=.045 if factor>1 else .07
+    scene.cycles.samples=56 if factor>1 else 32;scene.cycles.adaptive_threshold=.035 if factor>1 else .06
     path=OUT/("forge_"+key+".png");scene.render.filepath=str(path);bpy.ops.render.render(write_still=True)
     assert path.stat().st_size>1000
     receipt["layers"][key]={"file":path.name,"sha256":sha(path),"size":[n,n],"native_rect":[-zero[0]/factor,-zero[1]/factor,n/factor,n/factor],"pixel_scale":factor}
@@ -328,6 +391,7 @@ def render(key,objects,frame_objects,factor):
     print("FORGE_B2_RENDER",key,n,flush=True)
 frame_objects=feature+props
 render("closed",feature,frame_objects,1.0)
+premium_original_surfaces()
 render("open",open_objs,frame_objects,1.0)
 render("detail",open_objs,frame_objects,2.4)
 # Context is review only; never duplicate common manufacturing in runtime.

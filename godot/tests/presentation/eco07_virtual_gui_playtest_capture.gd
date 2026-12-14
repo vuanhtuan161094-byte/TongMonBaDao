@@ -1264,6 +1264,37 @@ func _forge_b2_roof_capture(out: String,world: SectIsometricWorldV1,opened: bool
             return await _capture(out.path_join("roof_"+expected+".png"))
     return _fail("Forge B2 actual roof draw missing: "+expected+" actual="+world.forge_b2_last_drawn_layer)
 
+# New art acceptance only: capture actual live profile at 240%, after arrival.
+# No extra transaction, synthetic worker or repeat of the physical route gate.
+func _forge_premium_capture(out: String,worker_id: String,station: String,profile: String) -> Dictionary:
+    screen.call("_forge_focus_worker",worker_id)
+    var deadline: int=Time.get_ticks_msec()+5000
+    var visual: Node=null
+    while Time.get_ticks_msec()<deadline:
+        await process_frame
+        var camera_motion: Tween=screen.get("camera_tween") as Tween
+        var actor: ModularDiscipleActor=screen.get("actor_nodes").get(worker_id) as ModularDiscipleActor
+        visual=actor.get_node_or_null("AT13WorkerVisual") if actor!=null else null
+        if visual!=null and str(visual.get("forge_profile"))==profile and str(visual.get("forge_station"))==station and float(screen.get("map_zoom"))>=2.39 and (camera_motion==null or not camera_motion.is_running()):
+            break
+        visual=null
+    if visual==null:
+        _fail("Forge premium actual live 240% profile missing "+station)
+        return {}
+    var frames: Array[int]=[]
+    var started: int=Time.get_ticks_msec()
+    for i in range(1,7):
+        await create_timer(.18).timeout
+        var f: int=int(visual.get("frame"))
+        if not frames.has(f):
+            frames.append(f)
+        if not await _capture(out.path_join("art_"+profile+"_%02d.png"%i)):
+            return {}
+    if frames.size()<2:
+        _fail("Forge premium stationary animation did not advance "+station)
+        return {}
+    return {"profile":profile,"station":station,"zoom":float(screen.get("map_zoom")),"distinct_animation_frames":frames.size(),"capture_elapsed_ms":Time.get_ticks_msec()-started,"contact_delta":str(visual.get("forge_contact_delta"))}
+
 func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingState,order: Dictionary) -> bool:
     var world: SectIsometricWorldV1=screen.get("iso_world")
     if not world.imperial_space.forge_b2.active:
@@ -1287,6 +1318,12 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     screen.call("_forge_focus_worker",worker_id)
     for i in range(8):
         await process_frame
+    var premium_proof: Array[Dictionary]=[]
+    if world.imperial_space.forge_b2.premium_art:
+        var material_art: Dictionary=await _forge_premium_capture(out,worker_id,"F01","material")
+        if material_art.is_empty():
+            return false
+        premium_proof.append(material_art)
     var wh:=WarehouseSystem.new()
     var material_before: int=wh.v3_quantity(state,&"refined:thanh_thiet")
     state.tick=int(first["finish_tick"])
@@ -1304,6 +1341,11 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     var to_study: Dictionary=await _forge_b2_walk(out,worker_id,"F04","walk_study")
     if to_study.is_empty():
         return false
+    if world.imperial_space.forge_b2.premium_art:
+        var study_art: Dictionary=await _forge_premium_capture(out,worker_id,"F04","study")
+        if study_art.is_empty():
+            return false
+        premium_proof.append(study_art)
     state.tick=int(research["finish_tick"])
     R24EarnedGear.process_site(state,site)
     var learn: Dictionary=R24EarnedGear.start_order(state,worker_key,template,"learn")
@@ -1320,6 +1362,11 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     var to_anvil: Dictionary=await _forge_b2_walk(out,worker_id,"F02","walk_anvil")
     if to_anvil.is_empty():
         return false
+    if world.imperial_space.forge_b2.premium_art:
+        var craft_art: Dictionary=await _forge_premium_capture(out,worker_id,"F02","craft")
+        if craft_art.is_empty():
+            return false
+        premium_proof.append(craft_art)
     state.tick=int(craft["finish_tick"])
     R24EarnedGear.process_site(state,site)
     var job_id: String=str(craft["job_id"])
@@ -1340,7 +1387,7 @@ func _capture_forge_b2_cycle(out: String,state: SimulationState,site: BuildingSt
     var proof: FileAccess=FileAccess.open(out.path_join("forge_b2_cycle_receipt.json"),FileAccess.WRITE)
     if proof==null:
         return _fail("Forge B2 cycle receipt missing.")
-    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"crew_admission":crew_admission,"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
+    proof.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"source_receipt_sha":world.imperial_space.forge_b2.receipt_sha,"worker":worker_id,"material_job":first_id,"material_output_v3":100,"research_job":research["job_id"],"learn_job":learn["job_id"],"craft_job":job_id,"item_id":item_id,"quality":1,"labor_base":180,"station_walks":[to_study,to_anvil],"premium_art_motion":premium_proof,"crew_admission":crew_admission,"roof_closed_open":true,"exact_once":true,"clock":"isolated actual admitted orders, explicitly advanced to finish ticks; no continuous player-clock claim"},"  "))
     proof.close()
     print("FORGE B2 REAL STATION CYCLE PASS")
     return true

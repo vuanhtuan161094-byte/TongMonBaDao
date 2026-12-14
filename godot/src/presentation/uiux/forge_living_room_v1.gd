@@ -184,6 +184,8 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
         preview.mouse_filter=Control.MOUSE_FILTER_IGNORE
         var working: bool=bool(row["active"]) and str(row["activity"])!="study"
+        # Cards retain the original portrait preview and actual product details;
+        # the physical room/map are the only station-specific motion surfaces.
         var atlas:=AtlasTexture.new()
         atlas.atlas=WORKER.texture_for("05_luyen_khi","work" if working else "idle")
         atlas.region=Rect2(Vector2.ZERO,Vector2(256,256))
@@ -221,10 +223,11 @@ func sync_site(state: SimulationState,site: BuildingState,bindings: Dictionary,p
         map_button.pressed.connect(_request_map.bind(str(row["worker_id"])))
         SKIN.skin_navigation(map_button,false)
         content.add_child(map_button)
-    set_process(not animated.is_empty())
+    # Study also animates in the physical room, without using a smithing atlas.
+    set_process(not animated.is_empty() or (physical_canvas.visible and active_count>0))
 
 func _process(delta: float) -> void:
-    if not is_visible_in_tree() or animated.is_empty():
+    if not is_visible_in_tree() or (animated.is_empty() and (physical_canvas==null or not physical_canvas.visible)):
         return
     elapsed+=delta
     if elapsed<0.14:

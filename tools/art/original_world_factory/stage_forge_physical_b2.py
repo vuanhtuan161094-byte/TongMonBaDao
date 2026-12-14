@@ -26,6 +26,12 @@ def main():
     stations={s["id"]:s for s in r["stations"]}
     assert set(stations)=={"F01","F02","F03","F04","F05"}
     assert all(s["status"]=="SOURCE_CLEAR" and s["camera_clear"] and s["foot_body_clear"] and not s["hold"] for s in stations.values())
+    if r.get("premium_art"):
+        assert r["premium_art"]=={"revision":"FA01-08-R1","material_only":True,"same_geometry":True,"contact_profiles":5,"no_item_variants":True}
+        for s in stations.values():
+            c=s["contact_xyz"]
+            assert len(c)==3 and all(math.isfinite(v) for v in c)
+            assert math.dist(c[:2],s["xyz"][:2])<2.0 and .4<c[2]-s["xyz"][2]<1.2
     assert len(r["entry_routes"])==5 and len(r["pair_routes"])==10
     assert {q["id"] for q in r["entry_routes"]}=={"entry:"+s for s in stations}
     assert {q["id"] for q in r["pair_routes"]}=={a+":"+b for a in stations for b in stations if a<b}

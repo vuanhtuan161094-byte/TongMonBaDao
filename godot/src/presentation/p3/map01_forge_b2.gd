@@ -5,6 +5,7 @@ const SOURCE="5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"
 const COMPLETE="84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"
 const ROUTES="5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1"
 var active: bool=false
+var premium_art: bool=false
 var roof_open: bool=false
 var stations: Dictionary={}
 var assigned: Dictionary={}
@@ -14,6 +15,7 @@ var receipt_sha: String=""
 
 func reset() -> void:
     active=false
+    premium_art=false
     roof_open=false
     stations.clear()
     assigned.clear()
@@ -65,6 +67,7 @@ func load_pack(root: String,space) -> bool:
         if not native_rect.position.is_finite() or not native_rect.size.is_finite() or native_rect.size.x<=0 or native_rect.size.y<=0:
             return false
         new_art[k]={"path":path,"rect":native_rect}
+    var premium: bool=str(m.get("premium_art",{}).get("revision",""))=="FA01-08-R1"
     var new_stations: Dictionary={}
     for raw: Dictionary in m.get("stations",[]):
         var id: String=str(raw.get("id",""))
@@ -73,6 +76,11 @@ func load_pack(root: String,space) -> bool:
         if id not in ["F01","F02","F03","F04","F05"] or new_stations.has(id) or not point.is_finite() or raw.get("status")!="SOURCE_CLEAR" or not bool(raw.get("camera_clear",false)) or not bool(raw.get("foot_body_clear",false)):
             return false
         new_stations[id]={"world":point,"xyz":xyz,"activity":raw.get("activity",[])}
+        if premium:
+            var contact: Vector2=_point(raw.get("contact_xyz",[]),space)
+            if not contact.is_finite() or point.distance_to(contact)<1.0 or point.distance_to(contact)>100.0:
+                return false
+            new_stations[id]["contact_world"]=contact
     if new_stations.size()!=5:
         return false
     var entry: Vector2=_point(m.get("entry_xyz",[]),space)
@@ -112,6 +120,7 @@ func load_pack(root: String,space) -> bool:
     art=new_art
     receipt_sha=digest
     active=true
+    premium_art=premium
     print("MAP01 FORGE B2 SOURCE ACTIVE 5 stations 15 sampled routes; candidate native acceptance required")
     return true
 
@@ -171,6 +180,8 @@ func bind(state: SimulationState,jobs: Dictionary,targets: Dictionary,holds: Dic
         var s: Dictionary=stations[station]
         var xyz: Array=s["xyz"]
         targets[key]={"disciple_id":key,"job_id":str(job["job_id"]),"building_id":str(job["building_id"]),"profession":"forging","mode":"work","source_slot":station_ids.find(station),"xy":Vector2(float(xyz[0]),float(xyz[1])),"height":float(xyz[2]),"world":s["world"],"binding":"SOURCE_SLOT_CANDIDATE","forge_b2":true,"station":station,"activity":profile}
+        if premium_art and s.has("contact_world"):
+            targets[key]["forge_contact_world"]=s["contact_world"]
         holds.erase(key)
 
 func motion_to(from_point: Vector2,station: String,space) -> Dictionary:
