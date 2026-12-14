@@ -725,6 +725,70 @@
             "direction": "No telegraph, no frames, main VFX shows actual attack extent. Current art not acceptable. Keep original sword/actor and gameplay locks.",
             "audit": "R4.2 body radius derived from physical sword length; contact fixture 1.551 of 2.6 cells, not full reach. Leaf-shaped thin material, weak convergence, rigid motion, generic oversized contact. Stop cosmetic polish; independent original light-first source master and full-range fixture proof proposed.",
             "scope": "Human only, docs/audit; no runtime, source archive, other skills, or Save changes. Tiên/Thần and PvE HOLD."
+          },
+          "kim_mach_r5_human": {
+            "status": "ART_REWORK_REQUIRED_OWNER_VISUAL_PENDING",
+            "style_bible": "4ed45382e827d7af3d820b605d027a9c0a4df0bf",
+            "owner_scope": "C — TOTAL ART REFOUNDATION, Human only, no preview frame, true visual reach, retain approved sword, every LOCK, no gameplay",
+            "basis_archive_sha256": "d9427cf4a2622ab77414145e84a91d9147a1d7cb5e1bb96ae05a425b87e32023",
+            "scope": "New independent r5_human renderer/scene and original deterministic RGBA directional brush sequence. Does not run R4.x effect process. Preserves original actor/socket/weapon; projected committed fixture geometry, synthetic contact events only. No new gameplay/Save/other forms.",
+            "native": {
+              "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+              "renderer": "GL Compatibility",
+              "cases": 9,
+              "encoded_frames": 798,
+              "resolution": "1280x720",
+              "fps": 60,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "direction_indices": [
+                0,
+                4
+              ],
+              "original_body_cels": 4,
+              "rgba_states": 38,
+              "unique_rgba_files": 37,
+              "transparent_terminal_states": 2,
+              "fixture_length": 2.6,
+              "fixture_width": 1,
+              "source_peak_alpha_gt16_longitudinal_cells": 2.5932203389830506,
+              "targets_axial": [
+                0.82,
+                1.551,
+                2.48,
+                2.35
+              ],
+              "edge_lateral": 0.43,
+              "miss_lateral": 0.88,
+              "review_release": 18,
+              "review_contact": 21,
+              "review_end": 42,
+              "original_release": 12,
+              "original_contact": 15,
+              "original_end": 30,
+              "miss_contacts": 0,
+              "range_overlay_frames": 0,
+              "diagnostic_overlay_frames": 0,
+              "inherited_archive_files_identical": 337,
+              "checks": "Strict local import/check, nine native captures and ffprobe, synthetic event receipts, near/mid/far/edge/miss, light/dark, front/mirror, original cadence, same camera R4.2 comparison, all base ZIP members exact.",
+              "receipt_sha256": "a6e0b92e89f0429c5eba16cb6c41d002e44338142c3ff35efbde828629ea55d3",
+              "comparison_sha256": "3b4ec22036e259b6fc3874ec91bc265d452eee83c10afecae262fb9616b47cfe",
+              "comparison_board_sha256": "098038a28b10b4051f7309b18f3cc9f3bbfbe636b088ca79410fdba59e719202"
+            },
+            "archive": {
+              "name": "F01_R5_Total_Art_Refoundation.zip",
+              "sha256": "751362b98caa2f770211e2c637a9e9bf234d3ef3847013b03a315923205ae422",
+              "bytes": 26877778,
+              "files": 472,
+              "repository_binary_uploaded": false
+            },
+            "source_sha256": {
+              "script": "89ab1b808edab2ddb522edf83c03d84ff3710ac7ba80bf0e80033ead10649803",
+              "builder": "91817f9be5a9a68cbe6ad9545c317f2cccc568e427d199249866e89e881e2d95"
+            },
+            "limitations": "Original procedural RGBA not an independently hand-illustrated or Blender render source. Source G3 final art not accepted. True mapped fixture length is corrected but actual live hit mapping unverified. Main energy still reads as narrow projected stream/thrust, impact cross-stroke and weak charge; four actor cels, front/mirror only. No actual PvE collision, crowd or Web performance proof. Do not promote as VFX MASTER or proceed to Tiên/Thần."
           }
         },
         "G05": {
