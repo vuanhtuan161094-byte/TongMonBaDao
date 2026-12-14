@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KK-R6: master xianxia cave relief, mineral-bearing rock and layered local light on the R5.1 source layout.
+"""KK-R6.1: continuous weathered cliff material and sculpted crown correction on the verified R6 source layout.
 Offline source production. Never edit the original .blend, route receipt,
 canonical map, economy or Save. A new geometry check is not gameplay proof.
 blender -b R1.blend -t 4 --python-exit-code 1 --python this.py -- LIVING OUT
@@ -45,7 +45,7 @@ right,up,toward=(rot@Vector(a) for a in [(1,0,0),(0,1,0),(0,0,1)])
 # Local coordinates are the exact original parcel axes, not a V4 grid.
 # Excavation replaces only the selected feature in the proposed OPEN state.
 # The CLOSED state uses the unmodified original source, including its shell.
-candidate=bpy.data.collections.new("KK_R6_MINE_INTERIOR")
+candidate=bpy.data.collections.new("KK_R6_1_MINE_INTERIOR")
 scene.collection.children.link(candidate)
 new_objects=[]
 walkables=[]
@@ -174,6 +174,24 @@ cavity=material("deep_cave_recess",(.025,.038,.048),0,.91)
 mineral_surface(cavity,[(.007,.012,.018),(.022,.035,.045),(.065,.087,.097)],.14)
 seam_stone=material("oxidized_cleavage",(.23,.15,.075),0,.82)
 mineral_surface(seam_stone,[(.047,.044,.028),(.145,.12,.064),(.31,.25,.13)],.20)
+# R6 review: abrupt per-cell color changes look like triangular tiles.
+# One world-space continuous stone shader across the two cliff masses;
+# softly varying iron-oxide patches and fractured strata, not material IDs.
+cliff_rock=material("coherent_mountain_stone",(.125,.164,.169),0,.84)
+mineral_surface(cliff_rock,[(.035,.052,.061),(.118,.162,.166),(.285,.317,.292)],.27,1.75)
+cn,cl,cb=nodes(cliff_rock)
+cv=coords(cliff_rock,(.76,.76,1.35))
+oxides=noise(cliff_rock,cv,.72,3.4,.66,"Broad oxidized strata")
+oxide_mask=ramp(cliff_rock,oxides,[(.36,(0,0,0)),(.60,(.045,.045,.045)),(.84,(.32,.32,.32))],"Subtle weathered iron stain")
+old_pigment=cb.inputs["Base Color"].links[0].from_socket
+blend=cn.new("ShaderNodeMixRGB");blend.blend_type="MIX"
+cl.new(oxide_mask,blend.inputs[0]);cl.new(old_pigment,blend.inputs[1])
+blend.inputs[2].default_value=(.20,.145,.085,1)
+cl.new(blend.outputs["Color"],cb.inputs["Base Color"])
+for node in cn:
+    if node.type=="BUMP":
+        node.inputs["Strength"].default_value*=.72
+        node.inputs["Distance"].default_value*=.78
 # Names and IDs verified against BuildingSystem.MINE_ORE_OPTIONS and
 # ResourceRegistry. Art-only shape codes, never a new resource or unlock.
 ORE_PROFILES={
@@ -412,33 +430,64 @@ def cliff_relief(name,axis,lo,hi,columns,seed):
                 verts.append(tuple(point(x,y,z)))
     stride=(columns+1)*rows
     def ix(shell,i,j):return shell*stride+i*rows+j
+    # R6 has a single flat extruded cap across the cliff thickness. Replace
+    # that cap with two irregular ridge rows, without changing the front
+    # wall, existing footprint, alcove, projected veins, or work surface.
+    for i in range(columns+1):
+        u=i/columns
+        k=ix(1,i,rows-1)
+        q=Vector(verts[k]);q.z+=.10*math.sin(math.tau*2.2*u+.9)+.095*math.sin(math.tau*4.3*u)
+        verts[k]=tuple(q)
+    crown_start=len(verts)
+    for i in range(columns+1):
+        u=i/columns
+        a=Vector(verts[ix(0,i,rows-1)]);b=Vector(verts[ix(1,i,rows-1)])
+        # Broad asymmetrical crest broken up by secondary ridges. Every
+        # new vertex stays between the original front and rear XY edges.
+        t=.29+.075*math.sin(math.tau*2.3*u+.7)
+        w=.69+.06*math.sin(math.tau*3.1*u+1.2)
+        c=a.lerp(b,t);e=a.lerp(b,w)
+        c.z+=.20+.16*(.5+.5*math.sin(math.tau*2.1*u+.5))+.045*math.sin(i*1.7)
+        e.z+=.10+.13*(.5+.5*math.sin(math.tau*3.2*u+1.6))+.038*math.sin(i*2.0)
+        verts.extend([tuple(c),tuple(e)])
+    def crest(i):
+        return (ix(0,i,rows-1),crown_start+i*2,crown_start+i*2+1,ix(1,i,rows-1))
     def emit(face,mat):
         faces.append(face);mat_ids.append(mat)
     for shell in (0,1):
         for i in range(columns):
             for j in range(rows-1):
                 a,b,c,e=ix(shell,i,j),ix(shell,i+1,j),ix(shell,i+1,j+1),ix(shell,i,j+1)
-                mid=lo+(hi-lo)*(i+.5)/columns
-                layer=j+.34*math.sin(i*.19)+.21*math.sin(i*.55+j*.38)
-                mat=2 if j==0 else (1 if int(layer)%4==2 else 0)
-                if shell:mat=1 if j>=rows-3 else 0
-                if not shell and axis=="rear" and abs(mid)<1.83 and j<5:mat=3
-                elif not shell and int(layer)%6==4 and math.sin(i*.21)>.35:mat=4
+                # Continuous world-space shader handles strata and oxidation;
+                # the physical recess and local lights provide real darkness.
+                mat=0
                 if (i+j)%2:
                     emit((a,b,e),mat);emit((b,c,e),mat)
                 else:
                     emit((a,b,c),mat);emit((a,c,e),mat)
     for i in range(columns):
-        for j in (0,rows-1):
-            emit((ix(0,i,j),ix(0,i+1,j),ix(1,i+1,j),ix(1,i,j)),1 if j else 2)
+        emit((ix(0,i,0),ix(0,i+1,0),ix(1,i+1,0),ix(1,i,0)),1)
+        a=crest(i);b=crest(i+1)
+        for k in range(3):
+            # Triangulated irregular 3D crown instead of the flat top strip.
+            if (i+k)%2:
+                emit((a[k],b[k],a[k+1]),0);emit((b[k],b[k+1],a[k+1]),0)
+            else:
+                emit((a[k],b[k],b[k+1]),0);emit((a[k],b[k+1],a[k+1]),0)
     for i in (0,columns):
         for j in range(rows-1):
-            emit((ix(0,i,j),ix(0,i,j+1),ix(1,i,j+1),ix(1,i,j)),2)
+            emit((ix(0,i,j),ix(0,i,j+1),ix(1,i,j+1),ix(1,i,j)),0)
+        a=crest(i)
+        emit((a[0],a[1],a[2]),0);emit((a[0],a[2],a[3]),0)
     mesh=bpy.data.meshes.new("KK_"+name);mesh.from_pydata(verts,[],faces);mesh.update()
-    for m in (stone,strata,dark,cavity,seam_stone):mesh.materials.append(m)
+    for m in (cliff_rock,dark):mesh.materials.append(m)
     for p,mi in zip(mesh.polygons,mat_ids):p.material_index=mi
     bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
     assert all(e.is_manifold for e in bm.edges),name
+    # Angle-limited normals remove tiny triangulation shading boundaries
+    # while retaining hard geological breaks. Physical triangles unchanged.
+    for f in bm.faces:f.smooth=True
+    for e in bm.edges:e.smooth=e.calc_face_angle(0.0)<math.radians(38)
     bm.to_mesh(mesh);bm.free();mesh.update()
     o=bpy.data.objects.new("KK_"+name,mesh);candidate.objects.link(o);new_objects.append(o)
     return o
@@ -791,8 +840,8 @@ for i,(a,route) in enumerate(zip(anchors,routes)):
 assert Counter(a["ore_appearance"] for a in anchors)==dict.fromkeys(ORE_PROFILES,2)
 assert len(vein_receipts)==27 and all(v["surface_hits"]==4*v["cross_sections"] for v in vein_receipts)
 assert len(decorative_shards)==6
-receipt={"schema":"tmb.mining.architecture.r6","status":"SOURCE_CANDIDATE_NOT_RUNTIME",
-         "art_revision":"R6_MASTER_CAVE_ART",
+receipt={"schema":"tmb.mining.architecture.r6.1","status":"SOURCE_CANDIDATE_NOT_RUNTIME",
+         "art_revision":"R6_1_FOCUSED_CROWN_MATERIAL_RENDER_CORRECTION",
          "r2_roots_and_waypoints_unchanged":True,
          "ore_profiles":ORE_PROFILES,"ore_station_counts":dict(Counter(a["ore_appearance"] for a in anchors)),
          "station_mesh_names":station_mesh_names,"local_light_count":len(art_lights),
@@ -804,6 +853,7 @@ receipt={"schema":"tmb.mining.architecture.r6","status":"SOURCE_CANDIDATE_NOT_RU
          "tool_art":{"picks":10,"baskets":5,"hoist_drums":2,"scope":"static physical art only, not worker animation or new gameplay"},
          "wall_veins":"seven decorative surface-projected lode segments, no additional mineable node",
          "master_cave_art":{"rear_columns":48,"side_columns":40,"vertical_levels":10,"ore_host_profiles":10,"embedded_decorative_shards":[o.name for o in decorative_shards],"unchanged_work_surface":True,"source_cutaway_only":True},
+         "r6_1_focused_visual_correction":{"crest_rows":2,"unchanged_inner_wall":True,"continuous_cliff_material":True,"normal_break_degrees":38,"high_density_cycles_samples":80,"high_density_adaptive_threshold":.028},
          "cave_relief_meshes":[rear_cliff.name,side_cliff.name],
          "blind_recess":"physical recessed rear mass, closed timber barrier; no navigable adit or new job route",
          "standalone_lighting":"original light energy x0.48 and world background x0.58; local warm task and cool mineral bounce; CLOSED and context use original fill",
@@ -833,20 +883,20 @@ dump()
 bpy.ops.object.select_all(action="DESELECT")
 for o in new_objects:o.select_set(True)
 bpy.context.view_layer.objects.active=new_objects[0]
-model=OUT/"Imperial_Mine_R6.glb"
+model=OUT/"Imperial_Mine_R6_1.glb"
 bpy.ops.export_scene.gltf(filepath=str(model),export_format="GLB",use_selection=True,export_apply=True)
 assert model.stat().st_size>10000
 receipt["model"]={"file":model.name,"sha256":sha(model),"coordinate_system":"Blender source coordinates; glTF Y-up export","material_scope":"basic PBR fallback; use native baked PNGs or editable shader collection for full look"}
 # Save a standalone appendable collection with dependent material graphs and
 # lights, not a second copy of the locked 184x160 master scene.
-source_model=OUT/"Imperial_Mine_R6_editable.blend"
+source_model=OUT/"Imperial_Mine_R6_1_editable.blend"
 bpy.data.libraries.write(str(source_model),{candidate},fake_user=True,compress=True)
 assert source_model.stat().st_size>10000
 receipt["editable_source"]={"file":source_model.name,"sha256":sha(source_model),"collection":candidate.name,"kind":"appendable Blender collection with shader graphs and local lights"}
 dump()
 # Aligned closed/open native layers at 25:13 and a higher-density close-up.
 # The old source is kept intact; output is independently addressable.
-cam=bpy.data.objects.new("KK_R6_CAMERA",bpy.data.cameras.new("KK_R6_CAMERA"))
+cam=bpy.data.objects.new("KK_R6_1_CAMERA",bpy.data.cameras.new("KK_R6_1_CAMERA"))
 scene.collection.objects.link(cam);cam.rotation_euler=rot.to_euler();cam.data.type="ORTHO";cam.data.clip_end=1000;scene.camera=cam
 scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=40
 scene.cycles.use_denoising=True;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.055;scene.cycles.max_bounces=4
@@ -889,19 +939,27 @@ def render(name,objects,ppu,context=False):
     zero=px((0,0,0));ax=px((1,0,0));ay=px((0,-1,0));factor=ppu/(25*math.sqrt(2))
     assert abs(ax[0]-zero[0]-25*factor)<.07 and abs(ax[1]-zero[1]-13*factor)<.07
     assert abs(ay[0]-zero[0]+25*factor)<.07 and abs(ay[1]-zero[1]-13*factor)<.07
+    # R6 close-ups retained visible sampling grain. Budget additional
+    # Cycles samples only for genuine 240% review images; CLOSED/context
+    # retain original settings and lighting. Never post-filter evidence.
+    high_density=ppu>25*math.sqrt(2)*1.5
+    scene.cycles.samples=80 if high_density else 40
+    scene.cycles.adaptive_threshold=.028 if high_density else .055
+    if hasattr(scene.cycles,"adaptive_min_samples"):
+        scene.cycles.adaptive_min_samples=16 if high_density else 0
     path=OUT/(name+".png");scene.render.filepath=str(path)
     bpy.ops.render.render(write_still=True)
     assert path.stat().st_size>1000
     receipt["renders"][name]={"file":path.name,"sha256":sha(path),"size":[n,n],"world_zero_px":zero,
-                              "pixels_per_source_unit":ppu,"source_context":context,"new_local_lights":open_lighting,"standalone_cave_lighting":cave_view}
+                              "pixels_per_source_unit":ppu,"source_context":context,"new_local_lights":open_lighting,"standalone_cave_lighting":cave_view,"cycles_samples":scene.cycles.samples,"adaptive_threshold":scene.cycles.adaptive_threshold}
     dump()
 native_ppu=25*math.sqrt(2)
 frame(pts,native_ppu)
-render("mine_R6_CLOSED_original",feature,native_ppu)
-render("mine_R6_OPEN_geometry",new_objects,native_ppu)
+render("mine_R6_1_CLOSED_original",feature,native_ppu)
+render("mine_R6_1_OPEN_geometry",new_objects,native_ppu)
 detail_pts=[o.matrix_world@Vector(v) for o in new_objects for v in o.bound_box]
 frame(detail_pts,native_ppu*2.4)
-render("mine_R6_OPEN_detail_240",new_objects,native_ppu*2.4)
+render("mine_R6_1_OPEN_detail_240",new_objects,native_ppu*2.4)
 # Five actual camera crops at native 240% scale (not enlarged screenshots,
 # thumbnails, generated concept art or synthetic sprite sheets).
 for ore,p in ore_review_centres.items():
@@ -917,18 +975,18 @@ ppu=native_ppu*2.4;n=384;centre=point(4.30,16.3,floor_z+1.25)
 scene.render.resolution_x=n;scene.render.resolution_y=n;cam.data.ortho_scale=n/ppu
 cam.location=right*centre.dot(right)+up*centre.dot(up)+toward*200
 bpy.context.view_layer.update()
-render("mine_R6_hoist_detail_240",new_objects,ppu)
+render("mine_R6_1_hoist_detail_240",new_objects,ppu)
 # Additional native-density evidence of the actual blind alcove and lodes.
 ppu=native_ppu*2.4;n=640;centre=point(-2.4,17.0,floor_z+2.55)
 scene.render.resolution_x=n;scene.render.resolution_y=n;cam.data.ortho_scale=n/ppu
 cam.location=right*centre.dot(right)+up*centre.dot(up)+toward*200
 bpy.context.view_layer.update()
-render("mine_R6_lingmai_recess_240",new_objects,ppu)
+render("mine_R6_1_lingmai_recess_240",new_objects,ppu)
 # Same exact parcel with preserved surrounding mining compound for seam review.
 context_objects=[original_mine[n] for n in sorted(open_preserved)]+new_objects
 context_pts=[o.matrix_world@Vector(v) for o in context_objects for v in o.bound_box]
 frame(context_pts,native_ppu)
-render("mine_R6_OPEN_context",context_objects,native_ppu,True)
+render("mine_R6_1_OPEN_context",context_objects,native_ppu,True)
 assert sha(SOURCE)==SOURCE_HASH and sha(LIVING/"complete_manifest.json")==MANIFEST_HASH
 receipt["source_unchanged"]=True
 receipt["complete"]=True
@@ -936,6 +994,6 @@ receipt["geometry_gate"]="PASS_SOURCE_PROBES" if receipt["clear_anchors"]==10 an
 receipt["preserved_side_hoist_feature_count"]=len(retained_feature)
 receipt["seam_correction"]="single continuous manifold floor; visual review of revised render required"
 dump()
-print("KK_R6_PREMIUM_CAVE_ARCHITECTURE_COMPLETE",receipt["new_meshes"],receipt["clear_anchors"],receipt["clear_routes"],receipt["ore_station_counts"],receipt["geometry_gate"],flush=True)
+print("KK_R6_1_PREMIUM_CAVE_ARCHITECTURE_COMPLETE",receipt["new_meshes"],receipt["clear_anchors"],receipt["clear_routes"],receipt["ore_station_counts"],receipt["geometry_gate"],flush=True)
 # Keep artifact even if a physical route fails. CI must not advertise success.
 assert receipt["geometry_gate"]=="PASS_SOURCE_PROBES", "KK_R2 source geometry requires clearance correction"
