@@ -774,12 +774,12 @@ static func advance_projectile(battle, cast: Dictionary) -> bool:
     var origin: Vector2 = cast["flight_origin"]
     var aim: Vector2 = cast["flight_aim"]
     var distance := float(cast["flight_distance"])
-    var from := float(cast["flight_traveled"])
-    var to := minf(distance,from+float(spec["projectile_speed"])*battle.STEP_SECONDS)
-    var count := maxi(1,ceili((to-from)/0.125))
+    var travel_start := float(cast["flight_traveled"])
+    var travel_end := minf(distance,travel_start+float(spec["projectile_speed"])*battle.STEP_SECONDS)
+    var count := maxi(1,ceili((travel_end-travel_start)/0.125))
     var previous := at
     for i in range(1,count+1):
-        var progress := lerpf(from,to,float(i)/float(count))
+        var progress := lerpf(travel_start,travel_end,float(i)/float(count))
         at = origin.lerp(aim,progress/distance) if distance > 0.000001 else origin
         if not clear_segment(battle,previous,at):
             flight_event(battle,caster,cast,"projectile_miss",previous,"terrain")
@@ -791,8 +791,8 @@ static func advance_projectile(battle, cast: Dictionary) -> bool:
             return false
         previous = at
     cast["flight_pos"] = at
-    cast["flight_traveled"] = to
-    if to >= distance-0.000001:
+    cast["flight_traveled"] = travel_end
+    if travel_end >= distance-0.000001:
         flight_event(battle,caster,cast,"projectile_miss",at,"target_left_trajectory")
         return false
     cast["ready"] = battle.now+battle.STEP_SECONDS

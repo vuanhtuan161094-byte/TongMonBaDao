@@ -49,6 +49,19 @@ func _run() -> void:
         return
     if not _check(_pvf02_runtime_signature_test(),"PVF02 real four-target signature and mid-cast Save"):
         return
+    if not _check(_pvf03_floor_test(),"PVF03 source floor proof, immutable V1 and new-life level diversity"):
+        return
+    if not _check(_pvf03_projectile_test("bich_thuy_xa",2,false),"PVF03 actual Thuy Tien flight, impact and mid-flight restore"):
+        return
+    if not _check(_pvf03_projectile_test("quy_hoa_phap_su",15,true),"PVF03 actual Quy Hoa flight and loss-based heal"):
+        return
+    if not _check(_pvf03_miss_test(),"PVF03 fixed aim target moved out; no damage"):
+        return
+    if not _check(_pvf03_terrain_test(),"PVF03 actual terrain blocks projectile before impact"):
+        return
+    if not _check(_pvf03_lateral_test(),"PVF03 U Mieu sidestep, single contact and root refusal"):
+        return
+    print("PVF03_MONSTER_COMBAT_PASS "+JSON.stringify({"source_admitted_signatures":37,"projectile_hit_replay":2,"projectile_miss":true,"terrain":true,"lateral":true,"source_floor_proof":true,"v1_snapshot_compatibility":true}))
     var registry := ResourceRegistry.new()
     var regions: Array = HuntingMapV2.REGION_CONTENT.keys()
     regions.append_array(HuntingMapV2.R24_REGIONS.keys())
@@ -437,3 +450,249 @@ func _pvf02_runtime_signature_test() -> bool:
         if float(battle.actors[id]["hp"]) >= float(battle.actors[id]["max_hp"]) or not is_equal_approx(float(battle.actors[id]["hp"]),float(replay.actors[id]["hp"])):
             return false
     return true
+
+
+# PVF03 scoped fixtures use the actual native actors, scheduler and HP
+# settlement. Delayed player actions isolate the monster signature; target
+# relocation is a negative-only contact stimulus, never a player Save grant.
+func _pvf03_floor_test() -> bool:
+    var pvf = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+    var actions: Dictionary = pvf.load_actions()
+    if actions.size() != 37:
+        return false
+    for spec in actions.values():
+        if not bool(spec.get("enabled",false)):
+            return false
+    for anchor in [1,5,10]:
+        var seen := {}
+        for seed in range(256):
+            var chosen: int = pvf.floor_for(seed,"floor_fixture",0,"truc_thu",anchor,"thanh_truc_lam")
+            if chosen < clampi(anchor-1,1,8) or chosen > clampi(anchor+1,3,10):
+                return false
+            seen[chosen] = true
+            if pvf.floor_for(seed,"fallback",0,"vo_tuong_yeu_long",4,"hunt_r30") != 4:
+                return false
+        if seen.size() != 3:
+            return false
+    var source := MonsterCatalogueV2.create_actor("truc_thu",1,1,"pvf03_floor/mob_00")
+    source["id"] = "mob_00"
+    source["region_id"] = "thanh_truc_lam"
+    source["position"] = Vector2(8.5,8.5)
+    var life_floors := {}
+    for seed in range(32):
+        var raw: Dictionary = source.duplicate(true)
+        if not pvf.prepare_new_life(raw,seed,0):
+            return false
+        var life: Dictionary = raw["pvf01_life"]
+        var actor := {"id":raw["id"],"side":"monster","species_id":raw["species_id"],"tier":raw["tier"],
+            "stats":raw["stats"].duplicate(true),"max_hp":float(raw["stats"]["max_hp"]),"primary_element":raw["primary_element"],"move_speed":2.2}
+        pvf.bind_actor(actor,raw)
+        if not pvf.matches_source(actor,source,seed) or int(raw["floor_index"]) != 1 or int(actor["combat_level"]) != int(life["floor"]):
+            return false
+        life_floors[life["floor"]] = true
+        var tampered: Dictionary = actor.duplicate(true)
+        tampered["pvf01_life"]["floor"] = 10
+        if pvf.matches_source(tampered,source,seed):
+            return false
+    if life_floors.size() < 2:
+        return false
+    # Reconstruct the exact prior V1 metadata and raw-round rule, then
+    # execute actual SnapshotV2 save/load without retroactive level roll.
+    var prior: Dictionary = source.duplicate(true)
+    if not pvf.prepare_new_life(prior,42,0):
+        return false
+    var old: Dictionary = prior["pvf01_life"]
+    var preview: Dictionary = pvf.preview_individual(pvf.load_registry(),source,42,0)
+    old["version"] = 1
+    old["floor"] = 1
+    for field in ["source_floor","source_region","level"]:
+        old.erase(field)
+    prior["stats"] = preview["candidate_stats"].duplicate(true)
+    prior["hp"] = float(prior["stats"]["max_hp"])
+    for channel in pvf.CORE:
+        old["core_factors"][channel] = float(prior["stats"][channel])/float(source["stats"][channel])
+    var stats: Dictionary = CombatStatsV2.derive(2,1,2,1,0.0)["stats"]
+    var party := [{"id":"hunter","party_id":"fixture","role":"ranged","position":Vector2(12.5,8.5),
+        "basic_range":9.0,"stats":stats,"hp":stats["max_hp"]}]
+    var battle := MapBattleV2.new(42)
+    if not bool(battle.setup("pvf03_floor",party,[prior]).get("ok",false)):
+        return false
+    var loaded := MapBattleSnapshotV2.load(MapBattleSnapshotV2.save(battle))
+    if not bool(loaded.get("ok",false)):
+        return false
+    var replay: MapBattleV2 = loaded["battle"]
+    return replay.actors["mob_00"]["pvf01_life"] == old and pvf.matches_source(replay.actors["mob_00"],source,42)
+
+func _pvf03_fixture(species: String, realm: int, target_at: Vector2 = Vector2(13.0,9.0), world: bool = false) -> Dictionary:
+    var pvf = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+    var encounter := "pvf03_"+species
+    var source := MonsterCatalogueV2.create_r24_actor(species,1,encounter+"/mob_00")
+    if not bool(source.get("ok",false)):
+        return {}
+    source["id"] = encounter+"/mob_00" if world else "mob_00"
+    source["position"] = Vector2(8.5,9.0) if not world else Vector2(4.5,5.5)
+    var actor_id := str(source["id"])
+    if world:
+        source["spawn_slot_id"] = "C01:S01"
+        source["slot_generation"] = 1
+    if not pvf.prepare_new_life(source,42,1 if world else 0):
+        return {}
+    var stats: Dictionary = CombatStatsV2.derive(realm+1,1,realm+1,1,0.0)["stats"]
+    var party := [{"id":"hunter","party_id":"fixture","role":"ranged","position":target_at,
+        "basic_range":9.0,"stats":stats,"hp":stats["max_hp"]}]
+    var battle := MapBattleV2.new(42)
+    var ready := {}
+    if world:
+        var blocked := PackedByteArray()
+        blocked.resize(12*12)
+        blocked[5*12+6] = 1
+        ready = battle.setup_open_world(encounter,party,[source],{"bounds":Rect2(Vector2.ZERO,Vector2(12,12)),
+            "navigation":{"width":12,"height":12,"blocked":blocked,
+            "source_blob_sha":"0123456789abcdef0123456789abcdef01234567","source_map":"synthetic_pvf03_terrain"},"auto_hunt":true})
+    else:
+        ready = battle.setup(encounter,party,[source])
+    if not bool(ready.get("ok",false)):
+        push_error("PVF03 fixture setup "+str(ready))
+        return {}
+    var caster: Dictionary = battle.actors[actor_id]
+    caster["next_basic"] = 20.0
+    caster["next_skill"] = 0.0
+    battle.actors["hunter"]["next_basic"] = 20.0
+    battle.actors["hunter"]["next_skill"] = 20.0
+    return {"battle":battle,"caster_id":actor_id}
+
+func _pvf03_wait_launch(battle: MapBattleV2) -> bool:
+    for i in range(16):
+        if not bool(battle.step().get("ok",false)):
+            return false
+        if battle.pending_casts.size() == 1 and bool(battle.pending_casts[0].get("pvf03_flight",false)):
+            return true
+    return false
+
+func _pvf03_event_count(battle: MapBattleV2, kind: String, skill_id: String) -> int:
+    var total := 0
+    for event in battle.events:
+        if str(event.get("type","")) == kind and str(event.get("skill_id","")) == skill_id:
+            total += 1
+    return total
+
+func _pvf03_projectile_test(species: String, realm: int, heal: bool) -> bool:
+    var fixture := _pvf03_fixture(species,realm)
+    if fixture.is_empty():
+        return false
+    var battle: MapBattleV2 = fixture["battle"]
+    var id := str(fixture["caster_id"])
+    var caster: Dictionary = battle.actors[id]
+    var skill_id := "tmb.monster.skill."+species+".signature"
+    if heal:
+        caster["hp"] = float(caster["max_hp"])*0.5
+    var before := float(battle.actors["hunter"]["hp"])
+    var before_caster := float(caster["hp"])
+    if not _pvf03_wait_launch(battle) or float(battle.actors["hunter"]["hp"]) != before or _pvf03_event_count(battle,"skill_hit",skill_id) != 0:
+        return false
+    var launch_at := battle.now
+    var flight: Dictionary = battle.pending_casts[0]
+    var distance := float(flight["flight_distance"])
+    var speed: float = float(caster["pvf01_life"]["signature"]["projectile_speed"])
+    if distance <= 4.0 or not is_equal_approx(speed,8.5 if heal else 8.0):
+        return false
+    # One real elapsed step, still in flight; no hit before arrival.
+    if not bool(battle.step().get("ok",false)) or battle.pending_casts.size() != 1 or float(battle.actors["hunter"]["hp"]) != before:
+        return false
+    var moved: Dictionary = battle.pending_casts[0]
+    if not is_equal_approx(float(moved["flight_traveled"]),speed*MapBattleV2.STEP_SECONDS):
+        return false
+    var loaded := MapBattleSnapshotV2.load(MapBattleSnapshotV2.save(battle))
+    if not bool(loaded.get("ok",false)):
+        push_error("PVF03 flight Save "+str(loaded))
+        return false
+    var replay: MapBattleV2 = loaded["battle"]
+    if replay.pending_casts != battle.pending_casts:
+        return false
+    for i in range(12):
+        if battle.pending_casts.is_empty():
+            break
+        battle.step()
+        replay.step()
+    var after := float(battle.actors["hunter"]["hp"])
+    var loss := before-after
+    if not battle.pending_casts.is_empty() or not replay.pending_casts.is_empty() or loss <= 0.0 or battle.now <= launch_at or _pvf03_event_count(battle,"projectile_impact",skill_id) != 1 or _pvf03_event_count(battle,"skill_hit",skill_id) != 1:
+        return false
+    if not is_equal_approx(after,float(replay.actors["hunter"]["hp"])) or not is_equal_approx(float(caster["hp"]),float(replay.actors[id]["hp"])):
+        return false
+    if heal and not is_equal_approx(float(caster["hp"])-before_caster,minf(loss*0.25,float(caster["max_hp"])-before_caster)):
+        return false
+    print("PVF03_PROJECTILE_PASS "+JSON.stringify({"species":species,"speed":speed,"elapsed":battle.now-launch_at,"actual_hp_loss":loss,"mid_flight_replay":true,"heal":float(caster["hp"])-before_caster}))
+    return true
+
+func _pvf03_miss_test() -> bool:
+    var fixture := _pvf03_fixture("bich_thuy_xa",2)
+    if fixture.is_empty():
+        return false
+    var battle: MapBattleV2 = fixture["battle"]
+    var before := float(battle.actors["hunter"]["hp"])
+    if not _pvf03_wait_launch(battle):
+        return false
+    battle.actors["hunter"]["position"] = Vector2(13.0,13.0)
+    for i in range(12):
+        if battle.pending_casts.is_empty():
+            break
+        battle.step()
+    var skill_id := "tmb.monster.skill.bich_thuy_xa.signature"
+    return battle.pending_casts.is_empty() and float(battle.actors["hunter"]["hp"]) == before and _pvf03_event_count(battle,"projectile_miss",skill_id) == 1 and _pvf03_event_count(battle,"skill_hit",skill_id) == 0
+
+func _pvf03_terrain_test() -> bool:
+    var fixture := _pvf03_fixture("bich_thuy_xa",2,Vector2(4.5,3.5),true)
+    if fixture.is_empty():
+        return false
+    var battle: MapBattleV2 = fixture["battle"]
+    var before := float(battle.actors["hunter"]["hp"])
+    if not bool(battle.step().get("ok",false)) or battle.pending_casts.size() != 1:
+        return false
+    # Move the same intended target behind a real blocked navigation cell
+    # during windup; the launched straight flight must hit terrain.
+    battle.actors["hunter"]["position"] = Vector2(7.5,5.5)
+    if not _pvf03_wait_launch(battle):
+        return false
+    for i in range(12):
+        if battle.pending_casts.is_empty():
+            break
+        battle.step()
+    var wall_miss := false
+    for event in battle.events:
+        if str(event.get("type","")) == "projectile_miss" and str(event.get("reason","")) == "terrain":
+            wall_miss = true
+    return wall_miss and battle.pending_casts.is_empty() and float(battle.actors["hunter"]["hp"]) == before
+
+func _pvf03_lateral_test() -> bool:
+    var fixture := _pvf03_fixture("u_minh_mieu",11,Vector2(11.0,9.0))
+    if fixture.is_empty():
+        return false
+    var battle: MapBattleV2 = fixture["battle"]
+    var id := str(fixture["caster_id"])
+    var before: Vector2 = battle.actors[id]["position"]
+    var target_hp := float(battle.actors["hunter"]["hp"])
+    if not bool(battle.step().get("ok",false)) or battle.pending_casts.size() != 1:
+        return false
+    for i in range(12):
+        if battle.pending_casts.is_empty():
+            break
+        battle.step()
+    var after: Vector2 = battle.actors[id]["position"]
+    var skill_id := "tmb.monster.skill.u_minh_mieu.signature"
+    if not is_equal_approx(after.x,before.x) or not is_equal_approx(absf(after.y-before.y),2.0) or float(battle.actors["hunter"]["hp"]) >= target_hp or _pvf03_event_count(battle,"skill_hit",skill_id) != 1:
+        return false
+    var rooted_fixture := _pvf03_fixture("u_minh_mieu",11,Vector2(11.0,9.0))
+    if rooted_fixture.is_empty():
+        return false
+    var rooted: MapBattleV2 = rooted_fixture["battle"]
+    var rooted_actor: Dictionary = rooted.actors[str(rooted_fixture["caster_id"])]
+    rooted_actor["pvf01_effects"] = {"root":{"amount":0.0,"until":10.0,"caster":"hunter"}}
+    var rooted_hp := float(rooted.actors["hunter"]["hp"])
+    if not bool(rooted.step().get("ok",false)) or rooted.pending_casts.size() != 1:
+        return false
+    for i in range(12):
+        if rooted.pending_casts.is_empty():
+            break
+        rooted.step()
+    return rooted_actor["position"] == before and float(rooted.actors["hunter"]["hp"]) == rooted_hp and _pvf03_event_count(rooted,"skill_hit",skill_id) == 0
