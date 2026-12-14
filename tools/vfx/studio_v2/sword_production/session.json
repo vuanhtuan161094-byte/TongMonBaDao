@@ -614,7 +614,7 @@
             "limitations": "Not Blender rendered; analytical projected mesh and 12 RGBA source studies, runtime uses original flow texture. No new character cels; root motion only, four existing authored cels. Follow-through still hook-like, streams somewhat repetitive and bright terrain charge weak. Direction 0 only, programmed motion and synthetic contact. No live PvE, crowd or Web performance proof. Owner visual approval pending. Do not advance to Tiên/Thần."
           },
           "kim_mach_r42_human": {
-            "status": "ART_REWORK_REQUIRED_OWNER_VISUAL_PENDING",
+            "status": "OWNER_VISUAL_REJECTED_ART_REWORK_REQUIRED",
             "style_bible": "72514e681b6b6c02650a4b7722823a0891b19b89",
             "owner_feedback": "R4.1 appears distorted; contact not clear; clarify skill range. Human only.",
             "basis_archive_sha256": "f98c1ba92f8d7de2eed2017ce28c8b583b287592f095a44ceb96f28cc357b28f",
@@ -670,7 +670,7 @@
             "limitations": "Improved recovery silhouette and contact readability. Early release still slightly leaf-like; charge/volume insufficient vs reference, original four body cels limit movement. Rectangular telegraph is candidate, not final art/UX approval. Only front and horizontal mirror, synthetic contact at near physical blade reach, not proof of live damage range. No Blender render, crowd, actual PvE or Web FPS. Keep Tiên/Thần and all other skills HOLD."
           },
           "kim_mach_r42_range_design": {
-            "status": "NATIVE_VISUAL_CANDIDATE_OWNER_PENDING",
+            "status": "OWNER_REJECTED_RANGE_OVERLAY_HISTORICAL_EVIDENCE",
             "owner_scope": "B — range visual design only; exact R4.2 geometry and all locks retained.",
             "style_bible": "72514e681b6b6c02650a4b7722823a0891b19b89",
             "basis_archive_sha256": "d9427cf4a2622ab77414145e84a91d9147a1d7cb5e1bb96ae05a425b87e32023",
@@ -718,6 +718,13 @@
               "builder": "99e595ffdf5b676d261051ac0568e5af25b03bb16b7ac3330dbfff25ec1f5d16"
             },
             "limitations": "Visual region remains strip, intentionally. Light-ground contrast still restrained; crowd/Web performance and live hit-region not proven. R42's original header remains unchanged. No full eight-way body animation or live gameplay verification, no owner art approval. Human only, other forms and PvE HOLD."
+          },
+          "owner_art_correction_20261214": {
+            "status": "OWNER_DIRECTION_RECORDED_REBUILD_NOT_EXECUTED",
+            "style_bible_commit": "4ed45382e827d7af3d820b605d027a9c0a4df0bf",
+            "direction": "No telegraph, no frames, main VFX shows actual attack extent. Current art not acceptable. Keep original sword/actor and gameplay locks.",
+            "audit": "R4.2 body radius derived from physical sword length; contact fixture 1.551 of 2.6 cells, not full reach. Leaf-shaped thin material, weak convergence, rigid motion, generic oversized contact. Stop cosmetic polish; independent original light-first source master and full-range fixture proof proposed.",
+            "scope": "Human only, docs/audit; no runtime, source archive, other skills, or Save changes. Tiên/Thần and PvE HOLD."
           }
         },
         "G05": {
