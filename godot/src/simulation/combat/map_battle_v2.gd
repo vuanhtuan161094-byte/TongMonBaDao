@@ -2,6 +2,7 @@ class_name MapBattleV2
 extends RefCounted
 
 const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+const PVF04 = preload("res://src/simulation/combat/pve_ranked_actions_v1.gd")
 
 # DV2-02D: deterministic, event-driven, group-versus-group map battle.
 # Local world coordinates (0..36, 0..20), never pixel/screen coordinates.
@@ -852,28 +853,33 @@ func step(viewed_map: bool = false) -> Dictionary:
             if world_mode and str(actor["side"]) == "monster":
                 _patrol_world_actor(actor)
             continue
-        if not world_mode and R24EarnedGear.leader_try_begin(self,actor,target):
+        if PVF04.enabled(actor):
+            if now >= float(actor.get("pvf04_stagger_until",-1.0)) and PVF04.try_begin(self,actor):
+                continue
+            if now < float(actor.get("pvf04_stagger_until",-1.0)):
+                continue
+        elif not world_mode and R24EarnedGear.leader_try_begin(self,actor,target):
             continue
-        if PVF.try_signature(self,actor,target):
+        if not PVF.blocked(actor,"silence",now) and PVF.try_signature(self,actor,target):
             continue
         if _try_skittish_withdraw(actor,target):
             continue
         # Armored brute reuses the existing guard action and its counterplay.
         # Preserve real-time guard duration; apply the fixed world CD tempo.
-        if not actor.has("pvf01_life") and _monster_behavior(actor) == "armored_brute" and now >= float(actor["next_skill"]):
+        if not PVF04.enabled(actor) and not PVF.blocked(actor,"silence",now) and not actor.has("pvf01_life") and _monster_behavior(actor) == "armored_brute" and now >= float(actor["next_skill"]):
             if _guard_frontline(actor):
                 if world_mode:
                     actor["next_skill"] = now+(float(actor["next_skill"])-now)*WORLD_COMBAT_TIME_FACTOR
                 continue
-        if str(actor["role"]) == "healer" and now >= float(actor["next_skill"]):
+        if not PVF.blocked(actor,"silence",now) and str(actor["role"]) == "healer" and now >= float(actor["next_skill"]):
             if _heal_ally(actor):
                 continue
-        if str(actor["role"]) == "frontline" and now >= float(actor["next_skill"]):
+        if not PVF.blocked(actor,"silence",now) and str(actor["role"]) == "frontline" and now >= float(actor["next_skill"]):
             if _try_learned_skill(actor,target,true):
                 continue
             if _guard_frontline(actor):
                 continue
-        if now >= float(actor["next_skill"]) and _try_learned_skill(actor,target):
+        if not PVF04.enabled(actor) and not PVF.blocked(actor,"silence",now) and now >= float(actor["next_skill"]) and _try_learned_skill(actor,target):
             continue
         var distance := (actor["position"] as Vector2).distance_to(target["position"])
         var basic_attack_range := float(actor["range"])
@@ -907,7 +913,7 @@ func step(viewed_map: bool = false) -> Dictionary:
                     actor["position"] = _keep_inside((actor["position"] as Vector2)+direction*delta)
                     _event("move",{"actor_id":id,"position":actor["position"]})
             continue
-        if now >= float(actor["next_skill"]):
+        if not PVF04.enabled(actor) and not PVF.blocked(actor,"silence",now) and now >= float(actor["next_skill"]):
             if not actor.has("pvf01_life") and (str(actor["tier"]) == "elite" or str(actor["tier"]) == "boss") and not bool(actor.get("v63_custom_boss_ai",false)):
                 _begin_telegraphed_aoe(actor,target)
                 continue
@@ -1445,10 +1451,10 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     t_stats["defense"] = float(t_stats["defense"])*(1.0-PVF.status(target,"shred",now))
     if kind not in ["dot","v63_poison","r24_special_packet"]:
         ratio *= 1.0+PVF.status(target,"mark",now,str(attacker["id"]))
-    if kind == "dot" and attacker.has("pvf01_life") and cast_event_context.has("pvf01_dot_attack"):
+    if kind == "dot" and (attacker.has("pvf01_life") or PVF04.enabled(attacker)) and cast_event_context.has("pvf01_dot_attack"):
         a_stats["attack"] = maxf(0.0,float(cast_event_context["pvf01_dot_attack"]))
         a_stats["defense_penetration"] = clampf(float(cast_event_context.get("pvf01_dot_penetration",0.0)),0.0,1.0)
-    if attacker.has("pvf01_life"):
+    if attacker.has("pvf01_life") or PVF04.enabled(attacker):
         a_stats["defense_penetration"] = maxf(float(a_stats.get("defense_penetration",0.0)),clampf(float(cast_event_context.get("pvf01_penetration",0.0)),0.0,1.0))
     t_stats["defense"] = float(t_stats.get("defense",0.0))*R24EarnedGear.sustained_talisman_factor(target,"design.phu.06")
     if not world_mode:
@@ -1710,7 +1716,10 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         if not link.is_empty():
             attacker["r24_chanvan_basic_until"] = now+4.0
             R24EarnedGear.commit_chanvan(attacker,link,now)
-    V63HumanSkillCombatSystem.observe_boss_damage(self,target,target_hp_before,attacker,damage_element,kind)
+    if PVF04.enabled(target):
+        PVF04.observe_damage(self,target,target_hp_before)
+    else:
+        V63HumanSkillCombatSystem.observe_boss_damage(self,target,target_hp_before,attacker,damage_element,kind)
     _sync_linked_hp(attacker)
     _sync_linked_hp(target)
     actions += 1
@@ -1971,6 +1980,10 @@ func _release_casts() -> void:
             if preload("res://src/simulation/combat/sword_v4_f08_flight.gd").advance(self,cast):
                 remaining.append(cast)
             continue
+        if bool(cast.get("pvf04_cast",false)):
+            if PVF04.advance(self,cast):
+                remaining.append(cast)
+            continue
         if bool(cast.get("pvf03_flight",false)):
             if PVF.advance_projectile(self,cast):
                 remaining.append(cast)
@@ -2145,6 +2158,7 @@ func _keep_inside(position: Vector2) -> Vector2:
     )
 
 func _event(kind: String, payload: Dictionary) -> void:
+    PVF04.observe_control(self,kind,payload)
     if world_mode and events.size() >= MAX_EVENTS:
         events.pop_front()
     if events.size() >= MAX_EVENTS:

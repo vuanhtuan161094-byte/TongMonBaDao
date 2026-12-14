@@ -2,6 +2,7 @@ class_name MapBattleSnapshotV2
 extends RefCounted
 
 const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+const PVF04 = preload("res://src/simulation/combat/pve_ranked_actions_v1.gd")
 
 # DV2-02 stabilization: a truthful checkpoint for ONE in-progress encounter.
 # It serializes gameplay state, not a screenshot, and never creates rewards.
@@ -174,6 +175,8 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
             return {"ok":false,"reason":"invalid_actor_hp"}
         if absf(max_hp-float(stats.get("max_hp",-1.0))) > 0.00001:
             return {"ok":false,"reason":"max_hp_stat_snapshot_mismatch"}
+        if not PVF04.valid_actor(actor,battle.now,max_time):
+            return {"ok":false,"reason":"invalid_pvf04_actor"}
         if not PVF.valid_saved_life(actor) or not PVF.valid_effects(actor) or not PVF.valid_dots(actor,battle.now,max_time):
             return {"ok":false,"reason":"invalid_pvf01_actor_snapshot"}
         if actor.has("pvf01_recover_until") and (not is_finite(float(actor["pvf01_recover_until"])) or float(actor["pvf01_recover_until"]) < 0.0 or float(actor["pvf01_recover_until"]) > max_time+90.0):
@@ -429,6 +432,8 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
             return {"ok":false,"reason":"orphan_or_past_due_cast"}
         if bool(cast.get("pvf03_flight",false)) and (not bool(cast.get("pvf01_signature",false)) or not cast.has("center")):
             return {"ok":false,"reason":"invalid_pvf03_flight_provenance"}
+        if bool(cast.get("pvf04_cast",false)) and not PVF04.valid_cast(battle,battle.actors[caster_id],cast):
+            return {"ok":false,"reason":"invalid_pvf04_cast"}
         if cast.has("center"):
             var center = _decode_vec2(cast["center"])
             if not (center is Vector2) or not battle.is_world_position_allowed(center):

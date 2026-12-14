@@ -1,0 +1,2804 @@
+{
+  "schema": 1,
+  "source": "ECO01/MMD, PVF04 owner A; actual fixed ranked identities only, no new spawns",
+  "profiles": {
+    "hunt_r02/c10/leader/thiet_boi_hung": {
+      "id": "hunt_r02/c10/leader/thiet_boi_hung",
+      "kind": "local_leader",
+      "species": "thiet_boi_hung",
+      "name": "Thiết Bối Hùng · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.thiet_boi_hung.basic",
+        "range": 1.95,
+        "interval": 1.9,
+        "windup": 0.48,
+        "recovery": 0.5,
+        "ratio": 1,
+        "element": ""
+      },
+      "realm": 2,
+      "floor": 1,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.thiet_boi_hung.signature": {
+          "id": "tmb.monster.skill.thiet_boi_hung.signature",
+          "name": "Kim Bối Phản Thế",
+          "shape": "shield",
+          "range": 0,
+          "extent": 0,
+          "width": 0,
+          "element": "metal",
+          "ratio": 0,
+          "windup": 0.9,
+          "cooldown": 12,
+          "recovery": 0.35,
+          "effect": "shield",
+          "amount": 0.24,
+          "duration": 3,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.thiet_boi_hung.leader_phase": {
+          "shape": "self",
+          "range": 0,
+          "extent": 0,
+          "width": 0,
+          "effect": "shield",
+          "amount": 0.22,
+          "duration": 4,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.thiet_boi_hung.leader_phase",
+          "name": "Kim Bối Thiết Thành",
+          "ratio": 0,
+          "element": "metal",
+          "windup": 1.5,
+          "cooldown": 0,
+          "recovery": 0.5,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.6
+        }
+      }
+    },
+    "hunt_r03/c10/leader/xich_diem_bao": {
+      "id": "hunt_r03/c10/leader/xich_diem_bao",
+      "kind": "local_leader",
+      "species": "xich_diem_bao",
+      "name": "Xích Diễm Báo · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.xich_diem_bao.basic",
+        "range": 1.75,
+        "interval": 2.05,
+        "windup": 0.32,
+        "recovery": 0.4,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 3,
+      "floor": 4,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.xich_diem_bao.signature": {
+          "id": "tmb.monster.skill.xich_diem_bao.signature",
+          "name": "Xích Diễm Phốc",
+          "shape": "dash_single",
+          "range": 5,
+          "extent": 3,
+          "width": 0,
+          "element": "fire",
+          "ratio": 1.65,
+          "windup": 0.85,
+          "cooldown": 10,
+          "recovery": 0.4,
+          "effect": "burn",
+          "amount": 0.15,
+          "duration": 3,
+          "chance": 0.75,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1,
+          "target_policy": "weakest"
+        },
+        "tmb.monster.skill.xich_diem_bao.leader_phase": {
+          "shape": "dash_single",
+          "range": 5,
+          "extent": 3,
+          "width": 0,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            3.2
+          ],
+          "target_policy": "weakest",
+          "visual_mark": 5,
+          "id": "tmb.monster.skill.xich_diem_bao.leader_phase",
+          "name": "Xích Ảnh Truy Sát",
+          "ratio": 2.7,
+          "element": "fire",
+          "windup": 1.2,
+          "cooldown": 0,
+          "recovery": 0.55,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.55
+        }
+      }
+    },
+    "hunt_r04/c10/leader/han_suong_ho": {
+      "id": "hunt_r04/c10/leader/han_suong_ho",
+      "kind": "local_leader",
+      "species": "han_suong_ho",
+      "name": "Hàn Sương Hồ · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.han_suong_ho.basic",
+        "range": 1.55,
+        "interval": 2.1,
+        "windup": 0.35,
+        "recovery": 0.35,
+        "ratio": 1,
+        "element": ""
+      },
+      "realm": 4,
+      "floor": 7,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.han_suong_ho.signature": {
+          "shape": "circle",
+          "range": 5,
+          "extent": 2.4,
+          "width": 0,
+          "effect": "slow",
+          "amount": 0.35,
+          "duration": 3,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.han_suong_ho.signature",
+          "name": "Sương Hồ Kết Giới",
+          "ratio": 1.1,
+          "windup": 1.2,
+          "cooldown": 12,
+          "recovery": 0.5,
+          "element": "ice",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.han_suong_ho.leader_phase": {
+          "shape": "circle",
+          "range": 6,
+          "extent": 3,
+          "width": 0,
+          "effect": "slow",
+          "amount": 0.35,
+          "duration": 4,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.han_suong_ho.leader_phase",
+          "name": "Băng Vực Hồ Ảnh",
+          "ratio": 1.6,
+          "element": "ice",
+          "windup": 1.5,
+          "cooldown": 0,
+          "recovery": 0.5,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.65
+        }
+      }
+    },
+    "hunt_r05/c10/leader/ho_yeu_mi_su": {
+      "id": "hunt_r05/c10/leader/ho_yeu_mi_su",
+      "kind": "local_leader",
+      "species": "ho_yeu_mi_su",
+      "name": "Hồ Yêu Mị Sư · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.ho_yeu_mi_su.basic",
+        "range": 4,
+        "interval": 2.15,
+        "windup": 0.45,
+        "recovery": 0.35,
+        "ratio": 0.85,
+        "element": "metal"
+      },
+      "realm": 5,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.ho_yeu_mi_su.signature": {
+          "shape": "projectile",
+          "range": 6,
+          "extent": 0,
+          "width": 0,
+          "effect": "silence",
+          "amount": 0,
+          "duration": 1,
+          "chance": 0.75,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "projectile_speed": 9,
+          "id": "tmb.monster.skill.ho_yeu_mi_su.signature",
+          "name": "Mị Nhãn Đoạt Tâm",
+          "ratio": 0.9,
+          "windup": 1.3,
+          "cooldown": 13,
+          "recovery": 0.5,
+          "element": "metal",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.ho_yeu_mi_su.leader_phase": {
+          "shape": "single",
+          "range": 6,
+          "extent": 0,
+          "width": 0,
+          "effect": "silence",
+          "amount": 0,
+          "duration": 1.5,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.ho_yeu_mi_su.leader_phase",
+          "name": "Mị Tâm Cấm Chú",
+          "ratio": 1,
+          "element": "metal",
+          "windup": 1.4,
+          "cooldown": 0,
+          "recovery": 0.5,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.5
+        }
+      }
+    },
+    "hunt_r06/c10/leader/phu_van_thach_linh": {
+      "id": "hunt_r06/c10/leader/phu_van_thach_linh",
+      "kind": "local_leader",
+      "species": "phu_van_thach_linh",
+      "name": "Phù Văn Thạch Linh · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.phu_van_thach_linh.basic",
+        "range": 1.95,
+        "interval": 2.5,
+        "windup": 0.52,
+        "recovery": 0.55,
+        "ratio": 1,
+        "element": ""
+      },
+      "realm": 6,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.phu_van_thach_linh.signature": {
+          "shape": "circle",
+          "range": 5,
+          "extent": 2.8,
+          "width": 0,
+          "effect": "root",
+          "amount": 0,
+          "duration": 0.8,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.phu_van_thach_linh.signature",
+          "name": "Thạch Phù Chấn",
+          "ratio": 1.45,
+          "windup": 1.4,
+          "cooldown": 12,
+          "recovery": 0.5,
+          "element": "earth",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.phu_van_thach_linh.leader_phase": {
+          "shape": "circle",
+          "range": 5,
+          "extent": 3,
+          "width": 0,
+          "effect": "root",
+          "amount": 0,
+          "duration": 1,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.phu_van_thach_linh.leader_phase",
+          "name": "Phù Thạch Trấn Địa",
+          "ratio": 1.6,
+          "element": "earth",
+          "windup": 1.5,
+          "cooldown": 0,
+          "recovery": 0.55,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.65
+        }
+      }
+    },
+    "hunt_r07/c10/leader/anh_duc_ma_sat": {
+      "id": "hunt_r07/c10/leader/anh_duc_ma_sat",
+      "kind": "local_leader",
+      "species": "anh_duc_ma_sat",
+      "name": "Ảnh Dực Ma Sát · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.anh_duc_ma_sat.basic",
+        "range": 1.9,
+        "interval": 2,
+        "windup": 0.34,
+        "recovery": 0.4,
+        "ratio": 0.95,
+        "element": ""
+      },
+      "realm": 7,
+      "floor": 2,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.anh_duc_ma_sat.signature": {
+          "id": "tmb.monster.skill.anh_duc_ma_sat.signature",
+          "name": "Ma Dực Độc Phong",
+          "shape": "cone",
+          "range": 4,
+          "extent": 4,
+          "width": 80,
+          "element": "wind",
+          "ratio": 0.95,
+          "windup": 1,
+          "cooldown": 11,
+          "recovery": 0.4,
+          "effect": "poison",
+          "amount": 0.15,
+          "duration": 4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.anh_duc_ma_sat.leader_phase": {
+          "shape": "cone",
+          "range": 5,
+          "extent": 5,
+          "width": 120,
+          "effect": "poison",
+          "amount": 0.16,
+          "duration": 5,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.anh_duc_ma_sat.leader_phase",
+          "name": "Độc Phong Phệ Mạch",
+          "ratio": 1.1,
+          "element": "wind",
+          "windup": 1.5,
+          "cooldown": 0,
+          "recovery": 0.55,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.55
+        }
+      }
+    },
+    "hunt_r08/c10/leader/han_duc_yeu_nga": {
+      "id": "hunt_r08/c10/leader/han_duc_yeu_nga",
+      "kind": "local_leader",
+      "species": "han_duc_yeu_nga",
+      "name": "Hàn Dực Yêu Nga · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.han_duc_yeu_nga.basic",
+        "range": 4.8,
+        "interval": 2.2,
+        "windup": 0.43,
+        "recovery": 0.42,
+        "ratio": 0.9,
+        "element": "ice"
+      },
+      "realm": 8,
+      "floor": 9,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.han_duc_yeu_nga.signature": {
+          "shape": "projectile",
+          "range": 7,
+          "extent": 0,
+          "width": 0,
+          "effect": "shred",
+          "amount": 0.18,
+          "duration": 3,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "projectile_speed": 9,
+          "id": "tmb.monster.skill.han_duc_yeu_nga.signature",
+          "name": "Hàn Dực Xuyên Giáp",
+          "ratio": 1.6,
+          "windup": 1.05,
+          "cooldown": 9,
+          "recovery": 0.5,
+          "element": "ice",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.han_duc_yeu_nga.leader_phase": {
+          "shape": "line",
+          "range": 7,
+          "extent": 7,
+          "width": 1.4,
+          "effect": "shred",
+          "amount": 0.22,
+          "duration": 4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.han_duc_yeu_nga.leader_phase",
+          "name": "Băng Vũ Phá Giáp",
+          "ratio": 1.7,
+          "element": "ice",
+          "windup": 1.6,
+          "cooldown": 0,
+          "recovery": 0.55,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.5
+        }
+      }
+    },
+    "hunt_r09/c10/leader/kim_vu_ung": {
+      "id": "hunt_r09/c10/leader/kim_vu_ung",
+      "kind": "local_leader",
+      "species": "kim_vu_ung",
+      "name": "Kim Vũ Ưng · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.kim_vu_ung.basic",
+        "range": 1.85,
+        "interval": 1.85,
+        "windup": 0.32,
+        "recovery": 0.4,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 9,
+      "floor": 5,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.kim_vu_ung.signature": {
+          "id": "tmb.monster.skill.kim_vu_ung.signature",
+          "name": "Kim Vũ Lao Vân",
+          "shape": "line",
+          "range": 5,
+          "extent": 5,
+          "width": 1.4,
+          "element": "metal",
+          "ratio": 1.5,
+          "windup": 1.15,
+          "cooldown": 10,
+          "recovery": 0.4,
+          "effect": "pen",
+          "amount": 0.2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.kim_vu_ung.leader_phase": {
+          "shape": "line",
+          "range": 6,
+          "extent": 6,
+          "width": 1.2,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            0.8
+          ],
+          "angles": [
+            0,
+            90
+          ],
+          "id": "tmb.monster.skill.kim_vu_ung.leader_phase",
+          "name": "Kim Vũ Thiên Trụ",
+          "ratio": 1.8,
+          "element": "metal",
+          "windup": 1.4,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.55
+        }
+      }
+    },
+    "hunt_r10/c10/leader/hac_lien_ma_nu": {
+      "id": "hunt_r10/c10/leader/hac_lien_ma_nu",
+      "kind": "local_leader",
+      "species": "hac_lien_ma_nu",
+      "name": "Hắc Liên Ma Nữ · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hac_lien_ma_nu.basic",
+        "range": 4.2,
+        "interval": 2.2,
+        "windup": 0.46,
+        "recovery": 0.4,
+        "ratio": 0.9,
+        "element": "nether"
+      },
+      "realm": 10,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hac_lien_ma_nu.signature": {
+          "shape": "circle",
+          "range": 6,
+          "extent": 2,
+          "width": 0,
+          "effect": "mark",
+          "amount": 0.15,
+          "duration": 4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hac_lien_ma_nu.signature",
+          "name": "Hắc Liên Ấn",
+          "ratio": 1.35,
+          "windup": 1.2,
+          "cooldown": 11,
+          "recovery": 0.5,
+          "element": "nether",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hac_lien_ma_nu.leader_phase": {
+          "shape": "circle",
+          "range": 6,
+          "extent": 2,
+          "width": 0,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "target_policy": "isolated",
+          "visual_mark": 3,
+          "id": "tmb.monster.skill.hac_lien_ma_nu.leader_phase",
+          "name": "Hắc Liên Bạo Ấn",
+          "ratio": 1.65,
+          "element": "nether",
+          "windup": 1.5,
+          "cooldown": 0,
+          "recovery": 0.55,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.45
+        }
+      }
+    },
+    "hunt_r12/c10/leader/bang_phach_loc": {
+      "id": "hunt_r12/c10/leader/bang_phach_loc",
+      "kind": "local_leader",
+      "species": "bang_phach_loc",
+      "name": "Băng Phách Lộc · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.bang_phach_loc.basic",
+        "range": 1.8,
+        "interval": 2.1,
+        "windup": 0.37,
+        "recovery": 0.4,
+        "ratio": 1,
+        "element": ""
+      },
+      "realm": 12,
+      "floor": 7,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.bang_phach_loc.signature": {
+          "shape": "ally_heal",
+          "range": 4,
+          "extent": 4,
+          "width": 0,
+          "effect": "heal_allies",
+          "amount": 0.06,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 0.18,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.bang_phach_loc.signature",
+          "name": "Băng Phách Linh Quang",
+          "ratio": 0,
+          "windup": 1.1,
+          "cooldown": 14,
+          "recovery": 0.5,
+          "element": "ice",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.bang_phach_loc.leader_phase": {
+          "shape": "ally_heal",
+          "range": 4,
+          "extent": 4,
+          "width": 0,
+          "effect": "heal_allies",
+          "amount": 0.08,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 0.24,
+          "offsets": [
+            0
+          ],
+          "shield": 0.15,
+          "shield_duration": 4,
+          "id": "tmb.monster.skill.bang_phach_loc.leader_phase",
+          "name": "Băng Linh Hộ Quần",
+          "ratio": 0,
+          "element": "ice",
+          "windup": 1.6,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.6
+        }
+      }
+    },
+    "hunt_r13/c10/leader/hac_vu_yeu_tuong": {
+      "id": "hunt_r13/c10/leader/hac_vu_yeu_tuong",
+      "kind": "local_leader",
+      "species": "hac_vu_yeu_tuong",
+      "name": "Hắc Vũ Yêu Tướng · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hac_vu_yeu_tuong.basic",
+        "range": 2.1,
+        "interval": 2.05,
+        "windup": 0.4,
+        "recovery": 0.45,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 13,
+      "floor": 9,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hac_vu_yeu_tuong.signature": {
+          "id": "tmb.monster.skill.hac_vu_yeu_tuong.signature",
+          "name": "Hắc Vũ Trùng Kích",
+          "shape": "line",
+          "range": 6,
+          "extent": 6,
+          "width": 1.3,
+          "element": "nether",
+          "ratio": 1.65,
+          "windup": 1.1,
+          "cooldown": 10,
+          "recovery": 0.5,
+          "effect": "stun",
+          "amount": 0,
+          "duration": 0.4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hac_vu_yeu_tuong.leader_phase": {
+          "shape": "line",
+          "range": 7,
+          "extent": 7,
+          "width": 1.8,
+          "effect": "stun",
+          "amount": 0,
+          "duration": 0.5,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hac_vu_yeu_tuong.leader_phase",
+          "name": "Hắc Vũ Phá Trận",
+          "ratio": 1.85,
+          "element": "nether",
+          "windup": 1.5,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.55
+        }
+      }
+    },
+    "hunt_r14/c10/leader/bach_cot_yeu_nhan": {
+      "id": "hunt_r14/c10/leader/bach_cot_yeu_nhan",
+      "kind": "local_leader",
+      "species": "bach_cot_yeu_nhan",
+      "name": "Bạch Cốt Yêu Nhân · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.bach_cot_yeu_nhan.basic",
+        "range": 1.9,
+        "interval": 2.05,
+        "windup": 0.33,
+        "recovery": 0.4,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 14,
+      "floor": 2,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.bach_cot_yeu_nhan.signature": {
+          "id": "tmb.monster.skill.bach_cot_yeu_nhan.signature",
+          "name": "Bạch Cốt Tập Sát",
+          "shape": "dash_single",
+          "range": 5,
+          "extent": 2.5,
+          "width": 0,
+          "element": "earth",
+          "ratio": 1.55,
+          "windup": 0.9,
+          "cooldown": 11,
+          "recovery": 0.5,
+          "effect": "shred",
+          "amount": 0.1,
+          "duration": 3,
+          "chance": 0.75,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.bach_cot_yeu_nhan.leader_phase": {
+          "shape": "single",
+          "range": 6,
+          "extent": 0,
+          "width": 0,
+          "effect": "shred",
+          "amount": 0.25,
+          "duration": 4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.bach_cot_yeu_nhan.leader_phase",
+          "name": "Bạch Cốt Phá Mạch",
+          "ratio": 1.65,
+          "element": "earth",
+          "windup": 1.4,
+          "cooldown": 0,
+          "recovery": 0.55,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.45
+        }
+      }
+    },
+    "hunt_r16/c10/leader/hac_phong_cung_ky": {
+      "id": "hunt_r16/c10/leader/hac_phong_cung_ky",
+      "kind": "local_leader",
+      "species": "hac_phong_cung_ky",
+      "name": "Hắc Phong Cùng Kỳ · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hac_phong_cung_ky.basic",
+        "range": 2.1,
+        "interval": 1.95,
+        "windup": 0.38,
+        "recovery": 0.45,
+        "ratio": 1.1,
+        "element": ""
+      },
+      "realm": 16,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hac_phong_cung_ky.signature": {
+          "shape": "line",
+          "range": 6,
+          "extent": 6,
+          "width": 1.8,
+          "effect": "push",
+          "amount": 1.2,
+          "duration": 0,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hac_phong_cung_ky.signature",
+          "name": "Hắc Phong Cuồng Tập",
+          "ratio": 1.75,
+          "windup": 1.2,
+          "cooldown": 10,
+          "recovery": 0.55,
+          "element": "wind",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hac_phong_cung_ky.leader_phase": {
+          "shape": "line",
+          "range": 6,
+          "extent": 6,
+          "width": 1.6,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            1.1
+          ],
+          "angles": [
+            0,
+            35
+          ],
+          "id": "tmb.monster.skill.hac_phong_cung_ky.leader_phase",
+          "name": "Cuồng Phong Liên Tập",
+          "ratio": 2,
+          "element": "wind",
+          "windup": 1.3,
+          "cooldown": 0,
+          "recovery": 0.65,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.55
+        }
+      }
+    },
+    "hunt_r17/c10/leader/bich_lan_yeu_co": {
+      "id": "hunt_r17/c10/leader/bich_lan_yeu_co",
+      "kind": "local_leader",
+      "species": "bich_lan_yeu_co",
+      "name": "Bích Lân Yêu Cơ · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.bich_lan_yeu_co.basic",
+        "range": 4.5,
+        "interval": 2.2,
+        "windup": 0.44,
+        "recovery": 0.42,
+        "ratio": 0.9,
+        "element": "metal"
+      },
+      "realm": 17,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.bich_lan_yeu_co.signature": {
+          "shape": "projectile",
+          "range": 7,
+          "extent": 0,
+          "width": 0,
+          "effect": "silence",
+          "amount": 0,
+          "duration": 1.1,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "projectile_speed": 9,
+          "id": "tmb.monster.skill.bich_lan_yeu_co.signature",
+          "name": "Bích Lân Kim Tỏa",
+          "ratio": 1.4,
+          "windup": 1.2,
+          "cooldown": 12,
+          "recovery": 0.5,
+          "element": "metal",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.bich_lan_yeu_co.leader_phase": {
+          "shape": "circle",
+          "range": 6,
+          "extent": 2.8,
+          "width": 0,
+          "effect": "silence",
+          "amount": 0,
+          "duration": 1.2,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.bich_lan_yeu_co.leader_phase",
+          "name": "Kim Lân Cấm Thuật",
+          "ratio": 1.1,
+          "element": "metal",
+          "windup": 1.6,
+          "cooldown": 0,
+          "recovery": 0.55,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.6
+        }
+      }
+    },
+    "hunt_r18/c10/leader/huyen_uyen_ma_quan": {
+      "id": "hunt_r18/c10/leader/huyen_uyen_ma_quan",
+      "kind": "local_leader",
+      "species": "huyen_uyen_ma_quan",
+      "name": "Huyền Uyên Ma Quân · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.huyen_uyen_ma_quan.basic",
+        "range": 2.2,
+        "interval": 1.9,
+        "windup": 0.43,
+        "recovery": 0.45,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 18,
+      "floor": 9,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.huyen_uyen_ma_quan.signature": {
+          "id": "tmb.monster.skill.huyen_uyen_ma_quan.signature",
+          "name": "Huyền Uyên Trọng Kích",
+          "shape": "circle",
+          "range": 5,
+          "extent": 2.7,
+          "width": 0,
+          "element": "nether",
+          "ratio": 1.55,
+          "windup": 1.25,
+          "cooldown": 12,
+          "recovery": 0.5,
+          "effect": "push",
+          "amount": 0.8,
+          "duration": 0,
+          "chance": 0.75,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.huyen_uyen_ma_quan.leader_phase": {
+          "shape": "circle",
+          "range": 5,
+          "extent": 3.2,
+          "width": 0,
+          "effect": "push",
+          "amount": 1.2,
+          "duration": 0,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.huyen_uyen_ma_quan.leader_phase",
+          "name": "Huyền Uyên Hám Địa",
+          "ratio": 1.9,
+          "element": "nether",
+          "windup": 1.7,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.5
+        }
+      }
+    },
+    "hunt_r19/c10/leader/bat_tu_huyet_ma": {
+      "id": "hunt_r19/c10/leader/bat_tu_huyet_ma",
+      "kind": "local_leader",
+      "species": "bat_tu_huyet_ma",
+      "name": "Bất Tử Huyết Ma · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.bat_tu_huyet_ma.basic",
+        "range": 2,
+        "interval": 2.1,
+        "windup": 0.38,
+        "recovery": 0.45,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 19,
+      "floor": 2,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.bat_tu_huyet_ma.signature": {
+          "id": "tmb.monster.skill.bat_tu_huyet_ma.signature",
+          "name": "Huyết Ma Thực Huyết",
+          "shape": "single",
+          "range": 4,
+          "extent": 0,
+          "width": 0,
+          "element": "nether",
+          "ratio": 1.15,
+          "windup": 1,
+          "cooldown": 10,
+          "recovery": 0.5,
+          "effect": "heal_loss",
+          "amount": 0.3,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.bat_tu_huyet_ma.leader_phase": {
+          "shape": "self",
+          "range": 0,
+          "extent": 0,
+          "width": 0,
+          "effect": "heal_self",
+          "amount": 0.12,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.bat_tu_huyet_ma.leader_phase",
+          "name": "Huyết Mạch Hồi Sinh",
+          "ratio": 0,
+          "element": "nether",
+          "windup": 2,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.4
+        }
+      }
+    },
+    "hunt_r21/c10/leader/van_kiem_co_ve": {
+      "id": "hunt_r21/c10/leader/van_kiem_co_ve",
+      "kind": "local_leader",
+      "species": "van_kiem_co_ve",
+      "name": "Vạn Kiếm Cơ Vệ · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.van_kiem_co_ve.basic",
+        "range": 4.8,
+        "interval": 2.3,
+        "windup": 0.5,
+        "recovery": 0.45,
+        "ratio": 1,
+        "element": "metal"
+      },
+      "realm": 21,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.van_kiem_co_ve.signature": {
+          "shape": "line",
+          "range": 7,
+          "extent": 7,
+          "width": 1.4,
+          "effect": "pen",
+          "amount": 0.25,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.van_kiem_co_ve.signature",
+          "name": "Vạn Kiếm Phi Trận",
+          "ratio": 1.8,
+          "windup": 1.35,
+          "cooldown": 12,
+          "recovery": 0.6,
+          "element": "metal",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.van_kiem_co_ve.leader_phase": {
+          "shape": "line",
+          "range": 7,
+          "extent": 7,
+          "width": 1.1,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            0.7,
+            1.4
+          ],
+          "angles": [
+            0,
+            35,
+            -35
+          ],
+          "id": "tmb.monster.skill.van_kiem_co_ve.leader_phase",
+          "name": "Thất Tinh Kiếm Trận",
+          "ratio": 2.1,
+          "element": "metal",
+          "windup": 1.2,
+          "cooldown": 0,
+          "recovery": 0.65,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.65
+        }
+      }
+    },
+    "hunt_r22/c10/leader/hac_nhat_ma_vuong": {
+      "id": "hunt_r22/c10/leader/hac_nhat_ma_vuong",
+      "kind": "local_leader",
+      "species": "hac_nhat_ma_vuong",
+      "name": "Hắc Nhật Ma Vương · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hac_nhat_ma_vuong.basic",
+        "range": 4.2,
+        "interval": 2.15,
+        "windup": 0.46,
+        "recovery": 0.42,
+        "ratio": 0.9,
+        "element": "fire"
+      },
+      "realm": 22,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hac_nhat_ma_vuong.signature": {
+          "shape": "circle",
+          "range": 7,
+          "extent": 3,
+          "width": 0,
+          "effect": "burn",
+          "amount": 0.15,
+          "duration": 4,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hac_nhat_ma_vuong.signature",
+          "name": "Hắc Nhật Thiêu Ấn",
+          "ratio": 1.55,
+          "windup": 1.4,
+          "cooldown": 12,
+          "recovery": 0.6,
+          "element": "fire",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hac_nhat_ma_vuong.leader_phase": {
+          "shape": "circle",
+          "range": 7,
+          "extent": 3.4,
+          "width": 0,
+          "effect": "burn",
+          "amount": 0.14,
+          "duration": 5,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hac_nhat_ma_vuong.leader_phase",
+          "name": "Hắc Nhật Thiêu Thiên",
+          "ratio": 1.5,
+          "element": "fire",
+          "windup": 1.7,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.5
+        }
+      }
+    },
+    "hunt_r23/c10/leader/thai_duong_kim_o": {
+      "id": "hunt_r23/c10/leader/thai_duong_kim_o",
+      "kind": "local_leader",
+      "species": "thai_duong_kim_o",
+      "name": "Thái Dương Kim Ô · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.thai_duong_kim_o.basic",
+        "range": 4.8,
+        "interval": 2.2,
+        "windup": 0.46,
+        "recovery": 0.45,
+        "ratio": 0.95,
+        "element": "metal"
+      },
+      "realm": 23,
+      "floor": 10,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.thai_duong_kim_o.signature": {
+          "shape": "line",
+          "range": 7,
+          "extent": 7,
+          "width": 1.6,
+          "effect": "shred",
+          "amount": 0.18,
+          "duration": 3,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.thai_duong_kim_o.signature",
+          "name": "Kim Ô Nhật Mang",
+          "ratio": 1.7,
+          "windup": 1.3,
+          "cooldown": 11,
+          "recovery": 0.55,
+          "element": "metal",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.thai_duong_kim_o.leader_phase": {
+          "shape": "line",
+          "range": 8,
+          "extent": 8,
+          "width": 2,
+          "effect": "pen",
+          "amount": 0.25,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.thai_duong_kim_o.leader_phase",
+          "name": "Nhật Mang Phân Không",
+          "ratio": 1.9,
+          "element": "metal",
+          "windup": 1.6,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.55
+        }
+      }
+    },
+    "hunt_r24/c10/leader/hon_don_hung_thu": {
+      "id": "hunt_r24/c10/leader/hon_don_hung_thu",
+      "kind": "local_leader",
+      "species": "hon_don_hung_thu",
+      "name": "Hỗn Độn Hung Thú · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hon_don_hung_thu.basic",
+        "range": 2.35,
+        "interval": 2.15,
+        "windup": 0.52,
+        "recovery": 0.5,
+        "ratio": 1.1,
+        "element": ""
+      },
+      "realm": 24,
+      "floor": 10,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hon_don_hung_thu.signature": {
+          "id": "tmb.monster.skill.hon_don_hung_thu.signature",
+          "name": "Hỗn Độn Nộ Chấn",
+          "shape": "cone",
+          "range": 4.5,
+          "extent": 4.5,
+          "width": 150,
+          "element": "yang",
+          "ratio": 1.75,
+          "windup": 1.3,
+          "cooldown": 12,
+          "recovery": 0.6,
+          "effect": "push",
+          "amount": 1.2,
+          "duration": 0,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hon_don_hung_thu.leader_phase": {
+          "shape": "cone",
+          "range": 5,
+          "extent": 5,
+          "width": 150,
+          "effect": "push",
+          "amount": 1.5,
+          "duration": 0,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hon_don_hung_thu.leader_phase",
+          "name": "Hỗn Độn Phá Sơn",
+          "ratio": 2,
+          "element": "yang",
+          "windup": 1.7,
+          "cooldown": 0,
+          "recovery": 0.65,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.45
+        }
+      }
+    },
+    "hunt_r25/c10/leader/van_cot_huyet_ho": {
+      "id": "hunt_r25/c10/leader/van_cot_huyet_ho",
+      "kind": "local_leader",
+      "species": "van_cot_huyet_ho",
+      "name": "Vạn Cốt Huyết Hổ · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.van_cot_huyet_ho.basic",
+        "range": 2,
+        "interval": 1.95,
+        "windup": 0.37,
+        "recovery": 0.43,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 25,
+      "floor": 9,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.van_cot_huyet_ho.signature": {
+          "shape": "dash_single",
+          "range": 6,
+          "extent": 3,
+          "width": 0,
+          "effect": "heal_loss",
+          "amount": 0.2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "target_policy": "weakest",
+          "extra_mark": 0.12,
+          "extra_mark_chance": 0.75,
+          "extra_mark_duration": 3,
+          "id": "tmb.monster.skill.van_cot_huyet_ho.signature",
+          "name": "Huyết Hổ Liệp Sát",
+          "ratio": 1.8,
+          "windup": 1.1,
+          "cooldown": 11,
+          "recovery": 0.5,
+          "element": "earth",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.van_cot_huyet_ho.leader_phase": {
+          "shape": "single",
+          "range": 6,
+          "extent": 0,
+          "width": 0,
+          "effect": "heal_loss",
+          "amount": 0.25,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "target_policy": "weakest",
+          "visual_mark": 4,
+          "id": "tmb.monster.skill.van_cot_huyet_ho.leader_phase",
+          "name": "Huyết Hổ Bách Liệp",
+          "ratio": 1.8,
+          "element": "earth",
+          "windup": 1.5,
+          "cooldown": 0,
+          "recovery": 0.6,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.55
+        }
+      }
+    },
+    "hunt_r26/c10/leader/hu_khong_yeu_lien": {
+      "id": "hunt_r26/c10/leader/hu_khong_yeu_lien",
+      "kind": "local_leader",
+      "species": "hu_khong_yeu_lien",
+      "name": "Hư Không Yêu Liên · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hu_khong_yeu_lien.basic",
+        "range": 4.8,
+        "interval": 2.35,
+        "windup": 0.5,
+        "recovery": 0.45,
+        "ratio": 0.9,
+        "element": "wood"
+      },
+      "realm": 26,
+      "floor": 4,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hu_khong_yeu_lien.signature": {
+          "id": "tmb.monster.skill.hu_khong_yeu_lien.signature",
+          "name": "Yêu Liên Tỏa Mạch",
+          "shape": "circle",
+          "range": 7,
+          "extent": 3,
+          "width": 0,
+          "element": "wood",
+          "ratio": 1.35,
+          "windup": 1.4,
+          "cooldown": 12,
+          "recovery": 0.6,
+          "effect": "root",
+          "amount": 0,
+          "duration": 1,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hu_khong_yeu_lien.leader_phase": {
+          "shape": "circle",
+          "range": 7,
+          "extent": 3.5,
+          "width": 0,
+          "effect": "root",
+          "amount": 0,
+          "duration": 1.4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hu_khong_yeu_lien.leader_phase",
+          "name": "Liên Đài Cấm Mạch",
+          "ratio": 1.3,
+          "element": "wood",
+          "windup": 1.7,
+          "cooldown": 0,
+          "recovery": 0.65,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.6
+        }
+      }
+    },
+    "hunt_r27/c10/leader/thai_co_co_hoang": {
+      "id": "hunt_r27/c10/leader/thai_co_co_hoang",
+      "kind": "local_leader",
+      "species": "thai_co_co_hoang",
+      "name": "Thái Cổ Cơ Hoàng · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.thai_co_co_hoang.basic",
+        "range": 5.2,
+        "interval": 2.55,
+        "windup": 0.55,
+        "recovery": 0.55,
+        "ratio": 1,
+        "element": "earth"
+      },
+      "realm": 27,
+      "floor": 10,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.thai_co_co_hoang.signature": {
+          "shape": "line",
+          "range": 8,
+          "extent": 8,
+          "width": 1.6,
+          "effect": "shred",
+          "amount": 0.2,
+          "duration": 3,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.thai_co_co_hoang.signature",
+          "name": "Cơ Hoàng Trọng Pháo",
+          "ratio": 1.9,
+          "windup": 1.5,
+          "cooldown": 13,
+          "recovery": 0.65,
+          "element": "earth",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.thai_co_co_hoang.leader_phase": {
+          "shape": "line",
+          "range": 8,
+          "extent": 8,
+          "width": 2,
+          "effect": "shred",
+          "amount": 0.2,
+          "duration": 4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.thai_co_co_hoang.leader_phase",
+          "name": "Cơ Hoàng Quang Pháo",
+          "ratio": 2,
+          "element": "earth",
+          "windup": 1.8,
+          "cooldown": 0,
+          "recovery": 0.7,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.5
+        }
+      }
+    },
+    "hunt_r28/c10/leader/hon_don_co_thu": {
+      "id": "hunt_r28/c10/leader/hon_don_co_thu",
+      "kind": "local_leader",
+      "species": "hon_don_co_thu",
+      "name": "Hỗn Độn Cổ Thụ · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hon_don_co_thu.basic",
+        "range": 4.6,
+        "interval": 2.6,
+        "windup": 0.55,
+        "recovery": 0.55,
+        "ratio": 0.9,
+        "element": "wood"
+      },
+      "realm": 28,
+      "floor": 7,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hon_don_co_thu.signature": {
+          "shape": "circle",
+          "range": 6,
+          "extent": 3,
+          "width": 0,
+          "effect": "heal_loss",
+          "amount": 0.2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 0.08,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hon_don_co_thu.signature",
+          "name": "Cổ Thụ Sinh Mạch",
+          "ratio": 1.2,
+          "windup": 1.5,
+          "cooldown": 13,
+          "recovery": 0.6,
+          "element": "wood",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hon_don_co_thu.leader_phase": {
+          "shape": "self_circle",
+          "range": 3,
+          "extent": 3,
+          "width": 0,
+          "effect": "heal_slow",
+          "amount": 0.1,
+          "duration": 3,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "pulse_slow": 0.25,
+          "id": "tmb.monster.skill.hon_don_co_thu.leader_phase",
+          "name": "Cổ Thụ Sinh Mệnh",
+          "ratio": 0,
+          "element": "wood",
+          "windup": 2.2,
+          "cooldown": 0,
+          "recovery": 0.65,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.45
+        }
+      }
+    },
+    "hunt_r29/c10/leader/hon_don_yeu_thanh": {
+      "id": "hunt_r29/c10/leader/hon_don_yeu_thanh",
+      "kind": "local_leader",
+      "species": "hon_don_yeu_thanh",
+      "name": "Hỗn Độn Yêu Thánh · Thủ Lĩnh",
+      "basic": {
+        "id": "tmb.monster.skill.hon_don_yeu_thanh.basic",
+        "range": 2.3,
+        "interval": 2.2,
+        "windup": 0.45,
+        "recovery": 0.5,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 29,
+      "floor": 8,
+      "phase_thresholds": [],
+      "actions": {
+        "tmb.monster.skill.hon_don_yeu_thanh.signature": {
+          "shape": "self_circle",
+          "range": 3.5,
+          "extent": 3.5,
+          "width": 0,
+          "effect": "pen",
+          "amount": 0.25,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hon_don_yeu_thanh.signature",
+          "name": "Yêu Thánh Kim Luân",
+          "ratio": 1.7,
+          "windup": 1.4,
+          "cooldown": 12,
+          "recovery": 0.6,
+          "element": "metal",
+          "min_phase": 1
+        },
+        "tmb.monster.skill.hon_don_yeu_thanh.leader_phase": {
+          "shape": "self_circle",
+          "range": 4,
+          "extent": 4,
+          "width": 0,
+          "effect": "pen",
+          "amount": 0.25,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.monster.skill.hon_don_yeu_thanh.leader_phase",
+          "name": "Kim Luân Phá Giới",
+          "ratio": 2.1,
+          "element": "metal",
+          "windup": 1.8,
+          "cooldown": 0,
+          "recovery": 0.65,
+          "min_phase": 1,
+          "once": true,
+          "is_phase": true,
+          "threshold": 0.4
+        }
+      }
+    },
+    "tmb.boss.thiet_giap_son_vien": {
+      "id": "tmb.boss.thiet_giap_son_vien",
+      "kind": "named_boss",
+      "species": "nham_giap_thu",
+      "name": "Thiết Giáp Sơn Viên",
+      "basic": {
+        "id": null,
+        "range": 2.4,
+        "interval": 2.4,
+        "windup": 0.55,
+        "recovery": 0.55,
+        "ratio": 1,
+        "element": ""
+      },
+      "realm": 1,
+      "floor": 5,
+      "phase_thresholds": [
+        0.7,
+        0.35
+      ],
+      "actions": {
+        "tmb.bossskill.thiet_giap_son_vien.rock_slam": {
+          "shape": "self_circle",
+          "range": 2.6,
+          "extent": 2.6,
+          "width": 0,
+          "effect": "push",
+          "amount": 0.6,
+          "duration": 0,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.thiet_giap_son_vien.rock_slam",
+          "name": "Nham Chấn",
+          "ratio": 1.25,
+          "windup": 1.2,
+          "cooldown": 8,
+          "recovery": 0.55,
+          "element": "earth",
+          "min_phase": 1
+        },
+        "tmb.bossskill.thiet_giap_son_vien.stone_breaker": {
+          "shape": "single",
+          "range": 3.6,
+          "extent": 0,
+          "width": 0,
+          "effect": "pen",
+          "amount": 0.2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.thiet_giap_son_vien.stone_breaker",
+          "name": "Phá Sơn Kích",
+          "ratio": 1.8,
+          "windup": 1.25,
+          "cooldown": 12,
+          "recovery": 0.55,
+          "element": "earth",
+          "min_phase": 2
+        },
+        "tmb.bossskill.thiet_giap_son_vien.active_01": {
+          "shape": "cone",
+          "range": 4.8,
+          "extent": 4.8,
+          "width": 100,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.thiet_giap_son_vien.active_01",
+          "name": "Hoành Sơn Chưởng",
+          "ratio": 1.6,
+          "windup": 1.4,
+          "cooldown": 11,
+          "recovery": 0.55,
+          "element": "earth",
+          "min_phase": 1
+        },
+        "tmb.bossskill.thiet_giap_son_vien.active_02": {
+          "shape": "self",
+          "range": 0,
+          "extent": 0,
+          "width": 0,
+          "effect": "shield",
+          "amount": 0.22,
+          "duration": 4,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "break_points": 100,
+          "id": "tmb.bossskill.thiet_giap_son_vien.active_02",
+          "name": "Liệt Địa Chấn",
+          "ratio": 0,
+          "windup": 3,
+          "cooldown": 17,
+          "recovery": 0.55,
+          "element": "earth",
+          "min_phase": 2
+        },
+        "tmb.bossskill.thiet_giap_son_vien.active_03": {
+          "shape": "projectile",
+          "range": 8,
+          "extent": 0,
+          "width": 0,
+          "effect": "mark",
+          "amount": 0.12,
+          "duration": 4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "projectile_speed": 8,
+          "id": "tmb.bossskill.thiet_giap_son_vien.active_03",
+          "name": "Phi Thạch Truy Sát",
+          "ratio": 1.3,
+          "windup": 1.5,
+          "cooldown": 13,
+          "recovery": 0.55,
+          "element": "earth",
+          "min_phase": 1
+        },
+        "tmb.bossskill.thiet_giap_son_vien.ultimate": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 3.2,
+          "width": 0,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            1.2
+          ],
+          "centers": "distinct",
+          "break_points": 100,
+          "id": "tmb.bossskill.thiet_giap_son_vien.ultimate",
+          "name": "Sơn Băng Liệt Địa",
+          "ratio": 1.7,
+          "windup": 3,
+          "cooldown": 38,
+          "recovery": 0.7,
+          "element": "earth",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.xich_viem_lang_vuong": {
+      "id": "tmb.boss.xich_viem_lang_vuong",
+      "kind": "named_boss",
+      "species": "hac_lang_vuong",
+      "name": "Xích Viêm Lang Vương",
+      "basic": {
+        "id": null,
+        "range": 2.1,
+        "interval": 2,
+        "windup": 0.4,
+        "recovery": 0.45,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 1,
+      "floor": 7,
+      "phase_thresholds": [
+        0.7,
+        0.35
+      ],
+      "actions": {
+        "tmb.bossskill.xich_viem_lang_vuong.active_01": {
+          "shape": "line",
+          "range": 7,
+          "extent": 7,
+          "width": 1.4,
+          "effect": "burn",
+          "amount": 0.13333333333333333,
+          "duration": 3,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.xich_viem_lang_vuong.active_01",
+          "name": "Hỏa Lang Đột",
+          "ratio": 1.65,
+          "windup": 1.3,
+          "cooldown": 12,
+          "recovery": 0.55,
+          "element": "fire",
+          "min_phase": 1
+        },
+        "tmb.bossskill.xich_viem_lang_vuong.active_02": {
+          "shape": "single",
+          "range": 3.8,
+          "extent": 0,
+          "width": 0,
+          "effect": "mark",
+          "amount": 0.15,
+          "duration": 4,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.xich_viem_lang_vuong.active_02",
+          "name": "Lang Nha Xé",
+          "ratio": 1.2,
+          "windup": 1,
+          "cooldown": 11,
+          "recovery": 0.55,
+          "element": "fire",
+          "min_phase": 1
+        },
+        "tmb.bossskill.xich_viem_lang_vuong.active_03": {
+          "shape": "pack_buff",
+          "range": 5,
+          "extent": 5,
+          "width": 0,
+          "effect": "attack_buff",
+          "amount": 0.2,
+          "duration": 5,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "same_species": true,
+          "id": "tmb.bossskill.xich_viem_lang_vuong.active_03",
+          "name": "Lang Vương Khiếu",
+          "ratio": 0,
+          "windup": 1.4,
+          "cooldown": 20,
+          "recovery": 0.55,
+          "element": "fire",
+          "min_phase": 2
+        },
+        "tmb.bossskill.xich_viem_lang_vuong.ultimate": {
+          "shape": "line",
+          "range": 6,
+          "extent": 6,
+          "width": 1.2,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            0.8,
+            1.6
+          ],
+          "angles": [
+            0,
+            35,
+            -35
+          ],
+          "break_points": 100,
+          "id": "tmb.bossskill.xich_viem_lang_vuong.ultimate",
+          "name": "Liệt Hỏa Lang Nguyên",
+          "ratio": 1.95,
+          "windup": 3,
+          "cooldown": 36,
+          "recovery": 0.7,
+          "element": "fire",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.bach_doc_chu_hau": {
+      "id": "tmb.boss.bach_doc_chu_hau",
+      "kind": "named_boss",
+      "species": "u_hon",
+      "name": "Bách Độc Chu Hậu",
+      "basic": {
+        "id": null,
+        "range": 4.4,
+        "interval": 2.3,
+        "windup": 0.45,
+        "recovery": 0.5,
+        "ratio": 0.85,
+        "element": "nether"
+      },
+      "realm": 1,
+      "floor": 9,
+      "phase_thresholds": [
+        0.7,
+        0.35
+      ],
+      "actions": {
+        "tmb.bossskill.bach_doc_chu_hau.active_01": {
+          "shape": "cone",
+          "range": 7,
+          "extent": 7,
+          "width": 85,
+          "effect": "poison",
+          "amount": 0.12,
+          "duration": 5,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.bach_doc_chu_hau.active_01",
+          "name": "Độc Châm Phún",
+          "ratio": 1.05,
+          "windup": 1.2,
+          "cooldown": 9,
+          "recovery": 0.55,
+          "element": "nether",
+          "min_phase": 1
+        },
+        "tmb.bossskill.bach_doc_chu_hau.active_02": {
+          "shape": "circle",
+          "range": 6,
+          "extent": 2,
+          "width": 0,
+          "effect": "root",
+          "amount": 0,
+          "duration": 1.1,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.bach_doc_chu_hau.active_02",
+          "name": "Thiên Võng Phược Thân",
+          "ratio": 0.55,
+          "windup": 1.4,
+          "cooldown": 16,
+          "recovery": 0.55,
+          "element": "nether",
+          "min_phase": 1
+        },
+        "tmb.bossskill.bach_doc_chu_hau.active_03": {
+          "shape": "circle",
+          "range": 7.5,
+          "extent": 3.2,
+          "width": 0,
+          "effect": "poison",
+          "amount": 0.0875,
+          "duration": 4,
+          "chance": 0.75,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "effect_once": true,
+          "id": "tmb.bossskill.bach_doc_chu_hau.active_03",
+          "name": "Độc Vụ Tràn Hang",
+          "ratio": 1.2,
+          "windup": 1.7,
+          "cooldown": 20,
+          "recovery": 0.55,
+          "element": "nether",
+          "min_phase": 2
+        },
+        "tmb.bossskill.bach_doc_chu_hau.ultimate": {
+          "shape": "cone",
+          "range": 8,
+          "extent": 8,
+          "width": 150,
+          "effect": "poison",
+          "amount": 0.15,
+          "duration": 6,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "break_points": 100,
+          "id": "tmb.bossskill.bach_doc_chu_hau.ultimate",
+          "name": "Vạn Độc Phun Triều",
+          "ratio": 1.9,
+          "windup": 3,
+          "cooldown": 39,
+          "recovery": 0.7,
+          "element": "nether",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.loi_nguc_tien_tuong": {
+      "id": "tmb.boss.loi_nguc_tien_tuong",
+      "kind": "named_boss",
+      "species": "huyet_lang_dau_dan",
+      "name": "Lôi Ngục Tiên Tướng",
+      "basic": {
+        "id": null,
+        "range": 4.5,
+        "interval": 2.15,
+        "windup": 0.45,
+        "recovery": 0.45,
+        "ratio": 0.95,
+        "element": "lightning"
+      },
+      "realm": 11,
+      "floor": 6,
+      "phase_thresholds": [
+        0.72,
+        0.36
+      ],
+      "actions": {
+        "tmb.bossskill.loi_nguc_tien_tuong.immortal_1": {
+          "shape": "line",
+          "range": 8,
+          "extent": 8,
+          "width": 1.5,
+          "effect": "stun",
+          "amount": 0,
+          "duration": 0.35,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.loi_nguc_tien_tuong.immortal_1",
+          "name": "Thiên Lôi Khai Ngục",
+          "ratio": 1.55,
+          "windup": 1.35,
+          "cooldown": 9,
+          "recovery": 0.55,
+          "element": "lightning",
+          "min_phase": 1
+        },
+        "tmb.bossskill.loi_nguc_tien_tuong.immortal_2": {
+          "shape": "circle",
+          "range": 7,
+          "extent": 3.2,
+          "width": 0,
+          "effect": "mark",
+          "amount": 0.15,
+          "duration": 4,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.loi_nguc_tien_tuong.immortal_2",
+          "name": "Trấn Hồn Áp Mạch",
+          "ratio": 0.85,
+          "windup": 1.6,
+          "cooldown": 15,
+          "recovery": 0.55,
+          "element": "lightning",
+          "min_phase": 2
+        },
+        "tmb.bossskill.loi_nguc_tien_tuong.immortal_3": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 2.5,
+          "width": 0,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            1,
+            2
+          ],
+          "centers": "distinct",
+          "break_points": 125,
+          "id": "tmb.bossskill.loi_nguc_tien_tuong.immortal_3",
+          "name": "Lôi Ngục Thiên Kiếp",
+          "ratio": 1.95,
+          "windup": 3.5,
+          "cooldown": 28,
+          "recovery": 0.7,
+          "element": "lightning",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.han_nguyet_ao_hau": {
+      "id": "tmb.boss.han_nguyet_ao_hau",
+      "kind": "named_boss",
+      "species": "u_hon",
+      "name": "Hàn Nguyệt Ảo Hậu",
+      "basic": {
+        "id": null,
+        "range": 4.8,
+        "interval": 2.25,
+        "windup": 0.48,
+        "recovery": 0.45,
+        "ratio": 0.9,
+        "element": "ice"
+      },
+      "realm": 15,
+      "floor": 7,
+      "phase_thresholds": [
+        0.72,
+        0.36
+      ],
+      "actions": {
+        "tmb.bossskill.han_nguyet_ao_hau.immortal_1": {
+          "shape": "line",
+          "range": 7,
+          "extent": 7,
+          "width": 1.4,
+          "effect": "slow",
+          "amount": 0.35,
+          "duration": 3,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.han_nguyet_ao_hau.immortal_1",
+          "name": "Hàn Nguyệt Xuyên Ảnh",
+          "ratio": 1.4,
+          "windup": 1.4,
+          "cooldown": 9,
+          "recovery": 0.55,
+          "element": "ice",
+          "min_phase": 1
+        },
+        "tmb.bossskill.han_nguyet_ao_hau.immortal_2": {
+          "shape": "circle",
+          "range": 6,
+          "extent": 2,
+          "width": 0,
+          "effect": "root",
+          "amount": 0,
+          "duration": 1,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "decoy": true,
+          "id": "tmb.bossskill.han_nguyet_ao_hau.immortal_2",
+          "name": "Hàn Nguyệt Kính Ảnh",
+          "ratio": 1.35,
+          "windup": 1.8,
+          "cooldown": 15,
+          "recovery": 0.55,
+          "element": "ice",
+          "min_phase": 2
+        },
+        "tmb.bossskill.han_nguyet_ao_hau.immortal_3": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 4,
+          "width": 0,
+          "effect": "slow",
+          "amount": 0.45,
+          "duration": 3,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "break_points": 125,
+          "id": "tmb.bossskill.han_nguyet_ao_hau.immortal_3",
+          "name": "Nguyệt Lạc Băng Vực",
+          "ratio": 1.9,
+          "windup": 3.5,
+          "cooldown": 28,
+          "recovery": 0.7,
+          "element": "ice",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.u_minh_co_tien": {
+      "id": "tmb.boss.u_minh_co_tien",
+      "kind": "named_boss",
+      "species": "hac_lang_vuong",
+      "name": "U Minh Cổ Tiên",
+      "basic": {
+        "id": null,
+        "range": 4.8,
+        "interval": 2.3,
+        "windup": 0.5,
+        "recovery": 0.45,
+        "ratio": 0.9,
+        "element": "nether"
+      },
+      "realm": 20,
+      "floor": 10,
+      "phase_thresholds": [
+        0.72,
+        0.36
+      ],
+      "actions": {
+        "tmb.bossskill.u_minh_co_tien.immortal_1": {
+          "shape": "single",
+          "range": 7,
+          "extent": 0,
+          "width": 0,
+          "effect": "heal_loss",
+          "amount": 0.3,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 0.08,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.u_minh_co_tien.immortal_1",
+          "name": "U Minh Phệ Linh",
+          "ratio": 1.45,
+          "windup": 1.4,
+          "cooldown": 9,
+          "recovery": 0.55,
+          "element": "nether",
+          "min_phase": 1
+        },
+        "tmb.bossskill.u_minh_co_tien.immortal_2": {
+          "shape": "circle",
+          "range": 7,
+          "extent": 3.2,
+          "width": 0,
+          "effect": "poison",
+          "amount": 0.14,
+          "duration": 5,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.u_minh_co_tien.immortal_2",
+          "name": "Cổ Tiên Thực Mạch",
+          "ratio": 0.85,
+          "windup": 1.7,
+          "cooldown": 15,
+          "recovery": 0.55,
+          "element": "nether",
+          "min_phase": 2
+        },
+        "tmb.bossskill.u_minh_co_tien.immortal_3": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 4,
+          "width": 0,
+          "effect": "heal_loss",
+          "amount": 0.25,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 0.1,
+          "offsets": [
+            0
+          ],
+          "break_points": 125,
+          "id": "tmb.bossskill.u_minh_co_tien.immortal_3",
+          "name": "Vạn Hồn Thôn Thiên",
+          "ratio": 1.8,
+          "windup": 3.5,
+          "cooldown": 28,
+          "recovery": 0.7,
+          "element": "nether",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.cuu_tieu_kiep_long": {
+      "id": "tmb.boss.cuu_tieu_kiep_long",
+      "kind": "named_boss",
+      "species": "huyet_lang_dau_dan",
+      "name": "Cửu Tiêu Kiếp Long",
+      "basic": {
+        "id": null,
+        "range": 2.5,
+        "interval": 2.2,
+        "windup": 0.5,
+        "recovery": 0.5,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 30,
+      "floor": 10,
+      "phase_thresholds": [
+        0.7,
+        0.35
+      ],
+      "actions": {
+        "tmb.bossskill.cuu_tieu_kiep_long.divine_1": {
+          "shape": "single",
+          "range": 2.8,
+          "extent": 0,
+          "width": 0,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_1",
+          "name": "Thiên Tôn Trảo Kích",
+          "ratio": 1.65,
+          "windup": 0.6,
+          "cooldown": 3,
+          "recovery": 0.4,
+          "element": "lightning",
+          "min_phase": 1
+        },
+        "tmb.bossskill.cuu_tieu_kiep_long.divine_2": {
+          "shape": "line",
+          "range": 9,
+          "extent": 9,
+          "width": 2,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_2",
+          "name": "Thần Lôi Phân Dã",
+          "ratio": 1.75,
+          "windup": 1.6,
+          "cooldown": 10,
+          "recovery": 0.55,
+          "element": "lightning",
+          "min_phase": 1
+        },
+        "tmb.bossskill.cuu_tieu_kiep_long.divine_3": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 4,
+          "width": 0,
+          "effect": "mark",
+          "amount": 0.15,
+          "duration": 4,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_3",
+          "name": "Thiên Địa Áp Cảnh",
+          "ratio": 1.05,
+          "windup": 1.8,
+          "cooldown": 17,
+          "recovery": 0.55,
+          "element": "lightning",
+          "min_phase": 2
+        },
+        "tmb.bossskill.cuu_tieu_kiep_long.divine_4": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 2.5,
+          "width": 0,
+          "effect": "slow",
+          "amount": 0.3,
+          "duration": 3,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            0.9,
+            1.8
+          ],
+          "centers": "distinct",
+          "effect_once": true,
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_4",
+          "name": "Kiếp Lôi Đoạn Mạch",
+          "ratio": 1.65,
+          "windup": 2,
+          "cooldown": 22,
+          "recovery": 0.55,
+          "element": "lightning",
+          "min_phase": 2
+        },
+        "tmb.bossskill.cuu_tieu_kiep_long.divine_5": {
+          "shape": "cone",
+          "range": 9,
+          "extent": 9,
+          "width": 150,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            1.3
+          ],
+          "angles": [
+            0,
+            55
+          ],
+          "break_points": 150,
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_5",
+          "name": "Cửu Tiêu Diệt Thế",
+          "ratio": 2.5,
+          "windup": 4,
+          "cooldown": 42,
+          "recovery": 0.7,
+          "element": "lightning",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.bat_diet_huyet_ma_ton": {
+      "id": "tmb.boss.bat_diet_huyet_ma_ton",
+      "kind": "named_boss",
+      "species": "hac_lang_vuong",
+      "name": "Bất Diệt Huyết Ma Tôn",
+      "basic": {
+        "id": null,
+        "range": 2.4,
+        "interval": 2.15,
+        "windup": 0.46,
+        "recovery": 0.5,
+        "ratio": 1.05,
+        "element": ""
+      },
+      "realm": 30,
+      "floor": 10,
+      "phase_thresholds": [
+        0.7,
+        0.35
+      ],
+      "actions": {
+        "tmb.bossskill.bat_diet_huyet_ma_ton.divine_1": {
+          "shape": "single",
+          "range": 3,
+          "extent": 0,
+          "width": 0,
+          "effect": "heal_loss",
+          "amount": 0.2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_1",
+          "name": "Huyết Trảo",
+          "ratio": 1.65,
+          "windup": 0.65,
+          "cooldown": 3,
+          "recovery": 0.4,
+          "element": "fire",
+          "min_phase": 1
+        },
+        "tmb.bossskill.bat_diet_huyet_ma_ton.divine_2": {
+          "shape": "line",
+          "range": 8,
+          "extent": 8,
+          "width": 1.8,
+          "effect": "mark",
+          "amount": 0.12,
+          "duration": 4,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_2",
+          "name": "Huyết Hà Trảm",
+          "ratio": 1.7,
+          "windup": 1.5,
+          "cooldown": 10,
+          "recovery": 0.55,
+          "element": "fire",
+          "min_phase": 1
+        },
+        "tmb.bossskill.bat_diet_huyet_ma_ton.divine_3": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 3.6,
+          "width": 0,
+          "effect": "burn",
+          "amount": 0.16,
+          "duration": 5,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_3",
+          "name": "Huyết Ngục",
+          "ratio": 1.05,
+          "windup": 1.9,
+          "cooldown": 17,
+          "recovery": 0.55,
+          "element": "fire",
+          "min_phase": 2
+        },
+        "tmb.bossskill.bat_diet_huyet_ma_ton.divine_4": {
+          "shape": "self",
+          "range": 0,
+          "extent": 0,
+          "width": 0,
+          "effect": "heal_self",
+          "amount": 0.12,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "break_points": 150,
+          "once": true,
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_4",
+          "name": "Bất Diệt Huyết Mạch",
+          "ratio": 0,
+          "windup": 4,
+          "cooldown": 22,
+          "recovery": 0.55,
+          "element": "fire",
+          "min_phase": 2
+        },
+        "tmb.bossskill.bat_diet_huyet_ma_ton.divine_5": {
+          "shape": "self_circle",
+          "range": 5,
+          "extent": 5,
+          "width": 0,
+          "effect": "heal_loss",
+          "amount": 0.2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 0.1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_5",
+          "name": "Huyết Hải Diệt Thế",
+          "ratio": 2.5,
+          "windup": 2.8,
+          "cooldown": 42,
+          "recovery": 0.7,
+          "element": "fire",
+          "min_phase": 3
+        }
+      }
+    },
+    "tmb.boss.thai_so_phap_tac_de": {
+      "id": "tmb.boss.thai_so_phap_tac_de",
+      "kind": "named_boss",
+      "species": "u_hon",
+      "name": "Thái Sơ Pháp Tắc Đế",
+      "basic": {
+        "id": null,
+        "range": 2.4,
+        "interval": 2.2,
+        "windup": 0.46,
+        "recovery": 0.5,
+        "ratio": 1.05,
+        "element": "metal"
+      },
+      "realm": 30,
+      "floor": 10,
+      "phase_thresholds": [
+        0.7,
+        0.35
+      ],
+      "actions": {
+        "tmb.bossskill.thai_so_phap_tac_de.divine_1": {
+          "shape": "single",
+          "range": 3,
+          "extent": 0,
+          "width": 0,
+          "effect": "pen",
+          "amount": 0.2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_1",
+          "name": "Thái Sơ Kim Ấn",
+          "ratio": 1.7,
+          "windup": 0.65,
+          "cooldown": 3,
+          "recovery": 0.4,
+          "element": "metal",
+          "min_phase": 1
+        },
+        "tmb.bossskill.thai_so_phap_tac_de.divine_2": {
+          "shape": "line",
+          "range": 9,
+          "extent": 9,
+          "width": 1.8,
+          "effect": "slow",
+          "amount": 0.3,
+          "duration": 3,
+          "chance": 0.8,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_2",
+          "name": "Hàn Thủy Phân Dã",
+          "ratio": 1.65,
+          "windup": 1.6,
+          "cooldown": 10,
+          "recovery": 0.55,
+          "element": "water",
+          "min_phase": 1
+        },
+        "tmb.bossskill.thai_so_phap_tac_de.divine_3": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 3.8,
+          "width": 0,
+          "effect": "mark",
+          "amount": 0.15,
+          "duration": 4,
+          "chance": 0.85,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_3",
+          "name": "Thiên Địa Luật Ấn",
+          "ratio": 1.1,
+          "windup": 1.9,
+          "cooldown": 17,
+          "recovery": 0.55,
+          "element": "nether",
+          "min_phase": 2
+        },
+        "tmb.bossskill.thai_so_phap_tac_de.divine_4": {
+          "shape": "self",
+          "range": 0,
+          "extent": 0,
+          "width": 0,
+          "effect": "cleanse",
+          "amount": 2,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0
+          ],
+          "break_points": 150,
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_4",
+          "name": "Pháp Tắc Tịnh Hóa",
+          "ratio": 0,
+          "windup": 4,
+          "cooldown": 22,
+          "recovery": 0.55,
+          "element": "metal",
+          "min_phase": 2
+        },
+        "tmb.bossskill.thai_so_phap_tac_de.divine_5": {
+          "shape": "circle",
+          "range": 8,
+          "extent": 4,
+          "width": 0,
+          "effect": "none",
+          "amount": 0,
+          "duration": 0,
+          "chance": 1,
+          "heal_cap": 1,
+          "offsets": [
+            0,
+            1.3
+          ],
+          "centers": "distinct",
+          "elements": [
+            "metal",
+            "water"
+          ],
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_5",
+          "name": "Thái Sơ Luật Lệnh",
+          "ratio": 2.7,
+          "windup": 2.8,
+          "cooldown": 42,
+          "recovery": 0.7,
+          "element": "metal",
+          "min_phase": 3
+        }
+      }
+    }
+  }
+}

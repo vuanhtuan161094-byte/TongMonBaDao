@@ -522,7 +522,7 @@ static func settle_targets(battle, caster: Dictionary, cast: Dictionary, spec: D
 
 # Lightweight typed effects, strongest active category without stacking.
 static func apply_effect(battle, caster: Dictionary, target: Dictionary, spec: Dictionary, effect: String) -> void:
-    if not ["attack_buff","slow","weaken","stun","root","shred","mark"].has(effect):
+    if not ["attack_buff","slow","weaken","stun","root","shred","mark","silence"].has(effect):
         return
     var resist_key := "attack_down" if effect == "weaken" else ("defense_down" if effect == "shred" else effect)
     if effect != "attack_buff" and not roll_effect(battle,caster,target,spec,resist_key):
@@ -548,10 +548,10 @@ static func blocked(actor: Dictionary, key: String, now: float) -> bool:
 
 static func valid_effects(actor: Dictionary) -> bool:
     var statuses = actor.get("pvf01_effects",{})
-    if not statuses is Dictionary or statuses.size() > 7:
+    if not statuses is Dictionary or statuses.size() > 8:
         return false
     for key in statuses:
-        if not ["attack_buff","slow","weaken","stun","root","shred","mark"].has(str(key)):
+        if not ["attack_buff","slow","weaken","stun","root","shred","mark","silence"].has(str(key)):
             return false
         var row = statuses[key]
         if not row is Dictionary or not is_finite(float(row.get("amount",-1.0))) or float(row.get("amount",-1.0)) < 0.0 or float(row.get("amount",-1.0)) > 1.0 or not is_finite(float(row.get("until",-1.0))) or float(row.get("until",-1.0)) < 0.0 or str(row.get("caster","")).is_empty():
@@ -639,7 +639,8 @@ static func valid_dots(actor: Dictionary, now: float, max_time: float) -> bool:
         var row = rows[key]
         if not row is Dictionary or not ["burn","poison"].has(str(row.get("family",""))) or str(key) != str(row.get("family",""))+"/"+str(row.get("source","")) or str(row.get("source","")).is_empty():
             return false
-        if not str(row.get("skill_id","")).begins_with("tmb.monster.skill.") or not CombatStatsV2.ELEMENTS.has(str(row.get("element",""))):
+        var skill_id := str(row.get("skill_id",""))
+        if not (skill_id.begins_with("tmb.monster.skill.") or skill_id.begins_with("tmb.bossskill.")) or not CombatStatsV2.ELEMENTS.has(str(row.get("element",""))):
             return false
         for field in ["attack","penetration","ratio","next_tick","until"]:
             if not is_finite(float(row.get(field,-1.0))) or float(row.get(field,-1.0)) < 0.0:

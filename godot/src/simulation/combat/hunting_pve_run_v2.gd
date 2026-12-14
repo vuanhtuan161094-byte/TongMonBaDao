@@ -2,6 +2,7 @@ class_name HuntingPveRunV2
 extends RefCounted
 
 const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+const PVF04 = preload("res://src/simulation/combat/pve_ranked_actions_v1.gd")
 
 # A single real multi-disciple hunting session: stored region-level choice
 # -> actual disciple gear/skill sources -> real monster group -> map combat
@@ -153,6 +154,12 @@ func begin(
     var ready := map_battle.setup(encounter_id,actors,spawned["monsters"])
     if not bool(ready.get("ok",false)):
         return ready
+    for actor in map_battle.actors.values():
+        if PVF04.identity(actor).is_empty():
+            continue
+        var new_life := boss_recovery.is_empty() or int(boss_recovery.get("pvf04_version",0)) == 1
+        if new_life and not PVF04.bind(actor,boss_recovery):
+            return {"ok":false,"reason":"pvf04_admitted_profile_invalid"}
     if not boss_recovery.is_empty():
         if boss_recovery.has("escorts"):
             var escorts = boss_recovery["escorts"]
@@ -1090,6 +1097,9 @@ func _settle_terminal() -> Dictionary:
                         # participating hunters; preserve that same wounded life.
                         var retreated := rank == "dai_yeu" and hp_ratio <= 0.15
                         terminal_receipt["r24_boss_recovery"] = {"life_id":life_id,"seed":int(spawn_data["reward_seed"]),"difficulty":int(spawn_data["level"]),"hp_ratio":hp_ratio,"phase":int(actor.get("v63_boss_phase",1)),"summoned_phase":int(actor.get("v63_summoned_phase",1)),"escorts":escorts,"retreated":retreated}
+                        if PVF04.enabled(actor):
+                            terminal_receipt["r24_boss_recovery"]["pvf04_version"] = 1
+                            terminal_receipt["r24_boss_recovery"]["pvf04_once"] = actor["pvf04_once"].duplicate(true)
     var local_leader_id := str(spawn_data.get("r24_local_leader_id",""))
     if not local_leader_id.is_empty():
         terminal_receipt["r24_local_leader_id"] = local_leader_id
