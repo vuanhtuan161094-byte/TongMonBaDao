@@ -1,5 +1,6 @@
 name: IMP01 licensed reference sampling
 on:
+  workflow_dispatch:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths: ['.github/workflows/imp01-reference-sampling.yml']
