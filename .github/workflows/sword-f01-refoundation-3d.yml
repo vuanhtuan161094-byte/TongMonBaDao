@@ -1,0 +1,82 @@
+name: F01 Human R3 3D Refoundation
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths: ['.github/workflows/sword-f01-refoundation-3d.yml','tools/vfx/studio_v2/sword_production/f01_refoundation_3d/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  blender-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/vfx/studio_v2/sword_production/f01_refoundation_3d
+      - name: Install Blender
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Render independent actual 3D geometry with editable blend
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/f01-3d"
+          blender -b -t 4 --python-exit-code 1 --python tools/vfx/studio_v2/sword_production/f01_refoundation_3d/build_blender.py -- "$RUNNER_TEMP/f01-3d" 2>&1 | tee "$RUNNER_TEMP/f01-3d/blender.log"
+          grep 'F01_R3_3D_DONE 77' "$RUNNER_TEMP/f01-3d/blender.log"
+          test -s "$RUNNER_TEMP/f01-3d/F01_R3_3D_Master.blend"
+          test "$(find "$RUNNER_TEMP/f01-3d" -maxdepth 1 -name '*.png' | wc -l)" -eq 77
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f01-r3-blender-${{ github.sha }}
+          path: ${{ runner.temp }}/f01-3d/
+          retention-days: 14
+          if-no-files-found: error
+  native-effekseer:
+    needs: blender-source
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 25
+    steps:
+      - name: Install native authoring dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip bash xvfb xauth x11-xkb-utils libgl1 libopengl0 libglu1-mesa libglx-mesa0 libgl1-mesa-dri libgtk-3-0t64 libasound2t64 libicu76 libfontconfig1 libxrender1 libxi6 libxrandr2 libxcursor1 libxinerama1 libgomp1 libssl3t64 ffmpeg python3 python3-pil python3-numpy
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/vfx/free_native_lab
+            tools/vfx/studio_v2/sword_production/f01_refoundation_3d
+            godot/labs/character_family/aschar_v9_batch1
+            godot/labs/combat_lab/sword_batch6_20261124/f01_sharp_energy
+      - name: Restore exact R2 native material and particle source
+        uses: actions/download-artifact@v4
+        with:
+          name: f01-individual-b308138eb2a85cd3f6643d78f524fe39da03db82
+          run-id: 49330682622
+          github-token: ${{ github.token }}
+          path: f01-r2-input
+      - name: Restore actual Blender 3D pose renders
+        uses: actions/download-artifact@v4
+        with:
+          name: f01-r3-blender-${{ github.sha }}
+          path: f01-3d-input
+      - name: Install official Godot 4.7.2
+        run: |
+          curl -fLsS --retry 2 https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          install -m 755 /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+      - name: Export native Effekseer UV flipbooks and render twelve Godot videos
+        shell: bash
+        run: xvfb-run -a -s "-screen 0 1680x1000x24" bash tools/vfx/studio_v2/sword_production/f01_refoundation_3d/render.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f01-r3-native-${{ github.sha }}
+          path: f01-refoundation-evidence/
+          retention-days: 14
+          if-no-files-found: error
