@@ -21,19 +21,78 @@ families={
  2:[("mist_pine","pine"),("scholar_crag","cloud_rockery"),("cliff_face","cliff"),("mountain_fern","fern"),("broken_gate","gate"),("stone_steps","steps")],
  3:[("lotus_pool","moon_lotus_pond"),("reed_bed","reeds"),("wet_boulder","rock"),("waterside_stela","stela"),("fallen_tree","log"),("waterfall_rock","falls")]}
 M=g["M"]; mat=g["mat"]; mesh=g["mesh"]; rod=g["rod"]; cube=g["cube"]; ellipsoids=g["ellipsoids"]
+
+def finish_materials():
+    # Restrained shaded natural palette, multiscale grain and bump; no imported textures.
+    colors={"rock":(.18,.22,.19),"stone":(.26,.28,.23),"wood":(.13,.078,.043),"wood_light":(.20,.12,.065),"moss":(.075,.16,.042),"pine_dark":(.035,.11,.060),"pine_light":(.075,.19,.080),"leaf":(.07,.19,.065),"water":(.045,.20,.17),"water_fall":(.095,.29,.31)}
+    for key,color in colors.items():
+        if key not in M:continue
+        m=M[key];m.diffuse_color=(*color,1);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get("Principled BSDF")
+        p.inputs["Metallic"].default_value=0;p.inputs["Roughness"].default_value=.32 if key in ("water","water_fall") else .82
+        noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=11;noise.inputs["Detail"].default_value=4
+        ramp=n.new("ShaderNodeValToRGB");ramp.color_ramp.elements[0].color=(*(v*.57 for v in color),1);ramp.color_ramp.elements[1].color=(*(v*1.4 for v in color),1)
+        l.new(noise.outputs["Fac"],ramp.inputs["Fac"]);l.new(ramp.outputs["Color"],p.inputs["Base Color"])
+        fine=n.new("ShaderNodeTexNoise");fine.inputs["Scale"].default_value=55;fine.inputs["Detail"].default_value=2
+        b=n.new("ShaderNodeBump");b.inputs["Strength"].default_value=.22 if key=="rock" else .13;b.inputs["Distance"].default_value=.08
+        l.new(fine.outputs["Fac"],b.inputs["Height"]);l.new(b.outputs["Normal"],p.inputs["Normal"])
+def leaf(vs,fs,p,v,width):
+    p=Vector(p);v=Vector(v);side=v.normalized().cross(Vector((0,0,1)))
+    if side.length<.001:side=v.normalized().cross(Vector((0,1,0)))
+    side.normalize();side*=width;mid=p+v*.43;i=len(vs)
+    vs.extend([tuple(p),tuple(mid+side),tuple(mid+Vector((0,0,width*.12))),tuple(mid-side),tuple(p+v)])
+    fs.extend([(i,i+1,i+2),(i,i+2,i+3),(i+1,i+4,i+2),(i+2,i+4,i+3)])
+def needles(cx,cy,h,seed):
+    # Replaces round canopy balls with crooked trunk and real folded needle fans.
+    rng=random.Random(seed);vs=[];fs=[]
+    pts=[Vector((cx,cy,.025)),Vector((cx+.09*h,cy-.04*h,.34*h)),Vector((cx-.035*h,cy+.06*h,.68*h)),Vector((cx+.04*h,cy+.08*h,h))]
+    for j in range(3):rod(pts[j],pts[j+1],h*.065*(1-.26*j),"wood",n=10)
+    for j in range(5):
+        a=j*2*pi/5;rod(pts[0]+Vector((0,0,.10)),(cx+.34*math.cos(a),cy+.3*math.sin(a),.018),h*.023,"wood",n=7)
+    for j in range(11):
+        a=j*2.399+rng.uniform(-.24,.24);z=h*(.32+j*.057);r=h*(.38-.024*j)
+        start=Vector((cx+.04*h*math.sin(j),cy+.04*h*math.cos(j),z))
+        tip=start+Vector((math.cos(a)*r,math.sin(a)*r,.11*h))
+        rod(start,tip,.024*h*(1-j*.056),"wood",n=8)
+        for q in range(8):
+            at=start.lerp(tip,.38+q*.075);th=a+(-1)**q*rng.uniform(.5,1.22)
+            end=at+Vector((math.cos(th)*h*.13,math.sin(th)*h*.13,h*.035));rod(at,end,h*.006,"wood",n=6)
+            for k in range(17):
+                pos=at.lerp(end,rng.uniform(.26,1.0));angle=th+rng.uniform(-1.7,1.7);length=h*rng.uniform(.065,.12)
+                leaf(vs,fs,pos,(math.cos(angle)*length,math.sin(angle)*length,h*rng.uniform(.018,.07)),h*.008)
+    for j in range(48):
+        a=j*2.399;l=h*rng.uniform(.06,.13)
+        leaf(vs,fs,pts[-1]-Vector((0,0,h*rng.uniform(0,.14))),(math.cos(a)*l,math.sin(a)*l,h*.035),h*.007)
+    o=mesh("layered pine needle fans",vs,fs,"pine_dark",True);o.data.materials.append(M["pine_light"])
+    for i in range(0,len(o.data.polygons),4):
+        shade=1 if rng.random()<.24 else 0
+        for f in o.data.polygons[i:i+4]:f.material_index=shade
+# Existing rockery author calls this original revised pine helper.
+g["pine"]=needles
+def bamboo_leaves(x,y,z,h,rng):
+    vs=[];fs=[]
+    for j in range(7):
+        a=j*2.399+rng.uniform(-.2,.2);start=Vector((x,y,z));end=start+Vector((math.cos(a)*.31,math.sin(a)*.31,.085))
+        rod(start,end,.009,"leaf",n=6)
+        for k in range(7):
+            p=start.lerp(end,(k+1)/8);th=a+(-1)**k*rng.uniform(.45,1.2);l=rng.uniform(.19,.34)
+            leaf(vs,fs,p,(math.cos(th)*l,math.sin(th)*l,rng.uniform(-.095,.035)),l*.095)
+    mesh("folded bamboo leaves",vs,fs,"leaf",True)
+
 def rock(x,y,h,r,rng):
-    n=10
-    vs=[]
-    for k in range(5):
-        f=k/4
+    n=13
+    vs=[];radius=[rng.uniform(.74,1.25) for _ in range(n)];angle=rng.uniform(0,pi)
+    for k in range(7):
+        f=k/6
         for j in range(n):
-            a=j*2*pi/n+0.08*k
-            rr=r*(1-.6*f)*rng.uniform(.78,1.19)
+            a=j*2*pi/n+angle+0.045*k
+            rr=r*[1,.97,.85,.87,.65,.59,.37][k]*radius[j]*rng.uniform(.89,1.10)
             vs.append((x+rr*math.cos(a)+.20*h*f,y+rr*.8*math.sin(a),max(.01,h*f+rng.uniform(-.07,.07)*h)))
-    faces=[tuple(reversed(range(n)))]+[(k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j) for k in range(4) for j in range(n)]+[tuple(range(4*n,5*n))]
+    faces=[tuple(reversed(range(n)))]+[(k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j) for k in range(6) for j in range(n)]+[tuple(range(6*n,7*n))]
     o=mesh("layered weathered rock",vs,faces,"rock")
     b=o.modifiers.new("weathered arris","BEVEL"); b.width=.025; b.segments=2
-    ellipsoids("moss at foot",[(x-r*.42,y-r*.37,.08,r*.55,r*.35,.09)],"moss",10,6)
+    for i in range(9):
+        a=rng.uniform(0,2*pi);rr=r*rng.uniform(.45,.90);q=r*rng.uniform(.10,.24)
+        ellipsoids("moss fringe",[(x+rr*math.cos(a),y+rr*.78*math.sin(a),.035,q,q*.73,q*.18)],"moss",9,5)
 def blades(cx,cy,height,count,rng,reed=False):
     vs=[];fs=[]
     for j in range(count):
@@ -60,13 +119,19 @@ def build(kind,rng):
         for x,y,h,r in [(-.80,.15,1.3,.65),(.13,.38,2.15 if kind!="rock" else 1.0,.84),(.93,.2,1.5,.64),(-.30,-.52,.45,.48)]:
             rock(x,y,h,r,rng)
         if kind=="falls":
-            vs=[];fs=[]
-            for j in range(12):
-                z=1.95-j*.16; y=-.11-.42*(j/11)**2
-                vs.extend([(-.24,y,z),(.19,y-.025,z)])
-                if j: fs.append((2*j-2,2*j-1,2*j+1,2*j))
-            mesh("water curtain geometry",vs,fs,"water_fall",True)
-            ellipsoids("foam and wet stones",[(0,-.62,.075,.48,.22,.065)],"water_fall",12,6)
+            mat("foam",(.43,.60,.55),.46,0,.18)
+            for i in range(9):
+                vs=[];fs=[];x=-.28+i*.06;w=rng.uniform(.036,.075)
+                for j in range(18):
+                    t=j/17;z=1.92*(1-t)+.03;y=-.16-.48*t*t;shift=.028*math.sin(11*t+i)
+                    vs.extend([(x+shift-w*.5,y,z),(x+shift+w*.5,y-.014,z)])
+                    if j:fs.append((2*j-2,2*j-1,2*j+1,2*j))
+                mesh("individual broken water strands",vs,fs,"foam" if i%4==0 else "water_fall",True)
+            vv=[(0,-.78,.027)]+[(.64*math.cos(2*pi*k/40),-.78+.36*math.sin(2*pi*k/40),.029) for k in range(40)]
+            mesh("shallow splash pool",vv,[(0,k+1,(k+1)%40+1) for k in range(40)],"water")
+            for i in range(23):
+                x=rng.uniform(-.38,.38);y=rng.uniform(-.89,-.62);q=rng.uniform(.025,.065)
+                ellipsoids("foam specks",[(x,y,.048,q,q*.7,q*.18)],"foam",8,5)
     elif kind in ("fern","reeds"):
         for x,y in [(-.45,.1),(.38,.24),(0,-.44)]:
             blades(x,y,1.35 if kind=="reeds" else .66,30,rng,kind=="reeds")
@@ -78,11 +143,9 @@ def build(kind,rng):
                 rod(a,b,.048,"moss",n=9)
                 rod(b,(b[0],b[1],b[2]+.018),.061,"leaf",n=9)
             for z in (.58,.78,.94):
-                blades(x+.1,y,h*.16,7,rng)
-                # explicit high foliage, never separate flat cutout
-                ellipsoids("bamboo leaf cluster",[(x+.15,y,h*z,.22,.12,.09),(x-.2,y+.12,h*z-.14,.19,.12,.08)],"leaf",10,5)
+                bamboo_leaves(x+.1,y,h*z,h,rng)
     elif kind=="pine":
-        g["pine"](0,0,3.5,208);g["pine"](-.9,.45,2.1,209)
+        needles(0,0,3.5,208);needles(-.9,.45,2.1,209)
         rock(.78,-.3,.42,.43,rng)
     elif kind in ("stela","gate"):
         for x in ([-.83,.83] if kind=="gate" else [0]):
@@ -110,6 +173,7 @@ records=[]
 for index,(name,kind) in enumerate(families[realm]):
     bpy.ops.wm.read_factory_settings(use_empty=True); M.clear()
     build(kind,random.Random(1000*realm+index))
+    finish_materials()
     objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
     assert len(objects)>0
     g["sanitize_render_geometry"](objects)
@@ -121,7 +185,9 @@ for index,(name,kind) in enumerate(families[realm]):
     n=max(512,math.ceil((max((extent.x+extent.y)*50,(extent.x+extent.y)*26+extent.z*g["PPU"]*math.cos(g["EL"]))+170)/128)*128)
     assert n<=1536,(name,n)
     scene,cam=g["scene_setup"](lo,hi,n)
-    scene.cycles.samples=20;scene.cycles.adaptive_threshold=.045
+    scene.cycles.samples=36;scene.cycles.adaptive_threshold=.035
+    for light in bpy.data.lights:light.energy*=.76
+    scene.world.node_tree.nodes.get("Background").inputs["Strength"].default_value=.52
     scene.render.threads_mode="FIXED";scene.render.threads=2
     scene.cycles.use_denoising=False
     anchor=g["screen"](scene,cam,(0,0,0),n)
@@ -137,6 +203,6 @@ for index,(name,kind) in enumerate(families[realm]):
         records.append(dict(id=prefix+f"_r{r}",family=prefix,realm=realm,rotation=r,raw=path.name,
           blend=blend.name,anchor=anchor,mesh_objects=len(objects),source_kind=kind,
           layer="ground_detail" if kind in ("trail","steps") else "depth_object",
-          sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+          sha256=hashlib.sha256(path.read_bytes()).hexdigest(),blend_sha256=hashlib.sha256(blend.read_bytes()).hexdigest()))
     (out/"raw.json").write_text(json.dumps(records,indent=2))
     print("UWL_RENDERED",prefix,flush=True)

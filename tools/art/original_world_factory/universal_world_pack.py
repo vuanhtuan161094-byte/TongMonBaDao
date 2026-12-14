@@ -6,18 +6,33 @@ p=argparse.ArgumentParser();p.add_argument("--input",required=True);p.add_argume
 a=p.parse_args();root=Path(a.input);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def save_json(p,j):p.write_text(json.dumps(j,indent=2,ensure_ascii=False))
+def periodic_field(size,cells,rng):
+    src=Image.new("L",(cells,cells));src.putdata([rng.randrange(256) for _ in range(cells*cells)])
+    repeat=Image.new("L",(3*cells,3*cells))
+    for y in range(3):
+        for x in range(3):repeat.paste(src,(x*cells,y*cells))
+    return repeat.resize((3*size,3*size),Image.Resampling.BICUBIC).crop((size,size,2*size,2*size))
 def ground(realm):
-    # Periodic multiscale raster texture with deterministic original palette, not external image.
-    rng=random.Random(4100+realm);N=256
-    pal=[(91,119,70),(100,116,91),(80,111,96)][realm-1]
-    waves=[(rng.randint(1,7),rng.randint(1,7),rng.random()*math.tau,rng.uniform(.7,3.5)) for _ in range(18)]
-    im=Image.new("RGBA",(N,N));pix=im.load()
+    # Original nondirectional periodic raster; one full 1024px chunk rather than repeating 256px stripes.
+    rng=random.Random(4100+realm);N=1024
+    fields=[periodic_field(N,c,rng) for c in (5,13,37,113)]
+    fp=[f.load() for f in fields]
+    colors=[((65,82,47),(106,119,70),(103,88,62)),((56,74,58),(94,107,79),(99,98,83)),((49,75,66),(76,103,81),(87,91,72))][realm-1]
+    im=Image.new("RGB",(N,N));px=im.load()
     for y in range(N):
         for x in range(N):
-            v=sum(w*math.sin(math.tau*(fx*x+fy*y)/N+phase) for fx,fy,phase,w in waves)
-            grain=2.5*math.sin(math.tau*(29*x+17*y)/N)
-            pix[x,y]=tuple(max(0,min(255,round(c+v+grain))) for c in pal)+(255,)
-    return im
+            a,b,c,d=(f[x,y]/255 for f in fp);t=.65*a+.35*b;s=max(0,min(.46,(b*.70+c*.30-.62)*1.20))
+            detail=(c-.5)*13+(d-.5)*9
+            px[x,y]=tuple(max(0,min(255,round((lo*(1-t)+hi*t)*(1-s)+soil*s+detail))) for lo,hi,soil in zip(*colors))
+    overlay=Image.new("RGBA",(N,N));dr=ImageDraw.Draw(overlay)
+    for i in range(15000):
+        x=rng.randrange(N);y=rng.randrange(N);angle=rng.uniform(0,math.tau);l=rng.uniform(1.2,4.8)
+        color=(33,49,28,rng.randrange(18,52)) if i%5==0 else (*colors[1],rng.randrange(25,65))
+        dx=math.cos(angle)*l;dy=math.sin(angle)*l
+        for ox in (-N,0,N):
+            for oy in (-N,0,N):
+                if -6<=x+ox<=N+6 and -6<=y+oy<=N+6:dr.line((x+ox,y+oy,x+ox+dx,y+oy+dy),fill=color,width=1)
+    return Image.alpha_composite(im.convert("RGBA"),overlay)
 def atlas(items,realm,lod):
     pages=[];im=None;x=y=2;row=0
     def page():
@@ -60,6 +75,7 @@ for realm in (1,2,3):
     directory=match[0].parent;raw=json.loads(match[0].read_text());items=[]
     for r in raw:
         path=directory/r["raw"];assert sha(path)==r["sha256"]
+        assert sha(directory/r["blend"])==r["blend_sha256"]
         img=Image.open(path).convert("RGBA");box=img.getbbox();assert box and min(box[0],box[1],img.width-box[2],img.height-box[3])>=1,(r["id"],box)
         img=img.crop(box);r["pivot"]=[round(r["anchor"][0]-box[0],3),round(r["anchor"][1]-box[1],3)]
         r["size"]=list(img.size);r["original_geometry"]=True;items.append((r,img))
@@ -67,11 +83,8 @@ for realm in (1,2,3):
     registry["pages"]+=atlas(items,realm,0)+atlas(items,realm,1)
     registry["assets"] += [r for r,_ in items]
     profile=profiles[realm-1];profile["asset_ids"]=[r["id"] for r,_ in items]
-    tile=ground(realm);tile_name=f"r{realm:02d}_ground.webp";tile.save(out/tile_name,lossless=True)
-    # Bake a 16x16-art-cell static surface sample from periodic raster. No collision or map coordinates.
-    chunk=Image.new("RGBA",(1024,1024))
-    for y in range(0,1024,256):
-        for x in range(0,1024,256):chunk.paste(tile,(x,y))
+    chunk=ground(realm);tile=chunk.resize((256,256),Image.Resampling.LANCZOS)
+    tile_name=f"r{realm:02d}_ground.webp";tile.save(out/tile_name,lossless=True)
     name=f"r{realm:02d}_chunk.webp";chunk.save(out/name,lossless=True)
     registry["surfaces"].append({"realm":realm,"tile":tile_name,"chunk":name,"width":1024,"height":1024,"rgba8_bytes":4194304,"sha256":sha(out/name),"tile_sha256":sha(out/tile_name)})
     # Blender render contact sheet: display real alpha-cropped source renders, not engine mockups.

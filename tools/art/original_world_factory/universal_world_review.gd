@@ -10,7 +10,7 @@ class ArtCanvas extends Node2D:
 	func _draw() -> void:
 		var center := Vector2(640,360)
 		draw_rect(Rect2(0,0,1280,720),Color("#26372f"))
-		if surface == null:
+		if surface == null or textures.is_empty():
 			return
 		var step := 512.0 * view_zoom
 		var base := center - Vector2(step,step) + offset
@@ -62,10 +62,7 @@ func _run() -> void:
 		canvas.art.clear()
 		canvas.surface=null
 		var raw_bytes: int=0
-		for page: Dictionary in data["pages"]:
-			if int(page["realm"])==realm:
-				canvas.textures[page["file"]]=_texture(folder+"/"+str(page["file"]))
-				raw_bytes+=int(page["rgba8_bytes"])
+		var active_lod: int=-1
 		var surface: Dictionary=data["surfaces"][realm-1]
 		canvas.surface=_texture(folder+"/"+str(surface["chunk"]))
 		raw_bytes+=int(surface["rgba8_bytes"])
@@ -86,6 +83,19 @@ func _run() -> void:
 			return a_layer<b_layer if a_layer!=b_layer else a["position"].y<b["position"].y)
 		for zoom in [1.0,1.8,2.4,0.65]:
 			canvas.view_zoom=zoom
+			var wanted_lod: int=1 if zoom<1.0 else 0
+			if active_lod!=wanted_lod:
+				canvas.textures.clear()
+				canvas.queue_redraw()
+				await process_frame
+				await RenderingServer.frame_post_draw
+				raw_bytes=int(surface["rgba8_bytes"])
+				for page: Dictionary in data["pages"]:
+					if int(page["realm"])==realm and int(page["lod"])==wanted_lod:
+						canvas.textures[page["file"]]=_texture(folder+"/"+str(page["file"]))
+						raw_bytes+=int(page["rgba8_bytes"])
+				assert(not canvas.textures.is_empty())
+				active_lod=wanted_lod
 			canvas.offset=Vector2.ZERO
 			canvas.queue_redraw()
 			for i in range(8):
@@ -107,7 +117,7 @@ func _run() -> void:
 			samples.sort()
 			var sum_ms: float=0.0
 			for ms in samples:sum_ms+=ms
-			results.append({"realm":realm,"zoom":zoom,"samples":samples.size(),"mean_ms":sum_ms/samples.size(),"p95_ms":samples[113],"fixture_fps":1000.0/(sum_ms/samples.size()),"peak_visible_objects":visible_max,"resident_rgba8_estimate":raw_bytes,"renderer":RenderingServer.get_video_adapter_name(),"art_only":true})
+			results.append({"realm":realm,"zoom":zoom,"samples":samples.size(),"mean_ms":sum_ms/samples.size(),"p95_ms":samples[113],"fixture_fps":1000.0/(sum_ms/samples.size()),"peak_visible_objects":visible_max,"resident_rgba8_estimate":raw_bytes,"active_lod":active_lod,"resident_atlas_pages":canvas.textures.size(),"renderer":RenderingServer.get_video_adapter_name(),"art_only":true})
 		canvas.textures.clear()
 		canvas.surface=null
 		canvas.art.clear()
