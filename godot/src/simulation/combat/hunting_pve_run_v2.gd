@@ -1,6 +1,8 @@
 class_name HuntingPveRunV2
 extends RefCounted
 
+const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+
 # A single real multi-disciple hunting session: stored region-level choice
 # -> actual disciple gear/skill sources -> real monster group -> map combat
 # -> warehouse reward after victory. Not installed in legacy scheduler yet.
@@ -141,6 +143,12 @@ func begin(
         spawned = installed_boss["spawn_data"]
         if ranked_boss:
             spawned["r24_boss_life_id"] = str(boss_recovery.get("life_id",encounter_id))
+    # PVF02: fresh ordinary finite encounters only. Named boss recovery and
+    # escort stats are an existing fixed lifecycle, never rerolled.
+    if v63_boss_id.is_empty():
+        for mob in spawned["monsters"]:
+            if not PVF.prepare_new_life(mob,seed,0):
+                return {"ok":false,"reason":"pvf01_new_life_invalid"}
     var map_battle := MapBattleV2.new(seed)
     var ready := map_battle.setup(encounter_id,actors,spawned["monsters"])
     if not bool(ready.get("ok",false)):
@@ -412,6 +420,8 @@ func _build_camp_monsters(encounter_id: String, seed: int, registry: Dictionary,
         created["position"] = Vector2(23.0+float(i%5)*1.05,7.2+float(int(i/5))*2.5)
         created["region_id"] = PveMultiCampPopulationV1.ZONE
         created["camp_id"] = PveMultiCampPopulationV1.camp_id(camp)
+        if not PVF.prepare_new_life(created,seed,int(slot["generation"])):
+            return []
         rows.append(created)
     return rows
 
@@ -1363,7 +1373,7 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
                     str(row.get("tier","")) != str(original["tier"]) or \
                     str(row.get("race_id","")) != str(original["race_id"]):
                     return {"ok":false,"reason":"monster_provenance_mismatch"}
-                if not is_equal_approx(float(row["max_hp"]),float(original["stats"]["max_hp"])):
+                if not PVF.matches_source(row,original):
                     return {"ok":false,"reason":"monster_stat_content_incompatible"}
                 if str(row.get("r24_local_leader_id","")) != str(original.get("r24_local_leader_id","")):
                     return {"ok":false,"reason":"local_leader_provenance_mismatch"}

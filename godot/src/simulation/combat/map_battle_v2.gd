@@ -1,6 +1,8 @@
 class_name MapBattleV2
 extends RefCounted
 
+const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+
 # DV2-02D: deterministic, event-driven, group-versus-group map battle.
 # Local world coordinates (0..36, 0..20), never pixel/screen coordinates.
 # The scene renders actor positions/events; camera/visibility is NOT simulation input.
@@ -198,6 +200,7 @@ func setup(id: String, party: Array, monsters: Array, keep_encounter_open: bool 
             "aggro_range":float(row.get("aggro_range",8.0))
         })
         var v63_monster_actor: Dictionary = entries[entries.size()-1]
+        PVF.bind_actor(v63_monster_actor,row)
         for field in ["v63_boss_id","v63_custom_boss_ai","v63_combat_enabled","v63_boss_phase","v63_skill_ready","v63_boss_counter_window","v63_boss_break_gauge","v63_boss_stagger_until","v63_combat_lineage"]:
             if row.has(field):
                 v63_monster_actor[field] = row[field].duplicate(true) if row[field] is Array or row[field] is Dictionary else row[field]
@@ -671,7 +674,10 @@ func _move_world_actor(actor: Dictionary, destination: Vector2, speed: float, st
     return false
 
 func _effective_move_speed(actor: Dictionary) -> float:
+    if PVF.blocked(actor,"root",now) or PVF.blocked(actor,"stun",now):
+        return 0.0
     var speed := maxf(0.0,float(actor.get("move_speed",2.0)))*(1.0+V63LearningSystem.combat_bonus(actor,"move_speed"))*R24EarnedGear.mobility_move_factor(actor,now)
+    speed *= 1.0-PVF.status(actor,"slow",now)
     if now < float(actor.get("r24_chanvan_move_until",-1.0)):
         speed *= 1.12
     if now < float(actor.get("r24_artifact_move_until",-1.0)):
@@ -688,7 +694,7 @@ func _effective_move_speed(actor: Dictionary) -> float:
 # The equipped basic skill's declared cooldown is the canonical school cycle.
 # Legacy P2/ungated disciples retain their actual cultivation style profile.
 static func world_basic_timing(actor: Dictionary) -> Dictionary:
-    var base := 1.65 if str(actor.get("side","")) == "monster" else float(actor.get("basic_interval",1.6))
+    var base := float(actor.get("basic_interval",1.65)) if str(actor.get("side","")) == "monster" else float(actor.get("basic_interval",1.6))
     var skill_id := str(actor.get("v63_basic_skill_id",""))
     var school := ""
     if not skill_id.is_empty():
@@ -707,6 +713,10 @@ static func world_basic_timing(actor: Dictionary) -> Dictionary:
     # boss swings have a readable two-step windup. Haste remains meaningful.
     var heavy := school in ["blade","spear","palm","talisman","curse","formation","summon"] or str(actor.get("role","")) == "mage" or str(actor.get("tier","")) in ["elite","boss"]
     var windup := (0.5 if heavy and interval >= WORLD_COMBAT_TIME_FACTOR else 0.25) * WORLD_COMBAT_TIME_FACTOR
+    var pvf_basic: Dictionary = actor.get("pvf01_life",{}).get("basic",{})
+    if not pvf_basic.is_empty():
+        windup = maxf(STEP_SECONDS,float(pvf_basic["windup"]))*WORLD_COMBAT_TIME_FACTOR
+        return {"base":base,"interval":interval,"windup":windup,"recovery":float(pvf_basic["recovery"])*WORLD_COMBAT_TIME_FACTOR,"school":school}
     return {"base":base,"interval":interval,"windup":windup,"recovery":WORLD_BASIC_RECOVERY,"school":school}
 
 # One fixed world action tempo; not a user-selectable speed.
@@ -754,7 +764,8 @@ func _advance_world_basic(actor: Dictionary) -> bool:
     actor.erase("world_basic_target")
     actor.erase("world_basic_impact_at")
     actor.erase("world_basic_started_at")
-    actor["world_recover_until"] = now+WORLD_BASIC_RECOVERY
+    var recovery := float(world_basic_timing(actor)["recovery"])
+    actor["world_recover_until"] = now+recovery
     var target: Dictionary = actors.get(target_id,{})
     if target.is_empty() or float(target.get("hp",0.0)) <= 0.0 or str(target.get("side","")) == str(actor.get("side","")):
         _event("basic_cancel",{"actor_id":str(actor["id"]),"target":target_id,"reason":"target_unavailable"})
@@ -795,6 +806,8 @@ func step(viewed_map: bool = false) -> Dictionary:
             continue
         if _count_alive("disciple") == 0 or (_count_alive("monster") == 0 and not continuous_mode):
             break
+        if PVF.blocked(actor,"stun",now) or now < float(actor.get("pvf01_recover_until",-1.0)):
+            continue
         # A world basic attack commits its target before HP is changed.
         # Release once, then observe the recovery phase; no double action.
         if world_mode:
@@ -836,11 +849,13 @@ func step(viewed_map: bool = false) -> Dictionary:
             continue
         if not world_mode and R24EarnedGear.leader_try_begin(self,actor,target):
             continue
+        if PVF.try_signature(self,actor,target):
+            continue
         if _try_skittish_withdraw(actor,target):
             continue
         # Armored brute reuses the existing guard action and its counterplay.
         # Preserve real-time guard duration; apply the fixed world CD tempo.
-        if _monster_behavior(actor) == "armored_brute" and now >= float(actor["next_skill"]):
+        if not actor.has("pvf01_life") and _monster_behavior(actor) == "armored_brute" and now >= float(actor["next_skill"]):
             if _guard_frontline(actor):
                 if world_mode:
                     actor["next_skill"] = now+(float(actor["next_skill"])-now)*WORLD_COMBAT_TIME_FACTOR
@@ -888,7 +903,7 @@ func step(viewed_map: bool = false) -> Dictionary:
                     _event("move",{"actor_id":id,"position":actor["position"]})
             continue
         if now >= float(actor["next_skill"]):
-            if (str(actor["tier"]) == "elite" or str(actor["tier"]) == "boss") and not bool(actor.get("v63_custom_boss_ai",false)):
+            if not actor.has("pvf01_life") and (str(actor["tier"]) == "elite" or str(actor["tier"]) == "boss") and not bool(actor.get("v63_custom_boss_ai",false)):
                 _begin_telegraphed_aoe(actor,target)
                 continue
             if str(actor["role"]) == "mage" and _enemies_near(target,3.0)>=2:
@@ -900,7 +915,7 @@ func step(viewed_map: bool = false) -> Dictionary:
                 continue
             var action_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(actor,actor.get("stats",{}))
             var interval := CombatStatsV2.effective_interval(
-                1.65 if str(actor["side"]) == "monster" else float(actor.get("basic_interval",1.6)),
+                float(actor.get("basic_interval",1.65)) if str(actor["side"]) == "monster" else float(actor.get("basic_interval",1.6)),
                 float(action_stats.get("attack_speed",0.0))+R24EarnedGear.leader_phase_bonus(actor,"attack_speed",now)
             )
             if interval <= 0.0:
@@ -1012,6 +1027,7 @@ func add_continuous_monster(row: Dictionary) -> Dictionary:
     }
     if float(actor["hp"]) <= 0.0 or float(actor["hp"]) > float(actor["max_hp"]):
         return {"ok":false,"reason":"invalid_continuous_monster_hp"}
+    PVF.bind_actor(actor,row)
     # Preserve the same authored boss combat contract on late spawn as setup.
     # This does not grant a boss ID or enable custom AI for ordinary monsters.
     for field in ["v63_boss_id","v63_custom_boss_ai","v63_combat_enabled","v63_boss_phase","v63_skill_ready","v63_boss_counter_window","v63_boss_break_gauge","v63_boss_stagger_until","v63_combat_lineage"]:
@@ -1182,6 +1198,8 @@ func reactivate_world_monster(row: Dictionary) -> Dictionary:
         if str(other.get("side","")) == "monster" \
                 and str(other.get("spawn_slot_id","")) == slot:
             return {"ok":false,"reason":"p0_duplicate_active_spawn_slot"}
+    if not PVF.valid_saved_life(row) or not PVF.valid_effects(row):
+        return {"ok":false,"reason":"pvf01_invalid_dormant_life"}
     var restored: Dictionary = row.duplicate(true)
     # A dormant monster must not replay a swing against an old target.
     for key in ["world_basic_target","world_basic_impact_at","world_basic_started_at","world_recover_until"]:
@@ -1418,6 +1436,11 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var target_hp_before := float(target["hp"])
     var a_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(attacker,attacker["stats"])
     var t_stats: Dictionary = V63HumanSkillCombatSystem.effective_defense_stats(target,target["stats"])
+    a_stats["attack"] = float(a_stats["attack"])*(1.0+PVF.status(attacker,"attack_buff",now))*(1.0-PVF.status(attacker,"weaken",now))
+    t_stats["defense"] = float(t_stats["defense"])*(1.0-PVF.status(target,"shred",now))
+    ratio *= 1.0+PVF.status(target,"mark",now,str(attacker["id"]))
+    if attacker.has("pvf01_life"):
+        a_stats["defense_penetration"] = maxf(float(a_stats.get("defense_penetration",0.0)),clampf(float(cast_event_context.get("pvf01_penetration",0.0)),0.0,1.0))
     t_stats["defense"] = float(t_stats.get("defense",0.0))*R24EarnedGear.sustained_talisman_factor(target,"design.phu.06")
     if not world_mode:
         a_stats["attack"] = float(a_stats.get("attack",0.0))*(1.0+R24EarnedGear.leader_status_value(attacker,"attack_buff",now))
@@ -1947,6 +1970,10 @@ func _release_casts() -> void:
             continue
         if world_mode:
             caster["world_recover_until"] = now+WORLD_SKILL_RECOVERY
+        if bool(cast.get("pvf01_signature",false)):
+            if not PVF.blocked(caster,"stun",now):
+                PVF.release_signature(self,caster,cast)
+            continue
         if cast.has("r24_leader_action"):
             R24EarnedGear.leader_release(self,cast,caster)
             continue

@@ -28,6 +28,23 @@ func _run() -> void:
     var fallback := HuntingMapV2.preview_foundation("hunt_r30",5,"pvf01_fallback",42)
     if not _check(bool(fallback.get("ok",false)) and fallback.get("individuals",[]).size() == 7 and fallback["individuals"][0]["source_realm"] == 29,"PVF01 R30 fallback"):
         return
+    # PVF02 checks real source actors, isolated battle and same-life snapshot.
+    var pvf = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+    var generated := HuntingMapV2.spawn("thanh_truc_lam",1,"pvf02_smoke",42)
+    if not _check(bool(generated.get("ok",false)),"PVF02 source"):
+        return
+    var original: Dictionary = generated["monsters"][0].duplicate(true)
+    var first: Dictionary = original.duplicate(true)
+    if not _check(pvf.prepare_new_life(first,42,0),"PVF02 new life"):
+        return
+    var second: Dictionary = original.duplicate(true)
+    if not _check(pvf.prepare_new_life(second,42,0) and first == second,"PVF02 deterministic life"):
+        return
+    var r24 := HuntingMapV2.spawn("hunt_r02",5,"pvf02_leader",42,true)
+    var leader: Dictionary = r24["monsters"][0].duplicate(true)
+    var fixed: Dictionary = leader.duplicate(true)
+    if not _check(pvf.prepare_new_life(fixed,42,0) and fixed == leader,"PVF02 leader unchanged"):
+        return
     var registry := ResourceRegistry.new()
     var regions: Array = HuntingMapV2.REGION_CONTENT.keys()
     regions.append_array(HuntingMapV2.R24_REGIONS.keys())

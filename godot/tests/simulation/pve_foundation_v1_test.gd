@@ -53,6 +53,29 @@ func _run() -> void:
     if variants.size() < 4 or HuntingMapV2.preview_foundation("hunt_r01/c01/1",5,"hold",1)["ok"]:
         _fail("Variation/HOLD")
         return
+    var runtime_count := 0
+    for region in routes:
+        for difficulty in range(1,6):
+            var spawn := HuntingMapV2.spawn(region,difficulty,"pvf02",42,true)
+            if not bool(spawn.get("ok",false)):
+                _fail("PVF02 actual source")
+                return
+            for row in spawn["monsters"]:
+                var baseline: Dictionary = row.duplicate(true)
+                if not F.prepare_new_life(row,42,0):
+                    _fail("PVF02 activation "+str(row.get("species_id","")))
+                    return
+                if str(row["tier"]) == "boss":
+                    if row != baseline:
+                        _fail("PVF02 fixed boss/leader")
+                        return
+                else:
+                    var repeat_row := baseline.duplicate(true)
+                    if not F.prepare_new_life(repeat_row,42,0) or repeat_row != row or not row.has("pvf01_life"):
+                        _fail("PVF02 repeat")
+                        return
+                    runtime_count += 1
+    print("PVF02 prepared ",runtime_count," source-admitted fresh actor rows")
     print("PVF01 PASS: ",n," source actor previews; no gameplay activation")
     quit(0)
 

@@ -1,6 +1,8 @@
 class_name MapBattleSnapshotV2
 extends RefCounted
 
+const PVF = preload("res://src/simulation/combat/pve_foundation_v1.gd")
+
 # DV2-02 stabilization: a truthful checkpoint for ONE in-progress encounter.
 # It serializes gameplay state, not a screenshot, and never creates rewards.
 # Actor links to the legacy character owner are deliberately NOT persisted:
@@ -172,6 +174,10 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
             return {"ok":false,"reason":"invalid_actor_hp"}
         if absf(max_hp-float(stats.get("max_hp",-1.0))) > 0.00001:
             return {"ok":false,"reason":"max_hp_stat_snapshot_mismatch"}
+        if not PVF.valid_saved_life(actor) or not PVF.valid_effects(actor):
+            return {"ok":false,"reason":"invalid_pvf01_actor_snapshot"}
+        if actor.has("pvf01_recover_until") and (not is_finite(float(actor["pvf01_recover_until"])) or float(actor["pvf01_recover_until"]) < 0.0 or float(actor["pvf01_recover_until"]) > max_time+90.0):
+            return {"ok":false,"reason":"invalid_pvf01_recovery"}
         var skill_loadout = actor.get("skill_loadout",[])
         var skill_ready = actor.get("skill_ready",{})
         if not (skill_loadout is Array) or skill_loadout.size() > CombatSkillSystem.SKILLS.size():
@@ -426,6 +432,8 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
             if not (center is Vector2) or not battle.is_world_position_allowed(center):
                 return {"ok":false,"reason":"invalid_telegraph_position"}
             cast["center"] = center
+            if bool(cast.get("pvf01_signature",false)) and not PVF.valid_cast(battle.actors[caster_id],cast):
+                return {"ok":false,"reason":"invalid_pvf01_cast"}
         else:
             var target_id := str(cast.get("target_id",""))
             if not battle.actors.has(target_id):
