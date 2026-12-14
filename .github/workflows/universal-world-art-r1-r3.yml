@@ -9,6 +9,9 @@ on:
       - '.github/workflows/universal-world-art-r1-r3.yml'
 permissions:
   contents: read
+  actions: read
+env:
+  UWL_REUSE_CI02: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[uwl-ci02-reuse]') }}
 jobs:
   blender:
     runs-on: ubuntu-latest
@@ -19,16 +22,43 @@ jobs:
         realm: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
+      - name: Reuse exact CI02 source for unchanged modules
+        if: env.UWL_REUSE_CI02 == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: uwl-blender-r${{ matrix.realm }}
+          path: uwl
+          github-token: ${{ github.token }}
+          run-id: 49324154075
+      - name: Verify pinned CI02 source manifest before reuse
+        if: env.UWL_REUSE_CI02 == 'true'
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          DIR=$(printf 'uwl/r%02d' "$REALM")
+          case "$REALM" in
+            1) HASH=c4f68e53fbe85b697c89273fcb15524b9cd00447ca82da9672fbf3bfe868c891 ;;
+            2) HASH=c7705859bf10905e55ba22e672a13da0fa811db8d612026d66ffb8054ec14dd1 ;;
+            3) HASH=71610bc5ea77e8c235a42037928f86b0fdfae8d2148d7294b162a95c799437e9 ;;
+          esac
+          echo "$HASH  $DIR/raw.json" | sha256sum -c -
       - name: Install Blender CPU
+        if: env.UWL_REUSE_CI02 != 'true' || matrix.realm == 3
         run: sudo apt-get update -qq && sudo apt-get install -y blender
       - name: Render editable original source and RGBA assets
+        if: env.UWL_REUSE_CI02 != 'true' || matrix.realm == 3
         env:
           REALM: ${{ matrix.realm }}
         run: |
           set -euo pipefail
           DIR=$(printf 'uwl/r%02d' "$REALM")
           mkdir -p "$DIR"
-          blender --background --factory-startup --python-exit-code 1 --python tools/art/original_world_factory/universal_world_render.py -- "$REALM" "$DIR"
+          if [ "$UWL_REUSE_CI02" = true ]; then
+            blender --background --factory-startup --python-exit-code 1 --python tools/art/original_world_factory/universal_world_render.py -- "$REALM" "$DIR" lotus_pool,waterfall_rock
+          else
+            blender --background --factory-startup --python-exit-code 1 --python tools/art/original_world_factory/universal_world_render.py -- "$REALM" "$DIR"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

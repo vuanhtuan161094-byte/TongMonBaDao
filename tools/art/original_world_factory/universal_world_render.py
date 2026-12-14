@@ -106,8 +106,115 @@ def blades(cx,cy,height,count,rng,reed=False):
             end=p+Vector((0,0,h*1.24)); rod(p,end,.013,"reed_stem",n=6)
             ellipsoids("reed seed head",[(end.x,end.y,end.z,.037,.037,.11)],"reed_stem",8,5)
     o=mesh("individual foliage blades",vs,fs,"leaf",True); mod=o.modifiers.new("leaf thickness","SOLIDIFY");mod.thickness=.006
+def ripple(cx,cy,rx,ry,start,span,width,z,material):
+    vs=[];fs=[];n=24
+    for i in range(n+1):
+        a=start+span*i/n
+        for s in (-1,1):
+            vs.append((cx+(rx+s*width)*math.cos(a),cy+(ry+s*width*.65)*math.sin(a),z))
+        if i:fs.append((2*i-2,2*i-1,2*i+1,2*i))
+    mesh("broken surface ripple",vs,fs,material,True)
+def water_materials():
+    mat("deep_water",(.025,.12,.105),.27,0,.28)
+    mat("shallows",(.075,.22,.155),.35,0,.28)
+    mat("silt",(.145,.155,.087),.84,0,.26)
+    mat("ripple",(.19,.39,.31),.32,0,.15)
+    mat("water_body",(.055,.23,.24),.29,0,.29)
+    mat("water_glint",(.23,.44,.43),.30,0,.18)
+    mat("soft_foam",(.49,.60,.54),.48,0,.16)
+    # Static water preview only; subtle anisotropic micro-normal and no fake flow animation.
+    for key in ("deep_water","shallows","water_body","water_glint"):
+        m=M[key];n=m.node_tree.nodes;l=m.node_tree.links;p=n.get("Principled BSDF")
+        noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=16
+        noise.inputs["Detail"].default_value=3
+        coord=n.new("ShaderNodeTexCoord");mapping=n.new("ShaderNodeVectorMath");mapping.operation="MULTIPLY"
+        mapping.inputs[1].default_value=(2.4,2.4,.35) if key.startswith("water_") else (1.0,2.8,1.0)
+        l.new(coord.outputs["Generated"],mapping.inputs[0]);l.new(mapping.outputs["Vector"],noise.inputs["Vector"])
+        bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.14;bump.inputs["Distance"].default_value=.025
+        l.new(noise.outputs["Fac"],bump.inputs["Height"]);l.new(bump.outputs["Normal"],p.inputs["Normal"])
+def natural_pond(rng):
+    # Irregular bank, water depth bands, clustered shore stones instead of a decorative ring.
+    water_materials();n=90
+    edge=[]
+    for i in range(n):
+        a=2*pi*i/n;r=1+.12*math.cos(3*a+.3)+.085*math.sin(5*a)+.045*math.cos(9*a)
+        edge.append((2.65*r*math.cos(a),1.76*r*math.sin(a)))
+    vs=[(0,0,.031)]
+    radii=[.63,.83,.96,1.0,1.06]
+    for k,r in enumerate(radii):
+        for x,y in edge:vs.append((r*x,r*y,.031 if k<4 else .009))
+    fs=[(0,i+1,(i+1)%n+1) for i in range(n)]
+    for k in range(4):
+        for i in range(n):
+            a=1+k*n+i;b=1+k*n+(i+1)%n
+            fs.append((a,b,b+n,a+n))
+    o=mesh("continuous irregular wetland surface",vs,fs,"deep_water",True)
+    o.data.materials.append(M["shallows"]);o.data.materials.append(M["silt"])
+    for f in o.data.polygons:
+        if f.index>=4*n:f.material_index=2
+        elif f.index>=2*n:f.material_index=1
+    for start,num in [(5,4),(28,3),(55,5),(75,3)]:
+        for j in range(num):
+            idx=(start+j*2)%n;x,y=edge[idx];q=rng.uniform(.13,.31)
+            ellipsoids("scattered angular shoreline stones",[(x*.99,y*.99,.055,q,q*rng.uniform(.57,.87),q*.50)],"rock",9,6)
+            if j%2==0:
+                ellipsoids("wet bank moss",[(x*1.015,y*1.015,.04,q*.78,q*.51,.045)],"moss",10,6)
+    for j in range(16):
+        x0,y0=((-1.10,.18) if j<8 else (1.08,-.49))
+        x=x0+rng.uniform(-.58,.58);y=y0+rng.uniform(-.39,.39);r=rng.uniform(.12,.26)
+        vv=[(x,y,.052)]+[(x+r*math.cos(2*pi*k/28),y+r*.89*math.sin(2*pi*k/28),.055+.006*math.sin(k*.8)) for k in range(1,27)]
+        mesh("asymmetric notched lotus leaf",vv,[(0,k,k+1) for k in range(1,len(vv)-1)],"leaf",True)
+        if j in (2,8,12):
+            petals=[]
+            for k in range(10):
+                a=k*2*pi/10;petals.append((x+.065*math.cos(a),y+.065*math.sin(a),.10,.060,.034,.043))
+            ellipsoids("lotus flower petals",petals,"lotus",10,6);g["sphere"]("lotus center",(x,y,.14),.034,"paper")
+    for x,y in [(-2.12,.53),(1.93,.66),(1.38,-1.13)]:
+        blades(x,y,.53,10,rng,True)
+    for j in range(10):
+        x=rng.uniform(-1.5,1.5);y=rng.uniform(-.75,.75);r=rng.uniform(.13,.42)
+        ripple(x,y,r,r*.55,rng.uniform(0,pi),rng.uniform(.70,2.25),.006,.036,"ripple")
+def natural_falls(rng):
+    water_materials()
+    # The crest connects to its actual rock lip; continuous body with integrated glints.
+    for x,y,h,r in [(-.78,.15,1.83,.64),(.72,.29,2.08,.68),(.08,.75,1.78,.72),(-.58,-.47,.44,.46),(.63,-.49,.49,.42)]:
+        rock(x,y,h,r,rng)
+    cube("water source rock lip",(0,.30,1.68),(.61,.53,.18),"rock",.065)
+    rows=40;cols=18;vs=[];fs=[]
+    def wp(t,u):
+        w=.52+.21*t+.05*math.sin(t*pi)
+        x=u*w*.5+.031*math.sin(t*5.7)
+        y=.22-.97*t*t-.10*t+.024*math.cos(u*14+t*11)*math.sin(pi*t)
+        z=1.78*(1-t)+.045+.014*math.sin(u*10+t*16)
+        return (x,y,z)
+    for j in range(rows+1):
+        for i in range(cols+1):vs.append(wp(j/rows,2*i/cols-1))
+    for j in range(rows):
+        for i in range(cols):
+            k=j*(cols+1)+i;fs.append((k,k+1,k+cols+2,k+cols+1))
+    obj=mesh("continuous waterfall body",vs,fs,"water_body",True)
+    # Water body remains connected; glints are discontinuous narrow surface features, not strings.
+    for j in range(17):
+        u=rng.uniform(-.94,.94);t0=rng.uniform(.04,.86);t1=min(.98,t0+rng.uniform(.08,.24));w=rng.uniform(.012,.037)
+        vv=[];ff=[]
+        for k in range(9):
+            t=t0+(t1-t0)*k/8
+            for s in (-1,1):
+                x,y,z=wp(t,max(-1,min(1,u+s*w)));vv.append((x,y-.007,z+.002))
+            if k:ff.append((2*k-2,2*k-1,2*k+1,2*k))
+        mesh("intermittent flow highlight",vv,ff,"water_glint",True)
+    v=[(0,-.99,.027)]
+    for k in range(64):
+        a=2*pi*k/64;r=1+.09*math.cos(3*a)+.06*math.sin(5*a)
+        v.append((.80*r*math.cos(a),-.99+.48*r*math.sin(a),.029))
+    mesh("connected plunge pool",v,[(0,k+1,(k+1)%64+1) for k in range(64)],"shallows",True)
+    for j in range(26):
+        x=rng.uniform(-.43,.43);y=rng.uniform(-.99,-.70);q=rng.uniform(.022,.075)
+        ellipsoids("scattered foam",[(x,y,.042,q,q*.63,q*.11)],"soft_foam",8,5)
+    for r in (.18,.31,.48,.66):
+        ripple(0,-.99,r,r*.52,rng.uniform(.7,1.5),rng.uniform(2.5,4.4),.009,.034,"ripple")
 def build(kind,rng):
-    if kind in ("bamboo_court","cloud_rockery","moon_lotus_pond"):
+    if kind in ("bamboo_court","cloud_rockery"):
         g["build_world"](kind)
         return
     g["palette"]("jade" if realm!=2 else "slate");g["landscape_mats"]()
@@ -115,23 +222,13 @@ def build(kind,rng):
     mat("reed_stem",(.39,.28,.095),.77,0,.16)
     mat("wet_rock",(.13,.18,.18),.48,0,.26)
     mat("water_fall",(.24,.61,.65),.3,0,.12)
-    if kind in ("rock","cliff","falls"):
+    if kind=="moon_lotus_pond":
+        natural_pond(rng)
+    elif kind=="falls":
+        natural_falls(rng)
+    elif kind in ("rock","cliff"):
         for x,y,h,r in [(-.80,.15,1.3,.65),(.13,.38,2.15 if kind!="rock" else 1.0,.84),(.93,.2,1.5,.64),(-.30,-.52,.45,.48)]:
             rock(x,y,h,r,rng)
-        if kind=="falls":
-            mat("foam",(.43,.60,.55),.46,0,.18)
-            for i in range(9):
-                vs=[];fs=[];x=-.28+i*.06;w=rng.uniform(.036,.075)
-                for j in range(18):
-                    t=j/17;z=1.92*(1-t)+.03;y=-.16-.48*t*t;shift=.028*math.sin(11*t+i)
-                    vs.extend([(x+shift-w*.5,y,z),(x+shift+w*.5,y-.014,z)])
-                    if j:fs.append((2*j-2,2*j-1,2*j+1,2*j))
-                mesh("individual broken water strands",vs,fs,"foam" if i%4==0 else "water_fall",True)
-            vv=[(0,-.78,.027)]+[(.64*math.cos(2*pi*k/40),-.78+.36*math.sin(2*pi*k/40),.029) for k in range(40)]
-            mesh("shallow splash pool",vv,[(0,k+1,(k+1)%40+1) for k in range(40)],"water")
-            for i in range(23):
-                x=rng.uniform(-.38,.38);y=rng.uniform(-.89,-.62);q=rng.uniform(.025,.065)
-                ellipsoids("foam specks",[(x,y,.048,q,q*.7,q*.18)],"foam",8,5)
     elif kind in ("fern","reeds"):
         for x,y in [(-.45,.1),(.38,.24),(0,-.44)]:
             blades(x,y,1.35 if kind=="reeds" else .66,30,rng,kind=="reeds")
@@ -169,9 +266,21 @@ def build(kind,rng):
         ellipsoids("moss along fallen timber",[(0,.08,.52,.82,.16,.07)],"moss",12,6)
         blades(-.72,.37,.45,18,rng)
     else: raise ValueError(kind)
+# Scoped reuse requires exact CI02 source manifests and verifies every retained payload.
+only=set(args[2].split(",")) if len(args)>2 else set()
 records=[]
+if only:
+    assert only.issubset({name for name,_ in families[realm]})
+    old=json.loads((out/"raw.json").read_text())
+    for r in old:
+        assert hashlib.sha256((out/r["raw"]).read_bytes()).hexdigest()==r["sha256"]
+        assert hashlib.sha256((out/r["blend"]).read_bytes()).hexdigest()==r["blend_sha256"]
+        if r["family"].split("_",1)[1] not in only:records.append(r)
+order={f"r{realm:02d}_{name}":i for i,(name,_) in enumerate(families[realm])}
 for index,(name,kind) in enumerate(families[realm]):
+    if only and name not in only:continue
     bpy.ops.wm.read_factory_settings(use_empty=True); M.clear()
+    bpy.context.preferences.filepaths.save_version=0
     build(kind,random.Random(1000*realm+index))
     finish_materials()
     objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
@@ -204,5 +313,8 @@ for index,(name,kind) in enumerate(families[realm]):
           blend=blend.name,anchor=anchor,mesh_objects=len(objects),source_kind=kind,
           layer="ground_detail" if kind in ("trail","steps") else "depth_object",
           sha256=hashlib.sha256(path.read_bytes()).hexdigest(),blend_sha256=hashlib.sha256(blend.read_bytes()).hexdigest()))
+    records.sort(key=lambda r:(order[r["family"]],r["rotation"]))
     (out/"raw.json").write_text(json.dumps(records,indent=2))
     print("UWL_RENDERED",prefix,flush=True)
+
+assert len({r["family"] for r in records})==6
