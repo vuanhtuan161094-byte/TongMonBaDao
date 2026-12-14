@@ -53,3 +53,5 @@ Runtime CSD source and existing IDs/data remain unchanged. Non-combat Save, econ
 
 
 **Owner 16:49 ICT — design paused at OPEN F11.** Twelve selected remain exact; P12 not started. [Scoped ten-family source VFX batch](../../../../source_art/vfx/sword_postreset_batch10/README.md) (F10 prioritized, E/P09 deferred), G3 candidates/rework only; existing VFX native/PvE HOLD and design/implementation distinction preserved.
+
+**Owner 2026-12-14 16:12 ICT — BC01–BC04=B OWNER_SELECTED, design only.** [BALANCED CINEMATIC COMBAT & SWORD VFX MASTER DESIGN](../SWORD_BALANCED_CINEMATIC_MASTER_BC01.md) scoped timeline/art reference for all 29 IDs; specifically overrides F01/F10 nominal timing, no other mechanical change. 12 selected E,F01,P02,F03,P04,F05,F06,F07,P07,F08,P09,F10; F11 OPEN, P12 direction only, remaining 15 OPEN. No runtime/asset/CI/Save permission. CHG01 HOLD, IMP01 R4 isolated art approval preserved; next brief/asset batch only by owner scope.
