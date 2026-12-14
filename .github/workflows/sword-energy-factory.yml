@@ -1,0 +1,46 @@
+name: Sword Energy Factory Human
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths: ['.github/workflows/sword-energy-factory.yml','tools/vfx/studio_v2/sword_production/sword_energy_factory/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-energy-factory:
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 24
+    steps:
+      - name: Install isolated native authoring dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip bash xvfb xauth x11-xkb-utils libgl1 libopengl0 libglu1-mesa libglx-mesa0 libgl1-mesa-dri libgtk-3-0t64 libasound2t64 libicu76 libfontconfig1 libxrender1 libxi6 libxrandr2 libxcursor1 libxinerama1 libgomp1 libssl3t64 ffmpeg python3 python3-pil python3-numpy
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/vfx/free_native_lab
+            tools/vfx/studio_v2/sword_production/sword_energy_factory
+      - name: Restore exact E01 R2 native source
+        uses: actions/download-artifact@v4
+        with:
+          name: e01-energy-master-7f357f788012be2ea2fd6313226a4f3b05c85e07
+          run-id: 49309836661
+          github-token: ${{ github.token }}
+          path: e01-r2-input
+      - name: Install official Godot 4.7.2
+        run: |
+          curl -fLsS --retry 2 https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          install -m 755 /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+      - name: Produce and render six native modules in five Human skill energy tracks
+        shell: bash
+        run: xvfb-run -a -s "-screen 0 1680x1000x24" bash tools/vfx/studio_v2/sword_production/sword_energy_factory/render.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sword-energy-factory-${{ github.sha }}
+          path: sword-energy-evidence/
+          retention-days: 14
+          if-no-files-found: error
