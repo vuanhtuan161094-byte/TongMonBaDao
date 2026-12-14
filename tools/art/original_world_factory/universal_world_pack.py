@@ -13,25 +13,54 @@ def periodic_field(size,cells,rng):
         for x in range(3):repeat.paste(src,(x*cells,y*cells))
     return repeat.resize((3*size,3*size),Image.Resampling.BICUBIC).crop((size,size,2*size,2*size))
 def ground(realm):
-    # Original nondirectional periodic raster; one full 1024px chunk rather than repeating 256px stripes.
-    rng=random.Random(4100+realm);N=1024
-    fields=[periodic_field(N,c,rng) for c in (5,13,37,113)]
+    # 1024px periodic ground, hand-shaped brush details distributed by local ecology masks.
+    rng=random.Random(7400+realm);N=1024
+    fields=[periodic_field(N,c,rng) for c in (4,11,23,61,149)]
     fp=[f.load() for f in fields]
-    colors=[((65,82,47),(106,119,70),(103,88,62)),((56,74,58),(94,107,79),(99,98,83)),((49,75,66),(76,103,81),(87,91,72))][realm-1]
+    # Bamboo litter / mountain slate and moss / moist marshy soil.
+    colors=[((50,70,36),(101,120,65),(116,100,61)),((45,58,53),(91,107,82),(112,117,102)),((36,62,51),(75,103,76),(104,94,66))][realm-1]
     im=Image.new("RGB",(N,N));px=im.load()
     for y in range(N):
         for x in range(N):
-            a,b,c,d=(f[x,y]/255 for f in fp);t=.65*a+.35*b;s=max(0,min(.46,(b*.70+c*.30-.62)*1.20))
-            detail=(c-.5)*13+(d-.5)*9
-            px[x,y]=tuple(max(0,min(255,round((lo*(1-t)+hi*t)*(1-s)+soil*s+detail))) for lo,hi,soil in zip(*colors))
+            a,b,c,d,e=(f[x,y]/255 for f in fp)
+            t=.58*a+.29*b+.13*c
+            soil=max(0,min(.74,(.57*b+.28*c+.15*d-.46)*1.9))
+            grain=(d-.5)*14+(e-.5)*6
+            px[x,y]=tuple(max(0,min(255,round((lo*(1-t)+hi*t)*(1-soil)+s*soil+grain))) for lo,hi,s in zip(*colors))
+    # Transparent physical brush strokes on the ground plane, no directional stripe pattern.
     overlay=Image.new("RGBA",(N,N));dr=ImageDraw.Draw(overlay)
-    for i in range(15000):
-        x=rng.randrange(N);y=rng.randrange(N);angle=rng.uniform(0,math.tau);l=rng.uniform(1.2,4.8)
-        color=(33,49,28,rng.randrange(18,52)) if i%5==0 else (*colors[1],rng.randrange(25,65))
-        dx=math.cos(angle)*l;dy=math.sin(angle)*l
+    def stamp(x,y,pts,color,edge=None):
         for ox in (-N,0,N):
             for oy in (-N,0,N):
-                if -6<=x+ox<=N+6 and -6<=y+oy<=N+6:dr.line((x+ox,y+oy,x+ox+dx,y+oy+dy),fill=color,width=1)
+                if -13<=x+ox<=N+13 and -13<=y+oy<=N+13:
+                    p=[(x+ox+a,y+oy+b) for a,b in pts]
+                    dr.polygon(p,fill=color)
+                    if edge:dr.line([p[0],p[1]],fill=edge,width=1)
+    for _ in range(23500):
+        x=rng.randrange(N);y=rng.randrange(N);m=fp[2][x,y]/255;macro=fp[1][x,y]/255
+        if rng.random()>.20+.74*m:continue
+        angle=rng.uniform(0,math.tau);cs=math.cos(angle);sn=math.sin(angle)
+        length=rng.uniform(1.2,6.5);width=rng.uniform(.5,1.5)
+        pts=[(-length*.35*cs,-length*.35*sn),(width*-sn,width*cs),(length*.65*cs,length*.65*sn),(width*.43*sn,-width*.43*cs)]
+        if realm==1 and macro>.52 and rng.random()<.32:
+            c=(155,125,61,rng.randint(34,100));edge=(71,62,33,85)
+        elif realm==2 and macro>.56 and rng.random()<.32:
+            c=(153,158,139,rng.randint(30,91));edge=(65,77,70,94)
+        elif realm==3 and macro>.50 and rng.random()<.28:
+            c=(107,92,59,rng.randint(26,85));edge=(47,58,35,77)
+        elif rng.random()<.23:
+            c=(25,42,24,rng.randint(24,83));edge=None
+        else:
+            c=(*colors[1],rng.randint(27,97));edge=None
+        stamp(x,y,pts,c,edge)
+    # Larger but rare litter/stone flecks to keep a legible surface at 240%.
+    for i in range(630):
+        x=rng.randrange(N);y=rng.randrange(N)
+        if fp[1][x,y]<137:continue
+        a=rng.uniform(0,math.tau);cs=math.cos(a);sn=math.sin(a);l=rng.uniform(3.0,9.0);w=rng.uniform(1.3,2.9)
+        pts=[(-l*.5*cs,-l*.5*sn),(-w*sn,w*cs),(l*.5*cs,l*.5*sn),(w*sn,-w*cs)]
+        col=[(148,116,58,85),(150,154,137,86),(125,109,65,75)][realm-1]
+        stamp(x,y,pts,col,(44,54,32,76))
     return Image.alpha_composite(im.convert("RGBA"),overlay)
 def atlas(items,realm,lod):
     pages=[];im=None;x=y=2;row=0
@@ -91,10 +120,12 @@ for realm in (1,2,3):
     first=[(r,img) for r,img in items if r["rotation"]==0];sheet=Image.new("RGB",(1200,840),(43,54,52));draw=ImageDraw.Draw(sheet)
     for i,(r,img) in enumerate(first):
         x=(i%3)*400;y=(i//3)*420
-        thumb=img.copy();thumb.thumbnail((365,366),Image.Resampling.LANCZOS)
+        thumb=img.copy();ratio=min(365/thumb.width,366/thumb.height,2.0);thumb=thumb.resize((max(1,round(thumb.width*ratio)),max(1,round(thumb.height*ratio))),Image.Resampling.LANCZOS)
         sheet.paste(thumb,(x+(400-thumb.width)//2,y+12+(366-thumb.height)//2),thumb)
         draw.text((x+14,y+388),r["family"],fill=(229,232,214))
     sheet.save(out/f"r{realm:02d}_blender_contact.png")
-assert len({r["id"] for r in registry["assets"]})==len(registry["assets"])
+assert len({r["id"] for r in registry["assets"]})==len(registry["assets"])==33
+assert len({r["family"] for r in registry["assets"]})==18
+assert all(not m["physical_activation"] for m in profiles)
 save_json(out/"registry.json",registry)
 print("UWL_PACK",len(profiles),len(registry["assets"]),len(registry["pages"]),flush=True)
