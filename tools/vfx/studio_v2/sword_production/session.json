@@ -860,6 +860,81 @@
               "repository_binary_uploaded": false
             },
             "limitations": "Actual authored Blender mesh/flipbook, not hand-illustrated; broad shear now legible but still fan-shaped, charge simple, impact small. Four original body cels/front mirror only. 2.5972 alpha extent is projected image measurement, not actual world hit range or verified width coverage. Near/edge/far and miss contacts explicitly provided by fixture; no live collision/gameplay, Web measured FPS, or owner art approval. Keep Tiên/Thần and PvE HOLD."
+          },
+          "kim_mach_r61_cinematic_human": {
+            "status": "ART_REWORK_REQUIRED_OWNER_VISUAL_PENDING",
+            "owner_scope": "R6.1 CINEMATIC 3D ENERGY, Human only; reshape Blender energy, material, impact; retain all LOCKs",
+            "style_bible": "4ed45382e827d7af3d820b605d027a9c0a4df0bf",
+            "basis_archive_sha256": "9879c062c53527e55fc4796b2e863df54d7d17d7f7f49f6c8feb3c086eb6bc6f",
+            "source": {
+              "engine": "Blender 4.0.2 Cycles on GitHub Actions",
+              "first_pass": {
+                "commit": "0633f825d655cc82148adfe581361e08ff1eb310",
+                "run": 49204352231,
+                "artifact": 16713926456,
+                "status": "RENDER_SUCCESS_SOURCE_REJECTED_THIN"
+              },
+              "final_pass": {
+                "commit": "4bca96902d9f8d6674fc37d6d182976bafafbbef",
+                "run": 49204711261,
+                "artifact": 16714356656,
+                "revision": "CINEMATIC_SHEAR_R61 / DENSE_FLOW_B",
+                "rgba_frames": 38,
+                "changed_hashes_vs_r6": 38,
+                "image_size": [
+                  480,
+                  360
+                ],
+                "source_zip_sha256": "19141a8c2606e5a0936a82c0fc5e344ac4ed77ce28a0ed9d94ace4626b307d81",
+                "blend_sha256": "54ffdb55ec3b9c0700cf8d12f965945809d224da353c787e7af4aede30242670",
+                "audit_sha256": "7744b92dbbe0a93c2ffd0989673f0471a7e2a396e904329eb0f16180fc318315",
+                "projected_alpha_extent_cells": 2.5972080989765707
+              },
+              "method": "Original modified 3D kinetic shear crest, separated tapered wake surfaces and longitudinal anisotropic flow; revised local contact, charge streams; actual offline RGBA. Godot root correction now linearly tapers to zero at fixed endpoint, no rigid weapon edits."
+            },
+            "native": {
+              "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+              "renderer": "GL Compatibility",
+              "cases": 9,
+              "encoded_frames": 798,
+              "resolution": "1280x720",
+              "fps": 60,
+              "zoom": [
+                1,
+                2.4
+              ],
+              "directions": [
+                0,
+                4
+              ],
+              "fixture_length": 2.6,
+              "fixture_width": 1,
+              "review_release": 18,
+              "review_contact": 21,
+              "review_end": 42,
+              "original_release": 12,
+              "original_contact": 15,
+              "original_end": 30,
+              "range_overlay_frames": 0,
+              "miss_contacts": 0,
+              "unchanged_inherited_files": 9,
+              "original_body_cels": 4,
+              "receipt_matches_vs_r6": 9,
+              "audit_sha256": "bd667c558f587c2887ab726b08f443392e5781007244e9e9c37939809ad43c92",
+              "comparison_receipt_sha256": "cb3f64b7e019bbff92885c744a3355773ed3b14922a3929368af36421e2cf621",
+              "comparison_sha256": "ec1b38a552f16321ce57fc463d0bcbfefc4a59536dbb1a040d7d81b9e9e01676",
+              "comparison_board_sha256": "86ccbfa29e312e44a844cc393ef5cc746a28bbe45a98f043d9ced09a3b00be40",
+              "far_240_sha256": "1c5a016393e44b49e417b15c496fd181578793c0f5fdd6eebb18659585a8f3ba",
+              "renderer_sha256": "8e1906da2e3dad77ae90c9a28e55d875a02ba08c45719daa28ce1e1227038c2e"
+            },
+            "archive": {
+              "name": "F01_R61_Cinematic_3D_Energy.zip",
+              "sha256": "eaa942a2e0c75048ecea99fde177a144109b1998f49d202a258ed03074275cce",
+              "bytes": 14620887,
+              "files": 117,
+              "repository_binary_uploaded": false
+            },
+            "limitations": "Native reviewed same camera. Less uniform fan and root attachment improved, but curved stream too lightweight compared with R6, charge subtle and impact weak on light terrain. No final art approval. No true live collision/full-width proof, only supplied synthetic contacts. Four body cels, front/mirror only, no crowd/Web FPS/PvE evidence. No gameplay/Save edits, no other skill or form activation."
           }
         },
         "G05": {
