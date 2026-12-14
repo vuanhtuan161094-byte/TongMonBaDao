@@ -1,0 +1,70 @@
+name: VFX YouTube reference inspection
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/vfx-youtube-reference-inspect.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vfx-youtube-reference-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Install open-source reference tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'yt-dlp[default]'
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m yt_dlp --version
+          node --version
+      - name: Inspect the four owner-supplied public references
+        shell: bash
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/vfx-reference"
+          W="$RUNNER_TEMP/vfx-media"
+          mkdir -p "$O" "$W"
+          printf 'SOURCE_SHA=%s\nSCOPE=VFX visual research only\n' "$GITHUB_SHA" > "$O/receipt.txt"
+          success=0
+          for id in AZiuNvRrM3E gW6DFSq_wSo YQyVmq44fkA ecKkWdYihCM; do
+            url="https://www.youtube.com/watch?v=$id"
+            mkdir -p "$O/$id"
+            if timeout 75s python -m yt_dlp --no-playlist --js-runtimes node --socket-timeout 12 --retries 1 --extractor-retries 1 --skip-download --print "%(id)s | %(title)s | %(duration)s seconds" "$url" > "$O/$id/metadata.txt" 2> "$O/$id/metadata.log"; then
+              cat "$O/$id/metadata.txt"
+              if timeout 120s python -m yt_dlp --no-playlist --js-runtimes node --socket-timeout 12 --retries 1 --extractor-retries 1 --max-filesize 100M --match-filter '!is_live & duration <= 900' -f 'bv[height<=720]/b[height<=720]' --no-mtime -o "$W/$id.%(ext)s" "$url" > "$O/$id/download.log" 2>&1; then
+                file="$(find "$W" -maxdepth 1 -type f -name "$id.*" ! -name '*.part' | head -n 1)"
+                if [[ -n "$file" ]]; then
+                  ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json "$file" > "$O/$id/probe.json"
+                  duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file")"
+                  rate="$(python -c 'import sys; print(min(5.0, 90/max(float(sys.argv[1]), 0.1)))' "$duration")"
+                  ffmpeg -hide_banner -loglevel error -i "$file" -vf "fps=$rate,scale=640:-2:flags=lanczos,tile=4x4:padding=3:margin=3:color=black" -q:v 3 "$O/$id/board_%03d.jpg"
+                  printf 'frames_sampling_fps=%s\n' "$rate" >> "$O/$id/metadata.txt"
+                  if compgen -G "$O/$id/board_*.jpg" > /dev/null; then
+                    printf '%s VISUAL_FRAMES_PASS\n' "$id" >> "$O/receipt.txt"
+                    success=$((success+1))
+                    continue
+                  fi
+                fi
+              fi
+            fi
+            printf '%s SOURCE_UNAVAILABLE_OR_OUTSIDE_BOUNDED_SCOPE\n' "$id" >> "$O/receipt.txt"
+          done
+          cat "$O/receipt.txt"
+          printf 'VISUAL_SOURCES=%s/4\n' "$success" >> "$O/receipt.txt"
+          if [[ "$success" -ne 4 ]]; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vfx-reference-inspection-${{ github.sha }}
+          path: ${{ runner.temp }}/vfx-reference/
+          retention-days: 1
+          if-no-files-found: warn
