@@ -29,6 +29,8 @@ on:
       - 'godot/tests/simulation/r24_enhancement_lifecycle_test.gd'
       - 'godot/tests/simulation/r24_earned_late_game_playthrough_test.gd'
       - 'godot/tests/simulation/r25_earned_labor_income_test.gd'
+      # Exact shared native acceptance entry point; test-only parser fixes must run.
+      - 'godot/tests/presentation/eco07_virtual_gui_playtest_capture.gd'
       - '!godot/outputs/**'
       - '.github/workflows/**'
       - 'wiki/data/game_system_audit.json'
