@@ -1071,3 +1071,7 @@ Research ancestor `1ed4e898f3d230dc1ca9077958c6e1413de04eb9`, latest publication
 
 ## MMD01 — Monster Master Design (14/12/2026)
 Owner requested comprehensive individual monster review, mythology/ecology, stats, resistances and location levels. [MMD01 detailed dossier](TMB_PVE_MONSTER_MASTER_DESIGN.md): first 10 R1–R3 species, 60 source identities, 30 map bands, 600 logical candidate camps; numeric proposals OPEN. Existing PVE-X and CF02 directions preserved; no implementation, no new IDs/levels/loot activation. Remaining deep species reviews pending.
+
+
+## MMD02 — TOTAL NHÂN GIỚI (14/12/2026)
+Owner B explicitly authorizes R4–R10 research under MMD01. [MMD02 dossier](TMB_PVE_MONSTER_MASTER_DESIGN_MMD02.md): 15/15 R4–R10 candidate cards, cumulative25/60, 7 leader reference tables, 146 logical camp rows, exact source versus proposed 16+10+12, classical provenance, AI and skills. 555 assertions, 40 source triples matched, 150 neutral arithmetic cases. All mechanics OPEN; no activation or runtime/Save changes.
