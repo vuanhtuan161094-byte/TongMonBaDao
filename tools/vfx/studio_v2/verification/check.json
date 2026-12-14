@@ -1,0 +1,194 @@
+{
+  "build": {
+    "sha": "29804336ffa0c03bd45b2d5b96b5ebb1b267d3fd",
+    "atlas": "1094c93b2a7877e1ce985d0440eff9f3a55c5e9821e1f49ed3c74fc17b4a7dfc"
+  },
+  "chromium": "156.0.8078.79",
+  "events": [
+    {
+      "actor_clip": "attack",
+      "at": 0.05,
+      "caster_id": "caster_01",
+      "caster_slot": "weapon_grip",
+      "encounter_id": "vfx_factory_sword_capture_01",
+      "event_id": "vfx_factory_sword_capture_01/caster_01/1/skill_cast",
+      "event_type": "skill_cast",
+      "simulation": 0.0,
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_02.human",
+      "target_id": "sword_factory_02_target_1",
+      "target_slot": "foot",
+      "video": 1.45,
+      "visual_phase": "charge"
+    },
+    {
+      "actor_clip": "attack",
+      "at": 0.55,
+      "caster_id": "caster_01",
+      "caster_slot": "weapon_tip",
+      "encounter_id": "vfx_factory_sword_capture_01",
+      "event_id": "vfx_factory_sword_capture_01/caster_01/1/skill_release",
+      "event_type": "skill_release",
+      "simulation": 0.517861694693565,
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_02.human",
+      "target_id": "sword_factory_02_target_1",
+      "target_slot": "foot",
+      "video": 1.95,
+      "visual_phase": "release"
+    },
+    {
+      "actor_clip": "attack",
+      "at": 0.6,
+      "caster_id": "caster_01",
+      "caster_slot": "weapon_tip",
+      "encounter_id": "vfx_factory_sword_capture_01",
+      "event_id": "vfx_factory_sword_capture_01/caster_01/1/v63_skill_hit/sword_factory_02_target_1",
+      "event_type": "v63_skill_hit",
+      "simulation": 0.517861694693565,
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_02.human",
+      "target_id": "sword_factory_02_target_1",
+      "target_slot": "chest",
+      "video": 2.0,
+      "visual_phase": "contact"
+    },
+    {
+      "actor_clip": "attack",
+      "at": 0.65,
+      "caster_id": "caster_01",
+      "caster_slot": "weapon_tip",
+      "encounter_id": "vfx_factory_sword_capture_01",
+      "event_id": "vfx_factory_sword_capture_01/caster_01/1/v63_skill_hit/sword_factory_02_target_2",
+      "event_type": "v63_skill_hit",
+      "simulation": 0.517861694693565,
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_02.human",
+      "target_id": "sword_factory_02_target_2",
+      "target_slot": "chest",
+      "video": 2.05,
+      "visual_phase": "contact"
+    },
+    {
+      "actor_clip": "attack",
+      "at": 0.7,
+      "caster_id": "caster_01",
+      "caster_slot": "weapon_tip",
+      "encounter_id": "vfx_factory_sword_capture_01",
+      "event_id": "vfx_factory_sword_capture_01/caster_01/1/v63_skill_hit/sword_factory_02_target_3",
+      "event_type": "v63_skill_hit",
+      "simulation": 0.517861694693565,
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_02.human",
+      "target_id": "sword_factory_02_target_3",
+      "target_slot": "chest",
+      "video": 2.1,
+      "visual_phase": "contact"
+    },
+    {
+      "actor_clip": "attack",
+      "at": 0.0500000000000007,
+      "caster_id": "caster_10",
+      "caster_slot": "weapon_grip",
+      "encounter_id": "vfx_factory_sword_capture_10",
+      "event_id": "vfx_factory_sword_capture_10/caster_10/1/skill_cast",
+      "event_type": "skill_cast",
+      "simulation": 0.0,
+      "skill_id": "tmb.skill.sword.ho_kiem.active_01.human",
+      "target_id": "caster_10",
+      "target_slot": "foot",
+      "video": 14.9500000000001,
+      "visual_phase": "charge"
+    },
+    {
+      "actor_clip": "attack",
+      "at": 0.25,
+      "caster_id": "caster_10",
+      "caster_slot": "weapon_tip",
+      "encounter_id": "vfx_factory_sword_capture_10",
+      "event_id": "vfx_factory_sword_capture_10/caster_10/1/skill_release",
+      "event_type": "skill_release",
+      "simulation": 0.25,
+      "skill_id": "tmb.skill.sword.ho_kiem.active_01.human",
+      "target_id": "caster_10",
+      "target_slot": "foot",
+      "video": 15.1500000000001,
+      "visual_phase": "release"
+    },
+    {
+      "actor_clip": "cast",
+      "at": 0.300000000000001,
+      "caster_id": "caster_10",
+      "caster_slot": "body_center",
+      "encounter_id": "vfx_factory_sword_capture_10",
+      "event_id": "vfx_factory_sword_capture_10/caster_10/1/status_applied/caster_10/guard",
+      "event_type": "status_applied",
+      "simulation": 0.25,
+      "skill_id": "tmb.skill.sword.ho_kiem.active_01.human",
+      "target_id": "caster_10",
+      "target_slot": "chest",
+      "video": 15.2000000000001,
+      "visual_phase": "start"
+    }
+  ],
+  "roundtrip": [
+    "pilot",
+    "tracks"
+  ],
+  "mask": "Imported existing Sharp shape mask",
+  "targets": {
+    "near": [
+      "[532.710693359375,365.0]",
+      "[532.710693359375,365.0]",
+      1
+    ],
+    "mid": [
+      "[603.42138671875,365.0]",
+      "[603.42138671875,365.0]",
+      1
+    ],
+    "far": [
+      "[709.487365722656,365.0]",
+      "[709.487365722656,365.0]",
+      1
+    ],
+    "outside": [
+      "[780.198059082031,365.0]",
+      "[780.198059082031,365.0]",
+      0
+    ],
+    "miss": [
+      "[603.42138671875,365.0]",
+      "[603.42138671875,365.0]",
+      0
+    ],
+    "moving": [
+      "[622.563049316406,368.801879882812]",
+      "[628.465087890625,370.141357421875]",
+      1
+    ],
+    "multi": [
+      "[603.42138671875,365.0]",
+      "[603.42138671875,365.0]",
+      3
+    ]
+  },
+  "replay": [
+    [
+      9,
+      1556,
+      0
+    ],
+    [
+      9,
+      1568,
+      0
+    ],
+    [
+      9,
+      1574,
+      0
+    ],
+    [
+      9,
+      1574,
+      0
+    ]
+  ],
+  "errors": []
+}

@@ -123,6 +123,7 @@ def check():
     page.wait_for_function("document.querySelectorAll('#list .track').length===6")
     assert download('#output')==project
     result['roundtrip']=['pilot','tracks']
+    page.click('#timeline details summary')
     page.fill('#origin','Existing Shader masks')
     page.select_option('#role','mask')
     for name in ['cols','rowsN','framesN']:
