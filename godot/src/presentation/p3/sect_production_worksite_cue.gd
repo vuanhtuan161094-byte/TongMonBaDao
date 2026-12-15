@@ -104,9 +104,10 @@ func _ready() -> void:
     progress = ProgressBar.new()
     progress.name = "WorksiteProgress"
     progress.position = Vector2(7,49)
-    progress.size = Vector2(133,6)
-    progress.max_value = 100.0
+    # Configure percentage/theme before requesting the compact track size.
+    # Otherwise the default percentage font clamps the initial height.
     progress.show_percentage = false
+    progress.max_value = 100.0
     progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var fill := StyleBoxFlat.new()
     fill.bg_color = JADE
@@ -116,7 +117,14 @@ func _ready() -> void:
     track.bg_color = Color(0.74,0.75,0.69,1.0)
     track.set_corner_radius_all(4)
     progress.add_theme_stylebox_override("background",track)
+    # No implicit content padding from a theme style. Set size after the
+    # control has inherited its final theme, then repeat after layout settles.
+    for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+        fill.set_content_margin(side,0.0)
+        track.set_content_margin(side,0.0)
     add_child(progress)
+    progress.size = Vector2(133,6)
+    progress.set_deferred("size",Vector2(133,6))
 
     percentage = Label.new()
     percentage.name = "WorksitePercentage"
