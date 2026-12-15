@@ -75,6 +75,9 @@ func _rebuild() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(bg)
 	UI.add_facility_backdrop(self,"hall")
+	var backdrop := get_node_or_null("PremiumFacilityBackdrop") as TextureRect
+	if backdrop != null:
+		backdrop.modulate.a = 0.18
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["margin_left","margin_right","margin_top","margin_bottom"]:
@@ -147,7 +150,7 @@ func _overview() -> Control:
 	var left := _stack(scene,8)
 	var art: Control = UI.scene_picture("hall",Vector2(510,285))
 	art.name = "HallSourceAArtwork"
-	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	art.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var stage_heading := UI.label("Tông môn · Đại Điện",25,UI.INK,true)
 	stage_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -436,12 +439,12 @@ func _office_card(role_id: String, office: Dictionary) -> Control:
 	var unlocked := bool(office.get("unlocked",true))
 	var status := str(office.get("unlock_label",""))
 	if not unlocked:
-		var lock_note := UI.label(status,11,UI.RED,false)
+		var lock_note := UI.label(status,13,UI.RED,false)
 		lock_note.tooltip_text = status
 		details.add_child(lock_note)
 	else:
-		details.add_child(UI.label(str(office.get("mastery_detail",office.get("office_rank","—"))),11,UI.MUTED,false))
-		var effect := UI.label(str(office.get("effect_label","")),11,UI.JADE,false)
+		details.add_child(UI.label(str(office.get("mastery_detail",office.get("office_rank","—"))),13,UI.MUTED,false))
+		var effect := UI.label(str(office.get("effect_label","")),13,UI.JADE,false)
 		effect.tooltip_text = "Hiệu lực đang có từ SectHallSystem, không phải phần thưởng chưa mở."
 		details.add_child(effect)
 	row.add_child(details)
@@ -449,7 +452,7 @@ func _office_card(role_id: String, office: Dictionary) -> Control:
 	actions.add_theme_constant_override("separation", 4)
 	var choose := UI.button("Bổ nhiệm", false, UI.JADE)
 	choose.name = "ChooseOffice"
-	choose.custom_minimum_size = Vector2(90, 34)
+	choose.custom_minimum_size = Vector2(106, 38)
 	choose.disabled = not unlocked
 	choose.visible = unlocked
 	choose.tooltip_text = status if not unlocked else "Chỉ chọn đệ tử đủ điều kiện."
@@ -457,7 +460,7 @@ func _office_card(role_id: String, office: Dictionary) -> Control:
 	actions.add_child(choose)
 	var dismiss := UI.button("Miễn nhiệm", false, UI.RED)
 	dismiss.name = "DismissOffice"
-	dismiss.custom_minimum_size = Vector2(90, 34)
+	dismiss.custom_minimum_size = Vector2(106, 38)
 	dismiss.disabled = not bool(office.get("can_dismiss", false))
 	dismiss.visible = not dismiss.disabled
 	dismiss.pressed.connect(func(): office_dismissal_requested.emit(role_id))

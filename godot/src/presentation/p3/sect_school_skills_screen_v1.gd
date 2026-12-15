@@ -72,7 +72,7 @@ func _button(host: Control,t: String,pos: Vector2,dims: Vector2,selected: bool =
     return b
 
 func _style_action_button(button: Button) -> void:
-    button.add_theme_font_size_override("font_size",12)
+    button.add_theme_font_size_override("font_size",13)
     button.add_theme_color_override("font_color",Color(0.045,0.12,0.12))
     button.add_theme_color_override("font_hover_color",IVORY)
     button.add_theme_color_override("font_pressed_color",Color(0.045,0.12,0.12))
@@ -289,14 +289,16 @@ func refresh() -> void:
             row.add_theme_constant_override("separation",5)
             stack.add_child(row)
             var text := Label.new()
-            text.custom_minimum_size = Vector2(326,64)
+            text.custom_minimum_size = Vector2(180,64)
+            text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             var lineage := str(definition.get("lineage",""))
             var lineage_label := " · Nhánh "+lineage.to_upper() if lineage in ["a","b"] else ""
             text.text = str(definition.get("name",id))+lineage_label+"\n"+_slot_label(str(definition.get("slot","")))
             text.text += " · Hồi chiêu "+_format_ui_number(float(definition.get("cooldown",0)))+" giây"
             text.text += " · Tầm "+_format_ui_number(float(definition.get("range",0)))
             text.text += "\n"+_effect_summary(definition)
-            text.add_theme_font_size_override("font_size",12)
+            text.add_theme_font_size_override("font_size",13)
             text.add_theme_color_override("font_color",IVORY)
             text.tooltip_text = text.text
             row.add_child(text)
@@ -399,7 +401,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
             continue
         var card := PanelContainer.new()
         card.name = "BasicSkillRow_"+id
-        card.custom_minimum_size.y = 78
+        card.custom_minimum_size.y = 94
         var surface := StyleBoxFlat.new()
         surface.bg_color = Color(0.055,0.205,0.194) if pve_supported else Color(0.12,0.19,0.175)
         surface.border_color = Color(0.31,0.53,0.48) if pve_supported else Color(0.53,0.43,0.30)
@@ -418,7 +420,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         var element_names := {"metal":"Kim","wood":"Mộc","water":"Thủy","fire":"Hỏa","earth":"Thổ"}
         var status := "Săn thường: Tự thi triển" if pve_supported else "Săn thường: Chưa hỗ trợ"
         var text := Label.new()
-        text.custom_minimum_size = Vector2(290,68)
+        text.custom_minimum_size = Vector2(275,82)
         text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         text.text = str(definition.get("name",id))+"\n"
@@ -428,7 +430,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         text.text += "Phạm vi "+_format_ui_number(float(definition.get("range",0)))
         text.text += " · Hồi chiêu "+_format_ui_number(float(definition.get("cooldown",0)))+" giây\n"
         text.text += _effect_summary(definition)
-        text.add_theme_font_size_override("font_size",11)
+        text.add_theme_font_size_override("font_size",13)
         text.add_theme_color_override("font_color",IVORY)
         text.tooltip_text = text.text
         row.add_child(text)
@@ -586,10 +588,13 @@ func _method_row(stack: VBoxContainer,detail: String) -> HBoxContainer:
     row.add_theme_constant_override("separation",5)
     stack.add_child(row)
     var label := Label.new()
-    label.custom_minimum_size = Vector2(326,48)
+    label.custom_minimum_size = Vector2(180,48)
+    label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    label.tooltip_text = detail
     label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     label.text = detail
-    label.add_theme_font_size_override("font_size",12)
+    label.add_theme_font_size_override("font_size",13)
     row.add_child(label)
     return row
 

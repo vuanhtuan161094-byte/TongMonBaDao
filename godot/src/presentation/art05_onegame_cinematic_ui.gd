@@ -425,6 +425,8 @@ func _refresh_building_operation_metrics() -> void:
     if _facility_dashboard_enabled() and state != null:
         _facility_dashboard_metrics()
         return
+    if _fg_facility_metrics():
+        return
     if state == null or selected_building not in [SectMapPresentation.DEST_MAIN_HALL,SectMapPresentation.DEST_WAREHOUSE]:
         super._refresh_building_operation_metrics()
         return
@@ -744,6 +746,15 @@ func _facility_apply_tab() -> void:
             button.add_theme_constant_override("icon_max_width",22)
             button.tooltip_text=["Tổng quan công trình","Lệnh sản xuất và điều động","Mẻ đang làm và nhân sự"][index]
             button.set_meta("pu_nav_icon",true)
+        elif _fg_facility_enabled() and index < 3:
+            var nav_icon: String = ["facilities/warehouse","resources/manual","facilities/disciple"][index]
+            if index == 0:
+                nav_icon = "facilities/" + str(IMPERIAL_UI02.FACILITY.get(str(selected_building),"warehouse"))
+            button.icon = IMPERIAL_UI02.texture(nav_icon)
+            button.expand_icon = true
+            button.add_theme_constant_override("icon_max_width",22)
+            button.tooltip_text = ["Tổng quan","Điều hành","Tình trạng thực tế"][index]
+            button.set_meta("pu_nav_icon",true)
         elif button.has_meta("pu_nav_icon"):
             button.icon=null
             button.tooltip_text=""
@@ -961,6 +972,8 @@ func _facility_fullscreen_reflow() -> void:
         building_operation_live_content.custom_minimum_size.x = 521
     if _facility_dashboard_enabled():
         _facility_dashboard_layout(has_picker)
+    elif _fg_facility_enabled():
+        _fg_facility_layout()
     _facility_apply_tab()
 
 
@@ -2867,7 +2880,7 @@ func _art05_repack_galleries() -> void:
         return
     var gallery := building_operation_live_content.get_node_or_null("Art02WarehouseStockGallery") as GridContainer
     if gallery != null:
-        gallery.columns = 2
+        gallery.columns = 3 if selected_building == SectMapPresentation.DEST_WAREHOUSE else 2
         for child in gallery.get_children():
             if child is Control:
                 child.custom_minimum_size.x = 174
@@ -2966,34 +2979,34 @@ func _art05_reveal_popup(control: Control) -> void:
     tween.tween_property(control, "scale", Vector2.ONE, 0.18)
 
 func _art05_skin_quick_assignment(panel: Panel) -> void:
-    panel.add_theme_stylebox_override("panel",_art05_style(ART05_DEEP,ART05_GOLD,2,16))
+    panel.add_theme_stylebox_override("panel",_art05_style(FG_DEEP,FG_GOLD,2,16))
     for node in panel.find_children("*","Label",true,false):
         var label := node as Label
-        var color := ART05_WHITE
+        var color := FG_WHITE
         if label.text.begins_with("PHÂN CÔNG ·"):
-            color = ART05_GOLD
+            color = FG_GOLD
             label.add_theme_font_size_override("font_size",22)
         elif label.get_parent() == panel and label.position.y >= 90.0:
-            color = ART05_GOLD
+            color = FG_GOLD
         elif label.get_parent() == panel:
-            color = ART05_MUTE
+            color = FG_MUTE
         elif label.name.begins_with("QuickAssignStatus"):
-            color = ART05_MUTE
+            color = FG_MUTE
         elif label.text.begins_with("MỎ KHOÁNG") or label.text.begins_with("LINH LÂM") or label.text.begins_with("LINH ĐIỀN"):
-            color = ART05_GOLD
+            color = FG_GOLD
         label.add_theme_color_override("font_color",color)
     for node in panel.find_children("*","Button",true,false):
         var button := node as Button
         var background := Color(0.045,0.145,0.15,0.98)
         if button.name == "QuickAssignmentCancelPendingCommand":
             background = Color(0.30,0.105,0.12,0.98)
-        button.add_theme_color_override("font_color",ART05_WHITE)
-        button.add_theme_color_override("font_hover_color",ART05_GOLD)
-        button.add_theme_color_override("font_disabled_color",ART05_MUTE)
-        button.add_theme_stylebox_override("normal",_art05_style(background,ART05_MUTE,1,8))
-        button.add_theme_stylebox_override("hover",_art05_style(background.lightened(0.10),ART05_GOLD,2,8))
-        button.add_theme_stylebox_override("pressed",_art05_style(background.darkened(0.10),ART05_GOLD,2,8))
-        button.add_theme_stylebox_override("disabled",_art05_style(Color(0.085,0.12,0.12,0.92),ART05_MUTE.darkened(0.18),1,8))
+        button.add_theme_color_override("font_color",FG_WHITE)
+        button.add_theme_color_override("font_hover_color",FG_GOLD)
+        button.add_theme_color_override("font_disabled_color",FG_MUTE)
+        button.add_theme_stylebox_override("normal",_art05_style(background,FG_MUTE,1,8))
+        button.add_theme_stylebox_override("hover",_art05_style(background.lightened(0.10),FG_GOLD,2,8))
+        button.add_theme_stylebox_override("pressed",_art05_style(background.darkened(0.10),FG_GOLD,2,8))
+        button.add_theme_stylebox_override("disabled",_art05_style(Color(0.085,0.12,0.12,0.92),FG_MUTE.darkened(0.18),1,8))
 
 func _refresh_disciple_summary_content() -> void:
     super._refresh_disciple_summary_content()
@@ -3090,7 +3103,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         school_button.position = Vector2(414,12)
         school_button.size = Vector2(323,44)
         school_button.add_theme_font_size_override("font_size",14)
-        school_button.add_theme_stylebox_override("normal",_art05_style(ART05_JADE,ART05_GOLD,1,9))
+        school_button.add_theme_stylebox_override("normal",_art05_style(FG_JADE,FG_GOLD,1,9))
     var toggle := Button.new()
     toggle.name = "VISReducedMotionToggle"
     toggle.text = "HIỆU ỨNG: %s" % VIS_QUALITY.mode_label()
@@ -3098,8 +3111,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     toggle.position = Vector2(244,12)
     toggle.size = Vector2(158,44)
     toggle.add_theme_font_size_override("font_size",12)
-    toggle.add_theme_color_override("font_color",ART05_WHITE)
-    toggle.add_theme_stylebox_override("normal",_art05_style(ART05_JADE,ART05_GOLD,1,9))
+    toggle.add_theme_color_override("font_color",FG_WHITE)
+    toggle.add_theme_stylebox_override("normal",_art05_style(FG_JADE,FG_GOLD,1,9))
     toggle.pressed.connect(Callable(self,"_vis_toggle_profile_reduced").bind(disciple_id,tab_name),CONNECT_DEFERRED)
     panel.add_child(toggle)
     if tab_name == "Trang bị":
@@ -3115,41 +3128,182 @@ func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_o
         _art05_skin_quick_assignment(panel as Panel)
         _art05_reveal_popup(panel)
 
+# FG01: non-production presentation. Keep existing production palette and commands.
+const FG_DEEP := Color("0d2829")
+const FG_JADE := Color("1e403a")
+const FG_GOLD := Color("e2c686")
+const FG_WHITE := Color("f2ecda")
+const FG_MUTE := Color("acc4b8")
+
+func _fg_facility_enabled() -> bool:
+    return selected_building in [SectMapPresentation.DEST_WAREHOUSE,SectMapPresentation.DEST_CULTIVATION,SectMapPresentation.DEST_BODY_TRAINING,SectMapPresentation.DEST_MEDICINE,SectMapPresentation.DEST_GATE]
+
+func _fg_facility_metrics() -> bool:
+    if state == null or not _fg_facility_enabled() or selected_building == SectMapPresentation.DEST_WAREHOUSE:
+        return false
+    var rows: Array = []
+    match selected_building:
+        SectMapPresentation.DEST_CULTIVATION:
+            rows = [
+                ["ĐANG TU LUYỆN",str(_count_action(&"CULTIVATE")),"worker"],
+                ["ĐANG PHÁ CẢNH",str(_count_action(&"BREAKTHROUGH")),"upgrade"],
+                ["ĐANG RÈN THÂN",str(_count_action(&"TRAIN_BODY")),"worker"],
+                ["TỔNG ĐỆ TỬ",str(state.disciples.size()),"worker"]
+            ]
+        SectMapPresentation.DEST_BODY_TRAINING:
+            var buildings := BuildingSystem.new()
+            var hall := buildings.primary_building(state,BuildingSystem.TYPE_BODY_TRAINING)
+            if hall != null:
+                var holders := buildings.active_worker_ids(state,hall)
+                var running := 0
+                for holder in holders:
+                    var disciple: DiscipleState = state.disciples.get(holder)
+                    if disciple != null and disciple.current_action == &"TRAIN_BODY":
+                        running += 1
+                rows = [
+                    ["CẤP RÈN THÂN","Lv%d" % hall.level,"upgrade"],
+                    ["VỊ TRÍ / CHỖ","%d / %d" % [holders.size(),buildings.worker_slots(hall)],"worker"],
+                    ["ĐANG RÈN THÂN",str(running),"worker"],
+                    ["PHÚT ĐÃ THANH TOÁN",str(hall.production_state.get("paid_training_minutes",0)),"resource"]
+                ]
+            else:
+                rows = [["RÈN THÂN ĐƯỜNG","Chưa mở","upgrade"],["TỔNG ĐỆ TỬ",str(state.disciples.size()),"worker"]]
+        SectMapPresentation.DEST_MEDICINE:
+            var low_hp := 0
+            for raw in state.disciples.values():
+                var disciple := raw as DiscipleState
+                if disciple != null and disciple.hp/maxf(disciple.max_hp,1.0) < 0.72:
+                    low_hp += 1
+            rows = [
+                ["THUỐC", "%d / %d" % [state.sect.medicine_stock,NeedsSystem.MEDICINE_CAP],"resource"],
+                ["VẬT TƯ", "%d / %d" % [state.sect.supply_stock,NeedsSystem.SUPPLY_CAP],"resource"],
+                ["ĐANG CHỮA TRỊ",str(_count_action(&"HEAL")),"worker"],
+                ["HP DƯỚI 72%",str(low_hp),"worker"]
+            ]
+        SectMapPresentation.DEST_GATE:
+            rows = [
+                ["NGOÀI TÔNG MÔN",str(_count_outside()),"worker"],
+                ["ĐANG HOẠT ĐỘNG",str(_count_actions([&"HUNT",&"TRAVEL",&"COMBAT",&"LOOT",&"RETURN_SECT"])),"worker"],
+                ["ĐANG TRỞ VỀ",str(_count_action(&"RETURN_SECT")),"worker"],
+                ["VẬT TƯ",str(state.sect.supply_stock),"resource"]
+            ]
+    if rows.is_empty():
+        return false
+    for child in building_operation_metrics.get_children():
+        building_operation_metrics.remove_child(child)
+        child.queue_free()
+    for row in rows:
+        var card := SECT_UI_THEME.metric_card(str(row[0]),str(row[1]),str(row[2]),FG_GOLD)
+        card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        card.custom_minimum_size = Vector2(0,66)
+        card.tooltip_text = "%s: %s" % [row[0],row[1]]
+        building_operation_metrics.add_child(card)
+    return true
+
+func _fg_facility_layout() -> void:
+    var reading := building_operation_panel.get_node_or_null("FacilityReadingSurface") as Panel
+    if reading != null:
+        reading.position = Vector2(508,234)
+        reading.size = Vector2(740,462)
+    var art := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
+    if art != null:
+        art.size = Vector2(470,322)
+    var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
+    if caption != null:
+        caption.position = Vector2(24,568)
+        caption.size = Vector2(470,42)
+    var section := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
+    if section != null:
+        section.position = Vector2(525,244)
+        section.size = Vector2(462,35)
+        section.add_theme_color_override("font_color",FG_JADE)
+    var action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
+    if action != null:
+        action.position = Vector2(1004,243)
+        action.size = Vector2(224,36)
+    building_operation_body.position = Vector2(525,288)
+    building_operation_body.size = Vector2(702,391)
+    if building_operation_scroll != null:
+        building_operation_scroll.position = Vector2(524,288)
+        building_operation_scroll.size = Vector2(704,394)
+    if building_operation_content != null:
+        building_operation_content.custom_minimum_size.x = 674
+    if building_management_container != null:
+        building_management_container.custom_minimum_size.x = 674
+    if building_operation_live_panel != null:
+        building_operation_live_panel.position = Vector2(522,286)
+        building_operation_live_panel.size = Vector2(710,400)
+        building_operation_live_panel.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+    if building_operation_live_scroll != null:
+        building_operation_live_scroll.position = Vector2(2,2)
+        building_operation_live_scroll.size = Vector2(704,394)
+    if building_operation_live_content != null:
+        building_operation_live_content.custom_minimum_size.x = 674
+
 func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     # Actual 1280x720 profile capture showed the old parchment shell breaking
     # the common jade/gold UI. Preserve specialized radar/equipment surfaces.
-    panel.add_theme_stylebox_override("panel",_art05_style(ART05_DEEP,ART05_GOLD,2,16))
+    panel.add_theme_stylebox_override("panel",_art05_style(FG_DEEP,FG_GOLD,2,16))
     for child in panel.get_children():
         if child is Label:
-            child.add_theme_color_override("font_color",ART05_GOLD)
+            child.add_theme_color_override("font_color",FG_GOLD)
         elif child is Button:
             var button := child as Button
             var node_name := str(button.name)
             if node_name.begins_with("DeepDiscipleTab_"):
                 var active := button.text == _disciple_profile_tab_label(tab_name)
-                button.add_theme_stylebox_override("normal",_art05_style(ART05_GOLD if active else ART05_JADE,ART05_GOLD if active else ART05_MUTE,1,8))
-                button.add_theme_color_override("font_color",ART05_DEEP if active else ART05_WHITE)
-                button.add_theme_color_override("font_hover_color",ART05_WHITE)
-                button.add_theme_stylebox_override("hover",_art05_style(Color(0.16,0.31,0.29),ART05_GOLD,1,8))
+                button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if active else FG_JADE,FG_GOLD if active else FG_MUTE,1,8))
+                button.add_theme_color_override("font_color",FG_DEEP if active else FG_WHITE)
+                button.add_theme_color_override("font_hover_color",FG_WHITE)
+                button.add_theme_stylebox_override("hover",_art05_style(Color(0.16,0.31,0.29),FG_GOLD,1,8))
             elif node_name in ["BackToMapContext","DeepQuickAssignment"] or button.text == "×":
-                button.add_theme_stylebox_override("normal",_art05_style(ART05_JADE,ART05_MUTE,1,8))
-                button.add_theme_color_override("font_color",ART05_WHITE)
-    if tab_name in ["Tổng Quan","Thuộc tính","Trang bị"]:
-        return
+                button.add_theme_stylebox_override("normal",_art05_style(FG_JADE,FG_MUTE,1,8))
+                button.add_theme_color_override("font_color",FG_WHITE)
     var scroll := panel.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
     if scroll == null:
         return
     var details := scroll.get_parent() as Panel
     if details == null:
         return
-    details.add_theme_stylebox_override("panel",_art05_style(Color(0.045,0.125,0.14),ART05_MUTE,1,10))
+    var light := tab_name in ["Tổng Quan","Thuộc tính","Trang bị"]
+    var wide := not light
+    if wide:
+        scroll.position = Vector2(18,120)
+        scroll.size = Vector2(maxf(100.0,details.size.x-36.0),218)
+        for child in details.get_children():
+            if child is Label:
+                var header := child as Label
+                if header.text.begins_with("TU VI  ") or header.text.begins_with("LUYỆN THỂ  "):
+                    header.position.x = 18
+                    header.size.x = details.size.x-36.0
+    if not light:
+        details.add_theme_stylebox_override("panel",_art05_style(Color(0.045,0.125,0.14),FG_MUTE,1,10))
     for node in details.find_children("*","Label",true,false):
         var label := node as Label
-        label.add_theme_color_override("font_color",ART05_GOLD if label.get_parent() == details else ART05_WHITE)
+        if not light:
+            label.add_theme_color_override("font_color",FG_GOLD if label.get_parent() == details else FG_WHITE)
+        if label.text.begins_with("TU VI  ") or label.text.begins_with("LUYỆN THỂ  "):
+            label.tooltip_text = label.text
+            label.add_theme_font_size_override("font_size",maxi(label.get_theme_font_size("font_size"),13))
     for node in details.find_children("*","ProgressBar",true,false):
         var bar := node as ProgressBar
-        bar.add_theme_stylebox_override("background",_art05_style(Color(0.12,0.20,0.20),ART05_MUTE,1,4))
-        bar.add_theme_stylebox_override("fill",_art05_style(ART05_GOLD if str(bar.name).contains("TU_VI") else Color(0.30,0.73,0.61),Color.TRANSPARENT,0,4))
+        if not str(bar.name).begins_with("DiscipleProgress_"):
+            continue
+        if wide:
+            bar.position.x = 18
+            bar.size.x = details.size.x-36.0
+        var bg := _art05_style(Color(0.12,0.20,0.20),FG_MUTE,1,4)
+        var fill := _art05_style(FG_GOLD if str(bar.name).contains("TU_VI") else Color(0.30,0.73,0.61),Color.TRANSPARENT,0,4)
+        for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+            bg.set_content_margin(side,0)
+            fill.set_content_margin(side,0)
+        bg.shadow_size = 0
+        fill.shadow_size = 0
+        bar.add_theme_stylebox_override("background",bg)
+        bar.add_theme_stylebox_override("fill",fill)
+        bar.show_percentage = false
+        bar.size.y = 9
+        bar.set_deferred("size",Vector2(bar.size.x,9))
 
 func _vis_toggle_profile_reduced(disciple_id: StringName, tab_name: String) -> void:
     VIS_QUALITY.cycle_mode()
@@ -3927,7 +4081,12 @@ func _art02_show_warehouse_items() -> void:
     search.name = "WarehouseInventorySearch"
     search.placeholder_text = "Tìm vật tư hoặc trang bị"
     search.text = _warehouse_inventory_query
-    search.custom_minimum_size.y = 34
+    search.custom_minimum_size.y = 40
+    search.add_theme_font_size_override("font_size",15)
+    search.add_theme_color_override("font_color",FG_DEEP)
+    search.add_theme_color_override("font_placeholder_color",Color("526b61"))
+    search.add_theme_stylebox_override("normal",_art05_style(Color("fff4d7"),Color("bda36a"),1,7))
+    search.add_theme_stylebox_override("focus",_art05_style(Color("fff4d7"),FG_JADE,2,7))
     browser.add_child(search)
     var filters := HBoxContainer.new()
     filters.name = "WarehouseInventoryFilters"
@@ -4129,7 +4288,8 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
             continue
         var grid := GridContainer.new()
         grid.name = "Art02WarehouseStockGallery" if displayed == 0 else "WarehouseGrid_%s" % category
-        grid.columns = 2
+        grid.columns = 3
+        grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         grid.add_theme_constant_override("h_separation",6)
         grid.add_theme_constant_override("v_separation",6)
         results.add_child(grid)
@@ -4140,6 +4300,7 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
             ]
             var card := _art02_item_card(id,str(record.get("name",id)),detail,ART05_GOLD)
             card.custom_minimum_size.x = 174
+            card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             var quantity := card.find_child("ItemQuantityDetail", true, false) as Label
             quantity.clip_text = false
             quantity.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -4176,14 +4337,15 @@ func _warehouse_equipment_card(record: Dictionary) -> PanelContainer:
         str(record.get("owner","Không có chủ sở hữu"))
     ]
     status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    status.add_theme_font_size_override("font_size",11)
+    status.add_theme_font_size_override("font_size",13)
     status.add_theme_color_override("font_color",ART05_GOLD)
     stack.add_child(status)
     var effect := Label.new()
     effect.text = str(record.get("effect",""))
     effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     effect.max_lines_visible = 2
-    effect.add_theme_font_size_override("font_size",10)
+    effect.add_theme_font_size_override("font_size",13)
+    effect.tooltip_text = effect.text
     effect.add_theme_color_override("font_color",ART05_WHITE)
     stack.add_child(effect)
     card.tooltip_text = "%s · %s\n%s" % [
@@ -4425,9 +4587,9 @@ func _art05_open_playbook() -> void:
     panel.size = Vector2(1188,620)
     panel.z_index = 45
     panel.mouse_filter = Control.MOUSE_FILTER_STOP
-    panel.add_theme_stylebox_override("panel",_art05_style(ART05_DEEP,ART05_GOLD,2,18))
+    panel.add_theme_stylebox_override("panel",_art05_style(FG_DEEP,FG_GOLD,2,18))
     popup_layer.add_child(panel)
-    _art05_dock_label(panel,"LỘ TRÌNH TÔNG CHỦ",Vector2(20,12),Vector2(790,36),25,ART05_GOLD)
+    _art05_dock_label(panel,"LỘ TRÌNH TÔNG CHỦ",Vector2(20,12),Vector2(670,36),25,FG_GOLD)
     var next_step := "Phân công sản xuất, tu luyện và mở rộng tông môn."
     if count == 0:
         next_step = "Bắt đầu: tuyển đệ tử tại Dẫn Tiên Đài."
@@ -4443,18 +4605,18 @@ func _art05_open_playbook() -> void:
         next_step = "Đã đạt giới hạn đệ tử. Kiểm tra Đại Điện và Đệ Tử Xá."
     else:
         next_step = "Đệ tử đang bận. Kiểm tra phân công hoặc chờ hoàn tất công việc."
-    _art05_dock_label(panel,next_step,Vector2(20,51),Vector2(1130,25),15,ART05_WHITE)
+    _art05_dock_label(panel,next_step,Vector2(20,51),Vector2(1130,25),15,FG_WHITE)
     var summary := "Đệ tử %d/%d  |  Chiêu mộ lệnh %d  |  Đủ điều kiện săn %d  |  Có nơi làm việc %d  |  Đang săn %d  |  Bị thương/gục %d" % [
         count,state.sect.disciple_capacity,state.sect.disciple_recruitment_tokens,int(snapshot["ready"]),
         int(snapshot["employed"]),int(snapshot["hunting"]),int(snapshot["injured"])]
-    _art05_dock_label(panel,summary,Vector2(20,80),Vector2(1148,24),14,ART05_MUTE)
+    _art05_dock_label(panel,summary,Vector2(20,80),Vector2(1148,24),14,FG_MUTE)
     var close := Button.new()
     close.name = "OneGamePlaybookClose"
     close.text = "Đóng"
     close.position = Vector2(1072,14)
     close.size = Vector2(96,36)
-    close.add_theme_color_override("font_color",ART05_WHITE)
-    close.add_theme_stylebox_override("normal",_art05_style(ART05_JADE,ART05_GOLD,1,8))
+    close.add_theme_color_override("font_color",FG_WHITE)
+    close.add_theme_stylebox_override("normal",_art05_style(FG_JADE,FG_GOLD,1,8))
     close.pressed.connect(_clear_popup)
     panel.add_child(close)
     var goals := Button.new()
@@ -4473,6 +4635,8 @@ func _art05_open_playbook() -> void:
     panel.add_child(archive)
     goals.pressed.connect(_gameplay_e2_progress_screen)
     panel.add_child(goals)
+    IMPERIAL_UI02.skin_navigation(goals,false)
+    IMPERIAL_UI02.skin_navigation(archive,false)
     var transmission_ready := V63HumanSkillCombatSystem.is_enabled(state,V63FeatureGates.persisted_preview_overrides(state)) and state.sect.v63_learning_opt_in
     var cards := [
         ["DẪN TIÊN ĐÀI","Chiêu mộ và chọn ứng viên.","recruit"],
@@ -4492,22 +4656,33 @@ func _art05_open_playbook() -> void:
         ["CỔNG TÔNG MÔN","Mở điều phối xuất chinh.","gate"],
         ["TRUYỀN THỪA","Đã bật · chọn môn phái và học." if transmission_ready else "Bật chế độ học nâng cao tự chọn.","transmission"]
     ]
+    var glyphs := ["facilities/disciple","facilities/disciple","resources/manual","resources/manual","resources/manual","facilities/disciple","resources/manual","facilities/disciple","facilities/mine","facilities/linh_forest","facilities/spirit_field","facilities/warehouse","facilities/alchemy_hall","facilities/forge","facilities/gate","resources/manual"]
     for i in range(cards.size()):
         var item: Array = cards[i]
         var action := str(item[2])
         var tile := Panel.new()
         tile.position = Vector2(20+(i%4)*290,113+floori(float(i)/4.0)*123)
         tile.size = Vector2(278,112)
-        tile.add_theme_stylebox_override("panel",_art05_style(ART05_JADE,Color(0.32,0.49,0.42),1,12))
+        tile.add_theme_stylebox_override("panel",_art05_style(FG_JADE,Color(0.32,0.49,0.42),1,12))
         panel.add_child(tile)
-        _art05_dock_label(tile,str(item[0]),Vector2(11,7),Vector2(256,26),17,ART05_GOLD)
+        var glyph := TextureRect.new()
+        glyph.texture = IMPERIAL_UI02.texture(str(glyphs[i]))
+        if glyph.texture == null:
+            glyph.texture = IMPERIAL_UI02.texture("resources/manual")
+        glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        glyph.position = Vector2(10,12)
+        glyph.size = Vector2(34,34)
+        glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        tile.add_child(glyph)
+        _art05_dock_label(tile,str(item[0]),Vector2(51,7),Vector2(216,26),16,FG_GOLD)
         var hint := str(item[1])
         var recruit_first := count == 0 and action in ["school","cultivation","hunt"]
         if recruit_first:
             hint = "Cần chiêu mộ đệ tử trước."
         elif action == "school" and snapshot["candidate"] == &"":
             hint = "Chưa có đệ tử khỏe tại tông môn."
-        _art05_dock_label(tile,hint,Vector2(11,33),Vector2(256,39),14,ART05_WHITE)
+        _art05_dock_label(tile,hint,Vector2(51,33),Vector2(216,39),13,FG_WHITE)
         var button := Button.new()
         button.name = "OneGamePlaybook_"+action
         button.text = "TUYỂN TRƯỚC" if recruit_first else "MỞ"
@@ -4515,10 +4690,11 @@ func _art05_open_playbook() -> void:
             button.text = "TIẾP TỤC"
         if action == "transmission" and not transmission_ready:
             button.text = "BẬT"
-        button.position = Vector2(145,76)
-        button.size = Vector2(121,28)
-        button.add_theme_color_override("font_color",ART05_DEEP)
-        button.add_theme_stylebox_override("normal",_art05_style(ART05_GOLD,ART05_GOLD,1,7))
+        button.position = Vector2(145,74)
+        button.size = Vector2(121,32)
+        button.tooltip_text = hint
+        button.add_theme_color_override("font_color",FG_DEEP)
+        button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD,FG_GOLD,1,7))
         button.pressed.connect(_art05_playbook_action.bind("recruit" if recruit_first else action))
         tile.add_child(button)
     if gp1_guide_panel != null:
@@ -4642,18 +4818,45 @@ func _r2_operation_caption(node_name: String, caption: String, at: Vector2, dime
 func _r2_skin_party_picker() -> void:
     if pve_party_picker_panel == null:
         return
-    pve_party_picker_panel.add_theme_stylebox_override("panel",_art05_style(ART05_DEEP,ART05_GOLD,2,18))
+    pve_party_picker_panel.add_theme_stylebox_override("panel",_art05_style(FG_DEEP,FG_GOLD,2,18))
     for node in pve_party_picker_panel.get_children():
         if node is Label:
             var label := node as Label
-            label.add_theme_color_override("font_color",ART05_GOLD if label.text.begins_with("CHỌN ĐỘI") else ART05_WHITE)
+            label.add_theme_color_override("font_color",FG_GOLD if label.text.begins_with("CHỌN ĐỘI") else FG_WHITE)
+            if label.text.begins_with("Đi săn tự do:"):
+                label.text = "Săn tự do 1–30 · Săn theo vùng tối đa 6 · Boss: xem điều kiện đội hình."
         elif node is Button:
             var button := node as Button
             var primary := button == pve_party_picker_start
-            button.add_theme_color_override("font_color",ART05_DEEP if primary else ART05_WHITE)
-            button.add_theme_color_override("font_disabled_color",ART05_MUTE)
-            button.add_theme_stylebox_override("normal",_art05_style(ART05_GOLD if primary else ART05_JADE,ART05_GOLD,1,9))
-            button.add_theme_stylebox_override("hover",_art05_style(Color(0.23,0.43,0.35),ART05_GOLD,2,9))
+            button.add_theme_color_override("font_color",FG_DEEP if primary else FG_WHITE)
+            button.add_theme_color_override("font_disabled_color",FG_MUTE)
+            button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if primary else FG_JADE,FG_GOLD,1,9))
+            button.add_theme_stylebox_override("hover",_art05_style(Color(0.23,0.43,0.35),FG_GOLD,2,9))
             button.add_theme_stylebox_override("disabled",_art05_style(Color(0.055,0.14,0.15,0.98),Color(0.34,0.38,0.31,0.8),1,9))
     if pve_party_picker_feedback != null:
         pve_party_picker_feedback.add_theme_color_override("font_color",Color(1.0,0.68,0.43))
+
+# Existing eligibility and toggled commands remain in the base picker.
+func _populate_pve_party_picker() -> void:
+    super._populate_pve_party_picker()
+    if state == null or pve_party_picker_list == null:
+        return
+    if pve_party_picker_reasons != null:
+        pve_party_picker_reasons.text = pve_party_picker_reasons.text.replace("Boss chỉ nhận đúng 6.","Boss: xem điều kiện đội hình.")
+    for raw_id in pve_party_picker_checks:
+        var check := pve_party_picker_checks[raw_id] as CheckBox
+        if check == null:
+            continue
+        check.custom_minimum_size = Vector2(250,58)
+        check.add_theme_font_size_override("font_size",13)
+        for key in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color"]:
+            check.add_theme_color_override(key,FG_WHITE)
+        check.add_theme_stylebox_override("normal",_art05_style(FG_JADE,Color("53766a"),1,7))
+        check.add_theme_stylebox_override("hover",_art05_style(FG_JADE.lightened(0.12),FG_GOLD,1,7))
+        check.add_theme_stylebox_override("pressed",_art05_style(Color("315b47"),FG_GOLD,2,7))
+        check.add_theme_stylebox_override("hover_pressed",_art05_style(Color("315b47"),FG_GOLD,2,7))
+        var actor: DiscipleState = state.disciples.get(StringName(str(raw_id)))
+        if actor != null:
+            check.icon = _disciple_visual_portrait_texture(actor)
+            check.expand_icon = true
+            check.add_theme_constant_override("icon_max_width",30)

@@ -32,6 +32,9 @@ func _rebuild() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	UI.add_facility_backdrop(self,"residence")
+	var backdrop := get_node_or_null("PremiumFacilityBackdrop") as TextureRect
+	if backdrop != null:
+		backdrop.modulate.a = 0.18
 	var shell := _make_shell()
 	add_child(shell)
 	# One full-screen facility, two distinct tasks. No page-level scroll;
@@ -188,12 +191,14 @@ func _build_rooms_panel() -> Control:
 	split.add_child(illustration)
 	split.add_child(occupancy)
 	beds.columns = 6
+	beds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bed_scroll.custom_minimum_size.y = 340
 	return card
 
 func _bed_slot(bed: Dictionary) -> Control:
 	var card := UI.panel("Bed_%s" % str(bed.get("id", "")), UI.BORDER, UI.SURFACE_LIGHT)
-	card.custom_minimum_size = Vector2(88, 82)
+	card.custom_minimum_size = Vector2(110, 102)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 1)
 	card.add_child(content)
@@ -201,9 +206,9 @@ func _bed_slot(bed: Dictionary) -> Control:
 	var icon = UI.ICON_SCRIPT.new()
 	icon.kind = "person" if resident else "bed"
 	icon.tint = UI.JADE if resident else UI.MUTED
-	icon.custom_minimum_size = Vector2(22, 22)
+	icon.custom_minimum_size = Vector2(30, 30)
 	content.add_child(icon)
-	var resident_label := UI.label(str(bed.get("disciple_short_name", "Trống")), 13, UI.TEXT if resident else UI.MUTED, false)
+	var resident_label := UI.label(str(bed.get("disciple_short_name", "Trống")), 14, UI.TEXT if resident else UI.MUTED, false)
 	resident_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	resident_label.custom_minimum_size.y = 28
 	resident_label.tooltip_text = str(bed.get("disciple_short_name", "Trống"))

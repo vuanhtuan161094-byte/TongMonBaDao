@@ -55,6 +55,9 @@ func _rebuild() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	UI.add_facility_backdrop(self,"guidance")
+	var backdrop := get_node_or_null("PremiumFacilityBackdrop") as TextureRect
+	if backdrop != null:
+		backdrop.modulate.a = 0.18
 	var shell := _make_shell()
 	add_child(shell)
 	var body := HBoxContainer.new()
@@ -287,6 +290,16 @@ func _build_candidate_panel() -> Control:
 			choice.disabled = selected
 			choice.pressed.connect(_select_candidate_by_id.bind(row_id))
 			VIS_QUALITY.apply_button(choice, VIS_QUALITY.id_from_name(str(row.get("quality", ""))))
+			var face := StyleBoxFlat.new()
+			face.bg_color = Color("315b47") if selected else Color("173b34")
+			face.border_color = Color("e2c686") if selected else VIS_QUALITY.color_for(VIS_QUALITY.id_from_name(str(row.get("quality",""))))
+			face.set_border_width_all(2 if selected else 1)
+			face.set_corner_radius_all(7)
+			for style_name in ["normal","hover","pressed","disabled"]:
+				choice.add_theme_stylebox_override(style_name,face)
+			for color_name in ["font_color","font_hover_color","font_pressed_color","font_disabled_color"]:
+				choice.add_theme_color_override(color_name,Color("f6edda"))
+			choice.tooltip_text = "%s · %s" % [row.get("name",""),row.get("quality","")]
 			candidate_choices.add_child(choice)
 		candidate_scroll.add_child(candidate_choices)
 		content.add_child(candidate_scroll)
@@ -298,6 +311,8 @@ func _build_candidate_panel() -> Control:
 	var candidate_name := UI.label(str(candidate.get("name", "Không có ứng viên phù hợp")), 22, UI.PAPER, true)
 	candidate_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	VIS_QUALITY.apply_name(candidate_name, quality_id)
+	# Quality remains explicit in the badge; use readable dark ink on parchment.
+	candidate_name.add_theme_color_override("font_color",Color("24443a"))
 	detail.add_child(candidate_name)
 	var identity_badges := HBoxContainer.new()
 	identity_badges.add_theme_constant_override("separation", 6)
