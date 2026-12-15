@@ -16,6 +16,8 @@ var selected_actor_id := ""
 var _rows: VBoxContainer
 var _party_rows: Array[Button] = []
 var _party_row_actor_ids: Array[String] = []
+var _party_caption: Label
+var _event_urgent := false
 var _boss_name: Label
 var _boss_hp: ProgressBar
 var _boss_state: Label
@@ -62,7 +64,8 @@ func _ready() -> void:
     _detail_button.hide()
     head.add_child(_detail_button)
     _boss_name = Label.new()
-    _boss_name.add_theme_font_size_override("font_size", 14)
+    _boss_name.add_theme_font_size_override("font_size", 15)
+    _boss_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     _boss_name.add_theme_color_override("font_color", Color("f1ad85"))
     column.add_child(_boss_name)
     _boss_hp = ProgressBar.new()
@@ -74,14 +77,15 @@ func _ready() -> void:
     _boss_state = Label.new()
     _boss_state.custom_minimum_size = Vector2(0, 24)
     _boss_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _boss_state.add_theme_font_size_override("font_size", 11)
+    _boss_state.add_theme_font_size_override("font_size", 12)
     _boss_state.add_theme_color_override("font_color", Color("c7d6cd"))
     column.add_child(_boss_state)
-    var party_title := Label.new()
-    party_title.text = "ĐỆ TỬ · Chạm để chọn"
-    party_title.add_theme_font_size_override("font_size", 11)
-    party_title.add_theme_color_override("font_color", Color("e6ce94"))
-    column.add_child(party_title)
+    _party_caption = Label.new()
+    _party_caption.text = "ĐỆ TỬ · Chạm để chọn"
+    _party_caption.tooltip_text = "Chọn đệ tử trên bản đồ hoặc trong danh sách để xem trạng thái thật."
+    _party_caption.add_theme_font_size_override("font_size", 12)
+    _party_caption.add_theme_color_override("font_color", Color("e6ce94"))
+    column.add_child(_party_caption)
     _rows = VBoxContainer.new()
     _rows.add_theme_constant_override("separation", 1)
     column.add_child(_rows)
@@ -123,7 +127,7 @@ func _ready() -> void:
     _event = Label.new()
     _event.custom_minimum_size = Vector2(0, 46)
     _event.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _event.add_theme_font_size_override("font_size", 11)
+    _event.add_theme_font_size_override("font_size", 12)
     _event.add_theme_color_override("font_color", Color("f1ad85"))
     column.add_child(_event)
     var archive := Button.new()
@@ -165,9 +169,15 @@ func _apply_compact_visibility() -> void:
         _skills.hide()
     if _compact_live:
         # Reset only height after container visibility changes; keep readable width.
-        _boss_state.visible = expanded
-        _event.visible = expanded
+        # Actual phase, HP and imminent warning remain visible in compact HUD.
+        _boss_state.visible = expanded or (battle != null and _boss_hp.visible)
+        _event.visible = expanded or _event_urgent
+        _event.custom_minimum_size.y = 34.0 if not expanded else 46.0
         size = Vector2(224,1)
+    else:
+        _boss_state.show()
+        _event.show()
+        _event.custom_minimum_size.y = 46.0
 
 func set_authority(authoritative_state: SimulationState, snapshot: MapBattleV2,
         preview_enabled: bool, preferred_actor_id: String = "") -> void:
@@ -215,6 +225,9 @@ func _render() -> void:
         _hide_party_rows()
         _boss_name.text = "Chờ trận Combat V2"
         _boss_hp.value = 0
+        _boss_hp.hide()
+        _event_urgent = false
+        _party_caption.text = "ĐỆ TỬ · 0"
         _boss_state.text = "Boss, phase và telegraph sẽ đọc từ trận đã lưu."
         _skills.text = "Chưa có snapshot chiến đấu."
         _skills.show()
@@ -268,16 +281,21 @@ func _render() -> void:
                 _boss_state.text = "HP %.0f / %.0f · %s" % [_boss_hp.value,_boss_hp.max_value,"Cường hóa" if empowered else "Thường"]
             if remaining>0.0:
                 _boss_state.text += " · Phá thế %.1fs"%remaining
-    var visible_row_count := mini(6, party_ids.size())
+    _boss_name.tooltip_text = _boss_name.text
+    _boss_state.tooltip_text = _boss_state.text
     if not party_ids.has(selected_actor_id):
         selected_actor_id = party_ids[0] if not party_ids.is_empty() else ""
+    # Reuse the six rows; show the page containing the inspected actor.
+    var page_start := maxi(0,floori(float(party_ids.find(selected_actor_id))/6.0)*6)
+    var visible_row_count := mini(6,party_ids.size()-page_start)
+    _party_caption.text = "ĐỆ TỬ %d–%d / %d" % [page_start+1,page_start+visible_row_count,party_ids.size()] if party_ids.size()>6 else "ĐỆ TỬ · %d" % party_ids.size()
     for row_index in range(_party_rows.size()):
         var row := _party_rows[row_index]
         if row_index >= visible_row_count:
             _party_row_actor_ids[row_index] = ""
             row.hide()
             continue
-        var actor_id := party_ids[row_index]
+        var actor_id := party_ids[page_start+row_index]
         var actor: Dictionary = battle.actors[actor_id]
         var actor_state: DiscipleState = null
         if state != null and state.disciples.has(StringName(actor_id)):
@@ -288,12 +306,18 @@ func _render() -> void:
         var hp := float(actor.get("hp", 0.0))
         var max_hp := maxf(1.0, float(actor.get("max_hp", 1.0)))
         var injury_text := " · Thương %d" % actor_state.injury_level if actor_state != null and actor_state.injury_level > 0 else ""
-        row.text = "%s  %.0f/%.0f%s" % [display_name, hp, max_hp, injury_text]
+        var ratio := clampf(hp/max_hp,0.0,1.0)
+        var condition := " · Gục" if hp <= 0.0 else injury_text
+        row.tooltip_text = "%s · HP %.0f/%.0f%s" % [display_name,hp,max_hp,condition]
+        row.text = "%s · %.0f%%%s" % [display_name,ratio*100.0,condition] if _compact_live else "%s  %.0f/%.0f%s" % [display_name,hp,max_hp,condition]
         row.icon = SectASCharCandidateBridgeV1.preview_texture_for_disciple(actor_state) if actor_state != null else null
         var health := row.get_node_or_null("LiveHP") as ProgressBar
         if health != null:
             health.max_value = max_hp
             health.value = clampf(hp,0.0,max_hp)
+            var fill := health.get_theme_stylebox("fill") as StyleBoxFlat
+            if fill != null:
+                fill.bg_color = Color("c45c4c") if ratio < 0.30 else (Color("d6ad65") if ratio < 0.72 else Color("70bd7d"))
         # VIS-03: canonical source-only quality in the existing combat HUD.
         if actor_state != null:
             VIS_QUALITY.apply_button(row, str(actor_state.disciple_quality))
@@ -305,6 +329,8 @@ func _render() -> void:
         row.show()
     _render_skills()
     _event.text = _latest_event_text()
+    _event.tooltip_text = _event.text
+    _event.add_theme_color_override("font_color",Color("ffc08b") if _event_urgent else Color("e6d5ad"))
     _apply_compact_visibility()
 
 func _ensure_party_rows() -> void:
@@ -413,12 +439,14 @@ func _render_skills() -> void:
         _skill_strip.show()
 
 func _latest_event_text() -> String:
+    _event_urgent = false
     if battle == null:
         return ""
     var tactical = preload("res://src/simulation/combat/pve_tactical_v1.gd")
     for row in tactical.packets(battle):
         if not bool(row["primary"]):
             continue
+        _event_urgent = true
         var shape := str(row["shape"])
         var mode := "Né vùng đỏ" if shape in tactical.AREA_SHAPES else ("Đạn đang bay" if shape=="flight" else ("Khóa mục tiêu" if shape in ["single","dash_single","projectile"] else "Chiêu hỗ trợ"))
         var remain := maxf(0.0,float(row["release_at"])-battle.now)
@@ -434,6 +462,7 @@ func _latest_event_text() -> String:
         var cast: Dictionary = cast_value
         var caster: Dictionary = battle.actors.get(str(cast.get("caster","")),{})
         if str(caster.get("side","")) == "monster" and cast.has("center") and cast.has("radius") and float(cast.get("ready",0.0)) > battle.now:
+            _event_urgent = true
             return "%s · Báo chiêu diện rộng\nCòn %.1fs · tránh vùng đỏ" % [
                 _combat_event_actor_name(str(cast.get("caster",""))),float(cast["ready"])-battle.now]
     var last_hit: Dictionary = {}

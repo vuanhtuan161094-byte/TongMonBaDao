@@ -52,6 +52,20 @@ func _run() -> void:
         if root.get_texture().get_image().save_png(out.path_join(str(spec["shape"])+"_warning.png"))!=OK:
             quit(1)
             return
+        # Same actual battle snapshot; compact HUD must retain the warning.
+        hud.set_compact_live(true)
+        for frame in range(3):
+            await process_frame
+        var warning := hud.get("_event") as Label
+        if warning == null or not warning.is_visible_in_tree() or warning.text.is_empty():
+            push_error("FG03 compact warning missing: "+str(spec["shape"]))
+            quit(1)
+            return
+        await RenderingServer.frame_post_draw
+        if root.get_texture().get_image().save_png(out.path_join(str(spec["shape"])+"_compact_warning.png"))!=OK:
+            quit(1)
+            return
+        hud.set_compact_live(false)
         var moved := false
         for tick in range(40):
             if battle.pending_casts.is_empty():

@@ -324,6 +324,45 @@ func _full_data_gear_item(template_id: String, grade: int, item_id: String, maxe
         R24EarnedGear.EnhancementV2.write_progress(item,xp,0,{})
     return item if R24EarnedGear.valid_item(item) else {}
 
+# Geometry checks on actual native controls, not a separate mockup.
+func _fg_profile_bounds(panel: Control) -> bool:
+    var scroll := panel.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
+    if scroll == null:
+        return _fail("FG03 profile scroll missing")
+    var details := scroll.get_parent() as Control
+    if details == null:
+        return _fail("FG03 profile content missing")
+    var actions: Array[Button] = []
+    for child in details.get_children():
+        if child is Button and child.is_visible_in_tree() and child.position.y >= 340.0 and child.position.y < 390.0:
+            actions.append(child as Button)
+    var bounds := Rect2(Vector2.ZERO,details.size).grow(1.0)
+    for i in range(actions.size()):
+        if not bounds.encloses(actions[i].get_rect()):
+            return _fail("FG03 action outside profile: "+str(actions[i].name))
+        for j in range(i+1,actions.size()):
+            if actions[i].get_rect().intersects(actions[j].get_rect()):
+                return _fail("FG03 action overlap: %s / %s" % [actions[i].name,actions[j].name])
+    return true
+
+func _fg_warehouse_bounds(panel: Control) -> bool:
+    var inventory := panel.find_child("SectWarehouseInventoryBrowser",true,false) as Control
+    var scroll := screen.get("building_operation_live_scroll") as ScrollContainer
+    var art := panel.find_child("BuildingOperationArtFrame",true,false) as Control
+    if inventory == null or scroll == null or art == null or not inventory.is_visible_in_tree() or art.is_visible_in_tree():
+        return _fail("FG03 full-width warehouse inventory route missing")
+    if scroll.size.x < 1100.0:
+        return _fail("FG03 warehouse inventory did not expand")
+    for key in ["Art02WarehouseStockGallery","WarehouseEquipmentGrid"]:
+        var grid := inventory.find_child(key,true,false) as GridContainer
+        if grid == null or not grid.is_visible_in_tree():
+            continue
+        if grid.columns != (5 if key == "Art02WarehouseStockGallery" else 3):
+            return _fail("FG03 warehouse column count wrong: "+key)
+        if grid.get_global_rect().end.x > scroll.get_global_rect().end.x+1.0:
+            return _fail("FG03 warehouse horizontal overflow: "+key)
+    return true
+
 func _capture_full_data(out: String,state: SimulationState) -> bool:
     if not state.sect.p3_7_resources_enabled or not state.sect.equipment_enabled:
         return _fail("QA FULL DATA requires canonical Warehouse and equipment.")
@@ -394,6 +433,17 @@ func _capture_full_data(out: String,state: SimulationState) -> bool:
     if not await _capture(out.path_join("full_00_map.png")):
         return false
     screen.call("_open_player_building",SectMapPresentation.DEST_WAREHOUSE)
+    await process_frame
+    var warehouse_panel := screen.find_child("BuildingOperationPanel",true,false) as Control
+    var inventory_tab := warehouse_panel.find_child("FacilityTab_2",true,false) as Button if warehouse_panel != null else null
+    if inventory_tab == null:
+        return _fail("FG03 full-data warehouse inventory tab missing")
+    inventory_tab.pressed.emit()
+    for _frame in range(3):
+        await process_frame
+    if not _fg_warehouse_bounds(warehouse_panel):
+        return false
+    proof["warehouse_inventory_bounds"] = "PASS"
     if not await _capture(out.path_join("full_01_warehouse.png")):
         return false
     var tabs: Array[String] = ["Tổng Quan","Thuộc tính","Công pháp","Trang bị","Hành Trang","Huyết Mạch","Thể Chất","Quan hệ"]
@@ -404,8 +454,11 @@ func _capture_full_data(out: String,state: SimulationState) -> bool:
         var panel: Control = screen.find_child("DiscipleDeepScreen",true,false) as Control
         if panel == null or not panel.is_visible_in_tree() or str(screen.get("disciple_profile_active_tab_name")) != tabs[index]:
             return _fail("QA FULL DATA real profile tab did not open: "+tabs[index])
+        if not _fg_profile_bounds(panel):
+            return false
         if not await _capture(out.path_join("full_profile_%02d.png" % index)):
             return false
+    proof["eight_profile_command_bounds"] = "PASS"
     screen.call("_bottom_action","home")
     await process_frame
     var density: Dictionary = _seed_max_facility_density(state)
@@ -2285,6 +2338,8 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
         var panel := screen.find_child("DiscipleDeepScreen",true,false) as Control
         if panel == null or not panel.is_visible_in_tree() or str(screen.get("disciple_profile_active_tab_name")) != tabs[index]:
             return _fail("UX06-09 actual profile tab not visible: "+tabs[index])
+        if not _fg_profile_bounds(panel):
+            return false
         if not await _capture(out.path_join("ux06_09_profile_%02d.png" % index)):
             return false
     screen.call("_bottom_action","home")
@@ -2364,6 +2419,11 @@ func _capture_all_facilities(out: String) -> bool:
                 var upgrade_status := screen.find_child(status_name,true,false) as Label
                 if upgrade_status == null or not upgrade_status.text.contains("có") or not upgrade_status.text.contains("cần"):
                     return _fail("Upgrade cost must label available stock and required amount in %s." % str(item[1]))
+            if StringName(item[0]) == SectMapPresentation.DEST_WAREHOUSE and tab_index == 2 and OS.get_environment("TMB_UI_AUDIT") == "1":
+                for _frame in range(2):
+                    await process_frame
+                if not _fg_warehouse_bounds(panel):
+                    return false
             if not await _capture(out.path_join("facility_%s_%d.png" % [str(item[1]),tab_index])):
                 return false
     for special in [[SectMapPresentation.DEST_RESIDENCE,"residence","DaiDienScreenV1"],

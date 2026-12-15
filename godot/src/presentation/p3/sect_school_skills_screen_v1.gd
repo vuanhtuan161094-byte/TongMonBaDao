@@ -16,6 +16,7 @@ var _skill_tier := "human"
 var _preview_branch := ""
 var _v63_defs_cache: Dictionary = {}
 const SCHOOL_SEALS := preload("res://assets/p3/school_ui/school_seals_v1.svg")
+const FG_RASTER = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 const JADE := Color(0.032,0.143,0.146)
 const GOLD := Color(0.94,0.76,0.43)
 const IVORY := Color(0.96,0.94,0.85)
@@ -288,8 +289,9 @@ func refresh() -> void:
             var row := HBoxContainer.new()
             row.add_theme_constant_override("separation",5)
             stack.add_child(row)
+            row.add_child(_fg_skill_glyph(str(definition.get("school","")),str(definition.get("name",id))))
             var text := Label.new()
-            text.custom_minimum_size = Vector2(180,64)
+            text.custom_minimum_size = Vector2(150,64)
             text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             var lineage := str(definition.get("lineage",""))
@@ -384,6 +386,23 @@ func _loadout_blocker(d: DiscipleState) -> String:
         return "Đệ tử đang bất tỉnh."
     return ""
 
+# Generic role glyphs from the existing item atlas, not invented skill art.
+func _fg_skill_glyph(path_name: String,detail: String) -> TextureRect:
+    var key := "resources/manual"
+    match path_name:
+        "sword": key = "resources/sword"
+        "body","fist": key = "resources/body_orb"
+        "spell": key = "resources/blue_orb"
+    var icon := TextureRect.new()
+    icon.texture = FG_RASTER.texture(key)
+    icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    icon.custom_minimum_size = Vector2(28,28)
+    icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    icon.mouse_filter = Control.MOUSE_FILTER_PASS
+    icon.tooltip_text = detail
+    return icon
+
 func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[String],heading: String,pve_supported: bool) -> int:
     if ids.is_empty():
         return 0
@@ -419,6 +438,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         var path_names := {"sword":"Kiếm","body":"Thể","spell":"Pháp"}
         var element_names := {"metal":"Kim","wood":"Mộc","water":"Thủy","fire":"Hỏa","earth":"Thổ"}
         var status := "Săn thường: Tự thi triển" if pve_supported else "Săn thường: Chưa hỗ trợ"
+        row.add_child(_fg_skill_glyph(str(definition.get("path","")),str(path_names.get(str(definition.get("path","")),"Chiêu thức"))))
         var text := Label.new()
         text.custom_minimum_size = Vector2(275,82)
         text.size_flags_horizontal = Control.SIZE_EXPAND_FILL

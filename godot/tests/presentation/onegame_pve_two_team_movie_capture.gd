@@ -199,6 +199,12 @@ func _profile_live(options: Dictionary) -> void:
         var timer := ui.get(key) as Timer
         if timer != null:
             timer.start()
+    # Raster evidence outside the measured interval.
+    await process_frame
+    await RenderingServer.frame_post_draw
+    if root.get_texture().get_image().save_png(out.path_join("fg03_profile_start.png")) != OK:
+        _finish("PROFILE_FAIL",1,"start_screenshot_failed")
+        return
     var profile_start := Time.get_ticks_usec()
     while Time.get_ticks_usec()-profile_start < 30000000:
         await process_frame
@@ -216,6 +222,10 @@ func _profile_live(options: Dictionary) -> void:
     var completed := not bool(ui.get("runtime_poll_pending")) and not runtime.owner.runtime_write_blocked
     var live_seconds := float(Time.get_ticks_usec()-profile_start)/1000000.0
     var session := _session()
+    await RenderingServer.frame_post_draw
+    if root.get_texture().get_image().save_png(out.path_join("fg03_profile_end.png")) != OK:
+        _finish("PROFILE_FAIL",1,"end_screenshot_failed")
+        return
     var report := {"hunters":profile_count,"live_seconds":live_seconds,"command_move_ms":move_ms,"command_save_ms":save_ms,"renderer":RenderingServer.get_video_adapter_name(),"save_clear":completed,"battle_seconds":session.battle.now if session != null else -1.0}
     var f := FileAccess.open(out.path_join("profile_summary.json"),FileAccess.WRITE)
     if f != null:

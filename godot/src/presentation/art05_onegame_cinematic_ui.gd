@@ -3211,7 +3211,8 @@ func _fg_facility_metrics() -> bool:
 
 func _fg_facility_layout() -> void:
     var full_inventory := selected_building == SectMapPresentation.DEST_WAREHOUSE and _facility_tab_index == 2
-    _fg_restore_artwork()
+    if not full_inventory:
+        _fg_restore_artwork()
     var reading := building_operation_panel.get_node_or_null("FacilityReadingSurface") as Panel
     if reading != null:
         reading.position = Vector2(24 if full_inventory else 508,234)
@@ -3339,11 +3340,15 @@ func _fg_profile_action_row(details: Panel) -> void:
             button.tooltip_text = button.text
         if button.name == "LocateDiscipleOnMap":
             button.text = "Định vị"
+        elif button.name == "V57TuViGateAction":
+            button.text = "Phá cảnh Tu Vi"
+        elif button.name == "BodyGateRealCommit" and button.text == "Đột phá Luyện Thể":
+            button.text = "Phá cảnh Thể"
         button.position = Vector2(18.0+float(index)*(width+8.0),344.0)
         button.custom_minimum_size = Vector2.ZERO
         button.clip_text = true
-        button.size = Vector2(width,40)
         button.add_theme_font_size_override("font_size",13)
+        button.size = Vector2(width,40)
         var primary := str(button.name) in ["V57TuViGateAction","BodyGateRealCommit","SectInjuryTreatmentAction"]
         button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if primary else FG_JADE,FG_GOLD,1,8))
         button.add_theme_stylebox_override("hover",_art05_style(Color("416757"),FG_GOLD,1,8))
@@ -3615,6 +3620,26 @@ func _refresh_build_mode_panel(last_check: Dictionary = {}) -> void:
     if build_mode_site_label != null:
         var blocked := build_mode_site != SectResidenceSiteV1.UNSELECTED and build_mode_confirm != null and build_mode_confirm.disabled
         build_mode_site_label.add_theme_color_override("font_color",Color(1.0,0.72,0.51) if blocked else ART05_WHITE)
+    # Compact planning card: retain all canonical reasons in tooltips.
+    for label in [build_mode_description,build_mode_feedback,build_mode_site_label]:
+        if label != null:
+            label.tooltip_text = label.text
+            label.mouse_filter = Control.MOUSE_FILTER_PASS
+            label.clip_text = true
+    if build_house != null:
+        build_house.text = "Mở rộng Đệ Tử Xá"
+    for key in ["BuildCatalogResidence","BuildModeOpenHall","ConfirmMapConstruction","CancelMapConstruction"]:
+        var button := build_mode_panel.get_node_or_null(key) as Button
+        if button == null:
+            continue
+        var primary := key == "ConfirmMapConstruction" or key == "BuildCatalogResidence"
+        IMPERIAL_UI02.skin_button(button,primary)
+        button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+        button.add_theme_font_size_override("font_size",14)
+        button.add_theme_stylebox_override("disabled",_art05_style(Color("243d37"),Color("526558"),1,7))
+        button.add_theme_color_override("font_disabled_color",FG_MUTE)
+        if button.tooltip_text.is_empty():
+            button.tooltip_text = button.text
     if build_mode_kind == "relocate":
         build_mode_kind = ""
         if build_mode_confirm != null:
