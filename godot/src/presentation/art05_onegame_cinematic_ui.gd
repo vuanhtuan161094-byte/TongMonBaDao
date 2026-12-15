@@ -3632,7 +3632,7 @@ func _refresh_build_mode_panel(last_check: Dictionary = {}) -> void:
         var button := build_mode_panel.get_node_or_null(key) as Button
         if button == null:
             continue
-        var primary := key == "ConfirmMapConstruction" or key == "BuildCatalogResidence"
+        var primary: bool = str(key) == "ConfirmMapConstruction" or str(key) == "BuildCatalogResidence"
         IMPERIAL_UI02.skin_button(button,primary)
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
         button.add_theme_font_size_override("font_size",14)

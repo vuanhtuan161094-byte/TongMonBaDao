@@ -1454,7 +1454,8 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var a_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(attacker,attacker["stats"])
     var t_stats: Dictionary = V63HumanSkillCombatSystem.effective_defense_stats(target,target["stats"])
     a_stats["attack"] = float(a_stats["attack"])*(1.0+PVF.status(attacker,"attack_buff",now))*(1.0-PVF.status(attacker,"weaken",now))
-    t_stats["defense"] = float(t_stats["defense"])*(1.0-PVF.status(target,"shred",now))
+    # Preserve CombatStatsV2 optional-defense default for admitted sparse stats/old snapshots.
+    t_stats["defense"] = float(t_stats.get("defense",0.0))*(1.0-PVF.status(target,"shred",now))
     if kind not in ["dot","v63_poison","r24_special_packet"]:
         ratio *= 1.0+PVF.status(target,"mark",now,str(attacker["id"]))
     if kind == "dot" and (attacker.has("pvf01_life") or PVF04.enabled(attacker)) and cast_event_context.has("pvf01_dot_attack"):
