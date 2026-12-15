@@ -72,7 +72,8 @@ for p in me.polygons:p.use_smooth=True
 m=mat("PXT06 curated terrain PBR",(.45,.5,.31),.9);me.materials.append(m);n=m.node_tree.nodes;l=m.node_tree.links;b=n.get("Principled BSDF")
 c=n.new("ShaderNodeTexCoord");uvnode=n.new("ShaderNodeUVMap");uvnode.uv_map="Physical UV";v=uvnode.outputs["UV"]
 mask=n.new("ShaderNodeTexImage");mask.image=bpy.data.images.load(str(out/"composition_mask.png"));mask.image.colorspace_settings.name="Non-Color";mask.image.alpha_mode="CHANNEL_PACKED";mask.extension="EXTEND";l.new(c.outputs["UV"],mask.inputs["Vector"])
-sep=n.new("ShaderNodeSeparateRGB");l.new(mask.outputs["Color"],sep.inputs[0])
+# SeparateRGB was removed in Blender 5. Use the supported RGB-mode Separate Color node.
+sep=n.new("ShaderNodeSeparateColor");sep.mode="RGB";l.new(mask.outputs["Color"],sep.inputs[0])
 grass=color_source(n,l,"leafy_grass",v,(.89,1.08,.86),.88,False)
 forest=color_source(n,l,"forest_floor",v,(.84,.96,.79),.78,False)
 road=color_source(n,l,"grass_path_2",v,(1.03,.91,.73),.75,False)
@@ -80,14 +81,14 @@ bank=color_source(n,l,"mossy_rock",v,(.77,.86,.73),.70,False)
 court=color_source(n,l,"grassy_cobblestone",v,(.87,.94,.86),.70,False)
 def blend(a,b0,f):
     q=n.new("ShaderNodeMixRGB");l.new(f,q.inputs[0]);l.new(a,q.inputs[1]);l.new(b0,q.inputs[2]);return q.outputs[0]
-col=blend(grass,forest,sep.outputs["B"]);col=blend(col,road,sep.outputs["R"]);col=blend(col,bank,sep.outputs["G"]);col=blend(col,court,mask.outputs["Alpha"])
+col=blend(grass,forest,sep.outputs[2]);col=blend(col,road,sep.outputs[0]);col=blend(col,bank,sep.outputs[1]);col=blend(col,court,mask.outputs["Alpha"])
 l.new(col,b.inputs["Base Color"])
 def channel(aid,key,fallback):
     if key in prov["assets"][aid]["maps"]:return img_node(n,l,aid,key,v).outputs["Color"]
     rgb=n.new("ShaderNodeRGB");rgb.outputs[0].default_value=(*fallback,1);return rgb.outputs[0]
 def zone_channels(key,default):
     val=channel("leafy_grass",key,default)
-    for aid,mask_socket in (("forest_floor",sep.outputs["B"]),("grass_path_2",sep.outputs["R"]),("mossy_rock",sep.outputs["G"]),("grassy_cobblestone",mask.outputs["Alpha"])):
+    for aid,mask_socket in (("forest_floor",sep.outputs[2]),("grass_path_2",sep.outputs[0]),("mossy_rock",sep.outputs[1]),("grassy_cobblestone",mask.outputs["Alpha"])):
         val=blend(val,channel(aid,key,default),mask_socket)
     return val
 norm=n.new("ShaderNodeNormalMap");norm.uv_map="Physical UV";norm.inputs["Strength"].default_value=.72;l.new(zone_channels("nor_gl",(.5,.5,1)),norm.inputs["Color"]);l.new(norm.outputs["Normal"],b.inputs["Normal"])
