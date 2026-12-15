@@ -24,9 +24,9 @@ godot --headless --path "$stage" --import >"$out/logs/import.log" 2>&1
 if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' "$out/logs/import.log"; then exit 2; fi
 render(){
  local name="$1"; shift
- godot --path "$stage" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 60 --write-movie "$stage/$name.avi" --quit-after 450 -- --capture "$@" >"$out/logs/$name.log" 2>&1
+ godot --path "$stage" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 60 --write-movie "$stage/$name.avi" --quit-after 600 -- --capture "$@" >"$out/logs/$name.log" 2>&1
  grep -F 'F10_REBUILD_READY swords=108 ribbons=4 waves=4' "$out/logs/$name.log"
- grep -F 'F10_REBUILD_DONE frames=450' "$out/logs/$name.log"
+ grep -F 'F10_REBUILD_DONE frames=600' "$out/logs/$name.log"
  if grep -Ei 'SCRIPT ERROR|Parse Error|Shader compilation failed' "$out/logs/$name.log"; then exit 3; fi
  ffmpeg -nostdin -v error -y -i "$stage/$name.avi" -an -c:v libx264 -crf 18 -pix_fmt yuv420p "$out/$name.mp4"
  rm "$stage/$name.avi"

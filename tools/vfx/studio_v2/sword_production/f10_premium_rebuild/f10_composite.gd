@@ -26,7 +26,7 @@ var recording := false
 var frames := 0
 var paused := false
 var camera_scale := 1.0
-func ease(v:float) -> float:
+func envelope(v:float) -> float:
 	var u := clampf(v,0.0,1.0)
 	return u*u*(3.0-2.0*u)
 func project(x:float,y:float,z:float=0.0) -> Vector2:
@@ -95,7 +95,7 @@ func launch(i:int) -> float:
 func flight(i:int,at:float) -> Vector2:
 	var start := launch(i)
 	if at<start:
-		var grow := ease((at-BIRTH)/0.48)
+		var grow := envelope((at-BIRTH)/0.48)
 		return (actor.position+Vector2(48,-102)).lerp(home(i,at),grow)
 	var u := clampf((at-start)/0.40,0.0,1.0)
 	var a := home(i,start)
@@ -108,7 +108,7 @@ func sample() -> void:
 	for i in range(36):
 		var start := launch(i)
 		var age := t-start
-		var power := ease((t-BIRTH-float(i%3)*0.035)/0.35)*(1.0-ease((age-0.36)/0.11))
+		var power := envelope((t-BIRTH-float(i%3)*0.035)/0.35)*(1.0-envelope((age-0.36)/0.11))
 		var at := flight(i,t)
 		var f := target(i)-at
 		if age>0.0:
@@ -116,18 +116,18 @@ func sample() -> void:
 		if f.length_squared()<0.01:
 			f=Vector2(0,1)
 		f=f.normalized()
-		var size := lerpf(78.0,135.0,ease(age/0.19))*camera_scale
+		var size := lerpf(78.0,135.0,envelope(age/0.19))*camera_scale
 		for layer in range(3):
 			var s := swords[i*3+layer]
 			s.visible=power>0.005
 			var factor := 1.0 if layer==1 else (1.17 if layer==0 else 0.88)
 			s.scale=Vector2.ONE*(size*factor/float(BLADE.get_width()))
-			s.position=at-f*(size*0.27+(1.0 if layer==2 else 0.0)*22.0*ease(age/0.1))
+			s.position=at-f*(size*0.27+(1.0 if layer==2 else 0.0)*22.0*envelope(age/0.1))
 			s.rotation=f.angle()
 			s.z_index=3 if at.y>CENTER.y-95 else 1
 			var color := Color(0.69,0.76,1.0,power)
 			if layer==2:
-				color=Color(0.51,0.39,1.0,power*0.40*ease(age/0.08))
+				color=Color(0.51,0.39,1.0,power*0.40*envelope(age/0.08))
 			s.modulate=color
 	for i in range(4):
 		build_ribbon(i)
@@ -138,13 +138,13 @@ func sample() -> void:
 	queue_redraw()
 func ribbon_point(i:int,u:float) -> Vector2:
 	var a := float(i)*PI*0.5+t*(1.35 if i%2==0 else -1.1)+u*PI*1.55
-	var shrink := 1.0-0.73*ease((t-2.63)/0.50)
+	var shrink := 1.0-0.73*envelope((t-2.63)/0.50)
 	var r := (7.0+1.3*sin(u*PI)+float(i%2)*1.7)*shrink
 	var z := 25.0+float(i%2)*64.0+56.0*sin(u*PI)+14.0*sin(a*2.0)
 	return project(cos(a)*r,sin(a)*r,z)
 func build_ribbon(i:int) -> void:
 	var m := ribbons[i].material as ShaderMaterial
-	var power := ease((t-0.18)/0.6)*(1.0-ease((t-FINAL)/0.48))
+	var power := envelope((t-0.18)/0.6)*(1.0-envelope((t-FINAL)/0.48))
 	m.set_shader_parameter("clock",t)
 	m.set_shader_parameter("power",power)
 	ribbons[i].visible=power>0.01
@@ -178,7 +178,7 @@ func arc_points(radius:float,start:float,span:float,z:float=0.0) -> PackedVector
 func _draw() -> void:
 	draw_rect(Rect2(0,0,1280,720),Color("b2b7b2") if bright else Color("111a28"))
 	draw_texture_rect(STONE,Rect2(0,0,1280,720),false,Color(1,1,1,0.80 if bright else 0.54))
-	var k := ease(t/0.60)*(1.0-ease((t-3.6)/1.15))
+	var k := envelope(t/0.60)*(1.0-envelope((t-3.6)/1.15))
 	for ring in range(3):
 		var rad := 7.8+float(ring)*0.62
 		for i in range(12):
@@ -192,7 +192,7 @@ func _draw() -> void:
 				draw_line(b,c,Color(0.65,0.86,1.0,k*0.66),2.0,true)
 	var age := t-FINAL
 	if age>=0.0:
-		var strength := ease(age/0.1)*(1.0-ease((age-0.65)/1.1))
+		var strength := envelope(age/0.1)*(1.0-envelope((age-0.65)/1.1))
 		for i in range(12):
 			var a := float(i)*TAU/12.0+0.12*sin(float(i)*5.0)
 			var points := PackedVector2Array([CENTER])
@@ -210,18 +210,18 @@ func draw_front() -> void:
 		var a := t-launch(group*3)-0.38
 		if a>=0.0 and a<0.43:
 			var u := a/0.43
-			impact_frame(18+mini(5,int(u*6.0)),target(group*3),210.0,1.0-ease(u*0.9))
+			impact_frame(18+mini(5,int(u*6.0)),target(group*3),210.0,1.0-envelope(u*0.9))
 	var age := t-FINAL
 	if age>=0.0 and age<1.65:
 		var u := age/1.65
-		impact_frame(18+mini(5,int(age*9.0)),CENTER,490.0,1.0-ease((age-0.38)/0.95))
+		impact_frame(18+mini(5,int(age*9.0)),CENTER,490.0,1.0-envelope((age-0.38)/0.95))
 		# FX09–12: local fracture, ballistic stone silhouettes, dust and lingering motes.
 		for i in range(42):
 			var a := float(i)*2.399963
-			var radius := (30.0+float(i%8)*13.0)*ease(age/0.84)
+			var radius := (30.0+float(i%8)*13.0)*envelope(age/0.84)
 			var height := maxf(0.0,(100.0+float(i%5)*27.0)*age-165.0*age*age)
 			var pos := CENTER+Vector2(cos(a)*radius*2.0,sin(a)*radius)-Vector2(0,height)
-			var fade := 1.0-ease((age-0.45)/1.0)
+			var fade := 1.0-envelope((age-0.45)/1.0)
 			if i<16 and height>0.0:
 				var s := 3.0+float(i%4)*2.1
 				front.draw_colored_polygon(PackedVector2Array([pos+Vector2(-s,0),pos+Vector2(0,-s*0.7),pos+Vector2(s,0),pos+Vector2(0,s*0.5)]),Color(0.35,0.40,0.51,fade))
@@ -240,8 +240,8 @@ func _process(delta:float) -> void:
 	frames+=1
 	t=fposmod(float(frames)/60.0*speed if recording else t+delta*speed,CYCLE)
 	sample()
-	if recording and frames==450:
-		print("F10_REBUILD_DONE frames=450")
+	if recording and frames==600:
+		print("F10_REBUILD_DONE frames=600")
 func _input(event:InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
