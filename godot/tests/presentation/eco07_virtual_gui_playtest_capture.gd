@@ -366,12 +366,54 @@ func _fg_profile_bounds(panel: Control) -> bool:
         return _fail("FG05 actual profile must retain eight raster tabs")
     var manager := scroll.get_node_or_null("DiscipleEquipmentManager") as VBoxContainer
     if manager != null:
+        var grid := manager.get_node_or_null("FG09EquipmentSlots") as GridContainer
+        var slots: Array[String] = []
+        for raw in manager.get_children():
+            if str(raw.name).begins_with("EquipmentCurrent_"):
+                slots.append(str(raw.name).trim_prefix("EquipmentCurrent_"))
+        if not slots.is_empty():
+            if grid == null or grid.columns != 5 or grid.get_child_count() != slots.size():
+                return _fail("FG09 equipment slot grid does not represent every canonical slot")
+            for key in slots:
+                var card := grid.get_node_or_null("FG09GearSlot_"+key) as Button
+                if card == null or card.icon == null or card.tooltip_text.is_empty():
+                    return _fail("FG09 equipment slot icon/tooltip missing: "+key)
+                card.pressed.emit()
+                var controls := manager.get_node_or_null("EquipmentControls_"+key) as Control
+                if controls == null or not controls.is_visible_in_tree():
+                    return _fail("FG09 slot does not expose existing equipment actions: "+key)
+                for other_key in slots:
+                    if other_key == key:
+                        continue
+                    var other := manager.get_node_or_null("EquipmentControls_"+other_key) as Control
+                    if other != null and other.is_visible_in_tree():
+                        return _fail("FG09 multiple slot action rows visible")
+            var first := grid.get_node_or_null("FG09GearSlot_weapon") as Button
+            if first != null:
+                first.pressed.emit()
         var right := scroll.get_global_rect().end.x+1.0
+        if grid != null and grid.get_global_rect().end.x > right:
+            return _fail("FG09 gear grid horizontal overflow")
         for row in manager.get_children():
             if row is HBoxContainer:
                 for raw in row.get_children():
                     if raw is Control and raw.is_visible_in_tree() and raw.get_global_rect().end.x > right:
                         return _fail("FG04 equipment action horizontally clipped: "+str(raw.name))
+    else:
+        var reading := scroll.get_node_or_null("FG09ProfileReading") as VBoxContainer
+        var summary := scroll.find_child("FG09ProfileSummary",true,false) as Control
+        var original := scroll.find_child("DiscipleTabContentText",true,false) as Label
+        var toggle := scroll.find_child("FG09ProfileDetailToggle",true,false) as Button
+        if reading == null or summary == null or original == null or toggle == null or original.text.is_empty():
+            return _fail("FG09 compact profile or exact report missing")
+        toggle.set_pressed_no_signal(true)
+        toggle.toggled.emit(true)
+        if not original.is_visible_in_tree() or summary.is_visible_in_tree():
+            return _fail("FG09 full original profile unavailable")
+        toggle.set_pressed_no_signal(false)
+        toggle.toggled.emit(false)
+        if not summary.is_visible_in_tree() or original.is_visible_in_tree():
+            return _fail("FG09 summary did not restore")
     return true
 
 func _fg_warehouse_bounds(panel: Control) -> bool:
