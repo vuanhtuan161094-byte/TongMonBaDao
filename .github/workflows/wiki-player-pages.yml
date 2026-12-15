@@ -475,7 +475,9 @@ jobs:
       # browser marker gate fails; do not weaken that gate.
       - name: Imperial full-data visual capture (isolated QA only)
         if: ${{ !cancelled() && !inputs.publish && contains(github.event.head_commit.message, '[imperial-rich-ui]') }}
-        timeout-minutes: 8
+        # CI517 captured map/warehouse/eight tabs, then exhausted 420s at 480-actor density.
+        # Extend capture budget only; canonical admissions, strict errors and manifests remain mandatory.
+        timeout-minutes: 22
         shell: bash
         run: |
           set -euo pipefail
@@ -486,7 +488,7 @@ jobs:
           trap 'rm -rf "$DATA"' EXIT
           OUT="$RUNNER_TEMP/one-game-web-browser-proof/qa-full-data"
           mkdir -p "$OUT"
-          XDG_DATA_HOME="$DATA" TMB_UI_FULL_DATA=1 GODOT_BIN="$GODOT" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 420s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          XDG_DATA_HOME="$DATA" TMB_UI_FULL_DATA=1 GODOT_BIN="$GODOT" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 1200s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
           test -s "$OUT/qa_full_data_manifest.json"
 
       - name: Preserve main OneGame browser screenshots and metrics
