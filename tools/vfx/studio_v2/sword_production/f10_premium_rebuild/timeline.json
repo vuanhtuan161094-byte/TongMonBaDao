@@ -1,0 +1,29 @@
+{
+  "status": "RECONSTRUCTION_NOT_ORIGINAL",
+  "duration_s": 5,
+  "projection": "25:13",
+  "swords": 36,
+  "clusters": 12,
+  "swords_per_cluster": 3,
+  "sprites": 108,
+  "ribbon_meshes": 4,
+  "final_burst_s": 3.14,
+  "wave_start_s": [
+    1.04,
+    1.53,
+    2.02,
+    2.51
+  ],
+  "travel_s": 0.4,
+  "source_assets": [
+    {
+      "path": "source_art/vfx/sp01_a/jade-blade.png",
+      "blob": "783bb88d992c09df61011b7756c513bc2a26f450"
+    },
+    {
+      "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+      "blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68"
+    }
+  ],
+  "unknowns": "Original texture, exact color values, camera, motion and wave times unavailable; reconstructed timing and materials."
+}

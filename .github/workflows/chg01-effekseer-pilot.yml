@@ -3,12 +3,12 @@ on:
   workflow_dispatch:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
-    paths: ['.github/workflows/chg01-effekseer-pilot.yml', 'tools/vfx/studio_v2/sword_production/e01_normal_attack/**', 'tools/vfx/studio_v2/sword_production/jade_application/**', 'tools/vfx/studio_v2/sword_production/e01_energy_master/**']
+    paths: ['.github/workflows/chg01-effekseer-pilot.yml', 'tools/vfx/studio_v2/sword_production/e01_normal_attack/**', 'tools/vfx/studio_v2/sword_production/jade_application/**', 'tools/vfx/studio_v2/sword_production/e01_energy_master/**', 'tools/vfx/studio_v2/sword_production/f10_premium_rebuild/**']
 permissions:
   contents: read
 jobs:
   acquire:
-    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[E01-only]') && !contains(github.event.head_commit.message, '[E01-energy]'))
+    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[E01-only]') && !contains(github.event.head_commit.message, '[E01-energy]') && !contains(github.event.head_commit.message, '[F10-rebuild]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -34,7 +34,7 @@ jobs:
           if-no-files-found: error
 
   jade-f01:
-    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[E01-only]') && !contains(github.event.head_commit.message, '[E01-energy]'))
+    if: github.event_name != 'push' || (!contains(github.event.head_commit.message, '[E01-only]') && !contains(github.event.head_commit.message, '[E01-energy]') && !contains(github.event.head_commit.message, '[F10-rebuild]'))
     runs-on: ubuntu-24.04
     container: debian:13
     timeout-minutes: 30
@@ -141,3 +141,37 @@ jobs:
           path: e01-energy-evidence/
           retention-days: 14
           if-no-files-found: warn
+
+  f10-premium-rebuild:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[F10-rebuild]')
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 30
+    steps:
+      - name: Install real Godot render dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip bash xvfb xauth x11-xkb-utils libgl1 libopengl0 libglx-mesa0 libgl1-mesa-dri libgtk-3-0t64 libasound2t64 libicu76 libfontconfig1 libxrender1 libxi6 libxrandr2 libxcursor1 libxinerama1 libgomp1 libssl3t64 ffmpeg
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/vfx/studio_v2/sword_production/f10_premium_rebuild
+            source_art/vfx/sp01_a
+            godot/labs/combat_lab/sword_batch6_20261124
+            godot/labs/character_family/aschar_v9_batch1
+            godot/art/onegame_world_r2
+      - name: Install Godot 4.7.2
+        run: |
+          curl -fLsS --retry 2 https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          install -m 755 /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+      - name: Render F10 actual Godot fixture and export Web
+        shell: bash
+        run: LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" bash tools/vfx/studio_v2/sword_production/f10_premium_rebuild/render.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f10-premium-rebuild-${{ github.sha }}
+          path: f10-rebuild-evidence/
+          retention-days: 30
+          if-no-files-found: error

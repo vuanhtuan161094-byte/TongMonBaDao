@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://f10_composite.gd" id="1"]
+[node name="F10PremiumRebuild" type="Node2D"]
+script = ExtResource("1")
