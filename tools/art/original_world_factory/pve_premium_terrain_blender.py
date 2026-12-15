@@ -1,4 +1,4 @@
-"""Bake the exact authored PXT mesh/material with the original 25:13 camera. Art only."""
+"""Bake the exact authored classic open field with original 25:13 camera. Art only."""
 import sys,json,math,hashlib
 from pathlib import Path
 import bpy
@@ -53,10 +53,10 @@ shader=n.new("ShaderNodeMixShader");shader.inputs[0].default_value=.28;l.new(dif
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import pve_premium_terrain_landmarks as landscape
 receipt=landscape.decorate(rec,data,tex.image)
-s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=32;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.035;s.cycles.max_bounces=4;s.cycles.use_denoising=False
+s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=24;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.04;s.cycles.max_bounces=3;s.cycles.use_denoising=False
 s.render.threads_mode="FIXED";s.render.threads=2;s.render.resolution_x=W*2;s.render.resolution_y=H*2;s.render.resolution_percentage=100
 s.render.image_settings.file_format="PNG";s.render.image_settings.color_mode="RGB";s.render.film_transparent=False
-s.view_settings.view_transform="Standard";s.view_settings.exposure=-.12
+s.view_settings.view_transform="Standard";s.view_settings.exposure=.04
 s.world=bpy.data.worlds.new("Soft sky");s.world.use_nodes=True;s.world.node_tree.nodes["Background"].inputs["Color"].default_value=(.83,.89,.93,1);s.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.43
 light=bpy.data.lights.new("Soft directional daylight","SUN");light.energy=1.85;light.angle=math.radians(10);light.color=(1,.94,.84)
 lamp=bpy.data.objects.new("Soft directional daylight",light);s.collection.objects.link(lamp);lamp.rotation_euler=(-Vector((-.61,-.31,.733))).to_track_quat("-Z","Y").to_euler()

@@ -1,4 +1,4 @@
-"""PXT02 original scenery author. Editable Blender geometry, baked art only.
+"""PXT03 original classic-world scenery author. Editable Blender geometry, baked art only.
 Uses the existing UWL original geometry functions. Never imports their command-line execution.
 """
 import ast, hashlib, math, random
@@ -47,8 +47,11 @@ def decorate(rec,data,pigment):
     def safe(u,v,distance=35):
         if not(20<u<W-20 and 30<v<H+70):return False
         d=DESIGNS[r];pd,_=path_field(np.array(u),np.array(v),d["path"])
-        cx,cy,rx,ry,_=d["clear"]
-        if pd<distance or ((u-cx)/rx)**2+((v-cy)/ry)**2<1.05:return False
+        if pd<distance:return False
+        bd,_=path_field(np.array(u),np.array(v),d["branch"])
+        if bd<distance*.65:return False
+        for cx,cy,rx,ry,_ in (d["clear"],d["extra"]):
+            if ((u-cx)/(rx+25))**2+((v-cy)/(ry+20))**2<1.0:return False
         if any(math.hypot(u-a,v-b)<radius*.77 for _,a,b,radius in SCENIC[r]):return False
         if r==3 and (sample(bed,u,v)<.52 or path_field(np.array(u),np.array(v),FALL)[0]<22):return False
         if r==1 and path_field(np.array(u),np.array(v),BROOK)[0]<20:return False
@@ -75,24 +78,24 @@ def decorate(rec,data,pigment):
     mat("pxt_flower_dark",(.53,.13,.20),.80,0,.12)
     mat("pxt_flower_light",(.85,.43,.48),.76,0,.13)
     mat("pxt_lotus_light",(.91,.68,.68),.74,0,.09)
-    # One batched set of embedded rock masses per realm. All vertices in terrain coordinates.
+    # Static scenery only at the outer border; no embedded rock masses on
+    # sloping playfields. The independent UWL rocks and trees provide depth.
     rock=Batch();groundcover=Batch();candidates=[]
-    for _ in range(3600):
-        u=rng.uniform(30,W-30);v=rng.uniform(50,H+35)
-        if not safe(u,v,DESIGNS[r]["width"]*.80):continue
-        z=float(sample(bed,u,v))
-        # Camera-facing escarpments and their foot; actual local relief controls height.
-        h0=float(sample(bed,u,v-28));h1=float(sample(bed,u,v+28))
-        du=float(sample(bed,u+22,v)-sample(bed,u-22,v))
-        delta=max(abs(h0-h1),abs(du))
-        if delta<(.49 if r==2 else .34):continue
-        if any(math.hypot(u-a,v-b)<45 for a,b in candidates):continue
-        candidates.append((u,v))
-        if len(candidates)>= (68 if r==2 else 48):break
+    anchors={1:[(165,235),(1345,240),(1370,885)],
+             2:[(145,225),(535,140),(1350,245),(1410,820)],
+             3:[(140,200),(1380,220),(1420,900)]}[r]
+    for cx,cy in anchors:
+        accepted=0
+        for _ in range(90):
+            if accepted>= (8 if r==2 else 4):break
+            u=cx+rng.uniform(-92,92);v=cy+rng.uniform(-62,62)
+            if not safe(u,v,DESIGNS[r]["width"]*.96):continue
+            if any(math.hypot(u-a,v-b)<36 for a,b in candidates):continue
+            candidates.append((u,v));accepted+=1
     for j,(u,v) in enumerate(candidates):
         pos=xyz(u,v);nring=10;r0=rng.uniform(.42,1.1)*(1.22 if r==2 else 1)
-        e=rng.uniform(.52,.91);h=rng.uniform(.72,2.25)*(1.22 if r==2 else 1)
-        angle=rng.uniform(0,TAU);base_z=pos.z-.38
+        e=rng.uniform(.52,.91);h=rng.uniform(.48,1.45)*(1.28 if r==2 else 1)
+        angle=rng.uniform(0,TAU);base_z=pos.z-.13
         # Embed the foot into relief; alternate ribs make cliffs visibly split and weathered.
         ring=[rng.uniform(.79,1.23) for _ in range(nring)];verts=[]
         for k,f in enumerate((0,.12,.34,.44,.66,.80,1.0)):
@@ -106,8 +109,8 @@ def decorate(rec,data,pigment):
             a=rng.uniform(0,TAU);q=r0*rng.uniform(.78,1.24);x=pos.x+q*math.cos(a);y=pos.y+q*e*math.sin(a);z=ground(x,y)+.022
             l0=rng.uniform(.12,.32);t=rng.uniform(0,TAU)
             groundcover.blade((x,y,z),(l0*math.cos(t),l0*math.sin(t),l0*.60),.026,"pxt_sun_grass" if k%3 else "pxt_dark_grass")
-    rock.finish("PXT embedded sculpted cliff buttresses",False)
-    receipts.append(dict(id="embedded_cliff_buttresses",count=len(candidates),art_only=True))
+    rock.finish("PXT classic peripheral stone clusters",False)
+    receipts.append(dict(id="peripheral_stone_clusters",count=len(candidates),art_only=True))
 
     # Ground ecology follows slope and route edge; batched meshes do not enlarge the runtime atlas.
     tufts=0;flowers=0
@@ -131,7 +134,7 @@ def decorate(rec,data,pigment):
                 a1=j*TAU/5
                 groundcover.blade((x,y,z+.17),(.075*math.cos(a1),.075*math.sin(a1),.035),.031,"pxt_bloom" if r!=2 else "pxt_violet")
             flowers+=1
-        if tufts>=1350:break
+        if tufts>=850:break
     groundcover.finish("PXT terrain anchored grass ferns and flowering groundcover")
     receipts.append(dict(id="groundcover_ecology",tufts=tufts,flowers=flowers,art_only=True))
 
@@ -149,9 +152,9 @@ def decorate(rec,data,pigment):
         for x in (-.55,.55):g["lantern"](x,-.61,1.71)
         p["monument"](0,.24,.91,rng)
     def gate():
-        slab("buried gate foundation",(0,0,-.24),3.7,2.44,.44,rng)
-        for j in range(4):
-            slab("wide ruined gate stair",(0,-1.36-j*.30,.12-j*.105),2.55+j*.13,.35,.16,rng)
+        slab("low gate foundation",(0,0,-.06),3.7,2.44,.20,rng)
+        for j in range(2):
+            slab("low wide threshold",(0,-1.23-j*.29,.06-j*.06),2.55+j*.10,.34,.11,rng)
         p["monument"](-1.18,.1,2.48,rng);p["monument"](1.18,.1,1.95,rng,True)
         slab("fallen carved crossbeam",(.28,.65,.28),2.9,.48,.37,rng,"stonework",.34)
         # Frayed red silk fixed to the ruins: static scenic geometry only.
@@ -196,28 +199,33 @@ def decorate(rec,data,pigment):
         for x in (-.96,.96):
             slab("stone lantern base",(x,-.75,.10),.38,.38,.18,rng)
             g["lantern"](x,-.75,.62)
-    # Region-specific anchors: all use editable original source; static placement only.
+    def stone_lantern():
+        slab("stone lantern foot",(0,0,0),.46,.46,.10,rng)
+        slab("stone lantern stem",(0,0,.10),.22,.22,.47,rng,"stonework")
+        slab("stone lantern body",(0,0,.57),.40,.40,.28,rng,"stonework")
+        for x,y in [(-.201,0),(.201,0),(0,-.201),(0,.201)]:
+            cube("dark lamp opening",(x,y,.70),(.022,.13,.13) if x else (.13,.022,.13),"crevice",.002)
+        slab("stone lantern cap",(0,0,.85),.60,.60,.12,rng,"slate")
+        g["sphere"]("rounded stone finial",(0,0,1.01),.075,"stonework")
+    # Characteristic side landmarks leave central training surfaces unobstructed.
     if r==1:
-        place("R01_bamboo_sanctuary",797,534,shrine,1.25,.13)
-        place("R01_covered_brook_bridge",320,485,lambda:g["build_world"]("rain_bridge"),.57,math.pi/4,z=float(sample(bed,320,485))+.28)
-        place("R01_plum_boulder_shrine",1130,445,lambda:(p["monument"](0,0,1.55,rng),blossom_tree()),1.05,.20)
-        # Few tall bamboo landmarks with real cast shadows; the remaining groves retain atlas depth.
-        for i,(u,v,s) in enumerate([(185,295,1.10),(537,328,1.12),(1255,282,1.20),(1160,888,1.02),(370,930,.98)]):
-            if safe(u,v):place("R01_bamboo_canopy_"+str(i),u,v,lambda:p["bamboo"](0,0,15,3.95,rng),s,rng.uniform(-.5,.5))
+        place("R01_bamboo_sanctuary",850,410,shrine,1.14,.13)
+        place("R01_covered_brook_bridge",345,595,lambda:g["build_world"]("rain_bridge"),.60,math.pi/4,z=.64)
+        place("R01_plum_boulder_shrine",1155,350,lambda:(p["monument"](0,0,1.35,rng),blossom_tree()),1.02,.20)
+        for i,(u,v) in enumerate([(786,430),(914,430),(480,520)]):
+            place("R01_stone_lantern_"+str(i),u,v,stone_lantern,.73,.15)
     elif r==2:
-        place("R02_celestial_ruin_gate",930,525,gate,1.27,.05)
-        place("R02_cloudwatch_pagoda",1070,253,lambda:g["build_world"]("cloudwatch_pagoda"),.72,.09)
-        # Actual stairs follow the relief's path grade, not a flat repeated stair sticker.
-        for i in range(12):
-            u=505+i*12;v=753-i*5
-            pos=xyz(u,v);o=slab("R02 embedded stair tread",(pos.x,pos.y,pos.z-.035),1.50,.55,.13,rng,"stonework",-.12)
-        for i,(u,v,s) in enumerate([(192,329,1.18),(624,290,1.18),(1240,327,1.29),(1350,800,1.17),(446,946,1.14)]):
-            if safe(u,v):place("R02_gnarled_pine_"+str(i),u,v,lambda:p["pine"](0,0,3.95,rng),s,rng.uniform(-.6,.6))
+        place("R02_celestial_ruin_gate",1010,390,gate,1.10,.05)
+        place("R02_cloudwatch_pagoda",1180,230,lambda:g["build_world"]("cloudwatch_pagoda"),.66,.09)
+        place("R02_old_sword_court",420,305,lambda:g["build_world"]("sword_trial_court"),.81,.08)
+        for i,(u,v) in enumerate([(555,438),(955,425),(535,700),(990,680)]):
+            place("R02_stone_lantern_"+str(i),u,v,stone_lantern,.87,.12)
     else:
-        place("R03_waterside_moon_gate",1105,680,moon_gate,1.20,.10)
-        place("R03_blossoming_islet",745,548,blossom_tree,1.13,.23,z=float(sample(top,745,548)))
-        for i,(u,v) in enumerate([(320,335),(1160,345),(1210,550)]):
-            if safe(u,v):place("R03_wetland_blossom_"+str(i),u,v,blossom_tree,.82,rng.uniform(-.6,.6))
+        place("R03_waterside_moon_gate",850,405,moon_gate,1.13,.10)
+        place("R03_blossoming_islet",485,330,blossom_tree,1.06,.23,z=float(sample(top,485,330)))
+        place("R03_bank_shrine",245,535,shrine,.78,-.15)
+        for i,(u,v) in enumerate([(777,430),(928,439),(306,515)]):
+            place("R03_stone_lantern_"+str(i),u,v,stone_lantern,.73,.10)
     # Water is actual connected mesh with shallow/deep pigment and subtle highlights.
     def water_material(name,flow=False):
         m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;n.clear()
@@ -255,15 +263,15 @@ def decorate(rec,data,pigment):
                 a=j*9+i;faces.append((a,a+9,a+10,a+1))
         water_mesh(label,vs,faces,uvs,water_material(label,True))
         receipts.append(dict(id=label,vertices=len(vs),art_only=True))
-    if r==1:ribbon("R01 connected spring brook",BROOK,13)
+    if r==1:ribbon("R01 shallow woodland brook",BROOK,12)
     if r==3:
         # Upward single water plane intersects the real basin: no artificial white outline.
         z=.451;coords=[(X0,Y0),(X0+(NX-1)*STEP,Y0),(X0+(NX-1)*STEP,Y0+(NY-1)*STEP),(X0,Y0+(NY-1)*STEP)]
         water_mesh("R03 continuous jade basin water",[tuple(xyz(u,v,z)) for u,v in coords],[(0,3,2,1)],[texuv(u,v) for u,v in coords],water_material("R03 shallow depth jade water"))
-        ribbon("R03 connected descending cascade",FALL,19)
+        ribbon("R03 short shallow feeder creek",FALL,10)
         # Lotus geometry, leaf veins and clustered flowers float on the actual lake surface.
         leaves=Batch();blooms=Batch();count=0
-        for cx,cy in [(352,455),(570,600),(900,445),(1160,560),(735,610)]:
+        for cx,cy in [(275,275),(350,394),(535,260),(611,315),(445,240)]:
             for j in range(38):
                 u=cx+rng.uniform(-50,50);v=cy+rng.uniform(-35,35)
                 if float(sample(bed,u,v))>.40:continue
@@ -279,8 +287,8 @@ def decorate(rec,data,pigment):
         receipts.append(dict(id="R03_lotus_colonies",leaves=count,art_only=True))
         # Foam near the plunge, sparse broken surface rings and white water crests.
         foam=Batch();pos=xyz(FALL[-1][0],FALL[-1][1],.482)
-        for j in range(180):
-            a=rng.uniform(0,TAU);rad=rng.uniform(.05,.95);p0=pos+Vector((rad*math.cos(a),rad*math.sin(a),rng.uniform(0,.01)))
+        for j in range(45):
+            a=rng.uniform(0,TAU);rad=rng.uniform(.05,.42);p0=pos+Vector((rad*math.cos(a),rad*math.sin(a),rng.uniform(0,.01)))
             l0=rng.uniform(.035,.14);foam.blade(p0,(l0*math.cos(a),l0*math.sin(a),.006),.026,"foam")
         foam.finish("R03 broken plunge foam",False)
 
@@ -288,6 +296,6 @@ def decorate(rec,data,pigment):
     # Retain the original source's robust evaluated-mesh sanitation, including
     # roof bevels and all authored foliage. No new runtime mesh consumer.
     g["sanitize_render_geometry"](objects)
-    return dict(realm=r,art_revision="PXT02_TOTAL_PREMIUM_LANDSCAPE",physical_activation=False,
+    return dict(realm=r,art_revision="PXT03_CLASSIC_HYBRID_WORLD",physical_activation=False,
                 mesh_objects=len(objects),vertices=sum(len(o.data.vertices) for o in objects),
                 faces=sum(len(o.data.polygons) for o in objects),features=receipts)

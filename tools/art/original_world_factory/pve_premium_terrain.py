@@ -1,4 +1,4 @@
-"""PXT01: independent art relief, UV material and Premium UWL composition. No gameplay coordinates."""
+"""PXT03 Classic Hybrid World: level training fields, original baked scenery and reusable UWL sprites. Art only."""
 import argparse, hashlib, io, json, math, shutil, zipfile
 from pathlib import Path
 import numpy as np
@@ -6,42 +6,57 @@ from PIL import Image, ImageDraw, ImageFilter
 
 W,H=1536,1024
 X0,Y0=-192,-320
-STEP=8
-NX,NY=241,265
+STEP=16
+NX,NY=121,133
 K=math.sqrt(50**2-26**2)*math.sqrt(2)/2
-FALL=[(1120,220,2.85),(1090,275,2.18),(1060,330,1.40),(1034,392,.46),(1025,470,.45)]
+FALL=[(410,70,.66),(421,124,.63),(437,171,.55),(445,221,.45),(451,260,.45)]
 REG_SHA='c8b4f3fa8f79bcaf3476424756debbe7c58226a7cb49a4e419f8c7c4a4198aad'
 BASE_SHA='c52a57ed1e5448dd97ec580664c77bc5cee075ebd72f1649635fc494a7287d26'
+# Low relief is intentionally NOT terrain collision or a gameplay route. Both primary and
+# secondary open fields remain unoccupied by tall scenery. All positions are art-study UV.
 DESIGNS={
-1:dict(path=[(20,1000,0.65),(270,819,.95),(470,740,1.3),(686,632,1.7),(890,632,1.85),(1100,545,2.30),(1310,440,2.85),(1610,380,3.0)],width=100,clear=(740,635,155,104,1.75),focus=(755,482),
-  hills=[(200,380,260,245,3.4,.23),(695,225,400,215,2.65,.29),(1270,250,290,200,4.3,.23),(1350,930,340,245,2.5,.32),(140,1070,250,195,1.8,.35)],
-  clusters=[(260,395,230,180,15,['bamboo_grove','bamboo_screen','moss_rock']),(680,305,230,160,13,['bamboo_grove','bamboo_screen','fern_bank']),(1130,330,250,145,12,['bamboo_grove','moss_rock','fern_bank']),(260,630,190,155,12,['bamboo_screen','bamboo_grove','fern_bank']),(470,905,200,140,10,['bamboo_screen','fern_bank','moss_rock']),(1140,812,240,150,14,['bamboo_grove','bamboo_screen','fern_bank','moss_rock']),(1430,660,120,180,9,['bamboo_grove','moss_rock'])],
-  fixed=[('ancient_stela',790,532,1.15,0),('moss_rock',854,547,1.0,0),('fern_bank',748,557,.9,0),('bamboo_grove',590,489,1.05,0),('wooden_trail',453,749,.88,0),('wooden_trail',523,716,.88,0)]),
-2:dict(path=[(10,1040,.8),(230,875,1.25),(420,826,1.8),(570,707,2.8),(720,655,3.4),(910,592,4.1),(1080,480,4.9),(1290,420,5.4),(1600,375,5.7)],width=91,clear=(920,596,145,94,4.15),focus=(883,435),
-  hills=[(180,290,320,240,6.4,.16),(570,210,300,250,6.8,.14),(1135,210,380,240,7.2,.16),(1430,810,270,230,5.3,.18),(145,1000,280,160,2.3,.23),(675,1030,325,215,3.8,.20)],
-  clusters=[(170,365,190,170,11,['scholar_crag','cliff_face','mist_pine']),(530,310,230,160,12,['mist_pine','scholar_crag','cliff_face','mountain_fern']),(1010,310,220,160,11,['mist_pine','scholar_crag','cliff_face']),(260,610,155,145,9,['scholar_crag','cliff_face','mountain_fern']),(540,950,210,130,10,['cliff_face','mist_pine','mountain_fern']),(1290,740,215,170,12,['scholar_crag','mist_pine','cliff_face','mountain_fern'])],
-  fixed=[('broken_gate',930,525,1.18,0),('stone_steps',565,711,.8,0),('stone_steps',625,685,.8,0),('scholar_crag',1010,541,1.05,0),('mist_pine',805,499,.99,0),('mountain_fern',965,565,.84,0)]),
-3:dict(path=[(5,900,1.3),(230,770,1.15),(430,712,1.16),(650,765,1.25),(860,806,1.35),(1070,731,1.5),(1290,660,1.45),(1580,630,1.5)],width=105,clear=(730,768,150,95,1.3),focus=(1040,405),
-  hills=[(190,270,250,205,2.1,.30),(1170,200,350,210,2.8,.27),(1470,1030,280,220,2.0,.27),(250,1120,330,170,1.4,.35)],
-  clusters=[(230,355,170,150,11,['reed_bed','wet_boulder','fallen_tree']),(1120,345,210,150,12,['reed_bed','wet_boulder']),(130,590,140,110,9,['reed_bed','wet_boulder']),(370,950,180,130,10,['reed_bed','wet_boulder','fallen_tree']),(1000,1010,210,155,12,['reed_bed','wet_boulder']),(1430,840,160,145,11,['reed_bed','wet_boulder'])],
-  fixed=[('wet_boulder',1134,283,1.12,0),('wet_boulder',1048,261,.99,0),('wet_boulder',1098,372,.83,0),('waterside_stela',1105,680,1.04,0),('fallen_tree',451,598,1.08,0)])}
-
-# PXT02 scenic compositions. Reserved scenery is visual only, not a blocked or walkable map.
-BROOK=[(245,310,3.18),(272,371,2.55),(292,425,1.48),(320,485,.90),(356,552,.58),(382,618,.53)]
+1:dict(path=[(-90,790,.68),(195,680,.68),(395,595,.68),(690,565,.68),(965,565,.68),(1200,475,.68),(1610,330,.68)],
+ width=68,clear=(695,565,224,143,.68),extra=(1080,755,176,94,.68),
+ branch=[(690,565,.68),(735,460,.68),(790,320,.68),(910,120,.68)],
+ focus=(790,460),
+ clusters=[(145,265,128,122,9,['bamboo_grove','bamboo_screen','fern_bank']),
+ (510,245,160,115,11,['bamboo_grove','bamboo_screen','moss_rock','fern_bank']),
+ (1070,200,180,95,10,['bamboo_grove','bamboo_screen','fern_bank']),
+ (1340,320,120,140,10,['bamboo_grove','moss_rock','fern_bank']),
+ (130,890,110,94,8,['bamboo_screen','fern_bank','moss_rock']),
+ (510,925,170,90,11,['bamboo_grove','bamboo_screen','fern_bank']),
+ (1375,865,110,138,9,['bamboo_grove','moss_rock','fern_bank']),
+ (245,465,75,100,5,['bamboo_screen','fern_bank','moss_rock'])],
+ fixed=[('ancient_stela',950,645,.85,0),('fern_bank',920,659,.72,0),('moss_rock',484,445,.91,0),('bamboo_screen',1125,335,.86,0)]),
+2:dict(path=[(-80,810,.70),(240,670,.70),(450,590,.70),(760,550,.70),(1070,558,.70),(1300,450,.70),(1610,360,.70)],
+ width=75,clear=(755,555,249,151,.70),extra=(360,798,158,97,.70),
+ branch=[(1040,558,.70),(1045,455,.70),(1040,320,.70),(1170,200,.70)],
+ focus=(880,477),
+ clusters=[(140,250,133,120,9,['scholar_crag','cliff_face','mist_pine','mountain_fern']),
+ (520,170,160,95,9,['mist_pine','cliff_face','mountain_fern']),
+ (1350,230,120,110,9,['cliff_face','mist_pine','scholar_crag']),
+ (140,485,110,125,7,['scholar_crag','mist_pine','mountain_fern']),
+ (140,965,120,100,7,['mist_pine','cliff_face','mountain_fern']),
+ (650,930,190,90,10,['mist_pine','mountain_fern','cliff_face']),
+ (1325,780,135,145,10,['scholar_crag','mist_pine','cliff_face','mountain_fern'])],
+ fixed=[('mist_pine',925,725,.90,0),('mountain_fern',876,735,.75,0),('broken_gate',1175,670,.83,1),('mountain_fern',1230,690,.82,0)]),
+3:dict(path=[(-90,820,.68),(225,720,.68),(445,632,.68),(765,625,.68),(1030,585,.68),(1255,480,.68),(1610,440,.68)],
+ width=69,clear=(780,625,225,143,.68),extra=(1110,805,170,93,.68),
+ branch=[(1030,585,.68),(936,477,.68),(850,350,.68),(950,180,.68)],
+ focus=(735,453),
+ clusters=[(140,260,110,110,8,['reed_bed','wet_boulder','fallen_tree']),
+ (1050,195,170,100,10,['reed_bed','wet_boulder']),
+ (1350,290,125,145,9,['reed_bed','wet_boulder','fallen_tree']),
+ (140,925,120,100,8,['reed_bed','wet_boulder','fallen_tree']),
+ (620,925,175,105,10,['reed_bed','wet_boulder','fallen_tree']),
+ (1350,900,120,110,8,['reed_bed','wet_boulder']),
+ (210,520,90,73,6,['reed_bed','wet_boulder'])],
+ fixed=[('waterside_stela',1000,728,.83,0),('wet_boulder',955,725,.75,0),('fallen_tree',1140,340,.89,0),('wet_boulder',657,440,.78,0)])}
+BROOK=[(240,100,.61),(250,260,.61),(275,410,.60),(320,510,.60),(345,595,.60),(326,690,.60),(300,835,.60),(230,1100,.60)]
 SCENIC={
-1:[("truc_teahouse",797,534,105),("mist_brook_bridge",320,485,70),("old_bamboo_shrine",1130,445,90)],
-2:[("celestial_gate",930,525,115),("cloudwatch_spire",1070,253,95),("ancient_stair",565,711,75)],
-3:[("lotus_moon_gate",1105,680,105),("blossom_islet",745,548,67),("jade_falls",1090,300,70)]}
-# Retain exactly the same 33 original library IDs. Large scenic landmarks are baked into
-# relief instead of being piled on as repeated sprites. Keep depth objects separately.
-DESIGNS[1]["fixed"]=[q for q in DESIGNS[1]["fixed"] if q[0] not in ("ancient_stela","wooden_trail")]
-DESIGNS[2]["fixed"]=[q for q in DESIGNS[2]["fixed"] if q[0] not in ("broken_gate","stone_steps")]
-DESIGNS[3]["fixed"]=[q for q in DESIGNS[3]["fixed"] if q[0]!="waterside_stela"]
-DESIGNS[1]["focus"]=(790,438)
-DESIGNS[2]["focus"]=(925,384)
-DESIGNS[3]["focus"]=(1025,452)
-for r in (1,2,3):
-    DESIGNS[r]["clusters"]=[(x,y,rx,ry,round(n*1.22),k) for x,y,rx,ry,n,k in DESIGNS[r]["clusters"]]
+1:[("truc_teahouse",850,410,97),("mist_brook_bridge",345,595,86),("old_bamboo_shrine",1155,350,80)],
+2:[("celestial_gate",1010,390,112),("cloudwatch_spire",1180,230,98),("sword_court",420,305,108)],
+3:[("lotus_moon_gate",850,405,96),("blossom_islet",485,330,57),("jade_bank_shrine",245,535,82)]}
 def sha(data):return hashlib.sha256(data).hexdigest()
 def dump(path,obj):path.write_text(json.dumps(obj,indent=2,ensure_ascii=False),encoding='utf8')
 def smooth(x):
@@ -54,41 +69,42 @@ def path_field(u,v,points):
     return np.sqrt(d2),grade
 
 def profile(r,u,v):
-    d=DESIGNS[r];height=np.zeros(np.broadcast_shapes(u.shape,v.shape))+(.62 if r<3 else 1.15)
-    grain=np.sin(u*.034+np.sin(v*.022))*np.cos(v*.027+np.cos(u*.018))
-    hill_sum=np.zeros_like(height);hill_max=np.zeros_like(height)
-    for i,(cx,cy,rx,ry,h,edge) in enumerate(d['hills']):
-        q=np.sqrt(((u-cx)/rx)**2+((v-cy)/ry)**2)+.045*grain+.045*np.sin(u*.021+v*.013+i)
-        shelf=smooth((1.15-q)/edge);shoulder=smooth((1.48-q)/.75)
-        ridge=h*(.64*shelf+.36*shoulder);hill_sum+=ridge;hill_max=np.maximum(hill_max,ridge)
-    height+=hill_max+.22*(hill_sum-hill_max)
-    height+=(.12 if r==1 else .17 if r==2 else .08)*grain+.07*np.sin(u*.013-v*.014)
-    dist,grade=path_field(u,v,d['path']);cx,cy,rx,ry,z=d['clear'];c=np.sqrt(((u-cx)/rx)**2+((v-cy)/ry)**2)
-    if r==3:
-        # Water cut from the actual relief, not an ellipse sprite. Connected irregular basins.
-        q1=np.sqrt(((u-535)/265)**2+((v-484)/155)**2)+.11*grain+.09*np.sin(u*.018+v*.014)
-        q2=np.sqrt(((u-1025)/238)**2+((v-524)/176)**2)+.09*grain+.08*np.sin(u*.025-v*.012)
-        channel,_=path_field(u,v,[(510,480,0),(710,545,0),(845,491,0),(1040,520,0)])
-        q=np.minimum(np.minimum(q1,q2),channel/66)
-        bed=smooth((1.13-q)/.32)
-        height=height*(1-bed)+(-.60+.10*grain)*bed
-        island=np.exp(-(((u-745)/76)**2+((v-548)/44)**2)*1.75)
-        height+=1.52*island
-        # Sculpt an actual continuous descending watercourse into the relief.
-        fd,fg=path_field(u,v,FALL);carve=smooth((42-fd)/31)
-        height=height*(1-carve)+fg*carve
+    d=DESIGNS[r]
+    base=.70 if r==2 else .68
+    # No ridge stacks, terrace grades, elevation steps, steep playable slopes or cliff mesh.
+    grain=np.sin(u*.022+np.sin(v*.016))*np.cos(v*.019+np.cos(u*.014))
+    border=np.maximum.reduce([np.broadcast_to(smooth((170-u)/170),np.broadcast_shapes(u.shape,v.shape)),
+                               np.broadcast_to(smooth((u-(W-170))/170),np.broadcast_shapes(u.shape,v.shape)),
+                               np.broadcast_to(smooth((155-v)/155),np.broadcast_shapes(u.shape,v.shape)),
+                               np.broadcast_to(smooth((v-(H-115))/115),np.broadcast_shapes(u.shape,v.shape))])
+    height=base+.028*grain+.18*border
+    dist,_=path_field(u,v,d['path'])
+    bd,_=path_field(u,v,d['branch'])
+    route=np.maximum(smooth((d['width']*1.15-dist)/(d['width']*.68)),
+                     smooth((d['width']*.60-bd)/(d['width']*.40))*.88)
+    for cx,cy,rx,ry,z in (d['clear'],d['extra']):
+        q=np.sqrt(((u-cx)/rx)**2+((v-cy)/ry)**2)
+        clear=smooth((1.10-q)/.42)
+        route=np.maximum(route,clear*.76)
+        height=height*(1-clear)+z*clear
+    height=height*(1-route)+base*route
     if r==1:
         bd,bg=path_field(u,v,BROOK)
-        carve=smooth((39-bd)/26)
-        height=height*(1-carve)+(bg-.09)*carve
-    route=smooth((d['width']*1.12-dist)/(d['width']*.73))
-    if r==2:
-        stair=smooth((u-435)/40)*smooth((755-u)/40)
-        grade=grade*(1-stair)+np.round(grade/.18)*.18*stair
-    clear=smooth((1.18-c)/.43)
-    height=height*(1-route)+grade*route
-    height=height*(1-clear)+z*clear
-    return height, np.maximum(route,clear*.86), dist
+        carve=smooth((27-bd)/15)
+        height=height*(1-carve)+(bg-.095)*carve
+    if r==3:
+        # One compact shallow pond at the upper side of the field; the open lower
+        # shore stays essentially level. No large water body dividing the map.
+        q1=np.sqrt(((u-390)/224)**2+((v-315)/135)**2)+.075*grain+.05*np.sin(u*.018+v*.014)
+        q2=np.sqrt(((u-565)/133)**2+((v-280)/98)**2)+.06*grain
+        basin=smooth((1.12-np.minimum(q1,q2))/.28)
+        height=height*(1-basin)+(-.30+.045*grain)*basin
+        island=smooth((1.12-np.sqrt(((u-485)/54)**2+((v-330)/34)**2))/.42)
+        height=height*(1-island)+.72*island
+        fd,fg=path_field(u,v,FALL)
+        carve=smooth((24-fd)/14)
+        height=height*(1-carve)+np.minimum(height,fg-.035)*carve
+    return height,route,dist
 
 def noise_field(width,height,cells,seed):
     rng=np.random.default_rng(seed);v=rng.integers(0,256,(max(3,round(cells*height/width)),cells),dtype=np.uint8)
@@ -97,15 +113,9 @@ def noise_field(width,height,cells,seed):
 def grid(r):
     u=X0+np.arange(NX)*STEP;v=Y0+np.arange(NY)*STEP
     a,b=np.meshgrid(u,v);bed,path,dist=profile(r,a,b)
-    du=np.gradient(bed,STEP,axis=1);dv=np.gradient(bed,STEP,axis=0)
-    slope=np.hypot(25*du,13*dv)*math.sqrt(2)
-    # Several independent erosion wavelengths with broken ledges, not periodic stripe ridges.
-    n0=noise_field(NX,NY,24,810+r);n1=noise_field(NX,NY,61,910+r);n2=noise_field(NX,NY,111,1210+r)
-    fracture=(n0-.5)*(.92 if r==2 else .62)+(n1-.5)*.43+(n2-.5)*.18
-    edge=smooth((slope-.20)/.83)*(1-path*.97)
-    ledge=np.floor((bed+(n0-.5)*.62)/.34)*.34-bed
-    bed+=(fracture+ledge*.32)*edge
     top=np.maximum(bed,.45) if r==3 else bed
+    # This is a deliberately bounded source, not a high-relief heightmap.
+    assert float(top.max())<.95 and float(top.min())>.43
     return bed.astype('float32'),top.astype('float32'),path.astype('float32')
 
 def sample(a,u,v):
@@ -135,7 +145,8 @@ def pigment(r,bed,top,path,lib):
     z=sample(top,a,b);h=sample(bed,a,b);route=sample(path,a,b)
     du=np.gradient(top,STEP,axis=1);dv=np.gradient(top,STEP,axis=0)
     slope=np.hypot(25*(sample(du,a,b)+0*route),13*sample(dv,a,b))*math.sqrt(2)
-    rock=smooth((slope-(.43 if r==1 else .27 if r==2 else .47))/(1.05 if r<3 else .87))*(1-route*.93)
+    rock=smooth((slope-.14)/.46)*(1-route*.93)
+    if r==2:rock=np.maximum(rock,smooth((.55-noise_field(width,height,12,982))/ .36)*.33*(1-route))
     n1=noise_field(width,height,32,2420+r);n2=noise_field(width,height,92,2650+r);n3=noise_field(width,height,250,2780+r)
     # Weathered discontinuous rock faces rather than uniform contour stripes.
     # Discontinuous mineral seams and weathered chipped stone, driven by independent fields.
@@ -145,7 +156,7 @@ def pigment(r,bed,top,path,lib):
     detail=tile[(np.arange(height)*2)%1024][:,(np.arange(width)*2)%1024,:]
     detail=(detail-detail.mean(axis=(0,1)))*1.08
     detail+=((n2-.5)*15+(n3-.5)*9)[...,None]
-    palettes=[((87,119,54),(121,124,99),(164,139,89)),((73,103,77),(124,132,126),(153,145,116)),((71,108,68),(111,124,105),(143,121,83))]
+    palettes=[((94,126,59),(132,136,102),(170,144,97)),((91,119,83),(139,150,137),(164,154,126)),((81,119,75),(120,138,114),(159,133,91))]
     grass,stone,soil=[np.array(c,dtype='float32') for c in palettes[r-1]]
     macro=.5+.5*np.sin(a*.011+np.sin(b*.014))*np.cos(b*.009+np.sin(a*.013))
     moss=smooth((.63-n1)/.39)*smooth((n2-.24)/.44)
@@ -157,9 +168,28 @@ def pigment(r,bed,top,path,lib):
     trail=np.clip(route*(.83+.17*n2),0,1)
     soil_color=soil+detail*.82+((n1-.5)*22+(n3-.5)*11)[...,None]
     col=col*(1-trail[...,None])+soil_color*trail[...,None]
+    if r==2:
+        # Weathered staggered slate paving, on the ground plane. Vary each
+        # slab's hue and edges; no raised terrain geometry or repetitive stripe.
+        cx,cy,rx,ry,_=DESIGNS[2]["clear"]
+        q=np.sqrt(((a-cx)/rx)**2+((b-cy)/ry)**2)
+        court=smooth((1.12-q)/.23)
+        wx=(a-cx)/50+(b-cy)/26;wy=(a-cx)/50-(b-cy)/26
+        iy=np.floor(wy/1.06);ix=np.floor(wx/1.21+.5*(iy%2))
+        fu=wx/1.21+.5*(iy%2)-ix;fv=wy/1.06-iy
+        edge=np.minimum(np.minimum(fu,1-fu),np.minimum(fv,1-fv))
+        joints=1-smooth((edge-.018)/.045)
+        variation=np.sin(ix*39.73+iy*19.41)*.5+np.cos(ix*13.17-iy*81.26)*.5
+        slate=np.array([148,157,140])+detail*.85+((variation*10+(n2-.5)*10)-joints*35)[...,None]
+        worn=court*(.88+.12*n1)
+        col=col*(1-worn[...,None])+slate*worn[...,None]
     if r==1:
-        bd,bg=path_field(a,b,BROOK);wet=smooth((39-bd)/16)
-        col=col*(1-wet[...,None]*.56)+(np.array([71,88,48])+detail*.62)*wet[...,None]*.56
+        bd,bg=path_field(a,b,BROOK);wet=smooth((29-bd)/12)
+        col=col*(1-wet[...,None]*.66)+(np.array([82,99,58])+detail*.60)*wet[...,None]*.66
+        water=smooth((13-bd)/4)
+        glint=(np.sin(a*.15+b*.06+np.sin(b*.039)*1.7)*np.cos(b*.065)+1)*.5
+        rgb=np.array([56,124,106])+(glint*15+(n2-.5)*9)[...,None]
+        col=col*(1-water[...,None])+rgb*water[...,None]
     if r==3:
         wet=smooth((.90-h)/.42)*smooth((h-.30)/.16)
         col=col*(1-wet[...,None]*.65)+(np.array([81,91,64])+detail*.3)*wet[...,None]*.65
@@ -170,7 +200,7 @@ def pigment(r,bed,top,path,lib):
         water=np.array([89,151,125])[None,None,:]*shallow[...,None]+np.array([27,92,90])*deep[...,None]+(ripple*5.5+(n1-.5)*13+caustic*shallow*12)[...,None]
         mix=smooth((.47-h)/.055)
         col=col*(1-mix[...,None])+water*mix[...,None]
-        fd,fg=path_field(a,b,FALL);flow=smooth((16-fd)/7)*smooth((b-203)/22)*smooth((484-b)/34)
+        fd,fg=path_field(a,b,FALL);flow=smooth((12-fd)/5)*smooth((b-60)/18)*smooth((280-b)/24)
         runnels=.5+.5*np.sin((a+.54*b)*.43+(n2-.5)*3.6)
         foam=smooth((runnels-.67)/.26)*(.32+.68*n1)
         flow_rgb=np.array([57,114,106])+foam[...,None]*np.array([46,60,51])+(n3-.5)[...,None]*9
@@ -178,9 +208,10 @@ def pigment(r,bed,top,path,lib):
     im=Image.fromarray(np.uint8(np.clip(col,0,255)),'RGB').convert('RGBA')
     # Actual UV pigment detail: weathered gravel, leaf litter, shoreline vegetation.
     rng=np.random.default_rng(6540+r);over=Image.new('RGBA',im.size);dr=ImageDraw.Draw(over)
-    for i in range(68000):
+    for i in range(48000):
         x=int(rng.integers(3,width-3));y=int(rng.integers(3,height-3));m=float(route[y,x]);rr=float(rock[y,x]);level=float(h[y,x])
         if r==3 and level<.47:continue
+        if r==1 and level<.57:continue
         if rng.random()>.29+.53*n2[y,x]:continue
         l=float(rng.uniform(1.4,5.7));a1=float(rng.uniform(0,math.tau));cs,sn=math.cos(a1),math.sin(a1);w=float(rng.uniform(.52,1.75))
         pts=[(x-l*.4*cs,y-l*.4*sn),(x-w*sn,y+w*cs),(x+l*.6*cs,y+l*.6*sn),(x+w*.5*sn,y-w*.5*cs)]
@@ -194,7 +225,7 @@ def pigment(r,bed,top,path,lib):
             dr.ellipse((x-1.2,y-1.2,x+1.2,y+1.2),fill=(190,183,112,100))
     if r==3:
         # Small clustered notched lily leaves and ripple strokes painted on the actual water plane.
-        for cx,cy in [(365,450),(570,605),(920,440),(1150,575)]:
+        for cx,cy in [(270,290),(360,390),(525,270),(620,320)]:
             for j in range(23):
                 x=int(cx-X0+rng.normal(0,32));y=int(cy-Y0+rng.normal(0,28))
                 if not(10<x<width-10 and 10<y<height-10) or not(-.48<h[y,x]<.39):continue
@@ -227,7 +258,11 @@ def author_placements(r,bed,top,lib):
         if len(zz) and np.any(sample(top,u+0*zz,py+K*zz)>zz+.055):return False
         if not fixed:
             pd,_=path_field(np.array(u),np.array(v),d['path']);cx,cy,rx,ry,_=d['clear']
-            if pd<d['width']*.68 or ((u-cx)/rx)**2+((v-cy)/ry)**2<1.24:return False
+            if pd<d['width']*1.02:return False
+            bd,_=path_field(np.array(u),np.array(v),d['branch'])
+            if bd<d['width']*.60:return False
+            for cx,cy,rx,ry,_ in (d["clear"],d["extra"]):
+                if ((u-cx)/(rx+35))**2+((v-cy)/(ry+25))**2<1.0:return False
             if any(math.hypot(u-o['ground_uv'][0],(v-o['ground_uv'][1])*1.2)<38 for o in rows):return False
             if name=='fallen_tree' and sum('fallen_tree' in q['asset_id'] for q in rows)>=3:return False
         rows.append(dict(asset_id=aid,ground_uv=[round(u,3),round(v,3)],height=round(z,5),anchor=[round(u,3),round(py,3)],scale=round(s,3),layer='ground_detail' if name in ('stone_steps','wooden_trail') else 'depth_object',depth=round(v/26+z*(.52/math.sqrt(1-.52**2)),5)))
@@ -243,7 +278,7 @@ def author_placements(r,bed,top,lib):
         # Shore ecology follows the geometry's waterline instead of repeated pond sprites.
         for _ in range(1100):
             if sum(q.get('shore',False) for q in rows)>=22:break
-            u=float(rng.uniform(200,1320));v=float(rng.uniform(285,745));h=float(sample(bed,u,v))
+            u=float(rng.uniform(125,730));v=float(rng.uniform(150,520));h=float(sample(bed,u,v))
             if .56<h<.91 and point(str(rng.choice(['reed_bed','wet_boulder'])),u,v,float(rng.uniform(.57,.83))):rows[-1]['shore']=True
     return sorted(rows,key=lambda o:(0 if o['layer']=='ground_detail' else 1,o['depth']))
 
@@ -267,9 +302,22 @@ def author(r,out,lib):
     (out/'terrain.mtl').write_text('newmtl PXT_pigment\nKa 0.20 0.20 0.20\nKd 1.0 1.0 1.0\nKs 0.02 0.02 0.02\nmap_Kd pigment.png\n')
     rows=author_placements(r,bed,top,lib)
     rec=dict(id=f'pxt_hunt_r{r:02d}_study01',map_id=f'hunt_r{r:02d}',authority='art_study_only',physical_activation=False,source_registry_sha256=REG_SHA,projection=[25,13,K],dimensions=[W,H],grid=[X0,Y0,STEP,NX,NY],height_min=float(top.min()),height_max=float(top.max()),water_vertices=int((bed<.45).sum()) if r==3 else 0,focus=list(DESIGNS[r]['focus']),placements=rows,relief_sha256=sha((out/'relief.npz').read_bytes()),pigment_sha256=sha((out/'pigment.png').read_bytes()),mesh_sha256=sha((out/'terrain.obj').read_bytes()))
-    rec["art_revision"]="PXT02_TOTAL_PREMIUM_LANDSCAPE"
+    rec["art_revision"]="PXT03_CLASSIC_HYBRID_WORLD"
     rec["scenic_reservations"]=[dict(id=name,ground_uv=[u,v],radius=rad) for name,u,v,rad in SCENIC[r]]
-    assert len(rows)>35;dump(out/'placement.json',rec)
+    # Visual footprint proxy only: not navigation, collision or actual walkability.
+    a,b=np.meshgrid(np.arange(4,W,8),np.arange(4,H,8))
+    occ=sample(bed,a,b)<(.49 if r==3 else .57)
+    for _,u,v,rad in SCENIC[r]:
+        occ|=((a-u)/(rad*.75))**2+((b-v)/(rad*.55))**2<1
+    for row in rows:
+        asset=lib.assets[row["asset_id"]];u,v=row["ground_uv"]
+        rx=max(13,min(55,asset["size"][0]*row["scale"]*.21));ry=max(10,rx*.60)
+        occ|=((a-u)/rx)**2+((b-v)/ry)**2<1
+    rec["open_ground_footprint_proxy"]=round(float((~occ).mean()),4)
+    rec["land_top_relief"]=round(float(top.max()-top.min()),5)
+    rec["layout_kind"]="classic_open_training_field"
+    assert rec["open_ground_footprint_proxy"]>=.70 and rec["land_top_relief"]<=.5
+    assert len(rows)>30;dump(out/'placement.json',rec)
     print('PXT_AUTHOR',r,len(rows),'z',rec['height_min'],rec['height_max'],'water',rec['water_vertices'],flush=True)
 
 def software(r,out):
@@ -316,7 +364,7 @@ def pack(lib,root,out,backend):
         src=root/f'r{r:02d}';rec=json.loads((src/'placement.json').read_text());fn='terrain.png' if backend=='blender' else 'software_terrain.png'
         im=Image.open(src/fn).convert('RGB');assert im.size==(W*2,H*2)
         rec['renderer']=backend;rec['terrain_sha256']=sha((src/fn).read_bytes());rec['chunks']=[]
-        if backend=="blender" and rec.get("art_revision","").startswith("PXT02"):
+        if backend=="blender" and rec.get("art_revision","").startswith(("PXT02","PXT03")):
             receipt=json.loads((src/"landmark_receipt.json").read_text())
             assert receipt["physical_activation"] is False and receipt["realm"]==r and receipt["mesh_objects"]>20
             assert receipt["terrain_sha256"]==rec["terrain_sha256"] and receipt["blend_sha256"]==sha((src/"terrain.blend").read_bytes())
@@ -328,7 +376,8 @@ def pack(lib,root,out,backend):
                     im2=tile if lod==0 else tile.resize((256,256),Image.Resampling.LANCZOS);name=f'pxt_r{r:02d}_{x}_{y}_l{lod}.webp';im2.save(out/name,lossless=True,method=0)
                     rec['chunks'].append(dict(file=name,lod=lod,rect=[x*256,y*256,256,256],rgba8_bytes=im2.width*im2.height*4,sha256=sha((out/name).read_bytes())))
         reg['terrain_studies'].append(rec)
-        # Raster preview from actual baked terrain and the unchanged CI05 sprite atlas.
+        # Native Godot is the only review output for Classic Hybrid. Skip redundant composites.
+        if rec.get("art_revision","").startswith("PXT03"):continue
         pages={p['file']:lib.image(p['file'],p['sha256']) for p in lib.reg['pages'] if p['realm']==r and p['lod']==0}
         for zoom in (1,1.8,2.4):
             center=(W/2,H/2) if zoom==1 else rec['focus'];left=center[0]-640/zoom;top=center[1]-360/zoom

@@ -53,6 +53,7 @@ func _run() -> void:
 	for r in range(1,4):
 		var study: Dictionary=reg["terrain_studies"][r-1]
 		assert(not study["physical_activation"])
+		assert(study["layout_kind"]=="classic_open_training_field" and float(study["open_ground_footprint_proxy"])>=.70)
 		for zoom_value in [1.0,1.8,2.4]:
 			var zoom: float=float(zoom_value)
 			canvas.position=Vector2.ZERO
