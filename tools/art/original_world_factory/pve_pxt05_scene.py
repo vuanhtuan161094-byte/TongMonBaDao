@@ -8,6 +8,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from pve_pxt05_author import W,H,X0,Y0,STEP,NX,NY,K,D,BROOK,SCENIC,creek,sample,path_field,sha
+from pve_pxt05_surface import finish_materials, finish_water
 out=Path(sys.argv[sys.argv.index("--")+1]).resolve()
 rec=json.loads((out/"source.json").read_text())
 assert not rec["physical_activation"] and rec["pigment_sha256"]==sha(out/"pigment.png") and rec["relief_sha256"]==sha(out/"relief.npz")
@@ -32,6 +33,7 @@ palette={
 "fern":(.16,.34,.09),"grass":(.29,.43,.12),"flower":(.89,.70,.36),"petal":(.65,.22,.30),"petal_light":(.92,.49,.46),
 "lantern":(.93,.37,.07),"water_deep":(.025,.21,.23),"water_mid":(.055,.34,.32),"water_shallow":(.16,.43,.32),"foam":(.50,.77,.62)}
 for n,c in palette.items():mat(n,c,.28 if n.startswith("water") else .70,.08 if n=="gold" else 0)
+finish_materials(M,palette)
 # Each batch is one mesh with intentional per-face palette, not thousands of duplicated objects.
 class Batch:
     def __init__(self,name):self.name=name;self.v=[];self.f=[];self.ids=[];self.s=[]
@@ -83,22 +85,27 @@ for loop in me.loops:
 for p in me.polygons:p.use_smooth=True
 m=mat("ground_pigment",(.3,.4,.2),.93);me.materials.append(m);n=m.node_tree.nodes;l=m.node_tree.links;bs=n.get("Principled BSDF")
 tex=n.new("ShaderNodeTexImage");tex.image=bpy.data.images.load(str(out/"pigment.png"));tex.image.pack();l.new(tex.outputs["Color"],bs.inputs["Base Color"])
-noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=88;noise.inputs["Detail"].default_value=2
-bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.19;bump.inputs["Distance"].default_value=.022;l.new(noise.outputs["Fac"],bump.inputs["Height"]);l.new(bump.outputs["Normal"],bs.inputs["Normal"])
+noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=11;noise.inputs["Detail"].default_value=3
+coord=n.new("ShaderNodeTexCoord");l.new(coord.outputs["Object"],noise.inputs["Vector"])
+bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.22;bump.inputs["Distance"].default_value=.045;l.new(noise.outputs["Fac"],bump.inputs["Height"]);l.new(bump.outputs["Normal"],bs.inputs["Normal"])
 # Continuous creek mesh, visibly different depth bands, irregular banks and small highlights.
 water=Batch("EA04 stream surface and shoals");ripples=Batch("EA04 flowing water highlights")
 for i in range(len(BROOK)-1):
     ax,ay,_=BROOK[i];bx,by,_=BROOK[i+1];N=max(2,round(math.hypot(bx-ax,by-ay)/8))
     def wpoint(t,k):
-        v=ay+(by-ay)*t;u=ax+(bx-ax)*t;return xyz(u+k*float(creek(v))*.94,v,.555)
-    ks=[-1,-.72,-.33,.33,.72,1]
+        v=ay+(by-ay)*t;u=ax+(bx-ax)*t;return xyz(u+k*(float(creek(v))+24),v,.555)
+    ks=[-1,-.78,-.56,-.32,0,.32,.56,.78,1]
     for j in range(N):
-        for k in range(5):
+        for k in range(len(ks)-1):
             p=[wpoint(j/N,ks[k]),wpoint(j/N,ks[k+1]),wpoint((j+1)/N,ks[k+1]),wpoint((j+1)/N,ks[k])]
-            water.add(p,[(0,3,2,1)],["water_shallow","water_mid","water_deep","water_mid","water_shallow"][k],True)
-        if rng.random()<.52:
-            t=(j+.5)/N;k=rng.uniform(-.78,.78);a=wpoint(t,k);b=wpoint(min(1,t+.036),k+rng.uniform(-.12,.12))
-            a.z+=.006;b.z+=.006;ripples.leaf(a,b,rng.uniform(.016,.035),"foam")
+            water.add(p,[(0,3,2,1)],"water_mid",True)
+        if rng.random()<.46:
+            t=(j+.5)/N;k=rng.uniform(-.40,.20);span=rng.uniform(.10,.27)
+            pts=[]
+            for h0 in range(6):
+                q=h0/5;pt=wpoint(min(1,t+.017*math.sin(q*math.pi)),k+span*q)
+                pt.z+=.003;pts.append(pt)
+            ripples.tube(pts,[.006,.013,.015,.014,.009,.004],"foam",5)
 stream=water.finish();ripples.finish()
 # Interpolate depth across adjacent water faces instead of visible hard color bands.
 river=mat("river_continuous_depth",(.055,.34,.32),.27)
@@ -118,6 +125,7 @@ bs=nodes.get("Principled BSDF");links.new(vc.outputs["Color"],bs.inputs["Base Co
 waternoise=nodes.new("ShaderNodeTexNoise");waternoise.inputs["Scale"].default_value=24;waternoise.inputs["Detail"].default_value=2
 wbump=nodes.new("ShaderNodeBump");wbump.inputs["Strength"].default_value=.13;wbump.inputs["Distance"].default_value=.018
 links.new(waternoise.outputs["Fac"],wbump.inputs["Height"]);links.new(wbump.outputs["Normal"],bs.inputs["Normal"])
+finish_water(river,vc,wbump)
 # Ecology follows the original path and open field reserves, not a regular grid.
 def safe(u,v,margin=0):
     if not (40<u<W-40 and 60<v<H+45):return False
@@ -136,7 +144,7 @@ def bamboo(u,v,scale):
     for j in range(rng.randint(7,13)):
         a=j*2.399;rad=math.sqrt(rng.random())*.68*scale
         b=p+Vector((rad*math.cos(a),rad*math.sin(a),0));b.z=ground(b.x,b.y)-.035
-        h=rng.uniform(2.9,5.2)*scale;lean=Vector((rng.uniform(-.42,.42),rng.uniform(-.42,.42),0))*scale
+        h=rng.uniform(2.6,5.6)*scale;lean=Vector((rng.uniform(-.65,.65),rng.uniform(-.65,.65),0))*scale
         r=rng.uniform(.038,.071)*scale;n=rng.randint(7,10)
         stem="bamboo_gold" if j%4==0 else ("bamboo_dark" if j%3==0 else "bamboo")
         def pt(t):return b+lean*t*t+Vector((0,0,h*t))
@@ -144,33 +152,42 @@ def bamboo(u,v,scale):
             t0=k/n;t1=(k+1)/n;rr=r*(1-.45*t0)
             trunks.tube([pt(t0),pt(t1)],[rr,rr*.94],stem,7)
             trunks.tube([pt(t1-.014),pt(t1)],[rr*1.19,rr*1.14],"bamboo_gold" if j%4==0 else "bamboo_dark",7)
-        for k in range(5):
-            a0=a+k*2.399+rng.uniform(-.3,.3);t=rng.uniform(.43,.94);start=pt(t);L=rng.uniform(.42,.97)*scale
+        for k in range(7):
+            a0=a+k*2.399+rng.uniform(-.45,.45);t=rng.uniform(.54,.98);start=pt(t);L=rng.uniform(.55,1.18)*scale
             mid=start+Vector((L*.42*math.cos(a0),L*.42*math.sin(a0),.18*scale))
             tip=start+Vector((L*math.cos(a0),L*math.sin(a0),rng.uniform(.06,.29)*scale))
             trunks.tube([start,mid,tip],[r*.34,r*.20,.006],stem,5)
             for l0 in range(10):
                 a1=a0+(-1 if l0%2 else 1)*rng.uniform(.35,1.3)
                 base=mid.lerp(tip,l0/10)
-                length=rng.uniform(.17,.38)*scale
+                length=rng.uniform(.20,.43)*scale
                 end=base+Vector((length*math.cos(a1),length*math.sin(a1),rng.uniform(-.14,.16)*scale))
-                leaves.leaf(base,end,length*.14,("leaf_deep","leaf_mid","leaf_lit","leaf_gold")[(j+k+l0)%4])
+                leaves.leaf(base,end,length*.17,("leaf_deep","leaf_mid","leaf_mid","leaf_lit","leaf_mid","leaf_gold")[(j+k+l0)%6])
         counts["bamboo_culms"]+=1
     counts["bamboo_clumps"]+=1
 def rock(u,v,s):
+    # Connected weathered strata with a rounded silhouette. One material per
+    # whole stone; mineral/moss color comes from its world-space shader.
     p=xyz(u,v);a0=rng.random()*T
-    for j in range(rng.randint(2,5)):
-        a=a0+j*2.399;q=rng.uniform(.08,.65)*s;b=p+Vector((q*math.cos(a),q*math.sin(a),0));b.z=ground(b.x,b.y)-.09
-        rad=rng.uniform(.42,1.05)*s;h=rng.uniform(.42,1.37)*s;n=7+j%3;vtx=[]
-        ring=[rng.uniform(.80,1.17) for _ in range(n)]
-        for k,t in enumerate((0,.20,.44,.64,.82,1.0)):
-            taper=(.84,1.02,.95,.88,.72,.30)[k]
+    for j in range(rng.randint(2,4)):
+        a=a0+j*2.399;q=rng.uniform(.08,.65)*s;b=p+Vector((q*math.cos(a),q*math.sin(a),0));b.z=ground(b.x,b.y)-.10
+        rad=rng.uniform(.46,1.10)*s;h=rng.uniform(.38,1.32)*s;n=20;vtx=[]
+        phase=rng.uniform(0,T);phase2=rng.uniform(0,T)
+        rings=(0,.07,.19,.31,.44,.56,.68,.78,.87,.94,.985)
+        taper=(.69,.91,1.02,1.01,.93,.89,.78,.70,.56,.39,.17)
+        for k,t in enumerate(rings):
             for i in range(n):
-                th=a+i*T/n;rr=rad*ring[i]*taper*rng.uniform(.91,1.07)
-                vtx.append(b+Vector((rr*math.cos(th)+.14*t,rr*.71*math.sin(th),h*t+rng.uniform(-.035,.035))))
-        f=[(k*n+i,k*n+(i+1)%n,(k+1)*n+(i+1)%n,(k+1)*n+i) for k in range(5) for i in range(n)]
-        for k,qf in enumerate(f):rocks.add([vtx[i] for i in qf],[(0,1,2,3)],"stone_dark" if k%n in (1,2) else ("stone_light" if k//n>=3 else "stone_mid"))
-        rocks.add(vtx[-n:],[tuple(range(n))],"moss" if j%3 else "stone_light")
+                th=a+i*T/n
+                profile=1+.12*math.sin(th*3+phase)+.07*math.cos(th*5+phase2)+.035*math.sin(th*8+k*.76)
+                rr=rad*taper[k]*profile
+                layer=.055*math.sin(th*2+phase+t*2.3)+.021*math.sin(th*7+phase2)
+                vtx.append(b+Vector((rr*math.cos(th)+.12*t,rr*.74*math.sin(th)-.09*t,h*(t+layer))))
+        vtx.append(b+Vector((.12,-.09,h)))
+        f=[tuple(reversed(range(n)))]
+        f += [(k*n+i,k*n+(i+1)%n,(k+1)*n+(i+1)%n,(k+1)*n+i) for k in range(len(rings)-1) for i in range(n)]
+        cap=len(vtx)-1;base=(len(rings)-1)*n
+        f += [(base+i,base+(i+1)%n,cap) for i in range(n)]
+        rocks.add(vtx,f,"stone_mid" if j%3 else "stone_dark",True)
     counts["rock_formations"]+=1
 for cx,cy,rx,ry,n,_ in D["clusters"]:
     got=0
@@ -182,12 +199,22 @@ for cx,cy,rx,ry,n,_ in D["clusters"]:
         if got%4==1:rock(u,v,s)
         else:bamboo(u,v,s)
         got+=1
+# Shore rocks are positioned at the actual wet-bank edge, not in the open route.
+for u0,v0,_ in BROOK[1:-1]:
+    for side in (-1,1):
+        v=v0+rng.uniform(-17,17);u=u0+side*(float(creek(v))+15)
+        pd,_=path_field(np.array(u),np.array(v),D["path"])
+        if not (35<u<W-35 and 70<v<H-40) or pd<75:continue
+        if rng.random()<.70:
+            rock(u,v,rng.uniform(.24,.46));occupied.append((u,v,8))
 # Low living edges, broad fronds and flower colonies; leave center readable for combat.
 for i in range(8500):
     u=rng.uniform(25,W-25);v=rng.uniform(35,H+20)
     if not safe(u,v,-17):continue
     pd,_=path_field(np.array(u),np.array(v),D["path"])
     if pd>145 and rng.random()<.65:continue
+    patch=.5+.5*math.sin(u*.047+math.sin(v*.031)*2)*math.cos(v*.039+math.sin(u*.019))
+    if rng.random()>.33+.67*patch:continue
     p=xyz(u,v);s=rng.uniform(.55,1.3)
     if i%7==0:
         for j in range(6):
@@ -228,10 +255,24 @@ def local(origin,p,angle=0):
 def box(o,p,size,m,a=0):arch.box(local(o,p,a),size,m,a)
 def tube(o,pts,r,m,a=0,n=8):arch.tube([local(o,p,a) for p in pts],r,m,n)
 o=xyz(850,410)
+# Each stone tier is separate, with slightly inset courses, real joints and
+# a continuous flight of stairs. No coincident side faces.
 for j in range(3):
-    w=3.6-j*.24;d=2.9-j*.19;box(o,(0,0,.045+j*.15),(w,d,.17),"stone_mid" if j%2 else "stone_light")
+    w=3.6-j*.24;d=2.9-j*.19;z=.045+j*.15
+    box(o,(0,0,z),(w,d,.146),"stone_mid" if j%2 else "stone_light")
+    for side in (-1,1):
+        for k in range(7):
+            x=-w/2+(k+.5)*w/7
+            box(o,(x,side*(d/2+.007),z),(w/7-.025,.055,.108),"stone_mid")
 for j in range(4):
-    box(o,(0,-1.55-j*.20,.30-j*.065),(2.15,.25,.13),"stone_light" if j%2 else "stone_mid")
+    # width and bottom level vary to avoid overlapping coplanar side faces
+    z=.31-j*.070
+    box(o,(0,-1.52-j*.245,z),(2.10+j*.045,.241,.15),"stone_light")
+    for x in (-1.0,1.0):
+        box(o,(x,-1.52-j*.245,z+.048),(.10,.234,.052),"stone_mid")
+for ix in range(7):
+    for iy in range(5):
+        box(o,(-1.42+(ix+.5)*2.84/7,-1.03+(iy+.5)*2.06/5,.431),(2.84/7-.022,2.06/5-.021,.035),"stone_mid" if (ix+iy)%5==0 else "stone_light")
 for x in (-1.28,1.28):
     for y in (-.96,.96):
         box(o,(x,y,.47),(.38,.38,.18),"stone_light")
@@ -287,13 +328,14 @@ for u,v in [(785,430),(916,434),(1115,377),(400,620)]:
     o=xyz(u,v);box(o,(0,0,.08),(.35,.35,.16),"stone_dark");box(o,(0,0,.34),(.17,.17,.43),"stone_mid")
     box(o,(0,0,.61),(.28,.28,.12),"stone_light");box(o,(0,0,.73),(.18,.18,.15),"lantern")
     box(o,(0,0,.87),(.36,.36,.12),"stone_dark")
-arch.finish();roof.finish()
+architecture=arch.finish();roof.finish()
+bevel=architecture.modifiers.new("Weathered carved timber and masonry edges","BEVEL");bevel.width=.018;bevel.segments=2;bevel.limit_method="ANGLE";bevel.angle_limit=.6
 # EA06 lighting: directional warm light and cool fill, clean antialiased bake.
-s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=24;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.055;s.cycles.max_bounces=4;s.cycles.use_denoising=True
+s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=32;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.055;s.cycles.max_bounces=4;s.cycles.use_denoising=True
 s.render.threads_mode="FIXED";s.render.threads=2;s.render.resolution_x=W*3;s.render.resolution_y=H*3;s.render.resolution_percentage=100
-s.render.image_settings.file_format="PNG";s.render.image_settings.color_mode="RGB";s.render.film_transparent=False;s.view_settings.view_transform="Standard";s.view_settings.exposure=.12
+s.render.image_settings.file_format="PNG";s.render.image_settings.color_mode="RGB";s.render.film_transparent=False;s.view_settings.view_transform="Standard";s.view_settings.exposure=.05
 s.world=bpy.data.worlds.new("Cool clear woodland sky");s.world.use_nodes=True;s.world.node_tree.nodes["Background"].inputs["Color"].default_value=(.71,.84,1,1);s.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.55
-sun=bpy.data.lights.new("Warm morning sun","SUN");sun.energy=2.2;sun.angle=math.radians(6);sun.color=(1,.91,.75)
+sun=bpy.data.lights.new("Warm morning sun","SUN");sun.energy=1.90;sun.angle=math.radians(10);sun.color=(1,.94,.83)
 lamp=bpy.data.objects.new("Warm morning sun",sun);s.collection.objects.link(lamp);lamp.rotation_euler=(-Vector((-.64,-.34,.69))).to_track_quat("-Z","Y").to_euler()
 el=math.asin(26/50);direction=Vector((math.cos(el)/math.sqrt(2),-math.cos(el)/math.sqrt(2),math.sin(el)))
 camdata=bpy.data.cameras.new("Original 25:13 camera");camdata.type="ORTHO";camdata.ortho_scale=W*2/(50*math.sqrt(2));camdata.clip_end=300
@@ -307,7 +349,7 @@ for u,v,r in occupied:occ|=((a-u)/(r*1.35))**2+((b-v)/(r*.72))**2<1
 for _,u,v,r in SCENIC[1]:occ|=((a-u)/(r*.75))**2+((b-v)/(r*.55))**2<1
 proxy=float((~occ).mean());assert proxy>=.70 and counts["bamboo_clumps"]>=12 and counts["rock_formations"]>=5
 s.render.filepath=str(out/"terrain.png");bpy.ops.wm.save_as_mainfile(filepath=str(out/"terrain.blend"));bpy.ops.render.render(write_still=True)
-receipt=dict(art_only=True,physical_activation=False,legacy_prop_sprites=0,counts=counts,open_ground_footprint_proxy=proxy,
+receipt=dict(art_iteration="PXT05_R2_BLOCKER_REPAIR",art_only=True,physical_activation=False,legacy_prop_sprites=0,counts=counts,open_ground_footprint_proxy=proxy,
     mesh_objects=sum(o.type=="MESH" for o in s.objects),faces=sum(len(o.data.polygons) for o in s.objects if o.type=="MESH"),
     terrain_sha256=sha(out/"terrain.png"),blend_sha256=sha(out/"terrain.blend"),approval="PENDING_VISUAL_R1")
 (out/"scene_receipt.json").write_text(json.dumps(receipt,indent=2))
