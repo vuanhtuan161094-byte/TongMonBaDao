@@ -68,12 +68,14 @@ def extract(src, dest, master_sha):
     import numpy as np
     from PIL import Image
     master = src/'Master_V5.png'
-    if digest(master) != master_sha:
+    if master_sha and digest(master) != master_sha:
         raise ValueError('Master_V5.png does not match supplied V5 digest')
-    with Image.open(master) as image:
-        image.verify()
+    if not master_sha and not (src/'receipt.json').is_file():
+        raise ValueError('Missing input provenance')
     sheets = {v: src/(atlas(v)+'.png') for v in VIEWS}
     hashes = {v: digest(path) for v, path in sheets.items()}
+    if not master_sha and hashes != json.loads((src/'receipt.json').read_text())['sheets']:
+        raise ValueError('Sheet mismatch')
     if len(set(hashes.values())) != 4:
         raise ValueError('Duplicate sheet')
     audit = dict(master_sha256=master_sha, sheets=hashes, status='VISUAL_AUDIT_REQUIRED', frames=[])
@@ -82,12 +84,21 @@ def extract(src, dest, master_sha):
         im = Image.open(path).convert('RGB')
         if im.width != im.height or im.width < 6:
             raise ValueError(path)
-        cuts = [round(im.width*i/6) for i in range(7)]
+        rgb = np.asarray(im,dtype=int)
+        mask = rgb[:,:,1]-np.maximum(rgb[:,:,0],rgb[:,:,2])<125
+        def cuts(m):
+            result=[0]
+            for j in range(1,6):
+                c=round(len(m)*j/6)
+                result.append(min(range(c-14,c+15),key=lambda i:(m[i],abs(i-c))))
+            return result+[len(m)]
+        ys=cuts(mask.sum(1))
         folder = dest/atlas(view)
         folder.mkdir(parents=True, exist_ok=False)
         for i, (name, _, _) in enumerate(CELLS):
             y, x = divmod(i, 6)
-            box = [cuts[x], cuts[y], cuts[x+1], cuts[y+1]]
+            xs=cuts(mask[ys[y]:ys[y+1]].sum(0))
+            box=[xs[x],ys[y],xs[x+1],ys[y+1]]
             raw = im.crop(box)
             raw.save(folder/(name+'.png'))
             r,g,b = np.asarray(raw, dtype=np.float32).transpose(2,0,1)

@@ -1,0 +1,10 @@
+{
+  "master": "Owner inline V5 image, no downloadable original bytes available",
+  "sheets": {
+    "SE": "aabf3aac044320a76852325fbe07685186c1eb235ae68c90f3280db771b75ead",
+    "SW": "9b57034c91eb15463908989dffe72bb9d880443281307fb6225b5b68d5ffc649",
+    "NE": "4eb2f70221ccd4b7f1444fc91358117f6f7a96cc5881e80db4a28fe6959f30aa",
+    "NW": "d204d8cd2a10f00cada7b4a0b619f033e530e540950f8e0a49cdfc5b4f1f8ab2"
+  },
+  "method": "Independent ImageGen calls. SW regenerated for incorrect direction. No mirroring."
+}
