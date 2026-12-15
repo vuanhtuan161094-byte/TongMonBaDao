@@ -820,6 +820,54 @@ func _v9_clear_field_overlay(iso: Node) -> bool:
     var cue:=screen.get("map_worksite_cues").get(iso.get("field_v9").field_id) as Control
     return cue==null or not cue.is_visible_in_tree() or not cue.get_global_rect().intersects(bounds)
 
+# Follow one genuine idle disciple already proven on a CLEAR V9 path.
+# Sample the live viewport, not source sheets; no forced actions or clocks.
+func _living_npc_motion_evidence(out: String,state: SimulationState,id: String) -> bool:
+    var before:=JSON.stringify(state.to_dict())
+    var map:=screen.get("map_layer") as Control
+    if map==null:
+        return _fail("LIVING NPC map missing.")
+    var old_zoom: float=map.scale.x
+    var old_position: Vector2=map.position
+    var center: Vector2=screen.call("_native_follow_center",id)
+    if not center.is_finite():
+        return _fail("LIVING NPC visible idle follow target missing.")
+    screen.set("native_follow_id",id)
+    screen.call("_apply_camera",2.4,SectMapCamera.VIEW_RECT.get_center()-center*2.4,false)
+    var walk: Dictionary={}
+    var idle: Dictionary={}
+    var samples: Array[Dictionary]=[]
+    var last_walk: Vector2=Vector2.INF
+    var moving_samples:=0
+    for sample in range(44):
+        await create_timer(0.15).timeout
+        var actor:=screen.get("actor_nodes").get(id) as ModularDiscipleActor
+        if actor==null or not actor.is_visible_in_tree() or not actor.baked_visual_active() or not actor.baked_sprite.is_visible_in_tree() or absf(map.scale.x-2.4)>0.01:
+            return _fail("LIVING NPC authored body/follow at 240% missing.")
+        var clip:=str(actor.baked_sprite.animation)
+        var frame: int=actor.baked_sprite.frame
+        if clip.begins_with("walk_"):
+            walk[frame]=true
+            if last_walk.is_finite() and last_walk.distance_to(actor.position)>0.05:
+                moving_samples+=1
+            last_walk=actor.position
+        elif clip.begins_with("idle_"):
+            idle[frame]=true
+        samples.append({"clip":clip,"frame":frame,"foot":actor.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT})
+        if not await _capture(out.path_join("npc_frame_%02d.png"%sample)):
+            return false
+    screen.call("_stop_native_follow")
+    screen.call("_apply_camera",old_zoom,old_position,false)
+    if walk.size()<2 or idle.size()<2 or moving_samples<1 or JSON.stringify(state.to_dict())!=before:
+        return _fail("LIVING NPC idle/walk source frames or actual motion not proven; state must remain unchanged.")
+    var receipt:=FileAccess.open(out.path_join("living_npc_motion_receipt.json"),FileAccess.WRITE)
+    if receipt==null:
+        return _fail("LIVING NPC receipt unavailable.")
+    receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"disciple":id,"zoom":2.4,"idle_frames":idle.keys(),"walk_frames":walk.keys(),"moving_samples":moving_samples,"samples":samples,"state_unchanged":true,"source_fixture":true,"scope":"actual sampled local idle route; not arbitrary unverified door route"}, "  "))
+    receipt.close()
+    print("LIVING NPC ACTUAL IDLE WALK 240 PASS ",id)
+    return true
+
 # Use the exact same visible controls and genuine runtime actor nodes.
 # No screen magnification, synthesized body or modified Save fixture.
 func _v9_closeup_evidence(iso: Node,out: String,state: SimulationState,indoor_ids: Array[String],field_jobs: Dictionary) -> bool:
@@ -2003,6 +2051,8 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             walk_receipt.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"route_count":iso.field_v9.idle_walks.size(),"arrivals":arrived,"state_unchanged":true,"body":"existing authored AS-CHAR","scope":"local idle only"}, "  "))
             walk_receipt.close()
             print("FIELD V9 EXACT IDLE WALK ARRIVAL PASS ",JSON.stringify(arrived))
+            if OS.get_environment("TMB_LIVING_NPC")=="1" and not await _living_npc_motion_evidence(out,state,str(arrived.keys()[0])):
+                return false
         for sample in range(6):
             await create_timer(0.15).timeout
             if not await _capture(out.path_join("v9_open_frame_%02d.png"%sample)):

@@ -212,6 +212,7 @@ jobs:
           TMB_FIELD_WORKER_ART_CANDIDATE: ${{ contains(github.event.head_commit.message, '[field-worker-art]') && '1' || '0' }}
           TMB_FIELD_BOTANICAL_ART_CANDIDATE: ${{ contains(github.event.head_commit.message, '[field-botanical-art]') && '1' || '0' }}
           TMB_FIELD_FULL_OCCUPATION: ${{ contains(github.event.head_commit.message, '[field-occupation]') && '1' || '0' }}
+          TMB_LIVING_NPC: ${{ contains(github.event.head_commit.message, '[living-npc]') && '1' || '0' }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -223,6 +224,9 @@ jobs:
           /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial --verify
           bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          if [[ "$TMB_LIVING_NPC" == 1 ]]; then
+            timeout --kill-after=10s 180s bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/at13_map01_attachment_test.gd
+          fi
           for tag in r1 perennial; do
             test -s "$RUNNER_TEMP/field-transaction-snapshots/$tag.json"
             OUT="$RUNNER_TEMP/field-visual-evidence/$tag"
@@ -232,6 +236,10 @@ jobs:
             if [[ "$TMB_FIELD_V9_RUNTIME" == 1 ]]; then
               test -s "$OUT/field_v9_runtime_receipt.json"
               ffmpeg -hide_banner -loglevel error -framerate 6 -i "$OUT/v9_open_frame_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/v9_runtime_open.mp4"
+            fi
+            if [[ "$TMB_LIVING_NPC" == 1 && "$tag" == r1 ]]; then
+              test -s "$OUT/living_npc_motion_receipt.json"
+              ffmpeg -hide_banner -loglevel error -framerate 6 -i "$OUT/npc_frame_%02d.png" -c:v libx264 -pix_fmt yuv420p "$OUT/living_npc_240_sampled.mp4"
             fi
           done
           if [[ "$TMB_FIELD_FULL_OCCUPATION" == 1 ]]; then

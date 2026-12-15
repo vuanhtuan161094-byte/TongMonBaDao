@@ -1413,8 +1413,11 @@ func _register_native_motion_routes() -> void:
             for j in range(join+1,haul.size()):
                 points.append(haul[j])
             _cache_native_motion_route(connector_id,points)
-    for id: String in ["approach:guidance","approach:body_training","approach:medicine"]:
-        if native_route_paths.has(id):
+    # Every entry in native_route_paths already passed the immutable CLEAR
+    # receipt gate. Door transitions may reuse these paths, never HOLDs.
+    for raw_id in native_route_paths:
+        var id:=str(raw_id)
+        if id.begins_with("approach:"):
             _cache_native_motion_route(id,native_route_paths[id])
 
 func native_motion_sample(route: Dictionary,distance: float) -> Dictionary:

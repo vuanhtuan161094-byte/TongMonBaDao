@@ -13,6 +13,19 @@ static func row(kind: String, mode: String, building_id: String, outside: bool, 
     var dest := "mine" if kind == "mining" else ("linh_forest" if kind == "forestry" else ("spirit_field" if kind == "herbalism" else ("alchemy_hall" if kind == "alchemy" else ("cultivation" if kind == "formation" else "forge"))))
     return {"job":FOLDERS[kind],"profession":kind,"mode":mode,"building_id":building_id,"outdoor":outside,"cargo":cargo,"destination":dest}
 
+# Presentation-only indoor policy. Explicit open-roof inspection overrides
+# indoor work for the accepted Field V9 / Forge B2 bound actors only.
+static func map_actor_indoor(action: StringName,job: Dictionary,destination: StringName,assigned: bool,field_inside: bool=false,field_open: bool=false,forge_bound: bool=false,forge_open: bool=false) -> bool:
+    if field_inside:
+        return not field_open
+    if forge_bound:
+        return not forge_open
+    if str(job.get("mode",""))=="work" and not bool(job.get("outdoor",false)):
+        return true
+    if action in [&"REST",&"HEAL",&"CULTIVATE",&"TRAIN_BODY",&"BREAKTHROUGH",&"STUDY"]:
+        return true
+    return assigned and destination in [&"forge",&"alchemy_hall",&"cultivation"] and (str(action).begins_with("WORK_") or action in [&"HOLD",&"IDLE",&"EVALUATE"])
+
 # Keep the ordinary disciple body. Display existing commodity-specific cargo
 # only for a real job owning that exact supported resource.
 static func logistics_row(resource_id: String, carrying: bool, destination: String) -> Dictionary:

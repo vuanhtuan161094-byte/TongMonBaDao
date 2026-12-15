@@ -45,9 +45,32 @@ static func texture_for(folder: String, key: String) -> Texture2D:
         cache[path] = load(path) if ResourceLoader.exists(path) else null
     return cache[path] as Texture2D
 
+# Select the occupational body only when its authored clip really matches
+# the current motion. Otherwise restore the existing AS-CHAR body; keep
+# only an exact supported cargo prop if the real row owns that cargo.
+static func locomotion_row(binding: Dictionary) -> Dictionary:
+    if binding.is_empty():
+        return {}
+    var row:=binding.duplicate()
+    var folder:=str(row.get("job",""))
+    var mode:=str(row.get("mode",""))
+    var moving_now:=bool(row.get("moving",mode in ["move","carry"]))
+    if not bool(row.get("cargo_only",false)) and (mode=="idle" or (mode in ["move","carry"] and (not moving_now or texture_for(folder,"walk")==null))):
+        if mode=="carry" and bool(row.get("cargo",false)) and texture_for(folder,"cargo")!=null:
+            row["cargo_only"]=true
+        else:
+            return {}
+    return row
+
 static func sync_actor(actor: ModularDiscipleActor, binding: Dictionary, badges: bool) -> void:
     var node = actor.get_node_or_null(NODE_NAME)
-    var row := binding if enabled() else {}
+    var row := locomotion_row(binding) if enabled() else {}
+    var mode:=str(binding.get("mode",""))
+    if mode in ["idle","move","carry"] and (row.is_empty() or bool(row.get("cargo_only",false))):
+        if mode in ["move","carry"] and bool(binding.get("moving",mode in ["move","carry"])):
+            actor.play_map_walk()
+        else:
+            actor.play_map_idle()
     if not row.is_empty():
         var folder := str(row["job"])
         if folder.is_empty():

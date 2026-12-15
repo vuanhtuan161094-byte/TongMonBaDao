@@ -13,6 +13,24 @@ func _run() -> void:
     if BIND.FOLDERS.size() != 8 or not BIND.build_index(null).is_empty():
         _fail("job resolver contract")
         return
+    # Pure presentation policy: actual indoor work is hidden unless the
+    # owner deliberately opened an approved, physically bound interior.
+    for action: StringName in [&"REST",&"HEAL",&"CULTIVATE",&"TRAIN_BODY",&"BREAKTHROUGH",&"STUDY"]:
+        if not BIND.map_actor_indoor(action,{},&"residence",false):
+            _fail("indoor action visible "+str(action))
+            return
+    if BIND.map_actor_indoor(&"IDLE",{},&"courtyard",false) or BIND.map_actor_indoor(&"WORK_MINING",BIND.row("mining","work","mine",true),&"mine",true):
+        _fail("outdoor activity hidden")
+        return
+    if not BIND.map_actor_indoor(&"WORK_ALCHEMY",BIND.row("alchemy","work","hall",false),&"alchemy_hall",true):
+        _fail("unopened indoor job visible")
+        return
+    if not BIND.map_actor_indoor(&"IDLE",{},&"spirit_field",false,true,false) or BIND.map_actor_indoor(&"IDLE",{},&"spirit_field",false,true,true):
+        _fail("field roof policy")
+        return
+    if not BIND.map_actor_indoor(&"WORK_FORGING",BIND.row("forging","work","forge",false),&"forge",true,false,false,true,false) or BIND.map_actor_indoor(&"WORK_FORGING",BIND.row("forging","work","forge",false),&"forge",true,false,false,true,true):
+        _fail("forge roof policy")
+        return
     var actor := ModularDiscipleActor.new()
     root.add_child(actor)
     var original := actor.fallback_visual.visible
@@ -34,6 +52,17 @@ func _run() -> void:
         VIS.sync_actor(actor,{},false)
         if actor.has_node("AT13WorkerVisual") or actor.fallback_visual.visible != original:
             _fail("visual cleanup "+folder)
+            return
+        var moving_row:=BIND.row(job,"move","test_only",true)
+        moving_row["moving"]=true
+        VIS.sync_actor(actor,moving_row,true)
+        if actor.has_node("AT13WorkerVisual")!=(walk!=null):
+            _fail("moving body fallback "+folder)
+            return
+        moving_row["moving"]=false
+        VIS.sync_actor(actor,moving_row,true)
+        if actor.has_node("AT13WorkerVisual") or actor.current_clip!=DiscipleActorVisualCatalog.CLIP_IDLE:
+            _fail("stationary shared idle "+folder)
             return
     # Real logistics keeps the ordinary body; unsupported goods must not
     # receive a fabricated ore/wood prop.
@@ -74,9 +103,42 @@ func _run() -> void:
             _fail("native premium mirror registration "+sex)
             return
         print("MAP01_NATIVE_PREMIUM_IMPORT_PASS ",sex," ",JSON.stringify(receipt))
+        for pair: Array in [[Vector2(0,1),"front"],[Vector2(1,0),"right"],[Vector2(0,-1),"back"],[Vector2(-1,0),"left"]]:
+            baked.play_walk_for_delta(Vector2(pair[0]))
+            var expected_walk:=StringName("walk_"+str(pair[1]))
+            if baked.baked_sprite.animation!=expected_walk or baked.baked_sprite.sprite_frames.get_frame_count(expected_walk)<2 or not baked.baked_sprite.is_playing():
+                _fail("authored shared walk "+sex+" "+str(pair[1]))
+                return
+            baked.play_map_idle()
+            var expected_idle:=StringName("idle_"+str(pair[1]))
+            if baked.baked_sprite.animation!=expected_idle or baked.baked_sprite.sprite_frames.get_frame_count(expected_idle)<2 or not baked.baked_sprite.is_playing():
+                _fail("authored shared idle "+sex+" "+str(pair[1]))
+                return
+        VIS.sync_actor(baked,BIND.row("herbalism","work","field",true),true)
+        if baked.baked_sprite.visible:
+            _fail("work did not attach occupational body")
+            return
+        var fallback_row:=BIND.row("herbalism","move","field",true)
+        fallback_row["moving"]=true
+        VIS.sync_actor(baked,fallback_row,true)
+        if baked.has_node("AT13WorkerVisual") or not baked.baked_sprite.visible or baked.baked_sprite.animation!=&"walk_left":
+            _fail("work to shared walk did not restore authored body")
+            return
+        var played: Dictionary={}
+        for sample in range(8):
+            await create_timer(0.10).timeout
+            played[baked.baked_sprite.frame]=true
+        if played.size()<2:
+            _fail("shared walking source frames did not advance")
+            return
+        fallback_row["moving"]=false
+        VIS.sync_actor(baked,fallback_row,true)
+        if baked.baked_sprite.animation!=&"idle_left":
+            _fail("shared walk to idle transition")
+            return
         baked.queue_free()
         await process_frame
     actor.queue_free()
     await process_frame
-    print("AT13_MAP01_ASSET_AND_ATTACHMENT_PASS 8 jobs, 2 walk sets, 6 directional idle fallbacks")
+    print("AT13_MAP01_ASSET_AND_ATTACHMENT_PASS 8 jobs, 2 occupational walks, 6 shared locomotion fallbacks; indoor/roof policy and actual AS-CHAR frame playback")
     quit(0)

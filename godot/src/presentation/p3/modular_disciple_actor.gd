@@ -188,6 +188,18 @@ func play_walk_for_delta(delta: Vector2) -> void:
     current_clip = DiscipleActorVisualCatalog.CLIP_WALK
     _play_shared_animation()
 
+# MAP01 fallback changes the visual clip only, never the canonical action
+# or status tooltip. Keep the existing facing and authored frame library.
+func play_map_walk() -> void:
+    _ensure_built()
+    current_clip=DiscipleActorVisualCatalog.CLIP_WALK
+    _play_shared_animation()
+
+func play_map_idle() -> void:
+    _ensure_built()
+    current_clip=DiscipleActorVisualCatalog.CLIP_IDLE
+    _play_shared_animation()
+
 func set_facing_from_delta(delta: Vector2) -> void:
     _ensure_built()
     facing = DiscipleActorVisualCatalog.direction_for_delta(delta, facing)

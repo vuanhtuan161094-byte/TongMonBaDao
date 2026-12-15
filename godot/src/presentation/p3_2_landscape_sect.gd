@@ -1102,6 +1102,11 @@ func _set_focus_target(world_point: Vector2, kind: StringName, target_id: String
 func _position_focus_marker(world_point: Vector2) -> void:
     if focus_marker == null:
         return
+    if focused_kind==&"disciple" and state!=null:
+        var disciple: DiscipleState=state.disciples.get(focused_id)
+        if _living_npc_indoor(str(focused_id),disciple) and not _living_npc_should_show(str(focused_id),disciple):
+            focus_marker.hide()
+            return
     var work: Dictionary = at13_active_jobs.get(str(focused_id),{})
     var compact: bool = (focused_kind==&"building" and focused_id in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]) or (focused_kind==&"disciple" and str(work.get("job","")) in ["01_khai_khoang","03_linh_thuc","05_luyen_khi"])
     focus_marker.scale = Vector2.ONE*(0.55 if compact else 1.0)
@@ -1266,7 +1271,7 @@ func _focus_native_closeup() -> void:
     var field=iso_world.field_v9
     var field_in_view: bool=field.active and SectMapCamera.VIEW_RECT.intersects(_field_v9_screen_bounds())
     var chosen:=str(focused_id) if focused_kind==&"disciple" and has_focus_target else ""
-    if not chosen.is_empty() and actor_virtual_positions.has(chosen) and (not field.active or field.actor_visible(chosen)):
+    if not chosen.is_empty() and actor_virtual_positions.has(chosen) and _living_npc_should_show(chosen,state.disciples.get(StringName(chosen))):
         var current:=actor_nodes.get(chosen) as ModularDiscipleActor
         var top_left: Vector2=current.position if is_instance_valid(current) else actor_virtual_positions[chosen]
         center=top_left+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
@@ -1344,14 +1349,7 @@ func _native_follow_center(key: String) -> Vector2:
     if not _native_map_active() or state==null or not actor_virtual_positions.has(key):
         return Vector2.INF
     var disciple: DiscipleState=state.disciples.get(StringName(key))
-    if disciple==null or disciple.region_id!=&"sect" or not disciple.active_pve_encounter_id.is_empty():
-        return Vector2.INF
-    if iso_world.field_v9.active and not iso_world.field_v9.actor_visible(key):
-        return Vector2.INF
-    var phase:=StringName(disciple.work_cycle_state.get("phase",""))
-    var travelling:=disciple.work_group_id!=&"" and phase==&"travel_out"
-    var transition:=Time.get_ticks_msec()<int(actor_transition_deadline_msec.get(key,0))
-    if not _is_idle_map_actor(disciple) and not travelling and not transition and not at13_active_jobs.has(key):
+    if not _living_npc_should_show(key,disciple):
         return Vector2.INF
     var actor:=actor_nodes.get(key) as ModularDiscipleActor
     var top_left: Vector2=actor.position if is_instance_valid(actor) and actor.is_visible_in_tree() else actor_virtual_positions[key]
@@ -1444,6 +1442,86 @@ func _native_actor_display_factor(key: String,zoom: float) -> float:
         limit=1.0
     return lerpf(1.0,limit,smoothstep(0.22,0.46,zoom))
 
+# One visibility decision for MAP01 materialization, focus and follow.
+# Roof-open inspection retains the previously accepted occupational views.
+func _living_npc_roof_hidden(key: String) -> bool:
+    if not _native_map_active():
+        return false
+    if iso_world.field_v9.active and not iso_world.field_v9.actor_visible(key):
+        return true
+    return iso_world.imperial_space.forge_b2.active and not iso_world.imperial_space.forge_b2.roof_open and bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false))
+
+func _living_npc_indoor(key: String,disciple: DiscipleState) -> bool:
+    if disciple==null:
+        return false
+    var field_inside: bool=_native_map_active() and iso_world.field_v9.active and bool(iso_world.field_v9.actors.get(key,{}).get("inside",false))
+    var field_open: bool=field_inside and iso_world.field_v9.roof_open
+    var forge_bound: bool=_native_map_active() and iso_world.imperial_space.forge_b2.active and bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false))
+    var forge_open: bool=forge_bound and iso_world.imperial_space.forge_b2.roof_open
+    return AT13_BINDING.map_actor_indoor(disciple.current_action,at13_active_jobs.get(key,{}),StringName(actor_destinations.get(key,"")),disciple.worksite_building_id!=&"",field_inside,field_open,forge_bound,forge_open)
+
+func _living_npc_in_transit(key: String) -> bool:
+    var actor:=actor_nodes.get(key) as Control
+    if is_instance_valid(actor):
+        var tween:=actor_position_tweens.get(actor.get_instance_id()) as Tween
+        if tween!=null and tween.is_running():
+            return true
+    if not _native_map_active():
+        return Time.get_ticks_msec()<int(actor_transition_deadline_msec.get(key,0))
+    # A not-yet-materialized transition can start ONLY at a certified path
+    # join. A timeout or an arbitrary destination never makes an indoor body.
+    return not is_instance_valid(actor) and _native_transition_spawn(key,Vector2(actor_virtual_positions.get(key,Vector2.INF))).is_finite()
+
+func _living_npc_should_show(key: String,disciple: DiscipleState) -> bool:
+    if disciple==null or disciple.region_id!=&"sect" or not disciple.active_pve_encounter_id.is_empty() or _living_npc_roof_hidden(key):
+        return false
+    var transition:=_living_npc_in_transit(key)
+    if _living_npc_indoor(key,disciple) and not transition:
+        return false
+    var phase:=StringName(disciple.work_cycle_state.get("phase",""))
+    return transition or _is_idle_map_actor(disciple) or (disciple.work_group_id!=&"" and phase==&"travel_out") or at13_active_jobs.has(key)
+
+func _native_transition_spawn(key: String,target: Vector2) -> Vector2:
+    if not target.is_finite() or not actor_transition_origins.has(key) or not imperial_actor_motion.has(key):
+        return Vector2.INF
+    var motion: Dictionary=imperial_actor_motion[key]
+    if str(motion.get("phase",""))=="door" and Time.get_ticks_msec()>=int(actor_transition_deadline_msec.get(key,0)):
+        return Vector2.INF
+    var origin:=Vector2(actor_transition_origins[key])
+    var path: PackedVector2Array=motion["path"]
+    var foot:=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+    if origin.distance_to(target)<=1.0 or SectIsometricWorldV1.native_route_coordinate(path,origin+foot)<0.0 or SectIsometricWorldV1.native_route_coordinate(path,target+foot)<0.0:
+        return Vector2.INF
+    return origin
+
+# Reuse only an already CLEAR public approach and its exact projected path.
+# No synthetic connector, obstacle bypass, or simulation movement.
+func _joined_native_approach_motion(previous: StringName,destination: StringName,origin: Vector2,target: Vector2) -> Dictionary:
+    var aliases: Dictionary={"main_hall":"hall","ren_than_duong":"body_training","linh_forest":"spirit_forest","alchemy_hall":"alchemy"}
+    var space=iso_world.imperial_space
+    for dest: StringName in [destination,previous]:
+        var route_id: String="approach:"+str(aliases.get(str(dest),str(dest)))
+        var route: Dictionary=space.native_motion_routes.get(route_id,{})
+        if route.is_empty():
+            continue
+        var path: PackedVector2Array=route["path"]
+        var lengths: PackedFloat64Array=route["distances"]
+        var from_at: float=SectIsometricWorldV1.native_route_coordinate(path,origin)
+        var to_at: float=SectIsometricWorldV1.native_route_coordinate(path,target)
+        if from_at<0.0 or to_at<0.0:
+            continue
+        var a:=mini(floori(from_at),path.size()-2)
+        var b:=mini(floori(to_at),path.size()-2)
+        var from_distance:=lerpf(float(lengths[a]),float(lengths[a+1]),from_at-float(a))
+        var to_distance:=lerpf(float(lengths[b]),float(lengths[b+1]),to_at-float(b))
+        if absf(from_distance-to_distance)<=1.0:
+            continue
+        var result: Dictionary=space.native_motion_at_fraction(route_id,to_distance/float(route["length"]))
+        if not result.is_empty():
+            result["phase"]="door"
+            return result
+    return {}
+
 func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
     # Materialize a bounded set of sect NPCs in the camera viewport. Selected
     # and working disciples take priority; off-screen and remote disciples keep
@@ -1478,24 +1556,16 @@ func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
         var key := str(disciple_id)
         if not actor_virtual_positions.has(key):
             continue
-        if field_v9_active and not iso_world.field_v9.actor_visible(key):
-            roof_hidden_count+=1
-            continue
-        if _native_map_active() and iso_world.imperial_space.forge_b2.active and not iso_world.imperial_space.forge_b2.roof_open and bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false)):
+        if _living_npc_roof_hidden(key):
             roof_hidden_count+=1
             continue
         var disciple: DiscipleState = state.disciples[disciple_id]
-        if disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty():
+        if not _living_npc_should_show(key,disciple):
             continue
-        var idle_in_sect := _is_idle_map_actor(disciple)
         var phase := StringName(disciple.work_cycle_state.get("phase",""))
         var travelling_to_work := disciple.work_group_id != &"" and phase == &"travel_out"
-        var visual_transition := Time.get_ticks_msec() < int(actor_transition_deadline_msec.get(key,0))
-        # Busy workers are represented by the worksite panel while inside. Show
-        # idle residents and short assignment transitions on the sect map.
+        var visual_transition := _living_npc_in_transit(key)
         var at13_working := at13_active_jobs.has(key)
-        if not idle_in_sect and not travelling_to_work and not visual_transition and not at13_working:
-            continue
         eligible_count+=1
         var local_top_left: Vector2 = actor_virtual_positions[key]
         var factor:=_native_actor_display_factor(key,screen_transform.x.length())
@@ -1517,6 +1587,10 @@ func _refresh_world_actor_visibility(report_overview: bool = false) -> void:
             var existing:=actor_nodes.get(key) as Control
             if existing!=null and is_instance_valid(existing) and actor_position_tweens.has(existing.get_instance_id()):
                 in_view=in_view or view.intersects(existing.get_global_rect())
+            elif visual_transition:
+                var origin:=_native_transition_spawn(key,Vector2(actor_virtual_positions[key]))
+                if origin.is_finite():
+                    in_view=in_view or view.intersects(Rect2(screen_transform*(origin+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT*(1.0-factor)),screen_size))
         if not in_view:
             continue
         var is_selected := key==native_follow_id or (disciple_id == selected_id and focused_kind != &"building")
@@ -3861,12 +3935,9 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         # Do not show stationary work while the existing actor tween is walking.
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
         if bool(row["moving"]) and str(row.get("mode","")) == "work":
-            # AT13 forging has no authored walk atlas. Restore the original
-            # modular disciple walk instead of sliding an idle smith sprite.
-            if _native_map_active() and bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false)):
-                row={}
-            else:
-                row["mode"] = "move"
+            # All jobs share the authored-body locomotion fallback. The
+            # occupational overlay resolves only a supported moving atlas.
+            row["mode"] = "move"
     if _native_map_active():
         var scale_now:=maxf(map_layer.get_global_transform().x.length(),0.001)
         # Hysteresis prevents flicker on the zoom threshold. At 5/12% the
@@ -3912,6 +3983,9 @@ func _sync_actor_positions() -> void:
                 paid_row["mine_haul_seconds"]=AT13_BINDING.paid_mine_haul_seconds(state,paid_row)
     if iso_world != null:
         iso_world.update_imperial_living_bindings(state,at13_active_jobs)
+    # Keep the exact derived approach during a canonical refresh while a
+    # real door tween is still running; never invent a persistent state field.
+    var previous_motion: Dictionary=imperial_actor_motion.duplicate()
     imperial_actor_motion.clear()
     imperial_actor_valid.clear()
     var ids: Array = state.disciples.keys()
@@ -3942,8 +4016,19 @@ func _sync_actor_positions() -> void:
             else _sect_actor_door_offset(disciple,index,idle_slots,destination)
         var world_foot := _native_actor_foot(disciple,at13_row,destination,worksite_id,index,int(idle_slots.get(key,-1))) if _native_map_active() else _iso_actor_point(destination,worksite_id)+actor_offset
         var target := world_foot - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
-        actor_virtual_positions[key] = target
         var actor := actor_nodes.get(key) as Control
+        if action_changed and previous!=destination and _native_map_active() and not imperial_actor_motion.has(key) and not bool(imperial_actor_valid.get(key,false)):
+            var origin: Vector2=actor.position if is_instance_valid(actor) else previous_virtual_position
+            var approach:=_joined_native_approach_motion(previous,destination,origin+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT,world_foot)
+            if not approach.is_empty():
+                imperial_actor_motion[key]=approach
+                target=Vector2(approach["point"])-DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+        elif not action_changed and previous==destination and _native_map_active() and not imperial_actor_motion.has(key) and not bool(imperial_actor_valid.get(key,false)):
+            var retained: Dictionary=previous_motion.get(key,{})
+            if str(retained.get("phase",""))=="door" and (_living_npc_in_transit(key) or (actor_transition_origins.has(key) and Time.get_ticks_msec()<int(actor_transition_deadline_msec.get(key,0)))):
+                imperial_actor_motion[key]=retained
+                target=Vector2(retained["point"])-DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+        actor_virtual_positions[key] = target
         var cycle_phase := StringName(disciple.work_cycle_state.get("phase",""))
         if action_changed and previous != destination:
             actor_transition_deadline_msec[key] = Time.get_ticks_msec() + 4000
@@ -4376,9 +4461,16 @@ func _finish_actor_position_tween(actor: Control, instance_id: int, tween: Tween
     actor_transition_deadline_msec.erase(str(disciple_id))
     actor_transition_origins.erase(str(disciple_id))
     if state.disciples.has(disciple_id):
-        (actor as ModularDiscipleActor).sync_action((state.disciples[disciple_id] as DiscipleState).current_action)
+        var disciple: DiscipleState=state.disciples[disciple_id]
+        (actor as ModularDiscipleActor).sync_action(disciple.current_action)
         _at13_sync_visual(str(disciple_id),actor as ModularDiscipleActor)
         _refresh_actor_status_label_visibility()
+        if _living_npc_indoor(str(disciple_id),disciple):
+            if native_follow_id==str(disciple_id):
+                _stop_native_follow()
+            if focused_kind==&"disciple" and focused_id==disciple_id:
+                _refresh_focused_disciple_point()
+            _refresh_world_actor_visibility()
 
 func _forget_actor_position_tween(instance_id: int, tween: Tween) -> void:
     if actor_position_tweens.get(instance_id) == tween:
@@ -4458,7 +4550,8 @@ func _materialize_modular_actor(key: String) -> void:
     var travel_phase := StringName(disciple.work_cycle_state.get("phase","")) == &"travel_out"
     var show_transition := Time.get_ticks_msec() < int(actor_transition_deadline_msec.get(key,0))
     if _native_map_active():
-        spawn_position=target
+        var certified_origin:=_native_transition_spawn(key,target)
+        spawn_position=certified_origin if certified_origin.is_finite() else target
     elif show_transition and actor_transition_origins.has(key):
         spawn_position = Vector2(actor_transition_origins[key])
         actor_transition_origins.erase(key)
@@ -4476,9 +4569,16 @@ func _materialize_modular_actor(key: String) -> void:
     actor_status_labels[key] = actor.status_label
     modular_live_actor_ids[key] = true
     var arrival_delta := target - spawn_position
-    if (travel_phase or show_transition) and arrival_delta.length() > 1.0 and SectMapCamera.VIEW_RECT.encloses(actor.get_global_rect()):
+    var can_show_walk:=SectMapCamera.VIEW_RECT.intersects(actor.get_global_rect()) if _native_map_active() else SectMapCamera.VIEW_RECT.encloses(actor.get_global_rect())
+    if (travel_phase or show_transition or (_native_map_active() and spawn_position!=target)) and arrival_delta.length() > 1.0 and can_show_walk:
         actor.play_walk_for_delta(arrival_delta)
         _animate_actor_position(actor,target)
+    elif spawn_position!=target:
+        actor.position=target
+        actor_transition_origins.erase(key)
+    if _native_map_active() and _living_npc_indoor(key,disciple) and not _living_npc_in_transit(key):
+        _recycle_modular_actor(key)
+        return
     _at13_sync_visual(key,actor)
 
 func _take_modular_actor() -> ModularDiscipleActor:
