@@ -1,0 +1,76 @@
+name: PXT05 R1 Gold Standard - isolated art gate
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'tools/art/original_world_factory/pve_pxt05_*'
+      - '.github/workflows/pve-pxt05-r1-gold.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  r1-original-art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: uwl-r1-r3-review
+          path: uwl-base
+          github-token: ${{ github.token }}
+          run-id: 49333604402
+      - name: Install Blender and native Godot
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil xvfb libgl1-mesa-dri
+          bash tools/qa/install_godot_linux.sh
+      - name: Author new ground and scenic geometry
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          /usr/bin/python3 -m py_compile "$D"/pve_pxt05_*.py
+          /usr/bin/python3 "$D/pve_pxt05_author.py" author --library uwl-base --out pxt05-source
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt05_scene.py" -- pxt05-source
+          /usr/bin/python3 "$D/pve_pxt05_author.py" pack --out pxt05-source --review pxt05-review
+      - name: Verify immutable art-only authority
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("pxt05-review")
+          r=json.loads((p/"registry.json").read_text())
+          b=json.loads(pathlib.Path("uwl-base/registry.json").read_text())
+          assert r["map_id"]=="hunt_r01" and r["approval"]=="PENDING_VISUAL_R1"
+          assert r["source_registry_sha256"]==hashlib.sha256(pathlib.Path("uwl-base/registry.json").read_bytes()).hexdigest()
+          assert not r["physical_activation"] and not r["inherited_gameplay"] and r["legacy_prop_sprites"]==0
+          assert len(b["maps"])==30 and not any(m["physical_activation"] for m in b["maps"])
+          assert r["scene"]["open_ground_footprint_proxy"]>=.70 and len(r["chunks"])==48
+          for c in r["chunks"]:
+              assert hashlib.sha256((p/c["file"]).read_bytes()).hexdigest()==c["sha256"]
+          PY
+      - name: Godot real runtime evidence R1
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pxt05"
+          cp tools/art/original_world_factory/pve_pxt05_capture.gd "$RUNNER_TEMP/pxt05/review.gd"
+          printf '[application]\nconfig/name="PXT05 R1 native art gate"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/pxt05/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/pxt05" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://review.gd -- "$GITHUB_WORKSPACE/pxt05-review" 2>&1 | tee pxt05-review/godot.log
+          test "$(find pxt05-review -name '*_godot.png' | wc -l)" -eq 5
+          test -s pxt05-review/pxt05_performance.json
+          if grep -E 'SCRIPT ERROR|Parse Error' pxt05-review/godot.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt05-r1-godot-review
+          path: pxt05-review/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt05-r1-editable-source
+          path: pxt05-source/
+          if-no-files-found: warn
+          retention-days: 14
