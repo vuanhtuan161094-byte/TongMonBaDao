@@ -52,7 +52,7 @@ DESIGNS={
  (1350,900,120,110,8,['reed_bed','wet_boulder']),
  (210,520,90,73,6,['reed_bed','wet_boulder'])],
  fixed=[('waterside_stela',1000,728,.83,0),('wet_boulder',955,725,.75,0),('fallen_tree',1140,340,.89,0),('wet_boulder',657,440,.78,0)])}
-BROOK=[(240,100,.61),(250,260,.61),(275,410,.60),(320,510,.60),(345,595,.60),(326,690,.60),(300,835,.60),(230,1100,.60)]
+BROOK=[(240,-200,.61),(221,50,.61),(249,166,.61),(233,260,.61),(260,342,.60),(275,410,.60),(307,462,.60),(320,510,.60),(345,595,.60),(335,662,.60),(306,735,.60),(302,825,.60),(275,907,.60),(230,1100,.60)]
 SCENIC={
 1:[("truc_teahouse",850,410,97),("mist_brook_bridge",345,595,86),("old_bamboo_shrine",1155,350,80)],
 2:[("celestial_gate",1010,390,112),("cloudwatch_spire",1180,230,98),("sword_court",420,305,108)],
@@ -90,7 +90,8 @@ def profile(r,u,v):
     height=height*(1-route)+base*route
     if r==1:
         bd,bg=path_field(u,v,BROOK)
-        carve=smooth((27-bd)/15)
+        half_width=12+3.1*np.sin(v*.028)+1.7*np.sin(v*.067)
+        carve=smooth((half_width+14-bd)/14)
         height=height*(1-carve)+(bg-.095)*carve
     if r==3:
         # One compact shallow pond at the upper side of the field; the open lower
@@ -184,11 +185,20 @@ def pigment(r,bed,top,path,lib):
         worn=court*(.88+.12*n1)
         col=col*(1-worn[...,None])+slate*worn[...,None]
     if r==1:
-        bd,bg=path_field(a,b,BROOK);wet=smooth((29-bd)/12)
-        col=col*(1-wet[...,None]*.66)+(np.array([82,99,58])+detail*.60)*wet[...,None]*.66
-        water=smooth((13-bd)/4)
-        glint=(np.sin(a*.15+b*.06+np.sin(b*.039)*1.7)*np.cos(b*.065)+1)*.5
-        rgb=np.array([56,124,106])+(glint*15+(n2-.5)*9)[...,None]
+        bd,bg=path_field(a,b,BROOK)
+        half_width=12+3.1*np.sin(b*.028)+1.7*np.sin(b*.067)
+        # Material baked onto the actual shallow cut: no floating ribbon mesh.
+        bank=bd+(n2-.5)*4.0
+        wet=smooth((half_width+13-bank)/12)
+        gravel=smooth((half_width+7-bank)/5)*(1-smooth((half_width-1-bank)/4))
+        col=col*(1-wet[...,None]*.60)+(np.array([78,94,53])+detail*.78)*wet[...,None]*.60
+        col=col*(1-gravel[...,None]*.55)+(np.array([125,121,82])+detail*.83)*gravel[...,None]*.55
+        water=smooth((half_width+1-bank)/3.7)
+        deep=smooth((half_width-bank)/np.maximum(half_width,1))
+        ripple=np.sin(b*.37+np.sin(a*.16+b*.04)*1.7)
+        streak=smooth((ripple-.71)/.25)*smooth((n2-.38)/.27)
+        rgb=np.array([87,143,111])*(1-deep[...,None])+np.array([37,107,101])*deep[...,None]
+        rgb+=(streak*26+(n2-.5)*15)[...,None]
         col=col*(1-water[...,None])+rgb*water[...,None]
     if r==3:
         wet=smooth((.90-h)/.42)*smooth((h-.30)/.16)
@@ -302,7 +312,7 @@ def author(r,out,lib):
     (out/'terrain.mtl').write_text('newmtl PXT_pigment\nKa 0.20 0.20 0.20\nKd 1.0 1.0 1.0\nKs 0.02 0.02 0.02\nmap_Kd pigment.png\n')
     rows=author_placements(r,bed,top,lib)
     rec=dict(id=f'pxt_hunt_r{r:02d}_study01',map_id=f'hunt_r{r:02d}',authority='art_study_only',physical_activation=False,source_registry_sha256=REG_SHA,projection=[25,13,K],dimensions=[W,H],grid=[X0,Y0,STEP,NX,NY],height_min=float(top.min()),height_max=float(top.max()),water_vertices=int((bed<.45).sum()) if r==3 else 0,focus=list(DESIGNS[r]['focus']),placements=rows,relief_sha256=sha((out/'relief.npz').read_bytes()),pigment_sha256=sha((out/'pigment.png').read_bytes()),mesh_sha256=sha((out/'terrain.obj').read_bytes()))
-    rec["art_revision"]="PXT03_CLASSIC_HYBRID_WORLD"
+    rec["art_revision"]="PXT03_CLASSIC_HYBRID_WORLD_R1_R3_FIX" if r in (1,3) else "PXT03_CLASSIC_HYBRID_WORLD"
     rec["scenic_reservations"]=[dict(id=name,ground_uv=[u,v],radius=rad) for name,u,v,rad in SCENIC[r]]
     # Visual footprint proxy only: not navigation, collision or actual walkability.
     a,b=np.meshgrid(np.arange(4,W,8),np.arange(4,H,8))

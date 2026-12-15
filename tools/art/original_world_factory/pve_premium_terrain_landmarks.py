@@ -188,9 +188,10 @@ def decorate(rec,data,pigment):
     def moon_gate():
         # A proper carved stone ring, low ruined side balustrades, not a floating arch sprite.
         slab("moon gate broad foundation",(0,0,-.15),3.12,1.94,.30,rng)
-        for i in range(26):
-            a=i*TAU/28+.014;b=(i+1)*TAU/28-.014
-            if i in (18,19):continue
+        # Complete load-bearing stone ring on the existing foundation.
+        # No unsupported voussoirs: both sides reach the base.
+        for i in range(28):
+            a=i*TAU/28+.010;b=(i+1)*TAU/28-.010
             g["stone_arch_segment"](a,b,1.12,1.38,1.40,.23,"stonework" if i%3 else "slate")
         for j in range(3):slab("wet shrine approach step",(0,-.93-j*.28,.075-j*.065),1.82+j*.10,.32,.13,rng)
         for x in (-1.45,1.45):
@@ -263,12 +264,17 @@ def decorate(rec,data,pigment):
                 a=j*9+i;faces.append((a,a+9,a+10,a+1))
         water_mesh(label,vs,faces,uvs,water_material(label,True))
         receipts.append(dict(id=label,vertices=len(vs),art_only=True))
-    if r==1:ribbon("R01 shallow woodland brook",BROOK,12)
+    if r==1:
+        # Water is the original authored relief pigment; avoid the hard-edged
+        # raised ribbon seen in native PXT03. Preserve bridge and original bank.
+        receipts.append(dict(id="R01 shallow woodland brook",representation="terrain_baked_pigment",art_only=True))
     if r==3:
         # Upward single water plane intersects the real basin: no artificial white outline.
         z=.451;coords=[(X0,Y0),(X0+(NX-1)*STEP,Y0),(X0+(NX-1)*STEP,Y0+(NY-1)*STEP),(X0,Y0+(NY-1)*STEP)]
         water_mesh("R03 continuous jade basin water",[tuple(xyz(u,v,z)) for u,v in coords],[(0,3,2,1)],[texuv(u,v) for u,v in coords],water_material("R03 shallow depth jade water"))
-        ribbon("R03 short shallow feeder creek",FALL,10)
+        # Feeder is already carved and shaded in the terrain material. Removing
+        # its separate sheet eliminates the hard strip at the pond inlet.
+        receipts.append(dict(id="R03 short shallow feeder creek",representation="terrain_baked_pigment",art_only=True))
         # Lotus geometry, leaf veins and clustered flowers float on the actual lake surface.
         leaves=Batch();blooms=Batch();count=0
         for cx,cy in [(275,275),(350,394),(535,260),(611,315),(445,240)]:

@@ -10,6 +10,8 @@ on:
 permissions:
   contents: read
   actions: read
+env:
+  REUSE_PXT03_R2: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[pxt03-r2-reuse]') }}
 jobs:
   terrain:
     runs-on: ubuntu-latest
@@ -20,7 +22,29 @@ jobs:
         realm: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
+      - name: Reuse exact passed R02 source
+        if: env.REUSE_PXT03_R2 == 'true' && matrix.realm == 2
+        uses: actions/download-artifact@v4
+        with:
+          name: pxt-r2
+          path: uwl-terrain
+          github-token: ${{ github.token }}
+          run-id: 49485348314
+      - name: Verify R02 unchanged
+        if: env.REUSE_PXT03_R2 == 'true' && matrix.realm == 2
+        run: |
+          python3 - <<'PY'
+          import pathlib,hashlib,json
+          p=pathlib.Path("uwl-terrain/r02")
+          d=json.loads((p/"placement.json").read_text())
+          b=json.loads((p/"landmark_receipt.json").read_text())
+          assert d["map_id"]=="hunt_r02" and d["art_revision"]=="PXT03_CLASSIC_HYBRID_WORLD"
+          assert b["realm"]==2 and not d["physical_activation"]
+          for file,key,record in [("terrain.png","terrain_sha256",b),("terrain.blend","blend_sha256",b),("relief.npz","relief_sha256",d),("pigment.png","pigment_sha256",d),("terrain.obj","mesh_sha256",d)]:
+              assert hashlib.sha256((p/file).read_bytes()).hexdigest()==record[key]
+          PY
       - name: Download exact CI05 source library
+        if: env.REUSE_PXT03_R2 != 'true' || matrix.realm != 2
         uses: actions/download-artifact@v4
         with:
           name: uwl-r1-r3-review
@@ -28,8 +52,10 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 49333604402
       - name: Install Blender and raster tools
+        if: env.REUSE_PXT03_R2 != 'true' || matrix.realm != 2
         run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy python3-pil
       - name: Author and bake classic open field
+        if: env.REUSE_PXT03_R2 != 'true' || matrix.realm != 2
         env:
           REALM: ${{ matrix.realm }}
         run: |
