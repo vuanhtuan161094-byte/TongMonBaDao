@@ -2,10 +2,12 @@ import json,sys,subprocess
 from pathlib import Path
 import numpy as np
 p=Path(sys.argv[1])
+m=json.loads((p/"source/manifest.json").read_text())
+assert m["revision"]=="PAINTED_R1_NATIVE" and set(m["painted_source_blobs"])=={"05","08"} and len(m["effects"])==8
 names=["F01_"+x+"-slow" for x in ("L02_COAT","L03_SEAL","L04_GATHER","L05_RIBBON","L06_CUT","L07_EDGE","L08_CONTACT","L09_DECAY")]+["F01_COMPOSITE_HIT-"+m for m in ("slow","fast","light")]+["F01_COMPOSITE_MISS-slow"]
 for stem in names:
     rec=json.loads((p/"receipts"/(stem+".json")).read_text())
-    assert rec["native"] and rec["revision"]=="R2_PREMIUM_NATIVE" and rec["frames"]==240 and rec["active_frames"]>8
+    assert rec["native"] and rec["revision"]=="PAINTED_R1_NATIVE" and rec["frames"]==240 and rec["active_frames"]>8
     assert not rec["gameplay"] and not rec["character_animation"] and not rec["K01_replaced"]
     if "COMPOSITE" in stem:
         cut=[e for e in rec["events"] if e["id"]=="F01_L06_CUT"];edge=[e for e in rec["events"] if e["id"]=="F01_L07_EDGE"]

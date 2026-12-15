@@ -24,6 +24,7 @@ jobs:
             tools/vfx/studio_v2/sword_production/f01_individual
             godot/labs/character_family/aschar_v9_batch1
             godot/labs/combat_lab/sword_batch6_20261124/f01_sharp_energy
+            godot/labs/combat_lab/sword_batch6_20261124/source
       - name: Restore exact E01 R2 native materials
         uses: actions/download-artifact@v4
         with:

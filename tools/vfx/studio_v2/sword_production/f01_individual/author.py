@@ -3,6 +3,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import numpy as np
 from PIL import Image, ImageDraw
+from painted import painted,BLOBS
 master,out=map(Path,sys.argv[1:3])
 assert hashlib.sha256((master/"E01_COMPOSITE.efkproj").read_bytes()).hexdigest()=="6233b2389de050bc149efb55d0c2afd97161948b7959f2ee6812c9c4c6ada5df"
 out.mkdir(parents=True,exist_ok=True)
@@ -153,7 +154,10 @@ def texture(shape,k,folder,base):
     elif shape=="RIBBON" and k==1:
         col=(np.array((138,90,45),dtype=np.float32)/255)*(.78+.22*n[...,None])
     else:col=pal*(.79+.21*n[...,None])
-    im=np.dstack((sat(col),a));assert np.isfinite(im).all() and int((a>.04).sum())>500,(shape,k)
+    im=np.dstack((sat(col),a))
+    im=painted(shape,k,x,y,d,taper,end,im)
+    im[...,3]*=sat((.98-np.abs(y))/.10)*sat((.98-np.abs(x))/.10)
+    assert np.isfinite(im).all() and int((im[...,3]>.04).sum())>500,(shape,k)
     Image.fromarray(np.uint8(im*255+.5),"RGBA").save(tex/"Jade.png")
     mat=folder/"Materials";mat.mkdir(exist_ok=True);src=master/base/"Materials/Energy.efkmat"
     shutil.copy2(src,mat/"Energy.efkmat");assert (mat/"Energy.efkmat").read_bytes()==src.read_bytes()
@@ -227,5 +231,5 @@ for key,(shape,life,size,sc,rot,bases,blends,alphas) in configs.items():
     proj.find("EndFrame").text=str(life+2);proj.find("IsLoop").text="False"
     ET.ElementTree(proj).write(out/(name+".efkproj"),encoding="utf-8",xml_declaration=True)
     records.append({"effect":name,"nodes":nodes,"life_frames":life,"material":"byte-identical E01 R2 compiled material"})
-(out/"manifest.json").write_text(json.dumps({"skill":"F01","form":"NHAN","revision":"R2_PREMIUM_NATIVE","master":"7f357f788012be2ea2fd6313226a4f3b05c85e07","effects":records,"K01":"HOLD: exact spectral artwork archive absent; no replacement","held_sword":"G02 original reference only; no asset edits","IMP01":"unchanged; L08 is isolated contact accent, not replacement","locked_base_release_frame":12,"locked_action_end_frame":30,"gameplay":False,"actor_animation":False},indent=2))
+(out/"manifest.json").write_text(json.dumps({"skill":"F01","form":"NHAN","revision":"PAINTED_R1_NATIVE","painted_source_blobs":BLOBS,"master":"7f357f788012be2ea2fd6313226a4f3b05c85e07","effects":records,"K01":"HOLD: exact spectral artwork archive absent; no replacement","held_sword":"G02 original reference only; no asset edits","IMP01":"unchanged; L08 is isolated contact accent, not replacement","locked_base_release_frame":12,"locked_action_end_frame":30,"gameplay":False,"actor_animation":False},indent=2))
 print("F01_SOURCE_OK",len(records),"native effects",sum(len(x["nodes"]) for x in records),"native nodes including animated motes")
