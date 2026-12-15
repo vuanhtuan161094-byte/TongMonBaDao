@@ -15,13 +15,17 @@ def fetch(url):
 def file_record(entry):
     if isinstance(entry,dict) and "url" in entry:return entry
     raise ValueError("Unexpected asset file schema")
+def keys_ci(data):
+    return {str(k).casefold():v for k,v in data.items()} if isinstance(data,dict) else {}
 def choose(data,key,fmt):
+    levels=keys_ci(keys_ci(data).get(key.casefold(),{}))
     for res in ("2k","1k","4k"):
-        e=data.get(key,{}).get(res,{})
+        e=keys_ci(levels.get(res,{}))
         for ext in fmt:
-            if ext in e and isinstance(e[ext],dict) and "url" in e[ext]:
-                return e[ext],res
-    raise ValueError(f"No usable {key} in {list(data)}")
+            value=e.get(ext.casefold())
+            if isinstance(value,dict) and "url" in value:
+                return value,res
+    raise ValueError(f"No usable {key} in {list(data)}; available resolutions: {list(levels)}")
 def safe_path(root,key):
     p=pathlib.PurePosixPath(urllib.parse.unquote(key).replace("\\","/"))
     assert not p.is_absolute() and ".." not in p.parts,p
@@ -41,6 +45,8 @@ def main(root):
     for aid in TEXTURES+MODELS:
         raw=fetch("https://api.polyhaven.com/files/"+aid);data=json.loads(raw)
         if "data" in data and isinstance(data["data"],dict):data=data["data"]
+        print("PXT06_SOURCE_SCHEMA",aid,list(data),flush=True)
+        data=keys_ci(data)
         records=[];base=root/aid;base.mkdir(exist_ok=True)
         a={"license":"CC0","source":"https://polyhaven.com/a/"+aid,"files":records}
         if aid in TEXTURES:
