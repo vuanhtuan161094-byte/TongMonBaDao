@@ -28,13 +28,13 @@ func _rebuild() -> void:
 		remove_child(child)
 		child.queue_free()
 	var background := ColorRect.new()
-	background.color = UI.DEEP
+	background.color = Color("0d2829")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	UI.add_facility_backdrop(self,"residence")
 	var backdrop := get_node_or_null("PremiumFacilityBackdrop") as TextureRect
 	if backdrop != null:
-		backdrop.modulate.a = 0.18
+		backdrop.modulate.a = 0.12
 	var shell := _make_shell()
 	add_child(shell)
 	# One full-screen facility, two distinct tasks. No page-level scroll;
@@ -90,8 +90,8 @@ func _make_shell() -> MarginContainer:
 	var header := HBoxContainer.new()
 	var stack := VBoxContainer.new()
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stack.add_child(UI.label("Đệ Tử Xá", 32, UI.PAPER, true))
-	stack.add_child(UI.label(str(_vm.get("residence_type_summary","1 loại công trình · có thể xây nhiều căn.")), 12, UI.MUTED, false))
+	stack.add_child(UI.label("Đệ Tử Xá", 32, Color("e2c686"), true))
+	stack.add_child(UI.label(str(_vm.get("residence_type_summary","1 loại công trình · có thể xây nhiều căn.")), 13, Color("acc4b8"), false))
 	header.add_child(stack)
 	var close_button := UI.button("‹  VỀ BẢN ĐỒ", false, UI.GOLD)
 	close_button.pressed.connect(func(): closed.emit())
@@ -103,7 +103,7 @@ func _make_shell() -> MarginContainer:
 	column.add_child(line)
 	var feedback := str(_vm.get("feedback", ""))
 	if not feedback.is_empty():
-		column.add_child(UI.label(feedback, 12, UI.JADE, false))
+		column.add_child(UI.label(feedback, 13, Color("c5e0c8"), false))
 	return margin
 
 func _build_rooms_panel() -> Control:

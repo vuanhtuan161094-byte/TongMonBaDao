@@ -70,14 +70,14 @@ func _rebuild() -> void:
 	_pages.clear()
 	_nav.clear()
 	var bg := ColorRect.new()
-	bg.color = UI.DEEP
+	bg.color = Color("0d2829")
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(bg)
 	UI.add_facility_backdrop(self,"hall")
 	var backdrop := get_node_or_null("PremiumFacilityBackdrop") as TextureRect
 	if backdrop != null:
-		backdrop.modulate.a = 0.18
+		backdrop.modulate.a = 0.12
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["margin_left","margin_right","margin_top","margin_bottom"]:
@@ -91,13 +91,16 @@ func _rebuild() -> void:
 	back.name = "HallBackToMap"
 	back.pressed.connect(func(): closed.emit())
 	header.add_child(back)
-	var title := UI.label("Đại Điện",32,UI.PAPER,true)
+	var title := UI.label("Đại Điện",32,Color("e2c686"),true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	for entry in [["spirit_stones","Linh Thạch","gold"],["treasury","Ngân khố","resource"]]:
 		if _vm.has(entry[0]):
 			var token := UI.resource_item(str(entry[1]),str(_vm[entry[0]]),str(entry[2]))
 			token.custom_minimum_size.x = 176
+			for child in token.get_children():
+				if child is Label:
+					child.add_theme_color_override("font_color",Color("f2ecda"))
 			header.add_child(token)
 	# Horizontal navigation returns the full canvas width to the actual pages.
 	var sidebar := UI.panel("HallNavigation",UI.BORDER,UI.SURFACE)
@@ -129,7 +132,7 @@ func _rebuild() -> void:
 	set_tab_index(_tab_index)
 	var feedback := str(_vm.get("feedback",""))
 	if not feedback.is_empty():
-		var message := UI.label(feedback,13,UI.JADE,false)
+		var message := UI.label(feedback,13,Color("c5e0c8"),false)
 		message.name = "HallFeedback"
 		root.add_child(message)
 

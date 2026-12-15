@@ -51,13 +51,13 @@ func _rebuild() -> void:
 		remove_child(child)
 		child.queue_free()
 	var background := ColorRect.new()
-	background.color = UI.DEEP
+	background.color = Color("0d2829")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	UI.add_facility_backdrop(self,"guidance")
 	var backdrop := get_node_or_null("PremiumFacilityBackdrop") as TextureRect
 	if backdrop != null:
-		backdrop.modulate.a = 0.18
+		backdrop.modulate.a = 0.12
 	var shell := _make_shell()
 	add_child(shell)
 	var body := HBoxContainer.new()
@@ -87,8 +87,8 @@ func _make_shell() -> MarginContainer:
 	header.add_child(building_art)
 	var stack := VBoxContainer.new()
 	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stack.add_child(UI.label("Dẫn Tiên Đài", 32, UI.PAPER, true))
-	stack.add_child(UI.label("Ứng viên • Tam Căn / Tứ Tính • tiếp dẫn", 12, UI.MUTED, false))
+	stack.add_child(UI.label("Dẫn Tiên Đài", 32, Color("e2c686"), true))
+	stack.add_child(UI.label("Ứng viên • Tam Căn / Tứ Tính • tiếp dẫn", 13, Color("acc4b8"), false))
 	header.add_child(stack)
 	var reduce := UI.button("Hiệu ứng: %s" % VIS_QUALITY.mode_label(), false, UI.JADE)
 	reduce.name = "VISReducedMotionGuidance"
@@ -111,7 +111,7 @@ func _make_shell() -> MarginContainer:
 	# fixed decision controls below the 1280x720 safe area after recruitment.
 	var recruited: Dictionary = _vm.get("recruited_disciple", {})
 	if not feedback.is_empty() and recruited.is_empty():
-		column.add_child(UI.label(feedback, 12, UI.JADE, false))
+		column.add_child(UI.label(feedback, 13, Color("c5e0c8"), false))
 	return margin
 
 func _candidate() -> Dictionary:

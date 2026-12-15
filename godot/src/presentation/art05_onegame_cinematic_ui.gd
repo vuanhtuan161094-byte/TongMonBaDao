@@ -734,6 +734,7 @@ func _facility_apply_tab() -> void:
     for index in range(nav.get_child_count()):
         var button := nav.get_child(index) as Button
         var active := index == _facility_tab_index
+        button.text = ["Tổng quan","Giao dịch","Kho vật phẩm"][index] if selected_building == SectMapPresentation.DEST_WAREHOUSE else ["Tổng quan","Điều hành","Tình trạng"][index]
         IMPERIAL_UI02.skin_navigation(button,active)
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
@@ -807,6 +808,16 @@ func _facility_apply_tab() -> void:
         if dashboard:
             _facility04_action_skin(overview_action,true)
             overview_action.text = "Xem điều kiện xây  ›" if _facility_dashboard_site()==null else _facility04_primary_label()+"  ›"
+    if _fg_facility_enabled():
+        _fg_facility_layout()
+        _fg_polish_metrics()
+        if selected_building == SectMapPresentation.DEST_WAREHOUSE:
+            if title != null and _facility_tab_index == 2:
+                title.text = "KHO VẬT PHẨM"
+            if overview_action != null and overview:
+                overview_action.text = "Giao dịch  ›"
+    else:
+        _fg_restore_artwork()
     _facility_actions_sync()
 
 func _facility_update() -> void:
@@ -972,8 +983,6 @@ func _facility_fullscreen_reflow() -> void:
         building_operation_live_content.custom_minimum_size.x = 521
     if _facility_dashboard_enabled():
         _facility_dashboard_layout(has_picker)
-    elif _fg_facility_enabled():
-        _fg_facility_layout()
     _facility_apply_tab()
 
 
@@ -2880,10 +2889,10 @@ func _art05_repack_galleries() -> void:
         return
     var gallery := building_operation_live_content.get_node_or_null("Art02WarehouseStockGallery") as GridContainer
     if gallery != null:
-        gallery.columns = 3 if selected_building == SectMapPresentation.DEST_WAREHOUSE else 2
+        gallery.columns = 5 if selected_building == SectMapPresentation.DEST_WAREHOUSE else 2
         for child in gallery.get_children():
             if child is Control:
-                child.custom_minimum_size.x = 174
+                child.custom_minimum_size.x = 220 if selected_building == SectMapPresentation.DEST_WAREHOUSE else 174
     var alchemy := building_operation_live_content.get_node_or_null("Art02AlchemyIngredientGallery") as HBoxContainer
     if alchemy != null:
         # Turn an overflowing horizontal recipe strip into a two-column real inventory view.
@@ -3201,10 +3210,12 @@ func _fg_facility_metrics() -> bool:
     return true
 
 func _fg_facility_layout() -> void:
+    var full_inventory := selected_building == SectMapPresentation.DEST_WAREHOUSE and _facility_tab_index == 2
+    _fg_restore_artwork()
     var reading := building_operation_panel.get_node_or_null("FacilityReadingSurface") as Panel
     if reading != null:
-        reading.position = Vector2(508,234)
-        reading.size = Vector2(740,462)
+        reading.position = Vector2(24 if full_inventory else 508,234)
+        reading.size = Vector2(1224 if full_inventory else 740,462)
     var art := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
     if art != null:
         art.size = Vector2(470,322)
@@ -3212,10 +3223,15 @@ func _fg_facility_layout() -> void:
     if caption != null:
         caption.position = Vector2(24,568)
         caption.size = Vector2(470,42)
+    if full_inventory:
+        for target in [art,caption]:
+            if target != null and target.visible:
+                target.set_meta("fg_inventory_hidden",true)
+                target.hide()
     var section := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
     if section != null:
-        section.position = Vector2(525,244)
-        section.size = Vector2(462,35)
+        section.position = Vector2(42 if full_inventory else 525,244)
+        section.size = Vector2(1150 if full_inventory else 462,35)
         section.add_theme_color_override("font_color",FG_JADE)
     var action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
     if action != null:
@@ -3231,14 +3247,112 @@ func _fg_facility_layout() -> void:
     if building_management_container != null:
         building_management_container.custom_minimum_size.x = 674
     if building_operation_live_panel != null:
-        building_operation_live_panel.position = Vector2(522,286)
-        building_operation_live_panel.size = Vector2(710,400)
+        building_operation_live_panel.position = Vector2(39 if full_inventory else 522,286)
+        building_operation_live_panel.size = Vector2(1193 if full_inventory else 710,400)
         building_operation_live_panel.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
     if building_operation_live_scroll != null:
         building_operation_live_scroll.position = Vector2(2,2)
-        building_operation_live_scroll.size = Vector2(704,394)
+        building_operation_live_scroll.size = Vector2(1187 if full_inventory else 704,394)
     if building_operation_live_content != null:
-        building_operation_live_content.custom_minimum_size.x = 674
+        building_operation_live_content.custom_minimum_size.x = 1156 if full_inventory else 674
+
+# FG02: scope the artwork toggle to the warehouse inventory view.
+func _fg_restore_artwork() -> void:
+    for path in ["BuildingOperationArtFrame","FacilityArtworkCaption"]:
+        var target := building_operation_panel.get_node_or_null(path) as Control
+        if target != null and target.has_meta("fg_inventory_hidden"):
+            target.show()
+            target.remove_meta("fg_inventory_hidden")
+
+func _fg_polish_metrics() -> void:
+    if building_operation_metrics == null:
+        return
+    var icon_keys: Array = []
+    match selected_building:
+        SectMapPresentation.DEST_WAREHOUSE:
+            icon_keys = ["resources/cargo","facilities/warehouse","resources/gold_orb","resources/ling_stone"]
+        SectMapPresentation.DEST_CULTIVATION:
+            icon_keys = ["facilities/cultivation_altar","resources/blue_orb","facilities/body_training","facilities/disciple"]
+        SectMapPresentation.DEST_BODY_TRAINING:
+            icon_keys = ["facilities/body_training","facilities/disciple","resources/body_orb","resources/ling_stone"]
+        SectMapPresentation.DEST_MEDICINE:
+            icon_keys = ["resources/jade_pills","resources/cargo","facilities/medicine_hall","facilities/disciple"]
+        SectMapPresentation.DEST_GATE:
+            icon_keys = ["facilities/sect_gate","facilities/pve","facilities/world_map","resources/cargo"]
+    for index in range(building_operation_metrics.get_child_count()):
+        var card := building_operation_metrics.get_child(index) as PanelContainer
+        if card == null:
+            continue
+        var style := _art05_style(Color("183d36"),Color("72917c"),1,9)
+        style.shadow_size = 0
+        style.content_margin_left = 12
+        style.content_margin_right = 10
+        style.content_margin_top = 7
+        style.content_margin_bottom = 7
+        card.add_theme_stylebox_override("panel",style)
+        for node in card.find_children("*","Label",true,false):
+            var label := node as Label
+            var is_value := label.name == "MetricValue"
+            label.add_theme_color_override("font_color",FG_GOLD if is_value else FG_WHITE)
+            label.add_theme_font_override("font",SECT_UI_THEME.font_face("strong" if is_value else "body"))
+            label.add_theme_font_size_override("font_size",24 if is_value else 13)
+            label.autowrap_mode = TextServer.AUTOWRAP_OFF
+            label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+            label.tooltip_text = label.text
+        if index >= icon_keys.size() or card.get_child_count() == 0:
+            continue
+        var row := card.get_child(0) as HBoxContainer
+        if row == null or row.get_child_count() == 0:
+            continue
+        var texture := IMPERIAL_UI02.texture(str(icon_keys[index]))
+        if texture == null:
+            continue
+        var picture := row.get_node_or_null("FGMetricGlyph") as TextureRect
+        if picture == null:
+            var previous := row.get_child(0) as Control
+            if previous != null:
+                previous.hide()
+            picture = TextureRect.new()
+            picture.name = "FGMetricGlyph"
+            picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+            picture.custom_minimum_size = Vector2(42,42)
+            picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+            picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            row.add_child(picture)
+            row.move_child(picture,0)
+        picture.texture = texture
+
+func _fg_profile_action_row(details: Panel) -> void:
+    # Existing command signals and eligibility remain unchanged.
+    var actions: Array[Button] = []
+    for child in details.get_children():
+        if child is Button and child.position.y >= 340.0 and child.position.y < 390.0:
+            actions.append(child as Button)
+    if actions.is_empty():
+        return
+    actions.sort_custom(func(a: Button,b: Button) -> bool: return a.position.x < b.position.x)
+    var width := floorf((details.size.x-36.0-8.0*float(actions.size()-1))/float(actions.size()))
+    for index in range(actions.size()):
+        var button := actions[index]
+        if button.tooltip_text.is_empty():
+            button.tooltip_text = button.text
+        if button.name == "LocateDiscipleOnMap":
+            button.text = "Định vị"
+        button.position = Vector2(18.0+float(index)*(width+8.0),344.0)
+        button.custom_minimum_size = Vector2.ZERO
+        button.clip_text = true
+        button.size = Vector2(width,40)
+        button.add_theme_font_size_override("font_size",13)
+        var primary := str(button.name) in ["V57TuViGateAction","BodyGateRealCommit","SectInjuryTreatmentAction"]
+        button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if primary else FG_JADE,FG_GOLD,1,8))
+        button.add_theme_stylebox_override("hover",_art05_style(Color("416757"),FG_GOLD,1,8))
+        button.add_theme_stylebox_override("pressed",_art05_style(Color("294a3d"),FG_GOLD,1,8))
+        button.add_theme_stylebox_override("disabled",_art05_style(Color("d7d3c0"),Color("a59c82"),1,8))
+        button.add_theme_color_override("font_color",FG_DEEP if primary else FG_WHITE)
+        button.add_theme_color_override("font_hover_color",FG_WHITE)
+        button.add_theme_color_override("font_pressed_color",FG_WHITE)
+        button.add_theme_color_override("font_disabled_color",Color("505448"))
 
 func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     # Actual 1280x720 profile capture showed the old parchment shell breaking
@@ -3265,6 +3379,7 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     var details := scroll.get_parent() as Panel
     if details == null:
         return
+    _fg_profile_action_row(details)
     var light := tab_name in ["Tổng Quan","Thuộc tính","Trang bị"]
     var wide := not light
     if wide:
@@ -4087,7 +4202,6 @@ func _art02_show_warehouse_items() -> void:
     search.add_theme_color_override("font_placeholder_color",Color("526b61"))
     search.add_theme_stylebox_override("normal",_art05_style(Color("fff4d7"),Color("bda36a"),1,7))
     search.add_theme_stylebox_override("focus",_art05_style(Color("fff4d7"),FG_JADE,2,7))
-    browser.add_child(search)
     var filters := HBoxContainer.new()
     filters.name = "WarehouseInventoryFilters"
     filters.add_theme_constant_override("separation",6)
@@ -4111,6 +4225,10 @@ func _art02_show_warehouse_items() -> void:
     for option in [["Tên A–Z","name"],["Tồn kho nhiều","amount"],["Dùng được nhiều","available"]]:
         sort.add_item(str(option[0]))
         sort.set_item_metadata(sort.item_count-1,str(option[1]))
+    search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    category.custom_minimum_size.x = 230
+    category.size_flags_horizontal = Control.SIZE_FILL
+    filters.add_child(search)
     filters.add_child(category)
     filters.add_child(sort)
     browser.add_child(filters)
@@ -4266,51 +4384,69 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
         results.add_child(empty)
         _facility_apply_light_controls(results)
         return
-    var categories := ["materials","medicine","manuals","other","equipment"]
-    var displayed := 0
-    for category in categories:
-        var group_records: Array[Dictionary] = []
-        for record in filtered:
-            if str(record.get("category","")) == category:
-                group_records.append(record)
-        if group_records.is_empty():
+    # One global sorted stock grid; the existing category filter remains.
+    var grid := GridContainer.new()
+    grid.name = "Art02WarehouseStockGallery"
+    grid.columns = 5
+    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    grid.add_theme_constant_override("h_separation",8)
+    grid.add_theme_constant_override("v_separation",8)
+    var stock_heading := Label.new()
+    stock_heading.name = "WarehouseGroupLabel_stock"
+    stock_heading.text = "VẬT TƯ & NGUYÊN LIỆU"
+    stock_heading.add_theme_font_size_override("font_size",15)
+    results.add_child(stock_heading)
+    results.add_child(grid)
+    var equipment_rows: Array[Dictionary] = []
+    for record in filtered:
+        if str(record.get("category","")) == "equipment":
+            equipment_rows.append(record)
             continue
-        var heading := Label.new()
-        heading.name = "WarehouseGroupLabel_%s" % category
-        heading.text = "%s · %d loại" % [_warehouse_category_title(category),group_records.size()]
-        heading.add_theme_font_size_override("font_size",13)
-        heading.add_theme_color_override("font_color",ART05_GOLD)
-        results.add_child(heading)
-        if category == "equipment":
-            for record in group_records:
-                results.add_child(_warehouse_equipment_card(record))
-                displayed += 1
-            continue
-        var grid := GridContainer.new()
-        grid.name = "Art02WarehouseStockGallery" if displayed == 0 else "WarehouseGrid_%s" % category
-        grid.columns = 3
-        grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        grid.add_theme_constant_override("h_separation",6)
-        grid.add_theme_constant_override("v_separation",6)
-        results.add_child(grid)
-        for record in group_records:
-            var id := StringName(str(record.get("id","")))
-            var detail := "Kho %d · Dùng %d\nGiữ %d" % [
-                int(record.get("total",0)),int(record.get("available",0)),int(record.get("reserved",0))
-            ]
-            var card := _art02_item_card(id,str(record.get("name",id)),detail,ART05_GOLD)
-            card.custom_minimum_size.x = 174
-            card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            var quantity := card.find_child("ItemQuantityDetail", true, false) as Label
+        var id := StringName(str(record.get("id","")))
+        var total := int(record.get("total",0))
+        var available := int(record.get("available",0))
+        var reserved := int(record.get("reserved",0))
+        var detail := "Kho %d · Dùng %d" % [total,available]
+        if reserved > 0:
+            detail += "\nGiữ %d" % reserved
+        var card := _art02_item_card(id,str(record.get("name",id)),detail,FG_GOLD)
+        card.custom_minimum_size = Vector2(220,88)
+        card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        var top := card.get_child(0).get_child(0) as HBoxContainer
+        if top != null and top.get_child_count() > 1:
+            var name_label := top.get_child(1) as Label
+            if name_label != null:
+                name_label.add_theme_font_size_override("font_size",15)
+                name_label.tooltip_text = name_label.text
+        var quantity := card.find_child("ItemQuantityDetail",true,false) as Label
+        if quantity != null:
             quantity.clip_text = false
             quantity.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            quantity.add_theme_font_size_override("font_size", 12)
-            card.tooltip_text = "%s\nTổng trong Kho: %d · Có thể dùng: %d · Đang dự trữ: %d" % [
-                str(record.get("name",id)),int(record.get("total",0)),
-                int(record.get("available",0)),int(record.get("reserved",0))
-            ]
-            grid.add_child(card)
-            displayed += 1
+            quantity.add_theme_font_size_override("font_size",13)
+        card.tooltip_text = "%s · %s\nTổng trong Kho: %d · Có thể dùng: %d · Đang dự trữ: %d" % [
+            str(record.get("name",id)),_warehouse_category_title(str(record.get("category","other"))),total,available,reserved
+        ]
+        grid.add_child(card)
+    if grid.get_child_count() == 0:
+        stock_heading.hide()
+        grid.hide()
+    if not equipment_rows.is_empty():
+        var gear_heading := Label.new()
+        gear_heading.name = "WarehouseGroupLabel_equipment"
+        gear_heading.text = "TRANG BỊ · %d" % equipment_rows.size()
+        gear_heading.add_theme_font_size_override("font_size",15)
+        results.add_child(gear_heading)
+        var gear_grid := GridContainer.new()
+        gear_grid.name = "WarehouseEquipmentGrid"
+        gear_grid.columns = 3
+        gear_grid.add_theme_constant_override("h_separation",8)
+        gear_grid.add_theme_constant_override("v_separation",8)
+        results.add_child(gear_grid)
+        for record in equipment_rows:
+            var gear_card := _warehouse_equipment_card(record)
+            gear_card.custom_minimum_size.x = 365
+            gear_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            gear_grid.add_child(gear_card)
     # Search and sorting replace the result subtree outside the facility refresh.
     _facility_apply_light_controls(results)
 
@@ -4656,7 +4792,7 @@ func _art05_open_playbook() -> void:
         ["CỔNG TÔNG MÔN","Mở điều phối xuất chinh.","gate"],
         ["TRUYỀN THỪA","Đã bật · chọn môn phái và học." if transmission_ready else "Bật chế độ học nâng cao tự chọn.","transmission"]
     ]
-    var glyphs := ["facilities/disciple","facilities/disciple","resources/manual","resources/manual","resources/manual","facilities/disciple","resources/manual","facilities/disciple","facilities/mine","facilities/linh_forest","facilities/spirit_field","facilities/warehouse","facilities/alchemy_hall","facilities/forge","facilities/gate","resources/manual"]
+    var glyphs := ["facilities/recruitment_altar","facilities/disciple_residence","facilities/main_hall","resources/sword","facilities/cultivation_altar","facilities/body_training","facilities/medicine_hall","facilities/pve","facilities/mine","facilities/forest","facilities/field","facilities/warehouse","facilities/alchemy","facilities/forge","facilities/sect_gate","resources/manual"]
     for i in range(cards.size()):
         var item: Array = cards[i]
         var action := str(item[2])
@@ -4860,3 +4996,40 @@ func _populate_pve_party_picker() -> void:
             check.icon = _disciple_visual_portrait_texture(actor)
             check.expand_icon = true
             check.add_theme_constant_override("icon_max_width",30)
+
+func _refresh_pve_result_history() -> void:
+    super._refresh_pve_result_history()
+    if pve_party_picker_history_list == null:
+        return
+    var empty := pve_party_picker_history_list.get_node_or_null("PveHistoryEmpty") as Label
+    if empty != null:
+        var space := Control.new()
+        space.custom_minimum_size.y = 82
+        space.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        pve_party_picker_history_list.add_child(space)
+        pve_party_picker_history_list.move_child(space,0)
+        var icon := TextureRect.new()
+        icon.name = "FGHistoryEmptyGlyph"
+        icon.texture = IMPERIAL_UI02.texture("resources/manual")
+        icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        icon.custom_minimum_size = Vector2(82,82)
+        icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+        icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        pve_party_picker_history_list.add_child(icon)
+        pve_party_picker_history_list.move_child(icon,1)
+        empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        empty.add_theme_font_size_override("font_size",17)
+        empty.add_theme_color_override("font_color",FG_WHITE)
+        return
+    for child in pve_party_picker_history_list.get_children():
+        if child is Button:
+            var button := child as Button
+            button.icon = IMPERIAL_UI02.texture("facilities/pve")
+            button.expand_icon = true
+            button.add_theme_constant_override("icon_max_width",30)
+            button.add_theme_font_size_override("font_size",15)
+            button.custom_minimum_size.y = 46
+            button.add_theme_stylebox_override("normal",_art05_style(FG_JADE,Color("63806d"),1,7))
+            button.add_theme_stylebox_override("hover",_art05_style(Color("416757"),FG_GOLD,1,7))
