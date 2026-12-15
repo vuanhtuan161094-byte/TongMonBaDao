@@ -835,6 +835,27 @@ func _v9_click_roof(roof: Button) -> void:
         root.push_input(event,true)
         await process_frame
 
+# Require the drawn layer and actual viewport, not only the roof boolean.
+# Never accept an indoor actor while the logical open roof is still pending.
+func _v9_wait_roof_render(iso: SectIsometricWorldV1,opened: bool) -> bool:
+    var expected: String="open" if opened else "closed"
+    var deadline:=Time.get_ticks_msec()+5000
+    while Time.get_ticks_msec()<deadline:
+        await process_frame
+        var pending:=bool(screen.get("field_v9_open_pending"))
+        if not opened or pending:
+            for key in iso.field_v9.actors:
+                if bool(iso.field_v9.actors[key].get("inside",false)) and screen.get("actor_nodes").has(key):
+                    return _fail("V9 indoor actor exposed before matching rendered roof: "+str(key))
+        var camera_motion:=screen.get("camera_tween") as Tween
+        if camera_motion!=null and camera_motion.is_running():
+            continue
+        if iso.field_v9.roof_open!=opened or pending or iso.field_v9_last_drawn_layer!=expected:
+            continue
+        await RenderingServer.frame_post_draw
+        return true
+    return _fail("V9 actual roof render missing: "+expected+" actual="+iso.field_v9_last_drawn_layer)
+
 func _v9_clear_field_overlay(iso: Node) -> bool:
     var bounds: Rect2=screen.call("_field_v9_screen_bounds")
     if bounds.size==Vector2.ZERO:
@@ -1130,8 +1151,8 @@ func _capture_field_occupation(out: String,state: SimulationState,profile: Strin
         if roof==null or not roof.is_visible_in_tree() or not SectMapCamera.VIEW_RECT.encloses(roof.get_global_rect()) or iso.field_v9.roof_open or screen.get("actor_nodes").has(actor_id):
             return _fail("LD05 indoor paid job must be occluded with the roof closed "+profile)
         await _v9_click_roof(roof)
-        for i in range(24):
-            await process_frame
+        if not await _v9_wait_roof_render(iso,true):
+            return false
         if not iso.field_v9.roof_open:
             return _fail("LD05 physical roof control did not reveal indoor occupation "+profile)
         indoor_ids.append(actor_id)
@@ -1156,8 +1177,8 @@ func _capture_field_occupation(out: String,state: SimulationState,profile: Strin
         return _fail("LD05 native map did not render all four frames "+profile+" "+str(map_frames))
     if indoor:
         await _v9_click_roof(roof)
-        for i in range(24):
-            await process_frame
+        if not await _v9_wait_roof_render(iso,false):
+            return false
         if iso.field_v9.roof_open or screen.get("actor_nodes").has(actor_id) or JSON.stringify(state.to_dict())!=before:
             return _fail("LD05 closing roof did not occlude paid indoor worker or changed state "+profile)
     screen.call("_open_player_building",SectMapPresentation.DEST_SPIRIT_FIELD)
@@ -2028,8 +2049,8 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
             if bool(iso.field_v9.actors[id].get("inside",false)) and screen.get("actor_nodes").has(id):
                 return _fail("V9 indoor actor visible through closed roof: "+str(id))
         await _v9_click_roof(roof)
-        for _frame in range(24):
-            await process_frame
+        if not await _v9_wait_roof_render(iso,true):
+            return false
         if not iso.field_v9.roof_open:
             return _fail("V9 roof button did not open.")
         if not _v9_clear_field_overlay(iso):
@@ -2082,8 +2103,8 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         if not await _v9_closeup_evidence(iso,out,state,indoor_ids,field_jobs):
             return false
         await _v9_click_roof(roof)
-        for _frame in range(24):
-            await process_frame
+        if not await _v9_wait_roof_render(iso,false):
+            return false
         for id in indoor_ids:
             if screen.get("actor_nodes").has(id):
                 return _fail("V9 indoor actor was not hidden on closing: "+id)
@@ -2094,7 +2115,7 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
         var evidence:=FileAccess.open(out.path_join("field_v9_runtime_receipt.json"),FileAccess.WRITE)
         if evidence==null:
             return _fail("V9 runtime receipt unavailable.")
-        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"physical_viewport_click":true,"indoor_visible_then_hidden":indoor_ids,"unobscured_field":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"only exact GLB static-clear idle subset candidate; paid/other paths HOLD"},"  "))
+        evidence.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"field":str(field.id),"plots":8,"anchor_count":iso.field_v9.layout["interior"]["anchors"].size(),"roof_toggle_save_unchanged":true,"actual_open_and_closed_draw_verified":true,"pending_open_actor_hidden":true,"physical_viewport_click":true,"indoor_visible_then_hidden":indoor_ids,"unobscured_field":true,"actors":iso.field_v9.actors,"source_fixture":true,"route_hold":"only exact GLB static-clear idle subset candidate; paid/other paths HOLD"},"  "))
         evidence.close()
     var actual_bindings: Dictionary = screen.get("at13_active_jobs")
     for id in field_jobs:

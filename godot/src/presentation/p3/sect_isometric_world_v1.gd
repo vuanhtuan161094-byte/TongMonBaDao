@@ -338,6 +338,8 @@ var imperial_native_rows: Array[Dictionary] = []
 var imperial_native_draw_rows: Array[Dictionary] = []
 # Evidence of the actual texture submitted by the native draw pass, not the UI toggle.
 var forge_b2_last_drawn_layer: String = ""
+# Actual native draw command, independent of the logical roof toggle.
+var field_v9_last_drawn_layer: String = ""
 var imperial_native_pick_masks: Dictionary = {}
 var imperial_annex_road: ArrayMesh
 var imperial_annex_signature := ""
@@ -4108,6 +4110,7 @@ func _draw_native_view() -> void:
     if camera==null:
         return
     forge_b2_last_drawn_layer=""
+    field_v9_last_drawn_layer=""
     _native_base_epoch+=1
     _native_static_draw_count+=1
     _env_r1_used.clear()
@@ -4160,6 +4163,7 @@ func _draw_native_view() -> void:
             if imperial_space.forge_b2.active and str(original_art.get("feature",""))=="forge":
                 forge_b2_last_drawn_layer="open" if forge_open else "closed"
             if v9:
+                field_v9_last_drawn_layer="open" if field_v9.roof_open else "closed"
                 for plant: Dictionary in field_v9.plants:
                     if (plant["rect"] as Rect2).intersects(view):
                         draw_texture_rect(plant["texture"],plant["rect"],false,plant["tint"])

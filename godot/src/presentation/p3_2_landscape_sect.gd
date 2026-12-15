@@ -186,6 +186,9 @@ var _field_v3_receipt_count:=-1
 var _field_v3_receipt_tick:=-1
 var _field_v3_receipt_totals: Dictionary={}
 var field_v9_roof_button: Button
+# Do not expose indoor NPCs over stale roof pixels in the viewport.
+var field_v9_open_pending := false
+var field_v9_roof_render_epoch := 0
 var forge_b2_roof_button: Button
 var native_close_button: Button
 var native_follow_button: Button
@@ -1242,7 +1245,11 @@ func _toggle_field_v9_roof() -> void:
     _stop_native_follow()
     if not _native_map_active() or not iso_world.field_v9.active:
         return
+    field_v9_roof_render_epoch+=1
+    var epoch:=field_v9_roof_render_epoch
     iso_world.field_v9.roof_open=not iso_world.field_v9.roof_open
+    iso_world.field_v9_last_drawn_layer=""
+    field_v9_open_pending=iso_world.field_v9.roof_open and iso_viewport!=null and DisplayServer.get_name()!="headless"
     if field_v9_roof_button!=null:
         field_v9_roof_button.text="Đóng\nmái" if iso_world.field_v9.roof_open else "Mở\nmái"
     native_close_cycle=0
@@ -1256,8 +1263,38 @@ func _toggle_field_v9_roof() -> void:
             _apply_camera(NATIVE_FIELD_OVERVIEW_ZOOM,SectMapCamera.VIEW_RECT.get_center()-center*NATIVE_FIELD_OVERVIEW_ZOOM,true)
             break
     iso_world.queue_redraw()
+    # A stationary camera does not automatically refresh the UPDATE_ONCE
+    # background. Publish the new roof pixels before materializing indoors.
+    if iso_viewport!=null:
+        iso_viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
     _sync_actor_positions()
     _refresh_map_worksite_cue_transforms()
+    if field_v9_open_pending:
+        _settle_field_v9_roof_open(epoch)
+
+func _settle_field_v9_roof_open(epoch: int) -> void:
+    var deadline:=Time.get_ticks_msec()+4000
+    while Time.get_ticks_msec()<deadline:
+        await get_tree().process_frame
+        if not is_inside_tree() or epoch!=field_v9_roof_render_epoch or not field_v9_open_pending or not _native_map_active() or not iso_world.field_v9.roof_open:
+            return
+        if iso_world.field_v9_last_drawn_layer!="open":
+            iso_world.queue_redraw()
+            iso_viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
+            continue
+        # The draw marker records commands, not the displayed SubViewport.
+        # Force one actual render, then reveal on the following frame.
+        iso_viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
+        await RenderingServer.frame_post_draw
+        if not is_inside_tree() or epoch!=field_v9_roof_render_epoch or not field_v9_open_pending or not _native_map_active() or not iso_world.field_v9.roof_open:
+            return
+        if iso_world.field_v9_last_drawn_layer!="open":
+            continue
+        field_v9_open_pending=false
+        _refresh_world_actor_visibility()
+        return
+    # Fail closed on absent/unrendered art; a subsequent roof toggle retries.
+    push_warning("MAP01 Field V9 open roof render did not settle; indoor actors remain hidden.")
 
 # Same camera/viewport, no second scene or detail-game. Focus actual
 # occupants, not invented actors or a decorative room position.
@@ -1447,7 +1484,7 @@ func _native_actor_display_factor(key: String,zoom: float) -> float:
 func _living_npc_roof_hidden(key: String) -> bool:
     if not _native_map_active():
         return false
-    if iso_world.field_v9.active and not iso_world.field_v9.actor_visible(key):
+    if iso_world.field_v9.active and (not iso_world.field_v9.actor_visible(key) or (field_v9_open_pending and bool(iso_world.field_v9.actors.get(key,{}).get("inside",false)))):
         return true
     return iso_world.imperial_space.forge_b2.active and not iso_world.imperial_space.forge_b2.roof_open and bool(iso_world.imperial_living_bindings.get(key,{}).get("forge_b2",false))
 
