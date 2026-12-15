@@ -581,6 +581,33 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
     var system := BuildingSystem.new()
     var workforce := WorkforceSystem.new()
     var recruitment := RecruitmentSystem.new()
+    # CI524: the live starter scene can admit an extraction timer before this
+    # isolated fixture stops polling. The later housing/forge construction
+    # calendar staging leaves that old timer due but not processed; its worker
+    # then correctly rejects a second job. Release only these pre-existing
+    # extraction reservations through the real cancellation API, before any
+    # synthetic time/level change. Never clear rows or fabricate stock/receipts.
+    var startup_releases: Array[Dictionary] = []
+    var startup_tick: int = state.tick
+    var startup_receipt_count: int = state.sect.economy_a_receipts.size()
+    for raw_site in state.buildings.values():
+        if not raw_site is BuildingState:
+            continue
+        var startup_site: BuildingState = raw_site
+        if startup_site.building_type not in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
+            continue
+        for startup_job in system.resource_timer_jobs(startup_site):
+            if not startup_job is Dictionary:
+                return {"ok":false,"reason":"invalid pre-existing extraction timer"}
+            var startup_worker := StringName(startup_job.get("worker_id",""))
+            var startup_job_id := str(startup_job.get("job_id",""))
+            if startup_worker == &"" or startup_job_id.is_empty() or not state.disciples.has(startup_worker) or not system.cancel_resource_timer(state,startup_worker):
+                return {"ok":false,"reason":"canonical startup extraction cancellation rejected","site":str(startup_site.id),"job":startup_job_id,"worker":str(startup_worker)}
+            startup_releases.append({"site":str(startup_site.id),"worker":str(startup_worker),"job_id":startup_job_id,"resource":str(startup_job.get("resource_id","")),"finish_tick":int(startup_job.get("finish_tick",-1)),"released_at_tick":startup_tick})
+        if not system.resource_timer_jobs(startup_site).is_empty():
+            return {"ok":false,"reason":"pre-existing extraction timers not fully released","site":str(startup_site.id)}
+    if state.tick != startup_tick or state.sect.economy_a_receipts.size() != startup_receipt_count:
+        return {"ok":false,"reason":"startup release changed calendar or receipt count"}
     state.sect.economy_a_enabled = true
     state.sect.economy_a_policy["r24_funded_jobs"] = true
     state.sect.economy_a_policy["sx_v55_bulk_production"] = false
@@ -788,7 +815,7 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
     var transaction_error: String = R24EarnedGear.validate_transaction_state(state)
     if not transaction_error.is_empty():
         errors.append(transaction_error)
-    return {"ok":errors.is_empty(),"full_jobs":full and assigned_total == 92 and expected_total == 76 and actual_total == expected_total,"roster":state.disciples.size(),"population_capacity":cap,"target_assigned":92,"actual_assigned":assigned_total,"target_jobs":expected_total,"actual_jobs_or_growing_plots":actual_total,"profession_stress_level":500,"facilities":reports,"invariant_errors":errors,"density_contract":"V3 two finite sources per extraction facility; 8 commissioned physical field plots, 24 assigned workers; no duration override or extraction calendar staging"}
+    return {"ok":errors.is_empty(),"full_jobs":full and assigned_total == 92 and expected_total == 76 and actual_total == expected_total,"roster":state.disciples.size(),"population_capacity":cap,"startup_extraction_releases":startup_releases,"target_assigned":92,"actual_assigned":assigned_total,"target_jobs":expected_total,"actual_jobs_or_growing_plots":actual_total,"profession_stress_level":500,"facilities":reports,"invariant_errors":errors,"density_contract":"V3 two finite sources per extraction facility; 8 commissioned physical field plots, 24 assigned workers; no duration override or extraction calendar staging"}
 
 
 # Exact native OneGame screen with actual SAFE02 crop/soil/perennial receipts.
