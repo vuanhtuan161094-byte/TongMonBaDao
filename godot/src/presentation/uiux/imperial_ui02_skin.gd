@@ -204,6 +204,7 @@ static func sync_hud_values(resource_label: Label, treasury_text: String, stone_
     (treasury.get_parent() as Control).tooltip_text = "Quỹ tông môn: "+treasury_exact
     (stone.get_parent() as Control).tooltip_text = "Linh Thạch: "+stone_exact
     resource_label.text = detail
+    resource_label.tooltip_text = detail
     return true
 
 static func skin_hud(root: Control, resource_label: Label, time_label: Label) -> void:
@@ -227,10 +228,13 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
             legacy_stone.hide()
         _hud_balance_chip(top,"ImperialTreasuryChip","Quỹ tông môn","facilities/warehouse",Vector2(833,4),Vector2(205,40))
         _hud_balance_chip(top,"ImperialStoneChip","Linh Thạch","resources/ling_stone",Vector2(1044,4),Vector2(222,40))
-        resource_label.position = Vector2(833,46)
-        resource_label.size = Vector2(433,22)
-        resource_label.add_theme_font_size_override("font_size",13)
+        resource_label.position = Vector2(833,44)
+        resource_label.size = Vector2(433,24)
+        resource_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        resource_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+        resource_label.add_theme_font_size_override("font_size",12)
         resource_label.clip_text = true
+        resource_label.mouse_filter = Control.MOUSE_FILTER_PASS
     var bottom := root.get_node_or_null("PlayerBottomBar") as Control
     if bottom != null:
         var index := 0

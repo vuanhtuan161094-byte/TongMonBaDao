@@ -356,6 +356,14 @@ func _fg_profile_bounds(panel: Control) -> bool:
                 return _fail("FG04 identity label outside portrait: "+str(raw.name))
     if scroll.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
         return _fail("FG04 horizontal profile scrolling is not disabled")
+    var raster_tabs := 0
+    for child in panel.get_children():
+        if child is Button and str(child.name).begins_with("DeepDiscipleTab_"):
+            if child.icon == null or child.tooltip_text.is_empty():
+                return _fail("FG05 missing raster tab or tooltip: "+str(child.name))
+            raster_tabs += 1
+    if raster_tabs != 8:
+        return _fail("FG05 actual profile must retain eight raster tabs")
     var manager := scroll.get_node_or_null("DiscipleEquipmentManager") as VBoxContainer
     if manager != null:
         var right := scroll.get_global_rect().end.x+1.0
@@ -2699,6 +2707,8 @@ func _capture_equipment_preview(out: String) -> bool:
         await process_frame
     if not preview.text.contains("Chiến lực từ món này:"):
         return _fail("Real equipment comparison omitted the compatible Combat V2 contribution.")
+    if not preview.tooltip_text.contains("Đang mặc:") or not preview.tooltip_text.contains("Sẽ mặc:"):
+        return _fail("FG05 compact equipment comparison lost the exact full tooltip.")
     return await _capture(out.path_join("11_disciple_equipment_preview_fixture_1280x720.png"))
 
 func _capture_tuvi_breakthrough_choices(out: String) -> bool:

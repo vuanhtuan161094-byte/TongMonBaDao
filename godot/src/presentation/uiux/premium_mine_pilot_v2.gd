@@ -33,6 +33,7 @@ var focus_id: String=""
 var room_zoom:=1.0
 var detailed:=false
 var _caption: Label
+var _caption_band: ColorRect
 var _elapsed := 0.0
 var _frame := 0
 var _site_key := ""
@@ -93,6 +94,11 @@ static func item_slot(id: StringName, extent: int) -> Control:
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
     clip_contents = true
+    _caption_band = ColorRect.new()
+    _caption_band.name = "FG05CaptionBand"
+    _caption_band.color = Color("102b29")
+    _caption_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(_caption_band)
     _caption = Label.new()
     _caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
     _caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -110,8 +116,11 @@ func _layout_caption() -> void:
     if _caption == null:
         return
     var area := _room_rect()
-    _caption.position = Vector2(2,area.end.y+4)
-    _caption.size = Vector2(maxf(0.0,size.x-4),maxf(24.0,size.y-area.end.y-6))
+    var band_top: float = maxf(area.end.y,size.y-26.0)
+    _caption_band.position = Vector2(0,band_top)
+    _caption_band.size = Vector2(size.x,maxf(0.0,size.y-band_top))
+    _caption.position = Vector2(4,band_top)
+    _caption.size = Vector2(maxf(0.0,size.x-8),maxf(0.0,size.y-band_top))
     queue_redraw()
 
 func _room_rect() -> Rect2:

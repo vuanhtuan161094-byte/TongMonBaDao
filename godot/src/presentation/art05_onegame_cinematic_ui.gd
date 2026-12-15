@@ -828,7 +828,7 @@ func _facility_update() -> void:
         scenery.hide()
     var ornament := building_operation_panel.get_node_or_null("Facility04Lotus") as TextureRect
     if ornament != null:
-        ornament.visible = _facility_dashboard_enabled()
+        ornament.hide()
     # The generic light-control pass remains shared with other legacy views.
     # Restore contrast only on the direct labels of this dark jade shell.
     for child in building_operation_panel.get_children():
@@ -1054,7 +1054,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     surface.position = Vector2(452,212)
     surface.size = Vector2(796,484)
     var mine := selected_building == SectMapPresentation.DEST_MINE
-    var surface_style := _art05_style(Color("f2e4c5") if mine else Color("e9dbbc"),Color("b99a62"),1,10)
+    var surface_style := _art05_style(Color("e9e2cf"),Color("b1aa91"),1,8)
     surface_style.shadow_size = 0
     surface.add_theme_stylebox_override("panel",surface_style)
     var corner := surface.get_node_or_null("Facility04Cloud") as TextureRect
@@ -1074,7 +1074,9 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     var section := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
     section.position = Vector2(466,217)
     section.size = Vector2(526,31)
-    section.add_theme_font_size_override("font_size",21)
+    section.add_theme_font_size_override("font_size",19)
+    section.clip_text = true
+    section.tooltip_text = section.text
     var action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
     action.position = Vector2(1000,217)
     action.size = Vector2(232,31)
@@ -1092,7 +1094,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         ornament.modulate.a = 0.65
     ornament.position = Vector2(796,81)
     ornament.size = Vector2(220,42)
-    ornament.show()
+    ornament.hide() # Reserve the navigation line for the actual controls.
     var picker := building_operation_panel.get_node_or_null("MineOreHero") as HBoxContainer
     if picker != null:
         picker.position = Vector2(466,254)
@@ -1203,7 +1205,7 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     panel.set_meta("ui03_owned_card",true)
     panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     panel.custom_minimum_size = Vector2(0,68)
-    var style := _art05_style(Color("193d36"),_facility04_accent(),1,8)
+    var style := _art05_style(Color("183631"),Color("58766b"),1,6)
     style.shadow_size = 0
     style.content_margin_left = 10
     style.content_margin_right = 8
@@ -1225,7 +1227,9 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
         key="facilities/warehouse"
     elif title=="LÀM / ĐƠN":
         key="facilities/forge"
-    _facility04_picture(row,IMPERIAL_UI02.texture(key),Vector2(36,36))
+    var metric_icon := _facility04_picture(row,IMPERIAL_UI02.texture(key),Vector2(32,32))
+    metric_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    panel.tooltip_text = title+" · "+amount
     var col := VBoxContainer.new()
     col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     col.add_theme_constant_override("separation",0)
@@ -1995,7 +1999,7 @@ func _facility_dash_card(parent: Node) -> VBoxContainer:
     var card := PanelContainer.new()
     card.set_meta("ui03_owned_card",true)
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    var style := _art05_style(Color("fff5df"),_facility04_accent().darkened(0.14),1,7)
+    var style := _art05_style(Color("f7f2e4"),Color("c9c1a9"),1,6)
     style.shadow_size = 0
     style.content_margin_left = 10
     style.content_margin_right = 10
@@ -2004,6 +2008,7 @@ func _facility_dash_card(parent: Node) -> VBoxContainer:
     card.add_theme_stylebox_override("panel",style)
     if selected_building == SectMapPresentation.DEST_MINE:
         PREMIUM_MINE_PILOT.apply_card(card)
+        card.add_theme_stylebox_override("panel",style)
     parent.add_child(card)
     var box := VBoxContainer.new()
     box.add_theme_constant_override("separation",4 if selected_building == SectMapPresentation.DEST_MINE else 3)
@@ -2039,7 +2044,8 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     var title := _facility_dash_label(labels,resource_name,14)
     title.clip_text = not mine
     title.tooltip_text = resource_name
-    var number := _facility_dash_label(labels,value,17 if mine else 21,Color("24443a") if good else Color("a33d32"))
+    var display_value: String = _compact_number(int(value)) if value.is_valid_int() and value.length() > 6 else value
+    var number := _facility_dash_label(labels,display_value,19,Color("24443a") if good else Color("a33d32"))
     number.clip_text = not mine
     number.tooltip_text = value
     var note := _facility_dash_label(card,detail,12,Color("5d6651"))
@@ -2048,6 +2054,10 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     for label in [title,number,note]:
         label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         label.clip_text = false
+        label.mouse_filter = Control.MOUSE_FILTER_PASS
+    var resource_card := card.get_parent() as Control
+    if resource_card != null:
+        resource_card.tooltip_text = resource_name+"\n"+value+"\n"+detail
 
 func _facility_dash_stock(parent: Node, id: StringName) -> void:
     var warehouse := WarehouseSystem.new()
@@ -3004,6 +3014,22 @@ func _art05_skin_quick_assignment(panel: Panel) -> void:
         elif label.text.begins_with("MỎ KHOÁNG") or label.text.begins_with("LINH LÂM") or label.text.begins_with("LINH ĐIỀN"):
             color = FG_GOLD
         label.add_theme_color_override("font_color",color)
+        if str(label.name).begins_with("QuickAssignStatus_"):
+            label.tooltip_text = label.text
+            label.mouse_filter = Control.MOUSE_FILTER_PASS
+            label.custom_minimum_size.x = 0
+            label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            var entry := label.get_parent() as HBoxContainer
+            var site_id := str(label.name).trim_prefix("QuickAssignStatus_")
+            var site: BuildingState = state.buildings.get(site_id) if state != null else null
+            if entry != null and site != null:
+                var art_key: String = str({
+                    "mine":"mine","linh_forest":"forest","spirit_field":"field",
+                    "alchemy_hall":"alchemy","r24_forge":"forge"
+                }.get(str(site.building_type),"disciple"))
+                var icon := _facility04_picture(entry,IMPERIAL_UI02.texture("facilities/"+art_key),Vector2(40,40))
+                icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+                entry.move_child(icon,0)
     for node in panel.find_children("*","Button",true,false):
         var button := node as Button
         var background := Color(0.045,0.145,0.15,0.98)
@@ -3358,8 +3384,14 @@ func _fg_profile_action_row(details: Panel) -> void:
         button.position = Vector2(18.0+float(index)*(width+8.0),344.0)
         button.custom_minimum_size = Vector2.ZERO
         button.clip_text = true
-        button.add_theme_font_size_override("font_size",13)
+        button.add_theme_font_size_override("font_size",12)
         button.size = Vector2(width,40)
+        if button.name == "LocateDiscipleOnMap":
+            _fg05_raster_button(button,"facilities/world_map",20)
+        elif button.text == "Chuyên tu" or button.name == "V57TuViGateAction":
+            _fg05_raster_button(button,"facilities/cultivation_altar",20)
+        elif button.text == "Rèn thân" or button.name == "BodyGateRealCommit":
+            _fg05_raster_button(button,"facilities/body_training",20)
         var primary := str(button.name) in ["V57TuViGateAction","BodyGateRealCommit","SectInjuryTreatmentAction"]
         button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if primary else FG_JADE,FG_GOLD,1,8))
         button.add_theme_stylebox_override("hover",_art05_style(Color("416757"),FG_GOLD,1,8))
@@ -3369,6 +3401,32 @@ func _fg_profile_action_row(details: Panel) -> void:
         button.add_theme_color_override("font_hover_color",FG_WHITE)
         button.add_theme_color_override("font_pressed_color",FG_WHITE)
         button.add_theme_color_override("font_disabled_color",Color("505448"))
+
+# FG05: existing painted raster vocabulary and actual controls only.
+func _fg05_raster_button(button: Button,key: String,extent: int = 22) -> void:
+    var texture: Texture2D = IMPERIAL_UI02.texture(key)
+    if texture == null:
+        return
+    button.icon = texture
+    button.expand_icon = true
+    button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    button.add_theme_constant_override("icon_max_width",extent)
+    button.add_theme_constant_override("h_separation",5)
+    if button.tooltip_text.is_empty():
+        button.tooltip_text = button.text
+
+func _update_disciple_equipment_preview(index: int,picker: OptionButton,comparison: Label,disciple: DiscipleState,currently_equipped: Dictionary) -> void:
+    # Compute with the canonical comparison. Keep every original stat in
+    # the tooltip; the visible row contains the actual combat contribution.
+    super._update_disciple_equipment_preview(index,picker,comparison,disciple,currently_equipped)
+    var full_text: String = comparison.text
+    var lines: PackedStringArray = full_text.split("\n")
+    if not lines.is_empty():
+        comparison.text = lines[lines.size()-1]
+    comparison.tooltip_text = full_text
+    comparison.mouse_filter = Control.MOUSE_FILTER_PASS
+    comparison.custom_minimum_size = Vector2(0,20)
+    comparison.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     # Actual 1280x720 profile capture showed the old parchment shell breaking
@@ -3382,7 +3440,19 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
             var node_name := str(button.name)
             if node_name.begins_with("DeepDiscipleTab_"):
                 var active := button.text == _disciple_profile_tab_label(tab_name)
-                button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if active else FG_JADE,FG_GOLD if active else FG_MUTE,1,8))
+                var tab_key: String = str({
+                    "Tổng Quan":"facilities/disciple","Thuộc Tính":"resources/gold_orb",
+                    "Công Pháp":"resources/manual","Trang Bị":"resources/sword",
+                    "Hành Trang":"resources/cargo","Huyết Mạch":"resources/spirit_flask",
+                    "Thể Chất":"resources/body_orb","Quan Hệ":"resources/disciple_token"
+                }.get(button.text,"facilities/disciple"))
+                _fg05_raster_button(button,tab_key,18)
+                button.add_theme_font_size_override("font_size",12)
+                var tab_skin := _art05_style(FG_GOLD if active else FG_JADE,FG_GOLD if active else Color("58796e"),1,6)
+                tab_skin.content_margin_left = 6.0
+                tab_skin.content_margin_right = 6.0
+                tab_skin.shadow_size = 0
+                button.add_theme_stylebox_override("normal",tab_skin)
                 button.add_theme_color_override("font_color",FG_DEEP if active else FG_WHITE)
                 button.add_theme_color_override("font_hover_color",FG_WHITE)
                 button.add_theme_stylebox_override("hover",_art05_style(Color(0.16,0.31,0.29),FG_GOLD,1,8))
@@ -3418,19 +3488,34 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
         text_x = radar.position.x+radar.size.x+16.0
         break
     var text_width := maxf(100.0,details.size.x-text_x-18.0)
-    scroll.position = Vector2(text_x,114)
-    scroll.size = Vector2(text_width,224)
+    var show_progress: bool = tab_name in ["Tổng Quan","Thuộc tính","Công pháp"]
+    var content_top: float = 114.0 if show_progress else 50.0
+    scroll.position = Vector2(text_x,content_top)
+    scroll.size = Vector2(text_width,338.0-content_top)
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     var manager := scroll.get_node_or_null("DiscipleEquipmentManager") as VBoxContainer
     if manager != null:
         manager.custom_minimum_size.x = 0
         manager.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        manager.add_theme_constant_override("separation",4)
         for child in manager.get_children():
             if child is Label:
                 var gear_label := child as Label
                 gear_label.custom_minimum_size.x = 0
                 gear_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
                 gear_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                if gear_label.name == "EquipmentCombatV2Note":
+                    gear_label.tooltip_text = gear_label.text
+                    gear_label.text = "Kho miễn phí · Phường Thị dùng ví"
+                    gear_label.custom_minimum_size.y = 18.0
+                    gear_label.mouse_filter = Control.MOUSE_FILTER_PASS
+                elif str(gear_label.name).begins_with("EquipmentCurrent_"):
+                    gear_label.tooltip_text = gear_label.text
+                    gear_label.add_theme_font_size_override("font_size",14)
+                    gear_label.custom_minimum_size.y = 22.0
+                elif str(gear_label.name).begins_with("EquipmentPreview_"):
+                    gear_label.custom_minimum_size.y = 20.0
+                    gear_label.mouse_filter = Control.MOUSE_FILTER_PASS
             elif child is HBoxContainer:
                 var controls := child as HBoxContainer
                 controls.custom_minimum_size.x = 0
@@ -3452,18 +3537,32 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
                         command.clip_text = true
                         command.add_theme_font_size_override("font_size",11)
                         command.custom_minimum_size.x = 72.0 if not str(command.name).begins_with("EquipmentUnequip_") else 54.0
-                        command.add_theme_stylebox_override("normal",_art05_style(FG_JADE,FG_MUTE,1,6))
-                        command.add_theme_color_override("font_color",FG_WHITE)
+                        var equip: bool = str(command.name).begins_with("EquipmentEquip_")
+                        command.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if equip else FG_JADE,Color("7d927b"),1,6))
+                        command.add_theme_color_override("font_color",FG_DEEP if equip else FG_WHITE)
+                        if equip:
+                            _fg05_raster_button(command,"resources/sword",15)
     var content_text := scroll.get_node_or_null("DiscipleTabContentText") as Label
     if content_text != null:
         content_text.custom_minimum_size.x = 0
         content_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         content_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        content_text.tooltip_text = content_text.text
+        content_text.mouse_filter = Control.MOUSE_FILTER_PASS
+        if tab_name == "Tổng Quan":
+            # The portrait already shows both realm tracks. Avoid duplicate
+            # paragraphs while retaining the exact full report on hover.
+            var concise: Array[String] = []
+            for line in content_text.text.split("\n"):
+                if not line.begins_with("Tu Vi: ") and not line.begins_with("Luyện Thể: "):
+                    concise.append(line)
+            content_text.text = "\n".join(concise)
     for node in details.find_children("*","Label",true,false):
         var label := node as Label
         label.add_theme_color_override("font_color",FG_GOLD if label.get_parent() == details or str(label.name).begins_with("EquipmentCurrent_") else FG_WHITE)
         if label.text.begins_with("TU VI  ") or label.text.begins_with("LUYỆN THỂ  "):
             label.tooltip_text = label.text
+            label.visible = show_progress
             label.clip_text = true
             label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
             label.position.x = text_x
@@ -3473,6 +3572,7 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
         var bar := node as ProgressBar
         if not str(bar.name).begins_with("DiscipleProgress_"):
             continue
+        bar.visible = show_progress
         bar.position.x = text_x
         bar.size.x = text_width
         var bg := _art05_style(Color(0.12,0.20,0.20),FG_MUTE,1,4)
@@ -4494,18 +4594,21 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
         var total := int(record.get("total",0))
         var available := int(record.get("available",0))
         var reserved := int(record.get("reserved",0))
-        var detail := "Kho %d · Dùng %d" % [total,available]
+        var detail: String = "Có "+_compact_number(available)
         if reserved > 0:
-            detail += "\nGiữ %d" % reserved
+            detail += " · Giữ "+_compact_number(reserved)
         var card := _art02_item_card(id,str(record.get("name",id)),detail,FG_GOLD)
-        card.custom_minimum_size = Vector2(220,88)
+        card.custom_minimum_size = Vector2(220,76)
         card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         var top := card.get_child(0).get_child(0) as HBoxContainer
         if top != null and top.get_child_count() > 1:
             var name_label := top.get_child(1) as Label
             if name_label != null:
-                name_label.add_theme_font_size_override("font_size",15)
+                name_label.add_theme_font_size_override("font_size",14)
                 name_label.tooltip_text = name_label.text
+                name_label.mouse_filter = Control.MOUSE_FILTER_PASS
+                name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+                name_label.max_lines_visible = 2
         var quantity := card.find_child("ItemQuantityDetail",true,false) as Label
         if quantity != null:
             quantity.clip_text = false
@@ -4514,6 +4617,9 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
         card.tooltip_text = "%s · %s\nTổng trong Kho: %d · Có thể dùng: %d · Đang dự trữ: %d" % [
             str(record.get("name",id)),_warehouse_category_title(str(record.get("category","other"))),total,available,reserved
         ]
+        if quantity != null:
+            quantity.tooltip_text = card.tooltip_text
+            quantity.mouse_filter = Control.MOUSE_FILTER_PASS
         grid.add_child(card)
     if grid.get_child_count() == 0:
         stock_heading.hide()
@@ -4541,7 +4647,8 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
 func _warehouse_equipment_card(record: Dictionary) -> PanelContainer:
     var card := PanelContainer.new()
     card.name = "WarehouseEquipment_%s" % str(record.get("id","item"))
-    card.custom_minimum_size = Vector2(0,84)
+    card.custom_minimum_size = Vector2(0,74)
+    card.mouse_filter = Control.MOUSE_FILTER_PASS
     card.add_theme_stylebox_override("panel",_art05_style(
         Color(0.09,0.17,0.19,0.96),ART05_GOLD.darkened(0.24),1,8))
     var stack := VBoxContainer.new()
@@ -4552,7 +4659,17 @@ func _warehouse_equipment_card(record: Dictionary) -> PanelContainer:
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     title.add_theme_font_size_override("font_size",13)
     title.add_theme_color_override("font_color",Color("f7f0dc"))
-    stack.add_child(title)
+    var headline := HBoxContainer.new()
+    headline.add_theme_constant_override("separation",6)
+    stack.add_child(headline)
+    var slot_key: String = str(record.get("slot",""))
+    var category_art: String = "resources/sword" if slot_key == "weapon" else ("resources/talisman" if slot_key == "talisman" else "resources/cargo")
+    _facility04_picture(headline,IMPERIAL_UI02.texture(category_art),Vector2(28,28))
+    title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    title.tooltip_text = title.text
+    title.mouse_filter = Control.MOUSE_FILTER_PASS
+    title.max_lines_visible = 2
+    headline.add_child(title)
     var status := Label.new()
     var availability := "Đang giữ chỗ" if bool(record.get("reserved_item",false)) else (
         "Đã có chủ sở hữu" if bool(record.get("owner_assigned",false)) else "Có thể dùng")
@@ -4567,7 +4684,8 @@ func _warehouse_equipment_card(record: Dictionary) -> PanelContainer:
     var effect := Label.new()
     effect.text = str(record.get("effect",""))
     effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    effect.max_lines_visible = 2
+    effect.max_lines_visible = 1
+    effect.mouse_filter = Control.MOUSE_FILTER_PASS
     effect.add_theme_font_size_override("font_size",13)
     effect.tooltip_text = effect.text
     effect.add_theme_color_override("font_color",ART05_WHITE)
