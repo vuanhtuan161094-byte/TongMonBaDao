@@ -74,13 +74,12 @@ on:
 permissions:
   contents: read
 
-# Ordinary push smoke remains serialized; manual acceptance is isolated.
-# An explicit LIVING NPC evidence run also gets its own run-ID group:
-# GitHub replaces older pending runs in a shared group even when
-# cancel-in-progress is false (CI520 was cancelled before any job).
-# Never evict a different subsystem's queued smoke or visual acceptance.
+# Routine untagged pushes may coalesce. Every explicit bracket-tagged acceptance
+# (including LIVING NPC, earned journeys, full-data, PvE and specialist native art)
+# and each manual run keeps its own run-ID group. GitHub otherwise replaces an older
+# pending run even with cancel-in-progress: false (CI520 and CI521 were lost).
 concurrency:
-  group: pr72-onegame-smoke-${{ github.ref }}-${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[living-npc]') && github.run_id || github.event_name == 'push' && 'push' || github.run_id }}
+  group: pr72-onegame-smoke-${{ github.ref }}-${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[') && 'push' || github.run_id }}
   cancel-in-progress: false
 
 jobs:

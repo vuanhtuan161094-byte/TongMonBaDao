@@ -66,8 +66,12 @@ def main() -> int:
         errors.append("ci-smoke.yml: push trigger must stay scoped to the deployment branch")
     if "cancel-in-progress: false" not in smoke_text:
         errors.append("ci-smoke.yml: running canonical Save smoke must not be canceled by another push")
-    if "github.event_name == 'push' && 'push' || github.run_id" not in smoke_text:
-        errors.append("ci-smoke.yml: each manual acceptance run must have an isolated concurrency group")
+    if "github.event_name == 'push' && !contains(github.event.head_commit.message, '[') && 'push' || github.run_id" not in smoke_text:
+        errors.append("ci-smoke.yml: explicit tagged and manual acceptance runs must have isolated run groups; only routine untagged pushes coalesce")
+    pages = WORKFLOWS / "wiki-player-pages.yml"
+    pages_text = pages.read_text(encoding="utf-8") if pages.exists() else ""
+    if "inputs.publish && 'pages-one-canonical-tongmonbadao' || format('pages-one-canonical-tongmonbadao-playtest-{0}', github.run_id)" not in pages_text or "cancel-in-progress: false" not in pages_text:
+        errors.append("wiki-player-pages.yml: non-publishing playtests need exact-run groups; canonical public Pages release must remain serialized")
     manual_only = "if: ${{ github.event_name == 'workflow_dispatch' }}"
     if (
         "actions/cache@v4" not in smoke_text
