@@ -1,0 +1,85 @@
+name: PXT06 R1 Art Direction Refoundation
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'tools/art/original_world_factory/pve_pxt06_*'
+      - '.github/workflows/pve-pxt06-r1-art.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  r1-art-studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: uwl-r1-r3-review
+          path: uwl-base
+          github-token: ${{ github.token }}
+          run-id: 49333604402
+      - name: Install Blender and Godot
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil xvfb libgl1-mesa-dri
+          bash tools/qa/install_godot_linux.sh
+      - name: Source library - CC0 Poly Haven offline ingest
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          /usr/bin/python3 -m py_compile "$D"/pve_pxt06_*.py
+          /usr/bin/python3 "$D/pve_pxt06_ingest.py" --out pxt06-assets
+      - name: Author art-directed R1 and bake editable modular scene
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          /usr/bin/python3 "$D/pve_pxt06_layout.py" author --base uwl-base --source pxt06-assets --out pxt06-source
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_scene.py" -- pxt06-source pxt06-assets
+          /usr/bin/python3 "$D/pve_pxt06_layout.py" pack --source pxt06-assets --out pxt06-source --review pxt06-review
+      - name: Verify source integrity and art-only authority
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("pxt06-review")
+          r=json.loads((p/"registry.json").read_text())
+          a=json.loads((p/"provenance.json").read_text())
+          base=pathlib.Path("uwl-base/registry.json")
+          assert r["map_id"]=="hunt_r01" and r["approval"]=="PENDING_VISUAL_R1"
+          assert r["source_registry_sha256"]==hashlib.sha256(base.read_bytes()).hexdigest()
+          assert len(a["assets"])==11 and a["license"]=="CC0"
+          assert not r["physical_activation"] and not r["inherited_gameplay"] and r["legacy_prop_sprites"]==0
+          assert r["scene"]["open_ground_footprint_proxy"]>=.70 and len(r["chunks"])==48
+          assert r["scene"]["material_source_count"]==6 and len(r["scene"]["model_library"])==5
+          for c in r["chunks"]:
+              assert hashlib.sha256((p/c["file"]).read_bytes()).hexdigest()==c["sha256"]
+          PY
+      - name: Godot native art evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pxt06"
+          cp tools/art/original_world_factory/pve_pxt06_capture.gd "$RUNNER_TEMP/pxt06/review.gd"
+          printf '[application]\nconfig/name="PXT06 R1 native art gate"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/pxt06/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 360s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/pxt06" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://review.gd -- "$GITHUB_WORKSPACE/pxt06-review" 2>&1 | tee pxt06-review/godot.log
+          test "$(find pxt06-review -name '*_godot.png' | wc -l)" -eq 7
+          test -s pxt06-review/pxt06_performance.json
+          if grep -E 'SCRIPT ERROR|Parse Error' pxt06-review/godot.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt06-r1-godot-review
+          path: pxt06-review/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt06-r1-editable-source
+          path: |
+            pxt06-source/
+            pxt06-assets/provenance.json
+          if-no-files-found: warn
+          retention-days: 14
