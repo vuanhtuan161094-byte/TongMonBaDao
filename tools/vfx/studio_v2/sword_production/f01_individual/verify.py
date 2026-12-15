@@ -3,11 +3,12 @@ from pathlib import Path
 import numpy as np
 p=Path(sys.argv[1])
 m=json.loads((p/"source/manifest.json").read_text())
-assert m["revision"]=="PAINTED_R1_NATIVE" and set(m["painted_source_blobs"])=={"05","08"} and len(m["effects"])==8
+assert m["revision"]=="PAINTED_R2_NATIVE" and set(m["painted_source_blobs"])=={"05","08"} and len(m["effects"])==8
+assert m["locked_base_release_frame"]==12 and m["locked_action_end_frame"]==30 and not m["gameplay"] and not m["actor_animation"]
 names=["F01_"+x+"-slow" for x in ("L02_COAT","L03_SEAL","L04_GATHER","L05_RIBBON","L06_CUT","L07_EDGE","L08_CONTACT","L09_DECAY")]+["F01_COMPOSITE_HIT-"+m for m in ("slow","fast","light")]+["F01_COMPOSITE_MISS-slow"]
 for stem in names:
     rec=json.loads((p/"receipts"/(stem+".json")).read_text())
-    assert rec["native"] and rec["revision"]=="PAINTED_R1_NATIVE" and rec["frames"]==240 and rec["active_frames"]>8
+    assert rec["native"] and rec["revision"]=="PAINTED_R2_NATIVE" and rec["frames"]==240 and rec["active_frames"]>8
     assert not rec["gameplay"] and not rec["character_animation"] and not rec["K01_replaced"]
     if "COMPOSITE" in stem:
         cut=[e for e in rec["events"] if e["id"]=="F01_L06_CUT"];edge=[e for e in rec["events"] if e["id"]=="F01_L07_EDGE"]
@@ -22,6 +23,11 @@ for stem in names:
     f=np.frombuffer(data,dtype=np.uint8).reshape((-1,180,320,3)).astype(np.int16);crop=f[:,20:160,15:305,:]
     bg=np.median(crop[-5:],axis=0);counts=(np.max(np.abs(crop-bg),axis=-1)>18).sum(axis=(1,2))
     peak=int(counts.argmax());assert int(counts[peak])>70,(stem,int(counts[peak]))
+    # Actual visible motion, not simply an effect resource that loaded.
+    active=crop[counts>max(20,counts[peak]*.2)]
+    assert len(active)>=3,(stem,"not enough visible temporal samples")
+    moving=sum(int((np.max(np.abs(b-a),axis=-1)>12).sum())>20 for a,b in zip(active,active[1:]))
+    assert moving>=2,(stem,"visible temporal change missing")
     subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{peak/20:.3f}","-i",str(video),"-frames:v","1",str(p/"frames"/(stem+".png"))],check=True)
     print(stem,"frames",q["nb_frames"],"events",len(rec["events"]),"visible pixels",int(counts[peak]),"peak emitters",rec["peak_emitters"])
 print("F01_NATIVE_PROOF_OK: 8/8 energy layers and 4/4 review composites. K01 HOLD, no final art or gameplay approval.")

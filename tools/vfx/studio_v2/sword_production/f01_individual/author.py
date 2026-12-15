@@ -13,7 +13,7 @@ y,x=np.mgrid[-1:1:complex(0,N),-1:1:complex(0,N)].astype(np.float32)
 r=np.hypot(x,y);th=np.arctan2(y,x);pi=np.pi
 u=np.clip((x+.94)/1.88,0,1);taper=np.maximum(0,np.sin(pi*u))**.65
 end=np.clip((x+.96)/.12,0,1)*np.clip((.97-x)/.12,0,1)
-arc=-.29+.70*(x+.08)**2+.115*x;d=y-arc
+arc=-.34+.54*(x+.12)**2+.125*x+.10*np.sin(2.65*x);d=y-arc
 def sat(v):return np.clip(v,0,1)
 def g(v,w):return np.exp(-np.square(v/np.maximum(w,.001)))
 def setv(n,path,val):
@@ -157,37 +157,59 @@ def texture(shape,k,folder,base):
     im=np.dstack((sat(col),a))
     im=painted(shape,k,x,y,d,taper,end,im)
     im[...,3]*=sat((.98-np.abs(y))/.10)*sat((.98-np.abs(x))/.10)
+    # Preserve compiled E01 material graphs exactly. Their panners remain
+    # animated; adjust only the effect-local maps to reduce dirty distortion
+    # and restore bright clear front edges without flattening transparency.
+    if shape in ("COAT","RIBBON","CUT","EDGE","DECAY","GATHER","SEAL"):
+        current=np.asarray(Image.open(tex/"Current.png").convert("RGBA"),dtype=np.float32)/255
+        strength=.30 if shape in ("EDGE","SEAL") else (.58 if shape in ("CUT","COAT","RIBBON") else .68)
+        current[...,:2]=.5+(current[...,:2]-.5)*strength
+        Image.fromarray(np.uint8(sat(current)*255+.5),"RGBA").save(tex/"Current.png")
+        silkmap=np.asarray(Image.open(tex/"Silk.png").convert("RGBA"),dtype=np.float32)/255
+        # Preserve moving tonal veins, but lift the darkest energy lobes.
+        silkmap[...,:3]=sat(.20+.80*silkmap[...,:3])
+        Image.fromarray(np.uint8(silkmap*255+.5),"RGBA").save(tex/"Silk.png")
+        veil=np.asarray(Image.open(tex/"Veil.png").convert("RGBA"),dtype=np.float32)/255
+        veil[...,:3]=np.power(veil[...,:3],.77)
+        Image.fromarray(np.uint8(sat(veil)*255+.5),"RGBA").save(tex/"Veil.png")
     assert np.isfinite(im).all() and int((im[...,3]>.04).sum())>500,(shape,k)
     Image.fromarray(np.uint8(im*255+.5),"RGBA").save(tex/"Jade.png")
     mat=folder/"Materials";mat.mkdir(exist_ok=True);src=master/base/"Materials/Energy.efkmat"
     shutil.copy2(src,mat/"Energy.efkmat");assert (mat/"Energy.efkmat").read_bytes()==src.read_bytes()
 configs={
- "L02_COAT":("COAT",20,(5.75,2.75),[.85,.98,1,1],[0]*4,("L03","L02","L05"),(1,2,1),(235,245,190)),
- "L03_SEAL":("SEAL",26,(5.4,5.4),[.56,.87,1,1.04],[-11,-2,5,10],("L03","L02","L06"),(1,2,2),(160,232,225)),
- "L04_GATHER":("GATHER",12,(3.8,3.8),[1.12,.93,.60,.22],[-35,-6,24,50],("L03","L02","L06"),(1,2,2),(230,248,240)),
- "L05_RIBBON":("RIBBON",22,(5.75,2.65),[.85,.98,1,1.03],[0]*4,("L04","L03","L06"),(1,1,2),(235,170,250)),
- "L06_CUT":("CUT",18,(7.4,4.5),[.68,.96,1.06,1.10],[-26,-7,12,27],("L03","L05","L04"),(1,1,1),(235,212,180)),
- "L07_EDGE":("EDGE",18,(7.4,4.5),[.68,.96,1.06,1.10],[-26,-7,12,27],("L02","L06","L01"),(2,2,2),(249,235,240)),
- "L08_CONTACT":("CONTACT",15,(3.0,3.0),[.22,.70,1.08,1.26],[0,4,9,14],("L03","L02","L06"),(1,2,2),(185,249,205)),
- "L09_DECAY":("DECAY",25,(7.4,4.5),[.95,1.04,1.12,1.16],[20,26,33,39],("L05","L06"),(1,2),(160,180)),
+ "L02_COAT":("COAT",18,(5.75,3.10),[.78,.96,1.02,.94],[0]*4,("L03","L02","L05"),(1,2,1),(235,250,190)),
+ "L03_SEAL":("SEAL",24,(5.4,5.4),[.60,.92,1,1.03],[-12,-4,4,8],("L03","L02","L06"),(1,2,2),(151,232,216)),
+ "L04_GATHER":("GATHER",12,(4.1,4.1),[1.18,.96,.54,.16],[-32,-8,18,38],("L03","L02","L06"),(1,2,2),(220,246,220)),
+ "L05_RIBBON":("RIBBON",20,(5.75,3.05),[.80,.98,1.01,.94],[0]*4,("L04","L03","L06"),(1,1,2),(235,177,249)),
+ "L06_CUT":("CUT",18,(7.5,5.0),[.59,.97,1.075,1.10],[-32,-6,14,21],("L03","L05","L04"),(1,1,1),(238,205,165)),
+ "L07_EDGE":("EDGE",18,(7.5,5.0),[.59,.97,1.075,1.10],[-32,-6,14,21],("L02","L06","L01"),(2,2,2),(255,196,235)),
+ "L08_CONTACT":("CONTACT",15,(2.95,2.95),[.19,.76,1.02,1.18],[0,3,8,12],("L03","L02","L06"),(1,2,2),(175,247,204)),
+ "L09_DECAY":("DECAY",22,(7.5,5.0),[1.03,1.07,1.13,1.19],[14,20,27,33],("L05","L06"),(1,2),(158,155)),
 }
 records=[]
 for key,(shape,life,size,sc,rot,bases,blends,alphas) in configs.items():
     name="F01_"+key;proj=copy.deepcopy(template);root=proj.find("Root");root.find("Name").text=name
-    children=root.find("Children");children.clear();nodes=[];frames=[0,round(life*.28),round(life*.63),life]
+    children=root.find("Children");children.clear();nodes=[];frames=[0,4,9,life] if shape in ("CUT","EDGE") else [0,round(life*.28),round(life*.63),life]
     for k,base in enumerate(bases):
         ident=name+"_"+str(k+1);texture(shape,k,out/ident,base)
         n=copy.deepcopy(ET.parse(master/("E01_"+base+".efkproj")).getroot().find("Root/Children/Node"))
         setv(n,"Name",ident);setv(n,"RendererCommonValues/MaterialFile/Path",ident+"/Materials/Energy.efkmat")
         for part in ("Center","Min","Max"):setv(n,"CommonValues/Life/"+part,life)
         setv(n,"RendererCommonValues/AlphaBlend",blends[k]);setv(n,"RendererCommonValues/FadeIn/Frame",max(1,life//8))
-        setv(n,"RendererCommonValues/FadeOut/Frame",max(3,life//2 if shape in ("EDGE","CONTACT") else life//3))
-        for c,v in zip("RGBA",(255,240,190,alphas[k])):setv(n,"DrawingValues/ColorAll/Fixed/"+c,v)
-        drift=[(-.38,.09,0),(-.16,.03,0),(.06,-.02,0),(.20,-.07,0)] if shape in ("CUT","EDGE") else ([(.07,-.01,0),(.22,-.05,0),(.38,-.11,0),(.56,-.18,0)] if shape=="DECAY" else [(0,0,0)]*4)
+        setv(n,"RendererCommonValues/FadeOut/Frame",max(3,life*2//3 if shape in ("COAT","RIBBON","EDGE","CONTACT") else life//2))
+        # Ivory vertex tint: avoid multiplying an already warm painted
+        # source by a second muddy yellow filter.
+        for c,v in zip("RGBA",(255,252,233,alphas[k])):setv(n,"DrawingValues/ColorAll/Fixed/"+c,v)
+        drift=[(-.34,.12,0),(-.12,.025,0),(.08,-.02,0),(.19,-.04,0)] if shape in ("CUT","EDGE") else ([(.02,-.02,0),(.16,-.07,0),(.32,-.15,0),(.48,-.24,0)] if shape=="DECAY" else [(0,0,0)]*4)
         # Seal inscribed accents counter-rotate. Ribbon depth is modulated
         # in three independently moving fields rather than a single sine.
         rz=[-v*.75 for v in rot] if shape=="SEAL" and k==2 else rot
-        twist=[.75,1.10,.63,.88] if shape=="RIBBON" and k==1 else ([1.08,.73,1.05,.71] if shape=="RIBBON" and k!=1 else [1]*4)
+        # Front and rear volumes breathe in opposite phase. The bright
+        # lip follows the front face exactly, so it does not detach.
+        twist=[.70,1.06,.77,.63] if shape=="RIBBON" and k==1 else ([1.03,.81,1.12,.68] if shape=="RIBBON" else [1]*4)
+        if shape=="RIBBON":
+            rz=[-3,2,-1,3] if k!=1 else [2,-2,2,-3]
+            drift=[(-.08,0,0),(0,.035,0),(.06,-.03,0),(.10,0,0)] if k!=1 else [(.06,0,0),(0,-.025,0),(-.04,.02,0),(-.07,0,0)]
         curves(n,"LocationValues/LocationFCurve/FCurve/Keys",frames,drift)
         curves(n,"RotationValues/RotationFCurve/FCurve/Keys",frames,[(0,0,v) for v in rz])
         curves(n,"ScalingValues/FCurve/FCurve/Keys",frames,[(size[0]*v,size[1]*v*z,1) for v,z in zip(sc,twist)])
@@ -231,5 +253,5 @@ for key,(shape,life,size,sc,rot,bases,blends,alphas) in configs.items():
     proj.find("EndFrame").text=str(life+2);proj.find("IsLoop").text="False"
     ET.ElementTree(proj).write(out/(name+".efkproj"),encoding="utf-8",xml_declaration=True)
     records.append({"effect":name,"nodes":nodes,"life_frames":life,"material":"byte-identical E01 R2 compiled material"})
-(out/"manifest.json").write_text(json.dumps({"skill":"F01","form":"NHAN","revision":"PAINTED_R1_NATIVE","painted_source_blobs":BLOBS,"master":"7f357f788012be2ea2fd6313226a4f3b05c85e07","effects":records,"K01":"HOLD: exact spectral artwork archive absent; no replacement","held_sword":"G02 original reference only; no asset edits","IMP01":"unchanged; L08 is isolated contact accent, not replacement","locked_base_release_frame":12,"locked_action_end_frame":30,"gameplay":False,"actor_animation":False},indent=2))
+(out/"manifest.json").write_text(json.dumps({"skill":"F01","form":"NHAN","revision":"PAINTED_R2_NATIVE","painted_source_blobs":BLOBS,"previous_revision":"a8e5794cf417c28d4230741f0d6a835eb4002295","material_graphs":"byte-identical E01 R2; effect-local animated map grade","master":"7f357f788012be2ea2fd6313226a4f3b05c85e07","effects":records,"K01":"HOLD: exact spectral artwork archive absent; no replacement","held_sword":"G02 original reference only; no asset edits","IMP01":"unchanged; L08 is isolated contact accent, not replacement","locked_base_release_frame":12,"locked_action_end_frame":30,"gameplay":False,"actor_animation":False},indent=2))
 print("F01_SOURCE_OK",len(records),"native effects",sum(len(x["nodes"]) for x in records),"native nodes including animated motes")

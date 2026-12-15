@@ -22,8 +22,8 @@ func setup()->void:
 	if composite:
 		actor=Actor.new()
 		add_child(actor)
-		actor.position=Vector2(370,495)
-		actor.scale=Vector2(4.4,4.4)
+		actor.position=Vector2(350,490)
+		actor.scale=Vector2(4.8,4.8)
 		actor.z_index=1
 		actor.call("sample",0.23)
 		var weapon:Dictionary=actor.get("weapon")
@@ -35,18 +35,19 @@ func setup()->void:
 		var angle:float=(tip-grip).angle()
 		var length:float=grip.distance_to(tip)
 		var mid:Vector2=grip.lerp(tip,0.53)
-		var cut:Vector2=grip.lerp(tip,0.79)
-		track(0,"F01_L03_SEAL",actor.position+Vector2(30,-7),Vector2(43,32))
-		track(0,"F01_L04_GATHER",grip,Vector2(44,44))
-		track(1,"F01_L02_COAT",mid,Vector2(length/4.65,length/5.55),angle)
-		track(3,"F01_L05_RIBBON",mid,Vector2(length/4.65,length/4.85),angle)
+		var cut:Vector2=grip.lerp(tip,0.83)
+		var contact:Vector2=tip+(tip-grip).normalized()*32.0
+		track(0,"F01_L03_SEAL",actor.position+Vector2(12,-2),Vector2(42,25))
+		track(1,"F01_L04_GATHER",grip,Vector2(47,47))
+		track(0,"F01_L02_COAT",mid,Vector2(length/4.65,length/4.8),angle)
+		track(2,"F01_L05_RIBBON",mid,Vector2(length/4.65,length/4.7),angle)
 		# One physical slash, locked base release frame 12; no falling sword.
-		track(12,"F01_L06_CUT",cut,Vector2(66,66),angle)
-		track(12,"F01_L07_EDGE",cut,Vector2(66,66),angle)
+		track(12,"F01_L06_CUT",cut,Vector2(66,69),angle)
+		track(12,"F01_L07_EDGE",cut,Vector2(66,69),angle)
 		if case_id=="F01_COMPOSITE_HIT":
 			# Isolated illustrative contact accent. IMP01 remains untouched.
-			track(16,"F01_L08_CONTACT",tip,Vector2(41,41),angle)
-		track(22,"F01_L09_DECAY",cut,Vector2(66,66),angle)
+			track(16,"F01_L08_CONTACT",contact,Vector2(37,37),angle)
+		track(22,"F01_L09_DECAY",cut,Vector2(66,69),angle)
 	else:
 		var size:=Vector2(79,79)
 		match case_id:
@@ -84,7 +85,7 @@ func start_track(tr:Dictionary)->void:
 	e.scale=tr["size"]
 	e.rotation=float(tr["angle"])
 	e.set("speed",rate)
-	e.z_index=0 if tr["id"]=="F01_L03_SEAL" else 3
+	e.z_index=0 if tr["id"]=="F01_L03_SEAL" else (2 if tr["id"]=="F01_L04_GATHER" else 3)
 	add_child(e)
 	e.call("play")
 	items.append({"emitter":e,"born":tick})
@@ -124,7 +125,7 @@ func finish()->void:
 		push_error("F01_RECEIPT_WRITE")
 		get_tree().quit(4)
 		return
-	f.store_string(JSON.stringify({"case":case_id,"mode":mode,"events":events,"frames":TOTAL,"active_frames":active_frames,"peak_emitters":peak,"native":true,"revision":"PAINTED_R1_NATIVE","character_animation":false,"static_original_held_reference":composite,"K01_replaced":false,"gameplay":false,"contact":"illustrative only"},"  "))
+	f.store_string(JSON.stringify({"case":case_id,"mode":mode,"events":events,"frames":TOTAL,"active_frames":active_frames,"peak_emitters":peak,"native":true,"revision":"PAINTED_R2_NATIVE","character_animation":false,"static_original_held_reference":composite,"K01_replaced":false,"gameplay":false,"contact":"illustrative only"},"  "))
 	f.close()
 	clear_items()
 	print("F01_DONE ",case_id," ",mode," active=",active_frames," events=",events.size())
@@ -135,6 +136,6 @@ func _draw()->void:
 	var fg:=Color("514637") if bright else Color("e9e2d2")
 	draw_rect(Rect2(0,0,1280,720),bg)
 	var title:String=case_id.replace("F01_","").replace("_"," ")
-	draw_string(ThemeDB.fallback_font,Vector2(32,42),"F01 PAINTED / NHAN / "+title,HORIZONTAL_ALIGNMENT_LEFT,-1,23,fg)
+	draw_string(ThemeDB.fallback_font,Vector2(32,42),"F01 PAINTED R2 / NHAN / "+title,HORIZONTAL_ALIGNMENT_LEFT,-1,23,fg)
 	var suffix:String=" / original held reference; K01 not replaced" if composite else " / isolated energy layer"
 	draw_string(ThemeDB.fallback_font,Vector2(32,686),"Native Effekseer | "+("1x" if mode=="fast" else "0.25x")+suffix,HORIZONTAL_ALIGNMENT_LEFT,-1,16,fg)
