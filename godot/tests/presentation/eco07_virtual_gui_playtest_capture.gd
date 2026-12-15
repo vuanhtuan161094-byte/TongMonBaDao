@@ -343,6 +343,27 @@ func _fg_profile_bounds(panel: Control) -> bool:
         for j in range(i+1,actions.size()):
             if actions[i].get_rect().intersects(actions[j].get_rect()):
                 return _fail("FG03 action overlap: %s / %s" % [actions[i].name,actions[j].name])
+    # CI525 passed the old footer-only gate despite visible clipping.
+    var status := panel.find_child("DiscipleDeepCurrentStatus",true,false) as Label
+    if status == null:
+        return _fail("FG04 identity status missing")
+    var showcase := status.get_parent() as Control
+    if showcase == null:
+        return _fail("FG04 portrait parent missing")
+    for raw in showcase.get_children():
+        if raw is Label and raw.is_visible_in_tree():
+            if not Rect2(Vector2.ZERO,showcase.size).grow(1.0).encloses(raw.get_rect()):
+                return _fail("FG04 identity label outside portrait: "+str(raw.name))
+    if scroll.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+        return _fail("FG04 horizontal profile scrolling is not disabled")
+    var manager := scroll.get_node_or_null("DiscipleEquipmentManager") as VBoxContainer
+    if manager != null:
+        var right := scroll.get_global_rect().end.x+1.0
+        for row in manager.get_children():
+            if row is HBoxContainer:
+                for raw in row.get_children():
+                    if raw is Control and raw.is_visible_in_tree() and raw.get_global_rect().end.x > right:
+                        return _fail("FG04 equipment action horizontally clipped: "+str(raw.name))
     return true
 
 func _fg_warehouse_bounds(panel: Control) -> bool:

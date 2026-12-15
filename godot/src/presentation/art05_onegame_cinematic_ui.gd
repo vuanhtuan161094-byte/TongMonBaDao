@@ -3033,7 +3033,6 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     var panel := popup_layer.find_child("DiscipleDeepScreen", true, false) as Panel
     if panel == null:
         return
-    _r2_profile_skin(panel,tab_name)
     var quality := str((state.disciples[disciple_id] as DiscipleState).disciple_quality)
     var portrait := panel.find_child("ASCharProfilePortrait", true, false) as Control
     if portrait == null:
@@ -3063,8 +3062,19 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
                 if label.text == actor_name or label.text.begins_with(str(DiscipleGeneratorV2.QUALITY_NAMES.get(quality, "---")) + " · "):
                     VIS_QUALITY.apply_name(label, quality)
                 label.z_index = 2
+                label.tooltip_text = label.text
                 label.clip_text = true
-                label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+                label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+                label.autowrap_mode = TextServer.AUTOWRAP_OFF
+                label.custom_minimum_size = Vector2.ZERO
+                label.mouse_filter = Control.MOUSE_FILTER_PASS
+                label.position.x = 18.0
+                label.size.x = showcase.size.x-36.0
+                if label.name == "DiscipleDeepCurrentStatus":
+                    label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+                    label.add_theme_font_size_override("font_size",11)
+                    label.position = Vector2(18,282)
+                    label.size = Vector2(showcase.size.x-36.0,96)
         var caption_panel := Panel.new()
         caption_panel.name = "ProfileIdentityBackdrop"
         caption_panel.position = Vector2(8,220)
@@ -3126,6 +3136,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     panel.add_child(toggle)
     if tab_name == "Trang bị":
         VIS_EQUIPMENT.apply_profile(panel, state.disciples[disciple_id] as DiscipleState, state)
+    _r2_profile_skin(panel,tab_name)
     _art05_reveal_popup(panel)
 
 func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_origin: bool = false, feedback_message: String = "") -> void:
@@ -3376,6 +3387,8 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
                 button.add_theme_color_override("font_hover_color",FG_WHITE)
                 button.add_theme_stylebox_override("hover",_art05_style(Color(0.16,0.31,0.29),FG_GOLD,1,8))
             elif node_name in ["BackToMapContext","DeepQuickAssignment"] or button.text == "×":
+                if node_name == "BackToMapContext":
+                    button.size.x = 176.0
                 button.add_theme_stylebox_override("normal",_art05_style(FG_JADE,FG_MUTE,1,8))
                 button.add_theme_color_override("font_color",FG_WHITE)
     var scroll := panel.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
@@ -3385,33 +3398,83 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     if details == null:
         return
     _fg_profile_action_row(details)
-    var light := tab_name in ["Tổng Quan","Thuộc tính","Trang bị"]
-    var wide := not light
-    if wide:
-        scroll.position = Vector2(18,120)
-        scroll.size = Vector2(maxf(100.0,details.size.x-36.0),218)
-        for child in details.get_children():
+    # FG04: actual CI525 profile shows clipped identity/equipment and
+    # wasted space. Keep all canonical controls and the existing radar.
+    details.add_theme_stylebox_override("panel",_art05_style(Color("112e2d"),FG_MUTE,1,10))
+    details.clip_contents = true
+    var text_x: float = 18.0
+    for radar_name in ["HS09OverviewRadar","HS09AttributeRadar","DiscipleFoundationRadar","LegacyFoundationRadarFallback"]:
+        var radar := details.get_node_or_null(radar_name) as Control
+        if radar == null or not radar.is_visible_in_tree():
+            continue
+        var inset := Panel.new()
+        inset.name = "FG04RadarInset"
+        inset.position = radar.position-Vector2(4,4)
+        inset.size = radar.size+Vector2(8,8)
+        inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        inset.add_theme_stylebox_override("panel",_art05_style(Color("bdccaf"),Color("6f8a77"),1,8))
+        details.add_child(inset)
+        details.move_child(inset,radar.get_index())
+        text_x = radar.position.x+radar.size.x+16.0
+        break
+    var text_width := maxf(100.0,details.size.x-text_x-18.0)
+    scroll.position = Vector2(text_x,114)
+    scroll.size = Vector2(text_width,224)
+    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    var manager := scroll.get_node_or_null("DiscipleEquipmentManager") as VBoxContainer
+    if manager != null:
+        manager.custom_minimum_size.x = 0
+        manager.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        for child in manager.get_children():
             if child is Label:
-                var header := child as Label
-                if header.text.begins_with("TU VI  ") or header.text.begins_with("LUYỆN THỂ  "):
-                    header.position.x = 18
-                    header.size.x = details.size.x-36.0
-    if not light:
-        details.add_theme_stylebox_override("panel",_art05_style(Color(0.045,0.125,0.14),FG_MUTE,1,10))
+                var gear_label := child as Label
+                gear_label.custom_minimum_size.x = 0
+                gear_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+                gear_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            elif child is HBoxContainer:
+                var controls := child as HBoxContainer
+                controls.custom_minimum_size.x = 0
+                controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                for raw_button in controls.get_children():
+                    if raw_button is OptionButton:
+                        var picker := raw_button as OptionButton
+                        picker.fit_to_longest_item = false
+                        picker.clip_text = true
+                        picker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+                        picker.custom_minimum_size.x = 160
+                        if picker.selected >= 0:
+                            picker.tooltip_text = picker.get_item_text(picker.selected)
+                        picker.item_selected.connect(func(index: int) -> void: picker.tooltip_text = picker.get_item_text(index))
+                    elif raw_button is Button:
+                        var command := raw_button as Button
+                        if command.tooltip_text.is_empty():
+                            command.tooltip_text = command.text
+                        command.clip_text = true
+                        command.add_theme_font_size_override("font_size",11)
+                        command.custom_minimum_size.x = 72.0 if not str(command.name).begins_with("EquipmentUnequip_") else 54.0
+                        command.add_theme_stylebox_override("normal",_art05_style(FG_JADE,FG_MUTE,1,6))
+                        command.add_theme_color_override("font_color",FG_WHITE)
+    var content_text := scroll.get_node_or_null("DiscipleTabContentText") as Label
+    if content_text != null:
+        content_text.custom_minimum_size.x = 0
+        content_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        content_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     for node in details.find_children("*","Label",true,false):
         var label := node as Label
-        if not light:
-            label.add_theme_color_override("font_color",FG_GOLD if label.get_parent() == details else FG_WHITE)
+        label.add_theme_color_override("font_color",FG_GOLD if label.get_parent() == details or str(label.name).begins_with("EquipmentCurrent_") else FG_WHITE)
         if label.text.begins_with("TU VI  ") or label.text.begins_with("LUYỆN THỂ  "):
             label.tooltip_text = label.text
-            label.add_theme_font_size_override("font_size",maxi(label.get_theme_font_size("font_size"),13))
+            label.clip_text = true
+            label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+            label.position.x = text_x
+            label.size.x = text_width
+            label.add_theme_font_size_override("font_size",13)
     for node in details.find_children("*","ProgressBar",true,false):
         var bar := node as ProgressBar
         if not str(bar.name).begins_with("DiscipleProgress_"):
             continue
-        if wide:
-            bar.position.x = 18
-            bar.size.x = details.size.x-36.0
+        bar.position.x = text_x
+        bar.size.x = text_width
         var bg := _art05_style(Color(0.12,0.20,0.20),FG_MUTE,1,4)
         var fill := _art05_style(FG_GOLD if str(bar.name).contains("TU_VI") else Color(0.30,0.73,0.61),Color.TRANSPARENT,0,4)
         for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
