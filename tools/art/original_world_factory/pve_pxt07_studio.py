@@ -84,11 +84,11 @@ def stylized_channel(n,l,aid,stops,scale=(.42,.42,.42)):
 # ochre soil, muted warm stone. Scans supply coherent surface detail but do
 # not control the final hue or saturation.
 PALETTES={
- "meadow":("leafy_grass",[(.03,(36,72,50)),(.24,(75,119,66)),(.48,(120,151,78)),(.80,(163,179,110))]),
+ "meadow":("leafy_grass",[(.03,(40,76,47)),(.24,(85,128,65)),(.48,(128,160,82)),(.80,(178,188,112))]),
  "forest":("forest_floor",[(.03,(34,55,37)),(.23,(64,92,48)),(.50,(105,124,68)),(.82,(150,155,90))]),
  "path":("grass_path_2",[(.02,(84,69,47)),(.25,(139,110,68)),(.55,(190,156,103)),(.90,(223,191,136))]),
- "bank":("mossy_rock",[(.02,(39,65,58)),(.25,(76,104,82)),(.55,(124,137,106)),(.85,(176,177,139))]),
- "stone":("grassy_cobblestone",[(.03,(40,58,58)),(.24,(79,103,98)),(.55,(136,152,138)),(.85,(190,193,170))]),
+ "bank":("mossy_rock",[(.02,(54,72,65)),(.18,(103,124,107)),(.40,(151,160,130)),(.78,(190,192,162))]),
+ "stone":("grassy_cobblestone",[(.03,(53,70,69)),(.18,(106,126,116)),(.45,(155,167,151)),(.85,(201,203,179))]),
  "timber":("wood_planks",[(.02,(46,28,24)),(.24,(94,49,33)),(.55,(157,92,53)),(.85,(197,130,77))])
 }
 for key,(aid,stops) in PALETTES.items():
@@ -100,7 +100,10 @@ for key,(aid,stops) in PALETTES.items():
 m=mat("terrain_blend",(98,137,76),.88);n,l,b=nodes(m)
 attr=n.new("ShaderNodeVertexColor");attr.layer_name="StudioSurface";sep=n.new("ShaderNodeSeparateColor");sep.mode="RGB";l.new(attr.outputs["Color"],sep.inputs[0])
 cols={k:stylized_channel(n,l,*PALETTES[k],(.36,.36,.36)) for k in ("meadow","forest","path","bank","stone")}
-col=mix(n,l,cols["meadow"],cols["forest"],sep.outputs[2]);col=mix(n,l,col,cols["path"],sep.outputs[0]);col=mix(n,l,col,cols["bank"],sep.outputs[1]);col=mix(n,l,col,cols["stone"],attr.outputs["Alpha"])
+coord=n.new("ShaderNodeTexCoord");macro=n.new("ShaderNodeTexNoise");macro.inputs["Scale"].default_value=.38;macro.inputs["Detail"].default_value=1.4;macro.inputs["Roughness"].default_value=.45;l.new(coord.outputs["Object"],macro.inputs["Vector"])
+shade=ramp(n,l,macro.outputs["Fac"],[(.16,(182,201,168)),(.46,(235,244,220)),(.76,(255,255,255))])
+meadow=mix(n,l,cols["meadow"],shade,1.0,"MULTIPLY")
+col=mix(n,l,meadow,cols["forest"],sep.outputs[2]);col=mix(n,l,col,cols["path"],sep.outputs[0]);col=mix(n,l,col,cols["bank"],sep.outputs[1]);col=mix(n,l,col,cols["stone"],attr.outputs["Alpha"])
 l.new(col,b.inputs["Base Color"])
 bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.027;l.new(col,bump.inputs["Height"]);l.new(bump.outputs["Normal"],b.inputs["Normal"])
 for k,c,r,metal in [
@@ -165,28 +168,33 @@ class Batch:
         if bevel:
             m=o.modifiers.new("soft crafted edge","BEVEL");m.width=bevel;m.segments=2;m.limit_method="ANGLE";m.angle_limit=.55
         return o
+def brook_center(x):
+    return .92*math.sin(x*.39)+.21*math.sin(x*.93)+.13*x
+def brook_width(x,side):
+    return 2.06+.37*math.sin(x*.52+side*.86)+.14*math.sin(x*1.73+side*.7)
 def patch(kind):
     collection("STUDIO_"+kind,"evaluation_surface")
     # Full viewport study surface, no inherited map/grid/placements.
-    size=32;step=.5;N=int(size*2/step)+1;v=[];rgba=[];faces=[]
+    size=32;step=.25 if kind=="water" else .5;N=int(size*2/step)+1;v=[];rgba=[];faces=[]
     for j in range(N):
         y=-size+j*step
         for i in range(N):
             x=-size+i*step
             route=abs(y-(.72*math.sin(x*.24)+.14*x))
-            shore=abs(y-(.75*math.sin(x*.44)+.13*x))
+            shore=abs(y-brook_center(x))
             z=0;road=0;bank=0;court=0;forest=0
             if kind=="ground":
-                road=smooth((2.35-route)/.80)
-                forest=.72*math.exp(-((x+5)/5)**2-((y-4)/4)**2)
-                court=smooth((2.7-math.hypot(x-5,y-3.2))/.55)
+                road=smooth((2.10+.24*math.sin(x*1.43)+.13*math.sin(x*3.1)-route)/.64)
+                forest=max(.72*math.exp(-((x+5)/5)**2-((y-4)/4)**2),.52*math.exp(-((x-6)/4)**2-((y+3)/5)**2))
+                court=smooth((2.42+.12*math.sin(y*2.1)-math.hypot(x-5,y-3.2))/.28)
                 z=.035*math.cos(x*.7)*math.sin(y*.6)
             elif kind=="water":
-                wid=2.2+.35*math.sin(x*.43)
-                cut=smooth((wid+.70-shore)/1.08)
-                z=-.82*cut+.04*math.sin(y*.5)*math.cos(x*.5)
-                bank=smooth((wid+1.15-shore)/1.65)
-                forest=.35*smooth((4.5-shore)/2)
+                side=1 if y>=brook_center(x) else -1
+                wid=brook_width(x,side)
+                cut=smooth((wid+.72-shore)/1.44)
+                z=-.94*cut+.045*math.sin(x*1.8+y*.9)*smooth((wid+1.3-shore)/1.5)
+                bank=smooth((wid+1.86-shore)/1.28)
+                forest=.45*smooth((wid+3.4-shore)/2.1)
             elif kind=="rocks":
                 z=.22*math.exp(-((x+3)/4)**2-((y-3)/4)**2)
                 forest=.34*math.exp(-((x+3)/6)**2-((y-3)/5)**2)
@@ -243,11 +251,11 @@ def bamboo(name,p,scale,form=0):
         stem.tube([pos(k/N) for k in range(N+1)],[rr*(1-.46*k/N) for k in range(N+1)],"bamboo_mid" if j%3 else "bamboo_lit",12)
         for k in range(1,N):
             t=k/N;r=rr*(1-.46*t);stem.tube([pos(t-.006),pos(t+.006)],[r*1.17,r*1.12],"node",12)
-        for q,t in enumerate((.47,.59,.71,.81,.91,.98)):
-            a=j*2.399+q*2.31+form*.55;L=(.92+.31*math.sin(q*.65+j))*scale
+        for q,t in enumerate((.43,.53,.62,.70,.77,.84,.91,.97)):
+            a=j*2.399+q*2.31+form*.55;L=(1.06+.34*math.sin(q*.65+j))*scale*(1-.30*max(0,t-.72)/.28)
             start=pos(t);direction=Vector((math.cos(a),math.sin(a),0))
-            end=start+direction*L+Vector((0,0,.20*scale))
-            mid=start+direction*L*.46+Vector((0,0,.15*scale))
+            end=start+direction*L+Vector((0,0,(.10-.28*(1-t))*scale))
+            mid=start+direction*L*.46+Vector((0,0,.20*scale))
             stem.tube([start,mid,end],[rr*.28,rr*.16,.005*scale],"bamboo_dark",7)
             for k in range(7):
                 base=mid.lerp(end,k/7)
@@ -255,7 +263,13 @@ def bamboo(name,p,scale,form=0):
                     aa=a+side*(.55+.48*(k%3));length=(.42+.13*math.sin(k*1.2+j))*scale*(1-.30*k/7)
                     tip=base+Vector((math.cos(aa)*length,math.sin(aa)*length,rng.uniform(-.15,.15)*scale))
                     cs=("leaf_shadow","leaf_mid") if (q+j+k)%4==0 else (("leaf_mid","leaf_lit") if (k+q)%5 else ("leaf_lit","leaf_warm"))
-                    fol.leaf(base,tip,length*.135,cs,.06*scale)
+                    fol.leaf(base,tip,length*.14,cs,.065*scale)
+                    if k in (2,4,6):
+                        twig=base+Vector((math.cos(aa)*.25,math.sin(aa)*.25,.05))*scale
+                        stem.tube([base,twig],[.007*scale,.003*scale],"bamboo_dark",5)
+                        for a2 in (-.36,.46):
+                            ang=aa+a2;blade=length*.76
+                            fol.leaf(twig,twig+Vector((math.cos(ang)*blade,math.sin(ang)*blade,-.08*scale)),blade*.13,cs,.055*scale)
     stem.finish();fol.finish();counts["bamboo_culms"]=counts.get("bamboo_culms",0)+len(positions)
 def grass_tufts(name,orig,scale,seed,n=24):
     collection(name,"grass_patch",orig);rng=random.Random(seed);b=Batch(name+"_blades")
@@ -275,8 +289,8 @@ def blossom(p,scale=1):
         a=j*2.399;L=rng.uniform(.9,1.6)*scale;start=p+Vector((-.08,.12,1.65+.09*j))*scale
         end=start+Vector((L*math.cos(a),L*math.sin(a),rng.uniform(.3,.85)*scale));mid=start.lerp(end,.52)+Vector((0,0,.12*scale))
         b.tube([start,mid,end],[.056*scale,.029*scale,.006*scale],"bark_lit",8)
-        for k in range(15):
-            base=mid.lerp(end,rng.random())+Vector((rng.uniform(-.20,.20),rng.uniform(-.20,.20),rng.uniform(-.10,.13)))*scale
+        for k in range(24):
+            base=mid.lerp(end,rng.random())+Vector((rng.uniform(-.30,.30),rng.uniform(-.30,.30),rng.uniform(-.14,.20)))*scale
             for q in range(5):
                 t=q*TAU/5+a;tip=base+Vector((.11*math.cos(t),.11*math.sin(t),.035))*scale
                 f.leaf(base,tip,.062*scale,("petal_dark","petal" if k%3 else "petal_lit"),.025*scale)
@@ -292,20 +306,22 @@ def rock_set():
     for i,p in enumerate([(-1.2,1.2,.12),(.8,-.7,.01),(1.6,.65,.04)]):source_model("fern_02",i,p,.85+i*.11,.8*i)
 def make_water():
     collection("AG04_JADE_BROOK","water_module")
-    m=mat("brook_water",(57,137,128),.26);n,l,bs=nodes(m)
+    m=mat("brook_water",(57,137,128),.19);n,l,bs=nodes(m)
     bs.inputs["IOR"].default_value=1.333
-    bs.inputs["Transmission Weight"].default_value=.18
+    bs.inputs["Transmission Weight"].default_value=.48
     attr=n.new("ShaderNodeVertexColor");attr.layer_name="WaterDepth";l.new(attr.outputs["Color"],bs.inputs["Base Color"])
     # Fine surface shading only. Depth and shoreline are authored by geometry.
     co=n.new("ShaderNodeTexCoord");v=n.new("ShaderNodeVectorMath");v.operation="MULTIPLY";v.inputs[1].default_value=(.48,2.5,1);l.new(co.outputs["Object"],v.inputs[0])
     noise=n.new("ShaderNodeTexNoise");noise.inputs["Scale"].default_value=3.2;noise.inputs["Detail"].default_value=2;l.new(v.outputs[0],noise.inputs["Vector"])
-    bu=n.new("ShaderNodeBump");bu.inputs["Strength"].default_value=.16;bu.inputs["Distance"].default_value=.038;l.new(noise.outputs["Fac"],bu.inputs["Height"]);l.new(bu.outputs["Normal"],bs.inputs["Normal"])
+    bu=n.new("ShaderNodeBump");bu.inputs["Strength"].default_value=.25;bu.inputs["Distance"].default_value=.065;l.new(noise.outputs["Fac"],bu.inputs["Height"]);l.new(bu.outputs["Normal"],bs.inputs["Normal"])
     V=[];C=[];F=[];nseg=180;bands=12
     for i in range(nseg+1):
-        x=-32+64*i/nseg;center=.75*math.sin(x*.44)+.13*x;w=2.2+.35*math.sin(x*.43)
+        x=-32+64*i/nseg;center=brook_center(x)
         for j in range(bands+1):
-            t=-1+2*j/bands;y=center+t*(w+.48);V.append((x,y,-.31))
-            depth=smooth((1-abs(t))/.77);sh=srgb((119,186,147));de=srgb((27,105,111))
+            t=-1+2*j/bands;side=-1 if t<0 else 1;w=brook_width(x,side);y=center+t*(w+.62);V.append((x,y,-.34))
+            thalweg=.20*math.sin(x*.41)+.11*math.sin(x*.77)
+            depth=smooth((1-abs(t-thalweg))/.70);depth=clamp(depth+.10*math.sin(x*1.9+t*7)*math.sin(x*.7-t*3))
+            sh=srgb((103,159,125));de=srgb((34,110,110))
             C.append(tuple(a*(1-depth)+b*depth for a,b in zip(sh,de))+(1,))
     for i in range(nseg):
         for j in range(bands):
@@ -317,19 +333,33 @@ def make_water():
     # Curved, discontinuous edge glints and subtle flow lines are distinct
     # geometry; no repeated white dot pattern.
     lines=Batch("Brook broken edge and flow ribbons");rng=random.Random(742)
-    for j in range(54):
-        x=rng.uniform(-15,15);side=1 if j%2 else -1;w=2.2+.35*math.sin(x*.43)
-        f=side*(.75+.13*rng.random()) if j%3 else rng.uniform(-.48,.48)
-        L=rng.uniform(.23,.75);pts=[]
+    for j in range(104):
+        x=rng.uniform(-15,15);side=1 if j%2 else -1
+        f=side*(.63+.22*rng.random()) if j%3 else rng.uniform(-.57,.57)
+        L=rng.uniform(.16,1.05);pts=[]
         for k in range(9):
-            xx=x+L*k/8;yy=.75*math.sin(xx*.44)+.13*xx+f*(2.2+.35*math.sin(xx*.43))+.028*math.sin(k*.45)
-            pts.append((xx,yy,-.304))
-        lines.tube(pts,[.006+.007*math.sin(math.pi*k/8) for k in range(9)],"water_rim" if j%4 else "water_glint",5)
+            xx=x+L*k/8;yy=brook_center(xx)+f*brook_width(xx,-1 if f<0 else 1)+.045*math.sin(k*.45+x)
+            pts.append((xx,yy,-.333))
+        lines.tube(pts,[.0025+.005*math.sin(math.pi*k/8) for k in range(9)],"water_rim" if j%7 else "water_glint",5)
     lines.finish()
     for i,x in enumerate((-9,-6.8,-4,-2.8,.6,2.9,5.8,8.4,10.5)):
-        cy=.75*math.sin(x*.44)+.13*x;side=(-1 if i%2 else 1);w=2.2+.35*math.sin(x*.43)
-        source_model("rock_moss_set_01",i,(x,cy+side*(w*.82),-.48),.72+.17*(i%3),i*.7)
-        source_model("fern_02",i,(x+.38,cy+side*(w+.56),-.035),.66+.1*(i%3),i*1.3)
+        cy=brook_center(x);side=(-1 if i%2 else 1);w=brook_width(x,side)
+        source_model("rock_moss_set_01",i,(x,cy+side*(w*.84),-.47),.72+.17*(i%3),i*.7)
+        source_model("fern_02",i,(x+.38,cy+side*(w+1.04),-.02),.66+.1*(i%3),i*1.3)
+    # Pebble shelves are placed in the actual shallow bed and exposed bank.
+    # Keep each cluster uneven, not a symmetrical row of repeated boulders.
+    for k in range(42):
+        x=rng.uniform(-12,12);side=-1 if k%3 else 1;w=brook_width(x,side)
+        f=rng.uniform(.72,1.15);y=brook_center(x)+side*w*f
+        source_model("rock_moss_set_01",k,(x,y,-.61 if f<.95 else -.23),rng.uniform(.17,.43),rng.uniform(0,TAU))
+    reeds=Batch("Brook reeds in separated colonies")
+    for i,x in enumerate((-9.4,-4.7,-.9,3.8,8.6)):
+        side=-1 if i%2 else 1;w=brook_width(x,side)
+        for k in range(17):
+            xx=x+rng.uniform(-.45,.45);yy=brook_center(xx)+side*(w+rng.uniform(.65,1.04));p=Vector((xx,yy,-.08))
+            tip=p+Vector((rng.uniform(-.12,.12),rng.uniform(-.1,.1),rng.uniform(.25,.62)))
+            reeds.leaf(p,tip,.035,("leaf_shadow","leaf_mid"),.03)
+    reeds.finish()
 # Extract complete standalone assets from the known PXT06 batched geometry.
 # Source face positions are world coordinates; transform each independent
 # asset to its own origin; never append old scene/camera/game world.
@@ -338,11 +368,17 @@ def arch_asset(name,center,place,ru,rv,parts,scale=1):
     U,V,z=center;origin=Vector(((U-768)/50+(V-512)/26,(U-768)/50-(V-512)/26,z))
     convert={"carved sandstone":"bank","old stone steps":"stone","red lacquer wood":"red","dark timber":"timber","bridge timber":"timber","jade glaze":"jade","jade glaze light":"jade_lit","jade glaze dark":"jade_dark","antique gold":"gold","vermilion":"red","paper lantern":"paper"}
     total=0
+    is_pavilion="PAVILION" in name
     for key in parts:
         src=libmeshes[key];verts=[];faces=[];face_mats=[];sm=[];lookup={}
         for f in src.polygons:
             u=768+25*(f.center.x+f.center.y);v=512+13*(f.center.x-f.center.y)
             if abs(u-U)>ru or abs(v-V)>rv:continue
+            old=src.materials[f.material_index].name
+            if is_pavilion:
+                local=f.center-origin
+                if old.split(".")[0] in ("carved sandstone","old stone steps"):continue
+                if local.z<1.4 and (abs(local.x)>1.72 or abs(local.y)>1.40):continue
             inds=[]
             for i in f.vertices:
                 if i not in lookup:lookup[i]=len(verts);verts.append(Vector(place)+(src.vertices[i].co-origin)*scale)
@@ -358,6 +394,25 @@ def arch_asset(name,center,place,ru,rv,parts,scale=1):
             mod=o.modifiers.new("crafted edges","BEVEL");mod.width=.018;mod.segments=2;mod.limit_method="ANGLE";mod.angle_limit=.6
         total+=len(faces)
     assert total>100,(name,total)
+    if is_pavilion:
+        # Replace the overlapping historical plinth and stair meshes with a
+        # continuous load-bearing base; tile joints sit above solid backing.
+        b=Batch(name+"_clean_stone_plinth")
+        def add_box(c,dim,material):
+            b.box(Vector(place)+Vector(c)*scale,tuple(v*scale for v in dim),material)
+        add_box((0,0,.09),(4.18,3.35,.18),"bank")
+        add_box((0,0,.24),(3.92,3.13,.12),"stone")
+        add_box((0,0,.38),(3.74,2.98,.16),"bank")
+        add_box((0,0,.465),(3.70,2.94,.03),"stone")
+        for x in range(7):
+            for y in range(5):add_box(((x-3)*.515,(y-2)*.56,.488),(.503,.548,.023),"stone")
+        for x in (-1.48,1.48):
+            for y in (-1.14,1.14):
+                add_box((x,y,.55),(.46,.46,.21),"stone")
+        for j in range(4):
+            h=.115*(4-j);y=-1.50-.30*j
+            add_box((0,y,h*.5),(2.36,.31,h),"stone")
+        b.finish(.012*scale)
     counts[name]=total
 def lantern(p,name="AG05_LANTERN"):
     collection(name,"lantern",p);b=Batch(name+"_stone_and_bronze");p=Vector(p)
@@ -411,11 +466,11 @@ s.render.threads_mode="FIXED";s.render.threads=4;s.render.resolution_x=W*3;s.ren
 s.render.image_settings.file_format="PNG";s.render.image_settings.color_mode="RGB";s.render.film_transparent=False
 s.view_settings.view_transform="Standard";s.view_settings.exposure=.08
 mood=group[-1] if group.startswith("AG06") else "A"
-settings={"A":((.74,.87,1),.62,(1,.91,.76),2.35,8),"B":((.64,.88,.90),.84,(.96,1,.86),1.65,13),"C":((.73,.81,1),.80,(1,.79,.58),1.92,16)}
+settings={"A":((.78,.91,1),.86,(1,.94,.80),2.65,8),"B":((.64,.86,1),1.05,(.89,1,.90),1.45,19),"C":((.66,.77,1),.72,(1,.69,.40),3.10,5)}
 sky,strength,suncol,energy,angle=settings[mood]
 s.world=bpy.data.worlds.new("Studio "+mood);s.world.use_nodes=True;bg=s.world.node_tree.nodes["Background"];bg.inputs["Color"].default_value=(*sky,1);bg.inputs["Strength"].default_value=strength
 sun=bpy.data.lights.new("Directed key "+mood,"SUN");sun.color=suncol;sun.energy=energy;sun.angle=math.radians(angle)
-lamp=bpy.data.objects.new(sun.name,sun);s.collection.objects.link(lamp);lamp.rotation_euler=(-Vector((-.55,-.39,.74))).to_track_quat("-Z","Y").to_euler()
+lamp=bpy.data.objects.new(sun.name,sun);s.collection.objects.link(lamp);lamp.rotation_euler=(-Vector({"A":(-.55,-.39,.74),"B":(-.38,.22,.90),"C":(-.78,-.32,.34)}[mood])).to_track_quat("-Z","Y").to_euler()
 el=math.asin(26/50);direction=Vector((math.cos(el)/math.sqrt(2),-math.cos(el)/math.sqrt(2),math.sin(el)))
 cd=bpy.data.cameras.new("PXT07 exact 25:13");cd.type="ORTHO";cd.ortho_scale=W*2/(50*math.sqrt(2));cd.clip_end=300
 cam=bpy.data.objects.new(cd.name,cd);s.collection.objects.link(cam);cam.location=60*direction;cam.rotation_euler=(-direction).to_track_quat("-Z","Y").to_euler();s.camera=cam;bpy.context.view_layer.update()
@@ -425,5 +480,5 @@ a=screen((0,0,0));b=screen((1,0,0));assert abs(a[0]-W/2)<.015 and abs(a[1]-H/2)<
 assert len(assets)>=2 and all(o.type!="MESH" or len(o.data.polygons)>0 for o in s.objects)
 bpy.ops.file.pack_all()
 s.render.filepath=str(out/"studio.png");bpy.ops.wm.save_as_mainfile(filepath=str(out/"studio.blend"));bpy.ops.render.render(write_still=True)
-receipt={"revision":"PXT07_TOTAL_ASSET_PRODUCTION","group":group,"art_only":True,"physical_activation":False,"map_composition":False,"approval":"PENDING_VISUAL","source_blend_sha256":sha(source),"audit_sha256":sha(audit_dir/"audit.json"),"assets":assets,"counts":counts,"mesh_objects":sum(o.type=="MESH" for o in s.objects),"studio_sha256":sha(out/"studio.png"),"blend_sha256":sha(out/"studio.blend"),"dimensions":[W,H],"bake_scale":3,"focus":[640,300] if group!="AG04" else [640,360],"mood":mood}
+receipt={"revision":"PXT07_TOTAL_ASSET_PRODUCTION","group":group,"art_only":True,"physical_activation":False,"map_composition":False,"approval":"PENDING_VISUAL","art_iteration":"PXT07_R2_VISIBLE_BLOCKER_REPAIR","source_blend_sha256":sha(source),"audit_sha256":sha(audit_dir/"audit.json"),"assets":assets,"counts":counts,"mesh_objects":sum(o.type=="MESH" for o in s.objects),"studio_sha256":sha(out/"studio.png"),"blend_sha256":sha(out/"studio.blend"),"dimensions":[W,H],"bake_scale":3,"focus":[640,300] if group!="AG04" else [640,360],"mood":mood}
 (out/"receipt.json").write_text(json.dumps(receipt,indent=2));print("PXT07_STUDIO",group,len(assets),receipt["mesh_objects"],flush=True)

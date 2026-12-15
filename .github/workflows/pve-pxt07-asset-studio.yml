@@ -98,7 +98,8 @@ jobs:
           cp tools/art/original_world_factory/pve_pxt07_capture.gd "$RUNNER_TEMP/pxt07/review.gd"
           printf '[application]\nconfig/name="PXT07 native asset studio"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/pxt07/project.godot"
           LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/pxt07" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://review.gd -- "$GITHUB_WORKSPACE/review" 2>&1 | tee review/godot.log
-          test "$(find review -name '*_godot.png' | wc -l)" -eq 3
+          EXPECTED="$(python3 -c 'import json; print(5 if json.load(open("review/registry.json"))["group"] in ("AG01","AG02","AG03","AG05") else 3)')"
+          test "$(find review -name '*_godot.png' | wc -l)" -eq "$EXPECTED"
           test -s review/performance.json
           if grep -E 'SCRIPT ERROR|Parse Error' review/godot.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
@@ -132,7 +133,9 @@ jobs:
           rs=[json.loads(f.read_text()) for f in p.glob("*/registry.json")]
           assert sorted(r["group"] for r in rs)==sorted(["AG01","AG02","AG03","AG04","AG05","AG06A","AG06B","AG06C"])
           assert all(r["approval"]=="PENDING_VISUAL" and not r["map_composition"] and not r["physical_activation"] for r in rs)
-          assert len(list(p.glob("*/*_godot.png")))==24
+          assert len(list(p.glob("*/*_godot.png")))==32
+          for f in p.glob("*/registry.json"):
+              r=json.loads(f.read_text());assert len(list(f.parent.glob("*_godot.png")))==(5 if r["group"] in ("AG01","AG02","AG03","AG05") else 3)
           pathlib.Path("PXT07_GATE.json").write_text(json.dumps({"technical_pass":True,"visual_approval":False,"r1_composition":False,"groups":[{"group":r["group"],"assets":len(r["assets"]),"approval":r["approval"]} for r in rs]},indent=2))
           PY
       - uses: actions/upload-artifact@v4

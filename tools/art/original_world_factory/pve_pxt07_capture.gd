@@ -20,10 +20,22 @@ func _run() -> void:
 	var studio:=Studio.new()
 	root.add_child(studio)
 	var results:Array=[]
-	for zoom:float in [1.0,1.8,2.4]:
+	var center:=Vector2(reg["focus"][0],reg["focus"][1])
+	var shots:Array=[["100",1.0,Vector2(640,360)],["180",1.8,center],["240",2.4,center]]
+	match str(reg["group"]):
+		"AG01":
+			shots.append_array([["left_materials_240",2.4,Vector2(330,280)],["right_materials_240",2.4,Vector2(950,280)]])
+		"AG02":
+			shots.append_array([["left_rocks_240",2.4,Vector2(330,360)],["right_rocks_240",2.4,Vector2(950,360)]])
+		"AG03":
+			shots.append_array([["young_truc_240",2.4,Vector2(350,380)],["plum_240",2.4,Vector2(965,410)]])
+		"AG05":
+			shots.append_array([["ornaments_240",2.4,Vector2(330,350)],["bridge_240",2.4,Vector2(955,395)]])
+	for shot:Array in shots:
+		var zoom:float=shot[1]
 		studio.position=Vector2.ZERO
 		studio.items.clear()
-		var focus:=Vector2(640,360) if zoom==1.0 else Vector2(reg["focus"][0],reg["focus"][1])
+		var focus:Vector2=shot[2]
 		var origin:=focus-Vector2(640,360)/zoom
 		var bytes:int=0
 		for c:Dictionary in reg["chunks"]:
@@ -40,7 +52,7 @@ func _run() -> void:
 		for i in range(8):
 			await process_frame
 			await RenderingServer.frame_post_draw
-		var tag:String=str(reg["group"]).to_lower()+"_"+str(roundi(100*zoom))
+		var tag:String=str(reg["group"]).to_lower()+"_"+str(shot[0])
 		assert(root.get_texture().get_image().save_png(folder+"/pxt07_"+tag+"_godot.png")==OK)
 		var times:Array[float]=[]
 		var before:int=studio.redraws
@@ -54,7 +66,7 @@ func _run() -> void:
 		times.sort()
 		var total:float=0
 		for t in times:total+=t
-		results.append({"zoom":zoom,"fixture_fps":90000.0/total,"p95_ms":times[85],"resident_rgba8_estimate":bytes,"pan_rebuilds":studio.redraws-before})
+		results.append({"shot":shot[0],"zoom":zoom,"fixture_fps":90000.0/total,"p95_ms":times[85],"resident_rgba8_estimate":bytes,"pan_rebuilds":studio.redraws-before})
 	var f:=FileAccess.open(folder+"/performance.json",FileAccess.WRITE)
 	f.store_string(JSON.stringify({"group":reg["group"],"scope":"independent asset studio; not gameplay benchmark","results":results},"\t"));f.close()
 	print("PXT07_CAPTURE ",reg["group"]," ",JSON.stringify(results))
