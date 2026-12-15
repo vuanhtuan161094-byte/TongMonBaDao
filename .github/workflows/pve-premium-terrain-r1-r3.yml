@@ -1,0 +1,89 @@
+name: PXT01 Premium relief R1-R3
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'tools/art/original_world_factory/pve_premium_terrain*'
+      - '.github/workflows/pve-premium-terrain-r1-r3.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        realm: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact CI05 source library
+        uses: actions/download-artifact@v4
+        with:
+          name: uwl-r1-r3-review
+          path: uwl-base
+          github-token: ${{ github.token }}
+          run-id: 49333604402
+      - name: Install Blender and raster tools
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy python3-pil
+      - name: Author and bake original relief
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          DIR=$(printf 'uwl-terrain/r%02d' "$REALM")
+          /usr/bin/python3 tools/art/original_world_factory/pve_premium_terrain.py author --library uwl-base --root uwl-terrain --realm "$REALM"
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/original_world_factory/pve_premium_terrain_blender.py -- "$DIR"
+          test -s "$DIR/terrain.blend"
+          test -s "$DIR/terrain.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt-r${{ matrix.realm }}
+          path: uwl-terrain/
+          if-no-files-found: error
+          retention-days: 14
+  review:
+    needs: terrain
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: uwl-r1-r3-review
+          path: uwl-base
+          github-token: ${{ github.token }}
+          run-id: 49333604402
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pxt-r*
+          path: uwl-terrain
+          merge-multiple: true
+      - name: Install Godot and raster tools
+        run: |
+          bash tools/qa/install_godot_linux.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-pil xvfb libgl1-mesa-dri
+      - name: Pack exact terrain chunks and one registry
+        run: /usr/bin/python3 tools/art/original_world_factory/pve_premium_terrain.py pack --library uwl-base --root uwl-terrain --out pxt-review --backend blender
+      - name: Native independent art review
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pxt"
+          cp tools/art/original_world_factory/pve_premium_terrain_review.gd "$RUNNER_TEMP/pxt/review.gd"
+          printf '[application]\nconfig/name="PXT01 independent art review"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/pxt/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/pxt" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://review.gd -- "$GITHUB_WORKSPACE/pxt-review" 2>&1 | tee pxt-review/godot.log
+          test -s pxt-review/pxt_performance.json
+          test "$(find pxt-review -name '*_godot.png' | wc -l)" -eq 9
+          if grep -E 'SCRIPT ERROR|Parse Error' pxt-review/godot.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt-r1-r3-review
+          path: pxt-review/
+          if-no-files-found: error
+          retention-days: 14
