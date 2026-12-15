@@ -190,6 +190,11 @@ records=[]
 for key,(shape,life,size,sc,rot,bases,blends,alphas) in configs.items():
     name="F01_"+key;proj=copy.deepcopy(template);root=proj.find("Root");root.find("Name").text=name
     children=root.find("Children");children.clear();nodes=[];frames=[0,4,9,life] if shape in ("CUT","EDGE") else [0,round(life*.28),round(life*.63),life]
+    # Effekseer 1.80.7 FCurveVector3D defaults to Percent timeline (0..100).
+    # L04 was using absolute-frame keys 0..12, so it collapsed during the
+    # first 12% of particle life. Correct L04 main sheets AND native motes.
+    # The other seven accepted isolated layers are intentionally unchanged.
+    if shape=="GATHER":frames=[0,25,67,100]
     for k,base in enumerate(bases):
         ident=name+"_"+str(k+1);texture(shape,k,out/ident,base)
         n=copy.deepcopy(ET.parse(master/("E01_"+base+".efkproj")).getroot().find("Root/Children/Node"))
