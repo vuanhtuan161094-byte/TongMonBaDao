@@ -5238,7 +5238,7 @@ func _r2_operation_caption(node_name: String, caption: String, at: Vector2, dime
 func _r2_skin_party_picker() -> void:
     if pve_party_picker_panel == null:
         return
-    pve_party_picker_panel.add_theme_stylebox_override("panel",_art05_style(FG_DEEP,FG_GOLD,2,18))
+    pve_party_picker_panel.add_theme_stylebox_override("panel",_art05_style(Color("102c2a"),FG_GOLD,2,10))
     for node in pve_party_picker_panel.get_children():
         if node is Label:
             var label := node as Label
@@ -5248,9 +5248,13 @@ func _r2_skin_party_picker() -> void:
         elif node is Button:
             var button := node as Button
             var primary := button == pve_party_picker_start
+            var icon_key: String = str({"PvePartyPickerStart":"facilities/pve","PvePartyPickerBossStart":"resources/sword","PvePartyPickerHistory":"resources/manual","PvePartyPickerLatestResult":"resources/cargo"}.get(str(button.name),""))
+            if not icon_key.is_empty():
+                _fg05_raster_button(button,icon_key,22)
             button.add_theme_color_override("font_color",FG_DEEP if primary else FG_WHITE)
             button.add_theme_color_override("font_disabled_color",FG_MUTE)
-            button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if primary else FG_JADE,FG_GOLD,1,9))
+            button.clip_text = true
+            button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if primary else FG_JADE,FG_GOLD if primary else Color("658479"),1,6))
             button.add_theme_stylebox_override("hover",_art05_style(Color(0.23,0.43,0.35),FG_GOLD,2,9))
             button.add_theme_stylebox_override("disabled",_art05_style(Color(0.055,0.14,0.15,0.98),Color(0.34,0.38,0.31,0.8),1,9))
     if pve_party_picker_feedback != null:
@@ -5267,7 +5271,9 @@ func _populate_pve_party_picker() -> void:
         var check := pve_party_picker_checks[raw_id] as CheckBox
         if check == null:
             continue
-        check.custom_minimum_size = Vector2(250,58)
+        check.custom_minimum_size = Vector2(216,74)
+        check.clip_text = true
+        check.clip_contents = true
         check.add_theme_font_size_override("font_size",13)
         for key in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color"]:
             check.add_theme_color_override(key,FG_WHITE)
@@ -5279,7 +5285,28 @@ func _populate_pve_party_picker() -> void:
         if actor != null:
             check.icon = _disciple_visual_portrait_texture(actor)
             check.expand_icon = true
-            check.add_theme_constant_override("icon_max_width",30)
+            check.add_theme_constant_override("icon_max_width",44)
+            var hp := ProgressBar.new()
+            hp.name = "FG07PartyHP"
+            hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            hp.show_percentage = false
+            hp.max_value = maxf(1.0,actor.max_hp)
+            hp.value = clampf(actor.hp,0.0,hp.max_value)
+            var bg := _art05_style(Color("132622"),Color.TRANSPARENT,0,2)
+            var fill := _art05_style(Color("70bd7d") if hp.value/hp.max_value >= 0.72 else Color("d6ad65"),Color.TRANSPARENT,0,2)
+            for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+                bg.set_content_margin(side,0)
+                fill.set_content_margin(side,0)
+            bg.shadow_size = 0
+            fill.shadow_size = 0
+            hp.add_theme_stylebox_override("background",bg)
+            hp.add_theme_stylebox_override("fill",fill)
+            check.add_child(hp)
+            hp.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+            hp.offset_left = 10
+            hp.offset_right = -10
+            hp.offset_top = -9
+            hp.offset_bottom = -4
 
 func _refresh_pve_result_history() -> void:
     super._refresh_pve_result_history()

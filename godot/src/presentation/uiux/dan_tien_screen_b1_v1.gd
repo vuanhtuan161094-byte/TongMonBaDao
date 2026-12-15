@@ -91,13 +91,15 @@ func _make_shell() -> MarginContainer:
 	stack.add_child(UI.label("Ứng viên • Tam Căn / Tứ Tính • tiếp dẫn", 13, Color("acc4b8"), false))
 	header.add_child(stack)
 	var reduce := UI.commercial_button("Hiệu ứng: %s" % VIS_QUALITY.mode_label(), false, UI.JADE)
+	reduce.custom_minimum_size.x = 186
 	reduce.name = "VISReducedMotionGuidance"
 	reduce.pressed.connect(func():
 		VIS_QUALITY.cycle_mode()
 		_rebuild()
 	)
 	header.add_child(reduce)
-	var close_button := UI.commercial_button("‹  VỀ BẢN ĐỒ", false, UI.GOLD)
+	var close_button := UI.commercial_button("‹ Bản đồ", false, UI.GOLD)
+	close_button.custom_minimum_size.x = 116
 	close_button.pressed.connect(func(): closed.emit())
 	header.add_child(close_button)
 	column.add_child(header)

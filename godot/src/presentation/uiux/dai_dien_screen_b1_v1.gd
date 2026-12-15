@@ -84,6 +84,7 @@ func _rebuild() -> void:
 	header.add_theme_constant_override("separation",16)
 	root.add_child(header)
 	var back := UI.commercial_button("‹ Bản đồ",false,UI.BORDER)
+	back.custom_minimum_size.x = 116
 	back.name = "HallBackToMap"
 	back.pressed.connect(func(): closed.emit())
 	header.add_child(back)

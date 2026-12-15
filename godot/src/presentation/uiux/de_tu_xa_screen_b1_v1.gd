@@ -92,7 +92,8 @@ func _make_shell() -> MarginContainer:
 	stack.add_child(UI.label("Đệ Tử Xá", 32, Color("e2c686"), true))
 	stack.add_child(UI.label(str(_vm.get("residence_type_summary","1 loại công trình · có thể xây nhiều căn.")), 13, Color("acc4b8"), false))
 	header.add_child(stack)
-	var close_button := UI.commercial_button("‹  VỀ BẢN ĐỒ", false, UI.GOLD)
+	var close_button := UI.commercial_button("‹ Bản đồ", false, UI.GOLD)
+	close_button.custom_minimum_size.x = 116
 	close_button.pressed.connect(func(): closed.emit())
 	header.add_child(close_button)
 	column.add_child(header)

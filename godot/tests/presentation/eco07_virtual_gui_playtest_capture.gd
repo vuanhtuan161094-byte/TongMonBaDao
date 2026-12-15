@@ -2471,7 +2471,25 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     var school := screen.find_child("SectSchoolSkillsScreenV1",true,false) as Control
     if school == null or not school.is_visible_in_tree():
         return _fail("UX08 actual school skills screen not visible")
+    var school_tabs: Array[String] = ["SchoolBasicSkillTab","SchoolV63SkillTab","SchoolTechniqueTab"]
+    for key in school_tabs:
+        var tab := school.find_child(key,true,false) as Button
+        if tab == null or tab.icon == null or tab.tooltip_text.is_empty():
+            return _fail("FG07 school raster tab missing: "+key)
+    var skill_scroll := school.find_child("SchoolSkillScroll",true,false) as ScrollContainer
+    if skill_scroll == null or skill_scroll.size.x < 560.0:
+        return _fail("FG07 school skill reading width not expanded")
     if not await _capture(out.path_join("ux08_school.png")):
+        return false
+    var advanced := school.find_child("SchoolV63SkillTab",true,false) as Button
+    advanced.pressed.emit()
+    await process_frame
+    if not await _capture(out.path_join("ux08_school_branch.png")):
+        return false
+    var method := school.find_child("SchoolTechniqueTab",true,false) as Button
+    method.pressed.emit()
+    await process_frame
+    if not await _capture(out.path_join("ux08_school_method.png")):
         return false
     screen.call("_bottom_action","home")
     await process_frame
@@ -2480,6 +2498,13 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     var picker := screen.get("pve_party_picker_shade") as Control
     if picker == null or not picker.is_visible_in_tree():
         return _fail("UX10 actual PvE party picker not visible")
+    var party_grid := picker.find_child("PvePartyEligibleList",true,false) as GridContainer
+    if party_grid == null or party_grid.columns != 3:
+        return _fail("FG07 actual party roster must use three columns")
+    for member in party_grid.get_children():
+        if member is CheckBox:
+            if member.find_child("FG07PartyHP",true,false) == null or member.tooltip_text.is_empty():
+                return _fail("FG07 live member HP or tooltip missing: "+str(member.name))
     if not await _capture(out.path_join("ux10_pve_party.png")):
         return false
     screen.call("_open_pve_result_history")

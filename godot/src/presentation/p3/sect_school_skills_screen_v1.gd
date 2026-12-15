@@ -41,8 +41,8 @@ func _style(bg: Color,edge: Color) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
     s.bg_color = bg
     s.border_color = edge
-    s.set_border_width_all(2)
-    s.set_corner_radius_all(12)
+    s.set_border_width_all(1)
+    s.set_corner_radius_all(7)
     s.content_margin_left = 8
     s.content_margin_right = 8
     return s
@@ -64,6 +64,7 @@ func _button(host: Control,t: String,pos: Vector2,dims: Vector2,selected: bool =
     b.position = pos
     b.size = dims
     b.clip_text = true
+    b.tooltip_text = t
     b.add_theme_font_size_override("font_size",14)
     b.add_theme_color_override("font_color",Color(0.045,0.12,0.12) if selected else IVORY)
     b.add_theme_stylebox_override("normal",_style(GOLD if selected else JADE,
@@ -71,6 +72,16 @@ func _button(host: Control,t: String,pos: Vector2,dims: Vector2,selected: bool =
     b.add_theme_stylebox_override("hover",_style(Color(0.13,0.30,0.28),GOLD))
     host.add_child(b)
     return b
+
+func _fg07_tab_icon(button: Button,key: String) -> void:
+    var icon: Texture2D = FG_RASTER.texture(key)
+    if icon == null:
+        return
+    button.icon = icon
+    button.expand_icon = true
+    button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    button.add_theme_constant_override("icon_max_width",22)
+    button.add_theme_constant_override("h_separation",6)
 
 func _style_action_button(button: Button) -> void:
     button.add_theme_font_size_override("font_size",13)
@@ -127,26 +138,28 @@ func refresh() -> void:
     close.pressed.connect(func(): close_requested.emit())
     var left := Panel.new()
     left.position = Vector2(20,81)
-    left.size = Vector2(347,432)
+    left.size = Vector2(314,432)
     left.add_theme_stylebox_override("panel",_style(JADE,Color(0.37,0.63,0.60)))
     add_child(left)
     _label(left,"12 MÔN PHÁI",Vector2(14,13),Vector2(287,25),16,GOLD)
     var sex := str(DiscipleActorVisualCatalog.visual_sex_for_disciple(d))
     var portrait := TextureRect.new()
     portrait.name = "SchoolCandidatePortrait"
-    portrait.position = Vector2(85,43)
-    portrait.size = Vector2(174,172)
+    portrait.position = Vector2(42,39)
+    portrait.size = Vector2(230,184)
     portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
     portrait.texture = SectASCharCandidateBridgeV1.preview_texture(_school,sex)
     left.add_child(portrait)
-    _label(left,SectASCharCandidateBridgeV1.SCHOOL_NAMES.get(_school,"")+" · Ngoại hình đệ tử",Vector2(45,212),Vector2(270,22),11,SOFT)
+    var school_caption := _label(left,str(SectASCharCandidateBridgeV1.SCHOOL_NAMES.get(_school,"")),Vector2(10,220),Vector2(294,25),15,GOLD)
+    school_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    school_caption.tooltip_text = "Ngoại hình môn phái đang xem"
     var selector := GridContainer.new()
     selector.name = "SchoolSelectorGrid"
     selector.columns = 3
-    selector.position = Vector2(11,247)
-    selector.size = Vector2(329,172)
+    selector.position = Vector2(10,251)
+    selector.size = Vector2(294,169)
     selector.add_theme_constant_override("h_separation",5)
     selector.add_theme_constant_override("v_separation",5)
     left.add_child(selector)
@@ -154,24 +167,27 @@ func refresh() -> void:
         var b := Button.new()
         b.name = "SchoolChoice_"+school
         b.text = SectASCharCandidateBridgeV1.SCHOOL_NAMES[school]
-        b.custom_minimum_size = Vector2(103,37)
+        b.custom_minimum_size = Vector2(94,38)
+        b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        b.clip_text = true
         b.add_theme_font_size_override("font_size",12)
         b.add_theme_color_override("font_color",Color(0.045,0.12,0.12) if school == _school else IVORY)
         b.add_theme_stylebox_override("normal",_style(GOLD if school == _school else Color(0.06,0.20,0.19),GOLD if school == _school else Color(0.34,0.54,0.50)))
         b.add_theme_stylebox_override("hover",_style(Color(0.13,0.30,0.28),GOLD))
         b.icon = _school_seal(school)
-        b.add_theme_constant_override("icon_max_width",22)
-        b.tooltip_text = "Đã bái môn" if school == selected_school else "Xem môn phái"
+        b.add_theme_constant_override("icon_max_width",24)
+        b.expand_icon = true
+        b.tooltip_text = str(SectASCharCandidateBridgeV1.SCHOOL_NAMES[school])+" · "+("Đã bái môn" if school == selected_school else "Xem môn phái")
         b.pressed.connect(Callable(self,"_choose_school").bind(school))
         selector.add_child(b)
     var mid := Panel.new()
     mid.name = "SchoolBranchPanel"
-    mid.position = Vector2(381,81)
-    mid.size = Vector2(258,432)
+    mid.position = Vector2(346,81)
+    mid.size = Vector2(212,432)
     mid.add_theme_stylebox_override("panel",_style(JADE,Color(0.37,0.63,0.60)))
     add_child(mid)
-    _label(mid,"CHỌN NHÁNH",Vector2(15,14),Vector2(226,26),17,GOLD)
-    _label(mid,"So sánh 3 nhánh trước khi bái môn",Vector2(15,45),Vector2(223,26),12,SOFT)
+    _label(mid,"3 NHÁNH",Vector2(14,13),Vector2(184,26),17,GOLD)
+    _label(mid,"Chọn để xem chiêu thức",Vector2(14,44),Vector2(184,33),12,SOFT)
     var branches := SectASCharCandidateBridgeV1.branches_for(_school)
     var current_preview := _selected_preview_branch(branches)
     if _school == selected_school and _preview_branch.is_empty():
@@ -180,15 +196,17 @@ func refresh() -> void:
     for i in range(mini(3,branches.size())):
         var branch: Dictionary = branches[i]
         var is_current := str(branch["id"]) == current_preview
-        var b := _button(mid,str(branch["name"]),Vector2(13,78+i*74),
-            Vector2(232,56),is_current)
+        var b := _button(mid,str(branch["name"]),Vector2(12,85+i*65),
+            Vector2(188,54),is_current)
         b.name = "SchoolBranch_"+str(branch["id"])
+        _fg07_tab_icon(b,"resources/manual")
         b.tooltip_text = "Xem kỹ năng của nhánh "+str(branch.get("name","đang chọn"))+"."
         b.disabled = false
         b.pressed.connect(Callable(self,"_choose_preview_branch").bind(str(branch["id"])))
     var confirm := _button(mid,"BÁI MÔN" if assigned.is_empty() else "ĐÃ BÁI MÔN",
-        Vector2(13,311),Vector2(232,42),true)
+        Vector2(12,301),Vector2(188,44),true)
     confirm.name = "SchoolConfirmBranch"
+    _fg07_tab_icon(confirm,"resources/disciple_token")
     confirm.disabled = not assigned.is_empty() or current_preview.is_empty() \
         or not _can_change_loadout(d)
     confirm.pressed.connect(Callable(self,"_ask_branch").bind(current_preview))
@@ -198,14 +216,14 @@ func refresh() -> void:
         if _school not in ["bow","fist","poison"]:
             branch_hint = "Chọn nhánh một lần.\nNhân giai học theo tầng Tu Vi."
     var branch_hint_label := _label(mid,branch_hint,
-        Vector2(15,360),Vector2(231,60),11,SOFT)
+        Vector2(14,355),Vector2(184,65),11,SOFT)
     branch_hint_label.name = "SchoolBranchHint"
     var right := Panel.new()
-    right.position = Vector2(654,81)
-    right.size = Vector2(508,432)
+    right.position = Vector2(570,81)
+    right.size = Vector2(592,432)
     right.add_theme_stylebox_override("panel",_style(JADE,Color(0.37,0.63,0.60)))
     add_child(right)
-    _label(right,"KỸ NĂNG CỦA ĐỆ TỬ",Vector2(15,12),Vector2(475,30),17,GOLD)
+    _label(right,"KỸ NĂNG · "+str(SectASCharCandidateBridgeV1.SCHOOL_NAMES.get(_school,"")),Vector2(15,12),Vector2(560,30),18,GOLD)
     var v63_live := V63HumanSkillCombatSystem.is_enabled(_state,V63FeatureGates.persisted_preview_overrides(_state))
     var skill_subtitle := "Kỹ năng nâng cao đang khóa · tra cứu trước khi mở"
     if _skill_page == "method":
@@ -215,30 +233,34 @@ func refresh() -> void:
     elif v63_live:
         skill_subtitle = "Học và trang bị theo quyền V6.3"
     _label(right,skill_subtitle,
-        Vector2(15,43),Vector2(477,27),12,SOFT)
-    var basic_tab := _button(right,"KỸ NĂNG P2",Vector2(12,77),
-        Vector2(152,38),_skill_page == "basic")
+        Vector2(15,43),Vector2(560,27),12,SOFT)
+    var basic_tab := _button(right,"CHIÊU CƠ BẢN",Vector2(12,77),
+        Vector2(184,38),_skill_page == "basic")
+    _fg07_tab_icon(basic_tab,"resources/body_orb")
+    basic_tab.tooltip_text = "Kỹ năng P2 · trạng thái săn thường"
     basic_tab.name = "SchoolBasicSkillTab"
     basic_tab.pressed.connect(Callable(self,"_choose_skill_page").bind("basic"))
-    var advanced_tab := _button(right,"36 NHÁNH",Vector2(172,77),
-        Vector2(152,38),_skill_page == "v63")
+    var advanced_tab := _button(right,"CHIÊU MÔN PHÁI",Vector2(204,77),
+        Vector2(184,38),_skill_page == "v63")
+    _fg07_tab_icon(advanced_tab,"resources/sword")
     advanced_tab.name = "SchoolV63SkillTab"
     advanced_tab.pressed.connect(Callable(self,"_choose_skill_page").bind("v63"))
-    var method_tab := _button(right,"CÔNG PHÁP",Vector2(332,77),Vector2(160,38),_skill_page == "method")
+    var method_tab := _button(right,"CÔNG PHÁP",Vector2(396,77),Vector2(184,38),_skill_page == "method")
+    _fg07_tab_icon(method_tab,"resources/manual")
     method_tab.name = "SchoolTechniqueTab"
     method_tab.pressed.connect(Callable(self,"_choose_skill_page").bind("method"))
     if _skill_page == "v63":
         for i in range(3):
             var tiers := ["human","immortal","divine"]
             var tier_names := ["NHÂN","TIÊN","THẦN"]
-            var tier_button := _button(right,tier_names[i],Vector2(12+i*160,121),
-                Vector2(154,33),_skill_tier == tiers[i])
+            var tier_button := _button(right,tier_names[i],Vector2(12+i*192,121),
+                Vector2(184,33),_skill_tier == tiers[i])
             tier_button.name = "SchoolTier_"+tiers[i]
             tier_button.pressed.connect(Callable(self,"_choose_tier").bind(tiers[i]))
     var scroll := ScrollContainer.new()
     scroll.name = "SchoolSkillScroll"
     scroll.position = Vector2(12,162 if _skill_page == "v63" else 121)
-    scroll.size = Vector2(480,254 if _skill_page == "v63" else 295)
+    scroll.size = Vector2(568,254 if _skill_page == "v63" else 295)
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     scroll.follow_focus = true
     scroll.clip_contents = true
@@ -397,7 +419,7 @@ func _fg_skill_glyph(path_name: String,detail: String) -> TextureRect:
     icon.texture = FG_RASTER.texture(key)
     icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    icon.custom_minimum_size = Vector2(28,28)
+    icon.custom_minimum_size = Vector2(40,40)
     icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     icon.mouse_filter = Control.MOUSE_FILTER_PASS
     icon.tooltip_text = detail
@@ -420,7 +442,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
             continue
         var card := PanelContainer.new()
         card.name = "BasicSkillRow_"+id
-        card.custom_minimum_size.y = 94
+        card.custom_minimum_size.y = 76
         var surface := StyleBoxFlat.new()
         surface.bg_color = Color(0.055,0.205,0.194) if pve_supported else Color(0.12,0.19,0.175)
         surface.border_color = Color(0.31,0.53,0.48) if pve_supported else Color(0.53,0.43,0.30)
@@ -440,7 +462,7 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         var status := "Săn thường: Tự thi triển" if pve_supported else "Săn thường: Chưa hỗ trợ"
         row.add_child(_fg_skill_glyph(str(definition.get("path","")),str(path_names.get(str(definition.get("path","")),"Chiêu thức"))))
         var text := Label.new()
-        text.custom_minimum_size = Vector2(275,82)
+        text.custom_minimum_size = Vector2(250,66)
         text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         text.text = str(definition.get("name",id))+"\n"

@@ -2449,8 +2449,8 @@ func _build_pve_party_picker() -> void:
 
     pve_party_picker_panel = Panel.new()
     pve_party_picker_panel.name = "PvePartyPicker"
-    pve_party_picker_panel.position = Vector2(170,54)
-    pve_party_picker_panel.size = Vector2(940,610)
+    pve_party_picker_panel.position = Vector2(80,45)
+    pve_party_picker_panel.size = Vector2(1120,630)
     pve_party_picker_panel.z_index = 116
     pve_party_picker_panel.add_theme_stylebox_override("panel",_style(PAPER_LIGHT,INK,3,14))
     pve_party_picker_shade.add_child(pve_party_picker_panel)
@@ -2458,14 +2458,16 @@ func _build_pve_party_picker() -> void:
     var title := Label.new()
     title.text = "CHỌN ĐỘI SĂN · THANH TRÚC LÂM"
     title.position = Vector2(24,16)
-    title.size = Vector2(490,34)
+    title.size = Vector2(600,34)
     title.add_theme_font_size_override("font_size",23)
     title.add_theme_color_override("font_color",JADE_DARK)
     pve_party_picker_panel.add_child(title)
     var region_picker := OptionButton.new()
     region_picker.name = "R24RegionPicker"
-    region_picker.position = Vector2(520,18)
-    region_picker.size = Vector2(396,34)
+    region_picker.position = Vector2(650,18)
+    region_picker.size = Vector2(446,36)
+    region_picker.fit_to_longest_item = false
+    region_picker.clip_text = true
     region_picker.add_item("Thanh Trúc Lâm · săn tự do")
     region_picker.set_item_metadata(0,"")
     for region in HuntingMapV2.R24_REGIONS.keys():
@@ -2478,7 +2480,7 @@ func _build_pve_party_picker() -> void:
     var instructions := Label.new()
     instructions.text = "Đi săn tự do: chọn 1–30 đệ tử V2 khỏe, rảnh; mặc định mỗi người săn riêng. Boss vẫn yêu cầu đúng đội 6 người."
     instructions.position = Vector2(26,54)
-    instructions.size = Vector2(884,38)
+    instructions.size = Vector2(1068,35)
     instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     instructions.add_theme_font_size_override("font_size",13)
     instructions.add_theme_color_override("font_color",INK)
@@ -2487,15 +2489,15 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_count = Label.new()
     pve_party_picker_count.name = "PvePartyPickerCount"
     pve_party_picker_count.position = Vector2(26,94)
-    pve_party_picker_count.size = Vector2(884,26)
+    pve_party_picker_count.size = Vector2(694,30)
     pve_party_picker_count.add_theme_font_size_override("font_size",15)
     pve_party_picker_count.add_theme_color_override("font_color",JADE_DARK)
     pve_party_picker_panel.add_child(pve_party_picker_count)
 
     var scroll := ScrollContainer.new()
     scroll.name = "PvePartyEligibleListScroll"
-    scroll.position = Vector2(24,124)
-    scroll.size = Vector2(536,326)
+    scroll.position = Vector2(24,134)
+    scroll.size = Vector2(704,340)
     scroll.clip_contents = true
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     pve_party_picker_panel.add_child(scroll)
@@ -2503,7 +2505,7 @@ func _build_pve_party_picker() -> void:
     # touch-friendly row height; larger rosters continue to scroll normally.
     pve_party_picker_list = GridContainer.new()
     pve_party_picker_list.name = "PvePartyEligibleList"
-    pve_party_picker_list.columns = 2
+    pve_party_picker_list.columns = 3
     pve_party_picker_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     pve_party_picker_list.add_theme_constant_override("h_separation",8)
     pve_party_picker_list.add_theme_constant_override("v_separation",4)
@@ -2511,14 +2513,14 @@ func _build_pve_party_picker() -> void:
 
     var boss_brief := Panel.new()
     boss_brief.name = "PvePartyPickerBossBriefing"
-    boss_brief.position = Vector2(574,124)
-    boss_brief.size = Vector2(342,326)
+    boss_brief.position = Vector2(742,134)
+    boss_brief.size = Vector2(354,340)
     boss_brief.add_theme_stylebox_override("panel",_style(Color("0d292b"),Color("8f7849"),1,11))
     pve_party_picker_panel.add_child(boss_brief)
     pve_party_picker_boss_art_frame = Panel.new()
     pve_party_picker_boss_art_frame.name = "PvePartyPickerBossArtFrame"
     pve_party_picker_boss_art_frame.position = Vector2(210,62)
-    pve_party_picker_boss_art_frame.size = Vector2(118,176)
+    pve_party_picker_boss_art_frame.size = Vector2(130,184)
     pve_party_picker_boss_art_frame.visible = false
     pve_party_picker_boss_art_frame.clip_contents = true
     pve_party_picker_boss_art_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2531,15 +2533,15 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_art.custom_minimum_size = Vector2.ZERO
     pve_party_picker_boss_art.texture = PVE_THIET_GIAP_BOSS_PORTRAIT
     pve_party_picker_boss_art.position = Vector2(4,4)
-    pve_party_picker_boss_art.size = Vector2(110,144)
+    pve_party_picker_boss_art.size = Vector2(122,150)
     pve_party_picker_boss_art.tooltip_text = "Minh họa Thiết Giáp Sơn Viên"
     pve_party_picker_boss_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
     pve_party_picker_boss_art_frame.add_child(pve_party_picker_boss_art)
     pve_party_picker_boss_art_caption = Label.new()
     pve_party_picker_boss_art_caption.name = "PvePartyPickerBossArtCaption"
     pve_party_picker_boss_art_caption.text = "HÌNH MINH HỌA"
-    pve_party_picker_boss_art_caption.position = Vector2(4,150)
-    pve_party_picker_boss_art_caption.size = Vector2(110,19)
+    pve_party_picker_boss_art_caption.position = Vector2(4,158)
+    pve_party_picker_boss_art_caption.size = Vector2(122,19)
     pve_party_picker_boss_art_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     pve_party_picker_boss_art_caption.add_theme_font_size_override("font_size",11)
     pve_party_picker_boss_art_caption.add_theme_color_override("font_color",Color("cfbf98"))
@@ -2548,7 +2550,7 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_title = Label.new()
     pve_party_picker_boss_title.name = "PvePartyPickerBossTitle"
     pve_party_picker_boss_title.position = Vector2(14,13)
-    pve_party_picker_boss_title.size = Vector2(314,48)
+    pve_party_picker_boss_title.size = Vector2(326,48)
     pve_party_picker_boss_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     pve_party_picker_boss_title.add_theme_font_size_override("font_size",17)
     pve_party_picker_boss_title.add_theme_color_override("font_color",Color("e4c77f"))
@@ -2556,23 +2558,23 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_details = Label.new()
     pve_party_picker_boss_details.name = "PvePartyPickerBossDetails"
     pve_party_picker_boss_details.position = Vector2(14,68)
-    pve_party_picker_boss_details.size = Vector2(314,174)
+    pve_party_picker_boss_details.size = Vector2(326,178)
     pve_party_picker_boss_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     pve_party_picker_boss_details.add_theme_font_size_override("font_size",12)
     pve_party_picker_boss_details.add_theme_color_override("font_color",Color("e7e4d8"))
     boss_brief.add_child(pve_party_picker_boss_details)
     pve_party_picker_boss_gate = Label.new()
     pve_party_picker_boss_gate.name = "PvePartyPickerBossGateStatus"
-    pve_party_picker_boss_gate.position = Vector2(14,253)
-    pve_party_picker_boss_gate.size = Vector2(314,57)
+    pve_party_picker_boss_gate.position = Vector2(14,261)
+    pve_party_picker_boss_gate.size = Vector2(326,65)
     pve_party_picker_boss_gate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     pve_party_picker_boss_gate.add_theme_font_size_override("font_size",12)
     boss_brief.add_child(pve_party_picker_boss_gate)
 
     pve_party_picker_reasons = Label.new()
     pve_party_picker_reasons.name = "PvePartyEligibilityReasons"
-    pve_party_picker_reasons.position = Vector2(26,456)
-    pve_party_picker_reasons.size = Vector2(884,64)
+    pve_party_picker_reasons.position = Vector2(26,482)
+    pve_party_picker_reasons.size = Vector2(1068,50)
     pve_party_picker_reasons.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     pve_party_picker_reasons.add_theme_font_size_override("font_size",12)
     pve_party_picker_reasons.add_theme_color_override("font_color",INK)
@@ -2580,8 +2582,8 @@ func _build_pve_party_picker() -> void:
 
     pve_party_picker_feedback = Label.new()
     pve_party_picker_feedback.name = "PvePartyPickerFeedback"
-    pve_party_picker_feedback.position = Vector2(26,522)
-    pve_party_picker_feedback.size = Vector2(590,26)
+    pve_party_picker_feedback.position = Vector2(26,536)
+    pve_party_picker_feedback.size = Vector2(466,34)
     pve_party_picker_feedback.add_theme_font_size_override("font_size",13)
     pve_party_picker_feedback.add_theme_color_override("font_color",CINNABAR)
     pve_party_picker_panel.add_child(pve_party_picker_feedback)
@@ -2589,8 +2591,8 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_result_button = Button.new()
     pve_party_picker_result_button.name = "PvePartyPickerLatestResult"
     pve_party_picker_result_button.text = "Xem kết quả PvE gần nhất"
-    pve_party_picker_result_button.position = Vector2(628,516)
-    pve_party_picker_result_button.size = Vector2(288,34)
+    pve_party_picker_result_button.position = Vector2(806,536)
+    pve_party_picker_result_button.size = Vector2(290,34)
     pve_party_picker_result_button.add_theme_font_size_override("font_size",12)
     pve_party_picker_result_button.add_theme_color_override("font_color",PAPER_LIGHT)
     pve_party_picker_result_button.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
@@ -2602,8 +2604,8 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_history_button = Button.new()
     pve_party_picker_history_button.name = "PvePartyPickerHistory"
     pve_party_picker_history_button.text = "Nhật ký PvE"
-    pve_party_picker_history_button.position = Vector2(328,516)
-    pve_party_picker_history_button.size = Vector2(288,34)
+    pve_party_picker_history_button.position = Vector2(506,536)
+    pve_party_picker_history_button.size = Vector2(290,34)
     pve_party_picker_history_button.add_theme_font_size_override("font_size",12)
     pve_party_picker_history_button.add_theme_color_override("font_color",PAPER_LIGHT)
     pve_party_picker_history_button.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
@@ -2629,7 +2631,7 @@ func _build_pve_party_picker() -> void:
     history_title.name = "PvePartyPickerHistoryTitle"
     history_title.text = "NHẬT KÝ SĂN"
     history_title.position = Vector2(30,22)
-    history_title.size = Vector2(850,42)
+    history_title.size = Vector2(1040,42)
     history_title.add_theme_font_size_override("font_size",24)
     history_title.add_theme_color_override("font_color",Color("e4c77f"))
     pve_party_picker_history_panel.add_child(history_title)
@@ -2638,7 +2640,7 @@ func _build_pve_party_picker() -> void:
     history_hint.name = "PvePartyPickerHistoryHint"
     history_hint.text = "Biên nhận trong Save · mới nhất trước · 8 lượt mỗi trang · chọn để xem lại."
     history_hint.position = Vector2(32,62)
-    history_hint.size = Vector2(872,24)
+    history_hint.size = Vector2(1054,24)
     history_hint.add_theme_font_size_override("font_size",13)
     history_hint.add_theme_color_override("font_color",Color("d9d8cb"))
     pve_party_picker_history_panel.add_child(history_hint)
@@ -2646,19 +2648,20 @@ func _build_pve_party_picker() -> void:
     var history_scroll := ScrollContainer.new()
     history_scroll.name = "PvePartyPickerHistoryScroll"
     history_scroll.position = Vector2(30,96)
-    history_scroll.size = Vector2(880,432)
+    history_scroll.size = Vector2(1060,458)
     history_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     pve_party_picker_history_panel.add_child(history_scroll)
     pve_party_picker_history_list = VBoxContainer.new()
     pve_party_picker_history_list.name = "PvePartyPickerHistoryList"
-    pve_party_picker_history_list.custom_minimum_size = Vector2(842,0)
+    pve_party_picker_history_list.custom_minimum_size = Vector2.ZERO
+    pve_party_picker_history_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     pve_party_picker_history_list.add_theme_constant_override("separation",7)
     history_scroll.add_child(pve_party_picker_history_list)
 
     var history_previous := Button.new()
     history_previous.name = "PveHistoryPreviousPage"
     history_previous.text = "‹ Trước"
-    history_previous.position = Vector2(32,558)
+    history_previous.position = Vector2(32,578)
     history_previous.size = Vector2(124,38)
     history_previous.add_theme_font_size_override("font_size",13)
     history_previous.add_theme_color_override("font_color",PAPER_LIGHT)
@@ -2669,7 +2672,7 @@ func _build_pve_party_picker() -> void:
 
     pve_party_picker_history_page_label = Label.new()
     pve_party_picker_history_page_label.name = "PveHistoryPageLabel"
-    pve_party_picker_history_page_label.position = Vector2(166,565)
+    pve_party_picker_history_page_label.position = Vector2(166,585)
     pve_party_picker_history_page_label.size = Vector2(140,24)
     pve_party_picker_history_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     pve_party_picker_history_page_label.add_theme_font_size_override("font_size",12)
@@ -2679,7 +2682,7 @@ func _build_pve_party_picker() -> void:
     var history_next := Button.new()
     history_next.name = "PveHistoryNextPage"
     history_next.text = "Sau ›"
-    history_next.position = Vector2(316,558)
+    history_next.position = Vector2(316,578)
     history_next.size = Vector2(124,38)
     history_next.add_theme_font_size_override("font_size",13)
     history_next.add_theme_color_override("font_color",PAPER_LIGHT)
@@ -2691,7 +2694,7 @@ func _build_pve_party_picker() -> void:
     var history_close := Button.new()
     history_close.name = "PvePartyPickerHistoryClose"
     history_close.text = "Quay lại"
-    history_close.position = Vector2(790,558)
+    history_close.position = Vector2(970,578)
     history_close.size = Vector2(126,38)
     history_close.add_theme_font_size_override("font_size",14)
     history_close.add_theme_color_override("font_color",PAPER_LIGHT)
@@ -2703,8 +2706,8 @@ func _build_pve_party_picker() -> void:
     var cancel := Button.new()
     cancel.name = "PvePartyPickerCancel"
     cancel.text = "Đóng"
-    cancel.position = Vector2(500,558)
-    cancel.size = Vector2(112,38)
+    cancel.position = Vector2(620,578)
+    cancel.size = Vector2(120,38)
     cancel.add_theme_font_size_override("font_size",14)
     cancel.add_theme_stylebox_override("normal",_style(Color("d7c695"),INK,1,8))
     cancel.pressed.connect(_close_pve_party_picker)
@@ -2712,8 +2715,8 @@ func _build_pve_party_picker() -> void:
 
     pve_party_picker_boss_selector = OptionButton.new()
     pve_party_picker_boss_selector.name = "PvePartyPickerBossSelector"
-    pve_party_picker_boss_selector.position = Vector2(26,558)
-    pve_party_picker_boss_selector.size = Vector2(286,38)
+    pve_party_picker_boss_selector.position = Vector2(742,92)
+    pve_party_picker_boss_selector.size = Vector2(354,38)
     pve_party_picker_boss_selector.fit_to_longest_item = false
     pve_party_picker_boss_selector.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     pve_party_picker_boss_selector.add_theme_font_size_override("font_size",11)
@@ -2724,8 +2727,8 @@ func _build_pve_party_picker() -> void:
     var extra_vfx_status := Label.new()
     extra_vfx_status.name = "PveExternalVfxStatus"
     extra_vfx_status.text = "VFX bổ sung · ĐANG GIỮ"
-    extra_vfx_status.position = Vector2(320,558)
-    extra_vfx_status.size = Vector2(176,38)
+    extra_vfx_status.position = Vector2(26,578)
+    extra_vfx_status.size = Vector2(220,38)
     extra_vfx_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     extra_vfx_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     extra_vfx_status.add_theme_font_size_override("font_size",12)
@@ -2737,8 +2740,8 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_start = Button.new()
     pve_party_picker_start.name = "PvePartyPickerStart"
     pve_party_picker_start.text = "Vào bãi săn"
-    pve_party_picker_start.position = Vector2(622,558)
-    pve_party_picker_start.size = Vector2(142,38)
+    pve_party_picker_start.position = Vector2(750,578)
+    pve_party_picker_start.size = Vector2(166,38)
     pve_party_picker_start.add_theme_font_size_override("font_size",13)
     pve_party_picker_start.add_theme_color_override("font_color",PAPER_LIGHT)
     pve_party_picker_start.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,2,8))
@@ -2747,8 +2750,8 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_start = Button.new()
     pve_party_picker_boss_start.name = "PvePartyPickerBossStart"
     pve_party_picker_boss_start.text = "Thách Boss"
-    pve_party_picker_boss_start.position = Vector2(774,558)
-    pve_party_picker_boss_start.size = Vector2(142,38)
+    pve_party_picker_boss_start.position = Vector2(926,578)
+    pve_party_picker_boss_start.size = Vector2(170,38)
     pve_party_picker_boss_start.add_theme_font_size_override("font_size",13)
     pve_party_picker_boss_start.add_theme_color_override("font_color",PAPER_LIGHT)
     pve_party_picker_boss_start.add_theme_stylebox_override("normal",_style(CINNABAR,PAPER_LIGHT,2,8))
@@ -2809,7 +2812,7 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     if pve_party_picker_boss_art_frame != null:
         pve_party_picker_boss_art_frame.visible = false
     pve_party_picker_boss_details.position = Vector2(14,68)
-    pve_party_picker_boss_details.size = Vector2(314,174)
+    pve_party_picker_boss_details.size = Vector2(326,178)
     if selector.selected < 0:
         pve_party_picker_boss_title.text = "HỒ SƠ BOSS"
         pve_party_picker_boss_details.text = "Danh mục hiện không có Boss phù hợp cho thử thách."
@@ -2836,7 +2839,7 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     var has_portrait := boss_id == "tmb.boss.thiet_giap_son_vien"
     pve_party_picker_boss_art_frame.visible = has_portrait
     if has_portrait:
-        pve_party_picker_boss_details.size = Vector2(182,174)
+        pve_party_picker_boss_details.size = Vector2(184,178)
     pve_party_picker_boss_title.text = display_name
     if coordinates.x <= 0:
         pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nDanh mục chưa có mốc tiến độ dùng được cho thử thách này." % tier_label
@@ -2925,20 +2928,22 @@ func _refresh_pve_party_readiness_rows() -> void:
         var member := state.disciples.get(id) as DiscipleState
         if check == null or member == null:
             continue
-        var row_title := "%s   ·   HP %.0f/%.0f" % [member.display_name,member.hp,member.max_hp]
+        var hp_ratio: float = clampf(member.hp/maxf(1.0,member.max_hp),0.0,1.0)
+        var row_title := "%s · HP %.0f%%" % [member.display_name,100.0*hp_ratio]
+        var exact_health := "%s · HP %.0f/%.0f" % [member.display_name,member.hp,member.max_hp]
         if requirement.is_empty():
             check.text = row_title+"\nMốc Boss chưa có dữ liệu"
-            check.tooltip_text = "Danh mục chưa cung cấp mốc Boss có thể đối chiếu."
+            check.tooltip_text = exact_health+"\nDanh mục chưa cung cấp mốc Boss có thể đối chiếu."
             continue
         var readiness := _pve_boss_member_readiness(member,int(requirement["global_floor"]))
         if not bool(readiness.get("ok",false)):
             check.text = row_title+"\nMốc Boss chưa xác định"
-            check.tooltip_text = "Không đọc được tiến trình Tu Vi/Luyện Thể hiện tại."
+            check.tooltip_text = exact_health+"\nKhông đọc được tiến trình Tu Vi/Luyện Thể hiện tại."
             continue
         var status := "Đạt" if bool(readiness["qualified"]) else "Chưa đạt"
-        check.text = "%s\nBoss C%d tầng %d: %s" % [
-            row_title,int(requirement["realm"]),int(requirement["floor"]),status]
-        check.tooltip_text = "Tu Vi C%d tầng %d · Luyện Thể C%d tầng %d" % [
+        check.text = "%s\nBoss: %s" % [row_title,status]
+        check.tooltip_text = exact_health+"\nBoss C%d tầng %d: %s\n" % [int(requirement["realm"]),int(requirement["floor"]),status]
+        check.tooltip_text += "Tu Vi C%d tầng %d · Luyện Thể C%d tầng %d" % [
             int(readiness["cultivation_realm"]),int(readiness["cultivation_floor"]),
             int(readiness["body_realm"]),int(readiness["body_floor"])]
 
@@ -3691,7 +3696,7 @@ func _populate_pve_party_picker() -> void:
         var check := CheckBox.new()
         check.name = "PvePartyMember_"+str(id).validate_node_name()
         check.text = "%s   ·   HP %.0f/%.0f" % [disciple.display_name,disciple.hp,disciple.max_hp]
-        check.custom_minimum_size = Vector2(250,44)
+        check.custom_minimum_size = Vector2(216,74)
         check.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         check.button_pressed = pve_party_selected_ids.has(id)
         check.add_theme_font_size_override("font_size",12)

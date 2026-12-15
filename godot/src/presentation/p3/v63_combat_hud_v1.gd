@@ -32,12 +32,15 @@ var _compact_live := false
 var _details_open := false
 var _detail_button: Button
 var _archive_button: Button
+var _skill_caption: Label
+var _warning_style: StyleBoxFlat
+var _event_style: StyleBoxFlat
 
 func _ready() -> void:
     add_theme_stylebox_override("panel", _panel_style(Color(0.055,0.075,0.065,0.86), Color("867b59")))
     var column := VBoxContainer.new()
     column.name = "CombatHudColumn"
-    column.add_theme_constant_override("separation", 3)
+    column.add_theme_constant_override("separation", 4)
     add_child(column)
     var head := HBoxContainer.new()
     column.add_child(head)
@@ -59,6 +62,7 @@ func _ready() -> void:
     head.add_child(_gate_button)
     _detail_button = Button.new()
     _detail_button.text = "Chi tiết"
+    _detail_button.tooltip_text = "Mở thông tin kỹ năng và trạng thái chi tiết."
     _detail_button.custom_minimum_size = Vector2(68,28)
     _detail_button.pressed.connect(_toggle_details)
     _detail_button.hide()
@@ -69,7 +73,7 @@ func _ready() -> void:
     _boss_name.add_theme_color_override("font_color", Color("f1ad85"))
     column.add_child(_boss_name)
     _boss_hp = ProgressBar.new()
-    _boss_hp.custom_minimum_size = Vector2(0, 12)
+    _boss_hp.custom_minimum_size = Vector2(0, 14)
     _boss_hp.show_percentage = false
     _boss_hp.add_theme_stylebox_override("background",_health_style(Color("4b453d")))
     _boss_hp.add_theme_stylebox_override("fill",_health_style(Color("bb5349")))
@@ -96,6 +100,13 @@ func _ready() -> void:
     _skills.add_theme_color_override("font_color", Color("f0ead7"))
     column.add_child(_skills)
     # Status display only: the combat engine still owns all casts.
+    _skill_caption = Label.new()
+    _skill_caption.name = "FG07SkillCaption"
+    _skill_caption.add_theme_font_size_override("font_size",12)
+    _skill_caption.add_theme_color_override("font_color",Color("e6ce94"))
+    _skill_caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+    column.add_child(_skill_caption)
+    _skill_caption.hide()
     _skill_strip = GridContainer.new()
     _skill_strip.columns = 1
     _skill_strip.name = "LiveSkillCooldowns"
@@ -105,7 +116,7 @@ func _ready() -> void:
     for i in range(5):
         var slot := PanelContainer.new()
         slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        slot.custom_minimum_size = Vector2(140,37)
+        slot.custom_minimum_size = Vector2(140,30)
         var skin := _panel_style(Color("253a2c"),Color("7e8c68"))
         skin.set_content_margin(SIDE_LEFT,6)
         skin.set_content_margin(SIDE_RIGHT,6)
@@ -129,6 +140,13 @@ func _ready() -> void:
     _event.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _event.add_theme_font_size_override("font_size", 12)
     _event.add_theme_color_override("font_color", Color("f1ad85"))
+    _warning_style = _panel_style(Color("522d23"),Color("e4a36a"))
+    _warning_style.content_margin_top = 4
+    _warning_style.content_margin_bottom = 4
+    _event_style = _panel_style(Color("1d342b"),Color("526e60"))
+    _event_style.content_margin_top = 3
+    _event_style.content_margin_bottom = 3
+    _event.add_theme_stylebox_override("normal",_event_style)
     column.add_child(_event)
     var archive := Button.new()
     archive.text = "Tàng Kinh Các · Kỹ năng"
@@ -172,7 +190,7 @@ func _apply_compact_visibility() -> void:
         # Actual phase, HP and imminent warning remain visible in compact HUD.
         _boss_state.visible = expanded or (battle != null and _boss_hp.visible)
         _event.visible = expanded or _event_urgent
-        _event.custom_minimum_size.y = 34.0 if not expanded else 46.0
+        _event.custom_minimum_size.y = 44.0 if _event_urgent else (34.0 if not expanded else 46.0)
         size = Vector2(224,1)
     else:
         _boss_state.show()
@@ -232,6 +250,7 @@ func _render() -> void:
         _skills.text = "Chưa có snapshot chiến đấu."
         _skills.show()
         _skill_strip.hide()
+        _skill_caption.hide()
         _event.text = ""
         _apply_compact_visibility()
         return
@@ -330,18 +349,20 @@ func _render() -> void:
     _render_skills()
     _event.text = _latest_event_text()
     _event.tooltip_text = _event.text
-    _event.add_theme_color_override("font_color",Color("ffc08b") if _event_urgent else Color("e6d5ad"))
+    _event.add_theme_color_override("font_color",Color("ffd4aa") if _event_urgent else Color("e6d5ad"))
+    _event.add_theme_stylebox_override("normal",_warning_style if _event_urgent else _event_style)
     _apply_compact_visibility()
 
 func _ensure_party_rows() -> void:
     while _party_rows.size() < 6:
         var row_index := _party_rows.size()
         var row := Button.new()
-        row.custom_minimum_size = Vector2(0, 30)
+        row.custom_minimum_size = Vector2(0, 34)
         row.toggle_mode = true
         row.clip_text = true
         row.clip_contents = true
-        row.add_theme_constant_override("icon_max_width",25)
+        row.expand_icon = true
+        row.add_theme_constant_override("icon_max_width",29)
         row.add_theme_font_override("font",UI.font_face("body"))
         var health := ProgressBar.new()
         health.name = "LiveHP"
@@ -384,6 +405,7 @@ func _select_party_row(row_index: int) -> void:
 
 func _render_skills() -> void:
     _skills.show()
+    _skill_caption.hide()
     _skill_strip.hide()
     for info in _skill_slots:
         info.get_parent().hide()
@@ -433,9 +455,12 @@ func _render_skills() -> void:
     if slot_index > 0 and not p2_loadout.is_empty():
         lines.append("Đã trang bị %d kỹ năng nâng cao." % slot_index)
     _skills.text = "\n".join(lines)
+    _skills.tooltip_text = _skills.text
     if slot_index > 0:
-        if p2_loadout.is_empty():
-            _skills.hide()
+        _skills.hide()
+        _skill_caption.text = "Chiêu thức · "+display_name
+        _skill_caption.tooltip_text = _skills.text
+        _skill_caption.show()
         _skill_strip.show()
 
 func _latest_event_text() -> String:
