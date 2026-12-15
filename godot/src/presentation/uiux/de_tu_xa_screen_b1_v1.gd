@@ -46,7 +46,7 @@ func _rebuild() -> void:
 	column.add_child(tabs)
 	_residence_tabs.clear()
 	for index in range(2):
-		var button := UI.button(["KHU CƯ TRÚ","QUẢN LÝ & XÂY DỰNG"][index],false,UI.GOLD)
+		var button := UI.commercial_button(["KHU CƯ TRÚ","QUẢN LÝ & XÂY DỰNG"][index],false,UI.GOLD)
 		button.name = "ResidenceTab_%d" % index
 		button.custom_minimum_size = Vector2(235,48)
 		button.add_theme_font_size_override("font_size",16)
@@ -74,8 +74,7 @@ func _set_residence_tab(index: int) -> void:
 		_sites_page.visible = _active_residence_tab == 1
 	for i in range(_residence_tabs.size()):
 		var selected := _active_residence_tab == i
-		_residence_tabs[i].add_theme_stylebox_override("normal",UI._button_style(selected,UI.GOLD if selected else UI.BORDER,0.90))
-		_residence_tabs[i].add_theme_color_override("font_color",UI.INK if selected else UI.PAPER)
+		UI.commercial_tab(_residence_tabs[i],selected,["bed","build"][i])
 
 func _make_shell() -> MarginContainer:
 	var margin := MarginContainer.new()
@@ -93,7 +92,7 @@ func _make_shell() -> MarginContainer:
 	stack.add_child(UI.label("Đệ Tử Xá", 32, Color("e2c686"), true))
 	stack.add_child(UI.label(str(_vm.get("residence_type_summary","1 loại công trình · có thể xây nhiều căn.")), 13, Color("acc4b8"), false))
 	header.add_child(stack)
-	var close_button := UI.button("‹  VỀ BẢN ĐỒ", false, UI.GOLD)
+	var close_button := UI.commercial_button("‹  VỀ BẢN ĐỒ", false, UI.GOLD)
 	close_button.pressed.connect(func(): closed.emit())
 	header.add_child(close_button)
 	column.add_child(header)
@@ -107,8 +106,7 @@ func _make_shell() -> MarginContainer:
 	return margin
 
 func _build_rooms_panel() -> Control:
-	var card := UI.panel("ResidenceRooms", UI.GOLD, UI.SURFACE)
-	UI.apply_premium_frame(card)
+	var card := UI.panel("ResidenceRooms",Color("58796e"),Color("14312e"))
 	card.custom_minimum_size.x = 430
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 9)
@@ -188,29 +186,42 @@ func _build_rooms_panel() -> Control:
 		else:
 			occupancy.add_child(part)
 	content.add_child(split)
-	split.add_child(illustration)
-	split.add_child(occupancy)
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var art_panel := UI.panel("FG06ResidenceArt",Color("a49d87"),Color("ede7d7"))
+	art_panel.custom_minimum_size.x = 420
+	art_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	illustration.custom_minimum_size.x = 0
+	art_panel.add_child(illustration)
+	split.add_child(art_panel)
+	var bed_panel := UI.panel("FG06ResidenceOccupancy",Color("a49d87"),Color("ede7d7"))
+	bed_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bed_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	bed_panel.add_child(occupancy)
+	split.add_child(bed_panel)
 	beds.columns = 6
 	beds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bed_scroll.custom_minimum_size.y = 340
+	bed_scroll.custom_minimum_size.y = 270
 	return card
 
 func _bed_slot(bed: Dictionary) -> Control:
-	var card := UI.panel("Bed_%s" % str(bed.get("id", "")), UI.BORDER, UI.SURFACE_LIGHT)
-	card.custom_minimum_size = Vector2(110, 102)
+	var resident := bool(bed.get("occupied", false))
+	var card := UI.panel("Bed_%s" % str(bed.get("id", "")),Color("759785") if resident else Color("bbb5a4"),Color("dbe8d9") if resident else Color("f3eee1"))
+	card.custom_minimum_size = Vector2(100,90)
+	card.tooltip_text = str(bed.get("disciple_short_name","Trống"))+" · "+("Đang ở" if resident else "Giường trống")
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 1)
 	card.add_child(content)
-	var resident := bool(bed.get("occupied", false))
-	var icon = UI.ICON_SCRIPT.new()
-	icon.kind = "person" if resident else "bed"
-	icon.tint = UI.JADE if resident else UI.MUTED
-	icon.custom_minimum_size = Vector2(30, 30)
+	var icon := UI.icon("person" if resident else "bed",36,UI.JADE if resident else UI.MUTED)
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	content.add_child(icon)
 	var resident_label := UI.label(str(bed.get("disciple_short_name", "Trống")), 14, UI.TEXT if resident else UI.MUTED, false)
 	resident_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	resident_label.custom_minimum_size.y = 28
+	resident_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	resident_label.max_lines_visible = 2
+	resident_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	resident_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	resident_label.custom_minimum_size.y = 26
 	resident_label.tooltip_text = str(bed.get("disciple_short_name", "Trống"))
 	content.add_child(resident_label)
 	return card
@@ -236,7 +247,10 @@ func _build_sites_panel() -> Control:
 	card.add_child(frame)
 	frame.add_child(management_scroll)
 	content.add_child(UI.section_heading("Mở rộng khu cư trú", "guide", UI.JADE))
-	content.add_child(UI.label("Đây là nơi xếp giường, không phải giao nghề. Muốn phân đệ tử vào Mỏ, Linh Lâm hoặc Linh Điền, mở công trình đó trên bản đồ; tại đó xem người đang làm và sản lượng.",12,UI.MUTED,false))
+	var scope_note := UI.label("Nơi ở · Phân phòng · Xây thêm",13,UI.MUTED,false)
+	scope_note.tooltip_text = "Đây là nơi xếp giường, không phải giao nghề. Muốn phân đệ tử vào Mỏ, Linh Lâm hoặc Linh Điền, mở công trình đó trên bản đồ; tại đó xem người đang làm và sản lượng."
+	scope_note.mouse_filter = Control.MOUSE_FILTER_PASS
+	content.add_child(scope_note)
 	var selected_id := str(_vm.get("selected_residence_id", ""))
 	var selected_site := _find_site(selected_id)
 	var house_row := HBoxContainer.new()
@@ -279,7 +293,7 @@ func _build_sites_panel() -> Control:
 	for cost in _vm.get("upgrade_costs",[]):
 		upgrade_costs.append("%s %s" % [str(cost.get("name","")),str(cost.get("amount",""))])
 	upgrade_content.add_child(UI.label("Chi phí nâng cấp tiếp theo: %s" % (" · ".join(upgrade_costs) if not upgrade_costs.is_empty() else "—"),12,UI.MUTED,false))
-	var upgrade := UI.button("NÂNG CẤP ĐỆ TỬ XÁ",true,UI.JADE)
+	var upgrade := UI.commercial_button("NÂNG CẤP ĐỆ TỬ XÁ",true,UI.JADE)
 	upgrade.name = "UpgradeResidence"
 	upgrade.disabled = not bool(_vm.get("can_upgrade_selected",false))
 	upgrade.tooltip_text = "Nâng xá dùng tài nguyên thật trong Kho; không cấp miễn phí." if not upgrade.disabled else "Không thể nâng: kiểm tra cấp Đại Điện, công trình đang làm và tài nguyên trong Kho."
@@ -303,7 +317,7 @@ func _build_sites_panel() -> Control:
 	for cost in _vm.get("next_house_costs",[]):
 		build_costs.append("%s %s" % [str(cost.get("name","")),str(cost.get("amount",""))])
 	build_content.add_child(UI.label("Chi phí nhà kế: %s · %d nhịp" % [" · ".join(build_costs),int(_vm.get("construction_ticks",0))],11,UI.MUTED,false))
-	var build := UI.button("BỐ TRÍ TRÊN BẢN ĐỒ",false,UI.JADE)
+	var build := UI.commercial_button("BỐ TRÍ TRÊN BẢN ĐỒ",false,UI.JADE)
 	build.name = "BuildResidenceOnMap"
 	build.disabled = not bool(_vm.get("can_build_next",false))
 	build.tooltip_text = "Cần nâng Đại Điện và có lô hợp lệ trước khi khởi công." if build.disabled else "Chọn lô trực tiếp trên bản đồ; xem bóng công trình rồi xác nhận."
@@ -326,13 +340,13 @@ func _build_sites_panel() -> Control:
 	assignment_row.add_child(room_picker)
 	assignment_content.add_child(assignment_row)
 	assignment_content.add_child(UI.label(str(_vm.get("room_assignment_status","Chọn đệ tử và căn xá.")),11,UI.MUTED,false))
-	var assign := UI.button("XÁC NHẬN PHÂN PHÒNG",false,UI.JADE)
+	var assign := UI.commercial_button("XÁC NHẬN PHÂN PHÒNG",false,UI.JADE)
 	assign.name = "AssignResidenceRoom"
 	assign.disabled = disciple_picker.disabled or room_picker.disabled or not bool(_vm.get("can_assign_room",false))
 	assign.pressed.connect(func(): room_assignment_requested.emit(str(disciple_picker.get_item_metadata(disciple_picker.selected)),str(room_picker.get_item_metadata(room_picker.selected))))
 	content.add_child(assignment_block)
 
-	var manage := UI.button("QUY HOẠCH / DỜI NHÀ TRÊN BẢN ĐỒ",false,UI.GOLD)
+	var manage := UI.commercial_button("QUY HOẠCH / DỜI NHÀ TRÊN BẢN ĐỒ",false,UI.GOLD)
 	manage.name = "ManageResidenceRooms"
 	manage.pressed.connect(func(): room_management_requested.emit())
 	var action_footer := HBoxContainer.new()
@@ -379,7 +393,7 @@ func _site_card(site: Dictionary) -> Control:
 	content.add_child(heading)
 	content.add_child(UI.label(str(site.get("status", "—")), 12, UI.TEXT, false))
 	content.add_child(UI.label(str(site.get("resident_summary", "")), 11, UI.MUTED, false))
-	var select := UI.button("CHỌN LÔ", false, UI.JADE)
+	var select := UI.commercial_button("CHỌN LÔ", false, UI.JADE)
 	select.name = "SelectSite"
 	if site_id == str(_vm.get("selected_residence_id", "")):
 		select.text = "ĐANG CHỌN"

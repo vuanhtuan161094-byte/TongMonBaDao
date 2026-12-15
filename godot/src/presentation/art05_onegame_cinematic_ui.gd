@@ -818,6 +818,7 @@ func _facility_apply_tab() -> void:
                 overview_action.text = "Giao dịch  ›"
     else:
         _fg_restore_artwork()
+    _fg06_utility_summary(overview)
     _facility_actions_sync()
 
 func _facility_update() -> void:
@@ -3294,6 +3295,66 @@ func _fg_facility_layout() -> void:
     if building_operation_live_content != null:
         building_operation_live_content.custom_minimum_size.x = 1156 if full_inventory else 674
 
+# FG06: render the canonical utility overview as structured read-only rows.
+# No invented counts, no new simulation consumer and no change to commands.
+func _fg06_utility_summary(overview: bool) -> void:
+    if building_operation_panel == null:
+        return
+    var summary := building_operation_panel.get_node_or_null("FG06UtilitySummary") as ScrollContainer
+    var enabled: bool = overview and selected_building in [
+        SectMapPresentation.DEST_CULTIVATION,SectMapPresentation.DEST_BODY_TRAINING,
+        SectMapPresentation.DEST_MEDICINE,SectMapPresentation.DEST_GATE]
+    if not enabled:
+        if summary != null:
+            summary.hide()
+        return
+    if summary == null:
+        summary = ScrollContainer.new()
+        summary.name = "FG06UtilitySummary"
+        summary.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+        building_operation_panel.add_child(summary)
+    summary.position = building_operation_body.position
+    summary.size = building_operation_body.size
+    summary.show()
+    building_operation_body.hide()
+    var signature: String = str(selected_building)+"|"+building_operation_body.text
+    if str(summary.get_meta("fg06_signature","")) == signature:
+        return
+    summary.set_meta("fg06_signature",signature)
+    for child in summary.get_children():
+        summary.remove_child(child)
+        child.queue_free()
+    var rows := VBoxContainer.new()
+    rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    rows.add_theme_constant_override("separation",6)
+    summary.add_child(rows)
+    for raw_line in building_operation_body.text.split("\n",false):
+        var line: String = str(raw_line).strip_edges()
+        if line.is_empty():
+            continue
+        var row := SECT_UI_THEME.panel("FG06UtilityRow",Color("c8c0ac"),Color("f6f0e2"))
+        row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        row.tooltip_text = line
+        rows.add_child(row)
+        var delimiter: int = line.find(":")
+        if delimiter > 0 and delimiter < 40 and delimiter < line.length()-1:
+            var pair := HBoxContainer.new()
+            pair.add_theme_constant_override("separation",12)
+            row.add_child(pair)
+            var key := SECT_UI_THEME.label(line.substr(0,delimiter),13,Color("506759"),true)
+            key.custom_minimum_size.x = 210
+            pair.add_child(key)
+            var value := SECT_UI_THEME.label(line.substr(delimiter+1).strip_edges(),16,Color("24443a"),true)
+            value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            value.tooltip_text = line
+            value.mouse_filter = Control.MOUSE_FILTER_PASS
+            pair.add_child(value)
+        else:
+            var note := SECT_UI_THEME.label(line,14,Color("24443a"),false)
+            note.tooltip_text = line
+            note.mouse_filter = Control.MOUSE_FILTER_PASS
+            row.add_child(note)
+
 # FG02: scope the artwork toggle to the warehouse inventory view.
 func _fg_restore_artwork() -> void:
     for path in ["BuildingOperationArtFrame","FacilityArtworkCaption"]:
@@ -4980,6 +5041,19 @@ func _art05_open_playbook() -> void:
     IMPERIAL_UI02.skin_navigation(goals,false)
     IMPERIAL_UI02.skin_navigation(archive,false)
     var transmission_ready := V63HumanSkillCombatSystem.is_enabled(state,V63FeatureGates.persisted_preview_overrides(state)) and state.sect.v63_learning_opt_in
+    var recommended: String = "production"
+    if count == 0:
+        recommended = "recruit"
+    elif int(snapshot["injured"]) > 0:
+        recommended = "medicine"
+    elif int(snapshot["school"]) < count:
+        recommended = "school"
+    elif int(snapshot["employed"]) == 0:
+        recommended = "production"
+    elif int(snapshot["ready"]) > 0:
+        recommended = "hunt"
+    elif count >= state.sect.disciple_capacity:
+        recommended = "residence"
     var cards := [
         ["DẪN TIÊN ĐÀI","Chiêu mộ và chọn ứng viên.","recruit"],
         ["ĐỆ TỬ XÁ","Nơi ở, sức chứa và sinh hoạt.","residence"],
@@ -5005,7 +5079,10 @@ func _art05_open_playbook() -> void:
         var tile := Panel.new()
         tile.position = Vector2(20+(i%4)*290,113+floori(float(i)/4.0)*123)
         tile.size = Vector2(278,112)
-        tile.add_theme_stylebox_override("panel",_art05_style(FG_JADE,Color(0.32,0.49,0.42),1,12))
+        var priority: bool = action == recommended
+        var tile_style := _art05_style(Color("254b40") if priority else Color("173631"),FG_GOLD if priority else Color("58796e"),2 if priority else 1,8)
+        tile_style.shadow_size = 0
+        tile.add_theme_stylebox_override("panel",tile_style)
         panel.add_child(tile)
         var glyph := TextureRect.new()
         glyph.texture = IMPERIAL_UI02.texture(str(glyphs[i]))
@@ -5013,18 +5090,19 @@ func _art05_open_playbook() -> void:
             glyph.texture = IMPERIAL_UI02.texture("resources/manual")
         glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-        glyph.position = Vector2(10,12)
-        glyph.size = Vector2(34,34)
+        glyph.position = Vector2(9,11)
+        glyph.size = Vector2(48,48)
         glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
         tile.add_child(glyph)
-        _art05_dock_label(tile,str(item[0]),Vector2(51,7),Vector2(216,26),16,FG_GOLD)
+        _art05_dock_label(tile,str(item[0]),Vector2(64,8),Vector2(205,25),15,FG_GOLD)
         var hint := str(item[1])
         var recruit_first := count == 0 and action in ["school","cultivation","hunt"]
         if recruit_first:
             hint = "Cần chiêu mộ đệ tử trước."
         elif action == "school" and snapshot["candidate"] == &"":
             hint = "Chưa có đệ tử khỏe tại tông môn."
-        _art05_dock_label(tile,hint,Vector2(51,33),Vector2(216,39),13,FG_WHITE)
+        _art05_dock_label(tile,hint,Vector2(64,34),Vector2(203,38),12,FG_WHITE)
+        tile.tooltip_text = hint
         var button := Button.new()
         button.name = "OneGamePlaybook_"+action
         button.text = "TUYỂN TRƯỚC" if recruit_first else "MỞ"
@@ -5035,8 +5113,8 @@ func _art05_open_playbook() -> void:
         button.position = Vector2(145,74)
         button.size = Vector2(121,32)
         button.tooltip_text = hint
-        button.add_theme_color_override("font_color",FG_DEEP)
-        button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD,FG_GOLD,1,7))
+        button.add_theme_color_override("font_color",FG_DEEP if priority else FG_WHITE)
+        button.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if priority else Color("26483d"),FG_GOLD if priority else Color("6e8b7e"),1,6))
         button.pressed.connect(_art05_playbook_action.bind("recruit" if recruit_first else action))
         tile.add_child(button)
     if gp1_guide_panel != null:

@@ -80,7 +80,7 @@ func _make_shell() -> MarginContainer:
 	margin.add_child(column)
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 10)
-	var building_art: Control = UI.scene_picture("guidance",Vector2(132,74))
+	var building_art: Control = UI.scene_picture("guidance",Vector2(100,56))
 	building_art.name = "GuidanceFacilityArt"
 	building_art.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	building_art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -90,14 +90,14 @@ func _make_shell() -> MarginContainer:
 	stack.add_child(UI.label("Dẫn Tiên Đài", 32, Color("e2c686"), true))
 	stack.add_child(UI.label("Ứng viên • Tam Căn / Tứ Tính • tiếp dẫn", 13, Color("acc4b8"), false))
 	header.add_child(stack)
-	var reduce := UI.button("Hiệu ứng: %s" % VIS_QUALITY.mode_label(), false, UI.JADE)
+	var reduce := UI.commercial_button("Hiệu ứng: %s" % VIS_QUALITY.mode_label(), false, UI.JADE)
 	reduce.name = "VISReducedMotionGuidance"
 	reduce.pressed.connect(func():
 		VIS_QUALITY.cycle_mode()
 		_rebuild()
 	)
 	header.add_child(reduce)
-	var close_button := UI.button("‹  VỀ BẢN ĐỒ", false, UI.GOLD)
+	var close_button := UI.commercial_button("‹  VỀ BẢN ĐỒ", false, UI.GOLD)
 	close_button.pressed.connect(func(): closed.emit())
 	header.add_child(close_button)
 	column.add_child(header)
@@ -177,8 +177,8 @@ func _on_accept_pressed() -> void:
 func _build_candidate_panel() -> Control:
 	var candidate := _candidate()
 	var quality_id := VIS_QUALITY.id_from_name(str(candidate.get("quality", "")))
-	var card := UI.panel("CandidateProfile", VIS_QUALITY.color_for(quality_id), UI.SURFACE)
-	card.custom_minimum_size.x = 500
+	var card := UI.panel("CandidateProfile",VIS_QUALITY.color_for(quality_id),Color("ede7d7"))
+	card.custom_minimum_size.x = 510
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var panel_content := VBoxContainer.new()
 	panel_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -206,7 +206,7 @@ func _build_candidate_panel() -> Control:
 	capacity_text.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	capacity_text.tooltip_text = str(_vm.get("capacity_text","")) + "\n" + str(_vm.get("accept_gate",""))
 	capacity_row.add_child(capacity_text)
-	var expand := UI.button("MỞ RỘNG XÁ",false,UI.GOLD)
+	var expand := UI.commercial_button("MỞ RỘNG XÁ",false,UI.GOLD)
 	expand.name = "OpenResidenceCapacity"
 	expand.custom_minimum_size = Vector2(128,42)
 	expand.pressed.connect(func(): residence_capacity_requested.emit())
@@ -221,7 +221,7 @@ func _build_candidate_panel() -> Control:
 	var order_label := "XÁC NHẬN DÙNG 1 LỆNH"
 	if not _order_armed:
 		order_label = "CHIÊU MỘ LỆNH · CÒN %d" % int(_vm.get("recruitment_tokens", 0))
-	var order := UI.button(order_label, true, UI.JADE)
+	var order := UI.commercial_button(order_label, true, UI.JADE)
 	order.name = "UseRecruitmentOrder"
 	order.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	order.disabled = not bool(_vm.get("can_use_order", false))
@@ -247,11 +247,11 @@ func _build_candidate_panel() -> Control:
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	search.text_submitted.connect(_apply_candidate_search)
 	search_row.add_child(search)
-	var search_button := UI.button("TÌM", false, UI.JADE)
+	var search_button := UI.commercial_button("TÌM", false, UI.JADE)
 	search_button.name = "ApplyCandidateSearch"
 	search_button.pressed.connect(func(): _apply_candidate_search(search.text))
 	search_row.add_child(search_button)
-	var clear_search := UI.button("XÓA LỌC", false, UI.GOLD)
+	var clear_search := UI.commercial_button("XÓA LỌC", false, UI.GOLD)
 	clear_search.name = "ClearCandidateSearch"
 	clear_search.disabled = _search_text.is_empty()
 	clear_search.pressed.connect(func():
@@ -283,7 +283,7 @@ func _build_candidate_panel() -> Control:
 			var row: Dictionary = pool[choice_index]
 			var row_id := str(row.get("id",""))
 			var selected := row_id == _candidate_id()
-			var choice := UI.button("%s\n%s" % [str(row.get("name","Ứng viên")),str(row.get("quality","Phẩm chưa rõ"))],selected,UI.GOLD if selected else UI.JADE)
+			var choice := UI.commercial_button("%s\n%s" % [str(row.get("name","Ứng viên")),str(row.get("quality","Phẩm chưa rõ"))],selected,UI.GOLD if selected else UI.JADE)
 			choice.name = "CandidatePick_%s" % row_id
 			choice.custom_minimum_size = Vector2(138,60)
 			choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -324,7 +324,7 @@ func _build_candidate_panel() -> Control:
 	profile.add_child(detail)
 	content.add_child(profile)
 	var realm_text := str(candidate.get("realm", "—"))
-	var realm_row := _candidate_info_row("root", "CẢNH GIỚI · " + realm_text, UI.JADE)
+	var realm_row := _candidate_info_row("root", realm_text, UI.JADE)
 	realm_row.name = "CandidateRealmLine"
 	var realm_value := realm_row.get_child(1) as Label
 	realm_value.name = "CandidateRealmValue"
@@ -340,14 +340,14 @@ func _build_candidate_panel() -> Control:
 	content.add_child(_candidate_info_row("assignment", str(candidate.get("role_fit", "Chưa đủ dữ liệu tương hợp")), UI.JADE))
 	var decisions := HBoxContainer.new()
 	decisions.add_theme_constant_override("separation", 8)
-	var accept := UI.button("XÁC NHẬN NHẬN ĐỆ TỬ" if _accept_armed else "NHẬN ĐỆ TỬ", true, UI.JADE)
+	var accept := UI.commercial_button("XÁC NHẬN NHẬN ĐỆ TỬ" if _accept_armed else "NHẬN ĐỆ TỬ", true, UI.JADE)
 	accept.name = "AcceptCandidate"
 	accept.disabled = not bool(candidate.get("can_accept", _vm.get("can_accept", false))) or _candidate_id().is_empty()
 	accept.tooltip_text = str(candidate.get("accept_reason",_vm.get("accept_gate","")))
 	accept.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	accept.pressed.connect(_on_accept_pressed)
 	decisions.add_child(accept)
-	var reject := UI.button("XÁC NHẬN TỪ CHỐI" if _reject_armed else "TỪ CHỐI", false, UI.RED)
+	var reject := UI.commercial_button("XÁC NHẬN TỪ CHỐI" if _reject_armed else "TỪ CHỐI", false, UI.RED)
 	reject.name = "RejectCandidate"
 	reject.disabled = not bool(candidate.get("can_reject", _vm.get("can_reject", false))) or _candidate_id().is_empty()
 	reject.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -365,13 +365,13 @@ func _build_candidate_panel() -> Control:
 	panel_content.add_child(decisions)
 	content.add_child(_build_guidance_management())
 	var pager := HBoxContainer.new()
-	var previous := UI.button("‹ ỨNG VIÊN TRƯỚC", false, UI.JADE)
+	var previous := UI.commercial_button("‹ ỨNG VIÊN TRƯỚC", false, UI.JADE)
 	previous.name = "PreviousCandidate"
 	previous.disabled = pool.size() <= 1
 	previous.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	previous.pressed.connect(_step_candidate.bind(-1))
 	pager.add_child(previous)
-	var next := UI.button("ỨNG VIÊN TIẾP ›", false, UI.JADE)
+	var next := UI.commercial_button("ỨNG VIÊN TIẾP ›", false, UI.JADE)
 	next.name = "NextCandidate"
 	next.disabled = pool.size() <= 1
 	next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -414,8 +414,9 @@ func _candidate_info_row(icon_kind: String, value: String, accent: Color) -> Con
 	var icon := UI.icon(icon_kind, 18, accent)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(icon)
-	var detail := UI.label(value, 11, UI.TEXT, false)
+	var detail := UI.label(value,12,UI.TEXT,false)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail.mouse_filter = Control.MOUSE_FILTER_PASS
 	detail.custom_minimum_size.y = 22
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -433,7 +434,7 @@ func _candidate_portrait(candidate: Dictionary) -> Control:
 	stack.custom_minimum_size = Vector2(156,210)
 	stack.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	stack.add_child(VIS_QUALITY.wrap_portrait(portrait,Vector2(156,188),VIS_QUALITY.id_from_name(str(candidate.get("quality","")))))
-	var caption_text := "AS-CHAR · CHỜ DUYỆT MỸ THUẬT" if available else ("CHƯA CÓ ỨNG VIÊN" if candidate.is_empty() else "CHƯA CÓ ẢNH AS-CHAR")
+	var caption_text := "Chân dung ứng viên" if available else ("Chưa có ứng viên" if candidate.is_empty() else "Chưa có ảnh")
 	var caption := UI.label(caption_text,9,UI.GOLD if available else UI.MUTED,true)
 	caption.name = "CandidatePortraitStatus"
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -485,15 +486,15 @@ func _build_recruit_reveal() -> Control:
 	content.add_child(row)
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation",6)
-	var profile := UI.button("XEM HỒ SƠ",false,UI.GOLD)
+	var profile := UI.commercial_button("XEM HỒ SƠ",false,UI.GOLD)
 	profile.name = "RecruitedDiscipleProfile"
 	profile.pressed.connect(func(): recruited_profile_requested.emit(str(disciple.get("id",""))))
 	actions.add_child(profile)
-	var assign := UI.button("PHÂN CÔNG",true,UI.JADE)
+	var assign := UI.commercial_button("PHÂN CÔNG",true,UI.JADE)
 	assign.name = "RecruitedDiscipleAssignment"
 	assign.pressed.connect(func(): recruited_assignment_requested.emit(str(disciple.get("id",""))))
 	actions.add_child(assign)
-	var world := UI.button("TỚI NHÂN VẬT",false,UI.JADE)
+	var world := UI.commercial_button("TỚI NHÂN VẬT",false,UI.JADE)
 	world.name = "RecruitedDiscipleWorld"
 	world.pressed.connect(func(): recruited_world_requested.emit(str(disciple.get("id",""))))
 	actions.add_child(world)
@@ -528,7 +529,7 @@ func _build_guidance_management() -> Control:
 			selected_index = index
 	main_picker.select(selected_index)
 	main_row.add_child(main_picker)
-	var apply_main := UI.button("LƯU TIẾP DẪN CHÍNH",false,UI.JADE)
+	var apply_main := UI.commercial_button("LƯU TIẾP DẪN CHÍNH",false,UI.JADE)
 	apply_main.name = "AssignGuidanceMain"
 	apply_main.disabled = not bool(_vm.get("can_assign_guidance",false))
 	apply_main.pressed.connect(func(): guidance_main_requested.emit(str(main_picker.get_item_metadata(main_picker.selected))))
@@ -559,7 +560,7 @@ func _build_guidance_management() -> Control:
 		assistant_list.add_child(check)
 	assistant_scroll.add_child(assistant_list)
 	content.add_child(assistant_scroll)
-	var apply_assistants := UI.button("CẬP NHẬT TIẾP DẪN PHỤ",false,UI.GOLD)
+	var apply_assistants := UI.commercial_button("CẬP NHẬT TIẾP DẪN PHỤ",false,UI.GOLD)
 	apply_assistants.name = "AssignGuidanceAssistants"
 	apply_assistants.disabled = not bool(_vm.get("can_assign_guidance",false))
 	apply_assistants.pressed.connect(_submit_assistant_selection.bind(assistant_list))
@@ -575,8 +576,7 @@ func _submit_assistant_selection(list: VBoxContainer) -> void:
 
 func _build_radar_panel() -> Control:
 	var candidate := _candidate()
-	var card := UI.panel("CandidateStats", UI.JADE, UI.SURFACE)
-	UI.apply_premium_frame(card)
+	var card := UI.panel("CandidateStats",Color("8da493"),Color("ede7d7"))
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 7)
@@ -616,7 +616,7 @@ func _build_radar_panel() -> Control:
 	var metric_rows: Array = _vm.get("metrics", candidate.get("metrics", []))
 	for metric in metric_rows.slice(0, 4):
 		var metric_card := UI.metric_card(str(metric.get("label", "")), str(metric.get("value", "")), str(metric.get("icon", "leaf")), UI.GOLD)
-		metric_card.custom_minimum_size.x = 285
+		metric_card.custom_minimum_size.x = 220
 		metric_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		metrics.add_child(metric_card)
 	content.add_child(metrics)

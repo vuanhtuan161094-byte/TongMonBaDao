@@ -2546,6 +2546,12 @@ func _capture_all_facilities(out: String) -> bool:
                     await process_frame
                 if not _fg_warehouse_bounds(panel):
                     return false
+            if tab_index == 0 and str(item[1]) in ["cultivation","training","medicine","gate"] and OS.get_environment("TMB_UI_AUDIT") == "1":
+                var summary := panel.find_child("FG06UtilitySummary",true,false) as ScrollContainer
+                if summary == null or not summary.is_visible_in_tree() or summary.get_child_count() != 1:
+                    return _fail("FG06 actual utility overview missing: "+str(item[1]))
+                if not Rect2(Vector2.ZERO,Vector2(1280,720)).grow(1).encloses(summary.get_global_rect()):
+                    return _fail("FG06 utility summary outside viewport: "+str(item[1]))
             if not await _capture(out.path_join("facility_%s_%d.png" % [str(item[1]),tab_index])):
                 return false
     for special in [[SectMapPresentation.DEST_RESIDENCE,"residence","DaiDienScreenV1"],
@@ -2559,6 +2565,12 @@ func _capture_all_facilities(out: String) -> bool:
         if not await _capture(out.path_join("facility_%s_0.png" % str(special[1]))):
             return false
         if str(special[1]) == "residence":
+            var bed_grid := full_screen.find_child("ResidenceBedSlots",true,false) as GridContainer
+            if bed_grid == null or bed_grid.get_child_count() == 0:
+                return _fail("FG06 actual residence bed grid missing")
+            for bed in bed_grid.get_children():
+                if bed is Control and (bed.tooltip_text.is_empty() or bed.find_child("CommercialRasterIcon",true,false) == null):
+                    return _fail("FG06 residence bed lost exact state tooltip or raster: "+str(bed.name))
             var building_tab := full_screen.find_child("ResidenceTab_1",true,false) as Button
             if building_tab == null:
                 return _fail("Residence has no separated build/assignment tab.")
@@ -2579,6 +2591,10 @@ func _verify_full_hall() -> bool:
         var tab := hall.find_child("HallTab_%d" % index,true,false) as Button
         if tab == null or not tab.is_visible_in_tree():
             return _fail("Hall navigation missing tab %d." % index)
+        if tab.icon == null or tab.tooltip_text.is_empty():
+            return _fail("FG06 Hall raster navigation missing: %d" % index)
+        if not Rect2(Vector2.ZERO,Vector2(1280,720)).grow(1).encloses(tab.get_global_rect()):
+            return _fail("FG06 Hall navigation outside viewport: %d" % index)
     var ledger := hall.find_child("HallReceiptLedger",true,false) as Label
     if ledger == null:
         return _fail("Receipt ledger is missing from the new Economy tab.")

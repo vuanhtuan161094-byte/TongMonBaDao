@@ -168,7 +168,109 @@ static func section_heading(title: String, icon_kind: String, accent: Color) -> 
 	row.add_child(title_label)
 	return row
 
+# FG06: use only the existing imported painted assets. Semantic category
+# icons are not fabricated item portraits. Unmapped utility glyphs retain
+# their old fallback instead of displaying an unrelated resource.
+const COMMERCIAL_RASTER := {
+	"hall":"facilities/main_hall","office":"resources/disciple_token",
+	"rank":"resources/gold_orb","upgrade":"resources/manual",
+	"person":"facilities/disciple","portrait":"facilities/disciple",
+	"worker":"facilities/disciple","assignment":"facilities/disciple",
+	"bed":"facilities/disciple_residence","build":"facilities/disciple_residence",
+	"guide":"facilities/recruitment_altar","recruit_order":"resources/disciple_token",
+	"gold":"resources/ling_stone","spirit_stone":"resources/ling_stone",
+	"resource":"resources/cargo","wood":"resources/spirit_wood",
+	"leaf":"resources/herb","ore":"resources/ore","root":"resources/body_orb",
+	"manual":"resources/manual","sword":"resources/sword",
+	"alchemy":"facilities/alchemy","warehouse":"facilities/warehouse",
+	"map":"facilities/world_map","gate":"facilities/sect_gate"
+}
+static var _commercial_textures: Dictionary = {}
+
+static func commercial_texture(kind: String) -> Texture2D:
+	var key: String = str(COMMERCIAL_RASTER.get(kind,""))
+	if key.is_empty():
+		return null
+	if not _commercial_textures.has(key):
+		var path: String = "res://art/uiux/imperial_ui02/"+key+".png"
+		_commercial_textures[key] = ResourceLoader.load(path,"Texture2D") as Texture2D if ResourceLoader.exists(path,"Texture2D") else null
+	return _commercial_textures[key] as Texture2D
+
+static func commercial_button_skin(primary: bool, active: bool = false, state: String = "normal") -> StyleBoxFlat:
+	var skin := StyleBoxFlat.new()
+	skin.bg_color = Color("255344") if primary or active else Color("e9e3d2")
+	skin.border_color = Color("d7bb80") if primary or active else Color("b9b39e")
+	if state == "hover":
+		skin.bg_color = skin.bg_color.lightened(0.10)
+	elif state == "pressed":
+		skin.bg_color = skin.bg_color.darkened(0.12)
+	elif state == "disabled":
+		skin.bg_color = Color("dad7cc")
+		skin.border_color = Color("bfbbaa")
+	elif state == "focus":
+		skin.bg_color = Color.TRANSPARENT
+		skin.border_color = Color("d9ae57")
+	skin.set_border_width_all(2 if active or state == "focus" else 1)
+	skin.set_corner_radius_all(6)
+	skin.content_margin_left = 10
+	skin.content_margin_right = 10
+	skin.content_margin_top = 5
+	skin.content_margin_bottom = 5
+	return skin
+
+static func commercial_button(text_value: String, primary: bool, accent: Color) -> Button:
+	var result := Button.new()
+	result.text = text_value
+	result.tooltip_text = text_value
+	result.custom_minimum_size = Vector2(52,40)
+	result.focus_mode = Control.FOCUS_ALL
+	result.clip_text = true
+	result.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	result.add_theme_font_override("font",font_face("strong" if primary else "body"))
+	result.add_theme_font_size_override("font_size",15)
+	for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+		result.add_theme_color_override(key,Color("f7f0dd") if primary else TEXT)
+	result.add_theme_color_override("font_disabled_color",Color("6b6c60"))
+	for state in ["normal","hover","pressed","disabled","focus"]:
+		var style := commercial_button_skin(primary,false,state)
+		if primary and state not in ["disabled","focus"]:
+			style.border_color = accent.lightened(0.18)
+		result.add_theme_stylebox_override(state,style)
+	return result
+
+static func commercial_tab(button: Button, active: bool, kind: String) -> void:
+	var art := commercial_texture(kind)
+	if art != null:
+		button.icon = art
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width",24)
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.tooltip_text = button.text
+	button.clip_text = true
+	button.add_theme_font_size_override("font_size",15)
+	button.add_theme_constant_override("h_separation",7)
+	for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+		button.add_theme_color_override(key,Color("f5de9d") if active else Color("e9ece0"))
+	for state in ["normal","hover","pressed","focus"]:
+		var skin := commercial_button_skin(true,active,state)
+		if not active and state != "focus":
+			skin.bg_color = Color("1b3732").lightened(0.08 if state == "hover" else 0.0)
+			skin.border_color = Color("58796e")
+		button.add_theme_stylebox_override(state,skin)
+
 static func icon(icon_kind: String, size: int = 24, accent: Color = GOLD) -> Control:
+	var painted := commercial_texture(icon_kind)
+	if painted != null:
+		var raster := TextureRect.new()
+		raster.name = "CommercialRasterIcon"
+		raster.texture = painted
+		raster.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		raster.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		raster.custom_minimum_size = Vector2(size,size)
+		raster.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		raster.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		raster.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return raster
 	var result = ICON_SCRIPT.new()
 	result.kind = icon_kind
 	result.tint = accent

@@ -39,14 +39,10 @@ func set_tab_index(index: int) -> void:
 		_pages[i].visible = i == _tab_index
 	for i in range(_nav.size()):
 		_nav[i].button_pressed = i == _tab_index
-		_nav[i].add_theme_color_override("font_color",UI.INK if i == _tab_index else UI.TEXT)
-		_nav[i].add_theme_color_override("font_pressed_color",UI.INK)
-		_nav[i].add_theme_color_override("font_hover_color",UI.INK if i == _tab_index else UI.TEXT)
-		_nav[i].add_theme_stylebox_override("normal",UI.primary_button_skin() if i == _tab_index else UI.primary_button_skin(Color.WHITE,"ivory"))
-		_nav[i].add_theme_stylebox_override("pressed",UI.primary_button_skin(Color(0.83,0.88,0.84)))
+		UI.commercial_tab(_nav[i],i == _tab_index,["hall","office","upgrade","rank","warehouse","manual"][i])
 
 func _surface(node_name: String) -> PanelContainer:
-	var panel := UI.panel(node_name,UI.BORDER,UI.SURFACE)
+	var panel := UI.panel(node_name,Color("a49d87"),Color("ede7d7"))
 	var style := panel.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
 	style.set_border_width_all(1)
 	style.shadow_size = 0
@@ -87,7 +83,7 @@ func _rebuild() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation",16)
 	root.add_child(header)
-	var back := UI.button("‹ Bản đồ",false,UI.BORDER)
+	var back := UI.commercial_button("‹ Bản đồ",false,UI.BORDER)
 	back.name = "HallBackToMap"
 	back.pressed.connect(func(): closed.emit())
 	header.add_child(back)
@@ -103,7 +99,7 @@ func _rebuild() -> void:
 					child.add_theme_color_override("font_color",Color("f2ecda"))
 			header.add_child(token)
 	# Horizontal navigation returns the full canvas width to the actual pages.
-	var sidebar := UI.panel("HallNavigation",UI.BORDER,UI.SURFACE)
+	var sidebar := UI.panel("HallNavigation",Color("58796e"),Color("14312e"))
 	sidebar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root.add_child(sidebar)
 	var rail := HBoxContainer.new()
@@ -111,15 +107,14 @@ func _rebuild() -> void:
 	sidebar.add_child(rail)
 	var group := ButtonGroup.new()
 	for i in range(TABS.size()):
-		var button := UI.button(TABS[i],false,UI.BORDER)
+		var button := UI.commercial_button(TABS[i],false,UI.BORDER)
 		button.name = "HallTab_%d" % i
 		button.toggle_mode = true
 		button.button_group = group
-		button.custom_minimum_size = Vector2(0,46)
+		button.custom_minimum_size = Vector2(0,42)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		button.add_theme_font_size_override("font_size",17)
-		button.add_theme_stylebox_override("pressed",UI._button_style(true,UI.GOLD,0.75))
+		UI.commercial_tab(button,i == _tab_index,["hall","office","upgrade","rank","warehouse","manual"][i])
 		button.pressed.connect(set_tab_index.bind(i))
 		rail.add_child(button)
 		_nav.append(button)
@@ -155,11 +150,11 @@ func _overview() -> Control:
 	art.name = "HallSourceAArtwork"
 	art.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.alignment = BoxContainer.ALIGNMENT_BEGIN
-	var stage_heading := UI.label("Tông môn · Đại Điện",25,UI.INK,true)
-	stage_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	left.add_child(stage_heading)
+	if art is TextureRect:
+		(art as TextureRect).stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		(art as TextureRect).clip_contents = true
 	left.add_child(art)
-	var level := UI.label("Đại Điện · Lv%d" % int(_vm.get("building_level",1)),20,UI.INK,true)
+	var level := UI.label("Đại Điện  ·  Lv%d" % int(_vm.get("building_level",1)),22,UI.INK,true)
 	level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left.add_child(level)
 	var info := _surface("HallSectSummary")
@@ -216,7 +211,7 @@ func _overview() -> Control:
 		var desc := UI.label(str(entry[1]),13,UI.MUTED,false)
 		desc.custom_minimum_size.y = 30
 		box.add_child(desc)
-		var see := UI.button("Nâng cấp" if int(entry[2]) == 2 else "Thăng bậc",true,UI.JADE)
+		var see := UI.commercial_button("Nâng cấp" if int(entry[2]) == 2 else "Thăng bậc",true,UI.JADE)
 		see.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		see.custom_minimum_size = Vector2(148,40)
 		see.pressed.connect(set_tab_index.bind(int(entry[2])))
@@ -230,10 +225,16 @@ func _upgrade_page() -> Control:
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	center.add_theme_constant_override("separation",24)
 	content.add_child(center)
-	var art_panel := _surface("HallUpgradeArtwork")
+	var art_panel := UI.panel("HallUpgradeArtwork",Color("58796e"),Color("14312e"))
+	art_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	art_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	art_panel.size_flags_stretch_ratio = 1.05
 	center.add_child(art_panel)
 	var art: Control = UI.scene_picture("hall",Vector2(420,236))
+	art.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	if art is TextureRect:
+		(art as TextureRect).stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		(art as TextureRect).clip_contents = true
 	art_panel.add_child(art)
 	var form := _stack(center,12)
 	form.size_flags_stretch_ratio = 1.4
@@ -246,7 +247,7 @@ func _upgrade_page() -> Control:
 		content.add_child(UI.label("Sẽ mở chức vụ: "+str(unlocked),14,UI.JADE,false))
 	for cost in _vm.get("upgrade_costs",[]):
 		content.add_child(UI.resource_item(str(cost.get("name","")),str(cost.get("available","—"))+" / "+str(cost.get("amount","")),str(cost.get("icon","resource"))))
-	var button := UI.button("Nâng cấp",true,UI.JADE)
+	var button := UI.commercial_button("Nâng cấp",true,UI.JADE)
 	button.name = "UpgradeHall"
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	button.custom_minimum_size = Vector2(220,48)
@@ -308,7 +309,7 @@ func _rank_page() -> Control:
 		content.add_child(UI.label("Chi phí thăng bậc",17,UI.PAPER,true))
 	for cost in _vm.get("promotion_costs",[]):
 		content.add_child(UI.resource_item(str(cost.get("name","")),str(cost.get("amount","")),str(cost.get("icon","resource"))))
-	var promotion := UI.button("Thăng bậc",true,UI.GOLD)
+	var promotion := UI.commercial_button("Thăng bậc",true,UI.GOLD)
 	promotion.name = "PromoteRank"
 	promotion.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	promotion.disabled = not bool(_vm.get("can_promote",false))
@@ -331,10 +332,18 @@ func _economy_page() -> Control:
 		var metric := UI.metric_card(str(entry[0]),str(_vm.get(entry[1],"—")),"resource",UI.GOLD)
 		metric.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		metrics.add_child(metric)
-	var ledger := UI.label(str(_vm.get("cashflow","Chưa có sổ thu chi.")),16,UI.TEXT,false)
-	ledger.add_theme_constant_override("line_spacing",7)
+	var ledger_scroll := ScrollContainer.new()
+	ledger_scroll.name = "HallLedgerScroll"
+	ledger_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ledger_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ledger_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	left.add_child(ledger_scroll)
+	var ledger := UI.label(str(_vm.get("cashflow","Chưa có sổ thu chi.")),15,UI.TEXT,false)
+	ledger.add_theme_constant_override("line_spacing",6)
 	ledger.name = "HallReceiptLedger"
-	left.add_child(ledger)
+	ledger.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ledger.tooltip_text = ledger.text
+	ledger_scroll.add_child(ledger)
 	var operations := _surface("HallEconomy")
 	operations.size_flags_stretch_ratio = 0.85
 	page.add_child(operations)
@@ -353,7 +362,7 @@ func _economy_page() -> Control:
 		choose.add_theme_font_override("font",UI.font_face("body"))
 		choose.add_theme_font_size_override("font_size",16)
 		content.add_child(choose)
-		var start := UI.button("Khai thác Linh Mạch",true,UI.JADE)
+		var start := UI.commercial_button("Khai thác Linh Mạch",true,UI.JADE)
 		start.name = "HallOriginVeinStart"
 		start.pressed.connect(func(): hall_action_requested.emit("vein_start",str(choose.get_item_metadata(choose.selected))))
 		content.add_child(start)
@@ -376,7 +385,7 @@ func _policy_page() -> Control:
 		row.add_theme_constant_override("separation",6)
 		stack.add_child(row)
 		for choice in policy.get("choices",[]):
-			var button := UI.button(str(choice.get("name","")),str(choice.get("value","")) == str(policy.get("current","")),UI.JADE)
+			var button := UI.commercial_button(str(choice.get("name","")),str(choice.get("value","")) == str(policy.get("current","")),UI.JADE)
 			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			button.pressed.connect(_emit_action.bind(str(policy.get("action","")),str(choice.get("value",""))))
 			row.add_child(button)
@@ -391,7 +400,7 @@ func _policy_page() -> Control:
 	return page
 
 func _add_action(parent: Control,action: Dictionary) -> void:
-	var button := UI.button(str(action.get("label","")),false,UI.JADE)
+	var button := UI.commercial_button(str(action.get("label","")),false,UI.JADE)
 	button.disabled = bool(action.get("disabled",false))
 	button.custom_minimum_size = Vector2(0,48)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -402,7 +411,7 @@ func _emit_action(action: String,value: String) -> void:
 	hall_action_requested.emit(action,value)
 
 func _build_offices_panel() -> Control:
-	var card := UI.panel("HallOffices", UI.JADE, UI.SURFACE)
+	var card := UI.panel("HallOffices", Color("a49d87"), Color("e9e3d2"))
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 10)
@@ -426,17 +435,22 @@ func _build_offices_panel() -> Control:
 	return card
 
 func _office_card(role_id: String, office: Dictionary) -> Control:
-	var card := UI.panel("Office_%s" % role_id, UI.BORDER, UI.SURFACE_LIGHT)
-	card.custom_minimum_size = Vector2(245, 91)
+	var card := UI.panel("Office_%s" % role_id, Color("a59e89"), Color("f6f0e2"))
+	card.custom_minimum_size = Vector2(245, 96)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 9)
 	card.add_child(row)
 	if office.get("portrait") is Texture2D:
 		row.add_child(UI.portrait_slot(str(office.get("disciple_name","")),office.get("portrait"),Vector2(60,60)))
+	else:
+		var icon_kind: String = str({"master":"hall","guide":"guide","teacher":"manual","steward":"warehouse","guardian":"sword","alchemist":"alchemy","discipline":"office"}.get(role_id,"office"))
+		row.add_child(UI.icon(icon_kind,52,UI.GOLD))
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details.add_child(UI.label(str(office.get("role_label", ROLE_LABELS[role_id])), 16, UI.PAPER, true))
+	var role_title := UI.label(str(office.get("role_label", ROLE_LABELS[role_id])),17,UI.PAPER,true)
+	role_title.tooltip_text = role_title.text
+	details.add_child(role_title)
 	var disciple_name := str(office.get("disciple_name", "Chưa bổ nhiệm"))
 	details.add_child(UI.label(disciple_name, 15, UI.TEXT, false))
 	var unlocked := bool(office.get("unlocked",true))
@@ -453,7 +467,7 @@ func _office_card(role_id: String, office: Dictionary) -> Control:
 	row.add_child(details)
 	var actions := VBoxContainer.new()
 	actions.add_theme_constant_override("separation", 4)
-	var choose := UI.button("Bổ nhiệm", false, UI.JADE)
+	var choose := UI.commercial_button("Bổ nhiệm", false, UI.JADE)
 	choose.name = "ChooseOffice"
 	choose.custom_minimum_size = Vector2(106, 38)
 	choose.disabled = not unlocked
@@ -461,7 +475,7 @@ func _office_card(role_id: String, office: Dictionary) -> Control:
 	choose.tooltip_text = status if not unlocked else "Chỉ chọn đệ tử đủ điều kiện."
 	choose.pressed.connect(_request_office_selection.bind(role_id))
 	actions.add_child(choose)
-	var dismiss := UI.button("Miễn nhiệm", false, UI.RED)
+	var dismiss := UI.commercial_button("Miễn nhiệm", false, UI.RED)
 	dismiss.name = "DismissOffice"
 	dismiss.custom_minimum_size = Vector2(106, 38)
 	dismiss.disabled = not bool(office.get("can_dismiss", false))
