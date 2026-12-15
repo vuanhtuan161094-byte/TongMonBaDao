@@ -464,7 +464,7 @@ func _capture_full_data(out: String,state: SimulationState) -> bool:
     var density: Dictionary = _seed_max_facility_density(state)
     proof["facility_max_density"] = density
     proof["roster"] = state.disciples.size()
-    proof["limits"] = "Isolated synthetic MAX visual load only; every job must pass canonical admission. Forest staged first with a valid 120-tick resource-duration setting in this disposable fixture and natural 8-tick source regrowth; original policy restored before other producers. Not ordinary/default-duration throughput, earned progression, or hardware acceptance. One fully equipped profile, not 480."
+    proof["limits"] = "Isolated synthetic MAX visual load only. Full staffing is distinct from physical work: 22 mine and 22 forest paid jobs across two real V3 sources each, 8 occupied plots for 24 assigned field workers, 12 alchemy and 12 forge jobs. No stock injection, artificial time advance for extraction, duration override, earned progression or hardware acceptance. One fully equipped profile, not 480."
     var density_file := FileAccess.open(out.path_join("qa_full_data_manifest.json"),FileAccess.WRITE)
     if density_file == null:
         return _fail("QA FULL DATA density evidence write failed.")
@@ -508,7 +508,7 @@ func _capture_full_data(out: String,state: SimulationState) -> bool:
     if not bool(pa01_proof.get("ok",false)):
         return _fail("PA01 actual native room/22-job/motion evidence incomplete: "+JSON.stringify(pa01_proof))
     if not bool(density.get("full_jobs",false)):
-        return _fail("QA FULL DATA actual working slots incomplete: "+JSON.stringify(density))
+        return _fail("QA FULL DATA canonical active capacity/staffing incomplete: "+JSON.stringify(density))
     return true
 
 # Selected mine-only visual evidence from the existing full MAX fixture.
@@ -650,15 +650,14 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
     var used: Dictionary = {}
     var reports: Array[Dictionary] = []
     var actual_total := 0
+    var assigned_total := 0
+    var expected_total := 0
     var full := true
-    var economy := EconomySystem.new()
-    var normal_duration := int(state.sect.economy_a_policy.get("resource_duration_ticks",10))
-    var forest_seed_tick := state.tick
-    var forest_calendar_steps: Array[Dictionary] = []
-    # Forest first: all 22 paid jobs use the one authored quoted timber.
-    # Keep old 10-tick CI359 result (12/22) as ordinary-policy evidence.
-    # This isolated density fixture may use a legal long-duration setting;
-    # no production code, stock, quote, existing job or saved policy changes.
+    # V3 node capacity is independent of workforce slots. Preserve the 22-job
+    # mine motion gate and stress the forest just as heavily using two real
+    # selectors. Do not inject stock, change resource duration or move time.
+    if not bool(state.sect.economy_a_policy.get("economy_v3_r1_r3",false)):
+        return {"ok":false,"reason":"canonical V3 density fixture required"}
     for i in [1,0,2,3,4]:
         var site: BuildingState = system.primary_building(state,kinds[i])
         if site == null:
@@ -667,15 +666,26 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
         var slots: int = system.worker_slots(site)
         if slots != targets[i]:
             return {"ok":false,"reason":"unexpected canonical slot count","kind":str(kinds[i]),"slots":slots}
-        if i == 1:
-            var configured := economy.configure_v1(state,"resource_duration_ticks",120)
-            if not bool(configured.get("ok",false)):
-                return {"ok":false,"reason":"forest visual duration setting rejected","result":configured}
-            var selection := system.select_forest_material(state,site.id,&"linh_moc")
-            if not bool(selection.get("ok",false)):
-                return {"ok":false,"reason":"quoted forest selection rejected","result":selection}
+        var expected_active: int = slots
+        var primary_source: StringName = &""
+        var secondary_source: StringName = &""
+        var initial_nodes: Dictionary = {}
+        if i < 2:
+            primary_source = &"thanh_thiet" if i == 0 else &"linh_moc"
+            secondary_source = &"huyen_thiet" if i == 0 else &"forest_r01_wood2"
+            var primary_selection: Dictionary = system.select_mine_ore(state,site.id,primary_source) if i == 0 else system.select_forest_material(state,site.id,primary_source)
+            if not bool(primary_selection.get("ok",false)):
+                return {"ok":false,"reason":"V3 primary selector rejected","result":primary_selection}
+            for resource: StringName in [primary_source,secondary_source]:
+                var node: Dictionary = system._v3_extraction_node(site,str(resource),state.tick)
+                if int(node.get("batch_v3",0)) <= 0 or int(node.get("stock_v3",-1)) != int(node.get("capacity_v3",-2)) or int(node["capacity_v3"]) != 12*int(node["batch_v3"]):
+                    return {"ok":false,"reason":"V3 full physical source capacity unexpected","resource":str(resource),"node":node}
+                initial_nodes[str(resource)] = node
         if i == 2:
-            system.spirit_field_plots(state,site)
+            var physical_plots: Array = system.spirit_field_plots(state,site)
+            expected_active = system.spirit_plot_slots(site)
+            if expected_active != 8 or physical_plots.size() != expected_active:
+                return {"ok":false,"reason":"fresh V3 field physical plot contract unexpected","plots":physical_plots.size(),"capacity":expected_active}
             system.set_spirit_field_policy(state,site.id,BuildingSystem.FIELD_POLICY_FIXED,SpiritCropRegistry.CROP_THANH_LINH_THAO)
         elif i == 3:
             SX01PillPolicy.install_new_game(state)
@@ -711,19 +721,15 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
             var result: Dictionary = {}
             if i < 2:
                 result = system.perform_resource_job_step(state,actor,0.25,professions[i],1.0)
-                if str(result.get("reason","")) == "source_node_depleted":
-                    if i == 1:
-                        var staged := _qa_forest_visual_regrowth(state,site)
-                        forest_calendar_steps.append(staged)
-                        var retry := {"id":str(id),"first_result":result,"selected_resource":"linh_moc","natural_regrowth":staged}
-                        if bool(staged.get("ok",false)):
-                            result = system.perform_resource_job_step(state,actor,0.25,professions[i],1.0)
-                        retry["retry_result"] = result
-                        source_retries.append(retry)
-                    else:
-                        var alternative := &"huyen_thiet"
-                        var selection := system.select_mine_ore(state,site.id,alternative)
-                        var retry := {"id":str(id),"first_result":result,"selected_resource":str(alternative),"selection":selection}
+                # Retry only the exact canonical V3 rejection after proving the
+                # current node cannot fund another batch. A generic rejection
+                # for worker/legacy-job reasons is never treated as depletion.
+                if not bool(result.get("ok",false)) and str(result.get("reason","")) == "v3_source_stock_gate_or_legacy_job":
+                    var current: StringName = system.mine_selected_ore(site) if i == 0 else system.forest_selected_material(site)
+                    var depleted: Dictionary = system._v3_extraction_node(site,str(current),state.tick)
+                    if current == primary_source and int(depleted.get("batch_v3",0)) > 0 and int(depleted.get("stock_v3",-1)) == 0:
+                        var selection: Dictionary = system.select_mine_ore(state,site.id,secondary_source) if i == 0 else system.select_forest_material(state,site.id,secondary_source)
+                        var retry: Dictionary = {"id":str(id),"first_result":result,"exhausted_resource":str(current),"exhausted_node":depleted,"selected_resource":str(secondary_source),"selection":selection}
                         if bool(selection.get("ok",false)):
                             result = system.perform_resource_job_step(state,actor,0.25,professions[i],1.0)
                         retry["retry_result"] = result
@@ -738,25 +744,43 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
             if not bool(result.get("ok",false)):
                 rejections.append({"id":str(id),"result":result})
         var actual := 0
+        var source_counts: Dictionary = {}
+        var source_proof: Dictionary = {}
+        var facility_ok := true
         if i < 2:
             for raw in system.resource_timer_jobs(site):
                 if raw is Dictionary and int(raw.get("started_tick",state.tick)) <= state.tick and int(raw.get("finish_tick",0)) > state.tick and str(raw.get("blocked_reason","")).is_empty():
                     actual += 1
-            if i == 1:
-                var restored := economy.configure_v1(state,"resource_duration_ticks",normal_duration)
-                if not bool(restored.get("ok",false)):
-                    return {"ok":false,"reason":"normal fixture duration restore failed","result":restored}
+                    var resource: String = str(raw.get("resource_id",""))
+                    source_counts[resource] = int(source_counts.get(resource,0))+1
+                    var initial: Dictionary = initial_nodes.get(resource,{})
+                    facility_ok = facility_ok and not initial.is_empty() and int(raw.get("v3_node_reserved",-1)) == int(initial.get("batch_v3",0))
+            for resource: String in initial_nodes:
+                var before: Dictionary = initial_nodes[resource]
+                var after: Dictionary = system._v3_extraction_node(site,resource,state.tick)
+                var admitted: int = int(source_counts.get(resource,0))
+                facility_ok = facility_ok and int(after.get("stock_v3",-1)) == int(before["stock_v3"])-admitted*int(before["batch_v3"])
+                source_proof[resource] = {"initial":before,"remaining":after,"admitted_jobs":admitted}
+            facility_ok = facility_ok and source_counts.size() == 2 and int(source_counts.get(str(primary_source),0)) == 12 and int(source_counts.get(str(secondary_source),0)) == slots-12 and source_retries.size() == 1 and rejections.is_empty()
         elif i == 2:
             for plot in system.spirit_field_plots(state,site):
                 if str(plot.get("status","")) == str(BuildingSystem.PLOT_GROWING):
                     actual += 1
+            facility_ok = rejections.size() == slots-expected_active
+            for denied: Dictionary in rejections:
+                facility_ok = facility_ok and str(denied.get("result",{}).get("reason","")) == "no_affordable_or_needed_crop"
         elif i == 3:
             actual = system.alchemy_jobs(state,site).size()
+            facility_ok = rejections.is_empty()
         else:
             actual = (site.production_state.get("jobs",[]) as Array).size()
+            facility_ok = rejections.is_empty()
+        var assigned: int = system.assigned_worker_ids(state,site).size()
         actual_total += actual
-        full = full and actual == slots and system.assigned_worker_ids(state,site).size() == slots
-        reports.append({"kind":str(kinds[i]),"level":site.level,"max_level":site.max_level,"slots":slots,"assigned":system.assigned_worker_ids(state,site).size(),"actual_jobs_or_growing_plots":actual,"rejections":rejections,"source_retries":source_retries})
+        assigned_total += assigned
+        expected_total += expected_active
+        full = full and facility_ok and actual == expected_active and assigned == slots
+        reports.append({"kind":str(kinds[i]),"level":site.level,"max_level":site.max_level,"slots":slots,"assigned":assigned,"expected_active":expected_active,"actual_jobs_or_growing_plots":actual,"capacity_contract_ok":facility_ok,"rejections":rejections,"source_retries":source_retries,"source_stock_proof":source_proof})
     var errors: Array[String] = state.validate_invariants()
     errors.append_array(system.validate_invariants(state))
     errors.append_array(WarehouseSystem.new().validate_invariants(state))
@@ -764,36 +788,7 @@ func _seed_max_facility_density(state: SimulationState) -> Dictionary:
     var transaction_error: String = R24EarnedGear.validate_transaction_state(state)
     if not transaction_error.is_empty():
         errors.append(transaction_error)
-    return {"ok":errors.is_empty(),"full_jobs":full and actual_total == 92,"roster":state.disciples.size(),"population_capacity":cap,"target_jobs":92,"actual_jobs_or_growing_plots":actual_total,"profession_stress_level":500,"facilities":reports,"invariant_errors":errors,"forest_visual_density":{"mode":"isolated_calendar_staging_not_ordinary_throughput","normal_duration_ticks":normal_duration,"temporary_duration_ticks":120,"start_tick":forest_seed_tick,"calendar_steps":forest_calendar_steps,"restored_duration_ticks":int(state.sect.economy_a_policy.get("resource_duration_ticks",0)),"default_duration_22_not_verified":true}}
-
-
-# Disposable FULL MAX calendar staging only. The same pure source snapshot
-# computes natural regeneration; never write a stock/finish tick/job or pay
-# a receipt. Refuse to skip over any already-admitted production deadline.
-func _qa_forest_visual_regrowth(state: SimulationState,site: BuildingState) -> Dictionary:
-    var system := BuildingSystem.new()
-    var spec: Dictionary = BuildingSystem.R8_FINITE_SOURCES["linh_moc"]
-    var before := system.r8_source_node_snapshot(site,"linh_moc",state.tick)
-    if before.is_empty():
-        return {"ok":false,"reason":"missing canonical forest node"}
-    var next_tick := maxi(state.tick+1,int(before["last_regrow_tick"])+int(spec["interval"]))
-    for value in state.buildings.values():
-        if not value is BuildingState:
-            continue
-        var building: BuildingState = value
-        for key in ["jobs","economy_a_jobs","plots"]:
-            var rows: Array = building.production_state.get(key,[])
-            for raw in rows:
-                if raw is Dictionary:
-                    var finish := int(raw.get("finish_tick",0))
-                    if finish > 0 and finish <= next_tick and (key != "plots" or StringName(raw.get("status","")) == BuildingSystem.PLOT_GROWING):
-                        return {"ok":false,"reason":"would cross production deadline","building_id":str(building.id),"finish_tick":finish,"next_tick":next_tick}
-    var after := system.r8_source_node_snapshot(site,"linh_moc",next_tick)
-    if int(after.get("stock",0)) < int(spec["batch"]):
-        return {"ok":false,"reason":"natural regrowth insufficient","snapshot":after}
-    var previous := state.tick
-    state.tick = next_tick
-    return {"ok":true,"from_tick":previous,"to_tick":next_tick,"stock_before":int(before["stock"]),"stock_after_natural_regrowth":int(after["stock"])}
+    return {"ok":errors.is_empty(),"full_jobs":full and assigned_total == 92 and expected_total == 76 and actual_total == expected_total,"roster":state.disciples.size(),"population_capacity":cap,"target_assigned":92,"actual_assigned":assigned_total,"target_jobs":expected_total,"actual_jobs_or_growing_plots":actual_total,"profession_stress_level":500,"facilities":reports,"invariant_errors":errors,"density_contract":"V3 two finite sources per extraction facility; 8 commissioned physical field plots, 24 assigned workers; no duration override or extraction calendar staging"}
 
 
 # Exact native OneGame screen with actual SAFE02 crop/soil/perennial receipts.
