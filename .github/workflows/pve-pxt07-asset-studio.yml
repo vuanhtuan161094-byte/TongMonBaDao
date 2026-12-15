@@ -1,0 +1,141 @@
+name: PXT07 Total Asset Production AG00-AG06
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'tools/art/original_world_factory/pve_pxt07_*'
+      - '.github/workflows/pve-pxt07-asset-studio.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt-r1-r3-review
+          path: old/pxt04
+          github-token: ${{ github.token }}
+          run-id: 49573049739
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt05-r1-godot-review
+          path: old/pxt05
+          github-token: ${{ github.token }}
+          run-id: 49583784574
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt06-r1-godot-review
+          path: old/pxt06
+          github-token: ${{ github.token }}
+          run-id: 49608456187
+      - name: Audit exact source inventory and image hashes
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/art/original_world_factory/pve_pxt07_*.py
+          python3 tools/art/original_world_factory/pve_pxt07_audit.py old/pxt04 old/pxt05 old/pxt06 audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pxt07-ag00-source-audit
+          path: audit/
+          if-no-files-found: error
+          retention-days: 30
+  studio:
+    needs: source-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [AG01, AG02, AG03, AG04, AG05, AG06A, AG06B, AG06C]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt07-ag00-source-audit
+          path: audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt06-r1-editable-source
+          path: source
+          github-token: ${{ github.token }}
+          run-id: 49608456187
+      - name: Install Blender and Godot
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-pil xvfb libgl1-mesa-dri
+          bash tools/qa/install_godot_linux.sh
+      - name: Produce independent editable asset studio
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          test "$(find source -name terrain.blend | wc -l)" -eq 1
+          BLEND="$(find source -name terrain.blend)"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt07_studio.py" -- "$GROUP" "$BLEND" audit output
+          /usr/bin/python3 "$D/pve_pxt07_pack.py" output review
+      - name: Verify art authority and chunk integrity
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path("review");r=json.loads((p/"registry.json").read_text())
+          assert r["art_only"] and not r["physical_activation"] and not r["map_composition"] and r["approval"]=="PENDING_VISUAL"
+          assert r["audit_sha256"]==hashlib.sha256(pathlib.Path("audit/audit.json").read_bytes()).hexdigest()
+          assert len(r["assets"])>=2 and len(r["chunks"])==30
+          for c in r["chunks"]:assert hashlib.sha256((p/c["file"]).read_bytes()).hexdigest()==c["sha256"]
+          PY
+      - name: Godot native studio captures 100 180 240
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pxt07"
+          cp tools/art/original_world_factory/pve_pxt07_capture.gd "$RUNNER_TEMP/pxt07/review.gd"
+          printf '[application]\nconfig/name="PXT07 native asset studio"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/pxt07/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/pxt07" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://review.gd -- "$GITHUB_WORKSPACE/review" 2>&1 | tee review/godot.log
+          test "$(find review -name '*_godot.png' | wc -l)" -eq 3
+          test -s review/performance.json
+          if grep -E 'SCRIPT ERROR|Parse Error' review/godot.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt07-${{ matrix.group }}-godot-review
+          path: review/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt07-${{ matrix.group }}-editable-source
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
+  gate:
+    needs: studio
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pxt07-*-godot-review
+          path: groups
+      - name: Technical receipt only - no visual approval
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("groups")
+          rs=[json.loads(f.read_text()) for f in p.glob("*/registry.json")]
+          assert sorted(r["group"] for r in rs)==sorted(["AG01","AG02","AG03","AG04","AG05","AG06A","AG06B","AG06C"])
+          assert all(r["approval"]=="PENDING_VISUAL" and not r["map_composition"] and not r["physical_activation"] for r in rs)
+          assert len(list(p.glob("*/*_godot.png")))==24
+          pathlib.Path("PXT07_GATE.json").write_text(json.dumps({"technical_pass":True,"visual_approval":False,"r1_composition":False,"groups":[{"group":r["group"],"assets":len(r["assets"]),"approval":r["approval"]} for r in rs]},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pxt07-technical-gate
+          path: PXT07_GATE.json
