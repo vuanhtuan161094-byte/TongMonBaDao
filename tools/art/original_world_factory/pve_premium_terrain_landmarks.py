@@ -112,13 +112,13 @@ def decorate(rec,data,pigment):
     rock.finish("PXT classic peripheral stone clusters",False)
     receipts.append(dict(id="peripheral_stone_clusters",count=len(candidates),art_only=True))
 
-    # Ground ecology follows slope and route edge; batched meshes do not enlarge the runtime atlas.
+    # Dense low foliage is baked with its real shadows and reserved outside the open fields.
     tufts=0;flowers=0
-    for i in range(9500):
+    for i in range(14000):
         u=rng.uniform(10,W-10);v=rng.uniform(15,H+50)
         if not safe(u,v,DESIGNS[r]["width"]*.53):continue
         pd,_=path_field(np.array(u),np.array(v),DESIGNS[r]["path"])
-        if pd>180 and rng.random()<.68:continue
+        if pd>190 and rng.random()<.44:continue
         pos=xyz(u,v);z=pos.z
         if abs(float(sample(bed,u+9,v)-sample(bed,u-9,v)))>.34:continue
         if r==3 and z<.56:continue
@@ -134,7 +134,23 @@ def decorate(rec,data,pigment):
                 a1=j*TAU/5
                 groundcover.blade((x,y,z+.17),(.075*math.cos(a1),.075*math.sin(a1),.035),.031,"pxt_bloom" if r!=2 else "pxt_violet")
             flowers+=1
-        if tufts>=850:break
+        # Larger broadleaf clusters, fern rosettes, small wildflowers and
+        # reed-edge clumps bring variation at the sides of the fighting field.
+        if i%7==0:
+            base=xyz(u,v);radius=rng.uniform(.16,.34)
+            for k in range(7):
+                a=k*TAU/7+rng.uniform(-.18,.18);length=rng.uniform(.17,.34)*(1.22 if r==3 else 1)
+                off=Vector((radius*.23*math.cos(a),radius*.23*math.sin(a),0))
+                start=base+off
+                groundcover.blade((start.x,start.y,ground(start.x,start.y)+.022),
+                    (length*math.cos(a),length*math.sin(a),length*.45),
+                    length*.21,"leaf2" if k%3 else "leaf3",length*.11)
+            if i%21==0:
+                for k in range(5):
+                    a=k*TAU/5
+                    groundcover.blade((base.x,base.y,base.z+.14),(.075*math.cos(a),.075*math.sin(a),.035),.035,
+                        "pxt_bloom" if r==1 else ("pxt_violet" if r==2 else "pxt_flower_light"))
+        if tufts>=1550:break
     groundcover.finish("PXT terrain anchored grass ferns and flowering groundcover")
     receipts.append(dict(id="groundcover_ecology",tufts=tufts,flowers=flowers,art_only=True))
 
@@ -148,6 +164,12 @@ def decorate(rec,data,pigment):
                 slab("column stone foot",(x,y,.10),.27,.27,.18,rng,"stonework")
         for y in (-.56,.56):
             cube("old timber header",(0,y,1.96),(1.76,.16,.17),"timber",.02)
+            for x in (-.78,.78):
+                cube("old carved timber bracket",(x,y,1.79),(.30,.23,.14),"wood_light",.025)
+                cube("bracket cross bearer",(x,y,1.88),(.39,.17,.11),"wood",.018)
+        for side in (-1,1):
+            for j in range(5):
+                slab("weathered separate shrine paving",(side*.79,-.66+j*.33,.018),.37,.31,.08,rng,"stonework")
         g["roof"](2.6,1.95,2.05,.54,corner=.17)
         for x in (-.55,.55):g["lantern"](x,-.61,1.71)
         p["monument"](0,.24,.91,rng)
@@ -208,6 +230,24 @@ def decorate(rec,data,pigment):
             cube("dark lamp opening",(x,y,.70),(.022,.13,.13) if x else (.13,.022,.13),"crevice",.002)
         slab("stone lantern cap",(0,0,.85),.60,.60,.12,rng,"slate")
         g["sphere"]("rounded stone finial",(0,0,1.01),.075,"stonework")
+    def forest_understory():
+        # Not a new obstruction: low diverse plant cluster and moss-coated stones.
+        b=Batch()
+        for j in range(13):
+            a=j*2.399;d=rng.uniform(.08,.49)
+            x=d*math.cos(a);y=d*math.sin(a)
+            for k in range(6):
+                ang=k*TAU/6+a;length=rng.uniform(.17,.41)
+                b.blade((x,y,.02),(length*math.cos(ang),length*math.sin(ang),length*.56),length*.18,
+                    "leaf"+str(1+(j+k)%3),length*.09)
+        b.finish("original broadleaf understory")
+        p["fern"](.30,.23,.32,rng,7)
+        p["fern"](-.28,-.19,.29,rng,6)
+    # Add a few small, asymmetrical lush transition clumps to sides only.
+    for i,(u,v) in enumerate({1:[(465,405),(985,290),(1160,820),(530,860),(1370,560)],
+                              2:[(335,400),(490,335),(1170,790),(780,860),(1270,530)],
+                              3:[(635,390),(700,330),(202,720),(1060,420),(1245,820)]}[r]):
+        if safe(u,v,40):place("PXT04_understory_"+str(i),u,v,forest_understory,1.22,rng.uniform(-.3,.3))
     # Characteristic side landmarks leave central training surfaces unobstructed.
     if r==1:
         place("R01_bamboo_sanctuary",850,410,shrine,1.14,.13)
@@ -299,9 +339,42 @@ def decorate(rec,data,pigment):
         foam.finish("R03 broken plunge foam",False)
 
     objects=[o for o in bpy.context.scene.objects if o.type=="MESH" and o.name not in base_names]
+    # Final material pass on every newly authored object, including factory
+    # landmarks whose local palette calls produce separate material instances.
+    # Original sculpted forms and source assets are not overwritten.
+    seen=set()
+    for ob in objects:
+        for m in ob.data.materials:
+            if m is None or m.name in seen or not m.use_nodes:continue
+            seen.add(m.name);n=m.node_tree.nodes;l=m.node_tree.links;bs=n.get("Principled BSDF")
+            if bs is None:continue
+            key=m.name.split(".")[0]
+            if key not in ("tile","rib","ridge","stone","ivory","wood","wood_light","bronze","jade","stonework","timber","slate"):continue
+            bs.inputs["Roughness"].default_value=.76 if key in ("tile","rib","ridge","stone","ivory","stonework","slate") else .66
+            bs.inputs["Metallic"].default_value=.13 if key in ("jade","bronze") else .015
+            if bs.inputs.get("Specular IOR Level"):bs.inputs["Specular IOR Level"].default_value=.23
+            coord=n.new("ShaderNodeTexCoord");tex=n.new("ShaderNodeTexNoise")
+            tex.inputs["Scale"].default_value=27 if key in ("tile","rib","ridge") else 19
+            tex.inputs["Detail"].default_value=4;tex.inputs["Roughness"].default_value=.72
+            l.new(coord.outputs["Object"],tex.inputs["Vector"])
+            bump=n.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.19;bump.inputs["Distance"].default_value=.034
+            l.new(tex.outputs["Fac"],bump.inputs["Height"])
+            old=bs.inputs["Normal"]
+            if old.is_linked:l.new(old.links[0].from_socket,bump.inputs["Normal"])
+            l.new(bump.outputs["Normal"],old)
+            # Weathering is actual material, not overlaid screen tint.
+            ramp=n.new("ShaderNodeValToRGB")
+            ramp.color_ramp.elements[0].color=(.64,.67,.65,1);ramp.color_ramp.elements[1].color=(1.16,1.12,1.06,1)
+            l.new(tex.outputs["Fac"],ramp.inputs["Fac"])
+            mix=n.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.inputs[0].default_value=.50
+            color=bs.inputs["Base Color"]
+            if color.is_linked:l.new(color.links[0].from_socket,mix.inputs[1])
+            else:mix.inputs[1].default_value=color.default_value
+            l.new(ramp.outputs["Color"],mix.inputs[2]);l.new(mix.outputs[0],color)
+    receipts.append(dict(id="weathered_landmark_materials",materials=len(seen),art_only=True))
     # Retain the original source's robust evaluated-mesh sanitation, including
     # roof bevels and all authored foliage. No new runtime mesh consumer.
     g["sanitize_render_geometry"](objects)
-    return dict(realm=r,art_revision="PXT03_CLASSIC_HYBRID_WORLD",physical_activation=False,
+    return dict(realm=r,art_revision="PXT04_ENVIRONMENT_ART_REFOUNDATION",physical_activation=False,
                 mesh_objects=len(objects),vertices=sum(len(o.data.vertices) for o in objects),
                 faces=sum(len(o.data.polygons) for o in objects),features=receipts)

@@ -48,17 +48,17 @@ mix=n.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";l.new(slope.outputs["Res
 diff=n.new("ShaderNodeBsdfDiffuse");diff.inputs["Roughness"].default_value=.68;l.new(mix.outputs[0],diff.inputs["Color"])
 bump=n.new("ShaderNodeBump");bump.inputs["Distance"].default_value=.055;l.new(slope.outputs["Result"],bump.inputs["Strength"]);l.new(noise.outputs["Fac"],bump.inputs["Height"]);l.new(bump.outputs["Normal"],diff.inputs["Normal"])
 emit=n.new("ShaderNodeEmission");emit.inputs["Strength"].default_value=.75;l.new(mix.outputs[0],emit.inputs["Color"])
-shader=n.new("ShaderNodeMixShader");shader.inputs[0].default_value=.28;l.new(diff.outputs[0],shader.inputs[1]);l.new(emit.outputs[0],shader.inputs[2]);outnode=n.new("ShaderNodeOutputMaterial");l.new(shader.outputs[0],outnode.inputs["Surface"])
+shader=n.new("ShaderNodeMixShader");shader.inputs[0].default_value=.12;l.new(diff.outputs[0],shader.inputs[1]);l.new(emit.outputs[0],shader.inputs[2]);outnode=n.new("ShaderNodeOutputMaterial");l.new(shader.outputs[0],outnode.inputs["Surface"])
 # Additional original editable scene geometry, static-baked into the terrain chunks.
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import pve_premium_terrain_landmarks as landscape
 receipt=landscape.decorate(rec,data,tex.image)
-s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=24;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.04;s.cycles.max_bounces=3;s.cycles.use_denoising=False
-s.render.threads_mode="FIXED";s.render.threads=2;s.render.resolution_x=W*2;s.render.resolution_y=H*2;s.render.resolution_percentage=100
+s=bpy.context.scene;s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=28;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.035;s.cycles.max_bounces=4;s.cycles.use_denoising=False
+s.render.threads_mode="FIXED";s.render.threads=2;s.render.resolution_x=W*rec["bake_scale"];s.render.resolution_y=H*rec["bake_scale"];s.render.resolution_percentage=100
 s.render.image_settings.file_format="PNG";s.render.image_settings.color_mode="RGB";s.render.film_transparent=False
-s.view_settings.view_transform="Standard";s.view_settings.exposure=.04
-s.world=bpy.data.worlds.new("Soft sky");s.world.use_nodes=True;s.world.node_tree.nodes["Background"].inputs["Color"].default_value=(.83,.89,.93,1);s.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.43
-light=bpy.data.lights.new("Soft directional daylight","SUN");light.energy=1.85;light.angle=math.radians(10);light.color=(1,.94,.84)
+s.view_settings.view_transform="Standard";s.view_settings.exposure=.12
+s.world=bpy.data.worlds.new("Soft sky");s.world.use_nodes=True;s.world.node_tree.nodes["Background"].inputs["Color"].default_value=(.83,.89,.93,1);s.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.42
+light=bpy.data.lights.new("Soft directional daylight","SUN");light.energy=2.12;light.angle=math.radians(7);light.color=(1,.95,.86)
 lamp=bpy.data.objects.new("Soft directional daylight",light);s.collection.objects.link(lamp);lamp.rotation_euler=(-Vector((-.61,-.31,.733))).to_track_quat("-Z","Y").to_euler()
 el=math.asin(26/50);direction=Vector((math.cos(el)/math.sqrt(2),-math.cos(el)/math.sqrt(2),math.sin(el)))
 camdata=bpy.data.cameras.new("25:13 orthographic");camdata.type="ORTHO";camdata.ortho_scale=W*2/(50*math.sqrt(2));camdata.clip_end=300

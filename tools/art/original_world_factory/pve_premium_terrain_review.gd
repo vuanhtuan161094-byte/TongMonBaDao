@@ -6,6 +6,7 @@ class ArtCanvas extends Node2D:
 	var textures: Dictionary = {}
 	var shadow: Texture2D
 	var rebuilds: int = 0
+	var baked_shadows: bool = false
 	func _draw() -> void:
 		rebuilds+=1
 		draw_rect(Rect2(-36,-26,1352,772),Color("#24362f"))
@@ -15,7 +16,7 @@ class ArtCanvas extends Node2D:
 			if item["detail"]:
 				draw_texture_rect_region(textures[item["file"]],item["dest"],item["src"])
 		for item: Dictionary in props:
-			if not item["detail"]:
+			if not item["detail"] and not baked_shadows:
 				draw_texture_rect(shadow,item["shadow"],false)
 		for item: Dictionary in props:
 			if not item["detail"]:
@@ -54,6 +55,9 @@ func _run() -> void:
 		var study: Dictionary=reg["terrain_studies"][r-1]
 		assert(not study["physical_activation"])
 		assert(study["layout_kind"]=="classic_open_training_field" and float(study["open_ground_footprint_proxy"])>=.70)
+		assert(int(study["bake_scale"])==3 and int(study["material_uv_scale"])==3)
+		canvas.baked_shadows=study["shadow_mode"]=="source_alpha_directional_baked"
+		assert(canvas.baked_shadows)
 		for zoom_value in [1.0,1.8,2.4]:
 			var zoom: float=float(zoom_value)
 			canvas.position=Vector2.ZERO
@@ -84,6 +88,7 @@ func _run() -> void:
 					memory+=int(page["rgba8_bytes"])
 					atlas_pages+=1
 			assert(atlas_pages==1 and canvas.ground.size()>0)
+			assert(memory<=40*1024*1024,"art fixture texture estimate over 40 MiB")
 			for row: Dictionary in study["placements"]:
 				var a: Dictionary=assets[row["asset_id"]]
 				var entry: Dictionary=a["lod"][str(lod)]
@@ -114,7 +119,7 @@ func _run() -> void:
 			samples.sort()
 			var total: float=0.0
 			for ms in samples:total+=ms
-			results.append({"realm":r,"zoom":zoom,"mean_ms":total/120.0,"p95_ms":samples[113],"fixture_fps":120000.0/total,"samples":120,"resident_rgba8_estimate":memory,"terrain_chunks":canvas.ground.size(),"atlas_pages":atlas_pages,"cached_props":canvas.props.size(),"pan_rebuilds":canvas.rebuilds-rebuilds_before,"renderer":RenderingServer.get_video_adapter_name(),"art_only":true})
+			results.append({"realm":r,"zoom":zoom,"mean_ms":total/120.0,"p95_ms":samples[113],"fixture_fps":120000.0/total,"samples":120,"resident_rgba8_estimate":memory,"terrain_chunks":canvas.ground.size(),"atlas_pages":atlas_pages,"cached_props":canvas.props.size(),"pan_rebuilds":canvas.rebuilds-rebuilds_before,"terrain_bake_scale":3,"baked_sprite_shadows":canvas.baked_shadows,"renderer":RenderingServer.get_video_adapter_name(),"art_only":true})
 	var f:=FileAccess.open(folder+"/pxt_performance.json",FileAccess.WRITE)
 	f.store_string(JSON.stringify({"scope":"isolated baked terrain and art composition, not Web gameplay benchmark","results":results},"\t"))
 	f.close()

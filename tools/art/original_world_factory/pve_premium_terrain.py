@@ -1,8 +1,9 @@
-"""PXT03 Classic Hybrid World: level training fields, original baked scenery and reusable UWL sprites. Art only."""
+"""PXT04 environment art refoundation: original HD materials and classic open fields. Art only."""
 import argparse, hashlib, io, json, math, shutil, zipfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+import pve_premium_terrain_materials as hd
 
 W,H=1536,1024
 X0,Y0=-192,-320
@@ -157,7 +158,7 @@ def pigment(r,bed,top,path,lib):
     detail=tile[(np.arange(height)*2)%1024][:,(np.arange(width)*2)%1024,:]
     detail=(detail-detail.mean(axis=(0,1)))*1.08
     detail+=((n2-.5)*15+(n3-.5)*9)[...,None]
-    palettes=[((94,126,59),(132,136,102),(170,144,97)),((91,119,83),(139,150,137),(164,154,126)),((81,119,75),(120,138,114),(159,133,91))]
+    palettes=[((105,139,64),(133,141,106),(182,155,109)),((97,126,88),(146,151,136),(174,158,130)),((87,132,77),(129,142,111),(171,144,99))]
     grass,stone,soil=[np.array(c,dtype='float32') for c in palettes[r-1]]
     macro=.5+.5*np.sin(a*.011+np.sin(b*.014))*np.cos(b*.009+np.sin(a*.013))
     moss=smooth((.63-n1)/.39)*smooth((n2-.24)/.44)
@@ -168,7 +169,8 @@ def pigment(r,bed,top,path,lib):
     # Narrow gravel shoulders, moss islands and a less uniform worn centre.
     trail=np.clip(route*(.83+.17*n2),0,1)
     soil_color=soil+detail*.82+((n1-.5)*22+(n3-.5)*11)[...,None]
-    col=col*(1-trail[...,None])+soil_color*trail[...,None]
+    edge_mask=np.clip(trail+(n3-.5)*.25*(4*trail*(1-trail)),0,1)
+    col=col*(1-edge_mask[...,None])+soil_color*edge_mask[...,None]
     if r==2:
         # Weathered staggered slate paving, on the ground plane. Vary each
         # slab's hue and edges; no raised terrain geometry or repetitive stripe.
@@ -181,7 +183,9 @@ def pigment(r,bed,top,path,lib):
         edge=np.minimum(np.minimum(fu,1-fu),np.minimum(fv,1-fv))
         joints=1-smooth((edge-.018)/.045)
         variation=np.sin(ix*39.73+iy*19.41)*.5+np.cos(ix*13.17-iy*81.26)*.5
-        slate=np.array([148,157,140])+detail*.85+((variation*10+(n2-.5)*10)-joints*35)[...,None]
+        chips=smooth((.11-edge)/.10)*smooth((n3-.58)/.31)
+        bevel=smooth((.105-edge)/.052)*(1-joints)
+        slate=np.array([155,158,138])+detail*1.25+((variation*17+(n2-.5)*16)-joints*42-chips*24+bevel*11)[...,None]
         worn=court*(.88+.12*n1)
         col=col*(1-worn[...,None])+slate*worn[...,None]
     if r==1:
@@ -233,21 +237,7 @@ def pigment(r,bed,top,path,lib):
             dr.line((pts[0],pts[1]),fill=(80,72,49,96),width=1)
         elif rr<.4 and m<.5 and i%31==0:
             dr.ellipse((x-1.2,y-1.2,x+1.2,y+1.2),fill=(190,183,112,100))
-    if r==3:
-        # Small clustered notched lily leaves and ripple strokes painted on the actual water plane.
-        for cx,cy in [(270,290),(360,390),(525,270),(620,320)]:
-            for j in range(23):
-                x=int(cx-X0+rng.normal(0,32));y=int(cy-Y0+rng.normal(0,28))
-                if not(10<x<width-10 and 10<y<height-10) or not(-.48<h[y,x]<.39):continue
-                rad=float(rng.uniform(3.4,7.2));a=float(rng.uniform(0,math.tau));pts=[(x,y)]+[(x+rad*math.cos(a+k*math.tau/24),y+rad*math.sin(a+k*math.tau/24)) for k in range(2,23)]
-                dr.polygon(pts,fill=(58,105,52,220),outline=(96,139,66,170));dr.line((x,y,x+rad*math.cos(a+2.4),y+rad*math.sin(a+2.4)),fill=(133,160,83,110),width=1)
-                if j%6==0:
-                    for k in range(5):
-                        t=k*math.tau/5;qx=x+2*math.cos(t);qy=y+2*math.sin(t);dr.ellipse((qx-1.5,qy-1.5,qx+1.5,qy+1.5),fill=(197,151,154,218))
-        for i in range(180):
-            x=int(rng.integers(10,width-10));y=int(rng.integers(10,height-10))
-            if h[y,x]<.25:
-                l=float(rng.uniform(3,13));dr.arc((x-l,y-l*.5,x+l,y+l*.5),15,125,fill=(142,183,155,32),width=1)
+    # PXT04 has physical lotus geometry. Do not paint duplicate flat lily pads.
     return Image.alpha_composite(im,over).convert('RGB')
 
 def author_placements(r,bed,top,lib):
@@ -293,7 +283,12 @@ def author_placements(r,bed,top,lib):
     return sorted(rows,key=lambda o:(0 if o['layer']=='ground_detail' else 1,o['depth']))
 
 def author(r,out,lib):
-    out.mkdir(parents=True,exist_ok=True);bed,top,path=grid(r);img=pigment(r,bed,top,path,lib);img.save(out/'pigment.png')
+    out.mkdir(parents=True,exist_ok=True);bed,top,path=grid(r)
+    rows=author_placements(r,bed,top,lib)
+    base_pigment=pigment(r,bed,top,path,lib)
+    img,brush_counts=hd.refine(r,base_pigment,bed,top,path,rows,DESIGNS[r],SCENIC[r],lib,sample,(X0,Y0,STEP,NX,NY))
+    img.save(out/'pigment.png',compress_level=3)
+    del img,base_pigment
     np.savez_compressed(out/'relief.npz',bed=bed,top=top,path=path)
     # Portable editable geometry from the same grid consumed by Blender CI.
     with (out/'terrain.obj').open('w') as f:
@@ -310,9 +305,12 @@ def author(r,out,lib):
                 a=j*NX+i+1;b=a+1;c=a+NX;d=c+1
                 f.write(f'f {a}/{a} {c}/{c} {b}/{b}\nf {b}/{b} {c}/{c} {d}/{d}\n')
     (out/'terrain.mtl').write_text('newmtl PXT_pigment\nKa 0.20 0.20 0.20\nKd 1.0 1.0 1.0\nKs 0.02 0.02 0.02\nmap_Kd pigment.png\n')
-    rows=author_placements(r,bed,top,lib)
     rec=dict(id=f'pxt_hunt_r{r:02d}_study01',map_id=f'hunt_r{r:02d}',authority='art_study_only',physical_activation=False,source_registry_sha256=REG_SHA,projection=[25,13,K],dimensions=[W,H],grid=[X0,Y0,STEP,NX,NY],height_min=float(top.min()),height_max=float(top.max()),water_vertices=int((bed<.45).sum()) if r==3 else 0,focus=list(DESIGNS[r]['focus']),placements=rows,relief_sha256=sha((out/'relief.npz').read_bytes()),pigment_sha256=sha((out/'pigment.png').read_bytes()),mesh_sha256=sha((out/'terrain.obj').read_bytes()))
-    rec["art_revision"]="PXT03_CLASSIC_HYBRID_WORLD_R1_R3_FIX" if r in (1,3) else "PXT03_CLASSIC_HYBRID_WORLD"
+    rec["art_revision"]="PXT04_ENVIRONMENT_ART_REFOUNDATION"
+    rec["material_brush_counts"]=brush_counts
+    rec["material_uv_scale"]=hd.SCALE
+    rec["bake_scale"]=hd.SCALE
+    rec["focus"]={1:[810,380],2:[920,365],3:[735,370]}[r]
     rec["scenic_reservations"]=[dict(id=name,ground_uv=[u,v],radius=rad) for name,u,v,rad in SCENIC[r]]
     # Visual footprint proxy only: not navigation, collision or actual walkability.
     a,b=np.meshgrid(np.arange(4,W,8),np.arange(4,H,8))
@@ -372,22 +370,26 @@ def pack(lib,root,out,backend):
             b=lib.read(s[key]);assert sha(b)==s[digest];(out/s[key]).write_bytes(b)
     for r in (1,2,3):
         src=root/f'r{r:02d}';rec=json.loads((src/'placement.json').read_text());fn='terrain.png' if backend=='blender' else 'software_terrain.png'
-        im=Image.open(src/fn).convert('RGB');assert im.size==(W*2,H*2)
+        im=Image.open(src/fn).convert('RGB');scale=int(rec.get('bake_scale',2));assert im.size==(W*scale,H*scale)
         rec['renderer']=backend;rec['terrain_sha256']=sha((src/fn).read_bytes());rec['chunks']=[]
-        if backend=="blender" and rec.get("art_revision","").startswith(("PXT02","PXT03")):
+        if backend=="blender" and rec.get("art_revision","").startswith(("PXT02","PXT03","PXT04")):
             receipt=json.loads((src/"landmark_receipt.json").read_text())
             assert receipt["physical_activation"] is False and receipt["realm"]==r and receipt["mesh_objects"]>20
             assert receipt["terrain_sha256"]==rec["terrain_sha256"] and receipt["blend_sha256"]==sha((src/"terrain.blend").read_bytes())
             rec["baked_landscapes"]=receipt
+        if rec["art_revision"].startswith("PXT04"):
+            pages={p["file"]:lib.image(p["file"],p["sha256"]) for p in lib.reg["pages"] if p["realm"]==r and p["lod"]==0}
+            im=hd.sprite_shadow_bake(im,rec,lib.assets,pages)
+            rec["shadow_mode"]="source_alpha_directional_baked"
         for y in range(4):
             for x in range(6):
-                tile=im.crop((x*512,y*512,(x+1)*512,(y+1)*512))
+                n=256*scale;tile=im.crop((x*n,y*n,(x+1)*n,(y+1)*n))
                 for lod in (0,1):
                     im2=tile if lod==0 else tile.resize((256,256),Image.Resampling.LANCZOS);name=f'pxt_r{r:02d}_{x}_{y}_l{lod}.webp';im2.save(out/name,lossless=True,method=0)
                     rec['chunks'].append(dict(file=name,lod=lod,rect=[x*256,y*256,256,256],rgba8_bytes=im2.width*im2.height*4,sha256=sha((out/name).read_bytes())))
         reg['terrain_studies'].append(rec)
         # Native Godot is the only review output for Classic Hybrid. Skip redundant composites.
-        if rec.get("art_revision","").startswith("PXT03"):continue
+        if rec.get("art_revision","").startswith(("PXT03","PXT04")):continue
         pages={p['file']:lib.image(p['file'],p['sha256']) for p in lib.reg['pages'] if p['realm']==r and p['lod']==0}
         for zoom in (1,1.8,2.4):
             center=(W/2,H/2) if zoom==1 else rec['focus'];left=center[0]-640/zoom;top=center[1]-360/zoom
