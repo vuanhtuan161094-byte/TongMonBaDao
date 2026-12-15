@@ -168,11 +168,11 @@ for gi,(u,v,h) in enumerate(groves):
         height=h*hs;lean=Vector((.22*math.sin(j+gi),.24*math.cos(2*j+gi),0))
         rr=.052+.014*(j%3);segments=10
         def pos(t):return p+lean*t*t+Vector((0,0,height*t))
-        culms.tube([pos(k/segments) for k in range(segments+1)],[rr*(1-.44*k/segments) for k in range(segments+1)],"culm_green" if j%3 else "culm_gold",10)
-        for k in range(1,segments):culms.tube([pos(k/segments-.008),pos(k/segments+.008)],[rr*(1-.44*k/segments)*1.18]*2,"culm_ring",10)
+        culms.tube([pos(k/segments) for k in range(segments+1)],[rr*(1-.44*k/segments) for k in range(segments+1)],"culm green" if j%3 else "culm gold",10)
+        for k in range(1,segments):culms.tube([pos(k/segments-.008),pos(k/segments+.008)],[rr*(1-.44*k/segments)*1.18]*2,"culm ring",10)
         for q in range(3):
             a=j*2.399+q*2.1+gi*.3;t=.55+q*.16;start=pos(t);L=.53+.18*((j+q)%3);end=start+Vector((L*math.cos(a),L*math.sin(a),.14))
-            culms.tube([start,start.lerp(end,.6),end],[.014,.008,.004],"culm_ring",6)
+            culms.tube([start,start.lerp(end,.6),end],[.014,.008,.004],"culm ring",6)
             uu,vv=uv(end);leaf=instance("shrub_04",uu,vv,.95+.16*(q%2),a,end.z-.14,gi+j+q)
             leaf.scale.z*=.45
 culms.finish()
