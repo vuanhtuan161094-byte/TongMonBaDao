@@ -2443,6 +2443,10 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     var build: Control = screen.get("build_mode_panel") as Control
     if build == null or not build.is_visible_in_tree():
         return _fail("UX04 actual build mode is not visible")
+    for key in ["BuildCatalogResidence","BuildModeOpenHall","ConfirmMapConstruction","CancelMapConstruction"]:
+        var action := build.get_node_or_null(key) as Button
+        if action == null or not action.get_theme_stylebox("normal") is StyleBoxFlat or not action.clip_text:
+            return _fail("FG08 construction action still uses compressed decorative skin: "+key)
     if not await _capture(out.path_join("ux04_construction.png")):
         return false
     screen.call("_leave_build_mode",true)
@@ -2642,6 +2646,8 @@ func _capture_full_hall(out: String) -> bool:
     var back := hall.find_child("HallBackToMap",true,false) as Button
     if back == null:
         return _fail("Hall return button absent.")
+    if back.size.x < 100.0 or not back.get_global_rect().has_point(Vector2(44,40)):
+        return _fail("FG08 Hall return hitbox too narrow or moved outside physical browser target.")
     back.pressed.emit()
     await process_frame
     if screen.get_node_or_null("DaiDienScreenV1") != null:

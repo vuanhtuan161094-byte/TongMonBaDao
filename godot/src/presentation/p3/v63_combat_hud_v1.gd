@@ -54,16 +54,14 @@ func _ready() -> void:
     _gate_button = Button.new()
     _gate_button.custom_minimum_size = Vector2(104, 30)
     _gate_button.tooltip_text = "Bật hoặc tắt thử nghiệm kỹ năng chiến đấu V6.3. Kỹ năng P2 đã học vẫn tự thi triển; nút này không học kỹ năng hay tự mở khóa phát hành."
-    _gate_button.add_theme_stylebox_override("normal",UI.primary_button_skin())
-    _gate_button.add_theme_font_override("font",UI.font_face("strong"))
-    _gate_button.add_theme_stylebox_override("hover",_panel_style(Color("28534c"),Color("e1c58f")))
-    _gate_button.add_theme_color_override("font_color",Color("f0ead7"))
+    _skin_combat_action(_gate_button,false)
     _gate_button.pressed.connect(_toggle_gate)
     head.add_child(_gate_button)
     _detail_button = Button.new()
     _detail_button.text = "Chi tiết"
     _detail_button.tooltip_text = "Mở thông tin kỹ năng và trạng thái chi tiết."
-    _detail_button.custom_minimum_size = Vector2(68,28)
+    _detail_button.custom_minimum_size = Vector2(80,30)
+    _skin_combat_action(_detail_button,false)
     _detail_button.pressed.connect(_toggle_details)
     _detail_button.hide()
     head.add_child(_detail_button)
@@ -150,10 +148,8 @@ func _ready() -> void:
     column.add_child(_event)
     var archive := Button.new()
     archive.text = "Tàng Kinh Các · Kỹ năng"
-    archive.add_theme_stylebox_override("normal",UI.primary_button_skin())
-    archive.add_theme_font_override("font",UI.font_face("strong"))
-    archive.add_theme_stylebox_override("hover",_panel_style(Color("28534c"),Color("e1c58f")))
-    archive.add_theme_color_override("font_color",Color("f0ead7"))
+    _skin_combat_action(archive,true)
+    archive.tooltip_text = "Mở Tàng Kinh Các và kỹ năng của đệ tử."
     archive.custom_minimum_size = Vector2(0, 34)
     archive.pressed.connect(func() -> void: archive_requested.emit())
     column.add_child(archive)
@@ -164,6 +160,29 @@ func _ready() -> void:
     _vfx.mouse_filter = Control.MOUSE_FILTER_IGNORE
     column.add_child(_vfx)
     _render()
+
+# FG08: keep utility controls consistent with the compact roster. No
+# change to preview gate, archive commands, cooldowns or combat authority.
+func _skin_combat_action(button: Button,primary: bool) -> void:
+    var normal := _panel_style(Color("c9a763") if primary else Color("214039"),Color("a38b58") if primary else Color("58796e"))
+    var hover := _panel_style(Color("e1c58f") if primary else Color("315e51"),Color("e1c58f"))
+    var pressed := _panel_style(Color("b18d4b") if primary else Color("172d28"),Color("e1c58f"))
+    for skin in [normal,hover,pressed]:
+        skin.set_corner_radius_all(5)
+        skin.content_margin_left = 7
+        skin.content_margin_right = 7
+        skin.content_margin_top = 3
+        skin.content_margin_bottom = 3
+    button.add_theme_stylebox_override("normal",normal)
+    button.add_theme_stylebox_override("hover",hover)
+    button.add_theme_stylebox_override("pressed",pressed)
+    button.add_theme_font_override("font",UI.font_face("strong"))
+    button.add_theme_font_size_override("font_size",13)
+    var ink := Color("182b25") if primary else Color("f0ead7")
+    button.add_theme_color_override("font_color",ink)
+    button.add_theme_color_override("font_hover_color",ink)
+    button.add_theme_color_override("font_pressed_color",ink)
+    button.clip_text = true
 
 func set_compact_live(enabled: bool) -> void:
     _compact_live = enabled

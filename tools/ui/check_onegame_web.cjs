@@ -290,8 +290,19 @@ function disciplePanelDelta(a,b){
    // CI298/299: returning from the real Hall shifts the camera and
    // leaves its district dock open. Close the actual dock, then find
    // a stable, visible 7.4px marker by its cream core and dark halo.
-   await canvas.click({position:{x:72,y:43}});
-   await page.waitForTimeout(600);
+   // CI531 screenshot 06b is still the Hall: old 52px back button
+   // occupied x18..70. Click within both old and widened FG07 hitboxes.
+   await canvas.click({position:{x:44,y:40}});
+   let returned;
+   for(let i=0;i<12;i++){
+     await page.waitForTimeout(350);
+     returned=await canvas.screenshot();
+     if(delta(picked,returned)>.08)break;
+   }
+   fs.writeFileSync(path.join(out,'05b-native-hall-return.png'),returned);
+   const hallReturnChanged=delta(picked,returned);
+   result.screens.push({screen:'05b-native-hall-return',...stats(returned),changed:hallReturnChanged});
+   if(hallReturnChanged<=.08)throw Error('Hall back button did not restore visible map; actor gate not reached');
    await canvas.click({position:{x:297,y:681}});
    await page.waitForTimeout(1200);
    await canvas.click({position:{x:1242,y:151}});

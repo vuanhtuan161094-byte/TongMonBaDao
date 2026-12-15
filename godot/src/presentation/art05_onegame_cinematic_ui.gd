@@ -3857,13 +3857,34 @@ func _refresh_build_mode_panel(last_check: Dictionary = {}) -> void:
         if button == null:
             continue
         var primary: bool = str(key) == "ConfirmMapConstruction" or str(key) == "BuildCatalogResidence"
-        IMPERIAL_UI02.skin_button(button,primary)
+        # CI531: the ornamental raster button was compressed to a thin
+        # stripe through the text. Use independent icon and solid action face.
+        var normal := _art05_style(Color("d4b16a") if primary else Color("23463e"),Color("aa9262") if primary else Color("58796e"),1,7)
+        var hover := _art05_style(Color("eed29b") if primary else Color("315e51"),FG_GOLD,1,7)
+        var pressed := _art05_style(Color("b69553") if primary else Color("19372f"),FG_GOLD,1,7)
+        var disabled := _art05_style(Color("243d37"),Color("526558"),1,7)
+        for box in [normal,hover,pressed,disabled]:
+            box.content_margin_left = 10.0
+            box.content_margin_right = 10.0
+            box.content_margin_top = 3.0
+            box.content_margin_bottom = 3.0
+            box.shadow_size = 0
+        button.add_theme_stylebox_override("normal",normal)
+        button.add_theme_stylebox_override("hover",hover)
+        button.add_theme_stylebox_override("pressed",pressed)
+        button.add_theme_stylebox_override("disabled",disabled)
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
         button.add_theme_font_size_override("font_size",14)
-        button.add_theme_stylebox_override("disabled",_art05_style(Color("243d37"),Color("526558"),1,7))
+        button.add_theme_color_override("font_color",FG_DEEP if primary else FG_WHITE)
+        button.add_theme_color_override("font_hover_color",FG_DEEP if primary else FG_WHITE)
+        button.add_theme_color_override("font_pressed_color",FG_DEEP if primary else FG_WHITE)
         button.add_theme_color_override("font_disabled_color",FG_MUTE)
-        if button.tooltip_text.is_empty():
-            button.tooltip_text = button.text
+        button.clip_text = true
+        button.tooltip_text = button.text
+        if str(key) == "BuildCatalogResidence":
+            _fg05_raster_button(button,"facilities/disciple",22)
+        elif str(key) == "BuildModeOpenHall":
+            _fg05_raster_button(button,"resources/manual",20)
     if build_mode_kind == "relocate":
         build_mode_kind = ""
         if build_mode_confirm != null:
