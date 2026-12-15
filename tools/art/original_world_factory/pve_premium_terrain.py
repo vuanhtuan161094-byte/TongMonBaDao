@@ -26,6 +26,22 @@ DESIGNS={
   clusters=[(230,355,170,150,11,['reed_bed','wet_boulder','fallen_tree']),(1120,345,210,150,12,['reed_bed','wet_boulder']),(130,590,140,110,9,['reed_bed','wet_boulder']),(370,950,180,130,10,['reed_bed','wet_boulder','fallen_tree']),(1000,1010,210,155,12,['reed_bed','wet_boulder']),(1430,840,160,145,11,['reed_bed','wet_boulder'])],
   fixed=[('wet_boulder',1134,283,1.12,0),('wet_boulder',1048,261,.99,0),('wet_boulder',1098,372,.83,0),('waterside_stela',1105,680,1.04,0),('fallen_tree',451,598,1.08,0)])}
 
+# PXT02 scenic compositions. Reserved scenery is visual only, not a blocked or walkable map.
+BROOK=[(245,310,3.18),(272,371,2.55),(292,425,1.48),(320,485,.90),(356,552,.58),(382,618,.53)]
+SCENIC={
+1:[("truc_teahouse",797,534,105),("mist_brook_bridge",320,485,70),("old_bamboo_shrine",1130,445,90)],
+2:[("celestial_gate",930,525,115),("cloudwatch_spire",1070,253,95),("ancient_stair",565,711,75)],
+3:[("lotus_moon_gate",1105,680,105),("blossom_islet",745,548,67),("jade_falls",1090,300,70)]}
+# Retain exactly the same 33 original library IDs. Large scenic landmarks are baked into
+# relief instead of being piled on as repeated sprites. Keep depth objects separately.
+DESIGNS[1]["fixed"]=[q for q in DESIGNS[1]["fixed"] if q[0] not in ("ancient_stela","wooden_trail")]
+DESIGNS[2]["fixed"]=[q for q in DESIGNS[2]["fixed"] if q[0] not in ("broken_gate","stone_steps")]
+DESIGNS[3]["fixed"]=[q for q in DESIGNS[3]["fixed"] if q[0]!="waterside_stela"]
+DESIGNS[1]["focus"]=(790,438)
+DESIGNS[2]["focus"]=(925,384)
+DESIGNS[3]["focus"]=(1025,452)
+for r in (1,2,3):
+    DESIGNS[r]["clusters"]=[(x,y,rx,ry,round(n*1.22),k) for x,y,rx,ry,n,k in DESIGNS[r]["clusters"]]
 def sha(data):return hashlib.sha256(data).hexdigest()
 def dump(path,obj):path.write_text(json.dumps(obj,indent=2,ensure_ascii=False),encoding='utf8')
 def smooth(x):
@@ -61,6 +77,10 @@ def profile(r,u,v):
         # Sculpt an actual continuous descending watercourse into the relief.
         fd,fg=path_field(u,v,FALL);carve=smooth((42-fd)/31)
         height=height*(1-carve)+fg*carve
+    if r==1:
+        bd,bg=path_field(u,v,BROOK)
+        carve=smooth((39-bd)/26)
+        height=height*(1-carve)+(bg-.09)*carve
     route=smooth((d['width']*1.12-dist)/(d['width']*.73))
     if r==2:
         stair=smooth((u-435)/40)*smooth((755-u)/40)
@@ -79,8 +99,12 @@ def grid(r):
     a,b=np.meshgrid(u,v);bed,path,dist=profile(r,a,b)
     du=np.gradient(bed,STEP,axis=1);dv=np.gradient(bed,STEP,axis=0)
     slope=np.hypot(25*du,13*dv)*math.sqrt(2)
-    erosion=(noise_field(NX,NY,47,910+r)-.5)*.54+(noise_field(NX,NY,97,1210+r)-.5)*.21
-    bed+=erosion*smooth((slope-.24)/.92)*(1-path*.97)
+    # Several independent erosion wavelengths with broken ledges, not periodic stripe ridges.
+    n0=noise_field(NX,NY,24,810+r);n1=noise_field(NX,NY,61,910+r);n2=noise_field(NX,NY,111,1210+r)
+    fracture=(n0-.5)*(.92 if r==2 else .62)+(n1-.5)*.43+(n2-.5)*.18
+    edge=smooth((slope-.20)/.83)*(1-path*.97)
+    ledge=np.floor((bed+(n0-.5)*.62)/.34)*.34-bed
+    bed+=(fracture+ledge*.32)*edge
     top=np.maximum(bed,.45) if r==3 else bed
     return bed.astype('float32'),top.astype('float32'),path.astype('float32')
 
@@ -114,25 +138,36 @@ def pigment(r,bed,top,path,lib):
     rock=smooth((slope-(.43 if r==1 else .27 if r==2 else .47))/(1.05 if r<3 else .87))*(1-route*.93)
     n1=noise_field(width,height,32,2420+r);n2=noise_field(width,height,92,2650+r);n3=noise_field(width,height,250,2780+r)
     # Weathered discontinuous rock faces rather than uniform contour stripes.
-    strata=np.sin(z*4.6+(n1-.5)*6.4+(n2-.5)*2.5)
-    veins=smooth((strata-.73)/.24)*smooth((n2-.32)/.29)
+    # Discontinuous mineral seams and weathered chipped stone, driven by independent fields.
+    strata=np.sin(z*3.8+(n1-.5)*11+(n2-.5)*6)
+    veins=smooth((strata-.81)/.15)*smooth((n2-.43)/.25)*smooth((n3-.28)/.25)
     tile=np.asarray(lib.chunk(r).convert('RGB'),dtype=np.float32)
     detail=tile[(np.arange(height)*2)%1024][:,(np.arange(width)*2)%1024,:]
     detail=(detail-detail.mean(axis=(0,1)))*1.08
     detail+=((n2-.5)*15+(n3-.5)*9)[...,None]
-    palettes=[((80,108,61),(117,119,91),(149,127,86)),((76,96,76),(110,119,111),(142,139,117)),((67,94,70),(97,112,96),(127,111,81))]
+    palettes=[((87,119,54),(121,124,99),(164,139,89)),((73,103,77),(124,132,126),(153,145,116)),((71,108,68),(111,124,105),(143,121,83))]
     grass,stone,soil=[np.array(c,dtype='float32') for c in palettes[r-1]]
     macro=.5+.5*np.sin(a*.011+np.sin(b*.014))*np.cos(b*.009+np.sin(a*.013))
-    col=grass+((macro-.5)*16)[...,None]+detail
-    stone_rgb=stone+detail*.68+((n1-.5)*34+(n2-.5)*24-veins*19)[...,None]
+    moss=smooth((.63-n1)/.39)*smooth((n2-.24)/.44)
+    col=grass+((macro-.5)*24+(n2-.5)*11)[...,None]+detail
+    col=col*(1-moss[...,None]*.35)+(np.array([62,91,34])+detail*.6)*moss[...,None]*.35
+    stone_rgb=stone+detail*.94+((n1-.5)*54+(n2-.5)*39-veins*40)[...,None]
     col=col*(1-rock[...,None])+stone_rgb*rock[...,None]
-    col=col*(1-route[...,None]*.91)+(soil+detail*.62)*route[...,None]*.91
+    # Narrow gravel shoulders, moss islands and a less uniform worn centre.
+    trail=np.clip(route*(.83+.17*n2),0,1)
+    soil_color=soil+detail*.82+((n1-.5)*22+(n3-.5)*11)[...,None]
+    col=col*(1-trail[...,None])+soil_color*trail[...,None]
+    if r==1:
+        bd,bg=path_field(a,b,BROOK);wet=smooth((39-bd)/16)
+        col=col*(1-wet[...,None]*.56)+(np.array([71,88,48])+detail*.62)*wet[...,None]*.56
     if r==3:
         wet=smooth((.90-h)/.42)*smooth((h-.30)/.16)
         col=col*(1-wet[...,None]*.65)+(np.array([81,91,64])+detail*.3)*wet[...,None]*.65
         deep=smooth((.45-h)/.89)
         ripple=np.sin(a*.051+b*.016+np.sin(b*.037)*1.8)*np.sin(b*.078+np.sin(a*.026))
-        water=np.array([77,128,108])[None,None,:]*(1-deep[...,None])+np.array([36,85,79])*deep[...,None]+(ripple*3.4+(n1-.5)*8)[...,None]
+        caustic=np.exp(-np.abs(np.sin(a*.107+np.sin(b*.080)*1.8)+.52*np.sin(b*.119+np.sin(a*.058)))*5.3)
+        shallow=1-deep
+        water=np.array([89,151,125])[None,None,:]*shallow[...,None]+np.array([27,92,90])*deep[...,None]+(ripple*5.5+(n1-.5)*13+caustic*shallow*12)[...,None]
         mix=smooth((.47-h)/.055)
         col=col*(1-mix[...,None])+water*mix[...,None]
         fd,fg=path_field(a,b,FALL);flow=smooth((16-fd)/7)*smooth((b-203)/22)*smooth((484-b)/34)
@@ -143,16 +178,20 @@ def pigment(r,bed,top,path,lib):
     im=Image.fromarray(np.uint8(np.clip(col,0,255)),'RGB').convert('RGBA')
     # Actual UV pigment detail: weathered gravel, leaf litter, shoreline vegetation.
     rng=np.random.default_rng(6540+r);over=Image.new('RGBA',im.size);dr=ImageDraw.Draw(over)
-    for i in range(33000):
+    for i in range(68000):
         x=int(rng.integers(3,width-3));y=int(rng.integers(3,height-3));m=float(route[y,x]);rr=float(rock[y,x]);level=float(h[y,x])
         if r==3 and level<.47:continue
         if rng.random()>.29+.53*n2[y,x]:continue
-        l=float(rng.uniform(1.2,4.3));a1=float(rng.uniform(0,math.tau));cs,sn=math.cos(a1),math.sin(a1);w=float(rng.uniform(.45,1.45))
+        l=float(rng.uniform(1.4,5.7));a1=float(rng.uniform(0,math.tau));cs,sn=math.cos(a1),math.sin(a1);w=float(rng.uniform(.52,1.75))
         pts=[(x-l*.4*cs,y-l*.4*sn),(x-w*sn,y+w*cs),(x+l*.6*cs,y+l*.6*sn),(x+w*.5*sn,y-w*.5*cs)]
         if m>.5:color=(174,156,111,65) if i%3 else (90,78,53,64)
         elif rr>.55:color=(155,159,140,70) if i%3 else (60,74,58,74)
         else:color=(142,144,75,65) if i%4 else (34,62,27,75)
         dr.polygon(pts,fill=color)
+        if m>.47 and i%13==0:
+            dr.line((pts[0],pts[1]),fill=(80,72,49,96),width=1)
+        elif rr<.4 and m<.5 and i%31==0:
+            dr.ellipse((x-1.2,y-1.2,x+1.2,y+1.2),fill=(190,183,112,100))
     if r==3:
         # Small clustered notched lily leaves and ripple strokes painted on the actual water plane.
         for cx,cy in [(365,450),(570,605),(920,440),(1150,575)]:
@@ -178,6 +217,10 @@ def author_placements(r,bed,top,lib):
         if r==3:
             fd,_=path_field(np.array(u),np.array(v),FALL)
             if ground<.51 or fd<24:return False
+        if any(math.hypot(u-a,(v-b)*1.1)<radius for _,a,b,radius in SCENIC[r]):return False
+        if r==1:
+            bd,_=path_field(np.array(u),np.array(v),BROOK)
+            if bd<24:return False
         if not (50<u<W-50 and 45<py<H+110):return False
         # Exclude hidden bases: the ray toward camera must not hit intervening relief.
         zz=np.arange(z+.10,float(top.max())+.08,.10)
@@ -185,7 +228,7 @@ def author_placements(r,bed,top,lib):
         if not fixed:
             pd,_=path_field(np.array(u),np.array(v),d['path']);cx,cy,rx,ry,_=d['clear']
             if pd<d['width']*.68 or ((u-cx)/rx)**2+((v-cy)/ry)**2<1.24:return False
-            if any(math.hypot(u-o['ground_uv'][0],(v-o['ground_uv'][1])*1.2)<45 for o in rows):return False
+            if any(math.hypot(u-o['ground_uv'][0],(v-o['ground_uv'][1])*1.2)<38 for o in rows):return False
             if name=='fallen_tree' and sum('fallen_tree' in q['asset_id'] for q in rows)>=3:return False
         rows.append(dict(asset_id=aid,ground_uv=[round(u,3),round(v,3)],height=round(z,5),anchor=[round(u,3),round(py,3)],scale=round(s,3),layer='ground_detail' if name in ('stone_steps','wooden_trail') else 'depth_object',depth=round(v/26+z*(.52/math.sqrt(1-.52**2)),5)))
         return True
@@ -195,7 +238,7 @@ def author_placements(r,bed,top,lib):
         for _ in range(n*65):
             if count==n:break
             a=rng.random()*math.tau;rad=math.sqrt(rng.random());u=cx+rx*rad*math.cos(a);v=cy+ry*rad*math.sin(a)
-            name=str(rng.choice(kinds));count+=point(name,u,v,float(rng.uniform(.78,1.15)))
+            name=str(rng.choice(kinds));count+=point(name,u,v,float(rng.uniform(.68,1.29)))
     if r==3:
         # Shore ecology follows the geometry's waterline instead of repeated pond sprites.
         for _ in range(1100):
@@ -224,6 +267,8 @@ def author(r,out,lib):
     (out/'terrain.mtl').write_text('newmtl PXT_pigment\nKa 0.20 0.20 0.20\nKd 1.0 1.0 1.0\nKs 0.02 0.02 0.02\nmap_Kd pigment.png\n')
     rows=author_placements(r,bed,top,lib)
     rec=dict(id=f'pxt_hunt_r{r:02d}_study01',map_id=f'hunt_r{r:02d}',authority='art_study_only',physical_activation=False,source_registry_sha256=REG_SHA,projection=[25,13,K],dimensions=[W,H],grid=[X0,Y0,STEP,NX,NY],height_min=float(top.min()),height_max=float(top.max()),water_vertices=int((bed<.45).sum()) if r==3 else 0,focus=list(DESIGNS[r]['focus']),placements=rows,relief_sha256=sha((out/'relief.npz').read_bytes()),pigment_sha256=sha((out/'pigment.png').read_bytes()),mesh_sha256=sha((out/'terrain.obj').read_bytes()))
+    rec["art_revision"]="PXT02_TOTAL_PREMIUM_LANDSCAPE"
+    rec["scenic_reservations"]=[dict(id=name,ground_uv=[u,v],radius=rad) for name,u,v,rad in SCENIC[r]]
     assert len(rows)>35;dump(out/'placement.json',rec)
     print('PXT_AUTHOR',r,len(rows),'z',rec['height_min'],rec['height_max'],'water',rec['water_vertices'],flush=True)
 
@@ -271,6 +316,11 @@ def pack(lib,root,out,backend):
         src=root/f'r{r:02d}';rec=json.loads((src/'placement.json').read_text());fn='terrain.png' if backend=='blender' else 'software_terrain.png'
         im=Image.open(src/fn).convert('RGB');assert im.size==(W*2,H*2)
         rec['renderer']=backend;rec['terrain_sha256']=sha((src/fn).read_bytes());rec['chunks']=[]
+        if backend=="blender" and rec.get("art_revision","").startswith("PXT02"):
+            receipt=json.loads((src/"landmark_receipt.json").read_text())
+            assert receipt["physical_activation"] is False and receipt["realm"]==r and receipt["mesh_objects"]>20
+            assert receipt["terrain_sha256"]==rec["terrain_sha256"] and receipt["blend_sha256"]==sha((src/"terrain.blend").read_bytes())
+            rec["baked_landscapes"]=receipt
         for y in range(4):
             for x in range(6):
                 tile=im.crop((x*512,y*512,(x+1)*512,(y+1)*512))

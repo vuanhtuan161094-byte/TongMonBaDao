@@ -53,7 +53,8 @@ func _run() -> void:
 	for r in range(1,4):
 		var study: Dictionary=reg["terrain_studies"][r-1]
 		assert(not study["physical_activation"])
-		for zoom in [1.0,1.8,2.4]:
+		for zoom_value in [1.0,1.8,2.4]:
+			var zoom: float=float(zoom_value)
 			canvas.position=Vector2.ZERO
 			canvas.ground.clear()
 			canvas.props.clear()
@@ -61,14 +62,14 @@ func _run() -> void:
 			canvas.queue_redraw()
 			await process_frame
 			await RenderingServer.frame_post_draw
-			var center:=Vector2(768,512) if zoom==1.0 else Vector2(study["focus"][0],study["focus"][1])
-			var origin:=center-Vector2(640,360)/zoom
+			var center: Vector2=Vector2(768,512) if zoom==1.0 else Vector2(study["focus"][0],study["focus"][1])
+			var origin: Vector2=center-Vector2(640,360)/zoom
 			var lod: int=1 if zoom<=1.0 else 0
 			var memory: int=64*32*4
 			for chunk: Dictionary in study["chunks"]:
 				if int(chunk["lod"])!=lod:continue
 				var q: Array=chunk["rect"]
-				var dest:=Rect2((Vector2(q[0],q[1])-origin)*zoom,Vector2(q[2],q[3])*zoom)
+				var dest: Rect2=Rect2((Vector2(q[0],q[1])-origin)*zoom,Vector2(q[2],q[3])*zoom)
 				if not dest.intersects(margin):continue
 				var file: String=chunk["file"]
 				canvas.textures[file]=load_texture(file)
@@ -90,7 +91,7 @@ func _run() -> void:
 				var pt: Vector2=(Vector2(row["anchor"][0],row["anchor"][1])-origin)*zoom
 				var pivot: Array=a["pivot"]
 				var sz: Array=a["size"]
-				var rect:=Rect2(pt-Vector2(pivot[0],pivot[1])*scale_factor,Vector2(sz[0],sz[1])*scale_factor)
+				var rect: Rect2=Rect2(pt-Vector2(pivot[0],pivot[1])*scale_factor,Vector2(sz[0],sz[1])*scale_factor)
 				if not rect.intersects(margin):continue
 				var w: float=minf(46.0,float(sz[0])*.13)*zoom*float(row["scale"])
 				canvas.props.append({"file":entry["page"],"dest":rect,"src":Rect2(rr[0],rr[1],rr[2],rr[3]),"detail":row["layer"]=="ground_detail","shadow":Rect2(pt-Vector2(w,w*.34),Vector2(2*w,.68*w))})
