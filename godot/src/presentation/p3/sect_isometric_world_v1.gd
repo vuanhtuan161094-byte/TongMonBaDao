@@ -19,15 +19,25 @@ const PVE_DIRECT_PATH: Texture2D = preload("res://art/pve_direct_map/pavers.webp
 # Existing UWL/PXT07 originals are rendered by the scoped native art acceptance job.
 # Unavailable render candidates use only explicit existing art, never a fabricated pavilion.
 const PVE_DIRECT_BLENDER := {
-    "V01": ["V01",2,"570041"],
-    "V02": ["V02",2,"570042"],
-    "V03": ["V03",4,"570036"],
-    "V04": ["V04",2,"570038"],
-    "R01": ["R01",4,"570073"],
-    "R02": ["R02",4,"570073"],
-    "A01": ["A01",4,""],
+    "V01": ["V01",1,"570041"],
+    "V02": ["V02",1,"570042"],
+    "V03": ["V03",1,"570036"],
+    "V04": ["V04",1,"570038"],
+    "R01": ["R01",1,"570073"],
+    "R02": ["R02",1,"570073"],
+    "A01": ["A01",1,""],
 }
 const PVE_DIRECT_RENDER_ROOT := "res://art/pve_direct_map/blender/"
+# Hand-authored visual trail network, independent of navigation.
+const PVE_VISUAL_TRAILS := [
+    [Vector2(0,83),Vector2(19,72),Vector2(39,79),Vector2(58,72),Vector2(79,60),Vector2(96,72),Vector2(114,82),Vector2(134,72),Vector2(154,60),Vector2(173,72),Vector2(192,65)],
+    [Vector2(19,72),Vector2(12,50),Vector2(19,24),Vector2(39,34),Vector2(58,24),Vector2(78,40),Vector2(96,24)],
+    [Vector2(134,72),Vector2(123,50),Vector2(134,24),Vector2(155,15),Vector2(173,24),Vector2(182,47),Vector2(173,72)],
+    [Vector2(19,72),Vector2(32,94),Vector2(19,120),Vector2(41,131),Vector2(58,120),Vector2(67,146),Vector2(58,168),Vector2(39,157),Vector2(19,168)],
+    [Vector2(96,72),Vector2(105,97),Vector2(96,120),Vector2(87,145),Vector2(96,168),Vector2(114,154),Vector2(134,168),Vector2(154,178),Vector2(173,168)],
+    [Vector2(173,72),Vector2(183,99),Vector2(173,120),Vector2(152,108),Vector2(134,120),Vector2(142,145),Vector2(134,168)]
+]
+const PVE_VISUAL_PAVILIONS := [Vector2i(111,69),Vector2i(148,153)]
 const PVE_DIRECT_PROPS := {
     "570041": preload("res://art/pve_direct_map/bamboo_full.webp"),
     "570042": preload("res://art/pve_direct_map/bamboo_young.webp"),
@@ -707,7 +717,15 @@ static func _pve_minimap_texture(navigation: Dictionary,path_cells: Dictionary =
         for x in range(GRID.x):
             var cell := Vector2i(x,y)
             var color := Color("54794f") if int(blocked[y*GRID.x+x]) == 0 else Color("334b39")
-            if str(navigation.get("source_map","")) != PveOpenWorldTopologyV1.OPEN_FIELD_MAP:
+            if str(navigation.get("source_map","")) == PveOpenWorldTopologyV1.OPEN_FIELD_MAP:
+                var at := Vector2(cell)
+                var grass := pve_painterly_edge_alpha(at)
+                var region := _pve_visual_region(at)
+                var forest: Color = [Color("456246"),Color("586748"),Color("78935d"),Color("596d4b")][region]
+                color=Color("aa9771").lerp(forest,grass)
+                if _pve_direct_path_alpha(at)>0.35:
+                    color=Color("92947d")
+            else:
                 if absf(float(x)-pve_stream_center_x(float(y))) <= 2.5:
                     color = Color("538786")
                 if pve_bridge_at(cell):
@@ -1127,54 +1145,104 @@ func _load_verified_source_art() -> void:
 
 # Deterministic, presentation-only scattering; the R6 navigation identity,
 # spawn positions and collision remain byte-for-byte unchanged.
+# Four regional scenery treatments, with uneven borders.
+static func _pve_visual_region(cell: Vector2) -> int:
+    return (1 if cell.x>96.0+9.0*sin(cell.y*0.045) else 0)+(2 if cell.y>96.0+7.0*cos(cell.x*0.052) else 0)
+
+static func _pve_visual_camp_center(cell: Vector2) -> Vector2:
+    var column := clampi(floori(cell.x*5.0/float(GRID.x)),0,4)
+    var row := clampi(floori(cell.y*4.0/float(GRID.y)),0,3)
+    return Vector2(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0))
+
+static func _pve_visual_camp_distance(cell: Vector2) -> float:
+    return minf(cell.distance_to(_pve_visual_camp_center(cell)),cell.distance_to(Vector2(PVE_SPAWN_CELL)))
+
+static func _pve_visual_trail_distance(cell: Vector2) -> float:
+    var best := 12.0
+    for route: Array in PVE_VISUAL_TRAILS:
+        for i in range(1,route.size()):
+            var a: Vector2 = route[i-1]
+            var b: Vector2 = route[i]
+            if cell.x<minf(a.x,b.x)-best or cell.x>maxf(a.x,b.x)+best or cell.y<minf(a.y,b.y)-best or cell.y>maxf(a.y,b.y)+best:
+                continue
+            best=minf(best,cell.distance_to(Geometry2D.get_closest_point_to_segment(cell,a,b)))
+    return best
+
+static func _pve_visual_low_prop_safe(cell: Vector2) -> bool:
+    var centre := _pve_visual_camp_center(cell)
+    if _pve_visual_camp_distance(cell)<7.5:
+        return false
+    for ordinal in range(15):
+        var inner := ordinal<10
+        var angle := TAU*float(ordinal if inner else ordinal-10)/(10.0 if inner else 5.0)
+        if not inner:
+            angle+=PI/10.0
+        if cell.distance_to(centre+Vector2.from_angle(angle)*(6.0 if inner else 10.0))<2.4:
+            return false
+    return true
+
 func _pve_meadow_scenery() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     if not is_pve_open_field():
         return result
-    var centres: Array[Vector2i] = []
-    for row in range(4):
-        for column in range(5):
-            centres.append(Vector2i(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0)))
-    # Visual groups at the edge of existing clearings, never new collision or camps.
-    centres.append(PVE_SPAWN_CELL)
-    var slots: Array[Dictionary] = [
-        {"offset":Vector2i(-5,-4),"id":"V04","height":64.0},
-        {"offset":Vector2i(5,4),"id":"R01","height":69.0},
-        {"offset":Vector2i(-5,5),"id":"R01","height":60.0},
-        {"offset":Vector2i(6,-5),"id":"V04","height":68.0},
-        {"offset":Vector2i(-8,-6),"id":"V02","height":126.0},
-        {"offset":Vector2i(8,6),"id":"V01","height":188.0},
-        {"offset":Vector2i(-9,7),"id":"V01","height":175.0},
-        {"offset":Vector2i(9,-7),"id":"V02","height":140.0},
-        {"offset":Vector2i(-11,-8),"id":"R02","height":105.0},
-        {"offset":Vector2i(11,8),"id":"V03","height":195.0},
-        {"offset":Vector2i(-10,10),"id":"V04","height":76.0}
-    ]
     var occupied: Dictionary = {}
-    for index in range(centres.size()):
-        var centre: Vector2i = centres[index]
-        for slot in slots:
-            var offset: Vector2i = slot["offset"]
-            if index%2==1:
-                offset.x = -offset.x
-            if index%3==1:
-                offset.y = -offset.y
-            var cell := centre+offset
-            if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(cell) or occupied.has(cell):
+    # Regional woodland patches, never a repeated decoration ring per camp.
+    for y in range(4,GRID.y-3,5):
+        for x in range(4,GRID.x-3,5):
+            var roll := posmod(x*7919+y*104729+x*y*31,997)
+            var cell := Vector2i(x+roll%3-1,y+int(roll/3)%3-1)
+            var at := Vector2(cell)
+            var region := _pve_visual_region(at)
+            if _pve_visual_camp_distance(at)<12.8 or _pve_visual_trail_distance(at)<3.5:
                 continue
-            var nearest := INF
-            for c in centres:
-                nearest = minf(nearest,Vector2(cell-c).length())
-            var id := str(slot["id"])
-            var tall := id in ["V01","V02","V03"]
-            if nearest < (8.0 if tall else 5.0):
+            var near_landmark := false
+            for landmark: Vector2i in PVE_VISUAL_PAVILIONS:
+                if at.distance_to(Vector2(landmark))<5.5:
+                    near_landmark=true
+            if near_landmark:
+                continue
+            var grove := 0.5+0.5*sin(at.x*0.13+sin(at.y*0.075)*2.0)*cos(at.y*0.145+at.x*0.031)
+            var density: float = [0.27,0.19,0.11,0.21][region]
+            if float(roll%100)/100.0>density+grove*0.25:
+                continue
+            var id := "V01"
+            var height := 142.0+float(roll%60)
+            match region:
+                0:
+                    id="V01" if roll%4!=0 else "V02"
+                1:
+                    id="R02" if roll%3!=0 else "V02"
+                    height=102.0+float(roll%58) if id=="R02" else height
+                2:
+                    id="V02" if roll%3==0 else ("R01" if roll%3==1 else "V04")
+                    height=126.0+float(roll%32) if id=="V02" else 49.0+float(roll%30)
+                _:
+                    id="V03" if roll%5==0 else ("V01" if roll%3!=0 else "R02")
+                    height=186.0+float(roll%40) if id=="V03" else (110.0+float(roll%36) if id=="R02" else height)
+            if occupied.has(cell):
                 continue
             occupied[cell]=true
-            result.append({"id":id,"cell":cell,"height":float(slot["height"]),"scale":1.0})
-    # Two visual landmarks at the outer edge of existing camp clearings.
-    for cell in [Vector2i(10,35),Vector2i(145,155)]:
-        if not occupied.has(cell):
-            result.append({"id":"A01","cell":cell,"height":190.0,"scale":1.0})
+            result.append({"id":id,"cell":cell,"height":height,"scale":1.0})
+            var companion := cell+Vector2i(2 if roll%2==0 else -2,1 if roll%3==0 else -1)
+            if not occupied.has(companion) and _pve_visual_camp_distance(Vector2(companion))>=12.8 and _pve_visual_trail_distance(Vector2(companion))>=3.2 and Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(companion):
+                occupied[companion]=true
+                var companion_id := "V02" if region==0 and grove>0.68 else "V04"
+                result.append({"id":companion_id,"cell":companion,"height":height*0.63 if companion_id=="V02" else 55.0+float(roll%20),"scale":1.0})
+    # Low accents near combat areas, excluding the authored spawn rings.
+    for row in range(4):
+        for column in range(5):
+            var centre := _pve_visual_camp_center(Vector2((float(column)+0.5)*GRID.x/5.0,(float(row)+0.5)*GRID.y/4.0))
+            var seed := row*5+column
+            for j in range(5):
+                var angle := float(seed)*2.399+float(j)*1.35
+                var point := centre+Vector2.from_angle(angle)*(8.0+float((seed+j)%5))
+                var cell := Vector2i(roundi(point.x),roundi(point.y))
+                if occupied.has(cell) or not _pve_visual_low_prop_safe(Vector2(cell)) or _pve_visual_trail_distance(Vector2(cell))<2.8:
+                    continue
+                occupied[cell]=true
+                result.append({"id":"R01" if (seed+j)%3==0 else "V04","cell":cell,"height":42.0+float((seed+j*11)%23),"scale":1.0})
+    for cell: Vector2i in PVE_VISUAL_PAVILIONS:
+        result.append({"id":"A01","cell":cell,"height":210.0,"scale":1.0})
     return result
 
 # Weathering belongs to the ground material, not to raised props or collision.
@@ -2235,31 +2303,23 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
 # _pve_meadow_scenery are retained. Neither these weights nor the vertices
 # are navigation, camp, spawn, or collision authority.
 static func pve_painterly_edge_alpha(cell: Vector2) -> float:
-    var column := clampi(floori(cell.x*5.0/float(GRID.x)),0,4)
-    var row := clampi(floori(cell.y*4.0/float(GRID.y)),0,3)
-    var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),
-        roundi((float(row)+0.5)*GRID.y/4.0))
-    var nearest := minf(cell.distance_to(centre),cell.distance_to(Vector2(PVE_SPAWN_CELL)))
-    # Connected visual trails and irregular clearings, following the existing
-    # camp lattice. All cells, actual route finding and spawn IDs are unchanged.
-    var fringe := sin(cell.x*0.23+cell.y*0.14)*1.7+cos(cell.y*0.29-cell.x*0.11)*1.1
-    var camp_radius := 4.8+float(posmod(column*7+row*11,5))*0.45
-    var horizontal := absf(cell.y-centre.y-sin(cell.x*0.075+float(row))*2.0)
-    var vertical := absf(cell.x-centre.x-sin(cell.y*0.081+float(column))*2.0)
-    var trail := minf(horizontal,vertical)
-    var grass := smoothstep(camp_radius,camp_radius+3.5,nearest+fringe*0.65)
-    var shoulder := smoothstep(0.9,2.8,trail+fringe*0.20)
-    return grass*shoulder
+    var centre := _pve_visual_camp_center(cell)
+    var region := _pve_visual_region(cell)
+    var radii: Array[Vector2] = [Vector2(7.0,5.5),Vector2(8.5,6.0),Vector2(4.7,6.6),Vector2(7.0,8.0)]
+    var angle := float(posmod(roundi(centre.x)*7+roundi(centre.y)*11,11))*0.285
+    var local := (cell-centre).rotated(angle)/radii[region]
+    var fringe := 0.11*sin(cell.x*0.52+cell.y*0.26)+0.08*cos(cell.y*0.49-cell.x*0.22)
+    var clearing := smoothstep(0.65,1.5,local.length()+fringe)
+    if region==2:
+        clearing=lerpf(0.46,1.0,clearing)
+    return clearing*smoothstep(1.2,3.3,_pve_visual_trail_distance(cell)+fringe*2.0)
 
-# A narrow weathered path layer uses the same static mesh cache.
+# Paving is reserved for landmark courts; travel paths remain natural dirt.
 static func _pve_direct_path_alpha(cell: Vector2) -> float:
-    var column := clampi(floori(cell.x*5.0/float(GRID.x)),0,4)
-    var row := clampi(floori(cell.y*4.0/float(GRID.y)),0,3)
-    var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0))
-    var nearest := minf(cell.distance_to(centre),cell.distance_to(Vector2(PVE_SPAWN_CELL)))
-    var horizontal := absf(cell.y-centre.y-sin(cell.x*0.075+float(row))*2.0)
-    var vertical := absf(cell.x-centre.x-sin(cell.y*0.081+float(column))*2.0)
-    return 0.62*(1.0-smoothstep(0.55,1.65,minf(horizontal,vertical)))*smoothstep(6.5,9.0,nearest)
+    var near := INF
+    for landmark: Vector2i in PVE_VISUAL_PAVILIONS:
+        near=minf(near,cell.distance_to(Vector2(landmark)))
+    return 0.70*(1.0-smoothstep(2.8,6.5,near))
 
 func _pve_painterly_edge_mesh(chunk_id: Vector2i,path_layer: bool = false) -> ArrayMesh:
     var key := Vector3i(chunk_id.x,chunk_id.y,1 if path_layer else 0)
@@ -2287,7 +2347,9 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i,path_layer: bool = false) -> Ar
             var base := vertices.size()
             for i in range(4):
                 vertices.append(project(Vector2(cell)+corners[i]))
-                colors.append(Color(1.0,1.0,1.0,weights[i]))
+                var region := _pve_visual_region(Vector2(cell)+corners[i])
+                var tint: Color = [Color(0.82,0.91,0.81),Color(0.86,0.90,0.83),Color(0.94,0.96,0.87),Color(0.89,0.93,0.86)][region]
+                colors.append(Color(tint.r,tint.g,tint.b,weights[i]) if not path_layer else Color(1.0,1.0,1.0,weights[i]))
             # Original authored tile has periodic boundaries. Use the
             # existing cell-global material UVs, not a screenshot backdrop.
             uvs.append_array(master_meadow_uvs(cell))

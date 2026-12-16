@@ -365,6 +365,30 @@ func _run() -> void:
         if elapsed_ticks >= 30 and hunter_hits.size() >= 4:
             break
     var final_frame := await _capture("04_live_world_end.png")
+    # Art-only review camera: real rendered viewport after organic combat.
+    if OS.get_environment("TMB_PVE_LAYOUT_REVIEW")=="1" and world_renderer != null:
+        view.set_process(false)
+        world_renderer.camera.position=SectIsometricWorldV1.project(Vector2(95.5,95.5))
+        world_renderer.camera.zoom=Vector2.ONE*0.115
+        world_renderer.call("_update_chunks")
+        world_renderer.queue_redraw()
+        for _frame in range(3):
+            await process_frame
+            await RenderingServer.frame_post_draw
+        var overview := world_renderer.get_viewport().get_texture().get_image()
+        if overview != null:
+            overview.save_png(out.path_join("05_actual_full_map.png"))
+        var layout_views: Array[Vector2]=[Vector2(58,24),Vector2(134,24),Vector2(58,120),Vector2(134,168),Vector2(111,69)]
+        for i in range(layout_views.size()):
+            world_renderer.set_pve_camera(layout_views[i],0.55)
+            world_renderer.queue_redraw()
+            for _frame in range(2):
+                await process_frame
+                await RenderingServer.frame_post_draw
+            var frame := world_renderer.get_viewport().get_texture().get_image()
+            if frame != null:
+                frame.save_png(out.path_join("06_region_%02d.png" % i))
+
     var pvo03_pair_ready := PveASCharFrameRendererV1.pvo03_pair_ready()
     var pvo03_art_draws := PveASCharFrameRendererV1.pvo03_draw_receipts()
     var report := {

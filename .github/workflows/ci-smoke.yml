@@ -865,6 +865,40 @@ jobs:
         shell: bash
         run: bash tools/ui/stage_facility_fonts.sh
 
+      # Layout-only acceptance reuses exact prior native art. No Blender rerender.
+      - name: Restore exact CI543 single-view environment art
+        if: ${{ contains(github.event.head_commit.message, '[pve-layout]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: onegame-pve-movie-01b85e29577bd81382ec0b74dd0cd834fbadac85
+          path: ${{ runner.temp }}/pve-ci543
+          github-token: ${{ github.token }}
+          run-id: 49733625320
+      - name: Verify and stage seven existing prop sprites
+        if: ${{ contains(github.event.head_commit.message, '[pve-layout]') }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,shutil
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"pve-ci543"
+          assert (root/"source-sha.txt").read_text().strip()=="source_sha=01b85e29577bd81382ec0b74dd0cd834fbadac85"
+          src=root/"blender"; dst=pathlib.Path("godot/art/pve_direct_map/blender")
+          dst.mkdir(parents=True,exist_ok=True)
+          receipt=json.loads((src/"receipt.json").read_text())
+          rows=[r for r in receipt["props"] if r["turn"]==0]
+          assert {r["id"] for r in rows}=={"V01","V02","V03","V04","R01","R02","A01"} and len(rows)==7
+          for r in rows:
+              p=src/r["file"]
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==r["sha256"],p
+              shutil.copy2(p,dst/p.name)
+          receipt["props"]=rows
+          (dst/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          evidence=pathlib.Path("onegame-pve-evidence/blender")
+          shutil.copytree(dst,evidence,dirs_exist_ok=True)
+          shutil.copy2(src/"blender_contact.png",evidence/"blender_contact.png")
+          print("EXACT_CI543_ART_REUSE",len(rows))
+          PY
+
       # Scope this render to the owner's simple-isometric production batch only.
       - name: Restore pinned UWL R1 Blender source
         if: ${{ contains(github.event.head_commit.message, '[pve-isometric]') }}
@@ -950,6 +984,7 @@ jobs:
         shell: bash
         env:
           TMB_PVE_TWO_TEAM: ${{ contains(github.event.head_commit.message, '[pve-two-team]') && '1' || '0' }}
+          TMB_PVE_LAYOUT_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-layout]') && '1' || '0' }}
         run: |
           set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/onegame-pve-evidence"
