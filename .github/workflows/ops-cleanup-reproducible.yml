@@ -24,3 +24,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -u tools/ci/cleanup_reproducible_evidence.py
+
+# Second bounded batch: continue remaining reproducible PASS artifacts, 2026-12-16.
