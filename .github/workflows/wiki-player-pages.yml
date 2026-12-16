@@ -1,6 +1,9 @@
 name: Publish canonical One Game and Tàng Kinh Các (GitHub Pages)
 
 on:
+  push:
+    branches: [ops/durable-ci-source-migration-20261216]
+    paths: ['tools/ci/durable-web-test.trigger']
   workflow_dispatch:
     inputs:
       publish:
@@ -46,7 +49,7 @@ jobs:
           set -euo pipefail
           case "$GITHUB_REF" in
             refs/heads/integration/pve-p0-playable-ui-20261103) ;;
-            refs/heads/ops/durable-ci-source-migration-20261216) test '${{ inputs.publish }}' = 'false' ;;
+            refs/heads/ops/durable-ci-source-migration-20261216) test "${GITHUB_EVENT_NAME}" = 'push' || test '${{ inputs.publish }}' = 'false' ;;
             *) exit 1 ;;
           esac
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
