@@ -21,16 +21,49 @@ const PVE_ATLAS_LOW: Texture2D = preload("res://art/pve_direct_map/atlas/low_veg
 const PVE_ATLAS_TREES: Texture2D = preload("res://art/pve_direct_map/atlas/trees.png")
 const PVE_ATLAS_ROCKS: Texture2D = preload("res://art/pve_direct_map/atlas/rock_landmark.png")
 const PVE_ATLAS_LAYER_IDS := ["G02","G03","G05","G04","G07","G06"]
-# Hand-authored visual trail network, independent of navigation.
+# R2 landscape composition: one winding trunk, narrower regional branches.
+# Presentation only: neither trail geometry nor scenery is a navigation authority.
 const PVE_VISUAL_TRAILS := [
-    [Vector2(0,83),Vector2(19,72),Vector2(39,79),Vector2(58,72),Vector2(79,60),Vector2(96,72),Vector2(114,82),Vector2(134,72),Vector2(154,60),Vector2(173,72),Vector2(192,65)],
-    [Vector2(19,72),Vector2(12,50),Vector2(19,24),Vector2(39,34),Vector2(58,24),Vector2(78,40),Vector2(96,24)],
-    [Vector2(134,72),Vector2(123,50),Vector2(134,24),Vector2(155,15),Vector2(173,24),Vector2(182,47),Vector2(173,72)],
-    [Vector2(19,72),Vector2(32,94),Vector2(19,120),Vector2(41,131),Vector2(58,120),Vector2(67,146),Vector2(58,168),Vector2(39,157),Vector2(19,168)],
-    [Vector2(96,72),Vector2(105,97),Vector2(96,120),Vector2(87,145),Vector2(96,168),Vector2(114,154),Vector2(134,168),Vector2(154,178),Vector2(173,168)],
-    [Vector2(173,72),Vector2(183,99),Vector2(173,120),Vector2(152,108),Vector2(134,120),Vector2(142,145),Vector2(134,168)]
+    [Vector2(0,84),Vector2(15,80),Vector2(28,66),Vector2(46,60),Vector2(63,65),Vector2(80,78),Vector2(95,72),Vector2(111,69),Vector2(128,82),Vector2(146,78),Vector2(164,63),Vector2(180,67),Vector2(191,76)],
+    [Vector2(28,66),Vector2(20,52),Vector2(24,35),Vector2(17,23),Vector2(30,18),Vector2(48,25),Vector2(60,24)],
+    [Vector2(80,78),Vector2(71,58),Vector2(80,43),Vector2(92,32),Vector2(96,24)],
+    [Vector2(128,82),Vector2(119,61),Vector2(129,43),Vector2(134,24),Vector2(148,19),Vector2(167,30),Vector2(173,24)],
+    [Vector2(28,66),Vector2(32,89),Vector2(19,108),Vector2(19,120),Vector2(33,130),Vector2(55,119),Vector2(66,135),Vector2(54,153),Vector2(58,168),Vector2(38,174),Vector2(19,168)],
+    [Vector2(95,72),Vector2(101,94),Vector2(91,111),Vector2(96,120),Vector2(109,137),Vector2(99,153),Vector2(96,168)],
+    [Vector2(146,78),Vector2(157,98),Vector2(173,120),Vector2(161,132),Vector2(148,153),Vector2(134,168),Vector2(154,176),Vector2(173,168)],
+    [Vector2(109,137),Vector2(127,126),Vector2(134,120),Vector2(148,128),Vector2(161,132)]
 ]
 const PVE_VISUAL_PAVILIONS := [Vector2i(111,69),Vector2i(148,153)]
+# Authored grove/ridge/meadow/blossom masses. Each row: centre, radii,
+# local rotation, sample count, region palette. No regular placement lattice.
+const PVE_R2_MASSES := [
+    [Vector2(12,8),Vector2(12,7),0.2,25,0],
+    [Vector2(39,12),Vector2(13,9),-0.6,30,0],
+    [Vector2(77,9),Vector2(14,8),0.1,28,0],
+    [Vector2(8,47),Vector2(8,17),-0.4,30,0],
+    [Vector2(39,47),Vector2(15,13),0.4,39,0],
+    [Vector2(73,47),Vector2(13,15),0.6,37,0],
+    [Vector2(43,94),Vector2(19,12),-0.5,35,0],
+    [Vector2(79,99),Vector2(9,13),0.4,20,0],
+    [Vector2(118,9),Vector2(12,8),-0.2,25,1],
+    [Vector2(152,8),Vector2(14,7),0.2,28,1],
+    [Vector2(186,43),Vector2(7,15),0.1,25,1],
+    [Vector2(151,48),Vector2(16,14),0.7,42,1],
+    [Vector2(113,49),Vector2(8,14),-0.5,24,1],
+    [Vector2(152,95),Vector2(13,10),0.3,25,1],
+    [Vector2(8,148),Vector2(7,16),0.1,22,2],
+    [Vector2(39,147),Vector2(13,10),-0.6,22,2],
+    [Vector2(77,145),Vector2(11,13),0.4,21,2],
+    [Vector2(39,187),Vector2(17,5),0.1,24,2],
+    [Vector2(78,185),Vector2(15,6),-0.1,24,2],
+    [Vector2(114,101),Vector2(10,10),-0.3,24,3],
+    [Vector2(151,143),Vector2(12,10),0.6,27,3],
+    [Vector2(114,151),Vector2(13,11),-0.4,35,3],
+    [Vector2(183,146),Vector2(8,15),0.5,31,3],
+    [Vector2(115,185),Vector2(16,6),0.1,32,3],
+    [Vector2(154,186),Vector2(15,5),-0.1,30,3],
+    [Vector2(186,183),Vector2(5,8),0.4,18,3]
+]
 const PVE_STONE_TILE_CELLS := 8
 const PVE_STONE_DETAILS: Texture2D = preload("res://art/onegame_world_r2/pve_weathered_stone_details.svg")
 const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
@@ -1176,13 +1209,16 @@ static func _pve_visual_camp_distance(cell: Vector2) -> float:
 
 static func _pve_visual_trail_distance(cell: Vector2) -> float:
     var best := 12.0
-    for route: Array in PVE_VISUAL_TRAILS:
+    for route_index in range(PVE_VISUAL_TRAILS.size()):
+        var route: Array = PVE_VISUAL_TRAILS[route_index]
+        # Normalized clearance: main trail wider, side paths narrow and natural.
+        var width_factor := 1.0 if route_index==0 else 0.62
         for i in range(1,route.size()):
             var a: Vector2 = route[i-1]
             var b: Vector2 = route[i]
             if cell.x<minf(a.x,b.x)-best or cell.x>maxf(a.x,b.x)+best or cell.y<minf(a.y,b.y)-best or cell.y>maxf(a.y,b.y)+best:
                 continue
-            best=minf(best,cell.distance_to(Geometry2D.get_closest_point_to_segment(cell,a,b)))
+            best=minf(best,cell.distance_to(Geometry2D.get_closest_point_to_segment(cell,a,b))/width_factor)
     return best
 
 static func _pve_visual_low_prop_safe(cell: Vector2) -> bool:
@@ -1204,69 +1240,102 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
         return result
     var occupied: Dictionary={}
     var palettes: Array=[
-        ["T06","V01","T01","V02","T03","T06","T02"],
+        ["T06","V01","T01","V02","T03","T01","T02"],
         ["R08","R05","R06","R03","R02","R04","T05","V02"],
-        ["T02","L07","L02","R01","L03","L08"],
-        ["T07","T04","T05","V03","T01","T06","R07","R08"]]
-    # Woodland groups and rock ridges are larger, denser and irregular.
-    # Tall scenery never owns collision or the existing spawn registry.
-    for y in range(4,GRID.y-3,4):
-        for x in range(4,GRID.x-3,4):
-            var roll:=posmod(x*7919+y*104729+x*y*31,997)
-            var cell:=Vector2i(x+roll%3-1,y+int(roll/3)%3-1)
-            var at:=Vector2(cell)
-            var region:=_pve_visual_region(at)
-            if _pve_visual_camp_distance(at)<12.8 or _pve_visual_trail_distance(at)<3.5 or occupied.has(cell):
+        ["T02","L07","L02","R01","L03","L08","V02"],
+        ["T07","T04","T05","V03","T04","T06","R07","R08"]]
+    var under: Array=["V04","L01","L02","L03","L04","L05","L06","L07","L08"]
+    var landmarks: Array=[
+        ["A01",Vector2i(111,69),260.0],
+        ["A01",Vector2i(148,153),260.0],
+        ["A02",Vector2i(108,63),112.0],
+        ["A03",Vector2i(116,74),88.0],
+        ["A03",Vector2i(145,148),88.0],
+        ["A04",Vector2i(45,39),140.0],
+        ["A05",Vector2i(149,39),245.0]]
+    # Reserve the existing named landmarks before adding nearby foliage.
+    for row: Array in landmarks:
+        var cell: Vector2i=row[1]
+        if row[0]=="A01" or _pve_visual_camp_distance(Vector2(cell))>=12.8:
+            occupied[cell]=true
+            result.append({"id":row[0],"cell":cell,"height":row[2],"scale":1.0})
+    # Compose each regional mass independently, using a deterministic spiral
+    # with irregular angular/radial offsets instead of jittered square rows.
+    for mass_index in range(PVE_R2_MASSES.size()):
+        var mass: Array=PVE_R2_MASSES[mass_index]
+        var center: Vector2=mass[0]
+        var radii: Vector2=mass[1]
+        var rotation: float=mass[2]
+        var count: int=mass[3]
+        var region: int=mass[4]
+        var palette: Array=palettes[region]
+        for i in range(count):
+            var seed:=posmod((mass_index+1)*7919+(i+1)*104729+(mass_index+3)*(i+11)*1543,65521)
+            var angle:=float(i)*2.399963+float(mass_index)*0.83+float(seed%19)*0.025
+            var radius:=sqrt((float(i)+0.5)/float(count))*(0.88+float(seed%17)*0.015)
+            var offset: Vector2=(Vector2.from_angle(angle)*radii*radius).rotated(rotation)
+            var at:=center+offset
+            var cell:=Vector2i(roundi(at.x),roundi(at.y))
+            if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(cell) or occupied.has(cell):
                 continue
+            at=Vector2(cell)
             var near_landmark:=false
-            for landmark: Vector2i in PVE_VISUAL_PAVILIONS:
-                if at.distance_to(Vector2(landmark))<5.5:
+            for row: Array in landmarks:
+                if at.distance_to(Vector2(row[1]))<5.5:
                     near_landmark=true
-            if near_landmark:
+                    break
+            if near_landmark or _pve_visual_trail_distance(at)<3.1:
                 continue
-            var grove:=0.5+0.5*sin(at.x*0.13+sin(at.y*0.075)*2.0)*cos(at.y*0.145+at.x*0.031)
-            var density: float=[0.42,0.31,0.13,0.32][region]
-            if float(roll%100)/100.0>density+grove*0.30:
+            var low:=i%3==2 or region==2 and i%4!=0
+            if low:
+                if not _pve_visual_low_prop_safe(at):
+                    continue
+            elif _pve_visual_camp_distance(at)<14.0:
                 continue
-            var palette: Array=palettes[region]
-            var id:=str(palette[roll%palette.size()])
-            var height:=220.0+float(roll%86)
+            var id:=str(under[(seed+i)%under.size()] if low else palette[(seed+i)%palette.size()])
+            var height:=235.0+float(seed%105)
             if id.begins_with("R"):
-                height=96.0+float(roll%84)
+                height=110.0+float(seed%80)
                 if id in ["R05","R06","R08"]:
-                    height=145.0+float(roll%85)
-            elif id.begins_with("L"):
-                height=52.0+float(roll%30)
+                    height=185.0+float(seed%105)
+            elif low or id.begins_with("L"):
+                height=46.0+float(seed%45)
             if id in ["T06","T07"]:
-                height+=55.0
+                height+=45.0
+            # Broad silhouette clearance around a camp is more important than
+            # filling every gap; avoid tight stacks of large sprite anchors.
+            var close:=false
+            if not low:
+                for dy in range(-1,2):
+                    for dx in range(-1,2):
+                        if occupied.has(cell+Vector2i(dx,dy)):
+                            close=true
+            if close:
+                continue
             occupied[cell]=true
             result.append({"id":id,"cell":cell,"height":height,"scale":1.0})
-            var companion:=cell+Vector2i(2 if roll%2==0 else -2,1 if roll%3==0 else -1)
-            if not occupied.has(companion) and _pve_visual_camp_distance(Vector2(companion))>=12.8 and _pve_visual_trail_distance(Vector2(companion))>=3.2 and Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(companion):
-                occupied[companion]=true
-                var under: Array=["V04","L01","L02","L03","L04","L05","L06","L07","L08"]
-                result.append({"id":str(under[roll%under.size()]),"cell":companion,"height":60.0+float(roll%30),"scale":1.0})
-    # Keep spawn rings open while adding small foreground foliage in verified gaps.
+    # Asymmetric low-plant groups on only two edges of each combat clearing.
+    # Keep every one of the 20 existing camp centres and 300 slots unchanged.
     for row in range(4):
         for column in range(5):
             var centre:=_pve_visual_camp_center(Vector2((float(column)+0.5)*GRID.x/5.0,(float(row)+0.5)*GRID.y/4.0))
             var seed:=row*5+column
-            for j in range(10):
-                var angle:=float(seed)*2.399+float(j)*1.35
-                var point:=centre+Vector2.from_angle(angle)*(8.0+float((seed+j)%5))
+            for j in range(8):
+                var angle:=float(seed)*2.399+float(floori(float(j)/4.0))*2.45+float(j%4)*0.24
+                var point:=centre+Vector2.from_angle(angle)*(12.0+float((seed+j*3)%5))
                 var cell:=Vector2i(roundi(point.x),roundi(point.y))
-                if occupied.has(cell) or not _pve_visual_low_prop_safe(Vector2(cell)) or _pve_visual_trail_distance(Vector2(cell))<2.8:
+                if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(cell) or occupied.has(cell) or not _pve_visual_low_prop_safe(Vector2(cell)) or _pve_visual_trail_distance(Vector2(cell))<2.8:
                     continue
-                occupied[cell]=true
+                var near_landmark:=false
+                for landmark: Array in landmarks:
+                    if Vector2(cell).distance_to(Vector2(landmark[1]))<5.5:
+                        near_landmark=true
+                        break
+                if near_landmark:
+                    continue
                 var accents: Array=["R01","R04","L01","L02","L03","L05","L06","L07","V04"]
-                result.append({"id":str(accents[(seed*7+j)%accents.size()]),"cell":cell,"height":42.0+float((seed+j*11)%23),"scale":1.0})
-    for cell: Vector2i in PVE_VISUAL_PAVILIONS:
-        result.append({"id":"A01","cell":cell,"height":235.0,"scale":1.0})
-    # Noninteractive landmark scenery, off the existing monster rings.
-    for row: Array in [["A02",Vector2i(108,63),102.0],["A03",Vector2i(116,74),82.0],["A03",Vector2i(145,148),82.0],["A04",Vector2i(45,39),118.0],["A05",Vector2i(149,39),220.0]]:
-        var cell: Vector2i=row[1]
-        if _pve_visual_camp_distance(Vector2(cell))>=12.8:
-            result.append({"id":row[0],"cell":cell,"height":row[2],"scale":1.0})
+                occupied[cell]=true
+                result.append({"id":str(accents[(seed*7+j)%accents.size()]),"cell":cell,"height":42.0+float((seed+j*11)%29),"scale":1.0})
     return result
 
 # Weathering belongs to the ground material, not to raised props or collision.
@@ -2366,14 +2435,16 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
 static func pve_painterly_edge_alpha(cell: Vector2) -> float:
     var centre := _pve_visual_camp_center(cell)
     var region := _pve_visual_region(cell)
-    var radii: Array[Vector2] = [Vector2(7.0,5.5),Vector2(8.5,6.0),Vector2(4.7,6.6),Vector2(7.0,8.0)]
+    var radii: Array[Vector2] = [Vector2(10.5,8.5),Vector2(11.0,7.5),Vector2(8.0,9.0),Vector2(9.5,11.0)]
     var angle := float(posmod(roundi(centre.x)*7+roundi(centre.y)*11,11))*0.285
     var local := (cell-centre).rotated(angle)/radii[region]
-    var fringe := 0.11*sin(cell.x*0.52+cell.y*0.26)+0.08*cos(cell.y*0.49-cell.x*0.22)
-    var clearing := smoothstep(0.65,1.5,local.length()+fringe)
+    # Low-frequency asymmetric feathering, not identical dirt circles.
+    var fringe := 0.23*sin(cell.x*0.22+cell.y*0.16)+0.17*cos(cell.y*0.27-cell.x*0.18)
+    var clearing := lerpf(0.34,1.0,smoothstep(0.38,1.65,local.length()+fringe))
     if region==2:
-        clearing=lerpf(0.46,1.0,clearing)
-    return clearing*smoothstep(1.2,3.3,_pve_visual_trail_distance(cell)+fringe*2.0)
+        clearing=lerpf(0.60,1.0,clearing)
+    var path_fringe:=0.35*sin(cell.x*0.32+cell.y*0.41)+0.20*cos(cell.y*0.21-cell.x*0.17)
+    return clearing*smoothstep(0.85,3.15,_pve_visual_trail_distance(cell)+path_fringe)
 
 # Paving is reserved for landmark courts; travel paths remain natural dirt.
 static func _pve_direct_path_alpha(cell: Vector2) -> float:
