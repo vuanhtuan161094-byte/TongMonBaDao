@@ -13,21 +13,14 @@ const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_grou
 # Owner-selected neutral stone clearing; open-field PvE only.
 const PVE_STONE_CLEARING: Texture2D = preload("res://art/onegame_world_r2/pve_stone_clearing.webp")
 # Direct PvE map: existing PXT08 art, no new procedural studio or navigation.
-const PVE_DIRECT_TRAIL: Texture2D = preload("res://art/pve_direct_map/trail.webp")
-const PVE_DIRECT_MEADOW: Texture2D = preload("res://art/pve_direct_map/meadow.webp")
-const PVE_DIRECT_PATH: Texture2D = preload("res://art/pve_direct_map/pavers.webp")
-# Existing UWL/PXT07 originals are rendered by the scoped native art acceptance job.
-# Unavailable render candidates use only explicit existing art, never a fabricated pavilion.
-const PVE_DIRECT_BLENDER := {
-    "V01": ["V01",1,"570041"],
-    "V02": ["V02",1,"570042"],
-    "V03": ["V03",1,"570036"],
-    "V04": ["V04",1,"570038"],
-    "R01": ["R01",1,"570073"],
-    "R02": ["R02",1,"570073"],
-    "A01": ["A01",1,""],
-}
-const PVE_DIRECT_RENDER_ROOT := "res://art/pve_direct_map/blender/"
+# Four permanent world-art atlas pages. Original raster master and provenance
+# are retained in atlas.json; no loose scenery sprites are loaded for R6.
+const PVE_ATLAS_ROOT := "res://art/pve_direct_map/atlas/"
+const PVE_ATLAS_GROUND: Texture2D = preload("res://art/pve_direct_map/atlas/ground.webp")
+const PVE_ATLAS_LOW: Texture2D = preload("res://art/pve_direct_map/atlas/low_vegetation.png")
+const PVE_ATLAS_TREES: Texture2D = preload("res://art/pve_direct_map/atlas/trees.png")
+const PVE_ATLAS_ROCKS: Texture2D = preload("res://art/pve_direct_map/atlas/rock_landmark.png")
+const PVE_ATLAS_LAYER_IDS := ["G02","G03","G05","G04","G07","G06"]
 # Hand-authored visual trail network, independent of navigation.
 const PVE_VISUAL_TRAILS := [
     [Vector2(0,83),Vector2(19,72),Vector2(39,79),Vector2(58,72),Vector2(79,60),Vector2(96,72),Vector2(114,82),Vector2(134,72),Vector2(154,60),Vector2(173,72),Vector2(192,65)],
@@ -38,16 +31,6 @@ const PVE_VISUAL_TRAILS := [
     [Vector2(173,72),Vector2(183,99),Vector2(173,120),Vector2(152,108),Vector2(134,120),Vector2(142,145),Vector2(134,168)]
 ]
 const PVE_VISUAL_PAVILIONS := [Vector2i(111,69),Vector2i(148,153)]
-const PVE_DIRECT_PROPS := {
-    "570041": preload("res://art/pve_direct_map/bamboo_full.webp"),
-    "570042": preload("res://art/pve_direct_map/bamboo_young.webp"),
-    "570043": preload("res://art/pve_direct_map/bamboo_lean.webp"),
-    "570036": preload("res://art/pve_direct_map/plum_ancient.webp"),
-    "570037": preload("res://art/pve_direct_map/shrub.webp"),
-    "570038": preload("res://art/pve_direct_map/fern.webp"),
-    "570073": preload("res://art/pve_direct_map/moss_shelf.webp"),
-    "lantern": preload("res://art/pve_direct_map/stone_lantern.webp"),
-}
 const PVE_STONE_TILE_CELLS := 8
 const PVE_STONE_DETAILS: Texture2D = preload("res://art/onegame_world_r2/pve_weathered_stone_details.svg")
 const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
@@ -425,6 +408,12 @@ const PVE_FEEDBACK_LIFETIME := 0.95
 const PVE_CORPSE_SECONDS := 1.15
 var pve_ground_texture: Texture2D
 var pve_open_field_ground_texture: Texture2D
+var pve_world_atlas_pages: Dictionary = {}
+var pve_world_atlas_entries: Dictionary = {}
+var pve_world_atlas_textures: Dictionary = {}
+var pve_world_atlas_used: Dictionary = {}
+var pve_world_atlas_decals: Dictionary = {}
+var pve_world_atlas_mask_cache: Dictionary = {}
 var pve_ambient_mask: Texture2D
 var pve_daylight: CanvasModulate
 var pve_weather: Dictionary = {}
@@ -568,15 +557,46 @@ func _prepare_pve_ground_art() -> void:
 # PVO01: quieter existing ground artwork, with original texture as fallback.
 # This is a view-only derivative, not a new map or navigation authority.
 func _prepare_pve_open_field_ground_art() -> void:
-    pve_open_field_ground_texture = PVE_DIRECT_TRAIL
-    var image := PVE_DIRECT_TRAIL.get_image()
-    if image == null or image.is_empty():
+    pve_open_field_ground_texture=PVE_ATLAS_GROUND
+    pve_world_atlas_pages={"ground":PVE_ATLAS_GROUND,"low_vegetation":PVE_ATLAS_LOW,"trees":PVE_ATLAS_TREES,"rock_landmark":PVE_ATLAS_ROCKS}
+    var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(PVE_ATLAS_ROOT+"atlas.json"))
+    if not raw is Dictionary:
+        push_error("PVE WORLD ATLAS missing registry")
         return
-    if image.is_compressed() and image.decompress() != OK:
+    var entries: Dictionary = raw.get("entries",{})
+    var pages: Dictionary = raw.get("pages",{})
+    if entries.size()!=43 or pages.size()!=4:
+        push_error("PVE WORLD ATLAS invalid page or region count")
         return
-    image.convert(Image.FORMAT_RGBA8)
-    image.adjust_bcs(1.0,0.93,0.90)
-    pve_open_field_ground_texture = ImageTexture.create_from_image(image)
+    for id in entries:
+        var row: Dictionary=entries[id]
+        var page: Texture2D=pve_world_atlas_pages.get(str(row["page"])) as Texture2D
+        var bounds: Array=row["rect"]
+        var rect:=Rect2(Vector2(float(bounds[0]),float(bounds[1])),Vector2(float(bounds[2]),float(bounds[3])))
+        if page==null or not Rect2(Vector2.ZERO,page.get_size()).encloses(rect):
+            push_error("PVE WORLD ATLAS invalid rect "+str(id))
+            return
+        var tex:=AtlasTexture.new()
+        tex.atlas=page
+        tex.region=rect
+        tex.filter_clip=true
+        pve_world_atlas_textures[str(id)]=tex
+    pve_world_atlas_entries=entries
+    print("PVE_WORLD_ATLAS_READY pages=4 regions=",entries.size())
+
+func _pve_atlas_uvs(id: String, coordinates: PackedVector2Array) -> PackedVector2Array:
+    if not pve_world_atlas_entries.has(id):
+        return coordinates
+    var bounds: Array=pve_world_atlas_entries[id]["rect"]
+    var origin:=Vector2(float(bounds[0]),float(bounds[1]))
+    var extent:=Vector2(float(bounds[2]),float(bounds[3]))
+    var result:=PackedVector2Array()
+    for uv in coordinates:
+        result.append((origin+uv*extent)/PVE_ATLAS_GROUND.get_size())
+    return result
+
+func pve_world_atlas_receipt() -> Dictionary:
+    return {"pages":pve_world_atlas_pages.size(),"regions":pve_world_atlas_entries.size(),"drawn_ids":pve_world_atlas_used.keys()}
 
 static func pve_stream_center_x(y: float) -> float:
     return 97.0+sin(y*0.052)*17.0+sin(y*0.117)*5.0
@@ -1004,23 +1024,19 @@ func _load_verified_source_art() -> void:
         if not pve_landscape and art_id in ["570073","570144","570399","570397"]:
             art_id = str(PVE_TREE_ASSETS[posmod(tile.x+tile.y,PVE_TREE_ASSETS.size())])
         var rel := "env01_assets/vegetation/%s.png" % art_id
-        var vegetation := source_art.texture_for(rel)
-        var direct_anchor := 0.94
+        var vegetation: Texture2D=null
+        var direct_anchor:=Vector2(0.5,0.94)
+        var atlas_height:=0.0
         if pve_landscape and is_pve_open_field():
-            if PVE_DIRECT_BLENDER.has(art_id):
-                var spec: Array = PVE_DIRECT_BLENDER[art_id]
-                var turn := posmod(tile.x*7+tile.y*11,int(spec[1]))
-                var path := PVE_DIRECT_RENDER_ROOT+"%s_r%d.png" % [str(spec[0]),turn]
-                if ResourceLoader.exists(path):
-                    vegetation = load(path) as Texture2D
-                    direct_anchor = 0.70
-                    rel = path
-                else:
-                    vegetation = PVE_DIRECT_PROPS.get(str(spec[2])) as Texture2D
-                    rel = "pve_direct/"+str(spec[2])
-            else:
-                vegetation = PVE_DIRECT_PROPS.get(art_id) as Texture2D
-                rel = "pve_direct/"+art_id
+            vegetation=pve_world_atlas_textures.get(art_id) as Texture2D
+            if vegetation!=null:
+                var entry: Dictionary=pve_world_atlas_entries[art_id]
+                var pivot: Array=entry["anchor"]
+                direct_anchor=Vector2(float(pivot[0]),float(pivot[1]))
+                atlas_height=float(entry["visible_height"])
+                rel="pve_atlas/"+art_id
+        else:
+            vegetation=source_art.texture_for(rel)
         if pve_landscape and not is_pve_open_field():
             # The topology's density roll was also used as a species roll,
             # making every accepted prop a normal tree. Keep the exact saved
@@ -1048,8 +1064,9 @@ func _load_verified_source_art() -> void:
             (decoration_items_by_chunk[chunk] as Array).append({
                 "world":project(Vector2(tile)+(Vector2(0.5,0.5) if pve_landscape else Vector2.ZERO)),
                 "texture":vegetation,
-                "scale":float(item.get("height",64.0))/maxf(1.0,float(vegetation.get_height())) if pve_landscape else minf(0.35,float(item["scale"])*0.82),
+                "scale":float(item.get("height",64.0))/maxf(1.0,atlas_height if atlas_height>0.0 else float(vegetation.get_height())) if pve_landscape else minf(0.35,float(item["scale"])*0.82),
                 "direct_anchor":direct_anchor,
+                "atlas_visible_height":atlas_height,
                 "direct_kind":art_id,
                 "cell":tile
             })
@@ -1182,67 +1199,74 @@ static func _pve_visual_low_prop_safe(cell: Vector2) -> bool:
     return true
 
 func _pve_meadow_scenery() -> Array[Dictionary]:
-    var result: Array[Dictionary] = []
+    var result: Array[Dictionary]=[]
     if not is_pve_open_field():
         return result
-    var occupied: Dictionary = {}
-    # Regional woodland patches, never a repeated decoration ring per camp.
-    for y in range(4,GRID.y-3,5):
-        for x in range(4,GRID.x-3,5):
-            var roll := posmod(x*7919+y*104729+x*y*31,997)
-            var cell := Vector2i(x+roll%3-1,y+int(roll/3)%3-1)
-            var at := Vector2(cell)
-            var region := _pve_visual_region(at)
-            if _pve_visual_camp_distance(at)<12.8 or _pve_visual_trail_distance(at)<3.5:
+    var occupied: Dictionary={}
+    var palettes: Array=[
+        ["T06","V01","T01","V02","T03","T06","T02"],
+        ["R08","R05","R06","R03","R02","R04","T05","V02"],
+        ["T02","L07","L02","R01","L03","L08"],
+        ["T07","T04","T05","V03","T01","T06","R07","R08"]]
+    # Woodland groups and rock ridges are larger, denser and irregular.
+    # Tall scenery never owns collision or the existing spawn registry.
+    for y in range(4,GRID.y-3,4):
+        for x in range(4,GRID.x-3,4):
+            var roll:=posmod(x*7919+y*104729+x*y*31,997)
+            var cell:=Vector2i(x+roll%3-1,y+int(roll/3)%3-1)
+            var at:=Vector2(cell)
+            var region:=_pve_visual_region(at)
+            if _pve_visual_camp_distance(at)<12.8 or _pve_visual_trail_distance(at)<3.5 or occupied.has(cell):
                 continue
-            var near_landmark := false
+            var near_landmark:=false
             for landmark: Vector2i in PVE_VISUAL_PAVILIONS:
                 if at.distance_to(Vector2(landmark))<5.5:
                     near_landmark=true
             if near_landmark:
                 continue
-            var grove := 0.5+0.5*sin(at.x*0.13+sin(at.y*0.075)*2.0)*cos(at.y*0.145+at.x*0.031)
-            var density: float = [0.27,0.19,0.11,0.21][region]
-            if float(roll%100)/100.0>density+grove*0.25:
+            var grove:=0.5+0.5*sin(at.x*0.13+sin(at.y*0.075)*2.0)*cos(at.y*0.145+at.x*0.031)
+            var density: float=[0.42,0.31,0.13,0.32][region]
+            if float(roll%100)/100.0>density+grove*0.30:
                 continue
-            var id := "V01"
-            var height := 142.0+float(roll%60)
-            match region:
-                0:
-                    id="V01" if roll%4!=0 else "V02"
-                1:
-                    id="R02" if roll%3!=0 else "V02"
-                    height=102.0+float(roll%58) if id=="R02" else height
-                2:
-                    id="V02" if roll%3==0 else ("R01" if roll%3==1 else "V04")
-                    height=126.0+float(roll%32) if id=="V02" else 49.0+float(roll%30)
-                _:
-                    id="V03" if roll%5==0 else ("V01" if roll%3!=0 else "R02")
-                    height=186.0+float(roll%40) if id=="V03" else (110.0+float(roll%36) if id=="R02" else height)
-            if occupied.has(cell):
-                continue
+            var palette: Array=palettes[region]
+            var id:=str(palette[roll%palette.size()])
+            var height:=220.0+float(roll%86)
+            if id.begins_with("R"):
+                height=96.0+float(roll%84)
+                if id in ["R05","R06","R08"]:
+                    height=145.0+float(roll%85)
+            elif id.begins_with("L"):
+                height=52.0+float(roll%30)
+            if id in ["T06","T07"]:
+                height+=55.0
             occupied[cell]=true
             result.append({"id":id,"cell":cell,"height":height,"scale":1.0})
-            var companion := cell+Vector2i(2 if roll%2==0 else -2,1 if roll%3==0 else -1)
+            var companion:=cell+Vector2i(2 if roll%2==0 else -2,1 if roll%3==0 else -1)
             if not occupied.has(companion) and _pve_visual_camp_distance(Vector2(companion))>=12.8 and _pve_visual_trail_distance(Vector2(companion))>=3.2 and Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(companion):
                 occupied[companion]=true
-                var companion_id := "V02" if region==0 and grove>0.68 else "V04"
-                result.append({"id":companion_id,"cell":companion,"height":height*0.63 if companion_id=="V02" else 55.0+float(roll%20),"scale":1.0})
-    # Low accents near combat areas, excluding the authored spawn rings.
+                var under: Array=["V04","L01","L02","L03","L04","L05","L06","L07","L08"]
+                result.append({"id":str(under[roll%under.size()]),"cell":companion,"height":60.0+float(roll%30),"scale":1.0})
+    # Keep spawn rings open while adding small foreground foliage in verified gaps.
     for row in range(4):
         for column in range(5):
-            var centre := _pve_visual_camp_center(Vector2((float(column)+0.5)*GRID.x/5.0,(float(row)+0.5)*GRID.y/4.0))
-            var seed := row*5+column
-            for j in range(5):
-                var angle := float(seed)*2.399+float(j)*1.35
-                var point := centre+Vector2.from_angle(angle)*(8.0+float((seed+j)%5))
-                var cell := Vector2i(roundi(point.x),roundi(point.y))
+            var centre:=_pve_visual_camp_center(Vector2((float(column)+0.5)*GRID.x/5.0,(float(row)+0.5)*GRID.y/4.0))
+            var seed:=row*5+column
+            for j in range(10):
+                var angle:=float(seed)*2.399+float(j)*1.35
+                var point:=centre+Vector2.from_angle(angle)*(8.0+float((seed+j)%5))
+                var cell:=Vector2i(roundi(point.x),roundi(point.y))
                 if occupied.has(cell) or not _pve_visual_low_prop_safe(Vector2(cell)) or _pve_visual_trail_distance(Vector2(cell))<2.8:
                     continue
                 occupied[cell]=true
-                result.append({"id":"R01" if (seed+j)%3==0 else "V04","cell":cell,"height":42.0+float((seed+j*11)%23),"scale":1.0})
+                var accents: Array=["R01","R04","L01","L02","L03","L05","L06","L07","V04"]
+                result.append({"id":str(accents[(seed*7+j)%accents.size()]),"cell":cell,"height":42.0+float((seed+j*11)%23),"scale":1.0})
     for cell: Vector2i in PVE_VISUAL_PAVILIONS:
-        result.append({"id":"A01","cell":cell,"height":210.0,"scale":1.0})
+        result.append({"id":"A01","cell":cell,"height":235.0,"scale":1.0})
+    # Noninteractive landmark scenery, off the existing monster rings.
+    for row: Array in [["A02",Vector2i(108,63),102.0],["A03",Vector2i(116,74),82.0],["A03",Vector2i(145,148),82.0],["A04",Vector2i(45,39),118.0],["A05",Vector2i(149,39),220.0]]:
+        var cell: Vector2i=row[1]
+        if _pve_visual_camp_distance(Vector2(cell))>=12.8:
+            result.append({"id":row[0],"cell":cell,"height":row[2],"scale":1.0})
     return result
 
 # Weathering belongs to the ground material, not to raised props or collision.
@@ -1275,6 +1299,43 @@ func _draw_pve_stone_details() -> void:
                     alpha *= 0.86
                 var region := Rect2(float(variant)*160.0,0,160,80)
                 draw_texture_rect_region(PVE_STONE_DETAILS,Rect2(at-extent*0.5,extent),region,Color(1,1,1,alpha))
+
+# Ground decals are independent regions of the ground page, beneath actors.
+# Sparse deterministic placement is cached per visible chunk.
+func _draw_pve_atlas_decals() -> void:
+    if pve_world_atlas_entries.is_empty():
+        return
+    for chunk: Vector2i in active_chunks:
+        if not pve_world_atlas_decals.has(chunk):
+            var decals: Array[Dictionary]=[]
+            var origin:=chunk*CHUNK
+            for dy in range(1,CHUNK,3):
+                for dx in range(1,CHUNK,3):
+                    var cell:=origin+Vector2i(dx,dy)
+                    if not Rect2i(Vector2i.ZERO,GRID).has_point(cell):
+                        continue
+                    var seed:=posmod(cell.x*7919+cell.y*104729+cell.x*cell.y*1543,997)
+                    if seed%100>=56:
+                        continue
+                    var at:=Vector2(cell)+Vector2(float(seed%17)/17.0,float(seed%11)/11.0)
+                    var grass:=pve_painterly_edge_alpha(at)
+                    var id: String=["D01","D02","D03","D04"][seed%4]
+                    if grass>0.65 and seed%2==0:
+                        id="D03"
+                    elif grass<0.25 and seed%2==0:
+                        id="D04"
+                    var tex: Texture2D=pve_world_atlas_textures[id]
+                    var width:=64.0+float(seed%76)
+                    var extent:=tex.get_size()*(width/maxf(1.0,tex.get_width()))
+                    var pos:=project(at)
+                    decals.append({"id":id,"texture":tex,"rect":Rect2(pos-extent*0.5,extent)})
+            pve_world_atlas_decals[chunk]=decals
+        for row: Dictionary in pve_world_atlas_decals[chunk]:
+            var rect: Rect2=row["rect"]
+            if _visible_world(rect.get_center()):
+                var tex: Texture2D=row["texture"]
+                draw_texture_rect(tex,rect,false,Color(1,1,1,0.78))
+                pve_world_atlas_used[str(row["id"])]=true
 
 func _draw_pve_ground_atmosphere() -> void:
     if not is_pve_open_field() or pve_ambient_mask == null or camera == null:
@@ -2259,7 +2320,7 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
                 # mutable CanvasItem repeat state, no clamping to edge color.
                 var uv0 := Vector2(posmod(ix,PVE_STONE_TILE_CELLS),posmod(iy,PVE_STONE_TILE_CELLS))/float(PVE_STONE_TILE_CELLS)
                 var step_uv := 1.0/float(PVE_STONE_TILE_CELLS)
-                uvs.append_array(PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)]))
+                uvs.append_array(_pve_atlas_uvs("G01",PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])))
             else:
                 for corner in [Vector2(0,-HALF_H),Vector2(HALF_W,0),Vector2(0,HALF_H),Vector2(-HALF_W,0)]:
                     var point: Vector2 = center+corner-texture_center
@@ -2321,8 +2382,25 @@ static func _pve_direct_path_alpha(cell: Vector2) -> float:
         near=minf(near,cell.distance_to(Vector2(landmark)))
     return 0.70*(1.0-smoothstep(2.8,6.5,near))
 
-func _pve_painterly_edge_mesh(chunk_id: Vector2i,path_layer: bool = false) -> ArrayMesh:
-    var key := Vector3i(chunk_id.x,chunk_id.y,1 if path_layer else 0)
+# Reuse one ground-mask sample per half-grid vertex across the existing
+# cached draw layers. All materials share the same actual atlas page.
+func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
+    var key:=Vector2i(roundi(point.x*2.0),roundi(point.y*2.0))
+    if pve_world_atlas_mask_cache.has(key):
+        return pve_world_atlas_mask_cache[key]
+    var grass:=pve_painterly_edge_alpha(point)
+    var paving:=_pve_direct_path_alpha(point)
+    var woodland:=0.5+0.5*sin(point.x*0.075+sin(point.y*0.11)*1.6)*cos(point.y*0.087)
+    var north:=1.0-smoothstep(81.0,107.0,point.y)
+    var east:=smoothstep(85.0,112.0,point.x)
+    var forest:=clampf(north*0.65+east*(1.0-north)*0.62,0.0,1.0)
+    var weights:=PackedFloat32Array([grass,paving,grass*forest*0.57,grass*forest*smoothstep(0.36,0.83,woodland)*0.84,grass*forest*(1.0-woodland)*0.52,grass*(1.0-grass)*0.85])
+    pve_world_atlas_mask_cache[key]=weights
+    return weights
+
+func _pve_painterly_edge_mesh(chunk_id: Vector2i,layer: int=0) -> ArrayMesh:
+    var key:=Vector3i(chunk_id.x,chunk_id.y,layer)
+    var path_layer:=layer==1
     if pve_painterly_edge_meshes.has(key):
         return pve_painterly_edge_meshes[key] as ArrayMesh
     var mesh := ArrayMesh.new()
@@ -2339,7 +2417,7 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i,path_layer: bool = false) -> Ar
             var weights := PackedFloat32Array()
             var maximum := 0.0
             for corner in corners:
-                var weight := _pve_direct_path_alpha(Vector2(cell)+corner) if path_layer else pve_painterly_edge_alpha(Vector2(cell)+corner)
+                var weight: float=_pve_atlas_ground_weights(Vector2(cell)+corner)[layer]
                 weights.append(weight)
                 maximum = maxf(maximum,weight)
             if maximum <= 0.001:
@@ -2352,7 +2430,7 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i,path_layer: bool = false) -> Ar
                 colors.append(Color(tint.r,tint.g,tint.b,weights[i]) if not path_layer else Color(1.0,1.0,1.0,weights[i]))
             # Original authored tile has periodic boundaries. Use the
             # existing cell-global material UVs, not a screenshot backdrop.
-            uvs.append_array(master_meadow_uvs(cell))
+            uvs.append_array(_pve_atlas_uvs(str(PVE_ATLAS_LAYER_IDS[layer]),master_meadow_uvs(cell)))
             indices.append_array(PackedInt32Array([base,base+1,base+2,base,base+2,base+3]))
     if not vertices.is_empty():
         var arrays := []
@@ -2801,15 +2879,15 @@ func _draw() -> void:
             ground = master_art.material_texture("meadow")
         draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
     if stone_field:
-        # Two authored 2D ground materials; no new shader, generation or cache.
-        # Actual combat, weather, depth merge and camera remain unchanged.
+        # All seven ground materials are regions of the same atlas texture.
+        pve_world_atlas_used["G01"]=true
         for chunk_id in active_chunks:
-            var painted_edge := _pve_painterly_edge_mesh(chunk_id)
-            if painted_edge.get_surface_count() > 0:
-                draw_mesh(painted_edge,PVE_DIRECT_MEADOW)
-            var path_mesh := _pve_painterly_edge_mesh(chunk_id,true)
-            if path_mesh.get_surface_count() > 0:
-                draw_mesh(path_mesh,PVE_DIRECT_PATH)
+            for layer in [0,2,3,4,5,1]:
+                var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                if mesh.get_surface_count()>0:
+                    pve_world_atlas_used[str(PVE_ATLAS_LAYER_IDS[layer])]=true
+                    draw_mesh(mesh,PVE_ATLAS_GROUND)
+        _draw_pve_atlas_decals()
     if _master_active():
         _draw_master_roads()
         _draw_sect_estate_border()
@@ -2994,12 +3072,13 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
         var tex: Texture2D = item["texture"]
         var scaled := tex.get_size()*float(item["scale"])
         var place: Vector2 = item["world"]
-        var art_rect := Rect2(place-Vector2(scaled.x*0.5,scaled.y*float(item.get("direct_anchor",0.94))),scaled) if is_pve_open_field() else Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
+        var pivot: Vector2=item.get("direct_anchor",Vector2(0.5,0.94))
+        var art_rect := Rect2(place-scaled*pivot,scaled) if is_pve_open_field() else Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
         var opacity := 1.0
         if is_pve_open_field():
-            # Low-amplitude lean keeps roots fixed; source art remains intact.
-            var sway := sin(pve_clock*1.3+place.x*0.019+place.y*0.013)*0.012 if str(item.get("direct_kind","")) in ["V01","V02","V03","V04"] else 0.0
-            draw_set_transform(place, sway)
+            # Single authored orientation for every organic atlas sprite.
+            pve_world_atlas_used[str(item.get("direct_kind",""))]=true
+            draw_set_transform(place)
             art_rect.position -= place
         # Fade only foreground props that would obscure a living combatant.
         # Picking and collision stay at the original authoritative foot point.

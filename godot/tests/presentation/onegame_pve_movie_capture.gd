@@ -389,6 +389,16 @@ func _run() -> void:
             if frame != null:
                 frame.save_png(out.path_join("06_region_%02d.png" % i))
 
+    if OS.get_environment("TMB_PVE_ATLAS_REVIEW")=="1" and world_renderer!=null:
+        var atlas_receipt:=world_renderer.pve_world_atlas_receipt()
+        var file_atlas:=FileAccess.open(out.path_join("world_atlas_receipt.json"),FileAccess.WRITE)
+        if file_atlas!=null:
+            file_atlas.store_string(JSON.stringify(atlas_receipt,"  "))
+            file_atlas.close()
+        print("PVE_WORLD_ATLAS_CAPTURE "+JSON.stringify(atlas_receipt))
+        if int(atlas_receipt["pages"])!=4 or int(atlas_receipt["regions"])!=43 or (atlas_receipt["drawn_ids"] as Array).size()<15:
+            _fail("World atlas was not actually consumed")
+            return
     var pvo03_pair_ready := PveASCharFrameRendererV1.pvo03_pair_ready()
     var pvo03_art_draws := PveASCharFrameRendererV1.pvo03_draw_receipts()
     var report := {

@@ -984,7 +984,8 @@ jobs:
         shell: bash
         env:
           TMB_PVE_TWO_TEAM: ${{ contains(github.event.head_commit.message, '[pve-two-team]') && '1' || '0' }}
-          TMB_PVE_LAYOUT_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-layout]') && '1' || '0' }}
+          TMB_PVE_LAYOUT_REVIEW: ${{ (contains(github.event.head_commit.message, '[pve-layout]') || contains(github.event.head_commit.message, '[pve-atlas]')) && '1' || '0' }}
+          TMB_PVE_ATLAS_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-atlas]') && '1' || '0' }}
         run: |
           set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/onegame-pve-evidence"

@@ -1,0 +1,1163 @@
+{
+  "schema": "tmb.pve.world_atlas.v1",
+  "source_sha": "13fc3772e83a1fbb66f4530399e1f0266adf020b",
+  "projection": [
+    50,
+    26
+  ],
+  "camera_elevation": 31.332251497594267,
+  "camera_azimuth": 45,
+  "pages": {
+    "ground": {
+      "file": "ground.webp",
+      "size": [
+        1983,
+        1560
+      ],
+      "sha256": "78c71d924f54c1c2a42775daee40d500d46fa7113aef2bb7305db0dc7e43ed2a",
+      "count": 11,
+      "master_png_sha256": "c7bd53755c7233edf008bf0a0d6e5dbb212776564e283d056e2730689f9533ff",
+      "encoding": "lossless WebP, exact RGBA match to PNG master"
+    },
+    "low_vegetation": {
+      "file": "low_vegetation.png",
+      "size": [
+        1903,
+        453
+      ],
+      "sha256": "4742009a2b4cbdc8b90049e2b642adbe4e4fedb1c51b06c18f9c510fbc84169f",
+      "count": 9
+    },
+    "trees": {
+      "file": "trees.png",
+      "size": [
+        1900,
+        812
+      ],
+      "sha256": "8a00a5fe7ef54e0a4586920cb8bdde30d07f89e6b9e418063cd0bf7e1a381cb0",
+      "count": 10
+    },
+    "rock_landmark": {
+      "file": "rock_landmark.png",
+      "size": [
+        1973,
+        739
+      ],
+      "sha256": "b1baf655f4952715749dc3fd7b0ae76e31f9ee76d17130251b3c064bcfb031b8",
+      "count": 13
+    }
+  },
+  "entries": {
+    "G01": {
+      "page": "ground",
+      "rect": [
+        4,
+        4,
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 512,
+      "kind": "tile",
+      "source": {
+        "type": "PXT08",
+        "id": "trail",
+        "sha256": "ee0b72f01543fce4ed9f918b067898d5dab83062cec57bec68130bd7ba8ee131"
+      },
+      "rgba_sha256": "2462ea3c38e9f6402558445d9d5ba12f76c4599029686e0a918ec8e6f31c1e3c"
+    },
+    "G02": {
+      "page": "ground",
+      "rect": [
+        524,
+        4,
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 512,
+      "kind": "tile",
+      "source": {
+        "type": "PXT08",
+        "id": "meadow",
+        "sha256": "6bbf0091e77f7e85c7db5734f12c624a2bbf01a059ca57e3efe03c4d040b0165"
+      },
+      "rgba_sha256": "10de400843a31c6b61f49f117b312896f7a256045062e7c71fd6ed71b9a2e91c"
+    },
+    "G03": {
+      "page": "ground",
+      "rect": [
+        1044,
+        4,
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 512,
+      "kind": "tile",
+      "source": {
+        "type": "PXT08",
+        "id": "pavers",
+        "sha256": "9980ff6e5bf24dacee1045f998d56fa49009844b43f6a3eea868a011d4e0311c"
+      },
+      "rgba_sha256": "d69afb520d358076685c36cc8b34ac05ad9de6905f0f3c75ca0bdc19e2eb2407"
+    },
+    "G04": {
+      "page": "ground",
+      "rect": [
+        4,
+        524,
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 512,
+      "kind": "tile",
+      "source": {
+        "type": "PXT08",
+        "id": "forest",
+        "sha256": "2d559bc9e43181198a636a996f00a0d20fabb9716c0d42c5d4f1cbc4bafdfde9"
+      },
+      "rgba_sha256": "2e92d103920986a27a393743844f778ca831605302dc007f98ecbd869b1a7eb2"
+    },
+    "G05": {
+      "page": "ground",
+      "rect": [
+        524,
+        524,
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 512,
+      "kind": "tile",
+      "source": {
+        "type": "derived_material",
+        "sources": [
+          "G02",
+          "G04"
+        ],
+        "blend": 0.58
+      },
+      "rgba_sha256": "65061a7dd8202b0a20d92715185d42825ab7fbf04c3c57f332cb2f266d93abe1"
+    },
+    "G06": {
+      "page": "ground",
+      "rect": [
+        1044,
+        524,
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 512,
+      "kind": "tile",
+      "source": {
+        "type": "derived_material",
+        "sources": [
+          "G01",
+          "G02"
+        ],
+        "blend": 0.28
+      },
+      "rgba_sha256": "73f50320ef397076c97f374b80b9188353410df479b5b48aaef22910e4f4c852"
+    },
+    "G07": {
+      "page": "ground",
+      "rect": [
+        4,
+        1044,
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 512,
+      "kind": "tile",
+      "source": {
+        "type": "derived_material",
+        "sources": [
+          "G04",
+          "G01"
+        ],
+        "blend": 0.32
+      },
+      "rgba_sha256": "a04367cd2dfdcdc0f2a717b6fdab9f3520abb145d28cb98b4071555d806b1de3"
+    },
+    "D01": {
+      "page": "ground",
+      "rect": [
+        524,
+        1044,
+        351,
+        300
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 296,
+      "kind": "decal",
+      "source": {
+        "type": "original_G05_decal_sheet",
+        "sha256": "5597dece2f33e657ed87de7aaa315cda6fd9d42e29e5d3d39ad933e5c33df39e",
+        "quadrant": 0
+      },
+      "rgba_sha256": "f54d4fe7a20e36f8286ad7eba8bbc6997d4ff03b12969e65b15773d624fc5316"
+    },
+    "D02": {
+      "page": "ground",
+      "rect": [
+        883,
+        1044,
+        360,
+        272
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 267,
+      "kind": "decal",
+      "source": {
+        "type": "original_G05_decal_sheet",
+        "sha256": "5597dece2f33e657ed87de7aaa315cda6fd9d42e29e5d3d39ad933e5c33df39e",
+        "quadrant": 1
+      },
+      "rgba_sha256": "fa6595c3ae121458647dd943d034c8313e742b19b12135664e9d2c78c6f6dae6"
+    },
+    "D03": {
+      "page": "ground",
+      "rect": [
+        1251,
+        1044,
+        360,
+        266
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 262,
+      "kind": "decal",
+      "source": {
+        "type": "original_G05_decal_sheet",
+        "sha256": "5597dece2f33e657ed87de7aaa315cda6fd9d42e29e5d3d39ad933e5c33df39e",
+        "quadrant": 2
+      },
+      "rgba_sha256": "5392aff85eeea17fd1006782f79605cade0a55e3b26eae7768b2f947453aa855"
+    },
+    "D04": {
+      "page": "ground",
+      "rect": [
+        1619,
+        1044,
+        360,
+        252
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 248,
+      "kind": "decal",
+      "source": {
+        "type": "original_G05_decal_sheet",
+        "sha256": "5597dece2f33e657ed87de7aaa315cda6fd9d42e29e5d3d39ad933e5c33df39e",
+        "quadrant": 3
+      },
+      "rgba_sha256": "8390fa524ed5d7f4c5ae784eb3c1ad384ba155692a7dfa8ae8b2ef469a0595d2"
+    },
+    "L04": {
+      "page": "low_vegetation",
+      "rect": [
+        4,
+        4,
+        373,
+        345
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 325,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "riparian_reeds",
+        "sha256": "bdf5c55dadc97ad61599ffc3f6cb4c557540c1da2336bcf2fc051d2309b8ff39"
+      },
+      "rgba_sha256": "abcaf57af34d2f2a829337248d421efc3c1c794895f5663728abed1d811881c6"
+    },
+    "L01": {
+      "page": "low_vegetation",
+      "rect": [
+        385,
+        4,
+        347,
+        303
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 281,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "fern",
+        "sha256": "8964041d0aca4cb841ef09d9ac40be86bc2b46abe233ac124c87075cf74e26b1"
+      },
+      "rgba_sha256": "f9614b259b8368967216c9bee2c47007b00cca0287566860d17698c4823be149"
+    },
+    "L03": {
+      "page": "low_vegetation",
+      "rect": [
+        740,
+        4,
+        373,
+        296
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 275,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "meadow_tuft",
+        "sha256": "1f42a85d0c2fc04ab70fad8c6fcfb41e61692ead80e66d509cdf948ef5cb78e9"
+      },
+      "rgba_sha256": "90a9033715773c46906e23df896db63cc779758e1da5ddba9dad6bb31c5ddf01"
+    },
+    "L02": {
+      "page": "low_vegetation",
+      "rect": [
+        1121,
+        4,
+        358,
+        291
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 271,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "shrub",
+        "sha256": "68ec9aed54a4ce295d1393847c64105b8d40072cb7d2cd30c5c81e5050370dad"
+      },
+      "rgba_sha256": "b0a717e60dab04280f007fe853a9b7009a1f65069bfc27bd988b689cf4821aea"
+    },
+    "L08": {
+      "page": "low_vegetation",
+      "rect": [
+        1487,
+        4,
+        175,
+        173
+      ],
+      "anchor": [
+        0.56,
+        0.7687861271676301
+      ],
+      "visible_height": 165,
+      "kind": "prop",
+      "source": {
+        "type": "authored_rgba_composition",
+        "parts": [
+          {
+            "id": "T02",
+            "offset": [
+              -22,
+              -15
+            ],
+            "height": 124
+          },
+          {
+            "id": "V04",
+            "offset": [
+              36,
+              17
+            ],
+            "height": 73
+          },
+          {
+            "id": "L02",
+            "offset": [
+              -50,
+              20
+            ],
+            "height": 76
+          }
+        ]
+      },
+      "rgba_sha256": "5cd48d055e06ef4b3572cb183668afcb10f397ccb125d18a40a2db0b10b74588"
+    },
+    "L07": {
+      "page": "low_vegetation",
+      "rect": [
+        1670,
+        4,
+        229,
+        136
+      ],
+      "anchor": [
+        0.5021834061135371,
+        0.6985294117647058
+      ],
+      "visible_height": 127,
+      "kind": "prop",
+      "source": {
+        "type": "authored_rgba_composition",
+        "parts": [
+          {
+            "id": "L05",
+            "offset": [
+              -34,
+              -14
+            ],
+            "height": 105
+          },
+          {
+            "id": "L01",
+            "offset": [
+              55,
+              9
+            ],
+            "height": 100
+          },
+          {
+            "id": "L03",
+            "offset": [
+              0,
+              35
+            ],
+            "height": 68
+          }
+        ]
+      },
+      "rgba_sha256": "91b9a9af9d43f964ffb38608efc37bf8bf10d405245e447a125b51b824f11a57"
+    },
+    "L06": {
+      "page": "low_vegetation",
+      "rect": [
+        4,
+        357,
+        140,
+        92
+      ],
+      "anchor": [
+        0.4357142857142857,
+        0.7091739130434782
+      ],
+      "visible_height": 91,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r02_mountain_fern_r0",
+        "page": "r02_l0_00.webp",
+        "rect": [
+          724,
+          2,
+          140,
+          92
+        ]
+      },
+      "rgba_sha256": "7e1d42a4b5124c45e9342e08b4f0e4b06db5a53de4d5d72f856b03f0d4a731d1"
+    },
+    "V04": {
+      "page": "low_vegetation",
+      "rect": [
+        152,
+        357,
+        116,
+        90
+      ],
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "visible_height": 73,
+      "kind": "prop",
+      "source": {
+        "type": "CI544",
+        "id": "V04",
+        "sha256": "6845f30f181f1617132e1f1810ae61bc71c65006db4f6d109e047582382c9049"
+      },
+      "rgba_sha256": "cd3839440a31c0ee33a94cadc3d78fc3e6422167d2dbdbd6396b50b5dd5554eb"
+    },
+    "L05": {
+      "page": "low_vegetation",
+      "rect": [
+        276,
+        357,
+        136,
+        85
+      ],
+      "anchor": [
+        0.4632352941176471,
+        0.7348
+      ],
+      "visible_height": 84,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r01_fern_bank_r0",
+        "page": "r01_l0_00.webp",
+        "rect": [
+          433,
+          2,
+          136,
+          85
+        ]
+      },
+      "rgba_sha256": "ed0f68f357cad0a84106c3d861092c53db08d4fc52f880eaf3b04f1df588cd0b"
+    },
+    "T07": {
+      "page": "trees",
+      "rect": [
+        4,
+        4,
+        428,
+        436
+      ],
+      "anchor": [
+        0.47897196261682246,
+        0.7798165137614679
+      ],
+      "visible_height": 428,
+      "kind": "prop",
+      "source": {
+        "type": "authored_rgba_composition",
+        "parts": [
+          {
+            "id": "T05",
+            "offset": [
+              -90,
+              -40
+            ],
+            "height": 345
+          },
+          {
+            "id": "T01",
+            "offset": [
+              102,
+              -35
+            ],
+            "height": 265
+          },
+          {
+            "id": "V03",
+            "offset": [
+              0,
+              35
+            ],
+            "height": 275
+          },
+          {
+            "id": "L07",
+            "offset": [
+              35,
+              65
+            ],
+            "height": 100
+          }
+        ]
+      },
+      "rgba_sha256": "709a38b3ab88e3e4ad88418427e6afafd0fd52f4e4fd4e0d4cb1993f6de9c5bb"
+    },
+    "T06": {
+      "page": "trees",
+      "rect": [
+        440,
+        4,
+        434,
+        401
+      ],
+      "anchor": [
+        0.47235023041474655,
+        0.7880299251870324
+      ],
+      "visible_height": 393,
+      "kind": "prop",
+      "source": {
+        "type": "authored_rgba_composition",
+        "parts": [
+          {
+            "id": "V01",
+            "offset": [
+              -104,
+              -70
+            ],
+            "height": 300
+          },
+          {
+            "id": "T03",
+            "offset": [
+              95,
+              -52
+            ],
+            "height": 285
+          },
+          {
+            "id": "V02",
+            "offset": [
+              4,
+              29
+            ],
+            "height": 245
+          },
+          {
+            "id": "L05",
+            "offset": [
+              40,
+              58
+            ],
+            "height": 90
+          }
+        ]
+      },
+      "rgba_sha256": "288e2acb6b44ebf9cf7ae1e253dd7c0936477ee4f3066863cbe0808e0e552469"
+    },
+    "T04": {
+      "page": "trees",
+      "rect": [
+        882,
+        4,
+        360,
+        367
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 345,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "plum_ancient",
+        "sha256": "5cb160e51cb1aac8ed706506a4ab23c69debbe7714616886986b5bdcbe5cdfcb"
+      },
+      "rgba_sha256": "23ba267abd91e0916e789f8b136db061a0e647561021504157cd1fbda9eed511"
+    },
+    "T01": {
+      "page": "trees",
+      "rect": [
+        1250,
+        4,
+        344,
+        364
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 344,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "bamboo_full",
+        "sha256": "d9165c629752e1c9357bb2d6615f01f634c1a54b24e937c9bfd7ec207bbcf8a9"
+      },
+      "rgba_sha256": "ca04cd276bcdf491df8b0372cc6a15dee8144bc3da285b8396c7f550942b1f55"
+    },
+    "V01": {
+      "page": "trees",
+      "rect": [
+        1602,
+        4,
+        294,
+        360
+      ],
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "visible_height": 295,
+      "kind": "prop",
+      "source": {
+        "type": "CI544",
+        "id": "V01",
+        "sha256": "0905b2d2e66662e0a05fa0dd1439eae831b51e7b2ac05fc1e0571b58c64aae37"
+      },
+      "rgba_sha256": "3cb3005a5c433f02ec7b642520a96e9d44498b3c6fe43cfb34fcbdd6f77f4d72"
+    },
+    "T02": {
+      "page": "trees",
+      "rect": [
+        4,
+        448,
+        267,
+        360
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 338,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "bamboo_young",
+        "sha256": "2268738c407ec0cdeac2973d5c7e465ea89d3a97e06ababbe0b6d4889a7a54a3"
+      },
+      "rgba_sha256": "d9158d4f35284df157ee80e807b0340ef5bd713e6359ca05d1b7e2fc91c6d68d"
+    },
+    "T03": {
+      "page": "trees",
+      "rect": [
+        279,
+        448,
+        345,
+        358
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 338,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "bamboo_lean",
+        "sha256": "b0afeff116622a1df91241dc78dec0bfa93abf61cefb39134ee4249a0aa2367c"
+      },
+      "rgba_sha256": "ab170ff2834edb7ab593220dca3c0f98a8902c916093dfd8270a86864edc2a6c"
+    },
+    "V03": {
+      "page": "trees",
+      "rect": [
+        632,
+        448,
+        202,
+        330
+      ],
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "visible_height": 236,
+      "kind": "prop",
+      "source": {
+        "type": "CI544",
+        "id": "V03",
+        "sha256": "a42280f8aa69108cbab221cab66ea9a3551ade35ac56b065a66000ef44e49945"
+      },
+      "rgba_sha256": "b67273a7a3c1cae6f44fc98b580a7cfb07fb36baaa385b8cf35e7e88a5af1f68"
+    },
+    "V02": {
+      "page": "trees",
+      "rect": [
+        842,
+        448,
+        214,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "visible_height": 251,
+      "kind": "prop",
+      "source": {
+        "type": "CI544",
+        "id": "V02",
+        "sha256": "2629e45d2d58e498e70cae04e3fc54353b4bffef707778e9d489968f951ad778"
+      },
+      "rgba_sha256": "bb7689b2abac292cf134b39d6866f41683aaca4336a70115b6e211530e46b99b"
+    },
+    "T05": {
+      "page": "trees",
+      "rect": [
+        1064,
+        448,
+        246,
+        319
+      ],
+      "anchor": [
+        0.4186991869918699,
+        0.8567241379310345
+      ],
+      "visible_height": 319,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r02_mist_pine_r0",
+        "page": "r02_l0_00.webp",
+        "rect": [
+          2,
+          2,
+          246,
+          319
+        ]
+      },
+      "rgba_sha256": "796f6699885ded7a927affd8c38c4223b7ecbd7e74bbafb68476891104a341a3"
+    },
+    "A01": {
+      "page": "rock_landmark",
+      "rect": [
+        4,
+        4,
+        428,
+        460
+      ],
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "visible_height": 413,
+      "kind": "prop",
+      "source": {
+        "type": "CI544",
+        "id": "A01",
+        "sha256": "1658115f9f81fe0f37773f95e1b976419a887cd8b26cc54147e96923451515dd"
+      },
+      "rgba_sha256": "33f5983dc118685a107057f2e0aa4d5acaa60856852441b3372009e5c51ca7fa"
+    },
+    "A03": {
+      "page": "rock_landmark",
+      "rect": [
+        440,
+        4,
+        216,
+        371
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 351,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "stone_lantern",
+        "sha256": "02c07186eac49637edf2771b78bd3a745b6c22dc5b287233bdbe5550bf8b1c89"
+      },
+      "rgba_sha256": "09b100a7cad92084fe8f674720e90c52acee5064bcd1bae954379637085ffd85"
+    },
+    "A02": {
+      "page": "rock_landmark",
+      "rect": [
+        664,
+        4,
+        296,
+        365
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 345,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "crane_stele",
+        "sha256": "f1a1e72ac3d46fda01066ebd4dbb667dbcb4c9201d6fc0b7ae15ec2591e40ccf"
+      },
+      "rgba_sha256": "ca0544785a79deb3e43bcf01a47b250332b058a3a4067f36cf2aeb164cd28a58"
+    },
+    "R03": {
+      "page": "rock_landmark",
+      "rect": [
+        968,
+        4,
+        349,
+        322
+      ],
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "visible_height": 301,
+      "kind": "prop",
+      "source": {
+        "type": "PXT08",
+        "id": "moss_shelf",
+        "sha256": "fb58402edab8b2bcc9605ea64a260f8f4b18cc4320bb87376c22fbc123098edc"
+      },
+      "rgba_sha256": "bbac23f1fc9e081a14799deedcca6009960a407454328152029c1e65afeda265"
+    },
+    "R02": {
+      "page": "rock_landmark",
+      "rect": [
+        1325,
+        4,
+        384,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "visible_height": 268,
+      "kind": "prop",
+      "source": {
+        "type": "CI544",
+        "id": "R02",
+        "sha256": "9972f668e56a406ce8e98362bdac1f6a1aee584aaf599fc821f666bbf8b879c3"
+      },
+      "rgba_sha256": "1bb4280cb8a69c5bb9de414108a8260fe48511284955cd3644177e2eaeeb7923"
+    },
+    "R05": {
+      "page": "rock_landmark",
+      "rect": [
+        1717,
+        4,
+        252,
+        265
+      ],
+      "anchor": [
+        0.42063492063492064,
+        0.7924037735849057
+      ],
+      "visible_height": 264,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r02_scholar_crag_r0",
+        "page": "r02_l0_00.webp",
+        "rect": [
+          252,
+          2,
+          252,
+          265
+        ]
+      },
+      "rgba_sha256": "9c5ade18ab361a4979b5f4d34578c4ed3b8f4acd25e0f21ec9ad568688265ffc"
+    },
+    "R08": {
+      "page": "rock_landmark",
+      "rect": [
+        4,
+        472,
+        309,
+        263
+      ],
+      "anchor": [
+        0.49838187702265374,
+        0.7452471482889734
+      ],
+      "visible_height": 254,
+      "kind": "prop",
+      "source": {
+        "type": "authored_rgba_composition",
+        "parts": [
+          {
+            "id": "R05",
+            "offset": [
+              -68,
+              -30
+            ],
+            "height": 205
+          },
+          {
+            "id": "R04",
+            "offset": [
+              69,
+              -8
+            ],
+            "height": 125
+          },
+          {
+            "id": "R07",
+            "offset": [
+              10,
+              38
+            ],
+            "height": 110
+          },
+          {
+            "id": "L05",
+            "offset": [
+              -80,
+              44
+            ],
+            "height": 72
+          }
+        ]
+      },
+      "rgba_sha256": "b1492df60b154cc564be63f11405c20d114fb269cd9c8ff53de1bb23108e698d"
+    },
+    "R06": {
+      "page": "rock_landmark",
+      "rect": [
+        321,
+        472,
+        212,
+        227
+      ],
+      "anchor": [
+        0.5047169811320755,
+        0.787114537444934
+      ],
+      "visible_height": 226,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r02_cliff_face_r0",
+        "page": "r02_l0_00.webp",
+        "rect": [
+          508,
+          2,
+          212,
+          227
+        ]
+      },
+      "rgba_sha256": "679a3d2b998f3dbdad45f603d57bec41d590309d5d4e95861f56ca59826dd2b2"
+    },
+    "A05": {
+      "page": "rock_landmark",
+      "rect": [
+        541,
+        472,
+        177,
+        192
+      ],
+      "anchor": [
+        0.5423728813559322,
+        0.7889218750000001
+      ],
+      "visible_height": 191,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r02_broken_gate_r0",
+        "page": "r02_l0_00.webp",
+        "rect": [
+          868,
+          2,
+          177,
+          192
+        ]
+      },
+      "rgba_sha256": "7f60c84a09fb703f999cd1f12a1323a10903a5babf4d6963a246835800004683"
+    },
+    "R01": {
+      "page": "rock_landmark",
+      "rect": [
+        726,
+        472,
+        156,
+        150
+      ],
+      "anchor": [
+        0.5,
+        0.7
+      ],
+      "visible_height": 131,
+      "kind": "prop",
+      "source": {
+        "type": "CI544",
+        "id": "R01",
+        "sha256": "459813ae458da30a280c5e25bc0cbf687e81f5bef3ec42f834f6b748a6a6d45b"
+      },
+      "rgba_sha256": "10510f343468ebf5926054ec3131722b50dbc2781122f15fa1c70d101eb1c2ce"
+    },
+    "A04": {
+      "page": "rock_landmark",
+      "rect": [
+        890,
+        472,
+        100,
+        150
+      ],
+      "anchor": [
+        0.57,
+        0.79628
+      ],
+      "visible_height": 150,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r01_ancient_stela_r0",
+        "page": "r01_l0_00.webp",
+        "rect": [
+          573,
+          2,
+          100,
+          150
+        ]
+      },
+      "rgba_sha256": "41390aaf4fbdc6497336f35d6be5e13f46c4c173b217321f387c937e86043316"
+    },
+    "R04": {
+      "page": "rock_landmark",
+      "rect": [
+        998,
+        472,
+        164,
+        125
+      ],
+      "anchor": [
+        0.5,
+        0.651288
+      ],
+      "visible_height": 125,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r01_moss_rock_r0",
+        "page": "r01_l0_00.webp",
+        "rect": [
+          265,
+          2,
+          164,
+          125
+        ]
+      },
+      "rgba_sha256": "7d5638c3d14ffc3a5cb690f9860e06c307cd8505ea4eee5afebe66918155cfbe"
+    },
+    "R07": {
+      "page": "rock_landmark",
+      "rect": [
+        1170,
+        472,
+        168,
+        67
+      ],
+      "anchor": [
+        0.5119047619047619,
+        0.9019402985074627
+      ],
+      "visible_height": 67,
+      "kind": "prop",
+      "source": {
+        "type": "UWL_CI05",
+        "id": "r03_fallen_tree_r0",
+        "page": "r03_l0_00.webp",
+        "rect": [
+          1245,
+          2,
+          168,
+          67
+        ]
+      },
+      "rgba_sha256": "f8bf6b43023cc2241c5c11c9ffc9b8f885ac56bd2df0b52b4156f251999e5e2d"
+    }
+  },
+  "physical_activation": false
+}
