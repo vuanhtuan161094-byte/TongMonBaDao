@@ -463,6 +463,8 @@ var pve_world_atlas_used: Dictionary = {}
 var pve_world_atlas_decals: Dictionary = {}
 var pve_world_atlas_mask_cache: Dictionary = {}
 var pve_ambient_mask: Texture2D
+# Non-live art review profile; the R01 production path remains the default.
+var pve_realm_art_profile: Dictionary = {}
 var pve_polish_fringe_mesh: ArrayMesh
 const PVE_POLISH_FRINGE := 9
 var pve_daylight: CanvasModulate
@@ -556,10 +558,17 @@ func _ready() -> void:
     _update_chunks()
     set_process(pve_landscape)
 
-func configure_pve_landscape() -> void:
-    # Select the landscape-only profile before the production renderer enters
-    # the tree. Combat V2 remains the only simulation authority.
+func configure_pve_landscape(art_review_realm: int = 1) -> void:
+    # Optional realm is used only by the isolated batch art capture. Live callers remain R01.
     pve_landscape = true
+    if art_review_realm <= 1:
+        return
+    var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://art/pve_direct_map/realm_landscape_profiles.json"))
+    if raw is Dictionary:
+        for row: Dictionary in raw.get("profiles",[]):
+            if int(row.get("realm",0))==art_review_realm:
+                pve_realm_art_profile=row.duplicate(true)
+                return
 
 func _seed_pve_landscape() -> void:
     lab_geometry = SectIsoMapModelV1.new(GRID,PVE_SPAWN_CELL)
@@ -1255,6 +1264,8 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
     var result: Array[Dictionary]=[]
     if not is_pve_open_field():
         return result
+    if not pve_realm_art_profile.is_empty():
+        return _pve_realm_candidate_scenery()
     var occupied: Dictionary={}
     var palettes: Array=[
         ["T06","V01","T01","V02","T03","T01","T02"],
@@ -1353,6 +1364,81 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
                 var accents: Array=["R01","R04","L01","L02","L03","L05","L06","L07","V04"]
                 occupied[cell]=true
                 result.append({"id":str(accents[(seed*7+j)%accents.size()]),"cell":cell,"height":42.0+float((seed+j*11)%29),"scale":1.0})
+    return result
+
+# Repeatable R01-derived atlas composition. Layout families change the
+# actual silhouette distribution, not only color. No geometry becomes collision.
+func _pve_realm_candidate_scenery() -> Array[Dictionary]:
+    var result: Array[Dictionary]=[]
+    var occupied: Dictionary={}
+    var realm:=int(pve_realm_art_profile["realm"])
+    var pattern:=str(pve_realm_art_profile["pattern"])
+    var tall: Array=pve_realm_art_profile["tall"]
+    var low: Array=pve_realm_art_profile["low"]
+    var landmarks: Array=pve_realm_art_profile["landmarks"]
+    var anchors: Array[Vector2]=[]
+    match pattern:
+        "mountain":
+            anchors.assign([Vector2(8,20),Vector2(34,10),Vector2(74,9),Vector2(112,10),Vector2(153,9),Vector2(184,31),Vector2(40,50),Vector2(79,51),Vector2(119,53),Vector2(158,50),Vector2(10,96),Vector2(44,96),Vector2(79,99),Vector2(152,98),Vector2(185,94),Vector2(40,145),Vector2(115,146),Vector2(186,151),Vector2(78,185),Vector2(151,185)])
+        "basin":
+            anchors.assign([Vector2(10,12),Vector2(45,10),Vector2(80,10),Vector2(114,9),Vector2(155,11),Vector2(184,30),Vector2(9,49),Vector2(10,97),Vector2(9,143),Vector2(35,185),Vector2(74,185),Vector2(112,185),Vector2(150,184),Vector2(185,145),Vector2(185,94),Vector2(185,50),Vector2(46,50),Vector2(148,144)])
+        "ravine":
+            anchors.assign([Vector2(9,15),Vector2(37,12),Vector2(77,9),Vector2(8,48),Vector2(39,49),Vector2(78,48),Vector2(12,94),Vector2(43,96),Vector2(79,95),Vector2(112,96),Vector2(151,96),Vector2(183,98),Vector2(113,145),Vector2(152,144),Vector2(186,143),Vector2(114,184),Vector2(153,185),Vector2(185,183)])
+        "court":
+            anchors.assign([Vector2(10,11),Vector2(78,9),Vector2(151,10),Vector2(185,29),Vector2(9,49),Vector2(40,48),Vector2(78,49),Vector2(115,48),Vector2(151,49),Vector2(185,49),Vector2(10,144),Vector2(40,144),Vector2(78,144),Vector2(115,144),Vector2(151,144),Vector2(185,144),Vector2(40,184),Vector2(115,184),Vector2(185,182)])
+        "wind":
+            anchors.assign([Vector2(8,30),Vector2(40,10),Vector2(79,12),Vector2(113,9),Vector2(153,48),Vector2(184,49),Vector2(9,96),Vector2(39,96),Vector2(79,96),Vector2(115,98),Vector2(151,97),Vector2(184,96),Vector2(10,145),Vector2(78,184),Vector2(114,145),Vector2(151,184),Vector2(185,145)])
+        _:
+            anchors.assign([Vector2(12,11),Vector2(77,11),Vector2(151,12),Vector2(40,48),Vector2(115,48),Vector2(185,48),Vector2(10,96),Vector2(78,96),Vector2(151,96),Vector2(40,145),Vector2(115,145),Vector2(185,145),Vector2(40,184),Vector2(114,184),Vector2(185,184)])
+    # Landmarks take priority; preserve a safe buffer from every combat clearing.
+    var landmark_cells: Array[Vector2i]=[Vector2i(39,48),Vector2i(113,96),Vector2i(151,145),Vector2i(78,184)]
+    for j in range(landmarks.size()):
+        var at: Vector2i=landmark_cells[j]
+        if realm%2==1:
+            at.x=GRID.x-1-at.x
+        if _pve_visual_camp_distance(Vector2(at))<13.0:
+            continue
+        occupied[at]=true
+        result.append({"id":str(landmarks[j]),"cell":at,"height":230.0 if str(landmarks[j]) in ["A01","A05"] else 135.0,"scale":1.0})
+    for k in range(anchors.size()):
+        var center: Vector2=anchors[k]
+        if realm%2==1:
+            center.x=float(GRID.x-1)-center.x
+        if realm%3==0:
+            center.y=float(GRID.y-1)-center.y
+        var phase:=posmod(realm*7919+k*1543,997)
+        center+=Vector2(float(phase%7-3),float(int(phase/7)%7-3))
+        var count:=26 if pattern in ["mountain","court","ravine"] else 19
+        var radii:=Vector2(12.0+float(phase%7),7.0+float(phase%6))
+        if pattern=="wind":
+            radii=Vector2(17.0,5.5)
+        for i in range(count):
+            var seed:=posmod(realm*7919+k*104729+i*1543,65521)
+            var theta:=float(i)*2.399963+float(phase)*0.031
+            var radius:=sqrt((float(i)+0.5)/float(count))
+            var delta: Vector2=(Vector2.from_angle(theta)*radii*radius).rotated(float(phase%17)*0.16)
+            var at:=Vector2i((center+delta).round())
+            if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at) or occupied.has(at) or _pve_visual_trail_distance(Vector2(at))<3.1:
+                continue
+            var small:=i%3==2
+            if small:
+                if not _pve_visual_low_prop_safe(Vector2(at)):
+                    continue
+            elif _pve_visual_camp_distance(Vector2(at))<13.0:
+                continue
+            var near:=false
+            for q: Vector2i in landmark_cells:
+                if Vector2(at).distance_to(Vector2(q))<6.0:
+                    near=true
+            if near:
+                continue
+            var palette: Array=low if small else tall
+            var id:=str(palette[seed%palette.size()])
+            var height:=55.0+float(seed%45) if small else 225.0+float(seed%100)
+            if not small and id in ["R01","R04","R07"]:
+                height=100.0+float(seed%50)
+            occupied[at]=true
+            result.append({"id":id,"cell":at,"height":height,"scale":1.0})
     return result
 
 # Weathering belongs to the ground material, not to raised props or collision.
@@ -2397,6 +2483,9 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
         var depth:=clampf((x+y)/float(GRID.x+GRID.y),0.0,1.0)
         var depth_tint:=Color(0.86,0.93,0.95).lerp(Color(1.0,0.99,0.90),smoothstep(0.08,0.92,depth))
         var ground_tint:=Color(0.91,0.95,0.92).lerp(Color(0.99,1.0,0.97),clampf(patch,0.0,1.0))
+        if not pve_realm_art_profile.is_empty():
+            var grade:=Color.from_string(str(pve_realm_art_profile.get("grade","ffffff")),Color.WHITE)
+            return ground_tint*depth_tint*Color.WHITE.lerp(grade,0.22)
         return ground_tint*depth_tint
     var path_weight := 0.0
     var blocked_weight := 0.0
@@ -2535,6 +2624,9 @@ func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
     var north:=1.0-smoothstep(81.0,107.0,point.y)
     var east:=smoothstep(85.0,112.0,point.x)
     var forest:=clampf(north*0.65+east*(1.0-north)*0.62,0.0,1.0)
+    if not pve_realm_art_profile.is_empty():
+        grass*=float(pve_realm_art_profile.get("cover",1.0))
+        paving=maxf(paving,grass*float(pve_realm_art_profile.get("paving",0.0)))
     var weights:=PackedFloat32Array([grass,paving,grass*forest*0.57,grass*forest*smoothstep(0.36,0.83,woodland)*0.84,grass*forest*(1.0-woodland)*0.52,grass*(1.0-grass)*0.85])
     pve_world_atlas_mask_cache[key]=weights
     return weights

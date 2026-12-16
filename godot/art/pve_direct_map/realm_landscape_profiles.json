@@ -1,0 +1,809 @@
+{
+  "schema": 1,
+  "source_catalogue": "docs/qa/pve_closure_20261207/maps_and_realms.json",
+  "baseline": "CI549",
+  "shared_atlas": "res://art/pve_direct_map/atlas/atlas.json",
+  "scope": "Presentation-only layout candidates. R02–R30 remain finite combat routes; no topology, save or live admission changes. Theme-specific source art must be supplied before visual approval.",
+  "pipeline": [
+    "Exact source map and route IDs",
+    "Review available atlas art and missing theme assets",
+    "Compose masses and paths in existing renderer",
+    "Capture full map and native close-up in batch",
+    "Replace provisional assets with verified theme art and approve visually",
+    "Bind the approved map to its actual gameplay route separately"
+  ],
+  "profiles": [
+    {
+      "realm": 1,
+      "map_id": "thanh_truc_lam",
+      "route_id": "thanh_truc_lam",
+      "name": "Thanh Trúc Lâm",
+      "status": "owner_accepted_CI549",
+      "source_commit": "f774085e6810b9d8162d5c6bacea18dbdf03d718"
+    },
+    {
+      "realm": 2,
+      "map_id": "monster_map_r02_linh_vu_son",
+      "route_id": "hunt_r02",
+      "name": "Linh Vụ Sơn",
+      "status": "layout_candidate_not_live",
+      "pattern": "mountain",
+      "tall": [
+        "T05",
+        "R05",
+        "R06",
+        "R08",
+        "R03"
+      ],
+      "low": [
+        "L05",
+        "L06",
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A04",
+        "A03"
+      ],
+      "cover": 0.75,
+      "paving": 0.1,
+      "grade": "b0c8bf",
+      "required_theme_art": "misty mountain rock and cloud source"
+    },
+    {
+      "realm": 3,
+      "map_id": "monster_map_r03_bich_thuy_dam",
+      "route_id": "hunt_r03",
+      "name": "Bích Thủy Đàm",
+      "status": "layout_candidate_not_live",
+      "pattern": "basin",
+      "tall": [
+        "R03",
+        "R04",
+        "R02",
+        "T05",
+        "T02"
+      ],
+      "low": [
+        "L04",
+        "L02",
+        "L07",
+        "R01"
+      ],
+      "landmarks": [
+        "A02",
+        "A03"
+      ],
+      "cover": 0.76,
+      "paving": 0.08,
+      "grade": "a7c9bb",
+      "required_theme_art": "water surface, banks and aquatic vegetation"
+    },
+    {
+      "realm": 4,
+      "map_id": "monster_map_r04_hac_thach_co_dong",
+      "route_id": "hunt_r04",
+      "name": "Hắc Thạch Cổ Động",
+      "status": "layout_candidate_not_live",
+      "pattern": "ravine",
+      "tall": [
+        "R05",
+        "R06",
+        "R08",
+        "R02",
+        "R03"
+      ],
+      "low": [
+        "R01",
+        "R04",
+        "L06"
+      ],
+      "landmarks": [
+        "A05",
+        "A04"
+      ],
+      "cover": 0.29,
+      "paving": 0.18,
+      "grade": "b9b6a9",
+      "required_theme_art": "cave entrance and dark cliff wall"
+    },
+    {
+      "realm": 5,
+      "map_id": "monster_map_r05_xich_diem_coc",
+      "route_id": "hunt_r05",
+      "name": "Xích Diễm Cốc",
+      "status": "layout_candidate_not_live",
+      "pattern": "ravine",
+      "tall": [
+        "R06",
+        "R08",
+        "R05",
+        "R02",
+        "R03"
+      ],
+      "low": [
+        "R01",
+        "R04"
+      ],
+      "landmarks": [
+        "A04",
+        "A05"
+      ],
+      "cover": 0.18,
+      "paving": 0.08,
+      "grade": "d5b08a",
+      "required_theme_art": "volcanic ground, lava and scorched rocks"
+    },
+    {
+      "realm": 6,
+      "map_id": "monster_map_r06_u_minh_hoang_nguyen",
+      "route_id": "hunt_r06",
+      "name": "U Minh Hoang Nguyên",
+      "status": "layout_candidate_not_live",
+      "pattern": "waste",
+      "tall": [
+        "R05",
+        "R08",
+        "R07",
+        "T05"
+      ],
+      "low": [
+        "R01",
+        "R04",
+        "L06"
+      ],
+      "landmarks": [
+        "A04",
+        "A05"
+      ],
+      "cover": 0.27,
+      "paving": 0.06,
+      "grade": "a9aca0",
+      "required_theme_art": "deadwood and barren earth"
+    },
+    {
+      "realm": 7,
+      "map_id": "monster_map_r07_huyet_linh_uyen",
+      "route_id": "hunt_r07",
+      "name": "Huyết Linh Uyên",
+      "status": "layout_candidate_not_live",
+      "pattern": "basin",
+      "tall": [
+        "R06",
+        "R05",
+        "R08",
+        "R02"
+      ],
+      "low": [
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A05",
+        "A02"
+      ],
+      "cover": 0.24,
+      "paving": 0.1,
+      "grade": "c2a3a4",
+      "required_theme_art": "blood chasm, red mineral and dark water"
+    },
+    {
+      "realm": 8,
+      "map_id": "monster_map_r08_hu_phong_vuc",
+      "route_id": "hunt_r08",
+      "name": "Hư Phong Vực",
+      "status": "layout_candidate_not_live",
+      "pattern": "wind",
+      "tall": [
+        "T05",
+        "R06",
+        "R05",
+        "T03"
+      ],
+      "low": [
+        "L03",
+        "L06",
+        "R01"
+      ],
+      "landmarks": [
+        "A04",
+        "A03"
+      ],
+      "cover": 0.6,
+      "paving": 0.06,
+      "grade": "aebec8",
+      "required_theme_art": "wind-eroded cliff and wind grass"
+    },
+    {
+      "realm": 9,
+      "map_id": "monster_map_r09_van_yeu_thanh",
+      "route_id": "hunt_r09",
+      "name": "Vạn Yêu Thành",
+      "status": "layout_candidate_not_live",
+      "pattern": "court",
+      "tall": [
+        "R05",
+        "R08",
+        "T05",
+        "R06"
+      ],
+      "low": [
+        "R04",
+        "R01",
+        "L06"
+      ],
+      "landmarks": [
+        "A05",
+        "A04",
+        "A03"
+      ],
+      "cover": 0.26,
+      "paving": 0.66,
+      "grade": "bcb6a8",
+      "required_theme_art": "ruined city walls and gates"
+    },
+    {
+      "realm": 10,
+      "map_id": "monster_map_r10_thien_kiep_hoang_dia",
+      "route_id": "hunt_r10",
+      "name": "Thiên Kiếp Hoang Địa",
+      "status": "layout_candidate_not_live",
+      "pattern": "waste",
+      "tall": [
+        "R06",
+        "R05",
+        "R08",
+        "R02"
+      ],
+      "low": [
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A04",
+        "A05"
+      ],
+      "cover": 0.14,
+      "paving": 0.12,
+      "grade": "bdb0a7",
+      "required_theme_art": "lightning-scarred earth and ruined pillars"
+    },
+    {
+      "realm": 11,
+      "map_id": "monster_map_r11_tien_linh_son",
+      "route_id": "hunt_r11",
+      "name": "Tiên Linh Sơn",
+      "status": "layout_candidate_not_live",
+      "pattern": "mountain",
+      "tall": [
+        "T05",
+        "T04",
+        "T07",
+        "R05",
+        "R08"
+      ],
+      "low": [
+        "L05",
+        "L07",
+        "L06"
+      ],
+      "landmarks": [
+        "A01",
+        "A03",
+        "A02"
+      ],
+      "cover": 0.87,
+      "paving": 0.12,
+      "grade": "c4d5c4",
+      "required_theme_art": "immortal mountain flora and cloud terraces"
+    },
+    {
+      "realm": 12,
+      "map_id": "monster_map_r12_dia_tien_co_dien",
+      "route_id": "hunt_r12",
+      "name": "Địa Tiên Cổ Điện",
+      "status": "layout_candidate_not_live",
+      "pattern": "court",
+      "tall": [
+        "R05",
+        "R03",
+        "T05",
+        "T04"
+      ],
+      "low": [
+        "R04",
+        "L05",
+        "R01"
+      ],
+      "landmarks": [
+        "A01",
+        "A05",
+        "A03"
+      ],
+      "cover": 0.52,
+      "paving": 0.77,
+      "grade": "d4c8aa",
+      "required_theme_art": "immortal palace architecture"
+    },
+    {
+      "realm": 13,
+      "map_id": "monster_map_r13_thien_vu_dai",
+      "route_id": "hunt_r13",
+      "name": "Thiên Vũ Đài",
+      "status": "layout_candidate_not_live",
+      "pattern": "wind",
+      "tall": [
+        "T05",
+        "T04",
+        "R06",
+        "R08"
+      ],
+      "low": [
+        "L03",
+        "L06",
+        "R04"
+      ],
+      "landmarks": [
+        "A01",
+        "A04"
+      ],
+      "cover": 0.45,
+      "paving": 0.55,
+      "grade": "c4d0db",
+      "required_theme_art": "sky terrace and cloud-edge architecture"
+    },
+    {
+      "realm": 14,
+      "map_id": "monster_map_r14_huyen_bang_thien_ho",
+      "route_id": "hunt_r14",
+      "name": "Huyền Băng Thiên Hồ",
+      "status": "layout_candidate_not_live",
+      "pattern": "basin",
+      "tall": [
+        "R05",
+        "R06",
+        "R08",
+        "T05"
+      ],
+      "low": [
+        "R01",
+        "R04"
+      ],
+      "landmarks": [
+        "A03",
+        "A04"
+      ],
+      "cover": 0.25,
+      "paving": 0.1,
+      "grade": "c2d5e5",
+      "required_theme_art": "snow ground, glacier and frozen lake"
+    },
+    {
+      "realm": 15,
+      "map_id": "monster_map_r15_tien_tuy_hai",
+      "route_id": "hunt_r15",
+      "name": "Tiên Tủy Hải",
+      "status": "layout_candidate_not_live",
+      "pattern": "basin",
+      "tall": [
+        "R03",
+        "R05",
+        "R08",
+        "T05"
+      ],
+      "low": [
+        "L04",
+        "R04",
+        "L02"
+      ],
+      "landmarks": [
+        "A01",
+        "A03"
+      ],
+      "cover": 0.48,
+      "paving": 0.12,
+      "grade": "b2d3db",
+      "required_theme_art": "ocean/coast and water materials"
+    },
+    {
+      "realm": 16,
+      "map_id": "monster_map_r16_kim_tien_cam_dia",
+      "route_id": "hunt_r16",
+      "name": "Kim Tiên Cấm Địa",
+      "status": "layout_candidate_not_live",
+      "pattern": "court",
+      "tall": [
+        "R05",
+        "R06",
+        "R08",
+        "T05"
+      ],
+      "low": [
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A05",
+        "A04"
+      ],
+      "cover": 0.22,
+      "paving": 0.72,
+      "grade": "d0c399",
+      "required_theme_art": "golden forbidden-domain architecture"
+    },
+    {
+      "realm": 17,
+      "map_id": "monster_map_r17_thai_at_loi_tri",
+      "route_id": "hunt_r17",
+      "name": "Thái Ất Lôi Trì",
+      "status": "layout_candidate_not_live",
+      "pattern": "basin",
+      "tall": [
+        "R06",
+        "R05",
+        "R02",
+        "R08"
+      ],
+      "low": [
+        "R01",
+        "R04"
+      ],
+      "landmarks": [
+        "A04",
+        "A03"
+      ],
+      "cover": 0.23,
+      "paving": 0.2,
+      "grade": "b6bddb",
+      "required_theme_art": "thunder pool and cracked lightning rock"
+    },
+    {
+      "realm": 18,
+      "map_id": "monster_map_r18_dai_la_cot_hai",
+      "route_id": "hunt_r18",
+      "name": "Đại La Cốt Hải",
+      "status": "layout_candidate_not_live",
+      "pattern": "waste",
+      "tall": [
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "low": [
+        "R01",
+        "R04"
+      ],
+      "landmarks": [
+        "A05",
+        "A04"
+      ],
+      "cover": 0.12,
+      "paving": 0.08,
+      "grade": "c0bdba",
+      "required_theme_art": "bone terrain and skeletal landmarks"
+    },
+    {
+      "realm": 19,
+      "map_id": "monster_map_r19_van_tien_chien_truong",
+      "route_id": "hunt_r19",
+      "name": "Vạn Tiên Chiến Trường",
+      "status": "layout_candidate_not_live",
+      "pattern": "waste",
+      "tall": [
+        "R08",
+        "R06",
+        "R05",
+        "T05"
+      ],
+      "low": [
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A05",
+        "A04",
+        "A03"
+      ],
+      "cover": 0.25,
+      "paving": 0.38,
+      "grade": "b8aca1",
+      "required_theme_art": "battlefield ruins and fallen weapons"
+    },
+    {
+      "realm": 20,
+      "map_id": "monster_map_r20_tien_de_di_cung",
+      "route_id": "hunt_r20",
+      "name": "Tiên Đế Di Cung",
+      "status": "layout_candidate_not_live",
+      "pattern": "court",
+      "tall": [
+        "T04",
+        "R05",
+        "R08",
+        "T05"
+      ],
+      "low": [
+        "L05",
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A01",
+        "A05",
+        "A03"
+      ],
+      "cover": 0.48,
+      "paving": 0.82,
+      "grade": "d2c7ae",
+      "required_theme_art": "imperial immortal palace ruins"
+    },
+    {
+      "realm": 21,
+      "map_id": "monster_map_r21_than_mach_son",
+      "route_id": "hunt_r21",
+      "name": "Thần Mạch Sơn",
+      "status": "layout_candidate_not_live",
+      "pattern": "mountain",
+      "tall": [
+        "R05",
+        "R06",
+        "T05",
+        "T04"
+      ],
+      "low": [
+        "L06",
+        "R04",
+        "L05"
+      ],
+      "landmarks": [
+        "A02",
+        "A04"
+      ],
+      "cover": 0.65,
+      "paving": 0.24,
+      "grade": "bdc8d1",
+      "required_theme_art": "divine mountain rock and sacred structures"
+    },
+    {
+      "realm": 22,
+      "map_id": "monster_map_r22_chan_than_co_thanh",
+      "route_id": "hunt_r22",
+      "name": "Chân Thần Cổ Thành",
+      "status": "layout_candidate_not_live",
+      "pattern": "court",
+      "tall": [
+        "R08",
+        "R05",
+        "T05",
+        "R03"
+      ],
+      "low": [
+        "R04",
+        "L06",
+        "R01"
+      ],
+      "landmarks": [
+        "A05",
+        "A01",
+        "A04"
+      ],
+      "cover": 0.37,
+      "paving": 0.78,
+      "grade": "c8c6bc",
+      "required_theme_art": "ancient divine city architecture"
+    },
+    {
+      "realm": 23,
+      "map_id": "monster_map_r23_tinh_ha_than_vuc",
+      "route_id": "hunt_r23",
+      "name": "Tinh Hà Thần Vực",
+      "status": "layout_candidate_not_live",
+      "pattern": "wind",
+      "tall": [
+        "R06",
+        "R05",
+        "R08",
+        "T05"
+      ],
+      "low": [
+        "R01",
+        "R04"
+      ],
+      "landmarks": [
+        "A04",
+        "A03"
+      ],
+      "cover": 0.2,
+      "paving": 0.36,
+      "grade": "adb9da",
+      "required_theme_art": "astral terrain and celestial landmarks"
+    },
+    {
+      "realm": 24,
+      "map_id": "monster_map_r24_thien_quan_cam_uyen",
+      "route_id": "hunt_r24",
+      "name": "Thiên Quân Cấm Uyên",
+      "status": "layout_candidate_not_live",
+      "pattern": "ravine",
+      "tall": [
+        "R06",
+        "R08",
+        "R05",
+        "R02"
+      ],
+      "low": [
+        "R01",
+        "R04"
+      ],
+      "landmarks": [
+        "A05",
+        "A04"
+      ],
+      "cover": 0.16,
+      "paving": 0.16,
+      "grade": "a6a6bf",
+      "required_theme_art": "deep abyss stone and cliff material"
+    },
+    {
+      "realm": 25,
+      "map_id": "monster_map_r25_than_vuong_chien_dia",
+      "route_id": "hunt_r25",
+      "name": "Thần Vương Chiến Địa",
+      "status": "layout_candidate_not_live",
+      "pattern": "waste",
+      "tall": [
+        "R08",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "low": [
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A05",
+        "A04"
+      ],
+      "cover": 0.18,
+      "paving": 0.37,
+      "grade": "c8b5a4",
+      "required_theme_art": "divine battlefield ruins"
+    },
+    {
+      "realm": 26,
+      "map_id": "monster_map_r26_hon_nguyen_than_hai",
+      "route_id": "hunt_r26",
+      "name": "Hỗn Nguyên Thần Hải",
+      "status": "layout_candidate_not_live",
+      "pattern": "basin",
+      "tall": [
+        "R05",
+        "R06",
+        "R08",
+        "R03"
+      ],
+      "low": [
+        "R01",
+        "R04",
+        "L04"
+      ],
+      "landmarks": [
+        "A02",
+        "A04"
+      ],
+      "cover": 0.26,
+      "paving": 0.16,
+      "grade": "abc9d0",
+      "required_theme_art": "primordial sea and shore"
+    },
+    {
+      "realm": 27,
+      "map_id": "monster_map_r27_than_de_co_mo",
+      "route_id": "hunt_r27",
+      "name": "Thần Đế Cổ Mộ",
+      "status": "layout_candidate_not_live",
+      "pattern": "court",
+      "tall": [
+        "R06",
+        "R05",
+        "R08",
+        "R03"
+      ],
+      "low": [
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A05",
+        "A04",
+        "A03"
+      ],
+      "cover": 0.17,
+      "paving": 0.56,
+      "grade": "aba6b3",
+      "required_theme_art": "tomb halls and stone sarcophagi"
+    },
+    {
+      "realm": 28,
+      "map_id": "monster_map_r28_vo_tuong_than_vuc",
+      "route_id": "hunt_r28",
+      "name": "Vô Tướng Thần Vực",
+      "status": "layout_candidate_not_live",
+      "pattern": "wind",
+      "tall": [
+        "R06",
+        "R05",
+        "R08",
+        "T05"
+      ],
+      "low": [
+        "R01",
+        "R04"
+      ],
+      "landmarks": [
+        "A04",
+        "A05"
+      ],
+      "cover": 0.16,
+      "paving": 0.22,
+      "grade": "b7b9c7",
+      "required_theme_art": "formless domain and floating stone"
+    },
+    {
+      "realm": 29,
+      "map_id": "monster_map_r29_hon_don_bien_hoang",
+      "route_id": "hunt_r29",
+      "name": "Hỗn Độn Biên Hoang",
+      "status": "layout_candidate_not_live",
+      "pattern": "ravine",
+      "tall": [
+        "R08",
+        "R06",
+        "R05",
+        "R07"
+      ],
+      "low": [
+        "R04",
+        "R01"
+      ],
+      "landmarks": [
+        "A04",
+        "A05"
+      ],
+      "cover": 0.12,
+      "paving": 0.09,
+      "grade": "aea3a2",
+      "required_theme_art": "chaotic frontier ground and fractured cliffs"
+    },
+    {
+      "realm": 30,
+      "map_id": "monster_map_r30_sang_the_thien_khuyet",
+      "route_id": "hunt_r30",
+      "name": "Sáng Thế Thiên Khuyết",
+      "status": "layout_candidate_not_live",
+      "pattern": "court",
+      "tall": [
+        "R05",
+        "R06",
+        "R08",
+        "T04"
+      ],
+      "low": [
+        "R04",
+        "L06",
+        "R01"
+      ],
+      "landmarks": [
+        "A01",
+        "A05",
+        "A04"
+      ],
+      "cover": 0.32,
+      "paving": 0.8,
+      "grade": "d1c7c6",
+      "required_theme_art": "creation-era celestial architecture"
+    }
+  ]
+}

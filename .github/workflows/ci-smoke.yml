@@ -1015,6 +1015,17 @@ jobs:
           fi
           printf 'source_sha=%s\n' "$(git rev-parse HEAD)" > onegame-pve-evidence/source-sha.txt
           exit "$capture_status"
+      - name: Capture realm landscape batch in actual Godot (art candidates only)
+        if: ${{ contains(github.event.head_commit.message, '[pve-map-batch]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p onegame-pve-evidence/realm_landscapes
+          capture_script=res://tests/presentation/pve_realm_landscape_batch_capture.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$capture_script"
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh \
+            --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
+            -s "$capture_script" -- "$GITHUB_WORKSPACE/onegame-pve-evidence/realm_landscapes"
       - name: Upload native PvE evidence before long regressions
         id: pve_upload
         if: always()
