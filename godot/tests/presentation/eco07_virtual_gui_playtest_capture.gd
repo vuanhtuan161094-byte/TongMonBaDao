@@ -372,13 +372,24 @@ func _fg_profile_bounds(panel: Control) -> bool:
             if str(raw.name).begins_with("EquipmentCurrent_"):
                 slots.append(str(raw.name).trim_prefix("EquipmentCurrent_"))
         if not slots.is_empty():
-            if grid == null or grid.columns != 5 or grid.get_child_count() != slots.size():
+            if grid == null or grid.columns != 6 or grid.get_child_count() != slots.size():
                 return _fail("FG09 equipment slot grid does not represent every canonical slot")
+            var used_regions: Array[Rect2] = []
             for key in slots:
                 var card := grid.get_node_or_null("FG09GearSlot_"+key) as Button
                 if card == null or card.icon == null or card.tooltip_text.is_empty():
                     return _fail("FG09 equipment slot icon/tooltip missing: "+key)
+                var atlas := card.icon as AtlasTexture
+                if atlas == null or used_regions.has(atlas.region):
+                    return _fail("FG10 missing/distinct raster equipment glyph: "+key)
+                used_regions.append(atlas.region)
                 card.pressed.emit()
+                var effect := manager.get_node_or_null("FG10GearStats_"+key) as Label
+                var comparison := manager.get_node_or_null("EquipmentPreview_"+key) as Label
+                if effect == null or not effect.is_visible_in_tree() or effect.tooltip_text.is_empty():
+                    return _fail("FG10 selected equipment exact effects missing: "+key)
+                if comparison == null or not comparison.is_visible_in_tree() or comparison.tooltip_text.is_empty():
+                    return _fail("FG10 selected candidate exact comparison missing: "+key)
                 var controls := manager.get_node_or_null("EquipmentControls_"+key) as Control
                 if controls == null or not controls.is_visible_in_tree():
                     return _fail("FG09 slot does not expose existing equipment actions: "+key)
@@ -388,6 +399,9 @@ func _fg_profile_bounds(panel: Control) -> bool:
                     var other := manager.get_node_or_null("EquipmentControls_"+other_key) as Control
                     if other != null and other.is_visible_in_tree():
                         return _fail("FG09 multiple slot action rows visible")
+                    var other_effect := manager.get_node_or_null("FG10GearStats_"+other_key) as Control
+                    if other_effect != null and other_effect.is_visible_in_tree():
+                        return _fail("FG10 multiple slot effect rows visible")
             var first := grid.get_node_or_null("FG09GearSlot_weapon") as Button
             if first != null:
                 first.pressed.emit()
@@ -406,10 +420,13 @@ func _fg_profile_bounds(panel: Control) -> bool:
         var toggle := scroll.find_child("FG09ProfileDetailToggle",true,false) as Button
         if reading == null or summary == null or original == null or toggle == null or original.text.is_empty():
             return _fail("FG09 compact profile or exact report missing")
+        if not summary.has_meta("fg10_tab") or summary.get_child_count() == 0:
+            return _fail("FG10 semantic tab summary missing")
+        var report_before := original.text
         toggle.set_pressed_no_signal(true)
         toggle.toggled.emit(true)
-        if not original.is_visible_in_tree() or summary.is_visible_in_tree():
-            return _fail("FG09 full original profile unavailable")
+        if not original.is_visible_in_tree() or summary.is_visible_in_tree() or original.text != report_before:
+            return _fail("FG09 full original profile unavailable or modified")
         toggle.set_pressed_no_signal(false)
         toggle.toggled.emit(false)
         if not summary.is_visible_in_tree() or original.is_visible_in_tree():

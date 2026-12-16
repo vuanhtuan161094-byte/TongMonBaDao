@@ -3077,11 +3077,11 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
             var art := portrait as TextureRect
             art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
             art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-            art.position = Vector2(8,2)
-            art.size = Vector2(284,246)
+            art.position = Vector2(5,0)
+            art.size = Vector2(290,267)
         VIS_QUALITY.apply_edge(showcase, quality)
         VIS_QUALITY.apply_frame_material(showcase, quality)
-        VIS_QUALITY.apply_backlight(showcase, Rect2(Vector2(8, 4), Vector2(284, 246)), quality)
+        VIS_QUALITY.apply_backlight(showcase, Rect2(Vector2(5, 4), Vector2(290, 264)), quality)
         var actor_name := (state.disciples[disciple_id] as DiscipleState).display_name
         for child in showcase.get_children():
             if child is Label:
@@ -3098,13 +3098,13 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
                 label.position.x = 18.0
                 label.size.x = showcase.size.x-36.0
                 if label.text == actor_name:
-                    label.position.y = 248.0
+                    label.position.y = 263.0
                     label.add_theme_font_size_override("font_size",23)
                 elif label.name == "DiscipleDeepCurrentStatus":
                     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
                     label.add_theme_font_size_override("font_size",12)
-                    label.position = Vector2(18,301)
-                    label.size = Vector2(showcase.size.x-36.0,82)
+                    label.position = Vector2(18,310)
+                    label.size = Vector2(showcase.size.x-36.0,78)
                     var actor := state.disciples[disciple_id] as DiscipleState
                     var life: Dictionary = _disciple_snapshot(actor).get("life",{})
                     var status_lines: PackedStringArray = label.text.split("\n")
@@ -3115,12 +3115,14 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
                             _fg09_number(float(life.get("expedition_stamina",actor.stamina)))]
                         label.text = "\n".join(status_lines)
                 else:
-                    label.position.y = 278.0
+                    label.position.y = 292.0
+                    if label.text.begins_with(str(DiscipleGeneratorV2.QUALITY_NAMES.get(quality, "---")) + " · "):
+                        label.text = label.text.split(" · ",false,1)[0]
                     label.add_theme_font_size_override("font_size",12)
         var caption_panel := Panel.new()
         caption_panel.name = "ProfileIdentityBackdrop"
-        caption_panel.position = Vector2(8,248)
-        caption_panel.size = Vector2(284,138)
+        caption_panel.position = Vector2(8,263)
+        caption_panel.size = Vector2(284,123)
         caption_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
         caption_panel.add_theme_stylebox_override("panel",_art05_style(Color(0.035,0.105,0.11,0.99),Color(0.48,0.59,0.51,0.75),1,10))
         showcase.add_child(caption_panel)
@@ -3499,11 +3501,14 @@ func _update_disciple_equipment_preview(index: int,picker: OptionButton,comparis
     super._update_disciple_equipment_preview(index,picker,comparison,disciple,currently_equipped)
     var full_text: String = comparison.text
     var lines: PackedStringArray = full_text.split("\n")
-    if not lines.is_empty():
-        comparison.text = lines[lines.size()-1]
+    if lines.size() >= 2:
+        var before := str(lines[0]).trim_prefix("Đang mặc: ").split(" · ",false,1)[0]
+        var after := str(lines[1]).trim_prefix("Sẽ mặc: ").split(" · ",false,1)[0]
+        comparison.text = "So sánh  %s → %s" % [_fg10_compact_line(before),_fg10_compact_line(after)]
     comparison.tooltip_text = full_text
     comparison.mouse_filter = Control.MOUSE_FILTER_PASS
     comparison.custom_minimum_size = Vector2(0,20)
+    comparison.add_theme_font_size_override("font_size",12)
     comparison.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
@@ -3567,7 +3572,7 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
         break
     var text_width := maxf(100.0,details.size.x-text_x-18.0)
     var show_progress: bool = tab_name in ["Tổng Quan","Thuộc tính","Công pháp"]
-    var content_top: float = 114.0 if show_progress else 50.0
+    var content_top: float = 110.0 if show_progress else 48.0
     scroll.position = Vector2(text_x,content_top)
     scroll.size = Vector2(text_width,338.0-content_top)
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -3734,77 +3739,176 @@ func _fg09_profile_finish(panel: Panel,tab_name: String,actor: DiscipleState) ->
         return
     var original := scroll.get_node_or_null("DiscipleTabContentText") as Label
     if original != null:
-        _fg09_profile_cards(scroll,original,tab_name)
+        _fg09_profile_cards(scroll,original,tab_name,actor)
 
-func _fg09_profile_cards(scroll: ScrollContainer,original: Label,tab_name: String) -> void:
+# FG10: each tab has its own reading hierarchy. All values are projections
+# of the existing snapshot/report; the original exact report remains accessible.
+func _fg10_compact_line(raw: String) -> String:
+    var pattern := RegEx.new()
+    pattern.compile("[0-9]{5,}(?:[.][0-9]+)?")
+    var result := raw
+    var matches := pattern.search_all(raw)
+    for i in range(matches.size()-1,-1,-1):
+        var match_row: RegExMatch = matches[i]
+        result = result.substr(0,match_row.get_start())+_fg09_number(match_row.get_string().to_float())+result.substr(match_row.get_end())
+    return result
+
+func _fg10_card(host: Control,key: String,value: String,glyph: String,exact: String,hero: bool = false) -> PanelContainer:
+    var tile := PanelContainer.new()
+    tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    tile.tooltip_text = exact
+    tile.mouse_filter = Control.MOUSE_FILTER_PASS
+    tile.add_theme_stylebox_override("panel",_fg09_surface(Color("193b35"),Color("587b6b")))
+    host.add_child(tile)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation",8)
+    tile.add_child(row)
+    var tex: Texture2D = IMPERIAL_UI02.texture(glyph)
+    if tex != null:
+        _facility04_picture(row,tex,Vector2(48,48) if hero else Vector2(26,26))
+    var words := VBoxContainer.new()
+    words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    words.add_theme_constant_override("separation",1)
+    row.add_child(words)
+    if not key.is_empty():
+        var title := _fg09_label(key,11,FG_MUTE,true)
+        title.tooltip_text = exact
+        words.add_child(title)
+    var main := _fg09_label(_fg10_compact_line(value),19 if hero else 14,FG_GOLD if hero else FG_WHITE,true)
+    main.tooltip_text = exact
+    main.max_lines_visible = 3
+    words.add_child(main)
+    return tile
+
+func _fg10_row(host: Control) -> HBoxContainer:
+    var row := HBoxContainer.new()
+    row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    row.add_theme_constant_override("separation",6)
+    host.add_child(row)
+    return row
+
+func _fg10_line_tile(host: Control,line: String,glyph: String = "",hero: bool = false) -> void:
+    var clean := line.trim_prefix("• ").strip_edges()
+    var colon := clean.find(":")
+    if colon > 0 and colon < 38 and colon < clean.length()-1:
+        _fg10_card(host,clean.substr(0,colon),clean.substr(colon+1).strip_edges(),glyph,line,hero)
+    else:
+        _fg10_card(host,"",clean,glyph,line,hero)
+
+func _fg09_profile_cards(scroll: ScrollContainer,original: Label,tab_name: String,actor: DiscipleState) -> void:
     var exact := original.text
     scroll.remove_child(original)
     var stack := VBoxContainer.new()
     stack.name = "FG09ProfileReading"
     stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    stack.add_theme_constant_override("separation",5)
+    stack.add_theme_constant_override("separation",6)
     scroll.add_child(stack)
     var toggle := Button.new()
     toggle.name = "FG09ProfileDetailToggle"
-    toggle.text = "Thông tin đầy đủ"
-    toggle.tooltip_text = "Mở toàn bộ nội dung hồ sơ gốc, không rút gọn chỉ số."
+    toggle.text = "Chi tiết"
+    toggle.tooltip_text = "Mở toàn bộ nội dung hồ sơ gốc và chỉ số chính xác."
     toggle.toggle_mode = true
-    toggle.custom_minimum_size.y = 30
+    toggle.custom_minimum_size.y = 27
     IMPERIAL_UI02.skin_navigation(toggle,false)
-    _fg05_raster_button(toggle,"resources/manual",18)
+    _fg05_raster_button(toggle,"resources/manual",17)
     toggle.add_theme_font_size_override("font_size",12)
     stack.add_child(toggle)
     var cards := VBoxContainer.new()
     cards.name = "FG09ProfileSummary"
+    cards.set_meta("fg10_tab",tab_name)
     cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    cards.add_theme_constant_override("separation",5)
+    cards.add_theme_constant_override("separation",6)
     stack.add_child(cards)
-    var glyph: String = str({"Tổng Quan":"facilities/disciple","Thuộc tính":"resources/gold_orb",
-        "Công pháp":"resources/manual","Hành Trang":"resources/cargo","Huyết Mạch":"resources/spirit_flask",
-        "Thể Chất":"resources/body_orb","Quan hệ":"resources/disciple_token"}.get(tab_name,"resources/manual"))
-    var shown := 0
+    var snapshot: Dictionary = _disciple_snapshot(actor)
+    var life: Dictionary = snapshot.get("life",{})
+    var progress: Dictionary = snapshot.get("progression",{})
+    var combat: Dictionary = snapshot.get("combat",{})
+    var stats: Dictionary = combat.get("stats",{})
+    var lines: Array[String] = []
     for raw in exact.split("\n",false):
         var line := str(raw).strip_edges()
-        if line.is_empty():
-            continue
-        if tab_name == "Tổng Quan" and (line.begins_with("Tu Vi: ") or line.begins_with("Luyện Thể: ")):
-            continue
-        # More details remain available verbatim through the reading toggle.
-        # Never hide a critical current injury notice in a capped summary.
-        var urgent := line.begins_with("Trọng thương:") or line.begins_with("Đang điều trị trọng thương")
-        if shown >= 8 and not urgent:
-            continue
-        var row := PanelContainer.new()
-        row.tooltip_text = line
-        row.mouse_filter = Control.MOUSE_FILTER_PASS
-        row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        row.add_theme_stylebox_override("panel",_fg09_surface(Color("492e25") if urgent else Color("183a32"),
-            Color("c39166") if urgent else Color("476b5d")))
-        cards.add_child(row)
-        var h := HBoxContainer.new()
-        h.add_theme_constant_override("separation",7)
-        row.add_child(h)
-        if shown == 0 or urgent:
-            var icon_texture: Texture2D = IMPERIAL_UI02.texture(glyph)
-            if icon_texture != null:
-                _facility04_picture(h,icon_texture,Vector2(30,30))
-        var values := VBoxContainer.new()
-        values.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        values.add_theme_constant_override("separation",1)
-        h.add_child(values)
-        var divider := line.find(":")
-        if divider > 0 and divider < 38 and divider < line.length()-1:
-            var key := _fg09_label(line.substr(0,divider),11,FG_MUTE,true)
-            values.add_child(key)
-            var value := _fg09_label(line.substr(divider+1).strip_edges(),16 if shown == 0 else 14,FG_GOLD if shown == 0 else FG_WHITE,true)
-            value.max_lines_visible = 2
-            value.tooltip_text = line
-            values.add_child(value)
-        else:
-            var value := _fg09_label(line,14,FG_WHITE,false)
-            value.max_lines_visible = 3
-            values.add_child(value)
-        shown += 1
+        if not line.is_empty():
+            lines.append(line)
+    var handled: Array[String] = []
+    match tab_name:
+        "Tổng Quan", "Thuộc tính":
+            for line in lines:
+                if line.begins_with("Trọng thương:") or line.begins_with("Đang điều trị trọng thương"):
+                    var warning := _fg10_card(cards,"Trọng thương",line,"resources/jade_pills",line)
+                    warning.add_theme_stylebox_override("panel",_fg09_surface(Color("492e25"),Color("c39166")))
+            if bool(snapshot.get("authentic_v2",false)) and bool(progress.get("ready",false)):
+                var hp := float(life.get("hp",actor.hp))
+                var max_hp := float(life.get("max_hp",actor.max_hp))
+                var stamina := float(life.get("expedition_stamina",actor.stamina))
+                var vitals := _fg10_row(cards)
+                _fg10_card(vitals,"HP","%s/%s"%[_fg09_number(hp),_fg09_number(max_hp)],"resources/jade_pills","HP %.0f/%.0f"%[hp,max_hp])
+                _fg10_card(vitals,"Thể lực","%s/100"%_fg09_number(stamina),"resources/body_orb","Thể lực %.0f/100"%stamina)
+                var power := _fg10_row(cards)
+                var attack := float(stats.get("attack",0.0))
+                var defense := float(stats.get("defense",0.0))
+                _fg10_card(power,"Công",_fg09_number(attack),"resources/sword","Công %.1f"%attack)
+                _fg10_card(power,"Thủ",_fg09_number(defense),"resources/gold_orb","Thủ %.1f"%defense)
+                handled.assign(["HP ","Công ","Tu Vi: ","Luyện Thể: "])
+            var count := 0
+            for line in lines:
+                var skip := false
+                for prefix in handled:
+                    if line.begins_with(prefix):
+                        skip = true
+                var urgent := line.begins_with("Trọng thương:") or line.begins_with("Đang điều trị trọng thương")
+                if urgent:
+                    continue
+                if skip:
+                    continue
+                if tab_name == "Thuộc tính" and not (line.begins_with("Linh Căn:") or line.begins_with("Đặc Chất:") or line.begins_with("Huyết Mạch:") or not bool(progress.get("ready",false))):
+                    continue
+                if count < 4:
+                    _fg10_line_tile(cards,line,"facilities/disciple" if count == 0 else "")
+                    count += 1
+        "Công pháp":
+            var loadout := _fg10_row(cards)
+            var slots := 0
+            for line in lines:
+                if line.begins_with("Bí kíp đã lưu:") or line.begins_with("Công pháp đã học:"):
+                    _fg10_line_tile(cards,line,"resources/manual",true)
+                    cards.move_child(loadout,cards.get_child_count()-1)
+                elif line.begins_with("• Chủ Tu:") or line.begins_with("• Phụ Tu"):
+                    _fg10_line_tile(loadout,line,"resources/manual")
+                    slots += 1
+                elif line.begins_with("Nghiên cứu:"):
+                    _fg10_line_tile(cards,line,"resources/blue_orb")
+            if slots == 0:
+                loadout.queue_free()
+                for line in lines:
+                    if line.begins_with("• "):
+                        _fg10_line_tile(cards,line,"resources/manual")
+        "Hành Trang":
+            var balance := _fg10_row(cards)
+            _fg10_card(balance,"Ví",_fg09_number(float(actor.wallet)),"resources/gold_orb","Ví cá nhân: %d"%actor.wallet,true)
+            _fg10_card(balance,"Linh thạch",_fg09_number(float(actor.spirit_stones)),"resources/ling_stone","Linh thạch cá nhân: %d"%actor.spirit_stones,true)
+            _fg10_card(balance,"Cống hiến",_fg09_number(float(actor.contribution_points)),"resources/disciple_token","Điểm cống hiến: %d"%actor.contribution_points,true)
+            for line in lines:
+                if line.begins_with("Hành trang ·") or line.begins_with("Hàng giao dịch cá nhân ·") or line.begins_with("Chiến lợi phẩm chờ nhập ·"):
+                    _fg10_line_tile(cards,line,"resources/cargo")
+                elif line.begins_with("• "):
+                    _fg10_line_tile(cards,line,"resources/cargo")
+        "Huyết Mạch", "Thể Chất":
+            var glyph := "resources/spirit_flask" if tab_name == "Huyết Mạch" else "resources/body_orb"
+            for i in range(lines.size()):
+                _fg10_line_tile(cards,lines[i],glyph if i == 0 else "",i == 0)
+        "Quan hệ":
+            for line in lines:
+                if line.begins_with("Đồng hành ưu tiên:"):
+                    _fg10_line_tile(cards,line,"facilities/disciple",true)
+                elif line.begins_with("• "):
+                    var chunks := line.trim_prefix("• ").split(" · ",false,1)
+                    if chunks.size() == 2:
+                        _fg10_card(cards,chunks[0],chunks[1],"resources/disciple_token",line)
+                    else:
+                        _fg10_line_tile(cards,line,"resources/disciple_token")
+    if cards.get_child_count() == 0:
+        for line in lines:
+            _fg10_line_tile(cards,line,"resources/manual")
     original.custom_minimum_size.x = 0
     original.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     original.text = exact
@@ -3816,12 +3920,44 @@ func _fg09_profile_cards(scroll: ScrollContainer,original: Label,tab_name: Strin
     toggle.toggled.connect(func(open: bool) -> void:
         cards.visible = not open
         original.visible = open
-        toggle.text = "Tóm tắt hồ sơ" if open else "Thông tin đầy đủ"
+        toggle.text = "Tóm tắt" if open else "Chi tiết"
         scroll.scroll_vertical = 0)
 
+const FG10_GEAR_ATLAS := preload("res://art/uiux/imperial_ui02/resources/profile_gear_atlas.png")
+const FG10_GEAR_SLOTS := ["weapon","armor","talisman","head","cloak","bracers","gloves","belt","boots","pendant","ring"]
+
+func _fg10_slot_icon(slot: String) -> Texture2D:
+    var index := FG10_GEAR_SLOTS.find(slot)
+    if index < 0:
+        return IMPERIAL_UI02.texture("resources/cargo")
+    var icon := AtlasTexture.new()
+    icon.atlas = FG10_GEAR_ATLAS
+    icon.region = Rect2((index%4)*96,floori(float(index)/4.0)*96,96,96)
+    icon.filter_clip = true
+    return icon
+
+func _fg10_gear_color(grade: String) -> Color:
+    if grade.begins_with("r24_grade6_"):
+        var rank := clampi(grade.trim_prefix("r24_grade6_").to_int(),1,6)
+        return [Color("9cb6a9"),Color("75c9a4"),Color("8ebbf1"),Color("bf9aed"),Color("eab875"),Color("f5dfa1")][rank-1]
+    if grade.begins_with("r24_grade_"):
+        var rank := clampi(grade.trim_prefix("r24_grade_").to_int(),1,12)
+        return [Color("9cb6a9"),Color("75c9a4"),Color("8ebbf1"),Color("bf9aed"),Color("eab875"),Color("f5dfa1")][floori(float(rank-1)/2.0)]
+    return VIS_EQUIPMENT.color_for(grade)
+
+func _fg10_effect_excerpt(item: Dictionary) -> String:
+    if item.is_empty():
+        return "Chưa trang bị"
+    var effects := _disciple_equipment_effect_text(item).trim_prefix("Thuộc tính vật phẩm: ")
+    var pieces := effects.split(" · ",false)
+    var brief: Array[String] = []
+    for i in range(mini(3,pieces.size())):
+        brief.append(_fg10_compact_line(pieces[i]))
+    return " · ".join(brief) if not brief.is_empty() else effects
+
 func _fg09_equipment_grid(manager: VBoxContainer,scroll: ScrollContainer,actor: DiscipleState) -> void:
-    # Existing command-bearing controls stay attached and keep their exact
-    # signal bindings and item metadata. The grid is a slot selector only.
+    # Existing command-bearing controls remain attached and maintain exact
+    # signals, option metadata, prices, disabled state and comparison source.
     var slot_keys: Array[String] = []
     for raw in manager.get_children():
         var key := str(raw.name)
@@ -3831,18 +3967,26 @@ func _fg09_equipment_grid(manager: VBoxContainer,scroll: ScrollContainer,actor: 
         return
     var wallet := manager.get_node_or_null("EquipmentWallet") as Label
     if wallet != null:
+        var equipped_count := 0
+        for key in slot_keys:
+            if not equipment_system.equipped_item(state,actor,StringName(key)).is_empty():
+                equipped_count += 1
         wallet.tooltip_text = wallet.text
-        wallet.text = "Ví %s  ·  Ngân khố %s  ·  %d ô" % [
-            _fg09_number(float(actor.wallet)),_fg09_number(float(state.sect.treasury)),slot_keys.size()]
+        wallet.text = "Đang dùng %d/%d  ·  Ví %s  ·  Ngân khố %s" % [
+            equipped_count,slot_keys.size(),_fg09_number(float(actor.wallet)),_fg09_number(float(state.sect.treasury))]
         wallet.add_theme_font_size_override("font_size",13)
         wallet.add_theme_color_override("font_color",FG_MUTE)
         wallet.mouse_filter = Control.MOUSE_FILTER_PASS
+    var note := manager.get_node_or_null("EquipmentCombatV2Note") as Label
+    if note != null:
+        note.text = "Chọn ô để xem chỉ số và trang bị"
+        note.custom_minimum_size.y = 14
     var grid := GridContainer.new()
     grid.name = "FG09EquipmentSlots"
-    grid.columns = 5
+    grid.columns = 6
     grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    grid.add_theme_constant_override("h_separation",4)
-    grid.add_theme_constant_override("v_separation",4)
+    grid.add_theme_constant_override("h_separation",5)
+    grid.add_theme_constant_override("v_separation",5)
     manager.add_child(grid)
     manager.move_child(grid,mini(2,manager.get_child_count()-1))
     for slot_key in slot_keys:
@@ -3853,24 +3997,49 @@ func _fg09_equipment_grid(manager: VBoxContainer,scroll: ScrollContainer,actor: 
         button.name = "FG09GearSlot_"+slot_key
         button.set_meta("fg09_slot",slot_key)
         var grade := str(equipped.get("quality","pham"))
-        var edge := Color("48685a") if equipped.is_empty() else VIS_EQUIPMENT.color_for(grade)
+        var edge := Color("48685a") if equipped.is_empty() else _fg10_gear_color(grade)
         button.set_meta("fg09_edge",edge)
-        button.text = "%s\n%s%s" % [_equipment_slot_name(slot),
-            "Trống" if equipped.is_empty() else "Đã mặc"," · Khóa" if locked else ""]
+        button.set_meta("fg10_equipped",not equipped.is_empty())
+        var enhancement := int(equipped.get("r24_enhancement",0))
+        var display_state := "Trống" if equipped.is_empty() else ("+%d"%enhancement if bool(equipped.get("r24_earned",false)) else "Đã mặc")
+        if locked:
+            display_state += " · Khóa"
+        button.text = "%s\n%s"%[_equipment_slot_name(slot),display_state]
         button.tooltip_text = "%s · %s\n%s" % [_equipment_slot_name(slot),
             "Chưa trang bị" if equipped.is_empty() else str(equipped.get("name",equipped.get("id","?"))),
             "Ô khóa" if locked else "Tự động"]
         if not equipped.is_empty():
-            button.tooltip_text += "\n"+_disciple_equipment_effect_text(equipped)
-        button.custom_minimum_size = Vector2(0,45)
+            button.tooltip_text += "\n"+equipment_system.quality_name(StringName(grade))+"\n"+_disciple_equipment_effect_text(equipped)
+        button.custom_minimum_size = Vector2(0,62)
         button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         button.clip_text = true
-        button.add_theme_font_size_override("font_size",12)
+        button.add_theme_font_size_override("font_size",11)
         button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
-        var icon_key := "resources/sword" if slot_key == "weapon" else ("resources/talisman" if slot_key in ["talisman","pendant","ring"] else "resources/cargo")
-        _fg05_raster_button(button,icon_key,18)
+        button.icon = _fg10_slot_icon(slot_key)
+        button.expand_icon = true
+        button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+        button.add_theme_constant_override("icon_max_width",26)
+        button.add_theme_constant_override("h_separation",1)
         button.pressed.connect(Callable(self,"_fg09_select_gear_slot").bind(manager,slot_key))
         grid.add_child(button)
+        var current := manager.get_node_or_null("EquipmentCurrent_"+slot_key) as Label
+        if current != null:
+            current.tooltip_text = button.tooltip_text
+            current.set_meta("fg10_grade_color",edge)
+            current.text = "%s · %s"%[_equipment_slot_name(slot),"Chưa trang bị" if equipped.is_empty() else str(equipped.get("name",equipped.get("id","?")))]
+            if not equipped.is_empty():
+                current.text += " · "+equipment_system.quality_name(StringName(grade))
+                if bool(equipped.get("r24_earned",false)):
+                    current.text += " +%d"%enhancement
+            if locked:
+                current.text += " · Khóa"
+            var effect_label := _fg09_label(_fg10_effect_excerpt(equipped),12,FG_MUTE)
+            effect_label.name = "FG10GearStats_"+slot_key
+            effect_label.tooltip_text = button.tooltip_text
+            effect_label.max_lines_visible = 2
+            manager.add_child(effect_label)
+            manager.move_child(effect_label,current.get_index()+1)
     if not slot_keys.has(_fg09_equipment_slot):
         _fg09_equipment_slot = slot_keys[0]
     _fg09_select_gear_slot(manager,_fg09_equipment_slot)
@@ -3880,14 +4049,15 @@ func _fg09_select_gear_slot(manager: VBoxContainer,slot_key: String) -> void:
     _fg09_equipment_slot = slot_key
     for child in manager.get_children():
         var key := str(child.name)
-        if child is Control and (key.begins_with("EquipmentCurrent_") or key.begins_with("EquipmentControls_") or key.begins_with("EquipmentPreview_")):
-            var prefix := "EquipmentCurrent_" if key.begins_with("EquipmentCurrent_") else (
-                "EquipmentControls_" if key.begins_with("EquipmentControls_") else "EquipmentPreview_")
-            (child as Control).visible = key.trim_prefix(prefix) == slot_key
+        if child is Control:
+            for prefix in ["EquipmentCurrent_","EquipmentControls_","EquipmentPreview_","FG10GearStats_"]:
+                if key.begins_with(prefix):
+                    (child as Control).visible = key.trim_prefix(prefix) == slot_key
+                    break
             if child is Label and key.begins_with("EquipmentCurrent_"):
                 var label := child as Label
-                label.add_theme_font_size_override("font_size",16)
-                label.add_theme_color_override("font_color",FG_GOLD)
+                label.add_theme_font_size_override("font_size",15)
+                label.add_theme_color_override("font_color",label.get_meta("fg10_grade_color",FG_GOLD))
     var grid := manager.get_node_or_null("FG09EquipmentSlots") as GridContainer
     if grid == null:
         return
@@ -3896,13 +4066,25 @@ func _fg09_select_gear_slot(manager: VBoxContainer,slot_key: String) -> void:
         if button == null:
             continue
         var selected := str(button.get_meta("fg09_slot","")) == slot_key
+        var equipped := bool(button.get_meta("fg10_equipped",false))
         var edge: Color = button.get_meta("fg09_edge",FG_MUTE)
-        button.add_theme_stylebox_override("normal",_fg09_surface(Color("c9ae70") if selected else Color("183a32"),FG_GOLD if selected else edge))
-        button.add_theme_stylebox_override("hover",_fg09_surface(Color("e0c68d") if selected else Color("2a5144"),FG_GOLD))
-        button.add_theme_stylebox_override("pressed",_fg09_surface(Color("c9ae70"),FG_GOLD))
-        button.add_theme_color_override("font_color",FG_DEEP if selected else FG_WHITE)
-        button.add_theme_color_override("font_hover_color",FG_DEEP if selected else FG_WHITE)
-        button.add_theme_color_override("font_pressed_color",FG_DEEP)
+        var base := Color("254b40") if equipped else Color("132d2c")
+        var normal := _fg09_surface(base.lightened(0.11) if selected else base,FG_GOLD if selected else edge)
+        normal.set_border_width_all(2 if selected else 1)
+        normal.content_margin_left = 3
+        normal.content_margin_right = 3
+        normal.content_margin_top = 2
+        normal.content_margin_bottom = 2
+        var hover := normal.duplicate() as StyleBoxFlat
+        hover.bg_color = base.lightened(0.14)
+        hover.border_color = FG_GOLD
+        button.add_theme_stylebox_override("normal",normal)
+        button.add_theme_stylebox_override("hover",hover)
+        button.add_theme_stylebox_override("pressed",hover)
+        button.add_theme_color_override("font_color",FG_GOLD if selected else (FG_WHITE if equipped else FG_MUTE))
+        button.add_theme_color_override("font_hover_color",FG_WHITE)
+        button.add_theme_color_override("font_pressed_color",FG_GOLD)
+        button.add_theme_color_override("icon_normal_color",Color.WHITE if equipped or selected else Color("9baea4"))
 
 func _vis_toggle_profile_reduced(disciple_id: StringName, tab_name: String) -> void:
     VIS_QUALITY.cycle_mode()
