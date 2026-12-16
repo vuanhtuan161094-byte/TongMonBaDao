@@ -1,0 +1,27 @@
+name: One-off exact duplicate CI source cleanup
+on:
+  push:
+    branches: [ops/durable-ci-source-migration-20261216]
+    paths: ['.github/workflows/ops-cleanup-duplicates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: tmb-verified-ci-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.repository == 'vuanhtuan161094-byte/TongMonBaDao' && github.ref == 'refs/heads/ops/durable-ci-source-migration-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+      - name: Remove only byte-equivalent redundant CI source copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/cleanup_duplicate_sources.py
