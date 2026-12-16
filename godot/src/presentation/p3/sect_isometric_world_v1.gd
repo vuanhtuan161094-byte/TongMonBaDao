@@ -1415,16 +1415,50 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             anchors.assign([Vector2(8,30),Vector2(40,10),Vector2(79,12),Vector2(113,9),Vector2(153,48),Vector2(184,49),Vector2(9,96),Vector2(39,96),Vector2(79,96),Vector2(115,98),Vector2(151,97),Vector2(184,96),Vector2(10,145),Vector2(78,184),Vector2(114,145),Vector2(151,184),Vector2(185,145)])
         _:
             anchors.assign([Vector2(12,11),Vector2(77,11),Vector2(151,12),Vector2(40,48),Vector2(115,48),Vector2(185,48),Vector2(10,96),Vector2(78,96),Vector2(151,96),Vector2(40,145),Vector2(115,145),Vector2(185,145),Vector2(40,184),Vector2(114,184),Vector2(185,184)])
-    # Landmarks take priority; preserve a safe buffer from every combat clearing.
-    var landmark_cells: Array[Vector2i]=[Vector2i(39,48),Vector2i(113,96),Vector2i(151,145),Vector2i(78,184)]
+    # Curated landmark pockets. Test the actual mirrored cell, not the old
+    # unmirrored anchor, and keep scenery from hiding the landmark silhouette.
+    var landmark_cells: Array[Vector2i]=[]
+    var sites: Array[Vector2i]=[Vector2i(39,48),Vector2i(113,96),Vector2i(151,145),Vector2i(78,184),Vector2i(10,49),Vector2i(185,96),Vector2i(96,10)]
     for j in range(landmarks.size()):
-        var at: Vector2i=landmark_cells[j]
-        if realm%2==1:
-            at.x=GRID.x-1-at.x
-        if _pve_visual_camp_distance(Vector2(at))<13.0:
-            continue
-        occupied[at]=true
-        result.append({"id":str(landmarks[j]),"cell":at,"height":230.0 if str(landmarks[j]).contains("gate") or str(landmarks[j]).contains("temple") or str(landmarks[j]).contains("pavilion") else 135.0,"scale":1.0})
+        for n in range(sites.size()):
+            var at: Vector2i=sites[(j+n)%sites.size()]
+            if realm%2==1:
+                at.x=GRID.x-1-at.x
+            if realm%3==0:
+                at.y=GRID.y-1-at.y
+            if occupied.has(at) or _pve_visual_camp_distance(Vector2(at))<16.0 or _pve_visual_trail_distance(Vector2(at))<4.0 or _pve_biome_pool_alpha(Vector2(at))>0.15:
+                continue
+            var id:=str(landmarks[j])
+            var h:=330.0 if id.contains("gate") or id.contains("temple") or id.contains("pavilion") else 205.0
+            occupied[at]=true
+            landmark_cells.append(at)
+            result.append({"id":id,"cell":at,"height":h,"scale":1.0})
+            break
+    # Waterfalls are unique shoreline accents, not randomly scattered trees.
+    if bool(pve_realm_art_profile.get("waterfall_at_shore",false)):
+        var pool: Array=pve_realm_art_profile["hazard_pool"]
+        var shore_center:=Vector2(float(pool[0]),float(pool[1]))
+        var shore_size:=Vector2(float(pool[2]),float(pool[3]))
+        for n in range(24):
+            var at:=Vector2i((shore_center+Vector2.from_angle(TAU*float(n)/24.0)*shore_size*0.75).round())
+            if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at) or occupied.has(at) or _pve_visual_camp_distance(Vector2(at))<16.0 or _pve_biome_pool_alpha(Vector2(at))<0.45:
+                continue
+            occupied[at]=true
+            landmark_cells.append(at)
+            result.append({"id":"BP_waterfall","cell":at,"height":260.0,"scale":1.0})
+            break
+    # Ruins retain authored diagonal directions, but no unverified modular
+    # sockets: two separated wall fragments flank one landmark pocket.
+    if bool(pve_realm_art_profile.get("architecture_ruins",false)) and not landmark_cells.is_empty():
+        var centre: Vector2i=landmark_cells[0]
+        var offsets: Array[Vector2i]=[Vector2i(-5,3),Vector2i(4,-5)]
+        for j in range(offsets.size()):
+            var at: Vector2i=centre+offsets[j]
+            if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at) or occupied.has(at) or _pve_visual_camp_distance(Vector2(at))<14.0 or _pve_visual_trail_distance(Vector2(at))<3.1:
+                continue
+            occupied[at]=true
+            var id: String=["BP_wall_ne_sw","BP_wall_nw_se"][j]
+            result.append({"id":id,"cell":at,"height":155.0,"scale":1.0})
     for k in range(anchors.size()):
         var center: Vector2=anchors[k]
         if realm%2==1:
@@ -1433,8 +1467,8 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             center.y=float(GRID.y-1)-center.y
         var phase:=posmod(realm*7919+k*1543,997)
         center+=Vector2(float(phase%7-3),float(int(phase/7)%7-3))
-        var count:=26 if pattern in ["mountain","court","ravine"] else 19
-        var radii:=Vector2(12.0+float(phase%7),7.0+float(phase%6))
+        var count:=15+phase%24 if pattern in ["mountain","court","ravine"] else 10+phase%21
+        var radii:=Vector2(9.0+float(phase%15),5.0+float(phase%12))
         if pattern=="wind":
             radii=Vector2(17.0,5.5)
         for i in range(count):
@@ -1453,13 +1487,18 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
                 continue
             var near:=false
             for q: Vector2i in landmark_cells:
-                if Vector2(at).distance_to(Vector2(q))<6.0:
+                if Vector2(at).distance_to(Vector2(q))<10.0:
                     near=true
             if near:
                 continue
             var palette: Array=low if small else tall
             var id:=str(palette[seed%palette.size()])
-            var height:=55.0+float(seed%45) if small else 225.0+float(seed%100)
+            var water:=_pve_biome_pool_alpha(Vector2(at))
+            if water>0.34 and not id in ["BP_lotus","BP_reed","BP_coral","BP_water_rock","BP_shore_ledge","BP_ice_cluster","BP_glacier","BP_lava_rock"]:
+                continue
+            if id in ["BP_lotus","BP_reed","BP_coral"] and water<0.20:
+                continue
+            var height:=42.0+float(seed%55) if small else 160.0+float(seed%145)
             if not small and (id.contains("wall_") or id.contains("rock") or id.contains("cluster")):
                 height=100.0+float(seed%50)
             occupied[at]=true
@@ -2643,6 +2682,17 @@ static func _pve_direct_path_alpha(cell: Vector2) -> float:
 
 # Reuse one ground-mask sample per half-grid vertex across the existing
 # cached draw layers. All materials share the same actual atlas page.
+func _pve_biome_pool_alpha(point: Vector2) -> float:
+    var raw: Array=pve_realm_art_profile.get("hazard_pool",[])
+    if raw.size()!=4:
+        return 0.0
+    var center:=Vector2(float(raw[0]),float(raw[1]))
+    var radii:=Vector2(float(raw[2]),float(raw[3]))
+    var d: float=((point-center)/radii).length()
+    d+=0.10*sin(point.x*0.17+point.y*0.08)+0.07*cos(point.y*0.18-point.x*0.09)
+    var safe:=smoothstep(12.0,19.0,_pve_visual_camp_distance(point))*smoothstep(3.1,7.0,_pve_visual_trail_distance(point))
+    return clampf((1.0-smoothstep(0.75,1.13,d))*safe,0.0,1.0)
+
 func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
     var key:=Vector2i(roundi(point.x*2.0),roundi(point.y*2.0))
     if pve_world_atlas_mask_cache.has(key):
@@ -2661,12 +2711,7 @@ func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
         var hazard_kind:=str(pve_realm_art_profile.get("biome_hazard","none"))
         if hazard_kind!="none":
             # Art-only peripheral pools/chasm. Keep existing trails and camps dry.
-            var edge:=minf(minf(point.x,point.y),minf(float(GRID.x)-point.x,float(GRID.y)-point.y))
-            var shore:=1.0-smoothstep(13.0,31.0,edge+5.0*sin(point.x*0.12+point.y*0.08))
-            if hazard_kind=="ravine":
-                shore*=smoothstep(0.05,0.72,0.5+0.5*sin(point.y*0.095+point.x*0.06))
-            var safe:=smoothstep(12.0,19.0,_pve_visual_camp_distance(point))*smoothstep(3.1,7.0,_pve_visual_trail_distance(point))
-            var pool:=clampf(shore*safe,0.0,1.0)
+            var pool:=_pve_biome_pool_alpha(point)
             weights[0]=pool
             weights[2]=pool*pool*0.85
             weights[3]*=1.0-pool
