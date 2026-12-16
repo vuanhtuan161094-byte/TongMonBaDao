@@ -1,0 +1,29 @@
+{
+  "revision": "PXT08_R3_IN_PROGRESS",
+  "art_only": true,
+  "map_composition": false,
+  "physical_activation": false,
+  "approval": "PENDING_NATIVE_AND_OWNER",
+  "sources": [
+    {
+      "id": "meadow_source_candidate",
+      "file": "meadow_source_candidate.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "87cffec5fc20539197a85568a68472f431935aa3b89133772a324859f8560739",
+      "original_png_sha256": "e2a756ce0d585375874e2ac81d1c7ef8b6f496acc33384b0a26ef7f4ac8cff28",
+      "source": "built-in ImageGen, owner-authorized isolated PvE environment material only; full-resolution WebP quality 92 archive, original PNG not committed",
+      "prompt": "Straight overhead orthographic ground material, full bleed tranquil xianxia MMORPG open meadow of low cropped fine mossy grass, subtle irregular earthy green tonal fields, sparse individual tiny wisps; hand-painted premium Guofeng, no distinct flower clusters, no conspicuous repeated tufts, grid, path, objects, shadows, horizon, border, text or vignette; subdued sage green olive jade, seamless-ready square, standalone material not scene."
+    }
+  ],
+  "forest_source": "requested; no verified completed source at checkpoint",
+  "remaining": [
+    "Independent forest material; preserve existing trail/pavers and good props",
+    "Prepare periodic-safe materials without visible motifs; sample world-space stochastic patches",
+    "Bake 512-world-unit chunks at 2x density with overlap gutters; retain only visible cache; verify boundaries, pan/eviction and p95",
+    "Native Godot 100/180/240 and far-pan with real existing character/monster/VFX samples; compare R2.1; direct inline image delivery confirmed by owner before art acceptance",
+    "Target 8.5/10; no R1 composition, no runtime/gameplay activation, no merge main or other LOCK changes"
+  ]
+}
