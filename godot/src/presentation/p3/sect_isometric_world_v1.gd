@@ -463,6 +463,8 @@ var pve_world_atlas_used: Dictionary = {}
 var pve_world_atlas_decals: Dictionary = {}
 var pve_world_atlas_mask_cache: Dictionary = {}
 var pve_ambient_mask: Texture2D
+var pve_polish_fringe_mesh: ArrayMesh
+const PVE_POLISH_FRINGE := 9
 var pve_daylight: CanvasModulate
 var pve_weather: Dictionary = {}
 var pve_dust: Array[Dictionary] = []
@@ -1421,28 +1423,78 @@ func _draw_pve_atlas_decals() -> void:
                 draw_texture_rect(tex,rect,false,Color(1,1,1,0.78))
                 pve_world_atlas_used[str(row["id"])]=true
 
+# P04: cached noninteractive forest-floor fringe outside the original 192x192
+# playable grid. Uses G04 of the existing atlas, never a new terrain/spawn cell.
+# Vertex alpha fades naturally to the existing background; no screen vignette.
+func _pve_polish_fringe() -> ArrayMesh:
+    if pve_polish_fringe_mesh != null:
+        return pve_polish_fringe_mesh
+    var vertices:=PackedVector2Array()
+    var colors:=PackedColorArray()
+    var uvs:=PackedVector2Array()
+    var indices:=PackedInt32Array()
+    var corners: Array[Vector2]=[Vector2(-0.5,-0.5),Vector2(0.5,-0.5),Vector2(0.5,0.5),Vector2(-0.5,0.5)]
+    for y in range(-PVE_POLISH_FRINGE,GRID.y+PVE_POLISH_FRINGE):
+        for x in range(-PVE_POLISH_FRINGE,GRID.x+PVE_POLISH_FRINGE):
+            var cell:=Vector2i(x,y)
+            if Rect2i(Vector2i.ZERO,GRID).has_point(cell):
+                continue
+            var base:=vertices.size()
+            for corner in corners:
+                var at:=Vector2(cell)+corner
+                var outside:=maxf(maxf(-0.5-at.x,at.x-(float(GRID.x)-0.5)),maxf(-0.5-at.y,at.y-(float(GRID.y)-0.5)))
+                var fringe:=1.1*sin(at.x*0.27+at.y*0.19)+0.7*cos(at.y*0.36-at.x*0.21)
+                var alpha:=1.0-smoothstep(0.5,float(PVE_POLISH_FRINGE)-0.8,maxf(0.0,outside+fringe))
+                var depth:=clampf((at.x+at.y)/float(GRID.x+GRID.y),0.0,1.0)
+                var tint:=Color(0.64,0.75,0.70).lerp(Color(0.79,0.84,0.68),depth)
+                vertices.append(project(at))
+                colors.append(Color(tint.r,tint.g,tint.b,alpha))
+            uvs.append_array(_pve_atlas_uvs("G04",master_meadow_uvs(cell)))
+            indices.append_array(PackedInt32Array([base,base+1,base+2,base,base+2,base+3]))
+    var arrays: Array=[]
+    arrays.resize(Mesh.ARRAY_MAX)
+    arrays[Mesh.ARRAY_VERTEX]=vertices
+    arrays[Mesh.ARRAY_COLOR]=colors
+    arrays[Mesh.ARRAY_TEX_UV]=uvs
+    arrays[Mesh.ARRAY_INDEX]=indices
+    pve_polish_fringe_mesh=ArrayMesh.new()
+    pve_polish_fringe_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES)
+    return pve_polish_fringe_mesh
+
+# Fixed world-space light direction, consistent with atlas single-view art.
+# Contact and canopy layers are ground-only: actors and telegraphs stay clear.
 func _draw_pve_ground_atmosphere() -> void:
     if not is_pve_open_field() or pve_ambient_mask == null or camera == null:
         return
-    # Grounded canopy shadows and broad drifting sunlight; draw below all
-    # actors/telegraphs, so no loss of combat legibility and no stat effects.
+    var sun:=clampf(float(pve_weather.get("sun",1.0)),0.0,1.0)
+    var shadow_strength:=lerpf(0.72,1.0,sun)
     for chunk in active_chunks:
         for item in decoration_items_by_chunk.get(chunk,[]):
-            var at: Vector2 = item["world"]
+            var at: Vector2=item["world"]
             if not _visible_world(at):
                 continue
-            var tex: Texture2D = item["texture"]
-            var height := float(tex.get_height())*float(item["scale"])
-            var extent := Vector2(height*0.96,height*0.32)
-            draw_texture_rect(pve_ambient_mask,Rect2(at+Vector2(height*0.15,2.0)-extent*0.5,extent),false,Color(0.10,0.12,0.10,0.20))
-        for i in range(2):
-            var seed := posmod(chunk.x*7919+chunk.y*104729+i*3137,997)
-            var anchor := project(Vector2(chunk*CHUNK)+Vector2(float(seed%CHUNK),float(int(seed/CHUNK)%CHUNK)))
-            var at := anchor+Vector2(sin(pve_clock*0.10+seed)*52.0,cos(pve_clock*0.08+seed)*27.0)
-            if not _visible_world(at):
-                continue
-            var extent := Vector2(230.0+float(seed%70),100.0+float(seed%30))
-            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(1.0,0.97,0.91,0.035))
+            var tex: Texture2D=item["texture"]
+            var scale_factor:=float(item["scale"])
+            var height:=float(item.get("atlas_visible_height",0.0))*scale_factor
+            if height<=0.0:
+                height=float(tex.get_height())*scale_factor
+            var width:=float(tex.get_width())*scale_factor
+            var id:=str(item.get("direct_kind",""))
+            var low:=height<100.0
+            var solid:=id.begins_with("R") or id.begins_with("A")
+            var contact_width:=clampf(width*(0.48 if solid else 0.30),18.0,110.0)
+            var contact:=Vector2(contact_width,clampf(contact_width*0.38,8.0,36.0))
+            if not low:
+                var cast_extent:=Vector2(clampf(width*0.86,36.0,245.0),clampf(height*0.33,18.0,110.0))
+                var cast_center:=at+Vector2(height*0.23,height*0.08)
+                draw_texture_rect(pve_ambient_mask,Rect2(cast_center-cast_extent*0.5,cast_extent),false,Color(0.13,0.19,0.14,0.24*shadow_strength))
+            draw_texture_rect(pve_ambient_mask,Rect2(at-contact*0.5,contact),false,Color(0.09,0.13,0.10,(0.18 if low else 0.39)*shadow_strength))
+        # Quiet, fixed broad light patches: no swimming light tied to camera.
+        var seed:=posmod(chunk.x*7919+chunk.y*104729,997)
+        var at:=project(Vector2(chunk*CHUNK)+Vector2(float(seed%CHUNK),float(int(seed/CHUNK)%CHUNK)))
+        if _visible_world(at):
+            var extent:=Vector2(350.0+float(seed%110),140.0+float(seed%45))
+            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(1.0,0.95,0.78,0.075*sun))
 
 # Visual-only local weather. Use the existing authoritative hunt clock so
 # reloads recover the same atmospheric phase, without new Save fields.
@@ -2342,7 +2394,10 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
         # Ground-only material variation. No new colliders, trees, roads or
         # props; low-frequency meadow and dry-earth patches retain readability.
         var patch := 0.50+0.30*sin(x*0.27+y*0.09)+0.19*cos(y*0.31-x*0.10)
-        return Color(0.91,0.95,0.92).lerp(Color(0.99,1.0,0.97),clampf(patch,0.0,1.0))
+        var depth:=clampf((x+y)/float(GRID.x+GRID.y),0.0,1.0)
+        var depth_tint:=Color(0.86,0.93,0.95).lerp(Color(1.0,0.99,0.90),smoothstep(0.08,0.92,depth))
+        var ground_tint:=Color(0.91,0.95,0.92).lerp(Color(0.99,1.0,0.97),clampf(patch,0.0,1.0))
+        return ground_tint*depth_tint
     var path_weight := 0.0
     var blocked_weight := 0.0
     for dy in range(-1,2):
@@ -2513,7 +2568,10 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i,layer: int=0) -> ArrayMesh:
                 vertices.append(project(Vector2(cell)+corners[i]))
                 var region := _pve_visual_region(Vector2(cell)+corners[i])
                 var tint: Color = [Color(0.82,0.91,0.81),Color(0.86,0.90,0.83),Color(0.94,0.96,0.87),Color(0.89,0.93,0.86)][region]
-                colors.append(Color(tint.r,tint.g,tint.b,weights[i]) if not path_layer else Color(1.0,1.0,1.0,weights[i]))
+                var point:=Vector2(cell)+corners[i]
+                var depth:=clampf((point.x+point.y)/float(GRID.x+GRID.y),0.0,1.0)
+                var grade:=Color(0.88,0.95,0.98).lerp(Color(1.0,0.99,0.91),smoothstep(0.08,0.92,depth))
+                colors.append(Color(tint.r*grade.r,tint.g*grade.g,tint.b*grade.b,weights[i]) if not path_layer else Color(grade.r,grade.g,grade.b,weights[i]))
             # Original authored tile has periodic boundaries. Use the
             # existing cell-global material UVs, not a screenshot backdrop.
             uvs.append_array(_pve_atlas_uvs(str(PVE_ATLAS_LAYER_IDS[layer]),master_meadow_uvs(cell)))
@@ -2959,6 +3017,8 @@ func _draw() -> void:
     # Ground layer first: cached meshes remain valid for all camera positions.
     # Visibility still uses the original active_chunks and the existing camera.
     var stone_field := pve_landscape and is_pve_open_field()
+    if stone_field and pve_world_atlas_entries.has("G04"):
+        draw_mesh(_pve_polish_fringe(),PVE_ATLAS_GROUND)
     for chunk_id in active_chunks:
         var ground := (pve_open_field_ground_texture if pve_open_field_ground_texture != null else PVE_STONE_CLEARING) if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
         if _master_active():
@@ -3177,7 +3237,11 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
                 if actor_foot.y <= place.y and Rect2(art_rect.position+(place if is_pve_open_field() else Vector2.ZERO),art_rect.size).intersects(Rect2(actor_foot-Vector2(22,80),Vector2(44,82))):
                     opacity = 0.24
                     break
-        var tint := Color(0.95,0.98,0.93,opacity) if is_pve_open_field() else Color(1,1,1,opacity)
+        var tint:=Color(1,1,1,opacity)
+        if is_pve_open_field():
+            var cell: Vector2i=item.get("cell",Vector2i.ZERO)
+            var depth:=clampf(float(cell.x+cell.y)/float(GRID.x+GRID.y),0.0,1.0)
+            tint=Color(0.84,0.92,0.96,opacity).lerp(Color(1.0,0.99,0.91,opacity),smoothstep(0.08,0.92,depth))
         draw_texture_rect(tex,art_rect,false,tint)
         draw_set_transform(Vector2.ZERO)
     else:
