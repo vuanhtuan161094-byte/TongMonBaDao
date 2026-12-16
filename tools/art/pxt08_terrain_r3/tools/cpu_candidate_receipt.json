@@ -1,0 +1,30 @@
+{
+  "revision": "PXT08_R3_CPU_CANDIDATE",
+  "parent": "b59290b783644da34954d5e3400b516e14f7f583",
+  "scope": "offline tool only; no new art or Godot/Web acceptance",
+  "source_kind": "synthetic_test_only",
+  "chunk_world": 512,
+  "density": 2,
+  "gutter_px": 8,
+  "patch_world": 192,
+  "overlap_horizontal": "PASS",
+  "overlap_vertical": "PASS",
+  "deterministic_rebake": "PASS",
+  "lru_limit": 3,
+  "evictions": 4,
+  "elapsed_seconds": 3.464,
+  "approval": "PENDING_NATIVE_AND_OWNER",
+  "map_composition": false,
+  "physical_activation": false,
+  "remaining": [
+    "Run actual existing meadow source",
+    "Independent forest material",
+    "Native Godot integration in isolated review only",
+    "Visible cache lifecycle and pan/FPS P95/P99 proof",
+    "Owner art gate before composition"
+  ],
+  "commands": [
+    "python tools/art/pxt08_terrain_r3/tools/chunk_bake.py --self-test --out /tmp/pxt08-r3-selftest",
+    "python tools/art/pxt08_terrain_r3/tools/chunk_bake.py --source tools/art/pxt08_terrain_r3/assets/meadow_source_candidate.webp --out /tmp/pxt08-r3-meadow"
+  ]
+}
