@@ -618,15 +618,27 @@ func _prepare_pve_ground_art() -> void:
 func _prepare_pve_open_field_ground_art() -> void:
     pve_open_field_ground_texture=PVE_ATLAS_GROUND
     pve_world_atlas_pages={"ground":PVE_ATLAS_GROUND,"low_vegetation":PVE_ATLAS_LOW,"trees":PVE_ATLAS_TREES,"rock_landmark":PVE_ATLAS_ROCKS}
-    var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(PVE_ATLAS_ROOT+"atlas.json"))
+    var biome:=not pve_realm_art_profile.is_empty()
+    var registry: String="biome_atlas.json" if biome else "atlas.json"
+    var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(PVE_ATLAS_ROOT+registry))
     if not raw is Dictionary:
         push_error("PVE WORLD ATLAS missing registry")
         return
     var entries: Dictionary = raw.get("entries",{})
     var pages: Dictionary = raw.get("pages",{})
-    if entries.size()!=43 or pages.size()!=4:
+    if entries.size()!=(83 if biome else 43) or pages.size()!=(5 if biome else 4):
         push_error("PVE WORLD ATLAS invalid page or region count")
         return
+    if biome:
+        pve_world_atlas_pages.clear()
+        for page_id in pages:
+            var info: Dictionary=pages[page_id]
+            var texture:=load(PVE_ATLAS_ROOT+str(info["file"])) as Texture2D
+            if texture==null or texture.get_size()!=Vector2(float(info["size"][0]),float(info["size"][1])):
+                push_error("PVE BIOME invalid texture "+str(page_id))
+                return
+            pve_world_atlas_pages[str(page_id)]=texture
+        pve_open_field_ground_texture=pve_world_atlas_pages.get("biome_ground") as Texture2D
     for id in entries:
         var row: Dictionary=entries[id]
         var page: Texture2D=pve_world_atlas_pages.get(str(row["page"])) as Texture2D
@@ -641,17 +653,30 @@ func _prepare_pve_open_field_ground_art() -> void:
         tex.filter_clip=true
         pve_world_atlas_textures[str(id)]=tex
     pve_world_atlas_entries=entries
-    print("PVE_WORLD_ATLAS_READY pages=4 regions=",entries.size())
+    print("PVE_WORLD_ATLAS_READY pages=",pages.size()," regions=",entries.size())
+
+func _pve_base_ground_id() -> String:
+    return str(pve_realm_art_profile.get("ground","G01"))
+
+func _pve_layer_ground_id(layer: int) -> String:
+    if pve_realm_art_profile.is_empty():
+        return str(PVE_ATLAS_LAYER_IDS[layer])
+    return str(pve_realm_art_profile["ground_layers"][layer])
+
+func _pve_fringe_ground_id() -> String:
+    return str(pve_realm_art_profile.get("fringe","G04"))
 
 func _pve_atlas_uvs(id: String, coordinates: PackedVector2Array) -> PackedVector2Array:
     if not pve_world_atlas_entries.has(id):
         return coordinates
-    var bounds: Array=pve_world_atlas_entries[id]["rect"]
+    var entry: Dictionary=pve_world_atlas_entries[id]
+    var bounds: Array=entry["rect"]
+    var page: Texture2D=pve_world_atlas_pages[str(entry["page"])]
     var origin:=Vector2(float(bounds[0]),float(bounds[1]))
     var extent:=Vector2(float(bounds[2]),float(bounds[3]))
     var result:=PackedVector2Array()
     for uv in coordinates:
-        result.append((origin+uv*extent)/PVE_ATLAS_GROUND.get_size())
+        result.append((origin+uv*extent)/page.get_size())
     return result
 
 func pve_world_atlas_receipt() -> Dictionary:
@@ -1399,7 +1424,7 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
         if _pve_visual_camp_distance(Vector2(at))<13.0:
             continue
         occupied[at]=true
-        result.append({"id":str(landmarks[j]),"cell":at,"height":230.0 if str(landmarks[j]) in ["A01","A05"] else 135.0,"scale":1.0})
+        result.append({"id":str(landmarks[j]),"cell":at,"height":230.0 if str(landmarks[j]).contains("gate") or str(landmarks[j]).contains("temple") or str(landmarks[j]).contains("pavilion") else 135.0,"scale":1.0})
     for k in range(anchors.size()):
         var center: Vector2=anchors[k]
         if realm%2==1:
@@ -1435,7 +1460,7 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             var palette: Array=low if small else tall
             var id:=str(palette[seed%palette.size()])
             var height:=55.0+float(seed%45) if small else 225.0+float(seed%100)
-            if not small and id in ["R01","R04","R07"]:
+            if not small and (id.contains("wall_") or id.contains("rock") or id.contains("cluster")):
                 height=100.0+float(seed%50)
             occupied[at]=true
             result.append({"id":id,"cell":at,"height":height,"scale":1.0})
@@ -1475,7 +1500,9 @@ func _draw_pve_stone_details() -> void:
 # Ground decals are independent regions of the ground page, beneath actors.
 # Sparse deterministic placement is cached per visible chunk.
 func _draw_pve_atlas_decals() -> void:
-    if pve_world_atlas_entries.is_empty():
+    # The new source contains tiles and props, not legacy bamboo decals.
+    # Biome ground detail is delivered by the authored material layers.
+    if pve_world_atlas_entries.is_empty() or not pve_realm_art_profile.is_empty():
         return
     for chunk: Vector2i in active_chunks:
         if not pve_world_atlas_decals.has(chunk):
@@ -1533,9 +1560,11 @@ func _pve_polish_fringe() -> ArrayMesh:
                 var alpha:=1.0-smoothstep(0.5,float(PVE_POLISH_FRINGE)-0.8,maxf(0.0,outside+fringe))
                 var depth:=clampf((at.x+at.y)/float(GRID.x+GRID.y),0.0,1.0)
                 var tint:=Color(0.64,0.75,0.70).lerp(Color(0.79,0.84,0.68),depth)
+                if not pve_realm_art_profile.is_empty():
+                    tint=Color(0.83,0.87,0.89).lerp(Color(0.98,0.98,0.94),depth)
                 vertices.append(project(at))
                 colors.append(Color(tint.r,tint.g,tint.b,alpha))
-            uvs.append_array(_pve_atlas_uvs("G04",master_meadow_uvs(cell)))
+            uvs.append_array(_pve_atlas_uvs(_pve_fringe_ground_id(),master_meadow_uvs(cell)))
             indices.append_array(PackedInt32Array([base,base+1,base+2,base,base+2,base+3]))
     var arrays: Array=[]
     arrays.resize(Mesh.ARRAY_MAX)
@@ -2548,7 +2577,7 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
                 # mutable CanvasItem repeat state, no clamping to edge color.
                 var uv0 := Vector2(posmod(ix,PVE_STONE_TILE_CELLS),posmod(iy,PVE_STONE_TILE_CELLS))/float(PVE_STONE_TILE_CELLS)
                 var step_uv := 1.0/float(PVE_STONE_TILE_CELLS)
-                uvs.append_array(_pve_atlas_uvs("G01",PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])))
+                uvs.append_array(_pve_atlas_uvs(_pve_base_ground_id(),PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])))
             else:
                 for corner in [Vector2(0,-HALF_H),Vector2(HALF_W,0),Vector2(0,HALF_H),Vector2(-HALF_W,0)]:
                     var point: Vector2 = center+corner-texture_center
@@ -2628,6 +2657,22 @@ func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
         grass*=float(pve_realm_art_profile.get("cover",1.0))
         paving=maxf(paving,grass*float(pve_realm_art_profile.get("paving",0.0)))
     var weights:=PackedFloat32Array([grass,paving,grass*forest*0.57,grass*forest*smoothstep(0.36,0.83,woodland)*0.84,grass*forest*(1.0-woodland)*0.52,grass*(1.0-grass)*0.85])
+    if not pve_realm_art_profile.is_empty():
+        var hazard_kind:=str(pve_realm_art_profile.get("biome_hazard","none"))
+        if hazard_kind!="none":
+            # Art-only peripheral pools/chasm. Keep existing trails and camps dry.
+            var edge:=minf(minf(point.x,point.y),minf(float(GRID.x)-point.x,float(GRID.y)-point.y))
+            var shore:=1.0-smoothstep(13.0,31.0,edge+5.0*sin(point.x*0.12+point.y*0.08))
+            if hazard_kind=="ravine":
+                shore*=smoothstep(0.05,0.72,0.5+0.5*sin(point.y*0.095+point.x*0.06))
+            var safe:=smoothstep(12.0,19.0,_pve_visual_camp_distance(point))*smoothstep(3.1,7.0,_pve_visual_trail_distance(point))
+            var pool:=clampf(shore*safe,0.0,1.0)
+            weights[0]=pool
+            weights[2]=pool*pool*0.85
+            weights[3]*=1.0-pool
+            weights[4]*=1.0-pool
+            weights[5]*=1.0-pool
+            weights[1]*=1.0-pool
     pve_world_atlas_mask_cache[key]=weights
     return weights
 
@@ -2660,13 +2705,15 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i,layer: int=0) -> ArrayMesh:
                 vertices.append(project(Vector2(cell)+corners[i]))
                 var region := _pve_visual_region(Vector2(cell)+corners[i])
                 var tint: Color = [Color(0.82,0.91,0.81),Color(0.86,0.90,0.83),Color(0.94,0.96,0.87),Color(0.89,0.93,0.86)][region]
+                if not pve_realm_art_profile.is_empty():
+                    tint=Color.WHITE
                 var point:=Vector2(cell)+corners[i]
                 var depth:=clampf((point.x+point.y)/float(GRID.x+GRID.y),0.0,1.0)
                 var grade:=Color(0.88,0.95,0.98).lerp(Color(1.0,0.99,0.91),smoothstep(0.08,0.92,depth))
                 colors.append(Color(tint.r*grade.r,tint.g*grade.g,tint.b*grade.b,weights[i]) if not path_layer else Color(grade.r,grade.g,grade.b,weights[i]))
             # Original authored tile has periodic boundaries. Use the
             # existing cell-global material UVs, not a screenshot backdrop.
-            uvs.append_array(_pve_atlas_uvs(str(PVE_ATLAS_LAYER_IDS[layer]),master_meadow_uvs(cell)))
+            uvs.append_array(_pve_atlas_uvs(_pve_layer_ground_id(layer),master_meadow_uvs(cell)))
             indices.append_array(PackedInt32Array([base,base+1,base+2,base,base+2,base+3]))
     if not vertices.is_empty():
         var arrays := []
@@ -3109,8 +3156,10 @@ func _draw() -> void:
     # Ground layer first: cached meshes remain valid for all camera positions.
     # Visibility still uses the original active_chunks and the existing camera.
     var stone_field := pve_landscape and is_pve_open_field()
-    if stone_field and pve_world_atlas_entries.has("G04"):
-        draw_mesh(_pve_polish_fringe(),PVE_ATLAS_GROUND)
+    if stone_field and pve_world_atlas_entries.has(_pve_fringe_ground_id()):
+        draw_mesh(_pve_polish_fringe(),pve_open_field_ground_texture)
+        if not pve_realm_art_profile.is_empty():
+            pve_world_atlas_used[_pve_fringe_ground_id()]=true
     for chunk_id in active_chunks:
         var ground := (pve_open_field_ground_texture if pve_open_field_ground_texture != null else PVE_STONE_CLEARING) if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
         if _master_active():
@@ -3118,13 +3167,13 @@ func _draw() -> void:
         draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
     if stone_field:
         # All seven ground materials are regions of the same atlas texture.
-        pve_world_atlas_used["G01"]=true
+        pve_world_atlas_used[_pve_base_ground_id()]=true
         for chunk_id in active_chunks:
             for layer in [0,2,3,4,5,1]:
                 var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
                 if mesh.get_surface_count()>0:
-                    pve_world_atlas_used[str(PVE_ATLAS_LAYER_IDS[layer])]=true
-                    draw_mesh(mesh,PVE_ATLAS_GROUND)
+                    pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+                    draw_mesh(mesh,pve_open_field_ground_texture)
         _draw_pve_atlas_decals()
     if _master_active():
         _draw_master_roads()
