@@ -87,4 +87,38 @@ Other 17 preliminary art bindings: F11 Thổ K04 PT04; P12 Thủy K02 no PT; F13
 N readable strong silhouette, T actual new art/behavior and depth, S distinctive crescendo; no simple multiplied particle swarm. Skill brief fields ID/age/exact event/geometry/element, weapon, palette/material, charge, ritual, body action, release/flight, impact, conditional terrain, residual, conditional variants. N/A allowed. BC04 first settle this brief, then reusable source batches with approval; no endless generic charge research.
 
 ## 6. Arithmetic and remaining gates
-29 unique IDs (E1/F15/P13),12 selected,17 OPEN. F01 ordered R<A; extra occupation .15/.25/.30s. Base continuous ideal raw E opportunity cost 140/1.8*.15=11.667,210/1.6667*.25=31.499,280/1.5517*.30=54.134 %ATK. Vô Ảnh 75/.25*.30=90%ATK extra ideal cost, not actual lost integer hits; need full-kit AS/crit/P02/P04 and survival/armor/target-density comparison before coding. F10 R<A<command<closure verified; no body cost increase, later moving target contact and increased active root lifetime need testing. No runtime/Save replay/scheduler precision/source binding or FPS evidence. Design approval only; exact new art source and runtime implementation require separately scoped authorization. 
+29 unique IDs (E1/F15/P13),12 selected,17 OPEN. F01 ordered R<A; extra occupation .15/.25/.30s. Base continuous ideal raw E opportunity cost 140/1.8*.15=11.667,210/1.6667*.25=31.499,280/1.5517*.30=54.134 %ATK. Vô Ảnh 75/.25*.30=90%ATK extra ideal cost, not actual lost integer hits; need full-kit AS/crit/P02/P04 and survival/armor/target-density comparison before coding. F10 R<A<command<closure verified; no body cost increase, later moving target contact and increased active root lifetime need testing. No runtime/Save replay/scheduler precision/source binding or FPS evidence. Design approval only; exact new art source and runtime implementation require separately scoped authorization.
+
+## 7. Owner-selected 12-family art directions — 2026-12-16 ICT
+Owner explicitly: “Chốt toàn bộ mỹ thuật Kiếm Tu: D01–D10=C; E=B; F01=B; P02=B; F03=B; P04=B; F05=B; F06=B; F07=B; P07=B; F08=B; P09=B; F10=B. Tổng hợp master design và danh mục asset cho cả 12 kỹ năng, loại bỏ trùng lặp, đối chiếu kho asset hiện có, ghi quyết định vào PR72. Chưa ImageGen, chưa sửa runtime, giữ mọi LOCK.”
+Source review HEAD `66638cb6a068bb7371ab63d49861950789e09c9f`. OWNER_SELECTED art direction only; not actual binary/G3 art approval or permission to produce/import/activate. This adds art choices, not replacing earlier BC01–BC04=B timing or mechanical authority.
+
+| Decision | Owner-selected C |
+|---|---|
+|D01|Original xianxia + Korean light-first VFX|
+|D02|Energy-only sword qi (no hilt); summoned straight jian with compact horizontal guard (no V guard); giant sword has substantial volume/weight. Preserve exact held weapon.|
+|D03|Multiple layers, sharp core, deep translucent body and internal light flow|
+|D04|Five-element material identities plus skill accents; Lôi conditional, no new element/reaction; F10 Kim with optional lam-tím accent|
+|D05|Real age-specific silhouette, material and choreography; not scale/glow-only|
+|D06|Penetrating core + secondary directed fluid wake, coherent with actual velocity|
+|D07|Quick ordinary attacks, signature arts with readable crescendo within BC01 timing|
+|D08|Multilayer ritual with meaningful staged motion and depth where appropriate; no mandatory ritual, range frame or fake hit|
+|D09|Impact hierarchy ordinary/active/signature; actual contact only|
+|D10|Approve skill art direction first, deduplicate common assets before a scoped production batch|
+
+| ID | Owner-selected B art direction | Non-negotiable event/identity |
+|---|---|---|
+|E|Linh lực đa tầng: real held Kim cut, T/S distinct energy-only Thủy qi, Vô Ảnh compact|Actual E primary/projection; no ritual or extra root|
+|F01|Bạch Kim Phá Giới: keep sword, sharper multilayer body, 1/3/5 distinct strokes, fifth S crescendo|Actual strip/circle, long shape chops/circle thrusts; Liệt child, Phá Thế, Thiên child separate; STUN100 conditional, no added hit|
+|P02|Kiếm ấn Kim 1–4 marks, distinct Tam/Tuyệt expenditure|4 only lawful overflow; target-local count and spend, no passive cast|
+|F03|Thủy ảnh translucent directional wake, visible real trace anchor|Actual paths and legal conditional return; no new actor/teleport|
+|P04|Kiếm Tâm gathered around real blade, Song/Tam/Quy trajectories|Actual four-stack FULL; Song 1 extra, Tam 2, Quy 5; focus/split only actual selected mode, no fake swords/hits|
+|F05|Thổ self-guard like translucent layered spiritual armor, original engravings; Kim return|Self only, actual absorption/taunt/capacity and earned return; ordinary actions continue after .50s|
+|F06|Narrow sharp Kim qi; actual severed link; localized violet Lôi only on lawful conditional event|No false cancel, no fake damage or telegraph|
+|F07|Xích Viêm flame coat on held sword, hot core, translucent orange-red fire wake through ages|Real arm and expiry, transformed E only; no new sword/extra root|
+|P07|Hỏa ấn within wound, actual ignition flare, finite residual ember|Target-local actual wound/tick/ignition/transfer; no hit counter, E conversion or global reaction|
+|F08|Huyền Thủy straight detached jian with compact horizontal hilt, deep fluid body, coherent outgoing/recall wake|Original equipped sword visible; body free after .50s; actual return/third path and slow only if admitted|
+|P09|Stationary translucent afterimage, small Thừa Hư opening and enhanced existing E flash|No movement, additional actor or counter root; original-attacker opening only|
+|F10|Thiên Đạo layered sword formation, staged ritual, grouping and cinematic convergence; rare giant distinct|Kim; 9/18/36 visible in 3/6/12 paid groups, W/C/C′ and original path ceilings, exclusive ellipse OR giant, no extra hit|
+
+The 36 treatments in the [12-family briefs and deduplicated asset registry](../../../../source_art/vfx/sword_bc01_art_production/SKILL_ART_BRIEFS.md#owner-selected-art-consolidation--2026-12-16) are the operational art crosswalk; their original candidate evidence remains historical. 35 shared/unique production modules, 92 skill-to-module references, not 35 atlas files; 1 KEEP isolated, 1 BLOCK exact source, 29 REWORK, 4 NEW. Counts are a planning taxonomy chosen to consolidate these art directions, not new gameplay or actual asset acceptance. No deletion/rename of any binaries. F11 and 16 other unselected designs stay OPEN (P12 direction only); CHG01 HOLD, PT06 out of scope. Preserve F01 freeze until explicit production scope, source-first G3 and all native/runtime/PvE HOLDs, ONE GAME/STUDIO, Save v5, non-combat/economy/+25 locks, PR72 draft, no merge/Cloud. No ImageGen or asset/runtime changes in this turn.

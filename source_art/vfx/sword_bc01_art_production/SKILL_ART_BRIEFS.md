@@ -128,3 +128,79 @@ Owner selects C at 2026-12-14 16:25 ICT. Design authority: 6b561ec299b0191014ace
 - **Thần:** 36 visible swords/12 groups, strongest convergence; rare equal-area ellipse OR giant only on exclusive real outcome.
 - **Module/anchor/conditional binding:** RIT01, PRJ, ATK01, IMP01, AFT, COM01. Body free at .75/1/1.25. Preserve W/C/C′, actual command, phase budgets, falloff, route ceilings, exclusive rare outcomes and target fallback. No terrain by default, no duplicate hit at staging or tail.
 
+## Owner-selected art consolidation — 2026-12-16
+Owner selects D01–D10=C and all twelve family art choices B, recorded in [BC01 §7](../../../docs/design/skill_studio/research/SWORD_BALANCED_CINEMATIC_MASTER_BC01.md#7-owner-selected-12-family-art-directions--2026-12-16-ict). This section governs current art intent; original sections retain exact age-specific clocks and source study history, not binary approval. For P04 Nhân Song means ONE paid child (base + child), not two extra; Tam TWO and Quy FIVE, conditional actual source. For F01 distinguish actual fifth circle thrust from single-target Thiên child; no F10 giant reuse by default. For E Vô Ảnh/K06 energy is cosmetic and independent Thủy projection only if lawful. F05 actual taunt and guard capacity, F06 real Lôi, F08 real slow and P09 original-attacker cue are conditional. E/P04/P02 use their exact cards; old brief phrasing cannot supersede them. No new preparation dependency; CHG01 remains HOLD.
+
+### Source-inventory reconciliation
+At `66638cb6a068bb7371ab63d49861950789e09c9f` checked Git blob SHA for 21/21 paths against existing [Batch10 manifest](../sword_postreset_batch10/manifest.json) and [BC01 manifest](manifest.json): 10 derived atlases (240 source samples, not unique new frames), four R1 raster studies (incl mask), and seven distinct upstream sources (five sword_03/04/05/06/08 historical atlases, SP01-A jade-blade, CC0 mikodrak ZIP). All matched. Prior R0 10 PNG rejected, not imported; R1 source studies only. [BC01 README](README.md) records exact source and deficiencies. [Ngọc Lưu](../jade_current/README.md) is editable Effekseer material study, owner art pending; not a new accepted school energy or runtime binding. [F01 session](../../../tools/vfx/studio_v2/sword_production/session.json) historical isolated fixtures and chat archive receipts; does not resolve exact K01 approved R2 source. Chat E01 contact sheet + textures and F01 Painted R2/Golden-Blue atlas/Kim Mạch frame samples inspected in previous review: thin core, baked/overlapping tail, light-background contrast and Liên Kiếm Nhân scale inadequate; keep proven reference, not approved masters. Other local/chat binaries not recovered or verified into Git by this turn. No complete repo-wide tree/byte-duplicate scan claimed, no source deletion. Scope dedup is logical by source/material/shape/event; source hashes remain historical. G3 art/native acceptance cannot be inferred from blob matches.
+
+### Deduplicated production registry (35 module IDs; all statuses below concern source art planning)
+KEEP = existing narrow acceptance preserved; BLOCK = exact protected source unavailable; REWORK = candidate exists or historical source is suitable as reference but requires correction/independent authoring; NEW = specific missing distinct art in scoped inventory, not proof absent throughout full repository. ID is an art-layer key, never a runtime ID. 1 KEEP, 1 BLOCK, 29 REWORK, 4 NEW. Existing K/PT IDs retained; MX/SL/TR/IM/ST/GI/FM/AF are scoped component crosswalk keys, not replacement of the BC01 RIT/ATK/PRJ/IMP registry. IM01 alias maps exactly to IMP01 R4. No PT06, CHG01 or Mộc modules added. A-F are planning groups, not authorization.
+
+|ID|Asset / function|Disposition|Source / required correction|Batch|
+|---|---|---|---|---|
+|K01|Bạch Kim held identity|BLOCK|BC01 manifest; F01 session held blade fixture is not proof of exact K01 approved R2. Recover exact bytes/hash; never substitute.|A|
+|K02|Huyền Thủy detached jian (horizontal guard)|REWORK|R1 K02 cell + SP01-A blade; distinguish true fluid body from K05.|A|
+|K03|Xích Viêm flame coat on held blade|REWORK|Batch10 F07/CC0 fire; R0 rejected. New material study, no recolor-only or inventory swap.|C|
+|K04|Huyền Thổ heavy guard overlay|REWORK|Batch10 F05 guard/absorb; R0 rejected. No new physical equipped sword.|D|
+|K05|Thiên Đạo summoned jian + giant variant|REWORK|R1 K05 cell, Batch10 F10; exact giant morphology review; keep one source with distinct silhouette variant.|A|
+|GI01|F01 falling Kim child + circle closure silhouette variants|REWORK|Existing Kim Mạch footage/BC01 source studies; long rectangular shape chops downward, actual circle closure thrusts; child smaller/target-local, separate glyph and contact receipts. Not K05 signature giant.|A|
+|K06|Vô Ảnh material (not blade/actor)|REWORK|R1 K06 and P09 material study wrong silhouette; actor-bound alpha/wake, no moving clone.|B|
+|MX01|Shared neutral alpha / body / core / accent maps and UV erosion|REWORK|BC01 body_mask/core_emission source + R1 derived masks; separate authored channels and moving material; Ngọc Lưu editable study.|B|
+|SL01|Kim sweep: sharp core + translucent arc|REWORK|Batch10 F01 cut, R1 E/F01 cells, prior E01 L01–06 and Painted R2 contact images. Same master, separate E/F01 widths and cadence.|B|
+|SL02|Kim narrow linear qi / cut|REWORK|Batch10 F06 sever/P04 linked blade + 05/06 original; E/F01 child/F06/P04 reuse material with distinct event geometry.|B|
+|SL03|Thủy line and fan qi|REWORK|R1 E_Thuy_projection / 03/04 originals; fan is geometry/profile variant, not second root.|B|
+|SL04|Hỏa lawful flame arc|REWORK|Batch10 F07 fire_edge/CC0; fire red-orange with hot core, not yellow-lime.|C|
+|TR01|Kim directional trail and taper|REWORK|Batch10 F01, earlier Painted R2 ribbon; remove tangled/leading ribbon; actual movement vector.|B|
+|TR02|Thủy fluid wake and return trail|REWORK|R1 F03_Thuy_wake/F08_Thuy_return/AFT_Thuy_residue; true velocity/turn direction.|B|
+|TR03|Hỏa flame wake and ember trail|REWORK|Batch10 F07/P07 CC0; separated fire wake, not a persistent generic glow.|C|
+|IM01|IMP01 R4 isolated Kim contact|KEEP|BC01 exact isolated owner acceptance; retain existing source/reference, no replacement or blanket runtime acceptance.|E|
+|IM02|Thủy contact / droplet dispersion|NEW|R1 wave material not true impact; author local contact only.|E|
+|IM03|Hỏa contact + localized ignition flare variants|REWORK|Batch10 F07/P07 and CC0; separate blade hit vs admitted wound ignition.|C|
+|IM04|Thổ guard absorption pulse|REWORK|Batch10 F05 absorb; event-only, no fake HP.|D|
+|ST01|P02 1/2/3/4 Kiếm Huyệt marks + Tam/Tuyệt release|REWORK|Batch10 P02 mark/aperture/spend; R1 oversized aperture reduce. 4 only eligible overflow, no generic status stack.|E|
+|ST02|F01 actual shared fracture / Phá Thế opening|REWORK|Batch10 fracture; distinguish actual shred vs transient opening vs damage; avoid reuse as P02 tally.|E|
+|ST03|P04 four-stack / FULL / Dẫn Kiếm state|REWORK|Batch10 P04 full; actual child IDs SL02/TR01 or authorized element; no independent cast.|E|
+|ST04|F03 true trace anchor / return cue|REWORK|Batch10 F03 departure/path + R1 wake; anchor is position, not actor.|B|
+|ST05|F06 severed channel / Đoạn Mạch / conditional Lôi backlash|REWORK|Batch10 backlash candidate and 06 source; local branching violet, actual admission only.|E|
+|ST06|P07 actual wound / tick / flare / residual ember|REWORK|Batch10 P07 wound/ignition/ember and CC0. Reuses IM03/TR03 but preserves event-specific wound body.|C|
+|ST07|P09 Thừa Hư target-specific opening indicator|NEW|R1 wrong silhouette; distinct tiny sword-eye, not P02 count or public debuff.|E|
+|PT01|Thái Cực Tứ Kiếm optional F01|REWORK|RIT01 R2 local candidate/R0 rejected; no range frame; optional.|D|
+|PT02|Huyền Thủy Ngự Kiếm optional F08|REWORK|R1 water volume study not final glyph; optional.|D|
+|PT03|Liệt Diễm Phần Thiên optional F07|REWORK|R0 rejected; original fire-themed glyph; optional.|D|
+|PT04|Huyền Hoàng Trấn Sơn optional F05|REWORK|R0 rejected; original earth-themed glyph; optional.|D|
+|PT05|Vạn Kiếm Thiên Đồ F10 formation ritual|REWORK|R1 static count and R0 ritual rejected; layered functioning glyph, no fake hit area.|D|
+|FM01|F10 tri-sword grouping, W/C/C′ command and closure assets|REWORK|R1 9/18/36 study + Batch10 tri_sword/convergence/giant. One K05 library, finite grouping/spacing, path/closure and exclusive ellipse/giant variants.|F|
+|AF01|Shared material erosion / residual dissipate|REWORK|MX01 and R1/AFT wave, CC0 fireEnd; element-specific parameters and masks, no persistent damaging tail.|B|
+|ST08|F05 taunt / refractory / guard capacity cue|NEW|Batch10 only guard/absorption/return; author compact actual self/target cue and truthful current guard state; no ally shield.|E|
+|ST09|F08 Hàn Quang actual slow cue|NEW|Batch10 F08 flight/contact lacks separate verified admitted slow mark; no full trail slow.|E|
+
+### 12-family crosswalk (92 references → 35 unique IDs; no duplicate standalone source per skill)
+The original age-specific treatment/clock above remains in force. Reuse common source with exact material parameters, anchor and receipt, not a single visual effect in every situation. Optional PT only where allowed; conditional assets only on actual event. No duplicated hit due to multiple render layers. Existing earlier whole forms and P04 specialties remain lawful. All 35 used, zero unresolved registry references.
+
+|ID|Asset IDs|
+|---|---|
+|E|K01, MX01, SL01, SL03, TR01, TR02, IM01, IM02, K06, AF01|
+|F01|K01, GI01, MX01, SL01, SL02, TR01, IM01, ST02, PT01, AF01|
+|P02|MX01, ST01, SL02, IM01, AF01|
+|F03|K01, MX01, SL03, TR02, ST04, IM02, AF01|
+|P04|MX01, ST03, SL02, SL03, TR01, TR02, IM01, IM02, AF01|
+|F05|K01, K04, MX01, SL01, SL02, IM01, IM04, PT04, AF01, ST08|
+|F06|MX01, SL02, TR01, IM01, ST05, AF01|
+|F07|K01, K03, MX01, SL04, TR03, IM03, PT03, AF01|
+|P07|MX01, ST06, IM03, TR03, AF01|
+|F08|K01, K02, MX01, TR02, IM02, PT02, AF01, ST09|
+|P09|K06, MX01, ST07, SL01, IM01, AF01|
+|F10|K01, K05, MX01, TR01, IM01, PT05, FM01, AF01|
+
+### Proposed production order (not authorized in this decision)
+|Batch|Scope|Unique modules|Gate|
+|---|---|---:|---|
+|A|Protected sword recovery + K02/K05 and separate F01 closure shape|4|K01 exact byte acquisition or leave BLOCK; no rotating in substitute. Other work may proceed unless depends on it.|
+|B|Shared energy masks, Kim/Thủy sweep/qi, trails, trace and decay, afterimage|9|Source material at 100%/240%, dark/light, independently layered cohesion|
+|C|Fire coat, flame arc/wake, fire contact and Hỏa wound|5|Actual color/material distinction, duration, tick/ignition versus transformed E|
+|D|Earth guard and five original rituals|7|Only lawful event/optional ritual; depth and readability, no UI circles as attack|
+|E|Contact, event/state marks and status cues|9|True receipt, hit/miss/expiry, exact counts/no extra hits|
+|F|F10 placement, command/convergence, shape variants|1|Correct group counts and geometry, signature spacing, exclusive outcomes|
+
+No atlas count is finalized: partition by actual resolution, pivot, format and independently animated layer after source review, pack compatible assets without baked sword+trail duplication. Store RGBA/master + body/core/accent/alpha masks/UV flow; provenance/hash, trim and pivot, element, actual phase and contact/expire, directions, shared asset ID, atlas cell and version; use existing Studio V2 / Effekseer/approved tooling. No third-party protected reference copying. Human basic readability and representative 100/240% dark/light first; prohibit fake characters/actions, no new character animation. Require actual G3 source review/G3.5 native isolated timings before later runtime approval. For F10 worst visual count 30×36=1080 swords, 30×12=360 paid groups; no victim cap and do not reduce simulation coverage via LOD; visual budget/performance not tested here. Source acceptance separate from owner direction. No production, ImageGen, assets, scripts, game data, workflow, Save, native/PvE changes authorized or made in this document turn.
