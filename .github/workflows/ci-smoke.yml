@@ -98,8 +98,10 @@ jobs:
       map01_art_closure: ${{ contains(github.event.head_commit.message, '[map01-art-closure]') }}
 
   smoke:
+    environment: tmb-durable-read
     runs-on: ubuntu-latest
     permissions:
+      id-token: write
       contents: read
       actions: read
     timeout-minutes: 35
@@ -155,46 +157,96 @@ jobs:
           TMB_MINING_VISUAL_DIR: ${{ contains(github.event.head_commit.message, '[mining-visual]') && format('{0}/mining-transaction-snapshots', runner.temp) || '' }}
           TMB_FORGE_VISUAL_DIR: ${{ contains(github.event.head_commit.message, '[forge-visual]') && format('{0}/forge-transaction-snapshots', runner.temp) || '' }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
-      - name: Reuse exact R1 runtime modules for explicit Field capture
+      - name: Authenticate private immutable source 1
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
-        uses: actions/download-artifact@v4
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial
-      - name: Reuse exact R1 native source for explicit Field capture
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Reuse exact R1 runtime modules for explicit Field capture (durable)
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial_native
-      - name: Reuse exact R1 completed living source for explicit Field capture
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI282_runtime" "godot/art/map01/imperial"
+      - name: Authenticate private immutable source 2
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
-        uses: actions/download-artifact@v4
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial_native/living
-      - name: Reuse exact CI291 evaluated routes for explicit Field capture
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Reuse exact R1 native source for explicit Field capture (durable)
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
-        uses: actions/download-artifact@v4
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI282_native" "godot/art/map01/imperial_native"
+      - name: Authenticate private immutable source 3
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
+        id: tmb-drive-auth-3
+        uses: google-github-actions/auth@v2
         with:
-          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
-          run-id: 47868804332
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/field-ci291
-      - name: Retrieve exact CI377 V9 Blender runtime layers
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Reuse exact R1 completed living source for explicit Field capture (durable)
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-3.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI285" "godot/art/map01/imperial_native/living"
+      - name: Authenticate private immutable source 4
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
+        id: tmb-drive-auth-4
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Reuse exact CI291 evaluated routes for explicit Field capture (durable)
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && (contains(github.event.head_commit.message, '[field-visual]') || contains(github.event.head_commit.message, '[mining-visual]') || contains(github.event.head_commit.message, '[forge-visual]')) }}
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-4.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI291" "$RUNNER_TEMP/field-ci291"
+      - name: Authenticate private immutable source 5
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-runtime]') }}
-        uses: actions/download-artifact@v4
+        id: tmb-drive-auth-5
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-field-v9-blender-bef59f98f94ad8cea1c3f61fbb8c9ab702df56f0
-          run-id: 48747201240
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/field-v9-ci377
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI377 V9 Blender runtime layers (durable)
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-runtime]') }}
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-5.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI377" "$RUNNER_TEMP/field-v9-ci377"
       - name: Stage exact CI377 V9 alongside unchanged R1 source
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-runtime]') }}
         shell: bash
@@ -262,14 +314,24 @@ jobs:
           path: ${{ runner.temp }}/field-visual-evidence/
           if-no-files-found: warn
           retention-days: 14
-      - name: Retrieve exact CI450 connected mine runtime source
+      - name: Authenticate private immutable source 6
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && ((contains(github.event.head_commit.message, '[mining-visual]') && contains(github.event.head_commit.message, '[mining-r61]')) || contains(github.event.head_commit.message, '[forge-visual]')) }}
-        uses: actions/download-artifact@v4
+        id: tmb-drive-auth-6
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-mining-architecture-2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4
-          run-id: 49199738549
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/mining-ci450
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI450 connected mine runtime source (durable)
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && ((contains(github.event.head_commit.message, '[mining-visual]') && contains(github.event.head_commit.message, '[mining-r61]')) || contains(github.event.head_commit.message, '[forge-visual]')) }}
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-6.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI450" "$RUNNER_TEMP/mining-ci450"
       - name: Explicit KK living mining native acceptance
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[mining-visual]') }}
         timeout-minutes: 10
@@ -1033,11 +1095,13 @@ jobs:
 
 
   imperial_forge_b2:
+    environment: tmb-durable-read
     name: Living Forge B2 / physical source and actual native station cycle
     if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[forge-physical]') || contains(github.event.head_commit.message, '[forge-runtime]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
@@ -1058,42 +1122,80 @@ jobs:
             blender --version
           fi
           python3 -m py_compile tools/art/original_world_factory/render_forge_physical_b2.py tools/art/original_world_factory/stage_forge_physical_b2.py
-      - name: Retrieve immutable CI272 Imperial Blender source
+      - name: Authenticate private immutable source 1
         if: ${{ contains(github.event.head_commit.message, '[forge-physical]') }}
-        uses: actions/download-artifact@v4
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/forge-r1
-      - name: Retrieve exact CI285 living geometry registration
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve immutable CI272 Imperial Blender source (durable)
+        if: ${{ contains(github.event.head_commit.message, '[forge-physical]') }}
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI272" "$RUNNER_TEMP/forge-r1"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial_native/living
-      - name: Retrieve exact CI291 route proof
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI285 living geometry registration (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI285" "godot/art/map01/imperial_native/living"
+      - name: Authenticate private immutable source 3
+        id: tmb-drive-auth-3
+        uses: google-github-actions/auth@v2
         with:
-          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
-          run-id: 47868804332
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/forge-ci291
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI291 route proof (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-3.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI291" "$RUNNER_TEMP/forge-ci291"
       - name: Author and render exact B2 workshop, validate 5 stations and 15 routes
         if: ${{ contains(github.event.head_commit.message, '[forge-physical]') }}
         id: forge_geometry
         run: |
           set -euo pipefail
           blender -b "$RUNNER_TEMP/forge-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_forge_physical_b2.py -- godot/art/map01/imperial_native/living "$RUNNER_TEMP/forge-ci291/imperial-evaluated-routes.json" "$RUNNER_TEMP/forge-b2-source"
-      - name: Reuse exact CI487 FA01-08-R2 geometry-approved B2 source for runtime-only acceptance
+      - name: Authenticate private immutable source 4
         if: ${{ contains(github.event.head_commit.message, '[forge-runtime]') && !contains(github.event.head_commit.message, '[forge-physical]') }}
-        uses: actions/download-artifact@v4
+        id: tmb-drive-auth-4
+        uses: google-github-actions/auth@v2
         with:
-          name: forge-b2-physical-source-0bfbc91fea58a72e380340f5cd2ee108f82a1ac0
-          run-id: 49240049458
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/forge-b2-source
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Reuse exact CI487 FA01-08-R2 geometry-approved B2 source for runtime-only acceptance (durable)
+        if: ${{ contains(github.event.head_commit.message, '[forge-runtime]') && !contains(github.event.head_commit.message, '[forge-physical]') }}
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-4.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "Forge_B2_source" "$RUNNER_TEMP/forge-b2-source"
       - uses: actions/upload-artifact@v4
         if: ${{ always() && contains(github.event.head_commit.message, '[forge-physical]') }}
         with:
@@ -1103,27 +1205,54 @@ jobs:
           retention-days: 14
       - name: Install pinned Godot
         run: bash tools/qa/install_godot_linux.sh
-      - name: Retrieve exact CI282 native source
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 5
+        id: tmb-drive-auth-5
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial_native
-      - name: Retrieve exact CI282 closed runtime modules
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI282 native source (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-5.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI282_native" "godot/art/map01/imperial_native"
+      - name: Authenticate private immutable source 6
+        id: tmb-drive-auth-6
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial
-      - name: Retrieve locked CI450 mining source
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI282 closed runtime modules (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-6.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI282_runtime" "godot/art/map01/imperial"
+      - name: Authenticate private immutable source 7
+        id: tmb-drive-auth-7
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-mining-architecture-2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4
-          run-id: 49199738549
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/forge-ci450
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve locked CI450 mining source (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-7.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI450" "$RUNNER_TEMP/forge-ci450"
       - name: Stage exact B2 candidate beside locked Imperial and mining
         run: |
           set -euo pipefail
@@ -1234,24 +1363,35 @@ jobs:
           retention-days: 14
 
   imperial_ci267_isometric:
+    environment: tmb-durable-read
     name: Imperial CI267 exact saved scene / 25:13 camera review
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-ci267-isometric]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Download exact original CI267 saved Blender scene
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-native-plan-87e1612aa31574a656bcba59d562e2e425ec36a4
-          run-id: 47746271840
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci267-original
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Download exact original CI267 saved Blender scene (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI267" "$RUNNER_TEMP/ci267-original"
       - name: Verify source bytes and install original Blender toolchain
         run: |
           set -euo pipefail
@@ -1275,30 +1415,51 @@ jobs:
           retention-days: 14
 
   imperial_total_art:
+    environment: tmb-durable-read
     name: Imperial Total Art Direction / exact native scene landscape review
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-total-art]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Retrieve original native CI267 source and CI269 camera evidence
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-native-plan-87e1612aa31574a656bcba59d562e2e425ec36a4
-          run-id: 47746271840
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci267-original
-      - uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve original native CI267 source and CI269 camera evidence (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI267" "$RUNNER_TEMP/ci267-original"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-ci267-isometric-0dc95641b584748d46fed97fc3ce1fafe655b3c0
-          run-id: 47749430770
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci269-original
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore imperial-ci267-isometric-0dc95641b584748d46fed97fc3ce1fafe655b3c0 (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI269" "$RUNNER_TEMP/ci269-original"
       - name: Verify exact artifacts and install free Blender toolchain
         run: |
           set -euo pipefail
@@ -1326,24 +1487,35 @@ jobs:
           retention-days: 14
 
   imperial_workers:
+    environment: tmb-durable-read
     name: Imperial R1 / eight canonical profession exterior visual fixture
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-workers]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Download exact frozen CI272 R1 Blender exterior
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci272-original
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Download exact frozen CI272 R1 Blender exterior (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI272" "$RUNNER_TEMP/ci272-original"
       - name: Verify frozen exterior and prepare exact AT13 frames
         run: |
           set -euo pipefail
@@ -1378,38 +1550,67 @@ jobs:
   # Owner VEG-R1: source authoring only; do not replace the running ENV-R1
   # Web job, its immutable inputs, or any normal build's active assets.
   imperial_vegetation_r1:
+    environment: tmb-durable-read
     name: Imperial VEG-R1 / real source templates and native chunk captures
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[vegetation-r1]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Retrieve exact CI272 original Blender scene
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r1-original
-      - name: Retrieve exact CI282 native geometry
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI272 original Blender scene (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI272" "$RUNNER_TEMP/veg-r1-original"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r1-native
-      - name: Retrieve exact CI285 scenery registration
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI282 native geometry (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI282_native" "$RUNNER_TEMP/veg-r1-native"
+      - name: Authenticate private immutable source 3
+        id: tmb-drive-auth-3
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r1-living
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI285 scenery registration (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-3.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI285" "$RUNNER_TEMP/veg-r1-living"
       - name: Reconstruct and verify all source templates without moving placements
         shell: bash
         run: |
@@ -1446,38 +1647,67 @@ jobs:
           retention-days: 14
 
   imperial_vegetation_coverage:
+    environment: tmb-durable-read
     name: Imperial VEG-R4 / exact CI396 source and remaining 17 scenery chunks
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[vegetation-coverage]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Retrieve exact CI396 VEG-R3 editable source and three accepted renders
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-vegetation-r1-a6ad1b7df8ae747a1d9de787e42dbe57af99d505
-          run-id: 48945076741
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r4-accepted
-      - name: Retrieve exact CI282 native geometry
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI396 VEG-R3 editable source and three accepted renders (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI396_Vegetation_source" "$RUNNER_TEMP/veg-r4-accepted"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r4-native
-      - name: Retrieve exact CI285 scenery registration
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI282 native geometry (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI282_native" "$RUNNER_TEMP/veg-r4-native"
+      - name: Authenticate private immutable source 3
+        id: tmb-drive-auth-3
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r4-living
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI285 scenery registration (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-3.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI285" "$RUNNER_TEMP/veg-r4-living"
       - name: Bake exactly the missing 17 chunks, reuse 3 images byte-for-byte
         shell: bash
         run: |
@@ -1523,35 +1753,67 @@ jobs:
           retention-days: 14
 
   imperial_art_closure:
+    environment: tmb-durable-read
     name: Imperial ART-C1 / material bake of all nonempty terrain and static architecture
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art-closure]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/art-c1-original
-      - uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI272" "$RUNNER_TEMP/art-c1-original"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/art-c1-native
-      - uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76 (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI282_native" "$RUNNER_TEMP/art-c1-native"
+      - name: Authenticate private immutable source 3
+        id: tmb-drive-auth-3
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/art-c1-living
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-3.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI285" "$RUNNER_TEMP/art-c1-living"
       - name: Bake immutable source materials and verify exact registration
         shell: bash
         run: |
@@ -1602,31 +1864,51 @@ jobs:
           retention-days: 7
 
   imperial_mining_architecture:
+    environment: tmb-durable-read
     name: Imperial Mining R2 / exact parcel and physical interior geometry
     if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[mining-architecture]') || contains(github.event.head_commit.message, '[mining-route]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Retrieve immutable Imperial R1 Blender source
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/mining-r1
-      - name: Retrieve exact R1 living source registration
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve immutable Imperial R1 Blender source (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI272" "$RUNNER_TEMP/mining-r1"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/mining-r1-living
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact R1 living source registration (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI285" "$RUNNER_TEMP/mining-r1-living"
       - name: Build and render physical mine model from exact source
         if: ${{ contains(github.event.head_commit.message, '[mining-architecture]') }}
         shell: bash
@@ -1637,22 +1919,42 @@ jobs:
           blender --version
           python3 -m py_compile tools/art/original_world_factory/render_mining_architecture_r2.py
           blender -b "$RUNNER_TEMP/mining-r1/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_mining_architecture_r2.py -- "$RUNNER_TEMP/mining-r1-living" "$RUNNER_TEMP/mining-architecture-evidence"
-      - name: Retrieve exact accepted CI447 mining geometry and layers
+      - name: Authenticate private immutable source 3
         if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
-        uses: actions/download-artifact@v4
+        id: tmb-drive-auth-3
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-mining-architecture-b025b203fa54443cb6e65f15282e78d8f12aac08
-          run-id: 49195408591
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/mining-r61
-      - name: Retrieve exact CI291 warehouse route receipt
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact accepted CI447 mining geometry and layers (durable)
         if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
-        uses: actions/download-artifact@v4
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-3.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI447_Mining_source" "$RUNNER_TEMP/mining-r61"
+      - name: Authenticate private immutable source 4
+        if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
+        id: tmb-drive-auth-4
+        uses: google-github-actions/auth@v2
         with:
-          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
-          run-id: 47868804332
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/mining-ci291
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve exact CI291 warehouse route receipt (durable)
+        if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-4.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI291" "$RUNNER_TEMP/mining-ci291"
       - name: LMI01 exact native layers and LMI02 full physical connection gate
         if: ${{ contains(github.event.head_commit.message, '[mining-route]') }}
         shell: bash
@@ -1671,31 +1973,51 @@ jobs:
           retention-days: 14
 
   imperial_field_v9:
+    environment: tmb-durable-read
     name: Imperial Field V9 / exact Blender source transfer
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[field-v9-blender]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
+      id-token: write
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Retrieve immutable R1 source
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/field-v9-r1
-      - name: Retrieve completed R1 source registration
-        uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve immutable R1 source (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI272" "$RUNNER_TEMP/field-v9-r1"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/field-v9-r1-living
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Retrieve completed R1 source registration (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "CI285" "$RUNNER_TEMP/field-v9-r1-living"
       - name: Stage exact owner V9 archive from Drive
         shell: bash
         run: |

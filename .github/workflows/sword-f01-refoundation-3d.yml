@@ -37,6 +37,11 @@ jobs:
           retention-days: 14
           if-no-files-found: error
   native-effekseer:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    environment: tmb-durable-read
     needs: blender-source
     runs-on: ubuntu-24.04
     container: debian:13
@@ -49,17 +54,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            tools/ci
             tools/vfx/free_native_lab
             tools/vfx/studio_v2/sword_production/f01_refoundation_3d
             godot/labs/character_family/aschar_v9_batch1
             godot/labs/combat_lab/sword_batch6_20261124/f01_sharp_energy
-      - name: Restore exact R2 native material and particle source
-        uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: f01-individual-b308138eb2a85cd3f6643d78f524fe39da03db82
-          run-id: 49330682622
-          github-token: ${{ github.token }}
-          path: f01-r2-input
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore exact R2 native material and particle source (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "F01_R2_pinned" "f01-r2-input"
       - name: Restore actual Blender 3D pose renders
         uses: actions/download-artifact@v4
         with:

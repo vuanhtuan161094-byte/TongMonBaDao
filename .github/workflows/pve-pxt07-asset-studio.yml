@@ -12,28 +12,63 @@ permissions:
   actions: read
 jobs:
   source-audit:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    environment: tmb-durable-read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: pxt-r1-r3-review
-          path: old/pxt04
-          github-token: ${{ github.token }}
-          run-id: 49573049739
-      - uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore pxt-r1-r3-review (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "PXT04_review" "old/pxt04"
+      - name: Authenticate private immutable source 2
+        id: tmb-drive-auth-2
+        uses: google-github-actions/auth@v2
         with:
-          name: pxt05-r1-godot-review
-          path: old/pxt05
-          github-token: ${{ github.token }}
-          run-id: 49583784574
-      - uses: actions/download-artifact@v4
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore pxt05-r1-godot-review (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-2.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "PXT05_review" "old/pxt05"
+      - name: Authenticate private immutable source 3
+        id: tmb-drive-auth-3
+        uses: google-github-actions/auth@v2
         with:
-          name: pxt06-r1-godot-review
-          path: old/pxt06
-          github-token: ${{ github.token }}
-          run-id: 49608456187
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore pxt06-r1-godot-review (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-3.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "PXT06_review" "old/pxt06"
       - name: Audit exact source inventory and image hashes
         run: |
           set -euo pipefail
@@ -46,6 +81,11 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   studio:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    environment: tmb-durable-read
     needs: source-audit
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -60,12 +100,22 @@ jobs:
         with:
           name: pxt07-ag00-source-audit
           path: audit
-      - uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: pxt06-r1-editable-source
-          path: source
-          github-token: ${{ github.token }}
-          run-id: 49608456187
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore pxt06-r1-editable-source (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "PXT06_source_pinned" "source"
       - name: Install Blender and Godot
         run: |
           sudo apt-get update -qq

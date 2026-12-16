@@ -70,5 +70,95 @@
     "bytes": 45276846,
     "sha256": "6920a9713901015164245fb77fe90ea7b3391f6a2bb4c05a829f5458f9132464",
     "raw": true
+  },
+  "CI267": {
+    "file": "CI267.zip",
+    "bytes": 54102815,
+    "sha256": "3e0147c196445a84aa9bded7ae52cf391d9203e6daa45d14ebc20ec91323bdf9",
+    "raw": false
+  },
+  "CI269": {
+    "file": "CI269.zip",
+    "bytes": 13997197,
+    "sha256": "ac2c08c3aefe2d2a2f57eb964a55ecf4229c757a0a1bbb582c42ed6330f522d9",
+    "raw": false
+  },
+  "Forge_B2_source": {
+    "file": "Forge_B2_source.zip",
+    "bytes": 45594518,
+    "sha256": "b962288633372625f45198ea7ce159eb94de3e6db6c2a5c45234ee1036de06fb",
+    "raw": false
+  },
+  "CI396_Vegetation_source": {
+    "file": "CI396_Vegetation_source.zip",
+    "bytes": 75208015,
+    "sha256": "e2fbe1c5408cc5c27cd2cd4bbc06ce0dd962713ad1eff9695b1847b02eeae4be",
+    "raw": false
+  },
+  "CI447_Mining_source": {
+    "file": "CI447_Mining_source.zip",
+    "bytes": 13271745,
+    "sha256": "8677bbec679b312e44b42f35efdb586c91a97b47971c6b05ba2f8caefcdccd12",
+    "raw": false
+  },
+  "UWL_CI05_review": {
+    "file": "UWL_CI05_review.zip",
+    "bytes": 23339152,
+    "sha256": "c52a57ed1e5448dd97ec580664c77bc5cee075ebd72f1649635fc494a7287d26",
+    "raw": false
+  },
+  "PXT04_review": {
+    "file": "PXT04_review.zip",
+    "bytes": 70091637,
+    "sha256": "b7bd4632f685174883033b0a7d73e4d29f3c48d6268b054fa9bdf1033d50aed9",
+    "raw": false
+  },
+  "PXT05_review": {
+    "file": "PXT05_review.zip",
+    "bytes": 28820269,
+    "sha256": "5f6dc7073fae7b10beffd90fa7966969972b0423e520a04856edcc734927b461",
+    "raw": false
+  },
+  "PXT06_review": {
+    "file": "PXT06_review.zip",
+    "bytes": 42280217,
+    "sha256": "167ce87a1ce862c43774565450e27ae794c1776413a6f8ff309550eb63dea188",
+    "raw": false
+  },
+  "PXT06_source_pinned": {
+    "file": "PXT06_source_pinned.zip",
+    "bytes": 116136588,
+    "sha256": "841ce75d31fa1ddd20e978347f9c32adeb31dc5003b7cb6cdf22129280011915",
+    "raw": false
+  },
+  "E01_R2_pinned": {
+    "file": "E01_R2_pinned.zip",
+    "bytes": 12550537,
+    "sha256": "41b917712028998e3381743590ce4ec567b43d977bfff03774b22049b681cd0b",
+    "raw": false
+  },
+  "F01_R2_pinned": {
+    "file": "F01_R2_pinned.zip",
+    "bytes": 50695733,
+    "sha256": "6c5a1ddd5bd4812802937735ca2937f867458e3faf19a29c2ee325a09d09ba45",
+    "raw": false
+  },
+  "UWL_CI04_R1": {
+    "file": "UWL_CI04_R1.zip",
+    "bytes": 3086974,
+    "sha256": "26b0c74adc9a830d438340755de9cc5e10547ba5d9c96b335b3f961df6cc6464",
+    "raw": false
+  },
+  "UWL_CI04_R2": {
+    "file": "UWL_CI04_R2.zip",
+    "bytes": 4080983,
+    "sha256": "0bbfde36e1cd928402d238f6e6fa1e411411817b3d0022ce5022647ad2b2787b",
+    "raw": false
+  },
+  "UWL_CI04_R3": {
+    "file": "UWL_CI04_R3.zip",
+    "bytes": 2909197,
+    "sha256": "3f4790e80a4b228f9005b4a155edd89772c1504d0e286a5a5c7294b7a2906200",
+    "raw": false
   }
 }

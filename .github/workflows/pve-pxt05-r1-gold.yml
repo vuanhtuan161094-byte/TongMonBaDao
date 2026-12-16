@@ -12,16 +12,31 @@ permissions:
   actions: read
 jobs:
   r1-original-art:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    environment: tmb-durable-read
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - name: Authenticate private immutable source 1
+        id: tmb-drive-auth-1
+        uses: google-github-actions/auth@v2
         with:
-          name: uwl-r1-r3-review
-          path: uwl-base
-          github-token: ${{ github.token }}
-          run-id: 49333604402
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Restore uwl-r1-r3-review (durable)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth-1.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py "UWL_CI05_review" "uwl-base"
       - name: Install Blender and native Godot
         run: |
           sudo apt-get update -qq
