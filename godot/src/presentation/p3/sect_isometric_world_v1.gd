@@ -21,18 +21,18 @@ const PVE_ATLAS_LOW: Texture2D = preload("res://art/pve_direct_map/atlas/low_veg
 const PVE_ATLAS_TREES: Texture2D = preload("res://art/pve_direct_map/atlas/trees.png")
 const PVE_ATLAS_ROCKS: Texture2D = preload("res://art/pve_direct_map/atlas/rock_landmark.png")
 const PVE_ATLAS_LAYER_IDS := ["G02","G03","G05","G04","G07","G06"]
-# R2 landscape composition: one winding trunk, narrower regional branches.
+# R2.1: CI547 showed overly sparse interior groves and angular paths. Rounded route corners and added localized interior vegetation masses.
 # R2 acceptance requires [pve-video] [pve-atlas] [web-playtest] on a source-changing push; smoke alone is not visual proof.
 # Presentation only: neither trail geometry nor scenery is a navigation authority.
 const PVE_VISUAL_TRAILS := [
-    [Vector2(0,84),Vector2(15,80),Vector2(28,66),Vector2(46,60),Vector2(63,65),Vector2(80,78),Vector2(95,72),Vector2(111,69),Vector2(128,82),Vector2(146,78),Vector2(164,63),Vector2(180,67),Vector2(191,76)],
-    [Vector2(28,66),Vector2(20,52),Vector2(24,35),Vector2(17,23),Vector2(30,18),Vector2(48,25),Vector2(60,24)],
-    [Vector2(80,78),Vector2(71,58),Vector2(80,43),Vector2(92,32),Vector2(96,24)],
-    [Vector2(128,82),Vector2(119,61),Vector2(129,43),Vector2(134,24),Vector2(148,19),Vector2(167,30),Vector2(173,24)],
-    [Vector2(28,66),Vector2(32,89),Vector2(19,108),Vector2(19,120),Vector2(33,130),Vector2(55,119),Vector2(66,135),Vector2(54,153),Vector2(58,168),Vector2(38,174),Vector2(19,168)],
-    [Vector2(95,72),Vector2(101,94),Vector2(91,111),Vector2(96,120),Vector2(109,137),Vector2(99,153),Vector2(96,168)],
-    [Vector2(146,78),Vector2(157,98),Vector2(173,120),Vector2(161,132),Vector2(148,153),Vector2(134,168),Vector2(154,176),Vector2(173,168)],
-    [Vector2(109,137),Vector2(127,126),Vector2(134,120),Vector2(148,128),Vector2(161,132)]
+    [Vector2(0,84),Vector2(11.7,80.9),Vector2(17.9,76.9),Vector2(28,66),Vector2(42,61.3),Vector2(49.7,61.1),Vector2(59.3,63.9),Vector2(66.7,67.9),Vector2(80,78),Vector2(95,72),Vector2(107.5,69.7),Vector2(114.7,71.9),Vector2(128,82),Vector2(146,78),Vector2(160,66.3),Vector2(167.5,63.9),Vector2(176.5,66.1),Vector2(182.4,69),Vector2(191,76)],
+    [Vector2(28,66),Vector2(21.8,55.1),Vector2(20.9,48.3),Vector2(23.1,38.7),Vector2(22.5,32.4),Vector2(18.5,25.6),Vector2(19.9,21.9),Vector2(27.1,19.1),Vector2(34,19.5),Vector2(44,23.5),Vector2(50.6,24.8),Vector2(60,24)],
+    [Vector2(80,78),Vector2(73,62.4),Vector2(73,54.7),Vector2(78,46.3),Vector2(82.6,40.6),Vector2(89.4,34.4),Vector2(92.9,30.2),Vector2(96,24)],
+    [Vector2(128,82),Vector2(121,65.6),Vector2(121.2,57),Vector2(126.8,47),Vector2(130.1,38.8),Vector2(132.9,28.2),Vector2(137.1,22.9),Vector2(144.9,20.1),Vector2(152.2,21.4),Vector2(162.8,27.6),Vector2(168.3,28.7),Vector2(173,24)],
+    [Vector2(28,66),Vector2(31.1,83.9),Vector2(29.1,93.2),Vector2(21.9,103.8),Vector2(19,110.6),Vector2(19,117.4),Vector2(22.1,122.2),Vector2(29.9,127.8),Vector2(37.8,127.6),Vector2(50.2,121.4),Vector2(57.4,122.5),Vector2(63.6,131.5),Vector2(63.4,139),Vector2(56.6,149),Vector2(54.9,156.3),Vector2(57.1,164.7),Vector2(53.6,169.3),Vector2(42.4,172.7),Vector2(33.8,172.7),Vector2(19,168)],
+    [Vector2(95,72),Vector2(99.7,89.2),Vector2(98.8,97.7),Vector2(93.2,107.3),Vector2(92.1,113),Vector2(94.9,118),Vector2(98.9,123.7),Vector2(109,137),Vector2(101.2,149.5),Vector2(98.3,156.3),Vector2(96,168)],
+    [Vector2(146,78),Vector2(154.6,93.6),Vector2(160.5,102.8),Vector2(169.5,115.2),Vector2(170.4,122.6),Vector2(161,132),Vector2(150.9,148.4),Vector2(144.9,156.3),Vector2(137.1,164.7),Vector2(138.4,169.8),Vector2(149.6,174.2),Vector2(158.2,174.2),Vector2(173,168)],
+    [Vector2(109,137),Vector2(123,128.4),Vector2(128.5,124.7),Vector2(132.5,121.3),Vector2(137.1,121.8),Vector2(144.9,126.2),Vector2(150.9,128.9),Vector2(161,132)]
 ]
 const PVE_VISUAL_PAVILIONS := [Vector2i(111,69),Vector2i(148,153)]
 # Authored grove/ridge/meadow/blossom masses. Each row: centre, radii,
@@ -63,7 +63,21 @@ const PVE_R2_MASSES := [
     [Vector2(183,146),Vector2(8,15),0.5,31,3],
     [Vector2(115,185),Vector2(16,6),0.1,32,3],
     [Vector2(154,186),Vector2(15,5),-0.1,30,3],
-    [Vector2(186,183),Vector2(5,8),0.4,18,3]
+    [Vector2(186,183),Vector2(5,8),0.4,18,3],
+    [Vector2(42,34),Vector2(11,9),0.5,32,0],
+    [Vector2(62,87),Vector2(14,8),-0.4,38,0],
+    [Vector2(77,65),Vector2(9,11),0.6,32,0],
+    [Vector2(10,94),Vector2(8,13),0.15,30,0],
+    [Vector2(101,53),Vector2(10,9),-0.2,26,0],
+    [Vector2(41,111),Vector2(12,8),0.3,32,2],
+    [Vector2(8,130),Vector2(6,12),0.3,24,2],
+    [Vector2(72,128),Vector2(11,8),-0.3,28,2],
+    [Vector2(43,178),Vector2(12,7),0.7,26,2],
+    [Vector2(83,164),Vector2(9,9),0.2,25,2],
+    [Vector2(121,132),Vector2(10,11),-0.4,33,3],
+    [Vector2(161,109),Vector2(12,8),0.2,31,3],
+    [Vector2(174,151),Vector2(10,11),0.4,29,3],
+    [Vector2(143,177),Vector2(11,7),-0.5,26,3]
 ]
 const PVE_STONE_TILE_CELLS := 8
 const PVE_STONE_DETAILS: Texture2D = preload("res://art/onegame_world_r2/pve_weathered_stone_details.svg")
@@ -1287,20 +1301,20 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
                     break
             if near_landmark or _pve_visual_trail_distance(at)<3.1:
                 continue
-            var low:=i%3==2 or region==2 and i%4!=0
+            var low:=i%4==3 or region==2 and i%5!=0
             if low:
                 if not _pve_visual_low_prop_safe(at):
                     continue
-            elif _pve_visual_camp_distance(at)<14.0:
+            elif _pve_visual_camp_distance(at)<13.0:
                 continue
             var id:=str(under[(seed+i)%under.size()] if low else palette[(seed+i)%palette.size()])
-            var height:=235.0+float(seed%105)
+            var height:=245.0+float(seed%105)
             if id.begins_with("R"):
                 height=110.0+float(seed%80)
                 if id in ["R05","R06","R08"]:
                     height=185.0+float(seed%105)
             elif low or id.begins_with("L"):
-                height=46.0+float(seed%45)
+                height=55.0+float(seed%48)
             if id in ["T06","T07"]:
                 height+=45.0
             # Broad silhouette clearance around a camp is more important than
