@@ -126,12 +126,15 @@ jobs:
             source_art/vfx/jade_current
             tools/vfx/free_native_lab
             tools/vfx/studio_v2/sword_production/e01_energy_master
+            source_art/vfx/sword_bc01_art_production/modular_r2/e01_r2
       - name: Install official Godot 4.7.2
         run: |
           curl -fLsS --retry 2 https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o /tmp/godot.zip
           unzip -q /tmp/godot.zip -d /tmp/godot
           install -m 755 /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
       - name: Author and render six actual Effekseer layers
+        env:
+          E01_ATLAS_R2: ${{ contains(github.event.head_commit.message, '[E01-atlas-r2]') && '1' || '0' }}
         shell: bash
         run: xvfb-run -a -s "-screen 0 1680x1000x24" bash tools/vfx/studio_v2/sword_production/e01_energy_master/render.sh
       - uses: actions/upload-artifact@v4

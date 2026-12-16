@@ -18,7 +18,11 @@ echo "581e02b4ad773df39674c6c5d57bc6c132adf6fe38ae60a75bf230f251d56fef  $cache/p
 unzip -q "$cache/editor.zip" -d "$cache/editor"
 unzip -q "$cache/plugin.zip" -d "$cache"
 tool="$cache/editor/Effekseer1.80.7Linux/Tool/bin"
-python3 "$lab/author.py" "$jade" "$out/source" | tee "$out/logs/author.log"
+if [[ ${E01_ATLAS_R2:-0} == 1 ]]; then
+  python3 "$lab/author_r2.py" "$jade" "$out/source" "$root/source_art/vfx/sword_bc01_art_production/modular_r2/e01_r2/atlas/AT01_ENERGY_clean.png" | tee "$out/logs/author.log"
+else
+  python3 "$lab/author.py" "$jade" "$out/source" | tee "$out/logs/author.log"
+fi
 # MaterialEditor has no batch-save switch. Open each graph in real GUI under
 # Xvfb, use the actual Save shortcut and require rebuilt compiled material.
 for layer in L01 L02 L03 L04 L05 L06; do

@@ -186,3 +186,6 @@ Owner selects D01–D10=C and E/F01/P02/F03/P04/F05/F06/F07/P07/F08/P09/F10=B. [
 ### 2026-12-16 — MODULAR SWORD VFX FACTORY R2
 
 Owner selects grouped source atlases, reuse existing textures, independent editable dynamic modules, video acceptance before skill assembly. [R2 production evidence](../../source_art/vfx/sword_bc01_art_production/modular_r2/README.md). 4 source sheets, 64 nominal cells; 18 technical candidates and 46 HOLD. Actual Blender CPU 12 source motion panels each in reuse and mixed variants; Godot headless only, Effekseer unavailable. No G3 approval, skill composition or runtime integration. D01–D10=C, 12 family B, all other LOCKs unchanged; no merge main.
+
+### 2026-12-16 — E01 ENERGY MASTER R2
+Owner selects A from 18849499: correct atlas defects, six independent multilayer energy modules using actual Blender and isolated Effekseer/Godot, video before skill assembly. [Source](../../source_art/vfx/sword_bc01_art_production/modular_r2/e01_r2/README.md). 42 technical alpha candidates / 22 held, six E01 graph candidates; native run requested, G3 and owner review pending. Original masters, F01 freeze, gameplay/Save/VFX HOLD and all effective LOCKs remain unchanged; no merge.
