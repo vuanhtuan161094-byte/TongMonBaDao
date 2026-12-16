@@ -1,0 +1,27 @@
+name: One-off verified CI evidence cleanup
+on:
+  push:
+    branches: [ops/durable-ci-source-migration-20261216]
+    paths: ['.github/workflows/ops-cleanup-verified.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: tmb-verified-ci-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.repository == 'vuanhtuan161094-byte/TongMonBaDao' && github.ref == 'refs/heads/ops/durable-ci-source-migration-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+      - name: Delete only exact owner-authorized archived CI evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/cleanup_verified_evidence.py
