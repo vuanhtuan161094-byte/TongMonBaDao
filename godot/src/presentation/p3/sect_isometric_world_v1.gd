@@ -22,6 +22,7 @@ const PVE_ATLAS_TREES: Texture2D = preload("res://art/pve_direct_map/atlas/trees
 const PVE_ATLAS_ROCKS: Texture2D = preload("res://art/pve_direct_map/atlas/rock_landmark.png")
 const PVE_ATLAS_LAYER_IDS := ["G02","G03","G05","G04","G07","G06"]
 # R2 landscape composition: one winding trunk, narrower regional branches.
+# R2 acceptance requires [pve-video] [pve-atlas] [web-playtest] on a source-changing push; smoke alone is not visual proof.
 # Presentation only: neither trail geometry nor scenery is a navigation authority.
 const PVE_VISUAL_TRAILS := [
     [Vector2(0,84),Vector2(15,80),Vector2(28,66),Vector2(46,60),Vector2(63,65),Vector2(80,78),Vector2(95,72),Vector2(111,69),Vector2(128,82),Vector2(146,78),Vector2(164,63),Vector2(180,67),Vector2(191,76)],
