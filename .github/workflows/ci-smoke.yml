@@ -827,6 +827,9 @@ jobs:
   pve_video:
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[pve-video]') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 90
     steps:
       - name: Checkout
@@ -861,6 +864,51 @@ jobs:
       - name: Stage Vietnamese facility fonts (Noto, system package)
         shell: bash
         run: bash tools/ui/stage_facility_fonts.sh
+
+      # Scope this render to the owner's simple-isometric production batch only.
+      - name: Restore pinned UWL R1 Blender source
+        if: ${{ contains(github.event.head_commit.message, '[pve-isometric]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: uwl-blender-r1
+          path: pve-art-source/uwl
+          github-token: ${{ github.token }}
+          run-id: 49333604402
+      - name: Restore pinned PXT07 AG02 rocks
+        if: ${{ contains(github.event.head_commit.message, '[pve-isometric]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: pxt07-AG02-editable-source
+          path: pve-art-source/ag02
+          github-token: ${{ github.token }}
+          run-id: 49627246724
+      - name: Restore pinned PXT07 AG03 vegetation
+        if: ${{ contains(github.event.head_commit.message, '[pve-isometric]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: pxt07-AG03-editable-source
+          path: pve-art-source/ag03
+          github-token: ${{ github.token }}
+          run-id: 49627246724
+      - name: Restore pinned PXT07 AG05 pavilion
+        if: ${{ contains(github.event.head_commit.message, '[pve-isometric]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: pxt07-AG05-editable-source
+          path: pve-art-source/ag05
+          github-token: ${{ github.token }}
+          run-id: 49627246724
+      - name: Render actual isolated PvE assets at exact 25 to 13 projection
+        if: ${{ contains(github.event.head_commit.message, '[pve-isometric]') }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y blender python3-pil
+          D=tools/art/original_world_factory
+          mkdir -p onegame-pve-evidence
+          blender -b -t 4 --python-exit-code 1 --python "$D/pve_direct_isometric_render.py" -- pve-art-source "$RUNNER_TEMP/pve-art-raw" 2>&1 | tee onegame-pve-evidence/blender.log
+          /usr/bin/python3 "$D/pve_direct_isometric_pack.py" "$RUNNER_TEMP/pve-art-raw" godot/art/pve_direct_map/blender
+          cp -a godot/art/pve_direct_map/blender onegame-pve-evidence/blender
+          test "$(find godot/art/pve_direct_map/blender -name '*_r*.png' | wc -l)" -eq 22
 
       - name: Import canonical Godot project
         run: godot --headless --path godot --import

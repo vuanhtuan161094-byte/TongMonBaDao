@@ -15,6 +15,19 @@ const PVE_STONE_CLEARING: Texture2D = preload("res://art/onegame_world_r2/pve_st
 # Direct PvE map: existing PXT08 art, no new procedural studio or navigation.
 const PVE_DIRECT_TRAIL: Texture2D = preload("res://art/pve_direct_map/trail.webp")
 const PVE_DIRECT_MEADOW: Texture2D = preload("res://art/pve_direct_map/meadow.webp")
+const PVE_DIRECT_PATH: Texture2D = preload("res://art/pve_direct_map/pavers.webp")
+# Existing UWL/PXT07 originals are rendered by the scoped native art acceptance job.
+# Unavailable render candidates use only explicit existing art, never a fabricated pavilion.
+const PVE_DIRECT_BLENDER := {
+    "V01": ["V01",2,"570041"],
+    "V02": ["V02",2,"570042"],
+    "V03": ["V03",4,"570036"],
+    "V04": ["V04",2,"570038"],
+    "R01": ["R01",4,"570073"],
+    "R02": ["R02",4,"570073"],
+    "A01": ["A01",4,""],
+}
+const PVE_DIRECT_RENDER_ROOT := "res://art/pve_direct_map/blender/"
 const PVE_DIRECT_PROPS := {
     "570041": preload("res://art/pve_direct_map/bamboo_full.webp"),
     "570042": preload("res://art/pve_direct_map/bamboo_young.webp"),
@@ -974,9 +987,22 @@ func _load_verified_source_art() -> void:
             art_id = str(PVE_TREE_ASSETS[posmod(tile.x+tile.y,PVE_TREE_ASSETS.size())])
         var rel := "env01_assets/vegetation/%s.png" % art_id
         var vegetation := source_art.texture_for(rel)
+        var direct_anchor := 0.94
         if pve_landscape and is_pve_open_field():
-            vegetation = PVE_DIRECT_PROPS.get(art_id) as Texture2D
-            rel = "pve_direct/"+art_id
+            if PVE_DIRECT_BLENDER.has(art_id):
+                var spec: Array = PVE_DIRECT_BLENDER[art_id]
+                var turn := posmod(tile.x*7+tile.y*11,int(spec[1]))
+                var path := PVE_DIRECT_RENDER_ROOT+"%s_r%d.png" % [str(spec[0]),turn]
+                if ResourceLoader.exists(path):
+                    vegetation = load(path) as Texture2D
+                    direct_anchor = 0.70
+                    rel = path
+                else:
+                    vegetation = PVE_DIRECT_PROPS.get(str(spec[2])) as Texture2D
+                    rel = "pve_direct/"+str(spec[2])
+            else:
+                vegetation = PVE_DIRECT_PROPS.get(art_id) as Texture2D
+                rel = "pve_direct/"+art_id
         if pve_landscape and not is_pve_open_field():
             # The topology's density roll was also used as a species roll,
             # making every accepted prop a normal tree. Keep the exact saved
@@ -1005,6 +1031,8 @@ func _load_verified_source_art() -> void:
                 "world":project(Vector2(tile)+(Vector2(0.5,0.5) if pve_landscape else Vector2.ZERO)),
                 "texture":vegetation,
                 "scale":float(item.get("height",64.0))/maxf(1.0,float(vegetation.get_height())) if pve_landscape else minf(0.35,float(item["scale"])*0.82),
+                "direct_anchor":direct_anchor,
+                "direct_kind":art_id,
                 "cell":tile
             })
     if not pve_landscape:
@@ -1103,39 +1131,50 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     if not is_pve_open_field():
         return result
-    for y in range(3,GRID.y-2,4):
-        for x in range(3,GRID.x-2,4):
-            var roll := posmod(x*7919+y*104729+x*y*31,997)
-            var cell := Vector2i(x+roll%3-1,y+int(roll/3)%3-1)
+    var centres: Array[Vector2i] = []
+    for row in range(4):
+        for column in range(5):
+            centres.append(Vector2i(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0)))
+    # Visual groups at the edge of existing clearings, never new collision or camps.
+    centres.append(PVE_SPAWN_CELL)
+    var slots: Array[Dictionary] = [
+        {"offset":Vector2i(-5,-4),"id":"V04","height":64.0},
+        {"offset":Vector2i(5,4),"id":"R01","height":69.0},
+        {"offset":Vector2i(-5,5),"id":"R01","height":60.0},
+        {"offset":Vector2i(6,-5),"id":"V04","height":68.0},
+        {"offset":Vector2i(-8,-6),"id":"V02","height":126.0},
+        {"offset":Vector2i(8,6),"id":"V01","height":188.0},
+        {"offset":Vector2i(-9,7),"id":"V01","height":175.0},
+        {"offset":Vector2i(9,-7),"id":"V02","height":140.0},
+        {"offset":Vector2i(-11,-8),"id":"R02","height":105.0},
+        {"offset":Vector2i(11,8),"id":"V03","height":195.0},
+        {"offset":Vector2i(-10,10),"id":"V04","height":76.0}
+    ]
+    var occupied: Dictionary = {}
+    for index in range(centres.size()):
+        var centre: Vector2i = centres[index]
+        for slot in slots:
+            var offset: Vector2i = slot["offset"]
+            if index%2==1:
+                offset.x = -offset.x
+            if index%3==1:
+                offset.y = -offset.y
+            var cell := centre+offset
+            if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(cell) or occupied.has(cell):
+                continue
             var nearest := INF
-            for row in range(4):
-                for column in range(5):
-                    var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0))
-                    nearest = minf(nearest,Vector2(cell).distance_to(centre))
-            # Cluster vegetation into coherent groves, with small accents
-            # on the edges of each combat clearing instead of uniform scatter.
-            if nearest < 15.0 or Vector2(cell-PVE_SPAWN_CELL).length() < 15.0:
+            for c in centres:
+                nearest = minf(nearest,Vector2(cell-c).length())
+            var id := str(slot["id"])
+            var tall := id in ["V01","V02","V03"]
+            if nearest < (8.0 if tall else 5.0):
                 continue
-            var grove := 0.5+0.5*sin(float(x)*0.16+sin(float(y)*0.13)*2.0)*cos(float(y)*0.19)
-            var threshold := int(8.0+grove*23.0)
-            if nearest < 18.0:
-                threshold = 8
-            if roll%100 >= threshold:
-                continue
-            var palette: Array = PVE_BAMBOO_ASSETS
-            var height := 28.0+float(roll%16)
-            if nearest >= 18.0:
-                height = 62.0+float(roll%34)
-                if roll%5 == 0 and grove > 0.50:
-                    palette = PVE_TREE_ASSETS
-                    height += 12.0
-            result.append({"id":str(palette[roll%palette.size()]),"cell":cell,"height":height,"scale":1.0})
-            # A companion bamboo at the base reads as a grove, not one
-            # identical sapling on every grid. Keep the inner ring untouched.
-            if nearest > 20.0 and grove > 0.76 and roll%4 == 0:
-                var companion := cell+Vector2i(1,-1)
-                if companion.x < GRID.x and companion.y >= 0:
-                    result.append({"id":str(PVE_BAMBOO_ASSETS[(roll+1)%PVE_BAMBOO_ASSETS.size()]),"cell":companion,"height":height*0.62,"scale":1.0})
+            occupied[cell]=true
+            result.append({"id":id,"cell":cell,"height":float(slot["height"]),"scale":1.0})
+    # Two visual landmarks at the outer edge of existing camp clearings.
+    for cell in [Vector2i(10,35),Vector2i(145,155)]:
+        if not occupied.has(cell):
+            result.append({"id":"A01","cell":cell,"height":190.0,"scale":1.0})
     return result
 
 # Weathering belongs to the ground material, not to raised props or collision.
@@ -2204,17 +2243,28 @@ static func pve_painterly_edge_alpha(cell: Vector2) -> float:
     # Connected visual trails and irregular clearings, following the existing
     # camp lattice. All cells, actual route finding and spawn IDs are unchanged.
     var fringe := sin(cell.x*0.23+cell.y*0.14)*1.7+cos(cell.y*0.29-cell.x*0.11)*1.1
-    var camp_radius := 8.5+float(posmod(column*7+row*11,5))*0.8
+    var camp_radius := 4.8+float(posmod(column*7+row*11,5))*0.45
     var horizontal := absf(cell.y-centre.y-sin(cell.x*0.075+float(row))*2.0)
     var vertical := absf(cell.x-centre.x-sin(cell.y*0.081+float(column))*2.0)
     var trail := minf(horizontal,vertical)
-    var grass := smoothstep(camp_radius,camp_radius+6.0,nearest+fringe)
-    var shoulder := smoothstep(2.6,6.4,trail+fringe*0.35)
+    var grass := smoothstep(camp_radius,camp_radius+3.5,nearest+fringe*0.65)
+    var shoulder := smoothstep(0.9,2.8,trail+fringe*0.20)
     return grass*shoulder
 
-func _pve_painterly_edge_mesh(chunk_id: Vector2i) -> ArrayMesh:
-    if pve_painterly_edge_meshes.has(chunk_id):
-        return pve_painterly_edge_meshes[chunk_id] as ArrayMesh
+# A narrow weathered path layer uses the same static mesh cache.
+static func _pve_direct_path_alpha(cell: Vector2) -> float:
+    var column := clampi(floori(cell.x*5.0/float(GRID.x)),0,4)
+    var row := clampi(floori(cell.y*4.0/float(GRID.y)),0,3)
+    var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0))
+    var nearest := minf(cell.distance_to(centre),cell.distance_to(Vector2(PVE_SPAWN_CELL)))
+    var horizontal := absf(cell.y-centre.y-sin(cell.x*0.075+float(row))*2.0)
+    var vertical := absf(cell.x-centre.x-sin(cell.y*0.081+float(column))*2.0)
+    return 0.62*(1.0-smoothstep(0.55,1.65,minf(horizontal,vertical)))*smoothstep(6.5,9.0,nearest)
+
+func _pve_painterly_edge_mesh(chunk_id: Vector2i,path_layer: bool = false) -> ArrayMesh:
+    var key := Vector3i(chunk_id.x,chunk_id.y,1 if path_layer else 0)
+    if pve_painterly_edge_meshes.has(key):
+        return pve_painterly_edge_meshes[key] as ArrayMesh
     var mesh := ArrayMesh.new()
     var vertices := PackedVector2Array()
     var colors := PackedColorArray()
@@ -2229,7 +2279,7 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i) -> ArrayMesh:
             var weights := PackedFloat32Array()
             var maximum := 0.0
             for corner in corners:
-                var weight := pve_painterly_edge_alpha(Vector2(cell)+corner)
+                var weight := _pve_direct_path_alpha(Vector2(cell)+corner) if path_layer else pve_painterly_edge_alpha(Vector2(cell)+corner)
                 weights.append(weight)
                 maximum = maxf(maximum,weight)
             if maximum <= 0.001:
@@ -2250,7 +2300,7 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i) -> ArrayMesh:
         arrays[Mesh.ARRAY_TEX_UV] = uvs
         arrays[Mesh.ARRAY_INDEX] = indices
         mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES)
-    pve_painterly_edge_meshes[chunk_id] = mesh
+    pve_painterly_edge_meshes[key] = mesh
     return mesh
 
 # Presentation boundary only. The saved 48x48 buildable grid remains intact.
@@ -2695,6 +2745,9 @@ func _draw() -> void:
             var painted_edge := _pve_painterly_edge_mesh(chunk_id)
             if painted_edge.get_surface_count() > 0:
                 draw_mesh(painted_edge,PVE_DIRECT_MEADOW)
+            var path_mesh := _pve_painterly_edge_mesh(chunk_id,true)
+            if path_mesh.get_surface_count() > 0:
+                draw_mesh(path_mesh,PVE_DIRECT_PATH)
     if _master_active():
         _draw_master_roads()
         _draw_sect_estate_border()
@@ -2879,11 +2932,11 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
         var tex: Texture2D = item["texture"]
         var scaled := tex.get_size()*float(item["scale"])
         var place: Vector2 = item["world"]
-        var art_rect := Rect2(place-Vector2(scaled.x*0.5,scaled.y*0.94),scaled) if is_pve_open_field() else Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
+        var art_rect := Rect2(place-Vector2(scaled.x*0.5,scaled.y*float(item.get("direct_anchor",0.94))),scaled) if is_pve_open_field() else Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
         var opacity := 1.0
         if is_pve_open_field():
             # Low-amplitude lean keeps roots fixed; source art remains intact.
-            var sway := sin(pve_clock*1.3+place.x*0.019+place.y*0.013)*0.012
+            var sway := sin(pve_clock*1.3+place.x*0.019+place.y*0.013)*0.012 if str(item.get("direct_kind","")) in ["V01","V02","V03","V04"] else 0.0
             draw_set_transform(place, sway)
             art_rect.position -= place
         # Fade only foreground props that would obscure a living combatant.
