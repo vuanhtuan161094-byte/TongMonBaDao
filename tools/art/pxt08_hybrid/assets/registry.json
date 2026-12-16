@@ -1,0 +1,298 @@
+{
+  "revision": "PXT08_HYBRID_ART_FACTORY",
+  "art_only": true,
+  "map_composition": false,
+  "physical_activation": false,
+  "approval": "PENDING_VISUAL",
+  "source_hashes": {
+    "props": "229a79507097f1914a8eb59ae515bb002203ffb34af58860ca270afc95130306",
+    "grounds": "3cdc6d06b11a8c80ccecfb7a0779fbfcd6c6c3368fb2c3849a1238537e8894b0"
+  },
+  "imagegen_scope": "PVE_ENVIRONMENT_ASSETS_ONLY",
+  "preserved": [
+    {
+      "id": "AG02_ROCK_VARIANTS",
+      "reference": "PXT07 R2 e4d655e3",
+      "approval": "PRESERVE"
+    },
+    {
+      "id": "AG05_PAVILION",
+      "reference": "PXT07 R2 e4d655e3",
+      "approval": "PRESERVE"
+    }
+  ],
+  "assets": [
+    {
+      "id": "bamboo_full",
+      "group": "AG03",
+      "kind": "prop",
+      "file": "bamboo_full.webp",
+      "size": [
+        344,
+        364
+      ],
+      "display_height": 260,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "d9165c629752e1c9357bb2d6615f01f634c1a54b24e937c9bfd7ec207bbcf8a9",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "bamboo_young",
+      "group": "AG03",
+      "kind": "prop",
+      "file": "bamboo_young.webp",
+      "size": [
+        267,
+        360
+      ],
+      "display_height": 180,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "2268738c407ec0cdeac2973d5c7e465ea89d3a97e06ababbe0b6d4889a7a54a3",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "bamboo_lean",
+      "group": "AG03",
+      "kind": "prop",
+      "file": "bamboo_lean.webp",
+      "size": [
+        345,
+        358
+      ],
+      "display_height": 240,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "b0afeff116622a1df91241dc78dec0bfa93abf61cefb39134ee4249a0aa2367c",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "plum_ancient",
+      "group": "AG03",
+      "kind": "prop",
+      "file": "plum_ancient.webp",
+      "size": [
+        360,
+        367
+      ],
+      "display_height": 260,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "5cb160e51cb1aac8ed706506a4ab23c69debbe7714616886986b5bdcbe5cdfcb",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "fern",
+      "group": "AG03",
+      "kind": "prop",
+      "file": "fern.webp",
+      "size": [
+        347,
+        303
+      ],
+      "display_height": 91,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "8964041d0aca4cb841ef09d9ac40be86bc2b46abe233ac124c87075cf74e26b1",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "shrub",
+      "group": "AG03",
+      "kind": "prop",
+      "file": "shrub.webp",
+      "size": [
+        358,
+        291
+      ],
+      "display_height": 94,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "68ec9aed54a4ce295d1393847c64105b8d40072cb7d2cd30c5c81e5050370dad",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "meadow_tuft",
+      "group": "AG03",
+      "kind": "prop",
+      "file": "meadow_tuft.webp",
+      "size": [
+        373,
+        296
+      ],
+      "display_height": 82,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "1f42a85d0c2fc04ab70fad8c6fcfb41e61692ead80e66d509cdf948ef5cb78e9",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "moss_shelf",
+      "group": "AG02",
+      "kind": "prop",
+      "file": "moss_shelf.webp",
+      "size": [
+        349,
+        322
+      ],
+      "display_height": 168,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "fb58402edab8b2bcc9605ea64a260f8f4b18cc4320bb87376c22fbc123098edc",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "red_bridge",
+      "group": "AG05",
+      "kind": "prop",
+      "file": "red_bridge.webp",
+      "size": [
+        384,
+        321
+      ],
+      "display_height": 205,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "f69e6d5893023bb705a6352a8e46b72c3dd97f51e75611182dc64032de17dd62",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "crane_stele",
+      "group": "AG05",
+      "kind": "prop",
+      "file": "crane_stele.webp",
+      "size": [
+        296,
+        365
+      ],
+      "display_height": 104,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "f1a1e72ac3d46fda01066ebd4dbb667dbcb4c9201d6fc0b7ae15ec2591e40ccf",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "stone_lantern",
+      "group": "AG05",
+      "kind": "prop",
+      "file": "stone_lantern.webp",
+      "size": [
+        216,
+        371
+      ],
+      "display_height": 90,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "02c07186eac49637edf2771b78bd3a745b6c22dc5b287233bdbe5550bf8b1c89",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "riparian_reeds",
+      "group": "AG04",
+      "kind": "prop",
+      "file": "riparian_reeds.webp",
+      "size": [
+        373,
+        345
+      ],
+      "display_height": 105,
+      "anchor": [
+        0.5,
+        0.94
+      ],
+      "sha256": "bdf5c55dadc97ad61599ffc3f6cb4c557540c1da2336bcf2fc051d2309b8ff39",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "meadow",
+      "group": "AG01",
+      "kind": "material",
+      "file": "meadow.webp",
+      "size": [
+        512,
+        512
+      ],
+      "display_height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6bbf0091e77f7e85c7db5734f12c624a2bbf01a059ca57e3efe03c4d040b0165",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "forest",
+      "group": "AG01",
+      "kind": "material",
+      "file": "forest.webp",
+      "size": [
+        512,
+        512
+      ],
+      "display_height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2d559bc9e43181198a636a996f00a0d20fabb9716c0d42c5d4f1cbc4bafdfde9",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "trail",
+      "group": "AG01",
+      "kind": "material",
+      "file": "trail.webp",
+      "size": [
+        512,
+        512
+      ],
+      "display_height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "ee0b72f01543fce4ed9f918b067898d5dab83062cec57bec68130bd7ba8ee131",
+      "approval": "PENDING_VISUAL"
+    },
+    {
+      "id": "pavers",
+      "group": "AG01",
+      "kind": "material",
+      "file": "pavers.webp",
+      "size": [
+        512,
+        512
+      ],
+      "display_height": 256,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "9980ff6e5bf24dacee1045f998d56fa49009844b43f6a3eea868a011d4e0311c",
+      "approval": "PENDING_VISUAL"
+    }
+  ]
+}

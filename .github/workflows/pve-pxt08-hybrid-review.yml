@@ -1,0 +1,67 @@
+name: PXT08 Hybrid Art Factory - isolated review
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'tools/art/pxt08_hybrid/**'
+      - '.github/workflows/pve-pxt08-hybrid-review.yml'
+permissions:
+  contents: read
+jobs:
+  asset-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native review tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb libgl1-mesa-dri
+          bash tools/qa/install_godot_linux.sh
+      - name: Validate hashed raster library and authority
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,hashlib
+          p=pathlib.Path("tools/art/pxt08_hybrid/assets")
+          r=json.loads((p/"registry.json").read_text())
+          assert r["art_only"] and not r["map_composition"] and not r["physical_activation"]
+          assert r["approval"]=="PENDING_VISUAL" and r["imagegen_scope"]=="PVE_ENVIRONMENT_ASSETS_ONLY"
+          assert len(r["assets"])==16 and len(set(a["id"] for a in r["assets"]))==16
+          assert len(r["preserved"])==2
+          for a in r["assets"]:
+              assert a["approval"]=="PENDING_VISUAL"
+              assert hashlib.sha256((p/a["file"]).read_bytes()).hexdigest()==a["sha256"]
+          PY
+      - name: Generate editable Blender cards
+        run: |
+          D="$GITHUB_WORKSPACE/tools/art/pxt08_hybrid"
+          mkdir -p "$GITHUB_WORKSPACE/pxt08-output"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/tools/build_cards.py" -- "$D/assets" "$GITHUB_WORKSPACE/pxt08-output/props.blend"
+      - name: Native Godot rendering (no gameplay scenes)
+        run: |
+          set -euo pipefail
+          D="$GITHUB_WORKSPACE/tools/art/pxt08_hybrid"
+          mkdir -p "$GITHUB_WORKSPACE/pxt08-output/godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 150s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$D/review" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://capture.gd -- "$D/assets" "$GITHUB_WORKSPACE/pxt08-output/godot" 2>&1 | tee pxt08-output/godot.log
+          test "$(find pxt08-output/godot -name '*.png' | wc -l)" -eq 10
+          grep 'PXT08_CAPTURE_PASS 10' pxt08-output/godot.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Shader compilation failed' pxt08-output/godot.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt08-godot-review
+          path: |
+            pxt08-output/godot/
+            pxt08-output/godot.log
+            tools/art/pxt08_hybrid/assets/registry.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pxt08-editable-library
+          path: |
+            pxt08-output/props.blend
+            tools/art/pxt08_hybrid/assets/
+          if-no-files-found: warn
