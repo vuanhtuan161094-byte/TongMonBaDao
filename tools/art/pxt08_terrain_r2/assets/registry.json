@@ -1,0 +1,305 @@
+{
+  "revision": "PXT08_R2_TERRAIN_READABILITY",
+  "art_only": true,
+  "map_composition": false,
+  "physical_activation": false,
+  "approval": "PENDING_VISUAL",
+  "variants_per_material": 4,
+  "tile_size": 256,
+  "gutter": 4,
+  "materials": [
+    {
+      "id": "meadow",
+      "source": "meadow.webp",
+      "source_sha256": "6bbf0091e77f7e85c7db5734f12c624a2bbf01a059ca57e3efe03c4d040b0165",
+      "file": "meadow_variants.webp",
+      "sha256": "954d6678a7dc026991cd7dc9532cf079b4135babfe128d40e92bbf95cebe216e",
+      "variants": [
+        {
+          "id": 0,
+          "source_crop": [
+            28,
+            28,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 1,
+          "source_crop": [
+            164,
+            36,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 2,
+          "source_crop": [
+            36,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            268,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 3,
+          "source_crop": [
+            164,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            268,
+            256,
+            256
+          ]
+        }
+      ],
+      "atlas_size": [
+        528,
+        528
+      ]
+    },
+    {
+      "id": "forest",
+      "source": "forest.webp",
+      "source_sha256": "2d559bc9e43181198a636a996f00a0d20fabb9716c0d42c5d4f1cbc4bafdfde9",
+      "file": "forest_variants.webp",
+      "sha256": "1637985770153c18918bddde58e9b923019c97f0ddb4c2e1c075bf5cb6cd2c3e",
+      "variants": [
+        {
+          "id": 0,
+          "source_crop": [
+            28,
+            28,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 1,
+          "source_crop": [
+            164,
+            36,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 2,
+          "source_crop": [
+            36,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            268,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 3,
+          "source_crop": [
+            164,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            268,
+            256,
+            256
+          ]
+        }
+      ],
+      "atlas_size": [
+        528,
+        528
+      ]
+    },
+    {
+      "id": "trail",
+      "source": "trail.webp",
+      "source_sha256": "ee0b72f01543fce4ed9f918b067898d5dab83062cec57bec68130bd7ba8ee131",
+      "file": "trail_variants.webp",
+      "sha256": "5367bb526fdcdc4b06c62baba506f9b69ea6caa391e194387f96642466b8aaab",
+      "variants": [
+        {
+          "id": 0,
+          "source_crop": [
+            28,
+            28,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 1,
+          "source_crop": [
+            164,
+            36,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 2,
+          "source_crop": [
+            36,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            268,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 3,
+          "source_crop": [
+            164,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            268,
+            256,
+            256
+          ]
+        }
+      ],
+      "atlas_size": [
+        528,
+        528
+      ]
+    },
+    {
+      "id": "pavers",
+      "source": "pavers.webp",
+      "source_sha256": "9980ff6e5bf24dacee1045f998d56fa49009844b43f6a3eea868a011d4e0311c",
+      "file": "pavers_variants.webp",
+      "sha256": "789f758b60cb5dc86fffb6de972d375c7d5daaa4a9978293ab53298cdefe32c0",
+      "variants": [
+        {
+          "id": 0,
+          "source_crop": [
+            28,
+            28,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 1,
+          "source_crop": [
+            164,
+            36,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            4,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 2,
+          "source_crop": [
+            36,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            4,
+            268,
+            256,
+            256
+          ]
+        },
+        {
+          "id": 3,
+          "source_crop": [
+            164,
+            164,
+            320,
+            320
+          ],
+          "rect": [
+            268,
+            268,
+            256,
+            256
+          ]
+        }
+      ],
+      "atlas_size": [
+        528,
+        528
+      ]
+    }
+  ],
+  "scope": "isolated terrain laboratory; no R1 world layout or gameplay"
+}
