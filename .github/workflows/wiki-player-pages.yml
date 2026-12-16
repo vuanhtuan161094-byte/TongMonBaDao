@@ -31,6 +31,7 @@ concurrency:
 
 jobs:
   build:
+    environment: tmb-durable-read
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -43,7 +44,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = "refs/heads/integration/pve-p0-playable-ui-20261103"
+          case "$GITHUB_REF" in
+            refs/heads/integration/pve-p0-playable-ui-20261103) ;;
+            refs/heads/ops/durable-ci-source-migration-20261216) test '${{ inputs.publish }}' = 'false' ;;
+            *) exit 1 ;;
+          esac
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       # The internal game-only playtest never publishes the Wiki. Keep its
@@ -148,61 +153,65 @@ jobs:
       # CI294 actual native Web PASS. Every canonical Web build reuses the
       # exact pinned R1 sources; commit labels no longer select an old map.
       # Missing/expired artifacts fail closed, never fall back or rebake.
-      - name: Reuse exact CI282 closed runtime modules
-        uses: actions/download-artifact@v4
+      - name: Authenticate read-only private archive (OIDC)
+        id: tmb-drive-auth
+        uses: google-github-actions/auth@v2
         with:
-          name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial
+          workload_identity_provider: ${{ vars.TMB_DRIVE_WIF_PROVIDER }}
+          service_account: ${{ vars.TMB_DRIVE_READER_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly
+          create_credentials_file: false
+          export_environment_variables: false
 
-      - name: Reuse exact CI282 native source
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/imperial-native-source
+      - name: Reuse exact CI282 closed runtime modules (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI282_runtime "godot/art/map01/imperial"
 
-      - name: Reuse exact CI285 completed R1 source (no rebake)
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/imperial-living-source
+      - name: Reuse exact CI282 native source (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI282_native "$RUNNER_TEMP/imperial-native-source"
 
-      - name: Reuse exact CI291 evaluated 58-route receipt (no repeat evaluation)
-        uses: actions/download-artifact@v4
-        with:
-          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
-          run-id: 47868804332
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci291-route-proof
+      - name: Reuse exact CI285 completed R1 source (no rebake) (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI285 "$RUNNER_TEMP/imperial-living-source"
 
-      - name: Reuse exact CI278 worker evidence
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-workers-b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b
-          run-id: 47769976771
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci278-workers
+      - name: Reuse exact CI291 evaluated 58-route receipt (no repeat evaluation) (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI291 "$RUNNER_TEMP/ci291-route-proof"
 
-      - name: Read-only exact CI252 earned Save for source binding
-        uses: actions/download-artifact@v4
-        with:
-          name: earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1
-          run-id: 47676755338
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci252-earned
+      - name: Reuse exact CI278 worker evidence (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI278 "$RUNNER_TEMP/ci278-workers"
 
-      - name: Verify immutable CI272 R1 source
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci272-runtime-source
+      - name: Read-only exact CI252 earned Save for source binding (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI252 "$RUNNER_TEMP/ci252-earned"
+
+      - name: Verify immutable CI272 R1 source (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI272 "$RUNNER_TEMP/ci272-runtime-source"
 
       - name: Stage and verify R1 closed runtime modules
         shell: bash
@@ -242,13 +251,12 @@ jobs:
 
       # Owner 14/12: CI462 native mining accepted. CI450 is mandatory in
       # the canonical Web pack, not an opt-in preview or a new map.
-      - name: Retrieve exact CI450 connected mining runtime
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-mining-architecture-2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4
-          run-id: 49199738549
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/mining-ci450
+      - name: Retrieve exact CI450 connected mining runtime (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI450 "$RUNNER_TEMP/mining-ci450"
 
       - name: Stage locked CI450 mining source for canonical Web
         shell: bash
@@ -266,21 +274,21 @@ jobs:
       # Owner 11/12: V9 native CI384 is accepted. Use the same exact source
       # transfer as the accepted native visual gate, never bake again or
       # omit the sidecar from the canonical Web export.
-      - name: Retrieve exact CI377 V9 Blender runtime layers
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-field-v9-blender-bef59f98f94ad8cea1c3f61fbb8c9ab702df56f0
-          run-id: 48747201240
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/field-v9-ci377
+      - name: Retrieve exact CI377 V9 Blender runtime layers (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI377 "$RUNNER_TEMP/field-v9-ci377"
 
       - name: Stage accepted Linh Dien V9 painterly source for canonical Web
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/field-v9-runtime-fetch"
-          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/pip" install --disable-pip-version-check gdown==5.2.0
-          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/gdown" 1AQCjD3pS5kNLLsMqXMAzBo-7o-Nfdo5c -O "$RUNNER_TEMP/field-v9-runtime.zip"
+          python3 tools/ci/durable_sources.py Huyen_Ngoc_Linh_Vien_Imperial_Living_V9 "$RUNNER_TEMP/field-v9-runtime.zip"
           /usr/bin/python3 tools/art/original_world_factory/stage_field_v9_runtime.py --render "$RUNNER_TEMP/field-v9-ci377" --archive "$RUNNER_TEMP/field-v9-runtime.zip" --native godot/art/map01/imperial_native
           V9=godot/art/map01/imperial_native/field_v9
           PROOF="$RUNNER_TEMP/one-game-export-proof"
@@ -291,6 +299,7 @@ jobs:
           (cd "$V9" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$PROOF/field-v9-source-SHA256SUMS.txt"
 
       - name: Preserve exact original R1 runtime modules for source integration
+        if: ${{ contains(github.event.head_commit.message, '[imperial-world-source]') }}
         uses: actions/upload-artifact@v4
         with:
           name: map01-imperial-runtime-${{ github.sha }}
@@ -308,6 +317,7 @@ jobs:
           retention-days: 14
 
       - name: Preserve completed native R1 source groups
+        if: ${{ contains(github.event.head_commit.message, '[imperial-world-source]') }}
         uses: actions/upload-artifact@v4
         with:
           name: map01-imperial-living-source-${{ github.sha }}
@@ -317,21 +327,19 @@ jobs:
 
       # VEG-R4 owner-approved exact source integration. No repeat Blender
       # bake and no old-geometry ENV scenery mixed with CI399.
-      - name: Retrieve exact CI399 complete VEG-R4 source
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-vegetation-coverage-29addd80968ab55a47eaba3417908820f6fbeeae
-          run-id: 48948522907
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r4-coverage
+      - name: Retrieve exact CI399 complete VEG-R4 source (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI399 "$RUNNER_TEMP/veg-r4-coverage"
 
-      - name: Retrieve exact CI393 ENV-R1 source (ground and hall)
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-environment-r1-bfdcc8e16977eeb547517331db627a288c7a75be
-          run-id: 48935081754
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/env-r1-accepted
+      - name: Retrieve exact CI393 ENV-R1 source (ground and hall) (durable private source)
+        env:
+          TMB_DRIVE_ACCESS_TOKEN: ${{ steps.tmb-drive-auth.outputs.access_token }}
+          TMB_DURABLE_SOURCE_MAP: ${{ secrets.TMB_DURABLE_SOURCE_MAP }}
+        shell: bash
+        run: python3 tools/ci/durable_sources.py CI393 "$RUNNER_TEMP/env-r1-accepted"
 
       - name: Stage 20 exact CI399 scenery LODs and verified ENV-R1 detail
         shell: bash

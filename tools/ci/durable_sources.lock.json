@@ -1,0 +1,74 @@
+{
+  "CI282_runtime": {
+    "file": "CI282_runtime.zip",
+    "bytes": 1120268,
+    "sha256": "1ac478774ce7c73b8e716e68a8ef21a4374b88978a5c02a3fa88f5807f9f71c1",
+    "raw": false
+  },
+  "CI282_native": {
+    "file": "CI282_native.zip",
+    "bytes": 15335124,
+    "sha256": "680c3a868480a234984566e7e6a158bc15d4807f5239674f7ccaa1a439148168",
+    "raw": false
+  },
+  "CI285": {
+    "file": "CI285.zip",
+    "bytes": 41468849,
+    "sha256": "dc96fa806de0897539722c041ea7e95be01e4e6a9ddeaf0a0aec2dda4bd2f414",
+    "raw": false
+  },
+  "CI291": {
+    "file": "CI291.zip",
+    "bytes": 359224,
+    "sha256": "71a28edab15c320a06f54701c801f75f487a50e199e71bf5d5a81dde11d7626f",
+    "raw": false
+  },
+  "CI278": {
+    "file": "CI278.zip",
+    "bytes": 91842841,
+    "sha256": "a157c11ef56d4ed899514f14bb67d8644f5fc3d20158f01b3a679923d0eec050",
+    "raw": false
+  },
+  "CI252": {
+    "file": "CI252.zip",
+    "bytes": 1177326,
+    "sha256": "9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7",
+    "raw": false
+  },
+  "CI272": {
+    "file": "CI272.zip",
+    "bytes": 72168954,
+    "sha256": "1fffc915c9cddd455be43610bb336c8aa725192a8794f6606f71b8e2d9b9040e",
+    "raw": false
+  },
+  "CI450": {
+    "file": "CI450.zip",
+    "bytes": 13252720,
+    "sha256": "68f895d0ab4e8cfd9b8ea01a6622e674f9a334a40b47ca15d69f578282d84ceb",
+    "raw": false
+  },
+  "CI377": {
+    "file": "CI377.zip",
+    "bytes": 23573138,
+    "sha256": "05df5859b3db1c195392ab2b6baf63f7205385a63b3cb91ce6dd1b30353a65ae",
+    "raw": false
+  },
+  "CI399": {
+    "file": "CI399.zip",
+    "bytes": 109848041,
+    "sha256": "be67e67d39767c63c636c79580ca2bae8ce842a3cee070b6fae90b4c8e1e6410",
+    "raw": false
+  },
+  "CI393": {
+    "file": "CI393.zip",
+    "bytes": 19030766,
+    "sha256": "5e47aedbdbac1dc3863d1910eb893deccc4881472f802ae22c4389305ca6e4b3",
+    "raw": false
+  },
+  "Huyen_Ngoc_Linh_Vien_Imperial_Living_V9": {
+    "file": "Huyen_Ngoc_Linh_Vien_Imperial_Living_V9.zip",
+    "bytes": 45276846,
+    "sha256": "6920a9713901015164245fb77fe90ea7b3391f6a2bb4c05a829f5458f9132464",
+    "raw": true
+  }
+}
