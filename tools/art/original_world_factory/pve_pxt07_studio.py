@@ -126,14 +126,26 @@ class Batch:
     def __init__(self,name):self.name=name;self.v=[];self.f=[];self.ids=[];self.s=[]
     def add(self,v,f,m,sm=False):
         k=len(self.v);self.v.extend(tuple(p) for p in v);self.f.extend(tuple(k+i for i in f0) for f0 in f);self.ids.extend([m]*len(f));self.s.extend([sm]*len(f))
-    def tube(self,pts,radii,m,n=10):
+    def tube(self,pts,radii,m,n=10,stable_frame=False):
         pts=[Vector(p) for p in pts];assert len(pts)==len(radii) and len(pts)>=2
-        v=[]
+        v=[];previous_a=None;previous_t=None
         for i,p in enumerate(pts):
             t=(pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)]).normalized()
-            a=t.cross(Vector((0,0,1)))
-            if a.length<.001:a=t.cross(Vector((1,0,0)))
-            a.normalize();b=t.cross(a).normalized()
+            if stable_frame:
+                # Parallel-transport the ring basis: recomputing against Z at
+                # each station flips the ring when a curved trunk crosses vertical.
+                if previous_a is None:
+                    axis=min((Vector((1,0,0)),Vector((0,1,0)),Vector((0,0,1))),key=lambda q:abs(t.dot(q)))
+                    a=t.cross(axis).normalized()
+                else:
+                    a=previous_t.rotation_difference(t) @ previous_a
+                    a=(a-t*a.dot(t)).normalized()
+                previous_a=a.copy();previous_t=t.copy()
+            else:
+                a=t.cross(Vector((0,0,1)))
+                if a.length<.001:a=t.cross(Vector((1,0,0)))
+                a.normalize()
+            b=t.cross(a).normalized()
             for j in range(n):v.append(p+radii[i]*(a*math.cos(TAU*j/n)+b*math.sin(TAU*j/n)))
         f=[tuple(reversed(range(n)))]
         for i in range(len(pts)-1):
@@ -248,15 +260,15 @@ def bamboo(name,p,scale,form=0):
         lean=Vector((.32*math.cos(j*2.4+form),.32*math.sin(j*2.4+form),0))*scale
         rr=(.046+.009*(j%3))*scale;N=9
         def pos(t):return root+lean*t*t+Vector((0,0,h*t))
-        stem.tube([pos(k/N) for k in range(N+1)],[rr*(1-.46*k/N) for k in range(N+1)],"bamboo_mid" if j%3 else "bamboo_lit",12)
+        stem.tube([pos(k/N) for k in range(N+1)],[rr*(1-.46*k/N) for k in range(N+1)],"bamboo_mid" if j%3 else "bamboo_lit",12,stable_frame=True)
         for k in range(1,N):
-            t=k/N;r=rr*(1-.46*t);stem.tube([pos(t-.006),pos(t+.006)],[r*1.17,r*1.12],"node",12)
+            t=k/N;r=rr*(1-.46*t);stem.tube([pos(t-.006),pos(t+.006)],[r*1.17,r*1.12],"node",12,stable_frame=True)
         for q,t in enumerate((.43,.53,.62,.70,.77,.84,.91,.97)):
             a=j*2.399+q*2.31+form*.55;L=(1.06+.34*math.sin(q*.65+j))*scale*(1-.30*max(0,t-.72)/.28)
             start=pos(t);direction=Vector((math.cos(a),math.sin(a),0))
             end=start+direction*L+Vector((0,0,(.10-.28*(1-t))*scale))
             mid=start+direction*L*.46+Vector((0,0,.20*scale))
-            stem.tube([start,mid,end],[rr*.28,rr*.16,.005*scale],"bamboo_dark",7)
+            stem.tube([start,mid,end],[rr*.28,rr*.16,.005*scale],"bamboo_dark",7,stable_frame=True)
             for k in range(7):
                 base=mid.lerp(end,k/7)
                 for side in (-1,1):
@@ -266,7 +278,7 @@ def bamboo(name,p,scale,form=0):
                     fol.leaf(base,tip,length*.14,cs,.065*scale)
                     if k in (2,4,6):
                         twig=base+Vector((math.cos(aa)*.25,math.sin(aa)*.25,.05))*scale
-                        stem.tube([base,twig],[.007*scale,.003*scale],"bamboo_dark",5)
+                        stem.tube([base,twig],[.007*scale,.003*scale],"bamboo_dark",5,stable_frame=True)
                         for a2 in (-.36,.46):
                             ang=aa+a2;blade=length*.76
                             fol.leaf(twig,twig+Vector((math.cos(ang)*blade,math.sin(ang)*blade,-.08*scale)),blade*.13,cs,.055*scale)
@@ -282,13 +294,22 @@ def grass_tufts(name,orig,scale,seed,n=24):
     b.finish()
 def blossom(p,scale=1):
     collection("AG03_PLUM","accent_tree",p);b=Batch("Plum old curved wood");f=Batch("Plum petals and new leaves")
-    p=Vector(p);tr=[p,p+Vector((.22,-.18,.95))*scale,p+Vector((-.28,.11,1.95))*scale,p+Vector((.21,.22,3.1))*scale]
-    b.tube(tr,[.23*scale,.16*scale,.095*scale,.025*scale],"bark",13)
+    p=Vector(p);tr=[p+Vector((0,0,-.035))*scale,p+Vector((.035,-.025,.22))*scale,p+Vector((.22,-.18,.95))*scale,p+Vector((-.28,.11,1.95))*scale,p+Vector((.21,.22,3.1))*scale]
+    b.tube(tr,[.24*scale,.18*scale,.15*scale,.095*scale,.025*scale],"bark",13,stable_frame=True)
+    # Visible buttress roots ground the old plum and cover the trunk seam.
+    for j in range(5):
+        a=j*TAU/5+.37;d=Vector((math.cos(a),math.sin(a),0))
+        b.tube([p+d*.08*scale+Vector((0,0,.17*scale)),p+d*.27*scale+Vector((0,0,.055*scale)),p+d*(.43+.05*(j%2))*scale+Vector((0,0,-.025*scale))],[.095*scale,.069*scale,.022*scale],"bark",9,stable_frame=True)
+    def trunk_at(z):
+        for lo,hi in zip(tr,tr[1:]):
+            if lo.z<=p.z+z*scale<=hi.z:
+                return lo.lerp(hi,(p.z+z*scale-lo.z)/(hi.z-lo.z))
+        return tr[-1]
     rng=random.Random(7703)
     for j in range(12):
-        a=j*2.399;L=rng.uniform(.9,1.6)*scale;start=p+Vector((-.08,.12,1.65+.09*j))*scale
+        a=j*2.399;L=rng.uniform(.9,1.6)*scale;start=trunk_at(1.65+.09*j)
         end=start+Vector((L*math.cos(a),L*math.sin(a),rng.uniform(.3,.85)*scale));mid=start.lerp(end,.52)+Vector((0,0,.12*scale))
-        b.tube([start,mid,end],[.056*scale,.029*scale,.006*scale],"bark_lit",8)
+        b.tube([start,mid,end],[.056*scale,.029*scale,.006*scale],"bark_lit",8,stable_frame=True)
         for k in range(24):
             base=mid.lerp(end,rng.random())+Vector((rng.uniform(-.30,.30),rng.uniform(-.30,.30),rng.uniform(-.14,.20)))*scale
             for q in range(5):
@@ -480,5 +501,6 @@ a=screen((0,0,0));b=screen((1,0,0));assert abs(a[0]-W/2)<.015 and abs(a[1]-H/2)<
 assert len(assets)>=2 and all(o.type!="MESH" or len(o.data.polygons)>0 for o in s.objects)
 bpy.ops.file.pack_all()
 s.render.filepath=str(out/"studio.png");bpy.ops.wm.save_as_mainfile(filepath=str(out/"studio.blend"));bpy.ops.render.render(write_still=True)
-receipt={"revision":"PXT07_TOTAL_ASSET_PRODUCTION","group":group,"art_only":True,"physical_activation":False,"map_composition":False,"approval":"PENDING_VISUAL","art_iteration":"PXT07_R2_VISIBLE_BLOCKER_REPAIR","source_blend_sha256":sha(source),"audit_sha256":sha(audit_dir/"audit.json"),"assets":assets,"counts":counts,"mesh_objects":sum(o.type=="MESH" for o in s.objects),"studio_sha256":sha(out/"studio.png"),"blend_sha256":sha(out/"studio.blend"),"dimensions":[W,H],"bake_scale":3,"focus":[640,300] if group!="AG04" else [640,360],"mood":mood}
+receipt={"revision":"PXT07_TOTAL_ASSET_PRODUCTION","group":group,"art_only":True,"physical_activation":False,"map_composition":False,"approval":"PENDING_VISUAL","art_iteration":"PXT07_R3_VEGETATION_FRAME_REPAIR" if group in ("AG03","AG06A","AG06B","AG06C") else "PXT07_R2_VISIBLE_BLOCKER_REPAIR","source_blend_sha256":sha(source),"audit_sha256":sha(audit_dir/"audit.json"),"assets":assets,"counts":counts,"mesh_objects":sum(o.type=="MESH" for o in s.objects),"studio_sha256":sha(out/"studio.png"),"blend_sha256":sha(out/"studio.blend"),"dimensions":[W,H],"bake_scale":3,"focus":[640,300] if group!="AG04" else [640,360],"mood":mood}
 (out/"receipt.json").write_text(json.dumps(receipt,indent=2));print("PXT07_STUDIO",group,len(assets),receipt["mesh_objects"],flush=True)
+
