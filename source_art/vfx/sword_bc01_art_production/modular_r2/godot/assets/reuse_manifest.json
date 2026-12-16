@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ribbon",
+    "source": "exec-f3864e75-e909-4bf3-8e1c-f0d1a495ef4a.png",
+    "source_sha256": "888f8737f5de6d2ee988565059e171c23073b3b62489b55fb576130fdfe655fb",
+    "rect": [
+      15,
+      168,
+      354,
+      47
+    ],
+    "cell": 0
+  },
+  {
+    "id": "core",
+    "source": "exec-97441f0f-51c8-481d-ae56-70f6a03a69e2.png",
+    "source_sha256": "e87eb304fefc72a2fe229d5b2abb3e7db75cebe8a6924e1ce4e967a8ecd31733",
+    "rect": [
+      399,
+      189,
+      354,
+      6
+    ],
+    "cell": 1
+  },
+  {
+    "id": "mote",
+    "source": "exec-449820a3-c24e-46d0-bcac-c6a58085c5bd.png",
+    "source_sha256": "1a496cdf5966936235feaedc5e33bca6bcbc6ba5bd330f71f0e3dd470c129dde",
+    "rect": [
+      890,
+      118,
+      139,
+      147
+    ],
+    "cell": 2
+  },
+  {
+    "id": "outer",
+    "source": "exec-fffff9ab-c526-40bc-81aa-239882a7fd8a.png",
+    "source_sha256": "0d79ea243d37eb6660151285f546e4fa0f5e200efb51cd26c3e6e11e602dc259",
+    "rect": [
+      1168,
+      15,
+      351,
+      354
+    ],
+    "cell": 3
+  },
+  {
+    "id": "inner",
+    "source": "exec-cb992db9-8091-4a32-9a4f-97310005f227.png",
+    "source_sha256": "62f775c3796c27e13a669098cb463e52a69d816f82792633a7686d1ab5e94ce7",
+    "rect": [
+      15,
+      399,
+      353,
+      354
+    ],
+    "cell": 4
+  },
+  {
+    "id": "contact",
+    "source": "exec-7eae14e1-6ff3-490a-a1e7-84faa2e885f2.png",
+    "source_sha256": "7f184f2883fa7e8cb37ce030ecbb5374ca50bfacc2a637ad4fb1e217f63d8f53",
+    "rect": [
+      399,
+      489,
+      354,
+      173
+    ],
+    "cell": 5
+  },
+  {
+    "id": "fracture",
+    "source": "exec-a3270695-d740-4b31-9822-8aed0986b766.png",
+    "source_sha256": "ecca67b4c454239a77fc5a7bd4375278ca4dc535b1e4bb9453e2d85978fba210",
+    "rect": [
+      783,
+      558,
+      354,
+      36
+    ],
+    "cell": 6
+  },
+  {
+    "id": "water",
+    "source": "TR02.png",
+    "source_sha256": "5ecb353c1f976b87099dae4c11da467fd87ff1481fd64c47f079d0f71c38b36f",
+    "rect": [
+      1167,
+      503,
+      354,
+      146
+    ],
+    "cell": 7
+  },
+  {
+    "id": "fire",
+    "source": "TR03.png",
+    "source_sha256": "096cdf8fcf4b41d26a3b766c0b20b3e37f0fa7949e0b2a27e61627f1415df8c9",
+    "rect": [
+      15,
+      886,
+      354,
+      148
+    ],
+    "cell": 8
+  },
+  {
+    "id": "slash",
+    "source": "SL01.png",
+    "source_sha256": "1371667e162d0eb63b13046a0d743edc1489ba04d13f10e9ad0edcdaf5979d38",
+    "rect": [
+      399,
+      840,
+      354,
+      239
+    ],
+    "cell": 9
+  },
+  {
+    "id": "water_hit",
+    "source": "IM02.png",
+    "source_sha256": "e2a4c5c60f01d84b438da54823e8c35e9f5b67ea299653260ef9b2ca35a45b27",
+    "rect": [
+      783,
+      866,
+      354,
+      187
+    ],
+    "cell": 10
+  },
+  {
+    "id": "fire_hit",
+    "source": "IM03.png",
+    "source_sha256": "17fb38d8acfee21f00754f091c80db8e02e811b758e6d9483d364a14851aee1b",
+    "rect": [
+      1167,
+      845,
+      354,
+      229
+    ],
+    "cell": 11
+  }
+]

@@ -1,0 +1,874 @@
+[
+  {
+    "file": "AT01_ENERGY.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "5a532cb57ad20c90ce1dea4964d85f336aa2ccb8fd0b221cf5f5089defb6f23c",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          314,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 287,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          314,
+          0,
+          627,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 481,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          627,
+          0,
+          940,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 143,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          940,
+          0,
+          1254,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          314,
+          314,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 27,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          314,
+          314,
+          627,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          627,
+          314,
+          940,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          940,
+          314,
+          1254,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 28,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          627,
+          314,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          314,
+          627,
+          627,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 10,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          627,
+          627,
+          940,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          940,
+          627,
+          1254,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          940,
+          314,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 537,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          314,
+          940,
+          627,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 961,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          627,
+          940,
+          940,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 519,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          940,
+          940,
+          1254,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 90,
+        "status": "HOLD_HALO"
+      }
+    ]
+  },
+  {
+    "file": "AT05_RITUAL.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "137ba8992cde60ffc4af1112659f668bed74ed14d1faa8483a66afad0861c702",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          314,
+          314
+        ],
+        "edge_gt96": 172,
+        "edge_gt32": 2881,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          314,
+          0,
+          627,
+          314
+        ],
+        "edge_gt96": 161,
+        "edge_gt32": 2752,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          627,
+          0,
+          940,
+          314
+        ],
+        "edge_gt96": 51,
+        "edge_gt32": 2741,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          940,
+          0,
+          1254,
+          314
+        ],
+        "edge_gt96": 243,
+        "edge_gt32": 2982,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          314,
+          314,
+          627
+        ],
+        "edge_gt96": 60,
+        "edge_gt32": 400,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          314,
+          314,
+          627,
+          627
+        ],
+        "edge_gt96": 139,
+        "edge_gt32": 503,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          627,
+          314,
+          940,
+          627
+        ],
+        "edge_gt96": 48,
+        "edge_gt32": 311,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          940,
+          314,
+          1254,
+          627
+        ],
+        "edge_gt96": 106,
+        "edge_gt32": 490,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          627,
+          314,
+          940
+        ],
+        "edge_gt96": 310,
+        "edge_gt32": 467,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          314,
+          627,
+          627,
+          940
+        ],
+        "edge_gt96": 191,
+        "edge_gt32": 365,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          627,
+          627,
+          940,
+          940
+        ],
+        "edge_gt96": 88,
+        "edge_gt32": 152,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          940,
+          627,
+          1254,
+          940
+        ],
+        "edge_gt96": 235,
+        "edge_gt32": 530,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          940,
+          314,
+          1254
+        ],
+        "edge_gt96": 336,
+        "edge_gt32": 497,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          314,
+          940,
+          627,
+          1254
+        ],
+        "edge_gt96": 167,
+        "edge_gt32": 221,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          627,
+          940,
+          940,
+          1254
+        ],
+        "edge_gt96": 61,
+        "edge_gt32": 155,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          940,
+          940,
+          1254,
+          1254
+        ],
+        "edge_gt96": 224,
+        "edge_gt32": 561,
+        "status": "HOLD_SEAM"
+      }
+    ]
+  },
+  {
+    "file": "AT06_IMPACT.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "94f6520a8d15b7dbedc2b8fd5b937536ad887e9fb5e9ff9e2f19caa25c16c102",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          314,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3768,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          314,
+          0,
+          627,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3762,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          627,
+          0,
+          940,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3762,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          940,
+          0,
+          1254,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3768,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          314,
+          314,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3762,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          314,
+          314,
+          627,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3756,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          627,
+          314,
+          940,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3579,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          940,
+          314,
+          1254,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 3744,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          627,
+          314,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 1625,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          314,
+          627,
+          627,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 1293,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          627,
+          627,
+          940,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 1018,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          940,
+          627,
+          1254,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 1260,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          940,
+          314,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          314,
+          940,
+          627,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          627,
+          940,
+          940,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          940,
+          940,
+          1254,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      }
+    ]
+  },
+  {
+    "file": "AT07_ELEMENT.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "055b04278085f655e7377c1e3344076bd6866caaf1ce9aca5ee24c3b0410a1b7",
+    "cells": [
+      {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          314,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 5,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          314,
+          0,
+          627,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          627,
+          0,
+          940,
+          314
+        ],
+        "edge_gt96": 3,
+        "edge_gt32": 8,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          940,
+          0,
+          1254,
+          314
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          314,
+          314,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 1,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          314,
+          314,
+          627,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          627,
+          314,
+          940,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 4,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          940,
+          314,
+          1254,
+          627
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 10,
+        "status": "HOLD_HALO"
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          627,
+          314,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          314,
+          627,
+          627,
+          940
+        ],
+        "edge_gt96": 12,
+        "edge_gt32": 17,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          627,
+          627,
+          940,
+          940
+        ],
+        "edge_gt96": 11,
+        "edge_gt32": 39,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          940,
+          627,
+          1254,
+          940
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          940,
+          314,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          314,
+          940,
+          627,
+          1254
+        ],
+        "edge_gt96": 27,
+        "edge_gt32": 29,
+        "status": "HOLD_SEAM"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          627,
+          940,
+          940,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          940,
+          940,
+          1254,
+          1254
+        ],
+        "edge_gt96": 0,
+        "edge_gt32": 0,
+        "status": "CANDIDATE"
+      }
+    ]
+  }
+]

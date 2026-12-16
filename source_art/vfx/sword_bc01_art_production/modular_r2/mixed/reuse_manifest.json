@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ribbon",
+    "source": "AT01_ENERGY.png",
+    "source_sha256": "5a532cb57ad20c90ce1dea4964d85f336aa2ccb8fd0b221cf5f5089defb6f23c",
+    "source_cell": [
+      0,
+      3
+    ],
+    "cell": 0,
+    "rect": [
+      35,
+      102,
+      314,
+      180
+    ]
+  },
+  {
+    "id": "core",
+    "source": "AT01_ENERGY.png",
+    "source_sha256": "5a532cb57ad20c90ce1dea4964d85f336aa2ccb8fd0b221cf5f5089defb6f23c",
+    "source_cell": [
+      1,
+      2
+    ],
+    "cell": 1,
+    "rect": [
+      419,
+      107,
+      313,
+      170
+    ]
+  },
+  {
+    "id": "mote",
+    "source": "AT01_ENERGY.png",
+    "source_sha256": "5a532cb57ad20c90ce1dea4964d85f336aa2ccb8fd0b221cf5f5089defb6f23c",
+    "source_cell": [
+      2,
+      0
+    ],
+    "cell": 2,
+    "rect": [
+      847,
+      59,
+      226,
+      265
+    ]
+  },
+  {
+    "id": "outer",
+    "source": "exec-fffff9ab-c526-40bc-81aa-239882a7fd8a.png",
+    "source_sha256": "0d79ea243d37eb6660151285f546e4fa0f5e200efb51cd26c3e6e11e602dc259",
+    "rect": [
+      1168,
+      15,
+      351,
+      354
+    ],
+    "cell": 3
+  },
+  {
+    "id": "inner",
+    "source": "exec-cb992db9-8091-4a32-9a4f-97310005f227.png",
+    "source_sha256": "62f775c3796c27e13a669098cb463e52a69d816f82792633a7686d1ab5e94ce7",
+    "rect": [
+      15,
+      399,
+      353,
+      354
+    ],
+    "cell": 4
+  },
+  {
+    "id": "contact",
+    "source": "exec-7eae14e1-6ff3-490a-a1e7-84faa2e885f2.png",
+    "source_sha256": "7f184f2883fa7e8cb37ce030ecbb5374ca50bfacc2a637ad4fb1e217f63d8f53",
+    "rect": [
+      399,
+      489,
+      354,
+      173
+    ],
+    "cell": 5
+  },
+  {
+    "id": "fracture",
+    "source": "exec-a3270695-d740-4b31-9822-8aed0986b766.png",
+    "source_sha256": "ecca67b4c454239a77fc5a7bd4375278ca4dc535b1e4bb9453e2d85978fba210",
+    "rect": [
+      783,
+      558,
+      354,
+      36
+    ],
+    "cell": 6
+  },
+  {
+    "id": "water",
+    "source": "AT07_ELEMENT.png",
+    "source_sha256": "055b04278085f655e7377c1e3344076bd6866caaf1ce9aca5ee24c3b0410a1b7",
+    "source_cell": [
+      1,
+      1
+    ],
+    "cell": 7,
+    "rect": [
+      1213,
+      483,
+      262,
+      185
+    ]
+  },
+  {
+    "id": "fire",
+    "source": "AT07_ELEMENT.png",
+    "source_sha256": "055b04278085f655e7377c1e3344076bd6866caaf1ce9aca5ee24c3b0410a1b7",
+    "source_cell": [
+      2,
+      0
+    ],
+    "cell": 8,
+    "rect": [
+      67,
+      823,
+      249,
+      273
+    ]
+  },
+  {
+    "id": "slash",
+    "source": "AT07_ELEMENT.png",
+    "source_sha256": "055b04278085f655e7377c1e3344076bd6866caaf1ce9aca5ee24c3b0410a1b7",
+    "source_cell": [
+      0,
+      1
+    ],
+    "cell": 9,
+    "rect": [
+      455,
+      867,
+      241,
+      185
+    ]
+  },
+  {
+    "id": "water_hit",
+    "source": "IM02.png",
+    "source_sha256": "e2a4c5c60f01d84b438da54823e8c35e9f5b67ea299653260ef9b2ca35a45b27",
+    "rect": [
+      783,
+      866,
+      354,
+      187
+    ],
+    "cell": 10
+  },
+  {
+    "id": "fire_hit",
+    "source": "IM03.png",
+    "source_sha256": "17fb38d8acfee21f00754f091c80db8e02e811b758e6d9483d364a14851aee1b",
+    "rect": [
+      1167,
+      845,
+      354,
+      229
+    ],
+    "cell": 11
+  }
+]

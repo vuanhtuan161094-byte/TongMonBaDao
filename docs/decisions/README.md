@@ -181,3 +181,8 @@ Owner selects C from 6b561ec299b0191014ace0a0aa869574e2001bed: exact 12 selected
 
 ## Kiếm Tu — 12-family art direction owner acceptance (2026-12-16)
 Owner selects D01–D10=C and E/F01/P02/F03/P04/F05/F06/F07/P07/F08/P09/F10=B. [BC01 §7 owner direction](../design/skill_studio/research/SWORD_BALANCED_CINEMATIC_MASTER_BC01.md#7-owner-selected-12-family-art-directions--2026-12-16-ict); [35-module deduplicated crosswalk](../../source_art/vfx/sword_bc01_art_production/SKILL_ART_BRIEFS.md#owner-selected-art-consolidation--2026-12-16). 21 manifest-referenced Git assets verified at source HEAD 66638cb6a068bb7371ab63d49861950789e09c9f; 1 KEEP isolated,1 BLOCK exact K01,29 REWORK,4 NEW; 92 mappings, not final atlases. Direction only, no art binary/G3 or native approval, no runtime/production/ImageGen permission. Earlier BC01–04=B and 17 OPEN, F01 freeze, all active LOCKs preserved.
+
+
+### 2026-12-16 — MODULAR SWORD VFX FACTORY R2
+
+Owner selects grouped source atlases, reuse existing textures, independent editable dynamic modules, video acceptance before skill assembly. [R2 production evidence](../../source_art/vfx/sword_bc01_art_production/modular_r2/README.md). 4 source sheets, 64 nominal cells; 18 technical candidates and 46 HOLD. Actual Blender CPU 12 source motion panels each in reuse and mixed variants; Godot headless only, Effekseer unavailable. No G3 approval, skill composition or runtime integration. D01–D10=C, 12 family B, all other LOCKs unchanged; no merge main.
