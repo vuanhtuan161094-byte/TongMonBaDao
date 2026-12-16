@@ -1,0 +1,1971 @@
+{
+  "schema": 1,
+  "masters": {
+    "AT02_GROUND": {
+      "sha256": "e32070c62823b9c12b9c9dcb001741e444c1110ead4d4ab972d853a4192e6851",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 2
+    },
+    "AT03_GROUND": {
+      "sha256": "939774ec737062d25654db0fd79f7cf6772271ee319a5b793f96e0409e71837b",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 2
+    },
+    "TOTAL_GROUND": {
+      "sha256": "6031025d3c70d0a4ab48467c7b1820701302291cb91524949aa1baedb1b78ec4",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 4
+    },
+    "AT02_PROPS": {
+      "sha256": "b9d6dab380737cb67fccb767dd5a0f7690935c393f8624b14ea0f993b38a35c9",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 3
+    },
+    "AT03_PROPS": {
+      "sha256": "e942030031d4d94a3a8a3d2363f75a0c0ad962b9799e29b4c5836dd6a68551c7",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 3
+    },
+    "TOTAL_NATURAL": {
+      "sha256": "d1e7525f1d1bb1e4b070d1a98f7fc6a343bd1e6b302eb2577b605a2a605d046c",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 4
+    },
+    "TOTAL_ARCHITECTURE": {
+      "sha256": "f27bd1abe1de3e7aedf208c8b84023ea008b0740999a5a2e0d1cc21e3b8382b1",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 4
+    },
+    "DIRECTIONAL": {
+      "sha256": "317ebd5ba7730a123b0b938301f4909fba3269f77db319e6685c16ccb8960cbd",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": 3
+    }
+  },
+  "pages": {
+    "biome_ground": {
+      "file": "biome_ground.webp",
+      "size": [
+        2040,
+        2040
+      ],
+      "sha256": "cd55538d24f97c2038509dd45fae34bc8db7cd836c2f29cc4612595cf7e864e8",
+      "count": 24
+    },
+    "biome_props_00": {
+      "file": "biome_props_00.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "e8be90c985633555f8be930715844a469977fb82f5e5c78e12df2ad302e9d6f2",
+      "count": 16
+    },
+    "biome_props_01": {
+      "file": "biome_props_01.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "af29bf020c617859244d80b19afd08b25ef4e7aa30f95d698ffcffe876b4537c",
+      "count": 16
+    },
+    "biome_props_02": {
+      "file": "biome_props_02.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "82f70d13b9cf25edac7f2c1871e05c279507f844d19ec7df327a9e8d3c6f3051",
+      "count": 16
+    },
+    "biome_props_03": {
+      "file": "biome_props_03.webp",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "7514651d085c7fd12275896ac77dbbe94ff588c73f91a23ccafe4762e8bb7b89",
+      "count": 11
+    }
+  },
+  "entries": {
+    "BG_mountain_soil": {
+      "source": "AT02_GROUND",
+      "cell": 0,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        4,
+        4,
+        400,
+        400
+      ]
+    },
+    "BG_moss_rock": {
+      "source": "AT02_GROUND",
+      "cell": 1,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        412,
+        4,
+        400,
+        400
+      ]
+    },
+    "BG_mountain_path": {
+      "source": "AT02_GROUND",
+      "cell": 2,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        820,
+        4,
+        400,
+        400
+      ]
+    },
+    "BG_slate": {
+      "source": "AT02_GROUND",
+      "cell": 3,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1228,
+        4,
+        400,
+        400
+      ]
+    },
+    "BG_shallow_water": {
+      "source": "AT03_GROUND",
+      "cell": 0,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1636,
+        4,
+        400,
+        400
+      ]
+    },
+    "BG_deep_water": {
+      "source": "AT03_GROUND",
+      "cell": 1,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        4,
+        412,
+        400,
+        400
+      ]
+    },
+    "BG_shore_transition": {
+      "source": "AT03_GROUND",
+      "cell": 2,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": false,
+      "page": "biome_ground",
+      "rect": [
+        412,
+        412,
+        400,
+        400
+      ]
+    },
+    "BG_wet_paving": {
+      "source": "AT03_GROUND",
+      "cell": 3,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        820,
+        412,
+        400,
+        400
+      ]
+    },
+    "BG_basalt": {
+      "source": "TOTAL_GROUND",
+      "cell": 0,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1228,
+        412,
+        400,
+        400
+      ]
+    },
+    "BG_lava": {
+      "source": "TOTAL_GROUND",
+      "cell": 1,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1636,
+        412,
+        400,
+        400
+      ]
+    },
+    "BG_ash": {
+      "source": "TOTAL_GROUND",
+      "cell": 2,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        4,
+        820,
+        400,
+        400
+      ]
+    },
+    "BG_snow": {
+      "source": "TOTAL_GROUND",
+      "cell": 3,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        412,
+        820,
+        400,
+        400
+      ]
+    },
+    "BG_ice": {
+      "source": "TOTAL_GROUND",
+      "cell": 4,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        820,
+        820,
+        400,
+        400
+      ]
+    },
+    "BG_snow_rock": {
+      "source": "TOTAL_GROUND",
+      "cell": 5,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1228,
+        820,
+        400,
+        400
+      ]
+    },
+    "BG_cracked_earth": {
+      "source": "TOTAL_GROUND",
+      "cell": 6,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1636,
+        820,
+        400,
+        400
+      ]
+    },
+    "BG_waste": {
+      "source": "TOTAL_GROUND",
+      "cell": 7,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        4,
+        1228,
+        400,
+        400
+      ]
+    },
+    "BG_city_paving": {
+      "source": "TOTAL_GROUND",
+      "cell": 8,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        412,
+        1228,
+        400,
+        400
+      ]
+    },
+    "BG_courtyard": {
+      "source": "TOTAL_GROUND",
+      "cell": 9,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        820,
+        1228,
+        400,
+        400
+      ]
+    },
+    "BG_jade": {
+      "source": "TOTAL_GROUND",
+      "cell": 10,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1228,
+        1228,
+        400,
+        400
+      ]
+    },
+    "BG_spirit_meadow": {
+      "source": "TOTAL_GROUND",
+      "cell": 11,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1636,
+        1228,
+        400,
+        400
+      ]
+    },
+    "BG_marble": {
+      "source": "TOTAL_GROUND",
+      "cell": 12,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        4,
+        1636,
+        400,
+        400
+      ]
+    },
+    "BG_obsidian": {
+      "source": "TOTAL_GROUND",
+      "cell": 13,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        412,
+        1636,
+        400,
+        400
+      ]
+    },
+    "BG_astral": {
+      "source": "TOTAL_GROUND",
+      "cell": 14,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        820,
+        1636,
+        400,
+        400
+      ]
+    },
+    "BG_divine_paving": {
+      "source": "TOTAL_GROUND",
+      "cell": 15,
+      "kind": "tile",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 400,
+      "periodic": true,
+      "page": "biome_ground",
+      "rect": [
+        1228,
+        1636,
+        400,
+        400
+      ]
+    },
+    "BP_pine": {
+      "source": "AT02_PROPS",
+      "cell": 0,
+      "kind": "prop",
+      "anchor": [
+        0.41,
+        1.0
+      ],
+      "visible_height": 389,
+      "source_bbox": [
+        9,
+        9,
+        409,
+        398
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        8,
+        8,
+        400,
+        389
+      ]
+    },
+    "BP_twisted_pine": {
+      "source": "AT02_PROPS",
+      "cell": 1,
+      "kind": "prop",
+      "anchor": [
+        0.3693,
+        1.0
+      ],
+      "visible_height": 366,
+      "source_bbox": [
+        454,
+        25,
+        825,
+        391
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        520,
+        8,
+        371,
+        366
+      ]
+    },
+    "BP_pine_cluster": {
+      "source": "AT02_PROPS",
+      "cell": 2,
+      "kind": "prop",
+      "anchor": [
+        0.4783,
+        1.0
+      ],
+      "visible_height": 385,
+      "source_bbox": [
+        861,
+        16,
+        1229,
+        401
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1032,
+        8,
+        368,
+        385
+      ]
+    },
+    "BP_cliff": {
+      "source": "AT02_PROPS",
+      "cell": 3,
+      "kind": "prop",
+      "anchor": [
+        0.5147,
+        1.0
+      ],
+      "visible_height": 394,
+      "source_bbox": [
+        30,
+        431,
+        370,
+        825
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1544,
+        8,
+        340,
+        394
+      ]
+    },
+    "BP_scholar_rock": {
+      "source": "AT02_PROPS",
+      "cell": 4,
+      "kind": "prop",
+      "anchor": [
+        0.5256,
+        1.0
+      ],
+      "visible_height": 376,
+      "source_bbox": [
+        430,
+        442,
+        781,
+        818
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        8,
+        520,
+        351,
+        376
+      ]
+    },
+    "BP_ledge": {
+      "source": "AT02_PROPS",
+      "cell": 5,
+      "kind": "prop",
+      "anchor": [
+        0.4188,
+        1.0
+      ],
+      "visible_height": 305,
+      "source_bbox": [
+        847,
+        471,
+        1241,
+        776
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        520,
+        520,
+        394,
+        305
+      ]
+    },
+    "BP_fern": {
+      "source": "AT02_PROPS",
+      "cell": 6,
+      "kind": "prop",
+      "anchor": [
+        0.4865,
+        1.0
+      ],
+      "visible_height": 281,
+      "source_bbox": [
+        18,
+        904,
+        388,
+        1185
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1032,
+        520,
+        370,
+        281
+      ]
+    },
+    "BP_alpine": {
+      "source": "AT02_PROPS",
+      "cell": 7,
+      "kind": "prop",
+      "anchor": [
+        0.4656,
+        1.0
+      ],
+      "visible_height": 243,
+      "source_bbox": [
+        446,
+        927,
+        795,
+        1170
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1544,
+        520,
+        349,
+        243
+      ]
+    },
+    "BP_mountain_gate": {
+      "source": "AT02_PROPS",
+      "cell": 8,
+      "kind": "prop",
+      "anchor": [
+        0.3149,
+        0.9974
+      ],
+      "visible_height": 381,
+      "source_bbox": [
+        846,
+        846,
+        1243,
+        1227
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        8,
+        1032,
+        397,
+        381
+      ]
+    },
+    "BP_water_rock": {
+      "source": "AT03_PROPS",
+      "cell": 0,
+      "kind": "prop",
+      "anchor": [
+        0.4674,
+        1.0
+      ],
+      "visible_height": 348,
+      "source_bbox": [
+        28,
+        20,
+        396,
+        368
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        520,
+        1032,
+        368,
+        348
+      ]
+    },
+    "BP_shore_ledge": {
+      "source": "AT03_PROPS",
+      "cell": 1,
+      "kind": "prop",
+      "anchor": [
+        0.4555,
+        1.0
+      ],
+      "visible_height": 291,
+      "source_bbox": [
+        429,
+        68,
+        800,
+        359
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1032,
+        1032,
+        371,
+        291
+      ]
+    },
+    "BP_willow": {
+      "source": "AT03_PROPS",
+      "cell": 2,
+      "kind": "prop",
+      "anchor": [
+        0.5818,
+        0.9973
+      ],
+      "visible_height": 372,
+      "source_bbox": [
+        838,
+        12,
+        1217,
+        384
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1544,
+        1032,
+        379,
+        372
+      ]
+    },
+    "BP_waterfall": {
+      "source": "AT03_PROPS",
+      "cell": 3,
+      "kind": "prop",
+      "anchor": [
+        0.5403,
+        1.0
+      ],
+      "visible_height": 369,
+      "source_bbox": [
+        20,
+        414,
+        405,
+        783
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        8,
+        1544,
+        385,
+        369
+      ]
+    },
+    "BP_lotus": {
+      "source": "AT03_PROPS",
+      "cell": 4,
+      "kind": "prop",
+      "anchor": [
+        0.5123,
+        1.0
+      ],
+      "visible_height": 262,
+      "source_bbox": [
+        435,
+        473,
+        800,
+        735
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        520,
+        1544,
+        365,
+        262
+      ]
+    },
+    "BP_reed": {
+      "source": "AT03_PROPS",
+      "cell": 5,
+      "kind": "prop",
+      "anchor": [
+        0.4709,
+        1.0
+      ],
+      "visible_height": 321,
+      "source_bbox": [
+        857,
+        441,
+        1201,
+        762
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1032,
+        1544,
+        344,
+        321
+      ]
+    },
+    "BP_coral": {
+      "source": "AT03_PROPS",
+      "cell": 6,
+      "kind": "prop",
+      "anchor": [
+        0.4545,
+        1.0
+      ],
+      "visible_height": 342,
+      "source_bbox": [
+        41,
+        842,
+        382,
+        1184
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_00",
+      "rect": [
+        1544,
+        1544,
+        341,
+        342
+      ]
+    },
+    "BP_water_lantern": {
+      "source": "AT03_PROPS",
+      "cell": 7,
+      "kind": "prop",
+      "anchor": [
+        0.4167,
+        1.0
+      ],
+      "visible_height": 370,
+      "source_bbox": [
+        467,
+        822,
+        833,
+        1192
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        8,
+        8,
+        366,
+        370
+      ]
+    },
+    "BP_water_pavilion": {
+      "source": "AT03_PROPS",
+      "cell": 8,
+      "kind": "prop",
+      "anchor": [
+        0.5597,
+        0.9975
+      ],
+      "visible_height": 402,
+      "source_bbox": [
+        802,
+        796,
+        1204,
+        1198
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        520,
+        8,
+        402,
+        402
+      ]
+    },
+    "BP_basalt_spire": {
+      "source": "TOTAL_NATURAL",
+      "cell": 0,
+      "kind": "prop",
+      "anchor": [
+        0.478,
+        0.9964
+      ],
+      "visible_height": 277,
+      "source_bbox": [
+        31,
+        19,
+        281,
+        296
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1032,
+        8,
+        250,
+        277
+      ]
+    },
+    "BP_volcanic_cliff": {
+      "source": "TOTAL_NATURAL",
+      "cell": 1,
+      "kind": "prop",
+      "anchor": [
+        0.2132,
+        1.0
+      ],
+      "visible_height": 258,
+      "source_bbox": [
+        332,
+        29,
+        604,
+        287
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1544,
+        8,
+        272,
+        258
+      ]
+    },
+    "BP_obsidian_cluster": {
+      "source": "TOTAL_NATURAL",
+      "cell": 2,
+      "kind": "prop",
+      "anchor": [
+        0.4047,
+        0.996
+      ],
+      "visible_height": 252,
+      "source_bbox": [
+        666,
+        29,
+        902,
+        281
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        8,
+        520,
+        236,
+        252
+      ]
+    },
+    "BP_burnt_tree": {
+      "source": "TOTAL_NATURAL",
+      "cell": 3,
+      "kind": "prop",
+      "anchor": [
+        0.5386,
+        0.9964
+      ],
+      "visible_height": 275,
+      "source_bbox": [
+        961,
+        20,
+        1233,
+        295
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        520,
+        520,
+        272,
+        275
+      ]
+    },
+    "BP_lava_rock": {
+      "source": "TOTAL_NATURAL",
+      "cell": 4,
+      "kind": "prop",
+      "anchor": [
+        0.5075,
+        1.0
+      ],
+      "visible_height": 226,
+      "source_bbox": [
+        21,
+        352,
+        288,
+        578
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1032,
+        520,
+        267,
+        226
+      ]
+    },
+    "BP_ice_cluster": {
+      "source": "TOTAL_NATURAL",
+      "cell": 5,
+      "kind": "prop",
+      "anchor": [
+        0.5508,
+        1.0
+      ],
+      "visible_height": 263,
+      "source_bbox": [
+        335,
+        332,
+        601,
+        595
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1544,
+        520,
+        266,
+        263
+      ]
+    },
+    "BP_glacier": {
+      "source": "TOTAL_NATURAL",
+      "cell": 6,
+      "kind": "prop",
+      "anchor": [
+        0.4981,
+        1.0
+      ],
+      "visible_height": 271,
+      "source_bbox": [
+        656,
+        331,
+        920,
+        602
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        8,
+        1032,
+        264,
+        271
+      ]
+    },
+    "BP_snow_outcrop": {
+      "source": "TOTAL_NATURAL",
+      "cell": 7,
+      "kind": "prop",
+      "anchor": [
+        0.4208,
+        0.9955
+      ],
+      "visible_height": 220,
+      "source_bbox": [
+        963,
+        361,
+        1228,
+        581
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        520,
+        1032,
+        265,
+        220
+      ]
+    },
+    "BP_snow_pine": {
+      "source": "TOTAL_NATURAL",
+      "cell": 8,
+      "kind": "prop",
+      "anchor": [
+        0.5285,
+        1.0
+      ],
+      "visible_height": 269,
+      "source_bbox": [
+        15,
+        646,
+        296,
+        915
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1032,
+        1032,
+        281,
+        269
+      ]
+    },
+    "BP_frost_tree": {
+      "source": "TOTAL_NATURAL",
+      "cell": 9,
+      "kind": "prop",
+      "anchor": [
+        0.4194,
+        1.0
+      ],
+      "visible_height": 276,
+      "source_bbox": [
+        331,
+        642,
+        610,
+        918
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1544,
+        1032,
+        279,
+        276
+      ]
+    },
+    "BP_dead_tree": {
+      "source": "TOTAL_NATURAL",
+      "cell": 10,
+      "kind": "prop",
+      "anchor": [
+        0.4662,
+        1.0
+      ],
+      "visible_height": 277,
+      "source_bbox": [
+        643,
+        642,
+        924,
+        919
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        8,
+        1544,
+        281,
+        277
+      ]
+    },
+    "BP_eroded_rock": {
+      "source": "TOTAL_NATURAL",
+      "cell": 11,
+      "kind": "prop",
+      "anchor": [
+        0.498,
+        1.0
+      ],
+      "visible_height": 264,
+      "source_bbox": [
+        971,
+        650,
+        1224,
+        914
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        520,
+        1544,
+        253,
+        264
+      ]
+    },
+    "BP_ribs": {
+      "source": "TOTAL_NATURAL",
+      "cell": 12,
+      "kind": "prop",
+      "anchor": [
+        0.3381,
+        1.0
+      ],
+      "visible_height": 218,
+      "source_bbox": [
+        19,
+        986,
+        297,
+        1204
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1032,
+        1544,
+        278,
+        218
+      ]
+    },
+    "BP_skull": {
+      "source": "TOTAL_NATURAL",
+      "cell": 13,
+      "kind": "prop",
+      "anchor": [
+        0.0855,
+        0.9956
+      ],
+      "visible_height": 225,
+      "source_bbox": [
+        337,
+        985,
+        606,
+        1210
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_01",
+      "rect": [
+        1544,
+        1544,
+        269,
+        225
+      ]
+    },
+    "BP_thorn": {
+      "source": "TOTAL_NATURAL",
+      "cell": 14,
+      "kind": "prop",
+      "anchor": [
+        0.5214,
+        0.9953
+      ],
+      "visible_height": 215,
+      "source_bbox": [
+        639,
+        987,
+        920,
+        1202
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        8,
+        8,
+        281,
+        215
+      ]
+    },
+    "BP_broken_monument": {
+      "source": "TOTAL_NATURAL",
+      "cell": 15,
+      "kind": "prop",
+      "anchor": [
+        0.4866,
+        0.9962
+      ],
+      "visible_height": 260,
+      "source_bbox": [
+        969,
+        959,
+        1230,
+        1219
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        520,
+        8,
+        261,
+        260
+      ]
+    },
+    "BP_wall_old": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 0,
+      "kind": "prop",
+      "anchor": [
+        0.25,
+        1.0
+      ],
+      "visible_height": 260,
+      "source_bbox": [
+        15,
+        37,
+        301,
+        297
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1032,
+        8,
+        286,
+        260
+      ]
+    },
+    "BP_corner_old": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 1,
+      "kind": "prop",
+      "anchor": [
+        0.4573,
+        1.0
+      ],
+      "visible_height": 217,
+      "source_bbox": [
+        332,
+        62,
+        613,
+        279
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1544,
+        8,
+        281,
+        217
+      ]
+    },
+    "BP_city_gate_old": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 2,
+      "kind": "prop",
+      "anchor": [
+        0.2979,
+        1.0
+      ],
+      "visible_height": 292,
+      "source_bbox": [
+        641,
+        9,
+        928,
+        301
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        8,
+        520,
+        287,
+        292
+      ]
+    },
+    "BP_watchtower_old": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 3,
+      "kind": "prop",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "visible_height": 295,
+      "source_bbox": [
+        977,
+        8,
+        1215,
+        303
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        520,
+        520,
+        238,
+        295
+      ]
+    },
+    "BP_ruined_temple": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 4,
+      "kind": "prop",
+      "anchor": [
+        0.4628,
+        0.9964
+      ],
+      "visible_height": 278,
+      "source_bbox": [
+        9,
+        318,
+        305,
+        596
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1032,
+        520,
+        296,
+        278
+      ]
+    },
+    "BP_rubble": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 5,
+      "kind": "prop",
+      "anchor": [
+        0.4948,
+        0.9944
+      ],
+      "visible_height": 178,
+      "source_bbox": [
+        324,
+        380,
+        615,
+        558
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1544,
+        520,
+        291,
+        178
+      ]
+    },
+    "BP_spirit_tree": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 6,
+      "kind": "prop",
+      "anchor": [
+        0.4903,
+        1.0
+      ],
+      "visible_height": 286,
+      "source_bbox": [
+        629,
+        324,
+        937,
+        610
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        8,
+        1032,
+        308,
+        286
+      ]
+    },
+    "BP_jade_mountain": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 7,
+      "kind": "prop",
+      "anchor": [
+        0.4745,
+        1.0
+      ],
+      "visible_height": 299,
+      "source_bbox": [
+        961,
+        318,
+        1235,
+        617
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        520,
+        1032,
+        274,
+        299
+      ]
+    },
+    "BP_floating_island": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 8,
+      "kind": "prop",
+      "anchor": [
+        0.5331,
+        1.0
+      ],
+      "visible_height": 243,
+      "source_bbox": [
+        20,
+        652,
+        292,
+        895
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1032,
+        1032,
+        272,
+        243
+      ]
+    },
+    "BP_jade_cluster": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 9,
+      "kind": "prop",
+      "anchor": [
+        0.5052,
+        1.0
+      ],
+      "visible_height": 277,
+      "source_bbox": [
+        324,
+        632,
+        611,
+        909
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1544,
+        1032,
+        287,
+        277
+      ]
+    },
+    "BP_immortal_pavilion": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 10,
+      "kind": "prop",
+      "anchor": [
+        0.5777,
+        1.0
+      ],
+      "visible_height": 283,
+      "source_bbox": [
+        653,
+        631,
+        904,
+        914
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        8,
+        1544,
+        251,
+        283
+      ]
+    },
+    "BP_immortal_gate_old": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 11,
+      "kind": "prop",
+      "anchor": [
+        0.271,
+        1.0
+      ],
+      "visible_height": 264,
+      "source_bbox": [
+        956,
+        636,
+        1242,
+        900
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        520,
+        1544,
+        286,
+        264
+      ]
+    },
+    "BP_divine_monolith": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 12,
+      "kind": "prop",
+      "anchor": [
+        0.4979,
+        1.0
+      ],
+      "visible_height": 288,
+      "source_bbox": [
+        34,
+        945,
+        272,
+        1233
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1032,
+        1544,
+        238,
+        288
+      ]
+    },
+    "BP_astral_cluster": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 13,
+      "kind": "prop",
+      "anchor": [
+        0.5286,
+        1.0
+      ],
+      "visible_height": 293,
+      "source_bbox": [
+        327,
+        945,
+        589,
+        1238
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_02",
+      "rect": [
+        1544,
+        1544,
+        262,
+        293
+      ]
+    },
+    "BP_divine_temple": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 14,
+      "kind": "prop",
+      "anchor": [
+        0.5182,
+        1.0
+      ],
+      "visible_height": 282,
+      "source_bbox": [
+        627,
+        944,
+        929,
+        1226
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        8,
+        8,
+        302,
+        282
+      ]
+    },
+    "BP_celestial_gate": {
+      "source": "TOTAL_ARCHITECTURE",
+      "cell": 15,
+      "kind": "prop",
+      "anchor": [
+        0.2687,
+        1.0
+      ],
+      "visible_height": 282,
+      "source_bbox": [
+        941,
+        949,
+        1248,
+        1231
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        520,
+        8,
+        307,
+        282
+      ]
+    },
+    "BP_wall_ne_sw": {
+      "source": "DIRECTIONAL",
+      "cell": 0,
+      "kind": "prop",
+      "anchor": [
+        0.2203,
+        0.9971
+      ],
+      "visible_height": 341,
+      "source_bbox": [
+        26,
+        43,
+        396,
+        384
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        1032,
+        8,
+        370,
+        341
+      ]
+    },
+    "BP_wall_nw_se": {
+      "source": "DIRECTIONAL",
+      "cell": 1,
+      "kind": "prop",
+      "anchor": [
+        0.7715,
+        1.0
+      ],
+      "visible_height": 341,
+      "source_bbox": [
+        440,
+        42,
+        801,
+        383
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        1544,
+        8,
+        361,
+        341
+      ]
+    },
+    "BP_wall_corner": {
+      "source": "DIRECTIONAL",
+      "cell": 2,
+      "kind": "prop",
+      "anchor": [
+        0.6299,
+        1.0
+      ],
+      "visible_height": 301,
+      "source_bbox": [
+        849,
+        42,
+        1234,
+        343
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        8,
+        520,
+        385,
+        301
+      ]
+    },
+    "BP_city_gate_se": {
+      "source": "DIRECTIONAL",
+      "cell": 3,
+      "kind": "prop",
+      "anchor": [
+        0.2873,
+        0.9973
+      ],
+      "visible_height": 377,
+      "source_bbox": [
+        29,
+        423,
+        398,
+        800
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        520,
+        520,
+        369,
+        377
+      ]
+    },
+    "BP_city_gate_sw": {
+      "source": "DIRECTIONAL",
+      "cell": 4,
+      "kind": "prop",
+      "anchor": [
+        0.7123,
+        1.0
+      ],
+      "visible_height": 377,
+      "source_bbox": [
+        442,
+        422,
+        807,
+        799
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        1032,
+        520,
+        365,
+        377
+      ]
+    },
+    "BP_watchtower": {
+      "source": "DIRECTIONAL",
+      "cell": 5,
+      "kind": "prop",
+      "anchor": [
+        0.4909,
+        1.0
+      ],
+      "visible_height": 381,
+      "source_bbox": [
+        874,
+        418,
+        1203,
+        799
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        1544,
+        520,
+        329,
+        381
+      ]
+    },
+    "BP_immortal_gate_se": {
+      "source": "DIRECTIONAL",
+      "cell": 6,
+      "kind": "prop",
+      "anchor": [
+        0.3493,
+        1.0
+      ],
+      "visible_height": 365,
+      "source_bbox": [
+        29,
+        847,
+        404,
+        1212
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        8,
+        1032,
+        375,
+        365
+      ]
+    },
+    "BP_immortal_gate_sw": {
+      "source": "DIRECTIONAL",
+      "cell": 7,
+      "kind": "prop",
+      "anchor": [
+        0.6471,
+        1.0
+      ],
+      "visible_height": 365,
+      "source_bbox": [
+        433,
+        847,
+        807,
+        1212
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        520,
+        1032,
+        374,
+        365
+      ]
+    },
+    "BP_celestial_stairs": {
+      "source": "DIRECTIONAL",
+      "cell": 8,
+      "kind": "prop",
+      "anchor": [
+        0.5699,
+        0.9971
+      ],
+      "visible_height": 340,
+      "source_bbox": [
+        863,
+        866,
+        1235,
+        1206
+      ],
+      "cell_edge_touch": false,
+      "page": "biome_props_03",
+      "rect": [
+        1032,
+        1032,
+        372,
+        340
+      ]
+    }
+  },
+  "limitations": [
+    "anchors are silhouette-derived candidates, architecture sockets require Godot visual review",
+    "shore transition is not periodic; use only as transition source",
+    "not live navigation or collision"
+  ]
+}

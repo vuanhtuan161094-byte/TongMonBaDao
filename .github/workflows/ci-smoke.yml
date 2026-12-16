@@ -83,6 +83,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  biome_ground_transport:
+    name: One-time verified biome ground binary transport
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[biome-transport]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct exact ground and push only to expected integration HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/integration/pve-p0-playable-ui-20261103'
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          base=godot/art/pve_direct_map/atlas
+          transport=source_art/pve_biome_transport
+          test ! -e "$base/biome_ground.webp"
+          cat "$transport/ground.part0" "$transport/ground.part1" > "$base/biome_ground.webp"
+          test "$(wc -c < "$base/biome_ground.webp")" -eq 5832052
+          echo 'cd55538d24f97c2038509dd45fae34bc8db7cd836c2f29cc4612595cf7e864e8  godot/art/pve_direct_map/atlas/biome_ground.webp' | sha256sum -c -
+          test "$(git hash-object "$base/biome_ground.webp")" = 6d26a3d61da0bd32a00b0c8893c412c93fb0a01a
+          git add -- "$base/biome_ground.webp"
+          git rm -- "$transport/ground.part0" "$transport/ground.part1"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore exact biome ground WebP from verified transport parts'
+          git push origin "HEAD:$GITHUB_REF"
+
   publish_web_after_smoke:
     name: Build canonical Web after smoke (public deployment only on explicit release)
     if: ${{ always() && github.event_name == 'push' && needs.smoke.result == 'success' && (needs.imperial_art_closure.result == 'success' || needs.imperial_art_closure.result == 'skipped') && (contains(github.event.head_commit.message, '[web-deploy]') || contains(github.event.head_commit.message, '[web-playtest]')) }}
