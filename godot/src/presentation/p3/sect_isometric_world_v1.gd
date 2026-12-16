@@ -12,6 +12,19 @@ const HALF_H := 13.0
 const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_ground_candidate.png")
 # Owner-selected neutral stone clearing; open-field PvE only.
 const PVE_STONE_CLEARING: Texture2D = preload("res://art/onegame_world_r2/pve_stone_clearing.webp")
+# Direct PvE map: existing PXT08 art, no new procedural studio or navigation.
+const PVE_DIRECT_TRAIL: Texture2D = preload("res://art/pve_direct_map/trail.webp")
+const PVE_DIRECT_MEADOW: Texture2D = preload("res://art/pve_direct_map/meadow.webp")
+const PVE_DIRECT_PROPS := {
+    "570041": preload("res://art/pve_direct_map/bamboo_full.webp"),
+    "570042": preload("res://art/pve_direct_map/bamboo_young.webp"),
+    "570043": preload("res://art/pve_direct_map/bamboo_lean.webp"),
+    "570036": preload("res://art/pve_direct_map/plum_ancient.webp"),
+    "570037": preload("res://art/pve_direct_map/shrub.webp"),
+    "570038": preload("res://art/pve_direct_map/fern.webp"),
+    "570073": preload("res://art/pve_direct_map/moss_shelf.webp"),
+    "lantern": preload("res://art/pve_direct_map/stone_lantern.webp"),
+}
 const PVE_STONE_TILE_CELLS := 8
 const PVE_STONE_DETAILS: Texture2D = preload("res://art/onegame_world_r2/pve_weathered_stone_details.svg")
 const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
@@ -532,14 +545,14 @@ func _prepare_pve_ground_art() -> void:
 # PVO01: quieter existing ground artwork, with original texture as fallback.
 # This is a view-only derivative, not a new map or navigation authority.
 func _prepare_pve_open_field_ground_art() -> void:
-    pve_open_field_ground_texture = PVE_STONE_CLEARING
-    var image := PVE_STONE_CLEARING.get_image()
+    pve_open_field_ground_texture = PVE_DIRECT_TRAIL
+    var image := PVE_DIRECT_TRAIL.get_image()
     if image == null or image.is_empty():
         return
     if image.is_compressed() and image.decompress() != OK:
         return
     image.convert(Image.FORMAT_RGBA8)
-    image.adjust_bcs(1.02,0.77,0.64)
+    image.adjust_bcs(1.0,0.93,0.90)
     pve_open_field_ground_texture = ImageTexture.create_from_image(image)
 
 static func pve_stream_center_x(y: float) -> float:
@@ -961,6 +974,9 @@ func _load_verified_source_art() -> void:
             art_id = str(PVE_TREE_ASSETS[posmod(tile.x+tile.y,PVE_TREE_ASSETS.size())])
         var rel := "env01_assets/vegetation/%s.png" % art_id
         var vegetation := source_art.texture_for(rel)
+        if pve_landscape and is_pve_open_field():
+            vegetation = PVE_DIRECT_PROPS.get(art_id) as Texture2D
+            rel = "pve_direct/"+art_id
         if pve_landscape and not is_pve_open_field():
             # The topology's density roll was also used as a species roll,
             # making every accepted prop a normal tree. Keep the exact saved
@@ -1109,7 +1125,7 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
             var palette: Array = PVE_BAMBOO_ASSETS
             var height := 28.0+float(roll%16)
             if nearest >= 18.0:
-                height = 52.0+float(roll%26)
+                height = 62.0+float(roll%34)
                 if roll%5 == 0 and grove > 0.50:
                     palette = PVE_TREE_ASSETS
                     height += 12.0
@@ -2185,10 +2201,16 @@ static func pve_painterly_edge_alpha(cell: Vector2) -> float:
     var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),
         roundi((float(row)+0.5)*GRID.y/4.0))
     var nearest := minf(cell.distance_to(centre),cell.distance_to(Vector2(PVE_SPAWN_CELL)))
-    # A gently irregular fringe, sampled in world coordinates; shared
-    # vertices give continuous material transitions across chunk boundaries.
-    var fringe := sin(cell.x*0.23+cell.y*0.14)*0.65+cos(cell.y*0.29-cell.x*0.11)*0.35
-    return 0.88*smoothstep(10.5,17.5,nearest+fringe)
+    # Connected visual trails and irregular clearings, following the existing
+    # camp lattice. All cells, actual route finding and spawn IDs are unchanged.
+    var fringe := sin(cell.x*0.23+cell.y*0.14)*1.7+cos(cell.y*0.29-cell.x*0.11)*1.1
+    var camp_radius := 8.5+float(posmod(column*7+row*11,5))*0.8
+    var horizontal := absf(cell.y-centre.y-sin(cell.x*0.075+float(row))*2.0)
+    var vertical := absf(cell.x-centre.x-sin(cell.y*0.081+float(column))*2.0)
+    var trail := minf(horizontal,vertical)
+    var grass := smoothstep(camp_radius,camp_radius+6.0,nearest+fringe)
+    var shoulder := smoothstep(2.6,6.4,trail+fringe*0.35)
+    return grass*shoulder
 
 func _pve_painterly_edge_mesh(chunk_id: Vector2i) -> ArrayMesh:
     if pve_painterly_edge_meshes.has(chunk_id):
@@ -2667,15 +2689,12 @@ func _draw() -> void:
             ground = master_art.material_texture("meadow")
         draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
     if stone_field:
-        _draw_pve_stone_details()
-        # Quiet stone remains visible around the visual clearings; the
-        # already-authored meadow painting covers the surrounding fringes.
-        # Draw after stone details, before vegetation, actors, and VFX.
-        if pve_ground_texture != null:
-            for chunk_id in active_chunks:
-                var painted_edge := _pve_painterly_edge_mesh(chunk_id)
-                if painted_edge.get_surface_count() > 0:
-                    draw_mesh(painted_edge,pve_ground_texture)
+        # Two authored 2D ground materials; no new shader, generation or cache.
+        # Actual combat, weather, depth merge and camera remain unchanged.
+        for chunk_id in active_chunks:
+            var painted_edge := _pve_painterly_edge_mesh(chunk_id)
+            if painted_edge.get_surface_count() > 0:
+                draw_mesh(painted_edge,PVE_DIRECT_MEADOW)
     if _master_active():
         _draw_master_roads()
         _draw_sect_estate_border()
@@ -2860,7 +2879,7 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
         var tex: Texture2D = item["texture"]
         var scaled := tex.get_size()*float(item["scale"])
         var place: Vector2 = item["world"]
-        var art_rect := Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
+        var art_rect := Rect2(place-Vector2(scaled.x*0.5,scaled.y*0.94),scaled) if is_pve_open_field() else Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
         var opacity := 1.0
         if is_pve_open_field():
             # Low-amplitude lean keeps roots fixed; source art remains intact.
@@ -2878,7 +2897,7 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
                 if actor_foot.y <= place.y and Rect2(art_rect.position+(place if is_pve_open_field() else Vector2.ZERO),art_rect.size).intersects(Rect2(actor_foot-Vector2(22,80),Vector2(44,82))):
                     opacity = 0.24
                     break
-        var tint := Color(0.74,0.79,0.68,opacity) if is_pve_open_field() else Color(1,1,1,opacity)
+        var tint := Color(0.95,0.98,0.93,opacity) if is_pve_open_field() else Color(1,1,1,opacity)
         draw_texture_rect(tex,art_rect,false,tint)
         draw_set_transform(Vector2.ZERO)
     else:
