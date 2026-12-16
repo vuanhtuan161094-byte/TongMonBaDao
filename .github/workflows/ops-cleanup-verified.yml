@@ -25,3 +25,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/ci/cleanup_verified_evidence.py
+# Retry verified deletion readback after eventual API consistency.

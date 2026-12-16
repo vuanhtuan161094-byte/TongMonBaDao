@@ -2,7 +2,7 @@
 No game sources, workflow runs, commits, caches, Saves or unlisted artifacts are deleted.
 Fail closed on branch scan/API error. Only GitHub Actions evidence is targeted.
 """
-import json, os, pathlib, subprocess, tempfile, urllib.request, urllib.error
+import json, os, pathlib, subprocess, tempfile, time, urllib.request, urllib.error
 
 REPO = "vuanhtuan161094-byte/TongMonBaDao"
 BRANCH = "ops/durable-ci-source-migration-20261216"
@@ -176,8 +176,11 @@ def main():
     for aid,size in eligible:
         status,_=api("DELETE","/actions/artifacts/"+str(aid))
         if status!=204: raise RuntimeError("Unexpected delete response")
-        absent,_=api("GET","/actions/artifacts/"+str(aid),True)
-        if absent!=404: raise RuntimeError("Artifact absence not confirmed")
+        for attempt in range(10):
+            absent,_=api("GET","/actions/artifacts/"+str(aid),True)
+            if absent==404: break
+            time.sleep(min(2**attempt, 15))
+        if absent!=404: raise RuntimeError("Artifact absence not confirmed after retry")
         deleted.append((aid,size))
         print("DELETED_VERIFIED",aid,size)
     summary={"approved":len(APPROVED),"deleted_count":len(deleted),
