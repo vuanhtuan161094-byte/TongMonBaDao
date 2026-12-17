@@ -779,7 +779,7 @@
     }
   },
   "skill_routing": {
-    "version": 1,
+    "version": 2,
     "coordinator": "tmb-project-director",
     "max_active": 2,
     "packet_chars": 12000,
@@ -939,7 +939,10 @@
           "skill discovery",
           "project optimization",
           "skill harness integration",
-          "toi uu hoa du an"
+          "toi uu hoa du an",
+          "intelligent harness completion",
+          "harness completion",
+          "skill discovery engine"
         ],
         "priority": 80
       }
@@ -978,7 +981,137 @@
       ],
       "catalog": "https://skills.sh/",
       "source": "vercel-labs/skills",
-      "status": "candidate lookup only; no network dependency or automatic installation"
+      "status": "Executable read-only public GitHub discovery; approved capability ID maps to a fixed public query, plus pinned candidates. Review required; no automatic install or external execution.",
+      "capabilities": {
+        "godot": {
+          "query": "godot agent skills",
+          "terms": [
+            "godot",
+            "gdscript",
+            "verification"
+          ],
+          "candidates": [
+            {
+              "repo": "TheMarco/godot-game-skills",
+              "ref": "06c2366a90ed6f5a286583e069c8358a351696d8",
+              "path": "skills/godot-game-verification/SKILL.md"
+            },
+            {
+              "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+              "ref": "70affc740b0922045f13f673e582c9605b3e7069",
+              "path": "skills/godot/godot-gdscript-headless-testing/SKILL.md"
+            }
+          ]
+        },
+        "assets": {
+          "query": "game asset sprite animation agent skills",
+          "terms": [
+            "asset",
+            "sprite",
+            "animation"
+          ],
+          "candidates": [
+            {
+              "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+              "ref": "70affc740b0922045f13f673e582c9605b3e7069",
+              "path": "skills/godot/godot-animation/SKILL.md"
+            }
+          ]
+        },
+        "vfx": {
+          "query": "godot shader vfx agent skills",
+          "terms": [
+            "shader",
+            "vfx",
+            "godot"
+          ],
+          "candidates": [
+            {
+              "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+              "ref": "70affc740b0922045f13f673e582c9605b3e7069",
+              "path": "skills/godot/godot-shaders/SKILL.md"
+            }
+          ]
+        },
+        "browser": {
+          "query": "playwright browser testing agent skills",
+          "terms": [
+            "playwright",
+            "browser",
+            "screenshot"
+          ],
+          "candidates": [
+            {
+              "repo": "openai/skills",
+              "ref": "49f948faa9258a0c61caceaf225e179651397431",
+              "path": "skills/.curated/playwright/SKILL.md"
+            }
+          ]
+        },
+        "debug": {
+          "query": "systematic debugging agent skills",
+          "terms": [
+            "debug",
+            "debugging",
+            "verification"
+          ],
+          "candidates": [
+            {
+              "repo": "obra/superpowers",
+              "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+              "path": "skills/systematic-debugging/SKILL.md"
+            }
+          ]
+        },
+        "context": {
+          "query": "agent skills context codebase audit",
+          "terms": [
+            "context",
+            "codebase",
+            "audit",
+            "skill"
+          ],
+          "candidates": [
+            {
+              "repo": "VTSTech/skills",
+              "ref": "029c965c57aca8bc2b713072b04e59c560d15e6a",
+              "path": "codebase-audit/SKILL.md"
+            },
+            {
+              "repo": "anthropics/skills",
+              "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+              "path": "skills/skill-creator/SKILL.md"
+            }
+          ]
+        },
+        "ci": {
+          "query": "github actions ci agent skills",
+          "terms": [
+            "ci",
+            "github",
+            "verification"
+          ],
+          "candidates": [
+            {
+              "repo": "openai/skills",
+              "ref": "49f948faa9258a0c61caceaf225e179651397431",
+              "path": "skills/.curated/gh-fix-ci/SKILL.md"
+            }
+          ]
+        }
+      },
+      "execution": "node tools/luna/tmb_skill_router.cjs --expected-head <live-HEAD> --discover <capability-id>",
+      "review_gates": [
+        "exact public repository and commit",
+        "skill file Git blob verification",
+        "metadata and capability relevance",
+        "license at exact revision and per-file override",
+        "script/dependency/security review",
+        "existing skill overlap and owner compatibility",
+        "targeted validation",
+        "register in existing index and normal revert"
+      ],
+      "max_candidates": 3
     },
     "sources": [
       {
@@ -988,7 +1121,12 @@
         "blob": "00abfade80501c39f98be417e03e062ca4f97123",
         "license": "MIT",
         "license_blob": "eabe3008f6c0275929faa8b07d406e82717648cc",
-        "adoption": "local-first capability gap and candidate review workflow, original TMB implementation; no vendored code"
+        "adoption": "local-first capability gap and candidate review workflow, original TMB implementation; no vendored code",
+        "implementation": {
+          "file": "src/commands/find.ts",
+          "blob": "0a0c090a0b0339c984b1f219d726c7bfd72aff1c",
+          "decision": "Public search and explicit install are separated; TMB uses anonymous GitHub API and never auto-adds or transmits telemetry/task."
+        }
       },
       {
         "repo": "obra/superpowers",
@@ -1010,6 +1148,91 @@
         "license": "Apache-2.0",
         "license_blob": "a20f4476df158a57a68409015ea607c738856f57",
         "adoption": "metadata-first progressive disclosure; no vendor implementation"
+      },
+      {
+        "repo": "anthropics/skills",
+        "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "file": "skills/skill-creator/SKILL.md; scripts/quick_validate.py",
+        "blobs": [
+          "65b3a402dbd09b8e83f9d637c6b553875189085c",
+          "ed8e1dddce77b16af13c6f36b3fe86c4ac7c590c"
+        ],
+        "license": "Apache-2.0 per skill",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "adoption": "Validate metadata and routing using positive/negative tasks; original JS checks. No Claude/eval-viewer/PyYAML dependency."
+      },
+      {
+        "repo": "openai/skills",
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "file": "skills/.curated/gh-fix-ci/SKILL.md; scripts/inspect_pr_checks.py",
+        "blobs": [
+          "76bdeb6a7bff93cbe924c0652f1fd7a3c3ffc46c",
+          "06cd03c5fc61c784d082e1c25a533c94e0912b3f"
+        ],
+        "license": "Apache-2.0 per skill",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "adoption": "First failing GitHub Actions job and bounded diagnostic context; use existing connector, no gh credentials or duplicated CI tool."
+      },
+      {
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "revision": "70affc740b0922045f13f673e582c9605b3e7069",
+        "file": "skills/godot/godot-gdscript-headless-testing/SKILL.md",
+        "blob": "ead2f2acd811dd34307f5e7904750afdfce07c34",
+        "license": "Apache-2.0",
+        "license_blob": "c7fc0c6d59cb8129a0e30fe13f5a6118f3933c44",
+        "adoption": "Use exit plus diagnostic markers; do not import Godot 4.8 defaults into 4.7.2 project."
+      },
+      {
+        "repo": "VTSTech/skills",
+        "revision": "029c965c57aca8bc2b713072b04e59c560d15e6a",
+        "file": "codebase-audit/SKILL.md",
+        "blob": "43277e176ecf5c5aca37baf540c41487d32fabfa",
+        "license": "MIT",
+        "license_blob": "846afc677746f6e89ecad9c672394a16f9407aa3",
+        "adoption": "Bounded orientation then targeted details; existing checkpoint replaces proposed brief/audit pair, no duplicated ledgers."
+      },
+      {
+        "repo": "TheMarco/godot-game-skills",
+        "revision": "06c2366a90ed6f5a286583e069c8358a351696d8",
+        "file": "skills/godot-game-verification/SKILL.md; scripts/run_checks.py; skills/godot-performance-workflows/SKILL.md",
+        "blobs": [
+          "457d2b70769f148d2157437304c380bb0f5eceae",
+          "a575134ba0c4f48cc804f275550e15633f232737",
+          "d5ce80bb40ccfcec7cfe537df9437ac39435cfe4"
+        ],
+        "license": "MIT",
+        "license_blob": "90268aeb9ce0f26ec6bb4782b62d914f0b193025",
+        "adoption": "Targeted nonempty checks with real markers, comparable performance samples; no second Godot runner or new engine."
+      },
+      {
+        "repo": "caiizilaz/godot-agent-harness",
+        "revision": "f9b833feba1d3ebdf3abb63e3a8dcef9523b62d7",
+        "file": "tools/harness.py",
+        "blob": "c3c82c3539a9117db0978c1f76b56d992882ff03",
+        "license": "MIT",
+        "license_blob": "c6f8a58fadbec4a7024ceca067367b7464fac2d7",
+        "adoption": "Read-only inspection separated from actual execution. Do not install competing harness."
+      },
+      {
+        "repo": "RJAudas/godot-agent-harness",
+        "file": "AGENTS.md",
+        "blob": "7ee3354ca1c62a1a68607fcb45174100040b8fae",
+        "license": "UNVERIFIED",
+        "adoption": "REVIEW ONLY; no code or plugin installation until license and compatibility verified."
+      },
+      {
+        "repo": "godotengine/godot-demo-projects",
+        "file": "2d/platformer/player/player.gd",
+        "blob": "306ad72aa113ffda04f81be5f43bbfaaafe777ed",
+        "license": "NOT REVIEWED IN THIS PASS",
+        "adoption": "Reference only; 2D platformer mechanics not applicable to locked TMB simulation."
+      },
+      {
+        "repo": "microsoft/playwright",
+        "file": "packages/playwright-core/src/server/screenshotter.ts",
+        "blob": "140a77f8276a95cc2694f08e95e426f9b082b4f4",
+        "license": "Apache-2.0 source header",
+        "adoption": "Keep existing toolkit browser dependency; no vendor code or duplicate screenshot tool."
       }
     ],
     "rollback": "Non-force revert this scoped harness commit after verifying current HEAD and overlapping edits. No runtime/Save changes. Update registry and actual specialist path in same reviewed commit.",
@@ -1031,7 +1254,27 @@
       }
     ],
     "scoped_policy": "docs/operations/luna/AGENTS_SCOPED_POLICY.md",
-    "vfx_policy": ".agents/skills/tmb-vfx-art-director/references/VFX_SKILL_POLICY.md"
+    "vfx_policy": ".agents/skills/tmb-vfx-art-director/references/VFX_SKILL_POLICY.md",
+    "method_sources": {
+      "vfx": {
+        "handbook": ".agents/skills/tmb-vfx-art-director/references/VFX_PRODUCTION_HANDBOOK.md",
+        "required_sections": [
+          "6-proven-references-and-dispositions",
+          "7-rejection-ledger--hard-stops-not-production-inputs",
+          "owner-2026-12-17-ict--proven-method-execution-lock-mandatory",
+          "modular-vfx-production--mandatory-execution-workflow-v2-owner-2026-12-17-ict"
+        ],
+        "rule": "Use original editable source and exact receipt. No new source production during harness work. Do not load rejected inputs or infer approval."
+      },
+      "art": {
+        "document": "docs/P3_ART_BIBLE.md",
+        "rule": "Use current owner master, frame-by-frame, actual atlas/source evidence; no rig or bulk replacement."
+      },
+      "sect_map": {
+        "document": "docs/P3_ASSET_MAP_ENVIRONMENT.md",
+        "rule": "Reuse approved geometry/art and exact runtime evidence; do not revive rejected terrain methods."
+      }
+    }
   },
   "checkpoint_sections": {
     "skills": [

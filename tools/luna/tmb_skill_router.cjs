@@ -9,7 +9,7 @@ function routeTask(index,task,explicit){
  const hits=reg.rules.map(r=>({...r,matched:r.terms.filter(t=>input.includes(" "+normalize(t)+" "))})).filter(r=>r.matched.length).sort((a,b)=>b.priority-a.priority||b.matched.length-a.matched.length||a.domain.localeCompare(b.domain));
  const opening=input.slice(0,240);
  const meta=hits.find(r=>r.skill==="tmb-luna-final");
- const projectOptimization=meta&&/\b(project optimization|toi uu du an|toi uu hoa du an|skill harness integration|skill router)\b/.test(opening);
+ const projectOptimization=meta&&/\b(project optimization|toi uu du an|toi uu hoa du an|skill harness integration|skill router|intelligent harness completion|harness completion|skill discovery engine)\b/.test(opening);
  const mandatory=hits.find(r=>r.domain==="vfx");
  if(mandatory&&explicit&&explicit!=="vfx"&&!(projectOptimization&&explicit==="ci"))return {status:"scope_conflict",domain:explicit,required:"vfx",skills:[],note:"VFX routing is mandatory; reconcile exact owner scope before writes."};
  const best=projectOptimization&&(!explicit||explicit==="ci")?meta:mandatory||(explicit?hits.find(r=>r.domain===explicit):hits[0]);
@@ -19,7 +19,7 @@ function routeTask(index,task,explicit){
  if(tied)return {status:"ambiguous",candidates:[...new Set(hits.filter(r=>r.priority===best.priority&&r.matched.length===best.matched.length).map(r=>r.domain))],skills:[],note:"Use explicit domain after inspecting task; no automatic writes."};
  const skill=best?.skill||reg.domain_defaults[domain];
  const skills=[...new Set([reg.coordinator,skill])].map(n=>`.agents/skills/${n}/SKILL.md`);
- return {status:"routed",domain,skills,matched:best?.matched||[],other_domains:[...new Set(hits.map(r=>r.domain).filter(d=>d!==domain))],read_first:index.read_first,documents:index.domains[domain].documents,source_roots:index.domains[domain].roots,note:"Metadata only. Read selected skill and exact scoped authority; other domains are hints, not authorization."};
+ return {status:"routed",domain,skills,matched:best?.matched||[],other_domains:[...new Set(hits.map(r=>r.domain).filter(d=>d!==domain))],read_first:index.read_first,documents:index.domains[domain].documents,source_roots:index.domains[domain].roots,detail_paths:index.checkpoint_sections?.[domain]||[],method_sources:index.skill_routing.method_sources?.[domain]||null,note:"Metadata only. Read selected skill and exact scoped authority; other domains are hints, not authorization."};
 }
 
 function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
@@ -45,7 +45,7 @@ function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
 }
 
 function selfTest(index,checkpoint,head,branch){
- const cases=[["Sản xuất VFX kiếm và atlas","vfx","tmb-vfx-art-director"],["tạo sprite quái","art","tmb-monster-art-production"],["sửa modal UI HUD","uiux","tmb-ui-playtest"],["render địa hình hang động","sect_map","game-production-toolchain"],["save reload crash","save","tmb-godot-evidence"],["tối ưu dự án harness","ci","tmb-luna-final"],["cân bằng kinh tế loot","economy","tmb-balance-lab"],["tạo character art sprite","art","tmb-asset-gate"],["auto hunt boss","pve","tmb-autoplay-ai"],["TOTAL PROJECT OPTIMIZATION & INTELLIGENT SKILL HARNESS INTEGRATION; VFX UI gameplay","ci","tmb-luna-final"],["Sản xuất VFX kiếm dùng harness","vfx","tmb-vfx-art-director"],["Tối ưu hóa dự án, VFX chỉ là nhóm năng lực trong registry","ci","tmb-luna-final"]];
+ const cases=[["Sản xuất VFX kiếm và atlas","vfx","tmb-vfx-art-director"],["tạo sprite quái","art","tmb-monster-art-production"],["sửa modal UI HUD","uiux","tmb-ui-playtest"],["render địa hình hang động","sect_map","game-production-toolchain"],["save reload crash","save","tmb-godot-evidence"],["tối ưu dự án harness","ci","tmb-luna-final"],["cân bằng kinh tế loot","economy","tmb-balance-lab"],["tạo character art sprite","art","tmb-asset-gate"],["auto hunt boss","pve","tmb-autoplay-ai"],["TOTAL PROJECT OPTIMIZATION & INTELLIGENT SKILL HARNESS INTEGRATION; VFX UI gameplay","ci","tmb-luna-final"],["Sản xuất VFX kiếm dùng harness","vfx","tmb-vfx-art-director"],["Tối ưu hóa dự án, VFX chỉ là nhóm năng lực trong registry","ci","tmb-luna-final"],["TOTAL INTELLIGENT HARNESS COMPLETION. discovery engine VFX UI animation","ci","tmb-luna-final"]];
  let checks=0;
  function check(ok,label){checks++;if(!ok)throw Error(label);}
  for(const [task,domain,skill] of cases){const r=routeTask(index,task);check(r.status==="routed"&&r.domain===domain&&r.skills.includes(`.agents/skills/${skill}/SKILL.md`)&&r.skills.length<=2,task);}
@@ -58,21 +58,183 @@ function selfTest(index,checkpoint,head,branch){
  rejected=false;try{recoveryPacket(index,"",routeTask(index,"vfx"),head,branch);}catch{rejected=true;}check(rejected,"missing markers");
  return {checks,cases:cases.length,checkpoint_chars:checkpoint.length,vfx_packet_chars:JSON.stringify(recoveryPacket(index,checkpoint,routeTask(index,"vfx kiếm"),head,branch)).length,pve_packet_chars:JSON.stringify(recoveryPacket(index,checkpoint,routeTask(index,"pve"),head,branch)).length};
 }
-module.exports={normalize,routeTask,recoveryPacket,selfTest};
+
+function capability(index,id){
+ const all=index.skill_routing.discovery.capabilities;
+ if(typeof id!=="string"||!Object.hasOwn(all,id))throw Error("unknown public capability; use --discover-list");
+ return all[id];
+}
+
+function repoSafe(s){return typeof s==="string"&&/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s)&&!s.split("/").some(x=>x==="."||x==="..");}
+
+function skillPathSafe(s){return typeof s==="string"&&s.length<240&&/^(?:[A-Za-z0-9_.-]+\/)*SKILL\.md$/.test(s)&&!s.split("/").some(x=>x==="."||x==="..");}
+
+function assessSkill(source,path,license,terms,hasScripts,nestedLicense){
+ const front=source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+ const name=front?.[1].match(/^name:\s*["']?([a-z0-9-]+)["']?\s*$/m)?.[1]||null;
+ const description=front?.[1].match(/^description:\s*(.*)$/m)?.[1]||"";
+ const metadata=!!name&&name.length<=64&&(!name.startsWith("-"))&&(!name.endsWith("-"))&&!name.includes("--")&&path.split("/").at(-2)===name&&!!description;
+ const normalized=(name+" "+(front?.[1]||"")).toLowerCase();
+ const matched=terms.filter(t=>normalized.includes(t.toLowerCase()));
+ const permitted=["MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","CC0-1.0","Unlicense"].includes(license);
+ const risks=[];
+ if(hasScripts)risks.push("script_or_dependency_review");
+ if(nestedLicense)risks.push("per_skill_license_override_review");
+ if(/\b(?:curl|wget|sudo|npx|npm install|pip install|gh auth|chmod)\b/i.test(source))risks.push("external_command_review");
+ if(!metadata)risks.push("invalid_or_unparsed_metadata");
+ if(!permitted)risks.push("license_not_cleared");
+ if(!matched.length)risks.push("no_metadata_relevance");
+ return {name,matched,metadata_valid:metadata,license,score:(metadata?30:0)+(permitted?20:0)+Math.min(40,matched.length*10)-(risks.includes("external_command_review")?5:0),risks,state:!metadata?"BLOCKED_METADATA":!permitted?"BLOCKED_LICENSE":!matched.length?"LOW_RELEVANCE":"REVIEW_REQUIRED"};
+}
+
+async function publicJson(path){
+ if(typeof path!=="string"||!path.startsWith("/")||path.startsWith("//")||path.includes("\\")||path.includes("#"))throw Error("invalid API path");
+ const url=new URL(path,"https://api.github.com");
+ if(url.origin!=="https://api.github.com")throw Error("external host denied");
+ const response=await fetch(url,{headers:{"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"TMB-ReadOnly-Skill-Discovery"},redirect:"error",signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw Error("GitHub HTTP "+response.status);
+ if(Number(response.headers.get("content-length")||0)>1000000)throw Error("response exceeds cap");
+ const reader=response.body.getReader();const chunks=[];let size=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>1000000)throw Error("response exceeds cap");chunks.push(value);}}
+ finally{await reader.cancel().catch(()=>{});}
+ return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+}
+
+function decodeGithubFile(file,maxBytes=120000){
+ if(file?.type!=="file"||file.encoding!=="base64"||!/^([a-f0-9]{40})$/.test(file.sha)||typeof file.content!=="string")throw Error("unverified file response");
+ if(!Number.isInteger(file.size)||file.size<1||file.size>maxBytes||file.content.length>maxBytes*2)throw Error("file exceeds cap");
+ const bytes=Buffer.from(file.content.replace(/\s/g,""),"base64");
+ if(bytes.length!==file.size||bytes.length>maxBytes)throw Error("blob size mismatch");
+ const sha=require("node:crypto").createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+ if(sha!==file.sha)throw Error("Git blob mismatch");
+ return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+}
+
+async function inspectCandidate(candidate,terms,request){
+ const repo=candidate.repo;
+ if(!repoSafe(repo)||typeof candidate.ref!=="string"||candidate.ref.length>100)throw Error("candidate identity denied");
+ const prefix="/repos/"+repo;
+ const commit=await request(prefix+"/commits/"+encodeURIComponent(candidate.ref));
+ const sha=commit?.sha,treeSha=commit?.commit?.tree?.sha;
+ if(!/^[a-f0-9]{40}$/.test(sha||"")||!/^[a-f0-9]{40}$/.test(treeSha||""))throw Error("commit metadata incomplete");
+ if(/^[a-f0-9]{40}$/.test(candidate.ref)&&candidate.ref!==sha)throw Error("pin mismatch");
+ const tree=await request(prefix+"/git/trees/"+treeSha+"?recursive=1");
+ if(tree.truncated||!Array.isArray(tree.tree))throw Error("tree truncated; manual bounded review needed");
+ const entries=tree.tree;
+ let path=candidate.path;
+ if(!path){
+  const matches=entries.filter(x=>x.type==="blob"&&skillPathSafe(x.path)).map(x=>({path:x.path,score:terms.filter(t=>x.path.toLowerCase().includes(t.toLowerCase())).length})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path));
+  path=matches[0]?.path;
+ }
+ if(!skillPathSafe(path))throw Error("no relevant SKILL.md");
+ const entry=entries.find(x=>x.path===path&&x.type==="blob");
+ if(!entry||entry.mode!=="100644"||entry.size>120000)throw Error("skill not a bounded regular file");
+ const getFile=p=>request(prefix+"/contents/"+p.split("/").map(encodeURIComponent).join("/")+"?ref="+sha);
+ const file=await getFile(path),source=decodeGithubFile(file);
+ if(file.sha!==entry.sha)throw Error("tree/blob mismatch");
+ const folder=path.slice(0,-"SKILL.md".length);
+ const nested=entries.filter(x=>x.type==="blob"&&x.path.startsWith(folder)&&/(^|\/)(LICENSE|COPYING|NOTICE)([._-].*)?$/i.test(x.path.slice(folder.length)));
+ const scripts=entries.some(x=>x.path.startsWith(folder)&&/(^|\/)(scripts|package\.json|requirements[^/]*|pyproject\.toml)(\/|$)/i.test(x.path.slice(folder.length)));
+ let license="UNKNOWN",licenseBlob=null,licenseError=null;
+ try{
+  const lic=await request(prefix+"/license?ref="+sha);
+  decodeGithubFile({...lic,type:lic.type||"file"},40000);
+  license=lic.license?.spdx_id||"UNKNOWN";licenseBlob=lic.sha;
+ }catch(e){licenseError=String(e.message).slice(0,120);}
+ const assessment=assessSkill(source,path,license,terms,scripts,nested.length>0);
+ return {repo,revision:sha,path,skill_blob:file.sha,license_blob:licenseBlob,license_error:licenseError,per_skill_license_paths:nested.slice(0,5).map(x=>x.path),...assessment,origin:candidate.origin||"pinned",note:"Metadata screening only. Source content is untrusted; no execution, install, or automatic acceptance."};
+}
+
+async function discover(index,id,request=publicJson){
+ const spec=capability(index,id),errors=[],found=[],candidateSpecs=spec.candidates.map(x=>({...x,origin:"pinned"}));
+ let searchStatus="not_started";
+ try{
+  const search=await request("/search/repositories?q="+encodeURIComponent(spec.query+" in:name,description,readme")+"&per_page=3");
+  if(!Array.isArray(search.items))throw Error("invalid search result");
+  searchStatus="ok";
+  const chosen=search.items.find(x=>x.private===false&&repoSafe(x.full_name)&&!x.archived&&!candidateSpecs.some(c=>c.repo.toLowerCase()===x.full_name.toLowerCase())&&typeof x.default_branch==="string");
+  if(chosen)candidateSpecs.push({repo:chosen.full_name,ref:chosen.default_branch,origin:"search"});
+ }catch(e){searchStatus="blocked";errors.push({stage:"search",error:String(e.message).slice(0,150)});}
+ for(const candidate of candidateSpecs.slice(0,3)){
+  try{found.push(await inspectCandidate(candidate,spec.terms,request));}
+  catch(e){errors.push({repo:candidate.repo,stage:"candidate",error:String(e.message).slice(0,150)});}
+ }
+ found.sort((a,b)=>b.score-a.score||a.repo.localeCompare(b.repo));
+ return {capability:id,public_query:spec.query,search:searchStatus,status:found.length?"CANDIDATES_REVIEW_REQUIRED":errors.length?"DISCOVERY_BLOCKED":"NO_CANDIDATES",candidates:found,errors,registry_changed:false,installed:false,private_task_transmitted:false};
+}
+
+function sliceAllowed(index,path){
+ const all=new Set(["AGENTS.md","CURRENT_CHECKPOINT.md","NEXT_CHAT_HANDOFF.md","docs/operations/luna/GAMEPLAY_INDEX.json",index.skill_routing.scoped_policy,index.skill_routing.vfx_policy,...Object.values(index.checkpoint_sections||{}).flat(),...index.read_first,...index.execution_documents,...Object.values(index.domains).flatMap(x=>x.documents),...Object.values(index.skill_routing.method_sources||{}).map(x=>x.handbook||x.document),...index.skill_routing.support_only.map(x=>x.path),...new Set([index.skill_routing.coordinator,...Object.values(index.skill_routing.domain_defaults),...index.skill_routing.rules.map(x=>x.skill)].map(x=>".agents/skills/"+x+"/SKILL.md"))]);
+ return typeof path==="string"&&all.has(path)&&/\.(md|json)$/.test(path)&&!path.split("/").some(x=>x==="."||x==="..");
+}
+
+function sliceText(index,path,source,offset,length,head,blob){
+ if(!sliceAllowed(index,path))throw Error("path is not an approved scoped text reference");
+ if(!Number.isInteger(offset)||offset<0||offset>source.length||!Number.isInteger(length)||length<1||length>8000)throw Error("invalid slice range; length must be 1..8000");
+ let end=Math.min(source.length,offset+length);
+ if(end<source.length&&/[\uD800-\uDBFF]/.test(source[end-1]))end--;
+ if(end===offset&&offset<source.length)end=Math.min(source.length,offset+2);
+ return {head,blob,path,offset,next_offset:end<source.length?end:null,total_chars:source.length,text:source.slice(offset,end),note:"Exact committed text range; not a summary or approval."};
+}
+
+async function discoverySelfTest(index){
+ let count=0;const check=(ok,msg)=>{count++;if(!ok)throw Error("discovery self-test: "+msg);};
+ const spec=capability(index,"debug");check(spec.query==="systematic debugging agent skills","fixed public query");
+ let rejected=false;try{capability(index,"private customer code");}catch{rejected=true;}check(rejected,"arbitrary query rejected");
+ check(!repoSafe("../secret")&&!skillPathSafe("x/../SKILL.md"),"path guards");
+ const sha="a".repeat(40),tree="b".repeat(40),name="systematic-debugging",path="skills/"+name+"/SKILL.md",source="---\nname: "+name+"\ndescription: systematic debugging verification\n---\n# Review only\n";
+ const makeFile=s=>{const b=Buffer.from(s);return {type:"file",size:b.length,encoding:"base64",content:b.toString("base64"),sha:require("node:crypto").createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")};};
+ const skill=makeFile(source),license={...makeFile("MIT License\n"),license:{spdx_id:"MIT"}};
+ const clone=JSON.parse(JSON.stringify(index));clone.skill_routing.discovery.capabilities.debug.candidates=[{repo:"example/public-skills",ref:sha,path}];
+ const calls=[];
+ const mock=async p=>{calls.push(p);if(p.startsWith("/search/repositories?"))return {items:[]};if(p.includes("/commits/"))return {sha,commit:{tree:{sha:tree}}};if(p.includes("/git/trees/"))return {truncated:false,tree:[{path,type:"blob",mode:"100644",size:skill.size,sha:skill.sha},{path:"skills/"+name+"/scripts/run.sh",type:"blob",mode:"100644"}]};if(p.includes("/license?"))return license;if(p.includes("/contents/"))return skill;throw Error("unexpected request");};
+ const result=await discover(clone,"debug",mock);
+ check(result.status==="CANDIDATES_REVIEW_REQUIRED"&&result.candidates[0].skill_blob===skill.sha,"mocked end-to-end review");
+ check(result.candidates[0].state==="REVIEW_REQUIRED"&&result.candidates[0].risks.includes("script_or_dependency_review")&&!result.installed&&!result.registry_changed,"no auto-install and script warning");
+ check(calls.length===5&&calls[0].includes(encodeURIComponent(spec.query+" in:name,description,readme")),"bounded public calls");
+ check(assessSkill(source,path,"UNKNOWN",spec.terms,false,false).state==="BLOCKED_LICENSE","license gate");
+ check(assessSkill("bad",path,"MIT",spec.terms,false,false).state==="BLOCKED_METADATA","metadata gate");
+ rejected=false;try{decodeGithubFile({...skill,sha:"f".repeat(40)});}catch{rejected=true;}check(rejected,"bad blob rejected");
+ const blocked=await discover(clone,"debug",async()=>{throw Error("offline");});
+ check(blocked.status==="DISCOVERY_BLOCKED"&&blocked.candidates.length===0&&!blocked.installed,"network failure honest");
+ check(!sliceAllowed(index,"../../secret")&&sliceAllowed(index,"CURRENT_CHECKPOINT.md"),"slice allowlist");
+ const slice=sliceText(index,"CURRENT_CHECKPOINT.md","abcdef",1,3,sha,"c".repeat(40));check(slice.text==="bcd"&&slice.next_offset===4,"exact slice");
+ return {checks:count,mocked_api_calls:calls.length,online_network_tested:false};
+}
+
+module.exports={normalize,routeTask,recoveryPacket,selfTest,discover,discoverySelfTest,sliceAllowed,sliceText,assessSkill,capability};
 if(require.main===module){
  const {execFileSync}=require("node:child_process");
  const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:8*1024*1024});
- try{
-  const args=process.argv.slice(2), get=(key)=>{const i=args.indexOf(key);return i<0?undefined:args[i+1];};
+ async function main(){
+  const args=process.argv.slice(2),get=(key)=>{const i=args.indexOf(key);return i<0?undefined:args[i+1];};
+  if(args.includes("--help")){console.log("tmb_skill_router --expected-head SHA [--task TEXT|--domain DOMAIN] [--recover] | --discover-list | --discover ID | --slice PATH --offset N --length N | --self-test");return;}
   const head=git("rev-parse","HEAD").trim(),branch=git("rev-parse","--abbrev-ref","HEAD").trim();
+  if(get("--expected-head")!==head)throw Error("provide --expected-head from verified live PR72 HEAD; sync checkout if mismatched");
   const index=JSON.parse(git("show",head+":docs/operations/luna/GAMEPLAY_INDEX.json"));
   if(branch!==index.branch)throw Error("wrong branch; no routing from main");
-  if(get("--expected-head")!==head)throw Error("provide --expected-head from verified live PR72 HEAD; sync checkout if mismatched");
-  const checkpoint=()=>git("show",head+":CURRENT_CHECKPOINT.md");
-  const route=routeTask(index,get("--task")||"",get("--domain"));
-  const result=args.includes("--self-test")?selfTest(index,checkpoint(),head,branch):args.includes("--recover")?recoveryPacket(index,checkpoint(),route,head,branch,Number(get("--max-chars")||12000)):route;
+  const read=p=>git("show",head+":"+p),checkpoint=()=>read("CURRENT_CHECKPOINT.md");
+  let result;
+  if(args.includes("--discover-list"))result={capabilities:Object.entries(index.skill_routing.discovery.capabilities).map(([id,c])=>({id,public_query:c.query})),network:false};
+  else if(args.includes("--discover")){result=await discover(index,get("--discover"));if(result.status==="DISCOVERY_BLOCKED")process.exitCode=2;}
+  else if(args.includes("--slice")){
+   const path=get("--slice");if(!sliceAllowed(index,path))throw Error("path is not an approved scoped text reference");
+   result=sliceText(index,path,read(path),Number(get("--offset")||0),Number(get("--length")||4000),head,git("rev-parse",head+":"+path).trim());
+  }else if(args.includes("--self-test")){
+   const base=selfTest(index,checkpoint(),head,branch),discovery=await discoverySelfTest(index);
+   const scopePaths=[...new Set(Object.values(index.checkpoint_sections||{}).flat())];
+   const skillPaths=[...new Set([index.skill_routing.coordinator,...Object.values(index.skill_routing.domain_defaults),...index.skill_routing.rules.map(x=>x.skill)].map(x=>".agents/skills/"+x+"/SKILL.md").concat(index.skill_routing.support_only.map(x=>x.path)))];
+   for(const path of scopePaths.concat(skillPaths)){if(!git("ls-tree",head,"--",path).trim())throw Error("missing tracked path "+path);}
+   const preview=sliceText(index,"CURRENT_CHECKPOINT.md",checkpoint(),0,1024,head,git("rev-parse",head+":CURRENT_CHECKPOINT.md").trim());
+   if(preview.text!==checkpoint().slice(0,1024))throw Error("committed slice mismatch");
+   result={...base,head,branch,tracked_scope_paths:scopePaths.length,tracked_skill_paths:skillPaths.length,discovery,committed_slice_verified:true};
+  }else{
+   const route=routeTask(index,get("--task")||"",get("--domain"));
+   result=args.includes("--recover")?recoveryPacket(index,checkpoint(),route,head,branch,Number(get("--max-chars")||12000)):route;
+  }
   const output=JSON.stringify(result);
   if(output.length>16000)throw Error("packet exceeds absolute budget; narrow scope");
   console.log(output);
- }catch(e){console.error(e.message);process.exitCode=1;}
+ }
+ main().catch(e=>{console.error(e.message);process.exitCode=1;});
 }
