@@ -748,5 +748,238 @@
         "fix": "Shared filter, ordered priority, scoped lexical hints, branch guard, index metadata excluded from lexical ranking; AGENTS aligned with AT13 rejection; dated research label historical."
       }
     }
+  },
+  "skill_routing": {
+    "version": 1,
+    "coordinator": "tmb-project-director",
+    "max_active": 2,
+    "packet_chars": 12000,
+    "absolute_chars": 16000,
+    "rules": [
+      {
+        "domain": "vfx",
+        "skill": "tmb-vfx-art-director",
+        "terms": [
+          "vfx",
+          "effekseer",
+          "kiem khi",
+          "phap tran",
+          "shockwave",
+          "particle",
+          "shader",
+          "energy slash",
+          "impact",
+          "va cham"
+        ],
+        "priority": 100
+      },
+      {
+        "domain": "art",
+        "skill": "tmb-monster-art-production",
+        "terms": [
+          "monster sprite",
+          "quai vat art",
+          "monster art",
+          "sprite quai",
+          "ve quai"
+        ],
+        "priority": 90
+      },
+      {
+        "domain": "uiux",
+        "skill": "tmb-ui-playtest",
+        "terms": [
+          "ui",
+          "ux",
+          "hud",
+          "modal",
+          "giao dien",
+          "navigation",
+          "camera"
+        ],
+        "priority": 60
+      },
+      {
+        "domain": "sect_map",
+        "skill": "game-production-toolchain",
+        "terms": [
+          "map01",
+          "dia hinh",
+          "canh quan",
+          "terrain",
+          "hang dong",
+          "environment",
+          "ban do",
+          "thanh tri"
+        ],
+        "priority": 65
+      },
+      {
+        "domain": "art",
+        "skill": "tmb-asset-gate",
+        "terms": [
+          "sprite",
+          "animation",
+          "atlas",
+          "character art",
+          "nhan vat",
+          "asset",
+          "frame by frame",
+          "tripo"
+        ],
+        "priority": 50
+      },
+      {
+        "domain": "save",
+        "skill": "tmb-godot-evidence",
+        "terms": [
+          "save",
+          "reload",
+          "persistence",
+          "receipt",
+          "crash"
+        ],
+        "priority": 55
+      },
+      {
+        "domain": "ci",
+        "skill": "tmb-godot-evidence",
+        "terms": [
+          "ci",
+          "github actions",
+          "runtime",
+          "profiling",
+          "fps",
+          "performance",
+          "web export",
+          "build fail"
+        ],
+        "priority": 45
+      },
+      {
+        "domain": "economy",
+        "skill": "tmb-balance-lab",
+        "terms": [
+          "economy",
+          "kinh te",
+          "balance",
+          "loot",
+          "tu vi",
+          "luyen the",
+          "dan bao hoa",
+          "tien te"
+        ],
+        "priority": 50
+      },
+      {
+        "domain": "pve",
+        "skill": "tmb-autoplay-ai",
+        "terms": [
+          "pve",
+          "boss",
+          "autoplay",
+          "auto hunt",
+          "pathfinding",
+          "combat ai",
+          "ai quai"
+        ],
+        "priority": 45
+      },
+      {
+        "domain": "gameplay",
+        "skill": "tmb-gameplay-closure",
+        "terms": [
+          "gameplay",
+          "transaction",
+          "quan ly tong mon",
+          "production system",
+          "xay dung"
+        ],
+        "priority": 40
+      },
+      {
+        "domain": "ci",
+        "skill": "tmb-luna-final",
+        "terms": [
+          "harness",
+          "skill router",
+          "context",
+          "checkpoint",
+          "repo optimization",
+          "toi uu du an",
+          "skill discovery"
+        ],
+        "priority": 80
+      }
+    ],
+    "domain_defaults": {
+      "gameplay": "tmb-gameplay-closure",
+      "economy": "tmb-balance-lab",
+      "build": "tmb-gameplay-closure",
+      "pve": "tmb-autoplay-ai",
+      "save": "tmb-godot-evidence",
+      "uiux": "tmb-ui-playtest",
+      "art": "tmb-asset-gate",
+      "ci": "tmb-godot-evidence",
+      "governance": "tmb-gameplay-closure",
+      "disciples": "tmb-gameplay-closure",
+      "progression": "tmb-balance-lab",
+      "skills": "tmb-gameplay-closure",
+      "combat": "tmb-gameplay-closure",
+      "equipment": "tmb-gameplay-closure",
+      "buildings": "tmb-gameplay-closure",
+      "resources": "tmb-gameplay-closure",
+      "professions": "tmb-gameplay-closure",
+      "sect_map": "game-production-toolchain",
+      "vfx": "tmb-vfx-art-director"
+    },
+    "discovery": {
+      "policy": "local-first; unmatched capability => external candidate research only; no installation or execution until exact source, license, dependencies, security, compatibility, test and rollback are reviewed; no private task text transmitted",
+      "public_queries": [
+        "Godot 4 GDScript",
+        "game asset sprite animation",
+        "VFX shader",
+        "browser runtime screenshot",
+        "agent skills systematic debugging",
+        "context engineering",
+        "GitHub Actions optimization"
+      ],
+      "catalog": "https://skills.sh/",
+      "source": "vercel-labs/skills",
+      "status": "candidate lookup only; no network dependency or automatic installation"
+    },
+    "sources": [
+      {
+        "repo": "vercel-labs/skills",
+        "revision": "97dc068369c333513f644050f39315cb745d73d4",
+        "file": "skills/find-skills/SKILL.md",
+        "blob": "00abfade80501c39f98be417e03e062ca4f97123",
+        "license": "MIT",
+        "license_blob": "eabe3008f6c0275929faa8b07d406e82717648cc",
+        "adoption": "local-first capability gap and candidate review workflow, original TMB implementation; no vendored code"
+      },
+      {
+        "repo": "obra/superpowers",
+        "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "file": "skills/systematic-debugging/SKILL.md; skills/verification-before-completion/SKILL.md",
+        "blobs": [
+          "49ac00f03e8d6cd4e5bcc231baab562530e0841d",
+          "7d45333cc4a49c57a80df6c1fe2fa777a207afbc"
+        ],
+        "license": "MIT",
+        "license_blob": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+        "adoption": "root-cause and fresh evidence gates, original TMB wording; no framework install"
+      },
+      {
+        "repo": "agentskills/agentskills",
+        "revision": "83021e2be457a9b6679148719c1f6074f0ad975e",
+        "file": "docs/specification.mdx",
+        "blob": "d9a2db099d905da8b879a5c6f996728073985279",
+        "license": "Apache-2.0",
+        "license_blob": "a20f4476df158a57a68409015ea607c738856f57",
+        "adoption": "metadata-first progressive disclosure; no vendor implementation"
+      }
+    ],
+    "rollback": "Non-force revert this scoped harness commit after verifying current HEAD and overlapping edits. No runtime/Save changes. Update registry and actual specialist path in same reviewed commit."
   }
 }
