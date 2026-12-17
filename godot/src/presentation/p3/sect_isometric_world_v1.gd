@@ -652,13 +652,14 @@ func _prepare_pve_open_field_ground_art() -> void:
             var path:=PVE_ATLAS_ROOT+str(natural["file"])
             var texture:=load(path) as Texture2D
             if texture==null or texture.get_size()!=Vector2(3072,3072):
-                push_error("R02 natural terrain page missing or invalid")
+                push_error("Natural terrain page missing or invalid")
                 return
             # Separate texture page, original 83 regions and all other realms unchanged.
             pve_open_field_ground_texture=texture
-            pve_world_atlas_pages["r02_natural"]=texture
+            var natural_page_id: String="r03_natural_shared" if _pve_uses_natural_basin() else "r02_natural"
+            pve_world_atlas_pages[natural_page_id]=texture
             entries=entries.duplicate(true)
-            entries["NG_R02_BAKED"]={"page":"r02_natural","rect":[0,0,3072,3072]}
+            entries[_pve_base_ground_id()]={"page":natural_page_id,"rect":[0,0,3072,3072]}
         elif _pve_is_golden():
             pve_open_field_ground_texture=_pve_quiet_ground_page(pve_open_field_ground_texture,entries)
             pve_world_atlas_pages["biome_ground"]=pve_open_field_ground_texture
@@ -679,7 +680,10 @@ func _prepare_pve_open_field_ground_art() -> void:
     print("PVE_WORLD_ATLAS_READY pages=",pve_world_atlas_pages.size()," regions=",entries.size())
 
 func _pve_uses_natural_ground() -> bool:
-    return int(pve_realm_art_profile.get("realm",0))==2 and bool(pve_realm_art_profile.get("natural_baked_ground",false))
+    return int(pve_realm_art_profile.get("realm",0)) in [2,3] and bool(pve_realm_art_profile.get("natural_baked_ground",false))
+
+func _pve_uses_natural_basin() -> bool:
+    return int(pve_realm_art_profile.get("realm",0))==3 and _pve_uses_natural_ground()
 
 func _pve_is_golden() -> bool:
     return bool(pve_realm_art_profile.get("golden_art",false))
@@ -736,7 +740,7 @@ func _pve_fringe_ground_id() -> String:
     return str(pve_realm_art_profile.get("fringe","G04"))
 
 func _pve_material_uvs(id: String, cell: Vector2i) -> PackedVector2Array:
-    if id=="NG_R02_BAKED" and _pve_uses_natural_ground():
+    if _pve_uses_natural_ground() and id==_pve_base_ground_id():
         # The entire authored 224-cell material domain includes fringe.
         # Shared cell vertices use identical world UVs, no tile wrapping.
         var uv0:=(Vector2(cell)+Vector2(16.0,16.0))/224.0
@@ -770,7 +774,7 @@ func _pve_atlas_uvs(id: String, coordinates: PackedVector2Array) -> PackedVector
 func pve_world_atlas_receipt() -> Dictionary:
     var receipt: Dictionary={"pages":pve_world_atlas_pages.size(),"regions":pve_world_atlas_entries.size(),"drawn_ids":pve_world_atlas_used.keys()}
     if _pve_uses_natural_ground():
-        receipt["ground_derivative"]="PXT08_R3_AT07_AT08_offline_world_bake"
+        receipt["ground_derivative"]="PXT08_R3_shared_land_AT03_basin_layers" if _pve_uses_natural_basin() else "PXT08_R3_AT07_AT08_offline_world_bake"
         receipt["natural_page_sha256"]=str(pve_realm_art_profile["natural_ground"]["sha256"])
         receipt["composition"]="authored_golden_masses"
         return receipt
@@ -1511,7 +1515,11 @@ func _pve_golden_scenery() -> Array[Dictionary]:
             continue
         if _pve_visual_camp_distance(Vector2(at))<12.0 or _pve_visual_trail_distance(Vector2(at))<2.0:
             continue
-        if id!="BP_waterfall" and _pve_biome_pool_alpha(Vector2(at))>0.25:
+        var pool_alpha:=_pve_biome_pool_alpha(Vector2(at))
+        var aquatic_landmark:=_pve_uses_natural_basin() and id in ["BP_lotus","BP_reed"]
+        if aquatic_landmark and pool_alpha<0.04:
+            continue
+        if id!="BP_waterfall" and not aquatic_landmark and pool_alpha>0.25:
             continue
         occupied[at]=true
         landmarks.append(at)
@@ -2928,6 +2936,13 @@ func _pve_golden_ground_weights(point: Vector2) -> PackedFloat32Array:
         weights[0]=large_patch*cover*0.52
         weights[2]=(1.0-large_patch)*cover*0.16
         weights[3]=cover*0.09
+    elif realm==3 and _pve_uses_natural_basin():
+        # The continuous land page already owns routes and clearings. Only
+        # authored wet-bank, shallow and deep-water layers are needed here.
+        weights[4]=smoothstep(0.015,0.15,pool)*(1.0-smoothstep(0.24,0.55,pool))*0.78
+        weights[0]=smoothstep(0.06,0.72,pool)
+        weights[2]=smoothstep(0.54,0.94,pool)*0.90
+        weights[1]=0.0
     elif realm==3:
         weights[0]=pool
         weights[2]=smoothstep(0.50,0.92,pool)*0.94
@@ -3496,7 +3511,17 @@ func _draw() -> void:
         pve_world_atlas_used[_pve_base_ground_id()]=true
         # R02 terrain contains the route, shoulders and vegetation materials
         # already. Skip the old six texture overlays to preserve sharpness.
-        if not _pve_uses_natural_ground():
+        if _pve_uses_natural_basin():
+            # Separate original biome texture page; do not sample atlas UVs
+            # against the 3072px land page. Bank below water, deep above shallow.
+            var water_page: Texture2D=pve_world_atlas_pages["biome_ground"]
+            for layer in [4,0,2]:
+                for chunk_id in active_chunks:
+                    var basin_mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                    if basin_mesh.get_surface_count()>0:
+                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+                        draw_mesh(basin_mesh,water_page)
+        elif not _pve_uses_natural_ground():
             for chunk_id in active_chunks:
                 for layer in [0,2,3,4,5,1]:
                     var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)

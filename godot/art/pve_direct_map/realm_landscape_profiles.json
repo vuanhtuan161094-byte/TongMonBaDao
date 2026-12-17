@@ -558,7 +558,7 @@
       "map_id": "monster_map_r03_bich_thuy_dam",
       "route_id": "hunt_r03",
       "name": "Bích Thủy Đàm",
-      "status": "golden_art_candidate",
+      "status": "natural_basin_landscape_candidate",
       "pattern": "basin",
       "tall": [
         "BP_willow",
@@ -577,22 +577,22 @@
       "paving": 0.08,
       "grade": "a9c7b9",
       "required_theme_art": "water surface, banks and aquatic vegetation",
-      "ground": "BG_mountain_soil",
+      "ground": "NG_R03_SHARED",
       "ground_layers": [
         "BG_shallow_water",
         "BG_mountain_path",
         "BG_deep_water",
         "BG_moss_rock",
-        "BG_wet_paving",
+        "BG_moss_rock",
         "BG_mountain_soil"
       ],
-      "fringe": "BG_mountain_soil",
+      "fringe": "NG_R03_SHARED",
       "biome_hazard": "basin",
       "hazard_pool": [
-        -4,
-        82,
-        28,
-        49
+        45,
+        45,
+        22,
+        13
       ],
       "waterfall_at_shore": true,
       "golden_art": true,
@@ -602,67 +602,67 @@
           17,
           10,
           12,
-          20,
+          24,
           "BP_willow",
-          "BP_reed",
-          194
+          "BP_shore_ledge",
+          202
         ],
         [
           40,
           12,
           14,
           7,
-          17,
+          20,
           "BP_willow",
           "BP_shore_ledge",
-          178
+          179
         ],
         [
-          24,
-          53,
+          17,
+          55,
           8,
-          15,
-          15,
-          "BP_water_rock",
+          13,
+          20,
+          "BP_willow",
           "BP_shore_ledge",
-          125
+          188
         ],
         [
-          19,
+          18,
           108,
           8,
           12,
           18,
           "BP_water_rock",
-          "BP_reed",
-          117
+          "BP_shore_ledge",
+          135
         ],
         [
           16,
           146,
           8,
           13,
-          15,
+          21,
           "BP_willow",
-          "BP_reed",
-          184
+          "BP_shore_ledge",
+          195
         ],
         [
           52,
           175,
           18,
           8,
-          20,
+          25,
           "BP_willow",
           "BP_shore_ledge",
-          184
+          191
         ],
         [
           68,
           122,
           9,
           9,
-          13,
+          16,
           "BP_willow",
           "BP_shore_ledge",
           173
@@ -672,7 +672,7 @@
           76,
           11,
           10,
-          18,
+          24,
           "BP_willow",
           "BP_shore_ledge",
           192
@@ -682,17 +682,17 @@
           15,
           16,
           9,
-          18,
+          23,
           "BP_willow",
           "BP_shore_ledge",
-          187
+          200
         ],
         [
           180,
           55,
           9,
           17,
-          20,
+          24,
           "BP_willow",
           "BP_shore_ledge",
           193
@@ -702,33 +702,151 @@
           145,
           12,
           12,
-          17,
+          22,
           "BP_willow",
           "BP_shore_ledge",
-          178
+          186
+        ],
+        [
+          171,
+          180,
+          13,
+          8,
+          18,
+          "BP_willow",
+          "BP_shore_ledge",
+          172
         ]
       ],
       "golden_landmarks": [
         [
-          "BP_water_pavilion",
-          71,
-          115,
-          255
+          "BP_waterfall",
+          37,
+          34,
+          275
         ],
         [
-          "BP_waterfall",
-          8,
-          85,
-          235
+          "BP_water_rock",
+          30,
+          35,
+          170
+        ],
+        [
+          "BP_water_rock",
+          44,
+          31,
+          182
+        ],
+        [
+          "BP_willow",
+          50,
+          34,
+          215
+        ],
+        [
+          "BP_water_pavilion",
+          61,
+          54,
+          305
         ],
         [
           "BP_water_lantern",
-          62,
-          119,
-          73
+          66,
+          57,
+          88
+        ],
+        [
+          "BP_shore_ledge",
+          65,
+          53,
+          103
+        ],
+        [
+          "BP_willow",
+          68,
+          46,
+          221
+        ],
+        [
+          "BP_willow",
+          28,
+          53,
+          222
+        ],
+        [
+          "BP_shore_ledge",
+          32,
+          57,
+          108
+        ],
+        [
+          "BP_water_rock",
+          36,
+          58,
+          140
+        ],
+        [
+          "BP_willow",
+          42,
+          57,
+          195
+        ],
+        [
+          "BP_shore_ledge",
+          52,
+          56,
+          100
+        ],
+        [
+          "BP_lotus",
+          34,
+          43,
+          58
+        ],
+        [
+          "BP_lotus",
+          42,
+          52,
+          49
+        ],
+        [
+          "BP_lotus",
+          61,
+          50,
+          57
+        ],
+        [
+          "BP_reed",
+          63,
+          47,
+          69
+        ],
+        [
+          "BP_reed",
+          33,
+          55,
+          75
         ]
       ],
-      "golden_art_direction": "One off-map-connected lake; quiet bank, sparse willows and one pavilion."
+      "golden_art_direction": "Bich Thuy Dam: one contiguous inland lake between existing trail and camp envelopes, waterfall feeding the rear bank, a waterside pavilion/lantern and asymmetric willow-rock shoreline. Calm open central field; use shared Natural Terrain land source without blur and separate authored AT03 water/bank layers. No physical water or collision change.",
+      "natural_baked_ground": true,
+      "natural_ground": {
+        "file": "R02_natural_runtime.webp",
+        "sha256": "f738ab2542d169ac48f0bcecdf438101ef5c406f110b26cdbad20559a251dcf7",
+        "size": [
+          3072,
+          3072
+        ],
+        "origin": [
+          -16.5,
+          -16.5
+        ],
+        "extent": [
+          224,
+          224
+        ],
+        "source": "Shared immutable R02 AT07/AT08 land page; distinct R03 authored basin mask and AT03 water/bank layers. No duplicate runtime texture."
+      }
     },
     {
       "realm": 4,

@@ -1010,6 +1010,7 @@ jobs:
           exit "$status"
 
       - name: Capture actual open-world PvE movie (New Game or isolated two-team review)
+        if: ${{ !contains(github.event.head_commit.message, '[pve-natural-r03]') }}
         shell: bash
         env:
           TMB_PVE_TWO_TEAM: ${{ contains(github.event.head_commit.message, '[pve-two-team]') && '1' || '0' }}
@@ -1050,6 +1051,7 @@ jobs:
         env:
           TMB_GOLDEN_MAP_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-golden]') && '1' || '0' }}
           TMB_NATURAL_R02_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-natural-r02]') && '1' || '0' }}
+          TMB_NATURAL_R03_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-natural-r03]') && '1' || '0' }}
         run: |
           set -euo pipefail
           mkdir -p onegame-pve-evidence/realm_landscapes
