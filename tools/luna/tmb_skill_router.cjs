@@ -7,9 +7,12 @@ function routeTask(index,task,explicit){
  const reg=index.skill_routing, input=" "+normalize(task)+" ";
  if(explicit&&!Object.hasOwn(index.domains,explicit))throw Error("Unknown domain");
  const hits=reg.rules.map(r=>({...r,matched:r.terms.filter(t=>input.includes(" "+normalize(t)+" "))})).filter(r=>r.matched.length).sort((a,b)=>b.priority-a.priority||b.matched.length-a.matched.length||a.domain.localeCompare(b.domain));
+ const opening=input.slice(0,240);
+ const meta=hits.find(r=>r.skill==="tmb-luna-final");
+ const projectOptimization=meta&&/\b(project optimization|toi uu du an|toi uu hoa du an|skill harness integration|skill router)\b/.test(opening);
  const mandatory=hits.find(r=>r.domain==="vfx");
- if(mandatory&&explicit&&explicit!=="vfx")return {status:"scope_conflict",domain:explicit,required:"vfx",skills:[],note:"VFX routing is mandatory; reconcile exact owner scope before writes."};
- const best=mandatory||(explicit?hits.find(r=>r.domain===explicit):hits[0]);
+ if(mandatory&&explicit&&explicit!=="vfx"&&!(projectOptimization&&explicit==="ci"))return {status:"scope_conflict",domain:explicit,required:"vfx",skills:[],note:"VFX routing is mandatory; reconcile exact owner scope before writes."};
+ const best=projectOptimization&&(!explicit||explicit==="ci")?meta:mandatory||(explicit?hits.find(r=>r.domain===explicit):hits[0]);
  const domain=explicit||best?.domain;
  if(!domain)return {status:"capability_gap",skills:[],discovery:{...reg.discovery},note:"Select only a generic public capability query; never send task or repo data."};
  const tied=!explicit&&!mandatory&&hits.some(r=>r.priority===best.priority&&r.matched.length===best.matched.length&&r.domain!==best.domain);
@@ -42,7 +45,7 @@ function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
 }
 
 function selfTest(index,checkpoint,head,branch){
- const cases=[["Sản xuất VFX kiếm và atlas","vfx","tmb-vfx-art-director"],["tạo sprite quái","art","tmb-monster-art-production"],["sửa modal UI HUD","uiux","tmb-ui-playtest"],["render địa hình hang động","sect_map","game-production-toolchain"],["save reload crash","save","tmb-godot-evidence"],["tối ưu dự án harness","ci","tmb-luna-final"],["cân bằng kinh tế loot","economy","tmb-balance-lab"],["tạo character art sprite","art","tmb-asset-gate"],["auto hunt boss","pve","tmb-autoplay-ai"]];
+ const cases=[["Sản xuất VFX kiếm và atlas","vfx","tmb-vfx-art-director"],["tạo sprite quái","art","tmb-monster-art-production"],["sửa modal UI HUD","uiux","tmb-ui-playtest"],["render địa hình hang động","sect_map","game-production-toolchain"],["save reload crash","save","tmb-godot-evidence"],["tối ưu dự án harness","ci","tmb-luna-final"],["cân bằng kinh tế loot","economy","tmb-balance-lab"],["tạo character art sprite","art","tmb-asset-gate"],["auto hunt boss","pve","tmb-autoplay-ai"],["TOTAL PROJECT OPTIMIZATION & INTELLIGENT SKILL HARNESS INTEGRATION; VFX UI gameplay","ci","tmb-luna-final"],["Sản xuất VFX kiếm dùng harness","vfx","tmb-vfx-art-director"],["Tối ưu hóa dự án, VFX chỉ là nhóm năng lực trong registry","ci","tmb-luna-final"]];
  let checks=0;
  function check(ok,label){checks++;if(!ok)throw Error(label);}
  for(const [task,domain,skill] of cases){const r=routeTask(index,task);check(r.status==="routed"&&r.domain===domain&&r.skills.includes(`.agents/skills/${skill}/SKILL.md`)&&r.skills.length<=2,task);}
