@@ -981,7 +981,7 @@
       ],
       "catalog": "https://skills.sh/",
       "source": "vercel-labs/skills",
-      "status": "Executable read-only public GitHub discovery; approved capability ID maps to a fixed public query, plus pinned candidates. Review required; no automatic install or external execution.",
+      "status": "Live verified read-only public discovery for debug on CI #3; other public capabilities registered. Candidate review, license/dependency/security compatibility and targeted validation required before integration; no unattended install.",
       "capabilities": {
         "godot": {
           "query": "godot agent skills",
@@ -1217,22 +1217,27 @@
         "repo": "RJAudas/godot-agent-harness",
         "file": "AGENTS.md",
         "blob": "7ee3354ca1c62a1a68607fcb45174100040b8fae",
-        "license": "UNVERIFIED",
-        "adoption": "REVIEW ONLY; no code or plugin installation until license and compatibility verified."
+        "license": "UNVERIFIED (LICENSE and LICENSE.md not found in targeted reads)",
+        "adoption": "REVIEW ONLY; no code or plugin installation until license and compatibility verified.",
+        "revision": "4620e71799358b8237c30bd6b93f56f4270df67e"
       },
       {
         "repo": "godotengine/godot-demo-projects",
         "file": "2d/platformer/player/player.gd",
         "blob": "306ad72aa113ffda04f81be5f43bbfaaafe777ed",
-        "license": "NOT REVIEWED IN THIS PASS",
-        "adoption": "Reference only; 2D platformer mechanics not applicable to locked TMB simulation."
+        "license": "MIT",
+        "adoption": "Reference only; 2D platformer mechanics not applicable to locked TMB simulation.",
+        "revision": "64e8cd6dd1495acf1dfa1461d632b9b18abeab0e",
+        "license_blob": "05519693673e35cc80bba699e69af3de1d9886d7"
       },
       {
         "repo": "microsoft/playwright",
         "file": "packages/playwright-core/src/server/screenshotter.ts",
         "blob": "140a77f8276a95cc2694f08e95e426f9b082b4f4",
-        "license": "Apache-2.0 source header",
-        "adoption": "Keep existing toolkit browser dependency; no vendor code or duplicate screenshot tool."
+        "license": "Apache-2.0",
+        "adoption": "Keep existing toolkit browser dependency; no vendor code or duplicate screenshot tool.",
+        "revision": "823033d1ee110f44c5d98f9f3fc609cdff2316fa",
+        "license_blob": "df112373eb2e23e459bf93ec412be1764dc5a38b"
       }
     ],
     "rollback": "Non-force revert this scoped harness commit after verifying current HEAD and overlapping edits. No runtime/Save changes. Update registry and actual specialist path in same reviewed commit.",
@@ -1274,6 +1279,47 @@
         "document": "docs/P3_ASSET_MAP_ENVIRONMENT.md",
         "rule": "Reuse approved geometry/art and exact runtime evidence; do not revive rejected terrain methods."
       }
+    },
+    "verification": {
+      "source_sha": "7908a19734f73fb79bd5a56716272c39db8e86d4",
+      "workflow": "game-production-toolchain.yml",
+      "run_id": 50183934595,
+      "job_id": 154763705546,
+      "conclusion": "success",
+      "node": "22.23.5",
+      "checkout": "actual sparse checkout of exact GitHub SHA",
+      "routing_recovery_checks": 44,
+      "mocked_discovery_checks": 12,
+      "skill_paths": 14,
+      "scoped_checkpoint_paths": 11,
+      "context_packet_chars": {
+        "vfx": 3413,
+        "pve": 3490
+      },
+      "slice": {
+        "path": "docs/operations/luna/checkpoint/vfx.md",
+        "blob": "8b19cee6c397a0d5896a5976e37a02e2ed0bcd48",
+        "chars": 2000,
+        "exact": true
+      },
+      "live_discovery": {
+        "capability": "debug",
+        "query": "systematic debugging agent skills",
+        "candidate": "obra/superpowers",
+        "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "skill_blob": "49ac00f03e8d6cd4e5bcc231baab562530e0841d",
+        "license": "MIT",
+        "state": "REVIEW_REQUIRED",
+        "filtered": "trailofbits/skills: no relevant SKILL.md in this query",
+        "installed": false,
+        "private_task_transmitted": false
+      },
+      "compaction_checks": {
+        "checkpoint_records": "11/11",
+        "relocated_agents_sections": "6/6",
+        "vfx_scoped_policy_and_jx_final_section_preserved": true
+      },
+      "limits": "Only debug capability exercised live, others registered but not individually online-tested. No full Godot runtime/owner visual acceptance or project CPU/GPU/time/token benchmark. Actual local DNS failure separate from GitHub runner."
     }
   },
   "checkpoint_sections": {
