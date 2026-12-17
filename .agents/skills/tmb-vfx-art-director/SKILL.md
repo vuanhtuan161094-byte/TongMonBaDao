@@ -1,3 +1,7 @@
+## OWNER 2026-12-17 ICT — PROVEN METHOD EXECUTION LOCK (MANDATORY)
+
+Mandatory BEFORE any VFX production/review: read [the Proven Method Execution Lock in VFX_PRODUCTION_HANDBOOK.md](references/VFX_PRODUCTION_HANDBOOK.md#owner-2026-12-17-ict--proven-method-execution-lock-mandatory) at live PR72 HEAD and actually execute it. Open the relevant editable C15 R7.1 / FX08 R2 / Jade Current source, as applicable, not just the rendered clips. Source art → independent body/core/edge/wake/flow/erosion material → independently keyed mesh/ribbon/particle motion → cinematic composition → real moving preview → editable archive and owner review. Beauty First; no literal-physics restriction on cosmetic spectacle, no gameplay changes. Rapid C++ or equivalent is allowed only if it implements the relevant material/motion craft; use Effekseer/Godot otherwise. Do not replace this with flat sprite stacking, repeated scaled arcs, opacity-only motion or baked-video cutouts. E01 Nhân Demo 01/R2 are owner-rejected; preserve C15 R7.1 and FX08 R2 locks. Resume E01 Nhân R3, then Tiên, Thần, F01; F10 paused. Each production handoff must identify actual inherited source, techniques executed, real render and editable archive, remaining gaps; no plan-only completion or fake runtime. No redundant QA, repeat research, Codex, new Studio, gameplay/Save/CI/main changes. This rule clarifies and limits earlier rapid-preview permission; it does not override native/Web gates.
+
 
 ## OWNER 2026-12-17 ICT — PREMIUM XIANXIA CINEMATIC VFX / BEAUTY FIRST
 
