@@ -12,6 +12,15 @@ func _run() -> void:
     var out:=str(OS.get_cmdline_user_args()[0])
     DirAccess.make_dir_recursive_absolute(out)
     var receipts: Array[Dictionary]=[]
+    var bindings: Array[Dictionary]=[]
+    for realm in range(2,31):
+        var route: String="hunt_r%02d"%realm
+        var profile:=SectIsometricWorldV1.pve_biome_profile_for_route(route)
+        if int(profile.get("realm",0))!=realm or not HuntingMapV2.valid_choice(route,1):
+            push_error("Invalid live route/biome binding "+route)
+            quit(1)
+            return
+        bindings.append({"route_id":route,"realm":realm,"map_id":str(profile["map_id"])})
     var atlas_root:="res://art/pve_direct_map/atlas/"
     var manifest: Variant=JSON.parse_string(FileAccess.get_file_as_string(atlas_root+"biome_atlas.json"))
     if not manifest is Dictionary:
@@ -93,11 +102,58 @@ func _run() -> void:
         viewport.queue_free()
         await process_frame
         await process_frame
+    var finite_receipts: Array[Dictionary]=[]
+    for realm in [2,14,30]:
+        var route: String="hunt_r%02d"%realm
+        var state:=SimulationState.new()
+        state.sect.v2_pve_enabled=true
+        state.sect.p3_7_resources_enabled=true
+        state.sect.disciple_capacity=1
+        var id: String="biome_fixture_%02d"%realm
+        state.disciples[StringName(id)]=DiscipleState.new({"id":id,"name":"Đệ tử thử nghiệm"})
+        var choice:=HuntingMapV2.choose_level(state,route,1)
+        var party: Array=[{"disciple_id":id,"party_id":"biome_fixture","role":"frontline","position":Vector2(8,8),"realm":1,"floor":1,"body_realm":1,"body_floor":1}]
+        var session:=HuntingPveRunV2.new()
+        var begun:=session.begin(state,route,"pve:biome_fixture:"+route,902106+realm,party)
+        if not bool(choice.get("ok",false)) or not bool(begun.get("ok",false)):
+            push_error("Real finite encounter rejected "+route+" "+str(begun))
+            quit(1)
+            return
+        var before:=session.battle.actors.duplicate(true)
+        var before_time: float=session.battle.now
+        var viewport:=SubViewport.new()
+        viewport.size=Vector2i(1280,720)
+        viewport.world_2d=World2D.new()
+        viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+        root.add_child(viewport)
+        var presenter:=B3CareCombatV5Presenter.new()
+        presenter.stage_rect=Rect2(Vector2.ZERO,Vector2(1280,720))
+        presenter.enable_source_vl_art=true
+        presenter.enable_source_a_combat_visuals=true
+        presenter.enable_spectator_framing=true
+        presenter.draw_pilot_ground=true
+        viewport.add_child(presenter)
+        presenter.attach_session(session.battle)
+        presenter.set_biome_region(session.region_id)
+        for frame in range(5):
+            await process_frame
+            await RenderingServer.frame_post_draw
+        var actual:=presenter.biome_draw_receipt()
+        var image:=viewport.get_texture().get_image()
+        var image_name: String="R%02d_finite_encounter.png"%realm
+        if str(actual.get("route_id",""))!=route or int(actual.get("pages",0))!=5 or (actual.get("drawn_ids",[]) as Array).is_empty() or before!=session.battle.actors or before_time!=session.battle.now or image==null or image.save_png(out.path_join(image_name))!=OK:
+            push_error("Finite encounter renderer gate failed "+route)
+            quit(1)
+            return
+        finite_receipts.append({"route_id":route,"encounter_id":session.battle.encounter_id,"actor_count":session.battle.actors.size(),"mode":session.mode,"unchanged_authority":true,"atlas":actual,"image":image_name})
+        viewport.queue_free()
+        await process_frame
+        await process_frame
     var file:=FileAccess.open(out.path_join("realm_art_receipt.json"),FileAccess.WRITE)
     if file==null:
         quit(1)
         return
-    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"scope":"layout candidates only; not playable maps","count":receipts.size(),"biome_page_sha256":page_hashes,"profiles":receipts},"  "))
+    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"scope":"landscape review and finite R24 presenter fixtures; not continuous maps","count":receipts.size(),"biome_page_sha256":page_hashes,"profiles":receipts,"route_bindings":bindings,"finite_encounters":finite_receipts},"  "))
     file.close()
     print("PVE_REALM_ART_BATCH_PASS including_R01_regression=",receipts.size())
     quit(0)

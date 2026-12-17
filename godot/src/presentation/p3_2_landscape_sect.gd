@@ -100,8 +100,10 @@ class B3MainHuntArena:
             presenter.queue_redraw()
 
     func show_authority_snapshot(snapshot: MapBattleV2, view_rows: Dictionary = {},
-            camp_population: Dictionary = {}, use_live_map: bool = false) -> void:
+            camp_population: Dictionary = {}, use_live_map: bool = false, region_id: String = "") -> void:
         battle = snapshot
+        if presenter!=null:
+            presenter.set_biome_region(region_id if snapshot!=null and not use_live_map else "")
         live_map.visible = use_live_map
         sect_world.visible = false
         presenter.visible = not use_live_map
@@ -120,6 +122,7 @@ class B3MainHuntArena:
         battle = snapshot
         live_map.visible = false
         sect_world.visible = true
+        presenter.set_biome_region("")
         presenter.visible = false
         if combat_view != null:
             combat_view.visible = false
@@ -3099,6 +3102,7 @@ func _refresh_v63_boss_panel() -> void:
     _set_hunt_presentation_layout(false)
     var encounter := HuntingPveRunV2.active_single_encounter_id(state)
     var battle: MapBattleV2
+    var authoritative_region := ""
     var saved_session := not encounter.is_empty()
     if saved_session:
         multicamp_encounter_id = encounter
@@ -3111,6 +3115,7 @@ func _refresh_v63_boss_panel() -> void:
             return
         var session: HuntingPveRunV2 = restored["session"]
         battle = session.battle
+        authoritative_region=session.region_id
     else:
         multicamp_encounter_id = _latest_v63_boss_receipt_id()
     var battle_running := battle != null and battle.active
@@ -3164,7 +3169,7 @@ func _refresh_v63_boss_panel() -> void:
     v63_combat_hud.visible = battle_running
     if battle != null:
         var rows := _b3_hunt_visual_rows(battle)
-        b3_hunt_arena.show_authority_snapshot(battle,rows,{},false)
+        b3_hunt_arena.show_authority_snapshot(battle,rows,{},false,authoritative_region)
         if battle_running:
             v63_combat_hud.set_authority(
                 state,battle,not _current_v63_preview_overrides().is_empty())

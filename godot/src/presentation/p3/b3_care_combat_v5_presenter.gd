@@ -38,6 +38,79 @@ var enable_source_a_combat_visuals: bool = false
 var compact_source_a_actor_overlays: bool = false
 var source_a_selected_actor_id: String = ""
 var draw_pilot_ground: bool = false
+# Finite R24 encounters keep their existing authoritative arena. A real,
+# camera-synchronized biome renderer supplies the scenery beneath the existing
+# combat presenter; it owns no battle actors, collision, rewards or Save.
+var _biome_route_id := ""
+var _biome_viewport: SubViewport
+var _biome_world: SectIsometricWorldV1
+var _biome_view_signature := Vector4(-1.0,-1.0,-1.0,-1.0)
+var _biome_view_zoom := -1.0
+
+func set_biome_region(route_id: String) -> void:
+    if route_id==_biome_route_id:
+        return
+    if _biome_viewport!=null:
+        _biome_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+        remove_child(_biome_viewport)
+        _biome_viewport.queue_free()
+    _biome_viewport=null
+    _biome_world=null
+    _biome_route_id=""
+    _biome_view_signature=Vector4(-1.0,-1.0,-1.0,-1.0)
+    _biome_view_zoom=-1.0
+    if route_id.is_empty():
+        queue_redraw()
+        return
+    var profile:=SectIsometricWorldV1.pve_biome_profile_for_route(route_id)
+    if profile.is_empty():
+        queue_redraw()
+        return
+    _biome_route_id=route_id
+    _biome_viewport=SubViewport.new()
+    _biome_viewport.name="R24BiomeLandscapeViewport"
+    _biome_viewport.size=Vector2i(maxi(1,roundi(stage_rect.size.x)),maxi(1,roundi(stage_rect.size.y)))
+    _biome_viewport.world_2d=World2D.new()
+    _biome_viewport.gui_disable_input=true
+    _biome_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+    add_child(_biome_viewport)
+    _biome_world=SectIsometricWorldV1.new()
+    _biome_world.name="R24BiomeLandscape"
+    _biome_world.configure_pve_landscape(int(profile["realm"]))
+    _biome_viewport.add_child(_biome_world)
+    _biome_world.set_process(false)
+    _sync_biome_camera()
+    queue_redraw()
+
+func _sync_biome_camera() -> void:
+    if _biome_viewport==null or _biome_world==null or battle==null:
+        return
+    var pixels:=Vector2i(maxi(1,roundi(stage_rect.size.x)),maxi(1,roundi(stage_rect.size.y)))
+    var grid:=_grid_size()
+    var zoom:=clampf(0.55*spectator_zoom()*minf(float(pixels.x)/1100.0,float(pixels.y)/600.0),0.25,1.65)
+    # Point-on-map uses a rectangular finite battle projection. Translate
+    # its screen-plane camera delta through the existing iso inverse, so
+    # scenery and actors pan together without changing logical positions.
+    var delta: Vector2=(_camera_center-grid*0.5)*stage_rect.size/grid*spectator_zoom()/zoom
+    var center:=SectIsometricWorldV1.inverse(SectIsometricWorldV1.project(Vector2(95.5,95.5))+delta)
+    var signature:=Vector4(center.x,center.y,float(pixels.x),float(pixels.y))
+    if signature==_biome_view_signature and is_equal_approx(zoom,_biome_view_zoom):
+        return
+    _biome_view_signature=signature
+    _biome_view_zoom=zoom
+    _biome_viewport.size=pixels
+    _biome_world.set_pve_camera(center,zoom)
+    _biome_world.camera.force_update_scroll()
+    _biome_world.queue_redraw()
+    _biome_viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
+
+func biome_draw_receipt() -> Dictionary:
+    if _biome_world==null:
+        return {}
+    var receipt:=_biome_world.pve_world_atlas_receipt()
+    receipt["route_id"]=_biome_route_id
+    receipt["realm"]=int(_biome_world.pve_realm_art_profile.get("realm",0))
+    return receipt
 var _source_atlas := CombatV5SourceAAtlas.new()
 var _monster_animation_atlas = PVE_MONSTER_ANIMATION_ATLAS_SCRIPT.new()
 var _jx_private_ground: Texture2D
@@ -313,6 +386,7 @@ func _process(delta: float) -> void:
         _view_elapsed = minf(MapBattleV2.STEP_SECONDS, _view_elapsed + maxf(0.0, delta))
         if enable_spectator_framing:
             _update_spectator_camera(delta)
+        _sync_biome_camera()
         for id in _status_feedback.keys():
             if _frame_clock > float(_status_feedback[id].get("until", 0.0)):
                 _status_feedback.erase(id)
@@ -581,6 +655,7 @@ func attach_session(session: MapBattleV2) -> void:
                     _camera_center = actor["position"]
                     break
             _camera_zoom = clampf(1.5*spectator_zoom_multiplier,MIN_VIEW_ZOOM,MAX_VIEW_ZOOM)
+    _sync_biome_camera()
     queue_redraw()
 
 func refresh_from_authority() -> void:
@@ -1272,6 +1347,8 @@ func _draw() -> void:
                 return a["foot"].y < b["foot"].y
             return int(a["layer"]) < int(b["layer"])
         )
+    elif _biome_viewport!=null and _biome_world!=null:
+        draw_texture_rect(_biome_viewport.get_texture(),stage_rect,false)
     elif draw_pilot_ground:
         _draw_source_a_forest_floor()
     # Telegraphs are projected onto the SAME world-space positions as actors.

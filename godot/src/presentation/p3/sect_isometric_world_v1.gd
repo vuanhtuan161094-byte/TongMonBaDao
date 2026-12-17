@@ -558,17 +558,24 @@ func _ready() -> void:
     _update_chunks()
     set_process(pve_landscape)
 
-func configure_pve_landscape(art_review_realm: int = 1) -> void:
-    # Optional realm is used only by the isolated batch art capture. Live callers remain R01.
-    pve_landscape = true
-    if art_review_realm <= 1:
-        return
+static func pve_biome_profile_for_route(route_id: String) -> Dictionary:
+    # Presentation lookup ONLY. Never create a gameplay route or unlock a map.
+    if not HuntingMapV2.R24_REGIONS.has(route_id):
+        return {}
     var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://art/pve_direct_map/realm_landscape_profiles.json"))
     if raw is Dictionary:
         for row: Dictionary in raw.get("profiles",[]):
-            if int(row.get("realm",0))==art_review_realm:
-                pve_realm_art_profile=row.duplicate(true)
-                return
+            if str(row.get("route_id",""))==route_id and int(row.get("realm",0))==int(HuntingMapV2.R24_REGIONS[route_id]["realm"]):
+                return row.duplicate(true)
+    return {}
+
+func configure_pve_landscape(art_review_realm: int = 1) -> void:
+    # R01 remains the original live open-world renderer. R02-R30 use the
+    # same art renderer for batch review and finite R24 encounter views.
+    pve_landscape = true
+    if art_review_realm <= 1:
+        return
+    pve_realm_art_profile=pve_biome_profile_for_route("hunt_r%02d"%art_review_realm)
 
 func _seed_pve_landscape() -> void:
     lab_geometry = SectIsoMapModelV1.new(GRID,PVE_SPAWN_CELL)

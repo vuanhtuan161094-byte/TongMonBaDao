@@ -3,7 +3,7 @@
   "source_catalogue": "docs/qa/pve_closure_20261207/maps_and_realms.json",
   "baseline": "CI549",
   "shared_atlas": "res://art/pve_direct_map/atlas/atlas.json",
-  "scope": "R01 preserved. R02–R30 authored biome atlas presentation candidates only; no gameplay, collision or live admission changes.",
+  "scope": "R01 preserved. R02-R30 presentation of canonical finite R24 encounters; 192x192 landscape art does not grant continuous-world gameplay or change navigation.",
   "pipeline": [
     "Exact source map and route IDs",
     "Review available atlas art and missing theme assets",
@@ -26,7 +26,7 @@
       "map_id": "monster_map_r02_linh_vu_son",
       "route_id": "hunt_r02",
       "name": "Linh Vụ Sơn",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "mountain",
       "tall": [
         "BP_pine",
@@ -64,7 +64,7 @@
       "map_id": "monster_map_r03_bich_thuy_dam",
       "route_id": "hunt_r03",
       "name": "Bích Thủy Đàm",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "basin",
       "tall": [
         "BP_willow",
@@ -107,7 +107,7 @@
       "map_id": "monster_map_r04_hac_thach_co_dong",
       "route_id": "hunt_r04",
       "name": "Hắc Thạch Cổ Động",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "ravine",
       "tall": [
         "BP_cliff",
@@ -145,7 +145,7 @@
       "map_id": "monster_map_r05_xich_diem_coc",
       "route_id": "hunt_r05",
       "name": "Xích Diễm Cốc",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "ravine",
       "tall": [
         "BP_basalt_spire",
@@ -189,7 +189,7 @@
       "map_id": "monster_map_r06_u_minh_hoang_nguyen",
       "route_id": "hunt_r06",
       "name": "U Minh Hoang Nguyên",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "waste",
       "tall": [
         "BP_dead_tree",
@@ -226,7 +226,7 @@
       "map_id": "monster_map_r07_huyet_linh_uyen",
       "route_id": "hunt_r07",
       "name": "Huyết Linh Uyên",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "basin",
       "tall": [
         "BP_obsidian_cluster",
@@ -248,15 +248,15 @@
       "required_theme_art": "blood chasm, red mineral and dark water",
       "ground": "BG_obsidian",
       "ground_layers": [
-        "BG_deep_water",
-        "BG_cracked_earth",
-        "BG_deep_water",
-        "BG_ash",
         "BG_obsidian",
+        "BG_cracked_earth",
+        "BG_slate",
+        "BG_ash",
+        "BG_cracked_earth",
         "BG_slate"
       ],
       "fringe": "BG_obsidian",
-      "biome_hazard": "basin",
+      "biome_hazard": "ravine",
       "hazard_pool": [
         195,
         64,
@@ -269,7 +269,7 @@
       "map_id": "monster_map_r08_hu_phong_vuc",
       "route_id": "hunt_r08",
       "name": "Hư Phong Vực",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "wind",
       "tall": [
         "BP_twisted_pine",
@@ -306,7 +306,7 @@
       "map_id": "monster_map_r09_van_yeu_thanh",
       "route_id": "hunt_r09",
       "name": "Vạn Yêu Thành",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "court",
       "tall": [
         "BP_dead_tree",
@@ -346,7 +346,7 @@
       "map_id": "monster_map_r10_thien_kiep_hoang_dia",
       "route_id": "hunt_r10",
       "name": "Thiên Kiếp Hoang Địa",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "waste",
       "tall": [
         "BP_basalt_spire",
@@ -384,7 +384,7 @@
       "map_id": "monster_map_r11_tien_linh_son",
       "route_id": "hunt_r11",
       "name": "Tiên Linh Sơn",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "mountain",
       "tall": [
         "BP_spirit_tree",
@@ -422,12 +422,11 @@
       "map_id": "monster_map_r12_dia_tien_co_dien",
       "route_id": "hunt_r12",
       "name": "Địa Tiên Cổ Điện",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "court",
       "tall": [
         "BP_spirit_tree",
-        "BP_jade_mountain",
-        "BP_watchtower"
+        "BP_jade_mountain"
       ],
       "low": [
         "BP_rubble",
@@ -437,7 +436,8 @@
       "landmarks": [
         "BP_immortal_gate_se",
         "BP_immortal_gate_sw",
-        "BP_immortal_pavilion"
+        "BP_immortal_pavilion",
+        "BP_watchtower"
       ],
       "cover": 0.52,
       "paving": 0.77,
@@ -460,7 +460,7 @@
       "map_id": "monster_map_r13_thien_vu_dai",
       "route_id": "hunt_r13",
       "name": "Thiên Vũ Đài",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "wind",
       "tall": [
         "BP_spirit_tree",
@@ -497,7 +497,7 @@
       "map_id": "monster_map_r14_huyen_bang_thien_ho",
       "route_id": "hunt_r14",
       "name": "Huyền Băng Thiên Hồ",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "basin",
       "tall": [
         "BP_snow_pine",
@@ -540,7 +540,7 @@
       "map_id": "monster_map_r15_tien_tuy_hai",
       "route_id": "hunt_r15",
       "name": "Tiên Tủy Hải",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "basin",
       "tall": [
         "BP_willow",
@@ -584,7 +584,7 @@
       "map_id": "monster_map_r16_kim_tien_cam_dia",
       "route_id": "hunt_r16",
       "name": "Kim Tiên Cấm Địa",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "court",
       "tall": [
         "BP_spirit_tree",
@@ -622,7 +622,7 @@
       "map_id": "monster_map_r17_thai_at_loi_tri",
       "route_id": "hunt_r17",
       "name": "Thái Ất Lôi Trì",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "basin",
       "tall": [
         "BP_obsidian_cluster",
@@ -665,7 +665,7 @@
       "map_id": "monster_map_r18_dai_la_cot_hai",
       "route_id": "hunt_r18",
       "name": "Đại La Cốt Hải",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "waste",
       "tall": [
         "BP_ribs",
@@ -704,7 +704,7 @@
       "map_id": "monster_map_r19_van_tien_chien_truong",
       "route_id": "hunt_r19",
       "name": "Vạn Tiên Chiến Trường",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "waste",
       "tall": [
         "BP_burnt_tree",
@@ -743,7 +743,7 @@
       "map_id": "monster_map_r20_tien_de_di_cung",
       "route_id": "hunt_r20",
       "name": "Tiên Đế Di Cung",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "court",
       "tall": [
         "BP_spirit_tree",
@@ -781,7 +781,7 @@
       "map_id": "monster_map_r21_than_mach_son",
       "route_id": "hunt_r21",
       "name": "Thần Mạch Sơn",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "mountain",
       "tall": [
         "BP_jade_mountain",
@@ -818,7 +818,7 @@
       "map_id": "monster_map_r22_chan_than_co_thanh",
       "route_id": "hunt_r22",
       "name": "Chân Thần Cổ Thành",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "court",
       "tall": [
         "BP_divine_monolith",
@@ -858,7 +858,7 @@
       "map_id": "monster_map_r23_tinh_ha_than_vuc",
       "route_id": "hunt_r23",
       "name": "Tinh Hà Thần Vực",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "wind",
       "tall": [
         "BP_astral_cluster",
@@ -895,7 +895,7 @@
       "map_id": "monster_map_r24_thien_quan_cam_uyen",
       "route_id": "hunt_r24",
       "name": "Thiên Quân Cấm Uyên",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "ravine",
       "tall": [
         "BP_volcanic_cliff",
@@ -933,7 +933,7 @@
       "map_id": "monster_map_r25_than_vuong_chien_dia",
       "route_id": "hunt_r25",
       "name": "Thần Vương Chiến Địa",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "waste",
       "tall": [
         "BP_divine_monolith",
@@ -972,7 +972,7 @@
       "map_id": "monster_map_r26_hon_nguyen_than_hai",
       "route_id": "hunt_r26",
       "name": "Hỗn Nguyên Thần Hải",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "basin",
       "tall": [
         "BP_water_rock",
@@ -1017,7 +1017,7 @@
       "map_id": "monster_map_r27_than_de_co_mo",
       "route_id": "hunt_r27",
       "name": "Thần Đế Cổ Mộ",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "court",
       "tall": [
         "BP_divine_monolith",
@@ -1057,7 +1057,7 @@
       "map_id": "monster_map_r28_vo_tuong_than_vuc",
       "route_id": "hunt_r28",
       "name": "Vô Tướng Thần Vực",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "wind",
       "tall": [
         "BP_astral_cluster",
@@ -1095,7 +1095,7 @@
       "map_id": "monster_map_r29_hon_don_bien_hoang",
       "route_id": "hunt_r29",
       "name": "Hỗn Độn Biên Hoang",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "ravine",
       "tall": [
         "BP_volcanic_cliff",
@@ -1139,7 +1139,7 @@
       "map_id": "monster_map_r30_sang_the_thien_khuyet",
       "route_id": "hunt_r30",
       "name": "Sáng Thế Thiên Khuyết",
-      "status": "biome_composition_candidate_not_live",
+      "status": "finite_route_art_binding_candidate",
       "pattern": "court",
       "tall": [
         "BP_divine_monolith",
