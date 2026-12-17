@@ -1,13 +1,13 @@
 ---
 name: tmb-godot-evidence
-description: "Kiểm toán và nghiệm thu Godot 4.7.2: focused tests, save/load, crash/retry, ledger, Đan Bão Hòa cap, gameplay receipts, Windows/Android UX, hiệu năng; distinguish test PASS from owner requirement and physical QA."
+description: "Kiểm toán và nghiệm thu Godot 4.7.2: focused tests, save/load, crash/retry, ledger, Đan Bão Hòa cap, gameplay receipts, Web UX, hiệu năng; distinguish test PASS from owner requirement and physical QA."
 ---
 # TMB Godot Evidence & Persistence — SKILL
 ## Evidence ladder
 1. STATIC REVIEW = cannot claim playable.
 2. OFFICIAL GODOT 4.7.2 focused runtime + captured exit code + source SHA + test log.
-3. Windows physical gameplay and native 1280x720 GUI screenshot, with actual inputs.
-4. Android landscape real device playthrough, memory and FPS measurement.
+3. Native Godot focused interaction and actual 1280x720 GUI capture when relevant; not Web acceptance.
+4. Canonical Web browser playthrough, actual input, memory/frame-time measurement when relevant. Historical Windows/Android gates are not current release targets.
 5. Owner visual acceptance. Distinguish untested/PENDING from FAIL.
 Do not relabel simulated accelerated time as physical elapsed time.
 
@@ -24,7 +24,7 @@ Use the smallest targeted tests during iterations and wider regression only when
 Inspect actual screenshots/video at target 1280x720 for touch targets, readable numbers/status, camera, hit/cast indication, authentic animation and map operation.
 
 ## Performance
-Reproduce the bottleneck and capture before/after Godot profiler, frame time, draw calls, memory. Test representative many-unit/map cases with a reasonable cap, and separate PC emulator results from Android hardware. Prefer policy batching, scene/resource reuse, culling, atlas import correctness, reduced path queries and event-driven UI over blind optimization.
+Reproduce the bottleneck and capture before/after Godot profiler, frame time, draw calls, memory. Test representative many-unit/map cases with a reasonable cap, and separate native measurements from actual browser results. Prefer policy batching, scene/resource reuse, culling, atlas import correctness, reduced path queries and event-driven UI over blind optimization.
 When local machine has only 8 GB RAM, prefer lightweight focused gates and isolated worktrees; don't require heavy FULL/batch conversions for trivial checks.
 
 ## Sources
@@ -32,4 +32,4 @@ Methodology adapted from gamedev-skills/awesome-gamedev-agent-skills save-system
 
 
 ## Mandatory owner-contract mismatch gate
-For any Codex/agent handoff, compare **latest direct owner requirements** against actual code constants, migration rules, UI and focused test expectations. A self-authored README assertion such as "owner requested this" is not evidence of that owner instruction. If tests PASS against a divergent constant, report **TECHNICAL TEST PASS; OWNER REQUIREMENT CONFLICT; ACCEPTANCE PENDING**. The owner explicitly corrected the earlier 100000 to **1000000/day/disciple** on 2026-10-22, noting a missing zero; B3 CARE ZIP code 1000000 is therefore CONSISTENT with the latest owner balance. Do not label this prior mismatch as an active defect. Validate remaining runtime/save/GUI/Android evidence independently, and do not claim FULL or physical PASS from focused tests.
+For any Codex/agent handoff, compare **latest direct owner requirements** against actual code constants, migration rules, UI and focused test expectations. A self-authored README assertion such as "owner requested this" is not evidence of that owner instruction. If tests PASS against a divergent constant, report **TECHNICAL TEST PASS; OWNER REQUIREMENT CONFLICT; ACCEPTANCE PENDING**. The owner explicitly corrected the earlier 100000 to **1000000/day/disciple** on 2026-10-22, noting a missing zero; B3 CARE ZIP code 1000000 is therefore CONSISTENT with the latest owner balance. Do not label this prior mismatch as an active defect. Validate remaining runtime/save/native/Web evidence independently, and do not claim FULL or physical PASS from focused tests.

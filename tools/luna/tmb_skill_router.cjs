@@ -30,7 +30,7 @@ function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
  const qmap={save:"Q01",economy:"Q02",pve:"Q03",sect_map:"Q04",uiux:"Q04",skills:"Q05",combat:"Q05",art:"Q06",vfx:"Q06"};
  const queue=qmap[domain];
  const candidates=lines.map((s,i)=>({s,i:i+1})).filter(({s,i})=>i<=6&&s.length||domain&&s.startsWith("| "+domain+" |")||queue&&new RegExp("^\\d+\\. \\*\\*"+queue+"\\b").test(s));
- const out={head,branch,canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],checkpoint_chars:checkpoint.length,excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Read omitted ranges of affected row and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
+ const out={head,branch,canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],checkpoint_chars:checkpoint.length,detail_paths:index.checkpoint_sections?.[domain]||[],excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Open detail_paths and read omitted relevant ranges and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
  const size=()=>JSON.stringify(out).length;
  for(const {s,i} of candidates){
   const limit=i<=6?1000:2400;

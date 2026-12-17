@@ -59,7 +59,9 @@
         "docs/equipment/R24_TOTAL_EQUIPMENT_REFOUNDATION_EQ01_EQ07_20261204.md",
         "docs/design/D16_R23_TIME_LABOR_VALUE_POWER_CONTRACT_20261203.json",
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
-        "docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md"
+        "docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md",
+        "docs/operations/luna/checkpoint/economy.md",
+        "docs/operations/luna/checkpoint/q02.md"
       ],
       "depends": [
         "resources",
@@ -124,7 +126,8 @@
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/P3_7_DISCIPLE_LOADOUT_HUNTING_PROGRESSION_SPEC.md",
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
-        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
+        "docs/operations/luna/checkpoint/pve.md"
       ],
       "note": "Before proposing any loot/source/spawn-throughput change, reconcile existing economy/source locks and actual producer-consumer routes; an empty drop table alone is not proof of a missing economic source. Catalogue candidates are not authorization.",
       "depends": [
@@ -179,7 +182,9 @@
         "docs/P3_PRESENTATION_MASTER.md",
         "docs/P3_UX_FLOW_V3.md",
         "docs/P3_UX_BUILDING_INTERACTION.md",
-        "docs/P3_UX_DISCIPLE_SCREEN.md"
+        "docs/P3_UX_DISCIPLE_SCREEN.md",
+        "docs/operations/luna/checkpoint/uiux.md",
+        "docs/operations/luna/checkpoint/q04.md"
       ],
       "depends": [
         "sect_map",
@@ -216,7 +221,9 @@
         "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md",
         "docs/art/TOTAL_2D_ART_DIRECTION.md",
         "docs/WORLD_ART_PRODUCTION_STANDARD.md",
-        "docs/asset-catalogue/20261206/README.md"
+        "docs/asset-catalogue/20261206/README.md",
+        "docs/operations/luna/checkpoint/art.md",
+        "docs/operations/luna/checkpoint/q06.md"
       ],
       "depends": [
         "sect_map",
@@ -309,7 +316,8 @@
         "docs/DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md",
         "docs/design/TMB_NUMERIC_SYSTEMS_MASTER_V1_20261105.md",
         "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md",
-        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/operations/luna/checkpoint/q02.md"
       ],
       "depends": [
         "disciples",
@@ -334,7 +342,8 @@
         "docs/design/skill_studio/research/sword/README.md",
         "docs/TECHNIQUE_V2_SPEC.md",
         "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
-        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/operations/luna/checkpoint/skills.md"
       ],
       "depends": [
         "disciples",
@@ -416,7 +425,8 @@
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
         "docs/P3_4_BUILDING_MANAGEMENT_SPEC.md",
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
-        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/operations/luna/checkpoint/q02.md"
       ],
       "depends": [
         "resources",
@@ -441,7 +451,8 @@
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
         "docs/P3_7_SPIRIT_FIELD_SPEC.md",
-        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md"
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+        "docs/operations/luna/checkpoint/q02.md"
       ],
       "depends": [
         "professions",
@@ -469,7 +480,8 @@
         "docs/P3_7_SPIRIT_FIELD_SPEC.md",
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/design/D16_R23_TIME_LABOR_VALUE_POWER_CONTRACT_20261203.json",
-        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
+        "docs/operations/luna/checkpoint/q02.md"
       ],
       "depends": [
         "disciples",
@@ -497,7 +509,10 @@
         "docs/LIVING_SECT_MASTER_PLAN.md",
         "docs/P3_7_BUILDING_TREE_SPEC.md",
         "docs/P3_PRESENTATION_MASTER.md",
-        "docs/WORLD_ART_PRODUCTION_STANDARD.md"
+        "docs/WORLD_ART_PRODUCTION_STANDARD.md",
+        "docs/operations/luna/checkpoint/sect_map.md",
+        "docs/operations/luna/checkpoint/q04.md",
+        "docs/operations/luna/checkpoint/mining-forge-supplement.md"
       ],
       "depends": [
         "buildings",
@@ -521,7 +536,9 @@
         "docs/operations/TMB_VFX_ART_FIRST_SINGLE_SKILL_SOP_V3_20261114.md",
         "docs/operations/TMB_VFX_CROSS_SCHOOL_LESSONS_AND_EFFICIENT_WORKFLOW_20261118.md",
         "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md",
-        "docs/art/TOTAL_2D_ART_DIRECTION.md"
+        "docs/art/TOTAL_2D_ART_DIRECTION.md",
+        "docs/operations/luna/checkpoint/vfx.md",
+        "docs/operations/luna/checkpoint/q06.md"
       ],
       "depends": [
         "combat",
@@ -556,7 +573,7 @@
   "read_contract": {
     "order": [
       "Fetch live PR72 HEAD and identify explicit owner scope",
-      "Read current checkpoint and handoff, AGENTS/START, active Master and decision register",
+      "Read root AGENTS/START and current checkpoint index, only selected row/queue active scoped detail, handoff pointer, relevant Master/decision sections and scoped policy",
       "Choose affected modules and read their documents, relevant direct dependencies and cross-system contract",
       "Compare locked decision and actual code/data/consumer with exact evidence before proposing or writing",
       "Update only affected checkpoint row and canonical evidence"
@@ -607,7 +624,19 @@
     "docs/P3_PRESENTATION_MASTER.md": "UX contract/router only; old FE/Windows release statuses historical.",
     "docs/DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md": "Two-track and clock contract only; old DV2-03 ACTIVE/next/evidence labels historical; current status in checkpoint.",
     "docs/CULTIVATION_BREAKTHROUGH_V2_SPEC.md": "D03/D15 owner-only major gates, EXP LOCK. Old variable chance vs VERSION2 25%×29 discrepancy PENDING; no numeric selection.",
-    "docs/operations/luna/v2/QA_AND_WEB.md": "Existing QA/Web methods only; historical snapshot/proposals not workflow changes or CI authority."
+    "docs/operations/luna/v2/QA_AND_WEB.md": "Existing QA/Web methods only; historical snapshot/proposals not workflow changes or CI authority.",
+    "docs/operations/luna/AGENTS_SCOPED_POLICY.md": "Read only the matching heading; this is relocated active policy, not a second AGENTS authority.",
+    "docs/operations/luna/checkpoint/skills.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/pve.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/economy.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/q02.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/sect_map.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/q04.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/mining-forge-supplement.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/uiux.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/art.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/q06.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence.",
+    "docs/operations/luna/checkpoint/vfx.md": "Active scoped extension of CURRENT_CHECKPOINT; inspect only affected paragraphs, latest owner decision and exact source/evidence."
   },
   "execution_documents": [
     "README.md",
@@ -983,6 +1012,66 @@
         "adoption": "metadata-first progressive disclosure; no vendor implementation"
       }
     ],
-    "rollback": "Non-force revert this scoped harness commit after verifying current HEAD and overlapping edits. No runtime/Save changes. Update registry and actual specialist path in same reviewed commit."
+    "rollback": "Non-force revert this scoped harness commit after verifying current HEAD and overlapping edits. No runtime/Save changes. Update registry and actual specialist path in same reviewed commit.",
+    "support_only": [
+      {
+        "name": "tmb-character-studio",
+        "path": ".agents/skills/tmb-character-studio/SKILL.md",
+        "reason": "Legacy technical reference; current P3 Art Bible and owner no-rig/character freeze govern; load only if applicable and authorized."
+      },
+      {
+        "name": "tmb-luna-delivery",
+        "path": ".agents/skills/tmb-luna-delivery/SKILL.md",
+        "reason": "Existing delivery reference; Luna Final and Director are active routing, not parallel agent."
+      },
+      {
+        "name": "tmb-luna-v2-engineering",
+        "path": ".agents/skills/tmb-luna-v2-engineering/SKILL.md",
+        "reason": "Existing tooling reference; reuse inspect/benchmark tools, no second coordinator."
+      }
+    ],
+    "scoped_policy": "docs/operations/luna/AGENTS_SCOPED_POLICY.md",
+    "vfx_policy": ".agents/skills/tmb-vfx-art-director/references/VFX_SKILL_POLICY.md"
+  },
+  "checkpoint_sections": {
+    "skills": [
+      "docs/operations/luna/checkpoint/skills.md"
+    ],
+    "pve": [
+      "docs/operations/luna/checkpoint/pve.md"
+    ],
+    "economy": [
+      "docs/operations/luna/checkpoint/economy.md",
+      "docs/operations/luna/checkpoint/q02.md"
+    ],
+    "sect_map": [
+      "docs/operations/luna/checkpoint/sect_map.md",
+      "docs/operations/luna/checkpoint/q04.md",
+      "docs/operations/luna/checkpoint/mining-forge-supplement.md"
+    ],
+    "uiux": [
+      "docs/operations/luna/checkpoint/uiux.md",
+      "docs/operations/luna/checkpoint/q04.md"
+    ],
+    "art": [
+      "docs/operations/luna/checkpoint/art.md",
+      "docs/operations/luna/checkpoint/q06.md"
+    ],
+    "vfx": [
+      "docs/operations/luna/checkpoint/vfx.md",
+      "docs/operations/luna/checkpoint/q06.md"
+    ],
+    "buildings": [
+      "docs/operations/luna/checkpoint/q02.md"
+    ],
+    "resources": [
+      "docs/operations/luna/checkpoint/q02.md"
+    ],
+    "professions": [
+      "docs/operations/luna/checkpoint/q02.md"
+    ],
+    "progression": [
+      "docs/operations/luna/checkpoint/q02.md"
+    ]
   }
 }
