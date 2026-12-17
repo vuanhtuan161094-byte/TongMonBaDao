@@ -1,6 +1,12 @@
 name: Game production toolchain - on demand
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'tools/luna/tmb_skill_router.cjs'
+      - '.github/workflows/game-production-toolchain.yml'
 permissions:
   contents: read
 concurrency:
@@ -10,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -29,3 +36,81 @@ jobs:
           path: ${{ runner.temp }}/game-toolchain-evidence
           retention-days: 3
           if-no-files-found: warn
+
+  harness-cli:
+    # Harness-only verification; no Godot import, source art download or toolchain install.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /AGENTS.md
+            /CURRENT_CHECKPOINT.md
+            /NEXT_CHAT_HANDOFF.md
+            /.agents/skills/
+            /docs/operations/luna/
+            /tools/luna/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact HEAD and committed router syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch -C "$GITHUB_REF_NAME" "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --abbrev-ref HEAD)" = "$GITHUB_REF_NAME"
+          node --version
+          git rev-parse HEAD
+          node --check tools/luna/tmb_skill_router.cjs
+      - name: Route and recover on actual sparse Git checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          R=tools/luna/tmb_skill_router.cjs
+          node "$R" --expected-head "$GITHUB_SHA" --self-test
+          node "$R" --expected-head "$GITHUB_SHA" --domain vfx --recover > "$RUNNER_TEMP/recovery.json"
+          node "$R" --expected-head "$GITHUB_SHA" --slice docs/operations/luna/checkpoint/vfx.md --offset 0 --length 2000 > "$RUNNER_TEMP/slice.json"
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+          const read=name=>JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+name,'utf8'));
+          const packet=read('recovery.json'),slice=read('slice.json'),head=process.env.GITHUB_SHA;
+          assert.equal(packet.head,head);
+          assert.equal(packet.domain,'vfx');
+          assert(packet.skills.includes('.agents/skills/tmb-vfx-art-director/SKILL.md'));
+          assert(packet.detail_paths.includes('docs/operations/luna/checkpoint/vfx.md'));
+          assert(JSON.stringify(packet).length<=12000);
+          assert.equal(slice.head,head);
+          const exact=cp.execFileSync('git',['show',head+':'+slice.path],{encoding:'utf8'});
+          assert.equal(slice.text,exact.slice(slice.offset,slice.next_offset??exact.length));
+          assert.equal(slice.blob,cp.execFileSync('git',['rev-parse',head+':'+slice.path],{encoding:'utf8'}).trim());
+          console.log(JSON.stringify({head,recovery_chars:JSON.stringify(packet).length,scope:slice.path,slice_chars:slice.text.length,blob:slice.blob,exact_slice:true}));
+          NODE
+          if node "$R" --expected-head 0000000000000000000000000000000000000000 --discover-list; then
+            echo "ERROR: stale HEAD accepted"; exit 1
+          fi
+          if node "$R" --expected-head "$GITHUB_SHA" --slice ../secrets --offset 0 --length 10; then
+            echo "ERROR: unregistered path accepted"; exit 1
+          fi
+      - name: Public skill discovery (real read-only GitHub API)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --discover debug > "$RUNNER_TEMP/discovery.json" || { cat "$RUNNER_TEMP/discovery.json"; exit 1; }
+          cat "$RUNNER_TEMP/discovery.json"
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const x=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/discovery.json','utf8'));
+          assert.equal(x.public_query,'systematic debugging agent skills');
+          assert.equal(x.private_task_transmitted,false);
+          assert.equal(x.installed,false);
+          assert.equal(x.registry_changed,false);
+          assert(x.candidates.some(c=>c.state==='REVIEW_REQUIRED'&&/^[a-f0-9]{40}$/.test(c.revision)&&/^[a-f0-9]{40}$/.test(c.skill_blob)));
+          console.log('LIVE_DISCOVERY_REVIEW_CANDIDATE_PASS');
+          NODE
