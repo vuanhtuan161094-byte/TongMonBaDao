@@ -26,7 +26,7 @@
       "map_id": "monster_map_r02_linh_vu_son",
       "route_id": "hunt_r02",
       "name": "Linh Vụ Sơn",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "mountain",
       "tall": [
         "BP_pine",
@@ -54,7 +54,7 @@
         "BG_slate",
         "BG_moss_rock",
         "BG_mountain_soil",
-        "BG_mountain_path"
+        "BG_slate"
       ],
       "fringe": "BG_mountain_soil",
       "biome_hazard": "none"
@@ -64,7 +64,7 @@
       "map_id": "monster_map_r03_bich_thuy_dam",
       "route_id": "hunt_r03",
       "name": "Bích Thủy Đàm",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "basin",
       "tall": [
         "BP_willow",
@@ -88,17 +88,17 @@
         "BG_shallow_water",
         "BG_mountain_path",
         "BG_deep_water",
-        "BG_wet_paving",
         "BG_moss_rock",
+        "BG_wet_paving",
         "BG_wet_paving"
       ],
       "fringe": "BG_mountain_soil",
       "biome_hazard": "basin",
       "hazard_pool": [
-        18,
-        62,
-        35,
-        27
+        -3,
+        48,
+        19,
+        37
       ],
       "waterfall_at_shore": true
     },
@@ -107,7 +107,7 @@
       "map_id": "monster_map_r04_hac_thach_co_dong",
       "route_id": "hunt_r04",
       "name": "Hắc Thạch Cổ Động",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "ravine",
       "tall": [
         "BP_cliff",
@@ -130,12 +130,12 @@
       "required_theme_art": "cave entrance and dark cliff wall",
       "ground": "BG_slate",
       "ground_layers": [
-        "BG_moss_rock",
-        "BG_mountain_path",
         "BG_obsidian",
-        "BG_basalt",
+        "BG_mountain_path",
+        "BG_moss_rock",
         "BG_slate",
-        "BG_mountain_path"
+        "BG_obsidian",
+        "BG_mountain_soil"
       ],
       "fringe": "BG_slate",
       "biome_hazard": "none"
@@ -145,7 +145,7 @@
       "map_id": "monster_map_r05_xich_diem_coc",
       "route_id": "hunt_r05",
       "name": "Xích Diễm Cốc",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "ravine",
       "tall": [
         "BP_basalt_spire",
@@ -172,16 +172,16 @@
         "BG_ash",
         "BG_lava",
         "BG_obsidian",
-        "BG_basalt",
-        "BG_ash"
+        "BG_ash",
+        "BG_cracked_earth"
       ],
       "fringe": "BG_basalt",
       "biome_hazard": "ravine",
       "hazard_pool": [
-        20,
-        105,
-        31,
-        75
+        -4,
+        130,
+        23,
+        44
       ]
     },
     {
@@ -189,7 +189,7 @@
       "map_id": "monster_map_r06_u_minh_hoang_nguyen",
       "route_id": "hunt_r06",
       "name": "U Minh Hoang Nguyên",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "waste",
       "tall": [
         "BP_dead_tree",
@@ -214,9 +214,9 @@
         "BG_ash",
         "BG_cracked_earth",
         "BG_slate",
-        "BG_waste",
         "BG_cracked_earth",
-        "BG_cracked_earth"
+        "BG_waste",
+        "BG_ash"
       ],
       "fringe": "BG_waste",
       "biome_hazard": "none"
@@ -226,18 +226,17 @@
       "map_id": "monster_map_r07_huyet_linh_uyen",
       "route_id": "hunt_r07",
       "name": "Huyết Linh Uyên",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "basin",
       "tall": [
         "BP_obsidian_cluster",
-        "BP_volcanic_cliff",
         "BP_burnt_tree",
         "BP_dead_tree"
       ],
       "low": [
-        "BP_lava_rock",
         "BP_thorn",
-        "BP_rubble"
+        "BP_rubble",
+        "BP_thorn"
       ],
       "landmarks": [
         "BP_ribs",
@@ -249,20 +248,20 @@
       "required_theme_art": "blood chasm, red mineral and dark water",
       "ground": "BG_obsidian",
       "ground_layers": [
-        "BG_obsidian",
+        "BG_deep_water",
         "BG_cracked_earth",
         "BG_deep_water",
-        "BG_basalt",
-        "BG_slate",
-        "BG_cracked_earth"
+        "BG_ash",
+        "BG_obsidian",
+        "BG_slate"
       ],
       "fringe": "BG_obsidian",
       "biome_hazard": "basin",
       "hazard_pool": [
-        162,
-        74,
-        31,
-        58
+        195,
+        64,
+        22,
+        29
       ]
     },
     {
@@ -270,7 +269,7 @@
       "map_id": "monster_map_r08_hu_phong_vuc",
       "route_id": "hunt_r08",
       "name": "Hư Phong Vực",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "wind",
       "tall": [
         "BP_twisted_pine",
@@ -297,7 +296,7 @@
         "BG_moss_rock",
         "BG_waste",
         "BG_mountain_soil",
-        "BG_mountain_path"
+        "BG_slate"
       ],
       "fringe": "BG_mountain_soil",
       "biome_hazard": "none"
@@ -307,12 +306,11 @@
       "map_id": "monster_map_r09_van_yeu_thanh",
       "route_id": "hunt_r09",
       "name": "Vạn Yêu Thành",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "court",
       "tall": [
         "BP_dead_tree",
-        "BP_eroded_rock",
-        "BP_broken_monument"
+        "BP_eroded_rock"
       ],
       "low": [
         "BP_rubble",
@@ -329,25 +327,26 @@
       "paving": 0.66,
       "grade": "bcb6a8",
       "required_theme_art": "ruined city walls and gates",
-      "ground": "BG_city_paving",
+      "ground": "BG_courtyard",
       "ground_layers": [
-        "BG_slate",
-        "BG_courtyard",
-        "BG_cracked_earth",
+        "BG_city_paving",
         "BG_city_paving",
         "BG_slate",
-        "BG_courtyard"
+        "BG_cracked_earth",
+        "BG_moss_rock",
+        "BG_city_paving"
       ],
-      "fringe": "BG_city_paving",
+      "fringe": "BG_courtyard",
       "biome_hazard": "none",
-      "architecture_ruins": true
+      "architecture_ruins": true,
+      "city_frontage": true
     },
     {
       "realm": 10,
       "map_id": "monster_map_r10_thien_kiep_hoang_dia",
       "route_id": "hunt_r10",
       "name": "Thiên Kiếp Hoang Địa",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "waste",
       "tall": [
         "BP_basalt_spire",
@@ -370,12 +369,12 @@
       "required_theme_art": "lightning-scarred earth and ruined pillars",
       "ground": "BG_cracked_earth",
       "ground_layers": [
-        "BG_basalt",
+        "BG_waste",
         "BG_ash",
         "BG_slate",
-        "BG_waste",
-        "BG_cracked_earth",
-        "BG_ash"
+        "BG_basalt",
+        "BG_ash",
+        "BG_waste"
       ],
       "fringe": "BG_cracked_earth",
       "biome_hazard": "none"
@@ -385,7 +384,7 @@
       "map_id": "monster_map_r11_tien_linh_son",
       "route_id": "hunt_r11",
       "name": "Tiên Linh Sơn",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "mountain",
       "tall": [
         "BP_spirit_tree",
@@ -406,16 +405,16 @@
       "paving": 0.12,
       "grade": "c4d5c4",
       "required_theme_art": "immortal mountain flora and cloud terraces",
-      "ground": "BG_spirit_meadow",
+      "ground": "BG_mountain_soil",
       "ground_layers": [
+        "BG_spirit_meadow",
+        "BG_mountain_path",
         "BG_moss_rock",
         "BG_jade",
-        "BG_mountain_soil",
-        "BG_jade",
-        "BG_spirit_meadow",
-        "BG_mountain_path"
+        "BG_moss_rock",
+        "BG_jade"
       ],
-      "fringe": "BG_spirit_meadow",
+      "fringe": "BG_mountain_soil",
       "biome_hazard": "none"
     },
     {
@@ -423,7 +422,7 @@
       "map_id": "monster_map_r12_dia_tien_co_dien",
       "route_id": "hunt_r12",
       "name": "Địa Tiên Cổ Điện",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "court",
       "tall": [
         "BP_spirit_tree",
@@ -449,9 +448,9 @@
         "BG_marble",
         "BG_city_paving",
         "BG_jade",
-        "BG_slate",
-        "BG_courtyard",
-        "BG_city_paving"
+        "BG_wet_paving",
+        "BG_city_paving",
+        "BG_divine_paving"
       ],
       "fringe": "BG_courtyard",
       "biome_hazard": "none"
@@ -461,10 +460,9 @@
       "map_id": "monster_map_r13_thien_vu_dai",
       "route_id": "hunt_r13",
       "name": "Thiên Vũ Đài",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "wind",
       "tall": [
-        "BP_floating_island",
         "BP_spirit_tree",
         "BP_jade_mountain"
       ],
@@ -475,7 +473,8 @@
       ],
       "landmarks": [
         "BP_immortal_pavilion",
-        "BP_celestial_stairs"
+        "BP_celestial_stairs",
+        "BP_floating_island"
       ],
       "cover": 0.45,
       "paving": 0.55,
@@ -483,9 +482,9 @@
       "required_theme_art": "sky terrace and cloud-edge architecture",
       "ground": "BG_marble",
       "ground_layers": [
-        "BG_spirit_meadow",
         "BG_jade",
-        "BG_slate",
+        "BG_city_paving",
+        "BG_spirit_meadow",
         "BG_astral",
         "BG_marble",
         "BG_divine_paving"
@@ -498,7 +497,7 @@
       "map_id": "monster_map_r14_huyen_bang_thien_ho",
       "route_id": "hunt_r14",
       "name": "Huyền Băng Thiên Hồ",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "basin",
       "tall": [
         "BP_snow_pine",
@@ -524,16 +523,16 @@
         "BG_snow_rock",
         "BG_ice",
         "BG_snow_rock",
-        "BG_snow",
-        "BG_snow_rock"
+        "BG_snow_rock",
+        "BG_snow"
       ],
       "fringe": "BG_snow",
       "biome_hazard": "basin",
       "hazard_pool": [
-        32,
-        146,
-        44,
-        31
+        40,
+        195,
+        36,
+        23
       ]
     },
     {
@@ -541,7 +540,7 @@
       "map_id": "monster_map_r15_tien_tuy_hai",
       "route_id": "hunt_r15",
       "name": "Tiên Tủy Hải",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "basin",
       "tall": [
         "BP_willow",
@@ -561,22 +560,22 @@
       "paving": 0.12,
       "grade": "b2d3db",
       "required_theme_art": "ocean/coast and water materials",
-      "ground": "BG_spirit_meadow",
+      "ground": "BG_wet_paving",
       "ground_layers": [
         "BG_shallow_water",
-        "BG_courtyard",
+        "BG_mountain_path",
         "BG_deep_water",
-        "BG_wet_paving",
+        "BG_spirit_meadow",
         "BG_mountain_soil",
-        "BG_wet_paving"
+        "BG_jade"
       ],
       "fringe": "BG_wet_paving",
       "biome_hazard": "basin",
       "hazard_pool": [
-        156,
-        133,
-        44,
-        65
+        193,
+        140,
+        23,
+        54
       ],
       "waterfall_at_shore": true
     },
@@ -585,7 +584,7 @@
       "map_id": "monster_map_r16_kim_tien_cam_dia",
       "route_id": "hunt_r16",
       "name": "Kim Tiên Cấm Địa",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "court",
       "tall": [
         "BP_spirit_tree",
@@ -606,16 +605,16 @@
       "paving": 0.72,
       "grade": "d0c399",
       "required_theme_art": "golden forbidden-domain architecture",
-      "ground": "BG_jade",
+      "ground": "BG_courtyard",
       "ground_layers": [
+        "BG_jade",
+        "BG_city_paving",
         "BG_marble",
-        "BG_divine_paving",
-        "BG_courtyard",
         "BG_city_paving",
         "BG_jade",
         "BG_divine_paving"
       ],
-      "fringe": "BG_jade",
+      "fringe": "BG_courtyard",
       "biome_hazard": "none"
     },
     {
@@ -623,7 +622,7 @@
       "map_id": "monster_map_r17_thai_at_loi_tri",
       "route_id": "hunt_r17",
       "name": "Thái Ất Lôi Trì",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "basin",
       "tall": [
         "BP_obsidian_cluster",
@@ -655,10 +654,10 @@
       "fringe": "BG_slate",
       "biome_hazard": "basin",
       "hazard_pool": [
-        24,
-        97,
+        64,
+        -3,
         31,
-        36
+        21
       ]
     },
     {
@@ -666,7 +665,7 @@
       "map_id": "monster_map_r18_dai_la_cot_hai",
       "route_id": "hunt_r18",
       "name": "Đại La Cốt Hải",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "waste",
       "tall": [
         "BP_ribs",
@@ -690,11 +689,11 @@
       "required_theme_art": "bone terrain and skeletal landmarks",
       "ground": "BG_waste",
       "ground_layers": [
-        "BG_ash",
         "BG_cracked_earth",
+        "BG_ash",
         "BG_slate",
-        "BG_waste",
         "BG_obsidian",
+        "BG_waste",
         "BG_cracked_earth"
       ],
       "fringe": "BG_waste",
@@ -705,12 +704,12 @@
       "map_id": "monster_map_r19_van_tien_chien_truong",
       "route_id": "hunt_r19",
       "name": "Vạn Tiên Chiến Trường",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "waste",
       "tall": [
-        "BP_broken_monument",
         "BP_burnt_tree",
-        "BP_broken_monument"
+        "BP_dead_tree",
+        "BP_eroded_rock"
       ],
       "low": [
         "BP_rubble",
@@ -728,11 +727,11 @@
       "required_theme_art": "battlefield ruins and fallen weapons",
       "ground": "BG_cracked_earth",
       "ground_layers": [
-        "BG_ash",
-        "BG_city_paving",
         "BG_waste",
+        "BG_city_paving",
+        "BG_ash",
         "BG_slate",
-        "BG_cracked_earth",
+        "BG_courtyard",
         "BG_city_paving"
       ],
       "fringe": "BG_cracked_earth",
@@ -744,7 +743,7 @@
       "map_id": "monster_map_r20_tien_de_di_cung",
       "route_id": "hunt_r20",
       "name": "Tiên Đế Di Cung",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "court",
       "tall": [
         "BP_spirit_tree",
@@ -767,11 +766,11 @@
       "ground": "BG_marble",
       "ground_layers": [
         "BG_jade",
-        "BG_courtyard",
         "BG_city_paving",
-        "BG_slate",
+        "BG_courtyard",
+        "BG_wet_paving",
         "BG_marble",
-        "BG_courtyard"
+        "BG_divine_paving"
       ],
       "fringe": "BG_marble",
       "biome_hazard": "none",
@@ -782,12 +781,11 @@
       "map_id": "monster_map_r21_than_mach_son",
       "route_id": "hunt_r21",
       "name": "Thần Mạch Sơn",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "mountain",
       "tall": [
         "BP_jade_mountain",
         "BP_spirit_tree",
-        "BP_floating_island",
         "BP_divine_monolith"
       ],
       "low": [
@@ -797,7 +795,7 @@
       ],
       "landmarks": [
         "BP_divine_temple",
-        "BP_celestial_stairs"
+        "BP_floating_island"
       ],
       "cover": 0.65,
       "paving": 0.24,
@@ -820,12 +818,12 @@
       "map_id": "monster_map_r22_chan_than_co_thanh",
       "route_id": "hunt_r22",
       "name": "Chân Thần Cổ Thành",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "court",
       "tall": [
         "BP_divine_monolith",
         "BP_spirit_tree",
-        "BP_broken_monument"
+        "BP_jade_mountain"
       ],
       "low": [
         "BP_rubble",
@@ -841,29 +839,29 @@
       "paving": 0.78,
       "grade": "c8c6bc",
       "required_theme_art": "ancient divine city architecture",
-      "ground": "BG_divine_paving",
+      "ground": "BG_city_paving",
       "ground_layers": [
-        "BG_marble",
-        "BG_city_paving",
         "BG_courtyard",
+        "BG_city_paving",
+        "BG_marble",
         "BG_jade",
-        "BG_divine_paving",
-        "BG_courtyard"
+        "BG_moss_rock",
+        "BG_divine_paving"
       ],
-      "fringe": "BG_divine_paving",
+      "fringe": "BG_city_paving",
       "biome_hazard": "none",
-      "architecture_ruins": true
+      "architecture_ruins": true,
+      "city_frontage": true
     },
     {
       "realm": 23,
       "map_id": "monster_map_r23_tinh_ha_than_vuc",
       "route_id": "hunt_r23",
       "name": "Tinh Hà Thần Vực",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "wind",
       "tall": [
         "BP_astral_cluster",
-        "BP_floating_island",
         "BP_divine_monolith"
       ],
       "low": [
@@ -873,22 +871,23 @@
       ],
       "landmarks": [
         "BP_celestial_gate",
-        "BP_divine_temple"
+        "BP_divine_temple",
+        "BP_floating_island"
       ],
       "cover": 0.2,
       "paving": 0.36,
       "grade": "adb9da",
       "required_theme_art": "astral terrain and celestial landmarks",
-      "ground": "BG_astral",
+      "ground": "BG_obsidian",
       "ground_layers": [
-        "BG_obsidian",
+        "BG_astral",
         "BG_marble",
         "BG_jade",
         "BG_astral",
-        "BG_divine_paving",
-        "BG_marble"
+        "BG_obsidian",
+        "BG_divine_paving"
       ],
-      "fringe": "BG_astral",
+      "fringe": "BG_obsidian",
       "biome_hazard": "none"
     },
     {
@@ -896,7 +895,7 @@
       "map_id": "monster_map_r24_thien_quan_cam_uyen",
       "route_id": "hunt_r24",
       "name": "Thiên Quân Cấm Uyên",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "ravine",
       "tall": [
         "BP_volcanic_cliff",
@@ -919,11 +918,11 @@
       "required_theme_art": "deep abyss stone and cliff material",
       "ground": "BG_obsidian",
       "ground_layers": [
-        "BG_basalt",
         "BG_slate",
-        "BG_cracked_earth",
         "BG_ash",
-        "BG_obsidian",
+        "BG_basalt",
+        "BG_cracked_earth",
+        "BG_waste",
         "BG_slate"
       ],
       "fringe": "BG_obsidian",
@@ -934,13 +933,13 @@
       "map_id": "monster_map_r25_than_vuong_chien_dia",
       "route_id": "hunt_r25",
       "name": "Thần Vương Chiến Địa",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "waste",
       "tall": [
-        "BP_broken_monument",
         "BP_divine_monolith",
         "BP_burnt_tree",
-        "BP_broken_monument"
+        "BP_dead_tree",
+        "BP_eroded_rock"
       ],
       "low": [
         "BP_rubble",
@@ -955,16 +954,16 @@
       "paving": 0.37,
       "grade": "c8b5a4",
       "required_theme_art": "divine battlefield ruins",
-      "ground": "BG_cracked_earth",
+      "ground": "BG_waste",
       "ground_layers": [
+        "BG_cracked_earth",
+        "BG_city_paving",
         "BG_obsidian",
-        "BG_divine_paving",
         "BG_ash",
-        "BG_waste",
         "BG_slate",
         "BG_divine_paving"
       ],
-      "fringe": "BG_cracked_earth",
+      "fringe": "BG_waste",
       "biome_hazard": "none",
       "architecture_ruins": true
     },
@@ -973,11 +972,10 @@
       "map_id": "monster_map_r26_hon_nguyen_than_hai",
       "route_id": "hunt_r26",
       "name": "Hỗn Nguyên Thần Hải",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "basin",
       "tall": [
         "BP_water_rock",
-        "BP_floating_island",
         "BP_willow"
       ],
       "low": [
@@ -988,28 +986,29 @@
       ],
       "landmarks": [
         "BP_celestial_gate",
-        "BP_water_pavilion"
+        "BP_water_pavilion",
+        "BP_floating_island"
       ],
       "cover": 0.26,
       "paving": 0.16,
       "grade": "abc9d0",
       "required_theme_art": "primordial sea and shore",
-      "ground": "BG_jade",
+      "ground": "BG_marble",
       "ground_layers": [
         "BG_shallow_water",
-        "BG_jade",
-        "BG_deep_water",
-        "BG_marble",
         "BG_wet_paving",
-        "BG_jade"
+        "BG_deep_water",
+        "BG_jade",
+        "BG_wet_paving",
+        "BG_divine_paving"
       ],
-      "fringe": "BG_jade",
+      "fringe": "BG_marble",
       "biome_hazard": "basin",
       "hazard_pool": [
-        146,
-        38,
-        67,
-        37
+        125,
+        -6,
+        57,
+        25
       ],
       "waterfall_at_shore": true
     },
@@ -1018,12 +1017,12 @@
       "map_id": "monster_map_r27_than_de_co_mo",
       "route_id": "hunt_r27",
       "name": "Thần Đế Cổ Mộ",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "court",
       "tall": [
         "BP_divine_monolith",
         "BP_dead_tree",
-        "BP_broken_monument"
+        "BP_obsidian_cluster"
       ],
       "low": [
         "BP_rubble",
@@ -1039,28 +1038,28 @@
       "paving": 0.56,
       "grade": "aba6b3",
       "required_theme_art": "tomb halls and stone sarcophagi",
-      "ground": "BG_obsidian",
+      "ground": "BG_slate",
       "ground_layers": [
-        "BG_marble",
+        "BG_obsidian",
         "BG_city_paving",
         "BG_courtyard",
-        "BG_slate",
+        "BG_marble",
         "BG_obsidian",
         "BG_city_paving"
       ],
-      "fringe": "BG_obsidian",
+      "fringe": "BG_slate",
       "biome_hazard": "none",
-      "architecture_ruins": true
+      "architecture_ruins": true,
+      "city_frontage": true
     },
     {
       "realm": 28,
       "map_id": "monster_map_r28_vo_tuong_than_vuc",
       "route_id": "hunt_r28",
       "name": "Vô Tướng Thần Vực",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "wind",
       "tall": [
-        "BP_floating_island",
         "BP_astral_cluster",
         "BP_divine_monolith",
         "BP_jade_mountain"
@@ -1072,22 +1071,23 @@
       ],
       "landmarks": [
         "BP_celestial_gate",
-        "BP_celestial_stairs"
+        "BP_celestial_stairs",
+        "BP_floating_island"
       ],
       "cover": 0.16,
       "paving": 0.22,
       "grade": "b7b9c7",
       "required_theme_art": "formless domain and floating stone",
-      "ground": "BG_astral",
+      "ground": "BG_jade",
       "ground_layers": [
+        "BG_astral",
         "BG_marble",
-        "BG_jade",
         "BG_obsidian",
         "BG_spirit_meadow",
-        "BG_astral",
-        "BG_jade"
+        "BG_jade",
+        "BG_divine_paving"
       ],
-      "fringe": "BG_astral",
+      "fringe": "BG_jade",
       "biome_hazard": "none"
     },
     {
@@ -1095,7 +1095,7 @@
       "map_id": "monster_map_r29_hon_don_bien_hoang",
       "route_id": "hunt_r29",
       "name": "Hỗn Độn Biên Hoang",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "ravine",
       "tall": [
         "BP_volcanic_cliff",
@@ -1116,22 +1116,22 @@
       "paving": 0.09,
       "grade": "aea3a2",
       "required_theme_art": "chaotic frontier ground and fractured cliffs",
-      "ground": "BG_basalt",
+      "ground": "BG_ash",
       "ground_layers": [
-        "BG_obsidian",
+        "BG_lava",
         "BG_cracked_earth",
         "BG_lava",
+        "BG_basalt",
         "BG_waste",
-        "BG_ash",
-        "BG_cracked_earth"
+        "BG_obsidian"
       ],
-      "fringe": "BG_basalt",
+      "fringe": "BG_ash",
       "biome_hazard": "ravine",
       "hazard_pool": [
-        145,
-        165,
-        67,
-        27
+        195,
+        158,
+        23,
+        35
       ]
     },
     {
@@ -1139,12 +1139,11 @@
       "map_id": "monster_map_r30_sang_the_thien_khuyet",
       "route_id": "hunt_r30",
       "name": "Sáng Thế Thiên Khuyết",
-      "status": "biome_visual_repair_candidate_not_live",
+      "status": "biome_composition_candidate_not_live",
       "pattern": "court",
       "tall": [
         "BP_divine_monolith",
         "BP_spirit_tree",
-        "BP_floating_island",
         "BP_jade_mountain"
       ],
       "low": [
@@ -1162,16 +1161,16 @@
       "paving": 0.8,
       "grade": "d1c7c6",
       "required_theme_art": "creation-era celestial architecture",
-      "ground": "BG_divine_paving",
+      "ground": "BG_marble",
       "ground_layers": [
         "BG_jade",
-        "BG_marble",
+        "BG_city_paving",
         "BG_astral",
         "BG_courtyard",
-        "BG_divine_paving",
-        "BG_marble"
+        "BG_jade",
+        "BG_divine_paving"
       ],
-      "fringe": "BG_divine_paving",
+      "fringe": "BG_marble",
       "biome_hazard": "none"
     }
   ],

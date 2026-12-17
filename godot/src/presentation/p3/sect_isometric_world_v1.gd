@@ -666,6 +666,19 @@ func _pve_layer_ground_id(layer: int) -> String:
 func _pve_fringe_ground_id() -> String:
     return str(pve_realm_art_profile.get("fringe","G04"))
 
+func _pve_material_uvs(id: String, cell: Vector2i) -> PackedVector2Array:
+    if pve_realm_art_profile.is_empty():
+        return master_meadow_uvs(cell)
+    # Each periodic material has its own stable repeat scale and phase.
+    # Do not rotate authored isometric raster art or sample outside its rect.
+    var seed: int=posmod(id.hash(),997)
+    var period:=8+seed%5
+    if id=="BG_city_paving" or id=="BG_wet_paving" or id=="BG_divine_paving":
+        period=8
+    var uv0:=Vector2(posmod(cell.x+seed,period),posmod(cell.y+int(seed/7),period))/float(period)
+    var step_uv:=1.0/float(period)
+    return PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])
+
 func _pve_atlas_uvs(id: String, coordinates: PackedVector2Array) -> PackedVector2Array:
     if not pve_world_atlas_entries.has(id):
         return coordinates
@@ -1415,11 +1428,39 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             anchors.assign([Vector2(8,30),Vector2(40,10),Vector2(79,12),Vector2(113,9),Vector2(153,48),Vector2(184,49),Vector2(9,96),Vector2(39,96),Vector2(79,96),Vector2(115,98),Vector2(151,97),Vector2(184,96),Vector2(10,145),Vector2(78,184),Vector2(114,145),Vector2(151,184),Vector2(185,145)])
         _:
             anchors.assign([Vector2(12,11),Vector2(77,11),Vector2(151,12),Vector2(40,48),Vector2(115,48),Vector2(185,48),Vector2(10,96),Vector2(78,96),Vector2(151,96),Vector2(40,145),Vector2(115,145),Vector2(185,145),Vector2(40,184),Vector2(114,184),Vector2(185,184)])
+    # City frontage: gate and flanking straight walls share the same isometric
+    # axis and uniform art scale. Only choose sites with safe buffers along
+    # the entire visible row; these are presentation ruins, never collision.
+    var frontage_cells: Array[Vector2i]=[]
+    if bool(pve_realm_art_profile.get("city_frontage",false)):
+        var fronts: Array[Vector2i]=[Vector2i(5,48),Vector2i(5,130),Vector2i(185,48),Vector2i(185,130),Vector2i(48,5),Vector2i(130,5),Vector2i(48,185),Vector2i(130,185)]
+        for n in range(fronts.size()):
+            var gate_cell: Vector2i=fronts[(n+realm)%fronts.size()]
+            var axis_cell:=Vector2i(0,1) if gate_cell.x<10 or gate_cell.x>180 else Vector2i(1,0)
+            var safe_front:=true
+            for step in range(-10,11):
+                var tile:=gate_cell+axis_cell*step
+                if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(tile) or _pve_visual_camp_distance(Vector2(tile))<14.0 or _pve_visual_trail_distance(Vector2(tile))<3.1:
+                    safe_front=false
+                    break
+            if not safe_front:
+                continue
+            var gate_id: String="BP_city_gate_se" if axis_cell.y==1 else "BP_city_gate_sw"
+            var wall_id: String="BP_wall_ne_sw" if axis_cell.y==1 else "BP_wall_nw_se"
+            for step in [-9,0,9]:
+                var tile:=gate_cell+axis_cell*int(step)
+                occupied[tile]=true
+                frontage_cells.append(tile)
+                result.append({"id":gate_id if step==0 else wall_id,"cell":tile,"height":330.0 if step==0 else 298.5,"scale":1.0})
+            break
     # Curated landmark pockets. Test the actual mirrored cell, not the old
     # unmirrored anchor, and keep scenery from hiding the landmark silhouette.
     var landmark_cells: Array[Vector2i]=[]
+    landmark_cells.assign(frontage_cells)
     var sites: Array[Vector2i]=[Vector2i(39,48),Vector2i(113,96),Vector2i(151,145),Vector2i(78,184),Vector2i(10,49),Vector2i(185,96),Vector2i(96,10)]
     for j in range(landmarks.size()):
+        if not frontage_cells.is_empty() and str(landmarks[j]).begins_with("BP_city_gate_"):
+            continue
         for n in range(sites.size()):
             var at: Vector2i=sites[(j+n)%sites.size()]
             if realm%2==1:
@@ -1427,6 +1468,13 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             if realm%3==0:
                 at.y=GRID.y-1-at.y
             if occupied.has(at) or _pve_visual_camp_distance(Vector2(at))<16.0 or _pve_visual_trail_distance(Vector2(at))<4.0 or _pve_biome_pool_alpha(Vector2(at))>0.15:
+                continue
+            var too_close:=false
+            for existing in landmark_cells:
+                if Vector2(existing).distance_to(Vector2(at))<11.0:
+                    too_close=true
+                    break
+            if too_close:
                 continue
             var id:=str(landmarks[j])
             var h:=330.0 if id.contains("gate") or id.contains("temple") or id.contains("pavilion") else 205.0
@@ -1449,7 +1497,7 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             break
     # Ruins retain authored diagonal directions, but no unverified modular
     # sockets: two separated wall fragments flank one landmark pocket.
-    if bool(pve_realm_art_profile.get("architecture_ruins",false)) and not landmark_cells.is_empty():
+    if bool(pve_realm_art_profile.get("architecture_ruins",false)) and not landmark_cells.is_empty() and frontage_cells.is_empty():
         var centre: Vector2i=landmark_cells[0]
         var offsets: Array[Vector2i]=[Vector2i(-5,3),Vector2i(4,-5)]
         for j in range(offsets.size()):
@@ -1467,8 +1515,10 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             center.y=float(GRID.y-1)-center.y
         var phase:=posmod(realm*7919+k*1543,997)
         center+=Vector2(float(phase%7-3),float(int(phase/7)%7-3))
-        var count:=15+phase%24 if pattern in ["mountain","court","ravine"] else 10+phase%21
-        var radii:=Vector2(9.0+float(phase%15),5.0+float(phase%12))
+        var count:=27+phase%29 if pattern in ["mountain","ravine"] else 20+phase%25
+        if pattern=="waste":
+            count=15+phase%20
+        var radii:=Vector2(12.0+float(phase%15),7.0+float(phase%13))
         if pattern=="wind":
             radii=Vector2(17.0,5.5)
         for i in range(count):
@@ -1479,7 +1529,7 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
             var at:=Vector2i((center+delta).round())
             if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at) or occupied.has(at) or _pve_visual_trail_distance(Vector2(at))<3.1:
                 continue
-            var small:=i%3==2
+            var small:=i%5<2
             if small:
                 if not _pve_visual_low_prop_safe(Vector2(at)):
                     continue
@@ -1498,7 +1548,7 @@ func _pve_realm_candidate_scenery() -> Array[Dictionary]:
                 continue
             if id in ["BP_lotus","BP_reed","BP_coral"] and water<0.20:
                 continue
-            var height:=42.0+float(seed%55) if small else 160.0+float(seed%145)
+            var height:=42.0+float(seed%65) if small else 195.0+float(seed%150)
             if not small and (id.contains("wall_") or id.contains("rock") or id.contains("cluster")):
                 height=100.0+float(seed%50)
             occupied[at]=true
@@ -1603,7 +1653,7 @@ func _pve_polish_fringe() -> ArrayMesh:
                     tint=Color(0.83,0.87,0.89).lerp(Color(0.98,0.98,0.94),depth)
                 vertices.append(project(at))
                 colors.append(Color(tint.r,tint.g,tint.b,alpha))
-            uvs.append_array(_pve_atlas_uvs(_pve_fringe_ground_id(),master_meadow_uvs(cell)))
+            uvs.append_array(_pve_atlas_uvs(_pve_fringe_ground_id(),_pve_material_uvs(_pve_fringe_ground_id(),cell)))
             indices.append_array(PackedInt32Array([base,base+1,base+2,base,base+2,base+3]))
     var arrays: Array=[]
     arrays.resize(Mesh.ARRAY_MAX)
@@ -2616,7 +2666,10 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
                 # mutable CanvasItem repeat state, no clamping to edge color.
                 var uv0 := Vector2(posmod(ix,PVE_STONE_TILE_CELLS),posmod(iy,PVE_STONE_TILE_CELLS))/float(PVE_STONE_TILE_CELLS)
                 var step_uv := 1.0/float(PVE_STONE_TILE_CELLS)
-                uvs.append_array(_pve_atlas_uvs(_pve_base_ground_id(),PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])))
+                var base_uvs:=PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])
+                if not pve_realm_art_profile.is_empty():
+                    base_uvs=_pve_material_uvs(_pve_base_ground_id(),cell)
+                uvs.append_array(_pve_atlas_uvs(_pve_base_ground_id(),base_uvs))
             else:
                 for corner in [Vector2(0,-HALF_H),Vector2(HALF_W,0),Vector2(0,HALF_H),Vector2(-HALF_W,0)]:
                     var point: Vector2 = center+corner-texture_center
@@ -2708,14 +2761,34 @@ func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
         paving=maxf(paving,grass*float(pve_realm_art_profile.get("paving",0.0)))
     var weights:=PackedFloat32Array([grass,paving,grass*forest*0.57,grass*forest*smoothstep(0.36,0.83,woodland)*0.84,grass*forest*(1.0-woodland)*0.52,grass*(1.0-grass)*0.85])
     if not pve_realm_art_profile.is_empty():
+        var realm:=float(pve_realm_art_profile["realm"])
+        var pattern:=str(pve_realm_art_profile["pattern"])
+        var axis:=point.rotated(realm*0.71)
+        var major:=0.5+0.5*sin(axis.x*0.041+1.4*sin(axis.y*0.047))
+        var minor:=0.5+0.5*cos(axis.y*0.069+0.8*sin(axis.x*0.064))
+        var patch:=smoothstep(0.22,0.82,major)
+        var detail:=smoothstep(0.37,0.87,minor)
+        var camp:=1.0-smoothstep(8.0,15.0,_pve_visual_camp_distance(point))
+        var trail:=1.0-smoothstep(1.0,3.5,_pve_visual_trail_distance(point)+0.30*sin(point.x*0.31+point.y*0.22))
+        var cover:=float(pve_realm_art_profile.get("cover",0.5))
+        var ground_cover:=lerpf(0.42,0.90,cover)*(1.0-camp*0.60)*(1.0-trail*0.80)
+        var paved:=trail*(0.62 if pattern in ["mountain","basin","court"] else 0.38)
+        # Courts are separate material precincts, not medallions over every trail.
+        var court:=0.0
+        if pattern=="court":
+            var local:=point-_pve_visual_camp_center(point)
+            var rectangular:=maxf(absf(local.x)/12.0,absf(local.y)/9.0)
+            court=(1.0-smoothstep(0.70,1.10,rectangular))*smoothstep(0.24,0.80,major)
+            paved=maxf(paved,court*0.68)
+        weights=PackedFloat32Array([patch*ground_cover,paved,(1.0-patch)*detail*ground_cover,detail*patch*ground_cover*0.66,(1.0-detail)*ground_cover*0.53,court*0.70 if pattern=="court" else ground_cover*0.20*minor])
         var hazard_kind:=str(pve_realm_art_profile.get("biome_hazard","none"))
         if hazard_kind!="none":
-            # Art-only peripheral pools/chasm. Keep existing trails and camps dry.
             var pool:=_pve_biome_pool_alpha(point)
+            var shoreline:=smoothstep(0.015,0.17,pool)*(1.0-smoothstep(0.26,0.52,pool))
             weights[0]=pool
-            weights[2]=pool*pool*0.85
+            weights[2]=smoothstep(0.48,0.92,pool)*0.95
             weights[3]*=1.0-pool
-            weights[4]*=1.0-pool
+            weights[4]=maxf(weights[4]*(1.0-pool),shoreline*0.70)
             weights[5]*=1.0-pool
             weights[1]*=1.0-pool
     pve_world_atlas_mask_cache[key]=weights
@@ -2758,7 +2831,7 @@ func _pve_painterly_edge_mesh(chunk_id: Vector2i,layer: int=0) -> ArrayMesh:
                 colors.append(Color(tint.r*grade.r,tint.g*grade.g,tint.b*grade.b,weights[i]) if not path_layer else Color(grade.r,grade.g,grade.b,weights[i]))
             # Original authored tile has periodic boundaries. Use the
             # existing cell-global material UVs, not a screenshot backdrop.
-            uvs.append_array(_pve_atlas_uvs(_pve_layer_ground_id(layer),master_meadow_uvs(cell)))
+            uvs.append_array(_pve_atlas_uvs(_pve_layer_ground_id(layer),_pve_material_uvs(_pve_layer_ground_id(layer),cell)))
             indices.append_array(PackedInt32Array([base,base+1,base+2,base,base+2,base+3]))
     if not vertices.is_empty():
         var arrays := []
