@@ -26,7 +26,7 @@
       "map_id": "monster_map_r02_linh_vu_son",
       "route_id": "hunt_r02",
       "name": "Linh Vụ Sơn",
-      "status": "finite_route_art_binding_candidate",
+      "status": "golden_art_candidate",
       "pattern": "mountain",
       "tall": [
         "BP_pine",
@@ -45,7 +45,7 @@
       ],
       "cover": 0.75,
       "paving": 0.1,
-      "grade": "b0c8bf",
+      "grade": "c1c9b3",
       "required_theme_art": "misty mountain rock and cloud source",
       "ground": "BG_mountain_soil",
       "ground_layers": [
@@ -57,14 +57,172 @@
         "BG_slate"
       ],
       "fringe": "BG_mountain_soil",
-      "biome_hazard": "none"
+      "biome_hazard": "none",
+      "golden_art": true,
+      "golden_masses": [
+        [
+          16,
+          18,
+          12,
+          9,
+          21,
+          "BP_pine",
+          "BP_fern",
+          188
+        ],
+        [
+          36,
+          29,
+          13,
+          11,
+          26,
+          "BP_pine",
+          "BP_alpine",
+          204
+        ],
+        [
+          63,
+          12,
+          15,
+          7,
+          13,
+          "BP_cliff",
+          "BP_ledge",
+          225
+        ],
+        [
+          81,
+          32,
+          14,
+          12,
+          25,
+          "BP_pine_cluster",
+          "BP_fern",
+          185
+        ],
+        [
+          115,
+          13,
+          15,
+          8,
+          20,
+          "BP_pine",
+          "BP_alpine",
+          197
+        ],
+        [
+          151,
+          33,
+          13,
+          16,
+          27,
+          "BP_pine",
+          "BP_fern",
+          206
+        ],
+        [
+          180,
+          64,
+          8,
+          19,
+          18,
+          "BP_cliff",
+          "BP_ledge",
+          220
+        ],
+        [
+          13,
+          111,
+          8,
+          20,
+          19,
+          "BP_twisted_pine",
+          "BP_alpine",
+          172
+        ],
+        [
+          57,
+          111,
+          12,
+          18,
+          24,
+          "BP_pine",
+          "BP_fern",
+          192
+        ],
+        [
+          126,
+          78,
+          16,
+          9,
+          25,
+          "BP_pine_cluster",
+          "BP_alpine",
+          174
+        ],
+        [
+          146,
+          143,
+          13,
+          12,
+          22,
+          "BP_pine",
+          "BP_fern",
+          193
+        ],
+        [
+          28,
+          170,
+          16,
+          12,
+          20,
+          "BP_pine",
+          "BP_ledge",
+          200
+        ],
+        [
+          101,
+          178,
+          21,
+          8,
+          17,
+          "BP_cliff",
+          "BP_alpine",
+          208
+        ],
+        [
+          175,
+          179,
+          9,
+          12,
+          19,
+          "BP_pine",
+          "BP_fern",
+          188
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_mountain_gate",
+          70,
+          113,
+          290
+        ],
+        [
+          "BP_scholar_rock",
+          151,
+          49,
+          205
+        ]
+      ],
+      "golden_art_direction": "Muted moss and earth, asymmetrical pine groves and one mountain pass gate."
     },
     {
       "realm": 3,
       "map_id": "monster_map_r03_bich_thuy_dam",
       "route_id": "hunt_r03",
       "name": "Bích Thủy Đàm",
-      "status": "finite_route_art_binding_candidate",
+      "status": "golden_art_candidate",
       "pattern": "basin",
       "tall": [
         "BP_willow",
@@ -81,7 +239,7 @@
       ],
       "cover": 0.76,
       "paving": 0.08,
-      "grade": "a7c9bb",
+      "grade": "a9c7b9",
       "required_theme_art": "water surface, banks and aquatic vegetation",
       "ground": "BG_mountain_soil",
       "ground_layers": [
@@ -90,17 +248,151 @@
         "BG_deep_water",
         "BG_moss_rock",
         "BG_wet_paving",
-        "BG_wet_paving"
+        "BG_mountain_soil"
       ],
       "fringe": "BG_mountain_soil",
       "biome_hazard": "basin",
       "hazard_pool": [
-        -3,
-        48,
-        19,
-        37
+        -4,
+        82,
+        28,
+        49
       ],
-      "waterfall_at_shore": true
+      "waterfall_at_shore": true,
+      "golden_art": true,
+      "golden_masses": [
+        [
+          13,
+          17,
+          10,
+          12,
+          20,
+          "BP_willow",
+          "BP_reed",
+          194
+        ],
+        [
+          40,
+          12,
+          14,
+          7,
+          17,
+          "BP_willow",
+          "BP_shore_ledge",
+          178
+        ],
+        [
+          24,
+          53,
+          8,
+          15,
+          15,
+          "BP_water_rock",
+          "BP_shore_ledge",
+          125
+        ],
+        [
+          19,
+          108,
+          8,
+          12,
+          18,
+          "BP_water_rock",
+          "BP_reed",
+          117
+        ],
+        [
+          16,
+          146,
+          8,
+          13,
+          15,
+          "BP_willow",
+          "BP_reed",
+          184
+        ],
+        [
+          52,
+          175,
+          18,
+          8,
+          20,
+          "BP_willow",
+          "BP_shore_ledge",
+          184
+        ],
+        [
+          68,
+          122,
+          9,
+          9,
+          13,
+          "BP_willow",
+          "BP_shore_ledge",
+          173
+        ],
+        [
+          123,
+          76,
+          11,
+          10,
+          18,
+          "BP_willow",
+          "BP_shore_ledge",
+          192
+        ],
+        [
+          148,
+          15,
+          16,
+          9,
+          18,
+          "BP_willow",
+          "BP_shore_ledge",
+          187
+        ],
+        [
+          180,
+          55,
+          9,
+          17,
+          20,
+          "BP_willow",
+          "BP_shore_ledge",
+          193
+        ],
+        [
+          158,
+          145,
+          12,
+          12,
+          17,
+          "BP_willow",
+          "BP_shore_ledge",
+          178
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_water_pavilion",
+          71,
+          115,
+          255
+        ],
+        [
+          "BP_waterfall",
+          8,
+          85,
+          235
+        ],
+        [
+          "BP_water_lantern",
+          62,
+          119,
+          73
+        ]
+      ],
+      "golden_art_direction": "One off-map-connected lake; quiet bank, sparse willows and one pavilion."
     },
     {
       "realm": 4,
@@ -145,7 +437,7 @@
       "map_id": "monster_map_r05_xich_diem_coc",
       "route_id": "hunt_r05",
       "name": "Xích Diễm Cốc",
-      "status": "finite_route_art_binding_candidate",
+      "status": "golden_art_candidate",
       "pattern": "ravine",
       "tall": [
         "BP_basalt_spire",
@@ -164,25 +456,163 @@
       ],
       "cover": 0.18,
       "paving": 0.08,
-      "grade": "d5b08a",
+      "grade": "cfbba7",
       "required_theme_art": "volcanic ground, lava and scorched rocks",
-      "ground": "BG_basalt",
+      "ground": "BG_ash",
       "ground_layers": [
         "BG_lava",
         "BG_ash",
         "BG_lava",
         "BG_obsidian",
-        "BG_ash",
+        "BG_basalt",
         "BG_cracked_earth"
       ],
-      "fringe": "BG_basalt",
+      "fringe": "BG_ash",
       "biome_hazard": "ravine",
       "hazard_pool": [
-        -4,
-        130,
-        23,
-        44
-      ]
+        196,
+        111,
+        28,
+        51
+      ],
+      "golden_art": true,
+      "golden_masses": [
+        [
+          9,
+          18,
+          9,
+          12,
+          9,
+          "BP_volcanic_cliff",
+          "BP_rubble",
+          223
+        ],
+        [
+          36,
+          11,
+          14,
+          8,
+          11,
+          "BP_basalt_spire",
+          "BP_eroded_rock",
+          178
+        ],
+        [
+          78,
+          17,
+          12,
+          8,
+          9,
+          "BP_obsidian_cluster",
+          "BP_rubble",
+          149
+        ],
+        [
+          130,
+          13,
+          19,
+          9,
+          12,
+          "BP_volcanic_cliff",
+          "BP_rubble",
+          224
+        ],
+        [
+          179,
+          28,
+          8,
+          15,
+          9,
+          "BP_basalt_spire",
+          "BP_lava_rock",
+          176
+        ],
+        [
+          178,
+          75,
+          8,
+          11,
+          8,
+          "BP_volcanic_cliff",
+          "BP_lava_rock",
+          216
+        ],
+        [
+          172,
+          149,
+          11,
+          13,
+          10,
+          "BP_basalt_spire",
+          "BP_lava_rock",
+          169
+        ],
+        [
+          130,
+          80,
+          13,
+          9,
+          10,
+          "BP_obsidian_cluster",
+          "BP_eroded_rock",
+          130
+        ],
+        [
+          59,
+          113,
+          12,
+          14,
+          10,
+          "BP_burnt_tree",
+          "BP_rubble",
+          155
+        ],
+        [
+          12,
+          137,
+          9,
+          19,
+          10,
+          "BP_volcanic_cliff",
+          "BP_rubble",
+          213
+        ],
+        [
+          48,
+          178,
+          18,
+          8,
+          9,
+          "BP_basalt_spire",
+          "BP_eroded_rock",
+          170
+        ],
+        [
+          122,
+          179,
+          19,
+          8,
+          10,
+          "BP_obsidian_cluster",
+          "BP_rubble",
+          149
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_volcanic_cliff",
+          69,
+          115,
+          260
+        ],
+        [
+          "BP_basalt_spire",
+          162,
+          93,
+          219
+        ]
+      ],
+      "golden_art_direction": "Quiet ash floor; lava restricted to one ravine, angular silhouettes at edges."
     },
     {
       "realm": 6,
@@ -306,7 +736,7 @@
       "map_id": "monster_map_r09_van_yeu_thanh",
       "route_id": "hunt_r09",
       "name": "Vạn Yêu Thành",
-      "status": "finite_route_art_binding_candidate",
+      "status": "golden_art_candidate",
       "pattern": "court",
       "tall": [
         "BP_dead_tree",
@@ -325,7 +755,7 @@
       ],
       "cover": 0.26,
       "paving": 0.66,
-      "grade": "bcb6a8",
+      "grade": "c0bcad",
       "required_theme_art": "ruined city walls and gates",
       "ground": "BG_courtyard",
       "ground_layers": [
@@ -339,7 +769,129 @@
       "fringe": "BG_courtyard",
       "biome_hazard": "none",
       "architecture_ruins": true,
-      "city_frontage": true
+      "city_frontage": true,
+      "golden_art": true,
+      "golden_masses": [
+        [
+          18,
+          18,
+          12,
+          9,
+          10,
+          "BP_dead_tree",
+          "BP_rubble",
+          151
+        ],
+        [
+          62,
+          16,
+          15,
+          7,
+          11,
+          "BP_eroded_rock",
+          "BP_ledge",
+          106
+        ],
+        [
+          174,
+          18,
+          8,
+          12,
+          9,
+          "BP_dead_tree",
+          "BP_rubble",
+          154
+        ],
+        [
+          178,
+          68,
+          8,
+          13,
+          10,
+          "BP_eroded_rock",
+          "BP_thorn",
+          105
+        ],
+        [
+          18,
+          142,
+          12,
+          14,
+          9,
+          "BP_dead_tree",
+          "BP_rubble",
+          149
+        ],
+        [
+          48,
+          176,
+          14,
+          8,
+          10,
+          "BP_eroded_rock",
+          "BP_ledge",
+          110
+        ],
+        [
+          148,
+          174,
+          13,
+          8,
+          9,
+          "BP_dead_tree",
+          "BP_rubble",
+          151
+        ],
+        [
+          125,
+          73,
+          10,
+          8,
+          8,
+          "BP_eroded_rock",
+          "BP_rubble",
+          104
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_city_gate_se",
+          67,
+          107,
+          270
+        ],
+        [
+          "BP_wall_ne_sw",
+          67,
+          99,
+          139
+        ],
+        [
+          "BP_wall_ne_sw",
+          67,
+          115,
+          139
+        ],
+        [
+          "BP_watchtower",
+          66,
+          124,
+          208
+        ],
+        [
+          "BP_wall_corner",
+          67,
+          132,
+          140
+        ],
+        [
+          "BP_ruined_temple",
+          147,
+          49,
+          245
+        ]
+      ],
+      "golden_art_direction": "One gate precinct, aligned damaged wall segments with intentional ruin gaps, open paved square."
     },
     {
       "realm": 10,

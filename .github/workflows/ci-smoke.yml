@@ -1047,6 +1047,8 @@ jobs:
       - name: Capture realm landscape batch in actual Godot (art candidates only)
         if: ${{ contains(github.event.head_commit.message, '[pve-map-batch]') }}
         shell: bash
+        env:
+          TMB_GOLDEN_MAP_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-golden]') && '1' || '0' }}
         run: |
           set -euo pipefail
           mkdir -p onegame-pve-evidence/realm_landscapes
@@ -1055,6 +1057,13 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh \
             --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
             -s "$capture_script" -- "$GITHUB_WORKSPACE/onegame-pve-evidence/realm_landscapes"
+          if test "$TMB_GOLDEN_MAP_REVIEW" = "1"; then
+            for frames in onegame-pve-evidence/realm_landscapes/R*_frames; do
+              test -d "$frames"
+              ffmpeg -y -loglevel error -framerate 12 -i "$frames/%04d.png" -an -c:v libx264 -preset fast -pix_fmt yuv420p "${frames%_frames}_combat.mp4"
+              rm -rf "$frames"
+            done
+          fi
       - name: Upload native PvE evidence before long regressions
         id: pve_upload
         if: always()

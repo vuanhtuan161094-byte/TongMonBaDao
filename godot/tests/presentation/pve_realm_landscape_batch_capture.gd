@@ -40,7 +40,9 @@ func _run() -> void:
         push_error("Biome manifest hash mismatch")
         quit(1)
         return
-    for realm in range(1,31):
+    var golden_only:=OS.get_environment("TMB_GOLDEN_MAP_REVIEW")=="1"
+    var landscape_realms: Array= [1,2,3,5,9] if golden_only else range(1,31)
+    for realm in landscape_realms:
         var viewport:=SubViewport.new()
         viewport.size=Vector2i(1280,720)
         viewport.world_2d=World2D.new()
@@ -83,7 +85,7 @@ func _run() -> void:
         var receipt:=world.pve_world_atlas_receipt()
         var expected_pages:=4 if realm==1 else 5
         var expected_regions:=43 if realm==1 else 83
-        if int(receipt["pages"])!=expected_pages or int(receipt["regions"])!=expected_regions or (receipt["drawn_ids"] as Array).size()<8:
+        if int(receipt["pages"])!=expected_pages or int(receipt["regions"])!=expected_regions or (receipt["drawn_ids"] as Array).size()<(5 if golden_only and realm>1 else 8):
             push_error("Realm atlas consumption failed "+str(realm))
             quit(1)
             return
@@ -103,7 +105,8 @@ func _run() -> void:
         await process_frame
         await process_frame
     var finite_receipts: Array[Dictionary]=[]
-    for realm in [2,14,30]:
+    var finite_realms: Array=[2,3,5,9] if golden_only else [2,14,30]
+    for realm in finite_realms:
         var route: String="hunt_r%02d"%realm
         var state:=SimulationState.new()
         state.sect.v2_pve_enabled=true
@@ -112,7 +115,7 @@ func _run() -> void:
         var id: String="biome_fixture_%02d"%realm
         state.disciples[StringName(id)]=DiscipleState.new({"id":id,"name":"Đệ tử thử nghiệm"})
         var choice:=HuntingMapV2.choose_level(state,route,1)
-        var party: Array=[{"disciple_id":id,"party_id":"biome_fixture","role":"frontline","position":Vector2(8,8),"realm":1,"floor":1,"body_realm":1,"body_floor":1}]
+        var party: Array=[{"disciple_id":id,"party_id":"biome_fixture","role":"frontline","position":Vector2(8,8),"realm":int(realm) if golden_only else 1,"floor":1,"body_realm":int(realm) if golden_only else 1,"body_floor":1}]
         var session:=HuntingPveRunV2.new()
         var begun:=session.begin(state,route,"pve:biome_fixture:"+route,902106+realm,party)
         if not bool(choice.get("ok",false)) or not bool(begun.get("ok",false)):
@@ -145,7 +148,33 @@ func _run() -> void:
             push_error("Finite encounter renderer gate failed "+route)
             quit(1)
             return
-        finite_receipts.append({"route_id":route,"encounter_id":session.battle.encounter_id,"actor_count":session.battle.actors.size(),"mode":session.mode,"unchanged_authority":true,"atlas":actual,"image":image_name})
+        var clip: Dictionary={}
+        if golden_only:
+            # Isolated real encounter. Advance through the existing session
+            # authority, never fabricate casts, impact or actor positions.
+            var frame_dir:=out.path_join("R%02d_frames"%realm)
+            DirAccess.make_dir_recursive_absolute(frame_dir)
+            presenter.set_process(false)
+            var captured:=0
+            for frame in range(72):
+                if frame%3==0 and session.battle.active:
+                    var step:=session.advance(true)
+                    if not bool(step.get("ok",false)):
+                        push_error("Golden encounter step failed "+route+" "+str(step))
+                        quit(1)
+                        return
+                    presenter.refresh_from_authority()
+                presenter._process(1.0/12.0)
+                await process_frame
+                await RenderingServer.frame_post_draw
+                var shot:=viewport.get_texture().get_image()
+                if shot==null or shot.save_png(frame_dir.path_join("%04d.png"%frame))!=OK:
+                    push_error("Golden movie frame failed "+route)
+                    quit(1)
+                    return
+                captured+=1
+            clip={"frames":captured,"fps":12,"simulation_seconds":session.battle.now-before_time,"authority_event_count":session.battle.events.size(),"outcome":session.battle.outcome,"movie":"R%02d_combat.mp4"%realm}
+        finite_receipts.append({"route_id":route,"encounter_id":session.battle.encounter_id,"actor_count":session.battle.actors.size(),"mode":session.mode,"unchanged_authority_at_attach":true,"atlas":actual,"image":image_name,"clip":clip})
         viewport.queue_free()
         await process_frame
         await process_frame

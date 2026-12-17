@@ -465,6 +465,7 @@ var pve_world_atlas_mask_cache: Dictionary = {}
 var pve_ambient_mask: Texture2D
 # Non-live art review profile; the R01 production path remains the default.
 var pve_realm_art_profile: Dictionary = {}
+static var pve_golden_quiet_ground_cache: Texture2D
 var pve_polish_fringe_mesh: ArrayMesh
 const PVE_POLISH_FRINGE := 9
 var pve_daylight: CanvasModulate
@@ -646,6 +647,9 @@ func _prepare_pve_open_field_ground_art() -> void:
                 return
             pve_world_atlas_pages[str(page_id)]=texture
         pve_open_field_ground_texture=pve_world_atlas_pages.get("biome_ground") as Texture2D
+        if _pve_is_golden():
+            pve_open_field_ground_texture=_pve_quiet_ground_page(pve_open_field_ground_texture,entries)
+            pve_world_atlas_pages["biome_ground"]=pve_open_field_ground_texture
     for id in entries:
         var row: Dictionary=entries[id]
         var page: Texture2D=pve_world_atlas_pages.get(str(row["page"])) as Texture2D
@@ -661,6 +665,49 @@ func _prepare_pve_open_field_ground_art() -> void:
         pve_world_atlas_textures[str(id)]=tex
     pve_world_atlas_entries=entries
     print("PVE_WORLD_ATLAS_READY pages=",pages.size()," regions=",entries.size())
+
+func _pve_is_golden() -> bool:
+    return bool(pve_realm_art_profile.get("golden_art",false))
+
+# Retain the verified source page and UV registry. Derive a cached view-only
+# page with reduced spatial frequency and contrast, independently per tile.
+# No source pixels are overwritten and R01 never enters this branch.
+static func _pve_quiet_ground_page(source: Texture2D, entries: Dictionary) -> Texture2D:
+    if pve_golden_quiet_ground_cache!=null:
+        return pve_golden_quiet_ground_cache
+    var image:=source.get_image()
+    if image==null or image.is_empty():
+        return source
+    if image.is_compressed() and image.decompress()!=OK:
+        return source
+    image.convert(Image.FORMAT_RGBA8)
+    for raw_id in entries:
+        var id:=str(raw_id)
+        var row: Dictionary=entries[id]
+        if str(row["page"])!="biome_ground":
+            continue
+        var box: Array=row["rect"]
+        var rect:=Rect2i(int(box[0]),int(box[1]),int(box[2]),int(box[3]))
+        var tile:=image.get_region(rect)
+        var hazard:=id in ["BG_lava","BG_deep_water","BG_shallow_water","BG_ice"]
+        var divisor:=3 if hazard else 6
+        tile.resize(maxi(16,rect.size.x/divisor),maxi(16,rect.size.y/divisor),Image.INTERPOLATE_LANCZOS)
+        tile.resize(rect.size.x,rect.size.y,Image.INTERPOLATE_CUBIC)
+        var brightness:=0.86 if id in ["BG_ash","BG_basalt","BG_obsidian"] else 1.0
+        tile.adjust_bcs(brightness,0.78 if hazard else 0.54,0.82 if hazard else 0.66)
+        image.blit_rect(tile,Rect2i(Vector2i.ZERO,rect.size),rect.position)
+        # Replicate processed edges into the existing four-pixel gutter.
+        for side in range(4):
+            var left:=tile.get_region(Rect2i(0,0,1,rect.size.y))
+            var right:=tile.get_region(Rect2i(rect.size.x-1,0,1,rect.size.y))
+            image.blit_rect(left,Rect2i(0,0,1,rect.size.y),rect.position-Vector2i(side+1,0))
+            image.blit_rect(right,Rect2i(0,0,1,rect.size.y),rect.position+Vector2i(rect.size.x+side,0))
+            var top:=tile.get_region(Rect2i(0,0,rect.size.x,1))
+            var bottom:=tile.get_region(Rect2i(0,rect.size.y-1,rect.size.x,1))
+            image.blit_rect(top,Rect2i(0,0,rect.size.x,1),rect.position-Vector2i(0,side+1))
+            image.blit_rect(bottom,Rect2i(0,0,rect.size.x,1),rect.position+Vector2i(0,rect.size.y+side))
+    pve_golden_quiet_ground_cache=ImageTexture.create_from_image(image)
+    return pve_golden_quiet_ground_cache
 
 func _pve_base_ground_id() -> String:
     return str(pve_realm_art_profile.get("ground","G01"))
@@ -700,7 +747,11 @@ func _pve_atlas_uvs(id: String, coordinates: PackedVector2Array) -> PackedVector
     return result
 
 func pve_world_atlas_receipt() -> Dictionary:
-    return {"pages":pve_world_atlas_pages.size(),"regions":pve_world_atlas_entries.size(),"drawn_ids":pve_world_atlas_used.keys()}
+    var receipt: Dictionary={"pages":pve_world_atlas_pages.size(),"regions":pve_world_atlas_entries.size(),"drawn_ids":pve_world_atlas_used.keys()}
+    if _pve_is_golden():
+        receipt["ground_derivative"]="quiet_cached_native_image" if pve_golden_quiet_ground_cache!=null else "source_fallback"
+        receipt["composition"]="authored_golden_masses"
+    return receipt
 
 static func pve_stream_center_x(y: float) -> float:
     return 97.0+sin(y*0.052)*17.0+sin(y*0.117)*5.0
@@ -1413,7 +1464,77 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
 
 # Repeatable R01-derived atlas composition. Layout families change the
 # actual silhouette distribution, not only color. No geometry becomes collision.
+# The four golden samples have authored masses and landmarks. No mirrored
+# generic pattern or random landmark selection. A wide central screen-space
+# clearing remains quiet at the finite encounter camera; existing camp/trail
+# buffers are also retained for the eventual continuous map.
+func _pve_golden_arena_clearance(point: Vector2) -> float:
+    var at:=project(point-Vector2(95.5,95.5))
+    return maxf(absf(at.x)/780.0,absf(at.y)/400.0)
+
+func _pve_golden_scenery() -> Array[Dictionary]:
+    var result: Array[Dictionary]=[]
+    var occupied: Dictionary={}
+    var landmarks: Array[Vector2i]=[]
+    var realm:=int(pve_realm_art_profile["realm"])
+    for raw in pve_realm_art_profile["golden_landmarks"]:
+        var row: Array=raw
+        var id:=str(row[0])
+        var at:=Vector2i(int(row[1]),int(row[2]))
+        if _pve_golden_arena_clearance(Vector2(at))<0.92 or occupied.has(at):
+            continue
+        if _pve_visual_camp_distance(Vector2(at))<12.0 or _pve_visual_trail_distance(Vector2(at))<2.0:
+            continue
+        if id!="BP_waterfall" and _pve_biome_pool_alpha(Vector2(at))>0.25:
+            continue
+        occupied[at]=true
+        landmarks.append(at)
+        result.append({"id":id,"cell":at,"height":float(row[3]),"scale":1.0})
+    var index:=0
+    for raw in pve_realm_art_profile["golden_masses"]:
+        var row: Array=raw
+        var center:=Vector2(float(row[0]),float(row[1]))
+        var radii:=Vector2(float(row[2]),float(row[3]))
+        var count:=int(row[4])
+        var tall_id:=str(row[5])
+        var low_id:=str(row[6])
+        for i in range(count):
+            var seed:=posmod(realm*7919+index*104729+i*1543,65521)
+            var theta:=float(i)*2.399963+float(index)*0.63
+            var delta:=Vector2.from_angle(theta)*radii*sqrt((float(i)+0.5)/float(count))
+            var at:=Vector2i((center+delta).round())
+            var point:=Vector2(at)
+            var small:=i%3==0
+            if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at) or occupied.has(at):
+                continue
+            if _pve_golden_arena_clearance(point)<(0.87 if small else 1.15) or _pve_visual_trail_distance(point)<3.1:
+                continue
+            if small and not _pve_visual_low_prop_safe(point):
+                continue
+            if not small and _pve_visual_camp_distance(point)<13.0:
+                continue
+            var near:=false
+            for landmark in landmarks:
+                if point.distance_to(Vector2(landmark))<(4.0 if small else 9.0):
+                    near=true
+                    break
+            if near:
+                continue
+            var id:=low_id if small else tall_id
+            var water:=_pve_biome_pool_alpha(point)
+            if water>0.30 and not id in ["BP_reed","BP_lotus","BP_water_rock","BP_shore_ledge","BP_lava_rock"]:
+                continue
+            if id in ["BP_reed","BP_lotus","BP_lava_rock"] and water<0.04:
+                continue
+            var height:=float(30+seed%29) if small else float(row[7])*(0.78+float(seed%37)/100.0)
+            occupied[at]=true
+            result.append({"id":id,"cell":at,"height":height,"scale":1.0})
+        index+=1
+    return result
+
 func _pve_realm_candidate_scenery() -> Array[Dictionary]:
+    if _pve_is_golden():
+        return _pve_golden_scenery()
     var result: Array[Dictionary]=[]
     var occupied: Dictionary={}
     var realm:=int(pve_realm_art_profile["realm"])
@@ -1693,6 +1814,8 @@ func _draw_pve_ground_atmosphere() -> void:
             var id:=str(item.get("direct_kind",""))
             var low:=height<100.0
             var solid:=id.begins_with("R") or id.begins_with("A")
+            if _pve_is_golden():
+                solid=id.contains("rock") or id.contains("cliff") or id.contains("wall") or id.contains("gate") or id.contains("tower") or id.contains("temple")
             var contact_width:=clampf(width*(0.48 if solid else 0.30),18.0,110.0)
             var contact:=Vector2(contact_width,clampf(contact_width*0.38,8.0,36.0))
             if not low:
@@ -2610,6 +2733,10 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
         var ground_tint:=Color(0.91,0.95,0.92).lerp(Color(0.99,1.0,0.97),clampf(patch,0.0,1.0))
         if not pve_realm_art_profile.is_empty():
             var grade:=Color.from_string(str(pve_realm_art_profile.get("grade","ffffff")),Color.WHITE)
+            if _pve_is_golden():
+                var macro:=0.5+0.5*sin(x*0.032+sin(y*0.041)*1.4)
+                var quiet_tint:=Color(0.91,0.92,0.90).lerp(Color(1.0,1.0,0.98),macro)
+                return quiet_tint*Color.WHITE.lerp(grade,0.19)
             return ground_tint*depth_tint*Color.WHITE.lerp(grade,0.22)
         return ground_tint*depth_tint
     var path_weight := 0.0
@@ -2753,6 +2880,41 @@ func _pve_biome_pool_alpha(point: Vector2) -> float:
     var safe:=smoothstep(12.0,19.0,_pve_visual_camp_distance(point))*smoothstep(3.1,7.0,_pve_visual_trail_distance(point))
     return clampf((1.0-smoothstep(0.75,1.13,d))*safe,0.0,1.0)
 
+func _pve_golden_ground_weights(point: Vector2) -> PackedFloat32Array:
+    var realm:=int(pve_realm_art_profile["realm"])
+    var arena:=smoothstep(0.80,1.42,_pve_golden_arena_clearance(point))
+    var camp:=smoothstep(8.0,17.0,_pve_visual_camp_distance(point))
+    var trail:=1.0-smoothstep(1.2,4.2,_pve_visual_trail_distance(point)+0.20*sin(point.x*0.15))
+    var large_patch:=smoothstep(0.35,0.85,0.5+0.5*sin(point.x*0.037+1.3*sin(point.y*0.039)))
+    var cover:=arena*camp*(1.0-trail*0.8)
+    var pool:=_pve_biome_pool_alpha(point)*arena
+    var weights:=PackedFloat32Array([0.0,trail*0.48,0.0,0.0,0.0,0.0])
+    if realm==2:
+        weights[0]=large_patch*cover*0.52
+        weights[2]=(1.0-large_patch)*cover*0.16
+        weights[3]=cover*0.09
+    elif realm==3:
+        weights[0]=pool
+        weights[2]=smoothstep(0.50,0.92,pool)*0.94
+        weights[3]=large_patch*cover*(1.0-pool)*0.30
+        weights[4]=smoothstep(0.03,0.20,pool)*(1.0-smoothstep(0.22,0.50,pool))*0.53
+        weights[1]*=1.0-pool
+    elif realm==5:
+        weights[0]=pool
+        weights[2]=smoothstep(0.54,0.94,pool)*0.85
+        weights[3]=large_patch*cover*(1.0-pool)*0.34
+        weights[4]=(1.0-large_patch)*cover*(1.0-pool)*0.18
+        weights[1]*=1.0-pool
+    else:
+        # One broad urban precinct rather than a paving medallion at every camp.
+        var precinct:=1.0-smoothstep(0.58,1.10,maxf(absf(point.x-95.5)/45.0,absf(point.y-95.5)/32.0))
+        weights[0]=precinct*0.48
+        weights[1]=maxf(weights[1],precinct*0.18)
+        weights[2]=(1.0-precinct)*large_patch*cover*0.24
+        weights[3]=(1.0-precinct)*(1.0-large_patch)*cover*0.25
+        weights[4]=(1.0-precinct)*cover*0.12
+    return weights
+
 func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
     var key:=Vector2i(roundi(point.x*2.0),roundi(point.y*2.0))
     if pve_world_atlas_mask_cache.has(key):
@@ -2767,6 +2929,10 @@ func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
         grass*=float(pve_realm_art_profile.get("cover",1.0))
         paving=maxf(paving,grass*float(pve_realm_art_profile.get("paving",0.0)))
     var weights:=PackedFloat32Array([grass,paving,grass*forest*0.57,grass*forest*smoothstep(0.36,0.83,woodland)*0.84,grass*forest*(1.0-woodland)*0.52,grass*(1.0-grass)*0.85])
+    if _pve_is_golden():
+        weights=_pve_golden_ground_weights(point)
+        pve_world_atlas_mask_cache[key]=weights
+        return weights
     if not pve_realm_art_profile.is_empty():
         var realm:=float(pve_realm_art_profile["realm"])
         var pattern:=str(pve_realm_art_profile["pattern"])
@@ -3508,6 +3674,16 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
             var cell: Vector2i=item.get("cell",Vector2i.ZERO)
             var depth:=clampf(float(cell.x+cell.y)/float(GRID.x+GRID.y),0.0,1.0)
             tint=Color(0.84,0.92,0.96,opacity).lerp(Color(1.0,0.99,0.91,opacity),smoothstep(0.08,0.92,depth))
+        if _pve_is_golden():
+            var grade:=Color.from_string(str(pve_realm_art_profile.get("grade","ffffff")),Color.WHITE)
+            var art_id:=str(item.get("direct_kind",""))
+            var hero:=false
+            for raw in pve_realm_art_profile.get("golden_landmarks",[]):
+                if str(raw[0])==art_id and Vector2i(int(raw[1]),int(raw[2]))==Vector2i(item["cell"]):
+                    hero=true
+                    break
+            var muted:=Color.WHITE.lerp(grade,0.12 if hero else 0.32)
+            tint=Color(tint.r*muted.r,tint.g*muted.g,tint.b*muted.b,tint.a)
         draw_texture_rect(tex,art_rect,false,tint)
         draw_set_transform(Vector2.ZERO)
     else:
