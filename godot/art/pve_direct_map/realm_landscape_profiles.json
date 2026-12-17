@@ -26,7 +26,7 @@
       "map_id": "monster_map_r02_linh_vu_son",
       "route_id": "hunt_r02",
       "name": "Linh Vụ Sơn",
-      "status": "natural_mountain_foothill_candidate",
+      "status": "natural_mountain_left_foot_candidate",
       "pattern": "mountain",
       "tall": [
         "BP_pine",
@@ -390,9 +390,9 @@
         ],
         [
           "BP_eroded_rock",
-          32,
-          45,
-          105
+          30,
+          46,
+          160
         ],
         [
           "BP_ledge",
@@ -402,9 +402,9 @@
         ],
         [
           "BP_pine_cluster",
-          42,
-          44,
-          156
+          40,
+          46,
+          205
         ],
         [
           "BP_ledge",
@@ -414,9 +414,9 @@
         ],
         [
           "BP_eroded_rock",
-          57,
-          42,
-          117
+          55,
+          43,
+          150
         ],
         [
           "BP_ledge",
@@ -425,10 +425,10 @@
           159
         ],
         [
-          "BP_alpine",
-          67,
-          44,
-          75
+          "BP_ledge",
+          65,
+          45,
+          125
         ],
         [
           "BP_ledge",
@@ -533,7 +533,7 @@
           73
         ]
       ],
-      "golden_art_direction": "Linh Vu Son mountain-pass landscape: four asymmetric staggered rock ridges, one gate beside the main trail at (53,57), mixed pine groves with smaller foot-slope vegetation, open central encounter floor. Existing sprite art only; no physical elevation or navigation. CI561 foothill correction: staggered low rock and pine silhouettes overlap hard cliff foot cuts; varied peak heights break repeated profiles. Roadside gate and center unchanged.",
+      "golden_art_direction": "Linh Vu Son mountain-pass landscape: four asymmetric staggered rock ridges, one gate beside the main trail at (53,57), mixed pine groves with smaller foot-slope vegetation, open central encounter floor. Existing sprite art only; no physical elevation or navigation. CI561 foothill correction: staggered low rock and pine silhouettes overlap hard cliff foot cuts; varied peak heights break repeated profiles. Roadside gate and center unchanged. CI562: move four existing foot props into the visible screen-left cliff cuts (negative projected x, positive projected depth); retain other foot layers, peak heights and gate.",
       "natural_baked_ground": true,
       "natural_ground": {
         "file": "R02_natural_runtime.webp",
