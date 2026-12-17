@@ -1803,7 +1803,13 @@ func _pve_polish_fringe() -> ArrayMesh:
                 var alpha:=1.0-smoothstep(0.5,float(PVE_POLISH_FRINGE)-0.8,maxf(0.0,outside+fringe))
                 var depth:=clampf((at.x+at.y)/float(GRID.x+GRID.y),0.0,1.0)
                 var tint:=Color(0.64,0.75,0.70).lerp(Color(0.79,0.84,0.68),depth)
-                if not pve_realm_art_profile.is_empty():
+                if _pve_uses_natural_ground():
+                    # Match the white interior modulation at the shared edge.
+                    # Introduce irregular fade only outside that edge.
+                    tint=Color.WHITE
+                    var fade_distance:=maxf(0.0,outside+fringe*smoothstep(0.0,4.0,outside))
+                    alpha=1.0-smoothstep(0.5,float(PVE_POLISH_FRINGE)-0.8,fade_distance)
+                elif not pve_realm_art_profile.is_empty():
                     tint=Color(0.83,0.87,0.89).lerp(Color(0.98,0.98,0.94),depth)
                 vertices.append(project(at))
                 colors.append(Color(tint.r,tint.g,tint.b,alpha))
