@@ -43,6 +43,7 @@ func _run() -> void:
     var natural_only:=OS.get_environment("TMB_NATURAL_R02_REVIEW")=="1"
     var golden_only:=OS.get_environment("TMB_GOLDEN_MAP_REVIEW")=="1"
     var r03_landscape_only:=OS.get_environment("TMB_NATURAL_R03_REVIEW")=="1"
+    var r04_landscape_only:=OS.get_environment("TMB_NATURAL_R04_REVIEW")=="1"
     var r02_profile:=SectIsometricWorldV1.pve_biome_profile_for_route("hunt_r02")
     var natural: Dictionary=r02_profile.get("natural_ground",{})
     if not natural.is_empty():
@@ -52,7 +53,7 @@ func _run() -> void:
             quit(1)
             return
         page_hashes["r02_natural"]=actual_hash
-    var landscape_realms: Array=[1,2,3] if r03_landscape_only else ([1,2] if natural_only else ([1,2,3,5,9] if golden_only else range(1,31)))
+    var landscape_realms: Array=[1,2,3,4] if r04_landscape_only else ([1,2,3] if r03_landscape_only else ([1,2] if natural_only else ([1,2,3,5,9] if golden_only else range(1,31))))
     for realm in landscape_realms:
         var viewport:=SubViewport.new()
         viewport.size=Vector2i(1280,720)
@@ -95,7 +96,7 @@ func _run() -> void:
             return
         var receipt:=world.pve_world_atlas_receipt()
         var realm_natural: Dictionary=world.pve_realm_art_profile.get("natural_ground",{})
-        var natural_active: bool=realm in [2,3] and not realm_natural.is_empty()
+        var natural_active: bool=realm in [2,3,4] and not realm_natural.is_empty()
         var natural_id: String=str(world.pve_realm_art_profile.get("ground",""))
         var expected_pages:=4 if realm==1 else (6 if natural_active else 5)
         var expected_regions:=43 if realm==1 else (84 if natural_active else 83)
@@ -114,14 +115,14 @@ func _run() -> void:
                 push_error("Natural page was not drawn R%02d"%realm)
                 quit(1)
                 return
-            world.set_pve_camera(Vector2(95.5,95.5) if realm==2 else Vector2(55,53),0.55)
+            world.set_pve_camera(Vector2(95.5,95.5) if realm==2 else (Vector2(53,57) if realm==4 else Vector2(55,53)),0.55)
             world.camera.force_update_scroll()
             world.queue_redraw()
             for frame in range(3):
                 await process_frame
                 await RenderingServer.frame_post_draw
             var center_image:=viewport.get_texture().get_image()
-            var extra_name: String="R02_center.png" if realm==2 else "R03_shore.png"
+            var extra_name: String="R02_center.png" if realm==2 else ("R04_entrance.png" if realm==4 else "R03_shore.png")
             if center_image==null or center_image.save_png(out.path_join(extra_name))!=OK:
                 push_error("Natural detail capture failed R%02d"%realm)
                 quit(1)
@@ -136,7 +137,7 @@ func _run() -> void:
         await process_frame
         await process_frame
     var finite_receipts: Array[Dictionary]=[]
-    var finite_realms: Array=[] if r03_landscape_only else ([2] if natural_only else ([2,3,5,9] if golden_only else [2,14,30]))
+    var finite_realms: Array=[] if (r03_landscape_only or r04_landscape_only) else ([2] if natural_only else ([2,3,5,9] if golden_only else [2,14,30]))
     for realm in finite_realms:
         var route: String="hunt_r%02d"%realm
         var state:=SimulationState.new()
@@ -229,7 +230,7 @@ func _run() -> void:
     if file==null:
         quit(1)
         return
-    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"scope":"landscape only; no actor/combat capture" if r03_landscape_only else "landscape review and finite R24 presenter fixtures; not continuous maps","count":receipts.size(),"biome_page_sha256":page_hashes,"profiles":receipts,"route_bindings":bindings,"finite_encounters":finite_receipts},"  "))
+    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"scope":"landscape only; no actor/combat capture" if (r03_landscape_only or r04_landscape_only) else "landscape review and finite R24 presenter fixtures; not continuous maps","count":receipts.size(),"biome_page_sha256":page_hashes,"profiles":receipts,"route_bindings":bindings,"finite_encounters":finite_receipts},"  "))
     file.close()
     print("PVE_REALM_ART_BATCH_PASS including_R01_regression=",receipts.size())
     quit(0)

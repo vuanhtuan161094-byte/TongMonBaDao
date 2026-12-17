@@ -656,7 +656,7 @@ func _prepare_pve_open_field_ground_art() -> void:
                 return
             # Separate texture page, original 83 regions and all other realms unchanged.
             pve_open_field_ground_texture=texture
-            var natural_page_id: String="r03_natural_shared" if _pve_uses_natural_basin() else "r02_natural"
+            var natural_page_id: String="r04_natural_shared" if _pve_uses_natural_cave() else ("r03_natural_shared" if _pve_uses_natural_basin() else "r02_natural")
             pve_world_atlas_pages[natural_page_id]=texture
             entries=entries.duplicate(true)
             entries[_pve_base_ground_id()]={"page":natural_page_id,"rect":[0,0,3072,3072]}
@@ -680,10 +680,13 @@ func _prepare_pve_open_field_ground_art() -> void:
     print("PVE_WORLD_ATLAS_READY pages=",pve_world_atlas_pages.size()," regions=",entries.size())
 
 func _pve_uses_natural_ground() -> bool:
-    return int(pve_realm_art_profile.get("realm",0)) in [2,3] and bool(pve_realm_art_profile.get("natural_baked_ground",false))
+    return int(pve_realm_art_profile.get("realm",0)) in [2,3,4] and bool(pve_realm_art_profile.get("natural_baked_ground",false))
 
 func _pve_uses_natural_basin() -> bool:
     return int(pve_realm_art_profile.get("realm",0))==3 and _pve_uses_natural_ground()
+
+func _pve_uses_natural_cave() -> bool:
+    return int(pve_realm_art_profile.get("realm",0))==4 and _pve_uses_natural_ground()
 
 func _pve_is_golden() -> bool:
     return bool(pve_realm_art_profile.get("golden_art",false))
@@ -774,7 +777,7 @@ func _pve_atlas_uvs(id: String, coordinates: PackedVector2Array) -> PackedVector
 func pve_world_atlas_receipt() -> Dictionary:
     var receipt: Dictionary={"pages":pve_world_atlas_pages.size(),"regions":pve_world_atlas_entries.size(),"drawn_ids":pve_world_atlas_used.keys()}
     if _pve_uses_natural_ground():
-        receipt["ground_derivative"]="PXT08_R3_shared_land_AT03_basin_layers" if _pve_uses_natural_basin() else "PXT08_R3_AT07_AT08_offline_world_bake"
+        receipt["ground_derivative"]="PXT08_R3_shared_land_cave_rock_layers" if _pve_uses_natural_cave() else ("PXT08_R3_shared_land_AT03_basin_layers" if _pve_uses_natural_basin() else "PXT08_R3_AT07_AT08_offline_world_bake")
         receipt["natural_page_sha256"]=str(pve_realm_art_profile["natural_ground"]["sha256"])
         receipt["composition"]="authored_golden_masses"
         return receipt
@@ -1814,7 +1817,7 @@ func _pve_polish_fringe() -> ArrayMesh:
                 if _pve_uses_natural_ground():
                     # Match the white interior modulation at the shared edge.
                     # Introduce irregular fade only outside that edge.
-                    tint=Color.WHITE
+                    tint=Color(0.53,0.64,0.72) if _pve_uses_natural_cave() else Color.WHITE
                     var fade_distance:=maxf(0.0,outside+fringe*smoothstep(0.0,4.0,outside))
                     alpha=1.0-smoothstep(0.5,float(PVE_POLISH_FRINGE)-0.8,fade_distance)
                 elif not pve_realm_art_profile.is_empty():
@@ -2760,6 +2763,10 @@ func _cache_static_overlays() -> void:
 # PVE presentation only: mute busy forest details and reveal warm travel lanes.
 # Preserve the source texture, collision cells and source map identity.
 func _pve_ground_tone(cell: Vector2i) -> Color:
+    if _pve_uses_natural_cave():
+        # Constant cool cave ambient matches fringe; rock material retains
+        # authored detail, not the rejected quiet/blurred ground derivative.
+        return Color(0.53,0.64,0.72)
     if _pve_uses_natural_ground():
         # Preserve the baked color hierarchy; no grayscale wash or per-tile modulation.
         return Color.WHITE
@@ -2949,6 +2956,17 @@ func _pve_golden_ground_weights(point: Vector2) -> PackedFloat32Array:
         weights[3]=large_patch*cover*(1.0-pool)*0.30
         weights[4]=smoothstep(0.03,0.20,pool)*(1.0-smoothstep(0.22,0.50,pool))*0.53
         weights[1]*=1.0-pool
+    elif realm==4 and _pve_uses_natural_cave():
+        # Continuous low-frequency rock precincts. Preserve the baked route
+        # and fade the secondary layers before the matched terrain fringe.
+        var edge:=minf(minf(point.x+0.5,191.5-point.x),minf(point.y+0.5,191.5-point.y))
+        var interior:=smoothstep(0.0,8.0,edge)
+        var away:=1.0-smoothstep(0.12,0.85,trail)*0.82
+        var seam:=0.5+0.5*sin(point.x*0.067+1.1*cos(point.y*0.052))
+        weights[0]=interior*away*0.88
+        weights[3]=interior*away*smoothstep(0.38,0.86,seam)*0.62
+        weights[2]=interior*away*smoothstep(0.50,0.88,large_patch)*arena*0.68
+        weights[1]=interior*trail*0.42
     elif realm==5:
         weights[0]=pool
         weights[2]=smoothstep(0.54,0.94,pool)*0.85
@@ -3521,6 +3539,14 @@ func _draw() -> void:
                     if basin_mesh.get_surface_count()>0:
                         pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
                         draw_mesh(basin_mesh,water_page)
+        elif _pve_uses_natural_cave():
+            var cave_page: Texture2D=pve_world_atlas_pages["biome_ground"]
+            for layer in [0,3,2,1]:
+                for chunk_id in active_chunks:
+                    var cave_mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                    if cave_mesh.get_surface_count()>0:
+                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+                        draw_mesh(cave_mesh,cave_page)
         elif not _pve_uses_natural_ground():
             for chunk_id in active_chunks:
                 for layer in [0,2,3,4,5,1]:
