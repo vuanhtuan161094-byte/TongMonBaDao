@@ -164,6 +164,12 @@ var _combat_text: Array[Dictionary] = []
 # View-owned metadata does not enter MapBattleV2 actor/RNG/event snapshots.
 # Required for monster realm data stripped by MapBattleV2.setup.
 var _actor_view_metadata: Dictionary = {}
+# R02 native review receipt only: successful actual draws, never simulation data.
+var _r02_actor_art_draws: Dictionary = {}
+var _r02_fx_draws: Dictionary = {}
+
+func r02_combat_art_receipt() -> Dictionary:
+    return {"actors":_r02_actor_art_draws.duplicate(true),"effects":_r02_fx_draws.duplicate(true)}
 var jxqy2 := Jxqy2SourceSliceV1.new()
 
 func configure_jxqy2_sources(root: String) -> Dictionary:
@@ -609,6 +615,8 @@ func _actor_clip(actor_id: String, alive: bool) -> Dictionary:
 func attach_session(session: MapBattleV2) -> void:
     battle = session
     _actor_view_metadata.clear()
+    _r02_actor_art_draws.clear()
+    _r02_fx_draws.clear()
     displayed_at = 0.0
     _frame_clock = 0.0
     _event_cursor = int(session.get("event_sequence")) if session != null and _battle_has_property(&"event_sequence") else 0
@@ -1112,6 +1120,14 @@ func set_actor_view_metadata(rows: Dictionary) -> void:
         var authored := str(raw.get("display_name","")).strip_edges()
         if not authored.is_empty():
             entry["display_name"] = authored.substr(0,32)
+        # Preserve validated canonical AS-CHAR visual identity supplied by
+        # the existing disciple view producer. No school assignment or Save write.
+        if str(battle.actors[key].get("side","")) == "disciple":
+            var school := str(raw.get("aschar_school",""))
+            var sex := str(raw.get("aschar_sex",""))
+            if sex in ["male","female"] and AscharVisualIdentityV1.SCHOOL_IDS.has(school):
+                entry["aschar_school"] = school
+                entry["aschar_sex"] = sex
         if not entry.is_empty():
             var source_a_key := str(raw.get("source_a_visual_key", ""))
             if source_a_key.is_valid_identifier():
@@ -1371,8 +1387,10 @@ func _draw() -> void:
             var ratio := 0.42 if source_kind in [
                 "sword_cast","jx_wudang_158_impact","jx_wudu_63_impact"
             ] else 0.66
-            _effect_atlas.draw_effect(self,source_kind,source_fx_screen_position(cue),
+            var effect_drawn := _effect_atlas.draw_effect(self,source_kind,source_fx_screen_position(cue),
                 _frame_clock-float(cue["started"]),ratio)
+            if effect_drawn and _biome_route_id == "hunt_r02":
+                _r02_fx_draws[source_kind] = int(_r02_fx_draws.get(source_kind,0))+1
     var ui_overlays: Array[Dictionary] = []
     var combat_text_overlays: Array[Dictionary] = []
     var arranged_hud_overlays: Array[Dictionary] = []
@@ -1492,6 +1510,16 @@ func _draw() -> void:
             if art_used:
                 hp_y = _hp_bar_y(art_key,str(clip["name"]),_facing.get(str(id),Vector2.RIGHT),
                     float(clip["age"]),art_scale,radius)
+        if _biome_route_id == "hunt_r02":
+            var receipt_key := str(id)
+            var draw_row: Dictionary = _r02_actor_art_draws.get(receipt_key,{})
+            draw_row["side"] = side
+            draw_row["species_id"] = str(actor.get("species_id",""))
+            draw_row["aschar_school"] = str(visual_row.get("aschar_school",""))
+            draw_row["aschar_sex"] = str(visual_row.get("aschar_sex",""))
+            var draw_kind := "sprite_frames" if art_used else "fallback_frames"
+            draw_row[draw_kind] = int(draw_row.get(draw_kind,0))+1
+            _r02_actor_art_draws[receipt_key] = draw_row
         if not art_used:
             draw_circle(at+Vector2(0.0,2.0),(radius+2.0)*spectator_zoom(),BORDER)
             draw_circle(at,radius*spectator_zoom(),fill)

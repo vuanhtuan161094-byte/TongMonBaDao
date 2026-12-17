@@ -140,7 +140,13 @@ func _run() -> void:
         state.sect.p3_7_resources_enabled=true
         state.sect.disciple_capacity=1
         var id: String="biome_fixture_%02d"%realm
-        state.disciples[StringName(id)]=DiscipleState.new({"id":id,"name":"Đệ tử thử nghiệm"})
+        var disciple_definition: Dictionary={"id":id,"name":"Đệ tử thử nghiệm"}
+        # Isolated R02 visual fixture: deterministic existing AS48 starter
+        # appearance, no learned skill injection or live Save changes.
+        if realm==2 and natural_only and golden_only:
+            disciple_definition["profile_seed"]=12
+            disciple_definition["sex_id"]="male"
+        state.disciples[StringName(id)]=DiscipleState.new(disciple_definition)
         var choice:=HuntingMapV2.choose_level(state,route,1)
         var party: Array=[{"disciple_id":id,"party_id":"biome_fixture","role":"frontline","position":Vector2(8,8),"realm":int(realm) if golden_only else 1,"floor":1,"body_realm":int(realm) if golden_only else 1,"body_floor":1}]
         var session:=HuntingPveRunV2.new()
@@ -165,6 +171,13 @@ func _run() -> void:
         viewport.add_child(presenter)
         presenter.attach_session(session.battle)
         presenter.set_biome_region(session.region_id)
+        if realm==2 and natural_only and golden_only:
+            var disciple: DiscipleState=state.disciples[StringName(id)]
+            var view_rows: Dictionary={}
+            view_rows[id]={"display_name":disciple.display_name,
+                "aschar_school":SectASCharCandidateBridgeV1.visual_school_for_disciple(disciple),
+                "aschar_sex":str(DiscipleActorVisualCatalog.visual_sex_for_disciple(disciple))}
+            presenter.set_actor_view_metadata(view_rows)
         for frame in range(5):
             await process_frame
             await RenderingServer.frame_post_draw
@@ -183,7 +196,7 @@ func _run() -> void:
             DirAccess.make_dir_recursive_absolute(frame_dir)
             presenter.set_process(false)
             var captured:=0
-            for frame in range(72):
+            for frame in range(144 if realm==2 and natural_only else 72):
                 if frame%3==0 and session.battle.active:
                     var step:=session.advance(true)
                     if not bool(step.get("ok",false)):
@@ -201,7 +214,10 @@ func _run() -> void:
                     return
                 captured+=1
             clip={"frames":captured,"fps":12,"simulation_seconds":session.battle.now-before_time,"authority_event_count":session.battle.events.size(),"outcome":session.battle.outcome,"movie":"R%02d_combat.mp4"%realm}
-        finite_receipts.append({"route_id":route,"encounter_id":session.battle.encounter_id,"actor_count":session.battle.actors.size(),"mode":session.mode,"unchanged_authority_at_attach":true,"atlas":actual,"image":image_name,"clip":clip})
+        var finite_row: Dictionary={"route_id":route,"encounter_id":session.battle.encounter_id,"actor_count":session.battle.actors.size(),"mode":session.mode,"unchanged_authority_at_attach":true,"atlas":actual,"image":image_name,"clip":clip}
+        if realm==2 and natural_only and golden_only:
+            finite_row["combat_art"]=presenter.r02_combat_art_receipt()
+        finite_receipts.append(finite_row)
         viewport.queue_free()
         await process_frame
         await process_frame
