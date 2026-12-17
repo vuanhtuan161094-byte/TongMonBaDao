@@ -1,3 +1,22 @@
+---
+name: tmb-vfx-art-director
+description: "Mandatory TMB VFX production skill. Use for any visual effect creation, continuation, improvement, source learning, atlas, material, shader, particle, trail, charge, slash, impact, cinematic render or review. Produce modular art and actual moving previews using the proven staged workflow."
+---
+
+# TMB VFX Production Skill — Modular Art & Cinematic Motion
+
+## MODULAR VFX PRODUCTION — MANDATORY EXECUTION WORKFLOW V2
+
+This is the mandatory entry point for all TMB visual effect production, not just review. **Use it by executing the stages**, not by restating the plan. First read the live [Handbook production workflow](references/VFX_PRODUCTION_HANDBOOK.md#modular-vfx-production--mandatory-execution-workflow-v2-owner-2026-12-17-ict), current exact game skill card and relevant source. Owner's F10-LinhKiem reference is a process reference, not a requirement to copy the renderer or mechanics.
+
+**Active production loop:** P0 scope/reuse → P1 simple motion blockout → P2 suitable original asset batch → P3 independently author/render critical new components → P4 choreography/composition → P5 cinematic finish → P6 actual clips + editable archive. Reuse accepted modules without reopening; fix individual weak modules before recomposing. Simple geometry is allowed ONLY for labeled motion prototypes, not as final primary art. Make new assets when existing assets are inadequate; don't force-fit unrelated art or substitute a weak toolchain. Use capable existing C++/shader/Effekseer/Godot or equivalent. Beauty First: depth, independent layers, rich movement, sharp silhouettes, strong spectacle and meaningful timing; not maximum glow. Learn the process demonstrated by F10's modular source, texture/mask library, motion, impact, post-processing and audio. No new Studio.
+
+**Execution rule:** If the owner requests production, perform the earliest missing production step and render actual evidence in this turn. Do not replace work with a plan, repeat research, ask approval for already authorized steps, or bury production in QA. A beautiful isolated module can be a legitimate intermediate deliverable; not a claim the whole skill is finished. If blocked, identify the actual missing capability/source. For each handoff state what source was opened, what module was actually made, moving evidence + editable source, and what remains. No fake native/Web. Preserve current owner scope, all gameplay/Save/CI/main restrictions and accepted sources.
+
+**Current resume:** E01 Nhân standalone Kim slash module first, then charge, frozen C15 contact, residue and complete choreography. E01 Demo 01/R2 rejected, R3 unaccepted. No new whole-skill revision until missing foundational components are authored. Tiên → Thần → F01 only after acceptance; F10 paused.
+
+Older rules below remain applicable except where explicitly superseded by this later owner production workflow.
+
 ## OWNER 2026-12-17 ICT — PROVEN METHOD EXECUTION LOCK (MANDATORY)
 
 Mandatory BEFORE any VFX production/review: read [the Proven Method Execution Lock in VFX_PRODUCTION_HANDBOOK.md](references/VFX_PRODUCTION_HANDBOOK.md#owner-2026-12-17-ict--proven-method-execution-lock-mandatory) at live PR72 HEAD and actually execute it. Open the relevant editable C15 R7.1 / FX08 R2 / Jade Current source, as applicable, not just the rendered clips. Source art → independent body/core/edge/wake/flow/erosion material → independently keyed mesh/ribbon/particle motion → cinematic composition → real moving preview → editable archive and owner review. Beauty First; no literal-physics restriction on cosmetic spectacle, no gameplay changes. Rapid C++ or equivalent is allowed only if it implements the relevant material/motion craft; use Effekseer/Godot otherwise. Do not replace this with flat sprite stacking, repeated scaled arcs, opacity-only motion or baked-video cutouts. E01 Nhân Demo 01/R2 are owner-rejected; preserve C15 R7.1 and FX08 R2 locks. Resume E01 Nhân R3, then Tiên, Thần, F01; F10 paused. Each production handoff must identify actual inherited source, techniques executed, real render and editable archive, remaining gaps; no plan-only completion or fake runtime. No redundant QA, repeat research, Codex, new Studio, gameplay/Save/CI/main changes. This rule clarifies and limits earlier rapid-preview permission; it does not override native/Web gates.
@@ -38,11 +57,7 @@ Enforce six visual-production controls: (1) independent high-quality **original,
 
 **Required response/handoff:** checked HEAD and school-owned paths, skill ID and exact contract, complete time/pose matrix, source/master/alpha provenance and durability, 3-frame G3.5 visual STOP result, continuous true Godot motion observations and moving target contact, scored art rubric, exact-SHA CI QA evidence, owner VISUAL_PENDING/APPROVED or REWORK, physical QA/PvE HOLD. If no code or actual video was executed, state NOT_EXECUTED. Keep accepted revisions unchanged unless explicitly asked to improve a specific phase. Approved versions must remain reproducible even after CI artifacts expire. Do not silently broaden an art-only task into gameplay.
 
----
----
-name: tmb-vfx-art-director
-description: "TMB professional VFX production art director for Godot 4.7.2; use whenever asked about combat FX/skill effects, kiếm khí, phi kiếm, kiếm trận, sét, rắn ánh sáng, độc, hỏa, băng, Source JX, Source A, animation render, or visual QA. Prevents visually ugly geometry and false PASS claims."
----
+
 # TMB VFX Art Director — Professional Light-First Combat FX
 
 ## OWNER STYLE LOCK (2026-11-13)
