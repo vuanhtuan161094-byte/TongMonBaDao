@@ -16,3 +16,6 @@ Keep first-pass assets/manifest separate from gameplay until an explicit CODE al
 
 ## Sources
 Concepts adapted from gamedev-skills/awesome-gamedev-agent-skills create-game-assets. Source A/JX are project inputs, not automatically redistributable sample assets.
+
+## PvE AT07 natural ground gate (owner 2026-12-17)
+Read [the existing Golden Map art direction](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md) before terrain work. Preserve ImageGen source + crop/UV manifest + exact hashes; seam-correct in the periodic domain without globally blurring the source; add wrap gutters; inspect individual native tiles and 3x3 repeat rasters for visible motif recurrence, not just edge errors. A seam metric PASS does not mean visual tile PASS. Distinguish source candidate, source uploaded, renderer integrated, and actual Godot visual approval. Do not edit protected R01, original 126 entries, gameplay or Save.
