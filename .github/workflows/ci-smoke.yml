@@ -1049,6 +1049,7 @@ jobs:
         shell: bash
         env:
           TMB_GOLDEN_MAP_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-golden]') && '1' || '0' }}
+          TMB_NATURAL_R02_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-natural-r02]') && '1' || '0' }}
         run: |
           set -euo pipefail
           mkdir -p onegame-pve-evidence/realm_landscapes

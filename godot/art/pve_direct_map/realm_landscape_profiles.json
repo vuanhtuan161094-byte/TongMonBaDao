@@ -26,7 +26,7 @@
       "map_id": "monster_map_r02_linh_vu_son",
       "route_id": "hunt_r02",
       "name": "Linh Vụ Sơn",
-      "status": "golden_art_candidate",
+      "status": "natural_terrain_runtime_candidate",
       "pattern": "mountain",
       "tall": [
         "BP_pine",
@@ -47,7 +47,7 @@
       "paving": 0.1,
       "grade": "c1c9b3",
       "required_theme_art": "misty mountain rock and cloud source",
-      "ground": "BG_mountain_soil",
+      "ground": "NG_R02_BAKED",
       "ground_layers": [
         "BG_moss_rock",
         "BG_mountain_path",
@@ -56,7 +56,7 @@
         "BG_mountain_soil",
         "BG_slate"
       ],
-      "fringe": "BG_mountain_soil",
+      "fringe": "NG_R02_BAKED",
       "biome_hazard": "none",
       "golden_art": true,
       "golden_masses": [
@@ -215,7 +215,25 @@
           205
         ]
       ],
-      "golden_art_direction": "Muted moss and earth, asymmetrical pine groves and one mountain pass gate."
+      "golden_art_direction": "Muted moss and earth, asymmetrical pine groves and one mountain pass gate.",
+      "natural_baked_ground": true,
+      "natural_ground": {
+        "file": "R02_natural_runtime.webp",
+        "sha256": "f738ab2542d169ac48f0bcecdf438101ef5c406f110b26cdbad20559a251dcf7",
+        "size": [
+          3072,
+          3072
+        ],
+        "origin": [
+          -16.5,
+          -16.5
+        ],
+        "extent": [
+          224,
+          224
+        ],
+        "source": "AT07 NG01 NG02 NG06 quilt + PXT08 R3 + AT08 NT01 tangent shoulder"
+      }
     },
     {
       "realm": 3,

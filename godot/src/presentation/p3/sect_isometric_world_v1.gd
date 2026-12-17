@@ -647,7 +647,19 @@ func _prepare_pve_open_field_ground_art() -> void:
                 return
             pve_world_atlas_pages[str(page_id)]=texture
         pve_open_field_ground_texture=pve_world_atlas_pages.get("biome_ground") as Texture2D
-        if _pve_is_golden():
+        if _pve_uses_natural_ground():
+            var natural: Dictionary=pve_realm_art_profile["natural_ground"]
+            var path:=PVE_ATLAS_ROOT+str(natural["file"])
+            var texture:=load(path) as Texture2D
+            if texture==null or texture.get_size()!=Vector2(3072,3072):
+                push_error("R02 natural terrain page missing or invalid")
+                return
+            # Separate texture page, original 83 regions and all other realms unchanged.
+            pve_open_field_ground_texture=texture
+            pve_world_atlas_pages["r02_natural"]=texture
+            entries=entries.duplicate(true)
+            entries["NG_R02_BAKED"]={"page":"r02_natural","rect":[0,0,3072,3072]}
+        elif _pve_is_golden():
             pve_open_field_ground_texture=_pve_quiet_ground_page(pve_open_field_ground_texture,entries)
             pve_world_atlas_pages["biome_ground"]=pve_open_field_ground_texture
     for id in entries:
@@ -664,7 +676,10 @@ func _prepare_pve_open_field_ground_art() -> void:
         tex.filter_clip=true
         pve_world_atlas_textures[str(id)]=tex
     pve_world_atlas_entries=entries
-    print("PVE_WORLD_ATLAS_READY pages=",pages.size()," regions=",entries.size())
+    print("PVE_WORLD_ATLAS_READY pages=",pve_world_atlas_pages.size()," regions=",entries.size())
+
+func _pve_uses_natural_ground() -> bool:
+    return int(pve_realm_art_profile.get("realm",0))==2 and bool(pve_realm_art_profile.get("natural_baked_ground",false))
 
 func _pve_is_golden() -> bool:
     return bool(pve_realm_art_profile.get("golden_art",false))
@@ -721,6 +736,12 @@ func _pve_fringe_ground_id() -> String:
     return str(pve_realm_art_profile.get("fringe","G04"))
 
 func _pve_material_uvs(id: String, cell: Vector2i) -> PackedVector2Array:
+    if id=="NG_R02_BAKED" and _pve_uses_natural_ground():
+        # The entire authored 224-cell material domain includes fringe.
+        # Shared cell vertices use identical world UVs, no tile wrapping.
+        var uv0:=(Vector2(cell)+Vector2(16.0,16.0))/224.0
+        var step_uv:=1.0/224.0
+        return PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])
     if pve_realm_art_profile.is_empty():
         return master_meadow_uvs(cell)
     # Each periodic material has its own stable repeat scale and phase.
@@ -748,6 +769,11 @@ func _pve_atlas_uvs(id: String, coordinates: PackedVector2Array) -> PackedVector
 
 func pve_world_atlas_receipt() -> Dictionary:
     var receipt: Dictionary={"pages":pve_world_atlas_pages.size(),"regions":pve_world_atlas_entries.size(),"drawn_ids":pve_world_atlas_used.keys()}
+    if _pve_uses_natural_ground():
+        receipt["ground_derivative"]="PXT08_R3_AT07_AT08_offline_world_bake"
+        receipt["natural_page_sha256"]=str(pve_realm_art_profile["natural_ground"]["sha256"])
+        receipt["composition"]="authored_golden_masses"
+        return receipt
     if _pve_is_golden():
         receipt["ground_derivative"]="quiet_cached_native_image" if pve_golden_quiet_ground_cache!=null else "source_fallback"
         receipt["composition"]="authored_golden_masses"
@@ -2720,6 +2746,9 @@ func _cache_static_overlays() -> void:
 # PVE presentation only: mute busy forest details and reveal warm travel lanes.
 # Preserve the source texture, collision cells and source map identity.
 func _pve_ground_tone(cell: Vector2i) -> Color:
+    if _pve_uses_natural_ground():
+        # Preserve the baked color hierarchy; no grayscale wash or per-tile modulation.
+        return Color.WHITE
     var x := float(cell.x)
     var y := float(cell.y)
     var variation := clampf(0.50+0.27*sin(x*0.19+sin(y*0.14)*1.6)+0.18*cos(y*0.27+x*0.08),0.0,1.0)
@@ -3459,13 +3488,16 @@ func _draw() -> void:
     if stone_field:
         # All seven ground materials are regions of the same atlas texture.
         pve_world_atlas_used[_pve_base_ground_id()]=true
-        for chunk_id in active_chunks:
-            for layer in [0,2,3,4,5,1]:
-                var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
-                if mesh.get_surface_count()>0:
-                    pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
-                    draw_mesh(mesh,pve_open_field_ground_texture)
-        _draw_pve_atlas_decals()
+        # R02 terrain contains the route, shoulders and vegetation materials
+        # already. Skip the old six texture overlays to preserve sharpness.
+        if not _pve_uses_natural_ground():
+            for chunk_id in active_chunks:
+                for layer in [0,2,3,4,5,1]:
+                    var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                    if mesh.get_surface_count()>0:
+                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+                        draw_mesh(mesh,pve_open_field_ground_texture)
+            _draw_pve_atlas_decals()
     if _master_active():
         _draw_master_roads()
         _draw_sect_estate_border()

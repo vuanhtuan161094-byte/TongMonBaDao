@@ -1,0 +1,56 @@
+{
+  "scope": "offline world-coordinate material only, not Godot runtime",
+  "size": [
+    3072,
+    3072
+  ],
+  "world_origin": [
+    -16.5,
+    -16.5
+  ],
+  "world_extent": [
+    224,
+    224
+  ],
+  "source_sha256": {
+    "NG01": "e267dfbe392c217369e93774001a11c93040688e450f9e8a43fe990a4f540e28",
+    "NG02": "749aceef0b9eb0b853684fa4f13862b71f3af9587f554711a269d9a2fbb8eeb8",
+    "NG06": "9fd99be12bb07a15dee2d8e53eba28b21ea8bce471f39a8be4334b1d7b8bada4",
+    "AT08": "0a1e5d9ec05e249cba940d97d628f0da64df32fefc68ad90be499f29f87f53ff"
+  },
+  "output_sha256": "d2eddd80817523347f4f768fb62a8b6057e2b681f579f67f9c2b2be19d53f651",
+  "output_bytes": 8130032,
+  "bake": "PXT08 R3 variance cap + preserve direction, 3x3 contiguous chunks, AT08 NT01 bounded tangent residual",
+  "seconds": 19.26,
+  "routes": "PVE_VISUAL_TRAILS pinned e18bb9cf; view only",
+  "r01": "unchanged",
+  "runtime_export": {
+    "encoding": "WebP quality 97, original lossless bake retained in Library; no art blur/downsampling",
+    "size": [
+      3072,
+      3072
+    ],
+    "psnr_db": 45.535515,
+    "mean_absolute_rgb": 1.0073371,
+    "files": {
+      "AT07_NATURAL_GROUND.png": {
+        "sha256": "b99e3e19be7366a49454c1e70dd1967052765b69f9bd21a25fd40772e5f7454a",
+        "git_blob_sha1": "210f37cd06212cc8d8c1ac43d6aa4629ee05fa9f",
+        "bytes": 1844848,
+        "base64_lines": 601
+      },
+      "AT08_DIRECTIONAL.png": {
+        "sha256": "0a1e5d9ec05e249cba940d97d628f0da64df32fefc68ad90be499f29f87f53ff",
+        "git_blob_sha1": "f26b095f165b6f7cb134b29d4aad1c5810a01c8c",
+        "bytes": 1733975,
+        "base64_lines": 565
+      },
+      "R02_natural_runtime.webp": {
+        "sha256": "f738ab2542d169ac48f0bcecdf438101ef5c406f110b26cdbad20559a251dcf7",
+        "git_blob_sha1": "8875c68dec72dc0b6e021a3513e906a2c43d7cda",
+        "bytes": 1358836,
+        "base64_lines": 443
+      }
+    }
+  }
+}

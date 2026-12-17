@@ -40,8 +40,18 @@ func _run() -> void:
         push_error("Biome manifest hash mismatch")
         quit(1)
         return
+    var natural_only:=OS.get_environment("TMB_NATURAL_R02_REVIEW")=="1"
     var golden_only:=OS.get_environment("TMB_GOLDEN_MAP_REVIEW")=="1"
-    var landscape_realms: Array= [1,2,3,5,9] if golden_only else range(1,31)
+    var r02_profile:=SectIsometricWorldV1.pve_biome_profile_for_route("hunt_r02")
+    var natural: Dictionary=r02_profile.get("natural_ground",{})
+    if not natural.is_empty():
+        var actual_hash:=FileAccess.get_sha256(atlas_root+str(natural["file"]))
+        if actual_hash!=str(natural["sha256"]):
+            push_error("R02 natural source hash mismatch")
+            quit(1)
+            return
+        page_hashes["r02_natural"]=actual_hash
+    var landscape_realms: Array= [1,2] if natural_only else ([1,2,3,5,9] if golden_only else range(1,31))
     for realm in landscape_realms:
         var viewport:=SubViewport.new()
         viewport.size=Vector2i(1280,720)
@@ -83,18 +93,35 @@ func _run() -> void:
             quit(1)
             return
         var receipt:=world.pve_world_atlas_receipt()
-        var expected_pages:=4 if realm==1 else 5
-        var expected_regions:=43 if realm==1 else 83
-        if int(receipt["pages"])!=expected_pages or int(receipt["regions"])!=expected_regions or (receipt["drawn_ids"] as Array).size()<(5 if golden_only and realm>1 else 8):
+        var natural_active: bool=realm==2 and not natural.is_empty()
+        var expected_pages:=4 if realm==1 else (6 if natural_active else 5)
+        var expected_regions:=43 if realm==1 else (84 if natural_active else 83)
+        if int(receipt["pages"])!=expected_pages or int(receipt["regions"])!=expected_regions or (receipt["drawn_ids"] as Array).size()<(3 if natural_active else (5 if golden_only and realm>1 else 8)):
             push_error("Realm atlas consumption failed "+str(realm))
             quit(1)
             return
         if realm>1:
             for id in receipt["drawn_ids"]:
-                if not manifest["entries"].has(id):
+                if not manifest["entries"].has(id) and not (natural_active and str(id)=="NG_R02_BAKED"):
                     push_error("Non-biome asset drawn R%02d "%realm+str(id))
                     quit(1)
                     return
+        if natural_active:
+            if not (receipt["drawn_ids"] as Array).has("NG_R02_BAKED") or str(receipt.get("natural_page_sha256",""))!=str(natural["sha256"]):
+                push_error("R02 natural page was not drawn")
+                quit(1)
+                return
+            world.set_pve_camera(Vector2(95.5,95.5),0.55)
+            world.camera.force_update_scroll()
+            world.queue_redraw()
+            for frame in range(3):
+                await process_frame
+                await RenderingServer.frame_post_draw
+            var center_image:=viewport.get_texture().get_image()
+            if center_image==null or center_image.save_png(out.path_join("R02_center.png"))!=OK:
+                push_error("R02 natural center capture failed")
+                quit(1)
+                return
         var row: Dictionary=world.pve_realm_art_profile.duplicate(true) if realm>1 else {"realm":1,"name":"Thanh Trúc Lâm","status":"R01_regression_capture"}
         row["actual_draw_receipt"]=receipt
         row["overview"]=overview_name
@@ -105,7 +132,7 @@ func _run() -> void:
         await process_frame
         await process_frame
     var finite_receipts: Array[Dictionary]=[]
-    var finite_realms: Array=[2,3,5,9] if golden_only else [2,14,30]
+    var finite_realms: Array=[2] if natural_only else ([2,3,5,9] if golden_only else [2,14,30])
     for realm in finite_realms:
         var route: String="hunt_r%02d"%realm
         var state:=SimulationState.new()
@@ -144,7 +171,7 @@ func _run() -> void:
         var actual:=presenter.biome_draw_receipt()
         var image:=viewport.get_texture().get_image()
         var image_name: String="R%02d_finite_encounter.png"%realm
-        if str(actual.get("route_id",""))!=route or int(actual.get("pages",0))!=5 or (actual.get("drawn_ids",[]) as Array).is_empty() or before!=session.battle.actors or before_time!=session.battle.now or image==null or image.save_png(out.path_join(image_name))!=OK:
+        if str(actual.get("route_id",""))!=route or int(actual.get("pages",0))!=(6 if realm==2 and not natural.is_empty() else 5) or (actual.get("drawn_ids",[]) as Array).is_empty() or before!=session.battle.actors or before_time!=session.battle.now or image==null or image.save_png(out.path_join(image_name))!=OK:
             push_error("Finite encounter renderer gate failed "+route)
             quit(1)
             return
