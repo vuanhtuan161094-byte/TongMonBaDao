@@ -1,0 +1,306 @@
+{
+  "parent": "93f7ddc620c2d04ba119a7824c286c9c51e60f47",
+  "scope": "offline source evidence only",
+  "library": "https://chatgpt.com/library/d/6b235b6414588191bb24e3680b31f50b",
+  "archive_sha256": "353757bab6eadb8d55b9d41795448b0471e24ff14383cf798f3b8e360c04790b",
+  "quilt_and_transition": {
+    "scope": "offline real source benchmark; not Godot render",
+    "source_at08_sha256": "4360ac34dcc841a895badc6d7d017feeba656ade951579980ce0ec278deb76e4",
+    "at08_page_sha256": "0a1e5d9ec05e249cba940d97d628f0da64df32fefc68ad90be499f29f87f53ff",
+    "at08_entries": [
+      {
+        "id": "NT01_grass_soil",
+        "rect": [
+          4,
+          4,
+          408,
+          408
+        ],
+        "tangent_y_before": 6.423,
+        "tangent_y_after": 0.722,
+        "transverse_x_before": 20.717,
+        "transverse_x_after": 20.717
+      },
+      {
+        "id": "NT02_moss_soil",
+        "rect": [
+          420,
+          4,
+          408,
+          408
+        ],
+        "tangent_y_before": 7.173,
+        "tangent_y_after": 0.912,
+        "transverse_x_before": 23.627,
+        "transverse_x_after": 23.614
+      },
+      {
+        "id": "NT03_soil_ochre_path",
+        "rect": [
+          836,
+          4,
+          408,
+          408
+        ],
+        "tangent_y_before": 6.277,
+        "tangent_y_after": 0.731,
+        "transverse_x_before": 23.028,
+        "transverse_x_after": 23.033
+      },
+      {
+        "id": "NT04_grass_path",
+        "rect": [
+          4,
+          420,
+          408,
+          408
+        ],
+        "tangent_y_before": 8.554,
+        "tangent_y_after": 0.722,
+        "transverse_x_before": 24.813,
+        "transverse_x_after": 24.885
+      },
+      {
+        "id": "NT05_moss_slate",
+        "rect": [
+          420,
+          420,
+          408,
+          408
+        ],
+        "tangent_y_before": 6.78,
+        "tangent_y_after": 0.694,
+        "transverse_x_before": 17.457,
+        "transverse_x_after": 17.424
+      },
+      {
+        "id": "NT06_gravel_path",
+        "rect": [
+          836,
+          420,
+          408,
+          408
+        ],
+        "tangent_y_before": 5.845,
+        "tangent_y_after": 0.933,
+        "transverse_x_before": 12.696,
+        "transverse_x_after": 12.817
+      },
+      {
+        "id": "NT07_slate_gravel",
+        "rect": [
+          4,
+          836,
+          408,
+          408
+        ],
+        "tangent_y_before": 5.381,
+        "tangent_y_after": 0.933,
+        "transverse_x_before": 20.364,
+        "transverse_x_after": 20.342
+      },
+      {
+        "id": "NT08_grass_moss",
+        "rect": [
+          420,
+          836,
+          408,
+          408
+        ],
+        "tangent_y_before": 6.685,
+        "tangent_y_after": 0.768,
+        "transverse_x_before": 12.737,
+        "transverse_x_after": 12.621
+      },
+      {
+        "id": "NT09_soil_slate",
+        "rect": [
+          836,
+          836,
+          408,
+          408
+        ],
+        "tangent_y_before": 4.877,
+        "tangent_y_after": 0.781,
+        "transverse_x_before": 19.08,
+        "transverse_x_after": 19.078
+      }
+    ],
+    "at07": [
+      {
+        "id": "NG01",
+        "source_sha256": "16b69a89f5e72cc8dec5b5918a9684d480fb3e9d9ceafc4f77835460f9d7a764",
+        "repeat": {
+          "lag_x": 1,
+          "lag_y": 1,
+          "luma_sd": 6.958,
+          "edge_mae": 1.822
+        },
+        "quilt": {
+          "lag_x": 0.0225,
+          "lag_y": 0.0013,
+          "luma_sd": 5.887,
+          "edge_mae": 1.766
+        },
+        "seconds": 4.004
+      },
+      {
+        "id": "NG02",
+        "source_sha256": "61d7cc2212834500076b89b4ec70105a2fb8660a9981a0828df128958c6cd3bd",
+        "repeat": {
+          "lag_x": 1,
+          "lag_y": 1,
+          "luma_sd": 5.541,
+          "edge_mae": 1.529
+        },
+        "quilt": {
+          "lag_x": -0.0582,
+          "lag_y": -0.0293,
+          "luma_sd": 5.243,
+          "edge_mae": 1.47
+        },
+        "seconds": 4.084
+      },
+      {
+        "id": "NG06",
+        "source_sha256": "a8a1649124973e8fb1f6bbf05f18843367aa9fca1f8801711928da2af3853b87",
+        "repeat": {
+          "lag_x": 1,
+          "lag_y": 1,
+          "luma_sd": 6.555,
+          "edge_mae": 2.46
+        },
+        "quilt": {
+          "lag_x": 0.0013,
+          "lag_y": -0.0135,
+          "luma_sd": 5.744,
+          "edge_mae": 2.31
+        },
+        "seconds": 4.006
+      }
+    ],
+    "method": "minimum-cost overlap cut, deterministic seed; AT08 mixed-boundary Poisson tangent only; no global blur",
+    "status": "candidate"
+  },
+  "chunk_compare": [
+    {
+      "id": "NG01",
+      "source": {
+        "luma_sd": 5.887,
+        "edge_mae": 1.766
+      },
+      "r3_original_blend": {
+        "luma_sd": 4.895,
+        "edge_mae": 1.509,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.223
+      },
+      "variance_cap": {
+        "luma_sd": 5.59,
+        "edge_mae": 1.737,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.203
+      },
+      "variance_preserve_direction": {
+        "luma_sd": 5.579,
+        "edge_mae": 1.741,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.308
+      }
+    },
+    {
+      "id": "NG02",
+      "source": {
+        "luma_sd": 5.243,
+        "edge_mae": 1.47
+      },
+      "r3_original_blend": {
+        "luma_sd": 4.202,
+        "edge_mae": 1.238,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.076
+      },
+      "variance_cap": {
+        "luma_sd": 4.8,
+        "edge_mae": 1.422,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.196
+      },
+      "variance_preserve_direction": {
+        "luma_sd": 4.769,
+        "edge_mae": 1.418,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.105
+      }
+    },
+    {
+      "id": "NG06",
+      "source": {
+        "luma_sd": 5.744,
+        "edge_mae": 2.31
+      },
+      "r3_original_blend": {
+        "luma_sd": 4.705,
+        "edge_mae": 1.97,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.136
+      },
+      "variance_cap": {
+        "luma_sd": 5.351,
+        "edge_mae": 2.264,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.276
+      },
+      "variance_preserve_direction": {
+        "luma_sd": 5.379,
+        "edge_mae": 2.264,
+        "overlap_equal": true,
+        "deterministic": true,
+        "seconds_4_bakes": 1.037
+      }
+    }
+  ],
+  "context": {
+    "source": "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+    "head": "93f7ddc620c2d04ba119a7824c286c9c51e60f47",
+    "full_chars": 270577,
+    "selected_function_chars": 7312,
+    "method": "exact source slicing in connector; no whole-checkout Python CLI benchmark",
+    "selected": [
+      {
+        "name": "_pve_quiet_ground_page",
+        "start_line": 675,
+        "end_line": 710,
+        "chars": 2139
+      },
+      {
+        "name": "_pve_material_uvs",
+        "start_line": 723,
+        "end_line": 734,
+        "chars": 707
+      },
+      {
+        "name": "_pve_golden_scenery",
+        "start_line": 1475,
+        "end_line": 1533,
+        "chars": 2763
+      },
+      {
+        "name": "_pve_golden_ground_weights",
+        "start_line": 2883,
+        "end_line": 2916,
+        "chars": 1703
+      }
+    ],
+    "python_core_fixture": "PASS exact committed Git fixture, multiline signature, body omission, lexical caller; full repo CLI not run"
+  },
+  "visual_limits": "Quilting reduces visible recurrence; PXT08 rotations create alternating brush directions, prefer preserve-direction comparison candidate. AT08 tangent seam reduced, cross-material endpoint color match unverified. No Godot runtime."
+}

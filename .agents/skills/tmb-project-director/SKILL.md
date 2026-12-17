@@ -33,3 +33,6 @@ Use the director plus one specialist for the active subtask; switch specialists 
 
 ## External reference concepts
 Adapt ideas selectively from setcodes/gamedev-skills (game-designer + godot-gamedev) and bgrenat/godot-game-dev-studio (studio-router). Never import another game's fixed economic model or engine version defaults. See docs/AI_AGENT_SKILLS_TMB_2026-10-22.md for source links and license/usage notes.
+
+## Bounded harness retrieval (owner 2026-12-17)
+Use the existing `tmb_context.py` symbol packet (8 exact GDScript identifiers, 12000 characters default, 16000 maximum) and canonical `GAMEPLAY_INDEX`. Explicitly distinguish lexical references from resolved calls; fetch omitted function bodies/actual line ranges before writes. The current checkpoint remains status authority; no duplicate ledger, no arbitrary agent or external API. Follow Git/receipt/artifact lineage rather than redoing finished experiments. Use descriptive expected-HEAD commit and record source-created/stored/integrated/runtime/owner acceptance as separate states in existing scoped docs. A new context is not a reset. OpenAI Harness Engineering and Anthropic long-running harness inform this method; no Codex or Claude execution.

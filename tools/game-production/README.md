@@ -17,3 +17,16 @@ blender -b scene.blend -P render_sprites.py
 ```
 Additional installed utilities: ImageMagick, libvips, cwebp, pngquant, optipng, jq, ripgrep, Inkscape. Use existing Godot pin and project Web build; no engine replacement. Python atlas packing substitutes for paid TexturePacker. LibreSprite (https://github.com/LibreSprite/LibreSprite) is optional future evaluation, not installed. ImageGen is external to CI. No unreviewed external scripts or unlicensed distribution.
 Use layers for ground, detail, objects, collision, spawn, occlusion when relevant. Atlas retains original size and rect, no rotation; crop saves offset. Never guess pivot or timing. Tool smoke uses synthetic images, verifies installation only, and is not gameplay evidence. Apt versions are recorded, not pinned; Python and research npm packages pinned. Dedicated workflow runs only when its own toolkit changes or manual dispatch is available; never install full suite per normal commit.
+
+## Bounded symbol retrieval and real-source natural terrain
+Use the existing context router, not an additional agent:
+```bash
+python tools/luna/tmb_context.py --symbol-file godot/src/presentation/p3/sect_isometric_world_v1.gd --symbol _pve_golden_ground_weights --symbol _pve_material_uvs --references --max-chars 12000
+```
+Exact committed HEAD, 1–8 names; lexical GDScript definitions and possible references, not semantic LSP resolution. Omitted body or limited candidate scan is explicit. Inspect exact source before writes. Aider RepoMap, Serena and Repomix inform the method; no external agent, model API or code dependency is installed.
+```bash
+# Offline source prep; Python with numpy, Pillow, scipy (FFT/DCT); measured scipy 1.17.0.
+python tools/art/pxt08_terrain_r3/tools/natural_terrain.py --at07 /path/to/extracted/AT07 --at08 /path/to/AT08_MASTER.png --out /tmp/natural-terrain
+python tools/art/pxt08_terrain_r3/tools/chunk_bake.py --source /tmp/natural-terrain/NG02_quilt.png --variance-cap --preserve-direction --out /tmp/natural-terrain-chunks
+```
+Use the actual source archive linked in the existing art direction, not screenshots or scenic AI concepts. Preserve directional transition axes. Existing PXT08 defaults stay unchanged. This is source preparation, not live activation or a new studio. No batch of new CI workflows.

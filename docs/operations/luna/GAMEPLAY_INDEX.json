@@ -203,9 +203,11 @@
         "tools/art/",
         "tools/vfx/",
         "tools/game-production/",
-        "godot/assets/"
+        "godot/assets/",
+        "godot/art/pve_direct_map/"
       ],
       "documents": [
+        "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
         "docs/P3_ART_BIBLE.md",
         "docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md",
         "docs/operations/luna/MONSTER_ART_HANDOFF_20261202.md",

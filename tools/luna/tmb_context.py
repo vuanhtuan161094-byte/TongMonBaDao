@@ -85,6 +85,85 @@ def routing_paths(paths, index, domain=None, history=False):
     return out
 
 
+# GDScript lexical retrieval only; not a semantic parser. Exact HEAD source.
+FUNC_DEF = re.compile(r'^([ \t]*)(?:static\s+)?func\s+([A-Za-z_]\w*)\s*\(')
+
+def gd_symbols(source, names):
+    lines = source.splitlines()
+    out = []
+    for start, line in enumerate(lines):
+        match = FUNC_DEF.match(line)
+        if not match or match.group(2) not in names:
+            continue
+        indent = len(match.group(1).expandtabs(4))
+        end = start + 1
+        # Include multi-line signatures and nested statements. An unindented
+        # nonblank line ends a function except a closing signature delimiter.
+        while end < len(lines):
+            raw = lines[end]
+            body = raw.lstrip(' \t')
+            if body and len(raw[:len(raw)-len(body)].expandtabs(4)) <= indent and not body.startswith((')', ']', '}')):
+                break
+            end += 1
+        while end > start+1 and not lines[end-1].strip():
+            end -= 1
+        out.append({'name': match.group(2), 'start_line': start+1, 'end_line': end,
+                    'source': '\n'.join(lines[start:end])})
+    return out
+
+
+def symbol_packet(root, head, paths, names, max_chars, references=False, limit=80):
+    """Read only exact matches in explicitly scoped committed GDScript files."""
+    names = list(dict.fromkeys(names))
+    if not names or len(names)>8 or any(not re.fullmatch(r'[A-Za-z_]\w*', s) for s in names):
+        raise ValueError('use 1..8 exact GDScript function identifiers')
+    files = [p for p in paths if p.endswith('.gd')]
+    packet = {'head': head, 'kind': 'gdscript_lexical_exact_head', 'names': names,
+              'definitions': [], 'references': [], 'omitted': 0,
+              'note': 'Lexical references are candidates, not resolved calls. Omitted body is not approval. Fetch exact line range before edits.'}
+    if not files:
+        return packet
+    cmd = ['git','grep','-l','-z','-F']
+    for name in names: cmd += ['-e',name]
+    result = subprocess.run(cmd+[head,'--',*files],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8')
+    if result.returncode not in (0,1):
+        raise RuntimeError(result.stderr.strip())
+    hits = set(x.split(':',1)[1] for x in result.stdout.split('\0') if ':' in x)
+    candidates = [p for p in files if p in hits]
+    packet['candidate_files'] = len(candidates)
+    packet['candidate_files_scanned'] = min(limit,len(candidates))
+    packet['candidate_scan_truncated'] = len(candidates)>limit
+    def fits():
+        return len(json.dumps(packet,ensure_ascii=False,indent=2))+64 <= max_chars
+    refs = []
+    pattern = re.compile(r'\b(?:'+ '|'.join(map(re.escape,names))+r')\b')
+    for path in candidates[:limit]:
+        source = git('show',f'{head}:{path}',cwd=root)
+        for item in gd_symbols(source,set(names)):
+            row = {'path':path,**item}
+            packet['definitions'].append(row)
+            if not fits():
+                packet['definitions'].pop()
+                row = {k:v for k,v in row.items() if k!='source'}
+                row['body_omitted']=True
+                packet['definitions'].append(row)
+                if not fits(): packet['definitions'].pop(); packet['omitted']+=1
+        if references:
+            for i,line in enumerate(source.splitlines(),1):
+                if not line.lstrip().startswith('#') and not FUNC_DEF.match(line) and pattern.search(line):
+                    refs.append({'path':path,'line':i,'text':line.strip()[:240]})
+    for row in refs:
+        packet['references'].append(row)
+        if not fits(): packet['references'].pop(); packet['omitted']+=1
+    packet['missing_names']=[n for n in names if not any(x['name']==n for x in packet['definitions'])]
+    # Never emit a partial JSON record or silently exceed the cap.
+    while len(json.dumps(packet,ensure_ascii=False,indent=2))>max_chars:
+        if packet['references']: packet['references'].pop()
+        elif packet['definitions']: packet['definitions'].pop()
+        else: raise ValueError('metadata exceeds character budget')
+        packet['omitted']+=1
+    return packet
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("terms", nargs="*", help="Case-insensitive path keywords, any match")
@@ -92,7 +171,17 @@ def main():
     p.add_argument("--domain", help="Select a domain from the current routing index")
     p.add_argument("--history", action="store_true", help="Include history in this checkout only")
     p.add_argument("--asset-summary", action="store_true", help="Read-only committed asset SHA inventory")
+    p.add_argument("--symbol", action="append", default=[], help="Exact GDScript function name; repeat up to eight")
+    p.add_argument("--symbol-file", action="append", default=[], help="Exact committed .gd path; explicit read scope")
+    p.add_argument("--references", action="store_true", help="Include bounded lexical reference candidates")
+    p.add_argument("--max-chars", type=int, default=12000, help="Hard character cap on symbol JSON (1000..16000)")
     args = p.parse_args()
+    if not 1000 <= args.max_chars <= 16000:
+        p.error("max-chars must be 1000..16000")
+    if (args.symbol_file or args.references) and not args.symbol:
+        p.error("--symbol-file and --references require --symbol")
+    if len(args.symbol_file) > 8:
+        p.error("at most eight explicit symbol files")
     if not 1 <= args.limit <= 500:
         p.error("limit must be 1..500")
     root = Path(git("rev-parse", "--show-toplevel").strip())
@@ -102,9 +191,29 @@ def main():
     if branch != BRANCH:
         p.error(f"not the ONE GAME checkout ({branch}); sync the authorized branch first")
     if args.asset_summary:
-        if args.terms or args.domain or args.history:
+        if args.terms or args.domain or args.history or args.symbol:
             p.error("--asset-summary cannot be combined with search options")
         print(json.dumps({"head": head, "branch": branch, **asset_summary(root, head, min(args.limit, 20))}, ensure_ascii=False, indent=2))
+        return
+    if args.symbol:
+        # Explicit committed snapshot, not dirty worktree. Never expand the
+        # domain's dependencies or historical roots implicitly.
+        index = json.loads(git("show", f"{head}:{INDEX}", cwd=root))
+        all_paths = git("ls-tree", "-r", "--name-only", "-z", head, cwd=root).split("\0")
+        try:
+            scope = routing_paths(all_paths, index, args.domain, args.history)
+            if args.symbol_file:
+                allowed = set(routing_paths(all_paths, index, None, args.history))
+                if any(x not in allowed or not x.endswith(".gd") for x in args.symbol_file):
+                    p.error("explicit symbol file must be an eligible tracked .gd; use --history only when authorized")
+                scope = list(dict.fromkeys(args.symbol_file))
+            if args.terms:
+                scope = [x for x in scope if any(t.casefold() in x.casefold() for t in args.terms)]
+            packet = symbol_packet(root, head, scope, args.symbol, args.max_chars,
+                                   args.references, min(args.limit, 80))
+        except (KeyError, ValueError, RuntimeError) as exc:
+            p.error(str(exc))
+        print(json.dumps(packet, ensure_ascii=False, indent=2))
         return
     domains = index["domains"]
     if args.domain and args.domain not in domains:
