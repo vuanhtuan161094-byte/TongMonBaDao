@@ -26,7 +26,7 @@
       "map_id": "monster_map_r02_linh_vu_son",
       "route_id": "hunt_r02",
       "name": "Linh Vụ Sơn",
-      "status": "natural_mountain_landscape_candidate",
+      "status": "natural_mountain_foothill_candidate",
       "pattern": "mountain",
       "tall": [
         "BP_pine",
@@ -242,7 +242,7 @@
           "BP_cliff",
           31,
           42,
-          395
+          355
         ],
         [
           "BP_ledge",
@@ -266,7 +266,7 @@
           "BP_cliff",
           56,
           39,
-          435
+          320
         ],
         [
           "BP_ledge",
@@ -278,13 +278,13 @@
           "BP_cliff",
           66,
           41,
-          365
+          285
         ],
         [
           "BP_cliff",
           130,
           52,
-          405
+          330
         ],
         [
           "BP_scholar_rock",
@@ -308,7 +308,7 @@
           "BP_cliff",
           150,
           65,
-          355
+          280
         ],
         [
           "BP_ledge",
@@ -320,7 +320,7 @@
           "BP_cliff",
           15,
           100,
-          380
+          345
         ],
         [
           "BP_scholar_rock",
@@ -344,13 +344,13 @@
           "BP_cliff",
           40,
           112,
-          365
+          290
         ],
         [
           "BP_cliff",
           76,
           176,
-          365
+          300
         ],
         [
           "BP_ledge",
@@ -380,10 +380,160 @@
           "BP_cliff",
           124,
           177,
-          370
+          315
+        ],
+        [
+          "BP_ledge",
+          33,
+          44,
+          181
+        ],
+        [
+          "BP_eroded_rock",
+          32,
+          45,
+          105
+        ],
+        [
+          "BP_ledge",
+          43,
+          43,
+          235
+        ],
+        [
+          "BP_pine_cluster",
+          42,
+          44,
+          156
+        ],
+        [
+          "BP_ledge",
+          58,
+          41,
+          172
+        ],
+        [
+          "BP_eroded_rock",
+          57,
+          42,
+          117
+        ],
+        [
+          "BP_ledge",
+          68,
+          43,
+          159
+        ],
+        [
+          "BP_alpine",
+          67,
+          44,
+          75
+        ],
+        [
+          "BP_ledge",
+          132,
+          54,
+          175
+        ],
+        [
+          "BP_eroded_rock",
+          131,
+          55,
+          108
+        ],
+        [
+          "BP_ledge",
+          142,
+          61,
+          226
+        ],
+        [
+          "BP_pine_cluster",
+          143,
+          60,
+          151
+        ],
+        [
+          "BP_ledge",
+          152,
+          67,
+          150
+        ],
+        [
+          "BP_ledge",
+          17,
+          102,
+          185
+        ],
+        [
+          "BP_eroded_rock",
+          16,
+          103,
+          110
+        ],
+        [
+          "BP_ledge",
+          32,
+          110,
+          224
+        ],
+        [
+          "BP_pine_cluster",
+          31,
+          111,
+          154
+        ],
+        [
+          "BP_ledge",
+          42,
+          114,
+          160
+        ],
+        [
+          "BP_alpine",
+          41,
+          115,
+          68
+        ],
+        [
+          "BP_ledge",
+          78,
+          178,
+          164
+        ],
+        [
+          "BP_eroded_rock",
+          77,
+          179,
+          106
+        ],
+        [
+          "BP_ledge",
+          110,
+          185,
+          215
+        ],
+        [
+          "BP_pine_cluster",
+          109,
+          186,
+          147
+        ],
+        [
+          "BP_ledge",
+          126,
+          179,
+          173
+        ],
+        [
+          "BP_alpine",
+          125,
+          180,
+          73
         ]
       ],
-      "golden_art_direction": "Linh Vu Son mountain-pass landscape: four asymmetric staggered rock ridges, one gate beside the main trail at (53,57), mixed pine groves with smaller foot-slope vegetation, open central encounter floor. Existing sprite art only; no physical elevation or navigation.",
+      "golden_art_direction": "Linh Vu Son mountain-pass landscape: four asymmetric staggered rock ridges, one gate beside the main trail at (53,57), mixed pine groves with smaller foot-slope vegetation, open central encounter floor. Existing sprite art only; no physical elevation or navigation. CI561 foothill correction: staggered low rock and pine silhouettes overlap hard cliff foot cuts; varied peak heights break repeated profiles. Roadside gate and center unchanged.",
       "natural_baked_ground": true,
       "natural_ground": {
         "file": "R02_natural_runtime.webp",
