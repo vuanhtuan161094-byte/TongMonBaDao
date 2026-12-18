@@ -24,3 +24,6 @@ Display impact: %max HP healed, %next-layer XP granted, minutes of active cultiv
 
 ## Sources
 Concepts adapted, not blindly copied, from NVlabs/Skill2Env game-balance-check and setcodes/gamedev-skills game-designer; the original balance configuration of TMB overrides generic free-to-play or monetization templates.
+
+## Owner 2026-12-18 — Red Team and player value
+Use [Golden Gameplay research](../../../docs/design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_GAMEPLAY_R1_R3.md) for candidate vs live source, paired policy comparisons, Pareto dominance, exact cash transfer accounting, stock/active-time bottlenecks and conditional useful-loot/gate tails. Measure opportunity costs and actual outcomes, not number of recipes. Do not treat shadow LT as cash, synthetic test as earned play, or probabilistic model as player retention. Actual EXP and current source/owner overrides supersede historical no-kill-XP text; current 480 population scope/real measured roster supersedes old speculative 1000–3000 example. No tuning or activation from research; assess enjoyment, agency and transparent recovery without coercive mechanics. Reuse evidence, no broad QA.
