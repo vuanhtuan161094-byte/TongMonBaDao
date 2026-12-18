@@ -53,6 +53,32 @@ func _run() -> void:
             quit(1)
             return
         page_hashes["r02_natural"]=actual_hash
+    var r04_profile:=SectIsometricWorldV1.pve_biome_profile_for_route("hunt_r04")
+    var premium_entries: Dictionary={}
+    var premium_page_count:=0
+    if not str(r04_profile.get("premium_atlas", "")).is_empty():
+        var premium_manifest: Variant=JSON.parse_string(FileAccess.get_file_as_string(atlas_root+str(r04_profile["premium_atlas"])))
+        if not premium_manifest is Dictionary:
+            push_error("R04 premium registry unavailable")
+            quit(1)
+            return
+        premium_entries=premium_manifest["entries"]
+        premium_page_count=(premium_manifest["pages"] as Dictionary).size()
+        for premium_page in premium_manifest["pages"]:
+            var premium_info: Dictionary=premium_manifest["pages"][premium_page]
+            var premium_hash:=FileAccess.get_sha256(atlas_root+str(premium_info["file"]))
+            if premium_hash!=str(premium_info["sha256"]):
+                push_error("R04 premium atlas hash mismatch "+str(premium_page))
+                quit(1)
+                return
+            page_hashes[str(premium_page)]=premium_hash
+        var r04_ground: Dictionary=r04_profile["natural_ground"]
+        var r04_hash:=FileAccess.get_sha256(atlas_root+str(r04_ground["file"]))
+        if r04_hash!=str(r04_ground["sha256"]):
+            push_error("R04 premium ground hash mismatch")
+            quit(1)
+            return
+        page_hashes["r04_premium_ground"]=r04_hash
     var landscape_realms: Array=[1,2,3,4] if r04_landscape_only else ([1,2,3] if r03_landscape_only else ([1,2] if natural_only else ([1,2,3,5,9] if golden_only else range(1,31))))
     for realm in landscape_realms:
         var viewport:=SubViewport.new()
@@ -100,13 +126,16 @@ func _run() -> void:
         var natural_id: String=str(world.pve_realm_art_profile.get("ground",""))
         var expected_pages:=4 if realm==1 else (6 if natural_active else 5)
         var expected_regions:=43 if realm==1 else (84 if natural_active else 83)
+        if realm==4 and not premium_entries.is_empty():
+            expected_pages+=premium_page_count
+            expected_regions+=premium_entries.size()
         if int(receipt["pages"])!=expected_pages or int(receipt["regions"])!=expected_regions or (receipt["drawn_ids"] as Array).size()<(3 if natural_active else (5 if golden_only and realm>1 else 8)):
             push_error("Realm atlas consumption failed "+str(realm))
             quit(1)
             return
         if realm>1:
             for id in receipt["drawn_ids"]:
-                if not manifest["entries"].has(id) and not (natural_active and str(id)==natural_id):
+                if not manifest["entries"].has(id) and not (natural_active and str(id)==natural_id) and not (realm==4 and premium_entries.has(id)):
                     push_error("Non-biome asset drawn R%02d "%realm+str(id))
                     quit(1)
                     return
@@ -125,6 +154,12 @@ func _run() -> void:
             var extra_name: String="R02_center.png" if realm==2 else ("R04_entrance.png" if realm==4 else "R03_shore.png")
             if center_image==null or center_image.save_png(out.path_join(extra_name))!=OK:
                 push_error("Natural detail capture failed R%02d"%realm)
+                quit(1)
+                return
+        if realm==4 and not premium_entries.is_empty():
+            receipt=world.pve_world_atlas_receipt()
+            if not (receipt["drawn_ids"] as Array).has("R04_H_05") or not (receipt["drawn_ids"] as Array).has("R04_W_05"):
+                push_error("R04 premium hero or wall was not drawn")
                 quit(1)
                 return
         var row: Dictionary=world.pve_realm_art_profile.duplicate(true) if realm>1 else {"realm":1,"name":"Thanh Trúc Lâm","status":"R01_regression_capture"}

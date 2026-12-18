@@ -1,0 +1,3080 @@
+{
+  "count": 82,
+  "tiles": 9,
+  "props_and_decals": 73,
+  "status": "processed_candidate_not_native",
+  "sources": {
+    "R04-A01.png": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+    "CAV-G01.png": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+    "CAV-P01.png": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+    "R04_WALL01_master.png": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+    "R04-H01.png": "7dd3f382ecfd0b863b2288e5cea91c058a2c7beb1d4d658d3f3014ef49fdece9",
+    "R04_cave_entrance_master.png": "a2f6d454a44913347c351fe3b24488dfc08ac5db78ecd45f09f3aaeef9dc09f8"
+  },
+  "assets": [
+    {
+      "id": "CAV_G_01",
+      "name": "compact_slate",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        0,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        0,
+        418,
+        418
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f23651d16b7daa1b246323aa29912e418edef5838e99b9c344f76dbf43daafdd",
+      "seam_mae_before": [
+        9.2871,
+        7.2552
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_02",
+      "name": "fractured_slate",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        0,
+        1
+      ],
+      "source_cell_rect": [
+        418,
+        0,
+        836,
+        418
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "bd0650f9c043f29e7e43bfd1ede362b9342d7e11beda2058d8fd914f9ca75e64",
+      "seam_mae_before": [
+        10.5989,
+        14.2033
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_03",
+      "name": "fine_basalt_scree",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        0,
+        2
+      ],
+      "source_cell_rect": [
+        836,
+        0,
+        1254,
+        418
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "77f3c57cea20b49590f9b9a334c7b0875155c4d6c8623a2b0350bcfee5f66d13",
+      "seam_mae_before": [
+        9.6188,
+        12.0159
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_04",
+      "name": "dark_basalt_slab",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        1,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        418,
+        418,
+        836
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8700e45d61cdf163f7bcbcb6e368e901ab4b945648df92bf2ee02ed846bf2e66",
+      "seam_mae_before": [
+        6.8285,
+        8.9625
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_05",
+      "name": "matte_obsidian",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        1,
+        1
+      ],
+      "source_cell_rect": [
+        418,
+        418,
+        836,
+        836
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "64b491cfa4cc2a94b33598e42c093ea98d67b2a0d4b524b6f14fc14385f45dbc",
+      "seam_mae_before": [
+        8.4083,
+        7.0813
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_06",
+      "name": "damp_cave_stone",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        1,
+        2
+      ],
+      "source_cell_rect": [
+        836,
+        418,
+        1254,
+        836
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1b0978128d3b0e3c77fccb7c715e0e43148f82d4300a7faddb59127facdf17d4",
+      "seam_mae_before": [
+        13.2671,
+        10.7815
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_07",
+      "name": "worn_mineral_trail",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        2,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        836,
+        418,
+        1254
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "39c815eea0ef9efbc36b4e4bb689d66638e136e70248f00b4622f7538c92e03f",
+      "seam_mae_before": [
+        10.4833,
+        11.3971
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_08",
+      "name": "dark_silt",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        2,
+        1
+      ],
+      "source_cell_rect": [
+        418,
+        836,
+        836,
+        1254
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "b3144c598e9ff17a3dc366fe173b07db9d9e392145fe8ac9ac66176bba7028cb",
+      "seam_mae_before": [
+        6.7863,
+        5.6619
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_G_09",
+      "name": "mineral_veined_stone",
+      "kind": "tile",
+      "source": "CAV-G01.png",
+      "source_sha256": "e8e9303ece93013ded9b7ab80e241cf6e58b2eac0f7be3f2ffac991fc167e66e",
+      "cell": [
+        2,
+        2
+      ],
+      "source_cell_rect": [
+        836,
+        836,
+        1254,
+        1254
+      ],
+      "size": [
+        418,
+        418
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "674f984b8644dd9fba96d9439193ea8a5defb5b55faa6efd27f251b70fe1399d",
+      "seam_mae_before": [
+        9.0359,
+        8.9809
+      ],
+      "seam_mae_after": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "CAV_P_01",
+      "name": "flat_slate_chip",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        0,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        0,
+        209,
+        209
+      ],
+      "alpha_bbox": [
+        23,
+        77,
+        195,
+        160
+      ],
+      "size": [
+        172,
+        83
+      ],
+      "anchor": [
+        0.38596,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 83,
+      "sha256": "bd0856e06bde65ea149f7508074c00d8acc0c95fd8bca8bd32308c1283aec20b",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_02",
+      "name": "paired_slate_chips",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        0,
+        1
+      ],
+      "source_cell_rect": [
+        209,
+        0,
+        418,
+        209
+      ],
+      "alpha_bbox": [
+        28,
+        72,
+        195,
+        164
+      ],
+      "size": [
+        167,
+        92
+      ],
+      "anchor": [
+        0.70482,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 92,
+      "sha256": "9bf08e4b13b7517cbd6137c71a7869f14bf914911bf6a5d76d38b552134d8a7b",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_03",
+      "name": "stacked_flakes",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        0,
+        2
+      ],
+      "source_cell_rect": [
+        418,
+        0,
+        627,
+        209
+      ],
+      "alpha_bbox": [
+        20,
+        61,
+        191,
+        171
+      ],
+      "size": [
+        171,
+        110
+      ],
+      "anchor": [
+        0.34706,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 110,
+      "sha256": "93044e576709c1fa3f06f7740ef52d00119bb1607b2267be76776abd4ec344d4",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_04",
+      "name": "angular_rubble",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        0,
+        3
+      ],
+      "source_cell_rect": [
+        627,
+        0,
+        836,
+        209
+      ],
+      "alpha_bbox": [
+        15,
+        47,
+        193,
+        175
+      ],
+      "size": [
+        178,
+        128
+      ],
+      "anchor": [
+        0.40113,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 128,
+      "sha256": "2fc1596c1b12f91ec58499893c03a5495d9eb282680df441cba4c25e559ddf27",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_05",
+      "name": "dark_pebble_scatter",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        0,
+        4
+      ],
+      "source_cell_rect": [
+        836,
+        0,
+        1045,
+        209
+      ],
+      "alpha_bbox": [
+        24,
+        77,
+        188,
+        157
+      ],
+      "size": [
+        164,
+        80
+      ],
+      "anchor": [
+        0.11656,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 80,
+      "sha256": "097ae4ccab01253857f9685c402672184c67e6f6ae8d9e8adf2e2d4194835844",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_06",
+      "name": "fractured_slab",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        0,
+        5
+      ],
+      "source_cell_rect": [
+        1045,
+        0,
+        1254,
+        209
+      ],
+      "alpha_bbox": [
+        19,
+        56,
+        195,
+        175
+      ],
+      "size": [
+        176,
+        119
+      ],
+      "anchor": [
+        0.44571,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 119,
+      "sha256": "f9155423d20cadc82527ea3da9f5ebfd9a8930bc892c70d5883ea58390e750af",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_07",
+      "name": "small_basalt_boulder",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        1,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        209,
+        209,
+        418
+      ],
+      "alpha_bbox": [
+        28,
+        56,
+        179,
+        173
+      ],
+      "size": [
+        151,
+        117
+      ],
+      "anchor": [
+        0.4,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 117,
+      "sha256": "0518d5d90dba8b032c707ad38f548d27bce7c1b0e222fd11f5e7feebbff22c93",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_08",
+      "name": "twin_boulders",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        1,
+        1
+      ],
+      "source_cell_rect": [
+        209,
+        209,
+        418,
+        418
+      ],
+      "alpha_bbox": [
+        18,
+        45,
+        193,
+        176
+      ],
+      "size": [
+        175,
+        131
+      ],
+      "anchor": [
+        0.68391,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 131,
+      "sha256": "775453d6e338d22208305f836b1718df6dcaa7dc83c9665869f691dc91a61012",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_09",
+      "name": "low_rock_pile",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        1,
+        2
+      ],
+      "source_cell_rect": [
+        418,
+        209,
+        627,
+        418
+      ],
+      "alpha_bbox": [
+        16,
+        69,
+        195,
+        164
+      ],
+      "size": [
+        179,
+        95
+      ],
+      "anchor": [
+        0.27247,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 95,
+      "sha256": "72f76a351cd5cf096801defb8257344b9a05c32cb68584e415d06155ef20cb2c",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_10",
+      "name": "weathered_rock",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        1,
+        3
+      ],
+      "source_cell_rect": [
+        627,
+        209,
+        836,
+        418
+      ],
+      "alpha_bbox": [
+        21,
+        44,
+        181,
+        178
+      ],
+      "size": [
+        160,
+        134
+      ],
+      "anchor": [
+        0.28302,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 134,
+      "sha256": "0220afae8e0d9768e1d4a137de941ec04e810a83d4fa34819af1cbbda132d2bb",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_11",
+      "name": "rock_foot_wedge",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        1,
+        4
+      ],
+      "source_cell_rect": [
+        836,
+        209,
+        1045,
+        418
+      ],
+      "alpha_bbox": [
+        14,
+        64,
+        194,
+        172
+      ],
+      "size": [
+        180,
+        108
+      ],
+      "anchor": [
+        0.36313,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 108,
+      "sha256": "d6683eb74950316da39057da2c66d376fc90b3665f85ea0f1176b9b8d3e1b395",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_12",
+      "name": "rounded_basalt_chunk",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        1,
+        5
+      ],
+      "source_cell_rect": [
+        1045,
+        209,
+        1254,
+        418
+      ],
+      "alpha_bbox": [
+        22,
+        50,
+        187,
+        173
+      ],
+      "size": [
+        165,
+        123
+      ],
+      "anchor": [
+        0.5,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 123,
+      "sha256": "f44199b53f976604939499cea796812ae1250b3871126d93536d27f35ad9c542",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_13",
+      "name": "single_violet_crystal",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        2,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        418,
+        209,
+        627
+      ],
+      "alpha_bbox": [
+        65,
+        29,
+        146,
+        186
+      ],
+      "size": [
+        81,
+        157
+      ],
+      "anchor": [
+        0.3375,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 157,
+      "sha256": "f52d5979fb532543cda6dced55dc8432245db956fe796b7ad73b8e827d178974",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_14",
+      "name": "double_crystal",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        2,
+        1
+      ],
+      "source_cell_rect": [
+        209,
+        418,
+        418,
+        627
+      ],
+      "alpha_bbox": [
+        42,
+        22,
+        151,
+        190
+      ],
+      "size": [
+        109,
+        168
+      ],
+      "anchor": [
+        0.48148,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 168,
+      "sha256": "b71d0d2be7ca106a046a2b0261cbd6ffadcfa5bae371a844476df879ab8aa857",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_15",
+      "name": "small_crystal_fan",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        2,
+        2
+      ],
+      "source_cell_rect": [
+        418,
+        418,
+        627,
+        627
+      ],
+      "alpha_bbox": [
+        29,
+        43,
+        177,
+        171
+      ],
+      "size": [
+        148,
+        128
+      ],
+      "anchor": [
+        0.40816,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 128,
+      "sha256": "291c5cc5945aa42638420d3dab7a004517231c40687e82a78bf0bef6b0047a5f",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_16",
+      "name": "dark_obsidian_shard",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        2,
+        3
+      ],
+      "source_cell_rect": [
+        627,
+        418,
+        836,
+        627
+      ],
+      "alpha_bbox": [
+        45,
+        23,
+        163,
+        192
+      ],
+      "size": [
+        118,
+        169
+      ],
+      "anchor": [
+        0.10256,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 169,
+      "sha256": "33ccf48ca5781f04c0235082342c949dca207423e8c8ee7e371b6d636a0e66ab",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_17",
+      "name": "crystal_on_rock",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        2,
+        4
+      ],
+      "source_cell_rect": [
+        836,
+        418,
+        1045,
+        627
+      ],
+      "alpha_bbox": [
+        21,
+        38,
+        169,
+        176
+      ],
+      "size": [
+        148,
+        138
+      ],
+      "anchor": [
+        0.38095,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 138,
+      "sha256": "084c1d875eaa15f478d001b71991c9e4c25f501f112e42adf747e58e12bb0ff3",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_18",
+      "name": "broken_crystal_cluster",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        2,
+        5
+      ],
+      "source_cell_rect": [
+        1045,
+        418,
+        1254,
+        627
+      ],
+      "alpha_bbox": [
+        22,
+        38,
+        187,
+        167
+      ],
+      "size": [
+        165,
+        129
+      ],
+      "anchor": [
+        0.31707,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 129,
+      "sha256": "9ac8d6afa1b064b9ce0c35cf732462fc244190c11af5957fea6ffcf9d82e319d",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_19",
+      "name": "single_stalagmite",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        3,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        627,
+        209,
+        836
+      ],
+      "alpha_bbox": [
+        42,
+        23,
+        169,
+        191
+      ],
+      "size": [
+        127,
+        168
+      ],
+      "anchor": [
+        0.5,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 168,
+      "sha256": "881a6db23869d9c1e8a6b8e0d1fa55675e72346a0632997d710e976fa1c87c81",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_20",
+      "name": "paired_stalagmites",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        3,
+        1
+      ],
+      "source_cell_rect": [
+        209,
+        627,
+        418,
+        836
+      ],
+      "alpha_bbox": [
+        25,
+        21,
+        185,
+        192
+      ],
+      "size": [
+        160,
+        171
+      ],
+      "anchor": [
+        0.48428,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 171,
+      "sha256": "44edac64dbe480adb5448b59ddf130a457c565a477ed171145d5361bf55f8636",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_21",
+      "name": "short_stalagmite_group",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        3,
+        2
+      ],
+      "source_cell_rect": [
+        418,
+        627,
+        627,
+        836
+      ],
+      "alpha_bbox": [
+        25,
+        44,
+        186,
+        183
+      ],
+      "size": [
+        161,
+        139
+      ],
+      "anchor": [
+        0.49375,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 139,
+      "sha256": "1b3052aca1a6388eef6b224c9e7bf6ac400ba02cc7c6e84cc29154ed4de9265d",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_22",
+      "name": "hanging_stalactite",
+      "kind": "hanging",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        3,
+        3
+      ],
+      "source_cell_rect": [
+        627,
+        627,
+        836,
+        836
+      ],
+      "alpha_bbox": [
+        49,
+        25,
+        154,
+        184
+      ],
+      "size": [
+        105,
+        159
+      ],
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 159,
+      "sha256": "86ce34e6725e8de678382a653425825306addff6e3b4e9bd0e0f0013c70fbe05",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_23",
+      "name": "paired_hanging_tips",
+      "kind": "hanging",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        3,
+        4
+      ],
+      "source_cell_rect": [
+        836,
+        627,
+        1045,
+        836
+      ],
+      "alpha_bbox": [
+        30,
+        29,
+        168,
+        185
+      ],
+      "size": [
+        138,
+        156
+      ],
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 156,
+      "sha256": "8ae4d608e60d634da45680e072e44dbfe1049d48814fa23c7491e655a36a8ce9",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_24",
+      "name": "low_cave_shelf",
+      "kind": "hanging",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        3,
+        5
+      ],
+      "source_cell_rect": [
+        1045,
+        627,
+        1254,
+        836
+      ],
+      "alpha_bbox": [
+        14,
+        59,
+        195,
+        173
+      ],
+      "size": [
+        181,
+        114
+      ],
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 114,
+      "sha256": "c16a52a71e1bec3e15c94359778eae40fba91d24acec5620ee2def8ad9039e3a",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_25",
+      "name": "cave_mushroom_single",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        4,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        836,
+        209,
+        1045
+      ],
+      "alpha_bbox": [
+        30,
+        33,
+        171,
+        183
+      ],
+      "size": [
+        141,
+        150
+      ],
+      "anchor": [
+        0.46786,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 150,
+      "sha256": "5a98258feffd69a965db224ec6d15e9e4cca989d4a2142f532c1921954d8e3b3",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_26",
+      "name": "mushroom_cluster",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        4,
+        1
+      ],
+      "source_cell_rect": [
+        209,
+        836,
+        418,
+        1045
+      ],
+      "alpha_bbox": [
+        23,
+        25,
+        189,
+        187
+      ],
+      "size": [
+        166,
+        162
+      ],
+      "anchor": [
+        0.51515,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 162,
+      "sha256": "f08efaa2a92edce923cff3573652b69d7eae2772b232d390a56455a226256297",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_27",
+      "name": "pale_lichen_patch",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        4,
+        2
+      ],
+      "source_cell_rect": [
+        418,
+        836,
+        627,
+        1045
+      ],
+      "alpha_bbox": [
+        18,
+        55,
+        192,
+        161
+      ],
+      "size": [
+        174,
+        106
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 106,
+      "sha256": "2442722b3f3cc1e7df83622b34fb605cca9e7ba4cb5cc0b6f2cda6e99a6b82ff",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_28",
+      "name": "dry_root_knot",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        4,
+        3
+      ],
+      "source_cell_rect": [
+        627,
+        836,
+        836,
+        1045
+      ],
+      "alpha_bbox": [
+        18,
+        41,
+        191,
+        183
+      ],
+      "size": [
+        173,
+        142
+      ],
+      "anchor": [
+        0.06977,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 142,
+      "sha256": "8b379f278eccbfc361d4a6cdb6e24b5ec2ea5ed9786d11965322f0f0d9a8f2aa",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_29",
+      "name": "short_root_bundle",
+      "kind": "prop",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        4,
+        4
+      ],
+      "source_cell_rect": [
+        836,
+        836,
+        1045,
+        1045
+      ],
+      "alpha_bbox": [
+        15,
+        54,
+        193,
+        163
+      ],
+      "size": [
+        178,
+        109
+      ],
+      "anchor": [
+        0.67514,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 109,
+      "sha256": "250e95dce9aef99f0c498379c3023f9354c42ae05b53eeedcbe58324cc6df960",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_30",
+      "name": "tiny_cave_moss",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        4,
+        5
+      ],
+      "source_cell_rect": [
+        1045,
+        836,
+        1254,
+        1045
+      ],
+      "alpha_bbox": [
+        18,
+        83,
+        191,
+        144
+      ],
+      "size": [
+        173,
+        61
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 61,
+      "sha256": "4b21c6da5da5fe0e6f285808005e4ba10464e9a4c51f5d9e42a8dbba8034fc91",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_31",
+      "name": "stone_crack_decal",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        5,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        1045,
+        209,
+        1254
+      ],
+      "alpha_bbox": [
+        16,
+        40,
+        194,
+        167
+      ],
+      "size": [
+        178,
+        127
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 127,
+      "sha256": "bb8674f9c16cb1f44f823d68e9224acbe94e138b6e8d6f5291c6e565e1a9bebd",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_32",
+      "name": "scree_decal",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        5,
+        1
+      ],
+      "source_cell_rect": [
+        209,
+        1045,
+        418,
+        1254
+      ],
+      "alpha_bbox": [
+        19,
+        43,
+        191,
+        158
+      ],
+      "size": [
+        172,
+        115
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 115,
+      "sha256": "5c84c01e1f066372eb1d27e50c59dedc79d7db6b1da5eeeff45e7ac636c4535f",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_33",
+      "name": "damp_stain_decal",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        5,
+        2
+      ],
+      "source_cell_rect": [
+        418,
+        1045,
+        627,
+        1254
+      ],
+      "alpha_bbox": [
+        25,
+        45,
+        187,
+        160
+      ],
+      "size": [
+        162,
+        115
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 115,
+      "sha256": "767962d8cc22b330d1b2d6f6b2f26f693b195763076bc9818231d11080e136b0",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_34",
+      "name": "mineral_vein_decal",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        5,
+        3
+      ],
+      "source_cell_rect": [
+        627,
+        1045,
+        836,
+        1254
+      ],
+      "alpha_bbox": [
+        16,
+        26,
+        193,
+        168
+      ],
+      "size": [
+        177,
+        142
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 142,
+      "sha256": "c33cc8de56a3958bb5114e50372e8d22b629b0252c7a1ddb70cf815d468ac79e",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_35",
+      "name": "scattered_chips_decal",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        5,
+        4
+      ],
+      "source_cell_rect": [
+        836,
+        1045,
+        1045,
+        1254
+      ],
+      "alpha_bbox": [
+        15,
+        50,
+        194,
+        152
+      ],
+      "size": [
+        179,
+        102
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 102,
+      "sha256": "ec5163baf50c3d995859ec46609cf42bb2342fbc1cedb75026722adc3215709a",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "CAV_P_36",
+      "name": "worn_stone_seam_decal",
+      "kind": "decal",
+      "source": "CAV-P01.png",
+      "source_sha256": "4e0caa3f1d4b352601a42be7fec3aa8fc36be9c34c3a166743a08907666e2638",
+      "cell": [
+        5,
+        5
+      ],
+      "source_cell_rect": [
+        1045,
+        1045,
+        1254,
+        1254
+      ],
+      "alpha_bbox": [
+        15,
+        41,
+        194,
+        157
+      ],
+      "size": [
+        179,
+        116
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 116,
+      "sha256": "33f0c234a10422d5437e23cc1c6fc2f43e288133dc3e72da95ecf19a274ff9a8",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_01",
+      "name": "stone_lintel",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        0,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "alpha_bbox": [
+        24,
+        41,
+        290,
+        301
+      ],
+      "size": [
+        266,
+        260
+      ],
+      "anchor": [
+        0.18491,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 260,
+      "sha256": "6e6326f502d792a2f2c54ce0b66d89f42c3dfbc1b8af8e9cce82cf7ccbf3cf73",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.09434,
+          0.94208
+        ],
+        "right": [
+          0.91321,
+          0.73359
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_A_02",
+      "name": "short_cave_pillar",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        0,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "alpha_bbox": [
+        79,
+        66,
+        242,
+        300
+      ],
+      "size": [
+        163,
+        234
+      ],
+      "anchor": [
+        0.48765,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 234,
+      "sha256": "40d38e632187ac48700f69d0d73faaf31f52b3df28393710cc5c06d86d1b2029",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_03",
+      "name": "tall_carved_pillar",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        0,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "alpha_bbox": [
+        77,
+        15,
+        231,
+        299
+      ],
+      "size": [
+        154,
+        284
+      ],
+      "anchor": [
+        0.50327,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 284,
+      "sha256": "2278aa93aded46a095b743a76eb248bf6f9fa440e367299e6defaa52f81189d1",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_04",
+      "name": "broken_cave_pillar",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        0,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "alpha_bbox": [
+        57,
+        108,
+        261,
+        301
+      ],
+      "size": [
+        204,
+        193
+      ],
+      "anchor": [
+        0.54187,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 193,
+      "sha256": "0b84e05be8c6bf04c92ed61833889c243600c56a30f90be74538da4c0244235d",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_05",
+      "name": "shrine_doorway",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        1,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "alpha_bbox": [
+        11,
+        12,
+        301,
+        295
+      ],
+      "size": [
+        290,
+        283
+      ],
+      "anchor": [
+        0.47232,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 283,
+      "sha256": "53efcc3172c997b2925353a67d90c898413360e1d1339492cbc91bab4f158025",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_06",
+      "name": "low_stone_altar",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        1,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "alpha_bbox": [
+        28,
+        121,
+        284,
+        299
+      ],
+      "size": [
+        256,
+        178
+      ],
+      "anchor": [
+        0.62745,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 178,
+      "sha256": "b1b8908abdd9625b4992b7d4f62fb6b3ef46125d17d73ad35ffe548cd84e3d51",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_07",
+      "name": "ancient_stone_arch",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        1,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "alpha_bbox": [
+        15,
+        16,
+        299,
+        299
+      ],
+      "size": [
+        284,
+        283
+      ],
+      "anchor": [
+        0.77385,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 283,
+      "sha256": "76230e1634b9d11fc73286fc439427a0db21fbacb09d8c28235d14183dc8775a",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.10777,
+          0.88652
+        ],
+        "right": [
+          0.89046,
+          0.9539
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_A_08",
+      "name": "collapsed_arch",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        1,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "alpha_bbox": [
+        12,
+        83,
+        301,
+        295
+      ],
+      "size": [
+        289,
+        212
+      ],
+      "anchor": [
+        0.66319,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 212,
+      "sha256": "54dbf842147d39805b14456eecf5b9e50731492f72f0a4cb913dbebf8efb8cf0",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.09375,
+          0.82464
+        ],
+        "right": [
+          0.87847,
+          0.93839
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_A_09",
+      "name": "stair_ne_sw",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        2,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "alpha_bbox": [
+        23,
+        27,
+        292,
+        286
+      ],
+      "size": [
+        269,
+        259
+      ],
+      "anchor": [
+        0.42164,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 259,
+      "sha256": "5d9b563d8937ff825017f5677c8ed673d939b204727eb5cd83146a2a1d151951",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.1791,
+          0.85271
+        ],
+        "right": [
+          0.89552,
+          0.62791
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_A_10",
+      "name": "stair_nw_se",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        2,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "alpha_bbox": [
+        22,
+        27,
+        289,
+        286
+      ],
+      "size": [
+        267,
+        259
+      ],
+      "anchor": [
+        0.61654,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 259,
+      "sha256": "4a6473bce31da6e7725ca7c49351e632a58841634fc04cb56d59493a829dcc9a",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.09774,
+          0.68605
+        ],
+        "right": [
+          0.83083,
+          0.82946
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_A_11",
+      "name": "low_wall_ne_sw",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        2,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "alpha_bbox": [
+        16,
+        40,
+        297,
+        276
+      ],
+      "size": [
+        281,
+        236
+      ],
+      "anchor": [
+        0.15714,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 236,
+      "sha256": "3ba69dff587ed29f300e32706156f5808aa88b4196440754ba92472a2b479ede",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.08214,
+          0.94043
+        ],
+        "right": [
+          0.89821,
+          0.51915
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_A_12",
+      "name": "low_wall_nw_se",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        2,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "alpha_bbox": [
+        17,
+        39,
+        298,
+        276
+      ],
+      "size": [
+        281,
+        237
+      ],
+      "anchor": [
+        0.83571,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 237,
+      "sha256": "21db11bb3fa5a7604e6bc5b27d3b91f07ca9c1ccf67c3663643a4d3d8a4dcc9e",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.10357,
+          0.5339
+        ],
+        "right": [
+          0.90714,
+          0.9322
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_A_13",
+      "name": "cave_lantern_pedestal",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        3,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "alpha_bbox": [
+        92,
+        25,
+        235,
+        298
+      ],
+      "size": [
+        143,
+        273
+      ],
+      "anchor": [
+        0.47887,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 273,
+      "sha256": "bda7c0c90c8bf9a20d8ad52ba87e6582fa32676d240ab498131c40f01b3d6a83",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_14",
+      "name": "broken_temple_corner",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        3,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "alpha_bbox": [
+        22,
+        24,
+        280,
+        294
+      ],
+      "size": [
+        258,
+        270
+      ],
+      "anchor": [
+        0.59533,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 270,
+      "sha256": "6773673f686bfa625e635a7e4272f26f6327ed1b04af90f40766b5c4e462674e",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_15",
+      "name": "gate_fragment",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        3,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        940,
+        940,
+        1254
+      ],
+      "alpha_bbox": [
+        21,
+        34,
+        292,
+        294
+      ],
+      "size": [
+        271,
+        260
+      ],
+      "anchor": [
+        0.42593,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 260,
+      "sha256": "c21c4ca5dd5dd2484c343785d218b6ab8890aa2069810b3d08b5f86fb348ea73",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_A_16",
+      "name": "offering_platform",
+      "kind": "prop",
+      "source": "R04-A01.png",
+      "source_sha256": "ea3787e28116980952f9605a21aedce927f4e62609f264307f04a6d4b284e76b",
+      "cell": [
+        3,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "alpha_bbox": [
+        17,
+        97,
+        298,
+        290
+      ],
+      "size": [
+        281,
+        193
+      ],
+      "anchor": [
+        0.45357,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 193,
+      "sha256": "dd4e59ff22e202225ab1ad60847232d90764725fe50fc1ba5fe342dbff132cd8",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_H_01",
+      "name": "secondary_cave_entrance",
+      "kind": "prop",
+      "source": "R04-H01.png",
+      "source_sha256": "7dd3f382ecfd0b863b2288e5cea91c058a2c7beb1d4d658d3f3014ef49fdece9",
+      "cell": [
+        0,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "alpha_bbox": [
+        29,
+        47,
+        603,
+        581
+      ],
+      "size": [
+        574,
+        534
+      ],
+      "anchor": [
+        0.4363,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 534,
+      "sha256": "28917828d12c030ee0f1bab5a2d6c5e67d708a8b6abcfc4a1712b6577d575615",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_H_02",
+      "name": "collapsed_chamber_arch",
+      "kind": "prop",
+      "source": "R04-H01.png",
+      "source_sha256": "7dd3f382ecfd0b863b2288e5cea91c058a2c7beb1d4d658d3f3014ef49fdece9",
+      "cell": [
+        0,
+        1
+      ],
+      "source_cell_rect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "alpha_bbox": [
+        27,
+        69,
+        603,
+        566
+      ],
+      "size": [
+        576,
+        497
+      ],
+      "anchor": [
+        0.39478,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 497,
+      "sha256": "0285e299a8c200c8279acf30edd00b5cf57c626618c271d72ac1b2590cc6eeab",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.10435,
+          0.83871
+        ],
+        "right": [
+          0.86435,
+          0.75806
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_H_03",
+      "name": "crystal_cavern_altar",
+      "kind": "prop",
+      "source": "R04-H01.png",
+      "source_sha256": "7dd3f382ecfd0b863b2288e5cea91c058a2c7beb1d4d658d3f3014ef49fdece9",
+      "cell": [
+        1,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "alpha_bbox": [
+        19,
+        28,
+        608,
+        576
+      ],
+      "size": [
+        589,
+        548
+      ],
+      "anchor": [
+        0.38095,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 548,
+      "sha256": "822cf173713e4bf5537c9346b4cc2ed33238c70a45730b335f70b1cd4d026af1",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_H_04",
+      "name": "deep_cavern_recess",
+      "kind": "prop",
+      "source": "R04-H01.png",
+      "source_sha256": "7dd3f382ecfd0b863b2288e5cea91c058a2c7beb1d4d658d3f3014ef49fdece9",
+      "cell": [
+        1,
+        1
+      ],
+      "source_cell_rect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "alpha_bbox": [
+        28,
+        32,
+        608,
+        575
+      ],
+      "size": [
+        580,
+        543
+      ],
+      "anchor": [
+        0.38169,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 543,
+      "sha256": "f8a0470c0209c00d12614d04d463ff8445ef6a4d49194beaf84eca31f972592f",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_W_01",
+      "name": "wall_ne_high_a",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        0,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        0,
+        314,
+        314
+      ],
+      "alpha_bbox": [
+        8,
+        12,
+        305,
+        306
+      ],
+      "size": [
+        297,
+        294
+      ],
+      "anchor": [
+        0.15878,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 294,
+      "sha256": "bff1c5a51e89a55c3210a38006d97334adb7385dee54438e2c450474e9a0a243",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.09797,
+          0.96246
+        ],
+        "right": [
+          0.91216,
+          0.57679
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_02",
+      "name": "wall_ne_high_b",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        0,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        0,
+        627,
+        314
+      ],
+      "alpha_bbox": [
+        8,
+        12,
+        305,
+        297
+      ],
+      "size": [
+        297,
+        285
+      ],
+      "anchor": [
+        0.18919,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 285,
+      "sha256": "0e6f5bc3f3a76049f98e600785d2e5ffe9fa52b87a5dee98c26080a6222aae76",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.10473,
+          0.96127
+        ],
+        "right": [
+          0.92905,
+          0.67606
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_03",
+      "name": "wall_ne_slope",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        0,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        0,
+        940,
+        314
+      ],
+      "alpha_bbox": [
+        12,
+        36,
+        305,
+        291
+      ],
+      "size": [
+        293,
+        255
+      ],
+      "anchor": [
+        0.20548,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 255,
+      "sha256": "4bf9c2205340cfedb65067c954e25188b5eb927747353b10a7c87d31fbddbd5d",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.10274,
+          0.96457
+        ],
+        "right": [
+          0.92808,
+          0.6811
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_04",
+      "name": "wall_nw_high",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        0,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        0,
+        1254,
+        314
+      ],
+      "alpha_bbox": [
+        9,
+        50,
+        306,
+        289
+      ],
+      "size": [
+        297,
+        239
+      ],
+      "anchor": [
+        0.83446,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 239,
+      "sha256": "9f1f5cb1e6b7502b5a984848ae3b7ac7fea8d7e39a594d28c27b5b8338b90a28",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.11318,
+          0.67647
+        ],
+        "right": [
+          0.91554,
+          0.95798
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_05",
+      "name": "corner_outer",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        1,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        314,
+        314,
+        627
+      ],
+      "alpha_bbox": [
+        12,
+        16,
+        305,
+        280
+      ],
+      "size": [
+        293,
+        264
+      ],
+      "anchor": [
+        0.11301,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 264,
+      "sha256": "7a86ce83c2228194e516aa9b6938a29efaf0c7d769ea50853eaef82f90af0d7c",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_W_06",
+      "name": "wall_step_end",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        1,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        314,
+        627,
+        627
+      ],
+      "alpha_bbox": [
+        16,
+        17,
+        297,
+        289
+      ],
+      "size": [
+        281,
+        272
+      ],
+      "anchor": [
+        0.68214,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 272,
+      "sha256": "d8b2f74ac492d3b296691cbf741e26f7f8d1acdc9971ee21a015dd756f994df9",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.15357,
+          0.82288
+        ],
+        "right": [
+          0.88571,
+          0.91882
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_07",
+      "name": "alcove_inner",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        1,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        314,
+        940,
+        627
+      ],
+      "alpha_bbox": [
+        11,
+        28,
+        306,
+        258
+      ],
+      "size": [
+        295,
+        230
+      ],
+      "anchor": [
+        0.2585,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 230,
+      "sha256": "a2a33d3c08de13a03c9c71a312fbe8245c41e88369ce0399254add3a69e56a40",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_W_08",
+      "name": "wall_end_slope",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        1,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        314,
+        1254,
+        627
+      ],
+      "alpha_bbox": [
+        20,
+        24,
+        296,
+        283
+      ],
+      "size": [
+        276,
+        259
+      ],
+      "anchor": [
+        0.50909,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 259,
+      "sha256": "5b4b18974ec99e1461e340c807ccafa6cf148c93816eaa8427e0e9ce76e8c39c",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.20364,
+          0.90698
+        ],
+        "right": [
+          0.86182,
+          0.89535
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_09",
+      "name": "pillar_group_high",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        2,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        627,
+        314,
+        940
+      ],
+      "alpha_bbox": [
+        9,
+        7,
+        305,
+        296
+      ],
+      "size": [
+        296,
+        289
+      ],
+      "anchor": [
+        0.44068,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 289,
+      "sha256": "d3e6b1208b33b3b521202b2848aa44e02ebeaf838d386a2a15be5f8d00aaa726",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_W_10",
+      "name": "wall_low_long",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        2,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        627,
+        627,
+        940
+      ],
+      "alpha_bbox": [
+        8,
+        101,
+        305,
+        263
+      ],
+      "size": [
+        297,
+        162
+      ],
+      "anchor": [
+        0.35473,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 162,
+      "sha256": "3def81fe2ab24ba6add982f04cd7f99bfd4ad16473b14476abf6c7da636c02e2",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.10135,
+          0.93789
+        ],
+        "right": [
+          0.90541,
+          0.80745
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_11",
+      "name": "wall_terrace",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        2,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        627,
+        940,
+        940
+      ],
+      "alpha_bbox": [
+        9,
+        21,
+        305,
+        281
+      ],
+      "size": [
+        296,
+        260
+      ],
+      "anchor": [
+        0.42373,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 260,
+      "sha256": "c6a56b8cfb3e06d328fafb7f2a126f88adf325aaceb98fc50be65913b43508c6",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.16271,
+          0.9112
+        ],
+        "right": [
+          0.9322,
+          0.81467
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_12",
+      "name": "overhang_stalactite",
+      "kind": "hanging",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        2,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        627,
+        1254,
+        940
+      ],
+      "alpha_bbox": [
+        10,
+        8,
+        305,
+        293
+      ],
+      "size": [
+        295,
+        285
+      ],
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 285,
+      "sha256": "0c41f0a866538364b2acc31ffe1422dfa2ed0cc34a41a49b144cba5d42ca9c22",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_W_13",
+      "name": "wall_foot_slope",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        3,
+        0
+      ],
+      "source_cell_rect": [
+        0,
+        940,
+        314,
+        1254
+      ],
+      "alpha_bbox": [
+        9,
+        57,
+        305,
+        253
+      ],
+      "size": [
+        296,
+        196
+      ],
+      "anchor": [
+        0.44068,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 196,
+      "sha256": "c9d27f32538bea44b8a757c4b2e5fb773bb61fed3662304ddf126922ef37025f",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.15932,
+          0.95897
+        ],
+        "right": [
+          0.93898,
+          0.84615
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_14",
+      "name": "ledge_broad_a",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        3,
+        1
+      ],
+      "source_cell_rect": [
+        314,
+        940,
+        627,
+        1254
+      ],
+      "alpha_bbox": [
+        8,
+        57,
+        305,
+        252
+      ],
+      "size": [
+        297,
+        195
+      ],
+      "anchor": [
+        0.28716,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 195,
+      "sha256": "1184e3a99c0b5a8343c679a171d9c45d9dd4f3125538840aa59a2ffa962e48e4",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.12838,
+          0.91753
+        ],
+        "right": [
+          0.89189,
+          0.6701
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_W_15",
+      "name": "stalagmite_group",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        3,
+        2
+      ],
+      "source_cell_rect": [
+        627,
+        940,
+        940,
+        1254
+      ],
+      "alpha_bbox": [
+        11,
+        19,
+        306,
+        289
+      ],
+      "size": [
+        295,
+        270
+      ],
+      "anchor": [
+        0.4898,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 270,
+      "sha256": "01d18874f84c3006ced72f3bb123990b012b7729fae5cf2c429c458f5fc4d40a",
+      "socket_status": "not_applicable"
+    },
+    {
+      "id": "R04_W_16",
+      "name": "ledge_broad_b",
+      "kind": "prop",
+      "source": "R04_WALL01_master.png",
+      "source_sha256": "dfb624451a71235c4ed033b82e42209f56a63d18d2afb642ca40e612fd894707",
+      "cell": [
+        3,
+        3
+      ],
+      "source_cell_rect": [
+        940,
+        940,
+        1254,
+        1254
+      ],
+      "alpha_bbox": [
+        9,
+        61,
+        305,
+        242
+      ],
+      "size": [
+        296,
+        181
+      ],
+      "anchor": [
+        0.34576,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 181,
+      "sha256": "5a06477cd52a45d36805aeb787262c3eb114d79b16be7baf8bbc723fcfac58d6",
+      "socket_status": "candidate_requires_native_fit",
+      "socket_candidates": {
+        "left": [
+          0.19322,
+          0.78333
+        ],
+        "right": [
+          0.89153,
+          0.57778
+        ],
+        "basis": "opaque silhouette bottom contacts of left/right 12% bands; native fit unverified; not navigation"
+      }
+    },
+    {
+      "id": "R04_H_05",
+      "name": "main_cave_entrance",
+      "kind": "prop",
+      "source": "R04_cave_entrance_master.png",
+      "source_sha256": "a2f6d454a44913347c351fe3b24488dfc08ac5db78ecd45f09f3aaeef9dc09f8",
+      "cell": null,
+      "source_cell_rect": null,
+      "alpha_bbox": [
+        0,
+        1,
+        1610,
+        963
+      ],
+      "size": [
+        1610,
+        962
+      ],
+      "anchor": [
+        0.51709,
+        0.99
+      ],
+      "anchor_status": "silhouette_candidate",
+      "visible_height": 962,
+      "sha256": "910c83ab595c851e54ae03e327c3dcc861382825b5f6ccb08b84fbf50ec0c57f",
+      "socket_status": "not_applicable"
+    }
+  ],
+  "runtime_registry": "atlas/r04_premium_atlas.json",
+  "socket_warning": "Candidate endpoints are not verified sockets; no physical collision/navigation semantics."
+}

@@ -663,6 +663,25 @@ func _prepare_pve_open_field_ground_art() -> void:
         elif _pve_is_golden():
             pve_open_field_ground_texture=_pve_quiet_ground_page(pve_open_field_ground_texture,entries)
             pve_world_atlas_pages["biome_ground"]=pve_open_field_ground_texture
+    if _pve_uses_premium_cave():
+        # Additive realm-specific atlas. The original 126 registry entries stay intact.
+        var premium: Variant=JSON.parse_string(FileAccess.get_file_as_string(PVE_ATLAS_ROOT+str(pve_realm_art_profile["premium_atlas"])))
+        if not premium is Dictionary or (premium.get("entries",{}) as Dictionary).size()!=73 or (premium.get("pages",{}) as Dictionary).size()!=4:
+            push_error("R04 premium atlas invalid")
+            return
+        entries=entries.duplicate(true)
+        for premium_page_id in premium["pages"]:
+            var page_info: Dictionary=premium["pages"][premium_page_id]
+            var premium_texture:=load(PVE_ATLAS_ROOT+str(page_info["file"])) as Texture2D
+            if pve_world_atlas_pages.has(premium_page_id) or premium_texture==null or premium_texture.get_size()!=Vector2(float(page_info["size"][0]),float(page_info["size"][1])):
+                push_error("R04 premium page invalid "+str(premium_page_id))
+                return
+            pve_world_atlas_pages[premium_page_id]=premium_texture
+        for premium_id in premium["entries"]:
+            if entries.has(premium_id):
+                push_error("R04 duplicate atlas region "+str(premium_id))
+                return
+            entries[premium_id]=premium["entries"][premium_id]
     for id in entries:
         var row: Dictionary=entries[id]
         var page: Texture2D=pve_world_atlas_pages.get(str(row["page"])) as Texture2D
@@ -687,6 +706,9 @@ func _pve_uses_natural_basin() -> bool:
 
 func _pve_uses_natural_cave() -> bool:
     return int(pve_realm_art_profile.get("realm",0))==4 and _pve_uses_natural_ground()
+
+func _pve_uses_premium_cave() -> bool:
+    return _pve_uses_natural_cave() and not str(pve_realm_art_profile.get("premium_atlas", "")).is_empty()
 
 func _pve_is_golden() -> bool:
     return bool(pve_realm_art_profile.get("golden_art",false))
@@ -778,6 +800,8 @@ func pve_world_atlas_receipt() -> Dictionary:
     var receipt: Dictionary={"pages":pve_world_atlas_pages.size(),"regions":pve_world_atlas_entries.size(),"drawn_ids":pve_world_atlas_used.keys()}
     if _pve_uses_natural_ground():
         receipt["ground_derivative"]="PXT08_R3_shared_land_cave_rock_layers" if _pve_uses_natural_cave() else ("PXT08_R3_shared_land_AT03_basin_layers" if _pve_uses_natural_basin() else "PXT08_R3_AT07_AT08_offline_world_bake")
+        if _pve_uses_premium_cave():
+            receipt["ground_derivative"]="R04_premium_v3_baked_chamber_lighting"
         receipt["natural_page_sha256"]=str(pve_realm_art_profile["natural_ground"]["sha256"])
         receipt["composition"]="authored_golden_masses"
         return receipt
@@ -1256,6 +1280,7 @@ func _load_verified_source_art() -> void:
                 "direct_anchor":direct_anchor,
                 "atlas_visible_height":atlas_height,
                 "direct_kind":art_id,
+                "flip_h":bool(item.get("flip_h",false)),
                 "cell":tile
             })
     if not pve_landscape:
@@ -1526,7 +1551,7 @@ func _pve_golden_scenery() -> Array[Dictionary]:
             continue
         occupied[at]=true
         landmarks.append(at)
-        result.append({"id":id,"cell":at,"height":float(row[3]),"scale":1.0})
+        result.append({"id":id,"cell":at,"height":float(row[3]),"scale":1.0,"flip_h":_pve_uses_premium_cave() and row.size()>4 and bool(row[4])})
     var index:=0
     for raw in pve_realm_art_profile["golden_masses"]:
         var row: Array=raw
@@ -1817,7 +1842,7 @@ func _pve_polish_fringe() -> ArrayMesh:
                 if _pve_uses_natural_ground():
                     # Match the white interior modulation at the shared edge.
                     # Introduce irregular fade only outside that edge.
-                    tint=Color(0.53,0.64,0.72) if _pve_uses_natural_cave() else Color.WHITE
+                    tint=Color(0.53,0.64,0.72) if _pve_uses_natural_cave() and not _pve_uses_premium_cave() else Color.WHITE
                     var fade_distance:=maxf(0.0,outside+fringe*smoothstep(0.0,4.0,outside))
                     alpha=1.0-smoothstep(0.5,float(PVE_POLISH_FRINGE)-0.8,fade_distance)
                 elif not pve_realm_art_profile.is_empty():
@@ -2766,7 +2791,7 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
     if _pve_uses_natural_cave():
         # Constant cool cave ambient matches fringe; rock material retains
         # authored detail, not the rejected quiet/blurred ground derivative.
-        return Color(0.53,0.64,0.72)
+        return Color.WHITE if _pve_uses_premium_cave() else Color(0.53,0.64,0.72)
     if _pve_uses_natural_ground():
         # Preserve the baked color hierarchy; no grayscale wash or per-tile modulation.
         return Color.WHITE
@@ -3539,7 +3564,7 @@ func _draw() -> void:
                     if basin_mesh.get_surface_count()>0:
                         pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
                         draw_mesh(basin_mesh,water_page)
-        elif _pve_uses_natural_cave():
+        elif _pve_uses_natural_cave() and not _pve_uses_premium_cave():
             var cave_page: Texture2D=pve_world_atlas_pages["biome_ground"]
             for layer in [0,3,2,1]:
                 for chunk_id in active_chunks:
@@ -3742,11 +3767,15 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
         var pivot: Vector2=item.get("direct_anchor",Vector2(0.5,0.94))
         var art_rect := Rect2(place-scaled*pivot,scaled) if is_pve_open_field() else Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
         var opacity := 1.0
+        var mirror_h:=is_pve_open_field() and _pve_uses_premium_cave() and bool(item.get("flip_h",false))
         if is_pve_open_field():
             # Single authored orientation for every organic atlas sprite.
             pve_world_atlas_used[str(item.get("direct_kind",""))]=true
-            draw_set_transform(place)
+            draw_set_transform(place,0.0,Vector2(-1.0,1.0) if mirror_h else Vector2.ONE)
             art_rect.position -= place
+        var world_art_rect:=Rect2(art_rect.position+(place if is_pve_open_field() else Vector2.ZERO),art_rect.size)
+        if mirror_h:
+            world_art_rect.position.x=place.x-art_rect.position.x-art_rect.size.x
         # Fade only foreground props that would obscure a living combatant.
         # Picking and collision stay at the original authoritative foot point.
         if pve_battle != null:
@@ -3755,7 +3784,7 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
                 if float(actor.get("hp",0.0)) <= 0.0:
                     continue
                 var actor_foot := project(pve_render_positions.get(str(raw_id),actor.get("position",Vector2.ZERO)))
-                if actor_foot.y <= place.y and Rect2(art_rect.position+(place if is_pve_open_field() else Vector2.ZERO),art_rect.size).intersects(Rect2(actor_foot-Vector2(22,80),Vector2(44,82))):
+                if actor_foot.y <= place.y and world_art_rect.intersects(Rect2(actor_foot-Vector2(22,80),Vector2(44,82))):
                     opacity = 0.24
                     break
         var tint:=Color(1,1,1,opacity)

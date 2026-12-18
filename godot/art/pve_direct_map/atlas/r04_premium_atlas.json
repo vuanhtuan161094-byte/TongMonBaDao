@@ -1,0 +1,1501 @@
+{
+  "schema": 1,
+  "scope": "R04 only additive atlas, no changes to original 126 regions",
+  "pages": {
+    "r04_small_00": {
+      "file": "r04_small_00.webp",
+      "size": [
+        1961,
+        615
+      ],
+      "sha256": "f23c6623d725608ebdd7c308a415abf5c2db40b7e482375c70d9a4aecf642855",
+      "count": 36
+    },
+    "r04_wall_00": {
+      "file": "r04_wall_00.webp",
+      "size": [
+        1806,
+        877
+      ],
+      "sha256": "666cd0ba123b8133467b96fdc9e7e4bb4f1255ad2b951822feffca38b55c37cb",
+      "count": 16
+    },
+    "r04_arch_00": {
+      "file": "r04_arch_00.webp",
+      "size": [
+        1970,
+        774
+      ],
+      "sha256": "e60112f92ebf6ef93b01d08a3d0306119d44258d8dfe9cfd9465353c396aa442",
+      "count": 16
+    },
+    "r04_hero_00": {
+      "file": "r04_hero_00.webp",
+      "size": [
+        1763,
+        1176
+      ],
+      "sha256": "821de5273529b0185441d3522b53888729375ed2e5ec2d46ed01d580ea858042",
+      "count": 5
+    }
+  },
+  "entries": {
+    "CAV_P_01": {
+      "source": "CAV-P01.png",
+      "cell": [
+        0,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.38596,
+        0.99
+      ],
+      "visible_height": 83,
+      "page": "r04_small_00",
+      "rect": [
+        4,
+        4,
+        172,
+        83
+      ]
+    },
+    "CAV_P_02": {
+      "source": "CAV-P01.png",
+      "cell": [
+        0,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.70482,
+        0.99
+      ],
+      "visible_height": 92,
+      "page": "r04_small_00",
+      "rect": [
+        184,
+        4,
+        167,
+        92
+      ]
+    },
+    "CAV_P_03": {
+      "source": "CAV-P01.png",
+      "cell": [
+        0,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.34706,
+        0.99
+      ],
+      "visible_height": 110,
+      "page": "r04_small_00",
+      "rect": [
+        359,
+        4,
+        171,
+        110
+      ]
+    },
+    "CAV_P_04": {
+      "source": "CAV-P01.png",
+      "cell": [
+        0,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.40113,
+        0.99
+      ],
+      "visible_height": 128,
+      "page": "r04_small_00",
+      "rect": [
+        538,
+        4,
+        178,
+        128
+      ]
+    },
+    "CAV_P_05": {
+      "source": "CAV-P01.png",
+      "cell": [
+        0,
+        4
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.11656,
+        0.99
+      ],
+      "visible_height": 80,
+      "page": "r04_small_00",
+      "rect": [
+        724,
+        4,
+        164,
+        80
+      ]
+    },
+    "CAV_P_06": {
+      "source": "CAV-P01.png",
+      "cell": [
+        0,
+        5
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.44571,
+        0.99
+      ],
+      "visible_height": 119,
+      "page": "r04_small_00",
+      "rect": [
+        896,
+        4,
+        176,
+        119
+      ]
+    },
+    "CAV_P_07": {
+      "source": "CAV-P01.png",
+      "cell": [
+        1,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.4,
+        0.99
+      ],
+      "visible_height": 117,
+      "page": "r04_small_00",
+      "rect": [
+        1080,
+        4,
+        151,
+        117
+      ]
+    },
+    "CAV_P_08": {
+      "source": "CAV-P01.png",
+      "cell": [
+        1,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.68391,
+        0.99
+      ],
+      "visible_height": 131,
+      "page": "r04_small_00",
+      "rect": [
+        1239,
+        4,
+        175,
+        131
+      ]
+    },
+    "CAV_P_09": {
+      "source": "CAV-P01.png",
+      "cell": [
+        1,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.27247,
+        0.99
+      ],
+      "visible_height": 95,
+      "page": "r04_small_00",
+      "rect": [
+        1422,
+        4,
+        179,
+        95
+      ]
+    },
+    "CAV_P_10": {
+      "source": "CAV-P01.png",
+      "cell": [
+        1,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.28302,
+        0.99
+      ],
+      "visible_height": 134,
+      "page": "r04_small_00",
+      "rect": [
+        1609,
+        4,
+        160,
+        134
+      ]
+    },
+    "CAV_P_11": {
+      "source": "CAV-P01.png",
+      "cell": [
+        1,
+        4
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.36313,
+        0.99
+      ],
+      "visible_height": 108,
+      "page": "r04_small_00",
+      "rect": [
+        1777,
+        4,
+        180,
+        108
+      ]
+    },
+    "CAV_P_12": {
+      "source": "CAV-P01.png",
+      "cell": [
+        1,
+        5
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.5,
+        0.99
+      ],
+      "visible_height": 123,
+      "page": "r04_small_00",
+      "rect": [
+        4,
+        146,
+        165,
+        123
+      ]
+    },
+    "CAV_P_13": {
+      "source": "CAV-P01.png",
+      "cell": [
+        2,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.3375,
+        0.99
+      ],
+      "visible_height": 157,
+      "page": "r04_small_00",
+      "rect": [
+        177,
+        146,
+        81,
+        157
+      ]
+    },
+    "CAV_P_14": {
+      "source": "CAV-P01.png",
+      "cell": [
+        2,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.48148,
+        0.99
+      ],
+      "visible_height": 168,
+      "page": "r04_small_00",
+      "rect": [
+        266,
+        146,
+        109,
+        168
+      ]
+    },
+    "CAV_P_15": {
+      "source": "CAV-P01.png",
+      "cell": [
+        2,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.40816,
+        0.99
+      ],
+      "visible_height": 128,
+      "page": "r04_small_00",
+      "rect": [
+        383,
+        146,
+        148,
+        128
+      ]
+    },
+    "CAV_P_16": {
+      "source": "CAV-P01.png",
+      "cell": [
+        2,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.10256,
+        0.99
+      ],
+      "visible_height": 169,
+      "page": "r04_small_00",
+      "rect": [
+        539,
+        146,
+        118,
+        169
+      ]
+    },
+    "CAV_P_17": {
+      "source": "CAV-P01.png",
+      "cell": [
+        2,
+        4
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.38095,
+        0.99
+      ],
+      "visible_height": 138,
+      "page": "r04_small_00",
+      "rect": [
+        665,
+        146,
+        148,
+        138
+      ]
+    },
+    "CAV_P_18": {
+      "source": "CAV-P01.png",
+      "cell": [
+        2,
+        5
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.31707,
+        0.99
+      ],
+      "visible_height": 129,
+      "page": "r04_small_00",
+      "rect": [
+        821,
+        146,
+        165,
+        129
+      ]
+    },
+    "CAV_P_19": {
+      "source": "CAV-P01.png",
+      "cell": [
+        3,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.5,
+        0.99
+      ],
+      "visible_height": 168,
+      "page": "r04_small_00",
+      "rect": [
+        994,
+        146,
+        127,
+        168
+      ]
+    },
+    "CAV_P_20": {
+      "source": "CAV-P01.png",
+      "cell": [
+        3,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.48428,
+        0.99
+      ],
+      "visible_height": 171,
+      "page": "r04_small_00",
+      "rect": [
+        1129,
+        146,
+        160,
+        171
+      ]
+    },
+    "CAV_P_21": {
+      "source": "CAV-P01.png",
+      "cell": [
+        3,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.49375,
+        0.99
+      ],
+      "visible_height": 139,
+      "page": "r04_small_00",
+      "rect": [
+        1297,
+        146,
+        161,
+        139
+      ]
+    },
+    "CAV_P_22": {
+      "source": "CAV-P01.png",
+      "cell": [
+        3,
+        3
+      ],
+      "kind": "hanging",
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "visible_height": 159,
+      "page": "r04_small_00",
+      "rect": [
+        1466,
+        146,
+        105,
+        159
+      ]
+    },
+    "CAV_P_23": {
+      "source": "CAV-P01.png",
+      "cell": [
+        3,
+        4
+      ],
+      "kind": "hanging",
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "visible_height": 156,
+      "page": "r04_small_00",
+      "rect": [
+        1579,
+        146,
+        138,
+        156
+      ]
+    },
+    "CAV_P_24": {
+      "source": "CAV-P01.png",
+      "cell": [
+        3,
+        5
+      ],
+      "kind": "hanging",
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "visible_height": 114,
+      "page": "r04_small_00",
+      "rect": [
+        1725,
+        146,
+        181,
+        114
+      ]
+    },
+    "CAV_P_25": {
+      "source": "CAV-P01.png",
+      "cell": [
+        4,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.46786,
+        0.99
+      ],
+      "visible_height": 150,
+      "page": "r04_small_00",
+      "rect": [
+        4,
+        325,
+        141,
+        150
+      ]
+    },
+    "CAV_P_26": {
+      "source": "CAV-P01.png",
+      "cell": [
+        4,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.51515,
+        0.99
+      ],
+      "visible_height": 162,
+      "page": "r04_small_00",
+      "rect": [
+        153,
+        325,
+        166,
+        162
+      ]
+    },
+    "CAV_P_27": {
+      "source": "CAV-P01.png",
+      "cell": [
+        4,
+        2
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 106,
+      "page": "r04_small_00",
+      "rect": [
+        327,
+        325,
+        174,
+        106
+      ]
+    },
+    "CAV_P_28": {
+      "source": "CAV-P01.png",
+      "cell": [
+        4,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.06977,
+        0.99
+      ],
+      "visible_height": 142,
+      "page": "r04_small_00",
+      "rect": [
+        509,
+        325,
+        173,
+        142
+      ]
+    },
+    "CAV_P_29": {
+      "source": "CAV-P01.png",
+      "cell": [
+        4,
+        4
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.67514,
+        0.99
+      ],
+      "visible_height": 109,
+      "page": "r04_small_00",
+      "rect": [
+        690,
+        325,
+        178,
+        109
+      ]
+    },
+    "CAV_P_30": {
+      "source": "CAV-P01.png",
+      "cell": [
+        4,
+        5
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 61,
+      "page": "r04_small_00",
+      "rect": [
+        876,
+        325,
+        173,
+        61
+      ]
+    },
+    "CAV_P_31": {
+      "source": "CAV-P01.png",
+      "cell": [
+        5,
+        0
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 127,
+      "page": "r04_small_00",
+      "rect": [
+        1057,
+        325,
+        178,
+        127
+      ]
+    },
+    "CAV_P_32": {
+      "source": "CAV-P01.png",
+      "cell": [
+        5,
+        1
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 115,
+      "page": "r04_small_00",
+      "rect": [
+        1243,
+        325,
+        172,
+        115
+      ]
+    },
+    "CAV_P_33": {
+      "source": "CAV-P01.png",
+      "cell": [
+        5,
+        2
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 115,
+      "page": "r04_small_00",
+      "rect": [
+        1423,
+        325,
+        162,
+        115
+      ]
+    },
+    "CAV_P_34": {
+      "source": "CAV-P01.png",
+      "cell": [
+        5,
+        3
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 142,
+      "page": "r04_small_00",
+      "rect": [
+        1593,
+        325,
+        177,
+        142
+      ]
+    },
+    "CAV_P_35": {
+      "source": "CAV-P01.png",
+      "cell": [
+        5,
+        4
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 102,
+      "page": "r04_small_00",
+      "rect": [
+        1778,
+        325,
+        179,
+        102
+      ]
+    },
+    "CAV_P_36": {
+      "source": "CAV-P01.png",
+      "cell": [
+        5,
+        5
+      ],
+      "kind": "decal",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 116,
+      "page": "r04_small_00",
+      "rect": [
+        4,
+        495,
+        179,
+        116
+      ]
+    },
+    "R04_W_01": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        0,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.15878,
+        0.99
+      ],
+      "visible_height": 294,
+      "page": "r04_wall_00",
+      "rect": [
+        4,
+        4,
+        297,
+        294
+      ]
+    },
+    "R04_W_02": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        0,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.18919,
+        0.99
+      ],
+      "visible_height": 285,
+      "page": "r04_wall_00",
+      "rect": [
+        309,
+        4,
+        297,
+        285
+      ]
+    },
+    "R04_W_03": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        0,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.20548,
+        0.99
+      ],
+      "visible_height": 255,
+      "page": "r04_wall_00",
+      "rect": [
+        614,
+        4,
+        293,
+        255
+      ]
+    },
+    "R04_W_04": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        0,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.83446,
+        0.99
+      ],
+      "visible_height": 239,
+      "page": "r04_wall_00",
+      "rect": [
+        915,
+        4,
+        297,
+        239
+      ]
+    },
+    "R04_W_05": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        1,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.11301,
+        0.99
+      ],
+      "visible_height": 264,
+      "page": "r04_wall_00",
+      "rect": [
+        1220,
+        4,
+        293,
+        264
+      ]
+    },
+    "R04_W_06": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        1,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.68214,
+        0.99
+      ],
+      "visible_height": 272,
+      "page": "r04_wall_00",
+      "rect": [
+        1521,
+        4,
+        281,
+        272
+      ]
+    },
+    "R04_W_07": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        1,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.2585,
+        0.99
+      ],
+      "visible_height": 230,
+      "page": "r04_wall_00",
+      "rect": [
+        4,
+        306,
+        295,
+        230
+      ]
+    },
+    "R04_W_08": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        1,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.50909,
+        0.99
+      ],
+      "visible_height": 259,
+      "page": "r04_wall_00",
+      "rect": [
+        307,
+        306,
+        276,
+        259
+      ]
+    },
+    "R04_W_09": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        2,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.44068,
+        0.99
+      ],
+      "visible_height": 289,
+      "page": "r04_wall_00",
+      "rect": [
+        591,
+        306,
+        296,
+        289
+      ]
+    },
+    "R04_W_10": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        2,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.35473,
+        0.99
+      ],
+      "visible_height": 162,
+      "page": "r04_wall_00",
+      "rect": [
+        895,
+        306,
+        297,
+        162
+      ]
+    },
+    "R04_W_11": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        2,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.42373,
+        0.99
+      ],
+      "visible_height": 260,
+      "page": "r04_wall_00",
+      "rect": [
+        1200,
+        306,
+        296,
+        260
+      ]
+    },
+    "R04_W_12": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        2,
+        3
+      ],
+      "kind": "hanging",
+      "anchor": [
+        0.5,
+        0.04
+      ],
+      "visible_height": 285,
+      "page": "r04_wall_00",
+      "rect": [
+        1504,
+        306,
+        295,
+        285
+      ]
+    },
+    "R04_W_13": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        3,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.44068,
+        0.99
+      ],
+      "visible_height": 196,
+      "page": "r04_wall_00",
+      "rect": [
+        4,
+        603,
+        296,
+        196
+      ]
+    },
+    "R04_W_14": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        3,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.28716,
+        0.99
+      ],
+      "visible_height": 195,
+      "page": "r04_wall_00",
+      "rect": [
+        308,
+        603,
+        297,
+        195
+      ]
+    },
+    "R04_W_15": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        3,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.4898,
+        0.99
+      ],
+      "visible_height": 270,
+      "page": "r04_wall_00",
+      "rect": [
+        613,
+        603,
+        295,
+        270
+      ]
+    },
+    "R04_W_16": {
+      "source": "R04_WALL01_master.png",
+      "cell": [
+        3,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.34576,
+        0.99
+      ],
+      "visible_height": 181,
+      "page": "r04_wall_00",
+      "rect": [
+        916,
+        603,
+        296,
+        181
+      ]
+    },
+    "R04_A_01": {
+      "source": "R04-A01.png",
+      "cell": [
+        0,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.18491,
+        0.99
+      ],
+      "visible_height": 260,
+      "page": "r04_arch_00",
+      "rect": [
+        4,
+        4,
+        266,
+        260
+      ]
+    },
+    "R04_A_02": {
+      "source": "R04-A01.png",
+      "cell": [
+        0,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.48765,
+        0.99
+      ],
+      "visible_height": 234,
+      "page": "r04_arch_00",
+      "rect": [
+        278,
+        4,
+        163,
+        234
+      ]
+    },
+    "R04_A_03": {
+      "source": "R04-A01.png",
+      "cell": [
+        0,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.50327,
+        0.99
+      ],
+      "visible_height": 284,
+      "page": "r04_arch_00",
+      "rect": [
+        449,
+        4,
+        154,
+        284
+      ]
+    },
+    "R04_A_04": {
+      "source": "R04-A01.png",
+      "cell": [
+        0,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.54187,
+        0.99
+      ],
+      "visible_height": 193,
+      "page": "r04_arch_00",
+      "rect": [
+        611,
+        4,
+        204,
+        193
+      ]
+    },
+    "R04_A_05": {
+      "source": "R04-A01.png",
+      "cell": [
+        1,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.47232,
+        0.99
+      ],
+      "visible_height": 283,
+      "page": "r04_arch_00",
+      "rect": [
+        823,
+        4,
+        290,
+        283
+      ]
+    },
+    "R04_A_06": {
+      "source": "R04-A01.png",
+      "cell": [
+        1,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.62745,
+        0.99
+      ],
+      "visible_height": 178,
+      "page": "r04_arch_00",
+      "rect": [
+        1121,
+        4,
+        256,
+        178
+      ]
+    },
+    "R04_A_07": {
+      "source": "R04-A01.png",
+      "cell": [
+        1,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.77385,
+        0.99
+      ],
+      "visible_height": 283,
+      "page": "r04_arch_00",
+      "rect": [
+        1385,
+        4,
+        284,
+        283
+      ]
+    },
+    "R04_A_08": {
+      "source": "R04-A01.png",
+      "cell": [
+        1,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.66319,
+        0.99
+      ],
+      "visible_height": 212,
+      "page": "r04_arch_00",
+      "rect": [
+        1677,
+        4,
+        289,
+        212
+      ]
+    },
+    "R04_A_09": {
+      "source": "R04-A01.png",
+      "cell": [
+        2,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.42164,
+        0.99
+      ],
+      "visible_height": 259,
+      "page": "r04_arch_00",
+      "rect": [
+        4,
+        296,
+        269,
+        259
+      ]
+    },
+    "R04_A_10": {
+      "source": "R04-A01.png",
+      "cell": [
+        2,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.61654,
+        0.99
+      ],
+      "visible_height": 259,
+      "page": "r04_arch_00",
+      "rect": [
+        281,
+        296,
+        267,
+        259
+      ]
+    },
+    "R04_A_11": {
+      "source": "R04-A01.png",
+      "cell": [
+        2,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.15714,
+        0.99
+      ],
+      "visible_height": 236,
+      "page": "r04_arch_00",
+      "rect": [
+        556,
+        296,
+        281,
+        236
+      ]
+    },
+    "R04_A_12": {
+      "source": "R04-A01.png",
+      "cell": [
+        2,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.83571,
+        0.99
+      ],
+      "visible_height": 237,
+      "page": "r04_arch_00",
+      "rect": [
+        845,
+        296,
+        281,
+        237
+      ]
+    },
+    "R04_A_13": {
+      "source": "R04-A01.png",
+      "cell": [
+        3,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.47887,
+        0.99
+      ],
+      "visible_height": 273,
+      "page": "r04_arch_00",
+      "rect": [
+        1134,
+        296,
+        143,
+        273
+      ]
+    },
+    "R04_A_14": {
+      "source": "R04-A01.png",
+      "cell": [
+        3,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.59533,
+        0.99
+      ],
+      "visible_height": 270,
+      "page": "r04_arch_00",
+      "rect": [
+        1285,
+        296,
+        258,
+        270
+      ]
+    },
+    "R04_A_15": {
+      "source": "R04-A01.png",
+      "cell": [
+        3,
+        2
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.42593,
+        0.99
+      ],
+      "visible_height": 260,
+      "page": "r04_arch_00",
+      "rect": [
+        1551,
+        296,
+        271,
+        260
+      ]
+    },
+    "R04_A_16": {
+      "source": "R04-A01.png",
+      "cell": [
+        3,
+        3
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.45357,
+        0.99
+      ],
+      "visible_height": 193,
+      "page": "r04_arch_00",
+      "rect": [
+        4,
+        577,
+        281,
+        193
+      ]
+    },
+    "R04_H_01": {
+      "source": "R04-H01.png",
+      "cell": [
+        0,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.4363,
+        0.99
+      ],
+      "visible_height": 534,
+      "page": "r04_hero_00",
+      "rect": [
+        4,
+        4,
+        574,
+        534
+      ]
+    },
+    "R04_H_02": {
+      "source": "R04-H01.png",
+      "cell": [
+        0,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.39478,
+        0.99
+      ],
+      "visible_height": 497,
+      "page": "r04_hero_00",
+      "rect": [
+        586,
+        4,
+        576,
+        497
+      ]
+    },
+    "R04_H_03": {
+      "source": "R04-H01.png",
+      "cell": [
+        1,
+        0
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.38095,
+        0.99
+      ],
+      "visible_height": 548,
+      "page": "r04_hero_00",
+      "rect": [
+        1170,
+        4,
+        589,
+        548
+      ]
+    },
+    "R04_H_04": {
+      "source": "R04-H01.png",
+      "cell": [
+        1,
+        1
+      ],
+      "kind": "prop",
+      "anchor": [
+        0.38169,
+        0.99
+      ],
+      "visible_height": 543,
+      "page": "r04_hero_00",
+      "rect": [
+        4,
+        560,
+        580,
+        543
+      ]
+    },
+    "R04_H_05": {
+      "source": "R04_cave_entrance_master.png",
+      "cell": null,
+      "kind": "prop",
+      "anchor": [
+        0.51709,
+        0.99
+      ],
+      "visible_height": 612,
+      "page": "r04_hero_00",
+      "rect": [
+        592,
+        560,
+        1024,
+        612
+      ]
+    }
+  }
+}

@@ -1,0 +1,4412 @@
+{
+  "placed": 275,
+  "mirrored": 75,
+  "zones": 31,
+  "all_unique": true,
+  "all_static_guards": true,
+  "ground_sha256": "544c735da55dcbda8ddb8dd2aac225b91da139f69c3fc04a9695a227bf773682",
+  "socket_foot_checked": 160,
+  "note": "Offline anchor guards plus sampled candidate socket contact segment: trail >=2, camp >=8. Full silhouette, exact socket fit and native readability still require visual fit.",
+  "placements": [
+    {
+      "id": "R04_H_05",
+      "cell": [
+        53,
+        57
+      ],
+      "height": 570,
+      "flip_h": false,
+      "zone": "01_main_mouth",
+      "target": [
+        53,
+        57
+      ],
+      "requested_height": 570,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        40,
+        67
+      ],
+      "height": 380,
+      "flip_h": true,
+      "zone": "02_left_wall",
+      "target": [
+        36.08,
+        66.63
+      ],
+      "requested_height": 475,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        43,
+        64
+      ],
+      "height": 385,
+      "flip_h": false,
+      "zone": "02_left_wall",
+      "target": [
+        42.82,
+        64.5
+      ],
+      "requested_height": 385,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        47,
+        67
+      ],
+      "height": 185,
+      "flip_h": false,
+      "zone": "02_left_wall",
+      "target": [
+        47.3,
+        63.66
+      ],
+      "requested_height": 185,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        43,
+        84
+      ],
+      "height": 385,
+      "flip_h": false,
+      "zone": "02_left_wall",
+      "target": [
+        39.38,
+        83.6
+      ],
+      "requested_height": 385,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_10",
+      "cell": [
+        47,
+        82
+      ],
+      "height": 250,
+      "flip_h": true,
+      "zone": "02_left_wall",
+      "target": [
+        47.37,
+        81.91
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        52,
+        93
+      ],
+      "height": 390,
+      "flip_h": true,
+      "zone": "02_left_wall",
+      "target": [
+        51.95,
+        93.41
+      ],
+      "requested_height": 390,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        54,
+        105
+      ],
+      "height": 435,
+      "flip_h": false,
+      "zone": "02_left_wall",
+      "target": [
+        53.69,
+        104.96
+      ],
+      "requested_height": 435,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        60,
+        46
+      ],
+      "height": 460,
+      "flip_h": false,
+      "zone": "03_right_wall",
+      "target": [
+        60.21,
+        45.3
+      ],
+      "requested_height": 460,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        70,
+        44
+      ],
+      "height": 435,
+      "flip_h": false,
+      "zone": "03_right_wall",
+      "target": [
+        70.21,
+        44.39
+      ],
+      "requested_height": 435,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        79,
+        43
+      ],
+      "height": 450,
+      "flip_h": false,
+      "zone": "03_right_wall",
+      "target": [
+        80.72,
+        44.36
+      ],
+      "requested_height": 450,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        89,
+        48
+      ],
+      "height": 355,
+      "flip_h": false,
+      "zone": "03_right_wall",
+      "target": [
+        88.67,
+        48.3
+      ],
+      "requested_height": 355,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        64,
+        50
+      ],
+      "height": 185,
+      "flip_h": true,
+      "zone": "03_right_wall",
+      "target": [
+        64.0,
+        50.18
+      ],
+      "requested_height": 185,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        89,
+        59
+      ],
+      "height": 340,
+      "flip_h": false,
+      "zone": "03_right_wall",
+      "target": [
+        89.17,
+        58.99
+      ],
+      "requested_height": 340,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        102,
+        59
+      ],
+      "height": 450,
+      "flip_h": true,
+      "zone": "03_right_wall",
+      "target": [
+        102.36,
+        59.09
+      ],
+      "requested_height": 450,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        17,
+        58
+      ],
+      "height": 510,
+      "flip_h": false,
+      "zone": "04_rear_ridge",
+      "target": [
+        19.13,
+        58.4
+      ],
+      "requested_height": 510,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        36,
+        44
+      ],
+      "height": 560,
+      "flip_h": false,
+      "zone": "04_rear_ridge",
+      "target": [
+        35.81,
+        43.81
+      ],
+      "requested_height": 560,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        44,
+        38
+      ],
+      "height": 520,
+      "flip_h": true,
+      "zone": "04_rear_ridge",
+      "target": [
+        44.3,
+        38.12
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_14",
+      "cell": [
+        38,
+        73
+      ],
+      "height": 135,
+      "flip_h": false,
+      "zone": "05_left_foot",
+      "target": [
+        38.49,
+        73.03
+      ],
+      "requested_height": 135,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        46,
+        71
+      ],
+      "height": 145,
+      "flip_h": true,
+      "zone": "05_left_foot",
+      "target": [
+        45.52,
+        70.61
+      ],
+      "requested_height": 145,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_18",
+      "cell": [
+        46,
+        76
+      ],
+      "height": 110,
+      "flip_h": false,
+      "zone": "05_left_foot",
+      "target": [
+        45.88,
+        75.7
+      ],
+      "requested_height": 110,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        48,
+        86
+      ],
+      "height": 75,
+      "flip_h": false,
+      "zone": "05_left_foot",
+      "target": [
+        47.56,
+        86.47
+      ],
+      "requested_height": 75,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_21",
+      "cell": [
+        49,
+        92
+      ],
+      "height": 138,
+      "flip_h": true,
+      "zone": "05_left_foot",
+      "target": [
+        48.8,
+        92.37
+      ],
+      "requested_height": 138,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_04",
+      "cell": [
+        46,
+        69
+      ],
+      "height": 70,
+      "flip_h": true,
+      "zone": "05_left_foot",
+      "target": [
+        48.05,
+        68.78
+      ],
+      "requested_height": 70,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_26",
+      "cell": [
+        48,
+        65
+      ],
+      "height": 55,
+      "flip_h": false,
+      "zone": "05_left_foot",
+      "target": [
+        50.33,
+        67.06
+      ],
+      "requested_height": 55,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_16",
+      "cell": [
+        69,
+        52
+      ],
+      "height": 150,
+      "flip_h": false,
+      "zone": "06_right_foot",
+      "target": [
+        68.74,
+        52.01
+      ],
+      "requested_height": 150,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        78,
+        53
+      ],
+      "height": 140,
+      "flip_h": false,
+      "zone": "06_right_foot",
+      "target": [
+        77.7,
+        52.98
+      ],
+      "requested_height": 140,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_17",
+      "cell": [
+        69,
+        55
+      ],
+      "height": 120,
+      "flip_h": false,
+      "zone": "06_right_foot",
+      "target": [
+        69.12,
+        54.57
+      ],
+      "requested_height": 120,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_18",
+      "cell": [
+        84,
+        51
+      ],
+      "height": 105,
+      "flip_h": true,
+      "zone": "06_right_foot",
+      "target": [
+        84.47,
+        51.38
+      ],
+      "requested_height": 105,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        80,
+        57
+      ],
+      "height": 70,
+      "flip_h": true,
+      "zone": "06_right_foot",
+      "target": [
+        79.51,
+        57.33
+      ],
+      "requested_height": 70,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_21",
+      "cell": [
+        93,
+        54
+      ],
+      "height": 145,
+      "flip_h": false,
+      "zone": "06_right_foot",
+      "target": [
+        92.98,
+        54.07
+      ],
+      "requested_height": 145,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_02",
+      "cell": [
+        47,
+        66
+      ],
+      "height": 115,
+      "flip_h": false,
+      "zone": "07_gate_forecourt",
+      "target": [
+        49.31,
+        66.4
+      ],
+      "requested_height": 115,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_04",
+      "cell": [
+        61,
+        55
+      ],
+      "height": 115,
+      "flip_h": false,
+      "zone": "07_gate_forecourt",
+      "target": [
+        61.45,
+        54.54
+      ],
+      "requested_height": 115,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_13",
+      "cell": [
+        62,
+        58
+      ],
+      "height": 100,
+      "flip_h": false,
+      "zone": "07_gate_forecourt",
+      "target": [
+        61.81,
+        57.96
+      ],
+      "requested_height": 100,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_12",
+      "cell": [
+        70,
+        54
+      ],
+      "height": 115,
+      "flip_h": false,
+      "zone": "07_gate_forecourt",
+      "target": [
+        70.12,
+        54.27
+      ],
+      "requested_height": 115,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_15",
+      "cell": [
+        66,
+        56
+      ],
+      "height": 65,
+      "flip_h": true,
+      "zone": "07_gate_forecourt",
+      "target": [
+        65.87,
+        56.42
+      ],
+      "requested_height": 65,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_H_01",
+      "cell": [
+        140,
+        59
+      ],
+      "height": 440,
+      "flip_h": false,
+      "zone": "08_secondary_chambers",
+      "target": [
+        140,
+        59
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_H_03",
+      "cell": [
+        71,
+        115
+      ],
+      "height": 420,
+      "flip_h": false,
+      "zone": "08_secondary_chambers",
+      "target": [
+        71,
+        115
+      ],
+      "requested_height": 420,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_H_04",
+      "cell": [
+        108,
+        183
+      ],
+      "height": 475,
+      "flip_h": false,
+      "zone": "08_secondary_chambers",
+      "target": [
+        108,
+        183
+      ],
+      "requested_height": 475,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        10,
+        16
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        10.0,
+        16.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        14,
+        13
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        15.33,
+        14.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        21,
+        12
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        20.67,
+        12.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        26,
+        10
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        26.0,
+        10.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        28,
+        13
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        28.0,
+        13.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        32,
+        13
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "09_north_boundary",
+      "target": [
+        32.5,
+        13.5
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        34,
+        16
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        34.5,
+        16.5
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        39,
+        16
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        39.0,
+        17.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        41,
+        20
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        41.0,
+        20.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        44,
+        14
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        44.0,
+        13.67
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        46,
+        17
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        46.0,
+        16.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        49,
+        10
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "09_north_boundary",
+      "target": [
+        49.0,
+        10.33
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        51,
+        13
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        51.0,
+        13.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        54,
+        7
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        54.0,
+        7.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        56,
+        10
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        56.0,
+        10.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        59,
+        9
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        59.0,
+        9.33
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        61,
+        12
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        61.0,
+        12.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        64,
+        12
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        64.0,
+        11.67
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        66,
+        15
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        66.0,
+        14.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        69,
+        14
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "09_north_boundary",
+      "target": [
+        69.0,
+        14.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        71,
+        17
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        71.0,
+        17.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        75,
+        13
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        75.0,
+        12.67
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        77,
+        16
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        77.0,
+        15.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        81,
+        11
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        81.0,
+        11.33
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        83,
+        14
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        83.0,
+        14.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        87,
+        10
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "09_north_boundary",
+      "target": [
+        87.0,
+        10.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        89,
+        13
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        89.0,
+        13.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        93,
+        12
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        93.0,
+        13.33
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        110,
+        17
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        109.67,
+        17.33
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        114,
+        15
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        114.33,
+        14.67
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        116,
+        18
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        116.33,
+        17.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        119,
+        12
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        119.0,
+        12.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        121,
+        15
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        121.0,
+        15.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        126,
+        15
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "09_north_boundary",
+      "target": [
+        125.67,
+        14.67
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        145,
+        17
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        145.33,
+        17.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        152,
+        14
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        151.67,
+        14.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        154,
+        17
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        153.67,
+        17.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        158,
+        11
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "09_north_boundary",
+      "target": [
+        158.0,
+        11.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        160,
+        14
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        160.0,
+        14.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        163,
+        14
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "09_north_boundary",
+      "target": [
+        163.25,
+        14.5
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        164,
+        16
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "09_north_boundary_foot",
+      "target": [
+        165.25,
+        17.5
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_10",
+      "cell": [
+        7,
+        22
+      ],
+      "height": 250,
+      "flip_h": true,
+      "zone": "10_west_boundary",
+      "target": [
+        8.33,
+        22.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        7,
+        28
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        6.67,
+        28.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        5,
+        34
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        5.0,
+        34.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        7,
+        37
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        7.0,
+        37.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        8,
+        40
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        8.0,
+        40.33
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        10,
+        43
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        10.0,
+        43.33
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        11,
+        47
+      ],
+      "height": 310,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        11.0,
+        46.67
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        13,
+        50
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        13.0,
+        49.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        14,
+        53
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        14.0,
+        53.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        16,
+        56
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        16.0,
+        56.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        11,
+        58
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        11.33,
+        58.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        13,
+        61
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        13.33,
+        61.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        9,
+        63
+      ],
+      "height": 440,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        8.67,
+        63.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        9,
+        65
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        10.67,
+        66.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_10",
+      "cell": [
+        6,
+        68
+      ],
+      "height": 250,
+      "flip_h": true,
+      "zone": "10_west_boundary",
+      "target": [
+        6.0,
+        68.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        7,
+        71
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        8.0,
+        71.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        7,
+        74
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        7.25,
+        73.75
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        8,
+        77
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        9.25,
+        76.75
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        8,
+        79
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        8.5,
+        79.5
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        10,
+        84
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        10.5,
+        82.5
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        11,
+        91
+      ],
+      "height": 310,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        11.0,
+        91.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        13,
+        94
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        13.0,
+        94.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        9,
+        97
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        9.0,
+        97.33
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        11,
+        100
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        11.0,
+        100.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        7,
+        104
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        7.0,
+        103.67
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        9,
+        107
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        9.0,
+        106.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        5,
+        110
+      ],
+      "height": 440,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        5.0,
+        110.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        7,
+        113
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        7.0,
+        113.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_10",
+      "cell": [
+        8,
+        115
+      ],
+      "height": 250,
+      "flip_h": true,
+      "zone": "10_west_boundary",
+      "target": [
+        9.0,
+        116.33
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        14,
+        134
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        14.33,
+        134.33
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        12,
+        140
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        11.67,
+        139.67
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        14,
+        143
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        13.67,
+        142.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        9,
+        145
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        9.0,
+        145.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        11,
+        148
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        11.0,
+        148.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        13,
+        151
+      ],
+      "height": 310,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        12.67,
+        151.33
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        15,
+        154
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "10_west_boundary_foot",
+      "target": [
+        14.67,
+        154.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        16,
+        156
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "10_west_boundary",
+      "target": [
+        16.33,
+        157.67
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        182,
+        32
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        181.0,
+        31.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        183,
+        37
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        183.0,
+        37.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        185,
+        40
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        185.0,
+        40.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        185,
+        43
+      ],
+      "height": 440,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        185.0,
+        43.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        187,
+        46
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        187.0,
+        46.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_10",
+      "cell": [
+        182,
+        49
+      ],
+      "height": 250,
+      "flip_h": true,
+      "zone": "11_east_boundary",
+      "target": [
+        182.0,
+        49.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        184,
+        52
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        184.0,
+        52.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        179,
+        55
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        179.0,
+        55.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        181,
+        58
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        181.0,
+        58.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        176,
+        60
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        176.0,
+        61.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        183,
+        89
+      ],
+      "height": 440,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        183.33,
+        89.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        181,
+        95
+      ],
+      "height": 310,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        180.67,
+        95.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        183,
+        98
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        182.67,
+        98.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        178,
+        101
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        178.0,
+        101.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        180,
+        104
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        180.0,
+        104.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        180,
+        107
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        180.33,
+        106.67
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        182,
+        110
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        182.33,
+        109.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        183,
+        112
+      ],
+      "height": 440,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        182.67,
+        112.33
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        185,
+        115
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        184.67,
+        115.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_10",
+      "cell": [
+        187,
+        118
+      ],
+      "height": 225,
+      "flip_h": true,
+      "zone": "11_east_boundary",
+      "target": [
+        185.0,
+        118.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        187,
+        121
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        187.0,
+        121.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        176,
+        132
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        176.33,
+        130.67
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        178,
+        134
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        178.33,
+        133.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        172,
+        139
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        172.0,
+        137.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        174,
+        140
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        174.0,
+        140.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        177,
+        148
+      ],
+      "height": 310,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        177.33,
+        147.67
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        179,
+        151
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        179.33,
+        150.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        180,
+        153
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "11_east_boundary",
+      "target": [
+        180.0,
+        153.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        182,
+        156
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "11_east_boundary_foot",
+      "target": [
+        182.0,
+        156.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        27,
+        177
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        27.0,
+        177.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        29,
+        180
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        29.0,
+        180.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        32,
+        180
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "12_south_boundary",
+      "target": [
+        32.33,
+        179.67
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        34,
+        183
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        34.33,
+        182.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        38,
+        182
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        37.67,
+        182.33
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        40,
+        185
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        39.67,
+        185.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        43,
+        185
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        43.0,
+        185.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        45,
+        188
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        45.0,
+        188.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        49,
+        181
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        49.0,
+        181.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        51,
+        184
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        51.0,
+        184.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        67,
+        177
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "12_south_boundary",
+      "target": [
+        67.0,
+        177.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        69,
+        180
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        69.0,
+        180.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        73,
+        181
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        73.0,
+        181.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        75,
+        184
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        75.0,
+        184.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        79,
+        185
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        79.0,
+        185.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        81,
+        188
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        81.0,
+        188.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        84,
+        183
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "12_south_boundary",
+      "target": [
+        84.33,
+        182.67
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        86,
+        186
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        86.33,
+        185.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        90,
+        180
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        89.67,
+        180.33
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        92,
+        183
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        91.67,
+        183.33
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        95,
+        180
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        95.0,
+        178.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        97,
+        181
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        97.0,
+        181.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        102,
+        180
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        102.0,
+        180.33
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        104,
+        183
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        104.0,
+        183.33
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        116,
+        185
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "12_south_boundary",
+      "target": [
+        116.0,
+        185.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        118,
+        188
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        118.0,
+        188.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        122,
+        181
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        121.67,
+        181.33
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        124,
+        184
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        123.67,
+        184.33
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        127,
+        178
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        127.33,
+        177.67
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        129,
+        181
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        129.33,
+        180.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        145,
+        179
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "12_south_boundary",
+      "target": [
+        145.0,
+        178.67
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        147,
+        182
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        147.0,
+        181.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        151,
+        181
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        151.0,
+        181.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        153,
+        184
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        153.0,
+        184.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        158,
+        178
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        157.67,
+        178.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        160,
+        181
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        159.67,
+        181.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        164,
+        176
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "12_south_boundary",
+      "target": [
+        164.33,
+        175.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        166,
+        178
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "12_south_boundary_foot",
+      "target": [
+        166.33,
+        178.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        115,
+        34
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "13_east_chamber",
+      "target": [
+        115.0,
+        34.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        117,
+        37
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        117.0,
+        37.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        121,
+        36
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "13_east_chamber",
+      "target": [
+        120.67,
+        35.67
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        123,
+        39
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        122.67,
+        38.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        126,
+        37
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "13_east_chamber",
+      "target": [
+        126.33,
+        37.33
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        127,
+        40
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        128.33,
+        40.33
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        140,
+        40
+      ],
+      "height": 352,
+      "flip_h": true,
+      "zone": "13_east_chamber",
+      "target": [
+        138.0,
+        40.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        140,
+        43
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        140.0,
+        43.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        150,
+        42
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "13_east_chamber",
+      "target": [
+        150.0,
+        42.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        152,
+        45
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        152.0,
+        45.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        155,
+        44
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "13_east_chamber",
+      "target": [
+        155.33,
+        44.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        157,
+        47
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        157.33,
+        47.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        161,
+        46
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "13_east_chamber",
+      "target": [
+        160.67,
+        46.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        163,
+        49
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        162.67,
+        49.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        166,
+        48
+      ],
+      "height": 310,
+      "flip_h": false,
+      "zone": "13_east_chamber",
+      "target": [
+        166.0,
+        48.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        168,
+        51
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        168.0,
+        51.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        168,
+        53
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "13_east_chamber",
+      "target": [
+        168.0,
+        53.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        170,
+        56
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "13_east_chamber_foot",
+      "target": [
+        170.0,
+        56.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        18,
+        98
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "14_west_chamber",
+      "target": [
+        18.0,
+        98.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        20,
+        101
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "14_west_chamber_foot",
+      "target": [
+        20.0,
+        101.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        22,
+        101
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "14_west_chamber",
+      "target": [
+        23.5,
+        101.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        25,
+        104
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "14_west_chamber_foot",
+      "target": [
+        25.5,
+        104.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        29,
+        104
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "14_west_chamber",
+      "target": [
+        29.0,
+        104.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        31,
+        107
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "14_west_chamber_foot",
+      "target": [
+        31.0,
+        107.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        34,
+        107
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "14_west_chamber",
+      "target": [
+        33.67,
+        106.67
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        36,
+        110
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "14_west_chamber_foot",
+      "target": [
+        35.67,
+        109.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        38,
+        109
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "14_west_chamber",
+      "target": [
+        38.33,
+        109.33
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        40,
+        112
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "14_west_chamber_foot",
+      "target": [
+        40.33,
+        112.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        43,
+        112
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "14_west_chamber",
+      "target": [
+        43.0,
+        112.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        45,
+        115
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "14_west_chamber_foot",
+      "target": [
+        45.0,
+        115.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        48,
+        113
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "14_west_chamber",
+      "target": [
+        48.33,
+        113.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        74,
+        163
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "15_lower_chamber",
+      "target": [
+        74.0,
+        163.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        78,
+        167
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "15_lower_chamber",
+      "target": [
+        78.0,
+        166.67
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        80,
+        170
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "15_lower_chamber_foot",
+      "target": [
+        80.0,
+        169.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        82,
+        170
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "15_lower_chamber",
+      "target": [
+        82.0,
+        170.33
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        84,
+        173
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "15_lower_chamber_foot",
+      "target": [
+        84.0,
+        173.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        85,
+        174
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "15_lower_chamber",
+      "target": [
+        86.0,
+        174.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        88,
+        177
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "15_lower_chamber_foot",
+      "target": [
+        88.0,
+        177.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        106,
+        177
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "15_lower_chamber",
+      "target": [
+        106.0,
+        177.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        108,
+        180
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "15_lower_chamber_foot",
+      "target": [
+        108.0,
+        180.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        113,
+        176
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "15_lower_chamber",
+      "target": [
+        112.67,
+        176.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        115,
+        179
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "15_lower_chamber_foot",
+      "target": [
+        114.67,
+        179.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        119,
+        175
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "15_lower_chamber",
+      "target": [
+        119.33,
+        175.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        121,
+        178
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "15_lower_chamber_foot",
+      "target": [
+        121.33,
+        178.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_06",
+      "cell": [
+        38,
+        76
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "16_inner_west_ridge",
+      "target": [
+        37.0,
+        77.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        39,
+        80
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "16_inner_west_ridge_foot",
+      "target": [
+        39.0,
+        80.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        41,
+        91
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "16_inner_west_ridge",
+      "target": [
+        41.0,
+        91.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        43,
+        94
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "16_inner_west_ridge_foot",
+      "target": [
+        43.0,
+        94.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        43,
+        97
+      ],
+      "height": 440,
+      "flip_h": false,
+      "zone": "16_inner_west_ridge",
+      "target": [
+        43.0,
+        97.5
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        45,
+        100
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "16_inner_west_ridge_foot",
+      "target": [
+        45.0,
+        100.5
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_10",
+      "cell": [
+        124,
+        100
+      ],
+      "height": 250,
+      "flip_h": true,
+      "zone": "17_inner_east_ridge",
+      "target": [
+        124.0,
+        100.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        126,
+        103
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "17_inner_east_ridge_foot",
+      "target": [
+        126.0,
+        103.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_09",
+      "cell": [
+        128,
+        105
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "17_inner_east_ridge",
+      "target": [
+        127.67,
+        104.67
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        130,
+        108
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "17_inner_east_ridge_foot",
+      "target": [
+        129.67,
+        107.67
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_01",
+      "cell": [
+        131,
+        108
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "17_inner_east_ridge",
+      "target": [
+        131.33,
+        109.33
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        27,
+        145
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "18_lower_west_ridge",
+      "target": [
+        27.0,
+        145.0
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        32,
+        148
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "18_lower_west_ridge",
+      "target": [
+        31.67,
+        148.33
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        34,
+        151
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "18_lower_west_ridge_foot",
+      "target": [
+        33.67,
+        151.33
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        36,
+        152
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "18_lower_west_ridge",
+      "target": [
+        36.33,
+        151.67
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        38,
+        155
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "18_lower_west_ridge_foot",
+      "target": [
+        38.33,
+        154.67
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        41,
+        155
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "18_lower_west_ridge",
+      "target": [
+        41.0,
+        155.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        43,
+        158
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "18_lower_west_ridge_foot",
+      "target": [
+        43.0,
+        158.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_02",
+      "cell": [
+        47,
+        158
+      ],
+      "height": 440,
+      "flip_h": true,
+      "zone": "18_lower_west_ridge",
+      "target": [
+        46.67,
+        158.33
+      ],
+      "requested_height": 440,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        48,
+        161
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "18_lower_west_ridge_foot",
+      "target": [
+        48.67,
+        161.33
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_11",
+      "cell": [
+        127,
+        142
+      ],
+      "height": 250,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge",
+      "target": [
+        127.0,
+        142.0
+      ],
+      "requested_height": 250,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        129,
+        145
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge_foot",
+      "target": [
+        129.0,
+        145.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_15",
+      "cell": [
+        133,
+        143
+      ],
+      "height": 520,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge",
+      "target": [
+        132.67,
+        143.0
+      ],
+      "requested_height": 520,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        135,
+        146
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge_foot",
+      "target": [
+        134.67,
+        146.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_04",
+      "cell": [
+        138,
+        144
+      ],
+      "height": 350,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge",
+      "target": [
+        138.33,
+        144.0
+      ],
+      "requested_height": 350,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        140,
+        147
+      ],
+      "height": 130,
+      "flip_h": true,
+      "zone": "19_lower_east_ridge_foot",
+      "target": [
+        140.33,
+        147.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_03",
+      "cell": [
+        144,
+        145
+      ],
+      "height": 310,
+      "flip_h": true,
+      "zone": "19_lower_east_ridge",
+      "target": [
+        144.0,
+        145.0
+      ],
+      "requested_height": 310,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        146,
+        148
+      ],
+      "height": 72,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge_foot",
+      "target": [
+        146.0,
+        148.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_W_08",
+      "cell": [
+        150,
+        146
+      ],
+      "height": 400,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge",
+      "target": [
+        150.0,
+        146.0
+      ],
+      "requested_height": 400,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_13",
+      "cell": [
+        152,
+        149
+      ],
+      "height": 130,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge_foot",
+      "target": [
+        152.0,
+        149.0
+      ],
+      "requested_height": 130,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_W_05",
+      "cell": [
+        156,
+        147
+      ],
+      "height": 330,
+      "flip_h": false,
+      "zone": "19_lower_east_ridge",
+      "target": [
+        156.0,
+        147.0
+      ],
+      "requested_height": 330,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_09",
+      "cell": [
+        158,
+        150
+      ],
+      "height": 72,
+      "flip_h": true,
+      "zone": "19_lower_east_ridge_foot",
+      "target": [
+        158.0,
+        150.0
+      ],
+      "requested_height": 72,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_07",
+      "cell": [
+        135,
+        60
+      ],
+      "height": 160,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        135,
+        60
+      ],
+      "requested_height": 160,
+      "socket_foot_checked": true
+    },
+    {
+      "id": "R04_A_06",
+      "cell": [
+        143,
+        64
+      ],
+      "height": 100,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        143,
+        65
+      ],
+      "requested_height": 100,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_14",
+      "cell": [
+        68,
+        111
+      ],
+      "height": 155,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        68,
+        111
+      ],
+      "requested_height": 155,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_02",
+      "cell": [
+        74,
+        119
+      ],
+      "height": 115,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        74,
+        119
+      ],
+      "requested_height": 115,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_16",
+      "cell": [
+        106,
+        175
+      ],
+      "height": 110,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        106,
+        174
+      ],
+      "requested_height": 110,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "R04_A_04",
+      "cell": [
+        112,
+        176
+      ],
+      "height": 105,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        112,
+        176
+      ],
+      "requested_height": 105,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_20",
+      "cell": [
+        25,
+        96
+      ],
+      "height": 140,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        26,
+        96
+      ],
+      "requested_height": 140,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_17",
+      "cell": [
+        45,
+        111
+      ],
+      "height": 100,
+      "flip_h": true,
+      "zone": "20_chamber_details",
+      "target": [
+        45,
+        111
+      ],
+      "requested_height": 100,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_21",
+      "cell": [
+        130,
+        45
+      ],
+      "height": 120,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        130,
+        45
+      ],
+      "requested_height": 120,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_26",
+      "cell": [
+        147,
+        48
+      ],
+      "height": 80,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        147,
+        48
+      ],
+      "requested_height": 80,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_13",
+      "cell": [
+        108,
+        175
+      ],
+      "height": 115,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        108,
+        175
+      ],
+      "requested_height": 115,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_12",
+      "cell": [
+        123,
+        174
+      ],
+      "height": 80,
+      "flip_h": true,
+      "zone": "20_chamber_details",
+      "target": [
+        124,
+        174
+      ],
+      "requested_height": 80,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_19",
+      "cell": [
+        81,
+        171
+      ],
+      "height": 120,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        81,
+        171
+      ],
+      "requested_height": 120,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_08",
+      "cell": [
+        31,
+        133
+      ],
+      "height": 70,
+      "flip_h": true,
+      "zone": "20_chamber_details",
+      "target": [
+        31,
+        133
+      ],
+      "requested_height": 70,
+      "socket_foot_checked": false
+    },
+    {
+      "id": "CAV_P_11",
+      "cell": [
+        164,
+        131
+      ],
+      "height": 80,
+      "flip_h": false,
+      "zone": "20_chamber_details",
+      "target": [
+        164,
+        130
+      ],
+      "requested_height": 80,
+      "socket_foot_checked": false
+    }
+  ]
+}
