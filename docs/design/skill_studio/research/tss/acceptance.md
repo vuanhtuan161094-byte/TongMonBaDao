@@ -47,3 +47,21 @@ Bản đề xuất. Các phép tính dưới đây minh họa quyết định, k
 - Với mỗi phái, chạy ca thử riêng ở [hồ sơ](schools.md). Thêm chết cùng thời điểm, mục tiêu tái sinh dùng lại ID, chủ mất kết nối với triệu hoán, hai dấu trùng nguồn và hết hạn đúng khung hình. Không có quyền nhận hai lần cho một cái chết.
 
 **Điểm dừng.** Cần duyệt thẻ từng kỹ năng và tương tác toàn bộ bộ chiêu trước khi xin phạm vi triển khai. Các chỉ số trên là cách đo, chưa có số liệu runtime.
+
+## TSS05
+
+**Kiểm tra thiết kế trên nền [1781b40a](https://github.com/vuanhtuan161094-byte/TongMonBaDao/tree/1781b40a100e3eab2730a515bdf541c8021f51e9/docs/design/skill_studio/research/tss).** Chỉ dùng tài liệu và phép tính độc lập. Không có kết quả chạy gameplay mới.
+
+|Kiểm tra|Kết quả và giới hạn|
+|---|---|
+|Định danh|348 cặp phái và mã riêng, mỗi phái 1 E, 15 F, 13 P. Tên không trùng toàn chuỗi. 204 mã M gắn đúng phái, mỗi mã được viện dẫn một lần trong bảng tra cứu. Không thay cho nhận dạng ID cũ.|
+|Tiến triển ngoài Kiếm|319 thẻ, 695 dãy theo bậc. Nội suy tại 100 cấp mỗi dãy cho 69.500 giá trị. X và U không giảm, thời gian hồi đọc theo dãy CD không tăng. Tại 376 lần chuyển, giá trị đầu bậc mới bằng cuối bậc trước. Đây là kiểm tra đại lượng chính, không chứng minh vai trò chiến thuật hay DPS không giảm.|
+|Chia thương|Duyệt 2.020 tổ hợp HP người đỡ từ tập 0, 120, 320, 500, 1.000 với HP tối đa 1.000, lực còn lại 0–500 bước 5, quỹ 0/25/100/250. Chuyển min(25% lực, quỹ, max(0, HP−300)). Tổng hai phần bằng đầu vào. Không chuyển thêm khi đã ở dưới ngưỡng.|
+|Thu dư|1.206 phép tách dư 0–1.000 bước 5 theo tỷ lệ 50/60/70/75/80/100%. Phần trả và phần bỏ cộng đúng dư ban đầu trong sai số dưới 0,0000001. Không chứng minh thứ tự xử lý đồng thời trong game.|
+|Kiếm F11|R11–20 cho trần từng bước 10–100, sớm nhất đạt F05 Tiên 75 tại R18. R21–30 cần học F05 Thần từ R25. Chưa đủ để kết luận đã học được, còn điều kiện trận, nguồn và bậc trước.|
+
+### Điểm cần kiểm tra khi nối game
+
+Đọc mã tại cùng nền trong [thư mục chiến đấu](../../../../../godot/src/simulation/combat/). V63FeatureGates đặt mặc định tắt các cờ liên quan, có cơ chế cho phép xem thử. V63ContentRegistry.validate_catalogue kiểm sáu tên phái trong SCHOOL_IDS. Không lấy số sáu này làm tổng số phái toàn game. V63HumanSkillCombatSystem có tra cứu định nghĩa, đặt dấu và xử lý độc riêng. CombatSkillSystem.can_learn_skill và DiscipleCombatLoadoutV2.build là các điểm cần đối chiếu khi nối nguồn đã học vào bộ đang dùng. sword_v4_g1_progression.gd chỉ khai báo mốc tham khảo cho F01, F08, F10, F20. Ví dụ mốc F08 trong đó là 8/15/26 trong khi thẻ R2 ghi 8/18/28. Không dùng dữ liệu tham khảo để thay thẻ đã duyệt.
+
+Giữ nguyên 183 cờ tên Chưởng và 136 dòng Tiên trống cha của Cung, Quyền. Không ánh xạ tự động. Chưa đánh giá chênh lệch công thủ thật giữa 12 phái, tốc độ kiếm XP, hiệu suất duy trì linh thể, thứ tự tranh chấp trong cùng khung hoặc giới hạn Web. Các ví dụ trong từng phái là kết quả mong đợi để thử khi có phạm vi triển khai.

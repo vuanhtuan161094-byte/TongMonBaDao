@@ -1,6 +1,6 @@
 # 12 phái · Mỗi phái một kho kỹ năng
 
-Không chọn nhánh, không chọn biến thể A/B. Mã M là cơ chế tham khảo, không phải ID học. Các ví dụ phối hợp dùng chung kho, không điều kiện mở khóa lẫn nhau. Nội tại đã học tự xét đúng sự kiện. Chỉ điều kiện trên thẻ được duyệt mới ràng buộc cách dùng. Kiếm giữ 6 phong cách để mô tả, xem [toàn bộ phần còn mở](sword.md). Với 11 phái khác, 16 ý tưởng mỗi phái là vật liệu thiết kế, chưa ấn định số chiêu. Tên cũ trong mô tả tuyệt kỹ chỉ gợi nhớ ý tưởng.
+Không chọn nhánh, không chọn biến thể A/B. Mã M là cơ chế tham khảo, không phải ID học. Các ví dụ phối hợp dùng chung kho, không điều kiện mở khóa lẫn nhau. Nội tại đã học tự xét đúng sự kiện. Chỉ điều kiện trên thẻ được duyệt mới ràng buộc cách dùng. Kiếm giữ 6 phong cách để mô tả, xem [toàn bộ phần còn mở](sword.md). Với 11 phái khác, 16 ý tưởng mỗi phái là vật liệu ban đầu. [Bộ thẻ TSS05](README.md) phát triển chúng thành 29 thẻ mỗi phái. Ví dụ bên dưới là gợi ý từ bước nghiên cứu, ưu tiên điều kiện ghi trong thẻ mới. Tên cũ trong mô tả tuyệt kỹ chỉ gợi nhớ ý tưởng.
 
 ## Kiếm Tu
 
