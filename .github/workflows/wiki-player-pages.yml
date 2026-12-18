@@ -489,9 +489,20 @@ jobs:
           ART_C1=0
           if [[ -f godot/art/map01/imperial_native/environment_closure/manifest.json ]]; then ART_C1=1; fi
           ONEGAME_ART_C1="$ART_C1" ONEGAME_VEG_R4=1 ONEGAME_ENV_R1="$ENV_R1" ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+      # Exact P1a uses the same native capture entry point and isolated data
+      # directory. The immutable earned original is never written.
+      - name: Reuse exact CI336 earned sword for P1a capture
+        if: ${{ !cancelled() && !inputs.publish && contains(github.event.head_commit.message, '[living-sect-p1a]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: earned-late-game-one-save-c8a1d7f19bb98cb810c3bbbad64a996bec78d55a-48204785960-1
+          run-id: 48204785960
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ci336-living-sect
+
       # Opt-in read-only route inventory on the same imported canonical scene.
       - name: Production UX audit (isolated native GUI)
-        if: ${{ !cancelled() && !inputs.publish && contains(github.event.head_commit.message, '[ux-audit]') }}
+        if: ${{ !cancelled() && !inputs.publish && (contains(github.event.head_commit.message, '[ux-audit]') || contains(github.event.head_commit.message, '[living-sect-p1a]')) }}
         timeout-minutes: 8
         shell: bash
         run: |
@@ -503,7 +514,12 @@ jobs:
           trap 'rm -rf "$DATA"' EXIT
           OUT="$RUNNER_TEMP/one-game-web-browser-proof/qa-ux-audit"
           mkdir -p "$OUT"
-          XDG_DATA_HOME="$DATA" TMB_UI_AUDIT=1 GODOT_BIN="$GODOT" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 420s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          LIVING_SECT_SAVE=""
+          if [[ "${{ contains(github.event.head_commit.message, '[living-sect-p1a]') }}" == "true" ]]; then
+            LIVING_SECT_SAVE="$RUNNER_TEMP/ci336-living-sect/qa_r24_earned_late_game_one_save.json"
+            echo "7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06  $LIVING_SECT_SAVE" | sha256sum -c -
+          fi
+          XDG_DATA_HOME="$DATA" TMB_UI_AUDIT=1 TMB_LIVING_SECT_SAVE="$LIVING_SECT_SAVE" GODOT_BIN="$GODOT" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 420s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
           test -s "$OUT/ux_audit_manifest.json"
 
       # Owner-approved, explicit full-data visual fixture. Same canonical

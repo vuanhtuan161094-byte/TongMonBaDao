@@ -23,6 +23,7 @@ func _run() -> void:
         _fail("Cannot create QA output directory: " + out)
         return
     _cleanup()
+    var living_sect_source := OS.get_environment("TMB_LIVING_SECT_SAVE")
     var field_source := OS.get_environment("TMB_FIELD_VISUAL_SOURCE")
     var mine_source:=OS.get_environment("TMB_MINING_VISUAL_SOURCE")
     var forge_source: String=OS.get_environment("TMB_FORGE_VISUAL_SOURCE")
@@ -30,6 +31,11 @@ func _run() -> void:
         field_source=mine_source
     if not forge_source.is_empty():
         field_source=forge_source
+    if not living_sect_source.is_empty():
+        if not FileAccess.file_exists(living_sect_source) or FileAccess.get_sha256(living_sect_source) != "7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06":
+            _fail("Living Sect: immutable CI336 earned source missing or checksum mismatch.")
+            return
+        field_source = living_sect_source
     if not field_source.is_empty():
         if not FileAccess.file_exists(field_source):
             _fail("Exact isolated field transaction source missing.")
@@ -67,6 +73,12 @@ func _run() -> void:
     var state: SimulationState = screen.get("state")
     if state == null or not bool(screen.get("runtime_ready")):
         _fail("Live gameplay runtime did not initialize in GUI.")
+        return
+    if not living_sect_source.is_empty():
+        if not await _capture_living_sect_p1a(out,state,living_sect_source):
+            return
+        screen.set("runtime_ready",false)
+        call_deferred("_dispose_forge_capture",0)
         return
     if not field_source.is_empty():
         var tag:=field_source.get_file().get_basename()
@@ -2486,6 +2498,120 @@ func _capture_field_v3(out: String,state: SimulationState) -> bool:
 
 # Read-only player routes on the actual scene, isolated starter Save.
 # Captures are evidence for review, not automatic aesthetic acceptance.
+# LS-P1a only: isolated copy of the exact historical earned CI336 Save.
+# No synthetic inventory, receipts, gear, money, branch, clock advance or
+# actual earned-playthrough mutation. Stage availability by lawful existing
+# free issue/return, and exercise the existing Trang Bi callback for final issue.
+func _capture_living_sect_p1a(out: String,state: SimulationState,source: String) -> bool:
+    const ITEM_ID := "r24_item:r24-forge:r24_forge_001:3"
+    const ACTOR_ID := &"candidate_0016"
+    const TARGET := "thanh_truc_lam"
+    # Freeze presentation polling during this isolated inspection. Keep the
+    # runtime writable for the actual equipment action and Save barrier.
+    screen.set_process(false)
+    for timer_name in ["runtime_poll_timer","autosave_timer"]:
+        var timer: Timer = screen.get(timer_name) as Timer
+        if timer != null:
+            timer.stop()
+    var deadline := Time.get_ticks_msec()+6000
+    while bool(screen.get("runtime_poll_pending")) and Time.get_ticks_msec()<deadline:
+        await process_frame
+    if bool(screen.get("runtime_poll_pending")):
+        return _fail("P1a existing runtime poll did not settle.")
+    var actor: DiscipleState = state.disciples.get(ACTOR_ID)
+    var gear := EquipmentSystem.new()
+    var item: Dictionary = state.sect.equipment_items.get(ITEM_ID,{})
+    if actor == null or item.is_empty() or str(item.get("recipe_id","")) != "design.gear.r01.weapon":
+        return _fail("P1a exact earned actor/item unavailable after canonical load.")
+    if SectASCharCandidateBridgeV1.school_for_disciple(actor) != "sword" or R24EarnedGear.realm(actor) != 1 or not R24EarnedGear.can_equip(actor,item):
+        return _fail("P1a source is not an eligible R1 sword disciple/item.")
+    if actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty() or actor.injury_level != 0 or actor.hp <= 0.0 or str(actor.equipped_items.get("weapon","")) != ITEM_ID:
+        return _fail("P1a exact earned actor no longer in expected safe equipped state.")
+    if str(item.get("r24_source_kind","")) != "craft" or str(item.get("r24_source_receipt","")) != "r24-forge:r24_forge_001:3":
+        return _fail("P1a exact earned craft receipt mismatch.")
+    var wallet_before := actor.spirit_stones
+    var treasury_before := state.sect.spirit_stones
+    var gear_count := state.sect.equipment_items.size()
+    var receipts_before := state.sect.economy_a_receipts.size()
+    var source_tick := state.tick
+    # The original snapshot has no direct target. Use the real existing
+    # command to choose an actual saved region, not a fabricated goal field.
+    if not WorkforceSystem.new().issue_command(state,actor.id,WorkforceSystem.COMMAND_HUNT_REGION,TARGET):
+        return _fail("P1a lawful hunt objective could not be selected.")
+    # Stage 'no stock' by returning the original sword and issuing it to
+    # another eligible existing disciple. No item is created or deleted.
+    var holder: DiscipleState = null
+    for raw_id in state.disciples:
+        var candidate: DiscipleState = state.disciples[raw_id]
+        if candidate.id == actor.id or candidate.region_id != &"sect" or not candidate.active_pve_encounter_id.is_empty() or candidate.hp <= 0.0 or candidate.injury_level != 0 or not str(candidate.equipped_items.get("weapon","")).is_empty():
+            continue
+        if R24EarnedGear.can_equip(candidate,item):
+            holder = candidate
+            break
+    if holder == null:
+        return _fail("P1a no legal temporary holder in the existing roster.")
+    var holder_wallet := holder.spirit_stones
+    if not gear.unequip_to_storage(state,actor.id,&"weapon") or not gear.manual_equip(state,holder.id,StringName(ITEM_ID),true):
+        return _fail("P1a existing return/issue could not stage missing stock.")
+    var observations: Array = []
+    if not await _living_sect_p1a_frame(out,actor,"01_missing_sword_1280x720.png","Kho chưa có kiếm khả dụng",observations):
+        return false
+    if not gear.unequip_to_storage(state,holder.id,&"weapon"):
+        return _fail("P1a lawful return to Warehouse failed.")
+    if not await _living_sect_p1a_frame(out,actor,"02_available_sword_1280x720.png","Kho có 1 kiếm khả dụng",observations):
+        return false
+    var picker := screen.find_child("EquipmentPicker_weapon",true,false) as OptionButton
+    var equip := screen.find_child("EquipmentEquip_weapon",true,false) as Button
+    if picker == null or equip == null or equip.disabled:
+        return _fail("P1a existing gear picker/action unavailable.")
+    var index := -1
+    for i in range(picker.item_count):
+        if str(picker.get_item_metadata(i)) == ITEM_ID:
+            index = i
+            break
+    if index < 0:
+        return _fail("P1a actual earned item not selectable in the existing picker.")
+    picker.select(index)
+    picker.item_selected.emit(index)
+    # Await the actual production UI callback with its existing selected
+    # picker and durable Save barrier. No test-only equip implementation.
+    await screen.call("_equip_selected_disciple_item",actor.id,&"weapon",picker)
+    if str(actor.equipped_items.get("weapon","")) != ITEM_ID or not bool(actor.locked_equipment_slots.get("weapon",false)):
+        return _fail("P1a native Trang Bi callback failed to equip and lock the actual item.")
+    if not await _living_sect_p1a_frame(out,actor,"03_equipped_sword_1280x720.png","Đang mặc",observations):
+        return false
+    if actor.spirit_stones != wallet_before or holder.spirit_stones != holder_wallet or state.sect.spirit_stones != treasury_before or state.sect.equipment_items.size() != gear_count or state.sect.economy_a_receipts.size() != receipts_before:
+        return _fail("P1a free allocation changed LT, item count or economy receipt count.")
+    if state.tick != source_tick or FileAccess.get_sha256(source) != "7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06":
+        return _fail("P1a isolated snapshot tick/source checksum changed.")
+    var final_item: Dictionary = state.sect.equipment_items[ITEM_ID]
+    if str(final_item.get("owner_id","")) != str(actor.id) or str(final_item.get("location","")) != "equipped":
+        return _fail("P1a final owner/location inconsistent.")
+    var proof := FileAccess.open(out.path_join("ux_audit_manifest.json"),FileAccess.WRITE)
+    if proof == null:
+        return _fail("P1a could not write evidence manifest.")
+    proof.store_string(JSON.stringify({"scope":"P1a native UI capture only","source":"CI336 isolated earned Save copy","source_sha256":"7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06","source_head":OS.get_environment("GITHUB_SHA"),"actor":str(actor.id),"temporary_holder":str(holder.id),"earned_item":ITEM_ID,"target":TARGET,"tick":source_tick,"viewport":[1280,720],"frames":observations,"free_issue_wallet_unchanged":true,"item_count_unchanged":true,"economy_receipt_count_unchanged":true,"native_ui_action":"_equip_selected_disciple_item","earned_journey_advanced":false,"original_save_unchanged":true,"visual_owner_acceptance":"pending"}, "\t"))
+    proof.close()
+    print("LIVING_SECT_P1A_EXACT_NATIVE_CAPTURE_PASS")
+    return true
+
+
+func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expected: String,observations: Array) -> bool:
+    screen.call("_open_disciple_deep_screen",actor.id,"Trang bị")
+    for _frame in range(3):
+        await process_frame
+    var advice := screen.find_child("LivingSectP1aAdvisory",true,false) as Label
+    var scroll := screen.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
+    if advice == null or scroll == null or not advice.is_visible_in_tree() or not advice.text.contains(expected) or not advice.text.contains("thanh_truc_lam"):
+        return _fail("P1a actual advisory text mismatch for "+name+": "+(advice.text if advice != null else "missing"))
+    scroll.ensure_control_visible(advice)
+    await process_frame
+    if not await _capture(out.path_join(name)):
+        return false
+    observations.append({"file":name,"text":advice.text,"equipped":str(actor.equipped_items.get("weapon","")),"locked":bool(actor.locked_equipment_slots.get("weapon",false)),"sha256":FileAccess.get_sha256(out.path_join(name))})
+    return true
+
+
 func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     if not await _capture(out.path_join("ux01_map.png")):
         return false
