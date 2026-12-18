@@ -1,0 +1,2393 @@
+{
+  "evaluations": 138752,
+  "comparisons": [
+    {
+      "target": "truc_thu",
+      "realm": 1,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:1:256",
+        "cost": 484,
+        "items": [
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ]
+        ],
+        "dps": 1.2681,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:2",
+        "cost": 388,
+        "items": [
+          [
+            "design.gear.r01.armor",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.1394
+      },
+      "same": false
+    },
+    {
+      "target": "truc_thu",
+      "realm": 1,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:2:272",
+        "cost": 893,
+        "items": [
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            2
+          ]
+        ],
+        "dps": 1.3292,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:6:16",
+        "cost": 922,
+        "items": [
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.3153
+      },
+      "same": false
+    },
+    {
+      "target": "truc_thu",
+      "realm": 1,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.6863,
+        "survival": 1.1908
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5589
+      },
+      "same": false
+    },
+    {
+      "target": "truc_thu",
+      "realm": 1,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.6863,
+        "survival": 1.1908
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5589
+      },
+      "same": false
+    },
+    {
+      "target": "thanh_lang",
+      "realm": 1,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:1:256",
+        "cost": 484,
+        "items": [
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ]
+        ],
+        "dps": 1.2788,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:2",
+        "cost": 388,
+        "items": [
+          [
+            "design.gear.r01.armor",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.1318
+      },
+      "same": false
+    },
+    {
+      "target": "thanh_lang",
+      "realm": 1,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:2:272",
+        "cost": 893,
+        "items": [
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            2
+          ]
+        ],
+        "dps": 1.3426,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:10:4",
+        "cost": 958,
+        "items": [
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.3005
+      },
+      "same": false
+    },
+    {
+      "target": "thanh_lang",
+      "realm": 1,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7024,
+        "survival": 1.1821
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5348
+      },
+      "same": false
+    },
+    {
+      "target": "thanh_lang",
+      "realm": 1,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7024,
+        "survival": 1.1821
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5348
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang",
+      "realm": 1,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:1:256",
+        "cost": 484,
+        "items": [
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ]
+        ],
+        "dps": 1.2864,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:2",
+        "cost": 388,
+        "items": [
+          [
+            "design.gear.r01.armor",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.1282
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang",
+      "realm": 1,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:2:272",
+        "cost": 893,
+        "items": [
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            2
+          ]
+        ],
+        "dps": 1.352,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:10:4",
+        "cost": 958,
+        "items": [
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.2952
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang",
+      "realm": 1,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7138,
+        "survival": 1.1781
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5237
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang",
+      "realm": 1,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7138,
+        "survival": 1.1781
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5237
+      },
+      "same": false
+    },
+    {
+      "target": "nham_giap_thu",
+      "realm": 1,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:1:256",
+        "cost": 484,
+        "items": [
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ]
+        ],
+        "dps": 1.3235,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:2",
+        "cost": 388,
+        "items": [
+          [
+            "design.gear.r01.armor",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.1285
+      },
+      "same": false
+    },
+    {
+      "target": "nham_giap_thu",
+      "realm": 1,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:2:272",
+        "cost": 893,
+        "items": [
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            2
+          ]
+        ],
+        "dps": 1.3986,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:10:4",
+        "cost": 958,
+        "items": [
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.2956
+      },
+      "same": false
+    },
+    {
+      "target": "nham_giap_thu",
+      "realm": 1,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7699,
+        "survival": 1.1784
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5245
+      },
+      "same": false
+    },
+    {
+      "target": "nham_giap_thu",
+      "realm": 1,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7699,
+        "survival": 1.1784
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5245
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang_vuong",
+      "realm": 1,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:1:256",
+        "cost": 484,
+        "items": [
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ]
+        ],
+        "dps": 1.312,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:2",
+        "cost": 388,
+        "items": [
+          [
+            "design.gear.r01.armor",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.1152
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang_vuong",
+      "realm": 1,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:2:272",
+        "cost": 893,
+        "items": [
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            2
+          ]
+        ],
+        "dps": 1.3841,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:10:4",
+        "cost": 958,
+        "items": [
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.2755
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang_vuong",
+      "realm": 1,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7525,
+        "survival": 1.1634
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.4825
+      },
+      "same": false
+    },
+    {
+      "target": "hac_lang_vuong",
+      "realm": 1,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 1997,
+        "items": [
+          [
+            "design.set.05.r01.head",
+            1
+          ],
+          [
+            "design.set.05.r01.bracers",
+            1
+          ],
+          [
+            "design.set.05.r01.belt",
+            1
+          ],
+          [
+            "design.set.05.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.weapon",
+            1
+          ],
+          [
+            "design.gear.r01.gloves",
+            1
+          ],
+          [
+            "design.gear.r01.ring",
+            1
+          ]
+        ],
+        "dps": 1.7525,
+        "survival": 1.1634
+      },
+      "durability": {
+        "id": "design.set.07:7:58",
+        "cost": 1757,
+        "items": [
+          [
+            "design.set.07.r01.head",
+            1
+          ],
+          [
+            "design.set.07.r01.armor",
+            1
+          ],
+          [
+            "design.set.07.r01.bracers",
+            1
+          ],
+          [
+            "design.gear.r01.cloak",
+            1
+          ],
+          [
+            "design.gear.r01.belt",
+            1
+          ],
+          [
+            "design.gear.r01.boots",
+            1
+          ],
+          [
+            "design.gear.r01.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.4825
+      },
+      "same": false
+    },
+    {
+      "target": "thiet_boi_hung",
+      "realm": 2,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:1:0",
+        "cost": 407,
+        "items": [
+          [
+            "design.gear.r02.weapon",
+            1
+          ]
+        ],
+        "dps": 1.2922,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:9",
+        "cost": 493,
+        "items": [
+          [
+            "design.gear.r02.head",
+            1
+          ],
+          [
+            "design.gear.r02.bracers",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.0762
+      },
+      "same": false
+    },
+    {
+      "target": "thiet_boi_hung",
+      "realm": 2,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:1:272",
+        "cost": 966,
+        "items": [
+          [
+            "design.gear.r02.gloves",
+            1
+          ],
+          [
+            "design.gear.r02.ring",
+            1
+          ],
+          [
+            "design.gear.r02.weapon",
+            1
+          ]
+        ],
+        "dps": 1.3821,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:10:0",
+        "cost": 959,
+        "items": [
+          [
+            "design.set.07.r02.armor",
+            1
+          ],
+          [
+            "design.set.07.r02.belt",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.2891
+      },
+      "same": false
+    },
+    {
+      "target": "thiet_boi_hung",
+      "realm": 2,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:15:1",
+        "cost": 1945,
+        "items": [
+          [
+            "design.set.05.r02.head",
+            1
+          ],
+          [
+            "design.set.05.r02.bracers",
+            1
+          ],
+          [
+            "design.set.05.r02.belt",
+            1
+          ],
+          [
+            "design.set.05.r02.boots",
+            1
+          ],
+          [
+            "design.gear.r02.weapon",
+            1
+          ]
+        ],
+        "dps": 1.6676,
+        "survival": 1.1938
+      },
+      "durability": {
+        "id": "design.set.07:11:22",
+        "cost": 1955,
+        "items": [
+          [
+            "design.set.07.r02.head",
+            1
+          ],
+          [
+            "design.set.07.r02.armor",
+            1
+          ],
+          [
+            "design.set.07.r02.belt",
+            1
+          ],
+          [
+            "design.gear.r02.cloak",
+            1
+          ],
+          [
+            "design.gear.r02.bracers",
+            1
+          ],
+          [
+            "design.gear.r02.boots",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5383
+      },
+      "same": false
+    },
+    {
+      "target": "thiet_boi_hung",
+      "realm": 2,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 2504,
+        "items": [
+          [
+            "design.set.05.r02.head",
+            1
+          ],
+          [
+            "design.set.05.r02.bracers",
+            1
+          ],
+          [
+            "design.set.05.r02.belt",
+            1
+          ],
+          [
+            "design.set.05.r02.boots",
+            1
+          ],
+          [
+            "design.gear.r02.weapon",
+            1
+          ],
+          [
+            "design.gear.r02.gloves",
+            1
+          ],
+          [
+            "design.gear.r02.ring",
+            1
+          ]
+        ],
+        "dps": 1.7837,
+        "survival": 1.1938
+      },
+      "durability": {
+        "id": "design.set.07:11:54",
+        "cost": 2147,
+        "items": [
+          [
+            "design.set.07.r02.head",
+            1
+          ],
+          [
+            "design.set.07.r02.armor",
+            1
+          ],
+          [
+            "design.set.07.r02.belt",
+            1
+          ],
+          [
+            "design.gear.r02.cloak",
+            1
+          ],
+          [
+            "design.gear.r02.bracers",
+            1
+          ],
+          [
+            "design.gear.r02.boots",
+            1
+          ],
+          [
+            "design.gear.r02.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.5691
+      },
+      "same": false
+    },
+    {
+      "target": "bich_thuy_xa",
+      "realm": 2,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:1:0",
+        "cost": 407,
+        "items": [
+          [
+            "design.gear.r02.weapon",
+            1
+          ]
+        ],
+        "dps": 1.1936,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:32",
+        "cost": 355,
+        "items": [
+          [
+            "design.gear.r02.belt",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.0592
+      },
+      "same": false
+    },
+    {
+      "target": "bich_thuy_xa",
+      "realm": 2,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:1:272",
+        "cost": 966,
+        "items": [
+          [
+            "design.gear.r02.gloves",
+            1
+          ],
+          [
+            "design.gear.r02.ring",
+            1
+          ],
+          [
+            "design.gear.r02.weapon",
+            1
+          ]
+        ],
+        "dps": 1.252,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:10:0",
+        "cost": 959,
+        "items": [
+          [
+            "design.set.07.r02.armor",
+            1
+          ],
+          [
+            "design.set.07.r02.belt",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.2215
+      },
+      "same": false
+    },
+    {
+      "target": "bich_thuy_xa",
+      "realm": 2,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:15:1",
+        "cost": 1945,
+        "items": [
+          [
+            "design.set.05.r02.head",
+            1
+          ],
+          [
+            "design.set.05.r02.bracers",
+            1
+          ],
+          [
+            "design.set.05.r02.belt",
+            1
+          ],
+          [
+            "design.set.05.r02.boots",
+            1
+          ],
+          [
+            "design.gear.r02.weapon",
+            1
+          ]
+        ],
+        "dps": 1.5403,
+        "survival": 1.1396
+      },
+      "durability": {
+        "id": "design.set.07:11:50",
+        "cost": 2000,
+        "items": [
+          [
+            "design.set.07.r02.head",
+            1
+          ],
+          [
+            "design.set.07.r02.armor",
+            1
+          ],
+          [
+            "design.set.07.r02.belt",
+            1
+          ],
+          [
+            "design.gear.r02.cloak",
+            1
+          ],
+          [
+            "design.gear.r02.boots",
+            1
+          ],
+          [
+            "design.gear.r02.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.4134
+      },
+      "same": false
+    },
+    {
+      "target": "bich_thuy_xa",
+      "realm": 2,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:41",
+        "cost": 2504,
+        "items": [
+          [
+            "design.set.05.r02.head",
+            1
+          ],
+          [
+            "design.set.05.r02.bracers",
+            1
+          ],
+          [
+            "design.set.05.r02.belt",
+            1
+          ],
+          [
+            "design.set.05.r02.boots",
+            1
+          ],
+          [
+            "design.gear.r02.weapon",
+            1
+          ],
+          [
+            "design.gear.r02.gloves",
+            1
+          ],
+          [
+            "design.gear.r02.ring",
+            1
+          ]
+        ],
+        "dps": 1.6158,
+        "survival": 1.1396
+      },
+      "durability": {
+        "id": "design.set.07:11:54",
+        "cost": 2147,
+        "items": [
+          [
+            "design.set.07.r02.head",
+            1
+          ],
+          [
+            "design.set.07.r02.armor",
+            1
+          ],
+          [
+            "design.set.07.r02.belt",
+            1
+          ],
+          [
+            "design.gear.r02.cloak",
+            1
+          ],
+          [
+            "design.gear.r02.bracers",
+            1
+          ],
+          [
+            "design.gear.r02.boots",
+            1
+          ],
+          [
+            "design.gear.r02.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.4341
+      },
+      "same": false
+    },
+    {
+      "target": "xich_diem_bao",
+      "realm": 3,
+      "budget": 500,
+      "attack": {
+        "id": "ordinary:0:16",
+        "cost": 443,
+        "items": [
+          [
+            "design.gear.r03.gloves",
+            1
+          ]
+        ],
+        "dps": 1.0379,
+        "survival": 1
+      },
+      "durability": {
+        "id": "ordinary:0:32",
+        "cost": 497,
+        "items": [
+          [
+            "design.gear.r03.belt",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.0686
+      },
+      "same": false
+    },
+    {
+      "target": "xich_diem_bao",
+      "realm": 3,
+      "budget": 1000,
+      "attack": {
+        "id": "ordinary:1:16",
+        "cost": 994,
+        "items": [
+          [
+            "design.gear.r03.gloves",
+            1
+          ],
+          [
+            "design.gear.r03.weapon",
+            1
+          ]
+        ],
+        "dps": 1.2556,
+        "survival": 1
+      },
+      "durability": {
+        "id": "design.set.07:6:0",
+        "cost": 988,
+        "items": [
+          [
+            "design.set.07.r03.armor",
+            1
+          ],
+          [
+            "design.set.07.r03.bracers",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.1846
+      },
+      "same": false
+    },
+    {
+      "target": "xich_diem_bao",
+      "realm": 3,
+      "budget": 2000,
+      "attack": {
+        "id": "design.set.05:11:1",
+        "cost": 1812,
+        "items": [
+          [
+            "design.set.05.r03.head",
+            1
+          ],
+          [
+            "design.set.05.r03.bracers",
+            1
+          ],
+          [
+            "design.set.05.r03.boots",
+            1
+          ],
+          [
+            "design.gear.r03.weapon",
+            1
+          ]
+        ],
+        "dps": 1.4373,
+        "survival": 1.0856
+      },
+      "durability": {
+        "id": "design.set.07:11:16",
+        "cost": 1981,
+        "items": [
+          [
+            "design.set.07.r03.head",
+            1
+          ],
+          [
+            "design.set.07.r03.armor",
+            1
+          ],
+          [
+            "design.set.07.r03.belt",
+            1
+          ],
+          [
+            "design.gear.r03.boots",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.3982
+      },
+      "same": false
+    },
+    {
+      "target": "xich_diem_bao",
+      "realm": 3,
+      "budget": 3000,
+      "attack": {
+        "id": "design.set.05:15:9",
+        "cost": 2752,
+        "items": [
+          [
+            "design.set.05.r03.head",
+            1
+          ],
+          [
+            "design.set.05.r03.bracers",
+            1
+          ],
+          [
+            "design.set.05.r03.belt",
+            1
+          ],
+          [
+            "design.set.05.r03.boots",
+            1
+          ],
+          [
+            "design.gear.r03.weapon",
+            1
+          ],
+          [
+            "design.gear.r03.gloves",
+            1
+          ]
+        ],
+        "dps": 1.6242,
+        "survival": 1.1562
+      },
+      "durability": {
+        "id": "design.set.07:11:54",
+        "cost": 2666,
+        "items": [
+          [
+            "design.set.07.r03.head",
+            1
+          ],
+          [
+            "design.set.07.r03.armor",
+            1
+          ],
+          [
+            "design.set.07.r03.belt",
+            1
+          ],
+          [
+            "design.gear.r03.cloak",
+            1
+          ],
+          [
+            "design.gear.r03.bracers",
+            1
+          ],
+          [
+            "design.gear.r03.boots",
+            1
+          ],
+          [
+            "design.gear.r03.pendant",
+            1
+          ]
+        ],
+        "dps": 1,
+        "survival": 1.4721
+      },
+      "same": false
+    }
+  ],
+  "enhancement": [
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": false,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5.1637,
+      "feeOnly": 32.2573
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": false,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 11.8906,
+      "feeOnly": 112.9939
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": false,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 22.931,
+      "feeOnly": 339.6101
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": false,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 58.2775,
+      "feeOnly": 1398.7643
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": false,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 925.7697,
+      "feeOnly": 32314.5594
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": true,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5.1637,
+      "feeOnly": 32.2573
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": true,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 11.8906,
+      "feeOnly": 112.9939
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": true,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 22.0977,
+      "feeOnly": 336.2767
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": true,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 38.5388,
+      "feeOnly": 984.2135
+    },
+    {
+      "q": 1,
+      "packs": 1,
+      "protected": true,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 65.4607,
+      "feeOnly": 2497.0607
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": false,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5,
+      "feeOnly": 124
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": false,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 10,
+      "feeOnly": 360
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": false,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 15,
+      "feeOnly": 760
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": false,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 20,
+      "feeOnly": 1376
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": false,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 28.3651,
+      "feeOnly": 2864.9556
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": true,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5,
+      "feeOnly": 124
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": true,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 10,
+      "feeOnly": 360
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": true,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 15,
+      "feeOnly": 760
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": true,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 20,
+      "feeOnly": 1376
+    },
+    {
+      "q": 1,
+      "packs": 4,
+      "protected": true,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 26.7305,
+      "feeOnly": 2655.5906
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": false,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5.1637,
+      "feeOnly": 41.5848
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": false,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 11.8906,
+      "feeOnly": 145.4689
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": false,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 22.931,
+      "feeOnly": 437.3427
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": false,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 58.2775,
+      "feeOnly": 1813.8734
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": false,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 925.7697,
+      "feeOnly": 41927.919
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": true,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5.1637,
+      "feeOnly": 41.5848
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": true,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 11.8906,
+      "feeOnly": 145.4689
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": true,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 22.0977,
+      "feeOnly": 434.0093
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": true,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 38.5388,
+      "feeOnly": 1274.6083
+    },
+    {
+      "q": 4,
+      "packs": 1,
+      "protected": true,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 65.4607,
+      "feeOnly": 3246.1242
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": false,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5,
+      "feeOnly": 160
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": false,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 10,
+      "feeOnly": 464
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": false,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 15,
+      "feeOnly": 980
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": false,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 20,
+      "feeOnly": 1780
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": false,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 28.3651,
+      "feeOnly": 3714.2016
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": true,
+      "level": 5,
+      "mult": 1.25,
+      "attempts": 5,
+      "feeOnly": 160
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": true,
+      "level": 10,
+      "mult": 1.55,
+      "attempts": 10,
+      "feeOnly": 464
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": true,
+      "level": 15,
+      "mult": 1.9,
+      "attempts": 15,
+      "feeOnly": 980
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": true,
+      "level": 20,
+      "mult": 2.25,
+      "attempts": 20,
+      "feeOnly": 1780
+    },
+    {
+      "q": 4,
+      "packs": 4,
+      "protected": true,
+      "level": 25,
+      "mult": 2.75,
+      "attempts": 26.7305,
+      "feeOnly": 3444.3258
+    }
+  ],
+  "prices": [
+    {
+      "q": 1,
+      "factor": 1,
+      "price": 293,
+      "buyers": 8
+    },
+    {
+      "q": 2,
+      "factor": 1.08,
+      "price": 484,
+      "buyers": 5
+    },
+    {
+      "q": 3,
+      "factor": 1.17,
+      "price": 1026,
+      "buyers": 4
+    },
+    {
+      "q": 4,
+      "factor": 1.27,
+      "price": 1465,
+      "buyers": 4
+    },
+    {
+      "q": 5,
+      "factor": 1.38,
+      "price": 1465,
+      "buyers": 4
+    },
+    {
+      "q": 6,
+      "factor": 1.495,
+      "price": 1465,
+      "buyers": 4
+    }
+  ],
+  "affixChannels": {
+    "attack": [
+      "design.affix.weapon.A.1"
+    ],
+    "crit_chance": [
+      "design.affix.weapon.A.2",
+      "design.affix.ring.A.2"
+    ],
+    "defense_penetration": [
+      "design.affix.weapon.A.3",
+      "design.affix.bracers.A.3"
+    ],
+    "direct_damage": [
+      "design.affix.weapon.B.1",
+      "design.affix.weapon.rare.1",
+      "design.affix.bracers.B.2",
+      "design.affix.bracers.B.5",
+      "design.affix.bracers.rare.1",
+      "design.affix.ring.B.3",
+      "design.affix.ring.rare.3"
+    ],
+    "basic_attack_damage": [
+      "design.affix.weapon.B.2",
+      "design.affix.gloves.B.1",
+      "design.affix.gloves.rare.1"
+    ],
+    "crit_damage": [
+      "design.affix.weapon.B.3",
+      "design.affix.weapon.rare.2"
+    ],
+    "skill_effect": [
+      "design.affix.weapon.B.4",
+      "design.affix.weapon.B.5",
+      "design.affix.weapon.rare.3",
+      "design.affix.head.B.2",
+      "design.affix.head.B.3",
+      "design.affix.head.rare.3",
+      "design.affix.cloak.B.1",
+      "design.affix.cloak.B.2",
+      "design.affix.cloak.rare.3",
+      "design.affix.bracers.B.1",
+      "design.affix.gloves.B.4",
+      "design.affix.gloves.B.5",
+      "design.affix.boots.B.2",
+      "design.affix.pendant.B.1",
+      "design.affix.pendant.B.2",
+      "design.affix.pendant.B.3",
+      "design.affix.pendant.B.4",
+      "design.affix.pendant.B.5",
+      "design.affix.pendant.rare.1",
+      "design.affix.pendant.rare.2",
+      "design.affix.ring.B.2",
+      "design.affix.ring.B.5"
+    ],
+    "max_hp": [
+      "design.affix.head.A.1",
+      "design.affix.armor.A.1",
+      "design.affix.bracers.A.2",
+      "design.affix.belt.A.1",
+      "design.affix.pendant.A.1"
+    ],
+    "crit_resistance": [
+      "design.affix.head.A.2"
+    ],
+    "effect_resistance": [
+      "design.affix.head.A.3",
+      "design.affix.head.rare.1",
+      "design.affix.cloak.A.3",
+      "design.affix.boots.A.3",
+      "design.affix.boots.rare.2",
+      "design.affix.pendant.A.2"
+    ],
+    "control_duration": [
+      "design.affix.head.B.1",
+      "design.affix.head.rare.2",
+      "design.affix.cloak.B.5",
+      "design.affix.boots.B.1",
+      "design.affix.ring.B.4"
+    ],
+    "elemental_resistance": [
+      "design.affix.head.B.4",
+      "design.affix.head.B.5",
+      "design.affix.armor.B.3",
+      "design.affix.armor.B.4",
+      "design.affix.armor.B.5",
+      "design.affix.cloak.B.3",
+      "design.affix.cloak.B.4",
+      "design.affix.bracers.B.4",
+      "design.affix.belt.B.3",
+      "design.affix.belt.B.4",
+      "design.affix.belt.B.5",
+      "design.affix.boots.B.3",
+      "design.affix.boots.B.4",
+      "design.affix.boots.B.5",
+      "design.affix.pendant.B.6",
+      "design.affix.pendant.B.7",
+      "design.affix.pendant.rare.3"
+    ],
+    "defense": [
+      "design.affix.armor.A.2",
+      "design.affix.bracers.A.1",
+      "design.affix.belt.A.2",
+      "design.affix.boots.A.2"
+    ],
+    "damage_reduction": [
+      "design.affix.armor.A.3",
+      "design.affix.armor.rare.1",
+      "design.affix.bracers.rare.2",
+      "design.affix.belt.B.2",
+      "design.affix.belt.rare.1",
+      "design.affix.belt.rare.3",
+      "design.affix.boots.rare.3"
+    ],
+    "shield_effect": [
+      "design.affix.armor.B.1",
+      "design.affix.armor.rare.3",
+      "design.affix.bracers.B.3",
+      "design.affix.bracers.rare.3",
+      "design.affix.gloves.B.3",
+      "design.affix.gloves.rare.3"
+    ],
+    "healing_received": [
+      "design.affix.armor.B.2",
+      "design.affix.armor.rare.2",
+      "design.affix.belt.A.3",
+      "design.affix.belt.B.1",
+      "design.affix.belt.rare.2"
+    ],
+    "move_speed": [
+      "design.affix.cloak.A.1",
+      "design.affix.cloak.rare.2",
+      "design.affix.boots.A.1",
+      "design.affix.boots.rare.1"
+    ],
+    "cast_speed": [
+      "design.affix.cloak.A.2",
+      "design.affix.cloak.rare.1",
+      "design.affix.gloves.A.2"
+    ],
+    "attack_speed": [
+      "design.affix.gloves.A.1"
+    ],
+    "effect_hit": [
+      "design.affix.gloves.A.3",
+      "design.affix.ring.A.3",
+      "design.affix.ring.rare.2"
+    ],
+    "healing_done": [
+      "design.affix.gloves.B.2",
+      "design.affix.gloves.rare.2"
+    ],
+    "cooldown_recovery": [
+      "design.affix.ring.A.1"
+    ],
+    "dot_potency": [
+      "design.affix.ring.B.1",
+      "design.affix.ring.rare.1"
+    ],
+    "profession_work_speed": [
+      "design.affix.gloves.forging.profession_work_speed",
+      "design.affix.gloves.alchemy.profession_work_speed",
+      "design.affix.gloves.talisman.profession_work_speed",
+      "design.affix.pendant.herbalism.profession_work_speed",
+      "design.affix.ring.mining.profession_work_speed",
+      "design.affix.ring.formation.profession_work_speed"
+    ],
+    "profession_xp": [
+      "design.affix.gloves.forging.profession_xp",
+      "design.affix.gloves.alchemy.profession_xp",
+      "design.affix.gloves.talisman.profession_xp",
+      "design.affix.pendant.herbalism.profession_xp",
+      "design.affix.ring.mining.profession_xp",
+      "design.affix.ring.formation.profession_xp"
+    ]
+  },
+  "notes": "Direct-hit expected-value proxy only; no actual encounters, skills, RNG affix rolls, acquisition, world gates, rare Q5/6 builds, cooldown, travel, crit-dependent set bonus, health-state or guard triggers. Set comparison seven named lineages; same realm human, Q1 pieces, conditional basic-hit subset only. R1 reference stats, R2/3 native anchors. Survival = theoretical incoming damage duration, not win odds. Fee-only Markov uses discrete level transitions, omits materials, wage, XP remainder and access."
+}

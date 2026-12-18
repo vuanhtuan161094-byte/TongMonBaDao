@@ -1,0 +1,3954 @@
+{
+  "pin": "8d1e21a9ce278b341a0d69ac0664fbd17a24dc34",
+  "blobs": {
+    "godot/data/equipment/r24_earned_gear.json": "56148d608a228c5f84cfeea75d07a7a691d9872e",
+    "godot/data/equipment/r24_earned_sets.json": "ea9a976f2392e4b36c4758ae557963f18ed78eee",
+    "godot/data/equipment/r24_earned_affixes.json": "5f7a999c8dda84b7905601158ae0ad1c8a8445b9",
+    "godot/src/simulation/equipment/r24_earned_gear.gd": "ac2dff9f70f17bae733c0df2844df9ae4dfe1cf2",
+    "godot/src/simulation/equipment/r24_enhancement_v2.gd": "97f440f83fef1e6dd33525d275b5e28a2d2f5c3f",
+    "godot/src/simulation/combat/monster_catalogue_v2.gd": "63ae94b258b8f152a96a60c6d276121d7574a2b9",
+    "godot/data/combat/monster_species_catalogue_200_v1.json": "c65379d7cc0c69df97ba63ed638932c819718f30",
+    "godot/data/equipment/r24_talismans.json": "d5375f8c7397460cbadcf5fcfa2bcd6ccdb3ffd2",
+    "godot/data/equipment/r24_artifacts.json": "38cde46caf21534c339dd23f33451f6d0ab29981",
+    "godot/data/combat/r24_earned_techniques.json": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+    "godot/src/simulation/economy/economy_system.gd": "24c10b53356e80c8d62a1d4bad9965939026cedb",
+    "godot/src/simulation/combat/combat_stats_v2.gd": "ad35254b800372ab96a1fa328dec694a23b3841d",
+    "docs/design/research/tmb_r1_r3_money_supply_results.json": "eb41754288e4e2f99b78f372187cd10ca528675b"
+  },
+  "catalogue": {
+    "ordinary": 510,
+    "pieces": 2800,
+    "sets": 24,
+    "affixes": 123,
+    "talismans": 340,
+    "artifacts": 275,
+    "techniques": 252
+  },
+  "grades": [
+    1,
+    1.08,
+    1.17,
+    1.27,
+    1.38,
+    1.495
+  ],
+  "anchors": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    12
+  ],
+  "mult": [
+    1,
+    1.04,
+    1.08,
+    1.12,
+    1.16,
+    1.25,
+    1.3,
+    1.35,
+    1.4,
+    1.45,
+    1.55,
+    1.6,
+    1.65,
+    1.7,
+    1.75,
+    1.9,
+    1.95,
+    2,
+    2.05,
+    2.1,
+    2.25,
+    2.32,
+    2.39,
+    2.46,
+    2.53,
+    2.75
+  ],
+  "prob": [
+    0,
+    1,
+    1,
+    1,
+    0.95,
+    0.9,
+    0.85,
+    0.8,
+    0.75,
+    0.7,
+    0.65,
+    0.6,
+    0.55,
+    0.5,
+    0.45,
+    0.4,
+    0.37,
+    0.34,
+    0.31,
+    0.28,
+    0.25,
+    0.23,
+    0.21,
+    0.19,
+    0.17,
+    0.15
+  ],
+  "priceFactors": [
+    1,
+    1.25,
+    1.65,
+    2.3,
+    3.5,
+    5
+  ],
+  "early": [
+    {
+      "id": "design.gear.r01.weapon",
+      "realm": 1,
+      "slot": "weapon",
+      "stats": {
+        "attack": 4.6
+      },
+      "value": 293,
+      "seconds": 960,
+      "bom": {
+        "thanh_thiet": 3,
+        "linh_moc": 1
+      }
+    },
+    {
+      "id": "design.gear.r01.head",
+      "realm": 1,
+      "slot": "head",
+      "stats": {
+        "max_hp": 6.65,
+        "defense": 0.665
+      },
+      "value": 253,
+      "seconds": 840,
+      "bom": {
+        "thanh_thiet": 1,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r01.armor",
+      "realm": 1,
+      "slot": "armor",
+      "stats": {
+        "max_hp": 17.1,
+        "defense": 2.28
+      },
+      "value": 388,
+      "seconds": 1200,
+      "bom": {
+        "thanh_thiet": 4,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.gear.r01.cloak",
+      "realm": 1,
+      "slot": "cloak",
+      "stats": {
+        "max_hp": 4.75
+      },
+      "value": 148,
+      "seconds": 450,
+      "bom": {
+        "linh_moc": 1,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.gear.r01.bracers",
+      "realm": 1,
+      "slot": "bracers",
+      "stats": {
+        "defense": 1.235
+      },
+      "value": 113,
+      "seconds": 306,
+      "bom": {
+        "thanh_thiet": 2,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r01.gloves",
+      "realm": 1,
+      "slot": "gloves",
+      "stats": {
+        "attack": 0.805
+      },
+      "value": 218,
+      "seconds": 720,
+      "bom": {
+        "thanh_thiet": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r01.belt",
+      "realm": 1,
+      "slot": "belt",
+      "stats": {
+        "max_hp": 14.25
+      },
+      "value": 253,
+      "seconds": 840,
+      "bom": {
+        "thanh_thiet": 1,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r01.boots",
+      "realm": 1,
+      "slot": "boots",
+      "stats": {
+        "defense": 0.57,
+        "max_hp": 4.75
+      },
+      "value": 201,
+      "seconds": 649,
+      "bom": {
+        "thanh_thiet": 1,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r01.pendant",
+      "realm": 1,
+      "slot": "pendant",
+      "stats": {
+        "max_hp": 4.75
+      },
+      "value": 148,
+      "seconds": 458,
+      "bom": {
+        "linh_moc": 1,
+        "yeu_dan": 1
+      }
+    },
+    {
+      "id": "design.gear.r01.ring",
+      "realm": 1,
+      "slot": "ring",
+      "stats": {
+        "attack": 0.575
+      },
+      "value": 191,
+      "seconds": 558,
+      "bom": {
+        "thanh_thiet": 2,
+        "yeu_dan": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.weapon",
+      "realm": 2,
+      "slot": "weapon",
+      "stats": {
+        "attack": 7.59
+      },
+      "value": 407,
+      "seconds": 1080,
+      "bom": {
+        "huyen_thiet": 3,
+        "linh_moc": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.head",
+      "realm": 2,
+      "slot": "head",
+      "stats": {
+        "max_hp": 10.9725,
+        "defense": 1.0973
+      },
+      "value": 346,
+      "seconds": 936,
+      "bom": {
+        "huyen_thiet": 1,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.armor",
+      "realm": 2,
+      "slot": "armor",
+      "stats": {
+        "max_hp": 28.215,
+        "defense": 3.762
+      },
+      "value": 520,
+      "seconds": 1320,
+      "bom": {
+        "huyen_thiet": 4,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.gear.r02.cloak",
+      "realm": 2,
+      "slot": "cloak",
+      "stats": {
+        "max_hp": 7.8375
+      },
+      "value": 192,
+      "seconds": 487,
+      "bom": {
+        "linh_moc": 1,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.gear.r02.bracers",
+      "realm": 2,
+      "slot": "bracers",
+      "stats": {
+        "defense": 2.0378
+      },
+      "value": 147,
+      "seconds": 329,
+      "bom": {
+        "huyen_thiet": 2,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.gloves",
+      "realm": 2,
+      "slot": "gloves",
+      "stats": {
+        "attack": 1.3283
+      },
+      "value": 311,
+      "seconds": 840,
+      "bom": {
+        "huyen_thiet": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.belt",
+      "realm": 2,
+      "slot": "belt",
+      "stats": {
+        "max_hp": 23.5125
+      },
+      "value": 355,
+      "seconds": 960,
+      "bom": {
+        "huyen_thiet": 1,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.boots",
+      "realm": 2,
+      "slot": "boots",
+      "stats": {
+        "defense": 0.9405,
+        "max_hp": 7.8375
+      },
+      "value": 260,
+      "seconds": 684,
+      "bom": {
+        "huyen_thiet": 1,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.pendant",
+      "realm": 2,
+      "slot": "pendant",
+      "stats": {
+        "max_hp": 7.8375
+      },
+      "value": 192,
+      "seconds": 493,
+      "bom": {
+        "linh_moc": 1,
+        "yeu_dan": 1
+      }
+    },
+    {
+      "id": "design.gear.r02.ring",
+      "realm": 2,
+      "slot": "ring",
+      "stats": {
+        "attack": 0.9488
+      },
+      "value": 248,
+      "seconds": 597,
+      "bom": {
+        "huyen_thiet": 2,
+        "yeu_dan": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.weapon",
+      "realm": 3,
+      "slot": "weapon",
+      "stats": {
+        "attack": 12.5235
+      },
+      "value": 551,
+      "seconds": 1200,
+      "bom": {
+        "huyen_thiet": 3,
+        "linh_moc": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.head",
+      "realm": 3,
+      "slot": "head",
+      "stats": {
+        "max_hp": 18.1046,
+        "defense": 1.8105
+      },
+      "value": 447,
+      "seconds": 965,
+      "bom": {
+        "huyen_thiet": 1,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.armor",
+      "realm": 3,
+      "slot": "armor",
+      "stats": {
+        "max_hp": 46.5548,
+        "defense": 6.2073
+      },
+      "value": 701,
+      "seconds": 1440,
+      "bom": {
+        "huyen_thiet": 4,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.gear.r03.cloak",
+      "realm": 3,
+      "slot": "cloak",
+      "stats": {
+        "max_hp": 12.9319
+      },
+      "value": 248,
+      "seconds": 482,
+      "bom": {
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.gear.r03.bracers",
+      "realm": 3,
+      "slot": "bracers",
+      "stats": {
+        "defense": 3.3623
+      },
+      "value": 189,
+      "seconds": 343,
+      "bom": {
+        "huyen_thiet": 2,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.gloves",
+      "realm": 3,
+      "slot": "gloves",
+      "stats": {
+        "attack": 2.1916
+      },
+      "value": 443,
+      "seconds": 960,
+      "bom": {
+        "huyen_thiet": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.belt",
+      "realm": 3,
+      "slot": "belt",
+      "stats": {
+        "max_hp": 38.7956
+      },
+      "value": 497,
+      "seconds": 1080,
+      "bom": {
+        "huyen_thiet": 1,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.boots",
+      "realm": 3,
+      "slot": "boots",
+      "stats": {
+        "defense": 1.5518,
+        "max_hp": 12.9319
+      },
+      "value": 336,
+      "seconds": 705,
+      "bom": {
+        "huyen_thiet": 1,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.pendant",
+      "realm": 3,
+      "slot": "pendant",
+      "stats": {
+        "max_hp": 12.9319
+      },
+      "value": 248,
+      "seconds": 438,
+      "bom": {
+        "linh_moc": 1,
+        "tmb.monster.material.r03.essence": 1
+      }
+    },
+    {
+      "id": "design.gear.r03.ring",
+      "realm": 3,
+      "slot": "ring",
+      "stats": {
+        "attack": 1.5654
+      },
+      "value": 320,
+      "seconds": 559,
+      "bom": {
+        "huyen_thiet": 2,
+        "tmb.monster.material.r03.essence": 1
+      }
+    }
+  ],
+  "pieces": [
+    {
+      "id": "design.set.01.r01.head",
+      "base": "design.gear.r01.head",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 317,
+      "seconds": 1038,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.01.r01.cloak",
+      "base": "design.gear.r01.cloak",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 212,
+      "seconds": 672,
+      "bom": {
+        "linh_moc": 2,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.01.r01.bracers",
+      "base": "design.gear.r01.bracers",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 176,
+      "seconds": 504,
+      "bom": {
+        "thanh_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.01.r01.boots",
+      "base": "design.gear.r01.boots",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 264,
+      "seconds": 847,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.01.r02.head",
+      "base": "design.gear.r02.head",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 370,
+      "seconds": 1183,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.01.r02.cloak",
+      "base": "design.gear.r02.cloak",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 246,
+      "seconds": 774,
+      "bom": {
+        "linh_moc": 2,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.01.r02.bracers",
+      "base": "design.gear.r02.bracers",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 214,
+      "seconds": 576,
+      "bom": {
+        "huyen_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.01.r02.boots",
+      "base": "design.gear.r02.boots",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 301,
+      "seconds": 931,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.01.r03.head",
+      "base": "design.gear.r03.head",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 412,
+      "seconds": 1300,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.01.r03.cloak",
+      "base": "design.gear.r03.cloak",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 289,
+      "seconds": 857,
+      "bom": {
+        "linh_moc": 2,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.set.01.r03.bracers",
+      "base": "design.gear.r03.bracers",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 252,
+      "seconds": 678,
+      "bom": {
+        "huyen_thiet": 3,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.01.r03.boots",
+      "base": "design.gear.r03.boots",
+      "lineage": "design.set.01",
+      "generation": "human",
+      "value": 341,
+      "seconds": 1040,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.02.r01.armor",
+      "base": "design.gear.r01.armor",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 482,
+      "seconds": 1511,
+      "bom": {
+        "thanh_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.02.r01.bracers",
+      "base": "design.gear.r01.bracers",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 208,
+      "seconds": 617,
+      "bom": {
+        "thanh_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.02.r01.belt",
+      "base": "design.gear.r01.belt",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 348,
+      "seconds": 1151,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.02.r01.boots",
+      "base": "design.gear.r01.boots",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 295,
+      "seconds": 960,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.02.r02.armor",
+      "base": "design.gear.r02.armor",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 568,
+      "seconds": 1713,
+      "bom": {
+        "huyen_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.02.r02.bracers",
+      "base": "design.gear.r02.bracers",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 254,
+      "seconds": 722,
+      "bom": {
+        "huyen_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.02.r02.belt",
+      "base": "design.gear.r02.belt",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 417,
+      "seconds": 1353,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.02.r02.boots",
+      "base": "design.gear.r02.boots",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 341,
+      "seconds": 1077,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.02.r03.armor",
+      "base": "design.gear.r03.armor",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 645,
+      "seconds": 1920,
+      "bom": {
+        "huyen_thiet": 5,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.set.02.r03.bracers",
+      "base": "design.gear.r03.bracers",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 304,
+      "seconds": 866,
+      "bom": {
+        "huyen_thiet": 3,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.02.r03.belt",
+      "base": "design.gear.r03.belt",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 484,
+      "seconds": 1560,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.02.r03.boots",
+      "base": "design.gear.r03.boots",
+      "lineage": "design.set.02",
+      "generation": "human",
+      "value": 392,
+      "seconds": 1228,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.03.r01.armor",
+      "base": "design.gear.r01.armor",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 508,
+      "seconds": 1604,
+      "bom": {
+        "thanh_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.03.r01.cloak",
+      "base": "design.gear.r01.cloak",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 268,
+      "seconds": 878,
+      "bom": {
+        "linh_moc": 2,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.03.r01.bracers",
+      "base": "design.gear.r01.bracers",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 233,
+      "seconds": 710,
+      "bom": {
+        "thanh_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.03.r01.belt",
+      "base": "design.gear.r01.belt",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 373,
+      "seconds": 1244,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.03.r02.armor",
+      "base": "design.gear.r02.armor",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 592,
+      "seconds": 1800,
+      "bom": {
+        "huyen_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.03.r02.cloak",
+      "base": "design.gear.r02.cloak",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 320,
+      "seconds": 1042,
+      "bom": {
+        "linh_moc": 2,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.03.r02.bracers",
+      "base": "design.gear.r02.bracers",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 288,
+      "seconds": 844,
+      "bom": {
+        "huyen_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.03.r02.belt",
+      "base": "design.gear.r02.belt",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 440,
+      "seconds": 1440,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.03.r03.armor",
+      "base": "design.gear.r03.armor",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 645,
+      "seconds": 1920,
+      "bom": {
+        "huyen_thiet": 5,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.set.03.r03.cloak",
+      "base": "design.gear.r03.cloak",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 384,
+      "seconds": 1202,
+      "bom": {
+        "linh_moc": 2,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.set.03.r03.bracers",
+      "base": "design.gear.r03.bracers",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 347,
+      "seconds": 1023,
+      "bom": {
+        "huyen_thiet": 3,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.03.r03.belt",
+      "base": "design.gear.r03.belt",
+      "lineage": "design.set.03",
+      "generation": "human",
+      "value": 484,
+      "seconds": 1560,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.04.r01.head",
+      "base": "design.gear.r01.head",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 385,
+      "seconds": 1288,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.04.r01.cloak",
+      "base": "design.gear.r01.cloak",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 280,
+      "seconds": 922,
+      "bom": {
+        "linh_moc": 2,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.04.r01.belt",
+      "base": "design.gear.r01.belt",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 385,
+      "seconds": 1288,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.04.r01.boots",
+      "base": "design.gear.r01.boots",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 333,
+      "seconds": 1097,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.04.r02.head",
+      "base": "design.gear.r02.head",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 440,
+      "seconds": 1440,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.04.r02.cloak",
+      "base": "design.gear.r02.cloak",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 335,
+      "seconds": 1098,
+      "bom": {
+        "linh_moc": 2,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.04.r02.belt",
+      "base": "design.gear.r02.belt",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 440,
+      "seconds": 1440,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.04.r02.boots",
+      "base": "design.gear.r02.boots",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 390,
+      "seconds": 1255,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.04.r03.head",
+      "base": "design.gear.r03.head",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 484,
+      "seconds": 1560,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.04.r03.cloak",
+      "base": "design.gear.r03.cloak",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 404,
+      "seconds": 1275,
+      "bom": {
+        "linh_moc": 2,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.set.04.r03.belt",
+      "base": "design.gear.r03.belt",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 484,
+      "seconds": 1560,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.04.r03.boots",
+      "base": "design.gear.r03.boots",
+      "lineage": "design.set.04",
+      "generation": "human",
+      "value": 455,
+      "seconds": 1458,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.05.r01.head",
+      "base": "design.gear.r01.head",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 372,
+      "seconds": 1239,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r01.bracers",
+      "base": "design.gear.r01.bracers",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 232,
+      "seconds": 705,
+      "bom": {
+        "thanh_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r01.belt",
+      "base": "design.gear.r01.belt",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 372,
+      "seconds": 1239,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r01.boots",
+      "base": "design.gear.r01.boots",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 319,
+      "seconds": 1048,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r02.head",
+      "base": "design.gear.r02.head",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 440,
+      "seconds": 1440,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r02.bracers",
+      "base": "design.gear.r02.bracers",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 286,
+      "seconds": 837,
+      "bom": {
+        "huyen_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r02.belt",
+      "base": "design.gear.r02.belt",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 440,
+      "seconds": 1440,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r02.boots",
+      "base": "design.gear.r02.boots",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 372,
+      "seconds": 1192,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.05.r03.head",
+      "base": "design.gear.r03.head",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 484,
+      "seconds": 1560,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.05.r03.bracers",
+      "base": "design.gear.r03.bracers",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 344,
+      "seconds": 1014,
+      "bom": {
+        "huyen_thiet": 3,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.05.r03.belt",
+      "base": "design.gear.r03.belt",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 484,
+      "seconds": 1560,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.05.r03.boots",
+      "base": "design.gear.r03.boots",
+      "lineage": "design.set.05",
+      "generation": "human",
+      "value": 433,
+      "seconds": 1376,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.06.r01.head",
+      "base": "design.gear.r01.head",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 340,
+      "seconds": 1121,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.06.r01.armor",
+      "base": "design.gear.r01.armor",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 474,
+      "seconds": 1481,
+      "bom": {
+        "thanh_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.06.r01.bracers",
+      "base": "design.gear.r01.bracers",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 199,
+      "seconds": 587,
+      "bom": {
+        "thanh_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.06.r01.belt",
+      "base": "design.gear.r01.belt",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 340,
+      "seconds": 1121,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.06.r02.head",
+      "base": "design.gear.r02.head",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 400,
+      "seconds": 1291,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.06.r02.armor",
+      "base": "design.gear.r02.armor",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 557,
+      "seconds": 1675,
+      "bom": {
+        "huyen_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.06.r02.bracers",
+      "base": "design.gear.r02.bracers",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 244,
+      "seconds": 684,
+      "bom": {
+        "huyen_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.06.r02.belt",
+      "base": "design.gear.r02.belt",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 406,
+      "seconds": 1315,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.06.r03.head",
+      "base": "design.gear.r03.head",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 450,
+      "seconds": 1438,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.06.r03.armor",
+      "base": "design.gear.r03.armor",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 643,
+      "seconds": 1913,
+      "bom": {
+        "huyen_thiet": 5,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.set.06.r03.bracers",
+      "base": "design.gear.r03.bracers",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 290,
+      "seconds": 816,
+      "bom": {
+        "huyen_thiet": 3,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.06.r03.belt",
+      "base": "design.gear.r03.belt",
+      "lineage": "design.set.06",
+      "generation": "human",
+      "value": 482,
+      "seconds": 1553,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.07.r01.head",
+      "base": "design.gear.r01.head",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 338,
+      "seconds": 1114,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.07.r01.armor",
+      "base": "design.gear.r01.armor",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 472,
+      "seconds": 1474,
+      "bom": {
+        "thanh_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.07.r01.bracers",
+      "base": "design.gear.r01.bracers",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 197,
+      "seconds": 580,
+      "bom": {
+        "thanh_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.07.r01.belt",
+      "base": "design.gear.r01.belt",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 338,
+      "seconds": 1114,
+      "bom": {
+        "thanh_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.07.r02.head",
+      "base": "design.gear.r02.head",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 397,
+      "seconds": 1282,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.07.r02.armor",
+      "base": "design.gear.r02.armor",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 555,
+      "seconds": 1666,
+      "bom": {
+        "huyen_thiet": 5,
+        "tinh_lang_bi": 2
+      }
+    },
+    {
+      "id": "design.set.07.r02.bracers",
+      "base": "design.gear.r02.bracers",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 241,
+      "seconds": 675,
+      "bom": {
+        "huyen_thiet": 3,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.07.r02.belt",
+      "base": "design.gear.r02.belt",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 404,
+      "seconds": 1306,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tinh_lang_bi": 1
+      }
+    },
+    {
+      "id": "design.set.07.r03.head",
+      "base": "design.gear.r03.head",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 447,
+      "seconds": 1427,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.07.r03.armor",
+      "base": "design.gear.r03.armor",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 640,
+      "seconds": 1902,
+      "bom": {
+        "huyen_thiet": 5,
+        "tmb.monster.material.r03.bone": 2
+      }
+    },
+    {
+      "id": "design.set.07.r03.bracers",
+      "base": "design.gear.r03.bracers",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 287,
+      "seconds": 805,
+      "bom": {
+        "huyen_thiet": 3,
+        "tmb.monster.material.r03.bone": 1
+      }
+    },
+    {
+      "id": "design.set.07.r03.belt",
+      "base": "design.gear.r03.belt",
+      "lineage": "design.set.07",
+      "generation": "human",
+      "value": 479,
+      "seconds": 1542,
+      "bom": {
+        "huyen_thiet": 2,
+        "linh_moc": 1,
+        "tmb.monster.material.r03.bone": 1
+      }
+    }
+  ],
+  "sets": {
+    "design.set.01": {
+      "name": "Sát Tinh",
+      "generation_scale": {
+        "human": 1,
+        "immortal": 1.15,
+        "divine": 1.3
+      },
+      "thresholds": {
+        "2": [
+          {
+            "channel": "crit_chance",
+            "value": 0.035,
+            "condition": "always",
+            "unit": "percentage_points"
+          }
+        ],
+        "3": [
+          {
+            "channel": "crit_damage",
+            "value": 0.08,
+            "condition": "always",
+            "unit": "percent_add"
+          }
+        ],
+        "4": [
+          {
+            "channel": "direct_damage",
+            "value": 0.12,
+            "condition": "eligible direct skill critical hit",
+            "unit": "percent_add"
+          }
+        ]
+      }
+    },
+    "design.set.02": {
+      "name": "Phá Cương",
+      "generation_scale": {
+        "human": 1,
+        "immortal": 1.15,
+        "divine": 1.3
+      },
+      "thresholds": {
+        "2": [
+          {
+            "channel": "defense_penetration",
+            "value": 0.05,
+            "condition": "always",
+            "unit": "percentage_points"
+          }
+        ],
+        "3": [
+          {
+            "channel": "all_damage",
+            "value": 0.08,
+            "condition": "target defense-down",
+            "unit": "percent_add"
+          }
+        ],
+        "4": [
+          {
+            "channel": "direct_damage",
+            "value": 0.12,
+            "condition": "target DEF >= attacker ATK or shield active",
+            "unit": "percent_add"
+          }
+        ]
+      }
+    },
+    "design.set.03": {
+      "name": "Huyết Chiến",
+      "generation_scale": {
+        "human": 1,
+        "immortal": 1.15,
+        "divine": 1.3
+      },
+      "thresholds": {
+        "2": [
+          {
+            "channel": "attack",
+            "value": 0.025,
+            "condition": "always",
+            "unit": "percent_add"
+          },
+          {
+            "channel": "max_hp",
+            "value": 0.035,
+            "condition": "always",
+            "unit": "percent_add"
+          }
+        ],
+        "3": [
+          {
+            "channel": "all_damage",
+            "value": 0.1,
+            "condition": "self HP <= 35%",
+            "unit": "percent_add"
+          }
+        ],
+        "4": [
+          {
+            "channel": "damage_reduction",
+            "value": 0.1,
+            "condition": "self HP <= 35%",
+            "unit": "remaining_damage_fraction"
+          }
+        ]
+      }
+    },
+    "design.set.04": {
+      "name": "Truy Phong",
+      "generation_scale": {
+        "human": 1,
+        "immortal": 1.15,
+        "divine": 1.3
+      },
+      "thresholds": {
+        "2": [
+          {
+            "channel": "move_speed",
+            "value": 0.05,
+            "condition": "always",
+            "unit": "percent_add"
+          },
+          {
+            "channel": "cast_speed",
+            "value": 0.04,
+            "condition": "always",
+            "unit": "percent_add"
+          }
+        ],
+        "3": [
+          {
+            "channel": "skill_effect",
+            "value": 0.09,
+            "condition": "owned wind or mobility skill",
+            "unit": "percent_add"
+          }
+        ],
+        "4": [
+          {
+            "channel": "skill_effect",
+            "value": 0.12,
+            "condition": "within 3s of actual owned mobility skill displacement",
+            "unit": "percent_add"
+          }
+        ]
+      }
+    },
+    "design.set.05": {
+      "name": "Thiên Kích",
+      "generation_scale": {
+        "human": 1,
+        "immortal": 1.15,
+        "divine": 1.3
+      },
+      "thresholds": {
+        "2": [
+          {
+            "channel": "attack_speed",
+            "value": 0.07,
+            "condition": "always",
+            "unit": "percent_add"
+          }
+        ],
+        "3": [
+          {
+            "channel": "basic_attack_damage",
+            "value": 0.1,
+            "condition": "always",
+            "unit": "percent_add"
+          }
+        ],
+        "4": [
+          {
+            "channel": "crit_chance",
+            "value": 0.04,
+            "condition": "basic hit",
+            "unit": "percentage_points"
+          },
+          {
+            "channel": "direct_damage",
+            "value": 0.08,
+            "condition": "basic hit",
+            "unit": "percent_add"
+          }
+        ]
+      }
+    },
+    "design.set.06": {
+      "name": "Trấn Yêu",
+      "generation_scale": {
+        "human": 1,
+        "immortal": 1.15,
+        "divine": 1.3
+      },
+      "thresholds": {
+        "2": [
+          {
+            "channel": "all_damage",
+            "value": 0.07,
+            "condition": "elite or boss",
+            "unit": "percent_add"
+          }
+        ],
+        "3": [
+          {
+            "channel": "effect_resistance",
+            "value": 0.06,
+            "condition": "elite or boss encounter",
+            "unit": "percentage_points"
+          }
+        ],
+        "4": [
+          {
+            "channel": "direct_damage",
+            "value": 0.12,
+            "condition": "direct skill vs elite or boss",
+            "unit": "percent_add"
+          }
+        ]
+      }
+    },
+    "design.set.07": {
+      "name": "Hộ Sơn",
+      "generation_scale": {
+        "human": 1,
+        "immortal": 1.15,
+        "divine": 1.3
+      },
+      "thresholds": {
+        "2": [
+          {
+            "channel": "max_hp",
+            "value": 0.04,
+            "condition": "always",
+            "unit": "percent_add"
+          },
+          {
+            "channel": "defense",
+            "value": 0.035,
+            "condition": "always",
+            "unit": "percent_add"
+          }
+        ],
+        "3": [
+          {
+            "channel": "damage_reduction",
+            "value": 0.055,
+            "condition": "direct hit",
+            "unit": "remaining_damage_fraction"
+          }
+        ],
+        "4": [
+          {
+            "channel": "damage_reduction",
+            "value": 0.08,
+            "condition": "direct premitigation packet >= 20% target max_hp",
+            "unit": "remaining_damage_fraction"
+          }
+        ]
+      }
+    }
+  },
+  "affixes": [
+    {
+      "id": "design.affix.weapon.A.1",
+      "slot": "weapon",
+      "pool": "A",
+      "channel": "attack",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.A.2",
+      "slot": "weapon",
+      "pool": "A",
+      "channel": "crit_chance",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.A.3",
+      "slot": "weapon",
+      "pool": "A",
+      "channel": "defense_penetration",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.B.1",
+      "slot": "weapon",
+      "pool": "B",
+      "channel": "direct_damage",
+      "condition": "direct skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.B.2",
+      "slot": "weapon",
+      "pool": "B",
+      "channel": "basic_attack_damage",
+      "condition": "basic",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.B.3",
+      "slot": "weapon",
+      "pool": "B",
+      "channel": "crit_damage",
+      "condition": "direct hit",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.B.4",
+      "slot": "weapon",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "matching owned weapon skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.B.5",
+      "slot": "weapon",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "matching authored element",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.rare.1",
+      "slot": "weapon",
+      "pool": "rare",
+      "channel": "direct_damage",
+      "condition": "target defense-down",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.rare.2",
+      "slot": "weapon",
+      "pool": "rare",
+      "channel": "crit_damage",
+      "condition": "direct owned weapon skill vs target HP<=35%",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.weapon.rare.3",
+      "slot": "weapon",
+      "pool": "rare",
+      "channel": "skill_effect",
+      "condition": "owned weapon skill vs elite/boss",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.A.1",
+      "slot": "head",
+      "pool": "A",
+      "channel": "max_hp",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.A.2",
+      "slot": "head",
+      "pool": "A",
+      "channel": "crit_resistance",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.A.3",
+      "slot": "head",
+      "pool": "A",
+      "channel": "effect_resistance",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.B.1",
+      "slot": "head",
+      "pool": "B",
+      "channel": "control_duration",
+      "condition": "incoming control reduction",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": -1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.B.2",
+      "slot": "head",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned cleanse magnitude not tier",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.B.3",
+      "slot": "head",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned cast skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.B.4",
+      "slot": "head",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "fire",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.B.5",
+      "slot": "head",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "ice",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.rare.1",
+      "slot": "head",
+      "pool": "rare",
+      "channel": "effect_resistance",
+      "condition": "incoming boss debuff",
+      "unit": "percentage_points",
+      "min_magnitude": 0.0245,
+      "max_magnitude": 0.0455,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.rare.2",
+      "slot": "head",
+      "pool": "rare",
+      "channel": "control_duration",
+      "condition": "incoming seal of eligible tier reduction",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": -1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.head.rare.3",
+      "slot": "head",
+      "pool": "rare",
+      "channel": "skill_effect",
+      "condition": "owned cast skill vs elite",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.A.1",
+      "slot": "armor",
+      "pool": "A",
+      "channel": "max_hp",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.A.2",
+      "slot": "armor",
+      "pool": "A",
+      "channel": "defense",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.A.3",
+      "slot": "armor",
+      "pool": "A",
+      "channel": "damage_reduction",
+      "condition": "always",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.B.1",
+      "slot": "armor",
+      "pool": "B",
+      "channel": "shield_effect",
+      "condition": "owned guard shield",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.B.2",
+      "slot": "armor",
+      "pool": "B",
+      "channel": "healing_received",
+      "condition": "actual healing",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.B.3",
+      "slot": "armor",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "metal",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.B.4",
+      "slot": "armor",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "fire",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.B.5",
+      "slot": "armor",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "earth",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.rare.1",
+      "slot": "armor",
+      "pool": "rare",
+      "channel": "damage_reduction",
+      "condition": "direct hit",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.rare.2",
+      "slot": "armor",
+      "pool": "rare",
+      "channel": "healing_received",
+      "condition": "self HP<=35%",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.armor.rare.3",
+      "slot": "armor",
+      "pool": "rare",
+      "channel": "shield_effect",
+      "condition": "owned guard skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.A.1",
+      "slot": "cloak",
+      "pool": "A",
+      "channel": "move_speed",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.A.2",
+      "slot": "cloak",
+      "pool": "A",
+      "channel": "cast_speed",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.A.3",
+      "slot": "cloak",
+      "pool": "A",
+      "channel": "effect_resistance",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.B.1",
+      "slot": "cloak",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "wind skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.B.2",
+      "slot": "cloak",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "actual mobility skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.B.3",
+      "slot": "cloak",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "wind",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.B.4",
+      "slot": "cloak",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "lightning",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.B.5",
+      "slot": "cloak",
+      "pool": "B",
+      "channel": "control_duration",
+      "condition": "incoming slow reduction",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": -1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.rare.1",
+      "slot": "cloak",
+      "pool": "rare",
+      "channel": "cast_speed",
+      "condition": "owned mobility skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.rare.2",
+      "slot": "cloak",
+      "pool": "rare",
+      "channel": "move_speed",
+      "condition": "after actual displacement 3s",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.cloak.rare.3",
+      "slot": "cloak",
+      "pool": "rare",
+      "channel": "skill_effect",
+      "condition": "owned wind skill vs chilled target",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.A.1",
+      "slot": "bracers",
+      "pool": "A",
+      "channel": "defense",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.A.2",
+      "slot": "bracers",
+      "pool": "A",
+      "channel": "max_hp",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.A.3",
+      "slot": "bracers",
+      "pool": "A",
+      "channel": "defense_penetration",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.B.1",
+      "slot": "bracers",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned guard skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.B.2",
+      "slot": "bracers",
+      "pool": "B",
+      "channel": "direct_damage",
+      "condition": "owned counter skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.B.3",
+      "slot": "bracers",
+      "pool": "B",
+      "channel": "shield_effect",
+      "condition": "owned shield skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.B.4",
+      "slot": "bracers",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "earth",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.B.5",
+      "slot": "bracers",
+      "pool": "B",
+      "channel": "direct_damage",
+      "condition": "target defense-down",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.rare.1",
+      "slot": "bracers",
+      "pool": "rare",
+      "channel": "direct_damage",
+      "condition": "owned counter skill vs elite",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.rare.2",
+      "slot": "bracers",
+      "pool": "rare",
+      "channel": "damage_reduction",
+      "condition": "direct hit while guarding",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.bracers.rare.3",
+      "slot": "bracers",
+      "pool": "rare",
+      "channel": "shield_effect",
+      "condition": "owned guard at HP<=35%",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.A.1",
+      "slot": "gloves",
+      "pool": "A",
+      "channel": "attack_speed",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.A.2",
+      "slot": "gloves",
+      "pool": "A",
+      "channel": "cast_speed",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.A.3",
+      "slot": "gloves",
+      "pool": "A",
+      "channel": "effect_hit",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.B.1",
+      "slot": "gloves",
+      "pool": "B",
+      "channel": "basic_attack_damage",
+      "condition": "basic",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.B.2",
+      "slot": "gloves",
+      "pool": "B",
+      "channel": "healing_done",
+      "condition": "owned healing",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.B.3",
+      "slot": "gloves",
+      "pool": "B",
+      "channel": "shield_effect",
+      "condition": "owned shield",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.B.4",
+      "slot": "gloves",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned hand skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.B.5",
+      "slot": "gloves",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned cast skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.rare.1",
+      "slot": "gloves",
+      "pool": "rare",
+      "channel": "basic_attack_damage",
+      "condition": "basic vs elite",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.rare.2",
+      "slot": "gloves",
+      "pool": "rare",
+      "channel": "healing_done",
+      "condition": "ally HP<=35%",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.rare.3",
+      "slot": "gloves",
+      "pool": "rare",
+      "channel": "shield_effect",
+      "condition": "ally HP<=35%",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.A.1",
+      "slot": "belt",
+      "pool": "A",
+      "channel": "max_hp",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.A.2",
+      "slot": "belt",
+      "pool": "A",
+      "channel": "defense",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.A.3",
+      "slot": "belt",
+      "pool": "A",
+      "channel": "healing_received",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.B.1",
+      "slot": "belt",
+      "pool": "B",
+      "channel": "healing_received",
+      "condition": "self HP<=35%",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.B.2",
+      "slot": "belt",
+      "pool": "B",
+      "channel": "damage_reduction",
+      "condition": "direct hit",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.B.3",
+      "slot": "belt",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "earth",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.B.4",
+      "slot": "belt",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "water",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.B.5",
+      "slot": "belt",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "nether",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.rare.1",
+      "slot": "belt",
+      "pool": "rare",
+      "channel": "damage_reduction",
+      "condition": "self HP<=35%",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.rare.2",
+      "slot": "belt",
+      "pool": "rare",
+      "channel": "healing_received",
+      "condition": "self HP<=20%",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.belt.rare.3",
+      "slot": "belt",
+      "pool": "rare",
+      "channel": "damage_reduction",
+      "condition": "elite/boss direct hit",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.A.1",
+      "slot": "boots",
+      "pool": "A",
+      "channel": "move_speed",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.A.2",
+      "slot": "boots",
+      "pool": "A",
+      "channel": "defense",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.A.3",
+      "slot": "boots",
+      "pool": "A",
+      "channel": "effect_resistance",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.B.1",
+      "slot": "boots",
+      "pool": "B",
+      "channel": "control_duration",
+      "condition": "incoming slow reduction",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": -1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.B.2",
+      "slot": "boots",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned mobility",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.B.3",
+      "slot": "boots",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "wind",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.B.4",
+      "slot": "boots",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "ice",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.B.5",
+      "slot": "boots",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "earth",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.rare.1",
+      "slot": "boots",
+      "pool": "rare",
+      "channel": "move_speed",
+      "condition": "after actual owned displacement 3s",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.rare.2",
+      "slot": "boots",
+      "pool": "rare",
+      "channel": "effect_resistance",
+      "condition": "incoming slow",
+      "unit": "percentage_points",
+      "min_magnitude": 0.0245,
+      "max_magnitude": 0.0455,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.boots.rare.3",
+      "slot": "boots",
+      "pool": "rare",
+      "channel": "damage_reduction",
+      "condition": "direct hit after actual mobility skill 3s",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.A.1",
+      "slot": "pendant",
+      "pool": "A",
+      "channel": "max_hp",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.A.2",
+      "slot": "pendant",
+      "pool": "A",
+      "channel": "effect_resistance",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.B.1",
+      "slot": "pendant",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "metal",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.B.2",
+      "slot": "pendant",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "wood",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.B.3",
+      "slot": "pendant",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "water",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.B.4",
+      "slot": "pendant",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "fire",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.B.5",
+      "slot": "pendant",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "earth",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.B.6",
+      "slot": "pendant",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "yang",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.B.7",
+      "slot": "pendant",
+      "pool": "B",
+      "channel": "elemental_resistance",
+      "condition": "nether",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.rare.1",
+      "slot": "pendant",
+      "pool": "rare",
+      "channel": "skill_effect",
+      "condition": "owned real synergy",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.rare.2",
+      "slot": "pendant",
+      "pool": "rare",
+      "channel": "skill_effect",
+      "condition": "owned real counter matchup",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.rare.3",
+      "slot": "pendant",
+      "pool": "rare",
+      "channel": "elemental_resistance",
+      "condition": "matching authored element",
+      "unit": "remaining_damage_fraction",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.A.1",
+      "slot": "ring",
+      "pool": "A",
+      "channel": "cooldown_recovery",
+      "condition": "always",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.A.2",
+      "slot": "ring",
+      "pool": "A",
+      "channel": "crit_chance",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.A.3",
+      "slot": "ring",
+      "pool": "A",
+      "channel": "effect_hit",
+      "condition": "always",
+      "unit": "percentage_points",
+      "min_magnitude": 0.010499999999999999,
+      "max_magnitude": 0.0245,
+      "sign": 1,
+      "weight": 80,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.B.1",
+      "slot": "ring",
+      "pool": "B",
+      "channel": "dot_potency",
+      "condition": "owned DoT",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.B.2",
+      "slot": "ring",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned debuff",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.B.3",
+      "slot": "ring",
+      "pool": "B",
+      "channel": "direct_damage",
+      "condition": "target HP<=35%",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.B.4",
+      "slot": "ring",
+      "pool": "B",
+      "channel": "control_duration",
+      "condition": "owned eligible debuff",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.B.5",
+      "slot": "ring",
+      "pool": "B",
+      "channel": "skill_effect",
+      "condition": "owned tagged skill",
+      "unit": "percent_add",
+      "min_magnitude": 0.015,
+      "max_magnitude": 0.035,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.rare.1",
+      "slot": "ring",
+      "pool": "rare",
+      "channel": "dot_potency",
+      "condition": "owned DoT vs elite",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.rare.2",
+      "slot": "ring",
+      "pool": "rare",
+      "channel": "effect_hit",
+      "condition": "owned debuff vs elite",
+      "unit": "percentage_points",
+      "min_magnitude": 0.0245,
+      "max_magnitude": 0.0455,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.rare.3",
+      "slot": "ring",
+      "pool": "rare",
+      "channel": "direct_damage",
+      "condition": "target has own debuff",
+      "unit": "percent_add",
+      "min_magnitude": 0.035,
+      "max_magnitude": 0.065,
+      "sign": 1,
+      "weight": 20,
+      "minimum_grade": 7,
+      "consumer": "canonical channel; actual condition/tag consumer required",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.forging.profession_work_speed",
+      "slot": "gloves",
+      "pool": "C",
+      "channel": "profession_work_speed",
+      "condition": "one eligible forging job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.forging.profession_xp",
+      "slot": "gloves",
+      "pool": "C",
+      "channel": "profession_xp",
+      "condition": "one eligible forging job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.alchemy.profession_work_speed",
+      "slot": "gloves",
+      "pool": "C",
+      "channel": "profession_work_speed",
+      "condition": "one eligible alchemy job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.alchemy.profession_xp",
+      "slot": "gloves",
+      "pool": "C",
+      "channel": "profession_xp",
+      "condition": "one eligible alchemy job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.talisman.profession_work_speed",
+      "slot": "gloves",
+      "pool": "C",
+      "channel": "profession_work_speed",
+      "condition": "one eligible talisman job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.gloves.talisman.profession_xp",
+      "slot": "gloves",
+      "pool": "C",
+      "channel": "profession_xp",
+      "condition": "one eligible talisman job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.herbalism.profession_work_speed",
+      "slot": "pendant",
+      "pool": "C",
+      "channel": "profession_work_speed",
+      "condition": "one eligible herbalism job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.pendant.herbalism.profession_xp",
+      "slot": "pendant",
+      "pool": "C",
+      "channel": "profession_xp",
+      "condition": "one eligible herbalism job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.mining.profession_work_speed",
+      "slot": "ring",
+      "pool": "C",
+      "channel": "profession_work_speed",
+      "condition": "one eligible mining job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.mining.profession_xp",
+      "slot": "ring",
+      "pool": "C",
+      "channel": "profession_xp",
+      "condition": "one eligible mining job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.formation.profession_work_speed",
+      "slot": "ring",
+      "pool": "C",
+      "channel": "profession_work_speed",
+      "condition": "one eligible formation job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    },
+    {
+      "id": "design.affix.ring.formation.profession_xp",
+      "slot": "ring",
+      "pool": "C",
+      "channel": "profession_xp",
+      "condition": "one eligible formation job",
+      "unit": "percent_add",
+      "min_magnitude": 0.02,
+      "max_magnitude": 0.05,
+      "sign": 1,
+      "weight": 100,
+      "minimum_grade": 2,
+      "consumer": "real profession consumer gated",
+      "no_new_action": true
+    }
+  ],
+  "targets": [
+    {
+      "id": "truc_thu",
+      "realm": 1,
+      "floor": 1,
+      "tier": "normal",
+      "stats": {
+        "max_hp": 133,
+        "attack": 15.64,
+        "defense": 10.45,
+        "move_speed": 1,
+        "attack_speed": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0,
+        "effect_resistance": 0
+      },
+      "status": "catalogue stat reference, not live actor proof"
+    },
+    {
+      "id": "thanh_lang",
+      "realm": 1,
+      "floor": 1,
+      "tier": "normal",
+      "stats": {
+        "max_hp": 171,
+        "attack": 20.24,
+        "defense": 13.68,
+        "move_speed": 1,
+        "attack_speed": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0,
+        "effect_resistance": 0
+      },
+      "status": "catalogue stat reference, not live actor proof"
+    },
+    {
+      "id": "hac_lang",
+      "realm": 1,
+      "floor": 1,
+      "tier": "normal",
+      "stats": {
+        "max_hp": 190,
+        "attack": 23,
+        "defense": 16.15,
+        "move_speed": 1,
+        "attack_speed": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0,
+        "effect_resistance": 0
+      },
+      "status": "catalogue stat reference, not live actor proof"
+    },
+    {
+      "id": "nham_giap_thu",
+      "realm": 1,
+      "floor": 1,
+      "tier": "elite",
+      "stats": {
+        "max_hp": 333.45,
+        "attack": 22.77,
+        "defense": 31.35,
+        "move_speed": 1,
+        "attack_speed": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0,
+        "effect_resistance": 0
+      },
+      "status": "catalogue stat reference, not live actor proof"
+    },
+    {
+      "id": "hac_lang_vuong",
+      "realm": 1,
+      "floor": 1,
+      "tier": "boss",
+      "stats": {
+        "max_hp": 633.253463,
+        "attack": 39.861639,
+        "defense": 25.9909247,
+        "move_speed": 1,
+        "attack_speed": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0,
+        "effect_resistance": 0
+      },
+      "status": "catalogue stat reference, not live actor proof"
+    },
+    {
+      "id": "thiet_boi_hung",
+      "realm": 2,
+      "floor": 1,
+      "tier": "normal",
+      "stats": {
+        "max_hp": 450.65625,
+        "attack": 23.6808,
+        "defense": 56.821875,
+        "move_speed": 0.92,
+        "attack_speed": -0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.045,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0.04,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "status": "native R24 anchor difficulty1; no signature/AI proof"
+    },
+    {
+      "id": "bich_thuy_xa",
+      "realm": 2,
+      "floor": 9,
+      "tier": "normal",
+      "stats": {
+        "max_hp": 357.419178,
+        "attack": 48.458516,
+        "defense": 27.005005,
+        "move_speed": 0.8,
+        "attack_speed": -0.14,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.03,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "status": "native R24 anchor difficulty1; no signature/AI proof"
+    },
+    {
+      "id": "xich_diem_bao",
+      "realm": 3,
+      "floor": 4,
+      "tier": "normal",
+      "stats": {
+        "max_hp": 309.299524,
+        "attack": 83.969728,
+        "defense": 30.522979,
+        "move_speed": 1.04,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0.04,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "status": "native R24 anchor difficulty1; no signature/AI proof"
+    }
+  ],
+  "cash": [
+    {
+      "id": "bach_nguyet",
+      "budget": 5679
+    },
+    {
+      "id": "tran_mac",
+      "budget": 5104
+    },
+    {
+      "id": "lam_thanh_vu",
+      "budget": 3734
+    },
+    {
+      "id": "co_truong_phong",
+      "budget": 2764
+    },
+    {
+      "id": "candidate_0013",
+      "budget": 1004
+    },
+    {
+      "id": "candidate_0016",
+      "budget": 213
+    },
+    {
+      "id": "candidate_0008",
+      "budget": 411
+    },
+    {
+      "id": "candidate_0020",
+      "budget": 407
+    },
+    {
+      "id": "candidate_0019",
+      "budget": 0
+    },
+    {
+      "id": "candidate_0003",
+      "budget": 294
+    },
+    {
+      "id": "lam_an",
+      "budget": 143
+    },
+    {
+      "id": "trieu_linh_nhi",
+      "budget": 135
+    }
+  ],
+  "assumptions": {
+    "potential": 0,
+    "actorFloor": "same as target, R1 references use floor1",
+    "bodyRealm": "same as cultivation",
+    "bodyFloor": "same as actor",
+    "weaponFamily": "sword",
+    "basicRatio": 1,
+    "baseInterval": 1.6,
+    "monsterInterval": 1.6,
+    "budgets": [
+      500,
+      1000,
+      2000,
+      3000
+    ],
+    "gradeScope": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "noAffixOnBuild": true,
+    "priceIsQuoteNotCraftCost": true
+  }
+}
