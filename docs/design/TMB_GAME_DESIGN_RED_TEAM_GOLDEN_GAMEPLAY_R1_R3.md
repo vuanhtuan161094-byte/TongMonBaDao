@@ -157,3 +157,94 @@ Read pin 8d1e21a9ce278b341a0d69ac0664fbd17a24dc34; preserve Combat RESET 12/12 (
 
 ## 11. Living Sect — total gameplay depth (18/12/2026)
 See [owner-review proposal](TMB_LIVING_SECT_GAMEPLAY_DEPTH_PROPOSAL.md). Five design responsibilities, no new managers, Q queue, implementation, activation or LOCK. LS-01–05 pending, no universal +N/gear gate, preserve D16 and manual protections, R4+ HOLD. Reuse §§1–10, no repeat research. Source pin 76b2e306; write base e3b68c40.
+
+## 12. Total supply & demand balance — owner A, 18 Dec 2026 ICT
+**RESEARCH ONLY.** Preserve P1a FUNCTIONAL LOCK, P1b HOLD, Q02 earned pause, D16/ECONOMY FREEZE, Save v5, EQ01–08/+25, Combat RESET and R4+ HOLD. Source read pin `def418adbed1736a5a712ba7586daa464b8f7be6`, write base `eec81a9e8e79c646f814a1a046bc55c1bc6767e8`; intervening PvE art/skill documentation only. Connector-only Intelligent Harness via START and GAMEPLAY_INDEX economy→balance-lab, gameplay→closure; no local checkout/CLI run or new native run. Reuse §§6–11, CI336 and CI363/364/369; no repeat cash or build audit. [Inputs](research/tmb_r1_r3_supply_demand_inputs.json), [executable CJS](research/tmb_r1_r3_supply_demand.cjs), [results](research/tmb_r1_r3_supply_demand_results.json). Actual executed deterministic model 2160 main + 45 sensitivity cases, 66150 daily steps, each with 1/7/30-day snapshots and integer stock conservation for all six stock channels. Equal-weight grid ≠ probability. No native acceptance of larger roster.
+
+### SD01 — eight-role producer/consumer and capacity audit
+|Role|Source and real value|Constraint/risk|
+|---|---|---|
+|Mining|R1 Thanh Thiet 300 exact units/2 min,25 work, forge/refine/capital inputs|Lv1 two workers, node 6 initial batches and 4min refill, more workers do not multiply regrowth. Sustained 3 whole lots/4min/node.|
+|Forestry|Linh Moc 400/2min,20 work, medicine/gear/buildings|Lv1 two workers, same finite node rule; 4 whole lots/4min. Alternate IDs and gates not interchangeable.|
+|Herbalism|Thanh Linh Thao and Linh Coc 600/3min,20 work,10 LT care, two active ticks; ordinary Q1 inputs|Lv1 four worker slots, eight plots, one shared Qi flow8/min, conditional max16 after two commissioned branches. Seeds, plot, grade, actual care and eligibility distinct. Grade-exclusive inventory, high grades not ordinary Q1.|
+|Alchemy|R1 heal30/2min:300 herb+50 wood; TuVi20/3min:400 herb+200 grain+50 wood,60/90 work|Lv1 two slots, real demand planner worker/recipe/realm/funds/locks/input eligibility and stock/pending. Target max1000 each, not daily dose cap.|
+|Forging|Q1 sword 300 ore+100 wood,6min/180 work, actual learned recipe; refine200→100 raw/refined,2min/30 work|Lv1 two shared workshop slots, pending reservations, auto forge excludes weapon/set. Model hypothetical manual orders only.|
+|Logistics|One R7 dispatch,1 tick,12 standard work; real sold stock|Default five whole lots/transaction, finite quota; common Hall fallback possible without hauler. Distinguish delivery, sale, worker eligibility and price.|
+|Talisman|R1 Hộ Thân Phù uses1 whole wood+1 ore,10min/600 gross work,3 LT fee;32min attune|Funded wage, shared forge slots, actual consumer/charge/role/coverage. Craft not attune, not paid demand.|
+|Formation|Life setup12min/720 gross work,3 whole wood+3 yeu_dan,24 fee; learned skill, real target|Shared forge slots and scarce essence, no protected gate-core spend. Zero modeled setup when discretionary essence unverified; service capacity separate, escort distinct.|
+Source anchors and data hashes in inputs; 100 exact bulk units=1 whole legacy lot, discrete cores never multiplied. R2/R3 Q1 recipes: heal R2 100 herb+200 Tu Van, R3 100+300; TuVi R2/3 400/500 Tu Van+200 grain; all +50 wood. Existing stricter Lv10 Tu Van gate and actual commissioned source remain; no earned R2/R3 or R4+ activation. Full higher-tier/refined/grade/set/body demand requires real consumer; not all assumed accessible. 
+
+### SD02 — observed demand vs policy pressure
+Historical CI336 elapsed 4.508333333333334 canonical days, 12 disciples, 22 heal+664 TuVi merchant purchases; 724 heal/1449 TuVi deliveries, closing47 heal/152 TuVi all grades. 625 TuVi,822 ore,55 wood whole lots historical external sales; output less purchases ≠ waste because opening, other use, exports and grades differ. Purchase pressure 0.4067 heal and 12.2736 TuVi count/person/day. Q1 dose-count stress only, not actual ingestion or equal potency. Source default auto TuVi cap2, observed CI336 cap20, not new satiety cap. At 480, observed count pressure ~5891/day, stress20 gives9600/day; configured max stock target1000 covers ~17.0%/~10.4% of one day if demand realized. Fast replenishment may make smaller targets adequate; do not change cap from this ratio. Historical policy target24/120 and soft reserve2. Two gear items owned, zero free stock; 8/12 optional budgets >=293 LT, not willingness or reachable source. Preserve D16, actual recovery reserve, optional30%, lawful transaction source and exact receipts.
+
+### SD03 — model comparison and reproducibility
+Five populations × four static role mixes × three upstream plans × three conditional infrastructures × two productive windows (60/240 canonical minutes) × three medicine pressures × two market states = 2160. Additional 45 cases combine Q1 ratio .5 and unlimited/fixed36643/zero care+ward funding. Use same historical opening Q1 stock at all populations, not scaled gifts. R1 assumed commissioned eligible sites, no travel, learning, actual seed shortage, construction, actual care receipts or capital replenishment. Conditional scaled sites ceil(N/12) not a build authorization. Shared Qi8/16 unchanged per sect. Push runs upstream capacity; pull_basic fills expected consumption/buffer and optional requests but omits next-day raw reserve in producer plan; pull_reserve includes that reserve. All protect future medicine BOM for optional gear. Simplified heal-first, source SX01 prioritizes heal below reserve then TuVi then heal. No new plan proposed as approved behavior. Stock target min(1000,2N/10N) scenario choice, not native target. 20% sword and10% ward request over 30 days hypothetical, no gear equip/attune or actual buyer. Formation setup count0 because no verified free yeu_dan, not live deadlock. Q1 outputs tracked and higher grades separate. Only dispatch-only Q1 raw exports, no guaranteed buyer, manual/Hall fallback omitted, no market income credited. See input assumptions; code writes compact full matrix and snapshot order.
+
+Selected historical role mix, reserve-aware pull, 240-minute productive window/day, observed pressure, dispatch-only, .8 Q1, conditional funding:
+|N|Sites|Requested dose count|Missed|Served|Sword outputs/requests|Care+ward gross funding LT|End Q1 raw lots|
+|---:|---|---:|---:|---:|---:|---:|---:|
+|12|single_L1|4564|0|100%|3/3|4096|98.5|
+|12|scaled_qi16|4564|0|100%|3/3|4096|98.5|
+|50|single_L1|19019|0|100%|10/10|15305|227|
+|50|scaled_qi16|19019|0|100%|10/10|15305|227|
+|100|single_L1|38039|0|100%|20/20|30670|417.5|
+|100|scaled_qi16|38039|0|100%|20/20|30670|417.5|
+|200|single_L1|76080|0|100%|40/40|60780|822.5|
+|200|scaled_qi16|76080|0|100%|40/40|60780|822.5|
+|480|single_L1|182594|83710|54.16%|0/96|63200|2268|
+|480|scaled_qi16|182594|0|100%|96/96|145094|1946|
+
+Main case coverage: 1744/2160 meet both medicine pressures daily, 1588 all hypothetical swords, 1588 both. Grid count only. 
+- push_capacity: 560/720 all medicine days; 560/720 all medicine days + sword requests.
+- pull_basic: 592/720 all medicine days; 436/720 all medicine days + sword requests.
+- pull_reserve: 592/720 all medicine days; 592/720 all medicine days + sword requests.
+
+Paired same historical role mix, scaled conditional sites/Qi16, H240, observed pressure, open dispatcher, .8 Q1, conditional funding:
+|N|Plan|Served|Swords|Wards crafted|Q1 raw lots closing|Other grade lots closing|Care LT|Exports lots|
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+|12|push_capacity|100%|3/3|2/2|12554.5|4320|36000|17280|
+|12|pull_basic|100%|3/3|2/2|45.5|336|2790|47|
+|12|pull_reserve|100%|3/3|2/2|98.5|347|2890|47|
+|50|push_capacity|100%|10/10|5/5|96494|17280|144000|35850|
+|50|pull_basic|100%|10/10|5/5|18|1428|11890|0|
+|50|pull_reserve|100%|10/10|5/5|227|1475|12290|0|
+|100|push_capacity|100%|20/20|10/10|214777.5|34560|288000|35850|
+|100|pull_basic|100%|20/20|0/10|27.5|2862|23850|0|
+|100|pull_reserve|100%|20/20|10/10|417.5|2958|24640|0|
+|200|push_capacity|100%|40/40|20/20|359506.5|46080|384000|35850|
+|200|pull_basic|100%|0/40|0/20|209.5|5660|47160|0|
+|200|pull_reserve|100%|40/40|20/20|822.5|5847|48720|0|
+|480|push_capacity|100%|96/96|48/48|644037|46080|384000|35850|
+|480|pull_basic|100%|0/96|0/48|488|13491|112420|0|
+|480|pull_reserve|100%|96/96|48/48|1946|13939|116150|0|
+
+A pull planner that omits reserve from producer plan may leave optional gear waiting indefinitely even when medicine is met. Reserve-aware pull is a modeled counterexample, not diagnosis of native auto forge (which does not auto request weapons). Push can meet more optional outputs but accumulate excess raw/other grade inventory and care cost; sold stock is not inherently wasted and sale income omitted, so no cash dominance proof. No forced production stop or repricing. 
+
+Sensitivity .5 Q1 share, historical mix, reserve-aware pull, scaled conditional sites/Qi16, H240, observed pressure, dispatcher, only care+ward gross+fee cash envelope (no inflow, no tax recirculation):
+|N|Envelope LT|Dose served|Missed|Sword|Gross model outlay|
+|---:|---:|---:|---:|---:|---:|
+|12|conditional|100%|0|3/3|5826|
+|12|36643|100%|0|3/3|5826|
+|12|0|4.03%|4380|3/3|0|
+|50|conditional|100%|0|10/10|22655|
+|50|36643|100%|0|10/10|22655|
+|50|0|0.97%|18835|0/10|0|
+|100|conditional|100%|0|20/20|45440|
+|100|36643|82.93%|6495|20/20|36640|
+|100|0|0.48%|37855|0/20|0|
+|200|conditional|100%|0|40/40|89990|
+|200|36643|33.58%|50536|40/40|36640|
+|200|0|0.24%|75896|0/40|0|
+|480|conditional|100%|0|96/96|214774|
+|480|36643|7.76%|168420|96/96|36637|
+|480|0|0.1%|182410|0/96|0|
+
+This is a cash exhaustion scenario, not projected treasury bankruptcy; current wages/taxes/trade and actual funded specialist obligations are not replicated. Upper bound ideal Qi8 supports 8 simultaneously active R1 plots (8*600/3=1600 raw units/min; .8 Q1=1280), Qi16=2560 Q1/min; worker/plot/seed/care reduce it, no multiplied source per annex. Market nominal min(4000,48*N), default baseline20, closed explicit zero, preserve prior settled/commitments. Quotas 576/2400/4000/4000/4000 for 12/50/100/200/480, per actor 48/48/40/20/8.33. Default one dispatcher with H240 and 5 lots/txn, at most1195 modeled lots/day (exclude day-end), not overall market max; manual and common Hall fallback outside model. 
+
+### SD04 — conclusions and proposed decision review, no implementation
+**SD-A** Capacity before headcount. Field shared Qi, finite nodes and shared forge/dispatch are physical bottlenecks; compare actual paid useful batch throughput and actor idle reasons before any placement, more workers, or new source. No free extra site or automatic source activation.
+**SD-B** Essential stock cover, not fixed count. Calculate real recent use, actual sale, usable/unreserved grade, in-flight qualified output and next BOM by realm; unknown if no real receipts. Preserve medicines under D16 and actual reserve. Do not change target/cap or force use. Proposed transparent read-only report only if separately authorized, not reopening P1a.
+**SD-C** Avoid planned reserve starvation. Preserve essential coverage, but forecast raw requirements for real funded/eligible optional job + essential reserve rather than subtract reserve twice or plan only instantaneous deficits. One existing job per actor, one existing order path, no new reservation manager, no manufactured demand. If actual material source locked or no buyer, return concrete reason. Model reserve-aware alternative not native proof or authorization.
+**SD-D** Distinguish surplus sale from excess. Finite buyer quota and actual per-sale capacity; excess stock without near-term consumer need not be produced merely for wage. Existing lawful paid jobs unchanged; evaluate demand and useful throughput first. Do not invent taxes/sinks, automatic inflation or private ownership. Grade outputs may have real premium consumer; no automatic liquidation of protected or high grades.
+**SD-E** Specialists need useful consumer. Ward 10min + actual attune32min and charge/role utility, not endless replacement; formation setup limited by real learned provider/site/essence, not headcount or universal wage goal; all compete for same forge jobs. Use paid-order/actual eligible user, not merely recipe count. No mandatory profession gear or use of gate cores.
+**SD-F** Test recovery and strategy, not global balance from proxies. Market closed, no funded care, missing worker/seed, protected stock, missing learned recipe, busy forge, exhausted finite source; modeled shortages and refusal conditions, not proven native deadlock. Recovery only through existing lawful safe source/actual ECO01 eligibility or alternate objective; no grant, new gate, auto debt or price change. No proof of universal dominant policy: real wage/price, hunt/training time and ROI, construction/commissioning, grade RNG, manual/Hall sale and demand, actual R2/3 realm acquisition, seed bank, scheduler and human play omitted. Compare multiple objective vectors rather than one score. Existing Q02 pause remains. No extra CI, gameplay, Save, economy or skill activation. 
