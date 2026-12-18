@@ -15250,6 +15250,146 @@ func _v63_technique_tab_text(snapshot: Dictionary) -> String:
     ]
 
 
+# Living Sect LS-P1a: presentation-only, on the selected profile rebuild.
+# Read existing state/queries; never reserve stock, select a new school, issue
+# a command, calculate fake combat readiness, or spend a wallet from this view.
+func _living_sect_r1_sword_advisory(disciple: DiscipleState) -> String:
+    const TEMPLATE := "design.gear.r01.weapon"
+    if not R24EarnedGear.enabled(state) or not DiscipleRealmProgressV2.progression_ready(disciple) or R24EarnedGear.realm(disciple) != 1:
+        return ""
+    var school := SectASCharCandidateBridgeV1.school_for_disciple(disciple)
+    if school.is_empty():
+        return "Định hướng R1: chưa xác nhận môn phái. Chọn Môn phái / Nhánh nếu muốn chuẩn bị vũ khí; không suy từ ngoại hình."
+    if school != "sword":
+        return ""
+    var template := R24EarnedGear.definition(TEMPLATE)
+    if template.is_empty() or str(template.get("weapon_family","")) != "sword":
+        return "Kiếm Tu R1: chưa xác minh được nguồn Thanh Thiết Kiếm."
+    var workforce := WorkforceSystem.new()
+    var target := StringName()
+    if workforce.command_kind(disciple) == WorkforceSystem.COMMAND_HUNT_REGION:
+        target = workforce.command_target(disciple)
+    elif disciple.current_action in [&"HUNT",&"COMBAT"]:
+        target = disciple.target_region_id if disciple.target_region_id != &"" else disciple.region_id
+    var known_target := target != &"" and target != &"sect" and state.regions.has(target)
+    var objective := "Đích săn: %s." % str(target) if known_target else "Chưa xác định đích săn."
+    var current := equipment_system.equipped_item(state,disciple,&"weapon")
+    var locked := bool(disciple.locked_equipment_slots.get("weapon",false))
+    if not current.is_empty():
+        var current_name := str(current.get("name","Vũ khí"))
+        var current_note := "Đang mặc %s%s." % [current_name," · ô khóa" if locked else ""]
+        if bool(current.get("r24_earned",false)) and R24EarnedGear.can_equip(disciple,current):
+            if str(current.get("weapon_family","")) == "sword":
+                current_note += " ATK phẳng từ món: +%.2f." % float(current.get("stats",{}).get("attack",0.0))
+            else:
+                current_note += " Khác họ kiếm; chưa đánh giá hiệu quả thay thế."
+        return "%s %s Giữ món hiện tại; chưa có bằng chứng cần thay/cường hóa." % [objective,current_note]
+    if not str(disciple.equipped_items.get("weapon","")).is_empty():
+        return "%s Dữ liệu ô vũ khí chưa khớp kho; không đề xuất thay đồ." % objective
+    var benefit := "%s thiếu vũ khí. %s Q1 +0 có ATK phẳng +%.2f (nguồn Combat V2, không phải DPS)." % [
+        objective,str(template.get("name","Thanh Thiết Kiếm")),float(template.get("stats",{}).get("attack",0.0))]
+    if locked:
+        return benefit+" Ô vũ khí đang khóa; giữ lựa chọn của chưởng môn."
+    if disciple.hp <= 0.0 or disciple.injury_level != 0:
+        return benefit+" Ưu tiên hồi phục theo điều kiện hiện hữu."
+    if disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty():
+        return benefit+" Chờ đệ tử về tông môn và kết thúc PvE trước khi cấp phát."
+    if not _runtime_ui_write_ready():
+        return benefit+" Runtime chưa cho phép thao tác; chỉ tư vấn."
+    # Match the existing earned storage and manual issue validation. Do not
+    # recommend a reserved item or mistake catalogue rows for inventory.
+    var available_ids: Array[String] = []
+    var reserved_count := 0
+    for raw_id in state.sect.equipment_items:
+        var item_id := str(raw_id)
+        var value = state.sect.equipment_items[raw_id]
+        if not value is Dictionary:
+            continue
+        var item: Dictionary = value
+        if str(item.get("id","")) != item_id or str(item.get("recipe_id","")) != TEMPLATE or str(item.get("slot","")) != "weapon" or str(item.get("weapon_family","")) != "sword":
+            continue
+        if not bool(item.get("r24_earned",false)) or str(item.get("location","")) != "storage" or not str(item.get("owner_id","")).is_empty():
+            continue
+        if str(item.get("r24_source_kind","")) not in ["craft","loot"] or str(item.get("r24_source_receipt","")).is_empty() or not R24EarnedGear.can_equip(disciple,item):
+            continue
+        if R24EarnedGear.item_reserved(state,item_id):
+            reserved_count += 1
+            continue
+        available_ids.append(item_id)
+    available_ids.sort()
+    if not available_ids.is_empty():
+        var candidate: Dictionary = state.sect.equipment_items[available_ids[0]]
+        var stock := "Kho có %d kiếm khả dụng; %s (ID %s), ATK +%.2f." % [
+            available_ids.size(),str(candidate.get("name","Thanh Thiết Kiếm")),available_ids[0],float(candidate.get("stats",{}).get("attack",0.0))]
+        if not known_target:
+            return benefit+" "+stock+" Chưa cần đầu tư; xác định mục tiêu trước."
+        return benefit+" "+stock+" Chọn đúng món ở ô Vũ khí → Mặc (cấp phát miễn phí; khóa ô)."
+    var supply := "Kho chưa có kiếm khả dụng%s." % (" (%d đang giữ chỗ)" % reserved_count if reserved_count > 0 else "")
+    if not known_target:
+        return benefit+" "+supply+" Chọn mục tiêu săn qua Điều phối đệ tử trước khi đầu tư."
+    return benefit+" "+supply+" "+_living_sect_r1_sword_forge_hint(TEMPLATE,template)
+
+
+func _living_sect_r1_sword_forge_hint(template_id: String, template: Dictionary) -> String:
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        return "Mở Luyện Khí trên bản đồ để xem điều kiện xây điện; không tự xây."
+    if site.status != BuildingSystem.STATUS_ACTIVE:
+        return "Chờ Luyện Khí Điện hoạt động."
+    var data: Dictionary = site.production_state
+    var jobs: Array = data.get("jobs",[])
+    for pending in jobs:
+        if str(pending.get("kind","")) == "upgrade":
+            return "Luyện Khí Điện đang nâng cấp."
+        if str(pending.get("template_id","")) == template_id:
+            return "Đã có tác vụ %s cho kiếm; kiểm tra tiến độ tại Luyện Khí." % str(pending.get("kind",""))
+    if R24EarnedGear.occupied_job_slots(jobs) >= buildings.worker_slots(site):
+        return "Luyện Khí Điện hết chỗ làm việc; chờ tác vụ hiện hữu."
+    var warehouse := WarehouseSystem.new()
+    var minimum := int(template.get("level",1))
+    var prep_realm := int(template.get("realm",1))
+    var profession_min := 0
+    var inputs_ready := warehouse.can_consume_requirements(state,template.get("bom",{}))
+    if R24EarnedGear.v3_production_active(state):
+        var adapter = load("res://src/simulation/economy/economy_v3_r1_r3.gd")
+        if adapter == null:
+            return "Chưa đọc được nguồn công thức V3."
+        var plan: Dictionary = adapter.gear_admission(state,template_id,1)
+        if plan.is_empty():
+            return "Chưa xác minh công thức rèn cơ bản V3."
+        minimum = int(plan["facility_level"])
+        prep_realm = int(plan["prep_realm"])
+        profession_min = int(plan["profession_min"])
+        inputs_ready = warehouse.can_consume_v3_requirements(state,plan["inputs_v3"])
+    if site.level < minimum:
+        return "Luyện Khí Điện cần Lv%d (hiện Lv%d)." % [minimum,site.level]
+    var has_book := Dictionary(data.get("blueprints",{})).has(template_id)
+    var learned: Dictionary = data.get("learned",{})
+    var eligible_worker := false
+    var learned_worker := false
+    for worker_id in buildings.active_worker_ids(state,site):
+        var worker: DiscipleState = state.disciples.get(worker_id)
+        if worker == null or worker.work_group_id != site.worker_group_id or not R24EarnedGear.worker_available_for_mentoring(state,worker):
+            continue
+        if R24EarnedGear.realm(worker) < prep_realm:
+            continue
+        if WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING) < profession_min:
+            continue
+        eligible_worker = true
+        if Dictionary(learned.get(str(worker.id),{})).has(template_id):
+            learned_worker = true
+    if not eligible_worker:
+        return "Chưa tìm thấy thợ rảnh đủ điều kiện tại điện; kiểm tra phân công Luyện Khí."
+    if not has_book:
+        return "Chưa nghiên cứu bản vẽ; mở Luyện Khí → chọn Thanh Thiết Kiếm → Nghiên cứu (lệnh hiện hữu kiểm tra chi phí)."
+    if not learned_worker:
+        return "Chưa có thợ rảnh đã học bản vẽ; kiểm tra Học bản vẽ tại Luyện Khí."
+    if not inputs_ready:
+        return "Kho khả dụng chưa đủ nguyên liệu rèn cơ bản; xem công thức và nguồn cung tại Luyện Khí."
+    return "Có bản vẽ, thợ và nguyên liệu theo kiểm tra hiện tại; mở Luyện Khí → Rèn cơ bản để lệnh thật kiểm tra điều kiện còn lại."
+
+
 func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: DiscipleState) -> void:
     var manager := VBoxContainer.new()
     manager.name = "DiscipleEquipmentManager"
@@ -15272,6 +15412,18 @@ func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: Discip
     note.add_theme_font_size_override("font_size",11)
     note.add_theme_color_override("font_color",INK)
     manager.add_child(note)
+
+    var living_sect_advice := _living_sect_r1_sword_advisory(disciple)
+    if not living_sect_advice.is_empty():
+        var advice := Label.new()
+        advice.name = "LivingSectP1aAdvisory"
+        advice.text = living_sect_advice
+        advice.tooltip_text = living_sect_advice
+        advice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        advice.custom_minimum_size = Vector2(manager.custom_minimum_size.x,0)
+        advice.add_theme_font_size_override("font_size",12)
+        advice.add_theme_color_override("font_color",INK)
+        manager.add_child(advice)
 
     if not state.sect.equipment_enabled:
         var unavailable := Label.new()
