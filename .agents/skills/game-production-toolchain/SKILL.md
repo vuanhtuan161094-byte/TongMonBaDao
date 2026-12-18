@@ -11,3 +11,7 @@ For PvE map art, inherit the active [Huyền Mặc Tiên Hiệp V2 / Natural Ter
 
 ## OPT01/OPT02 source reuse
 Use `tmb_context.py --symbol` / `--symbol-file` for exact bounded HEAD source; do not read giant renderer or checkpoint end-to-end by default. The existing `GAMEPLAY_INDEX` resolves PvE art method. Follow AT07/AT08 real-source receipt; minimum-cost quilting before chunk baking; directional AT08 tangent correction, no across-boundary wrap. Keep default bake behavior until native review; compare `--variance-cap --preserve-direction` only as explicit candidates. See [toolchain commands](../../../tools/game-production/README.md). Do not repeat rejected linear ramp, whole-image blur, generic scatter, extra Studio or unverified runtime claims.
+
+
+## Owner 2026-12-18 — Golden Map Clean & Sharp V3
+For this landscape visual reset select explicit sect_map domain in the existing Harness (coordinator + this specialist; Asset Gate and Godot Evidence as supporting references), not generic harness optimization or PvE gameplay. Read the latest [Golden Map Art Direction V3](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-2026-12-18--huyền-mặc-tiên-hiệp-v3-clean--sharp-landscape-active). Preserve all source art and existing runtime; R01–R03 composition is now eligible for owner review, but R01 is the only pilot until native screenshot approval. Reuse current renderer and scoped capture. No new Studio, ImageGen batch, gameplay changes, or new QA workflow. Keep native evidence, source candidate and visual acceptance distinct.
