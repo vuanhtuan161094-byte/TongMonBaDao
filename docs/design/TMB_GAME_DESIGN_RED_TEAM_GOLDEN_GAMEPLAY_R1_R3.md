@@ -335,3 +335,89 @@ Close research consolidation after review, not all economic implementation. If o
 | EC-CON-09 | B | Existing lawful gates, transparent blockers, recovery and bounded relevant evidence; UNKNOWN is not a new prohibition. |
 
 Approved exactly within §13.2 guard conditions and §§13.3–13.6 limitations. This closes the current economic research/consolidation phase; it does not establish full economic balance, native Reserve-aware Pull implementation, R1–R3 earned closure, 480-person runtime feasibility, or R4–R30 activation. Existing research models and example quantities remain conditional evidence, not tuning constants. All D16/ER/EQ/+25 and ECONOMY FREEZE authorities, current source and lawful receipt terms, price mapping P-A with P-B/P-C deferred, Save v5, Combat RESET, one Warehouse/scheduler/active job, Q01–Q07 including Q02 earned pause and R4+ HOLD are unchanged. LS-01–05 remain approved; P1a FUNCTIONAL LOCK at 61ef2494 and presentation recheck only in next relevant already-authorized runtime retained; P1b–P5 HOLD. No gameplay/data/source/workflow change, no new runtime/CI/QA, no Codex Cloud, no main merge. Any further research or implementation requires new explicit scope; no new queue or lock is created here.
+
+## 14. Total gameplay progression audit — owner A, 19 Dec 2026 ICT
+**RESEARCH / SOURCE INVENTORY ONLY — no new design LOCK or implementation.** Source read pin `4548fc0e18a220cb1b97b75609b2b29dbff182e5`, write base `f1f52d669e36ed5b62e5ba2b87dedddf39ac4dbe`, intervening VFX/parallel documentation preserved; candidate prepared at `78e472c31d298fe074003e5c4e8192bfbbb4f1db`. EC-CON-01–09=B approved, economy research CLOSED, no rerun. LS approved, P1a FUNCTIONAL LOCK and deferred presentation recheck, P1b–P5 HOLD; Q02 earned PARK, R4+ HOLD, all D/ER/EQ/+25, EXP/Core, Save v5, Combat RESET, ONE GAME/Web, no Codex Cloud/main merge. Connector-only Intelligent Harness: AGENTS, START, GAMEPLAY_INDEX, GP-PLAY01, gameplay-closure, current queue and decision register, existing research §§1–5,11–13. No local router CLI or native play run. [Exact 30-row source inventory and blob pins](research/tmb_r1_r30_progression_audit.json). JS extracted tables, counted definitions and compared actual normal anchors and region realm; not engine execution or new economic simulation.
+
+### 14.1 Verdict and evidence
+Two independent 30×10 tracks, 29 major gates each, governance/recruitment, production/Warehouse, learning, source-linked hunt/loot/gear are present. The decisive gap is not catalogue quantity but the unproven transition from founder's first useful choice to integrated outcome, first earned major breakthrough and adaptation to a new realm. Exact historical CI336 pre-V3 R1, tick6492, 12 actors, Lâm Thanh Vũ R1 floor10 XP815816/1400000 (584184 short), zero attempts; no earned R2/3. CI339 failed Save and not adopted. CI362–369 scoped V3 component fixtures, not continuous earned journey. CI581 P1a isolated UI free issue, not new earned progression. R01 map visual OPEN after owner rejection, R02–03 re-review, R04 OPEN, R05–06 source/art scope owned elsewhere. First three hunting regions all R1; map numbers not realm numbers. No human-session/retention proof.
+
+### 14.2 New Game to actual consumer
+|Stage|Native source/authority|Coverage and player-facing question|
+|---|---|---|
+|Found a sect|P0Content.DISCIPLES six founders, P0Factory; P37Factory deterministic provenance and starting stock, Warehouse/workforce; LiveGameRuntimeV2.start initializes independent 1/1 tracks on New Game, SX01, economy, durable Save; eligible V3 admission, no historical job rewrite.|Native setup and prior component/earned evidence. Can player identify who should cultivate, work or hunt and why? No new gift or reroll.|
+|Recruit and govern|RecruitmentSystem.can_accept_more/accept, deterministic birth, Dẫn Tiên; SectHallSystemV1 seven offices, unlock Lv1/3/5/7/10; 27 rank-limit rows 12..480, separate hall level 1..100.|Rank is not disciple realm, 480 is not earned population proof. Actual housing/eligibility/appointment required. Named roles need useful consequences.|
+|Independent tracks|DiscipleProgressionBalanceV2: 30 explicit XP totals, ten floor weights 70..140 per thousand; base TuVi1000/min, cultivate multiplier2, actual modifier; Body source-specific. DiscipleRealmProgressV2 caps XP at floor10, exposes unapplied overflow, no auto cross-realm grant.|Same XP curve, distinct paths. No ETA from base XP. Make floor10 stop reason and lawful preparation legible. EXP LOCK unchanged.|
+|Tu Vi gate|CultivationGateV57.preview and canonical transaction; 29 base25%, pity +5pp, optional Q1–Q4 +5/6/7/8pp, failure -10% floor10 XP. Actual actor/XP/pill gates.|CI336 zero attempts, first earned success/failure/recovery not proven. No changes to odds or forced pill.|
+|Body gate|DiscipleBodyGateContentV2 29 exact rows A–H, seals source10/20/29; DiscipleBodyGateTransactionV2.preview_gate actual XP/free stock/source. CONTENT_AVAILABLE=false is F1 metadata flag, not entire transaction switch; R1–6 HuntingMapV2.early_body_sources_ready; R7+ EconomySystem.body_gate_source_available validates registered priced main/aux/seal under economy flag.|Code exists but source-readiness checks do not prove actual acquisition/affordability or owner activation. Do not declare C–H absent or all gates playable. Body independent from TuVi.|
+|Work/medicine/gear|Q02 and approved EC-CON/LS; V3 source, worker, grade/BOM and funded admissions, R24EarnedGear and actual gear consumer.|CI336 historical earning, CI364 scoped fixture, CI581 free issue. No economy rerun, Reserve Pull implementation or P1b. Actual useful output matters.|
+|Explore/recover|HuntingMapV2 three R1 maps, R24_REGIONS R2–30, five levels; HuntingPveRunV2.begin actual actor/availability; ordinary hunt recommended power not realm lock, named boss actual best-track coordinates; PveP0CommandsV1 injury/job guards and canonical HP0/loot/Save.|Region data is not complete content. No global realm lock or mandatory six-party. Respect separate Combat/PvE owner. Use actual consumer, not increased rewards alone.|
+|Learn|V63FeatureGates default false, explicit persisted transmission/preview opt-in; V63LearningSystem.r24_study_reason checks funded job, school/branch/realm, learned source/practice, higher-generation mastery. 252 R24 technique rows, zero combat_effects_enabled=true in that table.|Do not infer 252 active combat effects; other catalogues/skills separate. Combat RESET; no skill release or changes.|
+|Long run|Sect rank, actual equipment, realm advancement, regional loot, artifact/technique/rare route definitions.|No full earned higher realm, late-game complete journey or ending proved; no new system or activation.|
+ 
+### 14.3 Exact per-realm inventory
+30 realms per track, 600 floor coordinates; 29 Body gates; 32 region definitions (3 R1 +29 R24); 32 R24 ordinary anchors; 200 broad monster catalogue; 510 ordinary gear definitions (17 each realm); 252 technique definitions; 340 talisman rows (314 enabled,26 HOLD flags); 275 artifact rows; 25 local leader definitions. These are metadata or source references, not obtainable content. Technique count is exact required_realm (not total learned); monster catalogue realm_index vs distinct route normal IDs (R1 excludes elite/boss IDs). R1–3 V3 authorized source scope; R4+ no new activation. Proposed purpose is editorial design only, not current unlock.
+|Realm|Cultivation / Body|XP total per track|Region definitions|Normal IDs / catalogue species|Ordinary gear / technique req / talisman / artifact|Proposed purpose|Evidence scope|
+|---|---|---:|---|---:|---:|---|---|
+|R1|Phàm Nhân / Phàm Thân|10,000,000|Thanh Trúc Lâm; Bạch Thạch Khê; Hắc Phong Cốc|3/12|17/36/13/0|Khởi môn và sinh tồn|Partial earned|
+|R2|Luyện Khí / Luyện Bì|12,700,000|Linh Vụ Sơn|2/9|17/0/5/3|Thích nghi nguồn cung mới|Scoped / earned OPEN|
+|R3|Trúc Cơ / Luyện Nhục|16,200,000|Bích Thủy Đàm|1/2|17/0/7/4|Chuyên môn hóa đầu tiên|Scoped / earned OPEN|
+|R4|Tử Phủ / Dịch Cân|20,500,000|Hắc Thạch Cổ Động|1/9|17/0/8/4|Phân bổ đệ tử theo vai trò|HOLD|
+|R5|Kim Đan / Đoán Cốt|26,000,000|Xích Diễm Cốc|1/6|17/0/10/7|Lựa chọn đường đầu tư|HOLD|
+|R6|Nguyên Anh / Thông Mạch|33,000,000|U Minh Hoang Nguyên|1/8|17/0/10/8|Đội hình và khả năng hồi phục|HOLD|
+|R7|Hóa Thần / Tôi Tạng|42,000,000|Huyết Linh Uyên|2/5|17/0/11/9|Vận hành chuyên môn độc lập|HOLD|
+|R8|Luyện Hư / Luyện Huyết|53,300,000|Hư Phong Vực|1/8|17/0/12/10|Đa dạng mục tiêu săn|HOLD|
+|R9|Hợp Thể / Khai Khiếu|67,700,000|Vạn Yêu Thành|1/3|17/0/12/10|Tích lũy nguồn lực có mục đích|HOLD|
+|R10|Đại Thừa / Linh Thân|86,000,000|Thiên Kiếp Hoang Địa|1/8|17/0/12/10|Tổng kết năng lực Nhân giới|HOLD|
+|R11|Nhân Tiên / Kim Thân|109,200,000|Tiên Linh Sơn|1/6|17/54/12/10|Thích nghi bước sang Tiên giới|HOLD|
+|R12|Địa Tiên / Pháp Thân|138,700,000|Địa Tiên Cổ Điện|1/9|17/0/12/10|Phát triển đội ngũ kế thừa|HOLD|
+|R13|Thiên Tiên / Huyền Thân|176,000,000|Thiên Vũ Đài|1/4|17/0/12/10|Lựa chọn vùng khai thác|HOLD|
+|R14|Chân Tiên / Thánh Khu|223,700,000|Huyền Băng Thiên Hồ|1/9|17/0/12/10|Khai thác lợi thế chuyên môn|HOLD|
+|R15|Huyền Tiên / Tiên Khu|284,000,000|Tiên Tủy Hải|2/3|17/0/12/10|Đầu tư trang bị và pháp bảo có mục tiêu|HOLD|
+|R16|Kim Tiên / Chân Thân|360,700,000|Kim Tiên Cấm Địa|1/8|17/0/12/10|Đánh đổi giữa nguồn thu và thử thách|HOLD|
+|R17|Thái Ất Kim Tiên / Bất Hoại|458,000,000|Thái Ất Lôi Trì|1/6|17/0/12/10|Tối ưu phối hợp vai trò|HOLD|
+|R18|Đại La Kim Tiên / Thái Ất Kim Thân|581,700,000|Đại La Cốt Hải|1/7|17/0/12/10|Đầu tư dài hạn có điều kiện|HOLD|
+|R19|Tiên Vương / Đại La Kim Thân|738,700,000|Vạn Tiên Chiến Trường|1/6|17/0/12/10|Phân bổ vốn giữa đội ngũ|HOLD|
+|R20|Tiên Đế / Đế Thân|938,200,000|Tiên Đế Di Cung|1/9|17/0/12/10|Tổng kết năng lực Tiên giới|HOLD|
+|R21|Thần Nhân / Thần Khu|1,191,500,000|Thần Mạch Sơn|1/3|17/54/12/11|Thích nghi bước sang Thần giới|HOLD|
+|R22|Chân Thần / Thần Cốt|1,513,200,000|Chân Thần Cổ Thành|1/8|17/0/12/11|Phát triển chuyên gia đỉnh cao|HOLD|
+|R23|Thiên Thần / Thần Mạch|1,921,700,000|Tinh Hà Thần Vực|1/5|17/0/12/11|Phối hợp nhiều nhóm mục tiêu|HOLD|
+|R24|Thần Quân / Thần Tạng|2,440,500,000|Thiên Quân Cấm Uyên|1/8|17/0/12/11|Bảo vệ nguồn cung hiếm|HOLD|
+|R25|Thần Vương / Thần Tủy|3,099,500,000|Thần Vương Chiến Địa|1/5|17/54/12/11|Chọn ưu tiên phát triển quy mô lớn|HOLD|
+|R26|Thần Hoàng / Thần Khiếu|3,936,300,000|Hỗn Nguyên Thần Hải|2/9|17/0/12/11|Chuyên môn hóa theo mục tiêu hiếm|HOLD|
+|R27|Thần Đế / Thần Thể|4,999,200,000|Thần Đế Cổ Mộ|1/4|17/0/12/11|Đầu tư cho nhân tài kế thừa|HOLD|
+|R28|Thần Tôn / Bất Diệt Thần Thể|6,349,000,000|Vô Tướng Thần Vực|1/7|17/0/12/11|Chuẩn bị mục tiêu cuối hành trình|HOLD|
+|R29|Hỗn Độn Thần / Hỗn Độn Thần Thể|8,063,200,000|Hỗn Độn Biên Hoang|1/6|17/54/12/11|Hoàn thành các mục tiêu còn thiếu|HOLD|
+|R30|Sáng Thế Chủ / Sáng Thế Thần Thể|10,240,200,000|Sáng Thế Thiên Khuyết|1/8|17/0/12/11|Tổng kết di sản và tự chọn mục tiêu hậu kỳ|HOLD|
+
+### 14.4 Repetition risks and exact source gaps
+- **GP-A (highest player impact):** R1→R2 not earned-proven. Existing GP0/GP1, CI336/581 prove components, not continuous user understanding. Need named disciple, actual need/action/outcome, not generic new tutorial manager. Preserve Q02 pause.
+- **GP-B:** same XP weights throughout, 29 TuVi gates share base25%, R30 total 1024.02× R1. XP overflow may be discarded at full floor10 until real gate. Risk of repeated waits and larger numbers without new decisions. Actual modifiers/pills/active-time make nominal rate insufficient for ETA; no tuning.
+- **GP-C:** 25/29 R24 regions one normal ID, four two; shared five-level spawn template; leaders and named bosses separate. 200 catalogue species not 200 active encounters. R2 hunt_r02 empty explicit ordinary material drop list (NO_AUTHORED_ROWS); not all rewards absent: gear/commission/other routes separate. R30 hunt_r30 Sáng Thế Thiên Khuyết uses vo_tuong_yeu_long realm29 anchor and explicit r29 essence/bone; overview reports source_realm_mismatch_species, spawn uses anchor. Cross-check found exactly one mismatched normal reference among the 29 R24 region rows. This is a static discrepancy, not a native failure or authorization to fix. R4+ HOLD, route to PvE owner only under separately approved scope.
+- **GP-D:** 17 ordinary gear rows every realm. Grade/affix/set/slot/school can distinguish build choices, but not if only numeric increase. Prior BU shows conditional tradeoffs, no live victory or acquisition proof. Preserve LS pricing P-A, deferred P-B/P-C, no full-kit gate.
+- **GP-E:** Sect rank separate from realm; 480 slots not meaningful growth without useful roles. V55d 30-realm economic reference explicitly APPROVED_DESIGN_ONLY_NOT_LIVE/runtime_activation=false; do not revive rates. R1–3 V3 source scope and approved EC-CON unchanged.
+- **GP-F:** No evidence in audited progression/region/technique tables for complete authored R30 ending or meaningful repeatable endgame; UNKNOWN across other source, not exhaustive absence proof. No new prestige/reset, territory war, PvP or forced daily loop.
+
+### 14.5 Proposed experience contract
+Ask at each stage: understandable goal; at least two actually feasible choices when state supports; real opportunity cost; existing receipt/visible effect demonstrating result. If unavailable, show actual blocker and lawful alternate, not fake choice. Living Sect five responsibilities are design lenses, not managers. Short goal named disciple/job; medium sect operational capability and one self-chosen project; long realm-band identity. No new currency, quest manager, timed mandate, reward grant or Save state. Preserve train/work/hunt, safe recovery, free issue vs defer/paid option only if eligible, use vs sale, learning vs other active job. Rewards resolve actual goal through existing XP, item, learned capability, qualified access, office/capacity or visible result. Do not duplicate rewards.
+|Band|Experience|Meaningful choices (only when legal)|Outcome to observe in separately authorized relevant play|
+|---|---|---|---|
+|New Game/R1|Understand founders and first useful task|Assign suitable worker vs train, first useful batch vs prepare hunt|Actual assignment, delivery, consumption, result and Save.|
+|R1 capability|Living sect without all chasing same goal|Medicine specialist vs early gear project; free issue vs defer; hunt/retreat|Actual HP/XP/item/role result, safe recovery.|
+|R1→R2|First earned breakthrough|Actor, pill/no pill, cultivation or independent Body goal|Real gate receipt and reason, success/failure; Q02 parked.|
+|R2→R3|New source/consumer adaptation|Continue safe earlier role vs lawful new recipe/target|Actual changed consumer/output, viable alternatives when available.|
+|R4–10|Deepen Human specialization|Tradeoff between training, gear/skill and sect capability|Future direction only, no activation.|
+|R11–20|Retain junior roles, coordinate specialists|Long project vs near-term support, conditional region choice|Future direction only.|
+|R21–30|Identity and legacy beyond stats|Competing rare resource priorities, self-chosen completion objective|Future direction only, R30 discrepancy deferred.|
+ 
+### 14.6 Decision review — proposed, no implementation
+|ID|A alternative|B recommended|C alternative|
+|---|---|---|---|
+|GPR-01|Universal linear tutorial|Contextual goal/action/blocker in existing UI|Keep feedback opaque|
+|GPR-02|Retune curve|Preserve EXP/gates; meaningful feedback and review|Timer-only progression|
+|GPR-03|Automatic unlock/full kit every realm|One real new source/consumer/choice at transition when present; R1–3 first|Numbers only|
+|GPR-04|Grant milestone loot|Existing source→consumer→visible benefit|Stat-only rewards|
+|GPR-05|Forced profession/gear path|Contextual identity, alternatives and replay choices|Global optimum|
+|GPR-06|Activate all R4+ now|Macroband themes and per-realm inventory, HOLD|Declare all complete|
+|GPR-07|New universal QA/admission gate|Reuse relevant evidence and separately authorized play; no Q02/P1a reopening|No review|
+All seven B recommendations PROPOSED; no new LOCK, queue, gate, activation or implementation permission. Existing product queue and scope owners unchanged. No code, gameplay, assets, Save, CI, Q02 or economy research rerun. Limit: static source/registry joins, no runtime, no human playtest, no full 30-realm earned journey, no whole-repo absence proof. Per-realm purposes authored for review, not unlocks or approved design.

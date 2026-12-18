@@ -352,3 +352,6 @@ Design follow-up to owner 2026-11-11 request: [GP_ECONOMY_R12_CLOSURE_PLAN_20261
 
 ## 2026-12-18 — Owner A Game Design Red Team research annex
 See [Golden Gameplay Sample R1–R3](../design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_GAMEPLAY_R1_R3.md) for cross-system source findings, external research and player-experience evaluation. This supplements existing GP-PLAY01/Q02–Q03; no new queue or design approval. Current D16/Combat RESET/Web-only/Save authority remains. Research completion is not gameplay closure; no actual earned or user playtest in this session.
+
+## 2026-12-19 — Total gameplay progression audit (research only)
+[Red Team §14](../design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_GAMEPLAY_R1_R3.md#14-total-gameplay-progression-audit--owner-a-19-dec-2026-ict) and [30-realm source matrix](../design/research/tmb_r1_r30_progression_audit.json), source pin 4548fc0e. R1 historical earned partial; R2–3 scoped components, earned OPEN; R4+ HOLD. 30 realms, two tracks, 32 region definitions, 25/29 R24 single normal ID; R30 anchor mismatch and R2 empty explicit material rows, not proven runtime failure. GPR-01–07=B recommended pending review only. EC-CON research closed, P1a locked/P1b HOLD, Q02 unchanged. No game/Save/LOCK or QA/CI change, no separate queue.

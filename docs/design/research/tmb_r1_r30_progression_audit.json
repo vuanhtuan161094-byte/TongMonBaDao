@@ -1,0 +1,1441 @@
+{
+  "schema": "read_only_progression_source_inventory_v1",
+  "readPin": "4548fc0e18a220cb1b97b75609b2b29dbff182e5",
+  "writeBase": "f1f52d669e36ed5b62e5ba2b87dedddf39ac4dbe",
+  "sourceBlobs": {
+    "godot/src/simulation/cultivation/disciple_progression_balance_v2.gd": "9a1116eb67423d88c843476250da2e779ad0f372",
+    "godot/src/simulation/cultivation/disciple_realm_progress_v2.gd": "48371f8934e1a453eab64229b7f7ba1698c0fe47",
+    "godot/src/simulation/cultivation/disciple_body_gate_content_v2.gd": "05708e8ac5f2dfd4f0e02bd06c05935e543e0687",
+    "godot/src/simulation/combat/hunting_map_v2.gd": "0af9e3d148bd0328ec29155207a018579b331efc",
+    "godot/src/simulation/combat/monster_catalogue_v2.gd": "63ae94b258b8f152a96a60c6d276121d7574a2b9",
+    "godot/data/combat/monster_species_catalogue_200_v1.json": "c65379d7cc0c69df97ba63ed638932c819718f30",
+    "godot/data/equipment/r24_earned_gear.json": "56148d608a228c5f84cfeea75d07a7a691d9872e",
+    "godot/data/combat/r24_earned_techniques.json": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+    "godot/data/equipment/r24_talismans.json": "d5375f8c7397460cbadcf5fcfa2bcd6ccdb3ffd2",
+    "godot/data/equipment/r24_artifacts.json": "38cde46caf21534c339dd23f33451f6d0ab29981",
+    "godot/data/combat/r24_local_leaders.json": "95a2752ef71e4da4f1ff03d4bc1a587e525cafec",
+    "godot/data/economy/v55d_30_realm_reference.json": "e50a7ae91318f62c9a9d078c8918518d0a97099c",
+    "godot/data/economy/v3_r1_r3/realms.json": "8dc798547f693a3b1f7ef4a6ec66d42ab536caf4",
+    "godot/src/simulation/core/live_game_runtime_v2.gd": "bf551689ba054c2948a87ce54051343d3f4a34a5",
+    "godot/src/simulation/cultivation/cultivation_gate_v57.gd": "4a8ab44ec21f897a9616140249e4bdbf2816cc33",
+    "godot/src/simulation/cultivation/disciple_body_gate_transaction_v2.gd": "09c28424d3288f5356d0f4cddc96d68f8795f23a",
+    "godot/src/simulation/technique/v63_learning_system.gd": "ce6ba3740de83567a3168d2faf3910212dcd1769",
+    "godot/src/simulation/governance/sect_hall_system_v1.gd": "ed280fd4a3560fa8b0dbd393d7e5a69f19e57fe3"
+  },
+  "counts": {
+    "realms": 30,
+    "tracks": 2,
+    "floorsPerTrack": 300,
+    "bodyGates": 29,
+    "regionDefinitions": 32,
+    "ordinaryAnchors": 32,
+    "catalogueSpecies": 200,
+    "ordinaryGear": 510,
+    "techniques": 252,
+    "techniquesCombatEffectTrue": 0,
+    "talismans": 340,
+    "talismanEnabled": 314,
+    "artifacts": 275,
+    "localLeaders": 25,
+    "regionsOneNormal": 25,
+    "regionsTwoNormal": 4,
+    "regionsNoMaterialRows": [
+      "hunt_r02"
+    ],
+    "r30ToR1XP": 1024.02,
+    "mismatches": [
+      {
+        "region": "hunt_r30",
+        "regionRealm": 30,
+        "species": "vo_tuong_yeu_long",
+        "anchorRealm": 29
+      }
+    ]
+  },
+  "sourceEvidence": "Catalogue counts extracted at pin in preceding read; not available or obtained content. R1 historical earned partial CI336; CI581 isolated P1a function; R2/3 component native only; R4+ HOLD. Objectives proposed, not source or unlock schedule.",
+  "rows": [
+    {
+      "realm": 1,
+      "cultivation": "Phàm Nhân",
+      "body": "Phàm Thân",
+      "realmXP": 10000000,
+      "bodyGate": [
+        "A",
+        12,
+        4
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "thanh_truc_lam",
+          "name": "Thanh Trúc Lâm"
+        },
+        {
+          "id": "bach_thach_khe",
+          "name": "Bạch Thạch Khê"
+        },
+        {
+          "id": "hac_phong_coc",
+          "name": "Hắc Phong Cốc"
+        }
+      ],
+      "normal": [
+        {
+          "id": "truc_thu",
+          "realm": 1
+        },
+        {
+          "id": "thanh_lang",
+          "realm": 1
+        },
+        {
+          "id": "hac_lang",
+          "realm": 1
+        }
+      ],
+      "explicitR24MaterialDrops": null,
+      "localLeaderDefinition": false,
+      "catalogueSpecies": 12,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 36,
+      "talismanDefinitions": 13,
+      "artifactDefinitions": 0,
+      "status": "R1_EARNED_PARTIAL_CI336",
+      "proposedPlayerObjective": "Khởi môn và sinh tồn"
+    },
+    {
+      "realm": 2,
+      "cultivation": "Luyện Khí",
+      "body": "Luyện Bì",
+      "realmXP": 12700000,
+      "bodyGate": [
+        "A",
+        18,
+        5
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r02",
+          "name": "Linh Vụ Sơn"
+        }
+      ],
+      "normal": [
+        {
+          "id": "thiet_boi_hung",
+          "realm": 2
+        },
+        {
+          "id": "bich_thuy_xa",
+          "realm": 2
+        }
+      ],
+      "explicitR24MaterialDrops": [],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 9,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 5,
+      "artifactDefinitions": 3,
+      "status": "SCOPED_V3_NATIVE_COMPONENTS_EARNED_OPEN",
+      "proposedPlayerObjective": "Thích nghi nguồn cung mới"
+    },
+    {
+      "realm": 3,
+      "cultivation": "Trúc Cơ",
+      "body": "Luyện Nhục",
+      "realmXP": 16200000,
+      "bodyGate": [
+        "A",
+        24,
+        6
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r03",
+          "name": "Bích Thủy Đàm"
+        }
+      ],
+      "normal": [
+        {
+          "id": "xich_diem_bao",
+          "realm": 3
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "xich_diem_bao",
+          "id": "tmb.monster.material.r03.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "xich_diem_bao",
+          "id": "tmb.monster.material.r03.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 2,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 7,
+      "artifactDefinitions": 4,
+      "status": "SCOPED_V3_NATIVE_COMPONENTS_EARNED_OPEN",
+      "proposedPlayerObjective": "Chuyên môn hóa đầu tiên"
+    },
+    {
+      "realm": 4,
+      "cultivation": "Tử Phủ",
+      "body": "Dịch Cân",
+      "realmXP": 20500000,
+      "bodyGate": [
+        "B",
+        12,
+        1
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r04",
+          "name": "Hắc Thạch Cổ Động"
+        }
+      ],
+      "normal": [
+        {
+          "id": "bich_nhan_toan_nghe",
+          "realm": 4
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "bich_nhan_toan_nghe",
+          "id": "tmb.monster.material.r04.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "bich_nhan_toan_nghe",
+          "id": "tmb.monster.material.r04.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 9,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 8,
+      "artifactDefinitions": 4,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Phân bổ đệ tử theo vai trò"
+    },
+    {
+      "realm": 5,
+      "cultivation": "Kim Đan",
+      "body": "Đoán Cốt",
+      "realmXP": 26000000,
+      "bodyGate": [
+        "B",
+        16,
+        2
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r05",
+          "name": "Xích Diễm Cốc"
+        }
+      ],
+      "normal": [
+        {
+          "id": "bach_ho_tran_vuc",
+          "realm": 5
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "bach_ho_tran_vuc",
+          "id": "tmb.monster.material.r05.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "bach_ho_tran_vuc",
+          "id": "tmb.monster.material.r05.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 6,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 10,
+      "artifactDefinitions": 7,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Lựa chọn đường đầu tư"
+    },
+    {
+      "realm": 6,
+      "cultivation": "Nguyên Anh",
+      "body": "Thông Mạch",
+      "realmXP": 33000000,
+      "bodyGate": [
+        "B",
+        24,
+        3
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r06",
+          "name": "U Minh Hoang Nguyên"
+        }
+      ],
+      "normal": [
+        {
+          "id": "cot_giap_ma_tuong",
+          "realm": 6
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "cot_giap_ma_tuong",
+          "id": "tmb.monster.material.r06.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "cot_giap_ma_tuong",
+          "id": "tmb.monster.material.r06.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 8,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 10,
+      "artifactDefinitions": 8,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Đội hình và khả năng hồi phục"
+    },
+    {
+      "realm": 7,
+      "cultivation": "Hóa Thần",
+      "body": "Tôi Tạng",
+      "realmXP": 42000000,
+      "bodyGate": [
+        "C",
+        12,
+        3
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r07",
+          "name": "Huyết Linh Uyên"
+        }
+      ],
+      "normal": [
+        {
+          "id": "anh_duc_ma_sat",
+          "realm": 7
+        },
+        {
+          "id": "vo_dau_quy_tuong",
+          "realm": 7
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "vo_dau_quy_tuong",
+          "id": "tmb.monster.material.r07.essence",
+          "chance": 0.35,
+          "qty": 1
+        },
+        {
+          "species": "anh_duc_ma_sat",
+          "id": "tmb.monster.material.r07.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 5,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 11,
+      "artifactDefinitions": 9,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Vận hành chuyên môn độc lập"
+    },
+    {
+      "realm": 8,
+      "cultivation": "Luyện Hư",
+      "body": "Luyện Huyết",
+      "realmXP": 53300000,
+      "bodyGate": [
+        "C",
+        16,
+        4
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r08",
+          "name": "Hư Phong Vực"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hac_lan_ngu_yeu",
+          "realm": 8
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "hac_lan_ngu_yeu",
+          "id": "tmb.monster.material.r08.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "hac_lan_ngu_yeu",
+          "id": "tmb.monster.material.r08.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 8,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Đa dạng mục tiêu săn"
+    },
+    {
+      "realm": 9,
+      "cultivation": "Hợp Thể",
+      "body": "Khai Khiếu",
+      "realmXP": 67700000,
+      "bodyGate": [
+        "C",
+        22,
+        6
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r09",
+          "name": "Vạn Yêu Thành"
+        }
+      ],
+      "normal": [
+        {
+          "id": "kim_vu_ung",
+          "realm": 9
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "kim_vu_ung",
+          "id": "tmb.monster.material.r09.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "kim_vu_ung",
+          "id": "tmb.monster.material.r09.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 3,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Tích lũy nguồn lực có mục đích"
+    },
+    {
+      "realm": 10,
+      "cultivation": "Đại Thừa",
+      "body": "Linh Thân",
+      "realmXP": 86000000,
+      "bodyGate": [
+        "C",
+        32,
+        8
+      ],
+      "bodySeal": "an_nhan_gioi",
+      "regions": [
+        {
+          "id": "hunt_r10",
+          "name": "Thiên Kiếp Hoang Địa"
+        }
+      ],
+      "normal": [
+        {
+          "id": "bach_cot_cuu_anh",
+          "realm": 10
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "bach_cot_cuu_anh",
+          "id": "tmb.monster.material.r10.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "bach_cot_cuu_anh",
+          "id": "tmb.monster.material.r10.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 8,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Tổng kết năng lực Nhân giới"
+    },
+    {
+      "realm": 11,
+      "cultivation": "Nhân Tiên",
+      "body": "Kim Thân",
+      "realmXP": 109200000,
+      "bodyGate": [
+        "D",
+        12,
+        3
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r11",
+          "name": "Tiên Linh Sơn"
+        }
+      ],
+      "normal": [
+        {
+          "id": "u_minh_mieu",
+          "realm": 11
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "u_minh_mieu",
+          "id": "linh_thu_cot_ngoc",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "u_minh_mieu",
+          "id": "tmb.monster.material.r11.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": false,
+      "catalogueSpecies": 6,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 54,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Thích nghi bước sang Tiên giới"
+    },
+    {
+      "realm": 12,
+      "cultivation": "Địa Tiên",
+      "body": "Pháp Thân",
+      "realmXP": 138700000,
+      "bodyGate": [
+        "D",
+        16,
+        4
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r12",
+          "name": "Địa Tiên Cổ Điện"
+        }
+      ],
+      "normal": [
+        {
+          "id": "liet_hoa_su",
+          "realm": 12
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "liet_hoa_su",
+          "id": "tmb.monster.material.r12.essence",
+          "chance": 0.1,
+          "qty": 1
+        },
+        {
+          "species": "liet_hoa_su",
+          "id": "tmb.monster.material.r12.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 9,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Phát triển đội ngũ kế thừa"
+    },
+    {
+      "realm": 13,
+      "cultivation": "Thiên Tiên",
+      "body": "Huyền Thân",
+      "realmXP": 176000000,
+      "bodyGate": [
+        "D",
+        20,
+        5
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r13",
+          "name": "Thiên Vũ Đài"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hac_vu_yeu_tuong",
+          "realm": 13
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "hac_vu_yeu_tuong",
+          "id": "tmb.monster.material.r13.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "hac_vu_yeu_tuong",
+          "id": "tmb.monster.material.r13.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 4,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Lựa chọn vùng khai thác"
+    },
+    {
+      "realm": 14,
+      "cultivation": "Chân Tiên",
+      "body": "Thánh Khu",
+      "realmXP": 223700000,
+      "bodyGate": [
+        "D",
+        24,
+        6
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r14",
+          "name": "Huyền Băng Thiên Hồ"
+        }
+      ],
+      "normal": [
+        {
+          "id": "bach_cot_yeu_nhan",
+          "realm": 14
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "bach_cot_yeu_nhan",
+          "id": "tmb.monster.material.r14.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "bach_cot_yeu_nhan",
+          "id": "tmb.monster.material.r14.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 9,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Khai thác lợi thế chuyên môn"
+    },
+    {
+      "realm": 15,
+      "cultivation": "Huyền Tiên",
+      "body": "Tiên Khu",
+      "realmXP": 284000000,
+      "bodyGate": [
+        "E",
+        12,
+        3
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r15",
+          "name": "Tiên Tủy Hải"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hac_giac_yeu_vien",
+          "realm": 15
+        },
+        {
+          "id": "quy_hoa_phap_su",
+          "realm": 15
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "quy_hoa_phap_su",
+          "id": "tmb.monster.material.r15.essence",
+          "chance": 0.35,
+          "qty": 1
+        },
+        {
+          "species": "hac_giac_yeu_vien",
+          "id": "tmb.monster.material.r15.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": false,
+      "catalogueSpecies": 3,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Đầu tư trang bị và pháp bảo có mục tiêu"
+    },
+    {
+      "realm": 16,
+      "cultivation": "Kim Tiên",
+      "body": "Chân Thân",
+      "realmXP": 360700000,
+      "bodyGate": [
+        "E",
+        16,
+        4
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r16",
+          "name": "Kim Tiên Cấm Địa"
+        }
+      ],
+      "normal": [
+        {
+          "id": "dia_nguc_ma_soai",
+          "realm": 16
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "dia_nguc_ma_soai",
+          "id": "tmb.monster.material.r16.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "dia_nguc_ma_soai",
+          "id": "tmb.monster.material.r16.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 8,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Đánh đổi giữa nguồn thu và thử thách"
+    },
+    {
+      "realm": 17,
+      "cultivation": "Thái Ất Kim Tiên",
+      "body": "Bất Hoại",
+      "realmXP": 458000000,
+      "bodyGate": [
+        "E",
+        22,
+        6
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r17",
+          "name": "Thái Ất Lôi Trì"
+        }
+      ],
+      "normal": [
+        {
+          "id": "bang_phach_giao",
+          "realm": 17
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "bang_phach_giao",
+          "id": "tmb.monster.material.r17.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "bang_phach_giao",
+          "id": "tmb.monster.material.r17.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 6,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Tối ưu phối hợp vai trò"
+    },
+    {
+      "realm": 18,
+      "cultivation": "Đại La Kim Tiên",
+      "body": "Thái Ất Kim Thân",
+      "realmXP": 581700000,
+      "bodyGate": [
+        "F",
+        14,
+        4
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r18",
+          "name": "Đại La Cốt Hải"
+        }
+      ],
+      "normal": [
+        {
+          "id": "huyen_uyen_ma_quan",
+          "realm": 18
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "huyen_uyen_ma_quan",
+          "id": "dai_la_kim_cot",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "huyen_uyen_ma_quan",
+          "id": "tmb.monster.material.r18.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 7,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Đầu tư dài hạn có điều kiện"
+    },
+    {
+      "realm": 19,
+      "cultivation": "Tiên Vương",
+      "body": "Đại La Kim Thân",
+      "realmXP": 738700000,
+      "bodyGate": [
+        "F",
+        20,
+        6
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r19",
+          "name": "Vạn Tiên Chiến Trường"
+        }
+      ],
+      "normal": [
+        {
+          "id": "bat_tu_huyet_ma",
+          "realm": 19
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "bat_tu_huyet_ma",
+          "id": "tmb.monster.material.r19.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "bat_tu_huyet_ma",
+          "id": "tmb.monster.material.r19.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 6,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Phân bổ vốn giữa đội ngũ"
+    },
+    {
+      "realm": 20,
+      "cultivation": "Tiên Đế",
+      "body": "Đế Thân",
+      "realmXP": 938200000,
+      "bodyGate": [
+        "F",
+        30,
+        9
+      ],
+      "bodySeal": "an_tien_gioi",
+      "regions": [
+        {
+          "id": "hunt_r20",
+          "name": "Tiên Đế Di Cung"
+        }
+      ],
+      "normal": [
+        {
+          "id": "cuu_thien_phuong_hoang",
+          "realm": 20
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "cuu_thien_phuong_hoang",
+          "id": "tmb.monster.material.r20.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "cuu_thien_phuong_hoang",
+          "id": "tmb.monster.material.r20.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": false,
+      "catalogueSpecies": 9,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 10,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Tổng kết năng lực Tiên giới"
+    },
+    {
+      "realm": 21,
+      "cultivation": "Thần Nhân",
+      "body": "Thần Khu",
+      "realmXP": 1191500000,
+      "bodyGate": [
+        "G",
+        12,
+        3
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r21",
+          "name": "Thần Mạch Sơn"
+        }
+      ],
+      "normal": [
+        {
+          "id": "huyet_nguyet_quy_vuong",
+          "realm": 21
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "huyet_nguyet_quy_vuong",
+          "id": "tmb.monster.material.r21.essence",
+          "chance": 0.35,
+          "qty": 1
+        },
+        {
+          "species": "huyet_nguyet_quy_vuong",
+          "id": "than_thu_cot",
+          "chance": 0.15,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 3,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 54,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Thích nghi bước sang Thần giới"
+    },
+    {
+      "realm": 22,
+      "cultivation": "Chân Thần",
+      "body": "Thần Cốt",
+      "realmXP": 1513200000,
+      "bodyGate": [
+        "G",
+        16,
+        4
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r22",
+          "name": "Chân Thần Cổ Thành"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hu_khong_thien_chu",
+          "realm": 22
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "hu_khong_thien_chu",
+          "id": "tmb.monster.material.r22.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "hu_khong_thien_chu",
+          "id": "tmb.monster.material.r22.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 8,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Phát triển chuyên gia đỉnh cao"
+    },
+    {
+      "realm": 23,
+      "cultivation": "Thiên Thần",
+      "body": "Thần Mạch",
+      "realmXP": 1921700000,
+      "bodyGate": [
+        "G",
+        20,
+        5
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r23",
+          "name": "Tinh Hà Thần Vực"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hu_khong_linh_mieu",
+          "realm": 23
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "hu_khong_linh_mieu",
+          "id": "tmb.monster.material.r23.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "hu_khong_linh_mieu",
+          "id": "tmb.monster.material.r23.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 5,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Phối hợp nhiều nhóm mục tiêu"
+    },
+    {
+      "realm": 24,
+      "cultivation": "Thần Quân",
+      "body": "Thần Tạng",
+      "realmXP": 2440500000,
+      "bodyGate": [
+        "G",
+        24,
+        6
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r24",
+          "name": "Thiên Quân Cấm Uyên"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hon_don_hung_thu",
+          "realm": 24
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "hon_don_hung_thu",
+          "id": "tmb.monster.material.r24.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "hon_don_hung_thu",
+          "id": "tmb.monster.material.r24.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 8,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Bảo vệ nguồn cung hiếm"
+    },
+    {
+      "realm": 25,
+      "cultivation": "Thần Vương",
+      "body": "Thần Tủy",
+      "realmXP": 3099500000,
+      "bodyGate": [
+        "G",
+        30,
+        8
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r25",
+          "name": "Thần Vương Chiến Địa"
+        }
+      ],
+      "normal": [
+        {
+          "id": "cuu_u_yeu_ton",
+          "realm": 25
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "cuu_u_yeu_ton",
+          "id": "tmb.monster.material.r25.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "cuu_u_yeu_ton",
+          "id": "tmb.monster.material.r25.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 5,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 54,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Chọn ưu tiên phát triển quy mô lớn"
+    },
+    {
+      "realm": 26,
+      "cultivation": "Thần Hoàng",
+      "body": "Thần Khiếu",
+      "realmXP": 3936300000,
+      "bodyGate": [
+        "H",
+        12,
+        3
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r26",
+          "name": "Hỗn Nguyên Thần Hải"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hu_khong_yeu_lien",
+          "realm": 26
+        },
+        {
+          "id": "cuu_u_huyet_hat",
+          "realm": 26
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "hu_khong_yeu_lien",
+          "id": "tmb.monster.material.r26.essence",
+          "chance": 0.35,
+          "qty": 1
+        },
+        {
+          "species": "cuu_u_huyet_hat",
+          "id": "tmb.monster.material.r26.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 9,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Chuyên môn hóa theo mục tiêu hiếm"
+    },
+    {
+      "realm": 27,
+      "cultivation": "Thần Đế",
+      "body": "Thần Thể",
+      "realmXP": 4999200000,
+      "bodyGate": [
+        "H",
+        18,
+        5
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r27",
+          "name": "Thần Đế Cổ Mộ"
+        }
+      ],
+      "normal": [
+        {
+          "id": "diet_gioi_ma_su",
+          "realm": 27
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "diet_gioi_ma_su",
+          "id": "tmb.monster.material.r27.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "diet_gioi_ma_su",
+          "id": "tmb.monster.material.r27.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 4,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Đầu tư cho nhân tài kế thừa"
+    },
+    {
+      "realm": 28,
+      "cultivation": "Thần Tôn",
+      "body": "Bất Diệt Thần Thể",
+      "realmXP": 6349000000,
+      "bodyGate": [
+        "H",
+        24,
+        7
+      ],
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r28",
+          "name": "Vô Tướng Thần Vực"
+        }
+      ],
+      "normal": [
+        {
+          "id": "hon_nguyen_lan_thu",
+          "realm": 28
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "hon_nguyen_lan_thu",
+          "id": "tmb.monster.material.r28.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "hon_nguyen_lan_thu",
+          "id": "tmb.monster.material.r28.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 7,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Chuẩn bị mục tiêu cuối hành trình"
+    },
+    {
+      "realm": 29,
+      "cultivation": "Hỗn Độn Thần",
+      "body": "Hỗn Độn Thần Thể",
+      "realmXP": 8063200000,
+      "bodyGate": [
+        "H",
+        32,
+        10
+      ],
+      "bodySeal": "an_than_gioi",
+      "regions": [
+        {
+          "id": "hunt_r29",
+          "name": "Hỗn Độn Biên Hoang"
+        }
+      ],
+      "normal": [
+        {
+          "id": "vo_tuong_yeu_long",
+          "realm": 29
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "vo_tuong_yeu_long",
+          "id": "tmb.monster.material.r29.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "vo_tuong_yeu_long",
+          "id": "tmb.monster.material.r29.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": true,
+      "catalogueSpecies": 6,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 54,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Hoàn thành các mục tiêu còn thiếu"
+    },
+    {
+      "realm": 30,
+      "cultivation": "Sáng Thế Chủ",
+      "body": "Sáng Thế Thần Thể",
+      "realmXP": 10240200000,
+      "bodyGate": null,
+      "bodySeal": null,
+      "regions": [
+        {
+          "id": "hunt_r30",
+          "name": "Sáng Thế Thiên Khuyết"
+        }
+      ],
+      "normal": [
+        {
+          "id": "vo_tuong_yeu_long",
+          "realm": 29
+        }
+      ],
+      "explicitR24MaterialDrops": [
+        {
+          "species": "vo_tuong_yeu_long",
+          "id": "tmb.monster.material.r29.essence",
+          "chance": 0.15,
+          "qty": 1
+        },
+        {
+          "species": "vo_tuong_yeu_long",
+          "id": "tmb.monster.material.r29.bone",
+          "chance": 0.35,
+          "qty": 1
+        }
+      ],
+      "localLeaderDefinition": false,
+      "catalogueSpecies": 8,
+      "ordinaryGearDefinitions": 17,
+      "techniqueRequiredRealmDefinitions": 0,
+      "talismanDefinitions": 12,
+      "artifactDefinitions": 11,
+      "status": "R4_PLUS_HOLD_NO_NEW_ACTIVATION",
+      "proposedPlayerObjective": "Tổng kết di sản và tự chọn mục tiêu hậu kỳ"
+    }
+  ],
+  "preparedAt": "78e472c31d298fe074003e5c4e8192bfbbb4f1db"
+}
