@@ -156,6 +156,21 @@ func _run() -> void:
                 push_error("Natural detail capture failed R%02d"%realm)
                 quit(1)
                 return
+        if realm==4 and r04_landscape_only:
+            # Same native viewport and renderer: inspect internal room and passage,
+            # not just the two camera positions around the entrance.
+            for cave_view in [["R04_east_chamber.png",Vector2(140,59)],["R04_inner_passage.png",Vector2(127,100)],["R04_shrine_chamber.png",Vector2(71,115)]]:
+                world.set_pve_camera(cave_view[1],0.55)
+                world.camera.force_update_scroll()
+                world.queue_redraw()
+                for frame in range(3):
+                    await process_frame
+                    await RenderingServer.frame_post_draw
+                var cave_image:=viewport.get_texture().get_image()
+                if cave_image==null or cave_image.save_png(out.path_join(str(cave_view[0])))!=OK:
+                    push_error("R04 native chamber capture failed "+str(cave_view[0]))
+                    quit(1)
+                    return
         if realm==4 and not premium_entries.is_empty():
             receipt=world.pve_world_atlas_receipt()
             if not (receipt["drawn_ids"] as Array).has("R04_H_05") or not (receipt["drawn_ids"] as Array).has("R04_W_05"):

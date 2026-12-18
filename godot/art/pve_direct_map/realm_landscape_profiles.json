@@ -853,7 +853,7 @@
       "map_id": "monster_map_r04_hac_thach_co_dong",
       "route_id": "hunt_r04",
       "name": "Hắc Thạch Cổ Động",
-      "status": "premium_cave_v3_native_pending",
+      "status": "premium_cave_v4_native_pending",
       "pattern": "ravine",
       "tall": [
         "R04_W_01",
@@ -1186,7 +1186,7 @@
           "R04_W_08",
           10,
           16,
-          400,
+          472,
           false
         ],
         [
@@ -1207,21 +1207,21 @@
           "R04_W_04",
           23,
           9,
-          378,
+          446,
           false
         ],
         [
           "R04_W_03",
           33,
           9,
-          279,
+          329,
           true
         ],
         [
           "R04_W_08",
           35,
           14,
-          360,
+          425,
           false
         ],
         [
@@ -1235,7 +1235,7 @@
           "R04_W_02",
           49,
           9,
-          440,
+          519,
           true
         ],
         [
@@ -1361,7 +1361,7 @@
           "R04_W_06",
           7,
           24,
-          360,
+          425,
           false
         ],
         [
@@ -1375,14 +1375,14 @@
           "R04_W_01",
           9,
           36,
-          378,
+          446,
           false
         ],
         [
           "R04_W_02",
           7,
           45,
-          335,
+          395,
           false
         ],
         [
@@ -2462,9 +2462,72 @@
           166,
           435,
           false
+        ],
+        [
+          "R04_W_11",
+          127,
+          96,
+          220,
+          false
+        ],
+        [
+          "R04_W_16",
+          182,
+          128,
+          300,
+          false
+        ],
+        [
+          "R04_W_03",
+          58,
+          180,
+          340,
+          true
+        ],
+        [
+          "R04_W_03",
+          132,
+          180,
+          220,
+          true
+        ],
+        [
+          "R04_W_14",
+          117,
+          69,
+          260,
+          false
+        ],
+        [
+          "R04_W_03",
+          123,
+          152,
+          340,
+          false
+        ],
+        [
+          "R04_W_03",
+          67,
+          158,
+          340,
+          false
+        ],
+        [
+          "R04_W_14",
+          46,
+          118,
+          340,
+          false
+        ],
+        [
+          "R04_W_03",
+          135,
+          12,
+          340,
+          true
         ]
       ],
-      "golden_art_direction": "V3 chamber lighting, selected socket refinements and hanging modules; no physical changes.",
+      "golden_art_direction": "V4 native composition only: 9 local wall connectors and 8 raised rear ridge modules; original ground/atlas, routes, hero anchors and clearance retained; visual review pending.",
       "premium_atlas": "r04_premium_atlas.json"
     },
     {
