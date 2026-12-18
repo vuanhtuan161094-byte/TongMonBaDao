@@ -183,3 +183,6 @@ Bước 1 được coi là **hoàn thành về inventory/authority** khi:
 - CI static audit kiểm được quy tắc trên.
 
 **Bước 1 hoàn thành không có nghĩa mọi binary source đã được phục hồi.** Nó có nghĩa repo biết chính xác cái gì đang có, cái gì thất lạc, cái gì chưa sản xuất và phải làm gì tiếp theo.
+
+## FG10 Trang Bị Golden Sample — exact candidate source (2026-12-18)
+S0 exact repo source availability, **not visual approval**: [manifest](../source_art/uiux/imperial_ui02/fg10_golden/manifest.json), original 1402×1122 PNG (2,452,627 bytes; SHA256 34c4deeb42975cdc23ebee60b0180f2b7c773699b05dfa35a24ae514dd7e9e2c; Git blob 55f48e199995de5fdd9332513ba3a02a21316590), 19 separate editable SVG masters, 20 raster runtime paths (18 unique blobs, 134,708 bytes), with per-asset hashes/alpha/margins. Original ImageGen generation 04b75575-faa8-435b-ab75-4fcd8c064594; 568×472 WebP Q90 aspect crop. No copied proprietary art; preserve current approved Imperial UI02 and actor identities. UI07 progress art source only; no new progress in equipment. Owner visual and exact native/Web evidence OPEN. See existing registry and uiux checkpoint.

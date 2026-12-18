@@ -1,0 +1,827 @@
+{
+  "schema": 1,
+  "scope": "FG10 Trang Bi Golden Sample candidate only",
+  "design": "Imperial UI02 Huyen Ngoc Kim Van",
+  "source_image_generation": "04b75575-faa8-435b-ab75-4fcd8c064594",
+  "source_license_note": "Original generated stage; original vector-authored component masters. No external game artwork. Existing canonical icons and characters reused in runtime, not contained in pack.",
+  "stage_derivative": "center aspect crop 568x472 LANCZOS, WebP Q90 method 6",
+  "assets": [
+    {
+      "id": "stage",
+      "group": "UI01",
+      "filename": "stage.webp",
+      "kind": "background",
+      "size": [
+        568,
+        472
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        568,
+        472
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "sha256": "b55f1410d09867dd332cdd75f369596a9cdd0235435df6a2375eafed1f3f0698",
+      "bytes": 67302,
+      "texture_margins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "content_margins": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "master": "masters/ui01_stage_original.png",
+      "master_sha256": "34c4deeb42975cdc23ebee60b0180f2b7c773699b05dfa35a24ae514dd7e9e2c",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/stage.webp",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/ui01_stage_original.png",
+      "git_blob": "874403a923031dc0660206d7f599265eb83c35f7",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "shell",
+      "group": "UI02",
+      "filename": "shell.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        96
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        95
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "7e493f3e83f5b897277d03b3a741705989da49eee2fbcc57cf6fb78dbe73f019",
+      "bytes": 5007,
+      "texture_margins": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/shell.svg",
+      "master_sha256": "c56233dacf80eab2a5dad16d69220812669ddc3e2e071908122135b0cfad5cbc",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/shell.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/shell.svg",
+      "git_blob": "12c437708062ea64a3ee318515049b5bb43717f8",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "content",
+      "group": "UI02",
+      "filename": "content.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        96
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        95
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e08215851747c334a11f87d60ca87cfbc1a9fbdd65165414adfaefa1dcfc58ba",
+      "bytes": 4749,
+      "texture_margins": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/content.svg",
+      "master_sha256": "cdecb28fcb162a3ddb4da503efa158b20a698aac4c5386dab338cdbf30f2bee2",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/content.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/content.svg",
+      "git_blob": "d354cf59b59d1d9aaa787fb085dcdcb43469caf0",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "portrait_frame",
+      "group": "UI03",
+      "filename": "portrait_frame.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        96
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        95
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "59879a9af084bd36f8d0132dee634571be879cc70c965d4299eccc9b2d7034a8",
+      "bytes": 3642,
+      "texture_margins": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/portrait_frame.svg",
+      "master_sha256": "8aef2c71fe523bc77878776ac718ee4b84d9d47368e5a2df6e35f996dac5d096",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/portrait_frame.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/portrait_frame.svg",
+      "git_blob": "2eeba2ab022951d415047b457c0b93a855c429cb",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "nameplate",
+      "group": "UI03",
+      "filename": "nameplate.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        56
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        55
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "c0f56670972bc5f9a73e8409a369089f5c739e05198c27d595c2ce101f1628f5",
+      "bytes": 3804,
+      "texture_margins": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/nameplate.svg",
+      "master_sha256": "43def3c6fde45bb48be607fc21bc0b7d5ef7264b8bf41d79bdb31965dc666bfe",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/nameplate.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/nameplate.svg",
+      "git_blob": "2babce045367d259caefb6886a4f5cc394dc0e8e",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "roster_normal",
+      "group": "UI04",
+      "filename": "roster_normal.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        56
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        55
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "d68b76671dcfe4e62b8e1e0901f390ef2ebf8469e38a9bb508a0474251baed8f",
+      "bytes": 3909,
+      "texture_margins": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/roster_normal.svg",
+      "master_sha256": "da8eecde0adeb7027b71a5039737fa5f85ef399448bf2252a8f5747bb85f08ab",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/roster_normal.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/roster_normal.svg",
+      "git_blob": "80ad6f591f6c889987a583a2c4dfca31fbf5ae0a",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "roster_selected",
+      "group": "UI04",
+      "filename": "roster_selected.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        56
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        55
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e2197522f10aca43facc9d9410a93f1c5cceaf1f2c5077a0b2f7bea31cf6c332",
+      "bytes": 4012,
+      "texture_margins": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/roster_selected.svg",
+      "master_sha256": "4f112008d916532df5fd778f79fa50e7a7d32c5fd2d6ffbc2daca94aff565bb2",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/roster_selected.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/roster_selected.svg",
+      "git_blob": "edeea3450d4a216c0639dc6851e32cb3ef17e3ba",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "tab_normal",
+      "group": "UI05",
+      "filename": "tab_normal.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        44
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        43
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "0d7475b4a0e90b3a86b851d53f77543a131d5c44212e1d6527dde5b56544ceb9",
+      "bytes": 4027,
+      "texture_margins": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/tab_normal.svg",
+      "master_sha256": "081d27a38aa465406f75bc146607cc754079457dc22bc5b4ec49345b93d11776",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/tab_normal.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/tab_normal.svg",
+      "git_blob": "76f907c75c119973ceb9f169a5a36beb44c4dcf7",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "tab_hover",
+      "group": "UI05",
+      "filename": "tab_hover.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        44
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        43
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e401cea8640f420d32a16a964947c233d2a15e3bb1ccfef77ac354d5507802ea",
+      "bytes": 3689,
+      "texture_margins": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/tab_hover.svg",
+      "master_sha256": "6870b70abec7ff4c8bb155a59b2fa8c7481efae4df6b37735684edc8d1ee068b",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/tab_hover.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/tab_hover.svg",
+      "git_blob": "8df6cc61bfda246ab1015b97f0081eeb4dd1e454",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "tab_selected",
+      "group": "UI05",
+      "filename": "tab_selected.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        44
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        43
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "866ad5eb8ce8709867614fc46995d4722cfee13c955437a090e9cb352f68a549",
+      "bytes": 3965,
+      "texture_margins": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/tab_selected.svg",
+      "master_sha256": "5c278f51353170dc0b9235f435b43971f908729a2bdd67f398b361b337d5571d",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/tab_selected.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/tab_selected.svg",
+      "git_blob": "e0775cac929762a0db78f591029df93de2f54bd7",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "tab_pressed",
+      "group": "UI05",
+      "filename": "tab_pressed.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        44
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        43
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "e401cea8640f420d32a16a964947c233d2a15e3bb1ccfef77ac354d5507802ea",
+      "bytes": 3689,
+      "texture_margins": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/tab_pressed.svg",
+      "master_sha256": "6870b70abec7ff4c8bb155a59b2fa8c7481efae4df6b37735684edc8d1ee068b",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/tab_pressed.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/tab_pressed.svg",
+      "git_blob": "8df6cc61bfda246ab1015b97f0081eeb4dd1e454",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "tab_disabled",
+      "group": "UI05",
+      "filename": "tab_disabled.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        44
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        43
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "3f516feb4e972497cb5d67b9b8e98a3c5e88e49202ae29a67485f23f288ef5ee",
+      "bytes": 3661,
+      "texture_margins": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/tab_disabled.svg",
+      "master_sha256": "514dce64f3591405d602afefae629d2fdaf27d07172d109c4f67567942946822",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/tab_disabled.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/tab_disabled.svg",
+      "git_blob": "083e1d3cab40d2e9a5d0adb7e11923041390bd7e",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "tab_focus",
+      "group": "UI05",
+      "filename": "tab_focus.png",
+      "kind": "nine_slice",
+      "size": [
+        96,
+        44
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        95,
+        43
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "866ad5eb8ce8709867614fc46995d4722cfee13c955437a090e9cb352f68a549",
+      "bytes": 3965,
+      "texture_margins": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/tab_focus.svg",
+      "master_sha256": "5c278f51353170dc0b9235f435b43971f908729a2bdd67f398b361b337d5571d",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/tab_focus.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/tab_focus.svg",
+      "git_blob": "e0775cac929762a0db78f591029df93de2f54bd7",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "slot_empty",
+      "group": "UI06",
+      "filename": "slot_empty.png",
+      "kind": "nine_slice",
+      "size": [
+        80,
+        80
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        79,
+        79
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "f471aaa0e791686f408076e58e02233695dfc78664d9c97a9fb4824e924eaa47",
+      "bytes": 4437,
+      "texture_margins": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/slot_empty.svg",
+      "master_sha256": "0eb942aa7f38df5ef5d56264c32c22a189a0b29098a5b2f337437d98b202fb5d",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/slot_empty.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/slot_empty.svg",
+      "git_blob": "519e7f7e56d3d2644b9dbf1e4ca8f62f6d1afdbc",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "slot_occupied",
+      "group": "UI06",
+      "filename": "slot_occupied.png",
+      "kind": "nine_slice",
+      "size": [
+        80,
+        80
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        79,
+        79
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "90c5c58c8ec70502ea08ad4827279d8445e4cf738df108da85cc74db0ba3e695",
+      "bytes": 4221,
+      "texture_margins": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/slot_occupied.svg",
+      "master_sha256": "c859dd730ec34e309d7bb9ded8a3f6593e8e59c977764fee69cf88d85f98dbcb",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/slot_occupied.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/slot_occupied.svg",
+      "git_blob": "f5461022daf7daccc28de39f6094b7f9d6628b77",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "slot_selected",
+      "group": "UI06",
+      "filename": "slot_selected.png",
+      "kind": "nine_slice",
+      "size": [
+        80,
+        80
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        79,
+        79
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "46c4fe7a1a656ba2310b239bf5dcfe4068ea18ca7a514047bd08cf57de402e37",
+      "bytes": 4655,
+      "texture_margins": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/slot_selected.svg",
+      "master_sha256": "2b854fd01c6a06ae6aea396ba33fba1489b5f6c26b9f7c0dee7e15bc4858c7bf",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/slot_selected.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/slot_selected.svg",
+      "git_blob": "636fa00cd5ed3115204aee50a17a88dc9a285a3c",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "slot_locked",
+      "group": "UI06",
+      "filename": "slot_locked.png",
+      "kind": "nine_slice",
+      "size": [
+        80,
+        80
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        79,
+        79
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "c8868e4b771feb7d7e74ed7a697e80e05bb71bb4f1311283e63538391c9bf50f",
+      "bytes": 4249,
+      "texture_margins": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "content_margins": [
+        7,
+        5,
+        7,
+        5
+      ],
+      "master": "masters/slot_locked.svg",
+      "master_sha256": "e16b1fd1483d91f6220a1f3883c859c286b72319e9edd66fc098bff0cabf7ea2",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/slot_locked.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/slot_locked.svg",
+      "git_blob": "a1de07d117327d543731a53ad28c1a074985b55b",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "ornament",
+      "group": "UI08",
+      "filename": "ornament.png",
+      "kind": "ornament",
+      "size": [
+        160,
+        24
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        156,
+        20
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "cf240b739f4e834ec684e4f762782ed1f8ef953e71363a0926cb0a80fd97127a",
+      "bytes": 926,
+      "texture_margins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "content_margins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "master": "masters/ornament.svg",
+      "master_sha256": "c275b22d960e6cd4d1d098a03dc4d214873dc6f6c84aeb90056ac08fb4038a86",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/ornament.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/ornament.svg",
+      "git_blob": "392a2b54d64fb0a837ea3f0183d31fb0b982022f",
+      "status": "runtime_pending"
+    },
+    {
+      "id": "progress_track",
+      "group": "UI07",
+      "filename": "progress_track.png",
+      "kind": "progress",
+      "size": [
+        80,
+        16
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        79,
+        15
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "670d69ed2108091ad416f2ca7152dab8e5d590acfd2e7358294b9bb6f4f13eb5",
+      "bytes": 576,
+      "texture_margins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "content_margins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "master": "masters/progress_track.svg",
+      "master_sha256": "ad173a27be3e3ad54dcd98a4bd038116d44afb7977bb23581e5ea50845c7ec07",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/progress_track.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/progress_track.svg",
+      "git_blob": "ff3d9d605cdaa644c9b7c8899aa08f1830f15668",
+      "status": "source_only"
+    },
+    {
+      "id": "progress_fill",
+      "group": "UI07",
+      "filename": "progress_fill.png",
+      "kind": "progress",
+      "size": [
+        80,
+        16
+      ],
+      "alpha_bbox": [
+        1,
+        4,
+        79,
+        12
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "sha256": "f4928f286939edb34406594a04e7e4a4d5a5d73e8ce734c08d5eae972d43f34e",
+      "bytes": 223,
+      "texture_margins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "content_margins": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "master": "masters/progress_fill.svg",
+      "master_sha256": "627a1f23b1d4226718d1e54d730a4dae12571b92c9bcd1d652402303a62ff6a3",
+      "runtime_path": "godot/art/uiux/imperial_ui02/fg10_golden/progress_fill.png",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/masters/progress_fill.svg",
+      "git_blob": "98ba7ed4b43688e3a01ca0c85d84fb31fe3b792d",
+      "status": "source_only"
+    }
+  ],
+  "repo_scope": "FG10 Trang Bi candidate only",
+  "runtime_status": "runtime_pending",
+  "original_stage": {
+    "path": "source_art/uiux/imperial_ui02/fg10_golden/masters/ui01_stage_original.png",
+    "sha256": "34c4deeb42975cdc23ebee60b0180f2b7c773699b05dfa35a24ae514dd7e9e2c",
+    "bytes": 2452627,
+    "git_blob": "55f48e199995de5fdd9332513ba3a02a21316590"
+  },
+  "runtime_bytes": 134708,
+  "asset_count": 20,
+  "unique_runtime_blobs": 18,
+  "bindings": {
+    "active": "Trang bị only",
+    "staged": "UI07 progress track/fill not bound to equipment view; no new progress data",
+    "shared_states": "hover/pressed source bytes equal, pressed darkened by skin; selected/focus source bytes equal, focus draws border only",
+    "existing": "ASChar portraits, VIS02 quality overlays, 11 canonical gear atlas glyphs, original commands"
+  }
+}

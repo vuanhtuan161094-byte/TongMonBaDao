@@ -420,6 +420,42 @@
         "tools/windows/preview/Preview-P3-2-Live-Modular-Map.cmd"
       ],
       "runtime_evidence": "Real Windows Godot 4.7.2 on 2026-10-04: [8/8] p3_2_live_modular_map_test.gd printed P3.2 LIVE MODULAR FEMALE MAP INTEGRATION TEST PASS; wrapper printed P3.2 LIVE MODULAR FEMALE MAP INTEGRATION FAST CHECK: PASS and FEMALE STAGE A + SHARED MOTION FAST CHECK: PASS."
+    },
+    {
+      "id": "ui.skin.fg10_golden_trang_bi",
+      "category": "ui_skin",
+      "display_name": "FG10 Trang Bị — Imperial UI02 Golden Sample candidate",
+      "authority_doc": "docs/P3_UI_SKIN_AND_ICONOGRAPHY.md",
+      "design_status": "planned",
+      "source_status": "repo_source",
+      "source_evidence_class": "S0",
+      "source_path": "source_art/uiux/imperial_ui02/fg10_golden/manifest.json",
+      "visual_status": "pending",
+      "runtime_status": "runtime_pending",
+      "runtime_management": "repo_source",
+      "runtime_paths": [
+        "godot/src/presentation/uiux/fg10_golden_profile_skin.gd",
+        "godot/src/presentation/art05_onegame_cinematic_ui.gd",
+        "godot/art/uiux/imperial_ui02/fg10_golden/stage.webp",
+        "godot/art/uiux/imperial_ui02/fg10_golden/shell.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/content.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/portrait_frame.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/nameplate.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/roster_normal.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/roster_selected.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/tab_normal.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/tab_hover.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/tab_selected.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/tab_pressed.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/tab_disabled.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/tab_focus.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/slot_empty.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/slot_occupied.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/slot_selected.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/slot_locked.png",
+        "godot/art/uiux/imperial_ui02/fg10_golden/ornament.png"
+      ],
+      "recovery_action": "Exact source stage PNG, 19 SVG masters and 20 raster derivatives preserved by manifest SHA256; candidate only, owner and native/Web gate pending."
     }
   ]
 }

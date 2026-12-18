@@ -3,6 +3,7 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## Pure presentation. Real BuildingSystem/Warehouse/Save/UI buttons are inherited unchanged.
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
 const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
+const FG10_GOLDEN = preload("res://src/presentation/uiux/fg10_golden_profile_skin.gd")
 const PREMIUM_MINE_PILOT = preload("res://src/presentation/uiux/premium_mine_pilot_v2.gd")
 const FORGE_ROOM = preload("res://src/presentation/uiux/forge_living_room_v1.gd")
 const MINING_ROOM = preload("res://src/presentation/uiux/mining_living_room_v1.gd")
@@ -3221,6 +3222,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         VIS_EQUIPMENT.apply_profile(panel, state.disciples[disciple_id] as DiscipleState, state)
     _r2_profile_skin(panel,tab_name)
     _fg09_profile_finish(panel,tab_name,state.disciples[disciple_id] as DiscipleState)
+    if tab_name == "Trang bị":
+        FG10_GOLDEN.apply_profile(panel,portrait,_disciple_profile_tab_label(tab_name))
     _art05_reveal_popup(panel)
 
 func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_origin: bool = false, feedback_message: String = "") -> void:
@@ -4092,6 +4095,7 @@ func _fg09_equipment_grid(manager: VBoxContainer,scroll: ScrollContainer,actor: 
         var edge := Color("48685a") if equipped.is_empty() else _fg10_gear_color(grade)
         button.set_meta("fg09_edge",edge)
         button.set_meta("fg10_equipped",not equipped.is_empty())
+        button.set_meta("fg10_locked",locked)
         var enhancement := int(equipped.get("r24_enhancement",0))
         var display_state := "Trống" if equipped.is_empty() else ("+%d"%enhancement if bool(equipped.get("r24_earned",false)) else "Đã mặc")
         if locked:
@@ -4111,7 +4115,7 @@ func _fg09_equipment_grid(manager: VBoxContainer,scroll: ScrollContainer,actor: 
         button.expand_icon = true
         button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
         button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-        button.add_theme_constant_override("icon_max_width",26)
+        button.add_theme_constant_override("icon_max_width",29)
         button.add_theme_constant_override("h_separation",1)
         button.pressed.connect(Callable(self,"_fg09_select_gear_slot").bind(manager,slot_key))
         grid.add_child(button)
@@ -4160,25 +4164,7 @@ func _fg09_select_gear_slot(manager: VBoxContainer,slot_key: String) -> void:
         var selected := str(button.get_meta("fg09_slot","")) == slot_key
         var equipped := bool(button.get_meta("fg10_equipped",false))
         var edge: Color = button.get_meta("fg09_edge",FG_MUTE)
-        var base := Color("25463c") if equipped else Color("122e2c")
-        var normal := _fg09_surface(Color("3f5140") if selected else base,FG_GOLD if selected else edge)
-        normal.set_border_width_all(2 if selected else 1)
-        normal.content_margin_left = 3
-        normal.content_margin_right = 3
-        normal.content_margin_top = 2
-        normal.content_margin_bottom = 2
-        var hover := normal.duplicate() as StyleBoxFlat
-        hover.bg_color = base.lightened(0.14)
-        hover.border_color = FG_GOLD
-        var selected_art: StyleBoxTexture = _fg10_selected_slot_art() if selected else null
-        if selected_art != null:
-            button.add_theme_stylebox_override("normal",selected_art)
-            button.add_theme_stylebox_override("hover",selected_art)
-            button.add_theme_stylebox_override("pressed",selected_art)
-        else:
-            button.add_theme_stylebox_override("normal",normal)
-            button.add_theme_stylebox_override("hover",hover)
-            button.add_theme_stylebox_override("pressed",hover)
+        FG10_GOLDEN.apply_gear_slot(button,selected,equipped,bool(button.get_meta("fg10_locked",false)),edge)
         button.add_theme_color_override("font_color",FG_GOLD if selected else (FG_WHITE if equipped else FG_MUTE))
         button.add_theme_color_override("font_hover_color",FG_WHITE)
         button.add_theme_color_override("font_pressed_color",FG_GOLD)
