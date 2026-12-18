@@ -1,0 +1,37 @@
+# TSS02 · 22 nguồn cơ chế
+
+Đọc theo từng tình huống chiến đấu. Cột quan sát ghi nhận mẫu ở trang liên kết, gồm cả wiki, bản thử và ghi chú phiên bản lịch sử. Không suy rộng thành cân bằng hiện hành. Hai cột cuối là suy luận thiết kế cho Tông Môn Bá Đạo. Mã R giữ số truy xuất nên có khoảng trống.
+
+|Mã|Nguồn|Quan sát|Ứng dụng đề xuất|Rủi ro và cách thử|
+|---|---|---|---|---|
+|R0|[League of Legends · Fiora](https://www.leagueoflegends.com/en-us/champions/fiora/)|Đánh điểm yếu để nhận hồi phục và cơ động|Song Đao chuyển từ tìm điểm yếu sang đổi sườn giữa hai lượt|Chống lặp khi mục tiêu xoay tại chỗ. So góc tương đối tại hai tiếp xúc, không tính rung sprite|
+|R1|[Final Fantasy XIV · Astrologian](https://na.finalfantasyxiv.com/jobguide/astrologian/)|Earthly Star cho phép nổ sớm hoặc chờ mạnh lên|Trận Tu so giá trị còn giữ được trong miền với xác suất bầy rời vùng|Bầy rời trước khi chín phải đóng sớm, không vừa nổ vừa giữ mắt|
+|R2|[Diablo III · Exploding Palm](https://eu.diablo3.blizzard.com/en-gb/class/monk/active/exploding-palm)|Địch chết khi còn vết thương gây nổ xung quanh|Độc Tu truyền mầm từ cái chết thật thay vì nhân vụ nổ|Hai hiệu ứng xử lý cùng xác chỉ ghi một sự kiện chết, mầm không sinh mầm|
+|R3|[Guild Wars 2 · wiki](https://wiki.guildwars2.com/wiki/Projectile_finisher)|Đạn gặp trường có thể nhận hiệu ứng phối hợp|Cung Tu mang một hiệu ứng hợp lệ qua Trận Tu|Đi xuyên hai vùng cạnh tranh phải có thứ tự ưu tiên, không nhân số lượt|
+|R4|[Path of Exile · wiki](https://www.poewiki.net/wiki/Return)|Lượt về có điều kiện va chạm riêng và giới hạn quay về|Đối chứng F08, mỗi đường có sổ tiếp xúc riêng, giữ nguyên thẻ R2|Không dùng logic này cấp lượt về cho mọi mũi tên|
+|R5|[Dota 2 · bản 6.81](https://www.dota2.com/springcleaning2014/)|Borrowed Time từng chuyển một phần tổn thương đồng đội về người đỡ|Hộ Mệnh Chú chia khoản gốc theo sức chịu an toàn|Chuyển ngược vô hạn nếu coi phần chuyển là đòn mới, dùng một nguồn duy nhất|
+|R6|[Overwatch · Genji](https://overwatch.blizzard.com/en-gb/heroes/genji/)|Đổi hướng đạn đang tới trong cửa sổ đỡ|Hồi Phong ưu tiên làm lệch hướng thay vì nhân sát thương trả lại|Phân biệt đạn có thể đổi hướng với chùm liên tục và đòn đã giải quyết|
+|R7|[Warframe · cập nhật Mag 18.13](https://forums.warframe.com/topic/652752-update-18130-tennogen-passives-reworks%C2%A0/)|Trường hấp thụ vật phóng để nuôi sát thương tiếp diễn|Chưởng Tu thu động lượng vào một sổ thay vì tạo thêm đạn|Không ghi vào sổ nếu phát bắn đã bị hủy, không hấp thụ lại chính phần xả|
+|R8|[Heroes of the Storm · Abathur](https://heroes-site-production-eks-prod-use1-01.heroesofthestorm.blizzard.com/en-us/heroes/abathur/)|Ký sinh lên sinh thể cho phép điều khiển nó|Triệu Hoán đổi quyền điều khiển thay vì nhân lượt|Sau hợp nhất, loại lệnh tự hành chưa cam kết của thực thể đã thu|
+|R10|[Elden Ring · hướng dẫn nhập môn](https://en.bandainamcoent.eu/elden-ring/news/elden-ring-early-game-tips)|Phản công sau thủ là một kỹ thuật riêng|Kim Cang đổi phần chặn thật thành cơ hội phản kích|Thử đỡ hụt và né hoàn toàn, cả hai không tích phần chặn|
+|R11|[Lost Ark · Guardian Raid](https://www.playlostark.com/en-us/game/guide/guardian-raid-guide)|Phản công và kiểm tra phá thế là hai yêu cầu riêng|Trảm Phách tách cửa ngắt với tiến độ phá thế Boss|Đòn đúng thời điểm nhưng sai hướng không nhận quyền ngắt, không tự choáng Boss|
+|R12|[Diablo IV · ghi chú PTR Rogue](https://news.blizzard.com/en-gb/article/24292852/the-3-2-0-ptr-what-you-need-to-know)|Có hiệu ứng chỉ hưởng thưởng khi sử dụng điểm liên kích|Song Đao tiêu nhịp theo lượt gốc thay cho số vệt chém|Một lần ra chiêu nhiều nhát không tự hoàn vốn cả chuỗi|
+|R13|[World of Warcraft · Brewmaster](https://worldofwarcraft.blizzard.com/en-gb/news/24244455)|Kéo dài Stagger giúp phân bổ sát thương dần|Kim Cang đưa một phần sang nợ, cân nhắc giải nợ hay tích kình|Kéo dài thời hạn không xóa tổng nợ, cấm ghi nợ chồng trên đợt trả|
+|R15|[Magic The Gathering · Kicker](https://magic.wizards.com/en/news/feature/modern-horizons-3-mechanics)|Trả thêm chi phí để nhận hiệu quả tùy chọn|Đao Tu trả thêm thế để đổi hình học nhát chém|AI phải so lợi ích với quyền thủ mất đi, không tiêu sau khi đã biết kết quả|
+|R17|[Terraria · wiki](https://terraria.wiki.gg/wiki/Sentry)|Trụ tự tấn công trong tầm|Khôi lỗi có trạng thái neo độc lập với linh thú di động|Ra khỏi tầm khiến trụ mất góc, chuyển neo cần thời gian|
+|R18|[Pokémon · Synchronize](https://www.pokemon.com/us/pokedex/0151)|Truyền một số trạng thái về kẻ gây ra|Chú Tu phản một dị trạng được chỉ định|Hai bên cùng có phản chú vẫn dừng sau một phản ứng|
+|R19|[Baldur’s Gate 3 · wiki](https://old.bg3.wiki/wiki/Concentration)|Nhận sát thương có thể làm đứt tập trung|Trấn Hồn đánh đổi thời gian duy trì với vị trí an toàn|Không sao chép cơ chế xúc xắc, thử ngắt ngay trước nhịp cuối|
+|R21|[VALORANT · Nanoswarm](https://wiki.playvalorant.com/en-us/Nanoswarm)|Đặt vật mang trước rồi kích vùng sát thương|Hỏa Phù tách thời điểm viết và đốt|Hai yêu cầu kích cùng lúc không được dùng một lá hai lần|
+|R23|[Dead by Daylight · The Plague](https://deadbydaylight.com/game/characters/the-plague/)|Tẩy nhiễm tại nguồn nước làm thay đổi tài nguyên bên đối lập|Dược Độc tận dụng hành động giải thành liều cứu trợ|Không tạo tài nguyên từ tự gieo tự giải liên tục|
+|R25|[Kiếm Thế · Tuyệt Kỹ Trấn Phái](https://kiemthe.zing.vn/su-kien/phien-ban-moi-tuyet-ky-tran-phai-495/ky-nang-tran-phai.html)|Một số kỹ năng kết hợp hiệu ứng hệ với đòn con và thay đổi tốc độ|Tách đòn gốc, đòn con, dị trạng để giữ vai trò môn phái|Đòn con không tái tạo điều kiện đòn gốc. Kiểm tra giới hạn tốc đánh|
+|R27|[Quỷ Cốc Bát Hoang · BWIKI](https://wiki.biligame.com/ggbh/%E5%8A%9F%E6%B3%95)|Võ kỹ có thể tích chảy máu, có dạng nhập thân thay bộ chiêu|Huyết Nguyệt dùng vết riêng, Kiếm Linh hợp nhất đổi quyền hành động|Chỉ tiêu dấu do chính người dùng tạo, hết nhập thân trả đúng tư thế|
+|R28|[Genshin Impact · bản 3.2](https://genshin.hoyoverse.com/m/en/news/detail/25356)|Phản ứng trên kẻ mang dấu hoặc sát thương hạt có thể gọi đòn theo dấu|Phù Tu chỉ cho phép các cặp nét đã định nghĩa|Không bật mạng phản ứng Ngũ Hành toàn cục. Thử cặp không có công thức|
+
+## Chọn giữa các nguyên lý cạnh tranh
+
+- **R1 và R21** cùng tách đặt khỏi kích. Trận Tu đặt vào không gian và được lợi khi giữ địa bàn. Phù Tu tiêu một vật mang theo thứ tự nét, có thể rời chỗ. Nếu cả hai chỉ còn hẹn giờ nổ thì bỏ biến thể trùng.
+- **R2, R23 và R27** cho ba thời điểm thu lợi khác nhau gồm chết, tẩy và chủ động rút vết. Bầy quái yếu ưu tiên chết, đấu kéo dài ưu tiên nuôi, đối thủ có tẩy khiến rút sớm có giá trị. Phải giữ cơ hội tẩy thành công của đối phương.
+- **R5, R10 và R13** phân biệt ai chịu, khi nào chịu và làm gì sau khi chịu. Khi cùng áp dụng, chốt phần gốc đủ điều kiện trước, phân bổ một lần, ghi nợ trên phần người nhận còn chịu, phản chỉ xét phần thực chặn. Không cộng hai lần giá trị phòng thủ.
+- **R3, R4, R6 và R7** yêu cầu phân quyền vật phóng. Một lần chạm chỉ có một kết quả cuối giữa hủy, đổi hướng, hấp thu hoặc tiếp tục. Hiệu ứng vùng gắn vào đạn trước tiếp xúc nếu thẻ cho phép. Quy tắc riêng đã duyệt luôn ưu tiên.
+- **R8 và R17** tách điều khiển và hiện diện. Linh thú tự bám, hộ pháp neo, linh kiếm hợp nhất. Đánh giá ba lựa chọn trên cùng trận Boss dịch chuyển và trận giữ cửa. Nếu trụ theo kịp thú mà vẫn chắn tốt hơn thì chi phí đổi neo quá thấp.
+- **R11, R12 và R15** cho ba lý do giữ tài nguyên khác nhau gồm chờ cửa sổ, nối chuỗi và mua biến thể. So với AI dùng ngay khi hồi. Nếu luôn có cùng lựa chọn thì bỏ bước chờ thừa.
