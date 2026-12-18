@@ -1,0 +1,154 @@
+{
+  "schema": "tmb-pinned-artifacts-v1",
+  "repository": "vuanhtuan161094-byte/TongMonBaDao",
+  "baseline": "20854213a84e0bf4f5aa90e116b64f9ea38a2fde",
+  "artifacts": {
+    "15999731282": {
+      "run_id": 47676755338,
+      "name": "earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1",
+      "source_sha": "1e499a336d31d596ccc89dfa4a634480e2aca955",
+      "bytes": 1177326,
+      "sha256": "9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7"
+    },
+    "16027784396": {
+      "run_id": 47746271840,
+      "name": "imperial-native-plan-87e1612aa31574a656bcba59d562e2e425ec36a4",
+      "source_sha": "87e1612aa31574a656bcba59d562e2e425ec36a4",
+      "bytes": 54102815,
+      "sha256": "3e0147c196445a84aa9bded7ae52cf391d9203e6daa45d14ebc20ec91323bdf9"
+    },
+    "16029696642": {
+      "run_id": 47749430770,
+      "name": "imperial-ci267-isometric-0dc95641b584748d46fed97fc3ce1fafe655b3c0",
+      "source_sha": "0dc95641b584748d46fed97fc3ce1fafe655b3c0",
+      "bytes": 13997197,
+      "sha256": "ac2c08c3aefe2d2a2f57eb964a55ecf4229c757a0a1bbb582c42ed6330f522d9"
+    },
+    "16034958930": {
+      "run_id": 47763750605,
+      "name": "imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b",
+      "source_sha": "296eea0a752d82dde0f325ae8e18e6011ca8114b",
+      "bytes": 72168954,
+      "sha256": "1fffc915c9cddd455be43610bb336c8aa725192a8794f6606f71b8e2d9b9040e"
+    },
+    "16037857681": {
+      "run_id": 47769976771,
+      "name": "imperial-workers-b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b",
+      "source_sha": "b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b",
+      "bytes": 91842841,
+      "sha256": "a157c11ef56d4ed899514f14bb67d8644f5fc3d20158f01b3a679923d0eec050"
+    },
+    "16045176946": {
+      "run_id": 47784733352,
+      "name": "map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76",
+      "source_sha": "f52123b6ca9313260bf5c389b9694a7c13b88c76",
+      "bytes": 1120268,
+      "sha256": "1ac478774ce7c73b8e716e68a8ef21a4374b88978a5c02a3fa88f5807f9f71c1"
+    },
+    "16043614847": {
+      "run_id": 47784733352,
+      "name": "map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76",
+      "source_sha": "f52123b6ca9313260bf5c389b9694a7c13b88c76",
+      "bytes": 15335124,
+      "sha256": "680c3a868480a234984566e7e6a158bc15d4807f5239674f7ccaa1a439148168"
+    },
+    "16046799898": {
+      "run_id": 47791142987,
+      "name": "map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc",
+      "source_sha": "2c750f2957bdd20327082b521d1e088eaa4b24fc",
+      "bytes": 41468849,
+      "sha256": "dc96fa806de0897539722c041ea7e95be01e4e6a9ddeaf0a0aec2dda4bd2f414"
+    },
+    "16080549972": {
+      "run_id": 47868804332,
+      "name": "one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f",
+      "source_sha": "429b9154b6b0fa614bebe92fc7048083ac57bc7f",
+      "bytes": 359224,
+      "sha256": "71a28edab15c320a06f54701c801f75f487a50e199e71bf5d5a81dde11d7626f"
+    },
+    "16501936214": {
+      "run_id": 48747201240,
+      "name": "imperial-field-v9-blender-bef59f98f94ad8cea1c3f61fbb8c9ab702df56f0",
+      "source_sha": "bef59f98f94ad8cea1c3f61fbb8c9ab702df56f0",
+      "bytes": 23573138,
+      "sha256": "05df5859b3db1c195392ab2b6baf63f7205385a63b3cb91ce6dd1b30353a65ae"
+    },
+    "16599864811": {
+      "run_id": 48935081754,
+      "name": "map01-environment-r1-bfdcc8e16977eeb547517331db627a288c7a75be",
+      "source_sha": "bfdcc8e16977eeb547517331db627a288c7a75be",
+      "bytes": 19030766,
+      "sha256": "5e47aedbdbac1dc3863d1910eb893deccc4881472f802ae22c4389305ca6e4b3"
+    },
+    "16603499414": {
+      "run_id": 48945076741,
+      "name": "imperial-vegetation-r1-a6ad1b7df8ae747a1d9de787e42dbe57af99d505",
+      "source_sha": "a6ad1b7df8ae747a1d9de787e42dbe57af99d505",
+      "bytes": 75208015,
+      "sha256": "e2fbe1c5408cc5c27cd2cd4bbc06ce0dd962713ad1eff9695b1847b02eeae4be"
+    },
+    "16606642992": {
+      "run_id": 48948522907,
+      "name": "imperial-vegetation-coverage-29addd80968ab55a47eaba3417908820f6fbeeae",
+      "source_sha": "29addd80968ab55a47eaba3417908820f6fbeeae",
+      "bytes": 109848041,
+      "sha256": "be67e67d39767c63c636c79580ca2bae8ce842a3cee070b6fae90b4c8e1e6410"
+    },
+    "16709779010": {
+      "run_id": 49195408591,
+      "name": "imperial-mining-architecture-b025b203fa54443cb6e65f15282e78d8f12aac08",
+      "source_sha": "b025b203fa54443cb6e65f15282e78d8f12aac08",
+      "bytes": 13271745,
+      "sha256": "8677bbec679b312e44b42f35efdb586c91a97b47971c6b05ba2f8caefcdccd12"
+    },
+    "16712042623": {
+      "run_id": 49199738549,
+      "name": "imperial-mining-architecture-2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4",
+      "source_sha": "2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4",
+      "bytes": 13252720,
+      "sha256": "68f895d0ab4e8cfd9b8ea01a6622e674f9a334a40b47ca15d69f578282d84ceb"
+    },
+    "16729093547": {
+      "run_id": 49240049458,
+      "name": "forge-b2-physical-source-0bfbc91fea58a72e380340f5cd2ee108f82a1ac0",
+      "source_sha": "0bfbc91fea58a72e380340f5cd2ee108f82a1ac0",
+      "bytes": 45594518,
+      "sha256": "b962288633372625f45198ea7ce159eb94de3e6db6c2a5c45234ee1036de06fb"
+    },
+    "16781970131": {
+      "run_id": 49333604402,
+      "name": "uwl-blender-r1",
+      "source_sha": "71a7fdf9814489ff1ef380e6c579ea66025f5511",
+      "bytes": 3086974,
+      "sha256": "9234f2569ebf508ef61325aa5b0085c1d8c26b86956cf50ef3a031f1c4db86c6"
+    },
+    "16969199420": {
+      "run_id": 49733625320,
+      "name": "onegame-pve-movie-01b85e29577bd81382ec0b74dd0cd834fbadac85",
+      "source_sha": "01b85e29577bd81382ec0b74dd0cd834fbadac85",
+      "bytes": 62686572,
+      "sha256": "3fccb19a0cd3b808e226f7f3028faec144f13363f8aaa75d02c7ddf2544a40e3"
+    },
+    "16922530298": {
+      "run_id": 49627246724,
+      "name": "pxt07-AG02-editable-source",
+      "source_sha": "e4d655e30e6bc23c6dd6c96eb380b943bd3df0ce",
+      "bytes": 60908474,
+      "sha256": "198b592a555dc9efd3bf63f600e42d4af6336158056fbe156fbc32659c83cd70"
+    },
+    "16921312547": {
+      "run_id": 49627246724,
+      "name": "pxt07-AG03-editable-source",
+      "source_sha": "e4d655e30e6bc23c6dd6c96eb380b943bd3df0ce",
+      "bytes": 62822732,
+      "sha256": "de2a6467d85f0081e3aebdde04fa2af3de8c218408ddfba378ef07c635b5e8fc"
+    },
+    "16921684371": {
+      "run_id": 49627246724,
+      "name": "pxt07-AG05-editable-source",
+      "source_sha": "e4d655e30e6bc23c6dd6c96eb380b943bd3df0ce",
+      "bytes": 59455710,
+      "sha256": "2b06429fcb59e83080b5a911a30966e008ff00111a69b97eba3900030326add9"
+    }
+  }
+}
