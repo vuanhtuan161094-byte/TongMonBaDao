@@ -189,3 +189,6 @@ Owner selects grouped source atlases, reuse existing textures, independent edita
 
 ### 2026-12-16 — E01 ENERGY MASTER R2
 Owner selects A from 18849499: correct atlas defects, six independent multilayer energy modules using actual Blender and isolated Effekseer/Godot, video before skill assembly. [Source](../../source_art/vfx/sword_bc01_art_production/modular_r2/e01_r2/README.md). 42 technical alpha candidates / 22 held, six E01 graph candidates; native run requested, G3 and owner review pending. Original masters, F01 freeze, gameplay/Save/VFX HOLD and all effective LOCKs remain unchanged; no merge.
+
+## Living Sect — owner design approval (2026-12-18 ICT)
+[Exact instruction and approved selections](../design/TMB_LIVING_SECT_GAMEPLAY_DEPTH_PROPOSAL.md#12-owner-approval--18-dec-2026-ict). Owner approved LS-01–04=B, LS-05A=O-B, LS-05B=P-A, LS-05C=P1a design against b884546b. OWNER_APPROVED_DESIGN_ONLY / IMPLEMENTATION_NOT_AUTHORIZED. P-B/P-C and all implementation remain separately gated; no changes to existing D16/EQ01–08/+25, ECONOMY FREEZE, Save, Combat RESET, Q queue, earned pause or R4+ HOLD. This records design only, not a new economic LOCK or gameplay acceptance.
