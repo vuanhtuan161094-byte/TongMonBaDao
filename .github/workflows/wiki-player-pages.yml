@@ -15,6 +15,12 @@ on:
       map01_art_closure:
         type: boolean
         default: false
+      h08_candidate:
+        type: boolean
+        default: false
+    secrets:
+      TMB_ARCHIVE_DRIVE_AUTH:
+        required: false
 
 permissions:
   contents: read
@@ -189,12 +195,33 @@ jobs:
           path: ${{ runner.temp }}/ci278-workers
 
       - name: Read-only exact CI252 earned Save for source binding
+        if: ${{ !inputs.h08_candidate }}
         uses: actions/download-artifact@v4
         with:
           name: earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1
           run-id: 47676755338
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/ci252-earned
+
+      - name: H08 exact CI252 restore on actual runner
+        if: ${{ inputs.h08_candidate && !inputs.publish }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/one-game-export-proof"
+          mkdir -p "$proof"
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 15999731282 --destination "$RUNNER_TEMP/ci252-earned" | tee "$proof/h08-restore-github.log"
+          SAVE="$RUNNER_TEMP/ci252-earned/qa_r24_earned_late_game_one_save.json"
+          echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
+          if [[ -n "${TMB_ARCHIVE_DRIVE_AUTH:-}" ]]; then
+            GH_TOKEN= python3 tools/qa/restore_pinned_artifact.py --artifact-id 15999731282 --destination "$RUNNER_TEMP/ci252-drive-probe" | tee "$proof/h08-restore-drive.log"
+            cmp "$SAVE" "$RUNNER_TEMP/ci252-drive-probe/qa_r24_earned_late_game_one_save.json"
+          else
+            printf '%s\n' 'PRIVATE_DRIVE_RUNNER_AUTH_NOT_CONFIGURED' | tee "$proof/h08-restore-drive.log"
+          fi
 
       - name: Verify immutable CI272 R1 source
         uses: actions/download-artifact@v4
@@ -395,6 +422,16 @@ jobs:
           test -s _site/play/index.js
           test -s _site/play/index.wasm
           test -s _site/play/index.pck
+          # H08: one export, compare the same input; no candidate on public release.
+          if [[ "${{ inputs.h08_candidate && !inputs.publish }}" == "true" ]]; then
+            PROOF="$RUNNER_TEMP/one-game-export-proof"
+            python3 tools/ui/web_payload.py _site/play/index.pck | tee "$PROOF/h08-pck-baseline.json"
+            sha256sum _site/play/index.pck | tee "$PROOF/h08-pck-baseline.sha256"
+            python3 tools/ui/web_payload.py _site/play/index.pck --candidate "$RUNNER_TEMP/h08-index-candidate.pck" | tee "$PROOF/h08-pck-comparison.json"
+            mv _site/play/index.pck "$RUNNER_TEMP/h08-index-original.pck"
+            mv "$RUNNER_TEMP/h08-index-candidate.pck" _site/play/index.pck
+            sha256sum _site/play/index.pck | tee "$PROOF/h08-pck-candidate.sha256"
+          fi
           # Keep the exported Godot files together, not as copy-by-commit releases.
           printf '%s\n' "Source PR #72 HEAD: $GITHUB_SHA" > _site/play/build-info.txt
           printf '%s\n' "Godot 4.7.2 / WebGL2 / single-thread" >> _site/play/build-info.txt

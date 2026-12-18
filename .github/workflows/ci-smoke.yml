@@ -125,6 +125,9 @@ jobs:
     with:
       publish: ${{ contains(github.event.head_commit.message, '[web-deploy]') }}
       map01_art_closure: ${{ contains(github.event.head_commit.message, '[map01-art-closure]') }}
+      h08_candidate: ${{ contains(github.event.head_commit.message, '[h08-runtime]') && !contains(github.event.head_commit.message, '[web-deploy]') }}
+    secrets:
+      TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
 
   smoke:
     runs-on: ubuntu-latest
