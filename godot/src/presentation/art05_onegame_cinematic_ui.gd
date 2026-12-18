@@ -3077,11 +3077,21 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
             var art := portrait as TextureRect
             art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
             art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-            art.position = Vector2(5,0)
-            art.size = Vector2(290,267)
+            art.position = Vector2(12,8)
+            art.size = Vector2(276,236)
+        else:
+            portrait.position = Vector2(54,25)
+        # FG10 visual closure: the original crystal/edge art belongs to the
+        # portrait stage, never the identity and occupation text below it.
         VIS_QUALITY.apply_edge(showcase, quality)
         VIS_QUALITY.apply_frame_material(showcase, quality)
-        VIS_QUALITY.apply_backlight(showcase, Rect2(Vector2(5, 4), Vector2(290, 264)), quality)
+        VIS_QUALITY.apply_backlight(showcase, Rect2(Vector2(8, 8), Vector2(284, 238)), quality)
+        for layer_name in ["VIS02QualityEdge","VIS02CrystalArtwork","VIS02AstralMotes"]:
+            var layer := showcase.get_node_or_null(layer_name) as Control
+            if layer != null:
+                layer.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+                layer.position = Vector2(7,6)
+                layer.size = Vector2(286,240)
         var actor_name := (state.disciples[disciple_id] as DiscipleState).display_name
         for child in showcase.get_children():
             if child is Label:
@@ -3097,14 +3107,19 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
                 label.mouse_filter = Control.MOUSE_FILTER_PASS
                 label.position.x = 18.0
                 label.size.x = showcase.size.x-36.0
+                label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
                 if label.text == actor_name:
-                    label.position.y = 263.0
-                    label.add_theme_font_size_override("font_size",23)
+                    label.position.y = 253.0
+                    label.size.y = 29.0
+                    label.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+                    label.add_theme_font_size_override("font_size",24)
                 elif label.name == "DiscipleDeepCurrentStatus":
                     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+                    label.add_theme_color_override("font_color",FG_WHITE)
                     label.add_theme_font_size_override("font_size",12)
-                    label.position = Vector2(18,310)
-                    label.size = Vector2(showcase.size.x-36.0,78)
+                    label.add_theme_constant_override("line_spacing",1)
+                    label.position = Vector2(18,303)
+                    label.size = Vector2(showcase.size.x-36.0,74)
                     var actor := state.disciples[disciple_id] as DiscipleState
                     var life: Dictionary = _disciple_snapshot(actor).get("life",{})
                     var status_lines: PackedStringArray = label.text.split("\n")
@@ -3115,18 +3130,35 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
                             _fg09_number(float(life.get("expedition_stamina",actor.stamina)))]
                         label.text = "\n".join(status_lines)
                 else:
-                    label.position.y = 292.0
+                    label.position.y = 282.0
+                    label.size.y = 19.0
                     if label.text.begins_with(str(DiscipleGeneratorV2.QUALITY_NAMES.get(quality, "---")) + " · "):
                         label.text = label.text.split(" · ",false,1)[0]
                     label.add_theme_font_size_override("font_size",12)
         var caption_panel := Panel.new()
         caption_panel.name = "ProfileIdentityBackdrop"
-        caption_panel.position = Vector2(8,263)
-        caption_panel.size = Vector2(284,123)
+        caption_panel.position = Vector2(8,250)
+        caption_panel.size = Vector2(284,136)
         caption_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        caption_panel.add_theme_stylebox_override("panel",_art05_style(Color(0.035,0.105,0.11,0.99),Color(0.48,0.59,0.51,0.75),1,10))
+        var caption_skin := _art05_style(Color("102b29"),Color("a38b57"),1,8)
+        caption_skin.shadow_size = 0
+        caption_panel.add_theme_stylebox_override("panel",caption_skin)
         showcase.add_child(caption_panel)
         showcase.move_child(caption_panel,portrait.get_index()+1)
+        # Approved Imperial UI02 painted corner source, independent of labels.
+        var corner_texture: Texture2D = IMPERIAL_UI02.texture("ui/gold_corner")
+        if corner_texture != null:
+            for side in range(2):
+                var corner := TextureRect.new()
+                corner.name = "FG10IdentityCorner%d" % side
+                corner.texture = corner_texture
+                corner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+                corner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+                corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+                corner.position = Vector2(3 if side == 0 else 263,3)
+                corner.size = Vector2(18,18)
+                corner.flip_h = side == 0
+                caption_panel.add_child(corner)
     var roster := panel.find_child("DeepDiscipleRoster", true, false) as VBoxContainer
     if roster != null:
         for raw_entry in roster.get_children():
@@ -3530,8 +3562,9 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
                     "Thể Chất":"resources/body_orb","Quan Hệ":"resources/disciple_token"
                 }.get(button.text,"facilities/disciple"))
                 _fg05_raster_button(button,tab_key,18)
-                button.add_theme_font_size_override("font_size",12)
-                var tab_skin := _art05_style(FG_GOLD if active else FG_JADE,FG_GOLD if active else Color("58796e"),1,6)
+                button.add_theme_font_size_override("font_size",13)
+                button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+                var tab_skin := _art05_style(FG_GOLD if active else Color("173733"),FG_GOLD if active else Color("425f54"),1,6)
                 tab_skin.content_margin_left = 6.0
                 tab_skin.content_margin_right = 6.0
                 tab_skin.shadow_size = 0
@@ -3553,8 +3586,13 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     _fg_profile_action_row(details)
     # FG04: actual CI525 profile shows clipped identity/equipment and
     # wasted space. Keep all canonical controls and the existing radar.
-    details.add_theme_stylebox_override("panel",_art05_style(Color("112e2d"),FG_MUTE,1,10))
+    details.add_theme_stylebox_override("panel",_art05_style(Color("102c2b"),Color("627e6b"),1,10))
     details.clip_contents = true
+    for child in details.get_children():
+        if child is Label and (child as Label).text == _disciple_profile_tab_label(tab_name):
+            var heading := child as Label
+            heading.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+            heading.add_theme_font_size_override("font_size",22)
     var text_x: float = 18.0
     for radar_name in ["HS09OverviewRadar","HS09AttributeRadar","DiscipleFoundationRadar","LegacyFoundationRadarFallback"]:
         var radar := details.get_node_or_null(radar_name) as Control
@@ -3758,23 +3796,23 @@ func _fg10_card(host: Control,key: String,value: String,glyph: String,exact: Str
     tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     tile.tooltip_text = exact
     tile.mouse_filter = Control.MOUSE_FILTER_PASS
-    tile.add_theme_stylebox_override("panel",_fg09_surface(Color("193b35"),Color("587b6b")))
+    tile.add_theme_stylebox_override("panel",_fg09_surface(Color("24453b") if hero else Color("193a34"),Color("998354") if hero else Color("385a4d")))
     host.add_child(tile)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation",8)
     tile.add_child(row)
     var tex: Texture2D = IMPERIAL_UI02.texture(glyph)
     if tex != null:
-        _facility04_picture(row,tex,Vector2(48,48) if hero else Vector2(26,26))
+        _facility04_picture(row,tex,Vector2(40,40) if hero else Vector2(26,26))
     var words := VBoxContainer.new()
     words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     words.add_theme_constant_override("separation",1)
     row.add_child(words)
     if not key.is_empty():
-        var title := _fg09_label(key,11,FG_MUTE,true)
+        var title := _fg09_label(key,12,FG_MUTE,false)
         title.tooltip_text = exact
         words.add_child(title)
-    var main := _fg09_label(_fg10_compact_line(value),19 if hero else 14,FG_GOLD if hero else FG_WHITE,true)
+    var main := _fg09_label(_fg10_compact_line(value),19 if hero else 15,FG_GOLD if hero else FG_WHITE,true)
     main.tooltip_text = exact
     main.max_lines_visible = 3
     words.add_child(main)
@@ -3808,7 +3846,8 @@ func _fg09_profile_cards(scroll: ScrollContainer,original: Label,tab_name: Strin
     toggle.text = "Chi tiết"
     toggle.tooltip_text = "Mở toàn bộ nội dung hồ sơ gốc và chỉ số chính xác."
     toggle.toggle_mode = true
-    toggle.custom_minimum_size.y = 27
+    toggle.custom_minimum_size = Vector2(104,27)
+    toggle.size_flags_horizontal = Control.SIZE_SHRINK_END
     IMPERIAL_UI02.skin_navigation(toggle,false)
     _fg05_raster_button(toggle,"resources/manual",17)
     toggle.add_theme_font_size_override("font_size",12)
@@ -4068,8 +4107,8 @@ func _fg09_select_gear_slot(manager: VBoxContainer,slot_key: String) -> void:
         var selected := str(button.get_meta("fg09_slot","")) == slot_key
         var equipped := bool(button.get_meta("fg10_equipped",false))
         var edge: Color = button.get_meta("fg09_edge",FG_MUTE)
-        var base := Color("254b40") if equipped else Color("132d2c")
-        var normal := _fg09_surface(base.lightened(0.11) if selected else base,FG_GOLD if selected else edge)
+        var base := Color("25463c") if equipped else Color("122e2c")
+        var normal := _fg09_surface(Color("3f5140") if selected else base,FG_GOLD if selected else edge)
         normal.set_border_width_all(2 if selected else 1)
         normal.content_margin_left = 3
         normal.content_margin_right = 3
