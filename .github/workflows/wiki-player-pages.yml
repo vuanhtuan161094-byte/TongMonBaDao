@@ -406,6 +406,8 @@ jobs:
             total_bytes=$((total_bytes + bytes))
           done
           printf 'core_export_bytes=%s\n' "$total_bytes" >> _site/play/build-info.txt
+          # Retain exact raw bytes in CI logs as well as the expiring proof.
+          cat _site/play/build-info.txt
           cp _site/play/build-info.txt "$RUNNER_TEMP/one-game-export-proof/build-info.txt"
           (cd _site/play && sha256sum index.html index.js index.wasm index.pck build-info.txt > SHA256SUMS.txt && sha256sum --check SHA256SUMS.txt)
           du -h _site/play/index.*
@@ -557,9 +559,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/vfx-web-browser-proof"
-          npm install --silent --no-fund --no-audit \
-            --prefix "$RUNNER_TEMP/vfx-browser-deps" \
-            playwright-core@1.56.1 pngjs@7.0.0
+          # Reuse the exact dependencies installed by the required earlier
+          # main-game browser smoke in this same job.
+          node - "$RUNNER_TEMP/vfx-browser-deps" <<'NODE'
+          const assert=require('node:assert/strict'),path=require('node:path');
+          const root=process.argv[2];
+          for(const [name,version] of [['playwright-core','1.56.1'],['pngjs','7.0.0']]){
+            const info=require(path.join(root,'node_modules',name,'package.json'));
+            assert.equal(info.version,version);
+          }
+          console.log('H08_WEB_BROWSER_DEPS_REUSED exact_versions=2');
+          NODE
           CHROME_EXECUTABLE="$(command -v google-chrome || command -v chromium || true)"
           test -n "$CHROME_EXECUTABLE" || { echo "CHROMIUM_MISSING_FAIL_CLOSED"; exit 1; }
           python3 -m http.server 8679 --bind 127.0.0.1 \

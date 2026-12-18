@@ -138,11 +138,54 @@ jobs:
       XDG_CONFIG_HOME: /tmp/tmb-godot-config
       XDG_CACHE_HOME: /tmp/tmb-godot-cache
     steps:
-      - uses: actions/checkout@v4
+      # Ordinary push smoke keeps the complete Godot project, tools and
+      # workflow topology. Tagged/manual acceptance retains full checkout.
+      - name: Checkout ordinary smoke without root art archives
+        if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[') }}
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/source_art/
+            !/outputs/
+            !/.vfx_transfer/
+            !/labs/
+      - name: Checkout full source for tagged or manual acceptance
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[') }}
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record exact checkout footprint (ordinary smoke)
+        if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for p in source_art outputs .vfx_transfer labs; do test ! -e "$p"; done
+          test -f godot/project.godot
+          test -f tools/qa/check_lean_workflow_triggers.py
+          test -f tools/qa/cache/godot_4_7_2/global_script_class_cache.cfg
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          root=pathlib.Path.cwd()
+          paths=subprocess.check_output(["git","ls-files","-z"]).decode().split("\0")
+          present=[root/p for p in paths if p and (root/p).is_file()]
+          print("H08_CHECKOUT "+json.dumps({"head":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"materialized_tracked_files":len(present),"materialized_bytes":sum(p.stat().st_size for p in present),"omitted_root_paths":["source_art","outputs",".vfx_transfer","labs"]}))
+          PY
+          git count-objects -v
       - name: Validate CI safety and canonical smoke
         run: python3 tools/qa/check_lean_workflow_triggers.py
+      - name: Restore shared checksum-pinned Godot editor archive
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tmb-godot/godot.zip
+          key: tmb-godot-linux-4.7.2-cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
       - name: Install pinned Godot 4.7.2
         shell: bash
+        env:
+          TMB_GODOT_ARCHIVE: ${{ runner.temp }}/tmb-godot/godot.zip
         run: bash tools/qa/install_godot_linux.sh
       - name: Restore Godot 4.7.2 project import cache
         if: ${{ github.event_name == 'workflow_dispatch' }}
