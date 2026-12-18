@@ -3077,8 +3077,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "Tá»
             var art := portrait as TextureRect
             art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
             art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-            art.position = Vector2(12,8)
-            art.size = Vector2(276,236)
+            art.position = Vector2(8,4)
+            art.size = Vector2(284,242)
         else:
             portrait.position = Vector2(54,25)
         # FG10 visual closure: the original crystal/edge art belongs to the
@@ -3092,6 +3092,12 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "Tá»
                 layer.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
                 layer.position = Vector2(7,6)
                 layer.size = Vector2(286,240)
+        # FG10 ART: actual painted Imperial UI02 material, not a full UI
+        # screenshot or a repeated ornate frame. Keep quality art above it.
+        var painted_stage := _fg10_painted_layer(showcase,"FG10PaintedPortraitStage","ui/jade_panel",Rect2(0.14,0.29,0.72,0.57),Rect2(8,8,284,236),Color(0.77,0.86,0.80,0.93),true)
+        var stage_cloud := _fg10_painted_layer(showcase,"FG10StageCloud","ui/cloud_corner",Rect2(0,0,1,1),Rect2(10,10,88,88),Color(1,1,1,0.43),false)
+        if stage_cloud != null and painted_stage != null:
+            showcase.move_child(stage_cloud,painted_stage.get_index()+1)
         var actor_name := (state.disciples[disciple_id] as DiscipleState).display_name
         for child in showcase.get_children():
             if child is Label:
@@ -3588,6 +3594,10 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
     # wasted space. Keep all canonical controls and the existing radar.
     details.add_theme_stylebox_override("panel",_art05_style(Color("102c2b"),Color("627e6b"),1,10))
     details.clip_contents = true
+    # Separate painted material plane, cropped from the approved jade panel.
+    # Low contrast keeps the live report readable; no baked values.
+    _fg10_painted_layer(details,"FG10PaintedContentMaterial","ui/jade_panel",Rect2(0.20,0.31,0.60,0.52),Rect2(3,3,details.size.x-6.0,details.size.y-6.0),Color(0.67,0.75,0.71,0.33),true)
+    _fg10_painted_layer(details,"FG10HeadingLotus","ui/lotus_divider",Rect2(0,0,1,1),Rect2(details.size.x-154.0,10,136,28),Color(1,1,1,0.85),false)
     for child in details.get_children():
         if child is Label and (child as Label).text == _disciple_profile_tab_label(tab_name):
             var heading := child as Label
@@ -3603,9 +3613,11 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
         inset.position = radar.position-Vector2(4,4)
         inset.size = radar.size+Vector2(8,8)
         inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        inset.add_theme_stylebox_override("panel",_art05_style(Color("bdccaf"),Color("6f8a77"),1,8))
+        inset.add_theme_stylebox_override("panel",_art05_style(Color("d6c9a6"),Color("a28a5b"),1,8))
         details.add_child(inset)
         details.move_child(inset,radar.get_index())
+        # Ink on paper rather than a plain pale-green dashboard rectangle.
+        _fg10_painted_layer(inset,"FG10RadarPaper","ui/parchment_panel",Rect2(0.23,0.26,0.54,0.51),Rect2(3,3,inset.size.x-6.0,inset.size.y-6.0),Color(0.88,0.91,0.81,0.88),true)
         text_x = radar.position.x+radar.size.x+16.0
         break
     var text_width := maxf(100.0,details.size.x-text_x-18.0)
@@ -3702,6 +3714,47 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
         bar.show_percentage = false
         bar.size.y = 9
         bar.set_deferred("size",Vector2(bar.size.x,9))
+
+# FG10 authored-material composition. Read only approved source art.
+# Layer placement is deterministic and never consumes pointer input.
+func _fg10_painted_layer(host: Control,node_name: String,key: String,uv: Rect2,bounds: Rect2,tint: Color,stretch: bool) -> TextureRect:
+    var tex: Texture2D = IMPERIAL_UI02.texture(key)
+    if tex == null:
+        return null
+    var layer := TextureRect.new()
+    layer.name = node_name
+    if uv == Rect2(0,0,1,1):
+        layer.texture = tex
+    else:
+        var atlas := AtlasTexture.new()
+        atlas.atlas = tex
+        var extent := Vector2(tex.get_width(),tex.get_height())
+        atlas.region = Rect2(uv.position*extent,uv.size*extent)
+        atlas.filter_clip = true
+        layer.texture = atlas
+    layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    layer.stretch_mode = TextureRect.STRETCH_SCALE if stretch else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    layer.position = bounds.position
+    layer.size = bounds.size
+    layer.self_modulate = tint
+    host.add_child(layer)
+    host.move_child(layer,0)
+    return layer
+
+func _fg10_selected_slot_art() -> StyleBoxTexture:
+    var tex: Texture2D = IMPERIAL_UI02.texture("ui/square_slot")
+    if tex == null:
+        return null
+    var style := StyleBoxTexture.new()
+    style.texture = tex
+    # Original square-slot source, not a horizontal stretch of button art.
+    # Nine-slice keeps the corner motif; only selected slot uses this trim.
+    style.region_rect = Rect2(Vector2(tex.get_width(),tex.get_height())*Vector2(0.04,0.08),Vector2(tex.get_width(),tex.get_height())*Vector2(0.92,0.88))
+    for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]:
+        style.set_texture_margin(side,23.0)
+        style.set_content_margin(side,3.0)
+    return style
 
 # FG09: projection only. Do not introduce a second equipment authority,
 # save fields, grants, fabricated portraits, or new combat statistics.
@@ -4117,9 +4170,15 @@ func _fg09_select_gear_slot(manager: VBoxContainer,slot_key: String) -> void:
         var hover := normal.duplicate() as StyleBoxFlat
         hover.bg_color = base.lightened(0.14)
         hover.border_color = FG_GOLD
-        button.add_theme_stylebox_override("normal",normal)
-        button.add_theme_stylebox_override("hover",hover)
-        button.add_theme_stylebox_override("pressed",hover)
+        var selected_art: StyleBoxTexture = _fg10_selected_slot_art() if selected else null
+        if selected_art != null:
+            button.add_theme_stylebox_override("normal",selected_art)
+            button.add_theme_stylebox_override("hover",selected_art)
+            button.add_theme_stylebox_override("pressed",selected_art)
+        else:
+            button.add_theme_stylebox_override("normal",normal)
+            button.add_theme_stylebox_override("hover",hover)
+            button.add_theme_stylebox_override("pressed",hover)
         button.add_theme_color_override("font_color",FG_GOLD if selected else (FG_WHITE if equipped else FG_MUTE))
         button.add_theme_color_override("font_hover_color",FG_WHITE)
         button.add_theme_color_override("font_pressed_color",FG_GOLD)
