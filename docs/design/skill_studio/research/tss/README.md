@@ -1,5 +1,9 @@
 # Tông Môn Bá Đạo · 12 kho kỹ năng
 
+**[TSS07 · Tự chiến 12 phái](myth/README.md)** · 180 chủ động, 156 nội tại và 12 đòn thường. Né tại chỗ, không ép chạy khỏi vùng. [4.320 trận thử](myth/ket-qua.md) · [Độ phủ](myth/do-phu.csv) · [9 Boss](myth/boss.csv). Mô hình gần đúng, chưa chốt cân bằng hay tích hợp.
+
+## Nền TSS06
+
 **TSS06 · 348 thẻ theo mẫu 12 mục, chờ duyệt** · 12 đánh thường, 180 chủ động và 156 nội tại. Mỗi phái có một kho tự do. Không có nhánh hay biến thể A/B. Lấy 15 chủ động và 13 nội tại của Kiếm Tu làm quy mô thử cho 11 phái còn lại. Chưa quy định số chiêu mang vào trận.
 
 [Bảng tra cứu 348 thẻ](review/348.csv) · [Cách đọc và tiến cấp](review/luat.md) · [Đối kháng 12 phái](review/doikhang.md) · [Ma trận chi tiết](review/cap-dau.csv) · [Tái lập](review/tai-lap.md)

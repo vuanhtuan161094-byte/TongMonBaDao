@@ -1,5 +1,7 @@
 # Kiếm Tu · 29 thẻ
 
+[TSS07 · Tự chiến và phối hợp](../myth/kiem.md) · Chỉ hiện **Né** khi xét né thành công. Không mặc định chạy khỏi vùng.
+
 [12 phái](../README.md) · [Luật chung 12 mục](luat.md) · [Đối kháng](doikhang.md)
 
 Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về cấp, thay vì hiểu R11/R21 là đủ học. Vẫn cần nguồn và số trận thật. Hạp là pháp khí độc lập, không cộng nút F19 cũ.
@@ -26,7 +28,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md).|
 |07 Chuyên tinh|Vô Ảnh đòi E và P04 Thần 75 cùng ngưỡng tốc đánh ngoài vĩnh viễn 20%.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Tách nhịp chuẩn bị và cửa chạm.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -45,7 +47,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md).|
 |07 Chuyên tinh|Hồi Thủy Tiên 75 là quyền theo hoàn cảnh, không tự thêm biến thể.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Dấu kiếm trên đúng thân và cửa ra tay.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -64,7 +66,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md).|
 |07 Chuyên tinh|Hồi Vân Tiên 50 theo thẻ. Chọn trở về hoặc dùng quyền thay thế, không nhân điểm neo.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Hiện điểm dừng thực, không báo vượt vật cản.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -83,7 +85,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_F05_HOANH_KIEM_HO_THE_STANDARD_CARD.md).|
 |07 Chuyên tinh|Tách quyền bảo hộ và hồi kích. Không bổ sung chuyên tinh vào thẻ đã chọn.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Dấu kiếm trên đúng thân và cửa ra tay.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -97,12 +99,12 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |01 Nhận diện|Kiếm Tu · Chủ động · Kim, phản ứng Lôi theo sự kiện · Đã chọn.|
 |02 Học|R6 / R16 / R26. [Thẻ gốc](../../SWORD_F06_TRAM_PHAP_KIEM_STANDARD_CARD.md). Không cấp lại, phí học gác riêng.|
 |03 Thông số|Tầm 3/4/5, tốc 20, lực 220/350/500. Tới đúng lúc địch đã nhả không được ghi ngắt. Niệm 0,12s, hồi thân 0,38s. Hồi 10/9/8s.|
-|04 Kích hoạt và kết thúc|Nếu còn ít hơn thời gian bay cộng niệm thì né.|
+|04 Kích hoạt và kết thúc|Nếu không kịp ngắt thì giữ F06 và xét phòng thủ sẵn có.|
 |05 Biến cố|Chỉ sau ngắt thật lần đầu. Thường/Đoạn Mạch/Lôi Phản Pháp cấp 100 là 80/15/5%, 75/18/7%, 70/20/10%.|
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_F06_TRAM_PHAP_KIEM_STANDARD_CARD.md).|
 |07 Chuyên tinh|Theo §07 gốc, không cho đổi sau khi thấy kết quả ngắt.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Báo rõ thành công, quá hạn hoặc bị miễn.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -121,7 +123,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_F07_HOA_KIEM_NHAP_THAN_STANDARD_CARD.md).|
 |07 Chuyên tinh|Giữ cơ chế đổi thế gốc. Chưa trộn với P12.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Dấu kiếm trên đúng thân và cửa ra tay.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -140,7 +142,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_F08_PHI_KIEM_HOI_QUANG_STANDARD_CARD.md).|
 |07 Chuyên tinh|Giữ R2, Thần 50 bẻ một lần có kế hoạch.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Hiện điểm dừng thực, không báo vượt vật cản.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -159,8 +161,8 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_F10_BACH_KIEM_QUY_TONG_STANDARD_CARD.md).|
 |07 Chuyên tinh|Giữ R2. Elip và cự kiếm loại trừ nhau.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
-|10 Dấu hiệu|Báo phạm vi có thể tránh trước nhả, đánh dấu nhịp phụ nếu trúng biến cố.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
+|10 Dấu hiệu|Báo lúc nhả và nhịp chạm. Chỉ hiện «Né» khi thật sự né, giữ nguyên vị trí.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Giữ quyết định đã chọn.|
 
@@ -178,7 +180,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_F11_CU_KIEM_TRAN_SON_STANDARD_CARD.md).|
 |07 Chuyên tinh|Thần 50 có thể thay vòng bằng quạt 100°, không áp hai hình.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Đánh dấu hướng và thời điểm khép vùng.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi. Kẹt mốc học F05 Tiên 75 và F05 Thần, xem đầu trang.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -193,7 +195,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R13 / R23. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Đặt khiên lên mình hoặc đồng đội trong 4/6 ô, tồn tại 4/5 giây. Cùng nguồn chỉ giữ dung lượng còn lại lớn hơn. Khiên 180→260 / 260→380. Niệm 0,35, hồi thân 0,25, CD 15/13.|
 |04 Kích hoạt và kết thúc|Phối P18 cho hai nhịp phòng thủ. Thử đòn nhỏ chỉ trừ đúng dung lượng, không tính cả khiên là đã đỡ.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Cho đặt vòng xoay trả nửa dung lượng cho chủ nếu người được hộ rời quá 6 ô, xóa nửa đó trên họ.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -212,11 +214,11 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R15 / R25. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Đặt mưa kiếm cách 5/7 ô, bán kính 3/4. Vùng cố định, đợt đầu ngay lúc nhả, kiểm tra lại thân mỗi 0,6 giây. 4/5 đợt × 65→90 / 90→120 mỗi đợt. Niệm 0,45, hồi 0,35, CD 14/12.|
 |04 Kích hoạt và kết thúc|Ghép F21 giữ biên. Vào sau hai đợt không chịu bù hai đợt đã qua.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Bỏ đợt cuối để kéo tâm mưa 1 ô sau đợt hai.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Đón bầy dừng chân, bỏ nếu địch rời trước đợt hai. Có thể né bằng rời vùng.|
+|09 AI và khắc chế|Đón bầy dừng chân, bỏ nếu địch rời trước đợt hai. Đứng ngoài vùng là không tiếp xúc.|
 |10 Dấu hiệu|Dấu kiếm trên đúng thân và cửa ra tay.|
 |11 Kiểm tra|Thử mất mục tiêu tại lúc cam kết và sau khi nhả. Chỉ lần sau mới giữ chi phí đã trả. Xem điều kiện loại trừ ở mục 04. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -252,10 +254,10 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |04 Kích hoạt và kết thúc|Ghép P30. Không tự tiêu P02 ngoài điều kiện thẻ gốc. Thử năm thân trên tuyến đều được xét. Vệt rạn cắt ranh giới xuất phát của địch, lách dọc không tạo lượt phụ. Tiên thấy trước trục, Thần được xoay trục rạn quanh điểm giao 20° trước khóa.|
 |05 Biến cố|Khi khóa đường đi qua vùng của F15 còn hoạt động, 25% mở đường rạn sau 0,45s. Chuyển 30% lực sang đường rạn cùng vị trí, hụt không hoàn.|
 |06 Thành thạo|L50 cho chọn bỏ rạn trước khi tung nếu địch sắp rời tuyến. L75 có thể nhận đường mưa của đồng đội đã đồng ý.|
-|07 Chuyên tinh|L75, chọn trước phiên · Bạt Kiếm · khóa sớm thêm 0,2s, rút hồi thân 0,18s. Dùng vào Boss đang hồi, bị bắt bài nếu đối thủ còn bước.|
+|07 Chuyên tinh|L75, chọn trước phiên · Bạt Kiếm · khóa sớm thêm 0,2s, rút hồi thân 0,18s. Dùng vào Boss đang hồi, kiểm tra thời gian còn lại.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Dùng vào Boss đang hồi, bị bắt bài nếu đối thủ còn bước. Chọn hàng xuyên hoặc Boss đang hồi, tránh dùng khi dễ bị ngắt. Lách ngang để né.|
-|10 Dấu hiệu|Báo phạm vi có thể tránh trước nhả, đánh dấu nhịp phụ nếu trúng biến cố.|
+|09 AI và khắc chế|Dùng vào Boss đang hồi, kiểm tra thời gian còn lại. Chọn hàng xuyên hoặc Boss đang hồi, tránh dùng khi dễ bị ngắt. Đòn trong tuyến vẫn cho xét né nếu đủ quyền.|
+|10 Dấu hiệu|Báo lúc nhả và nhịp chạm. Chỉ hiện «Né» khi thật sự né, giữ nguyên vị trí.|
 |11 Kiểm tra|Thử nhánh thường và hiếm riêng, giải trừ giữa hai nhịp. Không dùng lại lực đã tiêu. Ghép P30. Không tự tiêu P02 ngoài điều kiện thẻ gốc. Thử năm thân trên tuyến đều được xét. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
 
@@ -269,7 +271,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R21. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Ba nút cách tâm 3 ô, tâm cách người dùng tối đa 5. Tồn tại 5 giây, mỗi nút 12% HP tối đa chủ. Qua cạnh nguyên vẹn mới trúng. 110→160 mỗi lần qua, cách tối thiểu 1 giây mỗi đích. Hết hạn đủ ba nút mới sập gây 180→260 trong tam giác. Niệm 0,6, hồi 0,4, CD 20.|
 |04 Kích hoạt và kết thúc|Ghép F15. Qua đỉnh hai cạnh chỉ nhận một lần. Đứng yên trên mép không bị tính lặp.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Chủ thu một đỉnh mở lối cứu người, chấp nhận mất nổ cuối.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -288,7 +290,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R27. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Khóa đích trong 6 ô, áp sát theo đường hợp lệ tối đa 6 ô, sau đó hai đoạn tối đa 3 ô mỗi đoạn, rộng 1 ô. Kết ở vị trí thật bán kính 2. Ba đoạn × 95→135 và kết 270→420. Niệm 0,35, mỗi đoạn 0,25, hồi 0,5, CD 22.|
 |04 Kích hoạt và kết thúc|F03 để rút riêng. Thử mất đích không dịch chuyển xuyên tường, không trả sát thương đoạn bị hủy.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Được bỏ đoạn hai để kết tại điểm dừng thứ nhất với 70% lực kết.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -311,8 +313,8 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|L50 ghi hướng nhả thực để tránh đòn nghi binh. L75 khi chỉ còn một quyền cho dành riêng để đón chiêu vận công ít nhất 0,5s.|
 |07 Chuyên tinh|L75, chọn trước phiên · Tĩnh Vực · neo tại điểm đặt trong 3 ô, thêm 1s tồn tại nhưng chủ rời bán kính 6 thì tan. Dùng giữ cửa, rút khỏi vùng để hóa giải.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Dùng giữ cửa, rút khỏi vùng để hóa giải. Ưu tiên vùng đông pháp sư. Đánh thường hoặc rời vùng khắc chế. Không tích hàng đợi trong khoảng nghỉ.|
-|10 Dấu hiệu|Báo phạm vi có thể tránh trước nhả, đánh dấu nhịp phụ nếu trúng biến cố.|
+|09 AI và khắc chế|Dùng giữ cửa, rút khỏi vùng để hóa giải. Ưu tiên vùng đông pháp sư. Đánh thường không tiêu quyền khóa niệm. Không tích hàng đợi trong khoảng nghỉ.|
+|10 Dấu hiệu|Báo lúc nhả và nhịp chạm. Chỉ hiện «Né» khi thật sự né, giữ nguyên vị trí.|
 |11 Kiểm tra|Thử nhánh thường và hiếm riêng, giải trừ giữa hai nhịp. Không dùng lại lực đã tiêu. Ghép F21. Một chiêu nhiều đợt chỉ tiêu một quyền, hết hạn xóa phần dư. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
 
@@ -330,7 +332,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md).|
 |07 Chuyên tinh|Thần 50 chọn phạm vi tiêu dấu theo thẻ, không tự cấp quyền cho mọi E.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Hiện hạn trên đúng thân đang giữ dấu.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -349,7 +351,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md).|
 |07 Chuyên tinh|Tiên 50 có Linh Hoạt, Tụ Kiếm, Phân Quang. Chọn trước phiên.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Hiện hạn trên đúng thân đang giữ dấu.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -368,7 +370,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_P07_HOA_TAM_TANG_KIEM_REFOUNDATION_R2.md).|
 |07 Chuyên tinh|Giữ R2. Chưa mở phản ứng dây chuyền ngũ hành.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Hiện hạn trên đúng thân đang giữ dấu.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -387,7 +389,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_P09_LUU_ANH_KIEM_BO_STANDARD_CARD.md).|
 |07 Chuyên tinh|R4 giữ vị trí. Chỉ tiêu trên E chính hợp lệ.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chống bằng tách cụm trước hội tụ.|
+|09 AI và khắc chế|Khi còn đường thu, giữ lối ra qua F03. Chỉ hội tụ khi còn đích hợp lệ.|
 |10 Dấu hiệu|Hiện hạn trên đúng thân đang giữ dấu.|
 |11 Kiểm tra|Dẫn chiếu nguyên thẻ 12 mục. Giữ thứ tự, nguồn và ngoại lệ gốc. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ quyết định đã chọn.|
@@ -402,11 +404,11 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R12 / R22. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Chọn E Thủy trước phiên, một mục tiêu, tầm 4/6. Tốc 12 ô/s, nửa rộng 0,25. Không tự bám. 130→160 / 160→210. Chu kỳ cơ sở 1,8/1,7. Phóng tại 40% chu kỳ, hồi hết chu kỳ.|
 |04 Kích hoạt và kết thúc|Ghép F08 kiểm soát đường về. Thử đổi thế giữa trận phải bị từ chối, Vô Ảnh giữ trọng số riêng.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Được rút ngắn tầm 1 ô đổi tốc kiếm 16.|
 |07 Chuyên tinh|Ngự Kiếm Thức là cấu hình E trước phiên. Không cùng dùng Vô Ảnh hoặc ghép F07 khi chưa duyệt.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
-|09 AI và khắc chế|Giữ khoảng cách khi đường bắn sạch. Địch đổi hướng có thể né. P02/P04 chỉ xét một lần trên đòn chính hợp lệ, không xét lúc phóng.|
+|09 AI và khắc chế|Giữ khoảng cách khi đường bắn sạch. Hụt đường bắn không cấp quyền sau né. P02/P04 chỉ xét một lần trên đòn chính hợp lệ, không xét lúc phóng.|
 |10 Dấu hiệu|Báo điều kiện đã đạt, ẩn khi hết quyền.|
 |11 Kiểm tra|Gửi lại cùng mã sự kiện hai lần. Không tăng hai lần hoặc kéo dài hạn. Xem điều kiện loại trừ ở mục 04. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Giữ hướng đã chọn, thông số chờ duyệt.|
@@ -421,7 +423,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R14 / R24. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Khi mục tiêu E phóng bởi P12 chết trước tiếp xúc, bẻ một lần tới địch hợp lệ cách kiếm 3/4 ô trong quãng đường còn lại. Giữ 60→80 / 80→100% lực còn lại. CD nội 9/7 từ lúc bẻ.|
 |04 Kích hoạt và kết thúc|Phối P12 khi săn bầy. Thử đích thứ hai chết tiếp, không đổi lần nữa, không sinh lượt mới.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Cho phép chủ ưu tiên hướng ít thân che thay vì thân gần nhất trong phần đường còn, không đổi lần hai.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -440,7 +442,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R16 / R26. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Thấy địch trong 6/8 ô bắt đầu chiêu có thanh phá thế, ghi một ấn đến lúc nhả hoặc hủy. Đòn E hoặc F06 thật đầu tiên trước hạn tiêu ấn. Đóng góp 4→7 / 7→10% sức chứa thanh phá thế nếu hồ sơ đích cho phép. CD nội 10/8 khi tiêu.|
 |04 Kích hoạt và kết thúc|F06 ngắt thành công không cộng thêm phá thế vào chiêu đã hủy. Kiểm tra cùng thời điểm nhả thì không nhận.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Ưu tiên chiêu có thanh còn dưới 10% khi hai địch cùng bắt đầu.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -459,7 +461,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R18 / R28. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Sau mất máu còn sống và vượt xuống dưới 30% HP, gửi kiếm hộ đến đồng minh trong 4/6 ô, tốc 14 ô/s. Solo mới xét bản thân. Khiên 120→180 / 180→260 trong 2/3 giây. CD nội 25/20 từ phóng.|
 |04 Kích hoạt và kết thúc|Ghép F13 chủ động. Thử mục tiêu tái sinh cùng ID trước khi kiếm tới, hủy theo thế hệ.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Đợi thêm tối đa 0,3s nếu đồng đội sắp ra khỏi vùng cấm nhận khiên, không kéo dài hạn bảo hộ.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -478,7 +480,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R22. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Né thật hoặc tự ngăn bằng khiên F13 của chính mình trên bản thân cho một phản kiếm về đúng nguồn trong 4 ô. Loại F05, phản và đòn chuyển. 105→175, CD nội 6 từ phóng, tốc 16 ô/s.|
 |04 Kích hoạt và kết thúc|P09 vẫn theo thẻ riêng, phản không phải E. Hai bên có P22 không tạo vòng lặp.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Chấp nhận phản chậm 0,2s để chờ nguồn lộ sau vật che.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -497,7 +499,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R24. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Sau ba E chính trúng từ ba lượt riêng trong 6 giây, tạo một phân thân trong 2 ô trống, máu 20% HP tối đa, tầm 3, sống 5 giây. Tối đa 3 đòn × 70→110 vào giây 1, 2, 3. CD nội 24 từ tạo. Không kế thừa nội tại.|
 |04 Kích hoạt và kết thúc|Phối P28. Không có ô hợp lệ thì không tạo, không tiêu CD. Đòn phân thân không tích P24.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Cho phân thân giữ một lối thay truy địch, mất một lượt đánh.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -516,7 +518,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R26. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Quan sát trong 6 ô. Đòn E chính trúng đích có lợi ích tạm thời được phép tước thì xóa một hiệu ứng sau sát thương. CD nội 18→12 khi tước thành công. Không thêm sát thương.|
 |04 Kích hoạt và kết thúc|F06 xử lý niệm, P26 xử lý lợi ích đã có. Thử mục tiêu chỉ có trạng thái cố định thì giữ CD.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Khi hai lợi ích bằng hạn, tước đẩy lùi trước tăng công nếu có đồng đội sắp áp sát.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -535,7 +537,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R28. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Trước tử vong do đòn hợp lệ, tự tiêu một dự trữ hộ mệnh nếu có, nếu thiếu mới tiêu phân thân P24 còn sống trong 5 ô. Dự trữ tối đa một, mất khi hết trận, kiếm được sau ba lượt địch riêng có sát thương thật bị khiên F13 hoặc P18 của mình ngăn cho đồng đội khác. Khi kích hoạt, giữ chủ ở 1 HP. Một lần mỗi trận, không hồi sinh. CD nội 120→90 qua các trận, không cấp miễn thương.|
 |04 Kích hoạt và kết thúc|Không cộng hai nguồn khi cùng có. Hai đòn chí tử cùng nhịp chỉ cứu lần đầu, hủy lượt phân thân chưa đánh.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Cho giữ phân thân ngoài tầm cứu làm mồi, không dịch phân thân lúc chủ nguy.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|
@@ -554,7 +556,7 @@ Nếu F11 giữ điều kiện F05 thì **R18 và R25** là sàn khả thi về 
 |02 Học|R30. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|Ba lượt E chính hoặc F20 khác nhau trúng cùng đích trong 8 giây mở phán quyết 3 giây. Lượt hợp lệ kế tiếp mới tiêu trên đúng đích. Thêm 210→330 một lần, CD nội 18 từ tiêu. Dùng tiếp xúc gốc, không bảo đảm kết liễu.|
 |04 Kích hoạt và kết thúc|Ghép F20 hoặc P12. Một đường F20 nhiều đích chỉ theo dõi con mồi chính, không tự đếm phần cộng.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Đánh dấu con mồi trước nhát F20, không tự đổi sau khi địch chết.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Mỗi kiếm hoặc cụm trả theo sổ của thẻ. Kiếm Hạp không tạo E, dấu P02, lần FULL P04 hoặc quyền P30.|

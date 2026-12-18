@@ -1,5 +1,7 @@
 # TSS06 · Quy tắc đọc 348 thẻ
 
+**TSS07** · [Né tại chỗ và phối hợp tự động](../myth/README.md) áp dụng cho cả 12 kho. Không tự cấp chỉ số né đại trà.
+
 [Chọn phái](../README.md) · [Mẫu 12 mục](../../SWORD_SKILL_REVIEW_STANDARD_FORM.md) · [Đo đối kháng](doikhang.md)
 
 **Phạm vi đề xuất.** Giữ một kho tự do cho mỗi phái. Mỗi trang gồm điều kiện dùng chung ở đầu trang và 29 thẻ. Mục 01–12 của thẻ áp dụng cùng [quy tắc nền](../quy-tac.md), với các thay đổi cụ thể bên dưới. Khi có khác biệt, ưu tiên quyết định đã duyệt, sau đó tới thẻ TSS06, sau cùng mới dùng quy tắc nền TSS05. Tên, số cũ trong trang nghiên cứu không tạo thêm kỹ năng.

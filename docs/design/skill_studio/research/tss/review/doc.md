@@ -1,5 +1,7 @@
 # Độc Tu · 29 thẻ
 
+[TSS07 · Tự chiến và phối hợp](../myth/doc.md) · Chỉ hiện **Né** khi xét né thành công. Không mặc định chạy khỏi vùng.
+
 [12 phái](../README.md) · [Luật chung 12 mục](luat.md) · [Đối kháng](doikhang.md)
 
 Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có một mẫu, một cổ và một vết riêng. Độc chia đều theo giây, không trả bù. Gieo lại cùng loại khi còn sống giữ lịch cũ. Rút, tẩy, chuyển hay chết phải đóng phần đã xử lý trước phản ứng. Thuốc giải tối đa 2 liều, mất cuối trận. 
@@ -24,7 +26,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R1 / R11 / R21. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R1 · 76,875 / 83,0871 / 89,5581 / 96,029 / 102,5<br>R11 · 102,5 / 109,1793 / 116,1368 / 123,0944 / 130,052<br>R21 · 130,052 / 147,7242 / 166,1328 / 184,5414 / 202,95<br>Chu kỳ 1,25s · 0,4I + 0,6I.|
 |04 Kích hoạt và kết thúc|Bắn 5 ô, thêm mẫu tổng 60% X trong 3s. Tiên có thể dời nhịp cuối thêm 1s giữ mẫu một lần, Thần được thu 70% dư thay gieo.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Được chọn không gieo khi trên đích còn mẫu của mình sắp tới nhịp ba.|
 |07 Chuyên tinh|L75, chọn trước phiên · Hoàng Châm · tầm giảm một ô, mẫu trả trong hai nhịp nhưng cùng tổng.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -47,7 +49,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |06 Thành thạo|L50 · Chọn ủ chậm, dời mốc chín tới 2,5s để giữ cửa chuyển lâu hơn.|
 |07 Chuyên tinh|L75, chọn trước phiên · Cổ Ngủ · chín ở 3s, bốn nhịp dời muộn 1s, kéo dài cửa chuyển, không tăng tổng.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
-|09 AI và khắc chế|Chỉ dùng nếu kịp trước lần giải quyết. Nhử bằng hành động ngắn hoặc tẩy sớm.|
+|09 AI và khắc chế|Chỉ dùng nếu kịp trước lần giải quyết. Tự tẩy nếu đủ điều kiện.|
 |10 Dấu hiệu|Báo rõ thành công, quá hạn hoặc bị miễn.|
 |11 Kiểm tra|Đặt sự kiện đúng hạn và sát hai phía hạn. Không ngắt đòn đã nhả. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -62,11 +64,11 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R3 / R13 / R23. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R3 · 6,72 / 6,5455 / 6,3636 / 6,1818 / 6<br>R13 · 6 / 5,8982 / 5,7921 / 5,6861 / 5,58<br>R23 · 5,58 / 5,4927 / 5,4018 / 5,3109 / 5,22<br>Hồi chiêu xem dãy CD · 0,10 + 0,20s.|
 |04 Kích hoạt và kết thúc|Lùi chéo 2 ô giữ vật chủ trong tầm châm. Không tự giữ nếu khuất.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Chọn lùi dọc thay chéo nếu có vật chủ phụ che đường.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
-|09 AI và khắc chế|So điểm dừng với vùng nguy hiểm sắp mở. Chặn lối sau khi đối thủ cam kết.|
+|09 AI và khắc chế|So điểm dừng với vùng nguy hiểm sắp mở. Không tự phát lệnh chạy khỏi vùng.|
 |10 Dấu hiệu|Hiện điểm dừng thực, không báo vượt vật cản.|
 |11 Kiểm tra|Dựng vật cản sau khi ngắm. Không xuyên địa hình khi chưa có quyền. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -81,7 +83,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R5 / R15 / R25. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R5 · 11,2 / 10,9091 / 10,6061 / 10,303 / 10<br>R15 · 10 / 9,8303 / 9,6535 / 9,4768 / 9,3<br>R25 · 9,3 / 9,1545 / 9,003 / 8,8515 / 8,7<br>Hồi chiêu xem dãy CD · 0,10 + 0,20s.|
 |04 Kích hoạt và kết thúc|Tẩy một độc có thể giải trên mình, ưu tiên phần còn lại nguy hiểm nhất. Không tiêu khi sạch.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Ưu tiên nhịp độc sắp kết liễu hơn tổng dư lớn.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -100,7 +102,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R6 / R16 / R26. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R6 · 6,72 / 6,5455 / 6,3636 / 6,1818 / 6<br>R16 · 6 / 5,8982 / 5,7921 / 5,6861 / 5,58<br>R26 · 5,58 / 5,4927 / 5,4018 / 5,3109 / 5,22<br>Hồi chiêu xem dãy CD · 0,10 + 0,20s.|
 |04 Kích hoạt và kết thúc|Tầm 5 thu 80% phần mẫu chưa trả trên một thân thành một nhịp ngay. Không thu cổ.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Rút riêng hai nhịp cuối, bỏ quyền rút tiếp của mẫu đó.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -119,7 +121,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R7 / R17 / R27. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R7 · 108,75 / 117,5379 / 126,6919 / 135,846 / 145<br>R17 · 145 / 155,5455 / 166,5303 / 177,5152 / 188,5<br>R27 · 188,5 / 200,803 / 213,6187 / 226,4343 / 239,25<br>Hồi chiêu 9s · 0,25 + 0,25s.|
 |04 Kích hoạt và kết thúc|Chọn cổ tuổi ít nhất 2s trong 5, cộng X chia đều vào lịch còn lại đúng một lần. Không kéo dài.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Chỉ nuôi nhịp cuối khi muốn ép đối thủ tẩy muộn.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -138,11 +140,11 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R8 / R18 / R28. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R8 · 131,25 / 141,8561 / 152,904 / 163,952 / 175<br>R18 · 175 / 187,7273 / 200,9848 / 214,2424 / 227,5<br>R28 · 227,5 / 242,3485 / 257,8157 / 273,2828 / 288,75<br>Hồi chiêu 6s · 0,25 + 0,25s.|
 |04 Kích hoạt và kết thúc|Kim xuyên tuyến 7×0,5 tạo vết 4s trên thân trúng. X mỗi thân, chờ xếp hàng.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Chỉ mở vết trên thân chưa có vết, giữ nguyên tuổi vết cũ.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
-|09 AI và khắc chế|So số thân còn ở trong hình khi trả lực. Tản ngang thay vì rút dọc.|
+|09 AI và khắc chế|So số thân còn ở trong hình khi trả lực. Từng thân có quyền né tự xét độc lập.|
 |10 Dấu hiệu|Đánh dấu hướng và thời điểm khép vùng.|
 |11 Kiểm tra|Cho bốn thân cùng ở trong vùng. Không bỏ thân thứ tư, không trả hai lần vì chạm hai mép. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -162,7 +164,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |07 Chuyên tinh|L75, chọn trước phiên · Tằm Ngủ · không dồn, thu trễ 0,8s, khóa tuổi tại lúc thu thật, nới tầm đến 7. Tẩy trước khi chín.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
 |09 AI và khắc chế|Tẩy trước khi chín. Cân đợt độc kịp trả trước lúc tẩy.|
-|10 Dấu hiệu|Báo phạm vi có thể tránh trước nhả, đánh dấu nhịp phụ nếu trúng biến cố.|
+|10 Dấu hiệu|Báo lúc nhả và nhịp chạm. Chỉ hiện «Né» khi thật sự né, giữ nguyên vị trí.|
 |11 Kiểm tra|Thử nhánh thường và hiếm riêng, giải trừ giữa hai nhịp. Không dùng lại lực đã tiêu. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
 
@@ -176,7 +178,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R9 / R19 / R29. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R9 · 183,75 / 198,5985 / 214,0657 / 229,5328 / 245<br>R19 · 245 / 262,8182 / 281,3788 / 299,9394 / 318,5<br>R29 · 318,5 / 339,2879 / 360,9419 / 382,596 / 404,25<br>Hồi chiêu 8s · 0,25 + 0,25s.|
 |04 Kích hoạt và kết thúc|Tầm 5 tiêu một vết để rải X trong 3s lên thân đó. Vết đã dùng không nhận lần hai.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Đổi ba nhịp thành hai cách 1,5s, tổng không tăng.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -195,11 +197,11 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R11 / R21. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R11 · 93,75 / 101,3258 / 109,2172 / 117,1086 / 125<br>R21 · 125 / 134,0909 / 143,5606 / 153,0303 / 162,5<br>Hồi chiêu 10s · 0,25 + 0,25s.|
 |04 Kích hoạt và kết thúc|Chọn đồng minh trong 5, sau 0,4s tẩy một độc cho phép và hồi X khi tẩy được. Quá muộn không cứu.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Bỏ hồi để tẩy sớm 0,2s khi nhịp độc sắp tới.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
-|09 AI và khắc chế|Chỉ dùng nếu kịp trước lần giải quyết. Nhử bằng hành động ngắn hoặc tẩy sớm.|
+|09 AI và khắc chế|Chỉ dùng nếu kịp trước lần giải quyết. Tự tẩy nếu đủ điều kiện.|
 |10 Dấu hiệu|Báo rõ thành công, quá hạn hoặc bị miễn.|
 |11 Kiểm tra|Đặt sự kiện đúng hạn và sát hai phía hạn. Không ngắt đòn đã nhả. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -214,11 +216,11 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R13 / R23. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R13 · 8,96 / 8,7273 / 8,4848 / 8,2424 / 8<br>R23 · 8 / 7,8642 / 7,7228 / 7,5814 / 7,44<br>Hồi chiêu xem dãy CD · 0,25 + 0,25s.|
 |04 Kích hoạt và kết thúc|Trong 2s sau tự tẩy độc thật trên mình hoặc đồng minh chuyển một lần tẩy thành một liều. Đủ liều thì giữ.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Giữ quyền chiết tới 2,5s khi kho đang đủ liều, không tự sinh.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
-|09 AI và khắc chế|Chỉ dùng nếu kịp trước lần giải quyết. Nhử bằng hành động ngắn hoặc tẩy sớm.|
+|09 AI và khắc chế|Chỉ dùng nếu kịp trước lần giải quyết. Tự tẩy nếu đủ điều kiện.|
 |10 Dấu hiệu|Báo rõ thành công, quá hạn hoặc bị miễn.|
 |11 Kiểm tra|Đặt sự kiện đúng hạn và sát hai phía hạn. Không ngắt đòn đã nhả. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -232,12 +234,12 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |01 Nhận diện|Độc Tu · Chủ động · Mộc · Đề xuất.|
 |02 Học|R15 / R25. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R15 · 71,25 / 77,0076 / 83,0051 / 89,0025 / 95<br>R25 · 95 / 101,9091 / 109,1061 / 116,303 / 123,5<br>Hồi chiêu 12s · 0,40 + 0,30s.|
-|04 Kích hoạt và kết thúc|Tạo sương bán kính 2 tại điểm trong 5, ba nhịp X cách 1s, không ghi vào mẫu. Rời sương để né.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|04 Kích hoạt và kết thúc|Tạo sương bán kính 2 tại điểm trong 5, ba nhịp X cách 1s, không ghi vào mẫu. Ngoài vùng thì không nhận nhịp sương, độc đã gắn vẫn chạy.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Đặt sương lệch theo hướng rút 1 ô trước nhả, vẫn trong tầm.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
-|09 AI và khắc chế|So số thân còn ở trong hình khi trả lực. Tản ngang thay vì rút dọc.|
+|09 AI và khắc chế|So số thân còn ở trong hình khi trả lực. Từng thân có quyền né tự xét độc lập.|
 |10 Dấu hiệu|Đánh dấu hướng và thời điểm khép vùng.|
 |11 Kiểm tra|Cho bốn thân cùng ở trong vùng. Không bỏ thân thứ tư, không trả hai lần vì chạm hai mép. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -257,7 +259,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |07 Chuyên tinh|L75, chọn trước phiên · Ngân Châm · tốc 21 thay 13, chỉ thu mẫu và độc vết, để cổ nguyên. Dùng thân chắn chặn tuyến.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
 |09 AI và khắc chế|Dùng thân chắn chặn tuyến. Cân đợt độc kịp trả trước lúc tẩy.|
-|10 Dấu hiệu|Báo phạm vi có thể tránh trước nhả, đánh dấu nhịp phụ nếu trúng biến cố.|
+|10 Dấu hiệu|Báo lúc nhả và nhịp chạm. Chỉ hiện «Né» khi thật sự né, giữ nguyên vị trí.|
 |11 Kiểm tra|Thử nhánh thường và hiếm riêng, giải trừ giữa hai nhịp. Không dùng lại lực đã tiêu. Có trong tập hành động mô phỏng giản lược.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
 
@@ -271,11 +273,11 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R21. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R21 · 157,5 / 170,2273 / 183,4848 / 196,7424 / 210<br>Hồi chiêu 12s · 0,40 + 0,30s.|
 |04 Kích hoạt và kết thúc|Bắn 6 ô, chạm đúng thân đang mang mẫu làm giảm hồi nhận 25% trong 3s. Không giảm khiên.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Thay giảm hồi bằng giảm khiên mới 20% trong 2s.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
-|09 AI và khắc chế|So thời điểm đòn tới với lúc đỡ sẵn sàng. Nhử hết hạn rồi đổi góc.|
+|09 AI và khắc chế|So thời điểm đòn tới với lúc đỡ sẵn sàng. Đòn đến sau khi hết hạn xuyên lớp đỡ này.|
 |10 Dấu hiệu|Hiện phần quỹ còn thật và hướng hở.|
 |11 Kiểm tra|Đổi nguồn từ trước mặt sang bên hông ngay trước tiếp xúc. Đỡ không được vượt phạm vi ghi trên thẻ. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
@@ -290,7 +292,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R27. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R27 · 16,8 / 16,3636 / 15,9091 / 15,4545 / 15<br>Hồi chiêu xem dãy CD · 0,40 + 0,30s.|
 |04 Kích hoạt và kết thúc|Chuyển một cổ non tới đích có vết trong 3 ô từ vật chủ và 6 ô từ chủ, giữ 90% dư, tiêu vết và quyền chuyển.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Bỏ vật chủ cũ chỉ sau khi xác nhận đích chưa có cổ, thất bại giữ nguyên tuổi.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -314,7 +316,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |07 Chuyên tinh|L75, chọn trước phiên · Vạn Dược · dùng hai liều làm một đợt bán kính 3 quanh chủ, chia tổng 2X theo thiếu máu, tẩy tối đa hai khoản độc nguy hiểm nhất. Tách đội để giảm tác dụng.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
 |09 AI và khắc chế|Tách đội để giảm tác dụng. Cân đợt độc kịp trả trước lúc tẩy.|
-|10 Dấu hiệu|Báo phạm vi có thể tránh trước nhả, đánh dấu nhịp phụ nếu trúng biến cố.|
+|10 Dấu hiệu|Báo lúc nhả và nhịp chạm. Chỉ hiện «Né» khi thật sự né, giữ nguyên vị trí.|
 |11 Kiểm tra|Thử nhánh thường và hiếm riêng, giải trừ giữa hai nhịp. Không dùng lại lực đã tiêu. Chưa đo riêng trong đấu tay đôi.|
 |12 Quyết định|Chờ duyệt. Không kích hoạt trong game.|
 
@@ -328,7 +330,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R2 / R12 / R22. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R2 · 33,75 / 36,4773 / 39,3182 / 42,1591 / 45<br>R12 · 45 / 48,2727 / 51,6818 / 55,0909 / 58,5<br>R22 · 58,5 / 62,3182 / 66,2955 / 70,2727 / 74,25<br>Hồi nội 5s · tự động.|
 |04 Kích hoạt và kết thúc|Mẫu đi đủ ba nhịp mở lần châm chính kế thêm X trong 2s trên đích cũ.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Giữ lực cho E lên đúng đích thêm 0,5s nếu nó khuất rồi hiện.|
 |07 Chuyên tinh|L75, chọn trước phiên · Giải Phẫu · mất lực thêm, E hợp lệ kế ghi vết dẫn 2s thay vì phải châm xuyên.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -347,7 +349,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R4 / R14 / R24. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R4 · 60 / 64,8485 / 69,899 / 74,9495 / 80<br>R14 · 80 / 85,8182 / 91,8788 / 97,9394 / 104<br>R24 · 104 / 110,7879 / 117,8586 / 124,9293 / 132<br>Hồi nội 6s · tự động.|
 |04 Kích hoạt và kết thúc|Đặt cổ lên thân có mẫu ít nhất 1s cộng X vào nhịp cuối cổ gốc. Thu sớm mất thưởng này.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Khi chủng sắp bị thu cho bỏ men để giữ nhịp cuối độc lập, không cộng X.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -366,7 +368,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R7 / R17 / R27. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R7 · 8,96 / 8,7273 / 8,4848 / 8,2424 / 8<br>R17 · 8 / 7,8642 / 7,7228 / 7,5814 / 7,44<br>R27 · 7,44 / 7,3236 / 7,2024 / 7,0812 / 6,96<br>Hồi nội xem dãy CD · tự động.|
 |04 Kích hoạt và kết thúc|Tự giải khi còn dưới 40% máu tăng tốc chạy 25% trong 2s.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Ưu tiên chạy về đồng đội bị độc, thêm 0,3s khi đi đúng hướng.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -385,7 +387,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R11 / R21. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R11 · 6,72 / 6,5455 / 6,3636 / 6,1818 / 6<br>R21 · 6 / 5,8982 / 5,7921 / 5,6861 / 5,58<br>Hồi nội xem dãy CD · tự động.|
 |04 Kích hoạt và kết thúc|Khi vật chủ chết còn cổ non chuyển 60% dư đến thân gần nhất trong 3 ô. Mầm chuyển giữ tuổi, cấm chuyển tiếp.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Từ chối chuyển tới vật chủ sắp tẩy, không lây sang đích bất hợp lệ.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -404,7 +406,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R12 / R22. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R12 · 5,6 / 5,4545 / 5,303 / 5,1515 / 5<br>R22 · 5 / 4,9152 / 4,8268 / 4,7384 / 4,65<br>Hồi nội xem dãy CD · tự động.|
 |04 Kích hoạt và kết thúc|Mất mục tiêu F11 trước nhả giữ vết chưa tẩy thêm 1s một lần. Kim đã rời tay không hoàn.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Giữ liều cho cùng đích nếu mất tầm rồi thấy lại trước hạn.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -423,7 +425,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R14 / R24. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R14 · 67,5 / 72,9545 / 78,6364 / 84,3182 / 90<br>R24 · 90 / 96,5455 / 103,3636 / 110,1818 / 117<br>Hồi nội 6s · tự động.|
 |04 Kích hoạt và kết thúc|Tẩy trước nhịp kế dưới 0,4s cho người được giải khiên X trong 2s. Không thưởng độc hết hạn.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Đổi khiên thành hồi nửa X nếu nhịp độc vừa tránh có thể chí tử.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -442,7 +444,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R16 / R26. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R16 · 82,5 / 89,1667 / 96,1111 / 103,0556 / 110<br>R26 · 110 / 118 / 126,3333 / 134,6667 / 143<br>Hồi nội 9s · tự động.|
 |04 Kích hoạt và kết thúc|Chiết liều thứ hai che chủ X trong 2s. Không kích khi đã đầy.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Cho người vừa được giải nhận khiên thay chủ trong 4 ô.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -461,7 +463,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R18 / R28. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R18 · 71,25 / 77,0076 / 83,0051 / 89,0025 / 95<br>R28 · 95 / 101,9091 / 109,1061 / 116,303 / 123,5<br>Hồi nội 7s · tự động.|
 |04 Kích hoạt và kết thúc|Kim F08 xuyên hai thân cho vết xa nhất thêm X lúc F11 phát tác lần đầu. Tẩy mất.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Ưu tiên vết xa còn sống tại lúc châm, không bẻ sang đích khác sau đó.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -480,7 +482,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R22. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R22 · 7,84 / 7,6364 / 7,4242 / 7,2121 / 7<br>Hồi nội xem dãy CD · tự động.|
 |04 Kích hoạt và kết thúc|Địch tự rời sương sau hai nhịp cho kim kế nhắm nó trong 2s thêm 2 ô tầm. Không bám tên.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Bỏ tầm thêm đổi tốc kim tăng 3 ô/s trên đường cũ.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -499,7 +501,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R24. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|CD · R24 · 10,08 / 9,8182 / 9,5455 / 9,2727 / 9<br>Hồi nội xem dãy CD · tự động.|
 |04 Kích hoạt và kết thúc|Khi đồng đội trong 4 ô còn dưới 30% máu do độc, F13 kế trong 2s bỏ trễ 0,4s. Vẫn cần nhả.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Nếu hai người cùng nguy, giữ cơ hội cho người có nhịp sớm hơn.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -518,7 +520,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R26. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R26 · 120 / 129,697 / 139,798 / 149,899 / 160<br>Hồi nội 10s · tự động.|
 |04 Kích hoạt và kết thúc|Tự thu cổ chín sau ba nhịp gây thêm X trên một vật chủ nhiều HP còn lại nhất. Mầm con bị loại.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Chọn thân bị tẩy sắp tới thay HP cao khi quan sát được thanh niệm.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -537,7 +539,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R28. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R28 · 135 / 145,9091 / 157,2727 / 168,6364 / 180<br>Hồi nội 16s · tự động.|
 |04 Kích hoạt và kết thúc|Sau tẩy cho hai người khác nhau trong 5s, hồi X cho chủ nếu còn sống. Không tự sinh liều.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Bỏ hồi cá nhân để chia đều cho hai người vừa giải còn trong 4 ô.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
@@ -556,7 +558,7 @@ Kim tốc 13, dừng ở thân đầu. Mỗi cặp chủ và nạn nhân có m�
 |02 Học|R30. [Điều kiện chung](luat.md). Chưa gán nguồn hoặc chi phí.|
 |03 Thông số|X · R30 · 97,5 / 105,3788 / 113,5859 / 121,7929 / 130<br>Hồi nội 10s · tự động.|
 |04 Kích hoạt và kết thúc|Một liều F29 ngăn được độc có dư lớn hơn X cho khiên X 2s trên người vừa tẩy.|
-|05 Biến cố|Không bốc thêm. Xét điều kiện thật, né và kháng như luật chung.|
+|05 Biến cố|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ.|
 |06 Thành thạo|L50 · Giữ khiên cho lần độc kế trong 2s thay mọi sát thương, kéo hạn tới 3s.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Cùng chủ và thế hệ. Rút, tẩy và chuyển tranh cùng một khoản còn lại.|
