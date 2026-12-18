@@ -1,0 +1,248 @@
+{
+  "pin": "bc45ea495a7be76d7266a7af0efaa67c9b3d614d",
+  "artifact": {
+    "run": 48204785960,
+    "id": 16239781554,
+    "source": "c8a1d7f19bb98cb810c3bbbad64a996bec78d55a",
+    "zipBytes": 2197343,
+    "zipSHA256": "d794828013eb85c26a2c7949e7ca3c5cd0a51b45a9cd790b0c8918739f34c308",
+    "saveSHA256": "7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06",
+    "tick": 6492,
+    "roster": 12,
+    "coldReloads": 99,
+    "saveVersion": 5
+  },
+  "receiptCounts": {
+    "wage": 1460,
+    "merchant_pill": 686,
+    "market": 358,
+    "field_seed": 64,
+    "market_buy": 44,
+    "merchant_buyback": 34,
+    "pve_autonomous_trip": 27,
+    "production_fee": 19,
+    "forge_upgrade": 17,
+    "merchant_personal_export": 9,
+    "building_upgrade": 4,
+    "merchant_equipment": 4,
+    "r24_hunt_day": 4,
+    "forge_construction": 1,
+    "eco01_origin_vein": 1
+  },
+  "funding": {
+    "mint": {
+      "n": 1365,
+      "gross": 88730,
+      "tax": 26616,
+      "net": 62114
+    },
+    "specialist": {
+      "n": 18,
+      "gross": 11160,
+      "tax": 3348,
+      "net": 7812
+    },
+    "legacy": {
+      "n": 77,
+      "paid": 123,
+      "due": 123
+    }
+  },
+  "profession": {
+    "mining": [
+      690,
+      45776,
+      45776,
+      13732
+    ],
+    "forestry": [
+      419,
+      24920,
+      24920,
+      7476
+    ],
+    "alchemy": [
+      73,
+      15480,
+      15610,
+      4682
+    ],
+    "forging": [
+      1,
+      960,
+      1008,
+      302
+    ],
+    "herbalism": [
+      128,
+      768,
+      768,
+      230
+    ],
+    "logistics": [
+      54,
+      648,
+      648,
+      194
+    ],
+    "talisman": [
+      15,
+      9000,
+      9000,
+      2700
+    ],
+    "formation": [
+      3,
+      2160,
+      2160,
+      648
+    ]
+  },
+  "flows": {
+    "market": 20806,
+    "distributed": 5191,
+    "sectMarket": 15615,
+    "npcBuy": 2804,
+    "pill": 6587,
+    "gear": 113,
+    "attune": 2208,
+    "buyback": 142,
+    "personalExport": 26,
+    "exportTax": 3,
+    "hunt": 4096,
+    "huntKillsDailyReceipt": 162,
+    "origin": 1000,
+    "originNet": 998,
+    "seed": 7,
+    "capital": 4766,
+    "fees": 129,
+    "formationGross": 840,
+    "formationNet": 588,
+    "formationTax": 252
+  },
+  "closing": {
+    "treasury": 36643,
+    "wallets": 70335,
+    "combined": 106978,
+    "top3Wallets": 48440,
+    "min": 467,
+    "max": 18946,
+    "legacyInitialTotalMoney": 1630
+  },
+  "pill": [
+    [
+      "sx02_heal_r01_q1",
+      4,
+      8
+    ],
+    [
+      "sx02_heal_r01_q2",
+      18,
+      15
+    ],
+    [
+      "sx02_tuvi_r01_q1",
+      525,
+      8
+    ],
+    [
+      "sx02_tuvi_r01_q2",
+      139,
+      15
+    ]
+  ],
+  "ci339": {
+    "run": 48208763472,
+    "job": 147982762801,
+    "reason": "save_failed",
+    "tick": 6674,
+    "artifactCount": 0
+  },
+  "v3": {
+    "mine": {
+      "ci": 363,
+      "run": 48695863844,
+      "job": 149682714967,
+      "output": 300,
+      "gross": 25,
+      "tax": 7,
+      "net": 18,
+      "minutes": 2,
+      "sale": 24,
+      "distributed": 6,
+      "sectSale": 18
+    },
+    "brew": {
+      "ci": 363,
+      "output": 30,
+      "gross": 60,
+      "tax": 18,
+      "net": 42,
+      "minutes": 2,
+      "outputNPCQuote": 360,
+      "inputNPCQuote": 38
+    },
+    "forge": {
+      "ci": 364,
+      "run": 48697808498,
+      "job": 149689418757,
+      "output": 1,
+      "gross": 180,
+      "tax": 54,
+      "net": 126,
+      "minutes": 6,
+      "inputNPCQuote": 52
+    },
+    "field": {
+      "ci": 369,
+      "run": 48705789760,
+      "job": 149716487903,
+      "ordinary": {
+        "q1": 500,
+        "q2": 100,
+        "care": 10,
+        "minutes": 3
+      },
+      "improved": {
+        "q1": 300,
+        "q2": 200,
+        "q4": 100,
+        "care": 10,
+        "minutes": 4
+      },
+      "gradedSale": {
+        "qty": 100,
+        "gross": 6,
+        "sect": 5,
+        "distributed": 1
+      }
+    },
+    "ci370": {
+      "run": 48706999892,
+      "job": 149720581337,
+      "status": "failure",
+      "safe02": "pass per scoped checkpoint; not full CI pass"
+    },
+    "ci371": {
+      "run": 48708570301,
+      "job": 149725854730,
+      "status": "failure",
+      "actualSpecialBOM": "100 thanh_linh_qua + 200 thanh_linh_thao + 50 linh_moc -> 30 heal Q1",
+      "note": "partial fixture evidence only"
+    }
+  },
+  "assumptions": {
+    "laborTax": 30,
+    "healPrice": 8,
+    "gradeQ1Ratios": [
+      1,
+      0.8333333333333334,
+      0.5
+    ],
+    "spendingModes": [
+      "none",
+      "heal_only"
+    ],
+    "note": "Historical Q1 price 8 supported also by V3 export quote 12 per dose and unchanged source 1.5 export multiplier; no V3 paid consumption receipt claimed. Care external, modeled nominal."
+  }
+}
