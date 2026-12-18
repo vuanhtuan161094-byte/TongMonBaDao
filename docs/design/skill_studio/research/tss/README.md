@@ -1,10 +1,14 @@
 # Tông Môn Bá Đạo · Nền tảng kỹ năng 12 phái
 
+**TSS03 sửa kiến trúc và TSS04 Kiếm Tu · [16 thẻ tiếp theo và F11](sword.md)**
+
+Mỗi phái có đúng một kho. Không chia nhánh và không có biến thể A/B. Mọi thống kê nhánh và A/B bên dưới chỉ mô tả kho lịch sử. Không ánh xạ tự động sang kỹ năng mới. Các nhãn phong cách không giới hạn cách phối hợp.
+
 **TSS01–03 · 18/12/2026 · Bản thiết kế để duyệt trên PR #72.** Không cấp quyền học, không thay thông số, nguồn, Save, combat, VFX hay công cụ Studio. [CF02 §12](../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md#12-owner-acceptance--2026-12-12-0957-ict) và [các thẻ Kiếm đã chọn](../sword/README.md) được ưu tiên. Các nhánh, giới hạn và ID trước lần đặt lại quyết định combat ngày 12/12 chỉ dùng đối chiếu.
 
 |Câu hỏi|Nơi tra|
 |---|---|
-|Mỗi phái chơi thế nào, AI chọn gì khi gặp bầy, Boss và người chơi?|[12 hồ sơ, 39 hướng chính và 11 cách phối hợp lai](schools.md)|
+|Mỗi phái chơi thế nào, AI chọn gì khi gặp bầy, Boss và người chơi?|[12 kho và ví dụ phối hợp tự do](schools.md)|
 |Cơ chế nào có thể mượn nguyên lý, dễ hỏng ở đâu?|[22 game và đối chiếu cơ chế](research.md)|
 |Cần lọc theo phái, chức năng hoặc mức duyệt?|[204 mục](mechanics.csv) gồm 28 nhóm Kiếm, 160 đề xuất và 16 ý tưởng Chưởng tách khỏi ID|
 |Kỹ năng cũ cần xem lại thế nào?|[420 nhóm](families.csv) và [2.196 ID](ids.csv)|
@@ -41,7 +45,7 @@
 - [ids.csv](ids.csv) ghi đúng thứ tự nguồn. Đường dẫn là `branches/{shard}.json` tính từ Skill Studio. Dùng row0 đếm từ 0 cho cả rows và source_rows. Cột replaces lấy từ replaces_skill_id, không dùng nhãn rare_divine làm ID. Ô trống trong báo cáo có thể là null hoặc chuỗi rỗng nguồn.
 - signature so sánh effect, element, shape, hit_count và target_limit cũ. Có 45/1.640 liên kết thay đổi chữ ký này. Cột changed_vs_human so từng bản với Nhân, kể cả khi trống cha. 59 là số nhóm có ít nhất một khác biệt. Chữ ký không thể hiện sự kiện, sát thương, góc thực hoặc logic AI.
 - paired_fields ở dòng B so với A tương ứng theo 12 trường từ effect qua health_cost_ratio của source_fields, giữ khác biệt giữa null và 0. first_family là đại diện cụm bằng nhau, không chỉ định bản ưu tiên. Không suy ra trùng hành vi runtime.
-- design_ref chỉ dẫn tới cụm ý tưởng cùng nhánh. Đây không phải bảng di chuyển ID. Chẳng hạn Đao Tu có dữ liệu cũ ghi Phá Vây Khai Sơn là đơn mục tiêu tầm 8. Trước khi thiết kế thành quét cận chiến cần xem lại đơn vị và hình học thật. Không âm thầm thay tầm.
+- design_ref chỉ ghi tình trạng đối chiếu lịch sử. Đây không phải bảng di chuyển ID. Chẳng hạn Đao Tu có dữ liệu cũ ghi Phá Vây Khai Sơn là đơn mục tiêu tầm 8. Trước khi thiết kế thành quét cận chiến cần xem lại đơn vị và hình học thật. Không âm thầm thay tầm.
 
 |Hướng xử lý|Nhóm|Câu hỏi khi duyệt thẻ|
 |---|---:|---|
@@ -58,4 +62,4 @@ Thứ tự phân loại đi từ Chưởng, Kiếm, loại kỹ năng đến đ�
 
 ## Quyết định đề xuất cho vòng tiếp
 
-Giữ đủ sáu hướng Kiếm. Ưu tiên xem thẻ F11 đã mở, sau đó P12 theo hướng tầm xa. Song song đối chiếu nguồn Chưởng và 136 cha trống trước khi chuyển ID. Với phái mới, thử trước ba cặp dễ lẫn là Đao với Quyền, Trận với Phù, Độc với Chú. Hai hướng chỉ khác hệ số khi chạy cùng tình huống cần thiết kế lại. Chưa có quyết định loại kỹ năng, khóa thiết kế hay cho phép triển khai.
+Giữ đủ sáu hướng Kiếm. Ưu tiên xem thẻ F11 đã mở, sau đó duyệt các đề xuất P12 đến P30. Song song đối chiếu nguồn Chưởng và 136 cha trống trước khi chuyển ID. Với phái mới, thử trước ba cặp dễ lẫn là Đao với Quyền, Trận với Phù, Độc với Chú. Hai hướng chỉ khác hệ số khi chạy cùng tình huống cần thiết kế lại. Chưa có quyết định loại kỹ năng, khóa thiết kế hay cho phép triển khai.
