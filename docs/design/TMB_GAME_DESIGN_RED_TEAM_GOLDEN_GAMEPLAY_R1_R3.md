@@ -57,3 +57,26 @@ Ablation/comparator:
 
 ## 5. Decision rules / next owner choice
 Keep existing mechanics unless source-proven blocker or measured fun problem is reproduced and owner chooses change. Prioritize (1) reachability/first complete loop, (2) financial/resource viability across paths, (3) distinct native encounter/build choices, (4) progression readability and personal attachment, (5) content expansion/art. Proposed evaluation gates: at least two feasible policies with genuine tradeoffs; first useful gear accessible through actual producer/consumer; at least two actual encounter contexts where reasonable changes affect results; clear next goal and failure explanation; earned legal Save/resume and no duplicate receipts. These are candidate qualitative gates, not new gameplay numbers or release pass. If only one path works, investigate resource access, opportunity cost, gated feature or UX before tuning. No additional QA suite; existing focused gate when code changes authorized. Next owner options: A source-backed quantitative economy/loot/build comparative model (read-only, fixed assumptions); B actual New Game 30-minute then R1–R3 playtest if authorized and runtime accessible; C focused decision design review on first-loop blocker only. Do not start a new Studio, new Harness, parallel Save or blanket design reset.
+
+## 6. Quantitative balance experiment (owner A, 18/12/2026)
+Read pin 453eb1092c7581e4c06018c5b770c4e69fe5c836; write base 3081a00c0deaf9ca38a8f9cf0b6bf9af1b20449a (intervening diff only PvE checkpoint). [Model](research/tmb_r1_r3_quantitative_model.cjs), [input projection and exact source blobs](research/tmb_r1_r3_quantitative_inputs.json), [executed results](research/tmb_r1_r3_quantitative_results.json). Run node docs/design/research/tmb_r1_r3_quantitative_model.cjs. Same JS function executed in connector, NOT Godot or checkout. No gameplay/Save/CI edits.
+R1 model: 432 scenarios = 4 role policies ×3 horizons (1/7/30 days) ×2 hunt regimes ×3 taxes ×2 market conditions ×3 kill rates. Six hypothetical worker-equivalents, 60 sim minutes active/day, 1000 LT treasury and zero stock assumed, 2 heal doses per hunter/day and one Q1 sword/day target. Nominal batch rates; one finite node per extraction material, assume refill during idle, daily aggregated sequential jobs. No travel, real concurrent scheduler, construction/recruitment, grade, Qi or startup gates. Standard work treated as LT wage based on CI363/364 example only, crop care CT treated as external LT assumption. Cash admission and stock constraints, whole-lot export, next BOM reserve and assumed 25% dispatch share (not direct sale; direct sell credits treasury). No personal spending back to sect, NPC purchase, other loot, recovery or capital event. Hunt continues even with insufficient heal: infeasible healing target, not viable strategy. Species mix and 12 kills/hour from PVE R12 sensitivity assumptions only; not measurements. Priority sixfold eligible R1 cap not reached in model; no activation. Ledger identity checked each run. No R2/R3 hunt income invented.
+R1–R3 candidate kit: one batch each Q1 heal/tuvi/body/break and ordinary sword; aggregate raw inputs, rounded whole source batches, refine 200→100, 30 work/2min. Serial nominal minutes not active labor or wall ETA; excludes facility/learning gate, quality, travel, regrow wait. Unknown animal selectors separately reported, never valued at zero. Q4 alternate without essence still requires animal inputs. 327 templates/1962 variants/654 HOLD; incidence is not actual consumption. New Game activates eligible V3 ordinary jobs; R12 pilot not player-activatable. Candidate tables are not all enabled.
+Loot/gate: 20000 samples/class or bonus, 160000 samples including deterministic guaranteed drops, seed 20261218; eligible independent loot before caps, not useful-item guarantee. Gate final floor 14% of realm ×10% loss, assumes refill and same-gate pity. Body rates reference anchors only. 
+
+| Realm | Kit work | Serial nominal min | Care CT | Base-only Tu Vi h | Specialized h |
+|---|---:|---:|---:|---:|---:|
+| R1 | 710 | 39 | 50 | 166.67 | 83.33 |
+| R2 | 865 | 55 | 75 | 211.67 | 105.83 |
+| R3 | 895 | 56 | 75 | 270.00 | 135.00 |
+
+Seven-day R1 shared-cap slice (25% tax, market open, 12 kills/hunter/day):
+
+| Policy | Treasury | Personal | Sales | Hunt | Swords | Missing heal | Unfunded |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| hunt | 25 | 3131 | 1596 | 840 | 0 | 42 | 18 |
+| production | 73 | 3161 | 2244 | 0 | 0 | 0 | 18 |
+| craft | 111 | 3659 | 2402 | 388 | 0 | 14 | 32 |
+| balanced | 135 | 4115 | 2498 | 772 | 0 | 28 | 32 |
+
+Techniques: 252 earned rows, 36 R<=3 (36 flag combat_effects_enabled false), 1408 direct study rows. Not proof of unavailable associated active skills; trace opt-in and actual consumers. No measured dominance, deadlock or live strategy ranking; omitted personal purchases and timing can reverse results. R2/R3 integrated policy model, actual combat utility and human fun remain unknown. Next calibrate with existing CI336/339 earned receipts (no new CI), wage/dispatch timing, actual funded demand/consumption, kill and useful craft/loot. No tuning, no new QA, no lock changes.

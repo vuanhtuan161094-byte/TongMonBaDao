@@ -1,0 +1,3741 @@
+{
+  "pin": "453eb1092c7581e4c06018c5b770c4e69fe5c836",
+  "blobs": {
+    "godot/data/economy/v3_r1_r3/materials.json": "b0bcb8c28ebf8850c87c10bbd25d2993928b6484",
+    "godot/data/economy/v3_r1_r3/medicine.json": "65559afc775cc55943a2225c18001ab17168ed45",
+    "godot/data/economy/v3_r1_r3/gear.json": "0294af675a4f8b89b666b8a1dc18e2c5f7271204",
+    "godot/data/economy/v3_r1_r3/realms.json": "8dc798547f693a3b1f7ef4a6ec66d42ab536caf4",
+    "godot/data/economy/v3_r1_r3/body.json": "01d17ee670f5ce66c7dfddfcaa12a40675d5b0d8",
+    "godot/data/economy/v3_r1_r3/loot.json": "d36daed07edaccf7c734485c482b457d4aa6d790",
+    "godot/data/combat/r24_earned_techniques.json": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+    "godot/data/combat/r24_direct_skill_study.json": "a6682220cf623698dbb7e5cf3fedbc8a00deae23",
+    "godot/src/simulation/equipment/r24_earned_gear.gd": "ac2dff9f70f17bae733c0df2844df9ae4dfe1cf2",
+    "godot/src/simulation/combat/pve_per_kill_reward_v1.gd": "f70f8d8d25a8e3486a0284a122e865a6d5528a0c",
+    "godot/src/simulation/cultivation/disciple_progression_balance_v2.gd": "9a1116eb67423d88c843476250da2e779ad0f372",
+    "godot/src/simulation/combat/pve_r12_balance_v1.gd": "cc1429364efb95dddd57f6ac7063e56b27b0f0a8",
+    "godot/src/simulation/resource/resource_registry.gd": "f52241dedf04bb8638df416e273c8867a2667f0b"
+  },
+  "C": {
+    "loot": [
+      0.005,
+      0.05,
+      0.25,
+      0.6,
+      1
+    ],
+    "hunt": {
+      "truc_thu": 4,
+      "thanh_lang": 6,
+      "hac_lang": 8
+    },
+    "cap": 120,
+    "mult": 6,
+    "base": 1000,
+    "special": 2,
+    "totals": [
+      10000000,
+      12700000,
+      16200000
+    ],
+    "body": [
+      250,
+      750,
+      1500
+    ],
+    "weights": {
+      "truc_thu": 0.65,
+      "thanh_lang": 0.3,
+      "hac_lang": 0.05
+    },
+    "killRef": 12
+  },
+  "prices": {
+    "linh_moc": 2,
+    "thanh_thiet": 8,
+    "thanh_linh_thao": 6,
+    "linh_coc": 4,
+    "tu_van_thao": 16,
+    "huyen_thiet": 34,
+    "tinh_lang_bi": 10
+  },
+  "materials": [
+    {
+      "id": "thanh_linh_thao",
+      "name": "Thanh Linh Thao",
+      "family": "herb",
+      "first_realm": 1,
+      "prep_realm": 1,
+      "facility_level": 1,
+      "profession_min": 0,
+      "units": 600,
+      "cycle_minutes": 3,
+      "standard_work": 20,
+      "external_seed_or_care_cost_CT": 10,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": null,
+      "capacity_batches": null,
+      "reference_unit_cost_CT": 0.05
+    },
+    {
+      "id": "linh_moc",
+      "name": "Linh Moc",
+      "family": "wood",
+      "first_realm": 1,
+      "prep_realm": 1,
+      "facility_level": 1,
+      "profession_min": 0,
+      "units": 400,
+      "cycle_minutes": 2,
+      "standard_work": 20,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 4,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.05
+    },
+    {
+      "id": "thanh_thiet",
+      "name": "Thanh Thiet",
+      "family": "ore",
+      "first_realm": 1,
+      "prep_realm": 1,
+      "facility_level": 1,
+      "profession_min": 0,
+      "units": 300,
+      "cycle_minutes": 2,
+      "standard_work": 25,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 4,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.08333333
+    },
+    {
+      "id": "linh_coc",
+      "name": "Linh Coc",
+      "family": "herb",
+      "first_realm": 1,
+      "prep_realm": 1,
+      "facility_level": 1,
+      "profession_min": 0,
+      "units": 600,
+      "cycle_minutes": 3,
+      "standard_work": 20,
+      "external_seed_or_care_cost_CT": 10,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": null,
+      "capacity_batches": null,
+      "reference_unit_cost_CT": 0.05
+    },
+    {
+      "id": "tu_van_thao",
+      "name": "Tu Van Thao",
+      "family": "herb",
+      "first_realm": 2,
+      "prep_realm": 1,
+      "facility_level": 4,
+      "profession_min": 2,
+      "units": 600,
+      "cycle_minutes": 4,
+      "standard_work": 30,
+      "external_seed_or_care_cost_CT": 15,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": null,
+      "capacity_batches": null,
+      "reference_unit_cost_CT": 0.075
+    },
+    {
+      "id": "forest_r01_wood2",
+      "name": "Thanh Truc",
+      "family": "wood",
+      "first_realm": 1,
+      "prep_realm": 1,
+      "facility_level": 1,
+      "profession_min": 0,
+      "units": 350,
+      "cycle_minutes": 3,
+      "standard_work": 25,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 6,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.07142857
+    },
+    {
+      "id": "forest_r02_wood",
+      "name": "Thanh Truc Moc",
+      "family": "wood",
+      "first_realm": 2,
+      "prep_realm": 1,
+      "facility_level": 4,
+      "profession_min": 2,
+      "units": 400,
+      "cycle_minutes": 3,
+      "standard_work": 30,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 6,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.075
+    },
+    {
+      "id": "forest_r02_wood2",
+      "name": "Luc Van Sam",
+      "family": "wood",
+      "first_realm": 2,
+      "prep_realm": 1,
+      "facility_level": 4,
+      "profession_min": 2,
+      "units": 300,
+      "cycle_minutes": 4,
+      "standard_work": 35,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 8,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.11666667
+    },
+    {
+      "id": "ore_r01_c2",
+      "name": "Xich Dong",
+      "family": "ore",
+      "first_realm": 1,
+      "prep_realm": 1,
+      "facility_level": 1,
+      "profession_min": 0,
+      "units": 250,
+      "cycle_minutes": 3,
+      "standard_work": 30,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 6,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.12
+    },
+    {
+      "id": "ore_r02_c2",
+      "name": "Truc Cot Sa",
+      "family": "ore",
+      "first_realm": 2,
+      "prep_realm": 1,
+      "facility_level": 4,
+      "profession_min": 2,
+      "units": 200,
+      "cycle_minutes": 4,
+      "standard_work": 35,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 8,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.175
+    },
+    {
+      "id": "huyen_thiet",
+      "name": "Huyen Thiet",
+      "family": "ore",
+      "first_realm": 2,
+      "prep_realm": 1,
+      "facility_level": 4,
+      "profession_min": 2,
+      "units": 250,
+      "cycle_minutes": 3,
+      "standard_work": 30,
+      "external_seed_or_care_cost_CT": 0,
+      "status": "registered_source_not_earned_proof",
+      "role": "ordinary",
+      "regrow_minutes_per_batch": 6,
+      "capacity_batches": 6,
+      "reference_unit_cost_CT": 0.12
+    }
+  ],
+  "medicine": [
+    {
+      "id": "sx02_recipe_heal_r01:q1",
+      "realm": 1,
+      "family": "heal",
+      "quality": 1,
+      "base_bom": {
+        "thanh_linh_thao": 300,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "thanh_linh_thao"
+      ],
+      "aux_herbs": [],
+      "output": 30,
+      "cycle_minutes": 2,
+      "standard_work": 60,
+      "facility_level": 1,
+      "profession_min": 0,
+      "prep_realm": 1,
+      "effect_Q1": 55,
+      "effect_quality": 55,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 77.5,
+      "reference_unit_price_CT": 3.1,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_tuvi_r01:q1",
+      "realm": 1,
+      "family": "tuvi",
+      "quality": 1,
+      "base_bom": {
+        "thanh_linh_thao": 400,
+        "linh_coc": 200,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "thanh_linh_thao"
+      ],
+      "aux_herbs": [
+        "linh_coc"
+      ],
+      "output": 20,
+      "cycle_minutes": 3,
+      "standard_work": 90,
+      "facility_level": 1,
+      "profession_min": 0,
+      "prep_realm": 1,
+      "effect_Q1": 62500,
+      "effect_quality": 62500,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 122.5,
+      "reference_unit_price_CT": 7.35,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_body_r01:q1",
+      "realm": 1,
+      "family": "body",
+      "quality": 1,
+      "base_bom": {
+        "linh_coc": 400,
+        "thanh_linh_thao": 100,
+        "thanh_thiet": 100,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "linh_coc"
+      ],
+      "aux_herbs": [
+        "thanh_linh_thao"
+      ],
+      "output": 20,
+      "cycle_minutes": 3,
+      "standard_work": 90,
+      "facility_level": 1,
+      "profession_min": 0,
+      "prep_realm": 1,
+      "effect_Q1": 52084,
+      "effect_quality": 52084,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 125.8333,
+      "reference_unit_price_CT": 7.55,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_break_r01:q1",
+      "realm": 1,
+      "family": "break",
+      "quality": 1,
+      "base_bom": {
+        "thanh_linh_thao": 500,
+        "linh_coc": 200,
+        "linh_moc": 100
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "thanh_linh_thao"
+      ],
+      "aux_herbs": [
+        "linh_coc"
+      ],
+      "output": 3,
+      "cycle_minutes": 4,
+      "standard_work": 120,
+      "facility_level": 1,
+      "profession_min": 0,
+      "prep_realm": 1,
+      "effect_Q1": null,
+      "effect_quality": 5,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 160,
+      "reference_unit_price_CT": 64,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_heal_r02:q1",
+      "realm": 2,
+      "family": "heal",
+      "quality": 1,
+      "base_bom": {
+        "thanh_linh_thao": 100,
+        "tu_van_thao": 200,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "thanh_linh_thao",
+        "tu_van_thao"
+      ],
+      "aux_herbs": [],
+      "output": 30,
+      "cycle_minutes": 2,
+      "standard_work": 60,
+      "facility_level": 4,
+      "profession_min": 2,
+      "prep_realm": 1,
+      "effect_Q1": 91,
+      "effect_quality": 91,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 82.5,
+      "reference_unit_price_CT": 3.3,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_tuvi_r02:q1",
+      "realm": 2,
+      "family": "tuvi",
+      "quality": 1,
+      "base_bom": {
+        "tu_van_thao": 400,
+        "linh_coc": 200,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "tu_van_thao"
+      ],
+      "aux_herbs": [
+        "linh_coc"
+      ],
+      "output": 20,
+      "cycle_minutes": 3,
+      "standard_work": 90,
+      "facility_level": 4,
+      "profession_min": 2,
+      "prep_realm": 1,
+      "effect_Q1": 63500,
+      "effect_quality": 63500,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 132.5,
+      "reference_unit_price_CT": 7.95,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_body_r02:q1",
+      "realm": 2,
+      "family": "body",
+      "quality": 1,
+      "base_bom": {
+        "linh_coc": 300,
+        "tu_van_thao": 200,
+        "ore_r02_c2": 100,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "linh_coc"
+      ],
+      "aux_herbs": [
+        "tu_van_thao"
+      ],
+      "output": 20,
+      "cycle_minutes": 3,
+      "standard_work": 90,
+      "facility_level": 4,
+      "profession_min": 2,
+      "prep_realm": 1,
+      "effect_Q1": 52917,
+      "effect_quality": 52917,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 140,
+      "reference_unit_price_CT": 8.4,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_break_r02:q1",
+      "realm": 2,
+      "family": "break",
+      "quality": 1,
+      "base_bom": {
+        "tu_van_thao": 500,
+        "linh_coc": 200,
+        "linh_moc": 100
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "tu_van_thao"
+      ],
+      "aux_herbs": [
+        "linh_coc"
+      ],
+      "output": 3,
+      "cycle_minutes": 4,
+      "standard_work": 120,
+      "facility_level": 4,
+      "profession_min": 2,
+      "prep_realm": 1,
+      "effect_Q1": null,
+      "effect_quality": 5,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 172.5,
+      "reference_unit_price_CT": 69,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_heal_r03:q1",
+      "realm": 3,
+      "family": "heal",
+      "quality": 1,
+      "base_bom": {
+        "thanh_linh_thao": 100,
+        "tu_van_thao": 300,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "thanh_linh_thao",
+        "tu_van_thao"
+      ],
+      "aux_herbs": [],
+      "output": 30,
+      "cycle_minutes": 2,
+      "standard_work": 60,
+      "facility_level": 7,
+      "profession_min": 5,
+      "prep_realm": 2,
+      "effect_Q1": 150,
+      "effect_quality": 150,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 90,
+      "reference_unit_price_CT": 3.6,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_tuvi_r03:q1",
+      "realm": 3,
+      "family": "tuvi",
+      "quality": 1,
+      "base_bom": {
+        "tu_van_thao": 500,
+        "linh_coc": 200,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "tu_van_thao"
+      ],
+      "aux_herbs": [
+        "linh_coc"
+      ],
+      "output": 20,
+      "cycle_minutes": 3,
+      "standard_work": 90,
+      "facility_level": 7,
+      "profession_min": 5,
+      "prep_realm": 2,
+      "effect_Q1": 67500,
+      "effect_quality": 67500,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 140,
+      "reference_unit_price_CT": 8.4,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_body_r03:q1",
+      "realm": 3,
+      "family": "body",
+      "quality": 1,
+      "base_bom": {
+        "linh_coc": 400,
+        "tu_van_thao": 300,
+        "ore_r02_c2": 120,
+        "linh_moc": 50
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "linh_coc"
+      ],
+      "aux_herbs": [
+        "tu_van_thao"
+      ],
+      "output": 20,
+      "cycle_minutes": 3,
+      "standard_work": 90,
+      "facility_level": 7,
+      "profession_min": 5,
+      "prep_realm": 2,
+      "effect_Q1": 56250,
+      "effect_quality": 56250,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 156,
+      "reference_unit_price_CT": 9.36,
+      "status": "candidate"
+    },
+    {
+      "id": "sx02_recipe_break_r03:q1",
+      "realm": 3,
+      "family": "break",
+      "quality": 1,
+      "base_bom": {
+        "tu_van_thao": 600,
+        "linh_coc": 200,
+        "linh_moc": 100
+      },
+      "catalysts": {},
+      "primary_herbs": [
+        "tu_van_thao"
+      ],
+      "aux_herbs": [
+        "linh_coc"
+      ],
+      "output": 3,
+      "cycle_minutes": 4,
+      "standard_work": 120,
+      "facility_level": 7,
+      "profession_min": 5,
+      "prep_realm": 2,
+      "effect_Q1": null,
+      "effect_quality": 5,
+      "target_probability_at_A1_all_Q1": 1,
+      "reference_batch_cost_CT": 180,
+      "reference_unit_price_CT": 72,
+      "status": "candidate"
+    }
+  ],
+  "swords": [
+    {
+      "id": "design.gear.r01.weapon",
+      "realm": 1,
+      "kind": "ordinary",
+      "slot": "weapon",
+      "weapon_family": "sword",
+      "base_template": "design.gear.r01.weapon",
+      "Q1_alternative_without_animal": null,
+      "grade_variants": [
+        {
+          "quality": 1,
+          "bom": {
+            "thanh_thiet": 300,
+            "linh_moc": 100
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 6,
+          "facility_level": 1,
+          "profession_min": 0,
+          "standard_work": 180,
+          "status": "candidate"
+        },
+        {
+          "quality": 2,
+          "bom": {
+            "thanh_thiet": 375,
+            "linh_moc": 125,
+            "refined:thanh_thiet": 50
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 7,
+          "facility_level": 2,
+          "profession_min": 3,
+          "standard_work": 202,
+          "status": "candidate"
+        },
+        {
+          "quality": 3,
+          "bom": {
+            "thanh_thiet": 450,
+            "linh_moc": 150,
+            "refined:thanh_thiet": 100,
+            "tinh_lang_bi": 100
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 8,
+          "facility_level": 3,
+          "profession_min": 6,
+          "standard_work": 223,
+          "status": "candidate"
+        },
+        {
+          "quality": 4,
+          "bom": {
+            "thanh_thiet": 575,
+            "linh_moc": 200,
+            "refined:thanh_thiet": 250,
+            "tinh_lang_bi": 100,
+            "yeu_dan": 1
+          },
+          "alternate_Q4_without_essence": {
+            "thanh_thiet": 575,
+            "linh_moc": 200,
+            "refined:thanh_thiet": 450,
+            "tinh_lang_bi": 100
+          },
+          "cycle_minutes": 9,
+          "facility_level": 4,
+          "profession_min": 9,
+          "standard_work": 245,
+          "status": "candidate"
+        },
+        {
+          "quality": 5,
+          "bom": {
+            "thanh_thiet": 725,
+            "linh_moc": 250,
+            "refined:thanh_thiet": 300,
+            "tinh_lang_bi": 100,
+            "HOLD:verified_elite_or_boss_recipe_material": 1
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 9,
+          "facility_level": 5,
+          "profession_min": 12,
+          "standard_work": 266,
+          "status": "HOLD_missing_approved_specific_rare_source"
+        },
+        {
+          "quality": 6,
+          "bom": {
+            "thanh_thiet": 900,
+            "linh_moc": 300,
+            "refined:thanh_thiet": 350,
+            "tinh_lang_bi": 100,
+            "HOLD:verified_elite_or_boss_recipe_material": 2
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 10,
+          "facility_level": 6,
+          "profession_min": 15,
+          "standard_work": 288,
+          "status": "HOLD_missing_approved_specific_rare_source"
+        }
+      ],
+      "stats_and_set_bonuses": "unchanged_source_authority",
+      "enhancement_cap": 25
+    },
+    {
+      "id": "design.gear.r02.weapon",
+      "realm": 2,
+      "kind": "ordinary",
+      "slot": "weapon",
+      "weapon_family": "sword",
+      "base_template": "design.gear.r02.weapon",
+      "Q1_alternative_without_animal": null,
+      "grade_variants": [
+        {
+          "quality": 1,
+          "bom": {
+            "huyen_thiet": 375,
+            "forest_r02_wood": 125
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 7,
+          "facility_level": 4,
+          "profession_min": 2,
+          "standard_work": 210,
+          "status": "candidate"
+        },
+        {
+          "quality": 2,
+          "bom": {
+            "huyen_thiet": 450,
+            "forest_r02_wood": 150,
+            "refined:huyen_thiet": 75
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 8,
+          "facility_level": 5,
+          "profession_min": 5,
+          "standard_work": 235,
+          "status": "candidate"
+        },
+        {
+          "quality": 3,
+          "bom": {
+            "huyen_thiet": 575,
+            "forest_r02_wood": 200,
+            "refined:huyen_thiet": 125,
+            "choice:r02_hung_bi|r02_xa_lan": 125
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 9,
+          "facility_level": 6,
+          "profession_min": 8,
+          "standard_work": 260,
+          "status": "candidate"
+        },
+        {
+          "quality": 4,
+          "bom": {
+            "huyen_thiet": 725,
+            "forest_r02_wood": 250,
+            "refined:huyen_thiet": 325,
+            "choice:r02_hung_bi|r02_xa_lan": 125,
+            "r02_tinh_hoa": 1
+          },
+          "alternate_Q4_without_essence": {
+            "huyen_thiet": 725,
+            "forest_r02_wood": 250,
+            "refined:huyen_thiet": 575,
+            "choice:r02_hung_bi|r02_xa_lan": 125
+          },
+          "cycle_minutes": 10,
+          "facility_level": 7,
+          "profession_min": 11,
+          "standard_work": 286,
+          "status": "candidate"
+        },
+        {
+          "quality": 5,
+          "bom": {
+            "huyen_thiet": 900,
+            "forest_r02_wood": 300,
+            "refined:huyen_thiet": 375,
+            "choice:r02_hung_bi|r02_xa_lan": 125,
+            "HOLD:verified_elite_or_boss_recipe_material": 1
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 11,
+          "facility_level": 8,
+          "profession_min": 14,
+          "standard_work": 311,
+          "status": "HOLD_missing_approved_specific_rare_source"
+        },
+        {
+          "quality": 6,
+          "bom": {
+            "huyen_thiet": 1125,
+            "forest_r02_wood": 375,
+            "refined:huyen_thiet": 450,
+            "choice:r02_hung_bi|r02_xa_lan": 125,
+            "HOLD:verified_elite_or_boss_recipe_material": 2
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 12,
+          "facility_level": 9,
+          "profession_min": 17,
+          "standard_work": 336,
+          "status": "HOLD_missing_approved_specific_rare_source"
+        }
+      ],
+      "stats_and_set_bonuses": "unchanged_source_authority",
+      "enhancement_cap": 25
+    },
+    {
+      "id": "design.gear.r03.weapon",
+      "realm": 3,
+      "kind": "ordinary",
+      "slot": "weapon",
+      "weapon_family": "sword",
+      "base_template": "design.gear.r03.weapon",
+      "Q1_alternative_without_animal": null,
+      "grade_variants": [
+        {
+          "quality": 1,
+          "bom": {
+            "huyen_thiet": 450,
+            "forest_r02_wood": 150
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 8,
+          "facility_level": 7,
+          "profession_min": 5,
+          "standard_work": 240,
+          "status": "candidate"
+        },
+        {
+          "quality": 2,
+          "bom": {
+            "huyen_thiet": 550,
+            "forest_r02_wood": 200,
+            "refined:huyen_thiet": 75
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 9,
+          "facility_level": 8,
+          "profession_min": 8,
+          "standard_work": 269,
+          "status": "candidate"
+        },
+        {
+          "quality": 3,
+          "bom": {
+            "huyen_thiet": 675,
+            "forest_r02_wood": 225,
+            "refined:huyen_thiet": 150,
+            "tmb.monster.material.r03.bone": 150
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 10,
+          "facility_level": 9,
+          "profession_min": 11,
+          "standard_work": 298,
+          "status": "candidate"
+        },
+        {
+          "quality": 4,
+          "bom": {
+            "huyen_thiet": 875,
+            "forest_r02_wood": 300,
+            "refined:huyen_thiet": 375,
+            "tmb.monster.material.r03.bone": 150,
+            "tmb.monster.material.r03.essence": 1
+          },
+          "alternate_Q4_without_essence": {
+            "huyen_thiet": 875,
+            "forest_r02_wood": 300,
+            "refined:huyen_thiet": 675,
+            "tmb.monster.material.r03.bone": 150
+          },
+          "cycle_minutes": 11,
+          "facility_level": 10,
+          "profession_min": 14,
+          "standard_work": 326,
+          "status": "candidate"
+        },
+        {
+          "quality": 5,
+          "bom": {
+            "huyen_thiet": 1100,
+            "forest_r02_wood": 375,
+            "refined:huyen_thiet": 450,
+            "tmb.monster.material.r03.bone": 150,
+            "HOLD:verified_elite_or_boss_recipe_material": 1
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 12,
+          "facility_level": 11,
+          "profession_min": 17,
+          "standard_work": 355,
+          "status": "HOLD_missing_approved_specific_rare_source"
+        },
+        {
+          "quality": 6,
+          "bom": {
+            "huyen_thiet": 1350,
+            "forest_r02_wood": 450,
+            "refined:huyen_thiet": 525,
+            "tmb.monster.material.r03.bone": 150,
+            "HOLD:verified_elite_or_boss_recipe_material": 2
+          },
+          "alternate_Q4_without_essence": null,
+          "cycle_minutes": 13,
+          "facility_level": 12,
+          "profession_min": 20,
+          "standard_work": 384,
+          "status": "HOLD_missing_approved_specific_rare_source"
+        }
+      ],
+      "stats_and_set_bonuses": "unchanged_source_authority",
+      "enhancement_cap": 25
+    }
+  ],
+  "realms": [
+    {
+      "realm": 1,
+      "tier": 1,
+      "first_source_ids": [
+        "thanh_linh_thao",
+        "linh_moc",
+        "thanh_thiet"
+      ],
+      "facility_cap_by_realm": 10,
+      "workshop_base_gate": 1,
+      "min_hall_for_gate": 1,
+      "prep_realm": 1,
+      "profession_Q1_min": 0,
+      "total_XP": 10000000,
+      "pill_Q1_tuvi_XP": 62500,
+      "pill_Q1_body_XP": 52084,
+      "equivalent_tuvi_doses": 160,
+      "equivalent_body_doses": 192,
+      "heal_Q1_HP": 55,
+      "reference_kit_HP": 242,
+      "heal_pct": 22.727,
+      "target_major_realm_hours_candidate_not_ETA": 6,
+      "natural_base_XP_per_minute_proposed_CORE_DEPENDENT": 6944,
+      "natural_rate_live_unchanged": 1000
+    },
+    {
+      "realm": 2,
+      "tier": 1,
+      "first_source_ids": [
+        "tu_van_thao",
+        "forest_r02_wood",
+        "huyen_thiet"
+      ],
+      "facility_cap_by_realm": 13,
+      "workshop_base_gate": 4,
+      "min_hall_for_gate": 1,
+      "prep_realm": 1,
+      "profession_Q1_min": 2,
+      "total_XP": 12700000,
+      "pill_Q1_tuvi_XP": 63500,
+      "pill_Q1_body_XP": 52917,
+      "equivalent_tuvi_doses": 200,
+      "equivalent_body_doses": 240,
+      "heal_Q1_HP": 91,
+      "reference_kit_HP": 400,
+      "heal_pct": 22.75,
+      "target_major_realm_hours_candidate_not_ETA": 6.45,
+      "natural_base_XP_per_minute_proposed_CORE_DEPENDENT": 8204,
+      "natural_rate_live_unchanged": 1000
+    },
+    {
+      "realm": 3,
+      "tier": 1,
+      "first_source_ids": [
+        "tu_van_thao",
+        "forest_r02_wood",
+        "huyen_thiet"
+      ],
+      "facility_cap_by_realm": 16,
+      "workshop_base_gate": 7,
+      "min_hall_for_gate": 1,
+      "prep_realm": 2,
+      "profession_Q1_min": 5,
+      "total_XP": 16200000,
+      "pill_Q1_tuvi_XP": 67500,
+      "pill_Q1_body_XP": 56250,
+      "equivalent_tuvi_doses": 240,
+      "equivalent_body_doses": 288,
+      "heal_Q1_HP": 150,
+      "reference_kit_HP": 660,
+      "heal_pct": 22.727,
+      "target_major_realm_hours_candidate_not_ETA": 6.9,
+      "natural_base_XP_per_minute_proposed_CORE_DEPENDENT": 9783,
+      "natural_rate_live_unchanged": 1000
+    }
+  ],
+  "body": [
+    {
+      "r": 1,
+      "original_main_id": "thanh_linh_thao",
+      "original_main_qty": 12,
+      "original_aux_id": "tinh_lang_bi",
+      "original_aux_qty": 4,
+      "seal_id": null,
+      "status": "protected_do_not_change_until_exact_unit_migration_proof"
+    },
+    {
+      "r": 2,
+      "original_main_id": "thanh_linh_thao",
+      "original_main_qty": 18,
+      "original_aux_id": "tinh_lang_bi",
+      "original_aux_qty": 5,
+      "seal_id": null,
+      "status": "protected_do_not_change_until_exact_unit_migration_proof"
+    },
+    {
+      "r": 3,
+      "original_main_id": "thanh_linh_thao",
+      "original_main_qty": 24,
+      "original_aux_id": "tinh_lang_bi",
+      "original_aux_qty": 6,
+      "seal_id": null,
+      "status": "protected_do_not_change_until_exact_unit_migration_proof"
+    }
+  ],
+  "loot": [
+    {
+      "realm": 1,
+      "species": "truc_thu",
+      "id": "linh_moc",
+      "chance": 0.25,
+      "qty": 100,
+      "status": "candidate_quantity_rebase_existing_probability"
+    },
+    {
+      "realm": 1,
+      "species": "truc_thu",
+      "id": "thanh_linh_thao",
+      "chance": 0.05,
+      "qty": 100,
+      "status": "candidate_quantity_rebase_existing_probability"
+    },
+    {
+      "realm": 1,
+      "species": "thanh_lang",
+      "id": "tinh_lang_bi",
+      "chance": 0.35,
+      "qty": 100,
+      "status": "candidate_quantity_rebase_existing_probability"
+    },
+    {
+      "realm": 1,
+      "species": "thanh_lang",
+      "id": "yeu_dan",
+      "chance": 0.03,
+      "qty": 1,
+      "status": "candidate_quantity_rebase_existing_probability"
+    },
+    {
+      "realm": 1,
+      "species": "hac_lang",
+      "id": "tinh_lang_bi",
+      "chance": 0.3,
+      "qty": 100,
+      "status": "candidate_quantity_rebase_existing_probability"
+    },
+    {
+      "realm": 1,
+      "species": "hac_lang",
+      "id": "yeu_dan",
+      "chance": 0.08,
+      "qty": 1,
+      "status": "candidate_quantity_rebase_existing_probability"
+    },
+    {
+      "realm": 2,
+      "species": "thiet_boi_hung",
+      "id": "r02_hung_bi",
+      "chance": 0.35,
+      "qty": 100,
+      "status": "proposed_new_ID"
+    },
+    {
+      "realm": 2,
+      "species": "thiet_boi_hung",
+      "id": "r02_tinh_hoa",
+      "chance": 0.1,
+      "qty": 1,
+      "status": "proposed_new_ID"
+    },
+    {
+      "realm": 2,
+      "species": "bich_thuy_xa",
+      "id": "r02_xa_lan",
+      "chance": 0.35,
+      "qty": 100,
+      "status": "proposed_new_ID"
+    },
+    {
+      "realm": 2,
+      "species": "bich_thuy_xa",
+      "id": "r02_tinh_hoa",
+      "chance": 0.1,
+      "qty": 1,
+      "status": "proposed_new_ID"
+    },
+    {
+      "realm": 3,
+      "species": "xich_diem_bao",
+      "id": "tmb.monster.material.r03.bone",
+      "chance": 0.35,
+      "qty": 100,
+      "status": "candidate_quantity_rebase_existing_probability"
+    },
+    {
+      "realm": 3,
+      "species": "xich_diem_bao",
+      "id": "tmb.monster.material.r03.essence",
+      "chance": 0.1,
+      "qty": 1,
+      "status": "existing_discrete_essence"
+    }
+  ],
+  "graph": [
+    {
+      "realm": 1,
+      "templates": 109,
+      "variants": 654,
+      "hold": 218,
+      "incidence": {
+        "thanh_thiet": 564,
+        "linh_moc": 636,
+        "refined:thanh_thiet": 505,
+        "tinh_lang_bi": 628,
+        "yeu_dan": 109,
+        "HOLD:verified_elite_or_boss_recipe_material": 218,
+        "forest_r01_wood2": 18,
+        "ore_r01_c2": 18,
+        "refined:ore_r01_c2": 15,
+        "refined:linh_moc": 85
+      },
+      "medicine": 16
+    },
+    {
+      "realm": 2,
+      "templates": 109,
+      "variants": 654,
+      "hold": 218,
+      "incidence": {
+        "huyen_thiet": 564,
+        "forest_r02_wood": 636,
+        "refined:huyen_thiet": 505,
+        "choice:r02_hung_bi|r02_xa_lan": 628,
+        "r02_tinh_hoa": 109,
+        "HOLD:verified_elite_or_boss_recipe_material": 218,
+        "forest_r02_wood2": 18,
+        "ore_r01_c2": 18,
+        "refined:ore_r01_c2": 15,
+        "refined:forest_r02_wood": 85
+      },
+      "medicine": 16
+    },
+    {
+      "realm": 3,
+      "templates": 109,
+      "variants": 654,
+      "hold": 218,
+      "incidence": {
+        "huyen_thiet": 564,
+        "forest_r02_wood": 636,
+        "refined:huyen_thiet": 505,
+        "tmb.monster.material.r03.bone": 628,
+        "tmb.monster.material.r03.essence": 109,
+        "HOLD:verified_elite_or_boss_recipe_material": 218,
+        "forest_r02_wood2": 18,
+        "ore_r01_c2": 18,
+        "refined:ore_r01_c2": 15,
+        "refined:forest_r02_wood": 85
+      },
+      "medicine": 16
+    }
+  ],
+  "techniques": [
+    {
+      "id": "tmb.technique.sword.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ngu_kiem.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.sat_kiem.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.sword.ho_kiem.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.cuong_dao.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tram_phach_dao.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.blade.tran_dao.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.anh_nhan.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.lien_hoan.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.dual_blade.huyet_nguyet.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.pha_tran_thuong.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.long_thuong.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.spear.ho_quan_thuong.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.liet_duong_chuong.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.han_ngoc_chuong.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.palm.hoi_phong_chuong.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.tu_linh_tran.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.phong_toa_tran.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.formation.sat_phat_tran.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.kiem_linh.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.linh_thu.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.summon.khoi_loi_ho_phap.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.tran_hon_chu.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.phe_linh_chu.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.curse.ho_menh_chu.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.common.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 8,
+        "contribution": 25
+      },
+      "ticks": 30,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.loi_phu.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.hoa_phu.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.human.base.0",
+      "realm": 1,
+      "cost": {
+        "spirit_stones": 15,
+        "contribution": 50
+      },
+      "ticks": 60,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.immortal.a.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.divine.a.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.divine.a.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.divine.a.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.immortal.b.0",
+      "realm": 11,
+      "cost": {
+        "spirit_stones": 366,
+        "contribution": 6000
+      },
+      "ticks": 240,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.divine.b.1",
+      "realm": 21,
+      "cost": {
+        "spirit_stones": 2460,
+        "contribution": 9000
+      },
+      "ticks": 360,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.divine.b.2",
+      "realm": 25,
+      "cost": {
+        "spirit_stones": 5160,
+        "contribution": 18000
+      },
+      "ticks": 720,
+      "combat": false
+    },
+    {
+      "id": "tmb.technique.talisman.phong_an_phu.divine.b.3",
+      "realm": 29,
+      "cost": {
+        "spirit_stones": 12016,
+        "contribution": 27000
+      },
+      "ticks": 1080,
+      "combat": false
+    }
+  ],
+  "directCount": 1408,
+  "A": {
+    "seed": 20261218,
+    "n": 20000,
+    "minutes": 60,
+    "treasury": 1000,
+    "share": 0.25,
+    "quotaPerActor": 48
+  }
+}
