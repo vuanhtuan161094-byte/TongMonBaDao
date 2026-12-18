@@ -23,3 +23,7 @@ Read [the existing Golden Map art direction](../../../godot/art/pve_direct_map/G
 
 ## Owner 2026-12-18 — Clean & Sharp Landscape V3
 Mandatory [current Golden Map art direction](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-2026-12-18--huyền-mặc-tiên-hiệp-v3-clean--sharp-landscape-active). Latest owner exception allows R01–R03 presentation composition review only; previous R01 protection remains for source pixels, IDs, gameplay/navigation/Save. Start with existing assets and R01 pilot. Composition before asset selection; quiet floor, deliberate clusters, distinguish biome silhouettes, no random scatter or foliage rings, no density/atlas-use quota or global blur. Native 1280×720 overview/detail and owner acceptance gate before propagation. Master prompt is in the existing handbook, for future authorized art only. Technical PASS never equals visual acceptance.
+
+
+## Owner 2026-12-18 — V4 Stylized visual-language gate
+Follow [V4](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-2026-12-18--huyen-mac-tien-hiep-v4-stylized-hand-painted-landscape) over V3's visual assumptions. Nine R01 pilot candidates authorized (BT01–03, RK01–03, GD01–03); source candidates only. Check shape silhouette at native camera scale, controlled detail, compatible palette and material language before approval. Preserve original source and IDs; verify alpha, anchors and actual periodic repeats independently. No global blur, microtexture, bulk rollout or fake native PASS. Prior technical CI579 success does not constitute visual acceptance.

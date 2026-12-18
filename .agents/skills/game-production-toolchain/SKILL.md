@@ -15,3 +15,7 @@ Use `tmb_context.py --symbol` / `--symbol-file` for exact bounded HEAD source; d
 
 ## Owner 2026-12-18 — Golden Map Clean & Sharp V3
 For this landscape visual reset select explicit sect_map domain in the existing Harness (coordinator + this specialist; Asset Gate and Godot Evidence as supporting references), not generic harness optimization or PvE gameplay. Read the latest [Golden Map Art Direction V3](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-2026-12-18--huyền-mặc-tiên-hiệp-v3-clean--sharp-landscape-active). Preserve all source art and existing runtime; R01–R03 composition is now eligible for owner review, but R01 is the only pilot until native screenshot approval. Reuse current renderer and scoped capture. No new Studio, ImageGen batch, gameplay changes, or new QA workflow. Keep native evidence, source candidate and visual acceptance distinct.
+
+
+## Owner 2026-12-18 — V4 pilot workflow
+Use explicit sect_map route in existing Harness, coordinator + relevant specialist, Asset Gate and Godot Evidence as supporting references. [Golden Map V4](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-2026-12-18--huyen-mac-tien-hiep-v4-stylized-hand-painted-landscape) owns current visual method. Produce nine bounded R01 candidates only: three bamboo, three rock, three ground. Source visual approval -> existing crop/alpha/periodic pipeline -> native camera comparison -> owner acceptance. No changes to renderer, asset registries or gameplay until scope permits. No second Studio or bulk production.
