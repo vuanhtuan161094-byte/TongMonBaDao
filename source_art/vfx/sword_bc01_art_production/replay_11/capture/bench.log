@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{"actors":1,"fx":false,"lod":1,"mean_ms":0.0868149999999996,"mem":139859373,"p95":0.116,"p99":0.182,"peak_quads":6,"pool":11}
+{"actors":1,"fx":true,"lod":1,"mean_ms":0.599521666666666,"mem":139939797,"p95":1.122,"p99":1.355,"peak_quads":154,"pool":158}
+{"actors":6,"fx":false,"lod":1,"mean_ms":0.298241666666667,"mem":139936129,"p95":0.49,"p99":0.911,"peak_quads":26,"pool":158}
+{"actors":6,"fx":true,"lod":1,"mean_ms":3.57277666666667,"mem":140376705,"p95":7.106,"p99":8.538,"peak_quads":752,"pool":746}
+{"actors":12,"fx":false,"lod":2,"mean_ms":0.576635,"mem":140367397,"p95":1.103,"p99":2.128,"peak_quads":50,"pool":746}
+{"actors":12,"fx":true,"lod":2,"mean_ms":3.27432333333333,"mem":140384341,"p95":5.528,"p99":6.723,"peak_quads":626,"pool":746}
+{"actors":30,"fx":false,"lod":3,"mean_ms":1.08495,"mem":140377041,"p95":1.499,"p99":2.831,"peak_quads":122,"pool":746}
+{"actors":30,"fx":true,"lod":3,"mean_ms":7.33958,"mem":140535333,"p95":11.541,"p99":12.486,"peak_quads":1340,"pool":988}

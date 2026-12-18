@@ -1,0 +1,4442 @@
+{
+ "mist": {
+  "id": "mist",
+  "category": "KiemTu",
+  "source": "KiemTu/AT15#10",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/mist.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "mist",
+  "quality": "candidate",
+  "sha256": "077844565b592c103d2a67fa45d6819cf49e21bd8527774d395521ae01e88aaf"
+ },
+ "spray": {
+  "id": "spray",
+  "category": "KiemTu",
+  "source": "KiemTu/AT14#15",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/spray.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "spray",
+  "quality": "candidate",
+  "sha256": "d28e710ca91c9daafb560b17f571332d645ac36efc7ef68d9bb24199c7f704ae"
+ },
+ "coil": {
+  "id": "coil",
+  "category": "KiemTu",
+  "source": "KiemTu/AT11#9",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/coil.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "coil",
+  "quality": "candidate",
+  "sha256": "ddf82bb36080395333a0442848882fbc45753696a29004a5743d41a9f2ce75ac"
+ },
+ "wave": {
+  "id": "wave",
+  "category": "KiemTu",
+  "source": "KiemTu/AT06#10",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/wave.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "wave",
+  "quality": "candidate",
+  "sha256": "2789fed0a4116fbe1aa5472abbe9fd0d6a4ec001b2c40b8cc1f2436aada145fe"
+ },
+ "sig": {
+  "id": "sig",
+  "category": "KiemTu",
+  "source": "KiemTu/AT07#11",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/sig.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "sig",
+  "quality": "candidate",
+  "sha256": "68ba0c24704bdb663f87131d29fed802656eb8d487c93e1198c58deca3de07bc"
+ },
+ "dust": {
+  "id": "dust",
+  "category": "KiemTu",
+  "source": "KiemTu/AT13#10",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/dust.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "dust",
+  "quality": "candidate",
+  "sha256": "f88f2908bb5e4c2182512320facdf6ce0e6f5692f1675923c0ffdefb147ac4e9"
+ },
+ "burst": {
+  "id": "burst",
+  "category": "KiemTu",
+  "source": "KiemTu/AT16#2",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/burst.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "burst",
+  "quality": "candidate",
+  "sha256": "4f1486ad8542a0d0d4b4d8bfcb98247771d42262e7a8d591e240e1c21160e288"
+ },
+ "spark": {
+  "id": "spark",
+  "category": "KiemTu",
+  "source": "KiemTu/AT16#12",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/spark.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "spark",
+  "quality": "candidate",
+  "sha256": "e62c015cd764c10a6ab343ee3d173e48b288de0c043076e9b2c76a78323b1d93"
+ },
+ "silk": {
+  "id": "silk",
+  "category": "KiemTu",
+  "source": "KiemTu/AT05#5",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/silk.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "silk",
+  "quality": "candidate",
+  "sha256": "1670ffd4675abe52eb675f39bfc9bdfa983e6cc45d063aff30f2b69d01e71431"
+ },
+ "rosette": {
+  "id": "rosette",
+  "category": "KiemTu",
+  "source": "KiemTu/F10-Masks#1",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/rosette.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "rosette",
+  "quality": "candidate",
+  "sha256": "b31657d80c14e7250f4892a3cded993f198c9b7369ac11dc206f24b1f94c3851"
+ },
+ "ash": {
+  "id": "ash",
+  "category": "KiemTu",
+  "source": "KiemTu/F10-Masks#10",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/ash.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "ash",
+  "quality": "candidate",
+  "sha256": "b4a5fa59c45c01ba4b2d33bf7f461e148265209035000783f2c2360bd94f5235"
+ },
+ "glyph": {
+  "id": "glyph",
+  "category": "KiemTu",
+  "source": "KiemTu/F10-Masks#2",
+  "version": 1,
+  "size": [
+   384,
+   384
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/glyph.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "glyph",
+  "quality": "candidate",
+  "sha256": "56f074b022e258df1ce01e44b6b02703106a22110286b223138cd43a54796b19"
+ },
+ "seal": {
+  "id": "seal",
+  "category": "F10",
+  "source": "F10/Seal",
+  "version": 1,
+  "size": [
+   896,
+   896
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/seal.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "seal",
+  "quality": "candidate",
+  "sha256": "4385d6ac6c4204e6c7de052883dbb9f9c74c11166198c21899d068029a883fdb"
+ },
+ "blade0": {
+  "id": "blade0",
+  "category": "F10",
+  "source": "F10/NguSac#0",
+  "version": 1,
+  "size": [
+   315,
+   1024
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade0",
+  "quality": "candidate",
+  "sha256": "8221cec2200a87fb1330b2414c18c4ddbd362b19bdbe23a820e9f670d937b874"
+ },
+ "blade1": {
+  "id": "blade1",
+  "category": "F10",
+  "source": "F10/NguSac#1",
+  "version": 1,
+  "size": [
+   296,
+   1024
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade1.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade1",
+  "quality": "candidate",
+  "sha256": "3cbd8019ae6b26ed45429765888697353415d6d019891ff202af868b0e14f86d"
+ },
+ "blade2": {
+  "id": "blade2",
+  "category": "F10",
+  "source": "F10/NguSac#2",
+  "version": 1,
+  "size": [
+   290,
+   1024
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade2.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade2",
+  "quality": "candidate",
+  "sha256": "2adc1b3f0ba8810ad95be2d1a5218b6f2cc60386e1cad6521c928a3cc3085979"
+ },
+ "blade3": {
+  "id": "blade3",
+  "category": "F10",
+  "source": "F10/NguSac#3",
+  "version": 1,
+  "size": [
+   314,
+   1024
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade3.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade3",
+  "quality": "candidate",
+  "sha256": "ee92d9ffce21fa39822107e98374fa87c6e2ba27473b7b084f8133404d1b358f"
+ },
+ "blade4": {
+  "id": "blade4",
+  "category": "KiemTu",
+  "source": "KiemTu/AT01#0",
+  "version": 1,
+  "size": [
+   260,
+   320
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade4.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade4",
+  "quality": "candidate",
+  "sha256": "e5fdda32baeaa36d462b77f7ff17c81cb4f7d7a8f9f41672f4c96bba9a66f919"
+ },
+ "blade5": {
+  "id": "blade5",
+  "category": "KiemTu",
+  "source": "KiemTu/AT01#6",
+  "version": 1,
+  "size": [
+   260,
+   320
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade5.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade5",
+  "quality": "candidate",
+  "sha256": "109221f752f74e727b3e9d54e746a17de21f1955c424e3b8c73c350630ea1fc1"
+ },
+ "blade6": {
+  "id": "blade6",
+  "category": "KiemTu",
+  "source": "KiemTu/AT01#13",
+  "version": 1,
+  "size": [
+   260,
+   320
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade6.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade6",
+  "quality": "candidate",
+  "sha256": "5fa3cda006ae0f469cafd5a94643318c806ca16e8626c118b7d495c111b49c07"
+ },
+ "blade7": {
+  "id": "blade7",
+  "category": "KiemTu",
+  "source": "KiemTu/AT01#15",
+  "version": 1,
+  "size": [
+   260,
+   320
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "tip down",
+  "blend": "mix",
+  "dependencies": [
+   "tex/blade7.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "blade7",
+  "quality": "candidate",
+  "sha256": "cb2ea82afa47bf647b0dcf31c37a9bbb7302db207e8066382b57cab6d916d0e0"
+ },
+ "halo": {
+  "id": "halo",
+  "category": "math",
+  "source": "math/point",
+  "version": 1,
+  "size": [
+   256,
+   256
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/halo.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "halo",
+  "quality": "candidate",
+  "sha256": "22dff316fbb21dcbdfa92c5282ce10226061defe1803cb5bb52e3bc76b9903f7"
+ },
+ "lance": {
+  "id": "lance",
+  "category": "math",
+  "source": "math/lance",
+  "version": 1,
+  "size": [
+   256,
+   256
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/lance.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "lance",
+  "quality": "candidate",
+  "sha256": "1319cb8aa781fc9f90a6864d3b2d4658df7f0e7c8d0b63eca34f52e422e327cb"
+ },
+ "chip": {
+  "id": "chip",
+  "category": "math",
+  "source": "math/chip",
+  "version": 1,
+  "size": [
+   256,
+   256
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/chip.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "chip",
+  "quality": "candidate",
+  "sha256": "1a34d1adf487d959f5e34afa230cd26e71c97597b746f483e274baabd1584fb7"
+ },
+ "white": {
+  "id": "white",
+  "category": "math",
+  "source": "math/solid",
+  "version": 1,
+  "size": [
+   4,
+   4
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/white.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "white",
+  "quality": "candidate",
+  "sha256": "d0fb55b22cf2ca0488497f2b25e99ae529aba7fa8c57b3d7615efd7b5c24746a"
+ },
+ "flow": {
+  "id": "flow",
+  "category": "math",
+  "source": "math/flow",
+  "version": 1,
+  "size": [
+   512,
+   128
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/flow.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "flow",
+  "quality": "candidate",
+  "sha256": "0b340f2c99d55ca027ecc4306bb9d3d87e4c0505bcb313d8379482e33ea04d6b"
+ },
+ "thread": {
+  "id": "thread",
+  "category": "math",
+  "source": "math/thread",
+  "version": 1,
+  "size": [
+   512,
+   128
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/thread.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "thread",
+  "quality": "candidate",
+  "sha256": "dc5fe529aa849756e476b35fd97465a0c84e62632acef91c05360b1f77ad5908"
+ },
+ "rim": {
+  "id": "rim",
+  "category": "math",
+  "source": "math/rim",
+  "version": 1,
+  "size": [
+   512,
+   128
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "add",
+  "dependencies": [
+   "tex/rim.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "rim",
+  "quality": "candidate",
+  "sha256": "f3f9be0a695d8a09213af73352a22fe59d2fb63d805a7f68323d97038ec4294b"
+ },
+ "idle_right_00": {
+  "id": "idle_right_00",
+  "category": "AS48",
+  "source": "AS48/idle_right_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_right_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_right_00",
+  "quality": "candidate",
+  "sha256": "badd012a988c256adfea5644205c704668b17cd27ced495b6361b030c2cc2c1f"
+ },
+ "idle_right_01": {
+  "id": "idle_right_01",
+  "category": "AS48",
+  "source": "AS48/idle_right_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_right_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_right_01",
+  "quality": "candidate",
+  "sha256": "f53e94ebbd89e27491fd5b395e053a4acfec5bdbb58cfcdb9bb0aa00cff1b57f"
+ },
+ "idle_right_02": {
+  "id": "idle_right_02",
+  "category": "AS48",
+  "source": "AS48/idle_right_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_right_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_right_02",
+  "quality": "candidate",
+  "sha256": "0044a7da9e891716229c8d14bb848d19a483487c9cf96ea387a2509e9f86deff"
+ },
+ "idle_right_03": {
+  "id": "idle_right_03",
+  "category": "AS48",
+  "source": "AS48/idle_right_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_right_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_right_03",
+  "quality": "candidate",
+  "sha256": "26417954d34c0ab37a235afdc44cf2706aae1f425f14343979939d628fd8853a"
+ },
+ "idle_right_04": {
+  "id": "idle_right_04",
+  "category": "AS48",
+  "source": "AS48/idle_right_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_right_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_right_04",
+  "quality": "candidate",
+  "sha256": "ffab33a0703787fb05cec659cdb0f6c0a08269542c7821acc3ba14c6ca84d0b4"
+ },
+ "idle_right_05": {
+  "id": "idle_right_05",
+  "category": "AS48",
+  "source": "AS48/idle_right_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_right_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_right_05",
+  "quality": "candidate",
+  "sha256": "9147a8b2fddd20eed3616b172f3ed181e368f99b4e8d14a1ba2dd7eb577b401d"
+ },
+ "idle_left_00": {
+  "id": "idle_left_00",
+  "category": "AS48",
+  "source": "AS48/idle_left_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_left_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_left_00",
+  "quality": "candidate",
+  "sha256": "65cbcf6c912371300d6232221b58cd81df1440d4f1a713f04e14b8e0a31c6167"
+ },
+ "idle_left_01": {
+  "id": "idle_left_01",
+  "category": "AS48",
+  "source": "AS48/idle_left_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_left_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_left_01",
+  "quality": "candidate",
+  "sha256": "f5ec3e2de189116a91abd3de827176cf579fe0831aebb55a283150fa3c475471"
+ },
+ "idle_left_02": {
+  "id": "idle_left_02",
+  "category": "AS48",
+  "source": "AS48/idle_left_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_left_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_left_02",
+  "quality": "candidate",
+  "sha256": "38ae3888a5fb6a468f3d3471a986abe424ac57a449ab3f448414d2681fca2369"
+ },
+ "idle_left_03": {
+  "id": "idle_left_03",
+  "category": "AS48",
+  "source": "AS48/idle_left_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_left_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_left_03",
+  "quality": "candidate",
+  "sha256": "d123a3f4a56f360e57b00316dbf86b38107656bd0f4af45488a7901709975a15"
+ },
+ "idle_left_04": {
+  "id": "idle_left_04",
+  "category": "AS48",
+  "source": "AS48/idle_left_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_left_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_left_04",
+  "quality": "candidate",
+  "sha256": "a7b52efe46e2e262d4a5b07783f90732d56b24355a3f53ac1f2b7e5d1dd2f08e"
+ },
+ "idle_left_05": {
+  "id": "idle_left_05",
+  "category": "AS48",
+  "source": "AS48/idle_left_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_left_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_left_05",
+  "quality": "candidate",
+  "sha256": "0ecd1233ad17c19cb0466551cfcab6fd55e621e0e3978f09ad8b0d0fa2157453"
+ },
+ "idle_back_00": {
+  "id": "idle_back_00",
+  "category": "AS48",
+  "source": "AS48/idle_back_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_back_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_back_00",
+  "quality": "candidate",
+  "sha256": "1b0c4f5a9b72a7646551c577deef5f8804a0231c1ac3b94abda9db71406879d0"
+ },
+ "idle_back_01": {
+  "id": "idle_back_01",
+  "category": "AS48",
+  "source": "AS48/idle_back_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_back_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_back_01",
+  "quality": "candidate",
+  "sha256": "3e60709acfd3b136d8ed16853110f783648c60011c8a71ce3a7ad39a6a129d60"
+ },
+ "idle_back_02": {
+  "id": "idle_back_02",
+  "category": "AS48",
+  "source": "AS48/idle_back_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_back_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_back_02",
+  "quality": "candidate",
+  "sha256": "b27bb291e75d7ca4b775e9ed3435cdb6498ebb938125a4f2f56d3003ec831986"
+ },
+ "idle_back_03": {
+  "id": "idle_back_03",
+  "category": "AS48",
+  "source": "AS48/idle_back_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_back_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_back_03",
+  "quality": "candidate",
+  "sha256": "056c2507d9e6ef646f5249dd121ee62c7ae8b33c675072062bac8152e199470c"
+ },
+ "idle_back_04": {
+  "id": "idle_back_04",
+  "category": "AS48",
+  "source": "AS48/idle_back_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_back_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_back_04",
+  "quality": "candidate",
+  "sha256": "d7079ae723e423f7e07b70190eb9de863c86258efb697f4aa350ae83971d7c48"
+ },
+ "idle_back_05": {
+  "id": "idle_back_05",
+  "category": "AS48",
+  "source": "AS48/idle_back_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_back_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_back_05",
+  "quality": "candidate",
+  "sha256": "baf71930f7ef53d16a5b9b34a65aee9c09cf52bab3aaef6144144b298fc27acb"
+ },
+ "idle_front_00": {
+  "id": "idle_front_00",
+  "category": "AS48",
+  "source": "AS48/idle_front_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_front_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_front_00",
+  "quality": "candidate",
+  "sha256": "b61c424dc4e6e46254951da1792cb37a0f35ae00dfaf9a0404c098507bdda277"
+ },
+ "idle_front_01": {
+  "id": "idle_front_01",
+  "category": "AS48",
+  "source": "AS48/idle_front_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_front_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_front_01",
+  "quality": "candidate",
+  "sha256": "d0eee6cf978b670353abd3a2388ab633276cd2d1941e3fb8429a73aa8a1c5e75"
+ },
+ "idle_front_02": {
+  "id": "idle_front_02",
+  "category": "AS48",
+  "source": "AS48/idle_front_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_front_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_front_02",
+  "quality": "candidate",
+  "sha256": "a181679436fc30c679b4b5992e4a9a18952e0caa5bb75279767756e821e290b5"
+ },
+ "idle_front_03": {
+  "id": "idle_front_03",
+  "category": "AS48",
+  "source": "AS48/idle_front_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_front_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_front_03",
+  "quality": "candidate",
+  "sha256": "101b8abdc38fb949861da09f929d5fae55ece784157a8990c93075253ee8fb39"
+ },
+ "idle_front_04": {
+  "id": "idle_front_04",
+  "category": "AS48",
+  "source": "AS48/idle_front_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_front_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_front_04",
+  "quality": "candidate",
+  "sha256": "9c244a32e23f426f1d9a6b5c8420008397206544e47bb54732ccb49a8d7c1d78"
+ },
+ "idle_front_05": {
+  "id": "idle_front_05",
+  "category": "AS48",
+  "source": "AS48/idle_front_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idle_front_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "idle_front_05",
+  "quality": "candidate",
+  "sha256": "b849904cb4b2f3811f42289fce8f333a9c2a00f188f7af63214e51c28db2a4a6"
+ },
+ "attack_right_00": {
+  "id": "attack_right_00",
+  "category": "AS48",
+  "source": "AS48/attack_right_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_right_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_right_00",
+  "quality": "candidate",
+  "sha256": "fab2ee2c763ffcf062637ccc362bb12c6a06366ef4876b2d88a36898fa2fe4dc"
+ },
+ "attack_right_01": {
+  "id": "attack_right_01",
+  "category": "AS48",
+  "source": "AS48/attack_right_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_right_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_right_01",
+  "quality": "candidate",
+  "sha256": "bbc6a20fb7f98d46cf3a39b2dcf7bec11ad0c9e9135585985b201c47b7cc2823"
+ },
+ "attack_right_02": {
+  "id": "attack_right_02",
+  "category": "AS48",
+  "source": "AS48/attack_right_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_right_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_right_02",
+  "quality": "candidate",
+  "sha256": "a3b5297d9f92ee8badcc9e073eee9832d8f655baf74f1736d3930a704163cc83"
+ },
+ "attack_right_03": {
+  "id": "attack_right_03",
+  "category": "AS48",
+  "source": "AS48/attack_right_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_right_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_right_03",
+  "quality": "candidate",
+  "sha256": "d0a5a8cea3b46cdf449a32f103a9384977549a6d517208c5e898dcb44a1c8066"
+ },
+ "attack_right_04": {
+  "id": "attack_right_04",
+  "category": "AS48",
+  "source": "AS48/attack_right_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_right_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_right_04",
+  "quality": "candidate",
+  "sha256": "6cab08db27708510d14d3a9ab4cae0ca1e41ad88ec6cc0c0574bcba466746534"
+ },
+ "attack_right_05": {
+  "id": "attack_right_05",
+  "category": "AS48",
+  "source": "AS48/attack_right_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_right_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_right_05",
+  "quality": "candidate",
+  "sha256": "d4f3c838a2a6281fb05b1ae8da4181e69717c22964e7b3813053b9eed7a249ad"
+ },
+ "attack_left_00": {
+  "id": "attack_left_00",
+  "category": "AS48",
+  "source": "AS48/attack_left_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_left_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_left_00",
+  "quality": "candidate",
+  "sha256": "799a1055824238d6995f59f6889323230d9069834579db07e0554e044446d23f"
+ },
+ "attack_left_01": {
+  "id": "attack_left_01",
+  "category": "AS48",
+  "source": "AS48/attack_left_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_left_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_left_01",
+  "quality": "candidate",
+  "sha256": "52b0edeaa756cf86d263901a5592982884f28c62c431e6318162e3cffa7db3e4"
+ },
+ "attack_left_02": {
+  "id": "attack_left_02",
+  "category": "AS48",
+  "source": "AS48/attack_left_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_left_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_left_02",
+  "quality": "candidate",
+  "sha256": "ac32dfc16c8a8e9317f72ef79bb406e771e40a54a5ca3059bd4eaed698b01fd1"
+ },
+ "attack_left_03": {
+  "id": "attack_left_03",
+  "category": "AS48",
+  "source": "AS48/attack_left_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_left_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_left_03",
+  "quality": "candidate",
+  "sha256": "f049a40ea0316196767a5764dc9247e9c1318cf7e76fb6a6cdd15282276e65de"
+ },
+ "attack_left_04": {
+  "id": "attack_left_04",
+  "category": "AS48",
+  "source": "AS48/attack_left_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_left_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_left_04",
+  "quality": "candidate",
+  "sha256": "b031843e00c0385b9d37828adacc8badec5411b8a8c1f8b559940ee0b51d51bb"
+ },
+ "attack_left_05": {
+  "id": "attack_left_05",
+  "category": "AS48",
+  "source": "AS48/attack_left_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_left_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_left_05",
+  "quality": "candidate",
+  "sha256": "9d5cf830ddb059a7da1d3313ede5ca06465c0986cd2c44609d228843e8df90c6"
+ },
+ "attack_back_00": {
+  "id": "attack_back_00",
+  "category": "AS48",
+  "source": "AS48/attack_back_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_back_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_back_00",
+  "quality": "candidate",
+  "sha256": "5cd843fe15a617e27e7dce2e49bf91bdcd58c3ae1fedc0009759dfbc3bd7c6a3"
+ },
+ "attack_back_01": {
+  "id": "attack_back_01",
+  "category": "AS48",
+  "source": "AS48/attack_back_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_back_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_back_01",
+  "quality": "candidate",
+  "sha256": "28ca66f6de26bf0c45092c9760bcb129107b673514a1338ec78b28f32906535f"
+ },
+ "attack_back_02": {
+  "id": "attack_back_02",
+  "category": "AS48",
+  "source": "AS48/attack_back_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_back_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_back_02",
+  "quality": "candidate",
+  "sha256": "144b871b560831b4738003f694f4095e161514baa55c46b06b7e0175ffd7597c"
+ },
+ "attack_back_03": {
+  "id": "attack_back_03",
+  "category": "AS48",
+  "source": "AS48/attack_back_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_back_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_back_03",
+  "quality": "candidate",
+  "sha256": "caa92d3871115f600482652f1f02051e02f999e3eef4f1f22044dbe7a0f2afb5"
+ },
+ "attack_back_04": {
+  "id": "attack_back_04",
+  "category": "AS48",
+  "source": "AS48/attack_back_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_back_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_back_04",
+  "quality": "candidate",
+  "sha256": "26bb257f0d24d4a73794d4c9a64ff7c3920c604d7fee7335414b6acd302517f0"
+ },
+ "attack_back_05": {
+  "id": "attack_back_05",
+  "category": "AS48",
+  "source": "AS48/attack_back_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_back_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_back_05",
+  "quality": "candidate",
+  "sha256": "65d90c726d1a99a9efb95fc9566b02d32f4271e027586c46b5f199597fa7bc6e"
+ },
+ "attack_front_00": {
+  "id": "attack_front_00",
+  "category": "AS48",
+  "source": "AS48/attack_front_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_front_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_front_00",
+  "quality": "candidate",
+  "sha256": "ad82e870aadc627e5ec5b9e89c271118f537ee4d2daf5226933b8da06a111ec7"
+ },
+ "attack_front_01": {
+  "id": "attack_front_01",
+  "category": "AS48",
+  "source": "AS48/attack_front_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_front_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_front_01",
+  "quality": "candidate",
+  "sha256": "69891aa12064893d2a54404fd4ceadacf969fded7ee01ffb028a56d7bc5a7473"
+ },
+ "attack_front_02": {
+  "id": "attack_front_02",
+  "category": "AS48",
+  "source": "AS48/attack_front_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_front_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_front_02",
+  "quality": "candidate",
+  "sha256": "d8d1cf8a833499bc514eff66fba1c28525f0c98af9cb4908e491f8977440a0a9"
+ },
+ "attack_front_03": {
+  "id": "attack_front_03",
+  "category": "AS48",
+  "source": "AS48/attack_front_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_front_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_front_03",
+  "quality": "candidate",
+  "sha256": "d1ac996a313d60c5d1eda7a9fd406199dbbaa25801d654b727a10595c3ce557b"
+ },
+ "attack_front_04": {
+  "id": "attack_front_04",
+  "category": "AS48",
+  "source": "AS48/attack_front_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_front_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_front_04",
+  "quality": "candidate",
+  "sha256": "0ea21561c914c439ed86ec140b10c930494df19461a8fb047fb19d6ef83eed2d"
+ },
+ "attack_front_05": {
+  "id": "attack_front_05",
+  "category": "AS48",
+  "source": "AS48/attack_front_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/attack_front_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "attack_front_05",
+  "quality": "candidate",
+  "sha256": "c25723a233da2bad9af8fd02b56da83b201563c0dbd9bfb184dcfdc136959f6c"
+ },
+ "cast_right_00": {
+  "id": "cast_right_00",
+  "category": "AS48",
+  "source": "AS48/cast_right_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_right_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_right_00",
+  "quality": "candidate",
+  "sha256": "4d107eb918f8423ec9e1becc9a28c9a7b0d4423082c7ae07e91ab9e846b6eb28"
+ },
+ "cast_right_01": {
+  "id": "cast_right_01",
+  "category": "AS48",
+  "source": "AS48/cast_right_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_right_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_right_01",
+  "quality": "candidate",
+  "sha256": "03c55afc0fa1c9d571006148fa3181cce63d54cbe82590865590f4727bcaa8e0"
+ },
+ "cast_right_02": {
+  "id": "cast_right_02",
+  "category": "AS48",
+  "source": "AS48/cast_right_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_right_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_right_02",
+  "quality": "candidate",
+  "sha256": "98b778eb6dc86a357ee81b05f9f13554c864f5c88794d4f759978e63fc326c1c"
+ },
+ "cast_right_03": {
+  "id": "cast_right_03",
+  "category": "AS48",
+  "source": "AS48/cast_right_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_right_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_right_03",
+  "quality": "candidate",
+  "sha256": "0072af4e6e1e66c7a37346cf437193b05a111d8d0eb0600314c1dc9d223587fd"
+ },
+ "cast_right_04": {
+  "id": "cast_right_04",
+  "category": "AS48",
+  "source": "AS48/cast_right_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_right_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_right_04",
+  "quality": "candidate",
+  "sha256": "af11fafb5369cf2d7ef275c1e7053b33a8bb281ca87f735769db25cad85d0e82"
+ },
+ "cast_right_05": {
+  "id": "cast_right_05",
+  "category": "AS48",
+  "source": "AS48/cast_right_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_right_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_right_05",
+  "quality": "candidate",
+  "sha256": "610a55aa8da405ab055bbf9f9f985ddeeb297fba5e418d17f7e7185e16b78df8"
+ },
+ "cast_left_00": {
+  "id": "cast_left_00",
+  "category": "AS48",
+  "source": "AS48/cast_left_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_left_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_left_00",
+  "quality": "candidate",
+  "sha256": "56e5f1f8b8dbb837569df64d068a37b6871df671191e823c37cdea359e595507"
+ },
+ "cast_left_01": {
+  "id": "cast_left_01",
+  "category": "AS48",
+  "source": "AS48/cast_left_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_left_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_left_01",
+  "quality": "candidate",
+  "sha256": "2318bcaf60193c741a4065c0dd579a87c6a97490372517306c1c9192e1ba417f"
+ },
+ "cast_left_02": {
+  "id": "cast_left_02",
+  "category": "AS48",
+  "source": "AS48/cast_left_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_left_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_left_02",
+  "quality": "candidate",
+  "sha256": "ac46f883917187a234399194bc7cf16098d798099e652ec545115fffd8f88e8a"
+ },
+ "cast_left_03": {
+  "id": "cast_left_03",
+  "category": "AS48",
+  "source": "AS48/cast_left_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_left_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_left_03",
+  "quality": "candidate",
+  "sha256": "5f5de984a7241835800b1f9c5b5b22e12ceef5d17e0f67c453034e17c903a604"
+ },
+ "cast_left_04": {
+  "id": "cast_left_04",
+  "category": "AS48",
+  "source": "AS48/cast_left_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_left_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_left_04",
+  "quality": "candidate",
+  "sha256": "ef8be2ea3aa8d5ccbb31f200ab4a06f9e358eea6db216b57b5e0dbb37f3c7db2"
+ },
+ "cast_left_05": {
+  "id": "cast_left_05",
+  "category": "AS48",
+  "source": "AS48/cast_left_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_left_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_left_05",
+  "quality": "candidate",
+  "sha256": "8127669d8f3859172280c430628273582237998daf80903b8cd82a4799f0bfaa"
+ },
+ "cast_back_00": {
+  "id": "cast_back_00",
+  "category": "AS48",
+  "source": "AS48/cast_back_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_back_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_back_00",
+  "quality": "candidate",
+  "sha256": "f42806e8f86a97b49ab98fc6782da830396fa14f944bf98594261f7a55b7f509"
+ },
+ "cast_back_01": {
+  "id": "cast_back_01",
+  "category": "AS48",
+  "source": "AS48/cast_back_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_back_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_back_01",
+  "quality": "candidate",
+  "sha256": "b8bf2ea2ac4cd295a1345d2c2c8a573dec5b37567ed78287ade7ab1df4975311"
+ },
+ "cast_back_02": {
+  "id": "cast_back_02",
+  "category": "AS48",
+  "source": "AS48/cast_back_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_back_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_back_02",
+  "quality": "candidate",
+  "sha256": "ac11413161efdf87fa11b2d578d7ccebb1a74102424cdd8bb03e3dc40dacc456"
+ },
+ "cast_back_03": {
+  "id": "cast_back_03",
+  "category": "AS48",
+  "source": "AS48/cast_back_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_back_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_back_03",
+  "quality": "candidate",
+  "sha256": "60a9d2bcba373609d457273e8503ee52572fe18db6023b1b4b3f9c4d2c536ef3"
+ },
+ "cast_back_04": {
+  "id": "cast_back_04",
+  "category": "AS48",
+  "source": "AS48/cast_back_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_back_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_back_04",
+  "quality": "candidate",
+  "sha256": "3f6b0b4aa474dddb7502b5427992612f4f152050300179b2f75742a7f80ef30a"
+ },
+ "cast_back_05": {
+  "id": "cast_back_05",
+  "category": "AS48",
+  "source": "AS48/cast_back_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_back_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_back_05",
+  "quality": "candidate",
+  "sha256": "691d62443c73a5c3ac4c32f961305410fe3ccb6d95dc7a00589e27163510f751"
+ },
+ "cast_front_00": {
+  "id": "cast_front_00",
+  "category": "AS48",
+  "source": "AS48/cast_front_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_front_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_front_00",
+  "quality": "candidate",
+  "sha256": "cb8d0882b40b6f9d2a7d6e39e7bb1ef1142186671c780a7e02029c40d286c141"
+ },
+ "cast_front_01": {
+  "id": "cast_front_01",
+  "category": "AS48",
+  "source": "AS48/cast_front_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_front_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_front_01",
+  "quality": "candidate",
+  "sha256": "fcfe29e8970081d950ef1bccf03c83f9f193bc896c327dc1cdbc83cb21fc47d2"
+ },
+ "cast_front_02": {
+  "id": "cast_front_02",
+  "category": "AS48",
+  "source": "AS48/cast_front_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_front_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_front_02",
+  "quality": "candidate",
+  "sha256": "cc63835ffc6576e51749cc14df05431770cd30a037883ada548cd3df92d54712"
+ },
+ "cast_front_03": {
+  "id": "cast_front_03",
+  "category": "AS48",
+  "source": "AS48/cast_front_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_front_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_front_03",
+  "quality": "candidate",
+  "sha256": "a656419ad63f010d3d1e36642a3ffae3b1df633458d1c038507d0f2f0ddea401"
+ },
+ "cast_front_04": {
+  "id": "cast_front_04",
+  "category": "AS48",
+  "source": "AS48/cast_front_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_front_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_front_04",
+  "quality": "candidate",
+  "sha256": "731178fcaced18d0e18fb02e2aa2dcbb21cb4f5e71820a25c3f690047442feea"
+ },
+ "cast_front_05": {
+  "id": "cast_front_05",
+  "category": "AS48",
+  "source": "AS48/cast_front_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/cast_front_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "cast_front_05",
+  "quality": "candidate",
+  "sha256": "d57bf776bdefa23d0ae3c7f58f38f90816af98a11c998125d8c137d1313b2399"
+ },
+ "walk_right_00": {
+  "id": "walk_right_00",
+  "category": "AS48",
+  "source": "AS48/walk_right_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_right_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_right_00",
+  "quality": "candidate",
+  "sha256": "c4d4799c8e0af7838d935daebd075e0fb811025cf3b53c53a1addf1aff2ae553"
+ },
+ "walk_right_01": {
+  "id": "walk_right_01",
+  "category": "AS48",
+  "source": "AS48/walk_right_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_right_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_right_01",
+  "quality": "candidate",
+  "sha256": "f66b29a6bdd8b4c69b4908230b6607abc7222145d9d831c4dc5b6c3e82c2d0a1"
+ },
+ "walk_right_02": {
+  "id": "walk_right_02",
+  "category": "AS48",
+  "source": "AS48/walk_right_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_right_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_right_02",
+  "quality": "candidate",
+  "sha256": "b92bf6a3594eee6409a28ed558042e7a53a3da03c7fc0260d53bf5df5c0609c2"
+ },
+ "walk_right_03": {
+  "id": "walk_right_03",
+  "category": "AS48",
+  "source": "AS48/walk_right_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_right_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_right_03",
+  "quality": "candidate",
+  "sha256": "566de009f59163e312c5e6043c7e0c2dafc97cd0578ca4576e889e35ddf946e5"
+ },
+ "walk_right_04": {
+  "id": "walk_right_04",
+  "category": "AS48",
+  "source": "AS48/walk_right_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_right_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_right_04",
+  "quality": "candidate",
+  "sha256": "d62db0db7eaec2536ea2c0c5a07fcef651d302b902889d7cf6c45997c6050f5b"
+ },
+ "walk_right_05": {
+  "id": "walk_right_05",
+  "category": "AS48",
+  "source": "AS48/walk_right_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_right_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_right_05",
+  "quality": "candidate",
+  "sha256": "12ede50bfedadbb12c68d15f19acd417c8970c6d68f0514fcdc46da06bbb42ff"
+ },
+ "walk_left_00": {
+  "id": "walk_left_00",
+  "category": "AS48",
+  "source": "AS48/walk_left_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_left_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_left_00",
+  "quality": "candidate",
+  "sha256": "83f900c5edce16b9a84ce813c6cfd0a4e09d0db561d589f08962386dbeba62cc"
+ },
+ "walk_left_01": {
+  "id": "walk_left_01",
+  "category": "AS48",
+  "source": "AS48/walk_left_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_left_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_left_01",
+  "quality": "candidate",
+  "sha256": "216a07962dfeb5c1527d3c96c17947d1dc4481c2311de3a5ed391923abeda95e"
+ },
+ "walk_left_02": {
+  "id": "walk_left_02",
+  "category": "AS48",
+  "source": "AS48/walk_left_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_left_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_left_02",
+  "quality": "candidate",
+  "sha256": "fd1c927fdc0e3952d007e85278c1e635d2612cff380877d6d17e32465c7dea47"
+ },
+ "walk_left_03": {
+  "id": "walk_left_03",
+  "category": "AS48",
+  "source": "AS48/walk_left_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_left_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_left_03",
+  "quality": "candidate",
+  "sha256": "aaadde5f84bc691c1e364a18cb7daeebd0697ef62b029a70cdefee496558a632"
+ },
+ "walk_left_04": {
+  "id": "walk_left_04",
+  "category": "AS48",
+  "source": "AS48/walk_left_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_left_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_left_04",
+  "quality": "candidate",
+  "sha256": "8af57942b110db15948c5f83e84b9e336be476354a4ed4efc286cb4178f7f0eb"
+ },
+ "walk_left_05": {
+  "id": "walk_left_05",
+  "category": "AS48",
+  "source": "AS48/walk_left_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_left_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_left_05",
+  "quality": "candidate",
+  "sha256": "878224123ccb3da6339db6a7ea1980116b784a1bac4a6bb358c1ce40c05b7a93"
+ },
+ "walk_back_00": {
+  "id": "walk_back_00",
+  "category": "AS48",
+  "source": "AS48/walk_back_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_back_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_back_00",
+  "quality": "candidate",
+  "sha256": "80bbbf96002b9cb4fd522ff87b134269d1bfd88f7fd339e3c357f844db04d764"
+ },
+ "walk_back_01": {
+  "id": "walk_back_01",
+  "category": "AS48",
+  "source": "AS48/walk_back_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_back_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_back_01",
+  "quality": "candidate",
+  "sha256": "f5e5a4f38ced2a445520af5c411d6eb2e344ad5170296cf1310743c21f8a2207"
+ },
+ "walk_back_02": {
+  "id": "walk_back_02",
+  "category": "AS48",
+  "source": "AS48/walk_back_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_back_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_back_02",
+  "quality": "candidate",
+  "sha256": "380c4cc304feaf123fc51b3547974632a306109d109ee64c53a43d3fd28799d8"
+ },
+ "walk_back_03": {
+  "id": "walk_back_03",
+  "category": "AS48",
+  "source": "AS48/walk_back_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_back_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_back_03",
+  "quality": "candidate",
+  "sha256": "af349cd20cc3a3b225d771e5f19620f4194365e183710275c7e83f1a35a68853"
+ },
+ "walk_back_04": {
+  "id": "walk_back_04",
+  "category": "AS48",
+  "source": "AS48/walk_back_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_back_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_back_04",
+  "quality": "candidate",
+  "sha256": "ec4750ad80cba5e1a4e91b879e6a3b57cd292e22c7ba981ab06a79e6cc1b64c4"
+ },
+ "walk_back_05": {
+  "id": "walk_back_05",
+  "category": "AS48",
+  "source": "AS48/walk_back_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_back_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_back_05",
+  "quality": "candidate",
+  "sha256": "4b707d79ad6b60b10d8791d3f7e2d8442a28a000a95ed6fa1ead09424751f610"
+ },
+ "walk_front_00": {
+  "id": "walk_front_00",
+  "category": "AS48",
+  "source": "AS48/walk_front_00",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_front_00.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_front_00",
+  "quality": "candidate",
+  "sha256": "6288dc8a4cbe8fcb5d75d83eee4d165db1b8af8c9852e12a6992947825f7792e"
+ },
+ "walk_front_01": {
+  "id": "walk_front_01",
+  "category": "AS48",
+  "source": "AS48/walk_front_01",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_front_01.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_front_01",
+  "quality": "candidate",
+  "sha256": "1a9df94ddecb27016b42941397322cf848d1d09cd7c8d303b76761a2a9dd2f60"
+ },
+ "walk_front_02": {
+  "id": "walk_front_02",
+  "category": "AS48",
+  "source": "AS48/walk_front_02",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_front_02.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_front_02",
+  "quality": "candidate",
+  "sha256": "b6cb2629ba105e06f01f9c7dcc4d51477305f9c37a092a661aa5346ca8a5d8e7"
+ },
+ "walk_front_03": {
+  "id": "walk_front_03",
+  "category": "AS48",
+  "source": "AS48/walk_front_03",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_front_03.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_front_03",
+  "quality": "candidate",
+  "sha256": "40a69b0e4300104ac63aba30ce6055d96fe2ca52821734e3266ed1d2c12c7a7b"
+ },
+ "walk_front_04": {
+  "id": "walk_front_04",
+  "category": "AS48",
+  "source": "AS48/walk_front_04",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_front_04.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_front_04",
+  "quality": "candidate",
+  "sha256": "3949a0bed1ddf555c2e487ec47e3076f477f0e7f917b78d968567f02e92a7027"
+ },
+ "walk_front_05": {
+  "id": "walk_front_05",
+  "category": "AS48",
+  "source": "AS48/walk_front_05",
+  "version": 1,
+  "size": [
+   280,
+   280
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.8714285714285714
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/walk_front_05.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "walk_front_05",
+  "quality": "candidate",
+  "sha256": "4db044e62e405913d48978b53745bdb6a5f07241a5720b821aa3902ff5020998"
+ },
+ "hac_lang_vuongidle0": {
+  "id": "hac_lang_vuongidle0",
+  "category": "TMB7",
+  "source": "TMB7/hac_lang_vuong/se/idle/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/hac_lang_vuongidle0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "hac_lang_vuongidle0",
+  "quality": "candidate",
+  "sha256": "2e1d897945d3dd6de06921a6759d0bdb2de198394298d3958ba1fa2547c4d097"
+ },
+ "hac_lang_vuongidle1": {
+  "id": "hac_lang_vuongidle1",
+  "category": "TMB7",
+  "source": "TMB7/hac_lang_vuong/se/idle/01",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/hac_lang_vuongidle1.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "hac_lang_vuongidle1",
+  "quality": "candidate",
+  "sha256": "32fff643404fc030cec40387e81b8a010e5e7256636faac0274a0b2bf310ffa9"
+ },
+ "hac_lang_vuongidle2": {
+  "id": "hac_lang_vuongidle2",
+  "category": "TMB7",
+  "source": "TMB7/hac_lang_vuong/se/idle/02",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/hac_lang_vuongidle2.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "hac_lang_vuongidle2",
+  "quality": "candidate",
+  "sha256": "8878db52a44764c3ffc27b32db10317390cc534d55dccad3769b5f5e7c06e4fd"
+ },
+ "hac_lang_vuonghit0": {
+  "id": "hac_lang_vuonghit0",
+  "category": "TMB7",
+  "source": "TMB7/hac_lang_vuong/se/hit/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/hac_lang_vuonghit0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "hac_lang_vuonghit0",
+  "quality": "candidate",
+  "sha256": "fcca30a93dc2b31ece6aad8cf2426ba74fd93b1806be6fc4ac44b6c6b9be169c"
+ },
+ "huyet_lang_dau_danidle0": {
+  "id": "huyet_lang_dau_danidle0",
+  "category": "TMB7",
+  "source": "TMB7/huyet_lang_dau_dan/se/idle/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/huyet_lang_dau_danidle0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "huyet_lang_dau_danidle0",
+  "quality": "candidate",
+  "sha256": "789c3162eabdc5cbcee288b5eb5237749218a3edc5674164f51a5b350bc07058"
+ },
+ "huyet_lang_dau_danidle1": {
+  "id": "huyet_lang_dau_danidle1",
+  "category": "TMB7",
+  "source": "TMB7/huyet_lang_dau_dan/se/idle/01",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/huyet_lang_dau_danidle1.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "huyet_lang_dau_danidle1",
+  "quality": "candidate",
+  "sha256": "031442d1ed8bc27385b3f6c2abc0030a68a1f3f2c0eeebca5c4aae67936b0f0d"
+ },
+ "huyet_lang_dau_danidle2": {
+  "id": "huyet_lang_dau_danidle2",
+  "category": "TMB7",
+  "source": "TMB7/huyet_lang_dau_dan/se/idle/02",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/huyet_lang_dau_danidle2.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "huyet_lang_dau_danidle2",
+  "quality": "candidate",
+  "sha256": "ed1eec293934953749a1fc3755cf0aa648a42e5ed7488fc5674a70a7cccec557"
+ },
+ "huyet_lang_dau_danhit0": {
+  "id": "huyet_lang_dau_danhit0",
+  "category": "TMB7",
+  "source": "TMB7/huyet_lang_dau_dan/se/hit/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/huyet_lang_dau_danhit0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "huyet_lang_dau_danhit0",
+  "quality": "candidate",
+  "sha256": "60883678a44c63055bb04a6410e0e3228537853dc21d7d07b7b5b97eeebf4b60"
+ },
+ "nham_giap_thuidle0": {
+  "id": "nham_giap_thuidle0",
+  "category": "TMB7",
+  "source": "TMB7/nham_giap_thu/se/idle/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nham_giap_thuidle0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "nham_giap_thuidle0",
+  "quality": "candidate",
+  "sha256": "ead90969103725faf1b5a3f4dbea7ef2a67d8ebcadbe53a38a73e0dc617c29a6"
+ },
+ "nham_giap_thuidle1": {
+  "id": "nham_giap_thuidle1",
+  "category": "TMB7",
+  "source": "TMB7/nham_giap_thu/se/idle/01",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nham_giap_thuidle1.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "nham_giap_thuidle1",
+  "quality": "candidate",
+  "sha256": "2775943172c297fc8920851d62da186c493f2c09c993edd657578760cfeb4b04"
+ },
+ "nham_giap_thuidle2": {
+  "id": "nham_giap_thuidle2",
+  "category": "TMB7",
+  "source": "TMB7/nham_giap_thu/se/idle/02",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nham_giap_thuidle2.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "nham_giap_thuidle2",
+  "quality": "candidate",
+  "sha256": "4b1e21322b1a5f66e19808cb994f0898e4ec832fb271a93a760e0b6a6e2ed8df"
+ },
+ "nham_giap_thuhit0": {
+  "id": "nham_giap_thuhit0",
+  "category": "TMB7",
+  "source": "TMB7/nham_giap_thu/se/hit/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nham_giap_thuhit0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "nham_giap_thuhit0",
+  "quality": "candidate",
+  "sha256": "21bf532b73949827817a9903e244cb516cb572d8ac799ead1ea5bfd0880448b0"
+ },
+ "thanh_langidle0": {
+  "id": "thanh_langidle0",
+  "category": "TMB7",
+  "source": "TMB7/thanh_lang/se/idle/00",
+  "version": 1,
+  "size": [
+   128,
+   128
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/thanh_langidle0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "thanh_langidle0",
+  "quality": "candidate",
+  "sha256": "ff61cce2a1d7660cd49bf9fcd2aa835ede616f42dab43210d55393d835d3483c"
+ },
+ "thanh_langidle1": {
+  "id": "thanh_langidle1",
+  "category": "TMB7",
+  "source": "TMB7/thanh_lang/se/idle/01",
+  "version": 1,
+  "size": [
+   128,
+   128
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/thanh_langidle1.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "thanh_langidle1",
+  "quality": "candidate",
+  "sha256": "131d558847c6aa2655be64948616e8c49f088138e003ec5796ff7a1808eb4d4c"
+ },
+ "thanh_langidle2": {
+  "id": "thanh_langidle2",
+  "category": "TMB7",
+  "source": "TMB7/thanh_lang/se/idle/02",
+  "version": 1,
+  "size": [
+   128,
+   128
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/thanh_langidle2.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "thanh_langidle2",
+  "quality": "candidate",
+  "sha256": "96bd37a98ed9c226b126ed7a855d3cfa84eea04a681ce08bda9193c1612a05c1"
+ },
+ "thanh_langhit0": {
+  "id": "thanh_langhit0",
+  "category": "TMB7",
+  "source": "TMB7/thanh_lang/se/hit/00",
+  "version": 1,
+  "size": [
+   128,
+   128
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/thanh_langhit0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "thanh_langhit0",
+  "quality": "candidate",
+  "sha256": "c28400aa49dfe1671e6a9b7376641bc4a955c3aec25876937504636c76883357"
+ },
+ "u_honidle0": {
+  "id": "u_honidle0",
+  "category": "TMB7",
+  "source": "TMB7/u_hon/se/idle/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/u_honidle0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "u_honidle0",
+  "quality": "candidate",
+  "sha256": "ee83085774b738b1d3a98a8b462cc5e029737ca9ac214d88fd24a3c454144718"
+ },
+ "u_honidle1": {
+  "id": "u_honidle1",
+  "category": "TMB7",
+  "source": "TMB7/u_hon/se/idle/01",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/u_honidle1.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "u_honidle1",
+  "quality": "candidate",
+  "sha256": "e83006d7ef9c1a824d198e41c1487f89a0ea3b0c978c9b1c4be798cc451a16ce"
+ },
+ "u_honidle2": {
+  "id": "u_honidle2",
+  "category": "TMB7",
+  "source": "TMB7/u_hon/se/idle/02",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/u_honidle2.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "u_honidle2",
+  "quality": "candidate",
+  "sha256": "44a1dcf7e9566fef9389d14b1a57cfe28179d8dc9fdd9c11d037ef94523f2c08"
+ },
+ "u_honhit0": {
+  "id": "u_honhit0",
+  "category": "TMB7",
+  "source": "TMB7/u_hon/se/hit/00",
+  "version": 1,
+  "size": [
+   100,
+   100
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.88
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/u_honhit0.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "u_honhit0",
+  "quality": "candidate",
+  "sha256": "708019a6f2ad5ab6fa9793f985ae2105753b38192ca800a696c1366d3a5acb5d"
+ },
+ "ground": {
+  "id": "ground",
+  "category": "TMB",
+  "source": "TMB/terrace.png",
+  "version": 1,
+  "size": [
+   1280,
+   720
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/ground.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "ground",
+  "quality": "candidate",
+  "sha256": "e2bbb669e39e624e77da7fef96ff25d62a2f03a69401d011557379022e4f7345"
+ },
+ "light": {
+  "id": "light",
+  "category": "TMB",
+  "source": "TMB/WST-G01_08_sand_with_sparse_chips_macro3x.png",
+  "version": 1,
+  "size": [
+   1280,
+   720
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/light.png"
+  ],
+  "provenance": "Project input / review use",
+  "usage": "light",
+  "quality": "candidate",
+  "sha256": "731fb64cb12853c0f20f61d589df5bf2cff8747c5a56250777171b89f250d7c5"
+ },
+ "edge": {
+  "id": "edge",
+  "category": "math",
+  "source": "math/vignette",
+  "version": 1,
+  "size": [
+   640,
+   360
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/edge.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "edge",
+  "quality": "candidate",
+  "sha256": "559e4807b0b36201e674009c064fae716ce5023a0c1bf5b61896baa19b9af6a8"
+ },
+ "nameF01": {
+  "id": "nameF01",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   598,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameF01.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameF01",
+  "quality": "candidate",
+  "sha256": "844d277997ac87cfa251e1d4412df42d75848c25595a739032173b3975d5d0ec"
+ },
+ "nameF03": {
+  "id": "nameF03",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   515,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameF03.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameF03",
+  "quality": "candidate",
+  "sha256": "48c69cb8d7af451b6e0efcb5d6fbe3b47a3203c7f9e1ddfe1d4591f5073e7b05"
+ },
+ "nameF05": {
+  "id": "nameF05",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   621,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameF05.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameF05",
+  "quality": "candidate",
+  "sha256": "0dc871e5395b2c4de110cc891f49b99a52609e7df60eeb9577a30201da3feb8a"
+ },
+ "nameF08": {
+  "id": "nameF08",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   623,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameF08.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameF08",
+  "quality": "candidate",
+  "sha256": "ef9cebe16a459d19fe54916b849e4cb9b2d01f1e1cdfd0bfddbcc26eb63e223b"
+ },
+ "nameF10": {
+  "id": "nameF10",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   615,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameF10.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameF10",
+  "quality": "candidate",
+  "sha256": "9acf2f9b70ad6fa2be8c873a7dbc7d4b2cbb4d1a66368255b7115f747f40e5f5"
+ },
+ "nameF06": {
+  "id": "nameF06",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   521,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameF06.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameF06",
+  "quality": "candidate",
+  "sha256": "a6bf9513660e2070d0313a4b6608d5810f579bf7520150269315d02c61412bfc"
+ },
+ "nameF07": {
+  "id": "nameF07",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   658,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameF07.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameF07",
+  "quality": "candidate",
+  "sha256": "c82c9b8894e71a024929fb56b9ba9fae3e9297d16cddccb51f3df7483b5a1364"
+ },
+ "nameP02": {
+  "id": "nameP02",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   371,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameP02.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameP02",
+  "quality": "candidate",
+  "sha256": "1e04df1ce018c526f857a5a6c1a89111065fac83fe7c0ede2f18cad61a66a76a"
+ },
+ "nameP04": {
+  "id": "nameP04",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   700,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameP04.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameP04",
+  "quality": "candidate",
+  "sha256": "190f9dd75a448cfb4d7eff9bc94f0ab3754a288e16e4c36688adfe8a0fc31e89"
+ },
+ "nameP07": {
+  "id": "nameP07",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   621,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameP07.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameP07",
+  "quality": "candidate",
+  "sha256": "7dd02ddc9496c6bca97a0afdbbfdf97cc85bbd50037f296f45ab15fc8dda4135"
+ },
+ "nameP09": {
+  "id": "nameP09",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   548,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/nameP09.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "nameP09",
+  "quality": "candidate",
+  "sha256": "ab1efeda7c9834109ccbfa784c32e350d0d3c7780364e74528085dc8082cfec4"
+ },
+ "namemix": {
+  "id": "namemix",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   360,
+   120
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/namemix.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "namemix",
+  "quality": "candidate",
+  "sha256": "2636877b3efd714fde757b3f876abdb4e066e02514bcdb4e8bd7fd57863dec81"
+ },
+ "stage0": {
+  "id": "stage0",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   219,
+   72
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/stage0.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "stage0",
+  "quality": "candidate",
+  "sha256": "545593d0abc5030d68b36264ec68c5cc763e3e8e3963a4a57018fe4d8a51e17e"
+ },
+ "stage1": {
+  "id": "stage1",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   192,
+   72
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/stage1.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "stage1",
+  "quality": "candidate",
+  "sha256": "85c15243382e0469b8f538af4601ba7b02643f3a3026a9673e5a0e1857566d86"
+ },
+ "stage2": {
+  "id": "stage2",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   210,
+   72
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/stage2.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "stage2",
+  "quality": "candidate",
+  "sha256": "0fbc98163fb7ce53243b58aee07a94450a15d2f199c5ff7d7243b4ac570b133c"
+ },
+ "idF01": {
+  "id": "idF01",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   264,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idF01.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idF01",
+  "quality": "candidate",
+  "sha256": "7f790e702fb0feed3e4f563592ca9f2f567357cef84213dbe685d2c26124de12"
+ },
+ "idF03": {
+  "id": "idF03",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   264,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idF03.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idF03",
+  "quality": "candidate",
+  "sha256": "044e74e29bd24e7d7726378c766538f71088b6d95a966b494517d2ad1c810a7d"
+ },
+ "idF05": {
+  "id": "idF05",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   264,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idF05.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idF05",
+  "quality": "candidate",
+  "sha256": "06b638823066db2582493fa27324eaf7fcea380d957c61717465dc9fefe3a24e"
+ },
+ "idF08": {
+  "id": "idF08",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   264,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idF08.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idF08",
+  "quality": "candidate",
+  "sha256": "66c1cbd4f507d0942ea4e929332c302fe2ea0291c60a3577ebf217cb667bdd05"
+ },
+ "idF10": {
+  "id": "idF10",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   264,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idF10.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idF10",
+  "quality": "candidate",
+  "sha256": "e2d046d7e5c42cd8115bc6f321ce4aed70febcfa2a76757251daf8692eed8b0b"
+ },
+ "idF06": {
+  "id": "idF06",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   264,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idF06.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idF06",
+  "quality": "candidate",
+  "sha256": "b6da06728bd76f5d6676b06a3444bd2316e1661c3ba402ce684c3b82004d15dc"
+ },
+ "idF07": {
+  "id": "idF07",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   264,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idF07.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idF07",
+  "quality": "candidate",
+  "sha256": "d0f7c1dd1ff57710dba78cad2fb7ad60c9e81a2b7c392686eee7bb52897746d0"
+ },
+ "idP02": {
+  "id": "idP02",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   266,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idP02.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idP02",
+  "quality": "candidate",
+  "sha256": "4825c8de9b1be5555885e5d768ace1561750aaedb8b1d9c583b5a2670b396d94"
+ },
+ "idP04": {
+  "id": "idP04",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   266,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idP04.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idP04",
+  "quality": "candidate",
+  "sha256": "a1440171edc991da082270fc134701280b16fb575ce0e769d20385b5b2512e11"
+ },
+ "idP07": {
+  "id": "idP07",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   266,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idP07.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idP07",
+  "quality": "candidate",
+  "sha256": "4ed3eb2a740217665cbdfcfefc442acbd6f70de900c92193b08a8d063a06738d"
+ },
+ "idP09": {
+  "id": "idP09",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   266,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idP09.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idP09",
+  "quality": "candidate",
+  "sha256": "f487fb73a37492ac266dbe12bbe08f4a45c2c8ecee16d9ad1dd7ba6c652f6b34"
+ },
+ "idmix": {
+  "id": "idmix",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   273,
+   60
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/idmix.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "idmix",
+  "quality": "candidate",
+  "sha256": "157acbf00097f9f41ab3a2a8d0cc352c1e920e304291d43fadf163cc985e4149"
+ },
+ "ok": {
+  "id": "ok",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   113,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/ok.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "ok",
+  "quality": "candidate",
+  "sha256": "32a45955c25bc98b695693aee469b5cc456baa64f97cff24d17b88ae372643a7"
+ },
+ "skip": {
+  "id": "skip",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   114,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/skip.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "skip",
+  "quality": "candidate",
+  "sha256": "d0a9f9f25a5d934a812e68294ad0ac18f79d71ec44e0ec614b2bc48e954c52b9"
+ },
+ "many": {
+  "id": "many",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   197,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/many.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "many",
+  "quality": "candidate",
+  "sha256": "92d81665033a70a418b834e986ffa2263bdd71e43c4bf69c1f41fd3d6359ea89"
+ },
+ "crowd": {
+  "id": "crowd",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   138,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/crowd.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "crowd",
+  "quality": "candidate",
+  "sha256": "31515c0df34b884b16e8a78eafd401e23a8f1e2fc8165073609ce0087fc51cba"
+ },
+ "proof": {
+  "id": "proof",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   406,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/proof.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "proof",
+  "quality": "candidate",
+  "sha256": "067339d072452ef5a082189ea0cf1b9ea267fa65c6f3d02493cbe3096ea86e1f"
+ },
+ "n6": {
+  "id": "n6",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   122,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/n6.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "n6",
+  "quality": "candidate",
+  "sha256": "f62abe2b541cb7c70d8ace179e6a6082eba5a6a1968e42ad0c58a69bbb8206ba"
+ },
+ "n12": {
+  "id": "n12",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   138,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/n12.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "n12",
+  "quality": "candidate",
+  "sha256": "dc21518b53a4bc4cc5c53752955edf929fc5511c2da4caf8a5e9d62e701685fa"
+ },
+ "n30": {
+  "id": "n30",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   138,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/n30.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "n30",
+  "quality": "candidate",
+  "sha256": "31515c0df34b884b16e8a78eafd401e23a8f1e2fc8165073609ce0087fc51cba"
+ },
+ "z100": {
+  "id": "z100",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   87,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/z100.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "z100",
+  "quality": "candidate",
+  "sha256": "14d59fa427044c458d352de6343e962c720edeba87f7f77c6a0b51a9fd3b3dc6"
+ },
+ "z180": {
+  "id": "z180",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   87,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/z180.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "z180",
+  "quality": "candidate",
+  "sha256": "337bb86595b3817a116462aa35de810489632767e34c3f2a714a582c61a75abf"
+ },
+ "z240": {
+  "id": "z240",
+  "category": "math",
+  "source": "math/type Noto SIL OFL",
+  "version": 1,
+  "size": [
+   87,
+   56
+  ],
+  "alpha": "straight",
+  "pivot": [
+   0.5,
+   0.5
+  ],
+  "orientation": "xy",
+  "blend": "mix",
+  "dependencies": [
+   "tex/z240.png"
+  ],
+  "provenance": "Original procedural",
+  "usage": "z240",
+  "quality": "candidate",
+  "sha256": "e2d236128e870d1a48f420c61c87286291afe552be9ce86082d9b2cca0c1b65e"
+ }
+}

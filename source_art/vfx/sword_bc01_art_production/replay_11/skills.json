@@ -1,0 +1,571 @@
+{
+  "source": "docs/design/skill_studio/research/SWORD_BALANCED_CINEMATIC_MASTER_BC01.md",
+  "palette": {
+    "K": "metal gold",
+    "M": "water blue",
+    "R": "fire",
+    "I": "indigo",
+    "W": "ivory",
+    "J": "jade"
+  },
+  "skills": {
+    "F01": {
+      "skill_identity": "F01 Liên Kiếm Phá Giới",
+      "visual_archetype": "Bạch Kim Phá Giới: keep sword, sharper multilayer body, 1/3/5 distinct strokes, fifth S crescendo",
+      "primary_silhouette": "swept crescent / descending point",
+      "motion_signature": "charge > 1/3/5 cuts > final Thần plunge",
+      "energy_behavior": "Actual strip/circle, long shape chops/circle thrusts; Liệt child, Phá Thế, Thiên child separate; STUN100 conditional, no added hit",
+      "color_hierarchy": "K W",
+      "realm_evolution": "charge > 1/3/5 cuts > final Thần plunge",
+      "casting_sequence": {
+        "body": ".65/1.25/1.80",
+        "release": ".30 / .30,.65,1.00 / .35,.65,.95,1.25,1.55",
+        "effect": "actual swept base and lawful child contacts",
+        "tail": ".45/.40/.65",
+        "cooldown": "6 first release"
+      },
+      "impact_type": "stroke | downward",
+      "layers": [
+        "L02",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L11",
+        "L12",
+        "L18",
+        "L19",
+        "L24",
+        "L25"
+      ],
+      "asset_dependencies": [
+        "blade1",
+        "blade4",
+        "blade5",
+        "blade6",
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "F03": {
+      "skill_identity": "F03 Yến Hồi Kiếm Bộ",
+      "visual_archetype": "Thủy ảnh translucent directional wake, visible real trace anchor",
+      "primary_silhouette": "swallow trail",
+      "motion_signature": "1/2/3 real test path segments",
+      "energy_behavior": "Actual paths and legal conditional return; no new actor/teleport",
+      "color_hierarchy": "M J",
+      "realm_evolution": "1/2/3 real test path segments",
+      "casting_sequence": {
+        "body": ".60/.80/1.00",
+        "release": ".10; actual path .10–.50 / .10–.40–.70 / .10–.35–.60–.85",
+        "effect": "movement .40/.60/.75; reserve 1.5/2/2.5 after recovery; separate lawful reserve action",
+        "tail": ".20/.25/.30",
+        "cooldown": "9/8/7 first release"
+      },
+      "impact_type": "path tangent",
+      "layers": [
+        "L10",
+        "L12",
+        "L15",
+        "L18",
+        "L19"
+      ],
+      "asset_dependencies": [
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "dash",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "F05": {
+      "skill_identity": "F05 Hoành Kiếm Hộ Thể",
+      "visual_archetype": "Thổ self-guard like translucent layered spiritual armor, original engravings; Kim return",
+      "primary_silhouette": "moving earth sword guard",
+      "motion_signature": "4/6/8 ornaments around caster > simulated absorb > conditional counter",
+      "energy_behavior": "Self only, actual absorption/taunt/capacity and earned return; ordinary actions continue after .50s",
+      "color_hierarchy": "K W",
+      "realm_evolution": "4/6/8 ornaments around caster > simulated absorb > conditional counter",
+      "casting_sequence": {
+        "body": ".50 all",
+        "release": ".25 arm; return at valid guard end+.10",
+        "effect": "guard2/3/4 max; return reach3/5/7 speed20; conditional nominal release-to-return max2.25/3.35/4.45",
+        "tail": ".25/.35/.45",
+        "cooldown": "14/13/12 at100 arm"
+      },
+      "impact_type": "open sweep | guard | reflected thrust",
+      "layers": [
+        "L04",
+        "L07",
+        "L08",
+        "L09",
+        "L10",
+        "L18",
+        "L20",
+        "L29",
+        "L30"
+      ],
+      "asset_dependencies": [
+        "ash",
+        "blade5",
+        "blade6",
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "seal",
+        "sig",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "return",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "F08": {
+      "skill_identity": "F08 Phi Kiếm Hồi Quang",
+      "visual_archetype": "Huyền Thủy straight detached jian with compact horizontal hilt, deep fluid body, coherent outgoing/recall wake",
+      "primary_silhouette": "detached blue jian",
+      "motion_signature": "out / pause / return, shifted endpoint in T, bent recall in S",
+      "energy_behavior": "Original equipped sword visible; body free after .50s; actual return/third path and slow only if admitted",
+      "color_hierarchy": "M J",
+      "realm_evolution": "out / pause / return, shifted endpoint in T, bent recall in S",
+      "casting_sequence": {
+        "body": ".50 all",
+        "release": ".15 launch; exact R2 recall",
+        "effect": "nominal lifetime incl rare1.65/2.933334/4.066667 from commit at relevant gates; E1.50/2.783334/3.916667 after release",
+        "tail": ".25/.35/.45 suggested, not separately approved",
+        "cooldown": "14/13/12 launch"
+      },
+      "impact_type": "two opposing directions",
+      "layers": [
+        "L02",
+        "L07",
+        "L08",
+        "L09",
+        "L12",
+        "L14",
+        "L15",
+        "L16",
+        "L18",
+        "L19"
+      ],
+      "asset_dependencies": [
+        "blade0",
+        "burst",
+        "chip",
+        "coil",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "silk",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "fly",
+        "hover",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "F10": {
+      "skill_identity": "F10 Bách Kiếm Quy Tông / Vạn Kiếm Ngự Lệnh",
+      "visual_archetype": "Thiên Đạo layered sword formation, staged ritual, grouping and cinematic convergence; rare giant distinct",
+      "primary_silhouette": "ordered triple sword lanes",
+      "motion_signature": "9/18/36 blades, staged W > convergence. Divine giant fixture only.",
+      "energy_behavior": "Kim; 9/18/36 visible in 3/6/12 paid groups, W/C/C′ and original path ceilings, exclusive ellipse OR giant, no extra hit",
+      "color_hierarchy": "K W / M / violet",
+      "realm_evolution": "9/18/36 blades, staged W > convergence. Divine giant fixture only.",
+      "casting_sequence": {
+        "body": ".75/1/1.25",
+        "release": ".40/.50/.65 launch; 1.10/1.65/2.00 command; 1.45/2.05/2.75 closure",
+        "effect": "1.05/1.55/2.10 from launch to closure",
+        "tail": ".45/.45/.75",
+        "cooldown": "32/28/25 launch"
+      },
+      "impact_type": "convergence or giant core",
+      "layers": [
+        "L02",
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L11",
+        "L12",
+        "L14",
+        "L15",
+        "L16",
+        "L18",
+        "L19",
+        "L20",
+        "L24"
+      ],
+      "asset_dependencies": [
+        "ash",
+        "blade1",
+        "blade4",
+        "blade5",
+        "burst",
+        "chip",
+        "coil",
+        "dust",
+        "flow",
+        "glyph",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "rosette",
+        "seal",
+        "sig",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "F06": {
+      "skill_identity": "F06 Trảm Pháp Kiếm",
+      "visual_archetype": "Narrow sharp Kim qi; actual severed link; localized violet Lôi only on lawful conditional event",
+      "primary_silhouette": "severing needle",
+      "motion_signature": "1/2/3 filaments focus at the severance",
+      "energy_behavior": "No false cancel, no fake damage or telegraph",
+      "color_hierarchy": "K I",
+      "realm_evolution": "1/2/3 filaments focus at the severance",
+      "casting_sequence": {
+        "body": ".50 all",
+        "release": ".12",
+        "effect": "flight centerline max .15/.20/.25; actual conditional backlash/status separate",
+        "tail": ".20/.25/.30",
+        "cooldown": "10/9/8 launch"
+      },
+      "impact_type": "interruption cue",
+      "layers": [
+        "L02",
+        "L08",
+        "L11",
+        "L14",
+        "L18",
+        "L24"
+      ],
+      "asset_dependencies": [
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "sever",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "F07": {
+      "skill_identity": "F07 Hỏa Kiếm Nhập Thân",
+      "visual_archetype": "Xích Viêm flame coat on held sword, hot core, translucent orange-red fire wake through ages",
+      "primary_silhouette": "imbued edge",
+      "motion_signature": "ember coat > rotating tip > flame plume",
+      "energy_behavior": "Real arm and expiry, transformed E only; no new sword/extra root",
+      "color_hierarchy": "R K",
+      "realm_evolution": "ember coat > rotating tip > flame plume",
+      "casting_sequence": {
+        "body": ".50 all",
+        "release": ".25 arm, lawful transformed E thereafter",
+        "effect": "stance4/5/6; committed E per exact F07",
+        "tail": ".35/.45/.55",
+        "cooldown": "24/22/20 arm"
+      },
+      "impact_type": "fiery arc",
+      "layers": [
+        "L08",
+        "L09",
+        "L10",
+        "L12",
+        "L18",
+        "L24",
+        "L29"
+      ],
+      "asset_dependencies": [
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "silk",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "swing",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "P02": {
+      "skill_identity": "P02 Kiếm Huyệt",
+      "visual_archetype": "Kiếm ấn Kim 1–4 marks, distinct Tam/Tuyệt expenditure",
+      "primary_silhouette": "localized aperture",
+      "motion_signature": "rows of marks > formation arc > rotating engraved seal",
+      "energy_behavior": "4 only lawful overflow; target-local count and spend, no passive cast",
+      "color_hierarchy": "K W",
+      "realm_evolution": "rows of marks > formation arc > rotating engraved seal",
+      "casting_sequence": {
+        "body": "0",
+        "release": "actual mark/grant/spend",
+        "effect": "partial inactivity5; full8 at100; same-sequence payout",
+        "tail": ".20/.25/.30",
+        "cooldown": "exact event"
+      },
+      "impact_type": "spend",
+      "layers": [
+        "L05",
+        "L07",
+        "L18",
+        "L29"
+      ],
+      "asset_dependencies": [
+        "blade4",
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "sig",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "mark",
+        "spend",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "P04": {
+      "skill_identity": "P04 Kiếm Tâm Thông Minh",
+      "visual_archetype": "Kiếm Tâm gathered around real blade, Song/Tam/Quy trajectories",
+      "primary_silhouette": "four-point heart",
+      "motion_signature": "ready > committed swing > 1/2/5 child launches",
+      "energy_behavior": "Actual four-stack FULL; Song 1 extra, Tam 2, Quy 5; focus/split only actual selected mode, no fake swords/hits",
+      "color_hierarchy": "K W",
+      "realm_evolution": "ready > committed swing > 1/2/5 child launches",
+      "casting_sequence": {
+        "body": "0",
+        "release": "actual E primary; qualifying children +.05 or +.05/.10 or +.03/.06/.09/.12/.15",
+        "effect": "FULL4/5/6; real child flight speed20; no new root",
+        "tail": ".12/.15/.18",
+        "cooldown": "state gate, no rest CD"
+      },
+      "impact_type": "child",
+      "layers": [
+        "L05",
+        "L07",
+        "L10",
+        "L14",
+        "L18",
+        "L29"
+      ],
+      "asset_dependencies": [
+        "blade4",
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "sig",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "ready",
+        "swing",
+        "child",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "P07": {
+      "skill_identity": "P07 Hỏa Tâm Tàng Kiếm",
+      "visual_archetype": "Hỏa ấn within wound, actual ignition flare, finite residual ember",
+      "primary_silhouette": "wound",
+      "motion_signature": "spiral > burning mark > three internal currents",
+      "energy_behavior": "Target-local actual wound/tick/ignition/transfer; no hit counter, E conversion or global reaction",
+      "color_hierarchy": "R K",
+      "realm_evolution": "spiral > burning mark > three internal currents",
+      "casting_sequence": {
+        "body": "0",
+        "release": "actual wound, tick/ignition/rare ember",
+        "effect": "wound3/4/5, ticks1s; early genuine ignition; rare finite transfer",
+        "tail": ".25/.30/.35",
+        "cooldown": "ICD4 actual offer"
+      },
+      "impact_type": "ignition",
+      "layers": [
+        "L08",
+        "L16",
+        "L18",
+        "L24",
+        "L29"
+      ],
+      "asset_dependencies": [
+        "burst",
+        "chip",
+        "coil",
+        "dust",
+        "flow",
+        "halo",
+        "lance",
+        "mist",
+        "rim",
+        "sig",
+        "silk",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "wound",
+        "ignite",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "P09": {
+      "skill_identity": "P09 Lưu Ảnh Kiếm Bộ",
+      "visual_archetype": "Stationary translucent afterimage, small Thừa Hư opening and enhanced existing E flash",
+      "primary_silhouette": "stationary displaced echo",
+      "motion_signature": "1/2/3 fading silhouettes around stationary caster > opening",
+      "energy_behavior": "No movement, additional actor or counter root; original-attacker opening only",
+      "color_hierarchy": "I M K",
+      "realm_evolution": "1/2/3 fading silhouettes around stationary caster > opening",
+      "casting_sequence": {
+        "body": "0",
+        "release": "actual evade/grant, later E primary",
+        "effect": "opening4/5/6 if granted; no extra attack/movement",
+        "tail": ".15/.20/.25",
+        "cooldown": "grant6/5/4, dodge no CD"
+      },
+      "impact_type": "enhanced swing",
+      "layers": [
+        "L05",
+        "L10",
+        "L13",
+        "L18",
+        "L29"
+      ],
+      "asset_dependencies": [
+        "burst",
+        "chip",
+        "dust",
+        "flow",
+        "halo",
+        "idle_right_00",
+        "lance",
+        "mist",
+        "rim",
+        "sig",
+        "silk",
+        "spark",
+        "spray"
+      ],
+      "fixture_events": [
+        "dodge",
+        "ready",
+        "swing",
+        "contact"
+      ],
+      "live_event_binding": null,
+      "camera": "2:1, 1/1.8/2.4, no shake",
+      "lod": "A-D",
+      "runtime_status": "Godot 4.8 headless / CPU candidate. Native, Web, owner and integration open."
+    },
+    "E": {
+      "source": [
+        "|E Thường thức Kiếm Tu|I|primary .4I; lawful projection .64I|actual contacts/flight|.12/.16/.20|I|",
+        "|E|Linh lực đa tầng: real held Kim cut, T/S distinct energy-only Thủy qi, Vô Ảnh compact|Actual E primary/projection; no ritual or extra root|"
+      ],
+      "runtime_status": "Preserved. Tiên A/B pending. No new E art or live activation."
+    }
+  }
+}
