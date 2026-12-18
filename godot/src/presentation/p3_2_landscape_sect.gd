@@ -15272,7 +15272,8 @@ func _living_sect_r1_sword_advisory(disciple: DiscipleState) -> String:
     elif disciple.current_action in [&"HUNT",&"COMBAT"]:
         target = disciple.target_region_id if disciple.target_region_id != &"" else disciple.region_id
     var known_target := target != &"" and target != &"sect" and state.regions.has(target)
-    var objective := "Đích săn: %s." % str(target) if known_target else "Chưa xác định đích săn."
+    var objective := "Đích săn: %s." % str(state.regions[target].display_name) if known_target else "Chưa xác định đích săn."
+    objective += " Ví LT: %d · Quỹ LT: %d." % [disciple.spirit_stones,state.sect.spirit_stones]
     var current := equipment_system.equipped_item(state,disciple,&"weapon")
     var locked := bool(disciple.locked_equipment_slots.get("weapon",false))
     if not current.is_empty():
@@ -15286,7 +15287,7 @@ func _living_sect_r1_sword_advisory(disciple: DiscipleState) -> String:
         return "%s %s Giữ món hiện tại; chưa có bằng chứng cần thay/cường hóa." % [objective,current_note]
     if not str(disciple.equipped_items.get("weapon","")).is_empty():
         return "%s Dữ liệu ô vũ khí chưa khớp kho; không đề xuất thay đồ." % objective
-    var benefit := "%s thiếu vũ khí. %s Q1 +0 có ATK phẳng +%.2f (nguồn Combat V2, không phải DPS)." % [
+    var benefit := "%s Thiếu vũ khí. %s Q1 +0: +%.2f ATK cơ bản từ trang bị." % [
         objective,str(template.get("name","Thanh Thiết Kiếm")),float(template.get("stats",{}).get("attack",0.0))]
     if locked:
         return benefit+" Ô vũ khí đang khóa; giữ lựa chọn của chưởng môn."
@@ -15319,11 +15320,11 @@ func _living_sect_r1_sword_advisory(disciple: DiscipleState) -> String:
     available_ids.sort()
     if not available_ids.is_empty():
         var candidate: Dictionary = state.sect.equipment_items[available_ids[0]]
-        var stock := "Kho có %d kiếm khả dụng; %s (ID %s), ATK +%.2f." % [
-            available_ids.size(),str(candidate.get("name","Thanh Thiết Kiếm")),available_ids[0],float(candidate.get("stats",{}).get("attack",0.0))]
+        var stock := "Kho có %d kiếm khả dụng: %s · %s +%d, ATK +%.2f." % [
+            available_ids.size(),str(candidate.get("name","Thanh Thiết Kiếm")),equipment_system.quality_name(StringName(candidate.get("quality","pham"))),int(candidate.get("r24_enhancement",0)),float(candidate.get("stats",{}).get("attack",0.0))]
         if not known_target:
             return benefit+" "+stock+" Chưa cần đầu tư; xác định mục tiêu trước."
-        return benefit+" "+stock+" Chọn đúng món ở ô Vũ khí → Mặc (cấp phát miễn phí; khóa ô)."
+        return objective+" Thiếu vũ khí. "+stock+" Chọn món ở ô Vũ khí → Trang bị (miễn phí, khóa ô)."
     var supply := "Kho chưa có kiếm khả dụng%s." % (" (%d đang giữ chỗ)" % reserved_count if reserved_count > 0 else "")
     if not known_target:
         return benefit+" "+supply+" Chọn mục tiêu săn qua Điều phối đệ tử trước khi đầu tư."
@@ -15399,7 +15400,7 @@ func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: Discip
 
     var wallet := Label.new()
     wallet.name = "EquipmentWallet"
-    wallet.text = "Ví cá nhân: %d · Ngân khố tông môn: %d" % [disciple.wallet,state.sect.treasury]
+    wallet.text = "Ví cũ: %d · Ngân khố cũ: %d" % [disciple.wallet,state.sect.treasury]
     wallet.add_theme_font_size_override("font_size",13)
     wallet.add_theme_color_override("font_color",INK)
     manager.add_child(wallet)

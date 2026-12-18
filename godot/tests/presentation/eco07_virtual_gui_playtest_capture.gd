@@ -2602,7 +2602,7 @@ func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expect
         await process_frame
     var advice := screen.find_child("LivingSectP1aAdvisory",true,false) as Label
     var scroll := screen.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
-    if advice == null or scroll == null or not advice.is_visible_in_tree() or not advice.text.contains(expected) or not advice.text.contains("thanh_truc_lam"):
+    if advice == null or scroll == null or not advice.is_visible_in_tree() or not advice.text.contains(expected) or not advice.text.contains("Thanh Trúc Lâm") or not advice.text.contains("Ví LT: %d" % actor.spirit_stones) or not advice.text.contains("Quỹ LT: %d" % (screen.get("state") as SimulationState).sect.spirit_stones):
         return _fail("P1a actual advisory text mismatch for "+name+": "+(advice.text if advice != null else "missing"))
     scroll.ensure_control_visible(advice)
     await process_frame
