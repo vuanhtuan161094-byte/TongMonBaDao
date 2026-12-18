@@ -192,3 +192,6 @@ Owner selects A from 18849499: correct atlas defects, six independent multilayer
 
 ## Living Sect — owner design approval (2026-12-18 ICT)
 [Exact instruction and approved selections](../design/TMB_LIVING_SECT_GAMEPLAY_DEPTH_PROPOSAL.md#12-owner-approval--18-dec-2026-ict). Owner approved LS-01–04=B, LS-05A=O-B, LS-05B=P-A, LS-05C=P1a design against b884546b. OWNER_APPROVED_DESIGN_ONLY / IMPLEMENTATION_NOT_AUTHORIZED. P-B/P-C and all implementation remain separately gated; no changes to existing D16/EQ01–08/+25, ECONOMY FREEZE, Save, Combat RESET, Q queue, earned pause or R4+ HOLD. This records design only, not a new economic LOCK or gameplay acceptance.
+
+## Economy consolidation — proposal for owner review (2026-12-18 ICT)
+[EC-CON-01..09 consolidated packet, §13](../design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_GAMEPLAY_R1_R3.md#13-total-economy-design-consolidation--owner-a-18-dec-2026-ict). Owner selected consolidation research A from afbc1f77, NOT approval of individual B alternatives or implementation. **PROPOSED / PENDING OWNER DESIGN REVIEW**, not a new LOCK, Q queue, activation or replacement of D16/ER/LS. All approved policies and current source/receipt authority retained; P1a FUNCTIONAL LOCK, P1b–P5 HOLD, Q02 earned pause, R4+ HOLD. No changes to prices, Save, gameplay or CI. Separate explicit design selection and implementation scope required.
