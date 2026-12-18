@@ -1,0 +1,255 @@
+{
+  "pin": "b089373d064d4646b4dcedd8f59c387b4d8ec35b",
+  "writeBase": "9ffff84cbbf14d23fe6b07603140a15f409f47a4",
+  "artifact": {
+    "run": 48204785960,
+    "id": 16239781554,
+    "source": "c8a1d7f19bb98cb810c3bbbad64a996bec78d55a",
+    "zipBytes": 2197343,
+    "zipSHA256": "d794828013eb85c26a2c7949e7ca3c5cd0a51b45a9cd790b0c8918739f34c308",
+    "saveSHA256": "7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06",
+    "tick": 6492,
+    "roster": 12,
+    "coldReloads": 99,
+    "saveVersion": 5
+  },
+  "observationBlob": "fe428935dd5cfcab5dec9b98cea7a14b16fa1152",
+  "calibrationBlob": "2f1e5e986d2e17df2436a9aaa919e769b3dfde64",
+  "root": {
+    "run": 47481991283,
+    "job": 145554824309,
+    "treasury": 500,
+    "selectedActorWallet": 0,
+    "otherFounderWallets": null,
+    "residence": 500,
+    "evidence": "R24_EARNED_REAL_RECRUIT paid_residence residence_002 tick60; historical SectResidenceSystemV1.build_cost ordinal2; actual saved building"
+  },
+  "columns": [
+    "id",
+    "wallet",
+    "laborNet",
+    "pill",
+    "gear",
+    "attune",
+    "study",
+    "formationPaid",
+    "formationReceived",
+    "optionalSpentDay4",
+    "reserved"
+  ],
+  "wallets": [
+    [
+      "bach_nguyet",
+      18946,
+      19381,
+      786,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "tran_mac",
+      17031,
+      17432,
+      800,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "lam_thanh_vu",
+      12463,
+      12784,
+      766,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "co_truong_phong",
+      9231,
+      9408,
+      544,
+      113,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "candidate_0013",
+      5081,
+      5880,
+      397,
+      0,
+      736,
+      0,
+      0,
+      0,
+      736,
+      0
+    ],
+    [
+      "candidate_0016",
+      1848,
+      0,
+      308,
+      0,
+      736,
+      0,
+      720,
+      0,
+      480,
+      0
+    ],
+    [
+      "candidate_0008",
+      1387,
+      1520,
+      662,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "candidate_0020",
+      1375,
+      518,
+      225,
+      0,
+      0,
+      16,
+      120,
+      336,
+      0,
+      0
+    ],
+    [
+      "candidate_0019",
+      1012,
+      1008,
+      136,
+      0,
+      736,
+      16,
+      0,
+      252,
+      736,
+      0
+    ],
+    [
+      "candidate_0003",
+      999,
+      1126,
+      595,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "lam_an",
+      495,
+      454,
+      672,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "trieu_linh_nhi",
+      467,
+      538,
+      696,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "marketColumns": [
+    "id",
+    "receipts",
+    "quantity",
+    "gross",
+    "sectNet"
+  ],
+  "market": [
+    [
+      "thanh_thiet",
+      209,
+      822,
+      6576,
+      4932
+    ],
+    [
+      "sx02_tuvi_r01_q1",
+      128,
+      625,
+      7500,
+      5625
+    ],
+    [
+      "linh_moc",
+      11,
+      55,
+      110,
+      88
+    ],
+    [
+      "talisman_export",
+      10,
+      10,
+      6620,
+      4970
+    ]
+  ],
+  "learning": {
+    "completed": 2,
+    "internal": 32,
+    "mentor": 0,
+    "active": 0
+  },
+  "price": {
+    "healQ1": 8,
+    "gearObserved": 113,
+    "attuneObserved": 736
+  },
+  "trips": {
+    "n": 27,
+    "memberVisits": 58,
+    "combatSeconds": 2823,
+    "medicineQuote": 5223,
+    "netAfterMedicineQuoteCents": -253700,
+    "fullyPricedMembers": 47,
+    "nonpositiveMembers": 7
+  }
+}
