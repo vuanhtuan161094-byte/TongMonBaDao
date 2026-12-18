@@ -1,27 +1,37 @@
 # Tông Môn Bá Đạo · 12 kho kỹ năng
 
-**TSS05 · Bản thiết kế chờ duyệt** · 12 đánh thường, 180 chủ động và 156 nội tại. Mỗi phái có một kho tự do. Không có nhánh hay biến thể A/B. Lấy 15 chủ động và 13 nội tại của Kiếm Tu làm quy mô thử cho 11 phái còn lại. Chưa quy định số chiêu mang vào trận.
+**TSS06 · 348 thẻ theo mẫu 12 mục, chờ duyệt** · 12 đánh thường, 180 chủ động và 156 nội tại. Mỗi phái có một kho tự do. Không có nhánh hay biến thể A/B. Lấy 15 chủ động và 13 nội tại của Kiếm Tu làm quy mô thử cho 11 phái còn lại. Chưa quy định số chiêu mang vào trận.
 
-[Tra cứu 348 thẻ](cards.csv) · [Cách đọc số và điều kiện học](quy-tac.md) · [Kiểm tra và giới hạn](acceptance.md#tss05)
+[Bảng tra cứu 348 thẻ](review/348.csv) · [Cách đọc và tiến cấp](review/luat.md) · [Đối kháng 12 phái](review/doikhang.md) · [Ma trận chi tiết](review/cap-dau.csv) · [Tái lập](review/tai-lap.md)
+
+### Bốn thay đổi lớn
+
+- [Ngũ Hành Vô Tận Kiếm Hạp · Kiếm F19](review/kiem.md#f19) rút hệ riêng cho từng thanh và cho mỗi kiếm 50% phóng tiếp. Không đặt trần số kiếm. Phá hạp hoặc rời đường bắn để ngắt.
+- [Tứ Trụ Táng Thiên Quan · Trận F20](review/tran.md#f20) dùng bốn trụ thật để khóa một thân trong vùng, mất trụ thì mở quan. Trụ riêng không phá quy tắc ba mắt thường.
+- [Kình Thiên Nhất Chỉ · Chưởng F29](review/chuong.md#f29) đánh tâm và vành loại trừ nhau. Xé Trời đổi đại chỉ thẳng xuống thành đường rạch qua đất.
+- [Cửu Tiêu Thiên Xa · Triệu Hoán F29](review/trieu-hoan.md#f29) dùng chính hộ pháp làm chiến xa. Lượt về chia lực với lượt đi. Không sao chép linh thể hay quỹ chắn.
+
+Mỗi thẻ có 12 mục. 69 chuyên tinh mới thử đánh đổi trước trận, 47 thẻ có đề xuất biến cố ngẫu nhiên mới. Phần còn lại ưu tiên tương tác xác định, mốc thành thạo hoặc quyền đã chọn. Các con số mới dùng để xét duyệt. Đối kháng mới lấy mẫu kỹ năng đại diện, chưa kiểm chứng toàn bộ 348 cơ chế hoặc Godot.
+
 
 |Phái · mở đủ 29 thẻ|Điểm khác biệt|Ba tuyệt kỹ trong kho|
 |---|---|---|
-|[Kiếm Tu](kiem.md)|Đổi giữa kiếm cầm tay, phi kiếm, kiếm trận và bảo vệ|Vạn Kiếm Ngự Lệnh · Nhất Kiếm Đoạn Thiên · Vạn Cổ Kiếm Vực|
-|[Đao Tu](dao.md)|Đổi thế tích được khi chém trúng lấy phá chắn hoặc sức đỡ|Cửu Trùng Cuồng Đao · Trảm Phách Đoạn Thiên · Thiên Sơn Trấn Đao|
-|[Song Đao](song-dao.md)|Đổi tay, đánh sườn, tự quyết khi nào dừng chuỗi|Thập Nhị Liên Hoàn Trảm · Thiên Ảnh Phân Sát · Huyết Nguyệt Táng Thiên|
-|[Thương Tu](thuong.md)|Giữ cự ly mũi thương, dùng cán khi bị áp sát|Nhất Thương Phá Vạn Quân · Cửu Long Liệt Không · Vạn Quân Thương Bích|
-|[Cung Tu](cung.md)|Đổi thời gian kéo lấy góc, tầm hoặc độ xuyên|Nhất Tiễn Phá Tinh · Tam Hành Phá Không · Thiên Vũ Phúc Thiên|
-|[Quyền Tu](quyen.md)|Chia kình cho đòn ngắn, phòng thủ và xử lý nợ|Sơn Hà Chấn Thiên · Bất Động Kim Chung · Huyết Hải Quyền Vực|
-|[Chưởng Tu](chuong.md)|Gom và truyền lực theo khoảng trống sau đích|Thái Thanh Hồi Thiên Chưởng · Cửu Hàn Phong Nguyệt · Thái Dương Phần Thiên|
-|[Độc Tu](doc.md)|Chọn lúc ủ, thu sớm hoặc chuyển độc|Vạn Cổ Phệ Giới · Vạn Độc Xuyên Tâm · Vạn Linh Giải Ách|
-|[Phù Tu](phu.md)|Quyết định cách phát bằng thứ tự nét và vật mang|Vạn Phù Phần Thiên · Cửu Thiên Vạn Lôi Phù · Thái Huyền Phong Giới Phù|
-|[Chú Tu](chu.md)|Theo dõi lần chi thật và chia thương có giới hạn|Vạn Hồn Phệ Linh · Cửu U Trấn Hồn Đại Chú · Thái Thượng Hộ Mệnh Chú|
-|[Trận Tu](tran.md)|Mắt còn sống quyết định đường biên và miền|Vạn Tượng Tru Tiên Trận · Cửu Cung Phong Tuyệt Trận · Thái Sơ Vạn Linh Trận|
-|[Triệu Hoán](trieu-hoan.md)|Giao nhiệm vụ cho linh thể có lượt đánh riêng|Vạn Thú Linh Khế · Thần Kiếm Linh Hợp Nhất · Đại Thiên Cơ Hộ Pháp|
+|[Kiếm Tu](review/kiem.md)|Đổi giữa kiếm cầm tay, phi kiếm, kiếm trận và bảo vệ|Vạn Kiếm Ngự Lệnh · Nhất Kiếm Đoạn Thiên · Vạn Cổ Kiếm Vực|
+|[Đao Tu](review/dao.md)|Đổi thế tích được khi chém trúng lấy phá chắn hoặc sức đỡ|Cửu Trùng Cuồng Đao · Trảm Phách Đoạn Thiên · Thiên Sơn Trấn Đao|
+|[Song Đao](review/song-dao.md)|Đổi tay, đánh sườn, tự quyết khi nào dừng chuỗi|Thập Nhị Liên Hoàn Trảm · Thiên Ảnh Phân Sát · Huyết Nguyệt Táng Thiên|
+|[Thương Tu](review/thuong.md)|Giữ cự ly mũi thương, dùng cán khi bị áp sát|Nhất Thương Phá Vạn Quân · Cửu Long Liệt Không · Vạn Quân Thương Bích|
+|[Cung Tu](review/cung.md)|Đổi thời gian kéo lấy góc, tầm hoặc độ xuyên|Nhất Tiễn Phá Tinh · Tam Hành Phá Không · Thiên Vũ Phúc Thiên|
+|[Quyền Tu](review/quyen.md)|Chia kình cho đòn ngắn, phòng thủ và xử lý nợ|Sơn Hà Chấn Thiên · Bất Động Kim Chung · Huyết Hải Quyền Vực|
+|[Chưởng Tu](review/chuong.md)|Gom và truyền lực theo khoảng trống sau đích|Thái Thanh Hồi Thiên Chưởng · Cửu Hàn Phong Nguyệt · Kình Thiên Nhất Chỉ|
+|[Độc Tu](review/doc.md)|Chọn lúc ủ, thu sớm hoặc chuyển độc|Vạn Cổ Phệ Giới · Vạn Độc Xuyên Tâm · Vạn Linh Giải Ách|
+|[Phù Tu](review/phu.md)|Quyết định cách phát bằng thứ tự nét và vật mang|Vạn Phù Phần Thiên · Cửu Thiên Vạn Lôi Phù · Thái Huyền Phong Giới Phù|
+|[Chú Tu](review/chu.md)|Theo dõi lần chi thật và chia thương có giới hạn|Vạn Hồn Phệ Linh · Cửu U Trấn Hồn Đại Chú · Thái Thượng Hộ Mệnh Chú|
+|[Trận Tu](review/tran.md)|Mắt còn sống quyết định đường biên và miền|Vạn Tượng Tru Tiên Trận · Tứ Trụ Táng Thiên Quan · Thái Sơ Vạn Linh Trận|
+|[Triệu Hoán](review/trieu-hoan.md)|Giao nhiệm vụ cho linh thể có lượt đánh riêng|Vạn Thú Linh Khế · Thần Kiếm Linh Hợp Nhất · Cửu Tiêu Thiên Xa|
 
-**Phân biệt trạng thái.** Kiếm Tu có 12 thẻ đã chọn, F11 đang mở, P12 đã chọn hướng và 15 thẻ đề xuất khác. Đọc chênh lệch điều kiện F11 tại [bảng Kiếm](kiem.md). Mười một phái còn lại có 319 thẻ đề xuất, gồm 176 ý tưởng đã phát triển thành thẻ và 143 thẻ bổ sung. Không đổi quyết định cũ, nguồn học, gameplay, Save, VFX, CI hay Studio.
+**Phân biệt trạng thái.** Kiếm Tu có 12 thẻ đã chọn, F11 đang mở, P12 đã chọn hướng và 15 thẻ đề xuất khác. Đọc chênh lệch điều kiện F11 tại [bảng Kiếm](review/kiem.md). Mười một phái còn lại có 319 thẻ đề xuất, gồm 176 ý tưởng đã phát triển thành thẻ và 143 thẻ bổ sung. Không đổi quyết định cũ, nguồn học, gameplay, Save, VFX, CI hay Studio.
 
-Mã tra cứu phải đi cùng tên phái. Cột mốc R trong CSV chỉ là mốc danh nghĩa. Xem thẻ để biết đại lượng X, điều kiện và giới hạn thật. Cột hệ đề xuất để trống cho Kiếm vì mỗi pha có thể có hệ riêng. Mã M trống cho E Kiếm và thẻ mới. Cột tệp tính từ thư mục này.
+Mỗi mã cần đi cùng tên phái. Trang của phái dẫn đến từng thẻ. Các trang gốc TSS05 giữ vai trò đối chiếu lịch sử. [Bảng đầu vào TSS05](cards.csv) và [phép kiểm tra trước đó](acceptance.md#tss05).
 
 ## Tài liệu nền và lịch sử
 
@@ -33,11 +43,11 @@ Mỗi phái có đúng một kho. Không chia nhánh và không có biến thể
 
 |Câu hỏi|Nơi tra|
 |---|---|
-|Mỗi phái chơi thế nào, AI chọn gì khi gặp bầy, Boss và người chơi?|[12 kho và ví dụ phối hợp tự do](schools.md)|
-|Cơ chế nào có thể mượn nguyên lý, dễ hỏng ở đâu?|[22 game và đối chiếu cơ chế](research.md)|
+|Mỗi phái chơi thế nào, AI chọn gì khi gặp bầy, Boss và người chơi?|[12 kho và ví dụ phối hợp tự do](review/schools.md)|
+|Cơ chế nào có thể mượn nguyên lý, dễ hỏng ở đâu?|[22 game và đối chiếu cơ chế](review/research.md)|
 |Cần lọc theo phái, chức năng hoặc mức duyệt?|[204 mục](mechanics.csv) gồm 28 nhóm Kiếm, 160 đề xuất và 16 ý tưởng Chưởng tách khỏi ID|
 |Kỹ năng cũ cần xem lại thế nào?|[420 nhóm](families.csv) và [2.196 ID](ids.csv)|
-|Điều kiện để chuyển sang thẻ chi tiết?|[AI, tương tác, phép thử và Godot Web](acceptance.md)|
+|Điều kiện để chuyển sang thẻ chi tiết?|[AI, tương tác, phép thử và Godot Web](review/acceptance.md)|
 
 ## TSS01 · Kết quả kiểm kê
 

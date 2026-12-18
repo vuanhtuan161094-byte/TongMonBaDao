@@ -1,0 +1,595 @@
+Phái trái,Phái phải,Bậc,Mở trận,Chuẩn trước trên 128,Chuẩn sau trên 128,Ngắn trên 64,Đổi ưu tiên trên 64,Dài trên 64
+Kiếm Tu,Đao Tu,Nhân,Gần,115.0,80.0,43.0,43.0,34.0
+Kiếm Tu,Đao Tu,Nhân,Xa,109.0,67.0,41.0,41.0,33.0
+Kiếm Tu,Đao Tu,Nhân,Cơ động,105.0,63.0,45.0,45.0,25.0
+Kiếm Tu,Song Đao,Nhân,Gần,51.0,57.0,52.0,38.0,27.0
+Kiếm Tu,Song Đao,Nhân,Xa,54.0,58.0,53.0,36.0,29.0
+Kiếm Tu,Song Đao,Nhân,Cơ động,61.0,69.0,43.0,37.0,18.0
+Kiếm Tu,Thương Tu,Nhân,Gần,48.0,74.0,53.0,53.0,38.0
+Kiếm Tu,Thương Tu,Nhân,Xa,19.0,29.0,29.0,29.0,10.0
+Kiếm Tu,Thương Tu,Nhân,Cơ động,44.0,60.0,34.0,34.0,22.0
+Kiếm Tu,Cung Tu,Nhân,Gần,121.0,89.0,53.0,53.0,49.0
+Kiếm Tu,Cung Tu,Nhân,Xa,100.0,69.0,42.0,42.0,29.0
+Kiếm Tu,Cung Tu,Nhân,Cơ động,106.0,79.0,47.0,47.0,39.0
+Kiếm Tu,Quyền Tu,Nhân,Gần,69.0,70.0,38.0,38.0,39.0
+Kiếm Tu,Quyền Tu,Nhân,Xa,68.0,68.0,36.0,36.0,25.0
+Kiếm Tu,Quyền Tu,Nhân,Cơ động,70.0,70.0,32.0,32.0,27.0
+Kiếm Tu,Chưởng Tu,Nhân,Gần,117.0,61.0,40.0,40.0,34.0
+Kiếm Tu,Chưởng Tu,Nhân,Xa,113.0,62.0,45.0,45.0,32.0
+Kiếm Tu,Chưởng Tu,Nhân,Cơ động,110.0,74.0,43.0,43.0,27.0
+Kiếm Tu,Độc Tu,Nhân,Gần,94.0,76.0,45.0,45.0,39.0
+Kiếm Tu,Độc Tu,Nhân,Xa,63.0,51.0,34.0,34.0,18.0
+Kiếm Tu,Độc Tu,Nhân,Cơ động,73.0,55.0,43.0,43.0,25.0
+Kiếm Tu,Phù Tu,Nhân,Gần,123.0,94.0,42.0,43.0,45.0
+Kiếm Tu,Phù Tu,Nhân,Xa,103.0,49.0,33.0,33.0,20.0
+Kiếm Tu,Phù Tu,Nhân,Cơ động,116.0,69.0,47.0,47.0,19.0
+Kiếm Tu,Chú Tu,Nhân,Gần,126.0,76.0,48.0,48.0,37.0
+Kiếm Tu,Chú Tu,Nhân,Xa,123.0,49.0,38.0,38.0,10.0
+Kiếm Tu,Chú Tu,Nhân,Cơ động,118.0,57.0,45.0,45.0,22.0
+Kiếm Tu,Trận Tu,Nhân,Gần,118.0,80.0,51.0,51.0,35.0
+Kiếm Tu,Trận Tu,Nhân,Xa,69.0,31.0,39.0,39.0,12.0
+Kiếm Tu,Trận Tu,Nhân,Cơ động,103.0,60.0,29.0,29.0,27.0
+Kiếm Tu,Triệu Hoán,Nhân,Gần,88.0,92.0,55.0,55.0,52.0
+Kiếm Tu,Triệu Hoán,Nhân,Xa,42.0,46.0,38.0,38.0,31.0
+Kiếm Tu,Triệu Hoán,Nhân,Cơ động,56.0,60.0,31.0,31.0,36.0
+Đao Tu,Song Đao,Nhân,Gần,6.0,66.0,53.0,36.0,37.0
+Đao Tu,Song Đao,Nhân,Xa,14.0,72.0,47.0,29.0,34.0
+Đao Tu,Song Đao,Nhân,Cơ động,9.0,79.0,46.0,27.0,36.0
+Đao Tu,Thương Tu,Nhân,Gần,9.0,84.0,41.0,41.0,39.0
+Đao Tu,Thương Tu,Nhân,Xa,0.0,36.0,26.0,26.0,24.0
+Đao Tu,Thương Tu,Nhân,Cơ động,6.0,69.0,25.0,25.0,40.0
+Đao Tu,Cung Tu,Nhân,Gần,107.0,110.0,40.0,40.0,48.0
+Đao Tu,Cung Tu,Nhân,Xa,48.0,51.0,38.0,38.0,31.0
+Đao Tu,Cung Tu,Nhân,Cơ động,59.0,82.0,38.0,38.0,50.0
+Đao Tu,Quyền Tu,Nhân,Gần,11.0,62.0,39.0,39.0,24.0
+Đao Tu,Quyền Tu,Nhân,Xa,4.0,62.0,31.0,31.0,35.0
+Đao Tu,Quyền Tu,Nhân,Cơ động,14.0,64.0,24.0,24.0,26.0
+Đao Tu,Chưởng Tu,Nhân,Gần,36.0,53.0,32.0,32.0,34.0
+Đao Tu,Chưởng Tu,Nhân,Xa,29.0,64.0,34.0,34.0,34.0
+Đao Tu,Chưởng Tu,Nhân,Cơ động,47.0,55.0,21.0,21.0,42.0
+Đao Tu,Độc Tu,Nhân,Gần,33.0,72.0,52.0,52.0,52.0
+Đao Tu,Độc Tu,Nhân,Xa,14.0,41.0,36.0,36.0,37.0
+Đao Tu,Độc Tu,Nhân,Cơ động,41.0,52.0,46.0,46.0,43.0
+Đao Tu,Phù Tu,Nhân,Gần,106.0,88.0,44.0,45.0,37.0
+Đao Tu,Phù Tu,Nhân,Xa,74.0,45.0,34.0,34.0,19.0
+Đao Tu,Phù Tu,Nhân,Cơ động,83.0,60.0,41.0,41.0,32.0
+Đao Tu,Chú Tu,Nhân,Gần,120.0,80.0,47.0,47.0,41.0
+Đao Tu,Chú Tu,Nhân,Xa,105.0,38.0,32.0,32.0,22.0
+Đao Tu,Chú Tu,Nhân,Cơ động,104.0,51.0,33.0,33.0,34.0
+Đao Tu,Trận Tu,Nhân,Gần,47.0,62.0,40.0,40.0,35.0
+Đao Tu,Trận Tu,Nhân,Xa,29.0,43.0,28.0,28.0,21.0
+Đao Tu,Trận Tu,Nhân,Cơ động,46.0,60.0,30.0,30.0,33.0
+Đao Tu,Triệu Hoán,Nhân,Gần,20.0,87.0,49.0,49.0,48.0
+Đao Tu,Triệu Hoán,Nhân,Xa,8.0,46.0,34.0,34.0,44.0
+Đao Tu,Triệu Hoán,Nhân,Cơ động,21.0,75.0,32.0,32.0,42.0
+Song Đao,Thương Tu,Nhân,Gần,53.0,86.0,26.0,30.0,36.0
+Song Đao,Thương Tu,Nhân,Xa,19.0,45.0,13.0,18.0,21.0
+Song Đao,Thương Tu,Nhân,Cơ động,50.0,71.0,19.0,29.0,37.0
+Song Đao,Cung Tu,Nhân,Gần,128.0,94.0,39.0,45.0,54.0
+Song Đao,Cung Tu,Nhân,Xa,116.0,53.0,10.0,34.0,28.0
+Song Đao,Cung Tu,Nhân,Cơ động,118.0,92.0,33.0,37.0,46.0
+Song Đao,Quyền Tu,Nhân,Gần,80.0,61.0,13.0,31.0,35.0
+Song Đao,Quyền Tu,Nhân,Xa,61.0,51.0,21.0,28.0,35.0
+Song Đao,Quyền Tu,Nhân,Cơ động,58.0,49.0,19.0,25.0,32.0
+Song Đao,Chưởng Tu,Nhân,Gần,123.0,80.0,15.0,24.0,42.0
+Song Đao,Chưởng Tu,Nhân,Xa,119.0,77.0,22.0,15.0,46.0
+Song Đao,Chưởng Tu,Nhân,Cơ động,109.0,56.0,25.0,32.0,41.0
+Song Đao,Độc Tu,Nhân,Gần,110.0,54.0,44.0,45.0,51.0
+Song Đao,Độc Tu,Nhân,Xa,55.0,29.0,16.0,31.0,38.0
+Song Đao,Độc Tu,Nhân,Cơ động,84.0,55.0,24.0,35.0,37.0
+Song Đao,Phù Tu,Nhân,Gần,128.0,74.0,32.0,24.0,50.0
+Song Đao,Phù Tu,Nhân,Xa,122.0,31.0,23.0,27.0,24.0
+Song Đao,Phù Tu,Nhân,Cơ động,126.0,70.0,32.0,40.0,29.0
+Song Đao,Chú Tu,Nhân,Gần,128.0,75.0,25.0,43.0,42.0
+Song Đao,Chú Tu,Nhân,Xa,128.0,39.0,15.0,21.0,12.0
+Song Đao,Chú Tu,Nhân,Cơ động,128.0,51.0,27.0,31.0,29.0
+Song Đao,Trận Tu,Nhân,Gần,126.0,67.0,34.0,38.0,40.0
+Song Đao,Trận Tu,Nhân,Xa,111.0,45.0,7.0,13.0,21.0
+Song Đao,Trận Tu,Nhân,Cơ động,97.0,53.0,28.0,31.0,37.0
+Song Đao,Triệu Hoán,Nhân,Gần,82.0,82.0,26.0,32.0,46.0
+Song Đao,Triệu Hoán,Nhân,Xa,33.0,29.0,10.0,24.0,42.0
+Song Đao,Triệu Hoán,Nhân,Cơ động,81.0,86.0,19.0,33.0,38.0
+Thương Tu,Cung Tu,Nhân,Gần,117.0,44.0,23.0,23.0,16.0
+Thương Tu,Cung Tu,Nhân,Xa,105.0,33.0,18.0,18.0,22.0
+Thương Tu,Cung Tu,Nhân,Cơ động,101.0,42.0,27.0,27.0,22.0
+Thương Tu,Quyền Tu,Nhân,Gần,80.0,44.0,16.0,16.0,21.0
+Thương Tu,Quyền Tu,Nhân,Xa,109.0,88.0,30.0,30.0,44.0
+Thương Tu,Quyền Tu,Nhân,Cơ động,83.0,65.0,33.0,33.0,27.0
+Thương Tu,Chưởng Tu,Nhân,Gần,116.0,62.0,19.0,19.0,29.0
+Thương Tu,Chưởng Tu,Nhân,Xa,124.0,90.0,36.0,36.0,58.0
+Thương Tu,Chưởng Tu,Nhân,Cơ động,113.0,74.0,38.0,38.0,38.0
+Thương Tu,Độc Tu,Nhân,Gần,109.0,72.0,50.0,50.0,45.0
+Thương Tu,Độc Tu,Nhân,Xa,117.0,68.0,41.0,41.0,52.0
+Thương Tu,Độc Tu,Nhân,Cơ động,107.0,68.0,44.0,44.0,42.0
+Thương Tu,Phù Tu,Nhân,Gần,124.0,63.0,40.0,11.0,33.0
+Thương Tu,Phù Tu,Nhân,Xa,125.0,52.0,32.0,32.0,18.0
+Thương Tu,Phù Tu,Nhân,Cơ động,118.0,71.0,42.0,42.0,24.0
+Thương Tu,Chú Tu,Nhân,Gần,128.0,87.0,35.0,35.0,38.0
+Thương Tu,Chú Tu,Nhân,Xa,128.0,91.0,31.0,31.0,40.0
+Thương Tu,Chú Tu,Nhân,Cơ động,127.0,69.0,45.0,45.0,29.0
+Thương Tu,Trận Tu,Nhân,Gần,117.0,74.0,13.0,13.0,16.0
+Thương Tu,Trận Tu,Nhân,Xa,111.0,60.0,10.0,10.0,16.0
+Thương Tu,Trận Tu,Nhân,Cơ động,92.0,50.0,30.0,30.0,26.0
+Thương Tu,Triệu Hoán,Nhân,Gần,100.0,68.0,35.0,35.0,51.0
+Thương Tu,Triệu Hoán,Nhân,Xa,97.0,79.0,27.0,27.0,45.0
+Thương Tu,Triệu Hoán,Nhân,Cơ động,88.0,73.0,41.0,41.0,41.0
+Cung Tu,Quyền Tu,Nhân,Gần,11.0,49.0,18.0,18.0,21.0
+Cung Tu,Quyền Tu,Nhân,Xa,21.0,58.0,52.0,52.0,27.0
+Cung Tu,Quyền Tu,Nhân,Cơ động,12.0,39.0,21.0,21.0,21.0
+Cung Tu,Chưởng Tu,Nhân,Gần,30.0,18.0,15.0,15.0,17.0
+Cung Tu,Chưởng Tu,Nhân,Xa,99.0,86.0,54.0,54.0,39.0
+Cung Tu,Chưởng Tu,Nhân,Cơ động,54.0,48.0,30.0,30.0,22.0
+Cung Tu,Độc Tu,Nhân,Gần,44.0,81.0,42.0,42.0,36.0
+Cung Tu,Độc Tu,Nhân,Xa,60.0,86.0,50.0,50.0,52.0
+Cung Tu,Độc Tu,Nhân,Cơ động,67.0,72.0,34.0,34.0,32.0
+Cung Tu,Phù Tu,Nhân,Gần,109.0,65.0,47.0,21.0,39.0
+Cung Tu,Phù Tu,Nhân,Xa,111.0,80.0,33.0,33.0,43.0
+Cung Tu,Phù Tu,Nhân,Cơ động,98.0,60.0,40.0,40.0,22.0
+Cung Tu,Chú Tu,Nhân,Gần,124.0,85.0,49.0,49.0,37.0
+Cung Tu,Chú Tu,Nhân,Xa,121.0,88.0,40.0,40.0,47.0
+Cung Tu,Chú Tu,Nhân,Cơ động,111.0,65.0,42.0,42.0,21.0
+Cung Tu,Trận Tu,Nhân,Gần,61.0,71.0,39.0,39.0,30.0
+Cung Tu,Trận Tu,Nhân,Xa,72.0,81.0,37.0,37.0,36.0
+Cung Tu,Trận Tu,Nhân,Cơ động,65.0,60.0,34.0,34.0,24.0
+Cung Tu,Triệu Hoán,Nhân,Gần,30.0,80.0,44.0,44.0,47.0
+Cung Tu,Triệu Hoán,Nhân,Xa,33.0,83.0,45.0,45.0,47.0
+Cung Tu,Triệu Hoán,Nhân,Cơ động,58.0,94.0,41.0,41.0,43.0
+Quyền Tu,Chưởng Tu,Nhân,Gần,119.0,82.0,50.0,50.0,46.0
+Quyền Tu,Chưởng Tu,Nhân,Xa,113.0,75.0,34.0,34.0,39.0
+Quyền Tu,Chưởng Tu,Nhân,Cơ động,117.0,88.0,34.0,34.0,45.0
+Quyền Tu,Độc Tu,Nhân,Gần,103.0,82.0,46.0,46.0,52.0
+Quyền Tu,Độc Tu,Nhân,Xa,73.0,45.0,45.0,45.0,39.0
+Quyền Tu,Độc Tu,Nhân,Cơ động,103.0,70.0,41.0,41.0,45.0
+Quyền Tu,Phù Tu,Nhân,Gần,126.0,67.0,43.0,20.0,47.0
+Quyền Tu,Phù Tu,Nhân,Xa,115.0,24.0,24.0,24.0,18.0
+Quyền Tu,Phù Tu,Nhân,Cơ động,111.0,60.0,33.0,33.0,35.0
+Quyền Tu,Chú Tu,Nhân,Gần,128.0,79.0,38.0,38.0,49.0
+Quyền Tu,Chú Tu,Nhân,Xa,125.0,41.0,27.0,27.0,23.0
+Quyền Tu,Chú Tu,Nhân,Cơ động,124.0,58.0,37.0,37.0,30.0
+Quyền Tu,Trận Tu,Nhân,Gần,113.0,45.0,44.0,44.0,30.0
+Quyền Tu,Trận Tu,Nhân,Xa,84.0,35.0,8.0,8.0,18.0
+Quyền Tu,Trận Tu,Nhân,Cơ động,83.0,44.0,38.0,38.0,27.0
+Quyền Tu,Triệu Hoán,Nhân,Gần,73.0,78.0,48.0,48.0,57.0
+Quyền Tu,Triệu Hoán,Nhân,Xa,46.0,54.0,26.0,26.0,36.0
+Quyền Tu,Triệu Hoán,Nhân,Cơ động,102.0,99.0,27.0,27.0,48.0
+Chưởng Tu,Độc Tu,Nhân,Gần,47.0,70.0,52.0,52.0,48.0
+Chưởng Tu,Độc Tu,Nhân,Xa,20.0,39.0,36.0,36.0,41.0
+Chưởng Tu,Độc Tu,Nhân,Cơ động,46.0,60.0,42.0,42.0,40.0
+Chưởng Tu,Phù Tu,Nhân,Gần,114.0,79.0,38.0,14.0,40.0
+Chưởng Tu,Phù Tu,Nhân,Xa,84.0,41.0,25.0,25.0,7.0
+Chưởng Tu,Phù Tu,Nhân,Cơ động,93.0,57.0,35.0,35.0,23.0
+Chưởng Tu,Chú Tu,Nhân,Gần,126.0,82.0,48.0,48.0,44.0
+Chưởng Tu,Chú Tu,Nhân,Xa,103.0,39.0,33.0,33.0,19.0
+Chưởng Tu,Chú Tu,Nhân,Cơ động,108.0,47.0,33.0,33.0,27.0
+Chưởng Tu,Trận Tu,Nhân,Gần,69.0,80.0,33.0,33.0,34.0
+Chưởng Tu,Trận Tu,Nhân,Xa,13.0,28.0,8.0,8.0,12.0
+Chưởng Tu,Trận Tu,Nhân,Cơ động,47.0,46.0,17.0,17.0,29.0
+Chưởng Tu,Triệu Hoán,Nhân,Gần,38.0,82.0,42.0,42.0,53.0
+Chưởng Tu,Triệu Hoán,Nhân,Xa,24.0,67.0,22.0,22.0,33.0
+Chưởng Tu,Triệu Hoán,Nhân,Cơ động,44.0,93.0,41.0,41.0,38.0
+Độc Tu,Phù Tu,Nhân,Gần,119.0,77.0,49.0,36.0,31.0
+Độc Tu,Phù Tu,Nhân,Xa,121.0,66.0,31.0,31.0,35.0
+Độc Tu,Phù Tu,Nhân,Cơ động,110.0,57.0,38.0,38.0,36.0
+Độc Tu,Chú Tu,Nhân,Gần,122.0,61.0,33.0,33.0,26.0
+Độc Tu,Chú Tu,Nhân,Xa,123.0,53.0,32.0,32.0,19.0
+Độc Tu,Chú Tu,Nhân,Cơ động,122.0,64.0,29.0,29.0,27.0
+Độc Tu,Trận Tu,Nhân,Gần,94.0,49.0,42.0,42.0,21.0
+Độc Tu,Trận Tu,Nhân,Xa,97.0,60.0,31.0,31.0,33.0
+Độc Tu,Trận Tu,Nhân,Cơ động,86.0,70.0,33.0,33.0,29.0
+Độc Tu,Triệu Hoán,Nhân,Gần,23.0,45.0,42.0,42.0,44.0
+Độc Tu,Triệu Hoán,Nhân,Xa,28.0,48.0,40.0,40.0,42.0
+Độc Tu,Triệu Hoán,Nhân,Cơ động,40.0,60.0,33.0,33.0,37.0
+Phù Tu,Chú Tu,Nhân,Gần,97.0,61.0,30.0,45.0,26.0
+Phù Tu,Chú Tu,Nhân,Xa,108.0,73.0,38.0,38.0,31.0
+Phù Tu,Chú Tu,Nhân,Cơ động,87.0,57.0,32.0,32.0,30.0
+Phù Tu,Trận Tu,Nhân,Gần,16.0,47.0,27.0,54.0,15.0
+Phù Tu,Trận Tu,Nhân,Xa,24.0,53.0,39.0,39.0,16.0
+Phù Tu,Trận Tu,Nhân,Cơ động,24.0,66.0,25.0,25.0,28.0
+Phù Tu,Triệu Hoán,Nhân,Gần,2.0,39.0,29.0,36.0,41.0
+Phù Tu,Triệu Hoán,Nhân,Xa,4.0,54.0,41.0,41.0,40.0
+Phù Tu,Triệu Hoán,Nhân,Cơ động,11.0,67.0,31.0,31.0,51.0
+Chú Tu,Trận Tu,Nhân,Gần,9.0,56.0,37.0,37.0,36.0
+Chú Tu,Trận Tu,Nhân,Xa,7.0,62.0,33.0,33.0,27.0
+Chú Tu,Trận Tu,Nhân,Cơ động,17.0,62.0,31.0,31.0,41.0
+Chú Tu,Triệu Hoán,Nhân,Gần,2.0,43.0,30.0,30.0,45.0
+Chú Tu,Triệu Hoán,Nhân,Xa,2.0,43.0,25.0,25.0,47.0
+Chú Tu,Triệu Hoán,Nhân,Cơ động,6.0,73.0,36.0,36.0,49.0
+Trận Tu,Triệu Hoán,Nhân,Gần,13.0,52.0,26.0,26.0,50.0
+Trận Tu,Triệu Hoán,Nhân,Xa,15.0,61.0,35.0,35.0,48.0
+Trận Tu,Triệu Hoán,Nhân,Cơ động,41.0,68.0,37.0,37.0,46.0
+Kiếm Tu,Đao Tu,Tiên,Gần,118.0,77.0,42.0,42.0,36.0
+Kiếm Tu,Đao Tu,Tiên,Xa,117.0,71.0,41.0,41.0,37.0
+Kiếm Tu,Đao Tu,Tiên,Cơ động,110.0,66.0,35.0,35.0,30.0
+Kiếm Tu,Song Đao,Tiên,Gần,112.0,91.0,50.0,47.0,38.0
+Kiếm Tu,Song Đao,Tiên,Xa,103.0,73.0,50.0,39.0,36.0
+Kiếm Tu,Song Đao,Tiên,Cơ động,90.0,55.0,40.0,51.0,38.0
+Kiếm Tu,Thương Tu,Tiên,Gần,101.0,81.0,47.0,47.0,58.0
+Kiếm Tu,Thương Tu,Tiên,Xa,55.0,36.0,39.0,39.0,25.0
+Kiếm Tu,Thương Tu,Tiên,Cơ động,71.0,56.0,26.0,26.0,40.0
+Kiếm Tu,Cung Tu,Tiên,Gần,127.0,78.0,60.0,60.0,50.0
+Kiếm Tu,Cung Tu,Tiên,Xa,121.0,69.0,48.0,48.0,34.0
+Kiếm Tu,Cung Tu,Tiên,Cơ động,125.0,92.0,41.0,41.0,48.0
+Kiếm Tu,Quyền Tu,Tiên,Gần,36.0,52.0,32.0,32.0,39.0
+Kiếm Tu,Quyền Tu,Tiên,Xa,22.0,50.0,23.0,23.0,36.0
+Kiếm Tu,Quyền Tu,Tiên,Cơ động,30.0,56.0,44.0,44.0,32.0
+Kiếm Tu,Chưởng Tu,Tiên,Gần,123.0,64.0,51.0,51.0,43.0
+Kiếm Tu,Chưởng Tu,Tiên,Xa,120.0,58.0,39.0,39.0,36.0
+Kiếm Tu,Chưởng Tu,Tiên,Cơ động,117.0,42.0,29.0,29.0,20.0
+Kiếm Tu,Độc Tu,Tiên,Gần,116.0,107.0,58.0,58.0,34.0
+Kiếm Tu,Độc Tu,Tiên,Xa,88.0,67.0,40.0,40.0,21.0
+Kiếm Tu,Độc Tu,Tiên,Cơ động,91.0,67.0,48.0,48.0,36.0
+Kiếm Tu,Phù Tu,Tiên,Gần,127.0,99.0,47.0,47.0,43.0
+Kiếm Tu,Phù Tu,Tiên,Xa,112.0,52.0,49.0,34.0,19.0
+Kiếm Tu,Phù Tu,Tiên,Cơ động,121.0,66.0,46.0,35.0,36.0
+Kiếm Tu,Chú Tu,Tiên,Gần,117.0,89.0,58.0,58.0,38.0
+Kiếm Tu,Chú Tu,Tiên,Xa,101.0,61.0,37.0,37.0,13.0
+Kiếm Tu,Chú Tu,Tiên,Cơ động,102.0,59.0,32.0,32.0,30.0
+Kiếm Tu,Trận Tu,Tiên,Gần,127.0,85.0,58.0,59.0,28.0
+Kiếm Tu,Trận Tu,Tiên,Xa,117.0,56.0,50.0,43.0,9.0
+Kiếm Tu,Trận Tu,Tiên,Cơ động,120.0,76.0,40.0,41.0,28.0
+Kiếm Tu,Triệu Hoán,Tiên,Gần,92.0,74.0,48.0,48.0,43.0
+Kiếm Tu,Triệu Hoán,Tiên,Xa,58.0,32.0,27.0,27.0,16.0
+Kiếm Tu,Triệu Hoán,Tiên,Cơ động,83.0,65.0,23.0,23.0,21.0
+Đao Tu,Song Đao,Tiên,Gần,20.0,74.0,47.0,44.0,31.0
+Đao Tu,Song Đao,Tiên,Xa,23.0,74.0,50.0,44.0,36.0
+Đao Tu,Song Đao,Tiên,Cơ động,22.0,78.0,41.0,40.0,34.0
+Đao Tu,Thương Tu,Tiên,Gần,26.0,79.0,37.0,37.0,26.0
+Đao Tu,Thương Tu,Tiên,Xa,3.0,36.0,25.0,25.0,21.0
+Đao Tu,Thương Tu,Tiên,Cơ động,16.0,61.0,18.0,18.0,25.0
+Đao Tu,Cung Tu,Tiên,Gần,103.0,95.0,52.0,52.0,52.0
+Đao Tu,Cung Tu,Tiên,Xa,73.0,57.0,34.0,34.0,34.0
+Đao Tu,Cung Tu,Tiên,Cơ động,98.0,87.0,34.0,34.0,44.0
+Đao Tu,Quyền Tu,Tiên,Gần,0.0,54.0,34.0,34.0,27.0
+Đao Tu,Quyền Tu,Tiên,Xa,1.0,52.0,23.0,23.0,34.0
+Đao Tu,Quyền Tu,Tiên,Cơ động,2.0,37.0,36.0,36.0,22.0
+Đao Tu,Chưởng Tu,Tiên,Gần,81.0,67.0,41.0,41.0,42.0
+Đao Tu,Chưởng Tu,Tiên,Xa,83.0,58.0,39.0,39.0,30.0
+Đao Tu,Chưởng Tu,Tiên,Cơ động,74.0,65.0,40.0,40.0,27.0
+Đao Tu,Độc Tu,Tiên,Gần,22.0,72.0,36.0,36.0,35.0
+Đao Tu,Độc Tu,Tiên,Xa,6.0,38.0,33.0,33.0,23.0
+Đao Tu,Độc Tu,Tiên,Cơ động,23.0,54.0,26.0,26.0,31.0
+Đao Tu,Phù Tu,Tiên,Gần,80.0,93.0,58.0,34.0,36.0
+Đao Tu,Phù Tu,Tiên,Xa,28.0,38.0,32.0,14.0,12.0
+Đao Tu,Phù Tu,Tiên,Cơ động,74.0,67.0,35.0,35.0,26.0
+Đao Tu,Chú Tu,Tiên,Gần,78.0,97.0,51.0,51.0,37.0
+Đao Tu,Chú Tu,Tiên,Xa,36.0,49.0,24.0,24.0,29.0
+Đao Tu,Chú Tu,Tiên,Cơ động,53.0,62.0,17.0,17.0,24.0
+Đao Tu,Trận Tu,Tiên,Gần,89.0,76.0,58.0,56.0,26.0
+Đao Tu,Trận Tu,Tiên,Xa,65.0,52.0,44.0,27.0,11.0
+Đao Tu,Trận Tu,Tiên,Cơ động,57.0,54.0,36.0,37.0,27.0
+Đao Tu,Triệu Hoán,Tiên,Gần,22.0,84.0,47.0,47.0,40.0
+Đao Tu,Triệu Hoán,Tiên,Xa,5.0,60.0,21.0,21.0,25.0
+Đao Tu,Triệu Hoán,Tiên,Cơ động,12.0,52.0,27.0,27.0,23.0
+Song Đao,Thương Tu,Tiên,Gần,76.0,92.0,32.0,37.0,33.0
+Song Đao,Thương Tu,Tiên,Xa,33.0,41.0,11.0,23.0,23.0
+Song Đao,Thương Tu,Tiên,Cơ động,58.0,76.0,19.0,30.0,38.0
+Song Đao,Cung Tu,Tiên,Gần,125.0,89.0,42.0,55.0,50.0
+Song Đao,Cung Tu,Tiên,Xa,111.0,50.0,12.0,30.0,28.0
+Song Đao,Cung Tu,Tiên,Cơ động,117.0,92.0,31.0,35.0,51.0
+Song Đao,Quyền Tu,Tiên,Gần,7.0,67.0,19.0,39.0,42.0
+Song Đao,Quyền Tu,Tiên,Xa,13.0,56.0,35.0,40.0,32.0
+Song Đao,Quyền Tu,Tiên,Cơ động,16.0,55.0,36.0,34.0,33.0
+Song Đao,Chưởng Tu,Tiên,Gần,127.0,91.0,28.0,39.0,24.0
+Song Đao,Chưởng Tu,Tiên,Xa,121.0,73.0,21.0,22.0,36.0
+Song Đao,Chưởng Tu,Tiên,Cơ động,119.0,54.0,27.0,23.0,32.0
+Song Đao,Độc Tu,Tiên,Gần,64.0,71.0,32.0,42.0,38.0
+Song Đao,Độc Tu,Tiên,Xa,30.0,30.0,9.0,13.0,17.0
+Song Đao,Độc Tu,Tiên,Cơ động,61.0,68.0,29.0,25.0,29.0
+Song Đao,Phù Tu,Tiên,Gần,125.0,94.0,44.0,39.0,26.0
+Song Đao,Phù Tu,Tiên,Xa,74.0,27.0,15.0,17.0,14.0
+Song Đao,Phù Tu,Tiên,Cơ động,109.0,56.0,37.0,32.0,35.0
+Song Đao,Chú Tu,Tiên,Gần,106.0,76.0,26.0,38.0,37.0
+Song Đao,Chú Tu,Tiên,Xa,72.0,36.0,20.0,17.0,20.0
+Song Đao,Chú Tu,Tiên,Cơ động,85.0,56.0,23.0,34.0,35.0
+Song Đao,Trận Tu,Tiên,Gần,117.0,79.0,37.0,45.0,34.0
+Song Đao,Trận Tu,Tiên,Xa,97.0,40.0,21.0,19.0,9.0
+Song Đao,Trận Tu,Tiên,Cơ động,110.0,65.0,27.0,27.0,32.0
+Song Đao,Triệu Hoán,Tiên,Gần,71.0,82.0,22.0,22.0,36.0
+Song Đao,Triệu Hoán,Tiên,Xa,21.0,40.0,8.0,7.0,15.0
+Song Đao,Triệu Hoán,Tiên,Cơ động,37.0,53.0,16.0,23.0,32.0
+Thương Tu,Cung Tu,Tiên,Gần,108.0,44.0,20.0,20.0,27.0
+Thương Tu,Cung Tu,Tiên,Xa,100.0,51.0,19.0,19.0,36.0
+Thương Tu,Cung Tu,Tiên,Cơ động,98.0,49.0,31.0,31.0,20.0
+Thương Tu,Quyền Tu,Tiên,Gần,11.0,44.0,38.0,38.0,24.0
+Thương Tu,Quyền Tu,Tiên,Xa,19.0,66.0,50.0,50.0,31.0
+Thương Tu,Quyền Tu,Tiên,Cơ động,30.0,58.0,36.0,36.0,17.0
+Thương Tu,Chưởng Tu,Tiên,Gần,115.0,55.0,28.0,28.0,34.0
+Thương Tu,Chưởng Tu,Tiên,Xa,124.0,90.0,36.0,36.0,41.0
+Thương Tu,Chưởng Tu,Tiên,Cơ động,125.0,73.0,34.0,34.0,36.0
+Thương Tu,Độc Tu,Tiên,Gần,82.0,78.0,29.0,29.0,36.0
+Thương Tu,Độc Tu,Tiên,Xa,66.0,60.0,23.0,23.0,32.0
+Thương Tu,Độc Tu,Tiên,Cơ động,67.0,63.0,39.0,39.0,27.0
+Thương Tu,Phù Tu,Tiên,Gần,123.0,75.0,57.0,21.0,31.0
+Thương Tu,Phù Tu,Tiên,Xa,112.0,46.0,46.0,18.0,16.0
+Thương Tu,Phù Tu,Tiên,Cơ động,115.0,71.0,42.0,32.0,27.0
+Thương Tu,Chú Tu,Tiên,Gần,111.0,83.0,28.0,28.0,36.0
+Thương Tu,Chú Tu,Tiên,Xa,101.0,71.0,18.0,18.0,34.0
+Thương Tu,Chú Tu,Tiên,Cơ động,99.0,53.0,28.0,28.0,28.0
+Thương Tu,Trận Tu,Tiên,Gần,104.0,66.0,37.0,13.0,22.0
+Thương Tu,Trận Tu,Tiên,Xa,109.0,45.0,35.0,15.0,14.0
+Thương Tu,Trận Tu,Tiên,Cơ động,100.0,55.0,39.0,31.0,25.0
+Thương Tu,Triệu Hoán,Tiên,Gần,57.0,53.0,38.0,38.0,25.0
+Thương Tu,Triệu Hoán,Tiên,Xa,65.0,71.0,29.0,29.0,19.0
+Thương Tu,Triệu Hoán,Tiên,Cơ động,47.0,48.0,30.0,30.0,29.0
+Cung Tu,Quyền Tu,Tiên,Gần,0.0,17.0,24.0,24.0,14.0
+Cung Tu,Quyền Tu,Tiên,Xa,0.0,68.0,43.0,43.0,31.0
+Cung Tu,Quyền Tu,Tiên,Cơ động,0.0,47.0,23.0,23.0,16.0
+Cung Tu,Chưởng Tu,Tiên,Gần,42.0,24.0,8.0,8.0,18.0
+Cung Tu,Chưởng Tu,Tiên,Xa,96.0,78.0,49.0,49.0,35.0
+Cung Tu,Chưởng Tu,Tiên,Cơ động,54.0,50.0,44.0,44.0,13.0
+Cung Tu,Độc Tu,Tiên,Gần,7.0,69.0,22.0,22.0,38.0
+Cung Tu,Độc Tu,Tiên,Xa,10.0,75.0,33.0,33.0,34.0
+Cung Tu,Độc Tu,Tiên,Cơ động,34.0,91.0,39.0,39.0,32.0
+Cung Tu,Phù Tu,Tiên,Gần,76.0,93.0,50.0,31.0,31.0
+Cung Tu,Phù Tu,Tiên,Xa,84.0,90.0,47.0,23.0,33.0
+Cung Tu,Phù Tu,Tiên,Cơ động,68.0,83.0,43.0,35.0,36.0
+Cung Tu,Chú Tu,Tiên,Gần,48.0,80.0,26.0,26.0,29.0
+Cung Tu,Chú Tu,Tiên,Xa,59.0,83.0,37.0,37.0,36.0
+Cung Tu,Chú Tu,Tiên,Cơ động,52.0,64.0,29.0,29.0,31.0
+Cung Tu,Trận Tu,Tiên,Gần,68.0,71.0,48.0,26.0,31.0
+Cung Tu,Trận Tu,Tiên,Xa,72.0,68.0,42.0,36.0,42.0
+Cung Tu,Trận Tu,Tiên,Cơ động,57.0,62.0,40.0,27.0,16.0
+Cung Tu,Triệu Hoán,Tiên,Gần,11.0,73.0,37.0,37.0,19.0
+Cung Tu,Triệu Hoán,Tiên,Xa,10.0,85.0,39.0,39.0,32.0
+Cung Tu,Triệu Hoán,Tiên,Cơ động,8.0,74.0,33.0,33.0,33.0
+Quyền Tu,Chưởng Tu,Tiên,Gần,128.0,92.0,28.0,28.0,40.0
+Quyền Tu,Chưởng Tu,Tiên,Xa,125.0,81.0,23.0,23.0,35.0
+Quyền Tu,Chưởng Tu,Tiên,Cơ động,127.0,75.0,31.0,31.0,42.0
+Quyền Tu,Độc Tu,Tiên,Gần,123.0,89.0,55.0,55.0,40.0
+Quyền Tu,Độc Tu,Tiên,Xa,119.0,36.0,33.0,33.0,14.0
+Quyền Tu,Độc Tu,Tiên,Cơ động,119.0,78.0,35.0,35.0,31.0
+Quyền Tu,Phù Tu,Tiên,Gần,128.0,102.0,49.0,49.0,42.0
+Quyền Tu,Phù Tu,Tiên,Xa,125.0,42.0,21.0,17.0,23.0
+Quyền Tu,Phù Tu,Tiên,Cơ động,123.0,56.0,27.0,16.0,51.0
+Quyền Tu,Chú Tu,Tiên,Gần,126.0,78.0,33.0,33.0,36.0
+Quyền Tu,Chú Tu,Tiên,Xa,121.0,43.0,12.0,12.0,22.0
+Quyền Tu,Chú Tu,Tiên,Cơ động,121.0,80.0,34.0,34.0,31.0
+Quyền Tu,Trận Tu,Tiên,Gần,128.0,72.0,35.0,32.0,32.0
+Quyền Tu,Trận Tu,Tiên,Xa,120.0,32.0,12.0,21.0,19.0
+Quyền Tu,Trận Tu,Tiên,Cơ động,124.0,65.0,31.0,32.0,25.0
+Quyền Tu,Triệu Hoán,Tiên,Gần,117.0,103.0,26.0,26.0,42.0
+Quyền Tu,Triệu Hoán,Tiên,Xa,100.0,53.0,12.0,12.0,20.0
+Quyền Tu,Triệu Hoán,Tiên,Cơ động,104.0,68.0,33.0,33.0,48.0
+Chưởng Tu,Độc Tu,Tiên,Gần,10.0,74.0,36.0,36.0,46.0
+Chưởng Tu,Độc Tu,Tiên,Xa,4.0,47.0,21.0,21.0,16.0
+Chưởng Tu,Độc Tu,Tiên,Cơ động,12.0,60.0,32.0,32.0,34.0
+Chưởng Tu,Phù Tu,Tiên,Gần,56.0,76.0,53.0,26.0,40.0
+Chưởng Tu,Phù Tu,Tiên,Xa,14.0,29.0,37.0,20.0,17.0
+Chưởng Tu,Phù Tu,Tiên,Cơ động,41.0,58.0,35.0,34.0,34.0
+Chưởng Tu,Chú Tu,Tiên,Gần,46.0,87.0,37.0,37.0,39.0
+Chưởng Tu,Chú Tu,Tiên,Xa,22.0,50.0,20.0,20.0,21.0
+Chưởng Tu,Chú Tu,Tiên,Cơ động,37.0,60.0,29.0,29.0,28.0
+Chưởng Tu,Trận Tu,Tiên,Gần,66.0,91.0,50.0,28.0,29.0
+Chưởng Tu,Trận Tu,Tiên,Xa,16.0,28.0,21.0,10.0,14.0
+Chưởng Tu,Trận Tu,Tiên,Cơ động,57.0,62.0,42.0,30.0,28.0
+Chưởng Tu,Triệu Hoán,Tiên,Gần,1.0,79.0,32.0,32.0,29.0
+Chưởng Tu,Triệu Hoán,Tiên,Xa,0.0,29.0,28.0,28.0,10.0
+Chưởng Tu,Triệu Hoán,Tiên,Cơ động,0.0,61.0,30.0,30.0,32.0
+Độc Tu,Phù Tu,Tiên,Gần,121.0,66.0,40.0,31.0,18.0
+Độc Tu,Phù Tu,Tiên,Xa,114.0,63.0,47.0,30.0,22.0
+Độc Tu,Phù Tu,Tiên,Cơ động,105.0,72.0,23.0,23.0,41.0
+Độc Tu,Chú Tu,Tiên,Gần,104.0,73.0,32.0,32.0,34.0
+Độc Tu,Chú Tu,Tiên,Xa,114.0,78.0,36.0,36.0,30.0
+Độc Tu,Chú Tu,Tiên,Cơ động,96.0,80.0,28.0,28.0,32.0
+Độc Tu,Trận Tu,Tiên,Gần,120.0,73.0,48.0,39.0,30.0
+Độc Tu,Trận Tu,Tiên,Xa,121.0,64.0,51.0,47.0,27.0
+Độc Tu,Trận Tu,Tiên,Cơ động,110.0,86.0,42.0,27.0,30.0
+Độc Tu,Triệu Hoán,Tiên,Gần,71.0,79.0,32.0,32.0,30.0
+Độc Tu,Triệu Hoán,Tiên,Xa,48.0,58.0,24.0,24.0,29.0
+Độc Tu,Triệu Hoán,Tiên,Cơ động,58.0,67.0,16.0,16.0,31.0
+Phù Tu,Chú Tu,Tiên,Gần,47.0,49.0,26.0,28.0,37.0
+Phù Tu,Chú Tu,Tiên,Xa,52.0,62.0,21.0,35.0,30.0
+Phù Tu,Chú Tu,Tiên,Cơ động,56.0,58.0,28.0,37.0,30.0
+Phù Tu,Trận Tu,Tiên,Gần,54.0,65.0,31.0,30.0,26.0
+Phù Tu,Trận Tu,Tiên,Xa,68.0,64.0,25.0,40.0,37.0
+Phù Tu,Trận Tu,Tiên,Cơ động,69.0,58.0,25.0,27.0,29.0
+Phù Tu,Triệu Hoán,Tiên,Gần,0.0,71.0,13.0,45.0,15.0
+Phù Tu,Triệu Hoán,Tiên,Xa,1.0,69.0,26.0,44.0,24.0
+Phù Tu,Triệu Hoán,Tiên,Cơ động,1.0,68.0,22.0,31.0,25.0
+Chú Tu,Trận Tu,Tiên,Gần,105.0,70.0,48.0,31.0,36.0
+Chú Tu,Trận Tu,Tiên,Xa,105.0,78.0,45.0,36.0,39.0
+Chú Tu,Trận Tu,Tiên,Cơ động,93.0,78.0,47.0,30.0,25.0
+Chú Tu,Triệu Hoán,Tiên,Gần,22.0,68.0,38.0,38.0,37.0
+Chú Tu,Triệu Hoán,Tiên,Xa,19.0,50.0,30.0,30.0,23.0
+Chú Tu,Triệu Hoán,Tiên,Cơ động,21.0,66.0,27.0,27.0,29.0
+Trận Tu,Triệu Hoán,Tiên,Gần,10.0,51.0,23.0,44.0,36.0
+Trận Tu,Triệu Hoán,Tiên,Xa,13.0,56.0,24.0,33.0,40.0
+Trận Tu,Triệu Hoán,Tiên,Cơ động,11.0,66.0,22.0,36.0,22.0
+Kiếm Tu,Đao Tu,Thần,Gần,117.0,60.0,41.0,41.0,36.0
+Kiếm Tu,Đao Tu,Thần,Xa,123.0,75.0,48.0,48.0,37.0
+Kiếm Tu,Đao Tu,Thần,Cơ động,125.0,76.0,37.0,37.0,31.0
+Kiếm Tu,Song Đao,Thần,Gần,113.0,85.0,56.0,50.0,45.0
+Kiếm Tu,Song Đao,Thần,Xa,122.0,98.0,55.0,42.0,50.0
+Kiếm Tu,Song Đao,Thần,Cơ động,121.0,93.0,50.0,47.0,50.0
+Kiếm Tu,Thương Tu,Thần,Gần,117.0,89.0,55.0,55.0,58.0
+Kiếm Tu,Thương Tu,Thần,Xa,85.0,48.0,45.0,45.0,34.0
+Kiếm Tu,Thương Tu,Thần,Cơ động,93.0,65.0,35.0,35.0,44.0
+Kiếm Tu,Cung Tu,Thần,Gần,128.0,99.0,55.0,55.0,54.0
+Kiếm Tu,Cung Tu,Thần,Xa,121.0,70.0,43.0,43.0,43.0
+Kiếm Tu,Cung Tu,Thần,Cơ động,124.0,86.0,39.0,39.0,49.0
+Kiếm Tu,Quyền Tu,Thần,Gần,42.0,64.0,32.0,32.0,37.0
+Kiếm Tu,Quyền Tu,Thần,Xa,72.0,98.0,43.0,43.0,55.0
+Kiếm Tu,Quyền Tu,Thần,Cơ động,68.0,86.0,31.0,31.0,39.0
+Kiếm Tu,Chưởng Tu,Thần,Gần,124.0,62.0,45.0,45.0,39.0
+Kiếm Tu,Chưởng Tu,Thần,Xa,122.0,61.0,39.0,39.0,39.0
+Kiếm Tu,Chưởng Tu,Thần,Cơ động,123.0,71.0,44.0,44.0,47.0
+Kiếm Tu,Độc Tu,Thần,Gần,118.0,106.0,55.0,55.0,37.0
+Kiếm Tu,Độc Tu,Thần,Xa,115.0,87.0,46.0,46.0,24.0
+Kiếm Tu,Độc Tu,Thần,Cơ động,106.0,83.0,47.0,47.0,35.0
+Kiếm Tu,Phù Tu,Thần,Gần,126.0,96.0,58.0,55.0,52.0
+Kiếm Tu,Phù Tu,Thần,Xa,118.0,62.0,54.0,30.0,29.0
+Kiếm Tu,Phù Tu,Thần,Cơ động,126.0,87.0,54.0,41.0,33.0
+Kiếm Tu,Chú Tu,Thần,Gần,125.0,91.0,57.0,57.0,46.0
+Kiếm Tu,Chú Tu,Thần,Xa,105.0,72.0,39.0,39.0,24.0
+Kiếm Tu,Chú Tu,Thần,Cơ động,113.0,78.0,41.0,41.0,39.0
+Kiếm Tu,Trận Tu,Thần,Gần,127.0,89.0,58.0,56.0,37.0
+Kiếm Tu,Trận Tu,Thần,Xa,128.0,68.0,53.0,37.0,28.0
+Kiếm Tu,Trận Tu,Thần,Cơ động,124.0,74.0,51.0,45.0,39.0
+Kiếm Tu,Triệu Hoán,Thần,Gần,101.0,83.0,50.0,50.0,58.0
+Kiếm Tu,Triệu Hoán,Thần,Xa,73.0,51.0,34.0,34.0,44.0
+Kiếm Tu,Triệu Hoán,Thần,Cơ động,90.0,69.0,35.0,35.0,44.0
+Đao Tu,Song Đao,Thần,Gần,24.0,83.0,43.0,34.0,31.0
+Đao Tu,Song Đao,Thần,Xa,27.0,84.0,41.0,28.0,34.0
+Đao Tu,Song Đao,Thần,Cơ động,23.0,59.0,44.0,34.0,40.0
+Đao Tu,Thương Tu,Thần,Gần,21.0,67.0,47.0,47.0,28.0
+Đao Tu,Thương Tu,Thần,Xa,3.0,34.0,34.0,34.0,18.0
+Đao Tu,Thương Tu,Thần,Cơ động,13.0,51.0,30.0,30.0,37.0
+Đao Tu,Cung Tu,Thần,Gần,92.0,99.0,55.0,55.0,57.0
+Đao Tu,Cung Tu,Thần,Xa,43.0,57.0,25.0,25.0,33.0
+Đao Tu,Cung Tu,Thần,Cơ động,59.0,80.0,31.0,31.0,45.0
+Đao Tu,Quyền Tu,Thần,Gần,0.0,63.0,31.0,31.0,41.0
+Đao Tu,Quyền Tu,Thần,Xa,2.0,67.0,39.0,39.0,40.0
+Đao Tu,Quyền Tu,Thần,Cơ động,0.0,58.0,38.0,38.0,27.0
+Đao Tu,Chưởng Tu,Thần,Gần,60.0,58.0,39.0,39.0,22.0
+Đao Tu,Chưởng Tu,Thần,Xa,56.0,56.0,25.0,25.0,25.0
+Đao Tu,Chưởng Tu,Thần,Cơ động,56.0,59.0,40.0,40.0,34.0
+Đao Tu,Độc Tu,Thần,Gần,31.0,83.0,47.0,47.0,42.0
+Đao Tu,Độc Tu,Thần,Xa,14.0,48.0,26.0,26.0,27.0
+Đao Tu,Độc Tu,Thần,Cơ động,22.0,54.0,40.0,40.0,39.0
+Đao Tu,Phù Tu,Thần,Gần,44.0,86.0,57.0,42.0,40.0
+Đao Tu,Phù Tu,Thần,Xa,17.0,50.0,36.0,15.0,16.0
+Đao Tu,Phù Tu,Thần,Cơ động,54.0,73.0,38.0,34.0,30.0
+Đao Tu,Chú Tu,Thần,Gần,59.0,89.0,39.0,39.0,41.0
+Đao Tu,Chú Tu,Thần,Xa,35.0,75.0,30.0,30.0,19.0
+Đao Tu,Chú Tu,Thần,Cơ động,45.0,67.0,32.0,32.0,32.0
+Đao Tu,Trận Tu,Thần,Gần,78.0,74.0,58.0,46.0,41.0
+Đao Tu,Trận Tu,Thần,Xa,62.0,51.0,39.0,17.0,15.0
+Đao Tu,Trận Tu,Thần,Cơ động,74.0,57.0,41.0,34.0,28.0
+Đao Tu,Triệu Hoán,Thần,Gần,6.0,73.0,48.0,48.0,47.0
+Đao Tu,Triệu Hoán,Thần,Xa,3.0,42.0,27.0,27.0,25.0
+Đao Tu,Triệu Hoán,Thần,Cơ động,18.0,78.0,28.0,28.0,41.0
+Song Đao,Thương Tu,Thần,Gần,57.0,66.0,43.0,40.0,33.0
+Song Đao,Thương Tu,Thần,Xa,38.0,47.0,24.0,30.0,23.0
+Song Đao,Thương Tu,Thần,Cơ động,60.0,75.0,20.0,32.0,42.0
+Song Đao,Cung Tu,Thần,Gần,124.0,91.0,39.0,43.0,50.0
+Song Đao,Cung Tu,Thần,Xa,89.0,62.0,18.0,22.0,38.0
+Song Đao,Cung Tu,Thần,Cơ động,85.0,75.0,20.0,43.0,44.0
+Song Đao,Quyền Tu,Thần,Gần,6.0,85.0,37.0,27.0,47.0
+Song Đao,Quyền Tu,Thần,Xa,9.0,74.0,41.0,37.0,32.0
+Song Đao,Quyền Tu,Thần,Cơ động,21.0,65.0,36.0,30.0,28.0
+Song Đao,Chưởng Tu,Thần,Gần,115.0,64.0,23.0,29.0,30.0
+Song Đao,Chưởng Tu,Thần,Xa,112.0,68.0,23.0,21.0,34.0
+Song Đao,Chưởng Tu,Thần,Cơ động,108.0,77.0,22.0,30.0,34.0
+Song Đao,Độc Tu,Thần,Gần,71.0,79.0,25.0,54.0,29.0
+Song Đao,Độc Tu,Thần,Xa,34.0,38.0,15.0,18.0,17.0
+Song Đao,Độc Tu,Thần,Cơ động,51.0,51.0,24.0,30.0,31.0
+Song Đao,Phù Tu,Thần,Gần,95.0,86.0,52.0,41.0,39.0
+Song Đao,Phù Tu,Thần,Xa,45.0,29.0,23.0,18.0,17.0
+Song Đao,Phù Tu,Thần,Cơ động,85.0,45.0,39.0,27.0,31.0
+Song Đao,Chú Tu,Thần,Gần,94.0,90.0,26.0,42.0,32.0
+Song Đao,Chú Tu,Thần,Xa,57.0,38.0,17.0,23.0,17.0
+Song Đao,Chú Tu,Thần,Cơ động,67.0,45.0,17.0,29.0,29.0
+Song Đao,Trận Tu,Thần,Gần,127.0,74.0,46.0,39.0,33.0
+Song Đao,Trận Tu,Thần,Xa,97.0,41.0,24.0,35.0,16.0
+Song Đao,Trận Tu,Thần,Cơ động,113.0,74.0,37.0,38.0,20.0
+Song Đao,Triệu Hoán,Thần,Gần,49.0,81.0,25.0,31.0,41.0
+Song Đao,Triệu Hoán,Thần,Xa,16.0,38.0,19.0,16.0,16.0
+Song Đao,Triệu Hoán,Thần,Cơ động,28.0,69.0,25.0,21.0,21.0
+Thương Tu,Cung Tu,Thần,Gần,87.0,73.0,21.0,21.0,22.0
+Thương Tu,Cung Tu,Thần,Xa,67.0,56.0,7.0,7.0,27.0
+Thương Tu,Cung Tu,Thần,Cơ động,83.0,52.0,20.0,20.0,21.0
+Thương Tu,Quyền Tu,Thần,Gần,10.0,49.0,33.0,33.0,24.0
+Thương Tu,Quyền Tu,Thần,Xa,21.0,56.0,59.0,59.0,34.0
+Thương Tu,Quyền Tu,Thần,Cơ động,18.0,58.0,42.0,42.0,22.0
+Thương Tu,Chưởng Tu,Thần,Gần,110.0,52.0,30.0,30.0,21.0
+Thương Tu,Chưởng Tu,Thần,Xa,122.0,76.0,33.0,33.0,44.0
+Thương Tu,Chưởng Tu,Thần,Cơ động,118.0,70.0,45.0,45.0,33.0
+Thương Tu,Độc Tu,Thần,Gần,67.0,82.0,20.0,20.0,36.0
+Thương Tu,Độc Tu,Thần,Xa,72.0,82.0,25.0,25.0,18.0
+Thương Tu,Độc Tu,Thần,Cơ động,72.0,65.0,31.0,31.0,16.0
+Thương Tu,Phù Tu,Thần,Gần,107.0,62.0,59.0,34.0,40.0
+Thương Tu,Phù Tu,Thần,Xa,72.0,53.0,51.0,22.0,25.0
+Thương Tu,Phù Tu,Thần,Cơ động,95.0,57.0,44.0,33.0,22.0
+Thương Tu,Chú Tu,Thần,Gần,99.0,77.0,33.0,33.0,30.0
+Thương Tu,Chú Tu,Thần,Xa,94.0,87.0,25.0,25.0,31.0
+Thương Tu,Chú Tu,Thần,Cơ động,92.0,64.0,32.0,32.0,36.0
+Thương Tu,Trận Tu,Thần,Gần,112.0,76.0,51.0,39.0,17.0
+Thương Tu,Trận Tu,Thần,Xa,112.0,63.0,31.0,26.0,19.0
+Thương Tu,Trận Tu,Thần,Cơ động,116.0,76.0,41.0,27.0,31.0
+Thương Tu,Triệu Hoán,Thần,Gần,32.0,58.0,32.0,32.0,16.0
+Thương Tu,Triệu Hoán,Thần,Xa,42.0,68.0,43.0,43.0,25.0
+Thương Tu,Triệu Hoán,Thần,Cơ động,38.0,65.0,29.0,29.0,28.0
+Cung Tu,Quyền Tu,Thần,Gần,0.0,20.0,27.0,27.0,19.0
+Cung Tu,Quyền Tu,Thần,Xa,5.0,65.0,56.0,56.0,41.0
+Cung Tu,Quyền Tu,Thần,Cơ động,2.0,39.0,32.0,32.0,23.0
+Cung Tu,Chưởng Tu,Thần,Gần,51.0,33.0,17.0,17.0,11.0
+Cung Tu,Chưởng Tu,Thần,Xa,100.0,59.0,39.0,39.0,40.0
+Cung Tu,Chưởng Tu,Thần,Cơ động,85.0,44.0,26.0,26.0,29.0
+Cung Tu,Độc Tu,Thần,Gần,31.0,79.0,37.0,37.0,36.0
+Cung Tu,Độc Tu,Thần,Xa,43.0,92.0,42.0,42.0,33.0
+Cung Tu,Độc Tu,Thần,Cơ động,59.0,67.0,41.0,41.0,29.0
+Cung Tu,Phù Tu,Thần,Gần,80.0,74.0,64.0,36.0,21.0
+Cung Tu,Phù Tu,Thần,Xa,85.0,81.0,60.0,32.0,36.0
+Cung Tu,Phù Tu,Thần,Cơ động,82.0,60.0,38.0,33.0,40.0
+Cung Tu,Chú Tu,Thần,Gần,76.0,75.0,42.0,42.0,39.0
+Cung Tu,Chú Tu,Thần,Xa,76.0,85.0,44.0,44.0,28.0
+Cung Tu,Chú Tu,Thần,Cơ động,60.0,60.0,44.0,44.0,29.0
+Cung Tu,Trận Tu,Thần,Gần,112.0,82.0,51.0,38.0,29.0
+Cung Tu,Trận Tu,Thần,Xa,114.0,84.0,55.0,41.0,33.0
+Cung Tu,Trận Tu,Thần,Cơ động,97.0,65.0,49.0,44.0,34.0
+Cung Tu,Triệu Hoán,Thần,Gần,19.0,80.0,51.0,51.0,37.0
+Cung Tu,Triệu Hoán,Thần,Xa,31.0,68.0,36.0,36.0,32.0
+Cung Tu,Triệu Hoán,Thần,Cơ động,28.0,75.0,32.0,32.0,48.0
+Quyền Tu,Chưởng Tu,Thần,Gần,126.0,46.0,19.0,19.0,35.0
+Quyền Tu,Chưởng Tu,Thần,Xa,127.0,59.0,11.0,11.0,35.0
+Quyền Tu,Chưởng Tu,Thần,Cơ động,128.0,69.0,29.0,29.0,50.0
+Quyền Tu,Độc Tu,Thần,Gần,127.0,69.0,44.0,44.0,30.0
+Quyền Tu,Độc Tu,Thần,Xa,109.0,23.0,32.0,32.0,8.0
+Quyền Tu,Độc Tu,Thần,Cơ động,115.0,65.0,26.0,26.0,28.0
+Quyền Tu,Phù Tu,Thần,Gần,128.0,76.0,35.0,30.0,29.0
+Quyền Tu,Phù Tu,Thần,Xa,110.0,22.0,21.0,15.0,3.0
+Quyền Tu,Phù Tu,Thần,Cơ động,112.0,44.0,26.0,22.0,24.0
+Quyền Tu,Chú Tu,Thần,Gần,128.0,76.0,31.0,31.0,27.0
+Quyền Tu,Chú Tu,Thần,Xa,110.0,41.0,18.0,18.0,14.0
+Quyền Tu,Chú Tu,Thần,Cơ động,122.0,51.0,33.0,33.0,30.0
+Quyền Tu,Trận Tu,Thần,Gần,128.0,74.0,34.0,16.0,26.0
+Quyền Tu,Trận Tu,Thần,Xa,128.0,39.0,12.0,15.0,16.0
+Quyền Tu,Trận Tu,Thần,Cơ động,125.0,61.0,26.0,33.0,23.0
+Quyền Tu,Triệu Hoán,Thần,Gần,109.0,84.0,27.0,27.0,31.0
+Quyền Tu,Triệu Hoán,Thần,Xa,91.0,44.0,8.0,8.0,28.0
+Quyền Tu,Triệu Hoán,Thần,Cơ động,91.0,59.0,26.0,26.0,44.0
+Chưởng Tu,Độc Tu,Thần,Gần,21.0,86.0,45.0,45.0,40.0
+Chưởng Tu,Độc Tu,Thần,Xa,9.0,54.0,15.0,15.0,19.0
+Chưởng Tu,Độc Tu,Thần,Cơ động,26.0,64.0,41.0,41.0,19.0
+Chưởng Tu,Phù Tu,Thần,Gần,33.0,63.0,58.0,28.0,42.0
+Chưởng Tu,Phù Tu,Thần,Xa,13.0,37.0,43.0,25.0,10.0
+Chưởng Tu,Phù Tu,Thần,Cơ động,32.0,52.0,36.0,25.0,26.0
+Chưởng Tu,Chú Tu,Thần,Gần,42.0,86.0,32.0,32.0,42.0
+Chưởng Tu,Chú Tu,Thần,Xa,22.0,43.0,24.0,24.0,24.0
+Chưởng Tu,Chú Tu,Thần,Cơ động,29.0,45.0,28.0,28.0,23.0
+Chưởng Tu,Trận Tu,Thần,Gần,63.0,76.0,48.0,39.0,30.0
+Chưởng Tu,Trận Tu,Thần,Xa,27.0,37.0,26.0,23.0,10.0
+Chưởng Tu,Trận Tu,Thần,Cơ động,68.0,57.0,28.0,30.0,28.0
+Chưởng Tu,Triệu Hoán,Thần,Gần,3.0,74.0,41.0,41.0,37.0
+Chưởng Tu,Triệu Hoán,Thần,Xa,1.0,51.0,27.0,27.0,19.0
+Chưởng Tu,Triệu Hoán,Thần,Cơ động,6.0,58.0,35.0,35.0,37.0
+Độc Tu,Phù Tu,Thần,Gần,97.0,75.0,51.0,39.0,30.0
+Độc Tu,Phù Tu,Thần,Xa,100.0,61.0,48.0,21.0,30.0
+Độc Tu,Phù Tu,Thần,Cơ động,87.0,67.0,30.0,22.0,34.0
+Độc Tu,Chú Tu,Thần,Gần,106.0,77.0,41.0,41.0,41.0
+Độc Tu,Chú Tu,Thần,Xa,108.0,79.0,29.0,29.0,42.0
+Độc Tu,Chú Tu,Thần,Cơ động,90.0,80.0,31.0,31.0,30.0
+Độc Tu,Trận Tu,Thần,Gần,119.0,65.0,52.0,44.0,43.0
+Độc Tu,Trận Tu,Thần,Xa,126.0,65.0,56.0,45.0,35.0
+Độc Tu,Trận Tu,Thần,Cơ động,108.0,69.0,35.0,30.0,27.0
+Độc Tu,Triệu Hoán,Thần,Gần,42.0,62.0,24.0,24.0,33.0
+Độc Tu,Triệu Hoán,Thần,Xa,44.0,67.0,21.0,21.0,41.0
+Độc Tu,Triệu Hoán,Thần,Cơ động,34.0,64.0,17.0,17.0,38.0
+Phù Tu,Chú Tu,Thần,Gần,59.0,58.0,27.0,43.0,40.0
+Phù Tu,Chú Tu,Thần,Xa,75.0,68.0,24.0,39.0,41.0
+Phù Tu,Chú Tu,Thần,Cơ động,56.0,61.0,27.0,39.0,30.0
+Phù Tu,Trận Tu,Thần,Gần,104.0,68.0,22.0,45.0,32.0
+Phù Tu,Trận Tu,Thần,Xa,98.0,59.0,32.0,38.0,24.0
+Phù Tu,Trận Tu,Thần,Cơ động,96.0,69.0,25.0,34.0,38.0
+Phù Tu,Triệu Hoán,Thần,Gần,1.0,75.0,12.0,47.0,27.0
+Phù Tu,Triệu Hoán,Thần,Xa,3.0,62.0,7.0,31.0,29.0
+Phù Tu,Triệu Hoán,Thần,Cơ động,4.0,72.0,30.0,39.0,36.0
+Chú Tu,Trận Tu,Thần,Gần,110.0,58.0,51.0,42.0,31.0
+Chú Tu,Trận Tu,Thần,Xa,102.0,52.0,53.0,36.0,31.0
+Chú Tu,Trận Tu,Thần,Cơ động,106.0,80.0,42.0,40.0,37.0
+Chú Tu,Triệu Hoán,Thần,Gần,26.0,68.0,28.0,28.0,42.0
+Chú Tu,Triệu Hoán,Thần,Xa,10.0,49.0,28.0,28.0,42.0
+Chú Tu,Triệu Hoán,Thần,Cơ động,31.0,66.0,35.0,35.0,44.0
+Trận Tu,Triệu Hoán,Thần,Gần,0.0,66.0,27.0,33.0,40.0
+Trận Tu,Triệu Hoán,Thần,Xa,1.0,55.0,21.0,38.0,37.0
+Trận Tu,Triệu Hoán,Thần,Cơ động,6.0,64.0,22.0,40.0,35.0
