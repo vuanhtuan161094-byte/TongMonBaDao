@@ -1,0 +1,157 @@
+i,phai,id,ten,R,start,end,seconds,effect,condition,Xn,Cn,Xt,Ct,Xs,Cs
+0,Kiếm Tu,P02,Kiếm Huyệt,2,-,marks,0,native,,0,0,0,0,0,0
+0,Kiếm Tu,P04,Kiếm Tâm Thông Minh,4,-,stack,0,native,,0,0,0,0,0,0
+0,Kiếm Tu,P07,Hỏa Tâm Tàng Kiếm,7,-,ignite,0,native,,0,4,0,4,0,4
+0,Kiếm Tu,P09,Lưu Ảnh Kiếm Bộ · Thừa Hư Kiếm Ý,9,-,dodge,0,native,,0,0,0,0,0,0
+0,Kiếm Tu,P12,Ngự Kiếm Thức,12,-,E,0,stance,,0,0,0,0,0,0
+0,Kiếm Tu,P14,Lưu Quang Chuyển Kiếm,14,kill,E,3,next,,0,0,80,9,100,7
+0,Kiếm Tu,P16,Lôi Ấn Dự Kiếm,16,-,06,0,break,cast,0,0,7,10,10,8
+0,Kiếm Tu,P18,Hộ Chủ Tiên Kiếm,18,-,low,0,ally,,0,0,180,25,260,20
+0,Kiếm Tu,P22,Kiếm Tâm Phản Kiếp,22,-,dodge,0,riposte,,0,0,0,0,175,6
+0,Kiếm Tu,P24,Vô Tướng Kiếm Linh,24,E,E,6,clone,same3,0,0,0,0,110,24
+0,Kiếm Tu,P26,Trảm Phúc Kiếm Ấn,26,-,E,0,dispel,buff,0,0,0,0,0,12
+0,Kiếm Tu,P28,Kiếm Tôn Thế Mệnh,28,-,lethal,0,rescue,copy,0,0,0,0,1,90
+0,Kiếm Tu,P30,Vạn Kiếm Tuyệt Mệnh,30,E,E,8,damage,same4,0,0,0,0,330,18
+1,Đao Tu,P02,Đao Bất Tận,2,kill,hit,1.2,quick,,0,7.0,0,6.51,0,6.09
+1,Đao Tu,P04,Nghe Gió,4,fail,E,3,aim,,0,6.0,0,5.58,0,5.22
+1,Đao Tu,P07,Định Cước,7,-,05,0,brace,,0,5.0,0,4.65,0,4.35
+1,Đao Tu,P09,Khắc Oán,9,-,block,0,ledger,,0.75,0.0,0.9,0.0,1.0,0.0
+1,Đao Tu,P12,Đạp Sóng,12,03,E,3,quick,,0,0,0,8.0,0,7.44
+1,Đao Tu,P14,Liệt Tích,14,08,11,4,burn,same,0,0,60.0,5.0,78.0,5.0
+1,Đao Tu,P16,Thủ Quan,16,13,block,4,ally,,0,0,85.0,9.0,110.5,9.0
+1,Đao Tu,P18,Đoạt Thế,18,-,19,0,quick,cast,0,0,0,8.0,0,7.44
+1,Đao Tu,P22,Kiên Nhẫn,22,block,20,4,aim,,0,0,0,0,0,10.0
+1,Đao Tu,P24,Dư Chấn,24,13,shatter,4,riposte,,0,0,0,0,95.0,6.0
+1,Đao Tu,P26,Đoạn Hậu,26,block,E,2,damage,same,0,0,0,0,135.0,9.0
+1,Đao Tu,P28,Dưỡng Đao,28,-,06,0,heal,weak,0,0,0,0,110.0,12.0
+1,Đao Tu,P30,Gánh Núi,30,15,expire,3.1,share,,0,0,0,0,190.0,20.0
+2,Song Đao,P02,Hợp Phách,2,hit,hit,4,damage,same3,50.0,3.0,65.0,3.0,82.5,3.0
+2,Song Đao,P04,Chiết Ảnh,4,03,hit,2,damage,same,65.0,4.0,84.5,4.0,107.25,4.0
+2,Song Đao,P07,Mài Nhận,7,block,hit,2,damage,same,45.0,5.0,58.5,5.0,74.25,5.0
+2,Song Đao,P09,Mượn Lực,9,-,03,0,guard,threat,100.0,8.0,130.0,8.0,165.0,8.0
+2,Song Đao,P12,Săn Đôi,12,kill,E,2,quick,,0,0,0,6.0,0,5.58
+2,Song Đao,P14,Đổi Mạch,14,13,hit,3,aim,same,0,0,0,6.0,0,5.58
+2,Song Đao,P16,Phúc Thủ,16,-,15,0,guard,full,0,0,0,8.0,0,7.44
+2,Song Đao,P18,Giao Điểm,18,19,echo19,0.16,damage,same,0,0,70.0,6.0,91.0,6.0
+2,Song Đao,P22,Lỡ Nhịp,22,10,kill,1.5,quick,,0,0,0,0,0,9.0
+2,Song Đao,P24,Đối Ảnh,24,08,11,4,quick,same,0,0,0,0,0,8.0
+2,Song Đao,P26,Ngân Tuyến,26,13,E,5,damage,same,0,0,0,0,120.0,8.0
+2,Song Đao,P28,Tuyệt Tức,28,-,27,0,shieldhit,shield,0,0,0,0,110.0,10.0
+2,Song Đao,P30,Đồng Sinh,30,-,15,0,aid,hurtally,0,0,0,0,140.0,15.0
+3,Thương Tu,P02,Phá Hàng,2,multi,E,2,damage,,65.0,5.0,84.5,5.0,107.25,5.0
+3,Thương Tu,P04,Thốn Trường,4,06,E,3,damage,same,60.0,4.0,78.0,4.0,99.0,4.0
+3,Thương Tu,P07,Trụ Kình,7,-,03,0,brace,,0,5.0,0,4.65,0,4.35
+3,Thương Tu,P09,Nhạn Trận,9,07,kill,0.1,speedally,,0,7.0,0,6.51,0,6.09
+3,Thương Tu,P12,Bạch Xà,12,08,E,2,damage,same,0,0,80.0,6.0,104.0,6.0
+3,Thương Tu,P14,Chuyển Kỳ,14,13,block,3,quick,,0,0,0,6.0,0,5.58
+3,Thương Tu,P16,Tảo Trần,16,05,block,2,guard,,0,0,95.0,8.0,123.5,8.0
+3,Thương Tu,P18,Phản Kỵ,18,-,E,0,damage,dash,0,0,100.0,6.0,130.0,6.0
+3,Thương Tu,P22,Thiết Lộ,22,01,hurt,2,brace,,0,0,0,0,0,9.0
+3,Thương Tu,P24,Lưu Vân,24,-,11,0,quick,,0,0,0,0,0,7.0
+3,Thương Tu,P26,Song Quan,26,-,07,0,guard,many,0,0,0,0,135.0,9.0
+3,Thương Tu,P28,Xung Tiêu,28,15,E,3,damage,same,0,0,0,0,145.0,10.0
+3,Thương Tu,P30,Vô Khuyết,30,13,shatter,3,ally,,0,0,0,0,220.0,18.0
+4,Cung Tu,P02,Tĩnh Nhãn,2,hit,hit,4,aim,same2,0,4.0,0,3.72,0,3.48
+4,Cung Tu,P04,Tá Hành,4,-,E,0,element,mist,0,6.0,0,5.58,0,5.22
+4,Cung Tu,P07,Thính Phong,7,-,06,0,quick,threat,0,6.0,0,5.58,0,5.22
+4,Cung Tu,P09,Cô Tinh,9,01,E,5,damage,alone2,110.0,9.0,143.0,9.0,181.5,9.0
+4,Cung Tu,P12,Xuyên Diệp,12,-,10,0,second,many,0,0,55.0,4.0,71.5,4.0
+4,Cung Tu,P14,Dấu Chân,14,13,fail,2,aim,,0,0,0,8.0,0,7.44
+4,Cung Tu,P16,Tàn Vũ,16,kill,E,2,damage,,0,0,80.0,6.0,104.0,6.0
+4,Cung Tu,P18,Lùi Dây,18,block,07,2,quick,,0,0,0,7.0,0,6.51
+4,Cung Tu,P22,Địa Nhãn,22,03,08,4,aim,,0,0,0,0,0,8.0
+4,Cung Tu,P24,Thiên Trục,24,20,echo20,0.45,damage,same3,0,0,0,0,130.0,9.0
+4,Cung Tu,P26,Hỏa Vĩ,26,21,dot21,2.1,burn,same3,0,0,0,0,120.0,8.0
+4,Cung Tu,P28,Tụ Vũ,28,multi,13,4,quick,,0,0,0,0,0,6.0
+4,Cung Tu,P30,Tuyệt Xạ,30,-,20,0,last,many,0,0,0,0,175.0,15.0
+5,Quyền Tu,P02,Thính Kình,2,-,hit,0,energy,recover,0,3.0,0,2.79,0,2.61
+5,Quyền Tu,P04,Phá Tĩnh,4,-,hit,0,damage,fresh,130.0,8.0,169.0,8.0,214.5,8.0
+5,Quyền Tu,P07,Luyện Cốt,7,-,block,0,energy,heavy,0,5.0,0,4.65,0,4.35
+5,Quyền Tu,P09,Hoán Khí,9,-,07,0,heal,spend,55.0,5.0,71.5,5.0,90.75,5.0
+5,Quyền Tu,P12,Nhẫn Đau,12,-,debt,0,guard,,0,0,85.0,8.0,110.5,8.0
+5,Quyền Tu,P14,Truy Bộ,14,-,fail,0,quick,,0,0,0,6.0,0,5.58
+5,Quyền Tu,P16,Thủ Huyết,16,-,13,0,extend,owing,0,0,0,6.0,0,5.58
+5,Quyền Tu,P18,Tiềm Long,18,08,11,4,energy,,0,0,0,9.0,0,8.37
+5,Quyền Tu,P22,Song Thủ,22,block,block,1,store,distinct,0,0,0,0,105.0,7.0
+5,Quyền Tu,P24,Hồi Sơn,24,06,21,3,quick,,0,0,0,0,0,8.0
+5,Quyền Tu,P26,Bế Khí,26,-,hurt,0,defer,owing,0,0,0,0,0,13.0
+5,Quyền Tu,P28,Kim Thân,28,20,shatter,2,guard,energy2,0,0,0,0,245.0,20.0
+5,Quyền Tu,P30,Huyết Lộ,30,-,29,0,heal,weak,0,0,0,0,115.0,9.0
+6,Chưởng Tu,P02,Tàng Phong,2,10,01,8,aim,,0,5.0,0,4.65,0,4.35
+6,Chưởng Tu,P04,Thừa Thế,4,13,E,2,damage,same,65.0,5.0,84.5,5.0,107.25,5.0
+6,Chưởng Tu,P07,Thu Ba,7,07,06,3,quick,,0,7.0,0,6.51,0,6.09
+6,Chưởng Tu,P09,Hộ Tâm Chưởng,9,-,10,0,ally,hurtally,100.0,8.0,130.0,8.0,165.0,8.0
+6,Chưởng Tu,P12,Chiết Hàn,12,08,hit,4,damage,same,0,0,70.0,5.0,91.0,5.0
+6,Chưởng Tu,P14,Sương Tích,14,08,melt,4.1,ally,,0,0,95.0,6.0,123.5,6.0
+6,Chưởng Tu,P16,Tụ Dương,16,-,multi,0,heat,,0,0,0,4.0,0,3.72
+6,Chưởng Tu,P18,Dẫn Khí,18,multi,08,3,aim,,0,0,0,9.0,0,8.37
+6,Chưởng Tu,P22,Nghịch Thủy,22,block,E,2,damage,same,0,0,0,0,110.0,7.0
+6,Chưởng Tu,P24,Cốt Hỏa,24,13,sunset,4.1,damage,same,0,0,0,0,135.0,9.0
+6,Chưởng Tu,P26,Tĩnh Hải,26,20,settle,2.1,brace,still,0,0,0,0,0,10.0
+6,Chưởng Tu,P28,Tản Nhiệt,29,-,E,0,hot,shieldhot,0,0,0,0,150.0,10.0
+6,Chưởng Tu,P30,Vạn Lưu,30,10,08,2,damage,same,0,0,0,0,190.0,16.0
+7,Độc Tu,P02,Đọc Mạch,2,sample,E,2,damage,same,45.0,5.0,58.5,5.0,74.25,5.0
+7,Độc Tu,P04,Ủ Men,4,-,01,0,incubate,aged,80.0,6.0,104.0,6.0,132.0,6.0
+7,Độc Tu,P07,Thanh Lộ,7,-,05,0,quick,weak,0,8.0,0,7.44,0,6.96
+7,Độc Tu,P09,Di Chủ,11,-,kill,0,move,young,0,0,0,6.0,0,5.58
+7,Độc Tu,P12,Bảo Dược,12,-,fail,0,aim,marked,0,0,0,5.0,0,4.65
+7,Độc Tu,P14,Tiên Giải,14,-,13,0,ally,poison,0,0,90.0,6.0,117.0,6.0
+7,Độc Tu,P16,Hộ Dược,16,-,15,0,guard,dose,0,0,110.0,9.0,143.0,9.0
+7,Độc Tu,P18,Tiết Châm,18,08,11,4,damage,pierced,0,0,95.0,7.0,123.5,7.0
+7,Độc Tu,P22,Lưu Hương,22,19,dot19,2.1,aim,same3,0,0,0,0,0,7.0
+7,Độc Tu,P24,Ngưng Tán,24,-,13,0,quick,critical,0,0,0,0,0,9.0
+7,Độc Tu,P26,Tuyệt Mầm,26,-,10,0,damage,mature,0,0,0,0,160.0,10.0
+7,Độc Tu,P28,Bách Thảo,28,13,29,5,heal,,0,0,0,0,180.0,16.0
+7,Độc Tu,P30,Dư Dược,30,-,29,0,ally,poison,0,0,0,0,130.0,10.0
+8,Phù Tu,P02,Thu Tro,2,-,dry,0,ember,,0,7.0,0,6.51,0,6.09
+8,Phù Tu,P04,Khô Mực,4,-,07,0,store,empty,55.0,5.0,71.5,5.0,90.75,5.0
+8,Phù Tu,P07,Mặc Giáp,7,05,hurt,3,guard,,100.0,8.0,130.0,8.0,165.0,8.0
+8,Phù Tu,P09,Tinh Bút,9,-,07,0,damage,single,95.0,6.0,123.5,6.0,156.75,6.0
+8,Phù Tu,P12,Dư Điện,12,03,11,5,damage,,0,0,90.0,6.0,117.0,6.0
+8,Phù Tu,P14,Liền Nét,14,01,08,2,paper,,0,0,0,6.0,0,5.58
+8,Phù Tu,P16,Quy Sách,16,-,03,0,quick,,0,0,0,9.0,0,8.37
+8,Phù Tu,P18,Liên Hỏa,18,01,07,1,damage,same,0,0,135.0,8.0,175.5,8.0
+8,Phù Tu,P22,Hoàn Chỉ,22,13,silenceEnd,9.1,paper,,0,0,0,0,0,8.0
+8,Phù Tu,P24,Bắc Cầu,24,08,11,3,aim,,0,0,0,0,0,9.0
+8,Phù Tu,P26,Tĩnh Chú,26,15,E,2,damage,same,0,0,0,0,110.0,8.0
+8,Phù Tu,P28,Hồi Văn,28,-,03,0,refill,empty,0,0,0,0,0,12.0
+8,Phù Tu,P30,Phù Tâm,30,07,20,6,ally,three,0,0,0,0,195.0,18.0
+9,Chú Tu,P02,Dư Âm,2,hurt,E,3,damage,same,60.0,5.0,78.0,5.0,99.0,5.0
+9,Chú Tu,P04,Minh Sổ,4,-,07,0,store,debit,0.75,0.0,0.9,0.0,1.0,0.0
+9,Chú Tu,P07,Phản Yểm,7,-,hurt,0,reflect,debuff,0,12.0,0,11.16,0,10.44
+9,Chú Tu,P09,Mảnh Khế,9,-,sealEnd,13.1,guard,,75.0,7.0,97.5,7.0,123.75,7.0
+9,Chú Tu,P12,Đồng Tâm,12,-,split,0,heal,weak,0,0,80.0,7.0,104.0,7.0
+9,Chú Tu,P14,Tri Mệnh,14,-,floor,0,brace,,0,0,0,8.0,0,7.44
+9,Chú Tu,P16,Tiết Linh,16,10,11,3,quick,,0,0,0,8.0,0,7.44
+9,Chú Tu,P18,Hồi Đáp,18,hurt,E,3,damage,same,0,0,110.0,8.0,143.0,8.0
+9,Chú Tu,P22,Cố Kết,22,13,15,4,bond,,0,0,0,0,0,10.0
+9,Chú Tu,P24,Sám Ngôn,24,-,19,0,aid,cast,0,0,0,0,120.0,9.0
+9,Chú Tu,P26,Tán Ấn,26,20,E,2,damage,same,0,0,0,0,130.0,10.0
+9,Chú Tu,P28,Lặng Thinh,28,-,sealEnd,0,refill,idle,0,0,0,0,0,10.0
+9,Chú Tu,P30,Thế Nguyện,30,15,shatter,3,guard,,0,0,0,0,200.0,17.0
+10,Trận Tu,P02,Địa Lợi,2,01,07,6,damage,alone2,60.0,5.0,78.0,5.0,99.0,5.0
+10,Trận Tu,P04,Lưu Đồ,4,E,03,3,eye,,0,6.0,0,5.58,0,5.22
+10,Trận Tu,P07,Hồi Cục,7,-,shatter,0,guard,closed,80.0,7.0,104.0,7.0,132.0,7.0
+10,Trận Tu,P09,Định Biên,9,08,hit,4,damage,same,70.0,5.0,91.0,5.0,115.5,5.0
+10,Trận Tu,P12,Thiên Cơ,12,06,07,2,damage,,0,0,85.0,8.0,110.5,8.0
+10,Trận Tu,P14,Huyền Môn,14,08,03,4,quick,,0,0,0,7.0,0,6.51
+10,Trận Tu,P16,Hữu Ích,16,19,13,3,fund,,0,0,0,5.0,0,4.65
+10,Trận Tu,P18,Mộc Tủy,18,13,shatter,4,reserve,,0,0,75.0,6.0,97.5,6.0
+10,Trận Tu,P22,Cân Bằng,22,15,hurt,2,brace,,0,0,0,0,0,8.0
+10,Trận Tu,P24,Bế Trận,24,13,21,8,guard,closed3,0,0,0,0,115.0,8.0
+10,Trận Tu,P26,Tam Tài,26,-,29,0,guard,threeheal,0,0,0,0,125.0,9.0
+10,Trận Tu,P28,Ngược Dòng,28,08,27,4,damage,same,0,0,0,0,155.0,10.0
+10,Trận Tu,P30,Nhãn Tâm,30,shatter,shatter,3,guard,,0,0,0,0,220.0,18.0
+11,Triệu Hoán,P02,Ngửi Dấu,2,-,01,0,aim,,0,6.0,0,5.58,0,5.22
+11,Triệu Hoán,P04,Song Liệp,4,pet,hit,1,damage,same,55.0,4.0,71.5,4.0,90.75,4.0
+11,Triệu Hoán,P07,Định Chủ,7,-,03,0,guard,spirit,95.0,8.0,123.5,8.0,156.75,8.0
+11,Triệu Hoán,P09,Hợp Âm,9,sword,E,0.6,damage,same,65.0,5.0,84.5,5.0,107.25,5.0
+11,Triệu Hoán,P12,Dư Kiếm,12,11,E,2,damage,same,0,0,75.0,5.0,97.5,5.0
+11,Triệu Hoán,P14,Cơ Quan,14,13,block,3,brace,,0,0,0.75,0.0,0.9,0.0
+11,Triệu Hoán,P16,Tái Hợp,16,03,19,4,aid,spirit,0,0,85.0,7.0,110.5,7.0
+11,Triệu Hoán,P18,Dẫn Bầy,18,pet,kill,2,aim,same,0,0,0,7.0,0,6.51
+11,Triệu Hoán,P22,Hộ Ấn,22,05,shatter,3,guard,,0,0,0,0,120.0,8.0
+11,Triệu Hoán,P24,Thú Tâm,24,-,pet,0,damage,threat,0,0,0,0,115.0,8.0
+11,Triệu Hoán,P26,Hồi Linh,26,-,swordEnd,0,heal,fired,0,0,0,0,145.0,10.0
+11,Triệu Hoán,P28,Cự Môn,28,block,block,2,guard,distinct,0,0,0,0,130.0,9.0
+11,Triệu Hoán,P30,Vạn Linh Đồng Quy,30,pet,sword,2,store,tower,0,0,0,0,185.0,15.0
