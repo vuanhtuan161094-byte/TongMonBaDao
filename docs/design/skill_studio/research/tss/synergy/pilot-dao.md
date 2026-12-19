@@ -1,6 +1,6 @@
 # TSS12 M1a — Đao Tu: kiểm chứng nối nguồn P14/P04 (fixture, không phải trận)
 
-Source: 83317342f91a1ad1be6610d039e10cb8215b8c46. [Đao E/F](../review/dao.md) · [P14/P04 TSS11](../mastery/dao.md) · [CF02](../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md). TSS11 thay hiệu ứng P14 bỏng trong TSS08/09 bằng xuyên DEF của F11 sau F08; P04 cũ sửa góc khi E hụt được thay bằng crit nhát đầu. Không cộng dồn hai đời thiết kế. Chưa phê duyệt hai P.
+Source: 83317342f91a1ad1be6610d039e10cb8215b8c46. [Đao E/F](../review/dao.md) · [P14/P04 TSS11](../mastery/dao.md) · [CF02](../../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md). TSS11 thay hiệu ứng P14 bỏng trong TSS08/09 bằng xuyên DEF của F11 sau F08; P04 cũ sửa góc khi E hụt được thay bằng crit nhát đầu. Không cộng dồn hai đời thiết kế. Chưa phê duyệt hai P.
 
 ## P14 — Toái Giáp → Tận Phong
 

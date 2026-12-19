@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+TSS12 scoped Harness recovery: connector execution of existing pure router/selfTest 52/15; two TSS12 doc links registered in skills/combat and verified recovery below 12k. CLI checkout/engine not run. [Receipt](../../../design/skill_studio/research/tss/synergy/README.md#harness-recovery-receipt).
+
 **[TSS12 M1a — Đao pilot](../../../design/skill_studio/research/tss/synergy/pilot-dao.md)** 18 isolated P14 cases, P04 4096 paired root draws per age, one bonus opportunity per F10 root. Source-card structural checks 348+156; not a natural battle simulation, 154 P integration OPEN, no balance PASS. No runtime/Save/main.
 
 **[TSS12 M0 — source trace](../../../design/skill_studio/research/tss/synergy/README.md)** Owner 19/12 authorizes design/model only. 348 rows joined to 192 E/F and 156 P, 390 K (61 mapped), 12 school source matrices. Full card semantic review, natural producers, mastery and integrated 1v1/6v6/9 Boss OPEN; no new Harness CLI or balance PASS. Preserve all selected mechanics, LOCKs, gameplay/Save/main untouched.

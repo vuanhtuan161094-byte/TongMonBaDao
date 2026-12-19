@@ -27,8 +27,12 @@ M2: keep CF02 FD01–08 and selected Sword exact; R age (R−1)//10, prior maste
 
 M3: 66 pairings × 3 ages × seeds × swap sides, 6v6 with varied team compositions and all 9 named bosses using existing profiles, paired on/off same seed. Report wins/ties/losses, TTK, HP, roles, resources, each P opportunities/eligible/proc/effect/reasons; separate scripted tests and natural trials. Do not tune based on unsupported producers or declare final balance. No runtime code, Save, economy, workflow or merge.
 
-Source manifest: [sources.csv](sources.csv). [TSS11](../mastery/README.md) · [TSS10](../rebuild/README.md) · [CF02](../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md). M0 trace complete; M1/M2/M3 OPEN.
+Source manifest: [sources.csv](sources.csv). [TSS11](../mastery/README.md) · [TSS10](../rebuild/README.md) · [CF02](../../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md). M0 trace complete; M1/M2/M3 OPEN.
 
 ## M1a — first isolated event-source pilot
 
 [Đao P14/P04](pilot-dao.md): 18 deterministic fixture cases, 12,288 paired root lotteries, no natural fights. All other producer integration and battle suites remain OPEN. Full structural source-card heading audit: 348 review + 156 mastery, 12 fields each.
+
+## Harness recovery receipt
+
+Connector-only execution on exact exported pure router functions `normalize/routeTask/recoveryPacket/selfTest` from 747ffa686d4d4eb518066f24029c4ab5c7d5c6f1. Read routed tmb-project-director and tmb-gameplay-closure (combat runtime remains read-only). Before registry patch both routes recovered TSS11 but did not list TSS12. Added only the two TSS12 doc pointers to existing skills/combat registry (no router algorithm changes). Executed existing core selfTest 52 assertions / 15 routing cases against proposed registry. Explicit route/recovery checks skills 5692 chars, combat 5487 chars, each <12,000 and both include synergy README/pilot. Not a Node checkout CLI, external discovery, visual-sync, Godot or battle test. No gameplay changes.

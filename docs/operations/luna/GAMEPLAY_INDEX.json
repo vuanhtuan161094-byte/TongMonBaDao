@@ -366,7 +366,9 @@
         "docs/design/skill_studio/research/tss/refine/README.md",
         "docs/design/skill_studio/research/tss/rebuild/README.md",
         "docs/design/skill_studio/research/tss/mastery/README.md",
-        "docs/design/skill_studio/research/tss/mastery/lab.md"
+        "docs/design/skill_studio/research/tss/mastery/lab.md",
+        "docs/design/skill_studio/research/tss/synergy/README.md",
+        "docs/design/skill_studio/research/tss/synergy/pilot-dao.md"
       ],
       "depends": [
         "disciples",
@@ -419,7 +421,9 @@
         "docs/design/skill_studio/research/tss/refine/README.md",
         "docs/design/skill_studio/research/tss/rebuild/README.md",
         "docs/design/skill_studio/research/tss/mastery/README.md",
-        "docs/design/skill_studio/research/tss/mastery/lab.md"
+        "docs/design/skill_studio/research/tss/mastery/lab.md",
+        "docs/design/skill_studio/research/tss/synergy/README.md",
+        "docs/design/skill_studio/research/tss/synergy/pilot-dao.md"
       ],
       "depends": [
         "disciples",
