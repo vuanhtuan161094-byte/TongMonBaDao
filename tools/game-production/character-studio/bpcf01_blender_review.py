@@ -95,8 +95,11 @@ assert not missing, "Missing texture data"
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.cycles.samples = 12
-scene.cycles.use_denoising = True
+scene.cycles.samples = 48
+# Ubuntu Blender package has no OpenImageDenoiser (CI50520239007).
+scene.cycles.use_denoising = False
+scene.cycles.use_adaptive_sampling = True
+scene.cycles.adaptive_threshold = 0.025
 scene.cycles.max_bounces = 4
 scene.render.threads_mode = "FIXED"
 scene.render.threads = 4
