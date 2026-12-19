@@ -154,12 +154,24 @@ func _process(delta: float) -> void:
         if float(_rows[i]["age"]) >= HOLD:
             _rows.remove_at(i)
     _delay = maxf(0.0,_delay-delta)
+    # During a burst preserve a readable minimum hold, then advance the
+    # oldest visual row; never alter or discard the underlying reward receipt.
+    if _delay <= 0.0 and not _pending.is_empty() and _rows.size() == MAX_ROWS:
+        if float(_rows[0]["age"]) >= 1.20:
+            _rows.pop_front()
     if _delay <= 0.0 and not _pending.is_empty() and _rows.size() < MAX_ROWS:
         var entry: Dictionary = _pending.pop_front()
         entry["age"] = 0.0
+        entry["y"] = 24.0+float(_rows.size())*ROW_HEIGHT
         _rows.append(entry)
         revealed_rows += 1
         _delay = STAGGER
+    # Old rows settle vertically instead of jumping when a predecessor expires.
+    var animate := QUALITY.effects_enabled and not QUALITY.reduced_motion
+    for i in range(_rows.size()):
+        var row: Dictionary = _rows[i]
+        var target_y := 24.0+float(i)*ROW_HEIGHT
+        row["y"] = lerpf(float(row.get("y",target_y)),target_y,1.0-exp(-delta*20.0)) if animate else target_y
     if _rows.is_empty() and _pending.is_empty():
         _overflow = 0
         set_process(false)
@@ -189,7 +201,7 @@ func _draw() -> void:
         var fade := clampf((HOLD-age)/0.22,0.0,1.0)
         var opacity := minf(1.0,enter*3.0)*fade if animated else 1.0
         var x := 12.0*pow(1.0-enter,3.0) if animated else 0.0
-        var y := 24.0+float(i)*ROW_HEIGHT
+        var y := float(row.get("y",24.0+float(i)*ROW_HEIGHT))
         var width := size.x-8.0
         var rect := Rect2(x,y,width,48)
         # Real painted material is the dominant plane; no dashboard card stack.
