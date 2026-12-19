@@ -87,6 +87,7 @@ func apply_canvas():
 			RenderingServer.canvas_item_set_default_texture_filter(ci,RenderingServer.CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
 			items.append(ci)
 		var rid=items[batch]
+		RenderingServer.canvas_item_set_draw_index(rid,batch)
 		RenderingServer.canvas_item_clear(rid)
 		RenderingServer.canvas_item_set_material(rid,add_mat.get_rid() if plus else RID())
 		RenderingServer.canvas_item_add_triangle_array(rid,idx,pts,colors,uv,PackedInt32Array(),PackedFloat32Array(),imgs[key].get_rid())
