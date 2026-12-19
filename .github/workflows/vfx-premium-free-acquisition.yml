@@ -6,86 +6,88 @@ on:
 permissions:
   contents: read
 jobs:
-  eric:
+  preserve:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
+    env:
+      TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
     steps:
-      - name: Eric public download UI focused retry
+      - name: Restore exact Eric ZIP to existing private source archive
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/vfx_receipts"
-          python -m pip install -q playwright pillow
+          python -m pip install -q playwright requests
           python -m playwright install chromium
           python - <<'PY'
-          import os,json,re,hashlib,zipfile,tarfile,pathlib,tempfile
-          from io import BytesIO
+          import os,json,re,hashlib,zipfile,pathlib,tempfile
+          import requests
           from playwright.sync_api import sync_playwright
-          from PIL import Image
-          row={"source":"https://wangray0110.itch.io/free-rpg-vfx-sprite-sheet-starter-pack","status":"HOLD","source_retention":"NO_PUBLIC_ASSET_UPLOAD"}
+          NAME="Eric_Free_RPG_VFX_Starter_Pack_20261219.zip"
+          WANT="1be9daceabc37c51a9a093a3c34f6fa1e7527114f2354f9ebb9354f9bc7d53ad"
+          row={"source":"https://wangray0110.itch.io/free-rpg-vfx-sprite-sheet-starter-pack","status":"HOLD","redistribution":"NO_PUBLIC_ASSET_UPLOAD","purpose":"private inspection; commercial use pending package-specific terms"}
           out=pathlib.Path(os.environ["RUNNER_TEMP"])/"vfx_receipts"
           try:
-            with sync_playwright() as p:
-              browser=p.chromium.launch(headless=True)
-              ctx=browser.new_context(accept_downloads=True)
-              page=ctx.new_page()
-              page.set_default_timeout(8000)
-              resp=page.goto(row["source"],wait_until="domcontentloaded",timeout=20000)
-              row["http"]=resp.status if resp else None
-              if row["http"]!=200: raise RuntimeError("Publisher access not OK")
-              def controls():
-                return page.locator("a,button,input[type=submit]").evaluate_all("(els) => els.filter(e=>e.getClientRects().length).map(e=>({label:(e.innerText||e.value||'').trim().slice(0,100),class:e.className})).filter(x=>/download|thanks|free|pay/i.test(x.label)).slice(0,15)")
-              row["initial_controls"]=controls()
-              page.get_by_text("Download Now",exact=True).first.click()
-              page.wait_for_timeout(800)
-              row["purchase_controls"]=controls()
-              free=page.get_by_text(re.compile("No thanks.*download",re.I))
-              if not free.count(): raise RuntimeError("No public zero-price control found")
-              free.first.click()
-              page.wait_for_timeout(1500)
-              row["after_skip_controls"]=controls()
-              row["title"]=page.title()
-              # Only use a download control associated with the advertised free ZIP.
-              candidates=page.locator(".upload").filter(has_text=re.compile(r"Free RPG VFX Sprite Sheet Starter Pack\.zip",re.I))
-              if candidates.count():
-                button=candidates.first.get_by_text("Download",exact=True)
-              else:
-                button=page.get_by_text("Download",exact=True)
-              if not button.count(): raise RuntimeError("Free ZIP download control not found")
-              with page.expect_download(timeout=20000) as ev:
-                button.first.click()
+            cfg=os.environ.get("TMB_ARCHIVE_DRIVE_AUTH","")
+            if not cfg: raise RuntimeError("PRIVATE_DRIVE_AUTH_NOT_CONFIGURED")
+            a=json.loads(cfg)
+            auth=requests.post("https://oauth2.googleapis.com/token",data={"client_id":a["client_id"],"client_secret":a["client_secret"],"refresh_token":a["refresh_token"],"grant_type":"refresh_token"},timeout=20)
+            if auth.status_code!=200: raise RuntimeError("DRIVE_AUTH_UNAVAILABLE")
+            token=auth.json()["access_token"]
+            headers={"Authorization":"Bearer "+token}
+            api="https://www.googleapis.com/drive/v3/files"
+            q="name = '01_TMB_VFX_SOURCE_ARCHIVE' and mimeType = 'application/vnd.google-apps.folder' and trashed = false"
+            r=requests.get(api,headers=headers,params={"q":q,"fields":"files(id,name,ownedByMe,shared,capabilities(canAddChildren),permissions(type,role)),nextPageToken","pageSize":10},timeout=20)
+            if r.status_code!=200: raise RuntimeError("PRIVATE_ARCHIVE_LOOKUP_DENIED")
+            matches=r.json().get("files",[])
+            if len(matches)!=1 or r.json().get("nextPageToken"): raise RuntimeError("PRIVATE_ARCHIVE_NOT_UNIQUE")
+            dest=matches[0]
+            if not dest.get("ownedByMe") or dest.get("shared") or not dest.get("capabilities",{}).get("canAddChildren") or not dest.get("permissions") or any(x.get("type")!="user" or x.get("role")!="owner" for x in dest["permissions"]): raise RuntimeError("PRIVATE_ARCHIVE_WRITE_OR_PRIVACY_CHECK_FAILED")
+            q="'"+dest["id"]+"' in parents and name = '"+NAME+"' and trashed = false"
+            r=requests.get(api,headers=headers,params={"q":q,"fields":"files(name,size,sha256Checksum,shared),nextPageToken"},timeout=20)
+            if r.status_code!=200: raise RuntimeError("PRIVATE_ARCHIVE_DUPLICATE_CHECK_FAILED")
+            old=r.json().get("files",[])
+            if old:
+              if len(old)==1 and old[0].get("sha256Checksum")==WANT and not old[0].get("shared"):row.update(status="PRIVATE_EXISTING_VERIFIED",sha256=WANT,bytes=int(old[0]["size"]))
+              else:raise RuntimeError("NAME_CONFLICT_NO_OVERWRITE")
+            else:
               with tempfile.TemporaryDirectory() as td:
-                path=pathlib.Path(td)/"eric.zip";ev.value.save_as(path)
-                row["bytes"]=path.stat().st_size;row["sha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
+                path=pathlib.Path(td)/"eric.zip"
+                with sync_playwright() as p:
+                  browser=p.chromium.launch(headless=True)
+                  ctx=browser.new_context(accept_downloads=True)
+                  page=ctx.new_page();page.set_default_timeout(8000)
+                  resp=page.goto(row["source"],wait_until="domcontentloaded",timeout=20000)
+                  if not resp or resp.status!=200: raise RuntimeError("PUBLISHER_ACCESS_NOT_OK")
+                  page.get_by_text("Download Now",exact=True).first.click()
+                  page.get_by_text(re.compile("No thanks.*download",re.I)).first.click()
+                  page.wait_for_timeout(1500)
+                  candidates=page.locator(".upload").filter(has_text=re.compile(r"Free RPG VFX Sprite Sheet Starter Pack\.zip",re.I))
+                  button=candidates.first.get_by_text("Download",exact=True) if candidates.count() else page.get_by_text("Download",exact=True)
+                  with page.expect_download(timeout=20000) as ev:button.first.click()
+                  ev.value.save_as(path)
+                  browser.close()
+                data=path.read_bytes();sha=hashlib.sha256(data).hexdigest()
+                if sha!=WANT or len(data)!=9779842: raise RuntimeError("EXACT_SOURCE_HASH_MISMATCH")
                 with zipfile.ZipFile(path) as z:
-                  row["crc_pass"]=z.testzip() is None; row["files"]=z.namelist()
-                  row["images"]=[]
-                  def inspect_img(name,data):
-                    try:
-                      im=Image.open(BytesIO(data))
-                      row["images"].append({"path":name,"size":im.size,"mode":im.mode,"frames":getattr(im,"n_frames",1)})
-                    except Exception: pass
-                  for n in z.namelist():
-                    if n.lower().endswith((".png",".gif",".webp")):inspect_img(n,z.read(n))
-                    elif n.lower().endswith(".unitypackage"):
-                      with tarfile.open(fileobj=BytesIO(z.read(n)),mode="r:gz") as t:
-                        for member in t.getmembers():
-                          if not member.name.endswith("/pathname"):continue
-                          name=t.extractfile(member).read().decode(errors="replace").strip()
-                          if name.lower().endswith((".png",".gif",".webp")):
-                            asset=t.extractfile(member.name.rsplit("/",1)[0]+"/asset")
-                            if asset:inspect_img(name,asset.read())
-                  row["status"]="DOWNLOADED_TEMPORARY"
-                  row["license_files"]=[n for n in z.namelist() if re.search("license|readme|terms",n,re.I)]
-              browser.close()
+                  if z.testzip() is not None:raise RuntimeError("ZIP_CRC_FAIL")
+                row.update(status="DOWNLOADED_TEMPORARY",sha256=sha,bytes=len(data),crc_pass=True)
+                # Private owner-only destination; never expose token, folder ID, or source to public logs/artifacts.
+                meta={"name":NAME,"parents":[dest["id"]],"description":"Official Eric VFX Studio free itch.io ZIP. Original verified hash. Private inspection; license clearance pending. Do not distribute publicly."}
+                u=requests.post("https://www.googleapis.com/upload/drive/v3/files",headers=headers,params={"uploadType":"multipart","fields":"size,sha256Checksum,shared"},files={"metadata":(None,json.dumps(meta),"application/json; charset=UTF-8"),"file":(NAME,data,"application/zip")},timeout=60)
+                if u.status_code not in (200,201): raise RuntimeError("PRIVATE_UPLOAD_DENIED_HTTP_"+str(u.status_code))
+                receipt=u.json()
+                if receipt.get("sha256Checksum")!=WANT or int(receipt.get("size","0"))!=len(data) or receipt.get("shared"):raise RuntimeError("PRIVATE_UPLOAD_READBACK_NOT_VERIFIED")
+                row["status"]="PRIVATE_DRIVE_VERIFIED"
           except Exception as e:
-            row["error"]=str(e).splitlines()[0][:220]
+            # Only bounded error classes; do not log HTTP bodies, access tokens or private links.
+            row["error"]=str(e).splitlines()[0][:180] if isinstance(e,RuntimeError) else type(e).__name__
           (out/"receipt.json").write_text(json.dumps(row,ensure_ascii=False,indent=2))
-          print(json.dumps(row,ensure_ascii=False)[:18000])
+          print(json.dumps(row,ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: eric-free-source-retry-receipt
+          name: eric-private-preservation-receipt
           path: ${{ runner.temp }}/vfx_receipts/receipt.json
           if-no-files-found: warn
           retention-days: 3
