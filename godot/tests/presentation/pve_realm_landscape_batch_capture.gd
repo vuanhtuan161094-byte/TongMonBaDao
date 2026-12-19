@@ -148,7 +148,7 @@ func _run() -> void:
             return
         var receipt:=world.pve_world_atlas_receipt()
         var realm_natural: Dictionary=world.pve_realm_art_profile.get("natural_ground",{})
-        var new_batch:=six_only and realm in [5,6]
+        var new_batch: bool=six_only and realm in [5,6]
         var natural_active: bool=(realm in [2,3,4] or new_batch) and not realm_natural.is_empty()
         var natural_id: String=str(world.pve_realm_art_profile.get("ground",""))
         var expected_pages:=4 if realm==1 else (6 if natural_active else 5)
