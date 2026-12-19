@@ -3220,6 +3220,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     panel.add_child(toggle)
     if tab_name == "Trang bị":
         VIS_EQUIPMENT.apply_profile(panel, state.disciples[disciple_id] as DiscipleState, state)
+    if tab_name == "Bách Nghệ" and portrait != null:
+        _ir01_fit_profession_showcase(panel,portrait)
     _r2_profile_skin(panel,tab_name)
     _fg09_profile_finish(panel,tab_name,state.disciples[disciple_id] as DiscipleState)
     if tab_name == "Trang bị":
@@ -3245,6 +3247,46 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         profession_entry.add_theme_color_override("font_hover_color",FG_WHITE)
         profession_entry.add_theme_color_override("font_pressed_color",FG_WHITE)
     _art05_reveal_popup(panel)
+
+# CI50515579642: give Bách Nghệ more reading width without scaling the
+# character or shrinking the identity text. Keep other profile tabs intact.
+func _ir01_fit_profession_showcase(panel: Panel, portrait: Control) -> void:
+    var showcase := portrait.get_parent() as Control
+    var scroll := panel.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
+    if showcase == null or scroll == null:
+        return
+    var details := scroll.get_parent() as Panel
+    if details == null:
+        return
+    var target_width := 232.0
+    var reclaimed := maxf(0.0,showcase.size.x-target_width)
+    if reclaimed <= 0.0:
+        return
+    showcase.size.x = target_width
+    details.position.x -= reclaimed
+    details.size.x += reclaimed
+    if portrait is TextureRect:
+        portrait.position.x = 8.0
+        portrait.size.x = target_width-16.0
+    else:
+        portrait.position.x = (target_width-portrait.size.x)*0.5
+    for layer_name in ["FG10PaintedPortraitStage","VIS02QualityEdge","VIS02CrystalArtwork","VIS02AstralMotes"]:
+        var layer := showcase.get_node_or_null(layer_name) as Control
+        if layer != null:
+            layer.size.x = target_width-2.0*layer.position.x
+    var identity := showcase.get_node_or_null("ProfileIdentityBackdrop") as Control
+    if identity != null:
+        identity.size.x = target_width-16.0
+        var corner := identity.get_node_or_null("FG10IdentityCorner1") as Control
+        if corner != null:
+            corner.position.x = identity.size.x-21.0
+    for child in showcase.get_children():
+        if child is Label:
+            var label := child as Label
+            label.position.x = 12.0
+            label.size.x = target_width-24.0
+            if label.position.y == 253.0:
+                label.add_theme_font_size_override("font_size",21)
 
 func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_origin: bool = false, feedback_message: String = "") -> void:
     super._open_disciple_quick_assignment(disciple_id,preserve_summary_origin,feedback_message)
