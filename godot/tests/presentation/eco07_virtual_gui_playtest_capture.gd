@@ -429,10 +429,10 @@ func _fg_profile_bounds(panel: Control) -> bool:
         # IR01 has a dedicated read-only structured view rather than FG09's
         # compact/exact text toggle. Retain all shared profile checks above
         # and leave the original eight-tab / equipment checks untouched.
-        var profession := scroll.get_node_or_null("IR01ProfessionProfile") as HBoxContainer
+        var profession := scroll.get_node_or_null("IR01ProfessionProfile") as Control
         if profession == null or not profession.is_visible_in_tree():
             return _fail("IR01 structured profession profile missing")
-        var capability := profession.find_child("IR01CapabilityDetail",true,false) as PanelContainer
+        var capability := profession.find_child("IR01CapabilityDetail",true,false) as Panel
         if capability == null or not capability.is_visible_in_tree():
             return _fail("IR01 capability detail missing")
         var rail := profession.get_node_or_null("IR01FixedRoleRail") as Control
@@ -440,10 +440,26 @@ func _fg_profile_bounds(panel: Control) -> bool:
         var reading_scroll := profession.find_child("IR01DetailScroll",true,false) as ScrollContainer
         if rail == null or techniques == null or reading_scroll == null or scroll.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
             return _fail("IR01 fixed rails or independent detail scroll missing")
+        # Validate the settled viewport against the actual footer, not only
+        # the potentially expanded scroll rect (CI50515579642 visual defect).
+        var legend := details.get_node_or_null("IR01ReferenceLegend") as Control
+        var locate := details.get_node_or_null("LocateDiscipleOnMap") as Control
+        if legend == null or locate == null:
+            return _fail("IR01 footer missing")
         var view_bounds := scroll.get_global_rect().grow(1.0)
+        if view_bounds.end.y > minf(legend.get_global_rect().position.y,locate.get_global_rect().position.y):
+            return _fail("IR01 viewport overlaps footer")
         for region in [rail,techniques,capability]:
             if not view_bounds.encloses(region.get_global_rect()):
                 return _fail("IR01 fixed region clipped: "+str(region.name))
+        if not capability.get_global_rect().grow(1.0).encloses(reading_scroll.get_global_rect()):
+            return _fail("IR01 independent detail viewport outside card")
+        for raw in techniques.find_children("IR01Node_*","Button",true,false):
+            var choice := raw as Button
+            var text_width := choice.get_theme_font("font").get_string_size(choice.text,HORIZONTAL_ALIGNMENT_LEFT,-1,choice.get_theme_font_size("font_size")).x
+            var ink_width := choice.size.x-choice.get_theme_stylebox("normal").get_minimum_size().x
+            if text_width > ink_width+0.5:
+                return _fail("IR01 technique name clipped: "+choice.text)
         var role_ids: Array[String] = ["mining","forestry","herbalism","alchemy","forging","logistics","talisman","formation"]
         for role_id in role_ids:
             var selector := profession.find_child("IR01Role_"+role_id,true,false) as Button
@@ -2684,6 +2700,7 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
         return _fail("IR01 profession profile entry unavailable")
     profession_open.pressed.emit()
     await process_frame
+    await process_frame
     var ir01_panel := screen.find_child("DiscipleDeepScreen",true,false) as Control
     if ir01_panel == null or not _fg_profile_bounds(ir01_panel):
         return false
@@ -2699,6 +2716,8 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
             return _fail("IR01 profile scroll missing")
         ir01_scroll.scroll_vertical = 0
         await process_frame
+        if not _fg_profile_bounds(ir01_panel):
+            return false
         if not await _capture(out.path_join("ir01_"+role_id+"_1280x720.png")):
             return false
     var merchant_role := screen.find_child("IR01Role_logistics",true,false) as Button
@@ -2715,10 +2734,20 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     if detail_scroll == null:
         return _fail("IR01 independent detail scroll unavailable")
     # The selected title and status remain pinned while the explanation scrolls.
+    var pinned_rail := ir01_panel.find_child("IR01FixedRoleRail",true,false) as Control
+    var pinned_nodes := ir01_panel.find_child("IR01FixedNodeRail",true,false) as Control
+    if pinned_rail == null or pinned_nodes == null:
+        return _fail("IR01 pinned rails unavailable")
+    var rail_before := pinned_rail.get_global_rect()
+    var nodes_before := pinned_nodes.get_global_rect()
     detail_scroll.scroll_vertical = int(detail_scroll.get_v_scroll_bar().max_value)
     await process_frame
+    if pinned_rail.get_global_rect() != rail_before or pinned_nodes.get_global_rect() != nodes_before:
+        return _fail("IR01 detail scrolling moved fixed rails")
     detail_scroll.scroll_vertical = 0
     await process_frame
+    if not _fg_profile_bounds(ir01_panel):
+        return false
     if not await _capture(out.path_join("ir01_merchant_hold_detail_1280x720.png")):
         return false
     screen.call("_bottom_action","home")
