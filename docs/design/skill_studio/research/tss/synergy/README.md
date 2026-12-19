@@ -40,3 +40,7 @@ Connector-only execution on exact exported pure router functions `normalize/rout
 ## M1b/M1c — two-school deep fixtures
 
 [Kiếm](deep-kiem.md): 29 bounded family tests, 141 assertions, 32,768 uncanceled F19 chain samples. [Đao](deep-dao.md): 29 bounded family tests, 124 assertions. These are source-specific tests, not complete integrated models. Selected Sword unchanged. Explicit semantic gaps recorded, including Dao F06/F19 producer conflict and F29 pressure accounting. No natural 1v1/6v6/Boss runs or final balance approval.
+
+## M1d — scheduled synergy
+
+[Six two-school chains](cross-fixtures.md), 54 checks. Corrected F05 fixture guard-before-shield, replay 141 Kiếm assertions. Existing router core 52/15 checks; skills 5879 chars, combat 5674, include both deep reviews and chain evidence. Connector-only, no CLI. 58/58 family bounded fixture coverage, no full integrated model, no final balance, no new authority.

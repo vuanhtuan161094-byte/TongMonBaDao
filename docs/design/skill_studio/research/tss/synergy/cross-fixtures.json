@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "name": "Sword F05 -> F13 -> P22 (own layer receipts)",
+      "checks": 9,
+      "detail": {
+        "result": [
+          {
+            "t": 0.1,
+            "kind": "direct",
+            "g": 0,
+            "a": 100,
+            "hp": 1000
+          },
+          {
+            "t": 0.25,
+            "kind": "direct",
+            "g": 0,
+            "a": 100,
+            "hp": 1000
+          },
+          "arm",
+          {
+            "t": 0.5,
+            "kind": "direct",
+            "g": 400,
+            "a": 0,
+            "hp": 600
+          },
+          {
+            "t": 0.8,
+            "kind": "reflect",
+            "g": 0,
+            "a": 0,
+            "hp": 550
+          }
+        ],
+        "returnRaw": 480,
+        "comment": "Prior equal-time hit before arm; guard then shield; F05 does not itself feed P22."
+      }
+    },
+    {
+      "name": "Sword P09 -> F07 -> P04/P02/P07: accepted budgets",
+      "checks": 13,
+      "detail": {
+        "B0": 210,
+        "originalNonfire": 147,
+        "originalFire": 220.5,
+        "P04_original_basis": 367.5,
+        "P09_add": 210,
+        "combinedRaw": 577.5,
+        "comment": "One existing primary; no multiplying P09 by k/h, no P04 copy of bonus; P02 probabilities unchanged. P07 offer only after real HP settlement."
+      }
+    },
+    {
+      "name": "Sword P07 positive HP contact -> incumbent -> real release/heal",
+      "checks": 14,
+      "detail": {
+        "log": [
+          {
+            "t": 0,
+            "kind": "E",
+            "loss": 0,
+            "effect": 0,
+            "remaining": 0,
+            "hp": 1000,
+            "offers": 0
+          },
+          {
+            "t": 1,
+            "kind": "E",
+            "loss": 100,
+            "effect": 0,
+            "remaining": 325,
+            "hp": 900,
+            "offers": 1
+          },
+          {
+            "t": 2,
+            "kind": "tick",
+            "loss": 0,
+            "effect": 65,
+            "remaining": 260,
+            "hp": 835,
+            "offers": 1
+          },
+          {
+            "t": 2,
+            "kind": "E",
+            "loss": 100,
+            "effect": 0,
+            "remaining": 260,
+            "hp": 735,
+            "offers": 1
+          },
+          {
+            "t": 2.5,
+            "kind": "enemy_windup",
+            "loss": 0,
+            "effect": 0,
+            "remaining": 260,
+            "hp": 735,
+            "offers": 1
+          },
+          {
+            "t": 3,
+            "kind": "offensive_release",
+            "loss": 0,
+            "effect": 260,
+            "remaining": 0,
+            "hp": 475,
+            "offers": 1
+          },
+          {
+            "t": 3.5,
+            "kind": "heal",
+            "loss": 0,
+            "effect": 0,
+            "remaining": 0,
+            "hp": 575,
+            "offers": 1
+          },
+          {
+            "t": 5,
+            "kind": "E",
+            "loss": 100,
+            "effect": 0,
+            "remaining": 260,
+            "hp": 475,
+            "offers": 2
+          },
+          {
+            "t": 6,
+            "kind": "tick",
+            "loss": 0,
+            "effect": 52,
+            "remaining": 208,
+            "hp": 423,
+            "offers": 2
+          },
+          {
+            "t": 6.5,
+            "kind": "heal",
+            "loss": 0,
+            "effect": 208,
+            "remaining": 0,
+            "hp": 225,
+            "offers": 2
+          }
+        ],
+        "paid": 585,
+        "comment": "Neutral raw fixture with no resists, forced normal/reactive variants; no automatic Fire-hit proc or recursive ignition; not a natural draw."
+      }
+    },
+    {
+      "name": "Dao F08 shield notch -> F11/P14",
+      "checks": 6,
+      "detail": {
+        "log": [
+          {
+            "skill": "F08",
+            "target": "A@1",
+            "pen": 0,
+            "bonus": 0,
+            "normal": 99.21052631578948,
+            "absorb": 90,
+            "hpLoss": 9.21052631578948
+          },
+          {
+            "skill": "F11",
+            "target": "A@1",
+            "pen": 45,
+            "bonus": 0,
+            "normal": 173.13432835820896,
+            "absorb": 0,
+            "hpLoss": 173.13432835820896
+          },
+          {
+            "skill": "F11",
+            "target": "A@2",
+            "pen": 0,
+            "bonus": 0,
+            "normal": 152.6315789473684,
+            "absorb": 0,
+            "hpLoss": 152.6315789473684
+          }
+        ],
+        "comment": "F08 consumed shield, old notch has no HP spill. F11 wrong generation is independent control, not an extra legal cast; single-target timing fixture."
+      }
+    },
+    {
+      "name": "Dao F06/F19 -> P18 -> F08 ready",
+      "checks": 7,
+      "detail": {
+        "log": [
+          {
+            "t": 1,
+            "skill": "F06",
+            "stance": 1,
+            "ready": 7,
+            "trigger": false
+          },
+          {
+            "t": 2,
+            "skill": "F19",
+            "stance": 2,
+            "ready": 6,
+            "trigger": true
+          },
+          {
+            "t": 2,
+            "skill": "F19",
+            "stance": 2,
+            "ready": 6,
+            "trigger": false
+          },
+          {
+            "t": 2.2,
+            "skill": "F19",
+            "stance": 2,
+            "ready": 6,
+            "trigger": false
+          }
+        ],
+        "comment": "P18 extra stance only, no claim about base F19 stance until arbitration."
+      }
+    },
+    {
+      "name": "Dao F05/P09 -> F15/P30 -> F29 no duplicated resource",
+      "checks": 5,
+      "detail": {
+        "candidateA_on200": 250,
+        "candidateB_on200": 200,
+        "delta": 50,
+        "remainingShield": 348.5,
+        "P30": 160,
+        "comment": "No owner decision. Propose single base prevention receipt with explicit incremental P09, independent 150/200 caps to be reconciled, P30 once per cast allocation, not per victim."
+      }
+    }
+  ],
+  "checks": 54
+}

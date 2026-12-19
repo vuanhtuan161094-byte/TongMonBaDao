@@ -19,7 +19,7 @@ Base f950ace87646a30304e533be6ab1e94137dc1259. Read 16 E/F §02–09 and 13 P up
 |E|cadence/fast gate|6|20% is unlock, not saturation; full .253289s at +20% external|
 |F01|paid shares and actual typed stun|6|300/480/750 base total; not D per hit|
 |F03|real distance and canceled path|4|wall stops, no assumed complete movement; phase share conserved|
-|F05|own prevention and return provenance|5|example upstream ward 200; own G400, return480 cap; layer order illustrative|
+|F05|own prevention and return provenance|5|accepted guard before shield; own G400, return480 cap; shield does not feed guard|
 |F06|contact before release, single cancellation|4|exact release wins tie; one terminal event|
 |F07|element split not added root|3|at S100 100 becomes 140 =70 Fire+70 remaining|
 |F08|out/return independently admitted|7|out miss does not erase return; no extra full D|
@@ -47,3 +47,5 @@ Base f950ace87646a30304e533be6ab1e94137dc1259. Read 16 E/F §02–09 and 13 P up
 |P30|three roots, next root consumes|7|not same root; no Hạp/clone credit; separate 8s/3s timers pending|
 
 Reproduce: node deep-kiem.mjs (standalone, no dependencies). Owner-selected cards unchanged; proposals remain proposals. No gameplay, Save, CI or merge.
+
+M1d correction: F05 guard precedes F13 capacity shield, not upstream shield first. Re-executed corrected Kiếm script, 141 checks. See [cross-fixtures](cross-fixtures.md).
