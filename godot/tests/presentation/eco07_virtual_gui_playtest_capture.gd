@@ -2653,6 +2653,47 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
             return false
         if not await _capture(out.path_join("ux06_09_profile_%02d.png" % index)):
             return false
+    # IR01 visual evidence only: open the actual profile entry and use its
+    # read-only selectors. The prior eight FG05 raster tabs remain unchanged.
+    var profession_open := screen.find_child("IR01ProfessionOpen",true,false) as Button
+    if profession_open == null or not profession_open.is_visible_in_tree():
+        return _fail("IR01 profession profile entry unavailable")
+    profession_open.pressed.emit()
+    await process_frame
+    var ir01_panel := screen.find_child("DiscipleDeepScreen",true,false) as Control
+    if ir01_panel == null or not _fg_profile_bounds(ir01_panel):
+        return false
+    var ir01_roles: Array[String] = ["mining","forestry","herbalism","alchemy","forging","logistics","talisman","formation"]
+    for role_id in ir01_roles:
+        var role_button := screen.find_child("IR01Role_"+role_id,true,false) as Button
+        if role_button == null or not role_button.is_visible_in_tree():
+            return _fail("IR01 missing actual role selector: "+role_id)
+        role_button.pressed.emit()
+        await process_frame
+        var ir01_scroll := screen.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
+        if ir01_scroll == null:
+            return _fail("IR01 profile scroll missing")
+        ir01_scroll.scroll_vertical = 0
+        await process_frame
+        if not await _capture(out.path_join("ir01_"+role_id+"_1280x720.png")):
+            return false
+    var merchant_role := screen.find_child("IR01Role_logistics",true,false) as Button
+    if merchant_role == null:
+        return _fail("IR01 merchant view unavailable")
+    merchant_role.pressed.emit()
+    await process_frame
+    var held_node := screen.find_child("IR01Node_GT-02",true,false) as Button
+    if held_node == null:
+        return _fail("IR01 reference detail unavailable")
+    held_node.pressed.emit()
+    await process_frame
+    var detail_scroll := screen.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
+    if detail_scroll == null:
+        return _fail("IR01 detail scroll unavailable")
+    detail_scroll.scroll_vertical = int(detail_scroll.get_v_scroll_bar().max_value)
+    await process_frame
+    if not await _capture(out.path_join("ir01_merchant_hold_detail_1280x720.png")):
+        return false
     screen.call("_bottom_action","home")
     await process_frame
     screen.call("_aschar_open_school_skills",actor_id)
