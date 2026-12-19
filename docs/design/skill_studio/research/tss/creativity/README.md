@@ -61,3 +61,5 @@ SSC07 update: [Owner-selected E Thủy Kiếm Phân Lưu](SSC07.md#7-owner-decis
 SSC07 §8: [P04 preview preserving Thủy Kiếm Phân Lưu](SSC07.md#8-p04-concept-preview--preserve-e-thủy-kiếm-phân-lưu-2026-12-19-ict), candidate only; E decision retained.
 
 [SSC07 §9 P04 focused critique](SSC07.md#9-p04-focused-red-team-and-alternative-a--kiếm-tâm-hóa-kiếm-2026-12-19-ict) — alternative actual 1/2/5 additional swords, pending owner review.
+
+SSC07 §§10–11: P04 A concept selected; F07 Hỏa Dực Khai Phong candidate visual review OPEN. No numeric lock.
