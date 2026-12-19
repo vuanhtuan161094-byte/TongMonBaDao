@@ -23,3 +23,7 @@ Use explicit sect_map route in existing Harness, coordinator + relevant speciali
 
 ## V4 Depth pilot
 Keep sect_map routing and existing capture workflow. Use isolated R01 review subclass; verify exact source ZIP and per-file hashes, preserve canonical renderer and actor depth queue. No new Studio, no workflow proliferation, no rollout.
+
+
+## Kiếm Thế reference / R01
+Use existing sect_map coordinator and this specialist, read current Golden Map Handbook evidence matrix first. Separate documented art direction, format evidence, hypotheses, native screenshots. Prior JX1 source is not proof of KT algorithms. Preserve original renderer, existing capture, no new Studio or QA.

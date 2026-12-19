@@ -285,6 +285,62 @@ class JxGroundWorld extends PilotWorld:
             pve_world_atlas_used[id]=true
 
 
+# Isolated SwordWorld visual-reference candidate; original TMB art only.
+class SwordWorldLandscape extends JxGroundWorld:
+    func _prepare_pve_open_field_ground_art() -> void:
+        super._prepare_pve_open_field_ground_art()
+        if not pilot_ready:
+            return
+        var page: Texture2D=pve_world_atlas_pages["ground"]
+        var img:=page.get_image()
+        if img==null or img.is_empty():
+            return
+        if img.is_compressed() and img.decompress()!=OK:
+            return
+        img.convert(Image.FORMAT_RGBA8)
+        img.adjust_bcs(0.96,0.92,0.78)
+        var graded:=ImageTexture.create_from_image(img)
+        pve_world_atlas_pages["ground"]=graded
+        pve_open_field_ground_texture=graded
+
+    func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
+        var weights: PackedFloat32Array=super._pve_atlas_ground_weights(point)
+        if not pilot_ready:
+            return weights
+        weights=weights.duplicate()
+        var band:=0.5+0.5*sin(point.x*0.071+1.3*cos(point.y*0.063))
+        weights[2]=clampf(weights[2]*(0.80+0.48*band),0.0,0.65)
+        weights[3]*=0.86
+        return weights
+
+    func _pve_meadow_scenery() -> Array[Dictionary]:
+        var result: Array[Dictionary]=super._pve_meadow_scenery()
+        if not pilot_ready:
+            return result
+        var occupied: Dictionary={}
+        for row in result:
+            occupied[row["cell"]]=true
+        # Explicit rear crowns, intermediate bamboo, low forest edge and stone.
+        var rows: Array=[["BT01",28,35,350],["BT03",31,36,292],["BT02",30,39,203],["BT01",34,34,325],["BT03",37,36,285],["BT02",36,38,205],["BT01",40,37,322],["BT03",43,38,281],["BT02",45,40,185],["R03",43,42,128],["RK02",47,43,136],["RK03",48,46,74],["L05",33,42,72],["L03",36,45,56],["L05",40,48,66],["L03",45,49,58],["R04",49,48,83],["BT01",9,12,323],["BT03",13,10,278],["BT02",18,11,206],["L03",15,14,65],["RK03",20,15,82],["BT01",33,10,310],["BT03",37,9,288],["BT02",45,11,211],["BT03",48,13,258],["L05",46,15,75],["BT01",115,8,340],["BT02",119,10,212],["BT03",127,11,279],["RK02",130,13,120],["L05",126,15,68],["BT01",147,44,340],["BT03",154,43,289],["BT02",158,46,207],["R03",156,50,130],["L03",151,51,61],["BT01",9,145,338],["BT03",12,146,284],["BT02",16,149,220],["BT03",19,153,283],["L05",18,156,70],["BT01",111,99,332],["BT03",116,99,276],["BT02",121,101,194],["R03",123,104,123],["L05",122,108,72],["BT01",145,139,334],["BT03",148,140,280],["BT02",152,141,199],["RK03",153,146,82],["L03",149,148,58],["BT01",170,144,344],["BT03",174,146,280],["BT02",180,146,194],["BT03",183,150,259],["L05",178,154,72],["BT01",54,86,330],["BT03",59,85,280],["BT02",63,89,196],["RK03",66,91,75],["L03",61,92,61]]
+        var added:=0
+        for raw in rows:
+            var id:=str(raw[0])
+            var at:=Vector2i(int(raw[1]),int(raw[2]))
+            if occupied.has(at) or not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at):
+                continue
+            if _pve_visual_camp_distance(Vector2(at))<13.0 or _pve_visual_trail_distance(Vector2(at))<4.2:
+                continue
+            if not pve_world_atlas_textures.has(id):
+                push_error("Missing woodland edge source "+id)
+                continue
+            occupied[at]=true
+            result.append({"id":id,"cell":at,"height":float(raw[3]),"scale":1.0})
+            added+=1
+        print("R01_SWORDWORLD_AUTHORED_INFILL_COUNT ",added)
+        print("R01_SWORDWORLD_TOTAL_PLACEMENTS ",result.size())
+        return result
+
+
 func _init() -> void:
     call_deferred("_run")
 
@@ -340,7 +396,7 @@ func _run() -> void:
         vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
         root.add_child(vp)
         var world: SectIsometricWorldV1
-        var pilot: PilotWorld=JxGroundWorld.new() if mode=="pilot" else PilotWorld.new()
+        var pilot: PilotWorld=SwordWorldLandscape.new() if mode=="pilot" else JxGroundWorld.new()
         pilot.manifest=manifest
         pilot.textures=textures
         world=pilot
@@ -364,13 +420,13 @@ func _run() -> void:
                 quit(1)
                 return
         var receipt:=world.pve_world_atlas_receipt()
-        receipt["ground_derivative"]="original_periodic_ground_nodes_and_ordered_covers" if mode=="pilot" else "V4_continuous_batch01_plus_original_atlas_precincts"
-        receipt["material_layers"]=["G04","G01","G05","G06","G03","G07"] if mode=="pilot" else ["G04","G01","G02","G06","G03","G07"]
+        receipt["ground_derivative"]="original_periodic_ground_nodes_review_grade_candidate" if mode=="pilot" else "original_periodic_ground_nodes_and_ordered_covers"
+        receipt["material_layers"]=["G04","G01","G05","G06","G03","G07"]
         receipt["shadow_method"]="shorter_weighted_projected_alpha_and_root_contact"
-        receipt["composition_revision"]="JX_inspired_ground_only_candidate" if mode=="pilot" else "CI585_material_baseline"
+        receipt["composition_revision"]="swordworld_woodland_edges_candidate" if mode=="pilot" else "CI586_JX_ground_baseline"
         receipt["depth_method"]="canonical_foot_sort"
         var drawn: Array=receipt["drawn_ids"]
-        var expected: Array=["G02","G01","G04","BT02","RK01"] if mode=="pilot" else ["V4_GROUND","BT02","RK01"]
+        var expected: Array=["G02","G01","G04","BT02","RK01"]
         for id in expected:
             if not drawn.has(id):
                 push_error("Actual ground source consumption missing: "+str(id))

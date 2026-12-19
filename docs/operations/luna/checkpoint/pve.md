@@ -88,3 +88,6 @@ fixed explicit type, shield eligibility and actual wolf-family ally policy, pres
 
 
 **R01 JX1-INSPIRED REGION GROUND — CANDIDATE (19/12/2026)** — CI585 a9e88872, run 50430060656/artifact 17285958183, 41 placements, native visual REWORK. Source study and constraints in current Golden Map Handbook. Isolated JxGroundWorld uses original periodic base G02, ordered atlas cover meshes, eight authored woodland belts, 12 explicit original decal candidates. Same CI585 props/shadows; before now CI585 material baseline, pilot JX-inspired ground. One existing tagged capture, native/visual acceptance pending, no production renderer, gameplay/Save or other realm changes. No copied JX assets/code, ImageGen, rollout or main merge.
+
+
+**R01 KIẾM THẾ REVERSE STUDY / COMPOSITION PILOT (19/12/2026)** — CI586 c71f9ee2 run 50438619167 artifact 17289706280 CRC/SHA PASS; visual REWORK. Handbook contains 12-map bounded reference matrix, client/viewer gaps and 199 registered atlas entries. Isolated candidate adds 62 authored existing-asset positions and review-only ground grade. Before CI586; native evidence pending. Existing skill and gate updated. No ImageGen, gameplay, Save, other realms or rollout/main merge.

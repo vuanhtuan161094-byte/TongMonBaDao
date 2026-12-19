@@ -31,3 +31,7 @@ Follow [V4](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-
 
 ## V4 Grounding gate
 Read V4 environment grounding section in existing Handbook. Root anchor from alpha, consistent cast/contact layers, canonical foot-depth order, no repeated pairs, native before/after images. Technical pass alone is not visual approval.
+
+
+## Kiếm Thế asset reuse gate
+Audit direct/biome/premium registries separately from source manifests. Prefer same-realm assets; reject unlicensed game assets and unverified sockets. Derived full-resolution color grading only, preserve source and IDs. Native visual approval required; no rollout or cross-realm borrowing.
