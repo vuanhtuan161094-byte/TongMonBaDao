@@ -246,31 +246,49 @@ jobs:
           node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha cda5d6235989f3e5c6e876462a0cc0072cde80a8 > integration-review/harness.json
           python3 -c 'import json; r=json.load(open("integration-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map" and any("tmb-blender-world-art" in s for s in r["skills"])'
       - uses: actions/download-artifact@v4
+        if: ${{ !contains(github.event.head_commit.message, '[bwf-resume]') }}
         with:
           name: bwf-golden-${{ matrix.candidate }}
           path: approved-source
           github-token: ${{ github.token }}
           run-id: 50515662546
+      - uses: actions/download-artifact@v4
+        if: ${{ contains(github.event.head_commit.message, '[bwf-resume]') }}
+        with:
+          name: bwf-golden-native-${{ matrix.candidate }}
+          path: cached-bake
+          github-token: ${{ github.token }}
+          run-id: 50521175119
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install existing Blender and Godot toolchain
+        env:
+          RESUME_BAKE: ${{ contains(github.event.head_commit.message, '[bwf-resume]') }}
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y blender python3-numpy python3-pil xvfb libgl1-mesa-dri
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+          if [[ "$RESUME_BAKE" != true ]]; then
+            sudo apt-get install -y blender python3-numpy python3-pil
+            blender --version
+          fi
           python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0 OpenEXR==3.3.12
           python -c 'import OpenEXR, Imath, numpy, PIL; print(OpenEXR.__version__)'
           bash tools/qa/install_godot_linux.sh
-          blender --version
           godot --version
       - name: Bake immutable art and pack lossless 2.5D runtime
         env:
           CANDIDATE: ${{ matrix.candidate }}
+          RESUME_BAKE: ${{ contains(github.event.head_commit.message, '[bwf-resume]') }}
         run: |
           set -euo pipefail
           D=tools/art/original_world_factory
           python -m py_compile "$D/pve_pxt06_golden_bake.py" "$D/pve_pxt06_golden_pack.py" "$D/pve_pxt06_golden_verify.py"
-          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_golden_bake.py" -- "$CANDIDATE" approved-source integration-review
+          if [[ "$RESUME_BAKE" == true ]]; then
+            python "$D/pve_pxt06_golden_resume.py" "$CANDIDATE" cached-bake integration-review
+          else
+            blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_golden_bake.py" -- "$CANDIDATE" approved-source integration-review
+          fi
           python "$D/pve_pxt06_golden_pack.py" integration-review godot/assets/p3/baked_candidates/aschar48/frames/idle_front/AS48_idle_front_00.png
       - name: Actual isolated Godot 1280x720 capture and occlusion
         run: |

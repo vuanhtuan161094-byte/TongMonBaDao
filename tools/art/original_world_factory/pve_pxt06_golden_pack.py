@@ -13,7 +13,7 @@ def depth(path):
         head=f.header();win=head["dataWindow"];w=win.max.x-win.min.x+1;h=win.max.y-win.min.y+1
         keys=list(head["channels"])
         dk=next((x for x in keys if x.endswith(".Depth.Z") or x.endswith(".Z") or x=="Z"),None)
-        ik=next((x for x in keys if ".IndexOB." in x or x.endswith(".IndexOB") or x=="IndexOB"),None)
+        ik=next((x for x in keys if ".IndexOB." in x or x.endswith(".IndexOB") or x=="IndexOB" or x.endswith(".Object Index.X") or x=="Object Index.X"),None)
         assert dk and ik,(path,keys)
         read=lambda key:np.frombuffer(f.channel(key,Imath.PixelType(Imath.PixelType.FLOAT)),dtype=np.float32).reshape(h,w).copy()
         return read(dk),read(ik)
