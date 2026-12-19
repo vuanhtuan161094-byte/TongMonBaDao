@@ -421,3 +421,20 @@ Ask at each stage: understandable goal; at least two actually feasible choices w
 |GPR-06|Activate all R4+ now|Macroband themes and per-realm inventory, HOLD|Declare all complete|
 |GPR-07|New universal QA/admission gate|Reuse relevant evidence and separately authorized play; no Q02/P1a reopening|No review|
 All seven B recommendations PROPOSED; no new LOCK, queue, gate, activation or implementation permission. Existing product queue and scope owners unchanged. No code, gameplay, assets, Save, CI, Q02 or economy research rerun. Limit: static source/registry joins, no runtime, no human playtest, no full 30-realm earned journey, no whole-repo absence proof. Per-realm purposes authored for review, not unlocks or approved design.
+
+### 14.7 Owner approval — progression design (19 Dec 2026 ICT)
+**OWNER_APPROVED_DESIGN_ONLY / IMPLEMENTATION HOLD.** Owner approved all seven B options in §14.6 against exact review commit `6a7a62b624b2129fdbaa234b92ab11ac37f2b20c`. Write base `6f1246ed075dae7183d0d4c8a94ee8432ccb9cbc`; intervening skill research and current status changes retained. Earlier PROPOSED language records the historical review, superseded only as to approval status.
+
+> Phê duyệt phương án B của GPR-01, GPR-02, GPR-03, GPR-04, GPR-05, GPR-06, GPR-07 tại 6a7a62b6. Chỉ ghi nhận thiết kế tiến trình, không triển khai code, giữ nguyên LOCK, Save, Q02, P1a/P1b và R4+ HOLD.
+
+|Decision|Selected|Approved direction (verbatim B column)|
+|---|---|---|
+|GPR-01|B|Contextual goal/action/blocker in existing UI|
+|GPR-02|B|Preserve EXP/gates; meaningful feedback and review|
+|GPR-03|B|One real new source/consumer/choice at transition when present; R1–3 first|
+|GPR-04|B|Existing source→consumer→visible benefit|
+|GPR-05|B|Contextual identity, alternatives and replay choices|
+|GPR-06|B|Macroband themes and per-realm inventory, HOLD|
+|GPR-07|B|Reuse relevant evidence and separately authorized play; no Q02/P1a reopening|
+
+Approval is limited to the design directions and existing guards in §§14.1–14.6. No new LOCK, gate, queue, quest system, rewards, source activation, EXP/stat/price tuning or implementation authority. The per-realm editorial themes remain proposed purposes, not a mandated unlock schedule. R1 historical earned partial, R2–3 scoped components/earned OPEN, R4+ HOLD; R2 explicit ordinary material list and R30 anchor mismatch remain recorded source findings, not permission to fix. No native acceptance or human playtest inferred. Preserve all D/ER/EQ/+25, EXP/Core, ECONOMY FREEZE and EC-CON-01–09 approved design, Combat RESET, Save v5, ONE GAME, existing Q01–Q07 queue and Q02 earned PARK. Living Sect approved decisions and P1a FUNCTIONAL LOCK with deferred presentation recheck retained; P1b–P5 HOLD. No code, data, assets, QA/CI, main merge or Codex Cloud. Any Golden Gameplay Experience design or implementation requires separately explicit owner scope; this decision recording does not authorize it.
