@@ -1,0 +1,1440 @@
+{
+  "schema": "tmb.pve.six_map_batch.v1",
+  "realm": 6,
+  "source_zip_sha256": "ecb6b28b9135ba44b6fa1e2b1d4fece31b2d9c63cd33b5f2d3aaeaea87f98a98",
+  "pages": {
+    "r06_R06-H01_RGBA": {
+      "file": "R06_R06-H01_RGBA.webp",
+      "size": [
+        1422,
+        1254
+      ],
+      "sha256": "fcc54924a55bd8f999af1d43366aafece65635c69e932c89a28bd3acafe4c7ed",
+      "source_sha256": "dfd412a4ee6e98f643b0d8176b3fcda078c7475f319cdd4a483285e0c14c7314",
+      "source_file": "atlases/R06-H01_RGBA.png"
+    },
+    "r06_WST-P01_RGBA": {
+      "file": "R06_WST-P01_RGBA.webp",
+      "size": [
+        1236,
+        1164
+      ],
+      "sha256": "12ef6d2ee5f7c5d9694c3348fb0e216d6fb84a3c0232f89f7edc6c1f909590ba",
+      "source_sha256": "f2e595846475db83794f908cb99b7d721fa8b1eb634a205c2d579cc100f88a5f",
+      "source_file": "atlases/WST-P01_RGBA.png"
+    },
+    "r06_WST-W01_RGBA": {
+      "file": "R06_WST-W01_RGBA.webp",
+      "size": [
+        1312,
+        1292
+      ],
+      "sha256": "ba7fb8c88c81ba245c45079dc3447f40546146c8afae5c6bea53a625486ff534",
+      "source_sha256": "b57a739c4c47a8850e9a44a7d331a791f5804c0d32e83fa9c91c6ae73e0e761d",
+      "source_file": "atlases/WST-W01_RGBA.png"
+    }
+  },
+  "entries": {
+    "WST-W01_01_eroded_ridge_ne_sw": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        1,
+        38,
+        325,
+        247
+      ],
+      "anchor": [
+        0.5,
+        0.8987854251012146
+      ],
+      "visible_height": 199,
+      "source_file": "sprites/WST-W01_01_eroded_ridge_ne_sw.png",
+      "source_sha256": "bfc9c1bad1a0491164e22f88509958e1d0e323b4a021cc9a6386f30c1271fefd",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_02_eroded_ridge_nw_se": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        330,
+        37,
+        323,
+        248
+      ],
+      "anchor": [
+        0.5,
+        0.8991935483870968
+      ],
+      "visible_height": 200,
+      "source_file": "sprites/WST-W01_02_eroded_ridge_nw_se.png",
+      "source_sha256": "f37b8b5532bc4c9ac9b93fbcdb3b1751ac92efac2e29a851d4c053d1fbfe2a5f",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_03_low_mesa": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        657,
+        59,
+        326,
+        204
+      ],
+      "anchor": [
+        0.5,
+        0.8970588235294118
+      ],
+      "visible_height": 164,
+      "source_file": "sprites/WST-W01_03_low_mesa.png",
+      "source_sha256": "f5b98d4feedf75f1e48a2cc38878b3c040375c63cc7849a72003ef64a5683f8b",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_04_collapsed_shale_wall": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        986,
+        36,
+        324,
+        251
+      ],
+      "anchor": [
+        0.5,
+        0.896414342629482
+      ],
+      "visible_height": 201,
+      "source_file": "sprites/WST-W01_04_collapsed_shale_wall.png",
+      "source_sha256": "8e802675f2b460dfcabe372fc08fd95bbafec1e69454f714a31e6b0687458a36",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_05_wind_carved_rock_arch": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        0,
+        354,
+        328,
+        261
+      ],
+      "anchor": [
+        0.5,
+        0.896551724137931
+      ],
+      "visible_height": 209,
+      "source_file": "sprites/WST-W01_05_wind_carved_rock_arch.png",
+      "source_sha256": "25a88537cb59a7145d56afd3e5f6d7883ab5a9ce7b684381ff6e0070c084c383",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_06_tall_dead_tree": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        375,
+        323,
+        233,
+        323
+      ],
+      "anchor": [
+        0.5,
+        0.8978328173374613
+      ],
+      "visible_height": 259,
+      "source_file": "sprites/WST-W01_06_tall_dead_tree.png",
+      "source_sha256": "de80dd5fa51e7b58df519835e1a03ed5071ba3e826f28d920d7486781a406378",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_07_forked_dead_tree": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        681,
+        353,
+        278,
+        263
+      ],
+      "anchor": [
+        0.5,
+        0.8973384030418251
+      ],
+      "visible_height": 211,
+      "source_file": "sprites/WST-W01_07_forked_dead_tree.png",
+      "source_sha256": "6dedb1e9a4a9e0c11b868a9ad174c4f8fa3afee42cb32a2e6ad4df98ebbfea22",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_08_leaning_dead_tree": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        990,
+        346,
+        316,
+        277
+      ],
+      "anchor": [
+        0.5,
+        0.8989169675090253
+      ],
+      "visible_height": 223,
+      "source_file": "sprites/WST-W01_08_leaning_dead_tree.png",
+      "source_sha256": "6fbf4171fd49e08c276c48afac9f77bb14f079871c2c92b7d1ce3eac678756f7",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_09_dead_grove_cluster": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        14,
+        664,
+        299,
+        287
+      ],
+      "anchor": [
+        0.5,
+        0.8989547038327527
+      ],
+      "visible_height": 231,
+      "source_file": "sprites/WST-W01_09_dead_grove_cluster.png",
+      "source_sha256": "531d01e90cf47801cbd8b3d8cda0d91955f3e819676be9ac90381b0730f20f48",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_10_exposed_root_bank": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        328,
+        687,
+        327,
+        240
+      ],
+      "anchor": [
+        0.5,
+        0.8958333333333334
+      ],
+      "visible_height": 192,
+      "source_file": "sprites/WST-W01_10_exposed_root_bank.png",
+      "source_sha256": "d467ec58962dc295844468dc9ae00f284610d578df50bd518e6a947f2ef7e44b",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_11_dry_ravine_edge": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        666,
+        686,
+        307,
+        243
+      ],
+      "anchor": [
+        0.5,
+        0.897119341563786
+      ],
+      "visible_height": 195,
+      "source_file": "sprites/WST-W01_11_dry_ravine_edge.png",
+      "source_sha256": "02ded84aa7d410d1194c3ad85473b84b081e1ad83e7162de83541591a81c7ff7",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_12_stone_outcrop": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        984,
+        691,
+        328,
+        233
+      ],
+      "anchor": [
+        0.5,
+        0.8969957081545065
+      ],
+      "visible_height": 187,
+      "source_file": "sprites/WST-W01_12_stone_outcrop.png",
+      "source_sha256": "73cfa9d7ab37e7628f7617fc66ed708a9460a9d056aef0ec956c1359752eb1d9",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_13_broken_natural_pillar": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        28,
+        988,
+        271,
+        285
+      ],
+      "anchor": [
+        0.5,
+        0.8982456140350877
+      ],
+      "visible_height": 229,
+      "source_file": "sprites/WST-W01_13_broken_natural_pillar.png",
+      "source_sha256": "9fbe9b6e402210ddb65cc0f0962aafb5c13858bf4e31f4dc9c960954bebaffe9",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_14_weathered_boulder_group": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        329,
+        1028,
+        326,
+        205
+      ],
+      "anchor": [
+        0.5,
+        0.8975609756097561
+      ],
+      "visible_height": 165,
+      "source_file": "sprites/WST-W01_14_weathered_boulder_group.png",
+      "source_sha256": "95863e7ef194eb8063b5b2c3a50f4b81795e8ba85c701e6db1b819baff556b5a",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_15_low_shale_terrace": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        656,
+        1040,
+        328,
+        180
+      ],
+      "anchor": [
+        0.5,
+        0.8944444444444445
+      ],
+      "visible_height": 144,
+      "source_file": "sprites/WST-W01_15_low_shale_terrace.png",
+      "source_sha256": "8d8a8803b9dd1fdb98b9e7261287399a3545d28487328d99d97dab3fbe28f1a1",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-W01_16_dry_embankment": {
+      "page": "r06_WST-W01_RGBA",
+      "rect": [
+        984,
+        1009,
+        327,
+        242
+      ],
+      "anchor": [
+        0.5,
+        0.8966942148760331
+      ],
+      "visible_height": 194,
+      "source_file": "sprites/WST-W01_16_dry_embankment.png",
+      "source_sha256": "436d78f60cdca9daecb3aec923466cee0e0d03cf80dd011c5665ac5f65738ee0",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "WST-P01_01_dry_pebble": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        21,
+        48,
+        164,
+        98
+      ],
+      "anchor": [
+        0.5,
+        0.8877551020408163
+      ],
+      "visible_height": 78,
+      "source_file": "sprites/WST-P01_01_dry_pebble.png",
+      "source_sha256": "7a47a381d31023f38cd184deaab16d34648899b12611058b006060a7befc5911",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_02_shale_chips": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        226,
+        44,
+        165,
+        106
+      ],
+      "anchor": [
+        0.5,
+        0.8867924528301887
+      ],
+      "visible_height": 84,
+      "source_file": "sprites/WST-P01_02_shale_chips.png",
+      "source_sha256": "e0ddd72177f97504570a15f6e208941bd783493d92135d6fa8c3163cbf2dfc61",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_03_sandstone_fragment": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        430,
+        31,
+        170,
+        132
+      ],
+      "anchor": [
+        0.5,
+        0.8939393939393939
+      ],
+      "visible_height": 106,
+      "source_file": "sprites/WST-P01_03_sandstone_fragment.png",
+      "source_sha256": "185f89c6d0a7f05a61b6c886ad334a7008edbf6b29eb2a0c234f97dbfd3fac15",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_04_angular_stone": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        641,
+        32,
+        159,
+        130
+      ],
+      "anchor": [
+        0.5,
+        0.8923076923076924
+      ],
+      "visible_height": 104,
+      "source_file": "sprites/WST-P01_04_angular_stone.png",
+      "source_sha256": "605f8177d86588fde634f7e3037ec166f1f44b90418e8b87c030c2a77158ea14",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_05_weathered_chunk": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        836,
+        20,
+        182,
+        153
+      ],
+      "anchor": [
+        0.5,
+        0.8954248366013072
+      ],
+      "visible_height": 123,
+      "source_file": "sprites/WST-P01_05_weathered_chunk.png",
+      "source_sha256": "81d4ff3e001dd9eaece2cf0c4ebcc8f024ac84216566e00ca10dd87d1f45e382",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_06_dusty_rubble": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        1033,
+        36,
+        199,
+        121
+      ],
+      "anchor": [
+        0.5,
+        0.8925619834710744
+      ],
+      "visible_height": 97,
+      "source_file": "sprites/WST-P01_06_dusty_rubble.png",
+      "source_sha256": "24fdd33e187ffa5026ec0f3511f2200f38217fc562cd2aed8aafbd6bd96bae6f",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_07_thorn_tuft": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        17,
+        208,
+        172,
+        165
+      ],
+      "anchor": [
+        0.5,
+        0.896969696969697
+      ],
+      "visible_height": 133,
+      "source_file": "sprites/WST-P01_07_thorn_tuft.png",
+      "source_sha256": "0e8d2bec7cfa205df6b8b4efae23146a469a8578de025a242d8a382ff7b5721d",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_08_dead_grass_tuft": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        209,
+        222,
+        199,
+        138
+      ],
+      "anchor": [
+        0.5,
+        0.8913043478260869
+      ],
+      "visible_height": 110,
+      "source_file": "sprites/WST-P01_08_dead_grass_tuft.png",
+      "source_sha256": "5ea962ed399c5a19ea77b14d5cfdbb01572cb20733765d06fbe112997af07a11",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_09_dry_scrub": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        429,
+        208,
+        172,
+        165
+      ],
+      "anchor": [
+        0.5,
+        0.896969696969697
+      ],
+      "visible_height": 133,
+      "source_file": "sprites/WST-P01_09_dry_scrub.png",
+      "source_sha256": "cc7cf1f2e707063a910170eba80c4fa144205f5e4487544f3496879c9f9f7d79",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_10_brittle_weed": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        652,
+        202,
+        137,
+        178
+      ],
+      "anchor": [
+        0.5,
+        0.8932584269662921
+      ],
+      "visible_height": 142,
+      "source_file": "sprites/WST-P01_10_brittle_weed.png",
+      "source_sha256": "e1a928700f882597a128239f56fa7564fb044201f2ebdf03a1781778c8139424",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_11_withered_fern": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        838,
+        205,
+        178,
+        172
+      ],
+      "anchor": [
+        0.5,
+        0.8953488372093024
+      ],
+      "visible_height": 138,
+      "source_file": "sprites/WST-P01_11_withered_fern.png",
+      "source_sha256": "a1942f7e959c8488e3fac70faccf67726e9b5046f351413a3514aa427b89c273",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_12_root_tuft": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        1038,
+        207,
+        189,
+        168
+      ],
+      "anchor": [
+        0.5,
+        0.8928571428571429
+      ],
+      "visible_height": 134,
+      "source_file": "sprites/WST-P01_12_root_tuft.png",
+      "source_sha256": "a044f76e2e0c65565a160c36507e1eadc1d616e179fecc9af347c79afdf39fcc",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_13_broken_branch": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        3,
+        408,
+        199,
+        154
+      ],
+      "anchor": [
+        0.5,
+        0.8961038961038961
+      ],
+      "visible_height": 124,
+      "source_file": "sprites/WST-P01_13_broken_branch.png",
+      "source_sha256": "d6ed9e8c63abd64efd172cb744455b77a3c67d41e6ff83bce6fea0f27609264c",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_14_forked_twig": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        214,
+        394,
+        189,
+        181
+      ],
+      "anchor": [
+        0.5,
+        0.8950276243093923
+      ],
+      "visible_height": 145,
+      "source_file": "sprites/WST-P01_14_forked_twig.png",
+      "source_sha256": "a0a9eb1a06ab5f6caf03049e62a48d887060d4727ac8afe6374cb1a433a481e1",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_15_dead_stump": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        418,
+        388,
+        194,
+        194
+      ],
+      "anchor": [
+        0.5,
+        0.8969072164948454
+      ],
+      "visible_height": 156,
+      "source_file": "sprites/WST-P01_15_dead_stump.png",
+      "source_sha256": "5f6abc72bc19b4df64b98d48a543260f58596c77eaa47828aa1148983dff7b85",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_16_twisted_root": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        618,
+        402,
+        205,
+        165
+      ],
+      "anchor": [
+        0.5,
+        0.896969696969697
+      ],
+      "visible_height": 133,
+      "source_file": "sprites/WST-P01_16_twisted_root.png",
+      "source_sha256": "18d57e0f9835e7ce97a83731d8ec0f72beee31abfa0c285407f626bb343e5acf",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_17_fallen_log_fragment": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        826,
+        418,
+        202,
+        134
+      ],
+      "anchor": [
+        0.5,
+        0.8955223880597015
+      ],
+      "visible_height": 108,
+      "source_file": "sprites/WST-P01_17_fallen_log_fragment.png",
+      "source_sha256": "8cac33b942a871b4d40850f8048d19851cbc5aef39ee4c9945f22fb1d755c541",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_18_charred_wood": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        1038,
+        428,
+        190,
+        113
+      ],
+      "anchor": [
+        0.5,
+        0.8938053097345132
+      ],
+      "visible_height": 91,
+      "source_file": "sprites/WST-P01_18_charred_wood.png",
+      "source_sha256": "afca858d66c17debfb3cb90f7e442ff8062f59e455379ecd07a6eada3b71b95f",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_19_weathered_bone_fragment": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        25,
+        615,
+        155,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.890625
+      ],
+      "visible_height": 102,
+      "source_file": "sprites/WST-P01_19_weathered_bone_fragment.png",
+      "source_sha256": "bdac3226b315935b9f2b09b9a7d540df211843e6435e4572d19b8aac370eadc3",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_20_short_rib_fragment": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        229,
+        634,
+        160,
+        89
+      ],
+      "anchor": [
+        0.5,
+        0.8876404494382022
+      ],
+      "visible_height": 71,
+      "source_file": "sprites/WST-P01_20_short_rib_fragment.png",
+      "source_sha256": "ece489ffdfd21d9e66c30f57b6d8b625bedf8734a091cf1304619db071ba7df4",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_21_small_animal_skull": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        434,
+        617,
+        162,
+        124
+      ],
+      "anchor": [
+        0.5,
+        0.8951612903225806
+      ],
+      "visible_height": 100,
+      "source_file": "sprites/WST-P01_21_small_animal_skull.png",
+      "source_sha256": "2ccc1a7a65e667acbc82d6c8f36f5435ec92de1b001613401e678f0a010a1b10",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_22_scattered_bone_chips": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        650,
+        631,
+        141,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.8854166666666666
+      ],
+      "visible_height": 76,
+      "source_file": "sprites/WST-P01_22_scattered_bone_chips.png",
+      "source_sha256": "ee4c067fa94fb6d06be99ea2c019eecc83886b87438171004b9399dcaad2a45a",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_23_bleached_vertebra": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        849,
+        612,
+        155,
+        133
+      ],
+      "anchor": [
+        0.5,
+        0.8947368421052632
+      ],
+      "visible_height": 107,
+      "source_file": "sprites/WST-P01_23_bleached_vertebra.png",
+      "source_sha256": "64736f45dcd38ca361dbac485bdb0148e8ff2c2466e257db9ae4361ec45d66ca",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_24_broken_horn": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        1059,
+        599,
+        147,
+        159
+      ],
+      "anchor": [
+        0.5,
+        0.8930817610062893
+      ],
+      "visible_height": 127,
+      "source_file": "sprites/WST-P01_24_broken_horn.png",
+      "source_sha256": "6d1c946c6b0a7c9819f141c02ec299d11129b12c0f55df854ab488d612a62a7a",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_25_broken_stone_base": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        6,
+        793,
+        193,
+        159
+      ],
+      "anchor": [
+        0.5,
+        0.8930817610062893
+      ],
+      "visible_height": 127,
+      "source_file": "sprites/WST-P01_25_broken_stone_base.png",
+      "source_sha256": "ae78cdbfafa2f80271ef9e6eb028baac260ccaaf9aa1cdd4be0b2325bf7d1946",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_26_weathered_carved_fragment": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        223,
+        792,
+        172,
+        162
+      ],
+      "anchor": [
+        0.5,
+        0.8950617283950617
+      ],
+      "visible_height": 130,
+      "source_file": "sprites/WST-P01_26_weathered_carved_fragment.png",
+      "source_sha256": "6633f6f723a69617ebf3c30a471ef9cdaf3f44ad7e5d6eb599182eb56d8a6cc3",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_27_collapsed_brick_pile": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        412,
+        797,
+        206,
+        152
+      ],
+      "anchor": [
+        0.5,
+        0.8947368421052632
+      ],
+      "visible_height": 122,
+      "source_file": "sprites/WST-P01_27_collapsed_brick_pile.png",
+      "source_sha256": "d26b8a5da7d007a3a4987bba838410b1b11acc08d99173e0b36090154ce69bf2",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_28_old_pottery_shard": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        636,
+        808,
+        170,
+        129
+      ],
+      "anchor": [
+        0.5,
+        0.8914728682170543
+      ],
+      "visible_height": 103,
+      "source_file": "sprites/WST-P01_28_old_pottery_shard.png",
+      "source_sha256": "ead19bf026dbe9660f81d651b3fdc9add81ded4e42292ff5c6455a6a8245c9db",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_29_small_broken_stake": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        867,
+        784,
+        120,
+        178
+      ],
+      "anchor": [
+        0.5,
+        0.8932584269662921
+      ],
+      "visible_height": 142,
+      "source_file": "sprites/WST-P01_29_small_broken_stake.png",
+      "source_sha256": "702e466baad73ab93c86b642b30f849909f64781994ad2d6101302d410c9f1cd",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_30_torn_cloth_on_ground": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        1032,
+        811,
+        202,
+        124
+      ],
+      "anchor": [
+        0.5,
+        0.8951612903225806
+      ],
+      "visible_height": 100,
+      "source_file": "sprites/WST-P01_30_torn_cloth_on_ground.png",
+      "source_sha256": "e999e2fa9884433540bb348c2a57c5db1c89676541c5c05390c5fa2fc07e553d",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_31_dust_patch_decal": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        7,
+        1010,
+        192,
+        113
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 91,
+      "source_file": "sprites/WST-P01_31_dust_patch_decal.png",
+      "source_sha256": "98e53534540a10c3e6425460bb9763ac9b6712bff9bda64a6faee071a45653bf",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_32_cracked_earth_decal": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        212,
+        1001,
+        194,
+        131
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 105,
+      "source_file": "sprites/WST-P01_32_cracked_earth_decal.png",
+      "source_sha256": "b0dab6c19a754297d9bb60346e2671537870cb3571cba96ca75e1d6d104e59d4",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_33_gravel_scatter_decal": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        422,
+        1006,
+        185,
+        121
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 97,
+      "source_file": "sprites/WST-P01_33_gravel_scatter_decal.png",
+      "source_sha256": "9518f4068937c7fcadc379571f77ee624f3518ce3ffe86c0c613e0730fcf40dd",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_34_dry_root_trace_decal": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        620,
+        1012,
+        201,
+        110
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 88,
+      "source_file": "sprites/WST-P01_34_dry_root_trace_decal.png",
+      "source_sha256": "a0c6aaef708b8238a169e4644bfd37f268060cb9f05bd53cdf6125536b36865f",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_35_burn_scar_decal": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        827,
+        1005,
+        199,
+        124
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 100,
+      "source_file": "sprites/WST-P01_35_burn_scar_decal.png",
+      "source_sha256": "adc9fa12d4de5bef137d0693fe85a8127cea47e630180bd1279ad752fe0b9791",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "WST-P01_36_eroded_trail_decal": {
+      "page": "r06_WST-P01_RGBA",
+      "rect": [
+        1033,
+        1002,
+        200,
+        130
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 104,
+      "source_file": "sprites/WST-P01_36_eroded_trail_decal.png",
+      "source_sha256": "744cebb0b4d2c6c34f92a26a817f67ec9005ddcc8505e4b581ccd922bc6eb8bb",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R06-H01_01_ancient_dead_tree_with_exposed_roots": {
+      "page": "r06_R06-H01_RGBA",
+      "rect": [
+        37,
+        0,
+        636,
+        627
+      ],
+      "anchor": [
+        0.5,
+        0.9011164274322169
+      ],
+      "visible_height": 505,
+      "source_file": "sprites/R06-H01_01_ancient_dead_tree_with_exposed_roots.png",
+      "source_sha256": "1c266732285a8e646293f98b8dfbab056a3ae459e42fe0c29f71ed7bdbde22a9",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R06-H01_02_eroded_wasteland_stone_arch": {
+      "page": "r06_R06-H01_RGBA",
+      "rect": [
+        717,
+        31,
+        699,
+        564
+      ],
+      "anchor": [
+        0.5,
+        0.900709219858156
+      ],
+      "visible_height": 454,
+      "source_file": "sprites/R06-H01_02_eroded_wasteland_stone_arch.png",
+      "source_sha256": "2f997b9d69d752ae3223a7e95c220a5770c2f46617561e3347ac3938ba37b060",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R06-H01_03_abandoned_weathered_memorial_ruin": {
+      "page": "r06_R06-H01_RGBA",
+      "rect": [
+        28,
+        644,
+        655,
+        592
+      ],
+      "anchor": [
+        0.5,
+        0.9003378378378378
+      ],
+      "visible_height": 476,
+      "source_file": "sprites/R06-H01_03_abandoned_weathered_memorial_ruin.png",
+      "source_sha256": "273d12ff968b5863e695f07c3d10205c492b9d39324b4c3f602f6e1965acdaab",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R06-H01_04_vast_dry_rock_formation_with_sparse_thorns": {
+      "page": "r06_R06-H01_RGBA",
+      "rect": [
+        711,
+        647,
+        711,
+        587
+      ],
+      "anchor": [
+        0.5,
+        0.9011925042589438
+      ],
+      "visible_height": 473,
+      "source_file": "sprites/R06-H01_04_vast_dry_rock_formation_with_sparse_thorns.png",
+      "source_sha256": "695f53afdf52a525861a3af03bc00796e333e8e306fd01fdc78e32b33b55fac7",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    }
+  },
+  "natural_ground": {
+    "file": "R06_six_ground.webp",
+    "sha256": "6aaaf2b248fb31e3ce56296ad042d303b173787003831d98b3adc7aaa18d57bd",
+    "size": [
+      3072,
+      3072
+    ],
+    "origin": [
+      -16.5,
+      -16.5
+    ],
+    "extent": [
+      224,
+      224
+    ],
+    "source": "Batch02 periodic / Batch03 macro originals and canonical visual route/camp/hazard masks"
+  },
+  "placements": [
+    [
+      "R06-H01_01_ancient_dead_tree_with_exposed_roots",
+      40,
+      43,
+      380
+    ],
+    [
+      "R06-H01_03_abandoned_weathered_memorial_ruin",
+      152,
+      141,
+      350
+    ],
+    [
+      "R06-H01_02_eroded_wasteland_stone_arch",
+      123,
+      12,
+      310
+    ],
+    [
+      "WST-W01_06_tall_dead_tree",
+      9,
+      14,
+      285
+    ],
+    [
+      "WST-W01_08_leaning_dead_tree",
+      49,
+      39,
+      235
+    ],
+    [
+      "WST-W01_07_forked_dead_tree",
+      75,
+      10,
+      245
+    ],
+    [
+      "WST-W01_09_dead_grove_cluster",
+      151,
+      16,
+      290
+    ],
+    [
+      "WST-W01_07_forked_dead_tree",
+      178,
+      45,
+      240
+    ],
+    [
+      "WST-W01_06_tall_dead_tree",
+      12,
+      146,
+      290
+    ],
+    [
+      "WST-W01_08_leaning_dead_tree",
+      40,
+      181,
+      225
+    ],
+    [
+      "WST-W01_09_dead_grove_cluster",
+      122,
+      181,
+      260
+    ],
+    [
+      "WST-W01_07_forked_dead_tree",
+      173,
+      147,
+      240
+    ],
+    [
+      "WST-W01_10_exposed_root_bank",
+      153,
+      151,
+      125
+    ],
+    [
+      "WST-W01_04_collapsed_shale_wall",
+      162,
+      138,
+      160
+    ],
+    [
+      "WST-P01_07_thorn_tuft",
+      15,
+      10,
+      45
+    ],
+    [
+      "WST-P01_08_dead_grass_tuft",
+      4,
+      16,
+      58
+    ],
+    [
+      "WST-P01_09_dry_scrub",
+      13,
+      8,
+      71
+    ],
+    [
+      "WST-P01_10_brittle_weed",
+      18,
+      11,
+      47
+    ],
+    [
+      "WST-P01_10_brittle_weed",
+      45,
+      48,
+      56
+    ],
+    [
+      "WST-P01_11_withered_fern",
+      32,
+      46,
+      69
+    ],
+    [
+      "WST-P01_12_root_tuft",
+      41,
+      36,
+      45
+    ],
+    [
+      "WST-P01_13_broken_branch",
+      50,
+      45,
+      58
+    ],
+    [
+      "WST-P01_13_broken_branch",
+      81,
+      12,
+      67
+    ],
+    [
+      "WST-P01_15_dead_stump",
+      70,
+      12,
+      80
+    ],
+    [
+      "WST-P01_16_twisted_root",
+      79,
+      4,
+      56
+    ],
+    [
+      "WST-P01_17_fallen_log_fragment",
+      84,
+      7,
+      69
+    ],
+    [
+      "WST-P01_17_fallen_log_fragment",
+      132,
+      11,
+      78
+    ],
+    [
+      "WST-P01_19_weathered_bone_fragment",
+      117,
+      15,
+      54
+    ],
+    [
+      "WST-P01_20_short_rib_fragment",
+      128,
+      7,
+      67
+    ],
+    [
+      "WST-P01_21_small_animal_skull",
+      129,
+      10,
+      80
+    ],
+    [
+      "WST-P01_21_small_animal_skull",
+      157,
+      19,
+      52
+    ],
+    [
+      "WST-P01_22_scattered_bone_chips",
+      152,
+      25,
+      65
+    ],
+    [
+      "WST-P01_25_broken_stone_base",
+      155,
+      11,
+      78
+    ],
+    [
+      "WST-P01_26_weathered_carved_fragment",
+      158,
+      14,
+      54
+    ],
+    [
+      "WST-P01_26_weathered_carved_fragment",
+      182,
+      49,
+      63
+    ],
+    [
+      "WST-P01_27_collapsed_brick_pile",
+      173,
+      49,
+      76
+    ],
+    [
+      "WST-P01_29_small_broken_stake",
+      182,
+      41,
+      52
+    ],
+    [
+      "WST-P01_07_thorn_tuft",
+      185,
+      44,
+      65
+    ],
+    [
+      "WST-P01_07_thorn_tuft",
+      14,
+      151,
+      74
+    ],
+    [
+      "WST-P01_08_dead_grass_tuft",
+      5,
+      149,
+      50
+    ],
+    [
+      "WST-P01_09_dry_scrub",
+      14,
+      141,
+      63
+    ],
+    [
+      "WST-P01_10_brittle_weed",
+      17,
+      144,
+      76
+    ],
+    [
+      "WST-P01_10_brittle_weed",
+      46,
+      184,
+      48
+    ],
+    [
+      "WST-P01_11_withered_fern",
+      35,
+      184,
+      61
+    ],
+    [
+      "WST-P01_12_root_tuft",
+      44,
+      176,
+      74
+    ],
+    [
+      "WST-P01_13_broken_branch",
+      49,
+      179,
+      50
+    ],
+    [
+      "WST-P01_13_broken_branch",
+      128,
+      184,
+      59
+    ],
+    [
+      "WST-P01_15_dead_stump",
+      117,
+      184,
+      72
+    ],
+    [
+      "WST-P01_16_twisted_root",
+      122,
+      174,
+      48
+    ],
+    [
+      "WST-P01_17_fallen_log_fragment",
+      129,
+      181,
+      61
+    ],
+    [
+      "WST-P01_17_fallen_log_fragment",
+      160,
+      145,
+      70
+    ],
+    [
+      "WST-P01_19_weathered_bone_fragment",
+      145,
+      145,
+      46
+    ],
+    [
+      "WST-P01_20_short_rib_fragment",
+      152,
+      133,
+      59
+    ],
+    [
+      "WST-P01_21_small_animal_skull",
+      165,
+      144,
+      72
+    ],
+    [
+      "WST-P01_21_small_animal_skull",
+      178,
+      150,
+      81
+    ],
+    [
+      "WST-P01_22_scattered_bone_chips",
+      169,
+      150,
+      57
+    ],
+    [
+      "WST-P01_25_broken_stone_base",
+      176,
+      142,
+      70
+    ],
+    [
+      "WST-P01_26_weathered_carved_fragment",
+      181,
+      145,
+      46
+    ],
+    [
+      "WST-P01_26_weathered_carved_fragment",
+      188,
+      98,
+      55
+    ],
+    [
+      "WST-P01_27_collapsed_brick_pile",
+      179,
+      98,
+      68
+    ],
+    [
+      "WST-P01_29_small_broken_stake",
+      186,
+      90,
+      81
+    ],
+    [
+      "WST-P01_07_thorn_tuft",
+      189,
+      93,
+      57
+    ]
+  ],
+  "status": "SOURCE_ASSEMBLED_NATIVE_PENDING",
+  "notes": "No collision or gameplay. Sparse distinctive art; exact atlas pixels. Pivots provisional pending native. No module sockets claimed."
+}

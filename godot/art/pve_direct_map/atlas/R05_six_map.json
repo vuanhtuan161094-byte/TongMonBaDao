@@ -1,0 +1,1410 @@
+{
+  "schema": "tmb.pve.six_map_batch.v1",
+  "realm": 5,
+  "source_zip_sha256": "32413ded0b0ff3d1e6ede04d8fea020575985a5e724042e3fa5e5737ea36e275",
+  "pages": {
+    "r05_VOL-W01_RGBA": {
+      "file": "R05_VOL-W01_RGBA.webp",
+      "size": [
+        1304,
+        1216
+      ],
+      "sha256": "38f55a387db3c82ccf4b495a752d7f435715455051a2fcc36c821b108083c475",
+      "source_sha256": "daf4fde0e03c8780d822a6073e0584a4da375af9375726c34b2b5258fba2d876",
+      "source_file": "atlases/VOL-W01_RGBA.png"
+    },
+    "r05_VOL-P01_RGBA": {
+      "file": "R05_VOL-P01_RGBA.webp",
+      "size": [
+        1290,
+        1140
+      ],
+      "sha256": "aa652a5f6c76333ab3cbfd29e2286397aff58e924fd3b58fe0f8b9f1c7acbe89",
+      "source_sha256": "5e7715c8c9706b00a0116842898b58124e1c9375f5a2cf078b53886859f94c6b",
+      "source_file": "atlases/VOL-P01_RGBA.png"
+    },
+    "r05_R05-H01_RGBA": {
+      "file": "R05_R05-H01_RGBA.webp",
+      "size": [
+        1334,
+        1184
+      ],
+      "sha256": "2990ca6d34931ef0e74d236f6a4177c5e87dfb0ed282a807b28940b093f856f1",
+      "source_sha256": "bb9d32a9821578dd9e6b2374f6590f7969fc0d24774e7915832a7bd965fe5c24",
+      "source_file": "atlases/R05-H01_RGBA.png"
+    }
+  },
+  "entries": {
+    "VOL-W01_01_high_volcanic_ridge_ne_sw": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        0,
+        0,
+        326,
+        304
+      ],
+      "anchor": [
+        0.5,
+        0.8980263157894737
+      ],
+      "visible_height": 244,
+      "source_file": "sprites/VOL-W01_01_high_volcanic_ridge_ne_sw.png",
+      "source_sha256": "545ea16ff1ddaff8b7c51fb0d62e33c1edbdc287fa6c80388c33fd0e0cbd81a4",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_02_high_volcanic_ridge_nw_se": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        327,
+        3,
+        324,
+        298
+      ],
+      "anchor": [
+        0.5,
+        0.8993288590604027
+      ],
+      "visible_height": 240,
+      "source_file": "sprites/VOL-W01_02_high_volcanic_ridge_nw_se.png",
+      "source_sha256": "7a90d8159f9c3e4d02bb5a8f3931c101a76d2223e0d01b975f213586e8c217ce",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_03_low_scoria_cliff": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        653,
+        55,
+        324,
+        194
+      ],
+      "anchor": [
+        0.5,
+        0.8969072164948454
+      ],
+      "visible_height": 156,
+      "source_file": "sprites/VOL-W01_03_low_scoria_cliff.png",
+      "source_sha256": "c2efa240843e01eee1165b1d343f1e618567b7fd34ad60b3ee9fbd99b7b1ed4e",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_04_stepped_basalt_cliff": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        981,
+        31,
+        320,
+        242
+      ],
+      "anchor": [
+        0.5,
+        0.8966942148760331
+      ],
+      "visible_height": 194,
+      "source_file": "sprites/VOL-W01_04_stepped_basalt_cliff.png",
+      "source_sha256": "140576652e7e6d14472ddc979c6dcdf7079d3b4b447eed47952b672da4d6fd40",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_05_outer_cliff_corner": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        11,
+        322,
+        303,
+        268
+      ],
+      "anchor": [
+        0.5,
+        0.8992537313432836
+      ],
+      "visible_height": 216,
+      "source_file": "sprites/VOL-W01_05_outer_cliff_corner.png",
+      "source_sha256": "4e95d0cd8bc8bbca892fc86146cf0a5bc3bd367aeecfdb30297b23f2680f33b5",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_06_inner_cliff_corner": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        334,
+        343,
+        309,
+        225
+      ],
+      "anchor": [
+        0.5,
+        0.8977777777777778
+      ],
+      "visible_height": 181,
+      "source_file": "sprites/VOL-W01_06_inner_cliff_corner.png",
+      "source_sha256": "e0d5f30c99bd5ddc52ecb9e73f319d8bff850250b0fd6a1a0360badf98ea70bc",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_07_fractured_ridge_end": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        657,
+        313,
+        316,
+        285
+      ],
+      "anchor": [
+        0.5,
+        0.8982456140350877
+      ],
+      "visible_height": 229,
+      "source_file": "sprites/VOL-W01_07_fractured_ridge_end.png",
+      "source_sha256": "41fe25b6dbe5f70c96d38e3a099a72a1f05ceddf172ed42cad70b82f4cc32fe3",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_08_cooled_lava_wall": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        989,
+        324,
+        304,
+        263
+      ],
+      "anchor": [
+        0.5,
+        0.8973384030418251
+      ],
+      "visible_height": 211,
+      "source_file": "sprites/VOL-W01_08_cooled_lava_wall.png",
+      "source_sha256": "d42d67556f3a14cb9d135861fa5dc4dda6f81b675f5a47f9aab86a59716ecf1e",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_09_black_crag_cluster": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        5,
+        618,
+        316,
+        284
+      ],
+      "anchor": [
+        0.5,
+        0.897887323943662
+      ],
+      "visible_height": 228,
+      "source_file": "sprites/VOL-W01_09_black_crag_cluster.png",
+      "source_sha256": "2348b7be537571462f7f7471b3a7b2df481d858fa37fab1a1401e8623f95a086",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_10_low_rock_terrace": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        329,
+        664,
+        320,
+        191
+      ],
+      "anchor": [
+        0.5,
+        0.8952879581151832
+      ],
+      "visible_height": 153,
+      "source_file": "sprites/VOL-W01_10_low_rock_terrace.png",
+      "source_sha256": "37b8449bd3d17c6613bcc8b66bae8bc126581240ce1fbd9341f08d5b891d2044",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_11_lava_cut_bank_ne_sw": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        657,
+        642,
+        315,
+        235
+      ],
+      "anchor": [
+        0.5,
+        0.8978723404255319
+      ],
+      "visible_height": 189,
+      "source_file": "sprites/VOL-W01_11_lava_cut_bank_ne_sw.png",
+      "source_sha256": "c8e8eadd654242e83937ceefdeaa3dbf48fe914b01dbd3bd24eb7d370b29ca6d",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_12_lava_cut_bank_nw_se": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        983,
+        640,
+        316,
+        240
+      ],
+      "anchor": [
+        0.5,
+        0.8958333333333334
+      ],
+      "visible_height": 192,
+      "source_file": "sprites/VOL-W01_12_lava_cut_bank_nw_se.png",
+      "source_sha256": "fca7d497f983da8ea4f3cecbd2ea5f7f93e24878450c07a1844a68de4650eb87",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_13_scoria_shelf": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        6,
+        949,
+        313,
+        230
+      ],
+      "anchor": [
+        0.5,
+        0.8956521739130435
+      ],
+      "visible_height": 184,
+      "source_file": "sprites/VOL-W01_13_scoria_shelf.png",
+      "source_sha256": "862518d29aa99c380f8a08b623ca8da658183b30a81a0db210003a328627da05",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_14_collapsed_ridge": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        326,
+        949,
+        325,
+        230
+      ],
+      "anchor": [
+        0.5,
+        0.8956521739130435
+      ],
+      "visible_height": 184,
+      "source_file": "sprites/VOL-W01_14_collapsed_ridge.png",
+      "source_sha256": "1e92af19f3c2e84848c9eaeb8631872be32a30133c7b5885015779e3119a3c65",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_15_scorched_rock_arch": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        653,
+        928,
+        324,
+        271
+      ],
+      "anchor": [
+        0.5,
+        0.8966789667896679
+      ],
+      "visible_height": 217,
+      "source_file": "sprites/VOL-W01_15_scorched_rock_arch.png",
+      "source_sha256": "a26aa9e48d231bf848416f265ed581718f9a69f498c02f3b85b91734b2652d90",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-W01_16_fumarole_rock_mound_without_smoke": {
+      "page": "r05_VOL-W01_RGBA",
+      "rect": [
+        978,
+        949,
+        326,
+        230
+      ],
+      "anchor": [
+        0.5,
+        0.8956521739130435
+      ],
+      "visible_height": 184,
+      "source_file": "sprites/VOL-W01_16_fumarole_rock_mound_without_smoke.png",
+      "source_sha256": "9897a19138c58e91d4bd8585aec7f06dd53c0ba03204d3f957933d07c5cfb8d4",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not verified"
+    },
+    "VOL-P01_01_scoria_pebble": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        45,
+        45,
+        124,
+        99
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "visible_height": 79,
+      "source_file": "sprites/VOL-P01_01_scoria_pebble.png",
+      "source_sha256": "3ad2dfe4f8a33df707e041447d07b7fc78b8fd001e4d7577b670a93c5a6754b5",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_02_black_lava_pebble": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        248,
+        34,
+        148,
+        121
+      ],
+      "anchor": [
+        0.5,
+        0.8925619834710744
+      ],
+      "visible_height": 97,
+      "source_file": "sprites/VOL-P01_02_black_lava_pebble.png",
+      "source_sha256": "606c716af9316c306cb018f36ee0665d16dc2506ba2f731fff7d7d8d0830f1e7",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_03_red_scoria_chip": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        460,
+        42,
+        155,
+        106
+      ],
+      "anchor": [
+        0.5,
+        0.8867924528301887
+      ],
+      "visible_height": 84,
+      "source_file": "sprites/VOL-P01_03_red_scoria_chip.png",
+      "source_sha256": "7bd94efe04554d29fd221a009934019c6e1dc2ea73e416586ebebdf327064ba0",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_04_cooled_lava_chunk": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        660,
+        21,
+        185,
+        147
+      ],
+      "anchor": [
+        0.5,
+        0.891156462585034
+      ],
+      "visible_height": 117,
+      "source_file": "sprites/VOL-P01_04_cooled_lava_chunk.png",
+      "source_sha256": "a684297cbd42d0c4c3d12a0db3109646e283e9f0883f89735d234afabb99a3c7",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_05_basalt_slab": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        876,
+        33,
+        183,
+        123
+      ],
+      "anchor": [
+        0.5,
+        0.8943089430894309
+      ],
+      "visible_height": 99,
+      "source_file": "sprites/VOL-P01_05_basalt_slab.png",
+      "source_sha256": "dc30f2ff6ae0d8f86324b91d0d50c6aacdf0378cb9aec4a67a53fa7194edf5f8",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_06_ash_coated_stone": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        1100,
+        33,
+        165,
+        124
+      ],
+      "anchor": [
+        0.5,
+        0.8951612903225806
+      ],
+      "visible_height": 100,
+      "source_file": "sprites/VOL-P01_06_ash_coated_stone.png",
+      "source_sha256": "62f88e0376243c3907f8c9196fe4e30e145eff1722548c60d063d844b74ebd2c",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_07_low_scoria_pile": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        2,
+        226,
+        210,
+        118
+      ],
+      "anchor": [
+        0.5,
+        0.8898305084745762
+      ],
+      "visible_height": 94,
+      "source_file": "sprites/VOL-P01_07_low_scoria_pile.png",
+      "source_sha256": "9e5f34e2b7adb4724da96ef395869cbfbeba8123852b090e56468f163630b5bb",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_08_paired_lava_rocks": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        225,
+        209,
+        195,
+        152
+      ],
+      "anchor": [
+        0.5,
+        0.8947368421052632
+      ],
+      "visible_height": 122,
+      "source_file": "sprites/VOL-P01_08_paired_lava_rocks.png",
+      "source_sha256": "a12b4f21441f073b6e638bb66f53adf3638d61f5da1ec1b42419bf3f5aeb48db",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_09_broken_basalt_columns": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        442,
+        197,
+        190,
+        175
+      ],
+      "anchor": [
+        0.5,
+        0.8971428571428571
+      ],
+      "visible_height": 141,
+      "source_file": "sprites/VOL-P01_09_broken_basalt_columns.png",
+      "source_sha256": "d68f7663f78ec8b52a3b3225ca22166b379638fe62f9fecdd53093b0bd93c14e",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_10_angular_boulder": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        658,
+        195,
+        189,
+        179
+      ],
+      "anchor": [
+        0.5,
+        0.8938547486033519
+      ],
+      "visible_height": 143,
+      "source_file": "sprites/VOL-P01_10_angular_boulder.png",
+      "source_sha256": "b227d27c3e7d8ae0fbec89eda8ebd1793a924fd28ac4925ca371ab3d468209d3",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_11_charred_rock_pile": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        862,
+        213,
+        210,
+        143
+      ],
+      "anchor": [
+        0.5,
+        0.8951048951048951
+      ],
+      "visible_height": 115,
+      "source_file": "sprites/VOL-P01_11_charred_rock_pile.png",
+      "source_sha256": "ae9df03638628bb5bf1e01b10e0a84a2c818ae7c28433c58fa9107d8838018dc",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_12_cracked_rock_foot": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        1076,
+        225,
+        213,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.8916666666666667
+      ],
+      "visible_height": 96,
+      "source_file": "sprites/VOL-P01_12_cracked_rock_foot.png",
+      "source_sha256": "2e5aac77350d9a97bce22ddde89b76694f44bed955801cd3e36b5409f7324e11",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_13_small_orange_mineral": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        51,
+        419,
+        113,
+        111
+      ],
+      "anchor": [
+        0.5,
+        0.8918918918918919
+      ],
+      "visible_height": 89,
+      "source_file": "sprites/VOL-P01_13_small_orange_mineral.png",
+      "source_sha256": "51c20603a60aca5d30fbb24d902db3390c363e7564227dfa4619e84015887f6e",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_14_dark_glass_shard": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        245,
+        396,
+        154,
+        158
+      ],
+      "anchor": [
+        0.5,
+        0.8924050632911392
+      ],
+      "visible_height": 126,
+      "source_file": "sprites/VOL-P01_14_dark_glass_shard.png",
+      "source_sha256": "86133d8232ee96a24945cb3e9b98f7327e05a8850df2c1b15549df5100f1ed4a",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_15_oxidized_ore": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        448,
+        403,
+        178,
+        144
+      ],
+      "anchor": [
+        0.5,
+        0.8958333333333334
+      ],
+      "visible_height": 116,
+      "source_file": "sprites/VOL-P01_15_oxidized_ore.png",
+      "source_sha256": "f0c1264ea8596dc60d84eb78f8e0def6254f2fd574c07271b2fcbfcfa374eef7",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_16_black_crystal": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        673,
+        390,
+        158,
+        170
+      ],
+      "anchor": [
+        0.5,
+        0.8941176470588236
+      ],
+      "visible_height": 136,
+      "source_file": "sprites/VOL-P01_16_black_crystal.png",
+      "source_sha256": "eb27ea45ae532934e5982aae362aa3b67ac7bdd718e015b1635bd3d215d30d7d",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_17_cooled_lava_bead": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        885,
+        409,
+        165,
+        131
+      ],
+      "anchor": [
+        0.5,
+        0.8931297709923665
+      ],
+      "visible_height": 105,
+      "source_file": "sprites/VOL-P01_17_cooled_lava_bead.png",
+      "source_sha256": "82a3c5537f53c5f9d76d58296a1bd738dc478ad0cc7426a168c96a2d01ff6fab",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_18_red_mineral_cluster": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        1093,
+        390,
+        178,
+        169
+      ],
+      "anchor": [
+        0.5,
+        0.893491124260355
+      ],
+      "visible_height": 135,
+      "source_file": "sprites/VOL-P01_18_red_mineral_cluster.png",
+      "source_sha256": "8952697f3958307072441b9c673d2f897fbb06b2015ff143c4526dd87f225023",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_19_charred_stump": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        5,
+        570,
+        205,
+        190
+      ],
+      "anchor": [
+        0.5,
+        0.8947368421052632
+      ],
+      "visible_height": 152,
+      "source_file": "sprites/VOL-P01_19_charred_stump.png",
+      "source_sha256": "d2d56158198f7ad192a28e59896865ba69e91878f071333890baceda74b366c1",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_20_short_burnt_branch": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        225,
+        594,
+        195,
+        142
+      ],
+      "anchor": [
+        0.5,
+        0.8943661971830986
+      ],
+      "visible_height": 114,
+      "source_file": "sprites/VOL-P01_20_short_burnt_branch.png",
+      "source_sha256": "cf82e5dc0f1ce595b17f92a4b2761079b7b5209178bfe28e371a3ed4671108a2",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_21_dry_thorn_tuft": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        440,
+        583,
+        195,
+        163
+      ],
+      "anchor": [
+        0.5,
+        0.8957055214723927
+      ],
+      "visible_height": 131,
+      "source_file": "sprites/VOL-P01_21_dry_thorn_tuft.png",
+      "source_sha256": "11e3d6f8e55d314e33d2f8329cbef47f9a3368e07b4ded26a92a924b4c383071",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_22_burnt_root_knot": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        647,
+        591,
+        210,
+        148
+      ],
+      "anchor": [
+        0.5,
+        0.8918918918918919
+      ],
+      "visible_height": 118,
+      "source_file": "sprites/VOL-P01_22_burnt_root_knot.png",
+      "source_sha256": "b43b23eb596cb4902c7b89d7e86da2d52b458a1267087e4cce9aa805a6f17244",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_23_blackened_scrub": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        867,
+        579,
+        200,
+        171
+      ],
+      "anchor": [
+        0.5,
+        0.8947368421052632
+      ],
+      "visible_height": 137,
+      "source_file": "sprites/VOL-P01_23_blackened_scrub.png",
+      "source_sha256": "47ba5379bcbed5db0413720f783c5ee8fecd04bcac45f27e81b578cdf1be2e98",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_24_ash_coated_root": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        1075,
+        594,
+        215,
+        142
+      ],
+      "anchor": [
+        0.5,
+        0.8943661971830986
+      ],
+      "visible_height": 114,
+      "source_file": "sprites/VOL-P01_24_ash_coated_root.png",
+      "source_sha256": "ffb638165e3bca27c3a24ef6ab9e1f8d7c26114c29dc14d1d40ce748bac937d3",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_25_ash_drift_decal": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        6,
+        790,
+        203,
+        129
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 103,
+      "source_file": "sprites/VOL-P01_25_ash_drift_decal.png",
+      "source_sha256": "5001919386e77acca038eb519e6e4c9b37ab5d7064456b5a9c526f0b859c2944",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_26_cinder_scatter_decal": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        224,
+        791,
+        196,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 102,
+      "source_file": "sprites/VOL-P01_26_cinder_scatter_decal.png",
+      "source_sha256": "2a17295a63b4a58a56ef997739ba426d3bbbd29acc9877cc559c9a2ccb928781",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_27_crack_decal": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        439,
+        789,
+        196,
+        131
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 105,
+      "source_file": "sprites/VOL-P01_27_crack_decal.png",
+      "source_sha256": "01fa155db483f386f09748bcf741bddd511d2c285a84dfe063074a84b5acf57c",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_28_red_fissure_decal": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        651,
+        777,
+        202,
+        155
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 125,
+      "source_file": "sprites/VOL-P01_28_red_fissure_decal.png",
+      "source_sha256": "0adbc2ebab1b211849b90e7458866d85a72534688ae01751207f10116db487f5",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_29_scorch_patch_decal": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        865,
+        796,
+        205,
+        118
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 94,
+      "source_file": "sprites/VOL-P01_29_scorch_patch_decal.png",
+      "source_sha256": "13c30c037ff45cbfb25a03c1038aac4adf3002d8b9b41bd0e4ee210dba040d44",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_30_cooled_lava_seam_decal": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        1080,
+        789,
+        204,
+        132
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visible_height": 106,
+      "source_file": "sprites/VOL-P01_30_cooled_lava_seam_decal.png",
+      "source_sha256": "967ba805c7e341a3281f2cbfeb41329db562fa8cf0284ab7d7e789f4e92e532b",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_31_short_fractured_column": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        20,
+        958,
+        174,
+        174
+      ],
+      "anchor": [
+        0.5,
+        0.896551724137931
+      ],
+      "visible_height": 140,
+      "source_file": "sprites/VOL-P01_31_short_fractured_column.png",
+      "source_sha256": "142d7832a5b01adcfd61471ba49cf88874b5da3d131c14bfcfde98fdad508757",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_32_vent_rim_rock": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        216,
+        981,
+        213,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.890625
+      ],
+      "visible_height": 102,
+      "source_file": "sprites/VOL-P01_32_vent_rim_rock.png",
+      "source_sha256": "6d75cbf3bfd99a27a28acf644e87e253f56434b5dc28dde35d4eb98a623af881",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_33_low_lava_edge_stone": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        432,
+        991,
+        211,
+        107
+      ],
+      "anchor": [
+        0.5,
+        0.8878504672897196
+      ],
+      "visible_height": 85,
+      "source_file": "sprites/VOL-P01_33_low_lava_edge_stone.png",
+      "source_sha256": "862564ff74296eafe9710a2d3d60c7e70e68af52250fe17dacb5affe02d7bac3",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_34_small_volcanic_ledge": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        645,
+        973,
+        214,
+        143
+      ],
+      "anchor": [
+        0.5,
+        0.8951048951048951
+      ],
+      "visible_height": 115,
+      "source_file": "sprites/VOL-P01_34_small_volcanic_ledge.png",
+      "source_sha256": "075357e902c4eb0389637e9b1cb7c34bf6f40945e1d61a96942eca0ff6bb2db2",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_35_broken_scorched_stele": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        869,
+        950,
+        196,
+        190
+      ],
+      "anchor": [
+        0.5,
+        0.8947368421052632
+      ],
+      "visible_height": 152,
+      "source_file": "sprites/VOL-P01_35_broken_scorched_stele.png",
+      "source_sha256": "05273bda83cd687af2544d9c002d02418116bcf5829623cc64b840ba44d6a4bb",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "VOL-P01_36_small_crater_rim": {
+      "page": "r05_VOL-P01_RGBA",
+      "rect": [
+        1075,
+        983,
+        215,
+        124
+      ],
+      "anchor": [
+        0.5,
+        0.8951612903225806
+      ],
+      "visible_height": 100,
+      "source_file": "sprites/VOL-P01_36_small_crater_rim.png",
+      "source_sha256": "1a1b1bd9e8b95513e44052ab3076bf31b40b7309fb39f8d578c97784bd98fafc",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R05-H01_01_towering_split_volcanic_caldera_rim": {
+      "page": "r05_R05-H01_RGBA",
+      "rect": [
+        6,
+        33,
+        654,
+        526
+      ],
+      "anchor": [
+        0.5,
+        0.9011406844106464
+      ],
+      "visible_height": 424,
+      "source_file": "sprites/R05-H01_01_towering_split_volcanic_caldera_rim.png",
+      "source_sha256": "d2cb835a60d12b276bc470f9c29cfec5df8d5e5fc1cb604b24a07fdf503a229b",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R05-H01_02_ancient_shrine_fused_into_cooled_lava_rock": {
+      "page": "r05_R05-H01_RGBA",
+      "rect": [
+        672,
+        0,
+        656,
+        592
+      ],
+      "anchor": [
+        0.5,
+        0.9003378378378378
+      ],
+      "visible_height": 476,
+      "source_file": "sprites/R05-H01_02_ancient_shrine_fused_into_cooled_lava_rock.png",
+      "source_sha256": "a039ce5dd56255b4a0360d973b7b1452ac59cea5b43256c5d486cb0b430613ae",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R05-H01_03_huge_red_scoria_arch": {
+      "page": "r05_R05-H01_RGBA",
+      "rect": [
+        0,
+        609,
+        667,
+        558
+      ],
+      "anchor": [
+        0.5,
+        0.9014336917562724
+      ],
+      "visible_height": 450,
+      "source_file": "sprites/R05-H01_03_huge_red_scoria_arch.png",
+      "source_sha256": "11e009443d326a486a250302e74386ef3e62921670f2c76e24afc261cd6caac1",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    },
+    "R05-H01_04_layered_volcanic_terrace_with_solidified_lava_channels": {
+      "page": "r05_R05-H01_RGBA",
+      "rect": [
+        670,
+        594,
+        660,
+        588
+      ],
+      "anchor": [
+        0.5,
+        0.9013605442176871
+      ],
+      "visible_height": 474,
+      "source_file": "sprites/R05-H01_04_layered_volcanic_terrace_with_solidified_lava_channels.png",
+      "source_sha256": "4b30692fb8bb7c00ddac324d1fc071559aa7b4d636798b3f5d1c799168ba9a10",
+      "anchor_status": "provisional center for decal / bottom-center for grounded objects",
+      "socket_status": "not applicable"
+    }
+  },
+  "natural_ground": {
+    "file": "R05_six_ground.webp",
+    "sha256": "f4d4e827b310f78ac3e1fd3d8dbafdc4bd9f2f16126b053c5f252f98b8d668f0",
+    "size": [
+      3072,
+      3072
+    ],
+    "origin": [
+      -16.5,
+      -16.5
+    ],
+    "extent": [
+      224,
+      224
+    ],
+    "source": "Batch02 periodic / Batch03 macro originals and canonical visual route/camp/hazard masks"
+  },
+  "placements": [
+    [
+      "R05-H01_02_ancient_shrine_fused_into_cooled_lava_rock",
+      43,
+      43,
+      410
+    ],
+    [
+      "R05-H01_04_layered_volcanic_terrace_with_solidified_lava_channels",
+      162,
+      136,
+      295
+    ],
+    [
+      "R05-H01_03_huge_red_scoria_arch",
+      155,
+      18,
+      340
+    ],
+    [
+      "VOL-W01_10_low_rock_terrace",
+      33,
+      46,
+      150
+    ],
+    [
+      "VOL-W01_13_scoria_shelf",
+      51,
+      39,
+      135
+    ],
+    [
+      "VOL-W01_11_lava_cut_bank_ne_sw",
+      182,
+      82,
+      146
+    ],
+    [
+      "VOL-W01_12_lava_cut_bank_nw_se",
+      184,
+      127,
+      155
+    ],
+    [
+      "VOL-W01_16_fumarole_rock_mound_without_smoke",
+      172,
+      148,
+      105
+    ],
+    [
+      "VOL-W01_03_low_scoria_cliff",
+      10,
+      148,
+      140
+    ],
+    [
+      "VOL-W01_10_low_rock_terrace",
+      50,
+      183,
+      120
+    ],
+    [
+      "VOL-W01_13_scoria_shelf",
+      126,
+      11,
+      145
+    ],
+    [
+      "VOL-P01_19_charred_stump",
+      18,
+      11,
+      45
+    ],
+    [
+      "VOL-P01_20_short_burnt_branch",
+      9,
+      15,
+      58
+    ],
+    [
+      "VOL-P01_21_dry_thorn_tuft",
+      16,
+      7,
+      71
+    ],
+    [
+      "VOL-P01_22_burnt_root_knot",
+      21,
+      10,
+      47
+    ],
+    [
+      "VOL-P01_22_burnt_root_knot",
+      49,
+      47,
+      56
+    ],
+    [
+      "VOL-P01_23_blackened_scrub",
+      38,
+      49,
+      69
+    ],
+    [
+      "VOL-P01_24_ash_coated_root",
+      47,
+      35,
+      45
+    ],
+    [
+      "VOL-P01_13_small_orange_mineral",
+      52,
+      44,
+      58
+    ],
+    [
+      "VOL-P01_13_small_orange_mineral",
+      68,
+      13,
+      67
+    ],
+    [
+      "VOL-P01_15_oxidized_ore",
+      59,
+      11,
+      80
+    ],
+    [
+      "VOL-P01_17_cooled_lava_bead",
+      66,
+      5,
+      56
+    ],
+    [
+      "VOL-P01_18_red_mineral_cluster",
+      71,
+      8,
+      69
+    ],
+    [
+      "VOL-P01_18_red_mineral_cluster",
+      123,
+      15,
+      78
+    ],
+    [
+      "VOL-P01_32_vent_rim_rock",
+      116,
+      15,
+      54
+    ],
+    [
+      "VOL-P01_33_low_lava_edge_stone",
+      123,
+      7,
+      67
+    ],
+    [
+      "VOL-P01_34_small_volcanic_ledge",
+      130,
+      10,
+      80
+    ],
+    [
+      "VOL-P01_34_small_volcanic_ledge",
+      151,
+      24,
+      52
+    ],
+    [
+      "VOL-P01_35_broken_scorched_stele",
+      148,
+      18,
+      65
+    ],
+    [
+      "VOL-P01_07_low_scoria_pile",
+      151,
+      12,
+      78
+    ],
+    [
+      "VOL-P01_06_ash_coated_stone",
+      160,
+      13,
+      54
+    ],
+    [
+      "VOL-P01_06_ash_coated_stone",
+      184,
+      47,
+      63
+    ],
+    [
+      "VOL-P01_19_charred_stump",
+      175,
+      47,
+      76
+    ],
+    [
+      "VOL-P01_20_short_burnt_branch",
+      182,
+      39,
+      52
+    ],
+    [
+      "VOL-P01_21_dry_thorn_tuft",
+      187,
+      42,
+      65
+    ],
+    [
+      "VOL-P01_21_dry_thorn_tuft",
+      177,
+      107,
+      74
+    ],
+    [
+      "VOL-P01_22_burnt_root_knot",
+      168,
+      107,
+      50
+    ],
+    [
+      "VOL-P01_23_blackened_scrub",
+      177,
+      85,
+      63
+    ],
+    [
+      "VOL-P01_24_ash_coated_root",
+      175,
+      153,
+      48
+    ],
+    [
+      "VOL-P01_13_small_orange_mineral",
+      168,
+      147,
+      61
+    ],
+    [
+      "VOL-P01_15_oxidized_ore",
+      173,
+      133,
+      74
+    ],
+    [
+      "VOL-P01_17_cooled_lava_bead",
+      158,
+      154,
+      59
+    ],
+    [
+      "VOL-P01_18_red_mineral_cluster",
+      151,
+      154,
+      72
+    ],
+    [
+      "VOL-P01_32_vent_rim_rock",
+      156,
+      146,
+      48
+    ],
+    [
+      "VOL-P01_33_low_lava_edge_stone",
+      161,
+      149,
+      61
+    ],
+    [
+      "VOL-P01_33_low_lava_edge_stone",
+      19,
+      149,
+      70
+    ],
+    [
+      "VOL-P01_34_small_volcanic_ledge",
+      14,
+      149,
+      46
+    ],
+    [
+      "VOL-P01_35_broken_scorched_stele",
+      17,
+      141,
+      59
+    ],
+    [
+      "VOL-P01_07_low_scoria_pile",
+      22,
+      144,
+      72
+    ],
+    [
+      "VOL-P01_07_low_scoria_pile",
+      54,
+      184,
+      81
+    ],
+    [
+      "VOL-P01_06_ash_coated_stone",
+      43,
+      184,
+      57
+    ],
+    [
+      "VOL-P01_19_charred_stump",
+      48,
+      178,
+      70
+    ],
+    [
+      "VOL-P01_20_short_burnt_branch",
+      55,
+      181,
+      46
+    ],
+    [
+      "VOL-P01_20_short_burnt_branch",
+      123,
+      183,
+      55
+    ],
+    [
+      "VOL-P01_21_dry_thorn_tuft",
+      114,
+      183,
+      68
+    ],
+    [
+      "VOL-P01_22_burnt_root_knot",
+      121,
+      175,
+      81
+    ],
+    [
+      "VOL-P01_23_blackened_scrub",
+      124,
+      178,
+      57
+    ]
+  ],
+  "status": "SOURCE_ASSEMBLED_NATIVE_PENDING",
+  "notes": "No collision or gameplay. Sparse distinctive art; exact atlas pixels. Pivots provisional pending native. No module sockets claimed."
+}
