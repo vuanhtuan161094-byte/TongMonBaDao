@@ -51,15 +51,17 @@ for o in rocks:
     if i not in keep:o.hide_render=True
     else:o.scale*=.67 if i<15 else .83
 # Import only verified existing PXT07 bamboo collections, not the studio floor.
-names=["AG03_BAMBOO_FULL","AG03_BAMBOO_YOUNG","AG03_BAMBOO_LEAN"]
+names=("AG03_BAMBOO_FULL","AG03_BAMBOO_YOUNG","AG03_BAMBOO_LEAN")
 with bpy.data.libraries.load(str(ag/"studio.blend"),link=False) as (available,loaded):
     assert all(n in available.collections for n in names)
-    loaded.collections=names
+    # Blender replaces requested list entries with datablocks on library exit.
+    loaded.collections=list(names)
 rng=random.Random(19012026);groups=[[],[],[]]
 for i,(u,v,height) in enumerate(groves):
     groups[[0,1,2,0,2,1,0,2,1,0,1,2,0,1,2,0,1][i]].append((xyz(u,v),height,rng.uniform(-.55,.55)))
 receipts=[]
 for name,col,items in zip(names,loaded.collections,groups):
+    assert isinstance(name,str) and col is not None,(name,col)
     meta=next(x for x in asset["assets"] if x["collection"]==name)
     origin=Vector(meta["origin"]);col.instance_offset=origin
     # Imported collection remains unlinked from scene; only GN instances draw it.
