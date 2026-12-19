@@ -1,5 +1,7 @@
 # Tông Môn Bá Đạo · 12 kho kỹ năng
 
+**[TSS11 · 156 nội tại theo 12 mục](mastery/README.md)** · [Thử riêng 299 tổ hợp](mastery/lab.md). Giữ thẻ đã chọn. Mô phỏng trận đầy đủ còn mở.
+
 **[TSS10 · Rà lại 348 kỹ năng](rebuild/README.md)** · [Mô phỏng có đối chứng](rebuild/thu.md). Thiết kế chờ duyệt.
 
 **[TSS09 · Rà từng kỹ năng](refine/README.md)** · [Đối kháng, đội và Boss](refine/can-bang.md) · [Sáu nội tại](refine/sau-ca.md). Đủ 348 thẻ, chờ duyệt thiết kế. Cân bằng còn mở.

@@ -364,7 +364,9 @@
         "docs/design/skill_studio/research/tss/myth/README.md",
         "docs/design/skill_studio/research/tss/practical/README.md",
         "docs/design/skill_studio/research/tss/refine/README.md",
-        "docs/design/skill_studio/research/tss/rebuild/README.md"
+        "docs/design/skill_studio/research/tss/rebuild/README.md",
+        "docs/design/skill_studio/research/tss/mastery/README.md",
+        "docs/design/skill_studio/research/tss/mastery/lab.md"
       ],
       "depends": [
         "disciples",
@@ -415,7 +417,9 @@
         "docs/design/skill_studio/research/tss/myth/README.md",
         "docs/design/skill_studio/research/tss/practical/README.md",
         "docs/design/skill_studio/research/tss/refine/README.md",
-        "docs/design/skill_studio/research/tss/rebuild/README.md"
+        "docs/design/skill_studio/research/tss/rebuild/README.md",
+        "docs/design/skill_studio/research/tss/mastery/README.md",
+        "docs/design/skill_studio/research/tss/mastery/lab.md"
       ],
       "depends": [
         "disciples",
