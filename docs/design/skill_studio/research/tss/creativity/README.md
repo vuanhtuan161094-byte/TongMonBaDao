@@ -71,3 +71,5 @@ SSC07 §14 — P12 creative comparison A through-line vs B remote cutting arc; c
 SSC07 §15: P12 A owner-selected concept; PvE-first review lens for subsequent skills. Exact numbers and dependent interfaces OPEN.
 
 SSC07 §16 F01 PvE-first Khai Giáp Phá Giới candidate, Dẫn Kiếm/Hồi Thủy companion choices and arithmetic; owner review OPEN.
+
+SSC07 §17 — F01 Kiếm Ngân Hợp Giới vs Kiếm Ấn Hợp Trảm; PvE creative review OPEN.
