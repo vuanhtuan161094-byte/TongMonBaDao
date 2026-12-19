@@ -26,6 +26,9 @@ var _skin_frame: AtlasTexture
 var observed_receipts := 0
 var revealed_rows := 0
 var last_receipt := ""
+var last_queued_receipts: Array[String] = []
+var last_revealed_receipts: Array[String] = []
+var queued_rows := 0
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -95,14 +98,14 @@ func observe(encounter: String, ledger: Dictionary, state: SimulationState) -> v
             var count := maxi(0,int(items[item]))
             var personal_count := clampi(int(personal.get(str(item),0)),0,count)
             if count > personal_count:
-                _aggregate(batch,str(item),count-personal_count,"Kho Tông Môn","")
+                _aggregate(batch,str(item),count-personal_count,"Kho Tông Môn","",kill_id)
             if personal_count > 0:
                 var actor_id := str(receipt.get("killer_actor_id",""))
                 var actor: DiscipleState = state.disciples.get(StringName(actor_id))
                 if actor != null:
-                    _aggregate(batch,str(item),personal_count,actor.display_name,actor_id)
+                    _aggregate(batch,str(item),personal_count,actor.display_name,actor_id,kill_id)
                 else:
-                    _aggregate(batch,str(item),personal_count,"Tài sản cá nhân",actor_id)
+                    _aggregate(batch,str(item),personal_count,"Tài sản cá nhân",actor_id,kill_id)
         # Earned gear ID is exact; do not use catalogue rows or generate item names.
         for item_id in receipt.get("equipment_ids",[]):
             var item: Dictionary = state.sect.equipment_items.get(str(item_id),{})
@@ -117,7 +120,7 @@ func observe(encounter: String, ledger: Dictionary, state: SimulationState) -> v
                 continue
             var quality_name := EquipmentSystem.new().quality_name(StringName(quality_id))
             var entry := {"name":name_text,"qty":1,"destination":"Kho Tông Môn · "+quality_name,
-                "rank":rank,"icon":SKIN.texture("resources/sword") if str(item.get("slot",""))=="weapon" else SKIN.texture("resources/cargo")}
+                "rank":rank,"icon":SKIN.texture("resources/sword") if str(item.get("slot",""))=="weapon" else SKIN.texture("resources/cargo"),"receipts":[kill_id]}
             batch["gear:"+str(item_id)] = entry
     # Only observed rows in this refresh are merged by item AND actual owner.
     # Ledger is latest-per-slot, not chronological history: no fabricated order.
@@ -126,23 +129,27 @@ func observe(encounter: String, ledger: Dictionary, state: SimulationState) -> v
             _overflow += 1
             continue
         _pending.append(entry)
+        queued_rows += 1
+        last_queued_receipts.assign(entry.get("receipts",[]))
     if not _pending.is_empty() or not _rows.is_empty():
         set_process(true)
         queue_redraw()
 
-func _aggregate(batch: Dictionary, item: String, count: int, destination: String, owner: String) -> void:
+func _aggregate(batch: Dictionary, item: String, count: int, destination: String, owner: String, kill_id: String) -> void:
     if count <= 0:
         return
     var key := "material:"+item+":"+owner
     if batch.has(key):
         batch[key]["qty"] = int(batch[key]["qty"])+count
+        if not batch[key]["receipts"].has(kill_id):
+            batch[key]["receipts"].append(kill_id)
         return
     var icon: Texture2D = SKIN.item(StringName(item))
     if icon == null:
         # Honest generic category artwork, not a falsely mapped item portrait.
         icon = SKIN.texture("resources/cargo")
     batch[key] = {"name":ResourceRegistry.new().display_name(StringName(item)),
-        "qty":count,"destination":destination,"rank":0,"icon":icon}
+        "qty":count,"destination":destination,"rank":0,"icon":icon,"receipts":[kill_id]}
 
 func _process(delta: float) -> void:
     if not is_visible_in_tree():
@@ -165,6 +172,7 @@ func _process(delta: float) -> void:
         entry["y"] = 24.0+float(_rows.size())*ROW_HEIGHT
         _rows.append(entry)
         revealed_rows += 1
+        last_revealed_receipts.assign(entry.get("receipts",[]))
         _delay = STAGGER
     # Old rows settle vertically instead of jumping when a predecessor expires.
     var animate := QUALITY.effects_enabled and not QUALITY.reduced_motion
@@ -196,7 +204,7 @@ func _draw() -> void:
         var age := float(row["age"])
         var rank := int(row["rank"])
         var rare := rank >= 3
-        var color := GEAR_COLORS[rank-1] if rank > 0 else Color("e9eddd")
+        var color: Color = GEAR_COLORS[rank-1] if rank > 0 else Color("e9eddd")
         var enter := clampf(age/0.22,0.0,1.0)
         var fade := clampf((HOLD-age)/0.22,0.0,1.0)
         var opacity := minf(1.0,enter*3.0)*fade if animated else 1.0
