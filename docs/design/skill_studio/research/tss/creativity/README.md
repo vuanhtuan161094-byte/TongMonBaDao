@@ -65,3 +65,5 @@ SSC07 §8: [P04 preview preserving Thủy Kiếm Phân Lưu](SSC07.md#8-p04-conc
 SSC07 §§10–11: P04 A concept selected; F07 Hỏa Dực Khai Phong candidate visual review OPEN. No numeric lock.
 
 SSC07 §§12–13: F07 A concept selected, P12 physical sword continuity candidate OPEN, no numeric lock.
+
+SSC07 §14 — P12 creative comparison A through-line vs B remote cutting arc; current research, owner review OPEN.
