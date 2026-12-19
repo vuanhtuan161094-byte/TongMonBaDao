@@ -2821,6 +2821,31 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     manifest.close()
     return true
 
+# Actual native framebuffer sequence for the IR02 opening / source-card
+# response. No fake production or manual receipt trigger. Existing audit only;
+# measured frame times allow an honest offline movie of the actual motion.
+func _ir02_capture_open_motion(out: String, route: String) -> bool:
+    var frames: Array[Dictionary] = []
+    var started := Time.get_ticks_msec()
+    for index in range(12):
+        if index > 0:
+            await create_timer(0.055).timeout
+        await RenderingServer.frame_post_draw
+        var raster := root.get_texture().get_image()
+        if raster == null or raster.is_empty() or raster.get_size() != Vector2i(1280,720):
+            return _fail("IR02 native motion framebuffer missing: "+route)
+        var filename := "ir02_%s_motion_%02d.png" % [route,index]
+        var measured := Time.get_ticks_msec()-started
+        if raster.save_png(out.path_join(filename)) != OK:
+            return _fail("IR02 native motion frame save failed: "+filename)
+        frames.append({"file":filename,"elapsed_msec":measured})
+    var manifest := FileAccess.open(out.path_join("ir02_"+route+"_motion.json"),FileAccess.WRITE)
+    if manifest == null:
+        return _fail("IR02 native motion manifest unavailable: "+route)
+    manifest.store_string(JSON.stringify({"route":route,"event":"actual facility open","viewport":[1280,720],"frames":frames,"settlement_tested":false,"fixture":"isolated native starter"}, "\t"))
+    manifest.close()
+    return true
+
 func _capture_all_facilities(out: String) -> bool:
     var destinations := [
         [SectMapPresentation.DEST_MINE,"mine"],
@@ -2836,6 +2861,9 @@ func _capture_all_facilities(out: String) -> bool:
     ]
     for item in destinations:
         screen.call("_open_player_building",StringName(item[0]))
+        if str(item[1]) in ["mine","forest"] and OS.get_environment("TMB_UI_AUDIT") == "1":
+            if not await _ir02_capture_open_motion(out,str(item[1])):
+                return false
         for _i in range(3):
             await process_frame
         var panel := screen.find_child("BuildingOperationPanel",true,false) as Control
