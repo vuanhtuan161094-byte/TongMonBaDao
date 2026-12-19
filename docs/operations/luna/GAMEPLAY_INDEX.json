@@ -844,6 +844,23 @@
     "absolute_chars": 16000,
     "rules": [
       {
+        "domain": "sect_map",
+        "skill": "tmb-blender-world-art",
+        "terms": [
+          "blender map",
+          "map blender",
+          "blender landscape",
+          "blender terrain",
+          "blender canh quan",
+          "blender dia hinh",
+          "blender procedural world factory",
+          "geometry nodes terrain",
+          "blender world art",
+          "blender environment"
+        ],
+        "priority": 85
+      },
+      {
         "domain": "vfx",
         "skill": "tmb-vfx-art-director",
         "terms": [

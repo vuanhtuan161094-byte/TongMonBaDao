@@ -31,3 +31,6 @@ Use existing sect_map coordinator and this specialist, read current Golden Map H
 
 ## Ground material factory / R01
 After CI588 visual REWORK, freeze props; reuse PXT08 registry and hashes, region raster bake on isolated capture only. Route masks from canonical presentation trails, no physical changes. Review before/after same camera; no production cache claim or rollout. Existing Handbook holds method and limits.
+
+## Blender environment learning route — BWF01 (19/12/2026)
+For explicitly Blender map/landscape/terrain or Blender Procedural World Factory tasks, use existing sect_map route with [tmb-blender-world-art](../tmb-blender-world-art/SKILL.md) as specialist. Ordinary 2D map work still routes here. No map replacement by learning alone; no new Factory, runtime or workflow.
