@@ -2,6 +2,10 @@
 
 Mốc 1739cb6f trên PR72. Phạm vi thiết kế Q05, không kích hoạt gameplay, Save hay chỉnh kinh tế. Phục hồi bằng cách bỏ lớp đề xuất này và hoàn nguyên riêng thay đổi định tuyến.
 
+[Thành thạo và chuyên tinh](tien-cap.md) · [Mô phỏng](thu.md) · [390 mã và nơi dùng](r19.csv)
+
+348 dòng, 61 mẫu K khác nhau được dẫn trực tiếp. Dòng trống ở cột links là tài liệu dự trữ. Tên cũ giữ để tra mã. Khi P đã đổi chức năng, ưu tiên nội dung mới để thử, chưa đổi tên chính thức.
+
 ## Thứ tự đọc
 
 1. Đọc [quyết định](../../../../decisions/README.md) và [CF02 §12](../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md). FD01–08 B được chọn sau reset. C01–06, CF01 và CSD01–03 dùng đối chiếu lịch sử. Không phục hồi giới hạn cũ.
