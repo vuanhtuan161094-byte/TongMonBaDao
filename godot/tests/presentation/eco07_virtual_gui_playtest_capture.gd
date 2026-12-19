@@ -435,11 +435,20 @@ func _fg_profile_bounds(panel: Control) -> bool:
         var capability := profession.find_child("IR01CapabilityDetail",true,false) as PanelContainer
         if capability == null or not capability.is_visible_in_tree():
             return _fail("IR01 capability detail missing")
+        var rail := profession.get_node_or_null("IR01FixedRoleRail") as Control
+        var techniques := profession.find_child("IR01FixedNodeRail",true,false) as Control
+        var reading_scroll := profession.find_child("IR01DetailScroll",true,false) as ScrollContainer
+        if rail == null or techniques == null or reading_scroll == null or scroll.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+            return _fail("IR01 fixed rails or independent detail scroll missing")
+        var view_bounds := scroll.get_global_rect().grow(1.0)
+        for region in [rail,techniques,capability]:
+            if not view_bounds.encloses(region.get_global_rect()):
+                return _fail("IR01 fixed region clipped: "+str(region.name))
         var role_ids: Array[String] = ["mining","forestry","herbalism","alchemy","forging","logistics","talisman","formation"]
         for role_id in role_ids:
             var selector := profession.find_child("IR01Role_"+role_id,true,false) as Button
-            if selector == null or not selector.is_visible_in_tree():
-                return _fail("IR01 actual profession selector missing: "+role_id)
+            if selector == null or not selector.is_visible_in_tree() or selector.icon == null:
+                return _fail("IR01 actual profession selector or raster icon missing: "+role_id)
     else:
         var reading := scroll.get_node_or_null("FG09ProfileReading") as VBoxContainer
         var summary := scroll.find_child("FG09ProfileSummary",true,false) as Control
@@ -2702,10 +2711,13 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
         return _fail("IR01 reference detail unavailable")
     held_node.pressed.emit()
     await process_frame
-    var detail_scroll := screen.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
+    var detail_scroll := screen.find_child("IR01DetailScroll",true,false) as ScrollContainer
     if detail_scroll == null:
-        return _fail("IR01 detail scroll unavailable")
+        return _fail("IR01 independent detail scroll unavailable")
+    # The selected title and status remain pinned while the explanation scrolls.
     detail_scroll.scroll_vertical = int(detail_scroll.get_v_scroll_bar().max_value)
+    await process_frame
+    detail_scroll.scroll_vertical = 0
     await process_frame
     if not await _capture(out.path_join("ir01_merchant_hold_detail_1280x720.png")):
         return false
