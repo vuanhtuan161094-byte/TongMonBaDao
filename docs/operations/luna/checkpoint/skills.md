@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §15 P12 A OWNER_SELECTED concept — Thiên Kiếm Du Hành.** One primary sword, T through-target and harmless recall, S retained endpoint and lawful reduced line secondary. Exact budgets/timing/geometry/P14/F29 and dependent rights OPEN. Owner explicitly requires PvE-first skill review: solo/open-world, six-disciple auto parties, mobs/pack/Boss, real AI/uptime/visual readability; no MOBA/PvP micro copied. E/P04/F07/P07 preserved. Next recommended F01 with Dẫn Kiếm/Hồi Thủy review. No gameplay/Save/CI/main; fee PARKED.
+
 **SSC07 §14 P12 creativity review OPEN:** A Thiên Kiếm Du Hành (actual through-target endpoint, S persistent sword and reduced lawful line secondary), B Lăng Không Ngự Trảm (harmless flank positioning then local arc), C retain §13. Actual source/leash/readiness, P14/F29 and F07 overlap remain OPEN; E/P04/F07/P07 preserved. Current cross-game references + illustrative geometry, no runtime, numeric lock, code/Save/CI/main. Next owner visual concept vote.
 
 **SSC07 §12 F07 A OWNER_SELECTED concept:** Hỏa Dực, E/P04/P07 preserved, Liệt Diễm/Chân Hỏa retained for later coefficient vote. **§13 P12 A concept OPEN:** T physical primary blade harmless recall, S retains actual remote blade position and next command; owner 4/6 reach direction, real readiness/leash, no extra E/C, P04/F07/P07 preserved, P14/F29 interfaces HOLD. Numerical/companion decisions OPEN; moving preview only, no runtime/gameplay/Save/CI/main. Fee PARKED.

@@ -67,3 +67,5 @@ SSC07 §§10–11: P04 A concept selected; F07 Hỏa Dực Khai Phong candidate 
 SSC07 §§12–13: F07 A concept selected, P12 physical sword continuity candidate OPEN, no numeric lock.
 
 SSC07 §14 — P12 creative comparison A through-line vs B remote cutting arc; current research, owner review OPEN.
+
+SSC07 §15: P12 A owner-selected concept; PvE-first review lens for subsequent skills. Exact numbers and dependent interfaces OPEN.
