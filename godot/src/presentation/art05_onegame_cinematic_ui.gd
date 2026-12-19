@@ -3224,6 +3224,26 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     _fg09_profile_finish(panel,tab_name,state.disciples[disciple_id] as DiscipleState)
     if tab_name == "Trang bị":
         FG10_GOLDEN.apply_profile(panel,portrait,_disciple_profile_tab_label(tab_name))
+    # IR01 native CI 50475211069: ART05's school/effects controls covered
+    # the inherited profession entry. Allocate its own real click target.
+    var profession_entry := panel.get_node_or_null("IR01ProfessionOpen") as Button
+    if profession_entry != null and school_button != null:
+        profession_entry.position = Vector2(414,12)
+        profession_entry.size = Vector2(132,44)
+        profession_entry.clip_text = true
+        school_button.position = Vector2(554,12)
+        school_button.size = Vector2(183,44)
+        school_button.clip_text = true
+        school_button.add_theme_font_size_override("font_size",12)
+        _fg05_raster_button(profession_entry,"resources/manual",18)
+        profession_entry.add_theme_font_size_override("font_size",13)
+        var profession_active := tab_name == "Bách Nghệ"
+        profession_entry.add_theme_stylebox_override("normal",_art05_style(FG_GOLD if profession_active else FG_JADE,FG_GOLD,1,8))
+        profession_entry.add_theme_stylebox_override("hover",_art05_style(Color("416757"),FG_GOLD,1,8))
+        profession_entry.add_theme_stylebox_override("pressed",_art05_style(Color("294a3d"),FG_GOLD,1,8))
+        profession_entry.add_theme_color_override("font_color",FG_DEEP if profession_active else FG_WHITE)
+        profession_entry.add_theme_color_override("font_hover_color",FG_WHITE)
+        profession_entry.add_theme_color_override("font_pressed_color",FG_WHITE)
     _art05_reveal_popup(panel)
 
 func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_origin: bool = false, feedback_message: String = "") -> void:
