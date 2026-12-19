@@ -1,0 +1,33 @@
+# SSC01 — TOTAL SWORD SKILL CREATIVITY & SIGNATURE DESIGN
+
+2026-12-19 ICT. Inherits 30a6d38e, actual pinned a7b3457ee137d9e5001eaa9056b0a80438443572. PR72 draft, Q05 docs/research only. New request pauses aggregate tuning and simulations, no claim previous TSS12 integration is complete. 29/29 family audit, 12 exact selected preserved, 17 candidate alternatives (8 F + 9 P including P12 direction-only). No new skill ID/branch system. All B OPEN, none approved. No gameplay, assets, Save, economy/progression/+25, CHG01, VFX/native/PvE HOLD changes, no merge/Cloud. CF02 post-reset authority unchanged.
+
+[Source authority](../../sword/README.md) · [TSS01–12 index](../README.md) · [TSS12](../synergy/README.md) · [CF02](../../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md) · [BC01](../../SWORD_BALANCED_CINEMATIC_MASTER_BC01.md).
+
+- [Research references and K mapping](references.md)
+- [12 selected — preserve exact cards, art/readability review](selected.md)
+- [8 active candidates — old vs B, RNG, evolution, interactions, VFX](active.md)
+- [9 passive candidates — old vs B, RNG, evolution, interactions, VFX](passive.md)
+- [Event contract and decision ballots](gates.md)
+
+Primary direction: signature moves change shape/behavior; no coefficient inflation, no random acquisition. Art review only, no produced clips. Source limitations: indexed 390 mechanisms, mapped direct references; not full reread all 390 research documents nor watched all game footage. New research verified official/historical descriptions and some third-party guides; R09 full rendered detail incomplete. No final score or claims of commercial visual quality. Numeric odds and budgets subject to exact review. Staging at design level; owner selects before simulation resumes.
+
+Source manifest (pinned reads):
+- `docs/design/skill_studio/research/tss/review/kiem.md` `a8ff15e752ea0f6d0cbc16242145277c54210cbb`
+- `docs/design/skill_studio/research/tss/mastery/kiem.md` `69101b236dc512bf6960a170bdfdac416016de90`
+- `docs/design/skill_studio/research/tss/rebuild/r19.csv` `6f01d5c50196270846460a804e8c91435aa59102`
+- `docs/design/skill_studio/research/tss/rebuild/kiem.md` `29da7829038c3b4565ab54a467daa073688b19b4`
+- `docs/design/skill_studio/research/sword/README.md` `33ad896b600f0fc889f2d5f13996144e5508501a`
+- `docs/design/skill_studio/research/tss/README.md` `e02f02133b532298f66393b5500d9f558fa8b9a8`
+- `docs/design/TMB_COMBAT_FOUNDATION_DESIGN_CF02.md` `e010eaacfb289d51102816b963df67d983bef23e`
+- `docs/operations/luna/checkpoint/skills.md` `3fc242d7270e771824513db1cdd315c3afbfb845`
+- `docs/operations/luna/GAMEPLAY_INDEX.json` `6b6a164a2cc9df04eed282d9f4859b0c4f3a7f48`
+- `tools/luna/tmb_skill_router.cjs` `43761898ff5c349a792c37e091891d26eb1e39ea`
+- `CURRENT_CHECKPOINT.md` `d1493dd60ee99cfe6a8e06347ea4f915b6802cbf`
+- `.agents/skills/tmb-project-director/SKILL.md` `280758cbf6c5cd9b409a1da17bbe08195262139d`
+- `.agents/skills/tmb-gameplay-closure/SKILL.md` `6a4bf054555b12610f02db73b5c5336c2b04fc99`
+- `docs/design/skill_studio/research/tss/synergy/README.md` `26e4442f8ede44d963e45d8be21612034a254b60`
+- `docs/design/skill_studio/research/SWORD_BALANCED_CINEMATIC_MASTER_BC01.md` `83faf941f20ffb8fba5bbeea3bf7740c4a72339e`
+
+## Harness receipt
+Used pinned project-director/gameplay-closure skill instructions and existing pure router functions; core selfTest 52/15; skills/combat recovery 5940/5735 chars, both include SSC01 pointer. Connector-only, not full Node checkout or CI. No algorithm change.
