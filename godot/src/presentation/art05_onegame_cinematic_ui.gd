@@ -2273,11 +2273,16 @@ func _facility_dashboard_refresh() -> void:
             var feedback_card := _facility_dash_card(column)
             var frame: PanelContainer = feedback_card.get_parent() as PanelContainer
             frame.name = "ProductionReceiptFeedback"
-            frame.tooltip_text = str(event.get("detail",""))
+            var receipt_text := str(event.get("detail",event.get("text","")))
+            if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
+                # The existing production delta is the cumulative legacy lot
+                # projection, not a per-resource exact V3 settlement.
+                receipt_text = "+%d lô báo cáo đã nhập kho (tổng)" % int(event.get("amount",0))
+            frame.tooltip_text = receipt_text
             var row := HBoxContainer.new()
             feedback_card.add_child(row)
             _facility04_picture(row,SectProductionWorksiteCue.receipt_texture(event),Vector2(28,28))
-            var message := _facility_dash_label(row,str(event.get("detail",event.get("text",""))),13,Color("235b4d"))
+            var message := _facility_dash_label(row,receipt_text,13,Color("235b4d"))
             message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             message.clip_text = true
             message.tooltip_text = frame.tooltip_text
@@ -2526,16 +2531,25 @@ func _ir02_source_motion(column: Control, site: BuildingState, resource: StringN
     var key := "%s|%s|%s" % [state.get_instance_id(),site.id,resource]
     var old := str(building_operation_panel.get_meta("ir02_selection_key",""))
     building_operation_panel.set_meta("ir02_selection_key",key)
-    if old == key or not VIS_QUALITY.effects_enabled:
+    if not VIS_QUALITY.effects_enabled:
+        return
+    var now := Time.get_ticks_msec()
+    if old != key:
+        building_operation_panel.set_meta("ir02_selection_msec",now)
+    var duration := 0.10 if VIS_QUALITY.reduced_motion else 0.24
+    var elapsed := maxf(0.0,float(now-int(building_operation_panel.get_meta("ir02_selection_msec",now)))/1000.0)
+    if elapsed >= duration:
         return
     var card := column.get_node_or_null("IR02SourceCard") as Control
     if card == null:
         return
-    card.modulate = Color(0.92,0.95,0.90,0.82)
+    # A same-key rebuild resumes the transient fade, never replays it.
+    var phase := clampf(elapsed/duration,0.0,1.0)
+    card.modulate = Color(0.92,0.95,0.90,0.82).lerp(Color.WHITE,1.0-pow(1.0-phase,2.0))
     var tween := card.create_tween()
     tween.set_trans(Tween.TRANS_QUAD)
     tween.set_ease(Tween.EASE_OUT)
-    tween.tween_property(card,"modulate",Color.WHITE,0.10 if VIS_QUALITY.reduced_motion else 0.24)
+    tween.tween_property(card,"modulate",Color.WHITE,duration-elapsed)
 
 # Existing aggregate settlement event is the only authority. Generic cargo
 # art is deliberate: the receipt does not establish the selected material.
