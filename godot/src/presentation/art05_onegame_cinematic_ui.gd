@@ -2072,8 +2072,13 @@ func _facility_dash_stock(parent: Node, id: StringName) -> void:
         _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" Q1"," / ".join(parts),true)
     elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD and BuildingSystem.new()._v3_active(state) and ResourceRegistry.V3_SPECIAL_HERBS.has(str(id)):
         _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" đv","Tồn %d đv · khả dụng"%warehouse.v3_quantity(state,id),true)
-    elif selected_building == SectMapPresentation.DEST_MINE:
-        _facility_dash_resource(parent,id,str(available),"Tồn %d · khả dụng" % total,true)
+    elif selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
+        var site := _facility_dashboard_site()
+        var source: Dictionary = _facility_finite_source(site,id) if site != null else {}
+        if bool(source.get("exact",false)):
+            _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" đv","Kho khả dụng / tổng %d đv"%warehouse.v3_quantity(state,id),true)
+        else:
+            _facility_dash_resource(parent,id,str(available),"Kho khả dụng / tổng %d lô"%total,true)
     else:
         _facility_dash_resource(parent,id,_compact_number(available),"Tồn "+_compact_number(total)+" · khả dụng",true)
 
@@ -2249,7 +2254,7 @@ func _facility_dashboard_refresh() -> void:
     feedback.text = building_management_feedback
     feedback.tooltip_text = building_management_feedback
     feedback.add_theme_color_override("font_color",Color("24443a"))
-    if site != null and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
+    if site != null and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
         var event: Dictionary = _production_receipt_for_site(str(site.id))
         if not event.is_empty():
             var feedback_card := _facility_dash_card(column)
@@ -2268,6 +2273,8 @@ func _facility_dashboard_refresh() -> void:
             receipt_fade.tween_interval(maxf(0.0,lifetime-0.25))
             receipt_fade.tween_property(frame,"modulate:a",0.0,minf(0.25,lifetime))
             receipt_fade.tween_callback(frame.hide)
+            if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
+                _ir02_receipt_motion(site,event)
     if site == null:
         _facility_dash_progress(column,"Chưa xây công trình","Mở Điều hành để xem điều kiện xây dựng.",0.0,false)
     else:
@@ -2277,13 +2284,15 @@ func _facility_dashboard_refresh() -> void:
             var resource := system.mine_selected_ore(site) if mine else system.forest_selected_material(site)
             var batch := system.mine_ore_batch_units(site,resource) if mine else system.forest_material_batch_units(site,resource)
             var bulk := system.sx_v55_plan(state,site,resource)
-            if _facility_finite_source(site,resource).has("batch"):
-                batch = int(_facility_finite_source(site,resource)["batch"])
+            var source := _facility_finite_source(site,resource)
+            if source.has("batch"):
+                batch = int(source["batch"])
             if not bulk.is_empty():
                 batch = maxi(1,int(round(float(bulk.get("yield",0))*(1.0+0.005*float(maxi(site.level-1,0))))))
             var grid := _facility_dash_grid(column,3)
             var quote_missing := _facility04_source_quote_missing(site,resource)
-            _facility_dash_resource(grid,resource,"Chưa mở mẻ" if quote_missing else "×"+str(batch),"Thiếu báo giá công V2" if quote_missing else "Mẻ kế tiếp · dự kiến",not quote_missing)
+            var batch_text := "×%d %s" % [batch,"đv" if bool(source.get("exact",false)) else "lô"]
+            _facility_dash_resource(grid,resource,"Chưa mở mẻ" if quote_missing else batch_text,"Thiếu báo giá công V2" if quote_missing else "Mẻ dự kiến · chưa nhận việc",not quote_missing)
             _facility_finite_source_card(column,site,resource)
             _facility04_source_warning(column,site,resource)
             _facility_dash_stock(grid,resource)
@@ -2299,6 +2308,8 @@ func _facility_dashboard_refresh() -> void:
             else:
                 var snapshot := _map_worksite_snapshot(site)
                 _facility_dash_progress(column,"TIẾN ĐỘ MẺ",str(snapshot.get("detail","Chưa có mẻ")),float(snapshot.get("progress",0.0)),bool(snapshot.get("active",false)))
+            _ir02_consumer_card(column,site,resource)
+            _ir02_source_motion(column,site,resource)
         elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
             _facility04_plot_grid(column,site)
             var grid := _facility_dash_grid(column,3)
@@ -2352,15 +2363,24 @@ func _facility_finite_source(site: BuildingState, resource: StringName) -> Dicti
     var system := BuildingSystem.new()
     if not EconomySystem.new().r24_funded_jobs_enabled(state) or system.sx_v55_bulk_enabled(state):
         return {}
+    # Match the native resource admission branch, never reset a depleted
+    # source or read V3 exact stock as whole legacy lots.
+    var plan := system._v3_material(state,resource)
+    if not plan.is_empty() or system._v3_node_converted(site,str(resource)):
+        var exact := system._v3_extraction_node(site,str(resource),state.tick)
+        if exact.is_empty():
+            return {}
+        return {"stock":int(exact["stock_v3"]),"capacity":int(exact["capacity_v3"]),"batch":int(exact["batch_v3"]),"interval":int(exact["regrow_ticks"]),"last":int(exact["last_regrow_tick"]),"exact":true,"active_mode":not plan.is_empty(),"plan":plan}
     if resource == BuildingSystem.R24_DEEP_ORE:
-        return {"stock":int(system.r24_deep_node_snapshot(site,state.tick).get("stock",0)),"capacity":BuildingSystem.R24_DEEP_CAPACITY,"batch":BuildingSystem.R24_DEEP_BATCH,"interval":BuildingSystem.R24_DEEP_REGROW_TICKS}
+        var deep := system.r24_deep_node_snapshot(site,state.tick)
+        return {"stock":int(deep.get("stock",0)),"capacity":BuildingSystem.R24_DEEP_CAPACITY,"batch":BuildingSystem.R24_DEEP_BATCH,"interval":BuildingSystem.R24_DEEP_REGROW_TICKS,"last":int(deep.get("last_regrow_tick",state.tick)),"exact":false,"active_mode":true}
     var spec: Dictionary = BuildingSystem.R8_FINITE_SOURCES.get(str(resource),{})
     if spec.is_empty():
         return {}
     var node := system.r8_source_node_snapshot(site,str(resource),state.tick)
     if node.is_empty():
         return {}
-    return {"stock":int(node.get("stock",0)),"capacity":int(spec["capacity"]),"batch":int(spec["batch"]),"interval":int(spec["interval"])}
+    return {"stock":int(node.get("stock",0)),"capacity":int(spec["capacity"]),"batch":int(spec["batch"]),"interval":int(spec["interval"]),"last":int(node.get("last_regrow_tick",state.tick)),"exact":false,"active_mode":true}
 
 # Actual admission uses this same canonical wage quote. Report missing
 # quotes for assigned V2 workers, without modifying source unlock or policy.
@@ -2369,6 +2389,10 @@ func _facility04_source_quote_missing(site: BuildingState, resource: StringName)
         return false
     var economy := EconomySystem.new()
     var system := BuildingSystem.new()
+    # V3 uses labor_snapshot, not the legacy per-item wage quote.
+    # A missing legacy quote does not prove a V3 worker is blocked.
+    if not system._v3_material(state,resource).is_empty():
+        return false
     var profession := StringName(system.definition_for(site).get("profession_id",""))
     for id in system.assigned_worker_ids(state,site):
         var actor: DiscipleState = state.disciples.get(id)
@@ -2385,16 +2409,111 @@ func _facility04_source_warning(parent: Node, site: BuildingState, resource: Str
 
 func _facility_finite_source_card(parent: Node, site: BuildingState, resource: StringName) -> void:
     var node := _facility_finite_source(site,resource)
+    var card := _facility_dash_card(parent)
+    (card.get_parent() as Control).name = "IR02SourceCard"
     if node.is_empty():
+        _facility_dash_label(card,"TRỮ LƯỢNG TẠI NGUỒN",15)
+        _facility_dash_label(card,"Chưa có số liệu nguồn hữu hạn theo tuyến hiện hành.",12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         return
     var stock := int(node["stock"])
     var capacity := int(node["capacity"])
-    var batch := int(node["batch"])
-    var card := _facility_dash_card(parent)
+    var batch := maxi(1,int(node["batch"]))
+    var interval := int(node["interval"])
     var available := stock >= batch
-    var title := _facility_dash_label(card,"NGUỒN KHAI THÁC V2  ·  %d / %d" % [stock,capacity],16,Color("235b4d") if available else Color("a33d32"))
-    title.tooltip_text = "Trữ lượng tại nguồn, không phải tồn kho."
-    _facility_dash_label(card,("Còn %d lượt khai thác" % int(stock/batch) if available else "Cạn nguồn · chờ hồi hoặc chọn loại khác")+"  ·  Hồi theo chu kỳ %d phút" % int(node["interval"]),13).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var unit := "đv" if bool(node.get("exact",false)) else "lô"
+    var heading := HBoxContainer.new()
+    heading.add_theme_constant_override("separation",8)
+    card.add_child(heading)
+    _facility04_picture(heading,_production_raster_texture(resource),Vector2(30,30))
+    var title := _facility_dash_label(heading,"TRỮ LƯỢNG  ·  %d/%d %s" % [stock,capacity,unit],17,Color("235b4d") if available else Color("a33d32"))
+    title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    title.tooltip_text = "Trữ lượng tại nguồn, không phải tồn kho. "+("Đơn vị V3." if bool(node.get("exact",false)) else "Lô theo cơ chế cũ.")
+    var state_label := _facility_dash_label(heading,"ĐẦY" if stock >= capacity else ("ĐỦ MẺ" if available else "THIẾU MẺ"),13,Color("235b4d") if available else Color("a33d32"))
+    state_label.size_flags_horizontal = Control.SIZE_SHRINK_END
+    var bar := ProgressBar.new()
+    bar.name = "IR02ReserveBar"
+    bar.max_value = maxf(1.0,float(capacity))
+    bar.value = float(stock)
+    bar.show_percentage = false
+    bar.custom_minimum_size.y = 12
+    IMPERIAL_UI02.skin_progress(bar)
+    card.add_child(bar)
+    var refill := "Đã đầy nguồn" if stock >= capacity else "Hồi tiếp sau %d phút mô phỏng" % maxi(0,int(node["last"])+interval-state.tick)
+    var count := floori(float(stock)/float(batch))
+    var line := "%d mẻ theo trữ lượng  ·  %s  ·  Chu kỳ %d phút" % [count,refill,interval]
+    _facility_dash_label(card,line,12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var plan: Dictionary = node.get("plan",{})
+    if not bool(node.get("active_mode",true)):
+        _facility_dash_label(card,"Nguồn V3 đã lưu; tuyến trả công V3 chưa hoạt động.",12,Color("a33d32")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    elif not plan.is_empty():
+        _facility_dash_label(card,"Điều kiện nguồn: công trình ≥ %d · nghề ≥ %d · cảnh giới yêu cầu %d. Còn phải kiểm tra thợ và công trả." % [int(plan["facility_level"]),int(plan["profession_min"]),int(plan["prep_realm"])],12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    elif not available:
+        _facility_dash_label(card,"Gợi ý: chờ nguồn hồi hoặc tự chọn nguồn hợp lệ khác.",12,Color("8c643c")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+# Read one real downstream quote. No job, reserve, debit or new service.
+# Upgrade quote remains in legacy/native units; refinement is exact V3.
+func _ir02_consumer_card(parent: Node, site: BuildingState, resource: StringName) -> void:
+    var system := BuildingSystem.new()
+    var warehouse := WarehouseSystem.new()
+    var card := _facility_dash_card(parent)
+    (card.get_parent() as Control).name = "IR02SupplyCard"
+    var heading := HBoxContainer.new()
+    card.add_child(heading)
+    _facility04_picture(heading,IMPERIAL_UI02.texture("facilities/forge"),Vector2(26,26))
+    var title := _facility_dash_label(heading,"CUNG ỨNG & TINH LUYỆN",15)
+    title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    _facility_dash_label(card,"Chỉ đối chiếu nhu cầu · không đặt đơn tự động",12,Color("5d6651"))
+    var plan := system._v3_material(state,resource)
+    if not plan.is_empty():
+        var adapter = load(BuildingSystem.V3_DATA_SCRIPT)
+        var refined := StringName("refined:"+str(resource))
+        var refine: Dictionary = adapter.refinement_plan(refined) if adapter != null else {}
+        if not refine.is_empty():
+            var required := int(Dictionary(refine["inputs_v3"]).get(str(resource),0))
+            var have := warehouse.v3_available_quantity(state,resource)
+            var need := maxi(0,required-have)
+            _facility_dash_label(card,"%s: cần %d · có %d · thiếu %d đv" % [ResourceRegistry.new().display_name(resource),required,have,need],14,Color("a33d32") if need > 0 else Color("235b4d")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            _facility_dash_label(card,"Tinh luyện → %d đv %s · %d phút danh định" % [int(refine["output_v3"]),ResourceRegistry.new().display_name(refined),int(refine["cycle_minutes"])],12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            _facility_dash_label(card,"Xem và nhận đơn tại Luyện Khí Đường; cần kiểm tra thợ, phí và chỗ làm.",12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            return
+    var cost := system.sx_v55_upgrade_cost(state,site)
+    if not site.is_upgrading() and cost.has(str(resource)):
+        var required := int(cost[str(resource)])
+        var have := warehouse.available_quantity(state,resource)
+        _facility_dash_label(card,"Nâng cấp công trình: cần %d · có %d · thiếu %d lô" % [required,have,maxi(0,required-have)],14,Color("a33d32") if required > have else Color("235b4d")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    else:
+        _facility_dash_label(card,"Chưa có nhu cầu nâng cấp bằng loại đang chọn.",12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _facility_dash_label(card,"Chưa có báo giá tinh luyện V3 trong tuyến hiện hành.",12,Color("5d6651")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+# Motion is a local presentation event: only change of the real selected
+# site/resource, never every refresh and never a fabricated stock increment.
+func _ir02_source_motion(column: Control, site: BuildingState, resource: StringName) -> void:
+    var key := "%s|%s|%s" % [state.get_instance_id(),site.id,resource]
+    var old := str(building_operation_panel.get_meta("ir02_selection_key",""))
+    building_operation_panel.set_meta("ir02_selection_key",key)
+    if old == key or not VIS_QUALITY.effects_enabled:
+        return
+    var card := column.get_node_or_null("IR02SourceCard") as Control
+    if card == null:
+        return
+    card.modulate = Color(0.92,0.95,0.90,0.82)
+    var tween := card.create_tween()
+    tween.set_trans(Tween.TRANS_QUAD)
+    tween.set_ease(Tween.EASE_OUT)
+    tween.tween_property(card,"modulate",Color.WHITE,0.10 if VIS_QUALITY.reduced_motion else 0.24)
+
+# Existing aggregate settlement event is the only authority. Generic cargo
+# art is deliberate: the receipt does not establish the selected material.
+func _ir02_receipt_motion(site: BuildingState,event: Dictionary) -> void:
+    var key := "%s|%s|%s" % [state.get_instance_id(),site.id,event.get("seen_msec",0)]
+    if str(building_operation_panel.get_meta("ir02_receipt_key","")) == key:
+        return
+    building_operation_panel.set_meta("ir02_receipt_key",key)
+    if not VIS_QUALITY.effects_enabled or int(event.get("amount",0)) <= 0:
+        return
+    var fx := IMPERIAL_UI02.fx_node(building_operation_panel,"IR02ReceiptBurst",Vector2(1000,127),Vector2(66,66))
+    fx.z_index = 3
+    fx.call("play","harvest")
 
 func system_selected_dashboard_resource(site: BuildingState) -> StringName:
     var system := BuildingSystem.new()
@@ -2648,6 +2767,7 @@ func _facility_actions_quotes() -> void:
         _facility_dash_stock(grid,system_selected_dashboard_resource(site))
         _facility_finite_source_card(production,site,system_selected_dashboard_resource(site))
         _facility04_source_warning(production,site,system_selected_dashboard_resource(site))
+        _ir02_consumer_card(production,site,system_selected_dashboard_resource(site))
         var rate := _facility_dash_card(grid)
         _facility_dash_label(rate,"DỰ KIẾN / PHÚT",12)
         _facility_dash_label(rate,_worksite_rate_text(site),17).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
