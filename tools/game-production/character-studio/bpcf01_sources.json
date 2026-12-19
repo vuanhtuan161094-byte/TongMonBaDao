@@ -17,16 +17,30 @@
   },
   "male_costume": {
     "url": "https://cdn.mint.gg/owned-artifacts/c1d40202cc9add8ab5e326a84c24899edaf14d3b5f475be04ed39f2fe583019d",
-    "sha256": "c1d40202cc9add8ab5e326a84c24899edaf14d3b5f475be04ed39f2fe583019d",
     "role": "STATIC_COSTUME_REFERENCE",
     "source": "Mint Anime Wuxia Swordsman",
-    "format": "glb"
+    "format": "glb",
+    "locator_id": "c1d40202cc9add8ab5e326a84c24899edaf14d3b5f475be04ed39f2fe583019d",
+    "publisher_page": "https://mint.gg/free-3d-models/anime-wuxia-swordsman",
+    "expected_bytes": 1637924,
+    "expected_triangles": 19122,
+    "expected_meshes": 1,
+    "expected_materials": 1,
+    "expected_textures": 3,
+    "verification": "Publisher file facts and observed SHA256; URL locator is not a publisher checksum. Static reference only."
   },
   "female_costume": {
     "url": "https://cdn.mint.gg/owned-artifacts/0414f68118ec1e2b19a69376c9eec9215d9a17348eed23ca0fdbeb5bce7f2d9d",
-    "sha256": "0414f68118ec1e2b19a69376c9eec9215d9a17348eed23ca0fdbeb5bce7f2d9d",
     "role": "STATIC_COSTUME_REFERENCE",
     "source": "Mint Chinese Woman in Hanfu",
-    "format": "glb"
+    "format": "glb",
+    "locator_id": "0414f68118ec1e2b19a69376c9eec9215d9a17348eed23ca0fdbeb5bce7f2d9d",
+    "publisher_page": "https://mint.gg/free-3d-models/chinese-woman-in-hanfu",
+    "expected_bytes": 1485420,
+    "expected_triangles": 19204,
+    "expected_meshes": 1,
+    "expected_materials": 1,
+    "expected_textures": 3,
+    "verification": "Publisher file facts and observed SHA256; URL locator is not a publisher checksum. Static reference only."
   }
 }

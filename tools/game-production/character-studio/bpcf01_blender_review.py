@@ -26,6 +26,20 @@ if "sha1" in entry:
     assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest() == entry["sha1"]
 if "sha256" in entry:
     assert digest == entry["sha256"], "Content address mismatch"
+if "expected_bytes" in entry:
+    tri = 0
+    for mesh in doc.get("meshes", []):
+        for primitive in mesh.get("primitives", []):
+            assert primitive.get("mode", 4) == 4, "Unexpected primitive mode"
+            idx = primitive.get("indices", primitive["attributes"]["POSITION"])
+            tri += doc["accessors"][idx]["count"] // 3
+    facts = {"bytes":len(data), "triangles":tri, "meshes":len(doc.get("meshes",[])),
+             "materials":len(doc.get("materials",[])), "textures":len(doc.get("textures",[]))}
+    (out/"source_facts.json").write_text(json.dumps({"actual":facts, "sha256_observed":digest,
+        "verification":"publisher metadata, not independently published hash"},indent=2))
+    for k,v in facts.items():
+        assert v == entry["expected_"+k], "Publisher file fact mismatch: "+k
+
 assert all("uri" not in x or x["uri"].startswith("data:") for x in doc.get("images", [])), "Unexpected external texture"
 assert all("uri" not in x or x["uri"].startswith("data:") for x in doc.get("buffers", [])), "Unexpected external buffer"
 original = out / ("original."+entry["format"])
@@ -175,5 +189,7 @@ f=out/"game_angle_material.png"
 receipt["renders"].append({"file":f.name,"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"mode":"material"})
 receipt["status"]="RENDERED_PENDING_VISUAL"
 save_receipt()
+bpy.context.preferences.filepaths.save_version=0
+bpy.ops.wm.save_as_mainfile(filepath=str(out/"editable_source.blend"))
 glb.unlink()
 print(json.dumps({"candidate":candidate,"status":receipt["status"],"renders":len(receipt["renders"]),"runtime_activation":False}))
