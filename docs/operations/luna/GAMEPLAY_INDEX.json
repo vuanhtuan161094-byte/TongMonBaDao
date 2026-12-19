@@ -1394,7 +1394,7 @@
     },
     "visual_sync": {
       "version": 1,
-      "review_pin": "cc84c24ed0aef641db20a0ad98d8d17c3495ee3f",
+      "review_pin": "c1ba2b06e4d449fe84f01095aaf8da2ea96f7d07",
       "required_lanes": [
         "map",
         "character",
@@ -1410,8 +1410,8 @@
       "lanes": [
         {
           "id": "map",
-          "target": "R01 V4 SwordWorldLandscape / Kiếm Thế",
-          "active": "canonical SectIsometricWorldV1; V4 isolated test subclass",
+          "target": "R01 V4 SwordWorld / GroundMaterialWorld PXT08 regional raster candidate",
+          "active": "Canonical SectIsometricWorldV1 blob e9c8edb unchanged; GroundMaterialWorld only in isolated r01_v4_pilot_capture.gd",
           "stage": "SOURCE_CANDIDATE",
           "legacy_fallback": true,
           "acceptance": "OPEN",
@@ -1422,8 +1422,8 @@
             "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
             "docs/operations/luna/checkpoint/pve.md"
           ],
-          "proof": "pilot explicitly isolated; no production renderer reference; CI586 canonical gameplay map versus isolated candidate",
-          "blocker": "V4 not promoted; owner visual acceptance then authorized integration."
+          "proof": "CI588 76c50226 artifact17290008752 SHA256 b1fee4ec4ad572db161881bfca1bfaa51cd5b5ccfbe031d35471aa35becc04a4 CRC PASS, six R01 V4 1280x720 images, receipt NATIVE_CAPTURE_ONLY_VISUAL_PENDING. Latest c1ba2b06 run50443198781 smoke PASS, native in progress, no artifact at review.",
+          "blocker": "CI588 ground and composition visual REWORK; current GroundMaterialWorld candidate pending exact native evidence and owner approval. No promotion to canonical renderer."
         },
         {
           "id": "character",
@@ -1437,8 +1437,8 @@
             "docs/operations/luna/checkpoint/art.md",
             "godot/tests/presentation/onegame_pve_movie_capture.gd"
           ],
-          "proof": "artifact17291100432: AS48 attack255/cast135/hit19/idle856/run351; other identities not established",
-          "blocker": "Preserve identity freeze; exact target actor and clip proof."
+          "proof": "CI588 and GS01 actual capture report PVO03 pair ready, AS48 draw counters (GS01 255 attack/135 cast/19 hit/856 idle/351 run), six real members. Fallback path exists; exact per-actor family consumption for five others unknown.",
+          "blocker": "No bulk art change or inference from visual resemblance; exact actual target actor manifest pending."
         },
         {
           "id": "monster",
@@ -1451,8 +1451,8 @@
             "godot/src/presentation/p3/sect_isometric_world_v1.gd",
             "docs/operations/luna/checkpoint/pve.md"
           ],
-          "proof": "source _draw_pve_actor; no all-species draw receipt",
-          "blocker": "Verify target species/clip and fallback in authorized capture."
+          "proof": "Native GS01 image shows wolves/rats; report observed truc_thu/thanh_lang/hac_lang with actual HP/stat rows. Renderer includes frame/fallback paths; exact per-species texture manifest absent.",
+          "blocker": "Confirm per-species consumed approved assets, not merely visible species."
         },
         {
           "id": "pve",
@@ -1513,8 +1513,8 @@
             "godot/tests/presentation/onegame_pve_movie_capture.gd",
             "docs/operations/luna/checkpoint/uiux.md"
           ],
-          "proof": "artifact17291100432 18 native frames, pve:thanh_truc_lam:c01:31012026:0:0:slot:C01:S07:g1",
-          "blocker": "Native effect exists; latest-art acceptance blocked."
+          "proof": "GS01 3875b6e0 artifact17291100432 ZIP SHA/CRC PASS, 18 native 1280x720 frames, paid receipt pve:thanh_truc_lam:c01:31012026:0:0:slot:C01:S07:g1. Frame12 shows three visible receipt rows, lower-left outside minimap and bottom buttons; generic cargo icon repeats, long equipment name clipped; native gameplay old map.",
+          "blocker": "Keep functional evidence; visual REWORK for item-specific icons and full name readability, then review on authorized integrated map. No GS02 rollout."
         },
         {
           "id": "vfx",
@@ -1547,8 +1547,8 @@
             "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
             "docs/operations/luna/checkpoint/art.md"
           ],
-          "proof": "V4 staged source not canonical; bounded source pins",
-          "blocker": "Exact consumed assets, provenance and rights needed."
+          "proof": "CI588 isolated pilot actual 11 pages/50 regions, 22 listed drawn IDs (incl ground/decal/prop), same canonical renderer; latest PXT08 isolated materials new candidate only. GS01 SVG committed; actual full capture consumer manifest still absent.",
+          "blocker": "Exact approved integrated texture/renderer consumption and provenance before promotion."
         },
         {
           "id": "runtime",
@@ -1563,13 +1563,13 @@
             "godot/src/presentation/p3_2_landscape_sect.gd",
             "godot/src/presentation/p3/sect_isometric_world_v1.gd"
           ],
-          "proof": "run50440631151 smoke+native PASS; artifact17291100432 CRC PASS; Web skipped",
-          "blocker": "New integrated approved-art evidence required."
+          "proof": "Existing run50440631151 smoke+native SUCCESS, exact source3875b6e0, artifact17291100432; 18 GS01 frames. CI588 map separately native; current c1ba2b06 run50443198781 in progress/no artifact. No shared V4+GS01 approved runtime proof.",
+          "blocker": "Do not conflate isolated native map and live old-map captures. Need owner-approved target and integrated native evidence."
         }
       ],
       "tracked_blobs": {
         "godot/src/presentation/p3/sect_isometric_world_v1.gd": "e9c8edb332c74a4fc416a278201a5255340f4ff8",
-        "godot/tests/presentation/r01_v4_pilot_capture.gd": "03856eba3e17ced8a3282f9e58c35b1ad6b091f4",
+        "godot/tests/presentation/r01_v4_pilot_capture.gd": "7eafdb943d738f85e34e29fceddcba16ba1de423",
         "godot/art/pve_direct_map/realm_landscape_profiles.json": "fc00a5236c125c75f38307a3cf2aac4451ee4565",
         "godot/src/presentation/p3_2_landscape_sect.gd": "7be3d38d075ba5528c5562a128f63cdd083e60d5",
         "godot/src/presentation/art05_onegame_cinematic_ui.gd": "094d1efb36ededca903f526e63d13bfe4f9811cb",
@@ -1579,9 +1579,9 @@
         "godot/src/presentation/p3/pve_v9_p2_spell_vfx.gd": "9fee84da91c3d64ca96c30d7cddaaa4045b7a5be",
         "godot/src/simulation/combat/pve_per_kill_reward_v1.gd": "f70f8d8d25a8e3486a0284a122e865a6d5528a0c",
         "godot/tests/presentation/onegame_pve_movie_capture.gd": "7f28a3ace99f39ac275863f60aa4f166e5d7a745",
-        "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "ea6d36781466aeee2c554a30d55860c1c8d17839",
+        "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "e8ced073ead6832796c7bdcd0789b8aacad2be4e",
         "docs/operations/luna/checkpoint/art.md": "5c60431178e4cb5b83a063cd7c90fc1e663b3a8e",
-        "docs/operations/luna/checkpoint/pve.md": "488cb86d929d018ca70c5ce8fff4f83030d94be9",
+        "docs/operations/luna/checkpoint/pve.md": "470b62848806c525ca75e82fc864b85500f76ffb",
         "docs/operations/luna/checkpoint/uiux.md": "e2b78079572fdf65bf823659cb68ad7fa05e78c6",
         "docs/operations/luna/checkpoint/vfx.md": "6561e219f77824b0553fef73181caf480cec4ebc",
         "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg": "08d10bb1a79ce91bed2a4482f2d940df301ecd03",
@@ -1603,9 +1603,27 @@
           "asset",
           "runtime"
         ],
-        "note": "18 actual GS01 frames, old canonical map; historical/reference only."
+        "note": "GS01 paid loot function observed; canonical old map, generic item icon and clipped item name, no visual acceptance. CI588 map isolated and independently reviewed; not a shared baseline. Latest material candidate still in capture."
       },
-      "policy": "Cross-system production/acceptance fails closed for missing/changed pins, candidate/fallback/open/functional-only lanes, unknown or unaccepted baseline. Reference or isolated candidate inspection only within separate authorized scope. Never infer permission from HEAD/CI. Update existing index after verified exact consumer/artifact/owner evidence. One director + one specialist unchanged; connector-only same gate."
+      "policy": "Cross-system production/acceptance fails closed for missing/changed pins, candidate/fallback/open/functional-only lanes, unknown or unaccepted baseline. Reference or isolated candidate inspection only within separate authorized scope. Never infer permission from HEAD/CI. Update existing index after verified exact consumer/artifact/owner evidence. One director + one specialist unchanged; connector-only same gate.",
+      "latest_review": {
+        "date": "2026-12-19",
+        "source_pin": "c1ba2b06e4d449fe84f01095aaf8da2ea96f7d07",
+        "previous_gate": "BLOCKED: three changed map pins, all ten lanes unresolved, legacy capture and missing owner/consumer manifest",
+        "map_reference": {
+          "sha": "76c50226c456c900be67a5a3f958b3c2500ed820",
+          "run": 50440122352,
+          "artifact": 17290008752,
+          "sha256": "b1fee4ec4ad572db161881bfca1bfaa51cd5b5ccfbe031d35471aa35becc04a4",
+          "status": "ISOLATED_NATIVE_VISUAL_REWORK"
+        },
+        "map_candidate": {
+          "sha": "c1ba2b06e4d449fe84f01095aaf8da2ea96f7d07",
+          "run": 50443198781,
+          "status": "NATIVE_PENDING_AT_REVIEW"
+        },
+        "disposition": "Reconciled exact three changed metadata/pilot paths. Existing canonical renderer unchanged. Preserve all stages and HOLDs, no gameplay, art or workflow changes. No extra CI. Do not auto-promote candidate."
+      }
     }
   },
   "checkpoint_sections": {
