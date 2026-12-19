@@ -22,3 +22,4 @@ Kế thừa 907ef57f. [TSS10](../rebuild/README.md) · [Mẫu 12 mục](../../SW
 - [Chưởng Tu](chuong.md)
 - [Độc Tu](doc.md)
 - [Phù Tu](phu.md)
+- [Chú Tu](chu.md)
