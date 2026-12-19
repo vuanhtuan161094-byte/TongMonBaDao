@@ -22,6 +22,35 @@ const ART := {
     "ornament": preload("res://art/uiux/imperial_ui02/fg10_golden/ornament.png"),
 }
 static var _styles: Dictionary = {}
+# Reuse the actual painted Imperial UI02 jade, not another frame family.
+const PAINTED_JADE := preload("res://art/uiux/imperial_ui02/ui/jade_panel.png")
+static var _jade_center: AtlasTexture
+
+static func _material_surface(role: String, state_name: String, content: Vector4) -> StyleBoxTexture:
+    var key := "quiet:%s:%s:%s" % [role,state_name,content]
+    if _styles.has(key):
+        return _styles[key] as StyleBoxTexture
+    if _jade_center == null:
+        _jade_center = AtlasTexture.new()
+        _jade_center.atlas = PAINTED_JADE
+        var extent := PAINTED_JADE.get_size()
+        # Central material only; no gold rim, clouds or corner distortion.
+        _jade_center.region = Rect2(extent*Vector2(0.36,0.37),extent*Vector2(0.28,0.26))
+        _jade_center.filter_clip = true
+    var surface := StyleBoxTexture.new()
+    surface.texture = _jade_center
+    var tone := 0.74 if role == "occupied" else (0.56 if role == "empty" else 0.66)
+    if state_name == "hover":
+        tone += 0.15
+    elif state_name == "pressed":
+        tone *= 0.83
+    elif state_name == "disabled":
+        tone *= 0.67
+    surface.modulate_color = Color(tone,tone,tone,1.0)
+    for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+        surface.set_content_margin(side,content[side])
+    _styles[key] = surface
+    return surface
 
 static func _skin(key: String, margin: float, content: Vector4, center: bool = true) -> StyleBoxTexture:
     var cache_key := "%s:%s:%s:%s" % [key,margin,content,center]
@@ -40,10 +69,10 @@ static func _skin(key: String, margin: float, content: Vector4, center: bool = t
 
 static func _button(button: Button, active: bool) -> void:
     var inset := Vector4(5,2,5,2)
-    button.add_theme_stylebox_override("normal",_skin("tab_selected" if active else "tab_normal",20,inset))
-    button.add_theme_stylebox_override("hover",_skin("tab_selected" if active else "tab_hover",20,inset))
-    button.add_theme_stylebox_override("pressed",_skin("tab_pressed",20,inset))
-    button.add_theme_stylebox_override("disabled",_skin("tab_disabled",20,inset))
+    button.add_theme_stylebox_override("normal",_skin("tab_selected",20,inset) if active else _material_surface("action","normal",inset))
+    button.add_theme_stylebox_override("hover",_skin("tab_hover",20,inset) if active else _material_surface("action","hover",inset))
+    button.add_theme_stylebox_override("pressed",_skin("tab_pressed",20,inset) if active else _material_surface("action","pressed",inset))
+    button.add_theme_stylebox_override("disabled",_material_surface("action","disabled",inset))
     button.add_theme_stylebox_override("focus",_skin("tab_focus",20,inset,false))
     # New selected material is dark antique metal, not previous bright gold fill.
     button.add_theme_color_override("font_color",Color("fff0ba") if active else Color("f2ecda"))
@@ -97,7 +126,7 @@ static func apply_profile(panel: Panel, portrait: Control, active_tab: String) -
                 showcase.add_child(trim)
             var plate := showcase.get_node_or_null("ProfileIdentityBackdrop") as Panel
             if plate != null:
-                plate.add_theme_stylebox_override("panel",_skin("nameplate",22,Vector4(7,5,7,5)))
+                plate.add_theme_stylebox_override("panel",_material_surface("action","normal",Vector4(7,5,7,5)))
                 for n in plate.get_children():
                     if n is TextureRect and str(n.name).begins_with("FG10IdentityCorner"):
                         n.hide()
@@ -111,8 +140,8 @@ static func apply_profile(panel: Panel, portrait: Control, active_tab: String) -
             # Selection is read from the existing canonical selected presentation.
             var selected := prior != null and prior.bg_color.is_equal_approx(Color(0.31,0.42,0.35,1.0))
             var inset := Vector4(7,5,7,5)
-            entry.add_theme_stylebox_override("normal",_skin("roster_selected" if selected else "roster_normal",22,inset))
-            entry.add_theme_stylebox_override("hover",_skin("roster_selected" if selected else "roster_normal",22,inset))
+            entry.add_theme_stylebox_override("normal",_skin("roster_selected",22,inset) if selected else _material_surface("action","normal",inset))
+            entry.add_theme_stylebox_override("hover",_skin("roster_selected",22,inset) if selected else _material_surface("action","hover",inset))
             entry.add_theme_stylebox_override("focus",_skin("roster_selected",22,inset,false))
     for node in panel.get_children():
         if node is Button:
@@ -126,28 +155,57 @@ static func apply_profile(panel: Panel, portrait: Control, active_tab: String) -
     if details == null:
         return
     details.add_theme_stylebox_override("panel",_skin("content",24,Vector4(7,5,7,5)))
+    var manager := scroll.get_node_or_null("DiscipleEquipmentManager") as VBoxContainer
+    if manager != null:
+        manager.add_theme_constant_override("separation",3)
+        var wallet := manager.get_node_or_null("EquipmentWallet") as Label
+        if wallet != null:
+            # The native equipment view uses the legacy wallet/treasury, not LT.
+            # Keep the exact values, label their currency correctly. Existing
+            # P1a advisory independently displays actual LT and is not modified.
+            wallet.text = wallet.text.replace(" ·  Ví "," ·  Ví cũ ").replace(" ·  Ngân khố "," ·  Ngân khố cũ ")
+            wallet.add_theme_font_size_override("font_size",12)
+        var note := manager.get_node_or_null("EquipmentCombatV2Note") as Label
+        if note != null:
+            note.add_theme_font_size_override("font_size",11)
+        var grid := manager.get_node_or_null("FG09EquipmentSlots") as GridContainer
+        if grid != null:
+            grid.add_theme_constant_override("h_separation",6)
+            grid.add_theme_constant_override("v_separation",4)
     var painted := details.get_node_or_null("FG10PaintedContentMaterial") as TextureRect
     if painted != null:
         painted.self_modulate = Color(0.67,0.75,0.71,0.16)
     _picture(details,"FG10HeadingLotus",ART["ornament"] as Texture2D,Rect2(details.size.x-154,10,136,28))
     for node in details.get_children():
         if node is Button and (node as Button).size.y >= 40.0:
-            _button(node as Button,false)
+            var action := node as Button
+            var primary := str(action.name) in ["V57TuViGateAction","BodyGateRealCommit","SectInjuryTreatmentAction"]
+            _button(action,primary)
 
 static func apply_gear_slot(button: Button, selected: bool, equipped: bool, locked: bool, grade: Color) -> void:
-    var key := "slot_selected" if selected else ("slot_locked" if locked else ("slot_occupied" if equipped else "slot_empty"))
     var inset := Vector4(3,2,3,2)
-    button.add_theme_stylebox_override("normal",_skin(key,22,inset))
-    button.add_theme_stylebox_override("hover",_skin(key,22,inset))
-    button.add_theme_stylebox_override("pressed",_skin(key,22,inset))
+    var role := "occupied" if equipped else "empty"
+    # One ornate selected slot; other slots use the source-painted jade plane.
+    # Locked/empty/enhancement text remains native and is not replaced by color.
+    button.add_theme_stylebox_override("normal",_skin("slot_selected",22,inset) if selected else _material_surface(role,"normal",inset))
+    button.add_theme_stylebox_override("hover",_skin("slot_selected",22,inset) if selected else _material_surface(role,"hover",inset))
+    button.add_theme_stylebox_override("pressed",_skin("slot_selected",22,inset) if selected else _material_surface(role,"pressed",inset))
     button.add_theme_stylebox_override("focus",_skin("slot_selected",22,inset,false))
+    button.custom_minimum_size.y = 68.0
+    button.add_theme_constant_override("icon_max_width",38)
+    # Lock is still in the original button text and exact tooltip. Retain the
+    # existing caller argument; do not change the canonical lock state.
+    if locked:
+        button.set_meta("fg10_visual_locked",true)
+    else:
+        button.remove_meta("fg10_visual_locked")
     var marker := button.get_node_or_null("FG10ActualGrade") as ColorRect
     if marker == null:
         marker = ColorRect.new()
         marker.name = "FG10ActualGrade"
         marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        marker.position = Vector2(8,8)
-        marker.size = Vector2(5,5)
+        marker.position = Vector2(5,6)
+        marker.size = Vector2(4,15)
         button.add_child(marker)
     marker.visible = equipped
     marker.color = grade
