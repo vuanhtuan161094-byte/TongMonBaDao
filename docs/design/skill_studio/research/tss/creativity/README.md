@@ -79,3 +79,5 @@ SSC07 §§18–19 — F01 Kiếm Ngân Hợp Giới concept selected; companion 
 SSC07 §§20–21 — F01 companion concepts accepted A/A/A, P02 Huyệt Mạch Nội Phá candidate OPEN.
 
 SSC07 §22 — P02 Liên Mạch Kiếm Huyệt vs Tàn Huyệt and exact R8; owner vote OPEN.
+
+SSC07 §§23–24 — P02 Liên Mạch concept accepted, F03 PvE tactical-route candidate OPEN; preserve R9 reserves and Hồi Vân rights.

@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §23 P02 A OWNER_SELECTED concept:** Liên Mạch, Tam/Tuyệt and existing rights preserved, no A+B stack, numeric/ordering OPEN. **§24 F03 candidate OPEN:** Yến Hồi Hoán Lộ, one tactical route/one body hit per gen, Hồi Vân/Thủy Ảnh/Vô Tung retained, explicit historical F01→Hồi Vân edge consumer reconciliation, P12 leash and P02 lawful consumer guarded. R9 exact form remains authority until explicit delta, no numeric lock or native/gameplay/Save/CI/main, fee PARKED.
+
 **SSC07 §22 P02 creativity OPEN:** A Liên Mạch (existing full positive payoff triggers one/two finite links consuming own pre-root partial marks on lawful nearby targets; no copy, transfer, recursion, extra producer), B §21 Tàn Huyệt, C exact R8. No A+B stacking, direct contact priority, same-root/owner attribution. All numbers and scheduler/geometry OPEN. E/P04/F07/P12/F01/P07 preserved; illustrative moving model only, no native/gameplay/Save/CI/main. Next owner concept vote.
 
 **SSC07 §20 F01 companion A/A/A OWNER_SELECTED:** one per-target/root categorical, real P04 hit Dẫn Kiếm, Phân Lưu Hồi Thủy two paid legs. Exact numbers OPEN. **§21 P02 candidate OPEN:** retain R8 Tam/Tuyệt, crit and cooperative/E rights, A conditional own partial cash-out on weak surviving enemy via eligible distinct active, B exact R8. P02 fast-only .25 historical selected; no child/side/extra producer. PvE-first moving concept only, no native/numeric lock/gameplay/Save/CI/main, fee PARKED.
