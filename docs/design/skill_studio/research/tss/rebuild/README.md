@@ -19,3 +19,4 @@ Bổ sung nhận diện yêu cầu nội tại và đối kháng. Đưa tài li�
 Đọc cùng thẻ 12 mục. Giữ ID, điều kiện học, phần không xung đột và các quyết định chủ dự án. E/F cập nhật cách dùng hoặc nhánh thay thế. P ngoài Kiếm thay hiệu ứng chính và bỏ điều kiện cũ không còn phù hợp. Không cộng hai phiên bản. Ba số theo Nhân/Tiên/Thần, dùng bậc đã mở. % công dựa trên công chủ, điểm là điểm phần trăm. Lượt phụ không tự kích lại. Ca né tại chỗ chỉ hiện Né. K là nguồn gợi ý, không sao chép hệ số.
 
 - [Kiếm Tu](kiem.md)
+- [Đao Tu](dao.md)
