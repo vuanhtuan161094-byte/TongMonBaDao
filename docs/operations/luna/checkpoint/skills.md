@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**[TSS12 M1c — Đao deep fixtures](../../../design/skill_studio/research/tss/synergy/deep-dao.md)** 29 bounded family tests, 124 assertions; F06 own cancel vs F19 hostile cancel, F08 shield-specific vs P14 DEF, F29 pressure/P09/P30 accounting OPEN. Two schools 58/58 family fixture coverage, not full integrated battle or approval. No gameplay/Save/main.
+
 **[TSS12 M1b — Kiếm deep fixtures](../../../design/skill_studio/research/tss/synergy/deep-kiem.md)** 29 family-specific bounded tests, 141 assertions, 32768 F19 chain samples. Original selected cards take priority over abbreviated TSS11 P07/P02/P04. F11 OPEN/P12 direction; no full natural simulation or approval. Đao deep review next; no gameplay.
 
 TSS12 scoped Harness recovery: connector execution of existing pure router/selfTest 52/15; two TSS12 doc links registered in skills/combat and verified recovery below 12k. CLI checkout/engine not run. [Receipt](../../../design/skill_studio/research/tss/synergy/README.md#harness-recovery-receipt).

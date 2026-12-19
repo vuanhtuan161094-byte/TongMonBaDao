@@ -36,3 +36,7 @@ Source manifest: [sources.csv](sources.csv). [TSS11](../mastery/README.md) · [T
 ## Harness recovery receipt
 
 Connector-only execution on exact exported pure router functions `normalize/routeTask/recoveryPacket/selfTest` from 747ffa686d4d4eb518066f24029c4ab5c7d5c6f1. Read routed tmb-project-director and tmb-gameplay-closure (combat runtime remains read-only). Before registry patch both routes recovered TSS11 but did not list TSS12. Added only the two TSS12 doc pointers to existing skills/combat registry (no router algorithm changes). Executed existing core selfTest 52 assertions / 15 routing cases against proposed registry. Explicit route/recovery checks skills 5692 chars, combat 5487 chars, each <12,000 and both include synergy README/pilot. Not a Node checkout CLI, external discovery, visual-sync, Godot or battle test. No gameplay changes.
+
+## M1b/M1c — two-school deep fixtures
+
+[Kiếm](deep-kiem.md): 29 bounded family tests, 141 assertions, 32,768 uncanceled F19 chain samples. [Đao](deep-dao.md): 29 bounded family tests, 124 assertions. These are source-specific tests, not complete integrated models. Selected Sword unchanged. Explicit semantic gaps recorded, including Dao F06/F19 producer conflict and F29 pressure accounting. No natural 1v1/6v6/Boss runs or final balance approval.
