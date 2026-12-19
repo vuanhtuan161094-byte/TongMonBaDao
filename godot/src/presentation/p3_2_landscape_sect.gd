@@ -12882,11 +12882,14 @@ func _refresh_multicamp_hunt_panel() -> void:
             loot_feed = preload("res://src/presentation/uiux/gs01_loot_feed.gd").new()
             loot_feed.name = "GS01LootFeed"
             b3_hunt_panel.add_child(loot_feed)
-            loot_feed.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-            loot_feed.offset_left = -304.0
-            loot_feed.offset_right = -16.0
-            loot_feed.offset_top = 116.0
-            loot_feed.offset_bottom = 310.0
+            # Actual c71f9ee2 1280x720 frame: right y111–558 is occupied
+            # by minimap/zoom/orders, left compact party ends near y466.
+            # Use the lower-left margin above bottom commands (y660).
+            loot_feed.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+            loot_feed.offset_left = 16.0
+            loot_feed.offset_right = 304.0
+            loot_feed.offset_top = -250.0
+            loot_feed.offset_bottom = -64.0
         loot_feed.show()
         loot_feed.call("observe",encounter,population.get("p0_kill_rewards",{}),state)
     elif loot_feed != null:
