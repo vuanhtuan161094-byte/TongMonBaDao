@@ -15208,84 +15208,84 @@ func _v2_profession_summary_text(snapshot: Dictionary) -> String:
 # Decision Register c906bcc4; §17.2 dd737cac. No gameplay writes.
 const IR01_ROLE_REFERENCE := [
     ["mining", "Khai Khoáng", "Khai mạch · Thăm mạch · Tinh tuyển", [
-        ["KM-01","Khai Mạch","A/S","Chọn mạch đủ mẻ, nhận extraction thật","Thanh Thiết300/2m hoặc Xích Đồng250/3m; finite node","Receipt quặng đúng ID"],
-        ["KM-02","Định Mạch","I/W","Đọc tồn và tick refill, số mẻ còn đủ","Chung viewer KM05/KL02; không job","Biết khi nào nguồn đủ"],
-        ["KM-03","Khai Mạch Theo Đơn","P/W","Ưu tiên loại quặng thiếu trong đơn Forge/xây dựng thực","Không tạo queue; chỉ việc chưa nhận","Đáp ứng BOM thay vì tích kho"],
-        ["KM-04","Luân Mạch","P/P","Nguồn cạn: chọn việc khác hợp lệ hoặc chờ refill thật","Không đổi job đã nhận hay regen; auto cần duyệt","Đánh đổi thời gian chờ và tiến độ đơn chính"],
-        ["KM-05","Thám Mạch","I/W","Xem nguồn thực và gate tiếp cận","Chung KM02; không spawn/roll vein","Biết nguồn chưa mở, không nhận loot"],
-        ["KM-06","Khai Mạch Cao Tầng","A/S/H","Chọn Huyền Thiết/Trúc Cốt Sa","250/200 units; effective selector10; mạch sâu70/R4+ H","Quặng R2 chỉ khi đủ gate"],
-        ["KM-07","Tinh Tuyển Theo Mẻ","I/W","Xem nhu cầu raw/refined, exact ID cần giữ","Không roll grade quặng; chung BOM viewer KL05","Bảo toàn input"],
-        ["KM-08","Giao Quặng Tinh Luyện","A/W","Mở đúng đơn Forge khi thiếu refined","200→100; LK07 sở hữu job/XP","Receipt refined thật, không khai thác hai lần"]
+        ["KM-01","Khai Mạch","A/S","Chọn mạch đủ trữ lượng rồi khai quặng.","Thanh Thiết 300 đơn vị/2 phút; Xích Đồng 250/3 phút. Nguồn có giới hạn.","Quặng khai được đưa vào kho đúng loại."],
+        ["KM-02","Định Mạch","I/W","Xem trữ lượng, thời gian hồi phục và số mẻ còn đủ.","Chỉ tra cứu; không nhận việc khai thác.","Biết khi nào mạch đủ cho mẻ tiếp theo."],
+        ["KM-03","Khai Mạch Theo Đơn","P/W","Ưu tiên quặng đang thiếu cho luyện khí hoặc xây dựng.","Chỉ xét công việc chưa nhận; không tạo lịch việc mới.","Cung ứng đủ vật liệu thay vì tích kho dư."],
+        ["KM-04","Luân Mạch","P/P","Khi nguồn cạn, cân nhắc chờ hồi phục hoặc làm việc khác.","Không đổi việc đã nhận hoặc tốc độ hồi nguồn; tự động điều phối chưa mở.","Cân nhắc thời gian chờ và tiến độ đơn hàng."],
+        ["KM-05","Thám Mạch","I/W","Xem nguồn quặng và điều kiện tiếp cận.","Chỉ xem mạch hiện hữu; không tạo mạch mới.","Biết nguồn chưa mở; không phát sinh chiến lợi phẩm."],
+        ["KM-06","Khai Mạch Cao Tầng","A/S/H","Chọn Huyền Thiết hoặc Trúc Cốt Sa.","Mẻ 250/200 đơn vị; điều kiện chọn hiện hành cấp 10. Mạch sâu 70 và vùng 4 trở lên chưa mở.","Chỉ khai quặng vùng 2 khi đủ điều kiện."],
+        ["KM-07","Tinh Tuyển Theo Mẻ","I/W","Đối chiếu nhu cầu quặng thô và tinh luyện.","Giữ đúng loại nguyên liệu; không thay đổi phẩm chất quặng.","Tránh dùng nhầm vật liệu cần giữ."],
+        ["KM-08","Giao Quặng Tinh Luyện","A/W","Tìm đơn tinh luyện quặng phù hợp nhu cầu.","200 đơn vị thô thành 100 tinh luyện; Luyện Khí thực hiện và nhận kinh nghiệm.","Chỉ ghi nhận một lần tinh luyện."]
     ]],
     ["forestry", "Khai Lâm", "Lâm phu · Tuyển mộc · Dưỡng lâm", [
-        ["KL-01","Phạt Mộc","A/S","Chọn cây hợp lệ và khai thác","Linh Mộc400/2m hoặc Thanh Trúc350/3m; finite node","Gỗ vào kho"],
-        ["KL-02","Định Lâm","I/W","Đọc trữ lượng và refill thật","Chung KM02, không tuổi cây giả","Biết mẻ khả dụng"],
-        ["KL-03","Lâm Phu Cung Ứng","P/W","Ưu tiên gỗ cho công trình, đan, phù theo BOM","Chung shortage planner KM03; reserve hiện hữu","Phân bổ gỗ cho nhu cầu cạnh tranh"],
-        ["KL-04","Điều Phối Thu Hoạch","P/W","Chọn nguồn/việc khác nếu thiếu mẻ","Chung KM04/KL07; không tăng regen","Giảm idle"],
-        ["KL-05","Tuyển Mộc Theo Công Dụng","I/W","Đối chiếu gỗ đúng ID cho công cụ, phù, gear","Chung KM07; không grade gỗ hoặc thay tùy ý","Không tích sai loại"],
-        ["KL-06","Linh Mộc Cao Tầng","A/S/H","Chọn Thanh Trúc Mộc/Lục Văn Sam","400/300 units, effective selector10; R2 chưa accepted","Đúng vật liệu R2 khi hợp lệ"],
-        ["KL-07","Dưỡng Lâm Luân Phiên","P/P","Giữ nguồn cho nhu cầu sắp tới vs khai thác ngay","Preset KL04, không cộng regen/yield, không khóa ordinary action","Lịch cung ứng phù hợp refill thật"],
-        ["KL-08","Giao Mộc Tinh Luyện","A/W","Mở đơn refine gỗ thật từ BOM thiếu","200→100; LK07 cùng handler","Refined wood có receipt Forge"]
+        ["KL-01","Phạt Mộc","A/S","Chọn cây hợp lệ để khai thác.","Linh Mộc 400 đơn vị/2 phút; Thanh Trúc 350/3 phút. Nguồn hữu hạn.","Gỗ thu được đưa vào kho."],
+        ["KL-02","Định Lâm","I/W","Xem trữ lượng và thời gian hồi phục của nguồn gỗ.","Chỉ tra cứu; không giả định tuổi cây.","Biết số mẻ đủ nguyên liệu."],
+        ["KL-03","Lâm Phu Cung Ứng","P/W","Ưu tiên gỗ cho xây dựng, luyện đan hoặc chế phù.","Đối chiếu vật liệu còn thiếu và lượng đã giữ cho đơn hàng.","Phân bổ gỗ giữa các nhu cầu cạnh tranh."],
+        ["KL-04","Điều Phối Thu Hoạch","P/W","Chọn nguồn hoặc việc khác khi nguồn không đủ mẻ.","Không làm cây hồi phục nhanh hơn.","Giảm thời gian đệ tử nhàn rỗi."],
+        ["KL-05","Tuyển Mộc Theo Công Dụng","I/W","Xem đúng loại gỗ cho khí cụ, phù lục hoặc trang bị.","Không đổi tùy ý loại hay phẩm chất gỗ.","Tránh tích sai vật liệu."],
+        ["KL-06","Linh Mộc Cao Tầng","A/S/H","Chọn Thanh Trúc Mộc hoặc Lục Văn Sam.","Mẻ 400/300 đơn vị; điều kiện chọn hiện hành cấp 10. Vùng 2 chưa nghiệm thu.","Chỉ khai đúng vật liệu vùng 2 khi đủ điều kiện."],
+        ["KL-07","Dưỡng Lâm Luân Phiên","P/P","Cân nhắc giữ nguồn cho nhu cầu sắp tới hay khai thác ngay.","Chưa mở điều phối tự động; không tăng hồi nguồn, sản lượng hoặc khóa khai thác thường.","Lập kế hoạch theo hồi phục thực tế."],
+        ["KL-08","Giao Mộc Tinh Luyện","A/W","Tìm đơn tinh luyện gỗ khi thiếu nguyên liệu.","200 đơn vị thô thành 100 tinh luyện; do Luyện Khí đảm nhiệm.","Gỗ tinh luyện có ghi nhận từ Luyện Khí."]
     ]],
     ["herbalism", "Linh Thực", "Dược nông · Linh chủng · Dưỡng dược", [
-        ["LT-01","Thường Canh","A/S","Gieo→chăm→thu hoạch, chọn cây theo nhu cầu","8 plot, seed/care/Qi, passive release","Grade lot thực vào kho"],
-        ["LT-02","Ươm Chủng","A/S","Đổi nguyên liệu hôm nay lấy giống cho vụ sau","100→1 seed,60s/6m, reserve/transfer","Vòng sản xuất có giống"],
-        ["LT-03","Thúc Sinh","A/S","Chọn nhanh khi cần đan sớm","Growth×.9, Qi×1.25; ceil thật","Đổi Qi lấy thời gian nếu tick giảm"],
-        ["LT-04","Phong Thu","A/S","Chọn tăng thu khi plot thiếu","Yield×1.1, Qi/care×1.25, lot rounding","Đổi input lấy mẻ hữu dụng"],
-        ["LT-05","Dị Biến","A/S","Thử biến dị có consumer","Growth×1.25, yield×.8; admission riêng","Một lot chuyển đổi, không thêm lot"],
-        ["LT-06","Linh Chủng Truyền Thừa","A/S","Nghiên cứu/nhân giống mẫu thật, trồng lại","Base gate+4/prof+10, seed/sample","Nguồn đặc biệt phục vụ đan"],
-        ["LT-07","Dưỡng Linh","A/S","Ưu tiên phẩm chất, soil/tool đúng","Growth×1.1, .05 grade score","Đổi thời gian lấy phân bố grade, không bảo đảm Q4"],
-        ["LT-08","Dưỡng Căn Lâu Năm","A/S","Dành plot cho cây dài ngày có nhu cầu","3 species, plan v2, cap/rejuvenation thật","Đánh đổi plot occupancy"]
+        ["LT-01","Thường Canh","A/S","Gieo giống, chăm sóc rồi thu hoạch theo nhu cầu.","Tám ô trồng; cần giống, chăm sóc và linh khí. Đệ tử có thể rời khi cây tự lớn.","Thu hoạch đúng lô và phẩm chất."],
+        ["LT-02","Ươm Chủng","A/S","Dùng nguyên liệu hiện có để nhân giống cho vụ sau.","100 đơn vị nguyên liệu thành 1 hạt giống; 60 giây công, 6 phút danh định. Có giữ và chuyển giống.","Duy trì nguồn giống cho vụ mới."],
+        ["LT-03","Thúc Sinh","A/S","Thúc cây lớn nhanh khi cần dược liệu sớm.","Thời gian sinh trưởng ×0,9; linh khí ×1,25; làm tròn theo nhịp thời gian.","Đổi linh khí lấy thời gian nếu thực sự rút ngắn."],
+        ["LT-04","Phong Thu","A/S","Tăng thu hoạch khi thiếu ô trồng.","Sản lượng ×1,1; linh khí và chăm sóc ×1,25; làm tròn theo lô.","Đổi vật tư lấy sản lượng hữu dụng."],
+        ["LT-05","Dị Biến","A/S","Thử biến dị cây có mục đích sử dụng.","Thời gian ×1,25; sản lượng ×0,8; có điều kiện riêng.","Chuyển đổi một lô, không sinh thêm lô."],
+        ["LT-06","Linh Chủng Truyền Thừa","A/S","Nghiên cứu, nhân giống từ mẫu và trồng lại.","Điều kiện cơ sở tăng 4, cấp nghề tăng 10 theo tuyến hiện hữu; cần giống hoặc mẫu.","Tạo nguồn dược liệu đặc biệt cho luyện đan."],
+        ["LT-07","Dưỡng Linh","A/S","Ưu tiên phẩm chất bằng đất và khí cụ phù hợp.","Thời gian ×1,1; điểm phẩm chất +0,05.","Đổi thời gian lấy cơ hội phẩm chất, không bảo đảm bậc 4."],
+        ["LT-08","Dưỡng Căn Lâu Năm","A/S","Dành ô trồng cho dược liệu dài ngày có nhu cầu.","Ba loài theo quy cách hiện hành; có giới hạn và hồi phục riêng.","Cân nhắc thời gian chiếm ô trồng."]
     ]],
     ["alchemy", "Luyện Đan", "Dược sư · Tu luyện · Đột phá", [
-        ["LD-01","Nhận Đan Phương","I/S","Xem formula/gate/consumer trước khi chọn","Max registry/raw gate; no new learning gate","Tránh chế sai"],
-        ["LD-02","Phối Dược","A/S","Q1 conserve vs premium allocation","70/30, catalyst tách, native grade roll","Đổi herb quý lấy grade/yield hữu ích"],
-        ["LD-03","Hồi Xuân","A/S","Chế heal theo nhu cầu recovery","R1Q1 herb300+wood50→30","HP consumer, không sửa 80%/5s"],
-        ["LD-04","Dược Phẩm Chuyên Tinh","P/W","Chỉ đề nghị Q cao khi có mục đích heal","Cùng LD02/03; no odds bonus","Tránh dùng phí premium"],
-        ["LD-05","Tụ Khí Luyện Đan","A/S","Chọn Tu Vi recipe theo người đủ điều kiện","R1Q1 herb400+grain200+wood50→20","Giữ satiety/consumer"],
-        ["LD-06","Luyện Thể Đan Pháp","A/S","Body recipe cạnh tranh ore với Forge","R1Q1 grain400+herb100+ore100+wood50→20","Nhu cầu Body thật"],
-        ["LD-07","Đột Phá Đan Pháp","A/S","Chuẩn bị manual gate thực","R1Q1 herb500+grain200+wood100→3","Không auto attempt/đổi odds"],
-        ["LD-08","Cải Phương","A/S","Chọn một trong sáu alternate BOM thật","Thay100 base bằng100 special, catalyst theo row","Đổi công trồng quý lấy vật liệu khác"]
+        ["LD-01","Nhận Đan Phương","I/S","Xem đan phương, điều kiện chế và người sử dụng.","Theo danh mục và điều kiện hiện hành; không thêm khóa học nghề.","Tránh chọn sai đan phương."],
+        ["LD-02","Phối Dược","A/S","Cân nhắc tiết kiệm nguyên liệu bậc 1 hay dùng dược liệu quý.","Tỷ lệ chính/phụ 70/30; chất xúc tác riêng; phẩm chất theo quy tắc hiện hành.","Đổi dược liệu quý lấy phẩm chất và sản lượng hữu dụng."],
+        ["LD-03","Hồi Xuân","A/S","Chế Hồi Xuân Đan khi có nhu cầu hồi phục.","Vùng 1 bậc 1: 300 dược liệu + 50 gỗ → 30 viên.","Giữ nguyên quy tắc hồi HP 80% và 5 giây hiện hữu."],
+        ["LD-04","Dược Phẩm Chuyên Tinh","P/W","Cân nhắc đan phẩm chất cao nếu có nhu cầu hồi phục.","Cùng tuyến Phối Dược và Hồi Xuân; không cộng xác suất phẩm chất.","Tránh lãng phí dược liệu quý."],
+        ["LD-05","Tụ Khí Luyện Đan","A/S","Chọn Tu Vi Đan cho đệ tử đủ điều kiện.","Vùng 1 bậc 1: 400 dược liệu + 200 linh cốc + 50 gỗ → 20 viên.","Giữ giới hạn bão hòa và điều kiện dùng đan."],
+        ["LD-06","Luyện Thể Đan Pháp","A/S","Chế Luyện Thể Đan, cân nhắc quặng dành cho Luyện Khí.","Vùng 1 bậc 1: 400 linh cốc + 100 dược liệu + 100 quặng + 50 gỗ → 20 viên.","Đáp ứng nhu cầu luyện thể thực tế."],
+        ["LD-07","Đột Phá Đan Pháp","A/S","Chuẩn bị Đột Phá Đan cho đệ tử sắp phá cảnh.","Vùng 1 bậc 1: 500 dược liệu + 200 linh cốc + 100 gỗ → 3 viên.","Không tự đột phá hay đổi xác suất."],
+        ["LD-08","Cải Phương","A/S","Chọn một trong sáu đan phương thay thế hiện hữu.","Thay 100 đơn vị dược liệu thường bằng 100 đặc biệt; chất xúc tác theo từng phương.","Cân nhắc công trồng dược liệu quý và vật liệu tiết kiệm được."]
     ]],
     ["forging", "Luyện Khí", "Binh khí · Hộ giáp · Khí cụ", [
-        ["LK-01","Nghiên Cứu Khí Phổ","A/S","Research rồi học đúng template cá nhân","Paid native order; no copy","Kiến thức không phải item"],
-        ["LK-02","Chế Khí Cơ Sở","A/S","Chọn exact template/grade, craft","Q1 native gates/BOM","Actual item ID, issue riêng"],
-        ["LK-03","Chú Binh","A/S","Chọn weapon family cho beneficiary thật","Cùng LK02 handler; Q5/6 H","Không auto equip"],
-        ["LK-04","Luyện Binh Chuyên Sâu","A/S","So craft mới với enhance/reroll/refine/promote","Native fees/input, +25","Đầu tư item đang dùng"],
-        ["LK-05","Chú Giáp","A/S","Chọn armor slot/set theo role","Cùng LK02, không new set effect","Đánh đổi weapon vs armor"],
-        ["LK-06","Dưỡng Khí Truyền Công","A/S/H","Transfer/recovery hợp lệ khi đổi đồ","Owner/lock; chân văn max-grade Forge100/prof100 H nếu chưa earned","Không copy enhancement"],
-        ["LK-07","Tinh Luyện Vật Liệu","A/S","Nhận nhu cầu refined thật","200→100,30s/2m, shared Forge","Một receipt và XP"],
-        ["LK-08","Chế Khí Cụ","A/S","Chọn tool cho field worker cụ thể","3 native BOM/output1/equip riêng","Đầu tư sản xuất vs combat"]
+        ["LK-01","Nghiên Cứu Khí Phổ","A/S","Nghiên cứu và học đúng khí phổ cá nhân.","Cần công việc được thanh toán; không sao chép miễn phí.","Học khí phổ chưa tạo ra trang bị."],
+        ["LK-02","Chế Khí Cơ Sở","A/S","Chọn đúng khí phổ và phẩm chất để chế tạo.","Bậc 1 theo điều kiện và vật liệu hiện hữu.","Trang bị thật có định danh và cấp phát riêng."],
+        ["LK-03","Chú Binh","A/S","Chọn họ binh khí cho người sử dụng phù hợp.","Dùng tuyến chế khí hiện hữu; phẩm chất 5–6 chưa mở.","Không tự trang bị."],
+        ["LK-04","Luyện Binh Chuyên Sâu","A/S","So sánh chế mới, cường hóa, luyện lại, tinh luyện hoặc nâng phẩm.","Phí và vật liệu hiện hành; giới hạn cường hóa +25.","Cân nhắc đầu tư vào trang bị đang dùng."],
+        ["LK-05","Chú Giáp","A/S","Chọn giáp đúng vị trí và vai trò.","Dùng tuyến chế khí hiện hữu; không thêm hiệu ứng bộ.","Cân nhắc binh khí và hộ giáp."],
+        ["LK-06","Dưỡng Khí Truyền Công","A/S/H","Chuyển hoặc thu hồi tài nguyên cường hóa khi đổi đồ.","Theo chủ sở hữu và khóa vật phẩm; chân văn tối đa yêu cầu Luyện Khí Đường 100/nghề 100, chưa mở khi chưa đạt.","Không sao chép cường hóa."],
+        ["LK-07","Tinh Luyện Vật Liệu","A/S","Tinh luyện vật liệu theo nhu cầu thực tế.","200 đơn vị thô thành 100 tinh luyện; 30 giây công/2 phút danh định tại Luyện Khí Đường.","Ghi nhận một lần vật liệu và kinh nghiệm."],
+        ["LK-08","Chế Khí Cụ","A/S","Chọn khí cụ cho đệ tử làm Linh Thực.","Ba công thức hiện hữu, mỗi lần một khí cụ; trang bị riêng.","Cân nhắc đầu tư sản xuất và chiến đấu."]
     ]],
     ["logistics", "Giao Thương", "Thương nhân · Giám định · Hành thương", [
-        ["GT-01","Thương Nghiệp","I/W","Xem kênh, quote, net, quota","Direct sale native; không gate thương nhân","Thông tin không XP"],
-        ["GT-02","Ký Thác","A/P","Chủ tự nguyện gửi exact item/qty/min_net","Owner/funds reservation H tới khi duyệt atomic service","Không kho ký gửi thứ hai"],
-        ["GT-03","Quản Thương","P/P","Chọn yêu cầu theo urgency và nhu cầu thật","Same owner/item, cap; không queue Save mới","Không tăng quota"],
-        ["GT-04","Nghị Giá","I/W/H","So offer có thật; premium/đàm phán H","Lv5 đề xuất service mới, basic quote không gate","Chọn net/ETA, không price buff"],
-        ["GT-05","Giám Bảo","I/W","Đọc grade, owner, lock, eligibility","Không reroll/identify fee; Lv1 đề xuất","Giữ, dùng hoặc bán"],
-        ["GT-06","Tầm Thương","A/P","Tìm hàng có thật cho đơn mua funded","Native buy route; new service H","Không virtual stock/ép mua gear"],
-        ["GT-07","Thương Vận","A/S","Dispatch sect surplus thật","R7 one slot,12s=.2XP,one tick, cancel returns","Actual cargo/receipt, không personal reserve"],
-        ["GT-08","Thương Ước","A/H","Hợp đồng phải có buyer/funds/route","H nếu thiếu route; Lv10 đề xuất","Không hợp đồng giả"]
+        ["GT-01","Thương Nghiệp","I/W","Xem kênh bán, báo giá, tiền thực nhận và hạn mức.","Bán trực tiếp hiện hữu không yêu cầu mở nghề Thương nhân.","Tra cứu không nhận kinh nghiệm."],
+        ["GT-02","Ký Thác","A/P","Chủ vật phẩm tự nguyện chọn hàng, số lượng và giá thực nhận tối thiểu.","Chưa mở dịch vụ ký thác; cần cơ chế bảo lưu hàng, tiền và thanh toán đồng bộ được duyệt.","Không tạo thêm kho ký gửi."],
+        ["GT-03","Quản Thương","P/P","Cân nhắc yêu cầu theo mức khẩn cấp và nhu cầu thực.","Đúng chủ, đúng hàng và giới hạn hiện hành; điều phối mới chưa mở.","Không tăng hạn mức giao dịch."],
+        ["GT-04","Nghị Giá","I/W/H","So sánh lời chào mua thật; thương lượng giá cao chưa mở.","Cấp 5 là đề xuất cho dịch vụ mới; xem giá cơ bản không bị khóa.","Cân nhắc tiền thực nhận và thời gian, không tự tăng giá."],
+        ["GT-05","Giám Bảo","I/W","Xem phẩm chất, chủ sở hữu, khóa và điều kiện sử dụng.","Không luyện lại hay thu phí giám định; cấp 1 là đề xuất.","Quyết định giữ, dùng hoặc bán."],
+        ["GT-06","Tầm Thương","A/P","Tìm hàng có thật cho đơn mua đủ tiền.","Tuyến mua hiện hữu; dịch vụ tìm hàng mới chưa mở.","Không tạo kho ảo hoặc ép mua trang bị."],
+        ["GT-07","Thương Vận","A/S","Chuyển hàng dư thừa của tông môn.","Sảnh giao thương cấp 7: một suất, 12 giây công = 0,2 kinh nghiệm; một nhịp, hủy trả hàng.","Ghi nhận hàng thật; không bảo lưu hàng cá nhân."],
+        ["GT-08","Thương Ước","A/H","Xem hợp đồng có người mua, tiền và tuyến vận chuyển.","Chưa mở nếu thiếu tuyến hợp lệ; cấp 10 là đề xuất.","Không lập hợp đồng giả."]
     ]],
     ["talisman", "Phù Lục", "Hộ phù · Chiến phù · Sinh hoạt", [
-        ["PL-01","Nghiên Phù Phổ","A/S","Research/learn exact recipe","Shared Forge, enabled≠earned","Không free charge"],
-        ["PL-02","Chế Phù Khai Quang","A/S","Craft rồi attune tách job","Native fee/input/owner/slot","Actual usable item"],
-        ["PL-03","Hộ Thân Phù Pháp","T/S","Ward tự trigger valid hit HP≤40%","1 charge,damage×.8 native","Chỉ trừ khi effect thật"],
-        ["PL-04","Hồi Xuân Phù Pháp","T/S/H","Chọn recovery charm có consumer","Facility20 và exact trigger","Không tự đổi HP rule"],
-        ["PL-05","Hỏa Vân Phù Pháp","T/S/H","Chọn phù theo native trigger","Facility20,6 charges,ICD20; Combat RESET","Không thêm combat effect"],
-        ["PL-06","Chuyên Phù Chiến Đấu","I/W/H","Xem family/slot/trigger 12 dòng","Chung PL01/02 filter; no new skill","Không coi catalogue là playable"],
-        ["PL-07","Tụ Linh Phù Pháp","T/S","Attune sustained phù training đúng","R1 Tụ Linh facility1, Body theo recipe","Native eligible consumer"],
-        ["PL-08","Bách Nghệ Phù Pháp","T/S","Chọn phù nghề đúng worker/job","8 charge/+5%XP; formation first","Không stack, không yield"]
+        ["PL-01","Nghiên Phù Phổ","A/S","Nghiên cứu và học đúng phù phổ.","Dùng chung Luyện Khí Đường; có trong danh mục không đồng nghĩa đã học.","Không cấp lượt phù miễn phí."],
+        ["PL-02","Chế Phù Khai Quang","A/S","Chế phù và khai quang là hai công việc riêng.","Theo phí, vật liệu, chủ sở hữu và ô trang bị hiện hữu.","Tạo phù thực sự đủ điều kiện dùng."],
+        ["PL-03","Hộ Thân Phù Pháp","T/S","Hộ phù tự kích hoạt khi nhận đòn hợp lệ và HP ≤40%.","Một lượt, sát thương nhận ×0,8 theo tuyến hiện hữu.","Chỉ trừ lượt khi hiệu ứng thực sự xảy ra."],
+        ["PL-04","Hồi Xuân Phù Pháp","T/S/H","Chọn hồi xuân phù đúng người sử dụng.","Công trình cấp 20 và điều kiện kích hoạt cụ thể.","Không đổi quy tắc HP."],
+        ["PL-05","Hỏa Vân Phù Pháp","T/S/H","Chọn Hỏa Vân Phù theo điều kiện kích hoạt hiện hữu.","Công trình cấp 20, 6 lượt, hồi nội bộ 20; thiết kế chiến đấu đang rà soát.","Không thêm hiệu ứng chiến đấu."],
+        ["PL-06","Chuyên Phù Chiến Đấu","I/W/H","Xem 12 dòng chiến phù, ô trang bị và kích hoạt.","Chỉ tra cứu theo phù phổ và chế phù hiện hữu.","Danh mục chưa chứng minh đã dùng được."],
+        ["PL-07","Tụ Linh Phù Pháp","T/S","Khai quang phù duy trì đúng tuyến tu luyện.","Tụ Linh vùng 1 công trình cấp 1; Luyện Thể theo phù phổ.","Chỉ tác dụng lên người đủ điều kiện."],
+        ["PL-08","Bách Nghệ Phù Pháp","T/S","Chọn phù nghề cho đệ tử và việc phù hợp.","8 lượt, +5% kinh nghiệm nghề; ưu tiên trận pháp.","Không cộng dồn với trận, không tăng sản lượng."]
     ]],
     ["formation", "Trận Pháp", "Tụ linh · Sản xuất · Hộ trận", [
-        ["TP-01","Trận Đồ","I/S","Xem provider learned skill và site/beneficiary","Không grant skill","Chọn nơi có người dùng"],
-        ["TP-02","Bố Trận","A/S","Chọn site/provider, funded setup","3 legacy wood+3 essence,24LT,12m,7d","Paid terminal installation"],
-        ["TP-03","Tụ Linh Trận","T/S","Hall valid training","Local +5% cultivation XP","Không global aura"],
-        ["TP-04","Luyện Thể Trận","T/S","Body site valid training","Local +5% body XP; chung TP03 engine","Chọn beneficiary thật"],
-        ["TP-05","Sản Xuất Trận","T/S","Mine/Forest/Field/Alchemy eligible paid work","+5% profession XP, started after install","Không giảm Qi/yield"],
-        ["TP-06","Bách Nghệ Trận","T/S","Hall logistics/Forge three roles","Chung TP05; GT new service H","Không stack phù"],
-        ["TP-07","Hộ Trận Điều Phối","I/H","Xem existing escort đúng đối tượng/site","H nếu chưa verified consumer; Combat RESET","Không global shield"],
-        ["TP-08","Duy Trì Trận Cơ","P/W","Xem expiry và actual benefit trước renew","Existing funded installation, no auto-renew mới","Không phí cho site idle"]
+        ["TP-01","Trận Đồ","I/S","Xem trận đồ đã học, nơi bố trí và người hưởng lợi.","Không tự cấp kỹ năng trận pháp.","Chọn nơi thực sự có người sử dụng."],
+        ["TP-02","Bố Trận","A/S","Chọn nơi bố trận và người đủ điều kiện, thanh toán vật liệu.","3 gỗ (đơn vị cũ) + 3 linh tủy, 24 linh thạch; 12 phút bố trận, hạn 7 ngày.","Chỉ ghi nhận trận sau khi hoàn thành bố trí."],
+        ["TP-03","Tụ Linh Trận","T/S","Hỗ trợ tu luyện hợp lệ tại công trình.","+5% kinh nghiệm tu vi tại nơi đặt trận.","Không tạo hiệu ứng toàn tông môn."],
+        ["TP-04","Luyện Thể Trận","T/S","Hỗ trợ luyện thể tại công trình hợp lệ.","+5% kinh nghiệm luyện thể tại nơi đặt trận; cùng cơ chế Tụ Linh.","Chọn đúng người hưởng lợi."],
+        ["TP-05","Sản Xuất Trận","T/S","Hỗ trợ việc có trả công tại Mỏ, Linh Lâm, Linh Điền hoặc Đan Đường.","+5% kinh nghiệm nghề cho việc bắt đầu sau khi bố trận.","Không giảm linh khí hoặc tăng sản lượng."],
+        ["TP-06","Bách Nghệ Trận","T/S","Hỗ trợ giao thương tại sảnh và ba nghề ở Luyện Khí Đường.","Cùng cơ chế Sản Xuất Trận; dịch vụ giao thương mới chưa mở.","Không cộng dồn phù nghề."],
+        ["TP-07","Hộ Trận Điều Phối","I/H","Xem hộ trận bảo vệ đúng đối tượng và địa điểm.","Chưa mở nếu chưa xác minh người hưởng lợi; thiết kế chiến đấu đang rà soát.","Không tạo lá chắn toàn tông môn."],
+        ["TP-08","Duy Trì Trận Cơ","P/W","Xem hạn trận và lợi ích thật trước khi gia hạn.","Theo bố trận có trả phí hiện hữu; không thêm tự gia hạn.","Tránh tốn phí ở nơi không có người dùng."]
     ]]
 ]
 
@@ -15302,29 +15302,63 @@ func _ir01_label(parent: Control, value: String, font_size: int, color: Color, w
     parent.add_child(label)
     return label
 
+# IR01 premium pass: baseline CI50477191444. Fixed role rail and node rail;
+# only the explanatory body scrolls. No new command or persistent state.
+const IR01_RASTER_SKIN = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
+const IR01_ROLE_ICONS := ["facilities/mine","facilities/forest","facilities/field","facilities/alchemy","facilities/forge","resources/cargo","resources/talisman","resources/manual"]
+
 func _ir01_ref_status(code: String) -> String:
     if code.contains("/H"):
-        return "Giới hạn / HOLD"
+        return "Giới hạn"
     if code.ends_with("/P"):
-        return "Chờ triển khai"
+        return "Chưa mở"
     if code.ends_with("/W"):
         return "Tham chiếu"
-    return "Có tuyến nguồn"
+    return "Có tuyến hiện hữu"
+
+func _ir01_ref_short(code: String) -> String:
+    if code.contains("/H"):
+        return "Hạn"
+    if code.ends_with("/P"):
+        return "Chờ"
+    if code.ends_with("/W"):
+        return "Xem"
+    return "Có"
 
 func _ir01_ref_color(code: String) -> Color:
     if code.contains("/H") or code.ends_with("/P"):
-        return CINNABAR.darkened(0.12)
+        return Color("f1b995")
     if code.ends_with("/W"):
-        return Color(0.38,0.34,0.27)
-    return JADE_DARK
+        return Color("d6c8a3")
+    return Color("b9dfbb")
+
+func _ir01_button_skin(button: Button, selected: bool, font_size: int) -> void:
+    button.add_theme_font_size_override("font_size",font_size)
+    button.add_theme_color_override("font_color",Color("172d27") if selected else Color("f2ecda"))
+    button.add_theme_color_override("font_hover_color",Color("fff1c1"))
+    button.add_theme_color_override("font_pressed_color",Color("fff1c1"))
+    for mode in ["normal","hover","pressed"]:
+        var bg := Color("dcca93") if selected else Color("203e36")
+        if mode == "hover":
+            bg = Color("3d5e4e")
+        elif mode == "pressed":
+            bg = Color("28483d")
+        var style := _style(bg,Color("d5b775") if selected or mode != "normal" else Color("567064"),1,5)
+        style.set_content_margin(SIDE_LEFT,5)
+        style.set_content_margin(SIDE_RIGHT,4)
+        style.set_content_margin(SIDE_TOP,1)
+        style.set_content_margin(SIDE_BOTTOM,1)
+        button.add_theme_stylebox_override(mode,style)
 
 func _ir01_build_profile(scroll: ScrollContainer, disciple: DiscipleState) -> void:
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     var root := HBoxContainer.new()
     root.name = "IR01ProfessionProfile"
-    root.custom_minimum_size.x = maxf(0.0,scroll.size.x-20.0)
+    root.custom_minimum_size = Vector2(0,284)
     root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    root.add_theme_constant_override("separation",10)
+    root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    root.add_theme_constant_override("separation",8)
     scroll.add_child(root)
     _ir01_render_profile(root,disciple,0,0)
 
@@ -15337,10 +15371,11 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
     var wf := WorkforceSystem.new()
     var modifier := ProfessionModifierSystem.new()
     var left := VBoxContainer.new()
-    left.custom_minimum_size.x = 152.0
-    left.add_theme_constant_override("separation",4)
+    left.name = "IR01FixedRoleRail"
+    left.custom_minimum_size.x = 146.0
+    left.add_theme_constant_override("separation",3)
     root.add_child(left)
-    _ir01_label(left,"TÁM NGHỀ · CẤP ĐỘ",11,Color("e4cb92"))
+    _ir01_label(left,"BÁCH NGHỆ · CẤP",11,Color("e4cb92"))
     for i in range(IR01_ROLE_REFERENCE.size()):
         var entry: Array = IR01_ROLE_REFERENCE[i]
         var profession_id := StringName(entry[0])
@@ -15349,34 +15384,39 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         var talent := modifier.profession_talent_grade(disciple,profession_id)
         var button := Button.new()
         button.name = "IR01Role_"+str(profession_id)
-        button.custom_minimum_size = Vector2(152,29)
-        button.text = "%s   Lv%d" % [str(entry[1]),level]
+        button.custom_minimum_size = Vector2(146,29)
+        button.text = "%s · %d" % [str(entry[1]),level]
         button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-        button.add_theme_font_size_override("font_size",13)
-        button.add_theme_color_override("font_color",Color("172d27") if i == role_index else Color("f2ecda"))
-        button.add_theme_color_override("font_hover_color",Color("fff1c1"))
-        button.add_theme_color_override("font_pressed_color",Color("fff1c1"))
-        button.add_theme_stylebox_override("normal",_style(Color("dcca93") if i == role_index else Color("203e36"),Color("d5b775") if i == role_index else Color("567064"),1,6))
-        button.add_theme_stylebox_override("hover",_style(Color("3d5e4e"),Color("d5b775"),1,6))
-        button.add_theme_stylebox_override("pressed",_style(Color("28483d"),Color("d5b775"),1,6))
-        button.tooltip_text = "EXP %.1f · %s" % [xp,"Thiên phú bậc %d"%talent if talent > 0 else "Không có thiên phú nghề"]
+        button.clip_text = true
+        button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+        button.icon = IR01_RASTER_SKIN.texture(IR01_ROLE_ICONS[i])
+        button.expand_icon = true
+        button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+        button.add_theme_constant_override("icon_max_width",19)
+        button.add_theme_constant_override("h_separation",4)
+        _ir01_button_skin(button,i == role_index,13)
+        button.tooltip_text = "%s · Cấp %d · Kinh nghiệm %.1f · %s" % [str(entry[1]),level,xp,"Thiên phú bậc %d"%talent if talent > 0 else "Không có thiên phú nghề"]
         button.pressed.connect(Callable(self,"_ir01_render_profile").bind(root,disciple,i,0))
         left.add_child(button)
     var role: Array = IR01_ROLE_REFERENCE[role_index]
     var pid := StringName(role[0])
     var right := VBoxContainer.new()
+    right.name = "IR01ProfessionReading"
     right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    right.add_theme_constant_override("separation",4)
+    right.add_theme_constant_override("separation",3)
     root.add_child(right)
     var actual_level := wf.profession_level_for_state(state,disciple,pid)
     var actual_xp := wf.profession_xp(disciple,pid)
     var actual_talent := modifier.profession_talent_grade(disciple,pid)
-    _ir01_label(right,"%s  ·  Lv%d" % [str(role[1]),actual_level],20,Color("f0d499"))
-    _ir01_label(right,"EXP %.1f  |  %s  |  Ưu tiên %d/4" % [actual_xp,"Thiên phú %d/5"%actual_talent if actual_talent > 0 else "Không thiên phú",wf.effective_priority(state,disciple,pid)],13,Color("f2ecda"),true)
-    _ir01_label(right,"Chuyên môn: "+str(role[2]),12,Color("d6c8a3"),true)
+    _ir01_label(right,"%s  ·  Cấp %d" % [str(role[1]),actual_level],18,Color("f0d499"))
+    var metrics := _ir01_label(right,"KN %.1f  |  %s  |  Ưu tiên %d/4" % [actual_xp,"Thiên phú %d/5"%actual_talent if actual_talent > 0 else "Không thiên phú",wf.effective_priority(state,disciple,pid)],12,Color("f2ecda"))
+    metrics.tooltip_text = metrics.text.replace("KN ","Kinh nghiệm ")
+    metrics.mouse_filter = Control.MOUSE_FILTER_PASS
+    var specialization := _ir01_label(right,str(role[2]),12,Color("d6c8a3"))
+    specialization.tooltip_text = "Hướng chuyên môn tham chiếu: "+str(role[2])
+    specialization.mouse_filter = Control.MOUSE_FILTER_PASS
     var site := "Chưa gắn công trình" if disciple.worksite_building_id == &"" else _building_name(disciple.worksite_building_id)
     var action := SectMapPresentation.action_label(disciple.current_action)
-    _ir01_label(right,"Hiện tại: %s · %s" % [site,action],12,Color("d9e5d8"),true)
     var reasons: PackedStringArray = []
     if not state.sect.workforce_enabled:
         reasons.append("Hệ nghề chưa bật")
@@ -15390,56 +15430,86 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         reasons.append("Có công việc đang nhận")
     if not disciple.active_pve_encounter_id.is_empty():
         reasons.append("Đang PvE")
-    if not reasons.is_empty():
-        _ir01_label(right,"Tình trạng: "+" · ".join(reasons),12,Color("f1b995"),true)
-    _ir01_label(right,"8 KỸ THUẬT THAM CHIẾU",11,Color("e4cb92"))
-    var grid := GridContainer.new()
-    grid.columns = 2
-    grid.add_theme_constant_override("h_separation",5)
-    grid.add_theme_constant_override("v_separation",4)
-    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    right.add_child(grid)
+    var columns := HBoxContainer.new()
+    columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    columns.add_theme_constant_override("separation",6)
+    right.add_child(columns)
+    var node_rail := VBoxContainer.new()
+    node_rail.name = "IR01FixedNodeRail"
+    node_rail.custom_minimum_size.x = 174.0
+    node_rail.add_theme_constant_override("separation",2)
+    columns.add_child(node_rail)
+    _ir01_label(node_rail,"8 KỸ THUẬT THAM CHIẾU",10,Color("e4cb92"))
     var nodes: Array = role[3]
     for i in range(nodes.size()):
         var row: Array = nodes[i]
+        var code := str(row[2])
+        var line := HBoxContainer.new()
+        line.add_theme_constant_override("separation",3)
+        node_rail.add_child(line)
         var choice := Button.new()
         choice.name = "IR01Node_"+str(row[0])
         choice.text = str(row[1])
+        choice.clip_text = true
         choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-        choice.custom_minimum_size = Vector2(100,28)
+        choice.custom_minimum_size = Vector2(100,23)
         choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         choice.alignment = HORIZONTAL_ALIGNMENT_LEFT
-        choice.add_theme_font_size_override("font_size",12)
-        choice.add_theme_color_override("font_color",Color("192d27") if node_index == i else (Color("f1bc98") if str(row[2]).contains("/H") or str(row[2]).ends_with("/P") else Color("f2ecda")))
-        choice.add_theme_color_override("font_hover_color",Color("fff1c1"))
-        choice.add_theme_color_override("font_pressed_color",Color("fff1c1"))
-        choice.add_theme_stylebox_override("normal",_style(Color("dcca93") if node_index == i else Color("203e36"),Color("d5b775") if node_index == i else Color("567064"),1,5))
-        choice.add_theme_stylebox_override("hover",_style(Color("3d5e4e"),Color("d5b775"),1,5))
-        choice.add_theme_stylebox_override("pressed",_style(Color("28483d"),Color("d5b775"),1,5))
-        choice.tooltip_text = str(row[0])+" · "+str(row[1])+" · "+_ir01_ref_status(str(row[2]))
+        _ir01_button_skin(choice,node_index == i,12)
+        choice.tooltip_text = str(row[0])+" · "+str(row[1])+" · "+_ir01_ref_status(code)
         choice.pressed.connect(Callable(self,"_ir01_render_profile").bind(root,disciple,role_index,i))
-        grid.add_child(choice)
+        line.add_child(choice)
+        var tag := _ir01_label(line,_ir01_ref_short(code),10,_ir01_ref_color(code))
+        tag.custom_minimum_size.x = 27
+        tag.size_flags_horizontal = Control.SIZE_SHRINK_END
+        tag.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        tag.tooltip_text = _ir01_ref_status(code)
+        tag.mouse_filter = Control.MOUSE_FILTER_PASS
     var detail := PanelContainer.new()
     detail.name = "IR01CapabilityDetail"
+    detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    detail.custom_minimum_size.x = 100
     detail.add_theme_stylebox_override("panel",_style(Color("1c3932"),Color("8c815c"),1,7))
-    right.add_child(detail)
+    columns.add_child(detail)
     var margin := MarginContainer.new()
     for side in ["left","right","top","bottom"]:
-        margin.add_theme_constant_override("margin_"+side,8)
+        margin.add_theme_constant_override("margin_"+side,6)
     detail.add_child(margin)
-    var body := VBoxContainer.new()
-    body.add_theme_constant_override("separation",4)
-    margin.add_child(body)
+    var reading := VBoxContainer.new()
+    reading.add_theme_constant_override("separation",3)
+    margin.add_child(reading)
     var selected: Array = nodes[node_index]
     var code := str(selected[2])
     var kind := {"A":"Chủ động","P":"Chính sách","T":"Kích hoạt","I":"Tra cứu"}
-    _ir01_label(body,str(selected[1])+" · "+str(selected[0]),15,Color("f0d499"),true)
-    _ir01_label(body,str(kind.get(code.get_slice("/",0),"Tham chiếu"))+" · "+_ir01_ref_status(code),12,Color("f1b995") if code.contains("/H") or code.ends_with("/P") else Color("c8dfc3"),true)
-    _ir01_label(body,"Công dụng: "+str(selected[3]),13,Color("f2ecda"),true)
-    _ir01_label(body,"Điều kiện theo V5: "+str(selected[4]),13,Color("f2ecda"),true)
-    _ir01_label(body,"Kết quả mục tiêu: "+str(selected[5]),13,Color("f2ecda"),true)
-    _ir01_label(body,"Chưa xác minh khả dụng / đã học / đã sử dụng cho đệ tử này. Thao tác tại công trình hiện hữu.",12,Color("d6c8a3"),true)
-
+    var title := _ir01_label(reading,str(selected[1]),15,Color("f0d499"),true)
+    title.tooltip_text = str(selected[0])+" · "+str(selected[1])
+    title.mouse_filter = Control.MOUSE_FILTER_PASS
+    _ir01_label(reading,str(kind.get(code.get_slice("/",0),"Tham chiếu"))+" · "+_ir01_ref_status(code),11,_ir01_ref_color(code),true)
+    var explanation := ScrollContainer.new()
+    explanation.name = "IR01DetailScroll"
+    explanation.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    explanation.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+    explanation.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    explanation.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    explanation.custom_minimum_size.y = 65
+    reading.add_child(explanation)
+    var body := VBoxContainer.new()
+    body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    body.add_theme_constant_override("separation",3)
+    explanation.add_child(body)
+    _ir01_label(body,"CÔNG DỤNG",10,Color("e4cb92"))
+    _ir01_label(body,str(selected[3]),12,Color("f2ecda"),true)
+    _ir01_label(body,"ĐIỀU KIỆN THAM CHIẾU",10,Color("e4cb92"))
+    _ir01_label(body,str(selected[4]),12,Color("f2ecda"),true)
+    _ir01_label(body,"KẾT QUẢ MỤC TIÊU",10,Color("e4cb92"))
+    _ir01_label(body,str(selected[5]),12,Color("f2ecda"),true)
+    _ir01_label(body,"ĐỆ TỬ HIỆN TẠI",10,Color("e4cb92"))
+    _ir01_label(body,"%s · %s" % [site,action],12,Color("d9e5d8"),true)
+    if not reasons.is_empty():
+        _ir01_label(body,"Tình trạng: "+" · ".join(reasons),12,Color("f1b995"),true)
+    _ir01_label(body,"Chưa xác minh đệ tử đã học, đã dùng hoặc đủ điều kiện thực hiện. Thao tác tại công trình hiện hữu.",11,Color("d6c8a3"),true)
 
 
 func _technique_tab_text(disciple: DiscipleState) -> String:
