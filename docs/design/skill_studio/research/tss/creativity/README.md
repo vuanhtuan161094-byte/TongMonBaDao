@@ -51,3 +51,7 @@ Used pinned project-director/gameplay-closure skill instructions and existing pu
 ## SSC06 — Simple Sword Design Critique
 
 [SSC06](SSC06.md) is the current recommended concept-delta packet over SSC05, all 29 reviewed. New F13/F29/P14/P16 alternatives and clarified E/profile, defense, fusion, all-passive build constraints. Owner review only; no supersession of old exact selected cards or implementation authority.
+
+## SSC07 — Sword Foundation Final Design
+
+[SSC07](SSC07.md) four exact proposed 12-section E/P04/F07/P12 cards, shared precedence and arithmetic. Await owner vote; no supersession of prior selected authority. Companion F01/F03 FULL interface decision required before activation.
