@@ -15353,16 +15353,89 @@ func _ir01_button_skin(button: Button, selected: bool, font_size: int) -> void:
 func _ir01_build_profile(scroll: ScrollContainer, disciple: DiscipleState) -> void:
     scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-    var root := HBoxContainer.new()
+    # CI50515579642: a container minimum propagated the long explanation
+    # beyond the footer. A plain bounded Control isolates its children's
+    # minimum sizes. Only the inner explanation can scroll.
+    scroll.clip_contents = true
+    var root := Control.new()
     root.name = "IR01ProfessionProfile"
-    root.custom_minimum_size = Vector2(0,284)
     root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     root.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    root.add_theme_constant_override("separation",8)
+    root.clip_contents = true
+    root.mouse_filter = Control.MOUSE_FILTER_PASS
     scroll.add_child(root)
+    root.size = scroll.size
+    root.resized.connect(Callable(self,"_ir01_layout_profile").bind(root),CONNECT_DEFERRED)
     _ir01_render_profile(root,disciple,0,0)
 
-func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_index: int, node_index: int) -> void:
+func _ir01_layout_profile(root: Control) -> void:
+    if not is_instance_valid(root) or root.is_queued_for_deletion():
+        return
+    var rail := root.get_node_or_null("IR01FixedRoleRail") as Control
+    var summary := root.get_node_or_null("IR01ProfessionReading") as Control
+    var nodes := root.get_node_or_null("IR01FixedNodeRail") as Control
+    var detail := root.get_node_or_null("IR01CapabilityDetail") as Panel
+    if rail == null or summary == null or nodes == null or detail == null:
+        return
+    var extent := root.size
+    var rail_width := 146.0
+    var main_x := rail_width+8.0
+    var main_width := maxf(0.0,extent.x-main_x)
+    var node_width := clampf(floorf(main_width*0.46),184.0,248.0)
+    var top := 64.0
+    var available := maxf(0.0,extent.y-top)
+    rail.position = Vector2.ZERO
+    rail.size = Vector2(rail_width,extent.y)
+    var role_height := floorf(maxf(0.0,extent.y-22.0)/8.0)
+    for index in range(rail.get_child_count()):
+        var child := rail.get_child(index) as Control
+        if child == null:
+            continue
+        child.position = Vector2(0,0 if index == 0 else 18+(index-1)*role_height)
+        child.size = Vector2(rail_width,16 if index == 0 else role_height-3.0)
+    summary.position = Vector2(main_x,0)
+    summary.size = Vector2(main_width,top-2.0)
+    nodes.position = Vector2(main_x,top)
+    nodes.size = Vector2(node_width,available)
+    var line_height := floorf(maxf(0.0,available-18.0)/8.0)
+    for index in range(nodes.get_child_count()):
+        var line := nodes.get_child(index) as Control
+        if line == null:
+            continue
+        line.position = Vector2(0,0 if index == 0 else 18+(index-1)*line_height)
+        line.size = Vector2(node_width,16 if index == 0 else line_height-2.0)
+        if index > 0:
+            var choice := line.get_child(0) as Button
+            var tag := line.get_child(1) as Label
+            var button_width := node_width-33.0
+            choice.position = Vector2.ZERO
+            choice.size = Vector2(button_width,line.size.y)
+            tag.position = Vector2(button_width+3,0)
+            tag.size = Vector2(30,line.size.y)
+            # Preserve the complete V5 name. Adapt only this label's font
+            # when the existing 12 px text cannot fit its actual button.
+            var font := choice.get_theme_font("font")
+            var font_size := 12
+            var ink_width := button_width-choice.get_theme_stylebox("normal").get_minimum_size().x-2.0
+            if font.get_string_size(choice.text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x > ink_width:
+                font_size = 11
+            choice.add_theme_font_size_override("font_size",font_size)
+    detail.position = Vector2(main_x+node_width+6,top)
+    detail.size = Vector2(maxf(0.0,main_width-node_width-6),available)
+    var title := detail.get_node_or_null("IR01SelectedTitle") as Label
+    var status := detail.get_node_or_null("IR01SelectedStatus") as Label
+    var explanation := detail.get_node_or_null("IR01DetailScroll") as ScrollContainer
+    if title == null or status == null or explanation == null:
+        return
+    var inner_width := maxf(0.0,detail.size.x-16.0)
+    title.position = Vector2(8,5)
+    title.size = Vector2(inner_width,36)
+    status.position = Vector2(8,42)
+    status.size = Vector2(inner_width,30)
+    explanation.position = Vector2(8,76)
+    explanation.size = Vector2(inner_width,maxf(0.0,detail.size.y-84.0))
+
+func _ir01_render_profile(root: Control, disciple: DiscipleState, role_index: int, node_index: int) -> void:
     if not is_instance_valid(root) or state == null or disciple == null or state.disciples.get(disciple.id) != disciple:
         return
     for child in root.get_children():
@@ -15370,10 +15443,10 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         child.queue_free()
     var wf := WorkforceSystem.new()
     var modifier := ProfessionModifierSystem.new()
-    var left := VBoxContainer.new()
+    var left := Control.new()
     left.name = "IR01FixedRoleRail"
-    left.custom_minimum_size.x = 146.0
-    left.add_theme_constant_override("separation",3)
+    left.clip_contents = true
+    left.mouse_filter = Control.MOUSE_FILTER_PASS
     root.add_child(left)
     _ir01_label(left,"BÁCH NGHỆ · CẤP",11,Color("e4cb92"))
     for i in range(IR01_ROLE_REFERENCE.size()):
@@ -15384,7 +15457,7 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         var talent := modifier.profession_talent_grade(disciple,profession_id)
         var button := Button.new()
         button.name = "IR01Role_"+str(profession_id)
-        button.custom_minimum_size = Vector2(146,29)
+        button.custom_minimum_size = Vector2.ZERO
         button.text = "%s · %d" % [str(entry[1]),level]
         button.alignment = HORIZONTAL_ALIGNMENT_LEFT
         button.clip_text = true
@@ -15402,8 +15475,8 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
     var pid := StringName(role[0])
     var right := VBoxContainer.new()
     right.name = "IR01ProfessionReading"
-    right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    right.add_theme_constant_override("separation",3)
+    right.clip_contents = true
+    right.add_theme_constant_override("separation",1)
     root.add_child(right)
     var actual_level := wf.profession_level_for_state(state,disciple,pid)
     var actual_xp := wf.profession_xp(disciple,pid)
@@ -15430,30 +15503,25 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         reasons.append("Có công việc đang nhận")
     if not disciple.active_pve_encounter_id.is_empty():
         reasons.append("Đang PvE")
-    var columns := HBoxContainer.new()
-    columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    columns.add_theme_constant_override("separation",6)
-    right.add_child(columns)
-    var node_rail := VBoxContainer.new()
+    var node_rail := Control.new()
     node_rail.name = "IR01FixedNodeRail"
-    node_rail.custom_minimum_size.x = 174.0
-    node_rail.add_theme_constant_override("separation",2)
-    columns.add_child(node_rail)
+    node_rail.clip_contents = true
+    node_rail.mouse_filter = Control.MOUSE_FILTER_PASS
+    root.add_child(node_rail)
     _ir01_label(node_rail,"8 KỸ THUẬT THAM CHIẾU",10,Color("e4cb92"))
     var nodes: Array = role[3]
     for i in range(nodes.size()):
         var row: Array = nodes[i]
         var code := str(row[2])
-        var line := HBoxContainer.new()
-        line.add_theme_constant_override("separation",3)
+        var line := Control.new()
+        line.mouse_filter = Control.MOUSE_FILTER_PASS
         node_rail.add_child(line)
         var choice := Button.new()
         choice.name = "IR01Node_"+str(row[0])
         choice.text = str(row[1])
         choice.clip_text = true
         choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-        choice.custom_minimum_size = Vector2(100,23)
-        choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        choice.custom_minimum_size = Vector2.ZERO
         choice.alignment = HORIZONTAL_ALIGNMENT_LEFT
         _ir01_button_skin(choice,node_index == i,12)
         choice.tooltip_text = str(row[0])+" · "+str(row[1])+" · "+_ir01_ref_status(code)
@@ -15466,35 +15534,28 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         tag.tooltip_text = _ir01_ref_status(code)
         tag.mouse_filter = Control.MOUSE_FILTER_PASS
-    var detail := PanelContainer.new()
+    var detail := Panel.new()
     detail.name = "IR01CapabilityDetail"
-    detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    detail.custom_minimum_size.x = 100
+    detail.clip_contents = true
     detail.add_theme_stylebox_override("panel",_style(Color("1c3932"),Color("8c815c"),1,7))
-    columns.add_child(detail)
-    var margin := MarginContainer.new()
-    for side in ["left","right","top","bottom"]:
-        margin.add_theme_constant_override("margin_"+side,6)
-    detail.add_child(margin)
-    var reading := VBoxContainer.new()
-    reading.add_theme_constant_override("separation",3)
-    margin.add_child(reading)
+    root.add_child(detail)
     var selected: Array = nodes[node_index]
     var code := str(selected[2])
     var kind := {"A":"Chủ động","P":"Chính sách","T":"Kích hoạt","I":"Tra cứu"}
-    var title := _ir01_label(reading,str(selected[1]),15,Color("f0d499"),true)
+    var title := _ir01_label(detail,str(selected[1]),15,Color("f0d499"),true)
+    title.name = "IR01SelectedTitle"
     title.tooltip_text = str(selected[0])+" · "+str(selected[1])
     title.mouse_filter = Control.MOUSE_FILTER_PASS
-    _ir01_label(reading,str(kind.get(code.get_slice("/",0),"Tham chiếu"))+" · "+_ir01_ref_status(code),11,_ir01_ref_color(code),true)
+    title.clip_text = true
+    var status := _ir01_label(detail,str(kind.get(code.get_slice("/",0),"Tham chiếu"))+" · "+_ir01_ref_status(code),11,_ir01_ref_color(code),true)
+    status.name = "IR01SelectedStatus"
+    status.clip_text = true
     var explanation := ScrollContainer.new()
     explanation.name = "IR01DetailScroll"
     explanation.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     explanation.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-    explanation.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    explanation.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    explanation.custom_minimum_size.y = 65
-    reading.add_child(explanation)
+    explanation.clip_contents = true
+    detail.add_child(explanation)
     var body := VBoxContainer.new()
     body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     body.add_theme_constant_override("separation",3)
@@ -15510,6 +15571,7 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
     if not reasons.is_empty():
         _ir01_label(body,"Tình trạng: "+" · ".join(reasons),12,Color("f1b995"),true)
     _ir01_label(body,"Chưa xác minh đệ tử đã học, đã dùng hoặc đủ điều kiện thực hiện. Thao tác tại công trình hiện hữu.",11,Color("d6c8a3"),true)
+    _ir01_layout_profile(root)
 
 
 func _technique_tab_text(disciple: DiscipleState) -> String:
