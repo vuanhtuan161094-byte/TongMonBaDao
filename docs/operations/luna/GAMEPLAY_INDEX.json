@@ -1391,6 +1391,221 @@
         "vfx_scoped_policy_and_jx_final_section_preserved": true
       },
       "limits": "Only debug capability exercised live, others registered but not individually online-tested. No full Godot runtime/owner visual acceptance or project CPU/GPU/time/token benchmark. Actual local DNS failure separate from GitHub runner."
+    },
+    "visual_sync": {
+      "version": 1,
+      "review_pin": "cc84c24ed0aef641db20a0ad98d8d17c3495ee3f",
+      "required_lanes": [
+        "map",
+        "character",
+        "monster",
+        "pve",
+        "ui",
+        "ux",
+        "hud",
+        "vfx",
+        "asset",
+        "runtime"
+      ],
+      "lanes": [
+        {
+          "id": "map",
+          "target": "R01 V4 SwordWorldLandscape / Kiếm Thế",
+          "active": "canonical SectIsometricWorldV1; V4 isolated test subclass",
+          "stage": "SOURCE_CANDIDATE",
+          "legacy_fallback": true,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+            "godot/tests/presentation/r01_v4_pilot_capture.gd",
+            "godot/art/pve_direct_map/realm_landscape_profiles.json",
+            "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
+            "docs/operations/luna/checkpoint/pve.md"
+          ],
+          "proof": "pilot explicitly isolated; no production renderer reference; CI586 canonical gameplay map versus isolated candidate",
+          "blocker": "V4 not promoted; owner visual acceptance then authorized integration."
+        },
+        {
+          "id": "character",
+          "target": "AS48/49 approved Front identity; V3/PVO03",
+          "active": "PVO03→V3→legacy fallback; latest movie only AS48 draw receipt",
+          "stage": "INTEGRATED",
+          "legacy_fallback": true,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+            "docs/operations/luna/checkpoint/art.md",
+            "godot/tests/presentation/onegame_pve_movie_capture.gd"
+          ],
+          "proof": "artifact17291100432: AS48 attack255/cast135/hit19/idle856/run351; other identities not established",
+          "blocker": "Preserve identity freeze; exact target actor and clip proof."
+        },
+        {
+          "id": "monster",
+          "target": "actual approved monster species art",
+          "active": "canonical monster frame path; prior R02 species art missing",
+          "stage": "INTEGRATED",
+          "legacy_fallback": true,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+            "docs/operations/luna/checkpoint/pve.md"
+          ],
+          "proof": "source _draw_pve_actor; no all-species draw receipt",
+          "blocker": "Verify target species/clip and fallback in authorized capture."
+        },
+        {
+          "id": "pve",
+          "target": "canonical live continuous PvE",
+          "active": "P0 HP0 settlement; V4 test only",
+          "stage": "INTEGRATED",
+          "legacy_fallback": false,
+          "acceptance": "FUNCTIONAL_ONLY",
+          "checks": [
+            "godot/src/presentation/p3_2_landscape_sect.gd",
+            "godot/src/simulation/combat/pve_per_kill_reward_v1.gd",
+            "docs/operations/luna/checkpoint/pve.md"
+          ],
+          "proof": "GS01 report: six real members,168 unique hits, no forced damage/gates",
+          "blocker": "Keep gameplay LOCK; map visual dependency open."
+        },
+        {
+          "id": "ui",
+          "target": "FG10 premium / Imperial UI02",
+          "active": "bd11b09a source; browser build completed, exact images not reviewed here",
+          "stage": "INTEGRATED",
+          "legacy_fallback": false,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/src/presentation/uiux/fg10_golden_profile_skin.gd",
+            "godot/src/presentation/uiux/imperial_ui02_skin.gd",
+            "godot/src/presentation/art05_onegame_cinematic_ui.gd",
+            "docs/operations/luna/checkpoint/uiux.md"
+          ],
+          "proof": "run50439396376 build SUCCESS; P1a functional LOCK separate",
+          "blocker": "Current visual review, not CI581 approval."
+        },
+        {
+          "id": "ux",
+          "target": "31 decisions, UI01–08 grammar",
+          "active": "native commands + UI03 candidate; seven other domains not rolled out",
+          "stage": "SOURCE_CANDIDATE",
+          "legacy_fallback": false,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/src/presentation/p3_2_landscape_sect.gd",
+            "godot/src/presentation/art05_onegame_cinematic_ui.gd",
+            "docs/operations/luna/checkpoint/uiux.md"
+          ],
+          "proof": "actual source and UI checkpoint",
+          "blocker": "No unapproved new GT/Save/wage; scoped UX only."
+        },
+        {
+          "id": "hud",
+          "target": "GS01 paid loot reveal + combat HUD",
+          "active": "3875b6e0 native capture on old map",
+          "stage": "INTEGRATED",
+          "legacy_fallback": true,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/src/presentation/p3_2_landscape_sect.gd",
+            "godot/src/presentation/uiux/gs01_loot_feed.gd",
+            "godot/tests/presentation/onegame_pve_movie_capture.gd",
+            "docs/operations/luna/checkpoint/uiux.md"
+          ],
+          "proof": "artifact17291100432 18 native frames, pve:thanh_truc_lam:c01:31012026:0:0:slot:C01:S07:g1",
+          "blocker": "Native effect exists; latest-art acceptance blocked."
+        },
+        {
+          "id": "vfx",
+          "target": "premium art-first; Combat VFX HOLD",
+          "active": "existing V9 P2; E01/F10 candidates separate; GS01 scoped",
+          "stage": "SOURCE_CANDIDATE",
+          "legacy_fallback": true,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/src/presentation/p3/pve_v9_p2_spell_vfx.gd",
+            "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+            "godot/src/presentation/uiux/gs01_loot_feed.gd",
+            "docs/operations/luna/checkpoint/vfx.md"
+          ],
+          "proof": "actual runtime source and owner REWORK/HOLD",
+          "blocker": "No rejected references or new combat activation."
+        },
+        {
+          "id": "asset",
+          "target": "asset gate / consumed runtime manifests",
+          "active": "source candidates coexist with canonical assets; GS01 foil committed",
+          "stage": "INTEGRATED",
+          "legacy_fallback": true,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/art/pve_direct_map/realm_landscape_profiles.json",
+            "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+            "godot/tests/presentation/r01_v4_pilot_capture.gd",
+            "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg",
+            "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
+            "docs/operations/luna/checkpoint/art.md"
+          ],
+          "proof": "V4 staged source not canonical; bounded source pins",
+          "blocker": "Exact consumed assets, provenance and rights needed."
+        },
+        {
+          "id": "runtime",
+          "target": "ONE GAME Godot4.7.2/Web1280×720",
+          "active": "3875b6e0 verified native legacy composition",
+          "stage": "INTEGRATED",
+          "legacy_fallback": true,
+          "acceptance": "OPEN",
+          "checks": [
+            "godot/tests/presentation/onegame_pve_movie_capture.gd",
+            ".github/workflows/ci-smoke.yml",
+            "godot/src/presentation/p3_2_landscape_sect.gd",
+            "godot/src/presentation/p3/sect_isometric_world_v1.gd"
+          ],
+          "proof": "run50440631151 smoke+native PASS; artifact17291100432 CRC PASS; Web skipped",
+          "blocker": "New integrated approved-art evidence required."
+        }
+      ],
+      "tracked_blobs": {
+        "godot/src/presentation/p3/sect_isometric_world_v1.gd": "e9c8edb332c74a4fc416a278201a5255340f4ff8",
+        "godot/tests/presentation/r01_v4_pilot_capture.gd": "03856eba3e17ced8a3282f9e58c35b1ad6b091f4",
+        "godot/art/pve_direct_map/realm_landscape_profiles.json": "fc00a5236c125c75f38307a3cf2aac4451ee4565",
+        "godot/src/presentation/p3_2_landscape_sect.gd": "7be3d38d075ba5528c5562a128f63cdd083e60d5",
+        "godot/src/presentation/art05_onegame_cinematic_ui.gd": "094d1efb36ededca903f526e63d13bfe4f9811cb",
+        "godot/src/presentation/uiux/fg10_golden_profile_skin.gd": "7d1113f170cd238d7eca76459c699c58ad279bf6",
+        "godot/src/presentation/uiux/imperial_ui02_skin.gd": "ebb4f245838f3620c931609f2b1555a887b9ab77",
+        "godot/src/presentation/uiux/gs01_loot_feed.gd": "38ff62c526b51c634e9907c52bc467d100721aa4",
+        "godot/src/presentation/p3/pve_v9_p2_spell_vfx.gd": "9fee84da91c3d64ca96c30d7cddaaa4045b7a5be",
+        "godot/src/simulation/combat/pve_per_kill_reward_v1.gd": "f70f8d8d25a8e3486a0284a122e865a6d5528a0c",
+        "godot/tests/presentation/onegame_pve_movie_capture.gd": "7f28a3ace99f39ac275863f60aa4f166e5d7a745",
+        "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "ea6d36781466aeee2c554a30d55860c1c8d17839",
+        "docs/operations/luna/checkpoint/art.md": "5c60431178e4cb5b83a063cd7c90fc1e663b3a8e",
+        "docs/operations/luna/checkpoint/pve.md": "488cb86d929d018ca70c5ce8fff4f83030d94be9",
+        "docs/operations/luna/checkpoint/uiux.md": "e2b78079572fdf65bf823659cb68ad7fa05e78c6",
+        "docs/operations/luna/checkpoint/vfx.md": "6561e219f77824b0553fef73181caf480cec4ebc",
+        "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg": "08d10bb1a79ce91bed2a4482f2d940df301ecd03",
+        ".github/workflows/ci-smoke.yml": "371ca095379c2954da28797c1398fc938dc95f68"
+      },
+      "baseline": {
+        "source_sha": "3875b6e09a53d5431cc53006308420e9c5652af4",
+        "artifact_id": 17291100432,
+        "run_id": 50440631151,
+        "sha256": "5d72024054358318e473181edd3d6f0fb3497be3382b3d0bccc94a014c797a13",
+        "runtime_verified": true,
+        "owner_visual_accepted": false,
+        "legacy_lanes": [
+          "map",
+          "character",
+          "monster",
+          "hud",
+          "vfx",
+          "asset",
+          "runtime"
+        ],
+        "note": "18 actual GS01 frames, old canonical map; historical/reference only."
+      },
+      "policy": "Cross-system production/acceptance fails closed for missing/changed pins, candidate/fallback/open/functional-only lanes, unknown or unaccepted baseline. Reference or isolated candidate inspection only within separate authorized scope. Never infer permission from HEAD/CI. Update existing index after verified exact consumer/artifact/owner evidence. One director + one specialist unchanged; connector-only same gate."
     }
   },
   "checkpoint_sections": {
