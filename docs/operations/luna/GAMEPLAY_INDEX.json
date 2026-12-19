@@ -1404,7 +1404,7 @@
     },
     "visual_sync": {
       "version": 1,
-      "review_pin": "6062ba287a92635098be5a7e5d79756af9d0bb9c",
+      "review_pin": "0c541efafe7ff1843e8713bd210d15fbcf8e8705",
       "required_lanes": [
         "map",
         "character",
@@ -1420,8 +1420,8 @@
       "lanes": [
         {
           "id": "map",
-          "target": "R01 V4 CI589 exact selected delivery target — ART ITERATION FROZEN",
-          "active": "Canonical SectIsometricWorldV1 blob e9c8edb unchanged; GroundMaterialWorld only in isolated r01_v4_pilot_capture.gd",
+          "target": "R01–R06 only: CI589 frozen delivery, R02/R03 preserved, R04 V4 and R05/R06 authored candidates",
+          "active": "0c541efa source consumer with workspace-only R01 pack; R05/R06 isolated six-map review",
           "stage": "SOURCE_CANDIDATE",
           "legacy_fallback": true,
           "acceptance": "OPEN",
@@ -1430,10 +1430,24 @@
             "godot/tests/presentation/r01_v4_pilot_capture.gd",
             "godot/art/pve_direct_map/realm_landscape_profiles.json",
             "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
-            "docs/operations/luna/checkpoint/pve.md"
+            "docs/operations/luna/checkpoint/pve.md",
+            "godot/src/presentation/p3/r01_v4_delivery_world.gd",
+            "godot/src/presentation/p3/pve_six_map_batch_world.gd",
+            "godot/src/presentation/p3/pve_sect_world_view_v1.gd",
+            "godot/tests/presentation/pve_realm_landscape_batch_capture.gd",
+            "godot/art/pve_direct_map/atlas/R05_R05-H01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R05_VOL-P01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R05_VOL-W01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R05_six_ground.webp",
+            "godot/art/pve_direct_map/atlas/R05_six_map.json",
+            "godot/art/pve_direct_map/atlas/R06_R06-H01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R06_WST-P01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R06_WST-W01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R06_six_ground.webp",
+            "godot/art/pve_direct_map/atlas/R06_six_map.json"
           ],
-          "proof": "CI589 c1ba2b06 run50443198781 artifact17291921006 SHA256 caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b CRC PASS, six native 1280x720 PNGs, all before images byte-identical to CI588 pilot. Four PXT08 pages; 144/144 drawn regions, 4463ms bake, 22 drawn IDs unchanged. VISUAL REWORK. Director selects this exact baseline as pragmatic delivery target, not owner visual acceptance or production activation.",
-          "blocker": "Art iteration stopped by delegated director decision 19 Dec; canonical integration only after authorized production transfer and exact combined runtime/consumer proof. No further art research or layout redesign."
+          "proof": "CI589 c1ba2b06 run50443198781 artifact17291921006 SHA256 caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b CRC PASS, six native 1280x720 PNGs, all before images byte-identical to CI588 pilot. Four PXT08 pages; 144/144 drawn regions, 4463ms bake, 22 drawn IDs unchanged. VISUAL REWORK. Director selects this exact baseline as pragmatic delivery target, not owner visual acceptance or production activation.; 6f453de7 exact R05/R06 binaries and 0c541efa delivery source, run50459674698 smoke PASS only.",
+          "blocker": "Exact native six-map artifact, persistent R01 pack, owner and Web acceptance pending. No R4+ activation."
         },
         {
           "id": "character",
@@ -1555,10 +1569,24 @@
             "godot/tests/presentation/r01_v4_pilot_capture.gd",
             "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg",
             "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
-            "docs/operations/luna/checkpoint/art.md"
+            "docs/operations/luna/checkpoint/art.md",
+            "godot/src/presentation/p3/r01_v4_delivery_world.gd",
+            "godot/src/presentation/p3/pve_six_map_batch_world.gd",
+            "godot/src/presentation/p3/pve_sect_world_view_v1.gd",
+            "godot/tests/presentation/pve_realm_landscape_batch_capture.gd",
+            "godot/art/pve_direct_map/atlas/R05_R05-H01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R05_VOL-P01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R05_VOL-W01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R05_six_ground.webp",
+            "godot/art/pve_direct_map/atlas/R05_six_map.json",
+            "godot/art/pve_direct_map/atlas/R06_R06-H01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R06_WST-P01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R06_WST-W01_RGBA.webp",
+            "godot/art/pve_direct_map/atlas/R06_six_ground.webp",
+            "godot/art/pve_direct_map/atlas/R06_six_map.json"
           ],
           "proof": "CI589 exact four PXT08 source hashes verified by native receipt, 144/144 regional rasters, 11 pages/50 registered regions, 22 unique drawn IDs, no new props. Full-review resident cache, no production LRU, fringe legacy. Integrated consumed-art manifest still missing.",
-          "blocker": "Production residency/bake lifecycle and Web target evidence; exact consumed approved art and provenance required."
+          "blocker": "Native consumption and R01 persistent verified pack/Web evidence pending; exact source atlas pixels verified."
         },
         {
           "id": "runtime",
@@ -1571,15 +1599,19 @@
             "godot/tests/presentation/onegame_pve_movie_capture.gd",
             ".github/workflows/ci-smoke.yml",
             "godot/src/presentation/p3_2_landscape_sect.gd",
-            "godot/src/presentation/p3/sect_isometric_world_v1.gd"
+            "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+            "godot/src/presentation/p3/r01_v4_delivery_world.gd",
+            "godot/src/presentation/p3/pve_six_map_batch_world.gd",
+            "godot/src/presentation/p3/pve_sect_world_view_v1.gd",
+            "godot/tests/presentation/pve_realm_landscape_batch_capture.gd"
           ],
           "proof": "CI589 smoke+native SUCCESS, isolated V4 material pilot separate from live legacy PvE in same artifact. GS01 18 real frames, 161 unique hits, no forced damage/gates; AS48 draws only exact recorded family. Web skipped.",
-          "blocker": "No V4+GS01 shared approved capture; no production cache or Web acceptance."
+          "blocker": "Run50459674698 native pending, pack generated in runner only, Web and owner open."
         }
       ],
       "tracked_blobs": {
         "godot/src/presentation/p3/sect_isometric_world_v1.gd": "e9c8edb332c74a4fc416a278201a5255340f4ff8",
-        "godot/tests/presentation/r01_v4_pilot_capture.gd": "7eafdb943d738f85e34e29fceddcba16ba1de423",
+        "godot/tests/presentation/r01_v4_pilot_capture.gd": "e2c0200362bb585a8b6ea347b702da6eeb589704",
         "godot/art/pve_direct_map/realm_landscape_profiles.json": "fc00a5236c125c75f38307a3cf2aac4451ee4565",
         "godot/src/presentation/p3_2_landscape_sect.gd": "7be3d38d075ba5528c5562a128f63cdd083e60d5",
         "godot/src/presentation/art05_onegame_cinematic_ui.gd": "094d1efb36ededca903f526e63d13bfe4f9811cb",
@@ -1588,14 +1620,28 @@
         "godot/src/presentation/uiux/gs01_loot_feed.gd": "38ff62c526b51c634e9907c52bc467d100721aa4",
         "godot/src/presentation/p3/pve_v9_p2_spell_vfx.gd": "9fee84da91c3d64ca96c30d7cddaaa4045b7a5be",
         "godot/src/simulation/combat/pve_per_kill_reward_v1.gd": "f70f8d8d25a8e3486a0284a122e865a6d5528a0c",
-        "godot/tests/presentation/onegame_pve_movie_capture.gd": "7f28a3ace99f39ac275863f60aa4f166e5d7a745",
-        "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "e8ced073ead6832796c7bdcd0789b8aacad2be4e",
+        "godot/tests/presentation/onegame_pve_movie_capture.gd": "286a01acebfe29e2c9a3e002d9183605d67b1cda",
+        "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "ed57f7226237d64931d422d1fdeab52c19b2f7af",
         "docs/operations/luna/checkpoint/art.md": "5c60431178e4cb5b83a063cd7c90fc1e663b3a8e",
-        "docs/operations/luna/checkpoint/pve.md": "3073dc40447a12087a4fec37ea72a0200c2e0c83",
+        "docs/operations/luna/checkpoint/pve.md": "c825ed247883022fb18529d80efe583ebce3c73e",
         "docs/operations/luna/checkpoint/uiux.md": "e2b78079572fdf65bf823659cb68ad7fa05e78c6",
         "docs/operations/luna/checkpoint/vfx.md": "6561e219f77824b0553fef73181caf480cec4ebc",
         "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg": "08d10bb1a79ce91bed2a4482f2d940df301ecd03",
-        ".github/workflows/ci-smoke.yml": "371ca095379c2954da28797c1398fc938dc95f68"
+        ".github/workflows/ci-smoke.yml": "961488987a44eab3ab92006ca9d4ac49e59bae6e",
+        "godot/src/presentation/p3/r01_v4_delivery_world.gd": "a0512c7694f207447064800c4f4b5246cea95f92",
+        "godot/src/presentation/p3/pve_six_map_batch_world.gd": "54ab0b75a4f15fa468cc006c3590d66ef0289dda",
+        "godot/src/presentation/p3/pve_sect_world_view_v1.gd": "9f0a2fba6dd43a0f1d889e36c5a88e6ae856d337",
+        "godot/tests/presentation/pve_realm_landscape_batch_capture.gd": "2161251cb8c0253ff55ef65b369ddc74cf0b3870",
+        "godot/art/pve_direct_map/atlas/R05_R05-H01_RGBA.webp": "dcdbdf268aef027d774d76571d380c06547b71f8",
+        "godot/art/pve_direct_map/atlas/R05_VOL-P01_RGBA.webp": "0a014067f3994a3d5a11cf3bd41ba864b82b9917",
+        "godot/art/pve_direct_map/atlas/R05_VOL-W01_RGBA.webp": "ebe75b5f02f0f31f4b9e0e37710e979e808eb948",
+        "godot/art/pve_direct_map/atlas/R05_six_ground.webp": "d4f64bce2acb340de404c810a010d51d8659442b",
+        "godot/art/pve_direct_map/atlas/R05_six_map.json": "21b4a4cbe0ecd29796befc690992f47f3214596a",
+        "godot/art/pve_direct_map/atlas/R06_R06-H01_RGBA.webp": "bcb22dc2ac195a410100f55630cc925f485c287b",
+        "godot/art/pve_direct_map/atlas/R06_WST-P01_RGBA.webp": "649a514a32d7cae76dd8985eda2e8fcac161ddf1",
+        "godot/art/pve_direct_map/atlas/R06_WST-W01_RGBA.webp": "57506d885e579bbda81ab3a4dee565e8cb26efbf",
+        "godot/art/pve_direct_map/atlas/R06_six_ground.webp": "6a64801506787e53d9e89d86d3db1b8a7099eed5",
+        "godot/art/pve_direct_map/atlas/R06_six_map.json": "8bcff6fd86ea677e86da6fd81b01492dec44278b"
       },
       "baseline": {
         "source_sha": "3875b6e09a53d5431cc53006308420e9c5652af4",
