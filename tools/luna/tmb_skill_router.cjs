@@ -247,7 +247,26 @@ function visualSync(index,head,baselineSha,blobAt,intent="production"){
  // Future acceptance must register exact capture-time consumer pins. Current
  // HEAD equality alone never demonstrates that the runtime consumed these assets.
  const capturePins=known.consumer_blobs;
- if(!capturePins||Object.keys(cfg.tracked_blobs).some(p=>capturePins[p]!==observed[p]))baselineIssues.push("CAPTURE_CONSUMER_PINS_UNVERIFIED");
+ const consumerPaths=Object.keys(cfg.tracked_blobs).filter(p=>p.startsWith("godot/")&&!p.startsWith("godot/tests/")&&!p.endsWith(".md"));
+ // A reviewed capture manifest must explicitly include consumed runtime art
+ // (not just code), and every listed Git object must match at capture AND HEAD.
+ // Files/directories may be represented by Git blob/tree identities.
+ let manifestValid=!!capturePins&&typeof capturePins==="object"&&Object.keys(capturePins).length<=256&&consumerPaths.every(p=>hash(capturePins[p]))&&Object.keys(capturePins).some(p=>/^godot\/(art|assets)\//.test(p)&&!p.endsWith(".json")&&!p.endsWith(".md"));
+ if(manifestValid){
+  for(const [p,expected] of Object.entries(capturePins)){
+   if(!hash(expected)||!p.startsWith("godot/")||p.includes("\\")||p.split("/").some(x=>!x||x==="."||x==="..")){manifestValid=false;break;}
+   let current=null,atCapture=null;
+   try{current=blobAt(p,head);atCapture=blobAt(p,known.source_sha);}catch{}
+   if(current!==expected||atCapture!==expected){manifestValid=false;break;}
+  }
+ }
+ if(!manifestValid)baselineIssues.push("CAPTURE_CONSUMER_PINS_UNVERIFIED");
+ const owner=known.owner_receipt;
+ let ownerValid=false;
+ if(owner&&hash(owner.commit)&&hash(owner.blob)&&typeof owner.path==="string"&&owner.path.startsWith("docs/")&&!owner.path.includes("\\")&&!owner.path.split("/").some(x=>!x||x==="."||x==="..")){
+  try{ownerValid=blobAt(owner.path,owner.commit)===owner.blob;}catch{}
+ }
+ if(!ownerValid)baselineIssues.push("OWNER_RECEIPT_UNVERIFIED");
  const blocked=changed.length>0||lanes.some(r=>r.reasons.length)||baselineIssues.length>0;
  return {status:blocked?"BLOCKED":"READY_FOR_SCOPE_REVIEW",intent,head,review_pin:cfg.review_pin,baseline:{requested:baselineSha||null,registered:known.source_sha,artifact_id:known.artifact_id,run_id:known.run_id,issues:baselineIssues},tracked: Object.keys(observed).length,changed,lanes,integrated_visual_production_allowed:!blocked&&intent==="production",note:"Reference/candidate inspection never grants integrated production or owner approval. No new gameplay authority. Verify live PR HEAD and scoped owner permissions."};
 }
@@ -257,24 +276,36 @@ function visualSyncSummary(g){
 }
 
 function visualSyncSelfTest(index,head){
- const cfg=index.skill_routing.visual_sync, clone=()=>JSON.parse(JSON.stringify(index)), read=p=>cfg.tracked_blobs[p], check=(v,m)=>{if(!v)throw Error("visual sync self-test: "+m);};let count=0;
+ const fixture=JSON.parse(JSON.stringify(index));
+ const cfg=fixture.skill_routing.visual_sync;
+ const art="godot/art/visual_sync_fixture.png", ownerPath="docs/visual_sync_fixture.md";
+ const mock={...cfg.tracked_blobs,[art]:"c".repeat(40),[ownerPath]:"d".repeat(40)};
+ cfg.lanes.find(r=>r.id==="map").stage="SOURCE_CANDIDATE";
+ cfg.lanes.find(r=>r.id==="map").legacy_fallback=true;
+ cfg.baseline.owner_visual_accepted=false;
+ cfg.baseline.legacy_lanes=["map"];
+ const clone=()=>JSON.parse(JSON.stringify(fixture)), read=p=>mock[p], check=(v,m)=>{if(!v)throw Error("visual sync self-test: "+m);};let count=0;
  const test=(v,m)=>{check(v,m);count++;};
- let g=visualSync(index,head,cfg.baseline.source_sha,read);
+ let g=visualSync(fixture,head,cfg.baseline.source_sha,read);
  test(g.status==="BLOCKED"&&!g.integrated_visual_production_allowed,"actual legacy blocked");
  test(g.lanes.find(r=>r.id==="map").reasons.includes("LEGACY_FALLBACK"),"map fallback");
  test(g.lanes.length===10&&g.tracked===Object.keys(cfg.tracked_blobs).length,"all lane pins");
  const p=Object.keys(cfg.tracked_blobs)[0];
- g=visualSync(index,head,cfg.baseline.source_sha,k=>k===p?null:read(k));
+ g=visualSync(fixture,head,cfg.baseline.source_sha,k=>k===p?null:read(k));
  test(g.changed.includes(p)&&g.lanes.some(r=>r.stale.includes(p)),"missing pin");
- g=visualSync(index,head,"a".repeat(40),read,"reference");
+ g=visualSync(fixture,head,("a".repeat(40)===cfg.baseline.source_sha?"b":"a").repeat(40),read,"reference");
  test(g.baseline.issues.includes("CAPTURE_NOT_REGISTERED")&&!g.integrated_visual_production_allowed,"unknown capture");
  const c=clone(), v=c.skill_routing.visual_sync;
  for(const r of v.lanes){r.stage="ACCEPTED";r.acceptance="OWNER_VISUAL_ACCEPTED";r.legacy_fallback=false;}
- v.baseline.owner_visual_accepted=true;v.baseline.legacy_lanes=[];v.baseline.consumer_blobs={...v.tracked_blobs};
+ v.baseline.owner_visual_accepted=true;v.baseline.runtime_verified=true;v.baseline.artifact_id=1;v.baseline.sha256="e".repeat(64);v.baseline.legacy_lanes=[];
+ v.baseline.consumer_blobs=Object.fromEntries(Object.entries(v.tracked_blobs).filter(([p])=>p.startsWith("godot/")&&!p.startsWith("godot/tests/")&&!p.endsWith(".md")));
+ v.baseline.consumer_blobs[art]=mock[art];v.baseline.owner_receipt={commit:"f".repeat(40),blob:mock[ownerPath],path:ownerPath};
  g=visualSync(c,head,v.baseline.source_sha,read);
  test(g.status==="READY_FOR_SCOPE_REVIEW"&&g.integrated_visual_production_allowed,"hypothetical exact accepted state");
  test(!visualSync(c,head,v.baseline.source_sha,read,"candidate").integrated_visual_production_allowed,"candidate never authorizes integrated");
  test(visualSync(c,head,v.baseline.source_sha,k=>k===p?"b".repeat(40):read(k)).status==="BLOCKED","changed accepted consumer fails");
+ test(visualSync(c,head,v.baseline.source_sha,(k,rev)=>k===art&&rev===v.baseline.source_sha?"9".repeat(40):read(k)).status==="BLOCKED","capture asset mismatch fails");
+ test(visualSync(c,head,v.baseline.source_sha,k=>k===ownerPath?null:read(k)).status==="BLOCKED","owner receipt missing fails");
  delete v.baseline.consumer_blobs;
  test(visualSync(c,head,v.baseline.source_sha,read).status==="BLOCKED","missing capture manifest fails");
  test(needsVisualSync({domain:"ci"},"INTELLIGENT HARNESS CROSS-SYSTEM SYNCHRONIZATION"),"cross sync detection");
@@ -293,7 +324,7 @@ if(require.main===module){
   const index=JSON.parse(git("show",head+":docs/operations/luna/GAMEPLAY_INDEX.json"));
   if(branch!==index.branch)throw Error("wrong branch; no routing from main");
   const read=p=>git("show",head+":"+p),checkpoint=()=>read("CURRENT_CHECKPOINT.md");
-  const blobAt=p=>git("rev-parse","--verify",head+":"+p).trim();
+  const blobAt=(p,revision=head)=>git("rev-parse","--verify",revision+":"+p).trim();
   const runVisual=()=>visualSync(index,head,get("--baseline-sha"),blobAt,get("--visual-intent")||"production");
   let result;
   if(args.includes("--visual-sync")){result=runVisual();if(result.status==="BLOCKED"&&result.intent==="production")process.exitCode=2;}
