@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**[TSS12 M1b — Kiếm deep fixtures](../../../design/skill_studio/research/tss/synergy/deep-kiem.md)** 29 family-specific bounded tests, 141 assertions, 32768 F19 chain samples. Original selected cards take priority over abbreviated TSS11 P07/P02/P04. F11 OPEN/P12 direction; no full natural simulation or approval. Đao deep review next; no gameplay.
+
 TSS12 scoped Harness recovery: connector execution of existing pure router/selfTest 52/15; two TSS12 doc links registered in skills/combat and verified recovery below 12k. CLI checkout/engine not run. [Receipt](../../../design/skill_studio/research/tss/synergy/README.md#harness-recovery-receipt).
 
 **[TSS12 M1a — Đao pilot](../../../design/skill_studio/research/tss/synergy/pilot-dao.md)** 18 isolated P14 cases, P04 4096 paired root draws per age, one bonus opportunity per F10 root. Source-card structural checks 348+156; not a natural battle simulation, 154 P integration OPEN, no balance PASS. No runtime/Save/main.
