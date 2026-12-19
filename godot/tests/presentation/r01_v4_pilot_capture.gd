@@ -341,6 +341,189 @@ class SwordWorldLandscape extends JxGroundWorld:
         return result
 
 
+# Ground-only comparison against exact CI588 composition. Native Godot
+# raster bake reuses the PXT08 R2 material library, not a new Studio.
+class GroundMaterialWorld extends SwordWorldLandscape:
+    const REGION_PX := 384
+    const GUTTER_PX := 4
+    const BLOCK_REGIONS := 4
+    const MATERIAL_FILES := {
+        "meadow":"954d6678a7dc026991cd7dc9532cf079b4135babfe128d40e92bbf95cebe216e",
+        "forest":"1637985770153c18918bddde58e9b923019c97f0ddb4c2e1c075bf5cb6cd2c3e",
+        "trail":"5367bb526fdcdc4b06c62baba506f9b69ea6caa391e194387f96642466b8aaab",
+        "pavers":"789f758b60cb5dc86fffb6de972d375c7d5daaa4a9978293ab53298cdefe32c0"
+    }
+    const BAKE_SHADER := """shader_type canvas_item;
+render_mode unshaded;
+uniform sampler2D meadow : filter_linear, repeat_disable;
+uniform sampler2D forest : filter_linear, repeat_disable;
+uniform sampler2D trail : filter_linear, repeat_disable;
+uniform sampler2D pavers : filter_linear, repeat_disable;
+uniform sampler2D geography : filter_linear, repeat_disable;
+uniform vec2 block_origin;
+uniform float block_span;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float noise2(vec2 p){
+ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+}
+vec3 tile(sampler2D tex,vec2 q,float idx){
+ vec2 slot=vec2(mod(idx,2.0),floor(idx*.5));
+ return texture(tex,(slot*264.0+vec2(4.0)+fract(q)*256.0)/528.0).rgb;
+}
+vec3 variants(sampler2D tex,vec2 p,float period){
+ vec2 q=p/period;
+ // Preserve source direction; independent phase and period. Dominant
+ // samples with narrow changes rather than a broad four-way average.
+ float n=noise2(p*.105+vec2(11.3,7.7));
+ float m=noise2(p*.071+vec2(51.1,21.2));
+ vec3 a=mix(tile(tex,q,0.0),tile(tex,q+vec2(.39,.67),1.0),smoothstep(.37,.63,n));
+ vec3 b=mix(tile(tex,q*.93+vec2(.71,.23),2.0),tile(tex,q*1.07+vec2(.18,.81),3.0),smoothstep(.38,.62,n));
+ return mix(a,b,smoothstep(.40,.60,m));
+}
+void fragment(){
+ vec2 p=block_origin+UV*block_span;
+ vec4 geo=texture(geography,((p+vec2(.5))*2.0+vec2(.5))/385.0);
+ float d=geo.g*12.0;
+ float macro=noise2(p*.047+vec2(3.1,8.7));
+ float rough=(noise2(p*.95)-.5)*.78+(noise2(p*.28+vec2(2.3,1.9))-.5)*.64;
+ float w=2.30+(macro-.5)*.85;
+ // Distance to the union of existing routes: branches/junctions are one
+ // continuous surface, without stacked strips or changes to navigation.
+ float core=1.0-smoothstep(w*.66,w+.22,d+rough);
+ float shoulder=(1.0-smoothstep(w+.10,w+1.65,d+rough))*(1.0-core);
+ vec3 grass=variants(meadow,p,8.9);
+ vec3 col=grass;
+ float woods=clamp(geo.r*(.84+.25*macro),0.0,1.0);
+ if(woods>.003) col=mix(col,variants(forest,p,9.6),woods);
+ float worn=clamp(core+shoulder*.48+geo.a*.22*(1.0-woods),0.0,1.0);
+ if(worn>.003){
+  vec3 dirt=variants(trail,p,7.7);
+  col=mix(col,dirt,worn);
+ }
+ if(geo.b>.003){
+  vec3 stone=tile(pavers,p/7.8,0.0);
+  col=mix(col,stone,geo.b*.91);
+ }
+ // Subtle large-scale tonal fields, no per-tile tint or global blur.
+ col*=mix(vec3(.92,.97,.98),vec3(1.01,1.01,.97),macro);
+ COLOR=vec4(clamp(col,0.0,1.0),1.0);
+}"""
+    var region_rasters: Dictionary={}
+    var region_meshes: Dictionary={}
+    var material_receipt: Dictionary={}
+    var region_drawn: Dictionary={}
+
+    func _region_mesh(chunk_id: Vector2i) -> ArrayMesh:
+        if region_meshes.has(chunk_id):
+            return region_meshes[chunk_id] as ArrayMesh
+        var a:=Vector2(chunk_id*CHUNK)-Vector2(0.5,0.5)
+        var b:=a+Vector2(CHUNK,CHUNK)
+        var vertices:=PackedVector2Array([project(a),project(Vector2(b.x,a.y)),project(b),project(Vector2(a.x,b.y))])
+        var u:=float(GUTTER_PX)/float(REGION_PX+2*GUTTER_PX)
+        var uv:=PackedVector2Array([Vector2(u,u),Vector2(1.0-u,u),Vector2(1.0-u,1.0-u),Vector2(u,1.0-u)])
+        var arrays: Array=[]
+        arrays.resize(Mesh.ARRAY_MAX)
+        arrays[Mesh.ARRAY_VERTEX]=vertices
+        arrays[Mesh.ARRAY_TEX_UV]=uv
+        arrays[Mesh.ARRAY_INDEX]=PackedInt32Array([0,1,2,0,2,3])
+        var mesh:=ArrayMesh.new()
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES)
+        region_meshes[chunk_id]=mesh
+        return mesh
+
+    func bake_regions() -> bool:
+        var started:=Time.get_ticks_msec()
+        var folder:=ProjectSettings.globalize_path("res://../tools/art/pxt08_terrain_r2/assets").simplify_path()
+        var mat:=ShaderMaterial.new()
+        var shader:=Shader.new()
+        shader.code=BAKE_SHADER
+        mat.shader=shader
+        for id in MATERIAL_FILES:
+            var path:=folder.path_join(str(id)+"_variants.webp")
+            if FileAccess.get_sha256(path)!=str(MATERIAL_FILES[id]):
+                push_error("PXT08 exact source hash mismatch "+str(id))
+                return false
+            var image:=Image.load_from_file(path)
+            if image==null or image.get_size()!=Vector2i(528,528):
+                return false
+            mat.set_shader_parameter(str(id),ImageTexture.create_from_image(image))
+        # World-space masks sampled on the half-cell grid; no route rewrite.
+        var geo:=Image.create_empty(385,385,false,Image.FORMAT_RGBA8)
+        for y in range(385):
+            for x in range(385):
+                var p:=Vector2(x,y)*0.5-Vector2(0.5,0.5)
+                var masks:=super._pve_atlas_ground_weights(p)
+                var woodland:=clampf(masks[0]/0.79,0.0,1.0)
+                var distance:=clampf(_pve_visual_trail_distance(p)/12.0,0.0,1.0)
+                var court:=clampf(masks[4]/0.84,0.0,1.0)
+                var clearing:=1.0-smoothstep(3.0,12.0,_pve_visual_camp_distance(p))
+                geo.set_pixel(x,y,Color(woodland,distance,court,clearing))
+        mat.set_shader_parameter("geography",ImageTexture.create_from_image(geo))
+        var span_px:=REGION_PX*BLOCK_REGIONS+GUTTER_PX*2
+        var pixels_per_cell:=float(REGION_PX)/float(CHUNK)
+        var bake:=SubViewport.new()
+        bake.size=Vector2i(span_px,span_px)
+        bake.world_2d=World2D.new()
+        bake.disable_3d=true
+        bake.render_target_update_mode=SubViewport.UPDATE_DISABLED
+        get_tree().root.add_child(bake)
+        var patch:=ColorRect.new()
+        patch.size=Vector2(bake.size)
+        patch.material=mat
+        bake.add_child(patch)
+        var regions_x:=int(GRID.x/CHUNK)
+        var regions_y:=int(GRID.y/CHUNK)
+        for by in range(0,regions_y,BLOCK_REGIONS):
+            for bx in range(0,regions_x,BLOCK_REGIONS):
+                var origin:=Vector2(bx*CHUNK,by*CHUNK)-Vector2.ONE*(0.5+float(GUTTER_PX)/pixels_per_cell)
+                mat.set_shader_parameter("block_origin",origin)
+                mat.set_shader_parameter("block_span",float(span_px)/pixels_per_cell)
+                bake.render_target_update_mode=SubViewport.UPDATE_ONCE
+                await get_tree().process_frame
+                await RenderingServer.frame_post_draw
+                var img:=bake.get_texture().get_image()
+                if img==null or img.get_size()!=bake.size:
+                    bake.queue_free()
+                    return false
+                for ry in range(mini(BLOCK_REGIONS,regions_y-by)):
+                    for rx in range(mini(BLOCK_REGIONS,regions_x-bx)):
+                        var key:=Vector2i(bx+rx,by+ry)
+                        var rect:=Rect2i(rx*REGION_PX,ry*REGION_PX,REGION_PX+2*GUTTER_PX,REGION_PX+2*GUTTER_PX)
+                        var raster:=img.get_region(rect)
+                        if raster==null or raster.is_empty():
+                            bake.queue_free()
+                            return false
+                        region_rasters[key]=ImageTexture.create_from_image(raster)
+        bake.queue_free()
+        material_receipt={"source_hashes":MATERIAL_FILES,"regions":region_rasters.size(),"region_cells":CHUNK,"region_px":REGION_PX,"gutter_px":GUTTER_PX,"bake_ms":Time.get_ticks_msec()-started,"cache_mode":"full_review_resident_active_chunk_draw","transition":"world_space_union_distance_and_material_masks","outer_fringe":"CI588 fallback retained","production_lru":"not implemented"}
+        print("R01_GROUND_FACTORY_BAKE ",JSON.stringify(material_receipt))
+        queue_redraw()
+        return region_rasters.size()==regions_x*regions_y
+
+    func _draw_v4_material_precincts() -> void:
+        if region_rasters.is_empty():
+            super._draw_v4_material_precincts()
+            return
+        for chunk_id in active_chunks:
+            if region_rasters.has(chunk_id):
+                draw_mesh(_region_mesh(chunk_id),region_rasters[chunk_id])
+                region_drawn[chunk_id]=true
+        # Preserve exactly the inherited CI588 ground stamp placements.
+        for raw in GROUND_STAMPS:
+            var id:=str(raw[0])
+            var cell:=Vector2(float(raw[1]),float(raw[2]))
+            if _pve_visual_trail_distance(cell)<3.0 or _pve_visual_camp_distance(cell)<8.0:
+                continue
+            var at:=project(cell)
+            if not _visible_world(at) or not pve_world_atlas_textures.has(id):
+                continue
+            var tex: Texture2D=pve_world_atlas_textures[id]
+            var extent:=tex.get_size()*(float(raw[3])/maxf(1.0,tex.get_width()))
+            draw_texture_rect(tex,Rect2(at-extent*0.5,extent),false,Color(1,1,1,float(raw[4])))
+            pve_world_atlas_used[id]=true
+
+
 func _init() -> void:
     call_deferred("_run")
 
@@ -396,13 +579,19 @@ func _run() -> void:
         vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
         root.add_child(vp)
         var world: SectIsometricWorldV1
-        var pilot: PilotWorld=SwordWorldLandscape.new() if mode=="pilot" else JxGroundWorld.new()
+        var pilot: PilotWorld=GroundMaterialWorld.new() if mode=="pilot" else SwordWorldLandscape.new()
         pilot.manifest=manifest
         pilot.textures=textures
         world=pilot
         world.configure_pve_landscape(1)
         vp.add_child(world)
         world.set_process(false)
+        if mode=="pilot":
+            var factory:=world as GroundMaterialWorld
+            if not await factory.bake_regions():
+                push_error("Ground material factory bake failed")
+                quit(1)
+                return
         for view in [["full",Vector2(95.5,95.5),0.115],["detail",Vector2(43,48),0.55],["grove",Vector2(37,43),0.75]]:
             if view[0]=="full":
                 world.camera.position=SectIsometricWorldV1.project(view[1])
@@ -420,13 +609,21 @@ func _run() -> void:
                 quit(1)
                 return
         var receipt:=world.pve_world_atlas_receipt()
-        receipt["ground_derivative"]="original_periodic_ground_nodes_review_grade_candidate" if mode=="pilot" else "original_periodic_ground_nodes_and_ordered_covers"
-        receipt["material_layers"]=["G04","G01","G05","G06","G03","G07"]
+        receipt["ground_derivative"]="PXT08_R2_variants_native_region_rasters" if mode=="pilot" else "original_periodic_ground_nodes_review_grade_candidate"
+        receipt["material_layers"]=["meadow","forest","trail","pavers"] if mode=="pilot" else ["G04","G01","G05","G06","G03","G07"]
         receipt["shadow_method"]="shorter_weighted_projected_alpha_and_root_contact"
-        receipt["composition_revision"]="swordworld_woodland_edges_candidate" if mode=="pilot" else "CI586_JX_ground_baseline"
+        receipt["composition_revision"]="CI588_unchanged_props_ground_factory" if mode=="pilot" else "swordworld_woodland_edges_candidate"
         receipt["depth_method"]="canonical_foot_sort"
         var drawn: Array=receipt["drawn_ids"]
-        var expected: Array=["G02","G01","G04","BT02","RK01"]
+        var expected: Array=["G02","BT02","RK01"] if mode=="pilot" else ["G02","G01","G04","BT02","RK01"]
+        if mode=="pilot":
+            var factory:=world as GroundMaterialWorld
+            receipt["material_factory"]=factory.material_receipt
+            receipt["material_factory"]["drawn_regions"]=factory.region_drawn.size()
+            if factory.region_drawn.size()!=factory.region_rasters.size():
+                push_error("Missing native region raster consumption")
+                quit(1)
+                return
         for id in expected:
             if not drawn.has(id):
                 push_error("Actual ground source consumption missing: "+str(id))

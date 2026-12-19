@@ -91,3 +91,6 @@ fixed explicit type, shield eligibility and actual wolf-family ally policy, pres
 
 
 **R01 KIẾM THẾ REVERSE STUDY / COMPOSITION PILOT (19/12/2026)** — CI586 c71f9ee2 run 50438619167 artifact 17289706280 CRC/SHA PASS; visual REWORK. Handbook contains 12-map bounded reference matrix, client/viewer gaps and 199 registered atlas entries. Isolated candidate adds 62 authored existing-asset positions and review-only ground grade. Before CI586; native evidence pending. Existing skill and gate updated. No ImageGen, gameplay, Save, other realms or rollout/main merge.
+
+
+**R01 SWORDWORLD GROUND MATERIAL FACTORY (19/12/2026)** — CI588 76c50226 run 50440122352/artifact 17290008752 native success, 96 placements, visual REWORK. Isolated GroundMaterialWorld reuses four PXT08 R2 SHA-pinned variant pages, world route union and material masks, native 16-cell regional raster cache. CI588 composition frozen; before=CI588. Native pending; no new props, gameplay, Save, renderer, other realms, ImageGen, new Studio or rollout/main merge.

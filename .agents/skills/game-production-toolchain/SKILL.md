@@ -27,3 +27,7 @@ Keep sect_map routing and existing capture workflow. Use isolated R01 review sub
 
 ## Kiếm Thế reference / R01
 Use existing sect_map coordinator and this specialist, read current Golden Map Handbook evidence matrix first. Separate documented art direction, format evidence, hypotheses, native screenshots. Prior JX1 source is not proof of KT algorithms. Preserve original renderer, existing capture, no new Studio or QA.
+
+
+## Ground material factory / R01
+After CI588 visual REWORK, freeze props; reuse PXT08 registry and hashes, region raster bake on isolated capture only. Route masks from canonical presentation trails, no physical changes. Review before/after same camera; no production cache claim or rollout. Existing Handbook holds method and limits.

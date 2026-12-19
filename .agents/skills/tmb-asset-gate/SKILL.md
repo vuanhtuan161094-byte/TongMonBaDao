@@ -38,3 +38,7 @@ Audit direct/biome/premium registries separately from source manifests. Prefer s
 
 ## Cross-system consumed-art gate
 Before visual production or acceptance run the canonical `--visual-sync` gate documented in START/AGENTS. Validate the exact map/actor/monster/HUD/VFX asset paths actually consumed by the target renderer, capture-time Git object identities, fallback/receipt status and explicit owner acceptance. Do not equate candidate registration or latest HEAD with integrated source; stale/missing/legacy => BLOCKED. Historical captures only as reference, scoped candidate work only with explicit owner scope. Preserve rights, source hashes, current LOCKs and the existing Studio; no automatic promotion.
+
+
+## Ground raster reuse
+Verify exact PXT08 variant hashes/dimensions; preserve source and prop positions; record actual baked/drawn region counts and native before/after. Gutters are a design measure, not proof of seam absence. Full review cache is not production Web optimization; no automatic activation.
