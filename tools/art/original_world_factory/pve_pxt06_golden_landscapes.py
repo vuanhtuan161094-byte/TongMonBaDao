@@ -8,7 +8,7 @@ import numpy as np
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from pve_pxt06_layout import W,H,field,smooth
-from pve_pxt06_ingest import fetch,choose,download,basename
+from pve_pxt06_ingest import fetch,choose,download,basename,keys_ci
 tag,orig,ag03,ag04,ag05,out=sys.argv[sys.argv.index("--")+1:]
 orig,ag03,ag04,ag05,out=map(lambda p:Path(p).resolve(),(orig,ag03,ag04,ag05,out))
 assert tag in ("A","B","C")
@@ -33,7 +33,11 @@ ext=out/"source_cc0";ext.mkdir(exist_ok=True)
 aid="forest_leaves_02"
 raw=json.loads(fetch("https://api.polyhaven.com/files/"+aid))
 if "data" in raw and isinstance(raw["data"],dict):raw=raw["data"]
-entry,res=choose(raw,"diff",("jpg","png"))
+# Match the actual case-insensitive provider Diffuse/diff schema.
+raw=keys_ci(raw)
+alias=next((key for key in ("diff","diffuse") if key in raw),None)
+if alias is None:raise ValueError(f"Missing diffuse map for {aid}: {list(raw)}")
+entry,res=choose(raw,alias,("jpg","png"))
 files=[];leafpath=download(ext,basename(entry),entry,files)
 source_manifest={"provider":"Poly Haven","license":"CC0","license_url":"https://polyhaven.com/license","asset":aid,"source":"https://polyhaven.com/a/"+aid,"resolution":res,"files":files}
 (ext/"provenance.json").write_text(json.dumps(source_manifest,indent=2))
