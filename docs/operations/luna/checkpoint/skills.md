@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**[SSC03 — Sword mechanic depth & Passive VFX Master](../../../design/skill_studio/research/tss/creativity/SSC03.md)** Owner A inherits ebf0472e. 29 family review (12 exact selected linked, 17 OPEN 12-section field reviews; P12 direction only), P18 ally ward rejected; P18 trace/F13 self modes/P24 offensive spirit/P28 deterministic self rescue candidates. 13 passive art briefs, V0–V4; published third-party frame data and source pages read, independent frame decoding not completed. No new coefficients/odds/natural balance or runtime approval, fee PARKED; no gameplay/Save/assets/CI/merge. Owner per-card decision next. Existing SSC02/TSS12 preserved.
+
 **[SSC02 — Sword offensive identity / evolution / passive VFX](../../../design/skill_studio/research/tss/creativity/SSC02.md)** Owner rejects P18 team ward concept. P18 C spatial trace OPEN, F13/P24/P28 role cleanup proposed; retain 29 families, 12 exact selected, P12 direction. No new passive slots, active loadout count OPEN, no coefficient tuning or gameplay/assets. Follow existing SSC01 recovery pointer.
 
 **[SSC01 — TOTAL SWORD SKILL CREATIVITY & SIGNATURE DESIGN](../../../design/skill_studio/research/tss/creativity/README.md)** Owner 19/12 pauses tuning. 29-family review, 12 selected exact preserved, 17 B alternatives OPEN including P12 direction only. Read 390 K index, linked old cards, 11 external reference records; no full simulation, no asset/runtime work. Creative decisions before TSS12 integration resumes. Existing Harness recovery registered, all LOCKs unchanged.

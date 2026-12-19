@@ -35,3 +35,7 @@ Used pinned project-director/gameplay-closure skill instructions and existing pu
 ## SSC02 — owner feedback supersedes P18 support proposal
 
 [Kiếm Tu công kích, tiến hóa và Passive VFX](SSC02.md). P18 Hộ Chủ Tiên Kiếm A/B rejected as concept by owner 19/12; C Kiếm Ngân Lưu Ảnh OPEN. F13/P24/P28 dependencies and 29-family progression/VFX review proposed, 12 selected unchanged. No final numeric or runtime approval. Read SSC02 before applying any old SSC01 P18 text.
+
+## SSC03 — mechanic depth & Passive VFX Master
+
+[SSC03 complete field review](SSC03.md) is the latest candidate packet; 12 selected unchanged, 17 OPEN, no numerical/runtime approval. P18 ally ward remains rejected. Frame-analysis limitations explicit.
