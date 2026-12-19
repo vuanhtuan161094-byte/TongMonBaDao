@@ -20,3 +20,4 @@ Bổ sung nhận diện yêu cầu nội tại và đối kháng. Đưa tài li�
 
 - [Kiếm Tu](kiem.md)
 - [Đao Tu](dao.md)
+- [Song Đao](song-dao.md)
