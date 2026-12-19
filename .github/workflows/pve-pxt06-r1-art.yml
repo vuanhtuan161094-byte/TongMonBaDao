@@ -12,7 +12,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[bwf02-recovery]') }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -125,5 +125,47 @@ jobs:
         with:
           name: bwf02-r01-blender-review
           path: bwf02-review/
+          if-no-files-found: warn
+          retention-days: 14
+
+  bwf03-premium:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[bwf03-premium]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Existing Harness candidate route
+        run: |
+          mkdir -p bwf03-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 0424e17ebf29de8bc8bc8444a81867fdaeab83fd > bwf03-review/harness.json
+          python3 -c 'import json; r=json.load(open("bwf03-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map" and any("tmb-blender-world-art" in s for s in r["skills"])'
+      - uses: actions/download-artifact@v4
+        with:
+          name: bwf02-r01-blender-review
+          path: recovered-bwf02
+          github-token: ${{ github.token }}
+          run-id: 50464317375
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt06-r1-editable-source
+          path: recovered-pxt06
+          github-token: ${{ github.token }}
+          run-id: 49608456187
+      - name: Install existing Blender toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          blender --version
+      - name: Render same-camera BWF03 material and composition candidate
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_bwf03.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_bwf03.py" -- recovered-bwf02 recovered-pxt06/pxt06-source bwf03-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bwf03-r01-blender-review
+          path: bwf03-review/
           if-no-files-found: warn
           retention-days: 14
