@@ -15233,7 +15233,7 @@ const IR01_ROLE_REFERENCE := [
         ["LT-03","Thúc Sinh","A/S","Thúc cây lớn nhanh khi cần dược liệu sớm.","Thời gian sinh trưởng ×0,9; linh khí ×1,25; làm tròn theo nhịp thời gian.","Đổi linh khí lấy thời gian nếu thực sự rút ngắn."],
         ["LT-04","Phong Thu","A/S","Tăng thu hoạch khi thiếu ô trồng.","Sản lượng ×1,1; linh khí và chăm sóc ×1,25; làm tròn theo lô.","Đổi vật tư lấy sản lượng hữu dụng."],
         ["LT-05","Dị Biến","A/S","Thử biến dị cây có mục đích sử dụng.","Thời gian ×1,25; sản lượng ×0,8; có điều kiện riêng.","Chuyển đổi một lô, không sinh thêm lô."],
-        ["LT-06","Linh Chủng Truyền Thừa","A/S","Nghiên cứu, nhân giống từ mẫu và trồng lại.","Điều kiện cơ sở tăng 4, cấp nghề tăng 10 theo tuyến hiện hữu; cần giống hoặc mẫu.","Tạo nguồn dược liệu đặc biệt cho luyện đan."],
+        ["LT-06","Linh Chủng Truyền Thừa","A/S","Nghiên cứu, nhân giống từ mẫu và trồng lại.","Yêu cầu cấp công trình +4, cấp nghề +10 theo tuyến hiện hữu; cần giống hoặc mẫu.","Tạo nguồn dược liệu đặc biệt cho luyện đan."],
         ["LT-07","Dưỡng Linh","A/S","Ưu tiên phẩm chất bằng đất và khí cụ phù hợp.","Thời gian ×1,1; điểm phẩm chất +0,05.","Đổi thời gian lấy cơ hội phẩm chất, không bảo đảm bậc 4."],
         ["LT-08","Dưỡng Căn Lâu Năm","A/S","Dành ô trồng cho dược liệu dài ngày có nhu cầu.","Ba loài theo quy cách hiện hành; có giới hạn và hồi phục riêng.","Cân nhắc thời gian chiếm ô trồng."]
     ]],
@@ -15264,7 +15264,7 @@ const IR01_ROLE_REFERENCE := [
         ["GT-04","Nghị Giá","I/W/H","So sánh lời chào mua thật; thương lượng giá cao chưa mở.","Cấp 5 là đề xuất cho dịch vụ mới; xem giá cơ bản không bị khóa.","Cân nhắc tiền thực nhận và thời gian, không tự tăng giá."],
         ["GT-05","Giám Bảo","I/W","Xem phẩm chất, chủ sở hữu, khóa và điều kiện sử dụng.","Không luyện lại hay thu phí giám định; cấp 1 là đề xuất.","Quyết định giữ, dùng hoặc bán."],
         ["GT-06","Tầm Thương","A/P","Tìm hàng có thật cho đơn mua đủ tiền.","Tuyến mua hiện hữu; dịch vụ tìm hàng mới chưa mở.","Không tạo kho ảo hoặc ép mua trang bị."],
-        ["GT-07","Thương Vận","A/S","Chuyển hàng dư thừa của tông môn.","Sảnh giao thương cấp 7: một suất, 12 giây công = 0,2 kinh nghiệm; một nhịp, hủy trả hàng.","Ghi nhận hàng thật; không bảo lưu hàng cá nhân."],
+        ["GT-07","Thương Vận","A/S","Chuyển hàng dư thừa của tông môn.","Tuyến vận chuyển của Đại Điện: một suất, 12 giây công = 0,2 kinh nghiệm cơ sở; một nhịp, hủy trả hàng.","Ghi nhận hàng thật; không bảo lưu hàng cá nhân."],
         ["GT-08","Thương Ước","A/H","Xem hợp đồng có người mua, tiền và tuyến vận chuyển.","Chưa mở nếu thiếu tuyến hợp lệ; cấp 10 là đề xuất.","Không lập hợp đồng giả."]
     ]],
     ["talisman", "Phù Lục", "Hộ phù · Chiến phù · Sinh hoạt", [
@@ -15279,7 +15279,7 @@ const IR01_ROLE_REFERENCE := [
     ]],
     ["formation", "Trận Pháp", "Tụ linh · Sản xuất · Hộ trận", [
         ["TP-01","Trận Đồ","I/S","Xem trận đồ đã học, nơi bố trí và người hưởng lợi.","Không tự cấp kỹ năng trận pháp.","Chọn nơi thực sự có người sử dụng."],
-        ["TP-02","Bố Trận","A/S","Chọn nơi bố trận và người đủ điều kiện, thanh toán vật liệu.","3 gỗ (đơn vị cũ) + 3 linh tủy, 24 linh thạch; 12 phút bố trận, hạn 7 ngày.","Chỉ ghi nhận trận sau khi hoàn thành bố trí."],
+        ["TP-02","Bố Trận","A/S","Chọn nơi bố trận và người đủ điều kiện, thanh toán vật liệu.","3 Linh Mộc + 3 Yêu Đan (đơn vị cũ), 24 linh thạch; 12 phút bố trận, hạn 7 ngày.","Chỉ ghi nhận trận sau khi hoàn thành bố trí."],
         ["TP-03","Tụ Linh Trận","T/S","Hỗ trợ tu luyện hợp lệ tại công trình.","+5% kinh nghiệm tu vi tại nơi đặt trận.","Không tạo hiệu ứng toàn tông môn."],
         ["TP-04","Luyện Thể Trận","T/S","Hỗ trợ luyện thể tại công trình hợp lệ.","+5% kinh nghiệm luyện thể tại nơi đặt trận; cùng cơ chế Tụ Linh.","Chọn đúng người hưởng lợi."],
         ["TP-05","Sản Xuất Trận","T/S","Hỗ trợ việc có trả công tại Mỏ, Linh Lâm, Linh Điền hoặc Đan Đường.","+5% kinh nghiệm nghề cho việc bắt đầu sau khi bố trận.","Không giảm linh khí hoặc tăng sản lượng."],
