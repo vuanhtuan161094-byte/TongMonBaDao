@@ -425,6 +425,21 @@ func _fg_profile_bounds(panel: Control) -> bool:
                 for raw in row.get_children():
                     if raw is Control and raw.is_visible_in_tree() and raw.get_global_rect().end.x > right:
                         return _fail("FG04 equipment action horizontally clipped: "+str(raw.name))
+    elif str(screen.get("disciple_profile_active_tab_name")) == "Bách Nghệ":
+        # IR01 has a dedicated read-only structured view rather than FG09's
+        # compact/exact text toggle. Retain all shared profile checks above
+        # and leave the original eight-tab / equipment checks untouched.
+        var profession := scroll.get_node_or_null("IR01ProfessionProfile") as HBoxContainer
+        if profession == null or not profession.is_visible_in_tree():
+            return _fail("IR01 structured profession profile missing")
+        var capability := profession.find_child("IR01CapabilityDetail",true,false) as PanelContainer
+        if capability == null or not capability.is_visible_in_tree():
+            return _fail("IR01 capability detail missing")
+        var role_ids: Array[String] = ["mining","forestry","herbalism","alchemy","forging","logistics","talisman","formation"]
+        for role_id in role_ids:
+            var selector := profession.find_child("IR01Role_"+role_id,true,false) as Button
+            if selector == null or not selector.is_visible_in_tree():
+                return _fail("IR01 actual profession selector missing: "+role_id)
     else:
         var reading := scroll.get_node_or_null("FG09ProfileReading") as VBoxContainer
         var summary := scroll.find_child("FG09ProfileSummary",true,false) as Control
@@ -2761,7 +2776,7 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     var manifest := FileAccess.open(out.path_join("ux_audit_manifest.json"),FileAccess.WRITE)
     if manifest == null:
         return _fail("Cannot write UX audit manifest")
-    manifest.store_string(JSON.stringify({"fixture":"isolated starter Save","viewport":[1280,720],"captured_routes":["UX01 map","UX02 facilities","UX03 warehouse","UX04 construction","UX05 hall and recruitment","UX06 profile","UX07 cultivation","UX08 school","UX09 equipment and inventory","UX10 picker and history","UX12 playbook"],"not_exercised":["UX11 live combat","full-data density","device input"],"aesthetic_acceptance":"pending human review"}, "\t"))
+    manifest.store_string(JSON.stringify({"fixture":"isolated starter Save","viewport":[1280,720],"captured_routes":["UX01 map","UX02 facilities","UX03 warehouse","UX04 construction","UX05 hall and recruitment","UX06 profile","IR01 eight profession views and merchant HOLD detail","UX07 cultivation","UX08 school","UX09 equipment and inventory","UX10 picker and history","UX12 playbook"],"not_exercised":["UX11 live combat","full-data density","device input"],"aesthetic_acceptance":"pending human review"}, "\t"))
     manifest.close()
     return true
 
