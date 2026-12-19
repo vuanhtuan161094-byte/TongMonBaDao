@@ -18,7 +18,7 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
-**TSS09 · [Total Skill Refinement](../../../design/skill_studio/research/tss/refine/README.md)** · Owner C on 6f1246ed. 1/12 schools, 29/348 individual reviews. Harness 44 checks, 13 cases. Stationary dodge. Existing decisions and holds preserved. Balance OPEN. Design only, no gameplay or merge. Continue school reviews and tests.
+**TSS09 · [Total Skill Refinement](../../../design/skill_studio/research/tss/refine/README.md)** · Owner C on 6f1246ed. 2/12 schools, 58/348 individual reviews. Harness 44 checks, 13 cases. Stationary dodge. Existing decisions and holds preserved. Balance OPEN. Design only, no gameplay or merge. Continue school reviews and tests.
 
 **TSS08 · [TOTAL PRACTICAL COMBAT](../../../design/skill_studio/research/tss/practical/README.md) · Owner C, design only.** Based on a3aed031. Reviewed 348 IDs, proposed 86 simplified E/F decisions, retained stationary dodge and Sword choices. Harness 44 checks / 13 cases. Balance OPEN, no gameplay, no merge, no lock. [Results](../../../design/skill_studio/research/tss/practical/ket-qua.md) · 8,544 offline trials including paired ablations, 574 rule checks and 53 isolated cases. Share precedes debt. Tuned recorded 342/348 IDs, see [six exceptions](../../../design/skill_studio/research/tss/practical/ngoai-le.md). No global buff or tuning accepted. Next verify actual contact geometry, eligible costs and native passive effects before balance approval.
 
