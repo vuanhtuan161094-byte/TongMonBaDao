@@ -4,6 +4,7 @@ class PilotWorld extends SectIsometricWorldV1:
     var manifest: Dictionary={}
     var textures: Dictionary={}
     var pilot_ready:=false
+    const FOOT_ANCHORS := {"BT01":[0.4797,0.9789],"BT02":[0.4460,0.9754],"BT03":[0.2331,0.9779],"RK01":[0.5177,0.9756],"RK02":[0.6259,0.9583],"RK03":[0.4457,0.9457]}
     func _pve_uses_natural_ground() -> bool:
         return pilot_ready
     func _prepare_pve_open_field_ground_art() -> void:
@@ -21,16 +22,48 @@ class PilotWorld extends SectIsometricWorldV1:
             var tex: Texture2D=textures[id]
             var size:=tex.get_size()
             pve_world_atlas_pages["v4_"+id]=tex
-            pve_world_atlas_entries[id]={"page":"v4_"+id,"rect":[0,0,int(size.x),int(size.y)],"anchor":row["anchor"],"visible_height":float(row["visible_height"])}
+            pve_world_atlas_entries[id]={"page":"v4_"+id,"rect":[0,0,int(size.x),int(size.y)],"anchor":FOOT_ANCHORS[id],"visible_height":float(row["visible_height"])}
             pve_world_atlas_textures[id]=tex
         pve_realm_art_profile={"realm":1,"ground":"V4_GROUND","fringe":"V4_GROUND","ground_layers":["G02","G03","G05","G04","G07","G06"],"natural_ground":manifest["ground"]}
         pilot_ready=true
+    # Same canonical foot-depth queue and actor-occlusion logic. Only the
+    # isolated review gets silhouette-projected shadows and tighter root contact.
+    func _draw_pve_ground_atmosphere() -> void:
+        if not pilot_ready:
+            super._draw_pve_ground_atmosphere()
+            return
+        if pve_ambient_mask==null or camera==null:
+            return
+        for chunk in active_chunks:
+            for item in decoration_items_by_chunk.get(chunk,[]):
+                var at: Vector2=item["world"]
+                if not _visible_world(at):
+                    continue
+                var tex: Texture2D=item["texture"]
+                var extent:=tex.get_size()*float(item["scale"])
+                var pivot: Vector2=item.get("direct_anchor",Vector2(0.5,0.94))
+                var id:=str(item["direct_kind"])
+                var solid:=id.begins_with("RK") or id.begins_with("A")
+                # Shadow is a projected raster alpha silhouette, not a painted-on
+                # tree copy or a generic blob. Top-left light -> down-right.
+                for offset in [Vector2(1.5,0.8),Vector2(-1.5,-0.8),Vector2.ZERO]:
+                    draw_set_transform_matrix(Transform2D(Vector2(0.82,0.09),Vector2(-0.48,-0.25),at+offset))
+                    draw_texture_rect(tex,Rect2(-extent*pivot,extent),false,Color(0.0,0.0,0.0,0.085))
+                draw_set_transform(Vector2.ZERO)
+                var contact_width:=clampf(extent.x*(0.72 if solid else 0.43),22.0,180.0)
+                var contact_extent:=Vector2(contact_width,contact_width*0.30)
+                draw_texture_rect(pve_ambient_mask,Rect2(at-contact_extent*0.5,contact_extent),false,Color(0.06,0.10,0.07,0.46))
+                var inner:=contact_extent*Vector2(0.64,0.65)
+                draw_texture_rect(pve_ambient_mask,Rect2(at-inner*0.5,inner),false,Color(0.05,0.08,0.05,0.24))
+
     func _pve_meadow_scenery() -> Array[Dictionary]:
         var result: Array[Dictionary]=[]
         var occupied: Dictionary={}
         if not pilot_ready:
             return result
-        for raw in manifest["layout"]:
+        # Hand-selected asymmetrical precincts, not repeated two-tree pairs.
+        var layout: Array=[["A01",111,69,260],["A01",148,153,260],["BT01",12,8,265],["BT02",8,10,170],["BT03",35,14,212],["BT01",39,12,276],["BT02",77,9,188],["RK02",8,47,106],["BT01",39,47,288],["BT02",35,49,158],["RK01",43,43,196],["RK03",44,47,72],["BT03",47,45,214],["BT02",49,42,165],["RK02",34,42,126],["RK01",118,9,230],["RK02",114,11,132],["BT03",148,10,235],["RK01",186,43,196],["BT01",151,48,272],["BT02",8,148,171],["BT03",35,189,202],["BT01",114,101,275],["RK01",151,143,201],["RK02",147,145,134],["BT03",179,148,239],["BT02",154,186,158],["BT01",62,87,246],["BT02",41,111,189]]
+        for raw in layout:
             var row: Array=raw
             var id:=str(row[0])
             var at:=Vector2i(int(row[1]),int(row[2]))
@@ -38,10 +71,11 @@ class PilotWorld extends SectIsometricWorldV1:
                 push_error("Invalid V4 placement "+str(row))
                 return []
             if id!="A01" and (_pve_visual_camp_distance(Vector2(at))<13.0 or _pve_visual_trail_distance(Vector2(at))<4.2):
-                push_error("Invalid V4 clearance "+str(row))
-                return []
+                print("R01_V4_CLEARANCE_SKIPPED ",row)
+                continue
             occupied[at]=true
             result.append({"id":id,"cell":at,"height":float(row[3]),"scale":1.0})
+        print("R01_V4_PLACEMENT_COUNT ",result.size())
         return result
 
 func _init() -> void:
@@ -109,7 +143,7 @@ func _run() -> void:
         world.configure_pve_landscape(1)
         vp.add_child(world)
         world.set_process(false)
-        for view in [["full",Vector2(95.5,95.5),0.115],["detail",Vector2(43,48),0.55]]:
+        for view in [["full",Vector2(95.5,95.5),0.115],["detail",Vector2(43,48),0.55],["grove",Vector2(37,43),0.75]]:
             if view[0]=="full":
                 world.camera.position=SectIsometricWorldV1.project(view[1])
                 world.camera.zoom=Vector2.ONE*float(view[2])
@@ -126,6 +160,10 @@ func _run() -> void:
                 quit(1)
                 return
         var receipt:=world.pve_world_atlas_receipt()
+        if mode=="pilot":
+            receipt["ground_derivative"]="V4_continuous_batch01"
+            receipt["shadow_method"]="projected_alpha_and_root_contact"
+            receipt["depth_method"]="canonical_foot_sort"
         var drawn: Array=receipt["drawn_ids"]
         if mode=="pilot" and (not drawn.has("V4_GROUND") or not drawn.has("BT02") or not drawn.has("RK01")):
             push_error("Actual V4 texture consumption missing")

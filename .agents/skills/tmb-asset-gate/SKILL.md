@@ -27,3 +27,7 @@ Mandatory [current Golden Map art direction](../../../godot/art/pve_direct_map/G
 
 ## Owner 2026-12-18 — V4 Stylized visual-language gate
 Follow [V4](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-2026-12-18--huyen-mac-tien-hiep-v4-stylized-hand-painted-landscape) over V3's visual assumptions. Nine R01 pilot candidates authorized (BT01–03, RK01–03, GD01–03); source candidates only. Check shape silhouette at native camera scale, controlled detail, compatible palette and material language before approval. Preserve original source and IDs; verify alpha, anchors and actual periodic repeats independently. No global blur, microtexture, bulk rollout or fake native PASS. Prior technical CI579 success does not constitute visual acceptance.
+
+
+## V4 Grounding gate
+Read V4 environment grounding section in existing Handbook. Root anchor from alpha, consistent cast/contact layers, canonical foot-depth order, no repeated pairs, native before/after images. Technical pass alone is not visual approval.

@@ -19,3 +19,7 @@ For this landscape visual reset select explicit sect_map domain in the existing 
 
 ## Owner 2026-12-18 — V4 pilot workflow
 Use explicit sect_map route in existing Harness, coordinator + relevant specialist, Asset Gate and Godot Evidence as supporting references. [Golden Map V4](../../../godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md#owner-2026-12-18--huyen-mac-tien-hiep-v4-stylized-hand-painted-landscape) owns current visual method. Produce nine bounded R01 candidates only: three bamboo, three rock, three ground. Source visual approval -> existing crop/alpha/periodic pipeline -> native camera comparison -> owner acceptance. No changes to renderer, asset registries or gameplay until scope permits. No second Studio or bulk production.
+
+
+## V4 Depth pilot
+Keep sect_map routing and existing capture workflow. Use isolated R01 review subclass; verify exact source ZIP and per-file hashes, preserve canonical renderer and actor depth queue. No new Studio, no workflow proliferation, no rollout.

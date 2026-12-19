@@ -11,6 +11,15 @@ func _run() -> void:
         return
     var out:=str(OS.get_cmdline_user_args()[0])
     DirAccess.make_dir_recursive_absolute(out)
+    # Explicit one-commit R01 V4 review; use existing CI batch, no new workflow.
+    var git_output: Array=[]
+    var godot_dir:=ProjectSettings.globalize_path("res://")
+    var git_ok:=OS.execute("git",["-C",godot_dir,"log","-1","--format=%B"],git_output,true)
+    if git_ok==0 and "\u005br01-v4-depth\u005d" in "\n".join(git_output):
+        if not _capture_v4_depth(out,godot_dir):
+            push_error("R01 V4 depth capture failed")
+            quit(1)
+            return
     var receipts: Array[Dictionary]=[]
     var bindings: Array[Dictionary]=[]
     for realm in range(2,31):
@@ -284,3 +293,45 @@ func _run() -> void:
     file.close()
     print("PVE_REALM_ART_BATCH_PASS including_R01_regression=",receipts.size())
     quit(0)
+
+# Materialize exact private repository parts, verify the assembled ZIP before
+# reading only the allowlisted inputs. Nothing is extracted into res://.
+func _capture_v4_depth(out: String, godot_dir: String) -> bool:
+    var temp:=OS.get_environment("RUNNER_TEMP")
+    if temp.is_empty():
+        temp=OS.get_user_data_dir()
+    var folder:=temp.path_join("tmb_r01_v4_depth")
+    DirAccess.make_dir_recursive_absolute(folder.path_join("props"))
+    var repo_root:=godot_dir.path_join("..").simplify_path()
+    var zip_path:=folder.path_join("pilot.zip")
+    var zip_file:=FileAccess.open(zip_path,FileAccess.WRITE)
+    if zip_file==null:
+        return false
+    for i in range(20):
+        var part:=repo_root.path_join("source_art/pve/r01_v4_pilot/package.part%02d"%i)
+        if not FileAccess.file_exists(part):
+            zip_file.close()
+            return false
+        zip_file.store_buffer(FileAccess.get_file_as_bytes(part))
+    zip_file.close()
+    if FileAccess.get_sha256(zip_path)!="309f665631eb1a678301de7832136a05a7c148669b84ef736bf72d05f6fd1b6e":
+        push_error("R01 V4 exact ZIP hash mismatch")
+        return false
+    var reader:=ZIPReader.new()
+    if reader.open(zip_path)!=OK:
+        return false
+    for name in ["pilot_manifest.json","R01_V4_ground.webp","props/BT01.png","props/BT02.png","props/BT03.png","props/RK01.png","props/RK02.png","props/RK03.png"]:
+        if not reader.file_exists(name):
+            reader.close()
+            return false
+        var file:=FileAccess.open(folder.path_join(name),FileAccess.WRITE)
+        if file==null:
+            reader.close()
+            return false
+        file.store_buffer(reader.read_file(name))
+        file.close()
+    reader.close()
+    var child_output: Array=[]
+    var child_exit:=OS.execute(OS.get_executable_path(),["--path",godot_dir,"--rendering-method","gl_compatibility","--script","res://tests/presentation/r01_v4_pilot_capture.gd","--",folder,out.path_join("R01_V4_DEPTH")],child_output,true)
+    print("R01 V4 native child exit=",child_exit," output=",child_output)
+    return child_exit==0
