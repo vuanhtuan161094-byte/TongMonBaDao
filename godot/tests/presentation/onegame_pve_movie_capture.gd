@@ -248,6 +248,8 @@ func _run() -> void:
     var captured_hit := false
     var elapsed_ticks := 0
     var contact_sequence_attempted := p2_vfx_contact_sequence_frames > 0
+    var gs01_frames := 0
+    var gs01_receipt := ""
     for tick in range(45):
         var wall_target := int(state.runtime_last_wall_unix)+1
         var step := runtime.poll(wall_target)
@@ -286,6 +288,12 @@ func _run() -> void:
             p2_vfx_renderer_present = true
             p2_vfx_encounter = str(spell_renderer.get("_encounter"))
         ui.call("_refresh_multicamp_hunt_panel")
+        # Observe real paid receipt reveal only; zero drops is valid evidence of no capture.
+        # Existing fixed-fps movie includes the full animated frames; no synthetic rewards.
+        var loot_feed := ui.find_child("GS01LootFeed",true,false) as Control
+        if gs01_frames == 0 and loot_feed != null and int(loot_feed.get("revealed_rows")) > 0 and loot_feed.is_visible_in_tree():
+            gs01_receipt = str(loot_feed.get("last_receipt"))
+            gs01_frames = await _capture_sequence("gs01_paid_loot",18)
         view.focus_living_hunters(0.70)
         battle = view.battle if view.battle != null else session.battle
         view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
@@ -402,6 +410,8 @@ func _run() -> void:
     var pvo03_pair_ready := PveASCharFrameRendererV1.pvo03_pair_ready()
     var pvo03_art_draws := PveASCharFrameRendererV1.pvo03_draw_receipts()
     var report := {
+        "gs01_observed_paid_receipt":gs01_receipt,"gs01_native_frames":gs01_frames,
+        "gs01_status":"OBSERVED" if gs01_frames > 0 else "NO_PAID_REVEAL_CAPTURED",
         "pvo03_pair_ready":pvo03_pair_ready,"pvo03_actual_draw_receipts":pvo03_art_draws,
         "source_sha":OS.get_environment("GITHUB_SHA"),"new_game":true,
         "real_party_members":ids,"observed_positive_hit":observed_hit,
