@@ -3,6 +3,8 @@ extends Node2D
 var imgs = []
 var names = {}
 var stream = PackedFloat32Array()
+# Optional native presentation UV bounds; the original 17-float replay stream stays unchanged.
+var ribbon_uv = {}
 var items = []
 var add_mat = CanvasItemMaterial.new()
 var camera_scale = 1.0
@@ -78,7 +80,9 @@ func apply_canvas():
 			for k in 4:
 				var rx=k==1 or k==2
 				pts.append(Vector2(stream[i+9+k*2],stream[i+10+k*2]))
-				uv.append(Vector2(.5+(.5 if rx else -.5)*stream[i+7],.5+(.5 if k>=2 else -.5)*stream[i+8]))
+				var bounds=ribbon_uv.get(i,Vector2(-1,-1))
+				var ux=(bounds.y if rx else bounds.x) if bounds.x>=0 else .5+(.5 if rx else -.5)*stream[i+7]
+				uv.append(Vector2(ux,.5+(.5 if k>=2 else -.5)*stream[i+8]))
 				colors.append(Color(stream[i+2],stream[i+3],stream[i+4],stream[i+6] if rx else stream[i+5]))
 			i+=17
 		if items.size()<=batch:
