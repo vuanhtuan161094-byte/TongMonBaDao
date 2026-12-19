@@ -23,3 +23,4 @@ Bổ sung nhận diện yêu cầu nội tại và đối kháng. Đưa tài li�
 - [Song Đao](song-dao.md)
 - [Thương Tu](thuong.md)
 - [Cung Tu](cung.md)
+- [Quyền Tu](quyen.md)
