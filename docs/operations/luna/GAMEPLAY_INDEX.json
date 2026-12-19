@@ -1394,7 +1394,7 @@
     },
     "visual_sync": {
       "version": 1,
-      "review_pin": "76a61cac5f7a5cde0e53645c3178580cfcf5b23f",
+      "review_pin": "6062ba287a92635098be5a7e5d79756af9d0bb9c",
       "required_lanes": [
         "map",
         "character",
@@ -1410,7 +1410,7 @@
       "lanes": [
         {
           "id": "map",
-          "target": "R01 V4 SwordWorld / GroundMaterialWorld PXT08 regional raster candidate",
+          "target": "R01 V4 CI589 exact selected delivery target — ART ITERATION FROZEN",
           "active": "Canonical SectIsometricWorldV1 blob e9c8edb unchanged; GroundMaterialWorld only in isolated r01_v4_pilot_capture.gd",
           "stage": "SOURCE_CANDIDATE",
           "legacy_fallback": true,
@@ -1422,8 +1422,8 @@
             "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
             "docs/operations/luna/checkpoint/pve.md"
           ],
-          "proof": "CI589 c1ba2b06 run50443198781 artifact17291921006 SHA256 caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b CRC PASS, six native 1280x720 PNGs, all before images byte-identical to CI588 pilot. Four PXT08 pages; 144/144 drawn regions, 4463ms bake, 22 drawn IDs unchanged. VISUAL REWORK.",
-          "blocker": "Composition/road hierarchy and soft ground unresolved; owner approval of exact candidate and production cache/renderer allowlist required. Canonical e9c8edb unchanged."
+          "proof": "CI589 c1ba2b06 run50443198781 artifact17291921006 SHA256 caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b CRC PASS, six native 1280x720 PNGs, all before images byte-identical to CI588 pilot. Four PXT08 pages; 144/144 drawn regions, 4463ms bake, 22 drawn IDs unchanged. VISUAL REWORK. Director selects this exact baseline as pragmatic delivery target, not owner visual acceptance or production activation.",
+          "blocker": "Art iteration stopped by delegated director decision 19 Dec; canonical integration only after authorized production transfer and exact combined runtime/consumer proof. No further art research or layout redesign."
         },
         {
           "id": "character",
@@ -1581,7 +1581,7 @@
         "godot/tests/presentation/onegame_pve_movie_capture.gd": "7f28a3ace99f39ac275863f60aa4f166e5d7a745",
         "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "e8ced073ead6832796c7bdcd0789b8aacad2be4e",
         "docs/operations/luna/checkpoint/art.md": "5c60431178e4cb5b83a063cd7c90fc1e663b3a8e",
-        "docs/operations/luna/checkpoint/pve.md": "5cd0f1e5b1777c44754e839fd5f95f030d9c3430",
+        "docs/operations/luna/checkpoint/pve.md": "3073dc40447a12087a4fec37ea72a0200c2e0c83",
         "docs/operations/luna/checkpoint/uiux.md": "e2b78079572fdf65bf823659cb68ad7fa05e78c6",
         "docs/operations/luna/checkpoint/vfx.md": "6561e219f77824b0553fef73181caf480cec4ebc",
         "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg": "08d10bb1a79ce91bed2a4482f2d940df301ecd03",
@@ -1622,13 +1622,13 @@
           "run": 50443198781,
           "artifact": 17291921006,
           "sha256": "caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b",
-          "status": "ISOLATED_NATIVE_PASS_VISUAL_REWORK",
+          "status": "SELECTED_DELIVERY_TARGET_ART_FROZEN_INTEGRATION_PENDING",
           "native_regions": 144,
           "bake_ms": 4463,
           "production_lru": false,
           "baseline_byte_identical": true
         },
-        "disposition": "CI589 six images reviewed. Gate BLOCKED; no auto promotion. Canonical renderer unchanged, preserve existing owner and gameplay locks. Existing registry only, no extra CI."
+        "disposition": "Owner delegates closure; director freezes exact CI589 visual target, defers known art debt, no further art iterations. Canonical unchanged; cross-system production remains BLOCKED, no auto activation. Next authorized work is one R01-only technical integration batch, not new art."
       }
     }
   },
