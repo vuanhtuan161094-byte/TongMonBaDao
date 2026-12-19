@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §12 F07 A OWNER_SELECTED concept:** Hỏa Dực, E/P04/P07 preserved, Liệt Diễm/Chân Hỏa retained for later coefficient vote. **§13 P12 A concept OPEN:** T physical primary blade harmless recall, S retains actual remote blade position and next command; owner 4/6 reach direction, real readiness/leash, no extra E/C, P04/F07/P07 preserved, P14/F29 interfaces HOLD. Numerical/companion decisions OPEN; moving preview only, no runtime/gameplay/Save/CI/main. Fee PARKED.
+
 **SSC07 §10 P04 A OWNER_SELECTED concept:** 1/2/5 actual supplemental sword intents, E primary and Phân Lưu preserved. Exact coefficients/gate/timing and companion rights OPEN. **§11 F07 Hỏa Dực Khai Phong candidate OPEN:** age contact fire sweep, all lawful profiles, one wing-side receipt per target/root, preserves E/P04/P07; old F07 rarity kept as comparator; learning FULL replacement explicit vote. Next visual concept approval. No gameplay/Save/CI/main, fee PARKED.
 
 **SSC07 §9 P04 focused critique OPEN:** recommend A actual extra 1/2/5 blades while preserving E main and Phân Lưu; historical five-blade authority, no FULL meter candidate. F01 Hồi Thủy is separate from FULL; preserve, combined Phân Lưu return HOLD; Dẫn Kiếm proposed readiness companion vote. F03 movement duration not direct FULL proc. F07 learning/overlay and exact budgets/gates OPEN. Text research + arithmetic only, no runtime/gameplay/Save/CI/main. Next owner visual concept vote.
