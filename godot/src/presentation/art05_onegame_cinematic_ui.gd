@@ -3707,8 +3707,29 @@ func _r2_profile_skin(panel: Panel,tab_name: String) -> void:
         content_text.mouse_filter = Control.MOUSE_FILTER_PASS
         # FG09 retains the complete canonical report; its compact projection
         # avoids duplicate realm headings without discarding history/metrics.
+    var profession := scroll.get_node_or_null("IR01ProfessionProfile") as Control
+    if profession != null:
+        # Keep the reference-state colors authored by the IR01 renderer.
+        # A compact map action leaves room for a persistent status key.
+        var locate := details.get_node_or_null("LocateDiscipleOnMap") as Button
+        if locate != null:
+            locate.position = Vector2(details.size.x-146,344)
+            locate.size = Vector2(128,40)
+        var legend := Label.new()
+        legend.name = "IR01ReferenceLegend"
+        legend.position = Vector2(18,344)
+        legend.size = Vector2(details.size.x-176,40)
+        legend.text = "Có: tuyến hiện hữu  ·  Xem: tham chiếu\nChờ: chưa mở  ·  Hạn: giới hạn  |  Chưa xác minh cá nhân"
+        legend.add_theme_font_size_override("font_size",11)
+        legend.add_theme_color_override("font_color",FG_MUTE)
+        legend.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        details.add_child(legend)
     for node in details.find_children("*","Label",true,false):
         var label := node as Label
+        if profession != null and (profession.is_ancestor_of(label) or label.name == &"IR01ReferenceLegend"):
+            continue
         label.add_theme_color_override("font_color",FG_GOLD if label.get_parent() == details or str(label.name).begins_with("EquipmentCurrent_") else FG_WHITE)
         if label.text.begins_with("TU VI  ") or label.text.begins_with("LUYỆN THỂ  "):
             label.tooltip_text = label.text
