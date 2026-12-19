@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §9 P04 focused critique OPEN:** recommend A actual extra 1/2/5 blades while preserving E main and Phân Lưu; historical five-blade authority, no FULL meter candidate. F01 Hồi Thủy is separate from FULL; preserve, combined Phân Lưu return HOLD; Dẫn Kiếm proposed readiness companion vote. F03 movement duration not direct FULL proc. F07 learning/overlay and exact budgets/gates OPEN. Text research + arithmetic only, no runtime/gameplay/Save/CI/main. Next owner visual concept vote.
+
 **SSC07 P04 concept preview OPEN.** Song crossed strokes, Tam focus/fan, Quy convergence; primary-only replacement, retain one lawful E Thủy Kiếm Phân Lưu wave (no wave on N/Vô Ảnh/P12). Prior whole-root arithmetic obsolete for this candidate. Preserve historical FULL-linked F01/F03 and other selected cards until explicit votes; no numeric/implementation acceptance. Next owner visual mechanism review. Fee PARKED.
 
 **SSC07 E projection OWNER_SELECTED — A Thủy Kiếm Phân Lưu.** Tiên/Thần first-contact splitting wave, L1–100 meaningful evolution, no duplicated target/root payout. Numerical geometry/budget/mastery and full FDN-E/P04/F07/P12 votes OPEN. Interactive mechanism preview required for subsequent skill review, not VFX production. No runtime/code/Save/CI/merge; fee PARKED. [Decision](../../../design/skill_studio/research/tss/creativity/SSC07.md#7-owner-decision--e-thủy-kiếm-phân-lưu-2026-12-19-ict).
