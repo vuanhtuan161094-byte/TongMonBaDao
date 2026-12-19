@@ -77,3 +77,5 @@ SSC07 §17 — F01 Kiếm Ngân Hợp Giới vs Kiếm Ấn Hợp Trảm; PvE cr
 SSC07 §§18–19 — F01 Kiếm Ngân Hợp Giới concept selected; companion RNG/Dẫn Kiếm/Hồi Thủy vote OPEN before P02.
 
 SSC07 §§20–21 — F01 companion concepts accepted A/A/A, P02 Huyệt Mạch Nội Phá candidate OPEN.
+
+SSC07 §22 — P02 Liên Mạch Kiếm Huyệt vs Tàn Huyệt and exact R8; owner vote OPEN.

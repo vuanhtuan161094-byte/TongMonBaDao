@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §22 P02 creativity OPEN:** A Liên Mạch (existing full positive payoff triggers one/two finite links consuming own pre-root partial marks on lawful nearby targets; no copy, transfer, recursion, extra producer), B §21 Tàn Huyệt, C exact R8. No A+B stacking, direct contact priority, same-root/owner attribution. All numbers and scheduler/geometry OPEN. E/P04/F07/P12/F01/P07 preserved; illustrative moving model only, no native/gameplay/Save/CI/main. Next owner concept vote.
+
 **SSC07 §20 F01 companion A/A/A OWNER_SELECTED:** one per-target/root categorical, real P04 hit Dẫn Kiếm, Phân Lưu Hồi Thủy two paid legs. Exact numbers OPEN. **§21 P02 candidate OPEN:** retain R8 Tam/Tuyệt, crit and cooperative/E rights, A conditional own partial cash-out on weak surviving enemy via eligible distinct active, B exact R8. P02 fast-only .25 historical selected; no child/side/extra producer. PvE-first moving concept only, no native/numeric lock/gameplay/Save/CI/main, fee PARKED.
 
 **SSC07 §18 F01 A OWNER_SELECTED concept — Kiếm Ngân Hợp Giới.** 1/3/5 paid cuts/one union closure, no new shield-specific effect; E/P04/F07/P12/P07 preserved. **§19 companion review OPEN:** one categorical per surviving target/root vs R8 per-phase (six analytical odds comparisons, not balance), Dẫn Kiếm actual P04 extra hit one pending right, Hồi Thủy real Phân Lưu out/return same C with phase dedup and merge. Separate A/B votes before P02, all numerical values OPEN. No runtime/gameplay/Save/CI/main, fee PARKED.
