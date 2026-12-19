@@ -25,3 +25,4 @@ Bổ sung nhận diện yêu cầu nội tại và đối kháng. Đưa tài li�
 - [Cung Tu](cung.md)
 - [Quyền Tu](quyen.md)
 - [Chưởng Tu](chuong.md)
+- [Độc Tu](doc.md)
