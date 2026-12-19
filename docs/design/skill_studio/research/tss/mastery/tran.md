@@ -30,7 +30,7 @@
 |01 Nhận diện|Trận Tu · Nội tại · Đề xuất. K24 · Formation interaction|
 |02 Học|[R4 / R14 / R24](../review/tran.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đặt đúng điểm E tăng 1s tuổi mắt một lần. v = 1 quyền.|
-|04 Kích hoạt|E → Đặt mắt trong tối đa 3s từ bước đầu, kể cả biên. x là lần đặt trong nửa ô đúng điểm.|
+|04 Kích hoạt|E → Đặt mắt trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là lần đặt trong nửa ô đúng điểm.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -87,7 +87,7 @@
 |01 Nhận diện|Trận Tu · Nội tại · Đề xuất. K72 · Xuyên kích lưu lực trên đích cho hit sau|
 |02 Học|[R12 / R22](../review/tran.md#p12) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Cạnh vừa nối có địch cho F07 xuyên 30% giáp. v = 30 / 30 theo bậc mở.|
-|04 Kích hoạt|Nối → F07 trong tối đa 2s từ bước đầu, kể cả biên. x là DEF địch trên cạnh vừa nối.|
+|04 Kích hoạt|Nối → F07 trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là DEF địch trên cạnh vừa nối.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 22.5 • 24.375 • 26.25 • 28.125 • 30 / S 30 • 30 • 30 • 30 • 30|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -125,7 +125,7 @@
 |01 Nhận diện|Trận Tu · Nội tại · Đề xuất. K30 · Heal/overheal transformation|
 |02 Học|[R16 / R26](../review/tran.md#p16) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hồi thật cho lần tích mắt kế thêm 40% công. v = 40 / 40 theo bậc mở.|
-|04 Kích hoạt|Hồi thật → Tích trong tối đa 3s từ bước đầu, kể cả biên. x là chỗ trống theo % công.|
+|04 Kích hoạt|Hồi thật → Tích trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là chỗ trống theo % công.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 30 • 32.5 • 35 • 37.5 • 40 / S 40 • 40 • 40 • 40 • 40|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -163,7 +163,7 @@
 |01 Nhận diện|Trận Tu · Nội tại · Đề xuất. K15 · Finite typed blocks|
 |02 Học|[R22](../review/tran.md#p22) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Mắt được nạp đầy giảm 25% đòn kế trong 2s. v = 25 theo bậc mở.|
-|04 Kích hoạt|Đầy mắt → Trúng trong tối đa 2s từ bước đầu, kể cả biên. x là lực đòn đầu.|
+|04 Kích hoạt|Đầy mắt → Trúng trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lực đòn đầu.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 18.75 • 20.3125 • 21.875 • 23.4375 • 25|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -182,7 +182,7 @@
 |01 Nhận diện|Trận Tu · Nội tại · Đề xuất. K24 · Formation interaction|
 |02 Học|[R24](../review/tran.md#p24) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Kín 3s cho F10 thêm 80% công ở cạnh cuối nếu còn ba mắt trước thu. v = 80 theo bậc mở.|
-|04 Kích hoạt|Khép → F10 trong tối đa 3s từ bước đầu, kể cả biên. x là mắt sống ngay trước thu sau đủ 3s kín.|
+|04 Kích hoạt|Khép → F10 trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là mắt sống ngay trước thu sau đủ 3s kín.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 60 • 65 • 70 • 75 • 80|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -220,7 +220,7 @@
 |01 Nhận diện|Trận Tu · Nội tại · Đề xuất. K18 · Persistent area|
 |02 Học|[R28](../review/tran.md#p28) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Vào lại từ cạnh khác trong 2s chịu 120% công một lần. v = 120 theo bậc mở.|
-|04 Kích hoạt|Rời → Vào trong tối đa 2s từ bước đầu, kể cả biên. x là số cạnh khác nhau.|
+|04 Kích hoạt|Rời → Vào trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là số cạnh khác nhau.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 90 • 97.5 • 105 • 112.5 • 120|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -246,5 +246,5 @@
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là giây giữ hào quang. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Trong 3 ô chủ, không chồng mắt mới.|
 |10 Hiển thị|Biểu tượng Nhãn Tâm theo thu miền, hiện giây giữ hào quang thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 3 (x là mắt thu đủ từ một miền). Đo <code>3*(x==3)</code> →  giây giữ hào quang. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 3 (x là mắt thu đủ từ một miền). Đo <code>3*(x==3)</code> → S 3 giây giữ hào quang. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

@@ -11,7 +11,7 @@
 |01 Nhận diện|Độc Tu · Nội tại · Đề xuất. K78 · Mạnh lần gieo độc đầu hoặc nhiều độc độc lập|
 |02 Học|[R2 / R12 / R22](../review/doc.md#p02) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|E chạm thêm độc bằng 0,6/1/1,4% HP tối đa đích sau 1s, tối đa 65% công, không crit. v = 0.6 / 1 / 1.4 theo bậc mở.|
-|04 Kích hoạt|E → Kỳ độc trong tối đa 1s từ bước đầu, kể cả biên. x là HP tối đa đích khi công chủ 100.|
+|04 Kích hoạt|E → Kỳ độc trong phép thử tối đa 1s từ bước đầu, kể cả biên. x là HP tối đa đích khi công chủ 100.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 0.45 • 0.4875 • 0.525 • 0.5625 • 0.6 / T 0.6 • 0.7 • 0.8 • 0.9 • 1 / S 1 • 1.1 • 1.2 • 1.3 • 1.4|
 |07 Chuyên tinh|L50 Ở trần độc giữ lịch kỳ cũ thay đặt lại. L75 Tủy Độc giảm nửa tỷ lệ theo HP, tăng trần từ 65 lên 95% công. Đánh Boss không bỏ trần.|
@@ -30,7 +30,7 @@
 |01 Nhận diện|Độc Tu · Nội tại · Đề xuất. K76 · Đòn đánh làm mạnh độc/DoT đang tồn tại|
 |02 Học|[R4 / R14 / R24](../review/doc.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Cổ trên mẫu đủ 1s tăng lực kỳ cuối 30/45/60%. v = 30 / 45 / 60 theo bậc mở.|
-|04 Kích hoạt|Mẫu đủ → Cổ cuối trong tối đa 4s từ bước đầu, kể cả biên. x là lực kỳ cuối chưa thưởng.|
+|04 Kích hoạt|Mẫu đủ → Cổ cuối trong phép thử tối đa 4s từ bước đầu, kể cả biên. x là lực kỳ cuối chưa thưởng.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 22.5 • 24.375 • 26.25 • 28.125 • 30 / T 30 • 33.75 • 37.5 • 41.25 • 45 / S 45 • 48.75 • 52.5 • 56.25 • 60|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -144,7 +144,7 @@
 |01 Nhận diện|Độc Tu · Nội tại · Đề xuất. K72 · Xuyên kích lưu lực trên đích cho hit sau|
 |02 Học|[R18 / R28](../review/doc.md#p18) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Kim xuyên hai thân cho F11 ở thân xa thêm 90% công. v = 90 / 90 theo bậc mở.|
-|04 Kích hoạt|Xuyên → F11 trong tối đa 4s từ bước đầu, kể cả biên. x là số thân kim xuyên khi F11 trúng thân xa.|
+|04 Kích hoạt|Xuyên → F11 trong phép thử tối đa 4s từ bước đầu, kể cả biên. x là số thân kim xuyên khi F11 trúng thân xa.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 67.5 • 73.125 • 78.75 • 84.375 • 90 / S 90 • 90 • 90 • 90 • 90|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -163,7 +163,7 @@
 |01 Nhận diện|Độc Tu · Nội tại · Đề xuất. K18 · Persistent area|
 |02 Học|[R22](../review/doc.md#p22) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Ở trong sương hai kỳ giảm 15 điểm chính xác đòn thường trong 2s. v = 15 theo bậc mở.|
-|04 Kích hoạt|Sương → Sương trong tối đa 2s từ bước đầu, kể cả biên. x là kỳ liên tục cùng đích.|
+|04 Kích hoạt|Sương → Sương trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là kỳ liên tục cùng đích.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 11.25 • 12.1875 • 13.125 • 14.0625 • 15|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -182,7 +182,7 @@
 |01 Nhận diện|Độc Tu · Nội tại · Đề xuất. K35 · Phản chế xen giữa và tiếp tục|
 |02 Học|[R24](../review/doc.md#p24) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Độc hạ bạn dưới 30% trong 4 ô mở F13 tức thời 2s, hồi 9s. v = 1 quyền.|
-|04 Kích hoạt|Độc hạ ngưỡng → F13 trong tối đa 2s từ bước đầu, kể cả biên. x là bạn dưới 30% trong 4 ô ngoài hồi.|
+|04 Kích hoạt|Độc hạ ngưỡng → F13 trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là bạn dưới 30% trong 4 ô ngoài hồi.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -220,7 +220,7 @@
 |01 Nhận diện|Độc Tu · Nội tại · Đề xuất. K96 · Công kích thực phát động hồi máu|
 |02 Học|[R28](../review/doc.md#p28) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Tẩy hai người trong 5s hồi chủ 6% HP tối đa. v = 6 theo bậc mở.|
-|04 Kích hoạt|Tẩy → Tẩy trong tối đa 5s từ bước đầu, kể cả biên. x là người khác nhau khi chủ HP tối đa 8000 thiếu 500.|
+|04 Kích hoạt|Tẩy → Tẩy trong phép thử tối đa 5s từ bước đầu, kể cả biên. x là người khác nhau khi chủ HP tối đa 8000 thiếu 500.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 4.5 • 4.875 • 5.25 • 5.625 • 6|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Độc Tu · Nội tại · Đề xuất. K16 · Shield resource conversion|
 |02 Học|[R30](../review/doc.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Liều F29 ngăn trên 130% công tạo khiên 130% công trong 2s. v =  theo bậc mở.|
+|03 Thông số|Liều F29 ngăn trên 130% công tạo khiên 130% công trong 2s. v = 130 theo bậc mở.|
 |04 Kích hoạt|F29 tẩy. Kiểm tại sự kiện. x là lực ngăn theo % công một liều.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 97.5 • 105.625 • 113.75 • 121.875 • 130|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là % công chắn. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Đúng 130 chưa đạt, xét riêng từng liều.|
 |10 Hiển thị|Biểu tượng Dư Dược theo f29 tẩy, hiện % công chắn thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 131 (x là lực ngăn theo % công một liều). Đo <code>v*(x>130)</code> →  % công chắn. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 131 (x là lực ngăn theo % công một liều). Đo <code>v*(x>130)</code> → S 130.0 % công chắn. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

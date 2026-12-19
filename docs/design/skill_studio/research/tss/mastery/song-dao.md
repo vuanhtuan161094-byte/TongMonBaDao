@@ -11,7 +11,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K03 · Cadence finisher|
 |02 Học|[R2 / R12 / R22](../review/song-dao.md#p02) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Ba lượt luân tay cùng đích thêm 50/65/82,5% công. v = 50 / 65 / 82.5 theo bậc mở.|
-|04 Kích hoạt|Thuận → Nghịch → Thuận trong tối đa 4s từ bước đầu, kể cả biên. x là lượt trúng đúng thân không đứt.|
+|04 Kích hoạt|Thuận → Nghịch → Thuận trong phép thử tối đa 4s từ bước đầu, kể cả biên. x là lượt trúng đúng thân không đứt.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 37.5 • 40.625 • 43.75 • 46.875 • 50 / T 50 • 53.75 • 57.5 • 61.25 • 65 / S 65 • 69.375 • 73.75 • 78.125 • 82.5|
 |07 Chuyên tinh|L50 Giữ đếm qua một lần đỡ chủ động trong 1s. L75 Huyết Phách chuyển nửa lực thêm thành hồi theo HP thực đã lấy, tối đa phần bỏ. Khiên chặn hết không hồi.|
@@ -30,7 +30,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K101 · Đổi né tránh lấy đỡ một phần hoặc đánh đổi crit|
 |02 Học|[R4 / R14 / R24](../review/song-dao.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đổi tay trúng tăng né 8/12/16 điểm trong 2s, không cộng tầng. v = 8 / 12 / 16 theo bậc mở.|
-|04 Kích hoạt|Đổi tay trúng → Đòn đến trong tối đa 2s từ bước đầu, kể cả biên. x là lượt được né.|
+|04 Kích hoạt|Đổi tay trúng → Đòn đến trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lượt được né.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 6 • 6.5 • 7 • 7.5 • 8 / T 8 • 9 • 10 • 11 • 12 / S 12 • 13 • 14 • 15 • 16|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -49,7 +49,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K14 · Defense-triggered retaliation|
 |02 Học|[R7 / R17 / R27](../review/song-dao.md#p07) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đỡ xong tay nghịch kế hút 25% HP mất thật. v = 25 / 25 / 25 theo bậc mở.|
-|04 Kích hoạt|Đỡ → Nghịch trong tối đa 2s từ bước đầu, kể cả biên. x là HP thực lấy, chủ thiếu 120.|
+|04 Kích hoạt|Đỡ → Nghịch trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là HP thực lấy, chủ thiếu 120.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 18.75 • 20.3125 • 21.875 • 23.4375 • 25 / T 25 • 25 • 25 • 25 • 25 / S 25 • 25 • 25 • 25 • 25|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -68,7 +68,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K388 · Hoàn thành hai đoạn công kích định danh trực tiếp kích hoạt quyền hiệu ứng né hoàn hảo|
 |02 Học|[R9 / R19 / R29](../review/song-dao.md#p09) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hoàn tất F01 cả hai nhát cho 20 điểm né cú kế trong 2s. v = 20 / 20 / 20 theo bậc mở.|
-|04 Kích hoạt|F01 đủ → Đòn đến trong tối đa 2s từ bước đầu, kể cả biên. x là số nhát F01 trúng.|
+|04 Kích hoạt|F01 đủ → Đòn đến trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là số nhát F01 trúng.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 15 • 16.25 • 17.5 • 18.75 • 20 / T 20 • 20 • 20 • 20 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -87,7 +87,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K04 · Kill continuation|
 |02 Học|[R12 / R22](../review/song-dao.md#p12) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hạ địch bằng tay nghịch cho E kế đánh đôi, nhát phụ 55%. v = 55 / 55 theo bậc mở.|
-|04 Kích hoạt|Nghịch hạ → E trong tối đa 3s từ bước đầu, kể cả biên. x là lực E.|
+|04 Kích hoạt|Nghịch hạ → E trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là lực E.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 41.25 • 44.6875 • 48.125 • 51.5625 • 55 / S 55 • 55 • 55 • 55 • 55|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -144,7 +144,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K27 · Geometry and hit allocation|
 |02 Học|[R18 / R28](../review/song-dao.md#p18) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hai tia cùng đích thêm 90% công một lần. v = 90 / 90 theo bậc mở.|
-|04 Kích hoạt|Tia một → Tia hai trong tối đa 0.15s từ bước đầu, kể cả biên. x là số tia trên cùng thân.|
+|04 Kích hoạt|Tia một → Tia hai trong phép thử tối đa 0.15s từ bước đầu, kể cả biên. x là số tia trên cùng thân.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 67.5 • 73.125 • 78.75 • 84.375 • 90 / S 90 • 90 • 90 • 90 • 90|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -163,7 +163,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K01 · Multi-strike tempo|
 |02 Học|[R22](../review/song-dao.md#p22) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Sau sáu đoạn trúng F10, E kế thêm một nhát 75%. v = 75 theo bậc mở.|
-|04 Kích hoạt|F10 → E trong tối đa 3s từ bước đầu, kể cả biên. x là số đoạn trúng trước E lực 200.|
+|04 Kích hoạt|F10 → E trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là số đoạn trúng trước E lực 200.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 56.25 • 60.9375 • 65.625 • 70.3125 • 75|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -201,7 +201,7 @@
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K42 · Trì hoãn quyết toán sát thương|
 |02 Học|[R26](../review/song-dao.md#p26) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Tơ tự chín cấp 30 điểm crit cho một tay thuận trong 2s. v = 30 theo bậc mở.|
-|04 Kích hoạt|Tơ chín → Thuận trong tối đa 2s từ bước đầu, kể cả biên. x là số dấu chín đúng thân.|
+|04 Kích hoạt|Tơ chín → Thuận trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là số dấu chín đúng thân.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 22.5 • 24.375 • 26.25 • 28.125 • 30|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Song Đao · Nội tại · Đề xuất. K22 · Ally link and role support|
 |02 Học|[R30](../review/song-dao.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Chia 35% hồi F15 cho bạn dưới 35% HP, phần chia không còn ở chủ. v =  theo bậc mở.|
+|03 Thông số|Chia 35% hồi F15 cho bạn dưới 35% HP, phần chia không còn ở chủ. v = 35 theo bậc mở.|
 |04 Kích hoạt|F15 hồi. Kiểm tại sự kiện. x là hồi thực khi bạn dưới 35% còn thiếu 80.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 26.25 • 28.4375 • 30.625 • 32.8125 • 35|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là HP chuyển. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Trừ đúng phần bạn nhận khỏi chủ.|
 |10 Hiển thị|Biểu tượng Đồng Sinh theo f15 hồi, hiện HP chuyển thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 300 (x là hồi thực khi bạn dưới 35% còn thiếu 80). Đo <code>min(80,x*v/100)</code> →  HP chuyển. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 300 (x là hồi thực khi bạn dưới 35% còn thiếu 80). Đo <code>min(80,x*v/100)</code> → S 80 HP chuyển. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

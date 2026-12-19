@@ -30,7 +30,7 @@
 |01 Nhận diện|Chưởng Tu · Nội tại · Đề xuất. K72 · Xuyên kích lưu lực trên đích cho hit sau|
 |02 Học|[R4 / R14 / R24](../review/chuong.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Sau đẩy, E kế đổi 15/25/35% lực sang chuẩn bỏ DEF, vẫn chịu chắn. v = 15 / 25 / 35 theo bậc mở.|
-|04 Kích hoạt|Đẩy → E trong tối đa 2s từ bước đầu, kể cả biên. x là lực gốc chưa giảm.|
+|04 Kích hoạt|Đẩy → E trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lực gốc chưa giảm.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 11.25 • 12.1875 • 13.125 • 14.0625 • 15 / T 15 • 17.5 • 20 • 22.5 • 25 / S 25 • 27.5 • 30 • 32.5 • 35|
 |07 Chuyên tinh|L50 Giữ cửa 2s nếu Boss miễn đẩy nhưng chưởng chạm và tiêu một nhiệt. L75 Thấu Cốt đổi phần bỏ DEF lấy gấp đôi tỷ lệ đó làm lực phá khiên, không tràn. Không tiêu nhiệt nếu đã đẩy thật.|
@@ -144,7 +144,7 @@
 |01 Nhận diện|Chưởng Tu · Nội tại · Đề xuất. K27 · Geometry and hit allocation|
 |02 Học|[R18 / R28](../review/chuong.md#p18) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Gom từ hai phía mở rộng băng kế 20%. v = 20 / 20 theo bậc mở.|
-|04 Kích hoạt|Gom → Băng trong tối đa 3s từ bước đầu, kể cả biên. x là bán kính gốc khi gom đủ hai phía.|
+|04 Kích hoạt|Gom → Băng trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là bán kính gốc khi gom đủ hai phía.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 15 • 16.25 • 17.5 • 18.75 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -163,7 +163,7 @@
 |01 Nhận diện|Chưởng Tu · Nội tại · Đề xuất. K14 · Defense-triggered retaliation|
 |02 Học|[R22](../review/chuong.md#p22) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đỡ trên băng thì E kế trúng nguồn thêm 85% công. v = 85 theo bậc mở.|
-|04 Kích hoạt|Đỡ trên băng → E trong tối đa 2s từ bước đầu, kể cả biên. x xác nhận đúng nguồn.|
+|04 Kích hoạt|Đỡ trên băng → E trong phép thử tối đa 2s từ bước đầu, kể cả biên. x xác nhận đúng nguồn.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 63.75 • 69.0625 • 74.375 • 79.6875 • 85|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -201,7 +201,7 @@
 |01 Nhận diện|Chưởng Tu · Nội tại · Đề xuất. K15 · Finite typed blocks|
 |02 Học|[R26](../review/chuong.md#p26) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đứng yên hết co vành giảm 20% lực trực tiếp 2s. v = 20 theo bậc mở.|
-|04 Kích hoạt|Co vành → Trúng trong tối đa 2s từ bước đầu, kể cả biên. x là lực đến sau đứng yên hết co.|
+|04 Kích hoạt|Co vành → Trúng trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lực đến sau đứng yên hết co.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 15 • 16.25 • 17.5 • 18.75 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Chưởng Tu · Nội tại · Đề xuất. K24 · Formation interaction|
 |02 Học|[R30](../review/chuong.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Qua cả gió và lạnh trong 2s khiến chưởng kế đổi 40% lực thành chuẩn bỏ DEF, không cộng với P04. v =  theo bậc mở.|
-|04 Kích hoạt|Gió → Lạnh trong tối đa 2s từ bước đầu, kể cả biên. x là lực chưởng kế đúng thân.|
+|03 Thông số|Qua cả gió và lạnh trong 2s khiến chưởng kế đổi 40% lực thành chuẩn bỏ DEF, không cộng với P04. v = 40 theo bậc mở.|
+|04 Kích hoạt|Gió → Lạnh trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lực chưởng kế đúng thân.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 30 • 32.5 • 35 • 37.5 • 40|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là lực bỏ DEF. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Hỗ trợ cả thứ tự ngược, lấy mức cao nhất với P04.|
 |10 Hiển thị|Biểu tượng Vạn Lưu theo lạnh, hiện lực bỏ DEF thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 480 (x là lực chưởng kế đúng thân). Đo <code>x*v/100</code> →  lực bỏ DEF. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 480 (x là lực chưởng kế đúng thân). Đo <code>x*v/100</code> → S 192.0 lực bỏ DEF. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

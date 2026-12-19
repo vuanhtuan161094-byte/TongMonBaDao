@@ -30,7 +30,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K13 · Range-conditioned behavior|
 |02 Học|[R4 / R14 / R24](../review/thuong.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đánh cán rồi mũi trong 3s cộng 45/65/85% công. v = 45 / 65 / 85 theo bậc mở.|
-|04 Kích hoạt|Cán → Mũi trong tối đa 3s từ bước đầu, kể cả biên. x là đích trùng.|
+|04 Kích hoạt|Cán → Mũi trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là đích trùng.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 33.75 • 36.5625 • 39.375 • 42.1875 • 45 / T 45 • 50 • 55 • 60 • 65 / S 65 • 70 • 75 • 80 • 85|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -49,7 +49,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K15 · Finite typed blocks|
 |02 Học|[R7 / R17 / R27](../review/thuong.md#p07) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Sau F03 giảm 20% lực cú cận kế trong 2s. v = 20 / 20 / 20 theo bậc mở.|
-|04 Kích hoạt|F03 → Cận kích trong tối đa 2s từ bước đầu, kể cả biên. x là lực cận.|
+|04 Kích hoạt|F03 → Cận kích trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lực cận.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 15 • 16.25 • 17.5 • 18.75 • 20 / T 20 • 20 • 20 • 20 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -87,7 +87,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K05 · Post-cast attack transformation|
 |02 Học|[R12 / R22](../review/thuong.md#p12) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Mũi trúng khi cán hụt cho E kế thêm 1 ô. v = 1 quyền.|
-|04 Kích hoạt|Cán hụt và mũi trúng → E trong tối đa 2s từ bước đầu, kể cả biên. x là lượt E chính.|
+|04 Kích hoạt|Cán hụt và mũi trúng → E trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lượt E chính.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -106,7 +106,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K32 · Conditional cooperation|
 |02 Học|[R14 / R24](../review/thuong.md#p14) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Chặn giúp bạn cho F07 xuyên thêm 15% phần giáp còn lại. v = 15 / 15 theo bậc mở.|
-|04 Kích hoạt|Chặn hộ → F07 trong tối đa 3s từ bước đầu, kể cả biên. x là giáp còn lại.|
+|04 Kích hoạt|Chặn hộ → F07 trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là giáp còn lại.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 11.25 • 12.1875 • 13.125 • 14.0625 • 15 / S 15 • 15 • 15 • 15 • 15|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -163,7 +163,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K20 · Typed control, cleanse, trade|
 |02 Học|[R22](../review/thuong.md#p22) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Sau F01 giảm 40% thời gian chậm trong 3s. v = 40 theo bậc mở.|
-|04 Kích hoạt|F01 → Chậm trong tối đa 3s từ bước đầu, kể cả biên. x là thời gian chậm hợp lệ.|
+|04 Kích hoạt|F01 → Chậm trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là thời gian chậm hợp lệ.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 30 • 32.5 • 35 • 37.5 • 40|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -182,7 +182,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K12 · Physical movement skill|
 |02 Học|[R24](../review/thuong.md#p24) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|F11 trúng cho 20 điểm né đòn xa 2s. v = 20 theo bậc mở.|
-|04 Kích hoạt|F11 → Đòn xa trong tối đa 2s từ bước đầu, kể cả biên. x là lần được né.|
+|04 Kích hoạt|F11 → Đòn xa trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lần được né.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 15 • 16.25 • 17.5 • 18.75 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -201,7 +201,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K27 · Geometry and hit allocation|
 |02 Học|[R26](../review/thuong.md#p26) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hai địch cắt tuyến trong 1s tạo khiên 140% công. v = 140 theo bậc mở.|
-|04 Kích hoạt|Cắt tuyến → Cắt tuyến trong tối đa 1s từ bước đầu, kể cả biên. x là số địch khác nhau.|
+|04 Kích hoạt|Cắt tuyến → Cắt tuyến trong phép thử tối đa 1s từ bước đầu, kể cả biên. x là số địch khác nhau.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 105 • 113.75 • 122.5 • 131.25 • 140|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -220,7 +220,7 @@
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K35 · Phản chế xen giữa và tiếp tục|
 |02 Học|[R28](../review/thuong.md#p28) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Cắt lao thành công cho mũi kế tất trúng nếu còn tiếp xúc. v = 1 quyền.|
-|04 Kích hoạt|Cắt lao → Mũi trong tối đa 3s từ bước đầu, kể cả biên. x là tiếp xúc hợp lệ.|
+|04 Kích hoạt|Cắt lao → Mũi trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là tiếp xúc hợp lệ.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Thương Tu · Nội tại · Đề xuất. K16 · Shield resource conversion|
 |02 Học|[R30](../review/thuong.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Tuyến cạn quỹ cho đồng minh vừa được che giảm 35% cú kế trong 2s. v =  theo bậc mở.|
-|04 Kích hoạt|Cạn tuyến → Đòn vào bạn trong tối đa 2s từ bước đầu, kể cả biên. x là lực đòn kế.|
+|03 Thông số|Tuyến cạn quỹ cho đồng minh vừa được che giảm 35% cú kế trong 2s. v = 35 theo bậc mở.|
+|04 Kích hoạt|Cạn tuyến → Đòn vào bạn trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lực đòn kế.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 26.25 • 28.4375 • 30.625 • 32.8125 • 35|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là lực giảm. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Tuyến hết giờ không cấp.|
 |10 Hiển thị|Biểu tượng Vô Khuyết theo đòn vào bạn, hiện lực giảm thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 420 (x là lực đòn kế). Đo <code>x*v/100</code> →  lực giảm. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 420 (x là lực đòn kế). Đo <code>x*v/100</code> → S 147.0 lực giảm. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

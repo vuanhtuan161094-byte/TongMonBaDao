@@ -11,7 +11,7 @@
 |01 Nhận diện|Phù Tu · Nội tại · Đề xuất. K05 · Post-cast attack transformation|
 |02 Học|[R2 / R12 / R22](../review/phu.md#p02) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|F01 hoặc F07 gốc trúng có 20/35/50% in bóng gây 60% lực chính sau 0,3s, không sinh giấy hay nối. v = 20 / 35 / 50 theo bậc mở.|
-|04 Kích hoạt|F01 gốc → In bóng trong tối đa 0.3s từ bước đầu, kể cả biên. x là lực chính trúng.|
+|04 Kích hoạt|F01 gốc → In bóng trong phép thử tối đa 0.3s từ bước đầu, kể cả biên. x là lực chính trúng.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 15 • 16.25 • 17.5 • 18.75 • 20 / T 20 • 23.75 • 27.5 • 31.25 • 35 / S 35 • 38.75 • 42.5 • 46.25 • 50|
 |07 Chuyên tinh|L50 Lá bóng giữ đúng hệ lúc in. L75 Liên Ấn giảm lực mỗi bóng còn 35%, mỗi bóng lại xét nửa xác suất gốc để nối, chỉ hẹn một nhịp sau 0,3s. Không tự sinh giấy hay P30, mất đích dừng.|
@@ -30,7 +30,7 @@
 |01 Nhận diện|Phù Tu · Nội tại · Đề xuất. K26 · Resource/cadence interaction|
 |02 Học|[R4 / R14 / R24](../review/phu.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hết giấy E kế thêm 55/75/95% công. v = 55 / 75 / 95 theo bậc mở.|
-|04 Kích hoạt|Hết giấy → E trong tối đa 2s từ bước đầu, kể cả biên. x là lần hết thật.|
+|04 Kích hoạt|Hết giấy → E trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lần hết thật.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 41.25 • 44.6875 • 48.125 • 51.5625 • 55 / T 55 • 60 • 65 • 70 • 75 / S 75 • 80 • 85 • 90 • 95|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -87,7 +87,7 @@
 |01 Nhận diện|Phù Tu · Nội tại · Đề xuất. K42 · Trì hoãn quyết toán sát thương|
 |02 Học|[R12 / R22](../review/phu.md#p12) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đứt tuyến lúc tụ giữ 90% công cho lần nối thành công trong 5s. v = 90 / 90 theo bậc mở.|
-|04 Kích hoạt|Đứt → Nối trong tối đa 5s từ bước đầu, kể cả biên. x là số tuyến cứu hợp lệ.|
+|04 Kích hoạt|Đứt → Nối trong phép thử tối đa 5s từ bước đầu, kể cả biên. x là số tuyến cứu hợp lệ.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 67.5 • 73.125 • 78.75 • 84.375 • 90 / S 90 • 90 • 90 • 90 • 90|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -106,7 +106,7 @@
 |01 Nhận diện|Phù Tu · Nội tại · Đề xuất. K34 · Luân chuyển thức pháp|
 |02 Học|[R14 / R24](../review/phu.md#p14) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hai lá khác hệ trong 2s kéo lá đầu thêm 1s một lần. v = 1 quyền.|
-|04 Kích hoạt|Đặt → Đặt trong tối đa 2s từ bước đầu, kể cả biên. x là số hệ khác nhau.|
+|04 Kích hoạt|Đặt → Đặt trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là số hệ khác nhau.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -144,7 +144,7 @@
 |01 Nhận diện|Phù Tu · Nội tại · Đề xuất. K10 · Debuff creation and conversion|
 |02 Học|[R18 / R28](../review/phu.md#p18) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hai lá khác nhau chạm trong 1s gây thêm 135% công một lần. v = 135 / 135 theo bậc mở.|
-|04 Kích hoạt|Lá → Lá trong tối đa 1s từ bước đầu, kể cả biên. x là số lá gốc khác nhau cùng đích.|
+|04 Kích hoạt|Lá → Lá trong phép thử tối đa 1s từ bước đầu, kể cả biên. x là số lá gốc khác nhau cùng đích.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 101.25 • 109.688 • 118.125 • 126.562 • 135 / S 135 • 135 • 135 • 135 • 135|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -201,7 +201,7 @@
 |01 Nhận diện|Phù Tu · Nội tại · Đề xuất. K35 · Phản chế xen giữa và tiếp tục|
 |02 Học|[R26](../review/phu.md#p26) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|F15 ngắt thật cho E kế lên nguồn bỏ 50% DEF. v = 50 theo bậc mở.|
-|04 Kích hoạt|F15 ngắt → E trong tối đa 3s từ bước đầu, kể cả biên. x là DEF còn của đúng đích.|
+|04 Kích hoạt|F15 ngắt → E trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là DEF còn của đúng đích.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 37.5 • 40.625 • 43.75 • 46.875 • 50|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -239,12 +239,12 @@
 |01 Nhận diện|Phù Tu · Nội tại · Đề xuất. K22 · Ally link and role support|
 |02 Học|[R30](../review/phu.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Dùng ba loại lá trong 6s mở một lần in bóng chắc chắn thay lần bốc P02, tiêu bộ. v = 1 quyền.|
-|04 Kích hoạt|Lá A → Lá B → Lá C trong tối đa 6s từ bước đầu, kể cả biên. x là loại lá khác nhau trước F01 lực 250.|
+|04 Kích hoạt|Lá A → Lá B → Lá C trong phép thử tối đa 6s từ bước đầu, kể cả biên. x là loại lá khác nhau trước F01 lực 250.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là lực bóng chắc chắn. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Thay lần bốc P02, không cộng hai bóng.|
 |10 Hiển thị|Biểu tượng Phù Tâm theo lá c, hiện lực bóng chắc chắn thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 3 (x là loại lá khác nhau trước F01 lực 250). Đo <code>150*(x==3)</code> →  lực bóng chắc chắn. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 3 (x là loại lá khác nhau trước F01 lực 250). Đo <code>150*(x==3)</code> → S 150 lực bóng chắc chắn. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

@@ -11,6 +11,10 @@ Kế thừa 907ef57f. [TSS10](../rebuild/README.md) · [Mẫu 12 mục](../../SW
 - **08–09** Trực tiếp xét chí mạng, kháng, DEF sau xuyên, chắn và chia theo CF02. Hút máu theo HP thực mất. Đòn phụ không tự sinh crit, hút máu, trang bị, Pháp bảo, Phù, Chân văn hay vòng phản. Giữ +25. Boss giữ miễn khống chế, không chuyển thành sát thương. Solo bỏ điều kiện thiếu bạn, bầy chọn đích hợp lệ gần nhất nếu ngang ưu tiên, đội không nhân quyền qua phân thân. Không chạy để né, không có đích thì trở lại vòng đánh.
 - **10–12** Chỉ báo khi có kết quả thật, âm báo một lần lúc tiêu quyền. VFX và runtime chưa triển khai. Bằng chứng là mô phỏng sự kiện có kiểm soát, x do phòng thử cấp, v theo bậc. Không chứng minh kích hoạt tự nhiên, đầy đủ hình học, tần suất trong trận, Save, hiệu năng hay cân bằng. Giữ mọi LOCK, chưa merge.
 
+## Kết quả
+
+[Thử 156 nội tại](lab.md) · [299 trường hợp theo bậc](out.csv). Kiểm riêng sự kiện ở cấp 100. Đã sửa phân bậc R30. Chưa duyệt cân bằng thực chiến.
+
 ## Bàn giao
 
 - [Kiếm Tu](kiem.md)

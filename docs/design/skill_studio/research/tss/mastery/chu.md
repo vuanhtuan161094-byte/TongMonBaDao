@@ -11,7 +11,7 @@
 |01 Nhận diện|Chú Tu · Nội tại · Đề xuất. K10 · Debuff creation and conversion|
 |02 Học|[R2 / R12 / R22](../review/chu.md#p02) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|E trúng khiến đòn đánh thường kế của địch có 10/16/22% hụt trong 2s, không chồng. v = 10 / 16 / 22 theo bậc mở.|
-|04 Kích hoạt|E trúng → E địch trong tối đa 2s từ bước đầu, kể cả biên. x là lần đánh thường chịu yểm.|
+|04 Kích hoạt|E trúng → E địch trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lần đánh thường chịu yểm.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 7.5 • 8.125 • 8.75 • 9.375 • 10 / T 10 • 11.5 • 13 • 14.5 • 16 / S 16 • 17.5 • 19 • 20.5 • 22|
 |07 Chuyên tinh|L50 Ưu tiên áp hụt lên kẻ đánh thường nhanh. L75 Mê Tâm đổi hụt lấy giảm lực chắc chắn bằng nửa xác suất trên E kế trong 2s. Không chặn phép, không nhân né.|
@@ -106,7 +106,7 @@
 |01 Nhận diện|Chú Tu · Nội tại · Đề xuất. K22 · Ally link and role support|
 |02 Học|[R14 / R24](../review/chu.md#p14) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Chạm sàn gánh ngắt chia, giảm 20% lực trực tiếp lên người gánh 2s. v = 20 / 20 theo bậc mở.|
-|04 Kích hoạt|Chạm sàn → Đòn mới trong tối đa 2s từ bước đầu, kể cả biên. x là lực trực tiếp sau đóng chia.|
+|04 Kích hoạt|Chạm sàn → Đòn mới trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là lực trực tiếp sau đóng chia.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 15 • 16.25 • 17.5 • 18.75 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -125,7 +125,7 @@
 |01 Nhận diện|Chú Tu · Nội tại · Đề xuất. K26 · Resource/cadence interaction|
 |02 Học|[R16 / R26](../review/chu.md#p16) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Tiêu khoản thứ ba rút 0,2s duy trì F11 kế. v = 0.2 / 0.2 theo bậc mở.|
-|04 Kích hoạt|Tiêu ba → F11 trong tối đa 3s từ bước đầu, kể cả biên. x là giây duy trì còn cần.|
+|04 Kích hoạt|Tiêu ba → F11 trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là giây duy trì còn cần.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 0.15 • 0.1625 • 0.175 • 0.1875 • 0.2 / S 0.2 • 0.2 • 0.2 • 0.2 • 0.2|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -144,7 +144,7 @@
 |01 Nhận diện|Chú Tu · Nội tại · Đề xuất. K35 · Phản chế xen giữa và tiếp tục|
 |02 Học|[R18 / R28](../review/chu.md#p18) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Bị nguồn yểm ngắt F11 khiến E kế lên nó chắc crit nếu trúng. v = 1 quyền.|
-|04 Kích hoạt|F11 bị ngắt → E trong tối đa 3s từ bước đầu, kể cả biên. x là lực gốc trên đúng nguồn, crit mẫu 1,5.|
+|04 Kích hoạt|F11 bị ngắt → E trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là lực gốc trên đúng nguồn, crit mẫu 1,5.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Chú Tu · Nội tại · Đề xuất. K23 · Once-per-encounter crisis/death|
 |02 Học|[R30](../review/chu.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Cạn quỹ mà hai đầu sống cho người gánh khiên 180% công và kháng câm 2s. v =  theo bậc mở.|
+|03 Thông số|Cạn quỹ mà hai đầu sống cho người gánh khiên 180% công và kháng câm 2s. v = 180 theo bậc mở.|
 |04 Kích hoạt|Cạn quỹ. Kiểm tại sự kiện. x là số đầu còn sống.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 135 • 146.25 • 157.5 • 168.75 • 180|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là % công chắn. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Cạn do chia thật mới kháng câm, không tẩy câm đang có.|
 |10 Hiển thị|Biểu tượng Thế Nguyện theo cạn quỹ, hiện % công chắn thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 2 (x là số đầu còn sống). Đo <code>v*(x==2)</code> →  % công chắn. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 2 (x là số đầu còn sống). Đo <code>v*(x==2)</code> → S 180.0 % công chắn. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

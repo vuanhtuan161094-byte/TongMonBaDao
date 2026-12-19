@@ -30,7 +30,7 @@
 |01 Nhận diện|Cung Tu · Nội tại · Đề xuất. K32 · Conditional cooperation|
 |02 Học|[R4 / R14 / R24](../review/cung.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Qua vùng bạn nhận hệ vùng cho phần phụ 25% công, một lần mỗi 3s. v = 25 / 25 / 25 theo bậc mở.|
-|04 Kích hoạt|Qua vùng → Chạm trong tối đa 2s từ bước đầu, kể cả biên. x là số vùng có hệ khi ngoài hồi.|
+|04 Kích hoạt|Qua vùng → Chạm trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là số vùng có hệ khi ngoài hồi.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 18.75 • 20.3125 • 21.875 • 23.4375 • 25 / T 25 • 25 • 25 • 25 • 25 / S 25 • 25 • 25 • 25 • 25|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -49,7 +49,7 @@
 |01 Nhận diện|Cung Tu · Nội tại · Đề xuất. K101 · Đổi né tránh lấy đỡ một phần hoặc đánh đổi crit|
 |02 Học|[R7 / R17 / R27](../review/cung.md#p07) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Sau hạ dây tăng 20 điểm né đạn 1s. v = 20 / 20 / 20 theo bậc mở.|
-|04 Kích hoạt|Hạ dây → Đạn trong tối đa 1s từ bước đầu, kể cả biên. x là lượt né hợp lệ.|
+|04 Kích hoạt|Hạ dây → Đạn trong phép thử tối đa 1s từ bước đầu, kể cả biên. x là lượt né hợp lệ.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 15 • 16.25 • 17.5 • 18.75 • 20 / T 20 • 20 • 20 • 20 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -106,7 +106,7 @@
 |01 Nhận diện|Cung Tu · Nội tại · Đề xuất. K07 · Target intent|
 |02 Học|[R14 / R24](../review/cung.md#p14) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Rời vòng F13 để lại dấu 2s, phát đầu vào dấu giảm 20 điểm né. v = 20 / 20 theo bậc mở.|
-|04 Kích hoạt|Rời F13 → Tên trong tối đa 2s từ bước đầu, kể cả biên. x là điểm né đang có.|
+|04 Kích hoạt|Rời F13 → Tên trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là điểm né đang có.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 15 • 16.25 • 17.5 • 18.75 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -125,7 +125,7 @@
 |01 Nhận diện|Cung Tu · Nội tại · Đề xuất. K04 · Kill continuation|
 |02 Học|[R16 / R26](../review/cung.md#p16) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Tia phụ hạ địch cho E kế tất trúng qua né, vẫn cần đường. v = 1 quyền.|
-|04 Kích hoạt|Tia hạ → E trong tối đa 3s từ bước đầu, kể cả biên. x là đường còn thông.|
+|04 Kích hoạt|Tia hạ → E trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là đường còn thông.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Giữ điều kiện nhị phân và thời điểm theo §03 ở cả năm mốc, không nhân số quyền theo cấp.|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -144,7 +144,7 @@
 |01 Nhận diện|Cung Tu · Nội tại · Đề xuất. K35 · Phản chế xen giữa và tiếp tục|
 |02 Học|[R18 / R28](../review/cung.md#p18) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Gạt đạn giảm 0,2s kéo F07 kế. v = 0.2 / 0.2 theo bậc mở.|
-|04 Kích hoạt|Gạt → Kéo F07 trong tối đa 2s từ bước đầu, kể cả biên. x là thời gian kéo còn cần.|
+|04 Kích hoạt|Gạt → Kéo F07 trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là thời gian kéo còn cần.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 0.15 • 0.1625 • 0.175 • 0.1875 • 0.2 / S 0.2 • 0.2 • 0.2 • 0.2 • 0.2|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -163,7 +163,7 @@
 |01 Nhận diện|Cung Tu · Nội tại · Đề xuất. K13 · Range-conditioned behavior|
 |02 Học|[R22](../review/cung.md#p22) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đường thông sau đổi chỗ cho phát kế xuyên 25% giáp. v = 25 theo bậc mở.|
-|04 Kích hoạt|Thông sau đổi chỗ → Tên trong tối đa 2s từ bước đầu, kể cả biên. x là DEF còn lại.|
+|04 Kích hoạt|Thông sau đổi chỗ → Tên trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là DEF còn lại.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 18.75 • 20.3125 • 21.875 • 23.4375 • 25|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Cung Tu · Nội tại · Đề xuất. K13 · Range-conditioned behavior|
 |02 Học|[R30](../review/cung.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Mỗi ô sau ô thứ ba cộng 8 điểm sát thương crit trên tên chính, tối đa 40. v =  theo bậc mở.|
+|03 Thông số|Mỗi ô sau ô thứ ba cộng 8 điểm sát thương crit trên tên chính, tối đa 40. v = 8 theo bậc mở.|
 |04 Kích hoạt|Tên chính chí mạng. Kiểm tại sự kiện. x là khoảng cách ô.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 6 • 6.5 • 7 • 7.5 • 8|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là điểm sát thương crit. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Địch áp sát giảm lực.|
 |10 Hiển thị|Biểu tượng Tuyệt Xạ theo tên chính chí mạng, hiện điểm sát thương crit thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 9 (x là khoảng cách ô). Đo <code>min(40,v*max(0,x-3))</code> →  điểm sát thương crit. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 9 (x là khoảng cách ô). Đo <code>min(40,v*max(0,x-3))</code> → S 40 điểm sát thương crit. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

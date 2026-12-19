@@ -163,7 +163,7 @@
 |01 Nhận diện|Quyền Tu · Nội tại · Đề xuất. K17 · Stored force and reflect|
 |02 Học|[R22](../review/quyen.md#p22) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đỡ hai nguồn trong 1s thêm 120% công vào khuỷu đầu. v = 120 theo bậc mở.|
-|04 Kích hoạt|Đỡ A → Đỡ B trong tối đa 1s từ bước đầu, kể cả biên. x là số nguồn khác nhau.|
+|04 Kích hoạt|Đỡ A → Đỡ B trong phép thử tối đa 1s từ bước đầu, kể cả biên. x là số nguồn khác nhau.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 90 • 97.5 • 105 • 112.5 • 120|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -220,7 +220,7 @@
 |01 Nhận diện|Quyền Tu · Nội tại · Đề xuất. K16 · Shield resource conversion|
 |02 Học|[R28](../review/quyen.md#p28) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Vỡ F20 tiêu hai kình chặn tối đa 245% công cú sau. v = 245 theo bậc mở.|
-|04 Kích hoạt|F20 vỡ → Đòn thẳng trong tối đa 2s từ bước đầu, kể cả biên. x là kình còn trước đòn lực 300% công.|
+|04 Kích hoạt|F20 vỡ → Đòn thẳng trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là kình còn trước đòn lực 300% công.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 183.75 • 199.062 • 214.375 • 229.688 • 245|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Quyền Tu · Nội tại · Đề xuất. K21 · Finite form and low-HP posture|
 |02 Học|[R30](../review/quyen.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Thu hết vốn dưới nửa HP hồi 8% HP tối đa một lần mỗi vùng. v =  theo bậc mở.|
+|03 Thông số|Thu hết vốn dưới nửa HP hồi 8% HP tối đa một lần mỗi vùng. v = 8 theo bậc mở.|
 |04 Kích hoạt|Thu hết vốn. Kiểm tại sự kiện. x là HP tối đa khi dưới nửa chưa hồi vùng này.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 6 • 6.5 • 7 • 7.5 • 8|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là HP hồi. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Hết thời gian giữ vốn không thưởng.|
 |10 Hiển thị|Biểu tượng Huyết Lộ theo thu hết vốn, hiện HP hồi thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 9000 (x là HP tối đa khi dưới nửa chưa hồi vùng này). Đo <code>x*v/100</code> →  HP hồi. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 9000 (x là HP tối đa khi dưới nửa chưa hồi vùng này). Đo <code>x*v/100</code> → S 720.0 HP hồi. Kiểm x=0, thiếu bước, trùng, đích mất. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

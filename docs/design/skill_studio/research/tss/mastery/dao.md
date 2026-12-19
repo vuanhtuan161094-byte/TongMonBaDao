@@ -11,7 +11,7 @@
 |01 Nhận diện|Đao Tu · Nội tại · Đề xuất. K04 · Kill continuation|
 |02 Học|[R2 / R12 / R22](../review/dao.md#p02) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hạ bằng lưỡi giữ thế 3s và E kế thêm 35% công. v = 35 / 35 / 35 theo bậc mở.|
-|04 Kích hoạt|Hạ bằng đao → E trong tối đa 3s từ bước đầu, kể cả biên. x là số thế còn giữ.|
+|04 Kích hoạt|Hạ bằng đao → E trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là số thế còn giữ.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 26.25 • 28.4375 • 30.625 • 32.8125 • 35 / T 35 • 35 • 35 • 35 • 35 / S 35 • 35 • 35 • 35 • 35|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -49,7 +49,7 @@
 |01 Nhận diện|Đao Tu · Nội tại · Đề xuất. K99 · Hộ thể tích lũy khi duy trì HP cao|
 |02 Học|[R7 / R17 / R27](../review/dao.md#p07) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Đứng trụ 0,6s giảm 8/12/16% sát thương trực diện. v = 8 / 12 / 16 theo bậc mở.|
-|04 Kích hoạt|Trụ → Đòn trước mặt trong tối đa 1s từ bước đầu, kể cả biên. x là lực đến sau đủ 0,6s trụ.|
+|04 Kích hoạt|Trụ → Đòn trước mặt trong phép thử tối đa 1s từ bước đầu, kể cả biên. x là lực đến sau đủ 0,6s trụ.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 6 • 6.5 • 7 • 7.5 • 8 / T 8 • 9 • 10 • 11 • 12 / S 12 • 13 • 14 • 15 • 16|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -68,7 +68,7 @@
 |01 Nhận diện|Đao Tu · Nội tại · Đề xuất. K17 · Stored force and reflect|
 |02 Học|[R9 / R19 / R29](../review/dao.md#p09) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Ghi 25% lực chặn vào sổ F29, tối đa 150% công mỗi nguồn, trước F29 trả qua E. v = 25 / 25 / 25 theo bậc mở.|
-|04 Kích hoạt|Chặn → Trả đúng nguồn trong tối đa 4s từ bước đầu, kể cả biên. x là tổng chặn thật theo % công.|
+|04 Kích hoạt|Chặn → Trả đúng nguồn trong phép thử tối đa 4s từ bước đầu, kể cả biên. x là tổng chặn thật theo % công.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 18.75 • 20.3125 • 21.875 • 23.4375 • 25 / T 25 • 25 • 25 • 25 • 25 / S 25 • 25 • 25 • 25 • 25|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -87,7 +87,7 @@
 |01 Nhận diện|Đao Tu · Nội tại · Đề xuất. K101 · Đổi né tránh lấy đỡ một phần hoặc đánh đổi crit|
 |02 Học|[R12 / R22](../review/dao.md#p12) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Sau đỡ tăng 15 điểm né đạn 2s, hồi 6s. v = 15 / 15 theo bậc mở.|
-|04 Kích hoạt|Đỡ → Đạn trong tối đa 2s từ bước đầu, kể cả biên. x xác nhận đạn được né và đã hết hồi.|
+|04 Kích hoạt|Đỡ → Đạn trong phép thử tối đa 2s từ bước đầu, kể cả biên. x xác nhận đạn được né và đã hết hồi.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 11.25 • 12.1875 • 13.125 • 14.0625 • 15 / S 15 • 15 • 15 • 15 • 15|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -106,7 +106,7 @@
 |01 Nhận diện|Đao Tu · Nội tại · Đề xuất. K163 · Một skill dùng chiêu đã phá giáp như tài nguyên tiêu thụ|
 |02 Học|[R14 / R24](../review/dao.md#p14) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|F08 trúng khiến F11 xuyên 25% giáp trong 4s. v = 25 / 25 theo bậc mở.|
-|04 Kích hoạt|F08 → F11 trong tối đa 4s từ bước đầu, kể cả biên. x là DEF còn sau giảm chung.|
+|04 Kích hoạt|F08 → F11 trong phép thử tối đa 4s từ bước đầu, kể cả biên. x là DEF còn sau giảm chung.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 18.75 • 20.3125 • 21.875 • 23.4375 • 25 / S 25 • 25 • 25 • 25 • 25|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Đao Tu · Nội tại · Đề xuất. K16 · Shield resource conversion|
 |02 Học|[R30](../review/dao.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Khiên F15 hết hạn đổi nửa dư thành lực F29, tối đa 160% công trong 5s. v =  theo bậc mở.|
-|04 Kích hoạt|F15 hết → F29 trong tối đa 5s từ bước đầu, kể cả biên. x là dư khiên theo % công.|
+|03 Thông số|Khiên F15 hết hạn đổi nửa dư thành lực F29, tối đa 160% công trong 5s. v = 50 theo bậc mở.|
+|04 Kích hoạt|F15 hết → F29 trong phép thử tối đa 5s từ bước đầu, kể cả biên. x là dư khiên theo % công.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 37.5 • 40.625 • 43.75 • 46.875 • 50|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là % công. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Khiên bị phá không có dư.|
 |10 Hiển thị|Biểu tượng Gánh Núi theo f29, hiện % công thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 450 (x là dư khiên theo % công). Đo <code>min(160,x*v/100)</code> →  % công. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 450 (x là dư khiên theo % công). Đo <code>min(160,x*v/100)</code> → S 160 % công. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

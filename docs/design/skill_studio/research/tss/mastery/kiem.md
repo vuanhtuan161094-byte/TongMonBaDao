@@ -11,7 +11,7 @@
 |01 Nhận diện|Kiếm Tu · Nội tại · Đã chọn, giữ nguyên. K72 · Xuyên kích lưu lực trên đích cho hit sau|
 |02 Học|[R2 / R12 / R22](../review/kiem.md#p02) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Tam Huyệt 80/140/220. Tuyệt Huyệt 120/210/330 khi tràn đúng điều kiện. Dấu khác nạn nhân không cộng. Tùy tiếp xúc gốc. Không tự niệm.|
-|04 Kích hoạt|E → E → E trong tối đa 5s từ bước đầu, kể cả biên. x là số huyệt hợp lệ cùng thân.|
+|04 Kích hoạt|E → E → E trong phép thử tối đa 5s từ bước đầu, kể cả biên. x là số huyệt hợp lệ cùng thân.|
 |05 Ngẫu nhiên|Cấp 100, xác suất 0/1/2 dấu là 65/30/5%, 55/37/8%, 45/43/12% trước điều chỉnh. Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md). Xem đường gốc tại §02, không nội suy lại.|
 |07 Chuyên tinh|Thần 50 chọn phạm vi tiêu dấu theo thẻ, không tự cấp quyền cho mọi E.|
@@ -30,7 +30,7 @@
 |01 Nhận diện|Kiếm Tu · Nội tại · Đã chọn, giữ nguyên. K06 · Focus vs spread|
 |02 Học|[R4 / R14 / R24](../review/kiem.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Bốn tầng đủ cho 12/20/32% tốc đánh. Đòn con không tự thành lượt E mới. Bốn tầng tồn tại khi đầy 4/5/6s ở cấp 100.|
-|04 Kích hoạt|E → E → E → E trong tối đa 4s từ bước đầu, kể cả biên. x là tầng còn hiệu lực.|
+|04 Kích hoạt|E → E → E → E trong phép thử tối đa 4s từ bước đầu, kể cả biên. x là tầng còn hiệu lực.|
 |05 Ngẫu nhiên|Ở Thần 100, thường/Song/Tam/Quy là 45/35/15/5% trước chuyên tinh, một lượt bốc. Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Dùng đúng các mốc 1, 25, 50, 75, 100 trong §06 của [thẻ đầy đủ](../../SWORD_E_F01_P02_F03_P04_STANDARD_CARDS.md). Xem đường gốc tại §02, không nội suy lại.|
 |07 Chuyên tinh|Tiên 50 có Linh Hoạt, Tụ Kiếm, Phân Quang. Chọn trước phiên.|
@@ -182,7 +182,7 @@
 |01 Nhận diện|Kiếm Tu · Nội tại · Đề xuất. K28 · Summon lifecycle|
 |02 Học|[R24](../review/kiem.md#p24) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Sau ba E chính trúng từ ba lượt riêng trong 6 giây, tạo một phân thân trong 2 ô trống, máu 20% HP tối đa, tầm 3, sống 5 giây. Tối đa 3 đòn × 70→110 vào giây 1, 2, 3. CD nội 24 từ tạo. Không kế thừa nội tại.|
-|04 Kích hoạt|E → E → E trong tối đa 6s từ bước đầu, kể cả biên. x là số chỗ trống.|
+|04 Kích hoạt|E → E → E trong phép thử tối đa 6s từ bước đầu, kể cả biên. x là số chỗ trống.|
 |05 Ngẫu nhiên|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ. Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|L50 · Cho phân thân giữ một lối thay truy địch, mất một lượt đánh. Xem đường gốc tại §02, không nội suy lại.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
@@ -239,12 +239,12 @@
 |01 Nhận diện|Kiếm Tu · Nội tại · Đề xuất. K03 · Cadence finisher|
 |02 Học|[R30](../review/kiem.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Ba lượt E chính hoặc F20 khác nhau trúng cùng đích trong 8 giây mở phán quyết 3 giây. Lượt hợp lệ kế tiếp mới tiêu trên đúng đích. Thêm 210→330 một lần, CD nội 18 từ tiêu. Dùng tiếp xúc gốc, không bảo đảm kết liễu.|
-|04 Kích hoạt|Mở án → Chạm đúng thân trong tối đa 3s từ bước đầu, kể cả biên. x là số gốc trong tám giây trước mở.|
+|04 Kích hoạt|Mở án → Chạm đúng thân trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là số gốc trong tám giây trước mở.|
 |05 Ngẫu nhiên|Không bốc thêm. Chỉ xét né tại chỗ trên tiếp xúc cho phép, kháng theo thẻ. Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|L50 · Đánh dấu con mồi trước nhát F20, không tự đổi sau khi địch chết. Xem đường gốc tại §02, không nội suy lại.|
 |07 Chuyên tinh|Không mở ô riêng. Quyền ở mục 06 là lựa chọn trong trận, giữ nguyên cách mặc định.|
 |08 Tương tác|Kim. Đơn vị kiểm tra là % công. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Đổi mục tiêu khi mất đích thì bỏ phán quyết.|
 |10 Hiển thị|Biểu tượng Vạn Kiếm Tuyệt Mệnh theo chạm đúng thân, hiện % công thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 3 (x là số gốc trong tám giây trước mở). Đo <code>v*(x>=3)</code> →  % công. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 3 (x là số gốc trong tám giây trước mở). Đo <code>v*(x>=3)</code> → S 330.0 % công. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|

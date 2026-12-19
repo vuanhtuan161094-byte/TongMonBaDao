@@ -30,7 +30,7 @@
 |01 Nhận diện|Triệu Hoán · Nội tại · Đề xuất. K32 · Conditional cooperation|
 |02 Học|[R4 / R14 / R24](../review/trieu-hoan.md#p04) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Chủ và thú đánh hai phía trong 1s thêm 55/75/95% công một lần. v = 55 / 75 / 95 theo bậc mở.|
-|04 Kích hoạt|Chủ → Thú trong tối đa 1s từ bước đầu, kể cả biên. x là góc độ trên cùng đích.|
+|04 Kích hoạt|Chủ → Thú trong phép thử tối đa 1s từ bước đầu, kể cả biên. x là góc độ trên cùng đích.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 41.25 • 44.6875 • 48.125 • 51.5625 • 55 / T 55 • 60 • 65 • 70 • 75 / S 75 • 80 • 85 • 90 • 95|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -68,7 +68,7 @@
 |01 Nhận diện|Triệu Hoán · Nội tại · Đề xuất. K01 · Multi-strike tempo|
 |02 Học|[R9 / R19 / R29](../review/trieu-hoan.md#p09) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Kiếm rồi E cùng thân trong 0,6s tăng 20 điểm crit cho E đó. v = 20 / 20 / 20 theo bậc mở.|
-|04 Kích hoạt|Kiếm → E trong tối đa 0.6s từ bước đầu, kể cả biên. x là cùng đích thật.|
+|04 Kích hoạt|Kiếm → E trong phép thử tối đa 0.6s từ bước đầu, kể cả biên. x là cùng đích thật.|
 |05 Ngẫu nhiên|Bốc một lần mỗi cơ hội. u đều trong [0,1), ngưỡng theo công thức §11.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. N 15 • 16.25 • 17.5 • 18.75 • 20 / T 20 • 20 • 20 • 20 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -87,7 +87,7 @@
 |01 Nhận diện|Triệu Hoán · Nội tại · Đề xuất. K14 · Defense-triggered retaliation|
 |02 Học|[R12 / R22](../review/trieu-hoan.md#p12) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Gạt thật khiến E kế lên nguồn thêm 80% công. v = 80 / 80 theo bậc mở.|
-|04 Kích hoạt|Gạt → E trong tối đa 2s từ bước đầu, kể cả biên. x là đích đúng nguồn.|
+|04 Kích hoạt|Gạt → E trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là đích đúng nguồn.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 60 • 65 • 70 • 75 • 80 / S 80 • 80 • 80 • 80 • 80|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -106,7 +106,7 @@
 |01 Nhận diện|Triệu Hoán · Nội tại · Đề xuất. K15 · Finite typed blocks|
 |02 Học|[R14 / R24](../review/trieu-hoan.md#p14) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Quỹ hộ pháp dưới nửa giảm 20% hao cú kế một lần. v = 20 / 20 theo bậc mở.|
-|04 Kích hoạt|Dưới nửa → Đỡ trong tối đa 3s từ bước đầu, kể cả biên. x là hao gốc trong quỹ còn lại.|
+|04 Kích hoạt|Dưới nửa → Đỡ trong phép thử tối đa 3s từ bước đầu, kể cả biên. x là hao gốc trong quỹ còn lại.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. T 15 • 16.25 • 17.5 • 18.75 • 20 / S 20 • 20 • 20 • 20 • 20|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -220,7 +220,7 @@
 |01 Nhận diện|Triệu Hoán · Nội tại · Đề xuất. K22 · Ally link and role support|
 |02 Học|[R28](../review/trieu-hoan.md#p28) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
 |03 Thông số|Hộ pháp che hai bạn trong 2s hồi 15% HP thân, không nạp quỹ. v = 15 theo bậc mở.|
-|04 Kích hoạt|Che → Che trong tối đa 2s từ bước đầu, kể cả biên. x là bạn khác nhau khi hộ pháp có 2000 HP tối đa thiếu 500.|
+|04 Kích hoạt|Che → Che trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là bạn khác nhau khi hộ pháp có 2000 HP tối đa thiếu 500.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
 |06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 11.25 • 12.1875 • 13.125 • 14.0625 • 15|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
@@ -238,13 +238,13 @@
 |---|---|
 |01 Nhận diện|Triệu Hoán · Nội tại · Đề xuất. K32 · Conditional cooperation|
 |02 Học|[R30](../review/trieu-hoan.md#p30) · Cần nguồn học hợp lệ theo §02 chung. Chỉ dùng khi có nguồn sự kiện ở §04.|
-|03 Thông số|Thú và kiếm cùng trúng trong 2s khi hộ pháp sống thêm 185% công vào E kế, xóa bộ. v =  theo bậc mở.|
-|04 Kích hoạt|Thú → Kiếm trong tối đa 2s từ bước đầu, kể cả biên. x là bộ đúng thân khi hộ pháp còn sống.|
+|03 Thông số|Thú và kiếm cùng trúng trong 2s khi hộ pháp sống thêm 185% công vào E kế, xóa bộ. v = 185 theo bậc mở.|
+|04 Kích hoạt|Thú → Kiếm trong phép thử tối đa 2s từ bước đầu, kể cả biên. x là bộ đúng thân khi hộ pháp còn sống.|
 |05 Ngẫu nhiên|Không bốc thêm ở bước đo. Né, crit và kháng do đòn nguồn xét.|
-|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. |
+|06 Thành thạo|Thông số v theo mục 03, mốc 1/25/50/75/100. S 138.75 • 150.312 • 161.875 • 173.438 • 185|
 |07 Chuyên tinh|Không mở nhánh riêng vì chưa có đánh đổi độc lập. Giữ cách dùng mặc định.|
 |08 Tương tác|Theo đòn nguồn nếu tăng lực. Hiệu ứng hỗ trợ không nhân hệ. Đơn vị kiểm tra là % công cho E kế. Áp dụng §08 chung.|
 |09 Tự chiến và khắc chế|Cho phép thứ tự ngược, xóa bộ khi tiêu, không thêm lượt thú.|
 |10 Hiển thị|Biểu tượng Vạn Linh Đồng Quy theo kiếm, hiện % công cho E kế thực nhận. Hủy thì tắt, không báo trúng giả.|
-|11 Thử riêng|x = 1 (x là bộ đúng thân khi hộ pháp còn sống). Đo <code>x*v</code> →  % công cho E kế. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
+|11 Thử riêng|x = 1 (x là bộ đúng thân khi hộ pháp còn sống). Đo <code>x*v</code> → S 185.0 % công cho E kế. Kiểm x=0, thiếu bước, trùng, đích mất, quá hạn. Giới hạn theo §11 chung.|
 |12 Quyết định|Đề xuất. Chưa tích hợp. Giữ LOCK và điều kiện học.|
