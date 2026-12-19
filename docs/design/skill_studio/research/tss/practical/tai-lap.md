@@ -129,15 +129,15 @@ def play(order,h,seed,mode,b=-1):
    broken=z.shield==0
    emit(z,'block',a,{'heavy'} if n>=10 else set(),n)
    if broken:emit(z,'shatter',a,({'closed'} if z.state['eye']>=3 else set())|({'energy2'} if z.state['qi']>=2 else set()),n)
-  if direct and v>0 and z.i==5 and z.state['loan']>t:
-   delay=min(z.state['cap'],.35*v);v-=delay;z.state['debt']+=delay;z.state['cap']-=delay
-   if delay:put(t+2,'debt',z,a,delay)
   if direct and v>0 and 9 in units and units[9].j==z.j and z.i!=9:
    u=units[9];ss=u.state
    if u.hp>0 and ss['link']==z.i and min(ss['contract'],ss['share'])>t and ss['pool']>0:
     w=min(v*.25,ss['pool'],max(0,u.hp-.3*life));v-=w;ss['pool']-=w;u.hp-=w
     if w:emit(u,'split',a,{'weak'} if u.hp<life*.5 else set())
     if u.hp<=.3*life:emit(u,'floor',a);ss['share']=0
+  if direct and v>0 and z.i==5 and z.state['loan']>t:
+   delay=min(z.state['cap'],.35*v);v-=delay;z.state['debt']+=delay;z.state['cap']-=delay
+   if delay:put(t+2,'debt',z,a,delay)
   prev=z.hp
   if z.hp<=v and direct and z.i==0 and z.state['copy']>t:
    emit(z,'lethal',a,{'copy'})
@@ -621,4 +621,109 @@ for h in range(3):
      trial=play(squad,h,seed,'core',b,mute)
      paired.append([h,seed,b,names[mute],ctrl[6],trial[6],ctrl[7],trial[7],ctrl[8],trial[8]])
 write('tach-phai','age seed boss school full muted teamHp mutedTeamHp foeHp mutedFoeHp',paired)
+```
+
+## pilot8.py
+
+    python pilot8.py boss.json
+
+```python
+from pathlib import Path
+s=Path('sim8.py').read_text().split("N=int(sys.argv")[0]
+s=s.replace("  if a.i<12:pair[mode,zone,h,a.i,'hp']", """  if hp and a.i<12:
+   bucket=int(t/3)
+   a.state['pressureOut',bucket]+=hp
+  if a.i<12:pair[mode,zone,h,a.i,'hp']""")
+s=s.replace("  return min(en,key=lambda z:", """  if not raid and mode in ('focus','local') and t>=3:
+   pool=[v for v in en if mode=='focus' or abs(v.p%3-a.p%3)<=1]
+   if pool:
+    best=max(pool,key=lambda v:v.state['pressureOut',int(t/3)-1])
+    if best.state['pressureOut',int(t/3)-1]>=.08*life:return best
+  return min(en,key=lambda z:""")
+# Separate effects of adjusted priority and X.
+s=s.replace("if mode=='tuned':\n    if (i,k) in useful","if mode=='priority':\n    if (i,k) in useful")
+s=s.replace("if mode=='tuned':x*=","if mode=='coeff':x*=")
+exec(s)
+out=[]
+for h in range(3):
+ for n in range(64):
+  seed=870000+h*1000+n
+  order=random.Random(seed).sample(range(12),12)
+  for side in (order,order[6:]+order[:6]):
+   for mode in ('core','focus','local','coeff','priority'):
+    out.append(play(side,h,seed,mode))
+    if mode not in ('focus','local'):out.append(play(side[:6],h,seed,mode,3*h+n%3))
+write('kiem-lai','mode age seed boss team seconds win hp foe phase',out)
+for mode in ('core','focus','local','coeff','priority'):
+ for h in range(3):
+  x=[r for r in out if r[0]==mode and r[1]==h and r[3]<0]
+  print(mode,h,[round(100*st.mean(r[6] for r in x if str(i) in r[4].split('-'))) for i in range(12)])
+```
+
+## cases8.py
+
+    python cases8.py
+
+```python
+import csv
+out=[]
+def check(id,label,got,expected):
+ assert got==expected,(id,label,got,expected)
+ out.append([id,label,got,expected])
+# P12 uses the pre-fight assignment only.
+def water(age,before,chosen,distance):
+ if not before or not chosen or age<1 or distance>(4,6)[age-1]:return 0
+ return (160,210)[age-1]
+for spec,v in [((1,True,True,4),160),((2,True,True,6),210),((2,False,True,4),0),((0,True,True,1),0),((2,True,True,6.01),0)]:
+ check('Kiếm P12',str(spec),water(*spec),v)
+def strip(hit,buffs,cd):
+ if hit and cd<=0 and any(buffs):return sum(buffs)-1,12
+ return sum(buffs),cd
+for test,v in [((True,[True,True],0),(1,12)),((False,[True],0),(1,0)),((True,[False],0),(0,0)),((True,[True],1),(1,1))]:
+ check('Kiếm P26',str(test),strip(*test),v)
+def urgent(ratio,distance,dt,poison,release):
+ if not release:return -1
+ return 0 if ratio<.30 and distance<=4 and 0<=dt<=2 and poison else .4
+for test,v in [((.29,4,2,True,True),0),((.30,3,1,True,True),.4),((.29,4.01,1,True,True),.4),((.1,2,2.01,True,True),.4),((.1,2,1,False,True),.4),((.1,2,1,True,False),-1)]:
+ check('Độc P24',str(test),urgent(*test),v)
+def cover(remaining,cleanse,cd):return (130,2,10) if cleanse and remaining>130 and cd<=0 else (0,0,cd)
+for test,v in [((130,True,0),(0,0,0)),((131,True,0),(130,2,10)),((800,False,0),(0,0,0)),((131,True,1),(0,0,1))]:
+ check('Độc P30',str(test),cover(*test),v)
+def residual(links):
+ until=None;bonus=[]
+ for t,start,finish in links:
+  if start and not finish:until=t+5
+  if start and finish and until is not None and t<=until:
+   bonus.append(117);until=None
+ return sum(bonus)
+for test,v in [([(0,1,0),(5,1,1)],117),([(0,1,0),(5.01,1,1)],0),([(0,0,0),(1,1,1)],0),([(0,1,0),(1,1,0),(2,1,1),(3,1,1)],117)]:
+ check('Phù P12',str(test),residual(test),v)
+def bridge(valid,start,end,both,ready):
+ return valid and start<=5 and (end<=5 or (ready and both and start<end<=6))
+for test,v in [((True,5,6,True,True),True),((True,5,6.01,True,True),False),((False,5,6,True,True),False),((True,5,6,False,True),False),((True,5,6,True,False),False),((True,5.1,5.8,True,True),False)]:
+ check('Phù P24',str(test),bridge(*test),v)
+def dodge(p,h,direct,guaranteed):
+ if not direct or guaranteed:return 'bỏ qua'
+ if p<(.05,.07,.10)[h]:return 'né hiếm'
+ return 'né' if p<(.2,.25,.30)[h] else 'trúng'
+for h in range(3):
+ results=[dodge(n/100,h,True,False) for n in range(100)]
+ check('Kiếm P09',str(h),(results.count('né hiếm'),results.count('né'),results.count('trúng')),[(5,15,80),(7,18,75),(10,20,70)][h])
+for flags in ((True,True),(False,False)):check('Kiếm P09',str(flags),dodge(.01,2,*flags),'bỏ qua')
+def holes(initial,roll):
+ if initial>=3:return (0,220)
+ return (initial+(roll<.55)+(roll<.12),0)
+for test,v in [((2,.1),(4,0)),((3,.1),(0,220)),((1,.55),(1,0)),((0,.12),(1,0))]:check('Kiếm P02',str(test),holes(*test),v)
+for h,n in enumerate((.12,.20,.32)):
+ check('Kiếm P04',str(h),round(min(4,5)*n/4,3),n)
+for h,(x,n) in enumerate(((120,3),(180,4),(260,5))):
+ check('Kiếm P07',str(h),sum([x/n]*n),x)
+for v in (100,400,800):
+ for free in (0,20,500):
+  transfer=min(.25*v,free)
+  delay=.35*(v-transfer)
+  check('Chú + Quyền',str((v,free)),round(v-transfer-delay,4),round(.65*(v-min(free,v/4)),4))
+with open('ca-rieng.csv','w') as f:
+ w=csv.writer(f,lineterminator='\n');w.writerow(['Thẻ','Đầu vào','Kết quả','Kỳ vọng']);w.writerows(out)
+print(len(out))
 ```

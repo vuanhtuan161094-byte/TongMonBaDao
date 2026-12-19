@@ -1,6 +1,6 @@
 # TSS08 · Total Practical Combat
 
-[Kho thẻ 12 mục](../README.md) · [Mốc mô phỏng trước](../myth/README.md) · [Quy tắc thử 156 nội tại](noi-tai.csv)
+[Kết quả 12 phái](ket-qua.md) · [Sáu ngoại lệ](ngoai-le.md) · [Kho thẻ 12 mục](../README.md) · [Mốc mô phỏng trước](../myth/README.md) · [Quy tắc thử 156 nội tại](noi-tai.csv)
 
 **Phạm vi C · đề xuất, chưa duyệt.** Kế thừa a3aed031. Mỗi phái có 1 E, 15 F, 13 P. Đã rà 192 đòn thường và chủ động, giữ 8 quyết định Kiếm, giữ cách dùng chính của 98 thẻ, đề xuất rút gọn 86 thẻ. Đối chiếu 156 nội tại với sự kiện của chính phái. Không lấy tín hiệu phối hợp thay cho điều kiện gốc. Cột thử là giả thuyết để đánh giá chi phí, chưa thay nội dung thẻ. Quyết định đã chọn được ưu tiên tuyệt đối.
 
@@ -13,9 +13,11 @@
 - Mỗi hiệu ứng chờ gắn với chủ, đích, đời đối tượng và hạn. Hết trận xóa. Không nối phản từ phản, không thêm EXP hoặc tài nguyên. Mỗi lần phóng Hạp có đúng một cơ hội 50% gọi kiếm kế, không cắt chuỗi theo số kiếm. Trụ, đại chỉ và xe dùng lại ngân sách TSS07.
 - Giữ các mốc thành thạo và chuyên tinh. Quy tắc đơn giản được xét thay cách dùng tương ứng nếu duyệt, không cộng hai phiên bản. Không thêm ô hay nhánh. P12 Kiếm chỉ định hướng. F11 còn mở. Các mã Chưởng và liên kết cha còn chờ giữ nguyên.
 
-## Bàn giao mốc B
+## Bàn giao 19/12/2026 · PR #72
 
-Đã đo 3.456 trận và 1.728 cặp đối chứng. Có 150/156 P ghi nhận xử lý ở tuned, sáu trường hợp cần kiểm tra riêng. Không đưa hệ số thử vào thẻ. [Tái lập](tai-lap.md) · [Kích hoạt](kich-hoat.csv) · [Tách tác động](tach-phai.csv)
+Đã rà 348 thẻ và chạy 8.544 trận mô hình, gồm 3.456 mẫu chính, 288 nền và 1.728 lần tắt bộ P của một phái, 3.072 kiểm tra độc lập. Tất cả dùng thứ tự chia sát thương cho Chú trước khi Quyền hoãn nợ. [Dữ liệu và cách tái lập](tai-lap.md). Cấu hình tuned ghi nhận 342 mã. Sáu nội tại còn lại được kiểm bằng ca riêng. Không kết luận cân bằng cuối, không chuyển các hệ số thử vào gameplay.
+
+**Quyết định đề xuất** · Đơn giản hóa cách chọn hướng, giữ né tại chỗ. Bỏ quy đổi ở sáu trường hợp theo [ngoại lệ](ngoai-le.md), ưu tiên thẻ gốc ở những dòng đó. Không triển khai 152 tín hiệu cộng thêm cùng lúc. Cần đo đủ phạm vi đòn, thời gian thực chiếm lượt, số nhịp triệu hồi, điều kiện đổi thế và nguồn độc có thật trước khi duyệt cân bằng. Chưa đụng Godot, Save v5, CI, kinh tế, LOCK hoặc main.
 
 ## Đọc kết quả đúng phạm vi
 
