@@ -1,0 +1,32 @@
+{
+  "male_base": {
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Male.vrm",
+    "sha1": "46e8c583ce5df3b8ee167141b59ba3ad583a2687",
+    "bytes": 18481892,
+    "role": "BASE_TECHNICAL_CANDIDATE",
+    "source": "VRoid HairSample_Male",
+    "format": "vrm"
+  },
+  "female_base": {
+    "url": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Female.vrm",
+    "sha1": "0e5235f9a7972fbcbceb74960479b208c27a8707",
+    "bytes": 17518216,
+    "role": "BASE_TECHNICAL_CANDIDATE",
+    "source": "VRoid HairSample_Female",
+    "format": "vrm"
+  },
+  "male_costume": {
+    "url": "https://cdn.mint.gg/owned-artifacts/c1d40202cc9add8ab5e326a84c24899edaf14d3b5f475be04ed39f2fe583019d",
+    "sha256": "c1d40202cc9add8ab5e326a84c24899edaf14d3b5f475be04ed39f2fe583019d",
+    "role": "STATIC_COSTUME_REFERENCE",
+    "source": "Mint Anime Wuxia Swordsman",
+    "format": "glb"
+  },
+  "female_costume": {
+    "url": "https://cdn.mint.gg/owned-artifacts/0414f68118ec1e2b19a69376c9eec9215d9a17348eed23ca0fdbeb5bce7f2d9d",
+    "sha256": "0414f68118ec1e2b19a69376c9eec9215d9a17348eed23ca0fdbeb5bce7f2d9d",
+    "role": "STATIC_COSTUME_REFERENCE",
+    "source": "Mint Chinese Woman in Hanfu",
+    "format": "glb"
+  }
+}

@@ -1,0 +1,52 @@
+name: BPCF01 | Blender master source audition
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'tools/game-production/character-studio/bpcf01_*'
+      - '.github/workflows/bpcf01-master-source-audition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        candidate: [male_base, female_base, male_costume, female_costume]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Acquire pinned original public model
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          mkdir -p bpcf-output
+          URL=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]]["url"])' "$D/bpcf01_sources.json" "$CANDIDATE")
+          curl -fL --retry 2 --connect-timeout 15 --max-time 120 --max-filesize 50000000 "$URL" -o "$RUNNER_TEMP/model.bin"
+      - name: Install existing Blender toolchain
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender python3-pil
+      - name: Import and render isolated source
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          python3 -m py_compile "$D/bpcf01_blender_review.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/bpcf01_blender_review.py" -- "$CANDIDATE" "$RUNNER_TEMP/model.bin" bpcf-output 2>&1 | tee bpcf-output/blender.log
+          test -s bpcf-output/editable_source.blend
+          python3 -c 'import json; r=json.load(open("bpcf-output/receipt.json")); assert r["status"]=="RENDERED_PENDING_VISUAL" and not r["master_approved"]'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bpcf01-${{ matrix.candidate }}-${{ github.sha }}
+          path: bpcf-output/
+          retention-days: 14
+          if-no-files-found: warn
