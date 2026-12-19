@@ -46,9 +46,9 @@ class PilotWorld extends SectIsometricWorldV1:
                 var solid:=id.begins_with("RK") or id.begins_with("A")
                 # Shadow is a projected raster alpha silhouette, not a painted-on
                 # tree copy or a generic blob. Top-left light -> down-right.
-                for offset in [Vector2(1.5,0.8),Vector2(-1.5,-0.8),Vector2.ZERO]:
-                    draw_set_transform_matrix(Transform2D(Vector2(0.82,0.09),Vector2(-0.48,-0.25),at+offset))
-                    draw_texture_rect(tex,Rect2(-extent*pivot,extent),false,Color(0.0,0.0,0.0,0.085))
+                for offset in [Vector2.ZERO,Vector2(2.0,0.0),Vector2(-2.0,0.0),Vector2(0.0,1.5),Vector2(0.0,-1.5),Vector2(3.0,1.5),Vector2(-3.0,-1.5)]:
+                    draw_set_transform_matrix(Transform2D(Vector2(0.82,0.09),Vector2(-0.36,-0.20),at+offset))
+                    draw_texture_rect(tex,Rect2(-extent*pivot,extent),false,Color(0.0,0.0,0.0,0.033))
                 draw_set_transform(Vector2.ZERO)
                 var contact_width:=clampf(extent.x*(0.72 if solid else 0.43),22.0,180.0)
                 var contact_extent:=Vector2(contact_width,contact_width*0.30)
@@ -63,10 +63,34 @@ class PilotWorld extends SectIsometricWorldV1:
             return result
         # Hand-selected asymmetrical precincts, not repeated two-tree pairs.
         var layout: Array=[["A01",111,69,260],["A01",148,153,260],["BT01",12,8,265],["BT02",8,10,170],["BT03",35,14,212],["BT01",39,12,276],["BT02",77,9,188],["RK02",8,47,106],["BT01",39,47,288],["BT02",35,49,158],["RK01",43,43,196],["RK03",44,47,72],["BT03",47,45,214],["BT02",49,42,165],["RK02",34,42,126],["RK01",118,9,230],["RK02",114,11,132],["BT03",148,10,235],["RK01",186,43,196],["BT01",151,48,272],["BT02",8,148,171],["BT03",35,189,202],["BT01",114,101,275],["RK01",151,143,201],["RK02",147,145,134],["BT03",179,148,239],["BT02",154,186,158],["BT01",62,87,246],["BT02",41,111,189]]
+        # CI584: all 29 authored placements passed clearance, but isolated
+        # props left large empty zones. Consolidate into uneven precincts.
+        # Keep original positions as fallback if a candidate crosses a buffer.
+        var regroup: Dictionary={
+            Vector2i(77,9):[43,10,208],
+            Vector2i(8,47):[16,13,132],
+            Vector2i(148,10):[121,12,268],
+            Vector2i(186,43):[155,44,248],
+            Vector2i(35,189):[12,151,249],
+            Vector2i(154,186):[174,149,192],
+            Vector2i(62,87):[57,88,290],
+            Vector2i(41,111):[65,88,205],
+            Vector2i(114,101):[118,103,324],
+            Vector2i(151,48):[151,48,325],
+            Vector2i(39,12):[39,12,326],
+            Vector2i(8,148):[8,148,206]
+        }
         for raw in layout:
             var row: Array=raw
             var id:=str(row[0])
             var at:=Vector2i(int(row[1]),int(row[2]))
+            var height:=float(row[3])
+            if regroup.has(at):
+                var proposed: Array=regroup[at]
+                var target:=Vector2i(int(proposed[0]),int(proposed[1]))
+                if Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(target) and not occupied.has(target) and _pve_visual_camp_distance(Vector2(target))>=13.0 and _pve_visual_trail_distance(Vector2(target))>=4.2:
+                    at=target
+                    height=float(proposed[2])
             if not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at) or occupied.has(at) or not pve_world_atlas_textures.has(id):
                 push_error("Invalid V4 placement "+str(row))
                 return []
@@ -74,7 +98,7 @@ class PilotWorld extends SectIsometricWorldV1:
                 print("R01_V4_CLEARANCE_SKIPPED ",row)
                 continue
             occupied[at]=true
-            result.append({"id":id,"cell":at,"height":float(row[3]),"scale":1.0})
+            result.append({"id":id,"cell":at,"height":height,"scale":1.0})
         print("R01_V4_PLACEMENT_COUNT ",result.size())
         return result
 
@@ -162,7 +186,8 @@ func _run() -> void:
         var receipt:=world.pve_world_atlas_receipt()
         if mode=="pilot":
             receipt["ground_derivative"]="V4_continuous_batch01"
-            receipt["shadow_method"]="projected_alpha_and_root_contact"
+            receipt["shadow_method"]="shorter_weighted_projected_alpha_and_root_contact"
+            receipt["composition_revision"]="CI584_targeted_regroup_candidate"
             receipt["depth_method"]="canonical_foot_sort"
         var drawn: Array=receipt["drawn_ids"]
         if mode=="pilot" and (not drawn.has("V4_GROUND") or not drawn.has("BT02") or not drawn.has("RK01")):
