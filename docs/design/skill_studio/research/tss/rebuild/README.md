@@ -27,3 +27,4 @@ Bổ sung nhận diện yêu cầu nội tại và đối kháng. Đưa tài li�
 - [Chưởng Tu](chuong.md)
 - [Độc Tu](doc.md)
 - [Phù Tu](phu.md)
+- [Chú Tu](chu.md)
