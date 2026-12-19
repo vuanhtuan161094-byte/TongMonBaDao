@@ -12,7 +12,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -227,5 +227,62 @@ jobs:
         with:
           name: bwf-golden-${{ matrix.candidate }}
           path: golden-review/
+          if-no-files-found: warn
+          retention-days: 14
+
+  bwf-golden-integration:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[bwf-integrate]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [A, B, C]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Existing Harness candidate route
+        run: |
+          mkdir -p integration-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha cda5d6235989f3e5c6e876462a0cc0072cde80a8 > integration-review/harness.json
+          python3 -c 'import json; r=json.load(open("integration-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map" and any("tmb-blender-world-art" in s for s in r["skills"])'
+      - uses: actions/download-artifact@v4
+        with:
+          name: bwf-golden-${{ matrix.candidate }}
+          path: approved-source
+          github-token: ${{ github.token }}
+          run-id: 50515662546
+      - name: Install existing Blender and Godot toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil python3-openexr xvfb libgl1-mesa-dri
+          bash tools/qa/install_godot_linux.sh
+          blender --version
+          godot --version
+      - name: Bake immutable art and pack lossless 2.5D runtime
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          /usr/bin/python3 -m py_compile "$D/pve_pxt06_golden_bake.py" "$D/pve_pxt06_golden_pack.py" "$D/pve_pxt06_golden_verify.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_golden_bake.py" -- "$CANDIDATE" approved-source integration-review
+          /usr/bin/python3 "$D/pve_pxt06_golden_pack.py" integration-review godot/assets/p3/baked_candidates/aschar48/frames/idle_front/AS48_idle_front_00.png
+      - name: Actual isolated Godot 1280x720 capture and occlusion
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          mkdir -p "$RUNNER_TEMP/golden-review"
+          cp "$D"/{golden_landscape_review.gd,golden_occlusion.gdshader,golden_landscape_capture.gd} "$RUNNER_TEMP/golden-review/"
+          printf '[application]\nconfig/name="Golden Landscape 2.5D review"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/golden-review/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/golden-review" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://golden_landscape_capture.gd -- "$GITHUB_WORKSPACE/integration-review" 2>&1 | tee integration-review/godot.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Shader compilation failed' integration-review/godot.log; then exit 1; fi
+          /usr/bin/python3 "$D/pve_pxt06_golden_verify.py" integration-review
+          mkdir -p integration-review/review_project
+          cp "$RUNNER_TEMP/golden-review/"{project.godot,golden_landscape_review.gd,golden_occlusion.gdshader,golden_landscape_capture.gd} integration-review/review_project/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bwf-golden-native-${{ matrix.candidate }}
+          path: integration-review/
           if-no-files-found: warn
           retention-days: 14
