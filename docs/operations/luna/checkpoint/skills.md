@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §18 F01 A OWNER_SELECTED concept — Kiếm Ngân Hợp Giới.** 1/3/5 paid cuts/one union closure, no new shield-specific effect; E/P04/F07/P12/P07 preserved. **§19 companion review OPEN:** one categorical per surviving target/root vs R8 per-phase (six analytical odds comparisons, not balance), Dẫn Kiếm actual P04 extra hit one pending right, Hồi Thủy real Phân Lưu out/return same C with phase dedup and merge. Separate A/B votes before P02, all numerical values OPEN. No runtime/gameplay/Save/CI/main, fee PARKED.
+
 **SSC07 §17 F01 creative review OPEN:** A Kiếm Ngân Hợp Giới, real released strip scars, one final union closure/gen (not extra phase); B target-seal closure, C §16 shield terminal. Prior R8/BC01 exact authority and E/P04/F07/P12/P07 preserved. Dẫn Kiếm/Hồi Thủy/RNG companion choices OPEN. Text research + illustrative model only, no runtime/numeric lock/gameplay/Save/CI/main. Next owner concept vote.
 
 **SSC07 §16 F01 Khai Giáp Phá Giới candidate OPEN:** preserve R8 shared shred/Phá Thế/STUN100 and BC01, proposed final shield-only pressure, once-per-victim/root RNG (recalibration OPEN), Dẫn Kiếm after actual P04 supplemental contact, Hồi Thủy combined outgoing Phân Lưu and dedup return 60/40 candidate. PvE-first mob/pack/Boss/six review and moving concept preview, no runtime or final numbers. E/P04/F07/P12/P07 untouched; companion ballots OPEN. No gameplay/Save/CI/main, fee PARKED.
