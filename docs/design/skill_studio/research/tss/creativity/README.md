@@ -39,3 +39,7 @@ Used pinned project-director/gameplay-closure skill instructions and existing pu
 ## SSC03 — mechanic depth & Passive VFX Master
 
 [SSC03 complete field review](SSC03.md) is the latest candidate packet; 12 selected unchanged, 17 OPEN, no numerical/runtime approval. P18 ally ward remains rejected. Frame-analysis limitations explicit.
+
+## SSC04 — mechanic-first refoundation
+
+[SSC04](SSC04.md) reopens design review of all 29, including 12 previously selected, without automatically superseding their exact approvals. Cross-game mechanism research and build-first capability alternatives; no numerical/runtime approval. Read before treating SSC03 as current recommendation.
