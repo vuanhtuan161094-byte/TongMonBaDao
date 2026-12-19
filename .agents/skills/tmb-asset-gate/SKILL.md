@@ -35,3 +35,6 @@ Read V4 environment grounding section in existing Handbook. Root anchor from alp
 
 ## Kiếm Thế asset reuse gate
 Audit direct/biome/premium registries separately from source manifests. Prefer same-realm assets; reject unlicensed game assets and unverified sockets. Derived full-resolution color grading only, preserve source and IDs. Native visual approval required; no rollout or cross-realm borrowing.
+
+## Cross-system consumed-art gate
+Before visual production or acceptance run the canonical `--visual-sync` gate documented in START/AGENTS. Validate the exact map/actor/monster/HUD/VFX asset paths actually consumed by the target renderer, capture-time Git object identities, fallback/receipt status and explicit owner acceptance. Do not equate candidate registration or latest HEAD with integrated source; stale/missing/legacy => BLOCKED. Historical captures only as reference, scoped candidate work only with explicit owner scope. Preserve rights, source hashes, current LOCKs and the existing Studio; no automatic promotion.
