@@ -57,3 +57,5 @@ Used pinned project-director/gameplay-closure skill instructions and existing pu
 [SSC07](SSC07.md) four exact proposed 12-section E/P04/F07/P12 cards, shared precedence and arithmetic. Await owner vote; no supersession of prior selected authority. Companion F01/F03 FULL interface decision required before activation.
 
 SSC07 update: [Owner-selected E Thủy Kiếm Phân Lưu](SSC07.md#7-owner-decision--e-thủy-kiếm-phân-lưu-2026-12-19-ict); projection direction only, numeric delta and remaining foundation votes OPEN.
+
+SSC07 §8: [P04 preview preserving Thủy Kiếm Phân Lưu](SSC07.md#8-p04-concept-preview--preserve-e-thủy-kiếm-phân-lưu-2026-12-19-ict), candidate only; E decision retained.
