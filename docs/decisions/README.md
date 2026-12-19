@@ -201,3 +201,22 @@ Owner selects A from 18849499: correct atlas defects, six independent multilayer
 
 ## Progression design — owner approval (2026-12-19 ICT)
 [Exact owner instruction and seven selections, §14.7](../design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_GAMEPLAY_R1_R3.md#147-owner-approval--progression-design-19-dec-2026-ict). GPR-01–07=B approved against 6a7a62b6; OWNER_APPROVED_DESIGN_ONLY / IMPLEMENTATION HOLD. Earlier proposal status superseded only. Existing LOCKs, Save v5, Q02 earned PARK, P1a FUNCTIONAL LOCK, P1b–P5 HOLD and R4+ HOLD unchanged. No gameplay, tuning, activation, new queue, QA/CI or runtime acceptance. EC-CON research remains closed.
+
+
+## Bách Nghệ V5 — profession signature mechanics owner design closure (2026-12-19 ICT)
+**OWNER_APPROVED_DESIGN_ONLY / DESIGN_CLOSED / IMPLEMENTATION_HOLD.** SM01–SM08=B approved against dd737cac ([exact approved Bách Nghệ V5 §17.6](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/dd737cac06bced8291bbff1b2ce925630d4e7258/docs/design/TMB_TOTAL_PROFESSION_SKILL_TREE_DESIGN.md#176-review-decisions-and-next-scope); [living design](../design/TMB_TOTAL_PROFESSION_SKILL_TREE_DESIGN.md#17-total-profession-signature-mechanics--bách-nghệ-v5-19-dec-2026-ict)). Exact owner instruction: “Phê duyệt phương án B của SM01–SM08 tại dd737cac. Chốt Bách Nghệ V5 ở cấp thiết kế. Kế thừa HEAD mới nhất, ghi nhận quyết định vào Decision Register hiện hữu. Chưa triển khai code, giữ ECONOMY LOCK, Save v5, Q02, P1a/P1b, R4+ HOLD. Không QA thừa, không merge main.”
+
+| Decision | Owner-selected option B |
+|---|---|
+| SM01 | Retain eight professions, 24 directions and 64 reference nodes; shared handlers, information views and policy presets rather than 64 independent runtime skills. |
+| SM02 | Finite-source/refinery mining and demand/refill forestry strategies, shared resource engine, no artificial RNG or new economy. |
+| SM03 | Native field, seed, mutation, perennial, alchemy allocation and exact substitution tradeoffs; no additional passive multipliers. |
+| SM04 | Forge exact BOM, beneficiary/use, upgrade and shared slot strategy; unapproved physical tool candidates remain HOLD. |
+| SM05 | Optional merchant service with owner consent and lawful fallback; atomic reservation, settlement and compensation implementation HOLD. |
+| SM06 | Talisman actual eligible trigger and formation actual site/beneficiary coverage; existing authorized effects, nonstacking and Combat RESET retained. |
+| SM07 | Evidence-based transmission and collection; read-only evidence first, paid mentor paths require separate approval. |
+| SM08 | Source-valid PvE linkage; no activation of unproven loot, rare sources or Q5/Q6. |
+
+This decision supersedes only the pending-owner-review status of SM01–SM08 in the exact approved V5 packet. The source document remains the historical design proposal and this register is the authoritative approval receipt. No blanket approval of other pending PD/PMD/ST/PC votes or unresolved numeric details. G01 selector 4/10, V3 mentors, merchant reservation/XP/wage, R2/R3 earned sources, physical candidate tools and actual UI/runtime acceptance remain open or HOLD as previously defined. Separate explicit implementation scope required; no automatic Q02 reopening or new product queue.
+
+Preserve D06/D08/D16/ER/EQ/+25, EC-CON and GPR approved design directions, ECONOMY LOCK/FREEZE, Save v5, one Warehouse/scheduler/active job/receipt authority, Q02 earned PARK, P1a FUNCTIONAL LOCK, P1b–P5 HOLD, R4+ HOLD and Combat RESET. No gameplay, data, prices, gates, tuning, Save, workflow, QA/CI, checkpoint or main merge. Write base 3719fba9b03f0d6a23230f563aee5f64eee4c621; intervening changes inspected against dd737cac, no conflicting profession or decision edits.
