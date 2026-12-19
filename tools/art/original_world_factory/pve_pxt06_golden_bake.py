@@ -39,7 +39,12 @@ for layer in s.view_layers:
     layer.use_pass_z=True;layer.use_pass_object_index=True
 # Preserve original renderer, camera, color and scene. Lower samples are only for derived passes.
 s.cycles.device="CPU";s.cycles.samples=12;s.render.threads_mode="FIXED";s.render.threads=4
-s.render.image_settings.file_format="OPEN_EXR_MULTILAYER";s.render.image_settings.color_depth="32";s.render.image_settings.exr_codec="ZIP"
+fmt=s.render.image_settings
+# Blender 5 partitions formats by media_type; legacy interleaved EXR is needed by InputFile.
+if hasattr(fmt,"media_type"):fmt.media_type="MULTI_LAYER_IMAGE"
+fmt.file_format="OPEN_EXR_MULTILAYER"
+if hasattr(fmt,"use_exr_interleave"):fmt.use_exr_interleave=True
+fmt.color_depth="32";fmt.exr_codec="ZIP"
 s.render.filepath=str(out/"full_depth.exr");bpy.ops.render.render(write_still=True)
 # Surface-only diagnostic render: remove props from visibility, not from the source file.
 # Approved RGB retains all original contact/cast shadows and indirect light.
@@ -47,7 +52,8 @@ for o in s.objects:
     if o.type not in ("CAMERA","LIGHT") and o not in surface:o.hide_render=True
 bpy.context.view_layer.update()
 s.render.filepath=str(out/"surface_depth.exr");bpy.ops.render.render(write_still=True)
-s.render.image_settings.file_format="PNG";s.render.image_settings.color_mode="RGB";s.render.image_settings.color_depth="8"
+if hasattr(fmt,"media_type"):fmt.media_type="IMAGE"
+fmt.file_format="PNG";fmt.color_mode="RGB";fmt.color_depth="8"
 bpy.data.images["Render Result"].save_render(str(out/"surface_only.png"),scene=s)
 assert (sha(blend),sha(png))==pins[tag]
 info={"candidate":tag,"art_only":True,"physical_activation":False,"owner_art_lock_commit":"209412c969ea5ddf46a491d80faef2071d81bea3","source_blend_sha256":pins[tag][0],"master_png_sha256":pins[tag][1],"camera":camera,"dimensions":[1280,720],"unit_per_pixel":cam.data.ortho_scale/1280,"elevation":math.asin(26/50),"blender":bpy.app.version_string,"passes":"full scene Z+IndexOB and surface-only Z+IndexOB; approved original RGB is never rerendered for display","render_samples_derived":12}
