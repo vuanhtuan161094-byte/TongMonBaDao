@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**[TSS12 M1a — Đao pilot](../../../design/skill_studio/research/tss/synergy/pilot-dao.md)** 18 isolated P14 cases, P04 4096 paired root draws per age, one bonus opportunity per F10 root. Source-card structural checks 348+156; not a natural battle simulation, 154 P integration OPEN, no balance PASS. No runtime/Save/main.
+
 **[TSS12 M0 — source trace](../../../design/skill_studio/research/tss/synergy/README.md)** Owner 19/12 authorizes design/model only. 348 rows joined to 192 E/F and 156 P, 390 K (61 mapped), 12 school source matrices. Full card semantic review, natural producers, mastery and integrated 1v1/6v6/9 Boss OPEN; no new Harness CLI or balance PASS. Preserve all selected mechanics, LOCKs, gameplay/Save/main untouched.
 
 **[TSS11 · passive mastery](../../../design/skill_studio/research/tss/mastery/README.md)** Owner C on 907ef57f. [Resume Q05 — source order, replay hashes, R30 correction and next checks by school](../../../design/skill_studio/research/tss/mastery/README.md#bàn-giao-tss11-cho-phiên-tiếp-theo). Handoff replay at b43a86a9 matched out.csv byte for byte. 47/96/156 age cases. TSS12 is a proposal only. [Corrected evidence](../../../design/skill_studio/research/tss/mastery/lab.md) at b014bd7a supersedes school snapshots for R30. 156 cards × 12 sections, 299 isolated end-of-age outcomes, 1629 checks plus 24 targeted checks. Harness 52/15. Scope remaining: event generation from actual E/F, cooldown, spatial and simultaneous interactions in duel/team/Boss. Not natural coverage or approval. Keep CF02, CG and selected Sword exceptions, existing holds, gameplay/Save untouched.

@@ -28,3 +28,7 @@ M2: keep CF02 FD01–08 and selected Sword exact; R age (R−1)//10, prior maste
 M3: 66 pairings × 3 ages × seeds × swap sides, 6v6 with varied team compositions and all 9 named bosses using existing profiles, paired on/off same seed. Report wins/ties/losses, TTK, HP, roles, resources, each P opportunities/eligible/proc/effect/reasons; separate scripted tests and natural trials. Do not tune based on unsupported producers or declare final balance. No runtime code, Save, economy, workflow or merge.
 
 Source manifest: [sources.csv](sources.csv). [TSS11](../mastery/README.md) · [TSS10](../rebuild/README.md) · [CF02](../../../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md). M0 trace complete; M1/M2/M3 OPEN.
+
+## M1a — first isolated event-source pilot
+
+[Đao P14/P04](pilot-dao.md): 18 deterministic fixture cases, 12,288 paired root lotteries, no natural fights. All other producer integration and battle suites remain OPEN. Full structural source-card heading audit: 348 review + 156 mastery, 12 fields each.
