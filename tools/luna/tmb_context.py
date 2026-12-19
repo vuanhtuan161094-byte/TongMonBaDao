@@ -171,6 +171,10 @@ def main():
     p.add_argument("--domain", help="Select a domain from the current routing index")
     p.add_argument("--history", action="store_true", help="Include history in this checkout only")
     p.add_argument("--asset-summary", action="store_true", help="Read-only committed asset SHA inventory")
+    p.add_argument("--visual-sync", action="store_true", help="Delegate integrated visual readiness to the canonical Skill Router")
+    p.add_argument("--expected-head", help="Verified live PR72 HEAD for --visual-sync")
+    p.add_argument("--baseline-sha", help="Exact native capture source SHA for --visual-sync")
+    p.add_argument("--visual-intent", choices=("production","reference","candidate"), default="production")
     p.add_argument("--symbol", action="append", default=[], help="Exact GDScript function name; repeat up to eight")
     p.add_argument("--symbol-file", action="append", default=[], help="Exact committed .gd path; explicit read scope")
     p.add_argument("--references", action="store_true", help="Include bounded lexical reference candidates")
@@ -190,6 +194,26 @@ def main():
     index = json.loads((root / INDEX).read_text(encoding="utf-8"))
     if branch != BRANCH:
         p.error(f"not the ONE GAME checkout ({branch}); sync the authorized branch first")
+    if args.visual_sync:
+        if args.terms or args.domain or args.history or args.symbol or args.asset_summary:
+            p.error("--visual-sync cannot be combined with discovery options")
+        if args.expected_head != head:
+            p.error("provide --expected-head from verified live PR72 HEAD")
+        router = "tools/luna/tmb_skill_router.cjs"
+        clean = subprocess.run(["git","diff","--quiet",head,"--",router],cwd=root)
+        if clean.returncode != 0:
+            p.error("uncommitted router changes; cannot run visual sync")
+        cmd = ["node",str(root / router),"--expected-head",head,"--visual-sync",
+               "--visual-intent",args.visual_intent]
+        if args.baseline_sha:
+            cmd += ["--baseline-sha",args.baseline_sha]
+        try:
+            result = subprocess.run(cmd,cwd=root)
+        except FileNotFoundError:
+            p.error("Node unavailable; visual production blocked; use exact connector gate")
+        raise SystemExit(result.returncode)
+    if args.expected_head or args.baseline_sha or args.visual_intent != "production":
+        p.error("visual gate arguments require --visual-sync")
     if args.asset_summary:
         if args.terms or args.domain or args.history or args.symbol:
             p.error("--asset-summary cannot be combined with search options")
