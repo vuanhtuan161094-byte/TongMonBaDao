@@ -85,3 +85,5 @@ SSC07 §§23–24 — P02 Liên Mạch concept accepted, F03 PvE tactical-route 
 SSC07 §25 — F03 Yến Hồi Nghịch Trảm creative comparison; owner vote OPEN.
 
 SSC07 §26 — F03 feel reset, decisive strike and conditional unused-movement target handoff; OPEN.
+
+SSC07 §27 — F03 one activation, distributed finite sword-step phases, PvE rethink OPEN.

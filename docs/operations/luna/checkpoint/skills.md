@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §27 F03 fundamental rethink OPEN:** finite one-activation 1/2/3 distributed paid sword steps, normal actions may interleave at genuine free boundaries, later phases chosen by real PvE opportunity; no kill/reset/free E, R9 reserves/Hồi Vân preserved, RNG closure and shared edge OPEN. §§24–26 unselected; R9 exact authority. Moving staged concept only; no gameplay/Save/CI/main, no next family.
+
 **SSC07 §26 F03 feel reset OPEN:** one decisive real displacement and one cut, T optional safe continuation, S actual-death target handoff within unused movement only (no extra hit/reset). R9 reserves and Hồi Vân/edge rights preserved, §24/25 alternatives not selected. User dissatisfaction interpretation provisional. Moving concept preview only, all numbers/scheduler/AI/geometry OPEN. No native/gameplay/Save/CI/main; no next skill yet.
 
 **SSC07 §25 F03 creative review OPEN:** A Yến Hồi Nghịch Trảm, one actual body-local cut with facing independent from real travel, optional safe continuation; B §24 sweep, C exact R9. Preserve Hồi Vân/Thủy Ảnh/Vô Tung, selected P02/F01/E/P04/F07/P12/P07, shared F01 edge reconciliation OPEN. Numeric/path/AI/native scheduler HOLD, text research and illustrative preview only. No gameplay/Save/CI/main. Next owner concept vote.
