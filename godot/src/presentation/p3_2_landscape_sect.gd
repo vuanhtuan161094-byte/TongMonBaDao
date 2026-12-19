@@ -13718,6 +13718,20 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     quick_assign.pressed.connect(Callable(self,"_open_disciple_quick_assignment").bind(disciple_id))
     panel.add_child(quick_assign)
 
+    # Keep the eight existing FG05 raster tabs intact. Bách Nghệ uses the
+    # available header slot and the same deep-profile panel.
+    var profession_button := Button.new()
+    profession_button.name = "IR01ProfessionOpen"
+    profession_button.text = "Bách Nghệ"
+    profession_button.tooltip_text = "Hồ sơ tám nghề · 64 kỹ thuật tham chiếu"
+    profession_button.position = Vector2(354,12)
+    profession_button.size = Vector2(174,44)
+    profession_button.add_theme_font_size_override("font_size",14)
+    profession_button.add_theme_color_override("font_color",INK if tab_name == "Bách Nghệ" else PAPER_LIGHT)
+    profession_button.add_theme_stylebox_override("normal",_style(Color(0.97,0.88,0.64) if tab_name == "Bách Nghệ" else JADE_DARK,GOLD,1,8))
+    profession_button.pressed.connect(Callable(self,"_open_disciple_deep_screen").bind(disciple_id,"Bách Nghệ"))
+    panel.add_child(profession_button)
+
     var school_button := Button.new()
     school_button.name = "DeepSchoolSkillsButton"
     school_button.text = "Môn phái / Nhánh"
@@ -14264,7 +14278,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     locate_button.pressed.connect(Callable(self, "_locate_profile_disciple").bind(disciple_id))
     content_panel.add_child(locate_button)
 
-    var tab_names: Array[String] = ["Tổng Quan", "Thuộc tính", "Công pháp", "Trang bị", "Hành Trang", "Huyết Mạch", "Thể Chất", "Quan hệ", "Bách Nghệ"]
+    var tab_names: Array[String] = ["Tổng Quan", "Thuộc tính", "Công pháp", "Trang bị", "Hành Trang", "Huyết Mạch", "Thể Chất", "Quan hệ"]
     var tab_start := 18.0 + roster_width + 18.0
     var tab_step := (1184.0 - tab_start - 18.0) / float(tab_names.size())
     for index in range(tab_names.size()):
