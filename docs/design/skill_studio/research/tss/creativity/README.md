@@ -31,3 +31,7 @@ Source manifest (pinned reads):
 
 ## Harness receipt
 Used pinned project-director/gameplay-closure skill instructions and existing pure router functions; core selfTest 52/15; skills/combat recovery 5940/5735 chars, both include SSC01 pointer. Connector-only, not full Node checkout or CI. No algorithm change.
+
+## SSC02 — owner feedback supersedes P18 support proposal
+
+[Kiếm Tu công kích, tiến hóa và Passive VFX](SSC02.md). P18 Hộ Chủ Tiên Kiếm A/B rejected as concept by owner 19/12; C Kiếm Ngân Lưu Ảnh OPEN. F13/P24/P28 dependencies and 29-family progression/VFX review proposed, 12 selected unchanged. No final numeric or runtime approval. Read SSC02 before applying any old SSC01 P18 text.

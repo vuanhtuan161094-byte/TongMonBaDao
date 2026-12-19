@@ -75,6 +75,8 @@ Mọi nội dung dưới đây là CANDIDATE B, không tự duyệt, A giữ b�
 ---
 
 ## P18 — Hộ Chủ Tiên Kiếm
+> **SSC02 owner feedback:** P18 ally-ward A/B rejected; do not use this historical section as current candidate. See [SSC02 §3](SSC02.md#3-p18-c--kiếm-ngân-lưu-ảnh). P24 and P28 related support cleanup candidates in SSC02 §4; all OPEN.
+
 
 **Nguồn cũ:** [Hộ Chủ Tiên Kiếm](../mastery/kiem.md#p18); Tụt dưới 30% tạo khiên, chủ thể chưa rõ.
 

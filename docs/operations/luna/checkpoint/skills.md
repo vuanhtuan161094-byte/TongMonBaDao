@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**[SSC02 — Sword offensive identity / evolution / passive VFX](../../../design/skill_studio/research/tss/creativity/SSC02.md)** Owner rejects P18 team ward concept. P18 C spatial trace OPEN, F13/P24/P28 role cleanup proposed; retain 29 families, 12 exact selected, P12 direction. No new passive slots, active loadout count OPEN, no coefficient tuning or gameplay/assets. Follow existing SSC01 recovery pointer.
+
 **[SSC01 — TOTAL SWORD SKILL CREATIVITY & SIGNATURE DESIGN](../../../design/skill_studio/research/tss/creativity/README.md)** Owner 19/12 pauses tuning. 29-family review, 12 selected exact preserved, 17 B alternatives OPEN including P12 direction only. Read 390 K index, linked old cards, 11 external reference records; no full simulation, no asset/runtime work. Creative decisions before TSS12 integration resumes. Existing Harness recovery registered, all LOCKs unchanged.
 
 **[TSS12 M1d](../../../design/skill_studio/research/tss/synergy/cross-fixtures.md)** Six scheduled chains, 54 assertions; corrected F05 guard-before-shield and reran 141 Kiếm checks. Đao 124 checks; 58/58 bounded tests not complete model. Harness 52/15 pure core, skills/combat deep doc recovery verified. Natural all-skill duel and unresolved ledger/producer decisions OPEN. No runtime, Save, main.
