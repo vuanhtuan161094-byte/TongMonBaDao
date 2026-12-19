@@ -38,7 +38,7 @@ Vị trí chạm cán và mũi quyết định chiêu tiếp. Chỉ đọc hai �
 |---|---|---|---|
 |[P02 Phá Hàng](../review/thuong.md#p02)|X 65 / 84,5 / 107,25|L50 đổi thưởng E lấy giữ tuyến khi còn bầy.|Hai thân cách dưới 1,5 ô chưa đủ.|
 |[P04 Thốn Trường](../review/thuong.md#p04)|X 60 / 78 / 99|L50 lưu chạm cán qua một lần rút ngắn thương.|Phải có lượt mũi khác trong 3s.|
-|[P07 Trụ Kình](../review/thuong.md#p07)|CD 5 / 4,65 / 4,35|L50 chọn chống kéo trước phiên thay chống đẩy.|Không nhận cả hai.|
+|[P07 Trụ Kình](../review/thuong.md#p07)|CD 5 / 4,65 / 4,35|L50 chọn chống kéo trước phiên thay chống đẩy.|Đang chống kéo mà bị đẩy thì vẫn lùi đủ quãng.|
 |[P09 Nhạn Trận](../review/thuong.md#p09)|CD 7 / 6,51 / 6,09|L50 chuyển tốc cho bạn xa nhất cùng trục khi hạ.|Không có bạn trên tuyến không cấp.|
 |[P12 Bạch Xà](../review/thuong.md#p12)|X 80 / 104|L50 thay đâm ngược bằng E đoản nếu địch đã áp sát.|Thưởng chỉ đúng thân trúng mũi.|
 |[P14 Chuyển Kỳ](../review/thuong.md#p14)|CD 6 / 5,58|L50 gộp quyền xoay thành một lần sau chắn hộ.|Không xoay tuyến đã vỡ.|

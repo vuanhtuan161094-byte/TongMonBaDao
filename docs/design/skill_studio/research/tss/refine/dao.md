@@ -44,7 +44,7 @@ Giữ thế để xả F20 hay tiêu trước bằng F15. Phản lực F29 đi t
 |[P14 Liệt Tích](../review/dao.md#p14)|X 60 / 78|L50 chia bỏng bốn kỳ nửa giây sau chuỗi F08→F11.|Tẩy sau hai kỳ chỉ mất nửa sau.|
 |[P16 Thủ Quan](../review/dao.md#p16)|X 85 / 110,5|L50 cùng khoảng cách ưu tiên bạn bị nhắm.|Không chuyển về chủ đơn độc.|
 |[P18 Đoạt Thế](../review/dao.md#p18)|CD 8 / 7,44|L50 đầy thế thì giữ khoản dư 1s sau tự ngắt.|Không vượt ba thế.|
-|[P22 Kiên Nhẫn](../review/dao.md#p22)|CD 10|L50 đổi khóa muộn lấy hủy trước khóa khi mất hàng.|Không nhận cả hai.|
+|[P22 Kiên Nhẫn](../review/dao.md#p22)|CD 10|L50 đổi khóa muộn lấy hủy trước khóa khi mất hàng.|Đã dùng quyền hủy thì lần chọn lại phải khóa đúng giờ gốc.|
 |[P24 Dư Chấn](../review/dao.md#p24)|X 95|L50 chấn nửa vòng về phía kẻ phá để vươn xa.|Hết tuổi mốc không nổ.|
 |[P26 Đoạn Hậu](../review/dao.md#p26)|X 135|L50 giữ nguồn vượt lưng 0,5s sau xoay.|Đổi kẻ đánh không chuyển quyền.|
 |[P28 Dưỡng Đao](../review/dao.md#p28)|X 110|L50 chia nửa hồi ngay, nửa hồi dần sau tự bỏ tụ.|Đòn tới chỉ ngắt nửa sau.|

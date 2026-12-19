@@ -1,5 +1,7 @@
 # Tông Môn Bá Đạo · 12 kho kỹ năng
 
+**[TSS09 · Rà từng kỹ năng](refine/README.md)** · [Đối kháng, đội và Boss](refine/can-bang.md) · [Sáu nội tại](refine/sau-ca.md). Đủ 348 thẻ, chờ duyệt thiết kế. Cân bằng còn mở.
+
 **[TSS08 · Total Practical Combat](practical/README.md)** · [Kết quả và quyết định từng phái](practical/ket-qua.md) · [6 ngoại lệ](practical/ngoai-le.md) · [Tái lập](practical/tai-lap.md). 86 đề xuất rút gọn, 8.544 trận ngoại tuyến. Chưa duyệt cân bằng.
 
 **[TSS07 · Tự chiến 12 phái](myth/README.md)** · 180 chủ động, 156 nội tại và 12 đòn thường. Né tại chỗ, không ép chạy khỏi vùng. [4.320 trận thử](myth/ket-qua.md) · [Độ phủ](myth/do-phu.csv) · [9 Boss](myth/boss.csv). Mô hình gần đúng, chưa chốt cân bằng hay tích hợp.
