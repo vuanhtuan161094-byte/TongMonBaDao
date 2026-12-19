@@ -1,5 +1,5 @@
 # TOTAL DESIGN DECISION CONSOLIDATION — Bách nghệ / Giao thương / PvE
-19 Dec 2026 ICT · REVIEW PACKET / PENDING OWNER APPROVAL / IMPLEMENTATION_NOT_GRANTED.
+19 Dec 2026 ICT · OWNER_SELECTED B (12/12 DC; 31/31 original votes) / DESIGN DIRECTION ONLY / IMPLEMENTATION_NOT_GRANTED. See §8 for exact owner receipt; §§1–7 are the historical review packet.
 Source pin 64ecf9935cd1c5f747cfa767e45bb7ec84a33b68; write base 1b9334b7b4531997a8380e9b2f059cbf2fb4d165 (parallel scoped updates preserved); inherits 966e7f2b PvE collection, 0332f3d0 Giao thương, bde76b6b profession content, 46eed780 skill tree, 1d406ae6 mechanics. PR72 existing integration branch only. Latest source changes after 966e7f2b are TSS skill research and checkpoint, not approval of these votes. Connector-only Intelligent Harness: GAMEPLAY_INDEX, current checkpoint, scoped pve/q02, D06 and GPR/EC-CON design authority. No CLI/runtime. No new decision lock, activation, gameplay, game data, Save, QA/CI, economy rerun, merge or Codex Cloud.
 Owner selected C consolidation only, NOT all B choices. Original proposals in cited files still pending; no fabricated approval. This packet groups exactly31 original votes into12 independent bundles for explicit owner selection, preserves IDs and semantics. If owner chooses partial group, only mapped IDs of that group approved with restrictions below, shared prerequisites not silently approved, conflicts default HOLD. If any owner revises a specific ID, record verbatim scope and reconcile its bundle before implementation. Approval means design direction only, no implementation entitlement, not owner acceptance of current runtime or balancing. Existing LOCK and explicit previous owner decisions outrank any proposal. No overwritten source dossiers; this is a consolidated review view, not another product queue.
 ## 1. Source and precedence
@@ -75,3 +75,41 @@ Owner may send: "Phê duyệt phương án B của DC-01–DC-12 tại commit t�
 Or enumerate DC IDs and separate original ID edits. At approval record exact user text, selected group IDs, expanded source IDs, approved date, document commit, explicit exclusions, all other IDs PENDING/HOLD. No inherited acceptance from request to consolidate. 
 ## 7. Limitations and consultant choices
 This is reconciliation of four already-created design dossiers, not a fresh audit of all recipes, all94 PvE profiles, all76 material source paths, archive call graph, or 12 schools. Current archive path remained unresolved in previous PC audit; no new source proof. No local Harness CLI/native play or QA. 12 bundle structure,14 conflict seams,12 HOLD items and ordering are consultant organization, not new owner decisions; grouping maps the original B proposals exactly with clarifications, not numeric approval. Current achievement only title/read-only incomplete D06 meaningful benefit, not silently declared closed. No approval status modified in original docs, no gameplay change, no data/Save/CI/main change.
+
+## 8. OWNER DESIGN SELECTION — 2026-12-19 ICT
+
+**OWNER_SELECTED B — 12/12 DC, 31/31 original IDs. DESIGN DIRECTION APPROVED / IMPLEMENTATION_NOT_GRANTED.**
+
+Owner verbatim:
+> Phê duyệt phương án B của DC-01, DC-02, DC-03, DC-04, DC-05, DC-06, DC-07, DC-08, DC-09, DC-10, DC-11, DC-12 tại 3a359125. Ghi nhận các ID ST, CD, GT-M, PC tương ứng. Chỉ chốt định hướng thiết kế; DC-02 không quyết định gate4/10, DC-08 không kích hoạt trả công mới. Giữ nguyên toàn bộ LOCK/HOLD, Save v5, Q02/Q03, không sửa gameplay, không QA thừa, không merge main.
+
+Approved review commit: `3a359125fc032a384938f84b646454427ab57cd4`; exact review blob `d6889f1e3ed9723f0ef0f607f680dc0a1bf0b418`; write base `edccb4c991fe5afb4f2730a9271734fb6a042c97`. Sections 1–7 retain the historical review packet and original proposal wording. This section is the authoritative decision receipt for these 31 IDs; references to pending approval in the historical text are superseded only to the extent explicitly approved here. No edits to the four original dossiers or checkpoint; use this receipt when interpreting their pending votes. No additional owner selections inferred.
+
+|Bundle|Owner selection|Original IDs — each B, design direction only|
+|---|---|---|
+|DC-01|B — OWNER_SELECTED|ST-01, CD-01, GT-M01, GT-M06|
+|DC-02|B — OWNER_SELECTED|ST-02, PC-02|
+|DC-03|B — OWNER_SELECTED|ST-03, ST-06|
+|DC-04|B — OWNER_SELECTED|ST-04, CD-04, CD-05|
+|DC-05|B — OWNER_SELECTED|ST-07, CD-02, CD-03|
+|DC-06|B — OWNER_SELECTED|ST-05, CD-06, GT-M02, GT-M04|
+|DC-07|B — OWNER_SELECTED|GT-M03, PC-04|
+|DC-08|B — OWNER_SELECTED|GT-M05|
+|DC-09|B — OWNER_SELECTED|PC-01, PC-03, PC-06, PC-07|
+|DC-10|B — OWNER_SELECTED|PC-05|
+|DC-11|B — OWNER_SELECTED|GT-M07, PC-08, PC-09|
+|DC-12|B — OWNER_SELECTED|CD-07, GT-M08|
+
+Expanded decision register:
+
+|Family|Approved original IDs (all B)|Count|
+|---|---|---:|
+|ST-|ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, ST-07|7|
+|CD-|CD-01, CD-02, CD-03, CD-04, CD-05, CD-06, CD-07|7|
+|GT-M|GT-M01, GT-M02, GT-M03, GT-M04, GT-M05, GT-M06, GT-M07, GT-M08|8|
+|PC-|PC-01, PC-02, PC-03, PC-04, PC-05, PC-06, PC-07, PC-08, PC-09|9|
+|Total|No omitted or duplicate IDs|31|
+
+**Explicit exclusions and preserved authority:** DC-02 does not decide site selector4/10. Current gate remains effective; H01 remains open. DC-08 does not activate or approve new wages, treasury funding extension, 12s workload, compensation rate, EXP or economic redistribution; H06 remains HOLD. All H01–H12 remain unchanged, including personal reservation/Save contract, new tools, mentor, finite meaningful achievement benefits, rare commerce, codex sources, Q5/6 craft candidates, R4+, D13 return, UI/discovery and LS-05 quote discrepancy. No approval of proposed numeric parameters, new Save fields, runtime UI, source activation or implementation by inference. D06 86C–105C, EC-CON01–09, GPR01–07, M09–13/D13, EQ08, E03=A, EXP/Core/Boss/+25, ECONOMY LOCK, Combat RESET, Save v5, ONE GAME and existing Q02/Q03 order unchanged. P1a LOCK/P1b–P5 HOLD. No new queue, no QA/CI, no gameplay/data changes, no merge main. Next work requires separately explicit owner scope; this receipt does not authorize it.
+
+Verification at recording: exact source review blob unchanged; 12 bundles expand to31 unique original IDs (7 ST,7 CD,8 GT-M,9 PC). Recording only, not local Harness CLI, runtime, balancing or earned acceptance.
