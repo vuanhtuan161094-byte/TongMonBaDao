@@ -75,3 +75,5 @@ SSC07 §16 F01 PvE-first Khai Giáp Phá Giới candidate, Dẫn Kiếm/Hồi Th
 SSC07 §17 — F01 Kiếm Ngân Hợp Giới vs Kiếm Ấn Hợp Trảm; PvE creative review OPEN.
 
 SSC07 §§18–19 — F01 Kiếm Ngân Hợp Giới concept selected; companion RNG/Dẫn Kiếm/Hồi Thủy vote OPEN before P02.
+
+SSC07 §§20–21 — F01 companion concepts accepted A/A/A, P02 Huyệt Mạch Nội Phá candidate OPEN.
