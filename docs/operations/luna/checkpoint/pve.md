@@ -82,3 +82,6 @@ fixed explicit type, shield eligibility and actual wolf-family ally policy, pres
 
 
 **R01 V4 TOTAL ENVIRONMENT COMPOSITION & DEPTH RESET — CANDIDATE** — exact Batch01 pilot ZIP restored via private Drive; SHA256 309f665631eb1a678301de7832136a05a7c148669b84ef736bf72d05f6fd1b6e; 20 binary parts staged under source_art, runtime reconstruction verifies hash. Existing capture test opt-in via commit tag, corrected six alpha-foot anchors, silhouette cast/contact shadows and irregular authored layout. Canonical renderer unchanged; native compilation/capture and owner visual review pending. No gameplay, Save, Combat, new ImageGen, other maps or main merge.
+
+
+**R01 V4 TERRAIN MATERIAL & LANDSCAPE COMPOSITION — CANDIDATE (19/12/2026)** — CI584 15f6e490 actual six native images reviewed, visual REWORK. 2df51078 inherited; no CI on that test-only path. Existing isolated pilot layers canonical G01/G02/G03/G04/G06/G07 onto immutable Batch01 continuous page using ten precincts and route/edge masks, adds 13 optional existing-asset infill sites under current clearance guards; actual material consumption, placements and visual result pending native capture. Existing Handbook updated; one existing tagged CI capture, no workflow edit, no gameplay/Save/Combat/other realms/main merge. R01 VISUAL OPEN.

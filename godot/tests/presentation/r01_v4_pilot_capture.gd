@@ -24,14 +24,69 @@ class PilotWorld extends SectIsometricWorldV1:
             pve_world_atlas_pages["v4_"+id]=tex
             pve_world_atlas_entries[id]={"page":"v4_"+id,"rect":[0,0,int(size.x),int(size.y)],"anchor":FOOT_ANCHORS[id],"visible_height":float(row["visible_height"])}
             pve_world_atlas_textures[id]=tex
-        pve_realm_art_profile={"realm":1,"ground":"V4_GROUND","fringe":"V4_GROUND","ground_layers":["G02","G03","G05","G04","G07","G06"],"natural_ground":manifest["ground"]}
+        pve_realm_art_profile={"realm":1,"ground":"V4_GROUND","fringe":"V4_GROUND","ground_layers":["G04","G01","G02","G06","G03","G07"],"natural_ground":manifest["ground"]}
         pilot_ready=true
+    # Terrain only: retain the immutable continuous V4 page and layer the
+    # canonical raster materials in selected geographic precincts, not globally.
+    const TERRAIN_PRECINCTS := [
+        Vector4(39,43,15,10),Vector4(13,12,10,8),Vector4(40,12,13,9),
+        Vector4(121,11,12,8),Vector4(151,47,12,10),Vector4(12,149,11,13),
+        Vector4(118,104,11,9),Vector4(150,145,13,9),Vector4(176,150,11,9),
+        Vector4(60,88,12,8)
+    ]
+    func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
+        if not pilot_ready:
+            return super._pve_atlas_ground_weights(point)
+        var key:=Vector2i(roundi(point.x*2.0),roundi(point.y*2.0))
+        if pve_world_atlas_mask_cache.has(key):
+            return pve_world_atlas_mask_cache[key]
+        var irregular:=0.22*sin(point.x*0.23+point.y*0.17)+0.12*cos(point.y*0.27-point.x*0.19)
+        var grove:=0.0
+        for zone: Vector4 in TERRAIN_PRECINCTS:
+            var local: Vector2=(point-Vector2(zone.x,zone.y))/Vector2(zone.z,zone.w)
+            grove=maxf(grove,1.0-smoothstep(0.48,1.16,local.length()+irregular))
+        var d:=_pve_visual_trail_distance(point)
+        var width:=2.15+0.42*sin(point.x*0.12+point.y*0.09)+0.28*cos(point.y*0.15-point.x*0.05)
+        var route:=1.0-smoothstep(width*0.45,width+0.45,d)
+        var shoulder: float=(1.0-smoothstep(width+0.20,width+2.1,d+irregular))*(1.0-route)
+        var off_road:=smoothstep(2.4,5.8,d)
+        var camp:=smoothstep(8.0,15.0,_pve_visual_camp_distance(point))
+        var edge:=minf(minf(point.x+0.5,191.5-point.x),minf(point.y+0.5,191.5-point.y))
+        var interior:=smoothstep(0.0,6.0,edge)
+        var broad:=0.5+0.5*sin(point.x*0.043+1.45*sin(point.y*0.052))
+        var court:=0.0
+        for pavilion: Vector2 in [Vector2(111,69),Vector2(148,153)]:
+            var p:=point-pavilion
+            court=maxf(court,1.0-smoothstep(2.1,4.2,maxf(absf(p.x),absf(p.y))))
+        var weights:=PackedFloat32Array([
+            grove*off_road*camp*interior*0.65,
+            route*interior*0.69,
+            (1.0-grove)*off_road*camp*interior*smoothstep(0.42,0.90,broad)*0.28,
+            shoulder*interior*(0.32+0.21*smoothstep(-0.20,0.25,irregular)),
+            court*interior*0.48,
+            grove*(1.0-grove)*off_road*camp*interior*0.27
+        ])
+        pve_world_atlas_mask_cache[key]=weights
+        return weights
+
+    func _draw_v4_material_precincts() -> void:
+        # Reuse exact atlas UVs and cached canonical material meshes. The
+        # separate ground atlas is mandatory: V4_GROUND uses another page.
+        var page: Texture2D=pve_world_atlas_pages["ground"]
+        for layer in [2,0,5,3,1,4]:
+            for chunk_id in active_chunks:
+                var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                if mesh.get_surface_count()>0:
+                    draw_mesh(mesh,page)
+                    pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+
     # Same canonical foot-depth queue and actor-occlusion logic. Only the
     # isolated review gets silhouette-projected shadows and tighter root contact.
     func _draw_pve_ground_atmosphere() -> void:
         if not pilot_ready:
             super._draw_pve_ground_atmosphere()
             return
+        _draw_v4_material_precincts()
         if pve_ambient_mask==null or camera==null:
             return
         for chunk in active_chunks:
@@ -99,6 +154,32 @@ class PilotWorld extends SectIsometricWorldV1:
                 continue
             occupied[at]=true
             result.append({"id":id,"cell":at,"height":height,"scale":1.0})
+        # Low foreground and rear canopy silhouettes around existing masses.
+        # Keep clearings and trail buffers; no automatic scatter or collision.
+        var infill: Array=[
+            ["BT03",32,37,245],["BT01",35,40,312],["BT02",38,44,196],
+            ["RK02",41,45,109],["RK03",46,48,68],
+            ["BT03",16,9,232],["RK03",13,15,82],
+            ["BT02",124,13,205],["RK02",152,46,125],
+            ["BT01",15,154,286],["RK03",119,106,82],
+            ["BT02",145,141,185],["BT01",177,151,294]
+        ]
+        var added:=0
+        for raw in infill:
+            var row: Array=raw
+            var id:=str(row[0])
+            var at:=Vector2i(int(row[1]),int(row[2]))
+            if occupied.has(at) or not Rect2i(Vector2i(2,2),GRID-Vector2i(4,4)).has_point(at):
+                continue
+            if _pve_visual_camp_distance(Vector2(at))<13.0 or _pve_visual_trail_distance(Vector2(at))<4.2:
+                continue
+            if not pve_world_atlas_textures.has(id):
+                push_error("Missing infill source "+id)
+                return []
+            occupied[at]=true
+            result.append({"id":id,"cell":at,"height":float(row[3]),"scale":1.0})
+            added+=1
+        print("R01_V4_MATERIAL_INFILL_COUNT ",added)
         print("R01_V4_PLACEMENT_COUNT ",result.size())
         return result
 
@@ -185,9 +266,10 @@ func _run() -> void:
                 return
         var receipt:=world.pve_world_atlas_receipt()
         if mode=="pilot":
-            receipt["ground_derivative"]="V4_continuous_batch01"
+            receipt["ground_derivative"]="V4_continuous_batch01_plus_original_atlas_precincts"
+            receipt["material_layers"]=["G04","G01","G02","G06","G03","G07"]
             receipt["shadow_method"]="shorter_weighted_projected_alpha_and_root_contact"
-            receipt["composition_revision"]="CI584_targeted_regroup_candidate"
+            receipt["composition_revision"]="CI584_regroup_plus_terrain_precincts_candidate"
             receipt["depth_method"]="canonical_foot_sort"
         var drawn: Array=receipt["drawn_ids"]
         if mode=="pilot" and (not drawn.has("V4_GROUND") or not drawn.has("BT02") or not drawn.has("RK01")):
