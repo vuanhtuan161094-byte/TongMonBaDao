@@ -15340,7 +15340,7 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
     left.custom_minimum_size.x = 152.0
     left.add_theme_constant_override("separation",4)
     root.add_child(left)
-    _ir01_label(left,"TÁM NGHỀ · CẤP ĐỘ",11,JADE_DARK)
+    _ir01_label(left,"TÁM NGHỀ · CẤP ĐỘ",11,Color("e4cb92"))
     for i in range(IR01_ROLE_REFERENCE.size()):
         var entry: Array = IR01_ROLE_REFERENCE[i]
         var profession_id := StringName(entry[0])
@@ -15349,14 +15349,16 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         var talent := modifier.profession_talent_grade(disciple,profession_id)
         var button := Button.new()
         button.name = "IR01Role_"+str(profession_id)
-        button.custom_minimum_size = Vector2(152,30)
+        button.custom_minimum_size = Vector2(152,29)
         button.text = "%s   Lv%d" % [str(entry[1]),level]
         button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-        button.add_theme_font_size_override("font_size",12)
-        button.add_theme_color_override("font_color",PAPER_LIGHT if i == role_index else INK)
-        button.add_theme_color_override("font_hover_color",INK)
-        button.add_theme_stylebox_override("normal",_style(JADE_DARK if i == role_index else Color(0.88,0.82,0.67),GOLD if i == role_index else Color(0.65,0.58,0.44),1,6))
-        button.add_theme_stylebox_override("hover",_style(Color(0.97,0.88,0.64),GOLD,1,6))
+        button.add_theme_font_size_override("font_size",13)
+        button.add_theme_color_override("font_color",Color("172d27") if i == role_index else Color("f2ecda"))
+        button.add_theme_color_override("font_hover_color",Color("fff1c1"))
+        button.add_theme_color_override("font_pressed_color",Color("fff1c1"))
+        button.add_theme_stylebox_override("normal",_style(Color("dcca93") if i == role_index else Color("203e36"),Color("d5b775") if i == role_index else Color("567064"),1,6))
+        button.add_theme_stylebox_override("hover",_style(Color("3d5e4e"),Color("d5b775"),1,6))
+        button.add_theme_stylebox_override("pressed",_style(Color("28483d"),Color("d5b775"),1,6))
         button.tooltip_text = "EXP %.1f · %s" % [xp,"Thiên phú bậc %d"%talent if talent > 0 else "Không có thiên phú nghề"]
         button.pressed.connect(Callable(self,"_ir01_render_profile").bind(root,disciple,i,0))
         left.add_child(button)
@@ -15364,17 +15366,17 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
     var pid := StringName(role[0])
     var right := VBoxContainer.new()
     right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    right.add_theme_constant_override("separation",5)
+    right.add_theme_constant_override("separation",4)
     root.add_child(right)
     var actual_level := wf.profession_level_for_state(state,disciple,pid)
     var actual_xp := wf.profession_xp(disciple,pid)
     var actual_talent := modifier.profession_talent_grade(disciple,pid)
-    _ir01_label(right,"%s  ·  Lv%d" % [str(role[1]),actual_level],20,JADE_DARK)
-    _ir01_label(right,"EXP %.1f  |  %s  |  Ưu tiên %d/4" % [actual_xp,"Thiên phú %d/5"%actual_talent if actual_talent > 0 else "Không thiên phú",wf.effective_priority(state,disciple,pid)],12,INK,true)
-    _ir01_label(right,"Hướng chuyên môn (tham chiếu): "+str(role[2]),11,Color(0.40,0.32,0.21),true)
+    _ir01_label(right,"%s  ·  Lv%d" % [str(role[1]),actual_level],20,Color("f0d499"))
+    _ir01_label(right,"EXP %.1f  |  %s  |  Ưu tiên %d/4" % [actual_xp,"Thiên phú %d/5"%actual_talent if actual_talent > 0 else "Không thiên phú",wf.effective_priority(state,disciple,pid)],13,Color("f2ecda"),true)
+    _ir01_label(right,"Chuyên môn: "+str(role[2]),12,Color("d6c8a3"),true)
     var site := "Chưa gắn công trình" if disciple.worksite_building_id == &"" else _building_name(disciple.worksite_building_id)
     var action := SectMapPresentation.action_label(disciple.current_action)
-    _ir01_label(right,"Hiện tại: %s · %s" % [site,action],11,INK,true)
+    _ir01_label(right,"Hiện tại: %s · %s" % [site,action],12,Color("d9e5d8"),true)
     var reasons: PackedStringArray = []
     if not state.sect.workforce_enabled:
         reasons.append("Hệ nghề chưa bật")
@@ -15389,8 +15391,8 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
     if not disciple.active_pve_encounter_id.is_empty():
         reasons.append("Đang PvE")
     if not reasons.is_empty():
-        _ir01_label(right,"Tình trạng đệ tử: "+" · ".join(reasons),11,CINNABAR.darkened(0.12),true)
-    _ir01_label(right,"KỸ THUẬT · 8 NODE THAM CHIẾU",11,JADE_DARK)
+        _ir01_label(right,"Tình trạng: "+" · ".join(reasons),12,Color("f1b995"),true)
+    _ir01_label(right,"8 KỸ THUẬT THAM CHIẾU",11,Color("e4cb92"))
     var grid := GridContainer.new()
     grid.columns = 2
     grid.add_theme_constant_override("h_separation",5)
@@ -15402,20 +15404,24 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
         var row: Array = nodes[i]
         var choice := Button.new()
         choice.name = "IR01Node_"+str(row[0])
-        choice.text = str(row[0])+" · "+str(row[1])
+        choice.text = str(row[1])
         choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-        choice.custom_minimum_size = Vector2(100,31)
+        choice.custom_minimum_size = Vector2(100,28)
         choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         choice.alignment = HORIZONTAL_ALIGNMENT_LEFT
-        choice.add_theme_font_size_override("font_size",11)
-        choice.add_theme_color_override("font_color",INK)
-        choice.add_theme_stylebox_override("normal",_style(Color(0.97,0.88,0.64) if node_index == i else Color(0.91,0.86,0.73),GOLD if node_index == i else Color(0.65,0.58,0.44),1,5))
-        choice.tooltip_text = str(row[1])+" · "+_ir01_ref_status(str(row[2]))
+        choice.add_theme_font_size_override("font_size",12)
+        choice.add_theme_color_override("font_color",Color("192d27") if node_index == i else (Color("f1bc98") if str(row[2]).contains("/H") or str(row[2]).ends_with("/P") else Color("f2ecda")))
+        choice.add_theme_color_override("font_hover_color",Color("fff1c1"))
+        choice.add_theme_color_override("font_pressed_color",Color("fff1c1"))
+        choice.add_theme_stylebox_override("normal",_style(Color("dcca93") if node_index == i else Color("203e36"),Color("d5b775") if node_index == i else Color("567064"),1,5))
+        choice.add_theme_stylebox_override("hover",_style(Color("3d5e4e"),Color("d5b775"),1,5))
+        choice.add_theme_stylebox_override("pressed",_style(Color("28483d"),Color("d5b775"),1,5))
+        choice.tooltip_text = str(row[0])+" · "+str(row[1])+" · "+_ir01_ref_status(str(row[2]))
         choice.pressed.connect(Callable(self,"_ir01_render_profile").bind(root,disciple,role_index,i))
         grid.add_child(choice)
     var detail := PanelContainer.new()
     detail.name = "IR01CapabilityDetail"
-    detail.add_theme_stylebox_override("panel",_style(Color(0.88,0.83,0.69),Color(0.65,0.58,0.44),1,7))
+    detail.add_theme_stylebox_override("panel",_style(Color("1c3932"),Color("8c815c"),1,7))
     right.add_child(detail)
     var margin := MarginContainer.new()
     for side in ["left","right","top","bottom"]:
@@ -15427,12 +15433,12 @@ func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_ind
     var selected: Array = nodes[node_index]
     var code := str(selected[2])
     var kind := {"A":"Chủ động","P":"Chính sách","T":"Kích hoạt","I":"Tra cứu"}
-    _ir01_label(body,str(selected[1]),15,JADE_DARK,true)
-    _ir01_label(body,str(kind.get(code.get_slice("/",0),"Tham chiếu"))+" · "+_ir01_ref_status(code),11,_ir01_ref_color(code),true)
-    _ir01_label(body,"Công dụng: "+str(selected[3]),12,INK,true)
-    _ir01_label(body,"Điều kiện theo V5: "+str(selected[4]),12,INK,true)
-    _ir01_label(body,"Kết quả mục tiêu: "+str(selected[5]),12,INK,true)
-    _ir01_label(body,"Chưa xác minh khả dụng / đã học / đã sử dụng cho đệ tử này. Thao tác tại công trình hiện hữu.",11,Color(0.40,0.32,0.21),true)
+    _ir01_label(body,str(selected[1])+" · "+str(selected[0]),15,Color("f0d499"),true)
+    _ir01_label(body,str(kind.get(code.get_slice("/",0),"Tham chiếu"))+" · "+_ir01_ref_status(code),12,Color("f1b995") if code.contains("/H") or code.ends_with("/P") else Color("c8dfc3"),true)
+    _ir01_label(body,"Công dụng: "+str(selected[3]),13,Color("f2ecda"),true)
+    _ir01_label(body,"Điều kiện theo V5: "+str(selected[4]),13,Color("f2ecda"),true)
+    _ir01_label(body,"Kết quả mục tiêu: "+str(selected[5]),13,Color("f2ecda"),true)
+    _ir01_label(body,"Chưa xác minh khả dụng / đã học / đã sử dụng cho đệ tử này. Thao tác tại công trình hiện hữu.",12,Color("d6c8a3"),true)
 
 
 
