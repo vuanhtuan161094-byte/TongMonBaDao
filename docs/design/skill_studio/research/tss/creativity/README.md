@@ -43,3 +43,7 @@ Used pinned project-director/gameplay-closure skill instructions and existing pu
 ## SSC04 — mechanic-first refoundation
 
 [SSC04](SSC04.md) reopens design review of all 29, including 12 previously selected, without automatically superseding their exact approvals. Cross-game mechanism research and build-first capability alternatives; no numerical/runtime approval. Read before treating SSC03 as current recommendation.
+
+## SSC05 — Simple to understand, deep to master
+
+[SSC05](SSC05.md) is the latest auto-combat concept packet. 29 reviewed, no blanket revocation/approval; no mandatory common resource or complex combo. Read before SSC04 for current recommendations. No numerical or runtime authority.
