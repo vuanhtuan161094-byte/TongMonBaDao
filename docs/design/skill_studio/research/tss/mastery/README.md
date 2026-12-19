@@ -14,3 +14,4 @@ Kế thừa 907ef57f. [TSS10](../rebuild/README.md) · [Mẫu 12 mục](../../SW
 ## Bàn giao
 
 - [Kiếm Tu](kiem.md)
+- [Đao Tu](dao.md)
