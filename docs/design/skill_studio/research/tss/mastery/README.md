@@ -17,3 +17,4 @@ Kế thừa 907ef57f. [TSS10](../rebuild/README.md) · [Mẫu 12 mục](../../SW
 - [Đao Tu](dao.md)
 - [Song Đao](song-dao.md)
 - [Thương Tu](thuong.md)
+- [Cung Tu](cung.md)
