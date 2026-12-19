@@ -27,7 +27,7 @@ Một bên là ba mắt có thể nối, thu, chuyển quỹ. Một bên là b�
 |[F13 Sinh Nhãn](../review/tran.md#f13)|X 90 / 117|L50 đặt ở nơi bạn đang đứng hoặc vừa đến.|Không tích quỹ theo điểm hẹn rỗng.|
 |[F15 Dẫn Mạch](../review/tran.md#f15)|X 155 / 201,5|L50 giữ nửa quỹ nếu mắt gửi đang che bạn.|Bên nhận đầy thì dừng, không mất phần chưa chuyển.|
 |[F19 Tụ Sinh](../review/tran.md#f19)|X 240 / 312|L50 chia một lần rút cho hai người cùng gần mắt.|Tổng hồi không vượt khoản đã rút.|
-|[F20 Tứ Trụ Táng Thiên Quan](../review/tran.md#f20)|X 235 / 305,5|L50 trụ đầu ở góc gần người giữ tuyến, L75 giữ cách xử lý khi mất trụ theo thẻ.|Ở 1,2s còn ba trụ chỉ 0,5X, không nhốt. Nắp hai không khóa tiếp.|
+|[F20 Tứ Trụ Táng Thiên Quan](../review/tran.md#f20)|X 235 / 305,5|L50 trụ đầu ở góc gần người giữ tuyến, L75 bỏ cam kết nếu thiếu điểm dựng.|Ở 1,2s còn ba trụ chỉ 0,5X, không nhốt. Nắp hai không khóa tiếp.|
 |[F21 Phản Chiếu](../review/tran.md#f21)|X 260|L50 ưu tiên mắt đang mất máu thay vì thấp nhất tĩnh.|Không phản đòn chưa chạm.|
 |[F27 Tinh Hà](../review/tran.md#f27)|X 315|L50 chọn hai cạnh có giao nằm trên mục tiêu.|Chạm giao không tính hai lần.|
 |[F29 Thái Sơ Vạn Linh Trận](../review/tran.md#f29)|X 490|L50 giữ phần cứu người dưới 30% rồi mới phân dư.|Vỡ miền không rút nốt quỹ.|
