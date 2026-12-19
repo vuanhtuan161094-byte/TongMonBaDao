@@ -764,6 +764,10 @@ func _facility_apply_tab() -> void:
     var overview := _facility_tab_index == 0
     var actions := _facility_tab_index == 1
     var dashboard := _facility_dashboard_enabled()
+    var ir02_burst := building_operation_panel.get_node_or_null("IR02ReceiptBurst") as Control
+    if ir02_burst != null:
+        var ir02_site := _facility_dashboard_site() if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST] else null
+        ir02_burst.visible = overview and ir02_site != null and str(ir02_burst.get_meta("site_id","")) == str(ir02_site.id) and not _production_receipt_for_site(str(ir02_site.id)).is_empty()
     building_operation_body.visible = overview and not dashboard
     var overview_dashboard := building_operation_panel.get_node_or_null("FacilityDashboard") as Control
     if overview_dashboard != null:
@@ -1048,6 +1052,13 @@ func _facility_dashboard_metrics() -> void:
             ["MẺ ĐÃ XONG",str(int(site.metrics.get("production_batches",0))),"timer"],
             ["NHẬP KHO",str(_field_v3_delivered_units(site)) if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and system._v3_active(state) else str(int(site.metrics.get("units_produced",0))),"resource"]
         ]
+        if site.building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
+            # Lifetime legacy-equivalent metric is not exact V3 output;
+            # display the native V3 counter independently when present.
+            if site.metrics.has("v3_units_produced") or system._v3_active(state):
+                rows[4] = ["NHẬP KHO V3 (ĐV)",str(int(site.metrics.get("v3_units_produced",0))),"resource"]
+            else:
+                rows[4][0] = "NHẬP KHO (LÔ)"
     for entry in rows:
         _facility04_metric(str(entry[0]),str(entry[1]),str(entry[2]))
 
@@ -1325,6 +1336,8 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         var kind := str(job.get("kind",""))
         var headline := ResourceRegistry.new().display_name(output) if output != &"" else str(kinds.get(kind,kind if not kind.is_empty() else "Công việc"))
         var secondary := "×%d" % int(job.get("output_quantity",0)) if output != &"" else ""
+        if site.building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
+            secondary = "×%d đv" % int(job["v3_output_units"]) if job.has("v3_output_units") else ("×%d lô" % int(job.get("output_quantity",0)))
         var icon: Texture2D
         if site.building_type == BuildingSystem.TYPE_R24_FORGE:
             var template := R24EarnedGear.definition(str(job.get("template_id","")))
@@ -2298,7 +2311,7 @@ func _facility_dashboard_refresh() -> void:
             _facility_dash_stock(grid,resource)
             var rate_card := _facility_dash_card(grid)
             _facility_dash_label(rate_card,"SẢN LƯỢNG / PHÚT",12)
-            var rate_text := _worksite_rate_text(site)
+            var rate_text := _ir02_rate_text(site)
             var rate := _facility_dash_label(rate_card,rate_text,17)
             rate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             rate.tooltip_text = rate_text
@@ -2450,6 +2463,28 @@ func _facility_finite_source_card(parent: Node, site: BuildingState, resource: S
     elif not available:
         _facility_dash_label(card,"Gợi ý: chờ nguồn hồi hoặc tự chọn nguồn hợp lệ khác.",12,Color("8c643c")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
+# Existing frozen work rows only. Separate exact V3 and legacy lot rates;
+# do not interpret old output_quantity as exact V3 or mix the two sums.
+func _ir02_rate_text(site: BuildingState) -> String:
+    var exact_rate := 0.0
+    var old_rate := 0.0
+    var exact_seen := false
+    for raw in BuildingSystem.new().resource_timer_jobs(site):
+        if not raw is Dictionary:
+            continue
+        var job: Dictionary = raw
+        var duration := int(job.get("finish_tick",state.tick))-int(job.get("started_tick",state.tick))
+        if duration <= 0 or int(job.get("finish_tick",state.tick)) <= state.tick or not str(job.get("blocked_reason","")).is_empty():
+            continue
+        if job.has("v3_output_units"):
+            exact_seen = true
+            exact_rate += float(job["v3_output_units"])/float(duration)
+        else:
+            old_rate += float(job.get("output_quantity",0))/float(duration)
+    if exact_seen:
+        return "≈ %.2f đv V3/phút" % exact_rate + (" + %.2f lô cũ/phút" % old_rate if old_rate > 0 else "")
+    return _worksite_rate_text(site).replace(" đv/phút"," lô/phút")
+
 # Read one real downstream quote. No job, reserve, debit or new service.
 # Upgrade quote remains in legacy/native units; refinement is exact V3.
 func _ir02_consumer_card(parent: Node, site: BuildingState, resource: StringName) -> void:
@@ -2513,6 +2548,8 @@ func _ir02_receipt_motion(site: BuildingState,event: Dictionary) -> void:
         return
     var fx := IMPERIAL_UI02.fx_node(building_operation_panel,"IR02ReceiptBurst",Vector2(1000,127),Vector2(66,66))
     fx.z_index = 3
+    fx.set_meta("site_id",str(site.id))
+    fx.visible = _facility_tab_index == 0
     fx.call("play","harvest")
 
 func system_selected_dashboard_resource(site: BuildingState) -> StringName:
@@ -2770,7 +2807,7 @@ func _facility_actions_quotes() -> void:
         _ir02_consumer_card(production,site,system_selected_dashboard_resource(site))
         var rate := _facility_dash_card(grid)
         _facility_dash_label(rate,"DỰ KIẾN / PHÚT",12)
-        _facility_dash_label(rate,_worksite_rate_text(site),17).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        _facility_dash_label(rate,_ir02_rate_text(site),17).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         if selected_building == SectMapPresentation.DEST_MINE and not _facility04_jobs(site).is_empty():
             _facility_dash_jobs(production,site,true)
         else:
