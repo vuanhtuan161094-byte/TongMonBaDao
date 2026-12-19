@@ -1,0 +1,48 @@
+boss,id,name,cast,break,release
+Thiết Giáp Sơn Viên,tmb.boss.thiet_giap_son_vien.E,E,780,0,766
+Thiết Giáp Sơn Viên,tmb.bossskill.thiet_giap_son_vien.rock_slam,Nham Chấn,397,0,397
+Thiết Giáp Sơn Viên,tmb.bossskill.thiet_giap_son_vien.stone_breaker,Phá Sơn Kích,329,0,312
+Thiết Giáp Sơn Viên,tmb.bossskill.thiet_giap_son_vien.active_01,Hoành Sơn Chưởng,388,0,386
+Thiết Giáp Sơn Viên,tmb.bossskill.thiet_giap_son_vien.active_02,Liệt Địa Chấn,214,0,204
+Thiết Giáp Sơn Viên,tmb.bossskill.thiet_giap_son_vien.active_03,Phi Thạch Truy Sát,298,0,297
+Thiết Giáp Sơn Viên,tmb.bossskill.thiet_giap_son_vien.ultimate,Sơn Băng Liệt Địa,96,3,93
+Xích Viêm Lang Vương,tmb.boss.xich_viem_lang_vuong.E,E,1945,0,1933
+Xích Viêm Lang Vương,tmb.bossskill.xich_viem_lang_vuong.active_01,Hỏa Lang Đột,503,0,488
+Xích Viêm Lang Vương,tmb.bossskill.xich_viem_lang_vuong.active_02,Lang Nha Xé,472,0,462
+Xích Viêm Lang Vương,tmb.bossskill.xich_viem_lang_vuong.active_03,Lang Vương Khiếu,223,0,218
+Xích Viêm Lang Vương,tmb.bossskill.xich_viem_lang_vuong.ultimate,Liệt Hỏa Lang Nguyên,96,0,96
+Bách Độc Chu Hậu,tmb.boss.bach_doc_chu_hau.E,E,1298,0,1291
+Bách Độc Chu Hậu,tmb.bossskill.bach_doc_chu_hau.active_01,Độc Châm Phún,530,0,524
+Bách Độc Chu Hậu,tmb.bossskill.bach_doc_chu_hau.active_02,Thiên Võng Phược Thân,310,0,306
+Bách Độc Chu Hậu,tmb.bossskill.bach_doc_chu_hau.active_03,Độc Vụ Tràn Hang,233,0,226
+Bách Độc Chu Hậu,tmb.bossskill.bach_doc_chu_hau.ultimate,Vạn Độc Phun Triều,96,1,95
+Lôi Ngục Tiên Tướng,tmb.boss.loi_nguc_tien_tuong.E,E,1903,0,1895
+Lôi Ngục Tiên Tướng,tmb.bossskill.loi_nguc_tien_tuong.immortal_1,Thiên Lôi Khai Ngục,615,0,610
+Lôi Ngục Tiên Tướng,tmb.bossskill.loi_nguc_tien_tuong.immortal_2,Trấn Hồn Áp Mạch,332,0,327
+Lôi Ngục Tiên Tướng,tmb.bossskill.loi_nguc_tien_tuong.immortal_3,Lôi Ngục Thiên Kiếp,105,6,96
+Hàn Nguyệt Ảo Hậu,tmb.boss.han_nguyet_ao_hau.E,E,1949,0,1945
+Hàn Nguyệt Ảo Hậu,tmb.bossskill.han_nguyet_ao_hau.immortal_1,Hàn Nguyệt Xuyên Ảnh,646,0,639
+Hàn Nguyệt Ảo Hậu,tmb.bossskill.han_nguyet_ao_hau.immortal_2,Hàn Nguyệt Kính Ảnh,340,0,332
+Hàn Nguyệt Ảo Hậu,tmb.bossskill.han_nguyet_ao_hau.immortal_3,Nguyệt Lạc Băng Vực,121,5,113
+U Minh Cổ Tiên,tmb.boss.u_minh_co_tien.E,E,2074,0,2066
+U Minh Cổ Tiên,tmb.bossskill.u_minh_co_tien.immortal_1,U Minh Phệ Linh,666,0,661
+U Minh Cổ Tiên,tmb.bossskill.u_minh_co_tien.immortal_2,Cổ Tiên Thực Mạch,348,0,331
+U Minh Cổ Tiên,tmb.bossskill.u_minh_co_tien.immortal_3,Vạn Hồn Thôn Thiên,123,9,104
+Cửu Tiêu Kiếp Long,tmb.boss.cuu_tieu_kiep_long.E,E,978,0,965
+Cửu Tiêu Kiếp Long,tmb.bossskill.cuu_tieu_kiep_long.divine_1,Thiên Tôn Trảo Kích,725,0,714
+Cửu Tiêu Kiếp Long,tmb.bossskill.cuu_tieu_kiep_long.divine_2,Thần Lôi Phân Dã,351,0,349
+Cửu Tiêu Kiếp Long,tmb.bossskill.cuu_tieu_kiep_long.divine_3,Thiên Địa Áp Cảnh,210,0,205
+Cửu Tiêu Kiếp Long,tmb.bossskill.cuu_tieu_kiep_long.divine_4,Kiếp Lôi Đoạn Mạch,192,0,192
+Cửu Tiêu Kiếp Long,tmb.bossskill.cuu_tieu_kiep_long.divine_5,Cửu Tiêu Diệt Thế,96,19,77
+Bất Diệt Huyết Ma Tôn,tmb.boss.bat_diet_huyet_ma_ton.E,E,1026,0,1019
+Bất Diệt Huyết Ma Tôn,tmb.bossskill.bat_diet_huyet_ma_ton.divine_1,Huyết Trảo,749,0,742
+Bất Diệt Huyết Ma Tôn,tmb.bossskill.bat_diet_huyet_ma_ton.divine_2,Huyết Hà Trảm,376,0,367
+Bất Diệt Huyết Ma Tôn,tmb.bossskill.bat_diet_huyet_ma_ton.divine_3,Huyết Ngục,258,0,252
+Bất Diệt Huyết Ma Tôn,tmb.bossskill.bat_diet_huyet_ma_ton.divine_4,Bất Diệt Huyết Mạch,204,32,156
+Bất Diệt Huyết Ma Tôn,tmb.bossskill.bat_diet_huyet_ma_ton.divine_5,Huyết Hải Diệt Thế,97,0,96
+Thái Sơ Pháp Tắc Đế,tmb.boss.thai_so_phap_tac_de.E,E,942,0,932
+Thái Sơ Pháp Tắc Đế,tmb.bossskill.thai_so_phap_tac_de.divine_1,Thái Sơ Kim Ấn,841,0,831
+Thái Sơ Pháp Tắc Đế,tmb.bossskill.thai_so_phap_tac_de.divine_2,Hàn Thủy Phân Dã,407,0,399
+Thái Sơ Pháp Tắc Đế,tmb.bossskill.thai_so_phap_tac_de.divine_3,Thiên Địa Luật Ấn,244,0,236
+Thái Sơ Pháp Tắc Đế,tmb.bossskill.thai_so_phap_tac_de.divine_4,Pháp Tắc Tịnh Hóa,193,21,171
+Thái Sơ Pháp Tắc Đế,tmb.bossskill.thai_so_phap_tac_de.divine_5,Thái Sơ Luật Lệnh,96,0,96

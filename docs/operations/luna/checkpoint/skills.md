@@ -18,7 +18,7 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
-**TSS08 · [TOTAL PRACTICAL COMBAT](../../../design/skill_studio/research/tss/practical/README.md) · Owner C, design only.** Based on a3aed031. Reviewed 348 IDs, proposed 86 simplified E/F decisions, retained stationary dodge and Sword choices. Harness 44 checks / 13 cases. Balance OPEN, no gameplay, no merge, no lock. Stage A saved. Next B run isolated and paired passive tests using noi-tai.csv before deciding changes.
+**TSS08 · [TOTAL PRACTICAL COMBAT](../../../design/skill_studio/research/tss/practical/README.md) · Owner C, design only.** Based on a3aed031. Reviewed 348 IDs, proposed 86 simplified E/F decisions, retained stationary dodge and Sword choices. Harness 44 checks / 13 cases. Balance OPEN, no gameplay, no merge, no lock. Stage B data saved. 3456 main trials and 1728 ablation pairs. Six passive IDs have no natural activation in tuned. Review exceptions before adopting any changes.
 
 
 **18/12 · [TSS07](../../../design/skill_studio/research/tss/myth/README.md) · AUTO / design review.** Inherits def418ad. Stationary dodge on eligible contact only, no mandatory pathing or general dodge stat. 180 F tactics, 152 proposed P relays + 4 selected Sword P projections. [4,320 offline trials](../../../design/skill_studio/research/tss/myth/ket-qua.md) cover 348 IDs via simplified events, 6v6 and all 9 named Boss profiles. Balance OPEN. Rejected global multipliers. Preserve selected Sword, F11 OPEN, P12 direction, all LOCKs and existing source holds. No Godot, CI, Save or gameplay changes.

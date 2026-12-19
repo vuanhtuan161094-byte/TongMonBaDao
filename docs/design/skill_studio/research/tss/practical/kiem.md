@@ -41,4 +41,4 @@ Cột giữa là điều kiện gốc rút từ thẻ. Hai cột cuối là quy 
 |[P24 Vô Tướng Kiếm Linh](../review/kiem.md#p24)|Sau ba E chính trúng từ ba lượt riêng trong 6 giây, tạo một phân thân trong 2 ô trống, máu 20% HP tối đa, tầm 3, sống 5 giây|E → E trong 6s, ba lần cùng địch|ảnh kiếm ba nhịp, chung một đời|
 |[P26 Trảm Phúc Kiếm Ấn](../review/kiem.md#p26)|Quan sát trong 6 ô|E, có lợi ích tước được|gỡ một lợi ích được phép|
 |[P28 Kiếm Tôn Thế Mệnh](../review/kiem.md#p28)|Trước tử vong do đòn hợp lệ, tự tiêu một dự trữ hộ mệnh nếu có, nếu thiếu mới tiêu phân thân P24 còn sống trong 5 ô|chịu đòn chí tử, ảnh còn sống|tiêu ảnh giữ 1 HP|
-|[P30 Vạn Kiếm Tuyệt Mệnh](../review/kiem.md#p30)|Ba lượt E chính hoặc F20 khác nhau trúng cùng đích trong 8 giây mở phán quyết 3 giây|E → E trong 8s, bốn lần cùng địch|thêm lực một lần|
+|[P30 Vạn Kiếm Tuyệt Mệnh](../review/kiem.md#p30)|Ba lượt E chính hoặc F20 khác nhau trúng cùng đích trong 8 giây mở phán quyết 3 giây|E hoặc F20 → E hoặc F20 trong 8s, bốn lần cùng địch|thêm lực một lần|

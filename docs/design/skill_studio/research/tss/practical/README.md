@@ -13,6 +13,26 @@
 - Mỗi hiệu ứng chờ gắn với chủ, đích, đời đối tượng và hạn. Hết trận xóa. Không nối phản từ phản, không thêm EXP hoặc tài nguyên. Mỗi lần phóng Hạp có đúng một cơ hội 50% gọi kiếm kế, không cắt chuỗi theo số kiếm. Trụ, đại chỉ và xe dùng lại ngân sách TSS07.
 - Giữ các mốc thành thạo và chuyên tinh. Quy tắc đơn giản được xét thay cách dùng tương ứng nếu duyệt, không cộng hai phiên bản. Không thêm ô hay nhánh. P12 Kiếm chỉ định hướng. F11 còn mở. Các mã Chưởng và liên kết cha còn chờ giữ nguyên.
 
-## Bàn giao mốc A
+## Bàn giao mốc B
 
-Đã có bảng rà và dữ liệu đầu vào. B còn phải ghi kết quả thử nội tại, so sánh đổi bên và Boss, tách lượt không kích khỏi trường hợp mô hình chưa đo được. Không code gameplay, không merge main, không tự LOCK.
+Đã đo 3.456 trận và 1.728 cặp đối chứng. Có 150/156 P ghi nhận xử lý ở tuned, sáu trường hợp cần kiểm tra riêng. Không đưa hệ số thử vào thẻ. [Tái lập](tai-lap.md) · [Kích hoạt](kich-hoat.csv) · [Tách tác động](tach-phai.csv)
+
+## Đọc kết quả đúng phạm vi
+
+Đây là mô hình ngoại tuyến dùng để phát hiện lỗi và so phương án. Đơn vị lực là % công quy ước. Nguồn X, CD và tuổi mở lấy từ [348 thẻ](../review/348.csv) và [đầu vào TSS07](../myth/bo-chieu.csv). Mỗi lần thử dùng cấp 100 ở R10, R20 hoặc R30. Tuổi học chỉ lọc phạm vi, không cấp quyền học. Chỉ số HP, công và giảm lực 17% kế thừa giả định TSS07. Không chuyển sang chỉ số nhân vật thật.
+
+### Thay đổi so với TSS07
+
+1. Tắt 152 tín hiệu phối hợp phụ trong cả ba cấu hình. Riêng từng P có bảng sự kiện đầu, sự kiện kết, thời hạn, điều kiện và hồi nội. Chỉ theo dõi sự kiện đã đăng ký của chủ, kiểm tra đích ở điều kiện cùng thân, dùng kết quả thực tế của đòn chính khi mô hình có tiếp xúc. Hiệu ứng phụ không tự gọi lại quy trình đánh trực tiếp. Không dùng tỷ lệ ra chiêu chung cho toàn phái.
+2. Bốn P đã chọn của Kiếm dùng phép tính riêng như mô hình trước. P02 đếm tiêu dấu từ E, P04 đếm lần xử lý E, P07 đếm lần đốt khi còn thế, P09 đếm lần né. Chưa đủ điều chỉnh xác suất, thời hạn tầng và chuyên tinh của bản đã duyệt. P12 chỉ ghi cơ hội đủ bậc, không ép đổi E. Hàng không có sự kiện phải giữ số 0.
+3. Bổ sung thời điểm kiếm linh và thú đánh, phần thưởng theo lần cắn thay cho đánh vùng ngay F10. Thêm sổ chia có sàn 30%, nợ Quyền trả trễ, kình, thử trạng thái độc, ba loại giấy, theo dõi đủ mắt, nhiệt và cửa dùng điểm phá. Lượt tương tác không bảo đảm có lợi, chẳng hạn ghi một khiên yếu hơn có thể không tăng khiên.
+4. Vẫn dùng hai hàng ba cột và ánh xạ vùng của TSS07, không mô phỏng quãng chạy thật. Các cửa quay góc, di chuyển qua cạnh, đẩy, khoảng cách, tuổi vật thể, tẩy và phản được thay bằng trình tự đơn giản tại cột thử hoặc chưa có đủ tác dụng. Ví dụ giữ vốn, giữ mắt chỉ ghi trạng thái. Chặn đạn được ước lượng bằng chặn của khiên. Tốc bước quy thành nhịp, vài biến thể dùng thêm 6% cho đòn kế. Kiểm tra điều kiện và số lần xử lý không xác nhận toàn bộ hiệu ứng gốc.
+5. Phép thử chưa mô tả hết sát thương con theo thế hệ, kháng, trượt, điều kiện mở từng chuyên tinh và mọi lần tung biến cố. Đòn hẹn trước có thể dùng đích cũ. Một số lệnh tính ở lúc phát lệnh, trúng nhiều thân có thể chỉ tách được đích chính. Không dùng số liệu này để chốt chi phí CPU hoặc kết luận hành vi Godot.
+
+### Thí nghiệm
+
+- Mẫu chính dùng 48 hạt mỗi bậc từ 823000 + 1000 × chỉ số bậc. Một hoán vị 12 phái chia hai đội, đổi bên khi đánh đội, mỗi nửa gặp 3 Boss cùng bậc. Cùng cách đặt hạt, các nhánh có thể tiêu số ngẫu nhiên khác nhau. 120 giây tối đa. Hết giờ 6v6 so tỷ phần HP còn lại, hòa nửa điểm. Boss phải hạ hẳn. Mỗi hạt tạo nhiều lượt liên quan nhau.
+- **off** tắt P trong mô hình để đối chứng. **core** bật điều kiện P. **tuned** bật P, đổi ưu tiên ra chiêu và thử hệ số riêng của một số F. Thay đổi kết quả giữa hai cột cuối bao gồm cả hai tác động. Đây là thử nghiệm độ nhạy, không áp hệ số vào thẻ. Giữ nguyên Kiếm.
+- **Tách từng phái** dùng 24 hạt mới mỗi bậc từ 858000 + 1000 × bậc, đi hai phía. Với cùng đội và seed, lần lượt tắt P của một người bên trái, giữ 11 người còn lại trong 6v6 hoặc 5 người còn lại khi đánh Boss. Mỗi hạt đánh một Boss theo vòng ba. Kết quả nhỏ, không suy ra thứ hạng chính thức.
+- Số liệu [theo chiêu](kich-hoat.csv) chỉ ở tuned. team và boss là số lần dùng E/F hoặc xử lý P. try là lần gặp sự kiện kết, gate là qua kiểm tra trước khi xử lý. Bốn P Kiếm riêng không đi qua hai cột này. [Lực](luc.csv) ghi HP thực lấy đi, phần bị chắn và hồi nhận trên chính người nhận. Không dùng hồi nhận để chấm điểm người chữa. [Lịch](tran.csv) dùng mã phái 0–11 theo thứ tự mục lục và Boss −1 cho 6v6, 0–8 theo thứ tự trong [bảng Boss](boss.csv).
+- [Thử biên](bien.csv) đưa sự kiện trực tiếp vào bộ lọc, tách khỏi trận tự chạy. yes là đủ tín hiệu, missing thiếu mở, late quá giờ, wrong sai điều kiện, cool đang hồi. Chỉ thử trường hợp phù hợp với quy tắc. Không cộng ca dựng vào số lần phát sinh trong trận.

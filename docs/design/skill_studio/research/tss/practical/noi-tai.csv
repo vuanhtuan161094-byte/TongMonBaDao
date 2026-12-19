@@ -11,7 +11,7 @@ i,phai,id,ten,R,start,end,seconds,effect,condition,Xn,Cn,Xt,Ct,Xs,Cs
 0,Kiếm Tu,P24,Vô Tướng Kiếm Linh,24,E,E,6,clone,same3,0,0,0,0,110,24
 0,Kiếm Tu,P26,Trảm Phúc Kiếm Ấn,26,-,E,0,dispel,buff,0,0,0,0,0,12
 0,Kiếm Tu,P28,Kiếm Tôn Thế Mệnh,28,-,lethal,0,rescue,copy,0,0,0,0,1,90
-0,Kiếm Tu,P30,Vạn Kiếm Tuyệt Mệnh,30,E,E,8,damage,same4,0,0,0,0,330,18
+0,Kiếm Tu,P30,Vạn Kiếm Tuyệt Mệnh,30,judge,judge,8,damage,same4,0,0,0,0,330,18
 1,Đao Tu,P02,Đao Bất Tận,2,kill,hit,1.2,quick,,0,7.0,0,6.51,0,6.09
 1,Đao Tu,P04,Nghe Gió,4,fail,E,3,aim,,0,6.0,0,5.58,0,5.22
 1,Đao Tu,P07,Định Cước,7,-,05,0,brace,,0,5.0,0,4.65,0,4.35

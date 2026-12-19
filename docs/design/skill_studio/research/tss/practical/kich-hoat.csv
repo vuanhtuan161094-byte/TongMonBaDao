@@ -1,0 +1,349 @@
+school,key,name,team,boss,tryTeam,tryBoss,gateTeam,gateBoss
+Kiếm Tu,E,Thường thức Kiếm Tu,4509,7781,0,0,0,0
+Kiếm Tu,F01,Liên Kiếm Phá Giới,925,1795,0,0,0,0
+Kiếm Tu,F03,Yến Hồi Kiếm Bộ,812,1547,0,0,0,0
+Kiếm Tu,F05,Hoành Kiếm Hộ Thể,700,1295,0,0,0,0
+Kiếm Tu,F06,Trảm Pháp Kiếm,795,1589,0,0,0,0
+Kiếm Tu,F07,Hỏa Kiếm Nhập Thân,538,1008,0,0,0,0
+Kiếm Tu,F08,Phi Kiếm Hồi Quang,689,1297,0,0,0,0
+Kiếm Tu,F10,Bách Kiếm Quy Tông · Vạn Kiếm Ngự Lệnh,577,979,0,0,0,0
+Kiếm Tu,F11,Cự Kiếm Trấn Sơn,368,739,0,0,0,0
+Kiếm Tu,F13,Thiên Cương Kiếm Luân,340,751,0,0,0,0
+Kiếm Tu,F15,Thiên Hà Kiếm Vũ,371,750,0,0,0,0
+Kiếm Tu,F19,Ngũ Hành Vô Tận Kiếm Hạp,342,701,0,0,0,0
+Kiếm Tu,F20,Nhất Kiếm Đoạn Thiên,487,941,0,0,0,0
+Kiếm Tu,F21,Vạn Kiếm Lao,138,269,0,0,0,0
+Kiếm Tu,F27,Hư Không Vạn Kiếm,135,269,0,0,0,0
+Kiếm Tu,F29,Vạn Cổ Kiếm Vực,192,327,0,0,0,0
+Kiếm Tu,P02,Kiếm Huyệt,438,1145,0,0,0,0
+Kiếm Tu,P04,Kiếm Tâm Thông Minh,4509,7781,0,0,0,0
+Kiếm Tu,P07,Hỏa Tâm Tàng Kiếm,525,951,0,0,0,0
+Kiếm Tu,P09,Lưu Ảnh Kiếm Bộ · Thừa Hư Kiếm Ý,3062,822,0,0,0,0
+Kiếm Tu,P12,Ngự Kiếm Thức,0,0,2621,4719,2621,4719
+Kiếm Tu,P14,Lưu Quang Chuyển Kiếm,162,0,2621,4719,163,0
+Kiếm Tu,P16,Lôi Ấn Dự Kiếm,0,279,398,914,0,279
+Kiếm Tu,P18,Hộ Chủ Tiên Kiếm,64,120,65,128,64,120
+Kiếm Tu,P22,Kiếm Tâm Phản Kiếp,360,229,1105,276,360,229
+Kiếm Tu,P24,Vô Tướng Kiếm Linh,21,37,1261,2041,21,37
+Kiếm Tu,P26,Trảm Phúc Kiếm Ấn,0,0,1261,2041,0,0
+Kiếm Tu,P28,Kiếm Tôn Thế Mệnh,1,0,1,0,1,0
+Kiếm Tu,P30,Vạn Kiếm Tuyệt Mệnh,89,193,1486,2457,96,194
+Đao Tu,E,Đoạn Nhạc,3255,7321,0,0,0,0
+Đao Tu,F01,Khai Sơn,647,1689,0,0,0,0
+Đao Tu,F03,Hoành Bộ,644,1616,0,0,0,0
+Đao Tu,F05,Thiết Tích,579,1412,0,0,0,0
+Đao Tu,F06,Dứt Đà,596,1539,0,0,0,0
+Đao Tu,F07,Hồi Phong Trảm,610,1561,0,0,0,0
+Đao Tu,F08,Toái Giáp,609,1557,0,0,0,0
+Đao Tu,F10,Cửu Trùng Cuồng Đao,473,1099,0,0,0,0
+Đao Tu,F11,Tận Phong,283,811,0,0,0,0
+Đao Tu,F13,Trấn Môn,250,736,0,0,0,0
+Đao Tu,F15,Bàn Sơn,268,794,0,0,0,0
+Đao Tu,F19,Phá Niệm,536,1420,0,0,0,0
+Đao Tu,F20,Trảm Phách Đoạn Thiên,289,747,0,0,0,0
+Đao Tu,F21,Trảm Lưu,115,299,0,0,0,0
+Đao Tu,F27,Xích Triều,107,272,0,0,0,0
+Đao Tu,F29,Thiên Sơn Trấn Đao,137,301,0,0,0,0
+Đao Tu,P02,Đao Bất Tận,68,0,6964,17077,68,0
+Đao Tu,P04,Nghe Gió,21,0,3192,7321,21,0
+Đao Tu,P07,Định Cước,579,1412,579,1412,579,1412
+Đao Tu,P09,Khắc Oán,1931,824,1931,824,1931,824
+Đao Tu,P12,Đạp Sóng,244,664,1915,4832,244,664
+Đao Tu,P14,Liệt Tích,44,142,282,811,45,142
+Đao Tu,P16,Thủ Quan,130,115,1349,614,130,115
+Đao Tu,P18,Đoạt Thế,0,249,261,843,0,249
+Đao Tu,P22,Kiên Nhẫn,30,31,146,328,30,31
+Đao Tu,P24,Dư Chấn,46,46,280,251,46,46
+Đao Tu,P26,Đoạn Hậu,90,104,936,2068,94,104
+Đao Tu,P28,Dưỡng Đao,53,99,121,332,53,99
+Đao Tu,P30,Gánh Núi,14,114,14,131,14,114
+Song Đao,E,Song Yến,3966,8455,0,0,0,0
+Song Đao,F01,Liên Nha,1415,3470,0,0,0,0
+Song Đao,F03,Đảo Bộ,648,1582,0,0,0,0
+Song Đao,F05,Thập Tự Giá,578,1385,0,0,0,0
+Song Đao,F06,Thu Nhận,608,1485,0,0,0,0
+Song Đao,F07,Phá Tiết,589,1457,0,0,0,0
+Song Đao,F08,Thám Ảnh,602,1494,0,0,0,0
+Song Đao,F10,Thập Nhị Liên Hoàn Trảm,556,1228,0,0,0,0
+Song Đao,F11,Lướt Nguyệt,590,1440,0,0,0,0
+Song Đao,F13,Tơ Máu,615,1477,0,0,0,0
+Song Đao,F15,Vặn Nguyệt,451,1126,0,0,0,0
+Song Đao,F19,Song Tiễn,292,800,0,0,0,0
+Song Đao,F20,Thiên Ảnh Phân Sát,325,817,0,0,0,0
+Song Đao,F21,Ẩn Bộ,115,315,0,0,0,0
+Song Đao,F27,Vô Thanh,108,298,0,0,0,0
+Song Đao,F29,Huyết Nguyệt Táng Thiên,141,314,0,0,0,0
+Song Đao,P02,Hợp Phách,1731,4171,9091,21250,1742,4177
+Song Đao,P04,Chiết Ảnh,613,1527,9091,21250,615,1529
+Song Đao,P07,Mài Nhận,496,646,9091,21250,500,648
+Song Đao,P09,Mượn Lực,450,377,648,1582,450,377
+Song Đao,P12,Săn Đôi,66,0,2372,5702,66,0
+Song Đao,P14,Đổi Mạch,282,826,5495,14282,282,826
+Song Đao,P16,Phúc Thủ,6,88,451,1126,6,88
+Song Đao,P18,Giao Điểm,279,800,468,800,282,800
+Song Đao,P22,Lỡ Nhịp,20,5,51,17,20,5
+Song Đao,P24,Đối Ảnh,16,58,124,335,16,58
+Song Đao,P26,Ngân Tuyến,94,287,1092,2483,94,288
+Song Đao,P28,Tuyệt Tức,11,0,106,298,11,0
+Song Đao,P30,Đồng Sinh,85,176,195,466,85,176
+Thương Tu,E,Điểm Tinh,3235,7332,0,0,0,0
+Thương Tu,F01,Khai Lộ,504,1344,0,0,0,0
+Thương Tu,F03,Chống Sào,497,1382,0,0,0,0
+Thương Tu,F05,Bạt Vân,476,1290,0,0,0,0
+Thương Tu,F06,Đoản Thương,512,1396,0,0,0,0
+Thương Tu,F07,Xuyên Vân,1082,2674,0,0,0,0
+Thương Tu,F08,Du Long,517,1406,0,0,0,0
+Thương Tu,F10,Nhất Thương Phá Vạn Quân,461,1113,0,0,0,0
+Thương Tu,F11,Hồi Mã Thương,486,1268,0,0,0,0
+Thương Tu,F13,Hộ Quân,448,1190,0,0,0,0
+Thương Tu,F15,Chặn Kỵ,258,772,0,0,0,0
+Thương Tu,F19,Tước Binh,249,715,0,0,0,0
+Thương Tu,F20,Cửu Long Liệt Không,307,752,0,0,0,0
+Thương Tu,F21,Lôi Đài,106,278,0,0,0,0
+Thương Tu,F27,Tinh Tú,98,262,0,0,0,0
+Thương Tu,F29,Vạn Quân Thương Bích,134,303,0,0,0,0
+Thương Tu,P02,Phá Hàng,1017,0,3151,7332,1028,0
+Thương Tu,P04,Thốn Trường,456,1241,3151,7332,463,1243
+Thương Tu,P07,Trụ Kình,497,1382,497,1382,497,1382
+Thương Tu,P09,Nhạn Trận,23,16,146,62,23,16
+Thương Tu,P12,Bạch Xà,206,582,2014,4881,207,585
+Thương Tu,P14,Chuyển Kỳ,79,55,1087,414,79,55
+Thương Tu,P16,Tảo Trần,209,181,1087,414,209,181
+Thương Tu,P18,Phản Kỵ,86,0,2014,4881,88,0
+Thương Tu,P22,Thiết Lộ,87,69,4618,1022,87,69
+Thương Tu,P24,Lưu Vân,111,278,111,278,111,278
+Thương Tu,P26,Song Quan,184,0,306,675,184,0
+Thương Tu,P28,Xung Tiêu,88,185,987,2106,89,185
+Thương Tu,P30,Vô Khuyết,33,19,336,202,33,19
+Cung Tu,E,Truy Vũ,3421,7136,0,0,0,0
+Cung Tu,F01,Liệp Ấn,560,1352,0,0,0,0
+Cung Tu,F03,Tà Bộ,554,1374,0,0,0,0
+Cung Tu,F05,Chiết Tiễn,505,1231,0,0,0,0
+Cung Tu,F06,Hạ Huyền,534,1330,0,0,0,0
+Cung Tu,F07,Đón Gió,1118,2514,0,0,0,0
+Cung Tu,F08,Thám Lộ,553,1364,0,0,0,0
+Cung Tu,F10,Nhất Tiễn Phá Tinh,490,1066,0,0,0,0
+Cung Tu,F11,Phân Vũ,249,664,0,0,0,0
+Cung Tu,F13,Lạc Tinh,524,1317,0,0,0,0
+Cung Tu,F15,Hoành Vũ,571,1300,0,0,0,0
+Cung Tu,F19,Tước Dực,236,691,0,0,0,0
+Cung Tu,F20,Tam Hành Phá Không,325,742,0,0,0,0
+Cung Tu,F21,Phần Thảo,96,238,0,0,0,0
+Cung Tu,F27,Lưu Tinh,94,236,0,0,0,0
+Cung Tu,F29,Thiên Vũ Phúc Thiên,138,284,0,0,0,0
+Cung Tu,P02,Tĩnh Nhãn,1888,4347,8206,18904,1888,4347
+Cung Tu,P04,Tá Hành,188,436,3332,7136,188,436
+Cung Tu,P07,Thính Phong,403,352,534,1330,403,352
+Cung Tu,P09,Cô Tinh,227,669,3332,7136,232,670
+Cung Tu,P12,Xuyên Diệp,194,0,308,680,199,0
+Cung Tu,P14,Dấu Chân,8,0,106,0,8,0
+Cung Tu,P16,Tàn Vũ,67,0,2138,4675,67,0
+Cung Tu,P18,Lùi Dây,60,51,628,1502,60,51
+Cung Tu,P22,Địa Nhãn,9,51,94,261,9,51
+Cung Tu,P24,Thiên Trục,135,318,478,638,136,318
+Cung Tu,P26,Hỏa Vĩ,71,227,147,460,71,227
+Cung Tu,P28,Tụ Vũ,91,0,95,272,91,0
+Cung Tu,P30,Tuyệt Xạ,94,0,147,323,94,0
+Quyền Tu,E,Thám Quyền,4037,8192,0,0,0,0
+Quyền Tu,F01,Hạ Mã,760,1730,0,0,0,0
+Quyền Tu,F03,Bôn Lôi Bộ,756,1741,0,0,0,0
+Quyền Tu,F05,Khép Sơn,645,1453,0,0,0,0
+Quyền Tu,F06,Trụ Tấn,688,1548,0,0,0,0
+Quyền Tu,F07,Thốn Kình,1241,2750,0,0,0,0
+Quyền Tu,F08,Tá Thương,562,1249,0,0,0,0
+Quyền Tu,F10,Sơn Hà Chấn Thiên,607,1259,0,0,0,0
+Quyền Tu,F11,Điều Tức,840,1759,0,0,0,0
+Quyền Tu,F13,Nhiên Huyết,279,754,0,0,0,0
+Quyền Tu,F15,Hoạt Huyết Quyền,296,790,0,0,0,0
+Quyền Tu,F19,Liên Hoàn Trửu,297,765,0,0,0,0
+Quyền Tu,F20,Bất Động Kim Chung,323,760,0,0,0,0
+Quyền Tu,F21,Phá Trụ,104,287,0,0,0,0
+Quyền Tu,F27,Phục Hổ,107,292,0,0,0,0
+Quyền Tu,F29,Huyết Hải Quyền Vực,136,306,0,0,0,0
+Quyền Tu,P02,Thính Kình,1399,1741,7453,16371,1399,1741
+Quyền Tu,P04,Phá Tĩnh,227,964,7453,16371,228,967
+Quyền Tu,P07,Luyện Cốt,933,809,2022,880,933,809
+Quyền Tu,P09,Hoán Khí,680,1020,1214,2750,683,1031
+Quyền Tu,P12,Nhẫn Đau,209,248,628,258,209,248
+Quyền Tu,P14,Truy Bộ,60,0,100,0,60,0
+Quyền Tu,P16,Thủ Huyết,40,25,279,754,40,25
+Quyền Tu,P18,Tiềm Long,83,191,469,1063,83,191
+Quyền Tu,P22,Song Thủ,117,0,744,290,117,0
+Quyền Tu,P24,Hồi Sơn,7,39,104,287,7,39
+Quyền Tu,P26,Bế Khí,89,115,4174,960,89,115
+Quyền Tu,P28,Kim Thân,64,39,361,290,64,39
+Quyền Tu,P30,Huyết Lộ,30,110,136,306,30,110
+Chưởng Tu,E,Khai Bi,3583,7343,0,0,0,0
+Chưởng Tu,F01,Quy Phong,690,1563,0,0,0,0
+Chưởng Tu,F03,Tùy Phong,733,1609,0,0,0,0
+Chưởng Tu,F05,Nhu Chưởng,646,1483,0,0,0,0
+Chưởng Tu,F06,Đảo Lưu,675,1491,0,0,0,0
+Chưởng Tu,F07,Toàn Cơ,630,1466,0,0,0,0
+Chưởng Tu,F08,Hàn Tức,704,1550,0,0,0,0
+Chưởng Tu,F10,Thái Thanh Hồi Thiên Chưởng,537,1141,0,0,0,0
+Chưởng Tu,F11,Băng Tuyến,643,1471,0,0,0,0
+Chưởng Tu,F13,Dương Kình,295,801,0,0,0,0
+Chưởng Tu,F15,Cách Sơn,286,784,0,0,0,0
+Chưởng Tu,F19,Không Minh,284,788,0,0,0,0
+Chưởng Tu,F20,Cửu Hàn Phong Nguyệt,333,772,0,0,0,0
+Chưởng Tu,F21,Hồi Hải,114,302,0,0,0,0
+Chưởng Tu,F27,Liệt Nhật,114,289,0,0,0,0
+Chưởng Tu,F29,Kình Thiên Nhất Chỉ,156,324,0,0,0,0
+Chưởng Tu,P02,Tàng Phong,245,496,688,1563,245,496
+Chưởng Tu,P04,Thừa Thế,223,628,3517,7343,231,628
+Chưởng Tu,P07,Thu Ba,61,221,675,1491,61,221
+Chưởng Tu,P09,Hộ Tâm Chưởng,224,503,536,1141,224,503
+Chưởng Tu,P12,Chiết Hàn,268,794,4968,12486,275,795
+Chưởng Tu,P14,Sương Tích,238,682,268,747,238,682
+Chưởng Tu,P16,Tụ Dương,953,0,1622,0,953,0
+Chưởng Tu,P18,Dẫn Khí,124,0,298,814,124,0
+Chưởng Tu,P22,Nghịch Thủy,68,81,985,2083,69,81
+Chưởng Tu,P24,Cốt Hỏa,75,262,102,293,93,262
+Chưởng Tu,P26,Tĩnh Hải,156,326,162,337,156,326
+Chưởng Tu,P28,Tản Nhiệt,31,0,985,2083,31,0
+Chưởng Tu,P30,Vạn Lưu,5,11,122,321,5,12
+Độc Tu,E,Thám Độc Châm,3182,7228,0,0,0,0
+Độc Tu,F01,Ký Cổ,1119,2710,0,0,0,0
+Độc Tu,F03,Tị Phong,444,1219,0,0,0,0
+Độc Tu,F05,Tịnh Thân,392,1074,0,0,0,0
+Độc Tu,F06,Rút Mẫu,431,1239,0,0,0,0
+Độc Tu,F07,Dưỡng Cổ,336,946,0,0,0,0
+Độc Tu,F08,Dẫn Dược,1085,2512,0,0,0,0
+Độc Tu,F10,Vạn Cổ Phệ Giới,396,947,0,0,0,0
+Độc Tu,F11,Phúc Độc,414,1131,0,0,0,0
+Độc Tu,F13,Huyền Y,328,887,0,0,0,0
+Độc Tu,F15,Chiết Dịch,164,573,0,0,0,0
+Độc Tu,F19,Chướng Khí,440,1141,0,0,0,0
+Độc Tu,F20,Vạn Độc Xuyên Tâm,263,716,0,0,0,0
+Độc Tu,F21,Đoạt Hương,55,230,0,0,0,0
+Độc Tu,F27,Đổi Kén,48,199,0,0,0,0
+Độc Tu,F29,Vạn Linh Giải Ách,129,320,0,0,0,0
+Độc Tu,P02,Đọc Mạch,1395,3291,3113,7228,1406,3296
+Độc Tu,P04,Ủ Men,1048,2477,1107,2710,1055,2478
+Độc Tu,P07,Thanh Lộ,190,409,392,1074,190,409
+Độc Tu,P09,Di Chủ,12,0,64,27,12,3
+Độc Tu,P12,Bảo Dược,22,0,71,0,22,0
+Độc Tu,P14,Tiên Giải,0,77,328,887,0,77
+Độc Tu,P16,Hộ Dược,0,21,164,573,0,21
+Độc Tu,P18,Tiết Châm,33,0,149,574,33,0
+Độc Tu,P22,Lưu Hương,176,480,360,969,176,480
+Độc Tu,P24,Ngưng Tán,0,0,146,380,0,0
+Độc Tu,P26,Tuyệt Mầm,84,251,99,282,87,253
+Độc Tu,P28,Bách Thảo,13,46,129,320,13,49
+Độc Tu,P30,Dư Dược,0,0,129,320,0,0
+Phù Tu,E,Phi Phù,3416,7252,0,0,0,0
+Phù Tu,F01,Hỏa Thiếp,2495,6030,0,0,0,0
+Phù Tu,F03,Quy Chỉ,358,911,0,0,0,0
+Phù Tu,F05,Hộ Phù,378,956,0,0,0,0
+Phù Tu,F06,Đảo Bút,416,1007,0,0,0,0
+Phù Tu,F07,Dẫn Hỏa,998,2239,0,0,0,0
+Phù Tu,F08,Lôi Cực,435,1050,0,0,0,0
+Phù Tu,F10,Vạn Phù Phần Thiên,431,996,0,0,0,0
+Phù Tu,F11,Song Cực,77,182,0,0,0,0
+Phù Tu,F13,Dự Cấm,225,597,0,0,0,0
+Phù Tu,F15,Tỏa Ngôn,110,404,0,0,0,0
+Phù Tu,F19,Thổ Ấn,194,556,0,0,0,0
+Phù Tu,F20,Cửu Thiên Vạn Lôi Phù,186,530,0,0,0,0
+Phù Tu,F21,Bút Xuyên,93,238,0,0,0,0
+Phù Tu,F27,Sao Phù,54,205,0,0,0,0
+Phù Tu,F29,Thái Huyền Phong Giới Phù,45,174,0,0,0,0
+Phù Tu,P02,Thu Tro,55,124,55,125,55,124
+Phù Tu,P04,Khô Mực,739,1499,997,2239,739,1499
+Phù Tu,P07,Mặc Giáp,308,328,12722,3148,308,328
+Phù Tu,P09,Tinh Bút,69,2232,997,2239,74,2239
+Phù Tu,P12,Dư Điện,0,0,0,1,0,0
+Phù Tu,P14,Liền Nét,51,192,219,585,51,192
+Phù Tu,P16,Quy Sách,161,523,164,529,161,523
+Phù Tu,P18,Liên Hỏa,240,601,514,1341,245,602
+Phù Tu,P22,Hoàn Chỉ,31,58,31,60,31,58
+Phù Tu,P24,Bắc Cầu,0,0,0,0,0,0
+Phù Tu,P26,Tĩnh Chú,32,93,927,2197,33,93
+Phù Tu,P28,Hồi Văn,56,161,65,214,56,161
+Phù Tu,P30,Phù Tâm,8,32,84,241,8,32
+Chú Tu,E,Vấn Danh,3366,7433,0,0,0,0
+Chú Tu,F01,Trưng Linh,1105,2663,0,0,0,0
+Chú Tu,F03,Tương Tùy,440,1209,0,0,0,0
+Chú Tu,F05,Giải Khế,434,1235,0,0,0,0
+Chú Tu,F06,Hoán Vị,413,1130,0,0,0,0
+Chú Tu,F07,Tổn Chú,368,997,0,0,0,0
+Chú Tu,F08,Thính Chú,422,1184,0,0,0,0
+Chú Tu,F10,Vạn Hồn Phệ Linh,440,1014,0,0,0,0
+Chú Tu,F11,Trầm Ngôn,217,653,0,0,0,0
+Chú Tu,F13,Đồng Mệnh,901,2088,0,0,0,0
+Chú Tu,F15,Phân Thương,830,1961,0,0,0,0
+Chú Tu,F19,Tuyệt Tức Chú,205,690,0,0,0,0
+Chú Tu,F20,Cửu U Trấn Hồn Đại Chú,268,660,0,0,0,0
+Chú Tu,F21,Câm Phong,77,254,0,0,0,0
+Chú Tu,F27,Tịnh Khế,152,345,0,0,0,0
+Chú Tu,F29,Thái Thượng Hộ Mệnh Chú,126,286,0,0,0,0
+Chú Tu,P02,Dư Âm,962,1718,3342,7433,971,1721
+Chú Tu,P04,Minh Sổ,365,997,365,997,365,997
+Chú Tu,P07,Phản Yểm,171,71,12764,3173,171,71
+Chú Tu,P09,Mảnh Khế,67,226,67,226,67,226
+Chú Tu,P12,Đồng Tâm,55,77,1991,351,55,77
+Chú Tu,P14,Tri Mệnh,69,49,70,49,69,49
+Chú Tu,P16,Tiết Linh,11,33,213,653,11,33
+Chú Tu,P18,Hồi Đáp,482,979,2131,4973,486,980
+Chú Tu,P22,Cố Kết,164,328,224,514,164,328
+Chú Tu,P24,Sám Ngôn,0,163,74,295,0,163
+Chú Tu,P26,Tán Ấn,53,127,995,2166,53,127
+Chú Tu,P28,Lặng Thinh,7,10,34,117,7,10
+Chú Tu,P30,Thế Nguyện,132,143,461,306,132,143
+Trận Tu,E,Điểm Tinh Bút,3471,7289,0,0,0,0
+Trận Tu,F01,Sát Nhãn,2230,5391,0,0,0,0
+Trận Tu,F03,Di Tinh,337,898,0,0,0,0
+Trận Tu,F05,Thu Nhãn,332,869,0,0,0,0
+Trận Tu,F06,Tái Nối,351,916,0,0,0,0
+Trận Tu,F07,Đoạn Mạch,788,1750,0,0,0,0
+Trận Tu,F08,Giới Tuyến,350,898,0,0,0,0
+Trận Tu,F10,Vạn Tượng Tru Tiên Trận,403,926,0,0,0,0
+Trận Tu,F11,Phược Địa,339,864,0,0,0,0
+Trận Tu,F13,Sinh Nhãn,514,1090,0,0,0,0
+Trận Tu,F15,Dẫn Mạch,147,459,0,0,0,0
+Trận Tu,F19,Tụ Sinh,340,777,0,0,0,0
+Trận Tu,F20,Tứ Trụ Táng Thiên Quan,266,660,0,0,0,0
+Trận Tu,F21,Phản Chiếu,53,168,0,0,0,0
+Trận Tu,F27,Tinh Hà,53,177,0,0,0,0
+Trận Tu,F29,Thái Sơ Vạn Linh Trận,137,306,0,0,0,0
+Trận Tu,P02,Địa Lợi,364,806,784,1750,379,811
+Trận Tu,P04,Lưu Đồ,304,686,337,898,304,686
+Trận Tu,P07,Hồi Cục,152,180,742,623,152,180
+Trận Tu,P09,Định Biên,327,888,7171,16397,332,888
+Trận Tu,P12,Thiên Cơ,1,22,454,1073,2,22
+Trận Tu,P14,Huyền Môn,11,57,139,460,11,57
+Trận Tu,P16,Hữu Ích,30,100,514,1090,30,100
+Trận Tu,P18,Mộc Tủy,92,85,543,416,92,85
+Trận Tu,P22,Cân Bằng,41,42,4199,1016,41,42
+Trận Tu,P24,Bế Trận,3,20,53,168,3,20
+Trận Tu,P26,Tam Tài,130,275,137,306,130,275
+Trận Tu,P28,Ngược Dòng,5,18,53,177,5,18
+Trận Tu,P30,Nhãn Tâm,75,20,379,254,75,20
+Triệu Hoán,E,Điểm Tướng,3920,7867,0,0,0,0
+Triệu Hoán,F01,Triệu Lang,868,1818,0,0,0,0
+Triệu Hoán,F03,Quy Quần,691,1630,0,0,0,0
+Triệu Hoán,F05,Bảo Linh,571,1323,0,0,0,0
+Triệu Hoán,F06,Thế Vai,630,1444,0,0,0,0
+Triệu Hoán,F07,Giáp Công,590,1363,0,0,0,0
+Triệu Hoán,F08,Kiếm Linh,814,1701,0,0,0,0
+Triệu Hoán,F10,Vạn Thú Linh Khế,523,1062,0,0,0,0
+Triệu Hoán,F11,Đỡ Thay,501,1159,0,0,0,0
+Triệu Hoán,F13,Hộ Pháp,377,937,0,0,0,0
+Triệu Hoán,F15,Chuyển Diện,238,687,0,0,0,0
+Triệu Hoán,F19,Linh Dẫn,432,1051,0,0,0,0
+Triệu Hoán,F20,Thần Kiếm Linh Hợp Nhất,289,710,0,0,0,0
+Triệu Hoán,F21,Hồi Trảo,88,271,0,0,0,0
+Triệu Hoán,F27,Hộ Tống,96,266,0,0,0,0
+Triệu Hoán,F29,Cửu Tiêu Thiên Xa,102,214,0,0,0,0
+Triệu Hoán,P02,Ngửi Dấu,868,1818,868,1818,868,1818
+Triệu Hoán,P04,Song Liệp,1288,2950,4496,9501,1304,2953
+Triệu Hoán,P07,Định Chủ,500,1190,691,1630,500,1190
+Triệu Hoán,P09,Hợp Âm,802,1535,3831,7867,809,1537
+Triệu Hoán,P12,Dư Kiếm,152,476,2178,4955,157,480
+Triệu Hoán,P14,Cơ Quan,128,76,1369,693,128,76
+Triệu Hoán,P16,Tái Hợp,56,175,432,1051,56,175
+Triệu Hoán,P18,Dẫn Bầy,105,21,111,21,105,21
+Triệu Hoán,P22,Hộ Ấn,82,106,380,304,82,106
+Triệu Hoán,P24,Thú Tâm,348,492,1676,4043,350,493
+Triệu Hoán,P26,Hồi Linh,46,138,46,139,46,139
+Triệu Hoán,P28,Cự Môn,91,0,665,304,91,0
+Triệu Hoán,P30,Vạn Linh Đồng Quy,130,320,866,2059,130,320
