@@ -52,8 +52,8 @@ static func _material_surface(role: String, state_name: String, content: Vector4
     _styles[key] = surface
     return surface
 
-static func _skin(key: String, margin: float, content: Vector4, center: bool = true) -> StyleBoxTexture:
-    var cache_key := "%s:%s:%s:%s" % [key,margin,content,center]
+static func _skin(key: String, margin: float, content: Vector4, center: bool = true, interaction: String = "normal") -> StyleBoxTexture:
+    var cache_key := "%s:%s:%s:%s:%s" % [key,margin,content,center,interaction]
     if _styles.has(cache_key):
         return _styles[cache_key] as StyleBoxTexture
     var box := StyleBoxTexture.new()
@@ -62,7 +62,11 @@ static func _skin(key: String, margin: float, content: Vector4, center: bool = t
     for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
         box.set_texture_margin(side,margin)
         box.set_content_margin(side,content[side])
-    if key == "tab_pressed":
+    # Preserve selected ornament on hover and press; distinct cached states
+    # avoid losing the active-tab indication or showing a motionless press.
+    if interaction == "hover":
+        box.modulate_color = Color(1.12,1.10,1.04,1.0)
+    elif interaction == "pressed" or key == "tab_pressed":
         box.modulate_color = Color(0.84,0.88,0.80,1.0)
     _styles[cache_key] = box
     return box
@@ -70,8 +74,8 @@ static func _skin(key: String, margin: float, content: Vector4, center: bool = t
 static func _button(button: Button, active: bool) -> void:
     var inset := Vector4(5,2,5,2)
     button.add_theme_stylebox_override("normal",_skin("tab_selected",20,inset) if active else _material_surface("action","normal",inset))
-    button.add_theme_stylebox_override("hover",_skin("tab_hover",20,inset) if active else _material_surface("action","hover",inset))
-    button.add_theme_stylebox_override("pressed",_skin("tab_pressed",20,inset) if active else _material_surface("action","pressed",inset))
+    button.add_theme_stylebox_override("hover",_skin("tab_selected",20,inset,true,"hover") if active else _material_surface("action","hover",inset))
+    button.add_theme_stylebox_override("pressed",_skin("tab_selected",20,inset,true,"pressed") if active else _material_surface("action","pressed",inset))
     button.add_theme_stylebox_override("disabled",_material_surface("action","disabled",inset))
     button.add_theme_stylebox_override("focus",_skin("tab_focus",20,inset,false))
     # New selected material is dark antique metal, not previous bright gold fill.
@@ -188,8 +192,8 @@ static func apply_gear_slot(button: Button, selected: bool, equipped: bool, lock
     # One ornate selected slot; other slots use the source-painted jade plane.
     # Locked/empty/enhancement text remains native and is not replaced by color.
     button.add_theme_stylebox_override("normal",_skin("slot_selected",22,inset) if selected else _material_surface(role,"normal",inset))
-    button.add_theme_stylebox_override("hover",_skin("slot_selected",22,inset) if selected else _material_surface(role,"hover",inset))
-    button.add_theme_stylebox_override("pressed",_skin("slot_selected",22,inset) if selected else _material_surface(role,"pressed",inset))
+    button.add_theme_stylebox_override("hover",_skin("slot_selected",22,inset,true,"hover") if selected else _material_surface(role,"hover",inset))
+    button.add_theme_stylebox_override("pressed",_skin("slot_selected",22,inset,true,"pressed") if selected else _material_surface(role,"pressed",inset))
     button.add_theme_stylebox_override("focus",_skin("slot_selected",22,inset,false))
     button.custom_minimum_size.y = 68.0
     button.add_theme_constant_override("icon_max_width",38)
