@@ -28,3 +28,4 @@ Bổ sung nhận diện yêu cầu nội tại và đối kháng. Đưa tài li�
 - [Độc Tu](doc.md)
 - [Phù Tu](phu.md)
 - [Chú Tu](chu.md)
+- [Trận Tu](tran.md)
