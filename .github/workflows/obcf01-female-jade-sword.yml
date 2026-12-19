@@ -1,0 +1,42 @@
+name: OBCF01 | Original female jade sword cultivator
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'tools/game-production/character-studio/obcf01_female.py'
+      - '.github/workflows/obcf01-female-jade-sword.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  author:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - uses: actions/download-artifact@v4
+        with:
+          name: bpcf01-female_costume-e5ed817c30e99e701082812a4d5960d6b09ecc83
+          path: source
+          run-id: 50521551577
+          github-token: ${{ github.token }}
+      - name: Install Blender toolchain
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender python3-numpy python3-pil
+      - name: Author jade sword cultivator from exact source
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          blender --background --factory-startup --python-exit-code 1 --python tools/game-production/character-studio/obcf01_female.py -- source/original.glb output 2>&1 | tee output/blender.log
+          test -s output/OBCF01_Female_JadeSword.blend
+          test "$(find output -name '*.png' | wc -l)" -eq 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: obcf01-female-jade-sword-${{ github.sha }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: warn
