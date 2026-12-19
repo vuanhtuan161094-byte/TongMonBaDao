@@ -50,11 +50,21 @@ glb = out / "import.glb"
 glb.write_bytes(data)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(glb))
-meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+# Bone custom-shape helper is not character geometry (observed Icosphere in VRM audit).
+helpers = {pb.custom_shape for arm in bpy.context.scene.objects if arm.type == "ARMATURE" for pb in arm.pose.bones if pb.custom_shape}
+meshes = [o for o in bpy.context.scene.objects if o.type == "MESH" and o not in helpers and not o.hide_render and not (entry["format"]=="vrm" and o.name=="Icosphere" and len(o.data.vertices)==42)]
+for o in helpers:
+    o.hide_render = True
+for o in bpy.context.scene.objects:
+    if entry["format"]=="vrm" and o.type=="MESH" and o.name=="Icosphere" and len(o.data.vertices)==42:
+        o.hide_render=True
 assert meshes, "No imported meshes"
 bpy.context.view_layer.update()
 deps = bpy.context.evaluated_depsgraph_get()
-points = [o.evaluated_get(deps).matrix_world @ Vector(v) for o in meshes for v in o.evaluated_get(deps).bound_box]
+points = []
+for o in meshes:
+    ev=o.evaluated_get(deps)
+    points.extend(ev.matrix_world @ v.co for v in ev.data.vertices)
 assert all(math.isfinite(c) for v in points for c in v)
 lo = Vector([min(p[i] for p in points) for i in range(3)])
 hi = Vector([max(p[i] for p in points) for i in range(3)])
@@ -112,7 +122,7 @@ scene.view_settings.exposure = 0.0
 scene.world = bpy.data.worlds.new("BPCF neutral studio")
 scene.world.use_nodes = True
 scene.world.node_tree.nodes.get("Background").inputs[0].default_value = (0.72,0.78,0.86,1)
-scene.world.node_tree.nodes.get("Background").inputs[1].default_value = 0.45
+scene.world.node_tree.nodes.get("Background").inputs[1].default_value = 0.22
 camdata = bpy.data.cameras.new("BPCF audit camera")
 cam = bpy.data.objects.new("BPCF audit camera",camdata)
 scene.collection.objects.link(cam)
@@ -127,7 +137,7 @@ for name, xyz, strength, size, color in [
     ("Fill",(1.1,-0.5,0.7),220,1.5,(0.84,0.91,1.0)),
     ("Rim",(0.2,1.4,1.5),320,1.0,(1.0,0.98,0.94))]:
     ld=bpy.data.lights.new(name,"AREA")
-    ld.energy=strength*(h/1.75)**2
+    ld.energy=strength*0.20*(h/1.75)**2
     ld.shape="DISK"
     ld.size=size*h/1.75
     ld.color=color
@@ -139,7 +149,7 @@ for name, xyz, strength, size, color in [
 clay=bpy.data.materials.new("BPCF geometry inspection clay")
 clay.use_nodes=True
 bs=clay.node_tree.nodes.get("Principled BSDF")
-bs.inputs["Base Color"].default_value=(0.52,0.52,0.52,1)
+bs.inputs["Base Color"].default_value=(0.32,0.32,0.32,1)
 bs.inputs["Roughness"].default_value=0.82
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"editable_source.blend"))
@@ -148,8 +158,26 @@ bpy.ops.wm.save_as_mainfile(filepath=str(out/"editable_source.blend"))
 views = [("az000",0),("az090",90),("az180",180),("az270",270)]
 if entry["role"]=="STATIC_COSTUME_REFERENCE":
     views=[("az000",0),("az045",45)]
+front_offset=180 if entry["format"]=="vrm" else 0
+receipt["review_revision"]="R4 exposure and camera correction"
+receipt["front_offset_degrees"]=front_offset
+receipt["excluded_helpers"]=[o.name for o in bpy.context.scene.objects if o.type=="MESH" and o not in meshes]
+face_obj=next((o for o in meshes if o.name=="Face"),None)
+face_points=[]
+if face_obj:
+    ev=face_obj.evaluated_get(deps)
+    face_points=[ev.matrix_world @ v.co for v in ev.data.vertices]
+def fit_camera(points,margin=1.15):
+    # fit actual projected vertices with correct camera aspect in portrait or square.
+    q=cam.rotation_euler.to_matrix();right=q@Vector((1,0,0));up=q@Vector((0,1,0))
+    xs=[v.dot(right) for v in points];ys=[v.dot(up) for v in points]
+    dx=(min(xs)+max(xs))/2-cam.location.dot(right)
+    dy=(min(ys)+max(ys))/2-cam.location.dot(up)
+    cam.location+=right*dx+up*dy
+    aspect=scene.render.resolution_x/scene.render.resolution_y
+    camdata.ortho_scale=margin*max((max(xs)-min(xs))/min(1,aspect),(max(ys)-min(ys))*max(1,aspect))
 for label, angle in views:
-    a=math.radians(angle)
+    a=math.radians(angle+front_offset)
     rot=lambda v:Vector((math.cos(a)*v.x-math.sin(a)*v.y,math.sin(a)*v.x+math.cos(a)*v.y,v.z))
     for lamp, offset in lights:
         lamp.location=center+rot(offset)*h
@@ -164,13 +192,17 @@ for label, angle in views:
         if framing=="body":
             scene.render.resolution_x=512
             scene.render.resolution_y=768
-            camdata.ortho_scale=max(h*1.16,max(hi.x-lo.x,hi.y-lo.y)*1.55)
+            fit_camera(points)
         else:
             scene.render.resolution_x=512
             scene.render.resolution_y=512
-            camdata.ortho_scale=h*.34
+            if face_points:
+                fit_camera(face_points,1.65)
+            else:
+                camdata.ortho_scale=h*.30
         for mode in ("material","clay"):
             bpy.context.view_layer.material_override=clay if mode=="clay" else None
+            scene.view_settings.view_transform="Standard" if mode=="material" and entry["format"]=="vrm" else "AgX"
             name=f"{label}_{framing}_{mode}.png"
             scene.render.filepath=str(out/name)
             bpy.ops.render.render(write_still=True)
@@ -181,11 +213,12 @@ for label, angle in views:
 bpy.context.view_layer.material_override=None
 # map-angle sample, same orthographic elevation as TMB environment (visual only).
 target=center.copy()
-az=math.radians(45); el=math.radians(31.3)
+az=math.radians(45+front_offset); el=math.radians(31.3)
+scene.view_settings.view_transform="Standard" if entry["format"]=="vrm" else "AgX"
 cam.location=target+Vector((math.sin(az)*math.cos(el),-math.cos(az)*math.cos(el),math.sin(el)))*h*3
 point(cam,target)
 scene.render.resolution_x=512; scene.render.resolution_y=768
-camdata.ortho_scale=max(h*1.20,max(hi.x-lo.x,hi.y-lo.y)*1.55)
+fit_camera(points)
 scene.render.filepath=str(out/"game_angle_material.png")
 bpy.ops.render.render(write_still=True)
 f=out/"game_angle_material.png"
