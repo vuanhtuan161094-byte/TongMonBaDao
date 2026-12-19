@@ -1394,7 +1394,7 @@
     },
     "visual_sync": {
       "version": 1,
-      "review_pin": "c1ba2b06e4d449fe84f01095aaf8da2ea96f7d07",
+      "review_pin": "76a61cac5f7a5cde0e53645c3178580cfcf5b23f",
       "required_lanes": [
         "map",
         "character",
@@ -1422,8 +1422,8 @@
             "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
             "docs/operations/luna/checkpoint/pve.md"
           ],
-          "proof": "CI588 76c50226 artifact17290008752 SHA256 b1fee4ec4ad572db161881bfca1bfaa51cd5b5ccfbe031d35471aa35becc04a4 CRC PASS, six R01 V4 1280x720 images, receipt NATIVE_CAPTURE_ONLY_VISUAL_PENDING. Latest c1ba2b06 run50443198781 smoke PASS, native in progress, no artifact at review.",
-          "blocker": "CI588 ground and composition visual REWORK; current GroundMaterialWorld candidate pending exact native evidence and owner approval. No promotion to canonical renderer."
+          "proof": "CI589 c1ba2b06 run50443198781 artifact17291921006 SHA256 caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b CRC PASS, six native 1280x720 PNGs, all before images byte-identical to CI588 pilot. Four PXT08 pages; 144/144 drawn regions, 4463ms bake, 22 drawn IDs unchanged. VISUAL REWORK.",
+          "blocker": "Composition/road hierarchy and soft ground unresolved; owner approval of exact candidate and production cache/renderer allowlist required. Canonical e9c8edb unchanged."
         },
         {
           "id": "character",
@@ -1513,7 +1513,7 @@
             "godot/tests/presentation/onegame_pve_movie_capture.gd",
             "docs/operations/luna/checkpoint/uiux.md"
           ],
-          "proof": "GS01 3875b6e0 artifact17291100432 ZIP SHA/CRC PASS, 18 native 1280x720 frames, paid receipt pve:thanh_truc_lam:c01:31012026:0:0:slot:C01:S07:g1. Frame12 shows three visible receipt rows, lower-left outside minimap and bottom buttons; generic cargo icon repeats, long equipment name clipped; native gameplay old map.",
+          "proof": "GS01 3875b6e0 artifact17291100432 ZIP SHA/CRC PASS, 18 native 1280x720 frames, paid receipt pve:thanh_truc_lam:c01:31012026:0:0:slot:C01:S07:g1. Frame12 shows three visible receipt rows, lower-left outside minimap and bottom buttons; generic cargo icon repeats, long equipment name clipped; native gameplay old map. CI589 independently observed same receipt and 18 GS01 frames, still separate canonical legacy PvE.",
           "blocker": "Keep functional evidence; visual REWORK for item-specific icons and full name readability, then review on authorized integrated map. No GS02 rollout."
         },
         {
@@ -1547,8 +1547,8 @@
             "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md",
             "docs/operations/luna/checkpoint/art.md"
           ],
-          "proof": "CI588 isolated pilot actual 11 pages/50 regions, 22 listed drawn IDs (incl ground/decal/prop), same canonical renderer; latest PXT08 isolated materials new candidate only. GS01 SVG committed; actual full capture consumer manifest still absent.",
-          "blocker": "Exact approved integrated texture/renderer consumption and provenance before promotion."
+          "proof": "CI589 exact four PXT08 source hashes verified by native receipt, 144/144 regional rasters, 11 pages/50 registered regions, 22 unique drawn IDs, no new props. Full-review resident cache, no production LRU, fringe legacy. Integrated consumed-art manifest still missing.",
+          "blocker": "Production residency/bake lifecycle and Web target evidence; exact consumed approved art and provenance required."
         },
         {
           "id": "runtime",
@@ -1563,8 +1563,8 @@
             "godot/src/presentation/p3_2_landscape_sect.gd",
             "godot/src/presentation/p3/sect_isometric_world_v1.gd"
           ],
-          "proof": "Existing run50440631151 smoke+native SUCCESS, exact source3875b6e0, artifact17291100432; 18 GS01 frames. CI588 map separately native; current c1ba2b06 run50443198781 in progress/no artifact. No shared V4+GS01 approved runtime proof.",
-          "blocker": "Do not conflate isolated native map and live old-map captures. Need owner-approved target and integrated native evidence."
+          "proof": "CI589 smoke+native SUCCESS, isolated V4 material pilot separate from live legacy PvE in same artifact. GS01 18 real frames, 161 unique hits, no forced damage/gates; AS48 draws only exact recorded family. Web skipped.",
+          "blocker": "No V4+GS01 shared approved capture; no production cache or Web acceptance."
         }
       ],
       "tracked_blobs": {
@@ -1581,7 +1581,7 @@
         "godot/tests/presentation/onegame_pve_movie_capture.gd": "7f28a3ace99f39ac275863f60aa4f166e5d7a745",
         "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "e8ced073ead6832796c7bdcd0789b8aacad2be4e",
         "docs/operations/luna/checkpoint/art.md": "5c60431178e4cb5b83a063cd7c90fc1e663b3a8e",
-        "docs/operations/luna/checkpoint/pve.md": "470b62848806c525ca75e82fc864b85500f76ffb",
+        "docs/operations/luna/checkpoint/pve.md": "5cd0f1e5b1777c44754e839fd5f95f030d9c3430",
         "docs/operations/luna/checkpoint/uiux.md": "e2b78079572fdf65bf823659cb68ad7fa05e78c6",
         "docs/operations/luna/checkpoint/vfx.md": "6561e219f77824b0553fef73181caf480cec4ebc",
         "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg": "08d10bb1a79ce91bed2a4482f2d940df301ecd03",
@@ -1608,7 +1608,7 @@
       "policy": "Cross-system production/acceptance fails closed for missing/changed pins, candidate/fallback/open/functional-only lanes, unknown or unaccepted baseline. Reference or isolated candidate inspection only within separate authorized scope. Never infer permission from HEAD/CI. Update existing index after verified exact consumer/artifact/owner evidence. One director + one specialist unchanged; connector-only same gate.",
       "latest_review": {
         "date": "2026-12-19",
-        "source_pin": "c1ba2b06e4d449fe84f01095aaf8da2ea96f7d07",
+        "source_pin": "76a61cac5f7a5cde0e53645c3178580cfcf5b23f",
         "previous_gate": "BLOCKED: three changed map pins, all ten lanes unresolved, legacy capture and missing owner/consumer manifest",
         "map_reference": {
           "sha": "76c50226c456c900be67a5a3f958b3c2500ed820",
@@ -1620,9 +1620,15 @@
         "map_candidate": {
           "sha": "c1ba2b06e4d449fe84f01095aaf8da2ea96f7d07",
           "run": 50443198781,
-          "status": "NATIVE_PENDING_AT_REVIEW"
+          "artifact": 17291921006,
+          "sha256": "caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b",
+          "status": "ISOLATED_NATIVE_PASS_VISUAL_REWORK",
+          "native_regions": 144,
+          "bake_ms": 4463,
+          "production_lru": false,
+          "baseline_byte_identical": true
         },
-        "disposition": "Reconciled exact three changed metadata/pilot paths. Existing canonical renderer unchanged. Preserve all stages and HOLDs, no gameplay, art or workflow changes. No extra CI. Do not auto-promote candidate."
+        "disposition": "CI589 six images reviewed. Gate BLOCKED; no auto promotion. Canonical renderer unchanged, preserve existing owner and gameplay locks. Existing registry only, no extra CI."
       }
     }
   },
