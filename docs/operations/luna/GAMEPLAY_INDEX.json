@@ -1404,7 +1404,7 @@
     },
     "visual_sync": {
       "version": 1,
-      "review_pin": "0c541efafe7ff1843e8713bd210d15fbcf8e8705",
+      "review_pin": "d897cb6cded652981801fb87dfc89c2157f322f9",
       "required_lanes": [
         "map",
         "character",
@@ -1446,7 +1446,7 @@
             "godot/art/pve_direct_map/atlas/R06_six_ground.webp",
             "godot/art/pve_direct_map/atlas/R06_six_map.json"
           ],
-          "proof": "CI589 c1ba2b06 run50443198781 artifact17291921006 SHA256 caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b CRC PASS, six native 1280x720 PNGs, all before images byte-identical to CI588 pilot. Four PXT08 pages; 144/144 drawn regions, 4463ms bake, 22 drawn IDs unchanged. VISUAL REWORK. Director selects this exact baseline as pragmatic delivery target, not owner visual acceptance or production activation.; 6f453de7 exact R05/R06 binaries and 0c541efa delivery source, run50459674698 smoke PASS only.",
+          "proof": "CI589 c1ba2b06 run50443198781 artifact17291921006 SHA256 caffe0cfb2eb895e83225e90f6ab6895b2a8e492ad59e1c83bdd7312ac60063b CRC PASS, six native 1280x720 PNGs, all before images byte-identical to CI588 pilot. Four PXT08 pages; 144/144 drawn regions, 4463ms bake, 22 drawn IDs unchanged. VISUAL REWORK. Director selects this exact baseline as pragmatic delivery target, not owner visual acceptance or production activation.; 6f453de7 exact R05/R06 binaries and 0c541efa delivery source, run50459674698 smoke PASS only.; first native capture parser FAIL; d897cb6c explicit bool fix, replacement native pending.",
           "blocker": "Exact native six-map artifact, persistent R01 pack, owner and Web acceptance pending. No R4+ activation."
         },
         {
@@ -1585,7 +1585,7 @@
             "godot/art/pve_direct_map/atlas/R06_six_ground.webp",
             "godot/art/pve_direct_map/atlas/R06_six_map.json"
           ],
-          "proof": "CI589 exact four PXT08 source hashes verified by native receipt, 144/144 regional rasters, 11 pages/50 registered regions, 22 unique drawn IDs, no new props. Full-review resident cache, no production LRU, fringe legacy. Integrated consumed-art manifest still missing.",
+          "proof": "CI589 exact four PXT08 source hashes verified by native receipt, 144/144 regional rasters, 11 pages/50 registered regions, 22 unique drawn IDs, no new props. Full-review resident cache, no production LRU, fringe legacy. Integrated consumed-art manifest still missing.; first native capture parser FAIL; d897cb6c explicit bool fix, replacement native pending.",
           "blocker": "Native consumption and R01 persistent verified pack/Web evidence pending; exact source atlas pixels verified."
         },
         {
@@ -1605,7 +1605,7 @@
             "godot/src/presentation/p3/pve_sect_world_view_v1.gd",
             "godot/tests/presentation/pve_realm_landscape_batch_capture.gd"
           ],
-          "proof": "CI589 smoke+native SUCCESS, isolated V4 material pilot separate from live legacy PvE in same artifact. GS01 18 real frames, 161 unique hits, no forced damage/gates; AS48 draws only exact recorded family. Web skipped.",
+          "proof": "CI589 smoke+native SUCCESS, isolated V4 material pilot separate from live legacy PvE in same artifact. GS01 18 real frames, 161 unique hits, no forced damage/gates; AS48 draws only exact recorded family. Web skipped.; first native capture parser FAIL; d897cb6c explicit bool fix, replacement native pending.",
           "blocker": "Run50459674698 native pending, pack generated in runner only, Web and owner open."
         }
       ],
@@ -1623,7 +1623,7 @@
         "godot/tests/presentation/onegame_pve_movie_capture.gd": "286a01acebfe29e2c9a3e002d9183605d67b1cda",
         "godot/art/pve_direct_map/GOLDEN_MAP_ART_DIRECTION.md": "ed57f7226237d64931d422d1fdeab52c19b2f7af",
         "docs/operations/luna/checkpoint/art.md": "5c60431178e4cb5b83a063cd7c90fc1e663b3a8e",
-        "docs/operations/luna/checkpoint/pve.md": "c825ed247883022fb18529d80efe583ebce3c73e",
+        "docs/operations/luna/checkpoint/pve.md": "84cf3aaf1c2710204602a45e0fa702adcd3ba73f",
         "docs/operations/luna/checkpoint/uiux.md": "e2b78079572fdf65bf823659cb68ad7fa05e78c6",
         "docs/operations/luna/checkpoint/vfx.md": "6561e219f77824b0553fef73181caf480cec4ebc",
         "godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg": "08d10bb1a79ce91bed2a4482f2d940df301ecd03",
@@ -1631,7 +1631,7 @@
         "godot/src/presentation/p3/r01_v4_delivery_world.gd": "a0512c7694f207447064800c4f4b5246cea95f92",
         "godot/src/presentation/p3/pve_six_map_batch_world.gd": "54ab0b75a4f15fa468cc006c3590d66ef0289dda",
         "godot/src/presentation/p3/pve_sect_world_view_v1.gd": "9f0a2fba6dd43a0f1d889e36c5a88e6ae856d337",
-        "godot/tests/presentation/pve_realm_landscape_batch_capture.gd": "2161251cb8c0253ff55ef65b369ddc74cf0b3870",
+        "godot/tests/presentation/pve_realm_landscape_batch_capture.gd": "9d045825dfb52ff1f6521a561850c68497dcf98e",
         "godot/art/pve_direct_map/atlas/R05_R05-H01_RGBA.webp": "dcdbdf268aef027d774d76571d380c06547b71f8",
         "godot/art/pve_direct_map/atlas/R05_VOL-P01_RGBA.webp": "0a014067f3994a3d5a11cf3bd41ba864b82b9917",
         "godot/art/pve_direct_map/atlas/R05_VOL-W01_RGBA.webp": "ebe75b5f02f0f31f4b9e0e37710e979e808eb948",
