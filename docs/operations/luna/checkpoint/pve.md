@@ -85,3 +85,6 @@ fixed explicit type, shield eligibility and actual wolf-family ally policy, pres
 
 
 **R01 V4 TERRAIN MATERIAL & LANDSCAPE COMPOSITION — CANDIDATE (19/12/2026)** — CI584 15f6e490 actual six native images reviewed, visual REWORK. 2df51078 inherited; no CI on that test-only path. Existing isolated pilot layers canonical G01/G02/G03/G04/G06/G07 onto immutable Batch01 continuous page using ten precincts and route/edge masks, adds 13 optional existing-asset infill sites under current clearance guards; actual material consumption, placements and visual result pending native capture. Existing Handbook updated; one existing tagged CI capture, no workflow edit, no gameplay/Save/Combat/other realms/main merge. R01 VISUAL OPEN.
+
+
+**R01 JX1-INSPIRED REGION GROUND — CANDIDATE (19/12/2026)** — CI585 a9e88872, run 50430060656/artifact 17285958183, 41 placements, native visual REWORK. Source study and constraints in current Golden Map Handbook. Isolated JxGroundWorld uses original periodic base G02, ordered atlas cover meshes, eight authored woodland belts, 12 explicit original decal candidates. Same CI585 props/shadows; before now CI585 material baseline, pilot JX-inspired ground. One existing tagged capture, native/visual acceptance pending, no production renderer, gameplay/Save or other realm changes. No copied JX assets/code, ImageGen, rollout or main merge.

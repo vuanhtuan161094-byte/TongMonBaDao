@@ -183,6 +183,108 @@ class PilotWorld extends SectIsometricWorldV1:
         print("R01_V4_PLACEMENT_COUNT ",result.size())
         return result
 
+# Original implementation inspired by the documented JX1 separation of
+# base ground tiles, ordered ground covers and elevated world objects.
+# No external code, sprites or binary format are imported.
+class JxGroundWorld extends PilotWorld:
+    # Authored connected woodland belts in existing visual world coordinates.
+    # [ax,ay,bx,by,radius_a,radius_b] ; no navigation/obstacle changes.
+    const WOODLAND_BELTS := [
+        [7,10,44,13,7,11],[29,34,51,48,8,12],
+        [112,9,132,15,10,6],[147,41,159,51,10,8],
+        [5,142,22,158,8,12],[108,98,125,108,8,10],
+        [143,140,183,152,10,7],[55,85,68,91,6,9]
+    ]
+    # Low, independent atlas covers, placed like map-editor stamps rather
+    # than random scatter. [id, cell_x, cell_y, width, opacity].
+    const GROUND_STAMPS := [
+        ["D02",34,40,105,0.64],["D03",38,45,94,0.70],
+        ["D04",45,47,72,0.62],["D01",48,41,86,0.62],
+        ["D03",13,13,96,0.65],["D02",42,14,106,0.62],
+        ["D04",119,12,91,0.64],["D03",155,47,92,0.67],
+        ["D02",13,151,110,0.66],["D01",120,105,83,0.62],
+        ["D03",150,143,100,0.68],["D04",177,150,83,0.62]
+    ]
+
+    func _prepare_pve_open_field_ground_art() -> void:
+        super._prepare_pve_open_field_ground_art()
+        if not pilot_ready:
+            return
+        # Repeating source tile rather than a stretched 3072px whole-world page.
+        # Base and all covers resolve to the exact canonical ground atlas.
+        pve_open_field_ground_texture=pve_world_atlas_pages["ground"]
+        pve_realm_art_profile["ground"]="G02"
+        pve_realm_art_profile["fringe"]="G02"
+        pve_realm_art_profile["ground_layers"]=["G04","G01","G05","G06","G03","G07"]
+
+    func _pve_material_uvs(id: String, cell: Vector2i) -> PackedVector2Array:
+        if not pilot_ready or id!="G02":
+            return super._pve_material_uvs(id,cell)
+        # One 512px original material across 16 cells, consistent phase on
+        # every region boundary. Existing per-chunk mesh cache is preserved.
+        var period:=16
+        var uv0:=Vector2(posmod(cell.x,period),posmod(cell.y,period))/float(period)
+        var step:=1.0/float(period)
+        return PackedVector2Array([uv0,uv0+Vector2(step,0),uv0+Vector2(step,step),uv0+Vector2(0,step)])
+
+    func _pve_atlas_ground_weights(point: Vector2) -> PackedFloat32Array:
+        if not pilot_ready:
+            return super._pve_atlas_ground_weights(point)
+        var key:=Vector2i(roundi(point.x*2.0),roundi(point.y*2.0))
+        if pve_world_atlas_mask_cache.has(key):
+            return pve_world_atlas_mask_cache[key]
+        # Authored belt envelopes, not an evenly scattered field of ellipses.
+        var woodland:=0.0
+        var irregular:=0.22*sin(point.x*0.23+point.y*0.17)+0.13*cos(point.y*0.28-point.x*0.16)
+        for raw in WOODLAND_BELTS:
+            var a:=Vector2(raw[0],raw[1])
+            var b:=Vector2(raw[2],raw[3])
+            var ab:=b-a
+            var t:=clampf((point-a).dot(ab)/maxf(ab.length_squared(),1.0),0.0,1.0)
+            var width:=lerpf(float(raw[4]),float(raw[5]),t)
+            var relative:=point.distance_to(a+ab*t)/width
+            woodland=maxf(woodland,1.0-smoothstep(0.48,1.18,relative+irregular))
+        var d:=_pve_visual_trail_distance(point)
+        var width:=2.1+0.48*sin(point.x*0.14+point.y*0.10)+0.25*cos(point.y*0.21-point.x*0.12)
+        var route:=1.0-smoothstep(width*0.58,width+0.48,d+irregular*0.42)
+        var shoulder: float=(1.0-smoothstep(width*0.83,width+2.0,d+irregular))*(1.0-route)
+        var clearance:=smoothstep(8.0,15.0,_pve_visual_camp_distance(point))*smoothstep(2.6,5.7,d)
+        var edge:=minf(minf(point.x+0.5,191.5-point.x),minf(point.y+0.5,191.5-point.y))
+        var interior:=smoothstep(0.0,5.0,edge)
+        var broad:=0.5+0.5*sin(point.x*0.049+1.5*sin(point.y*0.061))
+        var court:=0.0
+        for pavilion: Vector2 in [Vector2(111,69),Vector2(148,153)]:
+            var p:=point-pavilion
+            court=maxf(court,1.0-smoothstep(2.2,4.5,maxf(absf(p.x),absf(p.y))))
+        var weights:=PackedFloat32Array([
+            woodland*clearance*interior*0.79,
+            route*interior*0.92,
+            (1.0-woodland)*clearance*interior*smoothstep(0.32,0.83,broad)*0.51,
+            shoulder*interior*0.74,
+            court*interior*0.84,
+            woodland*(1.0-woodland)*clearance*interior*0.38
+        ])
+        pve_world_atlas_mask_cache[key]=weights
+        return weights
+
+    func _draw_v4_material_precincts() -> void:
+        # Ordered ground-only covers first, then selected original alpha
+        # sprites. All remain below the inherited cast/contact/actor passes.
+        super._draw_v4_material_precincts()
+        for raw in GROUND_STAMPS:
+            var id:=str(raw[0])
+            var cell:=Vector2(float(raw[1]),float(raw[2]))
+            if _pve_visual_trail_distance(cell)<3.0 or _pve_visual_camp_distance(cell)<8.0:
+                continue
+            var at:=project(cell)
+            if not _visible_world(at) or not pve_world_atlas_textures.has(id):
+                continue
+            var tex: Texture2D=pve_world_atlas_textures[id]
+            var extent:=tex.get_size()*(float(raw[3])/maxf(1.0,tex.get_width()))
+            draw_texture_rect(tex,Rect2(at-extent*0.5,extent),false,Color(1,1,1,float(raw[4])))
+            pve_world_atlas_used[id]=true
+
+
 func _init() -> void:
     call_deferred("_run")
 
@@ -238,13 +340,10 @@ func _run() -> void:
         vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
         root.add_child(vp)
         var world: SectIsometricWorldV1
-        if mode=="pilot":
-            var pilot:=PilotWorld.new()
-            pilot.manifest=manifest
-            pilot.textures=textures
-            world=pilot
-        else:
-            world=SectIsometricWorldV1.new()
+        var pilot: PilotWorld=JxGroundWorld.new() if mode=="pilot" else PilotWorld.new()
+        pilot.manifest=manifest
+        pilot.textures=textures
+        world=pilot
         world.configure_pve_landscape(1)
         vp.add_child(world)
         world.set_process(false)
@@ -265,17 +364,18 @@ func _run() -> void:
                 quit(1)
                 return
         var receipt:=world.pve_world_atlas_receipt()
-        if mode=="pilot":
-            receipt["ground_derivative"]="V4_continuous_batch01_plus_original_atlas_precincts"
-            receipt["material_layers"]=["G04","G01","G02","G06","G03","G07"]
-            receipt["shadow_method"]="shorter_weighted_projected_alpha_and_root_contact"
-            receipt["composition_revision"]="CI584_regroup_plus_terrain_precincts_candidate"
-            receipt["depth_method"]="canonical_foot_sort"
+        receipt["ground_derivative"]="original_periodic_ground_nodes_and_ordered_covers" if mode=="pilot" else "V4_continuous_batch01_plus_original_atlas_precincts"
+        receipt["material_layers"]=["G04","G01","G05","G06","G03","G07"] if mode=="pilot" else ["G04","G01","G02","G06","G03","G07"]
+        receipt["shadow_method"]="shorter_weighted_projected_alpha_and_root_contact"
+        receipt["composition_revision"]="JX_inspired_ground_only_candidate" if mode=="pilot" else "CI585_material_baseline"
+        receipt["depth_method"]="canonical_foot_sort"
         var drawn: Array=receipt["drawn_ids"]
-        if mode=="pilot" and (not drawn.has("V4_GROUND") or not drawn.has("BT02") or not drawn.has("RK01")):
-            push_error("Actual V4 texture consumption missing")
-            quit(1)
-            return
+        var expected: Array=["G02","G01","G04","BT02","RK01"] if mode=="pilot" else ["V4_GROUND","BT02","RK01"]
+        for id in expected:
+            if not drawn.has(id):
+                push_error("Actual ground source consumption missing: "+str(id))
+                quit(1)
+                return
         receipts[mode]=receipt
         vp.queue_free()
         await process_frame
