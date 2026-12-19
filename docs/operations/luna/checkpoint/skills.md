@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §16 F01 Khai Giáp Phá Giới candidate OPEN:** preserve R8 shared shred/Phá Thế/STUN100 and BC01, proposed final shield-only pressure, once-per-victim/root RNG (recalibration OPEN), Dẫn Kiếm after actual P04 supplemental contact, Hồi Thủy combined outgoing Phân Lưu and dedup return 60/40 candidate. PvE-first mob/pack/Boss/six review and moving concept preview, no runtime or final numbers. E/P04/F07/P12/P07 untouched; companion ballots OPEN. No gameplay/Save/CI/main, fee PARKED.
+
 **SSC07 §15 P12 A OWNER_SELECTED concept — Thiên Kiếm Du Hành.** One primary sword, T through-target and harmless recall, S retained endpoint and lawful reduced line secondary. Exact budgets/timing/geometry/P14/F29 and dependent rights OPEN. Owner explicitly requires PvE-first skill review: solo/open-world, six-disciple auto parties, mobs/pack/Boss, real AI/uptime/visual readability; no MOBA/PvP micro copied. E/P04/F07/P07 preserved. Next recommended F01 with Dẫn Kiếm/Hồi Thủy review. No gameplay/Save/CI/main; fee PARKED.
 
 **SSC07 §14 P12 creativity review OPEN:** A Thiên Kiếm Du Hành (actual through-target endpoint, S persistent sword and reduced lawful line secondary), B Lăng Không Ngự Trảm (harmless flank positioning then local arc), C retain §13. Actual source/leash/readiness, P14/F29 and F07 overlap remain OPEN; E/P04/F07/P07 preserved. Current cross-game references + illustrative geometry, no runtime, numeric lock, code/Save/CI/main. Next owner visual concept vote.
