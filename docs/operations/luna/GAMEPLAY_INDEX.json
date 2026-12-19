@@ -343,7 +343,28 @@
         "docs/TECHNIQUE_V2_SPEC.md",
         "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
-        "docs/operations/luna/checkpoint/skills.md"
+        "docs/operations/luna/checkpoint/skills.md",
+        "docs/design/TMB_C06_COMBAT_FOUNDATION_CONVERSION.md",
+        "docs/design/TMB_COMBAT_DRIVEN_SKILL_DEVELOPMENT_CSD01.md",
+        "docs/design/TMB_COMBAT_FOUNDATION_DESIGN_CF02.md",
+        "docs/design/TMB_COMBAT_FOUNDATION_REVIEW_CF01.md",
+        "docs/design/TMB_SWORD_V4_MASTERY_PROGRESSION_CSD02.md",
+        "docs/design/TMB_SWORD_V4_PROGRESSION_COMBAT_CSD03.md",
+        "docs/design/TMB_TOTAL_ACTION_SPATIAL_COMBAT_RESEARCH_C02.md",
+        "docs/design/TMB_TOTAL_AUTONOMOUS_COMBAT_INTELLIGENCE_C04.md",
+        "docs/design/TMB_TOTAL_COMBAT_RESEARCH_C01.md",
+        "docs/design/TMB_TOTAL_DAMAGE_DEFENSE_EFFECT_RESEARCH_C03.md",
+        "docs/design/TMB_TOTAL_SOVEREIGN_COMBAT_EXPERIENCE_C05.md",
+        "docs/design/skill_studio/research/SKILL_KNOWLEDGE_MASTER_INDEX_R19.md",
+        "docs/design/skill_studio/research/TOTAL_SKILL_KNOWLEDGE_AUDIT_R19.md",
+        "docs/design/skill_studio/research/SWORD_LEARNING_MASTERY_SPECIALIZATION_CONTRACT.md",
+        "docs/design/skill_studio/research/SWORD_SKILL_REVIEW_STANDARD_FORM.md",
+        "docs/design/skill_studio/research/tss/README.md",
+        "docs/design/skill_studio/research/tss/review/348.csv",
+        "docs/design/skill_studio/research/tss/myth/README.md",
+        "docs/design/skill_studio/research/tss/practical/README.md",
+        "docs/design/skill_studio/research/tss/refine/README.md",
+        "docs/design/skill_studio/research/tss/rebuild/README.md"
       ],
       "depends": [
         "disciples",
@@ -373,7 +394,28 @@
         "godot/data/combat/"
       ],
       "documents": [
-        "docs/decisions/README.md"
+        "docs/decisions/README.md",
+        "docs/design/TMB_C06_COMBAT_FOUNDATION_CONVERSION.md",
+        "docs/design/TMB_COMBAT_DRIVEN_SKILL_DEVELOPMENT_CSD01.md",
+        "docs/design/TMB_COMBAT_FOUNDATION_DESIGN_CF02.md",
+        "docs/design/TMB_COMBAT_FOUNDATION_REVIEW_CF01.md",
+        "docs/design/TMB_SWORD_V4_MASTERY_PROGRESSION_CSD02.md",
+        "docs/design/TMB_SWORD_V4_PROGRESSION_COMBAT_CSD03.md",
+        "docs/design/TMB_TOTAL_ACTION_SPATIAL_COMBAT_RESEARCH_C02.md",
+        "docs/design/TMB_TOTAL_AUTONOMOUS_COMBAT_INTELLIGENCE_C04.md",
+        "docs/design/TMB_TOTAL_COMBAT_RESEARCH_C01.md",
+        "docs/design/TMB_TOTAL_DAMAGE_DEFENSE_EFFECT_RESEARCH_C03.md",
+        "docs/design/TMB_TOTAL_SOVEREIGN_COMBAT_EXPERIENCE_C05.md",
+        "docs/design/skill_studio/research/SKILL_KNOWLEDGE_MASTER_INDEX_R19.md",
+        "docs/design/skill_studio/research/TOTAL_SKILL_KNOWLEDGE_AUDIT_R19.md",
+        "docs/design/skill_studio/research/SWORD_LEARNING_MASTERY_SPECIALIZATION_CONTRACT.md",
+        "docs/design/skill_studio/research/SWORD_SKILL_REVIEW_STANDARD_FORM.md",
+        "docs/design/skill_studio/research/tss/README.md",
+        "docs/design/skill_studio/research/tss/review/348.csv",
+        "docs/design/skill_studio/research/tss/myth/README.md",
+        "docs/design/skill_studio/research/tss/practical/README.md",
+        "docs/design/skill_studio/research/tss/refine/README.md",
+        "docs/design/skill_studio/research/tss/rebuild/README.md"
       ],
       "depends": [
         "disciples",
@@ -945,6 +987,31 @@
           "skill discovery engine"
         ],
         "priority": 80
+      },
+      {
+        "domain": "skills",
+        "skill": "tmb-gameplay-closure",
+        "terms": [
+          "noi tai",
+          "thiet ke ky nang",
+          "thiet ke skill",
+          "skill design",
+          "passive skill",
+          "348 ky nang",
+          "chuyen tinh"
+        ],
+        "priority": 48
+      },
+      {
+        "domain": "combat",
+        "skill": "tmb-gameplay-closure",
+        "terms": [
+          "can bang combat",
+          "mo phong doi khang",
+          "cf02",
+          "combat balance"
+        ],
+        "priority": 47
       }
     ],
     "domain_defaults": {

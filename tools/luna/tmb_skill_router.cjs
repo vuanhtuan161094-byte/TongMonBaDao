@@ -30,7 +30,7 @@ function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
  const qmap={save:"Q01",economy:"Q02",pve:"Q03",sect_map:"Q04",uiux:"Q04",skills:"Q05",combat:"Q05",art:"Q06",vfx:"Q06"};
  const queue=qmap[domain];
  const candidates=lines.map((s,i)=>({s,i:i+1})).filter(({s,i})=>i<=6&&s.length||domain&&s.startsWith("| "+domain+" |")||queue&&new RegExp("^\\d+\\. \\*\\*"+queue+"\\b").test(s));
- const out={head,branch,canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],checkpoint_chars:checkpoint.length,detail_paths:index.checkpoint_sections?.[domain]||[],excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Open detail_paths and read omitted relevant ranges and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
+ const out={head,branch,canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],...(["skills","combat"].includes(domain)?{documents:route.documents}:{}),checkpoint_chars:checkpoint.length,detail_paths:index.checkpoint_sections?.[domain]||[],excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Open detail_paths and read omitted relevant ranges and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
  const size=()=>JSON.stringify(out).length;
  for(const {s,i} of candidates){
   const limit=i<=6?1000:2400;
@@ -45,7 +45,7 @@ function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
 }
 
 function selfTest(index,checkpoint,head,branch){
- const cases=[["Sản xuất VFX kiếm và atlas","vfx","tmb-vfx-art-director"],["tạo sprite quái","art","tmb-monster-art-production"],["sửa modal UI HUD","uiux","tmb-ui-playtest"],["render địa hình hang động","sect_map","game-production-toolchain"],["save reload crash","save","tmb-godot-evidence"],["tối ưu dự án harness","ci","tmb-luna-final"],["cân bằng kinh tế loot","economy","tmb-balance-lab"],["tạo character art sprite","art","tmb-asset-gate"],["auto hunt boss","pve","tmb-autoplay-ai"],["TOTAL PROJECT OPTIMIZATION & INTELLIGENT SKILL HARNESS INTEGRATION; VFX UI gameplay","ci","tmb-luna-final"],["Sản xuất VFX kiếm dùng harness","vfx","tmb-vfx-art-director"],["Tối ưu hóa dự án, VFX chỉ là nhóm năng lực trong registry","ci","tmb-luna-final"],["TOTAL INTELLIGENT HARNESS COMPLETION. discovery engine VFX UI animation","ci","tmb-luna-final"]];
+ const cases=[["thiết kế nội tại","skills","tmb-gameplay-closure"],["mô phỏng đối kháng","combat","tmb-gameplay-closure"],["Sản xuất VFX kiếm và atlas","vfx","tmb-vfx-art-director"],["tạo sprite quái","art","tmb-monster-art-production"],["sửa modal UI HUD","uiux","tmb-ui-playtest"],["render địa hình hang động","sect_map","game-production-toolchain"],["save reload crash","save","tmb-godot-evidence"],["tối ưu dự án harness","ci","tmb-luna-final"],["cân bằng kinh tế loot","economy","tmb-balance-lab"],["tạo character art sprite","art","tmb-asset-gate"],["auto hunt boss","pve","tmb-autoplay-ai"],["TOTAL PROJECT OPTIMIZATION & INTELLIGENT SKILL HARNESS INTEGRATION; VFX UI gameplay","ci","tmb-luna-final"],["Sản xuất VFX kiếm dùng harness","vfx","tmb-vfx-art-director"],["Tối ưu hóa dự án, VFX chỉ là nhóm năng lực trong registry","ci","tmb-luna-final"],["TOTAL INTELLIGENT HARNESS COMPLETION. discovery engine VFX UI animation","ci","tmb-luna-final"]];
  let checks=0;
  function check(ok,label){checks++;if(!ok)throw Error(label);}
  for(const [task,domain,skill] of cases){const r=routeTask(index,task);check(r.status==="routed"&&r.domain===domain&&r.skills.includes(`.agents/skills/${skill}/SKILL.md`)&&r.skills.length<=2,task);}
@@ -54,6 +54,11 @@ function selfTest(index,checkpoint,head,branch){
  check(routeTask(index,"","combat").domain==="combat","explicit");
  for(const domain of Object.keys(index.domains))check(routeTask(index,"",domain).skills.length<=2,"domain default "+domain);
  for(const domain of ["vfx","pve","uiux","save","economy","sect_map","ci"]){const route=routeTask(index,"",domain); const packet=recoveryPacket(index,checkpoint,route,head,branch);check(JSON.stringify(packet).length<=12000&&packet.head===head&&packet.excerpts.some(x=>x.excerpt.startsWith("| "+domain+" |"))&&packet.omitted,"recovery "+domain);}
+ for(const d of ["skills","combat"]){
+  const p=recoveryPacket(index,checkpoint,routeTask(index,"",d),head,branch);
+  for(const f of ["SKILL_KNOWLEDGE_MASTER_INDEX_R19.md","TMB_COMBAT_FOUNDATION_DESIGN_CF02.md","tss/rebuild/README.md"])
+   check(p.documents.some(x=>x.endsWith("/"+f)),d+" missing "+f);
+ }
  let rejected=false;try{recoveryPacket(index,checkpoint,routeTask(index,"vfx"),head,"main");}catch{rejected=true;}check(rejected,"wrong branch");
  rejected=false;try{recoveryPacket(index,"",routeTask(index,"vfx"),head,branch);}catch{rejected=true;}check(rejected,"missing markers");
  return {checks,cases:cases.length,checkpoint_chars:checkpoint.length,vfx_packet_chars:JSON.stringify(recoveryPacket(index,checkpoint,routeTask(index,"vfx kiếm"),head,branch)).length,pve_packet_chars:JSON.stringify(recoveryPacket(index,checkpoint,routeTask(index,"pve"),head,branch)).length};
