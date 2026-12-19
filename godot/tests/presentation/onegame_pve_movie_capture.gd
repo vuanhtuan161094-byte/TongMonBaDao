@@ -409,7 +409,11 @@ func _run() -> void:
             file_atlas.store_string(JSON.stringify(atlas_receipt,"  "))
             file_atlas.close()
         print("PVE_WORLD_ATLAS_CAPTURE "+JSON.stringify(atlas_receipt))
-        if int(atlas_receipt["pages"])!=4 or int(atlas_receipt["regions"])!=43 or (atlas_receipt["drawn_ids"] as Array).size()<15:
+        var delivery_active:=bool(atlas_receipt.get("r01_delivery_active",false))
+        if OS.get_environment("TMB_SIX_MAP_REVIEW")=="1" and not delivery_active:
+            _fail("R01 pre-baked delivery not consumed by actual live PvE")
+            return
+        if int(atlas_receipt["pages"])!=(11 if delivery_active else 4) or int(atlas_receipt["regions"])!=(50 if delivery_active else 43) or (atlas_receipt["drawn_ids"] as Array).size()<15:
             _fail("World atlas was not actually consumed")
             return
     var pvo03_pair_ready := PveASCharFrameRendererV1.pvo03_pair_ready()

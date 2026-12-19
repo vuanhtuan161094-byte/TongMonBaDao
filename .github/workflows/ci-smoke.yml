@@ -1022,6 +1022,31 @@ jobs:
       - name: Import canonical Godot project
         run: godot --headless --path godot --import
 
+      - name: Pre-bake exact selected R01 runtime block pack (six-map production)
+        if: ${{ contains(github.event.head_commit.message, '[pve-six-map]') }}
+        run: |
+          set -euo pipefail
+          E="$GITHUB_WORKSPACE/onegame-pve-evidence"
+          mkdir -p "$E/r01_delivery_authoring"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh \
+            --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
+            -s res://tests/presentation/pve_realm_landscape_batch_capture.gd -- "$E/r01_delivery_authoring" --prepare-r01-runtime
+          PACK="$E/r01_delivery_authoring/R01_V4_DEPTH/runtime_pack"
+          test -s "$PACK/runtime_manifest.json"
+          python3 - "$PACK" <<'PY'
+          import pathlib,sys,json,hashlib
+          p=pathlib.Path(sys.argv[1]); m=json.loads((p/"runtime_manifest.json").read_text())
+          assert m["target"]=="c1ba2b06e4d449fe84f01095aaf8da2ea96f7d07" and len(m["blocks"])==9
+          for name,digest in m["files"].items():
+              assert (p/name).is_file() and hashlib.sha256((p/name).read_bytes()).hexdigest()==digest,name
+          print("R01_PREBAKED_EXACT_FILES",len(m["files"]))
+          PY
+          mkdir -p godot/art/pve_direct_map/atlas/r01_v4_runtime
+          cp -a "$PACK"/. godot/art/pve_direct_map/atlas/r01_v4_runtime/
+          godot --headless --path godot --import
+
+
       - name: Focused R5 combat cadence and pending-hit save test
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r5_combat_timing_test.gd
 
@@ -1062,6 +1087,7 @@ jobs:
           TMB_PVE_TWO_TEAM: ${{ contains(github.event.head_commit.message, '[pve-two-team]') && '1' || '0' }}
           TMB_PVE_LAYOUT_REVIEW: ${{ (contains(github.event.head_commit.message, '[pve-layout]') || contains(github.event.head_commit.message, '[pve-atlas]')) && '1' || '0' }}
           TMB_PVE_ATLAS_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-atlas]') && '1' || '0' }}
+          TMB_SIX_MAP_REVIEW: ${{ contains(github.event.head_commit.message, '[pve-six-map]') && '1' || '0' }}
         run: |
           set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/onegame-pve-evidence"

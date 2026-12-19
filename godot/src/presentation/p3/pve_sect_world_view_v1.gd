@@ -115,7 +115,7 @@ func _ready() -> void:
 	_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	_viewport.gui_disable_input = true
 	_container.add_child(_viewport)
-	world = SectIsometricWorldV1.new()
+	world = preload("res://src/presentation/p3/r01_v4_delivery_world.gd").make_live_world()
 	world.name = "SectIsometricWorldV1PveAdapter"
 	world.configure_pve_landscape()
 	_viewport.add_child(world)

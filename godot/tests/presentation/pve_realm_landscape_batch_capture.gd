@@ -1,4 +1,6 @@
 extends SceneTree
+const R01_DELIVERY := preload("res://src/presentation/p3/r01_v4_delivery_world.gd")
+const SIX_MAP := preload("res://src/presentation/p3/pve_six_map_batch_world.gd")
 # Actual Godot landscape-only render using the same R01 renderer, atlas,
 # camera and shadows. No actors, simulated progress, Save or live route claims.
 func _init() -> void:
@@ -15,7 +17,16 @@ func _run() -> void:
     var git_output: Array=[]
     var godot_dir:=ProjectSettings.globalize_path("res://")
     var git_ok:=OS.execute("git",["-C",godot_dir,"log","-1","--format=%B"],git_output,true)
-    if git_ok==0 and "\u005br01-v4-depth\u005d" in "\n".join(git_output):
+    var message: String="\n".join(git_output)
+    var six_only:=git_ok==0 and "[pve-six-map]" in message
+    if "--prepare-r01-runtime" in OS.get_cmdline_user_args():
+        if not six_only or not _capture_v4_depth(out,godot_dir,true):
+            push_error("R01 exact native delivery preparation failed")
+            quit(1)
+            return
+        quit(0)
+        return
+    if git_ok==0 and "\u005br01-v4-depth\u005d" in message:
         if not _capture_v4_depth(out,godot_dir):
             push_error("R01 V4 depth capture failed")
             quit(1)
@@ -88,14 +99,20 @@ func _run() -> void:
             quit(1)
             return
         page_hashes["r04_premium_ground"]=r04_hash
-    var landscape_realms: Array=[1,2,3,4] if r04_landscape_only else ([1,2,3] if r03_landscape_only else ([1,2] if natural_only else ([1,2,3,5,9] if golden_only else range(1,31))))
+    var landscape_realms: Array=[1,2,3,4,5,6] if six_only else ([1,2,3,4] if r04_landscape_only else ([1,2,3] if r03_landscape_only else ([1,2] if natural_only else ([1,2,3,5,9] if golden_only else range(1,31)))))
     for realm in landscape_realms:
         var viewport:=SubViewport.new()
         viewport.size=Vector2i(1280,720)
         viewport.world_2d=World2D.new()
         viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
         root.add_child(viewport)
-        var world:=SectIsometricWorldV1.new()
+        var world: SectIsometricWorldV1
+        if six_only and realm==1:
+            world=R01_DELIVERY.make_live_world()
+        elif six_only and realm in [5,6]:
+            world=SIX_MAP.new()
+        else:
+            world=SectIsometricWorldV1.new()
         world.configure_pve_landscape(realm)
         viewport.add_child(world)
         world.set_process(false)
@@ -131,20 +148,38 @@ func _run() -> void:
             return
         var receipt:=world.pve_world_atlas_receipt()
         var realm_natural: Dictionary=world.pve_realm_art_profile.get("natural_ground",{})
-        var natural_active: bool=realm in [2,3,4] and not realm_natural.is_empty()
+        var new_batch:=six_only and realm in [5,6]
+        var natural_active: bool=(realm in [2,3,4] or new_batch) and not realm_natural.is_empty()
         var natural_id: String=str(world.pve_realm_art_profile.get("ground",""))
         var expected_pages:=4 if realm==1 else (6 if natural_active else 5)
         var expected_regions:=43 if realm==1 else (84 if natural_active else 83)
         if realm==4 and not premium_entries.is_empty():
             expected_pages+=premium_page_count
             expected_regions+=premium_entries.size()
+        var new_entries: Dictionary={}
+        if new_batch:
+            expected_pages=9
+            expected_regions=140
+            var pack: Dictionary=world.get("six_pack")
+            new_entries=pack.get("entries",{})
+            if not bool(receipt.get("six_map_candidate",false)) or int(receipt.get("rejected_placements",-1))!=0 or int(receipt.get("actual_placements",0))<30:
+                push_error("SIX MAP actual source assembly missing R%02d"%realm)
+                quit(1)
+                return
+        if six_only and realm==1:
+            expected_pages=11
+            expected_regions=50
+            if not bool(receipt.get("r01_delivery_active",false)):
+                push_error("R01 actual delivery pack not consumed")
+                quit(1)
+                return
         if int(receipt["pages"])!=expected_pages or int(receipt["regions"])!=expected_regions or (receipt["drawn_ids"] as Array).size()<(3 if natural_active else (5 if golden_only and realm>1 else 8)):
             push_error("Realm atlas consumption failed "+str(realm))
             quit(1)
             return
         if realm>1:
             for id in receipt["drawn_ids"]:
-                if not manifest["entries"].has(id) and not (natural_active and str(id)==natural_id) and not (realm==4 and premium_entries.has(id)):
+                if not manifest["entries"].has(id) and not (natural_active and str(id)==natural_id) and not (realm==4 and premium_entries.has(id)) and not (new_batch and new_entries.has(id)):
                     push_error("Non-biome asset drawn R%02d "%realm+str(id))
                     quit(1)
                     return
@@ -153,19 +188,19 @@ func _run() -> void:
                 push_error("Natural page was not drawn R%02d"%realm)
                 quit(1)
                 return
-            world.set_pve_camera(Vector2(95.5,95.5) if realm==2 else (Vector2(53,57) if realm==4 else Vector2(55,53)),0.55)
+            world.set_pve_camera(Vector2(95.5,95.5) if realm==2 else (Vector2(53,57) if realm==4 else (Vector2(43,43) if new_batch else Vector2(55,53))),0.55)
             world.camera.force_update_scroll()
             world.queue_redraw()
             for frame in range(3):
                 await process_frame
                 await RenderingServer.frame_post_draw
             var center_image:=viewport.get_texture().get_image()
-            var extra_name: String="R02_center.png" if realm==2 else ("R04_entrance.png" if realm==4 else "R03_shore.png")
+            var extra_name: String="R%02d_landmark.png"%realm if new_batch else ("R02_center.png" if realm==2 else ("R04_entrance.png" if realm==4 else "R03_shore.png"))
             if center_image==null or center_image.save_png(out.path_join(extra_name))!=OK:
                 push_error("Natural detail capture failed R%02d"%realm)
                 quit(1)
                 return
-        if realm==4 and r04_landscape_only:
+        if realm==4 and (r04_landscape_only or six_only):
             # Same native viewport and renderer: inspect internal room and passage,
             # not just the two camera positions around the entrance.
             for cave_view in [["R04_east_chamber.png",Vector2(140,59)],["R04_inner_passage.png",Vector2(127,100)],["R04_shrine_chamber.png",Vector2(71,115)]]:
@@ -186,7 +221,7 @@ func _run() -> void:
                 push_error("R04 premium hero or wall was not drawn")
                 quit(1)
                 return
-        var row: Dictionary=world.pve_realm_art_profile.duplicate(true) if realm>1 else {"realm":1,"name":"Thanh Trúc Lâm","status":"R01_regression_capture"}
+        var row: Dictionary=world.pve_realm_art_profile.duplicate(true) if realm>1 else {"realm":1,"name":"Thanh Trúc Lâm","status":"R01_delivery_capture" if six_only else "R01_regression_capture"}
         row["actual_draw_receipt"]=receipt
         row["overview"]=overview_name
         row["detail"]=detail_name
@@ -196,7 +231,7 @@ func _run() -> void:
         await process_frame
         await process_frame
     var finite_receipts: Array[Dictionary]=[]
-    var finite_realms: Array=[] if (r03_landscape_only or r04_landscape_only) else ([2] if natural_only else ([2,3,5,9] if golden_only else [2,14,30]))
+    var finite_realms: Array=[] if (six_only or r03_landscape_only or r04_landscape_only) else ([2] if natural_only else ([2,3,5,9] if golden_only else [2,14,30]))
     for realm in finite_realms:
         var route: String="hunt_r%02d"%realm
         var state:=SimulationState.new()
@@ -289,14 +324,14 @@ func _run() -> void:
     if file==null:
         quit(1)
         return
-    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"scope":"landscape only; no actor/combat capture" if (r03_landscape_only or r04_landscape_only) else "landscape review and finite R24 presenter fixtures; not continuous maps","count":receipts.size(),"biome_page_sha256":page_hashes,"profiles":receipts,"route_bindings":bindings,"finite_encounters":finite_receipts},"  "))
+    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"scope":"landscape only; no actor/combat capture" if (six_only or r03_landscape_only or r04_landscape_only) else "landscape review and finite R24 presenter fixtures; not continuous maps","count":receipts.size(),"biome_page_sha256":page_hashes,"profiles":receipts,"route_bindings":bindings,"finite_encounters":finite_receipts},"  "))
     file.close()
     print("PVE_REALM_ART_BATCH_PASS including_R01_regression=",receipts.size())
     quit(0)
 
 # Materialize exact private repository parts, verify the assembled ZIP before
 # reading only the allowlisted inputs. Nothing is extracted into res://.
-func _capture_v4_depth(out: String, godot_dir: String) -> bool:
+func _capture_v4_depth(out: String, godot_dir: String, export_runtime: bool=false) -> bool:
     var temp:=OS.get_environment("RUNNER_TEMP")
     if temp.is_empty():
         temp=OS.get_user_data_dir()
@@ -332,6 +367,9 @@ func _capture_v4_depth(out: String, godot_dir: String) -> bool:
         file.close()
     reader.close()
     var child_output: Array=[]
-    var child_exit:=OS.execute(OS.get_executable_path(),["--path",godot_dir,"--rendering-method","gl_compatibility","--script","res://tests/presentation/r01_v4_pilot_capture.gd","--",folder,out.path_join("R01_V4_DEPTH")],child_output,true)
+    var args: PackedStringArray=["--path",godot_dir,"--rendering-method","gl_compatibility","--script","res://tests/presentation/r01_v4_pilot_capture.gd","--",folder,out.path_join("R01_V4_DEPTH")]
+    if export_runtime:
+        args.append("--export-runtime")
+    var child_exit:=OS.execute(OS.get_executable_path(),args,child_output,true)
     print("R01 V4 native child exit=",child_exit," output=",child_output)
     return child_exit==0
