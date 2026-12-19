@@ -13844,8 +13844,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         var roster_profession_names := {
             "mining":"Khai Khoáng", "forestry":"Lâm Nghiệp",
             "herbalism":"Linh Thực", "alchemy":"Luyện Đan",
-            "forging":"Luyện Khí", "logistics":"Hậu Cần",
-            "talisman":"Minh Văn", "formation":"Trận Học"
+            "forging":"Luyện Khí", "logistics":"Giao Thương",
+            "talisman":"Phù Lục", "formation":"Trận Pháp"
         }
         for raw_id in ids:
             var id := StringName(raw_id)
@@ -14043,7 +14043,11 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     details_scroll.size = Vector2(content_width - 36.0, 196)
     content_panel.add_child(details_scroll)
     var content: Label = null
-    if tab_name == "Trang bị":
+    if tab_name == "Bách Nghệ":
+        details_scroll.position = Vector2(12,48)
+        details_scroll.size = Vector2(content_width-24.0,290)
+        _ir01_build_profile(details_scroll,disciple)
+    elif tab_name == "Trang bị":
         # Equipment renders its own controls; do not allocate an orphan Label.
         # The former unparented DiscipleTabContentText leaked its font/TextLine RIDs.
         _build_disciple_equipment_manager(details_scroll,disciple)
@@ -14068,15 +14072,16 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     if clinic_occupies_disciple:
         var clinic_remaining := maxi(0,disciple.injury_recover_at_tick-state.tick)
         training_unavailable_tooltip = "Đang điều trị trọng thương; còn %d phút mô phỏng." % clinic_remaining
-    if track_ready:
-        var cultivation_snapshot: Dictionary = progression_snapshot.get("cultivation", {})
-        var body_snapshot: Dictionary = progression_snapshot.get("body", {})
-        _add_disciple_progress_row(content_panel, "TU VI", float(cultivation_snapshot.get("xp", 0.0)), float(cultivation_snapshot.get("required_xp", 0.0)), Vector2(302, 52), content_width - 324.0, JADE_DARK)
-        _add_disciple_progress_row(content_panel, "LUYỆN THỂ", float(body_snapshot.get("xp", 0.0)), float(body_snapshot.get("required_xp", 0.0)), Vector2(302, 82), content_width - 324.0, CINNABAR)
-    else:
-        var legacy_cultivation := CultivationSystem.new()
-        _add_disciple_progress_row(content_panel, "TU VI", disciple.cultivation_progress, legacy_cultivation.required_progress(disciple), Vector2(302, 52), content_width - 324.0, JADE_DARK)
-        _add_disciple_unavailable_progress_row(content_panel, "LUYỆN THỂ", Vector2(302, 82), content_width - 324.0)
+    if tab_name != "Bách Nghệ":
+        if track_ready:
+            var cultivation_snapshot: Dictionary = progression_snapshot.get("cultivation", {})
+            var body_snapshot: Dictionary = progression_snapshot.get("body", {})
+            _add_disciple_progress_row(content_panel, "TU VI", float(cultivation_snapshot.get("xp", 0.0)), float(cultivation_snapshot.get("required_xp", 0.0)), Vector2(302, 52), content_width - 324.0, JADE_DARK)
+            _add_disciple_progress_row(content_panel, "LUYỆN THỂ", float(body_snapshot.get("xp", 0.0)), float(body_snapshot.get("required_xp", 0.0)), Vector2(302, 82), content_width - 324.0, CINNABAR)
+        else:
+            var legacy_cultivation := CultivationSystem.new()
+            _add_disciple_progress_row(content_panel, "TU VI", disciple.cultivation_progress, legacy_cultivation.required_progress(disciple), Vector2(302, 52), content_width - 324.0, JADE_DARK)
+            _add_disciple_unavailable_progress_row(content_panel, "LUYỆN THỂ", Vector2(302, 82), content_width - 324.0)
     if is_overview_tab:
         content.text = _disciple_profile_compact_text(profile_snapshot, disciple)
         if authentic_v2 and disciple.injury_level == 1:
@@ -14150,6 +14155,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     # One shared profile form; never advertise legacy P2 mutation actions
     # against immutable authentic V2 Bloodline/Physique birth identity.
     match tab_name:
+        "Bách Nghệ":
+            pass # IR01 read-only; no training or profession command.
         "Huyết Mạch":
             if not authentic_v2:
                 _add_profile_action(content_panel, "Thức tỉnh", Vector2(18, 344), "bloodline_awaken", true)
@@ -14257,7 +14264,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     locate_button.pressed.connect(Callable(self, "_locate_profile_disciple").bind(disciple_id))
     content_panel.add_child(locate_button)
 
-    var tab_names: Array[String] = ["Tổng Quan", "Thuộc tính", "Công pháp", "Trang bị", "Hành Trang", "Huyết Mạch", "Thể Chất", "Quan hệ"]
+    var tab_names: Array[String] = ["Tổng Quan", "Thuộc tính", "Công pháp", "Trang bị", "Hành Trang", "Huyết Mạch", "Thể Chất", "Quan hệ", "Bách Nghệ"]
     var tab_start := 18.0 + roster_width + 18.0
     var tab_step := (1184.0 - tab_start - 18.0) / float(tab_names.size())
     for index in range(tab_names.size()):
@@ -14324,6 +14331,7 @@ func _disciple_profile_tab_label(tab_name: String) -> String:
         "Huyết Mạch": return "Huyết Mạch"
         "Thể Chất": return "Thể Chất"
         "Quan hệ": return "Quan Hệ"
+        "Bách Nghệ": return "Bách Nghệ"
         _: return tab_name
 
 
@@ -15169,21 +15177,249 @@ func _v2_foundation_meaning_text(model_version: int) -> String:
 func _v2_profession_summary_text(snapshot: Dictionary) -> String:
     var work: Dictionary = snapshot.get("work", {})
     var professions: Dictionary = work.get("professions", {})
-    var names := {
-        "mining":"Khai Khoáng", "forestry":"Lâm Nghiệp",
-        "herbalism":"Linh Thực", "alchemy":"Luyện Đan",
-        "forging":"Luyện Khí", "logistics":"Hậu Cần"
-    }
     var lines: Array[String] = ["Nghề nghiệp · cấp / EXP:"]
-    for profession_id in ["mining","forestry","herbalism","alchemy","forging","logistics"]:
-        var row: Dictionary = professions.get(profession_id, {})
-        lines.append("• %s Lv%d · EXP %.1f" % [
-            str(names[profession_id]), int(row.get("level",0)), float(row.get("xp",0.0))
-        ])
+    for role in IR01_ROLE_REFERENCE:
+        var profession_id := str(role[0])
+        var row: Dictionary = professions.get(profession_id,{})
+        if row.has("level") and row.has("xp"):
+            lines.append("• %s Lv%d · EXP %.1f" % [str(role[1]),int(row["level"]),float(row["xp"])])
+        else:
+            lines.append("• %s · Chưa có dữ liệu" % str(role[1]))
     var site := str(work.get("worksite_building_id",""))
     if not site.is_empty():
         lines.append("Điểm làm việc: %s" % _building_name(StringName(site)))
     return "\n".join(lines)
+
+# IR01 — approved V5 presentation references, not runtime skill IDs.
+# Decision Register c906bcc4; §17.2 dd737cac. No gameplay writes.
+const IR01_ROLE_REFERENCE := [
+    ["mining", "Khai Khoáng", "Khai mạch · Thăm mạch · Tinh tuyển", [
+        ["KM-01","Khai Mạch","A/S","Chọn mạch đủ mẻ, nhận extraction thật","Thanh Thiết300/2m hoặc Xích Đồng250/3m; finite node","Receipt quặng đúng ID"],
+        ["KM-02","Định Mạch","I/W","Đọc tồn và tick refill, số mẻ còn đủ","Chung viewer KM05/KL02; không job","Biết khi nào nguồn đủ"],
+        ["KM-03","Khai Mạch Theo Đơn","P/W","Ưu tiên loại quặng thiếu trong đơn Forge/xây dựng thực","Không tạo queue; chỉ việc chưa nhận","Đáp ứng BOM thay vì tích kho"],
+        ["KM-04","Luân Mạch","P/P","Nguồn cạn: chọn việc khác hợp lệ hoặc chờ refill thật","Không đổi job đã nhận hay regen; auto cần duyệt","Đánh đổi thời gian chờ và tiến độ đơn chính"],
+        ["KM-05","Thám Mạch","I/W","Xem nguồn thực và gate tiếp cận","Chung KM02; không spawn/roll vein","Biết nguồn chưa mở, không nhận loot"],
+        ["KM-06","Khai Mạch Cao Tầng","A/S/H","Chọn Huyền Thiết/Trúc Cốt Sa","250/200 units; effective selector10; mạch sâu70/R4+ H","Quặng R2 chỉ khi đủ gate"],
+        ["KM-07","Tinh Tuyển Theo Mẻ","I/W","Xem nhu cầu raw/refined, exact ID cần giữ","Không roll grade quặng; chung BOM viewer KL05","Bảo toàn input"],
+        ["KM-08","Giao Quặng Tinh Luyện","A/W","Mở đúng đơn Forge khi thiếu refined","200→100; LK07 sở hữu job/XP","Receipt refined thật, không khai thác hai lần"]
+    ]],
+    ["forestry", "Khai Lâm", "Lâm phu · Tuyển mộc · Dưỡng lâm", [
+        ["KL-01","Phạt Mộc","A/S","Chọn cây hợp lệ và khai thác","Linh Mộc400/2m hoặc Thanh Trúc350/3m; finite node","Gỗ vào kho"],
+        ["KL-02","Định Lâm","I/W","Đọc trữ lượng và refill thật","Chung KM02, không tuổi cây giả","Biết mẻ khả dụng"],
+        ["KL-03","Lâm Phu Cung Ứng","P/W","Ưu tiên gỗ cho công trình, đan, phù theo BOM","Chung shortage planner KM03; reserve hiện hữu","Phân bổ gỗ cho nhu cầu cạnh tranh"],
+        ["KL-04","Điều Phối Thu Hoạch","P/W","Chọn nguồn/việc khác nếu thiếu mẻ","Chung KM04/KL07; không tăng regen","Giảm idle"],
+        ["KL-05","Tuyển Mộc Theo Công Dụng","I/W","Đối chiếu gỗ đúng ID cho công cụ, phù, gear","Chung KM07; không grade gỗ hoặc thay tùy ý","Không tích sai loại"],
+        ["KL-06","Linh Mộc Cao Tầng","A/S/H","Chọn Thanh Trúc Mộc/Lục Văn Sam","400/300 units, effective selector10; R2 chưa accepted","Đúng vật liệu R2 khi hợp lệ"],
+        ["KL-07","Dưỡng Lâm Luân Phiên","P/P","Giữ nguồn cho nhu cầu sắp tới vs khai thác ngay","Preset KL04, không cộng regen/yield, không khóa ordinary action","Lịch cung ứng phù hợp refill thật"],
+        ["KL-08","Giao Mộc Tinh Luyện","A/W","Mở đơn refine gỗ thật từ BOM thiếu","200→100; LK07 cùng handler","Refined wood có receipt Forge"]
+    ]],
+    ["herbalism", "Linh Thực", "Dược nông · Linh chủng · Dưỡng dược", [
+        ["LT-01","Thường Canh","A/S","Gieo→chăm→thu hoạch, chọn cây theo nhu cầu","8 plot, seed/care/Qi, passive release","Grade lot thực vào kho"],
+        ["LT-02","Ươm Chủng","A/S","Đổi nguyên liệu hôm nay lấy giống cho vụ sau","100→1 seed,60s/6m, reserve/transfer","Vòng sản xuất có giống"],
+        ["LT-03","Thúc Sinh","A/S","Chọn nhanh khi cần đan sớm","Growth×.9, Qi×1.25; ceil thật","Đổi Qi lấy thời gian nếu tick giảm"],
+        ["LT-04","Phong Thu","A/S","Chọn tăng thu khi plot thiếu","Yield×1.1, Qi/care×1.25, lot rounding","Đổi input lấy mẻ hữu dụng"],
+        ["LT-05","Dị Biến","A/S","Thử biến dị có consumer","Growth×1.25, yield×.8; admission riêng","Một lot chuyển đổi, không thêm lot"],
+        ["LT-06","Linh Chủng Truyền Thừa","A/S","Nghiên cứu/nhân giống mẫu thật, trồng lại","Base gate+4/prof+10, seed/sample","Nguồn đặc biệt phục vụ đan"],
+        ["LT-07","Dưỡng Linh","A/S","Ưu tiên phẩm chất, soil/tool đúng","Growth×1.1, .05 grade score","Đổi thời gian lấy phân bố grade, không bảo đảm Q4"],
+        ["LT-08","Dưỡng Căn Lâu Năm","A/S","Dành plot cho cây dài ngày có nhu cầu","3 species, plan v2, cap/rejuvenation thật","Đánh đổi plot occupancy"]
+    ]],
+    ["alchemy", "Luyện Đan", "Dược sư · Tu luyện · Đột phá", [
+        ["LD-01","Nhận Đan Phương","I/S","Xem formula/gate/consumer trước khi chọn","Max registry/raw gate; no new learning gate","Tránh chế sai"],
+        ["LD-02","Phối Dược","A/S","Q1 conserve vs premium allocation","70/30, catalyst tách, native grade roll","Đổi herb quý lấy grade/yield hữu ích"],
+        ["LD-03","Hồi Xuân","A/S","Chế heal theo nhu cầu recovery","R1Q1 herb300+wood50→30","HP consumer, không sửa 80%/5s"],
+        ["LD-04","Dược Phẩm Chuyên Tinh","P/W","Chỉ đề nghị Q cao khi có mục đích heal","Cùng LD02/03; no odds bonus","Tránh dùng phí premium"],
+        ["LD-05","Tụ Khí Luyện Đan","A/S","Chọn Tu Vi recipe theo người đủ điều kiện","R1Q1 herb400+grain200+wood50→20","Giữ satiety/consumer"],
+        ["LD-06","Luyện Thể Đan Pháp","A/S","Body recipe cạnh tranh ore với Forge","R1Q1 grain400+herb100+ore100+wood50→20","Nhu cầu Body thật"],
+        ["LD-07","Đột Phá Đan Pháp","A/S","Chuẩn bị manual gate thực","R1Q1 herb500+grain200+wood100→3","Không auto attempt/đổi odds"],
+        ["LD-08","Cải Phương","A/S","Chọn một trong sáu alternate BOM thật","Thay100 base bằng100 special, catalyst theo row","Đổi công trồng quý lấy vật liệu khác"]
+    ]],
+    ["forging", "Luyện Khí", "Binh khí · Hộ giáp · Khí cụ", [
+        ["LK-01","Nghiên Cứu Khí Phổ","A/S","Research rồi học đúng template cá nhân","Paid native order; no copy","Kiến thức không phải item"],
+        ["LK-02","Chế Khí Cơ Sở","A/S","Chọn exact template/grade, craft","Q1 native gates/BOM","Actual item ID, issue riêng"],
+        ["LK-03","Chú Binh","A/S","Chọn weapon family cho beneficiary thật","Cùng LK02 handler; Q5/6 H","Không auto equip"],
+        ["LK-04","Luyện Binh Chuyên Sâu","A/S","So craft mới với enhance/reroll/refine/promote","Native fees/input, +25","Đầu tư item đang dùng"],
+        ["LK-05","Chú Giáp","A/S","Chọn armor slot/set theo role","Cùng LK02, không new set effect","Đánh đổi weapon vs armor"],
+        ["LK-06","Dưỡng Khí Truyền Công","A/S/H","Transfer/recovery hợp lệ khi đổi đồ","Owner/lock; chân văn max-grade Forge100/prof100 H nếu chưa earned","Không copy enhancement"],
+        ["LK-07","Tinh Luyện Vật Liệu","A/S","Nhận nhu cầu refined thật","200→100,30s/2m, shared Forge","Một receipt và XP"],
+        ["LK-08","Chế Khí Cụ","A/S","Chọn tool cho field worker cụ thể","3 native BOM/output1/equip riêng","Đầu tư sản xuất vs combat"]
+    ]],
+    ["logistics", "Giao Thương", "Thương nhân · Giám định · Hành thương", [
+        ["GT-01","Thương Nghiệp","I/W","Xem kênh, quote, net, quota","Direct sale native; không gate thương nhân","Thông tin không XP"],
+        ["GT-02","Ký Thác","A/P","Chủ tự nguyện gửi exact item/qty/min_net","Owner/funds reservation H tới khi duyệt atomic service","Không kho ký gửi thứ hai"],
+        ["GT-03","Quản Thương","P/P","Chọn yêu cầu theo urgency và nhu cầu thật","Same owner/item, cap; không queue Save mới","Không tăng quota"],
+        ["GT-04","Nghị Giá","I/W/H","So offer có thật; premium/đàm phán H","Lv5 đề xuất service mới, basic quote không gate","Chọn net/ETA, không price buff"],
+        ["GT-05","Giám Bảo","I/W","Đọc grade, owner, lock, eligibility","Không reroll/identify fee; Lv1 đề xuất","Giữ, dùng hoặc bán"],
+        ["GT-06","Tầm Thương","A/P","Tìm hàng có thật cho đơn mua funded","Native buy route; new service H","Không virtual stock/ép mua gear"],
+        ["GT-07","Thương Vận","A/S","Dispatch sect surplus thật","R7 one slot,12s=.2XP,one tick, cancel returns","Actual cargo/receipt, không personal reserve"],
+        ["GT-08","Thương Ước","A/H","Hợp đồng phải có buyer/funds/route","H nếu thiếu route; Lv10 đề xuất","Không hợp đồng giả"]
+    ]],
+    ["talisman", "Phù Lục", "Hộ phù · Chiến phù · Sinh hoạt", [
+        ["PL-01","Nghiên Phù Phổ","A/S","Research/learn exact recipe","Shared Forge, enabled≠earned","Không free charge"],
+        ["PL-02","Chế Phù Khai Quang","A/S","Craft rồi attune tách job","Native fee/input/owner/slot","Actual usable item"],
+        ["PL-03","Hộ Thân Phù Pháp","T/S","Ward tự trigger valid hit HP≤40%","1 charge,damage×.8 native","Chỉ trừ khi effect thật"],
+        ["PL-04","Hồi Xuân Phù Pháp","T/S/H","Chọn recovery charm có consumer","Facility20 và exact trigger","Không tự đổi HP rule"],
+        ["PL-05","Hỏa Vân Phù Pháp","T/S/H","Chọn phù theo native trigger","Facility20,6 charges,ICD20; Combat RESET","Không thêm combat effect"],
+        ["PL-06","Chuyên Phù Chiến Đấu","I/W/H","Xem family/slot/trigger 12 dòng","Chung PL01/02 filter; no new skill","Không coi catalogue là playable"],
+        ["PL-07","Tụ Linh Phù Pháp","T/S","Attune sustained phù training đúng","R1 Tụ Linh facility1, Body theo recipe","Native eligible consumer"],
+        ["PL-08","Bách Nghệ Phù Pháp","T/S","Chọn phù nghề đúng worker/job","8 charge/+5%XP; formation first","Không stack, không yield"]
+    ]],
+    ["formation", "Trận Pháp", "Tụ linh · Sản xuất · Hộ trận", [
+        ["TP-01","Trận Đồ","I/S","Xem provider learned skill và site/beneficiary","Không grant skill","Chọn nơi có người dùng"],
+        ["TP-02","Bố Trận","A/S","Chọn site/provider, funded setup","3 legacy wood+3 essence,24LT,12m,7d","Paid terminal installation"],
+        ["TP-03","Tụ Linh Trận","T/S","Hall valid training","Local +5% cultivation XP","Không global aura"],
+        ["TP-04","Luyện Thể Trận","T/S","Body site valid training","Local +5% body XP; chung TP03 engine","Chọn beneficiary thật"],
+        ["TP-05","Sản Xuất Trận","T/S","Mine/Forest/Field/Alchemy eligible paid work","+5% profession XP, started after install","Không giảm Qi/yield"],
+        ["TP-06","Bách Nghệ Trận","T/S","Hall logistics/Forge three roles","Chung TP05; GT new service H","Không stack phù"],
+        ["TP-07","Hộ Trận Điều Phối","I/H","Xem existing escort đúng đối tượng/site","H nếu chưa verified consumer; Combat RESET","Không global shield"],
+        ["TP-08","Duy Trì Trận Cơ","P/W","Xem expiry và actual benefit trước renew","Existing funded installation, no auto-renew mới","Không phí cho site idle"]
+    ]]
+]
+
+func _ir01_label(parent: Control, value: String, font_size: int, color: Color, wrap: bool = false) -> Label:
+    var label := Label.new()
+    label.text = value
+    label.add_theme_font_size_override("font_size",font_size)
+    label.add_theme_color_override("font_color",color)
+    label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    if wrap:
+        label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    else:
+        label.clip_text = true
+    parent.add_child(label)
+    return label
+
+func _ir01_ref_status(code: String) -> String:
+    if code.contains("/H"):
+        return "Giới hạn / HOLD"
+    if code.ends_with("/P"):
+        return "Chờ triển khai"
+    if code.ends_with("/W"):
+        return "Tham chiếu"
+    return "Có tuyến nguồn"
+
+func _ir01_ref_color(code: String) -> Color:
+    if code.contains("/H") or code.ends_with("/P"):
+        return CINNABAR.darkened(0.12)
+    if code.ends_with("/W"):
+        return Color(0.38,0.34,0.27)
+    return JADE_DARK
+
+func _ir01_build_profile(scroll: ScrollContainer, disciple: DiscipleState) -> void:
+    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    var root := HBoxContainer.new()
+    root.name = "IR01ProfessionProfile"
+    root.custom_minimum_size.x = maxf(0.0,scroll.size.x-20.0)
+    root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    root.add_theme_constant_override("separation",10)
+    scroll.add_child(root)
+    _ir01_render_profile(root,disciple,0,0)
+
+func _ir01_render_profile(root: HBoxContainer, disciple: DiscipleState, role_index: int, node_index: int) -> void:
+    if not is_instance_valid(root) or state == null or disciple == null or state.disciples.get(disciple.id) != disciple:
+        return
+    for child in root.get_children():
+        root.remove_child(child)
+        child.queue_free()
+    var wf := WorkforceSystem.new()
+    var modifier := ProfessionModifierSystem.new()
+    var left := VBoxContainer.new()
+    left.custom_minimum_size.x = 152.0
+    left.add_theme_constant_override("separation",4)
+    root.add_child(left)
+    _ir01_label(left,"TÁM NGHỀ · CẤP ĐỘ",11,JADE_DARK)
+    for i in range(IR01_ROLE_REFERENCE.size()):
+        var entry: Array = IR01_ROLE_REFERENCE[i]
+        var profession_id := StringName(entry[0])
+        var level := wf.profession_level_for_state(state,disciple,profession_id)
+        var xp := wf.profession_xp(disciple,profession_id)
+        var talent := modifier.profession_talent_grade(disciple,profession_id)
+        var button := Button.new()
+        button.name = "IR01Role_"+str(profession_id)
+        button.custom_minimum_size = Vector2(152,30)
+        button.text = "%s   Lv%d" % [str(entry[1]),level]
+        button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+        button.add_theme_font_size_override("font_size",12)
+        button.add_theme_color_override("font_color",PAPER_LIGHT if i == role_index else INK)
+        button.add_theme_color_override("font_hover_color",INK)
+        button.add_theme_stylebox_override("normal",_style(JADE_DARK if i == role_index else Color(0.88,0.82,0.67),GOLD if i == role_index else Color(0.65,0.58,0.44),1,6))
+        button.add_theme_stylebox_override("hover",_style(Color(0.97,0.88,0.64),GOLD,1,6))
+        button.tooltip_text = "EXP %.1f · %s" % [xp,"Thiên phú bậc %d"%talent if talent > 0 else "Không có thiên phú nghề"]
+        button.pressed.connect(Callable(self,"_ir01_render_profile").bind(root,disciple,i,0))
+        left.add_child(button)
+    var role: Array = IR01_ROLE_REFERENCE[role_index]
+    var pid := StringName(role[0])
+    var right := VBoxContainer.new()
+    right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    right.add_theme_constant_override("separation",5)
+    root.add_child(right)
+    var actual_level := wf.profession_level_for_state(state,disciple,pid)
+    var actual_xp := wf.profession_xp(disciple,pid)
+    var actual_talent := modifier.profession_talent_grade(disciple,pid)
+    _ir01_label(right,"%s  ·  Lv%d" % [str(role[1]),actual_level],20,JADE_DARK)
+    _ir01_label(right,"EXP %.1f  |  %s  |  Ưu tiên %d/4" % [actual_xp,"Thiên phú %d/5"%actual_talent if actual_talent > 0 else "Không thiên phú",wf.effective_priority(state,disciple,pid)],12,INK,true)
+    _ir01_label(right,"Hướng chuyên môn (tham chiếu): "+str(role[2]),11,Color(0.40,0.32,0.21),true)
+    var site := "Chưa gắn công trình" if disciple.worksite_building_id == &"" else _building_name(disciple.worksite_building_id)
+    var action := SectMapPresentation.action_label(disciple.current_action)
+    _ir01_label(right,"Hiện tại: %s · %s" % [site,action],11,INK,true)
+    var reasons: PackedStringArray = []
+    if not state.sect.workforce_enabled:
+        reasons.append("Hệ nghề chưa bật")
+    if disciple.hp <= 0.0:
+        reasons.append("Không đủ HP")
+    if disciple.injury_level != 0:
+        reasons.append("Đang bị thương")
+    if disciple.region_id != &"sect":
+        reasons.append("Ngoài tông môn")
+    if not disciple.active_job_id.is_empty():
+        reasons.append("Có công việc đang nhận")
+    if not disciple.active_pve_encounter_id.is_empty():
+        reasons.append("Đang PvE")
+    if not reasons.is_empty():
+        _ir01_label(right,"Tình trạng đệ tử: "+" · ".join(reasons),11,CINNABAR.darkened(0.12),true)
+    _ir01_label(right,"KỸ THUẬT · 8 NODE THAM CHIẾU",11,JADE_DARK)
+    var grid := GridContainer.new()
+    grid.columns = 2
+    grid.add_theme_constant_override("h_separation",5)
+    grid.add_theme_constant_override("v_separation",4)
+    grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    right.add_child(grid)
+    var nodes: Array = role[3]
+    for i in range(nodes.size()):
+        var row: Array = nodes[i]
+        var choice := Button.new()
+        choice.name = "IR01Node_"+str(row[0])
+        choice.text = str(row[0])+" · "+str(row[1])
+        choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+        choice.custom_minimum_size = Vector2(100,31)
+        choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        choice.alignment = HORIZONTAL_ALIGNMENT_LEFT
+        choice.add_theme_font_size_override("font_size",11)
+        choice.add_theme_color_override("font_color",INK)
+        choice.add_theme_stylebox_override("normal",_style(Color(0.97,0.88,0.64) if node_index == i else Color(0.91,0.86,0.73),GOLD if node_index == i else Color(0.65,0.58,0.44),1,5))
+        choice.tooltip_text = str(row[1])+" · "+_ir01_ref_status(str(row[2]))
+        choice.pressed.connect(Callable(self,"_ir01_render_profile").bind(root,disciple,role_index,i))
+        grid.add_child(choice)
+    var detail := PanelContainer.new()
+    detail.name = "IR01CapabilityDetail"
+    detail.add_theme_stylebox_override("panel",_style(Color(0.88,0.83,0.69),Color(0.65,0.58,0.44),1,7))
+    right.add_child(detail)
+    var margin := MarginContainer.new()
+    for side in ["left","right","top","bottom"]:
+        margin.add_theme_constant_override("margin_"+side,8)
+    detail.add_child(margin)
+    var body := VBoxContainer.new()
+    body.add_theme_constant_override("separation",4)
+    margin.add_child(body)
+    var selected: Array = nodes[node_index]
+    var code := str(selected[2])
+    var kind := {"A":"Chủ động","P":"Chính sách","T":"Kích hoạt","I":"Tra cứu"}
+    _ir01_label(body,str(selected[1]),15,JADE_DARK,true)
+    _ir01_label(body,str(kind.get(code.get_slice("/",0),"Tham chiếu"))+" · "+_ir01_ref_status(code),11,_ir01_ref_color(code),true)
+    _ir01_label(body,"Công dụng: "+str(selected[3]),12,INK,true)
+    _ir01_label(body,"Điều kiện theo V5: "+str(selected[4]),12,INK,true)
+    _ir01_label(body,"Kết quả mục tiêu: "+str(selected[5]),12,INK,true)
+    _ir01_label(body,"Chưa xác minh khả dụng / đã học / đã sử dụng cho đệ tử này. Thao tác tại công trình hiện hữu.",11,Color(0.40,0.32,0.21),true)
+
 
 
 func _technique_tab_text(disciple: DiscipleState) -> String:
