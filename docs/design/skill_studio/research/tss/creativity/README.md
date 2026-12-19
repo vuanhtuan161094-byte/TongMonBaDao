@@ -83,3 +83,5 @@ SSC07 §22 — P02 Liên Mạch Kiếm Huyệt vs Tàn Huyệt and exact R8; own
 SSC07 §§23–24 — P02 Liên Mạch concept accepted, F03 PvE tactical-route candidate OPEN; preserve R9 reserves and Hồi Vân rights.
 
 SSC07 §25 — F03 Yến Hồi Nghịch Trảm creative comparison; owner vote OPEN.
+
+SSC07 §26 — F03 feel reset, decisive strike and conditional unused-movement target handoff; OPEN.
