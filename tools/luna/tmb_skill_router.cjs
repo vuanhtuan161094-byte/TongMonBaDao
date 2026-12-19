@@ -9,7 +9,7 @@ function routeTask(index,task,explicit){
  const hits=reg.rules.map(r=>({...r,matched:r.terms.filter(t=>input.includes(" "+normalize(t)+" "))})).filter(r=>r.matched.length).sort((a,b)=>b.priority-a.priority||b.matched.length-a.matched.length||a.domain.localeCompare(b.domain));
  const opening=input.slice(0,240);
  const meta=hits.find(r=>r.skill==="tmb-luna-final");
- const projectOptimization=meta&&/\b(project optimization|toi uu du an|toi uu hoa du an|skill harness integration|skill router|intelligent harness completion|harness completion|skill discovery engine)\b/.test(opening);
+ const projectOptimization=meta&&/\b(project optimization|toi uu du an|toi uu hoa du an|skill harness integration|skill router|intelligent harness completion|harness completion|skill discovery engine|intelligent harness cross system synchronization|cross system synchronization)\b/.test(opening);
  const mandatory=hits.find(r=>r.domain==="vfx");
  if(mandatory&&explicit&&explicit!=="vfx"&&!(projectOptimization&&explicit==="ci"))return {status:"scope_conflict",domain:explicit,required:"vfx",skills:[],note:"VFX routing is mandatory; reconcile exact owner scope before writes."};
  const best=projectOptimization&&(!explicit||explicit==="ci")?meta:mandatory||(explicit?hits.find(r=>r.domain===explicit):hits[0]);
@@ -207,20 +207,97 @@ async function discoverySelfTest(index){
  return {checks:count,mocked_api_calls:calls.length,online_network_tested:false};
 }
 
-module.exports={normalize,routeTask,recoveryPacket,selfTest,discover,discoverySelfTest,sliceAllowed,sliceText,assessSkill,capability};
+function needsVisualSync(route,task){
+ return ["vfx","uiux","art","sect_map"].includes(route?.domain) || /\b(cross system synchronization|visual experience|visual acceptance|golden sample|gs0[1-9]|gs1[012]|hud|vfx|ui ux|uiux|my thuat|giao dien|ban do|map art|map v4)\b/.test(normalize(task));
+}
+
+function visualSync(index,head,baselineSha,blobAt,intent="production"){
+ if(!["production","reference","candidate"].includes(intent))throw Error("invalid visual intent");
+ const cfg=index.skill_routing.visual_sync;
+ if(!cfg||cfg.version!==1)throw Error("missing visual_sync registry; fail closed");
+ const ids=["map","character","monster","pve","ui","ux","hud","vfx","asset","runtime"];
+ const hash=s=>typeof s==="string"&&/^[0-9a-f]{40}$/.test(s);
+ if(!hash(head)||!hash(cfg.review_pin)||!Array.isArray(cfg.lanes)||cfg.lanes.length!==ids.length||new Set(cfg.lanes.map(r=>r.id)).size!==ids.length||ids.some(id=>!cfg.lanes.some(r=>r.id===id))||!cfg.tracked_blobs||!cfg.baseline)throw Error("invalid visual sync registry; fail closed");
+ const observed={},changed=[];
+ for(const [p,expected] of Object.entries(cfg.tracked_blobs)){
+  if(!hash(expected)||typeof p!=="string"||p.startsWith("/")||p.includes("\\")||p.split("/").some(x=>!x||x==="."||x===".."))throw Error("invalid visual pin");
+  let actual=null;try{actual=blobAt(p);}catch{}
+  observed[p]=hash(actual)?actual:null;
+  if(observed[p]!==expected)changed.push(p);
+ }
+ const lanes=ids.map(id=>{
+  const r=cfg.lanes.find(x=>x.id===id);
+  if(!Array.isArray(r.checks)||!r.checks.length||r.checks.some(p=>!Object.hasOwn(cfg.tracked_blobs,p)))throw Error("untracked visual lane "+id);
+  if(!["SOURCE_CANDIDATE","INTEGRATED","ACCEPTED","UNKNOWN"].includes(r.stage)||typeof r.legacy_fallback!=="boolean"||!["OPEN","FUNCTIONAL_ONLY","OWNER_VISUAL_ACCEPTED"].includes(r.acceptance))throw Error("invalid visual state "+id);
+  const stale=r.checks.filter(p=>changed.includes(p));
+  const reasons=[];
+  if(stale.length)reasons.push("PIN_CHANGED_OR_MISSING");
+  if(r.stage!=="ACCEPTED")reasons.push(r.stage);
+  if(r.legacy_fallback)reasons.push("LEGACY_FALLBACK");
+  if(r.acceptance!=="OWNER_VISUAL_ACCEPTED")reasons.push(r.acceptance);
+  return {id,target:r.target,active:r.active,stage:r.stage,legacy_fallback:r.legacy_fallback,acceptance:r.acceptance,stale,proof:r.proof,blocker:r.blocker,reasons};
+ });
+ const known=cfg.baseline;
+ const baselineIssues=[];
+ if(!hash(baselineSha))baselineIssues.push("EXACT_CAPTURE_SHA_REQUIRED");
+ else if(baselineSha!==known.source_sha)baselineIssues.push("CAPTURE_NOT_REGISTERED");
+ if(known.runtime_verified!==true||!Number.isInteger(known.artifact_id)||known.artifact_id<=0||!/^[0-9a-f]{64}$/.test(known.sha256||""))baselineIssues.push("RUNTIME_RECEIPT_UNVERIFIED");
+ if(known.owner_visual_accepted!==true)baselineIssues.push("OWNER_VISUAL_OPEN");
+ if(!Array.isArray(known.legacy_lanes)||known.legacy_lanes.length)baselineIssues.push("LEGACY_BASELINE");
+ // Future acceptance must register exact capture-time consumer pins. Current
+ // HEAD equality alone never demonstrates that the runtime consumed these assets.
+ const capturePins=known.consumer_blobs;
+ if(!capturePins||Object.keys(cfg.tracked_blobs).some(p=>capturePins[p]!==observed[p]))baselineIssues.push("CAPTURE_CONSUMER_PINS_UNVERIFIED");
+ const blocked=changed.length>0||lanes.some(r=>r.reasons.length)||baselineIssues.length>0;
+ return {status:blocked?"BLOCKED":"READY_FOR_SCOPE_REVIEW",intent,head,review_pin:cfg.review_pin,baseline:{requested:baselineSha||null,registered:known.source_sha,artifact_id:known.artifact_id,run_id:known.run_id,issues:baselineIssues},tracked: Object.keys(observed).length,changed,lanes,integrated_visual_production_allowed:!blocked&&intent==="production",note:"Reference/candidate inspection never grants integrated production or owner approval. No new gameplay authority. Verify live PR HEAD and scoped owner permissions."};
+}
+
+function visualSyncSummary(g){
+ return {status:g.status,intent:g.intent,head:g.head,tracked:g.tracked,changed:g.changed,baseline:g.baseline,blocked_lanes:g.lanes.filter(x=>x.reasons.length).map(x=>({id:x.id,reasons:x.reasons,blocker:x.blocker})),integrated_visual_production_allowed:g.integrated_visual_production_allowed,note:g.note};
+}
+
+function visualSyncSelfTest(index,head){
+ const cfg=index.skill_routing.visual_sync, clone=()=>JSON.parse(JSON.stringify(index)), read=p=>cfg.tracked_blobs[p], check=(v,m)=>{if(!v)throw Error("visual sync self-test: "+m);};let count=0;
+ const test=(v,m)=>{check(v,m);count++;};
+ let g=visualSync(index,head,cfg.baseline.source_sha,read);
+ test(g.status==="BLOCKED"&&!g.integrated_visual_production_allowed,"actual legacy blocked");
+ test(g.lanes.find(r=>r.id==="map").reasons.includes("LEGACY_FALLBACK"),"map fallback");
+ test(g.lanes.length===10&&g.tracked===Object.keys(cfg.tracked_blobs).length,"all lane pins");
+ const p=Object.keys(cfg.tracked_blobs)[0];
+ g=visualSync(index,head,cfg.baseline.source_sha,k=>k===p?null:read(k));
+ test(g.changed.includes(p)&&g.lanes.some(r=>r.stale.includes(p)),"missing pin");
+ g=visualSync(index,head,"a".repeat(40),read,"reference");
+ test(g.baseline.issues.includes("CAPTURE_NOT_REGISTERED")&&!g.integrated_visual_production_allowed,"unknown capture");
+ const c=clone(), v=c.skill_routing.visual_sync;
+ for(const r of v.lanes){r.stage="ACCEPTED";r.acceptance="OWNER_VISUAL_ACCEPTED";r.legacy_fallback=false;}
+ v.baseline.owner_visual_accepted=true;v.baseline.legacy_lanes=[];v.baseline.consumer_blobs={...v.tracked_blobs};
+ g=visualSync(c,head,v.baseline.source_sha,read);
+ test(g.status==="READY_FOR_SCOPE_REVIEW"&&g.integrated_visual_production_allowed,"hypothetical exact accepted state");
+ test(!visualSync(c,head,v.baseline.source_sha,read,"candidate").integrated_visual_production_allowed,"candidate never authorizes integrated");
+ test(visualSync(c,head,v.baseline.source_sha,k=>k===p?"b".repeat(40):read(k)).status==="BLOCKED","changed accepted consumer fails");
+ delete v.baseline.consumer_blobs;
+ test(visualSync(c,head,v.baseline.source_sha,read).status==="BLOCKED","missing capture manifest fails");
+ test(needsVisualSync({domain:"ci"},"INTELLIGENT HARNESS CROSS-SYSTEM SYNCHRONIZATION"),"cross sync detection");
+ return {checks:count,synthetic_acceptance_only:true};
+}
+
+module.exports={normalize,routeTask,recoveryPacket,selfTest,discover,discoverySelfTest,sliceAllowed,sliceText,assessSkill,capability,needsVisualSync,visualSync,visualSyncSummary,visualSyncSelfTest};
 if(require.main===module){
  const {execFileSync}=require("node:child_process");
  const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:8*1024*1024});
  async function main(){
   const args=process.argv.slice(2),get=(key)=>{const i=args.indexOf(key);return i<0?undefined:args[i+1];};
-  if(args.includes("--help")){console.log("tmb_skill_router --expected-head SHA [--task TEXT|--domain DOMAIN] [--recover] | --discover-list | --discover ID | --slice PATH --offset N --length N | --self-test");return;}
+  if(args.includes("--help")){console.log("tmb_skill_router --expected-head SHA [--task TEXT|--domain DOMAIN] [--recover] | --discover-list | --discover ID | --slice PATH --offset N --length N | --visual-sync [--baseline-sha SHA] [--visual-intent production|reference|candidate] | --self-test");return;}
   const head=git("rev-parse","HEAD").trim(),branch=git("rev-parse","--abbrev-ref","HEAD").trim();
   if(get("--expected-head")!==head)throw Error("provide --expected-head from verified live PR72 HEAD; sync checkout if mismatched");
   const index=JSON.parse(git("show",head+":docs/operations/luna/GAMEPLAY_INDEX.json"));
   if(branch!==index.branch)throw Error("wrong branch; no routing from main");
   const read=p=>git("show",head+":"+p),checkpoint=()=>read("CURRENT_CHECKPOINT.md");
+  const blobAt=p=>git("rev-parse","--verify",head+":"+p).trim();
+  const runVisual=()=>visualSync(index,head,get("--baseline-sha"),blobAt,get("--visual-intent")||"production");
   let result;
-  if(args.includes("--discover-list"))result={capabilities:Object.entries(index.skill_routing.discovery.capabilities).map(([id,c])=>({id,public_query:c.query})),network:false};
+  if(args.includes("--visual-sync")){result=runVisual();if(result.status==="BLOCKED"&&result.intent==="production")process.exitCode=2;}
+  else if(args.includes("--discover-list"))result={capabilities:Object.entries(index.skill_routing.discovery.capabilities).map(([id,c])=>({id,public_query:c.query})),network:false};
   else if(args.includes("--discover")){result=await discover(index,get("--discover"));if(result.status==="DISCOVERY_BLOCKED")process.exitCode=2;}
   else if(args.includes("--slice")){
    const path=get("--slice");if(!sliceAllowed(index,path))throw Error("path is not an approved scoped text reference");
@@ -232,10 +309,19 @@ if(require.main===module){
    for(const path of scopePaths.concat(skillPaths)){if(!git("ls-tree",head,"--",path).trim())throw Error("missing tracked path "+path);}
    const preview=sliceText(index,"CURRENT_CHECKPOINT.md",checkpoint(),0,1024,head,git("rev-parse",head+":CURRENT_CHECKPOINT.md").trim());
    if(preview.text!==checkpoint().slice(0,1024))throw Error("committed slice mismatch");
-   result={...base,head,branch,tracked_scope_paths:scopePaths.length,tracked_skill_paths:skillPaths.length,discovery,committed_slice_verified:true};
+   result={...base,head,branch,tracked_scope_paths:scopePaths.length,tracked_skill_paths:skillPaths.length,discovery,visual_sync:visualSyncSelfTest(index,head),committed_slice_verified:true};
   }else{
    const route=routeTask(index,get("--task")||"",get("--domain"));
-   result=args.includes("--recover")?recoveryPacket(index,checkpoint(),route,head,branch,Number(get("--max-chars")||12000)):route;
+   if(needsVisualSync(route,get("--task")||"")){
+    const gate=runVisual(), summary=visualSyncSummary(gate);
+    if(args.includes("--recover")){
+     const cap=Number(get("--max-chars")||12000), reserve=JSON.stringify(summary).length+40;
+     if(cap-reserve<4000)throw Error("visual gate plus recovery exceeds requested budget; use --visual-sync separately");
+     result={...recoveryPacket(index,checkpoint(),route,head,branch,cap-reserve),visual_sync:summary};
+     if(JSON.stringify(result).length>cap)throw Error("visual recovery exceeds requested budget");
+    }else result={...route,visual_sync:summary};
+    if(gate.status==="BLOCKED"&&gate.intent==="production")process.exitCode=2;
+   }else result=args.includes("--recover")?recoveryPacket(index,checkpoint(),route,head,branch,Number(get("--max-chars")||12000)):route;
   }
   const output=JSON.stringify(result);
   if(output.length>16000)throw Error("packet exceeds absolute budget; narrow scope");
