@@ -12874,6 +12874,23 @@ func _refresh_multicamp_hunt_panel() -> void:
     b3_hunt_deploy_button.visible = false
     b3_hunt_save_button.disabled = runtime_session == null or runtime_session.owner.runtime_write_blocked
     var p0_running := running and PveDistributedWorldV1.enabled(population)
+    # GS01: presentation reads only the committed latest-per-slot receipt ledger.
+    # Existing HP0 payout and canonical finite-claim paths are untouched.
+    var loot_feed := b3_hunt_panel.get_node_or_null("GS01LootFeed") as Control
+    if p0_running:
+        if loot_feed == null:
+            loot_feed = preload("res://src/presentation/uiux/gs01_loot_feed.gd").new()
+            loot_feed.name = "GS01LootFeed"
+            b3_hunt_panel.add_child(loot_feed)
+            loot_feed.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+            loot_feed.offset_left = -304.0
+            loot_feed.offset_right = -16.0
+            loot_feed.offset_top = 116.0
+            loot_feed.offset_bottom = 310.0
+        loot_feed.show()
+        loot_feed.call("observe",encounter,population.get("p0_kill_rewards",{}),state)
+    elif loot_feed != null:
+        loot_feed.hide()
     p0_add_hunter_button.visible = p0_running
     p0_withdraw_hunter_button.visible = p0_running
     p0_close_map_button.visible = p0_running
@@ -12941,6 +12958,10 @@ func _refresh_multicamp_hunt_panel() -> void:
 func _set_hunt_presentation_layout(use_live_map: bool) -> void:
     if b3_hunt_facts == null:
         return
+    if not use_live_map and b3_hunt_panel != null:
+        var loot_feed := b3_hunt_panel.get_node_or_null("GS01LootFeed") as Control
+        if loot_feed != null:
+            loot_feed.hide()
     var viewport_size := get_viewport_rect().size
     if b3_hunt_layout_initialized and b3_hunt_layout_live_mode == use_live_map \
             and b3_hunt_layout_viewport_size.is_equal_approx(viewport_size):
