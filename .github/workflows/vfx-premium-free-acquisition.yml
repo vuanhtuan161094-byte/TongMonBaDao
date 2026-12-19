@@ -1,0 +1,114 @@
+name: Premium free VFX acquisition probe
+on:
+  push:
+    branches: [research/premium-vfx-free-source-20261219]
+    paths: ['.github/workflows/vfx-premium-free-acquisition.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect publisher free downloads in isolated browser
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/vfx_receipts"
+          python -m pip install -q playwright pillow
+          python -m playwright install chromium
+          python - <<'PY'
+          import os, re, json, tempfile, hashlib, zipfile, pathlib
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from io import BytesIO
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"vfx_receipts"
+          # Do not publish or transfer source files or derived images: this repo is public.
+          specs=[
+            ("Eric Starter","https://wangray0110.itch.io/free-rpg-vfx-sprite-sheet-starter-pack/purchase","itch"),
+            ("Dreams Circle Slash SAMPLE","https://dreams-circle.itch.io/evfx-slash","demo"),
+            ("Eric Magic Circle","https://booth.pm/en/items/7681128","booth"),
+            ("4K Elemental Magic","https://www.fab.com/listings/61a52842-32f6-44ad-9ec2-82957d4304fa","fab"),
+          ]
+          def inspect_zip(path):
+            result={"bytes":path.stat().st_size,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+            if not zipfile.is_zipfile(path):
+              result["status"]="NOT_ZIP"; return result
+            with zipfile.ZipFile(path) as z:
+              result["crc_pass"]=z.testzip() is None
+              files=[i for i in z.infolist() if not i.is_dir()]
+              result["file_count"]=len(files)
+              result["extensions"]={}
+              for i in files:
+                ext=pathlib.PurePosixPath(i.filename).suffix.lower()
+                result["extensions"][ext]=result["extensions"].get(ext,0)+1
+              result["image_metadata"]=[]
+              for i in files:
+                if pathlib.PurePosixPath(i.filename).suffix.lower() not in (".png",".gif",".webp"): continue
+                if i.file_size>32_000_000: continue
+                try:
+                  im=Image.open(BytesIO(z.read(i)))
+                  result["image_metadata"].append({"file":i.filename,"size":im.size,"mode":im.mode,"frames":getattr(im,"n_frames",1)})
+                except Exception: pass
+                if len(result["image_metadata"])>=100: break
+              result["license_files"]=[i.filename for i in files if re.search(r"license|licence|terms|readme|manual",i.filename,re.I)]
+              result["status"]="DOWNLOADED_TEMPORARY"
+            return result
+          rows=[]
+          with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            for name,url,kind in specs:
+              row={"name":name,"publisher":url,"status":"HOLD"}
+              ctx=browser.new_context(accept_downloads=True)
+              page=ctx.new_page()
+              page.set_default_timeout(7000)
+              try:
+                response=page.goto(url,wait_until="domcontentloaded",timeout=18000)
+                row["http_status"]=response.status if response else None
+                row["page_title"]=page.title()
+                if kind=="fab":
+                  row["status"]="ACCOUNT_LICENSE_HOLD"; rows.append(row);ctx.close();continue
+                if kind=="itch":
+                  loc=page.get_by_text("No thanks, just take me to the downloads",exact=False)
+                  if loc.count(): loc.first.click()
+                  loc=page.get_by_role("button",name="Download",exact=True)
+                  if not loc.count(): loc=page.get_by_role("link",name="Download",exact=True)
+                  if not loc.count(): loc=page.locator(".download_btn")
+                elif kind=="demo":
+                  loc=page.locator(".demo_download .download_btn, .demo_downloads .download_btn, .demo_download .button, .demo_downloads .button")
+                  if not loc.count():
+                    loc=page.locator(".upload_list .upload").filter(has_text="EVFX Slash SAMPLE.zip").locator(".download_btn")
+                else:
+                  loc=page.get_by_role("link",name=re.compile("Free Download"))
+                if not loc.count():
+                  row["status"]="PUBLIC_DOWNLOAD_CONTROL_NOT_FOUND"
+                else:
+                  try:
+                    with page.expect_download(timeout=20000) as event:
+                      loc.first.click()
+                    dl=event.value
+                    with tempfile.TemporaryDirectory() as td:
+                      path=pathlib.Path(td)/"download.zip"
+                      dl.save_as(path)
+                      row.update(inspect_zip(path))
+                      row["source_retention"]="TEMP_ONLY_NO_PUBLIC_REDISTRIBUTION"
+                  except Exception as e:
+                    row["status"]="DOWNLOAD_NOT_COMPLETED"
+                    row["error"]=str(e).splitlines()[0][:200]
+                    row["final_page_title"]=page.title()
+              except Exception as e:
+                row["error"]=str(e).splitlines()[0][:200]
+                row["status"]="ACCESS_FAILED"
+              rows.append(row);ctx.close()
+            browser.close()
+          (out/"receipt.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          for row in rows:
+            print(json.dumps({k:v for k,v in row.items() if k!="image_metadata"},ensure_ascii=False))
+          PY
+      - name: Retain only non-asset inspection receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: premium-free-vfx-inspection-receipt
+          path: ${{ runner.temp }}/vfx_receipts/receipt.json
+          if-no-files-found: warn
+          retention-days: 3
