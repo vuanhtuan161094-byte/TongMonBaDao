@@ -1,0 +1,3033 @@
+{
+  "schema_version": "reference-queue-1.0",
+  "scope": "TOTAL COMMERCIAL GAME VFX ACQUISITION / metadata-only first pass",
+  "base_head": "5316b43487fa71c45ed2900169493e1810905b50",
+  "source": {
+    "repository": "4azuo/GuiGuBaHuang-ModLib",
+    "commit": "b4d2ed3e17559f965f5f0fd43f110e56f0f83597",
+    "blob_sha": "44a9d28f6c23aebd655153ea942d2d8a9d19f560",
+    "path": "docs/Effects/Skill/index.json",
+    "catalog_count": 1525,
+    "source_visible": 1400,
+    "source_note": "WebP battle recordings are Git LFS pointers in connector responses, not original RGBA texture or standalone prefab. No binaries copied."
+  },
+  "selection_method": "Deterministic tag/usage/shape grouping; excludes invisible, faint, unseen, basic attacks, status icons and static motion. Prioritizes large/huge and particle complexity. Screening queue only, NOT a verified visual top 100 or import manifest.",
+  "statistics": {
+    "candidate_count": 100,
+    "groups": {
+      "LINH_THU": 6,
+      "VAN_KIEM": 14,
+      "DAO_TRAM": 10,
+      "THIEN_LOI": 10,
+      "HOA_DIEM": 10,
+      "BANG_THUY": 10,
+      "PHONG_VUC": 10,
+      "DIA_MACH": 10,
+      "MOC_LINH": 10,
+      "PHAP_TRAN": 10
+    },
+    "acquired": 0,
+    "visually_verified": 0,
+    "godot_imported": 0
+  },
+  "other_sources": [
+    {
+      "game": "Kiếm Thế VNG/Xoyo",
+      "url": "https://admin.jxdocs.com/resource-monitor",
+      "status": "REFERENCE_ONLY_EXPORT_PAID_HOLD"
+    },
+    {
+      "game": "Võ Lâm 2",
+      "url": "https://admin.jxdocs.com/resource-monitor/jx2",
+      "status": "REFERENCE_ONLY_EXPORT_PAID_HOLD"
+    },
+    {
+      "game": "Ngạo Kiếm Vô Song",
+      "url": "https://admin.jxdocs.com/tai-nguyen-spr/69",
+      "status": "PAID_HOLD"
+    },
+    {
+      "game": "Phong Thần",
+      "url": "https://fs.seayoo.com/",
+      "status": "SOURCE_BINARY_NOT_RETRIEVED"
+    }
+  ],
+  "records": [
+    {
+      "candidate_id": "CGVFX-001",
+      "group": "LINH_THU",
+      "source_index": 456,
+      "name": "jiaolongchong",
+      "prefab_path": "Effect\\Battle\\Skill\\jiaolongchong",
+      "reference_file": "0456_jiaolongchong.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0456_jiaolongchong.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "dragon",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "frost",
+        "thunder"
+      ],
+      "source_usage": [
+        "charge",
+        "beam"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 20,
+      "source_duration_ms": 101,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-002",
+      "group": "LINH_THU",
+      "source_index": 126,
+      "name": "chongmingchong2",
+      "prefab_path": "Effect\\Battle\\Skill\\chongmingchong2",
+      "reference_file": "0126_chongmingchong2.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0126_chongmingchong2.webp",
+      "source_tags": [
+        "bird",
+        "feathers",
+        "green",
+        "lingering"
+      ],
+      "source_elements": [
+        "wood",
+        "wind"
+      ],
+      "source_usage": [
+        "charge",
+        "beam",
+        "field"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-down-right",
+      "source_particle_system_count": 19,
+      "source_duration_ms": 1973,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-003",
+      "group": "LINH_THU",
+      "source_index": 125,
+      "name": "chongmingchong",
+      "prefab_path": "Effect\\Battle\\Skill\\chongmingchong",
+      "reference_file": "0125_chongmingchong.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0125_chongmingchong.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "bird",
+        "feathers"
+      ],
+      "source_elements": [
+        "wood",
+        "wind"
+      ],
+      "source_usage": [
+        "charge",
+        "beam",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": 20,
+      "source_duration_ms": 101,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-004",
+      "group": "LINH_THU",
+      "source_index": 281,
+      "name": "fenghuang_gongji3",
+      "prefab_path": "Effect\\Battle\\Skill\\fenghuang_gongji3",
+      "reference_file": "0281_fenghuang_gongji3.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0281_fenghuang_gongji3.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "phoenix",
+        "rays"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 27,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-005",
+      "group": "LINH_THU",
+      "source_index": 457,
+      "name": "jiaolongchong2",
+      "prefab_path": "Effect\\Battle\\Skill\\jiaolongchong2",
+      "reference_file": "0457_jiaolongchong2.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0457_jiaolongchong2.webp",
+      "source_tags": [
+        "dragon",
+        "blue",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "frost",
+        "thunder"
+      ],
+      "source_usage": [
+        "charge",
+        "beam"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 20,
+      "source_duration_ms": 2388,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-006",
+      "group": "LINH_THU",
+      "source_index": 278,
+      "name": "fenghuang",
+      "prefab_path": "Effect\\Battle\\Skill\\fenghuang",
+      "reference_file": "0278_fenghuang.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0278_fenghuang.webp",
+      "source_tags": [
+        "phoenix",
+        "wings",
+        "repeating"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "summon",
+        "charge"
+      ],
+      "source_size": "large",
+      "source_motion": "expanding",
+      "source_particle_system_count": 18,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-007",
+      "group": "VAN_KIEM",
+      "source_index": 1234,
+      "name": "xianfa_jianxian_zhan_bai",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_jianxian_zhan_bai",
+      "reference_file": "1234_xianfa_jianxian_zhan_bai.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1234_xianfa_jianxian_zhan_bai.webp",
+      "source_tags": [
+        "screen-wide",
+        "white",
+        "radial",
+        "ultimate"
+      ],
+      "source_elements": [
+        "sword"
+      ],
+      "source_usage": [
+        "slash",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "rising",
+      "source_particle_system_count": 16,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-008",
+      "group": "VAN_KIEM",
+      "source_index": 453,
+      "name": "jianxian_jianyiqinxizhansha",
+      "prefab_path": "Effect\\Battle\\Skill\\jianxian_jianyiqinxizhansha",
+      "reference_file": "0453_jianxian_jianyiqinxizhansha.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0453_jianxian_jianyiqinxizhansha.webp",
+      "source_tags": [
+        "screen-wide",
+        "ultimate",
+        "cyan",
+        "dark-screen"
+      ],
+      "source_elements": [
+        "sword",
+        "frost"
+      ],
+      "source_usage": [
+        "slash",
+        "beam"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 44,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-009",
+      "group": "VAN_KIEM",
+      "source_index": 737,
+      "name": "lisi_kaitian_baokai",
+      "prefab_path": "Effect\\Battle\\Skill\\lisi_kaitian_baokai",
+      "reference_file": "0737_lisi_kaitian_baokai.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0737_lisi_kaitian_baokai.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "screen-flash",
+        "ultimate"
+      ],
+      "source_elements": [
+        "sword",
+        "frost"
+      ],
+      "source_usage": [
+        "beam",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": 24,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-010",
+      "group": "VAN_KIEM",
+      "source_index": 742,
+      "name": "lisi_wanjianbengta_dilie",
+      "prefab_path": "Effect\\Battle\\Skill\\lisi_wanjianbengta_dilie",
+      "reference_file": "0742_lisi_wanjianbengta_dilie.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0742_lisi_wanjianbengta_dilie.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "screen-wide",
+        "ground-crack",
+        "ultimate"
+      ],
+      "source_elements": [
+        "sword",
+        "thunder",
+        "earth"
+      ],
+      "source_usage": [
+        "aoe",
+        "beam",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "expanding",
+      "source_particle_system_count": 38,
+      "source_duration_ms": 307,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-011",
+      "group": "VAN_KIEM",
+      "source_index": 873,
+      "name": "mojian_jianzhen_tianyun",
+      "prefab_path": "Effect\\Battle\\Skill\\mojian_jianzhen_tianyun",
+      "reference_file": "0873_mojian_jianzhen_tianyun.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0873_mojian_jianzhen_tianyun.webp",
+      "source_tags": [
+        "purple",
+        "formation",
+        "glowing-disc"
+      ],
+      "source_elements": [
+        "sword"
+      ],
+      "source_usage": [
+        "field",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 22,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-012",
+      "group": "VAN_KIEM",
+      "source_index": 450,
+      "name": "jianxian_gongji2chongji",
+      "prefab_path": "Effect\\Battle\\Skill\\jianxian_gongji2chongji",
+      "reference_file": "0450_jianxian_gongji2chongji.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0450_jianxian_gongji2chongji.webp",
+      "source_tags": [
+        "dash",
+        "cyan",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "sword",
+        "frost"
+      ],
+      "source_usage": [
+        "charge",
+        "beam",
+        "slash"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-left",
+      "source_particle_system_count": 35,
+      "source_duration_ms": 309,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-013",
+      "group": "VAN_KIEM",
+      "source_index": 1232,
+      "name": "xianfa_jianxian_bajian",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_jianxian_bajian",
+      "reference_file": "1232_xianfa_jianxian_bajian.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1232_xianfa_jianxian_bajian.webp",
+      "source_tags": [
+        "screen-darken",
+        "sword-light",
+        "star-burst",
+        "ultimate"
+      ],
+      "source_elements": [
+        "sword",
+        "frost"
+      ],
+      "source_usage": [
+        "beam",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-down-left",
+      "source_particle_system_count": 135,
+      "source_duration_ms": 1649,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-014",
+      "group": "VAN_KIEM",
+      "source_index": 738,
+      "name": "lisi_leijian",
+      "prefab_path": "Effect\\Battle\\Skill\\lisi_leijian",
+      "reference_file": "0738_lisi_leijian.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0738_lisi_leijian.webp",
+      "source_tags": [
+        "warning-circle",
+        "sword-rain",
+        "blue",
+        "repeating"
+      ],
+      "source_elements": [
+        "thunder",
+        "sword"
+      ],
+      "source_usage": [
+        "field",
+        "rain"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 73,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-015",
+      "group": "VAN_KIEM",
+      "source_index": 728,
+      "name": "lisi_jianqizongheng_dq_da",
+      "prefab_path": "Effect\\Battle\\Skill\\lisi_jianqizongheng_dq_da",
+      "reference_file": "0728_lisi_jianqizongheng_dq_da.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0728_lisi_jianqizongheng_dq_da.webp",
+      "source_tags": [
+        "warning-lane",
+        "blue",
+        "wide"
+      ],
+      "source_elements": [
+        "sword",
+        "frost"
+      ],
+      "source_usage": [
+        "beam",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 23,
+      "source_duration_ms": 102,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-016",
+      "group": "VAN_KIEM",
+      "source_index": 455,
+      "name": "Jianzhen",
+      "prefab_path": "Effect\\Battle\\Skill\\Jianzhen",
+      "reference_file": "0455_Jianzhen.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0455_Jianzhen.webp",
+      "source_tags": [
+        "formation",
+        "sword-rain",
+        "golden"
+      ],
+      "source_elements": [
+        "sword"
+      ],
+      "source_usage": [
+        "field",
+        "rain"
+      ],
+      "source_size": "large",
+      "source_motion": "expanding",
+      "source_particle_system_count": 13,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-017",
+      "group": "VAN_KIEM",
+      "source_index": 449,
+      "name": "jianxian_gongji1",
+      "prefab_path": "Effect\\Battle\\Skill\\jianxian_gongji1",
+      "reference_file": "0449_jianxian_gongji1.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0449_jianxian_gongji1.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "sword-light",
+        "cyan"
+      ],
+      "source_elements": [
+        "sword",
+        "frost"
+      ],
+      "source_usage": [
+        "beam",
+        "slash"
+      ],
+      "source_size": "medium",
+      "source_motion": "rising",
+      "source_particle_system_count": 27,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-018",
+      "group": "VAN_KIEM",
+      "source_index": 1207,
+      "name": "tianjianshi",
+      "prefab_path": "Effect\\Battle\\Skill\\tianjianshi",
+      "reference_file": "1207_tianjianshi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1207_tianjianshi.webp",
+      "source_tags": [
+        "golden",
+        "light-pillar",
+        "dome"
+      ],
+      "source_elements": [
+        "sword"
+      ],
+      "source_usage": [
+        "beam",
+        "aoe"
+      ],
+      "source_size": "medium",
+      "source_motion": "moving-down-left",
+      "source_particle_system_count": 29,
+      "source_duration_ms": 1976,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-019",
+      "group": "VAN_KIEM",
+      "source_index": 729,
+      "name": "lisi_jianqizongheng_dq_da_wanjia",
+      "prefab_path": "Effect\\Battle\\Skill\\lisi_jianqizongheng_dq_da_wanjia",
+      "reference_file": "0729_lisi_jianqizongheng_dq_da_wanjia.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0729_lisi_jianqizongheng_dq_da_wanjia.webp",
+      "source_tags": [
+        "golden",
+        "sword-qi",
+        "player"
+      ],
+      "source_elements": [
+        "sword",
+        "fire"
+      ],
+      "source_usage": [
+        "slash",
+        "projectile"
+      ],
+      "source_size": "medium",
+      "source_motion": "burst",
+      "source_particle_system_count": 19,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-020",
+      "group": "VAN_KIEM",
+      "source_index": 730,
+      "name": "lisi_jianqizongheng_dq_da_wanjia_lan",
+      "prefab_path": "Effect\\Battle\\Skill\\lisi_jianqizongheng_dq_da_wanjia_lan",
+      "reference_file": "0730_lisi_jianqizongheng_dq_da_wanjia_lan.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0730_lisi_jianqizongheng_dq_da_wanjia_lan.webp",
+      "source_tags": [
+        "blue",
+        "sword-qi",
+        "player"
+      ],
+      "source_elements": [
+        "sword",
+        "frost"
+      ],
+      "source_usage": [
+        "slash",
+        "projectile"
+      ],
+      "source_size": "medium",
+      "source_motion": "pulsing",
+      "source_particle_system_count": 22,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-021",
+      "group": "DAO_TRAM",
+      "source_index": 1290,
+      "name": "xianfa_yuexian_fengren",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_yuexian_fengren",
+      "reference_file": "1290_xianfa_yuexian_fengren.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1290_xianfa_yuexian_fengren.webp",
+      "source_tags": [
+        "white-wind",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "slash",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 16,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-022",
+      "group": "DAO_TRAM",
+      "source_index": 1324,
+      "name": "xingtian4_daoguang",
+      "prefab_path": "Effect\\Battle\\Skill\\xingtian4_daoguang",
+      "reference_file": "1324_xingtian4_daoguang.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1324_xingtian4_daoguang.webp",
+      "source_tags": [
+        "red-band",
+        "screen-edge"
+      ],
+      "source_elements": [
+        "blade",
+        "fire"
+      ],
+      "source_usage": [
+        "slash",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 99,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-023",
+      "group": "DAO_TRAM",
+      "source_index": 1135,
+      "name": "shenshou_qique_liejie",
+      "prefab_path": "Effect\\Battle\\Skill\\shenshou_qique_liejie",
+      "reference_file": "1135_shenshou_qique_liejie.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1135_shenshou_qique_liejie.webp",
+      "source_tags": [
+        "white",
+        "giant-crescent"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "slash",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-left",
+      "source_particle_system_count": 16,
+      "source_duration_ms": 1741,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-024",
+      "group": "DAO_TRAM",
+      "source_index": 1421,
+      "name": "zhangsan2_jineng1",
+      "prefab_path": "Effect\\Battle\\Skill\\zhangsan2_jineng1",
+      "reference_file": "1421_zhangsan2_jineng1.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1421_zhangsan2_jineng1.webp",
+      "source_tags": [
+        "golden",
+        "crescents",
+        "sparks"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "slash",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 17,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-025",
+      "group": "DAO_TRAM",
+      "source_index": 1422,
+      "name": "zhangsan2_jineng2",
+      "prefab_path": "Effect\\Battle\\Skill\\zhangsan2_jineng2",
+      "reference_file": "1422_zhangsan2_jineng2.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1422_zhangsan2_jineng2.webp",
+      "source_tags": [
+        "warning-lanes",
+        "delayed",
+        "red-slash",
+        "fire"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "slash",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-down-right",
+      "source_particle_system_count": 54,
+      "source_duration_ms": 207,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-026",
+      "group": "DAO_TRAM",
+      "source_index": 724,
+      "name": "lisi_jianqizongheng_dg2",
+      "prefab_path": "Effect\\Battle\\Skill\\lisi_jianqizongheng_dg2",
+      "reference_file": "0724_lisi_jianqizongheng_dg2.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0724_lisi_jianqizongheng_dg2.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "blue-slash"
+      ],
+      "source_elements": [
+        "blade",
+        "frost"
+      ],
+      "source_usage": [
+        "slash",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 18,
+      "source_duration_ms": 4843,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-027",
+      "group": "DAO_TRAM",
+      "source_index": 1437,
+      "name": "zhangsan_jineng1",
+      "prefab_path": "Effect\\Battle\\Skill\\zhangsan_jineng1",
+      "reference_file": "1437_zhangsan_jineng1.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1437_zhangsan_jineng1.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "golden-sweep"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "beam",
+        "slash"
+      ],
+      "source_size": "medium",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 26,
+      "source_duration_ms": 2356,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-028",
+      "group": "DAO_TRAM",
+      "source_index": 410,
+      "name": "huangou_huikan",
+      "prefab_path": "Effect\\Battle\\Skill\\huangou_huikan",
+      "reference_file": "0410_huangou_huikan.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0410_huangou_huikan.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "dust"
+      ],
+      "source_elements": [
+        "blade",
+        "earth",
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "medium",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 26,
+      "source_duration_ms": 1645,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-029",
+      "group": "DAO_TRAM",
+      "source_index": 152,
+      "name": "dadaozhan2Dlc",
+      "prefab_path": "Effect\\Battle\\Skill\\dadaozhan2Dlc",
+      "reference_file": "0152_dadaozhan2Dlc.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0152_dadaozhan2Dlc.webp",
+      "source_tags": [
+        "swing",
+        "red"
+      ],
+      "source_elements": [
+        "blade",
+        "fire"
+      ],
+      "source_usage": [
+        "slash",
+        "hit"
+      ],
+      "source_size": "medium",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 13,
+      "source_duration_ms": 1443,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-030",
+      "group": "DAO_TRAM",
+      "source_index": 149,
+      "name": "dadaoxuanzhuan",
+      "prefab_path": "Effect\\Battle\\Skill\\dadaoxuanzhuan",
+      "reference_file": "0149_dadaoxuanzhuan.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0149_dadaoxuanzhuan.webp",
+      "source_tags": [
+        "spin",
+        "red",
+        "flying-blades"
+      ],
+      "source_elements": [
+        "blade",
+        "fire"
+      ],
+      "source_usage": [
+        "slash",
+        "aoe"
+      ],
+      "source_size": "medium",
+      "source_motion": "pulsing",
+      "source_particle_system_count": 14,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-031",
+      "group": "THIEN_LOI",
+      "source_index": 1255,
+      "name": "xianfa_lizhu1_qiang",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_lizhu1_qiang",
+      "reference_file": "1255_xianfa_lizhu1_qiang.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1255_xianfa_lizhu1_qiang.webp",
+      "source_tags": [
+        "screen-darken",
+        "blue",
+        "spear-burst",
+        "ultimate"
+      ],
+      "source_elements": [
+        "spear",
+        "frost",
+        "thunder"
+      ],
+      "source_usage": [
+        "beam",
+        "thrust"
+      ],
+      "source_size": "huge",
+      "source_motion": "pulsing",
+      "source_particle_system_count": 85,
+      "source_duration_ms": 725,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-032",
+      "group": "THIEN_LOI",
+      "source_index": 1263,
+      "name": "xianfa_lizhu_qiang_juda",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_lizhu_qiang_juda",
+      "reference_file": "1263_xianfa_lizhu_qiang_juda.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1263_xianfa_lizhu_qiang_juda.webp",
+      "source_tags": [
+        "giant-spear",
+        "lightning",
+        "screen-flash",
+        "ultimate"
+      ],
+      "source_elements": [
+        "spear",
+        "thunder"
+      ],
+      "source_usage": [
+        "beam",
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 53,
+      "source_duration_ms": 2284,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-033",
+      "group": "THIEN_LOI",
+      "source_index": 1334,
+      "name": "xingtian_tuqi",
+      "prefab_path": "Effect\\Battle\\Skill\\xingtian_tuqi",
+      "reference_file": "1334_xingtian_tuqi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1334_xingtian_tuqi.webp",
+      "source_tags": [
+        "radial",
+        "screen-wide",
+        "magenta-flare"
+      ],
+      "source_elements": [
+        "thunder"
+      ],
+      "source_usage": [
+        "aoe",
+        "charge"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-down-left",
+      "source_particle_system_count": 19,
+      "source_duration_ms": 209,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-034",
+      "group": "THIEN_LOI",
+      "source_index": 903,
+      "name": "ntgm_baoyu",
+      "prefab_path": "Effect\\Battle\\Skill\\ntgm_baoyu",
+      "reference_file": "0903_ntgm_baoyu.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0903_ntgm_baoyu.webp",
+      "source_tags": [
+        "storm",
+        "dark-cloud",
+        "lightning"
+      ],
+      "source_elements": [
+        "thunder",
+        "frost"
+      ],
+      "source_usage": [
+        "rain",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 13,
+      "source_duration_ms": 308,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-035",
+      "group": "THIEN_LOI",
+      "source_index": 1045,
+      "name": "ql_shenan_duwu",
+      "prefab_path": "Effect\\Battle\\Skill\\ql_shenan_duwu",
+      "reference_file": "1045_ql_shenan_duwu.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1045_ql_shenan_duwu.webp",
+      "source_tags": [
+        "purple",
+        "mist",
+        "sparks",
+        "persistent"
+      ],
+      "source_elements": [
+        "wood",
+        "thunder"
+      ],
+      "source_usage": [
+        "field",
+        "debuff"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 27,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-036",
+      "group": "THIEN_LOI",
+      "source_index": 646,
+      "name": "lei_gongji3",
+      "prefab_path": "Effect\\Battle\\Skill\\lei_gongji3",
+      "reference_file": "0646_lei_gongji3.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0646_lei_gongji3.webp",
+      "source_tags": [
+        "radial",
+        "red-white",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "thunder"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": null,
+      "source_duration_ms": 3190,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-037",
+      "group": "THIEN_LOI",
+      "source_index": 940,
+      "name": "nvwa_shenshizhiwei_bao",
+      "prefab_path": "Effect\\Battle\\Skill\\nvwa_shenshizhiwei_bao",
+      "reference_file": "0940_nvwa_shenshizhiwei_bao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0940_nvwa_shenshizhiwei_bao.webp",
+      "source_tags": [
+        "rainbow",
+        "light-pillar",
+        "lightning",
+        "smoke"
+      ],
+      "source_elements": [
+        "thunder"
+      ],
+      "source_usage": [
+        "explosion",
+        "beam",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 56,
+      "source_duration_ms": 3047,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-038",
+      "group": "THIEN_LOI",
+      "source_index": 770,
+      "name": "long_tuxi",
+      "prefab_path": "Effect\\Battle\\Skill\\long_tuxi",
+      "reference_file": "0770_long_tuxi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0770_long_tuxi.webp",
+      "source_tags": [
+        "energy-ball",
+        "rays",
+        "blue"
+      ],
+      "source_elements": [
+        "thunder",
+        "frost"
+      ],
+      "source_usage": [
+        "charge",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 81,
+      "source_duration_ms": 5325,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-039",
+      "group": "THIEN_LOI",
+      "source_index": 1177,
+      "name": "suanyu_huyao_bao",
+      "prefab_path": "Effect\\Battle\\Skill\\suanyu_huyao_bao",
+      "reference_file": "1177_suanyu_huyao_bao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1177_suanyu_huyao_bao.webp",
+      "source_tags": [
+        "purple",
+        "lightning",
+        "dark"
+      ],
+      "source_elements": [
+        "thunder"
+      ],
+      "source_usage": [
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 30,
+      "source_duration_ms": 1042,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-040",
+      "group": "THIEN_LOI",
+      "source_index": 131,
+      "name": "chongxuzhen",
+      "prefab_path": "Effect\\Battle\\Skill\\chongxuzhen",
+      "reference_file": "0131_chongxuzhen.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0131_chongxuzhen.webp",
+      "source_tags": [
+        "formation",
+        "purple",
+        "lightning"
+      ],
+      "source_elements": [
+        "thunder"
+      ],
+      "source_usage": [
+        "field",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 40,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-041",
+      "group": "HOA_DIEM",
+      "source_index": 1431,
+      "name": "zhangsan2_jineng5_bao_wanjia",
+      "prefab_path": "Effect\\Battle\\Skill\\zhangsan2_jineng5_bao_wanjia",
+      "reference_file": "1431_zhangsan2_jineng5_bao_wanjia.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1431_zhangsan2_jineng5_bao_wanjia.webp",
+      "source_tags": [
+        "meteor",
+        "player",
+        "ultimate"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "rain",
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 152,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-042",
+      "group": "HOA_DIEM",
+      "source_index": 1429,
+      "name": "zhangsan2_jineng5_bao",
+      "prefab_path": "Effect\\Battle\\Skill\\zhangsan2_jineng5_bao",
+      "reference_file": "1429_zhangsan2_jineng5_bao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1429_zhangsan2_jineng5_bao.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "meteor",
+        "ultimate"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "rain",
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "expanding",
+      "source_particle_system_count": 156,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-043",
+      "group": "HOA_DIEM",
+      "source_index": 1240,
+      "name": "xianfa_jixian",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_jixian",
+      "reference_file": "1240_xianfa_jixian.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1240_xianfa_jixian.webp",
+      "source_tags": [
+        "screen-darken",
+        "golden",
+        "vortex",
+        "ultimate"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "beam",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-left",
+      "source_particle_system_count": 51,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-044",
+      "group": "HOA_DIEM",
+      "source_index": 1323,
+      "name": "xingtian4_caidi",
+      "prefab_path": "Effect\\Battle\\Skill\\xingtian4_caidi",
+      "reference_file": "1323_xingtian4_caidi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1323_xingtian4_caidi.webp",
+      "source_tags": [
+        "stomp",
+        "fire",
+        "rocks",
+        "shockwave"
+      ],
+      "source_elements": [
+        "earth",
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": 58,
+      "source_duration_ms": 405,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-045",
+      "group": "HOA_DIEM",
+      "source_index": 1325,
+      "name": "xingtian4_dunji",
+      "prefab_path": "Effect\\Battle\\Skill\\xingtian4_dunji",
+      "reference_file": "1325_xingtian4_dunji.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1325_xingtian4_dunji.webp",
+      "source_tags": [
+        "red-band",
+        "fire",
+        "shield-bash"
+      ],
+      "source_elements": [
+        "earth",
+        "fire"
+      ],
+      "source_usage": [
+        "charge",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-up-left",
+      "source_particle_system_count": 20,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-046",
+      "group": "HOA_DIEM",
+      "source_index": 192,
+      "name": "dengxian_liejiegp",
+      "prefab_path": "Effect\\Battle\\Skill\\dengxian_liejiegp",
+      "reference_file": "0192_dengxian_liejiegp.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0192_dengxian_liejiegp.webp",
+      "source_tags": [
+        "laser",
+        "smoke",
+        "ultimate"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "beam",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 40,
+      "source_duration_ms": 1039,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-047",
+      "group": "HOA_DIEM",
+      "source_index": 315,
+      "name": "gouchendilie",
+      "prefab_path": "Effect\\Battle\\Skill\\gouchendilie",
+      "reference_file": "0315_gouchendilie.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0315_gouchendilie.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "ground-crack",
+        "dust"
+      ],
+      "source_elements": [
+        "earth",
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-left",
+      "source_particle_system_count": 29,
+      "source_duration_ms": 831,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-048",
+      "group": "HOA_DIEM",
+      "source_index": 1424,
+      "name": "zhangsan2_jineng3",
+      "prefab_path": "Effect\\Battle\\Skill\\zhangsan2_jineng3",
+      "reference_file": "1424_zhangsan2_jineng3.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1424_zhangsan2_jineng3.webp",
+      "source_tags": [
+        "screen-wide",
+        "golden-orange"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "rising",
+      "source_particle_system_count": 42,
+      "source_duration_ms": 285,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-049",
+      "group": "HOA_DIEM",
+      "source_index": 582,
+      "name": "langyagezhu_nianqin_cuidi2",
+      "prefab_path": "Effect\\Battle\\Skill\\langyagezhu_nianqin_cuidi2",
+      "reference_file": "0582_langyagezhu_nianqin_cuidi2.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0582_langyagezhu_nianqin_cuidi2.webp",
+      "source_tags": [
+        "purple",
+        "shockwave",
+        "smoke"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": null,
+      "source_duration_ms": 1211,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-050",
+      "group": "HOA_DIEM",
+      "source_index": 375,
+      "name": "hanbazhengfa",
+      "prefab_path": "Effect\\Battle\\Skill\\hanbazhengfa",
+      "reference_file": "0375_hanbazhengfa.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0375_hanbazhengfa.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "sun-ray",
+        "smoke"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "beam",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-down-right",
+      "source_particle_system_count": 26,
+      "source_duration_ms": 3634,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-051",
+      "group": "BANG_THUY",
+      "source_index": 1289,
+      "name": "xianfa_yuexian_bao",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_yuexian_bao",
+      "reference_file": "1289_xianfa_yuexian_bao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1289_xianfa_yuexian_bao.webp",
+      "source_tags": [
+        "cyan",
+        "screen-wide",
+        "arcs"
+      ],
+      "source_elements": [
+        "frost",
+        "wind"
+      ],
+      "source_usage": [
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 57,
+      "source_duration_ms": 203,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-052",
+      "group": "BANG_THUY",
+      "source_index": 831,
+      "name": "mingshanyaoshou_houjiao",
+      "prefab_path": "Effect\\Battle\\Skill\\mingshanyaoshou_houjiao",
+      "reference_file": "0831_mingshanyaoshou_houjiao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0831_mingshanyaoshou_houjiao.webp",
+      "source_tags": [
+        "roar",
+        "purple",
+        "shockwave",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "aoe",
+        "debuff"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 23,
+      "source_duration_ms": 1978,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-053",
+      "group": "BANG_THUY",
+      "source_index": 169,
+      "name": "danzongjuding_gongji1",
+      "prefab_path": "Effect\\Battle\\Skill\\danzongjuding_gongji1",
+      "reference_file": "0169_danzongjuding_gongji1.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0169_danzongjuding_gongji1.webp",
+      "source_tags": [
+        "starfall",
+        "blue-fire",
+        "clouds"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "rain",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "falling",
+      "source_particle_system_count": 11,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-054",
+      "group": "BANG_THUY",
+      "source_index": 583,
+      "name": "langyagezhu_nianqin_cuidi3",
+      "prefab_path": "Effect\\Battle\\Skill\\langyagezhu_nianqin_cuidi3",
+      "reference_file": "0583_langyagezhu_nianqin_cuidi3.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0583_langyagezhu_nianqin_cuidi3.webp",
+      "source_tags": [
+        "purple",
+        "flash",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": null,
+      "source_duration_ms": 621,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-055",
+      "group": "BANG_THUY",
+      "source_index": 941,
+      "name": "nvwa_xinuaile_ai",
+      "prefab_path": "Effect\\Battle\\Skill\\nvwa_xinuaile_ai",
+      "reference_file": "0941_nvwa_xinuaile_ai.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0941_nvwa_xinuaile_ai.webp",
+      "source_tags": [
+        "screen-tint",
+        "blue",
+        "sorrow"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "aoe",
+        "debuff"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 14,
+      "source_duration_ms": 103,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-056",
+      "group": "BANG_THUY",
+      "source_index": 297,
+      "name": "fulingzhen",
+      "prefab_path": "Effect\\Battle\\Skill\\fulingzhen",
+      "reference_file": "0297_fulingzhen.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0297_fulingzhen.webp",
+      "source_tags": [
+        "formation",
+        "blue",
+        "wide"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "field",
+        "buff"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": 5,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-057",
+      "group": "BANG_THUY",
+      "source_index": 462,
+      "name": "jiaolongqiubaozha",
+      "prefab_path": "Effect\\Battle\\Skill\\jiaolongqiubaozha",
+      "reference_file": "0462_jiaolongqiubaozha.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0462_jiaolongqiubaozha.webp",
+      "source_tags": [
+        "blue",
+        "flash",
+        "debris"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 17,
+      "source_duration_ms": 1026,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-058",
+      "group": "BANG_THUY",
+      "source_index": 592,
+      "name": "langyagezhu_nianqin_longjuan_bing",
+      "prefab_path": "Effect\\Battle\\Skill\\langyagezhu_nianqin_longjuan_bing",
+      "reference_file": "0592_langyagezhu_nianqin_longjuan_bing.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0592_langyagezhu_nianqin_longjuan_bing.webp",
+      "source_tags": [
+        "ice-tornado",
+        "screen-flash",
+        "persistent"
+      ],
+      "source_elements": [
+        "frost",
+        "wind"
+      ],
+      "source_usage": [
+        "field",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": null,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-059",
+      "group": "BANG_THUY",
+      "source_index": 170,
+      "name": "danzongjuding_penhuo",
+      "prefab_path": "Effect\\Battle\\Skill\\danzongjuding_penhuo",
+      "reference_file": "0170_danzongjuding_penhuo.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0170_danzongjuding_penhuo.webp",
+      "source_tags": [
+        "blue-fire",
+        "spray",
+        "multi"
+      ],
+      "source_elements": [
+        "frost",
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 15,
+      "source_duration_ms": 2065,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-060",
+      "group": "BANG_THUY",
+      "source_index": 497,
+      "name": "jiuying_bingjiguang",
+      "prefab_path": "Effect\\Battle\\Skill\\jiuying_bingjiguang",
+      "reference_file": "0497_jiuying_bingjiguang.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0497_jiuying_bingjiguang.webp",
+      "source_tags": [
+        "laser",
+        "ice-blue",
+        "repeating"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "beam"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 29,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-061",
+      "group": "PHONG_VUC",
+      "source_index": 1288,
+      "name": "xianfa_yuexian",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_yuexian",
+      "reference_file": "1288_xianfa_yuexian.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1288_xianfa_yuexian.webp",
+      "source_tags": [
+        "screen-wide",
+        "white-light",
+        "moon",
+        "ultimate"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 14,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-062",
+      "group": "PHONG_VUC",
+      "source_index": 1133,
+      "name": "shenshou_qique_gufeng",
+      "prefab_path": "Effect\\Battle\\Skill\\shenshou_qique_gufeng",
+      "reference_file": "1133_shenshou_qique_gufeng.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1133_shenshou_qique_gufeng.webp",
+      "source_tags": [
+        "gale",
+        "white",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 12,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-063",
+      "group": "PHONG_VUC",
+      "source_index": 1280,
+      "name": "xianfa_niuxian",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_niuxian",
+      "reference_file": "1280_xianfa_niuxian.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1280_xianfa_niuxian.webp",
+      "source_tags": [
+        "screen-darken",
+        "stampede",
+        "dust",
+        "ultimate"
+      ],
+      "source_elements": [
+        "earth",
+        "wind"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "expanding",
+      "source_particle_system_count": 74,
+      "source_duration_ms": 617,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-064",
+      "group": "PHONG_VUC",
+      "source_index": 154,
+      "name": "dafeng",
+      "prefab_path": "Effect\\Battle\\Skill\\dafeng",
+      "reference_file": "0154_dafeng.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0154_dafeng.webp",
+      "source_tags": [
+        "dust",
+        "storm",
+        "shockwave"
+      ],
+      "source_elements": [
+        "wind",
+        "earth"
+      ],
+      "source_usage": [
+        "aoe",
+        "field"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 18,
+      "source_duration_ms": 822,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-065",
+      "group": "PHONG_VUC",
+      "source_index": 591,
+      "name": "langyagezhu_nianqin_longjuan",
+      "prefab_path": "Effect\\Battle\\Skill\\langyagezhu_nianqin_longjuan",
+      "reference_file": "0591_langyagezhu_nianqin_longjuan.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0591_langyagezhu_nianqin_longjuan.webp",
+      "source_tags": [
+        "warning-circle",
+        "persistent"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": null,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-066",
+      "group": "PHONG_VUC",
+      "source_index": 828,
+      "name": "mingshanyaoshou_chuidi",
+      "prefab_path": "Effect\\Battle\\Skill\\mingshanyaoshou_chuidi",
+      "reference_file": "0828_mingshanyaoshou_chuidi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0828_mingshanyaoshou_chuidi.webp",
+      "source_tags": [
+        "purple",
+        "shockwave",
+        "smoke"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 37,
+      "source_duration_ms": 825,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-067",
+      "group": "PHONG_VUC",
+      "source_index": 833,
+      "name": "mingshanyaoshou_mingqi",
+      "prefab_path": "Effect\\Battle\\Skill\\mingshanyaoshou_mingqi",
+      "reference_file": "0833_mingshanyaoshou_mingqi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0833_mingshanyaoshou_mingqi.webp",
+      "source_tags": [
+        "dark-purple",
+        "smoke-band"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "field",
+        "beam"
+      ],
+      "source_size": "large",
+      "source_motion": "expanding",
+      "source_particle_system_count": 37,
+      "source_duration_ms": 313,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-068",
+      "group": "PHONG_VUC",
+      "source_index": 784,
+      "name": "luwupao",
+      "prefab_path": "Effect\\Battle\\Skill\\luwupao",
+      "reference_file": "0784_luwupao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0784_luwupao.webp",
+      "source_tags": [
+        "ink",
+        "stampede",
+        "diagonal"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "charge",
+        "beam"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 16,
+      "source_duration_ms": 195,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-069",
+      "group": "PHONG_VUC",
+      "source_index": 863,
+      "name": "mohuashuyao_gongji2mingqi",
+      "prefab_path": "Effect\\Battle\\Skill\\mohuashuyao_gongji2mingqi",
+      "reference_file": "0863_mohuashuyao_gongji2mingqi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0863_mohuashuyao_gongji2mingqi.webp",
+      "source_tags": [
+        "dark-purple",
+        "cloud"
+      ],
+      "source_elements": [
+        "wind"
+      ],
+      "source_usage": [
+        "field",
+        "debuff"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 8,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-070",
+      "group": "PHONG_VUC",
+      "source_index": 969,
+      "name": "qingluan_gongji3",
+      "prefab_path": "Effect\\Battle\\Skill\\qingluan_gongji3",
+      "reference_file": "0969_qingluan_gongji3.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0969_qingluan_gongji3.webp",
+      "source_tags": [
+        "green-lasers",
+        "diagonal",
+        "feathers"
+      ],
+      "source_elements": [
+        "wood",
+        "wind"
+      ],
+      "source_usage": [
+        "beam",
+        "rain"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-up-left",
+      "source_particle_system_count": 18,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-071",
+      "group": "DIA_MACH",
+      "source_index": 934,
+      "name": "nvwa_rucheng2",
+      "prefab_path": "Effect\\Battle\\Skill\\nvwa_rucheng2",
+      "reference_file": "0934_nvwa_rucheng2.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0934_nvwa_rucheng2.webp",
+      "source_tags": [
+        "rainbow",
+        "screen-wide",
+        "dust",
+        "ultimate"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 21,
+      "source_duration_ms": 1726,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-072",
+      "group": "DIA_MACH",
+      "source_index": 763,
+      "name": "long_cuidi",
+      "prefab_path": "Effect\\Battle\\Skill\\long_cuidi",
+      "reference_file": "0763_long_cuidi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0763_long_cuidi.webp",
+      "source_tags": [
+        "rocks",
+        "dust",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-up-left",
+      "source_particle_system_count": 41,
+      "source_duration_ms": 1254,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-073",
+      "group": "DIA_MACH",
+      "source_index": 933,
+      "name": "nvwa_rucheng1",
+      "prefab_path": "Effect\\Battle\\Skill\\nvwa_rucheng1",
+      "reference_file": "0933_nvwa_rucheng1.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0933_nvwa_rucheng1.webp",
+      "source_tags": [
+        "rainbow",
+        "screen-wide",
+        "dust",
+        "ultimate"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": 21,
+      "source_duration_ms": 1698,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-074",
+      "group": "DIA_MACH",
+      "source_index": 1340,
+      "name": "xuanguihong",
+      "prefab_path": "Effect\\Battle\\Skill\\xuanguihong",
+      "reference_file": "1340_xuanguihong.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1340_xuanguihong.webp",
+      "source_tags": [
+        "screen-darken",
+        "radial",
+        "white"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "expanding",
+      "source_particle_system_count": 8,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-075",
+      "group": "DIA_MACH",
+      "source_index": 1151,
+      "name": "shitourengongji1",
+      "prefab_path": "Effect\\Battle\\Skill\\shitourengongji1",
+      "reference_file": "1151_shitourengongji1.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1151_shitourengongji1.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "rocks",
+        "green"
+      ],
+      "source_elements": [
+        "earth",
+        "wood"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "huge",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 22,
+      "source_duration_ms": 1036,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-076",
+      "group": "DIA_MACH",
+      "source_index": 1265,
+      "name": "xianfa_moguxian",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_moguxian",
+      "reference_file": "1265_xianfa_moguxian.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1265_xianfa_moguxian.webp",
+      "source_tags": [
+        "screen-tint",
+        "golden",
+        "top"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "aoe"
+      ],
+      "source_size": "huge",
+      "source_motion": "burst",
+      "source_particle_system_count": 83,
+      "source_duration_ms": 0,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-077",
+      "group": "DIA_MACH",
+      "source_index": 943,
+      "name": "nvwa_xinuaile_le",
+      "prefab_path": "Effect\\Battle\\Skill\\nvwa_xinuaile_le",
+      "reference_file": "0943_nvwa_xinuaile_le.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0943_nvwa_xinuaile_le.webp",
+      "source_tags": [
+        "screen-tint",
+        "brown",
+        "joy"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "aoe",
+        "buff"
+      ],
+      "source_size": "huge",
+      "source_motion": "pulsing",
+      "source_particle_system_count": 17,
+      "source_duration_ms": 2172,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-078",
+      "group": "DIA_MACH",
+      "source_index": 935,
+      "name": "nvwa_shengmingzhixi",
+      "prefab_path": "Effect\\Battle\\Skill\\nvwa_shengmingzhixi",
+      "reference_file": "0935_nvwa_shengmingzhixi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0935_nvwa_shengmingzhixi.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "rocks",
+        "lingering"
+      ],
+      "source_elements": [
+        "earth",
+        "wood"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion",
+        "field"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 46,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-079",
+      "group": "DIA_MACH",
+      "source_index": 1322,
+      "name": "xingtian2_yidong",
+      "prefab_path": "Effect\\Battle\\Skill\\xingtian2_yidong",
+      "reference_file": "1322_xingtian2_yidong.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1322_xingtian2_yidong.webp",
+      "source_tags": [
+        "dust",
+        "fire",
+        "screen-wide"
+      ],
+      "source_elements": [
+        "earth",
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "charge"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 33,
+      "source_duration_ms": 314,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-080",
+      "group": "DIA_MACH",
+      "source_index": 834,
+      "name": "mingshanyaoshou_yueqibao",
+      "prefab_path": "Effect\\Battle\\Skill\\mingshanyaoshou_yueqibao",
+      "reference_file": "0834_mingshanyaoshou_yueqibao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0834_mingshanyaoshou_yueqibao.webp",
+      "source_tags": [
+        "purple",
+        "rocks",
+        "shockwave"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "explosion",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 32,
+      "source_duration_ms": 1776,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-081",
+      "group": "MOC_LINH",
+      "source_index": 127,
+      "name": "chongmingjiguang",
+      "prefab_path": "Effect\\Battle\\Skill\\chongmingjiguang",
+      "reference_file": "0127_chongmingjiguang.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0127_chongmingjiguang.webp",
+      "source_tags": [
+        "laser",
+        "flash",
+        "screen-wide",
+        "lingering"
+      ],
+      "source_elements": [
+        "wood"
+      ],
+      "source_usage": [
+        "beam",
+        "explosion",
+        "field"
+      ],
+      "source_size": "huge",
+      "source_motion": "moving-right",
+      "source_particle_system_count": 5,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-082",
+      "group": "MOC_LINH",
+      "source_index": 238,
+      "name": "duyudan_baoyu",
+      "prefab_path": "Effect\\Battle\\Skill\\duyudan_baoyu",
+      "reference_file": "0238_duyudan_baoyu.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0238_duyudan_baoyu.webp",
+      "source_tags": [
+        "green",
+        "rain",
+        "mist"
+      ],
+      "source_elements": [
+        "wood"
+      ],
+      "source_usage": [
+        "rain",
+        "field"
+      ],
+      "source_size": "huge",
+      "source_motion": "expanding",
+      "source_particle_system_count": 17,
+      "source_duration_ms": 103,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-083",
+      "group": "MOC_LINH",
+      "source_index": 844,
+      "name": "mingshou_chuidi",
+      "prefab_path": "Effect\\Battle\\Skill\\mingshou_chuidi",
+      "reference_file": "0844_mingshou_chuidi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0844_mingshou_chuidi.webp",
+      "source_tags": [
+        "green",
+        "shockwave",
+        "debris"
+      ],
+      "source_elements": [
+        "wood"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 26,
+      "source_duration_ms": 617,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-084",
+      "group": "MOC_LINH",
+      "source_index": 1160,
+      "name": "shujinchanrao",
+      "prefab_path": "Effect\\Battle\\Skill\\shujinchanrao",
+      "reference_file": "1160_shujinchanrao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1160_shujinchanrao.webp",
+      "source_tags": [
+        "warning-circle",
+        "roots",
+        "entangle"
+      ],
+      "source_elements": [
+        "wood",
+        "earth"
+      ],
+      "source_usage": [
+        "field",
+        "debuff"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 11,
+      "source_duration_ms": 1351,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-085",
+      "group": "MOC_LINH",
+      "source_index": 1178,
+      "name": "suimugongji",
+      "prefab_path": "Effect\\Battle\\Skill\\suimugongji",
+      "reference_file": "1178_suimugongji.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1178_suimugongji.webp",
+      "source_tags": [
+        "roots",
+        "dark-green",
+        "growing"
+      ],
+      "source_elements": [
+        "wood",
+        "earth"
+      ],
+      "source_usage": [
+        "summon",
+        "hit"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-left",
+      "source_particle_system_count": 55,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-086",
+      "group": "MOC_LINH",
+      "source_index": 301,
+      "name": "fusanghudunbao",
+      "prefab_path": "Effect\\Battle\\Skill\\fusanghudunbao",
+      "reference_file": "0301_fusanghudunbao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0301_fusanghudunbao.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "green",
+        "barrier"
+      ],
+      "source_elements": [
+        "wood"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion",
+        "shield"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": 17,
+      "source_duration_ms": 1334,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-087",
+      "group": "MOC_LINH",
+      "source_index": 970,
+      "name": "qingluan_gongji3_wanjia",
+      "prefab_path": "Effect\\Battle\\Skill\\qingluan_gongji3_wanjia",
+      "reference_file": "0970_qingluan_gongji3_wanjia.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0970_qingluan_gongji3_wanjia.webp",
+      "source_tags": [
+        "green-lasers",
+        "vertical",
+        "player"
+      ],
+      "source_elements": [
+        "wood",
+        "wind"
+      ],
+      "source_usage": [
+        "beam",
+        "rain"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 18,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-088",
+      "group": "MOC_LINH",
+      "source_index": 324,
+      "name": "goumang2_gongji4",
+      "prefab_path": "Effect\\Battle\\Skill\\goumang2_gongji4",
+      "reference_file": "0324_goumang2_gongji4.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0324_goumang2_gongji4.webp",
+      "source_tags": [
+        "warning-lane",
+        "delayed",
+        "laser",
+        "green",
+        "sweep"
+      ],
+      "source_elements": [
+        "wood"
+      ],
+      "source_usage": [
+        "beam",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "pulsing",
+      "source_particle_system_count": 16,
+      "source_duration_ms": 2990,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-089",
+      "group": "MOC_LINH",
+      "source_index": 481,
+      "name": "jimengyu",
+      "prefab_path": "Effect\\Battle\\Skill\\jimengyu",
+      "reference_file": "0481_jimengyu.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0481_jimengyu.webp",
+      "source_tags": [
+        "warning-circle",
+        "delayed",
+        "green-mist"
+      ],
+      "source_elements": [
+        "wood"
+      ],
+      "source_usage": [
+        "aoe",
+        "explosion"
+      ],
+      "source_size": "large",
+      "source_motion": "pulsing",
+      "source_particle_system_count": 16,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-090",
+      "group": "MOC_LINH",
+      "source_index": 185,
+      "name": "daxiezhaoze",
+      "prefab_path": "Effect\\Battle\\Skill\\daxiezhaoze",
+      "reference_file": "0185_daxiezhaoze.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0185_daxiezhaoze.webp",
+      "source_tags": [
+        "swamp",
+        "dark-green"
+      ],
+      "source_elements": [
+        "wood",
+        "frost"
+      ],
+      "source_usage": [
+        "field",
+        "debuff"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 7,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-091",
+      "group": "PHAP_TRAN",
+      "source_index": 1295,
+      "name": "xianfa_zhuxianxianfa_xiandao",
+      "prefab_path": "Effect\\Battle\\Skill\\xianfa_zhuxianxianfa_xiandao",
+      "reference_file": "1295_xianfa_zhuxianxianfa_xiandao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/1295_xianfa_zhuxianxianfa_xiandao.webp",
+      "source_tags": [
+        "golden-ring",
+        "expanding",
+        "persistent"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "field",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "expanding",
+      "source_particle_system_count": 18,
+      "source_duration_ms": 1334,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-092",
+      "group": "PHAP_TRAN",
+      "source_index": 367,
+      "name": "halo_yinyangyan1",
+      "prefab_path": "Effect\\Battle\\Skill\\halo_yinyangyan1",
+      "reference_file": "0367_halo_yinyangyan1.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0367_halo_yinyangyan1.webp",
+      "source_tags": [
+        "yin-yang",
+        "white",
+        "smoke"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "field"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-left",
+      "source_particle_system_count": 13,
+      "source_duration_ms": 923,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-093",
+      "group": "PHAP_TRAN",
+      "source_index": 108,
+      "name": "boss_zheng_xuanchong",
+      "prefab_path": "Effect\\Battle\\Skill\\boss_zheng_xuanchong",
+      "reference_file": "0108_boss_zheng_xuanchong.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0108_boss_zheng_xuanchong.webp",
+      "source_tags": [
+        "boss",
+        "rush",
+        "red-mist",
+        "persistent"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "charge",
+        "aura"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-left",
+      "source_particle_system_count": 11,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-094",
+      "group": "PHAP_TRAN",
+      "source_index": 366,
+      "name": "halo_yinyangyan",
+      "prefab_path": "Effect\\Battle\\Skill\\halo_yinyangyan",
+      "reference_file": "0366_halo_yinyangyan.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0366_halo_yinyangyan.webp",
+      "source_tags": [
+        "yin-yang",
+        "white",
+        "smoke"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "aoe",
+        "field"
+      ],
+      "source_size": "large",
+      "source_motion": "expanding",
+      "source_particle_system_count": 13,
+      "source_duration_ms": 931,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-095",
+      "group": "PHAP_TRAN",
+      "source_index": 765,
+      "name": "long_hanqi",
+      "prefab_path": "Effect\\Battle\\Skill\\long_hanqi",
+      "reference_file": "0765_long_hanqi.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0765_long_hanqi.webp",
+      "source_tags": [
+        "breath",
+        "cold",
+        "blue"
+      ],
+      "source_elements": [
+        "frost"
+      ],
+      "source_usage": [
+        "aoe",
+        "field"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-down-left",
+      "source_particle_system_count": 32,
+      "source_duration_ms": 3541,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-096",
+      "group": "PHAP_TRAN",
+      "source_index": 64,
+      "name": "bengshanzhen",
+      "prefab_path": "Effect\\Battle\\Skill\\bengshanzhen",
+      "reference_file": "0064_bengshanzhen.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0064_bengshanzhen.webp",
+      "source_tags": [
+        "ground-circle",
+        "rubble"
+      ],
+      "source_elements": [
+        "earth"
+      ],
+      "source_usage": [
+        "field",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "expanding",
+      "source_particle_system_count": 114,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-097",
+      "group": "PHAP_TRAN",
+      "source_index": 322,
+      "name": "goumang2_fenchen",
+      "prefab_path": "Effect\\Battle\\Skill\\goumang2_fenchen",
+      "reference_file": "0322_goumang2_fenchen.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0322_goumang2_fenchen.webp",
+      "source_tags": [
+        "pollen",
+        "green",
+        "breath"
+      ],
+      "source_elements": [
+        "wood"
+      ],
+      "source_usage": [
+        "beam",
+        "field"
+      ],
+      "source_size": "large",
+      "source_motion": "burst",
+      "source_particle_system_count": 9,
+      "source_duration_ms": 2612,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-098",
+      "group": "PHAP_TRAN",
+      "source_index": 59,
+      "name": "baoweiqizhen",
+      "prefab_path": "Effect\\Battle\\Skill\\baoweiqizhen",
+      "reference_file": "0059_baoweiqizhen.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0059_baoweiqizhen.webp",
+      "source_tags": [
+        "ground-circle",
+        "embers"
+      ],
+      "source_elements": [
+        "fire"
+      ],
+      "source_usage": [
+        "field",
+        "aoe"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 7,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-099",
+      "group": "PHAP_TRAN",
+      "source_index": 101,
+      "name": "boshanguang",
+      "prefab_path": "Effect\\Battle\\Skill\\boshanguang",
+      "reference_file": "0101_boshanguang.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0101_boshanguang.webp",
+      "source_tags": [
+        "ring",
+        "wave",
+        "colour-cycling",
+        "persistent"
+      ],
+      "source_elements": [
+        "wood",
+        "frost"
+      ],
+      "source_usage": [
+        "field",
+        "aura"
+      ],
+      "source_size": "large",
+      "source_motion": "moving-up-right",
+      "source_particle_system_count": 6,
+      "source_duration_ms": -1,
+      "source_loop": true,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    },
+    {
+      "candidate_id": "CGVFX-100",
+      "group": "PHAP_TRAN",
+      "source_index": 606,
+      "name": "leilao",
+      "prefab_path": "Effect\\Battle\\Skill\\leilao",
+      "reference_file": "0606_leilao.webp",
+      "reference_url": "https://github.com/4azuo/GuiGuBaHuang-ModLib/blob/b4d2ed3e17559f965f5f0fd43f110e56f0f83597/docs/Effects/Skill/0606_leilao.webp",
+      "source_tags": [
+        "lightning-bolt",
+        "prison",
+        "blue"
+      ],
+      "source_elements": [
+        "thunder"
+      ],
+      "source_usage": [
+        "beam",
+        "field",
+        "debuff"
+      ],
+      "source_size": "large",
+      "source_motion": "shrinking",
+      "source_particle_system_count": null,
+      "source_duration_ms": 948,
+      "source_loop": false,
+      "status": "REFERENCE_ONLY_LFS_NOT_RETRIEVED",
+      "visual_review": "PENDING",
+      "runtime_import": false
+    }
+  ]
+}
