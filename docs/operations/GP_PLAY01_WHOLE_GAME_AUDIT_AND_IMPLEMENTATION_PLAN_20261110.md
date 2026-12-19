@@ -358,3 +358,6 @@ See [Golden Gameplay Sample R1–R3](../design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_G
 
 ## 2026-12-19 — Owner progression design approval
 [Approved GPR-01–07=B, §14.7](../design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_GAMEPLAY_R1_R3.md#147-owner-approval--progression-design-19-dec-2026-ict). GPR-01–07=B approved against 6a7a62b6; OWNER_APPROVED_DESIGN_ONLY / IMPLEMENTATION HOLD. Earlier proposal status superseded only. Existing LOCKs, Save v5, Q02 earned PARK, P1a FUNCTIONAL LOCK, P1b–P5 HOLD and R4+ HOLD unchanged. No gameplay, tuning, activation, new queue, QA/CI or runtime acceptance. EC-CON research remains closed. No separate Golden Gameplay Experience packet authorized by this approval.
+
+## 2026-12-19 — Deep gameplay system audit
+[Red Team §15](../design/TMB_GAME_DESIGN_RED_TEAM_GOLDEN_GAMEPLAY_R1_R3.md#15-deep-gameplay-systems-audit--19-dec-2026-ict), pin a996cec3. Eight occupations, PvE reward paths and conditional loot odds, Q1–4 deterministic craft and growth/collection, weapon fit seam, active Forge rare blueprint condition, V3 mentor/office and duplicate codex points open. LOOP-01..06 review labels only, no queue/implementation. LOCK/Save/Q02/P1a/P1b/R4+ unchanged; no new runtime or CI.
