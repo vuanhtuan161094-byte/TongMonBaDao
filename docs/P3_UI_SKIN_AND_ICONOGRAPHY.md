@@ -295,3 +295,137 @@ Native existing FG10 skin 5531e3cd, source blob 3ba624969c15b546c35b888018bde452
 ### Production gate
 Use existing canonical non-publishing [web-playtest] with [ux-audit] and [imperial-rich-ui] once for already established starter/MAX profile capture. Existing workflow only, no new test or changed threshold. Compare actual 1280×720 captures to CI581 and prior FG10 starter/MAX (different fixture actors, compare composition only). Reject if slot icon/text overlap, commands clip or focus/hover fails, no exact currency labels, fake values, or still flat repeated framing. Owner visual review distinct from technical PASS. P1a corrected labels recheck only in relevant existing native evidence; preserve functional LOCK. No new economy/playtest research, broad QA, Codex Cloud or merge.
 Limitations: connector-routed tmb-ui-playtest and existing game-production toolchain policy read, not local Skill Router CLI. Taste/Unslop/Game Feel principles applied to actual evidence; no independently installed/executed external skills claimed. Full repo tree, all Studio executable tools and all UI runtime screens not audited; scoped source/manifest+actual historical evidence only. Godot binary and direct GitHub checkout unavailable locally; exact new candidate capture depends on existing GitHub CI. No owner art acceptance.
+
+## GAME VISUAL EXPERIENCE MASTER v1.0 — GS01 source production, 19 Dec 2026 ICT
+Owner explicitly selected total visual experience production, master prompt 156 lines; 100 effects are a reference inventory, 12 GS are mapping targets, not rollout. Inherits bec5353d 31 design approvals, intake 8cb6e667, current GS01 source 3875b6e0. Existing UI authority, Intelligent Harness routes tmb-ui-playtest and mandatory tmb-vfx-art-director; existing game-production-toolchain, asset gate, Imperial UI02, VIS_QUALITY, no new Studio/Harness. Connector read-only routing; local CLI not available. External discovery candidates game-ui-ux, game-feel, godot-animation, godot-ui-control at https://github.com/gamedev-skills/awesome-gamedev-agent-skills (public catalogue read, not installed; newer engine guidance must be reconciled to 4.7.2); Taste/Unslop applied as visual principles, not falsely claimed installed/executed. Godot4.7.2 GL Compatibility Web1280×720, same Save v5, existing VFX/Combat/EXP/Boss/EQ/economy/earned HOLDs; latest explicit GS01 presentation only.
+### Baseline and reference ledger
+* Actual before: c71f9ee2128d9b7810b77d751b34c30b80508be0, run50438619167 artifact17289706280 94,060,899 bytes SHA256 71398f24e203983ba57f744184b75756b1b6081b35074017f9db0aa71daa700b ZIP CRC PASS. Native onegame_pve.mp4 1280×720 24 fps 802 frames 33.416667s; source-sha and pve_capture_report matched, six real starter members, 30 simulated wall ticks, 163 unique hit receipts, no forced damage/feature gates. Frame samples 6,10,14,18,22,29s inspected; entry/last original frame shows damage/HP, count hạ12 and generic receipt status, not actual per-item feed. Does not establish all kills paid or particular drop count. Right x1097–1268 y111–558 minimap/zoom/order controls; left compact HUD bottom around466; bottom command y660. Actual lower-left safe-region candidate x16–304 y470–656 (not universal overlap proof). No commercial timing inferred from this video.
+* VNG Võ Lâm PC 08-08-2011 https://volam.vnggames.com/tin-tuc/tin-tinh-nang/tinh-nang-boss-hoang-kim.html: official post confirms Boss drops and rarity-value context. No video frames in source. Reference only.
+* VNG Kiếm Thế Khắc Di Môn 2013 https://kiemthe.zing.vn/tin-tuc/tinh-nang/chien-truong-khac-di-mon-giang-ho-day-song.html and exact published screenshot https://img.zing.vn/wjx/images/data/SU-KIEN-THANG-04-2013/Khac-Di-Mon-20.jpg: actually inspected static screenshot, stacked lines of real item names/count, yellow on scene, red announcement priority. Learn compact repeated receipt reporting, separate high-value announcement; avoid long text-only spam, unreadable contrast. No animation timing or game shader inference.
+* https://www.youtube.com/watch?v=ZQ3csr2uui0 JX1 mobile boss-drop gameplay candidate located, not decoded. Container DNS blocked for raw.githubusercontent.com; no external commercial footage downloaded/played frame-by-frame; no timestamps fabricated.
+* Stefan Jevremovic/Nordeus visual effects interview https://80.lv/articles/vfx-staples-shape-color-and-motion — actual article read: shape/color/motion hierarchy, impact then dissipation, UI reward anticipation, limit noise/overdraw. Apply authored material, short accent and hold. No asset copied.
+* Existing FG10 UI material audit, CI581, Imperial UI02 native original art, skill/handbook original art references. Actual source textures viewed: jade_panel, lotus_divider, gold_wisp, gold_spark, fire_core, cargo, original FG10 ornament. No external asset use, no ImageGen; new foil is independent hand-authored SVG accent, not primary graphic, rasterized by engine. Offline CairoSVG exact source raster320x96 alpha bbox(4,5,317,79), PNG SHA256 965f8a844189d5bebb6bab8ce932115410895dda1729432b28cecbcb1a2917c4; isolated GIF preview does not prove native game or final visual acceptance.
+### Visual gap matrix — 100 reference IDs
+Scoped source/evidence mapping, not exhaustive call graph or universal negative proof. EXISTING = identified actual code/consumer or native evidence (not art accepted); IMPROVE = actual event/path identified, visual gap/candidate open; HOLD = no activation permitted in this pilot or prior HOLD; BLOCKED = source/consumer not verified, no absence claim. MISSING only for a proven specific gap; R04 baseline missing per-item visual feedback now IMPROVE source candidate. No new mechanic. Sources: ART05 blob094d1efb, base p3_2_landscape_sect.gd at3875b6e0 blob7be3d38d, Imperial UI02 skin ebb4f245, FX12eca536, FG10 bd11b09a, P0 f70f8d8d, EQ deliver ac2dff9f, existing scoped checkpoints. Prior evidence qualified.
+|ID|Event|Status|Source / actual context|Gap / target acceptance|Golden Sample|
+|---|---|---|---|---|---|
+|I01|Hover|EXISTING|FG10 skin button/slot hover|Differentiate actual state|GS03|
+|I02|Press|IMPROVE|bd11b09a selected-state feedback; exact capture running|Tactile response, preserve selected|GS03|
+|I03|Release|BLOCKED|No separately traced release animation|Read native button release before proposing|GS03|
+|I04|Focus|EXISTING|FG10 focus StyleBox, Imperial UI02 nav|Keep keyboard visibility|GS03|
+|I05|Selected|EXISTING|FG10 apply_gear_slot, roster|Keep canonical selection|GS03|
+|I06|Deselected|EXISTING|FG10 _fg09_select_gear_slot updates all buttons|No false selected|GS03|
+|I07|Disabled|EXISTING|FG10 disabled style and native disabled flags|Reason tooltip remains|GS03|
+|I08|Tab switch|IMPROVE|ART05 _open_disciple_deep_screen and _art05_reveal_popup|Keep focus, short transition|GS11|
+|I09|Slot hover|IMPROVE|FG10 selected slot hover source, native review open|No icon/text overlap|GS03|
+|I10|Drag start|BLOCKED|No drag source established in scoped profile audit|Do not invent drag|—|
+|I11|Valid drop|BLOCKED|No drag transaction traced|Do not invent|—|
+|I12|Invalid drop|BLOCKED|No drag rejection traced|Do not invent|—|
+|I13|Toggle|EXISTING|VIS_QUALITY.cycle_mode, native AUTO control|Use actual on/off|GS03|
+|I14|Tooltip reveal|EXISTING|FG10 exact item/command tooltip|Keep readable; no decorative delay|GS03|
+|I15|Confirmation|EXISTING|_eco02_prepare_sell_from_ui / _request_b3_hunt_return|Existing confirmation first|GS11|
+|R01|World drop spawn|HOLD|P0 reward direct stock/personal commit, no world object in pilot|No fake pickup entity|GS01|
+|R02|Ground rarity marker|HOLD|No world-drop authority in P0 route|No item beam on ground|GS01|
+|R03|Pickup|HOLD|Same direct settlement|No pickup command|GS01|
+|R04|Common loot feed|IMPROVE|P0 receipt + GS01 native candidate; baseline only aggregate kills|Receipt read, name/qty/destination, .32s accent|GS01|
+|R05|Rare loot feed|IMPROVE|R24 real gear IDs + exact grade; GS01 rank>=3 lotus accent candidate|Exact quality; no fabricated roll|GS01|
+|R06|Legendary loot feed|HOLD|Native Q6 possible conditional EQ08, not separate approved GS02|No extra reveal tier or forced grant|GS02|
+|R07|Batch loot queue|IMPROVE|GS01 queued rows cap12, visible3, .12s stagger candidate|Bound visual queue; actual receipts unchanged|GS01|
+|R08|Duplicate quantity merge|IMPROVE|GS01 aggregate same material+owner in one observation|Never merge owner or fabricate chronological order|GS01|
+|R09|Chest open|BLOCKED|No active chest command traced|Verify event before art|GS02|
+|R10|Reward claim|EXISTING|_claim_v63_boss_rewards, save barrier then actual feedback|Separate finite claim from HP0; do not activate now|GS02|
+|R11|Quest reward|BLOCKED|GP1 guide source, no reward receipt traced|No reward by guide completion|GS12|
+|R12|Item discovery|HOLD|PC-08 read projection, history H04|No invented discovery award|GS12|
+|C01|Character selection|EXISTING|_open_disciple_deep_screen, VIS_QUALITY, map focus marker|Use actual actor|GS06|
+|C02|Portrait reveal|EXISTING|ART05 actual portrait stage / popup reveal|Existing quality material, no duplicate frame|GS06|
+|C03|Recruitment|IMPROVE|_guidance_recruit_with_order / feedback; real CI c71f9ee2 recruitment|Actual accepted candidate only|GS06|
+|C04|Rare recruit|IMPROVE|VIS_QUALITY quality colors/crystal/motes; native recruitment review not traced|Exact candidate ID/quality|GS06|
+|C05|Rank promotion|BLOCKED|No independent rank-promotion transaction traced|Do not conflate realm and job rank|GS05|
+|C06|Equipment equip|IMPROVE|CI581 native equip callback + FG10 selected row|Actual gear swap/receipt|GS04|
+|C07|Talent discovery|HOLD|Approved Bách nghệ talent XP rules, future discovery effects not authorized|No fake talent grant|GS06|
+|C08|Roster change|EXISTING|DeepDiscipleRoster; actual six hunters in c71f9ee2|Actual roster only|GS06|
+|P01|EXP gain|IMPROVE|P0 actor_xp receipt; actual XP bars _add_disciple_progress_row|No XP floating text without exact event|GS05|
+|P02|Progress bar fill|EXISTING|_add_disciple_progress_row / Imperial UI02 skin_progress|Real fraction only|GS05|
+|P03|Level-up|IMPROVE|D06 profession level formula/native XP, current profile bars|No additional rewards|GS05|
+|P04|Breakthrough charge|BLOCKED|ART05 actual gate action, no charge consumer traced|No gameplay delay|GS05|
+|P05|Breakthrough success|IMPROVE|_v2_training_ui_feedback; actual manual breakthrough|Truthful result only|GS05|
+|P06|Breakthrough fail|IMPROVE|Same canonical result feedback; independent outcome|Different treatment, not success glow|GS05|
+|P07|Skill learned|EXISTING|_aschar_skill_action; c71f9ee2 Hỏa Cầu learned capture|Learned only after real result|GS10|
+|P08|Skill upgraded|BLOCKED|No exact upgrade visual receipt checked|No activation from TSS catalogue|GS10|
+|P09|Talent unlock|HOLD|DC-05 meaningful benefits and persistence pending|No invented grant|GS12|
+|P10|Ascension|HOLD|No permitted new activation; R4+ guards|No fictional progress|GS05|
+|P11|Rebirth|BLOCKED|No exact rebirth consumer in audited files|No mechanic added|GS05|
+|P12|Milestone unlock|HOLD|24 title candidates, H04 remains|Actual once-only history only|GS12|
+|E01|Material insertion|IMPROVE|_facility_actions_cost_grid / actual BOM and _r24_forge_action|Real available inputs, no deduction visual before commit|GS09|
+|E02|Crafting charge|IMPROVE|_facility04_job_fraction/ProgressBar, Forge job|Actual elapsed job not fake animation delay|GS09|
+|E03|Crafting success|IMPROVE|_production_forge_terminals/_production_forge_event, actual CI364 scoped Q1|Use exact output, not new RNG|GS09|
+|E04|Crafting fail|BLOCKED|No exact failure VFX consumer inspected|Do not fake failure path|GS09|
+|E05|Equipment enhancement|IMPROVE|_r24_enhancement_exchange/_r24_forge_action; +25 LOCK|Exact receipt outcome|GS04|
+|E06|Enhancement fail|BLOCKED|Failure consumer not traced here|Do not create roll|GS04|
+|E07|Socketing|HOLD|Chân Văn candidate gates, no authorization|Keep exact existing eligible paths only|GS04|
+|E08|Refining|IMPROVE|_r24_forge_action / CI364 scoped refine|Exact inputs/output|GS09|
+|E09|Quality upgrade|BLOCKED|Grade conversion/upgrade visual event not traced|No new grade|GS04|
+|E10|Blueprint learned|IMPROVE|_build_r24_forge_controls/_r24_forge_action; researched vs learned|Actual known right, not item grant|GS10|
+|B01|Harvest|IMPROVE|CI366 actual crop deliveries / _warehouse_pending_field_harvest|Receipt only; existing harvest preset not proven bound|GS07|
+|B02|Resource fly-to-counter|BLOCKED|No exact actual source-to-counter path traced|No fake animation of free goods|GS07|
+|B03|Counter increment|EXISTING|Imperial UI02 sync_hud_values|Use actual balance; tween not verified|GS07|
+|B04|Construction start|EXISTING|_confirm_build_mode_action / _begin_residence_construction|Real admission feedback|GS08|
+|B05|Construction complete|IMPROVE|building operation metrics and historical CI scoped completion|Actual completion, not elapsed UI alone|GS08|
+|B06|Upgrade complete|IMPROVE|_start_building_upgrade_from_ui / _building_upgrade_reason|Receipt outcome only|GS08|
+|B07|Production complete|IMPROVE|_production_forge_event / facility04 actual progress|Shared Forge queue, no free output|GS08|
+|B08|Trade success|EXISTING|_economy_a_buy_from_ui/_economy_a_sell_from_ui|Existing transaction only; merchant service H|GS08|
+|B09|Tax collection|IMPROVE|P0 r24 tax actual receipt; _r24_cycle_hunt_tax_from_ui|Exact existing tax, no independent reward|GS08|
+|B10|Shortage feedback|EXISTING|_resource_have_need_label, forge hint actual blocker|Explain missing BOM/eligibility|GS08|
+|H01|HP damage|EXISTING|c71f9ee2 actual red damage numbers and HP bars, 163 hit receipts|Preserve actual target|—|
+|H02|HP heal|EXISTING|_use_healing_pill_from_ui; actual HP state|No bonus heal|—|
+|H03|Mana change|BLOCKED|Exact mana display/authority not traced in current scene|Do not invent mana|—|
+|H04|Cooldown ready|EXISTING|Actual left compact skill HUD and cooldown text|Do not alter cooldown|—|
+|H05|Buff applied|BLOCKED|No exact current buff HUD receipt audit|Combat HOLD|—|
+|H06|Debuff warning|BLOCKED|No exact current typed warning binding checked|No invented status|—|
+|H07|Target indicator|EXISTING|_set_focus_target/_pulse_focus_marker, selected actor in native video|Actual focus only|—|
+|H08|Quest progress|EXISTING|GP1 first minutes guide|Actual progress; not quest award|—|
+|H09|Achievement banner|HOLD|Imperial FX preset exists; DC-05 H04 history|No title reward auto activation|GS12|
+|H10|Priority warning|EXISTING|_open_notice; actual injury/HP and disabled feedback|Priority not spam|—|
+|A01|Mist|BLOCKED|imperial_ui02_fx LOOPS mountain_mist, source asset; live environment caller not traced|Preset != actual render|—|
+|A02|Dust motes|BLOCKED|Existing spark/motes materials, exact ambient consumer unknown|No default loop|—|
+|A03|Fireflies|BLOCKED|No source event traced|Do not add yet|—|
+|A04|Falling leaves/petals|BLOCKED|Imperial FX petals loop, actual live caller unknown|No default autoplay|—|
+|A05|Water ripples|BLOCKED|water_reflection shader/preset, caller not traced|No fake water mechanic|—|
+|A06|Smoke|EXISTING|Imperial UI02 sync_facility alchemy active→alchemy_smoke|Only actual activity|—|
+|A07|Wind|BLOCKED|Native minimap weather label, no exact visual wind consumer traced|No fabricated weather animation|—|
+|A08|Light shafts|BLOCKED|No source consumer established|Art candidate only|—|
+|A09|Spiritual aura|EXISTING|VIS_QUALITY actual portrait aura, facility jade_flow for active field/forest|Honor reduced/off|—|
+|A10|Weather ambience|BLOCKED|Weather text in actual c71f9ee2, no effect binding proof|No new weather system|—|
+|T01|Panel open|EXISTING|ART05 _art05_reveal_popup .18s/.10 reduced|No layout jump|GS11|
+|T02|Panel close|BLOCKED|_clear_popup and native close, separate motion not inspected|Do not delay close|GS11|
+|T03|Modal open|EXISTING|_art05_skin_quick_assignment + reveal_popup|Native focus preserved|GS11|
+|T04|Modal close|BLOCKED|Native close source, animation not traced|Immediate input|GS11|
+|T05|Scene transition|BLOCKED|OneGame scene; no independent transition authored proof|No new scene authority|GS11|
+|T06|Map reveal|EXISTING|_set_hunt_presentation_layout, native camera/actual entry|Do not change map unlock|GS11|
+|T07|Battle entry|EXISTING|c71f9ee2 actual entry and six-member team|No forced start|GS11|
+|T08|Result screen reveal|EXISTING|_open_saved_pve_result / _refresh_v63_boss_panel|Exact result, no false win|GS11|
+|F01|Hit confirm|EXISTING|actual native c71f9ee2 163 unique hit receipts|Combat VFX HOLD|—|
+|F02|Critical hit|BLOCKED|Damage number visual observed, exact crit-specific consumer not verified|Do not infer from size or color|—|
+|F03|Block/parry|BLOCKED|No exact post-reset visual consumer traced|No new mechanics|—|
+|F04|Death feedback|EXISTING|actual end frame dead actor and Gục, HP0|No reward until paid receipt|—|
+|F05|Boss defeat|EXISTING|_refresh_v63_boss_panel actual outcome and claim authority|No extra Boss effect rollout|GS02|
+Totals {"EXISTING":34,"IMPROVE":25,"BLOCKED":30,"HOLD":11}; 100 distinct reference IDs, not 100 fully inspected runtime effects. P0/GS01 priority; only selected pilot implemented.
+### Twelve Golden Samples mapping
+|GS|Native target|Status|
+|---|---|---|
+|01 Loot Drop / HUD Reveal|Continuous P0 paid receipt ledger, material and earned equipment; direct deposit, no world pickup|SOURCE CANDIDATE, native visual pending|
+|02 Rare/Legendary Reward|Exact eligible finite claim/high-grade gear, no new reward|HOLD standalone; current GS01 accent conditional|
+|03 Button/Slot|FG10 selected hover/press, actual action state|Existing bd11b09a candidate, independent run50439396376, not opened|
+|04 Upgrade|_r24_forge_action + actual enhancement receipt|HOLD rollout|
+|05 Breakthrough/level|Existing manual gate and actual XP progression|HOLD rollout|
+|06 Recruitment|Canonical accepted candidate and actual quality|HOLD rollout|
+|07 Resource Collection|Actual warehouse delivery and HUD balance|HOLD rollout|
+|08 Building/production complete|Existing job terminal, paid receipt|HOLD rollout|
+|09 Crafting|Actual Forge/Alchemy output, exact grade and count|HOLD rollout|
+|10 Skill/blueprint learned|Existing learned right/receipt|HOLD rollout|
+|11 Panel transition|Existing ART05 popup and focus|HOLD rollout|
+|12 Milestone|Actual existing milestones only, H04|HOLD new effects/history|
+### GS01 actual production and native integration
+Original editable independent gold foil 320x96 SVG in godot/art/uiux/imperial_ui02/vfx/gs01_loot_foil.svg blob08d10bb1; original artwork from this batch, no external source. Alpha master (no text/item baked); runtime import raster. Actual base jade_panel.png blob504704cf (center region .36,.37,.28,.26; not stretch decorative edge), lotus_divider.png6091d5cb (trim stem plus whole small rare lotus), gold_wisp.png2966895b, gold_spark.pngee6b796d, exact mapped Imperial UI02 item textures (Yêu Đan/fire_core, wood/herb etc), unmapped hide/gear uses honest category cargo/sword icon, not falsely precise item art. Reuse existing source, no mass atlas, no runtime third-party dependency or new shader; color/tint and independent real texture layers. New editable composition gs01_loot_feed.gd blob38ff62c5, actual base UI hook 3875b6e0 (only _refresh_multicamp_hunt_panel and hide on nonlive layout). Read state.sect.v2_pve_active_runs / actual session.camp_population p0_kill_rewards, generation+slot_id+kill_id. Authentic settlement P0 after stock/XP success, personal_items split, gear deliver to storage, no duplicate transaction. Baseline on new encounter/reopen, same slot monotonic generation (latest ledger cannot recover intermediate overwritten lives; no chronology inference). No world pickup, no finite/Boss claim changes. Queue max12, visible3, .12s spacing, 2.8s normal hold, >=1.2s burst hold, overflow title indicates omitted visual rows only, underlying inventory unchanged, merge within refresh only by resource and same owner, exact IDs stored per row. No reward for NO_DROP, no new Save state, no audio hook. Existing QUALITY full/reduced/off; text stays, animation disabled. Actual candidate row motion: cubic slide 12px/.22s, pulse original wisp .34/.65s, moving independent gold foil/glint .06–.32/.60s, real grade text + lotus rare silhouette only known grade6 schema rank>=3, no generic resource rarity invented; smooth settle when predecessor expires. Readability focus: name/icon/count/ownership at 288px, mouse ignored, lower-left margin (x16 y470 at target); verify actual font, clipping and rare/unknown icon with native footage. No performance claim: 3 visible,12 queue bounds code only; actual draw calls/Web/FPS and input scene transitions unmeasured.
+### Exact evidence and scope
+31e83908 editable foil; c7510689 native composition; 8c24b937 existing capture; e18020cd initial integration/run50440208522, smoke SUCCESS, native pending when inspected; actual baseline discovered original right-anchor collision before acceptance. Corrected lower-left and smooth burst + exact row provenance f5a3caed/ca69c74e/8f0fdfec/3875b6e0, exact existing run50440631151 in progress. Both runs retained, second justified by actual baseline minimap collision and capture receipt defect, no extra workflow, no unrelated QA. Existing onegame_pve_movie_capture.gd optional observed real paid reveal frames and report IDs; no synthetic rewards or forced drop. Existing pve-video writes actual MP4, no new test pass criterion, zero loot valid and not acceptance. Do not claim same-scene before/after until exact new native capture. No local Godot or complete commercial frame decode; no technical/native/beauty score, no >=85 gate claim. Previous FG10 run50439396376 independent in progress; not GS01. No other GS rollout, gameplay/Save/economy/Combat/LOCK changes, no Codex Cloud/main merge. 
