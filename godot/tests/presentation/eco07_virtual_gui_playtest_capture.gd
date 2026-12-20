@@ -2843,10 +2843,10 @@ func _golden_slice_worker(state: SimulationState, site: BuildingState) -> Discip
             return worker
     return null
 
-func _golden_slice_frames(out: String, key: String) -> Array[Dictionary]:
+func _golden_slice_frames(out: String, key: String, count: int = 10) -> Array[Dictionary]:
     var frames: Array[Dictionary] = []
     var start := Time.get_ticks_msec()
-    for index in range(10):
+    for index in range(count):
         if index > 0:
             await create_timer(0.065).timeout
         await RenderingServer.frame_post_draw
@@ -2951,42 +2951,137 @@ func _capture_golden_production_slice(out: String,state: SimulationState) -> boo
             proof["forge_navigation"] = StringName(screen.get("selected_building")) == SectMapPresentation.DEST_FORGE
             if not await _capture(out.path_join("golden_forge_entry.png")):
                 return false
-        var forge := system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
-        var refinement: Dictionary = {"status":"no_native_site"}
-        proof["refinement"] = refinement
-        if forge != null:
-            var smith := _golden_slice_worker(state,forge)
-            refinement["status"] = "no_eligible_worker"
-            if smith != null:
-                var refined := StringName("refined:"+str(last_delivered))
-                var order := R24EarnedGear.start_order(state,smith.id,str(refined),"v3_refine_material")
-                refinement["admission"] = order
-                refinement["status"] = "native_admission_blocked"
-                if bool(order.get("ok",false)):
-                    var before_refined := wh.v3_quantity(state,refined)
-                    var id := str(order.get("job_id",""))
-                    screen.call("_open_player_building",SectMapPresentation.DEST_FORGE,forge.id)
-                    screen.call("_facility_set_tab",0)
-                    await process_frame
-                    if not await _capture(out.path_join("golden_forge_active.png")):
-                        return false
-                    screen.call("_refresh_map_worksite_cues")
-                    state.tick = maxi(state.tick,int(order["finish_tick"]))
-                    R24EarnedGear.process_site(state,forge)
-                    var terminal: Dictionary = forge.production_state.get("settled_jobs",{}).get(id,{})
-                    refinement["terminal"] = terminal
-                    refinement["before"] = before_refined
-                    refinement["after"] = wh.v3_quantity(state,refined)
-                    refinement["status"] = "settled" if str(terminal.get("status","")) == "completed" and int(refinement["after"]) > before_refined else "settlement_not_proven"
-                    screen.call("_refresh_map_worksite_cues")
-                    screen.call("_refresh_building_operation_content")
-                    if not await _capture(out.path_join("golden_forge_after.png")):
-                        return false
+        if not await _golden_finish_forge(out,state,proof):
+            return false
     var receipt_file := FileAccess.open(out.path_join("golden_production_slice.json"),FileAccess.WRITE)
     if receipt_file == null:
         return _fail("Golden slice manifest unavailable")
     receipt_file.store_string(JSON.stringify(proof,"\t"))
     receipt_file.close()
+    return true
+
+# Continue the same isolated fixture through paid native construction and
+# both real R1 recipes. Never grant a site, profession XP, stock or flags.
+# Retain actual blockers as blockers instead of asserting success.
+func _golden_finish_forge(out: String,state: SimulationState,proof: Dictionary) -> bool:
+    var system := BuildingSystem.new()
+    var wh := WarehouseSystem.new()
+    var workforce := WorkforceSystem.new()
+    var construction: Dictionary = {"status":"not_admitted"}
+    proof["construction"] = construction
+    var results: Dictionary = {}
+    proof["refinement_by_material"] = results
+    var forge := system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var builder: DiscipleState = null
+    if forge == null:
+        var ids: Array = state.disciples.keys()
+        ids.sort()
+        for id in ids:
+            var candidate: DiscipleState = state.disciples[id]
+            if R24EarnedGear._available(state,candidate):
+                builder = candidate
+                break
+        if builder == null:
+            construction["reason"] = "no_native_eligible_builder"
+            return true
+        construction["worker_id"] = str(builder.id)
+        construction["before"] = {"linh_moc_v3":wh.v3_quantity(state,&"linh_moc"),"thanh_thiet_v3":wh.v3_quantity(state,&"thanh_thiet"),"spirit_stones":state.sect.spirit_stones}
+        var admitted := R24EarnedGear.start_build(state,builder.id)
+        construction["admission"] = admitted
+        if not bool(admitted.get("ok",false)):
+            construction["reason"] = str(admitted.get("reason","unknown"))
+            return true
+        forge = system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+        if forge == null:
+            return _fail("Golden forge native construction admission missing site")
+        var job_id := "r24-forge-build:"+str(forge.id)
+        construction["payment"] = state.sect.economy_a_receipts.get("capital:"+job_id,{})
+        construction["after_payment"] = {"linh_moc_v3":wh.v3_quantity(state,&"linh_moc"),"thanh_thiet_v3":wh.v3_quantity(state,&"thanh_thiet"),"spirit_stones":state.sect.spirit_stones}
+        screen.call("_open_player_building",SectMapPresentation.DEST_FORGE,forge.id)
+        screen.call("_facility_set_tab",0)
+        await process_frame
+        await process_frame
+        if not await _capture(out.path_join("golden_forge_construction.png")):
+            return false
+        state.tick = maxi(state.tick,int(admitted["finish_tick"]))
+        R24EarnedGear.process_site(state,forge)
+        var terminal: Dictionary = forge.production_state.get("settled_jobs",{}).get(job_id,{})
+        construction["terminal"] = terminal
+        var cost_before: Dictionary = construction["before"]
+        var cost_after: Dictionary = construction["after_payment"]
+        var cost_proven := int(cost_before["linh_moc_v3"])-int(cost_after["linh_moc_v3"]) == 800 and int(cost_before["thanh_thiet_v3"])-int(cost_after["thanh_thiet_v3"]) == 1000 and int(cost_before["spirit_stones"])-int(cost_after["spirit_stones"]) == 30 and int(construction["payment"].get("cost",-1)) == 30
+        construction["status"] = "settled" if forge.status == BuildingSystem.STATUS_ACTIVE and str(terminal.get("status","")) == "completed" and cost_proven else "settlement_not_proven"
+    else:
+        construction["status"] = "existing_site" if forge.status == BuildingSystem.STATUS_ACTIVE else "existing_site_not_active"
+    if forge.status != BuildingSystem.STATUS_ACTIVE or construction["status"] == "settlement_not_proven":
+        return true
+    screen.call("_open_player_building",SectMapPresentation.DEST_FORGE,forge.id)
+    screen.call("_facility_set_tab",0)
+    await process_frame
+    await process_frame
+    if not await _capture(out.path_join("golden_forge_built.png")):
+        return false
+    var smith: DiscipleState = null
+    if builder != null and R24EarnedGear._available(state,builder):
+        # Explicitly reassign an idle builder using the existing commands.
+        # Native checks prevent moving workers with a live reserved job.
+        if workforce.assign_group(state,builder.id,forge.worker_group_id) and workforce.assign_worksite(state,builder.id,forge.id) and system.active_worker_ids(state,forge).has(builder.id):
+            smith = builder
+    if smith == null:
+        smith = _golden_slice_worker(state,forge)
+    if smith == null or not R24EarnedGear._available(state,smith):
+        proof["forge_worker_status"] = "no_native_eligible_worker"
+        return true
+    proof["forge_worker_status"] = "assigned"
+    proof["forge_worker_id"] = str(smith.id)
+    for base in [&"thanh_thiet",&"linh_moc"]:
+        var key := str(base)
+        var refined := StringName("refined:"+key)
+        var evidence: Dictionary = {"status":"not_admitted","frames":[]}
+        results[key] = evidence
+        var before_raw := wh.v3_quantity(state,base)
+        var before_product := wh.v3_quantity(state,refined)
+        evidence["raw_before"] = before_raw
+        evidence["product_before"] = before_product
+        var order := R24EarnedGear.start_order(state,smith.id,str(refined),"v3_refine_material")
+        evidence["admission"] = order
+        if not bool(order.get("ok",false)):
+            evidence["reason"] = str(order.get("reason","unknown"))
+            continue
+        var id := str(order.get("job_id",""))
+        evidence["raw_after_admission"] = wh.v3_quantity(state,base)
+        screen.call("_open_player_building",SectMapPresentation.DEST_FORGE,forge.id)
+        screen.call("_facility_set_tab",0)
+        await process_frame
+        await process_frame
+        if not await _capture(out.path_join("golden_refine_"+key+"_active.png")):
+            return false
+        screen.call("_refresh_map_worksite_cues")
+        state.tick = maxi(state.tick,int(order["finish_tick"]))
+        R24EarnedGear.process_site(state,forge)
+        var terminal: Dictionary = forge.production_state.get("settled_jobs",{}).get(id,{})
+        evidence["terminal"] = terminal
+        evidence["wage_receipt"] = state.sect.economy_a_receipts.get("wage:"+id,{})
+        evidence["product_after"] = wh.v3_quantity(state,refined)
+        evidence["raw_after"] = wh.v3_quantity(state,base)
+        var required := int(Dictionary(terminal.get("inputs_v3",{})).get(key,0))
+        var delivered := int(Dictionary(terminal.get("outputs_v3",{})).get(str(refined),0))
+        evidence["status"] = "settled" if str(terminal.get("status","")) == "completed" and required > 0 and delivered > 0 and before_raw-int(evidence["raw_after_admission"]) == required and int(evidence["raw_after"]) == int(evidence["raw_after_admission"]) and int(evidence["product_after"])-before_product == delivered else "settlement_not_proven"
+        screen.call("_refresh_map_worksite_cues")
+        screen.call("_refresh_building_operation_content")
+        if evidence["status"] == "settled":
+            evidence["frames"] = await _golden_slice_frames(out,"refine_"+key+"_receipt",24)
+            if evidence["frames"].size() != 24:
+                return _fail("Golden refinement actual receipt frames incomplete: "+key)
+        if not await _capture(out.path_join("golden_refine_"+key+"_after.png")):
+            return false
+        if evidence["status"] == "settled":
+            screen.call("_ir02_open_stock",refined)
+            await process_frame
+            await process_frame
+            if not await _capture(out.path_join("golden_refine_"+key+"_warehouse.png")):
+                return false
+    proof["refinement"] = {"status":"settled_both" if results.get("thanh_thiet",{}).get("status","") == "settled" and results.get("linh_moc",{}).get("status","") == "settled" else "incomplete","materials":results.keys()}
     return true
 
 # Actual native framebuffer sequence for the IR02 opening / source-card
