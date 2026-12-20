@@ -12,7 +12,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -397,5 +397,94 @@ jobs:
         with:
           name: realm30-production-${{ matrix.batch }}
           path: realm30/
+          if-no-files-found: warn
+          retention-days: 30
+
+  bwf-realm30-blender:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[realm30-blender]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        realm: [R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26,R27,R28,R29,R30]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Existing Harness
+        run: |
+          mkdir -p realm-output
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 64fcf7b99e03cb0a88609476670e6e5afeef8fe9 > realm-output/harness.json
+          python3 -c 'import json; r=json.load(open("realm-output/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - uses: actions/download-artifact@v4
+        with:
+          name: bwf-golden-A
+          path: approved-a
+          github-token: ${{ github.token }}
+          run-id: 50515662546
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt06-r1-editable-source
+          path: recovered-pxt06
+          github-token: ${{ github.token }}
+          run-id: 49608456187
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt07-AG03-editable-source
+          path: recovered-ag03
+          github-token: ${{ github.token }}
+          run-id: 49627246724
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt07-AG04-editable-source
+          path: recovered-ag04
+          github-token: ${{ github.token }}
+          run-id: 49627246724
+      - uses: actions/download-artifact@v4
+        with:
+          name: pxt07-AG05-editable-source
+          path: recovered-ag05
+          github-token: ${{ github.token }}
+          run-id: 49627246724
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing Blender and Godot tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil xvfb libgl1-mesa-dri
+          python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0 OpenEXR==3.3.12
+          bash tools/qa/install_godot_linux.sh
+      - name: Produce editable 3D scene and beauty
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          python -m py_compile "$D"/pve_pxt06_realm30_{blender,bake,pack}.py
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_blender.py" -- "$REALM" recovered-pxt06 recovered-ag03 recovered-ag04 recovered-ag05 realm-output/source
+      - name: Bake depth and pack using Golden pipeline
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_bake.py" -- "$REALM" realm-output/source realm-output
+          python "$D/pve_pxt06_realm30_pack.py" realm-output godot/assets/p3/baked_candidates/aschar48/frames/idle_front/AS48_idle_front_00.png
+      - name: Produce native Godot presentation
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          mkdir -p "$RUNNER_TEMP/golden-review"
+          cp "$D"/{golden_landscape_review.gd,golden_occlusion.gdshader,golden_landscape_capture.gd} "$RUNNER_TEMP/golden-review/"
+          printf '[application]\nconfig/name="Realm Golden 2.5D"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/golden-review/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/golden-review" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://golden_landscape_capture.gd -- "$GITHUB_WORKSPACE/realm-output" 2>&1 | tee realm-output/godot.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Shader compilation failed' realm-output/godot.log; then exit 1; fi
+          python "$D/pve_pxt06_golden_verify.py" realm-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: realm30-blender-${{ matrix.realm }}
+          path: realm-output/
           if-no-files-found: warn
           retention-days: 30

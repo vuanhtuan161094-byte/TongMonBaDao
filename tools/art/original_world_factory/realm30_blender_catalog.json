@@ -1,0 +1,517 @@
+{
+  "schema": "tmb.blender.realm30.v1",
+  "reference": "Owner Art Lock A/B/C 209412c9; native 50522770105",
+  "scope": "30 independent 1280x720 art-only Blender scenes, no canonical activation; not a full 192x192 navigable world",
+  "maps": [
+    {
+      "realm": 1,
+      "id": "R01",
+      "name": "Thanh Trúc Lâm",
+      "map_id": "thanh_truc_lam",
+      "route_id": "thanh_truc_lam",
+      "biome": "bamboo",
+      "layout": "trail",
+      "hero": "pavilion",
+      "seed": 20261220,
+      "water": 0,
+      "palette": [
+        "497D40",
+        "86AD58",
+        "A9BD74"
+      ]
+    },
+    {
+      "realm": 2,
+      "id": "R02",
+      "name": "Linh Vụ Sơn",
+      "map_id": "monster_map_r02_linh_vu_son",
+      "route_id": "hunt_r02",
+      "biome": "pine",
+      "layout": "pass",
+      "hero": "pagoda",
+      "seed": 20269139,
+      "water": 0,
+      "palette": [
+        "36594B",
+        "708F69",
+        "ACAE85"
+      ]
+    },
+    {
+      "realm": 3,
+      "id": "R03",
+      "name": "Bích Thủy Đàm",
+      "map_id": "monster_map_r03_bich_thuy_dam",
+      "route_id": "hunt_r03",
+      "biome": "willow",
+      "layout": "lake",
+      "hero": "pavilion",
+      "seed": 20277058,
+      "water": 1,
+      "palette": [
+        "416E57",
+        "81A984",
+        "B4C3A2"
+      ]
+    },
+    {
+      "realm": 4,
+      "id": "R04",
+      "name": "Hắc Thạch Cổ Động",
+      "map_id": "monster_map_r04_hac_thach_co_dong",
+      "route_id": "hunt_r04",
+      "biome": "cave",
+      "layout": "chamber",
+      "hero": "arch",
+      "seed": 20284977,
+      "water": 0,
+      "palette": [
+        "343741",
+        "5B606A",
+        "93929B"
+      ]
+    },
+    {
+      "realm": 5,
+      "id": "R05",
+      "name": "Xích Diễm Cốc",
+      "map_id": "monster_map_r05_xich_diem_coc",
+      "route_id": "hunt_r05",
+      "biome": "volcanic",
+      "layout": "rift",
+      "hero": "monolith",
+      "seed": 20292896,
+      "water": 2,
+      "palette": [
+        "302B2B",
+        "66534A",
+        "A48C73"
+      ]
+    },
+    {
+      "realm": 6,
+      "id": "R06",
+      "name": "U Minh Hoang Nguyên",
+      "map_id": "monster_map_r06_u_minh_hoang_nguyen",
+      "route_id": "hunt_r06",
+      "biome": "waste",
+      "layout": "plain",
+      "hero": "ruin",
+      "seed": 20300815,
+      "water": 0,
+      "palette": [
+        "665542",
+        "A18A61",
+        "C4B290"
+      ]
+    },
+    {
+      "realm": 7,
+      "id": "R07",
+      "name": "Huyết Linh Uyên",
+      "map_id": "monster_map_r07_huyet_linh_uyen",
+      "route_id": "hunt_r07",
+      "biome": "blood",
+      "layout": "lake",
+      "hero": "bones",
+      "seed": 20308734,
+      "water": 3,
+      "palette": [
+        "47383F",
+        "77545A",
+        "A68A80"
+      ]
+    },
+    {
+      "realm": 8,
+      "id": "R08",
+      "name": "Hư Phong Vực",
+      "map_id": "monster_map_r08_hu_phong_vuc",
+      "route_id": "hunt_r08",
+      "biome": "wind",
+      "layout": "pass",
+      "hero": "gate",
+      "seed": 20316653,
+      "water": 0,
+      "palette": [
+        "526449",
+        "8B9F75",
+        "C6BD91"
+      ]
+    },
+    {
+      "realm": 9,
+      "id": "R09",
+      "name": "Vạn Yêu Thành",
+      "map_id": "monster_map_r09_van_yeu_thanh",
+      "route_id": "hunt_r09",
+      "biome": "ruin",
+      "layout": "court",
+      "hero": "gate",
+      "seed": 20324572,
+      "water": 0,
+      "palette": [
+        "555B55",
+        "90958A",
+        "B6B5A4"
+      ]
+    },
+    {
+      "realm": 10,
+      "id": "R10",
+      "name": "Thiên Kiếp Hoang Địa",
+      "map_id": "monster_map_r10_thien_kiep_hoang_dia",
+      "route_id": "hunt_r10",
+      "biome": "ash",
+      "layout": "plain",
+      "hero": "ruin",
+      "seed": 20332491,
+      "water": 0,
+      "palette": [
+        "424347",
+        "807B73",
+        "B2A18B"
+      ]
+    },
+    {
+      "realm": 11,
+      "id": "R11",
+      "name": "Tiên Linh Sơn",
+      "map_id": "monster_map_r11_tien_linh_son",
+      "route_id": "hunt_r11",
+      "biome": "pine",
+      "layout": "pass",
+      "hero": "pagoda",
+      "seed": 20340410,
+      "water": 0,
+      "palette": [
+        "36594B",
+        "708F69",
+        "ACAE85"
+      ]
+    },
+    {
+      "realm": 12,
+      "id": "R12",
+      "name": "Địa Tiên Cổ Điện",
+      "map_id": "monster_map_r12_dia_tien_co_dien",
+      "route_id": "hunt_r12",
+      "biome": "jade",
+      "layout": "court",
+      "hero": "hall",
+      "seed": 20348329,
+      "water": 0,
+      "palette": [
+        "4D7568",
+        "8FB5A0",
+        "CBD4BB"
+      ]
+    },
+    {
+      "realm": 13,
+      "id": "R13",
+      "name": "Thiên Vũ Đài",
+      "map_id": "monster_map_r13_thien_vu_dai",
+      "route_id": "hunt_r13",
+      "biome": "jade",
+      "layout": "terrace",
+      "hero": "gate",
+      "seed": 20356248,
+      "water": 0,
+      "palette": [
+        "4D7568",
+        "8FB5A0",
+        "CBD4BB"
+      ]
+    },
+    {
+      "realm": 14,
+      "id": "R14",
+      "name": "Huyền Băng Thiên Hồ",
+      "map_id": "monster_map_r14_huyen_bang_thien_ho",
+      "route_id": "hunt_r14",
+      "biome": "snow",
+      "layout": "lake",
+      "hero": "crystal",
+      "seed": 20364167,
+      "water": 4,
+      "palette": [
+        "71899B",
+        "B5CED5",
+        "E4ECEC"
+      ]
+    },
+    {
+      "realm": 15,
+      "id": "R15",
+      "name": "Tiên Tủy Hải",
+      "map_id": "monster_map_r15_tien_tuy_hai",
+      "route_id": "hunt_r15",
+      "biome": "willow",
+      "layout": "shore",
+      "hero": "pavilion",
+      "seed": 20372086,
+      "water": 1,
+      "palette": [
+        "416E57",
+        "81A984",
+        "B4C3A2"
+      ]
+    },
+    {
+      "realm": 16,
+      "id": "R16",
+      "name": "Kim Tiên Cấm Địa",
+      "map_id": "monster_map_r16_kim_tien_cam_dia",
+      "route_id": "hunt_r16",
+      "biome": "jade",
+      "layout": "court",
+      "hero": "gate",
+      "seed": 20380005,
+      "water": 0,
+      "palette": [
+        "4D7568",
+        "8FB5A0",
+        "CBD4BB"
+      ]
+    },
+    {
+      "realm": 17,
+      "id": "R17",
+      "name": "Thái Ất Lôi Trì",
+      "map_id": "monster_map_r17_thai_at_loi_tri",
+      "route_id": "hunt_r17",
+      "biome": "storm",
+      "layout": "lake",
+      "hero": "monolith",
+      "seed": 20387924,
+      "water": 5,
+      "palette": [
+        "414957",
+        "77818F",
+        "B3B6C1"
+      ]
+    },
+    {
+      "realm": 18,
+      "id": "R18",
+      "name": "Đại La Cốt Hải",
+      "map_id": "monster_map_r18_dai_la_cot_hai",
+      "route_id": "hunt_r18",
+      "biome": "waste",
+      "layout": "plain",
+      "hero": "bones",
+      "seed": 20395843,
+      "water": 0,
+      "palette": [
+        "665542",
+        "A18A61",
+        "C4B290"
+      ]
+    },
+    {
+      "realm": 19,
+      "id": "R19",
+      "name": "Vạn Tiên Chiến Trường",
+      "map_id": "monster_map_r19_van_tien_chien_truong",
+      "route_id": "hunt_r19",
+      "biome": "ash",
+      "layout": "plain",
+      "hero": "ruin",
+      "seed": 20403762,
+      "water": 0,
+      "palette": [
+        "424347",
+        "807B73",
+        "B2A18B"
+      ]
+    },
+    {
+      "realm": 20,
+      "id": "R20",
+      "name": "Tiên Đế Di Cung",
+      "map_id": "monster_map_r20_tien_de_di_cung",
+      "route_id": "hunt_r20",
+      "biome": "jade",
+      "layout": "court",
+      "hero": "hall",
+      "seed": 20411681,
+      "water": 0,
+      "palette": [
+        "4D7568",
+        "8FB5A0",
+        "CBD4BB"
+      ]
+    },
+    {
+      "realm": 21,
+      "id": "R21",
+      "name": "Thần Mạch Sơn",
+      "map_id": "monster_map_r21_than_mach_son",
+      "route_id": "hunt_r21",
+      "biome": "jade",
+      "layout": "pass",
+      "hero": "pagoda",
+      "seed": 20419600,
+      "water": 0,
+      "palette": [
+        "4D7568",
+        "8FB5A0",
+        "CBD4BB"
+      ]
+    },
+    {
+      "realm": 22,
+      "id": "R22",
+      "name": "Chân Thần Cổ Thành",
+      "map_id": "monster_map_r22_chan_than_co_thanh",
+      "route_id": "hunt_r22",
+      "biome": "ruin",
+      "layout": "court",
+      "hero": "hall",
+      "seed": 20427519,
+      "water": 0,
+      "palette": [
+        "555B55",
+        "90958A",
+        "B6B5A4"
+      ]
+    },
+    {
+      "realm": 23,
+      "id": "R23",
+      "name": "Tinh Hà Thần Vực",
+      "map_id": "monster_map_r23_tinh_ha_than_vuc",
+      "route_id": "hunt_r23",
+      "biome": "astral",
+      "layout": "terrace",
+      "hero": "monolith",
+      "seed": 20435438,
+      "water": 0,
+      "palette": [
+        "343D59",
+        "647393",
+        "A2A9C0"
+      ]
+    },
+    {
+      "realm": 24,
+      "id": "R24",
+      "name": "Thiên Quân Cấm Uyên",
+      "map_id": "monster_map_r24_thien_quan_cam_uyen",
+      "route_id": "hunt_r24",
+      "biome": "cave",
+      "layout": "rift",
+      "hero": "arch",
+      "seed": 20443357,
+      "water": 0,
+      "palette": [
+        "343741",
+        "5B606A",
+        "93929B"
+      ]
+    },
+    {
+      "realm": 25,
+      "id": "R25",
+      "name": "Thần Vương Chiến Địa",
+      "map_id": "monster_map_r25_than_vuong_chien_dia",
+      "route_id": "hunt_r25",
+      "biome": "ash",
+      "layout": "plain",
+      "hero": "monolith",
+      "seed": 20451276,
+      "water": 0,
+      "palette": [
+        "424347",
+        "807B73",
+        "B2A18B"
+      ]
+    },
+    {
+      "realm": 26,
+      "id": "R26",
+      "name": "Hỗn Nguyên Thần Hải",
+      "map_id": "monster_map_r26_hon_nguyen_than_hai",
+      "route_id": "hunt_r26",
+      "biome": "willow",
+      "layout": "shore",
+      "hero": "gate",
+      "seed": 20459195,
+      "water": 1,
+      "palette": [
+        "416E57",
+        "81A984",
+        "B4C3A2"
+      ]
+    },
+    {
+      "realm": 27,
+      "id": "R27",
+      "name": "Thần Đế Cổ Mộ",
+      "map_id": "monster_map_r27_than_de_co_mo",
+      "route_id": "hunt_r27",
+      "biome": "cave",
+      "layout": "court",
+      "hero": "ruin",
+      "seed": 20467114,
+      "water": 0,
+      "palette": [
+        "343741",
+        "5B606A",
+        "93929B"
+      ]
+    },
+    {
+      "realm": 28,
+      "id": "R28",
+      "name": "Vô Tướng Thần Vực",
+      "map_id": "monster_map_r28_vo_tuong_than_vuc",
+      "route_id": "hunt_r28",
+      "biome": "astral",
+      "layout": "terrace",
+      "hero": "gate",
+      "seed": 20475033,
+      "water": 0,
+      "palette": [
+        "343D59",
+        "647393",
+        "A2A9C0"
+      ]
+    },
+    {
+      "realm": 29,
+      "id": "R29",
+      "name": "Hỗn Độn Biên Hoang",
+      "map_id": "monster_map_r29_hon_don_bien_hoang",
+      "route_id": "hunt_r29",
+      "biome": "volcanic",
+      "layout": "rift",
+      "hero": "monolith",
+      "seed": 20482952,
+      "water": 2,
+      "palette": [
+        "302B2B",
+        "66534A",
+        "A48C73"
+      ]
+    },
+    {
+      "realm": 30,
+      "id": "R30",
+      "name": "Sáng Thế Thiên Khuyết",
+      "map_id": "monster_map_r30_sang_the_thien_khuyet",
+      "route_id": "hunt_r30",
+      "biome": "jade",
+      "layout": "court",
+      "hero": "hall",
+      "seed": 20490871,
+      "water": 0,
+      "palette": [
+        "4D7568",
+        "8FB5A0",
+        "CBD4BB"
+      ]
+    }
+  ]
+}
