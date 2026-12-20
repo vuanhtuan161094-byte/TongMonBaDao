@@ -108,3 +108,5 @@ SSC08 §§9–11 — LIMITLESS CREATIVITY: 29 reviewed, 20 creative deltas, 9 re
 SSC08 §§12–14 — Divine Art refinement: 14 substantive delta cards (9 early, 5 signatures) and 15 reconciled; independent mastery/rarity, prior authorities retained, local P1 evidence only.
 
 SSC08 §15 — [SMD01 master 29 cards](../../SWORD_MASTER_DESIGN_SMD01.md), weak-first review, Alpha F03 proposed, F27 retained; not numerical/native/art lock.
+
+SSC08 §16 — SMD01 weak-first V2, six substantive candidate revisions, 23 retained, six-track event model; prior authorities preserved.
