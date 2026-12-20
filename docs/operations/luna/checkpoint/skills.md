@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC08 §§9–11 LIMITLESS CREATIVITY:** owner permits creative re-review of selected skills; 29 reviewed (9 retain selected mechanics, 4 selected proposed deltas P02/F03/P04/F10, 16 OPEN richer candidates). Multi-layer F21 3/6/9/18, F19 elemental groups/pairs/full-set, F27 stages, F29 awakening, P30 typed fusion; all scale/geometry/odds/budgets OPEN, prior authorities preserved. Local 29 P1 atlas, 20 changed tracks, 87 Chromium age checks, six captures; staged concepts not actual contact/6 AI/VFX/native. P2–6 HOLD. One grouped owner review; no gameplay/Save/CI/main/other school.
+
 **SSC08 §§6–8 TOTAL SWORD DEEP PRODUCTION design packet:** 16 deep individual 12-section/18-check candidates + 13 retained authorities = 29 design inventory; stationary F27/P18 proposed, F29/P28/P30 interfaces HOLD. 29 local P1 inspectable tracks and actual canvas captures, not P2–P6 final art or full mechanics. 87 age checks and control smoke, no native QA claim. Owner single-school review before any numeric/native/visual acceptance; no other school/gameplay/Save/CI/main.
 
 **SSC08 §5 owner depth/beauty clarification:** batch = school-level production/review, individual skill = deep full 12-section/18-check card + its own inspectable moving demo + distinct art identity. Complete remaining 16, reconcile all 29, preserve 13 selected authorities, stationary PvE/Boss first; shared tooling allowed, representative-only preview not sufficient. Sword quality reference before sequential other schools. No numeric/gameplay/Save/CI/main or automatic school transition. Workflow clarification only, no new skill completion evidence.
