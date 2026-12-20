@@ -1,9 +1,10 @@
-name: HCF03 | packed source beauty refinement
+name: HCA02 | reference-driven face primary forms
 on:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths:
-      - 'tools/game-production/character-studio/hcf03_packed_beauty_refine.py'
+      - 'tools/game-production/character-studio/hca02_landmark_sculpt.py'
+      - 'tools/game-production/character-studio/hca01_face_landmarks.json'
       - '.github/workflows/hcf03-face-hair-lookdev.yml'
   workflow_dispatch:
 permissions:
@@ -20,9 +21,9 @@ jobs:
           sparse-checkout: tools/game-production/character-studio
       - uses: actions/download-artifact@v4
         with:
-          name: hcf03-f01-lookdev-2e0d93e188a8ae5a065a28f59c8c9a36a6ea9700
+          name: hcf03-packed-refinement-bdbe557cb4e521f7dac910505827ef26e21d5c84
           path: baseline
-          run-id: 50643965437
+          run-id: 50646560580
           github-token: ${{ github.token }}
       - name: Install isolated Blender 4.5.3 LTS
         run: |
@@ -35,18 +36,18 @@ jobs:
           grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
           tar -xf blender-4.5.3-linux-x64.tar.xz
           echo "$RUNNER_TEMP/hcf/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
-      - name: Refine the exact packed HCF03 source
+      - name: Apply reference landmark deformation on packed R2
         run: |
           set -euo pipefail
           D=tools/game-production/character-studio
-          python3 -m py_compile "$D/hcf03_packed_beauty_refine.py"
-          blender --background baseline/F01_lookdev/HCF_cheek_blush.blend --python-exit-code 1 --python "$D/hcf03_packed_beauty_refine.py" -- baseline output 2>&1 | tee output/blender.log
-          test -s output/F01_lookdev_R2.blend
+          python3 -m py_compile "$D/hca02_landmark_sculpt.py"
+          blender --background baseline/F01_lookdev_R2.blend --python-exit-code 1 --python "$D/hca02_landmark_sculpt.py" -- baseline output 2>&1 | tee output/blender.log
+          test -s output/HCA02_F01_landmark_sculpt.blend
           test "$(find output -name '*.png' | wc -l)" -eq 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hcf03-packed-refinement-${{ github.sha }}
+          name: hca02-reference-sculpt-${{ github.sha }}
           path: output/
           retention-days: 30
           if-no-files-found: warn
