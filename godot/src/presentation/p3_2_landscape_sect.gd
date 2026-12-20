@@ -11299,7 +11299,8 @@ func _map_worksite_metrics(building: BuildingState) -> Dictionary:
         return {"batches":terminal_ids.size(),"units":0,"settled":terminal_ids}
     return {
         "batches":maxi(0,int(building.metrics.get("production_batches",0))),
-        "units":maxi(0,int(building.metrics.get("units_produced",0)))
+        "units":maxi(0,int(building.metrics.get("units_produced",0))),
+        "v3_units":maxi(0,int(building.metrics.get("v3_units_produced",0)))
     }
 
 func _seed_map_worksite_receipts() -> void:
@@ -11372,6 +11373,17 @@ func _map_worksite_deliveries() -> Dictionary:
                 # never label the delta with the next selected ore or crop.
                 var amount: int = int(current["units"])-int(previous.get("units",0))
                 event = {"text":"+%d → Kho" % amount,"detail":"+%d đơn vị sản xuất đã nhập kho (tổng)" % amount,"icon":"resources/cargo","amount":amount}
+                if building.building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
+                    # The exact counter only changes after native V3 delivery.
+                    # No material attribution from the currently selected source.
+                    var exact_delta := maxi(0,int(current.get("v3_units",0))-int(previous.get("v3_units",0)))
+                    if exact_delta > 0:
+                        event["text"] = "+%d đv → Kho" % exact_delta
+                        event["detail"] = "+%d đv V3 đã nhập kho (tổng)" % exact_delta
+                        event["exact_amount"] = exact_delta
+                        event["unit_schema"] = 3
+                    else:
+                        event["detail"] = "+%d lô đã nhập kho (tổng)" % amount
             if not event.is_empty():
                 event["seen_msec"] = now
                 deliveries[key] = event
