@@ -7789,7 +7789,9 @@ func _build_r24_forge_controls() -> void:
             var plan: Dictionary = v3_adapter.refinement_plan(StringName(refined))
             if plan.is_empty() or site.level < int(plan["facility_level"]):
                 continue
-            refine_picker.add_item("%s · có %d · cần 200 thô"%[ResourceRegistry.new().display_name(StringName(refined)),wh.v3_quantity(state,StringName(refined))])
+            var inputs: Dictionary = plan["inputs_v3"]
+            var need := int(inputs.get(str(base),0))
+            refine_picker.add_item("%s · Kho %d · thô %d/%d"%[ResourceRegistry.new().display_name(StringName(refined)),wh.v3_quantity(state,StringName(refined)),wh.v3_available_quantity(state,StringName(base)),need])
             refine_picker.set_item_metadata(refine_picker.item_count-1,refined)
         building_management_container.add_child(refine_picker)
         var refine_button := Button.new()
@@ -7801,7 +7803,11 @@ func _build_r24_forge_controls() -> void:
         for id in ResourceRegistry.V3_FIELD_TOOL_IDS:
             var plan: Dictionary = v3_adapter.field_tool_plan(StringName(id))
             if site.level >= int(plan["facility_level"]):
-                tools_picker.add_item("%s · %d công · %d phút"%[ResourceRegistry.new().display_name(StringName(id)),int(plan["standard_work"]),int(plan["cycle_minutes"])])
+                var missing := 0
+                for key in Dictionary(plan["inputs_v3"]):
+                    if wh.v3_available_quantity(state,StringName(key)) < int(plan["inputs_v3"][key]):
+                        missing += 1
+                tools_picker.add_item("%s · %d phút · %s"%[ResourceRegistry.new().display_name(StringName(id)),int(plan["cycle_minutes"]),"đủ vật liệu" if missing==0 else "thiếu %d loại"%missing])
                 tools_picker.set_item_metadata(tools_picker.item_count-1,str(id))
         building_management_container.add_child(tools_picker)
         var tool_button := Button.new()
@@ -7809,6 +7815,21 @@ func _build_r24_forge_controls() -> void:
         tool_button.disabled = worker_picker.item_count == 0 or tools_picker.item_count == 0 or not _runtime_ui_write_ready()
         tool_button.pressed.connect(Callable(self,"_r24_forge_action").bind("v3_field_tool",worker_picker,tools_picker,null))
         building_management_container.add_child(tool_button)
+    if v3_adapter != null:
+        var preview := Label.new()
+        preview.name = "IR05NativeGearQuote"
+        preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        building_management_container.add_child(preview)
+        var refresh_quote := func(_index: int) -> void:
+            if recipe_picker.selected < 0:
+                preview.text = "Chọn khí phổ để đối chiếu công thức."
+                return
+            var template_id := str(recipe_picker.get_item_metadata(recipe_picker.selected))
+            var actor_id := str(worker_picker.get_item_metadata(worker_picker.selected)) if worker_picker.selected >= 0 else ""
+            preview.text = _ir05_gear_quote_text(site,template_id,actor_id)
+        recipe_picker.item_selected.connect(refresh_quote)
+        worker_picker.item_selected.connect(refresh_quote)
+        refresh_quote.call(0)
     var forge_actions := [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn thường / V3 Q1" if v3_active else "Rèn phẩm 1–3"],["specialized","Rèn phẩm 3–5 (R4+) / V3 Q4" if v3_active else "Rèn phẩm 3–5"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 4–6 (R4+)" if v3_active else "Rèn phẩm 4–6"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]
     if v3_adapter != null:
         for grade in range(2,5):
@@ -8331,6 +8352,42 @@ func _r24_enhancement_exchange(kind: String, source_id: String, destination_id: 
     if bool(result.get("ok",false)):
         building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
+
+# Native read-only grade quote. Mirrors the existing admission selection
+# without consuming inputs, opening Q5/Q6 or claiming personal eligibility.
+func _ir05_gear_quote_text(site: BuildingState, template_id: String, actor_id: String) -> String:
+    var adapter = load(BuildingSystem.V3_DATA_SCRIPT)
+    if adapter == null or adapter.gear_row(template_id).is_empty():
+        return "Chưa có công thức V3 cho khí phổ này."
+    var wh := WarehouseSystem.new()
+    var worker: DiscipleState = state.disciples.get(StringName(actor_id))
+    var books: Dictionary = site.production_state.get("blueprints",{})
+    var learned: Dictionary = site.production_state.get("learned",{}).get(actor_id,{})
+    var lines: Array[String] = ["KHÍ PHỔ · "+("Đã học" if learned.has(template_id) else ("Đã nghiên cứu · chưa học" if books.has(template_id) else "Chưa nghiên cứu"))]
+    if worker == null:
+        lines.append("Chưa chọn thợ.")
+    else:
+        lines.append("%s · Nghề Lv%d · Cảnh giới %d"%[worker.display_name,WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING),R24EarnedGear.realm(worker)])
+    for grade in range(1,5):
+        var plan: Dictionary = adapter.gear_admission(state,template_id,grade)
+        if grade==1 and (plan.is_empty() or not wh.can_consume_v3_requirements(state,plan.get("inputs_v3",{}))):
+            var alternate: Dictionary = adapter.gear_admission(state,template_id,1,true)
+            if not alternate.is_empty() and bool(alternate.get("fiber_alternative",false)) and wh.can_consume_v3_requirements(state,alternate.get("inputs_v3",{})):
+                plan = alternate
+        if plan.is_empty():
+            lines.append("Q%d · Chưa có tuyến vật liệu hợp lệ"%grade)
+            continue
+        var inputs: Dictionary = plan["inputs_v3"]
+        var parts: Array[String] = []
+        var keys: Array = inputs.keys()
+        keys.sort()
+        for key in keys:
+            parts.append("%s %d/%d"%[ResourceRegistry.new().display_name(StringName(key)),wh.v3_available_quantity(state,StringName(key)),int(inputs[key])])
+        var enough := wh.can_consume_v3_requirements(state,inputs)
+        lines.append("Q%d · %s · %d phút danh định · Công trình Lv%d / Nghề Lv%d / Cảnh giới %d"%[grade,"đủ vật liệu" if enough else "thiếu hoặc giữ vật liệu",int(plan["cycle_minutes"]),int(plan["facility_level"]),int(plan["profession_min"]),int(plan["prep_realm"])])
+        lines.append("    "+" · ".join(parts))
+    lines.append("Q5–Q6 chưa mở theo tuyến V3. Còn phải kiểm tra thợ, khí phổ, công trả và chỗ làm khi nhận đơn.")
+    return "\n".join(lines)
 
 func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker: OptionButton, item_picker: OptionButton, enhancement_packs: int = 1, enhancement_protected: bool = false) -> void:
     if not _runtime_ui_write_ready() or worker_picker.selected < 0:
