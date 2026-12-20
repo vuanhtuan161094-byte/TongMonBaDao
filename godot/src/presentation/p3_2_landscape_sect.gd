@@ -10652,6 +10652,12 @@ func _warehouse_operation_text() -> String:
         var available := _warehouse_inventory_available(resource_id,warehouse_system)
         var rule := warehouse_system.rule(state,resource_id) if state.sect.p3_7_resources_enabled else {"reserve_min":0,"locked":false}
         var reserve := maxi(int(rule.get("reserve_min",0)),0)
+        var exact_bulk := _warehouse_ui_v3_bulk(resource_id)
+        var unit := " đv V3" if exact_bulk else (" lô" if WarehouseSystem.v3_unit_scale(resource_id) > 1 else "")
+        if exact_bulk:
+            amount = warehouse_system.v3_quantity(state,resource_id)
+            available = warehouse_system.v3_available_quantity(state,resource_id)
+            reserve *= WarehouseSystem.v3_unit_scale(resource_id)
         var locked := bool(rule.get("locked",false))
         var harvest: Dictionary = pending_harvests.get(str(resource_id),{})
         var growing_quantity := maxi(int(harvest.get("quantity",0)),0)
@@ -10659,7 +10665,7 @@ func _warehouse_operation_text() -> String:
             continue
         if amount > 0:
             stocked_types += 1
-        var availability_note := " · ĐANG KHÓA" if locked else (" · giữ %d" % reserve if reserve > 0 else "")
+        var availability_note := " · ĐANG KHÓA" if locked else (" · giữ %d%s" % [reserve,unit] if reserve > 0 else "")
         var pending_note := ""
         if growing_quantity > 0:
             var minutes_left := maxi(0,int(harvest.get("finish_tick",state.tick))-state.tick)
@@ -10667,9 +10673,10 @@ func _warehouse_operation_text() -> String:
                 _compact_number(growing_quantity),
                 "đến hạn, chờ nhập Kho" if minutes_left == 0 else "còn %d phút mô phỏng" % minutes_left
             ]
-        stock_lines.append("• %s ×%s · dùng được %s%s%s" % [
+        stock_lines.append("• %s ×%s%s · dùng được %s%s%s%s" % [
             _v63_hunt_resource_registry.display_name(resource_id),
-            _compact_number(amount),_compact_number(available),availability_note,pending_note
+            str(amount) if exact_bulk else _compact_number(amount),unit,
+            str(available) if exact_bulk else _compact_number(available),unit,availability_note,pending_note
         ])
     if stock_lines.is_empty():
         stock_lines.append("• Chưa có nguyên liệu trong Kho")
@@ -10738,6 +10745,11 @@ func _warehouse_pending_field_harvest() -> Dictionary:
             pending[output_id] = entry
     return pending
 
+# UI only: keep the legacy readers and transaction quantities untouched.
+# Match the active exact-unit schema, including retained fractional stock.
+func _warehouse_ui_v3_bulk(resource_id: StringName) -> bool:
+    return state != null and state.sect.p3_7_resources_enabled and WarehouseSystem.v3_unit_scale(resource_id) > 1 and (BuildingSystem.new()._v3_active(state) or int(state.sect.warehouse_bulk_remainders.get(str(resource_id),0)) > 0)
+
 func _warehouse_inventory_amount(resource_id: StringName, warehouse_system: WarehouseSystem) -> int:
     if state.sect.p3_7_resources_enabled:
         return warehouse_system.quantity(state,resource_id)
@@ -10767,7 +10779,13 @@ func _warehouse_production_lines() -> Array[String]:
             continue
         var ordinal := maxi(building.instance_index,1)
         var site_name := "Mỏ" if building.building_type == BuildingSystem.TYPE_MINE else ("Linh Lâm" if building.building_type == BuildingSystem.TYPE_LINH_FOREST else "Linh Điền")
-        result.append("• %s %02d · %d mẻ · %d %s" % [site_name,ordinal,batches,units,output_name])
+        if building.building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
+            if building.metrics.has("v3_units_produced") or BuildingSystem.new()._v3_active(state):
+                result.append("• %s %02d · %d mẻ tổng · %d đv V3 đã nhập" % [site_name,ordinal,batches,maxi(0,int(building.metrics.get("v3_units_produced",0)))])
+            else:
+                result.append("• %s %02d · %d mẻ · %d lô" % [site_name,ordinal,batches,units])
+        else:
+            result.append("• %s %02d · %d mẻ · %d %s" % [site_name,ordinal,batches,units,output_name])
     return result
 
 func _gate_operation_text() -> String:
