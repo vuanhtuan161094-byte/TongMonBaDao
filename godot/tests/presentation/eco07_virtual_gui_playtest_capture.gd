@@ -2819,6 +2819,174 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
         return _fail("Cannot write UX audit manifest")
     manifest.store_string(JSON.stringify({"fixture":"isolated starter Save","viewport":[1280,720],"captured_routes":["UX01 map","UX02 facilities","UX03 warehouse","UX04 construction","UX05 hall and recruitment","UX06 profile","IR01 eight profession views and merchant HOLD detail","UX07 cultivation","UX08 school","UX09 equipment and inventory","UX10 picker and history","UX12 playbook"],"not_exercised":["UX11 live combat","full-data density","device input"],"aesthetic_acceptance":"pending human review"}, "\t"))
     manifest.close()
+    # The existing isolated audit runs the vertical slice once, last.
+    # Actual commands and settlement owners only, no fake jobs or stock.
+    return await _capture_golden_production_slice(out,state)
+
+# This is a controlled isolated fixture, not earned play or a realtime
+# player save. Only native owners may admit and settle work. Stop wall
+# timers and advance to each admitted job's frozen finish tick once.
+func _golden_slice_worker(state: SimulationState, site: BuildingState) -> DiscipleState:
+    var system := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    for id in system.active_worker_ids(state,site):
+        var worker: DiscipleState = state.disciples.get(id)
+        if worker != null and worker.hp > 0.0 and worker.injury_level == 0 and worker.region_id == &"sect" and worker.active_pve_encounter_id.is_empty() and not R24EarnedGear.worker_busy(state,worker.id) and system.active_resource_timer_for_worker(state,worker.id).is_empty():
+            return worker
+    # Use an unassigned founder only. Never tear a worker out of another
+    # live job or change talent, level, cash, source, inventory or gate.
+    for raw in state.disciples.values():
+        var worker := raw as DiscipleState
+        if worker == null or worker.work_group_id != &"" or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty() or R24EarnedGear.worker_busy(state,worker.id) or not system.active_resource_timer_for_worker(state,worker.id).is_empty():
+            continue
+        if workforce.assign_group(state,worker.id,site.worker_group_id) and workforce.assign_worksite(state,worker.id,site.id) and system.active_worker_ids(state,site).has(worker.id):
+            return worker
+    return null
+
+func _golden_slice_frames(out: String, key: String) -> Array[Dictionary]:
+    var frames: Array[Dictionary] = []
+    var start := Time.get_ticks_msec()
+    for index in range(10):
+        if index > 0:
+            await create_timer(0.065).timeout
+        await RenderingServer.frame_post_draw
+        var raster := root.get_texture().get_image()
+        var filename := "golden_%s_%02d.png" % [key,index]
+        if raster == null or raster.is_empty() or raster.get_size() != Vector2i(1280,720) or raster.save_png(out.path_join(filename)) != OK:
+            break
+        frames.append({"file":filename,"elapsed_msec":Time.get_ticks_msec()-start})
+    return frames
+
+func _capture_golden_production_slice(out: String,state: SimulationState) -> bool:
+    for timer_name in ["runtime_poll_timer","autosave_timer"]:
+        var timer := screen.get(timer_name) as Timer
+        if timer != null:
+            timer.stop()
+    screen.call("_close_top_management_screen")
+    screen.call("_bottom_action","home")
+    await process_frame
+    var system := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    var wh := WarehouseSystem.new()
+    var proof: Dictionary = {"fixture":"isolated starter; controlled native settlement at frozen finish tick; no grant or unlock","viewport":[1280,720],"routes":{},"earned_acceptance":false}
+    var last_delivered := &""
+    for route in [[SectMapPresentation.DEST_MINE,BuildingSystem.TYPE_MINE,WorkforceSystem.PROF_MINING,"mine"],[SectMapPresentation.DEST_LINH_FOREST,BuildingSystem.TYPE_LINH_FOREST,WorkforceSystem.PROF_FORESTRY,"forest"]]:
+        var key := str(route[3])
+        var evidence: Dictionary = {"status":"not_admitted","frames":[]}
+        proof["routes"][key] = evidence
+        var site := system.primary_building(state,StringName(route[1]))
+        if site == null:
+            evidence["reason"] = "no_native_site"
+            continue
+        screen.call("_open_player_building",StringName(route[0]),site.id)
+        screen.call("_facility_set_tab",0)
+        await process_frame
+        await process_frame
+        var worker := _golden_slice_worker(state,site)
+        if worker == null:
+            evidence["reason"] = "no_eligible_unassigned_or_site_worker"
+            continue
+        evidence["worker_id"] = str(worker.id)
+        var admitted := workforce.perform_work(state,worker,StringName(route[2]))
+        evidence["admission"] = admitted
+        var job := system.active_resource_timer_for_worker(state,worker.id)
+        if not bool(admitted.get("ok",false)) or job.is_empty() or not job.has("v3_output_units"):
+            evidence["reason"] = "native_admission_blocked_or_no_exact_v3_job"
+            continue
+        var job_id := str(job.get("job_id",""))
+        var material := StringName(job.get("resource_id",""))
+        var before := wh.v3_quantity(state,material)
+        evidence["job_id"] = job_id
+        evidence["material"] = str(material)
+        evidence["warehouse_before"] = before
+        evidence["expected_output_v3"] = int(job["v3_output_units"])
+        screen.call("_refresh_building_operation_content")
+        await process_frame
+        if not await _capture(out.path_join("golden_"+key+"_active.png")):
+            return false
+        # Establish the actual pre-settlement presentation baseline once.
+        screen.call("_refresh_map_worksite_cues")
+        state.tick = maxi(state.tick,int(job["finish_tick"]))
+        system._process_resource_timers(state,site)
+        var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+job_id,{})
+        var delivered := int(receipt.get("delivery",{}).get("outputs_v3",{}).get(str(material),0))
+        evidence["receipt"] = receipt
+        evidence["warehouse_after"] = wh.v3_quantity(state,material)
+        evidence["delivered_v3"] = delivered
+        evidence["status"] = "settled" if delivered == int(job["v3_output_units"]) and int(evidence["warehouse_after"]) >= before+delivered else "settlement_not_proven"
+        screen.call("_refresh_map_worksite_cues")
+        screen.call("_refresh_building_operation_content")
+        if evidence["status"] == "settled":
+            last_delivered = material
+            evidence["frames"] = await _golden_slice_frames(out,key+"_receipt")
+            if evidence["frames"].size() != 10:
+                return _fail("Golden slice actual receipt frame capture incomplete: "+key)
+        if not await _capture(out.path_join("golden_"+key+"_after.png")):
+            return false
+    # Exercise the exact new navigation on the real controls. No fake
+    # order, and no inferred success when the Forge has no eligible worker.
+    if last_delivered != &"":
+        var destination := SectMapPresentation.DEST_MINE if proof["routes"].get("mine",{}).get("material","") == str(last_delivered) else SectMapPresentation.DEST_LINH_FOREST
+        screen.call("_open_player_building",destination)
+        screen.call("_facility_set_tab",0)
+        await process_frame
+        await process_frame
+        var stock := screen.find_child("IR02OpenWarehouse",true,false) as Button
+        if stock != null and not stock.disabled:
+            stock.pressed.emit()
+            await process_frame
+            await process_frame
+            proof["warehouse_navigation"] = StringName(screen.get("selected_building")) == SectMapPresentation.DEST_WAREHOUSE
+            if not await _capture(out.path_join("golden_warehouse.png")):
+                return false
+        screen.call("_open_player_building",destination)
+        screen.call("_facility_set_tab",0)
+        await process_frame
+        await process_frame
+        var forge_button := screen.find_child("IR02OpenForge",true,false) as Button
+        if forge_button != null and not forge_button.disabled:
+            forge_button.pressed.emit()
+            await process_frame
+            await process_frame
+            proof["forge_navigation"] = StringName(screen.get("selected_building")) == SectMapPresentation.DEST_FORGE
+            if not await _capture(out.path_join("golden_forge_entry.png")):
+                return false
+        var forge := system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+        var refinement: Dictionary = {"status":"no_native_site"}
+        proof["refinement"] = refinement
+        if forge != null:
+            var smith := _golden_slice_worker(state,forge)
+            refinement["status"] = "no_eligible_worker"
+            if smith != null:
+                var refined := StringName("refined:"+str(last_delivered))
+                var order := R24EarnedGear.start_order(state,smith.id,str(refined),"v3_refine_material")
+                refinement["admission"] = order
+                refinement["status"] = "native_admission_blocked"
+                if bool(order.get("ok",false)):
+                    var before_refined := wh.v3_quantity(state,refined)
+                    var id := str(order.get("job_id",""))
+                    screen.call("_open_player_building",SectMapPresentation.DEST_FORGE,forge.id)
+                    screen.call("_facility_set_tab",0)
+                    await process_frame
+                    if not await _capture(out.path_join("golden_forge_active.png")):
+                        return false
+                    screen.call("_refresh_map_worksite_cues")
+                    state.tick = maxi(state.tick,int(order["finish_tick"]))
+                    R24EarnedGear.process_site(state,forge)
+                    var terminal: Dictionary = forge.production_state.get("settled_jobs",{}).get(id,{})
+                    refinement["terminal"] = terminal
+                    refinement["before"] = before_refined
+                    refinement["after"] = wh.v3_quantity(state,refined)
+                    refinement["status"] = "settled" if str(terminal.get("status","")) == "completed" and int(refinement["after"]) > before_refined else "settlement_not_proven"
+                    screen.call("_refresh_map_worksite_cues")
+                    screen.call("_refresh_building_operation_content")
+                    if not await _capture(out.path_join("golden_forge_after.png")):
+                        return false
+    var receipt_file := FileAccess.open(out.path_join("golden_production_slice.json"),FileAccess.WRITE)
+    if receipt_file == null:
+        return _fail("Golden slice manifest unavailable")
+    receipt_file.store_string(JSON.stringify(proof,"\t"))
+    receipt_file.close()
     return true
 
 # Actual native framebuffer sequence for the IR02 opening / source-card
