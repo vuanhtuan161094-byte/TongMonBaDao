@@ -2315,18 +2315,19 @@ func _facility_dashboard_refresh() -> void:
             _facility04_source_warning(column,site,resource)
             _facility_dash_stock(grid,resource)
             var rate_card := _facility_dash_card(grid)
-            _facility_dash_label(rate_card,"SẢN LƯỢNG / PHÚT",12)
+            _facility_dash_label(rate_card,"MẺ ĐANG CHẠY / PHÚT",12)
             var rate_text := _ir02_rate_text(site)
             var rate := _facility_dash_label(rate_card,rate_text,17)
             rate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             rate.tooltip_text = rate_text
+            # Keep the downstream decision in view before the detailed job list.
+            _ir02_consumer_card(column,site,resource)
             var jobs := _facility04_jobs(site)
             if not jobs.is_empty():
                 _facility_dash_jobs(column,site,true)
             else:
                 var snapshot := _map_worksite_snapshot(site)
                 _facility_dash_progress(column,"TIẾN ĐỘ MẺ",str(snapshot.get("detail","Chưa có mẻ")),float(snapshot.get("progress",0.0)),bool(snapshot.get("active",false)))
-            _ir02_consumer_card(column,site,resource)
             _ir02_source_motion(column,site,resource)
         elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
             _facility04_plot_grid(column,site)
@@ -2458,13 +2459,15 @@ func _facility_finite_source_card(parent: Node, site: BuildingState, resource: S
     card.add_child(bar)
     var refill := "Đã đầy nguồn" if stock >= capacity else "Hồi tiếp sau %d phút mô phỏng" % maxi(0,int(node["last"])+interval-state.tick)
     var count := floori(float(stock)/float(batch))
-    var line := "%d mẻ theo trữ lượng  ·  %s  ·  Chu kỳ %d phút" % [count,refill,interval]
+    var line := "%d mẻ còn đủ  ·  %s  ·  Chu kỳ %d phút" % [count,refill,interval]
     _facility_dash_label(card,line,12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var plan: Dictionary = node.get("plan",{})
     if not bool(node.get("active_mode",true)):
         _facility_dash_label(card,"Nguồn V3 đã lưu; tuyến trả công V3 chưa hoạt động.",12,Color("a33d32")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     elif not plan.is_empty():
-        _facility_dash_label(card,"Điều kiện nguồn: công trình ≥ %d · nghề ≥ %d · cảnh giới yêu cầu %d. Còn phải kiểm tra thợ và công trả." % [int(plan["facility_level"]),int(plan["profession_min"]),int(plan["prep_realm"])],12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        var conditions := _facility_dash_label(card,"Công trình Lv%d · Nghề Lv%d · Cảnh giới %d" % [int(plan["facility_level"]),int(plan["profession_min"]),int(plan["prep_realm"])],12)
+        conditions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        conditions.tooltip_text = "Điều kiện nguồn; thợ, tiền công và chỗ làm được kiểm tra khi nhận việc."
     elif not available:
         _facility_dash_label(card,"Gợi ý: chờ nguồn hồi hoặc tự chọn nguồn hợp lệ khác.",12,Color("8c643c")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
@@ -2488,7 +2491,11 @@ func _ir02_rate_text(site: BuildingState) -> String:
             old_rate += float(job.get("output_quantity",0))/float(duration)
     if exact_seen:
         return "≈ %.2f đv V3/phút" % exact_rate + (" + %.2f lô cũ/phút" % old_rate if old_rate > 0 else "")
-    return _worksite_rate_text(site).replace(" đv/phút"," lô/phút")
+    if old_rate > 0.0:
+        return "≈ %.2f lô/phút" % old_rate
+    if not _legacy_carry_cycle_rows(site).is_empty():
+        return _worksite_rate_text(site).replace(" đv/phút"," lô/phút")+" (cũ)"
+    return "Chưa có mẻ chạy"
 
 # Read one real downstream quote. No job, reserve, debit or new service.
 # Upgrade quote remains in legacy/native units; refinement is exact V3.
@@ -2502,7 +2509,6 @@ func _ir02_consumer_card(parent: Node, site: BuildingState, resource: StringName
     _facility04_picture(heading,IMPERIAL_UI02.texture("facilities/forge"),Vector2(26,26))
     var title := _facility_dash_label(heading,"CUNG ỨNG & TINH LUYỆN",15)
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    _facility_dash_label(card,"Chỉ đối chiếu nhu cầu · không đặt đơn tự động",12,Color("5d6651"))
     var plan := system._v3_material(state,resource)
     if not plan.is_empty():
         var adapter = load(BuildingSystem.V3_DATA_SCRIPT)
@@ -2512,9 +2518,18 @@ func _ir02_consumer_card(parent: Node, site: BuildingState, resource: StringName
             var required := int(Dictionary(refine["inputs_v3"]).get(str(resource),0))
             var have := warehouse.v3_available_quantity(state,resource)
             var need := maxi(0,required-have)
-            _facility_dash_label(card,"%s: cần %d · có %d · thiếu %d đv" % [ResourceRegistry.new().display_name(resource),required,have,need],14,Color("a33d32") if need > 0 else Color("235b4d")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            _facility_dash_label(card,"Tinh luyện → %d đv %s · %d phút danh định" % [int(refine["output_v3"]),ResourceRegistry.new().display_name(refined),int(refine["cycle_minutes"])],12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            _facility_dash_label(card,"Xem và nhận đơn tại Luyện Khí Đường; cần kiểm tra thợ, phí và chỗ làm.",12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            var flow := HBoxContainer.new()
+            flow.add_theme_constant_override("separation",10)
+            card.add_child(flow)
+            _facility04_picture(flow,_production_raster_texture(resource),Vector2(34,34))
+            var input := _facility_dash_label(flow,"%d đv thô" % required,17)
+            input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            _facility_dash_label(flow,"→",19,Color("855f30"))
+            _facility04_picture(flow,_production_raster_texture(refined),Vector2(34,34))
+            var output := _facility_dash_label(flow,"%d đv tinh luyện" % int(refine["output_v3"]),17)
+            output.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            _facility_dash_label(card,"Kho dùng được %d · thiếu %d đv · %d phút danh định" % [have,need,int(refine["cycle_minutes"])],13,Color("a33d32") if need > 0 else Color("235b4d")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+            _ir02_supply_navigation(card,resource,true)
             return
     var cost := system.sx_v55_upgrade_cost(state,site)
     if not site.is_upgrading() and cost.has(str(resource)):
@@ -2524,6 +2539,49 @@ func _ir02_consumer_card(parent: Node, site: BuildingState, resource: StringName
     else:
         _facility_dash_label(card,"Chưa có nhu cầu nâng cấp bằng loại đang chọn.",12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _facility_dash_label(card,"Chưa có báo giá tinh luyện V3 trong tuyến hiện hành.",12,Color("5d6651")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _ir02_supply_navigation(card,resource,false)
+
+# Existing screens only. No order is created by these navigation actions.
+func _ir02_supply_navigation(card: Control, resource: StringName, has_refinement: bool) -> void:
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation",8)
+    card.add_child(row)
+    var stock := Button.new()
+    stock.name = "IR02OpenWarehouse"
+    stock.text = "Xem trong Kho"
+    stock.icon = IMPERIAL_UI02.texture("facilities/warehouse")
+    stock.expand_icon = true
+    stock.add_theme_constant_override("icon_max_width",20)
+    stock.custom_minimum_size.y = 36
+    stock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    stock.tooltip_text = "Xem vật liệu trong Kho; không chuyển hay giữ hàng."
+    _facility04_action_skin(stock,false)
+    stock.pressed.connect(_ir02_open_stock.bind(resource))
+    row.add_child(stock)
+    var forge := Button.new()
+    forge.name = "IR02OpenForge"
+    forge.text = "Đến Luyện Khí"
+    forge.icon = IMPERIAL_UI02.texture("facilities/forge")
+    forge.expand_icon = true
+    forge.add_theme_constant_override("icon_max_width",20)
+    forge.custom_minimum_size.y = 36
+    forge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    forge.tooltip_text = "Xem công thức và điều kiện tại Luyện Khí Đường; không tự đặt đơn."
+    forge.disabled = not has_refinement
+    _facility04_action_skin(forge,has_refinement)
+    forge.pressed.connect(_ir02_open_refinement)
+    row.add_child(forge)
+
+func _ir02_open_stock(resource: StringName) -> void:
+    _warehouse_inventory_query = ResourceRegistry.new().display_name(resource)
+    _warehouse_inventory_category = "all"
+    _open_player_building(SectMapPresentation.DEST_WAREHOUSE)
+    _facility_set_tab(2)
+
+func _ir02_open_refinement() -> void:
+    _open_player_building(SectMapPresentation.DEST_FORGE)
+    _facility_set_tab(1)
+    _facility_actions_set("production")
 
 # Motion is a local presentation event: only change of the real selected
 # site/resource, never every refresh and never a fabricated stock increment.
