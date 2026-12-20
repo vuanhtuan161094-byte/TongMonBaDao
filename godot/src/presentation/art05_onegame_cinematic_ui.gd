@@ -2292,21 +2292,70 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
         return
     var output := StringName(plan.get("output_resource_id",""))
     var output_name := ResourceRegistry.new().display_name(output)
-    _facility_dash_label(parent,output_name+("  ·  Tự động" if demand else "  ·  Cố định"),16).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _facility_dash_label(parent,"Dự kiến mẻ mới · "+sample,13)
-    var inputs: Dictionary = plan.get("requirements",{})
+    var exact := int(plan.get("unit_schema",0)) == 3
+    var title := _facility_dash_label(parent,output_name+("  ·  Theo nhu cầu" if demand else "  ·  Cố định"),16)
+    title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _facility_dash_label(parent,"Mẻ kế tiếp · "+sample,13)
+    var inputs: Dictionary = plan.get("requirements_v3",{}) if exact else plan.get("requirements",{})
     var ids: Array = inputs.keys()
     ids.sort()
     var grid := _facility_dash_grid(parent,3)
     var warehouse := WarehouseSystem.new()
+    var base_herbs: Dictionary = plan.get("v3_base_herbs",{})
+    var missing := 0
     for raw_id in ids:
         var id := StringName(raw_id)
         var needed := int(inputs[raw_id])
-        var available := warehouse.available_quantity(state,id)
-        _facility_dash_resource(grid,id,"%s / %s" % [_compact_number(available),_compact_number(needed)],"Có / cần · mỗi mẻ",available >= needed)
+        var available := warehouse.v3_available_quantity(state,id) if exact else warehouse.available_quantity(state,id)
+        if available < needed:
+            missing += 1
+        var detail := "Có / cần · "+("đv V3" if exact else "đv cũ")
+        if exact:
+            var herb := int(base_herbs.get(raw_id,0))
+            var catalyst := needed-herb
+            detail += " · Dược %d / Phụ %d" % [herb,catalyst] if herb>0 and catalyst>0 else (" · Dược liệu" if herb>0 else " · Phụ liệu")
+        _facility_dash_resource(grid,id,"%d / %d" % [available,needed],detail,available >= needed)
     if output != &"":
-        _facility_dash_resource(grid,output,"×"+str(int(plan.get("output_quantity",0))),"Dự kiến · Kho "+_compact_number(warehouse.available_quantity(state,output)))
+        var stock := warehouse.v3_available_quantity(state,output) if exact else warehouse.available_quantity(state,output)
+        _facility_dash_resource(grid,output,"×"+str(int(plan.get("output_quantity",0))),"Dự kiến · Kho "+str(stock))
         grid.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
+    var summary := _facility_dash_card(parent)
+    _facility_dash_label(summary,"Đủ vật liệu tham chiếu" if missing==0 else "Thiếu %d loại vật liệu"%missing,14,Color("235b4d") if missing==0 else Color("a33d32"))
+    var quality := int(plan.get("selected_quality",0))
+    _facility_dash_label(summary,("Q%d · "%quality if quality>0 else "")+"%d phút danh định · chưa nhận mẻ" % int(plan.get("cycle_ticks",0)),12)
+    if exact:
+        var premium := bool(site.production_state.get("v3_use_graded_herbs",false))
+        _facility_dash_label(summary,"Ưu tiên dược phẩm cao" if premium else "Tiết kiệm dược liệu",13)
+        var special := StringName(plan.get("v3_special_ingredient",""))
+        if special != &"":
+            _facility_dash_label(summary,"Thay thế: "+ResourceRegistry.new().display_name(special),13)
+            var adapter = load(BuildingSystem.V3_DATA_SCRIPT)
+            if adapter != null:
+                var standard: Dictionary = adapter.recipe_plan(recipe,quality)
+                if not standard.is_empty():
+                    var normal: Dictionary = standard.get("catalysts",{})
+                    var alternative: Dictionary = adapter.special_medicine_row(standard,special)
+                    if not alternative.is_empty():
+                        var changed: Dictionary = alternative.get("catalysts",{})
+                        for key in normal:
+                            var saved := int(normal[key])-int(changed.get(key,0))
+                            if saved > 0:
+                                _facility_dash_label(summary,"Giảm %d đv %s so với công thức chuẩn" % [saved,ResourceRegistry.new().display_name(StringName(key))],12,Color("235b4d")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _facility_dash_label(summary,"Điều kiện thợ, công trả và chỗ làm do lệnh native kiểm tra.",12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var controls := Button.new()
+    controls.text = "Chọn đan phương & phẩm chất"
+    controls.custom_minimum_size.y = 36
+    controls.icon = IMPERIAL_UI02.texture("resources/jade_pills")
+    controls.expand_icon = true
+    controls.add_theme_constant_override("icon_max_width",22)
+    _facility04_action_skin(controls,true)
+    controls.pressed.connect(_ir04_open_recipe_controls)
+    summary.add_child(controls)
+
+func _ir04_open_recipe_controls() -> void:
+    _facility_set_tab(1)
+    _facility_actions_set("production")
+
 
 func _facility_dash_worker_ids(site: BuildingState) -> Array:
     if site == null:
