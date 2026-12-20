@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC08 §§6–8 TOTAL SWORD DEEP PRODUCTION design packet:** 16 deep individual 12-section/18-check candidates + 13 retained authorities = 29 design inventory; stationary F27/P18 proposed, F29/P28/P30 interfaces HOLD. 29 local P1 inspectable tracks and actual canvas captures, not P2–P6 final art or full mechanics. 87 age checks and control smoke, no native QA claim. Owner single-school review before any numeric/native/visual acceptance; no other school/gameplay/Save/CI/main.
+
 **SSC08 §5 owner depth/beauty clarification:** batch = school-level production/review, individual skill = deep full 12-section/18-check card + its own inspectable moving demo + distinct art identity. Complete remaining 16, reconcile all 29, preserve 13 selected authorities, stationary PvE/Boss first; shared tooling allowed, representative-only preview not sufficient. Sword quality reference before sequential other schools. No numeric/gameplay/Save/CI/main or automatic school transition. Workflow clarification only, no new skill completion evidence.
 
 **SSC08 batch PvE stationary-first workflow:** owner explicitly rejects repeated micro-ballots and movement-centric skills. 29-family inventory: 7 SSC07 re-reviewed concepts selected + 6 other exact historical selected cards retained + 16 OPEN candidates. Standard-form addendum updated; next batch remaining 16 concept cards grouped, no per-detail approval; F27/P18 stationary deltas need research, not selected. No new external/model evidence in this correction, no numeric lock/gameplay/Save/CI/main.

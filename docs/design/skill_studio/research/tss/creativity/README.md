@@ -100,3 +100,5 @@ SSC07 §31 — F03 OWNER_SELECTED concept closure, final A/A; numerical and nati
 Owner workflow correction, complete 29-family inventory, preserve selected authority, finish 16 open concepts as one batch; not final acceptance.
 
 SSC08 §5 — owner clarification: individual deep skill design and inspectable visual demonstrations; whole Sword quality first, then sequential schools.
+
+SSC08 §§6–8 — TOTAL SWORD DEEP PRODUCTION: 16 deep candidate cards, 13 retained, full-school conflict review and local 29 P1 tracks; no approval or numeric/native/art lock.
