@@ -1,0 +1,3 @@
+# HCF03 commercial lookdev
+
+R1 actual visual: small eyes, orange iris, harsh highlights, pale brows, flat skin, open lips. R2 CI50642383509 failed downloading official system assets (curl 28); R2 morphs retained but not visually accepted. Study JX3 and Justice face construction: https://jx3.xoyo.com/show-3999-118-1.html and https://www.taptap.cn/moment/414060420395958791. Author separate eye zones on fitted mesh, localized eyelid/cheek tint and lip material, fit CC0 long01 hair with original alpha. Hair is reused for first audition, not original grooming. Nine images including bare-face material and clay. Preserve F01 native topology, AS48 and gameplay. No rig, no main merge. Pending visual acceptance.
