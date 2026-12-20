@@ -98,3 +98,5 @@ SSC07 §31 — F03 OWNER_SELECTED concept closure, final A/A; numerical and nati
 
 ## SSC08 — [Total Sword Batch / stationary-first PvE](SSC08.md)
 Owner workflow correction, complete 29-family inventory, preserve selected authority, finish 16 open concepts as one batch; not final acceptance.
+
+SSC08 §5 — owner clarification: individual deep skill design and inspectable visual demonstrations; whole Sword quality first, then sequential schools.
