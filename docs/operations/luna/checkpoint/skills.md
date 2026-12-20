@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC07 §30 F03 V3 owner A/C directions selected:** offense priority, Vô Ngân contextual focus/wide (one paid phase). New geometry tradeoff and shared Hồi Thủy arbiter questions OPEN. 18-item review and new verified FFXIV Samurai comparison; V3 local 45 logic cases and Chromium content smoke, not native/actual six AI or balance. R9 and approved companion rights preserved. No numeric lock/gameplay/Save/CI/main; owner review before F05.
+
 **SSC07 §29 F03 owner research direction C/A selected:** attack-priority hybrid, finite distributed Tam Thức. V2 distinct thrust/fan/focused cut candidate, A/B/C policies and two focused questions OPEN, no numerical or detailed concept closure. 18-item review, checked text references, local HTML model syntax+30 invariant combinations checked (not native/browser/6-actor evidence). R9 historical rights and all selected companions preserved. No gameplay/Save/CI/main; next owner decision, not F05.
 
 **Owner skill-review workflow correction / SSC07 §28:** use existing 12-section form + visible checked sources, original transfer, PvE-first interaction checklist, working moving model/evidence limits, A/B/C options and two focused questions (count interpreted provisionally). §27 F03 demo historical syntax defect; §29 supersedes preview with local syntax/invariant-checked model; detailed choices remain OPEN. No numeric lock/gameplay/Save/CI/main, no next skill.
