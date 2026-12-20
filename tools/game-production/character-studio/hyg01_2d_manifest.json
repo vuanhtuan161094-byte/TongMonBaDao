@@ -1,0 +1,111 @@
+{
+  "status": "ART_AUDITION_ONLY_HYBRID_MATCH_NOT_ACCEPTED",
+  "source_file_id": "file_000000008cec820792c4a51e5a637564",
+  "source_sha256": "7dcec94c5704ec9b902212d0956e7423f67d026bee340f5663e39a368601e540",
+  "source_binary_in_git": false,
+  "source_format": "PNG RGBA 1536x1024, independently authored ImageGen six-cel sheet from same pose plan",
+  "user_package_sha256": "cb06358720c96c86b86f95ab8db0f4943f705fb04acb98a153bb2dbd2baa709f",
+  "guide": {
+    "run": 50652225508,
+    "artifact": 17376608441,
+    "sha256": "72da39f78094ac88dc73ee9972b0cf68e65d0d10538df2ffda0e917475cd0e66",
+    "commit": "c8c311061a893e353f7ff0b542ac65294afb425a",
+    "conclusion": "success",
+    "visual": "too upright, sword foreshortening/orientation and foot stance differ from art; no exact registration"
+  },
+  "output": {
+    "canvas": [
+      280,
+      280
+    ],
+    "scale_px": 215,
+    "translation": [
+      43,
+      42
+    ],
+    "atlas_sha256": "5fb07ed0a4bfd284025b4f2eb7aeddcd20da8b7516ce85136eb6bc3fd5a1e7e1",
+    "duration_ms": 620,
+    "frames": [
+      {
+        "name": "ready",
+        "duration_ms": 120,
+        "crop": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "source_edge_alpha_gt32": 0,
+        "sha256_280": "e65ade32ed3b392f3f56a37a1758aedfb51a52f1ac5c99b1e05be13d83bdebfd"
+      },
+      {
+        "name": "windup",
+        "duration_ms": 110,
+        "crop": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "source_edge_alpha_gt32": 0,
+        "sha256_280": "0db2e25921d1fbda11b7062cf021f6025c8d3f1a584fac290f212df40bc05937"
+      },
+      {
+        "name": "release",
+        "duration_ms": 90,
+        "crop": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "source_edge_alpha_gt32": 1,
+        "sha256_280": "cb1167ceb072330081da002ad26ce7db82f80b89eb1241a7df9277668e638d59"
+      },
+      {
+        "name": "contact",
+        "duration_ms": 60,
+        "crop": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "source_edge_alpha_gt32": 0,
+        "sha256_280": "ea124ebc95fbc5db49b1ed7f7099687b9dc3cb8cfae1dddd29ce7e115c7100f9"
+      },
+      {
+        "name": "follow",
+        "duration_ms": 100,
+        "crop": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "source_edge_alpha_gt32": 0,
+        "sha256_280": "5680b4f434c6604caa645413a23c25823a4154c0d3c6ecb7fbbee11d1ba4c6d2"
+      },
+      {
+        "name": "recover",
+        "duration_ms": 140,
+        "crop": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "source_edge_alpha_gt32": 0,
+        "sha256_280": "17e4358367efa9c6375d395ef807790cc1fe62202f88d4130b6a202bbcc7605b"
+      }
+    ]
+  },
+  "limitations": [
+    "Binary source and package delivered in chat, not committed to git; no binary bridge used",
+    "Frame 03 sword near source border",
+    "Per-frame foot contact not registered",
+    "Art differs in proportion and style from AS49; no replacement",
+    "Sword baked into illustration only, no separate runtime weapon",
+    "No Godot integration or approval"
+  ]
+}
