@@ -78,11 +78,14 @@ def catmull(points):
             out.append(tuple(v))
     return out+[tuple(q[-1])]
 route=catmull(cfg["path"]);branch=catmull(cfg["branch"]);river=catmull(cfg["river"]) if cfg["river"] else []
+extra_routes=[catmull(q) for q in cfg.get("extra_routes",[])]
 def radial(u,v,g):return np.sqrt(((u-g[0])/g[2])**2+((v-g[1])/g[3])**2)
 def eval_fields(u,v):
     u,v=np.asarray(u),np.asarray(v)
     pd,_=field(u,v,route);bd,_=field(u,v,branch)
     d=np.minimum(pd,bd*1.32)
+    for extra in extra_routes:
+        ed,_=field(u,v,extra);d=np.minimum(d,ed*1.25)
     edge=3.0*np.sin(u*.049+v*.027)+2.0*np.sin(v*.061-u*.021)
     road=smooth((cfg["road_width"]-d+edge)/19)
     wood=np.zeros(np.broadcast_shapes(u.shape,v.shape))
@@ -93,6 +96,9 @@ def eval_fields(u,v):
         # Rounded rectangular precinct, rather than a circular patch under a building.
         court_distance=(((np.abs((u-court_spec[0])/court_spec[2]))**4)+((np.abs((v-court_spec[1])/court_spec[3]))**4))**.25
     c=smooth((1.04-court_distance)/.18)
+    for extra in cfg.get("extra_courts",[]):
+        e=radial(u,v,extra)
+        c=np.maximum(c,smooth((1.04-e)/.18))
     clearing=smooth((1.13-radial(u,v,cfg["clear"]))/.30)
     height=.72+.06*np.sin(u*.012)*np.cos(v*.017)+.025*np.sin(u*.046+v*.034)
     for x,y,rx,ry,h in cfg["ridges"]:height+=h*np.exp(-2.1*(((u-x)/rx)**2+((v-y)/ry)**2))
@@ -320,7 +326,7 @@ for name,items in zip(grove_names,groups):
 # Explicit hierarchy: hero landmark, two or three small framed accents, no props
 # throughout the arena. Grass clusters follow habitat/road edges, not a uniform grid.
 fx,fy=cfg["focus"]
-instance("AG05_PAVILION" if hero=="pavilion" else "AG05_REALM_HERO",fx,fy,1.12 if hero in ("hall","pagoda","gate") else 1.25,0)
+instance("AG05_PAVILION" if hero=="pavilion" else "AG05_REALM_HERO",fx,fy,cfg.get("hero_scale",1.12 if hero in ("hall","pagoda","gate") else 1.25),0)
 for u,v in ((fx-85,fy+75),(fx+83,fy+72)):instance("AG05_LANTERN" if biome in ("bamboo","pine","jade","willow","wind") else "AG05_STELA",u,v,.76)
 if biome in ("bamboo","jade","willow"):
     for u,v in ((fx-115,fy-5),(fx+135,fy+10)):
@@ -398,5 +404,5 @@ png=out/("GOLDEN_"+tag+".png");blend=out/("GOLDEN_"+tag+".blend")
 s.render.filepath=str(png);bpy.ops.wm.save_as_mainfile(filepath=str(blend));bpy.ops.render.render(write_still=True)
 from PIL import Image
 assert Image.open(png).size==(1280,720)
-r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"composition_revision":"V2_OWNER_STYLE_LOCK","realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
+r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"composition_revision":cfg.get("revision","V2_OWNER_STYLE_LOCK"),"realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
 (out/"receipt.json").write_text(json.dumps(r,indent=2));print("GOLDEN_RECEIPT",tag,len(anchors),len(under),len(rocks),flush=True)
