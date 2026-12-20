@@ -12,7 +12,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -309,3 +309,93 @@ jobs:
           path: integration-review/
           if-no-files-found: warn
           retention-days: 14
+
+  bwf-realm30-production:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[realm30-production]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - batch: R01-R06
+            first: 1
+            last: 6
+          - batch: R07-R12
+            first: 7
+            last: 12
+          - batch: R13-R18
+            first: 13
+            last: 18
+          - batch: R19-R24
+            first: 19
+            last: 24
+          - batch: R25-R30
+            first: 25
+            last: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Existing Harness map production route
+        run: |
+          mkdir -p realm30
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha cda5d6235989f3e5c6e876462a0cc0072cde80a8 > realm30/harness.json
+          python3 -c 'import json; r=json.load(open("realm30/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - uses: actions/download-artifact@v4
+        if: ${{ matrix.first == 1 }}
+        with:
+          name: onegame-pve-movie-f2b9b48c703dcd6c2843cfea6c8e438efe26d69b
+          path: retained-six
+          github-token: ${{ github.token }}
+          run-id: 50461705596
+      - name: Reuse exact six existing map outputs without rerender
+        if: ${{ matrix.first == 1 }}
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,shutil,hashlib
+          src=pathlib.Path("retained-six/realm_landscapes"); dst=pathlib.Path("realm30")
+          receipt=json.loads((src/"realm_art_receipt.json").read_text())
+          assert receipt["count"]==6
+          rows={int(r["realm"]):r for r in receipt["profiles"]}
+          for realm in range(1,7):
+              key=f"R{realm:02d}"
+              for suffix in ("full","detail"):
+                  name=f"{key}_{suffix}.png"
+                  shutil.copyfile(src/name,dst/name)
+              (dst/f"{key}_map.json").write_text(json.dumps({"schema":"tmb.realm30.retained_map.v1","realm":realm,"art_only":True,"physical_activation":False,"canonical_gameplay_changed":False,"source_run":50461705596,"original_receipt":rows[realm],"overview_sha256":hashlib.sha256((dst/f"{key}_full.png").read_bytes()).hexdigest(),"detail_sha256":hashlib.sha256((dst/f"{key}_detail.png").read_bytes()).hexdigest()},indent=2))
+          PY
+      - name: Install existing native Godot
+        if: ${{ matrix.first > 1 }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+          bash tools/qa/install_godot_linux.sh
+          cp tools/art/original_world_factory/pve_pxt06_realm30_production.gd godot/realm30_production.gd
+          godot --headless --path godot --import
+      - name: Produce six native map layouts and images
+        if: ${{ matrix.first > 1 }}
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 1800s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://realm30_production.gd -- "$GITHUB_WORKSPACE/realm30" "${{ matrix.first }}" "${{ matrix.last }}" 2>&1 | tee realm30/production.log
+      - name: Package produced map records
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,hashlib
+          root=pathlib.Path("realm30")
+          names=[]
+          for realm in range(${{ matrix.first }},${{ matrix.last }}+1):
+              key=f"R{realm:02d}"
+              r=json.loads((root/f"{key}_map.json").read_text())
+              for kind,field in (("full","overview_sha256"),("detail","detail_sha256")):
+                  f=root/f"{key}_{kind}.png"
+                  assert f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==r[field]
+              names.append(key)
+          (root/"batch_receipt.json").write_text(json.dumps({"maps":names,"count":len(names),"art_only":True,"physical_activation":False,"source_sha":"${{ github.sha }}","art_method":"retained CI593 art" if names[0]=="R01" else "native atlas-based Golden composition; not new Blender scenes"},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: realm30-production-${{ matrix.batch }}
+          path: realm30/
+          if-no-files-found: warn
+          retention-days: 30

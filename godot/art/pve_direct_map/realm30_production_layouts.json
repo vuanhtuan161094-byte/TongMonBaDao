@@ -1,0 +1,2002 @@
+{
+  "schema": "tmb.realm30.art.production.v1",
+  "scope": "R07-R30 isolated native map data; R01-R06 retained; no canonical activation",
+  "source_profile_path": "godot/art/pve_direct_map/realm_landscape_profiles.json",
+  "master_reference": "Owner-approved A/B/C 209412c9, native run 50522770105",
+  "maps": {
+    "R07": {
+      "realm": 7,
+      "name": "Huyết Linh Uyên",
+      "map_id": "monster_map_r07_huyet_linh_uyen",
+      "route_id": "hunt_r07",
+      "pattern": "basin",
+      "ground": "BG_obsidian",
+      "art_direction": "Huyết vực — bờ vực đen lệch trục; xương cổ ở bờ khô",
+      "golden_masses": [
+        [
+          16,
+          23,
+          10,
+          17,
+          15,
+          "BP_obsidian_cluster",
+          "BP_rubble",
+          220
+        ],
+        [
+          45,
+          14,
+          20,
+          9,
+          15,
+          "BP_burnt_tree",
+          "BP_thorn",
+          190
+        ],
+        [
+          169,
+          27,
+          12,
+          20,
+          16,
+          "BP_dead_tree",
+          "BP_rubble",
+          190
+        ],
+        [
+          17,
+          112,
+          9,
+          21,
+          14,
+          "BP_burnt_tree",
+          "BP_rubble",
+          175
+        ],
+        [
+          155,
+          151,
+          24,
+          15,
+          18,
+          "BP_obsidian_cluster",
+          "BP_thorn",
+          215
+        ],
+        [
+          65,
+          177,
+          22,
+          8,
+          13,
+          "BP_dead_tree",
+          "BP_thorn",
+          185
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_ribs",
+          52,
+          38,
+          310
+        ],
+        [
+          "BP_basalt_spire",
+          155,
+          126,
+          255
+        ]
+      ]
+    },
+    "R08": {
+      "realm": 8,
+      "name": "Hư Phong Vực",
+      "map_id": "monster_map_r08_hu_phong_vuc",
+      "route_id": "hunt_r08",
+      "pattern": "wind",
+      "ground": "BG_mountain_soil",
+      "art_direction": "Gió lốc — hành lang chéo thoáng, thông nghiêng và cổng núi",
+      "golden_masses": [
+        [
+          13,
+          35,
+          9,
+          25,
+          18,
+          "BP_twisted_pine",
+          "BP_alpine",
+          230
+        ],
+        [
+          58,
+          12,
+          23,
+          7,
+          18,
+          "BP_twisted_pine",
+          "BP_fern",
+          210
+        ],
+        [
+          147,
+          22,
+          22,
+          13,
+          13,
+          "BP_scholar_rock",
+          "BP_ledge",
+          200
+        ],
+        [
+          181,
+          70,
+          8,
+          23,
+          15,
+          "BP_twisted_pine",
+          "BP_fern",
+          250
+        ],
+        [
+          27,
+          152,
+          15,
+          20,
+          18,
+          "BP_twisted_pine",
+          "BP_alpine",
+          225
+        ],
+        [
+          123,
+          175,
+          24,
+          11,
+          18,
+          "BP_twisted_pine",
+          "BP_fern",
+          230
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_mountain_gate",
+          57,
+          39,
+          330
+        ],
+        [
+          "BP_eroded_rock",
+          150,
+          148,
+          200
+        ]
+      ]
+    },
+    "R09": {
+      "realm": 9,
+      "name": "Vạn Yêu Thành",
+      "map_id": "monster_map_r09_van_yeu_thanh",
+      "route_id": "hunt_r09",
+      "pattern": "court",
+      "ground": "BG_courtyard",
+      "art_direction": "Yêu thành — cổng đổ, sân rộng, tường lệch một bên",
+      "golden_masses": [
+        [
+          19,
+          22,
+          13,
+          12,
+          12,
+          "BP_dead_tree",
+          "BP_thorn",
+          190
+        ],
+        [
+          162,
+          17,
+          18,
+          10,
+          12,
+          "BP_eroded_rock",
+          "BP_rubble",
+          165
+        ],
+        [
+          16,
+          112,
+          8,
+          18,
+          10,
+          "BP_eroded_rock",
+          "BP_rubble",
+          145
+        ],
+        [
+          151,
+          142,
+          18,
+          14,
+          12,
+          "BP_dead_tree",
+          "BP_ledge",
+          185
+        ],
+        [
+          42,
+          175,
+          20,
+          9,
+          12,
+          "BP_eroded_rock",
+          "BP_rubble",
+          160
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_city_gate_se",
+          52,
+          39,
+          340
+        ],
+        [
+          "BP_wall_corner",
+          42,
+          39,
+          245
+        ],
+        [
+          "BP_wall_corner",
+          62,
+          39,
+          245
+        ],
+        [
+          "BP_watchtower",
+          153,
+          47,
+          285
+        ],
+        [
+          "BP_city_gate_sw",
+          151,
+          153,
+          300
+        ]
+      ]
+    },
+    "R10": {
+      "realm": 10,
+      "name": "Thiên Kiếp Hoang Địa",
+      "map_id": "monster_map_r10_thien_kiep_hoang_dia",
+      "route_id": "hunt_r10",
+      "pattern": "waste",
+      "ground": "BG_cracked_earth",
+      "art_direction": "Hoang địa thiên kiếp — tàn tích đơn độc, hai dải cháy xa nhau",
+      "golden_masses": [
+        [
+          15,
+          16,
+          12,
+          11,
+          11,
+          "BP_basalt_spire",
+          "BP_rubble",
+          200
+        ],
+        [
+          51,
+          13,
+          20,
+          8,
+          12,
+          "BP_burnt_tree",
+          "BP_eroded_rock",
+          190
+        ],
+        [
+          174,
+          36,
+          10,
+          24,
+          12,
+          "BP_dead_tree",
+          "BP_rubble",
+          185
+        ],
+        [
+          17,
+          136,
+          10,
+          22,
+          12,
+          "BP_burnt_tree",
+          "BP_lava_rock",
+          185
+        ],
+        [
+          132,
+          176,
+          26,
+          9,
+          14,
+          "BP_dead_tree",
+          "BP_rubble",
+          180
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_ruined_temple",
+          49,
+          44,
+          350
+        ],
+        [
+          "BP_broken_monument",
+          153,
+          146,
+          250
+        ]
+      ]
+    },
+    "R11": {
+      "realm": 11,
+      "name": "Tiên Linh Sơn",
+      "map_id": "monster_map_r11_tien_linh_son",
+      "route_id": "hunt_r11",
+      "pattern": "mountain",
+      "ground": "BG_mountain_soil",
+      "art_direction": "Tiên Linh Sơn — thảm thông và linh thụ, đình tiên trên lối sườn",
+      "golden_masses": [
+        [
+          20,
+          21,
+          15,
+          18,
+          25,
+          "BP_pine",
+          "BP_fern",
+          255
+        ],
+        [
+          52,
+          14,
+          18,
+          10,
+          21,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          275
+        ],
+        [
+          125,
+          12,
+          22,
+          10,
+          20,
+          "BP_twisted_pine",
+          "BP_alpine",
+          230
+        ],
+        [
+          177,
+          35,
+          12,
+          22,
+          24,
+          "BP_pine",
+          "BP_fern",
+          250
+        ],
+        [
+          15,
+          128,
+          9,
+          25,
+          19,
+          "BP_twisted_pine",
+          "BP_alpine",
+          230
+        ],
+        [
+          148,
+          153,
+          21,
+          17,
+          25,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          275
+        ],
+        [
+          59,
+          177,
+          23,
+          8,
+          21,
+          "BP_pine",
+          "BP_fern",
+          245
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_immortal_pavilion",
+          55,
+          40,
+          340
+        ],
+        [
+          "BP_immortal_gate_se",
+          150,
+          145,
+          320
+        ]
+      ]
+    },
+    "R12": {
+      "realm": 12,
+      "name": "Địa Tiên Cổ Điện",
+      "map_id": "monster_map_r12_dia_tien_co_dien",
+      "route_id": "hunt_r12",
+      "pattern": "court",
+      "ground": "BG_courtyard",
+      "art_direction": "Địa tiên cổ điện — sân cổ điện một phía, linh thụ ôm rìa",
+      "golden_masses": [
+        [
+          19,
+          18,
+          13,
+          14,
+          20,
+          "BP_spirit_tree",
+          "BP_rubble",
+          240
+        ],
+        [
+          150,
+          15,
+          21,
+          10,
+          17,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          255
+        ],
+        [
+          177,
+          61,
+          9,
+          18,
+          17,
+          "BP_jade_mountain",
+          "BP_jade_cluster",
+          235
+        ],
+        [
+          20,
+          137,
+          12,
+          21,
+          18,
+          "BP_spirit_tree",
+          "BP_fern",
+          250
+        ],
+        [
+          142,
+          175,
+          25,
+          8,
+          20,
+          "BP_spirit_tree",
+          "BP_fern",
+          255
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_immortal_gate_se",
+          47,
+          38,
+          350
+        ],
+        [
+          "BP_immortal_pavilion",
+          63,
+          39,
+          340
+        ],
+        [
+          "BP_immortal_gate_sw",
+          148,
+          153,
+          330
+        ],
+        [
+          "BP_watchtower",
+          167,
+          155,
+          240
+        ]
+      ]
+    },
+    "R13": {
+      "realm": 13,
+      "name": "Thiên Vũ Đài",
+      "map_id": "monster_map_r13_thien_vu_dai",
+      "route_id": "hunt_r13",
+      "pattern": "wind",
+      "ground": "BG_marble",
+      "art_direction": "Thiên Vũ Đài — bệ đá cao, đảo xa và đường chân trời mở",
+      "golden_masses": [
+        [
+          15,
+          29,
+          10,
+          22,
+          13,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          235
+        ],
+        [
+          65,
+          12,
+          20,
+          8,
+          13,
+          "BP_jade_mountain",
+          "BP_alpine",
+          235
+        ],
+        [
+          174,
+          26,
+          11,
+          17,
+          13,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          250
+        ],
+        [
+          18,
+          145,
+          10,
+          24,
+          12,
+          "BP_jade_mountain",
+          "BP_ledge",
+          220
+        ],
+        [
+          145,
+          175,
+          22,
+          9,
+          12,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          235
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_celestial_stairs",
+          48,
+          39,
+          300
+        ],
+        [
+          "BP_immortal_pavilion",
+          64,
+          43,
+          330
+        ],
+        [
+          "BP_floating_island",
+          155,
+          141,
+          305
+        ]
+      ]
+    },
+    "R14": {
+      "realm": 14,
+      "name": "Huyền Băng Thiên Hồ",
+      "map_id": "monster_map_r14_huyen_bang_thien_ho",
+      "route_id": "hunt_r14",
+      "pattern": "basin",
+      "ground": "BG_snow",
+      "art_direction": "Huyền Băng Thiên Hồ — hồ băng, thông tuyết bao bờ không che sân",
+      "golden_masses": [
+        [
+          17,
+          18,
+          12,
+          17,
+          20,
+          "BP_snow_pine",
+          "BP_snow_outcrop",
+          235
+        ],
+        [
+          54,
+          13,
+          20,
+          8,
+          17,
+          "BP_frost_tree",
+          "BP_ice_cluster",
+          210
+        ],
+        [
+          175,
+          27,
+          10,
+          20,
+          18,
+          "BP_snow_pine",
+          "BP_snow_outcrop",
+          230
+        ],
+        [
+          15,
+          121,
+          10,
+          21,
+          16,
+          "BP_frost_tree",
+          "BP_ice_cluster",
+          215
+        ],
+        [
+          153,
+          152,
+          20,
+          17,
+          18,
+          "BP_snow_pine",
+          "BP_ice_cluster",
+          230
+        ],
+        [
+          70,
+          176,
+          25,
+          9,
+          18,
+          "BP_ice_cluster",
+          "BP_snow_outcrop",
+          175
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_glacier",
+          49,
+          38,
+          295
+        ],
+        [
+          "BP_ice_cluster",
+          153,
+          141,
+          230
+        ]
+      ]
+    },
+    "R15": {
+      "realm": 15,
+      "name": "Tiên Tủy Hải",
+      "map_id": "monster_map_r15_tien_tuy_hai",
+      "route_id": "hunt_r15",
+      "pattern": "basin",
+      "ground": "BG_wet_paving",
+      "art_direction": "Tiên Tủy Hải — bờ nước thanh, đình thủy bên một bãi mở",
+      "golden_masses": [
+        [
+          14,
+          24,
+          9,
+          18,
+          18,
+          "BP_willow",
+          "BP_shore_ledge",
+          235
+        ],
+        [
+          47,
+          13,
+          18,
+          7,
+          13,
+          "BP_willow",
+          "BP_lotus",
+          225
+        ],
+        [
+          171,
+          20,
+          12,
+          14,
+          15,
+          "BP_water_rock",
+          "BP_shore_ledge",
+          200
+        ],
+        [
+          180,
+          91,
+          7,
+          23,
+          17,
+          "BP_willow",
+          "BP_reed",
+          230
+        ],
+        [
+          19,
+          149,
+          12,
+          18,
+          18,
+          "BP_willow",
+          "BP_shore_ledge",
+          230
+        ],
+        [
+          125,
+          177,
+          26,
+          8,
+          16,
+          "BP_water_rock",
+          "BP_coral",
+          190
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_water_pavilion",
+          54,
+          40,
+          335
+        ],
+        [
+          "BP_water_lantern",
+          154,
+          145,
+          125
+        ]
+      ]
+    },
+    "R16": {
+      "realm": 16,
+      "name": "Kim Tiên Cấm Địa",
+      "map_id": "monster_map_r16_kim_tien_cam_dia",
+      "route_id": "hunt_r16",
+      "pattern": "court",
+      "ground": "BG_courtyard",
+      "art_direction": "Kim Tiên Cấm Địa — nghi môn đá, hành lang nghi lễ bất đối xứng",
+      "golden_masses": [
+        [
+          16,
+          17,
+          10,
+          13,
+          16,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          235
+        ],
+        [
+          150,
+          15,
+          19,
+          11,
+          17,
+          "BP_jade_mountain",
+          "BP_rubble",
+          230
+        ],
+        [
+          177,
+          47,
+          10,
+          18,
+          13,
+          "BP_divine_monolith",
+          "BP_jade_cluster",
+          250
+        ],
+        [
+          19,
+          132,
+          11,
+          22,
+          17,
+          "BP_spirit_tree",
+          "BP_fern",
+          240
+        ],
+        [
+          147,
+          176,
+          24,
+          8,
+          16,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          250
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_immortal_gate_se",
+          48,
+          39,
+          350
+        ],
+        [
+          "BP_celestial_stairs",
+          62,
+          39,
+          265
+        ],
+        [
+          "BP_immortal_gate_sw",
+          153,
+          152,
+          335
+        ]
+      ]
+    },
+    "R17": {
+      "realm": 17,
+      "name": "Thái Ất Lôi Trì",
+      "map_id": "monster_map_r17_thai_at_loi_tri",
+      "route_id": "hunt_r17",
+      "pattern": "basin",
+      "ground": "BG_slate",
+      "art_direction": "Thái Ất Lôi Trì — lòng trũng tối, cột đá lôi ở bờ khô",
+      "golden_masses": [
+        [
+          15,
+          19,
+          12,
+          14,
+          13,
+          "BP_obsidian_cluster",
+          "BP_lava_rock",
+          210
+        ],
+        [
+          57,
+          12,
+          22,
+          8,
+          12,
+          "BP_basalt_spire",
+          "BP_rubble",
+          230
+        ],
+        [
+          172,
+          28,
+          11,
+          20,
+          13,
+          "BP_cliff",
+          "BP_eroded_rock",
+          220
+        ],
+        [
+          17,
+          126,
+          10,
+          21,
+          13,
+          "BP_obsidian_cluster",
+          "BP_rubble",
+          205
+        ],
+        [
+          157,
+          157,
+          20,
+          14,
+          13,
+          "BP_basalt_spire",
+          "BP_eroded_rock",
+          230
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_divine_monolith",
+          51,
+          41,
+          335
+        ],
+        [
+          "BP_broken_monument",
+          147,
+          148,
+          250
+        ]
+      ]
+    },
+    "R18": {
+      "realm": 18,
+      "name": "Đại La Cốt Hải",
+      "map_id": "monster_map_r18_dai_la_cot_hai",
+      "route_id": "hunt_r18",
+      "pattern": "waste",
+      "ground": "BG_waste",
+      "art_direction": "Đại La Cốt Hải — bãi trống rộng, khung xương ở hai cụm địa chất",
+      "golden_masses": [
+        [
+          17,
+          17,
+          12,
+          13,
+          11,
+          "BP_dead_tree",
+          "BP_thorn",
+          185
+        ],
+        [
+          57,
+          12,
+          20,
+          8,
+          11,
+          "BP_eroded_rock",
+          "BP_rubble",
+          180
+        ],
+        [
+          173,
+          38,
+          9,
+          21,
+          12,
+          "BP_dead_tree",
+          "BP_ledge",
+          190
+        ],
+        [
+          20,
+          135,
+          11,
+          18,
+          10,
+          "BP_eroded_rock",
+          "BP_thorn",
+          165
+        ],
+        [
+          145,
+          173,
+          24,
+          9,
+          12,
+          "BP_dead_tree",
+          "BP_rubble",
+          190
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_ribs",
+          51,
+          38,
+          340
+        ],
+        [
+          "BP_skull",
+          152,
+          142,
+          300
+        ],
+        [
+          "BP_broken_monument",
+          165,
+          153,
+          245
+        ]
+      ]
+    },
+    "R19": {
+      "realm": 19,
+      "name": "Vạn Tiên Chiến Trường",
+      "map_id": "monster_map_r19_van_tien_chien_truong",
+      "route_id": "hunt_r19",
+      "pattern": "waste",
+      "ground": "BG_cracked_earth",
+      "art_direction": "Vạn Tiên Chiến Trường — phế tích tuyến dài, cây cháy thưa",
+      "golden_masses": [
+        [
+          13,
+          33,
+          8,
+          23,
+          14,
+          "BP_burnt_tree",
+          "BP_rubble",
+          195
+        ],
+        [
+          65,
+          12,
+          24,
+          8,
+          13,
+          "BP_dead_tree",
+          "BP_thorn",
+          185
+        ],
+        [
+          171,
+          23,
+          12,
+          15,
+          13,
+          "BP_eroded_rock",
+          "BP_eroded_rock",
+          165
+        ],
+        [
+          16,
+          129,
+          10,
+          24,
+          14,
+          "BP_burnt_tree",
+          "BP_thorn",
+          190
+        ],
+        [
+          129,
+          176,
+          25,
+          8,
+          14,
+          "BP_dead_tree",
+          "BP_rubble",
+          185
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_ruined_temple",
+          50,
+          39,
+          345
+        ],
+        [
+          "BP_wall_corner",
+          65,
+          42,
+          230
+        ],
+        [
+          "BP_watchtower",
+          153,
+          146,
+          270
+        ]
+      ]
+    },
+    "R20": {
+      "realm": 20,
+      "name": "Tiên Đế Di Cung",
+      "map_id": "monster_map_r20_tien_de_di_cung",
+      "route_id": "hunt_r20",
+      "pattern": "court",
+      "ground": "BG_marble",
+      "art_direction": "Tiên Đế Di Cung — trục cung điện rộng, một cụm thụ và bia cổ",
+      "golden_masses": [
+        [
+          19,
+          18,
+          13,
+          14,
+          18,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          250
+        ],
+        [
+          156,
+          15,
+          19,
+          10,
+          18,
+          "BP_spirit_tree",
+          "BP_rubble",
+          255
+        ],
+        [
+          176,
+          53,
+          10,
+          17,
+          13,
+          "BP_broken_monument",
+          "BP_rubble",
+          210
+        ],
+        [
+          19,
+          139,
+          12,
+          20,
+          17,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          245
+        ],
+        [
+          145,
+          177,
+          23,
+          8,
+          18,
+          "BP_jade_mountain",
+          "BP_rubble",
+          230
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_immortal_gate_sw",
+          49,
+          38,
+          350
+        ],
+        [
+          "BP_immortal_pavilion",
+          65,
+          39,
+          345
+        ],
+        [
+          "BP_immortal_gate_se",
+          152,
+          151,
+          330
+        ]
+      ]
+    },
+    "R21": {
+      "realm": 21,
+      "name": "Thần Mạch Sơn",
+      "map_id": "monster_map_r21_than_mach_son",
+      "route_id": "hunt_r21",
+      "pattern": "mountain",
+      "ground": "BG_jade",
+      "art_direction": "Thần Mạch Sơn — sườn ngọc bậc lớn, linh thụ tách thành từng thung",
+      "golden_masses": [
+        [
+          15,
+          22,
+          11,
+          19,
+          20,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          250
+        ],
+        [
+          50,
+          12,
+          19,
+          8,
+          17,
+          "BP_jade_mountain",
+          "BP_alpine",
+          255
+        ],
+        [
+          121,
+          13,
+          21,
+          10,
+          19,
+          "BP_spirit_tree",
+          "BP_fern",
+          250
+        ],
+        [
+          174,
+          38,
+          12,
+          23,
+          19,
+          "BP_jade_mountain",
+          "BP_jade_cluster",
+          270
+        ],
+        [
+          18,
+          132,
+          11,
+          24,
+          18,
+          "BP_spirit_tree",
+          "BP_fern",
+          245
+        ],
+        [
+          150,
+          158,
+          21,
+          15,
+          18,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          260
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_divine_temple",
+          53,
+          38,
+          360
+        ],
+        [
+          "BP_floating_island",
+          153,
+          146,
+          305
+        ]
+      ]
+    },
+    "R22": {
+      "realm": 22,
+      "name": "Chân Thần Cổ Thành",
+      "map_id": "monster_map_r22_chan_than_co_thanh",
+      "route_id": "hunt_r22",
+      "pattern": "court",
+      "ground": "BG_city_paving",
+      "art_direction": "Chân Thần Cổ Thành — cổng thành và đền, tường chỉ một hướng",
+      "golden_masses": [
+        [
+          15,
+          17,
+          11,
+          13,
+          14,
+          "BP_spirit_tree",
+          "BP_rubble",
+          245
+        ],
+        [
+          153,
+          14,
+          20,
+          9,
+          15,
+          "BP_jade_mountain",
+          "BP_jade_cluster",
+          230
+        ],
+        [
+          177,
+          56,
+          10,
+          20,
+          13,
+          "BP_divine_monolith",
+          "BP_rubble",
+          250
+        ],
+        [
+          19,
+          140,
+          12,
+          21,
+          15,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          245
+        ],
+        [
+          142,
+          176,
+          23,
+          8,
+          14,
+          "BP_spirit_tree",
+          "BP_rubble",
+          245
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_city_gate_se",
+          48,
+          38,
+          355
+        ],
+        [
+          "BP_wall_corner",
+          37,
+          38,
+          240
+        ],
+        [
+          "BP_wall_corner",
+          61,
+          38,
+          240
+        ],
+        [
+          "BP_divine_temple",
+          153,
+          149,
+          355
+        ],
+        [
+          "BP_city_gate_sw",
+          164,
+          150,
+          330
+        ]
+      ]
+    },
+    "R23": {
+      "realm": 23,
+      "name": "Tinh Hà Thần Vực",
+      "map_id": "monster_map_r23_tinh_ha_than_vuc",
+      "route_id": "hunt_r23",
+      "pattern": "wind",
+      "ground": "BG_obsidian",
+      "art_direction": "Tinh Hà Thần Vực — cụm tinh thể thưa, cổng tinh hà trên nền tối",
+      "golden_masses": [
+        [
+          17,
+          23,
+          12,
+          16,
+          13,
+          "BP_astral_cluster",
+          "BP_jade_cluster",
+          225
+        ],
+        [
+          59,
+          12,
+          22,
+          8,
+          14,
+          "BP_divine_monolith",
+          "BP_obsidian_cluster",
+          230
+        ],
+        [
+          173,
+          30,
+          10,
+          19,
+          14,
+          "BP_astral_cluster",
+          "BP_ledge",
+          230
+        ],
+        [
+          18,
+          128,
+          10,
+          23,
+          13,
+          "BP_divine_monolith",
+          "BP_jade_cluster",
+          225
+        ],
+        [
+          150,
+          173,
+          23,
+          10,
+          14,
+          "BP_astral_cluster",
+          "BP_obsidian_cluster",
+          225
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_celestial_gate",
+          50,
+          40,
+          345
+        ],
+        [
+          "BP_divine_temple",
+          151,
+          147,
+          335
+        ],
+        [
+          "BP_floating_island",
+          165,
+          154,
+          280
+        ]
+      ]
+    },
+    "R24": {
+      "realm": 24,
+      "name": "Thiên Quân Cấm Uyên",
+      "map_id": "monster_map_r24_thien_quan_cam_uyen",
+      "route_id": "hunt_r24",
+      "pattern": "ravine",
+      "ground": "BG_obsidian",
+      "art_direction": "Thiên Quân Cấm Uyên — vách bên ngoài, khe sâu rộng, bia thần",
+      "golden_masses": [
+        [
+          14,
+          19,
+          10,
+          17,
+          13,
+          "BP_volcanic_cliff",
+          "BP_rubble",
+          275
+        ],
+        [
+          52,
+          12,
+          21,
+          8,
+          13,
+          "BP_obsidian_cluster",
+          "BP_lava_rock",
+          215
+        ],
+        [
+          175,
+          34,
+          11,
+          21,
+          14,
+          "BP_cliff",
+          "BP_ledge",
+          270
+        ],
+        [
+          16,
+          113,
+          9,
+          24,
+          13,
+          "BP_basalt_spire",
+          "BP_rubble",
+          220
+        ],
+        [
+          153,
+          156,
+          24,
+          14,
+          14,
+          "BP_obsidian_cluster",
+          "BP_lava_rock",
+          230
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_divine_monolith",
+          49,
+          39,
+          345
+        ],
+        [
+          "BP_broken_monument",
+          151,
+          145,
+          250
+        ]
+      ]
+    },
+    "R25": {
+      "realm": 25,
+      "name": "Thần Vương Chiến Địa",
+      "map_id": "monster_map_r25_than_vuong_chien_dia",
+      "route_id": "hunt_r25",
+      "pattern": "waste",
+      "ground": "BG_waste",
+      "art_direction": "Thần Vương Chiến Địa — thần điện đổ, tàn cây và bia chiến trận",
+      "golden_masses": [
+        [
+          18,
+          18,
+          12,
+          13,
+          12,
+          "BP_burnt_tree",
+          "BP_rubble",
+          200
+        ],
+        [
+          62,
+          12,
+          20,
+          8,
+          12,
+          "BP_dead_tree",
+          "BP_thorn",
+          190
+        ],
+        [
+          173,
+          32,
+          10,
+          20,
+          12,
+          "BP_eroded_rock",
+          "BP_obsidian_cluster",
+          185
+        ],
+        [
+          17,
+          134,
+          9,
+          22,
+          12,
+          "BP_burnt_tree",
+          "BP_rubble",
+          200
+        ],
+        [
+          146,
+          173,
+          24,
+          9,
+          13,
+          "BP_dead_tree",
+          "BP_thorn",
+          190
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_divine_temple",
+          49,
+          39,
+          360
+        ],
+        [
+          "BP_wall_corner",
+          152,
+          147,
+          255
+        ]
+      ]
+    },
+    "R26": {
+      "realm": 26,
+      "name": "Hỗn Nguyên Thần Hải",
+      "map_id": "monster_map_r26_hon_nguyen_than_hai",
+      "route_id": "hunt_r26",
+      "pattern": "basin",
+      "ground": "BG_marble",
+      "art_direction": "Hỗn Nguyên Thần Hải — đền nước và cổng trời, đường bờ thoáng",
+      "golden_masses": [
+        [
+          14,
+          24,
+          10,
+          19,
+          17,
+          "BP_willow",
+          "BP_shore_ledge",
+          235
+        ],
+        [
+          50,
+          13,
+          19,
+          8,
+          16,
+          "BP_willow",
+          "BP_lotus",
+          235
+        ],
+        [
+          173,
+          25,
+          10,
+          17,
+          15,
+          "BP_water_rock",
+          "BP_coral",
+          190
+        ],
+        [
+          180,
+          95,
+          8,
+          23,
+          16,
+          "BP_willow",
+          "BP_reed",
+          230
+        ],
+        [
+          18,
+          151,
+          12,
+          16,
+          17,
+          "BP_willow",
+          "BP_shore_ledge",
+          235
+        ],
+        [
+          130,
+          177,
+          25,
+          8,
+          16,
+          "BP_water_rock",
+          "BP_shore_ledge",
+          190
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_celestial_gate",
+          49,
+          40,
+          345
+        ],
+        [
+          "BP_water_pavilion",
+          64,
+          43,
+          320
+        ],
+        [
+          "BP_floating_island",
+          154,
+          147,
+          290
+        ]
+      ]
+    },
+    "R27": {
+      "realm": 27,
+      "name": "Thần Đế Cổ Mộ",
+      "map_id": "monster_map_r27_than_de_co_mo",
+      "route_id": "hunt_r27",
+      "pattern": "court",
+      "ground": "BG_slate",
+      "art_direction": "Thần Đế Cổ Mộ — sân mộ tối, cổng đá và cụm xương không phủ lối",
+      "golden_masses": [
+        [
+          17,
+          19,
+          12,
+          13,
+          12,
+          "BP_divine_monolith",
+          "BP_rubble",
+          230
+        ],
+        [
+          151,
+          15,
+          19,
+          10,
+          13,
+          "BP_obsidian_cluster",
+          "BP_obsidian_cluster",
+          210
+        ],
+        [
+          177,
+          53,
+          9,
+          19,
+          12,
+          "BP_dead_tree",
+          "BP_skull",
+          190
+        ],
+        [
+          17,
+          140,
+          10,
+          20,
+          13,
+          "BP_dead_tree",
+          "BP_rubble",
+          200
+        ],
+        [
+          145,
+          175,
+          23,
+          8,
+          12,
+          "BP_obsidian_cluster",
+          "BP_obsidian_cluster",
+          215
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_city_gate_se",
+          48,
+          38,
+          340
+        ],
+        [
+          "BP_wall_corner",
+          61,
+          39,
+          240
+        ],
+        [
+          "BP_divine_temple",
+          153,
+          146,
+          350
+        ]
+      ]
+    },
+    "R28": {
+      "realm": 28,
+      "name": "Vô Tướng Thần Vực",
+      "map_id": "monster_map_r28_vo_tuong_than_vuc",
+      "route_id": "hunt_r28",
+      "pattern": "wind",
+      "ground": "BG_jade",
+      "art_direction": "Vô Tướng Thần Vực — khoảng trống thanh, bậc trời và tinh thể ngọc",
+      "golden_masses": [
+        [
+          16,
+          25,
+          11,
+          19,
+          15,
+          "BP_astral_cluster",
+          "BP_jade_cluster",
+          230
+        ],
+        [
+          60,
+          12,
+          22,
+          8,
+          13,
+          "BP_jade_mountain",
+          "BP_ledge",
+          230
+        ],
+        [
+          171,
+          27,
+          11,
+          17,
+          15,
+          "BP_divine_monolith",
+          "BP_obsidian_cluster",
+          240
+        ],
+        [
+          18,
+          145,
+          11,
+          21,
+          14,
+          "BP_jade_mountain",
+          "BP_jade_cluster",
+          240
+        ],
+        [
+          143,
+          176,
+          25,
+          8,
+          15,
+          "BP_astral_cluster",
+          "BP_ledge",
+          225
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_celestial_gate",
+          50,
+          39,
+          355
+        ],
+        [
+          "BP_celestial_stairs",
+          64,
+          42,
+          275
+        ],
+        [
+          "BP_floating_island",
+          154,
+          146,
+          295
+        ]
+      ]
+    },
+    "R29": {
+      "realm": 29,
+      "name": "Hỗn Độn Biên Hoang",
+      "map_id": "monster_map_r29_hon_don_bien_hoang",
+      "route_id": "hunt_r29",
+      "pattern": "ravine",
+      "ground": "BG_ash",
+      "art_direction": "Hỗn Độn Biên Hoang — đứt gãy dung nham, hai cụm địa hình không lặp",
+      "golden_masses": [
+        [
+          14,
+          20,
+          10,
+          16,
+          12,
+          "BP_volcanic_cliff",
+          "BP_lava_rock",
+          250
+        ],
+        [
+          57,
+          12,
+          21,
+          8,
+          13,
+          "BP_obsidian_cluster",
+          "BP_rubble",
+          220
+        ],
+        [
+          174,
+          31,
+          10,
+          22,
+          12,
+          "BP_basalt_spire",
+          "BP_thorn",
+          230
+        ],
+        [
+          17,
+          126,
+          10,
+          21,
+          12,
+          "BP_eroded_rock",
+          "BP_rubble",
+          185
+        ],
+        [
+          152,
+          157,
+          23,
+          13,
+          13,
+          "BP_obsidian_cluster",
+          "BP_lava_rock",
+          225
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_broken_monument",
+          51,
+          39,
+          280
+        ],
+        [
+          "BP_divine_monolith",
+          153,
+          146,
+          335
+        ]
+      ]
+    },
+    "R30": {
+      "realm": 30,
+      "name": "Sáng Thế Thiên Khuyết",
+      "map_id": "monster_map_r30_sang_the_thien_khuyet",
+      "route_id": "hunt_r30",
+      "pattern": "court",
+      "ground": "BG_marble",
+      "art_direction": "Sáng Thế Thiên Khuyết — nghi môn, bậc thiên cung, linh thụ viền đại sân",
+      "golden_masses": [
+        [
+          18,
+          17,
+          13,
+          13,
+          20,
+          "BP_spirit_tree",
+          "BP_jade_cluster",
+          260
+        ],
+        [
+          151,
+          15,
+          22,
+          10,
+          18,
+          "BP_spirit_tree",
+          "BP_fern",
+          265
+        ],
+        [
+          177,
+          56,
+          9,
+          19,
+          16,
+          "BP_divine_monolith",
+          "BP_astral_cluster",
+          260
+        ],
+        [
+          18,
+          138,
+          11,
+          23,
+          20,
+          "BP_spirit_tree",
+          "BP_fern",
+          265
+        ],
+        [
+          146,
+          176,
+          25,
+          8,
+          20,
+          "BP_jade_mountain",
+          "BP_jade_cluster",
+          245
+        ]
+      ],
+      "golden_landmarks": [
+        [
+          "BP_immortal_gate_se",
+          47,
+          38,
+          365
+        ],
+        [
+          "BP_celestial_stairs",
+          61,
+          39,
+          290
+        ],
+        [
+          "BP_divine_temple",
+          149,
+          151,
+          390
+        ],
+        [
+          "BP_immortal_gate_sw",
+          167,
+          152,
+          345
+        ]
+      ]
+    }
+  }
+}
