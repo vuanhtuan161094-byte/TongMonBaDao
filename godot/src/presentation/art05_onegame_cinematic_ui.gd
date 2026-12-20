@@ -2275,9 +2275,7 @@ func _facility_dashboard_refresh() -> void:
             frame.name = "ProductionReceiptFeedback"
             var receipt_text := str(event.get("detail",event.get("text","")))
             if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
-                # The existing production delta is the cumulative legacy lot
-                # projection, not a per-resource exact V3 settlement.
-                receipt_text = "+%d lô báo cáo đã nhập kho (tổng)" % int(event.get("amount",0))
+                receipt_text = "+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0))
             frame.tooltip_text = receipt_text
             var row := HBoxContainer.new()
             feedback_card.add_child(row)
@@ -2482,7 +2480,7 @@ func _ir02_rate_text(site: BuildingState) -> String:
             continue
         var job: Dictionary = raw
         var duration := int(job.get("finish_tick",state.tick))-int(job.get("started_tick",state.tick))
-        if duration <= 0 or int(job.get("finish_tick",state.tick)) <= state.tick or not str(job.get("blocked_reason","")).is_empty():
+        if duration <= 0 or int(job.get("started_tick",state.tick)) > state.tick or int(job.get("finish_tick",state.tick)) <= state.tick or not str(job.get("blocked_reason","")).is_empty():
             continue
         if job.has("v3_output_units"):
             exact_seen = true
@@ -2618,7 +2616,9 @@ func _ir02_receipt_motion(site: BuildingState,event: Dictionary) -> void:
     building_operation_panel.set_meta("ir02_receipt_key",key)
     if not VIS_QUALITY.effects_enabled or int(event.get("amount",0)) <= 0:
         return
-    var fx := IMPERIAL_UI02.fx_node(building_operation_panel,"IR02ReceiptBurst",Vector2(1000,127),Vector2(66,66))
+    # Reuse the authored cargo/wisp/spark burst at the right edge of the
+    # settlement KPI, not over the central resource selector or its text.
+    var fx := IMPERIAL_UI02.fx_node(building_operation_panel,"IR02ReceiptBurst",Vector2(1178,137),Vector2(54,54))
     fx.z_index = 3
     fx.set_meta("site_id",str(site.id))
     fx.visible = _facility_tab_index == 0
@@ -2878,7 +2878,7 @@ func _facility_actions_quotes() -> void:
         _facility04_source_warning(production,site,system_selected_dashboard_resource(site))
         _ir02_consumer_card(production,site,system_selected_dashboard_resource(site))
         var rate := _facility_dash_card(grid)
-        _facility_dash_label(rate,"DỰ KIẾN / PHÚT",12)
+        _facility_dash_label(rate,"MẺ ĐANG CHẠY / PHÚT",12)
         _facility_dash_label(rate,_ir02_rate_text(site),17).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         if selected_building == SectMapPresentation.DEST_MINE and not _facility04_jobs(site).is_empty():
             _facility_dash_jobs(production,site,true)
