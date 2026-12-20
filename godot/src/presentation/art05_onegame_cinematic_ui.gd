@@ -851,6 +851,9 @@ func _ir02_sync_receipt_notice(overview: bool) -> void:
     notice.add_theme_color_override("font_color",Color("e9cd8c"))
     notice.text = str(event.get("detail",event.get("text",""))) if selected_building == SectMapPresentation.DEST_FORGE else ("+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0)))
     notice.tooltip_text = notice.text
+    if selected_building == SectMapPresentation.DEST_FORGE:
+        notice.text = notice.text.replace(" · đã nhập kho (đơn vị V3)"," · vào Kho")
+        notice.add_theme_font_size_override("font_size",14)
     notice.position = Vector2(655,19)
     notice.size = Vector2(389,39)
     var key := "%s|%s|%s" % [state.get_instance_id(),site.id,event.get("seen_msec",0)]
@@ -1227,8 +1230,16 @@ func _facility04_picture(parent: Node, texture: Texture2D, extent: Vector2) -> T
 
 func _production_raster_texture(id: StringName) -> Texture2D:
     var painted: Texture2D = IMPERIAL_UI02.item(id)
-    if painted == null and selected_building==SectMapPresentation.DEST_SPIRIT_FIELD:
-        painted = FIELD_V9_PAINT.icon_for(str(id))
+    if painted == null:
+        # Refined items keep the real parent material artwork until their
+        # own approved masters exist; the full name identifies the product.
+        var base := ResourceRegistry.v3_refined_base(id)
+        if not base.is_empty():
+            painted = IMPERIAL_UI02.item(StringName(base))
+        elif ResourceRegistry.v3_crop_grade(id)>0:
+            painted = FIELD_V9_PAINT.icon_for(str(ResourceRegistry.v3_crop_base(id)))
+        elif ResourceRegistry.V3_SPECIAL_HERBS.has(str(id)) or selected_building==SectMapPresentation.DEST_SPIRIT_FIELD:
+            painted = FIELD_V9_PAINT.icon_for(str(id))
     return painted if painted!=null else IMPERIAL_UI02.texture("resources/cargo")
 
 func _production_input_row(parent: Node, job: Dictionary, output_icon: Texture2D) -> void:
@@ -1364,7 +1375,7 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
     var mine := site.building_type == BuildingSystem.TYPE_MINE
     var grid := _facility_dash_grid(parent,3)
     grid.name = "Facility04Jobs"
-    var kinds := {"craft":"Rèn","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Huyền Tinh","enhance_ward":"Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù","v3_refine_material":"Tinh luyện","v3_field_tool":"Chế công cụ","promote":"Tấn phẩm","ascend":"Thăng cấp","transfer":"Chuyển cường hóa","reroll":"Tẩy luyện","refine":"Tinh chỉnh"}
+    var kinds := {"build":"Xây dựng","craft":"Rèn","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Huyền Tinh","enhance_ward":"Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù","v3_refine_material":"Tinh luyện","v3_field_tool":"Chế công cụ","promote":"Tấn phẩm","ascend":"Thăng cấp","transfer":"Chuyển cường hóa","reroll":"Tẩy luyện","refine":"Tinh chỉnh"}
     var shown := 0
     for raw in jobs:
         if not raw is Dictionary:
@@ -1472,7 +1483,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         var qi_card := _facility_dash_card(parent)
         var qi_row := HBoxContainer.new()
         qi_card.add_child(qi_row)
-        _facility04_picture(qi_row,IMPERIAL_UI02.texture("resources/spirit_stone"),Vector2(26,26))
+        _facility04_picture(qi_row,IMPERIAL_UI02.texture("resources/ling_stone"),Vector2(26,26))
         var source_label := _facility_dash_label(qi_row,"LINH KHÍ · Chưa xác định nguồn" if qi.is_empty() else "LINH KHÍ  %.1f / %.1f  ·  +%.1f/phút" % [float(qi["stored"])/1000.0,float(qi["capacity"])/1000.0,float(qi["flow"])/1000.0],14)
         source_label.name = "V3FieldQiReadout"
         source_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2146,7 +2157,7 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     card.add_child(row)
     if selected_building==SectMapPresentation.DEST_MINE:
         row.add_child(PREMIUM_MINE_PILOT.item_slot(id,52))
-    elif selected_building in [SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
+    elif selected_building in [SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE] or not ResourceRegistry.v3_refined_base(id).is_empty() or ResourceRegistry.v3_crop_grade(id)>0 or ResourceRegistry.V3_SPECIAL_HERBS.has(str(id)):
         _facility04_picture(row,_production_raster_texture(id),Vector2(42,42))
     else:
         row.add_child(ITEM_ART.icon(id,48))
@@ -2393,8 +2404,8 @@ func _facility_dash_crew(site: BuildingState) -> void:
     var header := HBoxContainer.new()
     box.add_child(header)
     var capacity := BuildingSystem.new().worker_slots(site) if site != null else 0
-    var title := _facility_dash_label(header,"%d đệ tử · %d chỗ" % [ids.size(),capacity],15,Color("f4e6c6"))
-    title.tooltip_text="Đệ tử đã phân công / sức chứa làm việc; không phải số mẻ đang chạy."
+    var title := _facility_dash_label(header,"%d thành viên · %d suất làm" % [ids.size(),capacity],14,Color("f4e6c6"))
+    title.tooltip_text="Số thành viên đội và sức chứa làm việc; không đồng nghĩa tất cả đang nhận việc."
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var manage := Button.new()
     manage.text = "Phân công ›"
@@ -2817,7 +2828,13 @@ func _ir02_receipt_motion(site: BuildingState,event: Dictionary) -> void:
         return
     # Reuse the authored cargo/wisp/spark burst at the right edge of the
     # settlement KPI, not over the central resource selector or its text.
-    var fx := IMPERIAL_UI02.fx_node(building_operation_panel,"IR02ReceiptBurst",Vector2(1178,137),Vector2(54,54))
+    var at := Vector2(1178,137)
+    var extent := Vector2(54,54)
+    if selected_building == SectMapPresentation.DEST_FORGE:
+        # Align with actual completion count (third KPI), not support points.
+        at = Vector2(704,137)
+        extent = Vector2(60,60)
+    var fx := IMPERIAL_UI02.fx_node(building_operation_panel,"IR02ReceiptBurst",at,extent)
     fx.z_index = 3
     fx.set_meta("site_id",str(site.id))
     fx.visible = _facility_tab_index == 0
@@ -5717,6 +5734,17 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
         if reserved > 0:
             detail += " · Giữ "+(str(reserved) if exact_bulk else _compact_number(reserved))+unit
         var card := _art02_item_card(id,str(record.get("name",id)),detail,FG_GOLD)
+        # Reuse matching parent master, never a generic bag for both refined
+        # products. Keep exact ID/name/stock unchanged.
+        if not ResourceRegistry.v3_refined_base(id).is_empty():
+            var item_header := card.get_child(0).get_child(0) as HBoxContainer
+            if item_header != null and item_header.get_child_count()>0:
+                var old_icon := item_header.get_child(0) as Control
+                if old_icon != null:
+                    item_header.remove_child(old_icon)
+                    old_icon.queue_free()
+                    var artwork := _facility04_picture(item_header,_production_raster_texture(id),Vector2(38,38))
+                    item_header.move_child(artwork,0)
         card.custom_minimum_size = Vector2(220,76)
         card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         var top := card.get_child(0).get_child(0) as HBoxContainer
