@@ -93,3 +93,5 @@ SSC07 §28 — Owner review checklist correction, F03 researched options and que
 SSC07 §29 — F03 C/A research direction selected, Tam Thức V2 distinct shapes and 18-item review; detailed decisions OPEN.
 
 SSC07 §30 — F03 V3 owner A/C directions selected; dual-form geometry and Hồi Thủy reconciliation ballot OPEN.
+
+SSC07 §31 — F03 OWNER_SELECTED concept closure, final A/A; numerical and native gates OPEN.
