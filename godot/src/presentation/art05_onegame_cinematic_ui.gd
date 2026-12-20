@@ -1469,8 +1469,16 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         parent.add_theme_constant_override("separation",4)
     if system._v3_active(state):
         var qi := system.v3_field_qi(state)
-        var source_label := _facility_dash_label(parent,"LINH KHÍ  %.1f / %.1f  ·  +%.1f/phút  ·  khả dụng %d LT" % [float(qi.get("stored",0))/1000.0,float(qi.get("capacity",0))/1000.0,float(qi.get("flow",0))/1000.0,EconomySystem.new().r24_available_cash(state)],14)
+        var qi_card := _facility_dash_card(parent)
+        var qi_row := HBoxContainer.new()
+        qi_card.add_child(qi_row)
+        _facility04_picture(qi_row,IMPERIAL_UI02.texture("resources/spirit_stone"),Vector2(26,26))
+        var source_label := _facility_dash_label(qi_row,"LINH KHÍ · Chưa xác định nguồn" if qi.is_empty() else "LINH KHÍ  %.1f / %.1f  ·  +%.1f/phút" % [float(qi["stored"])/1000.0,float(qi["capacity"])/1000.0,float(qi["flow"])/1000.0],14)
         source_label.name = "V3FieldQiReadout"
+        source_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        _facility_dash_label(qi_row,"Khả dụng %d LT" % EconomySystem.new().r24_available_cash(state),12)
+        if not qi.is_empty():
+            _facility04_bar(qi_card,float(qi["stored"])/maxf(1.0,float(qi["capacity"])))
     var policy := _facility_dash_label(parent,_spirit_field_policy_label(site),12 if v3 else 13)
     policy.clip_text = true
     policy.tooltip_text = policy.text
@@ -1552,9 +1560,18 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
             caption.add_theme_color_override("font_color",Color("865b20"))
         if v3:
             var env: Dictionary = site.production_state.get("v3_plot_environment",{}).get(str(plot.get("plot_id","")),{})
-            var soil_caption := _facility_dash_label(card,"Đất %d · %s"%[int(env.get("soil",0)),_field_technique_display(str(env.get("technique","normal")))],11)
+            var frozen: Dictionary = plot.get("v3_environment",{})
+            var showing_frozen := growing_now and not frozen.is_empty()
+            var current: Dictionary = frozen if showing_frozen else env
+            var caption_text := "%s · Đất %d · %s" % ["Mẻ" if showing_frozen else "Vụ sau",int(current.get("soil",0)),_field_technique_display(str(current.get("technique","normal")))]
+            var soil_caption := _facility_dash_label(card,caption_text,11)
             soil_caption.clip_text = true
-            soil_caption.tooltip_text=soil_caption.text
+            soil_caption.tooltip_text = caption_text
+            if growing_now and not showing_frozen:
+                soil_caption.tooltip_text += "\nChưa có thông tin môi trường đã chốt của mẻ này."
+            if showing_frozen:
+                soil_caption.tooltip_text += "\nVụ sau: Đất %d · %s" % [int(env.get("soil",0)),_field_technique_display(str(env.get("technique","normal")))]
+                soil_caption.tooltip_text += "\nKhí cụ đã chốt của mẻ: bậc %d" % int(frozen.get("tool_grade",0))
         var progress := _facility04_job_fraction(plot) if growing_now and str(plot.get("r9_phase","")) != "v3_special_spent" else 0.0
         if system._v3_active(state):
             progress = FIELD_LIVING_PLOT_ART.progress_fraction(plot,state.tick)
@@ -1580,6 +1597,47 @@ func _field_overview_open_plot(site_id: StringName,plot_id: String) -> void:
             _facility_actions_set("advanced")
             building_operation_scroll.call_deferred("ensure_control_visible",picker)
             return
+
+# IR03 — retained seed counts and owned tools, with existing native routes.
+# Do not initialize plots, buy seeds, or equip a tool from this read surface.
+func _ir03_seed_and_tool_summary(parent: Node, site: BuildingState) -> void:
+    var card := _facility_dash_card(parent)
+    var head := HBoxContainer.new()
+    card.add_child(head)
+    _facility04_picture(head,IMPERIAL_UI02.texture("resources/herb"),Vector2(30,30))
+    var label := _facility_dash_label(head,"HẠT GIỐNG & KHÍ CỤ",15)
+    label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var open := Button.new()
+    open.text = "Đất & giống ›"
+    open.custom_minimum_size = Vector2(140,32)
+    _facility04_action_skin(open,false)
+    open.pressed.connect(_ir03_open_environment)
+    head.add_child(open)
+    var seeds: Dictionary = site.production_state.get("r9_seeds",{})
+    var grid := _facility_dash_grid(card,3)
+    for crop in spirit_crop_registry.eligible_crop_ids(site.level):
+        if BuildingSystem.new()._v3_material(state,crop).is_empty():
+            continue
+        var entry := _facility_dash_card(grid)
+        var row := HBoxContainer.new()
+        entry.add_child(row)
+        var art: Texture2D = FIELD_V9_PAINT.icon_for(str(crop))
+        _facility04_picture(row,art if art != null else IMPERIAL_UI02.texture("resources/herb"),Vector2(30,30))
+        var name := _facility_dash_label(row,spirit_crop_registry.display_name(crop),12)
+        name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        _facility_dash_label(entry,"%d hạt trong kho giống" % int(seeds.get(str(crop),0)),13,Color("235b4d"))
+    var tools := _facility_dash_grid(card,3)
+    var wh := WarehouseSystem.new()
+    for raw in ResourceRegistry.V3_FIELD_TOOL_IDS:
+        var id := StringName(raw)
+        _facility_dash_resource(tools,id,str(wh.v3_available_quantity(state,id)),"Khí cụ khả dụng",true)
+    var note := _facility_dash_label(card,"Nhân giống, cải tạo đất và trang bị khí cụ dùng các lệnh hiện hữu; không thay mẻ đã nhận.",12)
+    note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func _ir03_open_environment() -> void:
+    _facility_set_tab(1)
+    _facility_actions_set("advanced")
 
 func _facility04_forge_header(parent: Node, site: BuildingState) -> void:
     var grid := _facility_dash_grid(parent,2)
@@ -2410,6 +2468,8 @@ func _facility_dashboard_refresh() -> void:
             _ir02_source_motion(column,site,resource)
         elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
             _facility04_plot_grid(column,site)
+            if system._v3_active(state):
+                _ir03_seed_and_tool_summary(column,site)
             var grid := _facility_dash_grid(column,3)
             for id in [&"linh_coc",&"thanh_linh_thao",&"tu_van_thao"]:
                 _facility_dash_stock(grid,id)
