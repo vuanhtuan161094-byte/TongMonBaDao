@@ -218,73 +218,56 @@ def register_geometry(name,fn):
     assert vv,name
     col.instance_offset=Vector((0,0,min(v.z for v in vv)))
     collections[name]=col;heights[name]=max(v.z for v in vv)-min(v.z for v in vv)
+# Shared premium biome geometry. Local deterministic seeds leave map placement RNG unchanged.
+from premium_environment_assets import build as premium_build
 def tree_asset(kind,i):
-    F["palette"]("slate");F["landscape_mats"]()
-    if kind in ("pine","wind","jade","snow"):
-        if kind=="snow":
-            F["mat"]("pine_dark",(.14,.25,.26),.8,0,.2);F["mat"]("pine_light",(.62,.77,.80),.85,0,.12)
-        F["pine"](0,0,3.5+i*.3,profile["seed"]+i)
-    elif kind=="willow":
-        F["mat"]("willow",(.13,.30,.10),.82,0,.16)
-        F["rod"]((0,0,0),(.2,0,2.7),.16,"wood")
-        for j in range(9):
-            a=j*2.399;end=(math.cos(a)*1.2,math.sin(a)*1.2,2.6+.18*math.sin(j))
-            F["rod"]((.12,0,2.1),end,.055,"wood")
-            for k in range(3):
-                q=(end[0]*(.7+k*.18),end[1]*(.7+k*.18),end[2]-.28*k)
-                F["ellipsoids"]("willow hanging foliage",[(q[0],q[1],q[2]-.45,.27,.27,.78)],"willow",9,6)
-    elif kind in ("waste","ash","blood","ruin"):
-        F["mat"]("deadwood",(.18,.13,.10),.95,0,.3)
-        F["rod"]((0,0,0),(.23,-.12,2.8),.14,"deadwood")
-        for j in range(6):
-            a=j*2.399;z=1.0+j*.27
-            end=(math.cos(a)*.78,math.sin(a)*.78,z+.68)
-            F["rod"]((.12,-.05,z),end,.052,"deadwood")
-            F["rod"](end,(end[0]*1.27,end[1]*1.27,z+1.0),.022,"deadwood")
-    else:
-        crystal=kind in ("astral","storm","snow")
-        shade={"volcanic":(.15,.08,.055),"cave":(.17,.18,.21),"astral":(.12,.23,.40),"storm":(.19,.24,.35)}.get(kind,(.20,.24,.30))
-        F["mat"]("biome_mineral",shade,.43 if crystal else .88,.18 if crystal else 0,.22)
-        for j in range(3):
-            a=j*2.399+i;cx=.35*math.cos(a);cy=.35*math.sin(a);height=1.4+.48*j;rad=.42+.05*j
-            vs=[(cx+rad*math.cos(k*math.tau/7),cy+rad*math.sin(k*math.tau/7),0) for k in range(7)]+[(cx+rad*.72*math.cos(k*math.tau/7),cy+rad*.72*math.sin(k*math.tau/7),height*.65) for k in range(7)]+[(cx+.15,cy-.1,height)]
-            fs=[tuple(reversed(range(7)))]+[(k,(k+1)%7,(k+1)%7+7,k+7) for k in range(7)]+[(k+7,(k+1)%7+7,14) for k in range(7)]
-            F["mesh"]("fractured mineral column",vs,fs,"biome_mineral")
+    asset=("pine" if kind in ("pine","wind","jade","snow") else
+           "willow" if kind=="willow" else
+           "deadwood" if kind in ("waste","ash","blood","ruin") else "rock")
+    premium_build(F,asset,i,kind)
 if biome!="bamboo":
     grove_names=tuple("AG03_REALM_"+str(i) for i in range(3))
     for i,n in enumerate(grove_names):register_geometry(n,lambda i=i:tree_asset(biome,i))
-else:grove_names=names3[:3]
-def hero_asset():
-    F["palette"]("jade" if biome in ("jade","willow","pine") else "slate")
-    if hero=="pagoda":F["build_world"]("cloudwatch_pagoda")
-    elif hero in ("gate","arch"):F["build_world"]("jade_moon_gate")
-    elif hero=="hall":
-        F["pavilion"](4.6,3.0,2.8)
-        F["cube"]("palace terrace",(0,0,.12),(5.6,4,.24),"stone")
-        for i in range(5):F["cube"]("ceremonial stair",(0,-2.1-i*.26,.10),(2.4,.30,.20),"stone")
-    elif hero=="ruin":
-        for x,z in [(-1.7,1.9),(0,.8),(1.7,1.35)]:
-            F["cube"]("ruined stone pier",(x,0,z/2),(.7,.8,z),"stone")
-        F["cube"]("broken lintel",(-.9,0,1.62),(2.0,.7,.32),"stone")
-    elif hero=="bones":
-        F["mat"]("ancient bone",(.60,.52,.39),.82,0,.2)
-        for i in range(6):
-            x=(i-2.5)*.55
-            points=[(x,1.0*math.cos(a),.2+1.55*math.sin(a)) for a in np.linspace(.1,math.pi-.1,18)]
-            F["tube_batch"]("weathered ribs",[points],.10,"ancient bone")
-        F["rod"]((-1.8,0,.15),(1.8,0,.15),.16,"ancient bone")
-    else:
-        F["mat"]("monolith",(.12,.25,.38) if hero=="crystal" else (.19,.19,.22),.38 if hero=="crystal" else .8,.12,.2)
-        F["cube"]("monument foundation",(0,0,.16),(2.7,2.4,.32),"stone")
-        F["polygon_cylinder"]("ancient faceted monolith",(0,0,.3),.70,3.1,"monolith",6)
-        for x in (-1.15,1.15):F["polygon_cylinder"]("satellite standing stone",(x,.30,.2),.31,1.45,"monolith",6)
-if hero!="pavilion":register_geometry("AG05_REALM_HERO",hero_asset)
+else:
+    # Original high-detail bamboo is the approved Golden source, not the placeholder pine.
+    grove_names=names3[:3]
+def replace_master(name,kind,variant=0):
+    # Fit the new reusable master to the existing source footprint. Keep original
+    # collection origin conventions and placement/rotation/scale in the map.
+    old_col=collections[name]
+    old_bounds=[o.matrix_world@Vector(v) for o in old_col.all_objects if o.type=="MESH" for v in o.bound_box]
+    assert old_bounds,name
+    span=[max(v[i] for v in old_bounds)-min(v[i] for v in old_bounds) for i in range(3)]
+    register_geometry(name,lambda:premium_build(F,kind,variant,biome))
+    col=collections[name]
+    new_bounds=[o.matrix_world@Vector(v) for o in col.all_objects if o.type=="MESH" for v in o.bound_box]
+    extent=[max(v[i] for v in new_bounds)-min(v[i] for v in new_bounds) for i in range(3)]
+    from mathutils import Matrix
+    scale=min(span[i]/max(extent[i],1e-5) for i in range(2))
+    assert .05<scale<20,(name,span,extent)
+    center=Vector(((max(v.x for v in new_bounds)+min(v.x for v in new_bounds))/2,(max(v.y for v in new_bounds)+min(v.y for v in new_bounds))/2,min(v.z for v in new_bounds)))
+    transform=Matrix.Scale(scale,4)@Matrix.Translation(-center)
+    for obj in col.all_objects:obj.matrix_world=transform@obj.matrix_world
+    col.instance_offset=Vector((0,0,0));heights[name]=extent[2]*scale
+for name,kind in (("AG05_PAVILION","pavilion"),("AG05_BRIDGE","bridge"),("AG05_LANTERN","lantern"),("AG05_STELA","stela")):
+    replace_master(name,kind)
+for i,name in enumerate(names3[4:]):replace_master(name,"grass",i)
+if hero!="pavilion":register_geometry("AG05_REALM_HERO",lambda:premium_build(F,hero,0,biome))
+# These collections replace low-detail undergrowth and tiny non-green biome props.
+for name,kind in (("AG03_PREMIUM_GRASS","grass"),("AG03_PREMIUM_SHRUB","shrub"),("PREMIUM_DEBRIS","debris")):
+    register_geometry(name,lambda kind=kind:premium_build(F,kind,0,biome))
 
 def instance(name,u,v,scale=1,rot=0,z=None):
     o=bpy.data.objects.new(name+" placement",None);o.instance_type="COLLECTION";o.instance_collection=collections[name]
     s.collection.objects.link(o);o.location=xyz(u,v,z);o.scale=(scale,)*3;o.rotation_euler.z=rot;return o
 def place_model(key,u,v,width,angle):
-    data=rng.choice(models[key]);o=bpy.data.objects.new("GOLDEN "+key,data);s.collection.objects.link(o);o.location=xyz(u,v);o.scale=(width,)*3;o.rotation_euler.z=angle;return o
+    data=rng.choice(models[key]) # preserve original placement RNG sequence
+    if key=="rock_moss_set_01" and width>=.8:
+        # Retain the original curated real rock meshes for the larger rock accents.
+        o=bpy.data.objects.new("GOLDEN "+key,data);s.collection.objects.link(o);o.location=xyz(u,v);o.scale=(width,)*3;o.rotation_euler.z=angle;return o
+    name="PREMIUM_DEBRIS" if key=="rock_moss_set_01" else ("AG03_PREMIUM_SHRUB" if key=="shrub_02" else "AG03_PREMIUM_GRASS")
+    # Scale small detail in proportion to the old scatter width.
+    return instance(name,u,v,width,angle)
 def safe(u,v,clearance=0):
     z,r,w,sh,c,dp,d=eval_fields(u,v)
     # Reserve the authored monument footprints, including secondary landmarks.
@@ -404,5 +387,5 @@ png=out/("GOLDEN_"+tag+".png");blend=out/("GOLDEN_"+tag+".blend")
 s.render.filepath=str(png);bpy.ops.wm.save_as_mainfile(filepath=str(blend));bpy.ops.render.render(write_still=True)
 from PIL import Image
 assert Image.open(png).size==(1280,720)
-r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"composition_revision":cfg.get("revision","V2_OWNER_STYLE_LOCK"),"realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
+r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"asset_revision":"PREMIUM_ENVIRONMENT_V1","composition_revision":cfg.get("revision","V2_OWNER_STYLE_LOCK"),"realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
 (out/"receipt.json").write_text(json.dumps(r,indent=2));print("GOLDEN_RECEIPT",tag,len(anchors),len(under),len(rocks),flush=True)
