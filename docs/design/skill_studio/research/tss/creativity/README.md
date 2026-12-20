@@ -87,3 +87,5 @@ SSC07 §25 — F03 Yến Hồi Nghịch Trảm creative comparison; owner vote O
 SSC07 §26 — F03 feel reset, decisive strike and conditional unused-movement target handoff; OPEN.
 
 SSC07 §27 — F03 one activation, distributed finite sword-step phases, PvE rethink OPEN.
+
+SSC07 §28 — Owner review checklist correction, F03 researched options and questions OPEN.
