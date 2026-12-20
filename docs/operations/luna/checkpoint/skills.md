@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SSC08 §§12–14 DIVINE ART REFINEMENT:** 14 proposed deltas (nine early previously retained + F19/F21/F27/F29/P30), 15 prior candidate cards reconciled, all 29 reviewed. Main/secondary vs mastery vs rarity separated; F21 ordinary3/6/9 and rare18/36, F19 opening groups+pair/full set, F27 3 stages, F29 laws, P30 actual composition. Earlier authorities preserved, values OPEN. Local 29 P1 atlas with 14 changed tracks, 123 draw checks/10 captures, not full engine/AI/VFX; P2–6 HOLD. No gameplay/Save/CI/main/other school.
+
 **SSC08 §§9–11 LIMITLESS CREATIVITY:** owner permits creative re-review of selected skills; 29 reviewed (9 retain selected mechanics, 4 selected proposed deltas P02/F03/P04/F10, 16 OPEN richer candidates). Multi-layer F21 3/6/9/18, F19 elemental groups/pairs/full-set, F27 stages, F29 awakening, P30 typed fusion; all scale/geometry/odds/budgets OPEN, prior authorities preserved. Local 29 P1 atlas, 20 changed tracks, 87 Chromium age checks, six captures; staged concepts not actual contact/6 AI/VFX/native. P2–6 HOLD. One grouped owner review; no gameplay/Save/CI/main/other school.
 
 **SSC08 §§6–8 TOTAL SWORD DEEP PRODUCTION design packet:** 16 deep individual 12-section/18-check candidates + 13 retained authorities = 29 design inventory; stationary F27/P18 proposed, F29/P28/P30 interfaces HOLD. 29 local P1 inspectable tracks and actual canvas captures, not P2–P6 final art or full mechanics. 87 age checks and control smoke, no native QA claim. Owner single-school review before any numeric/native/visual acceptance; no other school/gameplay/Save/CI/main.
