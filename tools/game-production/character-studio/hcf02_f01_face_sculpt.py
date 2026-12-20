@@ -34,7 +34,7 @@ macro["race"]={"asian":.85,"caucasian":.15,"african":0.0}
 # https://jx3.xoyo.com/show-3999-118-1.html
 # https://www.taptap.cn/moment/414060420395958791
 common={}
-variants={"F01_premium":{"head/head-oval":0.48,"chin/chin-width-decr":0.32,"nose/nose-greek-incr":0.21,"mouth/mouth-angles-up":0.1,"nose/nose-scale-horiz-decr":0.23,"nose/nose-point-width-decr":0.22,"mouth/mouth-upperlip-volume-incr":0.16,"mouth/mouth-lowerlip-volume-incr":0.11,"mouth/mouth-upperlip-middle-down":0.14,"mouth/mouth-lowerlip-middle-up":0.15,"mouth/mouth-cupidsbow-incr":0.11,"nose/nose-nostrils-width-decr":0.14,"nose/nose-scale-depth-incr":0.06,"nose/nose-point-up":0.06,"chin/chin-height-decr":0.09,"eyes/l-eye-scale-incr":0.24,"eyes/l-eye-eyefold-up":0.24,"eyes/l-eye-corner1-up":0.1,"eyes/l-eye-height1-incr":0.1,"eyes/l-eye-height2-incr":0.07,"eyes/l-eye-bag-decr":0.07,"cheek/l-cheek-bones-incr":0.19,"eyes/r-eye-scale-incr":0.24,"eyes/r-eye-eyefold-up":0.24,"eyes/r-eye-corner1-up":0.1,"eyes/r-eye-height1-incr":0.1,"eyes/r-eye-height2-incr":0.07,"eyes/r-eye-bag-decr":0.07,"cheek/r-cheek-bones-incr":0.19}}
+variants={"F01_premium":{"head/head-oval":0.57,"chin/chin-width-decr":0.38,"nose/nose-greek-incr":0.3,"mouth/mouth-angles-up":0.14,"nose/nose-scale-horiz-decr":0.26,"nose/nose-point-width-decr":0.29,"mouth/mouth-upperlip-volume-incr":0.19,"mouth/mouth-lowerlip-volume-incr":0.19,"mouth/mouth-upperlip-middle-down":0.28,"mouth/mouth-lowerlip-middle-up":0.32,"mouth/mouth-cupidsbow-incr":0.19,"nose/nose-nostrils-width-decr":0.22,"nose/nose-scale-depth-incr":0.13,"nose/nose-point-up":0.015,"chin/chin-height-decr":0.13,"eyes/l-eye-scale-incr":0.36,"eyes/l-eye-eyefold-up":0.31,"eyes/l-eye-corner1-up":0.17,"eyes/l-eye-height1-incr":0.21,"eyes/l-eye-height2-incr":0.12,"eyes/l-eye-bag-decr":0.07,"cheek/l-cheek-bones-incr":0.23,"eyes/r-eye-scale-incr":0.36,"eyes/r-eye-eyefold-up":0.31,"eyes/r-eye-corner1-up":0.17,"eyes/r-eye-height1-incr":0.21,"eyes/r-eye-height2-incr":0.12,"eyes/r-eye-bag-decr":0.07,"cheek/r-cheek-bones-incr":0.23,"eyebrows/eyebrows-angle-up":0.12,"eyebrows/eyebrows-trans-down":0.08,"eyes/l-eye-height3-incr":0.08,"cheek/l-cheek-volume-incr":0.07,"eyes/r-eye-height3-incr":0.08,"cheek/r-cheek-volume-incr":0.07}}
 reference=json.loads((baseline/"receipt.json").read_text())
 original=next(v for v in reference["variants"] if v["id"]=="F01_calm")
 assert original["topology_sha256"]=="1f78e347f544c2377abee83216f297dc9499b73b7a149bd8b8d849b5553d95db"
@@ -51,7 +51,7 @@ ref_target=ref_camera.location.copy()+Vector((0,1.0,0))
 ref_scale=ref_camera.data.ortho_scale
 bpy.data.objects.remove(ref_camera,do_unlink=True)
 receipt={"status":"PENDING_VISUAL","blender":bpy.app.version_string,"mpfb_pin":"d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
-"macro":macro,"skin_source":Path(skin).name,"part_sources":[[Path(p).name,t] for p,t in parts],"master_approved":False,"runtime_activation":False,"baseline_run":50634026901,"baseline_commit":"c52f7bcf3676a03a2773d98ac76128625b0e0e9c","lookdev":[],"variants":[]}
+"macro":macro,"skin_source":Path(skin).name,"part_sources":[[Path(p).name,t] for p,t in parts],"master_approved":False,"runtime_activation":False,"baseline_run":50634026901,"baseline_commit":"c52f7bcf3676a03a2773d98ac76128625b0e0e9c","review_revision":"HCF02_R2","review_source_run":50641415041,"lookdev":[],"variants":[]}
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def write():
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2))
@@ -109,36 +109,62 @@ for name,edits in variants.items():
             old_link=socket.links[0];source=old_link.from_socket
             tree.links.remove(old_link)
             hsv=tree.nodes.new("ShaderNodeHueSaturation");hsv.label="HCF02 warm natural skin"
-            hsv.inputs["Saturation"].default_value=1.08
-            hsv.inputs["Value"].default_value=.88
+            hsv.inputs["Saturation"].default_value=1.20 if m.name.endswith(".lips") else 1.07
+            hsv.inputs["Value"].default_value=.78 if m.name.endswith(".lips") else .91
             tree.links.new(source,hsv.inputs["Color"]);tree.links.new(hsv.outputs["Color"],socket)
-            receipt["lookdev"].append({"material":m.name,"operation":"linked color preserved; saturation 1.08, value .88"})
-        adjust_socket(m,n,"Subsurface Weight",.065)
+            receipt["lookdev"].append({"material":m.name,"operation":"linked source color preserved; separate lip and skin adjustment","saturation":hsv.inputs["Saturation"].default_value,"value":hsv.inputs["Value"].default_value})
+        adjust_socket(m,n,"Subsurface Weight",.035)
         adjust_socket(m,n,"Subsurface Scale",.012)
-        adjust_socket(m,n,"Roughness",.50)
+        adjust_socket(m,n,"Roughness",.39 if m.name.endswith(".lips") else .54)
         adjust_socket(m,n,"Specular IOR Level",.32)
     for m,n in principled(part_objects["Eyes"]):
-        # Restrict dark-brown correction to red/chromatic iris pixels.
-        # White sclera (R-B near zero) and existing geometry remain unchanged.
+        # R1 review: orange iris, excessive white specular spots.
+        # Replace chromatic iris hue with dark neutral brown while preserving
+        # source luminance detail; guard bright neutral sclera using both
+        # luminance and chroma gates. Do not paint over eye geometry or UV.
         tree=m.node_tree;socket=n.inputs["Base Color"]
         if socket.is_linked:
             old_link=socket.links[0];source=old_link.from_socket
             tree.links.remove(old_link)
             sep=tree.nodes.new("ShaderNodeSeparateColor");sep.mode="RGB"
             tree.links.new(source,sep.inputs["Color"])
-            sub=tree.nodes.new("ShaderNodeMath");sub.operation="SUBTRACT"
-            tree.links.new(sep.outputs["Red"],sub.inputs[0]);tree.links.new(sep.outputs["Blue"],sub.inputs[1])
+            chroma=tree.nodes.new("ShaderNodeMath");chroma.operation="SUBTRACT"
+            tree.links.new(sep.outputs["Red"],chroma.inputs[0]);tree.links.new(sep.outputs["Blue"],chroma.inputs[1])
             gate=tree.nodes.new("ShaderNodeMapRange");gate.clamp=True
-            gate.inputs["From Min"].default_value=.025;gate.inputs["From Max"].default_value=.22
-            tree.links.new(sub.outputs[0],gate.inputs["Value"])
-            mix=tree.nodes.new("ShaderNodeMixRGB");mix.blend_type="MULTIPLY";mix.label="Dark tea iris, preserve neutral sclera"
-            mix.inputs[2].default_value=(.40,.53,.68,1)
-            tree.links.new(gate.outputs["Result"],mix.inputs[0]);tree.links.new(source,mix.inputs[1]);tree.links.new(mix.outputs[0],socket)
-            receipt["lookdev"].append({"material":m.name,"operation":"chromatic iris tint; neutral sclera unchanged in shader"})
-        adjust_socket(m,n,"Roughness",.19)
-        adjust_socket(m,n,"Specular IOR Level",.45)
+            gate.inputs["From Min"].default_value=.012;gate.inputs["From Max"].default_value=.075
+            tree.links.new(chroma.outputs[0],gate.inputs["Value"])
+            bw=tree.nodes.new("ShaderNodeRGBToBW");tree.links.new(source,bw.inputs[0])
+            protect=tree.nodes.new("ShaderNodeMapRange");protect.clamp=True
+            protect.inputs["From Min"].default_value=.32;protect.inputs["From Max"].default_value=.68
+            protect.inputs["To Min"].default_value=1;protect.inputs["To Max"].default_value=0
+            tree.links.new(bw.outputs[0],protect.inputs["Value"])
+            mask=tree.nodes.new("ShaderNodeMath");mask.operation="MULTIPLY"
+            tree.links.new(gate.outputs["Result"],mask.inputs[0]);tree.links.new(protect.outputs["Result"],mask.inputs[1])
+            tint=tree.nodes.new("ShaderNodeMixRGB");tint.blend_type="MULTIPLY";tint.inputs[0].default_value=1
+            tint.inputs[2].default_value=(.32,.25,.21,1)
+            tree.links.new(bw.outputs[0],tint.inputs[1])
+            mix=tree.nodes.new("ShaderNodeMixRGB");mix.label="R2 neutral dark tea iris / sclera guard"
+            tree.links.new(mask.outputs[0],mix.inputs[0]);tree.links.new(source,mix.inputs[1])
+            tree.links.new(tint.outputs[0],mix.inputs[2]);tree.links.new(mix.outputs[0],socket)
+            receipt["lookdev"].append({"material":m.name,"operation":"luminance/chroma guarded iris desaturation and darkening; visual review pending"})
+        adjust_socket(m,n,"Roughness",.31)
+        adjust_socket(m,n,"Specular IOR Level",.27)
     for kind in ("Eyebrows","Eyelashes"):
         for m,n in principled(part_objects[kind]):
+            tree=m.node_tree
+            if kind=="Eyebrows":
+                socket=n.inputs["Base Color"]
+                if socket.is_linked:
+                    link=socket.links[0];source=link.from_socket;tree.links.remove(link)
+                    tint=tree.nodes.new("ShaderNodeMixRGB");tint.blend_type="MULTIPLY";tint.inputs[0].default_value=1
+                    tint.inputs[2].default_value=(.43,.36,.31,1)
+                    tree.links.new(source,tint.inputs[1]);tree.links.new(tint.outputs[0],socket)
+                alpha=n.inputs.get("Alpha")
+                if alpha and alpha.is_linked:
+                    link=alpha.links[0];source=link.from_socket;tree.links.remove(link)
+                    power=tree.nodes.new("ShaderNodeMath");power.operation="POWER";power.inputs[1].default_value=.76
+                    tree.links.new(source,power.inputs[0]);tree.links.new(power.outputs[0],alpha)
+                receipt["lookdev"].append({"material":m.name,"operation":"darken existing brow color and strengthen connected alpha only"})
             adjust_socket(m,n,"Roughness",.65 if kind=="Eyebrows" else .38)
     bpy.context.view_layer.update()
     # Keep native shape keys and UVs. Subdivision is nondestructive.
@@ -173,6 +199,8 @@ for name,edits in variants.items():
     # Retain eye mesh geometry but use clay only for skin; eyelashes/eyebrows
     # stay hidden in clay so they do not become opaque masks.
     body_mats=list(body.data.materials)
+    eye=part_objects["Eyes"]
+    eye_mats=list(eye.data.materials)
     meshes=[o for o in sc.objects if o.type=="MESH"]
     other=[o for o in meshes if o!=body]
     lights=[]
@@ -188,11 +216,11 @@ for name,edits in variants.items():
         for mode in ["material","clay"]:
             if mode=="clay":
                 for i in range(len(body.data.materials)):body.data.materials[i]=clay
-                for o in other:
-                    # Hide textured eyebrow/lash cards in geometry-only view.
-                    o.hide_render=("brow" in o.name.lower() or "lash" in o.name.lower())
+                for i in range(len(eye_mats)):eye.data.materials[i]=clay
+                for o in other:o.hide_render=(o in (part_objects["Eyebrows"],part_objects["Eyelashes"]))
             else:
                 for i,m in enumerate(body_mats):body.data.materials[i]=m
+                for i,m in enumerate(eye_mats):eye.data.materials[i]=m
                 for o in other:o.hide_render=False
             f=dst/(label+"_"+mode+".png");sc.render.filepath=str(f)
             bpy.ops.render.render(write_still=True)
@@ -204,6 +232,7 @@ for name,edits in variants.items():
     for l,off in lights:l.location=target+off;aim(l,target)
     for mode in ("material","clay"):
         for i,m in enumerate(body_mats):body.data.materials[i]=clay if mode=="clay" else m
+        for i,m in enumerate(eye_mats):eye.data.materials[i]=clay if mode=="clay" else m
         for o in other:o.hide_render=(mode=="clay" and o in (part_objects["Eyebrows"],part_objects["Eyelashes"]))
         f=dst/("close_"+mode+".png");sc.render.filepath=str(f)
         bpy.ops.render.render(write_still=True)
@@ -211,6 +240,7 @@ for name,edits in variants.items():
         row["renders"].append({"file":str(f.relative_to(out)),"sha256":sha(f)});write()
     cam.data.ortho_scale=ref_scale
     for i,m in enumerate(body_mats):body.data.materials[i]=m
+    for i,m in enumerate(eye_mats):eye.data.materials[i]=m
     for o in other:o.hide_render=False
     # Save at front portrait, with real UVs, retained morphs and packed materials.
     cam.location=target+Vector((0,-1,0));aim(cam,target)
