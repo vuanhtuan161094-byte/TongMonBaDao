@@ -1,0 +1,43 @@
+name: HYG01 | six offline sword pose guides
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'tools/game-production/character-studio/hyg01_pose_guide.py'
+      - '.github/workflows/hyg01-pose-guide.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pose-guide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - uses: actions/download-artifact@v4
+        with:
+          name: bpcf01-female_base-4e08d43d140aa9c8ed06da14b8328bbfa631367a
+          path: baseline
+          run-id: 50520689384
+          github-token: ${{ github.token }}
+      - name: Install isolated Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender python3-numpy
+      - name: Render six pose guides from exact source
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          D=tools/game-production/character-studio
+          blender --background baseline/editable_source.blend --python-exit-code 1 --python "$D/hyg01_pose_guide.py" -- baseline output 2>&1 | tee output/blender.log
+          test "$(find output -name '*.png' | wc -l)" -eq 6
+          test -s output/HYG01_offline_guide.blend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hyg01-pose-guide-${{ github.sha }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: warn
