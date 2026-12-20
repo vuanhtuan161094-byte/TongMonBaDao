@@ -63,29 +63,12 @@ for o in list(s.objects):
 catalog=json.loads((Path(__file__).parent/"realm30_blender_catalog.json").read_text())
 profile=next(x for x in catalog["maps"] if x["id"]==tag)
 biome=profile["biome"];layout=profile["layout"];hero=profile["hero"];wet=profile["water"];rng=random.Random(profile["seed"])
-# Broad mass hierarchy: route, combat clearing, one landmark, clustered framing.
-flip=-1 if profile["realm"]%2==0 else 1
-def mx(x):return x if flip==1 else W-x
-def xy(x,y):return (mx(x),y)
-fy=285+rng.randint(-25,35);fx=mx(1100 if layout in ("trail","pass","shore","plain") else 830)
-route_y=575+rng.randint(-38,38)
-path=[xy(-150,740),xy(200,680),xy(415,route_y+25),xy(680,route_y),xy(960,route_y-20),xy(1250,route_y-65),xy(1680,410)]
-if layout in ("court","terrace","chamber"):
-    path=[xy(300,1120),xy(490,850),xy(700,680),xy(825,490),xy(830,fy+65)]
-    branch=[xy(-150,670),xy(380,640),xy(700,680),xy(1170,665),xy(1680,570)]
-else:branch=[xy(960,route_y-20),(fx,fy+100),(fx,fy)]
-groves=[]
-for x,y,rx,ry in [(200,165,240,160),(550,165,210,145),(1320,185,200,165),(1350,850,220,145),(240,940,260,150)]:
-    groves.append((mx(x+rng.randint(-40,40)),y+rng.randint(-25,25),rx,ry,rng.uniform(4.2,5.1)))
-if layout=="pass":groves[1]=(mx(500),115,235,145,4.8)
-if layout in ("plain","rift"):groves=groves[::2]+[groves[-1]]
-ridges=[(g[0],g[1],g[2]*1.2,g[3]*1.2,rng.uniform(.65,1.45)*(1.6 if layout in ("pass","chamber","rift") else 1)) for g in groves]
-river=[];lake=None
-if wet in (2,):
-    river=[(*xy(350,-160),52),(*xy(470,110),64),(*xy(630,290),65),(*xy(760,route_y),46),(*xy(870,750),70),(*xy(1120,1100),58)]
-elif wet:
-    lake=(mx(350 if layout=="shore" else 425),330 if layout=="shore" else 360,255 if layout=="shore" else 220,215 if layout=="shore" else 155)
-cfg={"name":profile["name"],"path":path,"branch":branch,"focus":(fx,fy),"groves":groves,"ridges":ridges,"court":(fx,fy+70,190 if layout in ("court","terrace") else 100,120 if layout in ("court","terrace") else 74),"river":river,"clear":(mx(825),755,245,135),"lake":lake}
+# Owner approved the existing art style: composition only, independently authored
+# route/clearing/focal hierarchy for each realm. Do not alter asset geometry or shaders.
+composition_catalog=json.loads((Path(__file__).parent/"realm30_composition_v2.json").read_text())
+cfg=composition_catalog["maps"][tag]
+assert cfg["name"]==profile["name"]
+lake=cfg["lake"]
 def catmull(points):
     q=[np.asarray(p,dtype=float) for p in points];out=[]
     for i in range(len(q)-1):
@@ -101,10 +84,15 @@ def eval_fields(u,v):
     pd,_=field(u,v,route);bd,_=field(u,v,branch)
     d=np.minimum(pd,bd*1.32)
     edge=3.0*np.sin(u*.049+v*.027)+2.0*np.sin(v*.061-u*.021)
-    road=smooth((49-d+edge)/19)
+    road=smooth((cfg["road_width"]-d+edge)/19)
     wood=np.zeros(np.broadcast_shapes(u.shape,v.shape))
     for g in cfg["groves"]:wood=np.maximum(wood,smooth((1.25-radial(u,v,g))/.55))
-    c=smooth((1.04-radial(u,v,cfg["court"]))/.18)
+    court_spec=cfg["court"]
+    court_distance=radial(u,v,court_spec)
+    if layout in ("court","terrace","chamber"):
+        # Rounded rectangular precinct, rather than a circular patch under a building.
+        court_distance=(((np.abs((u-court_spec[0])/court_spec[2]))**4)+((np.abs((v-court_spec[1])/court_spec[3]))**4))**.25
+    c=smooth((1.04-court_distance)/.18)
     clearing=smooth((1.13-radial(u,v,cfg["clear"]))/.30)
     height=.72+.06*np.sin(u*.012)*np.cos(v*.017)+.025*np.sin(u*.046+v*.034)
     for x,y,rx,ry,h in cfg["ridges"]:height+=h*np.exp(-2.1*(((u-x)/rx)**2+((v-y)/ry)**2))
@@ -293,7 +281,10 @@ def place_model(key,u,v,width,angle):
     data=rng.choice(models[key]);o=bpy.data.objects.new("GOLDEN "+key,data);s.collection.objects.link(o);o.location=xyz(u,v);o.scale=(width,)*3;o.rotation_euler.z=angle;return o
 def safe(u,v,clearance=0):
     z,r,w,sh,c,dp,d=eval_fields(u,v)
-    return float(d)>62+clearance and float(c)<.07 and float(dp)<.01 and float(sh)<.48 and radial(u,v,cfg["clear"])>1
+    # Reserve the authored monument footprints, including secondary landmarks.
+    if any(math.hypot(u-a[1],v-a[2])<100*a[3]+clearance for a in cfg["accents"]):return False
+    if math.hypot(u-cfg["focus"][0],v-cfg["focus"][1])<125+clearance:return False
+    return float(d)>cfg["road_width"]+13+clearance and float(c)<.07 and float(dp)<.01 and float(sh)<.48 and radial(u,v,cfg["clear"])>1
 # Bamboo belts: sample only authored habitat masses; clearance excludes routes, court,
 # water and quiet clearing. Vary group size and orientation within a coherent canopy.
 anchors=[];groups=[[],[],[]]
@@ -304,7 +295,7 @@ for g in cfg["groves"]:
         if radial(u,v,g)>1 or not safe(u,v,8) or any(math.hypot(u-a[0],v-a[1])<48 for a in anchors):continue
         k=rng.choices((0,1,2),(5,2,3))[0];h=g[4]*rng.uniform(.76,1.13)
         a=(u,v,h,k);anchors.append(a);local.append(a);groups[k].append(a)
-        if len(local)>=(14 if biome in ("bamboo","pine","jade","willow","snow") else 9):break
+        if len(local)>=cfg["grove_limit"]:break
 assert len(anchors)>=12
 def gn_group(name,items):
     mesh=bpy.data.meshes.new(name+" points");mesh.from_pydata([xyz(a[0],a[1],float(eval_fields(a[0],a[1])[0])-.025) for a in items],[],[]);mesh.update()
@@ -334,13 +325,21 @@ for u,v in ((fx-85,fy+75),(fx+83,fy+72)):instance("AG05_LANTERN" if biome in ("b
 if biome in ("bamboo","jade","willow"):
     for u,v in ((fx-115,fy-5),(fx+135,fy+10)):
         if float(eval_fields(u,v)[5])<.01:instance("AG03_PLUM",u,v,.95)
-if river:instance("AG05_BRIDGE",mx(760),route_y,1.05,0,z=.72)
+for name,u,v,scale,rot in cfg["accents"]:
+    assert name in collections,name
+    if float(eval_fields(u,v)[5])<.01:
+        instance(name,u,v,scale,rot)
+if river:
+    u,v,rot=cfg["bridge"]
+    instance("AG05_BRIDGE",u,v,1.05,rot,z=.72)
 # Small habitat-edge colonies from existing tuft and photo mesh library.
 under=[];rocks=[]
 for trial in range(1800):
     u=rng.uniform(0,W);v=rng.uniform(70,H-60);z,r,w,sh,c,dp,d=map(float,eval_fields(u,v))
-    if c>.09 or dp>.01 or d<47 or radial(u,v,cfg["clear"])<1.02:continue
-    nearwood=.17<w<.78;nearpath=51<d<82 and rng.random()<.22;nearbank=river and .22<sh<.86
+    if c>.09 or dp>.01 or d<cfg["road_width"] or radial(u,v,cfg["clear"])<1.02:continue
+    if any(math.hypot(u-a[1],v-a[2])<85*a[3] for a in cfg["accents"]):continue
+    if math.hypot(u-fx,v-fy)<110:continue
+    nearwood=.17<w<.78;nearpath=cfg["road_width"]+3<d<cfg["road_width"]+33 and rng.random()<.17;nearbank=river and .22<sh<.86
     if not (nearwood or nearpath or nearbank) or any(math.hypot(u-a[0],v-a[1])<24 for a in under):continue
     under.append((u,v))
     if biome not in ("bamboo","pine","jade","willow","wind"):place_model("rock_moss_set_01",u,v,rng.uniform(.25,.65),rng.uniform(0,6.28))
@@ -399,5 +398,5 @@ png=out/("GOLDEN_"+tag+".png");blend=out/("GOLDEN_"+tag+".blend")
 s.render.filepath=str(png);bpy.ops.wm.save_as_mainfile(filepath=str(blend));bpy.ops.render.render(write_still=True)
 from PIL import Image
 assert Image.open(png).size==(1280,720)
-r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
+r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"composition_revision":"V2_OWNER_STYLE_LOCK","realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
 (out/"receipt.json").write_text(json.dumps(r,indent=2));print("GOLDEN_RECEIPT",tag,len(anchors),len(under),len(rocks),flush=True)
