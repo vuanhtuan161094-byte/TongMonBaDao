@@ -106,3 +106,5 @@ SSC08 §§6–8 — TOTAL SWORD DEEP PRODUCTION: 16 deep candidate cards, 13 ret
 SSC08 §§9–11 — LIMITLESS CREATIVITY: 29 reviewed, 20 creative deltas, 9 retained, 29-track P1 concept atlas; prior selected authorities and numeric/art/native gates retained.
 
 SSC08 §§12–14 — Divine Art refinement: 14 substantive delta cards (9 early, 5 signatures) and 15 reconciled; independent mastery/rarity, prior authorities retained, local P1 evidence only.
+
+SSC08 §15 — [SMD01 master 29 cards](../../SWORD_MASTER_DESIGN_SMD01.md), weak-first review, Alpha F03 proposed, F27 retained; not numerical/native/art lock.
