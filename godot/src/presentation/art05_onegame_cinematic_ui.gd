@@ -766,7 +766,7 @@ func _facility_apply_tab() -> void:
     var dashboard := _facility_dashboard_enabled()
     var ir02_burst := building_operation_panel.get_node_or_null("IR02ReceiptBurst") as Control
     if ir02_burst != null:
-        var ir02_site := _facility_dashboard_site() if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST] else null
+        var ir02_site := _facility_dashboard_site() if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE] else null
         ir02_burst.visible = overview and ir02_site != null and str(ir02_burst.get_meta("site_id","")) == str(ir02_site.id) and not _production_receipt_for_site(str(ir02_site.id)).is_empty()
     building_operation_body.visible = overview and not dashboard
     var overview_dashboard := building_operation_panel.get_node_or_null("FacilityDashboard") as Control
@@ -829,7 +829,7 @@ func _facility_apply_tab() -> void:
 
 func _ir02_sync_receipt_notice(overview: bool) -> void:
     var notice := building_operation_panel.get_node_or_null("IR02ReceiptNotice") as Label
-    var site := _facility_dashboard_site() if overview and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST] else null
+    var site := _facility_dashboard_site() if overview and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE] else null
     var event := _production_receipt_for_site(str(site.id)) if site != null else {}
     if event.is_empty():
         if notice != null:
@@ -849,7 +849,10 @@ func _ir02_sync_receipt_notice(overview: bool) -> void:
         building_operation_panel.add_child(notice)
     notice.add_theme_font_size_override("font_size",16)
     notice.add_theme_color_override("font_color",Color("e9cd8c"))
-    notice.text = "+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0))
+    notice.text = str(event.get("detail",event.get("text",""))) if selected_building == SectMapPresentation.DEST_FORGE else ("+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0)))
+    notice.tooltip_text = notice.text
+    notice.position = Vector2(655,19)
+    notice.size = Vector2(389,39)
     var key := "%s|%s|%s" % [state.get_instance_id(),site.id,event.get("seen_msec",0)]
     if str(notice.get_meta("receipt_key","")) != key:
         notice.set_meta("receipt_key",key)
@@ -1121,6 +1124,8 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
     caption.position = Vector2(24,492 if mine else 514)
     caption.size = Vector2(416,28)
+    if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE]:
+        caption.add_theme_color_override("font_color",Color("d9cba5"))
     var section := building_operation_panel.get_node_or_null("FacilitySectionTitle") as Label
     section.position = Vector2(466,217)
     section.size = Vector2(526,31)
@@ -2129,8 +2134,48 @@ func _facility_dash_stock(parent: Node, id: StringName) -> void:
             _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" đv","Kho khả dụng / tổng %d đv"%warehouse.v3_quantity(state,id),true)
         else:
             _facility_dash_resource(parent,id,str(available),"Kho khả dụng / tổng %d lô"%total,true)
+    elif selected_building == SectMapPresentation.DEST_FORGE and R24EarnedGear.v3_production_active(state):
+        _facility_dash_resource(parent,id,str(warehouse.v3_available_quantity(state,id))+" đv V3","Tồn %d đv · khả dụng"%warehouse.v3_quantity(state,id),true)
     else:
         _facility_dash_resource(parent,id,_compact_number(available),"Tồn "+_compact_number(total)+" · khả dụng",true)
+
+# Visual decision surface, read-only. Existing native refine selector and
+# admission remain the only order entry. Reuse material art and an explicit
+# product-name label; cargo is a generic fallback, never a fabricated icon.
+func _golden_refinement_overview(parent: Node, site: BuildingState) -> void:
+    var adapter = load(BuildingSystem.V3_DATA_SCRIPT)
+    if adapter == null:
+        return
+    var wh := WarehouseSystem.new()
+    var card := _facility_dash_card(parent)
+    _facility_dash_label(card,"TINH LUYỆN · NGUYÊN LIỆU → THÀNH PHẨM",16)
+    for base in [&"thanh_thiet",&"linh_moc"]:
+        var refined := StringName("refined:"+str(base))
+        var plan: Dictionary = adapter.refinement_plan(refined)
+        if plan.is_empty():
+            continue
+        var required := int(Dictionary(plan.get("inputs_v3",{})).get(str(base),0))
+        var available := wh.v3_available_quantity(state,base)
+        var row := HBoxContainer.new()
+        row.add_theme_constant_override("separation",8)
+        card.add_child(row)
+        _facility04_picture(row,_production_raster_texture(base),Vector2(38,38))
+        var raw_label := _facility_dash_label(row,"%s\n%d/%d đv cần" % [ResourceRegistry.new().display_name(base),available,required],13,Color("235b4d") if available >= required else Color("a33d32"))
+        raw_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        _facility_dash_label(row,"→",20,Color("855f30"))
+        _facility04_picture(row,_production_raster_texture(refined),Vector2(38,38))
+        var result := _facility_dash_label(row,"%s\n+%d đv/mẻ · Kho %d" % [ResourceRegistry.new().display_name(refined),int(plan.get("output_v3",0)),wh.v3_quantity(state,refined)],13)
+        result.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        result.tooltip_text = "Công thức tham chiếu · %d phút danh định · công trình Lv%d · nghề Lv%d; nhận việc kiểm tra thợ và công trả." % [int(plan.get("cycle_minutes",0)),int(plan.get("facility_level",0)),int(plan.get("profession_min",0))]
+    var action := Button.new()
+    action.text = "Chọn thợ và công thức"
+    action.icon = IMPERIAL_UI02.texture("facilities/forge")
+    action.expand_icon = true
+    action.add_theme_constant_override("icon_max_width",22)
+    action.custom_minimum_size.y = 36
+    _facility04_action_skin(action,true)
+    action.pressed.connect(_ir02_open_refinement)
+    card.add_child(action)
 
 func _facility_dash_progress(parent: Node, title: String, detail: String, progress: float, active: bool) -> void:
     var card := _facility_dash_card(parent)
@@ -2306,7 +2351,7 @@ func _facility_dashboard_refresh() -> void:
     feedback.add_theme_color_override("font_color",Color("24443a"))
     if site != null and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
         var event: Dictionary = _production_receipt_for_site(str(site.id))
-        if not event.is_empty() and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
+        if not event.is_empty() and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE]:
             # A completed batch must not reflow the source and supply controls.
             _ir02_receipt_motion(site,event)
         elif not event.is_empty():
@@ -2377,6 +2422,15 @@ func _facility_dashboard_refresh() -> void:
             _facility_dash_recipe(column,site)
             _facility_dash_jobs(column,site,true)
         elif selected_building == SectMapPresentation.DEST_FORGE:
+            if site.status == BuildingSystem.STATUS_CONSTRUCTING:
+                var construction: Array = site.production_state.get("jobs",[])
+                for raw in construction:
+                    if raw is Dictionary and str(raw.get("kind","")) == "build":
+                        var total := maxi(1,int(raw.get("finish_tick",state.tick))-int(raw.get("started_tick",state.tick)))
+                        var remaining := maxi(0,int(raw.get("finish_tick",state.tick))-state.tick)
+                        _facility_dash_progress(column,"ĐANG XÂY LUYỆN KHÍ ĐƯỜNG","Còn %d phút mô phỏng · vật tư đã thanh toán" % remaining,100.0*(1.0-float(remaining)/float(total)),true)
+            elif R24EarnedGear.v3_production_active(state):
+                _golden_refinement_overview(column,site)
             _facility_dash_jobs(column,site,true)
             _facility_dash_label(column,"KHO VẬT TƯ",16)
             var grid := _facility_dash_grid(column,4)
