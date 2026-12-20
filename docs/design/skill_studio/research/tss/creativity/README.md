@@ -89,3 +89,5 @@ SSC07 §26 — F03 feel reset, decisive strike and conditional unused-movement t
 SSC07 §27 — F03 one activation, distributed finite sword-step phases, PvE rethink OPEN.
 
 SSC07 §28 — Owner review checklist correction, F03 researched options and questions OPEN.
+
+SSC07 §29 — F03 C/A research direction selected, Tam Thức V2 distinct shapes and 18-item review; detailed decisions OPEN.

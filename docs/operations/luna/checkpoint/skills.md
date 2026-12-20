@@ -18,7 +18,9 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
-**Owner skill-review workflow correction / SSC07 §28:** use existing 12-section form + visible checked sources, original transfer, PvE-first interaction checklist, working moving model/evidence limits, A/B/C options and two focused questions (count interpreted provisionally). §27 F03 demo has syntax defect, not working evidence; new source supplement and A/B/C still OPEN. No numeric lock/gameplay/Save/CI/main, no next skill.
+**SSC07 §29 F03 owner research direction C/A selected:** attack-priority hybrid, finite distributed Tam Thức. V2 distinct thrust/fan/focused cut candidate, A/B/C policies and two focused questions OPEN, no numerical or detailed concept closure. 18-item review, checked text references, local HTML model syntax+30 invariant combinations checked (not native/browser/6-actor evidence). R9 historical rights and all selected companions preserved. No gameplay/Save/CI/main; next owner decision, not F05.
+
+**Owner skill-review workflow correction / SSC07 §28:** use existing 12-section form + visible checked sources, original transfer, PvE-first interaction checklist, working moving model/evidence limits, A/B/C options and two focused questions (count interpreted provisionally). §27 F03 demo historical syntax defect; §29 supersedes preview with local syntax/invariant-checked model; detailed choices remain OPEN. No numeric lock/gameplay/Save/CI/main, no next skill.
 
 **SSC07 §27 F03 fundamental rethink OPEN:** finite one-activation 1/2/3 distributed paid sword steps, normal actions may interleave at genuine free boundaries, later phases chosen by real PvE opportunity; no kill/reset/free E, R9 reserves/Hồi Vân preserved, RNG closure and shared edge OPEN. §§24–26 unselected; R9 exact authority. Moving staged concept only; no gameplay/Save/CI/main, no next family.
 
