@@ -1,10 +1,9 @@
-name: HCA02 | reference-driven face primary forms
+name: FBR01 | artist-authored face base audition
 on:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths:
-      - 'tools/game-production/character-studio/hca02_landmark_sculpt.py'
-      - 'tools/game-production/character-studio/hca01_face_landmarks.json'
+      - 'tools/game-production/character-studio/fbr01_artist_head_audition.py'
       - '.github/workflows/hcf03-face-hair-lookdev.yml'
   workflow_dispatch:
 permissions:
@@ -19,12 +18,6 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: tools/game-production/character-studio
-      - uses: actions/download-artifact@v4
-        with:
-          name: hcf03-packed-refinement-bdbe557cb4e521f7dac910505827ef26e21d5c84
-          path: baseline
-          run-id: 50646560580
-          github-token: ${{ github.token }}
       - name: Install isolated Blender 4.5.3 LTS
         run: |
           set -euo pipefail
@@ -36,18 +29,28 @@ jobs:
           grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
           tar -xf blender-4.5.3-linux-x64.tar.xz
           echo "$RUNNER_TEMP/hcf/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
-      - name: Apply reference landmark deformation on packed R2
+      - name: Acquire official artist-authored base mesh bundle
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fbr/bundle"
+          URL=https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.2.0.zip
+          curl -fL --retry 2 --connect-timeout 20 --max-time 180 "$URL" -o output/human-base-meshes-v1.2.0.zip
+          test "$(stat -c %s output/human-base-meshes-v1.2.0.zip)" -eq 49674480
+          sha256sum output/human-base-meshes-v1.2.0.zip > output/source.sha256
+          unzip -tq output/human-base-meshes-v1.2.0.zip
+          unzip -q output/human-base-meshes-v1.2.0.zip -d "$RUNNER_TEMP/fbr/bundle"
+      - name: Render two artist-authored female source heads
         run: |
           set -euo pipefail
           D=tools/game-production/character-studio
-          python3 -m py_compile "$D/hca02_landmark_sculpt.py"
-          blender --background baseline/F01_lookdev_R2.blend --python-exit-code 1 --python "$D/hca02_landmark_sculpt.py" -- baseline output 2>&1 | tee output/blender.log
-          test -s output/HCA02_F01_landmark_sculpt.blend
-          test "$(find output -name '*.png' | wc -l)" -eq 7
+          python3 -m py_compile "$D/fbr01_artist_head_audition.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/fbr01_artist_head_audition.py" -- "$RUNNER_TEMP/fbr/bundle" output 2>&1 | tee output/blender.log
+          test "$(find output -name '*.png' | wc -l)" -eq 8
+          test "$(find output -name '*.blend' | wc -l)" -eq 2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hca02-reference-sculpt-${{ github.sha }}
+          name: fbr01-artist-head-audition-${{ github.sha }}
           path: output/
           retention-days: 30
           if-no-files-found: warn
