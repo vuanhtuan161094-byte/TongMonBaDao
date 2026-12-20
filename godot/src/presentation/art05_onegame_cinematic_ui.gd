@@ -825,6 +825,43 @@ func _facility_apply_tab() -> void:
         _fg_restore_artwork()
     _fg06_utility_summary(overview)
     _facility_actions_sync()
+    _ir02_sync_receipt_notice(overview and dashboard)
+
+func _ir02_sync_receipt_notice(overview: bool) -> void:
+    var notice := building_operation_panel.get_node_or_null("IR02ReceiptNotice") as Label
+    var site := _facility_dashboard_site() if overview and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST] else null
+    var event := _production_receipt_for_site(str(site.id)) if site != null else {}
+    if event.is_empty():
+        if notice != null:
+            notice.hide()
+        return
+    if notice == null:
+        notice = Label.new()
+        notice.name = "IR02ReceiptNotice"
+        notice.position = Vector2(655,19)
+        notice.size = Vector2(389,39)
+        notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+        notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        notice.clip_text = true
+        notice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+        notice.z_index = 2
+        building_operation_panel.add_child(notice)
+    notice.add_theme_font_size_override("font_size",16)
+    notice.add_theme_color_override("font_color",Color("e9cd8c"))
+    notice.text = "+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0))
+    var key := "%s|%s|%s" % [state.get_instance_id(),site.id,event.get("seen_msec",0)]
+    if str(notice.get_meta("receipt_key","")) != key:
+        notice.set_meta("receipt_key",key)
+        notice.modulate.a = 1.0
+        var lifetime := maxf(0.05,float(2600-Time.get_ticks_msec()+int(event.get("seen_msec",0)))/1000.0)
+        var tween := notice.create_tween()
+        tween.tween_interval(lifetime)
+        tween.tween_callback(func(): 
+            if is_instance_valid(notice) and str(notice.get_meta("receipt_key","")) == key:
+                notice.hide()
+        )
+    notice.show()
 
 func _facility_update() -> void:
     if building_operation_panel == null or selected_building == &"":
@@ -2269,13 +2306,14 @@ func _facility_dashboard_refresh() -> void:
     feedback.add_theme_color_override("font_color",Color("24443a"))
     if site != null and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
         var event: Dictionary = _production_receipt_for_site(str(site.id))
-        if not event.is_empty():
+        if not event.is_empty() and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
+            # A completed batch must not reflow the source and supply controls.
+            _ir02_receipt_motion(site,event)
+        elif not event.is_empty():
             var feedback_card := _facility_dash_card(column)
             var frame: PanelContainer = feedback_card.get_parent() as PanelContainer
             frame.name = "ProductionReceiptFeedback"
             var receipt_text := str(event.get("detail",event.get("text","")))
-            if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
-                receipt_text = "+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0))
             frame.tooltip_text = receipt_text
             var row := HBoxContainer.new()
             feedback_card.add_child(row)
@@ -2289,8 +2327,6 @@ func _facility_dashboard_refresh() -> void:
             receipt_fade.tween_interval(maxf(0.0,lifetime-0.25))
             receipt_fade.tween_property(frame,"modulate:a",0.0,minf(0.25,lifetime))
             receipt_fade.tween_callback(frame.hide)
-            if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
-                _ir02_receipt_motion(site,event)
     if site == null:
         _facility_dash_progress(column,"Chưa xây công trình","Mở Điều hành để xem điều kiện xây dựng.",0.0,false)
     else:
@@ -2308,7 +2344,7 @@ func _facility_dashboard_refresh() -> void:
             var grid := _facility_dash_grid(column,3)
             var quote_missing := _facility04_source_quote_missing(site,resource)
             var batch_text := "×%d %s" % [batch,"đv" if bool(source.get("exact",false)) else "lô"]
-            _facility_dash_resource(grid,resource,"Chưa mở mẻ" if quote_missing else batch_text,"Thiếu báo giá công V2" if quote_missing else "Mẻ dự kiến · chưa nhận việc",not quote_missing)
+            _facility_dash_resource(grid,resource,"Chưa mở mẻ" if quote_missing else batch_text,"Thiếu báo giá công V2" if quote_missing else "Mẻ kế tiếp · dự kiến",not quote_missing)
             _facility_finite_source_card(column,site,resource)
             _facility04_source_warning(column,site,resource)
             _facility_dash_stock(grid,resource)
@@ -5401,16 +5437,19 @@ func _warehouse_inventory_records() -> Array[Dictionary]:
     for resource_id in ordered:
         if not registry.has(resource_id):
             continue
-        var amount := warehouse.quantity(state,resource_id)
+        var exact_bulk := _warehouse_ui_v3_bulk(resource_id)
+        var amount := warehouse.v3_quantity(state,resource_id) if exact_bulk else warehouse.quantity(state,resource_id)
         if amount <= 0:
             continue
-        var available := warehouse.available_quantity(state,resource_id)
+        var available := warehouse.v3_available_quantity(state,resource_id) if exact_bulk else warehouse.available_quantity(state,resource_id)
+        var unit := " đv V3" if exact_bulk else (" lô" if WarehouseSystem.v3_unit_scale(resource_id) > 1 else "")
         var family := str(registry.family(resource_id))
         records.append({
             "kind":"resource","id":str(resource_id),
             "name":registry.display_name(resource_id),"family":family,
             "category":_warehouse_category_for_family(family),
             "total":amount,"available":available,
+            "unit":unit,"exact_bulk":exact_bulk,
             "reserved":maxi(0,amount-available)
         })
     if state.sect.equipment_enabled:
@@ -5509,9 +5548,11 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
         var total := int(record.get("total",0))
         var available := int(record.get("available",0))
         var reserved := int(record.get("reserved",0))
-        var detail: String = "Có "+_compact_number(available)
+        var unit := str(record.get("unit",""))
+        var exact_bulk := bool(record.get("exact_bulk",false))
+        var detail: String = "Có "+(str(available) if exact_bulk else _compact_number(available))+unit
         if reserved > 0:
-            detail += " · Giữ "+_compact_number(reserved)
+            detail += " · Giữ "+(str(reserved) if exact_bulk else _compact_number(reserved))+unit
         var card := _art02_item_card(id,str(record.get("name",id)),detail,FG_GOLD)
         card.custom_minimum_size = Vector2(220,76)
         card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -5529,8 +5570,8 @@ func _populate_warehouse_inventory(results: VBoxContainer) -> void:
             quantity.clip_text = false
             quantity.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
             quantity.add_theme_font_size_override("font_size",13)
-        card.tooltip_text = "%s · %s\nTổng trong Kho: %d · Có thể dùng: %d · Đang dự trữ: %d" % [
-            str(record.get("name",id)),_warehouse_category_title(str(record.get("category","other"))),total,available,reserved
+        card.tooltip_text = "%s · %s\nTổng trong Kho: %d%s · Có thể dùng: %d%s · Đang dự trữ: %d%s" % [
+            str(record.get("name",id)),_warehouse_category_title(str(record.get("category","other"))),total,unit,available,unit,reserved,unit
         ]
         if quantity != null:
             quantity.tooltip_text = card.tooltip_text
