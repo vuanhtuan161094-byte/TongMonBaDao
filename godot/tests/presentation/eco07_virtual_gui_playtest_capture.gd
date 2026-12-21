@@ -106,6 +106,12 @@ func _run() -> void:
         print("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS")
         quit(0)
         return
+    if OS.get_environment("TMB_UI_FOUNDATION") == "1":
+        if not await _capture_ui_foundation(out):
+            return
+        screen.set("runtime_ready",false)
+        call_deferred("_dispose_forge_capture",0)
+        return
     if OS.get_environment("TMB_UI_AUDIT") == "1":
         if not await _capture_ui_audit(out,state):
             return
@@ -2651,6 +2657,60 @@ func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expect
     observations.append({"file":name,"text":advice.text,"equipped":str(actor.equipped_items.get("weapon","")),"locked":bool(actor.locked_equipment_slots.get("weapon",false)),"sha256":FileAccess.get_sha256(out.path_join(name))})
     return true
 
+
+# Scoped native review: existing actual buttons, physical mouse input, no
+# production transaction or earned Save. Other ECO07 modes are unchanged.
+func _capture_ui_foundation(out: String) -> bool:
+    var bar := screen.get_node_or_null("PlayerBottomBar") as Control
+    if bar == null:
+        return _fail("Foundation navigation missing")
+    var buttons: Array[Button] = []
+    for child in bar.get_children():
+        if child is Button:
+            buttons.append(child as Button)
+    if buttons.size() != 5:
+        return _fail("Foundation requires five canonical routes")
+    var previous_right := 0.0
+    for button in buttons:
+        var rect := button.get_global_rect()
+        if rect.position.x < previous_right or rect.end.x > 1280.0 or rect.size.y < 44.0 or button.icon == null:
+            return _fail("Foundation navigation bounds/icon: "+button.text)
+        previous_right = rect.end.x
+    if not await _capture(out.path_join("00_foundation_map.png")):
+        return false
+    await _v9_click_roof(buttons[1])
+    for i in range(5):
+        await process_frame
+    var profile := screen.find_child("DiscipleDeepScreen",true,false) as Control
+    if profile == null or not profile.is_visible_in_tree():
+        return _fail("Foundation disciple click did not open real profile")
+    if not await _capture(out.path_join("01_foundation_disciple.png")):
+        return false
+    screen.call("_close_top_management_screen")
+    screen.call("_bottom_action","home")
+    for i in range(5):
+        await process_frame
+    await _v9_click_roof(buttons[2])
+    for i in range(5):
+        await process_frame
+    if StringName(screen.get("selected_building")) != SectMapPresentation.DEST_WAREHOUSE or not bool(screen.call("_building_operation_is_open")):
+        return _fail("Foundation warehouse click did not open actual inventory")
+    if not await _capture(out.path_join("02_foundation_warehouse.png")):
+        return false
+    screen.call("_close_top_management_screen")
+    screen.call("_bottom_action","home")
+    for i in range(5):
+        await process_frame
+    await _v9_click_roof(buttons[4])
+    for i in range(5):
+        await process_frame
+    var picker := screen.get("pve_party_picker_shade") as Control
+    if picker == null or not picker.is_visible_in_tree():
+        return _fail("Foundation hunt click did not open actual party picker")
+    if not await _capture(out.path_join("03_foundation_hunt.png")):
+        return false
+    print("UI FOUNDATION native starter: map, disciple, warehouse, hunt routes PASS; world and Web not tested")
+    return true
 
 func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     if not await _capture(out.path_join("ux01_map.png")):

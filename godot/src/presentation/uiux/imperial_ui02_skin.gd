@@ -26,6 +26,7 @@ const ITEMS := {"spirit_stone":"ling_stone","thanh_thiet":"ore","huyen_thiet":"d
 static var _cache: Dictionary = {}
 static var _style_cache: Dictionary = {}
 static var _nav_style_cache: Dictionary = {}
+static var _global_nav_cache: Dictionary = {}
 
 static func texture(key: String) -> Texture2D:
     if key.is_empty():
@@ -209,6 +210,49 @@ static func skin_navigation(button: Button, active: bool, external_glyph: bool =
             accent.visible = active
             accent.modulate.a = 0.95
 
+# Global navigation is a different component from compact facility tabs.
+# One selection underline, quiet unselected states, and no stretched ornaments.
+static func global_nav_style(active: bool, interaction: String) -> StyleBoxFlat:
+    var key := "%s/%s" % [str(active),interaction]
+    if _global_nav_cache.has(key):
+        return _global_nav_cache[key] as StyleBoxFlat
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color("183e36") if active else Color("102e2b")
+    if interaction == "hover":
+        style.bg_color = Color("285349") if active else Color("20483e")
+    elif interaction == "pressed":
+        style.bg_color = Color("0a201e")
+    elif interaction == "disabled":
+        style.bg_color = Color("102725")
+    style.set_corner_radius_all(6)
+    style.border_color = PALETTE["gold_light"] if active else Color("35534b")
+    style.border_width_bottom = 3 if active else 0
+    if interaction == "focus":
+        style.draw_center = false
+        style.border_color = PALETTE["gold_light"]
+        style.set_border_width_all(2)
+    style.content_margin_left = 18
+    style.content_margin_right = 18
+    style.content_margin_top = 6
+    style.content_margin_bottom = 6
+    _global_nav_cache[key] = style
+    return style
+
+static func skin_global_navigation(button: Button, active: bool) -> void:
+    for interaction in ["normal","hover","pressed","focus","disabled"]:
+        button.add_theme_stylebox_override(interaction,global_nav_style(active,interaction))
+    var ink: Color = PALETTE["gold_light"] if active else PALETTE["ivory_light"]
+    for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+        button.add_theme_color_override(state,ink)
+    button.add_theme_color_override("font_disabled_color",Color("82948b"))
+    button.add_theme_constant_override("h_separation",12)
+    button.add_theme_constant_override("icon_max_width",40)
+    button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+    button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    button.expand_icon = true
+    button.clip_text = true
+    button.set_meta("ui_foundation_selected",active)
+
 static func skin_tab(button: Button, key: String, active: bool) -> void:
     skin_navigation(button,active)
     if FACILITY.has(key):
@@ -246,7 +290,10 @@ static func _hud_balance_chip(top: Control, key: String, caption: String, icon_k
         top.add_child(chip)
     chip.position = at
     chip.size = extent
-    chip.add_theme_stylebox_override("panel",_nav_style(false,"normal",false))
+    var metric := surface_style("metric")
+    metric.set_border_width_all(0)
+    metric.set_corner_radius_all(5)
+    chip.add_theme_stylebox_override("panel",metric)
     _picture(chip,"LedgerIcon",icon_key,Vector2(5,2),Vector2(36,36))
     for entry in [{"name":"Caption","text":caption,"font":12,"y":1,"h":16,"ink":Color("c7c5ad")},{"name":"Amount","text":"","font":19,"y":16,"h":23,"ink":Color("f4e6c6")}]:
         var label := chip.get_node_or_null(str(entry["name"])) as Label
@@ -275,7 +322,7 @@ static func sync_hud_values(resource_label: Label, treasury_text: String, stone_
     (treasury.get_parent() as Control).tooltip_text = "Quỹ tông môn: "+treasury_exact
     (stone.get_parent() as Control).tooltip_text = "Linh Thạch: "+stone_exact
     resource_label.text = detail
-    resource_label.tooltip_text = detail
+    # Keep the complete canonical Warehouse tooltip supplied by super.
     return true
 
 static func skin_hud(root: Control, resource_label: Label, time_label: Label) -> void:
@@ -292,8 +339,10 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
             for child in top.get_children():
                 if child is Label and (child as Label).text == "TÔNG MÔN BÁ ĐẠO":
                     child.hide()
-            time_label.position = Vector2(302,22)
-            time_label.size = Vector2(392,29)
+            time_label.position = Vector2(310,22)
+            time_label.size = Vector2(380,29)
+            time_label.add_theme_font_size_override("font_size",TYPE_SCALE["body"])
+            time_label.clip_text = true
         var legacy_stone := top.get_node_or_null("ImperialUI02SpiritStone") as Control
         if legacy_stone != null:
             legacy_stone.hide()
@@ -303,7 +352,7 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
         resource_label.size = Vector2(433,24)
         resource_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         resource_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-        resource_label.add_theme_font_size_override("font_size",12)
+        resource_label.add_theme_font_size_override("font_size",TYPE_SCALE["caption"])
         resource_label.clip_text = true
         resource_label.mouse_filter = Control.MOUSE_FILTER_PASS
     var bottom := root.get_node_or_null("PlayerBottomBar") as Control
@@ -311,7 +360,7 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
         var index := 0
         for child in bottom.get_children():
             if child is Button:
-                skin_navigation(child as Button,index == 0,true)
+                skin_global_navigation(child as Button,index == 0)
                 index += 1
 
 static func fx_node(parent: Control, name: String, at: Vector2, extent: Vector2) -> Control:

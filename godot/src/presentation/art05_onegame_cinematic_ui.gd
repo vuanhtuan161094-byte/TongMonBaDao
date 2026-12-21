@@ -325,74 +325,8 @@ func _facility_painted_hero(stage: Control) -> void:
     stage.move_child(native,2)
 
 func _art05_style_global_hud() -> void:
-    var bottom := get_node_or_null("PlayerBottomBar") as Panel
-    if bottom != null:
-        bottom.add_theme_stylebox_override("panel",_art05_style(
-            Color(0.022,0.094,0.110,0.99),ART05_GOLD,2,0))
-        # A readable, quiet sect signature occupies the unused left margin.
-        # It is strictly presentation-only and never obscures navigation.
-        var signature := Panel.new()
-        signature.name = "Art05SectSignature"
-        signature.position = Vector2(12,11)
-        signature.size = Vector2(106,55)
-        signature.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        signature.add_theme_stylebox_override("panel",_art05_style(
-            Color(0.048,0.157,0.163,0.98),Color(ART05_GOLD.r,ART05_GOLD.g,ART05_GOLD.b,0.68),1,9))
-        bottom.add_child(signature)
-        var signature_top := Label.new()
-        signature_top.text = "TÔNG MÔN"
-        signature_top.position = Vector2(7,7)
-        signature_top.size = Vector2(92,20)
-        signature_top.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        signature_top.add_theme_font_size_override("font_size",12)
-        signature_top.add_theme_color_override("font_color",ART05_MUTE)
-        signature_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        signature.add_child(signature_top)
-        var signature_name := Label.new()
-        signature_name.text = "BÁ ĐẠO"
-        signature_name.position = Vector2(7,25)
-        signature_name.size = Vector2(92,23)
-        signature_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        signature_name.add_theme_font_size_override("font_size",18)
-        signature_name.add_theme_color_override("font_color",ART05_GOLD)
-        signature_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        signature.add_child(signature_name)
-        var buttons: Array[Button] = []
-        for node in bottom.get_children():
-            if node is Button:
-                buttons.append(node as Button)
-        for idx in range(buttons.size()):
-            var button := buttons[idx]
-            var hunting := button.name == "PveHuntQuickEntry"
-            button.position = Vector2(950 if hunting else 132+idx*202,11)
-            button.size = Vector2(275 if hunting else 186,54)
-            button.add_theme_font_size_override("font_size",16 if hunting else 15)
-            button.add_theme_color_override("font_color",ART05_GOLD if hunting else ART05_WHITE)
-            button.add_theme_color_override("font_hover_color",ART05_WHITE)
-            button.add_theme_color_override("font_pressed_color",ART05_WHITE)
-            button.tooltip_text = button.text
-            if hunting:
-                # Keep the destination in the tooltip; long subtitles used to
-                # collide with the actual left-side navigation glyph at 1×.
-                button.text = "Săn quái"
-            button.add_theme_stylebox_override("normal",_art05_style(
-                Color(0.27,0.155,0.065,0.99) if hunting else Color(0.05,0.19,0.21,0.98),
-                ART05_GOLD if hunting else Color(0.49,0.67,0.57,0.75),2 if hunting else 1,10))
-            button.add_theme_stylebox_override("hover",_art05_style(
-                Color(0.36,0.21,0.08,0.99) if hunting else Color(0.11,0.28,0.29,0.99),
-                ART05_GOLD,2,10))
-            button.add_theme_stylebox_override("pressed",_art05_style(
-                Color(0.23,0.28,0.21,0.98),ART05_GOLD,2,10))
-            button.add_theme_stylebox_override("focus",_art05_style(
-                Color(0.05,0.19,0.21,0.03),ART05_GOLD,2,10))
-            var icon := SECT_UI_ICON.new()
-            icon.name = "Art05NavigationGlyph"
-            icon.kind = "hunt" if hunting else ["hall","person","warehouse","map"][mini(idx,3)]
-            icon.tint = ART05_GOLD
-            icon.position = Vector2(10,11)
-            icon.size = Vector2(30,30)
-            icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-            button.add_child(icon)
+    # The native shell owns the five existing buttons. Do not build a second
+    # signature, duplicate glyphs or a preliminary competing navigation skin.
     # Replace the incompatible beige onboarding card's palette, never hide its instructions.
     if gp1_guide_panel != null:
         gp1_guide_panel.add_theme_stylebox_override("panel",_art05_style(
@@ -5209,6 +5143,13 @@ func _process(delta: float) -> void:
 # shortcut added after the popup used to intercept real clicks on profiles.
 func _art05_sync_map_chrome() -> void:
     var modal := _popup_is_open() or _pve_hunt_overlay_is_open() or _art05_facility_modal_open() or _building_operation_is_open()
+    # Returning from a modal restores the map navigation selection; no stale
+    # selection remains after Escape or the existing close action.
+    var party_shade := pve_party_picker_shade as Control
+    if not modal and (party_shade == null or not party_shade.is_visible_in_tree()) and _art05_active_nav != "home":
+        var deep_screen := find_child("DiscipleDeepScreen",true,false) as Control
+        if deep_screen == null or not deep_screen.is_visible_in_tree():
+            _art05_activate_nav(0)
     for entry in MASTERPLAN_DISTRICT_TABS:
         var tab := get_node_or_null("MasterplanDistrict_"+str(entry["key"])) as Button
         if tab != null:
@@ -5312,11 +5253,14 @@ func _art05_install_mockup_shell() -> void:
             if child is Button:
                 ordered.append(child as Button)
         if ordered.size() == 5:
+            var nav_margin := 18.0
+            var nav_gap := 10.0
+            var nav_width := (bottom.size.x-nav_margin*2.0-nav_gap*4.0)/5.0
             for i in range(ordered.size()):
                 var button := ordered[i]
                 var active := i == 0
-                button.position = Vector2(165+i*190,8)
-                button.size = Vector2(180,60)
+                button.position = Vector2(nav_margin+i*(nav_width+nav_gap),9)
+                button.size = Vector2(nav_width,bottom.size.y-18.0)
                 button.text = ["Tông Môn","Đệ Tử","Kho","Thế Giới","Săn Yêu"][i]
                 button.tooltip_text = [
                     "Về bản đồ tông môn và quản lý công trình",
@@ -5325,15 +5269,13 @@ func _art05_install_mockup_shell() -> void:
                     "Chọn khu vực lịch luyện và đường ra ngoài",
                     "Lập đội và vào bãi săn Thanh Trúc Lâm"
                 ][i]
-                button.add_theme_font_size_override("font_size",15)
-                IMPERIAL_UI02.skin_navigation(button,active,true)
-                var glyph := button.get_node_or_null("Art05NavigationGlyph") as Control
-                if glyph != null:
-                    glyph.position = Vector2(13,13)
-                    glyph.size = Vector2(32,32)
-                    glyph.set("tint",ART05_GOLD if active else ART05_MUTE)
-                    glyph.queue_redraw()
-                button.pressed.connect(Callable(self,"_art05_activate_nav").bind(i))
+                button.add_theme_font_size_override("font_size",IMPERIAL_UI02.TYPE_SCALE["body_strong"])
+                button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+                button.icon = IMPERIAL_UI02.texture(["facilities/main_hall","facilities/disciple","facilities/warehouse","facilities/world_map","facilities/pve"][i])
+                IMPERIAL_UI02.skin_global_navigation(button,active)
+                var select_callback := Callable(self,"_art05_activate_nav").bind(i)
+                if not button.pressed.is_connected(select_callback):
+                    button.pressed.connect(select_callback)
     # Narrow horizontal navigation ribbon leaves more of the terrain visible.
     if build_mode_button != null:
         build_mode_button.position = Vector2(16,82)
@@ -5346,7 +5288,8 @@ func _art05_install_mockup_shell() -> void:
             tab.position = Vector2(16,124+i*33)
             # End at x=140, preserving the existing guide/card x=144 clearance.
             tab.size = Vector2(124,30)
-            tab.add_theme_font_size_override("font_size",13)
+            tab.add_theme_font_size_override("font_size",IMPERIAL_UI02.TYPE_SCALE["body"])
+            tab.add_theme_font_override("font",SECT_UI_THEME.font_face("body"))
             tab.clip_text = true
     if camera_controls_panel != null:
         # Leave the five district buttons ending at y=286 unobstructed.
@@ -5409,11 +5352,7 @@ func _art05_activate_nav(index: int) -> void:
             continue
         var active := i == index
         var button := child as Button
-        IMPERIAL_UI02.skin_navigation(button,active,true)
-        var glyph := button.get_node_or_null("Art05NavigationGlyph") as Control
-        if glyph != null:
-            glyph.set("tint",ART05_GOLD if active else ART05_MUTE)
-            glyph.queue_redraw()
+        IMPERIAL_UI02.skin_global_navigation(button,active)
         i += 1
 
 func _art05_dock_label(parent: Control, content: String, at: Vector2,
