@@ -69,6 +69,24 @@ jobs:
           node tools/wiki/tests/test_unified_wiki.cjs
           node --check wiki/characters.js
 
+      # Fail fast before staging fonts, tools or large map sources. The
+      # pinned archive helper checks exact ZIP size/SHA, safe extraction and
+      # approved private Drive fallback. Keep the canonical earned test and
+      # both before/after Save checks below unchanged.
+      - name: Restore exact CI252 earned Save (pinned archive, fail closed)
+        if: ${{ !inputs.h08_candidate }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/one-game-export-proof"
+          mkdir -p "$proof"
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 15999731282 --destination "$RUNNER_TEMP/ci252-earned" | tee "$proof/ci252-restore.log"
+          SAVE="$RUNNER_TEMP/ci252-earned/qa_r24_earned_late_game_one_save.json"
+          echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
+
       - name: Prepare canonical game Web export directory
         shell: bash
         run: mkdir -p _site/play
@@ -193,15 +211,6 @@ jobs:
           run-id: 47769976771
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/ci278-workers
-
-      - name: Read-only exact CI252 earned Save for source binding
-        if: ${{ !inputs.h08_candidate }}
-        uses: actions/download-artifact@v4
-        with:
-          name: earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1
-          run-id: 47676755338
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci252-earned
 
       - name: H08 exact CI252 restore on actual runner
         if: ${{ inputs.h08_candidate && !inputs.publish }}
