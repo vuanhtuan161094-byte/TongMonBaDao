@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build compact direction/time contact sheets from actual Three.js PNG output."""
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageEnhance
 import argparse
 
 parser = argparse.ArgumentParser()
@@ -23,6 +23,9 @@ for channel, background, name in [
             if not path.is_file():
                 raise SystemExit("Missing frame: " + str(path))
             image = Image.open(path).convert("RGBA")
+            if channel == "emission":
+                # Display-only exposure lift for review; raw emission PNGs remain untouched.
+                image = ImageEnhance.Brightness(image.convert("RGB")).enhance(1.8).convert("RGBA")
             image.thumbnail((tile, tile), Image.Resampling.LANCZOS)
             cell = Image.new("RGBA", (tile, tile), background)
             cell.alpha_composite(image, ((tile - image.width) // 2, (tile - image.height) // 2))

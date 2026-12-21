@@ -59,7 +59,7 @@ try {
   await page.goto(url + '?capture=1', { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForFunction(() => window.__DRAGON_READY__ === true, null, { timeout: 120000 });
   const info = await page.evaluate(() => window.__DRAGON_INFO__);
-  await page.evaluate(() => window.__renderAt(0.18, 45, 1280, 720, 'rgba'));
+  await page.evaluate(() => window.__renderAt(0.18, 135, 1280, 720, 'rgba'));
   const diagnostics = await page.evaluate(() => window.__DRAGON_DIAGNOSTICS__());
   await fs.writeFile(path.join(out, 'preflight-diagnostics.json'), JSON.stringify(diagnostics, null, 2) + '\n');
   await fs.writeFile(path.join(out, 'browser-errors.json'), JSON.stringify({ consoleErrors, pageErrors }, null, 2) + '\n');
@@ -82,7 +82,7 @@ try {
   });
   for (let i = 0; i < duration * videoFps; i++) {
     const t = i / videoFps;
-    await page.evaluate(({ time }) => window.__renderAt(time, 45, 1280, 720, 'rgba'), { time: t });
+    await page.evaluate(({ time }) => window.__renderAt(time, 135, 1280, 720, 'rgba'), { time: t });
     await page.screenshot({
       path: path.join(videoDir, String(i).padStart(4, '0') + '.png'),
       fullPage: false,
@@ -187,7 +187,7 @@ try {
       directional_silhouette_bounds: directionalBounds
     },
     outputs: {
-      video: { file: path.basename(videoPath), width: videoInfo.width, height: videoInfo.height, fps: videoInfo.r_frame_rate, duration: Number(videoInfo.duration) },
+      video: { file: path.basename(videoPath), width: videoInfo.width, height: videoInfo.height, fps: videoInfo.r_frame_rate, duration: Number(videoInfo.duration), direction_degrees: 135 },
       rgba: { directory: 'rgba/', width: 768, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA' },
       emission: { directory: 'emission/', width: 768, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA emission mask' }
     },

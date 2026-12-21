@@ -36,9 +36,9 @@ python3 contact_sheet.py --root /tmp/tmb-creature-dragon
 ```
 
 The capture runner creates:
-- one 1280×720 H.264 review video at 30 FPS;
+- one 1280×720 H.264 side-profile cinematic review video at 30 FPS (135° world heading);
 - eight 768×512 world-space direction sequences, 72 RGBA frames per direction at 12 FPS;
-- a matching emission-mask sequence;
+- a matching emission-mask sequence (the contact-sheet preview alone applies a display exposure lift; raw emission frames are unchanged);
 - two direction/time contact sheets and a machine-readable manifest;
 - an editable source ZIP with the exact GLB and attribution.
 
