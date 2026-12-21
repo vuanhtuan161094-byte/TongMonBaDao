@@ -11382,7 +11382,7 @@ func _map_worksite_metrics(building: BuildingState) -> Dictionary:
     return {
         "batches":maxi(0,int(building.metrics.get("production_batches",0))),
         "units":maxi(0,int(building.metrics.get("units_produced",0))),
-        "v3_units":maxi(0,int(building.metrics.get("v3_units_produced",0)))
+        "v3_units":_field_v3_delivered_units(building) if building.building_type == BuildingSystem.TYPE_SPIRIT_FIELD else maxi(0,int(building.metrics.get("v3_units_produced",0)))
     }
 
 func _seed_map_worksite_receipts() -> void:
@@ -11393,7 +11393,7 @@ func _seed_map_worksite_receipts() -> void:
     if state == null:
         return
     for raw_building in state.buildings.values():
-        if raw_building is BuildingState and _map_worksite_is_supported(raw_building):
+        if raw_building is BuildingState and (_map_worksite_is_supported(raw_building) or raw_building.building_type == BuildingSystem.TYPE_ALCHEMY_HALL):
             var building: BuildingState = raw_building
             map_worksite_receipt_baseline[str(building.id)] = _map_worksite_metrics(building)
 
@@ -11436,7 +11436,8 @@ func _map_worksite_deliveries() -> Dictionary:
         if not (raw_building is BuildingState):
             continue
         var building: BuildingState = raw_building
-        if not _map_worksite_is_supported(building):
+        # Alchemy shares the receipt HUD only; do not open a new map cue.
+        if not _map_worksite_is_supported(building) and building.building_type != BuildingSystem.TYPE_ALCHEMY_HALL:
             continue
         var key: String = str(building.id)
         var current: Dictionary = _map_worksite_metrics(building)
@@ -11450,6 +11451,15 @@ func _map_worksite_deliveries() -> Dictionary:
                     if not old_ids.has(raw_id):
                         new_ids.append(str(raw_id))
                 event = _production_forge_event(building,new_ids)
+            elif building.building_type == BuildingSystem.TYPE_SPIRIT_FIELD and int(current.get("v3_units",0)) > int(previous.get("v3_units",0)):
+                # Exact settled field receipt total, never the prospective crop.
+                var delivered := int(current["v3_units"])-int(previous.get("v3_units",0))
+                event = {"text":"+%d → Kho"%delivered,"detail":"Thu hoạch +%d đv V3 · vào Kho"%delivered,"icon":"resources/herb","amount":delivered,"exact_amount":delivered,"unit_schema":3}
+            elif building.building_type == BuildingSystem.TYPE_ALCHEMY_HALL and int(current["batches"]) > int(previous.get("batches",0)) and int(current["units"]) > int(previous.get("units",0)):
+                # Native _deposit_resources records the sum of discrete pills.
+                # The total may span multiple grades: do not infer one ID.
+                var delivered := int(current["units"])-int(previous["units"])
+                event = {"text":"+%d viên → Kho"%delivered,"detail":"Xuất đan +%d viên · vào Kho"%delivered,"icon":"resources/jade_pills","amount":delivered}
             elif int(current["batches"]) > int(previous.get("batches",0)) and int(current["units"]) > int(previous.get("units",0)):
                 # Aggregate counters cannot prove which item was delivered;
                 # never label the delta with the next selected ore or crop.
