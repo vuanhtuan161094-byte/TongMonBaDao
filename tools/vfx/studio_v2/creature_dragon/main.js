@@ -157,7 +157,7 @@ function setCameraSize(width, height) {
   renderer.setSize(width, height, false);
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
-  const frustumHeight = width > height ? 7.8 : 10.4;
+  const frustumHeight = width > height ? 7.8 : 11.0;
   const aspect = width / height;
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
@@ -428,9 +428,9 @@ function updateParticles(time, direction, envelope) {
     const base = bone.getWorldPosition(new THREE.Vector3()).addScaledVector(dorsal, 0.18);
     const seed = particleSystem.seeds[i];
     const age = (time * 0.88 + seed * 0.97) % 1;
-    const drift = age * (1.52 + (i % 4) * 0.22);
-    const side = Math.sin(seed * 31.0 + time * 2.55) * (0.07 + age * 0.22);
-    const lift = age * (0.16 + (i % 3) * 0.055);
+    const drift = age * (0.20 + (i % 4) * 0.04);
+    const side = Math.sin(seed * 31.0 + time * 2.55) * (0.05 + age * 0.12);
+    const lift = age * (0.10 + (i % 3) * 0.035);
     const p = base.clone().addScaledVector(dir, -drift).addScaledVector(lateral, side);
     p.y += lift + Math.sin(seed * 17.0 + time * 3.0) * 0.055;
     const k = i * 3;
@@ -449,11 +449,11 @@ function makePath(angleDegrees) {
   // A compact five-point S-curve gives the creature a living trajectory while
   // keeping the full silhouette inside the fixed isometric capture frame.
   const points = [
-    direction.clone().multiplyScalar(-0.78).addScaledVector(lateral, -0.20).add(new THREE.Vector3(0, -0.10, 0)),
-    direction.clone().multiplyScalar(-0.38).addScaledVector(lateral, 0.12).add(new THREE.Vector3(0, 0.12, 0)),
-    direction.clone().multiplyScalar(0.02).addScaledVector(lateral, 0.30).add(new THREE.Vector3(0, 0.30, 0)),
-    direction.clone().multiplyScalar(0.40).addScaledVector(lateral, 0.10).add(new THREE.Vector3(0, 0.18, 0)),
-    direction.clone().multiplyScalar(0.78).addScaledVector(lateral, -0.20).add(new THREE.Vector3(0, -0.08, 0))
+    direction.clone().multiplyScalar(-0.22).addScaledVector(lateral, -0.10).add(new THREE.Vector3(0, -0.08, 0)),
+    direction.clone().multiplyScalar(-0.10).addScaledVector(lateral, 0.07).add(new THREE.Vector3(0, 0.08, 0)),
+    direction.clone().multiplyScalar(0.02).addScaledVector(lateral, 0.18).add(new THREE.Vector3(0, 0.24, 0)),
+    direction.clone().multiplyScalar(0.12).addScaledVector(lateral, 0.06).add(new THREE.Vector3(0, 0.14, 0)),
+    direction.clone().multiplyScalar(0.22).addScaledVector(lateral, -0.10).add(new THREE.Vector3(0, -0.06, 0))
   ];
   return { curve: new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5), direction, lateral };
 }
@@ -679,7 +679,7 @@ async function loadDragon() {
     boneChains: { spine: requiredChains.spine, neck: requiredChains.neck, tail: requiredChains.tail },
     clips: gltf.animations.map((clip) => ({ name: clip.name, duration: Number(clip.duration.toFixed(3)), tracks: clip.tracks.length })),
     renderer: rendererInfo,
-    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightSquare: 10.4, fixed: true },
+    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightSquare: 11.0, fixed: true },
     modelScale: 1.22,
     spectralTreatment: 'source PBR maps, albedo, normal, alpha, roughness and metalness preserved; additive gold/pearl/jade spectral radiance',
     ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',
