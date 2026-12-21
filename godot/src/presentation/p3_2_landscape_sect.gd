@@ -7816,6 +7816,12 @@ func _build_r24_forge_controls() -> void:
         tool_button.pressed.connect(Callable(self,"_r24_forge_action").bind("v3_field_tool",worker_picker,tools_picker,null))
         building_management_container.add_child(tool_button)
     if v3_adapter != null:
+        var grade_preview := OptionButton.new()
+        grade_preview.name = "IR05GradePreview"
+        for q in range(1,5):
+            grade_preview.add_item("Xem công thức phẩm %d"%q,q)
+        grade_preview.select(0)
+        building_management_container.add_child(grade_preview)
         var preview := Label.new()
         preview.name = "IR05NativeGearQuote"
         preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -7826,9 +7832,10 @@ func _build_r24_forge_controls() -> void:
                 return
             var template_id := str(recipe_picker.get_item_metadata(recipe_picker.selected))
             var actor_id := str(worker_picker.get_item_metadata(worker_picker.selected)) if worker_picker.selected >= 0 else ""
-            preview.text = _ir05_gear_quote_text(site,template_id,actor_id)
+            preview.text = _ir05_gear_quote_text(site,template_id,actor_id,grade_preview.get_selected_id())
         recipe_picker.item_selected.connect(refresh_quote)
         worker_picker.item_selected.connect(refresh_quote)
+        grade_preview.item_selected.connect(refresh_quote)
         refresh_quote.call(0)
     var forge_actions := [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn thường / V3 Q1" if v3_active else "Rèn phẩm 1–3"],["specialized","Rèn phẩm 3–5 (R4+) / V3 Q4" if v3_active else "Rèn phẩm 3–5"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 4–6 (R4+)" if v3_active else "Rèn phẩm 4–6"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]
     if v3_adapter != null:
@@ -8355,7 +8362,7 @@ func _r24_enhancement_exchange(kind: String, source_id: String, destination_id: 
 
 # Native read-only grade quote. Mirrors the existing admission selection
 # without consuming inputs, opening Q5/Q6 or claiming personal eligibility.
-func _ir05_gear_quote_text(site: BuildingState, template_id: String, actor_id: String) -> String:
+func _ir05_gear_quote_text(site: BuildingState, template_id: String, actor_id: String, selected_grade: int = 1) -> String:
     var adapter = load(BuildingSystem.V3_DATA_SCRIPT)
     if adapter == null or adapter.gear_row(template_id).is_empty():
         return "Chưa có công thức V3 cho khí phổ này."
@@ -8368,7 +8375,7 @@ func _ir05_gear_quote_text(site: BuildingState, template_id: String, actor_id: S
         lines.append("Chưa chọn thợ.")
     else:
         lines.append("%s · Nghề Lv%d · Cảnh giới %d"%[worker.display_name,WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING),R24EarnedGear.realm(worker)])
-    for grade in range(1,5):
+    for grade in [clampi(selected_grade,1,4)]:
         var plan: Dictionary = adapter.gear_admission(state,template_id,grade)
         if grade==1 and (plan.is_empty() or not wh.can_consume_v3_requirements(state,plan.get("inputs_v3",{}))):
             var alternate: Dictionary = adapter.gear_admission(state,template_id,1,true)
@@ -8385,8 +8392,8 @@ func _ir05_gear_quote_text(site: BuildingState, template_id: String, actor_id: S
             parts.append("%s %d/%d"%[ResourceRegistry.new().display_name(StringName(key)),wh.v3_available_quantity(state,StringName(key)),int(inputs[key])])
         var enough := wh.can_consume_v3_requirements(state,inputs)
         lines.append("Q%d · %s · %d phút danh định · Công trình Lv%d / Nghề Lv%d / Cảnh giới %d"%[grade,"đủ vật liệu" if enough else "thiếu hoặc giữ vật liệu",int(plan["cycle_minutes"]),int(plan["facility_level"]),int(plan["profession_min"]),int(plan["prep_realm"])])
-        lines.append("    "+" · ".join(parts))
-    lines.append("Q5–Q6 chưa mở theo tuyến V3. Còn phải kiểm tra thợ, khí phổ, công trả và chỗ làm khi nhận đơn.")
+        lines.append("Có / cần: "+" · ".join(parts))
+    lines.append("Chỉ xem công thức. Chọn lệnh rèn đúng phẩm bên dưới.")
     return "\n".join(lines)
 
 func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker: OptionButton, item_picker: OptionButton, enhancement_packs: int = 1, enhancement_protected: bool = false) -> void:
