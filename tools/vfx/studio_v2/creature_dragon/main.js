@@ -161,7 +161,7 @@ function setCameraSize(width, height) {
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
   const aspect = width / height;
-  const frustumHeight = CAST_MODE ? 15.0 : (aspect >= 1.7 ? 7.8 : 13.0);
+  const frustumHeight = CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;
@@ -514,6 +514,7 @@ function updateAnimation(time) {
 // Head leads; each following joint walks backward along the SAME spatial arc,
 // solving the chord length rather than stretching the skeleton or rotating a sprite.
 const CAST_LENGTH = 4.8;
+const CAST_STRANDS=20, CAST_STEPS=144;
 const castRig = { names: ['Head','Neck4','Neck3','Neck2','Neck1','Chest','Spine5','Spine4','Spine3','Spine2','Spine1','Hips','Tail1','Tail2','Tail3','Tail4','Tail5','Tail6','Tail7'], rest:new Map(), effects:[], last:null };
 const sat = x => Math.max(0,Math.min(1,x));
 function initCastRig() {
@@ -528,25 +529,31 @@ function initCastRig() {
   castRig.total=castRig.lengths.reduce((a,b)=>a+b,0);
   // One separate ground plate, additive filament stream and free-flight particle wake.
   const geom=new THREE.BufferGeometry();
-  const count=6*112*2;
+  const count=CAST_STRANDS*CAST_STEPS*2;
   geom.setAttribute('position',new THREE.BufferAttribute(new Float32Array(count*3),3).setUsage(THREE.DynamicDrawUsage));
   geom.setAttribute('aAlpha',new THREE.BufferAttribute(new Float32Array(count),1).setUsage(THREE.DynamicDrawUsage));
   geom.setAttribute('aEdge',new THREE.BufferAttribute(new Float32Array(count),1));
   const ind=[];
-  for(let j=0;j<6;j++)for(let i=0;i<112;i++){
-    const k=(j*112+i)*2; geom.attributes.aEdge.array[k]=-1;geom.attributes.aEdge.array[k+1]=1;
-    if(i<111)ind.push(k,k+1,k+2,k+1,k+3,k+2);
+  for(let j=0;j<CAST_STRANDS;j++)for(let i=0;i<CAST_STEPS;i++){
+    const k=(j*CAST_STEPS+i)*2; geom.attributes.aEdge.array[k]=-1;geom.attributes.aEdge.array[k+1]=1;
+    if(i<CAST_STEPS-1)ind.push(k,k+1,k+2,k+1,k+3,k+2);
   }
   geom.setIndex(ind);
-  const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha; attribute float aEdge; varying float vA; varying float vE; void main(){vA=aAlpha;vE=aEdge;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA; varying float vE; uniform float uEmissionPass; void main(){float core=pow(max(0.,1.-abs(vE)),2.);vec3 gold=mix(vec3(1.,.42,.06),vec3(1.,.91,.58),core);gl_FragColor=vec4(gold*(uEmissionPass>.5?1.4:1.),vA*core);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false});
+  const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha; attribute float aEdge; varying float vA; varying float vE; void main(){vA=aAlpha;vE=aEdge;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA; varying float vE; uniform float uEmissionPass; void main(){float core=pow(max(0.,1.-abs(vE)),1.8);vec3 gold=mix(vec3(1.,.30,.018),vec3(1.,.82,.39),core);gl_FragColor=vec4(gold*(uEmissionPass>.5?1.55:1.25),vA*core);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false});
   const mesh=new THREE.Mesh(geom,mat);mesh.frustumCulled=false;scene.add(mesh);castRig.stream={geom,mat};
-  const pg=new THREE.BufferGeometry(), N=480;
+  const pg=new THREE.BufferGeometry(), N=1700;
   for(const [name,size] of [['position',3],['aAlpha',1],['aSize',1]])pg.setAttribute(name,new THREE.BufferAttribute(new Float32Array(N*size),size).setUsage(THREE.DynamicDrawUsage));
-  const pm=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute float aSize;varying float vA;void main(){vA=aAlpha;gl_PointSize=aSize;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;uniform float uEmissionPass;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);float a=exp(-r*5.)*max(0.,1.-r);gl_FragColor=vec4(vec3(1.,.69,.24)*(uEmissionPass>.5?1.5:1.),vA*a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
+  const pm=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute float aSize;varying float vA;void main(){vA=aAlpha;gl_PointSize=aSize;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;uniform float uEmissionPass;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);float a=exp(-r*3.)*max(0.,1.-r);gl_FragColor=vec4(mix(vec3(1.,.42,.045),vec3(1.,.90,.55),exp(-r*9.))*(uEmissionPass>.5?1.7:1.15),vA*a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
   const pp=new THREE.Points(pg,pm);pp.frustumCulled=false;scene.add(pp);castRig.sparks={geom:pg,mat:pm,N};
-  const groundMat=new THREE.ShaderMaterial({uniforms:{uAge:{value:0},uStrength:{value:0},uEmissionPass:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform float uAge;uniform float uStrength;uniform float uEmissionPass;void main(){vec2 p=(vUv-.5)*2.;float r=length(p);float theta=atan(p.y,p.x);float ring=exp(-pow((r-(.12+.74*uAge))/.027,2.));float pool=exp(-r*r*5.);float arcs=.35+.65*pow(.5+.5*sin(theta*13.+uAge*4.),3.);float a=(.38*ring*arcs+.16*pool)*uStrength*max(0.,1.-r);gl_FragColor=vec4(vec3(1.,.59,.16),a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,side:THREE.DoubleSide});
+  const groundMat=new THREE.ShaderMaterial({uniforms:{uAge:{value:0},uStrength:{value:0},uEmissionPass:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform float uAge;uniform float uStrength;uniform float uEmissionPass;void main(){vec2 p=(vUv-.5)*2.;float r=length(p);float theta=atan(p.y,p.x);float ring=exp(-pow((r-(.12+.74*uAge))/.027,2.));float pool=exp(-r*r*5.);float arcs=.35+.65*pow(.5+.5*sin(theta*13.+uAge*4.),3.);float flame=exp(-pow((r-(.26+.38*uAge))/.15,2.))*(.4+.6*pow(.5+.5*sin(theta*17.+uAge*9.+r*24.),3.));float a=(.68*ring*arcs+.43*pool+.32*flame)*uStrength*max(0.,1.-r);gl_FragColor=vec4(vec3(1.,.58,.12)*(uEmissionPass>.5?1.7:1.1),a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,side:THREE.DoubleSide});
   for(let i=0;i<2;i++){const mat2=groundMat.clone(),plate=new THREE.Mesh(new THREE.PlaneGeometry(i?6.5:5.2,i?6.5:5.2),mat2);plate.rotation.x=-Math.PI/2;scene.add(plate);castRig.effects.push({mesh:plate,mat:mat2});}
-  castRig.passMats=[mat,pm,...castRig.effects.map(e=>e.mat)];
+  const haloMat=new THREE.ShaderMaterial({uniforms:{uStrength:{value:0},uTime:{value:0},uEmissionPass:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform float uStrength;uniform float uTime;uniform float uEmissionPass;void main(){vec2 p=(vUv-.5)*2.;float r=dot(p,p);float wisps=.62+.38*sin(p.x*14.+p.y*5.-uTime*5.+sin(p.y*13.)*1.5);float a=exp(-r*4.)*max(0.,1.-r)*wisps*uStrength;gl_FragColor=vec4(vec3(1.,.43,.07)*(uEmissionPass>.5?1.55:1.),a);}',transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide});
+  castRig.halos=[];
+  for(let i=0;i<4;i++){const hm=haloMat.clone(),mesh=new THREE.Mesh(new THREE.PlaneGeometry(i===0?4.8:3.0,i===0?6.0:3.6),hm);mesh.frustumCulled=false;scene.add(mesh);castRig.halos.push({mesh,mat:hm});}
+  castRig.passMats=[mat,pm,...castRig.effects.map(e=>e.mat),...castRig.halos.map(e=>e.mat)];
+  // New effect layers use additive radiance with independently accumulated coverage.
+  // This avoids losing bright thin lines when exporting transparent PNGs.
+  for(const fx of castRig.passMats){fx.blending=THREE.CustomBlending;fx.blendEquation=THREE.AddEquation;fx.blendSrc=THREE.SrcAlphaFactor;fx.blendDst=THREE.OneFactor;fx.blendEquationAlpha=THREE.AddEquation;fx.blendSrcAlpha=THREE.OneFactor;fx.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;}
 }
 function castCurve(angle) {
   const a=THREE.MathUtils.degToRad(angle),d=new THREE.Vector3(Math.sin(a),0,Math.cos(a)),l=new THREE.Vector3(d.z,0,-d.x);
@@ -571,9 +578,9 @@ function applySkillCast(time,angle) {
   // A fast release after the gathering/arch; authored visual timing, no game damage events.
   const start=castRig.total+0.65;
   const headDistance=time<.65?THREE.MathUtils.lerp(start,start+1.0,smoothstep(0,.65,time)):
-    time<1.8?THREE.MathUtils.lerp(start+1.0,len*.70,smoothstep(.65,1.8,time)):
-    time<2.65?THREE.MathUtils.lerp(len*.70,len*.91,smoothstep(1.8,2.65,time)):
-    THREE.MathUtils.lerp(len*.91,len*.998,smoothstep(2.65,4.2,time));
+    time<1.65?THREE.MathUtils.lerp(start+1.0,len*.70,smoothstep(.65,1.65,time)):
+    time<2.20?THREE.MathUtils.lerp(len*.70,len*.91,smoothstep(1.65,2.20,time)):
+    THREE.MathUtils.lerp(len*.91,len*.998,smoothstep(2.20,3.9,time));
   const names=castRig.names,P=[pAt(headDistance)],dist=[headDistance];
   // Solve actual world chord lengths along the arc (not approximate spline parameter offsets).
   for(let i=1;i<names.length;i++){
@@ -610,30 +617,39 @@ function applySkillCast(time,angle) {
   scene.updateMatrixWorld(true);
   // Long-lived stream follows the actual curve, NOT copies of the creature.
   const sg=castRig.stream.geom, pos=sg.attributes.position.array, al=sg.attributes.aAlpha.array;
-  for(let j=0;j<6;j++)for(let i=0;i<112;i++){
-    const u=i/111,arc=headDistance-u*(castRig.total+3.0),v=pAt(arc),f=curve.getTangentAt(sat(arc/len));
+  for(let j=0;j<CAST_STRANDS;j++)for(let i=0;i<CAST_STEPS;i++){
+    const u=i/(CAST_STEPS-1),arc=headDistance-u*(castRig.total+4.2),v=pAt(arc),f=curve.getTangentAt(sat(arc/len));
     const side=l.clone().addScaledVector(f,-l.dot(f)).normalize(),up=f.clone().cross(side).normalize();
-    const phase=arc*2.2-time*4.6+j*1.047;
-    const rad=.22+.35*Math.sin(Math.PI*u)+.04*j;
+    const phase=arc*(1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
+    const rad=.16+(.24+.055*j)*Math.sin(Math.PI*u)+.028*j;
     v.addScaledVector(side,Math.cos(phase)*rad).addScaledVector(up,Math.sin(phase)*rad);
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
-    const width=(j%3===0?.054:.022)*(0.4+.6*taper);
-    const alpha=surge*taper*(.48+.30*Math.sin(phase*.55+2.0)**2)*(j%3===0?1:.70);
-    for(let k=0;k<2;k++){let n=(j*112+i)*2+k;const p=v.clone().addScaledVector(side,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
+    const wide=j===0||j===1;
+    const width=(wide?.20:j%3===0?.075:.035)*(0.35+.65*taper);
+    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(wide?.24:j%3===0?.9:.68);
+    // Free-flight energy stream is view-facing around its actual world-space spline, never a sprite of the dragon.
+    const cross=f.clone().cross(camera.position.clone().sub(v).normalize()).normalize();
+    for(let k=0;k<2;k++){let n=(j*CAST_STEPS+i)*2+k;const p=v.clone().addScaledVector(cross,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
   }
   sg.attributes.position.needsUpdate=true;sg.attributes.aAlpha.needsUpdate=true;
   const {geom:pg,N}=castRig.sparks,pp=pg.attributes.position.array,pa=pg.attributes.aAlpha.array,ps=pg.attributes.aSize.array;
   for(let i=0;i<N;i++){
     const seed=(i*.61803398875)%1,seed2=(i*.41421356237)%1,age=(time*(.65+seed2*.4)+seed)%1;
-    const u=(i%120)/119,arc=headDistance-u*(castRig.total+2.4)-age*1.0;
+    const u=(i%211)/210,arc=headDistance-u*(castRig.total+4.2)-age*1.4;
     const v=pAt(arc),phase=seed*41+age*2.2;
-    v.addScaledVector(l,Math.cos(phase)*(.25+age*.78)).add(new THREE.Vector3(0,Math.sin(phase)*(.12+age*.52)-age*.22,0));
-    pp.set([v.x,v.y,v.z],i*3);pa[i]=surge*Math.pow(1-age,1.8)*(.20+.58*seed2);ps[i]=1.5+seed*3.1;
+    v.addScaledVector(l,Math.cos(phase)*(.35+age*1.26)).add(new THREE.Vector3(0,Math.sin(phase)*(.22+age*.94)-age*.36,0));
+    pp.set([v.x,v.y,v.z],i*3);pa[i]=(arc<0?0:1)*surge*Math.pow(1-age,1.45)*(.32+.62*seed2);ps[i]=1.3+seed*4.7;
   }
   for(const k of ['position','aAlpha','aSize'])pg.attributes[k].needsUpdate=true;
   const charge=castRig.effects[0],impact=castRig.effects[1];
-  charge.mesh.position.copy(at(0,0,.03));charge.mat.uniforms.uAge.value=sat(time/.95);charge.mat.uniforms.uStrength.value=smoothstep(0,.22,time)*(1-smoothstep(.65,1.35,time));
-  impact.mesh.position.copy(at(0,7.45,.04));impact.mat.uniforms.uAge.value=sat((time-2.22)/1.15);impact.mat.uniforms.uStrength.value=smoothstep(2.22,2.58,time)*(1-smoothstep(2.86,4.2,time));
+  charge.mesh.position.copy(at(0,0,.03));charge.mat.uniforms.uAge.value=sat(time/.95);charge.mat.uniforms.uStrength.value=smoothstep(0,.18,time)*(1-smoothstep(1.15,2.1,time));
+  impact.mesh.position.copy(at(0,7.45,.04));impact.mat.uniforms.uAge.value=sat((time-1.96)/1.15);impact.mat.uniforms.uStrength.value=smoothstep(1.96,2.17,time)*(1-smoothstep(2.64,4.35,time));
+  for(let i=0;i<castRig.halos.length;i++){
+    const h=castRig.halos[i];
+    h.mesh.position.copy(i===0?at(0,0,1.4):i===3?at(0,7.45,.55):pAt(headDistance-(i-1)*castRig.total*.52));
+    h.mesh.quaternion.copy(camera.quaternion);h.mat.uniforms.uTime.value=time;
+    h.mat.uniforms.uStrength.value=i===0?.48*smoothstep(0,.22,time)*(1-smoothstep(1.25,2.35,time)):i===3?.65*smoothstep(1.96,2.16,time)*(1-smoothstep(2.25,3.25,time)):.20*surge;
+  }
   const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
   castRig.last={time,head:P[0].toArray(),tail:P[P.length-1].toArray(),joints:P.map(p=>p.toArray()),maxSegmentError:maxError,life,headDistance};
   if(maxError>.002)throw Error('Cast segment length error '+maxError);

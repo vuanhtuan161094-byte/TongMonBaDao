@@ -94,7 +94,7 @@ try {
     // Review movie is a composite of the freshly rendered skill RGBA on a neutral
     // game-scale plate. No old movie, no reference pixels and no fake creature trails.
     execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','color=c=0x26352f:s=1280x720:r=24:d=4.834','-framerate','24','-i',path.join(raw,'%04d.png'),'-filter_complex','[0:v][1:v]overlay=shortest=1,format=yuv420p','-c:v','libx264','-preset','fast','-crf','18','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
-    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged'},direction:135,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:58,width:1280,height:720},timeline,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
+    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:'R2 gold energy composition'},direction:135,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:58,width:1280,height:720},timeline,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
     if(consoleErrors.length||pageErrors.length||timeline.some(x=>!x||x.maxSegmentError>.002))throw Error('Skill cast diagnostics failed');
     await fs.writeFile(path.join(out,'skill-cast-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
     await fs.rm(movie,{recursive:true,force:true});

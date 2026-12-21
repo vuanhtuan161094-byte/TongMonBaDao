@@ -67,3 +67,6 @@ R5 directional-only repair: exact CI 50753570297 at 216b09a9 produced 180 cinema
 
 ## Giáng Long — cast motion (R5 master preserved)
 Owner rejected the old horizontal Fly and video overlays. `?skillcast=1` selects an independent offline cast, driven by exact-length head-to-tail arc solving of 19 central bones with preserved source limb/jaw secondary motion. Summon/coil, ascending arch, fast downward release, filament wake, sparks, and ground charge/impact are actual Three.js scene elements. `npm run capture -- --skill-cast --out /tmp/giang-long` exports a single 135° transparent 24fps RGBA sequence, 12fps emission, actual 1280x720 review MP4, and joint diagnostics. No 8-way rollout until motion visual review. The locked R5 model/material path is untouched. No game skill ID, damage, native approval or engine change is implied.
+
+## Cast R2 energy composition
+Exact first cast CI 50781403127 shows genuine curled / ascending / descending bone motion; owner reference still has much richer gold energy and larger visual footprint. R2 keeps the immutable R5 shader and model, improves ONLY the separate cast scene: fixed 12.5 frustum, 20 world-stream filaments, 1700 particles, independent alpha coverage, soft caster/head/body/impact halo layers and faster release. No extra directions. Pending visual comparison.
