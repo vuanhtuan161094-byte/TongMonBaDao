@@ -70,3 +70,6 @@ Owner rejected the old horizontal Fly and video overlays. `?skillcast=1` selects
 
 ## Cast R2 energy composition
 Exact first cast CI 50781403127 shows genuine curled / ascending / descending bone motion; owner reference still has much richer gold energy and larger visual footprint. R2 keeps the immutable R5 shader and model, improves ONLY the separate cast scene: fixed 12.5 frustum, 20 world-stream filaments, 1700 particles, independent alpha coverage, soft caster/head/body/impact halo layers and faster release. No extra directions. Pending visual comparison.
+
+## R3 Hàng Long Thập Bát Chưởng — contact craft
+`?multicast=1` / `npm run capture -- --multi-cast --out /tmp/hl18` authors 18 real independent skeleton instances with shared immutable GLB geometry, three staggered waves of six; different headings, curvature, heights and size. Each dragon's head reaches its own contact point at local 2.20; flash, expanding pressure ring, temporary decorative fracture, dust, ballistic gold streaks and chips are timed to that contact, not game damage. Preserve R5 material and original single-cast branch. Reduced secondary geometry per dragon avoids redundant 18× R2 particles and spring-like ribbons. One full 1280×720 candidate batch with RGBA/emission and source; no eight-direction repeat or native approval.

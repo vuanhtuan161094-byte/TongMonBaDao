@@ -169,11 +169,14 @@ jobs:
         env:
           AUDITION: ${{ contains(github.event.head_commit.message, 'ethereal alpha audition') }}
           SKILL_CAST: ${{ contains(github.event.head_commit.message, 'dragon skill cast motion') }}
+          MULTI_CAST: ${{ contains(github.event.head_commit.message, 'eighteen dragon contact') }}
           REUSE_R5: ${{ contains(github.event.head_commit.message, 'r5 directional framing repair') }}
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |
           set -euo pipefail
-          if [[ "$SKILL_CAST" == "true" ]]; then
+          if [[ "$MULTI_CAST" == "true" ]]; then
+            npm run capture -- --out "$GITHUB_WORKSPACE/creature-output" --multi-cast
+          elif [[ "$SKILL_CAST" == "true" ]]; then
             npm run capture -- --out "$GITHUB_WORKSPACE/creature-output" --skill-cast
           elif [[ "$AUDITION" == "true" ]]; then
             npm run capture -- --out "$GITHUB_WORKSPACE/creature-output" --alpha-audition
@@ -184,7 +187,7 @@ jobs:
           fi
 
       - name: Build contact sheets and validate actual output
-        if: ${{ !contains(github.event.head_commit.message, 'ethereal alpha audition') && !contains(github.event.head_commit.message, 'dragon skill cast motion') }}
+        if: ${{ !contains(github.event.head_commit.message, 'ethereal alpha audition') && !contains(github.event.head_commit.message, 'dragon skill cast motion') && !contains(github.event.head_commit.message, 'eighteen dragon contact') }}
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |
           set -euo pipefail

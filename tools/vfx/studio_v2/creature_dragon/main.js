@@ -1,10 +1,15 @@
 import * as THREE from 'three';
+import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const DURATION = 6.0;
 const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
-const CAST_MODE = new URLSearchParams(location.search).has('skillcast');
+const MULTI = new URLSearchParams(location.search).has('multicast');
+const CAST_MODE = MULTI || new URLSearchParams(location.search).has('skillcast');
+const MULTI_DURATION = 6.65;
+let activeActor=null, activePass=0;
+const actors=[];
 const canvas = document.querySelector('#stage');
 const statusEl = document.querySelector('#status');
 const clipSelect = document.querySelector('#clip-select');
@@ -132,8 +137,8 @@ postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMaterial));
 
 let spiritAlpha = 0.14;
 window.__SET_SPIRIT_ALPHA__ = (alpha) => { if (![0.08, 0.14, 0.20].includes(alpha)) throw Error('Unknown audition alpha'); spiritAlpha = alpha; };
-const spectralUniforms = [];
-const ribbonSystems = [];
+let spectralUniforms = [];
+let ribbonSystems = [];
 let particleSystem = null;
 let modelRoot = null;
 let modelScene = null;
@@ -161,7 +166,7 @@ function setCameraSize(width, height) {
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
   const aspect = width / height;
-  const frustumHeight = CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
+  const frustumHeight = MULTI ? 17.2 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;
@@ -177,12 +182,13 @@ function makeSpectralMaterial(source) {
   material.depthWrite = false;
   material.side = THREE.FrontSide;
   material.alphaTest = 0;
+  const ownUniforms=spectralUniforms, ownActor=activeActor;
   material.onBeforeCompile = (shader) => {
-    shader.uniforms.uSpectralTime = { value: 0 };
+    shader.uniforms.uSpectralTime = { value: ownActor?.time ?? 0 };
     shader.uniforms.uSpiritAlpha = { value: spiritAlpha };
-    shader.uniforms.uSpiritLife = { value: 1 };
-    shader.uniforms.uEmissionPass = { value: 0 };
-    spectralUniforms.push(shader.uniforms);
+    shader.uniforms.uSpiritLife = { value: ownActor?.life ?? 1 };
+    shader.uniforms.uEmissionPass = { value: activePass };
+    ownUniforms.push(shader.uniforms);
     shader.vertexShader = shader.vertexShader.replace(
       '#include <common>', '#include <common>\nvarying vec3 vSpiritRest;'
     ).replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpiritRest = position;');
@@ -514,8 +520,8 @@ function updateAnimation(time) {
 // Head leads; each following joint walks backward along the SAME spatial arc,
 // solving the chord length rather than stretching the skeleton or rotating a sprite.
 const CAST_LENGTH = 4.8;
-const CAST_STRANDS=20, CAST_STEPS=144;
-const castRig = { names: ['Head','Neck4','Neck3','Neck2','Neck1','Chest','Spine5','Spine4','Spine3','Spine2','Spine1','Hips','Tail1','Tail2','Tail3','Tail4','Tail5','Tail6','Tail7'], rest:new Map(), effects:[], last:null };
+const CAST_STRANDS=MULTI?8:20, CAST_STEPS=MULTI?88:144;
+let castRig = { names: ['Head','Neck4','Neck3','Neck2','Neck1','Chest','Spine5','Spine4','Spine3','Spine2','Spine1','Hips','Tail1','Tail2','Tail3','Tail4','Tail5','Tail6','Tail7'], rest:new Map(), effects:[], last:null };
 const sat = x => Math.max(0,Math.min(1,x));
 function initCastRig() {
   for (const [name,bone] of boneMap) castRig.rest.set(name,{position:bone.position.clone(),rotation:bone.quaternion.clone(),scale:bone.scale.clone()});
@@ -541,7 +547,7 @@ function initCastRig() {
   geom.setIndex(ind);
   const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha; attribute float aEdge; varying float vA; varying float vE; void main(){vA=aAlpha;vE=aEdge;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA; varying float vE; uniform float uEmissionPass; void main(){float core=pow(max(0.,1.-abs(vE)),1.8);vec3 gold=mix(vec3(1.,.30,.018),vec3(1.,.82,.39),core);gl_FragColor=vec4(gold*(uEmissionPass>.5?1.55:1.25),vA*core);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false});
   const mesh=new THREE.Mesh(geom,mat);mesh.frustumCulled=false;scene.add(mesh);castRig.stream={geom,mat};
-  const pg=new THREE.BufferGeometry(), N=1700;
+  const pg=new THREE.BufferGeometry(), N=MULTI?260:1700;
   for(const [name,size] of [['position',3],['aAlpha',1],['aSize',1]])pg.setAttribute(name,new THREE.BufferAttribute(new Float32Array(N*size),size).setUsage(THREE.DynamicDrawUsage));
   const pm=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute float aSize;varying float vA;void main(){vA=aAlpha;gl_PointSize=aSize;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;uniform float uEmissionPass;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);float a=exp(-r*3.)*max(0.,1.-r);gl_FragColor=vec4(mix(vec3(1.,.42,.045),vec3(1.,.90,.55),exp(-r*9.))*(uEmissionPass>.5?1.7:1.15),vA*a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
   const pp=new THREE.Points(pg,pm);pp.frustumCulled=false;scene.add(pp);castRig.sparks={geom:pg,mat:pm,N};
@@ -560,9 +566,20 @@ function castCurve(angle) {
   // Prehistory winds around the caster. The head then climbs into a tall arch,
   // turns downward and strikes the forward target. The camera never orbits.
   const knots=[[-.8,-3.0,.22],[-2.35,-2.0,.35],[-2.30,-.15,.65],[-.7,1.0,.85],[1.2,.55,1.1],[1.95,-1.0,1.35],[.85,-2.2,1.65],[-1.0,-1.85,2.0],[-1.75,-.25,2.9],[-.9,1.9,4.9],[.35,3.85,5.8],[.8,5.7,4.25],[.15,7.45,.85],[.25,8.2,.5],[.9,9.05,1.4],[.8,10.5,1.1]];
-  const pts=knots.map(([x,z,y])=>l.clone().multiplyScalar(x).addScaledVector(d,z-2.9).add(new THREE.Vector3(0,y-1.9,0)));
+  let origin=new THREE.Vector3(0,-1.9,0).addScaledVector(d,-2.9);
+  if(MULTI && activeActor){
+    const a=activeActor,base=THREE.MathUtils.degToRad(a.baseAngle);
+    origin=new THREE.Vector3(0,-1.9,0).addScaledVector(new THREE.Vector3(Math.sin(base),0,Math.cos(base)),-2.9);
+    for(let i=0;i<knots.length;i++){
+      const k=knots[i],q=Math.max(0,(i-7)/8);
+      k[0]=k[0]*a.mirror+Math.sin(i*.8+a.id*.7)*q*a.swerve;
+      k[2]=k[2]*(i<8?1:a.height);
+      if(i>=12)k[2]=knots[i][2]/a.height;
+    }
+  }
+  const pts=knots.map(([x,z,y])=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0)));
   const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');curve.arcLengthDivisions=1100;curve.updateArcLengths();
-  return {curve,d,l,at:(x,z,y)=>l.clone().multiplyScalar(x).addScaledVector(d,z-2.9).add(new THREE.Vector3(0,y-1.9,0))};
+  return {curve,d,l,contact:pts[12].clone(),hitDistance:curve.getLengths(1100)[880],at:(x,z,y)=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0))};
 }
 function castFrame(forward,sideRef) {
   const f=forward.clone().normalize();
@@ -573,14 +590,15 @@ function castFrame(forward,sideRef) {
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(side,up,f));
 }
 function applySkillCast(time,angle) {
-  const {curve,d,l,at}=castCurve(angle),len=curve.getLength();
+  const {curve,d,l,at,contact,hitDistance}=castCurve(angle),len=curve.getLength();
   const pAt=s=>curve.getPointAt(sat(s/len));
   // A fast release after the gathering/arch; authored visual timing, no game damage events.
   const start=castRig.total+0.65;
-  const headDistance=time<.65?THREE.MathUtils.lerp(start,start+1.0,smoothstep(0,.65,time)):
+  let headDistance=time<.65?THREE.MathUtils.lerp(start,start+1.0,smoothstep(0,.65,time)):
     time<1.65?THREE.MathUtils.lerp(start+1.0,len*.70,smoothstep(.65,1.65,time)):
     time<2.20?THREE.MathUtils.lerp(len*.70,len*.91,smoothstep(1.65,2.20,time)):
     THREE.MathUtils.lerp(len*.91,len*.998,smoothstep(2.20,3.9,time));
+  if(MULTI) headDistance=time<.65?THREE.MathUtils.lerp(start,start+1,smoothstep(0,.65,time)):time<1.65?THREE.MathUtils.lerp(start+1,hitDistance-3.0,smoothstep(.65,1.65,time)):time<2.20?THREE.MathUtils.lerp(hitDistance-3.0,hitDistance,smoothstep(1.65,2.20,time)):THREE.MathUtils.lerp(hitDistance,len*.998,smoothstep(2.20,3.9,time));
   const names=castRig.names,P=[pAt(headDistance)],dist=[headDistance];
   // Solve actual world chord lengths along the arc (not approximate spline parameter offsets).
   for(let i=1;i<names.length;i++){
@@ -614,14 +632,14 @@ function applySkillCast(time,angle) {
   }
   const life=smoothstep(.03,.64,time)*(1-smoothstep(3.35,4.65,time));
   const surge=smoothstep(.35,1.15,time)*(1-smoothstep(3.35,4.8,time));
-  scene.updateMatrixWorld(true);
+  if(MULTI)modelRoot.updateMatrixWorld(true);else scene.updateMatrixWorld(true);
   // Long-lived stream follows the actual curve, NOT copies of the creature.
   const sg=castRig.stream.geom, pos=sg.attributes.position.array, al=sg.attributes.aAlpha.array;
   for(let j=0;j<CAST_STRANDS;j++)for(let i=0;i<CAST_STEPS;i++){
     const u=i/(CAST_STEPS-1),arc=headDistance-u*(castRig.total+4.2),v=pAt(arc),f=curve.getTangentAt(sat(arc/len));
     const side=l.clone().addScaledVector(f,-l.dot(f)).normalize(),up=f.clone().cross(side).normalize();
-    const phase=arc*(1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
-    const rad=.16+(.24+.055*j)*Math.sin(Math.PI*u)+.028*j;
+    const phase=arc*(MULTI?.63:1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
+    const rad=MULTI?(.12+.25*Math.sin(Math.PI*u)+.018*j):(.16+(.24+.055*j)*Math.sin(Math.PI*u)+.028*j);
     v.addScaledVector(side,Math.cos(phase)*rad).addScaledVector(up,Math.sin(phase)*rad);
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
     const wide=j===0||j===1;
@@ -650,6 +668,16 @@ function applySkillCast(time,angle) {
     h.mesh.quaternion.copy(camera.quaternion);h.mat.uniforms.uTime.value=time;
     h.mat.uniforms.uStrength.value=i===0?.48*smoothstep(0,.22,time)*(1-smoothstep(1.25,2.35,time)):i===3?.65*smoothstep(1.96,2.16,time)*(1-smoothstep(2.25,3.25,time)):.20*surge;
   }
+  if(MULTI && activeActor){
+    const hit=contact.clone();hit.y=-1.84;
+    impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=.72*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
+    impact.mat.uniforms.uAge.value=sat((time-2.20)/1.45);
+    charge.mat.uniforms.uStrength.value*=activeActor.id%6===0?1:0.12;
+    castRig.halos[0].mat.uniforms.uStrength.value*=.27;
+    castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
+    castRig.halos[3].mat.uniforms.uStrength.value=.72*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
+    updateContactFX(activeActor,hit,d,time-2.20);
+  }
   const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
   castRig.last={time,head:P[0].toArray(),tail:P[P.length-1].toArray(),joints:P.map(p=>p.toArray()),maxSegmentError:maxError,life,headDistance};
   if(maxError>.002)throw Error('Cast segment length error '+maxError);
@@ -657,7 +685,75 @@ function applySkillCast(time,angle) {
 }
 window.__SKILL_CAST_DIAGNOSTICS__=()=>castRig.last;
 
+
+/* Independent collision VFX: exact head-contact clock, ballistic embers,
+   white-gold flash, pressure crescent, dust and decorative ground fracture. */
+function contactFX() {
+  const fx={};
+  function plate(fragment,ground,size,blend) {
+    const mat=new THREE.ShaderMaterial({uniforms:{uAge:{value:-1},uEmissionPass:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:fragment,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:blend,toneMapped:false});
+    if(blend===THREE.AdditiveBlending){mat.blending=THREE.CustomBlending;mat.blendSrc=THREE.SrcAlphaFactor;mat.blendDst=THREE.OneFactor;mat.blendSrcAlpha=THREE.OneFactor;mat.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;}
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size,size),mat);mesh.frustumCulled=false;
+    if(ground)mesh.rotation.x=-Math.PI/2;scene.add(mesh);return {mat,mesh};
+  }
+  const pre='varying vec2 vUv;uniform float uAge;uniform float uEmissionPass;void main(){float t=uAge;vec2 p=vUv*2.-1.;float r=length(p);float a=atan(p.y,p.x);if(t<0.||r>1.)discard;';
+  fx.flash=plate(pre+'float pulse=exp(-t*15.);float rays=pow(abs(cos(a*9.+r*2.)),28.)*exp(-r*3.);float b=exp(-r*r*18.);float alpha=(b*.94+rays*.63)*pulse;gl_FragColor=vec4(mix(vec3(1.,.37,.035),vec3(1.,.96,.76),b),alpha);}',false,5.0,THREE.AdditiveBlending);
+  fx.shock=plate(pre+'float k=clamp(t/1.1,0.,1.);float h=exp(-pow((r-(.08+.87*k))/.028,2.));float br=.45+.55*pow(abs(sin(a*7.+r*14.)),2.);gl_FragColor=vec4(1.,.61,.17,h*br*(1.-k)*.95);}',true,7.2,THREE.AdditiveBlending);
+  fx.crack=plate(pre+'float f=abs(sin(a*5.+sin(r*19.+a*3.)*.24+sin(r*35.)*.14));float line=exp(-f*95.);float mask=smoothstep(0.,.13,r)*(1.-smoothstep(.66,.94,r));float life=exp(-max(0.,t-.15)*2.1);gl_FragColor=vec4(1.,.38,.035,line*mask*life*.78);}',true,4.6,THREE.AdditiveBlending);
+  fx.dust=plate(pre+'if(uEmissionPass>.5)discard;float k=clamp(t/1.9,0.,1.);float n=.5+.5*sin(p.x*17.+sin(p.y*19.+t*3.)*2.+a*5.);float f=exp(-pow((r-(.10+.64*k))/.24,2.))*(1.-r)*(.35+.65*n);gl_FragColor=vec4(.34,.27,.18,f*sin(k*3.14159)*.43);}',true,8.5,THREE.NormalBlending);
+  const N=112,g=new THREE.BufferGeometry(),count=N*6;
+  for(const [k,n] of [['position',3],['aAlpha',1],['aColor',3]])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(count*n),n).setUsage(THREE.DynamicDrawUsage));
+  const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute vec3 aColor;varying float vA;varying vec3 vC;void main(){vA=aAlpha;vC=aColor;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;varying vec3 vC;uniform float uEmissionPass;void main(){gl_FragColor=vec4(vC,vA*(uEmissionPass>.5&&vC.r<.5?0.:1.));}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.NormalBlending,toneMapped:false});
+  const mesh=new THREE.Mesh(g,mat);mesh.frustumCulled=false;scene.add(mesh);fx.streak={g,mat,mesh,N};
+  fx.mats=[fx.flash.mat,fx.shock.mat,fx.crack.mat,fx.dust.mat,mat];return fx;
+}
+function updateContactFX(a,hit,dir,t){
+  const fx=a.fx;
+  for(const k of ['flash','shock','crack','dust']){
+    const o=fx[k];o.mesh.visible=t>=0&&t<2.1;o.mat.uniforms.uAge.value=t;
+    o.mesh.position.copy(hit);o.mesh.position.y+=k==='flash'?.35:k==='crack'?.014:.023;
+    if(k==='flash')o.mesh.quaternion.copy(camera.quaternion);
+  }
+  const {g,N,mesh}=fx.streak;mesh.visible=t>=0&&t<1.8;
+  if(!mesh.visible)return;
+  const pos=g.attributes.position.array,alpha=g.attributes.aAlpha.array,col=g.attributes.aColor.array;
+  for(let i=0;i<N;i++){
+    const rnd=(i*.61803398875+a.id*.173)%1,r2=(i*.41421356+a.id*.123)%1;
+    const theta=rnd*Math.PI*2, speed=1.4+5.1*r2,delay=rnd*.14,age=t-delay;
+    const chip=i>=92,life=chip?1.15: .38+.95*r2;
+    const vel=new THREE.Vector3(Math.cos(theta)*speed,1.2+4.5*rnd,Math.sin(theta)*speed).addScaledVector(dir,.8);
+    const p=hit.clone().addScaledVector(vel,Math.max(0,age));p.y+=.1-3.4*Math.max(0,age)**2;
+    const visible=age>=0&&age<life&&p.y>=hit.y;
+    const v=vel.clone().add(new THREE.Vector3(0,-6.8*age,0)).normalize();
+    const cross=v.clone().cross(camera.position.clone().sub(p).normalize()).normalize().multiplyScalar(chip?.045:.012+.023*r2);
+    const tip=p.clone(),tail=p.clone().addScaledVector(v,chip?-.085:-.12-.39*r2);
+    const pts=[tip.clone().add(cross),tip.clone().sub(cross),tail.clone().add(cross),tip.clone().sub(cross),tail.clone().sub(cross),tail.clone().add(cross)];
+    for(let j=0;j<6;j++){const k=i*6+j;pos.set(pts[j].toArray(),k*3);alpha[k]=visible?Math.pow(1-age/life,1.4)*(chip?.83:.98)*(j===2||j===4||j===5?.23:1):0;col.set(chip?[.33,.23,.13]:[1,.58+.36*r2,.13+.54*r2],k*3);}
+  }
+  for(const k of ['position','aAlpha','aColor'])g.attributes[k].needsUpdate=true;
+}
+function selectActor(a){
+  activeActor=a; modelRoot=a.root;modelScene=a.modelScene;boneMap=a.boneMap;chains=a.chains;mixer=a.mixer;actions=a.actions;clipsByName=a.clipsByName;
+  ribbonSystems=a.ribbons;particleSystem=a.particle;castRig=a.rig;spectralUniforms=a.uniforms;
+}
+function updateMulti(time,angle){
+  for(const a of actors){
+    const local=(time-a.start)*4.8/2.85,visible=local>=0&&local<4.8;
+    for(const o of a.objects)o.visible=visible;
+    if(!visible)continue;
+    selectActor(a);a.baseAngle=angle;
+    const pose=applySkillCast(local,angle+a.heading);a.time=local;a.life=pose.life;
+    for(const sys of ribbonSystems)updateRibbon(sys,local,pose.life);
+    updateParticles(local,pose.d,pose.life);
+    for(const u of spectralUniforms){u.uSpectralTime.value=local;u.uSpiritLife.value=pose.life;u.uSpiritAlpha.value=spiritAlpha;}
+  }
+  selectActor(actors[0]);
+}
+window.__MULTI_DIAGNOSTICS__=()=>({count:actors.length,visible:actors.filter(a=>a.root.visible).length,heads:actors.filter(a=>a.root.visible).map(a=>({id:a.id,heading:a.heading,start:a.start,...a.rig.last}))});
+
 function setPass(value) {
+  activePass=value;
+  if(MULTI){for(const a of actors){for(const u of a.uniforms)u.uEmissionPass.value=value;for(const r of a.ribbons)r.material.uniforms.uEmissionPass.value=value;a.particle.material.uniforms.uEmissionPass.value=value;for(const mat of [...a.rig.passMats,...a.fx.mats])mat.uniforms.uEmissionPass.value=value;}return;}
   if(CAST_MODE && castRig.passMats) for(const mat of castRig.passMats) mat.uniforms.uEmissionPass.value=value;
   for (const uniforms of spectralUniforms) {
     if (uniforms.uEmissionPass) uniforms.uEmissionPass.value = value;
@@ -672,6 +768,7 @@ function renderAt(time, angleDegrees, width, height, mode) {
   currentDirection = angleDegrees;
   const path = makePath(angleDegrees);
   pathCurve = path.curve;
+  if(MULTI){updateMulti(time,angleDegrees);}else{
   let castPose=null;
   if(CAST_MODE) castPose=applySkillCast(time,angleDegrees);
   else {
@@ -701,6 +798,7 @@ function renderAt(time, angleDegrees, width, height, mode) {
     if (uniforms.uSpiritLife) uniforms.uSpiritLife.value = castPose ? castPose.life : Math.max(0.07, smoothstep(0.0, 0.8, time) * (1 - smoothstep(4.75, 6.0, time)));
   }
 
+  }
   setPass(0);
   renderer.setRenderTarget(baseTarget);
   renderer.clear(true, true, true);
@@ -798,14 +896,16 @@ async function loadDragon() {
   const gltf = await new Promise((resolve, reject) => {
     loader.load('/source/eastern-dragon.glb', resolve, undefined, reject);
   });
-  modelScene = gltf.scene;
+  const template=MULTI?cloneSkeleton(gltf.scene):null;
+  const makeActor=(source)=>{
+  modelScene = source;
   const bounds = new THREE.Box3().setFromObject(modelScene);
   const center = bounds.getCenter(new THREE.Vector3());
   modelScene.position.sub(center);
   modelRoot = new THREE.Group();
   modelRoot.name = 'TMB Eastern Dragon — direction root';
   modelRoot.add(modelScene);
-  modelRoot.scale.setScalar(1.22);
+  modelRoot.scale.setScalar(MULTI?1.02+0.13*(activeActor.id%3)/2:1.22);
   scene.add(modelRoot);
 
   modelScene.traverse((object) => {
@@ -853,10 +953,27 @@ async function loadDragon() {
   }
   createParticles();
 
+
+  return requiredChains;
+  };
+  let requiredChains;
+  if(MULTI){
+    const names=castRig.names.slice();
+    for(let i=0;i<18;i++){
+      const before=new Set(scene.children),lane=i%6,wave=Math.floor(i/6);
+      const a={id:i,start:.04+wave*1.45+lane*.105,heading:[-59,-36,-13,13,36,59][lane]+[0,8,-8][wave],mirror:i%2?1:-1,height:.80+.22*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
+      activeActor=a;boneMap=new Map();chains={};actions={};spectralUniforms=[];ribbonSystems=[];particleSystem=null;castRig={names:names.slice(),rest:new Map(),effects:[],last:null};
+      requiredChains=makeActor(cloneSkeleton(template));modelRoot.updateMatrixWorld(true);initCastRig();a.fx=contactFX();
+      Object.assign(a,{root:modelRoot,modelScene,boneMap,chains,mixer,actions,clipsByName,ribbons:ribbonSystems,particle:particleSystem,rig:castRig,uniforms:spectralUniforms,objects:scene.children.filter(o=>!before.has(o))});
+      actors.push(a);
+    }
+    selectActor(actors[0]);
+  }else requiredChains=makeActor(gltf.scene);
+
   pathCurve = makePath(currentDirection).curve;
   modelRoot.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
-  if(CAST_MODE) initCastRig();
+  if(CAST_MODE&&!MULTI) initCastRig();
   setCameraSize(1280, 720);
   renderAt(0.08, currentDirection, 1280, 720, 'rgba');
 
@@ -897,7 +1014,7 @@ loadDragon().then(() => {
   if (!CAPTURE_MODE) {
     const start = performance.now();
     const tick = () => {
-      const time = ((performance.now() - start) / 1000) % (CAST_MODE ? CAST_LENGTH : DURATION);
+      const time = ((performance.now() - start) / 1000) % (MULTI ? MULTI_DURATION : CAST_MODE ? CAST_LENGTH : DURATION);
       renderAt(time, currentDirection, Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), 'rgba');
       requestAnimationFrame(tick);
     };
