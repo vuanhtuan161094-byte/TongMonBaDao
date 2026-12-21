@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SMD01 / SSC08 §18 range-active/passive audit:** all 29 individual five-field range/AI/activation matrix; F08 V3 1/3/5 actual corridor candidate, S rare7/9 concept vs exact historical R2; P12 one ranged E blade unchanged. Old rare trigger vs forced preview OPEN; unknown aim/leash and native max-active-range hold OPEN. Shared SK01–SK10 strengthened; phrase 'quy trình làm skill' routes to full current workflow. Local Range Review 29, 87 Chromium schematic draws, 3 cooldown/outside checks, no real native/Android/VFX. Await grouped creative review; no gameplay/Save/CI/main/other school.
+
 **Shared skill workflow SK01–SK10 (2026-12-21):** standardized in Skill Studio README and existing 12/18 form, AGENTS link. No other school activation or mechanics/values/Save/CI change. Golden Review 29 local standalone HTML combines prior 29 motion tracks and six event tracks, targeted P02/P04/P16/P28 preview corrections; 29 navigation and one realm check, session note test. P1 only; await grouped owner evaluation, preserve earlier authorities and native/art HOLD. No redundant CI.
 
 **SMD01 Final Creative Acceptance / SSC08 §17:** 29 individually reviewed, 5 corrections/simplification P02/P04/P12/P16/P28 and 24 retain. Creative review complete / recommended baseline only; 13 historical selected rights preserved pending grouped replacement; new values/typed/scheduler/learning/Save/native/P2–6 HOLD. Prior P1 evidence not rerun or newly animated. No gameplay/CI/main/other school; avoid wholesale creative churn.
