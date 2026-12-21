@@ -602,3 +602,48 @@ jobs:
           name: tcr01-derivative-review-${{ github.sha }}
           path: tcr-output/
           retention-days: 14
+
+  character-modular-rebuild:
+    if: ${{ contains(github.event.head_commit.message, 'mmr01 modular boot rebuild') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio
+            tools/vfx/studio_v2/creature_dragon
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+      - name: Recover exact TCR01 A and rebuild boot interfaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p mmr-output "$RUNNER_TEMP/mmr"
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17427072705/zip" -o "$RUNNER_TEMP/mmr/tcr.zip"
+          echo 'b533cf48af24850ec28465fef7b429ef111cdc5e99b059ea9494a6628a45611a  '"$RUNNER_TEMP/mmr/tcr.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/mmr/tcr.zip" A_moon_jade.glb > "$RUNNER_TEMP/mmr/A_moon_jade.glb"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-numpy
+          python3 tools/game-production/character-studio/bpcf01_mmr01_boot.py "$RUNNER_TEMP/mmr/A_moon_jade.glb" mmr-output
+      - name: Reuse existing Three.js capture stack and test actual nodes
+        working-directory: tools/vfx/studio_v2/creature_dragon
+        run: |
+          set -euo pipefail
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          cp "$GITHUB_WORKSPACE/tools/game-production/character-studio/bpcf01_threejs_probe.mjs" ./character_probe.mjs
+          node --check character_probe.mjs
+          node character_probe.mjs "$GITHUB_WORKSPACE/mmr-output" "$GITHUB_WORKSPACE/mmr-output" modular
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mmr01-boot-interface-${{ github.sha }}
+          path: mmr-output/
+          retention-days: 14
