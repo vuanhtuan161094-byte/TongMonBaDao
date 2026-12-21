@@ -11,3 +11,25 @@ Use the same production/Studio_R4.html and this V3 extension. Open project.studi
 
 ## AS48 V3 144 candidate — 2026-12-08
 Use the same R4 HTML and V3 review extension (insert before closing script tag as above). New profile `as48-v3-144-v1` is separate from old 1254/112 and legacy 192/168. Restore private TMB_AS48_V3_STUDIO144_PROJECT.zip from [canonical receipt](../../../docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md#as48-v3-studio-144-2026-12-08). Open project.studio.json with 144 exact embedded cels, or open seed.studio.json and select the original ZIP's atlas/front.png, right.png, back.png, left.png together in existing motion import. No arbitrary image batch substitution: SHA256/dimensions and unique source cells checked. Default Idle/Walk loop, other clips nonloop; edit timing and candidate sockets with existing tools. Export source archive and Godot candidate ZIP without activating gameplay. The original polished archive is included for preflight; run production_preflight.py on the extracted project folder. Full secure-context browser interaction gate still NOT RUN due administrator navigation policy, despite local archive and ledger PASS. No runtime resolution or production approval implied.
+
+
+## Character Art Foundation — 2026-12-21 (isolated redesign study, pending owner choice)
+
+Owner rejects HYG01 art style and asks to restart art production, learn modular character methods, and preserve the existing Studio. Do not reopen rejected F01/HCA face tuning or HYG01 semi-realistic animation. This study is not approval to redesign AS48/AS49 or the other 22 live originals, change Q06 runtime locks, or select a new global art style. Existing approved visual references and all prior source/manifest/weapon data stay immutable.
+
+### Studied implementation
+- JX2 character documentation: https://jx2.17173.com/content/2013-01-18/20130118111719820.shtml — head, upper/lower clothing and weapon equipment sections. Learn equipment composition, not legacy visual quality.
+- https://github.com/peakpoint-foto/jx-idle/blob/655c76e30c51ff3ab8dab8555746bc8e1880d9ca/js/doll.js — actual `dollDrawCore`, `dollSortOrder`, `dollAction`, `dollCell`: weapon-dependent action resolution, equipment layers, direction/frame depth ordering, per-sheet anchor offsets, phase synchronization. Do not inherit its action fallback as permission to invent missing animation.
+- https://github.com/Shilo/PixelDoll/blob/b45d34e7cd515061103964f2f396971429400e4e/docs/manifest-spec.md — per-item layer/pivot/depth, stable IDs, content-addressed editable cells and separate exported layer sheets. Learn modular asset contract only, not pixel-art styling or skeleton/AI service dependency.
+- https://unity.com/blog/design-recognizable-video-game-characters — silhouette and color blocks should survive target screen size; reduce unnecessary micro-detail.
+
+### First new visual audition
+Original ImageGen board (generation 4ed159ed-e8f3-490f-b22a-4dee2825c770, chat file file_00000000d30c82118ed1908f6ee2c896, SHA256 6e2af1e52b233122d1b4efc482a84cde2c3bc4b5132e74feb4368a1537872450, RGB 1774×887). Three proportion directions of one weaponless white/jade female sword cultivator: A compact painterly, B balanced stylized, C taller classic wuxia. Neutral background, not transparent production art; no independently authored layers or sockets. Comparative 144px/72px crop review is an offline diagnostic, not Godot runtime or a measured silhouette target. Original board and review live in chat, not Git binary. A/B/C art selection remains OPEN.
+
+### Production order after a direction is accepted
+1. One front/3-quarter full-body master without baked weapon; one approved identity, restrained readable shapes, no forced pixel-art and no photorealism. Check actual 60–75 logical px against the existing game world and approved identity.
+2. Author independent RGBA layer sources with hidden areas reconstructed where necessary, common registration canvas/root, actual editable project in existing R4. Separate hair/face/clothing changes only when frame-aligned assets really exist; never label a flattened concept as a modular sprite.
+3. One independent jian and a second compatible weapon variant, with asset grip and per-frame body grip, rotation, depth and hand mask; use V9.3 renderer for isolated proof. Different weapon families require separate appropriate poses. Existing 280px working cel/root [140,244] is a reference, not unreviewed runtime change.
+4. Author one attack clip with actual distinct frames only after visual master approval; test same body hashes across two weapon swaps and inspect occlusion and contact at native scale. Expand directions/actions only after real quality is accepted.
+
+No new Studio, no AI-to-3D, no runtime rig, no source stretching or procedural human art. No new CI or runtime changes in this study. No gameplay/Save/VFX changes, no main merge. Beauty acceptance remains visual, not technical PASS.
