@@ -7,7 +7,7 @@ const DURATION = 6.0;
 const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
 const MULTI = new URLSearchParams(location.search).has('multicast');
 const CAST_MODE = MULTI || new URLSearchParams(location.search).has('skillcast');
-const MULTI_DURATION = 8.5;
+const MULTI_DURATION = 8.25;
 let activeActor=null, activePass=0;
 const actors=[];
 const canvas = document.querySelector('#stage');
@@ -41,6 +41,10 @@ camera.position.set(
   Math.cos(CAMERA_AZIMUTH) * Math.cos(CAMERA_ELEVATION) * CAMERA_DISTANCE
 );
 camera.lookAt(0, 0, 0);
+if(MULTI){
+  const offset=new THREE.Vector3(2.85,1.31,0).applyQuaternion(camera.quaternion);
+  camera.position.add(offset);
+}
 camera.updateMatrixWorld(true);
 
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -122,7 +126,7 @@ const postMaterial = new THREE.ShaderMaterial({
       float bloomAlpha = max(e0.a, max(max(e1.a,e2.a), max(max(e3.a,e4.a), max(max(e5.a,e6.a), max(e7.a,e8.a)))));
       if (uMode > 0.5) {
         vec3 emission = e0.rgb / max(e0.a, 0.001);
-        if(uMultiFinish > .5) emission *= vec3(1.0,.83,.48);
+        if(uMultiFinish > .5) emission *= vec3(1.0,.89,.61);
         gl_FragColor = vec4(emission, e0.a);
       } else {
         float alpha = max(base.a, min(1.0, max(e0.a*0.82, bloomAlpha * 0.34)));
@@ -131,11 +135,12 @@ const postMaterial = new THREE.ShaderMaterial({
         if(uMultiFinish > .5) {
           // Preserve R5 spectral coverage; warm ONLY the multi-cast output, with
           // soft shoulder rather than an opaque white additive plate.
-          color = (base.rgb + e0.rgb * .28 + bloom * .16) / max(alpha,.001);
-          color *= vec3(1.,.83,.46);
+          color = (base.rgb + e0.rgb * .43 + bloom * .16) / max(alpha,.001);
+          float core = smoothstep(.20,.85,max(color.r,max(color.g,color.b)));
+          color *= mix(vec3(1.,.76,.39),vec3(1.,.94,.76),core);
           float peak = max(color.r,max(color.g,color.b));
-          color /= (1. + .32*max(0.,peak-1.));
-          alpha = max(base.a,min(1.,max(e0.a*.74,bloomAlpha*.22)));
+          color /= (1. + .48*max(0.,peak-1.));
+          alpha = max(base.a,min(1.,max(e0.a*.80,bloomAlpha*.22)));
         }
         gl_FragColor = vec4(color, alpha);
       }
@@ -179,7 +184,7 @@ function setCameraSize(width, height) {
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
   const aspect = width / height;
-  const frustumHeight = MULTI ? 17.2 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
+  const frustumHeight = MULTI ? 16.5 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;
@@ -362,7 +367,7 @@ function updateRibbon(system, time, envelope) {
     positions[(k + 1) * 3] = right.x; positions[(k + 1) * 3 + 1] = right.y; positions[(k + 1) * 3 + 2] = right.z;
 
     const flowEnvelope = 0.84 + 0.16 * (0.5 + 0.5 * travellingWave);
-    const alpha = taper * envelope * flowEnvelope * (system.name.includes('pearl') ? 0.90 : 0.42);
+    const alpha = taper * envelope * flowEnvelope * (system.name.includes('pearl') ? 0.90 : (MULTI ? 0.56 : 0.42));
     alphas[k] = alpha;
     alphas[k + 1] = alpha;
   }
@@ -533,7 +538,7 @@ function updateAnimation(time) {
 // Head leads; each following joint walks backward along the SAME spatial arc,
 // solving the chord length rather than stretching the skeleton or rotating a sprite.
 const CAST_LENGTH = 4.8;
-const CAST_STRANDS=MULTI?4:20, CAST_STEPS=MULTI?88:144;
+const CAST_STRANDS=MULTI?6:20, CAST_STEPS=MULTI?88:144;
 let castRig = { names: ['Head','Neck4','Neck3','Neck2','Neck1','Chest','Spine5','Spine4','Spine3','Spine2','Spine1','Hips','Tail1','Tail2','Tail3','Tail4','Tail5','Tail6','Tail7'], rest:new Map(), effects:[], last:null };
 const sat = x => Math.max(0,Math.min(1,x));
 function initCastRig() {
@@ -560,7 +565,7 @@ function initCastRig() {
   geom.setIndex(ind);
   const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha; attribute float aEdge; varying float vA; varying float vE; void main(){vA=aAlpha;vE=aEdge;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA; varying float vE; uniform float uEmissionPass; void main(){float core=pow(max(0.,1.-abs(vE)),1.8);vec3 gold=mix(vec3(1.,.30,.018),vec3(1.,.82,.39),core);gl_FragColor=vec4(gold*(uEmissionPass>.5?1.55:1.25),vA*core);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false});
   const mesh=new THREE.Mesh(geom,mat);mesh.frustumCulled=false;scene.add(mesh);castRig.stream={geom,mat};
-  const pg=new THREE.BufferGeometry(), N=MULTI?260:1700;
+  const pg=new THREE.BufferGeometry(), N=MULTI?360:1700;
   for(const [name,size] of [['position',3],['aAlpha',1],['aSize',1]])pg.setAttribute(name,new THREE.BufferAttribute(new Float32Array(N*size),size).setUsage(THREE.DynamicDrawUsage));
   const pm=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute float aSize;varying float vA;void main(){vA=aAlpha;gl_PointSize=aSize;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;uniform float uEmissionPass;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);float a=exp(-r*3.)*max(0.,1.-r);gl_FragColor=vec4(mix(vec3(1.,.42,.045),vec3(1.,.90,.55),exp(-r*9.))*(uEmissionPass>.5?1.7:1.15),vA*a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
   const pp=new THREE.Points(pg,pm);pp.frustumCulled=false;scene.add(pp);castRig.sparks={geom:pg,mat:pm,N};
@@ -683,13 +688,13 @@ function applySkillCast(time,angle) {
   for(let j=0;j<CAST_STRANDS;j++)for(let i=0;i<CAST_STEPS;i++){
     const u=i/(CAST_STEPS-1),arc=headDistance-u*(castRig.total+4.2),v=pAt(arc),f=curve.getTangentAt(sat(arc/len));
     const side=l.clone().addScaledVector(f,-l.dot(f)).normalize(),up=f.clone().cross(side).normalize();
-    const phase=arc*(MULTI?.26:1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
+    const phase=arc*(MULTI?.18+.028*j:1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
     const rad=MULTI?(.12+.25*Math.sin(Math.PI*u)+.018*j):(.16+(.24+.055*j)*Math.sin(Math.PI*u)+.028*j);
     v.addScaledVector(side,Math.cos(phase)*rad).addScaledVector(up,Math.sin(phase)*rad);
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
     const wide=j===0||j===1;
-    const width=(MULTI?(wide?.055:.022):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
-    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.20:.42):(wide?.24:j%3===0?.9:.68));
+    const width=(MULTI?(wide?.145:.034):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
+    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.12:.48):(wide?.24:j%3===0?.9:.68));
     // Free-flight energy stream is view-facing around its actual world-space spline, never a sprite of the dragon.
     const cross=f.clone().cross(camera.position.clone().sub(v).normalize()).normalize();
     for(let k=0;k<2;k++){let n=(j*CAST_STEPS+i)*2+k;const p=v.clone().addScaledVector(cross,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
@@ -719,8 +724,9 @@ function applySkillCast(time,angle) {
     impact.mat.uniforms.uAge.value=sat((time-2.20)/1.45);
     charge.mat.uniforms.uStrength.value*=activeActor.id%6===0?1:0.12;
     castRig.halos[0].mat.uniforms.uStrength.value*=.16;
-    castRig.halos[1].mat.uniforms.uStrength.value*=.40;
-    castRig.halos[2].mat.uniforms.uStrength.value*=.40;
+    castRig.halos[1].mesh.scale.set(.68,.68,.68);
+    castRig.halos[1].mat.uniforms.uStrength.value*=.80;
+    castRig.halos[2].mat.uniforms.uStrength.value*=.55;
     castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
     castRig.halos[3].mat.uniforms.uStrength.value=.30*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
     updateContactFX(activeActor,hit,d,time-2.20);
@@ -758,6 +764,8 @@ function updateContactFX(a,hit,dir,t){
   const fx=a.fx;
   for(const k of ['flash','shock','crack','dust']){
     const o=fx[k];o.mesh.visible=t>=0&&t<2.1;o.mat.uniforms.uAge.value=t;
+    const finale=MULTI&&a.id===17;
+    o.mesh.scale.setScalar(finale?(k==='flash'?1.25:k==='shock'?1.32:k==='dust'?1.15:1.05):1);
     o.mesh.position.copy(hit);o.mesh.position.y+=k==='flash'?.35:k==='crack'?.014:.023;
     if(k==='flash')o.mesh.quaternion.copy(camera.quaternion);
   }
@@ -766,7 +774,7 @@ function updateContactFX(a,hit,dir,t){
   const pos=g.attributes.position.array,alpha=g.attributes.aAlpha.array,col=g.attributes.aColor.array;
   for(let i=0;i<N;i++){
     const rnd=(i*.61803398875+a.id*.173)%1,r2=(i*.41421356+a.id*.123)%1;
-    const theta=rnd*Math.PI*2, speed=1.4+5.1*r2,delay=rnd*.14,age=t-delay;
+    const theta=rnd*Math.PI*2, speed=(1.4+5.1*r2)*(MULTI&&a.id===17?1.18:1),delay=rnd*.14,age=t-delay;
     const chip=i>=92,life=chip?1.15: .38+.95*r2;
     const vel=new THREE.Vector3(Math.cos(theta)*speed,1.2+4.5*rnd,Math.sin(theta)*speed).addScaledVector(dir,.8);
     const p=hit.clone().addScaledVector(vel,Math.max(0,age));p.y+=.1-3.4*Math.max(0,age)**2;
@@ -1010,7 +1018,7 @@ async function loadDragon() {
     for(let i=0;i<18;i++){
       const before=new Set(scene.children),lane=i%6,wave=Math.floor(i/6);
       const profile=[0,1,2,3,4,5][(lane+wave*2)%6];
-      const a={id:i,profile,start:.04+wave*2.05+lane*.28,heading:[-32,28,-10,-24,24,7][profile],laneOffset:[-5.4,5.4,-1.3,-3.25,3.25,1.3][profile]+(wave-1)*.24,depth:[-.75,.6,-.4,.7,-.6,.5][profile]+wave*.16,mirror:profile%2?1:-1,height:.80+.42*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
+      const a={id:i,profile,start:.04+wave*1.94+[0,.32,.56,.91,1.18,1.43][lane],heading:[-32,28,-10,-24,24,7][profile],laneOffset:[-5.4,5.4,-1.3,-3.25,3.25,1.3][profile]+(wave-1)*.24,depth:[-.75,.6,-.4,.7,-.6,.5][profile]+wave*.16,mirror:profile%2?1:-1,height:.80+.42*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
       activeActor=a;boneMap=new Map();chains={};actions={};spectralUniforms=[];ribbonSystems=[];particleSystem=null;castRig={names:names.slice(),rest:new Map(),effects:[],last:null};
       requiredChains=makeActor(cloneSkeleton(template));modelRoot.updateMatrixWorld(true);initCastRig();a.fx=contactFX();
       Object.assign(a,{root:modelRoot,modelScene,boneMap,chains,mixer,actions,clipsByName,ribbons:ribbonSystems,particle:particleSystem,rig:castRig,uniforms:spectralUniforms,objects:scene.children.filter(o=>!before.has(o))});
