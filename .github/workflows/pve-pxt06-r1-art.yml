@@ -416,50 +416,59 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Existing Harness
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         run: |
           mkdir -p realm-output
           node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 64fcf7b99e03cb0a88609476670e6e5afeef8fe9 > realm-output/harness.json
           python3 -c 'import json; r=json.load(open("realm-output/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
       - uses: actions/download-artifact@v4
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           name: bwf-golden-A
           path: approved-a
           github-token: ${{ github.token }}
           run-id: 50515662546
       - uses: actions/download-artifact@v4
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           name: pxt06-r1-editable-source
           path: recovered-pxt06
           github-token: ${{ github.token }}
           run-id: 49608456187
       - uses: actions/download-artifact@v4
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           name: pxt07-AG03-editable-source
           path: recovered-ag03
           github-token: ${{ github.token }}
           run-id: 49627246724
       - uses: actions/download-artifact@v4
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           name: pxt07-AG04-editable-source
           path: recovered-ag04
           github-token: ${{ github.token }}
           run-id: 49627246724
       - uses: actions/download-artifact@v4
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           name: pxt07-AG05-editable-source
           path: recovered-ag05
           github-token: ${{ github.token }}
           run-id: 49627246724
       - uses: actions/setup-python@v5
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           python-version: '3.12'
       - name: Existing Blender and Godot tools
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y blender python3-numpy python3-pil xvfb libgl1-mesa-dri
           python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0 OpenEXR==3.3.12
           bash tools/qa/install_godot_linux.sh
       - name: Produce editable 3D scene and beauty
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         env:
           REALM: ${{ matrix.realm }}
         run: |
@@ -468,6 +477,7 @@ jobs:
           python -m py_compile "$D"/pve_pxt06_realm30_{blender,bake,pack}.py "$D"/{professional_blender_craft,premium_environment_assets}.py
           blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_blender.py" -- "$REALM" recovered-pxt06 recovered-ag03 recovered-ag04 recovered-ag05 realm-output/source
       - name: Bake depth and pack using Golden pipeline
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         env:
           REALM: ${{ matrix.realm }}
         run: |
@@ -476,6 +486,7 @@ jobs:
           blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_bake.py" -- "$REALM" realm-output/source realm-output
           python "$D/pve_pxt06_realm30_pack.py" realm-output godot/assets/p3/baked_candidates/aschar48/frames/idle_front/AS48_idle_front_00.png
       - name: Produce native Godot presentation
+        if: ${{ !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         run: |
           set -euo pipefail
           D=tools/art/original_world_factory
@@ -486,7 +497,7 @@ jobs:
           if grep -E 'SCRIPT ERROR|Parse Error|Shader compilation failed' realm-output/godot.log; then exit 1; fi
           python "$D/pve_pxt06_golden_verify.py" realm-output
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           name: realm30-blender-${{ matrix.realm }}
           path: realm-output/
@@ -494,7 +505,7 @@ jobs:
           retention-days: 30
 
       - name: Export lightweight native image review
-        if: success()
+        if: ${{ success() && !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         env:
           REALM: ${{ matrix.realm }}
         run: |
@@ -505,9 +516,35 @@ jobs:
           cp realm-output/native_acceptance.json "realm-review/${REALM}_native.json"
           cp realm-output/pack_receipt.json "realm-review/${REALM}_pack.json"
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: ${{ success() && !contains(github.event.head_commit.message, '[realm30-geometry]') }}
         with:
           name: realm30-review-${{ matrix.realm }}
           path: realm-review/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Recover exact approved editable master (geometry extraction only)
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          read -r id digest bytes < <(python3 -c 'import json,os; r=json.load(open("tools/art/original_world_factory/pve_pxt06_realm30_geometry_pins.json"))["maps"][os.environ["REALM"]]; print(r["id"],r["sha256"],r["bytes"])')
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/approved.zip"
+          test "$(wc -c < "$RUNNER_TEMP/approved.zip")" = "$bytes"
+          echo "$digest  $RUNNER_TEMP/approved.zip" | sha256sum -c -
+          mkdir -p approved-master geometry-review
+          unzip -q "$RUNNER_TEMP/approved.zip" "source/GOLDEN_${REALM}.blend" source/receipt.json -d approved-master
+          rm "$RUNNER_TEMP/approved.zip"
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_geometry.py" -- "$REALM" approved-master/source geometry-review
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && contains(github.event.head_commit.message, '[realm30-geometry]') }}
+        with:
+          name: realm30-source-geometry-${{ matrix.realm }}
+          path: geometry-review/
           if-no-files-found: error
           retention-days: 30
