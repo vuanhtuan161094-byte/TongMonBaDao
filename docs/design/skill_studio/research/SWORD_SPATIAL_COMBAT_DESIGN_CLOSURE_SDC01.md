@@ -6,6 +6,8 @@
 
 **OWNER OVERRIDE — 2026-12-21 ICT:** Legacy fixed six-build role taxonomy from 12/12 (including Hộ Kiếm and party-protection role ownership) is SUPERSEDED and must not be used as current design, loadout, UI label or AI role. The 19/12 SSC02 owner rejection of P18 allied protection is binding; SMD01/SDC01 provide the current 29-family creative/spatial review baseline, with each card's actual selected versus proposed rights distinguished. One unified Sword school; six autonomous disciples are test actors, not six classes or required team roles. Loadouts are temporary mechanism-based review fixtures, not a selected taxonomy or approved learning/slot rules. Keep valid self-protection, evade, counter and lethal reserve mechanics; do not infer a tank/ward/healer or delete approved individual cards. Preserve historical exact owner decisions that are not explicitly superseded; resolve conflicts from precise owner selections, not stale names or status labels. No new gameplay, coefficients, VFX, Save, economy, other school or main permission.
 
+**Authority cleanup — 2026-12-21, TEC01 R2:** SMD01/SDC01 are the current 29-family creative/spatial review baseline, not automatic ratification of all proposals. Exact post-reset owner selections remain in force where not expressly replaced: E/F01/P02/F03/P04/F05/F06/F07/P07/F08/P09/F10; P12 has selected direction, not a final numerical card. The seven later **SSC07 selected concepts** supersede only conflicting earlier concept directions, preserve exact learned rights pending mapping, and are not to be demoted to historical suggestions: E §7 Phân Lưu first-contact split; P04 §10 finite 1/2/5 intents (not guaranteed); F07 §12 fire sweep from real main contact; P12 §15 single physical blade, T harmless recall, S retained endpoint and separately budgeted secondary contact; F01 §§18/20 paid scar union and Dẫn Kiếm/Hồi Thủy; P02 §23 bounded preexisting-mark links; F03 §31 Yến Hồi Tam Thức (one F CD, 1/2/3 finite paid phases, interleavable at free boundaries, offense-first/danger override and shared Hồi Thủy edge). See [SSC07](tss/creativity/SSC07.md). F03 Alpha V2 is a comparison, not a replacement for §31 or retained R9 learned forms. F08 exact R2 approved at 0fbd617b, P09 exact R4 at c0fef514, F10 exact R2 at 0c259f6a; OPEN applies to new SMD01/SDC01 deltas, not revocation of those whole exact cards. New numeric/learning/Save/production gates remain OPEN/HOLD. The 16 remaining families are candidates, not fully owner-approved cards. SDC01 names are review labels keyed by immutable family IDs; SMD01 F13 Thiên Cương Song Luân/F20 Giao Thiên Trảm/P24 Kiếm Linh Pháp Tướng are alternate names, not extra IDs or separate approved renames. Retired six-build taxonomy, allied ward P18/F13, P30 execute, pre-reset branches/cap3 and unselected alternatives must not be retrieved as active authority. Historical provenance remains via Git.
+
 ## 1. Kết luận thiết kế quan trọng
 
 1. **E/F/P là ba loại quyền khác nhau.** E là cadence đánh thường; F là hành động AI chủ động, commit/chiếm lượt/CD riêng; P chỉ phát sinh từ sự kiện thực hoặc biến đổi E, không tự tạo một lượt F. P12 là P biến đổi profile E, không phải active thứ hai.
@@ -28,9 +30,9 @@
 | AI | Chọn line/target lúc F sẵn sàng; sau .5s E/F khác hoạt động; CD thì dùng E hoặc tiến về E range | AI dùng tầm E profile đã chọn; không tìm cách cast P12 |
 | Không được làm | Không biến thành 1/3/5 kiếm tự do; không cap3 mục tiêu theo kernel test; không tạo free fourth pass | Không thêm F cast, CD, extra E, return hit, clone kiếm hoặc range stacking |
 
-Hướng F08 R2 đã được chọn; các số range/width/timing trong card là baseline/comparator, chưa khóa số theo SMD01. Native V4 kernel hiện là adapter arena-only, không phải R2: `RANGE=5`, `SPEED=8`, `WINDUP=.75`, `HOVER=1`, `RECOVERY=.75`, `HALF_WIDTH=.65`, `MAX_DISTINCT_TARGETS=3`; baseline R2 dùng speed12, prep/recovery .15/.35, occupancy.5, N/T/S aim5/7/8 và không có quyền cap3 như kernel. Không sửa code trong task này.
+Exact F08 R2 owner-selected at 0fbd617b; the SMD01/SDC01 new fields remain comparator/OPEN, not an automatic revocation of selected R2 values. Native V4 kernel hiện là adapter arena-only, không phải R2: `RANGE=5`, `SPEED=8`, `WINDUP=.75`, `HOVER=1`, `RECOVERY=.75`, `HALF_WIDTH=.65`, `MAX_DISTINCT_TARGETS=3`; baseline R2 dùng speed12, prep/recovery .15/.35, occupancy.5, N/T/S aim5/7/8 và không có quyền cap3 như kernel. Không sửa code trong task này.
 
-P12 direction Ngự Kiếm E đã chọn; tầm T/S4/6 là proposal trong hướng đó, chưa khóa. Chi tiết endpoint/cadence/side-contact/leash vẫn OPEN. Đề xuất rõ luật S: một kiếm duy nhất luân phiên hai hướng trên hành lang owner↔endpoint, mỗi E là một paid pass mới, một primary hit; không cộng tầm quá leash6 tính từ chủ, không bắn xuyên vật cản, không tạo hit từ đường hồi trang trí.
+P12 SSC07 §15 selected direction is one actual blade, T harmless recall, S retained endpoint with separately budgeted real secondary contacts. New reverse-pass/leash numbers and detailed side budget remain OPEN; do not revoke selected direction. Chi tiết endpoint/cadence/side-contact/leash vẫn OPEN. Đề xuất rõ luật S: một kiếm duy nhất luân phiên hai hướng trên hành lang owner↔endpoint, mỗi E là một paid pass mới, một primary hit; không cộng tầm quá leash6 tính từ chủ, không bắn xuyên vật cản, không tạo hit từ đường hồi trang trí.
 
 ## 3. AI khoảng cách và fallback chuẩn
 
@@ -98,7 +100,7 @@ Quy ước: N/T/S = Nhân/Tiên/Thần. `—`/N/A nghĩa là không có tầm ri
 - **Tương tác:** P02 chỉ tiêu thụ quyền hợp lệ; P18 hiện loại F03; F27 là tuyệt kỹ nặng, không phải chuỗi nhanh. Không tạo iframe/né giả.
 - **Boss / pack:** Boss — Boss: các nhát hợp lệ có thể tập trung cùng một Boss. Pack — Ưu tiên địch chưa trúng trong hop; nếu không có, lặp mục tiêu hợp lệ gần nhất. Không teleport.
 - **Tiến hóa:** L1 chuỗi thường; L25 rõ đường; L50 ưu tiên tập trung/phân tán; L75 biến cố; L100 tinh thông.
-- **Authority:** R9 là hướng lịch sử đã chọn; Alpha V2 là phương án đề xuất, không thay thế ngầm.
+- **Authority:** SSC07 §31 Tam Thức là hướng chọn 20/12; R9 whole form retained, Alpha V2 comparison only. Exact new geometry/scheduler/rare/edge remain OPEN.
 
 ### 05. P04 — Kiếm Tâm Hóa Kiếm
 - **Phân loại / cảnh giới:** P — bị động; mở từ Nhân.
@@ -170,7 +172,7 @@ Quy ước: N/T/S = Nhân/Tiên/Thần. `—`/N/A nghĩa là không có tầm ri
 - **Tương tác:** P14 hiện loại đường F08 cố định; P12 là profile E chứ không phải projectile F; P30 loại F08. Hàn Quang là slow typed; Tam Hồi là đường thứ ba có ngân sách, không có đường thứ tư.
 - **Boss / pack:** Boss — Boss đứng yên vẫn có thể bị cả đường đi và về nếu thân Boss giao hai hit mask; không cần Boss né/chạy. Pack — Chọn tuyến/nhóm có utility; mọi thân hợp lệ trong hình học và ngân sách phase. Cap3 của kernel thử nghiệm không phải quyền R2.
 - **Tiến hóa:** T50 mở adaptive recall; S50 mở một waypoint; L75/100 phát triển trail. Tam Hồi là biến cố riêng.
-- **Authority:** Hướng F08 R2 đã chọn; range/width/timing là comparator, chưa khóa số. Kernel V4 arena-only khác baseline: range5/speed8/windup.75/hover1/recovery.75/half-width.65/cap3.
+- **Authority:** Exact F08 R2 owner-selected at 0fbd617b; new range/width/timing deltas are comparator/OPEN, not revocation. Kernel V4 arena-only khác baseline: range5/speed8/windup.75/hover1/recovery.75/half-width.65/cap3.
 
 ### 11. P09 — Lưu Ảnh Hư Thực
 - **Phân loại / cảnh giới:** P — bị động; mở từ Nhân.
@@ -446,4 +448,4 @@ P phải khai báo: producer event, owner/source/target generation, typed eligib
 
 ## 11. Decision
 
-**Spatial design review complete for 29 cards; candidate baseline only.** Preserve owner-selected E/F01/P02/F03/P04 and F08 R2/P12 ranged-E directions; F08/P12 numeric fields remain OPEN. All unselected spatial proposals remain PROPOSAL/OPEN. No coefficient, probability, cooldown, learning gate, gameplay code, Save, economy, CI, other school, merge main or art gate is approved by this document. Next step is owner review of the HTML and only then targeted corrections to specific families.
+**Spatial design review complete for 29 cards; candidate baseline only.** Preserve owner-selected E/F01/P02/F03/P04 and F08 exact R2 and P12 SSC07 §15 selected direction; new F08/P12 numerical deltas remain OPEN. All unselected spatial proposals remain PROPOSAL/OPEN. No coefficient, probability, cooldown, learning gate, gameplay code, Save, economy, CI, other school, merge main or art gate is approved by this document. Next step is owner review of the HTML and only then targeted corrections to specific families.

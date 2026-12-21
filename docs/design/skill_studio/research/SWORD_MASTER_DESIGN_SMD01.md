@@ -455,6 +455,8 @@ Owner selects A at 7a0087d2; live base 5aedc53f83dc7e461e09375cad2375a268ca3dd0.
 Next single grouped ballot: A accept six proposed concept directions with historical alternatives preserved, then integrate only genuine mechanics conflicts in master; B refine specific weakest if user dissatisfied (not reopen good 23); C P2–P6 existing art pipeline after appropriate concept acceptance. No gameplay, CI, Save, economy/LOCK, other school or main changes.
 
 ## Final Creative Acceptance — SMD01 design review closure (2026-12-21 ICT)
+
+Current authority reconciliation: [SDC01 TEC01 R2 authority cleanup](SWORD_SPATIAL_COMBAT_DESIGN_CLOSURE_SDC01.md#1-kết-luận-thiết-kế-quan-trọng) applies to this review. In particular F03 Alpha V2 row is an unselected creative comparator; SSC07 §31 is the selected Tam Thức concept with R9 learned form retained. No implicit renaming, fixed role, new numeric approval or overwrite of exact owner cards.
 Owner selected A at 7b439809: review all 29, fix weak only, preserve good, no numerical/gameplay/merge. Live base 1f653cb85f575b0b3d580a1252e9bc6d2e0e52d1. Current 29 cards, exact F06/P07 rare rules, prior SMD01/SSC08 and standard reviewed; existing 390-index research and prior P1/6-track evidence inherited, no fresh external research, no new animation, browser run, native CI or QA. Connector scoped routing (not CLI). Current Q05 parked/VFX HOLD retained: this owner instruction permits concept review only. 
 Decision: **creative review complete / recommended school concept baseline**, not OWNER_SELECTED replacement of every old right, not final mechanics/values or VFX acceptance. Five cards corrected/simplified (P02/P04/P12/P16/P28); other 24 preserve current direction, including six weak V2 except age correction P16. Earlier selected exact cards retain authority until explicit grouped acceptance of new concepts. New candidate ages/counts/geometry/gates/odds/coefficients OPEN. No new Studio, other school, gameplay/Save/economy/CI/main.
 ### 29-family individual final receipt
@@ -464,7 +466,7 @@ All rows independently reviewed against normal payoff, secondary identity, avail
 |E|Steady ordinary / real projection|KEEP|Primary single target and branches; no forced rarity; alternate streams still interface OPEN.|
 |F01|Actual scar geometry and union|KEEP|1/3/5 phases and companions; boss in actual overlap/union, no idle scar damage.|
 |P02|Target-local marks and directed network|CORRECT|Rare +2 does not automatically mean Tuyệt; lone Boss base payoff, actual pre-root marks only.|
-|F03|Rapid Alpha-style cuts|KEEP V2|3/5/7 base; 5/7/9 and 7/9/12 alternate candidates; single Boss repetition, no forced movement. Historical form whole.|
+|F03|Yến Hồi Tam Thức — selected SSC07 §31|KEEP SELECTED CONCEPT|1/2/3 finite paid phases, actual body path, offense/danger choice, shared Hồi Thủy; R9 whole prior form retained. Alpha 3/5/7 candidate is comparison only, not replacement.|
 |P04|Supplementary sword categorical|CORRECT|No-extra ordinary outcome; age unlocks 1/2/5/9 possibilities, not guaranteed count.|
 |F05|Prevented-force self guard/counter|KEEP|Real opening even without incoming attack, counter only actual prevention, optional old local taunt preserved.|
 |F06|Fast incision/pressure versus true cancellation|KEEP V2|Actual normal Boss pressure without cancel; real successful cancel alternative; exact old rights preserved.|
