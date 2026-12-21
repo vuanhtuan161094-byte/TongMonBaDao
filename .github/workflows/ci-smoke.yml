@@ -113,6 +113,41 @@ jobs:
           git commit -m 'Restore exact biome ground WebP from verified transport parts'
           git push origin "HEAD:$GITHUB_REF"
 
+  realm30_art_transport:
+    name: One-time verified Realm30 approved scenic binary transport
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[realm30-transport]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover exact reviewed native images without Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/integration/pve-p0-playable-ui-20261103'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 tools/art/original_world_factory/stage_approved_realm30_runtime.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realm30-approved-scenic-runtime-pack
+          path: godot/art/pve_direct_map/approved_realm30/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Persist approved native image bytes to integration branch
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git add -- godot/art/pve_direct_map/approved_realm30/
+          if git diff --cached --quiet; then echo 'Approved art already persisted'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Persist exact owner-approved Realm30 native scenic art [skip ci]'
+          git push origin "HEAD:$GITHUB_REF"
+
   publish_web_after_smoke:
     name: Build canonical Web after smoke (public deployment only on explicit release)
     if: ${{ always() && github.event_name == 'push' && needs.smoke.result == 'success' && (needs.imperial_art_closure.result == 'success' || needs.imperial_art_closure.result == 'skipped') && (contains(github.event.head_commit.message, '[web-deploy]') || contains(github.event.head_commit.message, '[web-playtest]')) }}

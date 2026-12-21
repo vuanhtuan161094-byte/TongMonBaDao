@@ -8,6 +8,8 @@ signal hunt_policy_ordered(actor_ids: Array, policy: String)
 const MINIMAP_MARGIN := 10.0
 const MIN_ZOOM := 0.28
 const MAX_ZOOM := 1.65
+const APPROVED_REALM_ART := preload("res://src/presentation/p3/pve_approved_realm_art_v1.gd")
+const APPROVED_ARRIVAL_SECONDS := 1.55
 
 class InputOverlay:
 	extends Control
@@ -40,6 +42,8 @@ var _cached_source_map := ""
 var _cached_navigation: Dictionary = {}
 var _cached_topology: Dictionary = {}
 var _cached_minimap: Texture2D
+var _approved_arrival_texture: Texture2D
+var _approved_arrival_remaining := 0.0
 var _container: SubViewportContainer
 var _viewport: SubViewport
 var _overlay: InputOverlay
@@ -146,6 +150,11 @@ func _notification(what: int) -> void:
 func _process(_delta: float) -> void:
 	if world == null:
 		return
+	if _approved_arrival_remaining>0.0:
+		_approved_arrival_remaining=maxf(0.0,_approved_arrival_remaining-_delta) if is_visible_in_tree() else 0.0
+		if _approved_arrival_remaining<=0.0:
+			_approved_arrival_texture=null
+		_queue_overlay_redraw()
 	if follow_squad and battle != null and battle.active and is_visible_in_tree():
 		focus_living_hunters(clampf(_delta*4.0,0.0,1.0))
 	if world.pve_jx_sword_vfx.active_count() > 0:
@@ -534,6 +543,8 @@ func show_authority_snapshot(snapshot: MapBattleV2, world_population: Dictionary
 	var next_encounter_id := snapshot.encounter_id if snapshot != null else ""
 	if next_encounter_id != _selection_encounter_id:
 		_selection_encounter_id = next_encounter_id
+		_approved_arrival_texture=APPROVED_REALM_ART.load_route("thanh_truc_lam") if snapshot!=null else null
+		_approved_arrival_remaining=APPROVED_ARRIVAL_SECONDS if _approved_arrival_texture!=null else 0.0
 		follow_squad = snapshot != null
 		touch_group_select_enabled = false
 		_apply_touch_group_select_style()
@@ -881,6 +892,9 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 
 	if not source_error.is_empty() and font != null:
 		canvas.draw_string(font,Vector2(12,44),source_error,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f0a474"))
+	if _approved_arrival_texture!=null and _approved_arrival_remaining>0.0:
+		var alpha:=smoothstep(0.0,0.65,_approved_arrival_remaining)
+		APPROVED_REALM_ART.draw_card(canvas,Rect2(Vector2.ZERO,size),_approved_arrival_texture,"Thanh Trúc Lâm","R01  ·  VÀO KHU VỰC SĂN",alpha,Color("d3c494"))
 	if world == null or world.pve_jx_sword_vfx.comparison_style == "source_a":
 		return
 	var vfx_draw_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0

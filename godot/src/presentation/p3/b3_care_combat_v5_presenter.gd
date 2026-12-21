@@ -2,6 +2,7 @@ class_name B3CareCombatV5Presenter
 extends Node2D
 
 const PVE_REALM30_RUNTIME_WORLD_SCRIPT := preload("res://src/presentation/p3/pve_realm30_runtime_world_v1.gd")
+const APPROVED_REALM_ART := preload("res://src/presentation/p3/pve_approved_realm_art_v1.gd")
 const BIOME_WORLD_CENTER := Vector2(95.5,95.5)
 const BIOME_WORLD_CELLS_PER_ARENA_CELL := 1.2
 const BIOME_INTRO_SECONDS := 1.55
@@ -63,6 +64,8 @@ var _biome_intro_factor := 1.0
 var _biome_intro_encounter_id := ""
 var _biome_spawn_positions: Dictionary = {"disciple": [], "monster": []}
 var _biome_foreground_count := 0
+var _approved_arrival_texture: Texture2D
+var _approved_arrival_row: Dictionary = {}
 
 func set_biome_region(route_id: String) -> void:
     if route_id==_biome_route_id:
@@ -75,6 +78,8 @@ func set_biome_region(route_id: String) -> void:
     _biome_world=null
     _biome_route_id=""
     _biome_profile.clear()
+    _approved_arrival_texture=null
+    _approved_arrival_row.clear()
     _biome_runtime_receipt.clear()
     _biome_map_id=""
     _biome_map_name=""
@@ -96,6 +101,8 @@ func set_biome_region(route_id: String) -> void:
         queue_redraw()
         return
     _biome_route_id=route_id
+    _approved_arrival_row=APPROVED_REALM_ART.entry_for_route(route_id)
+    _approved_arrival_texture=APPROVED_REALM_ART.load_route(route_id)
     _biome_runtime_receipt=configured.duplicate(true)
     _biome_viewport=SubViewport.new()
     _biome_viewport.name="Realm30BattlefieldViewport"
@@ -178,6 +185,9 @@ func biome_draw_receipt() -> Dictionary:
     receipt["ambient_style"]=_biome_atmosphere_style()
     receipt["camera_intro_active"]=_biome_intro_active
     receipt["runtime_integration"]=_biome_world.call("runtime_receipt")
+    receipt["approved_scenic_arrival_loaded"]=_approved_arrival_texture!=null
+    receipt["approved_scenic_arrival_png_sha256"]=str(_approved_arrival_row.get("png_sha256","")) if _approved_arrival_texture!=null else ""
+    receipt["approved_scenic_art_is_physical_terrain"]=false
     return receipt
 var _source_atlas := CombatV5SourceAAtlas.new()
 var _monster_animation_atlas = PVE_MONSTER_ANIMATION_ATLAS_SCRIPT.new()
@@ -2075,6 +2085,9 @@ func _draw_biome_hud() -> void:
     if _biome_intro_active:
         var intro_t:=clampf(_biome_intro_elapsed/BIOME_INTRO_SECONDS,0.0,1.0)
         var alpha:=1.0-smoothstep(0.40,1.0,intro_t)
+        if _approved_arrival_texture!=null:
+            APPROVED_REALM_ART.draw_card(self,stage_rect,_approved_arrival_texture,_biome_map_name,"%s  ·  %s" % [_biome_chapter_label(),_biome_map_id],alpha,accent)
+            return
         var intro_rect:=Rect2(stage_rect.get_center()+Vector2(-176.0,-72.0),Vector2(352.0,58.0))
         draw_rect(intro_rect,Color(0.012,0.026,0.030,0.88*alpha))
         draw_rect(intro_rect,Color(accent.r,accent.g,accent.b,0.82*alpha),false,1.2)
