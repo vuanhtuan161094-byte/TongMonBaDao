@@ -2676,6 +2676,13 @@ func _capture_ui_foundation(out: String) -> bool:
         if rect.position.x < previous_right or rect.end.x > 1280.0 or rect.size.y < 44.0 or button.icon == null:
             return _fail("Foundation navigation bounds/icon: "+button.text)
         previous_right = rect.end.x
+    var resource := screen.get("resource_label") as Label
+    var time := screen.get("time_label") as Label
+    if resource == null or time == null:
+        return _fail("Foundation live HUD labels missing")
+    var top := resource.get_parent() as Control
+    if top == null or not top.get_global_rect().encloses(resource.get_global_rect()) or time.get_global_rect().intersects(resource.get_global_rect()):
+        return _fail("Foundation live status outside HUD or overlaps clock")
     if not await _capture(out.path_join("00_foundation_map.png")):
         return false
     await _v9_click_roof(buttons[1])

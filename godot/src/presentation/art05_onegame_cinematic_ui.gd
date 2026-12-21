@@ -5156,6 +5156,7 @@ func _art05_sync_map_chrome() -> void:
             tab.visible = not modal
             var active := str(entry["key"]) == str(_art05_dock_destination)
             IMPERIAL_UI02.skin_tab(tab,str(entry["key"]),active)
+    _art05_fit_camera_rail()
     if gp1_guide_panel != null:
         # Collapsing a district card must not disable actionable onboarding.
         # The canonical guide handles its own progression, dismissal and modals.
@@ -5164,6 +5165,18 @@ func _art05_sync_map_chrome() -> void:
             gp1_guide_panel.visible = false
         elif state != null and int(state.sect.world_layout_version) >= SectResidenceSiteV1.APPROVED_LAYOUT:
             gp1_guide_panel.position = Vector2(1000,82) if _art05_dock_collapsed else Vector2(144,82)
+
+# Trim only empty panel area. Do not move existing camera controls or
+# truncate special roof/closeup/follow actions when native sources are active.
+func _art05_fit_camera_rail() -> void:
+    if camera_controls_panel == null:
+        return
+    var bottom_edge := 0.0
+    for child in camera_controls_panel.get_children():
+        if child is Control and child.visible:
+            bottom_edge = maxf(bottom_edge,child.position.y+child.size.y)
+    if bottom_edge > 0.0:
+        camera_controls_panel.size.y = bottom_edge+8.0
 
 func _add_dim() -> void:
     super._add_dim()

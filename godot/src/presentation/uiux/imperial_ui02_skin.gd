@@ -231,7 +231,7 @@ static func global_nav_style(active: bool, interaction: String) -> StyleBoxFlat:
         style.draw_center = false
         style.border_color = PALETTE["gold_light"]
         style.set_border_width_all(2)
-    style.content_margin_left = 18
+    style.content_margin_left = 42
     style.content_margin_right = 18
     style.content_margin_top = 6
     style.content_margin_bottom = 6
@@ -247,7 +247,7 @@ static func skin_global_navigation(button: Button, active: bool) -> void:
     button.add_theme_color_override("font_disabled_color",Color("82948b"))
     button.add_theme_constant_override("h_separation",12)
     button.add_theme_constant_override("icon_max_width",40)
-    button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+    button.alignment = HORIZONTAL_ALIGNMENT_LEFT
     button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
     button.expand_icon = true
     button.clip_text = true
@@ -339,20 +339,23 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
             for child in top.get_children():
                 if child is Label and (child as Label).text == "TÔNG MÔN BÁ ĐẠO":
                     child.hide()
-            time_label.position = Vector2(310,22)
-            time_label.size = Vector2(380,29)
+            time_label.position = Vector2(310,9)
+            time_label.size = Vector2(380,26)
+            time_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
             time_label.add_theme_font_size_override("font_size",TYPE_SCALE["body"])
             time_label.clip_text = true
         var legacy_stone := top.get_node_or_null("ImperialUI02SpiritStone") as Control
         if legacy_stone != null:
             legacy_stone.hide()
-        _hud_balance_chip(top,"ImperialTreasuryChip","Quỹ tông môn","resources/gold_orb",Vector2(833,4),Vector2(205,40))
-        _hud_balance_chip(top,"ImperialStoneChip","Linh Thạch","resources/ling_stone",Vector2(1044,4),Vector2(222,40))
-        resource_label.position = Vector2(833,44)
-        resource_label.size = Vector2(433,24)
+        _hud_balance_chip(top,"ImperialTreasuryChip","Quỹ tông môn","resources/gold_orb",Vector2(833,15),Vector2(205,40))
+        _hud_balance_chip(top,"ImperialStoneChip","Linh Thạch","resources/ling_stone",Vector2(1044,15),Vector2(222,40))
+        # Secondary live status shares the time group, not the lower edge.
+        resource_label.position = Vector2(310,36)
+        resource_label.size = Vector2(380,24)
         resource_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-        resource_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-        resource_label.add_theme_font_size_override("font_size",TYPE_SCALE["caption"])
+        resource_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+        resource_label.add_theme_color_override("font_color",PALETTE["ivory_light"])
+        resource_label.add_theme_font_size_override("font_size",TYPE_SCALE["body"])
         resource_label.clip_text = true
         resource_label.mouse_filter = Control.MOUSE_FILTER_PASS
     var bottom := root.get_node_or_null("PlayerBottomBar") as Control
