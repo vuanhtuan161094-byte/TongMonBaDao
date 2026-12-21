@@ -110,3 +110,5 @@ SSC08 §§12–14 — Divine Art refinement: 14 substantive delta cards (9 early
 SSC08 §15 — [SMD01 master 29 cards](../../SWORD_MASTER_DESIGN_SMD01.md), weak-first review, Alpha F03 proposed, F27 retained; not numerical/native/art lock.
 
 SSC08 §16 — SMD01 weak-first V2, six substantive candidate revisions, 23 retained, six-track event model; prior authorities preserved.
+
+SSC08 §17 — SMD01 final creative review, 29 receipts, five corrections, 24 retained; candidate baseline, no numerical/native/art lock.

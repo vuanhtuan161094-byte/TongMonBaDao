@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**SMD01 Final Creative Acceptance / SSC08 §17:** 29 individually reviewed, 5 corrections/simplification P02/P04/P12/P16/P28 and 24 retain. Creative review complete / recommended baseline only; 13 historical selected rights preserved pending grouped replacement; new values/typed/scheduler/learning/Save/native/P2–6 HOLD. Prior P1 evidence not rerun or newly animated. No gameplay/CI/main/other school; avoid wholesale creative churn.
+
 **SMD01 Weak Skill Creative Overhaul V2 / SSC08 §16:** six candidate card revisions F03/F06/P09/P14/P16/P26, other 23 retained. Alpha rapid actual cuts/cross, pressure vs cancel, attack-or-defense dodge, route echo, same-family insight, reactive seal. 216 local event-model checks, 13 canvas captures, no true game/AI/VFX acceptance. Prior exact authorities remain; numeric/typed/scheduler/learning/Save/P2–6 HOLD. Grouped owner decision only; no gameplay/CI/main/other school.
 
 **SMD01 / SSC08 §15 TOTAL SWORD MASTER DESIGN:** 29 unified individual cards; weak-first priority F03/F06/P09/P14/P16/P26, F27 and mature signatures retained. F03 Alpha-like 3/5/7 → rare5/7/9 → extreme7/9/12 candidate, old actual mobility whole alternative; F06 pressure, P14 corridor, P16 authored transforms. P07 exact R7/17/27 corrected. All selected authorities preserved, new values OPEN, local F03 updated 29-track P1 + 111 draws/6 captures only. P2–6/native/HOLD; grouped review, no gameplay/Save/CI/main/other school.
