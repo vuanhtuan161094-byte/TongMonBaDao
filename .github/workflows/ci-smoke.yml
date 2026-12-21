@@ -590,7 +590,7 @@ jobs:
           test -s "$OUT/map-runtime-SHA256SUMS.txt"
           test -s "$OUT/map-runtime-proof.json"
           grep -F 'FOUNDATION_CANONICAL_MAP_DRAWN' "$OUT/capture.log"
-          test "$(find "$OUT" -maxdepth 1 -name '*foundation*.png' | wc -l)" -eq 4
+          test "$(find "$OUT" -maxdepth 1 -name '*foundation*.png' | wc -l)" -eq 6
       - uses: actions/upload-artifact@v4
         if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-foundation-native]') }}
         with:

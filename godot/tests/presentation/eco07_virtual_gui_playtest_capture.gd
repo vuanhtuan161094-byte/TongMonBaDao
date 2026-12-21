@@ -2727,6 +2727,26 @@ func _capture_ui_foundation(out: String) -> bool:
     screen.call("_bottom_action","home")
     for i in range(5):
         await process_frame
+    screen.call("_open_player_building",SectMapPresentation.DEST_ALCHEMY_HALL)
+    for i in range(5):
+        await process_frame
+    var alchemy_panel := screen.find_child("BuildingOperationPanel",true,false) as Control
+    var recipe_button := screen.find_child("AlchemyPilotChooseRecipe",true,false) as Button
+    if alchemy_panel == null or not alchemy_panel.is_visible_in_tree() or recipe_button == null or not recipe_button.is_visible_in_tree():
+        return _fail("Alchemy Golden Pilot: real built facility and recipe action required")
+    if not await _capture(out.path_join("04_foundation_alchemy_overview.png")):
+        return false
+    await _v9_click_roof(recipe_button)
+    for i in range(5):
+        await process_frame
+    if int(screen.get("_facility_tab_index")) != 1 or str(screen.get("_facility_action_section")) != "production":
+        return _fail("Alchemy Golden Pilot: recipe action did not open native production controls")
+    if not await _capture(out.path_join("05_foundation_alchemy_recipe.png")):
+        return false
+    screen.call("_close_top_management_screen")
+    screen.call("_bottom_action","home")
+    for i in range(5):
+        await process_frame
     await _v9_click_roof(buttons[4])
     for i in range(5):
         await process_frame

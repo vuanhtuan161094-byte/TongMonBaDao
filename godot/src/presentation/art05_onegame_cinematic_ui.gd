@@ -2318,6 +2318,22 @@ func _profession_next_action(parent: Node, title: String, hint: String, icon: St
     button.pressed.connect(callback)
     row.add_child(button)
 
+# IR04 Golden Pilot: the choice remains accessible even when the current
+# recipe is invalid or no production has started. Native action owns all checks.
+func _alchemy_pilot_recipe_action(parent: Node) -> void:
+    var controls := Button.new()
+    controls.name = "AlchemyPilotChooseRecipe"
+    controls.text = "Chọn đan phương"
+    controls.custom_minimum_size.y = 42
+    controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    controls.icon = IMPERIAL_UI02.texture("resources/jade_pills")
+    controls.expand_icon = true
+    controls.add_theme_constant_override("icon_max_width",26)
+    controls.tooltip_text = "Chọn công thức, phẩm chất và thiết lập luyện đan"
+    _facility04_action_skin(controls,true)
+    controls.pressed.connect(_ir04_open_recipe_controls)
+    parent.add_child(controls)
+
 func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     var system := BuildingSystem.new()
     var registry := AlchemyRecipeRegistry.new()
@@ -2326,7 +2342,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     if demand:
         recipe = SX01PillPolicy.planned_recipe(state,site)
     if recipe == &"" or not registry.has(recipe):
-        _facility_dash_label(parent,"ĐAN PHƯƠNG · CHỜ ĐIỀU KIỆN",16)
+        _facility_dash_empty_state(parent,"resources/manual","Chưa chọn đan phương","Chọn công thức phù hợp trong Điều hành.")
         return
     var level := 0
     var sample := "Chưa có đệ tử"
@@ -2338,27 +2354,39 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
             break
     var plan := system._v57_alchemy_plan(state,site,recipe,level)
     if not bool(plan.get("ok",false)):
-        _facility_dash_label(parent,"ĐAN PHƯƠNG · CHƯA ĐỦ ĐIỀU KIỆN",16)
-        _facility_dash_label(parent,str(plan.get("reason",""))+" · "+sample,13).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        _facility_dash_empty_state(parent,"resources/manual","Chưa đủ điều kiện",str(plan.get("reason",""))+" · "+sample)
         return
     var output := StringName(plan.get("output_resource_id",""))
     var output_name := ResourceRegistry.new().display_name(output)
     var exact := int(plan.get("unit_schema",0)) == 3
     var product := _facility_dash_card(parent)
+    var product_frame := product.get_parent() as PanelContainer
+    product_frame.name = "AlchemyPilotProductHero"
+    var hero_style := IMPERIAL_UI02.surface_style("shell")
+    hero_style.content_margin_left = 14
+    hero_style.content_margin_right = 14
+    hero_style.content_margin_top = 12
+    hero_style.content_margin_bottom = 12
+    hero_style.shadow_size = 0
+    product_frame.add_theme_stylebox_override("panel",hero_style)
     var reveal := HBoxContainer.new()
-    reveal.add_theme_constant_override("separation",12)
+    reveal.add_theme_constant_override("separation",14)
     product.add_child(reveal)
-    _facility04_picture(reveal,_production_raster_texture(output),Vector2(88,88))
+    var image := _facility04_picture(reveal,_production_raster_texture(output),Vector2(96,96))
+    image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     var description := VBoxContainer.new()
     description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    description.add_theme_constant_override("separation",3)
     reveal.add_child(description)
-    var title := _facility_dash_label(description,output_name,20)
+    _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,Color("c9a96a"))
+    var title := _facility_dash_label(description,output_name,22,Color("f7f1e3"))
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _facility_dash_label(description,"Dự kiến %d viên · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],15)
-    var note := _facility_dash_label(description,sample+(" · Theo nhu cầu" if demand else ""),12)
+    var forecast := _facility_dash_label(description,"Dự kiến %d viên / mẻ · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],14,Color("ead09a"))
+    forecast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var note := _facility_dash_label(description,sample+(" · Theo nhu cầu" if demand else ""),13,Color("d8c9a5"))
     note.clip_text = true
-    note.tooltip_text = sample
-    _facility_dash_label(parent,"NGUYÊN LIỆU · Có / cần",14)
+    note.tooltip_text = note.text
+    _facility_dash_label(parent,"Nguyên liệu   ·   Có / cần",16)
     var inputs: Dictionary = plan.get("requirements_v3",{}) if exact else plan.get("requirements",{})
     var ids: Array = inputs.keys()
     ids.sort()
@@ -2380,12 +2408,17 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
         _facility_dash_resource(grid,id,"%d / %d" % [available,needed],detail,available >= needed)
     if output != &"":
         var stock := warehouse.v3_available_quantity(state,output) if exact else warehouse.available_quantity(state,output)
-        _facility_dash_label(description,"Kho: %d viên" % stock,13)
-        reveal.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
+        _facility_dash_label(description,"Trong kho: %d viên" % stock,13,Color("f7f1e3"))
+        product_frame.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
     var summary := _facility_dash_card(parent)
-    _facility_dash_label(summary,"Đủ vật liệu tham chiếu" if missing==0 else "Thiếu %d loại vật liệu"%missing,14,Color("235b4d") if missing==0 else Color("a33d32"))
+    var summary_frame := summary.get_parent() as PanelContainer
+    summary_frame.name = "AlchemyPilotMaterialStatus"
+    var summary_style := IMPERIAL_UI02.surface_style("quiet" if missing==0 else "warning")
+    summary_style.shadow_size = 0
+    summary_frame.add_theme_stylebox_override("panel",summary_style)
+    _facility_dash_label(summary,"Đủ vật liệu tham chiếu" if missing==0 else "Thiếu %d loại vật liệu"%missing,15,Color("235b4d") if missing==0 else Color("a33d32"))
     var quality := int(plan.get("selected_quality",0))
-    _facility_dash_label(summary,("Q%d · "%quality if quality>0 else "")+"%d phút danh định · chưa nhận mẻ" % int(plan.get("cycle_ticks",0)),12)
+    _facility_dash_label(summary,("Q%d · "%quality if quality>0 else "")+"%d phút danh định · chưa nhận mẻ" % int(plan.get("cycle_ticks",0)),13)
     if exact:
         var premium := bool(site.production_state.get("v3_use_graded_herbs",false))
         _facility_dash_label(summary,"Ưu tiên dược phẩm cao" if premium else "Tiết kiệm dược liệu",13)
@@ -2404,16 +2437,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
                             var saved := int(normal[key])-int(changed.get(key,0))
                             if saved > 0:
                                 _facility_dash_label(summary,"Giảm %d đv %s so với công thức chuẩn" % [saved,ResourceRegistry.new().display_name(StringName(key))],12,Color("235b4d")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _facility_dash_label(summary,"Điều kiện thợ, công trả và chỗ làm do lệnh native kiểm tra.",12).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var controls := Button.new()
-    controls.text = "Chọn đan phương & phẩm chất"
-    controls.custom_minimum_size.y = 36
-    controls.icon = IMPERIAL_UI02.texture("resources/jade_pills")
-    controls.expand_icon = true
-    controls.add_theme_constant_override("icon_max_width",22)
-    _facility04_action_skin(controls,true)
-    controls.pressed.connect(_ir04_open_recipe_controls)
-    summary.add_child(controls)
+    summary_frame.tooltip_text = "Vật liệu chỉ là tham chiếu; điều kiện thợ, tiền công và chỗ làm được kiểm tra khi nhận mẻ."
 
 func _ir04_open_recipe_controls() -> void:
     _facility_set_tab(1)
@@ -2587,29 +2611,41 @@ func _facility_dashboard_refresh() -> void:
                 for id in ResourceRegistry.V3_SPECIAL_HERBS:
                     _facility_dash_stock(special_grid,StringName(id))
         elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
-            # Golden Pilot: one clear recipe decision, one live production rail.
+            # Decision first: always-visible recipe action, large product art,
+            # compact materials, and one distinct live activity column.
             var split := HBoxContainer.new()
             split.name = "AlchemyGoldenPilotLayout"
             split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            split.add_theme_constant_override("separation",14)
+            split.add_theme_constant_override("separation",12)
             column.add_child(split)
             var recipe_column := VBoxContainer.new()
-            recipe_column.custom_minimum_size.x = 440
+            recipe_column.name = "AlchemyPilotRecipeColumn"
+            recipe_column.custom_minimum_size.x = 422
             recipe_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            recipe_column.size_flags_stretch_ratio = 1.55
+            recipe_column.add_theme_constant_override("separation",8)
             var activity_column := VBoxContainer.new()
-            activity_column.custom_minimum_size.x = 270
+            activity_column.name = "AlchemyPilotActivityColumn"
+            activity_column.custom_minimum_size.x = 280
             activity_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            activity_column.add_theme_constant_override("separation",8)
             split.add_child(recipe_column)
             split.add_child(activity_column)
-            _facility_dash_label(recipe_column,"ĐAN PHƯƠNG HIỆN HÀNH",16,Color("263a32"))
+            _alchemy_pilot_recipe_action(recipe_column)
             _facility_dash_recipe(recipe_column,site)
-            _facility_dash_jobs(activity_column,site,true)
             var state_card := _facility_dash_card(activity_column)
-            _facility_dash_label(state_card,"TRẠNG THÁI LÒ ĐAN",12,Color("77715f"))
-            _facility_dash_label(state_card,"Đang hoạt động" if site.status == BuildingSystem.STATUS_ACTIVE else "Tạm dừng",17,Color("263a32"))
+            var state_frame := state_card.get_parent() as PanelContainer
+            state_frame.name = "AlchemyPilotWorkStatus"
             var alchemy_jobs := system.alchemy_jobs(state,site)
             var assigned_alchemists := system.assigned_worker_ids(state,site)
-            _facility_dash_label(state_card,"%d / %d chỗ · %d mẻ" % [assigned_alchemists.size(),system.worker_slots(site),alchemy_jobs.size()],13,Color("77715f"))
+            _facility_dash_label(state_card,"Lò đan",17,Color("263a32"))
+            var status := _facility_dash_label(state_card,"Hoạt động" if site.status == BuildingSystem.STATUS_ACTIVE else "Tạm dừng",16,Color("235b4d") if site.status == BuildingSystem.STATUS_ACTIVE else Color("a33d32"))
+            status.tooltip_text = "Trạng thái công trình; không đồng nghĩa đang có mẻ sản xuất."
+            _facility_dash_label(state_card,"%d mẻ · %d / %d suất" % [alchemy_jobs.size(),assigned_alchemists.size(),system.worker_slots(site)],13,Color("77715f"))
+            if alchemy_jobs.is_empty():
+                _facility_dash_empty_state(activity_column,"resources/jade_pills","Chưa có mẻ","Mẻ đã nhận sẽ xuất hiện tại đây.")
+            else:
+                _facility_dash_jobs(activity_column,site,true)
         elif selected_building == SectMapPresentation.DEST_FORGE:
             var split := HBoxContainer.new()
             split.name = "ForgeGoldenPilotLayout"
