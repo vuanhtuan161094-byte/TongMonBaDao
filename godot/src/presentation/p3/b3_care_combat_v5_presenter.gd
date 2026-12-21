@@ -78,12 +78,12 @@ func _uses_approved_finite() -> bool:
     return true
 
 func _approved_view() -> Transform2D:
-    return _approved_finite.view(stage_rect,_camera_center,spectator_zoom()*_biome_intro_factor)
+    return _approved_finite.view(stage_rect,_camera_center,clampf(spectator_zoom(),1.0,1.15) if _camera_manual_zoom else 1.0)
 
 func _actor_draw_zoom() -> float:
     # Never enlarge a sprite beyond the source-pixel envelope just because
     # the viewport is smaller than the approved plate. No source resampling.
-    return minf(spectator_zoom(),_approved_view().x.x) if _uses_approved_finite() else spectator_zoom()
+    return minf(0.65,0.65*_approved_view().x.x) if _uses_approved_finite() else spectator_zoom()
 
 func set_biome_region(route_id: String) -> void:
     if route_id==_biome_route_id:
@@ -137,6 +137,9 @@ func set_biome_region(route_id: String) -> void:
     _biome_map_id=str(_biome_profile.get("map_id","R%02d" % int(_biome_profile.get("realm",0))))
     _biome_map_name=str(_biome_profile.get("name",""))
     _biome_realm=int(_biome_profile.get("realm",0))
+    if not _approved_arrival_row.is_empty():
+        _biome_map_id=str(_approved_arrival_row.get("id",_biome_map_id))
+        _biome_map_name=str(_approved_arrival_row.get("name",_biome_map_name))
     _biome_layout_mode=str(configured.get("layout_mode","profile_native"))
     _biome_viewport.add_child(_biome_world)
     _biome_world.set_process(false)
@@ -216,6 +219,8 @@ func biome_draw_receipt() -> Dictionary:
     receipt["legacy_atlas_surface_drawn"]=not _uses_approved_finite()
     if _uses_approved_finite():
         receipt["camera_projection"]="approved_blender_source_grid"
+        receipt["visible_source_fraction"]=_approved_finite.visible_source_fraction(stage_rect,_approved_view())
+        receipt["scene_framing"]="approved_full_plate_default"
         receipt["foreground_items"]=0
         receipt["source_geometry_sha256"]=_approved_finite.row.get("source_geometry_sha256","")
         receipt["arena_binding"]=_approved_finite.row.get("arena",{}).duplicate(true)

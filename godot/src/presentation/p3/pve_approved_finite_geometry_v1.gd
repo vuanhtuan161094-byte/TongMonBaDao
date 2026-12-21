@@ -89,17 +89,26 @@ func inverse(pixel: Vector2) -> Vector2:
     return q.clamp(Vector2.ZERO,GRID)
 
 func view(stage: Rect2, center: Vector2, zoom: float) -> Transform2D:
-    # A single aspect-preserving transform for scene, actors, telegraphs and input.
-    var fit:=minf(maxf(1.0,stage.size.x-76.0)/maxf(1.0,bounds.size.x),maxf(1.0,stage.size.y-126.0)/maxf(1.0,bounds.size.y))
-    var s:=maxf(0.05,fit*maxf(0.05,zoom))
-    var origin:=stage.get_center()-project(center)*s
+    # Default is the complete owner-approved camera plate, not a magnified
+    # crop of the tiny certified arena. Letterbox rather than distort.
+    var fit:=minf(stage.size.x/1280.0,stage.size.y/720.0)
+    var s:=maxf(0.01,fit*clampf(zoom,1.0,1.15))
     var pixels:=Vector2(1280,720)*s
-    for i in range(2):
-        if pixels[i]>=stage.size[i]:
-            origin[i]=clampf(origin[i],stage.end[i]-pixels[i],stage.position[i])
-        else:
-            origin[i]=stage.position[i]+(stage.size[i]-pixels[i])*0.5
+    var origin:=stage.get_center()-pixels*0.5
+    if zoom>1.001:
+        var offset: Vector2=(project(GRID*0.5)-project(center))*s
+        origin+=offset
+        for axis in range(2):
+            if pixels[axis]>stage.size[axis]:
+                origin[axis]=clampf(origin[axis],stage.end[axis]-pixels[axis],stage.position[axis])
+            else:
+                origin[axis]=stage.position[axis]+(stage.size[axis]-pixels[axis])*0.5
     return Transform2D(Vector2(s,0),Vector2(0,s),origin)
+
+func visible_source_fraction(stage: Rect2, transform: Transform2D) -> float:
+    var s:=transform.x.x
+    var visible:=Rect2(transform.origin,Vector2(1280,720)*s).intersection(stage)
+    return visible.get_area()/maxf(1.0,1280.0*720.0*s*s)
 
 func draw_surface(canvas: CanvasItem, stage: Rect2, texture: Texture2D, transform: Transform2D) -> void:
     canvas.draw_rect(stage,Color("10191b"))

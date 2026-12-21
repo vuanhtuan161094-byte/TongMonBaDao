@@ -115,7 +115,7 @@ jobs:
 
   realm30_art_transport:
     name: One-time verified Realm30 approved scenic binary transport
-    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[realm30-transport]') || contains(github.event.head_commit.message, '[realm30-geometry-bind]')) }}
+    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[realm30-transport]') || contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -165,8 +165,20 @@ jobs:
           python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
           python -m py_compile tools/art/original_world_factory/stage_realm30_finite_geometry.py
           python tools/art/original_world_factory/stage_realm30_finite_geometry.py
+      - uses: actions/setup-python@v5
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-restore]') }}
+        with:
+          python-version: '3.12'
+      - name: Restore exact passed finite geometry from CI50846555680
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-restore]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
+          python tools/art/original_world_factory/restore_realm30_geometry_pass.py
       - name: Existing native Godot scoped capture
-        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]') }}
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
@@ -181,26 +193,44 @@ jobs:
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$script"
           xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s "$script" -- "$GITHUB_WORKSPACE/realm30-native" --approved-geometry
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        if: ${{ always() && (contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]')) }}
         with:
           name: realm30-approved-geometry-runtime-review
           path: |
             godot/art/pve_direct_map/approved_realm30_geometry/
             realm30-native/
+            source_art/pve/realm30_geometry/
           if-no-files-found: warn
           retention-days: 30
       - name: Persist geometry and verified finite mappings (expected HEAD)
-        if: ${{ success() && contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        if: ${{ success() && (contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]')) }}
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = 'refs/heads/integration/pve-p0-playable-ui-20261103'
-          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
           git add -- source_art/pve/realm30_geometry/ godot/art/pve_direct_map/approved_realm30_geometry/
           if git diff --cached --quiet; then echo 'Exact geometry already persisted'; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Persist verified Realm30 geometry and finite arena mapping [skip ci]'
-          git push origin "HEAD:$GITHUB_REF"
+          # Concurrent work in unrelated areas is allowed. Rebase only the
+          # generated data commit, after exact ancestry and scoped-input checks.
+          # No force push, no overwrite, no rebasing user commits.
+          git fetch --unshallow origin "$GITHUB_REF" || git fetch origin "$GITHUB_REF"
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF"
+            tip="$(git rev-parse FETCH_HEAD)"
+            git merge-base --is-ancestor "$GITHUB_SHA" "$tip"
+            git diff --exit-code "$GITHUB_SHA" "$tip" -- \
+              godot/art/pve_direct_map/approved_realm30/ godot/art/pve_direct_map/approved_realm30_geometry/ \
+              source_art/pve/realm30_geometry/ godot/src/presentation/p3/pve_approved_finite_geometry_v1.gd \
+              godot/src/presentation/p3/pve_approved_realm_art_v1.gd godot/src/presentation/p3/b3_care_combat_v5_presenter.gd \
+              godot/tests/presentation/pve_realm_landscape_batch_capture.gd godot/src/simulation/combat/ \
+              tools/art/original_world_factory/realm30_geometry_runtime_pins.json \
+              tools/art/original_world_factory/restore_realm30_geometry_pass.py
+            git rebase "$tip"
+            if git push origin "HEAD:$GITHUB_REF"; then exit 0; fi
+          done
+          exit 1
 
   publish_web_after_smoke:
     name: Build canonical Web after smoke (public deployment only on explicit release)

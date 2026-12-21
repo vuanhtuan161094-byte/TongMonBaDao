@@ -360,6 +360,10 @@ func _run() -> void:
             await process_frame
             await RenderingServer.frame_post_draw
         var actual:=presenter.biome_draw_receipt()
+        if approved_only and float(actual.get("visible_source_fraction",0.0))<0.99:
+            push_error("REALM30_APPROVED_SCENERY_CROPPED "+route+" "+str(actual.get("visible_source_fraction",0.0)))
+            quit(1)
+            return
         if realm30_runtime:
             for probe in [Vector2(4.0,3.0),Vector2(18.0,10.0),Vector2(32.0,17.0)]:
                 var screen_point:Vector2=presenter.point_on_map(probe)
