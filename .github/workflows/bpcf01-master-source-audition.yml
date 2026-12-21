@@ -210,21 +210,76 @@ jobs:
     if: ${{ contains(github.event.head_commit.message, 'xianxia character pilot') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: tools/game-production/character-studio
-      - name: Acquire official artist base and reuse Blender toolchain
+      - name: Restore exact FBR01 artist source after upstream HTTP 403
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p xcp-output "$RUNNER_TEMP/xcp/bundle"
-          curl -fL --retry 3 --max-time 180 https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.2.0.zip -o "$RUNNER_TEMP/xcp/base.zip"
-          test "$(stat -c %s "$RUNNER_TEMP/xcp/base.zip")" = 49674480
-          sha256sum "$RUNNER_TEMP/xcp/base.zip" > xcp-output/source-observed.sha256
-          unzip -q "$RUNNER_TEMP/xcp/base.zip" -d "$RUNNER_TEMP/xcp/bundle"
+          mkdir -p xcp-output "$RUNNER_TEMP/xcp/bundle" "$RUNNER_TEMP/xcp/recovered"
+          curl -fsSL --retry 3 --max-time 180 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17375653640/zip" -o "$RUNNER_TEMP/xcp/fbr.zip"
+          echo "589d26859b4915ad9326cd8b426a0a25eef28696eca2c89fdd676f07983f0678  $RUNNER_TEMP/xcp/fbr.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/xcp/fbr.zip"
+          unzip -q "$RUNNER_TEMP/xcp/fbr.zip" -d "$RUNNER_TEMP/xcp/recovered"
+          SRC=$(find "$RUNNER_TEMP/xcp/recovered" -type f -name human-base-meshes-v1.2.0.zip)
+          RECEIPT=$(find "$RUNNER_TEMP/xcp/recovered" -type f -name source.sha256)
+          test -f "$SRC" && test -f "$RECEIPT"
+          test "$(stat -c %s "$SRC")" = 49674480
+          EXPECTED=$(awk 'NR==1 {print $1}' "$RECEIPT")
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          echo "$EXPECTED  $SRC" | sha256sum -c -
+          sha256sum "$SRC" > xcp-output/source-observed.sha256
+          printf '%s\n' 'FBR01 run 50651583166 artifact 17375653640 verified archive digest and original inner source.sha256' > xcp-output/source-provenance.txt
+          unzip -tq "$SRC"
+          unzip -q "$SRC" -d "$RUNNER_TEMP/xcp/bundle"
+      - name: Reuse FBR01 pinned Blender reader and image checks
+        run: |
+          set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq blender python3-pil
+          sudo apt-get install -y -qq python3-pil
+          mkdir -p "$RUNNER_TEMP/xcp/blender"
+          cd "$RUNNER_TEMP/xcp/blender"
+          B=https://download.blender.org/release/Blender4.5
+          curl -fL --retry 3 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fL --retry 3 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz
+      - name: Author editable proportion and costume mesh blockouts
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          python3 -m py_compile "$D/bpcf01_xianxia_pilot.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/bpcf01_xianxia_pilot.py" -- "$RUNNER_TEMP/xcp/bundle" xcp-output 2>&1 | tee xcp-output/blender.log
+          test "$(find xcp-output -name '*.blend' | wc -l)" -eq 3
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import json
+          p=Path("xcp-output")
+          r=json.loads((p/"receipt.json").read_text())
+          assert r["status"]=="RENDERED_BLOCKOUT_PENDING_VISUAL"
+          assert len(r["variants"])==3 and not r["master_approved"]
+          for item in r["variants"]:
+              for obj in item["renders"]:
+                  im=Image.open(p/obj["file"])
+                  assert im.mode=="RGBA" and im.getchannel("A").getextrema()[0]==0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xcp01-male-pilot-${{ github.sha }}
+          path: xcp-output/
+          retention-days: 14
+          if-no-files-found: warn
+ SHA256SUMS | sha256sum -c -
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/xcp/blender/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
       - name: Author editable proportion and costume mesh blockouts
         run: |
           set -euo pipefail
