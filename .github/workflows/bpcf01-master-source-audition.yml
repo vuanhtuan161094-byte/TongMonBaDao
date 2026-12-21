@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ !startsWith(github.event.head_commit.message, 'art(vfx): spectral master audition') }}
+    if: ${{ !contains(github.event.head_commit.message, 'spectral master audition') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -54,7 +54,7 @@ jobs:
           if-no-files-found: warn
 
   spectral-master:
-    if: ${{ startsWith(github.event.head_commit.message, 'art(vfx): spectral master audition') }}
+    if: ${{ contains(github.event.head_commit.message, 'spectral master audition') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
@@ -100,7 +100,7 @@ jobs:
           blender -b -t 4 --python-exit-code 1 --python tools/vfx/studio_v2/spectral_master_audition.py -- "$CANDIDATE" "$RUNNER_TEMP/model.glb" spectral-output 2>&1 | tee spectral-output/blender.log
           if [ "$CANDIDATE" = dragon ]; then
             for d in spectral-output/az*; do
-              ffmpeg -v error -framerate 16 -i "$d/%03d.png" -vf "format=rgba,split[a][b];[b]drawbox=x=0:y=0:w=iw:h=ih:color=0x141c24:t=fill:replace=1[bg];[bg][a]overlay=format=auto,format=yuv420p" -c:v libx264 -crf 19 "$d.mp4"
+              ffmpeg -v error -framerate 16 -i "$d/%03d.png" -f lavfi -i color=c=0x141c24:s=512x512:r=16 -filter_complex "[1:v][0:v]overlay=shortest=1,format=yuv420p" -c:v libx264 -crf 19 "$d.mp4"
             done
           fi
       - uses: actions/upload-artifact@v4
