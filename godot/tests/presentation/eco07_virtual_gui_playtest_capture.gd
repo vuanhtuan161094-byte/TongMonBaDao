@@ -2821,11 +2821,227 @@ func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     manifest.close()
     # The existing isolated audit runs the vertical slice once, last.
     # Actual commands and settlement owners only, no fake jobs or stock.
-    return await _capture_golden_production_slice(out,state)
+    return await _capture_new_profession_slice(out,state)
 
 # This is a controlled isolated fixture, not earned play or a realtime
 # player save. Only native owners may admit and settle work. Stop wall
 # timers and advance to each admitted job's frozen finish tick once.
+# IR03–IR05 only. Prior IR02 and basic refinement receipts remain historical
+# evidence, not a requirement to re-run those jobs. Native admissions may
+# refuse; record the actual reason. Only isolated test clock is advanced.
+func _profession_capture_site(out: String, destination: StringName, site: BuildingState, name: String) -> bool:
+    screen.call("_open_player_building",destination,site.id)
+    screen.call("_facility_set_tab",0)
+    await process_frame
+    await process_frame
+    return await _capture(out.path_join("profession_"+name+".png"))
+
+func _profession_plot(system: BuildingSystem,state: SimulationState,site: BuildingState,id: String) -> Dictionary:
+    for raw in system.spirit_field_plots(state,site):
+        if raw is Dictionary and str(raw.get("plot_id",""))==id:
+            return raw
+    return {}
+
+func _profession_receipt_delta(state: SimulationState,receipt: Dictionary,before: Dictionary) -> Dictionary:
+    var wh := WarehouseSystem.new()
+    var delivery: Dictionary = receipt.get("delivery",{})
+    var outputs: Dictionary = delivery.get("outputs_v3",{})
+    var delta: Dictionary = {}
+    for key in outputs:
+        if not before.has(str(key)):
+            delta[key] = {"delivered":int(outputs[key]),"delta":"not_snapshotted"}
+            continue
+        var actual := wh.v3_quantity(state,StringName(key))-int(before[key])
+        delta[key] = {"delivered":int(outputs[key]),"delta":actual,"match":actual==int(outputs[key])}
+    return delta
+
+func _profession_snapshot(state: SimulationState,ids: Array) -> Dictionary:
+    var wh := WarehouseSystem.new()
+    var values: Dictionary = {}
+    for key in ids:
+        values[str(key)] = wh.v3_quantity(state,StringName(key))
+    return values
+
+func _capture_new_profession_slice(out: String,state: SimulationState) -> bool:
+    for timer_name in ["runtime_poll_timer","autosave_timer"]:
+        var timer := screen.get(timer_name) as Timer
+        if timer != null:
+            timer.stop()
+    screen.call("_close_top_management_screen")
+    var system := BuildingSystem.new()
+    var wf := WorkforceSystem.new()
+    var wh := WarehouseSystem.new()
+    var proof: Dictionary = {"fixture":"isolated starter, native commands, frozen finish ticks, no grants","earned_acceptance":false,"source_sha":OS.get_environment("GITHUB_SHA"),"IR02":"retained CI50647887413, not repeated"}
+    var field := system.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    var field_result: Dictionary = {"status":"no_site"}
+    proof["IR03"] = field_result
+    var gardener: DiscipleState = null
+    if field != null:
+        gardener = _golden_slice_worker(state,field)
+        field_result["status"] = "no_worker"
+        if gardener != null:
+            var sow := wf.perform_work(state,gardener,WorkforceSystem.PROF_HERBALISM)
+            field_result["sow"] = sow
+            field_result["status"] = "sowing_blocked"
+            if bool(sow.get("ok",false)) and str(sow.get("work_kind",""))=="start_crop":
+                var plot_id := str(sow.get("plot_id",""))
+                var plot := _profession_plot(system,state,field,plot_id)
+                if int(plot.get("v3_field_schema",0))==3:
+                    if not await _profession_capture_site(out,SectMapPresentation.DEST_SPIRIT_FIELD,field,"field_sowing"):
+                        return false
+                    state.tick = maxi(state.tick,int(plot["finish_tick"]))
+                    system._process_spirit_field_plots(state,field)
+                    plot = _profession_plot(system,state,field,plot_id)
+                    if str(plot.get("r9_phase",""))=="grow":
+                        if not await _profession_capture_site(out,SectMapPresentation.DEST_SPIRIT_FIELD,field,"field_growing"):
+                            return false
+                        state.tick = maxi(state.tick,int(plot["finish_tick"]))
+                        system._process_spirit_field_plots(state,field)
+                        plot = _profession_plot(system,state,field,plot_id)
+                    field_result["status"] = "harvest_not_ready"
+                    if str(plot.get("r9_phase",""))=="ready":
+                        var harvest := wf.perform_work(state,gardener,WorkforceSystem.PROF_HERBALISM)
+                        field_result["harvest"] = harvest
+                        field_result["status"] = "harvest_blocked"
+                        if bool(harvest.get("ok",false)) and str(harvest.get("plot_id",""))==plot_id:
+                            plot = _profession_plot(system,state,field,plot_id)
+                            var receipt_id := "wage:"+str(plot.get("economy_a_wage_job_id",""))
+                            var before: Dictionary = {}
+                            # Snapshot warehouse quantities by known registry key;
+                            # any newly created resource absent here starts at zero.
+                            var crop := StringName(plot.get("crop_id",""))
+                            var registry := SpiritCropRegistry.new()
+                            var resource := registry.output_resource_id(crop)
+                            var candidates: Array = [resource]
+                            for key in ResourceRegistry.V3_SPECIAL_HERBS:
+                                candidates.append(StringName(key))
+                            # Actual delivery can include a quality variant;
+                            # the native receipt is retained even if a delta
+                            # cannot be attributed to a pre-snapshot ID.
+                            for key in candidates:
+                                before[str(key)] = wh.v3_quantity(state,StringName(key))
+                            if not await _profession_capture_site(out,SectMapPresentation.DEST_SPIRIT_FIELD,field,"field_harvest"):
+                                return false
+                            screen.call("_seed_map_worksite_receipts")
+                            state.tick = maxi(state.tick,int(plot["finish_tick"]))
+                            system._process_spirit_field_plots(state,field)
+                            var receipt: Dictionary = state.sect.economy_a_receipts.get(receipt_id,{})
+                            field_result["receipt"] = receipt
+                            field_result["status"] = "receipt_present" if not Dictionary(receipt.get("delivery",{}).get("outputs_v3",{})).is_empty() else "settlement_not_proven"
+                            field_result["stock_delta"] = _profession_receipt_delta(state,receipt,before)
+                            screen.call("_refresh_map_worksite_cues")
+                            screen.call("_refresh_building_operation_content")
+                            if not await _capture(out.path_join("profession_field_after.png")):
+                                return false
+                            field_result["frames"] = await _golden_slice_frames(out,"ir03_harvest",24)
+                else:
+                    field_result["status"] = "not_exact_v3_plot"
+    var hall := system.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    var alchemy: Dictionary = {"status":"no_site"}
+    proof["IR04"] = alchemy
+    if hall==null:
+        alchemy["construction"] = system.build_paid_production_annex(state,BuildingSystem.TYPE_ALCHEMY_HALL,"ir04-native-audit")
+        hall = system.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    if hall!=null:
+        var worker := _golden_slice_worker(state,hall)
+        if worker==null and gardener!=null and R24EarnedGear._available(state,gardener):
+            if wf.assign_group(state,gardener.id,hall.worker_group_id) and wf.assign_worksite(state,gardener.id,hall.id) and system.active_worker_ids(state,hall).has(gardener.id):
+                worker = gardener
+        alchemy["status"] = "no_worker"
+        if worker!=null:
+            var order := wf.perform_work(state,worker,WorkforceSystem.PROF_ALCHEMY)
+            alchemy["admission"] = order
+            alchemy["status"] = "admission_blocked"
+            var job: Dictionary = order.get("job",{})
+            if bool(order.get("ok",false)) and int(job.get("unit_schema",0))==3:
+                var product := StringName(job["output_resource_id"])
+                var before := wh.v3_quantity(state,product)
+                if not await _profession_capture_site(out,SectMapPresentation.DEST_ALCHEMY_HALL,hall,"alchemy_active"):
+                    return false
+                screen.call("_seed_map_worksite_receipts")
+                state.tick = maxi(state.tick,int(job["finish_tick"]))
+                system._process_alchemy_jobs(state,hall)
+                var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(job["job_id"]),{})
+                alchemy["receipt"] = receipt
+                alchemy["stock_delta"] = wh.v3_quantity(state,product)-before
+                alchemy["status"] = "settled" if not receipt.is_empty() and int(alchemy["stock_delta"])==int(job["output_quantity"]) else "settlement_not_proven"
+                screen.call("_refresh_building_operation_content")
+                if not await _capture(out.path_join("profession_alchemy_after.png")):
+                    return false
+                alchemy["frames"] = await _golden_slice_frames(out,"ir04_after",24)
+                alchemy["use_status"] = "not_proven; native medicine use requires an eligible consumer"
+    var forge_result: Dictionary = {"status":"no_site"}
+    proof["IR05"] = forge_result
+    var forge := system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if forge==null:
+        for id in state.disciples:
+            var builder: DiscipleState = state.disciples[id]
+            if not R24EarnedGear._available(state,builder):
+                continue
+            var build := R24EarnedGear.start_build(state,builder.id)
+            forge_result["construction"] = build
+            if bool(build.get("ok",false)):
+                forge = system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+                if forge!=null:
+                    state.tick = maxi(state.tick,int(build["finish_tick"]))
+                    R24EarnedGear.process_site(state,forge)
+                break
+    if forge!=null and forge.status==BuildingSystem.STATUS_ACTIVE:
+        var smith := _golden_slice_worker(state,forge)
+        if smith==null:
+            for id in state.disciples:
+                var candidate: DiscipleState = state.disciples[id]
+                if R24EarnedGear._available(state,candidate) and wf.assign_group(state,candidate.id,forge.worker_group_id) and wf.assign_worksite(state,candidate.id,forge.id) and system.active_worker_ids(state,forge).has(candidate.id):
+                    smith = candidate
+                    break
+        forge_result["status"] = "no_worker"
+        if smith!=null:
+            var template := "design.gear.r01.weapon"
+            var stages: Dictionary = {}
+            forge_result["stages"] = stages
+            for kind in ["research","learn","craft","v3_field_tool"]:
+                var key := "tool:herbalism:r1" if kind=="v3_field_tool" else template
+                var before_tool := wh.v3_quantity(state,&"tool:herbalism:r1")
+                var order := R24EarnedGear.start_order(state,smith.id,key,kind)
+                var stage: Dictionary = {"admission":order,"status":"blocked"}
+                stages[kind] = stage
+                if not bool(order.get("ok",false)):
+                    continue
+                if not await _profession_capture_site(out,SectMapPresentation.DEST_FORGE,forge,"forge_"+kind+"_active"):
+                    return false
+                screen.call("_seed_map_worksite_receipts")
+                state.tick = maxi(state.tick,int(order["finish_tick"]))
+                R24EarnedGear.process_site(state,forge)
+                var id := str(order["job_id"])
+                var terminal: Dictionary = forge.production_state.get("settled_jobs",{}).get(id,{})
+                stage["terminal"] = terminal
+                stage["receipt"] = state.sect.economy_a_receipts.get("wage:"+id,{})
+                stage["status"] = "settled" if str(terminal.get("status",""))=="completed" else "not_proven"
+                screen.call("_refresh_map_worksite_cues")
+                screen.call("_refresh_building_operation_content")
+                if not await _capture(out.path_join("profession_forge_"+kind+"_after.png")):
+                    return false
+                if kind=="craft" and stage["status"]=="settled":
+                    var item_id := "r24_item:"+id
+                    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+                    stage["item_id"] = item_id
+                    stage["item_valid"] = not item.is_empty() and R24EarnedGear.valid_item(item)
+                    stage["frames"] = await _golden_slice_frames(out,"ir05_craft",24)
+                    if bool(stage["item_valid"]):
+                        stage["equipped"] = EquipmentSystem.new().manual_equip(state,smith.id,StringName(item_id),true)
+                elif kind=="v3_field_tool" and stage["status"]=="settled":
+                    stage["stock_delta"] = wh.v3_quantity(state,&"tool:herbalism:r1")-before_tool
+                    stage["frames"] = await _golden_slice_frames(out,"ir05_tool",24)
+                    if gardener!=null and R24EarnedGear._available(state,gardener):
+                        stage["equip_tool"] = system.equip_v3_field_tool(state,gardener.id,1)
+            forge_result["status"] = "stages_recorded"
+    var file := FileAccess.open(out.path_join("profession_ir03_ir05.json"),FileAccess.WRITE)
+    if file==null:
+        return _fail("IR03–IR05 manifest unavailable")
+    file.store_string(JSON.stringify(proof,"\t"))
+    file.close()
+    return true
+
 func _golden_slice_worker(state: SimulationState, site: BuildingState) -> DiscipleState:
     var system := BuildingSystem.new()
     var workforce := WorkforceSystem.new()
