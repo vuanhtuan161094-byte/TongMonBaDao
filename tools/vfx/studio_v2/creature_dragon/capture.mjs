@@ -216,6 +216,8 @@ try {
       ribbons: info.ribbons,
       world_space_directions_degrees: directions,
       camera_rotates_between_directions: false,
+      selected_spirit_base_alpha: 0.14,
+      audition_reference_run: 50751244782,
       directional_silhouette_bounds: directionalBounds
     },
     outputs: {

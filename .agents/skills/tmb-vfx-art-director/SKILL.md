@@ -45,6 +45,9 @@ This is an explicitly owner-authorized **isolated offline 3D authoring exception
 - Read original video reference at 10.2s: scenery remains visible through body, thin golden filaments and rim define the head/spine/tail. Use true partial coverage, Fresnel, rest-space flowing energy, independent bone ribbons and spatial/time dissolution. Retain source anatomy and texture detail, no opaque gold shell.
 - First render three controlled variants with base alpha 0.08/0.14/0.20 on identical master, motion, camera and textured backdrop plus raw RGBA. Check actual alpha and choose after visual comparison; do not render all eight directions until the material is selected. Use scoped commit phrase 'creature vfx production: ethereal alpha audition'. No Blender, gameplay or native acceptance.
 
+### R4 material selection — 2026-12-21
+- Exact audition CI 50751244782 / artifact 17415878540, inspected same-pose 0.08/0.14/0.20 raw RGBA on two backgrounds; select base alpha 0.14 as a candidate. All three transmit scenery; improve weak head/edge/filament light locally rather than increasing global body coverage. Keep gold/pearl, narrower advected rest-space filaments, separately stronger pearl ribbons and preserved master. No model or gameplay change. Full 8-way render may proceed under owner A scope; new visual acceptance remains pending.
+
 ### Transfer and acceptance
 - Three.js footage/PNG is offline authoring evidence only. It is not Godot-native, Web game, PvE, combat, or owner visual acceptance.
 - Before any game use, inspect source at native 1× scale, alpha edges, emission interpretation, directional mapping, frame cadence, actor/terrain occlusion, memory and Web performance in the existing Godot 4.7.2 GL Compatibility route. Keep Art-First V4 G3/G3.5 and owner visual gates; preserve VFX/PvE HOLD.

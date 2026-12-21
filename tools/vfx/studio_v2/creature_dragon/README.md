@@ -17,9 +17,9 @@ The CI workflow downloads this exact public source and fails closed if the SHA-2
 ## Authoring method
 
 - Three.js 0.170.0, WebGLRenderer, GLTFLoader and AnimationMixer.
-- Fixed orthographic isometric camera (45° azimuth, 31.3° elevation); refined candidate uses 1.22 actor scale and 7.8/11.0 landscape/square frustum heights. Camera does not rotate between directions.
+- Fixed orthographic isometric camera (45° azimuth, 31.3° elevation); refined candidate uses 1.22 actor scale and 7.8/11.2 landscape/directional frustum heights. Camera does not rotate between directions.
 - The dragon's local +Z axis follows a compact five-point world-space Catmull–Rom S-curve. Eight headings cover the full 360° without moving the camera; start/mid/end silhouette bounds are checked for every heading.
-- Spectral MeshStandardMaterial clones preserve the source albedo/base-color map, normal map, alpha behavior, roughness, metalness, emissive map and environment response. The shader adds gold/pearl/jade radiance only; it does not recolor or rewrite the physical material.
+- Original GLB and PBR maps remain immutable. R4 uses derived transparent material coverage, selected base alpha 0.14, narrow gold/pearl flow, Fresnel rims and timed dissolution. The body stays transparent; localized highlights carry the form.
 - Independent body/core ribbons follow Spine1–5, Neck1–4 and Tail1–7 using a transported actor-local dorsal frame, not a camera-facing offset. The 64-segment Catmull–Rom ribbons sit on the dorsal surface with phase-lagged travelling waves; 176 particles trail the same animated chains.
 - A separate emissive render pass feeds a restrained multi-radius bloom composite. The emission sequence is exported separately from RGBA.
 - No camera-orbit trick, baked video cutout, procedural replacement of the source model, or in-game 3D runtime.
@@ -49,3 +49,6 @@ This is a **native Three.js offline render candidate**. It is not Godot-native a
 
 ## Ethereal material audition (owner correction)
 Run `npm run capture -- --alpha-audition --out /tmp/dragon-alpha` to compare 0.08, 0.14 and 0.20 base coverage. Same 135-degree cast, 1280x720 stage, original GLB and animation; 8 fps diagnostic clips, raw transparent stills, no full directional render. These are candidate optical parameters, not owner-approved or gameplay values.
+
+## R4 material selection
+CI 50751244782 / artifact 17415878540: actual three-level audition, same 135-degree camera and 2.5s pose. Selected 0.14 for recognizable form and transmission; the 0.08 sample is too faint and 0.20 has heavier coverage. R4 raises localized rim/filament radiance and pearl ribbon contrast, not the body opacity. Render all eight headings via the existing full capture command. Candidate only, pending review of new output.

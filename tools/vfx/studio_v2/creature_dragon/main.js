@@ -194,20 +194,21 @@ function makeSpectralMaterial(source) {
       [
         '#include <emissivemap_fragment>',
         'float face = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);',
-        'float rim = pow(1.0-face, 3.2);',
+        'float rim = pow(1.0-face, 4.2);',
         'vec3 p = vSpiritRest;',
         'float phase = p.z*5.0 - uSpectralTime*4.0;',
         'float warp = sin(p.x*8.0+p.y*6.0+phase*0.38)*0.55 + sin(p.y*13.0-p.z*3.5)*0.24;',
-        'float threads = pow(0.5+0.5*sin(phase+warp), 9.0);',
-        'float fine = pow(0.5+0.5*sin(p.z*11.0+p.x*7.0-p.y*4.0-uSpectralTime*5.2+warp), 17.0);',
+        'float threads = pow(0.5+0.5*sin(phase+warp), 13.0);',
+        'float fine = pow(0.5+0.5*sin(p.z*11.0+p.x*7.0-p.y*4.0-uSpectralTime*5.2+warp), 23.0);',
+        'float hairline = pow(0.5+0.5*sin(p.z*19.0-p.x*10.0+p.y*12.0-uSpectralTime*6.5+warp*2.1), 32.0);',
         'float breakup = 0.5+0.5*sin(p.z*3.2+p.x*4.1+p.y*5.2+sin(p.z*9.0)*0.8);',
         'float dissolve = smoothstep(0.0,0.28,uSpiritLife-breakup*0.72);',
         'float life = uSpiritLife*dissolve;',
         'float textureDetail = clamp(dot(diffuseColor.rgb, vec3(0.2126,0.7152,0.0722)),0.0,1.0);',
-        'float spiritCoverage = clamp((uSpiritAlpha*(0.42+0.58*textureDetail) + rim*0.29 + threads*0.075 + fine*0.035)*life*diffuseColor.a,0.0,0.52);',
+        'float spiritCoverage = clamp((uSpiritAlpha*(0.42+0.58*textureDetail) + rim*0.34 + threads*0.105 + fine*0.065 + hairline*0.035)*life*diffuseColor.a,0.0,0.52);',
         'vec3 gold = vec3(1.0,0.62,0.19);',
         'vec3 pearl = vec3(1.0,0.89,0.57);',
-        'vec3 spiritLight = gold*(0.10+rim*0.68+threads*0.40) + pearl*(fine*0.44+rim*rim*0.26);',
+        'vec3 spiritLight = gold*(0.035+rim*1.12+threads*0.83) + pearl*(fine*1.30+rim*rim*0.76+hairline*0.85);',
         'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
       ].join('\n')
     );
@@ -216,14 +217,14 @@ function makeSpectralMaterial(source) {
       [
         'vec3 spiritRGB = mix(totalEmissiveRadiance, outgoingLight, 0.10);',
         'if (uEmissionPass > 0.5) {',
-        ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.20+0.80*max(rim,max(threads,fine))));',
+        ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.10+0.90*max(rim,max(threads,max(fine,hairline)))));',
         '} else {',
         ' gl_FragColor = vec4(spiritRGB, spiritCoverage);',
         '}'
       ].join('\n')
     );
   };
-  material.customProgramCacheKey = () => 'tmb-ethereal-dragon-r3';
+  material.customProgramCacheKey = () => 'tmb-ethereal-dragon-r4';
   material.needsUpdate = true;
   return material;
 }
@@ -279,7 +280,7 @@ function createRibbon(name, boneNames, width, color, opacity, additive, surfaceO
         float edge = pow(max(0.0, 1.0 - abs(vUv.y * 2.0 - 1.0)), 1.25);
         float flow = 0.82 + 0.18 * sin(vUv.x * 25.0 - uTime * 6.2);
         float alpha = clamp(vAlpha * edge * flow * uOpacity, 0.0, 0.92);
-        vec3 color = uColor * (0.9 + 0.1 * sin(vUv.x * 13.0 - uTime * 2.6));
+        vec3 color = uColor * (0.95 + 0.15 * sin(vUv.x * 13.0 - uTime * 2.6));
         if (uEmissionPass > 0.5) gl_FragColor = vec4(color * 1.55, alpha);
         else gl_FragColor = vec4(color, alpha);
       }
@@ -340,7 +341,7 @@ function updateRibbon(system, time, envelope) {
     positions[(k + 1) * 3] = right.x; positions[(k + 1) * 3 + 1] = right.y; positions[(k + 1) * 3 + 2] = right.z;
 
     const flowEnvelope = 0.84 + 0.16 * (0.5 + 0.5 * travellingWave);
-    const alpha = taper * envelope * flowEnvelope * 0.62;
+    const alpha = taper * envelope * flowEnvelope * (system.name.includes('pearl') ? 0.90 : 0.42);
     alphas[k] = alpha;
     alphas[k + 1] = alpha;
   }
@@ -710,7 +711,7 @@ async function loadDragon() {
     renderer: rendererInfo,
     camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 11.2, directionalFrame: [768, 512], fixed: true },
     modelScale: 1.22,
-    spectralTreatment: 'ethereal derived coverage 0.08/0.14/0.20, Fresnel, rest-space energy filaments, dissolution; immutable GLB',
+    spectralTreatment: 'ethereal R4 selected base alpha 0.14; localized gold/pearl rim and narrow advected filaments, independently fading bone ribbons, immutable GLB',
     ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',
     particleCount: 176,
     directions: [0, 45, 90, 135, 180, 225, 270, 315],
