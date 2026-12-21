@@ -281,12 +281,31 @@ func _run() -> void:
                         quit(1)
                         return
                 eligible.append(index)
-        finite_realms=[]
-        if not eligible.is_empty():
-            for index in [eligible[0],eligible[floori(eligible.size()/2.0)],eligible.back()]:
-                if not finite_realms.has(index):
-                    finite_realms.append(index)
-        print("REALM30_APPROVED_IMPORT count=30 finite_ready=",eligible)
+        # Capture the verified finite routes directly once each; no repeated
+        # legacy landscape captures or Blender. Explicitly retain the
+        # original continuous R01 topology and validate the source-UV candidate
+        # remains separate from its canonical navigation identity.
+        finite_realms=eligible.duplicate()
+        var r01_nav:=SectIsometricWorldV1.pve_open_field_navigation_grid()
+        var r01_topology:=PveOpenWorldTopologyV1.build(r01_nav,Vector2(SectIsometricWorldV1.PVE_SPAWN_CELL)+Vector2(0.5,0.5))
+        var r01_row: Dictionary=routes.get("thanh_truc_lam",{})
+        var r01_candidate: Dictionary=r01_row.get("r01_uv_navigation_candidate",{})
+        if not bool(r01_topology.get("ok",false)) or str(r01_nav.get("source_map",""))!=PveOpenWorldTopologyV1.OPEN_FIELD_MAP or int(r01_topology.get("camp_count",0))!=20 or int(r01_topology.get("slots_per_camp",0))!=15:
+            push_error("R01_CANONICAL_NAVIGATION_FAIL")
+            quit(1)
+            return
+        if r01_candidate.is_empty() or bool(r01_candidate.get("physical_activation",true)):
+            push_error("R01_SOURCE_UV_CANDIDATE_FAIL")
+            quit(1)
+            return
+        var nav_receipt: Dictionary={"canonical_source_map":r01_nav["source_map"],"canonical_source_blob_sha":r01_nav["source_blob_sha"],"canonical_grid":[r01_nav["width"],r01_nav["height"]],"canonical_camps":r01_topology["camp_count"],"canonical_slots_per_camp":r01_topology["slots_per_camp"],"canonical_party_spawns":r01_topology["party_spawn_points"].size(),"source_uv_candidate":r01_candidate,"replacement_activated":false,"reason":"canonical X/Y and source UV are different topology; approved plate is partial coverage"}
+        var nf:=FileAccess.open(out.path_join("R01_navigation_receipt.json"),FileAccess.WRITE)
+        if nf==null:
+            quit(1)
+            return
+        nf.store_string(JSON.stringify(nav_receipt,"  "))
+        nf.close()
+        print("REALM30_APPROVED_IMPORT count=30 finite_ready=",eligible," R01 canonical topology retained")
     for realm in finite_realms:
         var route: String="hunt_r%02d"%realm
         var state:=SimulationState.new()
@@ -325,7 +344,7 @@ func _run() -> void:
         viewport.add_child(presenter)
         presenter.attach_session(session.battle)
         presenter.set_biome_region(session.region_id)
-        if realm==2 and natural_only and golden_only:
+        if approved_only or (realm==2 and natural_only and golden_only):
             var disciple: DiscipleState=state.disciples[StringName(id)]
             var view_rows: Dictionary={}
             view_rows[id]={"display_name":disciple.display_name,

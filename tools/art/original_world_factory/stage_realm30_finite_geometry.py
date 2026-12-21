@@ -96,8 +96,10 @@ def fit(g,prop,zdepth):
     xx=uu/50+vv/26;yy=uu/50-vv/26
     safe=np.isfinite(height)&np.isfinite(slope)&(slope<=20)&(wet==0)&(overlap==0)&(vis==1)
     candidate=g.get("finite_arena_candidate")
-    if not candidate:return None,"no_source_candidate"
-    center0=np.asarray(candidate["center_source_uv"],dtype=float)
+    # Preserve the authored candidate as first preference; if no local fit,
+    # search all visible source cells without weakening any clearance gate.
+    if not safe.any():return None,"no_clear_source_cells"
+    center0=np.asarray(candidate["center_source_uv"],dtype=float) if candidate else np.array([np.median(uu[safe]),np.median(vv[safe])])
     cam=g["camera"];rot=rotation(cam["rotation"]);loc=np.asarray(cam["location"]);scale=1280/float(cam["ortho_scale"])
     def project(x,y):
         u=(x+y)*25;v=(x-y)*13
@@ -116,13 +118,16 @@ def fit(g,prop,zdepth):
     side,up,down=60,180,40
     gx,gy=np.meshgrid(np.linspace(-18.5,18.5,75),np.linspace(-10.5,10.5,43))
     vx,vy=np.meshgrid(np.arange(37)-18,np.arange(21)-10)
-    offsets=[(0,0)]+[(u,v) for v in range(-144,145,24) for u in range(-180,181,30) if (u,v)!=(0,0)]
-    offsets.sort(key=lambda p:abs(p[0])+abs(p[1]))
-    start=min(.40,float(candidate["world_units_per_logical_cell"]))
-    scales=sorted({round(x,3) for x in (start,.40,.35,.30,.25,.20) if .20<=x<=start+1e-6},reverse=True)
-    for cell in scales:
-        for ou,ov in offsets:
-            u,v=center0+[ou,ov];cx=u/50+v/26;cy=u/50-v/26
+    local=[tuple(center0+[u,v]) for v in range(-144,145,24) for u in range(-180,181,30)]
+    local.sort(key=lambda p:abs(p[0]-center0[0])+abs(p[1]-center0[1]))
+    global_centers=[(float(uu[j,i]),float(vv[j,i])) for j in range(0,192,2) for i in range(0,192,2) if safe[j,i]]
+    global_centers.sort(key=lambda p:abs(p[0]-center0[0])+abs(p[1]-center0[1]))
+    centers=list(dict.fromkeys([tuple(center0)]+local+global_centers))
+    # Preserve prior scale floor and all slope/footprint/depth thresholds.
+    # Search the full visible source rather than shrinking or changing combat.
+    for cell in (.40,.35,.30,.25,.20):
+        for u,v in centers:
+            cx=u/50+v/26;cy=u/50-v/26
             covered=(abs(xx-cx)<=18.5*cell+cell_pad)&(abs(yy-cy)<=10.5*cell+cell_pad)
             if not covered.any() or not safe[covered].all():continue
             pr=project(cx+gx*cell,cy+gy*cell)
@@ -136,9 +141,13 @@ def fit(g,prop,zdepth):
             if prop[py,px].any() or np.max(abs(zdepth[py,px]-feet))>.35:continue
             # Every sampled body envelope must avoid nearer visible props.
             # Using max foot depth for the whole arena is conservative.
-            blockers=prop&(zdepth<float(np.max(feet))-.04)
+            # Same depth-envelope test on the bounding ROI, avoiding a
+            # full-image integral for each candidate.
+            lx=int(px.min())-side;hx=int(px.max())+side+1
+            ly=int(py.min())-up;hy=int(py.max())+down+1
+            blockers=prop[ly:hy,lx:hx]&(zdepth[ly:hy,lx:hx]<float(np.max(feet))-.04)
             integ=np.pad(blockers.astype(np.int32),((1,0),(1,0))).cumsum(0).cumsum(1)
-            x0=px-side;x1=px+side+1;y0=py-up;y1=py+down+1
+            x0=px-side-lx;x1=px+side+1-lx;y0=py-up-ly;y1=py+down+1-ly
             counts=integ[y1,x1]-integ[y0,x1]-integ[y1,x0]+integ[y0,x0]
             if counts.any():continue
             vertices=project(cx+vx*cell,cy+vy*cell)
@@ -150,6 +159,32 @@ def fit(g,prop,zdepth):
             if np.min(abs(det))<.5 or (det>0).any() and (det<0).any():continue
             return {"logical_grid":[36,20],"center_source_uv":[float(u),float(v)],"center_world_xy":[float(cx),float(cy)],"world_units_per_logical_cell":cell,"projected_vertices":np.round(pts.reshape(-1,2),4).tolist(),"covered_source_cells":int(covered.sum()),"sample_count":int(px.size),"max_ground_slope_deg":float(slope[covered].max()),"source_height_range":[float(height[covered].min()),float(height[covered].max())],"visible_prop_envelope":[side,up,down],"max_depth_projection_error":float(np.max(abs(zdepth[py,px]-feet))),"status":"finite_clear_projection"},""
     return None,"no_clear_depth_certified_arena"
+def r01_candidate(g):
+    # A source-U/V grid is not the canonical R01 X/Y navigation grid.
+    # Produce a durable, conservative connected-area candidate for alignment;
+    # do not identify it as the live source map or overwrite any Save.
+    from collections import deque
+    import base64
+    height=np.asarray(g["height"],dtype=float);slope=np.asarray(g["slope_degrees"],dtype=float)
+    visible=np.asarray(g["camera_visible"])==1
+    dry=np.isfinite(height)&np.isfinite(slope)&(slope<=20)&(np.asarray(g["water"])==0)&(np.asarray(g["conservative_mesh_overlap"])==0)
+    safe=dry&visible
+    seen=np.zeros((192,192),dtype=bool);largest=[]
+    for y,x in zip(*np.where(safe)):
+        if seen[y,x]:continue
+        q=deque([(int(y),int(x))]);seen[y,x]=True;component=[]
+        while q:
+            j,i=q.popleft();component.append((j,i))
+            for a,b in ((j-1,i),(j+1,i),(j,i-1),(j,i+1)):
+                if 0<=a<192 and 0<=b<192 and safe[a,b] and not seen[a,b]:
+                    seen[a,b]=True;q.append((a,b))
+        if len(component)>len(largest):largest=component
+    blocked=np.ones((192,192),dtype=np.uint8)
+    for j,i in largest:blocked[j,i]=0
+    summary={"schema":"tmb.realm30.r01_uv_navigation_candidate.v1","source_geometry_sha256":g["_source_sha"],"width":192,"height":192,"axis":"Blender source UV, not canonical R01 cell XY","source_uv_min":g["source_uv_min"],"source_uv_cell_size":g["source_uv_cell_size"],"total_cells":36864,"camera_visible_cells":int(visible.sum()),"dry_clear_cells":int(dry.sum()),"visible_dry_clear_cells":int(safe.sum()),"largest_connected_visible_cells":len(largest),"blocked_base64":base64.b64encode(blocked.tobytes()).decode(),"blocked_sha256":sha(blocked.tobytes()),"physical_activation":False}
+    (ARCHIVE/"R01_uv_navigation_candidate.json").write_text(json.dumps(summary,separators=(",",":"))+"\n")
+    return {k:v for k,v in summary.items() if k!="blocked_base64"}
+
 def main():
     require(os.environ.get("GITHUB_REPOSITORY",REPO)==REPO,"wrong repository")
     gp=json.loads((D/"realm30_geometry_runtime_pins.json").read_text());sp=json.loads((D/"pve_pxt06_realm30_geometry_pins.json").read_text())
@@ -159,6 +194,17 @@ def main():
         require(run["head_sha"]==p["head_sha"] and run["status"]=="completed" and run["conclusion"]=="success","source run not exact successful")
     require(len(gp["maps"])==len(sp["maps"])==len(ap["maps"])==len(reg["maps"])==30,"realm pins incomplete")
     ARCHIVE.mkdir(parents=True,exist_ok=True);DEST.mkdir(parents=True,exist_ok=True)
+    # The earlier CI produced valid geometry rows before its Godot JSON
+    # consumer failed. Restore just those certified rows by exact archive and
+    # member hashes; only seven rejected maps require a new depth search.
+    previous_pin={"id":17452904102,"bytes":110202,"sha256":"8b99f43d6db4186257224f57986b7ccbb9ca5fcc3179e809648572bab90dcf7f"}
+    with tempfile.TemporaryDirectory(prefix="realm30-reuse-") as t:
+        zp=exact_zip(previous_pin,pathlib.Path(t)/"previous.zip")
+        with zipfile.ZipFile(zp) as z:prior_raw=member(z,"arena_registry.json")
+    require(sha(prior_raw)=="826c69ced4dd78b5116830569434a51cc192a0e252c49f28e12d9e001fd0a47f","prior registry SHA")
+    prior=json.loads(prior_raw)
+    require(prior["schema"]=="tmb.realm30.approved_finite_geometry.v1" and prior["geometry_run_id"]==gp["run_id"] and prior["geometry_head_sha"]==gp["head_sha"] and prior["art_run_id"]==ap["source_run_id"] and prior["art_head_sha"]==ap["source_head_sha"],"prior registry provenance")
+    require(len(prior["maps"])==30,"prior maps incomplete")
     def one(row):
         k=row["id"];route=row["route_id"];apn={"id":row["artifact_id"],"sha256":row["archive_sha256"],"bytes":row["archive_bytes"]}
         with tempfile.TemporaryDirectory(prefix=k+"-") as t:
@@ -169,6 +215,25 @@ def main():
             g=json.loads(raw)
             require(g["id"]==receipt["id"]==k and sha(raw)==receipt["source_geometry_sha256"] and g["source_blend_sha256"]==receipt["source_blend_sha256"],"geometry receipt")
             require(g["schema"]=="tmb.realm30.source_geometry.v1" and not g["physical_activation"],"geometry scope")
+            old=prior["maps"][route]
+            require(old["id"]==k and old["route_id"]==route and old["png_sha256"]==row["png_sha256"]==sha((ART/(k+".png")).read_bytes()),"reused PNG binding")
+            require(old["source_geometry_sha256"]==sha(raw) and old["source_blend_sha256"]==g["source_blend_sha256"] and old["geometry_archive_sha256"]==gp["maps"][k]["sha256"],"reused geometry binding")
+            require(reg["maps"][route]["png_sha256"]==row["png_sha256"],"reused route binding")
+            archived=ARCHIVE/(k+".zip")
+            if archived.exists():require(sha(archived.read_bytes())==gp["maps"][k]["sha256"],"existing geometry differs")
+            else:archived.write_bytes(path.read_bytes())
+            if k=="R01":
+                g["_source_sha"]=sha(raw)
+                result=dict(old);result["r01_uv_navigation_candidate"]=r01_candidate(g)
+                result["depth_transfer"]="not_required"
+                print("REALM30_R01_CANDIDATE",json.dumps(result["r01_uv_navigation_candidate"]),flush=True)
+                return result
+            if old["activation"]=="verified_finite_projection":
+                arena=old["arena"]
+                require(arena["logical_grid"]==[36,20] and len(arena["projected_vertices"])==777 and arena["status"]=="finite_clear_projection","prior certificate")
+                result=dict(old);result["depth_transfer"]="reused_exact_ci50838207273";result["depth_bytes_read"]=0
+                print("REALM30_BIND",k,"reused_verified_finite_projection",flush=True)
+                return result
             source=exact_zip(apn,tmp/"review.zip")
             with zipfile.ZipFile(source) as z:
                 src=json.loads(member(z,k+"_source.json"));pack=json.loads(member(z,k+"_pack.json"));png=member(z,k+".png")
@@ -196,7 +261,7 @@ def main():
     # their existing terrain; never substitute a guessed arena.
     registry={"schema":"tmb.realm30.approved_finite_geometry.v1","geometry_run_id":gp["run_id"],"geometry_head_sha":gp["head_sha"],"art_run_id":ap["source_run_id"],"art_head_sha":ap["source_head_sha"],"maps":{r["route_id"]:r for r in rows}}
     (DEST/"arena_registry.json").write_text(json.dumps(registry,ensure_ascii=False,separators=(",",":"))+"\n")
-    summary={"geometry_archives":len(rows),"finite_projection_ready":[r["id"] for r in rows if r["activation"]=="verified_finite_projection"],"retained":[{"id":r["id"],"reason":r["reason"]} for r in rows if r["activation"]!="verified_finite_projection"],"depth_range_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="range"),"depth_full_fallback_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="whole_zip_verified"),"runtime_simulation_changed":False}
+    summary={"geometry_archives":len(rows),"reused_finite_rows":[r["id"] for r in rows if r.get("depth_transfer")=="reused_exact_ci50838207273"],"r01_uv_navigation_candidate":rows[0].get("r01_uv_navigation_candidate",{}),"finite_projection_ready":[r["id"] for r in rows if r["activation"]=="verified_finite_projection"],"retained":[{"id":r["id"],"reason":r["reason"]} for r in rows if r["activation"]!="verified_finite_projection"],"depth_range_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="range"),"depth_full_fallback_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="whole_zip_verified"),"runtime_simulation_changed":False}
     (DEST/"binding_receipt.json").write_text(json.dumps(summary,indent=2)+"\n")
     print("REALM30_BIND_RESULT",json.dumps(summary),flush=True)
 if __name__=="__main__":main()

@@ -36,7 +36,12 @@ func configure(route: String, art_row: Dictionary) -> bool:
         return false
     var arena: Dictionary=r.get("arena",{})
     var raw: Array=arena.get("projected_vertices",[])
-    if arena.get("logical_grid",[])!=[36,20] or raw.size()!=37*21 or str(arena.get("status",""))!="finite_clear_projection":
+    # Godot JSON numbers are floats. Array equality against integer literals
+    # rejects a valid JSON logical grid; validate each numeric dimension.
+    var logical_grid: Array=arena.get("logical_grid",[])
+    if logical_grid.size()!=2 or raw.size()!=37*21 or str(arena.get("status",""))!="finite_clear_projection":
+        return false
+    if float(logical_grid[0])!=GRID.x or float(logical_grid[1])!=GRID.y:
         return false
     for xy in raw:
         if not (xy is Array) or xy.size()!=2:
