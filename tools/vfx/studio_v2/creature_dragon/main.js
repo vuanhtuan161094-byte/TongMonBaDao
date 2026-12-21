@@ -113,11 +113,11 @@ const postMaterial = new THREE.ShaderMaterial({
         + (e7.rgb + e8.rgb) * 0.045;
       float bloomAlpha = max(e0.a, max(max(e1.a,e2.a), max(max(e3.a,e4.a), max(max(e5.a,e6.a), max(e7.a,e8.a)))));
       if (uMode > 0.5) {
-        gl_FragColor = vec4(e0.rgb, e0.a);
+        gl_FragColor = vec4(e0.rgb / max(e0.a, 0.001), e0.a);
       } else {
-        vec3 color = base.rgb + bloom * 0.42;
+        float alpha = max(base.a, min(1.0, bloomAlpha * 0.26));
+        vec3 color = (base.rgb + bloom * 0.26) / max(alpha, 0.001);
         color = color / (vec3(1.0) + color * 0.12);
-        float alpha = max(base.a, min(1.0, bloomAlpha * 0.42));
         gl_FragColor = vec4(color, alpha);
       }
       #include <colorspace_fragment>
@@ -129,6 +129,8 @@ const postMaterial = new THREE.ShaderMaterial({
 });
 postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMaterial));
 
+let spiritAlpha = 0.14;
+window.__SET_SPIRIT_ALPHA__ = (alpha) => { if (![0.08, 0.14, 0.20].includes(alpha)) throw Error('Unknown audition alpha'); spiritAlpha = alpha; };
 const spectralUniforms = [];
 const ribbonSystems = [];
 let particleSystem = null;
@@ -168,63 +170,63 @@ function setCameraSize(width, height) {
 }
 
 function makeSpectralMaterial(source) {
-  // Clone only: all source PBR values and texture slots remain authoritative.
-  // The spectral treatment is additive radiance, never an albedo/roughness/metalness rewrite.
+  // The source GLB remains immutable. A derived spirit surface deliberately changes coverage.
   const material = source.clone();
+  material.transparent = true;
+  material.depthWrite = false;
+  material.side = THREE.FrontSide;
+  material.alphaTest = 0;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uSpectralTime = { value: 0 };
+    shader.uniforms.uSpiritAlpha = { value: spiritAlpha };
+    shader.uniforms.uSpiritLife = { value: 1 };
     shader.uniforms.uEmissionPass = { value: 0 };
     spectralUniforms.push(shader.uniforms);
-
     shader.vertexShader = shader.vertexShader.replace(
-      '#include <common>',
-      '#include <common>\nvarying vec3 vSpectralLocalPos;'
-    );
-    shader.vertexShader = shader.vertexShader.replace(
-      '#include <project_vertex>',
-      '#include <project_vertex>\nvSpectralLocalPos = transformed;'
-    );
+      '#include <common>', '#include <common>\nvarying vec3 vSpiritRest;'
+    ).replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpiritRest = position;');
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <common>',
-      '#include <common>\nuniform float uSpectralTime;\nuniform float uEmissionPass;\nvarying vec3 vSpectralLocalPos;'
+      '#include <common>\nuniform float uSpectralTime;\nuniform float uSpiritAlpha;\nuniform float uSpiritLife;\nuniform float uEmissionPass;\nvarying vec3 vSpiritRest;'
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
       [
         '#include <emissivemap_fragment>',
-        'float spectralFacing = max(dot(normalize(normal), normalize(vViewPosition)), 0.0);',
-        'float spectralRim = pow(1.0 - spectralFacing, 3.0);',
-        'float spectralAxis = vSpectralLocalPos.z * 3.65 + vSpectralLocalPos.y * 1.35;',
-        'float spectralWaveA = 0.5 + 0.5 * sin(spectralAxis - uSpectralTime * 2.75);',
-        'float spectralWaveB = 0.5 + 0.5 * sin(spectralAxis * 1.72 + 1.4 - uSpectralTime * 1.9);',
-        'float spectralFlow = pow(smoothstep(0.24, 0.92, spectralWaveA), 1.65);',
-        'float spectralFlowB = pow(smoothstep(0.52, 0.96, spectralWaveB), 2.2);',
-        'float spectralPulse = 0.72 + 0.28 * sin(uSpectralTime * 2.1 + vSpectralLocalPos.z * 1.55);',
-        'vec3 spectralGold = vec3(1.0, 0.43, 0.12);',
-        'vec3 spectralPearl = vec3(1.0, 0.86, 0.60);',
-        'vec3 spectralJade = vec3(0.10, 0.62, 0.76);',
-        'totalEmissiveRadiance += spectralGold * (0.045 + spectralRim * 0.24);',
-        'totalEmissiveRadiance += spectralPearl * spectralFlow * 0.28 * spectralPulse;',
-        'totalEmissiveRadiance += spectralJade * spectralFlowB * (0.035 + spectralRim * 0.055);'
+        'float face = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);',
+        'float rim = pow(1.0-face, 3.2);',
+        'vec3 p = vSpiritRest;',
+        'float phase = p.z*5.0 - uSpectralTime*4.0;',
+        'float warp = sin(p.x*8.0+p.y*6.0+phase*0.38)*0.55 + sin(p.y*13.0-p.z*3.5)*0.24;',
+        'float threads = pow(0.5+0.5*sin(phase+warp), 9.0);',
+        'float fine = pow(0.5+0.5*sin(p.z*11.0+p.x*7.0-p.y*4.0-uSpectralTime*5.2+warp), 17.0);',
+        'float breakup = 0.5+0.5*sin(p.z*3.2+p.x*4.1+p.y*5.2+sin(p.z*9.0)*0.8);',
+        'float dissolve = smoothstep(0.0,0.28,uSpiritLife-breakup*0.72);',
+        'float life = uSpiritLife*dissolve;',
+        'float textureDetail = clamp(dot(diffuseColor.rgb, vec3(0.2126,0.7152,0.0722)),0.0,1.0);',
+        'float spiritCoverage = clamp((uSpiritAlpha*(0.42+0.58*textureDetail) + rim*0.29 + threads*0.075 + fine*0.035)*life*diffuseColor.a,0.0,0.52);',
+        'vec3 gold = vec3(1.0,0.62,0.19);',
+        'vec3 pearl = vec3(1.0,0.89,0.57);',
+        'vec3 spiritLight = gold*(0.10+rim*0.68+threads*0.40) + pearl*(fine*0.44+rim*rim*0.26);',
+        'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
       ].join('\n')
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
       [
-        'float spectralEmissionAlpha = clamp(max(max(totalEmissiveRadiance.r, totalEmissiveRadiance.g), totalEmissiveRadiance.b), 0.0, 1.0);',
+        'vec3 spiritRGB = mix(totalEmissiveRadiance, outgoingLight, 0.10);',
         'if (uEmissionPass > 0.5) {',
-        '  gl_FragColor = vec4(totalEmissiveRadiance, spectralEmissionAlpha);',
+        ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.20+0.80*max(rim,max(threads,fine))));',
         '} else {',
-        '  #include <opaque_fragment>',
+        ' gl_FragColor = vec4(spiritRGB, spiritCoverage);',
         '}'
       ].join('\n')
     );
   };
-  material.customProgramCacheKey = () => 'tmb-creature-spectral-pbr-r2';
+  material.customProgramCacheKey = () => 'tmb-ethereal-dragon-r3';
   material.needsUpdate = true;
   return material;
 }
-
 
 function createRibbon(name, boneNames, width, color, opacity, additive, surfaceOffset = 0.22, phaseLag = 0, waveAmplitude = 0.018) {
   const segments = 64;
@@ -338,7 +340,7 @@ function updateRibbon(system, time, envelope) {
     positions[(k + 1) * 3] = right.x; positions[(k + 1) * 3 + 1] = right.y; positions[(k + 1) * 3 + 2] = right.z;
 
     const flowEnvelope = 0.84 + 0.16 * (0.5 + 0.5 * travellingWave);
-    const alpha = taper * (0.48 + 0.52 * envelope) * flowEnvelope;
+    const alpha = taper * envelope * flowEnvelope * 0.62;
     alphas[k] = alpha;
     alphas[k + 1] = alpha;
   }
@@ -358,7 +360,7 @@ function createParticles() {
   const colors = new Float32Array(count * 3);
   const seeds = [];
   const anchors = [];
-  const palette = [new THREE.Color(0xffd58a), new THREE.Color(0x70d7e2), new THREE.Color(0xfff4d6)];
+  const palette = [new THREE.Color(0xffd58a), new THREE.Color(0xffc56c), new THREE.Color(0xfff4d6)];
   for (let i = 0; i < count; i++) {
     const seed = (i * 0.61803398875) % 1;
     seeds.push(seed);
@@ -435,7 +437,7 @@ function updateParticles(time, direction, envelope) {
     p.y += lift + Math.sin(seed * 17.0 + time * 3.0) * 0.055;
     const k = i * 3;
     positions[k] = p.x; positions[k + 1] = p.y; positions[k + 2] = p.z;
-    alphas[i] = Math.pow(1 - age, 1.38) * (0.38 + 0.62 * envelope);
+    alphas[i] = Math.pow(1 - age, 1.38) * envelope * 0.72;
   }
   particleSystem.geometry.attributes.position.needsUpdate = true;
   particleSystem.geometry.attributes.aAlpha.needsUpdate = true;
@@ -532,12 +534,14 @@ function renderAt(time, angleDegrees, width, height, mode) {
   );
   modelRoot.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
-  const envelope = 0.32 + 0.68 * (smoothstep(0.15, 1.2, time) * (1 - smoothstep(5.45, 6.0, time)));
+  const envelope = Math.max(0.06, smoothstep(0.0, 0.8, time) * (1 - smoothstep(4.9, 6.0, time)));
   for (const system of ribbonSystems) updateRibbon(system, time, envelope);
   updateParticles(time, castDirection, envelope);
 
   for (const uniforms of spectralUniforms) {
     if (uniforms.uSpectralTime) uniforms.uSpectralTime.value = time;
+    if (uniforms.uSpiritAlpha) uniforms.uSpiritAlpha.value = spiritAlpha;
+    if (uniforms.uSpiritLife) uniforms.uSpiritLife.value = Math.max(0.07, smoothstep(0.0, 0.8, time) * (1 - smoothstep(4.75, 6.0, time)));
   }
 
   setPass(0);
@@ -706,7 +710,7 @@ async function loadDragon() {
     renderer: rendererInfo,
     camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 11.2, directionalFrame: [768, 512], fixed: true },
     modelScale: 1.22,
-    spectralTreatment: 'source PBR maps, albedo, normal, alpha, roughness and metalness preserved; additive gold/pearl/jade spectral radiance',
+    spectralTreatment: 'ethereal derived coverage 0.08/0.14/0.20, Fresnel, rest-space energy filaments, dissolution; immutable GLB',
     ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',
     particleCount: 176,
     directions: [0, 45, 90, 135, 180, 225, 270, 315],

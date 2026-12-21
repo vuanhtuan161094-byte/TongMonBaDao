@@ -40,6 +40,11 @@ This is an explicitly owner-authorized **isolated offline 3D authoring exception
 - **Visual hierarchy:** preserve readable source anatomy first; spectral gold/pearl is the primary flow, jade/cyan is a restrained secondary accent, and selective bloom must not wash out scale texture, mane or facial silhouette. The separate emission output is a mask/data pass, not a replacement beauty render.
 - CI routing for this pilot is scoped: commit with the phrase 'creature vfx production' to execute the Three.js capture job; do not trigger the unrelated BPCF01 Blender audition matrix. That matrix is opt-in only.
 - Current refinement parameters are a technical candidate, not owner visual acceptance. Godot native 1×, alpha, occlusion, directional mapping, memory and Web performance remain separate gates.
+### Owner 2026-12-21 — ETHEREAL SPIRIT DRAGON correction
+- The accepted dragon model/animation is immutable, but the skill is an almost transparent golden energy apparition, not a solid PBR creature with glow. Source alpha is preserved in the GLB, NOT required unchanged in the derived VFX material. This supersedes the additive-only material rule for this pilot.
+- Read original video reference at 10.2s: scenery remains visible through body, thin golden filaments and rim define the head/spine/tail. Use true partial coverage, Fresnel, rest-space flowing energy, independent bone ribbons and spatial/time dissolution. Retain source anatomy and texture detail, no opaque gold shell.
+- First render three controlled variants with base alpha 0.08/0.14/0.20 on identical master, motion, camera and textured backdrop plus raw RGBA. Check actual alpha and choose after visual comparison; do not render all eight directions until the material is selected. Use scoped commit phrase 'creature vfx production: ethereal alpha audition'. No Blender, gameplay or native acceptance.
+
 ### Transfer and acceptance
 - Three.js footage/PNG is offline authoring evidence only. It is not Godot-native, Web game, PvE, combat, or owner visual acceptance.
 - Before any game use, inspect source at native 1× scale, alpha edges, emission interpretation, directional mapping, frame cadence, actor/terrain occlusion, memory and Web performance in the existing Godot 4.7.2 GL Compatibility route. Keep Art-First V4 G3/G3.5 and owner visual gates; preserve VFX/PvE HOLD.

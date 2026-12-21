@@ -73,6 +73,38 @@ try {
   if (!info.clips || info.clips.length !== 5) throw new Error('Expected all five source animation clips');
   if (!info.renderer || !info.renderer.webgl2) throw new Error('WebGL2 is unavailable in the capture browser');
 
+  if (args.includes('--alpha-audition')) {
+    const samples = [];
+    // Identical actor, timing and camera. The textured stage makes transmission visible.
+    await page.evaluate(() => {
+      document.documentElement.style.background = '#111c1b';
+      document.body.style.background = 'repeating-linear-gradient(135deg,rgba(190,205,170,.13) 0px,rgba(190,205,170,.13) 1px,transparent 1px,transparent 40px),radial-gradient(ellipse at 48% 50%,#5a6044,#263b36 60%,#111c1b)';
+    });
+    for (const alpha of [0.08, 0.14, 0.20]) {
+      const tag = 'alpha-' + Math.round(alpha*100).toString().padStart(2,'0');
+      await page.evaluate(a=>window.__SET_SPIRIT_ALPHA__(a), alpha);
+      const dir = path.join(out, tag);
+      await fs.mkdir(dir,{recursive:true});
+      for(let i=0;i<48;i++){
+        const time=i/8;
+        await page.evaluate(t=>window.__renderAt(t,135,1280,720,'rgba'),time);
+        await page.screenshot({path:path.join(dir,String(i).padStart(3,'0')+'.png'),animations:'disabled'});
+      }
+      execFileSync('ffmpeg',['-y','-v','error','-framerate','8','-i',path.join(dir,'%03d.png'),'-c:v','libx264','-crf','18','-pix_fmt','yuv420p',path.join(out,tag+'.mp4')]);
+      for (const [i,t] of [[0,1.25],[1,2.5],[2,4.0],[3,5.5]]) {
+        await page.evaluate(t=>window.__renderAt(t,135,1280,720,'rgba'),t);
+        await page.screenshot({path:path.join(out,tag+'-stage-'+i+'.png')});
+      }
+      await page.evaluate(()=>{document.documentElement.style.background='transparent';document.body.style.background='transparent';window.__renderAt(2.5,135,1280,720,'rgba');});
+      await page.screenshot({path:path.join(out,tag+'-raw.png'),omitBackground:true});
+      const diag = await page.evaluate(()=>window.__DRAGON_DIAGNOSTICS__());
+      samples.push({alpha,diag,preview:tag+'.mp4'});
+      await page.evaluate(()=>{document.documentElement.style.background='#111c1b';document.body.style.background='repeating-linear-gradient(135deg,rgba(190,205,170,.13) 0px,rgba(190,205,170,.13) 1px,transparent 1px,transparent 40px),radial-gradient(ellipse at 48% 50%,#5a6044,#263b36 60%,#111c1b)';});
+      await fs.rm(dir,{recursive:true,force:true});
+    }
+    await fs.writeFile(path.join(out,'alpha-audition.json'),JSON.stringify({status:'ALPHA_AUDITION_PENDING_VISUAL',sourceSha,samples,consoleErrors,pageErrors,owner_accepted:false},null,2));
+    if(consoleErrors.length||pageErrors.length||samples.some(x=>x.diag.glError!==0||!x.diag.base.alphaPixels))throw Error('Alpha audition render failure');
+  } else {
   const videoDir = path.join(out, '_video_frames');
   await fs.mkdir(videoDir, { recursive: true });
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -206,6 +238,7 @@ try {
   await fs.writeFile(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   await fs.writeFile(path.join(out, 'browser-errors.json'), JSON.stringify({ consoleErrors, pageErrors }, null, 2) + '\n');
   console.log(JSON.stringify({ status: manifest.status, video: videoInfo, directions: directions.length, framesPerDirection: sequenceFrames, sourceSha, renderer: info.renderer }, null, 2));
+  }
 } catch (error) {
   await fs.writeFile(path.join(out, 'browser-errors.json'), JSON.stringify({ consoleErrors, pageErrors }, null, 2) + '\n');
   await fs.writeFile(path.join(out, 'capture-error.txt'), (error.stack || error.message || String(error)) + '\n');

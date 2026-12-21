@@ -156,12 +156,19 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Render cinematic and eight-direction RGBA/emission sequences
+        env:
+          AUDITION: ${{ contains(github.event.head_commit.message, 'ethereal alpha audition') }}
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |
           set -euo pipefail
-          npm run capture -- --out "$GITHUB_WORKSPACE/creature-output"
+          if [[ "$AUDITION" == "true" ]]; then
+            npm run capture -- --out "$GITHUB_WORKSPACE/creature-output" --alpha-audition
+          else
+            npm run capture -- --out "$GITHUB_WORKSPACE/creature-output"
+          fi
 
       - name: Build contact sheets and validate actual output
+        if: ${{ !contains(github.event.head_commit.message, 'ethereal alpha audition') }}
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |
           set -euo pipefail
