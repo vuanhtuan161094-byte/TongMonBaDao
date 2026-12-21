@@ -157,7 +157,7 @@ function setCameraSize(width, height) {
   renderer.setSize(width, height, false);
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
-  const frustumHeight = width > height ? 7.8 : 11.0;
+  const frustumHeight = width > height ? 7.8 : 11.2;
   const aspect = width / height;
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
@@ -428,9 +428,9 @@ function updateParticles(time, direction, envelope) {
     const base = bone.getWorldPosition(new THREE.Vector3()).addScaledVector(dorsal, 0.28);
     const seed = particleSystem.seeds[i];
     const age = (time * 0.88 + seed * 0.97) % 1;
-    const drift = age * (0.20 + (i % 4) * 0.04);
-    const side = Math.sin(seed * 31.0 + time * 2.55) * (0.05 + age * 0.12);
-    const lift = age * (0.10 + (i % 3) * 0.035);
+    const drift = age * (0.12 + (i % 4) * 0.02);
+    const side = Math.sin(seed * 31.0 + time * 2.55) * (0.04 + age * 0.08);
+    const lift = age * (0.08 + (i % 3) * 0.025);
     const p = base.clone().addScaledVector(dir, -drift).addScaledVector(lateral, side);
     p.y += lift + Math.sin(seed * 17.0 + time * 3.0) * 0.055;
     const k = i * 3;
@@ -449,11 +449,11 @@ function makePath(angleDegrees) {
   // A compact five-point S-curve gives the creature a living trajectory while
   // keeping the full silhouette inside the fixed isometric capture frame.
   const points = [
-    direction.clone().multiplyScalar(-0.22).addScaledVector(lateral, -0.10).add(new THREE.Vector3(0, -0.08, 0)),
-    direction.clone().multiplyScalar(-0.10).addScaledVector(lateral, 0.07).add(new THREE.Vector3(0, 0.08, 0)),
-    direction.clone().multiplyScalar(0.02).addScaledVector(lateral, 0.18).add(new THREE.Vector3(0, 0.24, 0)),
-    direction.clone().multiplyScalar(0.12).addScaledVector(lateral, 0.06).add(new THREE.Vector3(0, 0.14, 0)),
-    direction.clone().multiplyScalar(0.22).addScaledVector(lateral, -0.10).add(new THREE.Vector3(0, -0.06, 0))
+    direction.clone().multiplyScalar(-0.10).addScaledVector(lateral, -0.012).add(new THREE.Vector3(0, -0.01, 0)),
+    direction.clone().multiplyScalar(-0.05).addScaledVector(lateral, 0.008).add(new THREE.Vector3(0, 0.010, 0)),
+    direction.clone().multiplyScalar(0.00).addScaledVector(lateral, 0.018).add(new THREE.Vector3(0, 0.035, 0)),
+    direction.clone().multiplyScalar(0.05).addScaledVector(lateral, 0.008).add(new THREE.Vector3(0, 0.010, 0)),
+    direction.clone().multiplyScalar(0.10).addScaledVector(lateral, -0.012).add(new THREE.Vector3(0, -0.01, 0))
   ];
   return { curve: new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5), direction, lateral };
 }
@@ -521,19 +521,20 @@ function renderAt(time, angleDegrees, width, height, mode) {
   updateAnimation(time);
   const progress = smoothstep(0.025, 0.975, THREE.MathUtils.clamp(time / DURATION, 0, 1));
   const position = pathCurve.getPointAt(progress);
-  const tangent = pathCurve.getTangentAt(progress).normalize();
+  const castAngle = THREE.MathUtils.degToRad(angleDegrees);
+  const castDirection = new THREE.Vector3(Math.sin(castAngle), 0, Math.cos(castAngle)).normalize();
   modelRoot.position.copy(position);
   modelRoot.position.y += Math.sin(time * 1.85) * 0.13;
   modelRoot.rotation.set(
     Math.sin(time * 0.72) * 0.024,
-    Math.atan2(tangent.x, tangent.z),
+    castAngle,
     Math.sin(time * 1.08) * 0.060
   );
   modelRoot.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
   const envelope = 0.32 + 0.68 * (smoothstep(0.15, 1.2, time) * (1 - smoothstep(5.45, 6.0, time)));
   for (const system of ribbonSystems) updateRibbon(system, time, envelope);
-  updateParticles(time, tangent, envelope);
+  updateParticles(time, castDirection, envelope);
 
   for (const uniforms of spectralUniforms) {
     if (uniforms.uSpectralTime) uniforms.uSpectralTime.value = time;
