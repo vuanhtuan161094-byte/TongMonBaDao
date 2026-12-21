@@ -101,7 +101,7 @@ try {
   ], { stdio: 'inherit' });
   await fs.rm(videoDir, { recursive: true, force: true });
 
-  await page.setViewportSize({ width: 512, height: 512 });
+  await page.setViewportSize({ width: 768, height: 512 });
   await page.evaluate(() => {
     document.documentElement.style.background = 'transparent';
     document.body.style.background = 'transparent';
@@ -112,7 +112,7 @@ try {
   const directionalBounds = [];
   for (const angle of directions) {
     for (const time of [0.18, 3.0, 5.82]) {
-      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 512, 512, 'rgba'), { time, angle });
+      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 768, 512, 'rgba'), { time, angle });
       const bounds = await page.evaluate(() => window.__DRAGON_BOUNDS__());
       directionalBounds.push({ direction: angle, time, ...bounds });
       if (bounds.base.empty || bounds.emission.empty || bounds.base.margin < 3 || bounds.emission.margin < 3) {
@@ -133,14 +133,14 @@ try {
     for (let frame = 0; frame < sequenceFrames; frame++) {
       const time = frame / sequenceFps;
       const stem = String(frame).padStart(3, '0') + '.png';
-      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 512, 512, 'rgba'), { time, angle });
+      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 768, 512, 'rgba'), { time, angle });
       await page.screenshot({
         path: path.join(rgbaDir, stem),
         fullPage: false,
         omitBackground: true,
         animations: 'disabled'
       });
-      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 512, 512, 'emission'), { time, angle });
+      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 768, 512, 'emission'), { time, angle });
       await page.screenshot({
         path: path.join(emissionDir, stem),
         fullPage: false,
@@ -188,8 +188,8 @@ try {
     },
     outputs: {
       video: { file: path.basename(videoPath), width: videoInfo.width, height: videoInfo.height, fps: videoInfo.r_frame_rate, duration: Number(videoInfo.duration) },
-      rgba: { directory: 'rgba/', width: 512, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA' },
-      emission: { directory: 'emission/', width: 512, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA emission mask' }
+      rgba: { directory: 'rgba/', width: 768, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA' },
+      emission: { directory: 'emission/', width: 768, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA emission mask' }
     },
     acceptance: {
       threejs_render: 'PASS',

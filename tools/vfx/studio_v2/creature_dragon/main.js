@@ -157,8 +157,8 @@ function setCameraSize(width, height) {
   renderer.setSize(width, height, false);
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
-  const frustumHeight = width > height ? 7.8 : 11.2;
   const aspect = width / height;
+  const frustumHeight = aspect >= 1.7 ? 7.8 : 11.2;
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;

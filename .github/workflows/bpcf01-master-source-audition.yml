@@ -181,7 +181,7 @@ jobs:
               assert len(files) == 576, (channel, len(files))
               for path in files:
                   image = Image.open(path)
-                  assert image.mode == "RGBA" and image.size == (512, 512), (path, image.mode, image.size)
+                  assert image.mode == "RGBA" and image.size == (768, 512), (path, image.mode, image.size)
                   lo, hi = image.getchannel("A").getextrema()
                   assert lo == 0 and hi > 0, (path, lo, hi)
           print("CREATURE_OUTPUT_VALIDATION_PASS")
