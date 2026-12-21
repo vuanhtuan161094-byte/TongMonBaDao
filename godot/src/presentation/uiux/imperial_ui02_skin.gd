@@ -1,6 +1,24 @@
 extends RefCounted
 ## Presentation-only integration. Existing buttons, values and command connections remain authoritative.
 const ROOT := "res://art/uiux/imperial_ui02/"
+# One shared material grammar for HUD, navigation, facilities and management.
+# Existing raster assets remain the source of the frame and icon artwork.
+const PALETTE := {
+    "jade_deep": Color("0c2827"),
+    "jade": Color("153b34"),
+    "jade_lift": Color("234a3f"),
+    "jade_edge": Color("587568"),
+    "gold": Color("c9a96a"),
+    "gold_light": Color("ead09a"),
+    "ivory": Color("eee6d3"),
+    "ivory_light": Color("f7f1e3"),
+    "ink": Color("263a32"),
+    "muted": Color("77715f"),
+    "cinnabar": Color("a34b42"),
+    "line": Color("c7b991")
+}
+const TYPE_SCALE := {"caption":12,"body":14,"body_strong":15,"section":20,"title":28,"hero":34}
+const SPACE := {"xs":4,"sm":8,"md":12,"lg":16,"xl":24}
 const FX := preload("res://src/presentation/uiux/imperial_ui02_fx.gd")
 const FACILITY := {"main_hall":"main_hall","residence":"disciple_residence","guidance":"recruitment_altar","cultivation":"cultivation_altar","ren_than_duong":"body_training","medicine":"medicine_hall","alchemy_hall":"alchemy","forge":"forge","mine":"mine","linh_forest":"forest","spirit_field":"field","warehouse":"warehouse","gate":"sect_gate"}
 const GLYPHS := {"spirit_stone":"resources/ling_stone","wood":"resources/spirit_wood","leaf":"resources/herb","ore":"resources/ore","resource":"resources/cargo","recruit_order":"resources/disciple_token","bed":"facilities/disciple_residence","guide":"facilities/recruitment_altar","gate":"facilities/sect_gate","hall":"facilities/main_hall","temple":"facilities/main_hall","person":"facilities/disciple","portrait":"facilities/disciple","worker":"facilities/disciple","map":"facilities/world_map","hunt":"facilities/pve","warehouse":"facilities/warehouse"}
@@ -44,20 +62,72 @@ static func _style(key: String, m: Vector4, content: Vector4, tint: Color = Colo
     _style_cache[cache_key] = s
     return s
 
+static func surface_style(role: String = "paper", state: String = "normal") -> StyleBoxFlat:
+    var fill: Color = PALETTE["ivory"]
+    var edge: Color = PALETTE["line"]
+    match role:
+        "shell":
+            fill = PALETTE["jade_deep"]
+            edge = PALETTE["gold"]
+        "jade", "metric":
+            fill = PALETTE["jade"]
+            edge = PALETTE["jade_edge"]
+        "selected":
+            fill = PALETTE["jade_lift"]
+            edge = PALETTE["gold"]
+        "quiet":
+            fill = PALETTE["ivory_light"]
+            edge = Color(0,0,0,0)
+        "warning":
+            fill = Color("f2e7d8")
+            edge = PALETTE["cinnabar"]
+    if state == "hover":
+        edge = PALETTE["gold_light"]
+        fill = fill.lightened(0.045)
+    elif state == "pressed":
+        fill = fill.darkened(0.055)
+    elif state == "disabled":
+        fill = fill.darkened(0.035)
+        edge = PALETTE["muted"]
+    var style := StyleBoxFlat.new()
+    style.bg_color = fill
+    style.border_color = edge
+    style.set_border_width_all(0 if role == "quiet" else 1)
+    style.set_corner_radius_all(8)
+    style.shadow_color = Color(0.02,0.04,0.03,0.16)
+    style.shadow_size = 0 if role in ["quiet","metric"] else 2
+    style.shadow_offset = Vector2(0,2)
+    style.content_margin_left = 10
+    style.content_margin_right = 10
+    style.content_margin_top = 8
+    style.content_margin_bottom = 8
+    return style
+
+static func skin_surface(target: Control, role: String = "paper", state: String = "normal") -> void:
+    target.add_theme_stylebox_override("panel",surface_style(role,state))
+
 static func skin_button(button: Button, primary: bool, glyph_offset: bool = false) -> void:
     var key := "ui/gold_button" if primary else "ui/jade_button"
     var inset := Vector4(43,2,5,2) if glyph_offset else Vector4(5,2,5,2)
     var margin := Vector4(28,14,28,14)
-    for state in ["normal","hover","pressed"]:
+    for state in ["normal","hover","pressed","disabled"]:
         var tint := Color.WHITE
         if state == "hover": tint = Color(1.12,1.12,1.12)
         elif state == "pressed": tint = Color(0.82,0.87,0.84)
+        elif state == "disabled": tint = Color(0.72,0.74,0.68,0.82)
         var s := _style(key,margin,inset,tint)
         if s != null:
             button.add_theme_stylebox_override(state,s)
-    var foreground := Color("23332a") if primary else Color("f7f1d8")
-    for state in ["font_color","font_hover_color","font_pressed_color"]:
+    var focus := StyleBoxFlat.new()
+    focus.bg_color = Color(0,0,0,0)
+    focus.border_color = PALETTE["gold_light"]
+    focus.set_border_width_all(2)
+    focus.set_corner_radius_all(6)
+    button.add_theme_stylebox_override("focus",focus)
+    var foreground: Color = PALETTE["ink"] if primary else PALETTE["ivory_light"]
+    for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
         button.add_theme_color_override(state,foreground)
+    button.add_theme_color_override("font_disabled_color",PALETTE["muted"])
 
 static func skin_panel(panel: Control, parchment: bool = false) -> void:
     var key := "ui/parchment_panel" if parchment else "ui/jade_panel"
@@ -91,17 +161,17 @@ static func _nav_style(active: bool, state: String, external_glyph: bool) -> Sty
     if _nav_style_cache.has(key):
         return _nav_style_cache[key] as StyleBoxFlat
     var style := StyleBoxFlat.new()
-    style.bg_color = Color("34483b") if active else Color("102e2b")
-    style.border_color = Color("d7bd7b") if active else Color("567466")
+    style.bg_color = PALETTE["jade_lift"] if active else PALETTE["jade_deep"]
+    style.border_color = PALETTE["gold"] if active else PALETTE["jade_edge"]
     if state == "hover":
-        style.bg_color = Color("3c5040") if active else Color("21463e")
-        style.border_color = Color("d7bd7b")
+        style.bg_color = PALETTE["jade_lift"] if active else PALETTE["jade"]
+        style.border_color = PALETTE["gold_light"]
     elif state == "pressed":
-        style.bg_color = Color("24392f")
-        style.border_color = Color("e1c78b")
+        style.bg_color = Color("102f2b")
+        style.border_color = PALETTE["gold_light"]
     elif state == "focus":
         style.draw_center = false
-        style.border_color = Color("f0d89a")
+        style.border_color = PALETTE["gold_light"]
     style.set_border_width_all(2 if active or state == "focus" else 1)
     style.set_corner_radius_all(7 if external_glyph else 5)
     if state != "focus":
@@ -119,7 +189,7 @@ static func _nav_style(active: bool, state: String, external_glyph: bool) -> Sty
 static func skin_navigation(button: Button, active: bool, external_glyph: bool = false) -> void:
     for state in ["normal","hover","pressed","focus"]:
         button.add_theme_stylebox_override(state,_nav_style(active,state,external_glyph))
-    var ink := Color("f3dba1") if active else Color("f1ebd9")
+    var ink: Color = PALETTE["gold_light"] if active else PALETTE["ivory_light"]
     for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
         button.add_theme_color_override(state,ink)
     button.add_theme_constant_override("h_separation",6)
@@ -136,7 +206,8 @@ static func skin_navigation(button: Button, active: bool, external_glyph: bool =
             accent.offset_right = -3.0
             accent.offset_top = 3.0
             accent.offset_bottom = 19.0
-            accent.modulate.a = 0.95 if active else 0.42
+            accent.visible = active
+            accent.modulate.a = 0.95
 
 static func skin_tab(button: Button, key: String, active: bool) -> void:
     skin_navigation(button,active)
@@ -211,8 +282,8 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
     var top := resource_label.get_parent() as Control
     if top != null:
         var header := StyleBoxFlat.new()
-        header.bg_color = Color("102a2a")
-        header.border_color = Color("bda36a")
+        header.bg_color = PALETTE["jade_deep"]
+        header.border_color = PALETTE["gold"]
         header.border_width_bottom = 2
         top.add_theme_stylebox_override("panel",header)
         _picture(top,"ImperialUI02Emblem","ui/sect_emblem",Vector2(9,1),Vector2(65,69))
@@ -226,7 +297,7 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
         var legacy_stone := top.get_node_or_null("ImperialUI02SpiritStone") as Control
         if legacy_stone != null:
             legacy_stone.hide()
-        _hud_balance_chip(top,"ImperialTreasuryChip","Quỹ tông môn","facilities/warehouse",Vector2(833,4),Vector2(205,40))
+        _hud_balance_chip(top,"ImperialTreasuryChip","Quỹ tông môn","resources/gold_orb",Vector2(833,4),Vector2(205,40))
         _hud_balance_chip(top,"ImperialStoneChip","Linh Thạch","resources/ling_stone",Vector2(1044,4),Vector2(222,40))
         resource_label.position = Vector2(833,44)
         resource_label.size = Vector2(433,24)

@@ -15,13 +15,13 @@ var _imperial_ui02_live := IMPERIAL_UI02_LIVE.new()
 var _imperial_ui02_env: Node2D
 var _imperial_ui02_env_clip: Control
 var _imperial_ui02_env_elapsed := 0.0
-const ART05_GOLD := Color("c9b88f")
+const ART05_GOLD := Color("c9a96a")
 const MAP01_HUD_TOP = preload("res://art/onegame_world_r2/map01_hud_top.svg")
 const MAP01_HUD_BOTTOM = preload("res://art/onegame_world_r2/map01_hud_bottom.svg")
-const ART05_WHITE := Color("f0edf5")
-const ART05_MUTE := Color("b9adc8")
-const ART05_DEEP := Color("1a1727")
-const ART05_JADE := Color("3d304d")
+const ART05_WHITE := Color("f7f1e3")
+const ART05_MUTE := Color("b7ad95")
+const ART05_DEEP := Color("0c2827")
+const ART05_JADE := Color("153b34")
 const ART05_FRAME = preload("res://src/presentation/uiux/sect_premium_panel_v1.gd")
 const ART06_WORLD = preload("res://src/presentation/uiux/sect_world_atmosphere_v1.gd")
 const SECT_RUNTIME_PERF_HUD = preload("res://src/presentation/p3/sect_runtime_perf_hud.gd")
@@ -846,7 +846,7 @@ func _facility_apply_tab() -> void:
             title.tooltip_text = building_operation_body.tooltip_text
     var overview_action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
     if overview_action != null:
-        overview_action.visible = overview
+        overview_action.visible = overview and selected_building != SectMapPresentation.DEST_ALCHEMY_HALL
         overview_action.text = "Điều hành  ›" if dashboard else "Mở điều hành  ›"
         IMPERIAL_UI02.skin_navigation(overview_action,true)
         overview_action.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -945,8 +945,10 @@ func _facility_fullscreen_reflow() -> void:
     building_operation_panel.position = Vector2.ZERO
     building_operation_panel.size = Vector2(1280,720)
     building_operation_panel.z_index = 90
-    var shell_style := _art05_style(Color("0b2728"),Color("bda36a"),1,0)
-    shell_style.shadow_size = 0
+    var shell_style := IMPERIAL_UI02.surface_style("shell")
+    shell_style.set_corner_radius_all(0)
+    shell_style.set_border_width_all(0)
+    shell_style.border_width_bottom = 1
     building_operation_panel.add_theme_stylebox_override("panel",shell_style)
     var stray_corner := building_operation_panel.get_node_or_null("ImperialFrameGoldCorner") as Control
     if stray_corner != null:
@@ -960,6 +962,7 @@ func _facility_fullscreen_reflow() -> void:
     building_operation_title.position = Vector2(30,13)
     building_operation_title.size = Vector2(980,42)
     building_operation_title.add_theme_font_size_override("font_size",32)
+    building_operation_title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     building_operation_title.add_theme_color_override("font_color",SECT_UI_THEME.GOLD)
     for child in building_operation_panel.get_children():
         if child is Label and child not in [
@@ -1008,7 +1011,9 @@ func _facility_fullscreen_reflow() -> void:
     if reading_surface != null:
         reading_surface.position = Vector2(646,234)
         reading_surface.size = Vector2(602,434)
-        var reading_style := _art05_style(Color("f4e6c6"),Color("bda36a"),1,12)
+        var reading_style := IMPERIAL_UI02.surface_style("paper")
+        reading_style.bg_color = Color("eee6d3")
+        reading_style.border_color = Color("c7b991")
         reading_style.shadow_size = 0
         reading_surface.add_theme_stylebox_override("panel",reading_style)
     var art := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
@@ -1063,8 +1068,7 @@ func _facility_fullscreen_reflow() -> void:
     if building_operation_live_panel != null:
         building_operation_live_panel.position = Vector2(655,282)
         building_operation_live_panel.size = Vector2(579,341)
-        building_operation_live_panel.add_theme_stylebox_override("panel",_art05_style(
-            SECT_UI_THEME.SURFACE,SECT_UI_THEME.BORDER,1,10))
+        building_operation_live_panel.add_theme_stylebox_override("panel",IMPERIAL_UI02.surface_style("quiet"))
     if building_operation_live_scroll != null:
         building_operation_live_scroll.position = Vector2(12,12)
         building_operation_live_scroll.size = Vector2(551,316)
@@ -1322,7 +1326,8 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     panel.set_meta("ui03_owned_card",true)
     panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     panel.custom_minimum_size = Vector2(0,68)
-    var style := _art05_style(Color("183631"),Color("58766b"),1,6)
+    var style := IMPERIAL_UI02.surface_style("metric")
+    style.set_corner_radius_all(7)
     style.shadow_size = 0
     style.content_margin_left = 10
     style.content_margin_right = 8
@@ -1351,11 +1356,11 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     col.add_theme_constant_override("separation",0)
     row.add_child(col)
-    var caption := _facility_dash_label(col,title,12,Color("c9d7c3"))
+    var caption := _facility_dash_label(col,title,12,Color("d9d0b6"))
     caption.clip_text = true
     caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     caption.tooltip_text = title
-    var value := _facility_dash_label(col,amount,23,Color("f5dda0"))
+    var value := _facility_dash_label(col,amount,23,Color("ead09a"))
     value.name = "MetricValue"
     value.clip_text = true
     value.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -1420,11 +1425,15 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
         more.pressed.connect(_facility_set_tab.bind(2))
         row.add_child(more)
     if jobs.is_empty():
-        var empty := _facility_dash_label(parent,"Chưa có đơn đang làm. Mở Điều hành để bắt đầu.",14,Color("5c6850"))
-        empty.tooltip_text="Không có mẻ đang thực hiện; không có tiến độ hoặc thành phẩm để hiển thị."
+        _facility_dash_empty_state(parent,
+            "resources/jade_pills" if site.building_type == BuildingSystem.TYPE_ALCHEMY_HALL else "resources/manual",
+            "Chưa có mẻ đang thực hiện",
+            "Khi có đệ tử nhận việc, tiến độ và thành phẩm thực tế sẽ xuất hiện tại đây.",
+            "Mở Điều hành",Callable(self,"_facility_set_tab").bind(1))
         return
     var mine := site.building_type == BuildingSystem.TYPE_MINE
-    var grid := _facility_dash_grid(parent,3)
+    var columns := 1 if site.building_type == BuildingSystem.TYPE_ALCHEMY_HALL else (2 if site.building_type == BuildingSystem.TYPE_R24_FORGE else 3)
+    var grid := _facility_dash_grid(parent,columns)
     grid.name = "Facility04Jobs"
     var kinds := {"build":"Xây dựng","craft":"Rèn","specialized":"Rèn chuyên sâu","chase":"Rèn cao phẩm","enhance":"Cường hóa","enhance_crystal":"Huyền Tinh","enhance_ward":"Hộ Luyện Phù","research":"Nghiên cứu","learn":"Học bản vẽ","rare_learn":"Bản vẽ hiếm","upgrade":"Nâng cấp","inscribe":"Khắc phù","v3_refine_material":"Tinh luyện","v3_field_tool":"Chế công cụ","promote":"Tấn phẩm","ascend":"Thăng cấp","transfer":"Chuyển cường hóa","reroll":"Tẩy luyện","refine":"Tinh chỉnh"}
     var shown := 0
@@ -1777,30 +1786,13 @@ func _facility04_prof_level(actor: DiscipleState, site: BuildingState) -> int:
 # readable filled control at 36px. Keep the approved painted icons/frames,
 # and use a solid antique-gold interaction surface with a visible focus ring.
 func _facility04_action_skin(button: Button, primary: bool) -> void:
-    IMPERIAL_UI02.skin_navigation(button,primary)
-    if not primary or button.disabled:
-        return
-    for mode in ["normal","hover","pressed","focus"]:
-        if not _facility04_gold_styles.has(mode):
-            var bg := Color("d8b468")
-            if mode == "hover":
-                bg = Color("f1d18b")
-            elif mode == "pressed":
-                bg = Color("c19a51")
-            var style := _art05_style(bg,Color("906c35"),1,6)
-            style.shadow_size = 0
-            style.content_margin_left = 9
-            style.content_margin_right = 9
-            style.content_margin_top = 4
-            style.content_margin_bottom = 4
-            if mode == "focus":
-                style.draw_center = false
-                style.border_color = Color("f7dd9a")
-                style.set_border_width_all(2)
-            _facility04_gold_styles[mode] = style
-        button.add_theme_stylebox_override(mode,_facility04_gold_styles[mode])
-    for mode in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
-        button.add_theme_color_override(mode,Color("18392f"))
+    if primary:
+        IMPERIAL_UI02.skin_button(button,true)
+    else:
+        IMPERIAL_UI02.skin_navigation(button,false)
+    button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+    button.add_theme_font_size_override("font_size",maxi(14,button.get_theme_font_size("font_size")))
+    button.custom_minimum_size.y = maxi(36,int(button.custom_minimum_size.y))
 
 func _facility04_portrait_style(button: Button, selected: bool) -> void:
     for mode in ["normal","hover","pressed","focus"]:
@@ -2178,7 +2170,10 @@ func _facility_dash_card(parent: Node) -> VBoxContainer:
     var card := PanelContainer.new()
     card.set_meta("ui03_owned_card",true)
     card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    var style := _art05_style(Color("f7f2e4"),Color("c9c1a9"),1,6)
+    var style := IMPERIAL_UI02.surface_style("quiet")
+    style.bg_color = Color("f7f1e3")
+    style.border_color = Color("d1c6aa")
+    style.set_border_width_all(1)
     style.shadow_size = 0
     style.content_margin_left = 10
     style.content_margin_right = 10
@@ -2193,6 +2188,35 @@ func _facility_dash_card(parent: Node) -> VBoxContainer:
     box.add_theme_constant_override("separation",4 if selected_building == SectMapPresentation.DEST_MINE else 3)
     card.add_child(box)
     return box
+
+func _facility_dash_empty_state(parent: Node, icon_key: String, heading: String, detail: String, action_label: String = "", callback: Callable = Callable()) -> void:
+    var box := _facility_dash_card(parent)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation",10)
+    box.add_child(row)
+    var picture := TextureRect.new()
+    picture.texture = IMPERIAL_UI02.texture(icon_key)
+    picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    picture.custom_minimum_size = Vector2(52,52)
+    picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    row.add_child(picture)
+    var text_stack := VBoxContainer.new()
+    text_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    text_stack.add_theme_constant_override("separation",3)
+    row.add_child(text_stack)
+    _facility_dash_label(text_stack,heading,16,Color("263a32"))
+    var note := _facility_dash_label(text_stack,detail,13,Color("77715f"))
+    note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    note.custom_minimum_size.y = 32
+    if callback.is_valid():
+        var action := Button.new()
+        action.text = action_label
+        action.custom_minimum_size = Vector2(0,36)
+        _facility04_action_skin(action,true)
+        action.pressed.connect(callback)
+        box.add_child(action)
 
 func _facility_dash_grid(parent: Node, columns: int) -> GridContainer:
     var grid := GridContainer.new()
@@ -2404,7 +2428,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     var inputs: Dictionary = plan.get("requirements_v3",{}) if exact else plan.get("requirements",{})
     var ids: Array = inputs.keys()
     ids.sort()
-    var grid := _facility_dash_grid(parent,3)
+    var grid := _facility_dash_grid(parent,2)
     var warehouse := WarehouseSystem.new()
     var base_herbs: Dictionary = plan.get("v3_base_herbs",{})
     var missing := 0
@@ -2487,7 +2511,7 @@ func _facility_dash_crew(site: BuildingState) -> void:
     var mine := site != null and site.building_type == BuildingSystem.TYPE_MINE
     panel.position = Vector2(24,526 if mine else 546)
     panel.size = Vector2(416,170 if mine else 150)
-    panel.add_theme_stylebox_override("panel",_art05_style(Color("143b35"),Color("d0ad69"),2 if mine else 1,9))
+    panel.add_theme_stylebox_override("panel",IMPERIAL_UI02.surface_style("jade"))
     _facility_dash_clear(panel)
     var box := VBoxContainer.new()
     box.position = Vector2(10,6)
@@ -2522,7 +2546,19 @@ func _facility_dash_crew(site: BuildingState) -> void:
         portrait.pressed.connect(_facility04_open_crew.bind(str(actor.id)))
         shown += 1
     if shown == 0:
-        _facility_dash_label(row,"Chưa phân công đệ tử",15,Color("e7dec6"))
+        var empty := HBoxContainer.new()
+        empty.add_theme_constant_override("separation",8)
+        row.add_child(empty)
+        var empty_icon := TextureRect.new()
+        empty_icon.texture = IMPERIAL_UI02.texture("facilities/disciple")
+        empty_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        empty_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        empty_icon.custom_minimum_size = Vector2(38,38)
+        empty_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        empty.add_child(empty_icon)
+        var empty_label := _facility_dash_label(empty,"Chưa phân công đệ tử\nChọn Phân công để bố trí nhân lực.",13,Color("e7dec6"))
+        empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     if ids.size() > shown:
         var remaining := _facility_dash_label(header,"+%d" % (ids.size()-shown),15,Color("f1d18b"))
         remaining.tooltip_text = "Số đệ tử còn lại trong đội"
@@ -2566,7 +2602,9 @@ func _facility_dashboard_refresh() -> void:
         if not event.is_empty():
             _ir02_receipt_motion(site,event)
     if site == null:
-        _facility_dash_progress(column,"Chưa xây công trình","Mở Điều hành để xem điều kiện xây dựng.",0.0,false)
+        var facility_icon := "facilities/"+str(IMPERIAL_UI02.FACILITY.get(str(selected_building),"warehouse"))
+        var build_detail := building_operation_body.text if building_operation_body != null and not building_operation_body.text.is_empty() else "Mở Điều hành để xem điều kiện xây dựng."
+        _facility_dash_empty_state(column,facility_icon,"Công trình chưa được xây dựng",build_detail)
     else:
         var system := BuildingSystem.new()
         if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST]:
@@ -2615,26 +2653,59 @@ func _facility_dashboard_refresh() -> void:
                 for id in ResourceRegistry.V3_SPECIAL_HERBS:
                     _facility_dash_stock(special_grid,StringName(id))
         elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
-            _profession_next_action(column,"Chế đan","Chọn đan phương và phẩm chất.","facilities/alchemy","Chọn đan phương",_ir04_open_recipe_controls)
-            _facility_dash_recipe(column,site)
-            _facility_dash_jobs(column,site,true)
+            # Golden Pilot: one clear recipe decision, one live production rail.
+            var split := HBoxContainer.new()
+            split.name = "AlchemyGoldenPilotLayout"
+            split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            split.add_theme_constant_override("separation",14)
+            column.add_child(split)
+            var recipe_column := VBoxContainer.new()
+            recipe_column.custom_minimum_size.x = 440
+            recipe_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            var activity_column := VBoxContainer.new()
+            activity_column.custom_minimum_size.x = 270
+            activity_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            split.add_child(recipe_column)
+            split.add_child(activity_column)
+            _facility_dash_label(recipe_column,"ĐAN PHƯƠNG HIỆN HÀNH",16,Color("263a32"))
+            _facility_dash_recipe(recipe_column,site)
+            _facility_dash_jobs(activity_column,site,true)
+            var state_card := _facility_dash_card(activity_column)
+            _facility_dash_label(state_card,"TRẠNG THÁI LÒ ĐAN",12,Color("77715f"))
+            _facility_dash_label(state_card,"Đang hoạt động" if site.status == BuildingSystem.STATUS_ACTIVE else "Tạm dừng",17,Color("263a32"))
+            var alchemy_jobs := system.alchemy_jobs(state,site)
+            var assigned_alchemists := system.assigned_worker_ids(state,site)
+            _facility_dash_label(state_card,"%d / %d chỗ · %d mẻ" % [assigned_alchemists.size(),system.worker_slots(site),alchemy_jobs.size()],13,Color("77715f"))
         elif selected_building == SectMapPresentation.DEST_FORGE:
+            var split := HBoxContainer.new()
+            split.name = "ForgeGoldenPilotLayout"
+            split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            split.add_theme_constant_override("separation",14)
+            column.add_child(split)
+            var work_column := VBoxContainer.new()
+            work_column.custom_minimum_size.x = 440
+            work_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            var stock_column := VBoxContainer.new()
+            stock_column.custom_minimum_size.x = 270
+            stock_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            split.add_child(work_column)
+            split.add_child(stock_column)
             if site.status == BuildingSystem.STATUS_CONSTRUCTING:
                 var construction: Array = site.production_state.get("jobs",[])
                 for raw in construction:
                     if raw is Dictionary and str(raw.get("kind","")) == "build":
                         var total := maxi(1,int(raw.get("finish_tick",state.tick))-int(raw.get("started_tick",state.tick)))
                         var remaining := maxi(0,int(raw.get("finish_tick",state.tick))-state.tick)
-                        _facility_dash_progress(column,"ĐANG XÂY LUYỆN KHÍ ĐƯỜNG","Còn %d phút mô phỏng · vật tư đã thanh toán" % remaining,100.0*(1.0-float(remaining)/float(total)),true)
+                        _facility_dash_progress(work_column,"ĐANG XÂY LUYỆN KHÍ ĐƯỜNG","Còn %d phút mô phỏng · vật tư đã thanh toán" % remaining,100.0*(1.0-float(remaining)/float(total)),true)
             elif R24EarnedGear.v3_production_active(state):
-                _profession_next_action(column,"Chế tạo & tinh luyện","Chọn thợ, khí phổ và công thức.","facilities/forge","Mở lò luyện",_ir02_open_refinement)
-                _golden_refinement_overview(column,site)
-            _facility_dash_jobs(column,site,true)
-            _facility_dash_label(column,"KHO VẬT TƯ",16)
-            var grid := _facility_dash_grid(column,4)
+                _profession_next_action(work_column,"CHẾ TẠO & TINH LUYỆN","Chọn thợ, khí phổ và công thức.","facilities/forge","Mở lò luyện",_ir02_open_refinement)
+                _golden_refinement_overview(work_column,site)
+            _facility_dash_jobs(work_column,site,true)
+            _facility_dash_label(stock_column,"KHO VẬT TƯ",16)
+            var grid := _facility_dash_grid(stock_column,2)
             for id in [&"thanh_thiet",&"linh_moc",&"tinh_lang_bi",&"yeu_dan"]:
                 _facility_dash_stock(grid,id)
-            _facility04_forge_header(column,site)
+            _facility04_forge_header(stock_column,site)
         if site.is_upgrading():
             var progress := 100.0*site.upgrade_progress/maxf(1.0,site.upgrade_required_work)
             _facility_dash_progress(column,"NÂNG CẤP  Lv%d › %d" % [site.level,site.upgrade_target_level],_upgrade_eta_text(site),progress,true)
@@ -5191,10 +5262,11 @@ func _art05_install_mockup_shell() -> void:
         playbook.tooltip_text = "Mở lộ trình phát triển tông môn bất cứ lúc nào"
         playbook.position = Vector2(709,18)
         playbook.size = Vector2(114,36)
-        playbook.add_theme_font_size_override("font_size",16)
-        playbook.add_theme_color_override("font_color",ART05_WHITE)
-        playbook.add_theme_stylebox_override("normal",_map01_nav_style(false))
-        playbook.add_theme_stylebox_override("hover",_art05_style(Color(0.16,0.30,0.25),ART05_GOLD,2,10))
+        playbook.add_theme_font_size_override("font_size",15)
+        playbook.icon = IMPERIAL_UI02.texture("resources/manual")
+        playbook.expand_icon = true
+        playbook.add_theme_constant_override("icon_max_width",20)
+        IMPERIAL_UI02.skin_navigation(playbook,false)
         playbook.pressed.connect(_art05_open_playbook)
         top.add_child(playbook)
     resource_label.position = Vector2(840,10)
@@ -5227,7 +5299,11 @@ func _art05_install_mockup_shell() -> void:
 
     var bottom := get_node_or_null("PlayerBottomBar") as Panel
     if bottom != null:
-        bottom.add_theme_stylebox_override("panel",_map01_texture_style(MAP01_HUD_BOTTOM))
+        var bottom_skin := IMPERIAL_UI02.surface_style("shell")
+        bottom_skin.set_border_width_all(0)
+        bottom_skin.border_width_top = 2
+        bottom_skin.shadow_size = 4
+        bottom.add_theme_stylebox_override("panel",bottom_skin)
         var old_mark := bottom.get_node_or_null("Art05SectSignature") as Control
         if old_mark != null:
             old_mark.visible = false
@@ -5239,8 +5315,8 @@ func _art05_install_mockup_shell() -> void:
             for i in range(ordered.size()):
                 var button := ordered[i]
                 var active := i == 0
-                button.position = Vector2(218+i*172,6)
-                button.size = Vector2(156,62)
+                button.position = Vector2(165+i*190,8)
+                button.size = Vector2(180,60)
                 button.text = ["Tông Môn","Đệ Tử","Kho","Thế Giới","Săn Yêu"][i]
                 button.tooltip_text = [
                     "Về bản đồ tông môn và quản lý công trình",
@@ -5250,18 +5326,11 @@ func _art05_install_mockup_shell() -> void:
                     "Lập đội và vào bãi săn Thanh Trúc Lâm"
                 ][i]
                 button.add_theme_font_size_override("font_size",15)
-                button.add_theme_color_override("font_color",ART05_GOLD if active else ART05_WHITE)
-                button.add_theme_color_override("font_hover_color",ART05_GOLD)
-                button.add_theme_color_override("font_pressed_color",ART05_GOLD)
-                button.add_theme_stylebox_override("normal",_map01_nav_style(active,true))
-                button.add_theme_stylebox_override("hover",_map01_nav_style(true,true))
-                button.add_theme_stylebox_override("pressed",_map01_nav_style(true,true))
-                button.add_theme_stylebox_override("focus",_art05_style(
-                    Color(0.02,0.15,0.16,0.05),ART05_GOLD,2,12))
+                IMPERIAL_UI02.skin_navigation(button,active,true)
                 var glyph := button.get_node_or_null("Art05NavigationGlyph") as Control
                 if glyph != null:
-                    glyph.position = Vector2(10,12)
-                    glyph.size = Vector2(34,34)
+                    glyph.position = Vector2(13,13)
+                    glyph.size = Vector2(32,32)
                     glyph.set("tint",ART05_GOLD if active else ART05_MUTE)
                     glyph.queue_redraw()
                 button.pressed.connect(Callable(self,"_art05_activate_nav").bind(i))
@@ -5269,7 +5338,7 @@ func _art05_install_mockup_shell() -> void:
     if build_mode_button != null:
         build_mode_button.position = Vector2(16,82)
         build_mode_button.size = Vector2(116,33)
-        build_mode_button.add_theme_stylebox_override("normal",_map01_nav_style(false))
+        IMPERIAL_UI02.skin_navigation(build_mode_button,false)
     for i in range(MASTERPLAN_DISTRICT_TABS.size()):
         var key := str(MASTERPLAN_DISTRICT_TABS[i]["key"])
         var tab := get_node_or_null("MasterplanDistrict_"+key) as Button
@@ -5285,14 +5354,11 @@ func _art05_install_mockup_shell() -> void:
         if focus_readout != null:
             focus_readout.visible = false
         camera_controls_panel.size = Vector2(58,346 if _native_map_active() else 332)
-        camera_controls_panel.add_theme_stylebox_override("panel",_art05_style(
-            Color(0.032,0.15,0.16,0.96),ART05_GOLD,1,12))
+        camera_controls_panel.add_theme_stylebox_override("panel",IMPERIAL_UI02.surface_style("jade"))
         for c in camera_controls_panel.get_children():
             if c is Button:
                 var camera_button := c as Button
-                camera_button.add_theme_color_override("font_color",ART05_WHITE)
-                camera_button.add_theme_stylebox_override("normal",_art05_style(
-                    Color(0.06,0.20,0.19,0.99),ART05_GOLD,1,8))
+                IMPERIAL_UI02.skin_navigation(camera_button,false)
             elif c is Label:
                 (c as Label).add_theme_color_override("font_color",ART05_WHITE)
     var camera_help := get_node_or_null("CameraHintBackground") as Control
@@ -5343,8 +5409,6 @@ func _art05_activate_nav(index: int) -> void:
             continue
         var active := i == index
         var button := child as Button
-        button.add_theme_color_override("font_color",ART05_GOLD if active else ART05_WHITE)
-        button.add_theme_stylebox_override("normal",_map01_nav_style(active,true))
         IMPERIAL_UI02.skin_navigation(button,active,true)
         var glyph := button.get_node_or_null("Art05NavigationGlyph") as Control
         if glyph != null:

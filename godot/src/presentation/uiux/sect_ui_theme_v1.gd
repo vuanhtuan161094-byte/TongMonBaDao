@@ -2,18 +2,20 @@ extends RefCounted
 ## Shared, presentation-only styles and compact controls for the three facility screens.
 ## All values shown by these helpers are supplied by the host screen/view model.
 
-const INK := Color(0.98,0.97,0.93)
-const DEEP := Color(0.91,0.89,0.83)
-const SURFACE := Color(0.98,0.97,0.93)
-const SURFACE_LIGHT := Color(0.94,0.93,0.88)
-const PAPER := Color(0.22,0.24,0.20)
-const TEXT := Color(0.19,0.22,0.20)
-const MUTED := Color(0.38,0.40,0.34)
-const JADE := Color(0.24,0.43,0.34)
-const GOLD := Color(0.52,0.37,0.17)
-const RED := Color(0.65,0.21,0.16)
-const BLUE := Color(0.24,0.43,0.54)
-const BORDER := Color(0.72,0.67,0.56,0.70)
+# Exact palette mirror of Imperial UI02: warm paper, dark jade, antique gold and cinnabar.
+const INK := Color("f7f1e3")
+const DEEP := Color("0c2827")
+const SURFACE := Color("eee6d3")
+const SURFACE_LIGHT := Color("f7f1e3")
+const PAPER := Color("263a32")
+const TEXT := Color("2b3e35")
+const MUTED := Color("77715f")
+const JADE := Color("2b5a48")
+const GOLD := Color("c9a96a")
+const RED := Color("a34b42")
+const BLUE := Color("647f8a")
+const BORDER := Color("c7b991")
+const IMPERIAL_UI02 = preload("res://src/presentation/uiux/imperial_ui02_skin.gd")
 
 const ICON_SCRIPT = preload("res://src/presentation/uiux/sect_ui_icon_v1.gd")
 const ILLUSTRATION_SCRIPT = preload("res://src/presentation/uiux/sect_facility_art_v2.gd")
@@ -109,14 +111,14 @@ static func apply_premium_frame(target: PanelContainer) -> void:
 static func panel(node_name: String, accent: Color, tone: Color) -> PanelContainer:
 	var result := PanelContainer.new()
 	result.name = node_name
-	var style := StyleBoxFlat.new()
+	var style := IMPERIAL_UI02.surface_style("quiet")
 	style.bg_color = tone
-	style.border_color = accent
+	style.border_color = BORDER
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(8)
-	style.shadow_color = Color(0.27,0.23,0.16,0.12)
+	style.shadow_color = Color(0.02,0.04,0.03,0.10)
 	style.shadow_size = 0
-	style.shadow_offset = Vector2(0, 3)
+	style.shadow_offset = Vector2(0, 2)
 	style.content_margin_left = 12
 	style.content_margin_right = 12
 	style.content_margin_top = 10
@@ -198,18 +200,18 @@ static func commercial_texture(kind: String) -> Texture2D:
 
 static func commercial_button_skin(primary: bool, active: bool = false, state: String = "normal") -> StyleBoxFlat:
 	var skin := StyleBoxFlat.new()
-	skin.bg_color = Color("255344") if primary or active else Color("e9e3d2")
-	skin.border_color = Color("d7bb80") if primary or active else Color("b9b39e")
+	skin.bg_color = Color("153b34") if primary or active else Color("eee6d3")
+	skin.border_color = Color("c9a96a") if primary or active else Color("c7b991")
 	if state == "hover":
-		skin.bg_color = skin.bg_color.lightened(0.10)
+		skin.bg_color = skin.bg_color.lightened(0.08)
 	elif state == "pressed":
-		skin.bg_color = skin.bg_color.darkened(0.12)
+		skin.bg_color = skin.bg_color.darkened(0.10)
 	elif state == "disabled":
-		skin.bg_color = Color("dad7cc")
-		skin.border_color = Color("bfbbaa")
+		skin.bg_color = Color("ddd7c8")
+		skin.border_color = Color("b8b09a")
 	elif state == "focus":
 		skin.bg_color = Color.TRANSPARENT
-		skin.border_color = Color("d9ae57")
+		skin.border_color = Color("ead09a")
 	skin.set_border_width_all(2 if active or state == "focus" else 1)
 	skin.set_corner_radius_all(6)
 	skin.content_margin_left = 10
