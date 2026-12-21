@@ -901,7 +901,7 @@ jobs:
           retention-days: 14
 
   pve_video:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[pve-video]') }}
+    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[pve-video]') || contains(github.event.head_commit.message, '[pve-map-batch]')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -1049,9 +1049,11 @@ jobs:
 
 
       - name: Focused R5 combat cadence and pending-hit save test
+        if: ${{ contains(github.event.head_commit.message, '[pve-video]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r5_combat_timing_test.gd
 
       - name: Focused R6 field topology and target geometry
+        if: ${{ contains(github.event.head_commit.message, '[pve-video]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r6_map_target_test.gd
 
       - name: Profile real GUI at 12 and 30 hunters (no MovieWriter)
@@ -1082,7 +1084,7 @@ jobs:
           exit "$status"
 
       - name: Capture actual open-world PvE movie (New Game or isolated two-team review)
-        if: ${{ !contains(github.event.head_commit.message, '[pve-natural-r03]') && !contains(github.event.head_commit.message, '[pve-natural-r04]') }}
+        if: ${{ contains(github.event.head_commit.message, '[pve-video]') && !contains(github.event.head_commit.message, '[pve-natural-r03]') && !contains(github.event.head_commit.message, '[pve-natural-r04]') }}
         shell: bash
         env:
           TMB_PVE_TWO_TEAM: ${{ contains(github.event.head_commit.message, '[pve-two-team]') && '1' || '0' }}
