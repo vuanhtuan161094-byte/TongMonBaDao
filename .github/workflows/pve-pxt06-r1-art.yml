@@ -6,6 +6,10 @@ on:
       - integration/pve-p0-playable-ui-20261103
     paths:
       - 'tools/art/original_world_factory/pve_pxt06_*'
+      - 'tools/art/original_world_factory/professional_blender_craft.py'
+      - 'tools/art/original_world_factory/premium_environment_assets.py'
+      - 'tools/art/original_world_factory/realm30_composition_v2.json'
+      - 'tools/art/original_world_factory/realm30_blender_catalog.json'
       - '.github/workflows/pve-pxt06-r1-art.yml'
 permissions:
   contents: read
