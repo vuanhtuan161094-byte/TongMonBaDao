@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const DURATION = 6.0;
 const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
+const CAST_MODE = new URLSearchParams(location.search).has('skillcast');
 const canvas = document.querySelector('#stage');
 const statusEl = document.querySelector('#status');
 const clipSelect = document.querySelector('#clip-select');
@@ -160,7 +161,7 @@ function setCameraSize(width, height) {
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
   const aspect = width / height;
-  const frustumHeight = aspect >= 1.7 ? 7.8 : 13.0;
+  const frustumHeight = CAST_MODE ? 15.0 : (aspect >= 1.7 ? 7.8 : 13.0);
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;
@@ -508,7 +509,140 @@ function updateAnimation(time) {
   mixer.update(0);
 }
 
+
+// Offline creature skill authoring only. Original R5 shader and GLB stay immutable.
+// Head leads; each following joint walks backward along the SAME spatial arc,
+// solving the chord length rather than stretching the skeleton or rotating a sprite.
+const CAST_LENGTH = 4.8;
+const castRig = { names: ['Head','Neck4','Neck3','Neck2','Neck1','Chest','Spine5','Spine4','Spine3','Spine2','Spine1','Hips','Tail1','Tail2','Tail3','Tail4','Tail5','Tail6','Tail7'], rest:new Map(), effects:[], last:null };
+const sat = x => Math.max(0,Math.min(1,x));
+function initCastRig() {
+  for (const [name,bone] of boneMap) castRig.rest.set(name,{position:bone.position.clone(),rotation:bone.quaternion.clone(),scale:bone.scale.clone()});
+  const names=castRig.names;
+  castRig.lengths=names.slice(1).map((n,i)=>{
+    const a=boneMap.get(names[i]),b=boneMap.get(n);
+    if(!a||!b)throw Error('Missing cast bone '+n);
+    return a.getWorldPosition(new THREE.Vector3()).distanceTo(b.getWorldPosition(new THREE.Vector3()));
+  });
+  if(castRig.lengths.some(v=>!Number.isFinite(v)||v<0.05))throw Error('Invalid source segment lengths');
+  castRig.total=castRig.lengths.reduce((a,b)=>a+b,0);
+  // One separate ground plate, additive filament stream and free-flight particle wake.
+  const geom=new THREE.BufferGeometry();
+  const count=6*112*2;
+  geom.setAttribute('position',new THREE.BufferAttribute(new Float32Array(count*3),3).setUsage(THREE.DynamicDrawUsage));
+  geom.setAttribute('aAlpha',new THREE.BufferAttribute(new Float32Array(count),1).setUsage(THREE.DynamicDrawUsage));
+  geom.setAttribute('aEdge',new THREE.BufferAttribute(new Float32Array(count),1));
+  const ind=[];
+  for(let j=0;j<6;j++)for(let i=0;i<112;i++){
+    const k=(j*112+i)*2; geom.attributes.aEdge.array[k]=-1;geom.attributes.aEdge.array[k+1]=1;
+    if(i<111)ind.push(k,k+1,k+2,k+1,k+3,k+2);
+  }
+  geom.setIndex(ind);
+  const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha; attribute float aEdge; varying float vA; varying float vE; void main(){vA=aAlpha;vE=aEdge;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA; varying float vE; uniform float uEmissionPass; void main(){float core=pow(max(0.,1.-abs(vE)),2.);vec3 gold=mix(vec3(1.,.42,.06),vec3(1.,.91,.58),core);gl_FragColor=vec4(gold*(uEmissionPass>.5?1.4:1.),vA*core);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false});
+  const mesh=new THREE.Mesh(geom,mat);mesh.frustumCulled=false;scene.add(mesh);castRig.stream={geom,mat};
+  const pg=new THREE.BufferGeometry(), N=480;
+  for(const [name,size] of [['position',3],['aAlpha',1],['aSize',1]])pg.setAttribute(name,new THREE.BufferAttribute(new Float32Array(N*size),size).setUsage(THREE.DynamicDrawUsage));
+  const pm=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute float aSize;varying float vA;void main(){vA=aAlpha;gl_PointSize=aSize;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;uniform float uEmissionPass;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);float a=exp(-r*5.)*max(0.,1.-r);gl_FragColor=vec4(vec3(1.,.69,.24)*(uEmissionPass>.5?1.5:1.),vA*a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
+  const pp=new THREE.Points(pg,pm);pp.frustumCulled=false;scene.add(pp);castRig.sparks={geom:pg,mat:pm,N};
+  const groundMat=new THREE.ShaderMaterial({uniforms:{uAge:{value:0},uStrength:{value:0},uEmissionPass:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform float uAge;uniform float uStrength;uniform float uEmissionPass;void main(){vec2 p=(vUv-.5)*2.;float r=length(p);float theta=atan(p.y,p.x);float ring=exp(-pow((r-(.12+.74*uAge))/.027,2.));float pool=exp(-r*r*5.);float arcs=.35+.65*pow(.5+.5*sin(theta*13.+uAge*4.),3.);float a=(.38*ring*arcs+.16*pool)*uStrength*max(0.,1.-r);gl_FragColor=vec4(vec3(1.,.59,.16),a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,side:THREE.DoubleSide});
+  for(let i=0;i<2;i++){const mat2=groundMat.clone(),plate=new THREE.Mesh(new THREE.PlaneGeometry(i?6.5:5.2,i?6.5:5.2),mat2);plate.rotation.x=-Math.PI/2;scene.add(plate);castRig.effects.push({mesh:plate,mat:mat2});}
+  castRig.passMats=[mat,pm,...castRig.effects.map(e=>e.mat)];
+}
+function castCurve(angle) {
+  const a=THREE.MathUtils.degToRad(angle),d=new THREE.Vector3(Math.sin(a),0,Math.cos(a)),l=new THREE.Vector3(d.z,0,-d.x);
+  // Prehistory winds around the caster. The head then climbs into a tall arch,
+  // turns downward and strikes the forward target. The camera never orbits.
+  const knots=[[-.8,-3.0,.22],[-2.35,-2.0,.35],[-2.30,-.15,.65],[-.7,1.0,.85],[1.2,.55,1.1],[1.95,-1.0,1.35],[.85,-2.2,1.65],[-1.0,-1.85,2.0],[-1.75,-.25,2.9],[-.9,1.9,4.9],[.35,3.85,5.8],[.8,5.7,4.25],[.15,7.45,.85],[.25,8.2,.5],[.9,9.05,1.4],[.8,10.5,1.1]];
+  const pts=knots.map(([x,z,y])=>l.clone().multiplyScalar(x).addScaledVector(d,z-2.9).add(new THREE.Vector3(0,y-1.9,0)));
+  const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');curve.arcLengthDivisions=1100;curve.updateArcLengths();
+  return {curve,d,l,at:(x,z,y)=>l.clone().multiplyScalar(x).addScaledVector(d,z-2.9).add(new THREE.Vector3(0,y-1.9,0))};
+}
+function castFrame(forward,sideRef) {
+  const f=forward.clone().normalize();
+  let side=sideRef.clone().addScaledVector(f,-sideRef.dot(f));
+  if(side.lengthSq()<1e-6)side=new THREE.Vector3(0,1,0).cross(f);
+  side.normalize();
+  const up=f.clone().cross(side).normalize();
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(side,up,f));
+}
+function applySkillCast(time,angle) {
+  const {curve,d,l,at}=castCurve(angle),len=curve.getLength();
+  const pAt=s=>curve.getPointAt(sat(s/len));
+  // A fast release after the gathering/arch; authored visual timing, no game damage events.
+  const start=castRig.total+0.65;
+  const headDistance=time<.65?THREE.MathUtils.lerp(start,start+1.0,smoothstep(0,.65,time)):
+    time<1.8?THREE.MathUtils.lerp(start+1.0,len*.70,smoothstep(.65,1.8,time)):
+    time<2.65?THREE.MathUtils.lerp(len*.70,len*.91,smoothstep(1.8,2.65,time)):
+    THREE.MathUtils.lerp(len*.91,len*.998,smoothstep(2.65,4.2,time));
+  const names=castRig.names,P=[pAt(headDistance)],dist=[headDistance];
+  // Solve actual world chord lengths along the arc (not approximate spline parameter offsets).
+  for(let i=1;i<names.length;i++){
+    const length=castRig.lengths[i-1];let hi=dist[i-1],lo=Math.max(0,hi-length*2.7);
+    while(lo>0&&pAt(lo).distanceTo(P[i-1])<length)lo=Math.max(0,lo-length);
+    if(pAt(lo).distanceTo(P[i-1])<length-1e-4)throw Error('Cast prehistory too short for '+names[i]);
+    for(let k=0;k<19;k++){const mid=(lo+hi)*.5;if(pAt(mid).distanceTo(P[i-1])>length)lo=mid;else hi=mid;}
+    dist.push((lo+hi)*.5);P.push(pAt(dist[i]));
+  }
+  // Only source secondary limbs/jaw motion remains. The body chain is solved afresh.
+  updateAnimation(Math.min(3.25,Math.max(.0,time)));
+  for(const n of ['Root',...names]){
+    const b=boneMap.get(n),rest=castRig.rest.get(n);b.position.copy(rest.position);b.quaternion.copy(rest.rotation);b.scale.copy(rest.scale);
+  }
+  modelRoot.position.set(0,0,0);modelRoot.rotation.set(0,angle*Math.PI/180,0);
+  modelRoot.updateMatrixWorld(true);
+  const iH=names.indexOf('Hips');
+  // Parent-before-child traversal; preserve lengths exactly and retain secondary limbs.
+  const order=[iH,...Array.from({length:iH},(_,i)=>iH-i-1),...Array.from({length:names.length-iH-1},(_,i)=>iH+i+1)];
+  for(const i of order){
+    const b=boneMap.get(names[i]),q=b.parent.getWorldQuaternion(new THREE.Quaternion());
+    const f=i===0?P[0].clone().sub(P[1]):i===names.length-1?P[i-1].clone().sub(P[i]):P[i-1].clone().sub(P[i+1]);
+    // Rest bone frames have identity rotation. Use the preserved rest-child axis
+    // when possible to avoid shearing the original anatomical offsets.
+    let restForward=new THREE.Vector3(0,0,1);
+    if(i>0&&i<=iH)restForward=castRig.rest.get(names[i-1]).position.clone().normalize();
+    else if(i>=iH&&i<names.length-1)restForward=castRig.rest.get(names[i+1]).position.clone().negate().normalize();
+    const targetQ=castFrame(f,l).multiply(castFrame(restForward,new THREE.Vector3(1,0,0)).invert());
+    b.position.copy(b.parent.worldToLocal(P[i].clone()));
+    b.quaternion.copy(q.invert().multiply(targetQ));b.updateMatrixWorld(true);
+  }
+  const life=smoothstep(.03,.64,time)*(1-smoothstep(3.35,4.65,time));
+  const surge=smoothstep(.35,1.15,time)*(1-smoothstep(3.35,4.8,time));
+  scene.updateMatrixWorld(true);
+  // Long-lived stream follows the actual curve, NOT copies of the creature.
+  const sg=castRig.stream.geom, pos=sg.attributes.position.array, al=sg.attributes.aAlpha.array;
+  for(let j=0;j<6;j++)for(let i=0;i<112;i++){
+    const u=i/111,arc=headDistance-u*(castRig.total+3.0),v=pAt(arc),f=curve.getTangentAt(sat(arc/len));
+    const side=l.clone().addScaledVector(f,-l.dot(f)).normalize(),up=f.clone().cross(side).normalize();
+    const phase=arc*2.2-time*4.6+j*1.047;
+    const rad=.22+.35*Math.sin(Math.PI*u)+.04*j;
+    v.addScaledVector(side,Math.cos(phase)*rad).addScaledVector(up,Math.sin(phase)*rad);
+    const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
+    const width=(j%3===0?.054:.022)*(0.4+.6*taper);
+    const alpha=surge*taper*(.48+.30*Math.sin(phase*.55+2.0)**2)*(j%3===0?1:.70);
+    for(let k=0;k<2;k++){let n=(j*112+i)*2+k;const p=v.clone().addScaledVector(side,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
+  }
+  sg.attributes.position.needsUpdate=true;sg.attributes.aAlpha.needsUpdate=true;
+  const {geom:pg,N}=castRig.sparks,pp=pg.attributes.position.array,pa=pg.attributes.aAlpha.array,ps=pg.attributes.aSize.array;
+  for(let i=0;i<N;i++){
+    const seed=(i*.61803398875)%1,seed2=(i*.41421356237)%1,age=(time*(.65+seed2*.4)+seed)%1;
+    const u=(i%120)/119,arc=headDistance-u*(castRig.total+2.4)-age*1.0;
+    const v=pAt(arc),phase=seed*41+age*2.2;
+    v.addScaledVector(l,Math.cos(phase)*(.25+age*.78)).add(new THREE.Vector3(0,Math.sin(phase)*(.12+age*.52)-age*.22,0));
+    pp.set([v.x,v.y,v.z],i*3);pa[i]=surge*Math.pow(1-age,1.8)*(.20+.58*seed2);ps[i]=1.5+seed*3.1;
+  }
+  for(const k of ['position','aAlpha','aSize'])pg.attributes[k].needsUpdate=true;
+  const charge=castRig.effects[0],impact=castRig.effects[1];
+  charge.mesh.position.copy(at(0,0,.03));charge.mat.uniforms.uAge.value=sat(time/.95);charge.mat.uniforms.uStrength.value=smoothstep(0,.22,time)*(1-smoothstep(.65,1.35,time));
+  impact.mesh.position.copy(at(0,7.45,.04));impact.mat.uniforms.uAge.value=sat((time-2.22)/1.15);impact.mat.uniforms.uStrength.value=smoothstep(2.22,2.58,time)*(1-smoothstep(2.86,4.2,time));
+  const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
+  castRig.last={time,head:P[0].toArray(),tail:P[P.length-1].toArray(),joints:P.map(p=>p.toArray()),maxSegmentError:maxError,life,headDistance};
+  if(maxError>.002)throw Error('Cast segment length error '+maxError);
+  return {life,d};
+}
+window.__SKILL_CAST_DIAGNOSTICS__=()=>castRig.last;
+
 function setPass(value) {
+  if(CAST_MODE && castRig.passMats) for(const mat of castRig.passMats) mat.uniforms.uEmissionPass.value=value;
   for (const uniforms of spectralUniforms) {
     if (uniforms.uEmissionPass) uniforms.uEmissionPass.value = value;
   }
@@ -522,6 +656,9 @@ function renderAt(time, angleDegrees, width, height, mode) {
   currentDirection = angleDegrees;
   const path = makePath(angleDegrees);
   pathCurve = path.curve;
+  let castPose=null;
+  if(CAST_MODE) castPose=applySkillCast(time,angleDegrees);
+  else {
   updateAnimation(time);
   const progress = smoothstep(0.025, 0.975, THREE.MathUtils.clamp(time / DURATION, 0, 1));
   const position = pathCurve.getPointAt(progress);
@@ -536,14 +673,16 @@ function renderAt(time, angleDegrees, width, height, mode) {
   );
   modelRoot.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
-  const envelope = Math.max(0.06, smoothstep(0.0, 0.8, time) * (1 - smoothstep(4.9, 6.0, time)));
+  }
+  const castDirection=path.direction;
+  const envelope = castPose ? castPose.life : Math.max(0.06, smoothstep(0.0, 0.8, time) * (1 - smoothstep(4.9, 6.0, time)));
   for (const system of ribbonSystems) updateRibbon(system, time, envelope);
   updateParticles(time, castDirection, envelope);
 
   for (const uniforms of spectralUniforms) {
     if (uniforms.uSpectralTime) uniforms.uSpectralTime.value = time;
     if (uniforms.uSpiritAlpha) uniforms.uSpiritAlpha.value = spiritAlpha;
-    if (uniforms.uSpiritLife) uniforms.uSpiritLife.value = Math.max(0.07, smoothstep(0.0, 0.8, time) * (1 - smoothstep(4.75, 6.0, time)));
+    if (uniforms.uSpiritLife) uniforms.uSpiritLife.value = castPose ? castPose.life : Math.max(0.07, smoothstep(0.0, 0.8, time) * (1 - smoothstep(4.75, 6.0, time)));
   }
 
   setPass(0);
@@ -701,6 +840,7 @@ async function loadDragon() {
   pathCurve = makePath(currentDirection).curve;
   modelRoot.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
+  if(CAST_MODE) initCastRig();
   setCameraSize(1280, 720);
   renderAt(0.08, currentDirection, 1280, 720, 'rgba');
 
@@ -741,7 +881,7 @@ loadDragon().then(() => {
   if (!CAPTURE_MODE) {
     const start = performance.now();
     const tick = () => {
-      const time = ((performance.now() - start) / 1000) % DURATION;
+      const time = ((performance.now() - start) / 1000) % (CAST_MODE ? CAST_LENGTH : DURATION);
       renderAt(time, currentDirection, Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), 'rgba');
       requestAnimationFrame(tick);
     };
