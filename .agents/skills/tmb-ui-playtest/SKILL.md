@@ -18,3 +18,19 @@ One production route within the existing Intelligent Harness, not a new Studio. 
 - HUD: display actual stock, active jobs, progress, available vs reserved, and admitted/settled distinction. Use existing site and Warehouse views, read versioned units consistently. No per-frame rebuild or invented increment; animate a visual affordance, not a false numeric value. 
 - Motion: selected source changes after native selection only; no re-animation on same-key refresh. Reuse approved FX assets, trigger completion only from actual settlement receipt/delta, deduplicate within the view, do not label aggregate counter with the next selected material. Reduced motion uses the existing quality setting. No claim of earned completion based on elapsed animation. 
 - Evidence: reuse existing native UX audit on exact commit, capture the actual UI at 1280×720 and one short native sequence for relevant transitions. Distinguish starter fixture, actual production settlement, full-data density, Web input, commercial art acceptance. Preserve IR01 closure, unrelated accepted UI, gameplay, Save and all LOCK/HOLDs. Never run a second CI merely to repeat equivalent evidence.
+
+
+## Owner-selected TOTAL UI/UX ART DIRECTION RESET (2026-12-21 ICT)
+
+The owner supersedes the proposed Trang Bị pilot as the active pilot for this refoundation and selects **Luyện Đan / Alchemy Hall** as the Golden Pilot. Preserve the historical FG10/IR01 profile work and its presentation/functional locks; do not redesign locked disciple-profile content.
+
+Production order in the existing Intelligent Harness and Imperial UI02/ART05 path:
+1. Audit actual current screens and source ownership.
+2. Unify the existing jade/ivory/antique-gold/cinnabar material, typography, surface, button, focus and navigation grammar.
+3. Refine Global HUD and Navigation.
+4. Produce the Alchemy Golden Pilot around the real recipe, ingredients, workers, jobs, output and existing commands.
+5. Transfer the same grammar to Linh Thực / Spirit Field and Luyện Khí / Forge.
+6. Apply shared styles to disciple, cultivation, warehouse, facilities and management while preserving their real command/data owners.
+7. Verify exact 1280×720 Godot Web rendering and real existing interactions; no visual PASS without actual screenshots and behavior evidence.
+
+Use existing Imperial UI02 assets and controllers. No mockup V5, new Studio, second Design System, engine change, fake progress/resources, new commands, gameplay/Save/Economy/VFX mutation or main merge. Existing UI source candidate 9f55fe8a is not runtime/owner visual acceptance. If the canonical Web route is blocked by the missing CI252 Drive restore authorization, do not bypass it or substitute a different Save; configure the existing `TMB_ARCHIVE_DRIVE_AUTH` secret before rerunning the existing non-publishing capture route. Preserve all current LOCK/HOLD and IR01/P1a boundaries.

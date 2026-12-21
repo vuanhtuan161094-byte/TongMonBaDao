@@ -4,7 +4,7 @@ Active scoped extension of [CURRENT_CHECKPOINT](../../../../CURRENT_CHECKPOINT.m
 
 ## Implementation
 
-REOPENED — visual/layout; CI525 functional PASS
+ACTIVE — TOTAL UI/UX ART DIRECTION RESET (owner 2026-12-21); source candidate 9f55fe8a; smoke PASS; Web runtime acceptance BLOCKED by CI252 archive access
 
 ## Design / source roots
 
@@ -104,3 +104,16 @@ New presentation candidate uses enlarged existing portrait, semantic eight-tab p
 
 
 **OWNER A — GAME VISUAL EXPERIENCE / GS01 LOOT REVEAL SOURCE CANDIDATE (19/12/2026 ICT):** intake 8cb6e667, bec5353d design scope, [100 IDs/12 GS gap matrix and references](../../../../docs/P3_UI_SKIN_AND_ICONOGRAPHY.md#game-visual-experience-master-v10--gs01-source-production-19-dec-2026-ict) 24e78f11. Baseline actual c71f9ee2 802 frames/24fps, run50438619167 artifact17289706280 SHA256 71398f24e203983ba57f744184b75756b1b6081b35074017f9db0aa71daa700b CRC checked, actual right-side minimap collision identified before acceptance. GS01 P0 receipt-only HUD feed, original independent foil master320×96 plus existing painted UI02 assets. Native source e18020cd run50440208522 smoke SUCCESS, PvE movie FAIL on untyped Color in gs01_loot_feed line187; artifact17290158772 retained. Explicit typed Color, exact per-row receipt provenance, lower-left safe-region target, smooth burst settle fixed in 3875b6e0. Existing run50440631151 smoke SUCCESS, PvE in_progress/pending at checkpoint. No GS01 native visual PASS until actual artifact; no new QA run, no Web/owner beauty/rare/burst acceptance claim. Handbook6cb9d3d, existing skill aee9eed6. No new Studio or rollout, no world pickup, no data/Save/EXP/drop/economy/Combat/LOCK/main change. FG10 prior visual run50439396376 separate; no inferred acceptance. 
+
+
+## OWNER A — TOTAL UI/UX ART DIRECTION RESET (2026-12-21 ICT)
+
+Exact owner selection: Luyện Đan Golden Pilot; unified Imperial UI02 design grammar; Global HUD/Navigation; transfer to Linh Thực and Luyện Khí; shared standard for disciple, cultivation, warehouse, facilities and management. No mockup V5, no new Studio, no engine change, no gameplay/Save/Economy/VFX mutation, no merge main.
+
+**Source candidate:** commit [9f55fe8a](https://github.com/vuanhtuan161094-byte/TongMonBaDao/commit/9f55fe8a60f8b8c77feef4993129170764d4e7e5), three presentation files: `imperial_ui02_skin.gd`, `sect_ui_theme_v1.gd`, `art05_onegame_cinematic_ui.gd`. Shared palette/material/navigation/button states; Global HUD cleanup; Alchemy recipe/activity split; Forge work/stock split; truthful empty states. Field and the other existing screens inherit the shared grammar. This is a source candidate, not a final screen-by-screen layout acceptance.
+
+**CI:** [run 50738383338](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/50738383338). Canonical smoke PASS (shared-foundation parser preflight and Save/Warehouse smoke). Full Godot project import was not run on this push. Web build failed before export at `Restore exact CI252 earned Save`: artifact ID 15999731282 is unavailable and `TMB_ARCHIVE_DRIVE_AUTH` is empty. `_site/play/index.pck` was not produced; `ux-audit` and `imperial-rich-ui` captures therefore did not start. No new runtime screenshots, browser interaction PASS or owner visual approval.
+
+**Exact archive recovery:** private Drive ZIP SHA256 `9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7`; contained Save JSON SHA256 `fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2`. A different same-named artifact (inner SHA256 `7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06`) was rejected. Exact local bytes are not a GitHub Actions restore.
+
+**Next gate:** configure existing `TMB_ARCHIVE_DRIVE_AUTH` repository secret with least-privilege Drive OAuth credentials and the private durable source-map reference; then rerun the existing non-publishing UI route on exact source SHA. No public Save upload, checksum change, fake Save, gate bypass, new workflow or redundant CI. Preserve IR01 presentation lock, P1a functional lock, Save v5, ECONOMY FREEZE/LOCK, VFX HOLD, Combat RESET and all other LOCK/HOLD. Owner visual acceptance OPEN.

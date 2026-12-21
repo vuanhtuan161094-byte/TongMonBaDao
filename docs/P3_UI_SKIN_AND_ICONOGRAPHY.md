@@ -269,7 +269,7 @@ Use original Imperial UI02 skin/Theme and affected ART05/Control nodes. StyleBox
 
 Gate order: (1) reference/brief and owner approval; (2) actual authored component PNG/source inspection at 1x, clean alpha and safe slices; (3) compose **one** runtime Golden Sample with actual Starter and MAX state and original commands; (4) review screenshots at 1280x720 side-by-side with exact CI573 and current CI574 if available, prioritize visual focal point/material consistency/legibility and defects; (5) owner visual approval of pilot before extending the remaining tabs; (6) only then reuse accepted components and existing focused eight-tab Starter/MAX + Web interaction gate. Reuse existing CI evidence when source unchanged. No new workflow or broad QA campaign. Distinguish source candidate, actual asset bytes uploaded, source integration, native fixture evidence, browser evidence and owner acceptance. Reject if text clips, corners distort, portrait shrinks/becomes obscured, controls lose state/behavior, assets look flat/repetitive or game imagery is unlicensed. A clean CI alone never establishes commercial beauty; no self-awarded aesthetic score/FINAL LOCK.
 
-Next action requires owner selection: production of one asset-backed Trang Bi Golden Sample, optional contrast-first Tong Quan pilot, or review current CI574. Do not produce assets or change live code under this research-only selection.
+Superseded as the active pilot by Owner A's 2026-12-21 selection: Luyện Đan Golden Pilot under TOTAL UI/UX ART DIRECTION RESET below. The historical FG10/Trang Bị candidate and IR01 profile lock remain preserved; no redesign of locked profile content is implied.
 
 ## TOTAL PREMIUM UI/UX/HUD REFOUNDATION — 2026-12-19 ICT
 Owner A, design and native presentation scope, inherits approved [31 original design decisions](design/TMB_TOTAL_DESIGN_DECISION_CONSOLIDATION.md#8-owner-design-selection--2026-12-19-ict), exact approval bec5353d; first intake 90202d20; source pilot 5531e3cd. No new Studio or second design system: Imperial UI02 Huyền Ngọc Kim Văn remains sole visual family. Do not equate the following **eight workspace domains** with the pre-existing UI01–08 *asset BOM groups* (stage/shell/identity/roster/buttons/slots/progress/ornament); those asset IDs and paths remain unchanged. Domain prefix REF-UI only for this mapping, no new runtime IDs or queue. Existing Q04 and FG10 owner visual OPEN. Read-only actual source/command and owned state; no economic/Combat/Save v5/EXP/Boss/+25 or HOLD changes. DC-02 gate4/10 and DC-08 paid service not approved.
@@ -467,3 +467,44 @@ Library archive [TMB_Golden_Experience_V1.zip](https://chatgpt.com/library/d/6b1
 Owner A, reuse Golden Slice V2 and existing production skill, not a new studio. IR02 and basic refinement functional evidence locked as scoped in Decision register, exact CI50647887413 at 2e20eda8; no repeat of those mẻ. Source packets, in order: IR03 937b5d0c (eight retained plot controls, Qi HUD, distinguish frozen environment/current job from future preference, seed and available tool reader); IR04 f353d9ab (native exact requirements_v3, base/catalyst distinction, stock shortfall, grade/alternate catalyst comparison and original recipe control route); IR05 af6bda6f (read-only Q1–Q4 native gear admission quote and personal learned state, precise existing refine/tool selectors, no new orders or eligibility claim). Shared art/HUD fix 5aedc53f (matching parent material raster for refined products, field crop art, localized build row, team vs slots, shortened receipt and burst at actual Forge completion KPI). No new Studio, gameplay owner, Save or activation. Full-data, live admissions, motion and commercial quality not yet re-proven. IR01 exact section parity verified; all LOCK/HOLD preserved.
 
 Golden Profession V3 design-only extension: three offline Chromium 1280×720 layouts (Linh Điền, Luyện Đan, Luyện Khí), editable HTML/Python and source-crop provenance. ZIP Golden_Profession_V3.zip, 1,459,933 bytes, SHA256 1c9cff366faeba4afb72f3aa2b0d30606b51f87fce4c2871218924df2d42eae8, CRC verified. Reuse artifact 17375108937 existing actual screenshot crops and artifact 17373856167 existing held MAP01 master reference only. Native site integration HOLD unchanged. Design BOM examples are reference values, not settled jobs. Art still uses prior painted panels and parent material images; unique refined masters, full mockup parity, and field/alchemy delivery motion acceptance remain open. No CI audit triggered solely to repeat previously accepted extraction or refinement. Next evidence should target the three newly adapted screens and newly admitted jobs, not replay the old golden proof.
+
+
+## OWNER A — TOTAL UI/UX ART DIRECTION RESET (2026-12-21 ICT)
+
+Owner explicitly selects **TOTAL UI/UX ART DIRECTION RESET** for the existing Tông Môn Bá Đạo Godot 4.7.2 Web game. This supersedes the 2026-12-18/19 proposed Trang Bị Golden Sample as the active pilot for this refoundation only; it does not revoke, reopen or redesign the existing IR01 profile presentation lock or any functional LOCK.
+
+**Authorization / status:** OWNER_AUTHORIZED_IMPLEMENTATION_SCOPE / SOURCE_CANDIDATE / RUNTIME_VISUAL_ACCEPTANCE_OPEN. This is direct production in the existing native ART05 + Imperial UI02 path, not a mockup exercise.
+
+### One visual language
+
+Imperial UI02 Huyền Ngọc Kim Văn remains the sole design family. Standardize dark jade, warm ivory/parchment, antique gold and restrained cinnabar; use the existing painted raster materials, iconography, typography and native controls. Reduce repeated ornamental frames and competing outlines. Use one clear focal decision, readable information hierarchy, stable navigation rails, meaningful selected/hover/pressed/focus/disabled states, exact values and progressive disclosure. Preserve 1280×720 landscape, existing scene geometry and actual command/data ownership. No second global Design System or new Studio.
+
+### Authorized production order
+
+1. Audit existing UI/UX source and runtime evidence across the game.
+2. Unify the existing shared material, surface, typography, button and navigation grammar.
+3. Rebuild Global HUD and Navigation within existing bounds.
+4. Use **Luyện Đan / Alchemy Hall** as the Golden Pilot: recipe, ingredients, actual production jobs, worker state, output and primary action in one coherent workspace.
+5. Transfer the same system to **Linh Thực / Spirit Field** and **Luyện Khí / Forge**.
+6. Apply the shared grammar to disciple, cultivation, warehouse, facility and management screens while preserving already accepted and locked content.
+7. Verify actual 1280×720 Godot Web rendering and real existing interactions; distinguish source candidate, parser/import, browser behavior, visual evidence and owner art acceptance.
+
+### Exact source candidate
+
+Owner-authorized source commit `9f55fe8a60f8b8c77feef4993129170764d4e7e5` changes only:
+- `godot/src/presentation/uiux/imperial_ui02_skin.gd`: shared palette/material tokens, reusable surface styles, navigation and action-button states, HUD resource semantics.
+- `godot/src/presentation/uiux/sect_ui_theme_v1.gd`: align shared panel/button material and text palette to Imperial UI02.
+- `godot/src/presentation/art05_onegame_cinematic_ui.gd`: Global HUD/navigation polish, Alchemy Golden Pilot split workspace and truthful empty states, Forge work/stock split, shared facility card/crew treatment.
+
+Field, disciple, cultivation, warehouse and other management views inherit the common theme/navigation changes; this source batch does **not** claim every one of those screens has received a bespoke layout rebuild. Preserve FG10 profile art, IR01 presentation lock, P1a functional lock and all original command bindings.
+
+### Exact evidence and current blocker
+
+Existing non-publishing workflow run [50738383338](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/50738383338) is tied to the exact source commit. The canonical smoke job passed, including the shared-foundation parser preflight and Save/Warehouse smoke. The push route did not run the full Godot project import. The reusable Web build stopped before export at the exact CI252 Save restore: pinned artifact ID `15999731282` is unavailable and GitHub Actions `TMB_ARCHIVE_DRIVE_AUTH` is empty. Consequently `_site/play/index.pck` was never produced and both UI capture steps failed their build precondition; **there are no new Web runtime screenshots or interaction PASS from this run**.
+
+The exact private Drive archive was recovered locally and independently verified: ZIP SHA256 `9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7`; contained `qa_r24_earned_late_game_one_save.json` SHA256 `fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2`. A same-named but different artifact with inner SHA256 `7084602cf021b6b38ab14259bf10c07545844d7f7a03d89df8b406809d069e06` was rejected. Local checksum verification is not a GitHub Actions restore or runtime acceptance.
+
+### Next permitted gate
+
+Configure the existing GitHub Actions repository secret `TMB_ARCHIVE_DRIVE_AUTH` with valid, least-privilege Google Drive OAuth refresh credentials and the private `TMB_DURABLE_SOURCE_MAP_R3.private.json` map reference; do not paste credentials into chat or expose the Save publicly. Then rerun the existing non-publishing `[web-playtest] [ux-audit] [imperial-rich-ui]` route on the exact source SHA. Do not change the expected checksum, substitute another Save, bypass the restore gate, add a workflow/Studio, create mockup V5, alter gameplay/Save/Economy/VFX HOLDs, or merge main. Owner visual acceptance remains OPEN until actual runtime images and interactions are reviewed.
+
