@@ -704,7 +704,7 @@ async function loadDragon() {
     boneChains: { spine: requiredChains.spine, neck: requiredChains.neck, tail: requiredChains.tail },
     clips: gltf.animations.map((clip) => ({ name: clip.name, duration: Number(clip.duration.toFixed(3)), tracks: clip.tracks.length })),
     renderer: rendererInfo,
-    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 11.2, directionalFrame: [768, 512].0, fixed: true },
+    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 11.2, directionalFrame: [768, 512], fixed: true },
     modelScale: 1.22,
     spectralTreatment: 'source PBR maps, albedo, normal, alpha, roughness and metalness preserved; additive gold/pearl/jade spectral radiance',
     ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',
