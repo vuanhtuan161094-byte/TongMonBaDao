@@ -109,8 +109,12 @@ def fluid_finish(material,wet):
         v=t.nodes.new("ShaderNodeTexVoronoi");v.feature="DISTANCE_TO_EDGE";v.inputs["Scale"].default_value=scale;t.links.new(add.outputs[0],v.inputs["Vector"])
         return v.outputs["Distance"]
     if wet==2:
-        edge=cells(2.6,.55)
-        hot=mathnode(t,"LESS_THAN",edge,.095)
+        # Wide, warped crust plates with broken, tapered fissures; avoid the regular Voronoi web.
+        edge=cells(1.15,1.05)
+        crack_width=mathnode(t,"ADD",.014,mathnode(t,"MULTIPLY",n,.018))
+        fissure=mathnode(t,"LESS_THAN",edge,crack_width)
+        segment=mathnode(t,"GREATER_THAN",fine,.34)
+        hot=mathnode(t,"MULTIPLY",fissure,segment)
         core=mathnode(t,"MULTIPLY",hot,ramp(t,d,[(0,(0,0,0,1)),(.23,(.92,.92,.92,1)),(1,(1,1,1,1))]))
         crust=ramp(t,n,[(.16,(.022,.014,.011,1)),(.52,(.095,.043,.022,1)),(.85,(.19,.080,.025,1))])
         magma=ramp(t,fine,[(.10,(.55,.027,.001,1)),(.50,(1,.17,.006,1)),(.86,(1,.68,.05,1))])
@@ -118,9 +122,14 @@ def fluid_finish(material,wet):
         bs.inputs["Roughness"].default_value=.72
         bump(t,bs,mathnode(t,"MULTIPLY",fine,mathnode(t,"SUBTRACT",1,hot)),.6,.14)
     elif wet==4:
-        cracks=mathnode(t,"LESS_THAN",cells(1.6,.22),.022)
+        # Sparse, warped fractures with interrupted edges; retain broad translucent ice plates.
+        edge=cells(1.05,.82)
+        crack_width=mathnode(t,"ADD",.012,mathnode(t,"MULTIPLY",n,.014))
+        fracture=mathnode(t,"LESS_THAN",edge,crack_width)
+        segment=mathnode(t,"GREATER_THAN",fine,.23)
+        cracks=mathnode(t,"MULTIPLY",fracture,segment)
         ice=ramp(t,n,[(.1,(.12,.29,.37,1)),(.48,(.32,.54,.62,1)),(.92,(.68,.79,.80,1))])
-        color=mix(t,ice,(.72,.86,.89,1),cracks)
+        color=mix(t,ice,(.20,.38,.49,1),cracks)
         edge=mathnode(t,"LESS_THAN",d,.17)
         color=mix(t,color,(.78,.84,.85,1),mathnode(t,"MULTIPLY",edge,.65))
         t.links.new(color,bs.inputs["Base Color"]);bs.inputs["IOR"].default_value=1.31;bs.inputs["Roughness"].default_value=.24
