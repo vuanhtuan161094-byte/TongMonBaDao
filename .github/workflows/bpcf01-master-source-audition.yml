@@ -433,3 +433,54 @@ jobs:
           name: xcp01-r3-native-${{ github.sha }}
           path: xcp-r3-output/
           retention-days: 14
+
+  character-threejs-probe:
+    if: ${{ contains(github.event.head_commit.message, 'character workflow reset threejs') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio
+            tools/vfx/studio_v2/creature_dragon
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+      - name: Recover exact two existing technical sources without rerendering Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/char-probe/models" character-probe-output
+          cd "$RUNNER_TEMP/char-probe"
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17322968515/zip" -o male.zip
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17322309750/zip" -o costume.zip
+          echo '6f5d5fc44fd78cb11844fa79eb61a26a69d4499583646157246ba2892c0ccb04  male.zip' | sha256sum -c -
+          echo '7ff66a6de224348096763929e7ba83b973c5fb927e9953da79dc1f2af7a1fc88  costume.zip' | sha256sum -c -
+          unzip -tq male.zip
+          unzip -tq costume.zip
+          unzip -p male.zip original.vrm > models/male_base.vrm
+          unzip -p costume.zip original.glb > models/male_costume.glb
+      - name: Reuse existing pinned Three.js and Chromium stack
+        working-directory: tools/vfx/studio_v2/creature_dragon
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Render actual source meshes in browser, not an art generator
+        working-directory: tools/vfx/studio_v2/creature_dragon
+        run: |
+          set -euo pipefail
+          cp "$GITHUB_WORKSPACE/tools/game-production/character-studio/bpcf01_threejs_probe.mjs" ./character_probe.mjs
+          node --check character_probe.mjs
+          node character_probe.mjs "$RUNNER_TEMP/char-probe/models" "$GITHUB_WORKSPACE/character-probe-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: character-threejs-probe-${{ github.sha }}
+          path: character-probe-output/
+          retention-days: 14

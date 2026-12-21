@@ -231,7 +231,7 @@
         "vfx",
         "combat"
       ],
-      "contract": "Approved asset IDs/provenance and separate candidate/owner/native/runtime gates; no rig or automatic replacement. Final Character Master Pipeline + latest AT13 Idle correction govern character-only scope; prior style candidates are evidence, not replacements. MAP01/VFX own separate gates."
+      "contract": "Approved asset IDs/provenance and separate candidate/owner/native/runtime gates; no rig or automatic replacement. Final Character Master Pipeline + latest AT13 Idle correction govern character-only scope; prior style candidates are evidence, not replacements. MAP01/VFX own separate gates. Scoped owner reset permits source and tool auditions only as authorized; distinguish Creation, Factory, native and owner approval. Existing runtime locks remain."
     },
     "ci": {
       "owner": "shared-coordinate-before-write",
@@ -1345,7 +1345,7 @@
       {
         "name": "tmb-character-studio",
         "path": ".agents/skills/tmb-character-studio/SKILL.md",
-        "reason": "Legacy technical reference; current P3 Art Bible and owner no-rig/character freeze govern; load only if applicable and authorized."
+        "reason": "Mandatory method reference for explicitly authorized character Creation/Factory work; active reset in existing Skill/README. Q06 locks otherwise unchanged; no runtime rig or automatic replacement."
       },
       {
         "name": "tmb-luna-delivery",
@@ -1373,7 +1373,7 @@
       },
       "art": {
         "document": "docs/P3_ART_BIBLE.md",
-        "rule": "Use current owner master, frame-by-frame, actual atlas/source evidence; no rig or bulk replacement."
+        "rule": "Use current owner master, frame-by-frame, actual atlas/source evidence; no rig or bulk replacement. For explicitly authorized character work, load .agents/skills/tmb-character-studio/SKILL.md and tools/game-production/character-studio/README.md active Character Creation / Factory reset before production. Beauty gate before animation; offline authoring only."
       },
       "sect_map": {
         "document": "docs/P3_ASSET_MAP_ENVIRONMENT.md",
