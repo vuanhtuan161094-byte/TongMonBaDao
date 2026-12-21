@@ -58,6 +58,8 @@ When owner says "quy trình làm skill" in any chat, recover this latest SK01–
 
 ### Current Sword spatial closure — SDC01 (2026-12-21)
 
+**Skill test UX polish — current:** individual verdicts and notes share the original review ledger, with filters, progress, direct TXT export and fullscreen controls. Review storage is best-effort local/in-session and not formal design authority. Same ONE HTML and combat/camera. See checkpoint for exact evidence.
+
 **Presentation-first UX:** same current ONE HTML now prioritizes the large skill playback, compact primary controls and collapsed technical details; existing tabs/29 IDs, source and camera retained. See skills checkpoint for exact UI evidence.
 
 **TEC01 R4 game-camera correction:** current ONE HTML now uses exact Godot 25/13 projection and PvE entry zoom1.15, continuous default grid overlay, unchanged R4 combat fixture. Source and historical runtime receipts in skills checkpoint. Proxy art/center/actual current native Golden combat remain distinct; no new camera design vote or gameplay authority.
