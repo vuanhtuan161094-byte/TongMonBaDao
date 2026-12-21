@@ -160,7 +160,7 @@ function setCameraSize(width, height) {
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
   const aspect = width / height;
-  const frustumHeight = aspect >= 1.7 ? 7.8 : 11.2;
+  const frustumHeight = aspect >= 1.7 ? 7.8 : 13.0;
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;
@@ -720,7 +720,7 @@ async function loadDragon() {
     boneChains: { spine: requiredChains.spine, neck: requiredChains.neck, tail: requiredChains.tail },
     clips: gltf.animations.map((clip) => ({ name: clip.name, duration: Number(clip.duration.toFixed(3)), tracks: clip.tracks.length })),
     renderer: rendererInfo,
-    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 11.2, directionalFrame: [768, 512], fixed: true },
+    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 13.0, directionalFrame: [768, 512], fixed: true },
     modelScale: 1.22,
     spectralTreatment: 'ethereal R5 base alpha 0.14; longitudinal gold/pearl threads, paired bone-driven filaments, localized additive radiance, timed dissolution; immutable GLB',
     ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',

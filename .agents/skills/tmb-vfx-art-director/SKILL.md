@@ -53,6 +53,9 @@ This is an explicitly owner-authorized **isolated offline 3D authoring exception
 - Directional checks still reject any visible cropped silhouette and require nonempty base/emission during active time (1.25, 3.0, 4.5s); transitions at 0.18/5.82 may be nearly empty, with late alpha support <25% of peak. Validate every PNG dimensions, transparent background, active frame visibility and visible alpha bounds. This distinguishes intended disappearance from missing/cropped active art, not a blanket gate bypass.
 - Reuse the base/emission render targets for the alternate output at the same time/heading, avoiding an unnecessary second geometry render for each paired frame. Do not claim speedup until timed evidence. R5 remains a candidate until new evidence is inspected.
 
+### R5 directional-only repair
+- Exact R5 CI 50753570297 at 216b09a9 has a valid cinematic; active 180° at 4.5s hit the 1px margin gate. Do not misdiagnose as dissolution; retain active/crop/dissolution checks. One shared 13.0 vertical directional frustum (previously 11.2) with fixed camera, same 768×512 and master, no material or animation change. Cinematic 7.8 framing unchanged; recover exact SHA-verified R5 MP4 from the prior artifact, render only missing directional outputs. Visual lock requires actual new eight-heading evidence.
+
 ### Transfer and acceptance
 - Three.js footage/PNG is offline authoring evidence only. It is not Godot-native, Web game, PvE, combat, or owner visual acceptance.
 - Before any game use, inspect source at native 1× scale, alpha edges, emission interpretation, directional mapping, frame cadence, actor/terrain occlusion, memory and Web performance in the existing Godot 4.7.2 GL Compatibility route. Keep Art-First V4 G3/G3.5 and owner visual gates; preserve VFX/PvE HOLD.

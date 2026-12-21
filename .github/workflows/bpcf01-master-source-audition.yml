@@ -120,6 +120,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -155,14 +156,26 @@ jobs:
           npm run build
           npx playwright install --with-deps chromium
 
+      - name: Recover exact R5 cinematic (direction-only repair)
+        if: ${{ contains(github.event.head_commit.message, 'r5 directional framing repair') }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50753570297
+          name: creature-dragon-threejs-216b09a944c3404de90ba8c91a9488592922ce08
+          path: ${{ runner.temp }}/r5-cinematic
+
       - name: Render cinematic and eight-direction RGBA/emission sequences
         env:
           AUDITION: ${{ contains(github.event.head_commit.message, 'ethereal alpha audition') }}
+          REUSE_R5: ${{ contains(github.event.head_commit.message, 'r5 directional framing repair') }}
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |
           set -euo pipefail
           if [[ "$AUDITION" == "true" ]]; then
             npm run capture -- --out "$GITHUB_WORKSPACE/creature-output" --alpha-audition
+          elif [[ "$REUSE_R5" == "true" ]]; then
+            npm run capture -- --out "$GITHUB_WORKSPACE/creature-output" --reuse-video "$RUNNER_TEMP/r5-cinematic/eastern_dragon_spectral_1280x720.mp4"
           else
             npm run capture -- --out "$GITHUB_WORKSPACE/creature-output"
           fi

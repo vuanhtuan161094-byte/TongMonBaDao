@@ -17,7 +17,7 @@ The CI workflow downloads this exact public source and fails closed if the SHA-2
 ## Authoring method
 
 - Three.js 0.170.0, WebGLRenderer, GLTFLoader and AnimationMixer.
-- Fixed orthographic isometric camera (45° azimuth, 31.3° elevation); refined candidate uses 1.22 actor scale and 7.8/11.2 landscape/directional frustum heights. Camera does not rotate between directions.
+- Fixed orthographic isometric camera (45° azimuth, 31.3° elevation); refined candidate uses 1.22 actor scale and 7.8/13.0 landscape/directional frustum heights. Camera does not rotate between directions.
 - The dragon's local +Z axis follows a compact five-point world-space Catmull–Rom S-curve. Eight headings cover the full 360° without moving the camera; start/mid/end silhouette bounds are checked for every heading.
 - Original GLB and PBR maps remain immutable. R4 uses derived transparent material coverage, selected base alpha 0.14, narrow gold/pearl flow, Fresnel rims and timed dissolution. The body stays transparent; localized highlights carry the form.
 - Independent body/core ribbons follow Spine1–5, Neck1–4 and Tail1–7 using a transported actor-local dorsal frame, not a camera-facing offset. The 64-segment Catmull–Rom ribbons sit on the dorsal surface with phase-lagged travelling waves; 176 particles trail the same animated chains.
@@ -55,3 +55,5 @@ CI 50751244782 / artifact 17415878540: actual three-level audition, same 135-deg
 
 ## R5 review
 R4 CI 50752359742: video rendered, directional gate stopped at intended dissolution. R5 uses base alpha 0.14, narrow longitudinal flow, additional paired bone ribbons and stronger local emission. Active silhouettes remain mandatory; near-empty ending is intentional. Paired outputs share the exact scene render targets (no second geometry render). Pending exact R5 evidence.
+
+R5 directional-only repair: exact CI 50753570297 at 216b09a9 produced 180 cinematic frames but failed at heading 180°, active 4.5s, base margin 1px. Increase only the common directional vertical frustum 11.2→13.0 (fixed camera, shared pivot, unchanged 768×512 dimensions). Retain the active/transition/dissolution gates. Reuse the verified original MP4 SHA-256 37c26645d58b74f635b24f9fb92e9cd9991bd1e161e9ba8d2ebc95a8d3836b0c via the existing job; no redundant cinematic render. Pending new directional evidence.

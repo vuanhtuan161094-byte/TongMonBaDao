@@ -105,6 +105,15 @@ try {
     await fs.writeFile(path.join(out,'alpha-audition.json'),JSON.stringify({status:'ALPHA_AUDITION_PENDING_VISUAL',sourceSha,samples,consoleErrors,pageErrors,owner_accepted:false},null,2));
     if(consoleErrors.length||pageErrors.length||samples.some(x=>x.diag.glError!==0||!x.diag.base.alphaPixels))throw Error('Alpha audition render failure');
   } else {
+  const videoPath = path.join(out, 'eastern_dragon_spectral_1280x720.mp4');
+  const reuseVideo = arg('--reuse-video', '');
+  let reusedVideoSha = null;
+  if (reuseVideo) {
+    const bytes = await fs.readFile(reuseVideo);
+    reusedVideoSha = createHash('sha256').update(bytes).digest('hex');
+    if (reusedVideoSha !== '37c26645d58b74f635b24f9fb92e9cd9991bd1e161e9ba8d2ebc95a8d3836b0c') throw Error('R5 cinematic checksum mismatch');
+    await fs.writeFile(videoPath, bytes);
+  } else {
   const videoDir = path.join(out, '_video_frames');
   await fs.mkdir(videoDir, { recursive: true });
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -122,7 +131,6 @@ try {
       animations: 'disabled'
     });
   }
-  const videoPath = path.join(out, 'eastern_dragon_spectral_1280x720.mp4');
   execFileSync('ffmpeg', [
     '-y', '-hide_banner', '-loglevel', 'error',
     '-framerate', String(videoFps),
@@ -132,6 +140,7 @@ try {
     videoPath
   ], { stdio: 'inherit' });
   await fs.rm(videoDir, { recursive: true, force: true });
+  }
 
   await page.setViewportSize({ width: 768, height: 512 });
   await page.evaluate(() => {
@@ -230,7 +239,7 @@ try {
       directional_silhouette_bounds: directionalBounds
     },
     outputs: {
-      video: { file: path.basename(videoPath), width: videoInfo.width, height: videoInfo.height, fps: videoInfo.r_frame_rate, duration: Number(videoInfo.duration), direction_degrees: 135 },
+      video: { file: path.basename(videoPath), width: videoInfo.width, height: videoInfo.height, fps: videoInfo.r_frame_rate, duration: Number(videoInfo.duration), direction_degrees: 135, reused_source_run: reuseVideo ? 50753570297 : null, reused_sha256: reusedVideoSha },
       rgba: { directory: 'rgba/', width: 768, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA' },
       emission: { directory: 'emission/', width: 768, height: 512, fps: sequenceFps, frames_per_direction: sequenceFrames, directions: directions.length, total_frames: sequenceFrames * directions.length, format: 'PNG RGBA emission mask' }
     },
