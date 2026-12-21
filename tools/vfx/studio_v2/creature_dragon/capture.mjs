@@ -143,17 +143,26 @@ try {
   // world-space heading. The camera remains fixed; the actor must fit without cropping.
   const directionalBounds = [];
   for (const angle of directions) {
-    for (const time of [0.18, 3.0, 5.82]) {
+    for (const time of [0.18, 1.25, 3.0, 4.5, 5.82]) {
       await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 768, 512, 'rgba'), { time, angle });
       const bounds = await page.evaluate(() => window.__DRAGON_BOUNDS__());
-      directionalBounds.push({ direction: angle, time, ...bounds });
-      if (bounds.base.empty || bounds.emission.empty || bounds.base.margin < 3 || bounds.emission.margin < 3) {
+      const active = time >= 0.8 && time <= 4.75;
+      directionalBounds.push({ direction: angle, time, phase: active ? 'active' : 'transition', ...bounds });
+      const cropped = [bounds.base,bounds.emission].some(b=>!b.empty && b.margin < 3);
+      const missing = active && (bounds.base.empty || bounds.emission.empty);
+      if (cropped || missing) {
         const failure = { direction: angle, time, bounds };
         await fs.writeFile(path.join(out, 'direction-fit-failure.json'), JSON.stringify(failure, null, 2) + '\n');
         await page.screenshot({ path: path.join(out, 'direction-fit-failure.png'), fullPage: false, omitBackground: false });
         throw new Error('Directional base/emission silhouette is empty or cropped: ' + JSON.stringify(failure));
       }
     }
+  }
+
+  for (const angle of directions) {
+    const b=directionalBounds.filter(x=>x.direction===angle);
+    const peak=b.find(x=>x.time===3.0), end=b.find(x=>x.time===5.82);
+    if (end.base.alphaPixels >= peak.base.alphaPixels*0.25 || end.emission.alphaPixels >= peak.emission.alphaPixels*0.25) throw Error('Dissolution failed at '+angle);
   }
 
   for (const angle of directions) {
@@ -172,7 +181,7 @@ try {
         omitBackground: true,
         animations: 'disabled'
       });
-      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 768, 512, 'emission'), { time, angle });
+      await page.evaluate(() => window.__DRAGON_OUTPUT_PASS__('emission'));
       await page.screenshot({
         path: path.join(emissionDir, stem),
         fullPage: false,

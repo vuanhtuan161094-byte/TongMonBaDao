@@ -115,8 +115,8 @@ const postMaterial = new THREE.ShaderMaterial({
       if (uMode > 0.5) {
         gl_FragColor = vec4(e0.rgb / max(e0.a, 0.001), e0.a);
       } else {
-        float alpha = max(base.a, min(1.0, bloomAlpha * 0.26));
-        vec3 color = (base.rgb + bloom * 0.26) / max(alpha, 0.001);
+        float alpha = max(base.a, min(1.0, max(e0.a*0.82, bloomAlpha * 0.34)));
+        vec3 color = (base.rgb + e0.rgb * 0.46 + bloom * 0.34) / max(alpha, 0.001);
         color = color / (vec3(1.0) + color * 0.12);
         gl_FragColor = vec4(color, alpha);
       }
@@ -196,19 +196,19 @@ function makeSpectralMaterial(source) {
         'float face = clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);',
         'float rim = pow(1.0-face, 4.2);',
         'vec3 p = vSpiritRest;',
-        'float phase = p.z*5.0 - uSpectralTime*4.0;',
+        'float phase = p.z*1.65 - uSpectralTime*4.0;',
         'float warp = sin(p.x*8.0+p.y*6.0+phase*0.38)*0.55 + sin(p.y*13.0-p.z*3.5)*0.24;',
-        'float threads = pow(0.5+0.5*sin(phase+warp), 13.0);',
-        'float fine = pow(0.5+0.5*sin(p.z*11.0+p.x*7.0-p.y*4.0-uSpectralTime*5.2+warp), 23.0);',
-        'float hairline = pow(0.5+0.5*sin(p.z*19.0-p.x*10.0+p.y*12.0-uSpectralTime*6.5+warp*2.1), 32.0);',
+        'float threads = pow(0.5+0.5*sin(p.x*12.0+p.y*9.0+phase+warp), 12.0);',
+        'float fine = pow(0.5+0.5*sin(p.z*2.8+p.x*15.0-p.y*12.0-uSpectralTime*5.2+warp), 23.0);',
+        'float hairline = pow(0.5+0.5*sin(p.z*4.2-p.x*24.0+p.y*21.0-uSpectralTime*6.5+warp*2.1), 32.0);',
         'float breakup = 0.5+0.5*sin(p.z*3.2+p.x*4.1+p.y*5.2+sin(p.z*9.0)*0.8);',
         'float dissolve = smoothstep(0.0,0.28,uSpiritLife-breakup*0.72);',
         'float life = uSpiritLife*dissolve;',
         'float textureDetail = clamp(dot(diffuseColor.rgb, vec3(0.2126,0.7152,0.0722)),0.0,1.0);',
-        'float spiritCoverage = clamp((uSpiritAlpha*(0.42+0.58*textureDetail) + rim*0.34 + threads*0.105 + fine*0.065 + hairline*0.035)*life*diffuseColor.a,0.0,0.52);',
+        'float spiritCoverage = clamp((uSpiritAlpha*(0.42+0.58*textureDetail) + rim*0.45 + threads*0.16 + fine*0.095 + hairline*0.065)*life*diffuseColor.a,0.0,0.65);',
         'vec3 gold = vec3(1.0,0.62,0.19);',
         'vec3 pearl = vec3(1.0,0.89,0.57);',
-        'vec3 spiritLight = gold*(0.035+rim*1.12+threads*0.83) + pearl*(fine*1.30+rim*rim*0.76+hairline*0.85);',
+        'vec3 spiritLight = gold*(0.025+rim*1.40+threads*1.30) + pearl*(fine*1.60+rim*rim*0.90+hairline*1.15);',
         'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
       ].join('\n')
     );
@@ -224,12 +224,12 @@ function makeSpectralMaterial(source) {
       ].join('\n')
     );
   };
-  material.customProgramCacheKey = () => 'tmb-ethereal-dragon-r4';
+  material.customProgramCacheKey = () => 'tmb-ethereal-dragon-r5';
   material.needsUpdate = true;
   return material;
 }
 
-function createRibbon(name, boneNames, width, color, opacity, additive, surfaceOffset = 0.22, phaseLag = 0, waveAmplitude = 0.018) {
+function createRibbon(name, boneNames, width, color, opacity, additive, surfaceOffset = 0.22, phaseLag = 0, waveAmplitude = 0.018, lateralOffset = 0) {
   const segments = 64;
   const vertexCount = (segments + 1) * 2;
   const positions = new Float32Array(vertexCount * 3);
@@ -296,7 +296,7 @@ function createRibbon(name, boneNames, width, color, opacity, additive, surfaceO
   mesh.name = name;
   mesh.frustumCulled = false;
   scene.add(mesh);
-  const system = { name, boneNames, width, segments, geometry, material, mesh, surfaceOffset, phaseLag, waveAmplitude };
+  const system = { name, boneNames, width, segments, geometry, material, mesh, surfaceOffset, phaseLag, waveAmplitude, lateralOffset };
   ribbonSystems.push(system);
   return system;
 }
@@ -332,6 +332,7 @@ function updateRibbon(system, time, envelope) {
     const pulse = 0.88 + 0.12 * Math.sin(phase * 0.82);
     const surfaceLift = system.surfaceOffset + travellingWave * system.waveAmplitude;
     p.addScaledVector(dorsal, surfaceLift);
+    p.addScaledVector(lateral, system.lateralOffset * (0.72 + 0.28 * Math.sin(Math.PI*u)));
 
     const halfWidth = system.width * (0.06 + 0.94 * taper) * pulse;
     const left = p.clone().addScaledVector(lateral, halfWidth);
@@ -556,11 +557,16 @@ function renderAt(time, angleDegrees, width, height, mode) {
   renderer.render(scene, camera);
   setPass(0);
 
+  renderOutputPass(mode);
+}
+
+function renderOutputPass(mode) {
   renderer.setRenderTarget(null);
   postMaterial.uniforms.uMode.value = mode === 'emission' ? 1 : 0;
   renderer.clear(true, true, true);
   renderer.render(postScene, postCamera);
 }
+window.__DRAGON_OUTPUT_PASS__ = renderOutputPass;
 
 window.__DRAGON_BOUNDS__ = () => {
   const width = renderer.domElement.width;
@@ -685,6 +691,11 @@ async function loadDragon() {
   createRibbon('Neck pearl core', requiredChains.neck, 0.038, 0xfff3d0, 1.0, true, 0.39, -0.82, 0.012);
   createRibbon('Tail body wake', requiredChains.tail, 0.175, 0xb96c20, 0.70, false, 0.34, -0.48, 0.028);
   createRibbon('Tail pearl wake', requiredChains.tail, 0.040, 0xffe4a0, 1.0, true, 0.37, -1.08, 0.013);
+  // Fine paired strands follow the same animated chains; no new master geometry.
+  for (const [key,offset,lift] of [['spine',0.13,0.43],['neck',0.085,0.34],['tail',0.08,0.32]]) {
+    createRibbon(key+' pearl filament L', requiredChains[key], 0.020, 0xffd58a, 0.90, true, lift, -0.35, 0.016, offset);
+    createRibbon(key+' pearl filament R', requiredChains[key], 0.017, 0xfff0ba, 0.86, true, lift+0.015, -1.30, 0.020, -offset);
+  }
   createParticles();
 
   pathCurve = makePath(currentDirection).curve;
@@ -711,7 +722,7 @@ async function loadDragon() {
     renderer: rendererInfo,
     camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 11.2, directionalFrame: [768, 512], fixed: true },
     modelScale: 1.22,
-    spectralTreatment: 'ethereal R4 selected base alpha 0.14; localized gold/pearl rim and narrow advected filaments, independently fading bone ribbons, immutable GLB',
+    spectralTreatment: 'ethereal R5 base alpha 0.14; longitudinal gold/pearl threads, paired bone-driven filaments, localized additive radiance, timed dissolution; immutable GLB',
     ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',
     particleCount: 176,
     directions: [0, 45, 90, 135, 180, 225, 270, 315],

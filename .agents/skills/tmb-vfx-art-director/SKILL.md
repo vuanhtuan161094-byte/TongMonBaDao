@@ -48,6 +48,11 @@ This is an explicitly owner-authorized **isolated offline 3D authoring exception
 ### R4 material selection — 2026-12-21
 - Exact audition CI 50751244782 / artifact 17415878540, inspected same-pose 0.08/0.14/0.20 raw RGBA on two backgrounds; select base alpha 0.14 as a candidate. All three transmit scenery; improve weak head/edge/filament light locally rather than increasing global body coverage. Keep gold/pearl, narrower advected rest-space filaments, separately stronger pearl ribbons and preserved master. No model or gameplay change. Full 8-way render may proceed under owner A scope; new visual acceptance remains pending.
 
+### R5 — lifecycle-aware ethereal craft (owner A)
+- CI 50752359742 produced 180 actual 1280x720 frames; it stopped before directions because the 5.82s dissolution legitimately fell below the alpha>8 threshold. Keep the geometry/master and base alpha 0.14, increase local gold/pearl contrast and use more longitudinal, narrow bone-attached flow. Do not thicken the entire body.
+- Directional checks still reject any visible cropped silhouette and require nonempty base/emission during active time (1.25, 3.0, 4.5s); transitions at 0.18/5.82 may be nearly empty, with late alpha support <25% of peak. Validate every PNG dimensions, transparent background, active frame visibility and visible alpha bounds. This distinguishes intended disappearance from missing/cropped active art, not a blanket gate bypass.
+- Reuse the base/emission render targets for the alternate output at the same time/heading, avoiding an unnecessary second geometry render for each paired frame. Do not claim speedup until timed evidence. R5 remains a candidate until new evidence is inspected.
+
 ### Transfer and acceptance
 - Three.js footage/PNG is offline authoring evidence only. It is not Godot-native, Web game, PvE, combat, or owner visual acceptance.
 - Before any game use, inspect source at native 1× scale, alpha edges, emission interpretation, directional mapping, frame cadence, actor/terrain occlusion, memory and Web performance in the existing Godot 4.7.2 GL Compatibility route. Keep Art-First V4 G3/G3.5 and owner visual gates; preserve VFX/PvE HOLD.

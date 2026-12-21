@@ -190,7 +190,12 @@ jobs:
                   image = Image.open(path)
                   assert image.mode == "RGBA" and image.size == (768, 512), (path, image.mode, image.size)
                   lo, hi = image.getchannel("A").getextrema()
-                  assert lo == 0 and hi > 0, (path, lo, hi)
+                  frame = int(path.stem)
+                  active = 10 <= frame <= 57
+                  assert lo == 0 and (hi > 8 if active else True), (path, lo, hi)
+                  if hi > 8:
+                      bbox = image.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+                      assert bbox and min(bbox[0], bbox[1], 768-bbox[2], 512-bbox[3]) >= 1, (path, bbox)
           print("CREATURE_OUTPUT_VALIDATION_PASS")
           PY
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$GITHUB_WORKSPACE/creature-output/eastern_dragon_spectral_1280x720.mp4" | grep -qx '1280,720'

@@ -52,3 +52,6 @@ Run `npm run capture -- --alpha-audition --out /tmp/dragon-alpha` to compare 0.0
 
 ## R4 material selection
 CI 50751244782 / artifact 17415878540: actual three-level audition, same 135-degree camera and 2.5s pose. Selected 0.14 for recognizable form and transmission; the 0.08 sample is too faint and 0.20 has heavier coverage. R4 raises localized rim/filament radiance and pearl ribbon contrast, not the body opacity. Render all eight headings via the existing full capture command. Candidate only, pending review of new output.
+
+## R5 review
+R4 CI 50752359742: video rendered, directional gate stopped at intended dissolution. R5 uses base alpha 0.14, narrow longitudinal flow, additional paired bone ribbons and stronger local emission. Active silhouettes remain mandatory; near-empty ending is intentional. Paired outputs share the exact scene render targets (no second geometry render). Pending exact R5 evidence.
