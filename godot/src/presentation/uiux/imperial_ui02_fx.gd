@@ -5,7 +5,7 @@ extends Control
 const ROOT := "res://art/uiux/imperial_ui02/"
 const QUALITY := preload("res://src/presentation/uiux/sect_quality_visual_v1.gd")
 const FLOW := preload("res://src/presentation/uiux/shaders/imperial_ui02_flow.gdshader")
-const BURSTS := ["gold_wisp","pill_completion","harvest","reward","upgrade","achievement"]
+const BURSTS := ["gold_wisp","pill_completion","harvest","reward","upgrade","achievement","profession_harvest","profession_pill","profession_forge"]
 const LOOPS := ["selection_ring","formation","jade_flow","alchemy","forge","mine","petals","clouds","mountain_mist","water_reflection"]
 var loop_mode := ""
 var burst_mode := ""
@@ -183,6 +183,33 @@ func _draw() -> void:
         return
     var p := 1.0-burst_time/1.6
     var fade := sin(p*PI)
+    # IR03–05 candidate choreography. Existing independently painted layers,
+    # bounded to the caller's portrait stage. No gameplay or stock inference.
+    # Reduced motion keeps the painted arrangement still and only fades.
+    if burst_mode in ["profession_harvest","profession_pill","profession_forge"]:
+        var phase := 0.55 if reduced_motion else p
+        var rise := smoothstep(0.0,0.45,p)*(1.0-smoothstep(0.55,1.0,p))
+        var tail := smoothstep(0.18,0.5,p)*(1.0-smoothstep(0.65,1.0,p))
+        var center_fx := c+Vector2(0,-u*0.14*phase)
+        match burst_mode:
+            "profession_harvest":
+                _paint("vfx/jade_flow",center_fx,Vector2.ONE*u*(0.76+0.17*phase),rise*0.75)
+                _paint("resources/herb",center_fx,Vector2.ONE*u*0.43,rise*0.90)
+                for i in range(6):
+                    var angle := float(i)*TAU/6.0
+                    var offset := Vector2(cos(angle)*0.36,sin(angle)*0.23-0.20)*u*phase
+                    _paint("layers/petal_"+["a","b","c"][i%3],center_fx+offset,Vector2.ONE*u*0.12,tail*0.9,angle+phase)
+            "profession_pill":
+                _paint("layers/alchemy_smoke",center_fx+Vector2(0,u*0.10),Vector2.ONE*u*(0.75+0.18*phase),tail*0.56)
+                _paint("vfx/pill_completion_composite",center_fx,Vector2.ONE*u*(0.66+0.12*phase),rise*0.96)
+                _paint("vfx/gold_wisp",center_fx,Vector2.ONE*u*0.85,fade*0.66)
+            "profession_forge":
+                _paint("vfx/gold_wisp",center_fx,Vector2.ONE*u*(0.72+0.19*phase),rise*0.80)
+                for i in range(10):
+                    var angle := -PI*float(i)/9.0
+                    var offset := Vector2(cos(angle)*0.47,sin(angle)*0.44)*u*phase
+                    _paint("layers/gold_spark",center_fx+offset,Vector2.ONE*u*(0.15-0.06*phase),tail*0.97,angle)
+        return
     var center := c+Vector2(0,-u*0.19*p)
     var icon := ""
     match burst_mode:
