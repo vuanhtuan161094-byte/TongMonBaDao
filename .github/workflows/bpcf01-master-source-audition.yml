@@ -5,7 +5,10 @@ on:
     paths:
       - 'tools/game-production/character-studio/bpcf01_*'
       - '.github/workflows/bpcf01-master-source-audition.yml'
-      - 'tools/vfx/studio_v2/spectral_master_audition.py'\n      - 'tools/vfx/studio_v2/creature_dragon/**'\n      - 'tools/vfx/studio_v2/README.md'\n      - '.agents/skills/tmb-vfx-art-director/SKILL.md'
+      - 'tools/vfx/studio_v2/spectral_master_audition.py'
+      - 'tools/vfx/studio_v2/creature_dragon/**'
+      - 'tools/vfx/studio_v2/README.md'
+      - '.agents/skills/tmb-vfx-art-director/SKILL.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -142,7 +145,7 @@ jobs:
             https://vinish-models.pages.dev/dragons/eastern-dragon.glb \
             -o "$D/public/source/eastern-dragon.glb"
           echo "53eac75ba764ec6d8e61db9f98cb6d7220f7f580de69973ebc2b9f684584ea5b  $D/public/source/eastern-dragon.glb" | sha256sum -c -
-          printf '%s\\n' '"Eastern Dragon" by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Original PBR textures and normal maps retained; spectral material is a derived authoring layer.' > "$D/public/source/CREDITS.txt"
+          printf '%s\n' '"Eastern Dragon" by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Original PBR textures and normal maps retained; spectral material is a derived authoring layer.' > "$D/public/source/CREDITS.txt"
 
       - name: Install pinned Three.js authoring dependencies
         working-directory: tools/vfx/studio_v2/creature_dragon
