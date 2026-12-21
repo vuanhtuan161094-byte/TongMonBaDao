@@ -18,6 +18,8 @@ Owner 13:28 selects CG-D01–05=B and E/P04 cards, P04 specialties and fast-only
 
 ## Remaining gate / permitted next
 
+**Shared skill workflow SK01–SK10 (2026-12-21):** standardized in Skill Studio README and existing 12/18 form, AGENTS link. No other school activation or mechanics/values/Save/CI change. Golden Review 29 local standalone HTML combines prior 29 motion tracks and six event tracks, targeted P02/P04/P16/P28 preview corrections; 29 navigation and one realm check, session note test. P1 only; await grouped owner evaluation, preserve earlier authorities and native/art HOLD. No redundant CI.
+
 **SMD01 Final Creative Acceptance / SSC08 §17:** 29 individually reviewed, 5 corrections/simplification P02/P04/P12/P16/P28 and 24 retain. Creative review complete / recommended baseline only; 13 historical selected rights preserved pending grouped replacement; new values/typed/scheduler/learning/Save/native/P2–6 HOLD. Prior P1 evidence not rerun or newly animated. No gameplay/CI/main/other school; avoid wholesale creative churn.
 
 **SMD01 Weak Skill Creative Overhaul V2 / SSC08 §16:** six candidate card revisions F03/F06/P09/P14/P16/P26, other 23 retained. Alpha rapid actual cuts/cross, pressure vs cancel, attack-or-defense dodge, route echo, same-family insight, reactive seal. 216 local event-model checks, 13 canvas captures, no true game/AI/VFX acceptance. Prior exact authorities remain; numeric/typed/scheduler/learning/Save/P2–6 HOLD. Grouped owner decision only; no gameplay/CI/main/other school.

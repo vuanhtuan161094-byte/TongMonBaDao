@@ -16,6 +16,8 @@ Fetch live Draft PR #72 HEAD on `integration/pve-p0-playable-ui-20261103`. Use t
 ## Skill Studio — production handoff / owner 2026-12-09
 Read the matching section of [AGENTS_SCOPED_POLICY](docs/operations/luna/AGENTS_SCOPED_POLICY.md) before this domain's work. Its original active instructions and precedence are preserved; do not load unrelated sections. Latest owner scope and [decision register](docs/decisions/README.md) still govern.
 
+For authorized skill creation/review across any school, apply the [shared SK01–SK10 school-level workflow](docs/design/skill_studio/README.md#standard-school-level-skill-production-workflow--owner-2026-12-21-ict) and existing 12/18 individual form. This adds creative execution within current handoff, not a new tool or scope authority. Preserve Q05/LOCK/HOLD, weak-first improvements, one school at a time, and separate creative/art/numeric/native acceptance.
+
 ## Authority and write safety
 - Latest explicit owner instruction > applicable locked policy/canonical design > authorized packet > actual code and exact-SHA evidence. No inferred owner approval.
 - ONE GAME / ONE DATA / ONE DESIGN / one official Studio per art domain / ONE WEB BUILD / ONE PIPELINE. PR #67 is ancestor, not a second game. No new branch/repository, force-push, retarget, main merge, cancellation of active CI (including push), personal Save access or unauthorized Codex Cloud/paid services. Do not edit main. Preserve local work and current canonical Save.
