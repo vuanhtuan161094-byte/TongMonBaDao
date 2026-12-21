@@ -90,7 +90,6 @@ const postMaterial = new THREE.ShaderMaterial({
     }
   `,
   fragmentShader: `
-    #include <colorspace_pars_fragment>
     uniform sampler2D uBase;
     uniform sampler2D uEmission;
     uniform vec2 uResolution;
