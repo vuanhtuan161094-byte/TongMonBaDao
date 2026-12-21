@@ -157,7 +157,7 @@ function setCameraSize(width, height) {
   renderer.setSize(width, height, false);
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
-  const frustumHeight = width > height ? 8.8 : 10.8;
+  const frustumHeight = width > height ? 7.8 : 10.4;
   const aspect = width / height;
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
@@ -168,13 +168,9 @@ function setCameraSize(width, height) {
 }
 
 function makeSpectralMaterial(source) {
+  // Clone only: all source PBR values and texture slots remain authoritative.
+  // The spectral treatment is additive radiance, never an albedo/roughness/metalness rewrite.
   const material = source.clone();
-  if (material.color) material.color.multiply(new THREE.Color(1.055, 0.975, 0.86));
-  material.metalness = Math.max(material.metalness || 0, /gold/i.test(material.name) ? 0.78 : 0.14);
-  material.roughness = Math.min(material.roughness == null ? 0.5 : material.roughness, /scales/i.test(material.name) ? 0.42 : 0.62);
-  material.emissive = new THREE.Color(0x351504);
-  material.emissiveIntensity = 0.16;
-  material.envMapIntensity = 1.2;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uSpectralTime = { value: 0 };
     shader.uniforms.uEmissionPass = { value: 0 };
@@ -182,48 +178,56 @@ function makeSpectralMaterial(source) {
 
     shader.vertexShader = shader.vertexShader.replace(
       '#include <common>',
-      '#include <common>\nvarying vec3 vSpectralWorldPos;'
+      '#include <common>\nvarying vec3 vSpectralLocalPos;'
     );
     shader.vertexShader = shader.vertexShader.replace(
       '#include <project_vertex>',
-      '#include <project_vertex>\nvec4 spectralWorldPosition = modelMatrix * vec4(transformed, 1.0);\nvSpectralWorldPos = spectralWorldPosition.xyz;'
+      '#include <project_vertex>\nvSpectralLocalPos = transformed;'
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <common>',
-      '#include <common>\nuniform float uSpectralTime;\nuniform float uEmissionPass;\nvarying vec3 vSpectralWorldPos;'
-    );
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <color_fragment>',
-      '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.52, 1.15, 0.64), 0.68);'
+      '#include <common>\nuniform float uSpectralTime;\nuniform float uEmissionPass;\nvarying vec3 vSpectralLocalPos;'
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
-      `#include <emissivemap_fragment>
-      float spectralFacing = max(dot(normalize(normal), normalize(vViewPosition)), 0.0);
-      float spectralRim = pow(1.0 - spectralFacing, 2.35);
-      float spectralWave = 0.5 + 0.5 * sin(vSpectralWorldPos.y * 4.2 - uSpectralTime * 2.4 + vSpectralWorldPos.z * 0.72);
-      float spectralFlow = smoothstep(0.78, 0.985, spectralWave);
-      vec3 spectralGold = vec3(1.0, 0.56, 0.19);
-      vec3 spectralPearl = vec3(1.0, 0.91, 0.68);
-      totalEmissiveRadiance += spectralGold * (0.15 + spectralRim * 0.48) + spectralPearl * spectralFlow * 0.22;`
+      [
+        '#include <emissivemap_fragment>',
+        'float spectralFacing = max(dot(normalize(normal), normalize(vViewPosition)), 0.0);',
+        'float spectralRim = pow(1.0 - spectralFacing, 3.0);',
+        'float spectralAxis = vSpectralLocalPos.z * 3.65 + vSpectralLocalPos.y * 1.35;',
+        'float spectralWaveA = 0.5 + 0.5 * sin(spectralAxis - uSpectralTime * 2.75);',
+        'float spectralWaveB = 0.5 + 0.5 * sin(spectralAxis * 1.72 + 1.4 - uSpectralTime * 1.9);',
+        'float spectralFlow = pow(smoothstep(0.24, 0.92, spectralWaveA), 1.65);',
+        'float spectralFlowB = pow(smoothstep(0.52, 0.96, spectralWaveB), 2.2);',
+        'float spectralPulse = 0.72 + 0.28 * sin(uSpectralTime * 2.1 + vSpectralLocalPos.z * 1.55);',
+        'vec3 spectralGold = vec3(1.0, 0.43, 0.12);',
+        'vec3 spectralPearl = vec3(1.0, 0.86, 0.60);',
+        'vec3 spectralJade = vec3(0.10, 0.62, 0.76);',
+        'totalEmissiveRadiance += spectralGold * (0.045 + spectralRim * 0.24);',
+        'totalEmissiveRadiance += spectralPearl * spectralFlow * 0.28 * spectralPulse;',
+        'totalEmissiveRadiance += spectralJade * spectralFlowB * (0.035 + spectralRim * 0.055);'
+      ].join('\n')
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
-      `float spectralEmissionAlpha = clamp(max(max(totalEmissiveRadiance.r, totalEmissiveRadiance.g), totalEmissiveRadiance.b), 0.0, 1.0);
-      if (uEmissionPass > 0.5) {
-        gl_FragColor = vec4(totalEmissiveRadiance, spectralEmissionAlpha);
-      } else {
-        #include <opaque_fragment>
-      }`
+      [
+        'float spectralEmissionAlpha = clamp(max(max(totalEmissiveRadiance.r, totalEmissiveRadiance.g), totalEmissiveRadiance.b), 0.0, 1.0);',
+        'if (uEmissionPass > 0.5) {',
+        '  gl_FragColor = vec4(totalEmissiveRadiance, spectralEmissionAlpha);',
+        '} else {',
+        '  #include <opaque_fragment>',
+        '}'
+      ].join('\n')
     );
   };
-  material.customProgramCacheKey = () => 'tmb-creature-spectral-pbr-r1';
+  material.customProgramCacheKey = () => 'tmb-creature-spectral-pbr-r2';
   material.needsUpdate = true;
   return material;
 }
 
-function createRibbon(name, boneNames, width, color, opacity, additive) {
-  const segments = 44;
+
+function createRibbon(name, boneNames, width, color, opacity, additive, surfaceOffset = 0.22, phaseLag = 0, waveAmplitude = 0.018) {
+  const segments = 64;
   const vertexCount = (segments + 1) * 2;
   const positions = new Float32Array(vertexCount * 3);
   const alphas = new Float32Array(vertexCount);
@@ -289,53 +293,72 @@ function createRibbon(name, boneNames, width, color, opacity, additive) {
   mesh.name = name;
   mesh.frustumCulled = false;
   scene.add(mesh);
-  const system = { name, boneNames, width, segments, geometry, material, mesh };
+  const system = { name, boneNames, width, segments, geometry, material, mesh, surfaceOffset, phaseLag, waveAmplitude };
   ribbonSystems.push(system);
   return system;
 }
 
 function updateRibbon(system, time, envelope) {
   const bones = system.boneNames.map((name) => boneMap.get(name)).filter(Boolean);
-  if (bones.length < 2) return;
+  if (bones.length < 2 || !modelRoot) return;
   const points = bones.map((bone) => bone.getWorldPosition(new THREE.Vector3()));
   const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5);
   curve.updateArcLengths();
+
   const positions = system.geometry.attributes.position.array;
   const alphas = system.geometry.attributes.aAlpha.array;
+  const dorsalReference = new THREE.Vector3(0, 1, 0).applyQuaternion(modelRoot.quaternion).normalize();
+
   for (let i = 0; i <= system.segments; i++) {
     const u = i / system.segments;
     const p = curve.getPointAt(u);
     const tangent = curve.getTangentAt(u).normalize();
-    const view = camera.position.clone().sub(p).normalize();
-    const side = tangent.clone().cross(view).normalize();
-    if (side.lengthSq() < 0.0001) side.set(1, 0, 0);
-    p.addScaledVector(view, 0.39);
-    const taper = Math.pow(Math.max(0.001, Math.sin(Math.PI * u)), 0.72);
-    const pulse = 0.9 + 0.1 * Math.sin(time * 2.4 + u * 15.0);
-    const halfWidth = system.width * (0.08 + 0.92 * taper) * pulse;
-    const left = p.clone().addScaledVector(side, halfWidth);
-    const right = p.clone().addScaledVector(side, -halfWidth);
+
+    // Build a transported dorsal frame from the animated actor, not the camera.
+    let dorsal = dorsalReference.clone().addScaledVector(tangent, -dorsalReference.dot(tangent));
+    if (dorsal.lengthSq() < 0.0001) {
+      dorsal = camera.up.clone().addScaledVector(tangent, -camera.up.dot(tangent));
+    }
+    dorsal.normalize();
+    const lateral = tangent.clone().cross(dorsal).normalize();
+    dorsal = lateral.clone().cross(tangent).normalize();
+
+    const phase = time * 2.55 - u * 7.4 + system.phaseLag;
+    const travellingWave = Math.sin(phase);
+    const taper = Math.pow(Math.max(0.001, Math.sin(Math.PI * u)), 0.68);
+    const pulse = 0.88 + 0.12 * Math.sin(phase * 0.82);
+    const surfaceLift = system.surfaceOffset + travellingWave * system.waveAmplitude;
+    p.addScaledVector(dorsal, surfaceLift);
+
+    const halfWidth = system.width * (0.06 + 0.94 * taper) * pulse;
+    const left = p.clone().addScaledVector(lateral, halfWidth);
+    const right = p.clone().addScaledVector(lateral, -halfWidth);
     const k = i * 2;
     positions[k * 3] = left.x; positions[k * 3 + 1] = left.y; positions[k * 3 + 2] = left.z;
     positions[(k + 1) * 3] = right.x; positions[(k + 1) * 3 + 1] = right.y; positions[(k + 1) * 3 + 2] = right.z;
-    const alpha = taper * (0.42 + 0.58 * envelope);
-    alphas[k] = alpha; alphas[k + 1] = alpha;
+
+    const flowEnvelope = 0.84 + 0.16 * (0.5 + 0.5 * travellingWave);
+    const alpha = taper * (0.48 + 0.52 * envelope) * flowEnvelope;
+    alphas[k] = alpha;
+    alphas[k + 1] = alpha;
   }
+
   system.geometry.attributes.position.needsUpdate = true;
   system.geometry.attributes.aAlpha.needsUpdate = true;
   system.geometry.computeBoundingSphere();
-  system.material.uniforms.uTime.value = time;
+  system.material.uniforms.uTime.value = time + system.phaseLag;
 }
 
+
 function createParticles() {
-  const count = 144;
+  const count = 176;
   const positions = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
   const alphas = new Float32Array(count);
   const colors = new Float32Array(count * 3);
   const seeds = [];
   const anchors = [];
-  const palette = [new THREE.Color(0xffe7a2), new THREE.Color(0xffb84e), new THREE.Color(0xfff7d6)];
+  const palette = [new THREE.Color(0xffd58a), new THREE.Color(0x70d7e2), new THREE.Color(0xfff4d6)];
   for (let i = 0; i < count; i++) {
     const seed = (i * 0.61803398875) % 1;
     seeds.push(seed);
@@ -392,43 +415,49 @@ function createParticles() {
 }
 
 function updateParticles(time, direction, envelope) {
-  if (!particleSystem) return;
+  if (!particleSystem || !modelRoot) return;
   const allBones = [...chains.spine, ...chains.neck, ...chains.tail];
   const positions = particleSystem.geometry.attributes.position.array;
   const alphas = particleSystem.geometry.attributes.aAlpha.array;
   const dir = direction.clone().normalize();
   const lateral = new THREE.Vector3(dir.z, 0, -dir.x);
-  const cameraOffset = camera.position.clone().normalize().multiplyScalar(0.31);
+  const dorsal = new THREE.Vector3(0, 1, 0).applyQuaternion(modelRoot.quaternion).normalize();
+
   for (let i = 0; i < particleSystem.seeds.length; i++) {
     const bone = allBones[particleSystem.anchors[i]];
-    const base = bone.getWorldPosition(new THREE.Vector3()).add(cameraOffset);
+    const base = bone.getWorldPosition(new THREE.Vector3()).addScaledVector(dorsal, 0.18);
     const seed = particleSystem.seeds[i];
-    const age = (time * 0.92 + seed * 0.97) % 1;
-    const drift = age * (1.42 + (i % 4) * 0.2);
-    const side = Math.sin(seed * 31.0 + time * 2.8) * (0.08 + age * 0.18);
-    const lift = age * (0.12 + (i % 3) * 0.05);
+    const age = (time * 0.88 + seed * 0.97) % 1;
+    const drift = age * (1.52 + (i % 4) * 0.22);
+    const side = Math.sin(seed * 31.0 + time * 2.55) * (0.07 + age * 0.22);
+    const lift = age * (0.16 + (i % 3) * 0.055);
     const p = base.clone().addScaledVector(dir, -drift).addScaledVector(lateral, side);
-    p.y += lift + Math.sin(seed * 17.0 + time * 3.2) * 0.06;
+    p.y += lift + Math.sin(seed * 17.0 + time * 3.0) * 0.055;
     const k = i * 3;
     positions[k] = p.x; positions[k + 1] = p.y; positions[k + 2] = p.z;
-    alphas[i] = Math.pow(1 - age, 1.45) * (0.4 + 0.6 * envelope);
+    alphas[i] = Math.pow(1 - age, 1.38) * (0.38 + 0.62 * envelope);
   }
   particleSystem.geometry.attributes.position.needsUpdate = true;
   particleSystem.geometry.attributes.aAlpha.needsUpdate = true;
 }
 
+
 function makePath(angleDegrees) {
   const a = THREE.MathUtils.degToRad(angleDegrees);
   const direction = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)).normalize();
   const lateral = new THREE.Vector3(direction.z, 0, -direction.x);
+  // A compact five-point S-curve gives the creature a living trajectory while
+  // keeping the full silhouette inside the fixed isometric capture frame.
   const points = [
-    direction.clone().multiplyScalar(-1.25).addScaledVector(lateral, -0.38).add(new THREE.Vector3(0, -0.12, 0)),
-    direction.clone().multiplyScalar(-0.58).addScaledVector(lateral, 0.54).add(new THREE.Vector3(0, 0.46, 0)),
-    direction.clone().multiplyScalar(0.54).addScaledVector(lateral, 0.18).add(new THREE.Vector3(0, 0.24, 0)),
-    direction.clone().multiplyScalar(1.24).addScaledVector(lateral, -0.28).add(new THREE.Vector3(0, 0.42, 0))
+    direction.clone().multiplyScalar(-0.78).addScaledVector(lateral, -0.20).add(new THREE.Vector3(0, -0.10, 0)),
+    direction.clone().multiplyScalar(-0.38).addScaledVector(lateral, 0.12).add(new THREE.Vector3(0, 0.12, 0)),
+    direction.clone().multiplyScalar(0.02).addScaledVector(lateral, 0.30).add(new THREE.Vector3(0, 0.30, 0)),
+    direction.clone().multiplyScalar(0.40).addScaledVector(lateral, 0.10).add(new THREE.Vector3(0, 0.18, 0)),
+    direction.clone().multiplyScalar(0.78).addScaledVector(lateral, -0.20).add(new THREE.Vector3(0, -0.08, 0))
   ];
   return { curve: new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5), direction, lateral };
 }
+
 
 function animationWeights(time) {
   if (currentClip !== 'cinematic') {
@@ -494,11 +523,11 @@ function renderAt(time, angleDegrees, width, height, mode) {
   const position = pathCurve.getPointAt(progress);
   const tangent = pathCurve.getTangentAt(progress).normalize();
   modelRoot.position.copy(position);
-  modelRoot.position.y += Math.sin(time * 1.9) * 0.11;
+  modelRoot.position.y += Math.sin(time * 1.85) * 0.13;
   modelRoot.rotation.set(
-    Math.sin(time * 0.7) * 0.018,
+    Math.sin(time * 0.72) * 0.024,
     Math.atan2(tangent.x, tangent.z),
-    Math.sin(time * 1.1) * 0.045
+    Math.sin(time * 1.08) * 0.060
   );
   modelRoot.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
@@ -585,7 +614,7 @@ async function loadDragon() {
   modelRoot = new THREE.Group();
   modelRoot.name = 'TMB Eastern Dragon — direction root';
   modelRoot.add(modelScene);
-  modelRoot.scale.setScalar(1.16);
+  modelRoot.scale.setScalar(1.22);
   scene.add(modelRoot);
 
   modelScene.traverse((object) => {
@@ -620,12 +649,12 @@ async function loadDragon() {
     if (!clipsByName[required]) throw new Error('Missing source animation clip: ' + required);
   }
 
-  createRibbon('Spine body flow', requiredChains.spine, 0.275, 0xc77a22, 0.76, false);
-  createRibbon('Spine pearl core', requiredChains.spine, 0.068, 0xffedb4, 1.0, true);
-  createRibbon('Neck body flow', requiredChains.neck, 0.19, 0xd38a31, 0.74, false);
-  createRibbon('Neck pearl core', requiredChains.neck, 0.052, 0xfff3d0, 1.0, true);
-  createRibbon('Tail body wake', requiredChains.tail, 0.235, 0xb96c20, 0.72, false);
-  createRibbon('Tail pearl wake', requiredChains.tail, 0.061, 0xffe4a0, 1.0, true);
+  createRibbon('Spine body flow', requiredChains.spine, 0.165, 0xc77a22, 0.68, false, 0.30, 0.00, 0.020);
+  createRibbon('Spine pearl core', requiredChains.spine, 0.032, 0xffedb4, 0.98, true, 0.325, -0.62, 0.009);
+  createRibbon('Neck body flow', requiredChains.neck, 0.125, 0xd38a31, 0.64, false, 0.22, -0.22, 0.016);
+  createRibbon('Neck pearl core', requiredChains.neck, 0.026, 0xfff3d0, 0.98, true, 0.245, -0.82, 0.008);
+  createRibbon('Tail body wake', requiredChains.tail, 0.135, 0xb96c20, 0.62, false, 0.20, -0.48, 0.020);
+  createRibbon('Tail pearl wake', requiredChains.tail, 0.027, 0xffe4a0, 0.96, true, 0.225, -1.08, 0.009);
   createParticles();
 
   pathCurve = makePath(currentDirection).curve;
@@ -650,10 +679,11 @@ async function loadDragon() {
     boneChains: { spine: requiredChains.spine, neck: requiredChains.neck, tail: requiredChains.tail },
     clips: gltf.animations.map((clip) => ({ name: clip.name, duration: Number(clip.duration.toFixed(3)), tracks: clip.tracks.length })),
     renderer: rendererInfo,
-    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 8.8, frustumHeightSquare: 10.8, fixed: true },
-    modelScale: 1.16,
-    spectralTreatment: 'source PBR maps retained; warm-gold diffuse tint and separate animated emission',
-    particleCount: 144,
+    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightSquare: 10.4, fixed: true },
+    modelScale: 1.22,
+    spectralTreatment: 'source PBR maps, albedo, normal, alpha, roughness and metalness preserved; additive gold/pearl/jade spectral radiance',
+    ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',
+    particleCount: 176,
     directions: [0, 45, 90, 135, 180, 225, 270, 315],
     ribbons: ribbonSystems.map((r) => r.name)
   };

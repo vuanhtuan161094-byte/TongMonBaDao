@@ -17,10 +17,10 @@ The CI workflow downloads this exact public source and fails closed if the SHA-2
 ## Authoring method
 
 - Three.js 0.170.0, WebGLRenderer, GLTFLoader and AnimationMixer.
-- Fixed orthographic isometric camera (45° azimuth, 31.3° elevation); camera does not rotate between directions.
-- The dragon's local +Z axis follows an actual world-space Catmull–Rom cast spline. Eight headings cover the full 360°.
-- Spectral MeshStandardMaterial clones retain source base-color and normal maps, roughness/metalness and alpha behavior. A small shader extension adds animated gold flow and view-dependent rim emission.
-- Independent body/core ribbons follow the Spine1–5, Neck1–4 and Tail1–7 bone chains. Particle wake anchors to the same animated chains.
+- Fixed orthographic isometric camera (45° azimuth, 31.3° elevation); refined candidate uses 1.22 actor scale and 7.8/10.4 landscape/square frustum heights. Camera does not rotate between directions.
+- The dragon's local +Z axis follows a compact five-point world-space Catmull–Rom S-curve. Eight headings cover the full 360° without moving the camera; start/mid/end silhouette bounds are checked for every heading.
+- Spectral MeshStandardMaterial clones preserve the source albedo/base-color map, normal map, alpha behavior, roughness, metalness, emissive map and environment response. The shader adds gold/pearl/jade radiance only; it does not recolor or rewrite the physical material.
+- Independent body/core ribbons follow Spine1–5, Neck1–4 and Tail1–7 using a transported actor-local dorsal frame, not a camera-facing offset. The 64-segment Catmull–Rom ribbons sit on the dorsal surface with phase-lagged travelling waves; 176 particles trail the same animated chains.
 - A separate emissive render pass feeds a restrained multi-radius bloom composite. The emission sequence is exported separately from RGBA.
 - No camera-orbit trick, baked video cutout, procedural replacement of the source model, or in-game 3D runtime.
 

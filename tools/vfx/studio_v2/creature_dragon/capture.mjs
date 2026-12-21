@@ -78,7 +78,7 @@ try {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.evaluate(() => {
     document.documentElement.style.background = '#060a14';
-    document.body.style.background = 'radial-gradient(ellipse at 50% 46%, rgba(112,83,43,.38) 0%, rgba(26,34,52,.7) 36%, rgba(5,8,17,1) 82%), linear-gradient(135deg,#111a2a,#050812)';
+    document.body.style.background = 'radial-gradient(ellipse at 51% 47%, rgba(255,183,92,.18) 0%, rgba(255,183,92,.055) 22%, transparent 48%), radial-gradient(ellipse at 50% 58%, rgba(56,166,177,.12) 0%, transparent 56%), radial-gradient(ellipse at 17% 18%, rgba(75,115,157,.12) 0%, transparent 34%), radial-gradient(ellipse at 84% 82%, rgba(145,83,42,.09) 0%, transparent 36%), linear-gradient(135deg,#101b2b 0%,#07101c 48%,#030711 100%)';
   });
   for (let i = 0; i < duration * videoFps; i++) {
     const t = i / videoFps;
@@ -106,6 +106,49 @@ try {
     document.documentElement.style.background = 'transparent';
     document.body.style.background = 'transparent';
   });
+
+  // Directional fit gate: sample beginning, hero midpoint and final settle for every
+  // world-space heading. The camera remains fixed; the actor must fit without cropping.
+  const directionalBounds = [];
+  for (const angle of directions) {
+    for (const time of [0.18, 3.0, 5.82]) {
+      await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 512, 512, 'rgba'), { time, angle });
+      const bounds = await page.evaluate(() => {
+        const source = document.querySelector('#stage');
+        const probe = document.createElement('canvas');
+        probe.width = source.width;
+        probe.height = source.height;
+        const context = probe.getContext('2d', { willReadFrequently: true });
+        context.drawImage(source, 0, 0);
+        const pixels = context.getImageData(0, 0, source.width, source.height).data;
+        let left = source.width, top = source.height, right = -1, bottom = -1, alphaPixels = 0;
+        for (let y = 0; y < source.height; y++) {
+          for (let x = 0; x < source.width; x++) {
+            if (pixels[(y * source.width + x) * 4 + 3] > 8) {
+              alphaPixels++;
+              if (x < left) left = x;
+              if (x > right) right = x;
+              if (y < top) top = y;
+              if (y > bottom) bottom = y;
+            }
+          }
+        }
+        if (right < left || bottom < top) return { empty: true, alphaPixels: 0, margin: 0 };
+        return {
+          left, top, right, bottom,
+          width: right - left + 1,
+          height: bottom - top + 1,
+          alphaPixels,
+          margin: Math.min(left, top, source.width - 1 - right, source.height - 1 - bottom)
+        };
+      });
+      directionalBounds.push({ direction: angle, time, ...bounds });
+      if (bounds.empty || bounds.margin < 3) {
+        throw new Error('Directional silhouette is empty or cropped: ' + JSON.stringify({ direction: angle, time, bounds }));
+      }
+    }
+  }
+
   for (const angle of directions) {
     const tag = 'd' + String(angle).padStart(3, '0');
     const rgbaDir = path.join(out, 'rgba', tag);
@@ -165,7 +208,8 @@ try {
       animation_clips: info.clips,
       ribbons: info.ribbons,
       world_space_directions_degrees: directions,
-      camera_rotates_between_directions: false
+      camera_rotates_between_directions: false,
+      directional_silhouette_bounds: directionalBounds
     },
     outputs: {
       video: { file: path.basename(videoPath), width: videoInfo.width, height: videoInfo.height, fps: videoInfo.r_frame_rate, duration: Number(videoInfo.duration) },
