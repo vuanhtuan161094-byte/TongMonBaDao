@@ -279,3 +279,74 @@ jobs:
           path: xcp-output/
           retention-days: 14
           if-no-files-found: warn
+
+  xcp01-r2:
+    if: ${{ contains(github.event.head_commit.message, 'xcp01 r2 visual repair') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio
+            source_art/character_studio/production/godot_demo
+            godot/assets/p3/baked_candidates/aschar_v3_pair
+      - name: Recover inspected R1 source, no new audition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p xcp-r2-output "$RUNNER_TEMP/xcp-r2"
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17412844342/zip" -o "$RUNNER_TEMP/xcp-r2/r1.zip"
+          echo 'db89ffd9fae62adc9f6dc3774d76a4915d868d936ad2efeed202eef241792eed  '"$RUNNER_TEMP/xcp-r2/r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/xcp-r2/r1.zip"
+          unzip -q "$RUNNER_TEMP/xcp-r2/r1.zip" -d "$RUNNER_TEMP/xcp-r2"
+      - name: Reuse proven Blender 4.5.3 and Godot 4.7.2 toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil xvfb xauth ffmpeg unzip
+          cd "$RUNNER_TEMP/xcp-r2"
+          B=https://download.blender.org/release/Blender4.5
+          curl -fL --retry 3 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fL --retry 3 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/xcp-r2/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
+          curl -fL --retry 3 -o godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip' | sha256sum -c -
+          unzip -oq godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+      - name: Repair cloth and hair, rig offline and render one attack
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          python3 -m py_compile "$D/bpcf01_xcp_r2.py" "$D/bpcf01_xcp_r2_review.py"
+          blender -b --python-exit-code 1 --python "$D/bpcf01_xcp_r2.py" -- "$RUNNER_TEMP/xcp-r2/ratio_7_5.blend" xcp-r2-output 2>&1 | tee xcp-r2-output/blender.log
+          test -s xcp-r2-output/xcp01_r2.blend
+      - name: Native 1280x720 comparison in existing Godot demo
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          P="$RUNNER_TEMP/xcp-r2/demo"
+          cp -a source_art/character_studio/production/godot_demo "$P"
+          python3 "$D/bpcf01_xcp_r2_review.py" xcp-r2-output "$P" godot/assets/p3/baked_candidates/aschar_v3_pair
+          cp "$D/bpcf01_xcp_r2_native.gd" "$P/xcp_r2_native.gd"
+          G="$RUNNER_TEMP/xcp-r2/Godot_v4.7.2-stable_linux.x86_64"
+          O="$GITHUB_WORKSPACE/xcp-r2-output"
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$P" --resolution 1280x720 --audio-driver Dummy --script res://xcp_r2_native.gd --fixed-fps 30 --write-movie "$O/native.avi" --quit-after 120 2>&1 | tee "$O/native.log"
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR:' "$O/native.log"; then exit 1; fi
+          ffmpeg -y -v error -i "$O/native.avi" -c:v libx264 -pix_fmt yuv420p "$O/native.mp4"
+          ffmpeg -y -v error -ss 1 -i "$O/native.mp4" -frames:v 1 "$O/native.png"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$O/native.mp4")" = "1280,720"
+          rm "$O/native.avi"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xcp01-r2-native-${{ github.sha }}
+          path: xcp-r2-output/
+          retention-days: 14
