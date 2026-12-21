@@ -44,4 +44,5 @@ The capture runner creates:
 
 ## Status semantics
 
+- CI routing: use the commit-message phrase `creature vfx production` to run this Three.js job; the unrelated BPCF01 Blender matrix is opt-in via `bpcf01 master source audition` or manual dispatch.
 This is a **native Three.js offline render candidate**. It is not Godot-native acceptance, Web game integration, final production sprite approval, or permission to activate VFX/PvE. Godot transfer still requires checking alpha, emission interpretation, native 1× readability, actor/terrain occlusion, directional mapping, memory, and performance under the existing Art-First V4 gates.
