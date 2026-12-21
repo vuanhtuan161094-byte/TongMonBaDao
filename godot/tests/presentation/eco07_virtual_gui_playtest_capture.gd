@@ -2655,7 +2655,7 @@ func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expect
 func _capture_ui_audit(out: String,state: SimulationState) -> bool:
     if not await _capture(out.path_join("ux01_map.png")):
         return false
-    if not await _capture_all_facilities(out):
+    if not await _capture_all_facilities(out,false):
         return false
     screen.call("_close_top_management_screen")
     await process_frame
@@ -2845,7 +2845,7 @@ func _profession_plot(system: BuildingSystem,state: SimulationState,site: Buildi
 func _profession_receipt_delta(state: SimulationState,receipt: Dictionary,before: Dictionary) -> Dictionary:
     var wh := WarehouseSystem.new()
     var delivery: Dictionary = receipt.get("delivery",{})
-    var outputs: Dictionary = delivery.get("outputs_v3",{})
+    var outputs: Dictionary = delivery.get("outputs_v3",delivery.get("outputs",{}))
     var delta: Dictionary = {}
     for key in outputs:
         if not before.has(str(key)):
@@ -2854,6 +2854,14 @@ func _profession_receipt_delta(state: SimulationState,receipt: Dictionary,before
         var actual := wh.v3_quantity(state,StringName(key))-int(before[key])
         delta[key] = {"delivered":int(outputs[key]),"delta":actual,"match":actual==int(outputs[key])}
     return delta
+
+func _profession_deltas_match(delta: Dictionary) -> bool:
+    if delta.is_empty():
+        return false
+    for raw in delta.values():
+        if not bool(raw.get("match",false)):
+            return false
+    return true
 
 func _profession_snapshot(state: SimulationState,ids: Array) -> Dictionary:
     var wh := WarehouseSystem.new()
@@ -2915,11 +2923,13 @@ func _capture_new_profession_slice(out: String,state: SimulationState) -> bool:
                             var candidates: Array = [resource]
                             for key in ResourceRegistry.V3_SPECIAL_HERBS:
                                 candidates.append(StringName(key))
-                            # Actual delivery can include a quality variant;
-                            # the native receipt is retained even if a delta
-                            # cannot be attributed to a pre-snapshot ID.
-                            for key in candidates:
-                                before[str(key)] = wh.v3_quantity(state,StringName(key))
+                            # Snapshot every registered grade, before settlement.
+                            for base in candidates.duplicate():
+                                for grade in range(1,5):
+                                    var graded := ResourceRegistry.v3_crop_grade_id(StringName(base),grade)
+                                    if graded != &"" and not candidates.has(graded):
+                                        candidates.append(graded)
+                            before = _profession_snapshot(state,candidates)
                             if not await _profession_capture_site(out,SectMapPresentation.DEST_SPIRIT_FIELD,field,"field_harvest"):
                                 return false
                             screen.call("_seed_map_worksite_receipts")
@@ -2927,13 +2937,14 @@ func _capture_new_profession_slice(out: String,state: SimulationState) -> bool:
                             system._process_spirit_field_plots(state,field)
                             var receipt: Dictionary = state.sect.economy_a_receipts.get(receipt_id,{})
                             field_result["receipt"] = receipt
-                            field_result["status"] = "receipt_present" if not Dictionary(receipt.get("delivery",{}).get("outputs_v3",{})).is_empty() else "settlement_not_proven"
                             field_result["stock_delta"] = _profession_receipt_delta(state,receipt,before)
+                            field_result["status"] = "settled" if _profession_deltas_match(field_result["stock_delta"]) else "settlement_not_proven"
                             screen.call("_refresh_map_worksite_cues")
                             screen.call("_refresh_building_operation_content")
+                            if field_result["status"] == "settled":
+                                field_result["frames"] = await _golden_slice_frames(out,"ir03_harvest",24)
                             if not await _capture(out.path_join("profession_field_after.png")):
                                 return false
-                            field_result["frames"] = await _golden_slice_frames(out,"ir03_harvest",24)
                 else:
                     field_result["status"] = "not_exact_v3_plot"
     var hall := system.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
@@ -2955,7 +2966,14 @@ func _capture_new_profession_slice(out: String,state: SimulationState) -> bool:
             var job: Dictionary = order.get("job",{})
             if bool(order.get("ok",false)) and int(job.get("unit_schema",0))==3:
                 var product := StringName(job["output_resource_id"])
-                var before := wh.v3_quantity(state,product)
+                var variants: Array = [product]
+                var parsed := MedicineCatalogueV2.parse_item(product)
+                if not parsed.is_empty():
+                    for grade in range(1,5):
+                        var variant := MedicineCatalogueV2.item_id(str(parsed["family"]),int(parsed["realm"]),grade)
+                        if not variants.has(variant):
+                            variants.append(variant)
+                var before := _profession_snapshot(state,variants)
                 if not await _profession_capture_site(out,SectMapPresentation.DEST_ALCHEMY_HALL,hall,"alchemy_active"):
                     return false
                 screen.call("_seed_map_worksite_receipts")
@@ -2963,13 +2981,43 @@ func _capture_new_profession_slice(out: String,state: SimulationState) -> bool:
                 system._process_alchemy_jobs(state,hall)
                 var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+str(job["job_id"]),{})
                 alchemy["receipt"] = receipt
-                alchemy["stock_delta"] = wh.v3_quantity(state,product)-before
-                alchemy["status"] = "settled" if not receipt.is_empty() and int(alchemy["stock_delta"])==int(job["output_quantity"]) else "settlement_not_proven"
+                var delta := _profession_receipt_delta(state,receipt,before)
+                var delivered := 0
+                for row in delta.values():
+                    delivered += int(row.get("delivered",0))
+                alchemy["stock_delta"] = delta
+                alchemy["delivered"] = delivered
+                alchemy["status"] = "settled" if _profession_deltas_match(delta) and delivered==int(job["output_quantity"]) else "settlement_not_proven"
+                screen.call("_refresh_map_worksite_cues")
                 screen.call("_refresh_building_operation_content")
+                if alchemy["status"] == "settled":
+                    alchemy["frames"] = await _golden_slice_frames(out,"ir04_after",24)
                 if not await _capture(out.path_join("profession_alchemy_after.png")):
                     return false
-                alchemy["frames"] = await _golden_slice_frames(out,"ir04_after",24)
-                alchemy["use_status"] = "not_proven; native medicine use requires an eligible consumer"
+                # Real UI command on the isolated runtime owner; do not force
+                # HP, EXP, satiety, or a gate to make a consumption succeed.
+                alchemy["use_status"] = "not_proven"
+                if alchemy["status"] == "settled":
+                    for key in delta:
+                        var pill := StringName(key)
+                        var ids: Array = state.disciples.keys()
+                        ids.sort()
+                        for actor_id in ids:
+                            var consumer: DiscipleState = state.disciples[actor_id]
+                            if consumer.region_id != &"sect" or consumer.hp<=0.0 or not DiscipleRealmProgressV2.progression_ready(consumer) or B3PillSatietyV1.manual_use_is_activity_blocked(state,consumer,pill):
+                                continue
+                            var previous := wh.v3_quantity(state,pill)
+                            if previous<=0:
+                                continue
+                            await screen.call("_sx01_use_pill_from_ui",consumer.id,pill)
+                            alchemy["use_feedback"] = str(screen.get("building_management_feedback"))
+                            if wh.v3_quantity(state,pill)==previous-1:
+                                alchemy["use_status"] = "one_pill_consumed"
+                                alchemy["consumer_id"] = str(consumer.id)
+                                alchemy["consumed_id"] = str(pill)
+                                break
+                        if alchemy["use_status"] == "one_pill_consumed":
+                            break
     var forge_result: Dictionary = {"status":"no_site"}
     proof["IR05"] = forge_result
     var forge := system.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
@@ -2996,11 +3044,24 @@ func _capture_new_profession_slice(out: String,state: SimulationState) -> bool:
                     break
         forge_result["status"] = "no_worker"
         if smith!=null:
-            var template := "design.gear.r01.weapon"
+            var template := ""
+            var catalog := R24EarnedGear.templates()
+            var keys: Array = catalog.keys()
+            keys.sort()
+            var adapter = load(BuildingSystem.V3_DATA_SCRIPT)
+            for key in keys:
+                var row: Dictionary = catalog[key]
+                if int(row.get("realm",0))==1 and str(row.get("slot",""))=="weapon" and adapter!=null and not adapter.gear_row(str(key)).is_empty():
+                    template = str(key)
+                    break
+            forge_result["template_id"] = template
             var stages: Dictionary = {}
             forge_result["stages"] = stages
             for kind in ["research","learn","craft","v3_field_tool"]:
                 var key := "tool:herbalism:r1" if kind=="v3_field_tool" else template
+                if key.is_empty():
+                    stages[kind] = {"status":"no_native_r1_weapon_template"}
+                    continue
                 var before_tool := wh.v3_quantity(state,&"tool:herbalism:r1")
                 var order := R24EarnedGear.start_order(state,smith.id,key,kind)
                 var stage: Dictionary = {"admission":order,"status":"blocked"}
@@ -3325,7 +3386,7 @@ func _ir02_capture_open_motion(out: String, route: String) -> bool:
     manifest.close()
     return true
 
-func _capture_all_facilities(out: String) -> bool:
+func _capture_all_facilities(out: String, include_ir02_motion: bool = true) -> bool:
     var destinations := [
         [SectMapPresentation.DEST_MINE,"mine"],
         [SectMapPresentation.DEST_LINH_FOREST,"forest"],
@@ -3340,7 +3401,7 @@ func _capture_all_facilities(out: String) -> bool:
     ]
     for item in destinations:
         screen.call("_open_player_building",StringName(item[0]))
-        if str(item[1]) in ["mine","forest"] and OS.get_environment("TMB_UI_AUDIT") == "1":
+        if include_ir02_motion and str(item[1]) in ["mine","forest"] and OS.get_environment("TMB_UI_AUDIT") == "1":
             if not await _ir02_capture_open_motion(out,str(item[1])):
                 return false
         for _i in range(3):
