@@ -1474,7 +1474,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
     var system := BuildingSystem.new()
     var v3:=system._v3_active(state)
     var overview:=parent.get_parent()!=null and str(parent.get_parent().name)=="FacilityDashboard"
-    var summary:=_facility_dash_label(parent,"%d Ô ĐANG DÙNG  ·  %d CHỜ THU  ·  %d TRỐNG" % [growing+ready,ready,maxi(0,plots.size()-growing-ready)],15 if v3 else 17)
+    var summary:=_facility_dash_label(parent,"%d đang trồng   ·   %d chờ thu   ·   %d ô trống" % [growing,ready,maxi(0,plots.size()-growing-ready)],15 if v3 else 17)
     summary.name="FieldPlotSummary"
     if v3:
         parent.add_theme_constant_override("separation",4)
@@ -1512,7 +1512,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         var spent:=str(plot.get("r9_phase",""))=="v3_special_spent"
         var paper:=Color("f5e6bd") if harvest_ready else (Color("e7deca") if spent else (Color("e9f0d5") if growing_now else Color("eee5cb")))
         var edge:=Color("ba8c3d") if harvest_ready else (Color("a39878") if spent else (Color("81a475") if growing_now else Color("b5a87e")))
-        frame.custom_minimum_size = Vector2(0,128 if v3 else 68)
+        frame.custom_minimum_size = Vector2(0,114 if v3 else 68)
         if v3:
             card.add_theme_constant_override("separation",1)
         var style := _art05_style(paper,edge,1,6)
@@ -1558,7 +1558,7 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
         if v3:
             var illustration := FIELD_LIVING_PLOT_ART.new() as Control
             illustration.name = "FieldLivingPlotArt"
-            illustration.custom_minimum_size = Vector2(0,60)
+            illustration.custom_minimum_size = Vector2(0,52)
             illustration.size_flags_horizontal = Control.SIZE_EXPAND_FILL
             illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
             card.add_child(illustration)
@@ -1574,10 +1574,10 @@ func _facility04_plot_grid(parent: Node, site: BuildingState) -> void:
             var frozen: Dictionary = plot.get("v3_environment",{})
             var showing_frozen := growing_now and not frozen.is_empty()
             var current: Dictionary = frozen if showing_frozen else env
-            var caption_text := "%s · Đất %d · %s" % ["Mẻ" if showing_frozen else "Vụ sau",int(current.get("soil",0)),_field_technique_display(str(current.get("technique","normal")))]
+            var caption_text := "Đất %d · %s" % [int(current.get("soil",0)),_field_technique_display(str(current.get("technique","normal")))]
             var soil_caption := _facility_dash_label(card,caption_text,11)
             soil_caption.clip_text = true
-            soil_caption.tooltip_text = caption_text
+            soil_caption.tooltip_text = ("Mẻ hiện tại: " if showing_frozen else "Vụ sau: ")+caption_text
             if growing_now and not showing_frozen:
                 soil_caption.tooltip_text += "\nChưa có thông tin môi trường đã chốt của mẻ này."
             if showing_frozen:
@@ -2278,6 +2278,35 @@ func _facility_dash_jobs(parent: Node, site: BuildingState, overview: bool) -> v
         heading = "MẺ THU HOẠCH"
     _facility04_job_grid(parent,site,jobs,heading,overview)
 
+# Decision-first shared presentation. Only navigate existing native controls.
+func _profession_next_action(parent: Node, title: String, hint: String, icon: String, action: String, callback: Callable) -> void:
+    var card := _facility_dash_card(parent)
+    var frame := card.get_parent() as PanelContainer
+    var skin := _art05_style(Color("203b33"),Color("b79a60"),1,7)
+    skin.content_margin_left = 12
+    skin.content_margin_right = 12
+    skin.content_margin_top = 7
+    skin.content_margin_bottom = 7
+    frame.add_theme_stylebox_override("panel",skin)
+    var row := HBoxContainer.new()
+    row.add_theme_constant_override("separation",10)
+    card.add_child(row)
+    _facility04_picture(row,IMPERIAL_UI02.texture(icon),Vector2(42,42))
+    var labels := VBoxContainer.new()
+    labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    labels.add_theme_constant_override("separation",0)
+    row.add_child(labels)
+    _facility_dash_label(labels,title,17,Color("efd69d"))
+    var detail := _facility_dash_label(labels,hint,12,Color("e0e8d9"))
+    detail.clip_text = true
+    detail.tooltip_text = hint
+    var button := Button.new()
+    button.text = action
+    button.custom_minimum_size = Vector2(172,40)
+    _facility04_action_skin(button,true)
+    button.pressed.connect(callback)
+    row.add_child(button)
+
 func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     var system := BuildingSystem.new()
     var registry := AlchemyRecipeRegistry.new()
@@ -2304,9 +2333,21 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     var output := StringName(plan.get("output_resource_id",""))
     var output_name := ResourceRegistry.new().display_name(output)
     var exact := int(plan.get("unit_schema",0)) == 3
-    var title := _facility_dash_label(parent,output_name+("  ·  Theo nhu cầu" if demand else "  ·  Cố định"),16)
+    var product := _facility_dash_card(parent)
+    var reveal := HBoxContainer.new()
+    reveal.add_theme_constant_override("separation",12)
+    product.add_child(reveal)
+    _facility04_picture(reveal,_production_raster_texture(output),Vector2(64,64))
+    var description := VBoxContainer.new()
+    description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    reveal.add_child(description)
+    var title := _facility_dash_label(description,output_name,20)
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    _facility_dash_label(parent,"Mẻ kế tiếp · "+sample,13)
+    _facility_dash_label(description,"Dự kiến %d viên · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],15)
+    var note := _facility_dash_label(description,sample+(" · Theo nhu cầu" if demand else ""),12)
+    note.clip_text = true
+    note.tooltip_text = sample
+    _facility_dash_label(parent,"NGUYÊN LIỆU · Có / cần",14)
     var inputs: Dictionary = plan.get("requirements_v3",{}) if exact else plan.get("requirements",{})
     var ids: Array = inputs.keys()
     ids.sort()
@@ -2328,8 +2369,8 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
         _facility_dash_resource(grid,id,"%d / %d" % [available,needed],detail,available >= needed)
     if output != &"":
         var stock := warehouse.v3_available_quantity(state,output) if exact else warehouse.available_quantity(state,output)
-        _facility_dash_resource(grid,output,"×"+str(int(plan.get("output_quantity",0))),"Dự kiến · Kho "+str(stock))
-        grid.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
+        _facility_dash_label(description,"Kho: %d viên" % stock,13)
+        reveal.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
     var summary := _facility_dash_card(parent)
     _facility_dash_label(summary,"Đủ vật liệu tham chiếu" if missing==0 else "Thiếu %d loại vật liệu"%missing,14,Color("235b4d") if missing==0 else Color("a33d32"))
     var quality := int(plan.get("selected_quality",0))
@@ -2527,6 +2568,7 @@ func _facility_dashboard_refresh() -> void:
                 _facility_dash_progress(column,"TIẾN ĐỘ MẺ",str(snapshot.get("detail","Chưa có mẻ")),float(snapshot.get("progress",0.0)),bool(snapshot.get("active",false)))
             _ir02_source_motion(column,site,resource)
         elif selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
+            _profession_next_action(column,"Chăm sóc Linh Điền","Chọn ô trồng hoặc xem đất và giống.","facilities/field","Đất & giống",_ir03_open_environment)
             _facility04_plot_grid(column,site)
             if system._v3_active(state):
                 _ir03_seed_and_tool_summary(column,site)
@@ -2539,6 +2581,7 @@ func _facility_dashboard_refresh() -> void:
                 for id in ResourceRegistry.V3_SPECIAL_HERBS:
                     _facility_dash_stock(special_grid,StringName(id))
         elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
+            _profession_next_action(column,"Chế đan","Chọn đan phương và phẩm chất.","facilities/alchemy","Chọn đan phương",_ir04_open_recipe_controls)
             _facility_dash_recipe(column,site)
             _facility_dash_jobs(column,site,true)
         elif selected_building == SectMapPresentation.DEST_FORGE:
@@ -2550,6 +2593,7 @@ func _facility_dashboard_refresh() -> void:
                         var remaining := maxi(0,int(raw.get("finish_tick",state.tick))-state.tick)
                         _facility_dash_progress(column,"ĐANG XÂY LUYỆN KHÍ ĐƯỜNG","Còn %d phút mô phỏng · vật tư đã thanh toán" % remaining,100.0*(1.0-float(remaining)/float(total)),true)
             elif R24EarnedGear.v3_production_active(state):
+                _profession_next_action(column,"Chế tạo & tinh luyện","Chọn thợ, khí phổ và công thức.","facilities/forge","Mở lò luyện",_ir02_open_refinement)
                 _golden_refinement_overview(column,site)
             _facility_dash_jobs(column,site,true)
             _facility_dash_label(column,"KHO VẬT TƯ",16)
