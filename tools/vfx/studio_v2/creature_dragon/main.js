@@ -86,7 +86,8 @@ const postMaterial = new THREE.ShaderMaterial({
     uBase: { value: baseTarget.texture },
     uEmission: { value: emissionTarget.texture },
     uResolution: { value: new THREE.Vector2(1280, 720) },
-    uMode: { value: 0 }
+    uMode: { value: 0 },
+    uMultiFinish: { value: MULTI ? 1 : 0 }
   },
   vertexShader: `
     varying vec2 vUv;
@@ -100,6 +101,7 @@ const postMaterial = new THREE.ShaderMaterial({
     uniform sampler2D uEmission;
     uniform vec2 uResolution;
     uniform float uMode;
+    uniform float uMultiFinish;
     varying vec2 vUv;
     void main() {
       vec2 px = 1.0 / uResolution;
@@ -119,11 +121,22 @@ const postMaterial = new THREE.ShaderMaterial({
         + (e7.rgb + e8.rgb) * 0.045;
       float bloomAlpha = max(e0.a, max(max(e1.a,e2.a), max(max(e3.a,e4.a), max(max(e5.a,e6.a), max(e7.a,e8.a)))));
       if (uMode > 0.5) {
-        gl_FragColor = vec4(e0.rgb / max(e0.a, 0.001), e0.a);
+        vec3 emission = e0.rgb / max(e0.a, 0.001);
+        if(uMultiFinish > .5) emission *= vec3(1.0,.83,.48);
+        gl_FragColor = vec4(emission, e0.a);
       } else {
         float alpha = max(base.a, min(1.0, max(e0.a*0.82, bloomAlpha * 0.34)));
         vec3 color = (base.rgb + e0.rgb * 0.46 + bloom * 0.34) / max(alpha, 0.001);
         color = color / (vec3(1.0) + color * 0.12);
+        if(uMultiFinish > .5) {
+          // Preserve R5 spectral coverage; warm ONLY the multi-cast output, with
+          // soft shoulder rather than an opaque white additive plate.
+          color = (base.rgb + e0.rgb * .28 + bloom * .16) / max(alpha,.001);
+          color *= vec3(1.,.83,.46);
+          float peak = max(color.r,max(color.g,color.b));
+          color /= (1. + .32*max(0.,peak-1.));
+          alpha = max(base.a,min(1.,max(e0.a*.74,bloomAlpha*.22)));
+        }
         gl_FragColor = vec4(color, alpha);
       }
       #include <colorspace_fragment>
@@ -561,7 +574,20 @@ function initCastRig() {
   // This avoids losing bright thin lines when exporting transparent PNGs.
   for(const fx of castRig.passMats){fx.blending=THREE.CustomBlending;fx.blendEquation=THREE.AddEquation;fx.blendSrc=THREE.SrcAlphaFactor;fx.blendDst=THREE.OneFactor;fx.blendEquationAlpha=THREE.AddEquation;fx.blendSrcAlpha=THREE.OneFactor;fx.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;}
 }
+// Six authored spatial approach shapes. Each is a separate sequence of actual
+// 3-D knots, NOT a yaw variant of the same arch. Coordinates are side, forward, height.
+// The R1 prehistory and exact-length chain solver remain unchanged.
+const DRAGON_APPROACHES = [
+  {name:'high outer left', knots:[[-6.4,-1.3,3.5],[-6.7,1.25,5.9],[-5.8,3.9,6.5],[-3.65,6.2,4.1]]},
+  {name:'low outer right', knots:[[5.9,.05,1.25],[7.0,2.1,1.65],[6.2,4.65,2.0],[3.5,6.6,1.4]]},
+  {name:'vertical crown', knots:[[-1.9,-1.8,3.9],[-2.25,.45,7.15],[-1.7,3.45,7.05],[-1.3,6.05,4.7]]},
+  {name:'low reverse sweep', knots:[[-4.4,.45,1.6],[-6.1,2.75,2.15],[-5.0,4.75,3.1],[-2.8,6.5,2.2]]},
+  {name:'high outer right', knots:[[4.85,-1.1,3.0],[6.6,1.0,5.55],[5.65,3.8,6.25],[3.4,6.15,3.7]]},
+  {name:'central flowing S', knots:[[1.55,-.8,2.8],[3.35,1.45,4.3],[1.15,4.45,4.85],[.85,6.7,2.45]]}
+];
 function castCurve(angle) {
+  const cached=MULTI&&activeActor?.curveCache;
+  if(cached&&cached.angle===angle&&cached.baseAngle===activeActor.baseAngle)return cached.result;
   const a=THREE.MathUtils.degToRad(angle),d=new THREE.Vector3(Math.sin(a),0,Math.cos(a)),l=new THREE.Vector3(d.z,0,-d.x);
   // Prehistory winds around the caster. The head then climbs into a tall arch,
   // turns downward and strikes the forward target. The camera never orbits.
@@ -574,17 +600,23 @@ function castCurve(angle) {
     const target=origin.clone().addScaledVector(forward,7.45).add(new THREE.Vector3(0,.85,0));
     // Owner R1 motion: distinct coils, tall arches and a single exact target.
     pts=knots.map(([x,z,y],i)=>{
-      const spread=i<=8?1:1-smoothstep(8,12,i);
-      const fan=actor.laneOffset*spread + actor.mirror*Math.sin(i*.69+actor.id*.31)*.65*spread;
-      const height=y*(1+(actor.height-1)*spread);
-      const turn=actor.mirror*x;
       if(i===12)return target.clone();
       if(i>12)return target.clone().addScaledVector(forward,[0,.75,1.6,2.55][i-12]).addScaledVector(side,actor.laneOffset*.16*(i-12)).add(new THREE.Vector3(0,[0,-.16,.35,.25][i-12],0));
-      return origin.clone().addScaledVector(side,turn+fan).addScaledVector(forward,z+actor.depth*spread).add(new THREE.Vector3(0,height,0));
+      if(i>=8){
+        const k=DRAGON_APPROACHES[actor.profile].knots[i-8],wave=Math.floor(actor.id/6)-1;
+        const variation=(i===11?.48:1);
+        return origin.clone().addScaledVector(side,k[0]+wave*.48*variation).addScaledVector(forward,k[1]+wave*.35*variation).add(new THREE.Vector3(0,k[2]+wave*.3*variation,0));
+      }
+      // Preserve the source coil length before the head emerges, easing only
+      // the origin of the visible spatial lane. Keep initial curls separated.
+      const fan=actor.laneOffset + actor.mirror*Math.sin(i*.69+actor.id*.31)*.65;
+      return origin.clone().addScaledVector(side,actor.mirror*x+fan).addScaledVector(forward,z+actor.depth).add(new THREE.Vector3(0,y*actor.height,0));
     });
   }
   const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');curve.arcLengthDivisions=1100;curve.updateArcLengths();
-  return {curve,d,l,contact:pts[12].clone(),hitDistance:curve.getLengths(1100)[880],at:(x,z,y)=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0))};
+  const result={curve,d,l,contact:pts[12].clone(),hitDistance:curve.getLengths(1100)[880],at:(x,z,y)=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0))};
+  if(MULTI&&activeActor)activeActor.curveCache={angle,baseAngle:activeActor.baseAngle,result};
+  return result;
 }
 function castFrame(forward,sideRef) {
   const f=forward.clone().normalize();
@@ -603,7 +635,15 @@ function applySkillCast(time,angle) {
     time<1.65?THREE.MathUtils.lerp(start+1.0,len*.70,smoothstep(.65,1.65,time)):
     time<2.20?THREE.MathUtils.lerp(len*.70,len*.91,smoothstep(1.65,2.20,time)):
     THREE.MathUtils.lerp(len*.91,len*.998,smoothstep(2.20,3.9,time));
-  if(MULTI) headDistance=time<.65?THREE.MathUtils.lerp(start,start+1,smoothstep(0,.65,time)):time<1.65?THREE.MathUtils.lerp(start+1,hitDistance-3.0,smoothstep(.65,1.65,time)):time<2.20?THREE.MathUtils.lerp(hitDistance-3.0,hitDistance,smoothstep(1.65,2.20,time)):THREE.MathUtils.lerp(hitDistance,len*.998,smoothstep(2.20,3.9,time));
+  if(MULTI){
+    const release=[1.56,1.80,1.42,1.72,1.62,1.49][activeActor.profile];
+    const gather=[.58,.42,.76,.46,.65,.55][activeActor.profile];
+    const approach=Math.max(start+1.2,hitDistance-[3.5,4.5,3.0,4.0,3.4,4.1][activeActor.profile]);
+    headDistance=time<gather?THREE.MathUtils.lerp(start,start+1,smoothstep(0,gather,time)):
+      time<release?THREE.MathUtils.lerp(start+1,approach,smoothstep(gather,release,time)):
+      time<2.20?THREE.MathUtils.lerp(approach,hitDistance,smoothstep(release,2.20,time)):
+      THREE.MathUtils.lerp(hitDistance,Math.min(len*.998,hitDistance+1.45),smoothstep(2.20,3.25,time));
+  }
   const names=castRig.names,P=[pAt(headDistance)],dist=[headDistance];
   // Solve actual world chord lengths along the arc (not approximate spline parameter offsets).
   for(let i=1;i<names.length;i++){
@@ -635,8 +675,8 @@ function applySkillCast(time,angle) {
     b.position.copy(b.parent.worldToLocal(P[i].clone()));
     b.quaternion.copy(q.invert().multiply(targetQ));b.updateMatrixWorld(true);
   }
-  const life=smoothstep(.03,.64,time)*(1-smoothstep(3.35,4.65,time));
-  const surge=smoothstep(.35,1.15,time)*(1-smoothstep(3.35,4.8,time));
+  const life=MULTI?smoothstep(.03,.58,time)*(1-smoothstep(2.65,3.95,time)):smoothstep(.03,.64,time)*(1-smoothstep(3.35,4.65,time));
+  const surge=MULTI?smoothstep(.2,.92,time)*(1-smoothstep(2.70,4.4,time)):smoothstep(.35,1.15,time)*(1-smoothstep(3.35,4.8,time));
   if(MULTI)modelRoot.updateMatrixWorld(true);else scene.updateMatrixWorld(true);
   // Long-lived stream follows the actual curve, NOT copies of the creature.
   const sg=castRig.stream.geom, pos=sg.attributes.position.array, al=sg.attributes.aAlpha.array;
@@ -756,7 +796,7 @@ function updateMulti(time,angle){
   }
   selectActor(actors[0]);
 }
-window.__MULTI_CONTACT_LAYOUT__=(angle=135)=>{const old=activeActor;const layout=actors.map(a=>{activeActor=a;a.baseAngle=angle;const {curve,contact,hitDistance}=castCurve(angle+a.heading);return {id:a.id,start:a.start,hitTime:a.start+2.20*2.85/4.8,contact:contact.toArray(),solvedHead:curve.getPointAt(hitDistance/curve.getLength()).toArray(),path:curve.getPoints(30).map(v=>v.toArray())};});activeActor=old;return layout;};
+window.__MULTI_CONTACT_LAYOUT__=(angle=135)=>{const old=activeActor;const layout=actors.map(a=>{activeActor=a;a.baseAngle=angle;const {curve,contact,hitDistance}=castCurve(angle+a.heading);return {id:a.id,profile:DRAGON_APPROACHES[a.profile].name,start:a.start,hitTime:a.start+2.20*2.85/4.8,contact:contact.toArray(),solvedHead:curve.getPointAt(hitDistance/curve.getLength()).toArray(),path:curve.getPoints(30).map(v=>v.toArray())};});activeActor=old;return layout;};
 window.__MULTI_DIAGNOSTICS__=()=>({count:actors.length,visible:actors.filter(a=>a.root.visible).length,heads:actors.filter(a=>a.root.visible).map(a=>({id:a.id,heading:a.heading,start:a.start,...a.rig.last}))});
 
 function setPass(value) {
@@ -969,7 +1009,8 @@ async function loadDragon() {
     const names=castRig.names.slice();
     for(let i=0;i<18;i++){
       const before=new Set(scene.children),lane=i%6,wave=Math.floor(i/6);
-      const a={id:i,start:.04+wave*2.0+lane*.235,heading:[-32,-20,-8,8,20,32][lane],laneOffset:[-5.4,-3.2,-1.05,1.05,3.2,5.4][lane]+(wave-1)*.24,depth:[-.75,.6,-.4,.7,-.6,.5][lane]+wave*.16,mirror:i%2?1:-1,height:.80+.42*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
+      const profile=[0,1,2,3,4,5][(lane+wave*2)%6];
+      const a={id:i,profile,start:.04+wave*2.05+lane*.28,heading:[-32,28,-10,-24,24,7][profile],laneOffset:[-5.4,5.4,-1.3,-3.25,3.25,1.3][profile]+(wave-1)*.24,depth:[-.75,.6,-.4,.7,-.6,.5][profile]+wave*.16,mirror:profile%2?1:-1,height:.80+.42*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
       activeActor=a;boneMap=new Map();chains={};actions={};spectralUniforms=[];ribbonSystems=[];particleSystem=null;castRig={names:names.slice(),rest:new Map(),effects:[],last:null};
       requiredChains=makeActor(cloneSkeleton(template));modelRoot.updateMatrixWorld(true);initCastRig();a.fx=contactFX();
       Object.assign(a,{root:modelRoot,modelScene,boneMap,chains,mixer,actions,clipsByName,ribbons:ribbonSystems,particle:particleSystem,rig:castRig,uniforms:spectralUniforms,objects:scene.children.filter(o=>!before.has(o))});

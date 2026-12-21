@@ -83,7 +83,7 @@ try {
     const timeline=[];
     const castFps=24, count=multi?204:116;
     const contactLayout=multi?await page.evaluate(()=>window.__MULTI_CONTACT_LAYOUT__(135)):null;
-    if(multi){const target=contactLayout[0].contact;const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));if(contactLayout.length!==18||new Set(contactLayout.map(x=>JSON.stringify(x.path))).size!==18||contactLayout.some(x=>dist(x.contact,target)>1e-6||dist(x.solvedHead,target)>.02))throw Error('Shared target / distinct curve contract failed');}
+    if(multi){const target=contactLayout[0].contact;const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));if(contactLayout.length!==18||new Set(contactLayout.map(x=>x.profile)).size!==6||new Set(contactLayout.map(x=>JSON.stringify(x.path))).size!==18||contactLayout.some(x=>dist(x.contact,target)>1e-6||dist(x.solvedHead,target)>.02))throw Error('Shared target / distinct curve contract failed');}
     for(let i=0;i<count;i++){
       const t=i/castFps, stem=String(i).padStart(4,'0')+'.png';
       await page.evaluate(t=>window.__renderAt(t,135,1280,720,'rgba'),t);
@@ -97,7 +97,7 @@ try {
     // Review movie is a composite of the freshly rendered skill RGBA on a neutral
     // game-scale plate. No old movie, no reference pixels and no fake creature trails.
     execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','color=c=0x26352f:s=1280x720:r=24:d='+((count/castFps).toFixed(4)),'-framerate','24','-i',path.join(raw,'%04d.png'),'-filter_complex','[0:v][1:v]overlay=shortest=1,format=yuv420p','-c:v','libx264','-preset','fast','-crf','18','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
-    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R4 eighteen independent paths converge at one point':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
+    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R5 six authored approach families / eighteen independent paths / one contact / warm cast finish':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
     if(consoleErrors.length||pageErrors.length||timeline.some(x=>!x||(multi?x.heads.some(h=>h.maxSegmentError>.002):x.maxSegmentError>.002)))throw Error('Skill cast diagnostics failed');
     await fs.writeFile(path.join(out,'skill-cast-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
     await fs.rm(movie,{recursive:true,force:true});
