@@ -568,3 +568,41 @@ F08 and P12 are deliberately separated: F08 is an active one-root outbound/retur
 Native inspection found a preferred-range risk: the Sword active max range can hold an actor outside E range while F is on cooldown. Design contract requires E fallback or safe approach. The F08 V4 arena adapter is not R2 proof. No gameplay source changed.
 
 Review artifact: Kiem_Tu_Spatial_Combat_Closure_29.html, 154243 bytes, SHA256 34150b56cc1b1301081b1ded19c48f3cce044b305e50ffffed8589cb2255d497. P1 schematic/motion review only; not native collision/AI/runtime or balance acceptance. Preserve all prior selected forms and numeric gates.
+
+
+## TEC01 R4 — TOTAL 29 SKILL BEAUTY & DEPTH (2026-12-21 ICT)
+Owner authorizes refinement of existing individual-first P1+ model, not production/native/coefficients. Exact source R3 at f531237e / blob 48b46abba8f260c4d9c92eb9120cf87f0e8e9093. Authority: SDC01 reconciliation and SSC07 selected concepts; exact old cards preserved, no retired classes. SK01–SK06 scoped execution: recovered AGENTS/README, standard form and art director Handbook; reused the existing 12/18 cards and relevant actual F01/P02/F03/F05/F06/F07/P09/F08 source, SMD01 P12/P14/P16/P18/P22/P26/P28; no new external 390-index research round. Below are individual delta receipts, not substitute full cards or new approvals. 13 previously strong form families retain prior event shapes; weak-first refinement. Two internal checks per family governed by existing card's questions: new shape must have genuine source and meaningful consequence, no artificial additional payment or forced rare tier. Art P0/P1: shared Canvas actor and scene materials, cached backdrop, sword/ribbon/feather/sigil/lotus/echo/shatter motifs; real event state drives visuals. P2–P6 original asset/native production not executed. SK07 owner review OPEN; SK08 production art, SK09 numeric, SK10 native HOLD. No new Studio, gameplay, Save, CI, other school or main.
+
+|ID|Decision|R4 actual delta or reused signature|Remaining boundary|
+|---|---|---|---|
+|E|KEEP / refine presentation|Phân Lưu actual split; water ribbon; no extra independent RNG tier.|SSC07 selected primary/split; Hồi Thủy budget and exact three-stream alternate OPEN.|
+|F01|REFINE|Actual first surviving base contact categorical Liệt/Phá/Thiên; scar union; falling blade and opening glyph.|R8/SSC07 retained; no actual DEF or typed CC/stat model, Dẫn Kiếm/Hồi Thủy OPEN.|
+|P02|REFINE|Real 0/1/2 ledger, forced overflow only from 2+2; bounded directed partial-mark links and visible marks.|R8/SSC07; pre-root snapshot, typed admission, crit and team rights not full parity; no extra extreme.|
+|F03|REFINE|Tam Thức maintained, after real completed moved trace optional detached return sweep / pursuit reserve; trail cue.|SSC07 §31/R9; candidate reserve simplified, danger/verified avoidance/Hồi Thủy and exact gates OPEN; Alpha excluded.|
+|P04|KEEP|Reuse actual E-origin 1/2/5 and candidate Cửu9; blades remain separate.|Exact categorical/gates/old mapping OPEN; no forced normal guarantee.|
+|F05|REFINE|Opening sweep even without incoming; finite own guard; grouped counter only from actual prevented amount.|No party ward, no full typed/taunt; grouped Phản Thiên fixture not final.|
+|F06|REFINE|N/T/S narrow union, local anchored pressure or true cancel; Cấm/Phản on actual cancellation; fracture cue.|Old exact rights retained; pressure/cancel allocation, typed admission and odds OPEN.|
+|F07|REFINE|Real main E creates 1/2/5 feather paths; Liệt spread, Chân Hỏa changes fixture main, no extra E.|F07 selected concept; true element/overlay/actual numerical parity OPEN.|
+|P07|REFINE|Finite incumbent wound, no refresh, real offensive release/death consumes remainder; lotus cue.|R2 preserved; exact heal, odds, death-transfer admission and budgets not full parity.|
+|F08|KEEP|Reuse one manifested blade, outward/return/third and actual Hàn slow; blade trail.|R2 selected; exact clip/adaptive choice/typed admission still OPEN.|
+|P09|REFINE|Direct incoming evade, attacker-specific E reserve or one later defense reserve (candidate); no new reserve from consumed reserve.|R4 exact retained; partition/typed exclusions/gates not final.|
+|F10|KEEP|Retain finite grouped 9/18/36, 72/108 candidate and reserved closure.|Actual group placement/selected rare R2 parity OPEN; no count inflation.|
+|F11|KEEP|Retain distinct descending giant, triple and merge; improved ground shards.|Core/outer and P16 exact shape OPEN.|
+|P12|REFINE|One E root/physical retained endpoint, one primary, S separate side budget with 3/9 candidate paths.|SSC07 selected direction; exact endpoint/leash/physical readiness/side allocation OPEN; no F.|
+|F13|KEEP|Two visual counterrotating stock rings, same finite actual stock ledger.|Actual orbit contact/transfer and expiry parity OPEN; no ward.|
+|P14|REFINE|Actual previous P12 corridor, finite memory, later real contact, union or two distinct paths conditional; route visualization.|Correction before hit, precise whitelist/expiry/rare gating OPEN; F08 excluded.|
+|F15|KEEP|Retain rain, finite planted-stock rights, inversion alternative; ground sigil.|Exact rain/path/terminal and P16 stock geometry OPEN.|
+|P16|REFINE|Same-family finite insight, no rearm from transformed parent, alternate F11/F15 review; script cue.|Full F11/F15/F20 age-specific shapes and arbitration OPEN; N/A forced rarity.|
+|P18|REFINE|Actual completed offensive root with contact, fixed echo anchor, 1/3/5/7 divided paths, nonactor gesture.|Candidate exact gate/source/target choice OPEN, no ally ward; no extra extreme.|
+|F19|KEEP|Retain five group shapes and candidate full-set/cycle closure; elemental petals.|Actual pair transformation, emitter destruction and natural continuation OPEN.|
+|F20|KEEP|Retain deliberate 1/2/3 axes and same fixture budget, dark broad wake/debris.|Intersection allocation and P16 two-lane alternate OPEN.|
+|F21|KEEP|Retain 3/6/9/18/36 finite node geometry, timed pulses and closure; ring sigil.|Actual node destruction/boundary and group choreography OPEN.|
+|P22|REFINE|Actual evade source, 1/3/7 divided rays, gate and source-only counter.|Typed eligibility/actual chosen gate/odds OPEN.|
+|P24|KEEP|Retain finite actor, companion rights and ancient terminal; no full-kit clone.|Lineage, target and typed parity OPEN.|
+|P26|REFINE|Fixture actual root/silence admission; cleanse, single expiring seal race between next same-type or actual F hit; Vô Cấm cross-type candidate.|Exact typed policy/gate/ordering/whitelist OPEN; no extreme.|
+|F27|KEEP|Retain three distinct stages and 27/45/81 visible sword group candidates; heavy impact shards.|Full staged scheduler/age/rare budgets OPEN.|
+|P28|KEEP|One actual lethal event keeps 1 HP, natal seal shatters; next lethal kills.|Durable Save reset boundary HOLD; no extra life or rarity.|
+|F29|KEEP|Retain finite actual root awakened law groups and reserved terminal; rune overlay.|Node destruction/whitelist/actual awakening parity OPEN.|
+|P30|KEEP|Retain consume actual remaining 2/3/5/9/12 stock; fusion rune and group.|Mixed-source recipe and exact budget/availability OPEN; no execute.|
+
+Evidence: exact R4 ONE HTML canonical path docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html, blob 8fd78432953c32349201c836ba7058fa445cc0f5, 232361 bytes, SHA256 faa31a05a675426b3e5931b64d8f7fb916faa562b020b37c7917ba200ca462a6. Chromium seed42: 29 individual S100 source-admitted base scenarios produce cast/proc/contact, 21 new forced-form scenarios exercised across 13 families, zero page errors observed. Event counts are not proof every exceptional branch settled (e.g. F03 pending reserve may expire, P07 death path conditional, P14 needs two distinct prior paths); forced cases not natural probability. F07 solo boss has stance proc but no side hit, correct in simplified geometry; P28 next lethal kills; absent-source P04 and N P30 no event; six actor run 26 families in 20s. Full selected mechanics, evolution/mastery, exact budget and native/art acceptance remain OPEN. Do not mistake new forced variants/temporary constants for owner-approved design.

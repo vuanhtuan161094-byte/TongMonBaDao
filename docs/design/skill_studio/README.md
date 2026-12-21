@@ -58,7 +58,9 @@ When owner says "quy trình làm skill" in any chat, recover this latest SK01–
 
 ### Current Sword spatial closure — SDC01 (2026-12-21)
 
-**TEC01 R3 individual-first:** [current ONE HTML](research/Kiem_Tu_Total_Combat_Experience_TEC01.html) defaults to 29-family selector, shared 2.5D event engine and optional six-actor view. Use current source-based forms and explicit model limits; legacy atlas and event lab comparison only. No card, numeric, native or art acceptance inferred.
+**TEC01 R4 beauty & depth — current:** [ONE HTML](research/Kiem_Tu_Total_Combat_Experience_TEC01.html) retains the individual-first 29-family view, current SDC01/SSC07 authority and one shared event model; see SMD01 R4 per-family delta receipts. P1+ materials/motion only; candidate forms and all remaining parity limits explicit. No production or new numerical authority.
+
+**TEC01 R3 individual-first (historical predecessor):** [current ONE HTML](research/Kiem_Tu_Total_Combat_Experience_TEC01.html) defaults to 29-family selector, shared 2.5D event engine and optional six-actor view. Use current source-based forms and explicit model limits; legacy atlas and event lab comparison only. No card, numeric, native or art acceptance inferred.
 
 **TEC01 R2:** Recover SDC01 authority cleanup and [SSC07 selected concepts](research/tss/creativity/SSC07.md) before any Sword task. [Current one-HTML review](research/Kiem_Tu_Total_Combat_Experience_TEC01.html) restores Motion Atlas primitives to six autonomous event actors; historical individual atlas tracks are visual comparisons only. F03 §31 supersedes unselected Alpha concept; exact prior R9 learned form preserved. No new Studio or production acceptance.
 
