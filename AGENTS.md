@@ -18,6 +18,8 @@ Read the matching section of [AGENTS_SCOPED_POLICY](docs/operations/luna/AGENTS_
 
 For authorized skill creation/review across any school, apply the [shared SK01–SK10 school-level workflow](docs/design/skill_studio/README.md#standard-school-level-skill-production-workflow--owner-2026-12-21-ict) and existing 12/18 individual form. This adds creative execution within current handoff, not a new tool or scope authority. Preserve Q05/LOCK/HOLD, weak-first improvements, one school at a time, and separate creative/art/numeric/native acceptance.
 
+The current spatial/AI closure contract is [SDC01](docs/design/skill_studio/research/SWORD_SPATIAL_COMBAT_DESIGN_CLOSURE_SDC01.md); always distinguish E/F/P, five spatial dimensions, timing, target/phase ownership, LOS/terrain and F-cooldown E fallback. F08 R2 and P12 ranged-E are different laws; their new numeric details remain OPEN.
+
 Owner shorthand **“quy trình làm skill”** means recover the latest authorized school task and execute [SK01–SK10 plus mandatory identity/range/completeness subchecks](docs/design/skill_studio/README.md#mandatory-combat-identity-range-and-full-skill-completeness--owner-2026-12-21-ict), including individual deep research, E/F/P actual activation, five spatial fields, timing and interactions, common-grid moving review, AI cooldown fallback and grouped acceptance. Do not ask owner to restate or omit steps when switching chat. This is workflow continuity only, not permission to activate HOLD, change gameplay or skip separate approval gates.
 
 ## Authority and write safety

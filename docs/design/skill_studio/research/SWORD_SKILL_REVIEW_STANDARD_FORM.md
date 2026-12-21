@@ -51,3 +51,18 @@ For every owner-authorized school, use the [standard school-level workflow SK01�
 
 ## Mandatory range/role subchecks — 2026-12-21 ICT
 Apply [the shared SK01–SK10 range/completeness rules](../README.md#mandatory-combat-identity-range-and-full-skill-completeness--owner-2026-12-21-ict) within the existing 12/18 form. Sections 1/4/9 distinguish actual ordinary E, ready F active and event-driven P (no independent cast). Section 3/9 require all five spatial fields and actual timing: selected E reach/interval; F aim/placement or P source/N/A; shape/anchor/width/radius/angle and cosmetic vs actual; projectile/movement travel/speed/LOS/terrain/leash; AI stand-off plus cooldown fallback. Record historical/current candidate/native/OPEN explicitly, preserve source values, not pixels. Sections 5/6/7/8 cover actual event budget, mastery vs rarity, source/consumer, stat interactions and overlap. Section 10/11 require individually selectable mobile motion and common grid, valid/outside-range, ready/cooldown and trigger/no-trigger where meaningful, clearly label schematic/event/native. Two internal questions and a concrete alternative remain mandatory. Section 12 records grouped owner decision, separate design/numeric/art/native. No new rubric, tool or extra QA. Owner shorthand "quy trình làm skill" means recover current workflow on GitHub and apply all relevant authorized steps without asking them to repeat. No automatic other-school or implementation activation.
+
+
+## Spatial, timing and AI closure addendum — SDC01 (2026-12-21)
+
+Keep the original 12 sections and 18 checks. This addendum defines what each existing field must contain; it does not add a new approval stage.
+
+**Section 03 — geometry and range:** record five separate quantities: selected E primary reach; F aim/placement reach or P event source/eligibility; actual hit-mask geometry with anchor, target body/collider, radius, full width vs half-width, angle, core/outer regions; projectile path, travel length/speed, return, bend, leash, body movement, endpoint and terrain/LOS; AI stand-off and fallback while actions are cooling down. Use a common design-cell grid, never pixels. Mark each number SELECTED, HISTORICAL, PROPOSAL or OPEN.
+
+**Section 04 — lifecycle:** show decision boundary, commit, windup, release, travel, contact/settlement, body recovery, root lifetime, cooldown start/ready, interruption before/after release, miss, target death, invalid terrain and cancellation. A launched projectile may continue after the actor's body recovery only if its root still owns that right.
+
+**Section 09 — PvE AI:** test a stationary Boss, pack, sustained hunt and six independent disciples. When F is on CD, E remains legal inside the selected E profile; outside E range the AI safely approaches rather than idling at the maximum equipped F range. P is event-triggered or modifies E; it must not silently become a second F. Test LOS, walls, body overlap, target generation, per-phase dedup and no-trigger fallback.
+
+**Visual/model evidence:** actual hit mask and VFX envelope must be separate layers. Show valid/invalid aim, out-of-range, blocked LOS, F ready/CD, P trigger/no-trigger and the same design-cell scale for all families. A schematic grid is not native Godot calibration; a motion preview is not collision, balance or runtime proof.
+
+**Current reference:** [SDC01 — Sword Spatial & Combat Design Closure](SWORD_SPATIAL_COMBAT_DESIGN_CLOSURE_SDC01.md). F08 R2 and P12 ranged-E directions are retained; their new range/timing/endpoint/side-contact figures remain OPEN. Preserve previous exact selected whole forms.

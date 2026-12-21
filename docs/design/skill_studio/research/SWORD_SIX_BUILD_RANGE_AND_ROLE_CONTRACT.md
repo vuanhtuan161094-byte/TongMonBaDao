@@ -88,3 +88,7 @@ SWR-B01 six-build orientation selected by owner. B02 proposed range design law a
 
 ## 2026-12-21 range and role follow-up
 See [SMD01 Total Range & Active/Passive Audit](SWORD_MASTER_DESIGN_SMD01.md#total-range--activepassive-audit--2026-12-21-ict) for individual E+15F+13P matrix and F08 V3 proposed multi-lane active, distinct P12 selected ranged E direction. F08/P12 old exact authority retained; native max-active-range hold still unresolved, not runtime fixed. All missing field placement, path origins and numerical values OPEN. School-wide mandatory shared workflow now in Skill Studio README and standard form; no scope activation.
+
+
+## SDC01 spatial closure follow-up — 2026-12-21
+The former 28-family range register is now consolidated with E into [SWORD_SPATIAL_COMBAT_DESIGN_CLOSURE_SDC01.md](SWORD_SPATIAL_COMBAT_DESIGN_CLOSURE_SDC01.md), covering all 29 E/F/P families. It preserves selected continuous values and explicitly separates primary E reach, active aim/placement, hit-mask geometry, path/return and AI stand-off. F08 R2 and P12 ranged-E directions are retained; their detailed numeric/endpoint fields remain OPEN. The AI max-equipped-active-range hold risk and F08 V4 arena-kernel mismatch are documented. No code or numerical lock.
