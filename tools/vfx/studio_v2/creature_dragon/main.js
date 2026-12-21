@@ -425,7 +425,7 @@ function updateParticles(time, direction, envelope) {
 
   for (let i = 0; i < particleSystem.seeds.length; i++) {
     const bone = allBones[particleSystem.anchors[i]];
-    const base = bone.getWorldPosition(new THREE.Vector3()).addScaledVector(dorsal, 0.18);
+    const base = bone.getWorldPosition(new THREE.Vector3()).addScaledVector(dorsal, 0.28);
     const seed = particleSystem.seeds[i];
     const age = (time * 0.88 + seed * 0.97) % 1;
     const drift = age * (0.20 + (i % 4) * 0.04);
@@ -556,6 +556,30 @@ function renderAt(time, angleDegrees, width, height, mode) {
   renderer.render(postScene, postCamera);
 }
 
+window.__DRAGON_BOUNDS__ = () => {
+  const width = renderer.domElement.width;
+  const height = renderer.domElement.height;
+  const measure = (target) => {
+    const pixels = new Uint8Array(width * height * 4);
+    renderer.readRenderTargetPixels(target, 0, 0, width, height, pixels);
+    let left = width, top = height, right = -1, bottom = -1, alphaPixels = 0;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (pixels[(y * width + x) * 4 + 3] > 8) {
+          alphaPixels++;
+          if (x < left) left = x;
+          if (x > right) right = x;
+          if (y < top) top = y;
+          if (y > bottom) bottom = y;
+        }
+      }
+    }
+    if (right < left || bottom < top) return { empty: true, alphaPixels: 0, margin: 0 };
+    return { empty: false, left, top, right, bottom, width: right - left + 1, height: bottom - top + 1, alphaPixels, margin: Math.min(left, top, width - 1 - right, height - 1 - bottom) };
+  };
+  return { base: measure(baseTarget), emission: measure(emissionTarget) };
+};
+
 window.__DRAGON_DIAGNOSTICS__ = () => {
   const width = renderer.domElement.width;
   const height = renderer.domElement.height;
@@ -649,12 +673,12 @@ async function loadDragon() {
     if (!clipsByName[required]) throw new Error('Missing source animation clip: ' + required);
   }
 
-  createRibbon('Spine body flow', requiredChains.spine, 0.165, 0xc77a22, 0.68, false, 0.30, 0.00, 0.020);
-  createRibbon('Spine pearl core', requiredChains.spine, 0.032, 0xffedb4, 0.98, true, 0.325, -0.62, 0.009);
-  createRibbon('Neck body flow', requiredChains.neck, 0.125, 0xd38a31, 0.64, false, 0.22, -0.22, 0.016);
-  createRibbon('Neck pearl core', requiredChains.neck, 0.026, 0xfff3d0, 0.98, true, 0.245, -0.82, 0.008);
-  createRibbon('Tail body wake', requiredChains.tail, 0.135, 0xb96c20, 0.62, false, 0.20, -0.48, 0.020);
-  createRibbon('Tail pearl wake', requiredChains.tail, 0.027, 0xffe4a0, 0.96, true, 0.225, -1.08, 0.009);
+  createRibbon('Spine body flow', requiredChains.spine, 0.215, 0xc77a22, 0.76, false, 0.46, 0.00, 0.030);
+  createRibbon('Spine pearl core', requiredChains.spine, 0.046, 0xffedb4, 1.0, true, 0.49, -0.62, 0.014);
+  createRibbon('Neck body flow', requiredChains.neck, 0.165, 0xd38a31, 0.72, false, 0.36, -0.22, 0.024);
+  createRibbon('Neck pearl core', requiredChains.neck, 0.038, 0xfff3d0, 1.0, true, 0.39, -0.82, 0.012);
+  createRibbon('Tail body wake', requiredChains.tail, 0.175, 0xb96c20, 0.70, false, 0.34, -0.48, 0.028);
+  createRibbon('Tail pearl wake', requiredChains.tail, 0.040, 0xffe4a0, 1.0, true, 0.37, -1.08, 0.013);
   createParticles();
 
   pathCurve = makePath(currentDirection).curve;

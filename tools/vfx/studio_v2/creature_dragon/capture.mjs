@@ -113,38 +113,13 @@ try {
   for (const angle of directions) {
     for (const time of [0.18, 3.0, 5.82]) {
       await page.evaluate(({ time, angle }) => window.__renderAt(time, angle, 512, 512, 'rgba'), { time, angle });
-      const bounds = await page.evaluate(() => {
-        const source = document.querySelector('#stage');
-        const probe = document.createElement('canvas');
-        probe.width = source.width;
-        probe.height = source.height;
-        const context = probe.getContext('2d', { willReadFrequently: true });
-        context.drawImage(source, 0, 0);
-        const pixels = context.getImageData(0, 0, source.width, source.height).data;
-        let left = source.width, top = source.height, right = -1, bottom = -1, alphaPixels = 0;
-        for (let y = 0; y < source.height; y++) {
-          for (let x = 0; x < source.width; x++) {
-            if (pixels[(y * source.width + x) * 4 + 3] > 8) {
-              alphaPixels++;
-              if (x < left) left = x;
-              if (x > right) right = x;
-              if (y < top) top = y;
-              if (y > bottom) bottom = y;
-            }
-          }
-        }
-        if (right < left || bottom < top) return { empty: true, alphaPixels: 0, margin: 0 };
-        return {
-          left, top, right, bottom,
-          width: right - left + 1,
-          height: bottom - top + 1,
-          alphaPixels,
-          margin: Math.min(left, top, source.width - 1 - right, source.height - 1 - bottom)
-        };
-      });
+      const bounds = await page.evaluate(() => window.__DRAGON_BOUNDS__());
       directionalBounds.push({ direction: angle, time, ...bounds });
-      if (bounds.empty || bounds.margin < 3) {
-        throw new Error('Directional silhouette is empty or cropped: ' + JSON.stringify({ direction: angle, time, bounds }));
+      if (bounds.base.empty || bounds.emission.empty || bounds.base.margin < 3 || bounds.emission.margin < 3) {
+        const failure = { direction: angle, time, bounds };
+        await fs.writeFile(path.join(out, 'direction-fit-failure.json'), JSON.stringify(failure, null, 2) + '\n');
+        await page.screenshot({ path: path.join(out, 'direction-fit-failure.png'), fullPage: false, omitBackground: false });
+        throw new Error('Directional base/emission silhouette is empty or cropped: ' + JSON.stringify(failure));
       }
     }
   }
