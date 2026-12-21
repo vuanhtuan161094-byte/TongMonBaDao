@@ -461,7 +461,7 @@ jobs:
         run: |
           set -euo pipefail
           D=tools/art/original_world_factory
-          python -m py_compile "$D"/pve_pxt06_realm30_{blender,bake,pack}.py
+          python -m py_compile "$D"/pve_pxt06_realm30_{blender,bake,pack}.py "$D"/{professional_blender_craft,premium_environment_assets}.py
           blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_blender.py" -- "$REALM" recovered-pxt06 recovered-ag03 recovered-ag04 recovered-ag05 realm-output/source
       - name: Bake depth and pack using Golden pipeline
         env:
@@ -487,4 +487,23 @@ jobs:
           name: realm30-blender-${{ matrix.realm }}
           path: realm-output/
           if-no-files-found: warn
+          retention-days: 30
+
+      - name: Export lightweight native image review
+        if: success()
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          mkdir -p realm-review
+          cp realm-output/godot_master.png "realm-review/${REALM}.png"
+          cp realm-output/godot_occlusion.png "realm-review/${REALM}_occlusion.png"
+          cp realm-output/source/receipt.json "realm-review/${REALM}_source.json"
+          cp realm-output/native_acceptance.json "realm-review/${REALM}_native.json"
+          cp realm-output/pack_receipt.json "realm-review/${REALM}_pack.json"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: realm30-review-${{ matrix.realm }}
+          path: realm-review/
+          if-no-files-found: error
           retention-days: 30

@@ -1,6 +1,6 @@
 """Biome master geometry for Realm30. Original Blender mesh assets, deterministic
 local seeds. Reuse World Factory roof/tile and timber construction; no atlas images."""
-import math,random
+import bpy,math,random
 from mathutils import Vector
 from math import sin,cos,pi
 def build(F,kind,variant=0,biome="jade"):
@@ -42,13 +42,16 @@ def build(F,kind,variant=0,biome="jade"):
     # Folded leaf geometry, batched by pigment. Never use sphere/ellipsoid foliage.
     leaves={}
     def leaf(p,d,length,width,material,arch=.12):
-        p=Vector(p);d=Vector(d).normalized()
-        side=d.cross(Vector((0,0,1)))
+        # Multi-segment tapered curved blade with folded midrib; batched by pigment.
+        p=Vector(p);d=Vector(d).normalized();side=d.cross(Vector((0,0,1)))
         if side.length<1e-5:side=d.cross(Vector((1,0,0)))
-        side.normalize();mid=p+d*length*.48;tip=p+d*length+Vector((0,0,-length*arch))
-        v,f=leaves.setdefault(material,([],[]));off=len(v)
-        v.extend([tuple(p),tuple(mid+side*width),tuple(mid+Vector((0,0,width*.32))),tuple(mid-side*width),tuple(tip)])
-        f.extend([(off,off+1,off+2),(off,off+2,off+3),(off+1,off+4,off+2),(off+2,off+4,off+3)])
+        side.normalize();v,f=leaves.setdefault(material,([],[]));off=len(v)
+        for i in range(6):
+            t=i/5;mid=p+d*length*t+Vector((0,0,-length*arch*t*t))
+            w=width*max(.025,sin(pi*t)**.70)
+            v.extend((tuple(mid-side*w),tuple(mid+Vector((0,0,w*.28))),tuple(mid+side*w)))
+        for i in range(5):
+            j=off+i*3;f.extend(((j,j+3,j+4,j+1),(j+1,j+4,j+5,j+2)))
     def flush():
         for material,(v,f) in leaves.items():
             if f:mesh("layered foliage "+material,v,f,material,True)
@@ -61,7 +64,7 @@ def build(F,kind,variant=0,biome="jade"):
             a=k*2*pi/5;tip=Vector((.44*cos(a),.44*sin(a),.025))
             tapered("root flare",[center(.18),tip],[.09,.018],"bark")
         for tier in range(9):
-            z=h*(.29+tier*.077);radius=h*(.33*(1-tier/10)+.025)
+            z=h*(.29+tier*.077);radius=h*(.34*(1-tier/10)+.025)*rng.uniform(.84,1.13)
             for j in range(3 if tier<6 else 2):
                 a=tier*2.399+j*2*pi/3+rng.uniform(-.23,.23)
                 start=center(z-.10);end=center(z)+Vector((radius*cos(a),radius*sin(a),.10+rng.uniform(-.06,.18)))
@@ -91,14 +94,14 @@ def build(F,kind,variant=0,biome="jade"):
             mid=Vector((.6*rad*cos(a),.6*rad*sin(a),h*.88))
             tip=Vector((rad*cos(a),rad*sin(a),h*rng.uniform(.75,.96)))
             tapered("arching willow branch",[start,mid,tip],[.075,.04,.014],"bark",8)
-            for k in range(6):
-                q=mid.lerp(tip,(k+1)/7)
+            for k in range(9):
+                q=mid.lerp(tip,(k+1)/10)
                 ang=a+(k-2.5)*.18
                 bend=q+Vector((.22*cos(ang),.22*sin(ang),-.28))
                 end=bend+Vector((.12*cos(ang),.12*sin(ang),-rng.uniform(.7,1.25)))
                 tapered("pendulous willow twig",[q,bend,end],[.012,.007,.003],"bark_lite",5)
-                for m in range(14):
-                    b=bend.lerp(end,m/14);theta=ang+(-1)**m*.85
+                for m in range(19):
+                    b=bend.lerp(end,m/19);theta=ang+(-1)**m*.85
                     leaf(b,(cos(theta),sin(theta),-.8),rng.uniform(.17,.31),.033,rng.choice(("willow_deep","willow_mid","willow_mid","willow_tip")),.12)
         flush()
     def deadwood():
@@ -142,9 +145,13 @@ def build(F,kind,variant=0,biome="jade"):
             o.data.materials.append(F["M"]["rock_edge"])
             o.data.materials.append(F["M"]["rock_dark"])
             if not crystal:
-                for poly in o.data.polygons:
-                    if poly.index%11==0:poly.material_index=1
-                    elif poly.index%7==0:poly.material_index=2
+                # Weathering follows surface rather than random triangular face IDs.
+                for poly in o.data.polygons:poly.use_smooth=True
+                sub=o.modifiers.new("Rounded eroded mineral","SUBSURF");sub.levels=1;sub.render_levels=2
+                tex=bpy.data.textures.new("Fracture micro relief",type="CLOUDS");tex.noise_scale=.21
+                dis=o.modifiers.new("Natural weathering","DISPLACE");dis.texture=tex;dis.strength=.065 if small else .12
+            else:
+                bevel=o.modifiers.new("Crystal edge glints","BEVEL");bevel.width=.018;bevel.segments=2
     def clutter():
         if kind=="debris":
             rock_cluster(True)
@@ -161,6 +168,7 @@ def build(F,kind,variant=0,biome="jade"):
             theta=a+rng.uniform(-.8,.8)
             material=rng.choice(("needle_mid","needle_tip","willow_mid","moss_detail"))
             if biome=="snow":material="snow_shadow"
+            elif biome in ("waste","ash","blood","ruin"):material="dry_grass"
             leaf(p,(.52*cos(theta),.52*sin(theta),.83),h,rng.uniform(.018,.040),material,.09)
             if kind=="shrub":
                 leaf((p[0],p[1],h*.35),(cos(theta),sin(theta),.4),h*.55,.047,"willow_tip",.17)
@@ -193,6 +201,36 @@ def build(F,kind,variant=0,biome="jade"):
         cube("framed plaque",(0,-d*.40,z+h-.38),(w*.39,.095,.36),"wood",.02)
         cube("gilt plaque inset",(0,-d*.457,z+h-.38),(w*.33,.035,.23),"gold_trim",.01)
         if grand:
+            # A hall is enclosed architecture, not an overscaled open pavilion.
+            # Five-bay timber facade, solid rear and flank masonry, raised terrace.
+            for y in (-d*.35,d*.35):
+                for x in (-w*.40,-w*.20,0,w*.20,w*.40):
+                    if abs(x)>.02:F["post"](x,y,z+.06,h-.09)
+            cube("rear enclosed plaster wall",(0,d*.34,z+h*.47),(w*.79,.18,h*.86),"plaster",.03)
+            for side in (-1,1):
+                x=side*w*.39
+                cube("raised side wall dado",(x,0,z+.40),(.15,d*.72,.73),"carved_stone",.03)
+                for j in range(3):
+                    y=(j-1)*d*.22
+                    cube("framed side wall bay",(x,y,z+h*.54),(.12,d*.19,h*.68),"wood",.018)
+                    cube("dark inset lattice window",(x+side*.073,y,z+h*.60),(.035,d*.145,h*.42),"ink",.012)
+                    for q in range(4):
+                        cube("painted window mullion",(x+side*.10,y-d*.055+q*d*.037,z+h*.60),(.035,.045,h*.40),"wood_light",.008)
+                    for q in range(3):
+                        cube("window cross frame",(x+side*.10,y,z+h*.43+q*h*.16),(.035,d*.15,.042),"wood_light",.008)
+            for j in (-2,-1,1,2):
+                x=j*w*.16
+                cube("front closed screen frame",(x,-d*.365,z+h*.47),(w*.145,.12,h*.82),"wood")
+                cube("front inset silk lattice",(x,-d*.433,z+h*.60),(w*.105,.035,h*.39),"ink",.012)
+                for q in range(4):
+                    cube("door fretwork",(x-w*.041+q*w*.027,-d*.46,z+h*.60),(.035,.035,h*.39),"wood_light",.008)
+                cube("lower door panel",(x,-d*.436,z+h*.24),(w*.112,.035,h*.23),"glazed_panel",.012)
+            for side in (-1,1):
+                cube("broad carved stair flank",(side*w*.34,-d*.64,.30),(.26,.93,.43),"stone_trim",.035)
+                for j in range(4):
+                    xx=side*(w*.19+j*w*.065)
+                    cube("terrace baluster",(xx,-d*.55,.65),(.10,.10,.52),"stone_trim",.012)
+                cube("terrace cap rail",(side*w*.29,-d*.55,.94),(w*.26,.14,.12),"stone_trim",.016)
             # Decorative upper roof, using a true curved tiled roof over a clerestory.
             base=z+h+h*.40
             cube("upper clerestory",(0,0,base+.17),(w*.43,d*.40,.40),"plaster")
@@ -300,14 +338,29 @@ def build(F,kind,variant=0,biome="jade"):
     elif kind=="rock":rock_cluster()
     elif kind in ("grass","shrub","debris"):clutter()
     elif kind=="pavilion":hall(3.5,2.65,2.30)
-    elif kind=="hall":hall(4.6,3.0,2.8,grand=True)
+    elif kind=="hall":
+        # Distinct realm-specific footprint and roof hierarchy, not uniform scaling.
+        dims={12:(5.4,3.5,2.65),20:(6.2,3.9,2.70),22:(5.8,4.0,2.65),30:(6.8,4.3,2.70)}
+        hall(*dims.get(variant,(5.4,3.6,2.70)),grand=True)
     elif kind=="pagoda":
         F["build_world"]("cloudwatch_pagoda")
         plinth(4.75,4.75)
         for j in range(8):
             a=j*2*pi/8;bracket(1.68*cos(a),1.68*sin(a),2.21)
     elif kind in ("gate","arch"):gate()
-    elif kind=="ruin":ruin()
+    elif kind=="ruin":
+        ruin()
+        # Broken rear wall courses connect the piers into a readable ruin; staggered missing bays.
+        for i in range(9):
+            x=-1.9+i*.46
+            for j in range(1+(i*7+variant)%4):
+                cube("surviving staggered ruin wall",(x+(j%2)*.18,.36,.18+j*.25),(.45,.38,.235),"old_stone",.045)
+        if variant==27:
+            # Tomb entry: recessed lintel and stepped stone portal, not an isolated column.
+            for side in (-1,1):
+                for j in range(6):cube("tomb jamb",(side*.61,-.04,.23+j*.26),(.42,.52,.25),"carved_stone",.026)
+            cube("tomb lintel",(0,-.04,1.85),(1.70,.62,.30),"stone_trim",.03)
+            cube("tomb shadow recess",(0,.27,.90),(.80,.10,1.49),"rock_dark",.01)
     elif kind in ("monolith","crystal"):monument()
     elif kind=="bones":bones()
     elif kind in ("stela","lantern"):smallprop()

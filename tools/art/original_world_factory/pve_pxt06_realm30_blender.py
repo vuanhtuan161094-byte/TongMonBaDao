@@ -49,6 +49,8 @@ for n in oldmat.node_tree.nodes:
 assert len(source_images)==5,source_images.keys()
 source_images["forest_leaves_02"]=bpy.data.images.load(str(leafpath),check_existing=True)
 source_images["forest_leaves_02"].pack()
+from professional_blender_craft import source_pbr,terrain_finish,fluid_finish,photo_rock_collection
+pbr_images=source_pbr(orig/"pxt06-assets",prov)
 models={}
 for o in list(s.objects):
     if o.type=="MESH":
@@ -102,6 +104,10 @@ def eval_fields(u,v):
     clearing=smooth((1.13-radial(u,v,cfg["clear"]))/.30)
     height=.72+.06*np.sin(u*.012)*np.cos(v*.017)+.025*np.sin(u*.046+v*.034)
     for x,y,rx,ry,h in cfg["ridges"]:height+=h*np.exp(-2.1*(((u-x)/rx)**2+((v-y)/ry)**2))
+    # Local shallow slope-dependent erosion; never displace authored road/court/clearing.
+    erosion=(.058*np.sin(u*.036+v*.018)*np.sin(v*.053-u*.012)+.034*np.sin(u*.093+v*.076))
+    protected=np.maximum.reduce([road,c,clearing])
+    height+=erosion*(1-protected)*(.45+.55*wood)
     height=height*(1-road*.78)+.72*road*.78
     height=height*(1-clearing*.72)+.72*clearing*.72
     # real continuous terrain, separate low stone court terrace for C
@@ -183,6 +189,7 @@ color=mix(t,color,stone,attr("court"),"landmark court")
 link(t,color,bs.inputs["Base Color"]);bs.inputs["Roughness"].default_value=.84
 bump=t.nodes.new("ShaderNodeBump");bump.inputs["Strength"].default_value=.18;bump.inputs["Distance"].default_value=.045
 link(t,meso,bump.inputs["Height"]);link(t,bump.outputs["Normal"],bs.inputs["Normal"]);ground.data.materials.append(m)
+terrain_finish(t,bs,pos,color,attr,pbr_images,ground_source,biome)
 # Import exact standalone source collections (not studio floors, cameras or scenes).
 names3=("AG03_BAMBOO_FULL","AG03_BAMBOO_YOUNG","AG03_BAMBOO_LEAN","AG03_PLUM","AG03_TUFT_0","AG03_TUFT_1","AG03_TUFT_2","AG03_TUFT_3")
 names5=("AG05_PAVILION","AG05_BRIDGE","AG05_LANTERN","AG05_STELA")
@@ -224,7 +231,10 @@ def tree_asset(kind,i):
     asset=("pine" if kind in ("pine","wind","jade","snow") else
            "willow" if kind=="willow" else
            "deadwood" if kind in ("waste","ash","blood","ruin") else "rock")
-    premium_build(F,asset,i,kind)
+    if kind in ("cave","volcanic"):
+        photo_rock_collection(models["rock_moss_set_01"],s,i,kind)
+    else:
+        premium_build(F,asset,i,kind)
 if biome!="bamboo":
     grove_names=tuple("AG03_REALM_"+str(i) for i in range(3))
     for i,n in enumerate(grove_names):register_geometry(n,lambda i=i:tree_asset(biome,i))
@@ -252,7 +262,7 @@ def replace_master(name,kind,variant=0):
 for name,kind in (("AG05_PAVILION","pavilion"),("AG05_BRIDGE","bridge"),("AG05_LANTERN","lantern"),("AG05_STELA","stela")):
     replace_master(name,kind)
 for i,name in enumerate(names3[4:]):replace_master(name,"grass",i)
-if hero!="pavilion":register_geometry("AG05_REALM_HERO",lambda:premium_build(F,hero,0,biome))
+if hero!="pavilion":register_geometry("AG05_REALM_HERO",lambda:premium_build(F,hero,int(tag[1:]),biome))
 # These collections replace low-detail undergrowth and tiny non-green biome props.
 for name,kind in (("AG03_PREMIUM_GRASS","grass"),("AG03_PREMIUM_SHRUB","shrub"),("PREMIUM_DEBRIS","debris")):
     register_geometry(name,lambda kind=kind:premium_build(F,kind,0,biome))
@@ -290,7 +300,7 @@ def gn_group(name,items):
     mesh=bpy.data.meshes.new(name+" points");mesh.from_pydata([xyz(a[0],a[1],float(eval_fields(a[0],a[1])[0])-.025) for a in items],[],[]);mesh.update()
     sc=mesh.attributes.new("bwf_scale","FLOAT_VECTOR","POINT");ro=mesh.attributes.new("bwf_rotation","FLOAT_VECTOR","POINT")
     for i,a in enumerate(items):
-        k=a[2]/heights[name];sc.data[i].vector=(k,k,k);ro.data[i].vector=(0,0,rng.uniform(-1.0,1.0))
+        k=a[2]/heights[name];sc.data[i].vector=(k*.84,k*.84,k*.70) if biome in ("cave","volcanic","astral","storm") else (k,k,k);ro.data[i].vector=(0,0,rng.uniform(-1.0,1.0))
     o=bpy.data.objects.new("GOLDEN "+name,mesh);s.collection.objects.link(o)
     ng=bpy.data.node_groups.new("GOLDEN "+name,"GeometryNodeTree")
     for d in ("INPUT","OUTPUT"):ng.interface.new_socket(name="Geometry",in_out=d,socket_type="NodeSocketGeometry")
@@ -309,7 +319,9 @@ for name,items in zip(grove_names,groups):
 # Explicit hierarchy: hero landmark, two or three small framed accents, no props
 # throughout the arena. Grass clusters follow habitat/road edges, not a uniform grid.
 fx,fy=cfg["focus"]
-instance("AG05_PAVILION" if hero=="pavilion" else "AG05_REALM_HERO",fx,fy,cfg.get("hero_scale",1.12 if hero in ("hall","pagoda","gate") else 1.25),0)
+hero_scale=cfg.get("hero_scale",1.12 if hero in ("hall","pagoda","gate") else 1.25)
+if tag=="R30":hero_scale*=.90 # fit existing landmark within locked camera
+instance("AG05_PAVILION" if hero=="pavilion" else "AG05_REALM_HERO",fx,fy,hero_scale,0)
 for u,v in ((fx-85,fy+75),(fx+83,fy+72)):instance("AG05_LANTERN" if biome in ("bamboo","pine","jade","willow","wind") else "AG05_STELA",u,v,.76)
 if biome in ("bamboo","jade","willow"):
     for u,v in ((fx-115,fy-5),(fx+135,fy+10)):
@@ -335,6 +347,21 @@ for trial in range(1800):
     elif rng.random()<.72:instance(rng.choice(names3[4:]),u,v,rng.uniform(.72,1.4),rng.uniform(0,6.28))
     else:place_model(rng.choice(("fern_02","weed_plant_02","shrub_02")),u,v,rng.uniform(.45,1.0),rng.uniform(0,6.28))
     if len(under)>=(110 if biome in ("bamboo","pine","jade","willow","wind") else 55):break
+# Secondary low groundcover patches use real photo mesh material/UV. Independent RNG:
+# keep existing macro anchor sampling unchanged. Reserve the combat and architecture.
+cover_rng=random.Random(profile["seed"]+7141);cover=[]
+if biome in ("bamboo","pine","jade","willow","wind","snow"):
+    for attempt in range(1600):
+        u=cover_rng.uniform(40,W-40);v=cover_rng.uniform(85,H-70)
+        z,r,w,sh,c,dp,d=map(float,eval_fields(u,v))
+        if dp>.005 or c>.04 or d<cfg["road_width"]+7 or radial(u,v,cfg["clear"])<1.10:continue
+        if math.hypot(u-fx,v-fy)<145 or any(math.hypot(u-a[1],v-a[2])<100*a[3] for a in cfg["accents"]):continue
+        patch=(.18+.82*w)*(.5+.5*math.sin(u*.018+v*.022)**2)
+        if cover_rng.random()>patch*.60 or any(math.hypot(u-a[0],v-a[1])<19 for a in cover):continue
+        cover.append((u,v))
+        name="AG03_PREMIUM_GRASS" if cover_rng.random()<.78 else "AG03_PREMIUM_SHRUB"
+        instance(name,u,v,cover_rng.uniform(.45,.85),cover_rng.uniform(0,6.28))
+        if len(cover)>=180:break
 for u,v,h,k in anchors[::5]:
     u+=rng.uniform(-28,28);v+=rng.uniform(-22,22)
     if safe(u,v):place_model("rock_moss_set_01",u,v,rng.uniform(.8,1.9),rng.uniform(0,6.28));rocks.append((u,v))
@@ -347,7 +374,7 @@ if river or lake:
     wb.inputs["Roughness"].default_value=.22;wb.inputs["Transmission Weight"].default_value=.28
     for n in watermat.node_tree.nodes:
         if n.type=="BUMP":n.inputs["Strength"].default_value=.12;n.inputs["Distance"].default_value=.025
-    waterverts=[];waterfaces=[];colors=[];lookup={}
+    waterverts=[];waterfaces=[];colors=[];waterdepth=[];lookup={}
     # exact actual bed intersection, pad one mesh-cell beyond shoreline, no painted strip.
     for j in range(ny-1):
         for i in range(nx-1):
@@ -357,7 +384,7 @@ if river or lake:
             for y,x in corners:
                 if (y,x) not in lookup:
                     lookup[(y,x)]=len(waterverts);waterverts.append(xyz(float(U[y,x]),float(V[y,x]),.30))
-                    d=float(depth[y,x]);wc={1:("A0C4A2","237C75"),2:("F7A246","B92D12"),3:("B07573","632A42"),4:("D0E7EA","81B7CD"),5:("A0B5D5","495C99")}[wet];a=rgb(wc[0]);b0=rgb(wc[1]);colors.append(tuple(a[k]*(1-d)+b0[k]*d for k in range(4)))
+                    d=float(depth[y,x]);waterdepth.append(d);wc={1:("A0C4A2","237C75"),2:("F7A246","B92D12"),3:("B07573","632A42"),4:("D0E7EA","81B7CD"),5:("A0B5D5","495C99")}[wet];a=rgb(wc[0]);b0=rgb(wc[1]);colors.append(tuple(a[k]*(1-d)+b0[k]*d for k in range(4)))
                 face.append(lookup[(y,x)])
             waterfaces.append(tuple(face))
     water=meshobj("GOLDEN "+tag+" shallow curved river",waterverts,waterfaces);water.data.materials.append(watermat)
@@ -366,10 +393,12 @@ if river or lake:
         wb.inputs["Emission Color"].default_value=rgb("E44912");wb.inputs["Emission Strength"].default_value=.45
     at=water.data.color_attributes.new(name="WaterDepth",type="FLOAT_COLOR",domain="POINT")
     at.data.foreach_set("color",np.ascontiguousarray(colors,dtype=np.float32).ravel())
+    da=water.data.attributes.new("CraftDepth","FLOAT","POINT");da.data.foreach_set("value",np.asarray(waterdepth,dtype=np.float32))
+    fluid_finish(watermat,wet)
     # Natural pebble and plant colonies, away from bridge and road.
     for trial in range(500):
         u=rng.uniform(0,W);v=rng.uniform(70,H-60);z,r,w,sh,c,dp,d=map(float,eval_fields(u,v))
-        if not (.32<sh<.97 and dp<.33 and d>73) or any(math.hypot(u-a[0],v-a[1])<28 for a in rocks):continue
+        if not (.24<sh<.95 and dp<.22 and d>73) or any(math.hypot(u-a[0],v-a[1])<28 for a in rocks):continue
         place_model("rock_moss_set_01",u,v,rng.uniform(.27,.70),rng.uniform(0,6.28));rocks.append((u,v))
         if len(rocks)>=30:break
 # Readable natural lighting, not heavy fog or blanket stylization.
@@ -387,5 +416,5 @@ png=out/("GOLDEN_"+tag+".png");blend=out/("GOLDEN_"+tag+".blend")
 s.render.filepath=str(png);bpy.ops.wm.save_as_mainfile(filepath=str(blend));bpy.ops.render.render(write_still=True)
 from PIL import Image
 assert Image.open(png).size==(1280,720)
-r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"asset_revision":"PREMIUM_ENVIRONMENT_V1","composition_revision":cfg.get("revision","V2_OWNER_STYLE_LOCK"),"realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
+r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"asset_revision":"PROFESSIONAL_CRAFT_V2","craft_groundcover_anchors":cover,"craft_pbr_channels":sorted([list(k) for k in pbr_images]),"craft_rock_source":"PXT06 recovered CC0 glTF meshes for cave and volcanic biomes","craft_research_commit":"da79dfe15135854646b9d3bc7bf195d64ed2d3bf","composition_revision":cfg.get("revision","V2_OWNER_STYLE_LOCK"),"realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
 (out/"receipt.json").write_text(json.dumps(r,indent=2));print("GOLDEN_RECEIPT",tag,len(anchors),len(under),len(rocks),flush=True)
