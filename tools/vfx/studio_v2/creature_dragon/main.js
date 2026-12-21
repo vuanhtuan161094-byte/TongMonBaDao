@@ -7,7 +7,7 @@ const DURATION = 6.0;
 const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
 const MULTI = new URLSearchParams(location.search).has('multicast');
 const CAST_MODE = MULTI || new URLSearchParams(location.search).has('skillcast');
-const MULTI_DURATION = 6.65;
+const MULTI_DURATION = 8.5;
 let activeActor=null, activePass=0;
 const actors=[];
 const canvas = document.querySelector('#stage');
@@ -520,7 +520,7 @@ function updateAnimation(time) {
 // Head leads; each following joint walks backward along the SAME spatial arc,
 // solving the chord length rather than stretching the skeleton or rotating a sprite.
 const CAST_LENGTH = 4.8;
-const CAST_STRANDS=MULTI?8:20, CAST_STEPS=MULTI?88:144;
+const CAST_STRANDS=MULTI?4:20, CAST_STEPS=MULTI?88:144;
 let castRig = { names: ['Head','Neck4','Neck3','Neck2','Neck1','Chest','Spine5','Spine4','Spine3','Spine2','Spine1','Hips','Tail1','Tail2','Tail3','Tail4','Tail5','Tail6','Tail7'], rest:new Map(), effects:[], last:null };
 const sat = x => Math.max(0,Math.min(1,x));
 function initCastRig() {
@@ -567,17 +567,22 @@ function castCurve(angle) {
   // turns downward and strikes the forward target. The camera never orbits.
   const knots=[[-.8,-3.0,.22],[-2.35,-2.0,.35],[-2.30,-.15,.65],[-.7,1.0,.85],[1.2,.55,1.1],[1.95,-1.0,1.35],[.85,-2.2,1.65],[-1.0,-1.85,2.0],[-1.75,-.25,2.9],[-.9,1.9,4.9],[.35,3.85,5.8],[.8,5.7,4.25],[.15,7.45,.85],[.25,8.2,.5],[.9,9.05,1.4],[.8,10.5,1.1]];
   let origin=new THREE.Vector3(0,-1.9,0).addScaledVector(d,-2.9);
+  let pts=knots.map(([x,z,y])=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0)));
   if(MULTI && activeActor){
-    const a=activeActor,base=THREE.MathUtils.degToRad(a.baseAngle);
-    origin=new THREE.Vector3(0,-1.9,0).addScaledVector(new THREE.Vector3(Math.sin(base),0,Math.cos(base)),-2.9);
-    for(let i=0;i<knots.length;i++){
-      const k=knots[i],q=Math.max(0,(i-7)/8);
-      k[0]=k[0]*a.mirror+Math.sin(i*.8+a.id*.7)*q*a.swerve;
-      k[2]=k[2]*(i<8?1:a.height);
-      if(i>=12)k[2]=knots[i][2]/a.height;
-    }
+    const actor=activeActor,base=THREE.MathUtils.degToRad(actor.baseAngle),forward=new THREE.Vector3(Math.sin(base),0,Math.cos(base)),side=new THREE.Vector3(forward.z,0,-forward.x);
+    origin=new THREE.Vector3(0,-1.9,0).addScaledVector(forward,-2.9);
+    const target=origin.clone().addScaledVector(forward,7.45).add(new THREE.Vector3(0,.85,0));
+    // Owner R1 motion: distinct coils, tall arches and a single exact target.
+    pts=knots.map(([x,z,y],i)=>{
+      const spread=i<=8?1:1-smoothstep(8,12,i);
+      const fan=actor.laneOffset*spread + actor.mirror*Math.sin(i*.69+actor.id*.31)*.65*spread;
+      const height=y*(1+(actor.height-1)*spread);
+      const turn=actor.mirror*x;
+      if(i===12)return target.clone();
+      if(i>12)return target.clone().addScaledVector(forward,[0,.75,1.6,2.55][i-12]).addScaledVector(side,actor.laneOffset*.16*(i-12)).add(new THREE.Vector3(0,[0,-.16,.35,.25][i-12],0));
+      return origin.clone().addScaledVector(side,turn+fan).addScaledVector(forward,z+actor.depth*spread).add(new THREE.Vector3(0,height,0));
+    });
   }
-  const pts=knots.map(([x,z,y])=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0)));
   const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');curve.arcLengthDivisions=1100;curve.updateArcLengths();
   return {curve,d,l,contact:pts[12].clone(),hitDistance:curve.getLengths(1100)[880],at:(x,z,y)=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0))};
 }
@@ -638,13 +643,13 @@ function applySkillCast(time,angle) {
   for(let j=0;j<CAST_STRANDS;j++)for(let i=0;i<CAST_STEPS;i++){
     const u=i/(CAST_STEPS-1),arc=headDistance-u*(castRig.total+4.2),v=pAt(arc),f=curve.getTangentAt(sat(arc/len));
     const side=l.clone().addScaledVector(f,-l.dot(f)).normalize(),up=f.clone().cross(side).normalize();
-    const phase=arc*(MULTI?.63:1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
+    const phase=arc*(MULTI?.26:1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
     const rad=MULTI?(.12+.25*Math.sin(Math.PI*u)+.018*j):(.16+(.24+.055*j)*Math.sin(Math.PI*u)+.028*j);
     v.addScaledVector(side,Math.cos(phase)*rad).addScaledVector(up,Math.sin(phase)*rad);
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
     const wide=j===0||j===1;
-    const width=(wide?.20:j%3===0?.075:.035)*(0.35+.65*taper);
-    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(wide?.24:j%3===0?.9:.68);
+    const width=(MULTI?(wide?.055:.022):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
+    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.20:.42):(wide?.24:j%3===0?.9:.68));
     // Free-flight energy stream is view-facing around its actual world-space spline, never a sprite of the dragon.
     const cross=f.clone().cross(camera.position.clone().sub(v).normalize()).normalize();
     for(let k=0;k<2;k++){let n=(j*CAST_STEPS+i)*2+k;const p=v.clone().addScaledVector(cross,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
@@ -670,12 +675,14 @@ function applySkillCast(time,angle) {
   }
   if(MULTI && activeActor){
     const hit=contact.clone();hit.y=-1.84;
-    impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=.72*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
+    impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=.28*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
     impact.mat.uniforms.uAge.value=sat((time-2.20)/1.45);
     charge.mat.uniforms.uStrength.value*=activeActor.id%6===0?1:0.12;
-    castRig.halos[0].mat.uniforms.uStrength.value*=.27;
+    castRig.halos[0].mat.uniforms.uStrength.value*=.16;
+    castRig.halos[1].mat.uniforms.uStrength.value*=.40;
+    castRig.halos[2].mat.uniforms.uStrength.value*=.40;
     castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
-    castRig.halos[3].mat.uniforms.uStrength.value=.72*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
+    castRig.halos[3].mat.uniforms.uStrength.value=.30*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
     updateContactFX(activeActor,hit,d,time-2.20);
   }
   const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
@@ -749,6 +756,7 @@ function updateMulti(time,angle){
   }
   selectActor(actors[0]);
 }
+window.__MULTI_CONTACT_LAYOUT__=(angle=135)=>{const old=activeActor;const layout=actors.map(a=>{activeActor=a;a.baseAngle=angle;const {curve,contact,hitDistance}=castCurve(angle+a.heading);return {id:a.id,start:a.start,hitTime:a.start+2.20*2.85/4.8,contact:contact.toArray(),solvedHead:curve.getPointAt(hitDistance/curve.getLength()).toArray(),path:curve.getPoints(30).map(v=>v.toArray())};});activeActor=old;return layout;};
 window.__MULTI_DIAGNOSTICS__=()=>({count:actors.length,visible:actors.filter(a=>a.root.visible).length,heads:actors.filter(a=>a.root.visible).map(a=>({id:a.id,heading:a.heading,start:a.start,...a.rig.last}))});
 
 function setPass(value) {
@@ -961,7 +969,7 @@ async function loadDragon() {
     const names=castRig.names.slice();
     for(let i=0;i<18;i++){
       const before=new Set(scene.children),lane=i%6,wave=Math.floor(i/6);
-      const a={id:i,start:.04+wave*1.45+lane*.105,heading:[-59,-36,-13,13,36,59][lane]+[0,8,-8][wave],mirror:i%2?1:-1,height:.80+.22*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
+      const a={id:i,start:.04+wave*2.0+lane*.235,heading:[-32,-20,-8,8,20,32][lane],laneOffset:[-5.4,-3.2,-1.05,1.05,3.2,5.4][lane]+(wave-1)*.24,depth:[-.75,.6,-.4,.7,-.6,.5][lane]+wave*.16,mirror:i%2?1:-1,height:.80+.42*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
       activeActor=a;boneMap=new Map();chains={};actions={};spectralUniforms=[];ribbonSystems=[];particleSystem=null;castRig={names:names.slice(),rest:new Map(),effects:[],last:null};
       requiredChains=makeActor(cloneSkeleton(template));modelRoot.updateMatrixWorld(true);initCastRig();a.fx=contactFX();
       Object.assign(a,{root:modelRoot,modelScene,boneMap,chains,mixer,actions,clipsByName,ribbons:ribbonSystems,particle:particleSystem,rig:castRig,uniforms:spectralUniforms,objects:scene.children.filter(o=>!before.has(o))});
