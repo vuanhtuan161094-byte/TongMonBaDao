@@ -1,6 +1,7 @@
 extends SceneTree
 const R01_DELIVERY := preload("res://src/presentation/p3/r01_v4_delivery_world.gd")
 const SIX_MAP := preload("res://src/presentation/p3/pve_six_map_batch_world.gd")
+const REALM30_RUNTIME_WORLD := preload("res://src/presentation/p3/pve_realm30_runtime_world_v1.gd")
 # Actual Godot landscape-only render using the same R01 renderer, atlas,
 # camera and shadows. No actors, simulated progress, Save or live route claims.
 func _init() -> void:
@@ -19,6 +20,7 @@ func _run() -> void:
     var git_ok:=OS.execute("git",["-C",godot_dir,"log","-1","--format=%B"],git_output,true)
     var message: String="\n".join(git_output)
     var six_only:=git_ok==0 and "[pve-six-map]" in message
+    var realm30_runtime:=git_ok==0 and "[pve-map-runtime]" in message
     if "--prepare-r01-runtime" in OS.get_cmdline_user_args():
         if not six_only or not _capture_v4_depth(out,godot_dir,true):
             push_error("R01 exact native delivery preparation failed")
@@ -107,13 +109,24 @@ func _run() -> void:
         viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
         root.add_child(viewport)
         var world: SectIsometricWorldV1
+        var runtime_receipt:Dictionary={}
         if six_only and realm==1:
             world=R01_DELIVERY.make_live_world()
+            world.configure_pve_landscape(realm)
         elif six_only and realm in [5,6]:
             world=SIX_MAP.new()
+            world.configure_pve_landscape(realm)
+        elif realm30_runtime and realm>1:
+            var runtime_world=REALM30_RUNTIME_WORLD.new()
+            runtime_receipt=runtime_world.configure_route("hunt_r%02d"%realm)
+            if not bool(runtime_receipt.get("ok",false)):
+                push_error("REALM30_RUNTIME_CONFIG_FAIL "+str(runtime_receipt))
+                quit(1)
+                return
+            world=runtime_world as SectIsometricWorldV1
         else:
             world=SectIsometricWorldV1.new()
-        world.configure_pve_landscape(realm)
+            world.configure_pve_landscape(realm)
         viewport.add_child(world)
         world.set_process(false)
         if realm>1 and world.pve_realm_art_profile.is_empty():
@@ -222,6 +235,9 @@ func _run() -> void:
                 quit(1)
                 return
         var row: Dictionary=world.pve_realm_art_profile.duplicate(true) if realm>1 else {"realm":1,"name":"Thanh Trúc Lâm","status":"R01_delivery_capture" if six_only else "R01_regression_capture"}
+        if realm30_runtime and realm>1:
+            runtime_receipt=world.call("runtime_receipt")
+            row["runtime_integration"]=runtime_receipt
         row["actual_draw_receipt"]=receipt
         row["overview"]=overview_name
         row["detail"]=detail_name
@@ -277,10 +293,26 @@ func _run() -> void:
                 "aschar_school":SectASCharCandidateBridgeV1.visual_school_for_disciple(disciple),
                 "aschar_sex":str(DiscipleActorVisualCatalog.visual_sex_for_disciple(disciple))}
             presenter.set_actor_view_metadata(view_rows)
-        for frame in range(5):
+        for frame in range(100 if realm30_runtime else 5):
             await process_frame
             await RenderingServer.frame_post_draw
         var actual:=presenter.biome_draw_receipt()
+        if realm30_runtime:
+            for probe in [Vector2(4.0,3.0),Vector2(18.0,10.0),Vector2(32.0,17.0)]:
+                var screen_point:Vector2=presenter.point_on_map(probe)
+                var recovered:Vector2=presenter.logical_from_map(screen_point)
+                if recovered.distance_to(probe)>0.025:
+                    push_error("REALM30_ISOMETRIC_INPUT_ROUNDTRIP_FAIL realm="+str(realm)+" probe="+str(probe)+" recovered="+str(recovered))
+                    quit(1)
+                    return
+            if not bool(actual.get("tactical_minimap",false)) or int(actual.get("minimap_actor_count",0))<=0:
+                push_error("REALM30_TACTICAL_RADAR_MISSING realm="+str(realm)+" receipt="+str(actual))
+                quit(1)
+                return
+            if int(actual.get("foreground_items",0))<=0:
+                push_error("REALM30_FOREGROUND_OCCLUSION_QUEUE_EMPTY realm="+str(realm)+" receipt="+str(actual))
+                quit(1)
+                return
         var image:=viewport.get_texture().get_image()
         var image_name: String="R%02d_finite_encounter.png"%realm
         if str(actual.get("route_id",""))!=route or int(actual.get("pages",0))!=(6 if realm==2 and not natural.is_empty() else 5) or (actual.get("drawn_ids",[]) as Array).is_empty() or before!=session.battle.actors or before_time!=session.battle.now or image==null or image.save_png(out.path_join(image_name))!=OK:

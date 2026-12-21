@@ -1,6 +1,11 @@
 class_name B3CareCombatV5Presenter
 extends Node2D
 
+const PVE_REALM30_RUNTIME_WORLD_SCRIPT := preload("res://src/presentation/p3/pve_realm30_runtime_world_v1.gd")
+const BIOME_WORLD_CENTER := Vector2(95.5,95.5)
+const BIOME_WORLD_CELLS_PER_ARENA_CELL := 1.2
+const BIOME_INTRO_SECONDS := 1.55
+
 # DV2-02D region-map VIEW ADAPTER. NEVER advances battle simulation.
 # Draws actor coordinates/HP/boss warning zones from MapBattleV2 snapshot.
 # Minimal visual fallback only; production sprites/art and map tiles are later assets.
@@ -46,6 +51,18 @@ var _biome_viewport: SubViewport
 var _biome_world: SectIsometricWorldV1
 var _biome_view_signature := Vector4(-1.0,-1.0,-1.0,-1.0)
 var _biome_view_zoom := -1.0
+var _biome_profile: Dictionary = {}
+var _biome_runtime_receipt: Dictionary = {}
+var _biome_map_id := ""
+var _biome_map_name := ""
+var _biome_realm := 0
+var _biome_layout_mode := ""
+var _biome_intro_active := false
+var _biome_intro_elapsed := 0.0
+var _biome_intro_factor := 1.0
+var _biome_intro_encounter_id := ""
+var _biome_spawn_positions: Dictionary = {"disciple": [], "monster": []}
+var _biome_foreground_count := 0
 
 func set_biome_region(route_id: String) -> void:
     if route_id==_biome_route_id:
@@ -57,42 +74,75 @@ func set_biome_region(route_id: String) -> void:
     _biome_viewport=null
     _biome_world=null
     _biome_route_id=""
+    _biome_profile.clear()
+    _biome_runtime_receipt.clear()
+    _biome_map_id=""
+    _biome_map_name=""
+    _biome_realm=0
+    _biome_layout_mode=""
+    _biome_spawn_positions={"disciple":[],"monster":[]}
+    _biome_intro_encounter_id=""
+    _biome_intro_active=false
+    _biome_intro_factor=1.0
     _biome_view_signature=Vector4(-1.0,-1.0,-1.0,-1.0)
     _biome_view_zoom=-1.0
     if route_id.is_empty():
         queue_redraw()
         return
-    var profile:=SectIsometricWorldV1.pve_biome_profile_for_route(route_id)
-    if profile.is_empty():
+    var runtime_world = PVE_REALM30_RUNTIME_WORLD_SCRIPT.new()
+    var configured: Dictionary = runtime_world.configure_route(route_id)
+    if not bool(configured.get("ok",false)):
+        push_warning("PVE REALM30 RUNTIME: route rejected "+route_id+" "+str(configured.get("reason","unknown")))
         queue_redraw()
         return
     _biome_route_id=route_id
+    _biome_runtime_receipt=configured.duplicate(true)
     _biome_viewport=SubViewport.new()
-    _biome_viewport.name="R24BiomeLandscapeViewport"
+    _biome_viewport.name="Realm30BattlefieldViewport"
     _biome_viewport.size=Vector2i(maxi(1,roundi(stage_rect.size.x)),maxi(1,roundi(stage_rect.size.y)))
     _biome_viewport.world_2d=World2D.new()
     _biome_viewport.gui_disable_input=true
     _biome_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
     add_child(_biome_viewport)
-    _biome_world=SectIsometricWorldV1.new()
-    _biome_world.name="R24BiomeLandscape"
-    _biome_world.configure_pve_landscape(int(profile["realm"]))
+    _biome_world=runtime_world as SectIsometricWorldV1
+    _biome_world.name="Realm30BattlefieldWorld"
+    _biome_profile=_biome_world.pve_realm_art_profile.duplicate(true)
+    _biome_map_id=str(_biome_profile.get("map_id","R%02d" % int(_biome_profile.get("realm",0))))
+    _biome_map_name=str(_biome_profile.get("name",""))
+    _biome_realm=int(_biome_profile.get("realm",0))
+    _biome_layout_mode=str(configured.get("layout_mode","profile_native"))
     _biome_viewport.add_child(_biome_world)
     _biome_world.set_process(false)
+    if battle != null:
+        _capture_biome_spawn_positions(battle)
+        _begin_biome_intro(battle.encounter_id,true)
+    else:
+        _begin_biome_intro("",true)
     _sync_biome_camera()
     queue_redraw()
 
 func _sync_biome_camera() -> void:
-    if _biome_viewport==null or _biome_world==null or battle==null:
+    if _biome_viewport==null or _biome_world==null:
         return
     var pixels:=Vector2i(maxi(1,roundi(stage_rect.size.x)),maxi(1,roundi(stage_rect.size.y)))
     var grid:=_grid_size()
-    var zoom:=clampf(0.55*spectator_zoom()*minf(float(pixels.x)/1100.0,float(pixels.y)/600.0),0.25,1.65)
-    # Point-on-map uses a rectangular finite battle projection. Translate
-    # its screen-plane camera delta through the existing iso inverse, so
-    # scenery and actors pan together without changing logical positions.
-    var delta: Vector2=(_camera_center-grid*0.5)*stage_rect.size/grid*spectator_zoom()/zoom
-    var center:=SectIsometricWorldV1.inverse(SectIsometricWorldV1.project(Vector2(95.5,95.5))+delta)
+    var half:=grid*0.5*BIOME_WORLD_CELLS_PER_ARENA_CELL
+    var center:=BIOME_WORLD_CENTER+(_camera_center-grid*0.5)*BIOME_WORLD_CELLS_PER_ARENA_CELL
+    var corners: Array[Vector2]=[
+        BIOME_WORLD_CENTER+Vector2(-half.x,-half.y),
+        BIOME_WORLD_CENTER+Vector2(half.x,-half.y),
+        BIOME_WORLD_CENTER+Vector2(-half.x,half.y),
+        BIOME_WORLD_CENTER+half
+    ]
+    var minimum:=Vector2(INF,INF)
+    var maximum:=Vector2(-INF,-INF)
+    for cell in corners:
+        var projected:=SectIsometricWorldV1.project(cell)
+        minimum=Vector2(minf(minimum.x,projected.x),minf(minimum.y,projected.y))
+        maximum=Vector2(maxf(maximum.x,projected.x),maxf(maximum.y,projected.y))
+    var span:=maximum-minimum
+    var fit_zoom:=minf((float(pixels.x)-32.0)/maxf(1.0,span.x),(float(pixels.y)-32.0)/maxf(1.0,span.y))*0.92
+    var zoom:=clampf(fit_zoom*spectator_zoom()*_biome_intro_factor,0.25,1.65)
     var signature:=Vector4(center.x,center.y,float(pixels.x),float(pixels.y))
     if signature==_biome_view_signature and is_equal_approx(zoom,_biome_view_zoom):
         return
@@ -102,14 +152,32 @@ func _sync_biome_camera() -> void:
     _biome_world.set_pve_camera(center,zoom)
     _biome_world.camera.force_update_scroll()
     _biome_world.queue_redraw()
+    _biome_world._ensure_pve_static_draw_queue()
     _biome_viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
 
 func biome_draw_receipt() -> Dictionary:
     if _biome_world==null:
         return {}
+    _biome_world._ensure_pve_static_draw_queue()
+    var foreground_items := 0
+    for entry in _biome_world.pve_static_draw_queue:
+        if str(entry.get("kind","")) == "vegetation":
+            foreground_items += 1
     var receipt:=_biome_world.pve_world_atlas_receipt()
     receipt["route_id"]=_biome_route_id
     receipt["realm"]=int(_biome_world.pve_realm_art_profile.get("realm",0))
+    receipt["map_id"]=_biome_map_id
+    receipt["map_name"]=_biome_map_name
+    receipt["chapter"]=_biome_chapter_label()
+    receipt["layout_mode"]=_biome_layout_mode
+    receipt["camera_projection"]="isometric_map_world_v1"
+    receipt["foreground_items"]=foreground_items
+    receipt["tactical_minimap"]=true
+    receipt["minimap_actor_count"]=battle.actors.size() if battle!=null else 0
+    receipt["spawn_marker_count"]=_biome_spawn_positions.get("disciple",[]).size()+_biome_spawn_positions.get("monster",[]).size()
+    receipt["ambient_style"]=_biome_atmosphere_style()
+    receipt["camera_intro_active"]=_biome_intro_active
+    receipt["runtime_integration"]=_biome_world.call("runtime_receipt")
     return receipt
 var _source_atlas := CombatV5SourceAAtlas.new()
 var _monster_animation_atlas = PVE_MONSTER_ANIMATION_ATLAS_SCRIPT.new()
@@ -392,6 +460,14 @@ func _process(delta: float) -> void:
         _view_elapsed = minf(MapBattleV2.STEP_SECONDS, _view_elapsed + maxf(0.0, delta))
         if enable_spectator_framing:
             _update_spectator_camera(delta)
+        if _biome_intro_active:
+            _biome_intro_elapsed += maxf(0.0,delta)
+            var intro_t:=clampf(_biome_intro_elapsed/BIOME_INTRO_SECONDS,0.0,1.0)
+            var eased:=1.0-pow(1.0-intro_t,3.0)
+            _biome_intro_factor=lerpf(0.84,1.0,eased)
+            if intro_t>=1.0:
+                _biome_intro_active=false
+                _biome_intro_factor=1.0
         _sync_biome_camera()
         for id in _status_feedback.keys():
             if _frame_clock > float(_status_feedback[id].get("until", 0.0)):
@@ -663,6 +739,9 @@ func attach_session(session: MapBattleV2) -> void:
                     _camera_center = actor["position"]
                     break
             _camera_zoom = clampf(1.5*spectator_zoom_multiplier,MIN_VIEW_ZOOM,MAX_VIEW_ZOOM)
+    if _biome_world != null and session != null:
+        _capture_biome_spawn_positions(session)
+        _begin_biome_intro(session.encounter_id)
     _sync_biome_camera()
     queue_redraw()
 
@@ -769,6 +848,7 @@ func set_spectator_zoom(value: float) -> void:
         return
     _camera_manual_zoom = true
     _camera_zoom = clampf(value,MIN_VIEW_ZOOM,MAX_VIEW_ZOOM)
+    _sync_biome_camera()
     queue_redraw()
 
 func reset_spectator_camera() -> void:
@@ -796,6 +876,11 @@ func pan_camera_pixels(screen_delta: Vector2) -> void:
         _camera_center = jxqy2.unproject(before-screen_delta/(Jxqy2SourceSliceV1.BASE_SCALE*zoom)).clamp(Vector2.ZERO,_grid_size())
         queue_redraw()
         return
+    if _biome_world != null:
+        _camera_center=logical_from_map(stage_rect.get_center()-screen_delta).clamp(Vector2.ZERO,_grid_size())
+        _sync_biome_camera()
+        queue_redraw()
+        return
     var logical_delta := Vector2(
         screen_delta.x * _grid_size().x / stage_rect.size.x,
         screen_delta.y * _grid_size().y / stage_rect.size.y
@@ -815,6 +900,10 @@ func spectator_zoom() -> float:
 func point_on_map(logical_position: Vector2) -> Vector2:
     if jxqy2.active:
         return stage_rect.get_center()+(jxqy2.project(logical_position)-jxqy2.project(_camera_center))*Jxqy2SourceSliceV1.BASE_SCALE*spectator_zoom()
+    if _biome_world != null:
+        var map_cell := BIOME_WORLD_CENTER+(logical_position-_grid_size()*0.5)*BIOME_WORLD_CELLS_PER_ARENA_CELL
+        var camera: Camera2D = _biome_world.camera
+        return stage_rect.get_center()+(SectIsometricWorldV1.project(map_cell)-camera.position)*camera.zoom.x
     var raw := stage_rect.position + Vector2(
         clampf(logical_position.x/_grid_size().x,0.0,1.0)*stage_rect.size.x,
         clampf(logical_position.y/_grid_size().y,0.0,1.0)*stage_rect.size.y
@@ -833,6 +922,11 @@ func logical_from_map(map_position: Vector2) -> Vector2:
     if jxqy2.active:
         var pixel := jxqy2.project(_camera_center)+(map_position-stage_rect.get_center())/(Jxqy2SourceSliceV1.BASE_SCALE*maxf(0.01,spectator_zoom()))
         return jxqy2.unproject(pixel).clamp(Vector2.ZERO,_grid_size())
+    if _biome_world != null:
+        var camera: Camera2D = _biome_world.camera
+        var projected := camera.position+(map_position-stage_rect.get_center())/maxf(0.01,camera.zoom.x)
+        var map_cell := SectIsometricWorldV1.inverse(projected)
+        return (_grid_size()*0.5+(map_cell-BIOME_WORLD_CENTER)/BIOME_WORLD_CELLS_PER_ARENA_CELL).clamp(Vector2.ZERO,_grid_size())
     var raw := map_position
     if enable_spectator_framing and enable_source_vl_art:
         var camera_origin := stage_rect.position + Vector2(
@@ -1309,6 +1403,8 @@ func _draw_source_a_forest_floor() -> void:
                 draw_texture_rect(source,tree_rect,false,Color(0.93,0.96,0.88,0.91))
 
 func _source_a_floor_point(world_position: Vector2) -> Vector2:
+    if _biome_world != null:
+        return point_on_map(world_position)
     # Like point_on_map, without edge clamping so a tile crossing the world
     # boundary does not collapse onto the same screen pixel.
     var grid := _grid_size()
@@ -1365,6 +1461,9 @@ func _draw() -> void:
         )
     elif _biome_viewport!=null and _biome_world!=null:
         draw_texture_rect(_biome_viewport.get_texture(),stage_rect,false)
+        _append_biome_foreground_commands(foreground)
+        _draw_biome_arena_boundary()
+        _draw_biome_atmosphere()
     elif draw_pilot_ground:
         _draw_source_a_forest_floor()
     # Telegraphs are projected onto the SAME world-space positions as actors.
@@ -1372,13 +1471,25 @@ func _draw() -> void:
     var scale_x := stage_rect.size.x/_grid_size().x
     var scale_y := stage_rect.size.y/_grid_size().y
     for zone in aoe_warning_geometry():
-        var center := point_on_map(zone["center"])
-        var radius := Vector2(float(zone["radius"])*scale_x,float(zone["radius"])*scale_y)*spectator_zoom()
-        # Slight top-down perspective: warning ellipse is a gameplay cue only.
-        draw_set_transform(center,0.0,radius)
-        draw_circle(Vector2.ZERO,1.0,WARNING)
-        draw_arc(Vector2.ZERO,1.0,0.0,TAU,40,Color(0.94,0.36,0.26,0.74),0.08)
-        draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+        if _biome_world != null:
+            var points:=PackedVector2Array()
+            var center_logical:Vector2=zone["center"]
+            var radius_logical:=float(zone["radius"])
+            for point_index in range(48):
+                var angle:=TAU*float(point_index)/48.0
+                points.append(point_on_map(center_logical+Vector2(cos(angle),sin(angle))*radius_logical))
+            draw_colored_polygon(points,WARNING)
+            var outline:=points.duplicate()
+            outline.append(points[0])
+            draw_polyline(outline,Color(0.94,0.36,0.26,0.74),1.8,true)
+        else:
+            var center := point_on_map(zone["center"])
+            var radius := Vector2(float(zone["radius"])*scale_x,float(zone["radius"])*scale_y)*spectator_zoom()
+            # Slight top-down perspective: warning ellipse is a gameplay cue only.
+            draw_set_transform(center,0.0,radius)
+            draw_circle(Vector2.ZERO,1.0,WARNING)
+            draw_arc(Vector2.ZERO,1.0,0.0,TAU,40,Color(0.94,0.36,0.26,0.74),0.08)
+            draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
     preload("res://src/presentation/p3/pve_tactical_overlay_v1.gd").draw_packets(self,point_on_map,battle)
     # Art cues are observations of real V2 casts/hits; draw BELOW actor silhouettes and HP.
     if enable_source_vl_art and not jxqy2.active:
@@ -1399,9 +1510,12 @@ func _draw() -> void:
     # Presentation sort only, NEVER affects MapBattleV2 action/target order.
     if enable_source_vl_art:
         ids.sort_custom(func(a,b):
-            var at_a: Vector2 = visual_position(str(a), battle.actors[a]["position"])
-            var at_b: Vector2 = visual_position(str(b), battle.actors[b]["position"])
-            # Exact lexicographic ordering is transitive, unlike epsilon ties.
+            var logical_a:Vector2=visual_position(str(a),battle.actors[a]["position"])
+            var logical_b:Vector2=visual_position(str(b),battle.actors[b]["position"])
+            var at_a:Vector2=point_on_map(logical_a) if _biome_world!=null else logical_a
+            var at_b:Vector2=point_on_map(logical_b) if _biome_world!=null else logical_b
+            # Depth uses actual projected screen Y; this is the same order as
+            # the vegetation queue and never changes MapBattleV2 action order.
             if at_a.y != at_b.y:
                 return at_a.y < at_b.y
             if at_a.x != at_b.x:
@@ -1414,7 +1528,11 @@ func _draw() -> void:
         var actor: Dictionary = battle.actors[id]
         var at := point_on_map(visual_position(str(id),actor["position"]))
         while foreground_index < foreground.size() and foreground[foreground_index]["foot"].y <= at.y:
-            jxqy2.draw_map_command(self,foreground[foreground_index],spectator_zoom())
+            var foreground_command:Dictionary=foreground[foreground_index]
+            if str(foreground_command.get("kind",""))=="biome_vegetation":
+                _draw_biome_static_item(foreground_command["data"])
+            else:
+                jxqy2.draw_map_command(self,foreground_command,spectator_zoom())
             foreground_index += 1
         if jxqy2.active and not stage_rect.grow(100.0).has_point(at):
             continue # Off-screen actors must not stack nameplates at the edge.
@@ -1602,6 +1720,10 @@ func _draw() -> void:
             var badge := Rect2(stage_rect.position+Vector2(14,stage_rect.size.y-42),Vector2(390,30))
             draw_rect(badge,Color(0.025,0.055,0.09,0.94))
             draw_string(ThemeDB.fallback_font,badge.position+Vector2(10,21),skill_stage,HORIZONTAL_ALIGNMENT_LEFT,370,17,Color(1,0.89,0.55))
+    elif _biome_world != null:
+        while foreground_index < foreground.size():
+            _draw_biome_static_item(foreground[foreground_index]["data"])
+            foreground_index += 1
     if enable_source_vl_art:
         # Capture the transient receipt labels, then run them through the same
         # deterministic screen-space collision pass as the HUD boxes.
@@ -1700,3 +1822,261 @@ func _draw() -> void:
                 draw_string(ThemeDB.fallback_font,baseline,
                     str(overlay["text"]),HORIZONTAL_ALIGNMENT_CENTER,
                     bounds.size.x-4.0,text_size,overlay["fill"])
+    if _biome_world != null:
+        _draw_biome_hud()
+
+func _capture_biome_spawn_positions(session: MapBattleV2) -> void:
+    _biome_spawn_positions={"disciple":[],"monster":[]}
+    if session==null:
+        return
+    for raw_actor in session.actors.values():
+        var actor:Dictionary=raw_actor
+        var side:=str(actor.get("side",""))
+        if side in ["disciple","monster"]:
+            (_biome_spawn_positions[side] as Array).append(actor.get("position",Vector2.ZERO))
+
+func _begin_biome_intro(encounter_id: String, force: bool=false) -> void:
+    if _biome_world==null:
+        return
+    if not force and encounter_id==_biome_intro_encounter_id:
+        return
+    _biome_intro_encounter_id=encounter_id
+    _biome_intro_elapsed=0.0
+    _biome_intro_factor=0.84
+    _biome_intro_active=true
+    _biome_view_zoom=-1.0
+
+func _biome_chapter_label() -> String:
+    if _biome_realm<=10:
+        return "NHÂN GIỚI"
+    if _biome_realm<=20:
+        return "TIÊN GIỚI"
+    return "THẦN GIỚI"
+
+func _biome_chapter_color() -> Color:
+    if _biome_realm<=10:
+        return Color(0.60,0.79,0.55,1.0)
+    if _biome_realm<=20:
+        return Color(0.52,0.78,0.88,1.0)
+    return Color(0.91,0.73,0.43,1.0)
+
+func _biome_atmosphere_style() -> String:
+    match _biome_realm:
+        2,11,21:
+            return "mist"
+        3,15,26:
+            return "water"
+        4,24,27:
+            return "dust"
+        5,29:
+            return "embers"
+        6,10,19,25:
+            return "ash"
+        7:
+            return "blood"
+        8,13:
+            return "wind"
+        9,12,16,20,22,30:
+            return "lantern"
+        14:
+            return "snow"
+        17:
+            return "storm"
+        18:
+            return "bone"
+        23,28:
+            return "astral"
+    return "wind"
+
+func _biome_atmosphere_color() -> Color:
+    match _biome_atmosphere_style():
+        "mist":
+            return Color(0.70,0.85,0.88,0.20)
+        "water":
+            return Color(0.52,0.82,0.94,0.20)
+        "dust":
+            return Color(0.79,0.72,0.52,0.20)
+        "embers":
+            return Color(1.0,0.38,0.10,0.24)
+        "ash":
+            return Color(0.76,0.77,0.73,0.18)
+        "blood":
+            return Color(0.78,0.24,0.20,0.18)
+        "wind":
+            return Color(0.78,0.87,0.84,0.16)
+        "lantern":
+            return Color(1.0,0.78,0.42,0.20)
+        "snow":
+            return Color(0.80,0.92,1.0,0.26)
+        "storm":
+            return Color(0.58,0.72,1.0,0.20)
+        "bone":
+            return Color(0.83,0.81,0.70,0.18)
+        "astral":
+            return Color(0.70,0.61,1.0,0.20)
+    return Color(0.78,0.87,0.84,0.16)
+
+func _append_biome_foreground_commands(queue: Array[Dictionary]) -> void:
+    if _biome_world==null:
+        return
+    _biome_world._ensure_pve_static_draw_queue()
+    _biome_foreground_count=0
+    var camera:Camera2D=_biome_world.camera
+    var zoom:=camera.zoom.x
+    for entry in _biome_world.pve_static_draw_queue:
+        if str(entry.get("kind",""))!="vegetation":
+            continue
+        var item:Dictionary=entry["data"]
+        var place:Vector2=item["world"]
+        var foot:=stage_rect.get_center()+(place-camera.position)*zoom
+        queue.append({"foot":foot,"kind":"biome_vegetation","data":item})
+        _biome_foreground_count+=1
+    queue.sort_custom(func(a:Dictionary,b:Dictionary)->bool:
+        if not is_equal_approx(float(a["foot"].y),float(b["foot"].y)):
+            return float(a["foot"].y)<float(b["foot"].y)
+        return str(a["data"].get("direct_kind",""))<str(b["data"].get("direct_kind",""))
+    )
+
+func _draw_biome_static_item(item: Dictionary) -> void:
+    if _biome_world==null:
+        return
+    var texture:Texture2D=item.get("texture") as Texture2D
+    if texture==null:
+        return
+    var camera:Camera2D=_biome_world.camera
+    var zoom:=camera.zoom.x
+    var place:Vector2=item["world"]
+    var scaled:=texture.get_size()*float(item.get("scale",1.0))
+    var pivot:Vector2=item.get("direct_anchor",Vector2(0.5,0.94))
+    var screen_place:=stage_rect.get_center()+(place-camera.position)*zoom
+    var screen_scaled:=scaled*zoom
+    var cell:Vector2i=item.get("cell",Vector2i.ZERO)
+    var depth:=clampf(float(cell.x+cell.y)/float(SectIsometricWorldV1.GRID.x+SectIsometricWorldV1.GRID.y),0.0,1.0)
+    var tint:=Color(0.84,0.92,0.96,1.0).lerp(Color(1.0,0.99,0.91,1.0),smoothstep(0.08,0.92,depth))
+    if _biome_world._pve_is_golden():
+        var grade:=Color.from_string(str(_biome_profile.get("grade","ffffff")),Color.WHITE)
+        var art_id:=str(item.get("direct_kind",""))
+        var hero:=false
+        for raw in _biome_profile.get("golden_landmarks",[]):
+            if raw is Array and raw.size()>=3 and str(raw[0])==art_id and Vector2i(int(raw[1]),int(raw[2]))==cell:
+                hero=true
+                break
+        var muted:=Color.WHITE.lerp(grade,0.12 if hero else 0.32)
+        tint=Color(tint.r*muted.r,tint.g*muted.g,tint.b*muted.b,tint.a)
+    var mirror_h:=_biome_world.is_pve_open_field() and _biome_world._pve_uses_premium_cave() and bool(item.get("flip_h",false))
+    if mirror_h:
+        draw_set_transform(screen_place,0.0,Vector2(-1.0,1.0))
+        draw_texture_rect(texture,Rect2(-screen_scaled*pivot,screen_scaled),false,tint)
+        draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+    else:
+        draw_texture_rect(texture,Rect2(screen_place-screen_scaled*pivot,screen_scaled),false,tint)
+
+func _draw_biome_arena_boundary() -> void:
+    if _biome_world==null:
+        return
+    var grid:=_grid_size()
+    var points:=PackedVector2Array([
+        point_on_map(Vector2.ZERO),
+        point_on_map(Vector2(grid.x,0.0)),
+        point_on_map(grid),
+        point_on_map(Vector2(0.0,grid.y))
+    ])
+    draw_colored_polygon(points,Color(0.22,0.43,0.33,0.045))
+    var outline:=points.duplicate()
+    outline.append(points[0])
+    draw_polyline(outline,Color(0.72,0.84,0.63,0.26),1.35,true)
+
+func _draw_biome_atmosphere() -> void:
+    if _biome_world==null or stage_rect.size.x<=0.0 or stage_rect.size.y<=0.0:
+        return
+    var style:=_biome_atmosphere_style()
+    var color:=_biome_atmosphere_color()
+    var count:=18 if style in ["snow","mist","lantern","astral"] else 13
+    var realm_seed:=_biome_realm*104729
+    if style=="mist":
+        for band in range(3):
+            var y:=stage_rect.position.y+stage_rect.size.y*(0.24+float(band)*0.27)+sin(_frame_clock*0.12+float(band))*10.0
+            draw_rect(Rect2(stage_rect.position.x,y,stage_rect.size.x,14.0),Color(color.r,color.g,color.b,0.022))
+    for i in range(count):
+        var seed:=posmod(realm_seed+i*7919+int(i*i*1543),65521)
+        var phase:=fposmod(float(seed)*0.000013+_frame_clock*(0.018+float(seed%7)*0.002),1.0)
+        var cross:=fposmod(float(posmod(seed*17,65521))*0.000017+_frame_clock*(0.006+float(seed%5)*0.001),1.0)
+        var point:=stage_rect.position+Vector2(phase*stage_rect.size.x,cross*stage_rect.size.y)
+        var pulse:=0.55+0.45*sin(_frame_clock*1.7+float(seed)*0.013)
+        var tint:=color
+        tint.a*=0.28+0.52*pulse
+        var radius:=0.8+float(seed%4)*0.30
+        match style:
+            "snow":
+                draw_circle(point,radius+0.5,tint)
+                draw_line(point+Vector2(-1.4,-1.4),point+Vector2(1.4,1.4),tint,0.8)
+            "embers":
+                draw_circle(point,radius,tint)
+                draw_line(point,point+Vector2(-2.0,-4.0),tint,1.0)
+            "wind":
+                draw_line(point,point+Vector2(9.0,2.0),tint,0.9)
+            "mist":
+                draw_circle(point,2.4+radius,tint)
+            "water":
+                draw_circle(point,radius,tint)
+                draw_line(point+Vector2(-2.0,0.0),point+Vector2(2.0,0.0),tint,0.8)
+            "storm":
+                draw_line(point,point+Vector2(2.0,-5.0),tint,1.1)
+            "lantern","astral":
+                draw_circle(point,radius,tint)
+                draw_circle(point,radius+2.0,Color(tint.r,tint.g,tint.b,tint.a*0.22))
+            "blood":
+                draw_circle(point,radius,tint)
+                draw_line(point,point+Vector2(0.0,3.0),tint,0.8)
+            _:
+                draw_circle(point,radius,tint)
+
+func _draw_biome_hud() -> void:
+    if _biome_world==null:
+        return
+    var font:Font=ThemeDB.fallback_font
+    var accent:=_biome_chapter_color()
+    var title_rect:=Rect2(stage_rect.position+Vector2(12.0,12.0),Vector2(236.0,44.0))
+    draw_rect(title_rect,Color(0.018,0.038,0.040,0.88))
+    draw_rect(title_rect,Color(accent.r,accent.g,accent.b,0.78),false,1.0)
+    var title:="%s  %s" % [_biome_map_id,_biome_map_name]
+    draw_string(font,title_rect.position+Vector2(9.0,17.0),title,HORIZONTAL_ALIGNMENT_LEFT,218.0,13,Color(0.96,0.94,0.84,1.0))
+    draw_string(font,title_rect.position+Vector2(9.0,34.0),"%s  ·  CHIẾN TRƯỜNG" % _biome_chapter_label(),HORIZONTAL_ALIGNMENT_LEFT,218.0,10,accent)
+    var panel:=Rect2(stage_rect.end-Vector2(144.0,104.0),Vector2(132.0,92.0))
+    draw_rect(panel,Color(0.014,0.027,0.031,0.86))
+    draw_rect(panel,Color(accent.r,accent.g,accent.b,0.58),false,1.0)
+    draw_string(font,panel.position+Vector2(7.0,13.0),"CHIẾN TRƯỜNG",HORIZONTAL_ALIGNMENT_LEFT,118.0,9,Color(0.88,0.91,0.84,0.96))
+    var inner:=Rect2(panel.position+Vector2(7.0,20.0),panel.size-Vector2(14.0,27.0))
+    draw_rect(inner,Color(0.10,0.16,0.14,0.62))
+    draw_rect(inner,Color(0.65,0.72,0.59,0.32),false,1.0)
+    var grid:=_grid_size()
+    if battle!=null:
+        for actor in battle.actors.values():
+            var logical:Vector2=actor.get("position",Vector2.ZERO)
+            var marker:=inner.position+Vector2(logical.x/grid.x*inner.size.x,logical.y/grid.y*inner.size.y)
+            var side:=str(actor.get("side",""))
+            var marker_color:=Color(0.42,0.86,0.95,0.95) if side=="disciple" else Color(1.0,0.43,0.30,0.95)
+            if float(actor.get("hp",0.0))<=0.0:
+                marker_color.a=0.35
+            draw_circle(marker,2.2,marker_color)
+    for side in ["disciple","monster"]:
+        var spawn_rows:Array=_biome_spawn_positions.get(side,[])
+        for spawn in spawn_rows:
+            var logical:Vector2=spawn
+            var marker:=inner.position+Vector2(logical.x/grid.x*inner.size.x,logical.y/grid.y*inner.size.y)
+            var ring_color:=Color(0.50,0.89,0.96,0.72) if side=="disciple" else Color(1.0,0.62,0.39,0.72)
+            draw_arc(marker,4.0,0.0,TAU,12,ring_color,0.8)
+    var visible_size:=grid/maxf(0.55,spectator_zoom()*_biome_intro_factor)
+    var visible_rect:=Rect2(
+        inner.position+Vector2((_camera_center.x-visible_size.x*0.5)/grid.x*inner.size.x,(_camera_center.y-visible_size.y*0.5)/grid.y*inner.size.y),
+        Vector2(visible_size.x/grid.x*inner.size.x,visible_size.y/grid.y*inner.size.y)
+    )
+    draw_rect(visible_rect,Color(0.98,0.88,0.58,0.72),false,0.8)
+    if _biome_intro_active:
+        var intro_t:=clampf(_biome_intro_elapsed/BIOME_INTRO_SECONDS,0.0,1.0)
+        var alpha:=1.0-smoothstep(0.40,1.0,intro_t)
+        var intro_rect:=Rect2(stage_rect.get_center()+Vector2(-176.0,-72.0),Vector2(352.0,58.0))
+        draw_rect(intro_rect,Color(0.012,0.026,0.030,0.88*alpha))
+        draw_rect(intro_rect,Color(accent.r,accent.g,accent.b,0.82*alpha),false,1.2)
+        draw_string(font,intro_rect.position+Vector2(0.0,24.0),_biome_map_name,HORIZONTAL_ALIGNMENT_CENTER,intro_rect.size.x,18,Color(0.98,0.94,0.82,alpha))
+        draw_string(font,intro_rect.position+Vector2(0.0,43.0),"%s  ·  %s" % [_biome_chapter_label(),_biome_map_id],HORIZONTAL_ALIGNMENT_CENTER,intro_rect.size.x,10,Color(accent.r,accent.g,accent.b,alpha))
