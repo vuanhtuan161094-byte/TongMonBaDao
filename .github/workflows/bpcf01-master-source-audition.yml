@@ -249,35 +249,7 @@ jobs:
           B=https://download.blender.org/release/Blender4.5
           curl -fL --retry 3 "$B/blender-4.5.3.sha256" -o SHA256SUMS
           curl -fL --retry 3 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
-          grep 'blender-4.5.3-linux-x64.tar.xz
-      - name: Author editable proportion and costume mesh blockouts
-        run: |
-          set -euo pipefail
-          D=tools/game-production/character-studio
-          python3 -m py_compile "$D/bpcf01_xianxia_pilot.py"
-          blender --background --factory-startup --python-exit-code 1 --python "$D/bpcf01_xianxia_pilot.py" -- "$RUNNER_TEMP/xcp/bundle" xcp-output 2>&1 | tee xcp-output/blender.log
-          test "$(find xcp-output -name '*.blend' | wc -l)" -eq 3
-          python3 - <<'PY'
-          from PIL import Image
-          from pathlib import Path
-          import json
-          p=Path("xcp-output")
-          r=json.loads((p/"receipt.json").read_text())
-          assert r["status"]=="RENDERED_BLOCKOUT_PENDING_VISUAL"
-          assert len(r["variants"])==3 and not r["master_approved"]
-          for item in r["variants"]:
-              for obj in item["renders"]:
-                  im=Image.open(p/obj["file"])
-                  assert im.mode=="RGBA" and im.getchannel("A").getextrema()[0]==0
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: xcp01-male-pilot-${{ github.sha }}
-          path: xcp-output/
-          retention-days: 14
-          if-no-files-found: warn
- SHA256SUMS | sha256sum -c -
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
           tar -xf blender-4.5.3-linux-x64.tar.xz
           echo "$RUNNER_TEMP/xcp/blender/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
       - name: Author editable proportion and costume mesh blockouts
