@@ -497,3 +497,58 @@ jobs:
           name: character-threejs-probe-${{ github.sha }}
           path: character-probe-output/
           retention-days: 14
+
+  character-lookdev:
+    if: ${{ contains(github.event.head_commit.message, 'character lookdev source review') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio
+            tools/vfx/studio_v2/creature_dragon
+            source_art/character_studio/production
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+      - name: Recover exact costume control and acquire one new public static armor control
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/char-lookdev/models" character-lookdev-output
+          cd "$RUNNER_TEMP/char-lookdev"
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17322309750/zip" -o costume.zip
+          echo '7ff66a6de224348096763929e7ba83b973c5fb927e9953da79dc1f2af7a1fc88  costume.zip' | sha256sum -c -
+          unzip -p costume.zip original.glb > models/male_costume.glb
+          curl -fL --retry 2 --max-time 90 --max-filesize 5000000 https://cdn.mint.gg/owned-artifacts/6dc47673621085838302aec350a8401d9e2c238f334c94df76c897489e10ad7f -o models/ancient_warrior.glb
+          test "$(stat -c %s models/ancient_warrior.glb)" = 2249308
+      - name: Reuse Three.js and Playwright
+        working-directory: tools/vfx/studio_v2/creature_dragon
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Same-camera lookdev and actual existing Studio review
+        working-directory: tools/vfx/studio_v2/creature_dragon
+        run: |
+          set -euo pipefail
+          D="$GITHUB_WORKSPACE/tools/game-production/character-studio"
+          O="$GITHUB_WORKSPACE/character-lookdev-output"
+          cp "$D/bpcf01_threejs_probe.mjs" ./character_probe.mjs
+          cp "$D/bpcf01_threejs_studio_test.mjs" ./character_studio_test.mjs
+          node --check character_probe.mjs
+          node --check character_studio_test.mjs
+          node character_probe.mjs "$RUNNER_TEMP/char-lookdev/models" "$O" lookdev
+          python3 "$D/bpcf01_threejs_pack.py" "$O" "$O/source_review.json"
+          node character_studio_test.mjs "$GITHUB_WORKSPACE/source_art/character_studio/production/Studio_R4.html" "$D/animation_review.js" "$O/source_review.json" "$O"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: character-lookdev-${{ github.sha }}
+          path: character-lookdev-output/
+          retention-days: 14
