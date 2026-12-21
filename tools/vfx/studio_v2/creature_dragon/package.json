@@ -1,0 +1,15 @@
+{
+  "name": "tmb-creature-dragon-vfx",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.49.1",
+    "three": "0.170.0",
+    "vite": "6.0.7"
+  }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TMB Creature VFX — Eastern Dragon</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#080d18; }
+    body {
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(86,72,54,.34) 0%, rgba(25,34,51,.42) 34%, rgba(6,10,20,.98) 78%),
+        linear-gradient(135deg,#111a2a,#050812);
+    }
+    #stage { display:block; width:100vw; height:100vh; }
+    .hud {
+      position:fixed; left:22px; top:20px; z-index:3; width:min(390px,calc(100vw - 44px));
+      padding:16px 18px; border:1px solid rgba(234,194,117,.22); border-radius:14px;
+      background:rgba(7,12,22,.74); backdrop-filter:blur(14px); color:#f4e8ce;
+      box-shadow:0 18px 54px rgba(0,0,0,.24);
+    }
+    .eyebrow { color:#c79b52; font-size:10px; letter-spacing:.22em; text-transform:uppercase; font-weight:700; }
+    h1 { font-size:18px; line-height:1.2; margin:7px 0 5px; font-weight:650; }
+    .sub { color:#aab3c1; font-size:11px; line-height:1.5; }
+    .controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    label { display:block; color:#c5cbd4; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+    select { width:100%; margin-top:6px; padding:9px 10px; border-radius:8px; border:1px solid #3a4658; background:#111b2a; color:#f5e8ce; font-size:12px; }
+    #status { margin-top:12px; color:#c5a56b; font-size:11px; }
+    .capture-mode .hud { display:none; }
+    .capture-mode #stage { width:100vw; height:100vh; }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <section class="hud">
+    <div class="eyebrow">Tông Môn Bá Đạo · VFX Studio V2</div>
+    <h1>Eastern Dragon — Spectral Creature Craft</h1>
+    <div class="sub">Three.js WebGL authoring study · fixed isometric camera · 360° world-space cast vectors</div>
+    <div class="controls">
+      <label>Animation
+        <select id="clip-select">
+          <option value="cinematic">Cinematic blend</option>
+          <option value="Idle">Idle · 4.0s</option>
+          <option value="Walk">Walk · 1.8s</option>
+          <option value="Fly">Fly · 2.4s</option>
+          <option value="Roar">Roar · 2.6s</option>
+          <option value="Attack">Attack · 1.4s</option>
+        </select>
+      </label>
+      <label>Cast vector
+        <select id="direction-select">
+          <option value="45">045° · NE</option>
+          <option value="0">000° · N</option>
+          <option value="90">090° · E</option>
+          <option value="135">135° · SE</option>
+          <option value="180">180° · S</option>
+          <option value="225">225° · SW</option>
+          <option value="270">270° · W</option>
+          <option value="315">315° · NW</option>
+        </select>
+      </label>
+    </div>
+    <div id="status">Loading verified Eastern Dragon source…</div>
+  </section>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

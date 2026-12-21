@@ -1,0 +1,634 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const DURATION = 6.0;
+const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
+const canvas = document.querySelector('#stage');
+const statusEl = document.querySelector('#status');
+const clipSelect = document.querySelector('#clip-select');
+const directionSelect = document.querySelector('#direction-select');
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: true,
+  antialias: true,
+  preserveDrawingBuffer: true,
+  powerPreference: 'high-performance'
+});
+renderer.setPixelRatio(1);
+renderer.setSize(1280, 720, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+scene.background = null;
+
+const camera = new THREE.OrthographicCamera(-8, 8, 4.5, -4.5, 0.1, 120);
+const CAMERA_AZIMUTH = THREE.MathUtils.degToRad(45);
+const CAMERA_ELEVATION = THREE.MathUtils.degToRad(31.3);
+const CAMERA_DISTANCE = 28;
+camera.position.set(
+  Math.sin(CAMERA_AZIMUTH) * Math.cos(CAMERA_ELEVATION) * CAMERA_DISTANCE,
+  Math.sin(CAMERA_ELEVATION) * CAMERA_DISTANCE,
+  Math.cos(CAMERA_AZIMUTH) * Math.cos(CAMERA_ELEVATION) * CAMERA_DISTANCE
+);
+camera.lookAt(0, 0, 0);
+camera.updateMatrixWorld(true);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+pmrem.dispose();
+
+scene.add(new THREE.HemisphereLight(0xffe7c0, 0x121a2a, 1.25));
+
+const keyLight = new THREE.DirectionalLight(0xffd49a, 3.1);
+keyLight.position.set(-7, 11, 8);
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x8ca9c8, 1.35);
+fillLight.position.set(8, 4, -7);
+scene.add(fillLight);
+
+const rimLight = new THREE.PointLight(0xffa63c, 18, 28, 2);
+rimLight.position.set(-4, 5, -5);
+scene.add(rimLight);
+
+const baseTarget = new THREE.WebGLRenderTarget(1280, 720, {
+  format: THREE.RGBAFormat,
+  type: THREE.UnsignedByteType,
+  depthBuffer: true,
+  stencilBuffer: false,
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter
+});
+const emissionTarget = new THREE.WebGLRenderTarget(1280, 720, {
+  format: THREE.RGBAFormat,
+  type: THREE.UnsignedByteType,
+  depthBuffer: true,
+  stencilBuffer: false,
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter
+});
+
+const postScene = new THREE.Scene();
+const postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 2);
+postCamera.position.z = 1;
+const postMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    uBase: { value: baseTarget.texture },
+    uEmission: { value: emissionTarget.texture },
+    uResolution: { value: new THREE.Vector2(1280, 720) },
+    uMode: { value: 0 }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = vec4(position.xy, 0.0, 1.0);
+    }
+  `,
+  fragmentShader: `
+    #include <colorspace_pars_fragment>
+    uniform sampler2D uBase;
+    uniform sampler2D uEmission;
+    uniform vec2 uResolution;
+    uniform float uMode;
+    varying vec2 vUv;
+    void main() {
+      vec2 px = 1.0 / uResolution;
+      vec4 base = texture2D(uBase, vUv);
+      vec4 e0 = texture2D(uEmission, vUv);
+      vec4 e1 = texture2D(uEmission, vUv + vec2(px.x * 1.5, 0.0));
+      vec4 e2 = texture2D(uEmission, vUv - vec2(px.x * 1.5, 0.0));
+      vec4 e3 = texture2D(uEmission, vUv + vec2(0.0, px.y * 1.5));
+      vec4 e4 = texture2D(uEmission, vUv - vec2(0.0, px.y * 1.5));
+      vec4 e5 = texture2D(uEmission, vUv + vec2(px.x * 4.0, px.y * 2.0));
+      vec4 e6 = texture2D(uEmission, vUv - vec2(px.x * 4.0, px.y * 2.0));
+      vec4 e7 = texture2D(uEmission, vUv + vec2(px.x * 8.0, -px.y * 5.0));
+      vec4 e8 = texture2D(uEmission, vUv - vec2(px.x * 8.0, -px.y * 5.0));
+      vec3 bloom = e0.rgb * 0.22
+        + (e1.rgb + e2.rgb + e3.rgb + e4.rgb) * 0.11
+        + (e5.rgb + e6.rgb) * 0.075
+        + (e7.rgb + e8.rgb) * 0.045;
+      float bloomAlpha = max(e0.a, max(max(e1.a,e2.a), max(max(e3.a,e4.a), max(max(e5.a,e6.a), max(e7.a,e8.a)))));
+      if (uMode > 0.5) {
+        gl_FragColor = vec4(e0.rgb, e0.a);
+      } else {
+        vec3 color = base.rgb + bloom * 0.28;
+        color = color / (vec3(1.0) + color * 0.16);
+        float alpha = max(base.a, min(1.0, bloomAlpha * 0.42));
+        gl_FragColor = vec4(color, alpha);
+      }
+      #include <colorspace_fragment>
+    }
+  `,
+  transparent: true,
+  depthWrite: false,
+  toneMapped: false
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMaterial));
+
+const spectralUniforms = [];
+const ribbonSystems = [];
+let particleSystem = null;
+let modelRoot = null;
+let modelScene = null;
+let mixer = null;
+let actions = {};
+let clipsByName = {};
+let boneMap = new Map();
+let chains = {};
+let pathCurve = null;
+let currentDirection = 45;
+let currentClip = 'cinematic';
+let lastSize = '';
+let rendererInfo = {};
+
+function smoothstep(a, b, x) {
+  const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+function setCameraSize(width, height) {
+  const key = width + 'x' + height;
+  if (lastSize === key && renderer.domElement.width === width && renderer.domElement.height === height) return;
+  lastSize = key;
+  renderer.setSize(width, height, false);
+  baseTarget.setSize(width, height);
+  emissionTarget.setSize(width, height);
+  const frustumHeight = width > height ? 10.2 : 12.0;
+  const aspect = width / height;
+  camera.left = -frustumHeight * aspect * 0.5;
+  camera.right = frustumHeight * aspect * 0.5;
+  camera.top = frustumHeight * 0.5;
+  camera.bottom = -frustumHeight * 0.5;
+  camera.updateProjectionMatrix();
+  postMaterial.uniforms.uResolution.value.set(width, height);
+}
+
+function makeSpectralMaterial(source) {
+  const material = source.clone();
+  if (material.color) material.color.multiply(new THREE.Color(1.055, 0.975, 0.86));
+  material.metalness = Math.max(material.metalness || 0, /gold/i.test(material.name) ? 0.78 : 0.14);
+  material.roughness = Math.min(material.roughness == null ? 0.5 : material.roughness, /scales/i.test(material.name) ? 0.42 : 0.62);
+  material.emissive = new THREE.Color(0x351504);
+  material.emissiveIntensity = 0.16;
+  material.envMapIntensity = 1.2;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uSpectralTime = { value: 0 };
+    shader.uniforms.uEmissionPass = { value: 0 };
+    spectralUniforms.push(shader.uniforms);
+
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <common>',
+      '#include <common>\nvarying vec3 vSpectralWorldPos;'
+    );
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <project_vertex>',
+      '#include <project_vertex>\nvec4 spectralWorldPosition = modelMatrix * vec4(transformed, 1.0);\nvSpectralWorldPos = spectralWorldPosition.xyz;'
+    );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <common>',
+      '#include <common>\nuniform float uSpectralTime;\nuniform float uEmissionPass;\nvarying vec3 vSpectralWorldPos;'
+    );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <emissivemap_fragment>',
+      `#include <emissivemap_fragment>
+      float spectralFacing = max(dot(normalize(normal), normalize(vViewPosition)), 0.0);
+      float spectralRim = pow(1.0 - spectralFacing, 2.35);
+      float spectralWave = 0.5 + 0.5 * sin(vSpectralWorldPos.y * 4.2 - uSpectralTime * 2.4 + vSpectralWorldPos.z * 0.72);
+      float spectralFlow = smoothstep(0.78, 0.985, spectralWave);
+      vec3 spectralGold = vec3(1.0, 0.48, 0.13);
+      vec3 spectralPearl = vec3(1.0, 0.84, 0.48);
+      totalEmissiveRadiance += spectralGold * (0.08 + spectralRim * 0.34) + spectralPearl * spectralFlow * 0.13;`
+    );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `float spectralEmissionAlpha = clamp(max(max(totalEmissiveRadiance.r, totalEmissiveRadiance.g), totalEmissiveRadiance.b), 0.0, 1.0);
+      if (uEmissionPass > 0.5) {
+        gl_FragColor = vec4(totalEmissiveRadiance, spectralEmissionAlpha);
+      } else {
+        #include <opaque_fragment>
+      }`
+    );
+  };
+  material.customProgramCacheKey = () => 'tmb-creature-spectral-pbr-r1';
+  material.needsUpdate = true;
+  return material;
+}
+
+function createRibbon(name, boneNames, width, color, opacity, additive) {
+  const segments = 44;
+  const vertexCount = (segments + 1) * 2;
+  const positions = new Float32Array(vertexCount * 3);
+  const alphas = new Float32Array(vertexCount);
+  const uvs = new Float32Array(vertexCount * 2);
+  const indices = [];
+  for (let i = 0; i <= segments; i++) {
+    const u = i / segments;
+    const k = i * 2;
+    uvs[k * 2] = u; uvs[k * 2 + 1] = 0;
+    uvs[(k + 1) * 2] = u; uvs[(k + 1) * 2 + 1] = 1;
+    alphas[k] = 0; alphas[k + 1] = 0;
+    if (i < segments) {
+      const a = k, b = k + 1, c = k + 2, d = k + 3;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute('aAlpha', new THREE.BufferAttribute(alphas, 1).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uEmissionPass: { value: 0 },
+      uColor: { value: new THREE.Color(color) },
+      uOpacity: { value: opacity }
+    },
+    vertexShader: `
+      attribute float aAlpha;
+      varying vec2 vUv;
+      varying float vAlpha;
+      void main() {
+        vUv = uv;
+        vAlpha = aAlpha;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uEmissionPass;
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      varying vec2 vUv;
+      varying float vAlpha;
+      void main() {
+        float edge = pow(max(0.0, 1.0 - abs(vUv.y * 2.0 - 1.0)), 1.25);
+        float flow = 0.82 + 0.18 * sin(vUv.x * 25.0 - uTime * 6.2);
+        float alpha = clamp(vAlpha * edge * flow * uOpacity, 0.0, 0.92);
+        vec3 color = uColor * (0.9 + 0.1 * sin(vUv.x * 13.0 - uTime * 2.6));
+        if (uEmissionPass > 0.5) gl_FragColor = vec4(color * 1.55, alpha);
+        else gl_FragColor = vec4(color, alpha);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+    toneMapped: false
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = name;
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  const system = { name, boneNames, width, segments, geometry, material, mesh };
+  ribbonSystems.push(system);
+  return system;
+}
+
+function updateRibbon(system, time, envelope) {
+  const bones = system.boneNames.map((name) => boneMap.get(name)).filter(Boolean);
+  if (bones.length < 2) return;
+  const points = bones.map((bone) => bone.getWorldPosition(new THREE.Vector3()));
+  const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5);
+  curve.updateArcLengths();
+  const positions = system.geometry.attributes.position.array;
+  const alphas = system.geometry.attributes.aAlpha.array;
+  for (let i = 0; i <= system.segments; i++) {
+    const u = i / system.segments;
+    const p = curve.getPointAt(u);
+    const tangent = curve.getTangentAt(u).normalize();
+    const view = camera.position.clone().sub(p).normalize();
+    const side = tangent.clone().cross(view).normalize();
+    if (side.lengthSq() < 0.0001) side.set(1, 0, 0);
+    p.addScaledVector(view, 0.14);
+    const taper = Math.pow(Math.max(0.001, Math.sin(Math.PI * u)), 0.72);
+    const pulse = 0.9 + 0.1 * Math.sin(time * 2.4 + u * 15.0);
+    const halfWidth = system.width * (0.08 + 0.92 * taper) * pulse;
+    const left = p.clone().addScaledVector(side, halfWidth);
+    const right = p.clone().addScaledVector(side, -halfWidth);
+    const k = i * 2;
+    positions[k * 3] = left.x; positions[k * 3 + 1] = left.y; positions[k * 3 + 2] = left.z;
+    positions[(k + 1) * 3] = right.x; positions[(k + 1) * 3 + 1] = right.y; positions[(k + 1) * 3 + 2] = right.z;
+    const alpha = taper * (0.42 + 0.58 * envelope);
+    alphas[k] = alpha; alphas[k + 1] = alpha;
+  }
+  system.geometry.attributes.position.needsUpdate = true;
+  system.geometry.attributes.aAlpha.needsUpdate = true;
+  system.geometry.computeBoundingSphere();
+  system.material.uniforms.uTime.value = time;
+}
+
+function createParticles() {
+  const count = 112;
+  const positions = new Float32Array(count * 3);
+  const sizes = new Float32Array(count);
+  const alphas = new Float32Array(count);
+  const colors = new Float32Array(count * 3);
+  const seeds = [];
+  const anchors = [];
+  const palette = [new THREE.Color(0xffe7a2), new THREE.Color(0xffb84e), new THREE.Color(0xfff7d6)];
+  for (let i = 0; i < count; i++) {
+    const seed = (i * 0.61803398875) % 1;
+    seeds.push(seed);
+    anchors.push(i % (chains.spine.length + chains.neck.length + chains.tail.length));
+    const c = palette[i % palette.length];
+    colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+    sizes[i] = 2.6 + (i % 5) * 0.9;
+    alphas[i] = 0;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+  geometry.setAttribute('aAlpha', new THREE.BufferAttribute(alphas, 1).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+  const material = new THREE.ShaderMaterial({
+    uniforms: { uEmissionPass: { value: 0 } },
+    vertexShader: `
+      attribute float aSize;
+      attribute float aAlpha;
+      attribute vec3 aColor;
+      varying float vAlpha;
+      varying vec3 vColor;
+      void main() {
+        vAlpha = aAlpha;
+        vColor = aColor;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = aSize;
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uEmissionPass;
+      varying float vAlpha;
+      varying vec3 vColor;
+      void main() {
+        vec2 p = (gl_PointCoord - 0.5) * 2.0;
+        float d = dot(p, p);
+        float glow = exp(-d * 4.8);
+        float alpha = glow * vAlpha;
+        if (uEmissionPass > 0.5) gl_FragColor = vec4(vColor * 1.65, alpha);
+        else gl_FragColor = vec4(vColor * 0.82, alpha * 0.72);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    blending: THREE.AdditiveBlending,
+    toneMapped: false
+  });
+  const points = new THREE.Points(geometry, material);
+  points.frustumCulled = false;
+  scene.add(points);
+  particleSystem = { geometry, material, points, seeds, anchors };
+}
+
+function updateParticles(time, direction, envelope) {
+  if (!particleSystem) return;
+  const allBones = [...chains.spine, ...chains.neck, ...chains.tail];
+  const positions = particleSystem.geometry.attributes.position.array;
+  const alphas = particleSystem.geometry.attributes.aAlpha.array;
+  const dir = direction.clone().normalize();
+  const lateral = new THREE.Vector3(dir.z, 0, -dir.x);
+  const cameraOffset = camera.position.clone().normalize().multiplyScalar(0.16);
+  for (let i = 0; i < particleSystem.seeds.length; i++) {
+    const bone = allBones[particleSystem.anchors[i]];
+    const base = bone.getWorldPosition(new THREE.Vector3()).add(cameraOffset);
+    const seed = particleSystem.seeds[i];
+    const age = (time * 0.92 + seed * 0.97) % 1;
+    const drift = age * (1.15 + (i % 4) * 0.16);
+    const side = Math.sin(seed * 31.0 + time * 2.8) * (0.08 + age * 0.18);
+    const lift = age * (0.12 + (i % 3) * 0.05);
+    const p = base.clone().addScaledVector(dir, -drift).addScaledVector(lateral, side);
+    p.y += lift + Math.sin(seed * 17.0 + time * 3.2) * 0.06;
+    const k = i * 3;
+    positions[k] = p.x; positions[k + 1] = p.y; positions[k + 2] = p.z;
+    alphas[i] = Math.pow(1 - age, 1.75) * (0.3 + 0.7 * envelope);
+  }
+  particleSystem.geometry.attributes.position.needsUpdate = true;
+  particleSystem.geometry.attributes.aAlpha.needsUpdate = true;
+}
+
+function makePath(angleDegrees) {
+  const a = THREE.MathUtils.degToRad(angleDegrees);
+  const direction = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)).normalize();
+  const lateral = new THREE.Vector3(direction.z, 0, -direction.x);
+  const points = [
+    direction.clone().multiplyScalar(-1.25).addScaledVector(lateral, -0.38).add(new THREE.Vector3(0, -0.12, 0)),
+    direction.clone().multiplyScalar(-0.58).addScaledVector(lateral, 0.54).add(new THREE.Vector3(0, 0.46, 0)),
+    direction.clone().multiplyScalar(0.54).addScaledVector(lateral, 0.18).add(new THREE.Vector3(0, 0.24, 0)),
+    direction.clone().multiplyScalar(1.24).addScaledVector(lateral, -0.28).add(new THREE.Vector3(0, 0.42, 0))
+  ];
+  return { curve: new THREE.CatmullRomCurve3(points, false, 'centripetal', 0.5), direction, lateral };
+}
+
+function animationWeights(time) {
+  if (currentClip !== 'cinematic') {
+    const result = { Idle: 0, Walk: 0, Fly: 0, Roar: 0, Attack: 0 };
+    result[currentClip] = 1;
+    return result;
+  }
+  const w = { Idle: 0, Walk: 0, Fly: 0, Roar: 0, Attack: 0 };
+  const blend = (from, to, x) => {
+    w[from] = 1 - x;
+    w[to] = x;
+  };
+  if (time < 0.35) w.Idle = 1;
+  else if (time < 0.75) blend('Idle', 'Roar', smoothstep(0.35, 0.75, time));
+  else if (time < 1.28) w.Roar = 1;
+  else if (time < 1.72) blend('Roar', 'Fly', smoothstep(1.28, 1.72, time));
+  else if (time < 3.15) w.Fly = 1;
+  else if (time < 3.55) blend('Fly', 'Attack', smoothstep(3.15, 3.55, time));
+  else if (time < 4.58) w.Attack = 1;
+  else if (time < 4.98) blend('Attack', 'Roar', smoothstep(4.58, 4.98, time));
+  else if (time < 5.55) w.Roar = 1;
+  else blend('Roar', 'Idle', smoothstep(5.55, 6.0, time));
+  return w;
+}
+
+function updateAnimation(time) {
+  if (!mixer) return;
+  const weights = animationWeights(time);
+  for (const [name, action] of Object.entries(actions)) {
+    const clip = clipsByName[name];
+    const duration = clip ? clip.duration : 1;
+    let localTime = time;
+    if (currentClip === 'cinematic') {
+      if (name === 'Fly') localTime = Math.max(0, time - 1.48);
+      else if (name === 'Attack') localTime = Math.max(0, time - 3.28);
+      else if (name === 'Roar') localTime = time < 1.5 ? Math.max(0, time - 0.35) : Math.max(0, time - 4.65);
+    }
+    action.time = duration > 0 ? localTime % duration : 0;
+    action.setEffectiveWeight(weights[name] || 0);
+    action.enabled = true;
+  }
+  mixer.update(0);
+}
+
+function setPass(value) {
+  for (const uniforms of spectralUniforms) {
+    if (uniforms.uEmissionPass) uniforms.uEmissionPass.value = value;
+  }
+  for (const system of ribbonSystems) system.material.uniforms.uEmissionPass.value = value;
+  if (particleSystem) particleSystem.material.uniforms.uEmissionPass.value = value;
+}
+
+function renderAt(time, angleDegrees, width, height, mode) {
+  if (!modelRoot || !pathCurve) return;
+  setCameraSize(width, height);
+  currentDirection = angleDegrees;
+  const path = makePath(angleDegrees);
+  pathCurve = path.curve;
+  updateAnimation(time);
+  const progress = smoothstep(0.025, 0.975, THREE.MathUtils.clamp(time / DURATION, 0, 1));
+  const position = pathCurve.getPointAt(progress);
+  const tangent = pathCurve.getTangentAt(progress).normalize();
+  modelRoot.position.copy(position);
+  modelRoot.position.y += Math.sin(time * 1.9) * 0.11;
+  modelRoot.rotation.set(
+    Math.sin(time * 0.7) * 0.018,
+    Math.atan2(tangent.x, tangent.z),
+    Math.sin(time * 1.1) * 0.045
+  );
+  modelRoot.updateMatrixWorld(true);
+  scene.updateMatrixWorld(true);
+  const envelope = 0.32 + 0.68 * (smoothstep(0.15, 1.2, time) * (1 - smoothstep(5.45, 6.0, time)));
+  for (const system of ribbonSystems) updateRibbon(system, time, envelope);
+  updateParticles(time, tangent, envelope);
+
+  for (const uniforms of spectralUniforms) {
+    if (uniforms.uSpectralTime) uniforms.uSpectralTime.value = time;
+  }
+
+  setPass(0);
+  renderer.setRenderTarget(baseTarget);
+  renderer.clear(true, true, true);
+  renderer.render(scene, camera);
+
+  setPass(1);
+  renderer.setRenderTarget(emissionTarget);
+  renderer.clear(true, true, true);
+  renderer.render(scene, camera);
+  setPass(0);
+
+  renderer.setRenderTarget(null);
+  postMaterial.uniforms.uMode.value = mode === 'emission' ? 1 : 0;
+  renderer.clear(true, true, true);
+  renderer.render(postScene, postCamera);
+}
+
+window.__renderAt = (time, angle, width, height, mode = 'rgba') => {
+  renderAt(time, angle, width, height, mode);
+  return true;
+};
+
+function showError(error) {
+  console.error(error);
+  if (statusEl) statusEl.textContent = 'Load/render error: ' + (error && error.message ? error.message : String(error));
+}
+
+async function loadDragon() {
+  const loader = new GLTFLoader();
+  const gltf = await new Promise((resolve, reject) => {
+    loader.load('/source/eastern-dragon.glb', resolve, undefined, reject);
+  });
+  modelScene = gltf.scene;
+  const bounds = new THREE.Box3().setFromObject(modelScene);
+  const center = bounds.getCenter(new THREE.Vector3());
+  modelScene.position.sub(center);
+  modelRoot = new THREE.Group();
+  modelRoot.name = 'TMB Eastern Dragon — direction root';
+  modelRoot.add(modelScene);
+  scene.add(modelRoot);
+
+  modelScene.traverse((object) => {
+    if (object.isBone) boneMap.set(object.name, object);
+    if (object.isMesh) {
+      object.frustumCulled = false;
+      if (Array.isArray(object.material)) object.material = object.material.map(makeSpectralMaterial);
+      else object.material = makeSpectralMaterial(object.material);
+    }
+  });
+
+  const requiredChains = {
+    spine: ['Spine1', 'Spine2', 'Spine3', 'Spine4', 'Spine5'],
+    neck: ['Neck1', 'Neck2', 'Neck3', 'Neck4'],
+    tail: ['Tail1', 'Tail2', 'Tail3', 'Tail4', 'Tail5', 'Tail6', 'Tail7']
+  };
+  chains = {};
+  for (const [key, names] of Object.entries(requiredChains)) {
+    chains[key] = names.map((name) => boneMap.get(name)).filter(Boolean);
+    if (chains[key].length !== names.length) throw new Error('Missing required ' + key + ' bone chain: ' + names.join(', '));
+  }
+
+  mixer = new THREE.AnimationMixer(modelScene);
+  clipsByName = Object.fromEntries(gltf.animations.map((clip) => [clip.name, clip]));
+  for (const clip of gltf.animations) {
+    const action = mixer.clipAction(clip);
+    action.setLoop(THREE.LoopRepeat, Infinity);
+    action.play();
+    actions[clip.name] = action;
+  }
+  for (const required of ['Idle', 'Walk', 'Fly', 'Roar', 'Attack']) {
+    if (!clipsByName[required]) throw new Error('Missing source animation clip: ' + required);
+  }
+
+  createRibbon('Spine body flow', requiredChains.spine, 0.205, 0xc77a22, 0.62, false);
+  createRibbon('Spine pearl core', requiredChains.spine, 0.048, 0xffedb4, 0.92, true);
+  createRibbon('Neck body flow', requiredChains.neck, 0.142, 0xd38a31, 0.58, false);
+  createRibbon('Neck pearl core', requiredChains.neck, 0.036, 0xfff3d0, 0.9, true);
+  createRibbon('Tail body wake', requiredChains.tail, 0.182, 0xb96c20, 0.55, false);
+  createRibbon('Tail pearl wake', requiredChains.tail, 0.043, 0xffe4a0, 0.88, true);
+  createParticles();
+
+  pathCurve = makePath(currentDirection).curve;
+  modelRoot.updateMatrixWorld(true);
+  scene.updateMatrixWorld(true);
+  setCameraSize(1280, 720);
+  renderAt(0.08, currentDirection, 1280, 720, 'rgba');
+
+  const gl = renderer.getContext();
+  const debug = gl.getExtension('WEBGL_debug_renderer_info');
+  rendererInfo = {
+    webgl2: renderer.capabilities.isWebGL2,
+    renderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+    vendor: debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR)
+  };
+  window.__DRAGON_INFO__ = {
+    model: 'Eastern Dragon',
+    meshCount: 1,
+    materialSlots: 8,
+    embeddedImages: 9,
+    bones: boneMap.size,
+    boneChains: { spine: requiredChains.spine, neck: requiredChains.neck, tail: requiredChains.tail },
+    clips: gltf.animations.map((clip) => ({ name: clip.name, duration: Number(clip.duration.toFixed(3)), tracks: clip.tracks.length })),
+    renderer: rendererInfo,
+    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, fixed: true },
+    directions: [0, 45, 90, 135, 180, 225, 270, 315],
+    ribbons: ribbonSystems.map((r) => r.name)
+  };
+  window.__DRAGON_READY__ = true;
+  if (statusEl) statusEl.textContent = 'Ready · ' + boneMap.size + ' bones · five source clips · WebGL' + (rendererInfo.webgl2 ? '2' : '1');
+}
+
+if (clipSelect) clipSelect.addEventListener('change', () => { currentClip = clipSelect.value; });
+if (directionSelect) directionSelect.addEventListener('change', () => { currentDirection = Number(directionSelect.value); });
+
+if (CAPTURE_MODE) document.body.classList.add('capture-mode');
+
+loadDragon().then(() => {
+  if (!CAPTURE_MODE) {
+    const start = performance.now();
+    const tick = () => {
+      const time = ((performance.now() - start) / 1000) % DURATION;
+      renderAt(time, currentDirection, Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), 'rgba');
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}).catch(showError);

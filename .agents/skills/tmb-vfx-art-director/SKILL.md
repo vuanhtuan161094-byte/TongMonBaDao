@@ -13,6 +13,30 @@ This is the mandatory entry point for all TMB visual effect production, not just
 
 **Execution rule:** If the owner requests production, perform the earliest missing production step and render actual evidence in this turn. Do not replace work with a plan, repeat research, ask approval for already authorized steps, or bury production in QA. A beautiful isolated module can be a legitimate intermediate deliverable; not a claim the whole skill is finished. If blocked, identify the actual missing capability/source. For each handoff state what source was opened, what module was actually made, moving evidence + editable source, and what remains. No fake native/Web. Preserve current owner scope, all gameplay/Save/CI/main restrictions and accepted sources.
 
+## OWNER 2026-12-21 — CREATURE VFX SOURCE-TO-2D METHOD (Eastern Dragon pilot)
+
+This is an explicitly owner-authorized **isolated offline 3D authoring exception** inside the existing VFX Studio V2. It does not reverse TMB's 2D game direction, authorize a 3D game runtime, or authorize bulk 3D characters/weapons. The game still receives authored 2D RGBA animation and separate emission data. Do not transfer the source skeleton/rig into the game actor.
+
+### Immutable source and provenance
+- Source: **Eastern Dragon** by **vinish.dev**, https://vinish.dev/free-3d-models/dragons, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- Exact source GLB SHA-256: `53eac75ba764ec6d8e61db9f98cb6d7220f7f580de69973ebc2b9f684584ea5b`. Fail closed on mismatch; preserve the original GLB and its embedded PBR/normal textures.
+- Verified source structure: 8 material slots, 9 embedded images, 37 joints and five clips: Idle, Walk, Fly, Roar, Attack. The source contains real authored skeletal motion; do not claim the rig or animation was newly created.
+
+### Required craft sequence
+1. **Source intake:** exact GLB hash, credit/license, material/image inventory, skeleton and all clip durations. Never replace a failed import with an unverified model.
+2. **Animation:** Three.js 0.170.0 `GLTFLoader` + `AnimationMixer`; inspect the five original clips, retain their motion, and add only a separate world-space trajectory. The model's local +Z heading follows a Catmull–Rom cast spline.
+3. **Spectral material:** clone the original PBR materials. Preserve base-color maps, normal maps, alpha, source roughness and metalness. Add a restrained shader layer for gold flow and view-dependent rim emission; never flatten the dragon into one emissive color.
+4. **Bone-driven motion:** sample world transforms from Spine1–5, Neck1–4 and Tail1–7. Build independently keyed body/core ribbons along those animated chains; use particles as secondary wake, not primary art.
+5. **Cinematic composition:** fixed orthographic isometric camera at 45° azimuth / 31.3° elevation. Change the world-space cast vector through eight headings (0°–315°); **never rotate the camera** to fake direction coverage. Keep head, body, tail and wake readable.
+6. **Selective light:** render the base and emission passes separately. Apply a restrained multi-radius bloom only from the emission pass. Preserve transparent alpha and export emission masks independently; no full-frame glow bake.
+7. **Delivery:** actual 1280×720 H.264 review at 30 FPS; 512×512 RGBA and emission PNG sequences, eight directions, 12 FPS / 72 frames per direction for this pilot; editable Three.js source, exact model, attribution, SHA manifest and contact sheets.
+
+### Transfer and acceptance
+- Three.js footage/PNG is offline authoring evidence only. It is not Godot-native, Web game, PvE, combat, or owner visual acceptance.
+- Before any game use, inspect source at native 1× scale, alpha edges, emission interpretation, directional mapping, frame cadence, actor/terrain occlusion, memory and Web performance in the existing Godot 4.7.2 GL Compatibility route. Keep Art-First V4 G3/G3.5 and owner visual gates; preserve VFX/PvE HOLD.
+- Blender is not the substitute renderer for this pilot. CI 50716983222 failed because the old Blender Python environment lacked NumPy; that failure is not relevant to the Three.js authoring route and must not trigger another Blender audition.
+- Continue using the existing Studio V2, Harness and scoped workflow. No new Studio, no game-engine replacement, no gameplay/Save changes, no Codex, no main merge. Reuse the method only where it genuinely improves 2D creature VFX.
+
 **Current resume:** E01 Nhân standalone Kim slash module first, then charge, frozen C15 contact, residue and complete choreography. E01 Demo 01/R2 rejected, R3 unaccepted. No new whole-skill revision until missing foundational components are authored. Tiên → Thần → F01 only after acceptance; F10 paused.
 
 Older rules below remain applicable except where explicitly superseded by this later owner production workflow.

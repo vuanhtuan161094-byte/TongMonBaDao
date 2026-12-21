@@ -40,3 +40,13 @@ Evidence reviewed: existing sword Factory native contact sheet godot/labs/combat
 
 ## Owner-endorsed projectile material / camera contract (07 Dec)
 [2D material and projection standard](MATERIAL_AND_PROJECTION_STANDARD.md). Preserve the exact offline review ZIPs; no runtime acceptance or skill binding. Ground-plane 25:13 projection and real receipt path are authoritative; distinguish path from internal energy motion.
+
+
+## Owner-authorized Creature VFX source-to-2D pilot (2026-12-21)
+
+The 2026-12-07 2D-game restriction remains in force for the game runtime and all ordinary character/weapon production. The owner has separately authorized one isolated **Three.js offline Creature VFX** experiment in this existing Studio. It uses the pinned Eastern Dragon GLB as an animation/material source and transfers only 2D RGBA frames plus separate emission masks to Godot. This is not a 3D game runtime or a general reopening of 3D production.
+
+- Implementation and reproducible capture: [creature_dragon/README.md](creature_dragon/README.md).
+- Three.js 0.170.0, fixed isometric camera, source AnimationMixer, bone-driven spine/neck/tail ribbons, particle wake, separate emission pass and eight fixed-camera world headings.
+- Exact source hash and CC BY 4.0 attribution are mandatory. The previous Blender/NumPy failure is not the renderer for this experiment; do not replace Three.js with another Blender audition.
+- Native Godot/Web and owner art gates remain separate. No gameplay, Save, VFX/PvE HOLD or engine changes.
