@@ -212,6 +212,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Persist verified Realm30 geometry and finite arena mapping [skip ci]'
+          # Only this isolated runner: discard unstaged tracked import/capture
+          # side effects AFTER committing the allowlisted verified data.
+          # Never stage generated .import changes or other unrelated files.
+          git restore --worktree -- .
+          git diff --exit-code
           # Concurrent work in unrelated areas is allowed. Rebase only the
           # generated data commit, after exact ancestry and scoped-input checks.
           # No force push, no overwrite, no rebasing user commits.

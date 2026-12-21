@@ -83,7 +83,10 @@ func _approved_view() -> Transform2D:
 func _actor_draw_zoom() -> float:
     # Never enlarge a sprite beyond the source-pixel envelope just because
     # the viewport is smaller than the approved plate. No source resampling.
-    return minf(0.65,0.65*_approved_view().x.x) if _uses_approved_finite() else spectator_zoom()
+    # Restore the normal native sprite size at the full 1280x720 plate.
+    # The previous 0.65 cap made fighters unreadable. Keep <=1.0 source
+    # scaling (within the existing conservative body-envelope budget).
+    return minf(1.0,_approved_view().x.x) if _uses_approved_finite() else spectator_zoom()
 
 func set_biome_region(route_id: String) -> void:
     if route_id==_biome_route_id:
@@ -223,6 +226,15 @@ func biome_draw_receipt() -> Dictionary:
         receipt["scene_framing"]="approved_full_plate_default"
         receipt["foreground_items"]=0
         receipt["source_geometry_sha256"]=_approved_finite.row.get("source_geometry_sha256","")
+        receipt["actor_native_draw_scale"]=_actor_draw_zoom()
+        var missing_species: Array[String]=[]
+        for actor in battle.actors.values():
+            if str(actor.get("side",""))!="monster":
+                continue
+            var species_id:=str(actor.get("species_id",""))
+            if not _monster_animation_atlas.has_species(species_id) and species_id not in ["thanh_lang","hac_lang","hac_lang_vuong"] and not missing_species.has(species_id):
+                missing_species.append(species_id)
+        receipt["missing_exact_monster_atlas_species"]=missing_species
         receipt["arena_binding"]=_approved_finite.row.get("arena",{}).duplicate(true)
         receipt["arena_binding"].erase("projected_vertices")
         receipt["collision_policy"]="existing finite rectangle, conservative source clearance; no new simulation rules"
