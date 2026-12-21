@@ -4,6 +4,8 @@
 
 **Status:** 29/29 family được rà soát không gian, vai trò E/F/P, timing, AI fallback và tương tác. Đây là hợp đồng thiết kế/đề xuất, không phải phê duyệt hệ số, code gameplay, native hit-mask, balance, Save hay art P2–P6. Các quyền owner-selected cũ được giữ; trường mới được đánh dấu OPEN/PROPOSAL/HISTORICAL.
 
+**OWNER OVERRIDE — 2026-12-21 ICT:** Legacy fixed six-build role taxonomy from 12/12 (including Hộ Kiếm and party-protection role ownership) is SUPERSEDED and must not be used as current design, loadout, UI label or AI role. The 19/12 SSC02 owner rejection of P18 allied protection is binding; SMD01/SDC01 provide the current 29-family creative/spatial review baseline, with each card's actual selected versus proposed rights distinguished. One unified Sword school; six autonomous disciples are test actors, not six classes or required team roles. Loadouts are temporary mechanism-based review fixtures, not a selected taxonomy or approved learning/slot rules. Keep valid self-protection, evade, counter and lethal reserve mechanics; do not infer a tank/ward/healer or delete approved individual cards. Preserve historical exact owner decisions that are not explicitly superseded; resolve conflicts from precise owner selections, not stale names or status labels. No new gameplay, coefficients, VFX, Save, economy, other school or main permission.
+
 ## 1. Kết luận thiết kế quan trọng
 
 1. **E/F/P là ba loại quyền khác nhau.** E là cadence đánh thường; F là hành động AI chủ động, commit/chiếm lượt/CD riêng; P chỉ phát sinh từ sự kiện thực hoặc biến đổi E, không tự tạo một lượt F. P12 là P biến đổi profile E, không phải active thứ hai.
@@ -418,7 +420,7 @@ P phải khai báo: producer event, owner/source/target generation, typed eligib
 
 ## 7. Research basis / source evidence
 
-- SMD01 29 cards and Final Creative Acceptance; SWORD_SIX_BUILD_RANGE_AND_ROLE_CONTRACT, section 5 role/range register; SWORD_SKILL_REVIEW_STANDARD_FORM, 12 sections/18 checks; F08 R2 exact card; SSC08 and R19 index.
+- SMD01 29 cards and Final Creative Acceptance; retired 12/12 role/range register (historical provenance only; not current build authority); SWORD_SKILL_REVIEW_STANDARD_FORM, 12 sections/18 checks; F08 R2 exact card; SSC08 and R19 index.
 - Targeted reference concepts inherited from R19: K178 (real flying-sword stock/position), K165 (legal target geometry), K130 (echo/convergence), K135 (paid successive beats), K64 (non-recursive tag/receipt), K117 (weapon/path reference). No claim that all 390 references were re-opened or that new footage was researched in this closure.
 - Native source lines above inspected for range selection and F08 candidate; no source code modified.
 
