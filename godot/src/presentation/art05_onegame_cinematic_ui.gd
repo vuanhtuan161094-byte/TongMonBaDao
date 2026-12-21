@@ -178,6 +178,20 @@ func _facility_painted_hero(stage: Control) -> void:
     if native == null or asset_key.is_empty():
         return
     var painted := IMPERIAL_UI02.texture("facilities/"+asset_key)
+    var profession_scene := ""
+    if selected_building == SectMapPresentation.DEST_SPIRIT_FIELD:
+        profession_scene = "field_scene"
+    elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
+        profession_scene = "alchemy_scene"
+    elif selected_building == SectMapPresentation.DEST_FORGE:
+        profession_scene = "forge_scene"
+    var scene_path := "res://art/uiux/premium/"+profession_scene+".webp"
+    var using_scene := false
+    if not profession_scene.is_empty() and ResourceLoader.exists(scene_path):
+        var scene := load(scene_path) as Texture2D
+        if scene != null:
+            painted = scene
+            using_scene = true
     if painted == null:
         return
     var picture := stage.get_node_or_null("ImperialFacilityPaintedHero") as TextureRect
@@ -279,6 +293,32 @@ func _facility_painted_hero(stage: Control) -> void:
         v9_hero.show()
     elif v9_hero!=null:
         v9_hero.hide()
+    var illustration := stage.get_node_or_null("ProfessionSceneCaption") as Label
+    if using_scene and v9_texture==null:
+        # Scene masters are illustrations, not native workers/floor sockets.
+        picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+        picture.offset_left = 8
+        picture.offset_right = -8
+        picture.offset_top = 8
+        picture.offset_bottom = -29
+        if illustration == null:
+            illustration = Label.new()
+            illustration.name = "ProfessionSceneCaption"
+            illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            illustration.add_theme_font_size_override("font_size",12)
+            illustration.add_theme_color_override("font_color",ART05_WHITE)
+            stage.add_child(illustration)
+        illustration.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+        illustration.offset_left = 12
+        illustration.offset_right = -12
+        illustration.offset_top = -27
+        illustration.offset_bottom = -4
+        illustration.text = "Cảnh minh họa · hoạt động thật xem bên phải"
+        illustration.show()
+    else:
+        picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        if illustration != null:
+            illustration.hide()
     # Reuse node instances; do not obscure or disable live FX.
     stage.move_child(picture,0)
     stage.move_child(inset,1)
@@ -766,7 +806,7 @@ func _facility_apply_tab() -> void:
     var dashboard := _facility_dashboard_enabled()
     var ir02_burst := building_operation_panel.get_node_or_null("IR02ReceiptBurst") as Control
     if ir02_burst != null:
-        var ir02_site := _facility_dashboard_site() if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE] else null
+        var ir02_site := _facility_dashboard_site() if selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_ALCHEMY_HALL] else null
         ir02_burst.visible = overview and ir02_site != null and str(ir02_burst.get_meta("site_id","")) == str(ir02_site.id) and not _production_receipt_for_site(str(ir02_site.id)).is_empty()
     building_operation_body.visible = overview and not dashboard
     var overview_dashboard := building_operation_panel.get_node_or_null("FacilityDashboard") as Control
@@ -829,7 +869,7 @@ func _facility_apply_tab() -> void:
 
 func _ir02_sync_receipt_notice(overview: bool) -> void:
     var notice := building_operation_panel.get_node_or_null("IR02ReceiptNotice") as Label
-    var site := _facility_dashboard_site() if overview and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE] else null
+    var site := _facility_dashboard_site() if overview and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_ALCHEMY_HALL] else null
     var event := _production_receipt_for_site(str(site.id)) if site != null else {}
     if event.is_empty():
         if notice != null:
@@ -849,7 +889,7 @@ func _ir02_sync_receipt_notice(overview: bool) -> void:
         building_operation_panel.add_child(notice)
     notice.add_theme_font_size_override("font_size",16)
     notice.add_theme_color_override("font_color",Color("e9cd8c"))
-    notice.text = str(event.get("detail",event.get("text",""))) if selected_building == SectMapPresentation.DEST_FORGE else ("+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0)))
+    notice.text = str(event.get("detail",event.get("text",""))) if selected_building in [SectMapPresentation.DEST_FORGE,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_ALCHEMY_HALL] else ("+%d đv V3 đã nhập kho" % int(event["exact_amount"]) if int(event.get("unit_schema",0)) == 3 else "+%d lô đã nhập kho" % int(event.get("amount",0)))
     notice.tooltip_text = notice.text
     if selected_building == SectMapPresentation.DEST_FORGE:
         notice.text = notice.text.replace(" · đã nhập kho (đơn vị V3)"," · vào Kho")
@@ -1231,6 +1271,17 @@ func _facility04_picture(parent: Node, texture: Texture2D, extent: Vector2) -> T
 func _production_raster_texture(id: StringName) -> Texture2D:
     var painted: Texture2D = IMPERIAL_UI02.item(id)
     if painted == null:
+        var medicine := MedicineCatalogueV2.definition(id)
+        var family := StringName(medicine.get("pill_family",""))
+        if family == MedicineCatalogueV2.FAMILY_HEAL:
+            painted = IMPERIAL_UI02.texture("resources/jade_pills")
+        elif family == MedicineCatalogueV2.FAMILY_BODY:
+            painted = IMPERIAL_UI02.texture("resources/fire_core")
+        elif family == MedicineCatalogueV2.FAMILY_BREAK:
+            painted = IMPERIAL_UI02.texture("resources/spirit_flask")
+        elif not medicine.is_empty():
+            painted = IMPERIAL_UI02.texture("resources/blue_orb")
+    if painted == null:
         # Refined items keep the real parent material artwork until their
         # own approved masters exist; the full name identifies the product.
         var base := ResourceRegistry.v3_refined_base(id)
@@ -1415,6 +1466,8 @@ func _facility04_job_grid(parent: Node, site: BuildingState, jobs: Array, headin
                 header.add_child(PREMIUM_MINE_PILOT.item_slot(output,42))
             elif site.building_type==BuildingSystem.TYPE_R24_FORGE:
                 _facility04_picture(header,_production_raster_texture(output),Vector2(39,39))
+            elif site.building_type==BuildingSystem.TYPE_ALCHEMY_HALL:
+                _facility04_picture(header,_production_raster_texture(output),Vector2(44,44))
             else:
                 header.add_child(ITEM_ART.icon(output,39))
         else:
@@ -2337,7 +2390,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     var reveal := HBoxContainer.new()
     reveal.add_theme_constant_override("separation",12)
     product.add_child(reveal)
-    _facility04_picture(reveal,_production_raster_texture(output),Vector2(64,64))
+    _facility04_picture(reveal,_production_raster_texture(output),Vector2(88,88))
     var description := VBoxContainer.new()
     description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     reveal.add_child(description)
@@ -2508,29 +2561,10 @@ func _facility_dashboard_refresh() -> void:
     feedback.text = building_management_feedback
     feedback.tooltip_text = building_management_feedback
     feedback.add_theme_color_override("font_color",Color("24443a"))
-    if site != null and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE]:
+    if site != null and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_ALCHEMY_HALL,SectMapPresentation.DEST_FORGE]:
         var event: Dictionary = _production_receipt_for_site(str(site.id))
-        if not event.is_empty() and selected_building in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_LINH_FOREST,SectMapPresentation.DEST_FORGE]:
-            # A completed batch must not reflow the source and supply controls.
+        if not event.is_empty():
             _ir02_receipt_motion(site,event)
-        elif not event.is_empty():
-            var feedback_card := _facility_dash_card(column)
-            var frame: PanelContainer = feedback_card.get_parent() as PanelContainer
-            frame.name = "ProductionReceiptFeedback"
-            var receipt_text := str(event.get("detail",event.get("text","")))
-            frame.tooltip_text = receipt_text
-            var row := HBoxContainer.new()
-            feedback_card.add_child(row)
-            _facility04_picture(row,SectProductionWorksiteCue.receipt_texture(event),Vector2(28,28))
-            var message := _facility_dash_label(row,receipt_text,13,Color("235b4d"))
-            message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            message.clip_text = true
-            message.tooltip_text = frame.tooltip_text
-            var lifetime: float = maxf(0.05,float(2600-Time.get_ticks_msec()+int(event.get("seen_msec",0)))/1000.0)
-            var receipt_fade: Tween = frame.create_tween()
-            receipt_fade.tween_interval(maxf(0.0,lifetime-0.25))
-            receipt_fade.tween_property(frame,"modulate:a",0.0,minf(0.25,lifetime))
-            receipt_fade.tween_callback(frame.hide)
     if site == null:
         _facility_dash_progress(column,"Chưa xây công trình","Mở Điều hành để xem điều kiện xây dựng.",0.0,false)
     else:
@@ -2874,15 +2908,20 @@ func _ir02_receipt_motion(site: BuildingState,event: Dictionary) -> void:
     # settlement KPI, not over the central resource selector or its text.
     var at := Vector2(1178,137)
     var extent := Vector2(54,54)
-    if selected_building == SectMapPresentation.DEST_FORGE:
-        # Align with actual completion count (third KPI), not support points.
-        at = Vector2(704,137)
-        extent = Vector2(60,60)
+    var mode := "harvest"
+    if selected_building in [SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_ALCHEMY_HALL,SectMapPresentation.DEST_FORGE]:
+        mode = "profession_harvest" if selected_building==SectMapPresentation.DEST_SPIRIT_FIELD else ("profession_pill" if selected_building==SectMapPresentation.DEST_ALCHEMY_HALL else "profession_forge")
+        # Keep the receipt effect in the existing artwork stage, away from
+        # decision controls and labels; the fixed header shows the quantity.
+        var stage := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
+        if stage != null:
+            extent = Vector2(154,154)
+            at = stage.get_global_rect().position-building_operation_panel.get_global_rect().position+Vector2(maxf(0.0,(stage.size.x-extent.x)*0.5),maxf(0.0,(stage.size.y-extent.y)*0.38))
     var fx := IMPERIAL_UI02.fx_node(building_operation_panel,"IR02ReceiptBurst",at,extent)
     fx.z_index = 3
     fx.set_meta("site_id",str(site.id))
     fx.visible = _facility_tab_index == 0
-    fx.call("play","harvest")
+    fx.call("play",mode)
 
 func system_selected_dashboard_resource(site: BuildingState) -> StringName:
     var system := BuildingSystem.new()
