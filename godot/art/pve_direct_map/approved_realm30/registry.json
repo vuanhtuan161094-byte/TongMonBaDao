@@ -1,0 +1,460 @@
+{
+  "schema": "tmb.realm30.approved_scenic.v1",
+  "source_run_id": 50712581368,
+  "source_head_sha": "148e37bbd336a518b92ff4c298e7a384ef88f03d",
+  "asset_revision": "PROFESSIONAL_CRAFT_V2",
+  "owner_decision": "2026-12-21: ok chốt map đi; subsequent A/B/C authorization",
+  "usage": "approved scenic arrival art; not physical terrain or navigation",
+  "maps": {
+    "thanh_truc_lam": {
+      "id": "R01",
+      "route_id": "thanh_truc_lam",
+      "artifact_id": 17400539526,
+      "archive_bytes": 3921961,
+      "archive_sha256": "3cdf5deb30813f3ca1a3410d07c90adaf5a29da7532719db086bc128ce79c932",
+      "png_sha256": "8246342b5b689b88f4949a92b7fe65ff512b203377c3f4ee92c7541f24d14c4e",
+      "name": "Thanh Trúc Lâm",
+      "biome": "bamboo",
+      "file": "R01.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r02": {
+      "id": "R02",
+      "route_id": "hunt_r02",
+      "artifact_id": 17400219576,
+      "archive_bytes": 3827782,
+      "archive_sha256": "6ae28c099815e8a7270fa2352fbcb5af11b0189881376b0625784d846e594f7b",
+      "png_sha256": "a76bc15d8f06c19fbed719cca495894465c0663839bc9635bb149e2126605857",
+      "name": "Linh Vụ Sơn",
+      "biome": "pine",
+      "file": "R02.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r03": {
+      "id": "R03",
+      "route_id": "hunt_r03",
+      "artifact_id": 17400498864,
+      "archive_bytes": 3787774,
+      "archive_sha256": "e8a9d99522d323d68a59e39ba15ebe695a36357c67e8d58fb9d7cd4907f391d9",
+      "png_sha256": "883376ca1f73def81abaea728245d707cdf9745dff6fe18a12e7ff9ff62d1d9f",
+      "name": "Bích Thủy Đàm",
+      "biome": "willow",
+      "file": "R03.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r04": {
+      "id": "R04",
+      "route_id": "hunt_r04",
+      "artifact_id": 17401490251,
+      "archive_bytes": 3347167,
+      "archive_sha256": "78dc9de75d623ebad735633de32de25768fd35549bc99947b09d90a347067025",
+      "png_sha256": "13bd92f9e623a539d4053f8dff6cd062a575f915e446d07dcf4509fcc20a5123",
+      "name": "Hắc Thạch Cổ Động",
+      "biome": "cave",
+      "file": "R04.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r05": {
+      "id": "R05",
+      "route_id": "hunt_r05",
+      "artifact_id": 17400774460,
+      "archive_bytes": 3616919,
+      "archive_sha256": "36b2c0e629c8e3470246758ec5f977829daf4107b8f7fd94f3875364da3721e1",
+      "png_sha256": "f66fc072bae4fe5c43c1e12c6b5a866ee586bc554adaa560c26d5ab4e44231c9",
+      "name": "Xích Diễm Cốc",
+      "biome": "volcanic",
+      "file": "R05.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r06": {
+      "id": "R06",
+      "route_id": "hunt_r06",
+      "artifact_id": 17401017393,
+      "archive_bytes": 2759297,
+      "archive_sha256": "008e7b6a0141b3a3e8f898f5182f5581863b028a099f9ae8c53ddf0382115bd8",
+      "png_sha256": "b0d3b5a454519daf36cc4a24087734f0a889d1f96c95efabc9660e5c35113d31",
+      "name": "U Minh Hoang Nguyên",
+      "biome": "waste",
+      "file": "R06.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r07": {
+      "id": "R07",
+      "route_id": "hunt_r07",
+      "artifact_id": 17401227226,
+      "archive_bytes": 3001376,
+      "archive_sha256": "b07b4985fd953b2c22f7ce18673a72e2e3368d76c189a234de179c7564a91558",
+      "png_sha256": "bf12ff53b7f5f888b9b780ed98e59275ee22773ff8dd947201dadd5f8ea8700f",
+      "name": "Huyết Linh Uyên",
+      "biome": "blood",
+      "file": "R07.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r08": {
+      "id": "R08",
+      "route_id": "hunt_r08",
+      "artifact_id": 17401900547,
+      "archive_bytes": 3710490,
+      "archive_sha256": "04b9816e6541d862b055543e7573dfa43d3132db7825363357493ee5ca0827e0",
+      "png_sha256": "9de5270a3f269df360d09d8150a52e5c9e87eceed9c0001a4d81a63394157021",
+      "name": "Hư Phong Vực",
+      "biome": "wind",
+      "file": "R08.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r09": {
+      "id": "R09",
+      "route_id": "hunt_r09",
+      "artifact_id": 17401218237,
+      "archive_bytes": 2765978,
+      "archive_sha256": "027dfc630aebd84e01b77aa91f6928df49a4647eeabc51f902d69310e3cf6e13",
+      "png_sha256": "6bdc7b11fc041d18e234105895e04fd33172d41e029fa8c6ff0e0a0398e9d4ec",
+      "name": "Vạn Yêu Thành",
+      "biome": "ruin",
+      "file": "R09.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r10": {
+      "id": "R10",
+      "route_id": "hunt_r10",
+      "artifact_id": 17401003338,
+      "archive_bytes": 2748883,
+      "archive_sha256": "f761abf04fa673307ee58d455dd483b8c1dfadb700767768c0c05baebbe3c7ef",
+      "png_sha256": "acddce1849e0476b09686a7befb5dd36fb152c5777a7590f9fa566a818067dec",
+      "name": "Thiên Kiếp Hoang Địa",
+      "biome": "ash",
+      "file": "R10.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r11": {
+      "id": "R11",
+      "route_id": "hunt_r11",
+      "artifact_id": 17400469855,
+      "archive_bytes": 3801440,
+      "archive_sha256": "1c2cc009ee0b4f188acf5b0dfc0b9f9ee0df954aec29aa5b23c4c5e5c77c2e52",
+      "png_sha256": "bee6e81747e653f7a3c1425f16d70fab3b209ec0495be512692ee02cbddbc452",
+      "name": "Tiên Linh Sơn",
+      "biome": "pine",
+      "file": "R11.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r12": {
+      "id": "R12",
+      "route_id": "hunt_r12",
+      "artifact_id": 17400794213,
+      "archive_bytes": 3716510,
+      "archive_sha256": "57665c7329fbb55da2591b2c5e671a9148204295ac134d28861c67295583576f",
+      "png_sha256": "3f138eb577e30e8f5fad6b13a845a528da99d70b94b340a8ccc2cf6ecec8cd8f",
+      "name": "Địa Tiên Cổ Điện",
+      "biome": "jade",
+      "file": "R12.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r13": {
+      "id": "R13",
+      "route_id": "hunt_r13",
+      "artifact_id": 17401536395,
+      "archive_bytes": 3474340,
+      "archive_sha256": "e9553295da7eaae14712ffcdda85a89ff29e6a320f892ace7760f1333cd68e90",
+      "png_sha256": "8b28a50e674d9497c377b9becce395076a1f93fdfc39cbc946cd96b84cdcef4b",
+      "name": "Thiên Vũ Đài",
+      "biome": "jade",
+      "file": "R13.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r14": {
+      "id": "R14",
+      "route_id": "hunt_r14",
+      "artifact_id": 17401157819,
+      "archive_bytes": 3165324,
+      "archive_sha256": "f4134ee73062dec720e5b3d579e22e20c4696c5ce0e5a1ff6514515bc77a778b",
+      "png_sha256": "7d2f1fbf45469673b267f134fc0624d9395957f39986056922f4457df37af6f6",
+      "name": "Huyền Băng Thiên Hồ",
+      "biome": "snow",
+      "file": "R14.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r15": {
+      "id": "R15",
+      "route_id": "hunt_r15",
+      "artifact_id": 17400959466,
+      "archive_bytes": 3658360,
+      "archive_sha256": "43f58d5d47de7638fc7127f3f207f9e0777d554bfa55ce8593b40df4bc472f75",
+      "png_sha256": "339baf8ff0838ad918c96242532ad396cd9e458f411a75570dc2fb40f444f83b",
+      "name": "Tiên Tủy Hải",
+      "biome": "willow",
+      "file": "R15.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r16": {
+      "id": "R16",
+      "route_id": "hunt_r16",
+      "artifact_id": 17401244389,
+      "archive_bytes": 3423033,
+      "archive_sha256": "861641e24e98da5c2a35108ce093d8d3001e29305aeb934407ebdcb9d16ac59e",
+      "png_sha256": "7de184021e954d603905a88b3102c8bb381f88889bbd36190e1db6ed627cff2c",
+      "name": "Kim Tiên Cấm Địa",
+      "biome": "jade",
+      "file": "R16.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r17": {
+      "id": "R17",
+      "route_id": "hunt_r17",
+      "artifact_id": 17401183522,
+      "archive_bytes": 2924335,
+      "archive_sha256": "67b370b8b4934665d9aa6fa7c8f91dcf7981d23226bcfad5a50077918a943d84",
+      "png_sha256": "28b1ddb993ff8c0df28651fd9a1b9cb70906cd7740494028be772aceaf84d005",
+      "name": "Thái Ất Lôi Trì",
+      "biome": "storm",
+      "file": "R17.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r18": {
+      "id": "R18",
+      "route_id": "hunt_r18",
+      "artifact_id": 17401985584,
+      "archive_bytes": 2726272,
+      "archive_sha256": "7c1ca98da9f9f52ffe096706a711cf72931be7530cae88935dd6d6216f034aa0",
+      "png_sha256": "6576733b0b8602c3c66d85ccfa4f5d86b34ad839fe091ff6ef7006474964b13d",
+      "name": "Đại La Cốt Hải",
+      "biome": "waste",
+      "file": "R18.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r19": {
+      "id": "R19",
+      "route_id": "hunt_r19",
+      "artifact_id": 17400899085,
+      "archive_bytes": 2740471,
+      "archive_sha256": "03397f8901959510e76a27c730b767c7d53c33060138fba784c2d6581ee84caf",
+      "png_sha256": "f230cfe97b4d998355b134e0b35e19b36fa728d25799f41172bc82ba8844c858",
+      "name": "Vạn Tiên Chiến Trường",
+      "biome": "ash",
+      "file": "R19.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r20": {
+      "id": "R20",
+      "route_id": "hunt_r20",
+      "artifact_id": 17402225488,
+      "archive_bytes": 3682610,
+      "archive_sha256": "f1ca9ecd263b085bf73b2f209f0322316d3ece333e97ffd3000d18f9b078c31d",
+      "png_sha256": "78fac505a972b8397177805d48536608b1dd387529cc042b48428061ba2c6821",
+      "name": "Tiên Đế Di Cung",
+      "biome": "jade",
+      "file": "R20.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r21": {
+      "id": "R21",
+      "route_id": "hunt_r21",
+      "artifact_id": 17400839843,
+      "archive_bytes": 3574289,
+      "archive_sha256": "2af861dfdc80585fbc9f4e521fb5412f2063944ff1fc1ecd5a4967d108a9e79b",
+      "png_sha256": "6de4739dea436245cf7c0dc432109b20e8f8e5a70872e97d7dcd8addee9719d5",
+      "name": "Thần Mạch Sơn",
+      "biome": "jade",
+      "file": "R21.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r22": {
+      "id": "R22",
+      "route_id": "hunt_r22",
+      "artifact_id": 17401776872,
+      "archive_bytes": 3026693,
+      "archive_sha256": "f528a2cb0992aab09abcf7d181fd8e677d13c0eaa3c8da99db24cefa7bbb6dc0",
+      "png_sha256": "92a7a951ea58b2578d7b560a5829974fd58e5e90f290ede7e0ed1014ac3c122f",
+      "name": "Chân Thần Cổ Thành",
+      "biome": "ruin",
+      "file": "R22.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r23": {
+      "id": "R23",
+      "route_id": "hunt_r23",
+      "artifact_id": 17402031635,
+      "archive_bytes": 2893254,
+      "archive_sha256": "a93c362fefb9ada5722cb5e57966a3674c2286a91b8d5711580c990418039959",
+      "png_sha256": "b801730fe5154813c7fcb70648c8353eac9eeec6e6f2f89337d204d9060b6e35",
+      "name": "Tinh Hà Thần Vực",
+      "biome": "astral",
+      "file": "R23.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r24": {
+      "id": "R24",
+      "route_id": "hunt_r24",
+      "artifact_id": 17402400363,
+      "archive_bytes": 3224219,
+      "archive_sha256": "5c6b227c9fbb7885421796aab7340386dd53981383f934bc0ba52d1a3c280d55",
+      "png_sha256": "7956885a907734fac85177760038e73df76a3af5cf56686272b423323b227ed3",
+      "name": "Thiên Quân Cấm Uyên",
+      "biome": "cave",
+      "file": "R24.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r25": {
+      "id": "R25",
+      "route_id": "hunt_r25",
+      "artifact_id": 17402077268,
+      "archive_bytes": 2708520,
+      "archive_sha256": "76a6f57daeddfaaef3b0b121a44a89eb7c486ae7e685ca15a38c9883ffce581b",
+      "png_sha256": "e8f61b407b4d0eeccc686d0be1bac4916ecf9b3ddc2c06211f8dd5ab42e069be",
+      "name": "Thần Vương Chiến Địa",
+      "biome": "ash",
+      "file": "R25.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r26": {
+      "id": "R26",
+      "route_id": "hunt_r26",
+      "artifact_id": 17402675176,
+      "archive_bytes": 3672595,
+      "archive_sha256": "db5b11d38b690a02b3cab880cc7132f0a420ab7ca0d4093b35d835cb00061f87",
+      "png_sha256": "4d7b62f58ccd0c1e45c9658a8242e386118ed068469f791bcdcf83721d22a390",
+      "name": "Hỗn Nguyên Thần Hải",
+      "biome": "willow",
+      "file": "R26.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r27": {
+      "id": "R27",
+      "route_id": "hunt_r27",
+      "artifact_id": 17402620585,
+      "archive_bytes": 3150292,
+      "archive_sha256": "0824fa3d643ce0e0eab5470fe11aee467f2832de49a0e67aea38bb6923ff8253",
+      "png_sha256": "e0168bfe0aa55e21bd376a3940738744c9bb539b624e91f076911f57d094ce6a",
+      "name": "Thần Đế Cổ Mộ",
+      "biome": "cave",
+      "file": "R27.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r28": {
+      "id": "R28",
+      "route_id": "hunt_r28",
+      "artifact_id": 17402655340,
+      "archive_bytes": 2987196,
+      "archive_sha256": "ba6af93894b01b452b71fe2b9518c330f2c49e139b34f872aad39d5f2900709e",
+      "png_sha256": "7ef3cbd62fd98e226963fb94e5f82a9b3e7ca5153c4599a7037efeca1e98a3a3",
+      "name": "Vô Tướng Thần Vực",
+      "biome": "astral",
+      "file": "R28.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r29": {
+      "id": "R29",
+      "route_id": "hunt_r29",
+      "artifact_id": 17402540816,
+      "archive_bytes": 3631246,
+      "archive_sha256": "21c3777be026818a92be2b2904b931a52adf47fabb74337c4c184538b479d42d",
+      "png_sha256": "3f868ac536a5639e18f222dd54b54ba1e73b4b7068a56fafb674255550c41379",
+      "name": "Hỗn Độn Biên Hoang",
+      "biome": "volcanic",
+      "file": "R29.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "hunt_r30": {
+      "id": "R30",
+      "route_id": "hunt_r30",
+      "artifact_id": 17401769639,
+      "archive_bytes": 3760325,
+      "archive_sha256": "b3a13b4f3c46e98ab2475cceda201e5ffbe9a6c9c406f963a8c622dfa8ab7d7d",
+      "png_sha256": "831f72d2f6fb36b5d977ccb215c464fafcbc6e48eab448782f2b5f17863b4650",
+      "name": "Sáng Thế Thiên Khuyết",
+      "biome": "jade",
+      "file": "R30.png",
+      "dimensions": [
+        1280,
+        720
+      ]
+    }
+  }
+}
