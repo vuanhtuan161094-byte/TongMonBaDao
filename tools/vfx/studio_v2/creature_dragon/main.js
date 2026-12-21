@@ -107,7 +107,7 @@ const postMaterial = new THREE.ShaderMaterial({
       vec4 e6 = texture2D(uEmission, vUv - vec2(px.x * 4.0, px.y * 2.0));
       vec4 e7 = texture2D(uEmission, vUv + vec2(px.x * 8.0, -px.y * 5.0));
       vec4 e8 = texture2D(uEmission, vUv - vec2(px.x * 8.0, -px.y * 5.0));
-      vec3 bloom = e0.rgb * 0.22
+      vec3 bloom = e0.rgb * 0.28
         + (e1.rgb + e2.rgb + e3.rgb + e4.rgb) * 0.11
         + (e5.rgb + e6.rgb) * 0.075
         + (e7.rgb + e8.rgb) * 0.045;
@@ -115,8 +115,8 @@ const postMaterial = new THREE.ShaderMaterial({
       if (uMode > 0.5) {
         gl_FragColor = vec4(e0.rgb, e0.a);
       } else {
-        vec3 color = base.rgb + bloom * 0.28;
-        color = color / (vec3(1.0) + color * 0.16);
+        vec3 color = base.rgb + bloom * 0.42;
+        color = color / (vec3(1.0) + color * 0.12);
         float alpha = max(base.a, min(1.0, bloomAlpha * 0.42));
         gl_FragColor = vec4(color, alpha);
       }
@@ -157,7 +157,7 @@ function setCameraSize(width, height) {
   renderer.setSize(width, height, false);
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
-  const frustumHeight = width > height ? 10.2 : 12.0;
+  const frustumHeight = width > height ? 8.8 : 10.8;
   const aspect = width / height;
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
@@ -193,15 +193,19 @@ function makeSpectralMaterial(source) {
       '#include <common>\nuniform float uSpectralTime;\nuniform float uEmissionPass;\nvarying vec3 vSpectralWorldPos;'
     );
     shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.52, 1.15, 0.64), 0.68);'
+    );
+    shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
       `#include <emissivemap_fragment>
       float spectralFacing = max(dot(normalize(normal), normalize(vViewPosition)), 0.0);
       float spectralRim = pow(1.0 - spectralFacing, 2.35);
       float spectralWave = 0.5 + 0.5 * sin(vSpectralWorldPos.y * 4.2 - uSpectralTime * 2.4 + vSpectralWorldPos.z * 0.72);
       float spectralFlow = smoothstep(0.78, 0.985, spectralWave);
-      vec3 spectralGold = vec3(1.0, 0.48, 0.13);
-      vec3 spectralPearl = vec3(1.0, 0.84, 0.48);
-      totalEmissiveRadiance += spectralGold * (0.08 + spectralRim * 0.34) + spectralPearl * spectralFlow * 0.13;`
+      vec3 spectralGold = vec3(1.0, 0.56, 0.19);
+      vec3 spectralPearl = vec3(1.0, 0.91, 0.68);
+      totalEmissiveRadiance += spectralGold * (0.15 + spectralRim * 0.48) + spectralPearl * spectralFlow * 0.22;`
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
@@ -305,7 +309,7 @@ function updateRibbon(system, time, envelope) {
     const view = camera.position.clone().sub(p).normalize();
     const side = tangent.clone().cross(view).normalize();
     if (side.lengthSq() < 0.0001) side.set(1, 0, 0);
-    p.addScaledVector(view, 0.14);
+    p.addScaledVector(view, 0.39);
     const taper = Math.pow(Math.max(0.001, Math.sin(Math.PI * u)), 0.72);
     const pulse = 0.9 + 0.1 * Math.sin(time * 2.4 + u * 15.0);
     const halfWidth = system.width * (0.08 + 0.92 * taper) * pulse;
@@ -324,7 +328,7 @@ function updateRibbon(system, time, envelope) {
 }
 
 function createParticles() {
-  const count = 112;
+  const count = 144;
   const positions = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
   const alphas = new Float32Array(count);
@@ -338,7 +342,7 @@ function createParticles() {
     anchors.push(i % (chains.spine.length + chains.neck.length + chains.tail.length));
     const c = palette[i % palette.length];
     colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
-    sizes[i] = 2.6 + (i % 5) * 0.9;
+    sizes[i] = 3.2 + (i % 5) * 1.1;
     alphas[i] = 0;
   }
   const geometry = new THREE.BufferGeometry();
@@ -394,20 +398,20 @@ function updateParticles(time, direction, envelope) {
   const alphas = particleSystem.geometry.attributes.aAlpha.array;
   const dir = direction.clone().normalize();
   const lateral = new THREE.Vector3(dir.z, 0, -dir.x);
-  const cameraOffset = camera.position.clone().normalize().multiplyScalar(0.16);
+  const cameraOffset = camera.position.clone().normalize().multiplyScalar(0.31);
   for (let i = 0; i < particleSystem.seeds.length; i++) {
     const bone = allBones[particleSystem.anchors[i]];
     const base = bone.getWorldPosition(new THREE.Vector3()).add(cameraOffset);
     const seed = particleSystem.seeds[i];
     const age = (time * 0.92 + seed * 0.97) % 1;
-    const drift = age * (1.15 + (i % 4) * 0.16);
+    const drift = age * (1.42 + (i % 4) * 0.2);
     const side = Math.sin(seed * 31.0 + time * 2.8) * (0.08 + age * 0.18);
     const lift = age * (0.12 + (i % 3) * 0.05);
     const p = base.clone().addScaledVector(dir, -drift).addScaledVector(lateral, side);
     p.y += lift + Math.sin(seed * 17.0 + time * 3.2) * 0.06;
     const k = i * 3;
     positions[k] = p.x; positions[k + 1] = p.y; positions[k + 2] = p.z;
-    alphas[i] = Math.pow(1 - age, 1.75) * (0.3 + 0.7 * envelope);
+    alphas[i] = Math.pow(1 - age, 1.45) * (0.4 + 0.6 * envelope);
   }
   particleSystem.geometry.attributes.position.needsUpdate = true;
   particleSystem.geometry.attributes.aAlpha.needsUpdate = true;
@@ -437,16 +441,18 @@ function animationWeights(time) {
     w[from] = 1 - x;
     w[to] = x;
   };
-  if (time < 0.35) w.Idle = 1;
-  else if (time < 0.75) blend('Idle', 'Roar', smoothstep(0.35, 0.75, time));
-  else if (time < 1.28) w.Roar = 1;
-  else if (time < 1.72) blend('Roar', 'Fly', smoothstep(1.28, 1.72, time));
-  else if (time < 3.15) w.Fly = 1;
-  else if (time < 3.55) blend('Fly', 'Attack', smoothstep(3.15, 3.55, time));
-  else if (time < 4.58) w.Attack = 1;
-  else if (time < 4.98) blend('Attack', 'Roar', smoothstep(4.58, 4.98, time));
-  else if (time < 5.55) w.Roar = 1;
-  else blend('Roar', 'Idle', smoothstep(5.55, 6.0, time));
+  if (time < 0.30) w.Idle = 1;
+  else if (time < 0.68) blend('Idle', 'Roar', smoothstep(0.30, 0.68, time));
+  else if (time < 1.12) w.Roar = 1;
+  else if (time < 1.56) blend('Roar', 'Fly', smoothstep(1.12, 1.56, time));
+  else if (time < 2.92) w.Fly = 1;
+  else if (time < 3.10) blend('Fly', 'Attack', smoothstep(2.92, 3.10, time));
+  else if (time < 3.32) w.Attack = 1;
+  else if (time < 3.56) blend('Attack', 'Fly', smoothstep(3.32, 3.56, time));
+  else if (time < 4.96) w.Fly = 1;
+  else if (time < 5.30) blend('Fly', 'Roar', smoothstep(4.96, 5.30, time));
+  else if (time < 5.64) w.Roar = 1;
+  else blend('Roar', 'Idle', smoothstep(5.64, 6.0, time));
   return w;
 }
 
@@ -459,7 +465,7 @@ function updateAnimation(time) {
     let localTime = time;
     if (currentClip === 'cinematic') {
       if (name === 'Fly') localTime = Math.max(0, time - 1.48);
-      else if (name === 'Attack') localTime = Math.max(0, time - 3.28);
+      else if (name === 'Attack') localTime = Math.max(0, time - 2.98);
       else if (name === 'Roar') localTime = time < 1.5 ? Math.max(0, time - 0.35) : Math.max(0, time - 4.65);
     }
     action.time = duration > 0 ? localTime % duration : 0;
@@ -579,6 +585,7 @@ async function loadDragon() {
   modelRoot = new THREE.Group();
   modelRoot.name = 'TMB Eastern Dragon — direction root';
   modelRoot.add(modelScene);
+  modelRoot.scale.setScalar(1.16);
   scene.add(modelRoot);
 
   modelScene.traverse((object) => {
@@ -613,12 +620,12 @@ async function loadDragon() {
     if (!clipsByName[required]) throw new Error('Missing source animation clip: ' + required);
   }
 
-  createRibbon('Spine body flow', requiredChains.spine, 0.205, 0xc77a22, 0.62, false);
-  createRibbon('Spine pearl core', requiredChains.spine, 0.048, 0xffedb4, 0.92, true);
-  createRibbon('Neck body flow', requiredChains.neck, 0.142, 0xd38a31, 0.58, false);
-  createRibbon('Neck pearl core', requiredChains.neck, 0.036, 0xfff3d0, 0.9, true);
-  createRibbon('Tail body wake', requiredChains.tail, 0.182, 0xb96c20, 0.55, false);
-  createRibbon('Tail pearl wake', requiredChains.tail, 0.043, 0xffe4a0, 0.88, true);
+  createRibbon('Spine body flow', requiredChains.spine, 0.275, 0xc77a22, 0.76, false);
+  createRibbon('Spine pearl core', requiredChains.spine, 0.068, 0xffedb4, 1.0, true);
+  createRibbon('Neck body flow', requiredChains.neck, 0.19, 0xd38a31, 0.74, false);
+  createRibbon('Neck pearl core', requiredChains.neck, 0.052, 0xfff3d0, 1.0, true);
+  createRibbon('Tail body wake', requiredChains.tail, 0.235, 0xb96c20, 0.72, false);
+  createRibbon('Tail pearl wake', requiredChains.tail, 0.061, 0xffe4a0, 1.0, true);
   createParticles();
 
   pathCurve = makePath(currentDirection).curve;
@@ -643,7 +650,10 @@ async function loadDragon() {
     boneChains: { spine: requiredChains.spine, neck: requiredChains.neck, tail: requiredChains.tail },
     clips: gltf.animations.map((clip) => ({ name: clip.name, duration: Number(clip.duration.toFixed(3)), tracks: clip.tracks.length })),
     renderer: rendererInfo,
-    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, fixed: true },
+    camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 8.8, frustumHeightSquare: 10.8, fixed: true },
+    modelScale: 1.16,
+    spectralTreatment: 'source PBR maps retained; warm-gold diffuse tint and separate animated emission',
+    particleCount: 144,
     directions: [0, 45, 90, 135, 180, 225, 270, 315],
     ribbons: ribbonSystems.map((r) => r.name)
   };
