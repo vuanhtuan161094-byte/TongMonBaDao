@@ -58,7 +58,9 @@ When owner says "quy trình làm skill" in any chat, recover this latest SK01–
 
 ### Current Sword spatial closure — SDC01 (2026-12-21)
 
-**Total skill review — current:** 29 individual real fixture receipts now appear in existing skill details; weak-first P02/P04/P16/P18/F19 corrections, mask and movement differentiation; no owner verdict or numerical/native acceptance. See skills checkpoint and SMD01 addendum. Same camera/UX/ONE HTML.
+**Total skill synergy — current:** SSC07 Dẫn Kiếm/Hồi Thủy/Hồi Vân shared-right fixture and P16/P30 distinct forms in the same ONE HTML, conditional linked review cases; nine focused receipts in scoped checkpoint. Numerical/stat/native parity remains OPEN.
+
+**Total skill review — prior:** 29 individual real fixture receipts now appear in existing skill details; weak-first P02/P04/P16/P18/F19 corrections, mask and movement differentiation; no owner verdict or numerical/native acceptance. See skills checkpoint and SMD01 addendum. Same camera/UX/ONE HTML.
 
 **Skill test UX polish — prior UX:** individual verdicts and notes share the original review ledger, with filters, progress, direct TXT export and fullscreen controls. Review storage is best-effort local/in-session and not formal design authority. Same ONE HTML and combat/camera. See checkpoint for exact evidence.
 
