@@ -115,15 +115,16 @@ jobs:
 
   realm30_art_transport:
     name: One-time verified Realm30 approved scenic binary transport
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[realm30-transport]') }}
+    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[realm30-transport]') || contains(github.event.head_commit.message, '[realm30-geometry-bind]')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     permissions:
       contents: write
       actions: read
     steps:
       - uses: actions/checkout@v4
       - name: Recover exact reviewed native images without Blender
+        if: ${{ contains(github.event.head_commit.message, '[realm30-transport]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -132,12 +133,14 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 tools/art/original_world_factory/stage_approved_realm30_runtime.py
       - uses: actions/upload-artifact@v4
+        if: ${{ contains(github.event.head_commit.message, '[realm30-transport]') }}
         with:
           name: realm30-approved-scenic-runtime-pack
           path: godot/art/pve_direct_map/approved_realm30/
           if-no-files-found: error
           retention-days: 30
       - name: Persist approved native image bytes to integration branch
+        if: ${{ contains(github.event.head_commit.message, '[realm30-transport]') }}
         run: |
           set -euo pipefail
           test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
@@ -146,6 +149,57 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Persist exact owner-approved Realm30 native scenic art [skip ci]'
+          git push origin "HEAD:$GITHUB_REF"
+
+
+      - uses: actions/setup-python@v5
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        with:
+          python-version: '3.12'
+      - name: Bind approved source geometry and exact depth without Blender
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
+          python -m py_compile tools/art/original_world_factory/stage_realm30_finite_geometry.py
+          python tools/art/original_world_factory/stage_realm30_finite_geometry.py
+      - name: Existing native Godot scoped capture
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          bash tools/qa/install_godot_linux.sh
+          bash tools/ui/stage_facility_fonts.sh
+          godot --headless --path godot --import
+          mkdir -p realm30-native
+          script=res://tests/presentation/pve_realm_landscape_batch_capture.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$script"
+          xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s "$script" -- "$GITHUB_WORKSPACE/realm30-native" --approved-geometry
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        with:
+          name: realm30-approved-geometry-runtime-review
+          path: |
+            godot/art/pve_direct_map/approved_realm30_geometry/
+            realm30-native/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Persist geometry and verified finite mappings (expected HEAD)
+        if: ${{ success() && contains(github.event.head_commit.message, '[realm30-geometry-bind]') }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/integration/pve-p0-playable-ui-20261103'
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git add -- source_art/pve/realm30_geometry/ godot/art/pve_direct_map/approved_realm30_geometry/
+          if git diff --cached --quiet; then echo 'Exact geometry already persisted'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Persist verified Realm30 geometry and finite arena mapping [skip ci]'
           git push origin "HEAD:$GITHUB_REF"
 
   publish_web_after_smoke:

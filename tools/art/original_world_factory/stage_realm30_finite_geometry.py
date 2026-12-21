@@ -1,0 +1,202 @@
+"""Bind exact approved Blender art to safe finite arena coordinates, without render.
+R01 continuous topology remains authoritative. All 30 source geometry ZIPs retained.
+Use range reads for the existing depth texture; verify its SHA against the approved
+lightweight review. Whole ZIP fallback is checksum verified and discarded.
+Conservative source-space coverage AND actual visible-prop depth gate; no guessed collision.
+"""
+from __future__ import annotations
+import concurrent.futures, hashlib, io, json, math, os, pathlib, subprocess, tempfile, urllib.request, urllib.error, zipfile
+import numpy as np
+from PIL import Image
+ROOT=pathlib.Path(__file__).resolve().parents[3]
+D=pathlib.Path(__file__).resolve().parent
+ART=ROOT/"godot/art/pve_direct_map/approved_realm30"
+DEST=ROOT/"godot/art/pve_direct_map/approved_realm30_geometry"
+ARCHIVE=ROOT/"source_art/pve/realm30_geometry"
+REPO="vuanhtuan161094-byte/TongMonBaDao"
+def sha(b):return hashlib.sha256(b).hexdigest()
+def require(test,message):
+    if not test:raise ValueError(message)
+def gh(*args):
+    return subprocess.check_output(["gh","api",*args])
+def exact_zip(pin,path):
+    with path.open("wb") as f:
+        subprocess.run(["gh","api",f"repos/{REPO}/actions/artifacts/{pin['id']}/zip"],stdout=f,check=True)
+    require(path.stat().st_size==pin["bytes"],f"size mismatch {pin['id']}")
+    with path.open("rb") as f:require(hashlib.file_digest(f,"sha256").hexdigest()==pin["sha256"],f"SHA mismatch {pin['id']}")
+    return path
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+class RangeFile(io.RawIOBase):
+    """Only fetch ZIP directory and member blocks, never forward the API token."""
+    def __init__(self,pin):
+        super().__init__();self.size=pin["bytes"];self.pos=0;self.cache={};self.transferred=0
+        req=urllib.request.Request(f"https://api.github.com/repos/{REPO}/actions/artifacts/{pin['id']}/zip",headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","User-Agent":"TMB-approved-art"})
+        try:
+            with urllib.request.build_opener(NoRedirect()).open(req,timeout=60) as res:
+                raise ValueError("artifact endpoint did not provide signed redirect")
+        except urllib.error.HTTPError as e:
+            if e.code not in (301,302,303,307,308):raise
+            self.url=e.headers["Location"]
+        require(self.url.startswith("https://"),"artifact redirect not https")
+    def seekable(self):return True
+    def readable(self):return True
+    def tell(self):return self.pos
+    def seek(self,offset,whence=0):
+        self.pos=(0 if whence==0 else self.pos if whence==1 else self.size)+offset
+        if self.pos<0:raise ValueError("negative seek")
+        return self.pos
+    def read(self,n=-1):
+        if n is None or n<0:n=self.size-self.pos
+        n=max(0,min(n,self.size-self.pos));parts=[]
+        block=1024*1024
+        while n:
+            idx=self.pos//block;start=idx*block;end=min(self.size,start+block)-1
+            if idx not in self.cache:
+                req=urllib.request.Request(self.url,headers={"Range":f"bytes={start}-{end}","Accept-Encoding":"identity","User-Agent":"TMB-approved-art"})
+                with urllib.request.urlopen(req,timeout=90) as res:
+                    require(res.status==206 and res.headers.get("Content-Range")==f"bytes {start}-{end}/{self.size}","range unsupported")
+                    raw=res.read()
+                require(len(raw)==end-start+1,"short range")
+                if len(self.cache)>=12:self.cache.pop(next(iter(self.cache)))
+                self.cache[idx]=raw;self.transferred+=len(raw)
+            data=self.cache[idx];offset=self.pos-start;take=min(n,len(data)-offset)
+            parts.append(data[offset:offset+take]);self.pos+=take;n-=take
+        return b"".join(parts)
+def member(z,name):
+    hits=[n for n in z.namelist() if n==name or n.endswith("/"+name)]
+    require(len(hits)==1,("missing/ambiguous member",name,hits))
+    return z.read(hits[0])
+def exact_depth(pin,pack,tmp):
+    name="runtime/"+pack["depth"]["file"];raw=None;route="range";count=0
+    try:
+        with RangeFile(pin) as rf:
+            with zipfile.ZipFile(rf) as z:raw=member(z,name)
+            count=rf.transferred
+        require(sha(raw)==pack["depth"]["sha256"],"range depth checksum")
+    except Exception as e:
+        print("REALM30_DEPTH_RANGE_FALLBACK",pin["id"],type(e).__name__,flush=True)
+        route="whole_zip_verified";path=exact_zip(pin,tmp/"master.zip")
+        with zipfile.ZipFile(path) as z:raw=member(z,name)
+        count=path.stat().st_size;path.unlink()
+    require(len(raw)==pack["depth"]["bytes"] and sha(raw)==pack["depth"]["sha256"],"depth member checksum")
+    img=np.asarray(Image.open(io.BytesIO(raw)).convert("RGB"))
+    require(img.shape==(720,1280,3),"depth dimensions")
+    q=img[:,:,0].astype(np.float64)*256+img[:,:,1]
+    return img[:,:,2]>127,pack["depth_near"]+q/65535*(pack["depth_far"]-pack["depth_near"]),route,count
+def rotation(e):
+    x,y,z=e;cx,sx=math.cos(x),math.sin(x);cy,sy=math.cos(y),math.sin(y);cz,sz=math.cos(z),math.sin(z)
+    return np.array([[cz,-sz,0],[sz,cz,0],[0,0,1]])@np.array([[cy,0,sy],[0,1,0],[-sy,0,cy]])@np.array([[1,0,0],[0,cx,-sx],[0,sx,cx]])
+def fit(g,prop,zdepth):
+    height=np.asarray(g["height"],dtype=float);slope=np.asarray(g["slope_degrees"],dtype=float)
+    wet=np.asarray(g["water"]);overlap=np.asarray(g["conservative_mesh_overlap"]);vis=np.asarray(g["camera_visible"])
+    require(height.shape==slope.shape==wet.shape==overlap.shape==vis.shape==(192,192),"source lattice shape")
+    lo=np.asarray(g["source_uv_min"]);step=np.asarray(g["source_uv_cell_size"])
+    uu,vv=np.meshgrid(lo[0]+(np.arange(192)+.5)*step[0],lo[1]+(np.arange(192)+.5)*step[1])
+    xx=uu/50+vv/26;yy=uu/50-vv/26
+    safe=np.isfinite(height)&np.isfinite(slope)&(slope<=20)&(wet==0)&(overlap==0)&(vis==1)
+    candidate=g.get("finite_arena_candidate")
+    if not candidate:return None,"no_source_candidate"
+    center0=np.asarray(candidate["center_source_uv"],dtype=float)
+    cam=g["camera"];rot=rotation(cam["rotation"]);loc=np.asarray(cam["location"]);scale=1280/float(cam["ortho_scale"])
+    def project(x,y):
+        u=(x+y)*25;v=(x-y)*13
+        i=(u-lo[0])/step[0]-.5;j=(v-lo[1])/step[1]-.5
+        a=np.floor(i).astype(int);b=np.floor(j).astype(int)
+        if (a<0).any() or (b<0).any() or (a>=191).any() or (b>=191).any():return None
+        f=i-a;k=j-b
+        z=(height[b,a]*(1-f)+height[b,a+1]*f)*(1-k)+(height[b+1,a]*(1-f)+height[b+1,a+1]*f)*k
+        world=np.stack([x,y,z],axis=-1);p=(world-loc)@rot
+        return np.stack([640+p[...,0]*scale,360-p[...,1]*scale],axis=-1),-p[...,2]
+    # Grid-cell AABB coverage includes every source cell touched by the rotated
+    # logical rectangle and a half-cell boundary buffer. NOT merely anchor samples.
+    cell_pad=step[0]/100+step[1]/52
+    # Existing frame envelope: conservative 120x220 source pixel rectangle.
+    # For unsupported larger art, the runtime must retain the old presenter.
+    side,up,down=60,180,40
+    gx,gy=np.meshgrid(np.linspace(-18.5,18.5,75),np.linspace(-10.5,10.5,43))
+    vx,vy=np.meshgrid(np.arange(37)-18,np.arange(21)-10)
+    offsets=[(0,0)]+[(u,v) for v in range(-144,145,24) for u in range(-180,181,30) if (u,v)!=(0,0)]
+    offsets.sort(key=lambda p:abs(p[0])+abs(p[1]))
+    start=min(.40,float(candidate["world_units_per_logical_cell"]))
+    scales=sorted({round(x,3) for x in (start,.40,.35,.30,.25,.20) if .20<=x<=start+1e-6},reverse=True)
+    for cell in scales:
+        for ou,ov in offsets:
+            u,v=center0+[ou,ov];cx=u/50+v/26;cy=u/50-v/26
+            covered=(abs(xx-cx)<=18.5*cell+cell_pad)&(abs(yy-cy)<=10.5*cell+cell_pad)
+            if not covered.any() or not safe[covered].all():continue
+            pr=project(cx+gx*cell,cy+gy*cell)
+            if pr is None:continue
+            pix,feet=pr
+            if not np.isfinite(pix).all():continue
+            px=np.rint(pix[...,0]).astype(int);py=np.rint(pix[...,1]).astype(int)
+            if (px-side<0).any() or (px+side>=1280).any() or (py-up<0).any() or (py+down>=720).any():continue
+            # Check the analytic camera against the actual packed depth, not
+            # merely the 2D coordinates. Depth is read from approved bytes.
+            if prop[py,px].any() or np.max(abs(zdepth[py,px]-feet))>.35:continue
+            # Every sampled body envelope must avoid nearer visible props.
+            # Using max foot depth for the whole arena is conservative.
+            blockers=prop&(zdepth<float(np.max(feet))-.04)
+            integ=np.pad(blockers.astype(np.int32),((1,0),(1,0))).cumsum(0).cumsum(1)
+            x0=px-side;x1=px+side+1;y0=py-up;y1=py+down+1
+            counts=integ[y1,x1]-integ[y0,x1]-integ[y1,x0]+integ[y0,x0]
+            if counts.any():continue
+            vertices=project(cx+vx*cell,cy+vy*cell)
+            if vertices is None:continue
+            pts=vertices[0]
+            # Verify local inverse is well-conditioned throughout.
+            a=pts[:-1,1:]-pts[:-1,:-1];b=pts[1:,:-1]-pts[:-1,:-1]
+            det=a[...,0]*b[...,1]-a[...,1]*b[...,0]
+            if np.min(abs(det))<.5 or (det>0).any() and (det<0).any():continue
+            return {"logical_grid":[36,20],"center_source_uv":[float(u),float(v)],"center_world_xy":[float(cx),float(cy)],"world_units_per_logical_cell":cell,"projected_vertices":np.round(pts.reshape(-1,2),4).tolist(),"covered_source_cells":int(covered.sum()),"sample_count":int(px.size),"max_ground_slope_deg":float(slope[covered].max()),"source_height_range":[float(height[covered].min()),float(height[covered].max())],"visible_prop_envelope":[side,up,down],"max_depth_projection_error":float(np.max(abs(zdepth[py,px]-feet))),"status":"finite_clear_projection"},""
+    return None,"no_clear_depth_certified_arena"
+def main():
+    require(os.environ.get("GITHUB_REPOSITORY",REPO)==REPO,"wrong repository")
+    gp=json.loads((D/"realm30_geometry_runtime_pins.json").read_text());sp=json.loads((D/"pve_pxt06_realm30_geometry_pins.json").read_text())
+    ap=json.loads((ART.parent/"approved_realm30_pins.json").read_text());reg=json.loads((ART/"registry.json").read_text())
+    for p in (gp,sp):
+        run=json.loads(gh(f"repos/{REPO}/actions/runs/{p['run_id']}"))
+        require(run["head_sha"]==p["head_sha"] and run["status"]=="completed" and run["conclusion"]=="success","source run not exact successful")
+    require(len(gp["maps"])==len(sp["maps"])==len(ap["maps"])==len(reg["maps"])==30,"realm pins incomplete")
+    ARCHIVE.mkdir(parents=True,exist_ok=True);DEST.mkdir(parents=True,exist_ok=True)
+    def one(row):
+        k=row["id"];route=row["route_id"];apn={"id":row["artifact_id"],"sha256":row["archive_sha256"],"bytes":row["archive_bytes"]}
+        with tempfile.TemporaryDirectory(prefix=k+"-") as t:
+            tmp=pathlib.Path(t);path=exact_zip(gp["maps"][k],tmp/"geometry.zip")
+            with zipfile.ZipFile(path) as z:
+                require(z.testzip() is None,"geometry ZIP CRC")
+                raw=member(z,"source_geometry.json");receipt=json.loads(member(z,"geometry_receipt.json"))
+            g=json.loads(raw)
+            require(g["id"]==receipt["id"]==k and sha(raw)==receipt["source_geometry_sha256"] and g["source_blend_sha256"]==receipt["source_blend_sha256"],"geometry receipt")
+            require(g["schema"]=="tmb.realm30.source_geometry.v1" and not g["physical_activation"],"geometry scope")
+            source=exact_zip(apn,tmp/"review.zip")
+            with zipfile.ZipFile(source) as z:
+                src=json.loads(member(z,k+"_source.json"));pack=json.loads(member(z,k+"_pack.json"));png=member(z,k+".png")
+            require(sha(png)==row["png_sha256"]==sha((ART/(k+".png")).read_bytes()),"approved PNG mismatch")
+            require(pack["candidate"]==src["candidate"]==k and src["asset_revision"]=="PROFESSIONAL_CRAFT_V2" and pack["source_blend_sha256"]==g["source_blend_sha256"]==src["files"][f"GOLDEN_{k}.blend"],"master identity mismatch")
+            require(pack["camera"]==g["camera"]==src["camera"],"camera mismatch")
+            require(reg["maps"][route]["png_sha256"]==row["png_sha256"],"route binding")
+            # Retain exact geometry once; not bundled into the Web game.
+            archived=ARCHIVE/(k+".zip")
+            if archived.exists():require(sha(archived.read_bytes())==gp["maps"][k]["sha256"],"existing geometry differs")
+            else:archived.write_bytes(path.read_bytes())
+            result={"id":k,"route_id":route,"png_sha256":row["png_sha256"],"source_geometry_sha256":sha(raw),"source_blend_sha256":g["source_blend_sha256"],"geometry_archive_sha256":gp["maps"][k]["sha256"],"geometry_grid":[192,192],"height_samples":receipt["height_samples"],"water_samples":receipt["water_samples"],"conservative_mesh_cells":receipt["conservative_mesh_cells"],"activation":"existing_authority_retained"}
+            if k=="R01":
+                result["reason"]="continuous_R01_requires_separate_topology_alignment"
+            else:
+                prop,zdepth,transfer,bytes_read=exact_depth(sp["maps"][k],pack,tmp)
+                arena,reason=fit(g,prop,zdepth)
+                result.update({"depth_sha256":pack["depth"]["sha256"],"depth_transfer":transfer,"depth_bytes_read":bytes_read,"arena":arena,"reason":reason})
+                if arena:result["activation"]="verified_finite_projection"
+            print("REALM30_BIND",k,result["activation"],result.get("reason",""),flush=True)
+            return result
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(one,ap["maps"]))
+    # No geometry-based collision inside a fully clear existing finite rectangle;
+    # no changes to movement/targeting or unlock/Save. Rejected routes retain
+    # their existing terrain; never substitute a guessed arena.
+    registry={"schema":"tmb.realm30.approved_finite_geometry.v1","geometry_run_id":gp["run_id"],"geometry_head_sha":gp["head_sha"],"art_run_id":ap["source_run_id"],"art_head_sha":ap["source_head_sha"],"maps":{r["route_id"]:r for r in rows}}
+    (DEST/"arena_registry.json").write_text(json.dumps(registry,ensure_ascii=False,separators=(",",":"))+"\n")
+    summary={"geometry_archives":len(rows),"finite_projection_ready":[r["id"] for r in rows if r["activation"]=="verified_finite_projection"],"retained":[{"id":r["id"],"reason":r["reason"]} for r in rows if r["activation"]!="verified_finite_projection"],"depth_range_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="range"),"depth_full_fallback_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="whole_zip_verified"),"runtime_simulation_changed":False}
+    (DEST/"binding_receipt.json").write_text(json.dumps(summary,indent=2)+"\n")
+    print("REALM30_BIND_RESULT",json.dumps(summary),flush=True)
+if __name__=="__main__":main()

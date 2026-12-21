@@ -1,7 +1,7 @@
 extends RefCounted
 ## Owner-locked scenic art is an entrance/location presentation resource.
 ## It is not a 192x192 terrain, collider, or navigation authority.
-const ROOT := "res://godot/art/pve_direct_map/approved_realm30/"
+const ROOT := "res://art/pve_direct_map/approved_realm30/"
 const REGISTRY := ROOT+"registry.json"
 static var _registry: Dictionary = {}
 

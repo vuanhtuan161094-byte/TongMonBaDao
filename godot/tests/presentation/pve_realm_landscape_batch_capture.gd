@@ -2,6 +2,8 @@ extends SceneTree
 const R01_DELIVERY := preload("res://src/presentation/p3/r01_v4_delivery_world.gd")
 const SIX_MAP := preload("res://src/presentation/p3/pve_six_map_batch_world.gd")
 const REALM30_RUNTIME_WORLD := preload("res://src/presentation/p3/pve_realm30_runtime_world_v1.gd")
+const APPROVED_FINITE := preload("res://src/presentation/p3/pve_approved_finite_geometry_v1.gd")
+const APPROVED_ART := preload("res://src/presentation/p3/pve_approved_realm_art_v1.gd")
 # Actual Godot landscape-only render using the same R01 renderer, atlas,
 # camera and shadows. No actors, simulated progress, Save or live route claims.
 func _init() -> void:
@@ -20,7 +22,8 @@ func _run() -> void:
     var git_ok:=OS.execute("git",["-C",godot_dir,"log","-1","--format=%B"],git_output,true)
     var message: String="\n".join(git_output)
     var six_only:=git_ok==0 and "[pve-six-map]" in message
-    var realm30_runtime:=git_ok==0 and "[pve-map-runtime]" in message
+    var approved_only: bool="--approved-geometry" in OS.get_cmdline_user_args()
+    var realm30_runtime:=approved_only or (git_ok==0 and "[pve-map-runtime]" in message)
     if "--prepare-r01-runtime" in OS.get_cmdline_user_args():
         if not six_only or not _capture_v4_depth(out,godot_dir,true):
             push_error("R01 exact native delivery preparation failed")
@@ -102,6 +105,8 @@ func _run() -> void:
             return
         page_hashes["r04_premium_ground"]=r04_hash
     var landscape_realms: Array=[1,2,3,4,5,6] if six_only else ([1,2,3,4] if r04_landscape_only else ([1,2,3] if r03_landscape_only else ([1,2] if natural_only else ([1,2,3,5,9] if golden_only else range(1,31)))))
+    if approved_only:
+        landscape_realms.clear()
     for realm in landscape_realms:
         var viewport:=SubViewport.new()
         viewport.size=Vector2i(1280,720)
@@ -248,6 +253,40 @@ func _run() -> void:
         await process_frame
     var finite_receipts: Array[Dictionary]=[]
     var finite_realms: Array=[] if (six_only or r03_landscape_only or r04_landscape_only) else ([2] if natural_only else ([2,3,5,9] if golden_only else [2,14,30]))
+    if approved_only:
+        var eligible: Array[int]=[]
+        var routes:=APPROVED_FINITE.all_rows()
+        if routes.size()!=30:
+            push_error("REALM30_GEOMETRY_REGISTRY_INCOMPLETE")
+            quit(1)
+            return
+        for index in range(1,31):
+            var route_id: String="thanh_truc_lam" if index==1 else "hunt_r%02d"%index
+            var art_row:=APPROVED_ART.entry_for_route(route_id)
+            var texture:=APPROVED_ART.load_route(route_id)
+            if texture==null or art_row.is_empty():
+                push_error("REALM30_APPROVED_ART_IMPORT_FAIL "+route_id)
+                quit(1)
+                return
+            var row: Dictionary=routes.get(route_id,{})
+            if str(row.get("activation",""))=="verified_finite_projection":
+                var projected=APPROVED_FINITE.new()
+                if not projected.configure(route_id,art_row):
+                    push_error("REALM30_PROJECTION_IMPORT_FAIL "+route_id)
+                    quit(1)
+                    return
+                for probe in [Vector2.ZERO,Vector2(4.2,3.6),Vector2(18,10),Vector2(32.9,17.3),Vector2(36,20)]:
+                    if projected.inverse(projected.project(probe)).distance_to(probe)>0.025:
+                        push_error("REALM30_GEOMETRY_INVERSE_FAIL "+route_id)
+                        quit(1)
+                        return
+                eligible.append(index)
+        finite_realms=[]
+        if not eligible.is_empty():
+            for index in [eligible[0],eligible[floori(eligible.size()/2.0)],eligible.back()]:
+                if not finite_realms.has(index):
+                    finite_realms.append(index)
+        print("REALM30_APPROVED_IMPORT count=30 finite_ready=",eligible)
     for realm in finite_realms:
         var route: String="hunt_r%02d"%realm
         var state:=SimulationState.new()
@@ -293,7 +332,12 @@ func _run() -> void:
                 "aschar_school":SectASCharCandidateBridgeV1.visual_school_for_disciple(disciple),
                 "aschar_sex":str(DiscipleActorVisualCatalog.visual_sex_for_disciple(disciple))}
             presenter.set_actor_view_metadata(view_rows)
-        for frame in range(100 if realm30_runtime else 5):
+        if approved_only:
+            presenter._biome_intro_active=false
+            presenter._biome_intro_factor=1.0
+            presenter._sync_biome_camera()
+            presenter.queue_redraw()
+        for frame in range(12 if approved_only else (100 if realm30_runtime else 5)):
             await process_frame
             await RenderingServer.frame_post_draw
         var actual:=presenter.biome_draw_receipt()
@@ -309,18 +353,19 @@ func _run() -> void:
                 push_error("REALM30_TACTICAL_RADAR_MISSING realm="+str(realm)+" receipt="+str(actual))
                 quit(1)
                 return
-            if int(actual.get("foreground_items",0))<=0:
+            if not approved_only and int(actual.get("foreground_items",0))<=0:
                 push_error("REALM30_FOREGROUND_OCCLUSION_QUEUE_EMPTY realm="+str(realm)+" receipt="+str(actual))
                 quit(1)
                 return
         var image:=viewport.get_texture().get_image()
         var image_name: String="R%02d_finite_encounter.png"%realm
-        if str(actual.get("route_id",""))!=route or int(actual.get("pages",0))!=(6 if realm==2 and not natural.is_empty() else 5) or (actual.get("drawn_ids",[]) as Array).is_empty() or before!=session.battle.actors or before_time!=session.battle.now or image==null or image.save_png(out.path_join(image_name))!=OK:
+        var visual_ok: bool=bool(actual.get("approved_finite_geometry_active",false)) and not bool(actual.get("legacy_atlas_surface_drawn",true)) if approved_only else (int(actual.get("pages",0))==(6 if realm==2 and not natural.is_empty() else 5) and not (actual.get("drawn_ids",[]) as Array).is_empty())
+        if str(actual.get("route_id",""))!=route or not visual_ok or before!=session.battle.actors or before_time!=session.battle.now or image==null or image.save_png(out.path_join(image_name))!=OK:
             push_error("Finite encounter renderer gate failed "+route)
             quit(1)
             return
         var clip: Dictionary={}
-        if golden_only:
+        if golden_only and not approved_only:
             # Isolated real encounter. Advance through the existing session
             # authority, never fabricate casts, impact or actor positions.
             var frame_dir:=out.path_join("R%02d_frames"%realm)

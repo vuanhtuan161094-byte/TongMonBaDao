@@ -3,6 +3,7 @@ extends Node2D
 
 const PVE_REALM30_RUNTIME_WORLD_SCRIPT := preload("res://src/presentation/p3/pve_realm30_runtime_world_v1.gd")
 const APPROVED_REALM_ART := preload("res://src/presentation/p3/pve_approved_realm_art_v1.gd")
+const APPROVED_FINITE_GEOMETRY := preload("res://src/presentation/p3/pve_approved_finite_geometry_v1.gd")
 const BIOME_WORLD_CENTER := Vector2(95.5,95.5)
 const BIOME_WORLD_CELLS_PER_ARENA_CELL := 1.2
 const BIOME_INTRO_SECONDS := 1.55
@@ -66,6 +67,23 @@ var _biome_spawn_positions: Dictionary = {"disciple": [], "monster": []}
 var _biome_foreground_count := 0
 var _approved_arrival_texture: Texture2D
 var _approved_arrival_row: Dictionary = {}
+var _approved_finite = APPROVED_FINITE_GEOMETRY.new()
+
+func _uses_approved_finite() -> bool:
+    if jxqy2.active or _approved_arrival_texture==null or not _approved_finite.ready() or battle==null or battle.world_mode or _grid_size()!=Vector2(36,20):
+        return false
+    for actor in battle.actors.values():
+        if str(actor.get("tier",""))=="boss":
+            return false
+    return true
+
+func _approved_view() -> Transform2D:
+    return _approved_finite.view(stage_rect,_camera_center,spectator_zoom()*_biome_intro_factor)
+
+func _actor_draw_zoom() -> float:
+    # Never enlarge a sprite beyond the source-pixel envelope just because
+    # the viewport is smaller than the approved plate. No source resampling.
+    return minf(spectator_zoom(),_approved_view().x.x) if _uses_approved_finite() else spectator_zoom()
 
 func set_biome_region(route_id: String) -> void:
     if route_id==_biome_route_id:
@@ -80,6 +98,7 @@ func set_biome_region(route_id: String) -> void:
     _biome_profile.clear()
     _approved_arrival_texture=null
     _approved_arrival_row.clear()
+    _approved_finite=APPROVED_FINITE_GEOMETRY.new()
     _biome_runtime_receipt.clear()
     _biome_map_id=""
     _biome_map_name=""
@@ -103,6 +122,7 @@ func set_biome_region(route_id: String) -> void:
     _biome_route_id=route_id
     _approved_arrival_row=APPROVED_REALM_ART.entry_for_route(route_id)
     _approved_arrival_texture=APPROVED_REALM_ART.load_route(route_id)
+    _approved_finite.configure(route_id,_approved_arrival_row)
     _biome_runtime_receipt=configured.duplicate(true)
     _biome_viewport=SubViewport.new()
     _biome_viewport.name="Realm30BattlefieldViewport"
@@ -130,6 +150,10 @@ func set_biome_region(route_id: String) -> void:
 
 func _sync_biome_camera() -> void:
     if _biome_viewport==null or _biome_world==null:
+        return
+    if _uses_approved_finite():
+        _biome_viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+        _biome_view_zoom=-1.0
         return
     var pixels:=Vector2i(maxi(1,roundi(stage_rect.size.x)),maxi(1,roundi(stage_rect.size.y)))
     var grid:=_grid_size()
@@ -187,7 +211,16 @@ func biome_draw_receipt() -> Dictionary:
     receipt["runtime_integration"]=_biome_world.call("runtime_receipt")
     receipt["approved_scenic_arrival_loaded"]=_approved_arrival_texture!=null
     receipt["approved_scenic_arrival_png_sha256"]=str(_approved_arrival_row.get("png_sha256","")) if _approved_arrival_texture!=null else ""
-    receipt["approved_scenic_art_is_physical_terrain"]=false
+    receipt["approved_scenic_art_is_physical_terrain"]=_uses_approved_finite()
+    receipt["approved_finite_geometry_active"]=_uses_approved_finite()
+    receipt["legacy_atlas_surface_drawn"]=not _uses_approved_finite()
+    if _uses_approved_finite():
+        receipt["camera_projection"]="approved_blender_source_grid"
+        receipt["foreground_items"]=0
+        receipt["source_geometry_sha256"]=_approved_finite.row.get("source_geometry_sha256","")
+        receipt["arena_binding"]=_approved_finite.row.get("arena",{}).duplicate(true)
+        receipt["arena_binding"].erase("projected_vertices")
+        receipt["collision_policy"]="existing finite rectangle, conservative source clearance; no new simulation rules"
     return receipt
 var _source_atlas := CombatV5SourceAAtlas.new()
 var _monster_animation_atlas = PVE_MONSTER_ANIMATION_ATLAS_SCRIPT.new()
@@ -910,6 +943,8 @@ func spectator_zoom() -> float:
 func point_on_map(logical_position: Vector2) -> Vector2:
     if jxqy2.active:
         return stage_rect.get_center()+(jxqy2.project(logical_position)-jxqy2.project(_camera_center))*Jxqy2SourceSliceV1.BASE_SCALE*spectator_zoom()
+    if _uses_approved_finite():
+        return _approved_view()*_approved_finite.project(logical_position)
     if _biome_world != null:
         var map_cell := BIOME_WORLD_CENTER+(logical_position-_grid_size()*0.5)*BIOME_WORLD_CELLS_PER_ARENA_CELL
         var camera: Camera2D = _biome_world.camera
@@ -932,6 +967,8 @@ func logical_from_map(map_position: Vector2) -> Vector2:
     if jxqy2.active:
         var pixel := jxqy2.project(_camera_center)+(map_position-stage_rect.get_center())/(Jxqy2SourceSliceV1.BASE_SCALE*maxf(0.01,spectator_zoom()))
         return jxqy2.unproject(pixel).clamp(Vector2.ZERO,_grid_size())
+    if _uses_approved_finite():
+        return _approved_finite.inverse(_approved_view().affine_inverse()*map_position)
     if _biome_world != null:
         var camera: Camera2D = _biome_world.camera
         var projected := camera.position+(map_position-stage_rect.get_center())/maxf(0.01,camera.zoom.x)
@@ -1433,13 +1470,13 @@ func _source_a_floor_point(world_position: Vector2) -> Vector2:
 func _draw_source_a_foot_shadow(at: Vector2, art_key: String, clip_name: String,
         facing: Vector2, age: float, art_scale: float, selected: bool) -> void:
     var frame: Dictionary = _source_atlas.frame_region(art_key,clip_name,facing,age)
-    var width := 42.0*spectator_zoom()
+    var width := 42.0*_actor_draw_zoom()
     if not frame.is_empty():
         var ratio := art_scale*float(frame.get("scale",1.0))
         var source: Rect2 = frame.get("source",Rect2())
         width = maxf(28.0,source.size.x*ratio*0.62)
-    var height := maxf(9.0*spectator_zoom(),width*0.25)
-    var foot := at+Vector2(0.0,2.0*spectator_zoom())
+    var height := maxf(9.0*_actor_draw_zoom(),width*0.25)
+    var foot := at+Vector2(0.0,2.0*_actor_draw_zoom())
     draw_set_transform(foot,0.0,Vector2(width*0.5,height*0.5))
     draw_circle(Vector2.ZERO,1.0,Color(0.015,0.025,0.02,0.09))
     draw_circle(Vector2.ZERO,0.78,Color(0.015,0.025,0.02,0.08))
@@ -1469,6 +1506,10 @@ func _draw() -> void:
                 return a["foot"].y < b["foot"].y
             return int(a["layer"]) < int(b["layer"])
         )
+    elif _uses_approved_finite():
+        _approved_finite.draw_surface(self,stage_rect,_approved_arrival_texture,_approved_view())
+        _draw_biome_arena_boundary()
+        _draw_biome_atmosphere()
     elif _biome_viewport!=null and _biome_world!=null:
         draw_texture_rect(_biome_viewport.get_texture(),stage_rect,false)
         _append_biome_foreground_commands(foreground)
@@ -1542,9 +1583,9 @@ func _draw() -> void:
             if str(foreground_command.get("kind",""))=="biome_vegetation":
                 _draw_biome_static_item(foreground_command["data"])
             else:
-                jxqy2.draw_map_command(self,foreground_command,spectator_zoom())
+                jxqy2.draw_map_command(self,foreground_command,_actor_draw_zoom())
             foreground_index += 1
-        if jxqy2.active and not stage_rect.grow(100.0).has_point(at):
+        if (jxqy2.active or _uses_approved_finite()) and not stage_rect.grow(100.0).has_point(at):
             continue # Off-screen actors must not stack nameplates at the edge.
         var side := str(actor.get("side",""))
         var alive := float(actor["hp"]) > 0.0
@@ -1581,15 +1622,15 @@ func _draw() -> void:
                 screen_facing = facing
             var cue: Dictionary = _action_cues.get(str(id),{})
             art_used = PveASCharFrameRendererV1.draw_live_v3_actor(self,school,sex,
-                action,at,screen_facing,age,0.22*spectator_zoom(),cue)
+                action,at,screen_facing,age,0.22*_actor_draw_zoom(),cue)
             if art_used:
                 # The pair's maximum measured upward extent is 203 source px.
-                hp_y = -87.0*spectator_zoom()
+                hp_y = -87.0*_actor_draw_zoom()
             else:
                 art_used = PveASCharFrameRendererV1.draw_actor(self,school,sex,
-                    action,at,facing,age,0.22*spectator_zoom())
+                    action,at,facing,age,0.22*_actor_draw_zoom())
                 if art_used:
-                    hp_y = -72.0*spectator_zoom()
+                    hp_y = -72.0*_actor_draw_zoom()
         # Shared frame-by-frame monster atlas for the current live common
         # species. The presenter reads its existing action cue; combat position,
         # timing and damage remain owned by MapBattleV2.
@@ -1607,7 +1648,7 @@ func _draw() -> void:
                 if not frame.is_empty():
                     var source: Rect2 = frame["source"]
                     var anchor: Vector2 = frame["anchor"]
-                    var frame_scale := float(frame["scale"])*spectator_zoom()
+                    var frame_scale := float(frame["scale"])*_actor_draw_zoom()
                     var flip_h := bool(frame.get("flip_h",false))
                     var transform_scale := Vector2(-frame_scale if flip_h else frame_scale,frame_scale)
                     var tint := Color.WHITE
@@ -1622,11 +1663,11 @@ func _draw() -> void:
             var world_position: Vector2 = visual_position(str(id),actor["position"])
             var facing: Vector2 = _facing.get(str(id),Vector2.RIGHT)
             var pixel_facing := jxqy2.project(world_position+facing)-jxqy2.project(world_position)
-            hp_y = jxqy2.draw_actor(self,actor,clip,pixel_facing,at,spectator_zoom())
+            hp_y = jxqy2.draw_actor(self,actor,clip,pixel_facing,at,_actor_draw_zoom())
             art_used = true
         elif not art_used and side != "disciple" and enable_source_vl_art and not jxqy2.active and not art_key.is_empty():
             var clip := _actor_clip(str(id),alive)
-            var art_scale := (1.85 if tier == "boss" else (1.12 if art_key == "wolf" else 1.0))*spectator_zoom()
+            var art_scale := (1.85 if tier == "boss" else (1.12 if art_key == "wolf" else 1.0))*_actor_draw_zoom()
             var source_a_selected := str(id) == source_a_selected_actor_id
             _draw_source_a_foot_shadow(at,art_key,str(clip["name"]),
                 _facing.get(str(id),Vector2.RIGHT),float(clip["age"]),art_scale,
@@ -1649,10 +1690,10 @@ func _draw() -> void:
             draw_row[draw_kind] = int(draw_row.get(draw_kind,0))+1
             _r02_actor_art_draws[receipt_key] = draw_row
         if not art_used:
-            draw_circle(at+Vector2(0.0,2.0),(radius+2.0)*spectator_zoom(),BORDER)
-            draw_circle(at,radius*spectator_zoom(),fill)
+            draw_circle(at+Vector2(0.0,2.0),(radius+2.0)*_actor_draw_zoom(),BORDER)
+            draw_circle(at,radius*_actor_draw_zoom(),fill)
         if tier == "boss" and alive:
-            draw_arc(at,maxf(15.0,radius+3.0)*spectator_zoom(),
+            draw_arc(at,maxf(15.0,radius+3.0)*_actor_draw_zoom(),
                 0.0,TAU,24,Color(0.94,0.73,0.39,0.85),1.5)
         if enable_source_vl_art and alive:
             var selected_actor := str(id) == source_a_selected_actor_id
