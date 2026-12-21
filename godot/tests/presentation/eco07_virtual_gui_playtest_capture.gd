@@ -2661,6 +2661,23 @@ func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expect
 # Scoped native review: existing actual buttons, physical mouse input, no
 # production transaction or earned Save. Other ECO07 modes are unchanged.
 func _capture_ui_foundation(out: String) -> bool:
+    # Real rendered native scene is mandatory, not merely imported artwork.
+    var world := screen.get("iso_world") as SectIsometricWorldV1
+    if world == null or not world.imperial_native_active:
+        return _fail("Foundation canonical MAP01 native inactive; fallback forbidden")
+    if not world.imperial_space.living_source_ready or not world.imperial_space.mining_r61_active:
+        return _fail("Foundation canonical MAP01 living/mining source not active")
+    var deadline := Time.get_ticks_msec()+30000
+    while not world.imperial_native_draw_logged and Time.get_ticks_msec()<deadline:
+        await process_frame
+    if not world.imperial_native_active or not world.imperial_native_draw_logged:
+        return _fail("Foundation canonical MAP01 native draw not observed")
+    var proof := FileAccess.open(out.path_join("map-runtime-proof.json"),FileAccess.WRITE)
+    if proof == null:
+        return _fail("Foundation cannot record canonical map identity")
+    proof.store_string(JSON.stringify({"imperial_native_active":world.imperial_native_active,"imperial_native_draw_logged":world.imperial_native_draw_logged,"living_source_ready":world.imperial_space.living_source_ready,"mining_r61_active":world.imperial_space.mining_r61_active,"native_manifest_sha256":FileAccess.get_sha256("res://art/map01/imperial_native/manifest.json"),"living_manifest_sha256":FileAccess.get_sha256("res://art/map01/imperial_native/living/complete_manifest.json")}))
+    proof.close()
+    print("FOUNDATION_CANONICAL_MAP_DRAWN")
     var bar := screen.get_node_or_null("PlayerBottomBar") as Control
     if bar == null:
         return _fail("Foundation navigation missing")
@@ -2682,9 +2699,11 @@ func _capture_ui_foundation(out: String) -> bool:
         return _fail("Foundation live HUD labels missing")
     var top := resource.get_parent() as Control
     if top == null or not top.get_global_rect().encloses(resource.get_global_rect()) or time.get_global_rect().intersects(resource.get_global_rect()):
-        return _fail("Foundation live status outside HUD or overlaps clock")
+        return _fail("Foundation live status outside HUD or overlaps clock: top=%s clock=%s status=%s" % [str(top.get_global_rect()) if top!=null else "missing",str(time.get_global_rect()),str(resource.get_global_rect())])
     if not await _capture(out.path_join("00_foundation_map.png")):
         return false
+    if not world.imperial_native_active or not world.imperial_native_draw_logged:
+        return _fail("Foundation canonical map lost during capture")
     await _v9_click_roof(buttons[1])
     for i in range(5):
         await process_frame

@@ -322,6 +322,10 @@ static func sync_hud_values(resource_label: Label, treasury_text: String, stone_
     (treasury.get_parent() as Control).tooltip_text = "Quỹ tông môn: "+treasury_exact
     (stone.get_parent() as Control).tooltip_text = "Linh Thạch: "+stone_exact
     resource_label.text = detail
+    # The superclass briefly writes a two-line ledger, which can grow a
+    # Label's minimum height. Restore the single-line bounds after text settles.
+    resource_label.size = Vector2(380,24)
+    resource_label.set_deferred("size",Vector2(380,24))
     # Keep the complete canonical Warehouse tooltip supplied by super.
     return true
 
@@ -339,7 +343,7 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
             for child in top.get_children():
                 if child is Label and (child as Label).text == "TÔNG MÔN BÁ ĐẠO":
                     child.hide()
-            time_label.position = Vector2(310,9)
+            time_label.position = Vector2(310,6)
             time_label.size = Vector2(380,26)
             time_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
             time_label.add_theme_font_size_override("font_size",TYPE_SCALE["body"])
@@ -350,7 +354,8 @@ static func skin_hud(root: Control, resource_label: Label, time_label: Label) ->
         _hud_balance_chip(top,"ImperialTreasuryChip","Quỹ tông môn","resources/gold_orb",Vector2(833,15),Vector2(205,40))
         _hud_balance_chip(top,"ImperialStoneChip","Linh Thạch","resources/ling_stone",Vector2(1044,15),Vector2(222,40))
         # Secondary live status shares the time group, not the lower edge.
-        resource_label.position = Vector2(310,36)
+        resource_label.position = Vector2(310,39)
+        resource_label.autowrap_mode = TextServer.AUTOWRAP_OFF
         resource_label.size = Vector2(380,24)
         resource_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         resource_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
