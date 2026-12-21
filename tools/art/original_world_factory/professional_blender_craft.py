@@ -4,15 +4,45 @@ All operations restricted to offline art; placement, camera, lighting and consum
 import bpy,math,random
 from mathutils import Vector
 def source_pbr(root,provenance):
+    """PXT06 editable source archive stores images packed inside terrain.blend.
+    Resolve exact original bytes by manifest SHA256; no basename-only substitution.
+    """
+    import hashlib
+    from pathlib import Path
+    from pve_pxt06_ingest import fetch
+    packed={}
+    for im in bpy.data.images:
+        for entry in im.packed_files:
+            pf=entry.packed_file
+            if pf:
+                digest=hashlib.sha256(pf.data).hexdigest()
+                packed.setdefault(digest,im)
     images={}
     for name in ("leafy_grass","forest_floor","grass_path_2","mossy_rock","grassy_cobblestone","wood_planks"):
         asset=provenance["assets"][name]
+        assert asset["license"]=="CC0"
         for channel,path in asset["maps"].items():
-            p=root/path
-            assert p.is_file(),p
-            im=bpy.data.images.load(str(p),check_existing=True)
+            basename=Path(path).name
+            records=[f for f in asset["files"] if Path(f["path"]).name==basename]
+            assert len(records)==1,(name,channel,records)
+            rec=records[0];expected=rec["sha256"]
+            im=packed.get(expected)
+            if im is not None:
+                source="verified packed master"
+            else:
+                p=root/path
+                if p.is_file():
+                    data=p.read_bytes();source="verified loose source"
+                else:
+                    # Only retrieve the exact missing original channel, not the library.
+                    assert rec["url"].startswith("https://dl.polyhaven.org/")
+                    data=fetch(rec["url"]);source="verified original channel recovery"
+                assert len(data)==rec["bytes"] and hashlib.sha256(data).hexdigest()==expected,(name,channel,"source mismatch")
+                p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+                im=bpy.data.images.load(str(p),check_existing=False);im.pack()
             if channel!="diff":im.colorspace_settings.name="Non-Color"
-            im.pack();images[(name,channel)]=im
+            images[(name,channel)]=im
+            print("CRAFT_PBR",name,channel,source,expected,flush=True)
     return images
 def node_image(t,im,position,scale):
     v=t.nodes.new("ShaderNodeVectorMath");v.operation="SCALE";v.inputs["Scale"].default_value=scale
