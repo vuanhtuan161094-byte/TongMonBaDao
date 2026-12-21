@@ -5,10 +5,10 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import {chromium} from 'playwright';
 const [modelsArg,outArg,mode='baseline'] = process.argv.slice(2);
-if(!['baseline','lookdev'].includes(mode))throw Error('unknown probe mode');
+if(!['baseline','lookdev','reconstruction'].includes(mode))throw Error('unknown probe mode');
 const models=path.resolve(modelsArg), out=path.resolve(outArg), deps=path.resolve('node_modules');
 await fs.mkdir(out,{recursive:true});
-const candidates=mode==='lookdev' ? [
+const candidates=mode==='reconstruction' ? JSON.parse(await fs.readFile(path.join(models,'reconstruction_receipt.json'),'utf8')).variants.map(v=>({id:v.id,file:v.id+'.glb',sha256:v.sha256,bytes:v.bytes,expected:{meshes:1,materials:1,textures:3,skins:0,animations:0},triangles:19122})) : mode==='lookdev' ? [
   {id:'male_static_costume',file:'male_costume.glb',sha256:'e25dde86b8f9f0821a8f4122c3f0e2b20610e2b8bc894856a96dc0d49ecc5ea4',bytes:1637924,expected:{meshes:1,materials:1,textures:3,skins:0,animations:0},triangles:19122},
   {id:'ancient_warrior',file:'ancient_warrior.glb',bytes:2249308,expected:{meshes:1,materials:1,textures:3,skins:0,animations:0},triangles:19664,provenance:'https://mint.gg/free-3d-models/ancient-chinese-warrior',role:'static AI-generated armor material control, not artist master'}
 ] : [
@@ -51,7 +51,7 @@ try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/');await page.waitForFunction(()=>window.ready===true);
   for(const c of candidates){
     c.renders=[];
-    const views=mode==='lookdev'?[['game_baseline',45,31.3,'baseline'],['game_sculpted',45,31.3,'sculpted'],['front_sculpted',0,0,'sculpted']]:[['front',c.id==='male_technical'?180:0,0,'baseline'],['game',c.id==='male_technical'?225:45,31.3,'baseline'],['reverse',c.id==='male_technical'?0:180,0,'baseline']];
+    const views=(mode==='lookdev'||mode==='reconstruction')?[['game_baseline',45,31.3,'baseline'],['game_sculpted',45,31.3,'sculpted'],['front_sculpted',0,0,'sculpted']]:[['front',c.id==='male_technical'?180:0,0,'baseline'],['game',c.id==='male_technical'?225:45,31.3,'baseline'],['reverse',c.id==='male_technical'?0:180,0,'baseline']];
     for(const [view,az,e,preset] of views){
       const result=await page.evaluate(([f,a,e,p])=>window.renderCandidate(f,a,e,p),[c.file,az,e,preset]);
       const png=Buffer.from(result.png,'base64');delete result.png;
@@ -60,5 +60,5 @@ try{
     }
   }
   if(errors.length)throw Error(errors.join('\n'));
-  await fs.writeFile(path.join(out,'receipt.json'),JSON.stringify({status:'RENDERED_PENDING_VISUAL',scope:mode==='lookdev'?'static same-camera lighting/material audition; no modular assembly or rig claim':'technical renderer comparison only; standard glTF fallback, not VRM MToon equivalence; no new character creation',master_approved:false,runtime_activation:false,candidates},null,2));
+  await fs.writeFile(path.join(out,'receipt.json'),JSON.stringify({status:'RENDERED_PENDING_VISUAL',scope:mode==='reconstruction'?'static derived geometry and texture; fused, no modular or rig claim':mode==='lookdev'?'static same-camera lighting/material audition; no modular assembly or rig claim':'technical renderer comparison only; standard glTF fallback, not VRM MToon equivalence; no new character creation',master_approved:false,runtime_activation:false,candidates},null,2));
 }finally{await browser?.close();server.close();}
