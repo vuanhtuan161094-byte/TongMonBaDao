@@ -59,6 +59,16 @@ try {
   await page.goto(url + '?capture=1', { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForFunction(() => window.__DRAGON_READY__ === true, null, { timeout: 120000 });
   const info = await page.evaluate(() => window.__DRAGON_INFO__);
+  await page.evaluate(() => window.__renderAt(0.18, 45, 1280, 720, 'rgba'));
+  const diagnostics = await page.evaluate(() => window.__DRAGON_DIAGNOSTICS__());
+  await fs.writeFile(path.join(out, 'preflight-diagnostics.json'), JSON.stringify(diagnostics, null, 2) + '\n');
+  await fs.writeFile(path.join(out, 'browser-errors.json'), JSON.stringify({ consoleErrors, pageErrors }, null, 2) + '\n');
+  await page.screenshot({ path: path.join(out, 'preflight-composite.png'), fullPage: false, omitBackground: false });
+  await page.screenshot({ path: path.join(out, 'preflight-alpha.png'), fullPage: false, omitBackground: true });
+  console.log('CREATURE_PREFLIGHT', JSON.stringify({ diagnostics, consoleErrors, pageErrors }));
+  if (consoleErrors.length || pageErrors.length || diagnostics.base.alphaPixels === 0 || diagnostics.emission.alphaPixels === 0 || diagnostics.composite.alphaPixels === 0 || diagnostics.glError !== 0) {
+    throw new Error('Creature WebGL preflight failed: ' + JSON.stringify({ diagnostics, consoleErrors, pageErrors }));
+  }
   if (!info || info.bones !== 37) throw new Error('Expected 37 source bones; received ' + (info && info.bones));
   if (!info.clips || info.clips.length !== 5) throw new Error('Expected all five source animation clips');
   if (!info.renderer || !info.renderer.webgl2) throw new Error('WebGL2 is unavailable in the capture browser');
@@ -129,7 +139,8 @@ try {
   ], { encoding: 'utf8' });
   const videoInfo = JSON.parse(probe).streams[0];
   if (videoInfo.width !== 1280 || videoInfo.height !== 720) throw new Error('Video dimensions are not 1280x720');
-  if (consoleErrors.length || pageErrors.length) throw new Error('Browser errors occurred during rendering');
+  await fs.writeFile(path.join(out, 'browser-errors.json'), JSON.stringify({ consoleErrors, pageErrors }, null, 2) + '\n');
+  if (consoleErrors.length || pageErrors.length) throw new Error('Browser errors occurred during rendering: ' + JSON.stringify({ consoleErrors, pageErrors }));
 
   const manifest = {
     status: 'THREEJS_RENDERED_PENDING_VISUAL_REVIEW',
@@ -177,6 +188,7 @@ try {
   await fs.writeFile(path.join(out, 'browser-errors.json'), JSON.stringify({ consoleErrors, pageErrors }, null, 2) + '\n');
   console.log(JSON.stringify({ status: manifest.status, video: videoInfo, directions: directions.length, framesPerDirection: sequenceFrames, sourceSha, renderer: info.renderer }, null, 2));
 } catch (error) {
+  await fs.writeFile(path.join(out, 'browser-errors.json'), JSON.stringify({ consoleErrors, pageErrors }, null, 2) + '\n');
   await fs.writeFile(path.join(out, 'capture-error.txt'), (error.stack || error.message || String(error)) + '\n');
   throw error;
 } finally {

@@ -522,6 +522,42 @@ function renderAt(time, angleDegrees, width, height, mode) {
   renderer.render(postScene, postCamera);
 }
 
+window.__DRAGON_DIAGNOSTICS__ = () => {
+  const width = renderer.domElement.width;
+  const height = renderer.domElement.height;
+  const scan = (data) => {
+    let alphaPixels = 0;
+    let colorPixels = 0;
+    let maxAlpha = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const a = data[i + 3];
+      if (a > 0) alphaPixels++;
+      if (data[i] > 2 || data[i + 1] > 2 || data[i + 2] > 2) colorPixels++;
+      if (a > maxAlpha) maxAlpha = a;
+    }
+    return { alphaPixels, colorPixels, maxAlpha, totalPixels: data.length / 4 };
+  };
+  const basePixels = new Uint8Array(width * height * 4);
+  const emissionPixels = new Uint8Array(width * height * 4);
+  renderer.readRenderTargetPixels(baseTarget, 0, 0, width, height, basePixels);
+  renderer.readRenderTargetPixels(emissionTarget, 0, 0, width, height, emissionPixels);
+  const probe = document.createElement('canvas');
+  probe.width = width;
+  probe.height = height;
+  const context = probe.getContext('2d', { willReadFrequently: true });
+  context.drawImage(renderer.domElement, 0, 0);
+  const canvasPixels = context.getImageData(0, 0, width, height).data;
+  const gl = renderer.getContext();
+  return {
+    base: scan(basePixels),
+    emission: scan(emissionPixels),
+    composite: scan(canvasPixels),
+    glError: gl.getError(),
+    draw: { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles },
+    canvas: { width, height, alpha: renderer.getContextAttributes().alpha }
+  };
+};
+
 window.__renderAt = (time, angle, width, height, mode = 'rgba') => {
   renderAt(time, angle, width, height, mode);
   return true;
