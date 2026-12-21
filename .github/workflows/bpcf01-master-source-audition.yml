@@ -5,11 +5,13 @@ on:
     paths:
       - 'tools/game-production/character-studio/bpcf01_*'
       - '.github/workflows/bpcf01-master-source-audition.yml'
+      - 'tools/vfx/studio_v2/spectral_master_audition.py'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audition:
+    if: ${{ !startsWith(github.event.head_commit.message, 'art(vfx): spectral master audition') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -48,5 +50,63 @@ jobs:
         with:
           name: bpcf01-${{ matrix.candidate }}-${{ github.sha }}
           path: bpcf-output/
+          retention-days: 14
+          if-no-files-found: warn
+
+  spectral-master:
+    if: ${{ startsWith(github.event.head_commit.message, 'art(vfx): spectral master audition') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [dragon, fairy]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/vfx/studio_v2
+      - name: Recover original Hanfu candidate from exact prior artifact
+        if: matrix.candidate == 'fairy'
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 50520239007
+          name: bpcf01-female_costume-09d7680420fc87edd97ef30028d63a93fb14b0cb
+          github-token: ${{ github.token }}
+          path: source-recovery
+      - name: Acquire candidate bytes
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          mkdir -p spectral-output
+          if [ "$CANDIDATE" = fairy ]; then
+            cp source-recovery/original.glb "$RUNNER_TEMP/model.glb"
+            echo "1c4784138063471067f417834faa50b1d5437b7a1fb089df44fe197b8f5ae6e8  $RUNNER_TEMP/model.glb" | sha256sum -c -
+          else
+            curl -fL --retry 2 --connect-timeout 15 --max-time 120 --max-filesize 20000000 https://vinish-models.pages.dev/dragons/eastern-dragon.glb -o "$RUNNER_TEMP/model.glb"
+            echo "Eastern Dragon by vinish.dev, https://vinish.dev/free-3d-models/dragons, CC BY 4.0; spectral material modification" > spectral-output/CREDITS.txt
+          fi
+      - name: Install existing Blender toolchain
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender ffmpeg
+      - name: Actual Blender candidate render
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          blender -b -t 4 --python-exit-code 1 --python tools/vfx/studio_v2/spectral_master_audition.py -- "$CANDIDATE" "$RUNNER_TEMP/model.glb" spectral-output 2>&1 | tee spectral-output/blender.log
+          if [ "$CANDIDATE" = dragon ]; then
+            for d in spectral-output/az*; do
+              ffmpeg -v error -framerate 16 -i "$d/%03d.png" -vf "format=rgba,split[a][b];[b]drawbox=x=0:y=0:w=iw:h=ih:color=0x141c24:t=fill:replace=1[bg];[bg][a]overlay=format=auto,format=yuv420p" -c:v libx264 -crf 19 "$d.mp4"
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spectral-master-${{ matrix.candidate }}-${{ github.sha }}
+          path: spectral-output/
           retention-days: 14
           if-no-files-found: warn
