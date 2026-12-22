@@ -2353,3 +2353,217 @@ Executed JS event receipts:
 
 
 Source-specific proxy render, not actual browser or full 29-kit; syntax checked. Exact native/typed/learning/mastery balance OPEN; F07 natural choice and support opportunity cost still OPEN. No forced full test quota, no owner lock. Continue P07,F08,P09,F10,F11,P12,F13,P14,F15,P16,P18,F19,F20,F21,P22,P24,P26,F27,P28,F29,P30 consecutively, do not ask owner vote at intermediate step. No gameplay/CI/Save/main.
+
+## DTR03 — sequential P07/F08/P09/F10/F11/P12/F13/P14 (2026-12-22 ICT)
+Base c3a55622ae7e52132faeef33e008758d071c3656; same DTR02 shell, no new Studio; scope model availability 16/29 (includes partial F10 main-only). Actual source gates separate from model; no owner lock.
+
+### P07 — Thanh Lộ — Dược Tuyền
+1. **Nhận diện:** P07 Thanh Lộ — Thanh Lộ — Dược Tuyền. F05 giải độc thật khi bản thân thiếu HP, kết Thanh Lộ hồi hữu hạn; Tiên/Thần chia kỳ hồi thay tức thời.
+
+2. **Học:** R7/R17/R27 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** Self P, actual missing HP, không cast, một receipt/nguồn. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** F05 actual cleanse, hồi clamp thiếu HP, full HP no proc; ngân sách P riêng, không create dose.
+
+5. **Biến cố:** Chính F05 giải độc thật khi bản thân thiếu HP, kết Thanh Lộ hồi hữu hạn; Tiên/Thần chia kỳ hồi thay tức thời. Phụ N/A; hiếm N/A; cực hiếm N/A. Forced only after admitted source.
+
+6. **Thành thạo:** Nhân L1 hồi tức, L25–100 chất lượng; Tiên L1 kế thừa, hai kỳ là ứng viên tradeoff; Thần giữ, L50/75/100 tinh luyện.
+
+7. **Chuyên tinh:** N/A Unlock/cost OPEN.
+
+8. **Tương tác:** F05 actual cleanse, hồi clamp thiếu HP, full HP no proc; ngân sách P riêng, không create dose. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Niche phòng độc, không ép địch có độc; no poison E.
+
+10. **Trình bày:** Độc tách / Dược lộ / Hồi kỳ / Tắt · event-linked proxy
+
+11. **Bằng chứng:** JX3 + LE support, chuyển hóa hồi sau actual cleanse, không heal thừa. S01: Hồi HP thực 2 event, HP 82 vs F05 79; no source không hồi.
+
+12. **Quyết định:** Candidate owner review, Niche phòng độc, không ép địch có độc; no poison E. No numeric/native/art LOCK.
+
+### F08 — Thiên Châm Dẫn Mạch
+1. **Nhận diện:** F08 Dẫn Dược — Thiên Châm Dẫn Mạch. Châm xuyên thực theo swept path. Thân trúng ghi Vết riêng; Tiên mở phân nhánh, Thần Vũ Châm hình quạt hiếm.
+
+2. **Học:** R8/R18/R28 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** Aim6, length7/4.8 khi quạt, speed10; LOS/body swept, dedup root/gen; .45+.25 body. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** Vết owner/gen marker, 4s fixture; từng contact có direct, branch budget chia; không Vết nếu dead/immune; không tự DoT.
+
+5. **Biến cố:** Chính Châm xuyên thực theo swept path. Thân trúng ghi Vết riêng; Tiên mở phân nhánh, Thần Vũ Châm hình quạt hiếm. Phụ Tiên L50 phân hai nhánh; hiếm Thần L75 quạt ba tuyến; cực hiếm N/A. Forced only after admitted source.
+
+6. **Thành thạo:** Nhân L1 tuyến, L25–100 tinh luyện; Tiên L1 kế thừa, L50 phân hai; Thần L1 giữ, L75 Vũ Châm ba tuyến, L100 tinh luyện.
+
+7. **Chuyên tinh:** Tiên L50 phân hai nhánh Unlock/cost OPEN.
+
+8. **Tương tác:** Vết owner/gen marker, 4s fixture; từng contact có direct, branch budget chia; không Vết nếu dead/immune; không tự DoT. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss châm direct; pack tuyến đông; E fallback.
+
+10. **Trình bày:** Tụ châm / Xuyên tuyến / Vết dẫn / Tàn · event-linked proxy
+
+11. **Bằng chứng:** R19 K72, Tale of Immortal wood/Grim Dawn. Học xuyên tuyến thật, không copy hit mỗi visual. S02: Quạt 4 contact, distinct root/target 4; Boss Nhân 2.
+
+12. **Quyết định:** Candidate owner review, Boss châm direct; pack tuyến đông; E fallback. No numeric/native/art LOCK.
+
+### P09 — Di Chủ — Cổ Thoát Xác
+1. **Nhận diện:** P09 Di Chủ — Di Chủ — Cổ Thoát Xác. Khi host chết trước M, linh cổ thoát ra bay tới thân mới hợp lệ và tiếp tục lịch tuyệt đối. Thân mới có cổ cùng chủ thì không nhận.
+
+2. **Học:** R11/R21 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** P death receipt, 3 ô, path speed7, LOS; owner source, không cast. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** Một hop token, shared F27 sau; nguồn rekey trước đích, hao hữu hạn, no paid reset; men cũ hết; in transit không tick; no target discard.
+
+5. **Biến cố:** Chính Khi host chết trước M, linh cổ thoát ra bay tới thân mới hợp lệ và tiếp tục lịch tuyệt đối. Thân mới có cổ cùng chủ thì không nhận. Phụ N/A; hiếm N/A; cực hiếm N/A. Forced only after admitted source.
+
+6. **Thành thạo:** Tiên L1 chuyển gần; L25/50/75/100 tinh luyện leash/hao; Thần L1 giữ, chọn ưu tiên Vết là ứng viên chưa model.
+
+7. **Chuyên tinh:** N/A Unlock/cost OPEN.
+
+8. **Tương tác:** Một hop token, shared F27 sau; nguồn rekey trước đích, hao hữu hạn, no paid reset; men cũ hết; in transit không tick; no target discard. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Pack có lợi, Boss đơn no proc; không bắt spawn adds.
+
+10. **Trình bày:** Host gục / Cổ thoát / Bay thật / Nhập chủ · event-linked proxy
+
+11. **Bằng chứng:** JX3 + GW2 Epidemic; giữ tuổi và finite stock, loại copy toàn trạng thái. S03: 1 chuyển thật, mỗi ổ shared hop một lần; giữ M/T, ledger conserved.
+
+12. **Quyết định:** Candidate owner review, Pack có lợi, Boss đơn no proc; không bắt spawn adds. No numeric/native/art LOCK.
+
+### F10 — Vạn Cổ Phệ Giới — Cổ Vương
+1. **Nhận diện:** F10 Vạn Cổ Phệ Giới — Vạn Cổ Phệ Giới — Cổ Vương. Cổ môn triệu đội cổ hội kích theo nhóm, Cổ Vương terminal độc lập. Cổ chín optional harvest giữ hướng nhưng adapter hiện chỉ chạy main; không khóa.
+
+2. **Học:** R10/R20/R30 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** Aim5.5, body1.1+.25, các nhóm .16s fixture, vùng tâm; Boss đơn valid. Exact extreme inner/outer và harvest OPEN. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** Base budget chia nhóm/terminal, no per insect damage; thu chín/P26 chưa nối, không giả lập PASS. Cực hiếm hiện chưa có hit mask riêng, chỉ visual nên khóa selector.
+
+5. **Biến cố:** Chính Cổ môn triệu đội cổ hội kích theo nhóm, Cổ Vương terminal độc lập. Cổ chín optional harvest giữ hướng nhưng adapter hiện chỉ chạy main; không khóa. Phụ N/A; hiếm Thần L50 Bào Triều rộng hơn; cực hiếm Cực hiếm Vương Cổ còn OPEN. Forced only after admitted source.
+
+6. **Thành thạo:** Nhân L1 một nhóm, Tiên L1 ba nhóm, Thần L1 năm nhóm; L25/50/75/100 mở rộng chất lượng và choreography, exact unlock OPEN.
+
+7. **Chuyên tinh:** N/A Unlock/cost OPEN.
+
+8. **Tương tác:** Base budget chia nhóm/terminal, no per insect damage; thu chín/P26 chưa nối, không giả lập PASS. Cực hiếm hiện chưa có hit mask riêng, chỉ visual nên khóa selector. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** No stock vẫn hữu ích; actual keep/harvest decision chưa chạy; không coi đủ SK05.
+
+10. **Trình bày:** Cổ môn / Hội kích nhóm / Vương giáng / Tàn · event-linked proxy
+
+11. **Bằng chứng:** JX3/Gu, Tale of Immortal, LE; học multi-stage summoning thay vì mỗi cổ visual là hit. S04: Boss 1 terminal không cần F01; pack 100 contact. Thu cổ chín/cực hiếm chưa chạy.
+
+12. **Quyết định:** Candidate owner review, No stock vẫn hữu ích; actual keep/harvest decision chưa chạy; không coi đủ SK05. No numeric/native/art LOCK.
+
+### F11 — Huyết Mạch Phúc Độc
+1. **Nhận diện:** F11 Phúc Độc — Huyết Mạch Phúc Độc. Châm nặng chạm thật và tạo Sẹo độc hữu hạn. Có Vết F08 thì tiêu Vết để kỳ đầu tới sớm; không bắt F08.
+
+2. **Học:** R9/R19/R29 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** Aim5, .65+.25 body, phi châm8, first contact/LOS; Sẹo neo thân, 3 kỳ; exact OPEN. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** One scar owner/gen, no refresh, Vết consume only contact; independent Mẫu/Cổ; F20 thu Sẹo sau.
+
+5. **Biến cố:** Chính Châm nặng chạm thật và tạo Sẹo độc hữu hạn. Có Vết F08 thì tiêu Vết để kỳ đầu tới sớm; không bắt F08. Phụ Tiên L50 Sẹo chớp; hiếm N/A; cực hiếm N/A. Forced only after admitted source.
+
+6. **Thành thạo:** Nhân L1 direct+Sẹo, L25–100 tinh luyện; Tiên L50 Sẹo chớp; Thần giữ và nâng chất lượng.
+
+7. **Chuyên tinh:** Tiên L50 Sẹo chớp Unlock/cost OPEN.
+
+8. **Tương tác:** One scar owner/gen, no refresh, Vết consume only contact; independent Mẫu/Cổ; F20 thu Sẹo sau. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss tự hữu dụng; pack thân sống lâu, no Vết vẫn Sẹo.
+
+10. **Trình bày:** Châm nặng / Chạm / Sẹo trổ / Phát tác · event-linked proxy
+
+11. **Bằng chứng:** PoE poison, Grim Dawn; học independent time states, không bắt combo. S05: Sẹo 2, 6 tick, không E sample duplicate; no-source no scar.
+
+12. **Quyết định:** Candidate owner review, Boss tự hữu dụng; pack thân sống lâu, no Vết vẫn Sẹo. No numeric/native/art LOCK.
+
+### P12 — Bảo Dược — Tàng Dược Ấn
+1. **Nhận diện:** P12 Bảo Dược — Bảo Dược — Tàng Dược Ấn. F11 tiêu Vết F08 hợp lệ để lập một tàng dược trên Sẹo. Khi đối phương thanh tẩy Sẹo thật, một lượng dược riêng phát tác một lần sau đó. Không bảo toàn toàn DoT hoặc miễn tẩy.
+
+2. **Học:** R12/R22 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** P on actual cleanse receipt, .35 delay fixture, target gen, no cast; no target discard. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** Bound marked scar source, close Sẹo trước child; ngân sách P riêng, không dùng cancelled amount, không recursive scar. No cleanse no proc.
+
+5. **Biến cố:** Chính F11 tiêu Vết F08 hợp lệ để lập một tàng dược trên Sẹo. Khi đối phương thanh tẩy Sẹo thật, một lượng dược riêng phát tác một lần sau đó. Không bảo toàn toàn DoT hoặc miễn tẩy. Phụ N/A; hiếm N/A; cực hiếm N/A. Forced only after admitted source.
+
+6. **Thành thạo:** Tiên L1 tàng dược; L25–100 chất lượng; Thần kế thừa, L50/75/100 nâng phẩm chất. Không thêm layer nếu không có cleanse.
+
+7. **Chuyên tinh:** N/A Unlock/cost OPEN.
+
+8. **Tương tác:** Bound marked scar source, close Sẹo trước child; ngân sách P riêng, không dùng cancelled amount, không recursive scar. No cleanse no proc. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss có cleanse mới có tác dụng; situational niche, full kit usefulness còn OPEN.
+
+10. **Trình bày:** Vết tiêu / Sẹo mang ấn / Tẩy thật / Tàng dược phát · event-linked proxy
+
+11. **Bằng chứng:** JX3/GD; sửa P12 giữ Vết quá hẹp thành phản ứng actual cleanse, không anti-cleanse blanket. S06: Độc giải thật 1 child; no cleanse 0.
+
+12. **Quyết định:** Candidate owner review, Boss có cleanse mới có tác dụng; situational niche, full kit usefulness còn OPEN. No numeric/native/art LOCK.
+
+### F13 — Huyền Y — Dược Linh Tuyến
+1. **Nhận diện:** F13 Huyền Y — Huyền Y — Dược Linh Tuyến. Dược tuyến hồi HP thiếu thật cho một đồng minh; giải một độc có thể giải trên cùng người nếu có. Thần có cứu gấp giảm lượng hồi.
+
+2. **Học:** R11/R21 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** Aim5 ally, .8+.25 body hoặc .35+.25; target snapshot/recheck; heal clamp, no damage. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** Paid F one ally, không đổi đích miễn phí; actual cleanse P14 if learned; P28 future actual HP receipt.
+
+5. **Biến cố:** Chính Dược tuyến hồi HP thiếu thật cho một đồng minh; giải một độc có thể giải trên cùng người nếu có. Thần có cứu gấp giảm lượng hồi. Phụ Thần L50 cứu gấp; hiếm N/A; cực hiếm N/A. Forced only after admitted source.
+
+6. **Thành thạo:** Tiên L1 hồi/tẩy; L25/50/75/100 tinh luyện. Thần L1 giữ, L50 cứu gấp, L75/100 tinh luyện.
+
+7. **Chuyên tinh:** Thần L50 cứu gấp Unlock/cost OPEN.
+
+8. **Tương tác:** Paid F one ally, không đổi đích miễn phí; actual cleanse P14 if learned; P28 future actual HP receipt. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Ai thiếu HP tỷ lệ thấp nhất trong tầm; no pressure no cast; chưa chứng minh ưu tiên tất cả trạng thái.
+
+10. **Trình bày:** Y ấn / Dược tuyến / Hồi và tẩy / Tàn · event-linked proxy
+
+11. **Bằng chứng:** JX3 healing/LE; không chỉ đổi màu, lựa chọn cứu gấp có cost. S07: 6 source-kit 1 heal receipt; no pressure 0 cast.
+
+12. **Quyết định:** Candidate owner review, Ai thiếu HP tỷ lệ thấp nhất trong tầm; no pressure no cast; chưa chứng minh ưu tiên tất cả trạng thái. No numeric/native/art LOCK.
+
+### P14 — Tiên Giải — Dược Giáp Sinh
+1. **Nhận diện:** P14 Tiên Giải — Tiên Giải — Dược Giáp Sinh. Sau giải độc thật tạo ward hữu hạn cho người được giải. Chỉ đòn thực hấp thu mới được tính.
+
+2. **Học:** R14/R24 chỉ điều kiện học, Nhân/Tiên/Thần local1–100; exact source OPEN
+
+3. **Thông số:** P source cleanse receipt, anchor người nhận, duration3 fixture, direct typed ward. Numeric OPEN
+
+4. **Kích hoạt / vòng đời:** Ward grant riêng, no stack nếu ward còn; no cancelled nợ = HP prevented, không vào P30 pool.
+
+5. **Biến cố:** Chính Sau giải độc thật tạo ward hữu hạn cho người được giải. Chỉ đòn thực hấp thu mới được tính. Phụ N/A; hiếm N/A; cực hiếm N/A. Forced only after admitted source.
+
+6. **Thành thạo:** Tiên L1 ward, L25–100 tinh luyện; Thần L1 giữ, mốc chất lượng OPEN. Không ép biến thể.
+
+7. **Chuyên tinh:** N/A Unlock/cost OPEN.
+
+8. **Tương tác:** Ward grant riêng, no stack nếu ward còn; no cancelled nợ = HP prevented, không vào P30 pool. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Mixed pressure có ích; nếu không đòn sau tẩy không claim mitigation.
+
+10. **Trình bày:** Tẩy thật / Dược ấn / Ward đỡ / Tàn · event-linked proxy
+
+11. **Bằng chứng:** JX3/LE; actual mitigation, no projected credits. S08: Ward sau tẩy hấp thu 6.40; HP 45.400000000000006 vs F05 39.
+
+12. **Quyết định:** Candidate owner review, Mixed pressure có ích; nếu không đòn sau tẩy không claim mitigation. No numeric/native/art LOCK.
+
+- S01 · P07 · Hồi HP thực 2 event, HP 82 vs F05 79; no source không hồi.
+- S02 · F08 · Quạt 4 contact, distinct root/target 4; Boss Nhân 2.
+- S03 · P09 · 1 chuyển thật, mỗi ổ shared hop một lần; giữ M/T, ledger conserved.
+- S04 · F10 · Boss 1 terminal không cần F01; pack 100 contact. Thu cổ chín/cực hiếm chưa chạy.
+- S05 · F11 · Sẹo 2, 6 tick, không E sample duplicate; no-source no scar.
+- S06 · P12 · Độc giải thật 1 child; no cleanse 0.
+- S07 · F13 · 6 source-kit 1 heal receipt; no pressure 0 cast.
+- S08 · P14 · Ward sau tẩy hấp thu 6.40; HP 45.400000000000006 vs F05 39.
+
+F10 main and Bào Triều only; optional harvest/P26 and actual extreme geometry OPEN, do not count complete. P12 creative changed to post-cleanse child, needs owner review; no implied accepted rights. Actual browser not executed; exact continuous mastery, six independent mixed loadouts, native/typed/numeric/learning/art OPEN. No gameplay/CI/Save/main.
