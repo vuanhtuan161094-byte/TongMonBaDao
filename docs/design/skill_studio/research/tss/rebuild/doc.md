@@ -1678,3 +1678,292 @@ return {mode,enemyHP:enemies.map(x=>x.hp),actors:actors.map(x=>({id:x.id,hp:x.hp
 ```
 
 Team model exact summaries: `[{"mode":"boss","enemyHP":[0],"actors":[{"id":0,"hp":12,"E":4,"F":4,"dose":0},{"id":1,"hp":24,"E":3,"F":4,"dose":0},{"id":2,"hp":24,"E":5,"F":2,"dose":0},{"id":3,"hp":24,"E":7,"F":0,"dose":0},{"id":4,"hp":24,"E":5,"F":2,"dose":0},{"id":5,"hp":24,"E":5,"F":2,"dose":1}],"counts":{"F01":2,"F11":2,"F19":2,"E":29,"F10":2,"F20":2,"F13":2,"F29":1,"F15":1},"healActual":12,"absActual":8,"damageActual":280,"casts":14,"stock":{"input":126,"settled":107.75,"discard":18.25,"remaining":0,"conserved":true,"violations":0},"limits":"T=0..12, 0.5s ticks, six deterministic AI, partial candidate kit; no physical collision, no RNG, no native, no Save; pre-admitted F19 group illustrative; units and schedules not approved."},{"mode":"pack","enemyHP":[0,0,0,0,0],"actors":[{"id":0,"hp":14,"E":2,"F":2,"dose":0},{"id":1,"hp":24,"E":1,"F":2,"dose":0},{"id":2,"hp":24,"E":2,"F":1,"dose":0},{"id":3,"hp":24,"E":3,"F":0,"dose":0},{"id":4,"hp":24,"E":3,"F":0,"dose":0},{"id":5,"hp":24,"E":3,"F":0,"dose":0}],"counts":{"F01":1,"F11":1,"F19":1,"E":14,"F10":1,"F20":1},"healActual":0,"absActual":0,"damageActual":134,"casts":5,"stock":{"input":75,"settled":46,"discard":29,"remaining":0,"conserved":true,"violations":0},"limits":"T=0..12, 0.5s ticks, six deterministic AI, partial candidate kit; no physical collision, no RNG, no native, no Save; pre-admitted F19 group illustrative; units and schedules not approved."}]`. Initial actor HP24, sample E4 and stock6, fixed tick and illustrative action/CD; no full kit, source rights, true geometry, enemy AI, balance, Save or native. F19 group pre-admitted, not collision proof. No gameplay, CI, art or main changes.
+
+## DT03 — POISON DIVINE CREATIVE OVERHAUL (2026-12-22 ICT)
+
+Owner A. DT02B pin 1f1473fbbe252dc485ccd6da5630a07e7a766003; write base 08a977727a7811db3e2594598e5fac9e5b930d81; exact prior HTML blob be4a1dc8. Shared SK01–SK07 and 12/18 fields, connector-only Harness skills route (project-director/gameplay-closure), no local CLI. Reuse DT01/TSS/R19 and DT02 source groups; no new external retrieval. 29 candidate directions only, not fixed ID inventory. Previous 25 receipts retained as historical; exact prior model or semantic change invalidates inference of current PASS. No gameplay, CI, Save, balance, art, VFX or main merge.
+
+### Key distinctions
+F01 natural organism, F07 paid shape replacement, F27 paid timing/transfer without new stock; shared P09/F27 one hop. F06 Mẫu, F10 Cổ, F20 Sẹo. F15 immediate ward OR paid dose (R13 standalone), P16 spend only if current admitted poison contact otherwise lethal and dose can save, F29 independent ward + optional rescue. P18 differentiated from F11 by split before contact settlement (eligible second contact rule, final selection still OPEN); P26 converts bounded would-be discarded remainder into later Tàn Cổ, not extra current burst. P04 timing split of existing terminal, not new budget. P30 grant remainder only. Rare/extreme conditional alternate, no arbitrary added hits; N/A legitimate. Normal forms retain useful single Boss main, area and support conditional niches.
+
+### Individual current design delta
+#### E — Tam Mạch Độc Châm
+- Main: Một châm chính, Mẫu độc chạy độc lập; tái châm có direct nhưng không thay lịch đang sống.
+- Realm: Nhân: châm thẳng, gieo Mẫu; Tiên: nhịp châm ngắn trả phần Mẫu sớm; Thần: hàn độc mạch tập trung, chọn nhịp xa hoặc ngắn.
+- Secondary: Tiên: Châm Tật Mạch — hy sinh tầm để kỳ đầu đến sớm.; rare: N/A; extreme: N/A.
+- Lifecycle: Mẫu giữ lịch; chuyển nhịp chỉ áp dụng mẫu mới, một ô owner/gen; không xuyên thân hoặc thêm tick trên mẫu đang chạy.
+- Geometry: Kim thân đầu, một đường thật; tầm E 5 ô là comparator, ngắn/xa OPEN; F hồi thì E hợp lệ.
+- AI/failure: Boss có direct mỗi E, pack chết sớm dùng nhịp nhanh; không đổi mục tiêu để ép refresh.
+- Motion: Châm / Kim lướt / Độc mạch sáng / Mẫu trả kỳ.
+
+#### F01 — Bản Mệnh Linh Cổ
+- Main: Cổ hạp mở, ấu trùng ký sinh, tự tiến hóa thành linh cổ và trả terminal tự nhiên; không cần F07 hay F10.
+- Realm: Nhân: ấu cổ thành Hạt Cổ cắn tại thân; Tiên: Xà Cổ quấn vật chủ, terminal chia kỳ tiếp xúc; Thần: Thiên Ngô Cổ kết kén, terminal chấn mạch cùng vật chủ, không tăng ngân sách bởi hình thể.
+- Secondary: Tiên: Tật Kén — trưởng thành sớm, mất cửa dưỡng dài.; rare: Thần: Ngọc Điệp Cổ — terminal bào tử tại vùng nhỏ thay terminal đơn, đổi tập trung lấy diện rộng.; extreme: Thần: Thiên Ngô hóa Long Cổ — tập trung terminal theo hai pha trên cùng thân, nếu mất thân trước pha cuối thì phần dư mất; không thêm quyền..
+- Lifecycle: Một ổ hữu hạn/chủ/gen; F01 cấp stock; hình thái xác định lúc gieo, F07 thay terminal, F27 đổi lịch hoặc chuyển; P04 chỉ đổi thời điểm một phần đã cấp; F10 thu dư cổ chín một lần.
+- Geometry: Aim 5 ô minh họa, kim thân đầu; hình thái neo thân; bào tử dùng vùng terminal khai báo, không tự AoE ở normal.
+- AI/failure: Boss sống lâu terminal tự trả; pack chọn mục tiêu bền; tẩy trước chín đóng nợ, P09 chỉ death hợp lệ.
+- Motion: Mở cổ hạp / Ấu nhập mạch / Kén chuyển hình / Linh cổ terminal.
+
+#### F03 — Vạn Độc Y
+- Main: Độc y kết thành vỏ linh giáp ở vị trí đứng, đỡ lượng thật trên đòn hợp lệ, không né hay bất tử.
+- Realm: Nhân: Độc Giáp một lớp; Tiên: Hạt Giáp dạng lớp cứng nhanh; Thần: Xà Lân Y bao thân, lựa chọn trải ngân sách theo cửa thời gian.
+- Secondary: Tiên: Tật Giáp ngắn, đổi thời hạn lấy hấp thu sớm.; rare: N/A; extreme: N/A.
+- Lifecycle: F cấp ward riêng, chỉ hấp thu một kênh direct hợp lệ theo contract, không chống DoT mặc định; hết hạn phần dư mất, không tái cấp.
+- Geometry: Self, không thân pháp, E tiếp tục khi body action xong.
+- AI/failure: Chỉ cast lúc chịu áp lực quan sát và chưa có ward hợp lệ; không địch đe dọa thì E; U01 giữ giá trị trong trường hợp đòn gây chết.
+- Motion: Thu thế / Kết độc y / Đón contact / Vỏ vỡ hoặc tàn.
+
+#### F05 — Tịnh Thân Linh Quyết
+- Main: Lọc một trạng thái độc có thể giải khỏi kinh mạch, không hồi hoặc buff miễn phí.
+- Realm: Nhân: rút một độc; Tiên: ưu tiên kỳ gần; Thần: lựa chọn tịnh nhanh hay tịnh sâu dựa trên kênh được phép.
+- Secondary: Thần: Tịnh Mạch nhanh — đổi phạm vi kênh cho thời điểm giải sớm.; rare: N/A; extreme: N/A.
+- Lifecycle: Tẩy đúng receipt trạng thái, hủy dư trước tick tiếp; chỉ thành công mới mở P07/P14; no state thì không cam kết.
+- Geometry: Self, không aim/path; giải ở release, không kéo dài chiếm E sau recovery.
+- AI/failure: Niche khi có độc thật; Boss sạch giữ F không dùng, không bắt skill phòng thủ luôn có DPS.
+- Motion: Tụ ấn / Dược quang ngược mạch / Tách độc / Tịnh mạch.
+
+#### F06 — Nghịch Mạch Rút Độc
+- Main: Lôi phần Mẫu E chưa trả thành xung độc trên đúng thân; đổi tổng tiềm năng lấy thời điểm.
+- Realm: Nhân: đóng mẫu; Tiên: lựa phần kỳ cuối, giữ phần không thu đúng lịch; Thần: độc mạch hội tụ tại một điểm, lựa giữ/thu tùy payoff.
+- Secondary: Tiên: Rút Hậu Kỳ — chỉ tiêu nhóm kỳ được chọn, không thu lặp.; rare: N/A; extreme: N/A.
+- Lifecycle: Chỉ Mẫu của chủ; đóng phần đã chọn trước trả; không chạm Cổ/Sẹo; không refresh khi thu một phần; quyền thu còn lại phải được khai báo một lần, đề xuất không thu lại cùng mẫu.
+- Geometry: Aim 5 ô, neo thân, sợi thu hồi chỉ visual không hit trung gian.
+- AI/failure: Pack gần chết thì thu; Boss bền giữ tick + E có thể hơn; không thu nếu không có stock.
+- Motion: Mạch sáng / Thu sợi / Xung độc / Lịch dư đóng.
+
+#### F07 — Cổ Hóa Tam Tướng
+- Main: Paid F dưỡng một ổ đang sống, chọn terminal Nanh, Bào hoặc Giáp Kén; khác F27 chỉ đổi thời gian/chủ.
+- Realm: Nhân: Nanh tập trung; Tiên: Bào tán thành quạt vùng; Thần: Giáp Kén terminal chậm nhưng tập trung, dùng cùng stock mới và stock cũ.
+- Secondary: Tiên: Bào Cổ — mất tập trung đổi AoE thực.; rare: Thần: Song Tướng — terminal chia ngân sách thành nanh tại chủ và bào vùng, không trả nguyên ngân sách mỗi phần.; extreme: N/A.
+- Lifecycle: Một dưỡng/ổ; F07 cấp phần mới, terminal thay form F01 hiện tại; không thay paid ticks, không kéo dài vô hạn. P04 đã trả sớm không tính lại. Không cổ thì không dùng.
+- Geometry: Aim 5 ô; Nanh self-host, Bào quạt/vùng quanh host, Giáp neo host; geometry/cell OPEN.
+- AI/failure: Chọn theo số thân thực và thời gian sống; Boss ưu tiên nanh; F07 không nhất thiết mạnh hơn E khi target sắp chết.
+- Motion: Rót cổ lực / Kén nở cánh / Tướng biến hình / Terminal định hình.
+
+#### F08 — Thiên Châm Dẫn Mạch
+- Main: Phi châm thành đường xuyên có thật, ghi Vết dẫn trên từng thân được contact.
+- Realm: Nhân: tuyến đơn; Tiên: đuôi tuyến phân hai nhánh rõ; Thần: quạt độc châm thay tuyến, đánh đổi reach và mật độ.
+- Secondary: Tiên: Phân Châm cuối tuyến, các nhánh chia ngân sách tác động đã cấp.; rare: Thần: Vũ Châm quạt ngắn, thay hình tuyến, không auto nhiều hit.; extreme: N/A.
+- Lifecycle: Một root, mỗi thân/gen một contact cho cùng pha; Vết marker không tự gây damage; P18 chỉ sửa quyền ở thân xa, không F11 trá hình.
+- Geometry: Aim 6, tuyến 7×0.5 ô minh họa; phân nhánh/quạt candidate; terrain chặn, unlimited actual AoE victims.
+- AI/failure: Boss vẫn direct; pack chọn đường đông, không ép đứng hàng.
+- Motion: Ngắm tuyến / Châm tách nhánh / Vết sáng từng thân / Tàn quang.
+
+#### F10 — Vạn Cổ Phệ Giới — Cổ Vương
+- Main: Cổ môn giải phóng đàn linh cổ hội kích; cổ vương terminal độc lập. Cổ chín của chủ chỉ tham gia tùy điều kiện thu thật.
+- Realm: Nhân: Cổ Vương đơn thân; Tiên: Cổ Triều nhiều tuyến hội tụ, terminal vùng quanh tâm; Thần: Vạn Cổ Phệ Giới, vòng ngoài + cổ vương tâm hai pha phân ngân sách.
+- Secondary: Tiên: Dẫn Triều — giữ cổ chín hoặc thu khi cần kết sớm; không bắt thu tự động.; rare: Thần: Bào Triều — thay terminal tập trung thành bào tử vòng vùng, giảm tập trung.; extreme: Thần: Vương Cổ Phá Giới — đường hội kích co về tâm thành hai pha trong/ngoài có vùng khác nhau; ngân sách F phân riêng; không extra hit cho từng hình cổ..
+- Lifecycle: F cấp lực chính, cổ chín optional; đóng từng stock tại thân nguồn, không gom nợ quái vào Boss; non giữ; P26 chỉ phần hao, không tăng paid base. Các pha có quyền riêng nếu được chốt, visual đàn không hit.
+- Geometry: Aim 5–6 ô comparator; N host, T/S vùng tâm; inside/outer rõ khác visual; không global cap.
+- AI/failure: Boss một thân không stock vẫn có chính thức. Nếu Boss bền, giữ cổ có thể hơn thu; không bắt F01/F07.
+- Motion: Cổ môn khai / Đàn cổ hội kích / Cổ vương giáng / Vòng phệ giới tàn.
+
+#### F11 — Huyết Mạch Phúc Độc
+- Main: Châm nặng tạo Sẹo độc riêng, Vết F08 chỉ đổi lịch kỳ đầu sau contact.
+- Realm: Nhân: Sẹo một mạch; Tiên: nhánh sẹo ngắn/đậm, Vết giúp kỳ đầu sớm; Thần: chọn Sẹo sâu trả muộn hoặc Sẹo chớp.
+- Secondary: Tiên: Phúc Mạch nhanh khi tiêu Vết, không cộng tổng.; rare: N/A; extreme: N/A.
+- Lifecycle: F11 tự cấp Sẹo và direct; một Sẹo/chủ/gen; Vết tiêu đúng contact, giữ nếu miss; không refresh stock đang sống; F20 chỉ thu Sẹo.
+- Geometry: Aim 5 ô, kim thân đầu, Sẹo neo đúng thân.
+- AI/failure: Không có F08 vẫn hữu ích; pack chọn thân đủ thời gian; F20 không bắt buộc.
+- Motion: Châm nặng / Mạch nứt / Sẹo trổ nhánh / Kỳ phát tác.
+
+#### F13 — Huyền Y Linh Tuyến
+- Main: Hồi thật cho một đồng minh thiếu HP, kèm giải một độc hợp lệ nếu có.
+- Realm: Tiên: dược tuyến cứu đơn; Thần: lựa chọn cứu gấp hồi ít hơn hoặc dược tuyến chậm hồi sâu.
+- Secondary: Thần: Cấp Cứu — nhả nhanh, trả ngân sách thấp hơn; P24 rút windup theo quyền có thật.; rare: N/A; extreme: N/A.
+- Lifecycle: Paid F, một target; heal clamp thiếu HP; cleanse độc lập; mất đích trước release hủy, sau release không retarget miễn phí.
+- Geometry: Ally aim 5 ô, tia tới một người, không vùng; no E khi body action.
+- AI/failure: Không độc vẫn hồi; đầy HP nhưng độc hợp lệ nguy hiểm vẫn có thể tẩy theo quyền F nếu được duyệt; không người hợp lệ thì E.
+- Motion: Khai y ấn / Dược tuyến / Hồi và giải / Tắt tuyến.
+
+#### F15 — Lư Dược Chiết Linh
+- Main: F trả một ngân sách dược, chọn dùng ngay thành ward đơn hoặc chưng một liều chiến đấu dự trữ; không cùng lúc.
+- Realm: Tiên: lư dược một liều hoặc Dược Giáp ngay; Thần: chiết đậm lưu giữ hoặc cứu ngay, thay đổi thời hạn/đối tượng được phép.
+- Secondary: Tiên: Dược Giáp ngay trên đồng minh chịu áp lực, không tạo liều.; rare: N/A; extreme: N/A.
+- Lifecycle: Một paid action một quyền exclusive: ward ngay OR dose. Dose không phải vật phẩm kinh tế, hữu hạn/hết trận; P16/F29 tranh cùng ID. F15 R13 có ích độc lập trước P16/F29 học.
+- Geometry: Self lư dược hoặc aim ally 5 ô comparator cho ward; không attack geometry.
+- AI/failure: AI không dự trữ nếu chưa có consumer; chỉ ward khi chịu áp lực. Nếu đủ kho và an toàn thì E.
+- Motion: Lư dược mở / Tụ linh / Chiết hoặc bọc giáp / Lư đóng.
+
+#### F19 — Cửu U Độc Vực
+- Main: Lọ cổ khí vỡ, độc mạch ăn vào đất rồi sương trườn theo vùng thật; mỗi pulse có quyền riêng.
+- Realm: Tiên: lõi đầm độc cố định; Thần: độc mạch hình rễ hoặc độc liên vành/lõi, khác vùng trả.
+- Secondary: Thần: Độc Liên Vành — vùng vòng, tâm trống, dùng khi địch nằm vành; normal vẫn dùng Boss tâm.; rare: Thần: U Hoa Nở — một pulse biến thành cánh quạt cụm hoa trong envelope, thay pulse chứ không cộng.; extreme: N/A.
+- Lifecycle: Pulse xét vị trí thật, mỗi victim một quyền mỗi pulse; P22 chỉ receipt đủ kỳ; không cấp Mẫu/Cổ/Sẹo hoặc kéo địch.
+- Geometry: Aim điểm 5 ô; R2 comparator, ring có inner/outer riêng, nhánh rễ geometry OPEN; neo đất.
+- AI/failure: Boss đứng tâm chọn lõi; pack vùng rộng nếu có payoff; rời vùng mất pulse sau.
+- Motion: Lọ vỡ / Độc mạch bò / Sương và hoa / Vực tiêu.
+
+#### F20 — Vạn Độc Xuyên Tâm — Thiên Châm
+- Main: Nén độc châm lớn có lực F riêng; tiếp xúc đúng thân mang Sẹo mới thu dư Sẹo của chủ.
+- Realm: Tiên: một Thiên Châm nặng; Thần: châm xuyên tâm hoặc Huyết Châm chớp đổi thời gian chiếm thân.
+- Secondary: Thần: Chớp Mạch — ngắn cam kết hơn, payoff chính thay đổi, không thêm stock.; rare: Thần: Xà Châm uốn tuyến có một đường lệch, có thể bị chặn thật; thay đường thẳng.; extreme: N/A.
+- Lifecycle: First actual eligible contact theo đường; thân chắn không lấy Sẹo đích gốc; miss giữ dư chưa chạm; một settlement; F06/F10 khác stock.
+- Geometry: Aim 6 ô comparator; thẳng hoặc cong có leash/terrain OPEN, endpoint khóa khi nhả.
+- AI/failure: Boss đường sạch; nếu có vật cản chọn hành động legal khác. Không ép dùng rare để cứu miss.
+- Motion: Tụ độc châm / Châm bay / Xuyên thân / Sẹo nổ và tàn.
+
+#### F21 — Đoạt Hương Phong Mạch
+- Main: Độc châm trực thương, phong ấn kênh hồi thực hoặc kênh tạo khiên mới.
+- Realm: Thần: Phong Sinh Mạch ngăn hồi; chuyên tinh Phong Hộ Mạch ngăn khiên mới thay hồi.
+- Secondary: Thần: Phong Hộ Mạch, một kênh duy nhất.; rare: N/A; extreme: N/A.
+- Lifecycle: Một ấn hữu hạn/chủ/gen; không xóa lượng đã có; không double giảm nhiều owner, arbitration downstream; không heal không có effect phụ.
+- Geometry: Aim 6 ô, kim thân đầu, ấn neo thân.
+- AI/failure: U11 có heal khác no-heal; không giả định mọi Boss hồi.
+- Motion: Châm đen / Phong mạch / Chặn kênh thật / Ấn mở.
+
+#### F27 — Thiên Cổ Đổi Kén
+- Main: Tái kén trên cùng Boss đổi lịch terminal hoặc chuyển cổ non sang vật chủ hợp lệ; không đổi loại terminal như F07.
+- Realm: Thần: Tái Kén tại chỗ để trả sớm hoặc Di Kén chuyển đúng chủ; chỉ một chế độ mỗi ổ.
+- Secondary: Thần: Di Kén — giữ phần dư/tuổi theo quyền chuyển, mất hao, không tái kén sau đó.; rare: N/A; extreme: N/A.
+- Lifecycle: Paid F không cấp nợ mới; retime không reset tuổi/paid; một quyền F27/ổ. P09 và F27 dùng chung hop token, đích trùng ổ hoặc chết từ chối; same-host retime không tiêu hop nhưng cấm F27 lặp.
+- Geometry: Aim host 6, target mới trong 3 ô từ host comparator; đường hợp lệ; không movement người cast.
+- AI/failure: U05 chỉ lợi khi cần terminal sớm; Boss bền E có thể hơn; không cổ hoặc không có lựa chọn có lợi thì E.
+- Motion: Kén khép / Hóa kén / Di chuyển hoặc nở tại chỗ / Trả terminal.
+
+#### F29 — Vạn Linh Giải Ách — Dược Liên Thiên Tâm
+- Main: Một Dược Liên lớn nở, cấp ward pool của chính F cho đồng minh; liều F15 chỉ mở cứu trợ thêm thật.
+- Realm: Thần: sen hộ thể rộng hoặc một tâm cứu trọng điểm; cả hai độc lập không cần liều.
+- Secondary: Thần: Liên Tâm — tập trung pool cho người nguy cấp, giảm số người hưởng.; rare: Thần: Hồi Liên — một lần chuyển pool chưa cấp sang người còn hợp lệ khi người ưu tiên rời/mất; không lấy ward đã hấp thu.; extreme: N/A.
+- Lifecycle: F pool hữu hạn; grants ID riêng, liều optional tranh P16; P30 chỉ dư grant lúc expiry, không nhặt pool chưa cấp hoặc ward đã hấp thu; no target không cấp.
+- Geometry: Aim điểm 5, vùng R3 comparator; tâm trọng điểm hoặc phân bố vùng; kiểm tra đồng minh lúc cấp.
+- AI/failure: Boss sạch vẫn ward nếu chịu áp lực; có liều cứu thật U04; không phát khi đồng đội an toàn.
+- Motion: Liên đài khai / Cánh sen nở / Dược quang nối người / Sen khép.
+
+#### P02 — Đọc Mạch
+- Main: Mẫu E hoàn thành tự nhiên mở một quyền E kế cùng thân, đổi thời điểm phần kỳ đầu của Mẫu mới.
+- Realm: Nhân: reserve; Tiên: trả sớm; Thần: bảo lưu cùng generation khi tạm ngoài tầm.
+- Secondary: Thần: Bảo Mạch — bảo lưu ngắn, không target mới.; rare: N/A; extreme: N/A.
+- Lifecycle: Một token từ natural complete, mất gen/expiry bỏ; không thu/tẩy cấp; chỉ E gieo mới hợp lệ tiêu, không direct ảo.
+- Geometry: Theo E, không aim/action riêng.
+- AI/failure: Boss chu kỳ có ích; pack chết sớm no proc hợp lệ.
+- Motion: Kỳ cuối / Mạch mở / E kế / Token tắt.
+
+#### P04 — Ủ Men Linh Cổ
+- Main: Cổ gieo lên thân có Mẫu đã trả thật mở men: khi Mẫu tiếp tục trả trên cùng thân trước natural terminal, dời một phần terminal sớm, không cấp mới.
+- Realm: Nhân: men nhận một lần; Tiên: phân phần sớm và phần cuối; Thần: quyền giữ natural terminal nếu không có tick phù hợp.
+- Secondary: Tiên: Men Tách Kỳ — split ngân sách terminal, không thêm tick tổng.; rare: N/A; extreme: N/A.
+- Lifecycle: Một men/ổ, actual Mẫu receipt đúng owner/gen; phần trả sớm ghi đã paid, F07/F10/F27 chỉ phần còn; không tick phù hợp thì natural terminal nguyên; tẩy mất dư.
+- Geometry: Theo host F01/Mẫu E; không cast riêng.
+- AI/failure: Khác F07 paid shape, F27 paid retime cả terminal; U02 là timing illustration, cần prove P04 actual advantage.
+- Motion: Mẫu trả / Men sáng / Phần terminal sớm / Phần còn kết.
+
+#### P07 — Thanh Lộ
+- Main: Tự tẩy thật và còn thiếu HP, dược lộ hồi hữu hạn trên mình.
+- Realm: Nhân: hồi ngay; Tiên: lựa tức/rải; Thần: kết thúc khi đầy HP, không tạo liều.
+- Secondary: Tiên: rải hồi có tradeoff thời gian.; rare: N/A; extreme: N/A.
+- Lifecycle: F05 receipt dương, một heal, clamp thiếu HP, expiry phần dư bỏ; no cleanse no proc.
+- Geometry: Self; P không cast.
+- AI/failure: Niche phòng độc rõ; không fake movement; hồi không cứu nếu đã chết.
+- Motion: Tẩy thật / Thanh lộ tụ / Hồi HP / Tàn.
+
+#### P09 — Di Chủ
+- Main: Vật chủ chết khi cổ non còn dư, cổ bay tới một thân hợp lệ khác và tiếp tục tuổi.
+- Realm: Tiên: chọn thân gần; Thần: ưu tiên thân có Vết/bền nếu quan sát được.
+- Secondary: Thần: ưu tiên Vết thay gần nhất; không thêm hop.; rare: N/A; extreme: N/A.
+- Lifecycle: Death receipt, same owner/gen, một shared hop với F27; nguồn đóng trước đích mở; đích trùng ổ từ chối, no target bỏ; tẩy không chuyển.
+- Geometry: Nguồn→đích 3 ô comparator; không hit trung gian.
+- AI/failure: Pack có lợi, Boss no adds no proc; không ép adds.
+- Motion: Vật chủ gục / Cổ thoát / Bay sang thân / Kén tiếp tục.
+
+#### P12 — Bảo Dược
+- Main: Giữ Vết F08 chưa tiêu khi F11 mất đích trước nhả hoặc bị che; đúng thân mới dùng tiếp.
+- Realm: Tiên: giữ trước release; Thần: giữ thêm cửa contact nếu Vết còn hợp lệ.
+- Secondary: Thần: một lần bảo lưu sau đường bị chắn, không hoàn F.; rare: N/A; extreme: N/A.
+- Lifecycle: Một gia hạn owner/gen, không tái tạo Vết, paid F không refund sau release; expiry/death mất.
+- Geometry: Kế thừa F08/F11, không tầm riêng.
+- AI/failure: U06 minh họa hạ sớm nếu cùng thân sống; sạch đường no proc là niche.
+- Motion: Vết sáng / Kim bị che / Vết giữ / F11 kế.
+
+#### P14 — Tiên Giải
+- Main: Tẩy độc thực trên người rồi tạo ward hữu hạn dựa quyền P, không gọi dư dự kiến là damage đã ngăn.
+- Realm: Tiên: ward ngắn; Thần: chọn ngắn mạnh hoặc lâu nhẹ.
+- Secondary: Thần: ward dài đổi ngân sách hấp thu.; rare: N/A; extreme: N/A.
+- Lifecycle: Một grant/receipt; chỉ damage absorbed thật là mitigation; expiry bỏ, P30 không nhận ward P14.
+- Geometry: Neo người được giải, không aim.
+- AI/failure: U10 ward có giá trị khi đòn tới, không đòn thì không claim.
+- Motion: Độc tách / Dược ấn / Ward nhận đòn / Tàn.
+
+#### P16 — Hộ Dược
+- Main: Có liều F15, một contact độc sắp quyết toán sẽ khiến chủ chết sau mitigation và liều đủ cứu thì tự tiêu.
+- Realm: Tiên: tự cứu một kỳ; Thần: có thể chọn liên kết bảo hộ đồng minh có nguồn hợp lệ, chưa duyệt quyền target.
+- Secondary: Thần: lựa chọn đối tượng bảo hộ OPEN, mặc định self.; rare: N/A; extreme: N/A.
+- Lifecycle: Atomic dose ID, dựa event hiện tại không dự đoán; kỳ nhỏ giữ liều; không tẩy toàn độc; F29 tranh token; tie order downstream.
+- Geometry: Self typed poison, không cast hoặc move.
+- AI/failure: Không liều hoặc không cứu được thì không tiêu; U04 lợi ích giữ liều F29; D03 so small/lethal.
+- Motion: Liều sáng / Kỳ độc đến / Tiêu nếu cứu / HP còn.
+
+#### P18 — Tiết Châm
+- Main: Sau F08 xuyên thật hai thân, thân xa có thể nhận một phần ngân sách F08 dưới dạng độc ti tuyến trả muộn; không phụ thuộc F11.
+- Realm: Tiên: ti tuyến ở thân xa; Thần: chọn một thân xa đã contact, đổi direct sớm lấy phần trả muộn.
+- Secondary: Thần: giữ direct thay chia ti tuyến nếu cần kết sớm, loại trừ.; rare: N/A; extreme: N/A.
+- Lifecycle: Nguồn F08 actual contact, allocation từ paid damage của chính thân đó, không trừ lại sau settlement: chọn split trước trả direct tại contact xa hợp lệ theo phase; nếu chưa biết cuối tuyến, dùng thân thứ hai đã biết, không oracle. Vết F08 vẫn marker; F11 không tiêu ti tuyến.
+- Geometry: Theo F08, không tầm/niệm riêng; ti tuyến neo thân thứ hai hoặc eligible tiếp theo theo rule, final choice timing OPEN.
+- AI/failure: Pack hữu ích khi cần delay effect hoặc setup timing, Boss đơn không proc; không chỉ clone P02/F11; phải có real payoff mới giữ.
+- Motion: Kim xuyên / Thân xa contact / Ti tuyến / Phần trả muộn.
+
+#### P22 — Lưu Hương
+- Main: Cùng vùng độc F19 trả đủ pulse thật trên cùng đích, ấn mờ mắt giảm kênh chính xác E nếu được phép.
+- Realm: Thần: ấn sương trên thân; không bắt địch rời vùng.
+- Secondary: Thần: chọn thời hạn ngắn hoặc dài theo cân bằng, không skill mới.; rare: N/A; extreme: N/A.
+- Lifecycle: Một ấn owner/zone/gen, không stack nhiều vùng; rời vùng không refresh; miễn nhiễm bỏ; no proc nếu chỉ visual.
+- Geometry: Theo vùng F19, không tầm riêng.
+- AI/failure: Boss có E/accuracy eligible thì lợi; Boss miễn nhiễm/no E không payoff, situational.
+- Motion: Pulse đầu / Pulse đủ / Ấn mờ / Ấn tắt.
+
+#### P24 — Ngưng Tán
+- Main: Đồng minh thực mất HP bởi độc và nguy cấp mở quyền F13 nhả sớm trên chính người đó.
+- Realm: Thần: giảm windup, không giảm recovery/CD; nếu F13 không ready không dùng.
+- Secondary: Thần: cứu gấp đổi lượng hồi, OPEN.; rare: N/A; extreme: N/A.
+- Lifecycle: Receipt HP dương bị mất, reserve một người, free boundary, F13 paid; expiry/no target không cast.
+- Geometry: Trigger gần 4 ô, F13 aim 5 comparator, không move.
+- AI/failure: U07 sống nếu kịp, no ready no free F; không sửa recovery.
+- Motion: Độc chạm / Quyền sáng / F13 nhả sớm / HP còn.
+
+#### P26 — Tuyệt Mầm — Tàn Cổ
+- Main: F10 thu cổ chín: một phần vốn sẽ bị hao chuyển thành Tàn Cổ trả muộn nếu đúng thân sống; không tự thu, không thêm vào burst hiện tại.
+- Realm: Thần: Tàn Cổ một kỳ sau F10; giữ phần dư thay vì tăng tức thời.
+- Secondary: N/A; rare: N/A; extreme: N/A.
+- Lifecycle: Chỉ discarded portion của stock chốt, reserve ID mới hữu hạn liên kết source; không trả nếu target chết/tẩy/expiry, nếu tỷ lệ thu gốc 100% không có tàn; không double spend hoặc đòi paid F10.
+- Geometry: Neo đúng thân của F10, không AoE/cast.
+- AI/failure: Boss bền có thể nhận thêm phần chưa hao, pack chết sớm mất; đối lập P04 natural terminal. D04 kiểm conservation.
+- Motion: Cổ chốt / Phần hao giữ lại / Tàn cổ phát tác / Tắt.
+
+#### P28 — Bách Thảo
+- Main: Hai receipt heal dương của F13/F29 cho hai đồng minh khác nhau mở hồi thật cho chủ còn sống.
+- Realm: Thần: Bách Thảo hoa nở hồi chủ hoặc chia lại cho người đã cứu nếu được chọn.
+- Secondary: Thần: Chia Dược — thay self heal, không cả hai.; rare: N/A; extreme: N/A.
+- Lifecycle: Distinct gen, same owner, positive HP, pair tiêu một lần trong cửa/ICD OPEN; heal 0 không tính, không tạo dose.
+- Geometry: Theo heal receipt gốc, self/đồng minh đúng nguồn; không aim.
+- AI/failure: U08 HP sau proc, solo hoặc hai lần cùng người no proc.
+- Motion: Cứu A / Cứu B / Bách thảo nở / Hồi.
+
+#### P30 — Dư Dược
+- Main: Ward F29 hết hạn tự nhiên và còn dư chuyển phần chưa hấp thu thành hồi đúng người thiếu HP.
+- Realm: Thần: sen thu dư; không chiếm ward P14 hay P16.
+- Secondary: Thần: bảo hộ lâu thay hồi cuối, loại trừ OPEN.; rare: N/A; extreme: N/A.
+- Lifecycle: Grant ID chỉ đóng một lần, heal clamp, phần dư không dùng mất; ward đã hấp thu hết no proc; không lấy pool chưa cấp.
+- Geometry: Neo người nhận F29, không cast.
+- AI/failure: Đòn nặng dùng hết ward vẫn có giá trị chính; không tránh đòn để tạo hồi.
+- Motion: Ward sáng / Hấp thu thật / Hết hạn còn dư / Hồi đúng người.
+
+### Scoped executed receipts
+- D01 (F01/F07/P04/F10) — PASS scoped assertion: Mẫu figure: cổ input12, tick4, P04 dời 3 sớm, còn5; thu 4, hao1; 4+3+4+1=12. F07 không dùng lại phần đã trả.
+- D02 (F15/F29) — PASS scoped assertion: R13 chưa có consumer: ward ngay=5, bank bị từ chối; có consumer thì bank 1 và ward 0. Không cấp cả hai.
+- D03 (P16/F15/F29) — PASS scoped assertion: HP8, kỳ2 giữ liều, HP6; kỳ10 dùng liều giảm4, HP2; kỳ20 liều không thể cứu thì không tiêu. Arbitration same-time F29 vẫn OPEN.
+- D04 (P26/F10) — PASS scoped assertion: Dư8, thu6, phần hao2: giữ1 trả muộn nếu sống, mất1; chết/tẩy mất2, thu100% không tàn cổ. Mỗi nhánh tổng=8.
+- D05 (P09/F27) — PASS scoped assertion: F27 chuyển rồi P09 death không chuyển lần hai; P09 rồi F27 cũng bị từ chối; đích trùng ổ không tiêu token.
+- D06 (F20/F11) — PASS scoped assertion: Châm cong/thẳng bị thân C chặn thì không thu Sẹo B; đúng B thu8 một lần, B lần hai=0, Sẹo C4 giữ.
+- D07 (F19/F10) — PASS scoped assertion: Vùng vành minh họa inner1/outer3 không hit tâm, hit điểm (2,0), không hit (4,0); lõi R3 hit tâm. Phân biệt normal Boss và vùng vành; chưa collider native.
+- D08 (F08/P18) — PASS scoped assertion: Thân thứ hai thực contact: ngân sách10 chia direct6+ti tuyến4; thân đầu direct10. Boss một thân không mở; no retroactive subtraction.
+- D09 (F29/P30) — PASS scoped assertion: Pool12 cấp grant5, đã hấp thu4, P30 chỉ dư1; reroute pool chưa cấp7 sang grant mới; 4+1+7=12, không tái cấp phần hấp thu.
+- D10 (F06/F07/F10/F27) — PASS scoped assertion: HP15, direct10+terminal6: thu t0 hạ ngay; giữ terminal8 t2 hạ t2. HP100: giữ nhận18 > thu16; lựa chọn timing không auto superiority.
+- D11 (P28/F13/P24) — PASS scoped assertion: Hai receipt dương khác người A,C đủ; A lặp và B hồi0 không tính. Chủ HP5+heal3-đòn6=2, không heal tử vong. F13 vẫn paid.
+- D12 (F01/F07/F10) — PASS scoped assertion: Terminal Song Tướng hoặc extreme 2 pha phân ngân sách minh họa 7+5=12; nếu mất thân trước pha2 thì paid7+discard5=12, không 2×12.
+These are small illustrative conservation, role outcome and geometric predicate assertions, not exact native contact, stochastic, gameplay or balance. D10 timing hypothetical, not a new six-AI run. Previous TEAM-BOSS/PACK remain comparator only after DT03 changes. P18 needs actual payoff and exact contact admission, F15 support opportunity cost, F07/F10/P04/F27 time/shape selection, P16 simultaneous spend, F29 ward allocation and P26 saturation remain proposal details. No SK07 creative LOCK.
+
+### Moving concept revision
+[Existing ONE HTML](../../Doc_Tu_Total_Creative_Design_DT02.html) updated in place, 29 selectable tracks, 348 sections, 522 current records, previous receipts + 12 current receipts, existing feedback controls retained. Normal age-dependent motion, eligible secondary/rare/extreme selector, forced rarity labeled, symbolic scorpion/snake/moth/dragon, cocoon, convergence, ground zones, ward and lotus. Schematic 57.5×29.9 px world-cell projection; positions not calibrated native; unsupported rare odds OPEN. Failure toggle is scripted illustration, not actual resolver. Actual JS syntax and mock DOM/canvas execution: 110 eligible skill-age-form selections, 469 phase samples incl. 29 failed sketches, 116632 mock drawing calls, no thrown errors. No browser-rendered frames or art acceptance. Prior owner notes retained by same localStorage keys. No new Studio.
+
+SK06: 29 current design directions addressed, 12 focused assertions executed, no blanket PASS. Grouped owner review may select direction only; actual remaining conceptual blockers (especially P18 value, F15 dose/ward vs E, F07/F10/F27 useful timing across full kit, P04/F07 terminal interplay, F29/P16 policy) stay explicit. Exact individual mastery, rare odds, spatial ranges/path/AI, native/learning/numeric/art OPEN. Do not start next school or SK08–10 without separate authorization.
