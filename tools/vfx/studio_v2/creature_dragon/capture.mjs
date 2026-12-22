@@ -121,7 +121,7 @@ try {
     }
     let motion=null;
     if(multi){
-      const prior=new Map(),angles=[],velocities=[],accels=[];let reversals=0,maxError=0;
+      const prior=new Map(),angles=[],velocities=[],accels=[];let reversals=0,maxError=0,worstRotation=null;
       for(const frame of motionSamples)for(const a of frame.actors){
         maxError=Math.max(maxError,a.error);
         const old=prior.get(a.id),dt=old?frame.t-old.t:0;
@@ -133,16 +133,18 @@ try {
             if(a.distance<old.a.distance-1e-5)reversals++;
             for(let j=0;j<a.rotations.length;j++){
               const dot=Math.abs(a.rotations[j].reduce((sum,x,k)=>sum+x*old.a.rotations[j][k],0));
-              angles.push(2*Math.acos(Math.min(1,dot))*180/Math.PI);
+              const deg=2*Math.acos(Math.min(1,dot))*180/Math.PI;
+              angles.push(deg);
+              if(!worstRotation||deg>worstRotation.degrees)worstRotation={degrees:deg,actor:a.id,joint:j,time:frame.t};
             }
           }
           prior.set(a.id,{a,t:frame.t,speed});
         }else prior.set(a.id,{a,t:frame.t});
       }
       const p95=xs=>xs.length?xs.slice().sort((a,b)=>a-b)[Math.floor((xs.length-1)*.95)]:null;
-      motion={reviewFps,renderedFrames:reviewFrames,sampledPoses,arcReversals:reversals,maxSegmentError:maxError,headSpeedP95:p95(velocities),headAccelerationP95:p95(accels),boneRotationStepDegP95:p95(angles),boneRotationStepDegMax:angles.reduce((a,b)=>Math.max(a,b),0),status:'diagnostics only; actual motion visual review required'};
+      motion={reviewFps,renderedFrames:reviewFrames,sampledPoses,arcReversals:reversals,maxSegmentError:maxError,headSpeedP95:p95(velocities),headAccelerationP95:p95(accels),boneRotationStepDegP95:p95(angles),boneRotationStepDegMax:angles.reduce((a,b)=>Math.max(a,b),0),worstRotation,status:'diagnostics only; actual motion visual review required'};
       await fs.writeFile(path.join(out,'motion-diagnostics.json'),JSON.stringify(motion,null,2)+'\n');
-      if(reviewFrames!==steps||reversals||maxError>.002||!angles.length||angles.some(x=>!Number.isFinite(x)))throw Error('Motion continuity diagnostics failed');
+      if(reviewFrames!==steps||reversals||maxError>.002||!angles.length||angles.some(x=>!Number.isFinite(x))||motion.boneRotationStepDegMax>27)throw Error('Motion continuity diagnostics failed: '+JSON.stringify(motion));
     }
     if(multi){
       const peak=timeline.reduce((a,b)=>b.heads.filter(h=>h.life>.5).length>a.heads.filter(h=>h.life>.5).length?b:a,timeline[0]);
@@ -170,7 +172,7 @@ try {
       motion.encodedVideo=probe;
       await fs.writeFile(path.join(out,'motion-diagnostics.json'),JSON.stringify(motion,null,2)+'\n');
     }
-    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R9.1 (owner R8.5) C2 arc clock / transported bone frames / optical cadence / 60fps direct WebGL review':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,motion,optics:multi?{anatomicalMask:info.opticalMask,emissionBuffer:'RGBA16F',bloomScales:[2,4,8,16],reviewStage:'separate 3D stone lookdev stage, moving point lights, direct WebGL output; no approved Godot map or native occlusion acceptance',alphaExports:'isolated RGBA and resolved emission, stage excluded'}:null,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
+    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R9.2 continuous exact-length temporal follow-through / C2 head clock / 60fps direct WebGL review':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,motion,optics:multi?{anatomicalMask:info.opticalMask,emissionBuffer:'RGBA16F',bloomScales:[2,4,8,16],reviewStage:'separate 3D stone lookdev stage, moving point lights, direct WebGL output; no approved Godot map or native occlusion acceptance',alphaExports:'isolated RGBA and resolved emission, stage excluded'}:null,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
     if(consoleErrors.length||pageErrors.length||timeline.some(x=>!x||(multi?x.heads.some(h=>h.maxSegmentError>.002):x.maxSegmentError>.002)))throw Error('Skill cast diagnostics failed');
     await fs.writeFile(path.join(out,'skill-cast-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
     await fs.rm(movie,{recursive:true,force:true});

@@ -224,7 +224,7 @@ const postMaterial = new THREE.ShaderMaterial({
           // Keep the hot anatomical edge, but attenuate diffuse halo where
           // many translucent bodies overlap. Preserve the mid/wide HDR pyramid.
           float crowd=smoothstep(.42,.91,base.a);
-          vec3 radiance=base.rgb*1.00+hot.rgb*.27+bloom*.07+mid.rgb*mix(.23,.085,crowd)+wide.rgb*mix(.22,.055,crowd);
+          vec3 radiance=base.rgb*1.00+hot.rgb*.27+bloom*.07+mid.rgb*mix(.23,.07,crowd)+wide.rgb*mix(.22,.045,crowd);
           alpha=clamp(max(base.a,max(hot.a*.66,bloomAlpha*.13))+mid.a*.07+wide.a*.055,0.,.95);
           color=radiance/max(alpha,.001);
           float peak=max(color.r,max(color.g,color.b));
@@ -858,18 +858,48 @@ function transportedSides(curve,reference,n=640){
   }
   return distance=>{const x=sat(distance/len)*n,i=Math.min(n-1,Math.floor(x));return sides[i].clone().lerp(sides[i+1],x-i).normalize();};
 }
-function nearestChordBehind(pAt,headDistance,point,length){
-  // Arc length is at least chord length. Search backward for the FIRST crossing
-  // rather than binary searching a wide potentially non-monotone loop interval.
-  let hi=Math.max(0,headDistance-length),lo=hi;
-  const step=length/10;
-  while(lo>0&&pAt(lo).distanceTo(point)<length) {
-    hi=lo;lo=Math.max(0,lo-step);
+// R9.2: continuous, seekable follow-through. The head follows the exact
+// existing arc/contact clock. Body links have fixed arc lag and exact length,
+// not a root search on a potentially self-intersecting curve. A small
+// look-ahead compensates angular damping on hairpins. Bake only rotations,
+// in memory once per actor, independently of render/export sample order.
+function makeFollowThrough(pathData,lengths){
+  const {curve,clock,sideAt}=pathData,len=curve.getLength();
+  const pAt=s=>curve.getPointAt(sat(s/len));
+  const n=Math.ceil(len*32),spatial=[];
+  let prev=null,side=null;
+  for(let i=0;i<=n;i++){
+    const s=i*len/n,f=pAt(s+.55).sub(pAt(s-.55));
+    if(f.lengthSq()<1e-8)f.copy(curve.getTangentAt(sat(s/len)));
+    f.normalize();
+    if(!prev)side=sideAt(s);
+    else side.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(prev,f));
+    const q=castFrame(f,side);
+    side=new THREE.Vector3(1,0,0).applyQuaternion(q);
+    spatial.push(q);prev=f;
   }
-  if(pAt(lo).distanceTo(point)<length-1e-4)throw Error('Cast prehistory too short');
-  if(pAt(hi).distanceTo(point)>=length)hi=headDistance;
-  for(let k=0;k<19;k++){const mid=(lo+hi)*.5;if(pAt(mid).distanceTo(point)>length)lo=mid;else hi=mid;}
-  return (lo+hi)*.5;
+  const frameAt=s=>{
+    const x=sat(s/len)*n,i=Math.min(n-1,Math.floor(x));
+    return spatial[i].clone().slerp(spatial[i+1],x-i);
+  };
+  const centers=[];let offset=0;
+  for(const length of lengths){centers.push(offset+length*.5);offset+=length;}
+  const rate=240,steps=Math.ceil(3.25*rate),table=[],response=1-Math.exp(-1/(rate*.018));
+  const maxStep=THREE.MathUtils.degToRad(1100)/rate;
+  for(let k=0;k<=steps;k++){
+    const time=Math.min(3.25,k/rate),head=clock(Math.min(3.25,time+.065));
+    const wanted=centers.map(lag=>frameAt(head-lag));
+    const last=table[k-1];
+    const row=last?wanted.map((q,j)=>{
+      const before=last[j],angle=before.angleTo(q);
+      return before.clone().rotateTowards(q,Math.min(maxStep,angle*response));
+    }):wanted;
+    table.push(row);
+  }
+  return time=>{
+    const x=Math.min(steps,Math.max(0,time*rate)),i=Math.min(steps-1,Math.floor(x));
+    return table[i].map((q,j)=>q.clone().slerp(table[i+1][j],x-i));
+  };
 }
 
 function applySkillCast(time,angle) {
@@ -892,14 +922,20 @@ function applySkillCast(time,angle) {
       if(mid>=hitDistance)throw Error('R9 insufficient monotone approach distance');
       pathData.clock=motionClock([0,gather,release,2.20,3.25],[start,start+1,mid,hitDistance,Math.min(len*.998,hitDistance+1.45)]);
       pathData.sideAt=transportedSides(curve,l);
+      pathData.followThrough=makeFollowThrough(pathData,castRig.lengths);
     }
     headDistance=pathData.clock(time);
   }
   const names=castRig.names,P=[pAt(headDistance)],dist=[headDistance];
-  // Solve actual world chord lengths along the arc (not approximate spline parameter offsets).
+  const bodyFrames=MULTI?pathData.followThrough(time):null;
+  // Single cast retains the original chord solver. Multi cast preserves exact
+  // link lengths by integrating a continuous direction field from the head.
   for(let i=1;i<names.length;i++){
     const length=castRig.lengths[i-1];
-    if(MULTI){const distance=nearestChordBehind(pAt,dist[i-1],P[i-1],length);dist.push(distance);P.push(pAt(distance));continue;}
+    if(MULTI){
+      const f=new THREE.Vector3(0,0,1).applyQuaternion(bodyFrames[i-1]);
+      dist.push(dist[i-1]-length);P.push(P[i-1].clone().addScaledVector(f,-length));continue;
+    }
     let hi=dist[i-1],lo=Math.max(0,hi-length*2.7);
     while(lo>0&&pAt(lo).distanceTo(P[i-1])<length)lo=Math.max(0,lo-length);
     if(pAt(lo).distanceTo(P[i-1])<length-1e-4)throw Error('Cast prehistory too short for '+names[i]);
@@ -924,8 +960,11 @@ function applySkillCast(time,angle) {
     let restForward=new THREE.Vector3(0,0,1);
     if(i>0&&i<=iH)restForward=castRig.rest.get(names[i-1]).position.clone().normalize();
     else if(i>=iH&&i<names.length-1)restForward=castRig.rest.get(names[i+1]).position.clone().negate().normalize();
-    const side=MULTI?pathData.sideAt(dist[i]):l;
-    const targetQ=castFrame(f,side).multiply(castFrame(restForward,new THREE.Vector3(1,0,0)).invert());
+    // Match the actual outgoing child link rather than a central chord that
+    // can cancel on a hairpin. Head uses first neck link; final tail uses last.
+    const link=i===0?0:i<=iH?i-1:Math.min(i,names.length-2);
+    const frame=MULTI?bodyFrames[link].clone():castFrame(f,l);
+    const targetQ=frame.multiply(castFrame(restForward,new THREE.Vector3(1,0,0)).invert());
     b.position.copy(b.parent.worldToLocal(P[i].clone()));
     b.quaternion.copy(q.invert().multiply(targetQ));b.updateMatrixWorld(true);
   }
@@ -1018,7 +1057,7 @@ function updateContactFX(a,hit,dir,t){
   for(const k of ['flash','shock','crack','dust']){
     const o=fx[k];o.mesh.visible=t>=0&&t<2.1&&(!MULTI||a.id%6===5);o.mat.uniforms.uAge.value=t;
     const finale=MULTI&&a.id===17;
-    o.mesh.scale.setScalar(finale?(k==='flash'?1.66:k==='shock'?1.60:k==='dust'?1.38:1.15):1);
+    o.mesh.scale.setScalar(finale?(k==='flash'?1.40:k==='shock'?1.60:k==='dust'?1.38:1.15):1);
     o.mesh.position.copy(hit);o.mesh.position.y+=k==='flash'?.35:k==='crack'?.014:.023;
     if(k==='flash')o.mesh.quaternion.copy(camera.quaternion);
   }
