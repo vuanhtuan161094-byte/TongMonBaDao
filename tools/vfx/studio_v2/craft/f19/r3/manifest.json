@@ -1,0 +1,150 @@
+{
+  "schema": "tmb.studio_v2.craft.f19.r3",
+  "base": "9e986c0bb8ffacdae6b2a4d684d9b83527c44911",
+  "craft_commit": "c35238f6275bbf17daecaccef6db3b6d8a309f05",
+  "source_archive_sha256": "2e994cc41b497d225ae9d88fd0cf1506bb1a4ad2b5baa3ea15d0e34ee82fa8aa",
+  "background_sha256": "8246342b5b689b88f4949a92b7fe65ff512b203377c3f4ee92c7541f24d14c4e",
+  "references": [
+    {
+      "file": "image(20261222-090611).webp",
+      "sha256": "463f470671fff8db0ec535f7efdcf93f7b9c68a06d2ec50361565bd8214824ef"
+    },
+    {
+      "file": "image(20261222-090644).webp",
+      "sha256": "ca5c2ac0a9092ab8b03fdf3c41823eab958e18239c2e2d51be8f05ea69f7ddb2"
+    },
+    {
+      "file": "image(20261222-090709).webp",
+      "sha256": "a0367326a9d9973bfa6c32c77a1d57446e1f2b836b6adf1519dedc885f5d19c3"
+    }
+  ],
+  "master": {
+    "unique_sword_profiles": 10,
+    "visible_swords": 20,
+    "visual_groups": 5,
+    "per_group": 4,
+    "sword_canvas": [
+      320,
+      1152
+    ],
+    "case_parts": 4,
+    "case_canvas": [
+      512,
+      768
+    ],
+    "source": "original authored SVG and exact RGBA raster masters",
+    "reference_pixels_copied": false
+  },
+  "projection": {
+    "half_w": 25,
+    "half_h": 13,
+    "zoom": 1.15,
+    "cell": [
+      57.5,
+      29.9
+    ],
+    "previous_capture": true,
+    "native_executed": false
+  },
+  "render": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 60,
+    "frames": 636,
+    "duration_seconds": 10.6,
+    "h264_decode_verified": true,
+    "audio": "synchronized original AAC"
+  },
+  "timeline": {
+    "opening": [
+      0.58,
+      2.42
+    ],
+    "first_launch": 2.8,
+    "spacing": 0.95,
+    "group_contact_delay": 0.8,
+    "terminal": 8.34,
+    "visual_only": true,
+    "group_contacts": 5,
+    "terminal_contacts": 1
+  },
+  "layers": {
+    "sample_frames": [
+      66,
+      144,
+      196,
+      218,
+      502,
+      635
+    ],
+    "body": "straight sRGB RGBA",
+    "emission": "RGB16 linear radiance 0\u20134",
+    "last_alpha_nonzero": 0,
+    "last_emission_nonzero": 0,
+    "full_sequence_export": false
+  },
+  "limitations": [
+    "offline previous Golden Map capture, no actual actor",
+    "10 masters instantiated twice, not 20 unique masters",
+    "not 3D or native art acceptance",
+    "thin bright-ground details and impact require owner review",
+    "no official timing/coeff change",
+    "no gameplay, Save, CI, main or HOLD activation"
+  ],
+  "sha256": {
+    "F19_R3_Ethereal_60fps.mp4": "fcd2ab3e3ba2f20206b9b75c71b4fe132abe6502b995b1c96ed984409e0a0c24",
+    "F19_R3_Full_Fan.png": "45f93080073a8479567532a40bcf3a5bb2eca19f3ae0ac7bbf3085ecff212824",
+    "F19_R3_Impact.png": "8ea4d399ecf0a4a0b73508989ccf504af3d791fcf4c0678a25d5c879c40bcb45",
+    "F19_R3_Layer_Review.jpg": "9f5fa6ee1e3b4c0a8f6b4f8e06aee450f885428456c2a5b2fd6b59e0fd8e9803",
+    "F19_R3_Motion_Review.jpg": "202d9233cd189fbcbed300cbe84e5a4fba7a729802788d29271b6890552be5bc",
+    "README.md": "a75b3653d9d4d9d387cdcb7c94f48d709892bfd9d40e277edecec461c162990f",
+    "layers/066_body.png": "76bc148a74cb2712e129e685612323a8561b03bcd0bbc84b4c0895c8c7867d5c",
+    "layers/066_emission16.png": "d92697580a31152d18427afe6331ac222d8986104ec2addad8682ae7119f01ba",
+    "layers/144_body.png": "025efeabebf039165bd8c269ca3a4cf26d2e5470c75f364cf8a2f87b449f2929",
+    "layers/144_emission16.png": "a586e32b6e271b74a2dc97ba180022afd288a50c009690339fd8d37d10ad64d7",
+    "layers/196_body.png": "4d5ae16f38af03756170db0818829031514c8cc1ab53b0eadcdf9dfa053e097c",
+    "layers/196_emission16.png": "7e30b1afbe737f57e48a4c70722f6179c18c88bf8f3e17fccfb6a5e8b4ff0758",
+    "layers/218_body.png": "ebc9da7c567c50ef275e6caaeaf80fba6cd59a6980f38c7b15aacf2818031ecc",
+    "layers/218_emission16.png": "8871f51ea2ea7c9e87f587049eec1424765531fb1179b47bf62b4fb18a2e7732",
+    "layers/502_body.png": "7afb8250762fcae48df866d8ae6afa325f3a848d60855ccef2a14e1cad03fb9c",
+    "layers/502_emission16.png": "700eff2d293513b3b9b6a9fdfaf31f50f85994153ccd6886c239267a5028f441",
+    "layers/635_body.png": "d6f0c4c25c83b98ed30f96093fec0a4ed1ba054246306961103adc94719c3edf",
+    "layers/635_emission16.png": "f6d6a74cdfa508e175035eaef07b3e10d14c20975007df5e15125ac4bdfd39eb",
+    "master/clasp.png": "87ce8d8cceef0a7662a8b5e900f150cf2ec5c5b600cf3471afbcfbe582a09c2c",
+    "master/clasp.svg": "2a0e841d17c96890e01b88f2eb4a24f560c41cb7c4c8c23833ee7446ab70acf4",
+    "master/door_left.png": "02d2de45f922825cea1a7bd7483cc36e9f5758b7e4a48dc45423cff07d38eb3e",
+    "master/door_left.svg": "882bf5fb4f4af13def12afc935eadd0f232dd45cbf826aaf67951e03542c428e",
+    "master/door_right.png": "a467484cda06e6b62dac96c5627f4812189a95f9db79fc4b63df5e57e68a08f8",
+    "master/door_right.svg": "ccdb774e844d10399ecec6c31a6ce43cbddd3d497b42fd249f7edc1dffcd5369",
+    "master/spine.png": "aa40fd0cc349cc51b08fccf1172e9797efb457bc3967e31f33320251ffc6d8fa",
+    "master/spine.svg": "159e9f216e9313cabd6b26e5a561a37c4909a453d331781e6e9d5f659602cbb1",
+    "master/sword_00.png": "7518ce13f130388d130183cf84e928cbf9b9ce80b2d83bf44d296c2101fd1457",
+    "master/sword_00.svg": "6d463ef5ea74092e3c2eaf1d86e5f48a1d27b9dabce0a8ce62ce785c8d7c8f6a",
+    "master/sword_01.png": "ce33f829f3699c6c6882291ee2de76e92ba5b3094dc99c92d74968ede4774382",
+    "master/sword_01.svg": "2a0d47409a0e8d94c22db3a3eb0dafaee25c9f10829fdf97a3215d7ffc3ebe84",
+    "master/sword_02.png": "2a9a55e9c902daa7195a2ff3b0461845a5ae7c55fd8ccf7d666d69e35b10c55a",
+    "master/sword_02.svg": "26d303fb4d32a008021eced6ba3e073fe3daee3b52ebeb594ae75fa61445ecd3",
+    "master/sword_03.png": "aa217146d62feac06b1042fd95c202491d8cceebb6946dca37029b6253aaefa7",
+    "master/sword_03.svg": "13a4f1221ad19ad789fcd4ba6551d8d9b1ec9e0fcb48d6775144c499f5f6e0ce",
+    "master/sword_04.png": "ebae41cc5dda40ad5a98f3bb6a79862bd0d7892c91266938271e98dfc16a15db",
+    "master/sword_04.svg": "60d86f6abf25a8f7aac0ce2a36bcf5ad528c14d1d518dda49ac8685b5b2f469a",
+    "master/sword_05.png": "b50f6711012fc1cb6d191625c1c3b16c6c2d5336098fe9fa92b30172c8b3ae6b",
+    "master/sword_05.svg": "3027ea09c84937dbb88ef1b7b475586f7534111a15d233852ef67e005861f935",
+    "master/sword_06.png": "f142984a329a91c34417f1e77aeaa46db869d982b1f3d2a52f2c52fb03ef2ff2",
+    "master/sword_06.svg": "e0866752358c86502855577fa319a209927e2245141f8d8dab099bef69728ab5",
+    "master/sword_07.png": "c565b73f51f4114592aee13095d449a176701059cd86ce220d6031d0e109fef1",
+    "master/sword_07.svg": "170f29b948057bd51a82c96dd545897c0e6f33bf5232cf73db8b93da2dbcbf4e",
+    "master/sword_08.png": "95ec5b4b1e86d91beea8f7c2eb27ddda92915fce79d4d7e0af304bf77a003861",
+    "master/sword_08.svg": "1e1d9f2ddcac4c38a142edcd7103e7c693cfdc01eeacbf1ca9d2814a8e859843",
+    "master/sword_09.png": "ef71d4f821d154a63dad36b496ee19dbf564bd0be88f7e6804320c5528b1060a",
+    "master/sword_09.svg": "ccc1c6ad95c8a6bd38b4561ca2c531d67da1176ded1dbf564e75fbbd76e0086a",
+    "source/author_celestial.py": "de1b1ea01729c12dc3cef69fa502788a757bdf8d21e7ce996153d833bd160365",
+    "source/craft_layered.hpp": "10a754925e2cf8879aa3eff845526fb6161eb9af6c152ec1a9f39fe9ea6ea5f4",
+    "source/export_layers.py": "48caca0546f42ed803efcb7ff99c11ee490902de199694a189d5f96539c6194b",
+    "source/prepare_f19_r3.py": "52949d6301271e737067b67c9feb7feaff678a222adbb877b7ef924f2e10b5ff",
+    "source/render_f19_r3.cpp": "3f7cfa68a0353c9599b66a691d0a4bdd9b08c6015c2ac4af55d24951620212c8",
+    "source/sound_f19_r3.py": "07ce3b91b638d0d8c0d73e1a3c8f08a3c15f89979fa75302f30dffbca92c9d2b"
+  }
+}

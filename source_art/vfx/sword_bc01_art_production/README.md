@@ -19,3 +19,6 @@ No gameplay, runtime, game asset import, Save, economy, scheduler, workflow, nat
 
 
 **F19 R2 — CANDIDATE, NOT IMPORTED:** new original elongated case with four authored parts in `f19_r2/master`; actual 9s source-rendered sequence via `tools/vfx/studio_v2/craft/f19`. See exact receipt there. The prior cylinder remains REJECTED; this candidate does not replace or unlock any production asset. Art/actor/native pending.
+
+
+**F19 R3 — CANDIDATE, NOT IMPORTED:** ten distinct long silver/glass blade masters and four shell parts under `f19_r3/master`, 20 visible instances in a gradual fan. Original editable SVG plus exact PNGs. R2 preserved. See `tools/vfx/studio_v2/craft/f19/r3/manifest.json`; no production art approval or HOLD changes.
