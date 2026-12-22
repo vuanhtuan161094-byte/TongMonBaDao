@@ -2122,3 +2122,42 @@ A material self-review correction: DT04 first pass said 11 revised/18 retained i
 - **A10 executed:** F10 base10 + dư8, h=.75 minh họa: không P26 thu6/hao2, có P26 cứu1 ngay trong packet thu (7/hao1). HP17: không P26 giữ cổ, có P26 đủ kết sớm; HP100 giữ cổ ở cả hai. Tổng tiềm năng giữ18 > thu17. Không có stock→0; không thêm hit, không hồi phần đã trả. h,q đều OPEN.
 
 F08 source cross-reference updated to second distinct contact P18; P09 explicit men invalidation and absolute M/T on transfer; P30 only F29 grant remainder, not other wards/unallocated pool. HTML updated in place (P26 motion now same settlement, not delayed child). JS syntax checked; DT04 39 selections/156 mock phases remains receipt for preceding revision, not a new browser capture. 29/348/522 structure unchanged, 47 total receipts incl. 37 historical +10 current (A01 partial supersession). No 522 PASS. Grouped direction recommendation with remaining full-kit and faithful motion/geometry gates as documented. Owner direction not locked. No gameplay/Save/CI/main.
+
+## DTR01 — STEP 01 TEC01 TRANSFER + E (owner 2026-12-22 ICT)
+
+Owner rejects inconsistent Studio/form, requests actual TEC01 reuse and step-by-step family design. Historical DT04B commit 2faa7ac9, exact HTML blob 595e422e retained in Git as comparator, **not accepted**. Current source TEC01 blob 625a8178, live write base 233c4c5e204134091702b8406eceab7e7a5b5950. Read current README, SMD01/SDC01/SSC07, current TEC01 code and E TSS row, R19 K78. Connector-only equivalent Harness route, not local CLI. Do not import any Sword skill rule, class or stock. Same Poison ONE HTML path, not new Studio. Reused exact TEC01 CSS, individual review shell, review UX script (remove obsolete review-tab jump), exact 25/13 projection and inverse, zoom1.15, camera/grid/ground, generic path/ellipse/actor drawing with weapon changed, generic distance/LOS/segment/target selection/event queue helpers and chronological step order. Family-specific engine E adapter is new, not full transplanted TEC01 Sword engine. Only E actual event model; 28 historic cards remain visibly unavailable to simulate, no fake 29 skill closure. Realm selector Nhân/Tiên/Thần and mastery1–100; R remains learning condition; no prior approvals changed. 
+
+### E — Thám Độc Châm
+1. **Nhận diện:** E · Thám Độc Châm, đánh thường Mộc. Một lượt đánh thường bằng độc châm chạm thân đầu: direct và Mẫu Độc hữu hạn. Châm sau không refresh Mẫu. Từ Tiên, khi Mẫu đã thực sự trả kỳ và E lại trúng đúng vật chủ, mở phản ứng Vân Độc ở kỳ tự nhiên kế: chia phần của kỳ đó sang thân phụ trong vùng thật, không copy thêm Mẫu. Boss đơn nhận nguyên kỳ. Thần mở tối đa hai cửa phản ứng độc lập trên hai kỳ khác nhau khi đủ sự kiện.
+
+2. **Học:** Nhân R1 / Tiên R11 / Thần R21; trước tuổi kế đạt thành thạo100 theo FD08. Điều kiện học/nguồn/chi phí cụ thể OPEN. Dropdown chỉ Nhân–Tiên–Thần.
+
+3. **Thông số:** E tầm 5 ô (fixture kế thừa nguồn), Hoàng Châm 4; aim snapshot tại commit, recheck LOS tại release; projectile đường thẳng, swept segment first eligible body, không xuyên tường; 3 pulse cách nhau 1s (fixture), Hoàng Châm 2 pulse cùng tổng. Vân Độc circle neo host lúc kỳ thật, R 1.2→1.5→1.8 ô fixture, xét body radius/LOS; không kéo nhân vật, không tự spawn stock ở thân phụ. AI E hợp lệ thì đứng đánh, ngoài tầm tiếp cận thẳng nếu hợp lệ; chưa pathfinding quanh vách. 1.25s chu kỳ lịch sử chỉ fixture; raw damage/AS/crit/DEF/hệ số OPEN.
+
+4. **Kích hoạt / vòng đời:** Owner+target generation+sample ID, chỉ một Mẫu sống. E contact trực tiếp là điều kiện gieo nếu đích sống/không kháng; Mẫu mới không refresh. Châm sau sau một kỳ actual và còn kỳ kế có thể arm đúng một token cho kỳ đó; không arm khi đã armed, không tái sử dụng contact. Tối đa một lần Tiên, hai lần Thần L75; chỉ tính khi có thân phụ hợp lệ. Kỳ tự nhiên chốt toàn bộ quyền trước trả; nếu có thân phụ, phần chia hữu hạn theo số thân thật, không cap chung, không tạo Mẫu mới; nếu không thì nguyên kỳ trên chủ. Tẩy/chết đóng phần dư một lần; F06/P02/P04 còn draft, phải thiết kế theo source này, không tự kích. E body windup/recovery độc lập projectile và Mẫu, min .25s; exact native/crit/LS OPEN.
+
+5. **Biến cố:** Chính: Thám Độc Châm/Vân Mạch. Phụ: Hoàng Châm (L75 Nhân và kế thừa). Hiếm/cực hiếm N/A: E không cần xổ số để hữu ích; dành biến dị mạnh cho Cổ Trùng sau.
+
+6. **Thành thạo:** Nhân: L1 direct+Mẫu ba kỳ; L25 chất lượng tăng (fixture); L50 tăng tốc châm (fixture); L75 mở Hoàng Châm; L100 nền thuần thục. Tiên: L1 kế thừa Nhân100; L25 tinh luyện, L50 Vân Độc một cửa trên mẫu, L75 mở rộng bán kính, L100 nâng chất lượng. Thần: L1 kế thừa Tiên100; L25 tinh luyện, L50 mở rộng bán kính, L75 hai cửa riêng phải có E contact mới, L100 hoàn thiện chất lượng. Mọi con số/damage/tầm/timing fixture không chốt.
+
+7. **Chuyên tinh:** Hoàng Châm — Nhân L75 trở lên; giảm tầm, Mẫu trả 2 kỳ thay 3 cùng tổng, không Vân Độc, tập trung đơn mục tiêu.
+
+8. **Tương tác:** Mẫu single-stock finite accounting: grant=paid+discard+remaining; direct packet độc lập. Vân là split của một kỳ, không proc E mới; actual HP clamp riêng. F06 chỉ dư chưa trả nếu sau được duyệt; P02 natural complete, P04 actual tick, không auto triển khai. No stat/Save authority.
+
+9. **AI / PvE:** Boss đứng yên: Vân Độc không tìm thân phụ thì trả đủ trên Boss. Pack: một phần kỳ chia cho thân phụ thật, có thể kết liễu phụ sớm nhưng đổi sát thương tập trung; Hoàng Châm trả nhanh và ngắn hơn. Tự động, không bắt kiting hoặc dự đoán tương lai. Không contact/độc bị miễn dịch/đích chết trước release không gieo. Khi F hồi chiêu, E vẫn hợp lệ theo tầm; các F chưa mô phỏng.
+
+10. **Trình bày:** Chuẩn bị / Châm thực bay / Chạm và gieo / Mẫu phát tác, Vân Độc nếu có nguồn. Render theo queue và projectile thật; actual native/art OPEN.
+
+11. **Bằng chứng:** Nguồn thẻ E TSS review doc.md, R19 K78/R03; https://wiki.guildwars2.com/wiki/Epidemic (copy trạng thái khi projectile đến, LOS); https://poedb.tw/us/Master_Toxicist (lan độc khi kill). Chuyển hóa: spread theo contact/tick của vật chủ còn sống, không copy stack, không đòi kill/flask, không cap5. Bỏ E tự thu dư Thần cũ vì trùng F06; Hoàng Châm cũ giữ candidate. Model receipts DTR01 sẽ ghi. E01: Nhân L1 Boss 8s: 7 E commits, 2 mẫu mới, no Vân. Mọi Mẫu conserved; châm lặp không reset lịch. E02: Tiên50 pack 2 Vân, Thần100 pack 4 Vân; Hoàng Châm pack 0 Vân. Mỗi sample ≤ quyền, budget host+side conserved. E03: Thần100 Boss 0 Vân, vẫn 57.60 actual fixture HP damage; no-source absent 0 commit. E04: Vách TEC01 x12: blocked 0 commits; ngoài tầm giữ vị trí 0; AI tiếp cận hợp lệ 6. Không claim pathfinding. E05: 6 AI E-only: 6 chủ thực gieo, 24 commits, 12 Mẫu, ledger conserved. Không phải full 29 skill. E06: Thanh tẩy có thật đóng sample dư và không trả kỳ kế của sample cũ: 9.60. E07: Nhân100→Tiên1 và Tiên100→Thần1 cùng fixture Boss raw path/stock, observed HP damage 26.400/26.400 và 30.800/30.800.
+
+12. **Quyết định:** Đề nghị review riêng E trước khi sang F01. Không chọn hướng hoặc khóa hệ số thay owner.
+
+### Decisive actual event-model receipts
+- E01: Nhân L1 Boss 8s: 7 E commits, 2 mẫu mới, no Vân. Mọi Mẫu conserved; châm lặp không reset lịch.
+- E02: Tiên50 pack 2 Vân, Thần100 pack 4 Vân; Hoàng Châm pack 0 Vân. Mỗi sample ≤ quyền, budget host+side conserved.
+- E03: Thần100 Boss 0 Vân, vẫn 57.60 actual fixture HP damage; no-source absent 0 commit.
+- E04: Vách TEC01 x12: blocked 0 commits; ngoài tầm giữ vị trí 0; AI tiếp cận hợp lệ 6. Không claim pathfinding.
+- E05: 6 AI E-only: 6 chủ thực gieo, 24 commits, 12 Mẫu, ledger conserved. Không phải full 29 skill.
+- E06: Thanh tẩy có thật đóng sample dư và không trả kỳ kế của sample cũ: 9.60.
+- E07: Nhân100→Tiên1 và Tiên100→Thần1 cùng fixture Boss raw path/stock, observed HP damage 26.400/26.400 và 30.800/30.800.
+JS source model executed directly in connector isolate; exact generated script syntax and DOM ID check, no actual Chromium/browser screenshot. 6 AI E-only, stationary Boss and pack, not full kit. Numeric fixtures illustrative. E direction awaits owner inspection; no SK07 lock. F01 next only after this individual review / owner continuation. 29 historical inventory retained; 1/29 reconstructed. No gameplay, Save, CI, art, main.
