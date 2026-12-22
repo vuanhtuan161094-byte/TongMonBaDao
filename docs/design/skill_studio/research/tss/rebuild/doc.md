@@ -1614,3 +1614,67 @@ Inputs/actions/outcomes above are exact illustrative cases; no extra mandatory t
 
 ### SK06/SK07
 29 candidate cards/348 sections/522 addressed fields, 29 schematic tracks, 12 scoped accounting examples. Five rebuild and six conflicts addressed as proposals, not final owner decisions. Priority creative blockers: F03 survival, F07/F10 actual timing/utility, F15/F29/P16 support opportunity cost, F27 same-host, P12 actual follow-through, P24 real rescue timing, P26 saturation, P28 HP outcome. Other families need decisive cases as relevant; every actual mastery transition and applicable individual concept gap remains open. SK07 not ready; do not equate coverage with PASS. No numeric, art, gameplay/native, Save, CI or main changes.
+
+### DT02B — decisive utility counterexamples and six-owner concept sample
+
+Owner A scope, follow-on in same batch. Actual 11 small JS event comparisons, same initial HP and specified event/action alternate; 2 partial six-AI deterministic samples (Boss no hostile poison and pack). Numbers are illustrative, not proposed tuning; no generic combat engine. [ONE HTML](../../Doc_Tu_Total_Creative_Design_DT02.html) individual evidence updated, previous 522 field count unchanged. Prior HTML blob aed9cc85 passed JS syntax and mock DOM/canvas smoke: all 29 selectors, 3 layouts ×4 phase samples + 1 generic failed sample per skill, no thrown errors; mock drawing operations not actual browser/frames. No local actual browser because connector-only and raw checkout DNS unavailable.
+
+- **U01 (F03)** Cùng HP8, đòn 9 ở t=1; có độc y vs không. A: HP cuối 4; death không; actual HP damage 4; hồi 0; hấp thu 5. B: HP cuối 0; death 1; actual HP damage 8; hồi 0; hấp thu 0. Độc y giữ 4 HP, đổi mất lượt E. Khi HP20/đòn2, không có lợi sống/chết; không dùng ngoài áp lực. Số minh họa, không cân bằng.
+- **U02 (F07/P04)** Cổ đủ điều kiện: terminal nanh sớm vs E + kỳ tự nhiên; HP9. A: HP cuối 0; death 1; actual HP damage 9; hồi 0; hấp thu 0. B: HP cuối 0; death 3; actual HP damage 9; hồi 0; hấp thu 0. Cùng budget10: nở sớm hạ ở t1 vs t3; E vẫn tốt hơn nếu cần hit ngay t0. Đề xuất F07 nhanh/chậm là lựa chọn thực, không mặc định tăng DPS. Số minh họa, không cân bằng.
+- **U03 (F10/P26)** Boss HP15: F10 main10 + thu 6 của dư8 vs giữ cổ. A: HP cuối 0; death 0; actual HP damage 15; hồi 0; hấp thu 0. B: HP cuối 0; death 2; actual HP damage 15; hồi 0; hấp thu 0. Boss yếu: thu hạ ngay vs t2; Boss bền: giữ nhận 18 thay 16. Cần quyền F10 chọn giữ/thu; P26 chỉ giảm hao trong dư, nếu hiệu suất gốc 100% thì bão hòa. Số minh họa, không cân bằng.
+- **U04 (F15/F29/P16)** Đồng minh HP6/max10; F29 ward8, đòn15; có một liều heal4 vs không. A: HP cuối 3; death không; actual HP damage 7; hồi 4; hấp thu 8. B: HP cuối 0; death 3; actual HP damage 6; hồi 0; hấp thu 8. Có liều còn 3HP, không liều chết. F15 tốn action; nếu không áp lực thì E tốt hơn. Nếu P16 tự tiêu liều cho kỳ nhỏ thì F29 mất cơ hội cứu: ưu tiên P16 chỉ khi chủ thực nguy, không tự tiêu mọi kỳ; ngưỡng OPEN. Số minh họa, không cân bằng.
+- **U05 (F27)** Boss HP7; cùng dư cổ8, tái kén chuyển terminal t3→t1 vs E5 + tự nhiên. A: HP cuối 0; death 1; actual HP damage 7; hồi 0; hấp thu 0. B: HP cuối 0; death 3; actual HP damage 7; hồi 0; hấp thu 0. Hạ t1 vs t3; nếu Boss HP100 thì E+8=13 vs tái kén8. Chỉ dùng khi thời điểm có lợi theo HP hiện tại; không dự báo tương lai. Số minh họa, không cân bằng.
+- **U06 (P12)** F11 bị che, Vết còn bảo lưu; F11 kế t3 có direct2 và kỳ sớm4 vs không Vết, HP5. A: HP cuối 0; death 3.2; actual HP damage 5; hồi 0; hấp thu 0. B: HP cuối 0; death 4; actual HP damage 5; hồi 0; hấp thu 0. Hạ t3.2 vs t4; same target còn sống. Nếu mất generation hoặc hết hạn thì không giữ. Timing/actual CD mở. Số minh họa, không cân bằng.
+- **U07 (P24/F13)** Đồng minh HP4/max10, tick5 ở t1; F13 bắt đầu .6, nhả .8 với reserve vs 1.2. A: HP cuối 3; death không; actual HP damage 5; hồi 4; hấp thu 0. B: HP cuối 0; death 1; actual HP damage 4; hồi 0; hấp thu 0. Nhanh còn 3HP, thường chết t1; nếu F13 không ready không tạo free cast. Giá trị nằm ở HP sau thời điểm, không phải proc. Số minh họa, không cân bằng.
+- **U08 (P28)** Hai receipt hồi dương khác người, chủ HP5/max10, hồi3 rồi nhận đòn6 vs không proc. A: HP cuối 2; death không; actual HP damage 6; hồi 3; hấp thu 0. B: HP cuối 0; death 2; actual HP damage 5; hồi 0; hấp thu 0. Còn 2HP vs chết; không hai người hợp lệ thì không proc. Không suy ra odds/ICD hoặc tự tạo heal. Số minh họa, không cân bằng.
+- **U09 (P26/F10)** Mature dư8: chốt 75% vs 87.5% minh họa, Boss HP100. A: HP cuối 83; death không; actual HP damage 17; hồi 0; hấp thu 0. B: HP cuối 84; death không; actual HP damage 16; hồi 0; hấp thu 0. Chỉ 1 HP chênh; nếu hiệu suất đã 100% chênh=0, P26 không được tạo thêm. Giữ OPEN khi cân bằng. Số minh họa, không cân bằng.
+- **U10 (P14/P30)** Ward sau tẩy: HP4/max10, ward5, đòn7 vs không ward. A: HP cuối 2; death không; actual HP damage 2; hồi 0; hấp thu 5. B: HP cuối 0; death 1; actual HP damage 4; hồi 0; hấp thu 0. Có ward còn 2HP; không chết. Chỉ actual absorb mới tính ngăn; P30 chỉ xử lý dư chưa hấp thu, không nhận từ P14. Số minh họa, không cân bằng.
+- **U11 (F21)** Địch HP10/max20: có đòn hồi8, giảm hồi minh họa từ8 xuống4 vs không ấn; cùng direct3. A: HP cuối 11; death không; actual HP damage 3; hồi 4; hấp thu 0. B: HP cuối 15; death không; actual HP damage 3; hồi 8; hấp thu 0. Còn 11 vs 15; nếu không có heal hai trường hợp bằng nhau. Không coi antiheal là DPS vô điều kiện. Số minh họa, không cân bằng.
+- **TEAM-BOSS (E/F01/F03/F06/F10/F11/F13/F15/F19/F20/F29)** 6 AI mẫu, boss: địch HP cuối 0; đệ tử HP 12,24,24,24,24,24; E 29, F 14; hồi thực 12, hấp thu 8; ledger 126=107.75+18.25+0. T=0..12, 0.5s ticks, six deterministic AI, partial candidate kit; no physical collision, no RNG, no native, no Save; pre-admitted F19 group illustrative; units and schedules not approved.
+- **TEAM-PACK (E/F01/F03/F06/F10/F11/F13/F15/F19/F20/F29)** 6 AI mẫu, pack: địch HP cuối 0,0,0,0,0; đệ tử HP 14,24,24,24,24,24; E 14, F 5; hồi thực 0, hấp thu 0; ledger 75=46+29+0. T=0..12, 0.5s ticks, six deterministic AI, partial candidate kit; no physical collision, no RNG, no native, no Save; pre-admitted F19 group illustrative; units and schedules not approved.
+
+**Creative correction candidates:** F07 fast mature vs slow/area, F10 optional keep/harvest based on real temporal benefit (not automatic consumption); F27 same-host timing niche and no new budget; P16 reserve one liều unless actual owner danger justifies spending (avoid wasting F29 optional rescue on small poison tick); P26 saturation OPEN; P24 and P28 need actual post-trigger HP, not just count. F03 no pressure avoids waste; F21 no heal niche retained. Do not silently promote to owner approval or numeric contract. These samples demonstrate possible benefit/failure, not proof all family mastery/geometry/conditions or model parity. F15 opportunity cost and P16 policy need remaining design decision. SK06 remains OPEN for distinct individual cases, exact eligible forms and faithful conditional moving presentation; SK07 owner creative decision not yet requested as a final lock.
+
+**Reproducibility:** actual event comparison and partial team model functions, executed in JS isolate in this turn (inputs and output above):
+```js
+function timeline(initial,events){
+ let hp=initial.hp,max=initial.max??initial.hp,ward=initial.ward??0,paid=0,healed=0,absorbed=0,death=null,log=[];
+ for(const e of events.slice().sort((a,b)=>a.t-b.t)){
+ if(hp<=0)continue;
+ if(e.k==="damage"){let w=Math.min(ward,e.n);ward-=w;absorbed+=w;let v=Math.min(hp,e.n-w);hp-=v;paid+=v;if(!hp)death=e.t;log.push([e.t,e.label||e.k,v,hp,ward]);}
+ else if(e.k==="heal"){let v=Math.min(max-hp,e.n);hp+=v;healed+=v;log.push([e.t,e.label||e.k,v,hp,ward]);}
+ else if(e.k==="ward"){ward+=e.n;log.push([e.t,e.label||e.k,e.n,hp,ward]);}
+ }
+ return {hp,paid,healed,absorbed,ward,death,log};
+}
+function team(mode){
+const pack=mode==="pack";const enemies=(pack?[34,28,28,22,22]:[280]).map((hp,i)=>({id:"T"+i,hp,initial:hp}));const actors=Array.from({length:6},(_,i)=>({id:i,hp:24,ward:0,cd:{},dose:0,actions:0,e:0,f:0,until:0}));
+let stocks=new Map(),input=0,settled=0,discard=0,healActual=0,absActual=0,damageActual=0,log=[],counts={},violations=0,casts=0;
+function alive(){return enemies.filter(z=>z.hp>0)}
+function takeKey(o,z,k){return o.id+"/"+z.id+"/"+k}
+function closeDead(z){for(const [key,s]of [...stocks])if(s.z===z){discard+=s.rem;stocks.delete(key)}}
+function damage(z,n,t,what,owner){if(z.hp<=0)return 0;let a=Math.min(z.hp,n);z.hp-=a;damageActual+=a;if(log.length<36)log.push([t,owner,what,z.id,a,z.hp]);if(!z.hp)closeDead(z);return a}
+function add(o,z,k,n,t){let key=takeKey(o,z,k);if(z.hp<=0||stocks.has(key))return false;stocks.set(key,{o,z,k,rem:n,born:t,next:t+1});input+=n;return true}
+function cash(o,z,k,t,ratio){let key=takeKey(o,z,k),s=stocks.get(key);if(!s||z.hp<=0)return 0;if(s.o!==o){violations++;return 0}stocks.delete(key);let n=s.rem*ratio;settled+=n;discard+=s.rem-n;return damage(z,n,t,"thu "+k,o.id)}
+function count(id){counts[id]=(counts[id]||0)+1}
+function support(o,n){let v=Math.max(0,Math.min(24-o.hp,n));o.hp+=v;healActual+=v;return v}
+function action(o,t,z){let ready=id=>(o.cd[id]??-1)<=t;let f=(id,cd,fn)=>{if(!ready(id))return false;fn();o.cd[id]=t+cd;o.f++;casts++;count(id);o.until=t+1;return true};let s=stocks.get(takeKey(o,z,"C")),m=stocks.get(takeKey(o,z,"E")),scar=stocks.get(takeKey(o,z,"S"));
+if(o.id===0){if(!s&&z.hp>12&&f("F01",4,()=>add(o,z,"C",12,t)))return;if(f("F10",5,()=>{damage(z,10,t,"F10 chính",o.id);if(z.hp>0&&s&&t-s.born>=2&&z.hp<=s.rem*.75)cash(o,z,"C",t,.75)}))return}
+if(o.id===1){if(m&&z.hp<=m.rem*.75&&f("F06",3,()=>cash(o,z,"E",t,.75)))return;if(!scar&&f("F11",4,()=>{damage(z,5,t,"F11",o.id);add(o,z,"S",9,t)}))return;if(f("F20",5,()=>{damage(z,9,t,"F20 chính",o.id);if(z.hp>0)cash(o,z,"S",t,.75)}))return}
+if(o.id===2&&f("F19",4,()=>{for(const e of alive().slice(0,pack?3:1))damage(e,5,t,"F19 pulse hình học giả định",o.id)}))return;
+if(o.id===3&&o.hp<14&&!o.ward&&f("F03",4,()=>o.ward+=6))return;
+if(o.id===4){let h=actors.filter(x=>x.hp>0&&x.hp<=18).sort((a,b)=>a.hp-b.hp)[0];if(h&&f("F13",3,()=>support(h,6)))return}
+if(o.id===5){let h=actors.filter(x=>x.hp>0&&x.hp<=18).sort((a,b)=>a.hp-b.hp)[0];if(h&&ready("F29")&&f("F29",5,()=>{h.ward+=8;if(o.dose){o.dose--;support(h,4)}}))return;if(h&&!o.dose&&f("F15",4,()=>o.dose=1))return}
+o.e++;count("E");o.until=t+1;damage(z,4,t,"E direct",o.id);add(o,z,"E",6,t)}
+for(let t=0;t<=12;t+=.5){
+ if(!alive().length)break;
+ for(const [key,s]of [...stocks])if(stocks.has(key)&&s.next<=t&&s.z.hp>0){let n=Math.min(s.rem,s.k==="C"?4:s.k==="S"?3:2);s.rem-=n;settled+=n;if(!s.rem)stocks.delete(key);else s.next+=1;damage(s.z,n,t,s.k+" tick",s.o.id);}
+ if(t>0&&t%1.5===0){let target=actors.filter(o=>o.hp>0).sort((a,b)=>a.id-b.id)[0];if(target){let n=pack?5:8,w=Math.min(n,target.ward);target.ward-=w;absActual+=w;target.hp=Math.max(0,target.hp-(n-w));}}
+ for(const o of actors){if(o.hp<=0||o.until>t||!alive().length)continue;let z=alive().sort((a,b)=>b.hp-a.hp)[0];o.actions++;action(o,t,z)}
+}
+const remaining=[...stocks.values()].reduce((s,x)=>s+x.rem,0);
+return {mode,enemyHP:enemies.map(x=>x.hp),actors:actors.map(x=>({id:x.id,hp:x.hp,E:x.e,F:x.f,dose:x.dose})),counts,healActual,absActual,damageActual,casts,stock:{input,settled,discard,remaining,conserved:Math.abs(input-settled-discard-remaining)<1e-7,violations},log,limits:"T=0..12, 0.5s ticks, six deterministic AI, partial candidate kit; no physical collision, no RNG, no native, no Save; pre-admitted F19 group illustrative; units and schedules not approved."}
+}
+```
+
+Team model exact summaries: `[{"mode":"boss","enemyHP":[0],"actors":[{"id":0,"hp":12,"E":4,"F":4,"dose":0},{"id":1,"hp":24,"E":3,"F":4,"dose":0},{"id":2,"hp":24,"E":5,"F":2,"dose":0},{"id":3,"hp":24,"E":7,"F":0,"dose":0},{"id":4,"hp":24,"E":5,"F":2,"dose":0},{"id":5,"hp":24,"E":5,"F":2,"dose":1}],"counts":{"F01":2,"F11":2,"F19":2,"E":29,"F10":2,"F20":2,"F13":2,"F29":1,"F15":1},"healActual":12,"absActual":8,"damageActual":280,"casts":14,"stock":{"input":126,"settled":107.75,"discard":18.25,"remaining":0,"conserved":true,"violations":0},"limits":"T=0..12, 0.5s ticks, six deterministic AI, partial candidate kit; no physical collision, no RNG, no native, no Save; pre-admitted F19 group illustrative; units and schedules not approved."},{"mode":"pack","enemyHP":[0,0,0,0,0],"actors":[{"id":0,"hp":14,"E":2,"F":2,"dose":0},{"id":1,"hp":24,"E":1,"F":2,"dose":0},{"id":2,"hp":24,"E":2,"F":1,"dose":0},{"id":3,"hp":24,"E":3,"F":0,"dose":0},{"id":4,"hp":24,"E":3,"F":0,"dose":0},{"id":5,"hp":24,"E":3,"F":0,"dose":0}],"counts":{"F01":1,"F11":1,"F19":1,"E":14,"F10":1,"F20":1},"healActual":0,"absActual":0,"damageActual":134,"casts":5,"stock":{"input":75,"settled":46,"discard":29,"remaining":0,"conserved":true,"violations":0},"limits":"T=0..12, 0.5s ticks, six deterministic AI, partial candidate kit; no physical collision, no RNG, no native, no Save; pre-admitted F19 group illustrative; units and schedules not approved."}]`. Initial actor HP24, sample E4 and stock6, fixed tick and illustrative action/CD; no full kit, source rights, true geometry, enemy AI, balance, Save or native. F19 group pre-admitted, not collision proof. No gameplay, CI, art or main changes.
