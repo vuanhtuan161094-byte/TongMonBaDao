@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -746,3 +746,91 @@ jobs:
             architecture-review/*.blend
           if-no-files-found: warn
           retention-days: 14
+
+  jx3d-environment-library-export:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-environment-library]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness
+        run: |
+          mkdir -p environment-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 8538f0c65168b07f592e671c1cbc13a58c313c28 > environment-review/harness.json
+          python3 -c 'import json; r=json.load(open("environment-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Export only new source environment groups
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          git clone --filter=blob:none --no-checkout https://github.com/tranviethaidn/jx3d.git "$RUNNER_TEMP/jx3d"
+          git -C "$RUNNER_TEMP/jx3d" checkout --detach 3882274d58905ed8f01ed8d6dd57eb2c1db53c08
+          test "$(git -C "$RUNNER_TEMP/jx3d" rev-parse HEAD^{tree})" = 0fa06433693d9f48f2ceb6b42c03202cecc9057f
+          cp "$D/pve_pxt06_environment_export.html" "$RUNNER_TEMP/jx3d/environment-export.html"
+          cp "$D/pve_pxt06_architecture_export.mjs" "$RUNNER_TEMP/jx3d/architecture-export.mjs"
+          cd "$RUNNER_TEMP/jx3d"
+          # Expose private source functions only; no change to their bodies.
+          printf '\nexport { roadMask };\n' >> src/ground.ts
+          printf '\nexport { addRoadVerge };\n' >> src/village/terrain.ts
+          printf '\nexport { footbridge };\n' >> src/village/waterfront.ts
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm run dev > "$RUNNER_TEMP/jx3d-vite.log" 2>&1 &
+          for i in {1..60}; do if curl -fsS http://127.0.0.1:5188/environment-export.html >/dev/null; then break; fi; sleep 1; done
+          node architecture-export.mjs "$GITHUB_WORKSPACE/environment-source" environment-export.html 12
+          cp "$GITHUB_WORKSPACE/environment-review/harness.json" "$GITHUB_WORKSPACE/environment-source/"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: jx3d-environment-source
+          path: environment-source/
+          if-no-files-found: error
+          retention-days: 30
+
+  jx3d-environment-library-render:
+    needs: jx3d-environment-library-export
+    if: ${{ success() && contains(github.event.head_commit.message, '[jx3d-environment-library]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: jx3d-environment-source
+          path: environment-source
+      - name: Existing Blender toolchain — isolated master library
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          blender --version
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_environment_review.py"
+          mkdir -p environment-review
+          cp environment-source/{source_receipt,harness}.json environment-review/
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_environment_review.py" -- environment-source environment-review
+      - name: Lightweight image review
+        if: always()
+        run: |
+          mkdir -p environment-images
+          find environment-review -maxdepth 1 -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} environment-images/ \;
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jx3d-environment-review
+          path: environment-images/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jx3d-environment-editable
+          path: environment-review/*.blend
+          if-no-files-found: warn
+          retention-days: 30
