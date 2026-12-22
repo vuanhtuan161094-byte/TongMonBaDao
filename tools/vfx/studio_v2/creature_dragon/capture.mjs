@@ -101,6 +101,12 @@ try {
         await page.screenshot({path:path.join(em,String(i/2).padStart(4,'0')+'.png'),omitBackground:true,animations:'disabled'});
       }
       if(i%6===0)timeline.push(await page.evaluate(m=>m?{...window.__MULTI_DIAGNOSTICS__(),bounds:window.__DRAGON_BOUNDS__()}:window.__SKILL_CAST_DIAGNOSTICS__(),multi));
+      if(multi){
+        // Direct scene-stage output from the cached same-frame optical targets.
+        // No old video, no screen-space dragon cloning, no separate creature render.
+        await page.evaluate(()=>window.__DRAGON_OUTPUT_PASS__('stage'));
+        await page.screenshot({path:path.join(movie,stem),omitBackground:false,animations:'disabled'});
+      }
     }
     if(multi){
       const peak=timeline.reduce((a,b)=>b.heads.filter(h=>h.life>.5).length>a.heads.filter(h=>h.life>.5).length?b:a,timeline[0]);
@@ -120,8 +126,9 @@ try {
     }
     // Review movie is a composite of the freshly rendered skill RGBA on a neutral
     // game-scale plate. No old movie, no reference pixels and no fake creature trails.
-    execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','color=c=0x26352f:s=1280x720:r=24:d='+((count/castFps).toFixed(4)),'-framerate','24','-i',path.join(raw,'%04d.png'),'-filter_complex','[0:v][1:v]overlay=shortest=1,format=yuv420p','-c:v','libx264','-preset','fast','-crf','18','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
-    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R8.2 organic local open coils / 360-degree simultaneous / shared contact':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
+    if(multi)execFileSync('ffmpeg',['-y','-v','error','-framerate','24','-i',path.join(movie,'%04d.png'),'-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
+    else execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','color=c=0x26352f:s=1280x720:r=24:d='+((count/castFps).toFixed(4)),'-framerate','24','-i',path.join(raw,'%04d.png'),'-filter_complex','[0:v][1:v]overlay=shortest=1,format=yuv420p','-c:v','libx264','-preset','fast','-crf','18','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
+    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R8.3 optical reconstruction / HDR pyramid / lit 3D review stage / R8.2 paths':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,optics:multi?{emissionBuffer:'RGBA16F',bloomScales:[2,4,8,16],reviewStage:'separate 3D stone lookdev stage, moving point lights, direct WebGL output; no approved Godot map or native occlusion acceptance',alphaExports:'isolated RGBA and resolved emission, stage excluded'}:null,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
     if(consoleErrors.length||pageErrors.length||timeline.some(x=>!x||(multi?x.heads.some(h=>h.maxSegmentError>.002):x.maxSegmentError>.002)))throw Error('Skill cast diagnostics failed');
     await fs.writeFile(path.join(out,'skill-cast-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
     await fs.rm(movie,{recursive:true,force:true});

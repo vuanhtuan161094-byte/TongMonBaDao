@@ -83,6 +83,85 @@ const emissionTarget = new THREE.WebGLRenderTarget(1280, 720, {
   magFilter: THREE.LinearFilter
 });
 
+
+// R8.3: HDR only in the multicast authoring branch. Preserve original R5 targets,
+// and resolve radiance into the existing byte emission target for PNG/gate compatibility.
+const hdrEmission = MULTI ? new THREE.WebGLRenderTarget(1280,720,{type:THREE.HalfFloatType,depthBuffer:true,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter}) : null;
+const bloomPyramid = MULTI ? [2,4,8,16].map(n=>new THREE.WebGLRenderTarget(1280/n,720/n,{type:THREE.HalfFloatType,depthBuffer:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter})) : [];
+const opticalScene = new THREE.Scene();
+const opticalCamera = new THREE.OrthographicCamera(-1,1,1,-1,0,2);
+opticalCamera.position.z=1;
+const opticalMaterial = new THREE.ShaderMaterial({
+  uniforms:{uInput:{value:null},uTexel:{value:new THREE.Vector2()},uResolve:{value:0}},
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:'varying vec2 vUv;uniform sampler2D uInput;uniform vec2 uTexel;uniform float uResolve;void main(){vec4 q=texture2D(uInput,vUv);if(uResolve>.5){float p=max(q.r,max(q.g,q.b));gl_FragColor=vec4(q.rgb/(1.+max(0.,p-1.)),clamp(q.a,0.,1.));return;}vec4 b=q*4.;for(int i=-1;i<=1;i++){for(int j=-1;j<=1;j++){if(i!=0||j!=0){float w=(i==0||j==0)?2.:1.;b+=texture2D(uInput,vUv+vec2(float(i),float(j))*uTexel*1.6)*w;}}}gl_FragColor=b/16.;}',
+  depthTest:false,depthWrite:false,blending:THREE.NoBlending,toneMapped:false
+});
+opticalScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),opticalMaterial));
+function resolveOptical(){
+  if(!MULTI)return;
+  const u=opticalMaterial.uniforms;
+  u.uInput.value=hdrEmission.texture;u.uResolve.value=1;
+  renderer.setRenderTarget(emissionTarget);renderer.clear();renderer.render(opticalScene,opticalCamera);
+  u.uResolve.value=0;
+  let src=hdrEmission;
+  for(const dst of bloomPyramid){
+    u.uInput.value=src.texture;u.uTexel.value.set(1/src.width,1/src.height);
+    renderer.setRenderTarget(dst);renderer.clear();renderer.render(opticalScene,opticalCamera);src=dst;
+  }
+}
+// Real 3D neutral stone lookdev stage, not the game's approved map. Isolated from
+// transparent VFX exports. Four moving point lights and a contact light illuminate
+// the stage through MeshStandardMaterial rather than painting light over a movie.
+const stageTarget=MULTI?new THREE.WebGLRenderTarget(1280,720,{depthBuffer:true}):null;
+const stageScene=new THREE.Scene(),stageLights=[];
+let stageImpact=null,stageCharge=null;
+if(MULTI){
+  stageScene.background=new THREE.Color(0x172420);
+  stageScene.add(new THREE.HemisphereLight(0xd5dbce,0x373127,1.55));
+  const moon=new THREE.DirectionalLight(0xc9d9e1,1.10);moon.position.set(-9,14,7);stageScene.add(moon);
+  const tile=document.createElement('canvas');tile.width=512;tile.height=512;
+  const ctx=tile.getContext('2d');ctx.fillStyle='#454d45';ctx.fillRect(0,0,512,512);
+  let seed=193;const rng=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+    const n=61+Math.floor(rng()*16);ctx.fillStyle='rgb('+n+','+(n+6)+','+(n+2)+')';
+    ctx.fillRect(x*128+2,y*128+2,124,124);
+    ctx.strokeStyle='rgba(180,174,145,.15)';ctx.strokeRect(x*128+4,y*128+4,120,120);
+  }
+  for(let i=0;i<11000;i++){const x=rng()*512,y=rng()*512;ctx.fillStyle=rng()>.5?'rgba(197,190,159,.09)':'rgba(12,17,14,.09)';ctx.fillRect(x,y,1+rng()*3,1+rng()*2);}
+  const texture=new THREE.CanvasTexture(tile);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(12,12);texture.anisotropy=4;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(48,48),new THREE.MeshStandardMaterial({map:texture,roughness:.86,metalness:.02}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-1.91;stageScene.add(floor);
+  const stone=new THREE.MeshStandardMaterial({color:0x434c45,roughness:.94});
+  for(let i=0;i<12;i++){
+    const phi=i*Math.PI/6,block=new THREE.Mesh(new THREE.BoxGeometry(2.1,.43,1.45),stone);
+    block.position.set(Math.cos(phi)*15,-1.69,Math.sin(phi)*15);block.rotation.y=-phi;stageScene.add(block);
+  }
+  for(let i=0;i<4;i++){const light=new THREE.PointLight(0xffa43e,0,9,2);stageScene.add(light);stageLights.push(light);}
+  stageImpact=new THREE.PointLight(0xffb44a,0,13,2);stageCharge=new THREE.PointLight(0xffa141,0,9,2);stageScene.add(stageImpact,stageCharge);
+}
+function updateOpticalStage(time){
+  if(!MULTI)return;
+  const active=actors.filter(a=>a.root.visible&&a.rig.last&&a.life>.02);
+  for(let i=0;i<stageLights.length;i++){
+    const subset=active.filter(a=>a.id%4===i),light=stageLights[i];
+    light.intensity=0;if(!subset.length)continue;
+    const center=new THREE.Vector3();let weight=0;
+    for(const a of subset){center.addScaledVector(new THREE.Vector3(...a.rig.last.head),a.life);weight+=a.life;}
+    center.divideScalar(Math.max(.01,weight));light.position.copy(center);light.position.y=Math.max(-.95,center.y);
+    light.intensity=Math.min(34,weight*7.5);
+  }
+  const a=actors[0],contact=a?.curveCache?.result?.contact;
+  if(contact){
+    stageImpact.position.copy(contact);stageImpact.position.y=-.65;
+    let energy=0;
+    for(const b of actors){const age=(time-b.start)*4.8/MULTI_ACTOR_SECONDS-2.20;if(age>=0)energy+=Math.exp(-age*4.4);}
+    stageImpact.intensity=Math.min(180,energy*20);
+    const origin=a.curveCache.result.at(0,0,.7);stageCharge.position.copy(origin);
+    stageCharge.intensity=45*smoothstep(0,.22,time)*(1-smoothstep(.9,1.6,time));
+  }
+}
+
 const postScene = new THREE.Scene();
 const postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 2);
 postCamera.position.z = 1;
@@ -92,7 +171,11 @@ const postMaterial = new THREE.ShaderMaterial({
     uEmission: { value: emissionTarget.texture },
     uResolution: { value: new THREE.Vector2(1280, 720) },
     uMode: { value: 0 },
-    uMultiFinish: { value: MULTI ? 1 : 0 }
+    uMultiFinish: { value: MULTI ? 1 : 0 },
+    uHDR:{value:hdrEmission?.texture??emissionTarget.texture},
+    uBloomMid:{value:bloomPyramid[1]?.texture??emissionTarget.texture},
+    uBloomWide:{value:bloomPyramid[3]?.texture??emissionTarget.texture},
+    uStage:{value:stageTarget?.texture??baseTarget.texture}
   },
   vertexShader: `
     varying vec2 vUv;
@@ -107,6 +190,7 @@ const postMaterial = new THREE.ShaderMaterial({
     uniform vec2 uResolution;
     uniform float uMode;
     uniform float uMultiFinish;
+    uniform sampler2D uHDR,uBloomMid,uBloomWide,uStage;
     varying vec2 vUv;
     void main() {
       vec2 px = 1.0 / uResolution;
@@ -125,7 +209,7 @@ const postMaterial = new THREE.ShaderMaterial({
         + (e5.rgb + e6.rgb) * 0.075
         + (e7.rgb + e8.rgb) * 0.045;
       float bloomAlpha = max(e0.a, max(max(e1.a,e2.a), max(max(e3.a,e4.a), max(max(e5.a,e6.a), max(e7.a,e8.a)))));
-      if (uMode > 0.5) {
+      if (uMode > 0.5 && uMode < 1.5) {
         vec3 emission = e0.rgb / max(e0.a, 0.001);
         if(uMultiFinish > .5) emission *= vec3(1.0,.89,.61);
         gl_FragColor = vec4(emission, e0.a);
@@ -136,12 +220,15 @@ const postMaterial = new THREE.ShaderMaterial({
         if(uMultiFinish > .5) {
           // Preserve R5 spectral coverage; warm ONLY the multi-cast output, with
           // soft shoulder rather than an opaque white additive plate.
-          color = (base.rgb * 1.10 + e0.rgb * .50 + bloom * .19) / max(alpha,.001);
-          float core = smoothstep(.20,.85,max(color.r,max(color.g,color.b)));
-          color *= mix(vec3(1.,.82,.48),vec3(1.,.96,.79),core);
-          float peak = max(color.r,max(color.g,color.b));
-          color /= (1. + .48*max(0.,peak-1.));
-          alpha = max(base.a,min(1.,max(e0.a*.80,bloomAlpha*.22)));
+          vec4 hot=texture2D(uHDR,vUv),mid=texture2D(uBloomMid,vUv),wide=texture2D(uBloomWide,vUv);
+          vec3 radiance=base.rgb*.90+hot.rgb*.34+bloom*.10+mid.rgb*.28+wide.rgb*.36;
+          alpha=clamp(max(base.a,max(hot.a*.73,bloomAlpha*.16))+mid.a*.12+wide.a*.10,0.,.97);
+          color=radiance/max(alpha,.001);
+          float peak=max(color.r,max(color.g,color.b));
+          color*=mix(vec3(1.,.63,.25),vec3(1.,.92,.66),smoothstep(.35,2.5,peak));
+          peak=max(color.r,max(color.g,color.b));
+          color/=1.+.82*max(0.,peak-1.);
+          if(uMode>1.5){color=mix(texture2D(uStage,vUv).rgb,color,alpha);alpha=1.;}
         }
         gl_FragColor = vec4(color, alpha);
       }
@@ -184,6 +271,7 @@ function setCameraSize(width, height) {
   renderer.setSize(width, height, false);
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
+  if(MULTI){hdrEmission.setSize(width,height);stageTarget.setSize(width,height);bloomPyramid.forEach((target,i)=>target.setSize(Math.ceil(width/2**(i+1)),Math.ceil(height/2**(i+1))));}
   const aspect = width / height;
   const frustumHeight = MULTI ? 23.0 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
   camera.left = -frustumHeight * aspect * 0.5;
@@ -236,10 +324,12 @@ function makeSpectralMaterial(source) {
         'vec3 pearl = vec3(1.0,0.89,0.57);',
         'vec3 spiritLight = gold*(0.025+rim*1.40+threads*1.30) + pearl*(fine*1.60+rim*rim*0.90+hairline*1.15);',
         ...(MULTI ? [
-          'float energyCloud = smoothstep(.18,.82,.5+.24*sin(p.z*4.6+p.x*8.0-uSpectralTime*4.8+warp*1.4)+.20*sin(p.y*10.5-p.z*2.7+uSpectralTime*2.6));',
-          'float energyVeil = (.16+.84*energyCloud)*(0.52+0.48*textureDetail);',
-          'spiritCoverage = clamp(spiritCoverage + energyVeil*life*diffuseColor.a*.12,0.,.65);',
-          'spiritLight = spiritLight*.84 + vec3(1.,.39,.07)*energyVeil*.85 + vec3(1.,.76,.31)*rim*.35;'
+          'float energyCloud = smoothstep(.16,.84,.50+.25*sin(p.z*2.6+p.x*2.7-uSpectralTime*3.2+warp)+.19*sin(p.y*3.4-p.z*1.7+uSpectralTime*2.1));',
+          'float flame = smoothstep(.20,.85,.5+.29*sin(p.z*5.8-p.y*2.2-uSpectralTime*5.2+sin(p.x*4.0+phase)*1.25)+.16*sin(p.x*7.0+p.y*4.0+phase));',
+          'float energyVeil = (.18+.82*energyCloud)*(0.65+0.35*textureDetail);',
+          'float softRim=pow(1.-face,2.1);',
+          'spiritCoverage=clamp((uSpiritAlpha*(.35+.65*textureDetail)+softRim*.16+energyVeil*.20+flame*.10+threads*.045+fine*.02+hairline*.008)*life*diffuseColor.a,0.,.54);',
+          'spiritLight=vec3(1.,.31,.035)*(energyVeil*.88+flame*.55)+vec3(1.,.65,.17)*(softRim*.95+energyCloud*.48)+vec3(1.,.91,.61)*(rim*.78+fine*.28+hairline*.08+threads*.18);'
         ] : []),
         'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
       ].join('\n')
@@ -249,14 +339,14 @@ function makeSpectralMaterial(source) {
       [
         'vec3 spiritRGB = mix(totalEmissiveRadiance, outgoingLight, 0.10);',
         'if (uEmissionPass > 0.5) {',
-        ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.10+0.90*max(rim,max(threads,max(fine,hairline)))));',
+        MULTI ? ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (.25+.75*max(softRim,max(energyCloud,flame))));' : ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.10+0.90*max(rim,max(threads,max(fine,hairline)))));',
         '} else {',
         ' gl_FragColor = vec4(spiritRGB, spiritCoverage);',
         '}'
       ].join('\n')
     );
   };
-  material.customProgramCacheKey = () => MULTI ? 'tmb-ethereal-dragon-r7-energy-veil' : 'tmb-ethereal-dragon-r5';
+  material.customProgramCacheKey = () => MULTI ? 'tmb-ethereal-dragon-r83-optics' : 'tmb-ethereal-dragon-r5';
   material.needsUpdate = true;
   return material;
 }
@@ -374,7 +464,7 @@ function updateRibbon(system, time, envelope) {
     positions[(k + 1) * 3] = right.x; positions[(k + 1) * 3 + 1] = right.y; positions[(k + 1) * 3 + 2] = right.z;
 
     const flowEnvelope = 0.84 + 0.16 * (0.5 + 0.5 * travellingWave);
-    const alpha = taper * envelope * flowEnvelope * (system.name.includes('pearl') ? 0.90 : (MULTI ? 0.56 : 0.42));
+    const alpha = taper * envelope * flowEnvelope * (system.name.includes('pearl') ? (MULTI?.38:.90) : (MULTI ? 0.45 : 0.42));
     alphas[k] = alpha;
     alphas[k + 1] = alpha;
   }
@@ -572,7 +662,7 @@ function initCastRig() {
   geom.setIndex(ind);
   const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha; attribute float aEdge; varying float vA; varying float vE; void main(){vA=aAlpha;vE=aEdge;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA; varying float vE; uniform float uEmissionPass; void main(){float core=pow(max(0.,1.-abs(vE)),1.8);vec3 gold=mix(vec3(1.,.30,.018),vec3(1.,.82,.39),core);gl_FragColor=vec4(gold*(uEmissionPass>.5?1.55:1.25),vA*core);}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,toneMapped:false});
   const mesh=new THREE.Mesh(geom,mat);mesh.frustumCulled=false;scene.add(mesh);castRig.stream={geom,mat};
-  const pg=new THREE.BufferGeometry(), N=MULTI?360:1700;
+  const pg=new THREE.BufferGeometry(), N=MULTI?460:1700;
   for(const [name,size] of [['position',3],['aAlpha',1],['aSize',1]])pg.setAttribute(name,new THREE.BufferAttribute(new Float32Array(N*size),size).setUsage(THREE.DynamicDrawUsage));
   const pm=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute float aSize;varying float vA;void main(){vA=aAlpha;gl_PointSize=aSize;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;uniform float uEmissionPass;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);float a=exp(-r*3.)*max(0.,1.-r);gl_FragColor=vec4(mix(vec3(1.,.42,.045),vec3(1.,.90,.55),exp(-r*9.))*(uEmissionPass>.5?1.7:1.15),vA*a);}',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
   const pp=new THREE.Points(pg,pm);pp.frustumCulled=false;scene.add(pp);castRig.sparks={geom:pg,mat:pm,N};
@@ -735,8 +825,8 @@ function applySkillCast(time,angle) {
     v.addScaledVector(side,Math.cos(phase)*rad).addScaledVector(up,Math.sin(phase)*rad);
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
     const wide=j===0||j===1;
-    const width=(MULTI?(wide?.145:.034):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
-    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.18:.33):(wide?.24:j%3===0?.9:.68));
+    const width=(MULTI?(wide?.32:.031):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
+    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.20:.17):(wide?.24:j%3===0?.9:.68));
     // Free-flight energy stream is view-facing around its actual world-space spline, never a sprite of the dragon.
     const cross=f.clone().cross(camera.position.clone().sub(v).normalize()).normalize();
     for(let k=0;k<2;k++){let n=(j*CAST_STEPS+i)*2+k;const p=v.clone().addScaledVector(cross,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
@@ -747,8 +837,9 @@ function applySkillCast(time,angle) {
     const seed=(i*.61803398875)%1,seed2=(i*.41421356237)%1,age=(time*(.65+seed2*.4)+seed)%1;
     const u=(i%211)/210,arc=headDistance-u*(castRig.total+4.2)-age*1.4;
     const v=pAt(arc),phase=seed*41+age*2.2;
-    v.addScaledVector(l,Math.cos(phase)*(.35+age*1.26)).add(new THREE.Vector3(0,Math.sin(phase)*(.22+age*.94)-age*.36,0));
-    pp.set([v.x,v.y,v.z],i*3);pa[i]=(arc<0?0:1)*surge*Math.pow(1-age,1.45)*(.32+.62*seed2);ps[i]=1.3+seed*4.7;
+    const dust=MULTI&&i%3===0;
+    v.addScaledVector(l,Math.cos(phase)*(.35+age*(dust?3.1:1.26))).addScaledVector(d,Math.sin(phase*.73)*age*(dust?2.1:.25)).add(new THREE.Vector3(0,Math.sin(phase)*(.22+age*(dust?1.8:.94))-age*.36,0));
+    pp.set([v.x,v.y,v.z],i*3);pa[i]=(arc<0?0:1)*surge*Math.pow(1-age,1.45)*(.32+.62*seed2)*(dust?.42:1);ps[i]=dust?1.0+seed*2.6:1.3+seed*4.7;
   }
   for(const k of ['position','aAlpha','aSize'])pg.attributes[k].needsUpdate=true;
   const charge=castRig.effects[0],impact=castRig.effects[1];
@@ -762,15 +853,17 @@ function applySkillCast(time,angle) {
   }
   if(MULTI && activeActor){
     const hit=contact.clone();hit.y=-1.84;
-    impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=(activeActor.id%6===5?.28:0)*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
+    impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=(activeActor.id%6===5?.38:0)*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
     impact.mat.uniforms.uAge.value=sat((time-2.20)/1.45);
     charge.mat.uniforms.uStrength.value*=activeActor.id===0?1:0;
     castRig.halos[0].mat.uniforms.uStrength.value*=.16;
-    castRig.halos[1].mesh.scale.set(.68,.68,.68);
-    castRig.halos[1].mat.uniforms.uStrength.value*=.80;
-    castRig.halos[2].mat.uniforms.uStrength.value*=.55;
+    // Soft localized optical volumes around actual head/body joints, depth sorted.
+    castRig.halos[1].mesh.scale.set(1.15,1.35,1);
+    castRig.halos[1].mat.uniforms.uStrength.value*=.65;
+    castRig.halos[2].mesh.scale.set(1.65,1.45,1);
+    castRig.halos[2].mat.uniforms.uStrength.value*=.36;
     castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
-    castRig.halos[3].mat.uniforms.uStrength.value=(activeActor.id%6===5?.30:0)*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
+    castRig.halos[3].mat.uniforms.uStrength.value=(activeActor.id%6===5?.40:0)*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
     updateContactFX(activeActor,hit,d,time-2.20);
   }
   const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
@@ -807,7 +900,7 @@ function updateContactFX(a,hit,dir,t){
   for(const k of ['flash','shock','crack','dust']){
     const o=fx[k];o.mesh.visible=t>=0&&t<2.1&&(!MULTI||a.id%6===5);o.mat.uniforms.uAge.value=t;
     const finale=MULTI&&a.id===17;
-    o.mesh.scale.setScalar(finale?(k==='flash'?1.42:k==='shock'?1.50:k==='dust'?1.24:1.12):1);
+    o.mesh.scale.setScalar(finale?(k==='flash'?1.66:k==='shock'?1.60:k==='dust'?1.38:1.15):1);
     o.mesh.position.copy(hit);o.mesh.position.y+=k==='flash'?.35:k==='crack'?.014:.023;
     if(k==='flash')o.mesh.quaternion.copy(camera.quaternion);
   }
@@ -928,17 +1021,21 @@ function renderAt(time, angleDegrees, width, height, mode) {
   renderer.render(scene, camera);
 
   setPass(1);
-  renderer.setRenderTarget(emissionTarget);
+  renderer.setRenderTarget(MULTI?hdrEmission:emissionTarget);
   renderer.clear(true, true, true);
   renderer.render(scene, camera);
+  if(MULTI){resolveOptical();updateOpticalStage(time);}
   setPass(0);
 
   renderOutputPass(mode);
 }
 
 function renderOutputPass(mode) {
+  if(MULTI&&mode==='stage'){
+    renderer.setRenderTarget(stageTarget);renderer.clear();renderer.render(stageScene,camera);
+  }
   renderer.setRenderTarget(null);
-  postMaterial.uniforms.uMode.value = mode === 'emission' ? 1 : 0;
+  postMaterial.uniforms.uMode.value = mode === 'emission' ? 1 : (MULTI&&mode==='stage'?2:0);
   renderer.clear(true, true, true);
   renderer.render(postScene, postCamera);
 }
@@ -1102,6 +1199,7 @@ async function loadDragon() {
   renderAt(0.08, currentDirection, 1280, 720, 'rgba');
 
   const gl = renderer.getContext();
+  if(MULTI&&!gl.getExtension('EXT_color_buffer_float'))throw Error('R8.3 HDR render target requires EXT_color_buffer_float');
   const debug = gl.getExtension('WEBGL_debug_renderer_info');
   rendererInfo = {
     webgl2: renderer.capabilities.isWebGL2,
