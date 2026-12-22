@@ -658,7 +658,7 @@ jobs:
 
   architecture-master-acquisition:
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[architecture-master-acquisition]') }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ contains(github.event.head_commit.message, '[architecture-render-recovery]') && 'ubuntu-latest' || 'ubuntu-24.04' }}
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
@@ -670,9 +670,11 @@ jobs:
           node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 8538f0c65168b07f592e671c1cbc13a58c313c28 > architecture-review/harness.json
           python3 -c 'import json; r=json.load(open("architecture-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
       - uses: actions/setup-node@v4
+        if: ${{ !contains(github.event.head_commit.message, '[architecture-render-recovery]') }}
         with:
           node-version: '24'
       - name: Acquire exact JX3D source for isolated reference study
+        if: ${{ !contains(github.event.head_commit.message, '[architecture-render-recovery]') }}
         run: |
           set -euo pipefail
           D=tools/art/original_world_factory
@@ -689,11 +691,30 @@ jobs:
           for i in {1..60}; do if curl -fsS http://127.0.0.1:5188/architecture-export.html >/dev/null; then break; fi; sleep 1; done
           node architecture-export.mjs "$GITHUB_WORKSPACE/architecture-source"
       - name: Acquire optional CC0 hall reference
+        if: ${{ !contains(github.event.head_commit.message, '[architecture-render-recovery]') }}
         run: |
           set -euo pipefail
           if curl --fail --location --retry 2 --max-time 90 'https://cdn.mint.gg/owned-artifacts/a5a80a761d64264496012d2161ea45ca7da87377191c5b28e6f99d7bde923539' -o architecture-source/mint.tmp; then
             if python3 -c 'import pathlib; p=pathlib.Path("architecture-source/mint.tmp"); assert p.stat().st_size==3407464 and p.open("rb").read(4)==b"glTF"'; then mv architecture-source/mint.tmp architecture-source/mint_hall.glb; else rm -f architecture-source/mint.tmp; echo "Optional Mint source differs; not imported"; fi
           else rm -f architecture-source/mint.tmp; echo "Optional Mint source unavailable"; fi
+      - name: Recover verified existing GLBs — no browser or source export
+        if: ${{ contains(github.event.head_commit.message, '[architecture-render-recovery]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17526815559/zip" > "$RUNNER_TEMP/architecture-source.zip"
+          test "$(wc -c < "$RUNNER_TEMP/architecture-source.zip")" = 11754029
+          echo "7025a21a1b4571e8b76c88fc9899efbad79f3d31a832dd9bc2f8a8a79c7085d4  $RUNNER_TEMP/architecture-source.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/architecture-source.zip"
+          cd architecture-source
+          sha256sum -c <<'PINS'
+          69e5d1c1effbc3324a7256dcb7ead74274fc100ff2eb6c1ec95c0955e95afd14  AM01.glb
+          f50b387ec10ad47e8a5c13002c15685f08a1bef5ff9cfbae63094ebf09d750aa  AM02.glb
+          cd425ebc429e4e981216954154369e839a32154b4b4d78a8e3f33221c57de747  AM03.glb
+          e19a2b076d07e9db9d909c23f745a1890f2c7c9fee6e54aab8a38f488d865448  mint_hall.glb
+          PINS
+          test -f source_receipt.json
       - name: Existing Blender toolchain, three master comparison only
         run: |
           set -euo pipefail
