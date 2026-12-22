@@ -2567,3 +2567,346 @@ Base c3a55622ae7e52132faeef33e008758d071c3656; same DTR02 shell, no new Studio; 
 - S08 · P14 · Ward sau tẩy hấp thu 6.40; HP 45.400000000000006 vs F05 39.
 
 F10 main and Bào Triều only; optional harvest/P26 and actual extreme geometry OPEN, do not count complete. P12 creative changed to post-cleanse child, needs owner review; no implied accepted rights. Actual browser not executed; exact continuous mastery, six independent mixed loadouts, native/typed/numeric/learning/art OPEN. No gameplay/CI/Save/main.
+
+## DTR04 — sequential F15/P16/P18/F19/F20/F21/P22/P24/P26/F27/P28/F29/P30 (2026-12-22 ICT)
+Base c60000fde6993543de9785a62a77375bf79bf15a; same ONE HTML, per-family source kit, actual event processing, 23/29 selectable model candidates. Previous E–P14 retained. No owner lock. F10 actual finite group ledger and optional harvest linked; natural decision and complete 6-kit interaction OPEN. No new external retrieval, inherited checked references.
+
+### F15 — Lư Dược Chiết Linh
+1. **Nhận diện:** F15 Chiết Dịch — Lư Dược Chiết Linh. Một F chọn Dược Giáp ngay hoặc chiết một liều dự trữ khi có consumer. Không cấp cả hai.
+
+2. **Học:** R13/R23 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** Self bank/ally aim5, .55+.25 body, ward3.5s fixture. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** One paid root; dose owner/id finite, no inventory; no existing ward; no valid pressure E. P16/F29 compete.
+
+5. **Biến cố:** Chính: Một F chọn Dược Giáp ngay hoặc chiết một liều dự trữ khi có consumer. Không cấp cả hai. Phụ: Chiết liều conditional Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Tiên L1 ward, có consumer lawful mới bank; L25/50/75/100 tinh luyện. Thần giữ, chất lượng OPEN.
+
+7. **Chuyên tinh:** Chiết liều conditional Exact switch/cost OPEN.
+
+8. **Tương tác:** One paid root; dose owner/id finite, no inventory; no existing ward; no valid pressure E. P16/F29 compete. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Thiếu HP và ward mới hữu ích; mode bank chỉ có consumer, priority tuning OPEN.
+
+10. **Trình bày:** Lư mở / Tụ dược / Giáp hoặc liều / Đóng · event proxy
+
+11. **Bằng chứng:** JX3/LE, giữ producer độc lập trước consumer. T01: R13 ward 3, dose 0, no-pressure cast 0.
+
+12. **Quyết định:** Direction candidate, Thiếu HP và ward mới hữu ích; mode bank chỉ có consumer, priority tuning OPEN. no numeric/native/art/owner LOCK.
+
+### P16 — Hộ Dược — Dược Mệnh
+1. **Nhận diện:** P16 Hộ Dược — Hộ Dược — Dược Mệnh. Liều tự cứu một kỳ độc đã admitted chí tử nếu liều đủ giữ sống; kỳ nhỏ hoặc không cứu được thì giữ.
+
+2. **Học:** R16/R26 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** P self, no cast, one packet before HP settlement. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** One dose atomic; không tẩy; không dùng forecast. Same timestamp F29 priority chưa full resolver.
+
+5. **Biến cố:** Chính: Liều tự cứu một kỳ độc đã admitted chí tử nếu liều đủ giữ sống; kỳ nhỏ hoặc không cứu được thì giữ. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Tiên L1 tự cứu; L25–100 tinh luyện, Thần giữ. Không mở bảo hộ ally tự động.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** One dose atomic; không tẩy; không dùng forecast. Same timestamp F29 priority chưa full resolver. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** No dose/no lethal/no save no spend; E vẫn chạy.
+
+10. **Trình bày:** Liều sáng / Độc chạm / Cứu chí tử / Dược tàn · event proxy
+
+11. **Bằng chứng:** R19 K16/LE. Actual lethal counterfactual. T02: HP 1 vs 0; dose spent by P16 1, small hit no spend.
+
+12. **Quyết định:** Direction candidate, No dose/no lethal/no save no spend; E vẫn chạy. no numeric/native/art/owner LOCK.
+
+### P18 — Tiết Châm — Xuyên Mạch
+1. **Nhận diện:** P18 Tiết Châm — Tiết Châm — Xuyên Mạch. F08 actual distinct second contact có private DEF penetration đúng packet, không extra hit.
+
+2. **Học:** R18/R28 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** Theo F08 swept segment, dedup root/gen before ordinal. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** One second admitted body, không buff chung/no extra packet; DEF0/full pen no benefit.
+
+5. **Biến cố:** Chính: F08 actual distinct second contact có private DEF penetration đúng packet, không extra hit. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Tiên L1 quyền xuyên; L25–100 tinh luyện, Thần giữ, mastery OPEN.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** One second admitted body, không buff chung/no extra packet; DEF0/full pen no benefit. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Pack có DEF; Boss đơn không proc, không ép add.
+
+10. **Trình bày:** Châm thân 1 / Thân 2 / Xuyên DEF / Kết toán · event proxy
+
+11. **Bằng chứng:** FD03, R19 K72; bỏ delayed damage dominated. T03: Second actual contact pen 0; F08 baseline 0, Boss single 0.
+
+12. **Quyết định:** Direction candidate, Pack có DEF; Boss đơn không proc, không ép add. no numeric/native/art/owner LOCK.
+
+### F19 — Cửu U Độc Vực
+1. **Nhận diện:** F19 Chướng Khí — Cửu U Độc Vực. Lọ độc tạo vùng neo đất, bốn pulse xét thân thật; Thần chọn vòng vành hoặc hoa độc đổi hình một pulse.
+
+2. **Học:** R15/R25 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** Aim5, .75+.25, core R2.2; ring inner .9; hoa pulse3 tuyến, actual bodies; exact OPEN. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** Pulse per victim, no stock copy; P22 only actual contacts; rời vùng mất pulse.
+
+5. **Biến cố:** Chính: Lọ độc tạo vùng neo đất, bốn pulse xét thân thật; Thần chọn vòng vành hoặc hoa độc đổi hình một pulse. Phụ: Thần vành Hiếm: Thần L75 U Hoa Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Tiên L1 core, L25–100 tinh luyện; Thần L1 giữ core, L50 vành, L75 hoa hiếm, L100 chất lượng.
+
+7. **Chuyên tinh:** Thần vành Exact switch/cost OPEN.
+
+8. **Tương tác:** Pulse per victim, no stock copy; P22 only actual contacts; rời vùng mất pulse. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss core, pack hình tùy bố cục; ring center empty; chưa tối ưu AI chọn form.
+
+10. **Trình bày:** Lọ vỡ / Độc mạch / Vực phát / Tàn · event proxy
+
+11. **Bằng chứng:** Tale of Immortal wood/GW2, terrain pulse khác visual. T04: Core Boss 8 pulse, ring Boss 0; rare pack 72 contacts.
+
+12. **Quyết định:** Direction candidate, Boss core, pack hình tùy bố cục; ring center empty; chưa tối ưu AI chọn form. no numeric/native/art/owner LOCK.
+
+### F20 — Vạn Độc Xuyên Tâm — Thiên Châm
+1. **Nhận diện:** F20 Vạn Độc Xuyên Tâm — Vạn Độc Xuyên Tâm — Thiên Châm. Nén châm lớn direct, nếu first contact đúng aim có Sẹo của chủ thì thu dư một lần; Xà Châm đường cong.
+
+2. **Học:** R20/R30 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** Aim5.5, wind1 hoặc .55, speed8; actual swept curved path, LOS, no retarget; exact OPEN. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** Direct riêng; consume Sẹo same owner/gen only actual aim; close before settlement; no Cổ/Mẫu.
+
+5. **Biến cố:** Chính: Nén châm lớn direct, nếu first contact đúng aim có Sẹo của chủ thì thu dư một lần; Xà Châm đường cong. Phụ: Thần Chớp Mạch Hiếm: Thần L75 Xà Châm Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Tiên L1 Thiên Châm; L25–100 tinh luyện. Thần L50 chớp, L75 Xà Châm, L100 chất lượng.
+
+7. **Chuyên tinh:** Thần Chớp Mạch Exact switch/cost OPEN.
+
+8. **Tương tác:** Direct riêng; consume Sẹo same owner/gen only actual aim; close before settlement; no Cổ/Mẫu. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss có Sẹo thu; độc lập khi không Sẹo; blocked/other body không thu aim stock.
+
+10. **Trình bày:** Tụ châm / Đường bay / Xuyên / Sẹo bộc phát · event proxy
+
+11. **Bằng chứng:** R19 K42/LE; giữ first-contact law. T05: Thiên Châm 2; thu Sẹo 1; cong 2 contact.
+
+12. **Quyết định:** Direction candidate, Boss có Sẹo thu; độc lập khi không Sẹo; blocked/other body không thu aim stock. no numeric/native/art/owner LOCK.
+
+### F21 — Đoạt Hương — Phong Mạch
+1. **Nhận diện:** F21 Đoạt Hương — Đoạt Hương — Phong Mạch. Châm direct, phong kênh hồi hoặc tạo khiên mới, một loại mỗi root.
+
+2. **Học:** R21 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** Aim6, .55+.25, speed9, first contact/LOS, ấn4s fixture. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** Không xóa HP/khiên đã có; one channel, no stack; actual heal/shield admission, typed arbitration OPEN.
+
+5. **Biến cố:** Chính: Châm direct, phong kênh hồi hoặc tạo khiên mới, một loại mỗi root. Phụ: Phong Hộ Mạch Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 phong hồi, L50 phụ phong khiên, L75/100 chất lượng.
+
+7. **Chuyên tinh:** Phong Hộ Mạch Exact switch/cost OPEN.
+
+8. **Tương tác:** Không xóa HP/khiên đã có; one channel, no stack; actual heal/shield admission, typed arbitration OPEN. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Có hồi/khiên mới có lợi phụ; direct vẫn dùng, không giả định mọi Boss hồi.
+
+10. **Trình bày:** Phi châm / Ấn / Ngăn kênh / Tàn · event proxy
+
+11. **Bằng chứng:** GW2/LE; khắc chế kênh thật. T06: Phong hồi 0 receipt, phong khiên 0; không xóa lượng đã có.
+
+12. **Quyết định:** Direction candidate, Có hồi/khiên mới có lợi phụ; direct vẫn dùng, không giả định mọi Boss hồi. no numeric/native/art/owner LOCK.
+
+### P22 — Lưu Hương — Ấn Sương
+1. **Nhận diện:** P22 Lưu Hương — Lưu Hương — Ấn Sương. Hai pulse F19 thực trên cùng thân mở ấn làm suy giảm kênh đánh thường của địch; controlled miss fixture.
+
+2. **Học:** R22 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** P zone receipt, no cast, ấn3s fixture; enemy E eligibility. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** One owner/zone/gen; no refresh nếu ấn đang sống; no proc immune/visual; actual enemy E miss sample.
+
+5. **Biến cố:** Chính: Hai pulse F19 thực trên cùng thân mở ấn làm suy giảm kênh đánh thường của địch; controlled miss fixture. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 ấn, L25/50/75/100 chất lượng, exact odds OPEN.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** One owner/zone/gen; no refresh nếu ấn đang sống; no proc immune/visual; actual enemy E miss sample. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss stationary có E eligible mới lợi; no enemy E no claim mitigation.
+
+10. **Trình bày:** Pulse thật / Ấn sương / Địch E hụt / Tàn · event proxy
+
+11. **Bằng chứng:** R19 K18/GW2; actual consequence vs generic debuff. T07: Mờ mắt 2, địch hụt 1, HP 65 vs 60.
+
+12. **Quyết định:** Direction candidate, Boss stationary có E eligible mới lợi; no enemy E no claim mitigation. no numeric/native/art/owner LOCK.
+
+### P24 — Ngưng Tán — Cấp Cứu
+1. **Nhận diện:** P24 Ngưng Tán — Ngưng Tán — Cấp Cứu. Đồng minh thực mất HP bởi độc và nguy cấp mở quyền F13 nhả sớm đúng người, vẫn paid F/CD.
+
+2. **Học:** R24 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** P receipt ally, F13 aim5, wind .3 fixture vs .8; expiry3. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** One reserve target, consume on actual F13 commit, no CD reset, no dead/no source; tie details OPEN.
+
+5. **Biến cố:** Chính: Đồng minh thực mất HP bởi độc và nguy cấp mở quyền F13 nhả sớm đúng người, vẫn paid F/CD. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 reserve, L25/50/75/100 quality, no extra cast.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** One reserve target, consume on actual F13 commit, no CD reset, no dead/no source; tie details OPEN. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Triage target có quyền, F13 free boundary; không predictive poison.
+
+10. **Trình bày:** Độc mất HP / Reserve / F13 nhanh / Hồi · event proxy
+
+11. **Bằng chứng:** JX3/LE; actual action window. T08: Ngưng Tán 0 paid F13 windup; baseline 0.
+
+12. **Quyết định:** Direction candidate, Triage target có quyền, F13 free boundary; không predictive poison. no numeric/native/art/owner LOCK.
+
+### P26 — Tuyệt Mầm — Đoạt Tàn
+1. **Nhận diện:** P26 Tuyệt Mầm — Tuyệt Mầm — Đoạt Tàn. Thu cổ chín F10 cứu một phần hao ngay trong same settlement, không tạo child; vẫn hao dương.
+
+2. **Học:** R26 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** P follows F10 actual harvest; no cast/path. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** 0<h,q<1, h_eff=h+(1-h)q<1, stock closed once; no harvest no proc.
+
+5. **Biến cố:** Chính: Thu cổ chín F10 cứu một phần hao ngay trong same settlement, không tạo child; vẫn hao dương. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 partial recovery, L25/50/75/100 quality; exact h,q OPEN.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** 0<h,q<1, h_eff=h+(1-h)q<1, stock closed once; no harvest no proc. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** F10 có thể mở cửa kết liễu, forced source currently actual harvest test; natural preference OPEN.
+
+10. **Trình bày:** Cổ chín / Tách hao / Hợp thu / Tàn · event proxy
+
+11. **Bằng chứng:** DT04B A10/R19 K29; retain positive opportunity cost. T09: F10+P26 thu 0, F10 thường thu 0, conservation. Forced harvest, actual natural preference still OPEN.
+
+12. **Quyết định:** Direction candidate, F10 có thể mở cửa kết liễu, forced source currently actual harvest test; natural preference OPEN. no numeric/native/art/owner LOCK.
+
+### F27 — Thiên Cổ Đổi Kén
+1. **Nhận diện:** F27 Đổi Kén — Thiên Cổ Đổi Kén. Tái kén dời T còn lại sau M hoặc chuyển cổ non sang host mới, không đổi hình hay grant.
+
+2. **Học:** R27 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** Aim5, .5+.25, lead dương; transfer3 ô, speed7; M/T absolute. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** One F27/colony; P09 shared hop, men bound old host lost; no reset paid; target occupied denied.
+
+5. **Biến cố:** Chính: Tái kén dời T còn lại sau M hoặc chuyển cổ non sang host mới, không đổi hình hay grant. Phụ: Di Kén Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 retime, L50 di kén, L75/100 quality.
+
+7. **Chuyên tinh:** Di Kén Exact switch/cost OPEN.
+
+8. **Tương tác:** One F27/colony; P09 shared hop, men bound old host lost; no reset paid; target occupied denied. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Có cửa mới cast; actual action opportunity vs E OPEN.
+
+10. **Trình bày:** Kén khép / Dời lịch hoặc bay / Nhập / Terminal · event proxy
+
+11. **Bằng chứng:** JX3/GW2; distinct timing/ownership. T10: Tái kén 3; di kén 2; M giữ, T mới sau M.
+
+12. **Quyết định:** Direction candidate, Có cửa mới cast; actual action opportunity vs E OPEN. no numeric/native/art/owner LOCK.
+
+### P28 — Bách Thảo — Hồi Linh
+1. **Nhận diện:** P28 Bách Thảo — Bách Thảo — Hồi Linh. Hai heal HP dương của chính F13/F29 cho hai đồng minh khác nhau trong cửa hữu hạn tạo hồi chủ, không hồi 0.
+
+2. **Học:** R28 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** P positive heal receipt, no cast; pair window12s fixture. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** Distinct other ally, one pair spend; clamp; no dose/recursion; source legality.
+
+5. **Biến cố:** Chính: Hai heal HP dương của chính F13/F29 cho hai đồng minh khác nhau trong cửa hữu hạn tạo hồi chủ, không hồi 0. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 pair, L25/50/75/100 quality; no forced self revive.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** Distinct other ally, one pair spend; clamp; no dose/recursion; source legality. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Team niche, single no proc; actual simultaneous healing priority OPEN.
+
+10. **Trình bày:** Cứu A / Cứu B / Linh hoa / Hồi chủ · event proxy
+
+11. **Bằng chứng:** LE/JX3; positive HP not visual. T11: Hai heal receipt thật khác người → 0 hồi chủ; F13-only 0.
+
+12. **Quyết định:** Direction candidate, Team niche, single no proc; actual simultaneous healing priority OPEN. no numeric/native/art/owner LOCK.
+
+### F29 — Vạn Linh Giải Ách — Dược Liên Thiên Tâm
+1. **Nhận diện:** F29 Vạn Linh Giải Ách — Vạn Linh Giải Ách — Dược Liên Thiên Tâm. Sen nở cấp ward pool độc lập theo thiếu HP thực. Liên Tâm tập trung, Hồi Liên hiếm giữ phần chưa cấp và cấp lại một lần. Dose optional rescue.
+
+2. **Học:** R29 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** Self release .95+.25, ally range5, ward3.5s; exact placement/weights OPEN. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** Pool finite, unique grants, no grant double; rare reserved pool unallocated only; dose once, P16 same-time priority OPEN.
+
+5. **Biến cố:** Chính: Sen nở cấp ward pool độc lập theo thiếu HP thực. Liên Tâm tập trung, Hồi Liên hiếm giữ phần chưa cấp và cấp lại một lần. Dose optional rescue. Phụ: Liên Tâm Hiếm: Thần L75 Hồi Liên Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 sen, L50 focus, L75 Hồi Liên, L100 chất lượng.
+
+7. **Chuyên tinh:** Liên Tâm Exact switch/cost OPEN.
+
+8. **Tương tác:** Pool finite, unique grants, no grant double; rare reserved pool unallocated only; dose once, P16 same-time priority OPEN. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Thiếu HP/no ward mới grant; no pressure E; full six diverse loadout OPEN.
+
+10. **Trình bày:** Liên đài / Sen nở / Dược tuyến / Tàn · event proxy
+
+11. **Bằng chứng:** JX3/LE; positive finite need allocation. T12: Sen 6 F, 6 grants, no pressure 0, optional dose 1.
+
+12. **Quyết định:** Direction candidate, Thiếu HP/no ward mới grant; no pressure E; full six diverse loadout OPEN. no numeric/native/art/owner LOCK.
+
+### P30 — Dư Dược — Liên Tàn Hồi Sinh
+1. **Nhận diện:** P30 Dư Dược — Dư Dược — Liên Tàn Hồi Sinh. Ward F29 hết hạn tự nhiên còn dư đổi sang hồi HP thật đúng người nhận, không dùng phần đã hấp thu.
+
+2. **Học:** R30 điều kiện học, Nhân/Tiên/Thần local1–100; prior-age100, exact OPEN.
+
+3. **Thông số:** P grant expiry, no action, same target. Numeric OPEN.
+
+4. **Kích hoạt / vòng đời:** One grant ID; only F29 remaining; clamp; unused remainder discard; no unallocated pool.
+
+5. **Biến cố:** Chính: Ward F29 hết hạn tự nhiên còn dư đổi sang hồi HP thật đúng người nhận, không dùng phần đã hấp thu. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rarity after eligibility; odds OPEN.
+
+6. **Thành thạo:** Thần L1 conversion; L25/50/75/100 chất lượng; exact tỷ lệ OPEN.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** One grant ID; only F29 remaining; clamp; unused remainder discard; no unallocated pool. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Ward bị hấp thu hết thì no proc, không né để lấy hồi.
+
+10. **Trình bày:** Ward / Hấp thu / Hết hạn / Hồi · event proxy
+
+11. **Bằng chứng:** R19 K16/LE; conserved grant remainder. T13: P30 thu dư 0 grants; F29-only 0.
+
+12. **Quyết định:** Direction candidate, Ward bị hấp thu hết thì no proc, không né để lấy hồi. no numeric/native/art/owner LOCK.
+
+- T01 · F15 · R13 ward 3, dose 0, no-pressure cast 0.
+- T02 · P16 · HP 1 vs 0; dose spent by P16 1, small hit no spend.
+- T04 · F19 · Core Boss 8 pulse, ring Boss 0; rare pack 72 contacts.
+- T05 · F20 · Thiên Châm 2; thu Sẹo 1; cong 2 contact.
+- T07 · P22 · Mờ mắt 2, địch hụt 1, HP 65 vs 60.
+- T10 · F27 · Tái kén 3; di kén 2; M giữ, T mới sau M.
+- T12 · F29 · Sen 6 F, 6 grants, no pressure 0, optional dose 1.
+- FAILED / OPEN T03 · P18 · Second actual contact pen 0; F08 baseline 0, Boss single 0.
+- FAILED / OPEN T06 · F21 · Phong hồi 0 receipt, phong khiên 0; không xóa lượng đã có.
+- FAILED / OPEN T08 · P24 · Ngưng Tán 0 paid F13 windup; baseline 0.
+- FAILED / OPEN T09 · P26 · F10+P26 thu 0, F10 thường thu 0, conservation. Forced harvest, actual natural preference still OPEN.
+- FAILED / OPEN T11 · P28 · Hai heal receipt thật khác người → 0 hồi chủ; F13-only 0.
+- FAILED / OPEN T13 · P30 · P30 thu dư 0 grants; F29-only 0.
+No actual browser, full mixed six-AI, native, exact odds/continuous mastery, all spatial/timing/typed rights or numeric/learning/Save/art approval. Controlled source kits, exact source case labels, no forced visual PASS. Repair only failed families: P18, F21, P24, P26, P28, P30. Preserve Q05/HOLD/Sword and no gameplay/CI/main.
