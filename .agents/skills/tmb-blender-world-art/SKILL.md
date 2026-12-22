@@ -35,3 +35,6 @@ Explicit [jx3d-craft-transfer] in existing PXT06 workflow only; two isolated SEC
 
 ## JX3D spatial composition — layout before asset scatter
 For the two ECT candidates consult `tools/art/original_world_factory/JX3D_SPATIAL_COMPOSITION.md` and `tools/art/original_world_factory/jx3d_spatial_plan.json`. Source-based road/lot/compound/sightline planning precedes art generation. Candidate plan is not runtime or owner visual approval. Convert to existing opt-in factory only for scoped candidate render; preserve canonical spatial/Save/LOCK, no new Studio or broad CI.
+
+## Architecture asset quality before ECT V2 layout
+Read `tools/art/original_world_factory/JX3D_ARCHITECTURAL_ASSET_RESEARCH.md`. Owner identifies poor building assets as a primary problem. Do not reuse V1 generic cube-house/ruin geometry as approved masters or render whole-map V2 before reviewing stronger actual assets. Prioritize source-based acquisition/independent structural reconstruction, isolated three-master same-camera comparison, verified UV/material and silhouette/footprint/entrance, then fit to existing spatial plan. Keep approved originals and no new Studio/CI for research alone.
