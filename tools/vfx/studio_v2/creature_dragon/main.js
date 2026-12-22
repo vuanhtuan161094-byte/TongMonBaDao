@@ -221,13 +221,16 @@ const postMaterial = new THREE.ShaderMaterial({
           // Preserve R5 spectral coverage; warm ONLY the multi-cast output, with
           // soft shoulder rather than an opaque white additive plate.
           vec4 hot=texture2D(uHDR,vUv),mid=texture2D(uBloomMid,vUv),wide=texture2D(uBloomWide,vUv);
-          vec3 radiance=base.rgb*.90+hot.rgb*.34+bloom*.10+mid.rgb*.28+wide.rgb*.36;
-          alpha=clamp(max(base.a,max(hot.a*.73,bloomAlpha*.16))+mid.a*.12+wide.a*.10,0.,.97);
+          // Keep the hot anatomical edge, but attenuate diffuse halo where
+          // many translucent bodies overlap. Preserve the mid/wide HDR pyramid.
+          float crowd=smoothstep(.42,.91,base.a);
+          vec3 radiance=base.rgb*.97+hot.rgb*.29+bloom*.08+mid.rgb*mix(.22,.12,crowd)+wide.rgb*mix(.22,.08,crowd);
+          alpha=clamp(max(base.a,max(hot.a*.66,bloomAlpha*.13))+mid.a*.07+wide.a*.055,0.,.95);
           color=radiance/max(alpha,.001);
           float peak=max(color.r,max(color.g,color.b));
-          color*=mix(vec3(1.,.63,.25),vec3(1.,.92,.66),smoothstep(.35,2.5,peak));
+          color*=mix(vec3(1.,.70,.34),vec3(1.,.96,.77),smoothstep(.42,2.3,peak));
           peak=max(color.r,max(color.g,color.b));
-          color/=1.+.82*max(0.,peak-1.);
+          color/=1.+.96*max(0.,peak-1.);
           if(uMode>1.5){color=mix(texture2D(uStage,vUv).rgb,color,alpha);alpha=1.;}
         }
         gl_FragColor = vec4(color, alpha);
@@ -282,6 +285,41 @@ function setCameraSize(width, height) {
   postMaterial.uniforms.uResolution.value.set(width, height);
 }
 
+
+// R8.4: anatomy-aware optical focus from the original skin weights.
+// The GLB on disk, bone positions, animation, and curve solver remain immutable.
+const opticalMaskGeometries = new WeakSet();
+const opticalMaskStats = {geometries:0, vertices:0, headVertices:0, neckVertices:0};
+function attachOpticalFocus(mesh){
+  if(!MULTI||!mesh.isSkinnedMesh)return;
+  const g=mesh.geometry;
+  if(opticalMaskGeometries.has(g))return;
+  const si=g.getAttribute('skinIndex'),sw=g.getAttribute('skinWeight');
+  if(!si||!sw)throw Error('Optical focus requires source skin weights');
+  const boneFocus=mesh.skeleton.bones.map(b=>{
+    for(let node=b;node&&node.isBone;node=node.parent){
+      if(node.name==='Head')return 1;
+      if(node.name==='Neck4')return .38;
+      if(node.name==='Neck3')return .10;
+      // Other chains must not inherit neck focus from the torso.
+      if(node.name==='Neck2'||node.name==='Chest'||node.name==='Hips')break;
+    }
+    return 0;
+  });
+  const values=new Float32Array(si.count);
+  const getters=['getX','getY','getZ','getW'];
+  for(let i=0;i<si.count;i++){
+    let focus=0;
+    for(const key of getters)focus+=(boneFocus[si[key](i)]??0)*sw[key](i);
+    values[i]=THREE.MathUtils.clamp(focus,0,1);
+    if(values[i]>.65)opticalMaskStats.headVertices++;
+    else if(values[i]>.04)opticalMaskStats.neckVertices++;
+  }
+  g.setAttribute('aOpticalFocus',new THREE.BufferAttribute(values,1));
+  opticalMaskStats.geometries++;opticalMaskStats.vertices+=values.length;
+  opticalMaskGeometries.add(g);
+}
+
 function makeSpectralMaterial(source) {
   // The source GLB remains immutable. A derived spirit surface deliberately changes coverage.
   const material = source.clone();
@@ -297,11 +335,11 @@ function makeSpectralMaterial(source) {
     shader.uniforms.uEmissionPass = { value: activePass };
     ownUniforms.push(shader.uniforms);
     shader.vertexShader = shader.vertexShader.replace(
-      '#include <common>', '#include <common>\nvarying vec3 vSpiritRest;'
-    ).replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpiritRest = position;');
+      '#include <common>', '#include <common>\nvarying vec3 vSpiritRest;'+(MULTI?'\nattribute float aOpticalFocus; varying float vOpticalFocus;':'')
+    ).replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpiritRest = position;'+(MULTI?'\nvOpticalFocus=aOpticalFocus;':''));
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <common>',
-      '#include <common>\nuniform float uSpectralTime;\nuniform float uSpiritAlpha;\nuniform float uSpiritLife;\nuniform float uEmissionPass;\nvarying vec3 vSpiritRest;'
+      '#include <common>\nuniform float uSpectralTime;\nuniform float uSpiritAlpha;\nuniform float uSpiritLife;\nuniform float uEmissionPass;\nvarying vec3 vSpiritRest;'+(MULTI?'\nvarying float vOpticalFocus;':'')
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
@@ -328,8 +366,13 @@ function makeSpectralMaterial(source) {
           'float flame = smoothstep(.20,.85,.5+.29*sin(p.z*5.8-p.y*2.2-uSpectralTime*5.2+sin(p.x*4.0+phase)*1.25)+.16*sin(p.x*7.0+p.y*4.0+phase));',
           'float energyVeil = (.18+.82*energyCloud)*(0.65+0.35*textureDetail);',
           'float softRim=pow(1.-face,2.1);',
-          'spiritCoverage=clamp((uSpiritAlpha*(.35+.65*textureDetail)+softRim*.16+energyVeil*.20+flame*.10+threads*.045+fine*.02+hairline*.008)*life*diffuseColor.a,0.,.54);',
-          'spiritLight=vec3(1.,.31,.035)*(energyVeil*.88+flame*.55)+vec3(1.,.65,.17)*(softRim*.95+energyCloud*.48)+vec3(1.,.91,.61)*(rim*.78+fine*.28+hairline*.08+threads*.18);'
+          'float focus=smoothstep(.08,.83,vOpticalFocus);',
+          'float aperture=smoothstep(.22,.72,energyCloud)*(.65+.35*flame);',
+          'spiritCoverage=clamp((uSpiritAlpha*(.22+.46*textureDetail)+softRim*.12+energyVeil*.115+flame*.065+threads*.025+fine*.012+focus*(.15+.15*rim))*life*diffuseColor.a,0.,.57);',
+          'vec3 amber=vec3(1.,.26,.025)*(energyVeil*.57+flame*.46);',
+          'vec3 warm=vec3(1.,.57,.12)*(softRim*.69+aperture*.43);',
+          'vec3 crown=vec3(1.,.90,.57)*(rim*(.38+focus*1.16)+fine*(.10+focus*.42)+threads*.10+focus*(.32+.48*textureDetail));',
+          'spiritLight=amber+warm+crown;'
         ] : []),
         'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
       ].join('\n')
@@ -339,14 +382,14 @@ function makeSpectralMaterial(source) {
       [
         'vec3 spiritRGB = mix(totalEmissiveRadiance, outgoingLight, 0.10);',
         'if (uEmissionPass > 0.5) {',
-        MULTI ? ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (.25+.75*max(softRim,max(energyCloud,flame))));' : ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.10+0.90*max(rim,max(threads,max(fine,hairline)))));',
+        MULTI ? ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (.20+.58*max(softRim,max(energyCloud,flame))+.22*focus));' : ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.10+0.90*max(rim,max(threads,max(fine,hairline)))));',
         '} else {',
         ' gl_FragColor = vec4(spiritRGB, spiritCoverage);',
         '}'
       ].join('\n')
     );
   };
-  material.customProgramCacheKey = () => MULTI ? 'tmb-ethereal-dragon-r83-optics' : 'tmb-ethereal-dragon-r5';
+  material.customProgramCacheKey = () => MULTI ? 'tmb-ethereal-dragon-r84-anatomical-focus' : 'tmb-ethereal-dragon-r5';
   material.needsUpdate = true;
   return material;
 }
@@ -464,7 +507,7 @@ function updateRibbon(system, time, envelope) {
     positions[(k + 1) * 3] = right.x; positions[(k + 1) * 3 + 1] = right.y; positions[(k + 1) * 3 + 2] = right.z;
 
     const flowEnvelope = 0.84 + 0.16 * (0.5 + 0.5 * travellingWave);
-    const alpha = taper * envelope * flowEnvelope * (system.name.includes('pearl') ? (MULTI?.38:.90) : (MULTI ? 0.45 : 0.42));
+    const alpha = taper * envelope * flowEnvelope * (system.name.includes('pearl') ? (MULTI?.29:.90) : (MULTI ? 0.40 : 0.42));
     alphas[k] = alpha;
     alphas[k + 1] = alpha;
   }
@@ -826,7 +869,7 @@ function applySkillCast(time,angle) {
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
     const wide=j===0||j===1;
     const width=(MULTI?(wide?.32:.031):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
-    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.20:.17):(wide?.24:j%3===0?.9:.68));
+    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.155:.115):(wide?.24:j%3===0?.9:.68));
     // Free-flight energy stream is view-facing around its actual world-space spline, never a sprite of the dragon.
     const cross=f.clone().cross(camera.position.clone().sub(v).normalize()).normalize();
     for(let k=0;k<2;k++){let n=(j*CAST_STEPS+i)*2+k;const p=v.clone().addScaledVector(cross,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
@@ -859,9 +902,9 @@ function applySkillCast(time,angle) {
     castRig.halos[0].mat.uniforms.uStrength.value*=.16;
     // Soft localized optical volumes around actual head/body joints, depth sorted.
     castRig.halos[1].mesh.scale.set(1.15,1.35,1);
-    castRig.halos[1].mat.uniforms.uStrength.value*=.65;
+    castRig.halos[1].mat.uniforms.uStrength.value*=.47;
     castRig.halos[2].mesh.scale.set(1.65,1.45,1);
-    castRig.halos[2].mat.uniforms.uStrength.value*=.36;
+    castRig.halos[2].mat.uniforms.uStrength.value*=.23;
     castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
     castRig.halos[3].mat.uniforms.uStrength.value=(activeActor.id%6===5?.40:0)*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
     updateContactFX(activeActor,hit,d,time-2.20);
@@ -1132,6 +1175,7 @@ async function loadDragon() {
     if (object.isBone) boneMap.set(object.name, object);
     if (object.isMesh) {
       object.frustumCulled = false;
+      if(MULTI)attachOpticalFocus(object);
       if (Array.isArray(object.material)) object.material = object.material.map(makeSpectralMaterial);
       else object.material = makeSpectralMaterial(object.material);
     }
@@ -1191,6 +1235,7 @@ async function loadDragon() {
     selectActor(actors[0]);
   }else requiredChains=makeActor(gltf.scene);
 
+  if(MULTI&&(!opticalMaskStats.vertices||!opticalMaskStats.headVertices))throw Error('Source Head skin-weight optical mask is empty');
   pathCurve = makePath(currentDirection).curve;
   modelRoot.updateMatrixWorld(true);
   scene.updateMatrixWorld(true);
@@ -1216,6 +1261,7 @@ async function loadDragon() {
     clips: gltf.animations.map((clip) => ({ name: clip.name, duration: Number(clip.duration.toFixed(3)), tracks: clip.tracks.length })),
     renderer: rendererInfo,
     camera: { type: 'orthographic', azimuth: 45, elevation: 31.3, frustumHeightLandscape: 7.8, frustumHeightDirectional: 13.0, directionalFrame: [768, 512], fixed: true },
+    opticalMask:MULTI?{...opticalMaskStats}:null,
     modelScale: 1.22,
     spectralTreatment: 'ethereal R5 base alpha 0.14; longitudinal gold/pearl threads, paired bone-driven filaments, localized additive radiance, timed dissolution; immutable GLB',
     ribbonAttachment: 'animated dorsal frame sampled from Spine1-5, Neck1-4 and Tail1-7; camera-independent surface offsets with phase-lagged flow',
