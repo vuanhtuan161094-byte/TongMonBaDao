@@ -1,0 +1,442 @@
+{
+  "revision": "JX3D_SPATIAL_STUDY_V2",
+  "status": "candidate_layout_only",
+  "coordinate_system": "normalized topological authoring canvas 100 x 70, not pixels, not canonical Godot or Blender world coordinates",
+  "canonical_activation": false,
+  "reference": {
+    "repo": "https://github.com/tranviethaidn/jx3d",
+    "tree": "3882274d58905ed8f01ed8d6dd57eb2c1db53c08",
+    "source_files": {
+      "src/village/types.ts": "d78e8935255931afe80cdeb1265c6e5f670f9df0",
+      "src/village/paths.ts": "4780369878b035d7b44698c9dd9f1a84678d40a5",
+      "src/village/buildings.ts": "fd766a765a9e2e59f312b4f500967f76c720f4e4",
+      "src/village/trees.ts": "2ea04a8775b2682a0b2bfe76a5567777ae158d34",
+      "src/village/terrain.ts": "cdc7526cbe091d786bd955aa720828cf10ae18ec"
+    }
+  },
+  "layouts": {
+    "SECT": {
+      "name": "Linh Dien Son Trang — compound layout",
+      "lots": [
+        {
+          "id": "hall",
+          "rect": [
+            36,
+            7,
+            64,
+            27
+          ],
+          "entrance": [
+            50,
+            27
+          ],
+          "members": [
+            "main hall at back",
+            "side wings on edges",
+            "entry steps facing forecourt"
+          ],
+          "surface": "stone and timber"
+        },
+        {
+          "id": "forecourt",
+          "rect": [
+            36,
+            27,
+            64,
+            40
+          ],
+          "entrance": [
+            50,
+            40
+          ],
+          "members": [
+            "open central court",
+            "low side edging",
+            "no random trees"
+          ],
+          "surface": "large stone paving"
+        },
+        {
+          "id": "work",
+          "rect": [
+            9,
+            22,
+            31,
+            41
+          ],
+          "entrance": [
+            31,
+            34
+          ],
+          "members": [
+            "U-shaped workshop group",
+            "shared service yard",
+            "covered storage behind workshop",
+            "work props near walls"
+          ],
+          "surface": "compacted soil and local paving"
+        },
+        {
+          "id": "store",
+          "rect": [
+            70,
+            22,
+            91,
+            40
+          ],
+          "entrance": [
+            70,
+            34
+          ],
+          "members": [
+            "warehouse",
+            "loading shed",
+            "shared handling court"
+          ],
+          "surface": "compacted soil"
+        },
+        {
+          "id": "housing",
+          "rect": [
+            9,
+            46,
+            31,
+            61
+          ],
+          "entrance": [
+            31,
+            53
+          ],
+          "members": [
+            "two to three small homes",
+            "shared narrow yard",
+            "well and side gardens"
+          ],
+          "surface": "earth and stone"
+        },
+        {
+          "id": "herbs",
+          "rect": [
+            70,
+            46,
+            91,
+            63
+          ],
+          "entrance": [
+            70,
+            53
+          ],
+          "members": [
+            "curved raised beds",
+            "irrigation strips",
+            "tool shed",
+            "fence opening aligned to lane"
+          ],
+          "surface": "cultivated soil"
+        }
+      ],
+      "nodes": {
+        "south": [
+          50,
+          68
+        ],
+        "spine": [
+          50,
+          43
+        ],
+        "court": [
+          50,
+          40
+        ],
+        "hall": [
+          50,
+          27
+        ],
+        "west": [
+          34,
+          43
+        ],
+        "east": [
+          67,
+          43
+        ],
+        "west_gate": [
+          3,
+          43
+        ],
+        "east_gate": [
+          97,
+          43
+        ],
+        "work_turn": [
+          34,
+          34
+        ],
+        "work": [
+          31,
+          34
+        ],
+        "store_turn": [
+          67,
+          34
+        ],
+        "store": [
+          70,
+          34
+        ],
+        "housing_turn": [
+          34,
+          53
+        ],
+        "housing": [
+          31,
+          53
+        ],
+        "herbs_turn": [
+          67,
+          53
+        ],
+        "herbs": [
+          70,
+          53
+        ]
+      },
+      "roads": [
+        {
+          "id": "main",
+          "width": 4.2,
+          "nodes": [
+            "south",
+            "spine",
+            "court",
+            "hall"
+          ]
+        },
+        {
+          "id": "cross",
+          "width": 3.4,
+          "nodes": [
+            "west_gate",
+            "west",
+            "spine",
+            "east",
+            "east_gate"
+          ]
+        },
+        {
+          "id": "west_lane",
+          "width": 2.2,
+          "nodes": [
+            "work",
+            "work_turn",
+            "west",
+            "housing_turn",
+            "housing"
+          ]
+        },
+        {
+          "id": "east_lane",
+          "width": 2.2,
+          "nodes": [
+            "store",
+            "store_turn",
+            "east",
+            "herbs_turn",
+            "herbs"
+          ]
+        }
+      ],
+      "planting": [
+        {
+          "zone": "rear and outer edges",
+          "height": "tall canopy; varied species and staggered silhouette"
+        },
+        {
+          "zone": "compound boundaries",
+          "height": "low shrubs and one-sided trees; no roof or entrance blockage"
+        },
+        {
+          "zone": "road shoulders",
+          "height": "grass, occasional gravel, exposed soil; do not fill carriageway"
+        }
+      ],
+      "protected": [
+        "forecourt",
+        "entrances",
+        "road width plus canopy clearance",
+        "reserved expansion/building rights checked against canonical map separately"
+      ]
+    },
+    "PVE": {
+      "name": "Tung Son Co Dao — landscape sequence",
+      "lots": [
+        {
+          "id": "ruin",
+          "rect": [
+            42,
+            8,
+            65,
+            20
+          ],
+          "entrance": [
+            53,
+            20
+          ],
+          "members": [
+            "broken gate and wall wings forming one silhouette",
+            "weathered stone debris inside lot"
+          ],
+          "surface": "old stone terrace"
+        },
+        {
+          "id": "arena",
+          "rect": [
+            34,
+            30,
+            72,
+            58
+          ],
+          "entrance": [
+            34,
+            46
+          ],
+          "members": [
+            "unobstructed battle floor",
+            "no tall foreground props",
+            "reserve six-body silhouette and VFX"
+          ],
+          "surface": "quiet compacted ground"
+        },
+        {
+          "id": "lookout",
+          "rect": [
+            12,
+            15,
+            29,
+            29
+          ],
+          "entrance": [
+            29,
+            24
+          ],
+          "members": [
+            "rock shelf",
+            "low ruin fragment",
+            "rear forest belt"
+          ],
+          "surface": "rock and leaf litter"
+        }
+      ],
+      "nodes": {
+        "entry": [
+          3,
+          55
+        ],
+        "bend": [
+          18,
+          51
+        ],
+        "approach": [
+          27,
+          46
+        ],
+        "arena": [
+          34,
+          46
+        ],
+        "center": [
+          53,
+          44
+        ],
+        "arena_east": [
+          72,
+          44
+        ],
+        "east_bend": [
+          84,
+          44
+        ],
+        "exit": [
+          97,
+          35
+        ],
+        "north_edge": [
+          53,
+          30
+        ],
+        "ruin": [
+          53,
+          20
+        ],
+        "lookout_turn": [
+          31,
+          24
+        ],
+        "lookout": [
+          29,
+          24
+        ],
+        "branch": [
+          31,
+          42
+        ]
+      },
+      "roads": [
+        {
+          "id": "traverse",
+          "width": 4,
+          "nodes": [
+            "entry",
+            "bend",
+            "approach",
+            "arena",
+            "center",
+            "arena_east",
+            "east_bend",
+            "exit"
+          ]
+        },
+        {
+          "id": "landmark",
+          "width": 2.8,
+          "nodes": [
+            "center",
+            "north_edge",
+            "ruin"
+          ]
+        },
+        {
+          "id": "scenic_branch",
+          "width": 2,
+          "nodes": [
+            "approach",
+            "branch",
+            "lookout_turn",
+            "lookout"
+          ]
+        }
+      ],
+      "planting": [
+        {
+          "zone": "north and upper side slopes",
+          "height": "tall varied canopy, rocky mass, sightline to gate retained"
+        },
+        {
+          "zone": "left entry and right exit edges",
+          "height": "medium trees and low shoulder vegetation, clear approach"
+        },
+        {
+          "zone": "near camera edge",
+          "height": "low sparse silhouettes only; no canopy over arena"
+        }
+      ],
+      "protected": [
+        "entire arena footprint",
+        "approach and exit corridors",
+        "landmark sightline",
+        "canonical 36x20 battle authority and R01 topology remain separate"
+      ]
+    }
+  },
+  "next_use": "Convert approved plan into an opt-in art recipe inside existing pve_pxt06_jx3d_transfer.py; map normalized coordinates to authoring coordinates, fit actual master bounds and orient entrances, generate masks from one road graph, render two isolated candidates only. This file is deliberately not consumed by live runtime or generator yet."
+}
