@@ -664,7 +664,7 @@ jobs:
           persist-credentials: false
       - name: Existing Harness and exact authoring scope
         run: |
-          node tools/luna/tmb_skill_router.cjs --self-test
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task 'F19 BLENDER CELESTIAL WEAPON MASTER VFX' --visual-intent candidate --baseline-sha 0beca7f2b8f7ce94cd5ad790e562427c77ee9dd7
           test -f .agents/skills/tmb-vfx-art-director/SKILL.md
           test -f .agents/skills/tmb-vfx-art-director/references/VFX_PRODUCTION_HANDBOOK.md
       - name: Install existing Blender toolchain
