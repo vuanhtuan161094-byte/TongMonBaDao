@@ -2161,3 +2161,195 @@ Owner rejects inconsistent Studio/form, requests actual TEC01 reuse and step-by-
 - E06: Thanh tẩy có thật đóng sample dư và không trả kỳ kế của sample cũ: 9.60.
 - E07: Nhân100→Tiên1 và Tiên100→Thần1 cùng fixture Boss raw path/stock, observed HP damage 26.400/26.400 và 30.800/30.800.
 JS source model executed directly in connector isolate; exact generated script syntax and DOM ID check, no actual Chromium/browser screenshot. 6 AI E-only, stationary Boss and pack, not full kit. Numeric fixtures illustrative. E direction awaits owner inspection; no SK07 lock. F01 next only after this individual review / owner continuation. 29 historical inventory retained; 1/29 reconstructed. No gameplay, Save, CI, art, main.
+
+## DTR02 — sequential individual continuation (2026-12-22 ICT)
+Owner clarifies do not stop after one family or ask intermediate approval. Reuse exact DTR01 TEC01 shell/camera/event queue, E behavior when E selected; no new Studio or Sword mechanic. Same ONE HTML. Work sequential F01/P02/F03/P04/F05/F06/F07. Ready model E, F01, P02, F03, P04, F05, F06, F07 (8/29); remaining unavailable. First P04 attempt required pre-existing tick at implantation and failed to procure an event; revised to actual same-owner sample tick during living colony, no pre-tick dependency. Not a false PASS.
+
+### F01 — Bản Mệnh Linh Cổ
+1. **Nhận diện:** F01 Ký Cổ · Bản Mệnh Linh Cổ. Cổ hạp phóng ấu trùng chạm thân đầu; cổ ký sinh, cắn, kết kén rồi terminal. Nhân Hạt Cổ, Tiên Xà Cổ, Thần Thiên Ngô; Ngọc Điệp hiếm bào tử vùng, Long Cổ cực hiếm hai pha.
+
+2. **Học:** R1/R11/R21 chỉ điều kiện học, Nhân/Tiên/Thần local1–100, prior-age100; source/cost OPEN
+
+3. **Thông số:** F aim5, .65+.25 body, phi cổ7 ô/s, swept first body/LOS. M2.05/T3.6 sau contact fixture. Bào R1.6, Ngô tuyến5.2×.76, true victims/body. Không cap mục tiêu chung. Hệ số/timing exact OPEN.
+
+4. **Kích hoạt / vòng đời:** Một ổ owner/gen, finite bite+terminal, tẩy/chết đóng dư. Dạng phụ/hiếm thay terminal, không copy budget; F07 chỉ trước M.
+
+5. **Biến cố:** Chính: Cổ hạp phóng ấu trùng chạm thân đầu; cổ ký sinh, cắn, kết kén rồi terminal. Nhân Hạt Cổ, Tiên Xà Cổ, Thần Thiên Ngô; Ngọc Điệp hiếm bào tử vùng, Long Cổ cực hiếm hai pha. Phụ: Tiên L50 Nanh giữ tập trung Hiếm: Thần L50 Ngọc Điệp Cực hiếm: Thần L75 Long Cổ Forced rare only after eligible contact, odds OPEN.
+
+6. **Thành thạo:** Nhân L1 cắn một nhát; L25/50/75/100 tinh luyện. Tiên L1 kế thừa, L50 Xà thêm nhát cắn; L75/100 tinh luyện. Thần L1 giữ Tiên, L50 Ngọc Điệp, L75 thêm nhát và Long Cổ, L100 nâng chất lượng. Exact coefficients/nonregression OPEN.
+
+7. **Chuyên tinh:** Tiên L50 Nanh giữ tập trung Exact switch/cost OPEN.
+
+8. **Tương tác:** Một ổ owner/gen, finite bite+terminal, tẩy/chết đóng dư. Dạng phụ/hiếm thay terminal, không copy budget; F07 chỉ trước M. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss tự phát tác không cần F07/F10; quái chọn thân bền; E khi CD; không ép target chạy.
+
+10. **Trình bày:** Mở hạp / Phi cổ / Ký sinh / Hóa hình terminal · event-linked proxy, no art.
+
+11. **Bằng chứng:** JX3 五毒 https://jx3.xoyo.com/show-3820-299-1.html ; Tale of Immortal wood https://wiki.biligame.com/ggbh/功法. Học vòng đời sinh vật, loại sacrifice bắt buộc. R01: Nhân/Tiên/Thần cắn 2/3/4; Ngọc Điệp 7 contact; Long Cổ 2 contact. R02: Thanh tẩy cổ ID 5, mất dư 16.90, no terminal của cổ đó. R09: 6-AI source kit: 6 chủ, 12 F07, 12 ổ.
+
+12. **Quyết định:** Đề nghị hướng, không owner lock; Boss tự phát tác không cần F07/F10; quái chọn thân bền; E khi CD; không ép target chạy. Full-kit/numeric/native OPEN.
+
+### P02 — Đọc Mạch — Thông Mạch
+1. **Nhận diện:** P02 Đọc Mạch · Đọc Mạch — Thông Mạch. Mẫu E natural complete trên thân sống để lại dấu; E kế cùng thân gieo mẫu mới có kỳ đầu đến sớm.
+
+2. **Học:** R2/R12/R22 chỉ điều kiện học, Nhân/Tiên/Thần local1–100, prior-age100; source/cost OPEN
+
+3. **Thông số:** Theo E; token neo thân, expiry3s mẫu; không cast/path riêng. Hệ số/timing exact OPEN.
+
+4. **Kích hoạt / vòng đời:** Token owner/target/sample, natural mới cấp; tẩy/thu/chết không cấp; một E gieo mới tiêu, không reset stock.
+
+5. **Biến cố:** Chính: Mẫu E natural complete trên thân sống để lại dấu; E kế cùng thân gieo mẫu mới có kỳ đầu đến sớm. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rare only after eligible contact, odds OPEN.
+
+6. **Thành thạo:** Nhân L1 dấu và thông mạch; L25–100 tinh luyện. Tiên L1 kế thừa, L50 kỳ đầu sớm hơn; Thần L1 kế thừa, L75 sâu hơn; L100 tinh luyện.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** Token owner/target/sample, natural mới cấp; tẩy/thu/chết không cấp; một E gieo mới tiêu, không reset stock. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Boss bền có proc; pack chết sớm không. Không bắt chờ token.
+
+10. **Trình bày:** Mẫu hết / Dấu mạch / E kế / Kỳ sớm · event-linked proxy, no art.
+
+11. **Bằng chứng:** R19 K78, PoE https://poedb.tw/us/Poison. Không stack vô hạn hoặc thêm raw. R03: 2 mẫu kế phát tác sớm, E thường 0; tổng mẫu giữ.
+
+12. **Quyết định:** Đề nghị hướng, không owner lock; Boss bền có proc; pack chết sớm không. Không bắt chờ token. Full-kit/numeric/native OPEN.
+
+### F03 — Vạn Độc Y — Xà Lân Phản Độc
+1. **Nhận diện:** F03 Tị Phong · Vạn Độc Y — Xà Lân Phản Độc. Tự thân kết Độc Y hấp thu direct thật; từ Tiên/Thần lột vỏ phản độc quanh mình khi đã hấp thu đủ, một child ngân sách F riêng.
+
+2. **Học:** R3/R13/R23 chỉ điều kiện học, Nhân/Tiên/Thần local1–100, prior-age100; source/cost OPEN
+
+3. **Thông số:** Self, .45+.25 body; shield direct, pulse R1.7 body/LOS khi absorption đạt ngưỡng. Hệ số/timing exact OPEN.
+
+4. **Kích hoạt / vòng đời:** Một ward hữu hạn, expired discard; phản độc once khi paid absorbed, không dùng lượng canceled độc, không rearm; không địch gần thì child mất.
+
+5. **Biến cố:** Chính: Tự thân kết Độc Y hấp thu direct thật; từ Tiên/Thần lột vỏ phản độc quanh mình khi đã hấp thu đủ, một child ngân sách F riêng. Phụ: Tiên Trường Y dài hơn, giá trị tradeoff cần cân bằng Hiếm: N/A Cực hiếm: N/A Forced rare only after eligible contact, odds OPEN.
+
+6. **Thành thạo:** Nhân L1 ward; L25–100 tinh luyện. Tiên L1 kế thừa, L50 Trường Y, L75 phản độc. Thần L1 giữ phản độc, L50/75/100 tinh luyện. Tradeoff Trường Y còn OPEN.
+
+7. **Chuyên tinh:** Tiên Trường Y dài hơn, giá trị tradeoff cần cân bằng Exact switch/cost OPEN.
+
+8. **Tương tác:** Một ward hữu hạn, expired discard; phản độc once khi paid absorbed, không dùng lượng canceled độc, không rearm; không địch gần thì child mất. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Có áp lực mới ward, E trong CD; không né/di chuyển để phản. Pressure fixture không phải hostile AI.
+
+10. **Trình bày:** Tụ độc / Kết Xà Y / Đỡ đòn / Lột vỏ · event-linked proxy, no art.
+
+11. **Bằng chứng:** JX3 guide, Last Epoch Rogue https://support.lastepoch.com/hc/en-us/articles/46362944419611-Rogue-Skill-Tree. Học defense phản ứng, loại né giả. R04: HP 80.5 vs 60, hấp thu 20.5, phản độc 2; Boss không áp lực không cast.
+
+12. **Quyết định:** Đề nghị hướng, không owner lock; Có áp lực mới ward, E trong CD; không né/di chuyển để phản. Pressure fixture không phải hostile AI. Full-kit/numeric/native OPEN.
+
+### P04 — Ủ Men — Ấu Cổ Cộng Sinh
+1. **Nhận diện:** P04 Ủ Men · Ủ Men — Ấu Cổ Cộng Sinh. Khi cổ F01 còn sống, một tick Mẫu E thật trên cùng thân của cùng chủ ấp ấu cổ phụ. Ấu cổ lao sang thân lân cận đủ điều kiện hoặc cắn host nếu chỉ có Boss. Không dời terminal.
+
+2. **Học:** R4/R14/R24 chỉ điều kiện học, Nhân/Tiên/Thần local1–100, prior-age100; source/cost OPEN
+
+3. **Thông số:** P event, host origin, R1.6 body/LOS, target snapshot, flight7 ô/s fixture; mất target discard. Hệ số/timing exact OPEN.
+
+4. **Kích hoạt / vòng đời:** Actual tick trên same owner/host trong colony lifetime; một child/colony, P own budget, không copy Mẫu/Cổ, không tạo stock, không recursive proc. Không đòi mẫu đã tick trước lúc ký: bỏ điều kiện cửa hẹp ở lần thử lỗi.
+
+5. **Biến cố:** Chính: Khi cổ F01 còn sống, một tick Mẫu E thật trên cùng thân của cùng chủ ấp ấu cổ phụ. Ấu cổ lao sang thân lân cận đủ điều kiện hoặc cắn host nếu chỉ có Boss. Không dời terminal. Phụ: N/A Hiếm: N/A Cực hiếm: N/A Forced rare only after eligible contact, odds OPEN.
+
+6. **Thành thạo:** Nhân L1 ấu cổ cắn host; L25–100 tinh luyện. Tiên L1 kế thừa, L50 tìm thân phụ hợp lệ; Thần L1 giữ, L50/75/100 tinh luyện, một child/ổ.
+
+7. **Chuyên tinh:** N/A Exact switch/cost OPEN.
+
+8. **Tương tác:** Actual tick trên same owner/host trong colony lifetime; một child/colony, P own budget, không copy Mẫu/Cổ, không tạo stock, không recursive proc. Không đòi mẫu đã tick trước lúc ký: bỏ điều kiện cửa hẹp ở lần thử lỗi. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** F01 + E tự nhiên, không canh thủ công; Boss fallback host; mất cổ/tẩy trước tick không proc.
+
+10. **Trình bày:** Ký cổ / Mẫu tick thật / Ấu cổ thoát / Contact · event-linked proxy, no art.
+
+11. **Bằng chứng:** JX3/R19 K76/K340, GW2 Epidemic https://wiki.guildwars2.com/wiki/Epidemic. Học tương tác hữu hạn, bỏ copy DoT và delay-only P04. R05: 2 ấu cổ; 2 contact; F01 alone 0; mỗi ổ tối đa một child.
+
+12. **Quyết định:** Đề nghị hướng, không owner lock; F01 + E tự nhiên, không canh thủ công; Boss fallback host; mất cổ/tẩy trước tick không proc. Full-kit/numeric/native OPEN.
+
+### F05 — Tịnh Thân — Dược Hóa Tịnh Châm
+1. **Nhận diện:** F05 Tịnh Thân · Tịnh Thân — Dược Hóa Tịnh Châm. Giải độc thực trên bản thân. Tiên/Thần sau thanh lọc thành công phóng một Tịnh Châm có ngân sách F riêng; không quy đổi nợ độc tương lai thành damage.
+
+2. **Học:** R5/R15/R25 chỉ điều kiện học, Nhân/Tiên/Thần local1–100, prior-age100; source/cost OPEN
+
+3. **Thông số:** Self .5+.25 body, phụ .25+.25; child aim5, LOS và flight delay. Exact typed immunity OPEN. Hệ số/timing exact OPEN.
+
+4. **Kích hoạt / vòng đời:** Capture toxic ID hợp lệ; recheck release, đóng một lần; không độc/no cleanse no child. Child riêng, no Mẫu mới, không target thì mất.
+
+5. **Biến cố:** Chính: Giải độc thực trên bản thân. Tiên/Thần sau thanh lọc thành công phóng một Tịnh Châm có ngân sách F riêng; không quy đổi nợ độc tương lai thành damage. Phụ: Thần L75 giải gấp, tradeoff OPEN Hiếm: N/A Cực hiếm: N/A Forced rare only after eligible contact, odds OPEN.
+
+6. **Thành thạo:** Nhân L1 tẩy; L25–100 tinh luyện. Tiên L1 kế thừa, L50 Tịnh Châm. Thần L1 giữ, L75 giải gấp; L100 tinh luyện.
+
+7. **Chuyên tinh:** Thần L75 giải gấp, tradeoff OPEN Exact switch/cost OPEN.
+
+8. **Tương tác:** Capture toxic ID hợp lệ; recheck release, đóng một lần; không độc/no cleanse no child. Child riêng, no Mẫu mới, không target thì mất. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Chỉ giải độc có thể giải; Boss sạch dùng E. Không tự hồi HP, không giả định mọi địch gây độc.
+
+10. **Trình bày:** Tụ dược / Đảo mạch / Thanh lọc / Tịnh châm · event-linked proxy, no art.
+
+11. **Bằng chứng:** GW2 Poisoned https://wiki.guildwars2.com/wiki/Poisoned; JX3 guide. Giữ actual cleanse, loại cancelled = prevented. R06: Giải 2 lần, HP 85 vs 79, 1 tịnh châm. Không độc/không thể giải không cast.
+
+12. **Quyết định:** Đề nghị hướng, không owner lock; Chỉ giải độc có thể giải; Boss sạch dùng E. Không tự hồi HP, không giả định mọi địch gây độc. Full-kit/numeric/native OPEN.
+
+### F06 — Nghịch Mạch Rút Độc
+1. **Nhận diện:** F06 Rút Mẫu · Nghịch Mạch Rút Độc. Thu phần dư Mẫu E thành bộc phát ngay, có hao hụt; phụ Vân Nổ chia một phần sang thân gần thay vì dồn vào một thân.
+
+2. **Học:** R6/R16/R26 chỉ điều kiện học, Nhân/Tiên/Thần local1–100, prior-age100; source/cost OPEN
+
+3. **Thông số:** Aim5, release .5, host anchor, vùng R1.5 body/LOS; không projectile riêng. Hệ số/timing exact OPEN.
+
+4. **Kích hoạt / vòng đời:** Capture sample, recheck, close before pay; h<1, future tick no-op, no Cổ/Sẹo. Không thêm Mẫu khi Vân Nổ.
+
+5. **Biến cố:** Chính: Thu phần dư Mẫu E thành bộc phát ngay, có hao hụt; phụ Vân Nổ chia một phần sang thân gần thay vì dồn vào một thân. Phụ: Tiên L50 Vân Nổ Hiếm: N/A Cực hiếm: N/A Forced rare only after eligible contact, odds OPEN.
+
+6. **Thành thạo:** Nhân L1 thu tập trung; L25–100 tinh luyện. Tiên L1 giữ, L50 Vân Nổ; Thần L1 giữ, L50/75/100 tinh luyện, vẫn có hao.
+
+7. **Chuyên tinh:** Tiên L50 Vân Nổ Exact switch/cost OPEN.
+
+8. **Tương tác:** Capture sample, recheck, close before pay; h<1, future tick no-op, no Cổ/Sẹo. Không thêm Mẫu khi Vân Nổ. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Ưu tiên thu nếu HP quan sát đủ kết, hoặc forced admitted rõ; Boss bền giữ E. No stock no cast.
+
+10. **Trình bày:** Khóa mạch / Thu sợi / Bộc phát / Lịch cũ đóng · event-linked proxy, no art.
+
+11. **Bằng chứng:** PoE Plague Bearer https://poedb.tw/us/Plague_Bearer; Last Epoch Warlock guide. Học chuyển hữu hạn, chỉ Mẫu riêng. R07: 2 lần thu ở ca ép; Boss bền giữ E.
+
+12. **Quyết định:** Đề nghị hướng, không owner lock; Ưu tiên thu nếu HP quan sát đủ kết, hoặc forced admitted rõ; Boss bền giữ E. No stock no cast. Full-kit/numeric/native OPEN.
+
+### F07 — Cổ Hóa Tam Tướng
+1. **Nhận diện:** F07 Dưỡng Cổ · Cổ Hóa Tam Tướng. Dưỡng trước M, cấp stock dưỡng hữu hạn và đổi hình terminal Nanh/Bào/Ngô; Song Tướng hiếm hai pha chia budget. Không đổi M/T.
+
+2. **Học:** R7/R17/R27 chỉ điều kiện học, Nhân/Tiên/Thần local1–100, prior-age100; source/cost OPEN
+
+3. **Thông số:** Aim5 body .5+.25; Nanh single, Bào R1.6, Ngô tuyến5.2×.76 host + hướng snapshot. Song Tướng finite split. Hệ số/timing exact OPEN.
+
+4. **Kích hoạt / vòng đời:** One paid F07/ổ trước M, exact owner/gen, không đổi rare F01, không paid ticks lại. F07 thêm grant riêng vào remainder, không kéo M/T.
+
+5. **Biến cố:** Chính: Dưỡng trước M, cấp stock dưỡng hữu hạn và đổi hình terminal Nanh/Bào/Ngô; Song Tướng hiếm hai pha chia budget. Không đổi M/T. Phụ: Tiên L50 Bào Hiếm: Thần L75 Song Tướng Cực hiếm: N/A Forced rare only after eligible contact, odds OPEN.
+
+6. **Thành thạo:** Nhân L1 Nanh; L25–100 tinh luyện. Tiên L1 giữ Nanh, L50 Bào; Thần L1 giữ, L50 Ngô, L75 Song Tướng, L100 tinh luyện.
+
+7. **Chuyên tinh:** Tiên L50 Bào Exact switch/cost OPEN.
+
+8. **Tương tác:** One paid F07/ổ trước M, exact owner/gen, không đổi rare F01, không paid ticks lại. F07 thêm grant riêng vào remainder, không kéo M/T. CF02 stat/Save/native OPEN.
+
+9. **AI / PvE:** Đủ cửa thì biến thái; F01 và E fallback. Auto form selection by current age/forced variant fixture, actual choice vs E OPEN.
+
+10. **Trình bày:** Rót cổ lực / Kén đổi hình / Chờ đúng lịch / Terminal · event-linked proxy, no art.
+
+11. **Bằng chứng:** JX3, Tale of Immortal wood. Học biến hình thật, tách F27 retime. R08: 2 cổ biến thái; Song Tướng 7 bào contact; M/T không đổi. R09: 6-AI source kit: 6 chủ, 12 F07, 12 ổ.
+
+12. **Quyết định:** Đề nghị hướng, không owner lock; Đủ cửa thì biến thái; F01 và E fallback. Auto form selection by current age/forced variant fixture, actual choice vs E OPEN. Full-kit/numeric/native OPEN.
+
+Executed JS event receipts:
+- R01 · F01 · Nhân/Tiên/Thần cắn 2/3/4; Ngọc Điệp 7 contact; Long Cổ 2 contact.
+- R02 · F01 · Thanh tẩy cổ ID 5, mất dư 16.90, no terminal của cổ đó.
+- R03 · P02 · 2 mẫu kế phát tác sớm, E thường 0; tổng mẫu giữ.
+- R04 · F03 · HP 80.5 vs 60, hấp thu 20.5, phản độc 2; Boss không áp lực không cast.
+- R05 · P04 · 2 ấu cổ; 2 contact; F01 alone 0; mỗi ổ tối đa một child.
+- R06 · F05 · Giải 2 lần, HP 85 vs 79, 1 tịnh châm. Không độc/không thể giải không cast.
+- R07 · F06 · 2 lần thu ở ca ép; Boss bền giữ E.
+- R08 · F07 · 2 cổ biến thái; Song Tướng 7 bào contact; M/T không đổi.
+- R09 · F01/F07 · 6-AI source kit: 6 chủ, 12 F07, 12 ổ.
+
+
+Source-specific proxy render, not actual browser or full 29-kit; syntax checked. Exact native/typed/learning/mastery balance OPEN; F07 natural choice and support opportunity cost still OPEN. No forced full test quota, no owner lock. Continue P07,F08,P09,F10,F11,P12,F13,P14,F15,P16,P18,F19,F20,F21,P22,P24,P26,F27,P28,F29,P30 consecutively, do not ask owner vote at intermediate step. No gameplay/CI/Save/main.
