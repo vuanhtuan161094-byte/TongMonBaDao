@@ -93,3 +93,1524 @@ Recommend **Sinh Độc → Dưỡng Cổ → Hóa Độc**: temporal pressure, 
 Decisive cases to execute in existing concept models: stationary Boss no adds/cleanse same-kit E vs E+F01 vs harvest with actual paid damage/time; early-death pack transfer vs lost remainder; actual cleanse before maturity; repeated same-owner E vs independent other owner; no poison support eligibility vs actual hostile poison. Six owners at integration or material ownership risk, not each family. No model executed in DT01.
 
 Next: SK03–04 deep core E/F01/F06/F07/F10/F20 plus conflicting P rights; then rest individually, 12 sections/18 checks and inspectable moving concept per family before grouped SK07. No final skill count, mechanics, numeric approval, native/Save/gameplay/CI/VFX/main or other school authorization.
+
+## DT02 — TOTAL POISON CREATIVE DESIGN (2026-12-22 ICT)
+
+Owner A. Source pin 8e1f0815, write base c35238f6275bbf17daecaccef6db3b6d8a309f05. Reconciled concurrent four VFX commits (no overlapping paths). Connector-only Harness route skills → tmb-project-director + tmb-gameplay-closure, local CLI not executed. Read AGENTS, START, registry, CF02, DT01/TSS review/rebuild/mastery and R19. 183 IDs/35 legacy families vs 29 candidate cards, no mapping/learning migration or old Combat approval inferred.
+
+### Research
+- [Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018](https://jx3.xoyo.com/show-3820-299-1.html) — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.
+- [Quỷ Cốc Bát Hoang — Công pháp Mộc](https://wiki.biligame.com/ggbh/功法) — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.
+- [Path of Exile — Poison, Plague Bearer](https://poedb.tw/us/Plague_Bearer) — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.
+- [Last Epoch — Warlock Toxic Craving](https://support.lastepoch.com/hc/en-us/articles/46362965632027-Warlock-Skill-Tree) — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.
+- [Grim Dawn — Combat official guide](https://www.grimdawn.com/guide/gameplay/combat/) — Phân biệt DoT theo nguồn; không bê luật stacking.
+- [Guild Wars 2 — Epidemic](https://wiki.guildwars2.com/wiki/Epidemic) — Truyền trạng thái suy giảm; không sao chép nhiều stock.
+Also [PoE Poison](https://poedb.tw/us/Poison), [LE Rogue tree](https://support.lastepoch.com/hc/en-us/articles/46362944419611-Rogue-Skill-Tree), [GW2 Poisoned](https://wiki.guildwars2.com/wiki/Poisoned). Historical sources for inspiration, not current patch guarantees; no re-search of all 390.
+
+### School-wide synthesis
+Mẫu E scheduled, Cổ F01 maturity, Sẹo F11 scheduled, Vết F08 marker, liều F15 action-paid battle-only stock. Separate owner/target generation and root. F06 only sample, F10 mature colony and independent paid effect, F20 scar and independent paid effect. F01 natural payoff independent of F07/F10. F27 can rehouse same Boss or move once. F29 base ward without F15; optional dose, P16/F29 compete. F13 actual missing HP independent of poison, F05 legitimate narrow self-cleanse. No forced combos, manual micro, universal AoE cap, speculative enemy movement or fictitious cleanse. Distinct sustained, mature/harvest, protective roles, not fixed branches. E/F/P and body/action vs autonomous effects preserved. Exact numbers and native typed interactions OPEN.
+
+[One review HTML](../../Doc_Tu_Total_Creative_Design_DT02.html) has 29 individually selectable four-phase tracks, play/replay/scrub, eligible realm selector, Boss/pack/six layout and generic failed condition illustration, 12/18 fields and local feedback. Schematic P1, not final art or AI. Age/failure/geometry scenarios incomplete; actual browser not exercised. No new Studio or full engine.
+
+### Scoped accounting fixture
+Executed 12/12 on JS isolate, illustrative units, not tuning. 
+- L01 (E/P02) — PASS scoped: Mẫu 12: E lặp từ chối tạo mẫu mới, 3 kỳ 4 trả đủ 12; direct E chưa mô hình.
+- L02 (F06) — PASS scoped: Mẫu 12, trả 4 rồi thu 75% dư=6, mất 2; tổng 10 vs tự nhiên 12, không kỳ muộn; chưa tính lượt E thay.
+- L03 (F01/F05/F13/P07/P14) — PASS scoped: Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.
+- L04 (P09/F27) — PASS scoped: Cổ 20 trả 5; chuyển 80% dư=12, mất 3, không hop thứ hai.
+- L05 (F10/F20/P26) — PASS scoped: 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.
+- L06 (F06/F10/F11/F20) — PASS scoped: Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.
+- L07 (F07/P04/P26) — PASS scoped: Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.
+- L08 (F10/P09) — PASS scoped: Tẩy trước chết/chín: không stock thu/truyền; F10 main riêng chưa model.
+- L09 (F15/P16/F29) — PASS scoped: 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.
+- L10 (F29/P30) — PASS scoped: Ward 10 hấp thu 7, dư 3 hồi khi thiếu 5; tổng 10.
+- L11 (P28) — PASS scoped: A hồi dương 2 lần, B hồi 0, C hồi dương: chỉ A/C được tính. Chưa HP follow-through/ICD.
+- L12 (F27/P09) — PASS scoped: Đích đã có cổ cùng owner: từ chối chuyển, hai stock nguyên 24.
+Ledger invariant: input = paid + discarded + remaining. No actual same-kit combat performance, native timing, 6 AI, full mastery, stochastic or Save proof.
+```js
+class L{constructor(){this.m=new Map;this.i=0;this.p=0;this.l=0}add(k,n){if(this.m.has(k))return false;this.m.set(k,{n,h:0});this.i+=n;return true}tick(k,n){let a=this.m.get(k);if(!a)return 0;let v=Math.min(a.n,n);a.n-=v;this.p+=v;if(!a.n)this.m.delete(k);return v}close(k,q){let a=this.m.get(k);if(!a)return 0;let v=a.n*q;this.p+=v;this.l+=a.n-v;this.m.delete(k);return v}move(f,t,q){let a=this.m.get(f);if(!a||a.h||this.m.has(t))return false;this.m.delete(f);this.l+=a.n*(1-q);this.m.set(t,{n:a.n*q,h:1});return true}rem(){return [...this.m.values()].reduce((s,a)=>s+a.n,0)}ok(){return Math.abs(this.i-this.p-this.l-this.rem())<1e-8}}
+```
+Inputs/actions/outcomes above are exact illustrative cases; no extra mandatory test suite.
+
+### Individual cards
+#### E — Thám Độc Châm
+
+**01 Nhận diện:** E Thám Độc Châm · Đánh thường E · Sinh Độc, nhịp thường. Kim trực thương rồi gieo Mẫu độc nếu ô mẫu trống; E vẫn gây trực thương khi mẫu đang chạy.
+
+**02 Học:** R1/R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Tầm E 5 ô minh họa, kim dừng thân đầu, vật cản chặn; F hồi thì tiếp cận tầm E. Tầm E 5 ô chỉ comparator. E nhịp thường. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một mẫu/chủ/thế hệ; không làm mới lịch khi E lặp, không nhân nợ; hết mẫu mới gieo; chạm thân đầu.
+
+**05 Biến cố:** Chính châm+mẫu; phụ kim ngắn hy sinh tầm; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N mẫu đơn; T kim ngắn trả sớm; S nâng chất lượng châm giữ độc lực hữu hạn. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính châm+mẫu; phụ kim ngắn hy sinh tầm; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss.
+
+**08 Tương tác:** Một mẫu/chủ/thế hệ; không làm mới lịch khi E lặp, không nhân nợ; hết mẫu mới gieo; chạm thân đầu. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Rút tay / Phóng kim / Chạm thân / Mẫu phát tác. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K78; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.. L01 Mẫu 12: E lặp từ chối tạo mẫu mới, 3 kỳ 4 trả đủ 12; direct E chưa mô hình.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Đánh thường E; Sinh Độc, nhịp thường|PROPOSED / OPEN|
+|02|Nguồn|R19 K78; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.|PROPOSED / OPEN|
+|03|Phản biện|Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss.|PROPOSED / OPEN|
+|04|Sáng tạo|Kim trực thương rồi gieo Mẫu độc nếu ô mẫu trống; E vẫn gây trực thương khi mẫu đang chạy.|PROPOSED / OPEN|
+|05|Payoff|Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss. L01 Mẫu 12: E lặp từ chối tạo mẫu mới, 3 kỳ 4 trả đủ 12; direct E chưa mô hình.|PARTIAL FIXTURE|
+|06|Học|R1/R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N mẫu đơn; T kim ngắn trả sớm; S nâng chất lượng châm giữ độc lực hữu hạn. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính châm+mẫu; phụ kim ngắn hy sinh tầm; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss.|PROPOSED / OPEN|
+|09|Biến cố|Chính châm+mẫu; phụ kim ngắn hy sinh tầm; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Tầm E 5 ô minh họa, kim dừng thân đầu, vật cản chặn; F hồi thì tiếp cận tầm E. Tầm E 5 ô chỉ comparator. E nhịp thường. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một mẫu/chủ/thế hệ; không làm mới lịch khi E lặp, không nhân nợ; hết mẫu mới gieo; chạm thân đầu. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Rút tay / Phóng kim / Chạm thân / Mẫu phát tác|PROPOSED / OPEN|
+|14|Moving concept|needle · Rút tay / Phóng kim / Chạm thân / Mẫu phát tác; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss. L01 Mẫu 12: E lặp từ chối tạo mẫu mới, 3 kỳ 4 trả đủ 12; direct E chưa mô hình.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một mẫu/chủ/thế hệ; không làm mới lịch khi E lặp, không nhân nợ; hết mẫu mới gieo; chạm thân đầu. Có lợi hơn hành động khác? Boss giữ nhịp; bầy chết sớm mất phần dư. Không dùng %HP tối đa để bão hòa Boss.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F01 — Ký Cổ
+
+**01 Nhận diện:** F01 Ký Cổ · Chủ động F · Dưỡng Cổ, ấu trùng sống. Mở cổ hạp, gieo ấu trùng tự lớn thành kén rồi linh cổ trưởng thành, tự terminal dù không học F07/F10.
+
+**02 Học:** R1/R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 5 ô, chạm thân đầu; cổ neo thân, không AoE giả; E sau release. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** F cấp ngân sách cổ riêng; một ổ/chủ/vật chủ; terminal thay phần đã cấp, không tạo thêm vô hạn; chết/tẩy đóng dư trừ P09.
+
+**05 Biến cố:** Chính tự trưởng thành; phụ nhanh/chậm; hiếm biến dị thay terminal, cực hiếm OPEN. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N ấu đơn; T kén nhanh hay trưởng thành chậm; S linh cổ lớn có terminal khác, không nhân nợ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính tự trưởng thành; phụ nhanh/chậm; hiếm biến dị thay terminal, cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên.
+
+**08 Tương tác:** F cấp ngân sách cổ riêng; một ổ/chủ/vật chủ; terminal thay phần đã cấp, không tạo thêm vô hạn; chết/tẩy đóng dư trừ P09. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Mở cổ hạp / Gieo ấu / Kết kén / Linh cổ nở. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K340; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dưỡng Cổ, ấu trùng sống|PROPOSED / OPEN|
+|02|Nguồn|R19 K340; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.|PROPOSED / OPEN|
+|03|Phản biện|Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên.|PROPOSED / OPEN|
+|04|Sáng tạo|Mở cổ hạp, gieo ấu trùng tự lớn thành kén rồi linh cổ trưởng thành, tự terminal dù không học F07/F10.|PROPOSED / OPEN|
+|05|Payoff|Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|06|Học|R1/R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N ấu đơn; T kén nhanh hay trưởng thành chậm; S linh cổ lớn có terminal khác, không nhân nợ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính tự trưởng thành; phụ nhanh/chậm; hiếm biến dị thay terminal, cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên.|PROPOSED / OPEN|
+|09|Biến cố|Chính tự trưởng thành; phụ nhanh/chậm; hiếm biến dị thay terminal, cực hiếm OPEN.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 5 ô, chạm thân đầu; cổ neo thân, không AoE giả; E sau release. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|F cấp ngân sách cổ riêng; một ổ/chủ/vật chủ; terminal thay phần đã cấp, không tạo thêm vô hạn; chết/tẩy đóng dư trừ P09. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Mở cổ hạp / Gieo ấu / Kết kén / Linh cổ nở|PROPOSED / OPEN|
+|14|Moving concept|colony · Mở cổ hạp / Gieo ấu / Kết kén / Linh cổ nở; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? F cấp ngân sách cổ riêng; một ổ/chủ/vật chủ; terminal thay phần đã cấp, không tạo thêm vô hạn; chết/tẩy đóng dư trừ P09. Có lợi hơn hành động khác? Boss sống lâu trả đủ; pack ưu tiên thân khỏe; mất cổ trước chín mất đầu tư. Cổ phải hữu ích hơn DoT đổi tên.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F03 — Tị Phong
+
+**01 Nhận diện:** F03 Tị Phong · Chủ động F · Dược Độc, tự bảo hộ. Tạo độc y tại chỗ chắn hữu hạn đòn kế; không né giả hay lùi định kỳ.
+
+**02 Học:** R3/R13/R23 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Self, không projectile hay bắt buộc di chuyển; tầm E giữ nguyên. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Paid F tạo ward, đỡ thực contact hợp lệ, hết hạn mất; không xóa DoT, không tái cấp khi bị đánh.
+
+**05 Biến cố:** Chính ward; phụ phân bổ thời hạn; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N vỏ đơn; T vỏ nhanh hoặc bền; S lựa chọn cân thời hạn và độ bền. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính ward; phụ phân bổ thời hạn; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ.
+
+**08 Tương tác:** Paid F tạo ward, đỡ thực contact hợp lệ, hết hạn mất; không xóa DoT, không tái cấp khi bị đánh. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Thu thế / Vỏ độc y mở / Đỡ đòn / Vỏ tan. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K15; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dược Độc, tự bảo hộ|PROPOSED / OPEN|
+|02|Nguồn|R19 K15; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ.|PROPOSED / OPEN|
+|04|Sáng tạo|Tạo độc y tại chỗ chắn hữu hạn đòn kế; không né giả hay lùi định kỳ.|PROPOSED / OPEN|
+|05|Payoff|Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R3/R13/R23 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N vỏ đơn; T vỏ nhanh hoặc bền; S lựa chọn cân thời hạn và độ bền. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính ward; phụ phân bổ thời hạn; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ.|PROPOSED / OPEN|
+|09|Biến cố|Chính ward; phụ phân bổ thời hạn; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Self, không projectile hay bắt buộc di chuyển; tầm E giữ nguyên. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Paid F tạo ward, đỡ thực contact hợp lệ, hết hạn mất; không xóa DoT, không tái cấp khi bị đánh. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Thu thế / Vỏ độc y mở / Đỡ đòn / Vỏ tan|PROPOSED / OPEN|
+|14|Moving concept|shell · Thu thế / Vỏ độc y mở / Đỡ đòn / Vỏ tan; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Paid F tạo ward, đỡ thực contact hợp lệ, hết hạn mất; không xóa DoT, không tái cấp khi bị đánh. Có lợi hơn hành động khác? Chỉ dùng khi chịu áp lực, không có ward. Đổi lượt E lấy sống sót; chưa chứng minh HP sau bảo hộ.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### F05 — Tịnh Thân
+
+**01 Nhận diện:** F05 Tịnh Thân · Chủ động F · Dược Độc, tự giải. Thanh lọc một độc có thể giải trên mình.
+
+**02 Học:** R5/R15/R25 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Self; giải tại release; không movement. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Có trạng thái hợp lệ còn dư mới cam kết; đóng nợ đúng receipt; không sinh buff khi sạch.
+
+**05 Biến cố:** Chính giải; phụ timing; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N giải một độc; T ưu tiên kỳ nguy hiểm; S tẩy gấp hoặc sâu, một quyền. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính giải; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E.
+
+**08 Tương tác:** Có trạng thái hợp lệ còn dư mới cam kết; đóng nợ đúng receipt; không sinh buff khi sạch. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Ấn quyết / Dược quang / Độc tách khỏi thân / Thanh lọc. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K20; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dược Độc, tự giải|PROPOSED / OPEN|
+|02|Nguồn|R19 K20; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.|PROPOSED / OPEN|
+|03|Phản biện|Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E.|PROPOSED / OPEN|
+|04|Sáng tạo|Thanh lọc một độc có thể giải trên mình.|PROPOSED / OPEN|
+|05|Payoff|Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|06|Học|R5/R15/R25 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N giải một độc; T ưu tiên kỳ nguy hiểm; S tẩy gấp hoặc sâu, một quyền. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính giải; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E.|PROPOSED / OPEN|
+|09|Biến cố|Chính giải; phụ timing; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Self; giải tại release; không movement. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Có trạng thái hợp lệ còn dư mới cam kết; đóng nợ đúng receipt; không sinh buff khi sạch. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Ấn quyết / Dược quang / Độc tách khỏi thân / Thanh lọc|PROPOSED / OPEN|
+|14|Moving concept|self · Ấn quyết / Dược quang / Độc tách khỏi thân / Thanh lọc; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|16|Giữ/loại|Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Có trạng thái hợp lệ còn dư mới cam kết; đóng nợ đúng receipt; không sinh buff khi sạch. Có lợi hơn hành động khác? Không có độc thì E; chỉ là niche hợp lệ, không ép Boss gây độc. So lợi ích kỳ hủy với một lượt E.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F06 — Rút Mẫu
+
+**01 Nhận diện:** F06 Rút Mẫu · Chủ động F · Hóa Độc, thu sớm. Thu phần Mẫu E chưa trả thành xung độc ngay trên mục tiêu.
+
+**02 Học:** R6/R16/R26 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 5 ô; kéo sợi độc không hit trên đường, xung tại thân; E độc lập. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Chỉ Mẫu của mình, xóa kỳ tương lai trước khi trả; phần không chuyển mất; không chạm Cổ/Sẹo.
+
+**05 Biến cố:** Chính thu sớm; phụ phân kỳ; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N thu toàn mẫu; T chọn đóng kỳ cuối; S phân kỳ hoặc giữ tự nhiên. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính thu sớm; phụ phân kỳ; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD.
+
+**08 Tương tác:** Chỉ Mẫu của mình, xóa kỳ tương lai trước khi trả; phần không chuyển mất; không chạm Cổ/Sẹo. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Chạm ấn / Sợi độc thu / Xung trả / Tắt lịch mẫu. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K42; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. L02 Mẫu 12, trả 4 rồi thu 75% dư=6, mất 2; tổng 10 vs tự nhiên 12, không kỳ muộn; chưa tính lượt E thay.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Hóa Độc, thu sớm|PROPOSED / OPEN|
+|02|Nguồn|R19 K42; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD.|PROPOSED / OPEN|
+|04|Sáng tạo|Thu phần Mẫu E chưa trả thành xung độc ngay trên mục tiêu.|PROPOSED / OPEN|
+|05|Payoff|Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD. L02 Mẫu 12, trả 4 rồi thu 75% dư=6, mất 2; tổng 10 vs tự nhiên 12, không kỳ muộn; chưa tính lượt E thay.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.|PARTIAL FIXTURE|
+|06|Học|R6/R16/R26 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N thu toàn mẫu; T chọn đóng kỳ cuối; S phân kỳ hoặc giữ tự nhiên. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính thu sớm; phụ phân kỳ; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD.|PROPOSED / OPEN|
+|09|Biến cố|Chính thu sớm; phụ phân kỳ; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 5 ô; kéo sợi độc không hit trên đường, xung tại thân; E độc lập. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Chỉ Mẫu của mình, xóa kỳ tương lai trước khi trả; phần không chuyển mất; không chạm Cổ/Sẹo. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Chạm ấn / Sợi độc thu / Xung trả / Tắt lịch mẫu|PROPOSED / OPEN|
+|14|Moving concept|pull · Chạm ấn / Sợi độc thu / Xung trả / Tắt lịch mẫu; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD. L02 Mẫu 12, trả 4 rồi thu 75% dư=6, mất 2; tổng 10 vs tự nhiên 12, không kỳ muộn; chưa tính lượt E thay.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Chỉ Mẫu của mình, xóa kỳ tương lai trước khi trả; phần không chuyển mất; không chạm Cổ/Sẹo. Có lợi hơn hành động khác? Boss sống lâu có thể lợi hơn bằng E+tick tự nhiên; pack sắp chết nhận ngay. Không tự rút mỗi CD.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F07 — Dưỡng Cổ
+
+**01 Nhận diện:** F07 Dưỡng Cổ · Chủ động F · Dưỡng Cổ, biến thái. Nuôi cổ sống bằng ngân sách F riêng, đổi terminal thành nanh tập trung hay bào tử vùng.
+
+**02 Học:** R7/R17/R27 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 5 ô; terminal neo thân; bào tử T/S vùng 1–2 ô minh họa; không movement. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một lần/ổ; không kéo dài vô hạn, hình thái thay terminal cũ; không cổ thì không dùng.
+
+**05 Biến cố:** Chính dưỡng; phụ hai terminal; hiếm linh cổ khác hình; cực hiếm OPEN. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N nuôi tới mốc; T chọn nanh/bào tử; S biến dị thay hình thái. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính dưỡng; phụ hai terminal; hiếm linh cổ khác hình; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing.
+
+**08 Tương tác:** Một lần/ổ; không kéo dài vô hạn, hình thái thay terminal cũ; không cổ thì không dùng. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Rót cổ lực / Kén rung / Biến thái / Terminal mới. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K76; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.. L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dưỡng Cổ, biến thái|PROPOSED / OPEN|
+|02|Nguồn|R19 K76; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.|PROPOSED / OPEN|
+|03|Phản biện|Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing.|PROPOSED / OPEN|
+|04|Sáng tạo|Nuôi cổ sống bằng ngân sách F riêng, đổi terminal thành nanh tập trung hay bào tử vùng.|PROPOSED / OPEN|
+|05|Payoff|Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing. L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.|PARTIAL FIXTURE|
+|06|Học|R7/R17/R27 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N nuôi tới mốc; T chọn nanh/bào tử; S biến dị thay hình thái. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính dưỡng; phụ hai terminal; hiếm linh cổ khác hình; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing.|PROPOSED / OPEN|
+|09|Biến cố|Chính dưỡng; phụ hai terminal; hiếm linh cổ khác hình; cực hiếm OPEN.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 5 ô; terminal neo thân; bào tử T/S vùng 1–2 ô minh họa; không movement. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một lần/ổ; không kéo dài vô hạn, hình thái thay terminal cũ; không cổ thì không dùng. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Rót cổ lực / Kén rung / Biến thái / Terminal mới|PROPOSED / OPEN|
+|14|Moving concept|nurture · Rót cổ lực / Kén rung / Biến thái / Terminal mới; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing. L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một lần/ổ; không kéo dài vô hạn, hình thái thay terminal cũ; không cổ thì không dùng. Có lợi hơn hành động khác? Boss chọn nanh; pack chọn bào tử; tẩy/death mất vốn. So E hoặc F độc lập, chưa chứng minh lợi ích timing.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### F08 — Dẫn Dược
+
+**01 Nhận diện:** F08 Dẫn Dược · Chủ động F · Sinh Độc, tuyến xuyên. Châm xuyên tuyến, từng thân chạm nhận trực thương và Vết dẫn; Vết không tự trả độc.
+
+**02 Học:** R8/R18/R28 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 6, line 7×0,5 ô minh họa; xuyên thân, địa hình chặn theo hợp đồng; không cap 3. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một root, một contact/thân/gen; vết giữ tuổi; F11 có thể tiêu nhưng không bắt buộc.
+
+**05 Biến cố:** Chính xuyên; phụ geometry; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N tuyến đơn; T phân nhánh cuối tuyến; S chọn quạt ngắn hoặc tuyến sâu. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính xuyên; phụ geometry; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng.
+
+**08 Tương tác:** Một root, một contact/thân/gen; vết giữ tuổi; F11 có thể tiêu nhưng không bắt buộc. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Ngắm tuyến / Kim xuyên / Vết từng thân / Tàn kim. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K72; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Sinh Độc, tuyến xuyên|PROPOSED / OPEN|
+|02|Nguồn|R19 K72; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.|PROPOSED / OPEN|
+|03|Phản biện|Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng.|PROPOSED / OPEN|
+|04|Sáng tạo|Châm xuyên tuyến, từng thân chạm nhận trực thương và Vết dẫn; Vết không tự trả độc.|PROPOSED / OPEN|
+|05|Payoff|Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R8/R18/R28 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N tuyến đơn; T phân nhánh cuối tuyến; S chọn quạt ngắn hoặc tuyến sâu. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính xuyên; phụ geometry; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng.|PROPOSED / OPEN|
+|09|Biến cố|Chính xuyên; phụ geometry; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 6, line 7×0,5 ô minh họa; xuyên thân, địa hình chặn theo hợp đồng; không cap 3. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một root, một contact/thân/gen; vết giữ tuổi; F11 có thể tiêu nhưng không bắt buộc. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Ngắm tuyến / Kim xuyên / Vết từng thân / Tàn kim|PROPOSED / OPEN|
+|14|Moving concept|line · Ngắm tuyến / Kim xuyên / Vết từng thân / Tàn kim; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một root, một contact/thân/gen; vết giữ tuổi; F11 có thể tiêu nhưng không bắt buộc. Có lợi hơn hành động khác? Boss vẫn nhận trực thương; pack có lợi do số thân thực chạm; không ép di chuyển xếp hàng.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F10 — Vạn Cổ Phệ Giới
+
+**01 Nhận diện:** F10 Vạn Cổ Phệ Giới · Chủ động F · Hóa Độc, cổ vương. Khai cổ môn, đàn cổ hội kích, cổ vương terminal. F có lực độc lập không cần cổ; nếu cổ chín của chủ tồn tại, thu thêm đúng dư cổ.
+
+**02 Học:** R10/R20/R30 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 5–6, N một thân, T/S vùng R2–3 ô minh họa; pha hit từng thân; body release rồi E tự do. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Cổ chín đóng lịch một lần; cổ non giữ; phần thu tại chính thân nguồn, không gom nợ mọi quái vào Boss; visual đàn không tính hit.
+
+**05 Biến cố:** Chính lực F; phụ cổ chín; hiếm cổ vương biến dị; cực hiếm OPEN. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N một cổ vương; T hội kích vùng; S Vạn Cổ triều, hình thái terminal thay thế. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính lực F; phụ cổ chín; hiếm cổ vương biến dị; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E.
+
+**08 Tương tác:** Cổ chín đóng lịch một lần; cổ non giữ; phần thu tại chính thân nguồn, không gom nợ mọi quái vào Boss; visual đàn không tính hit. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Mở cổ môn / Đàn cổ hội tụ / Cổ vương trỗi / Xung phệ giới. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K10; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.; L08 Tẩy trước chết/chín: không stock thu/truyền; F10 main riêng chưa model.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Hóa Độc, cổ vương|PROPOSED / OPEN|
+|02|Nguồn|R19 K10; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E.|PROPOSED / OPEN|
+|04|Sáng tạo|Khai cổ môn, đàn cổ hội kích, cổ vương terminal. F có lực độc lập không cần cổ; nếu cổ chín của chủ tồn tại, thu thêm đúng dư cổ.|PROPOSED / OPEN|
+|05|Payoff|Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.; L08 Tẩy trước chết/chín: không stock thu/truyền; F10 main riêng chưa model.|PARTIAL FIXTURE|
+|06|Học|R10/R20/R30 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N một cổ vương; T hội kích vùng; S Vạn Cổ triều, hình thái terminal thay thế. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính lực F; phụ cổ chín; hiếm cổ vương biến dị; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E.|PROPOSED / OPEN|
+|09|Biến cố|Chính lực F; phụ cổ chín; hiếm cổ vương biến dị; cực hiếm OPEN.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 5–6, N một thân, T/S vùng R2–3 ô minh họa; pha hit từng thân; body release rồi E tự do. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Cổ chín đóng lịch một lần; cổ non giữ; phần thu tại chính thân nguồn, không gom nợ mọi quái vào Boss; visual đàn không tính hit. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Mở cổ môn / Đàn cổ hội tụ / Cổ vương trỗi / Xung phệ giới|PROPOSED / OPEN|
+|14|Moving concept|swarm · Mở cổ môn / Đàn cổ hội tụ / Cổ vương trỗi / Xung phệ giới; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.; L08 Tẩy trước chết/chín: không stock thu/truyền; F10 main riêng chưa model.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Cổ chín đóng lịch một lần; cổ non giữ; phần thu tại chính thân nguồn, không gom nợ mọi quái vào Boss; visual đàn không tính hit. Có lợi hơn hành động khác? Boss no-add vẫn có đòn chính; không đợi đủ cổ; cần chứng minh lựa chọn thu chín so giữ tự nhiên và E.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### F11 — Phúc Độc
+
+**01 Nhận diện:** F11 Phúc Độc · Chủ động F · Sinh Độc, độc sẹo. Châm nặng trực thương và tạo Sẹo độc có kỳ riêng; Vết F08 của mình đổi kỳ đầu sớm, không thêm tổng mặc định.
+
+**02 Học:** R9/R19/R29 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 5, kim thân đầu; Sẹo neo thân. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** F11 tự cấp Sẹo; một Sẹo/chủ/thân; Vết chỉ tiêu khi contact; không refresh nợ, E/F trực thương vẫn hữu ích.
+
+**05 Biến cố:** Chính trực thương+sẹo; phụ Vết; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N sẹo chậm; T đổi kỳ bằng Vết; S chọn sâu/chớp. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính trực thương+sẹo; phụ Vết; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái.
+
+**08 Tương tác:** F11 tự cấp Sẹo; một Sẹo/chủ/thân; Vết chỉ tiêu khi contact; không refresh nợ, E/F trực thương vẫn hữu ích. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Vung châm / Nứt độc mạch / Sẹo lan / Kỳ độc. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K76; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.. L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Sinh Độc, độc sẹo|PROPOSED / OPEN|
+|02|Nguồn|R19 K76; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.|PROPOSED / OPEN|
+|03|Phản biện|Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái.|PROPOSED / OPEN|
+|04|Sáng tạo|Châm nặng trực thương và tạo Sẹo độc có kỳ riêng; Vết F08 của mình đổi kỳ đầu sớm, không thêm tổng mặc định.|PROPOSED / OPEN|
+|05|Payoff|Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái. L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.|PARTIAL FIXTURE|
+|06|Học|R9/R19/R29 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N sẹo chậm; T đổi kỳ bằng Vết; S chọn sâu/chớp. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính trực thương+sẹo; phụ Vết; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái.|PROPOSED / OPEN|
+|09|Biến cố|Chính trực thương+sẹo; phụ Vết; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 5, kim thân đầu; Sẹo neo thân. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|F11 tự cấp Sẹo; một Sẹo/chủ/thân; Vết chỉ tiêu khi contact; không refresh nợ, E/F trực thương vẫn hữu ích. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Vung châm / Nứt độc mạch / Sẹo lan / Kỳ độc|PROPOSED / OPEN|
+|14|Moving concept|mark · Vung châm / Nứt độc mạch / Sẹo lan / Kỳ độc; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái. L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? F11 tự cấp Sẹo; một Sẹo/chủ/thân; Vết chỉ tiêu khi contact; không refresh nợ, E/F trực thương vẫn hữu ích. Có lợi hơn hành động khác? Boss bền có kỳ đủ; pack chọn thân sống lâu. Trượt giữ Vết chưa tiêu; khác cổ vì không biến thái.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F13 — Huyền Y
+
+**01 Nhận diện:** F13 Huyền Y · Chủ động F · Dược Độc, cứu đơn. Hồi HP thiếu thật cho một đồng minh, nếu có độc hợp lệ thêm quyền giải riêng.
+
+**02 Học:** R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim đồng minh 5 ô, tia dược quang; không heal vùng. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một paid F, một người; tẩy đóng nợ đúng loại; không hồi thừa, không đổi đích miễn phí sau nhả.
+
+**05 Biến cố:** Chính hồi; phụ giải; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T hồi/tẩy; S cứu gấp giảm hồi hoặc hồi sâu chậm. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính hồi; phụ giải; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP.
+
+**08 Tương tác:** Một paid F, một người; tẩy đóng nợ đúng loại; không hồi thừa, không đổi đích miễn phí sau nhả. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Khai y ấn / Dược quang / Hồi hoặc giải / Lá tàn. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K20; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dược Độc, cứu đơn|PROPOSED / OPEN|
+|02|Nguồn|R19 K20; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP.|PROPOSED / OPEN|
+|04|Sáng tạo|Hồi HP thiếu thật cho một đồng minh, nếu có độc hợp lệ thêm quyền giải riêng.|PROPOSED / OPEN|
+|05|Payoff|Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|06|Học|R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T hồi/tẩy; S cứu gấp giảm hồi hoặc hồi sâu chậm. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính hồi; phụ giải; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP.|PROPOSED / OPEN|
+|09|Biến cố|Chính hồi; phụ giải; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim đồng minh 5 ô, tia dược quang; không heal vùng. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một paid F, một người; tẩy đóng nợ đúng loại; không hồi thừa, không đổi đích miễn phí sau nhả. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Khai y ấn / Dược quang / Hồi hoặc giải / Lá tàn|PROPOSED / OPEN|
+|14|Moving concept|heal · Khai y ấn / Dược quang / Hồi hoặc giải / Lá tàn; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|16|Giữ/loại|Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một paid F, một người; tẩy đóng nợ đúng loại; không hồi thừa, không đổi đích miễn phí sau nhả. Có lợi hơn hành động khác? Không độc vẫn hồi; đầy/sạch bỏ F. So cứu trước kỳ với F khác, không giả đồng minh thiếu HP.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F15 — Chiết Dịch
+
+**01 Nhận diện:** F15 Chiết Dịch · Chủ động F · Dược Độc, liều hữu hạn. Chưng một liều chiến đấu từ paid F, không cần thanh tẩy trước đó.
+
+**02 Học:** R13/R23 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Self, hồ lô/bình; không attack geometry. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Kho hữu hạn, hết trận mất; không vật phẩm/kho kinh tế; P16 và F29 tranh liều; đầy kho không cast.
+
+**05 Biến cố:** Chính liều; phụ chế độ; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T chiết liều; S nhanh hoặc đậm, đổi thời hạn/chất lượng. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính liều; phụ chế độ; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động.
+
+**08 Tương tác:** Kho hữu hạn, hết trận mất; không vật phẩm/kho kinh tế; P16 và F29 tranh liều; đầy kho không cast. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Mở hồ lô / Tụ dược / Chiết liều / Bình đóng. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K26; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dược Độc, liều hữu hạn|PROPOSED / OPEN|
+|02|Nguồn|R19 K26; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động.|PROPOSED / OPEN|
+|04|Sáng tạo|Chưng một liều chiến đấu từ paid F, không cần thanh tẩy trước đó.|PROPOSED / OPEN|
+|05|Payoff|Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.|PARTIAL FIXTURE|
+|06|Học|R13/R23 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T chiết liều; S nhanh hoặc đậm, đổi thời hạn/chất lượng. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính liều; phụ chế độ; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động.|PROPOSED / OPEN|
+|09|Biến cố|Chính liều; phụ chế độ; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Self, hồ lô/bình; không attack geometry. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Kho hữu hạn, hết trận mất; không vật phẩm/kho kinh tế; P16 và F29 tranh liều; đầy kho không cast. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Mở hồ lô / Tụ dược / Chiết liều / Bình đóng|PROPOSED / OPEN|
+|14|Moving concept|vessel · Mở hồ lô / Tụ dược / Chiết liều / Bình đóng; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.|PARTIAL FIXTURE|
+|16|Giữ/loại|Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Kho hữu hạn, hết trận mất; không vật phẩm/kho kinh tế; P16 và F29 tranh liều; đầy kho không cast. Có lợi hơn hành động khác? Chỉ dùng khi có consumer thực và thiếu kho; chi phí một lượt E. Không ép mang F15 để F29 hoạt động.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### F19 — Chướng Khí
+
+**01 Nhận diện:** F19 Chướng Khí · Chủ động F · Sinh Độc, độc vực. Ném lọ cổ khí tạo đất nứt và sương độc phát tác theo nhịp tại vùng thật.
+
+**02 Học:** R15/R25 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim điểm 5, R2 ô minh họa; neo đất, không kéo địch. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Mỗi pulse xét thân hiện tại; rời vùng không nhận kỳ sau; không tự cấp Mẫu/Cổ/Sẹo.
+
+**05 Biến cố:** Chính vùng; phụ lõi/vành; hiếm hoa độc thay pulse; cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T độc vực; S lõi đặc hoặc vòng rộng phân bổ rõ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính vùng; phụ lõi/vành; hiếm hoa độc thay pulse; cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit.
+
+**08 Tương tác:** Mỗi pulse xét thân hiện tại; rời vùng không nhận kỳ sau; không tự cấp Mẫu/Cổ/Sẹo. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Ném lọ / Đất nứt / Sương cuộn / Tàn dư. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K18; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Sinh Độc, độc vực|PROPOSED / OPEN|
+|02|Nguồn|R19 K18; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.|PROPOSED / OPEN|
+|03|Phản biện|Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit.|PROPOSED / OPEN|
+|04|Sáng tạo|Ném lọ cổ khí tạo đất nứt và sương độc phát tác theo nhịp tại vùng thật.|PROPOSED / OPEN|
+|05|Payoff|Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R15/R25 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T độc vực; S lõi đặc hoặc vòng rộng phân bổ rõ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính vùng; phụ lõi/vành; hiếm hoa độc thay pulse; cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit.|PROPOSED / OPEN|
+|09|Biến cố|Chính vùng; phụ lõi/vành; hiếm hoa độc thay pulse; cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim điểm 5, R2 ô minh họa; neo đất, không kéo địch. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Mỗi pulse xét thân hiện tại; rời vùng không nhận kỳ sau; không tự cấp Mẫu/Cổ/Sẹo. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Ném lọ / Đất nứt / Sương cuộn / Tàn dư|PROPOSED / OPEN|
+|14|Moving concept|fog · Ném lọ / Đất nứt / Sương cuộn / Tàn dư; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Mỗi pulse xét thân hiện tại; rời vùng không nhận kỳ sau; không tự cấp Mẫu/Cổ/Sẹo. Có lợi hơn hành động khác? Boss đứng tâm vẫn nhận, pack chọn cụm; visual ngoài vùng không tính hit.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F20 — Vạn Độc Xuyên Tâm
+
+**01 Nhận diện:** F20 Vạn Độc Xuyên Tâm · Chủ động F · Hóa Độc, độc châm kết liễu. Nén độc châm khổng lồ, lực F riêng; đúng thân còn Sẹo F11 của chủ thì chốt phần dư.
+
+**02 Học:** R20/R30 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 6, đường hẹp, vật cản; cam kết dài hơn F06, không E trong động tác. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Thân chắn có thể nhận direct nhưng không lấy Sẹo đích gốc; miss giữ sẹo nếu chưa contact; chốt đúng một lần.
+
+**05 Biến cố:** Chính direct; phụ Sẹo; hiếm hội tụ hai hướng một contact; cực hiếm OPEN. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T châm lớn; S xuyên tâm hoặc nứt sẹo nhanh đổi cam kết. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính direct; phụ Sẹo; hiếm hội tụ hai hướng một contact; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ.
+
+**08 Tương tác:** Thân chắn có thể nhận direct nhưng không lấy Sẹo đích gốc; miss giữ sẹo nếu chưa contact; chốt đúng một lần. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Nén độc lực / Kéo cung châm / Xuyên tâm / Sẹo nổ. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K42; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Hóa Độc, độc châm kết liễu|PROPOSED / OPEN|
+|02|Nguồn|R19 K42; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ.|PROPOSED / OPEN|
+|04|Sáng tạo|Nén độc châm khổng lồ, lực F riêng; đúng thân còn Sẹo F11 của chủ thì chốt phần dư.|PROPOSED / OPEN|
+|05|Payoff|Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.|PARTIAL FIXTURE|
+|06|Học|R20/R30 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T châm lớn; S xuyên tâm hoặc nứt sẹo nhanh đổi cam kết. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính direct; phụ Sẹo; hiếm hội tụ hai hướng một contact; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ.|PROPOSED / OPEN|
+|09|Biến cố|Chính direct; phụ Sẹo; hiếm hội tụ hai hướng một contact; cực hiếm OPEN.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 6, đường hẹp, vật cản; cam kết dài hơn F06, không E trong động tác. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Thân chắn có thể nhận direct nhưng không lấy Sẹo đích gốc; miss giữ sẹo nếu chưa contact; chốt đúng một lần. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Nén độc lực / Kéo cung châm / Xuyên tâm / Sẹo nổ|PROPOSED / OPEN|
+|14|Moving concept|execute · Nén độc lực / Kéo cung châm / Xuyên tâm / Sẹo nổ; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L06 Chốt Sẹo 24; Mẫu 12+Cổ 18 nguyên vẹn; chốt lặp 0.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Thân chắn có thể nhận direct nhưng không lấy Sẹo đích gốc; miss giữ sẹo nếu chưa contact; chốt đúng một lần. Có lợi hơn hành động khác? Boss đường sạch hữu ích, pack bị chắn dùng F khác; không cần Sẹo. F20 không tranh Mẫu/Cổ.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F21 — Đoạt Hương
+
+**01 Nhận diện:** F21 Đoạt Hương · Chủ động F · Sinh Độc, khắc chế hồi. Châm có trực thương, đặt ấn giảm hồi HP thực; lựa chọn ngăn khiên mới thay hồi.
+
+**02 Học:** R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim 6, thân đầu, ấn neo đích. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một ấn/chủ/thân hữu hạn; không xóa HP/khiên đã có, không hai kênh cùng lúc; arbitration OPEN.
+
+**05 Biến cố:** Chính direct+antih​​eal; phụ khiên; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S antiheal hoặc anti-new-shield; prior-age N/A vì S-only. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính direct+antih​​eal; phụ khiên; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss.
+
+**08 Tương tác:** Một ấn/chủ/thân hữu hạn; không xóa HP/khiên đã có, không hai kênh cùng lúc; arbitration OPEN. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Kim đen / Ấn khép / Luồng hồi bị cản / Ấn tắt. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K20; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Sinh Độc, khắc chế hồi|PROPOSED / OPEN|
+|02|Nguồn|R19 K20; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss.|PROPOSED / OPEN|
+|04|Sáng tạo|Châm có trực thương, đặt ấn giảm hồi HP thực; lựa chọn ngăn khiên mới thay hồi.|PROPOSED / OPEN|
+|05|Payoff|Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S antiheal hoặc anti-new-shield; prior-age N/A vì S-only. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính direct+antih​​eal; phụ khiên; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss.|PROPOSED / OPEN|
+|09|Biến cố|Chính direct+antih​​eal; phụ khiên; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim 6, thân đầu, ấn neo đích. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một ấn/chủ/thân hữu hạn; không xóa HP/khiên đã có, không hai kênh cùng lúc; arbitration OPEN. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Kim đen / Ấn khép / Luồng hồi bị cản / Ấn tắt|PROPOSED / OPEN|
+|14|Moving concept|anti · Kim đen / Ấn khép / Luồng hồi bị cản / Ấn tắt; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một ấn/chủ/thân hữu hạn; không xóa HP/khiên đã có, không hai kênh cùng lúc; arbitration OPEN. Có lợi hơn hành động khác? Địch không hồi thì chỉ direct, F khác có thể tốt hơn; không invent healer Boss.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### F27 — Đổi Kén
+
+**01 Nhận diện:** F27 Đổi Kén · Chủ động F · Dưỡng Cổ, hóa kén. Chuyển cổ non sang thân có Vết hợp lệ hoặc tái kén trên chính Boss đổi terminal nhanh/chậm.
+
+**02 Học:** R27 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim nguồn 6, đích 3 ô từ nguồn minh họa; tái kén tại chỗ không movement. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Paid F, một lần/ổ; giữ tuổi và dư, đóng nguồn trước mở đích; không cấp lại kỳ; đích đã có ổ thì từ chối.
+
+**05 Biến cố:** Chính tái kén; phụ chuyển; hiếm biến dị thay terminal; cực hiếm OPEN. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S tái kén hoặc chuyển, loại trừ; không có tuổi N/T. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính tái kén; phụ chuyển; hiếm biến dị thay terminal; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast.
+
+**08 Tương tác:** Paid F, một lần/ổ; giữ tuổi và dư, đóng nguồn trước mở đích; không cấp lại kỳ; đích đã có ổ thì từ chối. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Kén co lại / Chọn thân / Tái kén hoặc chuyển / Nở. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K9; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.. L04 Cổ 20 trả 5; chuyển 80% dư=12, mất 3, không hop thứ hai.; L12 Đích đã có cổ cùng owner: từ chối chuyển, hai stock nguyên 24.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dưỡng Cổ, hóa kén|PROPOSED / OPEN|
+|02|Nguồn|R19 K9; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.|PROPOSED / OPEN|
+|03|Phản biện|Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast.|PROPOSED / OPEN|
+|04|Sáng tạo|Chuyển cổ non sang thân có Vết hợp lệ hoặc tái kén trên chính Boss đổi terminal nhanh/chậm.|PROPOSED / OPEN|
+|05|Payoff|Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast. L04 Cổ 20 trả 5; chuyển 80% dư=12, mất 3, không hop thứ hai.; L12 Đích đã có cổ cùng owner: từ chối chuyển, hai stock nguyên 24.|PARTIAL FIXTURE|
+|06|Học|R27 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S tái kén hoặc chuyển, loại trừ; không có tuổi N/T. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính tái kén; phụ chuyển; hiếm biến dị thay terminal; cực hiếm OPEN. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast.|PROPOSED / OPEN|
+|09|Biến cố|Chính tái kén; phụ chuyển; hiếm biến dị thay terminal; cực hiếm OPEN.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim nguồn 6, đích 3 ô từ nguồn minh họa; tái kén tại chỗ không movement. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Paid F, một lần/ổ; giữ tuổi và dư, đóng nguồn trước mở đích; không cấp lại kỳ; đích đã có ổ thì từ chối. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Kén co lại / Chọn thân / Tái kén hoặc chuyển / Nở|PROPOSED / OPEN|
+|14|Moving concept|transfer · Kén co lại / Chọn thân / Tái kén hoặc chuyển / Nở; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast. L04 Cổ 20 trả 5; chuyển 80% dư=12, mất 3, không hop thứ hai.; L12 Đích đã có cổ cùng owner: từ chối chuyển, hai stock nguyên 24.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Paid F, một lần/ổ; giữ tuổi và dư, đóng nguồn trước mở đích; không cấp lại kỳ; đích đã có ổ thì từ chối. Có lợi hơn hành động khác? Boss một thân vẫn có lựa chọn nhưng cần chứng minh đáng lượt F; pack chọn thân bền; không cổ không cast.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### F29 — Vạn Linh Giải Ách
+
+**01 Nhận diện:** F29 Vạn Linh Giải Ách · Chủ động F · Dược Độc, thần thông bảo hộ. Vạn Linh Dược Liên nở, F tự cấp ward pool cho đồng minh; liều F15 tùy chọn mở cứu trợ hồi/giải thật.
+
+**02 Học:** R29 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Aim điểm 5, R3 ô minh họa; vùng đồng minh, không địch; E resumes sau lập sen. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Ward pool hữu hạn, không cấp theo số cánh; mỗi liều một cứu trợ, không tiêu lại với P16; không liều vẫn có ward.
+
+**05 Biến cố:** Chính ward; phụ liều; hiếm tái nở thị giác không cấp mới; cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S sen rộng hoặc trọng điểm, liều optional. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính ward; phụ liều; hiếm tái nở thị giác không cấp mới; cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E.
+
+**08 Tương tác:** Ward pool hữu hạn, không cấp theo số cánh; mỗi liều một cứu trợ, không tiêu lại với P16; không liều vẫn có ward. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Khai dược liên / Sen mở / Ward từng người / Sen tàn. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K22; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.; L10 Ward 10 hấp thu 7, dư 3 hồi khi thiếu 5; tổng 10.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Chủ động F; Dược Độc, thần thông bảo hộ|PROPOSED / OPEN|
+|02|Nguồn|R19 K22; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E.|PROPOSED / OPEN|
+|04|Sáng tạo|Vạn Linh Dược Liên nở, F tự cấp ward pool cho đồng minh; liều F15 tùy chọn mở cứu trợ hồi/giải thật.|PROPOSED / OPEN|
+|05|Payoff|Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.; L10 Ward 10 hấp thu 7, dư 3 hồi khi thiếu 5; tổng 10.|PARTIAL FIXTURE|
+|06|Học|R29 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S sen rộng hoặc trọng điểm, liều optional. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính ward; phụ liều; hiếm tái nở thị giác không cấp mới; cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E.|PROPOSED / OPEN|
+|09|Biến cố|Chính ward; phụ liều; hiếm tái nở thị giác không cấp mới; cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Aim điểm 5, R3 ô minh họa; vùng đồng minh, không địch; E resumes sau lập sen. Tầm E 5 ô chỉ comparator. F có windup/nhả/contact/recovery độc lập; không E trong body action; hiệu ứng độc lập tiếp tục. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Ward pool hữu hạn, không cấp theo số cánh; mỗi liều một cứu trợ, không tiêu lại với P16; không liều vẫn có ward. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Khai dược liên / Sen mở / Ward từng người / Sen tàn|PROPOSED / OPEN|
+|14|Moving concept|garden · Khai dược liên / Sen mở / Ward từng người / Sen tàn; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.; L10 Ward 10 hấp thu 7, dư 3 hồi khi thiếu 5; tổng 10.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Ward pool hữu hạn, không cấp theo số cánh; mỗi liều một cứu trợ, không tiêu lại với P16; không liều vẫn có ward. Có lợi hơn hành động khác? Boss không độc vẫn có giá trị khi chịu áp lực; không cast nếu mọi người an toàn; so F13 cứu đơn và E.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### P02 — Đọc Mạch
+
+**01 Nhận diện:** P02 Đọc Mạch · Bị động P · Sinh Độc, đọc mạch. Mẫu E hoàn tất tự nhiên trên thân sống mở quyền E kế cùng thân trả sớm phần mẫu mới.
+
+**02 Học:** R2/R12/R22 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Không niệm, dùng contact/tầm E. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một reserve/chủ/thân, E hợp lệ tiêu; mất gen/hết hạn bỏ; thu/tẩy không cấp; không %HP tối đa.
+
+**05 Biến cố:** Chính quyền E; phụ bảo lưu; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N nhận quyền; T trả kỳ đầu sớm; S bảo lưu ngắn cùng thân. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính quyền E; phụ bảo lưu; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP.
+
+**08 Tương tác:** Một reserve/chủ/thân, E hợp lệ tiêu; mất gen/hết hạn bỏ; thu/tẩy không cấp; không %HP tối đa. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Mẫu cuối / Mạch sáng / E kế / Reserve tắt. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K78; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.. L01 Mẫu 12: E lặp từ chối tạo mẫu mới, 3 kỳ 4 trả đủ 12; direct E chưa mô hình.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Sinh Độc, đọc mạch|PROPOSED / OPEN|
+|02|Nguồn|R19 K78; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.; Path of Exile — Poison, Plague Bearer — Học lưu/chi độc; không stacking vô hạn hoặc toggle thủ công.|PROPOSED / OPEN|
+|03|Phản biện|Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP.|PROPOSED / OPEN|
+|04|Sáng tạo|Mẫu E hoàn tất tự nhiên trên thân sống mở quyền E kế cùng thân trả sớm phần mẫu mới.|PROPOSED / OPEN|
+|05|Payoff|Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP. L01 Mẫu 12: E lặp từ chối tạo mẫu mới, 3 kỳ 4 trả đủ 12; direct E chưa mô hình.|PARTIAL FIXTURE|
+|06|Học|R2/R12/R22 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N nhận quyền; T trả kỳ đầu sớm; S bảo lưu ngắn cùng thân. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính quyền E; phụ bảo lưu; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP.|PROPOSED / OPEN|
+|09|Biến cố|Chính quyền E; phụ bảo lưu; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Không niệm, dùng contact/tầm E. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một reserve/chủ/thân, E hợp lệ tiêu; mất gen/hết hạn bỏ; thu/tẩy không cấp; không %HP tối đa. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Mẫu cuối / Mạch sáng / E kế / Reserve tắt|PROPOSED / OPEN|
+|14|Moving concept|read · Mẫu cuối / Mạch sáng / E kế / Reserve tắt; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP. L01 Mẫu 12: E lặp từ chối tạo mẫu mới, 3 kỳ 4 trả đủ 12; direct E chưa mô hình.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một reserve/chủ/thân, E hợp lệ tiêu; mất gen/hết hạn bỏ; thu/tẩy không cấp; không %HP tối đa. Có lợi hơn hành động khác? Boss chu kỳ đều, pack chết trước đủ kỳ không proc; đổi timing chứ không nhân nợ. Chọn hướng cũ bỏ maxHP.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### P04 — Ủ Men
+
+**01 Nhận diện:** P04 Ủ Men · Bị động P · Dưỡng Cổ, trưởng thành. Cổ gieo trên Mẫu đã phát tác nhận men, terminal tự nhiên đổi hình thái sớm hoặc ổn định.
+
+**02 Học:** R4/R14/R24 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Kế thừa F01, không aim riêng. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một quyền/ổ tại F01 contact; chỉ natural terminal tiêu; F10 thu sớm mất men; không thêm tick ảo.
+
+**05 Biến cố:** Chính terminal; phụ điều kiện Mẫu; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N men; T ổn định mốc; S lựa chọn nở sớm/giữ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính terminal; phụ điều kiện Mẫu; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi.
+
+**08 Tương tác:** Một quyền/ổ tại F01 contact; chỉ natural terminal tiêu; F10 thu sớm mất men; không thêm tick ảo. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Mẫu phát tác / Cổ nhận men / Kén sáng / Terminal. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K76; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.. L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dưỡng Cổ, trưởng thành|PROPOSED / OPEN|
+|02|Nguồn|R19 K76; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.|PROPOSED / OPEN|
+|03|Phản biện|Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi.|PROPOSED / OPEN|
+|04|Sáng tạo|Cổ gieo trên Mẫu đã phát tác nhận men, terminal tự nhiên đổi hình thái sớm hoặc ổn định.|PROPOSED / OPEN|
+|05|Payoff|Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi. L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.|PARTIAL FIXTURE|
+|06|Học|R4/R14/R24 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N men; T ổn định mốc; S lựa chọn nở sớm/giữ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính terminal; phụ điều kiện Mẫu; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi.|PROPOSED / OPEN|
+|09|Biến cố|Chính terminal; phụ điều kiện Mẫu; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Kế thừa F01, không aim riêng. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một quyền/ổ tại F01 contact; chỉ natural terminal tiêu; F10 thu sớm mất men; không thêm tick ảo. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Mẫu phát tác / Cổ nhận men / Kén sáng / Terminal|PROPOSED / OPEN|
+|14|Moving concept|mature · Mẫu phát tác / Cổ nhận men / Kén sáng / Terminal; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi. L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một quyền/ổ tại F01 contact; chỉ natural terminal tiêu; F10 thu sớm mất men; không thêm tick ảo. Có lợi hơn hành động khác? Boss giữ tuổi, bầy chết mất men; khác F07 paid nurture; chưa chứng minh thời điểm lợi.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### P07 — Thanh Lộ
+
+**01 Nhận diện:** P07 Thanh Lộ · Bị động P · Dược Độc, hồi sau giải. Sau F05 tự tẩy thật và thiếu HP, hồi bản thân hữu hạn.
+
+**02 Học:** R7/R17/R27 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Self, không di chuyển hay cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Receipt tẩy một lần, actual HP thiếu; không tạo liều; ICD/giới hạn OPEN.
+
+**05 Biến cố:** Chính hồi; phụ timing; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** N hồi ngay; T tức/rải; S hạn chế hồi thừa. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính hồi; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch.
+
+**08 Tương tác:** Receipt tẩy một lần, actual HP thiếu; không tạo liều; ICD/giới hạn OPEN. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Tẩy thật / Thanh lộ / HP hồi / Tắt. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K20; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dược Độc, hồi sau giải|PROPOSED / OPEN|
+|02|Nguồn|R19 K20; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch.|PROPOSED / OPEN|
+|04|Sáng tạo|Sau F05 tự tẩy thật và thiếu HP, hồi bản thân hữu hạn.|PROPOSED / OPEN|
+|05|Payoff|Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|06|Học|R7/R17/R27 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|N hồi ngay; T tức/rải; S hạn chế hồi thừa. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính hồi; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch.|PROPOSED / OPEN|
+|09|Biến cố|Chính hồi; phụ timing; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Self, không di chuyển hay cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Receipt tẩy một lần, actual HP thiếu; không tạo liều; ICD/giới hạn OPEN. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Tẩy thật / Thanh lộ / HP hồi / Tắt|PROPOSED / OPEN|
+|14|Moving concept|cleanheal · Tẩy thật / Thanh lộ / HP hồi / Tắt; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|16|Giữ/loại|Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Receipt tẩy một lần, actual HP thiếu; không tạo liều; ICD/giới hạn OPEN. Có lợi hơn hành động khác? Có độc và thiếu HP mới proc. Chọn TSS11 hồi, bỏ chạy nhanh, không fake proc trên Boss sạch.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### P09 — Di Chủ
+
+**01 Nhận diện:** P09 Di Chủ · Bị động P · Dưỡng Cổ, lây hữu hạn. Vật chủ chết còn cổ non, chuyển một lần tới thân hợp lệ gần, giữ phần dư giảm và tuổi.
+
+**02 Học:** R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Nguồn→đích 3 ô minh họa, không chạm trung gian. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Death receipt; đóng nguồn cũ, hop token; không đích bỏ; đích đã có cổ từ cùng chủ từ chối.
+
+**05 Biến cố:** Chính chuyển; phụ ưu tiên; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T chuyển gần; S ưu tiên thân bền/có Vết. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính chuyển; phụ ưu tiên; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích.
+
+**08 Tương tác:** Death receipt; đóng nguồn cũ, hop token; không đích bỏ; đích đã có cổ từ cùng chủ từ chối. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Vật chủ gục / Cổ thoát / Bay tới đích / Kén tiếp tục. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K9; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.. L04 Cổ 20 trả 5; chuyển 80% dư=12, mất 3, không hop thứ hai.; L08 Tẩy trước chết/chín: không stock thu/truyền; F10 main riêng chưa model.; L12 Đích đã có cổ cùng owner: từ chối chuyển, hai stock nguyên 24.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dưỡng Cổ, lây hữu hạn|PROPOSED / OPEN|
+|02|Nguồn|R19 K9; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.|PROPOSED / OPEN|
+|03|Phản biện|Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích.|PROPOSED / OPEN|
+|04|Sáng tạo|Vật chủ chết còn cổ non, chuyển một lần tới thân hợp lệ gần, giữ phần dư giảm và tuổi.|PROPOSED / OPEN|
+|05|Payoff|Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích. L04 Cổ 20 trả 5; chuyển 80% dư=12, mất 3, không hop thứ hai.; L08 Tẩy trước chết/chín: không stock thu/truyền; F10 main riêng chưa model.; L12 Đích đã có cổ cùng owner: từ chối chuyển, hai stock nguyên 24.|PARTIAL FIXTURE|
+|06|Học|R11/R21 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T chuyển gần; S ưu tiên thân bền/có Vết. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính chuyển; phụ ưu tiên; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích.|PROPOSED / OPEN|
+|09|Biến cố|Chính chuyển; phụ ưu tiên; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Nguồn→đích 3 ô minh họa, không chạm trung gian. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Death receipt; đóng nguồn cũ, hop token; không đích bỏ; đích đã có cổ từ cùng chủ từ chối. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Vật chủ gục / Cổ thoát / Bay tới đích / Kén tiếp tục|PROPOSED / OPEN|
+|14|Moving concept|jump · Vật chủ gục / Cổ thoát / Bay tới đích / Kén tiếp tục; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích. L04 Cổ 20 trả 5; chuyển 80% dư=12, mất 3, không hop thứ hai.; L08 Tẩy trước chết/chín: không stock thu/truyền; F10 main riêng chưa model.; L12 Đích đã có cổ cùng owner: từ chối chuyển, hai stock nguyên 24.|PARTIAL FIXTURE|
+|16|Giữ/loại|Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Death receipt; đóng nguồn cũ, hop token; không đích bỏ; đích đã có cổ từ cùng chủ từ chối. Có lợi hơn hành động khác? Pack hữu ích, Boss no-add không proc hợp lý; cleanse trước death không chuyển. Không copy stock nhiều đích.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### P12 — Bảo Dược
+
+**01 Nhận diện:** P12 Bảo Dược · Bị động P · Sinh Độc, giữ Vết. F11 mất đích trước nhả hoặc bị che, giữ Vết F08 chưa dùng trên đúng thân tới cửa kế.
+
+**02 Học:** R12/R22 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Kế thừa F08/F11, không tăng range. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một lần gia hạn đúng owner/gen, không hoàn CD sau nhả, đích chết mất.
+
+**05 Biến cố:** Chính giữ Vết; phụ timing; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T trước nhả; S cửa contact bị che nếu Vết còn. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính giữ Vết; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21.
+
+**08 Tương tác:** Một lần gia hạn đúng owner/gen, không hoàn CD sau nhả, đích chết mất. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Vết sáng / Đường bị chắn / Vết còn / F11 kế. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K340; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Sinh Độc, giữ Vết|PROPOSED / OPEN|
+|02|Nguồn|R19 K340; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.|PROPOSED / OPEN|
+|03|Phản biện|Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21.|PROPOSED / OPEN|
+|04|Sáng tạo|F11 mất đích trước nhả hoặc bị che, giữ Vết F08 chưa dùng trên đúng thân tới cửa kế.|PROPOSED / OPEN|
+|05|Payoff|Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R12/R22 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T trước nhả; S cửa contact bị che nếu Vết còn. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính giữ Vết; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21.|PROPOSED / OPEN|
+|09|Biến cố|Chính giữ Vết; phụ timing; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Kế thừa F08/F11, không tăng range. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một lần gia hạn đúng owner/gen, không hoàn CD sau nhả, đích chết mất. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Vết sáng / Đường bị chắn / Vết còn / F11 kế|PROPOSED / OPEN|
+|14|Moving concept|reserve · Vết sáng / Đường bị chắn / Vết còn / F11 kế; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một lần gia hạn đúng owner/gen, không hoàn CD sau nhả, đích chết mất. Có lợi hơn hành động khác? Boss sạch đường không proc; cần chứng minh E/F11 follow-through. Bỏ bản antiheal trùng F21.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### P14 — Tiên Giải
+
+**01 Nhận diện:** P14 Tiên Giải · Bị động P · Dược Độc, ward sau tẩy. F05/F13 giải thật một độc còn kỳ ghi nhận, cấp ward hữu hạn cho người được giải.
+
+**02 Học:** R14/R24 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Neo người nhận, không cast/radius. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một ward/receipt, không coi nợ dự kiến là HP đã ngăn; ward chỉ hấp thu contact hợp lệ, hết hạn bỏ.
+
+**05 Biến cố:** Chính ward; phụ phân bổ; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T ward; S ngắn mạnh hoặc lâu nhẹ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính ward; phụ phân bổ; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư.
+
+**08 Tương tác:** Một ward/receipt, không coi nợ dự kiến là HP đã ngăn; ward chỉ hấp thu contact hợp lệ, hết hạn bỏ. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Giải thật / Nợ loại / Ward sáng / Đỡ hoặc hết. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K15; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dược Độc, ward sau tẩy|PROPOSED / OPEN|
+|02|Nguồn|R19 K15; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.|PROPOSED / OPEN|
+|03|Phản biện|Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư.|PROPOSED / OPEN|
+|04|Sáng tạo|F05/F13 giải thật một độc còn kỳ ghi nhận, cấp ward hữu hạn cho người được giải.|PROPOSED / OPEN|
+|05|Payoff|Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|06|Học|R14/R24 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T ward; S ngắn mạnh hoặc lâu nhẹ. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính ward; phụ phân bổ; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư.|PROPOSED / OPEN|
+|09|Biến cố|Chính ward; phụ phân bổ; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Neo người nhận, không cast/radius. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một ward/receipt, không coi nợ dự kiến là HP đã ngăn; ward chỉ hấp thu contact hợp lệ, hết hạn bỏ. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Giải thật / Nợ loại / Ward sáng / Đỡ hoặc hết|PROPOSED / OPEN|
+|14|Moving concept|ward · Giải thật / Nợ loại / Ward sáng / Đỡ hoặc hết; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư. L03 Cổ 18, đã trả 6, tẩy hủy 12, không kỳ muộn. Nợ hủy không phải HP chắc chắn đã ngăn.|PARTIAL FIXTURE|
+|16|Giữ/loại|Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một ward/receipt, không coi nợ dự kiến là HP đã ngăn; ward chỉ hấp thu contact hợp lệ, hết hạn bỏ. Có lợi hơn hành động khác? Không độc không proc, ward không nhận đòn không claim phòng hộ. Khác P16 trước kỳ và P30 chuyển dư.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### P16 — Hộ Dược
+
+**01 Nhận diện:** P16 Hộ Dược · Bị động P · Dược Độc, phòng độc dự trữ. Có liều F15, nhận một kỳ độc hợp lệ tự tiêu liều chặn một phần kỳ đó.
+
+**02 Học:** R16/R26 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Self, typed poison, không cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một liều trước contact, cạnh tranh F29; không tẩy toàn trạng thái; giảm không âm.
+
+**05 Biến cố:** Chính đỡ kỳ; phụ lựa chọn OPEN; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T đỡ kỳ; S lựa chọn bảo hộ đồng minh OPEN, mặc định self. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính đỡ kỳ; phụ lựa chọn OPEN; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho.
+
+**08 Tương tác:** Một liều trước contact, cạnh tranh F29; không tẩy toàn trạng thái; giảm không âm. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Bình sáng / Kỳ độc chạm / Liều vỡ / Độc bị đỡ. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K16; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dược Độc, phòng độc dự trữ|PROPOSED / OPEN|
+|02|Nguồn|R19 K16; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.|PROPOSED / OPEN|
+|03|Phản biện|Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho.|PROPOSED / OPEN|
+|04|Sáng tạo|Có liều F15, nhận một kỳ độc hợp lệ tự tiêu liều chặn một phần kỳ đó.|PROPOSED / OPEN|
+|05|Payoff|Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.|PARTIAL FIXTURE|
+|06|Học|R16/R26 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T đỡ kỳ; S lựa chọn bảo hộ đồng minh OPEN, mặc định self. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính đỡ kỳ; phụ lựa chọn OPEN; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho.|PROPOSED / OPEN|
+|09|Biến cố|Chính đỡ kỳ; phụ lựa chọn OPEN; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Self, typed poison, không cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một liều trước contact, cạnh tranh F29; không tẩy toàn trạng thái; giảm không âm. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Bình sáng / Kỳ độc chạm / Liều vỡ / Độc bị đỡ|PROPOSED / OPEN|
+|14|Moving concept|stock · Bình sáng / Kỳ độc chạm / Liều vỡ / Độc bị đỡ; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho. L09 1 liều, P16 tiêu trước, F29 không tiêu lại. Ward F29 cơ bản chưa model.|PARTIAL FIXTURE|
+|16|Giữ/loại|Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một liều trước contact, cạnh tranh F29; không tẩy toàn trạng thái; giảm không âm. Có lợi hơn hành động khác? Sạch giữ liều; thiếu liều không proc; so lợi ích tiêu trước với cứu trợ F29. Bỏ giảm miễn phí khi đầy kho.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### P18 — Tiết Châm
+
+**01 Nhận diện:** P18 Tiết Châm · Bị động P · Sinh Độc, Vết xa. F08 xuyên hai thân thật, mở reserve trên Vết xa, F11 đúng thân đổi kỳ sẹo đầu sớm.
+
+**02 Học:** R18/R28 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Theo tuyến F08, tầm F11 riêng. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một reserve; F11 contact tiêu, trượt/tẩy/chết bỏ; không cộng tổng hoặc retarget sau release.
+
+**05 Biến cố:** Chính Vết xa; phụ lựa chọn; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** T chọn xa nhất; S chọn trong thân xa đã chạm lúc F08 kết thúc. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính Vết xa; phụ lựa chọn; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12.
+
+**08 Tương tác:** Một reserve; F11 contact tiêu, trượt/tẩy/chết bỏ; không cộng tổng hoặc retarget sau release. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Xuyên hai thân / Vết xa / F11 chạm / Sẹo phát sớm. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K72; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Sinh Độc, Vết xa|PROPOSED / OPEN|
+|02|Nguồn|R19 K72; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Grim Dawn — Combat official guide — Phân biệt DoT theo nguồn; không bê luật stacking.|PROPOSED / OPEN|
+|03|Phản biện|Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12.|PROPOSED / OPEN|
+|04|Sáng tạo|F08 xuyên hai thân thật, mở reserve trên Vết xa, F11 đúng thân đổi kỳ sẹo đầu sớm.|PROPOSED / OPEN|
+|05|Payoff|Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R18/R28 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|T chọn xa nhất; S chọn trong thân xa đã chạm lúc F08 kết thúc. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính Vết xa; phụ lựa chọn; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12.|PROPOSED / OPEN|
+|09|Biến cố|Chính Vết xa; phụ lựa chọn; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Theo tuyến F08, tầm F11 riêng. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một reserve; F11 contact tiêu, trượt/tẩy/chết bỏ; không cộng tổng hoặc retarget sau release. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Xuyên hai thân / Vết xa / F11 chạm / Sẹo phát sớm|PROPOSED / OPEN|
+|14|Moving concept|far · Xuyên hai thân / Vết xa / F11 chạm / Sẹo phát sớm; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một reserve; F11 contact tiêu, trượt/tẩy/chết bỏ; không cộng tổng hoặc retarget sau release. Có lợi hơn hành động khác? Pack niche, Boss một thân N/A; không bắt combo. Khác P02/P12.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### P22 — Lưu Hương
+
+**01 Nhận diện:** P22 Lưu Hương · Bị động P · Sinh Độc, áp lực vùng. Đủ pulse F19 trên cùng vùng mở ấn giảm chính xác E nếu kênh cho phép.
+
+**02 Học:** R22 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Kế thừa footprint F19, không cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Pulse receipt owner/zone/gen; không cộng nhiều vùng, ra vùng không refresh; miễn nhiễm không hiệu ứng.
+
+**05 Biến cố:** Chính ấn theo pulse; phụ timing; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S ấn che mắt, lựa chọn thời hạn/mức OPEN. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính ấn theo pulse; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy.
+
+**08 Tương tác:** Pulse receipt owner/zone/gen; không cộng nhiều vùng, ra vùng không refresh; miễn nhiễm không hiệu ứng. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Sương pulse / Đủ kỳ / Mờ tầm / Ấn hết. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K18; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Sinh Độc, áp lực vùng|PROPOSED / OPEN|
+|02|Nguồn|R19 K18; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.; Guild Wars 2 — Epidemic — Truyền trạng thái suy giảm; không sao chép nhiều stock.|PROPOSED / OPEN|
+|03|Phản biện|Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy.|PROPOSED / OPEN|
+|04|Sáng tạo|Đủ pulse F19 trên cùng vùng mở ấn giảm chính xác E nếu kênh cho phép.|PROPOSED / OPEN|
+|05|Payoff|Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R22 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S ấn che mắt, lựa chọn thời hạn/mức OPEN. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính ấn theo pulse; phụ timing; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy.|PROPOSED / OPEN|
+|09|Biến cố|Chính ấn theo pulse; phụ timing; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Kế thừa footprint F19, không cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Pulse receipt owner/zone/gen; không cộng nhiều vùng, ra vùng không refresh; miễn nhiễm không hiệu ứng. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Sương pulse / Đủ kỳ / Mờ tầm / Ấn hết|PROPOSED / OPEN|
+|14|Moving concept|haze · Sương pulse / Đủ kỳ / Mờ tầm / Ấn hết; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Pulse receipt owner/zone/gen; không cộng nhiều vùng, ra vùng không refresh; miễn nhiễm không hiệu ứng. Có lợi hơn hành động khác? Boss đứng vùng nếu E cho phép có ích; immune thì không tác dụng. Bỏ exit-range cần địch chạy.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+#### P24 — Ngưng Tán
+
+**01 Nhận diện:** P24 Ngưng Tán · Bị động P · Dược Độc, cứu gấp. Đồng minh thực mất HP do độc và còn nguy, mở quyền giảm windup F13 đúng người.
+
+**02 Học:** R24 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Trigger gần 4 ô, F13 aim 5 minh họa, không movement. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một reserve, F13 vẫn action/CD/recovery; expiry/mất người bỏ, không free cast.
+
+**05 Biến cố:** Chính quyền F13; phụ đánh đổi; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S cứu gấp, trade-off hồi OPEN. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính quyền F13; phụ đánh đổi; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc.
+
+**08 Tương tác:** Một reserve, F13 vẫn action/CD/recovery; expiry/mất người bỏ, không free cast. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Đồng minh trúng độc / Reserve / F13 nhanh / Cứu trước kỳ. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K35; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.. Chưa có fixture riêng; storyboard không chứng minh utility.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dược Độc, cứu gấp|PROPOSED / OPEN|
+|02|Nguồn|R19 K35; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.|PROPOSED / OPEN|
+|03|Phản biện|Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc.|PROPOSED / OPEN|
+|04|Sáng tạo|Đồng minh thực mất HP do độc và còn nguy, mở quyền giảm windup F13 đúng người.|PROPOSED / OPEN|
+|05|Payoff|Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|06|Học|R24 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S cứu gấp, trade-off hồi OPEN. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính quyền F13; phụ đánh đổi; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc.|PROPOSED / OPEN|
+|09|Biến cố|Chính quyền F13; phụ đánh đổi; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Trigger gần 4 ô, F13 aim 5 minh họa, không movement. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một reserve, F13 vẫn action/CD/recovery; expiry/mất người bỏ, không free cast. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Đồng minh trúng độc / Reserve / F13 nhanh / Cứu trước kỳ|PROPOSED / OPEN|
+|14|Moving concept|fast · Đồng minh trúng độc / Reserve / F13 nhanh / Cứu trước kỳ; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc. Chưa có fixture riêng; storyboard không chứng minh utility.|PROPOSED / OPEN|
+|16|Giữ/loại|Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một reserve, F13 vẫn action/CD/recovery; expiry/mất người bỏ, không free cast. Có lợi hơn hành động khác? Chỉ lợi nếu cứu kịp; CD chưa sẵn không ép. Cần chứng minh HP sau sự kiện, không đếm proc.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### P26 — Tuyệt Mầm
+
+**01 Nhận diện:** P26 Tuyệt Mầm · Bị động P · Hóa Độc, giảm hao. Khi F10 thu cổ chín, giảm phần dư hao trong chính phép chuyển, không auto harvest.
+
+**02 Học:** R26 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Kế thừa F10, không hit/target mới. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Receipt F10 chốt một lần; chỉ remainder chưa trả; nếu đã chuyển toàn bộ không thêm; không tranh F20.
+
+**05 Biến cố:** Chính hiệu suất; phụ giữ non; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S giảm hao; giữ cổ non, không tự thu. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính hiệu suất; phụ giữ non; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất.
+
+**08 Tương tác:** Receipt F10 chốt một lần; chỉ remainder chưa trả; nếu đã chuyển toàn bộ không thêm; không tranh F20. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Cổ chín / F10 chốt / Hao giảm / Xung đúng một lần. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K29; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Hóa Độc, giảm hao|PROPOSED / OPEN|
+|02|Nguồn|R19 K29; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Quỷ Cốc Bát Hoang — Công pháp Mộc — Học độc chiểu, độc thứ kích phát, độc thực vật; bỏ điều kiện giết quái bắt buộc.|PROPOSED / OPEN|
+|03|Phản biện|Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất.|PROPOSED / OPEN|
+|04|Sáng tạo|Khi F10 thu cổ chín, giảm phần dư hao trong chính phép chuyển, không auto harvest.|PROPOSED / OPEN|
+|05|Payoff|Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.|PARTIAL FIXTURE|
+|06|Học|R26 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S giảm hao; giữ cổ non, không tự thu. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính hiệu suất; phụ giữ non; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất.|PROPOSED / OPEN|
+|09|Biến cố|Chính hiệu suất; phụ giữ non; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Kế thừa F10, không hit/target mới. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Receipt F10 chốt một lần; chỉ remainder chưa trả; nếu đã chuyển toàn bộ không thêm; không tranh F20. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Cổ chín / F10 chốt / Hao giảm / Xung đúng một lần|PROPOSED / OPEN|
+|14|Moving concept|finish · Cổ chín / F10 chốt / Hao giảm / Xung đúng một lần; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất. L05 6 owner cùng Boss, owner 0 thu cổ còn 15→12 trả, mất 3; 5 owner còn nguyên 100. Không phải six-AI.; L07 Cổ 18 + paid F07 6; input=24; bảo toàn tổng. Chưa model biến thái/timing.|PARTIAL FIXTURE|
+|16|Giữ/loại|Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Receipt F10 chốt một lần; chỉ remainder chưa trả; nếu đã chuyển toàn bộ không thêm; không tranh F20. Có lợi hơn hành động khác? Boss có cổ chín mới lợi; tránh hiệu suất gốc bão hòa. Bỏ auto-harvest và %HP đã mất.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### P28 — Bách Thảo
+
+**01 Nhận diện:** P28 Bách Thảo · Bị động P · Dược Độc, hồi tiếp. F13/F29 hồi HP dương hai đồng minh khác nhau trong cửa thời gian, chủ hồi hữu hạn.
+
+**02 Học:** R28 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Theo receipt F13/F29; self heal, không AoE riêng. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Hai gen khác, cùng owner, tiêu cặp một lần, ICD/expiry; hồi 0 không tính; không tạo liều.
+
+**05 Biến cố:** Chính hồi chủ; phụ chia; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S hồi chủ hoặc chia lại cho hai người (loại trừ). Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính hồi chủ; phụ chia; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người.
+
+**08 Tương tác:** Hai gen khác, cùng owner, tiêu cặp một lần, ICD/expiry; hồi 0 không tính; không tạo liều. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Cứu A / Cứu B / Bách thảo nở / Chủ hồi. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K96; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.. L11 A hồi dương 2 lần, B hồi 0, C hồi dương: chỉ A/C được tính. Chưa HP follow-through/ICD.
+
+**12 Quyết định:** CREATIVE BLOCKER · utility còn mở. Không chốt hệ số, learning, native. Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người.
+
+<details><summary>18 fields — CREATIVE BLOCKER · utility còn mở</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dược Độc, hồi tiếp|PROPOSED / OPEN|
+|02|Nguồn|R19 K96; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.|PROPOSED / OPEN|
+|03|Phản biện|Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người.|PROPOSED / OPEN|
+|04|Sáng tạo|F13/F29 hồi HP dương hai đồng minh khác nhau trong cửa thời gian, chủ hồi hữu hạn.|PROPOSED / OPEN|
+|05|Payoff|Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người. L11 A hồi dương 2 lần, B hồi 0, C hồi dương: chỉ A/C được tính. Chưa HP follow-through/ICD.|PARTIAL FIXTURE|
+|06|Học|R28 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S hồi chủ hoặc chia lại cho hai người (loại trừ). Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính hồi chủ; phụ chia; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người.|PROPOSED / OPEN|
+|09|Biến cố|Chính hồi chủ; phụ chia; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Theo receipt F13/F29; self heal, không AoE riêng. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Hai gen khác, cùng owner, tiêu cặp một lần, ICD/expiry; hồi 0 không tính; không tạo liều. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Cứu A / Cứu B / Bách thảo nở / Chủ hồi|PROPOSED / OPEN|
+|14|Moving concept|bloom · Cứu A / Cứu B / Bách thảo nở / Chủ hồi; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người. L11 A hồi dương 2 lần, B hồi 0, C hồi dương: chỉ A/C được tính. Chưa HP follow-through/ICD.|PARTIAL FIXTURE|
+|16|Giữ/loại|Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Hai gen khác, cùng owner, tiêu cặp một lần, ICD/expiry; hồi 0 không tính; không tạo liều. Có lợi hơn hành động khác? Đội sáu hữu ích cả Boss sạch; solo không proc; cần HP follow-through, không đếm hai lần cùng người.|PROPOSED / OPEN|
+|18|Quyết định|CREATIVE BLOCKER · utility còn mở|PROPOSED / OPEN|
+
+</details>
+
+#### P30 — Dư Dược
+
+**01 Nhận diện:** P30 Dư Dược · Bị động P · Dược Độc, tận dụng dư. Ward F29 hết hạn tự nhiên còn dư chuyển hữu hạn thành hồi đúng người thiếu HP.
+
+**02 Học:** R30 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.
+
+**03 Thông số:** Neo ward F29, không cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.
+
+**04 Kích hoạt / vòng đời:** Một grant ID đóng một lần; không lấy phần đã hấp thu; đầy HP/mất người bỏ.
+
+**05 Biến cố:** Chính hồi dư; phụ kết; hiếm/cực hiếm N/A. Odds và quyền hiếm OPEN, không bắt buộc đủ tier.
+
+**06 Thành thạo:** S tái chế dư; lựa chọn bảo hộ lâu hoặc thu hồi cuối, không cả hai. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.
+
+**07 Chuyên tinh:** Chính hồi dư; phụ kết; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16.
+
+**08 Tương tác:** Một grant ID đóng một lần; không lấy phần đã hấp thu; đầy HP/mất người bỏ. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.
+
+**09 AI / PvE:** Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.
+
+**10 Trình bày:** Ward F29 / Đỡ đòn / Hết hạn dư / Hồi đúng người. P1 schematic, không native/art.
+
+**11 Bằng chứng:** TSS/R19 K16; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.. L10 Ward 10 hấp thu 7, dư 3 hồi khi thiếu 5; tổng 10.
+
+**12 Quyết định:** PROPOSED · chưa nghiệm thu. Không chốt hệ số, learning, native. Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16.
+
+<details><summary>18 fields — PROPOSED · chưa nghiệm thu</summary>
+
+|#|Field|Finding|Status|
+|---|---|---|---|
+|01|Định danh|Bị động P; Dược Độc, tận dụng dư|PROPOSED / OPEN|
+|02|Nguồn|R19 K16; Last Epoch — Warlock Toxic Craving — Tiêu độc đúng owner đổi phòng hộ; không sao chép hệ số hoặc stock đồng đội.; Kiếm Võng 3 — Độc Kinh PvE, hướng dẫn chính thức 2018 — Tách đơn/vùng, nuôi/hiến tế cổ và ưu tiên skill; không sao chép macro/GCD.|PROPOSED / OPEN|
+|03|Phản biện|Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16.|PROPOSED / OPEN|
+|04|Sáng tạo|Ward F29 hết hạn tự nhiên còn dư chuyển hữu hạn thành hồi đúng người thiếu HP.|PROPOSED / OPEN|
+|05|Payoff|Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16. L10 Ward 10 hấp thu 7, dư 3 hồi khi thiếu 5; tổng 10.|PARTIAL FIXTURE|
+|06|Học|R30 theo TSS cũ, không phải cấp quyền. Nguồn/mentor/chi phí/ID OPEN; CF02 giữ prior-age100 và nonregression.|PROPOSED / OPEN|
+|07|Tiến hóa|S tái chế dư; lựa chọn bảo hộ lâu hoặc thu hồi cuối, không cả hai. Local1/25/50/75/100: L1 có core; L25 làm rõ quyền; L50/L75 mở chuyển đổi hành vi nếu nêu trên; L100 hoàn thiện ngân sách không tự chốt. Mốc chi tiết từng tuổi/XP OPEN; không ép 5 cơ chế mới.|PROPOSED / OPEN|
+|08|Chuyên hóa|Chính hồi dư; phụ kết; hiếm/cực hiếm N/A. Chế độ loại trừ nếu có; không có đánh đổi riêng thì N/A. Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16.|PROPOSED / OPEN|
+|09|Biến cố|Chính hồi dư; phụ kết; hiếm/cực hiếm N/A.|PROPOSED / OPEN|
+|10|Không gian/thời gian|Neo ward F29, không cast. Tầm E 5 ô chỉ comparator. Không chiếm lượt riêng. CD/ICD/duration, số hit, hệ số, timing cuối OPEN.|PROPOSED / OPEN|
+|11|Quyền/tương tác|Một grant ID đóng một lần; không lấy phần đã hấp thu; đầy HP/mất người bỏ. Direct/DoT/heal/ward tách kênh. Typed crit/LS/DEF/kháng/gear/Save OPEN; không cấp loot/XP từ visual.|PROPOSED / OPEN|
+|12|AI/thất bại|Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16. F chỉ chọn ở free boundary khi hợp lệ, nếu hồi hoặc thiếu nguồn dùng E hoặc tiếp cận hợp lệ.|PROPOSED / OPEN|
+|13|Mỹ thuật|Ward F29 / Đỡ đòn / Hết hạn dư / Hồi đúng người|PROPOSED / OPEN|
+|14|Moving concept|guard · Ward F29 / Đỡ đòn / Hết hạn dư / Hồi đúng người; forced schematic|SCHEMATIC / OPEN|
+|15|Phản chứng|Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16. L10 Ward 10 hấp thu 7, dư 3 hồi khi thiếu 5; tổng 10.|PARTIAL FIXTURE|
+|16|Giữ/loại|Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16.|PROPOSED / OPEN|
+|17|Câu hỏi|Mất nguồn hoặc đích thì sao? Một grant ID đóng một lần; không lấy phần đã hấp thu; đầy HP/mất người bỏ. Có lợi hơn hành động khác? Ward hết vì đòn nặng không proc, nhưng đã bảo hộ; không cố tránh đòn để hồi; khác P14/P16.|PROPOSED / OPEN|
+|18|Quyết định|PROPOSED · chưa nghiệm thu|PROPOSED / OPEN|
+
+</details>
+
+### SK06/SK07
+29 candidate cards/348 sections/522 addressed fields, 29 schematic tracks, 12 scoped accounting examples. Five rebuild and six conflicts addressed as proposals, not final owner decisions. Priority creative blockers: F03 survival, F07/F10 actual timing/utility, F15/F29/P16 support opportunity cost, F27 same-host, P12 actual follow-through, P24 real rescue timing, P26 saturation, P28 HP outcome. Other families need decisive cases as relevant; every actual mastery transition and applicable individual concept gap remains open. SK07 not ready; do not equate coverage with PASS. No numeric, art, gameplay/native, Save, CI or main changes.
