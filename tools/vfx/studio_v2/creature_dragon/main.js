@@ -135,9 +135,9 @@ const postMaterial = new THREE.ShaderMaterial({
         if(uMultiFinish > .5) {
           // Preserve R5 spectral coverage; warm ONLY the multi-cast output, with
           // soft shoulder rather than an opaque white additive plate.
-          color = (base.rgb + e0.rgb * .43 + bloom * .16) / max(alpha,.001);
+          color = (base.rgb * 1.10 + e0.rgb * .50 + bloom * .19) / max(alpha,.001);
           float core = smoothstep(.20,.85,max(color.r,max(color.g,color.b)));
-          color *= mix(vec3(1.,.76,.39),vec3(1.,.94,.76),core);
+          color *= mix(vec3(1.,.82,.48),vec3(1.,.96,.79),core);
           float peak = max(color.r,max(color.g,color.b));
           color /= (1. + .48*max(0.,peak-1.));
           alpha = max(base.a,min(1.,max(e0.a*.80,bloomAlpha*.22)));
@@ -234,6 +234,12 @@ function makeSpectralMaterial(source) {
         'vec3 gold = vec3(1.0,0.62,0.19);',
         'vec3 pearl = vec3(1.0,0.89,0.57);',
         'vec3 spiritLight = gold*(0.025+rim*1.40+threads*1.30) + pearl*(fine*1.60+rim*rim*0.90+hairline*1.15);',
+        ...(MULTI ? [
+          'float energyCloud = smoothstep(.18,.82,.5+.24*sin(p.z*4.6+p.x*8.0-uSpectralTime*4.8+warp*1.4)+.20*sin(p.y*10.5-p.z*2.7+uSpectralTime*2.6));',
+          'float energyVeil = (.16+.84*energyCloud)*(0.52+0.48*textureDetail);',
+          'spiritCoverage = clamp(spiritCoverage + energyVeil*life*diffuseColor.a*.12,0.,.65);',
+          'spiritLight = spiritLight*.84 + vec3(1.,.39,.07)*energyVeil*.85 + vec3(1.,.76,.31)*rim*.35;'
+        ] : []),
         'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
       ].join('\n')
     );
@@ -249,7 +255,7 @@ function makeSpectralMaterial(source) {
       ].join('\n')
     );
   };
-  material.customProgramCacheKey = () => 'tmb-ethereal-dragon-r5';
+  material.customProgramCacheKey = () => MULTI ? 'tmb-ethereal-dragon-r7-energy-veil' : 'tmb-ethereal-dragon-r5';
   material.needsUpdate = true;
   return material;
 }
@@ -694,7 +700,7 @@ function applySkillCast(time,angle) {
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
     const wide=j===0||j===1;
     const width=(MULTI?(wide?.145:.034):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
-    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.12:.48):(wide?.24:j%3===0?.9:.68));
+    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.18:.33):(wide?.24:j%3===0?.9:.68));
     // Free-flight energy stream is view-facing around its actual world-space spline, never a sprite of the dragon.
     const cross=f.clone().cross(camera.position.clone().sub(v).normalize()).normalize();
     for(let k=0;k<2;k++){let n=(j*CAST_STEPS+i)*2+k;const p=v.clone().addScaledVector(cross,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
@@ -765,7 +771,7 @@ function updateContactFX(a,hit,dir,t){
   for(const k of ['flash','shock','crack','dust']){
     const o=fx[k];o.mesh.visible=t>=0&&t<2.1;o.mat.uniforms.uAge.value=t;
     const finale=MULTI&&a.id===17;
-    o.mesh.scale.setScalar(finale?(k==='flash'?1.25:k==='shock'?1.32:k==='dust'?1.15:1.05):1);
+    o.mesh.scale.setScalar(finale?(k==='flash'?1.42:k==='shock'?1.50:k==='dust'?1.24:1.12):1);
     o.mesh.position.copy(hit);o.mesh.position.y+=k==='flash'?.35:k==='crack'?.014:.023;
     if(k==='flash')o.mesh.quaternion.copy(camera.quaternion);
   }
@@ -774,7 +780,7 @@ function updateContactFX(a,hit,dir,t){
   const pos=g.attributes.position.array,alpha=g.attributes.aAlpha.array,col=g.attributes.aColor.array;
   for(let i=0;i<N;i++){
     const rnd=(i*.61803398875+a.id*.173)%1,r2=(i*.41421356+a.id*.123)%1;
-    const theta=rnd*Math.PI*2, speed=(1.4+5.1*r2)*(MULTI&&a.id===17?1.18:1),delay=rnd*.14,age=t-delay;
+    const theta=rnd*Math.PI*2, speed=(1.4+5.1*r2)*(MULTI&&a.id===17?1.24:1),delay=rnd*.14,age=t-delay;
     const chip=i>=92,life=chip?1.15: .38+.95*r2;
     const vel=new THREE.Vector3(Math.cos(theta)*speed,1.2+4.5*rnd,Math.sin(theta)*speed).addScaledVector(dir,.8);
     const p=hit.clone().addScaledVector(vel,Math.max(0,age));p.y+=.1-3.4*Math.max(0,age)**2;
