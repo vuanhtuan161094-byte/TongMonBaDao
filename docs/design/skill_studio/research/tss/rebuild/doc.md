@@ -1967,3 +1967,150 @@ These are small illustrative conservation, role outcome and geometric predicate 
 [Existing ONE HTML](../../Doc_Tu_Total_Creative_Design_DT02.html) updated in place, 29 selectable tracks, 348 sections, 522 current records, previous receipts + 12 current receipts, existing feedback controls retained. Normal age-dependent motion, eligible secondary/rare/extreme selector, forced rarity labeled, symbolic scorpion/snake/moth/dragon, cocoon, convergence, ground zones, ward and lotus. Schematic 57.5×29.9 px world-cell projection; positions not calibrated native; unsupported rare odds OPEN. Failure toggle is scripted illustration, not actual resolver. Actual JS syntax and mock DOM/canvas execution: 110 eligible skill-age-form selections, 469 phase samples incl. 29 failed sketches, 116632 mock drawing calls, no thrown errors. No browser-rendered frames or art acceptance. Prior owner notes retained by same localStorage keys. No new Studio.
 
 SK06: 29 current design directions addressed, 12 focused assertions executed, no blanket PASS. Grouped owner review may select direction only; actual remaining conceptual blockers (especially P18 value, F15 dose/ward vs E, F07/F10/F27 useful timing across full kit, P04/F07 terminal interplay, F29/P16 policy) stay explicit. Exact individual mastery, rare odds, spatial ranges/path/AI, native/learning/numeric/art OPEN. Do not start next school or SK08–10 without separate authorization.
+
+## DT04 — TOTAL POISON FINAL CREATIVE ACCEPTANCE (2026-12-22 ICT)
+
+Owner requests A; DT03 pin b88f644086f42f34fd77792a27b6471a8011c1fb, write base a8576f4e359808309b80fc100cadb05c0d3aa900. Current HTML blob 0fab8a3e recovered, same Harness connector route skills → director + gameplay-closure; local CLI not run. Concurrent unrelated VFX preserved. No re-search of inherited R19/DT02, no new Studio, no gameplay, Save, numeric, art, CI or main. Current candidate direction only. 29 skills same IDs/eligibility; 11 targeted contract deltas (including producer F01 and linked passives), 18 retained DT03. Exact counts derived below; earlier receipts historical. All 12/18 fields retained in same ONE HTML, decision section supersedes DT03 for current review.
+
+### Decisions recommended
+- P18 old delayed direct split rejected: usually dominated by immediate damage unless an actual benefit exists. New second distinct admitted contact private penetration uses FD03, not new debuff/packet/F11. 
+- F01/F07/P04/F27/F10: M<T, event windows, fixed shape vs timing vs ownership; no duplicate paid part. F07 no longer changes schedule; F27 preserves shape and has positive lead; F10 base independent and optional lossy early harvest. P26 recovers only a proper fraction of loss, not all. P04 one actual tick on same sample, men lost on host transfer.
+- F15 normal immediate ward (R13 standalone), optional bank only with eligible consumer; F29 independent demand-weighted pool, focus/rare reroute only ungranted pool. P16 lethal admitted contact wins same-timestamp optional dose contention if dose saves; prior committed dose not undone. Exact chronological native policy OPEN.
+
+### F01 — DT04 current delta
+**Main:** Cổ hạp gieo linh cổ tự sinh trưởng: phần kỳ và terminal tự nhiên trả theo lịch hữu hạn; F07 đổi hình, F27 đổi lịch/chủ, F10 có quyền thu dư sau chín. Cổ có ích ngay cả khi không học ba skill kia.
+
+**Rights:** Mỗi ổ cùng owner/target generation có maturity M và terminal T với M<T; không tự chồng hoặc reset. Phần đã trả ghi ledger, mỗi phần còn lại có lịch và quyền. P04 chỉ dời một phần terminal về kỳ Mẫu hợp lệ; F07 đổi hình terminal còn lại, không đổi M/T; F27 dời T trong [M,T) hoặc chuyển non; F10 có thể đóng phần còn lại tại M≤contact<T. Đã đóng thì mọi event muộn no-op. P09/F27 chung hop, không hồi sinh stock.
+
+**AI/tradeoff:** Boss sống lâu tự trả; pack gieo thân bền. Không đợi F07/F10/F27 mới phát tác; thanh tẩy/chết đóng stock, trừ P09 hợp lệ.
+
+**Motion:** Mở cổ hạp / Ấu nhập mạch / Kén chín, cửa thu / Linh cổ terminal.
+
+### F07 — DT04 current delta
+**Main:** Cổ Hóa Tam Tướng: đổi hình thái terminal còn lại của linh cổ và cấp một ngân sách dưỡng hữu hạn, tuyệt đối không dời lịch trưởng thành. Nanh Cổ tập trung vào vật chủ; Bào Cổ vùng tròn; Ngô Cổ tuyến hẹp xuyên qua vật chủ. Song Tướng phân ngân sách giữa hai hình, không nhân đôi.
+
+**Rights:** F01 phải có ổ sống, terminal chưa quyết toán. Một paid F07/ổ. Tại release cố định hình và hướng tuyến từ vị trí caster qua vật chủ; theo host sống ở terminal, giữ hướng đã chốt, không tự dò mục tiêu. Ngân sách mới chỉ vào terminal chưa trả, paid P04 không lấy lại; không đổi M/T, không reset hop. Nanh/Bào/Ngô là hình học khác nhau, không có buff giả. Bào và Ngô mỗi victim thật một quyền/pha; không cap mục tiêu chung. Song Tướng chia ngân sách giữa các pha theo hợp đồng OPEN, không nhân toàn ngân sách cho mỗi hình.
+
+**Evolution:** Nhân: Nanh Cổ tập trung; Tiên: Bào Cổ thêm lựa chọn vùng tròn; Thần: Ngô Cổ thêm tuyến hẹp định hướng, Song Tướng hiếm chia hai hình. Quyền cũ không mất khi lên tuổi.\n\n**Variants:** {"secondary":"Tiên: Bào Cổ — thay terminal đơn bằng vùng tròn; chọn trước release theo bố cục hiện tại.","rare":"Thần: Song Tướng — chia terminal giữa nanh đơn và bào vùng; không thêm tổng ngân sách chỉ vì hai hình.","extreme":"N/A"}\n\n**AI/tradeoff:** Chọn Nanh với Boss đơn; Bào khi thấy cụm trong vùng; Ngô khi tuyến có thân hợp lệ. Không oracle dự đoán tương lai. F07 mất một lượt E và không cứu được terminal nếu host chết trước T; nếu mục tiêu sắp chết hoặc không có ổ thì dùng E/F độc lập. Phương án cùng tuổi mặc định Nanh ở Nhân/Tiên, Thần có Ngô như mode chính có thể chọn; specialization phụ Bào, hiếm Song Tướng.
+
+**Motion:** Rót cổ lực / Kén định hình / Giữ lịch, chọn hình / Nanh, Bào hoặc Ngô terminal.
+
+### F10 — DT04 current delta
+**Main:** Cổ môn giải phóng Cổ Vương độc lập; tại pha tiếp xúc terminal, có thể thu cổ đã chín của chính chủ nếu thu sớm có ích. Giữ cổ là mặc định khi không đủ điều kiện, không bắt buộc có cổ.
+
+**Rights:** F10 base trả độc lập. Tại free boundary AI chọn mode giữ hoặc đề nghị thu trên vật chủ chính có cổ chín (M≤contact<T); kiểm lại thật tại contact sau base, nếu target chết hoặc hết stock không thu. Chỉ chọn thu khi dư dự kiến đã biết có thể kết liễu HP còn sau base theo thông tin hợp lệ, không dùng oracle kết quả crit/né. Actual settlement recheck; hệ số thu là h với 0<h<1 (tradeoff hao đổi lấy trả sớm, không chốt h); phần đã trả không thu. Với nhiều victim, chỉ thu mỗi cổ đủ điều kiện của đúng thân nếu mode vùng và eligibility riêng; không dồn nợ quái lên Boss. P26 có thể cứu một phần loss, vẫn không hoàn toàn xóa hao. Thân non giữ, F27 không thay h. Một root/phase/gen, visual đàn không hit.
+
+**Evolution:** Nhân: Cổ Vương một thân; Tiên: Cổ Triều vùng terminal; Thần: Cổ Vương tâm cùng vành với ngân sách phân pha; cực hiếm Vương Cổ Phá Giới đổi đường hội kích và vùng terminal, không tăng hit vì số cổ.\n\n**Variants:** {"secondary":"Tiên: Dẫn Triều — mode ưu tiên giữ cổ khi Boss còn bền; lựa chọn thu chỉ ở cửa chín và đủ điều kiện.","rare":"Thần: Bào Triều — thay terminal tập trung bằng vùng bào tử.","extreme":"Thần: Vương Cổ Phá Giới — đàn cổ hội tụ, ngoài/trong hai quyền hình học khác nhau; budget chia pha."}\n\n**AI/tradeoff:** F10 vẫn hợp lệ không cổ; Boss bền giữ terminal vì h<1; nếu có cơ hội kết sớm chọn thu, recheck contact. Nếu F27 đủ cứu thời điểm mà không hao và F10 không hợp lệ, cân lựa chọn F27; không tự chốt DPS ưu tiên.
+
+**Motion:** Cổ môn khai / Đàn cổ hội kích / Cổ Vương giáng / Giữ hoặc thu cổ chín.
+
+### F15 — DT04 current delta
+**Main:** Lư Dược Chiết Linh có chính thức Dược Giáp ngay cho một đồng minh chịu áp lực; phụ Chiết Liều chỉ mở khi có consumer hợp lệ đã học/trang bị theo luật. Hai mode loại trừ; có ích độc lập ngay R13.
+
+**Rights:** Một action/CD, chọn ở commit; ward dùng toàn quyền F15 dành cho grant đơn, hoặc tạo dose ID battle-only. Bank chỉ khi có P16 learned lawful hoặc F29 trong loadout, kho chưa đầy; không dùng vật phẩm kinh tế, mất cuối trận. Không cấp ward lẫn dose từ cùng root. Ward F15 không thuộc P30. Nếu ally mất trước release hủy theo CF02, sau release không retarget miễn phí. Liều không tự sinh.
+
+**Evolution:** Tiên: Dược Giáp ngay là default; có consumer lawful thì Chiết Liều. Thần: giữ hai mode, cải thiện thời hạn/chất lượng theo SK09, không tự thêm liều.\n\n**Variants:** {"secondary":"Tiên: Chiết Liều — lưu một dose hữu hạn thay ward ngay; chỉ nếu có consumer hợp lệ.","rare":"N/A","extreme":"N/A"}\n\n**AI/tradeoff:** Ward nếu đang chịu áp lực và không có bảo hộ đủ; bank khi consumer hợp lệ, thiếu dose, và chưa có nhu cầu ward ngay; không ép bank nếu E hữu ích hơn. Chưa có consumer hoặc đầy kho thì không bank. Cơ chế có lợi khi phòng hộ/cứu trợ có thật; không claim F15 luôn tốt hơn E.
+
+**Motion:** Lư dược mở / Tụ linh / Ward ngay hoặc chiết liều / Lư đóng.
+
+### F27 — DT04 current delta
+**Main:** Thiên Cổ Đổi Kén: tại cùng host, kéo terminal còn lại về một mốc sớm hơn nhưng không trước maturity và không tức thì ở thời điểm release; hoặc chuyển cổ non đúng đích, giữ tuổi và hao hữu hạn. Không đổi hình như F07, không thu lossy như F10.
+
+**Rights:** Một paid F27/ổ; retime chỉ nếu max(M, release+lead)<T, lead dương để terminal không thành một F10 trá hình. Không reset M, không đổi hình hoặc paid amount, dời nguyên lịch terminal còn lại một lần; nếu không còn cửa thì unavailable. Di Kén chỉ khi non, đích hợp lệ chưa có ổ cùng owner, giữ M/T tuyệt đối và remainder sau hao; shared hop P09, không tái F27. Terminal sau retime không bắt buộc có F10; F10 có thể thu trước T mới nếu hợp lệ, không trả lại phần đã chốt.
+
+**AI/tradeoff:** Boss ít HP và không có đòn kết sớm tốt hơn có thể lợi từ retime; Boss bền E thường có cơ hội tốt hơn; F10 ready và có thể kết sớm thì không tốn F27 trước. Pack chuyển nếu host nguy hoặc đích bền, không oracle. Không đủ cửa hay không có ổ thì E.
+
+**Motion:** Kén khép / Dời lịch terminal / Di kén hoặc chờ / Terminal đúng lịch.
+
+### F29 — DT04 current delta
+**Main:** Dược Liên có một ward pool độc lập; chế độ thường phân phối cho các đồng minh đang chịu áp lực thực theo tỷ trọng nhu cầu quan sát; phụ Liên Tâm tập trung một người. Liều F15 optional mở một cứu trợ thực, không điều kiện để có sen.
+
+**Rights:** Tại release, snapshot đồng minh sống hợp lệ trong vùng, có thiếu HP/đòn nhận thật gần đây và thiếu bảo hộ hữu ích. Xếp theo nhu cầu quan sát (HP thiếu/HP hiện tại và áp lực đã nhận; weight/cutoff OPEN), chia pool theo trọng số dương; tổng grant≤pool, không hard cap số đồng minh. Nếu Liên Tâm chọn nhu cầu lớn nhất, tie stable ID; không người thì giữ F trước release. Grant ID riêng, không tái cấp lượng đã hấp thu. Rare Hồi Liên giữ một phần pool chưa cấp để một lần cấp lại cho người hợp lệ, thay phần cấp ban đầu; không thu ward đã cấp. Liều chỉ tiêu khi có target thiếu HP hoặc độc hợp lệ thực; nếu trùng timestamp với P16, giải quyết quyền dose atomic ưu tiên contact độc đã admitted thực sự chí tử và cứu được, sau đó F29 optional rescue nếu dose còn; nếu F29 đã tiêu ở timestamp trước không hoàn. Base ward độc lập. P30 chỉ grant remainder lúc hết hạn tự nhiên.
+
+**Evolution:** Thần: sen chia pool theo nhu cầu quan sát; Liên Tâm tập trung; Hồi Liên hiếm giữ phần pool chưa cấp để điều phối một lần.\n\n**Variants:** {"secondary":"Thần: Liên Tâm — cấp pool tập trung một người đang nguy, hy sinh bảo hộ diện rộng.","rare":"Thần: Hồi Liên — giữ một phần pool chưa cấp rồi cấp một lần cho người hợp lệ khi target ưu tiên mất/rời; không kéo ward đã cấp.","extreme":"N/A"}\n\n**AI/tradeoff:** Không ép cả sáu người nhận bằng nhau khi chỉ một người chịu áp lực. Boss sạch vẫn có ward nếu thiếu bảo hộ; dose chỉ thêm rescue thật. Nếu mọi người đầy/safe thì E. Không dùng future damage oracle; exact weight, tie chronology và eligible pressure window SK09–10.
+
+**Motion:** Liên đài khai / Sen nở / Chia pool hoặc Liên Tâm / Ward hấp thu.
+
+### P04 — DT04 current delta
+**Main:** Ủ Men: khi F01 gieo lên Mẫu của chính chủ đã có receipt tick thật, men mở một lần. Tick Mẫu hợp lệ tiếp theo trước terminal dời một phần terminal đã cấp về đúng tick đó, không tạo budget mới.
+
+**Rights:** One men/ổ, bound owner/target generation và Mẫu generation đã mở men. Chỉ tick Mẫu tiếp theo của đúng source, còn target sống và trước terminal, có thể trước M (chỉ trả phần men, không làm cổ chín). Chọn một phần terminal còn lại theo contract, đánh dấu paid trước settle; men consumed. Nếu không có tick tiếp theo/stock đã đóng thì natural terminal còn nguyên hoặc mất theo lifecycle; không rearm khi Mẫu mới. F07 chỉ sửa hình terminal còn lại, F27 chỉ đổi lịch phần còn, F10 chỉ thu phần chưa trả. Không copy early payout khi transfer; men mất nếu host đổi.
+
+**Evolution:** Nhân: một phần terminal trả sớm; Tiên: lựa chọn phần sớm/giữ natural theo specialization; Thần: quyền giữ natural terminal khi không có tick hợp lệ, không thêm quyền.\n\n**AI/tradeoff:** Có lợi về time-to-payoff khi host yếu trước T; nếu sống đủ lâu tổng stock không đổi, và không buộc phải chọn men sớm nếu cần giữ phần terminal vùng. Không tick thật thì không proc.
+
+**Motion:** Mẫu đã trả / Men nhận tick kế / Một phần terminal sớm / Dư terminal kết.
+
+### P16 — DT04 current delta
+**Main:** Hộ Dược: bảo lưu dose cho nguy cấp. Chỉ tự tiêu khi contact độc đã admitted sau mitigation hiện có sẽ hạ chủ và một dose thật đủ để chủ sống.
+
+**Rights:** Self typed poison; xét snapshot hiện tại sau các lớp đã áp dụng, không predicted HP. Một atomic dose ID cho một contact, không tẩy toàn trạng thái. Nếu hit không lethal hoặc dose không cứu được thì giữ. Cùng timestamp có F29 optional dose request, ưu tiên P16 lethal đã admitted; F29 vẫn base ward; trước timestamp không đảo giao dịch. Nếu nhiều contact đồng thời, admission/snapshot/ordering chi tiết SK09–10, không claim solver hoàn chỉnh. Không auto bảo hộ người khác.
+
+**Evolution:** Tiên: tự cứu một kỳ; Thần: giữ cơ chế, mastery cải thiện hiệu lực OPEN, không mở ally target khi chưa có quyền.\n\n**Variants:** {"secondary":"N/A","rare":"N/A","extreme":"N/A"}\n\n**AI/tradeoff:** Không liều, nonlethal, không đủ cứu đều không tiêu; cạnh tranh F29 minh bạch. Nếu poison immune hoặc ward đã đỡ đủ không kích. Không tạo free F.
+
+**Motion:** Liều dự trữ / Kỳ độc thật / Kiểm tra chí tử / Tiêu cứu hoặc giữ.
+
+### P18 — DT04 current delta
+**Main:** Tiết Châm — Xuyên Mạch: tại lần tiếp xúc hợp lệ thứ hai với một thân khác của cùng root F08, châm đã xuyên mạch nhận quyền xuyên một phần DEF của chính packet direct đó. Không dời damage, không thêm packet, không phụ thuộc F11.
+
+**Rights:** Dedup (root, victim generation) trước đếm: chỉ distinct actual contact đã admitted; miss/immune/duplicate không đếm. Thân thứ hai duy nhất nhận private penetration theo kênh FD03, trước DEF settlement; không debuff chung, không tác động DoT, không cấp lại cho nhánh sau. Cap hiệu lực hợp pháp theo existing pen channel; no retroactive refund, không tạo root riêng. Nếu DEF=0 hoặc đã full pen, hiệu ứng không có lợi; không tự cộng raw damage.
+
+**Evolution:** Tiên: xuyên mạch ở thân hợp lệ thứ hai; Thần: mastery cải thiện mức private pen OPEN, giữ cùng quyền, không chọn lại thân xa sau contact.\n\n**Variants:** {"secondary":"N/A","rare":"N/A","extreme":"N/A"}\n\n**AI/tradeoff:** Pack có ≥2 thân hợp lệ và DEF thật thì có ích ngay packet thứ hai; Boss đơn hoặc full pen/no DEF không có lợi là niche hợp lệ. F08 vẫn độc lập; không ép di chuyển để proc, không đòi F11.
+
+**Motion:** Châm xuyên thân đầu / Thân thứ hai hợp lệ / Xuyên mạch DEF / Direct settlement.
+
+### P26 — DT04 current delta
+**Main:** Tuyệt Mầm — Tàn Cổ: F10 thu cổ chín lossy, cứu một phần độc lực sẽ bị hủy thành một kỳ tàn cổ trả muộn tại đúng thân còn sống. Không thêm burst hiện tại.
+
+**Rights:** F10 harvest h với 0<h<1 là creative invariant, không tỷ lệ cụ thể. P26 lấy phần q của loss, 0<q<1; remaining discarded vẫn dương nên thu không trở thành miễn phí. Tàn Cổ linked source, one child, không tạo lại cổ/không cho thu tiếp; tẩy/death/expiry bỏ phần chưa trả. Nếu stock rỗng hoặc không thu thì không proc; không có P26 khi F10 không eligible. Native DEF/DoT settlement downstream.
+
+**Evolution:** Thần: một Tàn Cổ sau harvest, mastery cải thiện phần giữ OPEN nhưng không xóa hoàn toàn tradeoff.\n\n**AI/tradeoff:** Boss còn sống có thể hưởng phần cứu hao, pack chết sớm mất phần tàn. Khi thu kết liễu ngay không proc vì dead target; nếu Boss bền, giữ natural thường vẫn nhiều tổng hơn. Không ép thu để proc.
+
+**Motion:** Thu cổ chín / Tách hao hữu hạn / Tàn cổ trên thân sống / Phát tác hoặc mất.
+
+### Executed decisive receipts
+- **A01 (F01/P04/F07/F27/F10/P26)** — Same initial stock12: natural paid 12 at T5; men 3 early already counted. F07 adds 6, shape=bao, T5, paid 18; F27 no new input, T3, paid 12. HP10: retime kill t3 vs natural t5. Harvest+P26 paid 11.375, loss 0.625; cleanse after harvest paid 10.75, loss 1.25. All ledgers conserved; not DPS or actual CD.
+- **A02 (P04/F01)** — HP5: men kills at 1.5, without men at 5; HP100 both total 12/12. Men is temporal, not added budget; dead host remainder closes.
+- **A03 (F07)** — Same host and five fixed centers: Nanh/Bào/Ngô contact 1/3/2; single Boss 1/1/1. Bào and Ngô select different sets; actual body/LOS/weights OPEN, no assumption all forms same damage.
+- **A04 (F10/F27/P26)** — F10 base10, stock8, M2/T5/contact3: HP15→harvest; HP100→keep; HP8→keep (base already sufficient); immature M4→keep; F10 CD→E. If keeping, total potential18 vs base+harvest16; P26 only saves part of loss. Rule uses estimate then real contact check, not future crit.
+- **A05 (P18/F08)** — FD03 k2 illustrative direct10/scale20: second real distinct C 3.846→5.000 with private pen; B unchanged, duplicate/miss ignored, third D unchanged. DEF0 second=10; already full pen=10. No new attack, no F11.
+- **A06 (F15)** — R13 no consumer, HP6 incoming8: ward survives 3, illegal bank falls back E and dies; bank with consumer creates one dose/no ward; no pressure and no consumer→E. Opportunity cost one F vs E, not universal optimum.
+- **A07 (F29/P30)** — 6 ally snapshot illustrative weights 4:2:1:1:0:0, pool16 grants {"A":8,"B":4,"C":2,"D":2}; focus {"A":16}; all six eligible grants {"A":2,"B":2,"C":2,"D":2,"E":2,"F":2}; no pressure unspent 16. If A grant8 absorbs6, P30 sees2 only. Actual weight and missing-HP/pressure thresholds OPEN.
+- **A08 (P16/F29/F15)** — One dose same timestamp: lethal admitted tick10→P16 saves HP2, F29 optional dose0 (base ward unaffected); small tick2→F29 dose1; previously committed dose→no retroactive refund; unpreventable hit20→P16 does not spend. Not full simultaneous combat resolver.
+- **A09 (F27/P09/P04)** — F27→P09 and P09→F27 denied second hop; moved colony retains M2/T5, men tied old host removed. Occupied target denied without consuming hop.
+
+Executed JS isolate examples (same scenario alternate, stock conservation, 6-target allocation and dose ownership), not native or actual six-AI combat. Illustrative numbers only. Previous DT02B six-AI is historical baseline, not DT04. A01 model tick/terminal and A05 defense comparison are scoped, not real collision/crit/Save. Reuse prior compatible individual evidence; no universal QA. 
+
+### Grouped owner direction review — 29 candidates
+|ID|Name|Disposition|Current identity|
+|---|---|---|---|
+|E|Thám Độc Châm|Retain DT03|/M/ộ/t/ /c/h/â/m/ /c/h/í/n/h/,/ /M/ẫ/u/ /đ/ộ/c/ /c/h/ạ/y/ /đ/ộ/c/ /l/ậ/p/;/ /t/á/i/ /c/h/â/m/ /c/ó/ /d/i/r/e/c/t/ /n/h/ư/n/g/ /k/h/ô/n/g/ /t/h/a/y/ /l/ị/c/h/ /đ/a/n/g/ /s/ố/n/g/./|
+|F01|Ký Cổ|DT04 revised|/C/ổ/ /h/ạ/p/ /g/i/e/o/ /l/i/n/h/ /c/ổ/ /t/ự/ /s/i/n/h/ /t/r/ư/ở/n/g/:/ /p/h/ầ/n/ /k/ỳ/ /v/à/ /t/e/r/m/i/n/a/l/ /t/ự/ /n/h/i/ê/n/ /t/r/ả/ /t/h/e/o/ /l/ị/c/h/ /h/ữ/u/ /h/ạ/n/;/ /F/0/7/ /đ/ổ/i/ /h/ì/n/h/,/ /F/2/7/ /đ/ổ/i/ /l/ị/c/h///c/h/ủ/,/ /F/1/0/ /c/ó/ /q/u/y/ề/n/ /t/h/u/ /d/ư/ /s/a/u/ /c/h/í/n/./ /C/ổ/ /c/ó/ /í/c/h/ /n/g/a/y/ /c/ả/ /k/h/i/ /k/h/ô/n/g/ /h/ọ/c/ /b/a/ /s/k/i/l/l/ /k/i/a/./|
+|F03|Tị Phong|Retain DT03|/Đ/ộ/c/ /y/ /k/ế/t/ /t/h/à/n/h/ /v/ỏ/ /l/i/n/h/ /g/i/á/p/ /ở/ /v/ị/ /t/r/í/ /đ/ứ/n/g/,/ /đ/ỡ/ /l/ư/ợ/n/g/ /t/h/ậ/t/ /t/r/ê/n/ /đ/ò/n/ /h/ợ/p/ /l/ệ/,/ /k/h/ô/n/g/ /n/é/ /h/a/y/ /b/ấ/t/ /t/ử/./|
+|F05|Tịnh Thân|Retain DT03|/L/ọ/c/ /m/ộ/t/ /t/r/ạ/n/g/ /t/h/á/i/ /đ/ộ/c/ /c/ó/ /t/h/ể/ /g/i/ả/i/ /k/h/ỏ/i/ /k/i/n/h/ /m/ạ/c/h/,/ /k/h/ô/n/g/ /h/ồ/i/ /h/o/ặ/c/ /b/u/f/f/ /m/i/ễ/n/ /p/h/í/./|
+|F06|Rút Mẫu|Retain DT03|/L/ô/i/ /p/h/ầ/n/ /M/ẫ/u/ /E/ /c/h/ư/a/ /t/r/ả/ /t/h/à/n/h/ /x/u/n/g/ /đ/ộ/c/ /t/r/ê/n/ /đ/ú/n/g/ /t/h/â/n/;/ /đ/ổ/i/ /t/ổ/n/g/ /t/i/ề/m/ /n/ă/n/g/ /l/ấ/y/ /t/h/ờ/i/ /đ/i/ể/m/./|
+|F07|Dưỡng Cổ|DT04 revised|/C/ổ/ /H/ó/a/ /T/a/m/ /T/ư/ớ/n/g/:/ /đ/ổ/i/ /h/ì/n/h/ /t/h/á/i/ /t/e/r/m/i/n/a/l/ /c/ò/n/ /l/ạ/i/ /c/ủ/a/ /l/i/n/h/ /c/ổ/ /v/à/ /c/ấ/p/ /m/ộ/t/ /n/g/â/n/ /s/á/c/h/ /d/ư/ỡ/n/g/ /h/ữ/u/ /h/ạ/n/,/ /t/u/y/ệ/t/ /đ/ố/i/ /k/h/ô/n/g/ /d/ờ/i/ /l/ị/c/h/ /t/r/ư/ở/n/g/ /t/h/à/n/h/./ /N/a/n/h/ /C/ổ/ /t/ậ/p/ /t/r/u/n/g/ /v/à/o/ /v/ậ/t/ /c/h/ủ/;/ /B/à/o/ /C/ổ/ /v/ù/n/g/ /t/r/ò/n/;/ /N/g/ô/ /C/ổ/ /t/u/y/ế/n/ /h/ẹ/p/ /x/u/y/ê/n/ /q/u/a/ /v/ậ/t/ /c/h/ủ/./ /S/o/n/g/ /T/ư/ớ/n/g/ /p/h/â/n/ /n/g/â/n/ /s/á/c/h/ /g/i/ữ/a/ /h/a/i/ /h/ì/n/h/,/ /k/h/ô/n/g/ /n/h/â/n/ /đ/ô/i/./|
+|F08|Dẫn Dược|Retain DT03|/P/h/i/ /c/h/â/m/ /t/h/à/n/h/ /đ/ư/ờ/n/g/ /x/u/y/ê/n/ /c/ó/ /t/h/ậ/t/,/ /g/h/i/ /V/ế/t/ /d/ẫ/n/ /t/r/ê/n/ /t/ừ/n/g/ /t/h/â/n/ /đ/ư/ợ/c/ /c/o/n/t/a/c/t/./|
+|F10|Vạn Cổ Phệ Giới|DT04 revised|/C/ổ/ /m/ô/n/ /g/i/ả/i/ /p/h/ó/n/g/ /C/ổ/ /V/ư/ơ/n/g/ /đ/ộ/c/ /l/ậ/p/;/ /t/ạ/i/ /p/h/a/ /t/i/ế/p/ /x/ú/c/ /t/e/r/m/i/n/a/l/,/ /c/ó/ /t/h/ể/ /t/h/u/ /c/ổ/ /đ/ã/ /c/h/í/n/ /c/ủ/a/ /c/h/í/n/h/ /c/h/ủ/ /n/ế/u/ /t/h/u/ /s/ớ/m/ /c/ó/ /í/c/h/./ /G/i/ữ/ /c/ổ/ /l/à/ /m/ặ/c/ /đ/ị/n/h/ /k/h/i/ /k/h/ô/n/g/ /đ/ủ/ /đ/i/ề/u/ /k/i/ệ/n/,/ /k/h/ô/n/g/ /b/ắ/t/ /b/u/ộ/c/ /c/ó/ /c/ổ/./|
+|F11|Phúc Độc|Retain DT03|/C/h/â/m/ /n/ặ/n/g/ /t/ạ/o/ /S/ẹ/o/ /đ/ộ/c/ /r/i/ê/n/g/,/ /V/ế/t/ /F/0/8/ /c/h/ỉ/ /đ/ổ/i/ /l/ị/c/h/ /k/ỳ/ /đ/ầ/u/ /s/a/u/ /c/o/n/t/a/c/t/./|
+|F13|Huyền Y|Retain DT03|/H/ồ/i/ /t/h/ậ/t/ /c/h/o/ /m/ộ/t/ /đ/ồ/n/g/ /m/i/n/h/ /t/h/i/ế/u/ /H/P/,/ /k/è/m/ /g/i/ả/i/ /m/ộ/t/ /đ/ộ/c/ /h/ợ/p/ /l/ệ/ /n/ế/u/ /c/ó/./|
+|F15|Chiết Dịch|DT04 revised|/L/ư/ /D/ư/ợ/c/ /C/h/i/ế/t/ /L/i/n/h/ /c/ó/ /c/h/í/n/h/ /t/h/ứ/c/ /D/ư/ợ/c/ /G/i/á/p/ /n/g/a/y/ /c/h/o/ /m/ộ/t/ /đ/ồ/n/g/ /m/i/n/h/ /c/h/ị/u/ /á/p/ /l/ự/c/;/ /p/h/ụ/ /C/h/i/ế/t/ /L/i/ề/u/ /c/h/ỉ/ /m/ở/ /k/h/i/ /c/ó/ /c/o/n/s/u/m/e/r/ /h/ợ/p/ /l/ệ/ /đ/ã/ /h/ọ/c///t/r/a/n/g/ /b/ị/ /t/h/e/o/ /l/u/ậ/t/./ /H/a/i/ /m/o/d/e/ /l/o/ạ/i/ /t/r/ừ/;/ /c/ó/ /í/c/h/ /đ/ộ/c/ /l/ậ/p/ /n/g/a/y/ /R/1/3/./|
+|F19|Chướng Khí|Retain DT03|/L/ọ/ /c/ổ/ /k/h/í/ /v/ỡ/,/ /đ/ộ/c/ /m/ạ/c/h/ /ă/n/ /v/à/o/ /đ/ấ/t/ /r/ồ/i/ /s/ư/ơ/n/g/ /t/r/ư/ờ/n/ /t/h/e/o/ /v/ù/n/g/ /t/h/ậ/t/;/ /m/ỗ/i/ /p/u/l/s/e/ /c/ó/ /q/u/y/ề/n/ /r/i/ê/n/g/./|
+|F20|Vạn Độc Xuyên Tâm|Retain DT03|/N/é/n/ /đ/ộ/c/ /c/h/â/m/ /l/ớ/n/ /c/ó/ /l/ự/c/ /F/ /r/i/ê/n/g/;/ /t/i/ế/p/ /x/ú/c/ /đ/ú/n/g/ /t/h/â/n/ /m/a/n/g/ /S/ẹ/o/ /m/ớ/i/ /t/h/u/ /d/ư/ /S/ẹ/o/ /c/ủ/a/ /c/h/ủ/./|
+|F21|Đoạt Hương|Retain DT03|/Đ/ộ/c/ /c/h/â/m/ /t/r/ự/c/ /t/h/ư/ơ/n/g/,/ /p/h/o/n/g/ /ấ/n/ /k/ê/n/h/ /h/ồ/i/ /t/h/ự/c/ /h/o/ặ/c/ /k/ê/n/h/ /t/ạ/o/ /k/h/i/ê/n/ /m/ớ/i/./|
+|F27|Đổi Kén|DT04 revised|/T/h/i/ê/n/ /C/ổ/ /Đ/ổ/i/ /K/é/n/:/ /t/ạ/i/ /c/ù/n/g/ /h/o/s/t/,/ /k/é/o/ /t/e/r/m/i/n/a/l/ /c/ò/n/ /l/ạ/i/ /v/ề/ /m/ộ/t/ /m/ố/c/ /s/ớ/m/ /h/ơ/n/ /n/h/ư/n/g/ /k/h/ô/n/g/ /t/r/ư/ớ/c/ /m/a/t/u/r/i/t/y/ /v/à/ /k/h/ô/n/g/ /t/ứ/c/ /t/h/ì/ /ở/ /t/h/ờ/i/ /đ/i/ể/m/ /r/e/l/e/a/s/e/;/ /h/o/ặ/c/ /c/h/u/y/ể/n/ /c/ổ/ /n/o/n/ /đ/ú/n/g/ /đ/í/c/h/,/ /g/i/ữ/ /t/u/ổ/i/ /v/à/ /h/a/o/ /h/ữ/u/ /h/ạ/n/./ /K/h/ô/n/g/ /đ/ổ/i/ /h/ì/n/h/ /n/h/ư/ /F/0/7/,/ /k/h/ô/n/g/ /t/h/u/ /l/o/s/s/y/ /n/h/ư/ /F/1/0/./|
+|F29|Vạn Linh Giải Ách|DT04 revised|/D/ư/ợ/c/ /L/i/ê/n/ /c/ó/ /m/ộ/t/ /w/a/r/d/ /p/o/o/l/ /đ/ộ/c/ /l/ậ/p/;/ /c/h/ế/ /đ/ộ/ /t/h/ư/ờ/n/g/ /p/h/â/n/ /p/h/ố/i/ /c/h/o/ /c/á/c/ /đ/ồ/n/g/ /m/i/n/h/ /đ/a/n/g/ /c/h/ị/u/ /á/p/ /l/ự/c/ /t/h/ự/c/ /t/h/e/o/ /t/ỷ/ /t/r/ọ/n/g/ /n/h/u/ /c/ầ/u/ /q/u/a/n/ /s/á/t/;/ /p/h/ụ/ /L/i/ê/n/ /T/â/m/ /t/ậ/p/ /t/r/u/n/g/ /m/ộ/t/ /n/g/ư/ờ/i/./ /L/i/ề/u/ /F/1/5/ /o/p/t/i/o/n/a/l/ /m/ở/ /m/ộ/t/ /c/ứ/u/ /t/r/ợ/ /t/h/ự/c/,/ /k/h/ô/n/g/ /đ/i/ề/u/ /k/i/ệ/n/ /đ/ể/ /c/ó/ /s/e/n/./|
+|P02|Đọc Mạch|Retain DT03|/M/ẫ/u/ /E/ /h/o/à/n/ /t/h/à/n/h/ /t/ự/ /n/h/i/ê/n/ /m/ở/ /m/ộ/t/ /q/u/y/ề/n/ /E/ /k/ế/ /c/ù/n/g/ /t/h/â/n/,/ /đ/ổ/i/ /t/h/ờ/i/ /đ/i/ể/m/ /p/h/ầ/n/ /k/ỳ/ /đ/ầ/u/ /c/ủ/a/ /M/ẫ/u/ /m/ớ/i/./|
+|P04|Ủ Men|DT04 revised|/Ủ/ /M/e/n/:/ /k/h/i/ /F/0/1/ /g/i/e/o/ /l/ê/n/ /M/ẫ/u/ /c/ủ/a/ /c/h/í/n/h/ /c/h/ủ/ /đ/ã/ /c/ó/ /r/e/c/e/i/p/t/ /t/i/c/k/ /t/h/ậ/t/,/ /m/e/n/ /m/ở/ /m/ộ/t/ /l/ầ/n/./ /T/i/c/k/ /M/ẫ/u/ /h/ợ/p/ /l/ệ/ /t/i/ế/p/ /t/h/e/o/ /t/r/ư/ớ/c/ /t/e/r/m/i/n/a/l/ /d/ờ/i/ /m/ộ/t/ /p/h/ầ/n/ /t/e/r/m/i/n/a/l/ /đ/ã/ /c/ấ/p/ /v/ề/ /đ/ú/n/g/ /t/i/c/k/ /đ/ó/,/ /k/h/ô/n/g/ /t/ạ/o/ /b/u/d/g/e/t/ /m/ớ/i/./|
+|P07|Thanh Lộ|Retain DT03|/T/ự/ /t/ẩ/y/ /t/h/ậ/t/ /v/à/ /c/ò/n/ /t/h/i/ế/u/ /H/P/,/ /d/ư/ợ/c/ /l/ộ/ /h/ồ/i/ /h/ữ/u/ /h/ạ/n/ /t/r/ê/n/ /m/ì/n/h/./|
+|P09|Di Chủ|Retain DT03|/V/ậ/t/ /c/h/ủ/ /c/h/ế/t/ /k/h/i/ /c/ổ/ /n/o/n/ /c/ò/n/ /d/ư/,/ /c/ổ/ /b/a/y/ /t/ớ/i/ /m/ộ/t/ /t/h/â/n/ /h/ợ/p/ /l/ệ/ /k/h/á/c/ /v/à/ /t/i/ế/p/ /t/ụ/c/ /t/u/ổ/i/./|
+|P12|Bảo Dược|Retain DT03|/G/i/ữ/ /V/ế/t/ /F/0/8/ /c/h/ư/a/ /t/i/ê/u/ /k/h/i/ /F/1/1/ /m/ấ/t/ /đ/í/c/h/ /t/r/ư/ớ/c/ /n/h/ả/ /h/o/ặ/c/ /b/ị/ /c/h/e/;/ /đ/ú/n/g/ /t/h/â/n/ /m/ớ/i/ /d/ù/n/g/ /t/i/ế/p/./|
+|P14|Tiên Giải|Retain DT03|/T/ẩ/y/ /đ/ộ/c/ /t/h/ự/c/ /t/r/ê/n/ /n/g/ư/ờ/i/ /r/ồ/i/ /t/ạ/o/ /w/a/r/d/ /h/ữ/u/ /h/ạ/n/ /d/ự/a/ /q/u/y/ề/n/ /P/,/ /k/h/ô/n/g/ /g/ọ/i/ /d/ư/ /d/ự/ /k/i/ế/n/ /l/à/ /d/a/m/a/g/e/ /đ/ã/ /n/g/ă/n/./|
+|P16|Hộ Dược|DT04 revised|/H/ộ/ /D/ư/ợ/c/:/ /b/ả/o/ /l/ư/u/ /d/o/s/e/ /c/h/o/ /n/g/u/y/ /c/ấ/p/./ /C/h/ỉ/ /t/ự/ /t/i/ê/u/ /k/h/i/ /c/o/n/t/a/c/t/ /đ/ộ/c/ /đ/ã/ /a/d/m/i/t/t/e/d/ /s/a/u/ /m/i/t/i/g/a/t/i/o/n/ /h/i/ệ/n/ /c/ó/ /s/ẽ/ /h/ạ/ /c/h/ủ/ /v/à/ /m/ộ/t/ /d/o/s/e/ /t/h/ậ/t/ /đ/ủ/ /đ/ể/ /c/h/ủ/ /s/ố/n/g/./|
+|P18|Tiết Châm|DT04 revised|/T/i/ế/t/ /C/h/â/m/ /—/ /X/u/y/ê/n/ /M/ạ/c/h/:/ /t/ạ/i/ /l/ầ/n/ /t/i/ế/p/ /x/ú/c/ /h/ợ/p/ /l/ệ/ /t/h/ứ/ /h/a/i/ /v/ớ/i/ /m/ộ/t/ /t/h/â/n/ /k/h/á/c/ /c/ủ/a/ /c/ù/n/g/ /r/o/o/t/ /F/0/8/,/ /c/h/â/m/ /đ/ã/ /x/u/y/ê/n/ /m/ạ/c/h/ /n/h/ậ/n/ /q/u/y/ề/n/ /x/u/y/ê/n/ /m/ộ/t/ /p/h/ầ/n/ /D/E/F/ /c/ủ/a/ /c/h/í/n/h/ /p/a/c/k/e/t/ /d/i/r/e/c/t/ /đ/ó/./ /K/h/ô/n/g/ /d/ờ/i/ /d/a/m/a/g/e/,/ /k/h/ô/n/g/ /t/h/ê/m/ /p/a/c/k/e/t/,/ /k/h/ô/n/g/ /p/h/ụ/ /t/h/u/ộ/c/ /F/1/1/./|
+|P22|Lưu Hương|Retain DT03|/C/ù/n/g/ /v/ù/n/g/ /đ/ộ/c/ /F/1/9/ /t/r/ả/ /đ/ủ/ /p/u/l/s/e/ /t/h/ậ/t/ /t/r/ê/n/ /c/ù/n/g/ /đ/í/c/h/,/ /ấ/n/ /m/ờ/ /m/ắ/t/ /g/i/ả/m/ /k/ê/n/h/ /c/h/í/n/h/ /x/á/c/ /E/ /n/ế/u/ /đ/ư/ợ/c/ /p/h/é/p/./|
+|P24|Ngưng Tán|Retain DT03|/Đ/ồ/n/g/ /m/i/n/h/ /t/h/ự/c/ /m/ấ/t/ /H/P/ /b/ở/i/ /đ/ộ/c/ /v/à/ /n/g/u/y/ /c/ấ/p/ /m/ở/ /q/u/y/ề/n/ /F/1/3/ /n/h/ả/ /s/ớ/m/ /t/r/ê/n/ /c/h/í/n/h/ /n/g/ư/ờ/i/ /đ/ó/./|
+|P26|Tuyệt Mầm|DT04 revised|/T/u/y/ệ/t/ /M/ầ/m/ /—/ /T/à/n/ /C/ổ/:/ /F/1/0/ /t/h/u/ /c/ổ/ /c/h/í/n/ /l/o/s/s/y/,/ /c/ứ/u/ /m/ộ/t/ /p/h/ầ/n/ /đ/ộ/c/ /l/ự/c/ /s/ẽ/ /b/ị/ /h/ủ/y/ /t/h/à/n/h/ /m/ộ/t/ /k/ỳ/ /t/à/n/ /c/ổ/ /t/r/ả/ /m/u/ộ/n/ /t/ạ/i/ /đ/ú/n/g/ /t/h/â/n/ /c/ò/n/ /s/ố/n/g/./ /K/h/ô/n/g/ /t/h/ê/m/ /b/u/r/s/t/ /h/i/ệ/n/ /t/ạ/i/./|
+|P28|Bách Thảo|Retain DT03|/H/a/i/ /r/e/c/e/i/p/t/ /h/e/a/l/ /d/ư/ơ/n/g/ /c/ủ/a/ /F/1/3///F/2/9/ /c/h/o/ /h/a/i/ /đ/ồ/n/g/ /m/i/n/h/ /k/h/á/c/ /n/h/a/u/ /m/ở/ /h/ồ/i/ /t/h/ậ/t/ /c/h/o/ /c/h/ủ/ /c/ò/n/ /s/ố/n/g/./|
+|P30|Dư Dược|Retain DT03|/W/a/r/d/ /F/2/9/ /h/ế/t/ /h/ạ/n/ /t/ự/ /n/h/i/ê/n/ /v/à/ /c/ò/n/ /d/ư/ /c/h/u/y/ể/n/ /p/h/ầ/n/ /c/h/ư/a/ /h/ấ/p/ /t/h/u/ /t/h/à/n/h/ /h/ồ/i/ /đ/ú/n/g/ /n/g/ư/ờ/i/ /t/h/i/ế/u/ /H/P/./|
+
+All 29 recommended for grouped **direction** review; not a completed SK06 or SK07 LOCK. P18 has demonstrated conditional packet value, not exact balance. Remaining creative verification: actual complete eligible-form motion (P1 proxy only), F07/F10/F27 comparative choices across actual AI, F15 support opportunity cost in ordinary full kit, F29 allocation and P16 simultaneous contacts beyond toy cases; exact spatial/time geometry, learning source, numeric/typed/native art downstream. No unsupported pass claim. Owner can select directions together, explicitly preserve OPEN fields. Same [ONE HTML](../../Doc_Tu_Total_Creative_Design_DT02.html), 29 cards, 348 sections, 522 fields, 37 historical+9 scoped new receipts. JavaScript syntax + mock DOM 39 affected skill-age-form choices / 156 phase samples (56774 draw calls); no actual browser frames. Motion is schematic and failure switches not resolver. No rerun of unaffected tracks.
