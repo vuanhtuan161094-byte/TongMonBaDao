@@ -913,6 +913,7 @@ jobs:
           node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 813185907a0f4a43a1662c5614321865368699d1 > ac-review/harness.json
           python3 -c 'import json; r=json.load(open("ac-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
       - name: Recover exact source and locked connectors
+        if: ${{ !contains(github.event.head_commit.message, '[architecture-compound-refine]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -929,6 +930,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/gv.zip" GV01.blend GV02.blend -d ac-gv
           rm "$RUNNER_TEMP/"{am,em,gv}.zip
       - name: Existing Blender — four isolated compound candidates
+        if: ${{ !contains(github.event.head_commit.message, '[architecture-compound-refine]') }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -937,6 +939,28 @@ jobs:
           D=tools/art/original_world_factory
           python3 -m py_compile "$D/pve_pxt06_architecture_compounds.py"
           blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_architecture_compounds.py" -- architecture-source ac-em ac-gv ac-review
+      - name: Recover exact R1 compound library and images
+        if: ${{ contains(github.event.head_commit.message, '[architecture-compound-refine]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17536848494/zip" > "$RUNNER_TEMP/ac-blend.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17537302585/zip" > "$RUNNER_TEMP/ac-review.zip"
+          echo "c6b92995bf846384bbd08c09bdb23501d161d59054f9dcc1e1b43a3a98f93103  $RUNNER_TEMP/ac-blend.zip" | sha256sum -c -
+          echo "25d4146f715595900d65d18286a7685da41737487fde6f457b525772af4df580  $RUNNER_TEMP/ac-review.zip" | sha256sum -c -
+          mkdir -p ac-r1-source ac-r1-images
+          unzip -q "$RUNNER_TEMP/ac-blend.zip" -d ac-r1-source
+          unzip -q "$RUNNER_TEMP/ac-review.zip" -d ac-r1-images
+      - name: Existing Blender — refine only AC01 and AC04
+        if: ${{ contains(github.event.head_commit.message, '[architecture-compound-refine]') }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_architecture_compound_refine.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_architecture_compound_refine.py" -- ac-r1-source/AC_compounds.blend ac-r1-images ac-review
       - name: Lightweight review evidence
         if: always()
         run: |

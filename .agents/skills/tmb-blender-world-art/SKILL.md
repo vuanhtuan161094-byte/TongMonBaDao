@@ -53,3 +53,6 @@ CI51031091959 / 0beca7f2: follow component lock and artifact pins in GROUND_VEGE
 
 ## Architecture compound gap-only factory
 Consult `tools/art/original_world_factory/ARCHITECTURE_COMPOUND_FACTORY.md`. [architecture-compound-factory] uses exact retained AM/EM and GV01/02 lock components; four isolated compounds, only missing terrace support, dedicated alchemy props and broken enclosure authored. Existing EM07/08/09/11, Imperial manufacturing and GV03–05 retained for future use. One shared editable Blender library; no map/runtime/new Studio or LOCK modifications. Require actual images before visual acceptance.
+
+### AC R1 review / targeted correction
+CI51036591524: preserve AC02/AC03 isolated studies and exact evidence; AC01 material cohesion and AC04 route/ruin boundary only need correction. Use same job with [architecture-compound-factory] [architecture-compound-refine]; recover shared R1 blend + review, render only AC01/AC04. See ARCHITECTURE_COMPOUND_FACTORY.md. No full-map or old-source regeneration, retain prior locks.
