@@ -220,11 +220,11 @@ func biome_draw_receipt() -> Dictionary:
     if _uses_approved_finite():
         receipt["camera_projection"]="approved_blender_source_grid"
         receipt["visible_source_fraction"]=_approved_finite.visible_source_fraction(stage_rect,_approved_view())
-        receipt["scene_framing"]="approved_full_plate_default"
+        receipt["scene_framing"]="approved_full_plate" if _actor_draw_zoom()<=1.001 else "approved_plate_camera_crop"
         receipt["foreground_items"]=0
         receipt["source_geometry_sha256"]=_approved_finite.row.get("source_geometry_sha256","")
         receipt["actor_native_draw_scale"]=_actor_draw_zoom()
-        receipt["camera_mode"]="normal" if not _camera_manual_zoom else ("overview" if _camera_zoom<=1.001 else "manual")
+        receipt["camera_mode"]="overview" if _actor_draw_zoom()<=1.001 else ("close" if absf(_actor_draw_zoom()-APPROVED_FINITE_GEOMETRY.CLOSE_ZOOM)<0.01 else ("normal" if absf(_actor_draw_zoom()-APPROVED_FINITE_GEOMETRY.NORMAL_ZOOM)<0.01 else "manual"))
         receipt["approved_monster_species_missing"]=[]
         for actor in battle.actors.values():
             if str(actor.get("side",""))=="monster":

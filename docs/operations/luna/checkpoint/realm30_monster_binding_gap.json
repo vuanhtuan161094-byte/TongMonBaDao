@@ -1,0 +1,210 @@
+{
+  "schema": "tmb.realm30.monster_binding_gap.v1",
+  "source_run": 50946315693,
+  "source_artifact": 17501580004,
+  "base_head": "732a1abe3d02bae0d76da94f779fb797faadbb48",
+  "observed_missing_species": [
+    {
+      "species_id": "anh_duc_ma_sat",
+      "name": "Ảnh Dực Ma Sát",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "bach_cot_cuu_anh",
+      "name": "Bạch Cốt Cửu Anh",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "bach_ho_tran_vuc",
+      "name": "Bạch Hổ Trấn Vực",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "bang_phach_giao",
+      "name": "Băng Phách Giao",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "bat_tu_huyet_ma",
+      "name": "Bất Tử Huyết Ma",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "bich_nhan_toan_nghe",
+      "name": "Bích Nhãn Toan Nghê",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "bich_thuy_xa",
+      "name": "Bích Thủy Xà",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "cot_giap_ma_tuong",
+      "name": "Cốt Giáp Ma Tướng",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "cuu_u_yeu_ton",
+      "name": "Cửu U Yêu Tôn",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "dia_nguc_ma_soai",
+      "name": "Địa Ngục Ma Soái",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "diet_gioi_ma_su",
+      "name": "Diệt Giới Ma Sư",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "hac_lan_ngu_yeu",
+      "name": "Hắc Lân Ngư Yêu",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "hac_vu_yeu_tuong",
+      "name": "Hắc Vũ Yêu Tướng",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "hon_don_hung_thu",
+      "name": "Hỗn Độn Hung Thú",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "hon_nguyen_lan_thu",
+      "name": "Hỗn Nguyên Lân Thú",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "hu_khong_linh_mieu",
+      "name": "Hư Không Linh Miêu",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "hu_khong_thien_chu",
+      "name": "Hư Không Thiên Chu",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "huyen_uyen_ma_quan",
+      "name": "Huyền Uyên Ma Quân",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "kim_vu_ung",
+      "name": "Kim Vũ Ưng",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "liet_hoa_su",
+      "name": "Liệt Hỏa Sư",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "thiet_boi_hung",
+      "name": "Thiết Bối Hùng",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "u_minh_mieu",
+      "name": "U Minh Miêu",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "vo_dau_quy_tuong",
+      "name": "Vô Đầu Quỷ Tướng",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    },
+    {
+      "species_id": "vo_tuong_yeu_long",
+      "name": "Vô Tướng Yêu Long",
+      "exact_runtime_atlas": false,
+      "source_master_path": null,
+      "source_binding": "reserved_unassigned",
+      "animation_status": "unverified_or_missing"
+    }
+  ],
+  "exact_runtime_atlas_ids": [
+    "truc_thu",
+    "thanh_lang",
+    "hac_lang",
+    "nham_giap_thu",
+    "u_hon",
+    "huyet_lang_dau_dan",
+    "hac_lang_vuong"
+  ],
+  "policy": "No assignment by silhouette/name similarity, no changes to combat or catalogue. Unassigned source candidates require verified identity and animation before integration."
+}

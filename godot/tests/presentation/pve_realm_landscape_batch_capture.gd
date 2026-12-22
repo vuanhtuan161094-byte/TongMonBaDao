@@ -22,7 +22,8 @@ func _run() -> void:
     var git_ok:=OS.execute("git",["-C",godot_dir,"log","-1","--format=%B"],git_output,true)
     var message: String="\n".join(git_output)
     var six_only:=git_ok==0 and "[pve-six-map]" in message
-    var approved_only: bool="--approved-geometry" in OS.get_cmdline_user_args()
+    var camera_focus: bool="--camera-six" in OS.get_cmdline_user_args()
+    var approved_only: bool=camera_focus or "--approved-geometry" in OS.get_cmdline_user_args()
     var realm30_runtime:=approved_only or (git_ok==0 and "[pve-map-runtime]" in message)
     if "--prepare-r01-runtime" in OS.get_cmdline_user_args():
         if not six_only or not _capture_v4_depth(out,godot_dir,true):
@@ -285,7 +286,11 @@ func _run() -> void:
         # legacy landscape captures or Blender. Explicitly retain the
         # original continuous R01 topology and validate the source-UV candidate
         # remains separate from its canonical navigation identity.
-        finite_realms=eligible.duplicate()
+        finite_realms=[2] if camera_focus else eligible.duplicate()
+        if camera_focus and not eligible.has(2):
+            push_error("R02 approved geometry is unavailable")
+            quit(1)
+            return
         var r01_nav:=SectIsometricWorldV1.pve_open_field_navigation_grid()
         var r01_topology:=PveOpenWorldTopologyV1.build(r01_nav,Vector2(SectIsometricWorldV1.PVE_SPAWN_CELL)+Vector2(0.5,0.5))
         var r01_row: Dictionary=routes.get("thanh_truc_lam",{})
@@ -322,6 +327,15 @@ func _run() -> void:
         state.disciples[StringName(id)]=DiscipleState.new(disciple_definition)
         var choice:=HuntingMapV2.choose_level(state,route,1)
         var party: Array=[{"disciple_id":id,"party_id":"biome_fixture","role":"frontline","position":Vector2(8,8),"realm":int(realm) if golden_only else 1,"floor":1,"body_realm":int(realm) if golden_only else 1,"body_floor":1}]
+        if camera_focus:
+            state.sect.disciple_capacity=6
+            state.disciples.clear()
+            party.clear()
+            for slot in range(6):
+                var member_id: String="camera_fixture_%02d"%slot
+                var definition: Dictionary={"id":member_id,"name":"Đệ tử %d"%(slot+1),"profile_seed":12+slot,"sex_id":"male" if slot%2==0 else "female"}
+                state.disciples[StringName(member_id)]=DiscipleState.new(definition)
+                party.append({"disciple_id":member_id,"party_id":"biome_fixture","role":"frontline","position":Vector2(4.0+8.0*float(slot%2),4.0+6.0*floorf(float(slot)/2.0)),"realm":1,"floor":1,"body_realm":1,"body_floor":1})
         var session:=HuntingPveRunV2.new()
         var begun:=session.begin(state,route,"pve:biome_fixture:"+route,902106+realm,party)
         if not bool(choice.get("ok",false)) or not bool(begun.get("ok",false)):
@@ -345,11 +359,13 @@ func _run() -> void:
         presenter.attach_session(session.battle)
         presenter.set_biome_region(session.region_id)
         if approved_only or (realm==2 and natural_only and golden_only):
-            var disciple: DiscipleState=state.disciples[StringName(id)]
             var view_rows: Dictionary={}
-            view_rows[id]={"display_name":disciple.display_name,
-                "aschar_school":SectASCharCandidateBridgeV1.visual_school_for_disciple(disciple),
-                "aschar_sex":str(DiscipleActorVisualCatalog.visual_sex_for_disciple(disciple))}
+            for member in party:
+                var member_id:=str(member["disciple_id"])
+                var disciple: DiscipleState=state.disciples[StringName(member_id)]
+                view_rows[member_id]={"display_name":disciple.display_name,
+                    "aschar_school":SectASCharCandidateBridgeV1.visual_school_for_disciple(disciple),
+                    "aschar_sex":str(DiscipleActorVisualCatalog.visual_sex_for_disciple(disciple))}
             presenter.set_actor_view_metadata(view_rows)
         if approved_only:
             presenter._biome_intro_active=false
@@ -406,6 +422,49 @@ func _run() -> void:
                     return
             presenter.reset_spectator_camera()
         var clip: Dictionary={}
+        if camera_focus:
+            var disciple_count:=0
+            var monster_count:=0
+            for actor in session.battle.actors.values():
+                if str(actor.get("side",""))=="disciple":
+                    disciple_count+=1
+                elif str(actor.get("side",""))=="monster":
+                    monster_count+=1
+            if disciple_count!=6 or monster_count==0:
+                push_error("REALM30_SIX_CAMERA_PARTY_FAIL")
+                quit(1)
+                return
+            presenter.set_process(false)
+            presenter.set_spectator_zoom(1.5)
+            var stepped_count:=0
+            var contact_found:=false
+            for step_index in range(80):
+                if not session.battle.active:
+                    break
+                var event_start:=session.battle.events.size()
+                var stepped:=session.advance(true)
+                if not bool(stepped.get("ok",false)):
+                    push_error("REALM30_SIX_CAMERA_STEP_FAIL "+str(stepped))
+                    quit(1)
+                    return
+                stepped_count+=1
+                presenter.refresh_from_authority()
+                presenter._process(0.25)
+                for event_index in range(event_start,session.battle.events.size()):
+                    var event: Dictionary=session.battle.events[event_index]
+                    if str(event.get("kind",event.get("type",""))) in ["hit","damage_tick","cast"]:
+                        contact_found=true
+                presenter.queue_redraw()
+                await process_frame
+                await RenderingServer.frame_post_draw
+                if contact_found:
+                    break
+            var action_shot:=viewport.get_texture().get_image()
+            if action_shot==null or action_shot.save_png(out.path_join("R02_six_normal_combat.png"))!=OK:
+                push_error("REALM30_SIX_CAMERA_CAPTURE_FAIL")
+                quit(1)
+                return
+            clip={"scope":"isolated real session; no Save or catalogue changes","disciple_count":disciple_count,"monster_count":monster_count,"steps":stepped_count,"simulation_seconds":session.battle.now-before_time,"contact_event_observed":contact_found,"authority_event_count":session.battle.events.size(),"combat_image":"R02_six_normal_combat.png","combat_art":presenter.r02_combat_art_receipt(),"missing_exact_monster_atlas_species":actual.get("missing_exact_monster_atlas_species",[])}
         if golden_only and not approved_only:
             # Isolated real encounter. Advance through the existing session
             # authority, never fabricate casts, impact or actor positions.
