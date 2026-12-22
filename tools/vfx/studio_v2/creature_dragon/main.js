@@ -115,7 +115,7 @@ function resolveOptical(){
 // the stage through MeshStandardMaterial rather than painting light over a movie.
 const stageTarget=MULTI?new THREE.WebGLRenderTarget(1280,720,{depthBuffer:true}):null;
 const stageScene=new THREE.Scene(),stageLights=[];
-let stageImpact=null,stageCharge=null;
+let stageImpact=null,stageCharge=null,sharedImpact=null;
 if(MULTI){
   stageScene.background=new THREE.Color(0x172420);
   stageScene.add(new THREE.HemisphereLight(0xb6c6db,0x302921,1.18));
@@ -138,7 +138,7 @@ if(MULTI){
     block.position.set(Math.cos(phi)*15,-1.69,Math.sin(phi)*15);block.rotation.y=-phi;stageScene.add(block);
   }
   for(let i=0;i<4;i++){const light=new THREE.PointLight(0xffa43e,0,9,2);stageScene.add(light);stageLights.push(light);}
-  stageImpact=new THREE.PointLight(0xffb44a,0,13,2);stageCharge=new THREE.PointLight(0xffa141,0,9,2);stageScene.add(stageImpact,stageCharge);
+  stageImpact=new THREE.PointLight(0xffb44a,0,20,2);stageCharge=new THREE.PointLight(0xffa141,0,9,2);stageScene.add(stageImpact,stageCharge);
 }
 function updateOpticalStage(time){
   if(!MULTI)return;
@@ -154,9 +154,9 @@ function updateOpticalStage(time){
   const a=actors[0],contact=a?.curveCache?.result?.contact;
   if(contact){
     stageImpact.position.copy(contact);stageImpact.position.y=-.65;
-    let energy=0;
-    for(const b of actors){const age=(time-b.start)*4.8/MULTI_ACTOR_SECONDS-2.20;if(age>=0)energy+=Math.exp(-age*4.4)*smoothstep(0,.12,age);}
-    stageImpact.intensity=Math.min(155,energy*19);
+    const beat=impactBeat(time);
+    stageImpact.position.y=-.40+.55*beat.pulse;
+    stageImpact.intensity=28*beat.feed*(1-smoothstep(-.05,.09,beat.age))+142*beat.pulse+48*beat.residue;
     const origin=a.curveCache.result.at(0,0,.7);stageCharge.position.copy(origin);
     stageCharge.intensity=45*smoothstep(0,.22,time)*(1-smoothstep(.9,1.6,time));
   }
@@ -1018,6 +1018,7 @@ function applySkillCast(time,angle) {
   if(MULTI && activeActor){
     const hit=contact.clone();hit.y=-1.84;
     impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=(activeActor.id%6===5?.38:0)*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
+    impact.mat.uniforms.uStrength.value=0; // unified impact owns contact glow
     impact.mat.uniforms.uAge.value=sat((time-2.20)/1.45);
     charge.mat.uniforms.uStrength.value*=activeActor.id===0?1:0;
     castRig.halos[0].mat.uniforms.uStrength.value*=.16;
@@ -1029,8 +1030,7 @@ function applySkillCast(time,angle) {
     castRig.halos[2].mesh.position.copy(P[Math.floor(P.length*.48)]);
     castRig.halos[2].mat.uniforms.uStrength.value*=.16;
     castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
-    castRig.halos[3].mat.uniforms.uStrength.value=(activeActor.id%6===5?.40:0)*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
-    updateContactFX(activeActor,hit,d,time-2.20);
+    castRig.halos[3].mat.uniforms.uStrength.value=0; // shared impact, not eighteen flashes
   }
   const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
   castRig.last={time,head:P[0].toArray(),tail:P[P.length-1].toArray(),joints:P.map(p=>p.toArray()),maxSegmentError:maxError,life,headDistance,...(MULTI?{rotations:names.map(n=>boneMap.get(n).getWorldQuaternion(new THREE.Quaternion()).toArray())}:{})};
@@ -1041,53 +1041,117 @@ window.__SKILL_CAST_DIAGNOSTICS__=()=>castRig.last;
 window.__MOTION_SAMPLE__=()=>actors.filter(a=>a.root.visible&&a.rig.last).map(a=>({id:a.id,life:a.life,distance:a.rig.last.headDistance,head:a.rig.last.head,rotations:a.rig.last.rotations,error:a.rig.last.maxSegmentError}));
 
 
-/* Independent collision VFX: exact head-contact clock, ballistic embers,
-   white-gold flash, pressure crescent, dust and decorative ground fracture. */
-function contactFX() {
-  const fx={};
-  function plate(fragment,ground,size,blend) {
-    const mat=new THREE.ShaderMaterial({uniforms:{uAge:{value:-1},uEmissionPass:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:fragment,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:blend,toneMapped:false});
-    if(blend===THREE.AdditiveBlending){mat.blending=THREE.CustomBlending;mat.blendSrc=THREE.SrcAlphaFactor;mat.blendDst=THREE.OneFactor;mat.blendSrcAlpha=THREE.OneFactor;mat.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;}
-    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(size,size),mat);mesh.frustumCulled=false;
-    if(ground)mesh.rotation.x=-Math.PI/2;scene.add(mesh);return {mat,mesh};
-  }
-  const pre='varying vec2 vUv;uniform float uAge;uniform float uEmissionPass;void main(){float t=uAge;vec2 p=vUv*2.-1.;float r=length(p);float a=atan(p.y,p.x);if(t<0.||r>1.)discard;';
-  fx.flash=plate(pre+(MULTI?'float pulse=exp(-t*22.);float star=pow(abs(cos(a*5.+r*1.7)),38.)*exp(-r*4.5);float core=exp(-r*r*44.);float shell=exp(-pow((r-(.07+t*1.9))/.065,2.))*exp(-t*8.);float alpha=(core*.95+star*.48)*pulse+shell*.30;gl_FragColor=vec4(mix(vec3(1.,.41,.055),vec3(1.,.97,.83),core),alpha);}':'float pulse=exp(-t*15.);float rays=pow(abs(cos(a*9.+r*2.)),28.)*exp(-r*3.);float b=exp(-r*r*18.);float alpha=(b*.94+rays*.63)*pulse;gl_FragColor=vec4(mix(vec3(1.,.37,.035),vec3(1.,.96,.76),b),alpha);}'),false,5.0,THREE.AdditiveBlending);
-  fx.shock=plate(pre+(MULTI?'float k=clamp(t/.95,0.,1.);float R=.06+.89*(1.-pow(1.-k,2.));float warp=.022*sin(a*7.+k*7.)+.016*sin(a*13.-k*5.);float d=r-R-warp;float crest=exp(-pow(d/.018,2.));float shoulder=exp(-pow((d+.045)/.055,2.));float br=.56+.44*pow(abs(sin(a*6.+r*14.)),2.);float life=pow(1.-k,1.25)*smoothstep(0.,.035,t);gl_FragColor=vec4(mix(vec3(1.,.37,.06),vec3(1.,.91,.65),crest),(.76*crest+.25*shoulder)*br*life);}':'float k=clamp(t/1.1,0.,1.);float h=exp(-pow((r-(.08+.87*k))/.028,2.));float br=.45+.55*pow(abs(sin(a*7.+r*14.)),2.);gl_FragColor=vec4(1.,.61,.17,h*br*(1.-k)*.95);}'),true,7.2,THREE.AdditiveBlending);
-  fx.crack=plate(pre+'float f=abs(sin(a*5.+sin(r*19.+a*3.)*.24+sin(r*35.)*.14));float line=exp(-f*95.);float mask=smoothstep(0.,.13,r)*(1.-smoothstep(.66,.94,r));float life=exp(-max(0.,t-.15)*2.1);gl_FragColor=vec4(1.,.38,.035,line*mask*life*.78);}',true,4.6,THREE.AdditiveBlending);
-  fx.dust=plate(pre+(MULTI?'if(uEmissionPass>.5)discard;float k=clamp(t/1.9,0.,1.);float n=.5+.27*sin(p.x*19.+sin(p.y*13.+t*2.)*2.)+.19*sin(a*8.+r*26.-t*4.);float R=.10+.72*(1.-pow(1.-k,2.));float f=exp(-pow((r-R)/(.09+.19*k),2.))*(1.-r)*smoothstep(.16,.78,n);float edge=exp(-pow((r-R-.06)/.11,2.));gl_FragColor=vec4(mix(vec3(.12,.105,.09),vec3(.46,.31,.18),edge),f*smoothstep(0.,.10,t)*pow(1.-k,1.3)*.65);}':'if(uEmissionPass>.5)discard;float k=clamp(t/1.9,0.,1.);float n=.5+.5*sin(p.x*17.+sin(p.y*19.+t*3.)*2.+a*5.);float f=exp(-pow((r-(.10+.64*k))/.24,2.))*(1.-r)*(.35+.65*n);gl_FragColor=vec4(.34,.27,.18,f*sin(k*3.14159)*.43);}'),true,8.5,THREE.NormalBlending);
-  const N=112,g=new THREE.BufferGeometry(),count=N*6;
-  for(const [k,n] of [['position',3],['aAlpha',1],['aColor',3]])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(count*n),n).setUsage(THREE.DynamicDrawUsage));
-  const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute vec3 aColor;varying float vA;varying vec3 vC;void main(){vA=aAlpha;vC=aColor;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;varying vec3 vC;uniform float uEmissionPass;void main(){gl_FragColor=vec4(vC,vA*(uEmissionPass>.5&&vC.r<.5?0.:1.));}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.NormalBlending,toneMapped:false});
-  const mesh=new THREE.Mesh(g,mat);mesh.frustumCulled=false;scene.add(mesh);fx.streak={g,mat,mesh,N};
-  fx.mats=[fx.flash.mat,fx.shock.mat,fx.crack.mat,fx.dust.mat,mat];return fx;
+/* R9.4 — one shared presentation-only impact. Contact timestamps are
+   inherited from all 18 head clocks; final arrival drives the main transient.
+   No change to dragon motion, source skin/material, combat or damage. */
+function impactBeat(time){
+  const contacts=actors.map(a=>a.start+2.20*MULTI_ACTOR_SECONDS/4.8);
+  const first=Math.min(...contacts),last=Math.max(...contacts),age=time-last;
+  const feed=contacts.reduce((s,t)=>s+smoothstep(0,.075,time-t),0)/contacts.length;
+  const t=Math.max(0,age);
+  const pulse=age<0?0:smoothstep(0,.025,t)*Math.exp(-t*11);
+  const residue=age<0?0:smoothstep(0,.10,t)*Math.exp(-t*2.65);
+  return {age,feed,pulse,residue,first,last};
 }
-function updateContactFX(a,hit,dir,t){
-  const fx=a.fx;
-  for(const k of ['flash','shock','crack','dust']){
-    const o=fx[k];o.mesh.visible=t>=0&&t<2.1&&(!MULTI||a.id%6===5);o.mat.uniforms.uAge.value=t;
-    const finale=MULTI&&a.id===17;
-    o.mesh.scale.setScalar(finale?(k==='flash'?1.40:k==='shock'?1.60:k==='dust'?1.38:1.15):1);
-    o.mesh.position.copy(hit);o.mesh.position.y+=k==='flash'?.35:k==='crack'?.014:.023;
-    if(k==='flash')o.mesh.quaternion.copy(camera.quaternion);
+function makeFractureMask(){
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=768;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,768,768);
+  let seed=9274;const rand=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+  const lines=[];
+  for(let j=0;j<11;j++){
+    const base=j*Math.PI*2/11+(rand()-.5)*.38,len=190+rand()*155;
+    let a=base,rad=7,pts=[[384+Math.cos(a)*rad,384+Math.sin(a)*rad]];
+    for(let k=1;k<=8;k++){
+      rad=7+len*k/8;a=base+(rand()-.5)*(.12+.18*k/8);
+      pts.push([384+Math.cos(a)*rad,384+Math.sin(a)*rad]);
+      if(k>1&&k<7&&rand()>.30){
+        const side=rand()>.5?1:-1,branch=[pts.at(-1)],ba=a+side*(.35+rand()*.6);
+        for(let h=1;h<=3;h++){const q=branch.at(-1),d=13+rand()*23;branch.push([q[0]+Math.cos(ba+(rand()-.5)*.48)*d,q[1]+Math.sin(ba+(rand()-.5)*.48)*d]);}
+        lines.push({pts:branch,w:1.4+rand()*1.6});
+      }
+    }
+    lines.push({pts,w:3.2+rand()*3.6});
   }
-  const {g,N,mesh}=fx.streak;mesh.visible=t>=0&&t<1.8;
-  if(!mesh.visible)return;
+  function stroke(line,color,width){ctx.beginPath();line.pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='bevel';ctx.stroke();}
+  for(const l of lines)stroke(l,'#ff0000',l.w+3.4);
+  for(const l of lines)stroke(l,'#00ff00',Math.max(.7,l.w*.38));
+  const tex=new THREE.CanvasTexture(canvas);tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;return tex;
+}
+function contactFX(){
+  const fx={mats:[],objects:[]};
+  const quadVS='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+  const pre='varying vec2 vUv;uniform float uAge,uFeed,uPulse,uResidue,uEmissionPass;void main(){float t=uAge;vec2 p=vUv*2.-1.;float r=length(p);float a=atan(p.y,p.x);if(r>1.)discard;';
+  function add(geometry,fragment,blend,vertex=quadVS,extra={}){
+    const mat=new THREE.ShaderMaterial({uniforms:{uAge:{value:-1},uFeed:{value:0},uPulse:{value:0},uResidue:{value:0},uEmissionPass:{value:0},...extra},vertexShader:vertex,fragmentShader:fragment,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:blend,toneMapped:false});
+    if(blend===THREE.AdditiveBlending){mat.blending=THREE.CustomBlending;mat.blendSrc=THREE.SrcAlphaFactor;mat.blendDst=THREE.OneFactor;mat.blendSrcAlpha=THREE.OneFactor;mat.blendDstAlpha=THREE.OneMinusSrcAlphaFactor;}
+    const mesh=new THREE.Mesh(geometry,mat);mesh.frustumCulled=false;mesh.visible=false;scene.add(mesh);fx.mats.push(mat);fx.objects.push(mesh);return {mat,mesh};
+  }
+  function plate(size,fragment,blend,ground=true,extra={}){
+    const o=add(new THREE.PlaneGeometry(size,size),fragment,blend,quadVS,extra);if(ground)o.mesh.rotation.x=-Math.PI/2;return o;
+  }
+  // I01: compact bright core, inward compression during staggered arrivals,
+  // decisive short transient at final arrival, no persistent giant white plate.
+  fx.core=plate(5.4,pre+'float before=1.-smoothstep(-.035,.055,t);float s=.13+.20*(1.-uFeed);float gather=exp(-r*r/(s*s))*uFeed*.58*before;float k=max(t,0.);float b=exp(-r*r/(.055+.19*exp(-k*8.)));float rays=pow(abs(cos(a*5.+r*2.3)),36.)*exp(-r*4.5);float shell=exp(-pow((r-(.08+k*2.4))/.052,2.))*uPulse;float alpha=gather+uPulse*(b*.95+rays*.34)+shell*.20;gl_FragColor=vec4(mix(vec3(1.25,.33,.035),vec3(2.5,1.88,.95),b),min(.95,alpha));}',THREE.AdditiveBlending,false);
+  // I02: ground pressure footprint plus an actual raised curved annular
+  // mesh. Cross-section rises and rolls outward; no camera-facing ring.
+  fx.ground=plate(19,pre+'if(t<0.)discard;float k=clamp(t/1.05,0.,1.);float R=.04+.88*(1.-pow(1.-k,2.4));float d=r-R-.012*sin(a*9.+k*6.)-.009*sin(a*17.-k*7.);float crest=exp(-pow(d/.015,2.));float wake=exp(-pow((d+.049)/.064,2.));float life=smoothstep(0.,.028,t)*pow(1.-k,1.3);float n=.68+.32*sin(a*11.+r*22.);gl_FragColor=vec4(mix(vec3(.83,.26,.035),vec3(1.65,1.02,.38),crest),life*(crest*.80+wake*.30)*n);}',THREE.AdditiveBlending);
+  const shellVS='varying vec2 vUv;uniform float uAge;void main(){vUv=uv;float k=clamp(uAge/1.20,0.,1.);float a=uv.x*6.2831853;float v=uv.y;float R=.3+8.8*(1.-pow(1.-k,2.3));float h=(.22+2.0*sin(k*3.14159)*pow(1.-k,.65));float rad=R-.60*sin(v*3.14159)+.16*sin(a*7.+v*4.+k*7.)+.10*sin(a*13.-k*8.);vec3 p=vec3(cos(a)*rad,h*v+.10*sin(a*5.+k*5.)*v,sin(a)*rad);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
+  const shellPre='varying vec2 vUv;uniform float uAge,uEmissionPass;void main(){float t=uAge;if(t<0.||t>1.2)discard;float k=clamp(t/1.2,0.,1.);float a=vUv.x*6.2831853;float v=vUv.y;float life=smoothstep(0.,.045,t)*pow(1.-k,1.5);float n=.52+.48*sin(a*12.+v*17.-k*9.);float fade=smoothstep(0.,.13,v)*(1.-smoothstep(.78,1.,v));';
+  fx.crest=add(new THREE.PlaneGeometry(1,1,112,12),shellPre+'float band=exp(-pow((v-.70-.07*sin(a*9.+k*6.))/.11,2.));float veil=fade*(.24+.48*n);gl_FragColor=vec4(mix(vec3(.68,.21,.05),vec3(1.72,1.12,.47),band),(band*.48+veil*.22)*life);}',THREE.AdditiveBlending,shellVS);
+  fx.airDust=add(new THREE.PlaneGeometry(1,1,96,10),shellPre+'if(uEmissionPass>.5)discard;float cloud=smoothstep(.12,.74,n*.66+.34*sin(a*19.-v*11.+k*7.));gl_FragColor=vec4(mix(vec3(.095,.082,.068),vec3(.39,.26,.13),v),fade*cloud*life*.40);}',THREE.NormalBlending,shellVS);
+  // I03: localized floor spill and a traveling illuminated shoulder;
+  // stage point light is driven by the same absolute arrival clock.
+  fx.spill=plate(15,pre+'float k=max(t,0.);float feed=uFeed*(1.-smoothstep(-.06,.10,t));float pool=exp(-r*r/(.065+.16*(1.-exp(-k*8.))));float R=.08+.74*(1.-exp(-k*4.));float wave=exp(-pow((r-R)/.11,2.))*uResidue;float a0=pool*(feed*.20+uPulse*.70+uResidue*.23)+wave*.21;gl_FragColor=vec4(vec3(1.2,.46,.075),a0);}',THREE.AdditiveBlending);
+  // I04: authored deterministic branching fracture mask, revealed radially.
+  // Dark stone gaps stay in coverage; hot inner fissures feed emission.
+  fx.fracture=plate(10.2,'varying vec2 vUv;uniform float uAge,uEmissionPass;uniform sampler2D uCracks;void main(){float t=uAge;if(t<0.)discard;float r=length(vUv*2.-1.);vec3 m=texture2D(uCracks,vUv).rgb;float front=.045+.96*(1.-exp(-t*9.));float reveal=1.-smoothstep(front-.05,front+.02,r);float heat=exp(-t*2.2)*smoothstep(0.,.035,t);float life=1.-smoothstep(1.45,2.12,t);float glow=m.g*heat;float dark=(m.r+m.g)*.84;if(uEmissionPass>.5){gl_FragColor=vec4(1.45,.46,.07,glow*reveal*life);return;}gl_FragColor=vec4(mix(vec3(.055,.032,.019),vec3(1.25,.39,.06),glow),max(dark*.78,glow)*reveal*life);}',THREE.NormalBlending,true,{uCracks:{value:makeFractureMask()}});
+  // I05: independently expanding ground dust and persistent warm residue.
+  fx.dust=plate(22,pre+'if(t<0.||uEmissionPass>.5)discard;float k=clamp(t/2.1,0.,1.);float R=.08+.79*(1.-pow(1.-k,2.));float n=.5+.26*sin(p.x*24.+sin(p.y*15.+t*1.6)*2.3)+.17*sin(a*13.+r*35.-t*3.);float d=r-R-.028*sin(a*8.+t*2.);float f=exp(-pow(d/(.09+.13*k),2.))*smoothstep(.13,.78,n);float edge=exp(-pow((d-.025)/.05,2.));float life=smoothstep(.025,.18,t)*pow(1.-k,1.2);gl_FragColor=vec4(mix(vec3(.09,.083,.072),vec3(.43,.30,.17),edge*.6+uResidue*.25),f*life*.66);}',THREE.NormalBlending);
+  const N=224,g=new THREE.BufferGeometry(),count=N*12;
+  for(const [key,n] of [['position',3],['aAlpha',1],['aColor',3]])g.setAttribute(key,new THREE.BufferAttribute(new Float32Array(count*n),n).setUsage(THREE.DynamicDrawUsage));
+  const o=add(g,'varying float vA;varying vec3 vC;uniform float uEmissionPass;void main(){if(uEmissionPass>.5&&vC.r<.5)discard;gl_FragColor=vec4(vC,vA);}',THREE.NormalBlending,'attribute float aAlpha;attribute vec3 aColor;varying float vA;varying vec3 vC;void main(){vA=aAlpha;vC=aColor;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}');
+  fx.debris={...o,g,N};return fx;
+}
+function updateSharedImpact(time,hit){
+  const fx=sharedImpact;if(!fx)return;
+  const b=impactBeat(time),t=b.age,active=time>=b.first&&t<2.15;
+  for(const mesh of fx.objects)mesh.visible=active;
+  if(!active)return;
+  for(const mat of fx.mats){mat.uniforms.uAge.value=t;mat.uniforms.uFeed.value=b.feed;mat.uniforms.uPulse.value=b.pulse;mat.uniforms.uResidue.value=b.residue;}
+  for(const [name,y] of [['core',.48],['ground',.034],['crest',.02],['airDust',.019],['spill',.012],['fracture',.018],['dust',.043]]){
+    fx[name].mesh.position.copy(hit);fx[name].mesh.position.y+=y;
+  }
+  fx.core.mesh.quaternion.copy(camera.quaternion);
+  const {g,N,mesh}=fx.debris;mesh.visible=t>=0&&t<2.12;if(!mesh.visible)return;
   const pos=g.attributes.position.array,alpha=g.attributes.aAlpha.array,col=g.attributes.aColor.array;
+  const corners=[new THREE.Vector3(1,.15,-.6),new THREE.Vector3(-.7,.36,-.7),new THREE.Vector3(.15,-.5,1),new THREE.Vector3(.1,.86,.2)];
+  const faces=[0,1,2,0,3,1,1,3,2,2,3,0];
   for(let i=0;i<N;i++){
-    const rnd=(i*.61803398875+a.id*.173)%1,r2=(i*.41421356+a.id*.123)%1;
-    const theta=rnd*Math.PI*2, speed=(1.4+5.1*r2)*(MULTI&&a.id===17?1.24:1),delay=rnd*.14,age=t-delay;
-    const chip=i>=92,life=chip?1.15: .38+.95*r2;
-    const vel=new THREE.Vector3(Math.cos(theta)*speed,1.2+4.5*rnd,Math.sin(theta)*speed).addScaledVector(dir,.8);
-    const p=hit.clone().addScaledVector(vel,Math.max(0,age));p.y+=.1-3.4*Math.max(0,age)**2;
-    const visible=age>=0&&age<life&&p.y>=hit.y;
-    const v=vel.clone().add(new THREE.Vector3(0,-6.8*age,0)).normalize();
-    const cross=v.clone().cross(camera.position.clone().sub(p).normalize()).normalize().multiplyScalar(chip?.045:.012+.023*r2);
-    const tip=p.clone(),tail=p.clone().addScaledVector(v,chip?-.085:-.12-.39*r2);
-    const pts=[tip.clone().add(cross),tip.clone().sub(cross),tail.clone().add(cross),tip.clone().sub(cross),tail.clone().sub(cross),tail.clone().add(cross)];
-    for(let j=0;j<6;j++){const k=i*6+j;pos.set(pts[j].toArray(),k*3);alpha[k]=visible?Math.pow(1-age/life,1.4)*(chip?.83:.98)*(MULTI?.46:1)*(j===2||j===4||j===5?.23:1):0;col.set(chip?[.33,.23,.13]:[1,.58+.36*r2,.13+.54*r2],k*3);}
+    const r1=(i*.61803398875+.193)%1,r2=(i*.41421356237+.217)%1,r3=(i*.754877666+.337)%1;
+    const theta=r1*Math.PI*2,chip=i>=128&&i<180,ember=i>=180;
+    const delay=ember?.20+.60*r2:chip?.02+.11*r3:.01+.085*r2;
+    const age=t-delay,life=chip?1.75+r3*.31:ember?1.05+.60*r3:.36+.72*r2;
+    const speed=chip?2.1+4.1*r2:ember?.65+1.7*r2:3.7+7.2*r2,vy=chip?2.8+3.8*r3:ember?1.1+1.7*r3:2.4+6.2*r3,grav=chip?11.5:ember?1.9:8.8;
+    const aa=Math.max(0,age),land=2*vy/grav,flight=chip?Math.min(aa,land):aa;
+    const travel=speed*(1.-Math.exp(-flight*(chip?1.1:1.55)))/(chip?1.1:1.55);
+    const p=hit.clone().add(new THREE.Vector3(Math.cos(theta)*travel,.075+Math.max(0,vy*flight-.5*grav*flight*flight),Math.sin(theta)*travel));
+    const visible=age>=0&&age<life&&(chip||aa<=land);
+    let points,colors;
+    if(chip){
+      const size=.055+.18*r3*r3,q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(.3+r2,.7,.4+r1).normalize(),theta+Math.min(aa,land)*(4.+9.*r2));
+      points=faces.map(j=>corners[j].clone().multiplyScalar(size).applyQuaternion(q).add(p));
+      colors=faces.map((j,k)=>{const v=[.30,.23,.17,.38][Math.floor(k/3)]*(.72+.28*r2);return [v,v*.75,v*.52];});
+    }else{
+      const v=new THREE.Vector3(Math.cos(theta)*speed*Math.exp(-aa*1.55),vy-grav*aa,Math.sin(theta)*speed*Math.exp(-aa*1.55)).normalize();
+      const side=v.clone().cross(camera.position.clone().sub(p).normalize()).normalize().multiplyScalar(ember?.018+.023*r3:.014+.026*r3);
+      const tail=p.clone().addScaledVector(v,ember?-.09-.16*r2:-.15-.49*r2);
+      const pts=[p.clone().add(side),p.clone().sub(side),tail.clone().add(side),p.clone().sub(side),tail.clone().sub(side),tail.clone().add(side)];
+      points=[...pts,...Array(6).fill(pts[5])];colors=points.map(()=>ember?[.85,.33,.075]:[1.35,.58+.4*r2,.13+.47*r3]);
+    }
+    for(let j=0;j<12;j++){const k=i*12+j;pos.set(points[j].toArray(),k*3);col.set(colors[j],k*3);
+      alpha[k]=visible?Math.pow(1-age/life,chip?.7:1.35)*(chip?.94:ember?.64:.95)*(chip||j===0||j===1||j===3?1:j<6?.26:0):0;}
   }
-  for(const k of ['position','aAlpha','aColor'])g.attributes[k].needsUpdate=true;
+  for(const key of ['position','aAlpha','aColor'])g.attributes[key].needsUpdate=true;
 }
 function selectActor(a){
   activeActor=a; modelRoot=a.root;modelScene=a.modelScene;boneMap=a.boneMap;chains=a.chains;mixer=a.mixer;actions=a.actions;clipsByName=a.clipsByName;
@@ -1105,6 +1169,8 @@ function updateMulti(time,angle){
     for(const u of spectralUniforms){u.uSpectralTime.value=local+.11*Math.sin(a.id*2.39996323);u.uSpiritLife.value=pose.life;u.uSpiritAlpha.value=spiritAlpha;}
   }
   selectActor(actors[0]);
+  const contact=actors[0].curveCache?.result?.contact;
+  if(contact&&sharedImpact){const hit=contact.clone();hit.y=-1.84;updateSharedImpact(time,hit);}
 }
 function castView(forward) {
   const towardCamera=new THREE.Vector3(0,0,1).applyQuaternion(camera.quaternion);
@@ -1136,7 +1202,7 @@ window.__MULTI_DIAGNOSTICS__=()=>{
 
 function setPass(value) {
   activePass=value;
-  if(MULTI){for(const a of actors){for(const u of a.uniforms)u.uEmissionPass.value=value;for(const r of a.ribbons)r.material.uniforms.uEmissionPass.value=value;a.particle.material.uniforms.uEmissionPass.value=value;for(const mat of [...a.rig.passMats,...a.fx.mats])mat.uniforms.uEmissionPass.value=value;}return;}
+  if(MULTI){for(const a of actors){for(const u of a.uniforms)u.uEmissionPass.value=value;for(const r of a.ribbons)r.material.uniforms.uEmissionPass.value=value;a.particle.material.uniforms.uEmissionPass.value=value;for(const mat of a.rig.passMats)mat.uniforms.uEmissionPass.value=value;}if(sharedImpact)for(const mat of sharedImpact.mats)mat.uniforms.uEmissionPass.value=value;return;}
   if(CAST_MODE && castRig.passMats) for(const mat of castRig.passMats) mat.uniforms.uEmissionPass.value=value;
   for (const uniforms of spectralUniforms) {
     if (uniforms.uEmissionPass) uniforms.uEmissionPass.value = value;
@@ -1352,10 +1418,11 @@ async function loadDragon() {
       const profile=[0,1,2,3,4,5][(lane+wave*2)%6];
       const a={id:i,profile,tier:i%3,start:.04+i*.026+((i*7)%5)*.008,heading:((i*7)%18)*20,mirror:i%2?1:-1,baseAngle:135,time:0,life:0};
       activeActor=a;boneMap=new Map();chains={};actions={};spectralUniforms=[];ribbonSystems=[];particleSystem=null;castRig={names:names.slice(),rest:new Map(),effects:[],last:null};
-      requiredChains=makeActor(cloneSkeleton(template));modelRoot.updateMatrixWorld(true);initCastRig();a.fx=contactFX();
+      requiredChains=makeActor(cloneSkeleton(template));modelRoot.updateMatrixWorld(true);initCastRig();
       Object.assign(a,{root:modelRoot,modelScene,boneMap,chains,mixer,actions,clipsByName,ribbons:ribbonSystems,particle:particleSystem,rig:castRig,uniforms:spectralUniforms,objects:scene.children.filter(o=>!before.has(o))});
       actors.push(a);
     }
+    sharedImpact=contactFX();
     selectActor(actors[0]);
   }else requiredChains=makeActor(gltf.scene);
 
