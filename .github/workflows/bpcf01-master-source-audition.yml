@@ -726,3 +726,56 @@ jobs:
           name: gcs01-cloth-review-${{ github.sha }}
           path: gcs-output/
           retention-days: 14
+
+  character-existing-body-hybrid:
+    if: ${{ contains(github.event.head_commit.message, 'ehb01 existing body hybrid') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Recover exact FBR01 and BPCF01 sources, no regeneration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p ehb-output "$RUNNER_TEMP/ehb"
+          cd "$RUNNER_TEMP/ehb"
+          for id in 17375653640 17411574030; do
+            curl -fsSL --retry 3 --max-time 180 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$id.zip"
+          done
+          echo '589d26859b4915ad9326cd8b426a0a25eef28696eca2c89fdd676f07983f0678  17375653640.zip' | sha256sum -c -
+          echo 'e15cc379dc2574e659982ec23d8d85008177eaab983340c14e3dfdf479e3ca82  17411574030.zip' | sha256sum -c -
+          unzip -tq 17375653640.zip
+          unzip -tq 17411574030.zip
+          unzip -p 17375653640.zip realistic/realistic_source.blend > body.blend
+          unzip -p 17411574030.zip original.glb > donor.glb
+      - name: Reuse verified Blender 4.5.3 reader
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ehb"
+          B=https://download.blender.org/release/Blender4.5
+          curl -fL --retry 3 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fL --retry 3 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/ehb/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
+      - name: Actual Blender static head and garment fitting
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          python3 -m py_compile "$D/bpcf01_ehb01.py"
+          blender -b -t 4 --python-exit-code 1 --python "$D/bpcf01_ehb01.py" -- "$RUNNER_TEMP/ehb/body.blend" "$RUNNER_TEMP/ehb/donor.glb" ehb-output 2>&1 | tee ehb-output/blender.log
+          python3 -c 'import json; r=json.load(open("ehb-output/receipt.json")); assert r["status"]=="RENDERED_PENDING_VISUAL" and len(r["renders"])==4 and not r["master_approved"]'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ehb01-hybrid-review-${{ github.sha }}
+          path: ehb-output/
+          retention-days: 14
+          if-no-files-found: warn
