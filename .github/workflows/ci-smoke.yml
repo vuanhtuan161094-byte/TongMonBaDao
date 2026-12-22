@@ -207,33 +207,34 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = 'refs/heads/integration/pve-p0-playable-ui-20261103'
-          git add -- source_art/pve/realm30_geometry/ godot/art/pve_direct_map/approved_realm30_geometry/
-          if git diff --cached --quiet; then echo 'Exact geometry already persisted'; exit 0; fi
+          # The successful geometry/capture evidence is immutable. Stage only
+          # data into a temporary index, never depend on a clean Godot worktree.
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Persist verified Realm30 geometry and finite arena mapping [skip ci]'
-          # Only this isolated runner: discard unstaged tracked import/capture
-          # side effects AFTER committing the allowlisted verified data.
-          # Never stage generated .import changes or other unrelated files.
-          git restore --worktree -- .
-          git diff --exit-code
-          # Concurrent work in unrelated areas is allowed. Rebase only the
-          # generated data commit, after exact ancestry and scoped-input checks.
-          # No force push, no overwrite, no rebasing user commits.
+          scope=(source_art/pve/realm30_geometry/ godot/art/pve_direct_map/approved_realm30_geometry/)
+          idx="$(mktemp)"
+          rm "$idx"
+          trap 'rm -f "$idx"' EXIT
+          GIT_INDEX_FILE="$idx" git read-tree "$GITHUB_SHA"
+          GIT_INDEX_FILE="$idx" git add -- "${scope[@]}"
+          tree="$(GIT_INDEX_FILE="$idx" git write-tree)"
+          base_tree="$(git rev-parse "$GITHUB_SHA^{tree}")"
+          if test "$tree" = "$base_tree"; then echo 'Exact geometry already persisted'; exit 0; fi
+          data_commit="$(printf '%s\n' 'Verified Realm30 geometry data' | git commit-tree "$tree" -p "$GITHUB_SHA")"
           git fetch --unshallow origin "$GITHUB_REF" || git fetch origin "$GITHUB_REF"
           for attempt in 1 2 3; do
             git fetch origin "$GITHUB_REF"
             tip="$(git rev-parse FETCH_HEAD)"
             git merge-base --is-ancestor "$GITHUB_SHA" "$tip"
-            git diff --exit-code "$GITHUB_SHA" "$tip" -- \
-              godot/art/pve_direct_map/approved_realm30/ godot/art/pve_direct_map/approved_realm30_geometry/ \
-              source_art/pve/realm30_geometry/ godot/src/presentation/p3/pve_approved_finite_geometry_v1.gd \
-              godot/src/presentation/p3/pve_approved_realm_art_v1.gd godot/src/presentation/p3/b3_care_combat_v5_presenter.gd \
-              godot/tests/presentation/pve_realm_landscape_batch_capture.gd godot/src/simulation/combat/ \
-              tools/art/original_world_factory/realm30_geometry_runtime_pins.json \
-              tools/art/original_world_factory/restore_realm30_geometry_pass.py
-            git rebase "$tip"
-            if git push origin "HEAD:$GITHUB_REF"; then exit 0; fi
+            # Only immutable data inputs, not unrelated wiki/import changes.
+            git diff --quiet "$GITHUB_SHA" "$tip" -- godot/art/pve_direct_map/approved_realm30/ godot/art/pve_direct_map/approved_realm30_pins.json tools/art/original_world_factory/realm30_geometry_runtime_pins.json
+            if git diff --quiet "$data_commit" "$tip" -- "${scope[@]}"; then echo 'Exact geometry already persisted by another commit'; exit 0; fi
+            git diff --quiet "$GITHUB_SHA" "$tip" -- "${scope[@]}"
+            GIT_INDEX_FILE="$idx" git read-tree "$tip"
+            git diff --binary --full-index "$GITHUB_SHA" "$data_commit" -- "${scope[@]}" | GIT_INDEX_FILE="$idx" git apply --cached
+            next_tree="$(GIT_INDEX_FILE="$idx" git write-tree)"
+            next_commit="$(printf '%s\n' 'Persist exact verified Realm30 geometry and finite arena mapping [skip ci]' | git commit-tree "$next_tree" -p "$tip")"
+            if git push origin "$next_commit:$GITHUB_REF"; then echo "REALM30_PERSISTED $next_commit"; exit 0; fi
           done
           exit 1
 

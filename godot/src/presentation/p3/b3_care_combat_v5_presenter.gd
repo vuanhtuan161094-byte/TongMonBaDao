@@ -78,15 +78,12 @@ func _uses_approved_finite() -> bool:
     return true
 
 func _approved_view() -> Transform2D:
-    return _approved_finite.view(stage_rect,_camera_center,clampf(spectator_zoom(),1.0,1.15) if _camera_manual_zoom else 1.0)
+    return _approved_finite.view(stage_rect,_camera_center,clampf(_camera_zoom,1.0,APPROVED_FINITE_GEOMETRY.CLOSE_ZOOM) if _camera_manual_zoom else APPROVED_FINITE_GEOMETRY.NORMAL_ZOOM)
 
 func _actor_draw_zoom() -> float:
-    # Never enlarge a sprite beyond the source-pixel envelope just because
-    # the viewport is smaller than the approved plate. No source resampling.
-    # Restore the normal native sprite size at the full 1280x720 plate.
-    # The previous 0.65 cap made fighters unreadable. Keep <=1.0 source
-    # scaling (within the existing conservative body-envelope budget).
-    return minf(1.0,_approved_view().x.x) if _uses_approved_finite() else spectator_zoom()
+    # Transform source sprites exactly once along with the approved map.
+    # Source pixel envelope is unchanged at every camera zoom.
+    return _approved_view().x.x if _uses_approved_finite() else spectator_zoom()
 
 func set_biome_region(route_id: String) -> void:
     if route_id==_biome_route_id:
@@ -227,6 +224,13 @@ func biome_draw_receipt() -> Dictionary:
         receipt["foreground_items"]=0
         receipt["source_geometry_sha256"]=_approved_finite.row.get("source_geometry_sha256","")
         receipt["actor_native_draw_scale"]=_actor_draw_zoom()
+        receipt["camera_mode"]="normal" if not _camera_manual_zoom else ("overview" if _camera_zoom<=1.001 else "manual")
+        receipt["approved_monster_species_missing"]=[]
+        for actor in battle.actors.values():
+            if str(actor.get("side",""))=="monster":
+                var species_id:=str(actor.get("species_id",""))
+                if not _monster_animation_atlas.has_species(species_id) and not receipt["approved_monster_species_missing"].has(species_id):
+                    receipt["approved_monster_species_missing"].append(species_id)
         var missing_species: Array[String]=[]
         for actor in battle.actors.values():
             if str(actor.get("side",""))!="monster":
@@ -884,6 +888,9 @@ func _update_spectator_camera(delta: float) -> void:
     # JXQY2 uses a stable readable default. Enemy spread must not shrink the
     # selected view or undo the player's zoom while the camera is free.
     if not _camera_manual_zoom:
+        if _uses_approved_finite():
+            _camera_zoom=APPROVED_FINITE_GEOMETRY.NORMAL_ZOOM
+            return
         var zoom_goal := clampf(1.5*spectator_zoom_multiplier,MIN_VIEW_ZOOM,MAX_VIEW_ZOOM) if jxqy2.active else float(goal["zoom"])
         _camera_zoom = lerpf(_camera_zoom,zoom_goal,blend)
 
@@ -915,7 +922,7 @@ func reset_spectator_camera() -> void:
     clear_camera_follow()
     var goal: Dictionary = spectator_camera_goal()
     _camera_center = goal["center"]
-    _camera_zoom = clampf(float(goal["zoom"]),MIN_VIEW_ZOOM,MAX_VIEW_ZOOM)
+    _camera_zoom = APPROVED_FINITE_GEOMETRY.NORMAL_ZOOM if _uses_approved_finite() else clampf(float(goal["zoom"]),MIN_VIEW_ZOOM,MAX_VIEW_ZOOM)
     # Keep the reset view steady while the encounter continues moving.
     _camera_manual_zoom = true
     queue_redraw()
@@ -929,6 +936,8 @@ func pan_camera_pixels(screen_delta: Vector2) -> void:
     if stage_rect.size.x <= 0.0 or stage_rect.size.y <= 0.0:
         return
     clear_camera_follow()
+    if _uses_approved_finite() and not _camera_manual_zoom:
+        _camera_zoom=APPROVED_FINITE_GEOMETRY.NORMAL_ZOOM
     _camera_manual_zoom = true
     var zoom := maxf(spectator_zoom(),0.01)
     if jxqy2.active:
@@ -1567,7 +1576,7 @@ func _draw() -> void:
                 "sword_cast","jx_wudang_158_impact","jx_wudu_63_impact"
             ] else 0.66
             var effect_drawn := _effect_atlas.draw_effect(self,source_kind,source_fx_screen_position(cue),
-                _frame_clock-float(cue["started"]),ratio)
+                _frame_clock-float(cue["started"]),ratio*(_actor_draw_zoom() if _uses_approved_finite() else 1.0))
             if effect_drawn and _biome_route_id == "hunt_r02":
                 _r02_fx_draws[source_kind] = int(_r02_fx_draws.get(source_kind,0))+1
     var ui_overlays: Array[Dictionary] = []

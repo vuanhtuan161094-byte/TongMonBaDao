@@ -88,16 +88,19 @@ func inverse(pixel: Vector2) -> Vector2:
         q=q.clamp(Vector2(-40,-40),Vector2(76,60))
     return q.clamp(Vector2.ZERO,GRID)
 
+const NORMAL_ZOOM := 1.50
+const CLOSE_ZOOM := 2.10
+
 func view(stage: Rect2, center: Vector2, zoom: float) -> Transform2D:
-    # Default is the complete owner-approved camera plate, not a magnified
-    # crop of the tiny certified arena. Letterbox rather than distort.
+    # The overview remains the exact approved plate. Normal play frames
+    # the existing encounter, with the same transform for every world item.
     var fit:=minf(stage.size.x/1280.0,stage.size.y/720.0)
-    var s:=maxf(0.01,fit*clampf(zoom,1.0,1.15))
+    var factor:=clampf(zoom,1.0,CLOSE_ZOOM)
+    var s:=maxf(0.01,fit*factor)
     var pixels:=Vector2(1280,720)*s
     var origin:=stage.get_center()-pixels*0.5
-    if zoom>1.001:
-        var offset: Vector2=(project(GRID*0.5)-project(center))*s
-        origin+=offset
+    if factor>1.001:
+        origin=stage.get_center()-project(center)*s
         for axis in range(2):
             if pixels[axis]>stage.size[axis]:
                 origin[axis]=clampf(origin[axis],stage.end[axis]-pixels[axis],stage.position[axis])

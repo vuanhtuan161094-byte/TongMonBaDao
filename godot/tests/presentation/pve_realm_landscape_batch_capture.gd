@@ -360,8 +360,8 @@ func _run() -> void:
             await process_frame
             await RenderingServer.frame_post_draw
         var actual:=presenter.biome_draw_receipt()
-        if approved_only and float(actual.get("visible_source_fraction",0.0))<0.99:
-            push_error("REALM30_APPROVED_SCENERY_CROPPED "+route+" "+str(actual.get("visible_source_fraction",0.0)))
+        if approved_only and (str(actual.get("camera_mode",""))!="normal" or absf(float(actual.get("actor_native_draw_scale",0.0))-1.50)>0.01 or absf(float(actual.get("visible_source_fraction",0.0))-1.0/2.25)>0.01):
+            push_error("REALM30_NORMAL_CAMERA_FAIL "+route+" "+str(actual.get("visible_source_fraction",0.0)))
             quit(1)
             return
         if realm30_runtime:
@@ -387,6 +387,24 @@ func _run() -> void:
             push_error("Finite encounter renderer gate failed "+route)
             quit(1)
             return
+        if approved_only and realm==2:
+            # One actual overview and close frame, using existing fixture.
+            # Validate modes without modifying the authority.
+            for mode in [{"zoom":1.0,"name":"overview"},{"zoom":2.10,"name":"close"}]:
+                presenter.set_spectator_zoom(float(mode["zoom"]))
+                presenter.queue_redraw()
+                await process_frame
+                await RenderingServer.frame_post_draw
+                var probe_receipt:=presenter.biome_draw_receipt()
+                if absf(float(probe_receipt.get("actor_native_draw_scale",0.0))-float(mode["zoom"]))>0.01:
+                    push_error("REALM30_CAMERA_MODE_FAIL "+str(mode))
+                    quit(1)
+                    return
+                var shot:=viewport.get_texture().get_image()
+                if shot==null or shot.save_png(out.path_join("R02_"+str(mode["name"])+".png"))!=OK:
+                    quit(1)
+                    return
+            presenter.reset_spectator_camera()
         var clip: Dictionary={}
         if golden_only and not approved_only:
             # Isolated real encounter. Advance through the existing session
