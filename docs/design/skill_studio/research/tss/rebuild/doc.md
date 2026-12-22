@@ -40,3 +40,56 @@
 |[P26 Tuyệt Mầm](../review/doc.md#p26)|K29 · Health-sensitive damage|Thu cổ sau ba kỳ thêm 3% HP đã mất của đích, trần 160% công.|
 |[P28 Bách Thảo](../review/doc.md#p28)|K96 · Công kích thực phát động hồi máu|Tẩy hai người trong 5s hồi chủ 6% HP tối đa.|
 |[P30 Dư Dược](../review/doc.md#p30)|K16 · Shield resource conversion|Liều F29 ngăn trên 130% công tạo khiên 130% công trong 2s.|
+
+## DT01 — school transfer / creative diagnosis (2026-12-22 ICT)
+
+OWNER_AUTHORIZED_CONCEPT_RESEARCH_DESIGN. Source recovery pin 3e1a05d7, write base cf7f537f463c9d581cfdd7990dc59f6548f8a9e5. Read [29 TSS cards](../review/doc.md), TSS10 above, [13 TSS11 passives](../mastery/doc.md), [R19](../../SKILL_KNOWLEDGE_MASTER_INDEX_R19.md), [legacy inventory](../../../BRANCHES.jsonl), post-reset decisions and shared workflow. 183 source IDs / 35 legacy families (3×11+2) versus 29 TSS cards (1E+15F+13P); old branch labels conflict; no mapping/migration or approved post-reset poison mechanic inferred. R19 locators inherited, no fresh external retrieval/native consumer evidence.
+
+### SK01–02 first-pass diagnosis (not full 18-field review)
+
+|Card|Triage|Concrete issue / counterexample|
+|---|---|---|
+|E Thám Độc Châm|REFINE|Repeated E must have direct value, not reset live poison schedule; short pack vs Boss.|
+|F01 Ký Cổ|REFINE|Maturity needs meaningful behavior, not four delayed ticks with new name.|
+|F03 Tị Phong|REBUILD|Routine retreat conflicts with stationary auto; actual access/survival only, no forced dodge micro.|
+|F05 Tịnh Thân|REFINE|Self-cleanse has no legal payoff without hostile poison; situational niche.|
+|F06 Rút Mẫu|REFINE|Cash-out vs E plus natural ticks on durable Boss; useful early kill, no double payout.|
+|F07 Dưỡng Cổ|REFINE|Nurture should change mature behavior, not generic additional damage.|
+|F08 Dẫn Dược|KEEP candidate|Distinct piercing/mark; ensure not compulsory F11 combo.|
+|F10 Vạn Cổ Phệ Giới|REBUILD|Multi-host harvest needs coherent standalone Boss outcome without adds.|
+|F11 Phúc Độc|REFINE|Mark spend must differ from F01 and have legitimate producer.|
+|F13 Huyền Y|REFINE|Rescue distinct from F05; actual legal cleanse only.|
+|F15 Chiết Dịch|REBUILD|Cleanse-dependent stock can starve F29 in ordinary PvE.|
+|F19 Chướng Khí|REFINE|Ground field distinct from attached poison; actual footprint, stationary Boss.|
+|F20 Vạn Độc Xuyên Tâm|REFINE|Single-host terminal distinct from F06/F10; finite stock and opportunity cost.|
+|F21 Đoạt Hương|REFINE|Antiheal/shield niche only if actual enemy uses those channels.|
+|F27 Đổi Kén|REBUILD|Two-host requirement useless on no-add Boss; justify niche or redesign.|
+|F29 Vạn Linh Giải Ách|REBUILD|Ultimate stock starvation, distinct from F13, no phantom cleanse.|
+|P02 Đọc Mạch|RECONCILE|TSS next-E reserve vs TSS11 max-HP poison on E; choose one.|
+|P04 Ủ Men|REFINE|Actual maturity payoff, not inevitable tick multiplier alone.|
+|P07 Thanh Lộ|RECONCILE|TSS movement vs TSS11 self-heal; stationary post-cleanse benefit.|
+|P09 Di Chủ|KEEP candidate|One-hop death transfer; pack vs no-add Boss, same remaining stock.|
+|P12 Bảo Dược|RECONCILE|TSS lost-target mark retention vs TSS11 antiheal, overlaps F21.|
+|P14 Tiên Giải|REFINE|Actual prevented harm; avoid prediction/micro and overlap P16/P30.|
+|P16 Hộ Dược|RECONCILE|TSS second-dose shield vs TSS11 two-dose poison reduction.|
+|P18 Tiết Châm|REFINE|Two-host piercing niche, not mandatory on Boss.|
+|P22 Lưu Hương|RECONCILE|TSS exit-range bonus vs TSS11 in-cloud accuracy penalty; no forced enemy movement.|
+|P24 Ngưng Tán|REFINE|F13 preparation reduction must avert a real tick; no free active.|
+|P26 Tuyệt Mầm|RECONCILE|TSS automatic harvest vs TSS11 bonus on harvest; no theft of F10/F20 rights.|
+|P28 Bách Thảo|REFINE|Two distinct cleanses rare; actual post-trigger survival, no repeated target credit.|
+|P30 Dư Dược|REFINE|Real prevented poison from F29, distinct from P14/P16.|
+
+29 addressed at triage only: 5 REBUILD, 6 RECONCILE, 2 KEEP candidates, 16 REFINE. No 522 completed records or creative lock.
+
+### SK03 initial school identity — PROPOSED
+Recommend **Sinh Độc → Dưỡng Cổ → Hóa Độc**: temporal pressure, earned living colony maturity and finite conversion, useful on stationary living Boss. Three complementary provisional play patterns: sustained poison, mature colony/harvest, protective medicine. Not revived legacy branches, no new equip rights.
+- E real needle contact plus bounded owned sample; direct E always useful. Reapplication cannot silently reset schedule.
+- F01 living curse/colony germination→maturity→terminal; useful without F07/F10. F07 may nurture eligible stock once with meaningful choice; no unlimited poison.
+- F06 sample cash-out, F10 mature colony signature (coherent focused single-host outcome, multi-host if eligible), F20 committed single-host terminal. Not mandatory chain; same owner/target generation/state remainder paid once. Separate damage, remaining budget, future hypothetical amplification and visuals.
+- Medicine F05/F13/F15/F29 and related P: compare actual poison encounter vs no poison. Candidate general PvE protective/preparation benefit with lawful finite source OR intentionally situational support build; no fictitious cleanse, no automatic offensive-to-medicine conversion.
+- Distinct geometry E first-body needle, F08 piercing line, F19 ground area, F01 attached host, F10 terminal. F03 movement only actual legal need. Old ranges/CD/coefficients references only; exact five spatial fields per card OPEN.
+- Art: jade/gold medicinal light, violet-black living toxin, visible meridians/germination, gu vessels, needle and creeping mist, clear contact/telegraph. Not green Sword reskin. N/T/S and main/secondary/rare/extreme independent; justified N/A allowed.
+
+Decisive cases to execute in existing concept models: stationary Boss no adds/cleanse same-kit E vs E+F01 vs harvest with actual paid damage/time; early-death pack transfer vs lost remainder; actual cleanse before maturity; repeated same-owner E vs independent other owner; no poison support eligibility vs actual hostile poison. Six owners at integration or material ownership risk, not each family. No model executed in DT01.
+
+Next: SK03–04 deep core E/F01/F06/F07/F10/F20 plus conflicting P rights; then rest individually, 12 sections/18 checks and inspectable moving concept per family before grouped SK07. No final skill count, mechanics, numeric approval, native/Save/gameplay/CI/VFX/main or other school authorization.
