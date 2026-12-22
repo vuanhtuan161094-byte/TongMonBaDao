@@ -82,6 +82,7 @@ try {
     await page.evaluate(()=>{document.documentElement.style.background='transparent';document.body.style.background='transparent';});
     const timeline=[];
     const castFps=24, count=multi?108:116;
+    const reviewFps=multi?48:castFps, steps=multi?count*2:count, motionSamples=[];
     const contactLayout=multi?await page.evaluate(()=>window.__MULTI_CONTACT_LAYOUT__(135)):null;
     if(multi){const target=contactLayout[0].contact;const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));if(contactLayout.length!==18||new Set(contactLayout.map(x=>x.profile)).size!==6||new Set(contactLayout.map(x=>JSON.stringify(x.path))).size!==18||contactLayout.some(x=>dist(x.contact,target)>1e-6||dist(x.solvedHead,target)>.02))throw Error('Shared target / distinct curve contract failed');}
     let spatial=null;
@@ -92,21 +93,48 @@ try {
       await fs.writeFile(path.join(out,'spatial-layout.json'),JSON.stringify({spatial,contactLayout},null,2));
       if(maxGap>45||spatial.arrivalViews.length<4||spatial.tiers.length!==3||spatial.spawnWindowSec>.60)throw Error('360-degree spatial contract failed: '+JSON.stringify(spatial));
     }
-    for(let i=0;i<count;i++){
-      const t=i/castFps, stem=String(i).padStart(4,'0')+'.png';
+    for(let i=0;i<steps;i++){
+      const t=i/reviewFps, exportFrame=multi?i/2:i;
       await page.evaluate(t=>window.__renderAt(t,135,1280,720,'rgba'),t);
-      await page.screenshot({path:path.join(raw,stem),omitBackground:true,animations:'disabled'});
-      if(i%2===0) {
-        await page.evaluate(()=>window.__DRAGON_OUTPUT_PASS__('emission'));
-        await page.screenshot({path:path.join(em,String(i/2).padStart(4,'0')+'.png'),omitBackground:true,animations:'disabled'});
+      if(!multi||i%2===0){
+        const stem=String(exportFrame).padStart(4,'0')+'.png';
+        await page.screenshot({path:path.join(raw,stem),omitBackground:true,animations:'disabled'});
+        if(exportFrame%2===0){
+          await page.evaluate(()=>window.__DRAGON_OUTPUT_PASS__('emission'));
+          await page.screenshot({path:path.join(em,String(exportFrame/2).padStart(4,'0')+'.png'),omitBackground:true,animations:'disabled'});
+        }
+        if(exportFrame%6===0)timeline.push(await page.evaluate(m=>m?{...window.__MULTI_DIAGNOSTICS__(),bounds:window.__DRAGON_BOUNDS__()}:window.__SKILL_CAST_DIAGNOSTICS__(),multi));
       }
-      if(i%6===0)timeline.push(await page.evaluate(m=>m?{...window.__MULTI_DIAGNOSTICS__(),bounds:window.__DRAGON_BOUNDS__()}:window.__SKILL_CAST_DIAGNOSTICS__(),multi));
       if(multi){
-        // Direct scene-stage output from the cached same-frame optical targets.
-        // No old video, no screen-space dragon cloning, no separate creature render.
+        motionSamples.push({t,actors:await page.evaluate(()=>window.__MOTION_SAMPLE__())});
         await page.evaluate(()=>window.__DRAGON_OUTPUT_PASS__('stage'));
-        await page.screenshot({path:path.join(movie,stem),omitBackground:false,animations:'disabled'});
+        await page.screenshot({path:path.join(movie,String(i).padStart(4,'0')+'.png'),omitBackground:false,animations:'disabled'});
       }
+    }
+    let motion=null;
+    if(multi){
+      const prior=new Map(),angles=[],velocities=[],accels=[];let reversals=0,maxError=0;
+      for(const frame of motionSamples)for(const a of frame.actors){
+        maxError=Math.max(maxError,a.error);
+        const old=prior.get(a.id),dt=old?frame.t-old.t:0;
+        if(old&&dt>0&&dt<.025){
+          const speed=Math.hypot(...a.head.map((x,i)=>x-old.a.head[i]))/dt;
+          if(a.life>.35&&old.a.life>.35){
+            velocities.push(speed);
+            if(old.speed!=null)accels.push(Math.abs(speed-old.speed)/dt);
+            if(a.distance<old.a.distance-1e-5)reversals++;
+            for(let j=0;j<a.rotations.length;j++){
+              const dot=Math.abs(a.rotations[j].reduce((sum,x,k)=>sum+x*old.a.rotations[j][k],0));
+              angles.push(2*Math.acos(Math.min(1,dot))*180/Math.PI);
+            }
+          }
+          prior.set(a.id,{a,t:frame.t,speed});
+        }else prior.set(a.id,{a,t:frame.t});
+      }
+      const p95=xs=>xs.length?xs.slice().sort((a,b)=>a-b)[Math.floor((xs.length-1)*.95)]:null;
+      motion={reviewFps,renderedFrames:steps,arcReversals:reversals,maxSegmentError:maxError,headSpeedP95:p95(velocities),headAccelerationP95:p95(accels),boneRotationStepDegP95:p95(angles),boneRotationStepDegMax:angles.reduce((a,b)=>Math.max(a,b),0),status:'diagnostics only; actual motion visual review required'};
+      await fs.writeFile(path.join(out,'motion-diagnostics.json'),JSON.stringify(motion,null,2)+'\n');
+      if(reversals||maxError>.002||!angles.length||angles.some(x=>!Number.isFinite(x)))throw Error('Motion continuity diagnostics failed');
     }
     if(multi){
       const peak=timeline.reduce((a,b)=>b.heads.filter(h=>h.life>.5).length>a.heads.filter(h=>h.life>.5).length?b:a,timeline[0]);
@@ -126,9 +154,9 @@ try {
     }
     // Review movie is a composite of the freshly rendered skill RGBA on a neutral
     // game-scale plate. No old movie, no reference pixels and no fake creature trails.
-    if(multi)execFileSync('ffmpeg',['-y','-v','error','-framerate','24','-i',path.join(movie,'%04d.png'),'-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
+    if(multi)execFileSync('ffmpeg',['-y','-v','error','-framerate',String(reviewFps),'-i',path.join(movie,'%04d.png'),'-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
     else execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','color=c=0x26352f:s=1280x720:r=24:d='+((count/castFps).toFixed(4)),'-framerate','24','-i',path.join(raw,'%04d.png'),'-filter_complex','[0:v][1:v]overlay=shortest=1,format=yuv420p','-c:v','libx264','-preset','fast','-crf','18','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
-    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R8.4 anatomy-weighted optical focus / overlap-aware HDR / R8.2 paths':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,optics:multi?{anatomicalMask:info.opticalMask,emissionBuffer:'RGBA16F',bloomScales:[2,4,8,16],reviewStage:'separate 3D stone lookdev stage, moving point lights, direct WebGL output; no approved Godot map or native occlusion acceptance',alphaExports:'isolated RGBA and resolved emission, stage excluded'}:null,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
+    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R9 continuous arc clock / transported bone frames / optical cadence / 48fps native review':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,motion,optics:multi?{anatomicalMask:info.opticalMask,emissionBuffer:'RGBA16F',bloomScales:[2,4,8,16],reviewStage:'separate 3D stone lookdev stage, moving point lights, direct WebGL output; no approved Godot map or native occlusion acceptance',alphaExports:'isolated RGBA and resolved emission, stage excluded'}:null,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
     if(consoleErrors.length||pageErrors.length||timeline.some(x=>!x||(multi?x.heads.some(h=>h.maxSegmentError>.002):x.maxSegmentError>.002)))throw Error('Skill cast diagnostics failed');
     await fs.writeFile(path.join(out,'skill-cast-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
     await fs.rm(movie,{recursive:true,force:true});

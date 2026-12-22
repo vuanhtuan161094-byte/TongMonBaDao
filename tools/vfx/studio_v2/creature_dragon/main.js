@@ -155,7 +155,7 @@ function updateOpticalStage(time){
   if(contact){
     stageImpact.position.copy(contact);stageImpact.position.y=-.65;
     let energy=0;
-    for(const b of actors){const age=(time-b.start)*4.8/MULTI_ACTOR_SECONDS-2.20;if(age>=0)energy+=Math.exp(-age*4.4);}
+    for(const b of actors){const age=(time-b.start)*4.8/MULTI_ACTOR_SECONDS-2.20;if(age>=0)energy+=Math.exp(-age*4.4)*smoothstep(0,.12,age);}
     stageImpact.intensity=Math.min(180,energy*20);
     const origin=a.curveCache.result.at(0,0,.7);stageCharge.position.copy(origin);
     stageCharge.intensity=45*smoothstep(0,.22,time)*(1-smoothstep(.9,1.6,time));
@@ -224,7 +224,7 @@ const postMaterial = new THREE.ShaderMaterial({
           // Keep the hot anatomical edge, but attenuate diffuse halo where
           // many translucent bodies overlap. Preserve the mid/wide HDR pyramid.
           float crowd=smoothstep(.42,.91,base.a);
-          vec3 radiance=base.rgb*.97+hot.rgb*.29+bloom*.08+mid.rgb*mix(.22,.12,crowd)+wide.rgb*mix(.22,.08,crowd);
+          vec3 radiance=base.rgb*1.00+hot.rgb*.27+bloom*.07+mid.rgb*mix(.23,.10,crowd)+wide.rgb*mix(.22,.07,crowd);
           alpha=clamp(max(base.a,max(hot.a*.66,bloomAlpha*.13))+mid.a*.07+wide.a*.055,0.,.95);
           color=radiance/max(alpha,.001);
           float peak=max(color.r,max(color.g,color.b));
@@ -355,20 +355,20 @@ function makeSpectralMaterial(source) {
         'float hairline = pow(0.5+0.5*sin(p.z*4.2-p.x*24.0+p.y*21.0-uSpectralTime*6.5+warp*2.1), 32.0);',
         'float breakup = 0.5+0.5*sin(p.z*3.2+p.x*4.1+p.y*5.2+sin(p.z*9.0)*0.8);',
         'float dissolve = smoothstep(0.0,0.28,uSpiritLife-breakup*0.72);',
-        'float life = uSpiritLife*dissolve;',
+        MULTI?'float life = uSpiritLife*mix(1.,dissolve,1.-smoothstep(.12,.82,uSpiritLife));':'float life = uSpiritLife*dissolve;',
         'float textureDetail = clamp(dot(diffuseColor.rgb, vec3(0.2126,0.7152,0.0722)),0.0,1.0);',
         'float spiritCoverage = clamp((uSpiritAlpha*(0.42+0.58*textureDetail) + rim*0.45 + threads*0.16 + fine*0.095 + hairline*0.065)*life*diffuseColor.a,0.0,0.65);',
         'vec3 gold = vec3(1.0,0.62,0.19);',
         'vec3 pearl = vec3(1.0,0.89,0.57);',
         'vec3 spiritLight = gold*(0.025+rim*1.40+threads*1.30) + pearl*(fine*1.60+rim*rim*0.90+hairline*1.15);',
         ...(MULTI ? [
-          'float energyCloud = smoothstep(.16,.84,.50+.25*sin(p.z*2.6+p.x*2.7-uSpectralTime*3.2+warp)+.19*sin(p.y*3.4-p.z*1.7+uSpectralTime*2.1));',
-          'float flame = smoothstep(.20,.85,.5+.29*sin(p.z*5.8-p.y*2.2-uSpectralTime*5.2+sin(p.x*4.0+phase)*1.25)+.16*sin(p.x*7.0+p.y*4.0+phase));',
+          'float energyCloud = smoothstep(.16,.84,.50+.25*sin(p.z*2.6+p.x*2.7-uSpectralTime*2.55+warp)+.19*sin(p.y*3.4-p.z*1.7+uSpectralTime*2.1));',
+          'float flame = smoothstep(.20,.85,.5+.29*sin(p.z*5.8-p.y*2.2-uSpectralTime*3.75+sin(p.x*4.0+phase)*1.25)+.16*sin(p.x*7.0+p.y*4.0+phase));',
           'float energyVeil = (.18+.82*energyCloud)*(0.65+0.35*textureDetail);',
           'float softRim=pow(1.-face,2.1);',
           'float focus=smoothstep(.08,.83,vOpticalFocus);',
           'float aperture=smoothstep(.22,.72,energyCloud)*(.65+.35*flame);',
-          'spiritCoverage=clamp((uSpiritAlpha*(.22+.46*textureDetail)+softRim*.12+energyVeil*.115+flame*.065+threads*.025+fine*.012+focus*(.15+.15*rim))*life*diffuseColor.a,0.,.57);',
+          'spiritCoverage=clamp((uSpiritAlpha*(.22+.46*textureDetail)+softRim*.10+energyVeil*.13+flame*.055+threads*.025+fine*.012+focus*(.15+.15*rim))*life*diffuseColor.a,0.,.57);',
           'vec3 amber=vec3(1.,.26,.025)*(energyVeil*.57+flame*.46);',
           'vec3 warm=vec3(1.,.57,.12)*(softRim*.69+aperture*.43);',
           'vec3 crown=vec3(1.,.90,.57)*(rim*(.38+focus*1.16)+fine*(.10+focus*.42)+threads*.10+focus*(.32+.48*textureDetail));',
@@ -475,7 +475,9 @@ function updateRibbon(system, time, envelope) {
 
   const positions = system.geometry.attributes.position.array;
   const alphas = system.geometry.attributes.aAlpha.array;
-  const dorsalReference = new THREE.Vector3(0, 1, 0).applyQuaternion(modelRoot.quaternion).normalize();
+  const dorsalReference = new THREE.Vector3(0, 1, 0).applyQuaternion(MULTI?bones[0].getWorldQuaternion(new THREE.Quaternion()):modelRoot.quaternion).normalize();
+  const ribbonSideAt=MULTI?transportedSides(curve,dorsalReference,64):null;
+  const ribbonLength=MULTI?curve.getLength():0;
 
   for (let i = 0; i <= system.segments; i++) {
     const u = i / system.segments;
@@ -483,7 +485,7 @@ function updateRibbon(system, time, envelope) {
     const tangent = curve.getTangentAt(u).normalize();
 
     // Build a transported dorsal frame from the animated actor, not the camera.
-    let dorsal = dorsalReference.clone().addScaledVector(tangent, -dorsalReference.dot(tangent));
+    let dorsal = MULTI?ribbonSideAt(u*ribbonLength):dorsalReference.clone().addScaledVector(tangent, -dorsalReference.dot(tangent));
     if (dorsal.lengthSq() < 0.0001) {
       dorsal = camera.up.clone().addScaledVector(tangent, -camera.up.dot(tangent));
     }
@@ -604,7 +606,7 @@ function updateParticles(time, direction, envelope) {
     p.y += lift + Math.sin(seed * 17.0 + time * 3.0) * 0.055;
     const k = i * 3;
     positions[k] = p.x; positions[k + 1] = p.y; positions[k + 2] = p.z;
-    alphas[i] = Math.pow(1 - age, 1.38) * envelope * 0.72;
+    alphas[i] = Math.pow(1 - age, 1.38) * envelope * 0.72 * (MULTI?smoothstep(0,.10,age):1);
   }
   particleSystem.geometry.attributes.position.needsUpdate = true;
   particleSystem.geometry.attributes.aAlpha.needsUpdate = true;
@@ -666,7 +668,13 @@ function updateAnimation(time) {
       else if (name === 'Attack') localTime = Math.max(0, time - 2.98);
       else if (name === 'Roar') localTime = time < 1.5 ? Math.max(0, time - 0.35) : Math.max(0, time - 4.65);
     }
-    action.time = duration > 0 ? localTime % duration : 0;
+    if(MULTI&&currentClip==='cinematic'){
+      // A continuous source-time clock: never wrap non-looping roar/attack.
+      if(name==='Fly')localTime=Math.max(0,time-1.12);
+      if(name==='Roar')localTime=Math.max(0,time-.30);
+      if(name==='Attack')localTime=Math.max(0,time-2.92);
+      action.time=duration>0?Math.min(duration-.00001,Math.max(0,localTime)):0;
+    }else action.time = duration > 0 ? localTime % duration : 0;
     action.setEffectiveWeight(weights[name] || 0);
     action.enabled = true;
   }
@@ -805,8 +813,58 @@ function castFrame(forward,sideRef) {
   const up=f.clone().cross(side).normalize();
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(side,up,f));
 }
+
+// R9: one monotone arc-length clock with continuous nonzero interior velocity.
+// PCHIP harmonic slopes preserve the authored distances/contact without overshoot.
+function motionClock(times,values){
+  const slopes=times.slice(1).map((x,i)=>(values[i+1]-values[i])/(x-times[i]));
+  if(slopes.some(x=>!(x>0)))throw Error('Non-monotone cast arc clock');
+  const v=[0];
+  for(let i=1;i<times.length-1;i++){
+    const h0=times[i]-times[i-1],h1=times[i+1]-times[i];
+    const w0=2*h1+h0,w1=h1+2*h0;
+    v.push((w0+w1)/(w0/slopes[i-1]+w1/slopes[i]));
+  }
+  v.push(0);
+  return t=>{
+    if(t<=times[0])return values[0];if(t>=times.at(-1))return values.at(-1);
+    const i=times.findIndex(x=>x>t)-1,h=times[i+1]-times[i],u=(t-times[i])/h,u2=u*u,u3=u2*u;
+    return (2*u3-3*u2+1)*values[i]+(u3-2*u2+u)*h*v[i]+(-2*u3+3*u2)*values[i+1]+(u3-u2)*h*v[i+1];
+  };
+}
+// Parallel-transport frame along the actual static 3D arc. No fixed-side
+// singularity when a dragon turns vertical or crosses its reference axis.
+function transportedSides(curve,reference,n=640){
+  const sides=[],len=curve.getLength();
+  let prev=curve.getTangentAt(0).normalize();
+  let side=reference.clone().addScaledVector(prev,-reference.dot(prev));
+  if(side.lengthSq()<1e-6)side=new THREE.Vector3(0,1,0).cross(prev);
+  side.normalize();sides.push(side.clone());
+  const q=new THREE.Quaternion();
+  for(let i=1;i<=n;i++){
+    const tangent=curve.getTangentAt(i/n).normalize();
+    side.applyQuaternion(q.setFromUnitVectors(prev,tangent));
+    side.addScaledVector(tangent,-side.dot(tangent)).normalize();
+    sides.push(side.clone());prev=tangent;
+  }
+  return distance=>{const x=sat(distance/len)*n,i=Math.min(n-1,Math.floor(x));return sides[i].clone().lerp(sides[i+1],x-i).normalize();};
+}
+function nearestChordBehind(pAt,headDistance,point,length){
+  // Arc length is at least chord length. Search backward for the FIRST crossing
+  // rather than binary searching a wide potentially non-monotone loop interval.
+  let hi=Math.max(0,headDistance-length),lo=hi;
+  const step=length/10;
+  while(lo>0&&pAt(lo).distanceTo(point)<length) {
+    hi=lo;lo=Math.max(0,lo-step);
+  }
+  if(pAt(lo).distanceTo(point)<length-1e-4)throw Error('Cast prehistory too short');
+  if(pAt(hi).distanceTo(point)>=length)hi=headDistance;
+  for(let k=0;k<19;k++){const mid=(lo+hi)*.5;if(pAt(mid).distanceTo(point)>length)lo=mid;else hi=mid;}
+  return (lo+hi)*.5;
+}
+
 function applySkillCast(time,angle) {
-  const {curve,d,l,at,contact,hitDistance,startDistance}=castCurve(angle),len=curve.getLength();
+  const pathData=castCurve(angle),{curve,d,l,at,contact,hitDistance,startDistance}=pathData,len=curve.getLength();
   const pAt=s=>curve.getPointAt(sat(s/len));
   // A fast release after the gathering/arch; authored visual timing, no game damage events.
   const start=MULTI?Math.max(castRig.total+2.4,startDistance):castRig.total+0.65;
@@ -819,15 +877,20 @@ function applySkillCast(time,angle) {
     const gather=[.58,.42,.76,.46,.65,.55][activeActor.profile];
     const approach=Math.max(start+.7,hitDistance-[3.2,3.8,2.8,3.5,3.0,3.4][activeActor.profile]);
     if(approach>=hitDistance||start+1>=hitDistance)throw Error('Spatial approach has insufficient travel length');
-    headDistance=time<gather?THREE.MathUtils.lerp(start,start+1,smoothstep(0,gather,time)):
-      time<release?THREE.MathUtils.lerp(start+1,approach,smoothstep(gather,release,time)):
-      time<2.20?THREE.MathUtils.lerp(approach,hitDistance,smoothstep(release,2.20,time)):
-      THREE.MathUtils.lerp(hitDistance,Math.min(len*.998,hitDistance+1.45),smoothstep(2.20,3.25,time));
+    if(!pathData.clock){
+      const mid=Math.max(start+1.08,approach);
+      if(mid>=hitDistance)throw Error('R9 insufficient monotone approach distance');
+      pathData.clock=motionClock([0,gather,release,2.20,3.25],[start,start+1,mid,hitDistance,Math.min(len*.998,hitDistance+1.45)]);
+      pathData.sideAt=transportedSides(curve,l);
+    }
+    headDistance=pathData.clock(time);
   }
   const names=castRig.names,P=[pAt(headDistance)],dist=[headDistance];
   // Solve actual world chord lengths along the arc (not approximate spline parameter offsets).
   for(let i=1;i<names.length;i++){
-    const length=castRig.lengths[i-1];let hi=dist[i-1],lo=Math.max(0,hi-length*2.7);
+    const length=castRig.lengths[i-1];
+    if(MULTI){const distance=nearestChordBehind(pAt,dist[i-1],P[i-1],length);dist.push(distance);P.push(pAt(distance));continue;}
+    let hi=dist[i-1],lo=Math.max(0,hi-length*2.7);
     while(lo>0&&pAt(lo).distanceTo(P[i-1])<length)lo=Math.max(0,lo-length);
     if(pAt(lo).distanceTo(P[i-1])<length-1e-4)throw Error('Cast prehistory too short for '+names[i]);
     for(let k=0;k<19;k++){const mid=(lo+hi)*.5;if(pAt(mid).distanceTo(P[i-1])>length)lo=mid;else hi=mid;}
@@ -851,7 +914,8 @@ function applySkillCast(time,angle) {
     let restForward=new THREE.Vector3(0,0,1);
     if(i>0&&i<=iH)restForward=castRig.rest.get(names[i-1]).position.clone().normalize();
     else if(i>=iH&&i<names.length-1)restForward=castRig.rest.get(names[i+1]).position.clone().negate().normalize();
-    const targetQ=castFrame(f,l).multiply(castFrame(restForward,new THREE.Vector3(1,0,0)).invert());
+    const side=MULTI?pathData.sideAt(dist[i]):l;
+    const targetQ=castFrame(f,side).multiply(castFrame(restForward,new THREE.Vector3(1,0,0)).invert());
     b.position.copy(b.parent.worldToLocal(P[i].clone()));
     b.quaternion.copy(q.invert().multiply(targetQ));b.updateMatrixWorld(true);
   }
@@ -862,7 +926,7 @@ function applySkillCast(time,angle) {
   const sg=castRig.stream.geom, pos=sg.attributes.position.array, al=sg.attributes.aAlpha.array;
   for(let j=0;j<CAST_STRANDS;j++)for(let i=0;i<CAST_STEPS;i++){
     const u=i/(CAST_STEPS-1),arc=headDistance-u*(castRig.total+4.2),v=pAt(arc),f=curve.getTangentAt(sat(arc/len));
-    const side=l.clone().addScaledVector(f,-l.dot(f)).normalize(),up=f.clone().cross(side).normalize();
+    const side=MULTI?pathData.sideAt(arc):l.clone().addScaledVector(f,-l.dot(f)).normalize(),up=f.clone().cross(side).normalize();
     const phase=arc*(MULTI?.18+.028*j:1.5+.045*j)-time*(4.0+.13*j)+j*2.39996;
     const rad=MULTI?(.12+.25*Math.sin(Math.PI*u)+.018*j):(.16+(.24+.055*j)*Math.sin(Math.PI*u)+.028*j);
     v.addScaledVector(side,Math.cos(phase)*rad).addScaledVector(up,Math.sin(phase)*rad);
@@ -882,7 +946,7 @@ function applySkillCast(time,angle) {
     const v=pAt(arc),phase=seed*41+age*2.2;
     const dust=MULTI&&i%3===0;
     v.addScaledVector(l,Math.cos(phase)*(.35+age*(dust?3.1:1.26))).addScaledVector(d,Math.sin(phase*.73)*age*(dust?2.1:.25)).add(new THREE.Vector3(0,Math.sin(phase)*(.22+age*(dust?1.8:.94))-age*.36,0));
-    pp.set([v.x,v.y,v.z],i*3);pa[i]=(arc<0?0:1)*surge*Math.pow(1-age,1.45)*(.32+.62*seed2)*(dust?.42:1);ps[i]=dust?1.0+seed*2.6:1.3+seed*4.7;
+    pp.set([v.x,v.y,v.z],i*3);pa[i]=(arc<0?0:1)*surge*Math.pow(1-age,1.45)*(.32+.62*seed2)*(dust?.42:1)*(MULTI?smoothstep(0,.12,age):1);ps[i]=dust?1.0+seed*2.6:1.3+seed*4.7;
   }
   for(const k of ['position','aAlpha','aSize'])pg.attributes[k].needsUpdate=true;
   const charge=castRig.effects[0],impact=castRig.effects[1];
@@ -910,11 +974,12 @@ function applySkillCast(time,angle) {
     updateContactFX(activeActor,hit,d,time-2.20);
   }
   const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
-  castRig.last={time,head:P[0].toArray(),tail:P[P.length-1].toArray(),joints:P.map(p=>p.toArray()),maxSegmentError:maxError,life,headDistance};
+  castRig.last={time,head:P[0].toArray(),tail:P[P.length-1].toArray(),joints:P.map(p=>p.toArray()),maxSegmentError:maxError,life,headDistance,...(MULTI?{rotations:names.map(n=>boneMap.get(n).getWorldQuaternion(new THREE.Quaternion()).toArray())}:{})};
   if(maxError>.002)throw Error('Cast segment length error '+maxError);
   return {life,d};
 }
 window.__SKILL_CAST_DIAGNOSTICS__=()=>castRig.last;
+window.__MOTION_SAMPLE__=()=>actors.filter(a=>a.root.visible&&a.rig.last).map(a=>({id:a.id,life:a.life,distance:a.rig.last.headDistance,head:a.rig.last.head,rotations:a.rig.last.rotations,error:a.rig.last.maxSegmentError}));
 
 
 /* Independent collision VFX: exact head-contact clock, ballistic embers,
