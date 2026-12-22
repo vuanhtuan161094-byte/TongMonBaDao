@@ -10,7 +10,7 @@ out=Path(sys.argv[sys.argv.index('--')+1]).resolve();out.mkdir(parents=True,exis
 
 def setup():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
-    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=24;sc.cycles.use_denoising=True
+    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=48;sc.cycles.use_denoising=False
     sc.render.resolution_x=800;sc.render.resolution_y=1000;sc.render.resolution_percentage=100
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=False
     sc.world.use_nodes=True; bg=sc.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.065,.085,.12,1);bg.inputs[1].default_value=.35

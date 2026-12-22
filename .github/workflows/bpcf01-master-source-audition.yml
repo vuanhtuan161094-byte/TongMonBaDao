@@ -7,6 +7,7 @@ on:
       - '.github/workflows/bpcf01-master-source-audition.yml'
       - 'tools/vfx/studio_v2/spectral_master_audition.py'
       - 'tools/vfx/studio_v2/creature_dragon/**'
+      - 'tools/vfx/studio_v2/craft/f19/celestial_3d/**'
       - 'tools/vfx/studio_v2/README.md'
       - '.agents/skills/tmb-vfx-art-director/SKILL.md'
   workflow_dispatch:
