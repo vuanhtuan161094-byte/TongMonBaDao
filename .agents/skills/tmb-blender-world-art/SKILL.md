@@ -44,3 +44,6 @@ Explicit [architecture-master-acquisition] in existing PXT06 workflow. Pin JX3D 
 
 ## Expanded JX3D environment library
 Read `tools/art/original_world_factory/JX3D_ENVIRONMENT_LIBRARY.md`. Use explicit [jx3d-environment-library] in existing PXT06 workflow: exact source assets + bounded ground/foliage samples, separate Ubuntu24.04 source export and proven Blender runner, reuse existing exporter and review helpers, 12 candidate groups, no rerender AM01–03 or Realm30. Static ground color/alpha transfer not WebGPU shader parity. No canonical activation; preserve LOCK.
+
+## Ground and vegetation gap-only factory
+Consult `tools/art/original_world_factory/GROUND_VEGETATION_FACTORY.md`. Preserve EM01–EM12, approved botanical/Realm30 assets and existing packed Poly Haven source. [ground-vegetation-factory] renders only five new isolated connectors and ecological specimens, not duplicates, no new Studio, no map or runtime activation. Reuse exact source geometry where available; original missing geometry only. Beauty acceptance requires actual images.

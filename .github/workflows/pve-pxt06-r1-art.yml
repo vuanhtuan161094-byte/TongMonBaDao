@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -842,5 +842,59 @@ jobs:
         with:
           name: jx3d-environment-editable
           path: environment-review/*.blend
+          if-no-files-found: warn
+          retention-days: 30
+
+  ground-vegetation-factory:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[ground-vegetation-factory]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness
+        run: |
+          mkdir -p gv-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 233c4c5e204134091702b8406eceab7e7a5b5950 > gv-review/harness.json
+          python3 -c 'import json; r=json.load(open("gv-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - name: Recover exact existing masters — no source export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17532155908/zip" > "$RUNNER_TEMP/em.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16914061210/zip" > "$RUNNER_TEMP/pbr.zip"
+          echo "ade1d29591fd580b61a15aea6bfea7ccc9cb8af7ec33d7d6d2cbd521ec0128f8  $RUNNER_TEMP/em.zip" | sha256sum -c -
+          echo "841ce75d31fa1ddd20e978347f9c32adeb31dc5003b7cb6cdf22129280011915  $RUNNER_TEMP/pbr.zip" | sha256sum -c -
+          mkdir -p gv-em gv-pbr
+          unzip -q "$RUNNER_TEMP/em.zip" EM03.glb source_receipt.json -d gv-em
+          unzip -q "$RUNNER_TEMP/pbr.zip" pxt06-source/terrain.blend pxt06-assets/provenance.json -d gv-pbr
+      - name: Existing Blender toolchain — only missing connector masters
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          blender --version
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_ground_vegetation.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_ground_vegetation.py" -- gv-pbr gv-em gv-review
+      - name: Lightweight beauty evidence
+        if: always()
+        run: |
+          mkdir -p gv-images
+          find gv-review -maxdepth 1 -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} gv-images/ \;
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ground-vegetation-review
+          path: gv-images/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ground-vegetation-editable
+          path: gv-review/*.blend
           if-no-files-found: warn
           retention-days: 30
