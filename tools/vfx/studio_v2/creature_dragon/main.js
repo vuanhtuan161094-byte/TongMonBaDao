@@ -185,7 +185,7 @@ function setCameraSize(width, height) {
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
   const aspect = width / height;
-  const frustumHeight = MULTI ? 21.0 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
+  const frustumHeight = MULTI ? 23.0 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;
@@ -599,6 +599,17 @@ const DRAGON_APPROACHES = [
   {name:'crossing arc', bend:58, rise:.66},
   {name:'flowing S', bend:-28, rise:.40}
 ];
+// Organic open coils in actor-local planes. No shared target-centered prehistory.
+// The last knot joins the accepted incoming lane; the first seven define the
+// visible body at release, not copies of a common circumference.
+const OPEN_COILS = [
+  [[3.2,-3.8,-1.6],[3.8,-2.0,-.2],[3.1,.4,1.4],[1.8,2.8,2.0],[.2,3.7,1.0],[-1.1,2.5,-.5],[-.8,.8,-.8],[0,0,0]],
+  [[3.9,3.3,.1],[3.5,.6,.45],[2.7,-2.6,.15],[1.6,-3.8,.2],[.4,-2.7,.65],[-.9,-.9,.5],[-.8,.35,.18],[0,0,0]],
+  [[2.3,-2.9,-3.0],[3.5,-1.9,-2.1],[3.8,-.3,.3],[2.8,1.3,2.1],[1.0,2.5,2.0],[-.8,1.8,.8],[-.75,.45,-.15],[0,0,0]],
+  [[3.4,3.8,.7],[3.9,1.7,1.5],[2.7,-.7,1.2],[.9,-3.0,.1],[-.9,-3.2,-.6],[-1.5,-1.5,.25],[-.65,.25,.55],[0,0,0]],
+  [[3.7,-3.3,-.5],[4.1,-.5,.8],[2.9,2.5,1.6],[1.2,3.5,.9],[-.6,2.2,-.8],[-1.3,.1,-1.3],[-.65,-.7,-.25],[0,0,0]],
+  [[3.9,2.8,-.4],[3.0,4.0,.5],[1.2,3.3,1.3],[.3,.9,1.05],[-.9,-1.8,.1],[-.65,-2.9,-.5],[-.4,-1.25,-.15],[0,0,0]]
+];
 function castCurve(angle) {
   const cached=MULTI&&activeActor?.curveCache;
   if(cached&&cached.angle===angle&&cached.baseAngle===activeActor.baseAngle)return cached.result;
@@ -619,19 +630,24 @@ function castCurve(angle) {
     const inward=d.clone().negate();
     const shallowArrival=inward.dot(viewHorizontal)>.58;
     const landingHeight=shallowArrival?.10+.05*tier:Math.max(.34,level*.25);
-    // A long, smoothly curving prehistory gives the full-length original
-    // skeleton room to uncoil; the visible heads occupy separate radial lanes.
+    // Keep incoming radial headings and elevation tiers; locally author the
+    // trailing body as asymmetric open S/hook/vertical curves instead of a
+    // common ring around the target. Smaller secondary actors give negative space.
     const ring=(r,delta,y)=>{const phi=THREE.MathUtils.degToRad(angle+delta);return target.clone().add(new THREE.Vector3(Math.sin(phi)*r,y,Math.cos(phi)*r));};
-    const coil=(r,delta,y)=>{const phase=THREE.MathUtils.degToRad(delta);const wave=Math.sin(phase*1.4+actor.id*2.39996);return ring(r*(1+.095*wave),delta,y+.36*wave);};
+    const launch=ring(radius*.88,turn*25,level+.22);
+    const shape=OPEN_COILS[actor.profile];
+    const w=1+.10*Math.sin(actor.id*2.39996), lateral=turn*(.92+.12*(actor.id%3));
+    const tilt=[.24,-.16,.42,-.34,.12,-.26][actor.profile]+.10*Math.sin(actor.id);
+    const pre=shape.map(([out,across,lift],i)=>{
+      const x=across*lateral*w, y=lift*(.75+.10*tier);
+      const q=launch.clone().addScaledVector(d,out*w).addScaledVector(l,x*Math.cos(tilt)-y*Math.sin(tilt));
+      q.y+=x*Math.sin(tilt)+y*Math.cos(tilt);
+      // All visible body stays above the review floor. Keep the original join exact.
+      q.y=Math.max(-1.65,q.y);
+      return i===7?launch.clone():q;
+    });
     pts=[
-      coil(radius*.72,-turn*143,level*.48),
-      coil(radius*.88,-turn*119,level*.60),
-      coil(radius*.99,-turn*94,level*.85),
-      coil(radius*1.04,-turn*68,level+.35),
-      coil(radius*1.05,-turn*43,level+.58),
-      coil(radius*1.02,-turn*19,level+.22),
-      coil(radius*.96,turn*5,level-.12),
-      coil(radius*.88,turn*25,level+.22),
+      ...pre,
       ring(radius*.76,p.bend,level+p.rise*.95),
       ring(radius*.57,p.bend*.62,level+p.rise*.55),
       ring(radius*.40,p.bend*.22,shallowArrival?level*.36+.12:level*.66+.25),
@@ -706,8 +722,8 @@ function applySkillCast(time,angle) {
     b.position.copy(b.parent.worldToLocal(P[i].clone()));
     b.quaternion.copy(q.invert().multiply(targetQ));b.updateMatrixWorld(true);
   }
-  const life=MULTI?smoothstep(.03,.58,time)*(1-smoothstep(2.65,3.95,time)):smoothstep(.03,.64,time)*(1-smoothstep(3.35,4.65,time));
-  const surge=MULTI?smoothstep(.2,.92,time)*(1-smoothstep(2.70,4.4,time)):smoothstep(.35,1.15,time)*(1-smoothstep(3.35,4.8,time));
+  const life=MULTI?smoothstep(.03,.58,time)*(1-smoothstep(2.30,3.35,time)):smoothstep(.03,.64,time)*(1-smoothstep(3.35,4.65,time));
+  const surge=MULTI?smoothstep(.2,.92,time)*(1-smoothstep(2.40,4.0,time)):smoothstep(.35,1.15,time)*(1-smoothstep(3.35,4.8,time));
   if(MULTI)modelRoot.updateMatrixWorld(true);else scene.updateMatrixWorld(true);
   // Long-lived stream follows the actual curve, NOT copies of the creature.
   const sg=castRig.stream.geom, pos=sg.attributes.position.array, al=sg.attributes.aAlpha.array;
@@ -845,7 +861,7 @@ window.__MULTI_CONTACT_LAYOUT__=(angle=135)=>{
     activeActor=a;a.baseAngle=angle;
     const {curve,contact,hitDistance,startDistance}=castCurve(angle+a.heading),u=hitDistance/curve.getLength();
     const tangent=curve.getTangentAt(u).normalize();
-    return {id:a.id,profile:DRAGON_APPROACHES[a.profile].name,tier:a.tier,heading:a.heading,start:a.start,hitTime:a.start+2.20*MULTI_ACTOR_SECONDS/4.8,contact:contact.toArray(),solvedHead:curve.getPointAt(u).toArray(),arrivalAzimuth:(THREE.MathUtils.radToDeg(Math.atan2(tangent.x,tangent.z))+360)%360,arrivalView:castView(tangent),startHead:curve.getPointAt(startDistance/curve.getLength()).toArray(),path:curve.getPoints(45).map(v=>v.toArray())};
+    return {id:a.id,profile:DRAGON_APPROACHES[a.profile].name,tier:a.tier,heading:a.heading,actorScale:a.root.scale.x,start:a.start,hitTime:a.start+2.20*MULTI_ACTOR_SECONDS/4.8,contact:contact.toArray(),solvedHead:curve.getPointAt(u).toArray(),arrivalAzimuth:(THREE.MathUtils.radToDeg(Math.atan2(tangent.x,tangent.z))+360)%360,arrivalView:castView(tangent),startHead:curve.getPointAt(startDistance/curve.getLength()).toArray(),path:curve.getPoints(45).map(v=>v.toArray())};
   });
   activeActor=old;return layout;
 };
@@ -1012,7 +1028,7 @@ async function loadDragon() {
   modelRoot = new THREE.Group();
   modelRoot.name = 'TMB Eastern Dragon — direction root';
   modelRoot.add(modelScene);
-  modelRoot.scale.setScalar(MULTI?1.02+0.13*(activeActor.id%3)/2:1.22);
+  modelRoot.scale.setScalar(MULTI?(activeActor.id%3===0?1.04:activeActor.id%3===1?.78:.88):1.22);
   scene.add(modelRoot);
 
   modelScene.traverse((object) => {
