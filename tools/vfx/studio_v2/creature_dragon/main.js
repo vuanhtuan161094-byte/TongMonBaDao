@@ -615,24 +615,29 @@ function castCurve(angle) {
     const p=DRAGON_APPROACHES[actor.profile],tier=actor.tier,turn=actor.mirror;
     const radius=7.15+tier*1.03+.30*Math.sin(actor.id*2.39996);
     const level=[1.35,3.80,6.25][tier];
+    const viewHorizontal=new THREE.Vector3(0,0,1).applyQuaternion(camera.quaternion);viewHorizontal.y=0;viewHorizontal.normalize();
+    const inward=d.clone().negate();
+    const shallowArrival=inward.dot(viewHorizontal)>.58;
+    const landingHeight=shallowArrival?.10+.05*tier:Math.max(.34,level*.25);
     // A long, smoothly curving prehistory gives the full-length original
     // skeleton room to uncoil; the visible heads occupy separate radial lanes.
     const ring=(r,delta,y)=>{const phi=THREE.MathUtils.degToRad(angle+delta);return target.clone().add(new THREE.Vector3(Math.sin(phi)*r,y,Math.cos(phi)*r));};
+    const coil=(r,delta,y)=>{const phase=THREE.MathUtils.degToRad(delta);const wave=Math.sin(phase*1.4+actor.id*2.39996);return ring(r*(1+.095*wave),delta,y+.36*wave);};
     pts=[
-      ring(radius*.72,-turn*143,level*.48),
-      ring(radius*.88,-turn*119,level*.60),
-      ring(radius*.99,-turn*94,level*.85),
-      ring(radius*1.04,-turn*68,level+.35),
-      ring(radius*1.05,-turn*43,level+.58),
-      ring(radius*1.02,-turn*19,level+.22),
-      ring(radius*.96,turn*5,level-.12),
-      ring(radius*.88,turn*25,level+.22),
+      coil(radius*.72,-turn*143,level*.48),
+      coil(radius*.88,-turn*119,level*.60),
+      coil(radius*.99,-turn*94,level*.85),
+      coil(radius*1.04,-turn*68,level+.35),
+      coil(radius*1.05,-turn*43,level+.58),
+      coil(radius*1.02,-turn*19,level+.22),
+      coil(radius*.96,turn*5,level-.12),
+      coil(radius*.88,turn*25,level+.22),
       ring(radius*.76,p.bend,level+p.rise*.95),
       ring(radius*.57,p.bend*.62,level+p.rise*.55),
-      ring(radius*.40,p.bend*.22,level*.66+.25),
-      ring(radius*.23,0,Math.max(.34,level*.25)),
+      ring(radius*.40,p.bend*.22,shallowArrival?level*.36+.12:level*.66+.25),
+      ring(radius*.23,0,landingHeight),
       target.clone(),
-      ring(-.70,0,-.12),
+      ring(-.70,0,shallowArrival?-.025:-.12),
       ring(-1.30,turn*12,.15),
       ring(-2.0,turn*22,.55)
     ];

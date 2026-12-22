@@ -88,7 +88,7 @@ try {
     if(multi){
       const starts=contactLayout.map(x=>x.start),angles=contactLayout.map(x=>x.arrivalAzimuth).sort((a,b)=>a-b);
       const maxGap=Math.max(...angles.map((a,i)=>(angles[(i+1)%angles.length]-a+360)%360));
-      spatial={maxArrivalAzimuthGapDeg:maxGap,arrivalViews:[...new Set(contactLayout.map(x=>x.arrivalView.kind))],tiers:[...new Set(contactLayout.map(x=>x.tier))],spawnWindowSec:Math.max(...starts)-Math.min(...starts)};
+      spatial={maxArrivalAzimuthGapDeg:maxGap,arrivalViews:[...new Set(contactLayout.map(x=>x.arrivalView.kind))],tiers:[...new Set(contactLayout.map(x=>x.tier))],spawnWindowSec:Math.max(...starts)-Math.min(...starts),arrivalViewDotRange:[Math.min(...contactLayout.map(x=>x.arrivalView.dot)),Math.max(...contactLayout.map(x=>x.arrivalView.dot))]};
       await fs.writeFile(path.join(out,'spatial-layout.json'),JSON.stringify({spatial,contactLayout},null,2));
       if(maxGap>45||spatial.arrivalViews.length<4||spatial.tiers.length!==3||spatial.spawnWindowSec>.60)throw Error('360-degree spatial contract failed: '+JSON.stringify(spatial));
     }
@@ -119,7 +119,7 @@ try {
     // Review movie is a composite of the freshly rendered skill RGBA on a neutral
     // game-scale plate. No old movie, no reference pixels and no fake creature trails.
     execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','color=c=0x26352f:s=1280x720:r=24:d='+((count/castFps).toFixed(4)),'-framerate','24','-i',path.join(raw,'%04d.png'),'-filter_complex','[0:v][1:v]overlay=shortest=1,format=yuv420p','-c:v','libx264','-preset','fast','-crf','18','-movflags','+faststart',path.join(out,'giang_long_skill_1280x720.mp4')],{stdio:'inherit'});
-    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R8 360-degree concurrent spatial cast / R7 energy body / one contact':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
+    const manifest={status:'RENDERED_SKILL_CAST_PENDING_ART_REVIEW',master:{run:50763802117,artifact:17421681782,sourceSha,alpha:.14,material:'R5 unchanged',castRevision:multi?'R8.1 360-degree concurrent spatial cast / shallow front arrivals / separated coils / one contact':'R2 gold energy composition'},direction:135,dragonInstances:multi?18:1,duration:count/castFps,rgba:{fps:24,frames:count,width:1280,height:720},emission:{fps:12,frames:Math.ceil(count/2),width:1280,height:720},timeline,contactLayout,spatial,renderer:info.renderer,browserErrors:consoleErrors,pageErrors,gameplayChanges:false,ownerVisualApproval:false};
     if(consoleErrors.length||pageErrors.length||timeline.some(x=>!x||(multi?x.heads.some(h=>h.maxSegmentError>.002):x.maxSegmentError>.002)))throw Error('Skill cast diagnostics failed');
     await fs.writeFile(path.join(out,'skill-cast-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
     await fs.rm(movie,{recursive:true,force:true});
