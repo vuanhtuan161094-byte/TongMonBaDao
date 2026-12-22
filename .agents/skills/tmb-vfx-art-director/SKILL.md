@@ -13,6 +13,10 @@ This is the mandatory entry point for all TMB visual effect production, not just
 
 **Execution rule:** If the owner requests production, perform the earliest missing production step and render actual evidence in this turn. Do not replace work with a plan, repeat research, ask approval for already authorized steps, or bury production in QA. A beautiful isolated module can be a legitimate intermediate deliverable; not a claim the whole skill is finished. If blocked, identify the actual missing capability/source. For each handoff state what source was opened, what module was actually made, moving evidence + editable source, and what remains. No fake native/Web. Preserve current owner scope, all gameplay/Save/CI/main restrictions and accepted sources.
 
+## JX 2.5D craft transfer — 2026-12-22 (production refinement)
+
+For new or rejected VFX, apply the [JX craft transfer](references/VFX_PRODUCTION_HANDBOOK.md#jx-25d-craft-transfer--2026-12-22) within the existing P0–P6 batch: verify silhouette and hero source first, animate actual flow and independent particle motion, separate coverage/emission and contact/ground/foreground layers, inspect final 1× transparent export and actual timing before owner review. This is a craft correction, not a new checklist/Studio or per-component owner gate. Use appropriate offline 3D/texture authoring and the existing Godot Compatibility Web route; retain the fixed TMB projection, accepted masters, gameplay and VFX HOLD. F19 rejected cylinder/old composition is not a production input. Read the handbook's limitations; do not copy JX-specific palette, timing, camera or engine assumptions.
+
 ## OWNER 2026-12-21 — CREATURE VFX SOURCE-TO-2D METHOD (Eastern Dragon pilot)
 
 This is an explicitly owner-authorized **isolated offline 3D authoring exception** inside the existing VFX Studio V2. It does not reverse TMB's 2D game direction, authorize a 3D game runtime, or authorize bulk 3D characters/weapons. The game still receives authored 2D RGBA animation and separate emission data. Do not transfer the source skeleton/rig into the game actor.
