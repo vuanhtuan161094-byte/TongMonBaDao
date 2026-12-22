@@ -1,0 +1,107 @@
+{
+  "schema": "tmb.studio_v2.craft.f19.r2",
+  "base_craft_commit": "c35238f6275bbf17daecaccef6db3b6d8a309f05",
+  "source_archive_sha256": "2e994cc41b497d225ae9d88fd0cf1506bb1a4ad2b5baa3ea15d0e34ee82fa8aa",
+  "background_sha256": "8246342b5b689b88f4949a92b7fe65ff512b203377c3f4ee92c7541f24d14c4e",
+  "projection": {
+    "half_w": 25,
+    "half_h": 13,
+    "preview_zoom": 1.15,
+    "screen_cell": [
+      57.5,
+      29.9
+    ],
+    "native_executed": false
+  },
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "frames": 270,
+    "duration_seconds": 9,
+    "h264_decode_verified": true,
+    "audio": "original synchronized stereo synthesis AAC"
+  },
+  "master": {
+    "type": "editable 2D SVG/straight RGBA",
+    "parts": [
+      "spine",
+      "door_left",
+      "door_right",
+      "clasp"
+    ],
+    "canvas": [
+      512,
+      768
+    ],
+    "pivot": [
+      256,
+      628
+    ],
+    "old_cylinder_reused": false
+  },
+  "layers": {
+    "frames": [
+      27,
+      57,
+      74,
+      131,
+      218,
+      269
+    ],
+    "body": "straight sRGB RGBA",
+    "emission": "RGB16 linear radiance normalized 0..4",
+    "last_frame_alpha_nonzero": 0,
+    "last_frame_emission_nonzero": 0,
+    "full_sequence_export_executed": false,
+    "peak_sample_emission_radiance": 1.704
+  },
+  "timeline": "illustrative storyboard only; five visual groups then one terminal and harmless closure",
+  "owner_art_approved": false,
+  "gameplay_modified": false,
+  "runtime_hold": true,
+  "limitations": [
+    "no native character/actor animation or Godot render",
+    "2D stylized master not 3D acquisition",
+    "light-ground optics still weak",
+    "sample layer export only",
+    "optional all-layer flag added after rendering, not executed"
+  ],
+  "sha256": {
+    "F19_Motion_Review.jpg": "b822e1965e31693bf2a667b77c3c68559c3b8d6a6700d2bc6cc80f4bda0b7336",
+    "F19_Layer_Review.jpg": "7cefd7c756c72fe219dd3019d6662e923ee8ed62041b8574e4d92b9c26d35ef6",
+    "F19_Premium_R2.mp4": "54438322c7d1de32503e2d9963dd42c47d21173e73db341f09b3c9f936fe9675",
+    "F19_Terminal.png": "a3aa1a0f8c9c8c94d62f56fa64fd8d77948c2fa97c5aecb10aa37a93c1863373",
+    "README.md": "2f89fcb4d79f5b0957bcf7dab6e134182f68b8d7da35a26a3e293c50b2c6a88d",
+    "layers/218_body.png": "6ff514f549f74b2ca45a07f3b81d55bfff7154a601c41cdb5e7936307f295bf0",
+    "layers/269_body.png": "d6f0c4c25c83b98ed30f96093fec0a4ed1ba054246306961103adc94719c3edf",
+    "layers/074_emission16.png": "4ac994e8dccde81699cd889e6c24d7d4f76c8bed2397e916109013c16058e7b4",
+    "layers/027_body.png": "32829c3914b6ddfe587ce01754ad8437c77e1eab01ed0b4ebfb761d5c95a9578",
+    "layers/131_body.png": "1a3a90cc5b7adaba40bc727df2a6445788f49be7cc01476f63839352e91964de",
+    "layers/269_emission16.png": "f6d6a74cdfa508e175035eaef07b3e10d14c20975007df5e15125ac4bdfd39eb",
+    "layers/027_emission16.png": "02c03bb009bff15a7e2401f68ee34653637e21708dbd674f8e019c8153c51711",
+    "layers/218_emission16.png": "889a36f7115c5d1de212e408778a4bff7616576bb6a301494f96d1646ea31fc9",
+    "layers/131_emission16.png": "b24c9f6c0b91b78f5d4ffebe15a6de2d5fcd3ffcf07ea53468d5507489039a78",
+    "layers/074_body.png": "0dac3fcfb6a84042a0d6c62cf15f00b4d73c6ceb967a03d0defcc0f2fba0d4c5",
+    "layers/057_body.png": "77a1578c96f47133470bf2c3fb680b04a338111b92354c79e47e14312109f0e5",
+    "layers/057_emission16.png": "5f9b4c1a96c926d9fbc35e830e1519cb00831d30b07d69a91f96c5cfdd095df0",
+    "source/render_f19.cpp": "85d7f5ccaf564e0886d708abab1f378c8af399ddc16db7ee6efbb493f15d82c1",
+    "source/craft_material.hpp": "f891ccee8e2a45c56b0e827f0d68f0bef343dc5d49af0a566aded8dea943adef",
+    "source/export_layers.py": "48caca0546f42ed803efcb7ff99c11ee490902de199694a189d5f96539c6194b",
+    "source/author_hap.py": "a4c5080ad5fe3bfe2cc1c66f53cc4dcd5364c22237f90275676e5261b17087ae",
+    "source/prepare_f19.py": "a2af9e56fa1e94d1e836db9cd803e7d98777d2e0ba1b2ea258126a2017aeab9a",
+    "source/sound_f19.py": "ded1c9abdceb64d443e24d515d8561ef358342898344f6839206fffdfaf6191e",
+    "source/craft_layered.hpp": "970787490f71ffe058ee0fc860f76c70254b50d82d23f0cbad176fc3067ce2e9",
+    "master/door_right.png": "1c99d04ac143a26d6e48fcf7f84634a92f7c6f01d5e52ab0e3ed6addb39e1830",
+    "master/door_right.svg": "5e50221648f5d0f06b58ed56c5fb1a7abd1c2ad341d967064e69ca42565d5ffc",
+    "master/clasp.png": "661db2cffe9e939782cd3ab0f8d15845a3efc3381f659a7f4f527073057af44b",
+    "master/open.png": "2648365aa6bd81a58a7407aa07afe29a5825ba162dc307de204088750694f6bd",
+    "master/clasp.svg": "f089937a388fdb05e37f4dd172e11d1e35e65c3d37861fc5c3cd32f2b6686072",
+    "master/door_left.png": "daa3fa33fc452050d6f58d6ceeac2d0f4020246a1616cd76211d766d367a8dee",
+    "master/spine.png": "295bb2aa9a7bfd25fc281f297177f29d6b591c462704e29555ebae577a295a90",
+    "master/door_left.svg": "274ec4b1e35e25773b61c7ba225be4670ecb975fe909eec581fe181cefac5ddc",
+    "master/closed.png": "9f2101720cbd3c7a2403a70b05e322c6ebae884e129935c74a8a95a01f9a08dd",
+    "master/spine.svg": "e1b5243034f6ad681e4ccc8a5b17e3bf8ba633768543a8110543fc3795b885bc",
+    "master/master_review.jpg": "9492edcf1e7b4461e05a126805b8bba0f9778407122dfb0a84ea5677fa97ce16"
+  }
+}

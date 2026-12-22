@@ -1,0 +1,285 @@
+// F19 source-first 2D authoring inside Studio V2; no gameplay or native receipt.
+// Pinned F10 source core.hpp and the c35238f6 craft material, adapted to true body/emission layers.
+#include "core.hpp"
+#include <array>
+#include <fstream>
+#include <string>
+#include <cstdlib>
+V aqua{.14f,.87f,1},indigo{.13f,.39f,1},opal{.71f,.965f,1},honey{1,.61f,.19f};
+V mix(V a,V b,float w){return a+(b-a)*w;}
+float ramp(float a,float b,float x){return e((x-a)/(b-a));}
+float gate(float a,float b,float c,float d,float x){return ramp(a,b,x)*(1-ramp(c,d,x));}
+float norm(V a){return sqrt(sq(a.x)+sq(a.y));}
+V normal(V a){return V{-a.y,a.x,0}*(1/max(.0001f,norm(a)));}
+V hues[5]={{.20f,1.f,.53f},{1.f,.24f,.055f},{1.f,.66f,.19f},{.71f,.38f,1.f},{.18f,.69f,1.f}};
+const int sourceSlots[]={1,3,2,4,0};
+// MIX is linear premultiplied coverage. img (from core.hpp) is independent additive radiance.
+static V body[H][W];static float coverage[H][W];
+float tolin[256];float lin(float x){x=clamp(x,0.f,255.f);int a=int(x);return a>=255?1.f:tolin[a]+(tolin[a+1]-tolin[a])*(x-a);}
+float srgb(float x){x=max(0.f,x);return 255.f*(x<.0031308f?12.92f*x:1.055f*pow(x,1.f/2.4f)-.055f);}
+unsigned char u8pixel(float x){return (unsigned char)clamp(int(x+.5f),0,255);}
+void mix_body(int x,int y,V premul,float alpha){
+ alpha=sat(alpha);if(alpha<.0001f)return;
+ V straight=premul*(1/alpha);V b{lin(straight.x),lin(straight.y),lin(straight.z)};
+ body[y][x]=body[y][x]*(1-alpha)+b*alpha;coverage[y][x]=coverage[y][x]*(1-alpha)+alpha;
+ img[y][x]=img[y][x]*(1-alpha);
+ // The pinned swords are painted on black, not real alpha. Preserve overbright source as radiance, not opaque coverage.
+ V overflow={max(0.f,premul.x-255*alpha),max(0.f,premul.y-255*alpha),max(0.f,premul.z-255*alpha)};
+ img[y][x]=img[y][x]+overflow;
+}
+#include "craft_layered.hpp"
+// Camera parity uses exact Godot basis at 1.15x, not the perspective F10 camera.
+constexpr float ZOOM=1.15f, HX=25*ZOOM, HY=13*ZOOM;
+V world(float x,float y,float height=0){return {640+(x-y)*HX,446+(x+y)*HY-height*ZOOM,0};}
+const V HAP=world(-3.7f,2.3f), GOAL=world(3.8f,-1.3f); // offline visual anchors, not gameplay aim changes
+const float MASTER_S=.253f;
+V hapPos(float at){return HAP+V{0,-12.f-8.f*sin(at*2.1f)-26.f*ramp(.02f,.74f,at),0};}
+V mouth(int k,float at){return hapPos(at)+V{(205.f+25*k-256.f)*MASTER_S,(113.f-735.f)*MASTER_S,0};}
+float openAt(float at){return 32*pi/180*gate(.42f,1.15f,7.28f,7.90f,at);}
+float living(float at){return gate(.04f,.67f,7.95f,8.54f,at);}
+struct RGBA{unsigned char r,g,b,a;};
+static RGBA masters[4][768][512];
+static Pixel fullSword[1024][1536];
+void loadRaw(const char* file,void* dest,size_t n){FILE*f=fopen(file,"rb");if(!f||fread(dest,1,n,f)!=n){fprintf(stderr,"missing %s\n",file);exit(2);}fclose(f);}
+void setupF19(){
+ for(int i=0;i<256;i++){float s=i/255.f;tolin[i]=s<=.04045f?s/12.92f:pow((s+.055f)/1.055f,2.4f);}
+ loadRaw("source_blades.rgb",fullSword,sizeof fullSword);loadRaw("source_seal.rgb",seal,sizeof seal);loadRaw("source_masks.gray",M,sizeof M);
+ for(int i:{5,6,7,8,10,11,13,14,15,16}){char file[64];sprintf(file,"atlas_%02d.rgb",i);loadRaw(file,at[i],sizeof at[i]);}
+ for(int i=0;i<4;i++){char file[64];sprintf(file,"master_%d.rgba",i);loadRaw(file,masters[i],sizeof masters[i]);}
+ loadRaw("background.rgb",rgb,sizeof rgb);
+ for(int y=0;y<H;y++)for(int x=0;x<W;x++){auto p=rgb[y][x];bg[y][x]={lin(p.r),lin(p.g),lin(p.b)};}
+}
+// Bilinear source RGBA sampling in premultiplied space; common authored hinge at (256,628).
+void master(int index,V origin,float angle,float alpha,float shift=0){
+ if(alpha<.001f)return;float c=cos(angle),s=sin(angle),pivotX=256,pivotY=628;
+ V base=origin+V{0,(pivotY-735)*MASTER_S+shift,0};
+ int x0=max(0,int(base.x-220)),x1=min(W,int(base.x+220)),y0=max(0,int(base.y-200)),y1=min(H,int(base.y+60));
+ for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++){
+  float dx=(x+.5f-base.x)/MASTER_S,dy=(y+.5f-base.y)/MASTER_S;
+  float u=dx*c+dy*s+pivotX,v=-dx*s+dy*c+pivotY;
+  if(u<0||u>=511||v<0||v>=767)continue;
+  int ix=int(u),iy=int(v);float ax=u-ix,ay=v-iy,A=0;V P{};
+  for(int j=0;j<2;j++)for(int i=0;i<2;i++){const auto &z=masters[index][iy+j][ix+i];float w=(i?ax:1-ax)*(j?ay:1-ay)*z.a/255.f;A+=w;P=P+V{float(z.r),float(z.g),float(z.b)}*w;}
+  mix_body(x,y,P*alpha,A*alpha);
+ }
+}
+void shadeEllipse(V p,float rx,float ry,float a,V c){
+ if(a<.001)return;
+ for(int y=max(0,int(p.y-ry*2));y<min(H,int(p.y+ry*2+1));y++)for(int x=max(0,int(p.x-rx*2));x<min(W,int(p.x+rx*2+1));x++){
+  float z=exp(-2.3f*(sq((x-p.x)/rx)+sq((y-p.y)/ry)))*a;
+  if(z>.001f)mix_body(x,y,c*z,z);
+ }
+}
+float pattern(float x,float y){float X=627+615*x,Y=617+605*y;if(X<0||X>=N-1||Y<0||Y>=N-1)return 0;int i=X,j=Y;float a=X-i,b=Y-j;auto L=[](Pixel p){return max(0.f,(p.g*.62f+p.r*.38f-6)/249.f);};return ((1-a)*L(seal[j][i])+a*L(seal[j][i+1]))*(1-b)+((1-a)*L(seal[j+1][i])+a*L(seal[j+1][i+1]))*b;}
+float launch(int g){return 1.5f+.95f*g;}
+float hit(int g){return launch(g)+.80f;}
+V fivePoint(V center,float r,int i){float a=-pi*.5f+T*i/5;return center+V{r*cos(a),r*.52f*sin(a),0};}
+// Authored ornate seal reused as secondary ring. Five-node core has its own actual activation sequence.
+void formation(V center,float radius,float opacity,bool goal){
+ if(opacity<.002f)return;float rot=goal?0.08f:-.14f,ca=cos(rot),sa=sin(rot);
+ float reveal=goal?ramp(1.10f,1.9f,t):ramp(.05f,.72f,t);
+ for(int y=max(0,int(center.y-radius*.66f));y<min(H,int(center.y+radius*.66f+1));y++)for(int x=max(0,int(center.x-radius*1.21f));x<min(W,int(center.x+radius*1.21f+1));x++){
+  float u=(x-center.x)/radius,v=(y-center.y)/(radius*.52f),r=hypot(u,v);if(r>1.19f)continue;
+  float a=atan2(v,u);float noise=sample(9,u*.66f,v*.66f);float stampA=pattern(u*ca-v*sa,v*ca+u*sa);
+  float theta=fmod(a+pi*.5f+T,T)/T;float sector=e((reveal*1.26f-theta)*7.f);float inlay=(stampA*.88f+sample(2,u*.94f,v*.94f)*.43f)*opacity*sector;
+  float outer=pulse(r-1.03f,.012f)*opacity*reveal,inner=pulse(r-.57f,.012f)*opacity*reveal;
+  float dark=(.30f*(.53f+.47f*noise)*e((1.08f-r)*6)+.59f*sat(inlay))*opacity;
+  mix_body(x,y,V{15,29,25}*dark,dark);
+  float spark=.62f+.38f*sin(a*8-r*21-t*6+noise*2.3f);
+  // Mark distinct active sectors only when their real visual groups are released.
+  int g=int(floor(fmod(theta+0.1f,1.f)*5))%5;
+  float active=goal?ramp(launch(g),hit(g),t):ramp(launch(g)-.23f,launch(g),t);
+  V color=mix(V{.91f,.65f,.30f},hues[g],active*.72f);
+  add(img[y][x],color*((inlay*255.f+outer*165.f+inner*115.f)*(.70f+.30f*spark)));
+  if(active>.001f)add(img[y][x],hues[g]*(31.f*active*noise*pulse(r-.69f,.15f)*opacity));
+ }
+ for(int i=0;i<5;i++){
+  V a=fivePoint(center,radius*.78f,i),b=fivePoint(center,radius*.78f,(i+1)%5);
+  float f=(goal?ramp(hit(i)-.2f,hit(i),t):ramp(launch(i)-.2f,launch(i),t))*opacity;
+  if(f>.001f){float adv=goal?ramp(hit(i),hit(i)+.4f,t):ramp(launch(i),launch(i)+.45f,t);line(a,mix(a,b,adv),4.5f,hues[i]*(140*f));line(a,mix(a,b,adv),1.2f,pearl*(110*f));}
+  stamp(a,18,9,2,V{.95f,.71f,.34f}*(85*opacity));
+  glow(a,25,15,hues[i]*(115*f));stamp(a,14,8,1,mix(hues[i],pearl,.23f)*(200*f));
+  if(f>.01f)glint(a,10+5*sin(t*4+i),hues[i]*(64*f));
+ }
+}
+V bez(V a,V b,V c,V d,float u){float v=1-u;return a*(v*v*v)+b*(3*v*v*u)+c*(3*v*u*u)+d*(u*u*u);}
+V tipPath(int g,int j,float at){
+ float start=launch(g)+j*.045f, end=hit(g),u=sat((at-start)/(end-start));
+ // Slow emergence and decisive final acceleration; exact endpoints fixed.
+ float k=pow(u,1.44f);float d=float(j-1);
+ V a=mouth(g,start)+V{d*3.4f,0,0},z=GOAL+V{d*9.f,-13.f+d*2.f,0};
+ V b,c;
+ switch(g){
+ case 0:b=a+V{d*120.f-23.f,-92.f-18.f*abs(d),0};c=z+V{-148.f+d*72.f,-94.f+d*77.f,0};break;
+ case 1:b=a+V{33.f+d*32.f,-137.f,0};c=z+V{-72.f+d*74.f,-75.f-55.f*abs(d),0};break;
+ case 2:b=a+V{62.f+d*33.f,-185.f,0};c=z+V{d*32.f,-245.f,0};break;
+ case 3:b=a+V{95.f+d*25.f,-35.f+d*24.f,0};c=z+V{-143.f,-36.f+d*32.f,0};break;
+ default:b=a+V{47.f+d*70.f,-138.f,0};c=z+V{-112.f+d*67.f,63.f+d*23.f,0};break;
+ }
+ V p=bez(a,b,c,z,k);
+ if(g==4){p.y+=23.f*sin(T*k+d*.7f)*sin(pi*k);p.x+=15.f*sin(T*k)*sin(pi*k);}
+ return p;
+}
+V tangent(int g,int j,float at){float a=launch(g)+j*.045f,b=hit(g);V d=tipPath(g,j,min(b,at+.009f))-tipPath(g,j,max(a,at-.009f));return d*(1/max(.001f,norm(d)));}
+float bladeLength(int g,int j,float at){float f=ramp(launch(g)+j*.045f,launch(g)+j*.045f+.14f,at);return (g==2?119.f:91.f)*(j==1?1.f:.83f)*(.60f+.40f*f);}
+V bladeCenter(int g,int j,float at){return tipPath(g,j,at)-tangent(g,j,at)*(bladeLength(g,j,at)*.49f);}
+void sword(int g,int j,float at,float opacity){
+ if(opacity<.002f)return;V dir=tangent(g,j,at),left=normal(dir),p=bladeCenter(g,j,at);float L=bladeLength(g,j,at),scale=970.f/L;
+ const float mid[]={166,472,768,1066,1366};int slot=sourceSlots[g];V hue=hues[g];
+ float rx=L*(.52f*abs(dir.x)+.21f*abs(dir.y)),ry=L*(.52f*abs(dir.y)+.21f*abs(dir.x));
+ for(int y=max(0,int(p.y-ry));y<min(H,int(p.y+ry+1));y++)for(int x=max(0,int(p.x-rx));x<min(W,int(p.x+rx+1));x++){
+  float dx=x-p.x,dy=y-p.y,u=mid[slot]-(dx*left.x+dy*left.y)*scale,v=497.f+(dx*dir.x+dy*dir.y)*scale;
+  if(abs(u-mid[slot])>142||v<1||v>=1022)continue;V c{};
+  for(float sx:{-.25f,.25f})for(float sy:{-.25f,.25f}){
+   float X=u-(sx*left.x+sy*left.y)*scale,Y=v+(sx*dir.x+sy*dir.y)*scale;
+   if(X<0||X>=1535||Y<0||Y>=1023)continue;int ix=X,iy=Y;
+   c=c+mix(mix(V(fullSword[iy][ix]),V(fullSword[iy][ix+1]),X-ix),mix(V(fullSword[iy+1][ix]),V(fullSword[iy+1][ix+1]),X-ix),Y-iy)*.25f;
+  }
+  // All emerging blade pixels below actual mouth are occluded until the blade has cleared the aperture.
+  float st=launch(g)+j*.045f,emerge=1-ramp(st+.09f,st+.27f,at);
+  float mask=1-emerge*e((y-mouth(g,st).y+1)/7.f);
+  craft_blade_layered(x,y,c,hue,v*.5f,g*.8f+t*5.f,opacity*mask);
+ }
+ V tip=tipPath(g,j,at);glow(tip,7,7,hue*(46*opacity));
+}
+void ribbon(int g,int j){
+ float start=launch(g)+j*.045f,end=hit(g),age=t-end;
+ if(t<start+.05f||age>.37f)return;
+ float at=min(t,end),life=(g==2?.32f:.39f),from=max(start,t-life);
+ if(from>=at-.005f)return;
+ vector<V> pts;for(int n=0;n<=24;n++){float q=at-(at-from)*n/24.f;V p=bladeCenter(g,j,q);p=p-tangent(g,j,q)*(bladeLength(g,j,q)*.40f);pts.push_back(p);}
+ float f=ramp(start+.04f,start+.20f,t)*(1-ramp(end+.035f,end+.37f,t));
+ float width=(g==2?26.f:g==3?16.f:23.f)*(j==1?1:.80f);
+ craft_ribbon(pts,hues[g],width,1.42f*f,t*1.05f,g*3+j);
+ // Secondary source-textured energy pulse is narrow and follows the same history, not a duplicate static streak.
+ if(g==1||g==4){vector<V> crest;for(size_t k=0;k<pts.size();k++){float a=k/float(pts.size()-1);V off=normal(tangent(g,j,at-a*(at-from)))*(sin(a*9-t*6+j)*8.f*sin(pi*a));crest.push_back(pts[k]+off);}craft_ribbon(crest,mix(hues[g],opal,.26f),width*.38f,.65f*f,t*1.4f,23+g*3+j);}
+}
+// Source-painted energy shape: independent translucent body and emission.
+void paintFx(V p,int atlas,int cel,float w,float h,float angle,V col,float f){
+ if(f<.002f)return;float c=cos(angle),s=sin(angle),rx=abs(c)*w+abs(s)*h,ry=abs(s)*w+abs(c)*h;
+ for(int y=max(0,int(p.y-ry));y<min(H,int(p.y+ry+1));y++)for(int x=max(0,int(p.x-rx));x<min(W,int(p.x+rx+1));x++){
+  float dx=x-p.x,dy=y-p.y;V a=lut(atlas,cel,(dx*c+dy*s)/w,(dy*c-dx*s)/h);
+  float m=sat(max(a.x,max(a.y,a.z))/135.f);if(m<.009f)continue;m=pow(m,.72f);
+  float v=sat(m*f);float alpha=.68f*v;V shade=mix(col,V{.09f,.12f,.11f},.25f)*(145.f*alpha);
+  mix_body(x,y,shade,alpha);float core=pow(m,2.4f)*v;
+  add(img[y][x],col*(275.f*v)+mix(col,pearl,.48f)*(205.f*core));
+ }
+}
+// Distinct impulse shapes use authored sprite atlas and actual contact anchor. Same visual event per group.
+void impact(V center,int g,float age,float strength,bool final){
+ if(age<0||age>1.5f)return;V col=final?V{1,.78f,.40f}:hues[g];float force=strength;
+ float burst=(1-exp(-age*64.f))*exp(-age*10.f);float tail=exp(-age*2.5f),rad=(final?205.f:120.f)*(1-exp(-age*6.2f));
+ // pressure stays on the projected ground, separate dark fracture / debris / colored local illumination.
+ float extent=final?235.f:155.f;
+ for(int y=max(0,int(center.y-extent*.68f));y<min(H,int(center.y+extent*.68f));y++)for(int x=max(0,int(center.x-extent));x<min(W,int(center.x+extent));x++){
+  float u=x-center.x,v=(y-center.y)/.52f,r=hypot(u,v);if(r>extent)continue;float n=sample(9,u/extent,v/extent),th=atan2(v,u);
+  float wave=pulse(r-rad,5.f+age*11.f)*tail*(.7f+.3f*n),lead=pulse(r-rad-3.f,1.65f+age*1.6f)*tail;
+  float fx=sample(15,u/(extent*.83f),v/(extent*.83f))*e((rad-r)/30.f)*tail;
+  float shadow=(final||g==2?.65f:.28f)*fx*force;shadow=sat(shadow+wave*.48f*force);
+  mix_body(x,y,V{22,24,20}*shadow,shadow);
+  float pool=exp(-sq(r/(final?95.f:58.f)))*burst;
+  float broken=sample(10,u/max(15.f,rad),v/max(15.f,rad))*.38f*tail;
+  add(img[y][x],col*(force*(pool*165.f+wave*180.f+broken*85.f+fx*(g==2||final?190.f:56.f))));
+  add(img[y][x],pearl*(force*lead*(160.f+80.f*n)));
+ }
+ V high=center+V{0,-14,0};float flash=exp(-age*20.f);glow(high,final?72:44,final?49:32,mix(col,pearl,.42f)*(force*(210.f*flash+68.f*burst)));
+ // Animated source sequence, no star-only contact: directional slash / flame / pressure / spray / rolling residue.
+ int idx=min(15,int(age*20));
+ // The burst is upright and expands from the same contact before erosion. Each element has a source-specific silhouette.
+ float first=pulse(age-.045f,.073f);sprite(high,16,1,72+24*first,55+20*first,.15f,mix(col,pearl,.4f)*(1.2f*first));float punch=(1-exp(-age*55.f))*exp(-age*4.8f),broad=(1-exp(-age*12.f))*exp(-age*2.8f);
+ if(final){
+   // F10-style layered impulse transferred to this fixed orthographic anchor.
+   float peak=pulse(age-.052f,.072f),column=(1-exp(-age*60.f))*exp(-age*5.8f);
+   glow(high,138,76,amber*(150.f*peak));
+   stamp(high+V{0,-87,0},38+25*peak,110,14,pearl*(330.f*column),age*12);
+   sprite(high+V{0,-56,0},16,6,155+35*age,148+26*age,.34f,pearl*(1.25f*peak));
+   for(int i=0;i<22;i++){
+     float a=i*T/22.f+age*.24f;float rr=46.f+14.f*sin(i*4.3f);V last{};float f=column*(.60f+.4f*sin(i+age*15));
+     for(int j=0;j<=16;j++){
+       float k=j/16.f;float radial=rr+(99.f+24*sin(i*3.1f))*k*(1-exp(-age*8));
+       V pt=high+V{radial*cos(a+.13f*sin(k*9+age*3)),radial*.52f*sin(a+.13f*sin(k*9+age*3))-k*(70+90*(.5f+.5f*sin(i*2.7f)))*sin(pi*k*.8f)*ramp(0,.24f,age),0};
+       if(j){float gain=f*sin(pi*k)*(.5f+.5f*k);line(last,pt,2.7f,pearl*(150*gain));line(last,pt,7.5f,amber*(42*gain));}last=pt;
+     }
+   }
+   paintFx(high+V{0,-40.f-55.f*age,0},15,idx,105+age*68,110+age*90,-pi*.5f,col,1.32f*punch);
+   for(int k=0;k<3;k++){float a=-.55f+k*.55f;paintFx(high+screen(a-pi*.5f,36+42*age),6,idx,100+age*40,68+age*55,a,col,.78f*punch);}
+   paintFx(high,14,idx,128+age*90,90+age*45,.15f,col,.9f*broad);
+ }else if(g==0)paintFx(high+V{0,-17-26*age,0},14,idx,65+age*52,85+age*55,.28f,col,1.1f*punch);
+ else if(g==1)paintFx(high+V{0,-27-48*age,0},15,idx,72+age*55,98+age*78,-pi*.5f,col,1.16f*punch);
+ else if(g==2)paintFx(high+V{0,-12-37*age,0},14,idx,105+age*60,80+age*49,.10f,col,1.18f*punch);
+ else if(g==3)paintFx(high,6,idx,114+age*45,67+age*34,-.28f,col,1.12f*punch);
+ else paintFx(high+V{0,-20-30*age,0},5,idx,100+age*55,80+age*45,-.52f,col,1.1f*punch);
+
+ if(final){sprite(high,16,min(7,idx),112+age*57,90+age*46,.03f,col*(force*.82f*exp(-age*3.8f)));sprite(center,13,idx,135+age*65,135+age*65,.04f,opal*(force*tail*.72f),.52f);}
+ else if(g==0){sprite(high,14,idx,75+age*40,82+age*33,.3f,col*(force*tail*1.1f));sprite(center,11,idx,76+age*55,76+age*55,t*.28f,col*(force*tail*.8f),.52f);}
+ else if(g==1){sprite(high+V{0,-28*age,0},15,idx,92+age*45,62+age*42,-.48f,col*(force*tail*1.2f));sprite(high,6,idx,65+age*45,55+age*29,-.85f,honey*(force*burst*.80f));}
+ else if(g==2){sprite(center,13,idx,100+age*50,100+age*50,0,col*(force*tail*.98f),.52f);sprite(high+V{0,-18,0},14,idx,99+age*50,65+age*55,.2f,col*(force*tail*.75f));}
+ else if(g==3){sprite(high,6,idx,96+age*40,56+age*30,-.24f,col*(force*tail*1.18f));sprite(high,5,idx,84+age*39,42+age*26,-.12f,pearl*(force*burst*.90f));}
+ else{sprite(center,11,idx,97+age*40,97+age*40,.22f,col*(force*tail*1.10f),.52f);sprite(high,5,idx,96+age*36,45+age*20,.4f,col*(force*tail*.90f));}
+ // Fast fragments have actual ballistic motion and finite lifetime. Slow dust remains ground-bound.
+ mt19937 gen(1908+g*72+int(final)*1000);
+ for(int k=0;k<(final?92:35);k++){
+  float a=rnd(gen)*T,spd=62+190*rnd(gen),h=42+136*rnd(gen),life=.42f+.55f*rnd(gen),r=spd*age*(1-.31f*min(age,1.f));
+  if(age>life)continue;float f=(1-age/life)*force;float yy=max(0.f,h*age-132.f*age*age);
+  V p=center+V{cos(a)*r,sin(a)*r*.52f-yy,0};V v{cos(a)*spd,sin(a)*spd*.52f-h+264.f*age,0};V d=v*(.024f+.012f*rnd(gen));
+  if((g==2||final)&&k%3==0){float size=3.0f+4.6f*rnd(gen);V pts[3]={p+screen(a,size),p+screen(a+2.3f,size*.8f),p+screen(a+4.3f,size*.8f)};int xx=round(p.x),yy0=round(p.y);for(int y=max(0,yy0-5);y<min(H,yy0+6);y++)for(int x=max(0,xx-5);x<min(W,xx+6);x++){V z{float(x),float(y),0};float a0=(pts[1].x-pts[0].x)*(z.y-pts[0].y)-(pts[1].y-pts[0].y)*(z.x-pts[0].x),a1=(pts[2].x-pts[1].x)*(z.y-pts[1].y)-(pts[2].y-pts[1].y)*(z.x-pts[1].x),a2=(pts[0].x-pts[2].x)*(z.y-pts[2].y)-(pts[0].y-pts[2].y)*(z.x-pts[2].x);if((a0>=0&&a1>=0&&a2>=0)||(a0<=0&&a1<=0&&a2<=0))mix_body(x,y,V{89,64,42}*(.90f*f),.90f*f);}line(pts[0],pts[1],1,col*(95*f));}
+  else line(p,p-d,1.7f+f*.8f,mix(col,pearl,.42f)*(140*f));
+ }
+}
+void ending(){
+ if(t>=6.28f&&t<7.15f){float u=ramp(6.30f,7.04f,t);for(int g=0;g<5;g++){
+  vector<V> pts;for(int i=0;i<22;i++){float a=g*T/5+min(1.f,t-6.28f)*1.85f-i*.051f,rr=(165.f+20*sin(i*.27f))*(1-u)+i*2.3f;pts.push_back(GOAL+V{rr*cos(a),rr*.52f*sin(a)-42.f*(1-u),0});}
+  craft_ribbon(pts,hues[g],21.5f,1.42f*gate(6.28f,6.48f,6.95f,7.16f,t),t,g+35);V p=pts[0];glow(p,22,14,hues[g]*(100*gate(6.28f,6.43f,6.98f,7.12f,t)));
+ }}
+ impact(GOAL,0,t-7.04f,1.24f,true);
+ // Harmless wisps return to the existing slots, no new sword or combat contact.
+ if(t>7.28f&&t<7.88f)for(int g=0;g<5;g++){
+  float u=ramp(7.28f+g*.025f,7.87f,t);V a=GOAL+V{0,-26,0},d=mouth(g,7.87f);V b=a+V{-60,-102,0},c=d+V{100,-60,0};vector<V> pts;
+  for(int k=0;k<14;k++)pts.push_back(bez(a,b,c,d,max(0.f,u-k*.021f)));
+  float f=gate(7.28f,7.38f,7.79f,7.88f,t);craft_ribbon(pts,hues[g],6.8f,.50f*f,t,g);glow(pts[0],8,8,hues[g]*(54*f));
+ }
+}
+// Separate emission bloom calculated in small buffer and added only to preview; no camera warp or flash cut.
+static V bloom[180][320],tmpBloom[180][320],blur2[180][320];
+void blur(int r){for(int y=0;y<180;y++)for(int x=0;x<320;x++){V v{};for(int i=-r;i<=r;i++)v=v+bloom[y][clamp(x+i,0,319)];tmpBloom[y][x]=v*(1.f/(2*r+1));}for(int y=0;y<180;y++)for(int x=0;x<320;x++){V v{};for(int i=-r;i<=r;i++)v=v+tmpBloom[clamp(y+i,0,179)][x];bloom[y][x]=v*(1.f/(2*r+1));}}
+V fetchBloom(V a[180][320],int x,int y){float u=x*.25f,v=y*.25f;int i=min(318,int(u)),j=min(178,int(v));return mix(mix(a[j][i],a[j][i+1],sat(u-i)),mix(a[j+1][i],a[j+1][i+1],sat(u-i)),sat(v-j));}
+void finish(int frame,const char*layerDir){
+ for(int y=0;y<180;y++)for(int x=0;x<320;x++){V v{};for(int j=0;j<4;j++)for(int i=0;i<4;i++){V z=img[y*4+j][x*4+i];float p=max(z.x,max(z.y,z.z));v=v+z*(e((p-68.f)/155.f)/16.f);}bloom[y][x]=v;}
+ blur(2);memcpy(blur2,bloom,sizeof bloom);blur(6);
+ bool layers=layerDir&&(getenv("F19_EXPORT_ALL")!=nullptr||frame==27||frame==57||frame==74||frame==131||frame==218||frame==269);
+ static unsigned char rgba[H][W][4];static unsigned short emission[H][W][3];
+ for(int y=0;y<H;y++)for(int x=0;x<W;x++){
+  V E=img[y][x]+fetchBloom(blur2,x,y)*.21f+fetchBloom(bloom,x,y)*.14f;E=E*(.54f/255.f);
+  V b=body[y][x]+bg[y][x]*(1-coverage[y][x]);V c=b+E;
+  float peak=max(c.x,max(c.y,c.z));if(peak>.86f && max(E.x,max(E.y,E.z))>.0001f)c=c*((.86f+.14f*(1-exp(-(peak-.86f)/.35f)))/peak);
+  out[y][x][0]=u8pixel(srgb(c.x));out[y][x][1]=u8pixel(srgb(c.y));out[y][x][2]=u8pixel(srgb(c.z));
+  if(layers){float a=coverage[y][x];V s=a>.0001?body[y][x]*(1/a):V{};rgba[y][x][0]=u8pixel(srgb(s.x));rgba[y][x][1]=u8pixel(srgb(s.y));rgba[y][x][2]=u8pixel(srgb(s.z));rgba[y][x][3]=u8pixel(a*255);emission[y][x][0]=round(clamp(E.x/4.f,0.f,1.f)*65535);emission[y][x][1]=round(clamp(E.y/4.f,0.f,1.f)*65535);emission[y][x][2]=round(clamp(E.z/4.f,0.f,1.f)*65535);}
+ }
+ if(layers){char path[512];sprintf(path,"%s/%03d.rgba",layerDir,frame);FILE*f=fopen(path,"wb");fwrite(rgba,1,sizeof rgba,f);fclose(f);sprintf(path,"%s/%03d.em16",layerDir,frame);f=fopen(path,"wb");fwrite(emission,1,sizeof emission,f);fclose(f);}
+ fwrite(out,1,sizeof out,stdout);
+}
+void render(int frame,const char*layers){
+ t=frame/30.f;memset(img,0,sizeof img);memset(body,0,sizeof body);memset(coverage,0,sizeof coverage);
+ float alive=living(t),op=openAt(t);
+ shadeEllipse(HAP,56,25,.55f*alive,V{16,24,20});
+ float field=gate(1.04f,1.9f,7.52f,8.5f,t);
+ shadeEllipse(GOAL,204,115,.28f*field,V{24,31,22});
+ shadeEllipse(HAP+V{0,-69,0},114,127,.16f*alive,V{19,32,29});
+ formation(HAP,94,alive*.80f,false);formation(GOAL,161,gate(1.04f,1.76f,7.48f,8.48f,t)*.93f,true);
+ // Base source energy flows from the seal toward the five physical apertures.
+ for(int g=0;g<5;g++){
+  float f=gate(launch(g)-.30f,launch(g)-.07f,launch(g)+.15f,launch(g)+.30f,t)*alive;
+  V m=mouth(g,t);if(f>.01f){glow(m,24,20,hues[g]*(128*f));stamp(m,35,33,14,hues[g]*(100*f),t*2);
+   V a=fivePoint(HAP,68,g);vector<V> channel;for(int j=0;j<=14;j++){float k=j/14.f;V z=mix(m,a,k);z.x+=16*sin(pi*k)*sin(t*3+k*4+g);channel.push_back(z);}craft_ribbon(channel,hues[g],5.5f,.62f*f,t,g+73); }
+ }
+ for(int g=0;g<5;g++)for(int j=0;j<3;j++)ribbon(g,j);
+ // Physical prop is composited between rear and front energy, actual openable master.
+ V origin=hapPos(t);master(0,origin,0,alive);master(1,origin,-op,alive);master(2,origin,op,alive);master(3,origin,0,alive*(1-ramp(.45f,.94f,t)+ramp(7.58f,7.9f,t)),-25.f*sin(op));
+ for(int g=0;g<5;g++)for(int j=0;j<3;j++){
+  float a=launch(g)+j*.045f,b=hit(g);float vis=ramp(a,a+.10f,t)*(1-ramp(b-.025f,b+.12f,t));
+  if(vis>.001f)sword(g,j,min(t,b),vis);
+ }
+ for(int g=0;g<5;g++)impact(GOAL,g,t-hit(g),1.f,false);
+ ending();finish(frame,layers);
+}
+int main(int argc,char**argv){setupF19();const char*dir=getenv("F19_LAYER_DIR");for(int i=1;i<argc;i++)render(atoi(argv[i]),dir);}
