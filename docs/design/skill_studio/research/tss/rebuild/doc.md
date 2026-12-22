@@ -78,3 +78,73 @@ Rejected directions: poison stacks/dual strain in host (prior attempts, not suff
 - V06 · E · 6 E-only: 6 chủ tự tạo đám; 48 E; nguồn riêng, không tiêu đám người khác.
 
 Model only, no browser capture; exact collision temporal resolution, full skill native and visual quality not proven. Do not claim creative acceptance: owner must assess whether identity is compelling; 28 blank, no SK07 lock. No gameplay, Save, CI, main.
+
+## RESET-E02 — SK02–05 alternative study
+Noita Poison Arc (https://noita.wiki.gg/wiki/Magic): poison giữa projectile; Xayah (https://wiki.leagueoflegends.com/en-us/Xayah): đường vật thể ảnh hưởng trúng đích; GW2 Trick Shot (https://wiki.guildwars2.com/wiki/Trick_Shot_(thief)): chuyển mục tiêu theo hình học; LE Rogue (https://support.lastepoch.com/hc/en-us/articles/46362944419611-Rogue-Skill-Tree): nhịp đánh biến hóa. Loại sao chép hồi phi tiêu, nảy đơn thuần, stack/thu độc, DoT tròn và summon E.
+
+Reject: stack/cash-out is generic; poison cloud moving requires prior cloud and overlaps future zone skill; returning dart overlaps sword recall; autonomous venom creature consumes future F identity. Select trial of physical poison thread, not approved. Previous E01 remains in Git, not a second active design.
+
+1. Nhận diện: Độc Ti Phi Toa: hai phi toa nối bằng sợi độc ti. Toa đầu đâm trúng thân thật, toa còn lại siết độc ti quanh vật chủ hoặc vòng sang thân phụ. Thần cảnh căng sợi giữa hai điểm chạm, độc lực truyền qua những thân thật cắt sợi. Không đám khí, không độc ký sinh, không đòi F/P.
+
+2. Học: Nhân/Tiên/Thần L1–100, R1/R11/R21 chỉ điều kiện học; source/XP OPEN.
+
+3. Thông số: Aim5 ô, windup .42/period1.25/speed9 fixture; first-body swept. Toa hai R2.4 từ điểm đầu, đường cong .4s; độc tuyến bề rộng .28 + collider, LOS hai đầu; siết .32→.18s. Số minh họa, không chốt range/coeff.
+
+4. Kích hoạt / vòng đời: Một E root có grant hữu hạn, toa đầu trả một phần; phần còn lại đi qua nhịp siết hoặc đường vòng. Điểm đầu snapshot từ tâm thân trúng, không bám theo thân di động trong fixture; toa thứ hai đi Bézier, swept actual body, cản/miễn nhiễm mất phần dư. Nếu không có thân phụ chọn siết ngay, không teleport khi hụt. Thần phân remainder giữa thân giao tuyến có LOS; thân đầu có thể nhận phần hai nhưng không nhân toàn root. Không tồn tại DoT/đám/stock sau kết toán. Exact moving target/wall arbitration OPEN.
+
+5. Biến cố: N/A — chưa có chuyên tinh có tradeoff đủ khác. N/A — không bắt lottery cho E. N/A — giữ E gọn.
+
+6. Thành thạo: Nhân L1 hai toa siết cùng thân, L25 tinh luyện, L50 siết nhanh, L75/100 chất lượng; Tiên L1 kế thừa Nhân100, L25 tinh luyện, L50 toa hai quét sang thân phụ hợp lệ, L75/100 chất lượng; Thần L1 giữ Tiên100, L25/50 tinh luyện, L75 chọn đích theo đường độc ti có nhiều thân thật và căng tuyến, L100 hoàn thiện. Exact coefficients/milestones/XP OPEN.
+
+7. Chuyên tinh: N/A — chưa có chuyên tinh có tradeoff đủ khác.
+
+8. Tương tác: Một E root có grant hữu hạn, toa đầu trả một phần; phần còn lại đi qua nhịp siết hoặc đường vòng. Điểm đầu snapshot từ tâm thân trúng, không bám theo thân di động trong fixture; toa thứ hai đi Bézier, swept actual body, cản/miễn nhiễm mất phần dư. Nếu không có thân phụ chọn siết ngay, không teleport khi hụt. Thần phân remainder giữa thân giao tuyến có LOS; thân đầu có thể nhận phần hai nhưng không nhân toàn root. Không tồn tại DoT/đám/stock sau kết toán. Exact moving target/wall arbitration OPEN. Typed stat/gear/CF02 OPEN; chưa thiết kế F/P.
+
+9. AI / PvE: Auto đứng đánh, Boss đơn chọn siết, Tiên chọn thân phụ gần có đường thông, Thần ưu tiên đường có nhiều thân hiện hữu. Không cưỡng ép di chuyển. Cần kiểm tra moving target, lựa chọn tập trung vs phân tán theo HP và cơ hội trước khi chốt.
+
+10. Trình bày: Song toa phóng / Toa đầu chạm / Toa hai cuộn hoặc quét cung / Sợi căng và độc chạy / Tắt · proxy
+
+11. Bằng chứng: Noita Poison Arc (https://noita.wiki.gg/wiki/Magic): poison giữa projectile; Xayah (https://wiki.leagueoflegends.com/en-us/Xayah): đường vật thể ảnh hưởng trúng đích; GW2 Trick Shot (https://wiki.guildwars2.com/wiki/Trick_Shot_(thief)): chuyển mục tiêu theo hình học; LE Rogue (https://support.lastepoch.com/hc/en-us/articles/46362944419611-Rogue-Skill-Tree): nhịp đánh biến hóa. Loại sao chép hồi phi tiêu, nảy đơn thuần, stack/thu độc, DoT tròn và summon E. Nhân1 8 lần siết; Thần100 Boss 8 lần, không cần thân phụ. So cũ Boss 89.6 vs mới 128.0 HP fixture, không cân bằng. Tiên50 8 toa chạm thân phụ; Thần100 8 đường căng, max 3 thân trên chính sợi ti. Tường 0 cast; 6 chủ độc lập 6; mọi root grant=paid+discard+remaining.
+
+12. Quyết định: Ứng viên, không LOCK. So với Độc Vụ: mỗi root tự hoàn thành; còn nguy cơ giống chain attack nếu đường ti không có ý nghĩa.
+
+01. Định danh: Độc Ti Phi Toa: hai phi toa nối bằng sợi độc ti. Toa đầu đâm trúng thân thật, toa còn lại siết độc ti quanh vật chủ hoặc vòng sang thân phụ. Thần cảnh căng sợi giữa hai điểm chạm, độc lực truyền qua những thân thật cắt sợi. Không đám khí, không độc ký sinh, không đòi F/P. (CANDIDATE / OPEN)
+
+02. Nguồn: Noita Poison Arc (https://noita.wiki.gg/wiki/Magic): poison giữa projectile; Xayah (https://wiki.leagueoflegends.com/en-us/Xayah): đường vật thể ảnh hưởng trúng đích; GW2 Trick Shot (https://wiki.guildwars2.com/wiki/Trick_Shot_(thief)): chuyển mục tiêu theo hình học; LE Rogue (https://support.lastepoch.com/hc/en-us/articles/46362944419611-Rogue-Skill-Tree): nhịp đánh biến hóa. Loại sao chép hồi phi tiêu, nảy đơn thuần, stack/thu độc, DoT tròn và summon E. (CANDIDATE / OPEN)
+
+03. Phản biện: Bỏ stack/thu độc, đám cố định, summon E; chọn vật thể nối hai đầu (CANDIDATE / OPEN)
+
+04. Sáng tạo: Độc Ti Phi Toa: hai phi toa nối bằng sợi độc ti. Toa đầu đâm trúng thân thật, toa còn lại siết độc ti quanh vật chủ hoặc vòng sang thân phụ. Thần cảnh căng sợi giữa hai điểm chạm, độc lực truyền qua những thân thật cắt sợi. Không đám khí, không độc ký sinh, không đòi F/P. (CANDIDATE / OPEN)
+
+05. Payoff: Nhân1 8 lần siết; Thần100 Boss 8 lần, không cần thân phụ. So cũ Boss 89.6 vs mới 128.0 HP fixture, không cân bằng. Tiên50 8 toa chạm thân phụ; Thần100 8 đường căng, max 3 thân trên chính sợi ti. Tường 0 cast; 6 chủ độc lập 6; mọi root grant=paid+discard+remaining. (SCOPED MODEL / OPEN)
+
+06. Học: Nhân/Tiên/Thần L1–100, R1/R11/R21 chỉ điều kiện học; source/XP OPEN. (CANDIDATE / OPEN)
+
+07. Tiến hóa: Nhân L1 hai toa siết cùng thân, L25 tinh luyện, L50 siết nhanh, L75/100 chất lượng; Tiên L1 kế thừa Nhân100, L25 tinh luyện, L50 toa hai quét sang thân phụ hợp lệ, L75/100 chất lượng; Thần L1 giữ Tiên100, L25/50 tinh luyện, L75 chọn đích theo đường độc ti có nhiều thân thật và căng tuyến, L100 hoàn thiện. Exact coefficients/milestones/XP OPEN. (CANDIDATE / OPEN)
+
+08. Chuyên hóa: N/A — chưa có chuyên tinh có tradeoff đủ khác. (CANDIDATE / OPEN)
+
+09. Biến cố: N/A — chưa có chuyên tinh có tradeoff đủ khác. N/A — không bắt lottery cho E. N/A — giữ E gọn. (CANDIDATE / OPEN)
+
+10. Không gian/thời gian: Aim5 ô, windup .42/period1.25/speed9 fixture; first-body swept. Toa hai R2.4 từ điểm đầu, đường cong .4s; độc tuyến bề rộng .28 + collider, LOS hai đầu; siết .32→.18s. Số minh họa, không chốt range/coeff. (CANDIDATE / OPEN)
+
+11. Quyền/tương tác: Một E root có grant hữu hạn, toa đầu trả một phần; phần còn lại đi qua nhịp siết hoặc đường vòng. Điểm đầu snapshot từ tâm thân trúng, không bám theo thân di động trong fixture; toa thứ hai đi Bézier, swept actual body, cản/miễn nhiễm mất phần dư. Nếu không có thân phụ chọn siết ngay, không teleport khi hụt. Thần phân remainder giữa thân giao tuyến có LOS; thân đầu có thể nhận phần hai nhưng không nhân toàn root. Không tồn tại DoT/đám/stock sau kết toán. Exact moving target/wall arbitration OPEN. (SCOPED MODEL / OPEN)
+
+12. AI/thất bại: Auto đứng đánh, Boss đơn chọn siết, Tiên chọn thân phụ gần có đường thông, Thần ưu tiên đường có nhiều thân hiện hữu. Không cưỡng ép di chuyển. Cần kiểm tra moving target, lựa chọn tập trung vs phân tán theo HP và cơ hội trước khi chốt. (CANDIDATE / OPEN)
+
+13. Mỹ thuật: Song toa phóng / Toa đầu chạm / Toa hai cuộn hoặc quét cung / Sợi căng và độc chạy / Tắt (CANDIDATE / OPEN)
+
+14. Moving concept: Event-linked proxy, chưa Chromium. (CANDIDATE / OPEN)
+
+15. Phản chứng: Noita Poison Arc (https://noita.wiki.gg/wiki/Magic): poison giữa projectile; Xayah (https://wiki.leagueoflegends.com/en-us/Xayah): đường vật thể ảnh hưởng trúng đích; GW2 Trick Shot (https://wiki.guildwars2.com/wiki/Trick_Shot_(thief)): chuyển mục tiêu theo hình học; LE Rogue (https://support.lastepoch.com/hc/en-us/articles/46362944419611-Rogue-Skill-Tree): nhịp đánh biến hóa. Loại sao chép hồi phi tiêu, nảy đơn thuần, stack/thu độc, DoT tròn và summon E. Nhân1 8 lần siết; Thần100 Boss 8 lần, không cần thân phụ. So cũ Boss 89.6 vs mới 128.0 HP fixture, không cân bằng. Tiên50 8 toa chạm thân phụ; Thần100 8 đường căng, max 3 thân trên chính sợi ti. Tường 0 cast; 6 chủ độc lập 6; mọi root grant=paid+discard+remaining. (SCOPED MODEL / OPEN)
+
+16. Giữ/loại: Độc Vụ nén phần dư và vùng đẩy; Phi Toa chuyển hình học ngay trong một E (CANDIDATE / OPEN)
+
+17. Câu hỏi: Boss siết; bầy tuyến căng; miss mất dư; kiểm tra moving/target policy OPEN. (CANDIDATE / OPEN)
+
+18. Quyết định: Ứng viên, không LOCK. So với Độc Vụ: mỗi root tự hoàn thành; còn nguy cơ giống chain attack nếu đường ti không có ý nghĩa. (CANDIDATE / OPEN)
+
+T01 · E · Nhân1 8 lần siết; Thần100 Boss 8 lần, không cần thân phụ. So cũ Boss 89.6 vs mới 128.0 HP fixture, không cân bằng.
+T02 · E · Tiên50 8 toa chạm thân phụ; Thần100 8 đường căng, max 3 thân trên chính sợi ti.
+T03 · E · Tường 0 cast; 6 chủ độc lập 6; mọi root grant=paid+discard+remaining.
+No actual browser; no F01, no revival old skills, no final numbers, no gameplay/main.
