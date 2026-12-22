@@ -1031,7 +1031,9 @@
           "skill design",
           "passive skill",
           "348 ky nang",
-          "chuyen tinh"
+          "chuyen tinh",
+          "quy trinh lam skill",
+          "quy trinh lam ky nang"
         ],
         "priority": 48
       },
@@ -1361,6 +1363,18 @@
     "scoped_policy": "docs/operations/luna/AGENTS_SCOPED_POLICY.md",
     "vfx_policy": ".agents/skills/tmb-vfx-art-director/references/VFX_SKILL_POLICY.md",
     "method_sources": {
+      "skills": {
+        "document": "docs/design/skill_studio/README.md",
+        "required_sections": [
+          "standard-school-level-skill-production-workflow--owner-2026-12-21-ict",
+          "mandatory-combat-identity-range-and-full-skill-completeness--owner-2026-12-21-ict",
+          "risk-based-individual-skill-verification--owner-2026-12-21-ict",
+          "cinematic-body-action-priority-and-time-boxed-concept-review--owner-2026-12-22-ict",
+          "current-normative-interpretation--checklist-self-critique-2026-12-22-ict"
+        ],
+        "form": "docs/design/skill_studio/research/SWORD_SKILL_REVIEW_STANDARD_FORM.md",
+        "rule": "Recover the current authorized school and actual source family inventory from existing Skill Studio INDEX / decisions / scoped checkpoint; shared SK01–SK10 and 12/18 form, later normative interpretation controls. One school batch, individual moving concept, decisive risk-based evidence, grouped owner creative decision; no new engine or blanket QA. Sword directions selected at 15e921c0 and 3217af3e, art/numeric/native remain separate. No automatic new-school authorization, no runtime writes or HOLD activation. SK08 uses existing VFX specialist/Handbook when separately authorized."
+      },
       "vfx": {
         "handbook": ".agents/skills/tmb-vfx-art-director/references/VFX_PRODUCTION_HANDBOOK.md",
         "required_sections": [

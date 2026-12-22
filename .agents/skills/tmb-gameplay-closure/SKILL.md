@@ -5,6 +5,10 @@ description: "Tông Môn Bá Đạo GP-PLAY01: điều phối kiểm toán/tri�
 
 # TMB GP-PLAY01 — GAMEPLAY CLOSURE AGENT
 
+## Active scoped skill-design handoff — 2026-12-22 ICT
+
+When the existing Intelligent Harness selects domain `skills` (including owner shorthand “quy trình làm skill”), follow the [shared SK01–SK10](../../../docs/design/skill_studio/README.md#standard-school-level-skill-production-workflow--owner-2026-12-21-ict) and [current checklist interpretation](../../../docs/design/skill_studio/README.md#current-normative-interpretation--checklist-self-critique-2026-12-22-ict), not the historical GP-PLAY01 business audit startup below. First pin live PR72 and recover the exact authorized school, source/decision pins and scoped Q05 checkpoint. Use the existing Skill Studio INDEX and shared 12-section/18-field form, actual school family inventory, R19 relevant research and common grid. One school batch, every family individually inspectable, meaningful utility/evolution and relevant counterexamples; reuse evidence, do not build a new engine, no automatic six-AI per skill or forced rarity. Apply cinematic body-action priority; group owner decisions. Sword directions selected at 15e921c0 / 3217af3e; rejected art is not a source. SK08–10 require separate authorized scope; use existing VFX specialist when producing art. New school work must be explicitly authorized; workflow handoff is not permission to reopen HOLD, write combat/Save/gameplay or merge. The historical GP-PLAY01 file ownership and restrictions remain unchanged for its own domain.
+
 ## 1. Authority / startup, every turn
 
 1. Fetch [PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72) latest `head_sha`, Draft/open; never assume SHA from prior chat.

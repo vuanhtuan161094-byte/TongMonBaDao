@@ -30,7 +30,7 @@ function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
  const qmap={save:"Q01",economy:"Q02",pve:"Q03",sect_map:"Q04",uiux:"Q04",skills:"Q05",combat:"Q05",art:"Q06",vfx:"Q06"};
  const queue=qmap[domain];
  const candidates=lines.map((s,i)=>({s,i:i+1})).filter(({s,i})=>i<=6&&s.length||domain&&s.startsWith("| "+domain+" |")||queue&&new RegExp("^\\d+\\. \\*\\*"+queue+"\\b").test(s));
- const out={head,branch,canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],...(["skills","combat"].includes(domain)?{documents:route.documents}:{}),...(domain==="vfx"?{method_sources:route.method_sources}:{}),checkpoint_chars:checkpoint.length,detail_paths:index.checkpoint_sections?.[domain]||[],excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Open detail_paths and read omitted relevant ranges and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
+ const out={head,branch,canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],...(["skills","combat"].includes(domain)?{documents:route.documents}:{}),...(["vfx","skills"].includes(domain)?{method_sources:route.method_sources}:{}),checkpoint_chars:checkpoint.length,detail_paths:index.checkpoint_sections?.[domain]||[],excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Open detail_paths and read omitted relevant ranges and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
  const size=()=>JSON.stringify(out).length;
  for(const {s,i} of candidates){
   const limit=i<=6?1000:2400;
@@ -56,6 +56,10 @@ function selfTest(index,checkpoint,head,branch){
  for(const domain of ["vfx","pve","uiux","save","economy","sect_map","ci"]){const route=routeTask(index,"",domain); const packet=recoveryPacket(index,checkpoint,route,head,branch);check(JSON.stringify(packet).length<=12000&&packet.head===head&&packet.excerpts.some(x=>x.excerpt.startsWith("| "+domain+" |"))&&packet.omitted,"recovery "+domain);}
  const vfxRoute=routeTask(index,"Sản xuất VFX kiếm dùng harness"),vfxRecovery=recoveryPacket(index,checkpoint,vfxRoute,head,branch);
  check(vfxRecovery.method_sources?.handbook===index.skill_routing.method_sources.vfx.handbook&&vfxRecovery.method_sources.required_sections[0]==="active-vfx-production-standard"&&vfxRecovery.skills.includes(".agents/skills/tmb-vfx-art-director/SKILL.md")&&JSON.stringify(vfxRecovery).length<=12000,"VFX recovery preserves active production route");
+ for(const task of ["quy trình làm skill","quy trình làm skill Đao Tu","quy trình làm kỹ năng"]){
+  const routed=routeTask(index,task);check(routed.status==="routed"&&routed.domain==="skills"&&routed.skills.includes(".agents/skills/tmb-gameplay-closure/SKILL.md")&&routed.skills.length<=2,task);
+  const packet=recoveryPacket(index,checkpoint,routed,head,branch);check(packet.method_sources?.document==="docs/design/skill_studio/README.md"&&packet.method_sources.required_sections.includes("current-normative-interpretation--checklist-self-critique-2026-12-22-ict")&&JSON.stringify(packet).length<=12000,task+" recovery");
+ }
  for(const d of ["skills","combat"]){
   const p=recoveryPacket(index,checkpoint,routeTask(index,"",d),head,branch);
   for(const f of ["SKILL_KNOWLEDGE_MASTER_INDEX_R19.md","TMB_COMBAT_FOUNDATION_DESIGN_CF02.md","tss/rebuild/README.md"])
