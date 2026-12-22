@@ -681,3 +681,47 @@ jobs:
           path: celestial-output/
           retention-days: 14
           if-no-files-found: warn
+
+  character-garment-cloth:
+    if: ${{ contains(github.event.head_commit.message, 'gcs01 real cloth simulation') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Acquire pinned reviewed OpenSew source and CC0 fitting avatar
+        run: |
+          set -euo pipefail
+          mkdir -p gcs-output "$RUNNER_TEMP/gcs"
+          git init -q "$RUNNER_TEMP/gcs/opensew"
+          git -C "$RUNNER_TEMP/gcs/opensew" fetch --depth=1 https://github.com/MarcelloMorettoni/opensew-2.git 86b432238464d88e3d2c5e1cf3fbf693f1e51722
+          git -C "$RUNNER_TEMP/gcs/opensew" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/gcs/opensew" rev-parse HEAD)" = 86b432238464d88e3d2c5e1cf3fbf693f1e51722
+          test "$(git -C "$RUNNER_TEMP/gcs/opensew" hash-object clothing_design/assets/default_man.blend)" = 25bf00808beb32593de161d70ebdb3d2866550a8
+      - name: Reuse existing verified Blender 4.5.3 toolchain
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/gcs"
+          B=https://download.blender.org/release/Blender4.5
+          curl -fL --retry 3 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fL --retry 3 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/gcs/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
+      - name: Draft four flat panels, sew and settle in actual Blender solver
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          python3 -m py_compile "$D/bpcf01_gcs01.py"
+          blender -b -t 4 --python-exit-code 1 --python "$D/bpcf01_gcs01.py" -- "$RUNNER_TEMP/gcs/opensew" gcs-output 2>&1 | tee gcs-output/blender.log
+          python3 -c 'import json; r=json.load(open("gcs-output/receipt.json")); assert r["status"]=="RENDERED_PENDING_VISUAL" and r["frames_advanced"]>0 and len(r["renders"])==4 and not r["master_approved"]'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gcs01-cloth-review-${{ github.sha }}
+          path: gcs-output/
+          retention-days: 14
