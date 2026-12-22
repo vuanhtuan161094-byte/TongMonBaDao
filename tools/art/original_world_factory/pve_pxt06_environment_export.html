@@ -156,8 +156,17 @@ window.exportMasters=async()=>{
   });
   const bin=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,maxTextureSize:2048,includeCustomExtensions:false});
   if(!(bin instanceof ArrayBuffer))throw Error('Expected binary glTF '+id);
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bin],{type:'model/gltf-binary'}));a.download=id+'.glb';a.click();
-  out.push({id,source_commit:'3882274d58905ed8f01ed8d6dd57eb2c1db53c08',method,bounds:[local.min.toArray(),local.max.toArray()],meshes,cutout_meshes:cutout,bytes:bin.byteLength,canonical_activation:false});
+  const row={id,source_commit:'3882274d58905ed8f01ed8d6dd57eb2c1db53c08',method,bounds:[local.min.toArray(),local.max.toArray()],meshes,cutout_meshes:cutout,bytes:bin.byteLength,canonical_activation:false};
+  // Acknowledge each bounded chunk and each complete file before exporting the next.
+  const bytes=new Uint8Array(bin);
+  for(let offset=0;offset<bytes.length;offset+=262144){
+    const chunk=bytes.subarray(offset,Math.min(offset+262144,bytes.length));
+    let binary='';
+    for(let j=0;j<chunk.length;j+=16384)binary+=String.fromCharCode(...chunk.subarray(j,j+16384));
+    await window.writeMasterChunk(id,offset,btoa(binary));
+  }
+  await window.finishMaster(row);
+  out.push(row);
  }
  return out;
 };

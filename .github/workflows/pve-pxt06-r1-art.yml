@@ -790,6 +790,16 @@ jobs:
           path: environment-source/
           if-no-files-found: error
           retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: jx3d-environment-source-partial
+          path: |
+            environment-source/*.glb
+            environment-source/source_receipt*.json
+            environment-review/harness.json
+          if-no-files-found: warn
+          retention-days: 30
 
   jx3d-environment-library-render:
     needs: jx3d-environment-library-export
