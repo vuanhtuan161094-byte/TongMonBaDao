@@ -8,7 +8,7 @@ import numpy as np
 from mathutils import Vector
 up,out=map(lambda x:Path(x).resolve(),sys.argv[sys.argv.index("--")+1:])
 out.mkdir(parents=True,exist_ok=True)
-receipt={"status":"STARTED","master_approved":False,"runtime_activation":False,
+receipt={"status":"STARTED","revision":"R2","master_approved":False,"runtime_activation":False,
          "backend":"OpenSew / Blender Cloth","upstream":"86b432238464d88e3d2c5e1cf3fbf693f1e51722",
          "avatar":"OpenSew Theo CC0 MakeHuman full fitting body",
          "blender":bpy.app.version_string,"renders":[]}
@@ -34,7 +34,7 @@ b="""                face = bm.faces.new([vmap[i] for i in poly.vertices])
                     co = local[loop.vert]
                     u = (co.x-xmin)/max(1e-8,xmax-xmin)
                     v = (co.z-zmin)/max(1e-8,zmax-zmin)
-                    loop[pattern_uv].uv = ((gi%2 + .025+.95*u)/2, (gi//2 + .025+.95*v)/2)"""
+                    loop[pattern_uv].uv = ((gi%3 + .025+.95*u)/3, (gi//3 + .025+.95*v)/2)"""
 assert s.count(a)==1
 # Move bounds calculation outside per-face loop (exact same coordinates).
 b=b.replace("                xmin = min(v.co.x for v in ob.data.vertices)\n                xmax = max(v.co.x for v in ob.data.vertices)\n                zmin = min(v.co.z for v in ob.data.vertices)\n                zmax = max(v.co.z for v in ob.data.vertices)\n","")
@@ -63,57 +63,54 @@ receipt["measurements_m"]={k:float(avatar.z_of(m,k)) for k in ("neck","shoulder"
 receipt["body_vertices"]=len(body.data.vertices)
 receipt["avatar_blend_sha256"]=sha(up/"clothing_design/assets/default_man.blend")
 save()
-# Long closed robe baseline: actual 2D front/back and set-in sleeve panels.
-# Longer flared hem, lower V neckline, wider cuff. Not historical Hanfu cross-collar.
-old=library.PRESETS["DRESS"]
+# R2: tailor-derived front halves and back, stronger fitted set-in sleeve block.
+# Keep neckline and shoulder seams of the upstream jacket; close front below neck.
+old=library.PRESETS["JACKET"]
 draft={}
-def robe(m,fit=.16):
+def robe(m,fit=.14):
     arm=sum(m["limbs"][k]["len"] for k in ("arm_l","farm_l"))
-    pieces,seams=library.preset_dress(m,fit=fit,length_to="ankle",flare=1.85,sleeve_len=arm*1.04)
-    # Lift hem to mid-calf, keep all shoulder and armhole seam endpoints intact.
-    # Both side seams receive the same transform, preserving pairing.
-    lower=.16
+    pieces,seams=library.preset_jacket(m,fit=fit,length_to="ankle",sleeve_len=arm*1.15,closed_front=True)
+    seams += [("Front_L","lapel_L","Front_R","lapel_R",True),
+              ("Front_L","vent_L","Front_R","vent_R",True)]
     for p in pieces:
-        if p["name"] in ("Front","Back"):
+        if p["name"] in ("Front_L","Front_R","Back"):
             bottom=min(float(v.y) for _,ps in p["segs"] for v in ps)
             def remap(v):
                 y=float(v.y)
-                t=max(0,min(1,(-y-.30)/max(.01,-bottom-.30)))
-                return Vector((v.x,y+lower*t))
+                t=max(0,min(1,(-y-.44)/max(.01,-bottom-.44)))
+                return Vector((v.x*(1+.24*t),y+.08*t))
             p["segs"]=[(k,[remap(v) for v in vs]) for k,vs in p["segs"]]
-            p["height"]+=lower*.5/m["height"]
-            if p["name"]=="Front":
-                for j,(k,vs) in enumerate(p["segs"]):
-                    if k=="neck":
-                        a,b=vs[0],vs[-1]
-                        p["segs"][j]=(k,[a,Vector((.012,-.105)),b])
-        elif p["name"].startswith("Sleeve"):
-            bottom=min(float(v.y) for _,vs in p["segs"] for v in vs)
-            p["segs"]=[(k,[Vector((v.x*(1+.27*max(0,min(1,v.y/bottom))) if v.y<0 else v.x,v.y)) for v in vs]) for k,vs in p["segs"]]
+            p["height"]+=.04/m["height"]
+        else:
+            # Do not widen or warp the cap. Move initial sleeve toward shoulder.
+            p["height"]=.12
+            p["ease"]=.045
     draft["pieces"]=[{"name":p["name"],"anchor":p["anchor"],"segments":[{"name":n,"xy_m":[list(map(float,v)) for v in vs]} for n,vs in p["segs"]]} for p in pieces]
     draft["seams"]=[list(s) for s in seams]
     return pieces,seams
-library.PRESETS["DRESS"]=("Thanh Van long robe",robe)
+library.PRESETS["JACKET"]=("Thanh Van tailored long robe R2",robe)
 sc.cd.resolution=.018
-sc.cd.fabric='LIGHT'
-sc.cd.stitch_frames=40;sc.cd.settle_frames=80
+sc.cd.fabric='CRISP'
+sc.cd.stiff_bend=9.0
+sc.cd.shrink=0.0
+sc.cd.stitch_frames=50;sc.cd.settle_frames=90
 sc.cd.stitch_gravity=.12
 sc.cd.quality=12
 sc.cd.self_collision=True
 sc.cd.subdiv_levels=1;sc.cd.subdiv_render=2
-assert bpy.ops.cd.add_garment(preset='DRESS',fit=.16,name="ThanhVan") == {'FINISHED'}
-library.PRESETS["DRESS"]=old
+assert bpy.ops.cd.add_garment(preset='JACKET',fit=.14,name="ThanhVan") == {'FINISHED'}
+library.PRESETS["JACKET"]=old
 g=build.garment_object(ctx,create=False)
 assert g and len(g.data.vertices)>300
 receipt["panels"]=len(draft["pieces"])
 receipt["seams"]=len(draft["seams"])
 receipt["initial_sewing_edges"]=len(build.loose_edges(g.data))
 receipt["initial_vertices"]=len(g.data.vertices)
-assert receipt["panels"]==4 and receipt["initial_sewing_edges"]>30
+assert receipt["panels"]==5 and receipt["initial_sewing_edges"]>30
 assert g.data.uv_layers
 # 2D pattern archive: exact outlines and seam labels, not generated garment illustration.
 (out/"pattern.json").write_text(json.dumps(draft,indent=2))
-svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900"><rect width="1400" height="900" fill="#f6f4ef"/>']
+svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="900" viewBox="0 0 1750 900"><rect width="1750" height="900" fill="#f6f4ef"/>']
 for i,p in enumerate(draft["pieces"]):
     coords=[v for seg in p["segments"] for v in seg["xy_m"]]
     lo=[min(v[k] for v in coords) for k in (0,1)]
@@ -154,34 +151,34 @@ receipt.update({"sim_seconds":round(time.monotonic()-t,2),
 assert all(math.isfinite(c) for v in vv for c in v)
 assert sim.freeze_garment(ctx,g)
 assert g.data.uv_layers and len(g.data.polygons)>100
+import bmesh
+bm=bmesh.new();bm.from_mesh(g.data)
+receipt["boundary_edges_after_weld"]=sum(e.is_boundary for e in bm.edges)
+receipt["nonmanifold_nonboundary_edges"]=sum(not e.is_manifold and not e.is_boundary for e in bm.edges)
+bm.free()
 receipt["uv_loops_after_weld"]=len(g.data.uv_layers.active.data)
 receipt["status"]="SIMULATED_PENDING_VISUAL";save()
 # Authored pattern-space silk atlas, not a borrowed JX3 texture.
 N=1024
-Y,X=np.mgrid[0:N,0:N];u=((X/N*2)%1-.025)/.95;v=((Y/N*2)%1-.025)/.95
-tile=(X>=N/2).astype(int)+2*(Y>=N/2).astype(int)
+Y,X=np.mgrid[0:N,0:N];u=((X/N*3)%1-.025)/.95;v=((Y/N*2)%1-.025)/.95
+tile=np.minimum(2,(X*3//N))+3*(Y>=N/2).astype(int)
 base=np.zeros((N,N,4),np.float32);base[:,:,:3]=[.055,.22,.24];base[:,:,3]=1
 weave=.015*(np.sin(X*.63)*np.sin(Y*.78))
 base[:,:,:3]+=weave[:,:,None]
-# Hem/cuff border with paired lines and restrained cloud-wave embroidery.
-border=(v>.038)&(v<.115)
-wave=np.abs(np.sin(u*math.pi*12+v*45))<.10
-gold=border&wave | (np.abs(v-.04)<.006) | (np.abs(v-.113)<.004)
-# Upper chest paired embroidered motifs on front/back panels only.
-cx=(u-.5);cy=v-.75
-r=np.sqrt(cx*cx+(cy*.75)**2)
-motif=(tile<2)&(np.abs(r-.12)<.004)&(np.cos(np.arctan2(cy,cx)*8)>.0)
-gold|=motif
-base[border,:3]=[.021,.075,.085]
-base[gold,:3]=[.67,.44,.17]
+# Restrained dark silk facing, hem embroidery and repeating diamond lattice.
+border=((v>.035)&(v<.105)) | ((u>.025)&(u<.075)) | ((u>.925)&(u<.975))
+lattice=(np.abs(np.sin((u*10+v*12)*math.pi))<.10)|(np.abs(np.sin((u*10-v*12)*math.pi))<.10)
+gold=(border&lattice) | (np.abs(v-.035)<.003) | (np.abs(v-.105)<.003)
+base[border,:3]=[.016,.062,.068]
+base[gold,:3]=[.56,.36,.15]
 img=bpy.data.images.new("GCS01 woven brocade 1024",width=N,height=N,alpha=True)
 img.pixels.foreach_set(np.clip(base,0,1).ravel())
 img.filepath_raw=str(out/"silk_albedo.png");img.file_format='PNG';img.save();img.pack()
 mat=bpy.data.materials.new("GCS01 jade silk | woven trim");mat.use_nodes=True
 nt=mat.node_tree;bs=nt.nodes.get("Principled BSDF")
-bs.inputs["Roughness"].default_value=.41
-if "Sheen Weight" in bs.inputs:bs.inputs["Sheen Weight"].default_value=.32
-if "Anisotropic IOR Level" in bs.inputs:bs.inputs["Anisotropic IOR Level"].default_value=.18
+bs.inputs["Roughness"].default_value=.64
+if "Sheen Weight" in bs.inputs:bs.inputs["Sheen Weight"].default_value=.18
+if "Anisotropic IOR Level" in bs.inputs:bs.inputs["Anisotropic IOR Level"].default_value=.08
 tex=nt.nodes.new("ShaderNodeTexImage");tex.image=img
 nt.links.new(tex.outputs["Color"],bs.inputs["Base Color"])
 uv=nt.nodes.new("ShaderNodeUVMap");uv.uv_map=g.data.uv_layers.active.name
@@ -228,5 +225,5 @@ receipt["blend_sha256"]=sha(out/"02_sewn_robe.blend")
 receipt["glb_sha256"]=sha(out/"robe.glb")
 receipt["status"]="RENDERED_PENDING_VISUAL"
 receipt["fit_candidate"]=receipt["inside_fraction"]<.02 and receipt["remaining_loose_edges"]==0
-receipt["limitations"]="Closed long robe block, not historical cross-collar Hanfu; fitting avatar only; no JX3 head fit, texture baking or production retopology claimed. UV transfer preserved through solver; procedural silk image + shader, no sculpt normal/AO bake."
+receipt["limitations"]="Tailored five-panel closed robe block, not historical cross-collar Hanfu; fitting avatar only; no JX3 head fit, texture baking or production retopology claimed. UV transfer preserved through solver; procedural silk image + shader, no sculpt normal/AO bake."
 save()
