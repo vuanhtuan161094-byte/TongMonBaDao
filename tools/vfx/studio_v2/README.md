@@ -50,3 +50,19 @@ The 2026-12-07 2D-game restriction remains in force for the game runtime and all
 - Three.js 0.170.0, fixed isometric camera, source AnimationMixer, bone-driven spine/neck/tail ribbons, particle wake, separate emission pass and eight fixed-camera world headings.
 - Exact source hash and CC BY 4.0 attribution are mandatory. The previous Blender/NumPy failure is not the renderer for this experiment; do not replace Three.js with another Blender audition.
 - Native Godot/Web and owner art gates remain separate. No gameplay, Save, VFX/PvE HOLD or engine changes.
+
+
+## F10 craft transfer — 2026-12-22 (isolated source candidate)
+
+Owner authorizes A — VFX STUDIO TECHNICAL OVERHAUL from 3e1a05d7, live PR72. Existing Harness routed coordinator + VFX Art Director and executed existing pure routing selfTest (59 checks); active P0–P6 / JX craft contract read. No new Studio or new QA. The executable source extension [apply_f10_craft.py](craft/apply_f10_craft.py) and [craft_material.hpp](craft/craft_material.hpp) adapts the original user-supplied F10 C++ rain renderer (F10-LinhKiem.zip SHA256 2e994cc41b497d225ae9d88fd0cf1506bb1a4ad2b5baa3ea15d0e34ee82fa8aa), not the rejected F19 cylinder. Exact ZIP checksum, CRC and patch anchors verified; original source retained, derived source in fresh output directory. This is an opt-in craft path within existing Studio V2, not a rewrite of legacy compose.py or default renderer. Source master assets remain separate in Library. See [actual render receipt](craft/manifest.json).
+
+```sh
+python tools/vfx/studio_v2/craft/apply_f10_craft.py --archive /path/F10-LinhKiem.zip --out /tmp/f10-craft
+cd /tmp/f10-craft
+g++ -O3 -ffast-math -march=native -std=c++17 rain.cpp -o rain_craft
+./rain_craft $(seq 0 2 442) | ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -r 30 -s 1280x720 -i - -c:v libx264 -crf 17 -pix_fmt yuv420p silent.mp4
+python rain.py
+ffmpeg -y -v error -i silent.mp4 -i flower.wav -c:v copy -c:a aac -b:a 192k -movflags +faststart F10_After.mp4
+```
+
+Actual result: both original and modified C++ rendered 222 frames at 1280x720/30fps (7.4s; source clock 60Hz, alternate samples), identical original camera, paths, timing and soundtrack. Original plus revised energy body/independent emission computation, history-based tapered textured ribbon with longitudinal flow and coverage/edge/core masks, phase-dependent sigil/node lighting, ground-bound expanding pressure/fracture/local illumination, selective FX-only bloom. Source and mask sampled from actual original asset pack. Before/after visual inspection at 1.60, 2.40, 4.43, 5.05s: new impact less blown out and clearer formation, but blue flight is dimmer/thinner in places and pressure ring still subtle. This is a bounded technical proof, NOT approved art, whole-studio completion, independent alpha/emission atlas export, 3D ribbon mesh, actual Golden Map/actor or native Web. Current original perspective source camera deliberately unchanged for A/B; do not claim current game projection. No performance improvement claimed. No game assets, gameplay, VFX HOLD, CI or main changes. Reuse this module for future authorized source work; next extend actual F19 hero and authored motion and then true RGBA/emission export in existing path, not another methodology review.

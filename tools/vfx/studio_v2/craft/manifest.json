@@ -1,0 +1,24 @@
+{
+  "source_archive": "F10-LinhKiem.zip",
+  "source_archive_sha256": "2e994cc41b497d225ae9d88fd0cf1506bb1a4ad2b5baa3ea15d0e34ee82fa8aa",
+  "render": "Original F10 C++ rain renderer versus same renderer with candidate craft extension",
+  "source_clock_hz": 60,
+  "review_fps": 30,
+  "resolution": [
+    1280,
+    720
+  ],
+  "frames_per_video": 222,
+  "duration_seconds": 7.4,
+  "same_camera_timing_and_audio": true,
+  "same_blade_paths": true,
+  "offline_only": true,
+  "native_accepted": false,
+  "files": {
+    "apply_f10_craft.py": "1949ff7d0a2ccfd070dd02ea6600551e96a3afc37a173954b364dc44d82470d5",
+    "craft_material.hpp": "f891ccee8e2a45c56b0e827f0d68f0bef343dc5d49af0a566aded8dea943adef",
+    "F10_Before.mp4": "d0b49d1e35a84846f81815c4acccbdba2e70af4230b7ea63908550551a42fa8e",
+    "F10_After.mp4": "243748e28bf2f478c38d9cbdec5ce92fad1ec78ed4970933d94b423b7ceaeaee",
+    "F10_Before_After.jpg": "8ff700cef4a46891b032558e10a092220830ceac9dfa291f80ff0ab55e82f2a3"
+  }
+}
