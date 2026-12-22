@@ -2910,3 +2910,14 @@ Base c60000fde6993543de9785a62a77375bf79bf15a; same ONE HTML, per-family source 
 - FAILED / OPEN T11 · P28 · Hai heal receipt thật khác người → 0 hồi chủ; F13-only 0.
 - FAILED / OPEN T13 · P30 · P30 thu dư 0 grants; F29-only 0.
 No actual browser, full mixed six-AI, native, exact odds/continuous mastery, all spatial/timing/typed rights or numeric/learning/Save/art approval. Controlled source kits, exact source case labels, no forced visual PASS. Repair only failed families: P18, F21, P24, P26, P28, P30. Preserve Q05/HOLD/Sword and no gameplay/CI/main.
+
+### DTR04B — targeted correction of the six failed individual receipts
+Base 5cfb976ffe859d02bdf1286eeae557e5b9727645. Do not turn failed receipts into PASS by relabeling. P18 uses aligned fixed centers explicitly in armored pack fixture, same actual swept geometry and DEF baseline. F21 log collision fixed (channel vs kind); actual HP prevented checked, not only log. P24/P28 controlled triage uses one healer and five independent E actors, real poison HP loss and two distinct allies, longer-lived Boss; not six healers all spending CD on same initial target. F10 forced harvest admission waits until scheduled release lies in actual [M,T); E remains fallback, no duplicate terminal harvest; P26 exact partial loss. P30 explicit residual case vs fully absorbed case; same grant provenance. F29 duplicate pending cast prevented in fixture; general multi-healer coordination remains OPEN. Added raw fixture realm eligibility guard. E unchanged sample comparator only.
+- U18 · P18 · Ca hai thân cùng tuyến/DEF20: 2 quyền second-contact; raw 8, settled 4.706 vs baseline 4; Boss đơn 0.
+- U21 · F21 · Kênh hồi giảm HP thực 13.40; 4 heal seal receipts, 4 ward seal receipts. Baseline 0.
+- U24 · P24 · Một healer + 5 allies E, 2 F13 windup .3 trên người bị độc; baseline không quyền. 3 actual heal.
+- U26 · P26 · Cùng ca thu cổ đã chín, có P26 12.768, không 10.944, phần cứu 1.824, vẫn hao; actual E cadence, forced harvest policy.
+- U28 · P28 · Healer #1 actual heal 2,3; 1 hồi chủ; baseline 0.
+- UE · E · E unchanged comparator Nhân1 Boss8s: 7 commits, 2 samples.
+- FAILED / OPEN U30 · P30 · Ca mỗi grant4.267 chịu2: 0 thu dư, amount 0.00. Ca chịu5 dùng hết ward 0; F29-only 0.
+Selectable 28/29, not all skill directions accepted. Browser/real 1280×720 image not verified, model is event-linked proxy. No native, balance, actual full mixed six-AI, all mastery or exact variant closure. Remaining material defects explicitly OPEN. No gameplay/CI/Save/main.

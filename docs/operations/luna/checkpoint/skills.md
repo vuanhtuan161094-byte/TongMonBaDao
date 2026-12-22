@@ -217,3 +217,5 @@ Executed 3003 circular/sector body-region/level profiles, 1920 abstract displace
 **DTR03:** 16/29 selectable event models including partial F10; 8 scoped receipts, 0 failures. F10 harvest/extreme OPEN; no failed scoped fixtures. Existing shell/29×12/18; not full school/owner lock, no actual browser/CI/gameplay/Save/main. Continue next families sequentially.
 
 **DTR04:** 23/29 selectable event models; last 13 individual adapters implemented, 7 scope receipts, 6 failures (P18,F21,P24,P26,P28,P30). F10 harvest linked with finite ledger, exact natural choice OPEN. Same TEC01 shell/29×12/18, browser and integrated mixed six-AI/complete mastery/typed geometry still OPEN; no owner LOCK or gameplay/Save/CI/main.
+
+**DTR04B:** corrected targeted failures with 6 scoped receipts, 1 remaining (P30), 28/29 selectable event adapters. E baseline retained; all family cards 12/18. Remaining full-kit/mixed six-AI, mastery, real browser, exact geometry/stat/numeric/learning/art/native OPEN, no owner lock. No gameplay/Save/CI/main.
