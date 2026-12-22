@@ -1364,12 +1364,13 @@
       "vfx": {
         "handbook": ".agents/skills/tmb-vfx-art-director/references/VFX_PRODUCTION_HANDBOOK.md",
         "required_sections": [
+          "active-vfx-production-standard",
+          "jx-25d-craft-transfer--2026-12-22",
           "6-proven-references-and-dispositions",
           "7-rejection-ledger--hard-stops-not-production-inputs",
-          "owner-2026-12-17-ict--proven-method-execution-lock-mandatory",
-          "modular-vfx-production--mandatory-execution-workflow-v2-owner-2026-12-17-ict"
+          "owner-2026-12-17-ict--proven-method-execution-lock-mandatory"
         ],
-        "rule": "Use original editable source and exact receipt. No new source production during harness work. Do not load rejected inputs or infer approval."
+        "rule": "Read active VFX production standard first and only relevant source/receipt sections. One authorized skill = one P0–P6 batch. Reuse exact accepted master; no rejected input or inferred approval. No render during harness-only/learning scope; actual art/motion when production authorized. Existing Visual Sync and HOLD unchanged."
       },
       "art": {
         "document": "docs/P3_ART_BIBLE.md",
