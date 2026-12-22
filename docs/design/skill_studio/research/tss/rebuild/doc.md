@@ -2929,3 +2929,39 @@ Base 6132648c23bfbdc353eb8f4f04af51ac1da65df6. P30 failed in U30 because station
 Base dbd71a6ce18d82ec092c639cab3a86c70040416f; same ONE HTML and 29 individual candidate cards. Owner requests full school rather than stop after single skill. Actual source-kit isolation per actor; six temporary loadouts (not role taxonomy/learning rules): 1: F01 F07 F10 F27 P04 P09 P26; 2: F08 F11 F20 F21 P12 P18; 3: F19 F06 F08 F11 P02 P22; 4: F03 F05 F13 F15 P07 P14 P16; 5: F13 F29 F15 F05 P24 P28 P30; 6: F01 F10 F19 F20 P02 P04 P09. Owner/source checks now per actor for P02/P04/P09/P12/P16/P18/P22/P24/P26/P28/P30, ward recipient distinct from owner. P24 reserves per eligible healer/target, actual positive poison HP loss; F13 expected healing reservation prevents duplicate commitments when target fully covered, releases on cancellation. F20 standalone legal without F11. Mixed normal mode, no forced variant. One TEC01-derived shell, 6 source kit or mixed controls. Sáu loadout distinct 4F/actor (test only), Thần100 normal, Boss1200/mixedpressure 20s: 13 F observed, 6 owners, enemy HP 99.12, ally HP 71.8/76.2/76.65/77.8/85.13/62.23; pack 10 fixed quái HP100: 13 F observed, 6 owners, 0 sống, ally HP 57.4/68.23/68.83/77.8/60.92/62.23. Zero cast outside actor kit; scoped finite ledgers conserve. Actual conditional procs not all covered, no native/balance/rarity. F13 reservation and source ownership implemented; E comparator 7 commits/2 samples, P24/P28 still observed 2/1.
 
 Scope: actual JS event model not real browser or gameplay. 29 selectable and individual scoped receipts plus 2 integrated mixed runs, no claim all passive triggers observed naturally, exact mastery/rare geometry and cadence, actual motion quality, natural F10/F07/F27/F15 choice, simultaneous typed combat/learning/Save remain OPEN. No owner SK07 creative lock, art/production approval, new CI, gameplay or main. Preserve 29×12/18; no checklist inflation.
+
+## DTR-E02 — E creative reset: Tử Mẫu Độc Châm (2026-12-22 ICT)
+Owner requests E first after rejecting DTR05 creativity. Base 8eac4b01009c8df34fde0e06b8dfea5a3d6a1428; same TEC01 shell, DTR05 a44e97b0 historical. Only E source-kit uses new E, 28 other families and mixed retain old E until owner direction approved. No automatic new source rights.
+
+1. **Nhận diện:** E · Mộc · E chạm thân đầu gieo Mẫu Độc hữu hạn. Khi E sau chạm đúng thân có Mẫu đã phát tác thật, Mẫu trở thành lò sinh Tử chủng từ ngân sách độc của đòn E mới. Nhân: Tử độc cộng sinh cùng vật chủ. Tiên: Tử châm xuất từ vật chủ bay sang thân khác. Thần: hai đường Tử châm tới hai thân hợp lệ. Boss đơn có hai chủng đồng tồn tại. Không copy Mẫu, không cần F/P.
+
+2. **Học:** Nhân/Tiên/Thần local1–100; R1/R11/R21 chỉ điều kiện học; prior-age100, exact source/cost OPEN.
+
+3. **Thông số:** Aim E5 ô, body .5/chu kỳ1.25 fixture, swept first body/LOS. External R2.1 Tiên/Thần1 đến R2.6 Thần50, speed6, origin host; first-body contact thật. Local nhập mạch không giả projectile. Phụ reach4, Mẫu 2 kỳ .85, Tử 2 kỳ .55, chính Mẫu 3 kỳ 1s, Tử 2 kỳ .8s. Cells/timing/coeff OPEN.
+
+4. **Kích hoạt / vòng đời:** Một E root direct và tối đa một grant độc mới: gieo Mẫu nếu slot trống, hoặc sinh Tử nếu Mẫu đã trả kỳ. Mẫu không refresh; Tử stock riêng owner/target/gen, một slot và reservation đang bay. Tử nhận toàn/phần grant hiện tại, không lấy Mẫu. External từ host snapshot, first body: chỉ nhập đúng target chọn; cản/miss/immune/death mất grant. No remote thì local nếu slot trống. Tử tự trả hai kỳ, không tự sinh Mẫu/Tử/E root. Tẩy đóng độc đã nhập, đường đang bay độc lập; exact native order OPEN. Cùng kênh độc Mộc định hướng, không chốt hệ số. Hai slot bận thì chỉ direct.
+
+5. **Biến cố:** Chính: E chạm thân đầu gieo Mẫu Độc hữu hạn. Khi E sau chạm đúng thân có Mẫu đã phát tác thật, Mẫu trở thành lò sinh Tử chủng từ ngân sách độc của đòn E mới. Nhân: Tử độc cộng sinh cùng vật chủ. Tiên: Tử châm xuất từ vật chủ bay sang thân khác. Thần: hai đường Tử châm tới hai thân hợp lệ. Boss đơn có hai chủng đồng tồn tại. Không copy Mẫu, không cần F/P. Phụ: Thực Tâm Độc Châm — Nhân L75: giữ Tử tại vật chủ, tầm ngắn hơn, kỳ phát tác nhanh hơn; bỏ phân chủng ngoài. Hiếm: N/A — E không bắt lottery, biến dị dành F01/F07. Cực hiếm: N/A — không ép E thành đại thần thông.
+
+6. **Thành thạo:** Nhân L1 Mẫu Châm; L25 chất lượng; L50 Tử Mẫu cộng sinh; L75 Thực Tâm; L100 hoàn thiện. Tiên L1 giữ Nhân100; L25 tinh luyện; L50 Tử châm từ host tới một thân ngoài; L75/100 tinh luyện. Thần L1 giữ Tiên100; L25 tinh luyện; L50 mở rộng leash; L75 chia hai Tử châm distinct từ một grant; L100 chất lượng. Mốc L25/L100 numeric chưa chốt, fixture continuous progress chỉ minh họa.
+
+7. **Chuyên tinh:** Thực Tâm Độc Châm — Nhân L75: giữ Tử tại vật chủ, tầm ngắn hơn, kỳ phát tác nhanh hơn; bỏ phân chủng ngoài. Tradeoff exact OPEN.
+
+8. **Tương tác:** Một E root direct và tối đa một grant độc mới: gieo Mẫu nếu slot trống, hoặc sinh Tử nếu Mẫu đã trả kỳ. Mẫu không refresh; Tử stock riêng owner/target/gen, một slot và reservation đang bay. Tử nhận toàn/phần grant hiện tại, không lấy Mẫu. External từ host snapshot, first body: chỉ nhập đúng target chọn; cản/miss/immune/death mất grant. No remote thì local nếu slot trống. Tử tự trả hai kỳ, không tự sinh Mẫu/Tử/E root. Tẩy đóng độc đã nhập, đường đang bay độc lập; exact native order OPEN. Cùng kênh độc Mộc định hướng, không chốt hệ số. Hai slot bận thì chỉ direct. P02/F06/P04 và các F/P khác chưa có quyền tiêu Tử. DTR05 là lịch sử.
+
+9. **AI / PvE:** Đứng đánh mục tiêu hợp lệ; sinh Tử chọn thân sống chưa có Tử/pending trong leash và LOS, gần rồi ID. Không thân ngoài thì cùng host nếu slot trống. Boss luôn có Mẫu+Tử, không cần add. Miss/immune/death không grant. Thực Tâm chọn ngoài trận, không đồng thời hưởng phân chủng. 28 F/P và mixed vẫn dùng E DTR05 lịch sử chờ duyệt hướng E mới.
+
+10. **Trình bày:** Phi châm / Mẫu xanh cắm mạch / Đòn E sau sinh Tử tím / Tử nhập tại chỗ hoặc bay từ host / Hai độc phát tác song song · event-linked proxy, not production art.
+
+11. **Bằng chứng:** TEC01 E Phân Lưu: nhát thật và contact-dependent branch, không copy Hồi Thủy. PoE2 Cobra Lash https://poe2db.tw/us/Cobra_Lash thay poison khi chạm poisoned target; Toxic Growth https://www.poe2wiki.net/wiki/Toxic_Growth poison tương tác mầm; PoE Cobra Lash https://poedb.tw/us/Cobra_Lash projectile chain; GW2 Epidemic https://wiki.guildwars2.com/wiki/Epidemic truyền trạng thái. Chuyển hóa: độc chủng thứ hai, nguồn mới, host-origin projectile, không thay/copy Mẫu, chain vô hạn, kill/flask/di chuyển. R19 K78/K76/K72. ER01: Nhân L1 0 Tử; Nhân L50 3 Tử cùng thân; Boss Thần 3 Tử, 0 external; E cũ 0 Tử. ER02: Tiên50 pack 6 đường từ host, 6 chủng ngoài trả thật; Thần100 12 đường, 6 chủng ngoài trả thật; 6 root chia hai. ER03: Một grant/đòn E: 6 root, 12 chủng; root gieo Mẫu không sinh Tử cùng lần; finite ledger. ER04: Thực Tâm tầm 4 vs chính 5; 4 Tử cùng thân, 0 external. ER05: Nhân100/Tiên1 Boss fixture 86.400/86.400; Tiên100/Thần1 pack 121.800/121.800. ER06: No target 0 E; vách 0 E; 6 E AI 6 chủ Tử; tẩy 1 chủng còn dư. DTR01/UE/M01 lịch sử.
+
+12. **Quyết định:** Đề nghị duyệt riêng E mới trước F01. Không LOCK hệ số, không gameplay.
+
+- ER01 · E · Nhân L1 0 Tử; Nhân L50 3 Tử cùng thân; Boss Thần 3 Tử, 0 external; E cũ 0 Tử.
+- ER02 · E · Tiên50 pack 6 đường từ host, 6 chủng ngoài trả thật; Thần100 12 đường, 6 chủng ngoài trả thật; 6 root chia hai.
+- ER03 · E · Một grant/đòn E: 6 root, 12 chủng; root gieo Mẫu không sinh Tử cùng lần; finite ledger.
+- ER04 · E · Thực Tâm tầm 4 vs chính 5; 4 Tử cùng thân, 0 external.
+- ER05 · E · Nhân100/Tiên1 Boss fixture 86.400/86.400; Tiên100/Thần1 pack 121.800/121.800.
+- ER06 · E · No target 0 E; vách 0 E; 6 E AI 6 chủ Tử; tẩy 1 chủng còn dư.
+
+Actual JS queue/flight/ledger fixtures, no Chromium or native. Exact stats, costs, geometry, full mastery, mixed integration and art OPEN; no owner LOCK. No gameplay, Save, CI, main.
