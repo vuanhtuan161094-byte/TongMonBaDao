@@ -118,8 +118,8 @@ const stageScene=new THREE.Scene(),stageLights=[];
 let stageImpact=null,stageCharge=null;
 if(MULTI){
   stageScene.background=new THREE.Color(0x172420);
-  stageScene.add(new THREE.HemisphereLight(0xd5dbce,0x373127,1.55));
-  const moon=new THREE.DirectionalLight(0xc9d9e1,1.10);moon.position.set(-9,14,7);stageScene.add(moon);
+  stageScene.add(new THREE.HemisphereLight(0xb6c6db,0x302921,1.18));
+  const moon=new THREE.DirectionalLight(0xc2d6ef,1.22);moon.position.set(-9,14,7);stageScene.add(moon);
   const tile=document.createElement('canvas');tile.width=512;tile.height=512;
   const ctx=tile.getContext('2d');ctx.fillStyle='#454d45';ctx.fillRect(0,0,512,512);
   let seed=193;const rng=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
@@ -129,8 +129,8 @@ if(MULTI){
     ctx.strokeStyle='rgba(180,174,145,.15)';ctx.strokeRect(x*128+4,y*128+4,120,120);
   }
   for(let i=0;i<11000;i++){const x=rng()*512,y=rng()*512;ctx.fillStyle=rng()>.5?'rgba(197,190,159,.09)':'rgba(12,17,14,.09)';ctx.fillRect(x,y,1+rng()*3,1+rng()*2);}
-  const texture=new THREE.CanvasTexture(tile);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(12,12);texture.anisotropy=4;
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(48,48),new THREE.MeshStandardMaterial({map:texture,roughness:.86,metalness:.02}));
+  const texture=new THREE.CanvasTexture(tile);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(21,21);texture.anisotropy=4;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(84,84),new THREE.MeshStandardMaterial({map:texture,roughness:.86,metalness:.02}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-1.91;stageScene.add(floor);
   const stone=new THREE.MeshStandardMaterial({color:0x434c45,roughness:.94});
   for(let i=0;i<12;i++){
@@ -149,14 +149,14 @@ function updateOpticalStage(time){
     const center=new THREE.Vector3();let weight=0;
     for(const a of subset){center.addScaledVector(new THREE.Vector3(...a.rig.last.head),a.life);weight+=a.life;}
     center.divideScalar(Math.max(.01,weight));light.position.copy(center);light.position.y=Math.max(-.95,center.y);
-    light.intensity=Math.min(34,weight*7.5);
+    light.intensity=Math.min(43,weight*8.5);
   }
   const a=actors[0],contact=a?.curveCache?.result?.contact;
   if(contact){
     stageImpact.position.copy(contact);stageImpact.position.y=-.65;
     let energy=0;
     for(const b of actors){const age=(time-b.start)*4.8/MULTI_ACTOR_SECONDS-2.20;if(age>=0)energy+=Math.exp(-age*4.4)*smoothstep(0,.12,age);}
-    stageImpact.intensity=Math.min(180,energy*20);
+    stageImpact.intensity=Math.min(155,energy*19);
     const origin=a.curveCache.result.at(0,0,.7);stageCharge.position.copy(origin);
     stageCharge.intensity=45*smoothstep(0,.22,time)*(1-smoothstep(.9,1.6,time));
   }
@@ -224,13 +224,13 @@ const postMaterial = new THREE.ShaderMaterial({
           // Keep the hot anatomical edge, but attenuate diffuse halo where
           // many translucent bodies overlap. Preserve the mid/wide HDR pyramid.
           float crowd=smoothstep(.42,.91,base.a);
-          vec3 radiance=base.rgb*1.00+hot.rgb*.27+bloom*.07+mid.rgb*mix(.23,.07,crowd)+wide.rgb*mix(.22,.045,crowd);
-          alpha=clamp(max(base.a,max(hot.a*.66,bloomAlpha*.13))+mid.a*.07+wide.a*.055,0.,.95);
+          vec3 radiance=base.rgb*1.08+hot.rgb*.23+bloom*.045+mid.rgb*mix(.19,.055,crowd)+wide.rgb*mix(.17,.032,crowd);
+          alpha=clamp(max(base.a,max(hot.a*.61,bloomAlpha*.10))+mid.a*.045+wide.a*.035,0.,.95);
           color=radiance/max(alpha,.001);
           float peak=max(color.r,max(color.g,color.b));
-          color*=mix(vec3(1.,.70,.34),vec3(1.,.96,.77),smoothstep(.42,2.3,peak));
+          color*=mix(vec3(1.,.89,.76),vec3(1.,.98,.90),smoothstep(.55,2.6,peak));
           peak=max(color.r,max(color.g,color.b));
-          color/=1.+.96*max(0.,peak-1.);
+          color/=1.+1.12*max(0.,peak-1.);
           if(uMode>1.5){color=mix(texture2D(uStage,vUv).rgb,color,alpha);alpha=1.;}
         }
         gl_FragColor = vec4(color, alpha);
@@ -306,16 +306,19 @@ function attachOpticalFocus(mesh){
     }
     return 0;
   });
-  const values=new Float32Array(si.count);
+  const values=new Float32Array(si.count), tailValues=new Float32Array(si.count);
+  const tailWeights=mesh.skeleton.bones.map(b=>{for(let n=b;n&&n.isBone;n=n.parent){const match=/^Tail(\d+)$/.exec(n.name);if(match)return Math.min(1,Number(match[1])/7);}return 0;});
   const getters=['getX','getY','getZ','getW'];
   for(let i=0;i<si.count;i++){
-    let focus=0;
-    for(const key of getters)focus+=(boneFocus[si[key](i)]??0)*sw[key](i);
+    let focus=0,tail=0;
+    for(const key of getters){const index=si[key](i),weight=sw[key](i);focus+=(boneFocus[index]??0)*weight;tail+=(tailWeights[index]??0)*weight;}
+    tailValues[i]=THREE.MathUtils.clamp(tail,0,1);
     values[i]=THREE.MathUtils.clamp(focus,0,1);
     if(values[i]>.65)opticalMaskStats.headVertices++;
     else if(values[i]>.04)opticalMaskStats.neckVertices++;
   }
   g.setAttribute('aOpticalFocus',new THREE.BufferAttribute(values,1));
+  g.setAttribute('aOpticalTail',new THREE.BufferAttribute(tailValues,1));
   opticalMaskStats.geometries++;opticalMaskStats.vertices+=values.length;
   opticalMaskGeometries.add(g);
 }
@@ -332,14 +335,15 @@ function makeSpectralMaterial(source) {
     shader.uniforms.uSpectralTime = { value: ownActor?.time ?? 0 };
     shader.uniforms.uSpiritAlpha = { value: spiritAlpha };
     shader.uniforms.uSpiritLife = { value: ownActor?.life ?? 1 };
+    if(MULTI)shader.uniforms.uOpticalTier={value:ownActor?.tier??0};
     shader.uniforms.uEmissionPass = { value: activePass };
     ownUniforms.push(shader.uniforms);
     shader.vertexShader = shader.vertexShader.replace(
-      '#include <common>', '#include <common>\nvarying vec3 vSpiritRest;'+(MULTI?'\nattribute float aOpticalFocus; varying float vOpticalFocus;':'')
-    ).replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpiritRest = position;'+(MULTI?'\nvOpticalFocus=aOpticalFocus;':''));
+      '#include <common>', '#include <common>\nvarying vec3 vSpiritRest;'+(MULTI?'\nattribute float aOpticalFocus; attribute float aOpticalTail; varying float vOpticalFocus; varying float vOpticalTail;':'')
+    ).replace('#include <begin_vertex>', '#include <begin_vertex>\nvSpiritRest = position;'+(MULTI?'\nvOpticalFocus=aOpticalFocus;vOpticalTail=aOpticalTail;':''));
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <common>',
-      '#include <common>\nuniform float uSpectralTime;\nuniform float uSpiritAlpha;\nuniform float uSpiritLife;\nuniform float uEmissionPass;\nvarying vec3 vSpiritRest;'+(MULTI?'\nvarying float vOpticalFocus;':'')
+      '#include <common>\nuniform float uSpectralTime;\nuniform float uSpiritAlpha;\nuniform float uSpiritLife;\nuniform float uEmissionPass;\nvarying vec3 vSpiritRest;'+(MULTI?'\nvarying float vOpticalFocus; varying float vOpticalTail; uniform float uOpticalTier;':'')
     );
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <emissivemap_fragment>',
@@ -362,17 +366,21 @@ function makeSpectralMaterial(source) {
         'vec3 pearl = vec3(1.0,0.89,0.57);',
         'vec3 spiritLight = gold*(0.025+rim*1.40+threads*1.30) + pearl*(fine*1.60+rim*rim*0.90+hairline*1.15);',
         ...(MULTI ? [
-          'float energyCloud = smoothstep(.16,.84,.50+.25*sin(p.z*2.6+p.x*2.7-uSpectralTime*2.55+warp)+.19*sin(p.y*3.4-p.z*1.7+uSpectralTime*2.1));',
-          'float flame = smoothstep(.20,.85,.5+.29*sin(p.z*5.8-p.y*2.2-uSpectralTime*3.75+sin(p.x*4.0+phase)*1.25)+.16*sin(p.x*7.0+p.y*4.0+phase));',
-          'float energyVeil = (.18+.82*energyCloud)*(0.65+0.35*textureDetail);',
-          'float softRim=pow(1.-face,2.1);',
+          'float energyCloud=smoothstep(.12,.88,.50+.26*sin(p.z*2.6+p.x*2.-uSpectralTime*2.1+warp*.65)+.18*sin(p.y*3.4-p.z*1.7+uSpectralTime*1.65));',
+          'float flame=smoothstep(.28,.90,.5+.29*sin(p.z*5.8-p.y*2.2-uSpectralTime*3.1+sin(p.x*4.+phase)*1.1)+.13*sin(p.x*7.+p.y*4.+phase));',
           'float focus=smoothstep(.08,.83,vOpticalFocus);',
-          'float aperture=smoothstep(.22,.72,energyCloud)*(.65+.35*flame);',
-          'spiritCoverage=clamp((uSpiritAlpha*(.22+.46*textureDetail)+softRim*.10+energyVeil*.135+flame*.052+threads*.021+fine*.010+focus*(.15+.16*rim))*life*diffuseColor.a,0.,.57);',
-          'vec3 amber=vec3(1.,.26,.025)*(energyVeil*.57+flame*.46);',
-          'vec3 warm=vec3(1.,.57,.12)*(softRim*.69+aperture*.43);',
-          'vec3 crown=vec3(1.,.90,.57)*(rim*(.34+focus*1.21)+fine*(.09+focus*.40)+threads*.08+focus*(.34+.48*textureDetail));',
-          'spiritLight=amber+warm+crown;'
+          'float tail=smoothstep(.12,.98,vOpticalTail);',
+          'float softRim=pow(1.-face,2.5);',
+          'float formLight=.24+.76*max(0.,dot(normalize(normal),normalize(vec3(-.48,.72,.50))));',
+          'float energyVeil=(.32+.68*energyCloud)*(.52+.48*textureDetail);',
+          'float bodyFade=mix(1.,.35,tail);',
+          'float tier=clamp(uOpticalTier*.5,0.,1.);',
+          'float aperture=smoothstep(.28,.78,energyCloud)*(.55+.45*flame);',
+          'spiritCoverage=clamp((uSpiritAlpha*(.42+.58*textureDetail)+softRim*.085+energyVeil*.19+flame*.035+focus*(.24+.13*rim))*bodyFade*life*diffuseColor.a*mix(1.,.86,tier),0.,.68);',
+          'vec3 amber=mix(vec3(1.,.24,.028),vec3(.81,.39,.095),tier)*(energyVeil*.50+flame*.27)*(.42+.58*formLight);',
+          'vec3 warm=mix(vec3(1.,.63,.16),vec3(1.,.77,.37),tier)*(softRim*.56+aperture*.35)*(.55+.45*formLight);',
+          'vec3 crown=vec3(1.,.93,.69)*(rim*(.22+focus*1.35)+fine*(.035+focus*.25)+threads*.035+focus*(.31+.68*textureDetail)*formLight);',
+          'spiritLight=(amber+warm+crown)*mix(1.,.68,tail);'
         ] : []),
         'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
       ].join('\n')
@@ -380,9 +388,9 @@ function makeSpectralMaterial(source) {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
       [
-        'vec3 spiritRGB = mix(totalEmissiveRadiance, outgoingLight, 0.10);',
+        MULTI?'vec3 spiritRGB = mix(totalEmissiveRadiance, outgoingLight*vec3(1.,.74,.36), .22+.11*focus);':'vec3 spiritRGB = mix(totalEmissiveRadiance, outgoingLight, 0.10);',
         'if (uEmissionPass > 0.5) {',
-        MULTI ? ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (.20+.58*max(softRim,max(energyCloud,flame))+.22*focus));' : ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.10+0.90*max(rim,max(threads,max(fine,hairline)))));',
+        MULTI ? ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (.17+.38*max(softRim,max(energyCloud,flame))+.39*focus));' : ' gl_FragColor = vec4(totalEmissiveRadiance, spiritCoverage * (0.10+0.90*max(rim,max(threads,max(fine,hairline)))));',
         '} else {',
         ' gl_FragColor = vec4(spiritRGB, spiritCoverage);',
         '}'
@@ -982,7 +990,7 @@ function applySkillCast(time,angle) {
     const taper=Math.pow(Math.max(0,Math.sin(Math.PI*u)),.65);
     const wide=j===0||j===1;
     const width=(MULTI?(wide?.32:.031):(wide?.20:j%3===0?.075:.035))*(0.35+.65*taper);
-    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.155:.115):(wide?.24:j%3===0?.9:.68));
+    const alpha=(arc<0?0:1)*surge*taper*(.64+.32*Math.sin(phase*.55+2.0)**2)*(MULTI?(wide?.087:.047):(wide?.24:j%3===0?.9:.68));
     // Free-flight energy stream is view-facing around its actual world-space spline, never a sprite of the dragon.
     const cross=f.clone().cross(camera.position.clone().sub(v).normalize()).normalize();
     for(let k=0;k<2;k++){let n=(j*CAST_STEPS+i)*2+k;const p=v.clone().addScaledVector(cross,(k===0?-1:1)*width);pos.set([p.x,p.y,p.z],n*3);al[n]=alpha;}
@@ -1015,9 +1023,11 @@ function applySkillCast(time,angle) {
     castRig.halos[0].mat.uniforms.uStrength.value*=.16;
     // Soft localized optical volumes around actual head/body joints, depth sorted.
     castRig.halos[1].mesh.scale.set(1.15,1.35,1);
-    castRig.halos[1].mat.uniforms.uStrength.value*=.47;
+    castRig.halos[1].mesh.position.copy(P[0]);
+    castRig.halos[1].mat.uniforms.uStrength.value*=.33;
     castRig.halos[2].mesh.scale.set(1.65,1.45,1);
-    castRig.halos[2].mat.uniforms.uStrength.value*=.23;
+    castRig.halos[2].mesh.position.copy(P[Math.floor(P.length*.48)]);
+    castRig.halos[2].mat.uniforms.uStrength.value*=.16;
     castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
     castRig.halos[3].mat.uniforms.uStrength.value=(activeActor.id%6===5?.40:0)*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
     updateContactFX(activeActor,hit,d,time-2.20);
@@ -1042,10 +1052,10 @@ function contactFX() {
     if(ground)mesh.rotation.x=-Math.PI/2;scene.add(mesh);return {mat,mesh};
   }
   const pre='varying vec2 vUv;uniform float uAge;uniform float uEmissionPass;void main(){float t=uAge;vec2 p=vUv*2.-1.;float r=length(p);float a=atan(p.y,p.x);if(t<0.||r>1.)discard;';
-  fx.flash=plate(pre+'float pulse=exp(-t*15.);float rays=pow(abs(cos(a*9.+r*2.)),28.)*exp(-r*3.);float b=exp(-r*r*18.);float alpha=(b*.94+rays*.63)*pulse;gl_FragColor=vec4(mix(vec3(1.,.37,.035),vec3(1.,.96,.76),b),alpha);}',false,5.0,THREE.AdditiveBlending);
-  fx.shock=plate(pre+'float k=clamp(t/1.1,0.,1.);float h=exp(-pow((r-(.08+.87*k))/.028,2.));float br=.45+.55*pow(abs(sin(a*7.+r*14.)),2.);gl_FragColor=vec4(1.,.61,.17,h*br*(1.-k)*.95);}',true,7.2,THREE.AdditiveBlending);
+  fx.flash=plate(pre+(MULTI?'float pulse=exp(-t*22.);float star=pow(abs(cos(a*5.+r*1.7)),38.)*exp(-r*4.5);float core=exp(-r*r*44.);float shell=exp(-pow((r-(.07+t*1.9))/.065,2.))*exp(-t*8.);float alpha=(core*.95+star*.48)*pulse+shell*.30;gl_FragColor=vec4(mix(vec3(1.,.41,.055),vec3(1.,.97,.83),core),alpha);}':'float pulse=exp(-t*15.);float rays=pow(abs(cos(a*9.+r*2.)),28.)*exp(-r*3.);float b=exp(-r*r*18.);float alpha=(b*.94+rays*.63)*pulse;gl_FragColor=vec4(mix(vec3(1.,.37,.035),vec3(1.,.96,.76),b),alpha);}'),false,5.0,THREE.AdditiveBlending);
+  fx.shock=plate(pre+(MULTI?'float k=clamp(t/.95,0.,1.);float R=.06+.89*(1.-pow(1.-k,2.));float warp=.022*sin(a*7.+k*7.)+.016*sin(a*13.-k*5.);float d=r-R-warp;float crest=exp(-pow(d/.018,2.));float shoulder=exp(-pow((d+.045)/.055,2.));float br=.56+.44*pow(abs(sin(a*6.+r*14.)),2.);float life=pow(1.-k,1.25)*smoothstep(0.,.035,t);gl_FragColor=vec4(mix(vec3(1.,.37,.06),vec3(1.,.91,.65),crest),(.76*crest+.25*shoulder)*br*life);}':'float k=clamp(t/1.1,0.,1.);float h=exp(-pow((r-(.08+.87*k))/.028,2.));float br=.45+.55*pow(abs(sin(a*7.+r*14.)),2.);gl_FragColor=vec4(1.,.61,.17,h*br*(1.-k)*.95);}'),true,7.2,THREE.AdditiveBlending);
   fx.crack=plate(pre+'float f=abs(sin(a*5.+sin(r*19.+a*3.)*.24+sin(r*35.)*.14));float line=exp(-f*95.);float mask=smoothstep(0.,.13,r)*(1.-smoothstep(.66,.94,r));float life=exp(-max(0.,t-.15)*2.1);gl_FragColor=vec4(1.,.38,.035,line*mask*life*.78);}',true,4.6,THREE.AdditiveBlending);
-  fx.dust=plate(pre+'if(uEmissionPass>.5)discard;float k=clamp(t/1.9,0.,1.);float n=.5+.5*sin(p.x*17.+sin(p.y*19.+t*3.)*2.+a*5.);float f=exp(-pow((r-(.10+.64*k))/.24,2.))*(1.-r)*(.35+.65*n);gl_FragColor=vec4(.34,.27,.18,f*sin(k*3.14159)*.43);}',true,8.5,THREE.NormalBlending);
+  fx.dust=plate(pre+(MULTI?'if(uEmissionPass>.5)discard;float k=clamp(t/1.9,0.,1.);float n=.5+.27*sin(p.x*19.+sin(p.y*13.+t*2.)*2.)+.19*sin(a*8.+r*26.-t*4.);float R=.10+.72*(1.-pow(1.-k,2.));float f=exp(-pow((r-R)/(.09+.19*k),2.))*(1.-r)*smoothstep(.16,.78,n);float edge=exp(-pow((r-R-.06)/.11,2.));gl_FragColor=vec4(mix(vec3(.12,.105,.09),vec3(.46,.31,.18),edge),f*smoothstep(0.,.10,t)*pow(1.-k,1.3)*.65);}':'if(uEmissionPass>.5)discard;float k=clamp(t/1.9,0.,1.);float n=.5+.5*sin(p.x*17.+sin(p.y*19.+t*3.)*2.+a*5.);float f=exp(-pow((r-(.10+.64*k))/.24,2.))*(1.-r)*(.35+.65*n);gl_FragColor=vec4(.34,.27,.18,f*sin(k*3.14159)*.43);}'),true,8.5,THREE.NormalBlending);
   const N=112,g=new THREE.BufferGeometry(),count=N*6;
   for(const [k,n] of [['position',3],['aAlpha',1],['aColor',3]])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(count*n),n).setUsage(THREE.DynamicDrawUsage));
   const mat=new THREE.ShaderMaterial({uniforms:{uEmissionPass:{value:0}},vertexShader:'attribute float aAlpha;attribute vec3 aColor;varying float vA;varying vec3 vC;void main(){vA=aAlpha;vC=aColor;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying float vA;varying vec3 vC;uniform float uEmissionPass;void main(){gl_FragColor=vec4(vC,vA*(uEmissionPass>.5&&vC.r<.5?0.:1.));}',transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.NormalBlending,toneMapped:false});
