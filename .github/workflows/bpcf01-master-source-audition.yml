@@ -169,7 +169,7 @@ jobs:
         env:
           AUDITION: ${{ contains(github.event.head_commit.message, 'ethereal alpha audition') }}
           SKILL_CAST: ${{ contains(github.event.head_commit.message, 'dragon skill cast motion') }}
-          MULTI_CAST: ${{ contains(github.event.head_commit.message, 'eighteen dragon contact') }}
+          MULTI_CAST: ${{ contains(github.event.head_commit.message, 'eighteen dragon contact') || contains(github.event.head_commit.message, '360 spatial multicast') }}
           REUSE_R5: ${{ contains(github.event.head_commit.message, 'r5 directional framing repair') }}
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |
@@ -187,7 +187,7 @@ jobs:
           fi
 
       - name: Build contact sheets and validate actual output
-        if: ${{ !contains(github.event.head_commit.message, 'ethereal alpha audition') && !contains(github.event.head_commit.message, 'dragon skill cast motion') && !contains(github.event.head_commit.message, 'eighteen dragon contact') }}
+        if: ${{ !contains(github.event.head_commit.message, 'ethereal alpha audition') && !contains(github.event.head_commit.message, 'dragon skill cast motion') && !contains(github.event.head_commit.message, 'eighteen dragon contact') && !contains(github.event.head_commit.message, '360 spatial multicast') }}
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |
           set -euo pipefail

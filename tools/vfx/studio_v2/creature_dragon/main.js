@@ -7,7 +7,8 @@ const DURATION = 6.0;
 const CAPTURE_MODE = new URLSearchParams(location.search).has('capture');
 const MULTI = new URLSearchParams(location.search).has('multicast');
 const CAST_MODE = MULTI || new URLSearchParams(location.search).has('skillcast');
-const MULTI_DURATION = 8.25;
+const MULTI_DURATION = 4.50;
+const MULTI_ACTOR_SECONDS = 3.65;
 let activeActor=null, activePass=0;
 const actors=[];
 const canvas = document.querySelector('#stage');
@@ -42,7 +43,7 @@ camera.position.set(
 );
 camera.lookAt(0, 0, 0);
 if(MULTI){
-  const offset=new THREE.Vector3(2.85,1.31,0).applyQuaternion(camera.quaternion);
+  const offset=new THREE.Vector3(4.0,1.7,0).applyQuaternion(camera.quaternion);
   camera.position.add(offset);
 }
 camera.updateMatrixWorld(true);
@@ -184,7 +185,7 @@ function setCameraSize(width, height) {
   baseTarget.setSize(width, height);
   emissionTarget.setSize(width, height);
   const aspect = width / height;
-  const frustumHeight = MULTI ? 16.5 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
+  const frustumHeight = MULTI ? 21.0 : CAST_MODE ? 12.5 : (aspect >= 1.7 ? 7.8 : 13.0);
   camera.left = -frustumHeight * aspect * 0.5;
   camera.right = frustumHeight * aspect * 0.5;
   camera.top = frustumHeight * 0.5;
@@ -588,44 +589,57 @@ function initCastRig() {
 // Six authored spatial approach shapes. Each is a separate sequence of actual
 // 3-D knots, NOT a yaw variant of the same arch. Coordinates are side, forward, height.
 // The R1 prehistory and exact-length chain solver remain unchanged.
+// One simultaneous spatial composition, not three forward-facing waves.
+// All 18 independent skeletons are solved along their own world-space path.
 const DRAGON_APPROACHES = [
-  {name:'high outer left', knots:[[-6.4,-1.3,3.5],[-6.7,1.25,5.9],[-5.8,3.9,6.5],[-3.65,6.2,4.1]]},
-  {name:'low outer right', knots:[[5.9,.05,1.25],[7.0,2.1,1.65],[6.2,4.65,2.0],[3.5,6.6,1.4]]},
-  {name:'vertical crown', knots:[[-1.9,-1.8,3.9],[-2.25,.45,7.15],[-1.7,3.45,7.05],[-1.3,6.05,4.7]]},
-  {name:'low reverse sweep', knots:[[-4.4,.45,1.6],[-6.1,2.75,2.15],[-5.0,4.75,3.1],[-2.8,6.5,2.2]]},
-  {name:'high outer right', knots:[[4.85,-1.1,3.0],[6.6,1.0,5.55],[5.65,3.8,6.25],[3.4,6.15,3.7]]},
-  {name:'central flowing S', knots:[[1.55,-.8,2.8],[3.35,1.45,4.3],[1.15,4.45,4.85],[.85,6.7,2.45]]}
+  {name:'high circling descent', bend:38, rise:1.0},
+  {name:'low outward sweep', bend:-48, rise:.22},
+  {name:'rising oblique', bend:24, rise:.78},
+  {name:'reverse hook', bend:-62, rise:.48},
+  {name:'crossing arc', bend:58, rise:.66},
+  {name:'flowing S', bend:-28, rise:.40}
 ];
 function castCurve(angle) {
   const cached=MULTI&&activeActor?.curveCache;
   if(cached&&cached.angle===angle&&cached.baseAngle===activeActor.baseAngle)return cached.result;
   const a=THREE.MathUtils.degToRad(angle),d=new THREE.Vector3(Math.sin(a),0,Math.cos(a)),l=new THREE.Vector3(d.z,0,-d.x);
-  // Prehistory winds around the caster. The head then climbs into a tall arch,
-  // turns downward and strikes the forward target. The camera never orbits.
   const knots=[[-.8,-3.0,.22],[-2.35,-2.0,.35],[-2.30,-.15,.65],[-.7,1.0,.85],[1.2,.55,1.1],[1.95,-1.0,1.35],[.85,-2.2,1.65],[-1.0,-1.85,2.0],[-1.75,-.25,2.9],[-.9,1.9,4.9],[.35,3.85,5.8],[.8,5.7,4.25],[.15,7.45,.85],[.25,8.2,.5],[.9,9.05,1.4],[.8,10.5,1.1]];
   let origin=new THREE.Vector3(0,-1.9,0).addScaledVector(d,-2.9);
   let pts=knots.map(([x,z,y])=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0)));
+  let baseForward=d,baseSide=l;
   if(MULTI && activeActor){
-    const actor=activeActor,base=THREE.MathUtils.degToRad(actor.baseAngle),forward=new THREE.Vector3(Math.sin(base),0,Math.cos(base)),side=new THREE.Vector3(forward.z,0,-forward.x);
-    origin=new THREE.Vector3(0,-1.9,0).addScaledVector(forward,-2.9);
-    const target=origin.clone().addScaledVector(forward,7.45).add(new THREE.Vector3(0,.85,0));
-    // Owner R1 motion: distinct coils, tall arches and a single exact target.
-    pts=knots.map(([x,z,y],i)=>{
-      if(i===12)return target.clone();
-      if(i>12)return target.clone().addScaledVector(forward,[0,.75,1.6,2.55][i-12]).addScaledVector(side,actor.laneOffset*.16*(i-12)).add(new THREE.Vector3(0,[0,-.16,.35,.25][i-12],0));
-      if(i>=8){
-        const k=DRAGON_APPROACHES[actor.profile].knots[i-8],wave=Math.floor(actor.id/6)-1;
-        const variation=(i===11?.48:1);
-        return origin.clone().addScaledVector(side,k[0]+wave*.48*variation).addScaledVector(forward,k[1]+wave*.35*variation).add(new THREE.Vector3(0,k[2]+wave*.3*variation,0));
-      }
-      // Preserve the source coil length before the head emerges, easing only
-      // the origin of the visible spatial lane. Keep initial curls separated.
-      const fan=actor.laneOffset + actor.mirror*Math.sin(i*.69+actor.id*.31)*.65;
-      return origin.clone().addScaledVector(side,actor.mirror*x+fan).addScaledVector(forward,z+actor.depth).add(new THREE.Vector3(0,y*actor.height,0));
-    });
+    const actor=activeActor,base=THREE.MathUtils.degToRad(actor.baseAngle);
+    baseForward=new THREE.Vector3(Math.sin(base),0,Math.cos(base));baseSide=new THREE.Vector3(baseForward.z,0,-baseForward.x);
+    origin=new THREE.Vector3(0,-1.9,0).addScaledVector(baseForward,-2.9);
+    const target=origin.clone().addScaledVector(baseForward,7.45).add(new THREE.Vector3(0,.85,0));
+    const p=DRAGON_APPROACHES[actor.profile],tier=actor.tier,turn=actor.mirror;
+    const radius=7.15+tier*1.03+.30*Math.sin(actor.id*2.39996);
+    const level=[1.35,3.80,6.25][tier];
+    // A long, smoothly curving prehistory gives the full-length original
+    // skeleton room to uncoil; the visible heads occupy separate radial lanes.
+    const ring=(r,delta,y)=>{const phi=THREE.MathUtils.degToRad(angle+delta);return target.clone().add(new THREE.Vector3(Math.sin(phi)*r,y,Math.cos(phi)*r));};
+    pts=[
+      ring(radius*.72,-turn*143,level*.48),
+      ring(radius*.88,-turn*119,level*.60),
+      ring(radius*.99,-turn*94,level*.85),
+      ring(radius*1.04,-turn*68,level+.35),
+      ring(radius*1.05,-turn*43,level+.58),
+      ring(radius*1.02,-turn*19,level+.22),
+      ring(radius*.96,turn*5,level-.12),
+      ring(radius*.88,turn*25,level+.22),
+      ring(radius*.76,p.bend,level+p.rise*.95),
+      ring(radius*.57,p.bend*.62,level+p.rise*.55),
+      ring(radius*.40,p.bend*.22,level*.66+.25),
+      ring(radius*.23,0,Math.max(.34,level*.25)),
+      target.clone(),
+      ring(-.70,0,-.12),
+      ring(-1.30,turn*12,.15),
+      ring(-2.0,turn*22,.55)
+    ];
   }
   const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');curve.arcLengthDivisions=1100;curve.updateArcLengths();
-  const result={curve,d,l,contact:pts[12].clone(),hitDistance:curve.getLengths(1100)[880],at:(x,z,y)=>origin.clone().addScaledVector(l,x).addScaledVector(d,z).add(new THREE.Vector3(0,y,0))};
+  const lengths=curve.getLengths(1100);
+  const result={curve,d:MULTI?d.clone().negate():d,l,contact:pts[12].clone(),hitDistance:lengths[880],startDistance:lengths[513],at:(x,z,y)=>origin.clone().addScaledVector(baseSide,x).addScaledVector(baseForward,z).add(new THREE.Vector3(0,y,0))};
   if(MULTI&&activeActor)activeActor.curveCache={angle,baseAngle:activeActor.baseAngle,result};
   return result;
 }
@@ -638,10 +652,10 @@ function castFrame(forward,sideRef) {
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(side,up,f));
 }
 function applySkillCast(time,angle) {
-  const {curve,d,l,at,contact,hitDistance}=castCurve(angle),len=curve.getLength();
+  const {curve,d,l,at,contact,hitDistance,startDistance}=castCurve(angle),len=curve.getLength();
   const pAt=s=>curve.getPointAt(sat(s/len));
   // A fast release after the gathering/arch; authored visual timing, no game damage events.
-  const start=castRig.total+0.65;
+  const start=MULTI?Math.max(castRig.total+2.4,startDistance):castRig.total+0.65;
   let headDistance=time<.65?THREE.MathUtils.lerp(start,start+1.0,smoothstep(0,.65,time)):
     time<1.65?THREE.MathUtils.lerp(start+1.0,len*.70,smoothstep(.65,1.65,time)):
     time<2.20?THREE.MathUtils.lerp(len*.70,len*.91,smoothstep(1.65,2.20,time)):
@@ -649,7 +663,8 @@ function applySkillCast(time,angle) {
   if(MULTI){
     const release=[1.56,1.80,1.42,1.72,1.62,1.49][activeActor.profile];
     const gather=[.58,.42,.76,.46,.65,.55][activeActor.profile];
-    const approach=Math.max(start+1.2,hitDistance-[3.5,4.5,3.0,4.0,3.4,4.1][activeActor.profile]);
+    const approach=Math.max(start+.7,hitDistance-[3.2,3.8,2.8,3.5,3.0,3.4][activeActor.profile]);
+    if(approach>=hitDistance||start+1>=hitDistance)throw Error('Spatial approach has insufficient travel length');
     headDistance=time<gather?THREE.MathUtils.lerp(start,start+1,smoothstep(0,gather,time)):
       time<release?THREE.MathUtils.lerp(start+1,approach,smoothstep(gather,release,time)):
       time<2.20?THREE.MathUtils.lerp(approach,hitDistance,smoothstep(release,2.20,time)):
@@ -726,15 +741,15 @@ function applySkillCast(time,angle) {
   }
   if(MULTI && activeActor){
     const hit=contact.clone();hit.y=-1.84;
-    impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=.28*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
+    impact.mesh.position.copy(hit);impact.mat.uniforms.uStrength.value=(activeActor.id%6===5?.28:0)*smoothstep(2.20,2.32,time)*(1-smoothstep(2.6,4.1,time));
     impact.mat.uniforms.uAge.value=sat((time-2.20)/1.45);
-    charge.mat.uniforms.uStrength.value*=activeActor.id%6===0?1:0.12;
+    charge.mat.uniforms.uStrength.value*=activeActor.id===0?1:0;
     castRig.halos[0].mat.uniforms.uStrength.value*=.16;
     castRig.halos[1].mesh.scale.set(.68,.68,.68);
     castRig.halos[1].mat.uniforms.uStrength.value*=.80;
     castRig.halos[2].mat.uniforms.uStrength.value*=.55;
     castRig.halos[3].mesh.position.copy(hit).add(new THREE.Vector3(0,.45,0));
-    castRig.halos[3].mat.uniforms.uStrength.value=.30*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
+    castRig.halos[3].mat.uniforms.uStrength.value=(activeActor.id%6===5?.30:0)*smoothstep(2.20,2.30,time)*(1-smoothstep(2.40,3.12,time));
     updateContactFX(activeActor,hit,d,time-2.20);
   }
   const maxError=castRig.lengths.reduce((v,x,i)=>Math.max(v,Math.abs(boneMap.get(names[i]).getWorldPosition(new THREE.Vector3()).distanceTo(boneMap.get(names[i+1]).getWorldPosition(new THREE.Vector3()))-x)),0);
@@ -769,7 +784,7 @@ function contactFX() {
 function updateContactFX(a,hit,dir,t){
   const fx=a.fx;
   for(const k of ['flash','shock','crack','dust']){
-    const o=fx[k];o.mesh.visible=t>=0&&t<2.1;o.mat.uniforms.uAge.value=t;
+    const o=fx[k];o.mesh.visible=t>=0&&t<2.1&&(!MULTI||a.id%6===5);o.mat.uniforms.uAge.value=t;
     const finale=MULTI&&a.id===17;
     o.mesh.scale.setScalar(finale?(k==='flash'?1.42:k==='shock'?1.50:k==='dust'?1.24:1.12):1);
     o.mesh.position.copy(hit);o.mesh.position.y+=k==='flash'?.35:k==='crack'?.014:.023;
@@ -789,7 +804,7 @@ function updateContactFX(a,hit,dir,t){
     const cross=v.clone().cross(camera.position.clone().sub(p).normalize()).normalize().multiplyScalar(chip?.045:.012+.023*r2);
     const tip=p.clone(),tail=p.clone().addScaledVector(v,chip?-.085:-.12-.39*r2);
     const pts=[tip.clone().add(cross),tip.clone().sub(cross),tail.clone().add(cross),tip.clone().sub(cross),tail.clone().sub(cross),tail.clone().add(cross)];
-    for(let j=0;j<6;j++){const k=i*6+j;pos.set(pts[j].toArray(),k*3);alpha[k]=visible?Math.pow(1-age/life,1.4)*(chip?.83:.98)*(j===2||j===4||j===5?.23:1):0;col.set(chip?[.33,.23,.13]:[1,.58+.36*r2,.13+.54*r2],k*3);}
+    for(let j=0;j<6;j++){const k=i*6+j;pos.set(pts[j].toArray(),k*3);alpha[k]=visible?Math.pow(1-age/life,1.4)*(chip?.83:.98)*(MULTI?.46:1)*(j===2||j===4||j===5?.23:1):0;col.set(chip?[.33,.23,.13]:[1,.58+.36*r2,.13+.54*r2],k*3);}
   }
   for(const k of ['position','aAlpha','aColor'])g.attributes[k].needsUpdate=true;
 }
@@ -799,7 +814,7 @@ function selectActor(a){
 }
 function updateMulti(time,angle){
   for(const a of actors){
-    const local=(time-a.start)*4.8/2.85,visible=local>=0&&local<4.8;
+    const local=(time-a.start)*4.8/MULTI_ACTOR_SECONDS,visible=local>=0&&local<4.8;
     for(const o of a.objects)o.visible=visible;
     if(!visible)continue;
     selectActor(a);a.baseAngle=angle;
@@ -810,8 +825,33 @@ function updateMulti(time,angle){
   }
   selectActor(actors[0]);
 }
-window.__MULTI_CONTACT_LAYOUT__=(angle=135)=>{const old=activeActor;const layout=actors.map(a=>{activeActor=a;a.baseAngle=angle;const {curve,contact,hitDistance}=castCurve(angle+a.heading);return {id:a.id,profile:DRAGON_APPROACHES[a.profile].name,start:a.start,hitTime:a.start+2.20*2.85/4.8,contact:contact.toArray(),solvedHead:curve.getPointAt(hitDistance/curve.getLength()).toArray(),path:curve.getPoints(30).map(v=>v.toArray())};});activeActor=old;return layout;};
-window.__MULTI_DIAGNOSTICS__=()=>({count:actors.length,visible:actors.filter(a=>a.root.visible).length,heads:actors.filter(a=>a.root.visible).map(a=>({id:a.id,heading:a.heading,start:a.start,...a.rig.last}))});
+function castView(forward) {
+  const towardCamera=new THREE.Vector3(0,0,1).applyQuaternion(camera.quaternion);
+  const dot=forward.clone().normalize().dot(towardCamera);
+  return {dot,kind:dot>=.65?'front':dot<=-.65?'rear':Math.abs(dot)<=.30?'side':'three-quarter'};
+}
+function projectCastPoint(p){
+  const v=new THREE.Vector3(...p).project(camera);
+  return [(v.x+1)*640,(1-v.y)*360,v.z];
+}
+window.__MULTI_CONTACT_LAYOUT__=(angle=135)=>{
+  const old=activeActor;
+  const layout=actors.map(a=>{
+    activeActor=a;a.baseAngle=angle;
+    const {curve,contact,hitDistance,startDistance}=castCurve(angle+a.heading),u=hitDistance/curve.getLength();
+    const tangent=curve.getTangentAt(u).normalize();
+    return {id:a.id,profile:DRAGON_APPROACHES[a.profile].name,tier:a.tier,heading:a.heading,start:a.start,hitTime:a.start+2.20*MULTI_ACTOR_SECONDS/4.8,contact:contact.toArray(),solvedHead:curve.getPointAt(u).toArray(),arrivalAzimuth:(THREE.MathUtils.radToDeg(Math.atan2(tangent.x,tangent.z))+360)%360,arrivalView:castView(tangent),startHead:curve.getPointAt(startDistance/curve.getLength()).toArray(),path:curve.getPoints(45).map(v=>v.toArray())};
+  });
+  activeActor=old;return layout;
+};
+window.__MULTI_DIAGNOSTICS__=()=>{
+  const heads=actors.filter(a=>a.root.visible&&a.rig.last).map(a=>{
+    const h=a.rig.last,f=new THREE.Vector3(...h.joints[0]).sub(new THREE.Vector3(...h.joints[1]));
+    const points=h.joints.map(projectCastPoint),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    return {id:a.id,heading:a.heading,tier:a.tier,start:a.start,...h,view:castView(f),headScreen:points[0],jointScreenBounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
+  });
+  return {count:actors.length,visible:heads.length,heads};
+};
 
 function setPass(value) {
   activePass=value;
@@ -1024,7 +1064,7 @@ async function loadDragon() {
     for(let i=0;i<18;i++){
       const before=new Set(scene.children),lane=i%6,wave=Math.floor(i/6);
       const profile=[0,1,2,3,4,5][(lane+wave*2)%6];
-      const a={id:i,profile,start:.04+wave*1.94+[0,.32,.56,.91,1.18,1.43][lane],heading:[-32,28,-10,-24,24,7][profile],laneOffset:[-5.4,5.4,-1.3,-3.25,3.25,1.3][profile]+(wave-1)*.24,depth:[-.75,.6,-.4,.7,-.6,.5][profile]+wave*.16,mirror:profile%2?1:-1,height:.80+.42*((i*7)%5)/4,swerve:.45+.25*(i%3),baseAngle:135,time:0,life:0};
+      const a={id:i,profile,tier:i%3,start:.04+i*.026+((i*7)%5)*.008,heading:((i*7)%18)*20,mirror:i%2?1:-1,baseAngle:135,time:0,life:0};
       activeActor=a;boneMap=new Map();chains={};actions={};spectralUniforms=[];ribbonSystems=[];particleSystem=null;castRig={names:names.slice(),rest:new Map(),effects:[],last:null};
       requiredChains=makeActor(cloneSkeleton(template));modelRoot.updateMatrixWorld(true);initCastRig();a.fx=contactFX();
       Object.assign(a,{root:modelRoot,modelScene,boneMap,chains,mixer,actions,clipsByName,ribbons:ribbonSystems,particle:particleSystem,rig:castRig,uniforms:spectralUniforms,objects:scene.children.filter(o=>!before.has(o))});
