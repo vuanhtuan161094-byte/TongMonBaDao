@@ -221,3 +221,5 @@ Executed 3003 circular/sector body-region/level profiles, 1920 abstract displace
 **DTR04B:** corrected targeted failures with 6 scoped receipts, 1 remaining (P30), 28/29 selectable event adapters. E baseline retained; all family cards 12/18. Remaining full-kit/mixed six-AI, mastery, real browser, exact geometry/stat/numeric/learning/art/native OPEN, no owner lock. No gameplay/Save/CI/main.
 
 **DTR04C:** 29/29 selectable event-model candidates, all individual scoped positive receipts across DTR01–04C; P30 U30B resolves short-fight fixture by actual ward expiry comparison. 348 sections/522 checks retained, no owner LOCK, no actual browser or complete mixed-loadout/variant/mastery proof. No gameplay/Save/CI/main.
+
+**DTR05:** 29/29 individual event-model candidates and two actual mixed six-owner scenario runs on same TEC01-derived shell; 6 distinct 4F temporary kits, no unowned active casts, ledger conservation. E/P24/P28 targeted regression. No actual Chromium, exact mastery/variant/geometry, full conditional proc/AI optimization, numeric/native/art/owner lock. No gameplay/Save/CI/main.
