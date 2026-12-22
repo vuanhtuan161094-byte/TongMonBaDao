@@ -653,3 +653,31 @@ jobs:
           name: mmr01-boot-interface-${{ github.sha }}
           path: mmr-output/
           retention-days: 14
+
+  f19-celestial-master:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'f19 celestial master candidate') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness and exact authoring scope
+        run: |
+          node tools/luna/tmb_skill_router.cjs --self-test
+          test -f .agents/skills/tmb-vfx-art-director/SKILL.md
+          test -f .agents/skills/tmb-vfx-art-director/references/VFX_PRODUCTION_HANDBOOK.md
+      - name: Install existing Blender toolchain
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender
+      - name: Render editable original celestial weapon candidates
+        run: |
+          set -euo pipefail
+          mkdir -p celestial-output
+          blender -b -t 4 --python-exit-code 1 --python tools/vfx/studio_v2/craft/f19/celestial_3d/render_blender.py -- celestial-output 2>&1 | tee celestial-output/blender.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f19-celestial-master-${{ github.sha }}
+          path: celestial-output/
+          retention-days: 14
+          if-no-files-found: warn
