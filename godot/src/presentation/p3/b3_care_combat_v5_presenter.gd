@@ -1105,6 +1105,8 @@ func _hp_bar_y(art_key: String, action: String, facing: Vector2,
 # Moving a UI health bar is permitted; moving a character away from its
 # authoritative path is NOT. Layout remains deterministic for a given frame.
 func should_show_combat_actor_name(selected_actor: bool, boss_actor: bool) -> bool:
+    if _uses_approved_finite():
+        return selected_actor or boss_actor
     return not compact_source_a_actor_overlays or selected_actor or boss_actor
 
 func overlay_candidate_offset(rect_size: Vector2, attempt: int) -> Vector2:
@@ -1355,6 +1357,12 @@ func combat_actor_label(actor: Dictionary) -> String:
         var linked: Variant = actor.get("linked_disciple",null)
         if linked is DiscipleState:
             authored = str(linked.display_name).strip_edges()
+    if _uses_approved_finite() and str(actor.get("side","")) == "monster":
+        var exact_species := str(actor.get("species_id",""))
+        if MonsterCatalogueV2.SPECIES.has(exact_species):
+            return str(MonsterCatalogueV2.SPECIES[exact_species]["name"])
+        if MonsterCatalogueV2.R24_ANCHORS.has(exact_species):
+            return str(MonsterCatalogueV2.R24_ANCHORS[exact_species]["name"])
     if not authored.is_empty():
         return authored
     if str(actor.get("side","")) == "monster":
@@ -1740,7 +1748,7 @@ func _draw() -> void:
                     "text":actor_name,"fill":name_tint,"selected":selected_actor
                 })
             var rank := combat_actor_rank_label(actor)
-            if not compact_source_a_actor_overlays and not rank.is_empty() and not jxqy2.active:
+            if not _uses_approved_finite() and not compact_source_a_actor_overlays and not rank.is_empty() and not jxqy2.active:
                 var rank_width := clampf(float(rank.length())*6.0+12.0,72.0,194.0)
                 ui_overlays.append({
                     "kind":"rank",
@@ -1751,7 +1759,7 @@ func _draw() -> void:
             # Statuses derive from currently active effects/guards, never a
             # guessed VFX duration. Keep no more than two tags visible in 6v5.
             var s1_tags := active_s1_combat_status_tags(actor)
-            if not compact_source_a_actor_overlays or not s1_tags.is_empty():
+            if (not _uses_approved_finite() and not compact_source_a_actor_overlays) or (not s1_tags.is_empty() and (not _uses_approved_finite() or selected_actor or boss_actor)):
                 var tags := active_combat_status_tags(actor)
                 for status_index in range(mini(tags.size(),2)):
                     ui_overlays.append({
@@ -1768,7 +1776,13 @@ func _draw() -> void:
             bar_width = 94.0 if tier == "boss" else 76.0
             bar_height = 9.0
         var bar := Rect2(at+Vector2(-bar_width*0.5,hp_y),Vector2(bar_width,bar_height))
-        if enable_source_vl_art and alive:
+        if _uses_approved_finite() and stage_rect.size.x>=720.0 and stage_rect.size.y>=400.0:
+            # Party and enemy HP are kept individually in screen-space roster.
+            # Only selected/Boss has an anchored overhead label; never scatter
+            # unrelated HP bars over the group or move authoritative feet.
+            if alive and (str(id)==source_a_selected_actor_id or tier=="boss"):
+                ui_overlays.append({"kind":"hp","rect":bar,"ratio":health,"monster":side=="monster","fill":HP_GOOD if side=="disciple" else HP_ENEMY})
+        elif enable_source_vl_art and alive:
             # Bars are drawn after ALL sprites, preventing near-actor occlusion.
             ui_overlays.append({"kind":"hp","rect":bar,"ratio":health,
                 "monster":side == "monster",
@@ -2108,6 +2122,48 @@ func _draw_biome_atmosphere() -> void:
             _:
                 draw_circle(point,radius,tint)
 
+func _draw_approved_encounter_roster(font: Font, accent: Color) -> void:
+    if not _uses_approved_finite() or battle==null or stage_rect.size.x<720.0 or stage_rect.size.y<400.0:
+        return
+    # Read-only presentation. Stable ID order; separate labels and true HP from
+    # dense silhouettes. Enemy list is not a replacement for monster sprites.
+    var ids: Array=battle.actors.keys()
+    ids.sort()
+    for side in ["disciple","monster"]:
+        var rows: Array[Dictionary]=[]
+        for actor_id in ids:
+            var actor: Dictionary=battle.actors[actor_id]
+            if str(actor.get("side",""))==side:
+                rows.append(actor)
+        if rows.is_empty():
+            continue
+        var visible_count:=mini(rows.size(),6)
+        var panel_w:=188.0
+        var start:=stage_rect.position+Vector2(12.0,64.0) if side=="disciple" else Vector2(stage_rect.end.x-panel_w-12.0,stage_rect.position.y+12.0)
+        var panel:=Rect2(start,Vector2(panel_w,24.0+visible_count*32.0+(16.0 if rows.size()>visible_count else 0.0)))
+        draw_rect(panel,Color(0.018,0.032,0.035,0.88))
+        draw_rect(panel,Color(accent.r,accent.g,accent.b,0.55),false,1.0)
+        draw_string(font,start+Vector2(8,16),"ĐỘI HÌNH" if side=="disciple" else "ĐỐI THỦ",HORIZONTAL_ALIGNMENT_LEFT,panel_w-16,11,accent)
+        for slot in range(visible_count):
+            var actor:=rows[slot]
+            var row_id:=str(actor.get("id",""))
+            var y:=start.y+24.0+slot*32.0
+            var health:=clampf(float(actor.get("hp",0.0))/maxf(1.0,float(actor.get("max_hp",1.0))),0.0,1.0)
+            var selected:=row_id==source_a_selected_actor_id
+            var row_rect:=Rect2(start.x+4.0,y,panel_w-8.0,30.0)
+            if selected:
+                draw_rect(row_rect,Color(0.32,0.29,0.15,0.62))
+            var tint:=Color(0.91,0.94,0.87) if health>0.0 else Color(0.62,0.65,0.63)
+            var actor_name:=combat_actor_label(actor)
+            draw_string(font,Vector2(start.x+9.0,y+12.0),str(slot+1)+". "+actor_name,HORIZONTAL_ALIGNMENT_LEFT,panel_w-48.0,11,tint)
+            var pct:="%d%%"%roundi(health*100.0)
+            draw_string(font,Vector2(start.x+panel_w-42.0,y+12.0),pct,HORIZONTAL_ALIGNMENT_RIGHT,33.0,10,tint)
+            var bar:=Rect2(start.x+9.0,y+17.0,panel_w-18.0,5.0)
+            draw_rect(bar,HP_BG)
+            draw_rect(Rect2(bar.position,Vector2(bar.size.x*health,bar.size.y)),HP_GOOD if side=="disciple" else HP_ENEMY)
+        if rows.size()>visible_count:
+            draw_string(font,start+Vector2(8,panel.size.y-5.0),"+%d mục khác"%(rows.size()-visible_count),HORIZONTAL_ALIGNMENT_LEFT,panel_w-16,10,accent)
+
 func _draw_biome_hud() -> void:
     if _biome_world==null:
         return
@@ -2119,6 +2175,7 @@ func _draw_biome_hud() -> void:
     var title:="%s  %s" % [_biome_map_id,_biome_map_name]
     draw_string(font,title_rect.position+Vector2(9.0,17.0),title,HORIZONTAL_ALIGNMENT_LEFT,218.0,13,Color(0.96,0.94,0.84,1.0))
     draw_string(font,title_rect.position+Vector2(9.0,34.0),"%s  ·  CHIẾN TRƯỜNG" % _biome_chapter_label(),HORIZONTAL_ALIGNMENT_LEFT,218.0,10,accent)
+    _draw_approved_encounter_roster(font,accent)
     var panel:=Rect2(stage_rect.end-Vector2(144.0,104.0),Vector2(132.0,92.0))
     draw_rect(panel,Color(0.014,0.027,0.031,0.86))
     draw_rect(panel,Color(accent.r,accent.g,accent.b,0.58),false,1.0)

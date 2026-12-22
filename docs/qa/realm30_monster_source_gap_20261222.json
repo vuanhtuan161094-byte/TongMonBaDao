@@ -1,0 +1,281 @@
+{
+  "schema": "tmb.realm30.monster_source_gap.v1",
+  "source_head": "5f50b4e705322080b1a906c5996db53fb48d5b65",
+  "baseline_ci": 50946315693,
+  "review_ci": 50968931439,
+  "scope": "24 missing exact species in previously captured 23 finite encounters",
+  "candidate_libraries_checked": [
+    "source_art/monsters/r3_candidates/candidate_master_library.json",
+    "source_art/monsters/r4_candidates/candidate_master_library.json",
+    "source_art/monsters/r5_candidates/candidate_master_library.json",
+    "source_art/monsters/r6_candidates/candidate_master_library.json",
+    "source_art/monsters/r7_candidates/candidate_master_library.json",
+    "source_art/monsters/r8_candidates/candidate_master_library.json",
+    "source_art/monsters/r9_candidates/candidate_master_library.json",
+    "source_art/monsters/r10_candidates/candidate_master_library.json",
+    "source_art/monsters/r11_candidates/candidate_master_library.json",
+    "source_art/monsters/r12_candidates/candidate_master_library.json",
+    "source_art/monsters/r13_candidates/candidate_master_library.json",
+    "source_art/monsters/r14_candidates/candidate_master_library.json",
+    "source_art/monsters/r15_candidates/candidate_master_library.json",
+    "source_art/monsters/r16_candidates/candidate_master_library.json",
+    "source_art/monsters/r17_candidates/candidate_master_library.json",
+    "source_art/monsters/r18_candidates/candidate_master_library.json",
+    "source_art/monsters/r19_candidates/candidate_master_library.json",
+    "source_art/monsters/r20_candidates/candidate_master_library.json"
+  ],
+  "candidate_master_count": 144,
+  "candidate_assignment": "art_only_unassigned_not_spawnable",
+  "rows": [
+    {
+      "id": "thiet_boi_hung",
+      "name": "Thiết Bối Hùng",
+      "realm": 2,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "kim_vu_ung",
+      "name": "Kim Vũ Ưng",
+      "realm": 9,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "u_minh_mieu",
+      "name": "U Minh Miêu",
+      "realm": 11,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "liet_hoa_su",
+      "name": "Liệt Hỏa Sư",
+      "realm": 12,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "hu_khong_linh_mieu",
+      "name": "Hư Không Linh Miêu",
+      "realm": 23,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "diet_gioi_ma_su",
+      "name": "Diệt Giới Ma Sư",
+      "realm": 27,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "hon_nguyen_lan_thu",
+      "name": "Hỗn Nguyên Lân Thú",
+      "realm": 28,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "vo_tuong_yeu_long",
+      "name": "Vô Tướng Yêu Long",
+      "realm": 29,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "hac_vu_yeu_tuong",
+      "name": "Hắc Vũ Yêu Tướng",
+      "realm": 13,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "cuu_u_yeu_ton",
+      "name": "Cửu U Yêu Tôn",
+      "realm": 25,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "cot_giap_ma_tuong",
+      "name": "Cốt Giáp Ma Tướng",
+      "realm": 6,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "anh_duc_ma_sat",
+      "name": "Ảnh Dực Ma Sát",
+      "realm": 7,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "dia_nguc_ma_soai",
+      "name": "Địa Ngục Ma Soái",
+      "realm": 16,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "huyen_uyen_ma_quan",
+      "name": "Huyền Uyên Ma Quân",
+      "realm": 18,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "bat_tu_huyet_ma",
+      "name": "Bất Tử Huyết Ma",
+      "realm": 19,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "vo_dau_quy_tuong",
+      "name": "Vô Đầu Quỷ Tướng",
+      "realm": 7,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "hu_khong_thien_chu",
+      "name": "Hư Không Thiên Chu",
+      "realm": 22,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "bich_thuy_xa",
+      "name": "Bích Thủy Xà",
+      "realm": 2,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "hac_lan_ngu_yeu",
+      "name": "Hắc Lân Ngư Yêu",
+      "realm": 8,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "bang_phach_giao",
+      "name": "Băng Phách Giao",
+      "realm": 17,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "bich_nhan_toan_nghe",
+      "name": "Bích Nhãn Toan Nghê",
+      "realm": 4,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "bach_cot_cuu_anh",
+      "name": "Bạch Cốt Cửu Anh",
+      "realm": 10,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "hon_don_hung_thu",
+      "name": "Hỗn Độn Hung Thú",
+      "realm": 24,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    },
+    {
+      "id": "bach_ho_tran_vuc",
+      "name": "Bạch Hổ Trấn Vực",
+      "realm": 5,
+      "master_path": null,
+      "asset_binding_status": "reserved_unassigned",
+      "animation_status": "unverified_or_missing",
+      "decision": "no exact verified binding; no alias or fake sprite"
+    }
+  ],
+  "exact_bindings_added": 0,
+  "first_priority": [
+    "thiet_boi_hung",
+    "bich_thuy_xa"
+  ],
+  "downed_source_findings": [
+    {
+      "id": "AS52",
+      "confirmed_clipped": [
+        "downed_front/03",
+        "downed_right/03"
+      ],
+      "original_sheet_retained": true,
+      "repair": "OPEN; restore full original source silhouettes, not scale already truncated pixels"
+    },
+    {
+      "id": "AS56",
+      "confirmed_clipped": [
+        "downed_front/03",
+        "downed_right/03"
+      ],
+      "original_sheet_retained": true,
+      "repair": "OPEN; restore full original source silhouettes, not scale already truncated pixels"
+    },
+    {
+      "id": "AS59",
+      "confirmed_clipped": [
+        "downed_front/03",
+        "downed_right/03"
+      ],
+      "original_sheet_retained": true,
+      "repair": "OPEN; restore full original source silhouettes, not scale already truncated pixels"
+    }
+  ]
+}

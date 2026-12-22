@@ -177,6 +177,15 @@ jobs:
           set -euo pipefail
           python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
           python tools/art/original_world_factory/restore_realm30_geometry_pass.py
+      - name: Targeted R02 source-spacing review (no rerender)
+        if: ${{ contains(github.event.head_commit.message, '[realm30-camera-focus]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/realm30-spacing-venv"
+          "$RUNNER_TEMP/realm30-spacing-venv/bin/python" -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
+          "$RUNNER_TEMP/realm30-spacing-venv/bin/python" tools/art/original_world_factory/stage_realm30_finite_geometry.py --r02-spacing-review
       - name: Existing native Godot scoped capture
         if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]') || contains(github.event.head_commit.message, '[realm30-camera-focus]') }}
         env:
@@ -245,7 +254,9 @@ jobs:
         if: ${{ always() && contains(github.event.head_commit.message, '[realm30-camera-focus]') }}
         with:
           name: realm30-six-disciple-camera-review
-          path: realm30-native/
+          path: |
+            realm30-native/
+            realm30-spacing-review/
           if-no-files-found: warn
           retention-days: 30
 

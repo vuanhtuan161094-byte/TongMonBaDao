@@ -438,6 +438,8 @@ func _run() -> void:
             presenter.set_spectator_zoom(1.5)
             var stepped_count:=0
             var contact_found:=false
+            var contact_step:=-1
+            var contact_receipt: Dictionary={}
             for step_index in range(80):
                 if not session.battle.active:
                     break
@@ -452,19 +454,29 @@ func _run() -> void:
                 presenter._process(0.25)
                 for event_index in range(event_start,session.battle.events.size()):
                     var event: Dictionary=session.battle.events[event_index]
-                    if str(event.get("kind",event.get("type",""))) in ["hit","damage_tick","cast"]:
+                    # Authoritative event type is separate from damage kind.
+                    # Prior code read kind first and missed settled basic hits.
+                    if not contact_found and str(event.get("type",""))=="hit" and float(event.get("damage",0.0))>0.0:
                         contact_found=true
+                        contact_step=stepped_count
+                        contact_receipt=event.duplicate(true)
                 presenter.queue_redraw()
                 await process_frame
                 await RenderingServer.frame_post_draw
-                if contact_found:
-                    break
+                if contact_found and contact_step==stepped_count:
+                    var first_contact:=viewport.get_texture().get_image()
+                    if first_contact==null or first_contact.save_png(out.path_join("R02_six_first_contact.png"))!=OK:
+                        push_error("REALM30_SIX_FIRST_CONTACT_CAPTURE_FAIL")
+                        quit(1)
+                        return
+                # Keep the bounded existing 20-second run to expose downed frames
+                # as well as the first settled hit. Never invent a cast or hit.
             var action_shot:=viewport.get_texture().get_image()
             if action_shot==null or action_shot.save_png(out.path_join("R02_six_normal_combat.png"))!=OK:
                 push_error("REALM30_SIX_CAMERA_CAPTURE_FAIL")
                 quit(1)
                 return
-            clip={"scope":"isolated real session; no Save or catalogue changes","disciple_count":disciple_count,"monster_count":monster_count,"steps":stepped_count,"simulation_seconds":session.battle.now-before_time,"contact_event_observed":contact_found,"authority_event_count":session.battle.events.size(),"combat_image":"R02_six_normal_combat.png","combat_art":presenter.r02_combat_art_receipt(),"missing_exact_monster_atlas_species":actual.get("missing_exact_monster_atlas_species",[])}
+            clip={"scope":"isolated real session; no Save or catalogue changes","disciple_count":disciple_count,"monster_count":monster_count,"steps":stepped_count,"simulation_seconds":session.battle.now-before_time,"contact_event_observed":contact_found,"contact_step":contact_step,"first_contact_receipt":contact_receipt,"first_contact_image":"R02_six_first_contact.png" if contact_found else "","authority_event_count":session.battle.events.size(),"combat_image":"R02_six_normal_combat.png","combat_art":presenter.r02_combat_art_receipt(),"missing_exact_monster_atlas_species":actual.get("missing_exact_monster_atlas_species",[])}
         if golden_only and not approved_only:
             # Isolated real encounter. Advance through the existing session
             # authority, never fabricate casts, impact or actor positions.

@@ -264,4 +264,52 @@ def main():
     summary={"geometry_archives":len(rows),"reused_finite_rows":[r["id"] for r in rows if r.get("depth_transfer")=="reused_exact_ci50838207273"],"r01_uv_navigation_candidate":rows[0].get("r01_uv_navigation_candidate",{}),"finite_projection_ready":[r["id"] for r in rows if r["activation"]=="verified_finite_projection"],"retained":[{"id":r["id"],"reason":r["reason"]} for r in rows if r["activation"]!="verified_finite_projection"],"depth_range_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="range"),"depth_full_fallback_bytes":sum(r.get("depth_bytes_read",0) for r in rows if r.get("depth_transfer")=="whole_zip_verified"),"runtime_simulation_changed":False}
     (DEST/"binding_receipt.json").write_text(json.dumps(summary,indent=2)+"\n")
     print("REALM30_BIND_RESULT",json.dumps(summary),flush=True)
-if __name__=="__main__":main()
+def r02_spacing_review():
+    """Only R02: rerun exact original clearance search, no new art or authority.
+    Use durable source archive, one review ZIP and the existing range depth reader.
+    A larger binding is a native review candidate, not a persisted registry edit.
+    """
+    gp=json.loads((D/"realm30_geometry_runtime_pins.json").read_text())
+    sp=json.loads((D/"pve_pxt06_realm30_geometry_pins.json").read_text())
+    ap=json.loads((ART.parent/"approved_realm30_pins.json").read_text())
+    path=DEST/"arena_registry.json"
+    registry=json.loads(path.read_text())
+    row=next(x for x in ap["maps"] if x["id"]=="R02")
+    old=registry["maps"]["hunt_r02"]
+    archive=ARCHIVE/"R02.zip"
+    require(sha(archive.read_bytes())==gp["maps"]["R02"]["sha256"],"R02 source archive identity")
+    with zipfile.ZipFile(archive) as z:
+        raw=member(z,"source_geometry.json")
+        g=json.loads(raw)
+    require(sha(raw)==old["source_geometry_sha256"] and g["source_blend_sha256"]==old["source_blend_sha256"],"R02 geometry binding")
+    with tempfile.TemporaryDirectory(prefix="r02-spacing-") as t:
+        tmp=pathlib.Path(t)
+        pin={"id":row["artifact_id"],"sha256":row["archive_sha256"],"bytes":row["archive_bytes"]}
+        zpath=exact_zip(pin,tmp/"review.zip")
+        with zipfile.ZipFile(zpath) as z:
+            src=json.loads(member(z,"R02_source.json"));pack=json.loads(member(z,"R02_pack.json"));png=member(z,"R02.png")
+        require(sha(png)==row["png_sha256"]==old["png_sha256"]==sha((ART/"R02.png").read_bytes()),"R02 locked art")
+        require(pack["camera"]==g["camera"]==src["camera"] and pack["source_blend_sha256"]==g["source_blend_sha256"],"R02 camera identity")
+        prop,zdepth,transfer,bytes_read=exact_depth(sp["maps"]["R02"],pack,tmp)
+        candidate,reason=fit(g,prop,zdepth)
+    before=old["arena"]["world_units_per_logical_cell"]
+    after=candidate["world_units_per_logical_cell"] if candidate else before
+    changed=bool(candidate and after>before+1e-6)
+    # Do not reduce scale, change threshold, or replace original approved PNG.
+    if changed:
+        old["arena"]=candidate
+        path.write_text(json.dumps(registry,ensure_ascii=False,separators=(",",":"))+"\n")
+    output=ROOT/"realm30-spacing-review"
+    output.mkdir(exist_ok=True)
+    report={"scope":"R02 only; native review candidate, not persisted","old_cell":before,"candidate_cell":after,"candidate_used_for_capture":changed,"reason":reason,"depth_transfer":transfer,"depth_bytes_read":bytes_read,"geometry_gate_unchanged":True,"combat_changed":False}
+    (output/"R02_spacing_receipt.json").write_text(json.dumps(report,indent=2)+"\n")
+    if changed:
+        (output/"R02_candidate_arena_registry.json").write_bytes(path.read_bytes())
+    print("REALM30_R02_SPACING",json.dumps(report),flush=True)
+if __name__=="__main__":
+    import sys
+    if "--r02-spacing-review" in sys.argv:
+        r02_spacing_review()
+    else:
+        main()
+
