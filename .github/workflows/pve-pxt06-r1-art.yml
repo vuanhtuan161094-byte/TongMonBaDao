@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -896,5 +896,63 @@ jobs:
         with:
           name: ground-vegetation-editable
           path: gv-review/*.blend
+          if-no-files-found: warn
+          retention-days: 30
+
+  architecture-compound-factory:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[architecture-compound-factory]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness
+        run: |
+          mkdir -p ac-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 813185907a0f4a43a1662c5614321865368699d1 > ac-review/harness.json
+          python3 -c 'import json; r=json.load(open("ac-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - name: Recover exact source and locked connectors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17526815559/zip" > "$RUNNER_TEMP/am.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17532155908/zip" > "$RUNNER_TEMP/em.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17535573678/zip" > "$RUNNER_TEMP/gv.zip"
+          echo "7025a21a1b4571e8b76c88fc9899efbad79f3d31a832dd9bc2f8a8a79c7085d4  $RUNNER_TEMP/am.zip" | sha256sum -c -
+          echo "ade1d29591fd580b61a15aea6bfea7ccc9cb8af7ec33d7d6d2cbd521ec0128f8  $RUNNER_TEMP/em.zip" | sha256sum -c -
+          echo "73329a5b69179dd9f1f1ec0677f97569f44c99b9de8adba131f0da659793a29c  $RUNNER_TEMP/gv.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/am.zip"
+          mkdir -p ac-em ac-gv
+          unzip -q "$RUNNER_TEMP/em.zip" EM01.glb EM02.glb EM03.glb EM04.glb EM05.glb EM06.glb EM10.glb EM12.glb source_receipt.json -d ac-em
+          unzip -q "$RUNNER_TEMP/gv.zip" GV01.blend GV02.blend -d ac-gv
+          rm "$RUNNER_TEMP/"{am,em,gv}.zip
+      - name: Existing Blender — four isolated compound candidates
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          blender --version
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_architecture_compounds.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_architecture_compounds.py" -- architecture-source ac-em ac-gv ac-review
+      - name: Lightweight review evidence
+        if: always()
+        run: |
+          mkdir -p ac-images
+          find ac-review -maxdepth 1 -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} ac-images/ \;
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: architecture-compound-review
+          path: ac-images/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: architecture-compound-editable
+          path: ac-review/AC_compounds.blend
           if-no-files-found: warn
           retention-days: 30

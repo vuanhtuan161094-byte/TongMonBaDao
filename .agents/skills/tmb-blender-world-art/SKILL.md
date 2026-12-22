@@ -50,3 +50,6 @@ Consult `tools/art/original_world_factory/GROUND_VEGETATION_FACTORY.md`. Preserv
 
 ### GV R2 component closure
 CI51031091959 / 0beca7f2: follow component lock and artifact pins in GROUND_VEGETATION_FACTORY.md. Reuse GV01 stairs, GV02 paving, GV03 blades/density supplement, GV04 rock arrangement, GV05 oak/apron. No isolated R3 unless serious blocker. R2 ground shader replacement HOLD: EM02 remains preferred reference. No runtime or blanket owner art acceptance; preserve previous LOCK/HOLD.
+
+## Architecture compound gap-only factory
+Consult `tools/art/original_world_factory/ARCHITECTURE_COMPOUND_FACTORY.md`. [architecture-compound-factory] uses exact retained AM/EM and GV01/02 lock components; four isolated compounds, only missing terrace support, dedicated alchemy props and broken enclosure authored. Existing EM07/08/09/11, Imperial manufacturing and GV03–05 retained for future use. One shared editable Blender library; no map/runtime/new Studio or LOCK modifications. Require actual images before visual acceptance.
