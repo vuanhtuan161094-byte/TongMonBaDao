@@ -47,3 +47,6 @@ Read `tools/art/original_world_factory/JX3D_ENVIRONMENT_LIBRARY.md`. Use explici
 
 ## Ground and vegetation gap-only factory
 Consult `tools/art/original_world_factory/GROUND_VEGETATION_FACTORY.md`. Preserve EM01–EM12, approved botanical/Realm30 assets and existing packed Poly Haven source. [ground-vegetation-factory] renders only five new isolated connectors and ecological specimens, not duplicates, no new Studio, no map or runtime activation. Reuse exact source geometry where available; original missing geometry only. Beauty acceptance requires actual images.
+
+### GV R2 component closure
+CI51031091959 / 0beca7f2: follow component lock and artifact pins in GROUND_VEGETATION_FACTORY.md. Reuse GV01 stairs, GV02 paving, GV03 blades/density supplement, GV04 rock arrangement, GV05 oak/apron. No isolated R3 unless serious blocker. R2 ground shader replacement HOLD: EM02 remains preferred reference. No runtime or blanket owner art acceptance; preserve previous LOCK/HOLD.

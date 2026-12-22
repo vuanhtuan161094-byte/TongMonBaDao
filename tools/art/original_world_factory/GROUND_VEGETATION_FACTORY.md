@@ -13,3 +13,16 @@ One existing PXT06 opt-in job [ground-vegetation-factory], verified source archi
 
 ## R2 targeted beauty correction
 CI51028793127 technical PASS, actual 5 PNGs reviewed. Reject pale uniform terrain and dispersed microtufts; keep source EM03 and photo models intact. All five GV candidates share failed terrain/grass materials; rerender only these five. New macro green/earth/litter pigments with retained photo microstructure and existing normal/roughness, clustered density, larger varied curved blades with fewer segments, structural long stairs, continuous damaged paving, compact rock shelf and tree-base clusters. Do not touch EM01–12, Imperial or Realm30. R2 is candidate pending real image review; no runtime claim.
+
+## R2 component beauty closure — 2026-12-22
+CI 51031091959 at 0beca7f2b8f7ce94cd5ad790e562427c77ee9dd7 SUCCESS; five actual 1280x720 images reviewed against R1 and EM02, ZIP and PNG SHA256 verified. User authorizes locking accepted parts, not blanket owner final art approval. Status COMPONENT_LOCK / SOURCE_STUDY, no canonical activation.
+- Review artifact 17536236672 SHA256 ed104431cee13581bb08c06a2b693941474294c5a6f940b2b74faa85fd13c074.
+- Editable artifact 17535573678 SHA256 73329a5b69179dd9f1f1ec0677f97569f44c99b9de8adba131f0da659793a29c (metadata verified; individual blend hashes from receipt, not re-downloaded). Actions retention-limited, not permanent binary persistence.
+| ID | Locked component | R2 triangles | R2 blend SHA256 (receipt) |
+|---|---|---:|---|
+| GV01 | Long staggered stair treads, landing and edging | 86473 | 2e122c21c89a5296a3f9a30def70693ee20bd1fe8e7bd6c10d15aafaf00a5c96 |
+| GV02 | Broken paved segments and clear route | 105482 | 32093aabcbbee682e7c2ba7ca388d8515253f0260c175b8cf94343b4c0b46581 |
+| GV03 | Curved grass blades and clustered density, supplement only | 148316 | e8f6a15622e0c9100b72212a0ae174984a466c60af3ade3f84854fd3b679a9e0 |
+| GV04 | Scan rock geometry and connected ledge composition | 205226 | 4bfa7b7d73588196449bbb8bd39f2e5973076d147a67257b801030846dcbfccc |
+| GV05 | Exact EM03 oak and root-apron / path-edge arrangement | 100742 | 101da6207c5861f836a72c57771e2e2ca1687f3e1917414e6382b34025533bbf |
+Surface HOLD: R2 macro green/soil separation clearer than R1 but diffuse smoother, less grain and rut detail than EM02. Prefer EM02 dry road mask/material study and EM01 flagstone master where appropriate; do not promote R2 base ground shader as replacement. Keep EM04 leafy shrubs/flowers; GV03 supplements, does not replace. Assess transitions during later composition, no isolated R3. JX3D reuse rights unresolved. R1 total 1003001 triangles -> R2 646239 (-35.6%), not runtime performance evidence. No further render or QA for closure. Preserve Imperial Native/Realm30 LOCK/HOLD. Next architecture compound; later candidate composition only on owner direction.
