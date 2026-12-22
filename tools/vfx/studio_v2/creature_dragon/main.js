@@ -224,7 +224,7 @@ const postMaterial = new THREE.ShaderMaterial({
           // Keep the hot anatomical edge, but attenuate diffuse halo where
           // many translucent bodies overlap. Preserve the mid/wide HDR pyramid.
           float crowd=smoothstep(.42,.91,base.a);
-          vec3 radiance=base.rgb*1.00+hot.rgb*.27+bloom*.07+mid.rgb*mix(.23,.10,crowd)+wide.rgb*mix(.22,.07,crowd);
+          vec3 radiance=base.rgb*1.00+hot.rgb*.27+bloom*.07+mid.rgb*mix(.23,.085,crowd)+wide.rgb*mix(.22,.055,crowd);
           alpha=clamp(max(base.a,max(hot.a*.66,bloomAlpha*.13))+mid.a*.07+wide.a*.055,0.,.95);
           color=radiance/max(alpha,.001);
           float peak=max(color.r,max(color.g,color.b));
@@ -368,10 +368,10 @@ function makeSpectralMaterial(source) {
           'float softRim=pow(1.-face,2.1);',
           'float focus=smoothstep(.08,.83,vOpticalFocus);',
           'float aperture=smoothstep(.22,.72,energyCloud)*(.65+.35*flame);',
-          'spiritCoverage=clamp((uSpiritAlpha*(.22+.46*textureDetail)+softRim*.10+energyVeil*.13+flame*.055+threads*.025+fine*.012+focus*(.15+.15*rim))*life*diffuseColor.a,0.,.57);',
+          'spiritCoverage=clamp((uSpiritAlpha*(.22+.46*textureDetail)+softRim*.10+energyVeil*.135+flame*.052+threads*.021+fine*.010+focus*(.15+.16*rim))*life*diffuseColor.a,0.,.57);',
           'vec3 amber=vec3(1.,.26,.025)*(energyVeil*.57+flame*.46);',
           'vec3 warm=vec3(1.,.57,.12)*(softRim*.69+aperture*.43);',
-          'vec3 crown=vec3(1.,.90,.57)*(rim*(.38+focus*1.16)+fine*(.10+focus*.42)+threads*.10+focus*(.32+.48*textureDetail));',
+          'vec3 crown=vec3(1.,.90,.57)*(rim*(.34+focus*1.21)+fine*(.09+focus*.40)+threads*.08+focus*(.34+.48*textureDetail));',
           'spiritLight=amber+warm+crown;'
         ] : []),
         'totalEmissiveRadiance = spiritLight + totalEmissiveRadiance*0.09;'
@@ -814,8 +814,9 @@ function castFrame(forward,sideRef) {
   return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(side,up,f));
 }
 
-// R9: one monotone arc-length clock with continuous nonzero interior velocity.
-// PCHIP harmonic slopes preserve the authored distances/contact without overshoot.
+// R9.1 / owner R8.5: C2 monotone quintic arc clock.
+// At each knot both adjoining curves have identical velocity and zero
+// acceleration. Ordered Bezier controls guarantee forward-only arc motion.
 function motionClock(times,values){
   const slopes=times.slice(1).map((x,i)=>(values[i+1]-values[i])/(x-times[i]));
   if(slopes.some(x=>!(x>0)))throw Error('Non-monotone cast arc clock');
@@ -823,13 +824,21 @@ function motionClock(times,values){
   for(let i=1;i<times.length-1;i++){
     const h0=times[i]-times[i-1],h1=times[i+1]-times[i];
     const w0=2*h1+h0,w1=h1+2*h0;
-    v.push((w0+w1)/(w0/slopes[i-1]+w1/slopes[i]));
+    const harmonic=(w0+w1)/(w0/slopes[i-1]+w1/slopes[i]);
+    v.push(Math.min(harmonic,1.25*Math.min(slopes[i-1],slopes[i])));
   }
   v.push(0);
+  const segments=slopes.map((_,i)=>{
+    const h=times[i+1]-times[i],a=values[i],b=values[i+1],x=h*v[i]/5,y=h*v[i+1]/5;
+    const points=[a,a+x,a+2*x,b-2*y,b-y,b];
+    if(points.some((p,j)=>j>0&&p<points[j-1]-1e-9))throw Error('Quintic arc control order');
+    return points;
+  });
   return t=>{
     if(t<=times[0])return values[0];if(t>=times.at(-1))return values.at(-1);
-    const i=times.findIndex(x=>x>t)-1,h=times[i+1]-times[i],u=(t-times[i])/h,u2=u*u,u3=u2*u;
-    return (2*u3-3*u2+1)*values[i]+(u3-2*u2+u)*h*v[i]+(-2*u3+3*u2)*values[i+1]+(u3-u2)*h*v[i+1];
+    const i=times.findIndex(x=>x>t)-1,u=(t-times[i])/(times[i+1]-times[i]),w=1-u;
+    const p=segments[i];
+    return p[0]*w**5+5*p[1]*w**4*u+10*p[2]*w**3*u**2+10*p[3]*w**2*u**3+5*p[4]*w*u**4+p[5]*u**5;
   };
 }
 // Parallel-transport frame along the actual static 3D arc. No fixed-side
@@ -873,8 +882,9 @@ function applySkillCast(time,angle) {
     time<2.20?THREE.MathUtils.lerp(len*.70,len*.91,smoothstep(1.65,2.20,time)):
     THREE.MathUtils.lerp(len*.91,len*.998,smoothstep(2.20,3.9,time));
   if(MULTI){
-    const release=[1.56,1.80,1.42,1.72,1.62,1.49][activeActor.profile];
-    const gather=[.58,.42,.76,.46,.65,.55][activeActor.profile];
+    const phase=Math.sin(activeActor.id*2.39996323);
+    const release=[1.56,1.80,1.42,1.72,1.62,1.49][activeActor.profile]+.035*phase;
+    const gather=[.58,.42,.76,.46,.65,.55][activeActor.profile]-.028*phase;
     const approach=Math.max(start+.7,hitDistance-[3.2,3.8,2.8,3.5,3.0,3.4][activeActor.profile]);
     if(approach>=hitDistance||start+1>=hitDistance)throw Error('Spatial approach has insufficient travel length');
     if(!pathData.clock){
@@ -1043,7 +1053,7 @@ function updateMulti(time,angle){
     const pose=applySkillCast(local,angle+a.heading);a.time=local;a.life=pose.life;
     for(const sys of ribbonSystems)updateRibbon(sys,local,pose.life);
     updateParticles(local,pose.d,pose.life);
-    for(const u of spectralUniforms){u.uSpectralTime.value=local;u.uSpiritLife.value=pose.life;u.uSpiritAlpha.value=spiritAlpha;}
+    for(const u of spectralUniforms){u.uSpectralTime.value=local+.11*Math.sin(a.id*2.39996323);u.uSpiritLife.value=pose.life;u.uSpiritAlpha.value=spiritAlpha;}
   }
   selectActor(actors[0]);
 }
