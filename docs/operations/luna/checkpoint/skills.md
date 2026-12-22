@@ -225,3 +225,5 @@ Executed 3003 circular/sector body-region/level profiles, 1920 abstract displace
 **DTR05:** 29/29 individual event-model candidates and two actual mixed six-owner scenario runs on same TEC01-derived shell; 6 distinct 4F temporary kits, no unowned active casts, ledger conservation. E/P24/P28 targeted regression. No actual Chromium, exact mastery/variant/geometry, full conditional proc/AI optimization, numeric/native/art/owner lock. No gameplay/Save/CI/main.
 
 **DTR-E02:** E only creative reset Tử Mẫu Độc Châm, Mẫu/Tử independent, one grant per actual E root, host-origin one/two paths, Boss dual seeds, Thực Tâm focus. Six scoped receipts, 12/18 retained, browser/numeric/art OPEN. 28 other cards/mixed DTR05 historical pending E. No gameplay/Save/CI/main.
+
+**TOTAL POISON RESET / RESET-E01:** owner rejects all previous poison designs. Same studio active inventory replaced with one new E candidate (Độc Vụ Tụ Tán) and 6 scoped receipts; 28 unassigned, all old poison receipts superseded for current design. Archive via Git b61068841a17091baedd884a38ca8a6567e456ea; no new Studio, no native/Save/CI/main. Browser/art/exact numbers/owner direction remain OPEN.
