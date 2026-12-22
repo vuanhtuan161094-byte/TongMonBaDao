@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Isolated architecture source export</title><script type="module">
+import * as T from 'three/webgpu';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {ruralHouse} from './src/house/model.ts';
+import {Masonry,rng} from './src/masonry.ts';
+import {buildHouse} from './src/village/bays.ts';
+import {ruinedDwelling} from './src/village/ruin.ts';
+
+window.exportMasters=async()=>{
+ const out=[];
+ const house=ruralHouse({presentation:false}).root;
+ const hall=new T.Group(), h=new Masonry();
+ // Exact JX3D reading-hall specification from village/buildings.ts.
+ buildHouse(h,{width:14.23,depth:6.22,eave:4.27,rise:2.06,loft:true,setBack:1.04,tile:0x555856,lift:0.22,plinth:0.41,bays:['lattice','panel','entry','panel','lattice']},rng(1043));
+ h.build(hall,'JX3D academy reading hall',true,.91);
+ const ruin=new T.Group(),m=new Masonry();
+ ruinedDwelling(m,rng(930));m.build(ruin,'JX3D ruined dwelling',true,.91);
+ for(const [id,root] of [['AM01',house],['AM02',hall],['AM03',ruin]]){
+   const mats=new Map(), bump={},meshes=[];
+   root.traverse(o=>{
+     if(!o.isMesh)return;
+     let g=o.geometry;
+     meshes.push({name:o.name,vertices:g.attributes.position.count,triangles:(g.index?.count??g.attributes.position.count)/3,uv:!!g.attributes.uv,color:!!g.attributes.color});
+     for(const mat of Array.isArray(o.material)?o.material:[o.material]){
+       if(!mats.has(mat)){
+         const name=id+'_MAT_'+mats.size+'_'+o.name.split(' / ').at(-1);
+         mats.set(mat,name);mat.name=name;
+         if(mat.bumpMap && mat.bumpMap===mat.map)bump[name]=mat.bumpScale;
+       }
+     }
+   });
+   root.updateMatrixWorld(true);
+   const box=new T.Box3().setFromObject(root);
+   const bin=await new GLTFExporter().parseAsync(root,{binary:true,onlyVisible:true,maxTextureSize:2048,includeCustomExtensions:false});
+   if(!(bin instanceof ArrayBuffer))throw new Error('Expected binary glTF '+id);
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bin],{type:'model/gltf-binary'}));a.download=id+'.glb';a.click();
+   out.push({id,source:'JX3D',source_commit:'3882274d58905ed8f01ed8d6dd57eb2c1db53c08',bounds:[box.min.toArray(),box.max.toArray()],meshes,bump,bytes:bin.byteLength});
+ }
+ return out;
+};
+</script>
