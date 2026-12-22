@@ -1,5 +1,5 @@
 """Realm30 derivative of owner-approved Golden A/B/C Blender authoring. No canonical activation."""
-import sys, math, json, hashlib, random, shutil
+import sys, math, json, hashlib, random, shutil, os
 from pathlib import Path
 import bpy
 import numpy as np
@@ -70,6 +70,11 @@ biome=profile["biome"];layout=profile["layout"];hero=profile["hero"];wet=profile
 composition_catalog=json.loads((Path(__file__).parent/"realm30_composition_v2.json").read_text())
 cfg=composition_catalog["maps"][tag]
 assert cfg["name"]==profile["name"]
+craft_mode=os.environ.get("TMB_JX3D_CANDIDATE","")
+if craft_mode:
+    import pve_pxt06_jx3d_transfer as craft
+    profile,cfg=craft.recipe(craft_mode,tag,profile,cfg)
+    biome=profile["biome"];layout=profile["layout"];hero=profile["hero"];wet=profile["water"];rng=random.Random(profile["seed"])
 lake=cfg["lake"]
 def catmull(points):
     q=[np.asarray(p,dtype=float) for p in points];out=[]
@@ -107,6 +112,11 @@ def eval_fields(u,v):
     # Local shallow slope-dependent erosion; never displace authored road/court/clearing.
     erosion=(.058*np.sin(u*.036+v*.018)*np.sin(v*.053-u*.012)+.034*np.sin(u*.093+v*.076))
     protected=np.maximum.reduce([road,c,clearing])
+    if craft_mode:
+        lots=craft.lot_mask(u,v,cfg,smooth)
+        protected=np.maximum(protected,lots)
+        height+=craft.relief(u,v,cfg,protected)
+        height=height*(1-lots)+.74*lots
     height+=erosion*(1-protected)*(.45+.55*wood)
     height=height*(1-road*.78)+.72*road*.78
     height=height*(1-clearing*.72)+.72*clearing*.72
@@ -128,6 +138,7 @@ def eval_fields(u,v):
         shore=np.maximum(shore,smooth((1.26-ld)/.20))
         depth=np.clip((.30-height)/.65,0,1)
     wood*=1-np.maximum.reduce([road,c,clearing*.80,shore*.85])
+    if craft_mode:wood*=1-lots
     return height,road,wood,shore,c,depth,d
 def xyz(u,v,z=None):
     if z is None:z=float(eval_fields(u,v)[0])
@@ -266,6 +277,10 @@ if hero!="pavilion":register_geometry("AG05_REALM_HERO",lambda:premium_build(F,h
 # These collections replace low-detail undergrowth and tiny non-green biome props.
 for name,kind in (("AG03_PREMIUM_GRASS","grass"),("AG03_PREMIUM_SHRUB","shrub"),("PREMIUM_DEBRIS","debris")):
     register_geometry(name,lambda kind=kind:premium_build(F,kind,0,biome))
+
+if craft_mode:
+    for name,kind in (("AG05_JX_WORKSHOP","workshop"),("AG05_JX_STOREHOUSE","storehouse"),("AG05_JX_DWELLING","dwelling"),("AG05_JX_HERB_PLOT","herbs"),("AG05_JX_RUIN","ruin")):
+        if any(a[0]==name for a in cfg["accents"]):register_geometry(name,lambda kind=kind:craft.build(F,kind))
 
 def instance(name,u,v,scale=1,rot=0,z=None):
     o=bpy.data.objects.new(name+" placement",None);o.instance_type="COLLECTION";o.instance_collection=collections[name]
@@ -417,4 +432,6 @@ s.render.filepath=str(png);bpy.ops.wm.save_as_mainfile(filepath=str(blend));bpy.
 from PIL import Image
 assert Image.open(png).size==(1280,720)
 r={"candidate":tag,"name":cfg["name"],"art_only":True,"physical_activation":False,"owner_visual_accepted":False,"blender":bpy.app.version_string,"camera":camera,"dimensions":[1280,720],"composition":cfg,"asset_revision":"PROFESSIONAL_CRAFT_V2","craft_groundcover_anchors":cover,"craft_pbr_channels":sorted([list(k) for k in pbr_images]),"craft_rock_source":"PXT06 recovered CC0 glTF meshes for cave and volcanic biomes","craft_research_commit":"da79dfe15135854646b9d3bc7bf195d64ed2d3bf","composition_revision":cfg.get("revision","V2_OWNER_STYLE_LOCK"),"realm_profile":profile,"grove_anchors":anchors,"understory_anchors":under,"rock_anchors":rocks,"source_blend_sha256":old["blend_sha256"],"collection_pins":pins,"source_license":prov["license"],"external_material":source_manifest,"files":{p.name:sha(p) for p in (png,blend)}}
+if craft_mode:
+    r.update(asset_revision=craft.REV,craft_candidate=craft_mode,source_jx3d_tree=craft.SOURCE_TREE,source_method="independent implementation, retained PXT06/07 CC0 and TMB masters",canonical_activation=False)
 (out/"receipt.json").write_text(json.dumps(r,indent=2));print("GOLDEN_RECEIPT",tag,len(anchors),len(under),len(rocks),flush=True)

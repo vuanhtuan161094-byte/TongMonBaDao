@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -548,3 +548,110 @@ jobs:
           path: geometry-review/
           if-no-files-found: error
           retention-days: 30
+
+  jx3d-craft-transfer:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-craft-transfer]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - mode: SECT
+            realm: R12
+          - mode: PVE
+            realm: R02
+    env:
+      TMB_JX3D_CANDIDATE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Existing Harness
+        run: |
+          mkdir -p craft-output
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 64fcf7b99e03cb0a88609476670e6e5afeef8fe9 > craft-output/harness.json
+          python3 -c 'import json; r=json.load(open("craft-output/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - name: Recover exact retained masters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r id bytes digest target; do
+            f="$RUNNER_TEMP/$id.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$f"
+            test "$(wc -c < "$f")" = "$bytes"
+            echo "$digest  $f" | sha256sum -c -
+            mkdir -p "$target"
+            unzip -q "$f" -d "$target"
+            rm "$f"
+          done <<'PINS'
+          17320812087 101036716 5d08497485dfa861b5b769f18b14408ad4f2578c099855e9a308bab75fc7fd6b approved-a
+          16914061210 116136588 841ce75d31fa1ddd20e978347f9c32adeb31dc5003b7cb6cdf22129280011915 recovered-pxt06
+          16921312547 62822732 de2a6467d85f0081e3aebdde04fa2af3de8c218408ddfba378ef07c635b5e8fc recovered-ag03
+          16921941976 63030254 3e0eb5deecad8e053492462205654af22e3ee4e489d3631adb877daaf2386e7e recovered-ag04
+          16921684371 59455710 2b06429fcb59e83080b5a911a30966e008ff00111a69b97eba3900030326add9 recovered-ag05
+          PINS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing Blender and Godot tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil xvfb libgl1-mesa-dri
+          python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0 OpenEXR==3.3.12
+          bash tools/qa/install_godot_linux.sh
+      - name: Produce editable 3D scene and beauty
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          python -m py_compile "$D"/pve_pxt06_jx3d_transfer.py "$D"/pve_pxt06_realm30_{blender,bake,pack}.py "$D"/{professional_blender_craft,premium_environment_assets}.py
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_blender.py" -- "$REALM" recovered-pxt06 recovered-ag03 recovered-ag04 recovered-ag05 craft-output/source
+      - name: Bake depth and pack using Golden pipeline
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_realm30_bake.py" -- "$REALM" craft-output/source craft-output
+          python "$D/pve_pxt06_realm30_pack.py" craft-output godot/assets/p3/baked_candidates/aschar48/frames/idle_front/AS48_idle_front_00.png
+      - name: Produce native Godot presentation
+        run: |
+          set -euo pipefail
+          D=tools/art/original_world_factory
+          mkdir -p "$RUNNER_TEMP/golden-review"
+          cp "$D"/{golden_landscape_review.gd,golden_occlusion.gdshader,golden_landscape_capture.gd} "$RUNNER_TEMP/golden-review/"
+          printf '[application]\nconfig/name="Realm Golden 2.5D"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=720\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n' > "$RUNNER_TEMP/golden-review/project.godot"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a -s "-screen 0 1280x720x24" godot --path "$RUNNER_TEMP/golden-review" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://golden_landscape_capture.gd -- "$GITHUB_WORKSPACE/craft-output" 2>&1 | tee craft-output/godot.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Shader compilation failed' craft-output/godot.log; then exit 1; fi
+          python "$D/pve_pxt06_golden_verify.py" craft-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jx3d-craft-source-${{ matrix.mode }}
+          path: craft-output/source/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Export lightweight native image review
+        if: success()
+        env:
+          REALM: ${{ matrix.realm }}
+        run: |
+          mkdir -p craft-review
+          cp craft-output/source/GOLDEN_"${REALM}".png "craft-review/${REALM}_blender.png"
+          cp craft-output/godot_master.png "craft-review/${REALM}_godot.png"
+          cp craft-output/harness.json craft-review/
+          cp craft-output/godot_occlusion.png "craft-review/${REALM}_occlusion.png"
+          cp craft-output/source/receipt.json "craft-review/${REALM}_source.json"
+          cp craft-output/native_acceptance.json "craft-review/${REALM}_native.json"
+          cp craft-output/pack_receipt.json "craft-review/${REALM}_pack.json"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: jx3d-craft-review-${{ matrix.mode }}
+          path: craft-review/
+          if-no-files-found: error
+          retention-days: 30
+
