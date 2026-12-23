@@ -1,9 +1,9 @@
 // Independent test fixture, not a NeoX character or motion source.
 #include <acl/core/ansi_allocator.h>
-#include <acl/core/track_writer.h>
 #include <acl/compression/compress.h>
 #include <acl/compression/transform_error_metrics.h>
 #include <acl/decompression/decompress.h>
+#include <acl/core/track_writer.h>
 #include <rtm/qvvf.h>
 #include <cstdio>
 #include <cmath>
@@ -37,7 +37,7 @@ int main(int argc,char** argv){
  auto e=compress_track_list(a,tracks,settings,compressed,stats);
  if(e.any()||!compressed)return 11;
  if(compressed->is_valid(true).any())return 12;
- decompression_context<default_decompression_settings> ctx;
+ decompression_context<default_transform_decompression_settings> ctx;
  if(!ctx.initialize(*compressed))return 13;
  float max_t=0.0f,max_q=0.0f,max_s=0.0f;
  unsigned tested=0;
