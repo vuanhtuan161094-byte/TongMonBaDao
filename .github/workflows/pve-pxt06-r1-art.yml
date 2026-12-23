@@ -1030,15 +1030,19 @@ jobs:
           echo "3e6f70ed90e40a63b90ae3d08f2d0c66d318fe9cfda8e660b11e08d5b6f676fa  $RUNNER_TEMP/ne-r1-images.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/ne-r1.zip" -d ne-r1
           unzip -q "$RUNNER_TEMP/ne-r1-images.zip" -d ne-r1-images
-      - name: Existing Blender — targeted NE02 to NE05 fixes
+      - name: Existing Blender — targeted natural environment refinement
         if: ${{ contains(github.event.head_commit.message, '[natural-environment-refine]') }}
+        env:
+          NE_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y blender python3-numpy python3-pil
           D=tools/art/original_world_factory
           python3 -m py_compile "$D/pve_pxt06_natural_environment_refine.py"
-          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_natural_environment_refine.py" -- ne-r1/NE_shared.blend ne-r1-images ne-review
+          MODE=""
+          if [[ "$NE_COMMIT_MESSAGE" == *"[natural-environment-isometric]"* ]]; then MODE=isometric; fi
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_natural_environment_refine.py" -- ne-r1/NE_shared.blend ne-r1-images ne-review $MODE
       - name: Lightweight beauty evidence
         if: always()
         run: |

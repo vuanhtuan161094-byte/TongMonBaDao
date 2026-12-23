@@ -65,3 +65,6 @@ Read `tools/art/original_world_factory/NATURAL_ENVIRONMENT_FACTORY.md`. Owner pr
 
 ### NE R1 targeted correction
 CI51216512303 six images reviewed. Retain NE01 snow-cap study, only NE02–05 need correction. Use same opt-in job [natural-environment-factory] [natural-environment-refine] to recover exact NE_shared.blend and review. Scene-local REVIEW_GROUND lookup, cave closure, wet/water materials and waterfall clearance. No rerender NE01, no map, no runtime, no prior LOCK changes. See NATURAL_ENVIRONMENT_FACTORY.md.
+
+### Isometric natural environment guardrail
+Owner 2026-12-23: no first-person cave interiors. Exterior cliff/portal silhouette only, existing game camera. Snow preserves road, ground and vegetation pigment, patchy accumulation; reuse EM02. [natural-environment-isometric] only NE01/03; other R1 studies HOLD. See NATURAL_ENVIRONMENT_FACTORY.md. No map or LOCK change.
