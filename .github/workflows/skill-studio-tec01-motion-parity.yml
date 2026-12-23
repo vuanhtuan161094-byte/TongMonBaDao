@@ -1,6 +1,12 @@
 name: Skill Studio TEC01 motion parity (focused)
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Focused motion scope
+        type: choice
+        options: [baseline, F11]
+        default: baseline
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths:
@@ -37,6 +43,7 @@ jobs:
           test -n "$CHROME_EXECUTABLE"
           cp docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html "$PROOF_DIR/"
           cp docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html "$PROOF_DIR/"
+          export TEC01_SCOPE="${{ github.event_name == 'workflow_dispatch' && inputs.scope || 'F11' }}"
           node tools/luna/skill_studio_motion_parity.cjs
       - uses: actions/upload-artifact@v4
         if: always()
