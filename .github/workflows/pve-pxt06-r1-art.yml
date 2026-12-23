@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]') && !contains(github.event.head_commit.message, '[landscape-l01-recover]') && !contains(github.event.head_commit.message, '[landscape-l02-gap]') && !contains(github.event.head_commit.message, '[landscape-closure]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]') && !contains(github.event.head_commit.message, '[landscape-l01-recover]') && !contains(github.event.head_commit.message, '[landscape-l02-gap]') && !contains(github.event.head_commit.message, '[landscape-closure]') && !contains(github.event.head_commit.message, '[light-free-intake]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -1312,5 +1312,41 @@ jobs:
         with:
           name: landscape-closure-${{ matrix.group }}-editable
           path: closure-review/*.blend
+          if-no-files-found: warn
+          retention-days: 30
+
+  light-free-intake:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[light-free-intake]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing harness and lightweight acquisition
+        run: |
+          set -euo pipefail
+          mkdir -p light-source light-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 2533ee5c4932701eb6d4474eefcd6aef28e0b96e > light-review/harness.json
+          python3 -c 'import json; r=json.load(open("light-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil blender
+          D=tools/art/original_world_factory
+          python3 "$D/pve_pxt06_light_free_ingest.py" light-source light-review
+      - name: Render only the new cliff scan
+        run: |
+          blender --background --factory-startup --python-exit-code 1 --python tools/art/original_world_factory/pve_pxt06_light_free_render.py -- light-source light-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: light-free-environment-review
+          path: light-review/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: light-free-environment-source
+          path: light-source/
           if-no-files-found: warn
           retention-days: 30

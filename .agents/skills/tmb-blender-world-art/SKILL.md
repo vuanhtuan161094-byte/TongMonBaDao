@@ -92,3 +92,6 @@ Use 2D artwork/baked textures first for floors, flat surfaces and static scenery
 
 ### Image-first bank R1 evidence
 Use IMAGE_FIRST_ART_BANK_R1_RECEIPT.json, durable private Library archive with exact SHA256 and source code. FL02 exact owner pilot; seven other floors and ten scenery patches/layers are candidate only. Use actual pixel review, not technical PASS as beauty acceptance. 1024 source-derived textures, no invented native 2K claim. Keep source LOCK/HOLD and no automatic map/runtime activation. Remaining ice/weather/water-derived groups explicit in receipt.
+
+### Lightweight map-fit art
+Owner prioritizes fit and lightweight game over maximum detail. Retain masters; derive pixel-sized cards/textures at actual footprint, shared atlas, broad simple forms. No native high-poly scans or unnecessary microdetail. See EXTERNAL_FREE_ASSET_INTAKE.md. [light-free-intake] gap-only CC0 acquisition, no map, no LOCK change, no runtime claims without evidence.
