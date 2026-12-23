@@ -1080,3 +1080,25 @@ jobs:
           path: cfp05-output/
           retention-days: 14
           if-no-files-found: warn
+
+  cfp06-weapon-boss-acquisition:
+    if: ${{ contains(github.event.head_commit.message, 'cfp06 weapon boss acquisition') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Inspect official free-download routes
+        run: |
+          python3 -m pip install --quiet requests beautifulsoup4
+          python3 tools/game-production/character-studio/bpcf01_cfp06_acquire.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cfp06-weapon-boss-${{ github.sha }}
+          path: cfp06-output/
+          retention-days: 7
