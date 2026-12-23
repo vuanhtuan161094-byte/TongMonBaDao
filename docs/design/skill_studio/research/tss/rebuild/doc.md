@@ -385,3 +385,7 @@ Owner chooses develop A; specifically auto PvE, not MOBA. E only. Base e45be031f
 - VC03 · E · Nhân1 no bloom, Nhân50 8 bloom; bridge Nhân100/Tiên1 96/96, Tiên100/Thần1 112/112.
 - VC04 · E · 6 E-only Boss 48 commits/6 owners; pack 48/6. All 17 cases finite ledger; no root simultaneously petal + merged; no cast wall/no target. B comparator 8 clashes.
 Art: layered Canvas prototype attached to actual events, not a Blender/Effekseer asset or actual browser capture. Tiểu Liên Pháp Tướng is silhouette only during merge, no autonomous entity. No new Studio/CI, no F01, no old skills, no gameplay or Save/main. Remaining: moving target and mixed kit (unassigned), typed damage and priority, actual visuals and six stack performance.
+
+### RESET-E05A — sub-tick visual path
+VC05: 6 scenario replays, every event log, stat and root identical at each 0.05s sample before/after trace change; peak visible trace fragments Nhân/Tiên/Thần/line/6/B = 3/3/1/4/6/0. Short contact path persists visually after actual collision, never extends hit or adds source. Full visual aesthetic not accepted.
+No browser/native art lock.

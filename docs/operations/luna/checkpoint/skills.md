@@ -241,3 +241,5 @@ RESET-E04: E only, A Độc Liên and B Hóa Binh alternate candidates, 6 scoped
 RESET-E04B: A/B one E concept pair, A scatter/merge, B self-reforge/interception, scoped MH07–09. No browser/art/owner LOCK, no F01, no restoration.
 
 **RESET-E05:** E Độc Liên A prioritized, B comparison unchanged. Auto selection against actual geometry and provisional HP utility, inherited three-petal fallback, layered Canvas audition and tiểu liên tướng. VC01–04 scoped only. 1 candidate, 28 blank, no browser/art/owner LOCK, no gameplay/F01/main.
+
+RESET-E05A: actual contact afterimages, 6 scenario event/stat/root parity; no production art/owner LOCK.

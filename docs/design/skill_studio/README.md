@@ -368,3 +368,5 @@ RESET-E04: owner requires visual identity alongside mechanics. A/B alternatives 
 RESET-E04B: Thần changes actual attack structure rather than number of visual petals. Merge replaces scatter; compare boss/line/flank. Keep decorative visual separate from hit geometry.
 
 **RESET-E05 transferable:** auto-PvE ordinary attack must select legal geometry from observed state, never require player aim/combo/position control. Compare prior realm fallback and new options using useful admitted HP/kill and true contacts, not body count or VFX preference alone. Use event-linked silhouette, material facets and restrained climax; decorative pháp tướng has no combat rights. Existing SK02–05/12/18, no new gates.
+
+RESET-E05A transferable: a short path can complete in one simulation tick. Preserve the actual launch-to-contact segment as finite VFX afterimage, never add contact or extend hit timing. Compare event/ledger equality before/after.
