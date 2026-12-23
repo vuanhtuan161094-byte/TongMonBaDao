@@ -18,7 +18,7 @@ struct writer : track_writer {
  void RTM_SIMD_CALL write_scale(uint32_t i,rtm::vector4f_arg0 v){s[i]=v;}
 };
 int main(int argc,char** argv){
- if(argc!=2)return 10;
+ if(argc!=2 && argc!=3)return 10;
  ansi_allocator a;
  constexpr unsigned count=31;
  track_array_qvvf tracks(a,2);
@@ -37,6 +37,7 @@ int main(int argc,char** argv){
  auto e=compress_track_list(a,tracks,settings,compressed,stats);
  if(e.any()||!compressed)return 11;
  if(compressed->is_valid(true).any())return 12;
+ if(argc==3){std::ofstream fixture(argv[2],std::ios::binary);fixture.write(reinterpret_cast<const char*>(compressed),compressed->get_size());if(!fixture)return 16;}
  decompression_context<default_transform_decompression_settings> ctx;
  if(!ctx.initialize(*compressed))return 13;
  float max_t=0.0f,max_q=0.0f,max_s=0.0f;
