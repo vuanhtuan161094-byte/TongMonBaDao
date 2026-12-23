@@ -16,7 +16,7 @@ for im in bpy.data.images:
 bpy.context.view_layer.update();pts=[o.matrix_world@Vector(v) for o in meshes for v in o.bound_box]
 lo=Vector([min(p[i] for p in pts) for i in range(3)]);hi=Vector([max(p[i] for p in pts) for i in range(3)]);c=(lo+hi)/2;h=hi.z-lo.z
 assert h>0
-sc.render.engine="BLENDER_EEVEE_NEXT";sc.render.resolution_x=640;sc.render.resolution_y=640;sc.render.resolution_percentage=100;sc.world=bpy.data.worlds.new("World");sc.world.use_nodes=True;sc.world.node_tree.nodes["Background"].inputs[0].default_value=(.15,.18,.22,1)
+sc.render.engine="CYCLES";sc.cycles.device="CPU";sc.cycles.samples=16;sc.cycles.use_denoising=True;sc.render.resolution_x=640;sc.render.resolution_y=640;sc.render.resolution_percentage=100;sc.world=bpy.data.worlds.new("World");sc.world.use_nodes=True;sc.world.node_tree.nodes["Background"].inputs[0].default_value=(.15,.18,.22,1)
 def aim(o):o.rotation_euler=(c-o.location).to_track_quat("-Z","Y").to_euler()
 bpy.ops.object.camera_add(location=c+Vector((3,-6,2.4))*h);cam=bpy.context.object;aim(cam);cam.data.type="ORTHO";cam.data.ortho_scale=h*1.4;cam.data.clip_end=max(100,h*30);sc.camera=cam
 for p,power in [((2,-3,4),800),((-3,-2,2),400),((1,3,3),900)]:
