@@ -231,3 +231,5 @@ Executed 3003 circular/sector body-region/level profiles, 1920 abstract displace
 RESET-E02: E only, Độc Ti Phi Toa candidate, three scoped receipts, 28 blank, no browser/native/lock. No F01 or old skill revival.
 
 RESET-E03: E only, Độc Luyện Hóa Binh candidate, scoped model receipts, 28 blank; E01/E02 Git comparison. Hostile projectiles controlled fixture, actual browser/native/creative approval OPEN. No F01, gameplay, Save, main.
+
+RESET-E03B: E only, corrected defense stall, scoped receipts HB06–10, 28 blank, no SK07/browser/native. No old skill restoration or F01.

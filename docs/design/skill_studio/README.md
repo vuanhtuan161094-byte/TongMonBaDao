@@ -360,3 +360,5 @@ Continuous learning is part of existing stages, not SK11 or another Studio/QA:
 RESET-E02: compare and reject candidate mechanisms before implementing; one active E proposal only, preserve rejected variants in Git history, distinguish real geometry from visual chain. No new checklist.
 
 RESET-E03: material conversion must change real rights, not merely damage color/type. Counterfactual compare same threat with offense-only, strong and noneligible projectiles, no source and finite dual ledgers. E03 conditional identity still open; do not overstate as universally better. Existing SK02–05 only.
+
+RESET-E03B: test sustained ordinary cadence, not positive defensive proc alone; avoid pure defensive stalemate, preserve offensive opportunity and real danger as counterfactual. E03B no-shooter identity remains OPEN; no new gate.
