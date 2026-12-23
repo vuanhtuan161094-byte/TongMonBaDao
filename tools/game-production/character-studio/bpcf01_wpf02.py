@@ -1,5 +1,5 @@
 """WPF02 original, editable isolated sword lookdev. No runtime asset binding.
-Six independently authored outlines/guards; F19 loft/sweep craft principles, not its rejected hero meshes.
+WPF02_R2 — selective beauty refinement, R1 evidence preserved. Six independently authored outlines/guards; F19 loft/sweep craft principles, not its rejected hero meshes.
 Blender 4.5.3. Screenshot is visual reference only. No Frostveil binary claimed.
 """
 import bpy, math, sys, json, pathlib, hashlib
@@ -90,11 +90,15 @@ def build(s):
  global weapon
  bpy.ops.wm.read_factory_settings(use_empty=True)
  sc=bpy.context.scene;weapon=bpy.data.collections.new("WEAPON_"+s["id"]);sc.collection.children.link(weapon)
- steel=mat("Forged steel",s["metal"],.90,.21);edge=mat("Polished cutting bevel",(.77,.82,.86),.95,.16);gold=mat("Chased metal",s["trim"],.88,.23);dark=mat("Patinated recess",tuple(x*.32 for x in s["metal"]),.83,.31)
- crystal=mat("Elemental enamel and gemstone",s["gem"],.27,.20,.16);energy=mat("Restrained inner spiritual light",s["accent"],.24,.24,1.8);leather=mat("Woven silk grip",s["grip"],.12,.58)
+ steel=mat("Forged steel",tuple(v*.58 for v in s["metal"]),.88,.26);edge=mat("Polished cutting bevel",(.47,.56,.64),.92,.20);gold=mat("Chased metal",tuple(v*.85 for v in s["trim"]),.86,.27);dark=mat("Patinated recess",tuple(x*.12 for x in s["metal"]),.70,.34)
+ crystal=mat("Elemental enamel and gemstone",tuple(v*.67 for v in s["gem"]),.37,.23,.30);energy=mat("Restrained inner spiritual light",s["accent"],.12,.22,2.3);leather=mat("Woven silk grip",tuple(v*.65 for v in s["grip"]),.06,.72)
+ # Add a distinct jewel-polished plane to each blade, contrast against a narrow metal edge.
+ crystal.node_tree.nodes.get("Principled BSDF").inputs["Coat Weight"].default_value=.32
  # authored blade geometry and integrated face-material zoning
- section=s["section"];pattern=[1,1,0,3,3,0,1,1,1,1,0,3,3,0,1,1]
- if s["guard"]=="ice":pattern=[1,1,2,3,3,2,1,1,1,1,2,3,3,2,1,1]
+ section=s["section"];pattern=[1,0,2,3,3,2,0,1,1,0,2,3,3,2,0,1]
+ if s["guard"]=="ice":pattern=[1,2,2,3,3,2,2,1,1,2,2,3,3,2,2,1]
+ if s["guard"]=="abyss":pattern=[1,0,3,0,0,3,0,1,1,0,3,0,0,3,0,1]
+ if s["guard"]=="celestial":pattern=[1,0,0,2,2,0,0,1,1,0,0,2,2,0,0,1]
  loft("Forged blade with integrated faceted cutting bevel",section,[steel,edge,crystal,dark],pattern)
  # thin central energy channel bounded by blade width, never hides steel edge
  for sign in (-1,1):
@@ -103,6 +107,44 @@ def build(s):
   for k in (-1,1):
    q=[(c+k*w*.49,sign*d*.88,z) for z,w,d,c in section[:4]]
    sweep("Ricasso inlaid gold "+str(sign)+str(k),q,[.006,.010,.008,.001],gold,6)
+
+ # Hand-authored blade relief motifs; use the blade's local section to keep metalwork seated.
+ def at(z):
+  for l,r in zip(section[:-1],section[1:]):
+   if l[0]<=z<=r[0]:
+    t=(z-l[0])/(r[0]-l[0]);return tuple(l[i]*(1-t)+r[i]*t for i in (1,2,3))
+  return section[-1][1:]
+ def facepoint(u,z,sgn=-1):
+  w,d,c=at(z);return (c+w*u,sgn*(d*(1-.38*abs(u))+.007),z)
+ for sign in (-1,1):
+  for a in (-1,1):
+   g=s["guard"]
+   if g in ("ice","thunder"):
+    motifs=[[(.16,1.28),(.63,1.47),(.38,1.72),(.58,1.91),(.12,2.18)]] if g=="thunder" else [[(.12,1.27),(.66,1.48),(.40,1.88),(.14,2.23)]]
+    for j,motif in enumerate(motifs):
+     sweep("Cut crystal tracery %s %s %s"%(sign,a,j),[facepoint(a*u,z,sign) for u,z in motif],[.005,.009,.007,.002] if len(motif)==4 else [.005,.009,.007,.006,.002],gold,6,1,False)
+   elif g=="fire":
+    pts=[facepoint(a*(.12+.49*sin(pi*i/42)**.85),1.30+.96*i/42,sign) for i in range(43)]
+    sweep("Chased flame along ricasso %s %s"%(sign,a),pts,[.002+.009*sin(pi*i/42) for i in range(43)],gold,8)
+    pts=[facepoint(a*(.10+.33*sin(pi*i/28)),1.45+.49*i/28,sign) for i in range(29)]
+    sweep("Secondary fire vein %s %s"%(sign,a),pts,[.002+.006*sin(pi*i/28) for i in range(29)],energy,6)
+   elif g=="wood":
+    pts=[facepoint(a*(.25+.24*sin(3*pi*i/52)),1.24+1.04*i/52,sign) for i in range(53)]
+    sweep("Gold vine relief %s %s"%(sign,a),pts,.006,gold,8)
+    for j in range(3):
+     z=1.40+j*.25;pp0=[facepoint(a*u,z+dz,sign) for u,dz in [(.16,0),(.62,.075),(.43,.15),(.16,0)]]
+     sweep("Jade leaf inlay %s %s %s"%(sign,a,j),pp0,.005,gold,6)
+   elif g=="abyss":
+    for j in range(4):
+     z=1.42+j*.22
+     pts=[facepoint(a*u,z+dz,sign) for u,dz in [(.12,0),(.66,.115),(.44,.18),(.18,.24)]]
+     sweep("Obsidian blade claw relief %s %s %s"%(sign,a,j),pts,[.008,.012,.008,.001],gold,8,1,False)
+   else:
+    for j in range(3):
+     z=1.36+j*.23
+     pts=[facepoint(a*(.12+.45*(1-i/36)*cos(2*pi*i/36)),z+.095*(1-i/36)*sin(2*pi*i/36),sign) for i in range(37)]
+     sweep("Auspicious cloud engraving %s %s %s"%(sign,a,j),pts,[.004+.003*sin(pi*i/36) for i in range(37)],gold,8)
+
  # silk wrapped shaped grip and detailed end fittings
  lathe("Grip foundation",[(.23,.077,.062),(.27,.086,.068),(.38,.076,.061),(.74,.074,.060),(.88,.087,.069),(.93,.083,.066)],leather,32)
  for j in range(15):
@@ -164,12 +206,12 @@ def light(sc,name,loc,power,col,size,shape="DISK",size_y=None):
 def setup(sc):
  sc.render.engine="CYCLES";sc.cycles.device="CPU";sc.cycles.samples=24;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5
  sc.render.resolution_x=1280;sc.render.resolution_y=720;sc.render.resolution_percentage=100;sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA";sc.render.film_transparent=True
- sc.world=bpy.data.worlds.new("Slate studio");sc.world.use_nodes=True;bg=sc.world.node_tree.nodes.get("Background");bg.inputs[0].default_value=(.18,.21,.27,1);bg.inputs[1].default_value=.48
- sc.view_settings.view_transform="AgX"
- light(sc,"Long softbox metal key",(-3,-5,4),850,(.9,.95,1),3,"RECTANGLE",6)
- light(sc,"Warm silver gold rim",(3,2,5),1000,(1,.82,.56),2.4,"RECTANGLE",5)
- light(sc,"Narrow polish highlight",(2,-4,0.7),460,(.74,.86,1),1.3,"RECTANGLE",4)
- light(sc,"Back silver silhouette",(-3,2,1.2),550,(.73,.84,1),3)
+ sc.world=bpy.data.worlds.new("Slate studio");sc.world.use_nodes=True;bg=sc.world.node_tree.nodes.get("Background");bg.inputs[0].default_value=(.13,.15,.20,1);bg.inputs[1].default_value=.23
+ sc.view_settings.view_transform="AgX";sc.view_settings.look="AgX - Medium High Contrast";sc.view_settings.exposure=-.15
+ light(sc,"Long softbox metal key",(-3,-5,4),410,(.90,.95,1),2.2,"RECTANGLE",5)
+ light(sc,"Warm silver gold rim",(3,2,5),640,(1,.84,.62),1.7,"RECTANGLE",5)
+ light(sc,"Narrow polish highlight",(2,-4,0.7),150,(.74,.86,1),.8,"RECTANGLE",3)
+ light(sc,"Back silver silhouette",(-3,2,1.2),260,(.73,.84,1),2)
  # restrained optical glow inherited method, no opaque bloom as geometry substitute
  sc.use_nodes=True;tree=sc.node_tree;tree.nodes.clear()
  r=tree.nodes.new("CompositorNodeRLayers");g=tree.nodes.new("CompositorNodeGlare");g.glare_type="FOG_GLOW";g.quality="HIGH"
