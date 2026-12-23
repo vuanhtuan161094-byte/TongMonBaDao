@@ -89,3 +89,6 @@ Owner rejects toy-like stone and painted patterns. FL_ART uses calm staggered st
 
 ### Image-first environment art — owner-approved FL02 pilot
 Use 2D artwork/baked textures first for floors, flat surfaces and static scenery where they meet normal-camera isometric requirements. Avoid mandatory Blender 3D production for every prop. Preserve coherent light, silhouette, contact shadows and depth ordering; use 3D or depth-aware layers only where necessary for occlusion, height or motion. Broad calm masses, mature xianxia art, restrained motifs and no eye-fatiguing detail. FL02 image-mapping pilot visual/approach approved; not native runtime or production texture LOCK. See NATURAL_ENVIRONMENT_FACTORY.md for exact pilot hashes and constraints. Keep prior LOCK/HOLD, task-specific source constraints, no map or merge.
+
+### Image-first bank R1 evidence
+Use IMAGE_FIRST_ART_BANK_R1_RECEIPT.json, durable private Library archive with exact SHA256 and source code. FL02 exact owner pilot; seven other floors and ten scenery patches/layers are candidate only. Use actual pixel review, not technical PASS as beauty acceptance. 1024 source-derived textures, no invented native 2K claim. Keep source LOCK/HOLD and no automatic map/runtime activation. Remaining ice/weather/water-derived groups explicit in receipt.

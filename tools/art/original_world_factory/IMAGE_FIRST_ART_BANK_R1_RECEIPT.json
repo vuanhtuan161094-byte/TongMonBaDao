@@ -1,0 +1,216 @@
+{
+  "schema": "tmb.image_first_art_bank.receipt.v1",
+  "status": "PARTIAL_PRODUCTION_CANDIDATE",
+  "baseline": "832a03305436a01f3ecb24887002992d160796c8",
+  "archive": {
+    "filename": "TMB-ImageFirst-Environment-Art-R1.zip",
+    "bytes": 34454738,
+    "sha256": "052e98c39fb0d090490ccdce00c31378250e3ca9e897b6517f3472e3620a2d6b",
+    "entries": 48,
+    "storage": "private personal Library, successful upload; not committed binary",
+    "inner_manifest_sha256": "b14a2834fa6514f36504605a886af297679519a902165932dded5ffb2aa2bd1f",
+    "source_code": "compose_bank.py",
+    "source_code_storage": "inside durable archive alongside source PNGs and SVG masks"
+  },
+  "floors": [
+    {
+      "id": "FL01",
+      "art_direction": "Thương Cổ Thạch Đình / cloud seal",
+      "texture_sha256": "4d10d64270ba95debe375b64c4672649b3264a737af56110d304ab651d031d65",
+      "preview_sha256": "349ceace9dd4889b2d977cfbad42f7cc20acac2c57f950813e82871360959436",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "CANDIDATE_2D_ART"
+    },
+    {
+      "id": "FL02",
+      "art_direction": "Taiji Bagua exact owner pilot",
+      "texture_sha256": "ac604233febfcc0cbf4ab06da05d0949cf81691938bb52eca3ec50abb86fd625",
+      "preview_sha256": "dc04ea9d049cbfefd1686d5792a88ff66024ebe2a840e3058fd5c34b34b31325",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "OWNER_ACCEPTED_PILOT_EXACT"
+    },
+    {
+      "id": "FL03",
+      "art_direction": "Lotus court",
+      "texture_sha256": "f54597f5ef10cde338b9f0850be79f3f3456c6096112f993a13430b31551976f",
+      "preview_sha256": "8db1955359a97fd0bcf2e4808f5bcb5bb72d2d8d7eb901265e974a9466d73e4d",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "CANDIDATE_2D_ART"
+    },
+    {
+      "id": "FL04",
+      "art_direction": "Azure dragon",
+      "texture_sha256": "ce49965aaa24394c4cac40538e51333638d7ac15607e7a07c51ca08b90b06aa9",
+      "preview_sha256": "0b698779143d0c27f0da52dc57432724a60a02f924a954a0447cbe5ff0914df3",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "CANDIDATE_2D_ART"
+    },
+    {
+      "id": "FL05",
+      "art_direction": "Phoenix",
+      "texture_sha256": "d049776ed542fd42841ceff05b115cad050cb520ba9785fa4c96fb65c9a5765a",
+      "preview_sha256": "6871854cb9e4d6e9564a2894c9b76c80db2d9aeb750b10ae132d0e5d55c5709e",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "CANDIDATE_2D_ART"
+    },
+    {
+      "id": "FL06",
+      "art_direction": "Immortal crane",
+      "texture_sha256": "8480459aa877bbf90fa9dc10c9c7d85429d7e53c4442bd8668cccf282b584cb9",
+      "preview_sha256": "6ea48dd10f0674a7c31e39968a911d2c6356dbce3fb934d0fd489d71d69a2969",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "CANDIDATE_2D_ART"
+    },
+    {
+      "id": "FL07",
+      "art_direction": "Astral constellation",
+      "texture_sha256": "b12c7bdfe44d539932ef8de27a049badb85a6cbf1a579b0a1094c013d1e2c19b",
+      "preview_sha256": "9401e886fda75f91a072d76fc4221ce3f699429dc5dffa924a2c662d8e08b4c0",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "CANDIDATE_2D_ART"
+    },
+    {
+      "id": "FL08",
+      "art_direction": "Weathered ancient formation",
+      "texture_sha256": "e625c46dba7439d67f2d3b8ce2203baf40efca2a6cf02bab3e4b2b95da2985e7",
+      "preview_sha256": "a2b95236c391e7f6eb42ae5a0f7c532d7b9676dc33dc33a1271fb3419f92698b",
+      "texture_px": [
+        1024,
+        1024
+      ],
+      "preview_px": [
+        1280,
+        720
+      ],
+      "status": "CANDIDATE_2D_ART"
+    }
+  ],
+  "scenery": [
+    {
+      "id": "G07",
+      "sha256": "47ba6ef7aa996701eed937f59b2f7d1fe10790607cfff3c188f4946a9ecfa506",
+      "source": "R05 volcanic ground source patch",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "G08",
+      "sha256": "3be92a9270a8d48df300b124c6812b41dc6b7befb0c881b97151c77d6e7b576b",
+      "source": "R19 ruin ground decal",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "F08",
+      "sha256": "f4f33d041452f9b71a8f7ceccab2951a111d9e40d148c4bfb8940758dca57045",
+      "source": "R06 deadwood cluster decal with ground",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "S03",
+      "sha256": "1db1a08355270ef52e17ec61ef7b9ce1de8311c8866ca0d186e2267bc73b1767",
+      "source": "R14 ice lake source patch",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "X01",
+      "sha256": "d6df380c59cc13bafa3a34b7aeebdb335763a8b2ab07d9cb93ccc0ab6159803c",
+      "source": "R05 lava surface source patch",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "X02",
+      "sha256": "71472105a4628e8c10e663a6cea7a7a87f67cd663b7634198a057234795a2253",
+      "source": "R14 crystal monument cutout",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "X07",
+      "sha256": "9762838602a7d621f9f53450c280e7e146c57be0aab541b29208333296b3d3db",
+      "source": "R28 astral ground source patch",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "S06",
+      "sha256": "dc3f7600e3fb6eb920e0fd8f6cc73c4729192a9b13fd970b137e5ef48b34ccfc",
+      "source": "EM01 wet-stone pigment variation",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "S07",
+      "sha256": "0ff65c2434e1c5714d7c1ae1305c647c72cbae87e1cc166efe2e3edb17530642",
+      "source": "static RGBA mist layer",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    {
+      "id": "S02",
+      "sha256": "4bc0e05008be98e31c33ed6e5982ab71d4e47df94756c3247b567f2acdc00843",
+      "source": "NE01 R3 snow rock decal",
+      "status": "CANDIDATE_2D_PATCH_OR_LAYER"
+    }
+  ],
+  "remaining": [
+    "S04 ice cliff",
+    "S05 ice cave exterior",
+    "S08 weather motion",
+    "X03 spirit spring",
+    "X04 poison wetland",
+    "X05 blood lake",
+    "X06 thunder pool",
+    "L01 M05/M07/M08 and W01-W08 visual closure"
+  ],
+  "limitations": [
+    "Existing EM01 orthographic image reprojected to 1024 square; not native 2K bake",
+    "Source patches are not seamless textures or complete isolated 3D models",
+    "No new map render, runtime activation, or source rights clearance",
+    "Previous source and component LOCK/HOLD unchanged"
+  ],
+  "canonical_activation": false
+}

@@ -215,5 +215,41 @@
       "F08"
     ],
     "status": "CANDIDATE_PENDING_RENDER"
+  },
+  "image_first_R1": {
+    "receipt": "IMAGE_FIRST_ART_BANK_R1_RECEIPT.json",
+    "floor_status": {
+      "FL01": "CANDIDATE_2D_ART",
+      "FL02": "OWNER_ACCEPTED_PILOT_EXACT",
+      "FL03": "CANDIDATE_2D_ART",
+      "FL04": "CANDIDATE_2D_ART",
+      "FL05": "CANDIDATE_2D_ART",
+      "FL06": "CANDIDATE_2D_ART",
+      "FL07": "CANDIDATE_2D_ART",
+      "FL08": "CANDIDATE_2D_ART"
+    },
+    "scenery_status": {
+      "G07": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "G08": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "F08": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "S03": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "X01": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "X02": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "X07": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "S06": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "S07": "CANDIDATE_2D_PATCH_OR_LAYER",
+      "S02": "CANDIDATE_2D_PATCH_OR_LAYER"
+    },
+    "remaining": [
+      "S04 ice cliff",
+      "S05 ice cave exterior",
+      "S08 weather motion",
+      "X03 spirit spring",
+      "X04 poison wetland",
+      "X05 blood lake",
+      "X06 thunder pool",
+      "L01 M05/M07/M08 and W01-W08 visual closure"
+    ],
+    "notes": "R1 new 2D candidate layer, does not overwrite legacy FLOOR definitions or HOLD decisions. Source patches not ready to promote as final independent assets."
   }
 }
