@@ -56,3 +56,6 @@ Consult `tools/art/original_world_factory/ARCHITECTURE_COMPOUND_FACTORY.md`. [ar
 
 ### AC R1 review / targeted correction
 CI51036591524: preserve AC02/AC03 isolated studies and exact evidence; AC01 material cohesion and AC04 route/ruin boundary only need correction. Use same job with [architecture-compound-factory] [architecture-compound-refine]; recover shared R1 blend + review, render only AC01/AC04. See ARCHITECTURE_COMPOUND_FACTORY.md. No full-map or old-source regeneration, retain prior locks.
+
+### AC R2 component closure
+CI51113144057 / b6106884: AC01/04 R2 reviewed against R1; AC02/03 unchanged PNG bytes. Lock reusable compound arrangements and props at source-study level, not canonical activation. Mint hall surface remains a placeholder; AM03 remains small ruined dwelling. See exact artifact and library hashes in ARCHITECTURE_COMPOUND_FACTORY.md. No isolated R3 or repeated QA; future candidate composition only on owner direction. Preserve all prior LOCK/HOLD.
