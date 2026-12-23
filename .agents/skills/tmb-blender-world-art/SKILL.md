@@ -86,3 +86,6 @@ Owner requires simple continuous flat surfaces, broad subdued stone materials, s
 
 ### Mature cultivation stone art
 Owner rejects toy-like stone and painted patterns. FL_ART uses calm staggered stone courses, natural scanned texture, mineral palette, subtly engraved nonemissive seal/taiji/lotus. One flat quad, no extra geometry. Use [landscape-closure] [art-floor] only; retain old candidates and all LOCK, no map.
+
+### Image-first environment art — owner-approved FL02 pilot
+Use 2D artwork/baked textures first for floors, flat surfaces and static scenery where they meet normal-camera isometric requirements. Avoid mandatory Blender 3D production for every prop. Preserve coherent light, silhouette, contact shadows and depth ordering; use 3D or depth-aware layers only where necessary for occlusion, height or motion. Broad calm masses, mature xianxia art, restrained motifs and no eye-fatiguing detail. FL02 image-mapping pilot visual/approach approved; not native runtime or production texture LOCK. See NATURAL_ENVIRONMENT_FACTORY.md for exact pilot hashes and constraints. Keep prior LOCK/HOLD, task-specific source constraints, no map or merge.
