@@ -1,0 +1,81 @@
+name: Modular environment factory (offline)
+on:
+  push:
+    paths:
+      - '.github/workflows/modular-environment-factory.yml'
+      - 'tools/art/original_world_factory/modular_environment_factory.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline-prefab-review:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[modular-factory]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recover existing immutable editable masters and receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/modular-input"
+          mkdir -p "$ROOT" "$RUNNER_TEMP/modular-output"
+          fetch() {
+            local id="$1" tag="$2"
+            mkdir -p "$ROOT/$tag"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$ROOT/$tag.zip"; then
+              unzip -q "$ROOT/$tag.zip" -d "$ROOT/$tag"
+              rm "$ROOT/$tag.zip"
+            else
+              rm -f "$ROOT/$tag.zip"
+              echo "HOLD artifact $id ($tag)" | tee -a "$RUNNER_TEMP/modular-output/source-holds.txt"
+            fi
+          }
+          fetch 17532895548 EM-review
+          fetch 17529003934 AM-review
+          fetch 17529181935 AM-editable
+          fetch 17536236672 GV-review
+          fetch 17535573678 GV-editable
+          fetch 17521219218 JX3D-R12-source
+          fetch 17621318798 FL-review
+          em_run="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17532895548" --jq '.workflow_run.id' || true)"
+          if [[ -n "$em_run" && "$em_run" != "null" ]]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$em_run/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | [.id,.name] | @tsv' | tee "$RUNNER_TEMP/modular-output/em-artifact-inventory.tsv"
+            while IFS=$'\t' read -r id name; do
+              if [[ "$id" != 17532895548 && "$name" =~ editable|source|master ]]; then
+                fetch "$id" "EM-$id"
+              fi
+            done < "$RUNNER_TEMP/modular-output/em-artifact-inventory.tsv"
+          fi
+          echo "Imperial CI272 historical artifact unavailable; Golden Drive masters not available in runner; no substitutions" >> "$RUNNER_TEMP/modular-output/source-holds.txt"
+          find "$ROOT" -type f \( -name '*.blend' -o -name '*.glb' \) -printf '%P %s\n' | tee "$RUNNER_TEMP/modular-output/source-files.txt"
+      - name: Install previously used Blender 5.0.1 verified build
+        shell: bash
+        run: |
+          set -euo pipefail
+          RELEASE=https://download.blender.org/release/Blender5.0
+          ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+          DIR="$RUNNER_TEMP/tmb-modular-blender"
+          mkdir -p "$DIR"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
+          (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+          tar -xf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
+          "$DIR/blender" --version | grep -Fx "Blender 5.0.1"
+      - name: Extract exact source geometry and render individual prefab candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/art/original_world_factory/modular_environment_factory.py
+          "$RUNNER_TEMP/tmb-modular-blender/blender" -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/modular_environment_factory.py -- "$RUNNER_TEMP/modular-input" "$RUNNER_TEMP/modular-output"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modular-environment-factory-${{ github.sha }}
+          path: ${{ runner.temp }}/modular-output/
+          if-no-files-found: error
+          retention-days: 14
