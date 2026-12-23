@@ -149,8 +149,43 @@ def motif(id):
         box=[xy((c[0]-r,c[1]+r)),xy((c[0]+r,c[1]-r))];d.ellipse(box,outline=value,width=round(width*N/SIZE))
     def polar(r,a):return (r*math.cos(a),r*math.sin(a))
     def square(r,width=.09):line([(-r,-r),(r,-r),(r,r),(-r,r),(-r,-r)],width)
-    square(7.15,.12);square(6.82,.06)
-    if id=="FL01":
+    if group=="FL_SIMPLE":
+        # One restrained emblem; no dense UI-like glyphs, no raised inlay.
+        square(7.10,.075)
+        if id=="FL01":
+            line([polar(2.1,math.pi/8+i*math.pi/4) for i in range(9)],.10,200)
+            ring(.78,.10,value=175)
+        elif id=="FL02":
+            ring(3.45,.105,value=210)
+            ring(1.40,.095,value=210)
+            # Single taiji medallion with clear dots and eight readable trigrams.
+            rr=1.36
+            d.pieslice([xy((-rr,rr)),xy((rr,-rr))],90,270,fill=200)
+            for y,v in ((rr/2,200),(-rr/2,0)):
+                r0=rr/2
+                d.ellipse([xy((-r0,y+r0)),xy((r0,y-r0))],fill=v)
+            for y,v in ((rr/2,0),(-rr/2,200)):
+                d.ellipse([xy((-.17,y+.17)),xy((.17,y-.17))],fill=v)
+            for i,tr in enumerate(((1,1,1),(1,1,0),(1,0,1),(1,0,0),(0,0,0),(0,0,1),(0,1,0),(0,1,1))):
+                a=math.pi/2+i*math.pi/4;u=(math.cos(a),math.sin(a));v=(-u[1],u[0])
+                for k,b in enumerate(tr):
+                    r=2.30+k*.25
+                    def at(t):return (u[0]*r+v[0]*t,u[1]*r+v[1]*t)
+                    if b:line([at(-.44),at(.44)],.125,210)
+                    else:
+                        line([at(-.44),at(-.10)],.125,210);line([at(.10),at(.44)],.125,210)
+        else:
+            # Eastern-style circular formation, not the earlier pentagram.
+            ring(4.1,.12,value=195);ring(3.65,.075,value=170)
+            for i in range(8):
+                a=i*math.pi/4
+                line([polar(3.65,a),polar(4.1,a)],.13,195)
+            line([polar(1.25,math.pi/8+i*math.pi/4) for i in range(9)],.11,185)
+    else:
+        square(7.15,.12);square(6.82,.06)
+    if group=="FL_SIMPLE":
+        pass
+    elif id=="FL01":
         # Restrained sect court: central octagonal medallion, axial paths and key fret borders.
         for r in (3.05,2.78):line([polar(r,math.pi/8+i*math.pi/4) for i in range(9)],.10)
         for a in range(4):
@@ -218,7 +253,34 @@ def floor_mat(id,img,base,accent,variant):
     t.links.new(mix(t,c,accent,tex.outputs["Color"]),b.inputs["Base Color"])
     b.inputs["Roughness"].default_value=.73 if id!="FL05" else .88
     bump(t,b,fine,.24,.022);return m
+def flat_floor_scene(id):
+    img,path=motif(id)
+    palettes={"FL01":((.29,.31,.29,1),(.44,.40,.29,1)),"FL02":((.21,.29,.26,1),(.51,.47,.33,1)),"FL03":((.23,.29,.31,1),(.43,.49,.46,1))}
+    base,accent=palettes[id]
+    m,t,b,p=mat(id+" continuous gameplay stone")
+    broad,_=noise(t,p,.85,3);fine,_=noise(t,p,12,2)
+    c=mult(t,base,ramp(t,broad,[(.15,(.73,.76,.72,1)),(.52,(.91,.92,.88,1)),(.86,(1,1,.97,1))]))
+    # Regular large slabs suggested by shallow shader lines only.
+    split=t.nodes.new("ShaderNodeSeparateXYZ");t.links.new(p,split.inputs[0])
+    ds=[]
+    for axis in ("X","Y"):
+        q=mathnode(t,"FRACT",mathnode(t,"MULTIPLY",split.outputs[axis],.75))
+        ds.append(mathnode(t,"MINIMUM",q,mathnode(t,"SUBTRACT",1,q)))
+    distance=mathnode(t,"MINIMUM",ds[0],ds[1])
+    joint=mathnode(t,"SUBTRACT",1,remap(t,distance,.004,.017))
+    c=mix(t,c,tuple(x*.68 for x in base[:3])+(1,),mathnode(t,"MULTIPLY",joint,.48))
+    scale=t.nodes.new("ShaderNodeVectorMath");scale.operation="SCALE";t.links.new(p,scale.inputs[0]);scale.inputs["Scale"].default_value=1/SIZE
+    add=t.nodes.new("ShaderNodeVectorMath");add.operation="ADD";t.links.new(scale.outputs[0],add.inputs[0]);add.inputs[1].default_value=(.5,.5,0)
+    tex=t.nodes.new("ShaderNodeTexImage");tex.image=img;tex.extension="CLIP";t.links.new(add.outputs[0],tex.inputs["Vector"])
+    t.links.new(mix(t,c,accent,tex.outputs["Color"]),b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value=.81
+    bump(t,b,fine,.10,.006)
+    o=mesh(id+" single flat floor",[(-8,-8,0),(8,-8,0),(8,8,0),(-8,8,0)],[(0,1,2,3)],[m])
+    s,cam,lo,hi=frame_scene(id,[o]);s.cycles.samples=24
+    return path
+
 def floor_scene(id):
+    if group=="FL_SIMPLE":return flat_floor_scene(id)
     img,path=motif(id)
     palettes={"FL01":((.25,.28,.26,1),(.52,.43,.25,1)),"FL02":((.19,.27,.25,1),(.67,.57,.32,1)),"FL03":((.15,.22,.26,1),(.49,.65,.58,1)),"FL04":((.29,.40,.35,1),(.72,.64,.43,1)),"FL05":((.25,.23,.20,1),(.42,.35,.24,1))}
     base,accent=palettes[id];mats=[]
@@ -262,10 +324,10 @@ if group in ("M","W"):
     ids=mountain_fix() if group=="M" else water_fix()
     extra={"source_blend_sha256":before,"source_unchanged":True}
     assert sha(source)==before
-elif group=="FL":
+elif group in ("FL","FL_SIMPLE"):
     # New independent floor bank; no EM01/GV geometry is rewritten.
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    scratch=bpy.context.scene;ids=["FL%02d"%i for i in range(1,6)]
+    scratch=bpy.context.scene;ids=["FL%02d"%i for i in range(1,4 if group=="FL_SIMPLE" else 6)]
     for id in ids:
         s=bpy.data.scenes.new(id);bpy.context.window.scene=s
         path=floor_scene(id)

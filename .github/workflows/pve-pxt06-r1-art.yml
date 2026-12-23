@@ -1253,19 +1253,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - group: M
-            artifact: 17616873396
-            digest: 53ed9850f7c7adad3484e532da4e0cfff75791cc895fa567e1d4383c01095a0f
-          - group: W
-            artifact: 17618053158
-            digest: 2b1296d1279d2f957237c565835c083e009ac5720132d193453ff74e2fcda904
-          - group: FL
-            artifact: 0
-            digest: none
-          - group: R
-            artifact: 0
-            digest: none
+        include: ${{ fromJSON(contains(github.event.head_commit.message, '[flat-floor]') && '[{"group":"FL_SIMPLE","artifact":0,"digest":"none"}]' || '[{"group":"M","artifact":17616873396,"digest":"53ed9850f7c7adad3484e532da4e0cfff75791cc895fa567e1d4383c01095a0f"},{"group":"W","artifact":17618053158,"digest":"2b1296d1279d2f957237c565835c083e009ac5720132d193453ff74e2fcda904"},{"group":"FL","artifact":0,"digest":"none"},{"group":"R","artifact":0,"digest":"none"}]') }}
     steps:
       - uses: actions/checkout@v4
         with:
