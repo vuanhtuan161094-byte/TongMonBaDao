@@ -255,3 +255,5 @@ RESET-E06A: user keeps E06 idea. Added explicit direct Mộc/poison DoT/transfer
 RESET-F01-01: F01 Kim Tằm Hóa Điệp creative proposal, 12/18, 15 mastery, 18 fixed arithmetic cases KF01–06; E07 unchanged, 2 active records (1 direction selected, 1 proposed), 27 blank, no full-kit/native/art/numeric approval. No old skill restoration, no gameplay/Save/main.
 
 RESET-F01-02: Tiên/Thần revised, Nhân/E07 unchanged. Lưu Xác/Tàm Y, Thiên Điệp Song Dực/Hợp Dực, explicit material tradeoff, 11 fixed arithmetic cases TH01–07; 12/18, owner review OPEN, 27 blank. No browser/native/balance/art/engine/F02/main.
+
+RESET-F02-01: F01-02 owner direction selected, E07 unchanged; F02 proposed 12/18, 15 mastery, 19 authored arithmetic cases VH01–07, moving concept, 3/29 cards/26 blank. Native/full-kit/numbers/learning/art OPEN, SK08 HOLD, no gameplay/Save/main.

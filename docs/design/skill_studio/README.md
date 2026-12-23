@@ -382,3 +382,5 @@ RESET-E05A transferable: a short path can complete in one simulation tick. Prese
 RESET-F01-01: use E07 as selected source, F/P explicit consumer only (actual same-owner poison tick may advance F hatch once without consuming or copying E). Separate active shell and moving wing lifecycle, actual healing reduction strongest-only, concrete normal/specialization/rare payoff; 12/18 and fixed storyboard, no extra workflow.
 
 RESET-F01-02: upper realms must introduce concrete rights and useful stationary Boss payoff, not larger AoE. Compare material spent on status versus actual direct and independent effect layers, preserve old realm fallback. Use existing 12/18; no new gate, engine or art.
+
+RESET-F02-01: preserve selected earlier skill mechanics; distinct active ground material reactor, explicit early burst/typed shield erosion and residence-earned finite bonus; compare raw grant vs actual damage/erosion, no fake native proof. Existing 12/18, no added gate/engine.
