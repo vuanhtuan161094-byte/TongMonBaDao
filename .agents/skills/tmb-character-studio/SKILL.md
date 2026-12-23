@@ -4,6 +4,8 @@ description: Author and review isolated TMB character animation candidates using
 ---
 # Character Studio V3 — owner R5-R1, 2026-12-02
 
+**Mandatory current cross-chat route (23/12/2026):** All authorized character/body/face/clothing/rig/weapon/animation tasks must first read [Unified Character Production System](../../../tools/game-production/character-studio/README.md#unified-character-production-system--2026-12-23-ict) and [Q06 current repair](../../../docs/operations/luna/checkpoint/q06.md#unified-character-production-current-status--2026-12-23-ict). CP01–CP12, one master lineage and existing owner scope/LOCKs govern. No motion expansion on failed deformation, no new Studio or runtime rig.
+
 > **LEGACY character authoring instructions / retained evidence.** New owner A+C+B pipeline: [P3 Art Bible](../../../docs/P3_ART_BIBLE.md#final-character-master-pipeline-owner-acb-2026-12-07). Existing Studio R4 engine and V3 review extension retained; no pixel-only alpha/sampling, old frame-count mandate or mandatory runtime weapon overlay for new candidates. AS48 Front V2 only, no animation/runtime before separate approval. All historical clips, source and tests below preserved.
 
 Read root AGENTS and game-production-toolchain. Work on an isolated candidate; keep existing 24 AS-CHAR runtime sets and all gameplay unchanged. No rig, no Codex Cloud, no merge. R4 art is the candidate identity reference, not permission to replace production art.
