@@ -239,3 +239,5 @@ RESET-E03B: E only, corrected defense stall, scoped receipts HB06–10, 28 blank
 RESET-E04: E only, A Độc Liên and B Hóa Binh alternate candidates, 6 scoped receipts; one active E card with candidate selector, 28 blank. No visual browser/art, SK07/production, F01, old skills, gameplay/main.
 
 RESET-E04B: A/B one E concept pair, A scatter/merge, B self-reforge/interception, scoped MH07–09. No browser/art/owner LOCK, no F01, no restoration.
+
+**RESET-E05:** E Độc Liên A prioritized, B comparison unchanged. Auto selection against actual geometry and provisional HP utility, inherited three-petal fallback, layered Canvas audition and tiểu liên tướng. VC01–04 scoped only. 1 candidate, 28 blank, no browser/art/owner LOCK, no gameplay/F01/main.

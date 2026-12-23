@@ -366,3 +366,5 @@ RESET-E03B: test sustained ordinary cadence, not positive defensive proc alone; 
 RESET-E04: owner requires visual identity alongside mechanics. A/B alternatives share one E record, one camera/shell and same fixture. Motion must depict actual source and paid paths, decorative petals/fa tướng are not hit rights. Large spectacle reserved for F; no new workflow.
 
 RESET-E04B: Thần changes actual attack structure rather than number of visual petals. Merge replaces scatter; compare boss/line/flank. Keep decorative visual separate from hit geometry.
+
+**RESET-E05 transferable:** auto-PvE ordinary attack must select legal geometry from observed state, never require player aim/combo/position control. Compare prior realm fallback and new options using useful admitted HP/kill and true contacts, not body count or VFX preference alone. Use event-linked silhouette, material facets and restrained climax; decorative pháp tướng has no combat rights. Existing SK02–05/12/18, no new gates.
