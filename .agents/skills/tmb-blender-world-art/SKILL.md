@@ -59,3 +59,6 @@ CI51036591524: preserve AC02/AC03 isolated studies and exact evidence; AC01 mate
 
 ### AC R2 component closure
 CI51113144057 / b6106884: AC01/04 R2 reviewed against R1; AC02/03 unchanged PNG bytes. Lock reusable compound arrangements and props at source-study level, not canonical activation. Mint hall surface remains a placeholder; AM03 remains small ruined dwelling. See exact artifact and library hashes in ARCHITECTURE_COMPOUND_FACTORY.md. No isolated R3 or repeated QA; future candidate composition only on owner direction. Preserve all prior LOCK/HOLD.
+
+## Natural environment craft, isolated specimens only
+Read `tools/art/original_world_factory/NATURAL_ENVIRONMENT_FACTORY.md`. Owner prioritizes snow, cave, water and environmental systems, not maps. [natural-environment-factory] uses exact retained EM01/02/03 and PXT06 CC0 photo masters; five bounded material/geometry studies and six real Blender views, one shared library. Static studies only; dynamic weather/water require later explicit temporal evidence. Preserve all AC/GV/Imperial/Realm30 locks, no map/runtime/new Studio or duplicated source render.

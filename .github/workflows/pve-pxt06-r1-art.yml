@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -978,5 +978,60 @@ jobs:
         with:
           name: architecture-compound-editable
           path: ac-review/AC_compounds.blend
+          if-no-files-found: warn
+          retention-days: 30
+
+  natural-environment-factory:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[natural-environment-factory]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness
+        run: |
+          mkdir -p ne-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 813185907a0f4a43a1662c5614321865368699d1 > ne-review/harness.json
+          python3 -c 'import json; r=json.load(open("ne-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - name: Recover exact EM and packed PBR masters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17532155908/zip" > "$RUNNER_TEMP/em.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16914061210/zip" > "$RUNNER_TEMP/pbr.zip"
+          echo "ade1d29591fd580b61a15aea6bfea7ccc9cb8af7ec33d7d6d2cbd521ec0128f8  $RUNNER_TEMP/em.zip" | sha256sum -c -
+          echo "841ce75d31fa1ddd20e978347f9c32adeb31dc5003b7cb6cdf22129280011915  $RUNNER_TEMP/pbr.zip" | sha256sum -c -
+          mkdir -p ne-em ne-pbr
+          unzip -q "$RUNNER_TEMP/em.zip" EM01.glb EM02.glb EM03.glb source_receipt.json -d ne-em
+          unzip -q "$RUNNER_TEMP/pbr.zip" pxt06-source/terrain.blend pxt06-assets/provenance.json -d ne-pbr
+          rm "$RUNNER_TEMP/"{em,pbr}.zip
+      - name: Existing Blender — isolated natural environment specimens
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          blender --version
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_natural_environment.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_natural_environment.py" -- ne-pbr ne-em ne-review
+      - name: Lightweight beauty evidence
+        if: always()
+        run: |
+          mkdir -p ne-images
+          find ne-review -maxdepth 1 -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} ne-images/ \;
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-environment-review
+          path: ne-images/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-environment-editable
+          path: ne-review/NE_shared.blend
           if-no-files-found: warn
           retention-days: 30
