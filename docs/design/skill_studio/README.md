@@ -384,3 +384,5 @@ RESET-F01-01: use E07 as selected source, F/P explicit consumer only (actual sam
 RESET-F01-02: upper realms must introduce concrete rights and useful stationary Boss payoff, not larger AoE. Compare material spent on status versus actual direct and independent effect layers, preserve old realm fallback. Use existing 12/18; no new gate, engine or art.
 
 RESET-F02-01: preserve selected earlier skill mechanics; distinct active ground material reactor, explicit early burst/typed shield erosion and residence-earned finite bonus; compare raw grant vs actual damage/erosion, no fake native proof. Existing 12/18, no added gate/engine.
+
+RESET-F02-02: alchemy must change material rights and actual placement, not conditional coefficient alone. Convert only unpaid portions, optional E consumer explicitly scoped, earlier card unchanged, verify no duplication and no rescue-group conflict; existing 12/18, no new workflow.
