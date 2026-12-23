@@ -235,3 +235,74 @@ Still no actual Chromium, no native and no-shooter Boss remains ordinary direct 
 ### HB11 — explicit cross-candidate verdict
 Same fixed no-pressure Boss/pack (Thần100, distance4, 10s, same initial enemy centers and HP, 8 E each): E01 1/6 distinct damaged bodies; E02 1/2; E03B 1/2. Scope compares shape/coverage, not DPS or balance. E03B additional pack with hostile missile fixture: 8 clashes/8 forges, HP100, one damaged body. E01/E02 lack hostile projectile fixture; no cross-model survival comparison.
 E03B not recommended as sole ordinary attack yet, not a completed creative breakthrough. The genuine material conversion has useful situational identity, but no-shooter Boss falls back to generic direct; emergency two-projectile policy can sustain 8 HP while paying zero damage and needs party offense, heavy fixture still loses solo. No false PASS. Potential later specialization subject to owner and future study, not a new F or authorized skill. Same one active prototype for inspection; no other school design restored.
+
+## RESET-E04 — parallel morphology A/B study (23/12/2026 ICT)
+Owner explicitly asks both, needle allowed, visual identity important (Kiếm Hạp/Vạn Kiếm Quy Tông/pháp tướng). Only E, same shell. Warframe Citrine https://www.warframe.com/en/game/warframes/citrine : crystal shell, prismatic gem, visible growths; PoE2 Ice Crystal https://poe2db.tw/us/Ice_Crystals : material object with geometric interaction; Noita Toxic Sludge To Acid https://noita.wiki.gg/wiki/Toxic_Sludge_To_Acid and Projectile Transmutation Field https://noita.wiki.gg/wiki/Projectile_Transmutation_Field : actual transformation. TEC01 Sword E compact contact branch; F19 hạp and F21 array visual object hierarchy, do not copy weapon mechanic or giant F scale. A one-contact lotus and active petal origins, not shatter cashout or extra autonomous turret. B finite needle-liquid-crystal, do not copy hostile damage.
+
+1. Nhận diện: A — Độc Liên Hóa Tướng: độc châm chạm thân thật, kết tinh thành một độc liên nhỏ. Nhân mở ba cánh châm khép vào host; Tiên cánh có thể tỏa tới các thân gần; Thần năm cánh định hướng theo góc thực, cánh không có đích quay về host. B — Độc Luyện Hóa Binh: châm chạm, một phần thấm, phần còn hóa dịch chảy ngang, kết tinh và quay công kích. Tiên có thể đổi thân nhận; giữ ăn mòn đạn địch E03B, Thần hộ tuyến khi cần. Hai prototype loại trừ nhau, không cộng quyền.
+
+2. Học: Nhân/Tiên/Thần local1–100; R1/R11/R21 chỉ điều kiện học; XP/learning OPEN.
+
+3. Thông số: E aim5 ô, .30 windup/1.25 period, speed8 fixture. A growth point→origin LOS, ring radius host.r+.40, release .20s, petal speed9, remote within 2.2+body, path ≤2.8+body; Thần outward dot≥.20. B side offset host.r+.42, liquid speed5.6, crystal speed10, remorph target2.5; hostile relative sweep .24 and aim4 as E03B. Body/LOS actual. All geometry and timing provisional.
+
+4. Kích hoạt / vòng đời: Cùng E root budget, cadence; A 40% chủ châm và remainder chia thành 3/5 cánh (fixture), nở tại impact/host snapshot, petal origin growth phải thông LOS; mỗi petal phát thật từ origin, first-body contact, share lost if blocked/miss/immune, no new root. Lotus không tồn tại quá đợt; không gây sát thương từ vùng nở. B 45% châm và remaining đi theo một nhánh liquid thật tới waypoint ngang ngoài thân, bỏ collider source trong đoạn thoát duy nhất, body khác chạm thì kết toán; nếu đến waypoint, chọn một đích hợp lệ và luyện châm (Nhân host, Tiên thân gần hoặc host). B reactive branch replaces ordinary branch; same E budget used to corrode actual hostile, own residue only, no enemy copy. Thần may redirect to real projectile if HP threat. Exact native contact timing/host movement and source ownership OPEN.
+
+5. Biến cố: Chưa quyết định. A/B là hai concept đối chứng, không phải hai profile đã duyệt. N/A — không lottery bắt buộc cho E. N/A — pháp tướng lớn để dành F, E chỉ tiểu linh tượng.
+
+6. Thành thạo: Nhân L1 độc châm chung, L25 tinh luyện, L50 A Tam Diệp khép / B châm hóa dịch tái luyện (và thực binh), L75/100 tinh luyện; Tiên L1 giữ Nhân100, L50 A Tán Liên distinct paths / B chuyển đích, Hóa Binh reactive; Thần L1 giữ Tiên100, L75 A Ngũ Diệp Định Hướng (outward sector actual) / B Hộ Tuyến nguy cấp; L100 hoàn thiện. L25/75/100 numeric OPEN.
+
+7. Chuyên tinh: Chưa quyết định. A/B là hai concept đối chứng, không phải hai profile đã duyệt.
+
+8. Tương tác: Cùng E root budget, cadence; A 40% chủ châm và remainder chia thành 3/5 cánh (fixture), nở tại impact/host snapshot, petal origin growth phải thông LOS; mỗi petal phát thật từ origin, first-body contact, share lost if blocked/miss/immune, no new root. Lotus không tồn tại quá đợt; không gây sát thương từ vùng nở. B 45% châm và remaining đi theo một nhánh liquid thật tới waypoint ngang ngoài thân, bỏ collider source trong đoạn thoát duy nhất, body khác chạm thì kết toán; nếu đến waypoint, chọn một đích hợp lệ và luyện châm (Nhân host, Tiên thân gần hoặc host). B reactive branch replaces ordinary branch; same E budget used to corrode actual hostile, own residue only, no enemy copy. Thần may redirect to real projectile if HP threat. Exact native contact timing/host movement and source ownership OPEN. F/P none, typed combat/Save OPEN.
+
+9. AI / PvE: Boss A khép cánh, B tái luyện về host; pack A cánh phân đích theo hướng và LOS, B một packet đổi đích. Both use current observed target, no movement during cast. B reacts only valid projectile and HP/kill arbitration E03B; A does not intercept. Exact kill-optimal choices, aim body snapshot and sustained emergency stalemate B OPEN.
+
+10. Trình bày: A: tụ châm → contact → hạt tinh → liên hoa nở lớp cánh mỏng trong suốt → châm thoát/khép → tinh thể tàn. B: phi châm → contact hoặc đạn giao → độc dịch lượn → tinh thể ngưng tụ → châm sắc tái xuất. Tiểu ấn/tàn ảnh pháp tướng là art-only, không collider/hit. 6 E cần đọc được; không tạo đại pháp tướng mỗi đòn. Event-linked concept proxy, not final VFX.
+
+11. Bằng chứng: Warframe Citrine https://www.warframe.com/en/game/warframes/citrine : crystal shell, prismatic gem, visible growths; PoE2 Ice Crystal https://poe2db.tw/us/Ice_Crystals : material object with geometric interaction; Noita Toxic Sludge To Acid https://noita.wiki.gg/wiki/Toxic_Sludge_To_Acid and Projectile Transmutation Field https://noita.wiki.gg/wiki/Projectile_Transmutation_Field : actual transformation. TEC01 Sword E compact contact branch; F19 hạp and F21 array visual object hierarchy, do not copy weapon mechanic or giant F scale. A one-contact lotus and active petal origins, not shatter cashout or extra autonomous turret. B finite needle-liquid-crystal, do not copy hostile damage. MH01: A Boss đứng yên: Nhân1 0 liên, Nhân50 8 liên, Thần100 8 liên / 40 cánh contact. Không cần đạn địch. MH02: A pack: Tiên50 4 thân, Thần100 4 thân, 8 lần 5 cánh phóng. Thần chọn cánh theo hướng, không nhân budget. MH03: B Boss không bắn: Nhân1 0 tự luyện, Nhân50 8, Thần100 8; pack 2 thân, 8 tự luyện. MH04: Cùng Boss bắn đơn: A HP 58 / damage 128; B HP 100 / damage 80; B 8 va đạn. B emergency HP8 còn 8, 8 Hộ Tuyến (có thể vẫn không công). MH05: Tường A/B 0/0, miễn độc A/B 0/0; sáu chủ A/B 6/6; 26 ca ledger true. MH06: Prior-age bridge A 96/96; 112/112; B 96/96; 112/112.
+
+12. Quyết định: Ưu tiên A về nhận diện hình thể và đọc nhịp đánh bầy, B có chiều sâu công/thủ; chưa chọn hay kết hợp. Chờ xem chuyển động thật, kiểm tra đa hướng và lợi thế lựa chọn Thần vs Tiên.
+
+01. Định danh: A — Độc Liên Hóa Tướng: độc châm chạm thân thật, kết tinh thành một độc liên nhỏ. Nhân mở ba cánh châm khép vào host; Tiên cánh có thể tỏa tới các thân gần; Thần năm cánh định hướng theo góc thực, cánh không có đích quay về host. B — Độc Luyện Hóa Binh: châm chạm, một phần thấm, phần còn hóa dịch chảy ngang, kết tinh và quay công kích. Tiên có thể đổi thân nhận; giữ ăn mòn đạn địch E03B, Thần hộ tuyến khi cần. Hai prototype loại trừ nhau, không cộng quyền. (CANDIDATE / OPEN)
+
+02. Nguồn: Warframe Citrine https://www.warframe.com/en/game/warframes/citrine : crystal shell, prismatic gem, visible growths; PoE2 Ice Crystal https://poe2db.tw/us/Ice_Crystals : material object with geometric interaction; Noita Toxic Sludge To Acid https://noita.wiki.gg/wiki/Toxic_Sludge_To_Acid and Projectile Transmutation Field https://noita.wiki.gg/wiki/Projectile_Transmutation_Field : actual transformation. TEC01 Sword E compact contact branch; F19 hạp and F21 array visual object hierarchy, do not copy weapon mechanic or giant F scale. A one-contact lotus and active petal origins, not shatter cashout or extra autonomous turret. B finite needle-liquid-crystal, do not copy hostile damage. (CANDIDATE / OPEN)
+
+03. Phản biện: E01 vùng khí trùng độc vực, E02 toa dây thiếu độc chất, E03B chỉ phản ứng đạn; A/B độc chất có hình thể độc lập kể cả Boss. (CANDIDATE / OPEN)
+
+04. Sáng tạo: A — Độc Liên Hóa Tướng: độc châm chạm thân thật, kết tinh thành một độc liên nhỏ. Nhân mở ba cánh châm khép vào host; Tiên cánh có thể tỏa tới các thân gần; Thần năm cánh định hướng theo góc thực, cánh không có đích quay về host. B — Độc Luyện Hóa Binh: châm chạm, một phần thấm, phần còn hóa dịch chảy ngang, kết tinh và quay công kích. Tiên có thể đổi thân nhận; giữ ăn mòn đạn địch E03B, Thần hộ tuyến khi cần. Hai prototype loại trừ nhau, không cộng quyền. (CANDIDATE / OPEN)
+
+05. Payoff: MH01: A Boss đứng yên: Nhân1 0 liên, Nhân50 8 liên, Thần100 8 liên / 40 cánh contact. Không cần đạn địch. MH02: A pack: Tiên50 4 thân, Thần100 4 thân, 8 lần 5 cánh phóng. Thần chọn cánh theo hướng, không nhân budget. MH03: B Boss không bắn: Nhân1 0 tự luyện, Nhân50 8, Thần100 8; pack 2 thân, 8 tự luyện. MH04: Cùng Boss bắn đơn: A HP 58 / damage 128; B HP 100 / damage 80; B 8 va đạn. B emergency HP8 còn 8, 8 Hộ Tuyến (có thể vẫn không công). MH05: Tường A/B 0/0, miễn độc A/B 0/0; sáu chủ A/B 6/6; 26 ca ledger true. MH06: Prior-age bridge A 96/96; 112/112; B 96/96; 112/112. (SCOPED MODEL / OPEN)
+
+06. Học: Nhân/Tiên/Thần local1–100; R1/R11/R21 chỉ điều kiện học; XP/learning OPEN. (CANDIDATE / OPEN)
+
+07. Tiến hóa: Nhân L1 độc châm chung, L25 tinh luyện, L50 A Tam Diệp khép / B châm hóa dịch tái luyện (và thực binh), L75/100 tinh luyện; Tiên L1 giữ Nhân100, L50 A Tán Liên distinct paths / B chuyển đích, Hóa Binh reactive; Thần L1 giữ Tiên100, L75 A Ngũ Diệp Định Hướng (outward sector actual) / B Hộ Tuyến nguy cấp; L100 hoàn thiện. L25/75/100 numeric OPEN. (CANDIDATE / OPEN)
+
+08. Chuyên hóa: Chưa quyết định. A/B là hai concept đối chứng, không phải hai profile đã duyệt. (CANDIDATE / OPEN)
+
+09. Biến cố: Chưa quyết định. A/B là hai concept đối chứng, không phải hai profile đã duyệt. N/A — không lottery bắt buộc cho E. N/A — pháp tướng lớn để dành F, E chỉ tiểu linh tượng. (CANDIDATE / OPEN)
+
+10. Không gian/thời gian: E aim5 ô, .30 windup/1.25 period, speed8 fixture. A growth point→origin LOS, ring radius host.r+.40, release .20s, petal speed9, remote within 2.2+body, path ≤2.8+body; Thần outward dot≥.20. B side offset host.r+.42, liquid speed5.6, crystal speed10, remorph target2.5; hostile relative sweep .24 and aim4 as E03B. Body/LOS actual. All geometry and timing provisional. (CANDIDATE / OPEN)
+
+11. Quyền/tương tác: Cùng E root budget, cadence; A 40% chủ châm và remainder chia thành 3/5 cánh (fixture), nở tại impact/host snapshot, petal origin growth phải thông LOS; mỗi petal phát thật từ origin, first-body contact, share lost if blocked/miss/immune, no new root. Lotus không tồn tại quá đợt; không gây sát thương từ vùng nở. B 45% châm và remaining đi theo một nhánh liquid thật tới waypoint ngang ngoài thân, bỏ collider source trong đoạn thoát duy nhất, body khác chạm thì kết toán; nếu đến waypoint, chọn một đích hợp lệ và luyện châm (Nhân host, Tiên thân gần hoặc host). B reactive branch replaces ordinary branch; same E budget used to corrode actual hostile, own residue only, no enemy copy. Thần may redirect to real projectile if HP threat. Exact native contact timing/host movement and source ownership OPEN. (SCOPED MODEL / OPEN)
+
+12. AI/thất bại: Boss A khép cánh, B tái luyện về host; pack A cánh phân đích theo hướng và LOS, B một packet đổi đích. Both use current observed target, no movement during cast. B reacts only valid projectile and HP/kill arbitration E03B; A does not intercept. Exact kill-optimal choices, aim body snapshot and sustained emergency stalemate B OPEN. (CANDIDATE / OPEN)
+
+13. Mỹ thuật: A: tụ châm → contact → hạt tinh → liên hoa nở lớp cánh mỏng trong suốt → châm thoát/khép → tinh thể tàn. B: phi châm → contact hoặc đạn giao → độc dịch lượn → tinh thể ngưng tụ → châm sắc tái xuất. Tiểu ấn/tàn ảnh pháp tướng là art-only, không collider/hit. 6 E cần đọc được; không tạo đại pháp tướng mỗi đòn. (CANDIDATE / OPEN)
+
+14. Moving concept: TEC01 same shell; actual positions, geometric receipts and motion proxy. Browser/art OPEN. (MOTION PROXY / OPEN)
+
+15. Phản chứng: MH01: A Boss đứng yên: Nhân1 0 liên, Nhân50 8 liên, Thần100 8 liên / 40 cánh contact. Không cần đạn địch. MH02: A pack: Tiên50 4 thân, Thần100 4 thân, 8 lần 5 cánh phóng. Thần chọn cánh theo hướng, không nhân budget. MH03: B Boss không bắn: Nhân1 0 tự luyện, Nhân50 8, Thần100 8; pack 2 thân, 8 tự luyện. MH04: Cùng Boss bắn đơn: A HP 58 / damage 128; B HP 100 / damage 80; B 8 va đạn. B emergency HP8 còn 8, 8 Hộ Tuyến (có thể vẫn không công). MH05: Tường A/B 0/0, miễn độc A/B 0/0; sáu chủ A/B 6/6; 26 ca ledger true. MH06: Prior-age bridge A 96/96; 112/112; B 96/96; 112/112. (SCOPED MODEL / OPEN)
+
+16. Giữ/loại: A/B retained as trial only, reject generic DEF/color/stack, no copy enemy power or giant F. (CANDIDATE / OPEN)
+
+17. Câu hỏi: A may be multishot with attractive VFX; Thần directional choices must outperform Tiên in appropriate cases, not just 3→5. B can still stalemate emergency and own remorph may lose route. Exact opportunities OPEN. (CANDIDATE / OPEN)
+
+18. Quyết định: Ưu tiên A về nhận diện hình thể và đọc nhịp đánh bầy, B có chiều sâu công/thủ; chưa chọn hay kết hợp. Chờ xem chuyển động thật, kiểm tra đa hướng và lợi thế lựa chọn Thần vs Tiên. (CANDIDATE / OPEN)
+
+MH01 · E · A Boss đứng yên: Nhân1 0 liên, Nhân50 8 liên, Thần100 8 liên / 40 cánh contact. Không cần đạn địch.
+MH02 · E · A pack: Tiên50 4 thân, Thần100 4 thân, 8 lần 5 cánh phóng. Thần chọn cánh theo hướng, không nhân budget.
+MH03 · E · B Boss không bắn: Nhân1 0 tự luyện, Nhân50 8, Thần100 8; pack 2 thân, 8 tự luyện.
+MH04 · E · Cùng Boss bắn đơn: A HP 58 / damage 128; B HP 100 / damage 80; B 8 va đạn. B emergency HP8 còn 8, 8 Hộ Tuyến (có thể vẫn không công).
+MH05 · E · Tường A/B 0/0, miễn độc A/B 0/0; sáu chủ A/B 6/6; 26 ca ledger true.
+MH06 · E · Prior-age bridge A 96/96; 112/112; B 96/96; 112/112.
+No real browser/art, exact moving collision, 6 visual readability, full stats, natural AI opportunity and actual Thần-vs-Tiên advantage remain OPEN. No old skill revival, F01, gameplay or owner lock.

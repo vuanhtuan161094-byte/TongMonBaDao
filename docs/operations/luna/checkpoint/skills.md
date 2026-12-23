@@ -235,3 +235,5 @@ RESET-E03: E only, Độc Luyện Hóa Binh candidate, scoped model receipts, 28
 RESET-E03B: E only, corrected defense stall, scoped receipts HB06–10, 28 blank, no SK07/browser/native. No old skill restoration or F01.
 
 **HB11 / E03B verdict:** same-layout comparison E01/E02/E03B performed; E03B conditional conversion only, not recommended to lock as primary E, no creative breakthrough claimed. One active prototype, 28 blank, no F01/browser/native/merge.
+
+RESET-E04: E only, A Độc Liên and B Hóa Binh alternate candidates, 6 scoped receipts; one active E card with candidate selector, 28 blank. No visual browser/art, SK07/production, F01, old skills, gameplay/main.
