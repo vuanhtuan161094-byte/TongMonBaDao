@@ -380,3 +380,5 @@ RESET-E05A transferable: a short path can complete in one simulation tick. Prese
 **RESET-E07:** close a creative packet when owner accepts direction and 12/18 reviewed; verify a concise moving concept and actual effect/lifecycle arithmetic, do not re-open ideas or demand production art. Explicitly defer full-kit interactions while other skills unassigned and distinguish fixed storyboards from combat simulation.
 
 RESET-F01-01: use E07 as selected source, F/P explicit consumer only (actual same-owner poison tick may advance F hatch once without consuming or copying E). Separate active shell and moving wing lifecycle, actual healing reduction strongest-only, concrete normal/specialization/rare payoff; 12/18 and fixed storyboard, no extra workflow.
+
+RESET-F01-02: upper realms must introduce concrete rights and useful stationary Boss payoff, not larger AoE. Compare material spent on status versus actual direct and independent effect layers, preserve old realm fallback. Use existing 12/18; no new gate, engine or art.

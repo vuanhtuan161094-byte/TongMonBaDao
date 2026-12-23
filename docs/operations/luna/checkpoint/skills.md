@@ -253,3 +253,5 @@ RESET-E06A: user keeps E06 idea. Added explicit direct Mộc/poison DoT/transfer
 **RESET-E07:** E creative packet complete SK05/06 scoped; 17 fixed tracks, 9 executed checks, owner direction selected, coefficients/learning/native OPEN, SK08 HOLD, 28 blank. No F01/gameplay/engine/VFX/main.
 
 RESET-F01-01: F01 Kim Tằm Hóa Điệp creative proposal, 12/18, 15 mastery, 18 fixed arithmetic cases KF01–06; E07 unchanged, 2 active records (1 direction selected, 1 proposed), 27 blank, no full-kit/native/art/numeric approval. No old skill restoration, no gameplay/Save/main.
+
+RESET-F01-02: Tiên/Thần revised, Nhân/E07 unchanged. Lưu Xác/Tàm Y, Thiên Điệp Song Dực/Hợp Dực, explicit material tradeoff, 11 fixed arithmetic cases TH01–07; 12/18, owner review OPEN, 27 blank. No browser/native/balance/art/engine/F02/main.
