@@ -6,7 +6,6 @@ on:
     paths:
       - '.github/workflows/skill-studio-tec01-motion-parity.yml'
       - 'tools/luna/skill_studio_motion_parity.cjs'
-      - 'docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html'
 permissions:
   contents: read
 concurrency:
