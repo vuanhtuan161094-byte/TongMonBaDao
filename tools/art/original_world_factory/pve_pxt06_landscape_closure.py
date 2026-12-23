@@ -279,7 +279,113 @@ def flat_floor_scene(id):
     s,cam,lo,hi=frame_scene(id,[o]);s.cycles.samples=24
     return path
 
+def artistic_floor_scene(id):
+    # One continuous quad. Material carries staggered stone courses and engraved ornament.
+    from PIL import ImageFilter
+    N=1536;size=16.
+    im=Image.new("L",(N,N),0);draw=ImageDraw.Draw(im)
+    def xy(x,y):return (round((x/size+.5)*(N-1)),round((.5-y/size)*(N-1)))
+    def stroke(points,width=.085,value=180):
+        draw.line([xy(*p) for p in points],fill=value,width=max(1,round(width*N/size)),joint="curve")
+    def ellipse(x,y,rx,ry,width=.09,value=190,fill=None):
+        draw.ellipse([xy(x-rx,y+ry),xy(x+rx,y-ry)],outline=value,width=max(1,round(width*N/size)),fill=fill)
+    def ring(r,width=.09,value=180):ellipse(0,0,r,r,width,value)
+    def polar(r,a):return (r*math.cos(a),r*math.sin(a))
+    def rotate(p,a):x,y=p;return (x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a))
+    def cloud(x,y,angle,scale=1.):
+        # restrained ruyi/cloud-scroll corner ornament, drawn as a smooth continuous sweep
+        pts=[]
+        for i in range(81):
+            q=i/80;theta=math.pi*(.1+2.25*q);rad=.65*(1-q)+.075
+            pts.append((rad*math.cos(theta),rad*math.sin(theta)))
+        pts=[(-1.2,-.13),(-.78,-.13),(-.62,.02)]+pts
+        stroke([(x+u,y+v) for u,v in (rotate((px*scale,py*scale),angle) for px,py in pts)],.09,150)
+    # Border is deliberately one wide dark stone course, not a bright UI frame.
+    if id=="FL01":
+        # Old stone court, small seal and four restrained cloud corners; wide plain center.
+        for k in range(4):
+            a=k*math.pi/2
+            x,y=rotate((5.85,5.85),a);cloud(x,y,a+math.pi/4,.92)
+        stroke([polar(1.7,math.pi/8+i*math.pi/4) for i in range(9)],.085,160)
+        ring(.72,.095,155)
+    elif id=="FL02":
+        # A material medallion: dark/light stone rather than gold paint or a glowing rune.
+        ring(3.3,.12,205);ring(3.05,.06,145)
+        rr=1.32
+        draw.pieslice([xy(-rr,rr),xy(rr,-rr)],90,270,fill=215)
+        ellipse(0,rr/2,rr/2,rr/2,.01,215,215)
+        ellipse(0,-rr/2,rr/2,rr/2,.01,0,0)
+        ellipse(0,rr/2,.15,.15,.01,0,0);ellipse(0,-rr/2,.15,.15,.01,215,215)
+        ring(rr,.065,185)
+        for i,tr in enumerate(((1,1,1),(1,1,0),(1,0,1),(1,0,0),(0,0,0),(0,0,1),(0,1,0),(0,1,1))):
+            a=math.pi/2+i*math.pi/4
+            for j,bit in enumerate(tr):
+                def at(t):return rotate((t,2.05+j*.28),a)
+                if bit:stroke([at(-.45),at(.45)],.12,180)
+                else:stroke([at(-.45),at(-.10)],.12,180);stroke([at(.10),at(.45)],.12,180)
+    else:
+        # Eight broad stylised lotus petals, no star/radial network. Carved low contrast.
+        ring(3.5,.09,165)
+        for i in range(8):
+            a=i*math.pi/4
+            pts=[]
+            for j in range(65):
+                q=j/64
+                rad=.56+2.48*math.sin(math.pi*q)
+                ang=a+.24*math.sin(math.tau*q)
+                pts.append(polar(rad,ang))
+            stroke(pts,.11,200)
+        ring(.54,.10,170)
+        for k in range(4):
+            a=k*math.pi/2;x,y=rotate((5.7,5.7),a);cloud(x,y,a+math.pi/4,.72)
+    path=out/(id+"_inlay.png");im=im.filter(ImageFilter.GaussianBlur(.65));im.save(path)
+    img=bpy.data.images.load(str(path),check_existing=False);img.colorspace_settings.name="Non-Color";img.pack()
+    palettes={
+        "FL01":((.24,.225,.19,1),(.40,.36,.28,1),(.43,.39,.31,1),(.145,.14,.12,1)),
+        "FL02":((.13,.23,.19,1),(.30,.42,.34,1),(.52,.56,.42,1),(.085,.14,.12,1)),
+        "FL03":((.17,.205,.23,1),(.34,.37,.36,1),(.40,.42,.36,1),(.105,.13,.15,1))}
+    low,high,accent,edge=palettes[id]
+    m,t,b,p=mat(id+" | hand-weathered natural stone")
+    M=lambda op,x,y=None:mathnode(t,op,x,y)
+    macro,_=noise(t,p,.37,4);fine,_=noise(t,p,7.8,3)
+    color=ramp(t,macro,[(.14,low),(.85,high)])
+    # Retained verified scan pigment, mapped at a material scale, not a tile photograph.
+    real=node_image(t,art_images[("mossy_rock","diff")],p,.43)
+    color=mix(t,color,mult(t,color,real),.30)
+    # Rectangular large blocks staggered every other row, seams reduced to a thin dark trace.
+    sep=t.nodes.new("ShaderNodeSeparateXYZ");t.links.new(p,sep.inputs[0])
+    y=M("MULTIPLY",sep.outputs["Y"],.56)
+    row=M("FLOOR",y);offset=M("MULTIPLY",M("MODULO",row,2),.5)
+    x=M("ADD",M("MULTIPLY",sep.outputs["X"],.39),offset)
+    fx=M("FRACT",x);fy=M("FRACT",y)
+    # Negative-coordinate modulo can be negative, but stagger by +/- .5 is equivalent.
+    dist=M("MINIMUM",M("MINIMUM",fx,M("SUBTRACT",1,fx)),M("MINIMUM",fy,M("SUBTRACT",1,fy)))
+    edge_noise=M("MULTIPLY",M("SUBTRACT",fine,.5),.012)
+    joint=M("SUBTRACT",1,remap(t,M("ADD",dist,edge_noise),.002,.012))
+    cell=t.nodes.new("ShaderNodeCombineXYZ");t.links.new(M("FLOOR",x),cell.inputs[0]);t.links.new(row,cell.inputs[1])
+    rand=t.nodes.new("ShaderNodeTexWhiteNoise");t.links.new(cell.outputs[0],rand.inputs["Vector"])
+    color=mult(t,color,ramp(t,rand.outputs["Value"],[(0.,(.82,.83,.80,1)),(1.,(1.,1.,.97,1))]))
+    color=mix(t,color,edge,M("MULTIPLY",joint,.55))
+    # Continuous, low-contrast border course, softly weathered, no raised rim.
+    extent=M("MAXIMUM",M("ABSOLUTE",sep.outputs["X"]),M("ABSOLUTE",sep.outputs["Y"]))
+    border=remap(t,extent,6.75,7.15)
+    color=mix(t,color,edge,M("MULTIPLY",border,.48))
+    scale=t.nodes.new("ShaderNodeVectorMath");scale.operation="SCALE";t.links.new(p,scale.inputs[0]);scale.inputs["Scale"].default_value=1/size
+    add=t.nodes.new("ShaderNodeVectorMath");add.operation="ADD";t.links.new(scale.outputs[0],add.inputs[0]);add.inputs[1].default_value=(.5,.5,0)
+    tex=t.nodes.new("ShaderNodeTexImage");tex.image=img;tex.extension="CLIP";t.links.new(add.outputs[0],tex.inputs["Vector"])
+    worn=M("MULTIPLY",tex.outputs["Color"],remap(t,macro,.23,.63))
+    color=mix(t,color,accent,M("MULTIPLY",worn,.78 if id=="FL02" else .60))
+    t.links.new(color,b.inputs["Base Color"])
+    t.links.new(mix(t,(.79,.79,.79,1),(.53,.53,.53,1),macro),b.inputs["Roughness"])
+    # Engraving is negative micro relief in a shader, not geometry.
+    relief=M("SUBTRACT",M("MULTIPLY",fine,.22),M("ADD",M("MULTIPLY",joint,.32),M("MULTIPLY",worn,.26)))
+    bump(t,b,relief,.28,.021)
+    o=mesh(id+" continuous stone court",[(-8,-8,0),(8,-8,0),(8,8,0),(-8,8,0)],[(0,1,2,3)],[m])
+    scene,cam,lo,hi=frame_scene(id,[o]);scene.cycles.samples=36
+    return path
+
 def floor_scene(id):
+    if group=="FL_ART":return artistic_floor_scene(id)
     if group=="FL_SIMPLE":return flat_floor_scene(id)
     img,path=motif(id)
     palettes={"FL01":((.25,.28,.26,1),(.52,.43,.25,1)),"FL02":((.19,.27,.25,1),(.67,.57,.32,1)),"FL03":((.15,.22,.26,1),(.49,.65,.58,1)),"FL04":((.29,.40,.35,1),(.72,.64,.43,1)),"FL05":((.25,.23,.20,1),(.42,.35,.24,1))}
@@ -324,10 +430,20 @@ if group in ("M","W"):
     ids=mountain_fix() if group=="M" else water_fix()
     extra={"source_blend_sha256":before,"source_unchanged":True}
     assert sha(source)==before
-elif group in ("FL","FL_SIMPLE"):
-    # New independent floor bank; no EM01/GV geometry is rewritten.
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    scratch=bpy.context.scene;ids=["FL%02d"%i for i in range(1,4 if group=="FL_SIMPLE" else 6)]
+elif group in ("FL","FL_SIMPLE","FL_ART"):
+    # Independent candidate; source packed texture bank is opened read-only.
+    if group=="FL_ART":
+        src=root/"pxt06-source/terrain.blend"
+        assert sha(src)=="448440e82c11186b58c2febc75d0834be3d081feecc0256ab34e42847153a429"
+        prov=json.loads((root/"pxt06-assets/provenance.json").read_text())
+        assert prov["license"]=="CC0"
+        bpy.ops.wm.open_mainfile(filepath=str(src))
+        art_images=source_pbr(root/"pxt06-assets",prov)
+        for o in list(bpy.data.objects):bpy.data.objects.remove(o,do_unlink=True)
+        extra["retained_pbr_sha256"]=sha(src)
+    else:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+    scratch=bpy.context.scene;ids=["FL%02d"%i for i in range(1,4 if group in ("FL_SIMPLE","FL_ART") else 6)]
     for id in ids:
         s=bpy.data.scenes.new(id);bpy.context.window.scene=s
         path=floor_scene(id)

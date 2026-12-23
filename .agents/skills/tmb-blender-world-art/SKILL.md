@@ -83,3 +83,6 @@ Owner prioritizes structured floors over random ground. Read NATURAL_ENVIRONMENT
 
 ### Flat floors for actual game camera
 Owner requires simple continuous flat surfaces, broad subdued stone materials, sparse cultivation motifs and texture-only seams. No raised inlays, unnecessary stairs or micro tile geometry. Use existing FL_SIMPLE mode for representative FL01–03; preserve earlier candidates and all locked sources. See NATURAL_ENVIRONMENT_FACTORY.md. No map or runtime activation.
+
+### Mature cultivation stone art
+Owner rejects toy-like stone and painted patterns. FL_ART uses calm staggered stone courses, natural scanned texture, mineral palette, subtly engraved nonemissive seal/taiji/lotus. One flat quad, no extra geometry. Use [landscape-closure] [art-floor] only; retain old candidates and all LOCK, no map.
