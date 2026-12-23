@@ -505,3 +505,38 @@ Stack rule concrete: independent doses from each actual E, one Liên Chủng per
 DESIGN arithmetic only — numbers below are isolated illustration after all mitigation assumed neutral, not ATK ratios or new simulation. One 100-unit E: Boss receives direct40 then 3×20 poison (100 total). Tiên with viable Ly: host40+40=80, other target20 later; if transfer misses total80. Thần five portions12: direct40+60 poison on solo Boss; two parts Ly leaves76 on primary and 12 each on two other targets. Three repeated complete E on same Boss give 300 if all hit and all scheduled poison settles; not 100×stack count, no renewal. If weak mob HP45: direct40, first poison20 clips to 5 actual loss, remaining unspent portions close except a lawful rare share; not 100 effective. For Nghịch Mạch, define available local remainder W and candidate conversion R=gamma*W, gamma OPEN; example gamma1 purely illustrative: owner HP50, incoming settled direct70, local two remaining shares total24, conversion24 leaves46 damage and HP4, forfeits24 remaining poison; at HP50 and incoming100 conversion24 insufficient, no conversion and no invented immunity. Apply exactly one selected own-root group after existing mitigation before HP commitment; ordering with other conditional protections still SK09. Hóa Binh example separate 100-unit E: 45 direct +55 reforge candidate if contact; intercepting 30 units spends30 of its own 100, at most70 remains for direct, no copying hostile power. Example does not resolve B timing or actual coefficients.
 
 Updated same 12 sections and 18 checks. CF02 FD02/03/05/06/08 read at a64fa1af48f694c1e4ad61dc806b76d88f68ec7c. No new runtime model or balance lock.
+
+## RESET-E07 — SK05–SK06 scoped E creative closure
+Base 4ed29e61cec5d4992c73aa2d82e1bb5e93aff1f5. Owner accepts direction and requests conclude E. SK05: 17 fixed event-storyboard tracks, 9 executed arithmetic/lifecycle assertions (neutral mitigation). Tracks describe authored contacts/outcomes, not independently simulated LOS/AI/actual hostile engine. Rare forced, not measured chance. E05A/B legacy remains historical. SK06: E standalone and six E sources reviewed; future F/P interaction review deferred because 28 skills unassigned. No full-kit PASS. Owner approved direction and requested conclude E; close E creative design packet, provisional numerical/learning/native rights remain open; SK08 HOLD. No automatic new F/P rights.
+
+Scoped SK06 clarifications: tie rule for concept review: existing poison pulse due at same timestamp as new transfer settles first; Hồi Liên death-trigger may depart only from surviving unpaid portion after killing packet, no refresh; target admission must arrive strictly before own due time, no late rescue. Nghịch uses all unpaid local portions of one selected root, not portions already moving or paid. Illustrative owner-death rule: already launched/seeded poison may settle until expiry, no new actions or defensive conversion. No free DoT proc. Hóa Binh remains mutually exclusive proposed specialization; forced interception fixture spends own budget only. 40/60 and gamma=1 are normalized examples, not ATK coefficients. No unconditional DoT ignores defense, no numerical approval. Skill tooltip: Phi châm gây sát thương Mộc và gieo Liên Độc. Độc phát tác theo từng cánh; khi đủ tu luyện có thể chuyển độc sang địch lân cận hoặc dùng độc còn lại làm yếu đòn chí tử lên bản thân. Shows owner, unspent parts and next expiry; no need for player inputs.
+
+- SC01: Nhân L1/50 và Boss: 100 đơn vị mỗi E — executed fixed timeline arithmetic PASS
+- SC02: Ly/Hậu Ly: 80/20; deadline giữ nguyên — executed fixed timeline arithmetic PASS
+- SC03: Thần hai Ly: 76/12/12 — executed fixed timeline arithmetic PASS
+- SC04: Nghịch Mạch: mất 24 độc, còn HP4; không đủ thì không kích hoạt — executed fixed timeline arithmetic PASS
+- SC05: Hồi Liên ép điều kiện: HP45 + 20 ở thân phụ; không tạo liều — executed fixed timeline arithmetic PASS
+- SC06: Thanh tẩy, quá hạn, cản, miễn độc và hụt: 60/80/80/40/0 — executed fixed timeline arithmetic PASS
+- SC07: 6 nguồn 600; 2 E 200 không refresh — executed fixed timeline arithmetic PASS
+- SC08: Hóa Binh 45+55 hoặc 30 ăn mòn +70 direct; không Liên Độc — executed fixed timeline arithmetic PASS
+- SC09: Mọi root hữu hạn: paid + lost + converted =100, actual≤paid — executed fixed timeline arithmetic PASS
+
+- L1: actual 100, paid 100, lost 0, converted 0, grant 100
+- N50: actual 100, paid 100, lost 0, converted 0, grant 100
+- T50: actual 100, paid 100, lost 0, converted 0, grant 100
+- T75: actual 100, paid 100, lost 0, converted 0, grant 100
+- S50: actual 100, paid 100, lost 0, converted 0, grant 100
+- S75: actual 76, paid 76, lost 0, converted 24, grant 100
+- FAIL: actual 100, paid 100, lost 0, converted 0, grant 100
+- RARE: actual 65, paid 80, lost 20, converted 0, grant 100
+- CLEAN: actual 60, paid 60, lost 40, converted 0, grant 100
+- LATE: actual 80, paid 80, lost 20, converted 0, grant 100
+- IMM: actual 40, paid 40, lost 60, converted 0, grant 100
+- SIX: actual 600, paid 600, lost 0, converted 0, grant 600
+- REPEAT: actual 200, paid 200, lost 0, converted 0, grant 200
+- B: actual 100, paid 100, lost 0, converted 0, grant 100
+- BDEF: actual 70, paid 70, lost 0, converted 30, grant 100
+- MISS: actual 0, paid 0, lost 100, converted 0, grant 100
+- BLOCK: actual 80, paid 80, lost 20, converted 0, grant 100
+
+18 checks: 01 DIRECTION SELECTED; 02 REVIEWED; 03 REVIEWED; 04 DIRECTION SELECTED; 05 STORYBOARD CHECKED; 06 OPEN SK09 learning; 07 PROPOSED milestones; 08 PROPOSED exclusive; 09 PROPOSED rare / N/A extreme; 10 PROPOSED numbers / native OPEN; 11 SCOPED arithmetic / native OPEN; 12 SCOPED design / native OPEN; 13 CONCEPT REVIEWED; 14 SK05 TRACK COMPLETE; 15 SK06 SCOPED CHECKED; 16 DIRECTION SELECTED; 17 REVIEWED / future interactions OPEN; 18 CREATIVE PACKET COMPLETE · SK08 HOLD. No full kit review, exact coefficient/XP/learning/source/typed settlement and production native later. Keep E direction; 28 unassigned. No F01 in this commit.
