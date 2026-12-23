@@ -1,0 +1,179 @@
+{
+  "schema": "tmb.landscape.camera_scale.v2",
+  "camera": {
+    "projection": "ORTHO",
+    "elevation_deg": 31.332,
+    "azimuth_deg": 45,
+    "review_px": [
+      1280,
+      720
+    ]
+  },
+  "policy": {
+    "priority": [
+      "silhouette",
+      "large color masses and texture",
+      "lighting and contact shadow",
+      "transitions",
+      "visible detail only"
+    ],
+    "no_microgeometry": true,
+    "no_hidden_interiors": true,
+    "no_unnecessary_physics": true,
+    "no_map": true,
+    "source_lock": "immutable",
+    "direct_upload": true
+  },
+  "L01": {
+    "review_ci": 51226500635,
+    "M01": "FORM_LOCK",
+    "M02": "FORM_LOCK",
+    "M03": "COMPONENT_LOCK",
+    "M04": "FORM_LOCK",
+    "M05": "HOLD_PORTAL",
+    "M06": "FORM_LOCK",
+    "M07": "HOLD_ARCH",
+    "M08": "HOLD_CROWN_UV",
+    "W01": "BED_SHORE_LOCK_MATERIAL_HOLD",
+    "W02": "BED_SHORE_LOCK_MATERIAL_HOLD",
+    "W03": "BED_SHORE_LOCK_MATERIAL_HOLD",
+    "W04": "HOLD_FALL_CLIFF",
+    "W05": "HOLD_FALL_CLIFF",
+    "W06": "BED_SHORE_LOCK_MATERIAL_HOLD",
+    "W07": "BED_SHORE_LOCK_MATERIAL_HOLD",
+    "W08": "BED_SHORE_LOCK_MATERIAL_HOLD"
+  },
+  "L02": {
+    "G01": [
+      "REUSE",
+      "EM02"
+    ],
+    "G02": [
+      "REUSE",
+      "EM01"
+    ],
+    "G03": [
+      "REUSE",
+      "GV02 R2"
+    ],
+    "G04": [
+      "REUSE",
+      "GV01 R2"
+    ],
+    "G05": [
+      "BUILD",
+      "wind-sculpted dunes"
+    ],
+    "G06": [
+      "BUILD",
+      "dry clay/salt fissures"
+    ],
+    "G07": [
+      "EXTRACT_REVIEW",
+      "R05/R29 volcanic and R10 ash"
+    ],
+    "G08": [
+      "EXTRACT_REVIEW",
+      "R19/R25 and AC04"
+    ],
+    "F01": [
+      "REUSE",
+      "Imperial bamboo/R01"
+    ],
+    "F02": [
+      "REUSE",
+      "Imperial pine/R02"
+    ],
+    "F03": [
+      "REUSE",
+      "EM03/EM05"
+    ],
+    "F04": [
+      "REUSE",
+      "EM03"
+    ],
+    "F05": [
+      "REUSE",
+      "Imperial willow/R03"
+    ],
+    "F06": [
+      "REUSE",
+      "GV05 R2"
+    ],
+    "F07": [
+      "REUSE",
+      "EM04/GV03 R2"
+    ],
+    "F08": [
+      "EXTRACT_REVIEW",
+      "R06/R18 deadwood"
+    ]
+  },
+  "L03": {
+    "S01": [
+      "LOCK",
+      "NE01 R3"
+    ],
+    "S02": [
+      "DERIVE",
+      "NE01 mask on retained roof/tree/rock"
+    ],
+    "S03": [
+      "DERIVE",
+      "R14 ice; use W03 bed geometry only"
+    ],
+    "S04": [
+      "GAP",
+      "exterior ice cliff"
+    ],
+    "S05": [
+      "DEPEND",
+      "M05 portal and S04"
+    ],
+    "S06": [
+      "UPGRADE",
+      "NE02 wet patches and contact highlights"
+    ],
+    "S07": [
+      "GAP",
+      "layered low mist cards"
+    ],
+    "S08": [
+      "MOTION_ONLY",
+      "shared particles and UV motion"
+    ],
+    "X01": [
+      "EXTRACT_REVIEW",
+      "R05/R29 lava/basalt"
+    ],
+    "X02": [
+      "EXTRACT_REVIEW",
+      "R14 crystals, existing monoliths"
+    ],
+    "X03": [
+      "DEPEND",
+      "W03 material acceptance"
+    ],
+    "X04": [
+      "DEPEND",
+      "W08 material acceptance"
+    ],
+    "X05": [
+      "DEPEND",
+      "W03 material acceptance"
+    ],
+    "X06": [
+      "DEPEND",
+      "W03 material acceptance + existing VFX"
+    ],
+    "X07": [
+      "EXTRACT_REVIEW",
+      "R23/R28 astral"
+    ],
+    "X08": [
+      "REUSE",
+      "AC04 R2"
+    ]
+  },
+  "notes": "EXTRACT_REVIEW is source identification, not visual acceptance. Reuse family recipe, not automatic runtime activation. Do not rerender reuse/lock. L03 queued; do not duplicate weak L01 water materials."
+}

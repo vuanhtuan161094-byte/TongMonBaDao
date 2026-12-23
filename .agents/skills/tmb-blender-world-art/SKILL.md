@@ -74,3 +74,6 @@ Owner approved NE01 R3 patchy snow; component visual LOCK only, no rerender. Fol
 
 ### L01 mass landscape production
 [landscape-l01] authorized M/W families only. Shared verified source acquisition, parallel M/W render matrix, exact M03 reuse, 15 fresh 1280x720 static specimens, two shared editable banks. Preserve NE01 R3 and existing LOCK/HOLD. No hidden interiors or maps. See NATURAL_ENVIRONMENT_FACTORY.md; no runtime claims before evidence.
+
+### Camera-scale landscape beauty
+Owner explicitly rejects per-twig/per-blade microdetail. Normal isometric camera, silhouette, texture, lighting and broad color masses first. Keep accepted geometry immutable, no interiors or unnecessary physics. Use LANDSCAPE_PRODUCTION_QUEUE.json: render only BUILD gaps; retain accepted components, review extraction sources, defer dependent water derivatives. Direct PNG/JSON upload and shared editable library. No map or LOCK changes.

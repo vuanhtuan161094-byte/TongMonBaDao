@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]') && !contains(github.event.head_commit.message, '[landscape-l01-recover]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]') && !contains(github.event.head_commit.message, '[landscape-l01-recover]') && !contains(github.event.head_commit.message, '[landscape-l02-gap]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -1206,4 +1206,42 @@ jobs:
             l01-review/*.png
             l01-review/*.json
           if-no-files-found: error
+          retention-days: 30
+
+  landscape-l02-gap:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[landscape-l02-gap]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness
+        run: |
+          mkdir -p l02-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 4b198241efe259a40165c6604356fe7d3eded827 > l02-review/harness.json
+          python3 -c 'import json; r=json.load(open("l02-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - name: Existing Blender — two missing surface families only
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_landscape_l02_gap.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_landscape_l02_gap.py" -- l02-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-l02-gap-review
+          path: |
+            l02-review/*.png
+            l02-review/*.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-l02-gap-editable
+          path: l02-review/*.blend
+          if-no-files-found: warn
           retention-days: 30
