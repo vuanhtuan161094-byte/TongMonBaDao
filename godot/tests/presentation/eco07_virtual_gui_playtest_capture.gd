@@ -106,6 +106,12 @@ func _run() -> void:
         print("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS")
         quit(0)
         return
+    if OS.get_environment("TMB_GOLDEN_SECT_CAPTURE")=="1":
+        if not await _capture_golden_sect_art(out):
+            return
+        screen.set("runtime_ready",false)
+        call_deferred("_dispose_forge_capture",0)
+        return
     if OS.get_environment("TMB_UI_FOUNDATION") == "1":
         if not await _capture_ui_foundation(out):
             return
@@ -2660,6 +2666,43 @@ func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expect
 
 # Scoped native review: existing actual buttons, physical mouse input, no
 # production transaction or earned Save. Other ECO07 modes are unchanged.
+func _capture_golden_sect_art(out: String) -> bool:
+    var world := screen.get("iso_world") as SectIsometricWorldV1
+    if world==null or not world.imperial_native_active or not world.imperial_space.living_source_ready:
+        return _fail("GOLDEN_SECT: exact native/living source required; no fallback")
+    var deadline := Time.get_ticks_msec()+30000
+    while not world.imperial_native_draw_logged and Time.get_ticks_msec()<deadline:
+        await process_frame
+    if not world.imperial_native_draw_logged:
+        return _fail("GOLDEN_SECT: real native draw not observed")
+    if not await _capture(out.path_join("00_native_overview_before.png")):
+        return false
+    screen.call("_art05_focus_masterplan_district","hall",true)
+    for _i in range(24):
+        await process_frame
+    if not await _capture(out.path_join("01_native_hall_before.png")):
+        return false
+    if not world.enable_golden_sect_floor_candidate():
+        return _fail("GOLDEN_SECT: exact FL02 overlay absent or source registration mismatch")
+    for _i in range(8):
+        await process_frame
+    if not await _capture(out.path_join("02_native_hall_after.png")):
+        return false
+    if world.golden_sect_floor_draw_count<1:
+        return _fail("GOLDEN_SECT: floor not visible; do not claim visual acceptance")
+    for district: String in ["forge","cultivation","residence","gate"]:
+        screen.call("_art05_focus_masterplan_district",district,true)
+        for _i in range(24):
+            await process_frame
+        if not await _capture(out.path_join("03_native_"+district+".png")):
+            return false
+    var proof := FileAccess.open(out.path_join("golden_sect_receipt.json"),FileAccess.WRITE)
+    if proof==null:
+        return _fail("GOLDEN_SECT: missing receipt")
+    proof.store_string(JSON.stringify({"native_active":world.imperial_native_active,"floor_draws":world.golden_sect_floor_draw_count,"native_manifest":FileAccess.get_sha256("res://art/map01/imperial_native/manifest.json"),"living_manifest":FileAccess.get_sha256("res://art/map01/imperial_native/living/complete_manifest.json"),"floor":FileAccess.get_sha256(world.GOLDEN_SECT_FLOOR_PATH),"runtime_candidate_only":true}))
+    proof.close()
+    return true
+
 func _capture_ui_foundation(out: String) -> bool:
     # Real rendered native scene is mandatory, not merely imported artwork.
     var world := screen.get("iso_world") as SectIsometricWorldV1

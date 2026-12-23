@@ -1079,6 +1079,52 @@ func update_imperial_living_bindings(state: SimulationState, jobs: Dictionary) -
 # One native ground draw consumer on the production renderer, not a scene
 # or a second map. Call only as part of the eventual native activation pass.
 # Keep the current V4 draw intact until its replacement is physically bound.
+# Golden production sect R1 — presentation candidate only. No new land,
+# building, navigation, simulation, source-manifest or Save authority.
+const GOLDEN_SECT_FLOOR_PATH := "res://art/map01/golden_sect/FL02_plaza_overlay.png"
+const GOLDEN_SECT_FLOOR_SHA := "995bfc420a30ab62f236d488f63953cc135a026fc81ec5b83882643fb7f6bee5"
+var golden_sect_floor_enabled := false
+var golden_sect_floor_draw_count := 0
+var golden_sect_floor_texture: Texture2D
+var golden_sect_floor_quad := PackedVector2Array()
+
+func enable_golden_sect_floor_candidate() -> bool:
+    if pve_landscape or not imperial_native_active or not imperial_space.ready or not imperial_space.living_source_ready:
+        return false
+    # Opt-in only; raw source must be the exact owner-approved derivative.
+    if not FileAccess.file_exists(GOLDEN_SECT_FLOOR_PATH) or FileAccess.get_sha256(GOLDEN_SECT_FLOOR_PATH)!=GOLDEN_SECT_FLOOR_SHA:
+        return false
+    var source_ok := false
+    for row: Dictionary in imperial_space.roads:
+        if str(row.get("id",""))=="hall_plaza" and row.get("rect",[])==[88,34,36,10]:
+            source_ok=true
+            break
+    if not source_ok:
+        return false
+    var im := Image.load_from_file(GOLDEN_SECT_FLOOR_PATH)
+    if im==null or im.is_empty() or im.get_size()!=Vector2i(1024,1024):
+        return false
+    golden_sect_floor_texture=ImageTexture.create_from_image(im)
+    # Existing CI282 medallion bounds x103..109/y36..42 at z1.535;
+    # eight-cell art quad remains inside the existing hall plaza.
+    golden_sect_floor_quad.clear()
+    for point: Vector2 in [Vector2(102,35),Vector2(110,35),Vector2(110,43),Vector2(102,43)]:
+        golden_sect_floor_quad.append(imperial_space.project_native(point,1.535))
+    golden_sect_floor_enabled=true
+    queue_redraw()
+    return true
+
+func _draw_golden_sect_floor(view: Rect2) -> void:
+    if not golden_sect_floor_enabled or golden_sect_floor_texture==null or golden_sect_floor_quad.size()!=4:
+        return
+    var box := Rect2(golden_sect_floor_quad[0],Vector2.ZERO)
+    for point: Vector2 in golden_sect_floor_quad:
+        box=box.expand(point)
+    if not box.intersects(view):
+        return
+    draw_polygon(golden_sect_floor_quad,PackedColorArray([Color.WHITE]),PackedVector2Array([Vector2(0,0),Vector2(1,0),Vector2(1,1),Vector2(0,1)]),golden_sect_floor_texture)
+    golden_sect_floor_draw_count+=1
+
 func draw_imperial_native_ground(view: Rect2) -> bool:
     if pve_landscape or not imperial_space.ready or not imperial_space.residence_extension_ready or not master_art.ready:
         return false
@@ -5013,6 +5059,7 @@ func _draw_native_view() -> void:
     draw_rect(view,Color("233b31"))
     if not draw_imperial_native_ground(view):
         return
+    _draw_golden_sect_floor(view)
     if imperial_annex_road!=null and imperial_annex_road.get_surface_count()>0:
         draw_mesh(imperial_annex_road,master_art.material_texture("paving"))
     var visible_art := 0
