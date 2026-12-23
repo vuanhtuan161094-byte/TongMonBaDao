@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]') && !contains(github.event.head_commit.message, '[landscape-l01-recover]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -1135,17 +1135,14 @@ jobs:
           mkdir -p l01-review
           python3 -m py_compile "$D/pve_pxt06_landscape_l01.py"
           blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_landscape_l01.py" -- l01-source l01-review "$GROUP"
-      - name: Lightweight batch evidence
-        if: always()
-        run: |
-          mkdir -p l01-images
-          if [ -d l01-review ]; then find l01-review -maxdepth 1 -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} l01-images/ \; fi
-          if [ -f l01-source/harness.json ]; then cp l01-source/harness.json l01-images/; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: landscape-l01-${{ matrix.group }}-review
-          path: l01-images/
+          path: |
+            l01-review/*.png
+            l01-review/*.json
+            l01-source/harness.json
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
@@ -1154,4 +1151,59 @@ jobs:
           name: landscape-l01-${{ matrix.group }}-editable
           path: l01-review/*.blend
           if-no-files-found: warn
+          retention-days: 30
+
+  landscape-l01-review-recovery:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[landscape-l01-recover]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: M
+            artifact: 17616873396
+            digest: 53ed9850f7c7adad3484e532da4e0cfff75791cc895fa567e1d4383c01095a0f
+          - group: W
+            artifact: 17618053158
+            digest: 2b1296d1279d2f957237c565835c083e009ac5720132d193453ff74e2fcda904
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recover exact successful editable master only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+          ARTIFACT: ${{ matrix.artifact }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p l01-master l01-review l01-gv
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > "$RUNNER_TEMP/l01-master.zip"
+          echo "$DIGEST  $RUNNER_TEMP/l01-master.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/l01-master.zip" -d l01-master
+          if [ "$GROUP" = M ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17536236672/zip" > "$RUNNER_TEMP/l01-gv.zip"
+            echo "ed104431cee13581bb08c06a2b693941474294c5a6f940b2b74faa85fd13c074  $RUNNER_TEMP/l01-gv.zip" | sha256sum -c -
+            unzip -q "$RUNNER_TEMP/l01-gv.zip" GV04.png review_receipt.json -d l01-gv
+          fi
+      - name: Recover missing review images without rebuilding or saving source
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          blender --version
+          D=tools/art/original_world_factory
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_landscape_l01_recover.py" -- "l01-master/L01_${GROUP}_shared.blend" l01-review l01-gv "$GROUP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-l01-${{ matrix.group }}-recovered-review
+          path: |
+            l01-review/*.png
+            l01-review/*.json
+          if-no-files-found: error
           retention-days: 30
