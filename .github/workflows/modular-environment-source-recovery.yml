@@ -1,0 +1,173 @@
+name: Modular environment source recovery (offline)
+on:
+  push:
+    paths:
+      - '.github/workflows/modular-environment-source-recovery.yml'
+      - 'tools/art/original_world_factory/recover_environment_components.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-only:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[environment-source-recovery]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recover exact existing source archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/env-sources"
+          OUT="$RUNNER_TEMP/env-recovery"
+          mkdir -p "$ROOT" "$OUT"
+          fetch() {
+            local id="$1" tag="$2"
+            mkdir -p "$ROOT/$tag"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$ROOT/$tag.zip"; then
+              unzip -tq "$ROOT/$tag.zip"
+              unzip -q "$ROOT/$tag.zip" -d "$ROOT/$tag"
+              sha256sum "$ROOT/$tag.zip" >> "$OUT/archive-sha256.txt"
+              rm "$ROOT/$tag.zip"
+              printf '%s\t%s\tRECOVERED\n' "$id" "$tag" >> "$OUT/archive-register.tsv"
+            else
+              rm -f "$ROOT/$tag.zip"
+              printf '%s\t%s\tHOLD\n' "$id" "$tag" >> "$OUT/archive-register.tsv"
+            fi
+          }
+          fetch 17320812087 GOLDEN_A
+          fetch 17320559465 GOLDEN_B
+          fetch 17321161790 GOLDEN_C
+          fetch 17521219218 JX3D_SECT
+          fetch 17522785782 JX3D_PVE
+          fetch 17532155908 EM_GLB
+          fetch 17532586324 EM_BLEND
+          fetch 17529181935 AM_EDITABLE
+          fetch 17535573678 GV_EDITABLE
+          python3 - "$ROOT" "$OUT" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          root,out=map(Path,sys.argv[1:])
+          pins=dict(line.split() for line in '''
+          GOLDEN_A.blend 2ac01919731c49c7de63976b3f1326a82db0ec65835a6aab99ba33c33ca17fa3
+          GOLDEN_B.blend ef2925d05bd0c3b23164714c098b3058744ea5ec9a246e3f9301082c0cc22d1d
+          GOLDEN_C.blend ecde67eb077d0d29ddba8e8724e937bb645bd90be4b3f09009a54ef230a906d6
+          GOLDEN_R12.blend e63fe33a219ab6fcb5909299c03de47d9a12de128524a51b21d6ae92f49631dd
+          AM01.blend a27d8935ef9acfaf71a02782a67831cf7a7ccb15bbe31582a0bc6c4f5324145e
+          AM02.blend 7f5265c4173cc7493863adc9cbc4fe53657c2cb46b256e0f1428ca5413d6bc35
+          AM03.blend 7d6ec79c6206a1d651c4fff9197fa85caba7636e9e75a5f383f5f15eedf44610
+          AM01.glb 69e5d1c1effbc3324a7256dcb7ead74274fc100ff2eb6c1ec95c0955e95afd14
+          AM02.glb f50b387ec10ad47e8a5c13002c15685f08a1bef5ff9cfbae63094ebf09d750aa
+          AM03.glb cd425ebc429e4e981216954154369e839a32154b4b4d78a8e3f33221c57de747
+          mint_hall.glb e19a2b076d07e9db9d909c23f745a1890f2c7c9fee6e54aab8a38f488d865448
+          EM01.glb 5d5f0afe4f18361021ddd22be14dfd119fc1b964df35cc64d6bcbb977f12360b
+          EM02.glb e08bdb7240e8da784928a8ff99b8f7ea0c9f8ef17cfb463d8d4281929d5f5d83
+          EM03.glb 79e4470d436add7a9a7544fbc6011cc78b5efbaace8b0b83edfe0a581a345174
+          EM04.glb ad8e4c20e797ed804023e55331b8ab83371c28ce44820381448ab72f10b9e5a4
+          EM05.glb e4f28d0e4df314cf2b50222e3d72153ed5a7c6fe498da99c9aee6b6ad981ff3a
+          EM06.glb 71c6a9338df9428424dc014c90fca80f53bd626ae253a812f8094ac2da1a7905
+          EM07.glb 6d6927fd16b6c6ddbb3d5ec391ed5889da12c5c596cd73d52de2030c7396e59d
+          EM08.glb 49ab20bd06263e20efd94802253d2d7fe1514999a457d481ff3c90211bf6ab70
+          EM09.glb 0552890c8306fbb71ca8c281100ec2df003001da2ec7876f5e8eb85c384733a4
+          EM10.glb cc1a783aa1db2fdc127bebde57fc4f906f81fdf97d58fc4c68f9c9a2f638f7da
+          EM11.glb 4349c70a9821effef9a8accb641720587b23b799921a1e6c35aff1b4117471fa
+          EM12.glb 6373df6f3d23d8c8c1b433f36bd38fea3fccbced2799b08a5c42a4bcca1b4e68
+          EM01.blend 96f1d9234bc55d029e179ba533ac7e3bc8088753cb00787063c5767cb61d1ddd
+          EM02.blend cbc10a0529fb5ad56f91087f542c8fd6503b5529a8cbade62227bcd5db0f22bc
+          EM03.blend 3dab23b225e9c0b04a7c28ab7b502ba97eebcfa36317afc5f04721f5f9930ac7
+          EM04.blend ae953671600e605db3722fa1f59843e5f62ed0cc6a4d6d6a2cf3174d6a2f1a80
+          EM05.blend a7a1eb09923132b71fe3bdba9b63f545f2d275abe7bfcb385022eea5342265f6
+          EM06.blend 15ccee7b1c00eee9e5c0995091e58ecec5f7aa51f82434dafd686e08a0cfb4cc
+          EM07.blend 58a8a76ae2e8b6b787eee06a01a8d5f9028e2c3b563717086ac468bbb7355063
+          EM08.blend 2c63129c623bb832e441576a9d9d57013bdf6fdadefab95430d0458b098eaa96
+          EM09.blend a8ebefcd34b1091bc3afa96d6df5a6c09dc3ef737400bc65945a9e5fee5f7329
+          EM10.blend 1ab1ebef8acac18f624cce8dad70c0d4834e99890f7f46c7148b9aa199f5c63b
+          EM11.blend d4df921f2af880f507c1f36bb3e0fb8c7ab23701b76f2b84d05e0733a7c64c94
+          EM12.blend c46a8be9dc044c57f021469cf039c5ce458c13b3eb9e0b49456323869771e46f
+          GV01.blend 2e122c21c89a5296a3f9a30def70693ee20bd1fe8e7bd6c10d15aafaf00a5c96
+          GV02.blend 32093aabcbbee682e7c2ba7ca388d8515253f0260c175b8cf94343b4c0b46581
+          GV03.blend e8f6a15622e0c9100b72212a0ae174984a466c60af3ade3f84854fd3b679a9e0
+          GV04.blend 4bfa7b7d73588196449bbb8bd39f2e5973076d147a67257b801030846dcbfccc
+          GV05.blend 101da6207c5861f836a72c57771e2e2ca1687f3e1917414e6382b34025533bbf
+          '''.strip().splitlines())
+          rows=[]
+          for p in sorted(root.rglob('*')):
+              if p.suffix.lower() not in ('.glb','.blend'):continue
+              h=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+              expected=pins.get(p.name)
+              if not expected:
+                  for receipt in p.parent.rglob('receipt.json'):
+                      v=json.loads(receipt.read_text()).get('files',{}).get(p.name)
+                      if isinstance(v,str) and len(v)==64:expected=v;break
+              verified=(h==expected)
+              group=p.relative_to(root).parts[0]
+              selected=verified and (p.suffix=='.glb' or group not in ('EM_BLEND','AM_EDITABLE'))
+              rows.append({'path':str(p.relative_to(root)),'group':group,'source_sha256':h,'expected_sha256':expected,'verified':verified,'extract':selected,'bytes':p.stat().st_size,'id':group+'_'+p.stem})
+          (out/'source-inventory.json').write_text(json.dumps(rows,indent=2))
+          with (out/'extraction-plan.tsv').open('w') as f:
+              for r in rows:
+                  if r['extract']:f.write(r['path']+'\t'+r['id']+'\n')
+          assert any(r['extract'] for r in rows),'No verified sources'
+          print('VERIFIED SOURCE FILES',sum(r['verified'] for r in rows),'EXTRACTION INPUTS',sum(r['extract'] for r in rows),flush=True)
+          PY
+      - name: Recover Imperial exact runtime source in isolated directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/env-recovery"
+          IMP="$RUNNER_TEMP/imperial-exact-source"
+          mkdir -p "$IMP"
+          python3 tools/art/original_world_factory/restore_imperial_repo_runtime.py --out "$IMP" | tee "$OUT/imperial-recovery.log"
+          (cd "$IMP" && zip -q -r "$OUT/Imperial_runtime_exact.zip" godot/art/map01)
+          echo "CI267/CI272 original Blender unavailable; exact native sprites, geometry and manifest preserved separately; no fake mesh reconstruction" > "$OUT/Imperial_3D_HOLD.txt"
+      - name: Install existing verified Blender toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          RELEASE=https://download.blender.org/release/Blender5.0
+          ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+          DIR="$RUNNER_TEMP/tmb-recovery-blender"
+          mkdir -p "$DIR"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
+          curl --fail --show-error --silent --location --retry 3 "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
+          (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+          tar -xf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
+          "$DIR/blender" --version | grep -Fx "Blender 5.0.1"
+      - name: Extract independent mesh and material libraries without rendering
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/env-sources"
+          OUT="$RUNNER_TEMP/env-recovery"
+          B="$RUNNER_TEMP/tmb-recovery-blender/blender"
+          SCRIPT=tools/art/original_world_factory/recover_environment_components.py
+          python3 -m py_compile "$SCRIPT"
+          mkdir -p "$OUT/libraries" "$OUT/logs"
+          while IFS=$'\t' read -r rel id; do
+            if "$B" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$ROOT/$rel" "$OUT/libraries" "$id" > "$OUT/logs/$id.log" 2>&1; then
+              printf '%s\tEXTRACTED\n' "$id" | tee -a "$OUT/extraction-status.tsv"
+            else
+              printf '%s\tHOLD\n' "$id" | tee -a "$OUT/extraction-status.tsv"
+            fi
+          done < "$OUT/extraction-plan.tsv"
+          python3 - "$OUT" <<'PY'
+          import json,sys
+          from pathlib import Path
+          out=Path(sys.argv[1])
+          receipts=[json.loads(p.read_text()) for p in (out/'libraries').glob('*.json')]
+          result={'source_libraries':len(receipts),'asset_collections':sum(len(r['assets']) for r in receipts),'material_entries':sum(len(r['materials']) for r in receipts),'dependency_holds':sum(len(r['holds']) for r in receipts),'missing_texture_entries':sum(len(r['unpacked_missing_images']) for r in receipts),'status':'SOURCE_ONLY_NOT_MAP_NOT_VISUAL_LOCK','libraries':[{k:r[k] for k in ('source_id','source_sha256','library_sha256','library_bytes','status')} for r in receipts]}
+          (out/'recovery-summary.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          assert receipts,'No component library exported'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: environment-source-recovery-${{ github.sha }}
+          path: ${{ runner.temp }}/env-recovery/
+          if-no-files-found: error
+          retention-days: 30
