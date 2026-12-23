@@ -937,3 +937,48 @@ jobs:
           path: cf01-output/
           retention-days: 3
           if-no-files-found: warn
+
+  cf02-body-master-candidate:
+    if: ${{ contains(github.event.head_commit.message, 'cf02 body master candidate') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Recover exact FBR01 artist base and Fuxi reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p cf02-output "$RUNNER_TEMP/cf02"
+          cd "$RUNNER_TEMP/cf02"
+          curl -fsSL --retry 2 --max-time 180 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/17375653640/zip" -o base.zip
+          echo '589d26859b4915ad9326cd8b426a0a25eef28696eca2c89fdd676f07983f0678  base.zip' | sha256sum -c -
+          unzip -p base.zip realistic/realistic_source.blend > body.blend
+          echo '43b1426b76268ee33e0c52cde4d32015bfa509bebc6eb6713e9f4a239d4824ca  body.blend' | sha256sum -c -
+          curl -fsSL --retry 2 --max-time 60 https://raw.githubusercontent.com/FuxiCV/MeInGame/a699098ab9984474e02e1c22286cae42c4c072bd/data/mesh/230/nsh_std.obj -o nsh_std.obj
+          test "$(git hash-object nsh_std.obj)" = d4e76a80e0e2ad90099bf5509edd9d3b33c7436c
+      - name: Reuse Blender CPU renderer
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cf02"
+          B=https://download.blender.org/release/Blender4.5
+          curl -fsSL --retry 2 --max-time 120 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fsSL --retry 2 --max-time 240 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/cf02/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
+      - name: Sculpt preserved artist body and render four real angles
+        run: blender -b -t 4 --python-exit-code 1 --python tools/game-production/character-studio/bpcf01_cf02_body.py -- "$RUNNER_TEMP/cf02/body.blend" "$RUNNER_TEMP/cf02/nsh_std.obj" cf02-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cf02-body-candidate-${{ github.sha }}
+          path: cf02-output/
+          retention-days: 14
+          if-no-files-found: warn
