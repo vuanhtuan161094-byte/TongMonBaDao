@@ -62,3 +62,6 @@ CI51113144057 / b6106884: AC01/04 R2 reviewed against R1; AC02/03 unchanged PNG 
 
 ## Natural environment craft, isolated specimens only
 Read `tools/art/original_world_factory/NATURAL_ENVIRONMENT_FACTORY.md`. Owner prioritizes snow, cave, water and environmental systems, not maps. [natural-environment-factory] uses exact retained EM01/02/03 and PXT06 CC0 photo masters; five bounded material/geometry studies and six real Blender views, one shared library. Static studies only; dynamic weather/water require later explicit temporal evidence. Preserve all AC/GV/Imperial/Realm30 locks, no map/runtime/new Studio or duplicated source render.
+
+### NE R1 targeted correction
+CI51216512303 six images reviewed. Retain NE01 snow-cap study, only NE02–05 need correction. Use same opt-in job [natural-environment-factory] [natural-environment-refine] to recover exact NE_shared.blend and review. Scene-local REVIEW_GROUND lookup, cave closure, wet/water materials and waterfall clearance. No rerender NE01, no map, no runtime, no prior LOCK changes. See NATURAL_ENVIRONMENT_FACTORY.md.

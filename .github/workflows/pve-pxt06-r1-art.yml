@@ -995,6 +995,7 @@ jobs:
           node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 813185907a0f4a43a1662c5614321865368699d1 > ne-review/harness.json
           python3 -c 'import json; r=json.load(open("ne-review/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
       - name: Recover exact EM and packed PBR masters
+        if: ${{ !contains(github.event.head_commit.message, '[natural-environment-refine]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -1008,6 +1009,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/pbr.zip" pxt06-source/terrain.blend pxt06-assets/provenance.json -d ne-pbr
           rm "$RUNNER_TEMP/"{em,pbr}.zip
       - name: Existing Blender — isolated natural environment specimens
+        if: ${{ !contains(github.event.head_commit.message, '[natural-environment-refine]') }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -1016,6 +1018,27 @@ jobs:
           D=tools/art/original_world_factory
           python3 -m py_compile "$D/pve_pxt06_natural_environment.py"
           blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_natural_environment.py" -- ne-pbr ne-em ne-review
+      - name: Recover exact NE R1 library and review
+        if: ${{ contains(github.event.head_commit.message, '[natural-environment-refine]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17612849187/zip" > "$RUNNER_TEMP/ne-r1.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17614371529/zip" > "$RUNNER_TEMP/ne-r1-images.zip"
+          echo "e6eca0ac65511ac3578eaabf904ceca9d2101d587c94dad4a2507ffb435f57ab  $RUNNER_TEMP/ne-r1.zip" | sha256sum -c -
+          echo "3e6f70ed90e40a63b90ae3d08f2d0c66d318fe9cfda8e660b11e08d5b6f676fa  $RUNNER_TEMP/ne-r1-images.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/ne-r1.zip" -d ne-r1
+          unzip -q "$RUNNER_TEMP/ne-r1-images.zip" -d ne-r1-images
+      - name: Existing Blender — targeted NE02 to NE05 fixes
+        if: ${{ contains(github.event.head_commit.message, '[natural-environment-refine]') }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          D=tools/art/original_world_factory
+          python3 -m py_compile "$D/pve_pxt06_natural_environment_refine.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_natural_environment_refine.py" -- ne-r1/NE_shared.blend ne-r1-images ne-review
       - name: Lightweight beauty evidence
         if: always()
         run: |
