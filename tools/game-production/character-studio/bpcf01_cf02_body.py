@@ -72,6 +72,23 @@ for i,v in enumerate(base):
  delta[i]=d*w*.75;mask[i]=w
 for k in range(5):
  delta=[(.65*delta[i]+.35*sum(delta[j] for j in adj[i])/len(adj[i])) if mask[i]>.01 and adj[i] else 0. for i in range(len(base))]
+# Edge-wise reference displacement limiter: preserve delicate original face topology.
+edges=[tuple(e.vertices) for e in src.data.edges]
+for iteration in range(24):
+ for i,j in edges:
+  L=(base[i]-base[j]).length
+  if L<1e-8:continue
+  lim=.19*L;d=delta[i]-delta[j]
+  if abs(d)<=lim:continue
+  extra=d-math.copysign(lim,d)
+  if mask[i]>.01 and mask[j]>.01:delta[i]-=extra*.5;delta[j]+=extra*.5
+  elif mask[i]>.01:delta[i]-=extra
+  elif mask[j]>.01:delta[j]+=extra
+factor=1.
+for i,j in edges:
+ L=(base[i]-base[j]).length;d=abs(delta[i]-delta[j])
+ if L>1e-8 and d>.19*L:factor=min(factor,.19*L/d)
+delta=[d*factor for d in delta]
 final=[p+Vector((0,delta[i],0)) for i,p in enumerate(propv)]
 # Preserve artist UV, original vertex order and face topology exactly.
 mesh=src.data.copy();mesh.name="CF02 preserved artist topology"
@@ -112,11 +129,26 @@ def mat(name,col,rough):
 skin=mat("Neutral warm sculpt",(.48,.32,.255),.58);bs=skin.node_tree.nodes.get("Principled BSDF");bs.inputs["Subsurface Weight"].default_value=.07
 suit=mat("Opaque slate fitting suit (review only)",(.063,.092,.12),.72)
 eyemat=mat("Neutral eye reference",(.25,.24,.22),.34)
-preview.materials.clear();preview.materials.append(suit);preview.materials.append(skin)
-for f in preview.polygons:
- c=sum((base[i] for i in f.vertices),Vector())/len(f.vertices)
- f.material_index=1 if c.z>h*.862 or (abs(c.x)>.225*h and c.z>.42*h) else 0
- f.use_smooth=True
+# Continuous world-space fitting-review mask; no jagged polygon boundaries.
+nt=suit.node_tree;nodes=nt.nodes;links=nt.links;pbs=nodes.get("Principled BSDF")
+geo=nodes.new("ShaderNodeNewGeometry");xyz=nodes.new("ShaderNodeSeparateXYZ");links.new(geo.outputs["Position"],xyz.inputs[0])
+def op(operation,a,b=None):
+ n=nodes.new("ShaderNodeMath");n.operation=operation
+ for i,v in enumerate((a,b)):
+  if v is None:continue
+  if isinstance(v,(int,float)):n.inputs[i].default_value=v
+  else:links.new(v,n.inputs[i])
+ return n.outputs[0]
+X=op("ABSOLUTE",xyz.outputs["X"]);Z=xyz.outputs["Z"]
+neck=op("GREATER_THAN",Z,h*.862+leg_add)
+wrist=op("GREATER_THAN",op("ADD",X,op("MULTIPLY",op("SUBTRACT",.90,Z),.45)),.35)
+wrist=op("MULTIPLY",wrist,op("GREATER_THAN",X,.26))
+wrist=op("MULTIPLY",wrist,op("GREATER_THAN",Z,.65))
+skinmask=op("MAXIMUM",neck,wrist)
+mix=nodes.new("ShaderNodeMixRGB");mix.blend_type="MIX";links.new(skinmask,mix.inputs[0]);mix.inputs[1].default_value=(.063,.092,.12,1);mix.inputs[2].default_value=(.48,.32,.255,1)
+links.new(mix.outputs[0],pbs.inputs["Base Color"])
+preview.materials.clear();preview.materials.append(suit)
+for f in preview.polygons:f.material_index=0;f.use_smooth=True
 sub=tmp.modifiers.new("Review surface smoothing","SUBSURF");sub.levels=1;sub.render_levels=2
 for name,em,coords in eye_data:
  for v,p in zip(em.vertices,coords):v.co=prop(p)
@@ -128,8 +160,9 @@ ratios=[]
 for e in mesh.edges:
  i,j=e.vertices;old=(base[i]-base[j]).length;new=(final[i]-final[j]).length
  if old>1e-7:ratios.append(new/old)
-r={"status":"BODY_CANDIDATE_REVIEW_ONLY","source_body_sha256":sha(body),"reference_sha256":sha(ref),"original_vertices":len(base),"original_polygons":len(mesh.polygons),"uv_layers":len(mesh.uv_layers),"head_neck":"continuous original mesh; no cuts or grafts","height_before":h,"height_after":max(v.z for v in final)-min(v.z for v in final),"leg_length_increment":leg_add,"waist_local_x_scale":.945,"face_reference_scale":scale,"face_changed_vertices":sum(abs(d)>1e-6 for d in delta),"face_max_depth_delta":max(map(abs,delta)),"edge_ratio_min":min(ratios),"edge_ratio_max":max(ratios),"review_layer":"opaque material mask and smoothed review geometry, not actual separate clothing","limitations":["No hair or finished face/eye texture","No rig or motion","No artistic approval","Reference geometry used for study only"],"renders":[]}
+r={"status":"BODY_CANDIDATE_REVIEW_ONLY","source_body_sha256":sha(body),"reference_sha256":sha(ref),"original_vertices":len(base),"original_polygons":len(mesh.polygons),"uv_layers":len(mesh.uv_layers),"head_neck":"continuous original mesh; no cuts or grafts","height_before":h,"height_after":max(v.z for v in final)-min(v.z for v in final),"leg_length_increment":leg_add,"waist_local_x_scale":.945,"face_reference_scale":scale,"face_changed_vertices":sum(abs(d)>1e-6 for d in delta),"face_max_depth_delta":max(map(abs,delta)),"edge_ratio_min":min(ratios),"edge_ratio_max":max(ratios),"review_layer":"continuous opaque fitting mask and smoothed review geometry; not actual separate clothing","limitations":["No hair or finished face/eye texture","No rig or motion","No artistic approval","Reference geometry used for study only"],"renders":[]}
 assert len(mesh.vertices)==10582 and len(mesh.polygons)==10590 and len(mesh.uv_layers)>0
+assert min(ratios)>.72 and max(ratios)<1.35, (min(ratios),max(ratios))
 def save():(out/"receipt.json").write_text(json.dumps(r,indent=2))
 save()
 # Actual Blender studio renders from one fixed model.
@@ -143,7 +176,7 @@ for name,p,power,size in [("Key",(-2,-3,3),430,2),("Fill",(2,-2,1.5),200,2.1),("
  ld=bpy.data.lights.new(name,"AREA");ld.energy=power;ld.shape="DISK";ld.size=size
  o=bpy.data.objects.new(name,ld);sc.collection.objects.link(o);o.location=center+Vector(p);aim(o,center)
 floor=mat("Studio floor",(.095,.12,.15),.8)
-bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.008));bpy.context.object.data.materials.append(floor)
+ # No finite-floor horizon in neutral full-body review
 cd=bpy.data.cameras.new("Review camera");cam=bpy.data.objects.new("Review camera",cd);sc.collection.objects.link(cam);sc.camera=cam;cd.type="ORTHO";cd.ortho_scale=H*1.14;cd.clip_end=100
 for name,ang in [("CF02_front",0),("CF02_side",90),("CF02_back",180),("CF02_three_quarter",35)]:
  a=math.radians(ang);cam.location=center+Vector((math.sin(a)*5,-math.cos(a)*5,.025));aim(cam,center)
