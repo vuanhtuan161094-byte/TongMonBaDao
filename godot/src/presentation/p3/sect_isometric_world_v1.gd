@@ -1090,19 +1090,39 @@ var golden_sect_floor_quad := PackedVector2Array()
 
 func enable_golden_sect_floor_candidate() -> bool:
     if pve_landscape or not imperial_native_active or not imperial_space.ready or not imperial_space.living_source_ready:
+        print("GOLDEN_SECT_FLOOR_REJECT native_or_living_not_ready")
         return false
     # Opt-in only; raw source must be the exact owner-approved derivative.
-    if not FileAccess.file_exists(GOLDEN_SECT_FLOOR_PATH) or FileAccess.get_sha256(GOLDEN_SECT_FLOOR_PATH)!=GOLDEN_SECT_FLOOR_SHA:
+    if not FileAccess.file_exists(GOLDEN_SECT_FLOOR_PATH):
+        print("GOLDEN_SECT_FLOOR_REJECT exact_overlay_missing")
         return false
+    if FileAccess.get_sha256(GOLDEN_SECT_FLOOR_PATH)!=GOLDEN_SECT_FLOOR_SHA:
+        print("GOLDEN_SECT_FLOOR_REJECT overlay_digest_mismatch")
+        return false
+    # JSON.parse_string decodes numbers as floats. Compare the four numeric
+    # coordinates explicitly, without changing source geometry or accepting
+    # strings, rounded values, or a different plaza.
     var source_ok := false
     for row: Dictionary in imperial_space.roads:
-        if str(row.get("id",""))=="hall_plaza" and row.get("rect",[])==[88,34,36,10]:
-            source_ok=true
+        if str(row.get("id",""))!="hall_plaza":
+            continue
+        var raw: Variant = row.get("rect",[])
+        if not raw is Array or raw.size()!=4:
             break
+        var numeric := true
+        for value: Variant in raw:
+            if typeof(value)!=TYPE_INT and typeof(value)!=TYPE_FLOAT:
+                numeric=false
+                break
+        if numeric:
+            source_ok=float(raw[0])==88.0 and float(raw[1])==34.0 and float(raw[2])==36.0 and float(raw[3])==10.0
+        break
     if not source_ok:
+        print("GOLDEN_SECT_FLOOR_REJECT hall_plaza_registration")
         return false
     var im := Image.load_from_file(GOLDEN_SECT_FLOOR_PATH)
     if im==null or im.is_empty() or im.get_size()!=Vector2i(1024,1024):
+        print("GOLDEN_SECT_FLOOR_REJECT invalid_overlay_image")
         return false
     golden_sect_floor_texture=ImageTexture.create_from_image(im)
     # Existing CI282 medallion bounds x103..109/y36..42 at z1.535;
