@@ -1,0 +1,29 @@
+[
+  {
+    "name": "wild-boar",
+    "page": "https://grab3d.com/models/animals/wild-boar/",
+    "url": "https://grab3d.com/dl/wild-boar-rigged/wild-boar-rigged.glb",
+    "expect_skin": true,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "crested-porcupine",
+    "page": "https://grab3d.com/models/animals/crested-porcupine/",
+    "url": "https://grab3d.com/dl/crested-porcupine-rigged/crested-porcupine-rigged.glb",
+    "expect_skin": true,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "red-deer-stag",
+    "page": "https://grab3d.com/models/animals/red-deer-stag/",
+    "url": "https://grab3d.com/dl/red-deer-stag-rigged/red-deer-stag-rigged.glb",
+    "expect_skin": true,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]
