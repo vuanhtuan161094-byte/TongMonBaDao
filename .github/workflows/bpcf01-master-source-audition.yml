@@ -1171,3 +1171,30 @@ jobs:
           path: wpf02-output/
           retention-days: 14
           if-no-files-found: warn
+
+  wpf03-private-input-toolchain:
+    if: ${{ contains(github.event.head_commit.message, 'wpf03 private input toolchain') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Restore verified official Blender for private local cloud authoring
+        run: |
+          set -euo pipefail
+          B=https://download.blender.org/release/Blender4.5
+          mkdir -p "$RUNNER_TEMP/wpf03"
+          cd "$RUNNER_TEMP/wpf03"
+          curl -fsSL --retry 2 --max-time 120 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fsSL --retry 2 --max-time 240 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
+          # Transfer compressed official archive; no private source bytes or credentials on this runner.
+          split -b 90M -d -a 2 blender-4.5.3-linux-x64.tar.xz blender.part.
+          sha256sum blender.part.* > PARTS.sha256
+          rm blender-4.5.3-linux-x64.tar.xz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wpf03-verified-blender-toolchain
+          path: ${{ runner.temp }}/wpf03/
+          compression-level: 0
+          retention-days: 7
