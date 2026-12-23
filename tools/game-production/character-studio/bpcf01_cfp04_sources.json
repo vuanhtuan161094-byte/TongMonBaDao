@@ -1,0 +1,74 @@
+[
+  {
+    "name": "arctic-wolf",
+    "page": "https://grab3d.com/models/animals/arctic-wolf/",
+    "url": "https://grab3d.com/dl/arctic-wolf-rigged/arctic-wolf-rigged.glb",
+    "expect_skin": true,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "grizzly-bear",
+    "page": "https://grab3d.com/models/animals/grizzly-bear/",
+    "url": "https://grab3d.com/dl/grizzly-bear-rigged/grizzly-bear-rigged.glb",
+    "expect_skin": true,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "snow-leopard",
+    "page": "https://grab3d.com/models/animals/snow-leopard/",
+    "url": "https://grab3d.com/dl/snow-leopard-rigged/snow-leopard-rigged.glb",
+    "expect_skin": true,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "spirit-stag",
+    "page": "https://grab3d.com/models/creatures/spirit-stag/",
+    "url": "https://grab3d.com/dl/spirit-stag/spirit-stag.glb",
+    "expect_skin": false,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "kitsune-fox",
+    "page": "https://grab3d.com/models/creatures/kitsune-fox/",
+    "url": "https://grab3d.com/dl/kitsune-fox/kitsune-fox.glb",
+    "expect_skin": false,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "hydra",
+    "page": "https://grab3d.com/models/creatures/hydra/",
+    "url": "https://grab3d.com/dl/hydra/hydra.glb",
+    "expect_skin": false,
+    "license": "CC0-1.0",
+    "author": "Grab3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "teal-dragon-warrior",
+    "page": "https://stuffin3d.com/en/model/teal-dragon-warrior",
+    "url": "https://stuffin3d.com/assets/teal-dragon-warrior.glb",
+    "expect_skin": true,
+    "license": "CC0-1.0",
+    "author": "Stuffin3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "name": "phoenix-rising",
+    "page": "https://stuffin3d.com/en/model/phoenix-rising",
+    "url": "https://stuffin3d.com/assets/phoenix-rising.glb",
+    "expect_skin": false,
+    "license": "CC0-1.0",
+    "author": "Stuffin3D",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]
