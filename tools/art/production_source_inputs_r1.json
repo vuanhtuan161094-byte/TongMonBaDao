@@ -1,0 +1,83 @@
+{
+  "assets": [
+    {
+      "id": "arctic-wolf",
+      "file": "CFP04-Animated-Masters.zip",
+      "file_sha256": "e8d8271db43f50c25f4044dd74640844488158cd3431c4239868fa791ab2015f",
+      "member": "source/arctic-wolf.glb",
+      "asset_sha256": "9956246f1d81138837ebefcc9fc6a0c183ed184e7a2f5f678b844fa7c14298c1",
+      "slots": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "death": "death"
+      }
+    },
+    {
+      "id": "grizzly-bear",
+      "file": "CFP04-Animated-Masters.zip",
+      "file_sha256": "e8d8271db43f50c25f4044dd74640844488158cd3431c4239868fa791ab2015f",
+      "member": "source/grizzly-bear.glb",
+      "asset_sha256": "26b6fdbbd0fa00b69a8fd02a3f32572413500f4b9cc1114c2d5207ebb3cf4ece",
+      "slots": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run"
+      }
+    },
+    {
+      "id": "snow-leopard",
+      "file": "CFP04-Animated-Masters.zip",
+      "file_sha256": "e8d8271db43f50c25f4044dd74640844488158cd3431c4239868fa791ab2015f",
+      "member": "source/snow-leopard.glb",
+      "asset_sha256": "2ca113d5c95af3ba6fcdfe6c3329df2345d07a338b7e064e90761c2edc77bf56",
+      "slots": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "attack": "pounce"
+      }
+    },
+    {
+      "id": "wild-boar",
+      "file": "wild-boar-rigged.glb",
+      "file_sha256": "afd07f660672f333a4524c9dd006f2af6ed4ccfdb3ae4c88aa0f3874bacd4df7",
+      "asset_sha256": "afd07f660672f333a4524c9dd006f2af6ed4ccfdb3ae4c88aa0f3874bacd4df7",
+      "slots": {
+        "idle": "idle",
+        "walk": "walk",
+        "run": "run",
+        "death": "death"
+      }
+    },
+    {
+      "id": "jx3-r4-04-r2",
+      "file": "tmb_inputs/JX3-R4-04_R2.glb",
+      "file_sha256": "3c598f9119044777570ce9cd18ed28a3b33f28fdfc45db55046bf37c1ba61d00",
+      "asset_sha256": "3c598f9119044777570ce9cd18ed28a3b33f28fdfc45db55046bf37c1ba61d00",
+      "slots": {}
+    },
+    {
+      "id": "cg054215-crocodile",
+      "file": "TMB-CG-Monster-Motion-R1-Candidates.zip",
+      "file_sha256": "f3bd3565dcc87640b4a03f38880bd73210310e4ab0543091a1b0a970f245a4e4",
+      "member": "evidence/crocodile_motion_candidate.glb",
+      "asset_sha256": "44df8eb27b21a115dcc820a860cd594067d5ea33b7833d8c8a5c511378caf003",
+      "slots": {
+        "idle": "Idle_candidate",
+        "attack": "Attack_candidate"
+      }
+    },
+    {
+      "id": "cg231264-dualaxe",
+      "file": "TMB-CG-Monster-Motion-R1-Candidates.zip",
+      "file_sha256": "f3bd3565dcc87640b4a03f38880bd73210310e4ab0543091a1b0a970f245a4e4",
+      "member": "evidence/dualaxe_motion_candidate.glb",
+      "asset_sha256": "e9150b77ec31856a80da378c6b04afb558c1f18a5d7b034b1af5bb7509b08671",
+      "slots": {
+        "idle": "Idle_candidate",
+        "attack": "Attack_candidate"
+      }
+    }
+  ]
+}
