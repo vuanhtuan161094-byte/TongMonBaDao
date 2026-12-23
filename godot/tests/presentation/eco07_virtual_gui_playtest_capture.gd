@@ -2677,8 +2677,11 @@ func _capture_golden_sect_art(out: String) -> bool:
         return _fail("GOLDEN_SECT: real native draw not observed")
     if not await _capture(out.path_join("00_native_overview_before.png")):
         return false
-    screen.call("_art05_focus_masterplan_district","hall",true)
-    for _i in range(24):
+    # Use native XYZ projection and actual camera, not retired grid anchors.
+    screen.call("_art05_collapse_dock")
+    var plaza := world.imperial_space.project_native(Vector2(106,39),1.535)
+    screen.call("_apply_camera",0.88,SectMapCamera.VIEW_RECT.get_center()-plaza*0.88,false)
+    for _i in range(8):
         await process_frame
     if not await _capture(out.path_join("01_native_hall_before.png")):
         return false
@@ -2690,9 +2693,14 @@ func _capture_golden_sect_art(out: String) -> bool:
         return false
     if world.golden_sect_floor_draw_count<1:
         return _fail("GOLDEN_SECT: floor not visible; do not claim visual acceptance")
-    for district: String in ["forge","cultivation","residence","gate"]:
-        screen.call("_art05_focus_masterplan_district",district,true)
-        for _i in range(24):
+    for district: String in ["forge","cultivation","ren_than_duong","spirit_field","linh_forest","mine","alchemy_hall","warehouse","gate"]:
+        var row: Dictionary=world.imperial_space.native_feature_rows.get(district,{})
+        if row.is_empty():
+            return _fail("GOLDEN_SECT: exact native district absent: "+district)
+        var rect: Rect2=row["rect"]
+        var z:=clampf(minf(960.0/maxf(rect.size.x,1.0),490.0/maxf(rect.size.y,1.0)),0.25,0.88)
+        screen.call("_apply_camera",z,SectMapCamera.VIEW_RECT.get_center()-rect.get_center()*z,false)
+        for _i in range(8):
             await process_frame
         if not await _capture(out.path_join("03_native_"+district+".png")):
             return false

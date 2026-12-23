@@ -2168,3 +2168,74 @@ jobs:
           path: ${{ runner.temp }}/field-v9-evidence/
           if-no-files-found: warn
           retention-days: 14
+
+  golden_sect_private:
+    name: Golden Production Sect / private Drive restore and actual native capture
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[golden-sect-private]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Require private read-only source credential
+        env:
+          TMB_MAP01_DRIVE_SOURCE: ${{ secrets.TMB_MAP01_DRIVE_SOURCE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TMB_MAP01_DRIVE_SOURCE" ]; then
+            echo "::error::Missing TMB_MAP01_DRIVE_SOURCE repository secret; configure the read-only service account and four exact source IDs. No source share changes or fallback."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve private source bytes and validate exact registrations
+        env:
+          TMB_MAP01_DRIVE_SOURCE: ${{ secrets.TMB_MAP01_DRIVE_SOURCE }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -m 700 "$RUNNER_TEMP/golden-private"
+          python3 -m venv "$RUNNER_TEMP/golden-python"
+          PY="$RUNNER_TEMP/golden-python/bin/python"
+          "$PY" -m pip install --disable-pip-version-check 'Pillow==12.3.0' 'numpy==2.3.5' 'google-auth[requests]>=2.40,<3'
+          STAGE=tools/art/original_world_factory/golden_sect_private_stage.py
+          "$PY" "$STAGE" --inputs "$RUNNER_TEMP/golden-private" --out . --fetch
+          if [ ! -f "$RUNNER_TEMP/golden-private/FL02-image-mapping-pilot.png" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17532895548/zip" > "$RUNNER_TEMP/golden-private/EM-review.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17621318798/zip" > "$RUNNER_TEMP/golden-private/FL-review.zip"
+          fi
+          "$PY" "$STAGE" --inputs "$RUNNER_TEMP/golden-private" --out .
+          "$PY" tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial_native --verify --native-world
+          "$PY" tools/art/original_world_factory/pack_imperial_runtime.py --out godot/art/map01/imperial --verify
+      - name: Install existing pinned Godot runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          bash tools/qa/install_godot_linux.sh
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+      - name: Capture real native production map before and after floor
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/golden-sect-visual"
+          mkdir -p "$OUT"
+          DATA="$(mktemp -d "$RUNNER_TEMP/golden-data.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          XDG_DATA_HOME="$DATA" TMB_GOLDEN_SECT_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 240s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
+          test -s "$OUT/golden_sect_receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: golden-sect-native-visual-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/golden-sect-visual/*.png
+            ${{ runner.temp }}/golden-sect-visual/golden_sect_receipt.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Dispose ephemeral source files
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/golden-private" godot/art/map01/imperial_native godot/art/map01/golden_sect
