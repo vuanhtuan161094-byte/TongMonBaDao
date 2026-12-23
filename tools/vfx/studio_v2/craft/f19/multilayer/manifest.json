@@ -1,0 +1,54 @@
+{
+  "status": "CANDIDATE_NOT_ART_APPROVED",
+  "base": "5393d0ec",
+  "handbook": "5c81cb8e",
+  "optical_v2_sha256": "dda1ce23e1186cc9084ced5a25de5e6d791e76ce38933c1ef8424c299186a1e2",
+  "concept_sha256": "942ae8fcd9a42bd8c09d5f0aa6cd097380dc3713608a4cd7c2e47e571b289ff1",
+  "method": "20 distinct crops of owner-approved concept sheet, approximate dark-background alpha matte, 4 separated case sprites incl closed/open wings/hub; new 5-element raster seal, no new ImageGen or 3D; existing C++ renderer and F10 source atlas; direct reuse of C15/FX08 binary modules not performed",
+  "camera": "50:26, 1.15 preview, previous Golden R01 plate; no live Godot or actor",
+  "render": {
+    "file": "F19_Multilayer.mp4",
+    "sha256": "fe81055c662cc4898a2f70e4f621b6b47b5508da55cf8013a4b6f1853af0d346",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "duration": "10.600000",
+          "nb_read_frames": "636"
+        }
+      ]
+    },
+    "contacts": [
+      3.6,
+      4.55,
+      5.5,
+      6.45,
+      7.4
+    ],
+    "terminal": 8.34,
+    "layer_samples": [
+      66,
+      144,
+      196,
+      218,
+      502,
+      635
+    ]
+  },
+  "limitations": [
+    "Concept matting is approximate; low native blade source resolution, no true multi-view/3D articulation",
+    "Formation graphic still simplified, strong impact needs owner review, no approved art claim",
+    "C15 and FX08 exact source not recovered or used; R9.4 layered contact method only; existing F10 textures retained",
+    "No gameplay, coefficient, HOLD, native, or main changes"
+  ],
+  "source_sha256": {
+    "prepare_concept.py": "2ecfd71e8fc8b181702625cdd8db5a78755928da942980fea3c078bcc3d20ce8",
+    "render_multilayer.cpp": "6fa5a075de15db0ec61875edc9c4011bfe101de61681b728bbc527cd06696ed8",
+    "craft_layered.hpp": "10a754925e2cf8879aa3eff845526fb6161eb9af6c152ec1a9f39fe9ea6ea5f4",
+    "core.hpp": "56df9fce5f93225d6f0412673b789e9957e726e32f745edaa1681c60e618313a"
+  }
+}
