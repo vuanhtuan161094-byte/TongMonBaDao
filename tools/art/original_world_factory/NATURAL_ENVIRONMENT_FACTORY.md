@@ -18,3 +18,60 @@ CI51216512303 @ 51d4bb6c SUCCESS, six actual 1280x720 images checked. R1 review 
 
 ## Owner correction — isometric first (2026-12-23)
 No first-person cave interiors; mountains and cave mouths are exterior landmarks at existing TMB orthographic camera. JX3D space.ts elevation 28.35°, azimuth 46°; preserve TMB 31.3°/45°. season.ts snow slope/exposure/wear retains original pigment; paths.ts route controls and types.ts west gate (-67,6). NE01 uses approximate linear road segments mapped onto exact EM02 patch [-69,-7,-43,16], patchy snow mask, reduced canopy whitening, retained rock caps. NE03 replaces rejected cave tube with asymmetrical exterior escarpment and short portal reveal, retains dry EM02 source and scan rocks/ferns, no interior render. R2 CI51218124444 failed on MixRGB factor NodeSocketFloat assigned to default_value; fixed linking. [natural-environment-isometric] mode reuses exact R1 library, renders only NE01/03, keeps NE02/04/05 R1 on HOLD, no map/runtime. No beauty acceptance until evidence. Source road approximation not pixel parity. All earlier LOCK preserved.
+
+## TOTAL LANDSCAPE MASTER LIBRARY — production batches (owner direction 2026-12-23)
+Owner: NE01 R3 snow is very beautiful; close snow beauty at component level. Exact CI 51219587411 commit a24735ac64c12c5d567f1a05c984acd14333214d SUCCESS, review artifact 17614019083 SHA256 8248ccd5e26469ca6eccaa7434ba7739ee4050e1f08dcd086299e169adfcb3c3, shared editable artifact 17615845729 SHA256 ea8b62099102f3d945cddc8b60adb1466cf1cf8c1426313aa055aa9ddd683be8, NE_shared.blend SHA256 50f8a4f341ca2e76c23db8fbfacd1a2feedca4e8da31e32eb03da21aefdc5e0d. Lock only NE01 R3 visual and material recipe; no further snow-ground revision. NE03 still unapproved; NE02/04/05 HOLD. No activation or binary archive migration in this documentation step.
+Owner says research/one-by-one production is too slow; prioritize landscape library, not map layout. The following 48 families are a proposed coverage registry, not 48 new assets or 48 new maps. REUSE/LOCK means retain; ASSEMBLE means reuse sources and author only genuine missing connections; UPGRADE means known weak candidate; GAP means proposed missing specialization pending exact asset lookup. Existing Realm30 biomes prove coverage demand, not absence of standalone masters. Check exact source receipts before production and skip duplicates. No first-person cave interior. Camera first, existing TMB orthographic 31.3°/45° at 1280x720. No new Studio, no map assembly, no main merge, preserve all old LOCK/HOLD.
+
+| ID | Family | Treatment | Evidence / target |
+|---|---|---|---|
+| M01 | Layered cliff | UPGRADE | Replace generic cliff silhouette; coherent strata and feet |
+| M02 | Karst peaks | GAP | Distinct Chinese limestone towers; source-first |
+| M03 | Rock shelf / boulder cluster | REUSE | GV04 R2 and scanned rock masters |
+| M04 | Gorge / ravine | GAP | Paired cliffs and readable ground corridor |
+| M05 | Cave mouth exterior | UPGRADE | NE03 HOLD; short recess only, no interior |
+| M06 | Mountain ridge / pass | ASSEMBLE | Cliff and existing path modules |
+| M07 | Natural stone arch | GAP | Independent exterior landmark, not a tunnel |
+| M08 | Floating mountain / island | GAP | Distinct xianxia silhouette, no hidden interior |
+| W01 | Rocky brook | UPGRADE | NE04 HOLD; shallow bed and foam |
+| W02 | Wide meandering river | ASSEMBLE | Shared water/shore system |
+| W03 | Clear lake / deep pool | ASSEMBLE | Shared depth and shoreline material |
+| W04 | Single waterfall | UPGRADE | NE05 HOLD; connected lip, sheet, pool |
+| W05 | Multi-tier cascades | ASSEMBLE | Reuse waterfall components with genuinely different geometry |
+| W06 | Shallow shore / gravel bar | GAP | Wet bank transition and shingle clusters |
+| W07 | Lotus pond | ASSEMBLE | Existing lotus, EM11 bridge, water system |
+| W08 | Marsh / reed wetland | GAP | Wet substrate and clustered reeds, clear walkable lane |
+| G01 | Dry meadow / worn earth | REUSE | EM02 reference ground |
+| G02 | Flagstone court | REUSE | EM01 |
+| G03 | Broken paved trail | REUSE | GV02 R2 |
+| G04 | Raised terrace and steps | REUSE | GV01 R2 |
+| G05 | Sand dunes / wind erosion | GAP | Check existing desert masters before authoring |
+| G06 | Cracked dry soil / salt earth | GAP | Nonuniform cracks and exposed sediment |
+| G07 | Volcanic ash and basalt ground | UPGRADE | Realm30 volcanic/ash source art; retain locks |
+| G08 | Ancient battlefield ground | ASSEMBLE | Existing ruin and surface masters; scattered debris |
+| F01 | Bamboo grove | REUSE | Existing Imperial/Realm bamboo; verify exact source |
+| F02 | Pine forest | REUSE | Existing pine masters; verify exact source |
+| F03 | Blossom grove | REUSE | EM03/EM05 |
+| F04 | Autumn maple grove | REUSE | EM03 |
+| F05 | Willow shore | REUSE | Existing willow master; EM03 palette variation not true willow |
+| F06 | Ancient tree and root garden | REUSE | GV05 R2 / EM03 |
+| F07 | Understorey / herbs / flowers | REUSE | EM04 and GV03 R2 |
+| F08 | Dead woodland | GAP | Check existing ash/waste tree source; author only genuine gap |
+| S01 | Patchy snow on ground | LOCK | Owner approved NE01 R3 on 2026-12-23 |
+| S02 | Snow on roof / trees / cliff | ASSEMBLE | Transfer NE01 mask; no new roof/tree |
+| S03 | Frozen lake / broken ice | UPGRADE | Realm30 snow/ice source; distinguish water and ice |
+| S04 | Ice cliff and icicles | GAP | Exterior only |
+| S05 | Ice cave mouth | ASSEMBLE | Reuse M05 and S04; no interior |
+| S06 | Wet court / puddle surface | UPGRADE | NE02 HOLD; physically readable wetness |
+| S07 | Low mist / mountain cloud | GAP | Layered atmosphere at game camera |
+| S08 | Rain / snowfall / wind / leaf motion | GAP | Reusable time-based effects, separate from static master |
+| X01 | Lava channel / basalt crust | UPGRADE | Realm30 volcanic source; hot fissures and cooled crust |
+| X02 | Crystal outcrop / spirit ore | UPGRADE | Check existing crystal/monolith; avoid generic cones |
+| X03 | Spirit spring | ASSEMBLE | Shared pool and distinct emissive accent |
+| X04 | Poisonous wetland | ASSEMBLE | W08 plus visible swamp material and mist |
+| X05 | Blood-colored lake | ASSEMBLE | W03 plus distinct bank/deposit and material; not just tint |
+| X06 | Thunder pool | ASSEMBLE | W03 plus stone and controlled lightning VFX |
+| X07 | Astral ground / celestial rock | UPGRADE | Realm30 astral source; recognizable geometry and material |
+| X08 | Ancient ruined precinct | REUSE | AC04 R2 and AM03; do not rerender approved source |
+
+Batch M+W first (16 families, one reuse and 15 candidate assembly/upgrade/gap before exact asset deduplication); research sources in parallel, inspect JX3D shore/terrain plus Infinigen rock/water and existing Poly Haven/CC0 source bank. One existing Blender workflow, independent jobs if useful, reuse shared texture/mesh bank, review all changed specimens as grouped evidence, no re-export/re-render of REUSE/LOCK. Then G+F (16 families), S+X (16 families), skip pure reuse. Water/atmosphere motion evidence only for dynamic families; static PNG alone does not prove flow. A/B/C look variants only if genuinely different; no redundant QA, no repeated CI per family. Beauty acceptance by batch: LOCK good parts, only significant failed parts get a targeted correction; if source quality inadequate, replace from verified better source rather than endless generator revisions. Retain owner approval and source hashes; artifact expiry remains a separate archive concern. User has not yet approved exact 48-family production scope, it is a proposed backlog.

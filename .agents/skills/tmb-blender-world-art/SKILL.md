@@ -68,3 +68,6 @@ CI51216512303 six images reviewed. Retain NE01 snow-cap study, only NE02–05 ne
 
 ### Isometric natural environment guardrail
 Owner 2026-12-23: no first-person cave interiors. Exterior cliff/portal silhouette only, existing game camera. Snow preserves road, ground and vegetation pigment, patchy accumulation; reuse EM02. [natural-environment-isometric] only NE01/03; other R1 studies HOLD. See NATURAL_ENVIRONMENT_FACTORY.md. No map or LOCK change.
+
+### Landscape batch production (2026-12-23)
+Owner approved NE01 R3 patchy snow; component visual LOCK only, no rerender. Follow 48-family proposed coverage registry in NATURAL_ENVIRONMENT_FACTORY.md; prioritize M+W large batch, deduplicate against exact retained assets, use shared library and existing workflow. No per-asset research/CI loop, no hidden cave interior, no map, no canonical activation, preserve LOCK/HOLD.
