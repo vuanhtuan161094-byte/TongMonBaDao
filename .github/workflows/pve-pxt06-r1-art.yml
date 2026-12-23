@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -1060,5 +1060,98 @@ jobs:
         with:
           name: natural-environment-editable
           path: ne-review/NE_shared.blend
+          if-no-files-found: warn
+          retention-days: 30
+
+  landscape-l01-sources:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[landscape-l01]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness
+        run: |
+          mkdir -p l01-source
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 4b198241efe259a40165c6604356fe7d3eded827 > l01-source/harness.json
+          python3 -c 'import json; r=json.load(open("l01-source/harness.json")); assert r["status"]=="routed" and r["domain"]=="sect_map"'
+      - name: Recover exact retained source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p l01-source/{em,pbr,gv,botany}
+          recover() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$RUNNER_TEMP/$2.zip"
+            echo "$3  $RUNNER_TEMP/$2.zip" | sha256sum -c -
+          }
+          recover 17532155908 em ade1d29591fd580b61a15aea6bfea7ccc9cb8af7ec33d7d6d2cbd521ec0128f8
+          recover 16914061210 pbr 841ce75d31fa1ddd20e978347f9c32adeb31dc5003b7cb6cdf22129280011915
+          recover 17536236672 gv ed104431cee13581bb08c06a2b693941474294c5a6f940b2b74faa85fd13c074
+          recover 16603499414 botany e2fbe1c5408cc5c27cd2cd4bbc06ce0dd962713ad1eff9695b1847b02eeae4be
+          unzip -q "$RUNNER_TEMP/em.zip" EM02.glb EM03.glb EM11.glb source_receipt.json -d l01-source/em
+          unzip -q "$RUNNER_TEMP/pbr.zip" pxt06-source/terrain.blend pxt06-assets/provenance.json -d l01-source/pbr
+          unzip -q "$RUNNER_TEMP/gv.zip" GV04.png review_receipt.json -d l01-source/gv
+          unzip -j -q "$RUNNER_TEMP/botany.zip" '*TMB_IMPERIAL_VEGETATION_R1.blend' -d l01-source/botany
+          echo "f9c744ddd6ec096740b8186b0ce62a242ede46071971f39387eb27a3e563b04d  l01-source/botany/TMB_IMPERIAL_VEGETATION_R1.blend" | sha256sum -c -
+      - name: Acquire three missing real cliff scans using retained Poly Haven ingest
+        run: |
+          python3 tools/art/original_world_factory/pve_pxt06_landscape_l01_ingest.py l01-source/cliffs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-l01-source
+          path: l01-source/
+          if-no-files-found: error
+          retention-days: 30
+
+  landscape-l01-production:
+    needs: landscape-l01-sources
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[landscape-l01]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [M, W]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: landscape-l01-source
+          path: l01-source
+      - name: Existing Blender — independent landscape batch
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          blender --version
+          D=tools/art/original_world_factory
+          mkdir -p l01-review
+          python3 -m py_compile "$D/pve_pxt06_landscape_l01.py"
+          blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_landscape_l01.py" -- l01-source l01-review "$GROUP"
+      - name: Lightweight batch evidence
+        if: always()
+        run: |
+          mkdir -p l01-images
+          if [ -d l01-review ]; then find l01-review -maxdepth 1 -type f \( -name '*.png' -o -name '*.json' \) -exec cp {} l01-images/ \; fi
+          if [ -f l01-source/harness.json ]; then cp l01-source/harness.json l01-images/; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-l01-${{ matrix.group }}-review
+          path: l01-images/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-l01-${{ matrix.group }}-editable
+          path: l01-review/*.blend
           if-no-files-found: warn
           retention-days: 30

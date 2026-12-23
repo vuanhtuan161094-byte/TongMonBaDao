@@ -71,3 +71,6 @@ Owner 2026-12-23: no first-person cave interiors. Exterior cliff/portal silhouet
 
 ### Landscape batch production (2026-12-23)
 Owner approved NE01 R3 patchy snow; component visual LOCK only, no rerender. Follow 48-family proposed coverage registry in NATURAL_ENVIRONMENT_FACTORY.md; prioritize M+W large batch, deduplicate against exact retained assets, use shared library and existing workflow. No per-asset research/CI loop, no hidden cave interior, no map, no canonical activation, preserve LOCK/HOLD.
+
+### L01 mass landscape production
+[landscape-l01] authorized M/W families only. Shared verified source acquisition, parallel M/W render matrix, exact M03 reuse, 15 fresh 1280x720 static specimens, two shared editable banks. Preserve NE01 R3 and existing LOCK/HOLD. No hidden interiors or maps. See NATURAL_ENVIRONMENT_FACTORY.md; no runtime claims before evidence.
