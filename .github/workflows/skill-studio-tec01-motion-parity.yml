@@ -1,0 +1,46 @@
+name: Skill Studio TEC01 motion parity (focused)
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/skill-studio-tec01-motion-parity.yml'
+      - 'tools/luna/skill_studio_motion_parity.cjs'
+      - 'docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html'
+permissions:
+  contents: read
+concurrency:
+  group: skill-studio-motion-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html
+            /docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html
+            /tools/luna/skill_studio_motion_parity.cjs
+      - name: Run exact committed HTML in installed Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tec01-motion"
+          npm install --silent --no-audit --no-fund --prefix "$RUNNER_TEMP/tec01-deps" playwright-core@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/tec01-deps/node_modules"
+          export CHROME_EXECUTABLE="$(command -v google-chrome || command -v chromium)"
+          export PROOF_DIR="$RUNNER_TEMP/tec01-motion"
+          test -n "$CHROME_EXECUTABLE"
+          node tools/luna/skill_studio_motion_parity.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-motion-parity-${{ github.sha }}
+          path: ${{ runner.temp }}/tec01-motion
+          retention-days: 3
+          if-no-files-found: warn
