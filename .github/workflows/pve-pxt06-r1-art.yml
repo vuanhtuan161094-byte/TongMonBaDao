@@ -16,7 +16,7 @@ permissions:
   actions: read
 jobs:
   r1-art-studio:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]') && !contains(github.event.head_commit.message, '[landscape-l01-recover]') && !contains(github.event.head_commit.message, '[landscape-l02-gap]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[bwf02-recovery]') && !contains(github.event.head_commit.message, '[bwf03-premium]') && !contains(github.event.head_commit.message, '[bwf-reset]') && !contains(github.event.head_commit.message, '[bwf-integrate]') && !contains(github.event.head_commit.message, '[realm30-production]') && !contains(github.event.head_commit.message, '[realm30-blender]') && !contains(github.event.head_commit.message, '[jx3d-craft-transfer]') && !contains(github.event.head_commit.message, '[architecture-master-acquisition]') && !contains(github.event.head_commit.message, '[jx3d-environment-library]') && !contains(github.event.head_commit.message, '[ground-vegetation-factory]') && !contains(github.event.head_commit.message, '[architecture-compound-factory]') && !contains(github.event.head_commit.message, '[natural-environment-factory]') && !contains(github.event.head_commit.message, '[landscape-l01]') && !contains(github.event.head_commit.message, '[landscape-l01-recover]') && !contains(github.event.head_commit.message, '[landscape-l02-gap]') && !contains(github.event.head_commit.message, '[landscape-closure]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 95
     steps:
@@ -1243,5 +1243,82 @@ jobs:
         with:
           name: landscape-l02-gap-editable
           path: l02-review/*.blend
+          if-no-files-found: warn
+          retention-days: 30
+
+  landscape-closure:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[landscape-closure]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: M
+            artifact: 17616873396
+            digest: 53ed9850f7c7adad3484e532da4e0cfff75791cc895fa567e1d4383c01095a0f
+          - group: W
+            artifact: 17618053158
+            digest: 2b1296d1279d2f957237c565835c083e009ac5720132d193453ff74e2fcda904
+          - group: FL
+            artifact: 0
+            digest: none
+          - group: R
+            artifact: 0
+            digest: none
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Existing Harness and exact source recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+          ARTIFACT: ${{ matrix.artifact }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p closure-source closure-review
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task "Blender landscape" --domain sect_map --visual-intent candidate --baseline-sha 4b198241efe259a40165c6604356fe7d3eded827 > closure-review/harness.json
+          if [[ "$GROUP" == M || "$GROUP" == W ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > "$RUNNER_TEMP/master.zip"
+            echo "$DIGEST  $RUNNER_TEMP/master.zip" | sha256sum -c -
+            unzip -q "$RUNNER_TEMP/master.zip" -d closure-source
+          elif [[ "$GROUP" == R ]]; then
+            for realm in R05 R19 R06; do
+              read -r id digest < <(python3 -c 'import sys,json; x=json.load(open("tools/art/original_world_factory/pve_pxt06_realm30_geometry_pins.json"))["maps"][sys.argv[1]];print(x["id"],x["sha256"])' "$realm")
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/realm.zip"
+              echo "$digest  $RUNNER_TEMP/realm.zip" | sha256sum -c -
+              unzip -j -q "$RUNNER_TEMP/realm.zip" "*GOLDEN_${realm}.blend" -d closure-source
+              rm "$RUNNER_TEMP/realm.zip"
+            done
+          fi
+      - name: Existing Blender — targeted closure or original floor bank
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy python3-pil
+          D=tools/art/original_world_factory
+          if [[ "$GROUP" == R ]]; then
+            blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_landscape_realm_extract.py" -- closure-source closure-review
+          else
+            blender --background --factory-startup --python-exit-code 1 --python "$D/pve_pxt06_landscape_closure.py" -- closure-source closure-review "$GROUP"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-closure-${{ matrix.group }}-review
+          path: |
+            closure-review/*.png
+            closure-review/*.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landscape-closure-${{ matrix.group }}-editable
+          path: closure-review/*.blend
           if-no-files-found: warn
           retention-days: 30

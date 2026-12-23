@@ -77,3 +77,6 @@ Owner approved NE01 R3 patchy snow; component visual LOCK only, no rerender. Fol
 
 ### Camera-scale landscape beauty
 Owner explicitly rejects per-twig/per-blade microdetail. Normal isometric camera, silhouette, texture, lighting and broad color masses first. Keep accepted geometry immutable, no interiors or unnecessary physics. Use LANDSCAPE_PRODUCTION_QUEUE.json: render only BUILD gaps; retain accepted components, review extraction sources, defer dependent water derivatives. Direct PNG/JSON upload and shared editable library. No map or LOCK changes.
+
+### Cultivation floor and visual closure
+Owner prioritizes structured floors over random ground. Read NATURAL_ENVIRONMENT_FACTORY.md: JX3D plaza/masonry common gauge, bevels, border and wear; original large-scale FL01–05 inlays only (FL namespace, not vegetation F). [landscape-closure] matrix only M05/07/08, W01–08, FL01–05 and exact Realm30 component extraction. No microgeometry or cave interior, no map. Retain EM01/GV/NE01 and prior locks; static water not motion proof.

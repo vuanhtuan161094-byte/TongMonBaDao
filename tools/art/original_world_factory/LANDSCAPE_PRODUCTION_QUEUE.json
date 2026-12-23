@@ -61,12 +61,12 @@
       "GV01 R2"
     ],
     "G05": [
-      "BUILD",
-      "wind-sculpted dunes"
+      "BASE_FORM_RETAIN",
+      "CI51227974199 candidate: simple dune form, no extra microdetail"
     ],
     "G06": [
-      "BUILD",
-      "dry clay/salt fissures"
+      "BASE_MATERIAL_RETAIN",
+      "CI51227974199 candidate: cracked clay, use macro variation"
     ],
     "G07": [
       "EXTRACT_REVIEW",
@@ -175,5 +175,45 @@
       "AC04 R2"
     ]
   },
-  "notes": "EXTRACT_REVIEW is source identification, not visual acceptance. Reuse family recipe, not automatic runtime activation. Do not rerender reuse/lock. L03 queued; do not duplicate weak L01 water materials."
+  "notes": "EXTRACT_REVIEW is source identification, not visual acceptance. Reuse family recipe, not automatic runtime activation. Do not rerender reuse/lock. L03 queued; do not duplicate weak L01 water materials.",
+  "FLOOR": {
+    "FL01": "Sect courtyard axial inlay",
+    "FL02": "Bagua court",
+    "FL03": "Formation platform",
+    "FL04": "Lotus court",
+    "FL05": "Weathered ruin formation",
+    "FL06": "Alchemy courtyard queued",
+    "FL07": "Wood/bridge floor reuse EM11",
+    "FL08": "Jade court queued"
+  },
+  "closure": {
+    "M": [
+      "M05",
+      "M07",
+      "M08"
+    ],
+    "W": [
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W05",
+      "W06",
+      "W07",
+      "W08"
+    ],
+    "FL": [
+      "FL01",
+      "FL02",
+      "FL03",
+      "FL04",
+      "FL05"
+    ],
+    "R": [
+      "G07",
+      "G08",
+      "F08"
+    ],
+    "status": "CANDIDATE_PENDING_RENDER"
+  }
 }
