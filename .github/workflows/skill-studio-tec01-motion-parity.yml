@@ -36,6 +36,8 @@ jobs:
           export CHROME_EXECUTABLE="$(command -v google-chrome || command -v chromium)"
           export PROOF_DIR="$RUNNER_TEMP/tec01-motion"
           test -n "$CHROME_EXECUTABLE"
+          cp docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html "$PROOF_DIR/"
+          cp docs/design/skill_studio/research/Kiem_Tu_Total_Combat_Experience_TEC01.html "$PROOF_DIR/"
           node tools/luna/skill_studio_motion_parity.cjs
       - uses: actions/upload-artifact@v4
         if: always()
