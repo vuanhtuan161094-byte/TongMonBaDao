@@ -243,3 +243,5 @@ RESET-E04B: A/B one E concept pair, A scatter/merge, B self-reforge/interception
 **RESET-E05:** E Độc Liên A prioritized, B comparison unchanged. Auto selection against actual geometry and provisional HP utility, inherited three-petal fallback, layered Canvas audition and tiểu liên tướng. VC01–04 scoped only. 1 candidate, 28 blank, no browser/art/owner LOCK, no gameplay/F01/main.
 
 RESET-E05A: actual contact afterimages, 6 scenario event/stat/root parity; no production art/owner LOCK.
+
+**Owner correction 2026-12-23:** E05A remains candidate, SK03/04 reopened, SK08 HOLD. Follow existing Sword 12/18, no art or additional engine work until concept review. B comparator, 28 blank, no F01/LOCK/gameplay.
