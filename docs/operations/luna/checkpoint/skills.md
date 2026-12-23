@@ -251,3 +251,5 @@ RESET-E05A: actual contact afterimages, 6 scenario event/stat/root parity; no pr
 RESET-E06A: user keeps E06 idea. Added explicit direct Mộc/poison DoT/transfer/rare/self-preservation and exclusive B, numeric comparator only, schedules and stack rights, FD02/05/06 aligned. Current direction selected, details open, 28 blank, no new engine/CI/art/gameplay/F01/main.
 
 **RESET-E07:** E creative packet complete SK05/06 scoped; 17 fixed tracks, 9 executed checks, owner direction selected, coefficients/learning/native OPEN, SK08 HOLD, 28 blank. No F01/gameplay/engine/VFX/main.
+
+RESET-F01-01: F01 Kim Tằm Hóa Điệp creative proposal, 12/18, 15 mastery, 18 fixed arithmetic cases KF01–06; E07 unchanged, 2 active records (1 direction selected, 1 proposed), 27 blank, no full-kit/native/art/numeric approval. No old skill restoration, no gameplay/Save/main.
