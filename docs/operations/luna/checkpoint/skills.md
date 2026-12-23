@@ -237,3 +237,5 @@ RESET-E03B: E only, corrected defense stall, scoped receipts HB06–10, 28 blank
 **HB11 / E03B verdict:** same-layout comparison E01/E02/E03B performed; E03B conditional conversion only, not recommended to lock as primary E, no creative breakthrough claimed. One active prototype, 28 blank, no F01/browser/native/merge.
 
 RESET-E04: E only, A Độc Liên and B Hóa Binh alternate candidates, 6 scoped receipts; one active E card with candidate selector, 28 blank. No visual browser/art, SK07/production, F01, old skills, gameplay/main.
+
+RESET-E04B: A/B one E concept pair, A scatter/merge, B self-reforge/interception, scoped MH07–09. No browser/art/owner LOCK, no F01, no restoration.

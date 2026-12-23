@@ -364,3 +364,5 @@ RESET-E03: material conversion must change real rights, not merely damage color/
 RESET-E03B: test sustained ordinary cadence, not positive defensive proc alone; avoid pure defensive stalemate, preserve offensive opportunity and real danger as counterfactual. E03B no-shooter identity remains OPEN; no new gate.
 
 RESET-E04: owner requires visual identity alongside mechanics. A/B alternatives share one E record, one camera/shell and same fixture. Motion must depict actual source and paid paths, decorative petals/fa tướng are not hit rights. Large spectacle reserved for F; no new workflow.
+
+RESET-E04B: Thần changes actual attack structure rather than number of visual petals. Merge replaces scatter; compare boss/line/flank. Keep decorative visual separate from hit geometry.
