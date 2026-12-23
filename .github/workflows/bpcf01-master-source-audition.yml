@@ -800,3 +800,60 @@ jobs:
           path: nsh02-output/
           retention-days: 3
           if-no-files-found: warn
+
+  accf01-acl-source-probe:
+    if: ${{ contains(github.event.head_commit.message, 'accf01 acl source probe') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Static audit opaque decoder on Linux only
+        if: runner.os == 'Linux'
+        run: python3 tools/game-production/character-studio/bpcf01_accf01_audit.py accf01-output
+      - name: Fetch exact upstream ACL and RTM source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p accf01-output
+          git init -q acl-source
+          git -C acl-source fetch --depth=1 https://github.com/nfrechette/acl.git 414689d5cff4286a7898487a46dc5e48005d38da
+          git -C acl-source checkout --detach FETCH_HEAD
+          test "$(git -C acl-source rev-parse HEAD)" = 414689d5cff4286a7898487a46dc5e48005d38da
+          git -C acl-source submodule update --init external/rtm
+          test "$(git -C acl-source/external/rtm rev-parse HEAD)" = d7982f2b2524feeb322f424b29cf43df30b5d5b7
+      - name: Compile minimal reviewed ACL transform test
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=tools/game-production/character-studio
+          mkdir -p accf-build-source
+          cp "$D/bpcf01_accf01_acl.cpp" accf-build-source/
+          cp "$D/bpcf01_accf01_cmake.txt" accf-build-source/CMakeLists.txt
+          cmake -S accf-build-source -B accf-build -DACL_DIR="$PWD/acl-source" -DCMAKE_BUILD_TYPE=Release
+          cmake --build accf-build --config Release --parallel 2
+      - name: Execute source-built decoder roundtrip only
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = Windows ]; then
+            ./accf-build/Release/accf01_probe.exe accf01-output/roundtrip.json
+          else
+            ./accf-build/accf01_probe accf01-output/roundtrip.json
+          fi
+          cat accf01-output/roundtrip.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accf01-acl-${{ runner.os }}-${{ github.sha }}
+          path: accf01-output/
+          retention-days: 3
+          if-no-files-found: warn

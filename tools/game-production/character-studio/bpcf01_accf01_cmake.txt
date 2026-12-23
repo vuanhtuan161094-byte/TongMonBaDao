@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(accf01_acl_probe LANGUAGES CXX)
+add_executable(accf01_probe bpcf01_accf01_acl.cpp)
+target_compile_features(accf01_probe PRIVATE cxx_std_17)
+target_include_directories(accf01_probe PRIVATE "${ACL_DIR}/includes" "${ACL_DIR}/external/rtm/includes")
