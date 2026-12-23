@@ -73,11 +73,16 @@ def gv(code):
             t.scenes=list(s.scenes)
         scene=next((s for s in t.scenes if s and any(o.type=='MESH' for o in s.objects)),None)
         if not scene:raise RuntimeError('No scene meshes')
-        obs=[o for o in scene.objects if o.type=='MESH' and not o.hide_render]
+        obs=[o for o in scene.objects if o.type=='MESH' and not o.hide_render and not o.name.startswith('REVIEW_GROUND')]
+        excluded=[o.name for o in scene.objects if o.name.startswith('REVIEW_GROUND')]
         make_template(code,obs,p)
+        status[code]['excluded_review_only']=excluded
+        if max(templates[code][1].x,templates[code][1].y)>=100:raise RuntimeError('Review-stage extent still present')
         status[code]['state']='SOURCE_ASSEMBLY'
         # Retain source scene data; never save over input.
-    except Exception as e:status[code]={'state':'HOLD','reason':str(e)}
+    except Exception as e:
+        templates.pop(code,None)
+        status[code]={'state':'HOLD','reason':str(e)}
 glb('EM01',[('FLAGSTONE',['Flagstones'])])
 glb('EM02',[('DRY_GROUND',['Source dry ground — static color bake'])])
 glb('EM03',[(n.upper().replace(' PALETTE',''),[n+' trunk and branches',n+' canopy']) for n in ['Oak','Willow palette','Maple','Blossom']])
@@ -114,14 +119,14 @@ recipes={
 'LC01':('Oak courtyard',[item('GV05',0,0,12)],['bench']),
 'LC02':('Bamboo garden',[item('GV02',0,0,10),item('GARDEN',-7,2,5)],['bamboo']),
 'LC03':('Pond garden',[item('BRIDGE',0,0,3,9),item('WILLOW',-6,3,4),item('GV04',6,2,5)],['pond']),
-'LC04':('Blossom garden',[item('GARDEN',0,0,9,6),item('BLOSSOM',-5,5,4),item('BLOSSOM',5,5,4)],[]),
+'LC04':('Blossom garden',[item('GARDEN',0,0,12,8),item('BLOSSOM',-4.5,3,4),item('BLOSSOM',4.5,3,4),item('GV02',0,-4.5,11,3)],[]),
 'LC05':('Ceremonial court',[item('FLAGSTONE',0,0,14,12),item('GV01',0,-9,8,4),item('BLOSSOM',-9,4,4),item('BLOSSOM',9,4,4)],['incense','lantern','FL02']),
-'LC06':('Cloister garden',[item('CLOISTER',0,4,12,3),item('GARDEN',0,-3,9,5)],[]),
+'LC06':('Cloister garden',[item('ACADEMY',0,2,15,13),item('GARDEN',0,-6,10,4)],[]),
 'LC07':('Logistics yard',[item('STORE',-5,4,7,5),item('PROP_GROUP',6,-3,5,3),item('OPEN_BARN',6,5,7,5)],['crate']),
 'LC08':('Herb garden',[item('HERB_PLOT',-4,0,6,5),item('HERB_PLOT',4,0,6,5),item('WELL',0,-5,2),item('COTTAGE',0,6,6,5)],[]),
 'LC09':('Mining yard',[item('GV04',0,5,12,7),item('WORKSHOP',-5,-3,6,5),item('PROP_GROUP',5,-4,5,3)],['ore','mine entrance']),
-'LC10':('Rest garden',[item('COTTAGE',0,4,7,6),item('GARDEN',0,-3,8,4),item('MAPLE',-7,2,4)],['bench']),
-'LC11':('Mountain trail',[item('GV01',0,-5,8,5),item('GV04',0,4,12,8)],[]),
+'LC10':('Rest garden',[item('COTTAGE',0,3,8,7),item('GARDEN',0,-3,10,4),item('MAPLE',-5,2,4),item('GV02',0,-6,9,3)],['bench']),
+'LC11':('Mountain trail',[item('GV01',0,-3,10,6),item('GV04',0,4,12,8),item('GV02',0,-8,7,4)],[]),
 'LC12':('Entrance courtyard',[item('ACADEMY_ENTRANCE',0,3,8,5),item('FLAGSTONE',0,-4,10,7),item('BLOSSOM',-7,-2,3),item('BLOSSOM',7,-2,3)],['wall','lantern']),
 'FB01':('Sect gate',[item('FLAGSTONE',0,-3,14,10),item('BLOSSOM',-9,0,4),item('BLOSSOM',9,0,4)],['exact sect gate']),
 'FB02':('Main hall',[item('FLAGSTONE',0,-3,20,12),item('CLOISTER',-12,3,5,12,90),item('CLOISTER',12,3,5,12,90),item('GV01',0,-12,8,4)],['exact imperial main hall','incense']),
@@ -142,7 +147,8 @@ def instantiate(sc,key,x,y,w,h,rot):
     o=bpy.data.objects.new(key,None);sc.collection.objects.link(o)
     o.instance_type='COLLECTION';o.instance_collection=c
     # Uniform fit within requested footprint, no distortion.
-    factor=min(w/max(dim.x,.001),h/max(dim.y,.001))
+    a=math.radians(rot); dx=abs(math.cos(a))*dim.x+abs(math.sin(a))*dim.y; dy=abs(math.sin(a))*dim.x+abs(math.cos(a))*dim.y
+    factor=min(w/max(dx,.001),h/max(dy,.001))
     o.scale=(factor,)*3;o.rotation_euler.z=math.radians(rot);o.location=(x,y,0)
     return o,dim.z*factor
 def stage(sc,ext):
@@ -153,9 +159,29 @@ def stage(sc,ext):
     mat=bpy.data.materials.get('Neutral review only') or bpy.data.materials.new('Neutral review only');mat.diffuse_color=(.32,.36,.32,1);m.materials.append(mat)
     sc.world=bpy.data.worlds.new(sc.name+'_world');sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.35,.39,.43,1);sc.world.node_tree.nodes['Background'].inputs[1].default_value=.6
     light=bpy.data.lights.new('Sun','SUN');light.energy=2.5;o=bpy.data.objects.new('Sun',light);sc.collection.objects.link(o);o.rotation_euler=(.50,-.4,-.5)
-    cam=bpy.data.cameras.new('Camera');cam.type='ORTHO';cam.ortho_scale=ext*2.8
-    o=bpy.data.objects.new('Camera',cam);sc.collection.objects.link(o);o.location=(ext*1.1,-ext*1.6,ext*1.6);o.rotation_euler=(Vector((0,0,1))-o.location).to_track_quat('-Z','Y').to_euler();sc.camera=o
-    sc.render.engine='CYCLES';sc.cycles.samples=12;sc.cycles.use_denoising=True
+    cam=bpy.data.cameras.new('Camera');cam.type='ORTHO'
+    o=bpy.data.objects.new('Camera',cam);sc.collection.objects.link(o)
+    # Fit actual source-instance geometry, not planned extents or studio ground.
+    bpy.context.view_layer.update()
+    points=[]
+    for inst in sc.collection.objects:
+        if inst.instance_type!='COLLECTION' or not inst.instance_collection:continue
+        for obj in inst.instance_collection.all_objects:
+            if obj.type=='MESH':
+                points.extend(inst.matrix_world@obj.matrix_world@Vector(v) for v in obj.bound_box)
+    if not points:raise RuntimeError('No renderable source instance bounds')
+    direction=Vector((0.72,-1.3,1.12)).normalized()
+    q=(-direction).to_track_quat('-Z','Y')
+    local=[q.inverted()@v for v in points]
+    lo=Vector(tuple(min(v[i] for v in local) for i in range(3)))
+    hi=Vector(tuple(max(v[i] for v in local) for i in range(3)))
+    center=q@((lo+hi)/2)
+    o.location=center+direction*max(30,ext*3)
+    o.rotation_euler=q.to_euler()
+    cam.ortho_scale=max(hi.x-lo.x,(hi.y-lo.y)*960/720)*1.18
+    cam.clip_end=max(1000,ext*10)
+    sc.camera=o
+    sc.render.engine='CYCLES';sc.cycles.samples=24;sc.cycles.use_denoising=True
     sc.render.resolution_x=960;sc.render.resolution_y=720;sc.render.resolution_percentage=100
     sc.render.image_settings.file_format='PNG'
 records=[]
