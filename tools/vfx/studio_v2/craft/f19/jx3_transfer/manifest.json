@@ -1,0 +1,73 @@
+{
+  "status": "CANDIDATE_SOURCE_AND_MOTION_REVIEW_NOT_ART_APPROVED",
+  "scope": "F19 private source audition; existing Studio V2 R3 compositor; no gameplay/native",
+  "source_pins": {
+    "handbook": "5c81cb8e05ed09fee48a36a7afbb1fb2080c0f03",
+    "dragon": "36805ac8a962a72d1b50e228be3ba667be31acb5",
+    "r3": "811fbdfe2a14d2b0f6e2e4e3157ea4cac4ee653a",
+    "jx3_zip_sha256": "01a601a38bde90fcb750f8b867750664d8cd78cdce3eebcd928e778e7730cca2",
+    "f10_zip_sha256": "2e994cc41b497d225ae9d88fd0cf1506bb1a4ad2b5baa3ea15d0e34ee82fa8aa"
+  },
+  "masters": {
+    "distinct_source_blades": 5,
+    "source_mesh_indices": [
+      174,
+      141,
+      311,
+      291,
+      13
+    ],
+    "case_mesh_index": 12,
+    "material_variants": 10,
+    "visible_blades": 20,
+    "case": "source mesh baked then split into overlapping 2D panels; not a real 3D articulated case; source role not verified",
+    "shape_limit": "low-poly JX3 source, 3 curved blade/dao profiles; cannot claim all five are ornate straight jian"
+  },
+  "transfer": {
+    "motion": "R9.2-inspired cached arc-distance 256 intervals + monotone quintic controls, preserved old visual path and contact endpoint",
+    "optics": "R9.3-inspired actual source normal mask + source texture detail, spatially varying energy cloud/flame/rim, separate body/emission",
+    "impact": "R9.4 pulse envelope + raised source-painted crest, old five contacts and terminal retained; not exact dragon shader/3D crest",
+    "renderer": "VTK offscreen source pose bake; existing C++ F19 R3 stage compositor; no Blender or Three.js execution"
+  },
+  "render": {
+    "file": "F19_JX3_Dragon_Transfer.mp4",
+    "sha256": "38c2570c3145b920d6b6af53e1bff2277f308e15cbb150efe9e16176e2e304a8",
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "decoded_frames": 636,
+    "duration": 10.6,
+    "visual_group_contacts": [
+      3.6,
+      4.55,
+      5.5,
+      6.45,
+      7.4
+    ],
+    "terminal": 8.34,
+    "camera": "same R3 50:26 projected basis 1.15 preview, prior Golden R01 PNG; not live Godot",
+    "layer_samples": [
+      66,
+      144,
+      196,
+      218,
+      502,
+      635
+    ],
+    "last_body_max": 0,
+    "last_emission_max": 0
+  },
+  "known_limitations": [
+    "Source art still below owner concept quality; blade palette pale against bright map; case has flat opening and no physical interior",
+    "Five source meshes only, two material assignments per group; 20 visible instances are not 20 unique masters or gameplay contacts",
+    "Motion and impact port is bounded 2.5D preview; not full dragon R9.4 renderer or native/art acceptance",
+    "No new GLB/BLEND, no fresh Godot run or actual actor, six layer samples only; prior gameplay and HOLD unchanged"
+  ],
+  "sha256": {
+    "export_layers.py": "48caca0546f42ed803efcb7ff99c11ee490902de199694a189d5f96539c6194b",
+    "craft_layered.hpp": "10a754925e2cf8879aa3eff845526fb6161eb9af6c152ec1a9f39fe9ea6ea5f4",
+    "sound_f19_r3.py": "07ce3b91b638d0d8c0d73e1a3c8f08a3c15f89979fa75302f30dffbca92c9d2b",
+    "bake_jx3.py": "9c84c69bff955ded46628e1a72eba187b68a5ee393ce19c269e56a4e5944067b",
+    "render_f19_transfer.cpp": "eb7fae3d4f6df3daf304a0da11c33f0b477db1565920a6b61445de85d3640387"
+  }
+}
