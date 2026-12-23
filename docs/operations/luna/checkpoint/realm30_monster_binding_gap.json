@@ -206,5 +206,75 @@
     "huyet_lang_dau_dan",
     "hac_lang_vuong"
   ],
-  "policy": "No assignment by silhouette/name similarity, no changes to combat or catalogue. Unassigned source candidates require verified identity and animation before integration."
+  "policy": "No assignment by silhouette/name similarity, no changes to combat or catalogue. Unassigned source candidates require verified identity and animation before integration.",
+  "cg_source_motion_r1": {
+    "status": "OFFLINE_MOTION_CANDIDATES_GODOT_FORMAT_STAGED_NATIVE_NOT_RUN",
+    "owner_scope": "2026-12-23 CG Chinese source monsters first; animation then integration",
+    "source_head": "7227b54e449f81382b0637a72d0d87f655045ec6",
+    "drive_folder": "1Vzje--Ts_M7h6-L8hoKmq88KOOafkI4K",
+    "archive": {
+      "id": "17xwVIL0Mvm6sND7VyzAQCbR6WrJPpywl",
+      "bytes": 14621630,
+      "sha256": "f3bd3565dcc87640b4a03f38880bd73210310e4ab0543091a1b0a970f245a4e4"
+    },
+    "models": [
+      {
+        "source_id": "105053",
+        "source_archive_sha256": "63b7dfffdcac53d176e7f3fc00315af6d3b56e70541d8eda9fd9769ecb09d0bb",
+        "source_fbx_sha256": "ec63cacc152ce3a9a2adb65003e5818bc15c8362e4856693b9ab291943d9b6aa",
+        "rig_joints": 271,
+        "source_clip_s": 8.6666666667,
+        "review_video_frames": 208,
+        "fps": 24,
+        "diagnostic_four_direction_samples": 96,
+        "atlas_frames": 48,
+        "atlas_sha256": "fad1e130936fa3c67ef2be5ddff123028cd2d46643a7708b8d16f3bed7ea86c2",
+        "actions": [
+          "source_motion"
+        ],
+        "species_id": null
+      },
+      {
+        "source_id": "054215",
+        "source_archive_sha256": "68bf31ccd0825db6b208e71b5bf5270ec3e8840b3aa26386b24ed79996d14ca8",
+        "variants": 2,
+        "rig_joints_each": 98,
+        "animated_glb_sha256": "44df8eb27b21a115dcc820a860cd594067d5ea33b7833d8c8a5c511378caf003",
+        "actions": [
+          "Idle_candidate",
+          "Attack_candidate"
+        ],
+        "review_video_frames": 91,
+        "fps": 24,
+        "atlas_frames": 20,
+        "atlas_sha256": "69ee83d3b37b657d61edf9d3306ac69072f7c01908668dba7a1395ae619d4501",
+        "species_id": null
+      },
+      {
+        "source_id": "231264",
+        "source_archive_sha256": "3818fdabbaff34881cbb6ef7b69edfc922d0feb477fc9767209f1aaa73bf87a4",
+        "variants": 4,
+        "rig_joints_each": 123,
+        "animated_glb_sha256": "e9150b77ec31856a80da378c6b04afb558c1f18a5d7b034b1af5bb7509b08671",
+        "actions": [
+          "Idle_candidate",
+          "Attack_candidate"
+        ],
+        "review_video_frames": 91,
+        "fps": 24,
+        "atlas_frames": 20,
+        "atlas_sha256": "130d22b90e6de05756516dfb2398f08686ccda1ddf3699db3c37cdba756ed1fc",
+        "species_id": null
+      }
+    ],
+    "renderer": "actual original FBX curve evaluation / original GLTF skinning CPU textured raster; not Blender or Godot",
+    "stage": "private archive godot/assets/monster_art/cg_source_r1 and godot/labs/combat_lab/cg_source_r1/candidate_preview.tscn; two true views SE/NE; alpha and visible pixel parity checked; no native execution",
+    "blockers": [
+      "cached Blender toolchain archive truncated/unreadable; local Godot executable absent; no Visual Sync run",
+      "dragon source flight-like motion not classified as complete combat states; ice/fire/water variants preserved, not new rendered batch",
+      "biped attack authored stationary poses, no locomotion/cast/hit/death; variants other than first not visually reviewed; repeated rest pose at ends not unique action art",
+      "exact Realm30 species assignment and usage provenance remain open; no raw or derivative binaries committed to public repository"
+    ],
+    "scope": "No gameplay/stat/spawn/Save changes, no new source acquisition, no main merge"
+  }
 }
