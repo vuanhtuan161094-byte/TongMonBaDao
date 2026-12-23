@@ -1,0 +1,420 @@
+{
+  "schema": "tmb_monster_factory_golden_review_v1",
+  "base_head": "d4e4f153bc35266c188cc8bd7da7d891ea2bf511",
+  "initial_head": "132a9c07455dde92e2f1b44ff52189d5f1523b99",
+  "source": "Google Drive Premium Asset Library; binary source files preserved in original locations",
+  "blender_toolchain": {
+    "version": "4.5.3 LTS",
+    "run": 51282805245,
+    "artifact": 17640597516,
+    "checksum_verified": true
+  },
+  "candidate_archive": {
+    "drive_file_id": "1THer67O3hChncdRLMUjKi4kY8AdBV0QT",
+    "filename": "TMB-GM01-GM06-Production-Candidate.zip",
+    "sha256": "dfa1d4fdbb9941260f995d8b5a413ad6dfeebaa10a87930ca743e1576725f58a",
+    "bytes": 11605722
+  },
+  "status": "OFFLINE_CANDIDATE_NOT_NATIVE",
+  "rows": [
+    {
+      "gm": "GM01",
+      "file": "wild-boar-rigged.glb",
+      "mesh": [
+        {
+          "name": "wild-boar",
+          "vertices": 335346,
+          "triangles": 300000,
+          "armature": "purebind_armature",
+          "unweighted": 0,
+          "weight_max_error": 0.00018194690346717834
+        }
+      ],
+      "armatures": [
+        {
+          "name": "purebind_armature",
+          "bones": 39,
+          "deform_bones": 39
+        }
+      ],
+      "actions": [
+        {
+          "name": "death",
+          "frame_range": [
+            0,
+            30
+          ]
+        },
+        {
+          "name": "idle",
+          "frame_range": [
+            0,
+            40
+          ]
+        },
+        {
+          "name": "run",
+          "frame_range": [
+            0,
+            9
+          ]
+        },
+        {
+          "name": "sniff",
+          "frame_range": [
+            0,
+            84
+          ]
+        },
+        {
+          "name": "walk",
+          "frame_range": [
+            0,
+            16
+          ]
+        }
+      ],
+      "status": "IMPORTED_AUDITED_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "gm": "GM02",
+      "file": "red-deer-stag-rigged.glb",
+      "mesh": [
+        {
+          "name": "red-deer-stag",
+          "vertices": 208774,
+          "triangles": 300000,
+          "armature": "purebind_armature",
+          "unweighted": 0,
+          "weight_max_error": 0.00018144771456718445
+        }
+      ],
+      "armatures": [
+        {
+          "name": "purebind_armature",
+          "bones": 48,
+          "deform_bones": 48
+        }
+      ],
+      "actions": [
+        {
+          "name": "idle",
+          "frame_range": [
+            0,
+            64
+          ]
+        },
+        {
+          "name": "jump",
+          "frame_range": [
+            0,
+            16
+          ]
+        },
+        {
+          "name": "look-around",
+          "frame_range": [
+            0,
+            92
+          ]
+        },
+        {
+          "name": "run",
+          "frame_range": [
+            0,
+            9
+          ]
+        },
+        {
+          "name": "walk",
+          "frame_range": [
+            0,
+            16
+          ]
+        }
+      ],
+      "status": "IMPORTED_AUDITED_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "gm": "GM03",
+      "file": "GM03.blend",
+      "mesh": [
+        {
+          "name": "mesh_node",
+          "vertices": 155131,
+          "triangles": 310530,
+          "armature": null,
+          "unweighted": null,
+          "weight_max_error": null
+        }
+      ],
+      "armatures": [],
+      "actions": [],
+      "status": "IMPORTED_AUDITED_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "gm": "GM04",
+      "file": "scene.gltf",
+      "mesh": [
+        {
+          "name": "Object_184",
+          "vertices": 29922,
+          "triangles": 9974,
+          "armature": "Bip001_02",
+          "unweighted": 0,
+          "weight_max_error": 5.960464477539063e-8
+        }
+      ],
+      "armatures": [
+        {
+          "name": "Bip001_02",
+          "bones": 118,
+          "deform_bones": 118
+        }
+      ],
+      "actions": [
+        {
+          "name": "harpy_body.nx3Action",
+          "frame_range": [
+            0,
+            30
+          ]
+        }
+      ],
+      "status": "IMPORTED_AUDITED_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "gm": "GM05",
+      "file": "Idle2.blend",
+      "mesh": [
+        {
+          "name": "Dragon Sovereign",
+          "vertices": 23368,
+          "triangles": 26725,
+          "armature": "Dragon Sovereign.001",
+          "unweighted": 0,
+          "weight_max_error": 4.470348358154297e-8
+        }
+      ],
+      "armatures": [
+        {
+          "name": "Dragon Sovereign.001",
+          "bones": 112,
+          "deform_bones": 112
+        }
+      ],
+      "actions": [
+        {
+          "name": "Wait",
+          "frame_range": [
+            1,
+            61.999996185302734
+          ]
+        }
+      ],
+      "status": "IMPORTED_AUDITED_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "gm": "GM06",
+      "file": "Cerberus_f3da.fbx",
+      "mesh": [
+        {
+          "name": "m_boss_dystq_high",
+          "vertices": 20814,
+          "triangles": 19998,
+          "armature": "Armature",
+          "unweighted": 0,
+          "weight_max_error": 2.9802322387695312e-8
+        }
+      ],
+      "armatures": [
+        {
+          "name": "Armature",
+          "bones": 100,
+          "deform_bones": 100
+        }
+      ],
+      "actions": [
+        {
+          "name": "Armature|attack_1|Base Layer",
+          "frame_range": [
+            1,
+            51
+          ]
+        },
+        {
+          "name": "Armature|attack_2|Base Layer",
+          "frame_range": [
+            1,
+            64
+          ]
+        },
+        {
+          "name": "Armature|dead|Base Layer",
+          "frame_range": [
+            1,
+            46
+          ]
+        },
+        {
+          "name": "Armature|hit_1|Base Layer",
+          "frame_range": [
+            1,
+            26
+          ]
+        },
+        {
+          "name": "Armature|idle|Base Layer",
+          "frame_range": [
+            1,
+            61
+          ]
+        },
+        {
+          "name": "Armature|run|Base Layer",
+          "frame_range": [
+            1,
+            41
+          ]
+        },
+        {
+          "name": "Armature|skill_1|Base Layer",
+          "frame_range": [
+            1,
+            66
+          ]
+        }
+      ],
+      "status": "IMPORTED_AUDITED_NOT_VISUALLY_APPROVED"
+    }
+  ],
+  "families": {
+    "R01_HUMANOID": {
+      "models": [
+        "GM03"
+      ],
+      "state": "RIG_REQUIRED"
+    },
+    "R02_QUADRUPED": {
+      "models": [
+        "GM01",
+        "GM02"
+      ],
+      "state": "SOURCE_RIGS_AND_CLIPS_VALIDATED; SHARED_RETARGET_NOT_VALIDATED"
+    },
+    "R03_WINGED": {
+      "models": [
+        "GM04"
+      ],
+      "state": "SOURCE_RIG_AND_IDLE; FLIGHT_AND_COMBAT_REQUIRED"
+    },
+    "R04_DRAGON": {
+      "models": [
+        "GM05"
+      ],
+      "state": "SOURCE_RIG_AND_WAIT; VERSION_WARNING; COMBAT_REQUIRED"
+    },
+    "R05_SPECIAL": {
+      "models": [
+        "GM06"
+      ],
+      "state": "SOURCE_RIG_AND_COMBAT_CLIPS; 58_CELS_BAKED; NO_LIVE_BINDING"
+    }
+  },
+  "gm06_candidate_atlas": {
+    "id": "gm06_cerberus",
+    "status": "CANDIDATE_UNASSIGNED",
+    "texture_sha256": "ffdc2df3ef082c07924885e06d63d1ce549de31986875003fc8724d34f48b457",
+    "texture_size": [
+      2080,
+      2080
+    ],
+    "cell_size": [
+      256,
+      256
+    ],
+    "pivot": [
+      128,
+      166
+    ],
+    "frame_count": 58,
+    "rect_pixel_parity": "PASS visible RGBA + exact alpha",
+    "source_fps": 30,
+    "source_clip_mapping": {
+      "idle": [
+        "idle",
+        4,
+        true
+      ],
+      "run": [
+        "run",
+        6,
+        true
+      ],
+      "attack": [
+        "attack_1",
+        6,
+        false
+      ],
+      "cast": [
+        "skill_1",
+        6,
+        false
+      ],
+      "hit": [
+        "hit_1",
+        2,
+        false
+      ],
+      "die": [
+        "dead",
+        5,
+        false
+      ]
+    },
+    "source_clip_ranges": {
+      "attack_1": [
+        1,
+        51
+      ],
+      "attack_2": [
+        1,
+        64
+      ],
+      "dead": [
+        1,
+        46
+      ],
+      "hit_1": [
+        1,
+        26
+      ],
+      "idle": [
+        1,
+        61
+      ],
+      "run": [
+        1,
+        41
+      ],
+      "skill_1": [
+        1,
+        66
+      ]
+    }
+  },
+  "native": {
+    "status": "NOT_RUN",
+    "binding": "NO_AUTHORIZED_EXACT_SPECIES_MAPPING",
+    "combat": "unchanged",
+    "save": "unchanged",
+    "lock": "unchanged"
+  },
+  "notes": [
+    "GM05 file newer Blender 5.1 format warning; only review, no resave.",
+    "GM01/02 four source clips verified with direct skinning VTK, not Godot.",
+    "GM04/05 Blender source motion clips. GM03 static. GM06 six clips; alternate attack_2 preserved in editable master; no timing or skill stats assigned.",
+    "Atlas candidate uses 2 true views, not reflected. Native size review not final art approval."
+  ],
+  "commit_parent": "4c69080dccabde1d24fa8a89536efbda378b1561"
+}
