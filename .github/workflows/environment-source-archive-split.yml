@@ -1,0 +1,126 @@
+name: Environment source library archive split
+on:
+  push:
+    paths:
+      - '.github/workflows/environment-source-archive-split.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package-only:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[source-archive-split]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Retrieve completed source recovery output, no Blender
+        uses: actions/download-artifact@v4
+        with:
+          name: environment-source-recovery-c3c30aa15f1415acabe5f33af5aa7cfcee91e618
+          run-id: 51390880245
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/recovery
+      - name: Repackage exact libraries and derive component inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/source-parts" <<'PY'
+          import json,sys,hashlib,shutil,csv,re,math
+          from pathlib import Path
+          root,out=map(Path,sys.argv[1:])
+          out.mkdir()
+          summary=json.loads((root/'recovery-summary.json').read_text())
+          manifests=sorted((root/'libraries').glob('*.json'))
+          assert len(manifests)==summary['source_libraries']==26
+          assert sum(len(json.loads(p.read_text())['assets']) for p in manifests)==2058
+          groups={'golden-a':[],'golden-b':[],'golden-c':[],'jx3d-sect':[],'jx3d-pve':[],'em-am':[],'gv01-02':[],'gv03-04':[],'gv05':[],'imperial-runtime':[],'index':[]}
+          rows=[]; stats=[]; pivot_count=0
+          for p in manifests:
+              r=json.loads(p.read_text()); sid=r['source_id']; b=p.with_suffix('.blend')
+              h=hashlib.file_digest(b.open('rb'),'sha256').hexdigest()
+              assert h==r['library_sha256'] and b.stat().st_size==r['library_bytes'],sid
+              if sid.startswith('GOLDEN_'):g='golden-'+sid.split('_')[1].lower()
+              elif sid.startswith('JX3D_'):g='jx3d-'+sid.split('_')[1].lower()
+              elif sid.startswith('GV_'):g={'01':'gv01-02','02':'gv01-02','03':'gv03-04','04':'gv03-04','05':'gv05'}[sid[-2:]]
+              else:g='em-am'
+              groups[g].extend([p,b])
+              mesh_names=set()
+              for a in r['assets']:
+                  mesh_names.update(a['mesh_datablocks'])
+                  pivot=a['source_pivot']
+                  assert len(pivot)==3 and all(math.isfinite(v) for v in pivot)
+                  pivot_count+=1
+                  rows.append({'source_id':sid,'collection':a['collection'],'kind':a['kind'],'source_objects':' | '.join(a['source_objects']),'mesh_datablocks':' | '.join(a['mesh_datablocks']),'materials':' | '.join(a['materials']),'pivot':json.dumps(pivot),'size':json.dumps(a['size'])})
+              stats.append({'source_id':sid,'asset_collections':len(r['assets']),'source_mesh_objects':r['source_mesh_objects'],'mesh_datablock_names':len(mesh_names),'materials':len(r['materials']),'pivots':len(r['assets']),'holds':len(r['holds']),'missing_textures':len(r['unpacked_missing_images'])})
+          index=out/'index';index.mkdir()
+          for p in root.iterdir():
+              if p.is_file() and p.name!='Imperial_runtime_exact.zip':shutil.copy2(p,index/p.name)
+          for p in manifests:shutil.copy2(p,index/p.name)
+          for name,data in [('component-index.csv',rows),('source-statistics.csv',stats)]:
+              with (index/name).open('w',newline='',encoding='utf-8-sig') as f:
+                  w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
+          groups['imperial-runtime']=[root/'Imperial_runtime_exact.zip']
+          report={'source_libraries':len(stats),'asset_collections':len(rows),'pivot_records':pivot_count,'source_mesh_objects':sum(r['source_mesh_objects'] for r in stats),'mesh_datablock_names_per_library_sum':sum(r['mesh_datablock_names'] for r in stats),'materials':sum(r['materials'] for r in stats),'holds':sum(r['holds'] for r in stats),'parts':{}}
+          for g,files in groups.items():
+              if g=='index':continue
+              dst=out/g;dst.mkdir()
+              for p in files:shutil.copy2(p,dst/p.name)
+              report['parts'][g]=[{'file':p.name,'bytes':p.stat().st_size,'sha256':hashlib.file_digest(p.open('rb'),'sha256').hexdigest()} for p in files]
+          (index/'archive-index.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k!='parts'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-index
+          path: ${{ runner.temp }}/source-parts/index/
+          retention-days: 30
+          compression-level: 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-golden-a
+          path: ${{ runner.temp }}/source-parts/golden-a/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-golden-b
+          path: ${{ runner.temp }}/source-parts/golden-b/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-golden-c
+          path: ${{ runner.temp }}/source-parts/golden-c/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-jx3d-sect
+          path: ${{ runner.temp }}/source-parts/jx3d-sect/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-jx3d-pve
+          path: ${{ runner.temp }}/source-parts/jx3d-pve/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-em-am
+          path: ${{ runner.temp }}/source-parts/em-am/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-gv01-02
+          path: ${{ runner.temp }}/source-parts/gv01-02/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-gv03-04
+          path: ${{ runner.temp }}/source-parts/gv03-04/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-gv05
+          path: ${{ runner.temp }}/source-parts/gv05/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-library-imperial-runtime
+          path: ${{ runner.temp }}/source-parts/imperial-runtime/
+          retention-days: 30
