@@ -229,3 +229,5 @@ Executed 3003 circular/sector body-region/level profiles, 1920 abstract displace
 **TOTAL POISON RESET / RESET-E01:** owner rejects all previous poison designs. Same studio active inventory replaced with one new E candidate (Độc Vụ Tụ Tán) and 6 scoped receipts; 28 unassigned, all old poison receipts superseded for current design. Archive via Git b61068841a17091baedd884a38ca8a6567e456ea; no new Studio, no native/Save/CI/main. Browser/art/exact numbers/owner direction remain OPEN.
 
 RESET-E02: E only, Độc Ti Phi Toa candidate, three scoped receipts, 28 blank, no browser/native/lock. No F01 or old skill revival.
+
+RESET-E03: E only, Độc Luyện Hóa Binh candidate, scoped model receipts, 28 blank; E01/E02 Git comparison. Hostile projectiles controlled fixture, actual browser/native/creative approval OPEN. No F01, gameplay, Save, main.
