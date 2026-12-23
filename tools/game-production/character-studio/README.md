@@ -1,5 +1,41 @@
 # Character Studio V3 — R5-R1
 
+## Unified Character Production System — 2026-12-23 ICT
+
+Owner requests one system across all character chats after R3.1 damaged static JX3 art. This is the common route for explicitly authorized offline candidate work, not new production authority, new Studio, Q06 expansion, gameplay, or runtime acceptance. Preserve all applicable locks and explicit scope decisions. Historical rejected examples are evidence only.
+
+### Shared lineage and responsibilities
+- Main working pilot: JX3-R4-04 R2, adult female sword cultivator. Original JX3 #108102 extraction Library `libfile_dfe049c716888191b098eca002edf588`, original R4-04 `libfile_f94fe1541f78819184fe9365b31cc94c`, R1 `libfile_5e33086f14d08191b3d26c68bac46e4c`, R2 BLEND `libfile_c431d6685a7081919ae2c9dcbb675d19`, GLB `libfile_0c3aa344c1708191b6f251fc20114596`, receipt `libfile_e266d08778ac8191bf6ccc657ccc524d`. Previously recorded IDs; reverify exact bytes and checksums before consumption. R2 is a static working baseline, not premium owner acceptance. Immutable parent, versioned derivatives.
+- R3/R3.1 deformation REWORK. R3 full rig was not recovered; R3.1 rebuilt right-arm IK only, visible cloth/shoulder distortion, flat volume, poor grip and blade direction; Library persistence failed. Do not extend this failed motion or call it full rig. Authentic sword selection: JX3-R4-10 node 320 DrawCall_0411, recover from original archive and verify; no W01 or generated substitute.
+- Shared Drive [TMB PREMIUM ASSET LIBRARY](https://drive.google.com/drive/folders/1boTXPbDm4bSsr_JCKyqAPZMVR4aOEHWF). Existing Animation Standard R1 below: 241 distinct FBX, 122 proposed slots (46 shared, 76 school-specific), 33 source candidates / 56 adaptations / 33 gaps; 225 files share one hierarchy; 16 others require separate adapters. Catalogue is not accepted motion. No new catalogue or repeated intake without source change.
+- NSH CF01 head reference CI51226875277, JX3 face/body research, GCS01 clothing, NB01/IFCF01/LXH and other auditions are separate candidate inputs, not automatic replacement of R2. Preserve their source and scope; do not restart rejected mannequin/procedural geometry. Source acquisition only for demonstrated gaps.
+- Character Creation owns static appearance; Clothing owns compatible garments; Rigging owns skeleton/deformation; Weapon Factory owns original prop and grip metadata; Animation owns motion adapters and clips; Physics owns hair/cloth bake; existing Character Studio owns sprite export. Parallel work on independent libraries permitted; only one writer per character revision/overlapping path, one integration owner. All chats read live PR72, this route, Q06, AGENTS and relevant existing skill before work.
+
+### CP01–CP12 production route
+| Stage | Work | Exit condition |
+|---|---|---|
+| CP01 Source intake | Recover exact original mesh, textures, provenance, SHA/CRC, units, axes, pose/skin/bind/component audit | Actual recoverable bytes, not assumed rig/modularity |
+| CP02 Static art | Face, body, eyes, hair, skin, costume, PBR; consistent front/45/side/back/full-body | Owner beauty acceptance for final master; R2 retained for isolated deformation repair only |
+| CP03 Deformation topology | Repair joint edge loops, UV/normals, preserve high-detail source by projection/baking as necessary; genuine garment interfaces | Rest-pose parity under same camera/light, no paper surface |
+| CP04 Skeleton | Prefer compatible original rig/bind/weights; otherwise neutral rest feasibility, authored offline full-body and fingers, exact rest signature | Joint axes/hierarchy, body and hands valid |
+| CP05 Control rig | IK/FK, poles, wrist roll, limits, root and feet contact | Predictable pose controls, no joint flip |
+| CP06 Skin weight | Anatomical weights, normalized influences, separate cloth/hair, preserve volume as appropriate | Representative bent joints without collapse |
+| CP07 Corrective deformation | Pose correctives, corrective smooth, dual quaternion where appropriate, normals/material parity | Same-lighting rest and posed comparison; no obvious tearing/volume loss/severe intersection |
+| CP08 Weapon interaction | Independent authentic prop, hilt/palm/finger axes, wrist alignment and blade direction | Ready, horizontal/vertical cut and thrust close-up with natural grip |
+| CP09 Retarget | Source clip, exact skeleton/rest adapter, scale, axes, root/contact and semantic compatibility | One representative shared clip and sword attack on accepted rig |
+| CP10 Motion polish | Whole-body anticipation, pelvis/leg coordination, impact, follow-through and recovery | Coherent weight transfer; no arm-only clip labeled complete combat |
+| CP11 Secondary motion | Hair/cloth bones or offline simulation, collision, bake | Cloth/hair retain volume, no severe penetration |
+| CP12 Render/export | Same-lighting static vs motion review, target 1280x720/60 fps where feasible; actual fps/resolution recorded. Existing Studio four-direction RGBA and independent weapon socket/depth/hand mask per frame | Owner visual/motion acceptance; separate native Visual Sync and Godot gate before live activation |
+
+No extra QA bureaucracy: one decisive check for each actual failure, no repeated accepted work, no bulk animation or rollout before representative pilot passes. Internal routine repair needs no new vote within explicit scope; art lock and runtime/scope expansion require owner approval. Never substitute a technical pass for beauty.
+
+### Cross-chat handoff and persistence
+Every batch records character ID/stage, parent master ID + SHA256, consumed assets/source pins, skeleton/rest signature and clip ID when applicable, execution version/commit/CI, actual outputs/checksum, status (OPEN/REWORK/TECHNICAL PASS/OWNER ACCEPTED/LOCKED), blocker and next action. Current state belongs to Q06; method and evidence to existing Character Studio docs, not a new ledger per chat. Save editable BLEND with packed textures, compatible GLB, scripts/receipt and render evidence in existing Drive/Library, verify readback before claiming persistence. Library full: use authorized Drive binary transfer, never delete unrelated masters or claim temp storage durable. Deliver real render images/video, not technical ZIPs as owner review; no ImageGen. Existing Godot frame-by-frame runtime, independent weapon and per-frame sockets remain.
+
+### Active repair order
+CP03–CP07 on exact R2: recover original compatible bind if available, else repair actual deformation topology/weights with controlled rest baseline; compare same PBR/light/camera at rest and poses. Then CP08 authentic node 320; then CP09–CP11 representative whole-body motion. No wholesale body/face redesign or new source hunt unless specific failure proves need. CP12/native not authorized by this consolidation. Prior owner-authorized deletion of old 2D art is not reversed; missing runtime dependencies OPEN. No gameplay/Save/LOCK change or merge main.
+
+
 > **OWNER RESET 2026-12-23 — PAUSED.** [Retirement of old 2D disciple artwork](../../../docs/P3_ART_BIBLE.md#character-art-reset-owner-2026-12-23) supersedes the previous AS48/chibi art-master selection. Existing R4/V3 tooling remains reusable; prior 2D source, animation receipts and live bindings retained pending dependency-safe replacement. Do not produce additional 2D/chibi disciples, new characters or weapons under this paused packet.
 
 This is a motion-review extension to the existing standalone R4 HTML Studio, not a replacement editor. The existing base R4 HTML and historical project are tracked under source_art/character_studio/production; keep their source data. Insert animation_review.js immediately before its closing script tag. Requires the R4 globals $, P, frame, clip, composite, stats, render, ctx, load, tool, say, pushUndo, refresh, guard, R4_PROJECT. Each frame may carry review.pose and review.identity_rects (integer [x,y,w,h] canvas rectangles). The edit lock prevents pencil/eraser within marked identity rectangles; it is not an AI identity validator or protection against all edits. Reference overlay is editor only; export is unmodified. Review reports alpha, canvas edge, root drift, changed pixel counts and duration; motion art judgement stays manual.
