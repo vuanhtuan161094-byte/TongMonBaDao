@@ -1,6 +1,6 @@
 # P3 — ART BIBLE / VISUAL STYLE GUIDE
 
-> **Character: current owner LOCK is the [Final Character Master Pipeline](#final-character-master-pipeline-owner-acb-2026-12-07).** All conflicting earlier character-only style/production instructions below are LEGACY; preserved for history. MAP01, monster, equipment, UI and VFX scopes keep their own existing authority.
+> **Character: latest owner art reset (2026-12-23):** [Legacy 2D disciple retirement and production pause](#character-art-reset-owner-2026-12-23). Earlier AS48/chibi art approvals are historical references, not current production direction. Runtime assets are retained pending safe migration; other art domains unchanged.
 
 
 
@@ -311,3 +311,12 @@ Owner-selected SOURCE & STUDIO RECOVERY performed; see [exact receipt](art/IMPER
 7. **Batch scope.** Process one approved actor through all four sheets, extract/polish/export once, show actual animation to owner, then reuse the same procedure for the next authorized actor. No research detour, full-game QA, additional rig or automatic 24-actor render/replacement. Maintain one pipeline, one official Studio and all LOCK/HOLDs.
 
 Exact reproducibility receipt: [AS48 V3 replay](art/IMPERIAL_CHARACTER_ART_REDESIGN.md#as48-sprite-production-replay-2026-12-08). Current input scripts are archived and AS48-specific; fully generic unattended extraction for arbitrary sheet layouts/costumes is **not** demonstrated. A new actor's profile/contact config is required, not a new production method.
+
+## Character art reset — owner 2026-12-23
+<a id="character-art-reset-owner-2026-12-23"></a>
+
+Owner explicitly pauses current weapon/character production and requests removal of the old 2D disciple character artwork: “thôi tạm dừng nhỉ. làm đc kiếm rồi. cơ mà nhân vật 2d đệ tử m xóa hết đi. game chúng ta nâng cmn tầng r.” **RETIRE legacy 2D/chibi disciple art from future authoring and visual-master selection.** Prior AS48–71 style approval is historical, not the benchmark for future characters. WPF04 six sword masters remain preserved; no additional weapon or character production in this packet.
+
+Execution boundary (safe retirement interpretation, not deletion completion): old 2D disciple source/preview/atlas assets are scheduled for removal from active production after a complete dependency inventory and replacement plan. Do not erase live runtime resources before a compatible replacement, or remove unique historical masters, Save identities, class IDs, frame/state contracts, weapon sockets, reusable Studio/Harness or unrelated map/monster/UI/VFX. Preserve byte-exact historical Git/source archive references; avoid redundant archive copies. At audit pin `ed23a279225de7b7f62c7f032a1de3d4b8150d68`, the AS-CHAR baked-candidate, character-lab and sword-pair reference prefixes contained 3,075 blobs / 1,124,557,222 bytes, including non-art dependencies; this is a preliminary scope count, not a verified deletion list. No files removed, no native/runtime acceptance claimed. No further mass rendering, 2D art repair or 24-character batch until separately selected.
+
+Future proposed art foundation: high-quality adult xianxia characters from approved image references and genuine editable 3D sources (image-first where appropriate); require one good static master before offline rig/motion/render expansion. This is a source-art change, **not** approval to migrate the engine to native 3D or runtime rig. Existing four-direction frame-by-frame sprite output and independent weapons/VFX remain the runtime contract until a separate explicit owner architecture decision. Existing gameplay, Save, asset IDs, unrelated LOCK/HOLD and main branch remain unchanged.

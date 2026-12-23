@@ -8,6 +8,8 @@ PARTIAL
 
 ## Design / source roots
 
+**Latest owner 2026-12-23 (supersedes earlier character art selection below):** [legacy 2D disciple retirement and production pause](../../../../docs/P3_ART_BIBLE.md#character-art-reset-owner-2026-12-23). WPF04 six sword candidates remain saved in private Drive (folder 1ly94vr8QW8Js19nvjiJUT39Qp0o0_l5e). Old 2D disciple art is retired for new source production; physical deletion and replacement gate OPEN, no runtime changes. The earlier AS48/chibi approvals below are retained historical evidence only.
+
 CI272 R1 exterior LOCK, 184×160, interiors deferred; 24 originals protected; owner A+C+B Premium Mischievous Dark Chibi art direction LOCK; AS48 exact Front source owner VISUAL APPROVED; older V2 visually rejected; `source_art/`, `godot/assets/`
 
 ## Runtime evidence / actual state
@@ -17,6 +19,8 @@ CI272 R1 exterior LOCK, 184×160, interiors deferred; 24 originals protected; ow
 Exact ZIP restored again, embedded legacy 48 data independently decoded and unchanged; actual Chromium144 isolated R4 0/112, alias, alpha, sampling, ZIP CRC/roundtrip and exact V3 overlay PASS at function level. Full secure-context Studio UI import/export and 48-frame playback NOT RUN (DNS/administrator policy); independent rigid geometry, calibrated anatomy/root and runtime atlas resolution remain HOLD; no production code/asset edits in standard review; older studies remain history
 
 ## Remaining gate / permitted next
+
+Character/weapon production PAUSED by owner. Do not continue legacy 2D character batches or new model work; preserve live dependencies and unique source until separately authorized dependency-safe retirement/replacement. Historical character next gates below are not active work authorization.
 
 [Integration record](../../../../docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md#imperial-live-game-integration--owner-07122026); CI281 independently verified pack is technically valid but visually rejected as whole-map direction; do not commit candidate PNG pack as final. Retain exact CI272 source, retention dependency open; approved whole-world integration and runtime/performance evidence pending. No roof opening, no gameplay, VFX, Save or geometry redo.; [Canonical character contract](../../../../docs/P3_ART_BIBLE.md#final-character-master-pipeline-owner-acb-2026-12-07), [AS48 approved source/workflow findings](../../../../docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md#as48-owner-approved-visual-master-2026-12-07). [AS48 recovery receipt](../../../../docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md#as48-source-studio-recovery-2026-12-07); [Character production final standard](../../../../docs/P3_ART_BIBLE.md#character-production-final-standard-2026-12-07), [verification receipt](../../../../docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md#as48-production-standard-verification-2026-12-07); STUDIO FINAL ACCEPTANCE recheck at `46b6f715`: exact Library ZIP 8,034,219 bytes, 4/4 CRC and all four recorded inner SHA256 values match; independent alpha/embedded reference/24-clip 0/112 checks PASS. R4/V3/preflight blobs unchanged; actual Chromium 144 secure-context localhost navigation still ERR_BLOCKED_BY_ADMINISTRATOR. Full integrated gate NOT RUN;
 

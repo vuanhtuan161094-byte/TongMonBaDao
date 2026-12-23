@@ -21,7 +21,7 @@ Read [unified gameplay](../../../docs/operations/luna/ONE_GAME_UNIFIED_GAMEPLAY_
 
 
 ## Owner art direction — 2026-12-01: restore original AS-CHAR
-Preserve the existing 24 AS-CHAR sets, production binding, frame-by-frame animations, original silhouettes/scales/sockets, and approved VFX until explicit asset-specific visual/native/runtime acceptance. PF01 automatic conversion and earlier rejected candidates are not active directions. Follow latest [character art decision](../../../docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md) and owner-selected candidate scope only; no whole-game pixel conversion, automatic replacement, mass rendering or rig. MAP01 Mini Chibi is separate. ImageGen only for authorized original-art candidates. No Source A in replacement PvE vegetation. Preserve R7 gameplay/Save/economy; document source, prompts, provenance, hashes, atlas/animation metadata and actual gates.
+Latest owner 2026-12-23 supersedes prior AS-CHAR art selection: [legacy 2D disciple retirement](../../../docs/P3_ART_BIBLE.md#character-art-reset-owner-2026-12-23). Retain historical source and live runtime bindings only until dependency-safe replacement; no new chibi/2D disciple production. MAP01, monster and unrelated art scopes remain separate. Preserve R7 gameplay/Save/economy, VFX HOLD, existing Studio and runtime no-rig contract. No physical mass removal without complete references audit and compatible replacements.
 
 
 ## Owner monster art direction — 2026-12-02
