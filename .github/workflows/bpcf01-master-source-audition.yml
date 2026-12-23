@@ -863,3 +863,35 @@ jobs:
           path: accf01-output/
           retention-days: 3
           if-no-files-found: warn
+
+  premium-native-source-pilot:
+    if: ${{ contains(github.event.head_commit.message, 'premium native source pilot') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Acquire exact author LFS files
+        run: python3 tools/game-production/character-studio/bpcf01_premium_acquire.py "$RUNNER_TEMP/native-reference" premium-output
+      - name: Reuse exact Blender reader
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          B=https://download.blender.org/release/Blender4.5
+          curl -fL --retry 2 --max-time 120 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fL --retry 2 --max-time 240 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
+      - name: Render actual source and only matching original motion
+        run: blender -b -t 4 --python-exit-code 1 --python tools/game-production/character-studio/bpcf01_premium_render.py -- "$RUNNER_TEMP/native-reference" premium-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premium-native-reference-${{ github.sha }}
+          path: premium-output/
+          retention-days: 3
