@@ -895,3 +895,45 @@ jobs:
           name: premium-native-reference-${{ github.sha }}
           path: premium-output/
           retention-days: 3
+
+  cf01-nsh-head-reference:
+    if: ${{ contains(github.event.head_commit.message, 'cf01 nsh head reference') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/game-production/character-studio
+      - name: Acquire exact published NetEase research geometry and texture
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nsh-head" cf01-output
+          cd "$RUNNER_TEMP/nsh-head"
+          B=https://raw.githubusercontent.com/FuxiCV/MeInGame/a699098ab9984474e02e1c22286cae42c4c072bd/data/mesh/230
+          for f in nsh_std.obj nsh_bfm_face.obj nsh_bfm_face.png; do curl -fsSL --retry 2 --max-time 60 "$B/$f" -o "$f"; done
+          test "$(git hash-object nsh_std.obj)" = d4e76a80e0e2ad90099bf5509edd9d3b33c7436c
+          test "$(git hash-object nsh_bfm_face.obj)" = 09a9e80ff70e8ff8dbb7d2ea6067b935ec5f35df
+          test "$(git hash-object nsh_bfm_face.png)" = ce6637cb9510e34ac8f54217e1d6c0228db0b2c1
+          sha256sum * 
+      - name: Reuse verified Blender 4.5.3 CPU toolchain
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          B=https://download.blender.org/release/Blender4.5
+          curl -fsSL --retry 2 --max-time 120 "$B/blender-4.5.3.sha256" -o SHA256SUMS
+          curl -fsSL --retry 2 --max-time 240 "$B/blender-4.5.3-linux-x64.tar.xz" -o blender-4.5.3-linux-x64.tar.xz
+          grep 'blender-4.5.3-linux-x64.tar.xz$' SHA256SUMS | sha256sum -c -
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/blender-4.5.3-linux-x64" >> "$GITHUB_PATH"
+      - name: Render unmodified published reference (CPU Cycles)
+        run: blender -b -t 4 --python-exit-code 1 --python tools/game-production/character-studio/bpcf01_cf01_nsh_head.py -- "$RUNNER_TEMP/nsh-head" cf01-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cf01-nsh-head-reference-${{ github.sha }}
+          path: cf01-output/
+          retention-days: 3
+          if-no-files-found: warn
