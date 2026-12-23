@@ -245,3 +245,5 @@ RESET-E04B: A/B one E concept pair, A scatter/merge, B self-reforge/interception
 RESET-E05A: actual contact afterimages, 6 scenario event/stat/root parity; no production art/owner LOCK.
 
 **Owner correction 2026-12-23:** E05A remains candidate, SK03/04 reopened, SK08 HOLD. Follow existing Sword 12/18, no art or additional engine work until concept review. B comparator, 28 blank, no F01/LOCK/gameplay.
+
+**RESET-E06:** E Độc Liên Phệ Mạch design candidate only (Thẩm/Ly/Nghịch Mạch, 15 mastery milestones, B exclusive specialization candidate, rare Hồi Liên, extreme N/A). 12/18 proposed, old E05A/B simulation unchanged and explicitly historical, simple storyboard, 28 blank, no new event evidence or art/engine/numeric/LOCK/F01/Save/CI/main.
