@@ -231,3 +231,7 @@ HB08 · E · Hai đạn, HP khởi đầu8: 8 Hộ Tuyến, 8 root chặn hai, H
 HB09 · E · Boss không bắn: 8 E, 128 HP damage; tường 0 cast; 6 AI 6 chủ. 17 ca dual ledger conserved=true.
 HB10 · E · Cầu Nhân100/Tiên1 damage 48.00/48.00, Tiên100/Thần1 64/64; Boss HP8 healthy first=normal, ally HP5 first=corrode.
 Still no actual Chromium, no native and no-shooter Boss remains ordinary direct damage. Do not call final creative lock.
+
+### HB11 — explicit cross-candidate verdict
+Same fixed no-pressure Boss/pack (Thần100, distance4, 10s, same initial enemy centers and HP, 8 E each): E01 1/6 distinct damaged bodies; E02 1/2; E03B 1/2. Scope compares shape/coverage, not DPS or balance. E03B additional pack with hostile missile fixture: 8 clashes/8 forges, HP100, one damaged body. E01/E02 lack hostile projectile fixture; no cross-model survival comparison.
+E03B not recommended as sole ordinary attack yet, not a completed creative breakthrough. The genuine material conversion has useful situational identity, but no-shooter Boss falls back to generic direct; emergency two-projectile policy can sustain 8 HP while paying zero damage and needs party offense, heavy fixture still loses solo. No false PASS. Potential later specialization subject to owner and future study, not a new F or authorized skill. Same one active prototype for inspection; no other school design restored.

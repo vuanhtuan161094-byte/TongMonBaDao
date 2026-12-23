@@ -233,3 +233,5 @@ RESET-E02: E only, Độc Ti Phi Toa candidate, three scoped receipts, 28 blank,
 RESET-E03: E only, Độc Luyện Hóa Binh candidate, scoped model receipts, 28 blank; E01/E02 Git comparison. Hostile projectiles controlled fixture, actual browser/native/creative approval OPEN. No F01, gameplay, Save, main.
 
 RESET-E03B: E only, corrected defense stall, scoped receipts HB06–10, 28 blank, no SK07/browser/native. No old skill restoration or F01.
+
+**HB11 / E03B verdict:** same-layout comparison E01/E02/E03B performed; E03B conditional conversion only, not recommended to lock as primary E, no creative breakthrough claimed. One active prototype, 28 blank, no F01/browser/native/merge.
