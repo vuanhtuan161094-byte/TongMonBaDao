@@ -386,3 +386,5 @@ RESET-F01-02: upper realms must introduce concrete rights and useful stationary 
 RESET-F02-01: preserve selected earlier skill mechanics; distinct active ground material reactor, explicit early burst/typed shield erosion and residence-earned finite bonus; compare raw grant vs actual damage/erosion, no fake native proof. Existing 12/18, no added gate/engine.
 
 RESET-F02-02: alchemy must change material rights and actual placement, not conditional coefficient alone. Convert only unpaid portions, optional E consumer explicitly scoped, earlier card unchanged, verify no duplication and no rescue-group conflict; existing 12/18, no new workflow.
+
+RESET-F02-03: divine improvement may trade current effect for earlier next lawful action, not simply increase coefficient. Physical return must complete, same-root cooldown token, no reset/banking/cross-skill grant; quantify long vs short and arbitration counterexamples. Use existing 12/18, no engine/art.

@@ -259,3 +259,5 @@ RESET-F01-02: Tiên/Thần revised, Nhân/E07 unchanged. Lưu Xác/Tàm Y, Thiê
 RESET-F02-01: F01-02 owner direction selected, E07 unchanged; F02 proposed 12/18, 15 mastery, 19 authored arithmetic cases VH01–07, moving concept, 3/29 cards/26 blank. Native/full-kit/numbers/learning/art OPEN, SK08 HOLD, no gameplay/Save/main.
 
 RESET-F02-02: F02 V2 Phân Đan/Hồi Hồ, Long Châu/Long Thôn Liên, Hắc Sa/Song Uyên, 20 authored arithmetic scenarios LD01–07; E07/F01-02 unchanged, 3 cards/26 blank. Optional E consumer proposal only; no native/production/numeric/owner LOCK, SK08 HOLD.
+
+RESET-F02-03: Thần Long Châu retained, Long Hồi Đỉnh/Bán Hoàn Luyện proposed, retire unapproved E consumer, Nhân/Tiên V2 and E/F01 unchanged; 17 authored ledger outcomes, 7 schedule comparisons HL-A–G. 12/18, owner review, SK08 HOLD, no native/balance/engine/gameplay/main.
