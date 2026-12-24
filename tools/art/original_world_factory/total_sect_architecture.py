@@ -124,21 +124,22 @@ M['cliff']=mat('TSA03_cliff',(.23,.20,.15),.91,0,3.6,.32,.17)
 M['kiln']=mat('TSA03_firebrick',(.25,.12,.065),.85,0,7,.26,.045)
 # Broad water response, actual material surface not a solid blue marker.
 wp=M['water'].node_tree.nodes.get('Principled BSDF')
-wp.inputs['Base Color'].default_value=(.028,.115,.085,1)
-wp.inputs['Roughness'].default_value=.29
+wp.inputs['Base Color'].default_value=(.012,.052,.032,1)
+wp.inputs['Roughness'].default_value=.39
+wp.inputs['Specular IOR Level'].default_value=.22
 wn=M['water'].node_tree.nodes.new('ShaderNodeTexNoise');wn.inputs['Scale'].default_value=7
 wb=M['water'].node_tree.nodes.new('ShaderNodeBump');wb.inputs['Strength'].default_value=.26;wb.inputs['Distance'].default_value=.045
 M['water'].node_tree.links.new(wn.outputs['Fac'],wb.inputs['Height'])
 M['water'].node_tree.links.new(wb.outputs['Normal'],wp.inputs['Normal'])
-groups={'A':['gate'],'B':['forge','linh_forest','mine'],'C':['guidance']}
+groups={'B':['linh_forest','mine']}
 sizes={'gate':(72,54),'main_hall':(80,68),'cultivation':(60,52),'ren_than_duong':(64,54),
        'forge':(64,54),'spirit_field':(66,54),'linh_forest':(66,60),'mine':(68,58),
        'warehouse':(62,50),'residence':(70,58),'medicine':(60,50),'guidance':(60,50)}
 assert group in groups
 def build(key):
     W,H=sizes[key]; hw,hh=W/2,H/2
-    scene=bpy.data.scenes.new('TSA03_'+key);scene.world=world
-    site=bpy.data.collections.new('TSA03_SITE_'+key);scene.collection.children.link(site)
+    scene=bpy.data.scenes.new('TSA04_'+key);scene.world=world
+    site=bpy.data.collections.new('TSA04_SITE_'+key);scene.collection.children.link(site)
     rng=random.Random(20261224+sum(ord(q) for q in key))
     placements=[];regions=[];new=[];features=[];r2_notes=[]
     def instance(c,name,x,y,z=0,scale=1,rot=0,provenance='R11 approved pilot module'):
@@ -333,8 +334,8 @@ def build(key):
     elif key=='linh_forest':
         # No enormous rectangular ceremonial plaza. Forest path is a connected
         # sequence of narrow landings; trees form large canopy clusters.
-        pave(0,-23,7,12,'plain');pave(-1,-14,6,8,'plain');pave(-3,-7,7,7,'plain')
-        pave(-2,0,11,7,'plain');pave(0,6,6,5,'plain')
+        pave(0,-26,7,6,'plain')
+        # Connected curving FL02 footpath is built after the common atlas material.
         for side in (-1,1):
             for i in range(4):
                 for j in range(5):
@@ -347,46 +348,49 @@ def build(key):
                     # Full source tree assemblies, visually dominant canopy, no new tree mesh.
                     asset(E(3,'Oak' if (i+j)%4 else 'Maple'),'large spirit canopy',x,y,rng.uniform(9.0,12.0),rng.uniform(9.0,12.0),maxh=12.0,rot=rng.randint(0,359))
                     if (i+j)%2==0:
-                        asset(G(3,'New multi-segment tapered grass meadow'),'forest floor cover',x,y,7,6,maxh=.65)
+                        asset(E(4,'Grass, shrubs and flowers'),'natural vegetation cluster',x,y,4.6,4.2,maxh=.75)
             for j in range(4):
                 x=side*27;y=-22+j*13
-                asset(G(1,'Terrace soil and turf'),'low natural turf bank',x,y,11,9,maxh=1.0)
+                # GV01 turf collection contains a visible rectangular base; omit it.
                 rock(x,y,5,h=1.8)
                 bamboo(side*29,y+1,5)
         # Layered organic shoreline. Source stone and grass assets hide the edge.
         cx,cy=0,17;n=64;rx,ry=10,6.8
         def rim(scale,z):
             return [(cx+scale*rx*(1+.06*math.sin(i*math.tau*3/n))*math.cos(i*math.tau/n),cy+scale*ry*(1+.08*math.cos(i*math.tau*5/n))*math.sin(i*math.tau/n),z) for i in range(n)]
-        v=rim(1.0,.075)+rim(1.16,.05)
-        mesh('irregular pond stone margin',v,[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],'stone')
         mesh('jade water surface',rim(1.0,.085),[tuple(range(n))],'water')
-        for i in range(14):
-            a=i*math.tau/14;rock(cx+rx*math.cos(a),cy+ry*math.sin(a),rng.uniform(1.5,3.5),h=.7)
+        # No pale geometric coping. Cluster source mossy rocks at irregular intervals.
+        for i in range(21):
+            a=i*math.tau/21+rng.uniform(-.055,.055)
+            rr=1+.06*math.sin(a*3)
+            xx=cx+rx*rr*math.cos(a);yy=cy+ry*(1+.08*math.cos(a*5))*math.sin(a)
+            rock(xx,yy,rng.uniform(1.5,3.4),h=.9)
+            if i%3==0:
+                asset(E(4,'Grass, shrubs and flowers'),'shore vegetation',cx+(rx+1.1)*math.cos(a),cy+(ry+1.1)*math.sin(a),2.6,2.4,maxh=.6)
         asset(E(5,'SOURCE_ASSEMBLY'),'orchard clearing',-23,19,13,11,maxh=5.8)
         arcade(17,18,1.0);house(21,-21,12,8,kind='workshop')
         asset(E(12,'SOURCE_ASSEMBLY'),'forestry supplies',25,-17,8,5)
         features=['dense mature tree canopies','natural turf banks and layered forest floor','organic jade pond and winding narrow access','orchard and forestry service clearing']
-        r2_notes.append('TSA03 large source canopy clusters, less hardscape and textured water')
+        r2_notes.append('TSA04 removes rectangular terrain pads and pond coping; connected curved mapped path')
     elif key=='mine':
         pave(0,-12,25,22,'work');pave(0,-24,10,8,'axis')
-        # Continuous cliff core, two shoulders, an open portal. Rock source
-        # geometry overlaps the core rather than standing as isolated boulders.
+        # Entire visible ridge is real textured source stone. No smooth gray
+        # proxy core. Dense overlapping rows are arranged from foot to crest.
+        def cliff_rock(side,x,y,z,w,d,stretch,idx):
+            nm='Reused rock_moss_set_01'+('' if idx==0 else '.%03d'%idx)
+            ob=asset(G(4,nm),'interlocking textured mountain rock',side*x,y,w,d,z=z,rot=rng.choice([0,90,180,270]))
+            ob.scale.z*=stretch
+            placements[-1]['scale']=list(ob.scale)
         for side in (-1,1):
-            # broad tapered mountain mass with an irregular front profile.
-            xs=[4.8,10,16,23,30,33]
-            hs=[8.4,12.5,14.0,11.5,7.5,3.5]
-            front=[(side*x,12+2*math.sin(i*1.6),0) for i,x in enumerate(xs)]
-            top=[(side*x,18+1.6*math.cos(i),h) for i,(x,h) in enumerate(zip(xs,hs))]
-            rear=[(side*x,28.3,0) for x in xs]
-            v=front+top+rear;N=len(xs)
-            fs=[]
-            for i in range(N-1):fs.extend([(i,i+1,N+i+1,N+i),(N+i,N+i+1,2*N+i+1,2*N+i)])
-            fs.extend([(0,N,2*N),(N-1,3*N-1,2*N-1)])
-            mesh('continuous mountain shoulder',v,fs,'cliff')
-            for i,x in enumerate((8,14,20,27)):
-                for j,(yy,zz) in enumerate(((14,0),(20,3.4),(23,6.5))):
-                    nm='Reused rock_moss_set_01'+('' if (i+j)%4==0 else '.%03d'%((i+j)%4))
-                    asset(G(4,nm),'embedded natural cliff rock',side*x,yy,12,11,z=zz,rot=rng.choice([0,90,180,270]),maxh=7.2)
+            for i,x in enumerate((8,13,18,23,28)):
+                cliff_rock(side,x,14.8+rng.uniform(-.7,.7),0,11.5,10.5,1.22,i%4)
+                cliff_rock(side,x,21+rng.uniform(-.6,.6),0,13.0,13.0,1.35,(i+2)%4)
+                cliff_rock(side,x,25.2,2.8,12,8.8,1.4,(i+3)%4)
+                cliff_rock(side,x,19.1,3.9,12,11,1.18,(i+1)%4)
+            for i,x in enumerate((9,15,21,27)):
+                cliff_rock(side,x,21.9,7.0 if i<3 else 5.3,11.4,10.5,1.16,(i+2)%4)
+            for i,x in enumerate((10.5,17,23)):
+                cliff_rock(side,x,22.3,9.4 if i<2 else 7.7,10.8,9.3,1.0,(i+3)%4)
             house(side*23,-11,12,9,kind='workshop')
             asset(E(12,'SOURCE_ASSEMBLY'),'ore logistics',side*22,-20,12,7,maxh=2.6)
             for j in range(4):
@@ -401,13 +405,13 @@ def build(key):
             box('massive timber entrance pier',x,12.5,2.6,.9,1.0,5.2,'darkwood')
             box('dark inner tunnel wall',x,18,2.45,.55,11,4.9,'portal_shadow')
         box('heavy timber lintel',0,12.5,5.05,9.6,1.25,.9,'timber')
-        box('hidden shadow ceiling',0,18,5.0,8.7,11,.35,'portal_shadow')
-        for i,(x,y,z,w) in enumerate([(-3.8,15,4.85,11),(3.8,15,4.85,11),(0,19,5.05,13),(-3.5,24,6.0,11),(3.5,24,6.0,11),(0,25,8.6,10)]):
+        box('hidden shadow ceiling',0,18,4.86,8.0,10.0,.18,'portal_shadow')
+        for i,(x,y,z,w) in enumerate([(-3.8,15,4.85,11),(3.8,15,4.85,11),(0,16.7,5.15,12),(0,20.5,5.15,13),(-3.5,24,6.0,11),(3.5,24,6.0,11),(0,25,8.6,10)]):
             asset(G(4,'Reused rock_moss_set_01.003' if i%2 else 'Reused rock_moss_set_01.002'),'natural arch crown',x,y,w,w,z=z,rot=i*57,maxh=5.6)
         for x in (-.8,.8):box('mine haul rail',x,0,.16,.11,43,.14,'iron')
         for y in range(-21,23,2):box('rail sleeper',0,y,.09,2.6,.30,.17,'timber',0)
         features=['continuous mountain mass with embedded real rock assets','shaded open timber mine facade','ore yard and connected haul rails']
-        r2_notes.append('TSA03 cliff core and fully rock-covered dark portal; exterior only')
+        r2_notes.append('TSA04 no proxy core: overlapping textured source rock ridge; exterior only')
     elif key=='warehouse':
         pave(0,-1,26,30,'work');pave(0,-19,10,10,'axis');pave(0,17,W-8,8,'court')
         asset(A(2,'JX3D academy reading hall'),'warehouse administration',0,19,22,9,maxh=9)
@@ -546,6 +550,20 @@ def build(key):
     uv=floor.data.uv_layers.new(name='SiteArtworkUV')
     for loop in floor.data.loops:
         x,y,z=floor.data.vertices[loop.vertex_index].co;uv.data[loop.index].uv=((x+hw)/W,(y+hh)/H)
+    if key=='linh_forest':
+        # One continuous winding strip mapped to actual EM01 stone atlas.
+        # No separated rectangular paving slabs. Width remains navigable.
+        points=[(0,-29),(0,-23),(-1.6,-16),(-3.5,-9),(-3.2,-3),(-1.5,3),(0,9.2)]
+        vv=[]
+        for i,(x,y) in enumerate(points):
+            a=Vector(points[max(i-1,0)]);b=Vector(points[min(i+1,len(points)-1)])
+            t=(b-a).normalized();n=Vector((-t.y,t.x));half=2.15 if i not in (0,6) else 2.6
+            for sign in (-1,1):vv.append((x+sign*half*n.x,y+sign*half*n.y,.053))
+        path_mesh=mesh('continuous winding FL02 forest path',vv,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(len(points)-1)],mat)
+        puv=path_mesh.data.uv_layers.new(name='SiteArtworkUV')
+        for loop in path_mesh.data.loops:
+            x,y,z=path_mesh.data.vertices[loop.vertex_index].co
+            puv.data[loop.index].uv=((x+hw)/W,(y+hh)/H)
     for ob in original.objects:
         if ob.type=='LIGHT' and not ob.hide_render:
             dup=ob.copy();dup.parent=None;dup.matrix_world=ob.matrix_world;site.objects.link(dup)
@@ -565,16 +583,16 @@ def build(key):
     scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.15
     scene.camera=views[0][1]
     bpy.ops.file.pack_all()
-    master=target/(key+'_TSA03_MASTER.blend')
+    master=target/(key+'_TSA04_MASTER.blend')
     bpy.data.libraries.write(str(master),{scene},fake_user=True,compress=True)
-    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','revision':'TSA03_FINAL_FIVE_COMPOUNDS','parent_run':51532660371,'r2_notes':r2_notes,'key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
+    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','revision':'TSA04_TERRAIN_CLOSURE','parent_run':51542858640,'r2_notes':r2_notes,'key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
     def write():(target/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for name,cam in views:
         scene.camera=cam;scene.render.filepath=str(target/(name+'.png'))
         bpy.ops.render.render(scene=scene.name,write_still=True)
         rec['images'][name+'.png']=sha(target/(name+'.png'));write()
-    print('TSA03_REAL_RENDER',key,len(rec['images']),len(placements),len(faces),flush=True)
+    print('TSA04_REAL_RENDER',key,len(rec['images']),len(placements),len(faces),flush=True)
     return rec
 results=[build(key) for key in groups[group]]
 assert sha(src)==r11['master_sha256']
