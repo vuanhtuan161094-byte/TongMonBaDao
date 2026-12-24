@@ -1,0 +1,137 @@
+name: TEC01 seven passive batch acceptance
+on:
+  push:
+    branches: [qa/pr-passive-batch-final-20261224]
+    paths: [.github/workflows/tec01-passive-batch-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='6d029e33ab1f55cac49f4f3760ddc8285e87b801'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          baseline=out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','abf5d501eb615013dac3cd486e04e4033b95cd92:docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html']))
+          checks=[];errors=[];cases=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed: print('FAIL',name,details,flush=True)
+          def ledger(a):
+              return all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 and min(r['remaining'],r['paid'],r['discard'],r['neutralized'])>=-1e-6 for r in a['roots'])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              old=context.new_page()
+              old.on('pageerror',lambda e:errors.append('baseline '+str(e)))
+              old.goto(baseline.as_uri());old.wait_for_function('!!window.TEC01')
+              prior=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02','P-R01','P-R05','P-R10','P-R06','P-R07']
+              ids=['P-R03','P-R04','P-R08','P-R09','P-R11','P-R12','P-R13']
+              for family in prior+ids:
+                  check('UI selects '+family,page.evaluate('(f)=>{TEC01.selectFamily(f);return TEC01.run(.5).family}',family)==family)
+              for family in prior:
+                  o=dict(family=family,age=2,level=75,scene='boss',source={'P-R02':'natureStable','P-R01':'tempoDivine','P-R05':'needleDuelLate','P-R10':'bodyDivine','P-R06':'cultKing','P-R07':'refineCrystal'}.get(family,'natural'))
+                  js='o=>JSON.stringify(createModel(o).run(6))'
+                  check('prior exact '+family,page.evaluate(js,o)==old.evaluate(js,o))
+              check('Canvas size',page.locator('#tecCanvas').evaluate('c=>[c.width,c.height]')==[1280,720])
+              def model(family,age,variant,source='natural',team=False,level=75,wall=False):
+                  return page.evaluate('o=>createModel(o).run(8)',dict(family=family,source=source,age=age,level=level,variant=variant,scene='boss',team=team,wall=wall,bossHp=100000 if team else 10000))
+              def record(family,age,variant,source='natural',team=False):
+                  a=model(family,age,variant,source,team)
+                  st=a['stats'];b=a['enemies'][0]
+                  roots={r['id']:r for r in a['roots']}
+                  check(f'{family}/{age}/{variant}/{source}/{team} conservation',ledger(a) and len(a['roots'])==st['cast'] and all(roots[q['root']]['owner']==q['owner'] for q in a['batchEffects']))
+                  row=dict(family=family,age=age,variant=variant,source=source,team=team,boss=round(b['maxHp']-b['hp'],3),hp=a['actors'][0]['hp'],owners=sorted({q['owner'] for q in a['batchEffects']}),**st)
+                  cases.append(row);return row
+              for family in ids:
+                  for age in [0,1,2]:
+                      for variant in ['off','auto']:record(family,age,variant)
+                  for variant in ['off','auto']:
+                      record(family,2,variant,'batchNeutral')
+                      record(family,2,variant,team=True)
+                  if family in ['P-R03','P-R04','P-R13']:
+                      for variant in ['off','auto']:record(family,2,variant,'batchImmune')
+                  if family in ['P-R08','P-R09']:
+                      for age in [0,1,2]:
+                          for variant in ['off','auto']:record(family,age,variant,'batchFire' if family=='P-R08' else 'batchSide')
+                  if family=='P-R08':
+                      for variant in ['off','auto']:record(family,2,variant,'batchSolo')
+              def c(f,a,v,s='natural',team=False):
+                  return next(x for x in cases if x['family']==f and x['age']==a and x['variant']==v and x['source']==s and x['team']==team)
+              for family in ids:
+                  check(family+' neutral unchanged',abs(c(family,2,'auto','batchNeutral')['damage']-c(family,2,'off','batchNeutral')['damage'])<1e-6 and c(family,2,'auto','batchNeutral')['batchActions']==0)
+                  for age in [0,1,2]:
+                      x,y=c(family,age,'auto'),c(family,age,'off')
+                      check(family+' realm '+str(age)+' effect',x['hp']>y['hp'] if family=='P-R11' else x['boss']>y['boss'])
+              for family in ['P-R03','P-R04','P-R13']:
+                  check(family+' immunity preserved',c(family,2,'auto','batchImmune')['damage']==c(family,2,'off','batchImmune')['damage'] and c(family,2,'auto','batchImmune')['batchActions']==0)
+              check('R03 no free raw',all(c('P-R03',a,'auto')['batchCost']>0 for a in [0,1,2]))
+              check('R04 progression new dose only',[c('P-R04',a,'auto')['batchCased'] for a in [0,1,2]]==[3,6,9])
+              check('R08 Tien selects Fire',c('P-R08',1,'auto','batchFire')['boss']>c('P-R08',1,'off','batchFire')['boss'])
+              check('R09 Tien side gate',c('P-R09',1,'auto','batchSide')['boss']==96 and c('P-R09',0,'auto','batchSide')['boss']==0)
+              check('R11 paid heal',[round(c('P-R11',a,'auto')['batchHeal'],1) for a in [0,1,2]]==[78,96,46.8] and all(c('P-R11',a,'auto')['damage']<c('P-R11',a,'off')['damage'] for a in [0,1,2]))
+              check('R12 real pair count',[c('P-R12',a,'auto')['batchPair'] for a in [0,1,2]]==[1,2,3] and all(c('P-R12',a,'auto')['damage']<c('P-R12',a,'off')['damage'] for a in [0,1,2]))
+              check('R13 finite saved',[c('P-R13',a,'auto')['batchSaved'] for a in [0,1,2]]==[20,40,60])
+              for family in ['P-R03','P-R04','P-R11','P-R13']:
+                  check(family+' six independent owners',len(c(family,2,'auto',team=True)['owners'])==6)
+              check('R12 team payoff',c('P-R12',2,'auto',team=True)['boss']>c('P-R12',2,'off',team=True)['boss'] and c('P-R12',2,'auto',team=True)['batchPair']>0)
+              check('R09 team payoff',c('P-R09',2,'auto',team=True)['boss']>c('P-R09',2,'off',team=True)['boss'])
+              check('R08 team Boss priority',c('P-R08',2,'auto',team=True)['boss']>c('P-R08',2,'off',team=True)['boss'])
+              check('R08 divine solo chooses learned Wood',c('P-R08',2,'auto','batchSolo')['boss']==74 and c('P-R08',2,'off','batchSolo')['boss']==56)
+              def cfg(family,age,source='natural',team=False):
+                  page.evaluate("""o=>{TEC01.selectFamily(o.family);let e=id=>document.getElementById(id);e('tecAge').value=o.age;e('tecMastery').value=75;e('indSource').value=o.source;e('tecScene').value='boss';TEC01.reset();if(o.team)e('indTeamMode').click()}""",dict(family=family,age=age,source=source,team=team))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for family in ids:
+                  for age in [0,1,2]:
+                      source='batchFire' if family=='P-R08' and age==1 else 'batchSolo' if family=='P-R08' and age==2 else 'batchSide' if family=='P-R09' and age==1 else 'natural'
+                      cfg(family,age,source)
+                      a=page.evaluate('TEC01.run(3.1)')
+                      if not a['batchEffects']:
+                          a=page.evaluate('TEC01.run(2.0)')
+                      snap(f'{family}-{age+1}')
+                      check(f'UI {family}/{age}',a['family']==family and a['age']==age and a['stats']['cast']>0)
+              for family in ids:
+                  cfg(family,2,team=True)
+                  a=page.evaluate('TEC01.run(3.1)')
+                  snap(f'{family}-team')
+                  check(f'UI team {family}',len(a['actors'])==6 and a['stats']['cast']>0)
+              page.screenshot(path=str(out/'full-ui.png'))
+              check('no page errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-passive-batch-final-evidence
+          path: evidence/
+          if-no-files-found: error
