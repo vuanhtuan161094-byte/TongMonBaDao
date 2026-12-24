@@ -11,13 +11,19 @@ sys.path.insert(0,str(deps))
 from PIL import Image,ImageDraw,ImageOps,ImageEnhance
 out.mkdir(parents=True,exist_ok=True)
 plan=json.loads(Path(__file__).with_name('total_sect_masterplan_tsm01.json').read_text())
-sites=plan['sites']; W,H=plan['extent']; assert len(sites)==13
+# TSM02 is a derivative of TSM01 only. Keep the original plan JSON and all
+# thirteen binary masters untouched; alter their world placement Z only.
+plan['revision']='TSM02_LANDSCAPE_AND_CEREMONIAL_AXIS'
+plan['parent_run']=51561447352
+height_map={0:0,.6:2.8,1.6:6.8,2.8:11.5}
+sites=[dict(v,z=height_map[v['z']]) for v in plan['sites']]
+W,H=plan['extent']; assert len(sites)==13
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 # Start with a clean assembly scene. All original scene dependencies stay
 # untouched; filter only lights/cameras and render-hidden objects when wrapping.
 bpy.ops.wm.read_factory_settings(use_empty=True)
-scene=bpy.context.scene;scene.name='TSM01_TOTAL_SECT'
+scene=bpy.context.scene;scene.name='TSM02_TOTAL_SECT'
 root=scene.collection
 compound=bpy.data.collections.new('TSM01_LOCKED_COMPOUND_INSTANCES');root.children.link(compound)
 land=bpy.data.collections.new('TSM01_COMMON_LANDSCAPE');root.children.link(land)
@@ -93,15 +99,15 @@ B=lambda name:source('GOLDEN_A_GOLDEN_A',name)
 # Four horizontal terraces. Full site footprints remain on their corresponding
 # flat level. Only common lanes slope, never alter source geometry.
 def level(y):
-    for start,end,a,b in [(-91,-71,0,.6),(-15,2,.6,1.6),(70,86,1.6,2.8)]:
+    for start,end,a,b in [(-91,-71,0,2.8),(-15,2,2.8,6.8),(70,86,6.8,11.5)]:
         if y<start:return a
         if y<=end:return a+(b-a)*(y-start)/(end-start)
-    return 2.8
+    return 11.5
 def terrain_z(x,y):
     z=level(y)-.23
     # Low rounded outer banks, outside all site and road footprints.
     edge=max(0,abs(x)-161,abs(y)-158)
-    return z+min(3.1,(edge/16)**2*2.4)*(0.8+.2*math.sin(x*.11+y*.07))
+    return z+min(5.2,(edge/16)**2*4.1)*(0.8+.2*math.sin(x*.11+y*.07))
 def geom(name,vertices,faces,material,col=land):
     m=bpy.data.meshes.new(name);m.from_pydata(vertices,[],faces);m.update()
     o=bpy.data.objects.new(name,m);col.objects.link(o);m.materials.append(material);return o
@@ -167,7 +173,11 @@ for iy in range(2):
         tile.paste(t,(ix*512,iy*512))
 road_path=out/'FL02_COMMON_ROAD_TILE.png';tile.save(road_path)
 groundmat=image_material('TSM01 genuine EM02 common ground',ground_path)
-roadmat=image_material('TSM01 genuine EM01 FL02 stone',road_path)
+roadmat=image_material('TSM02 axial EM01 FL02 stone',road_path)
+service_mat=image_material('TSM02 weathered side road',road_path)
+nt=service_mat.node_tree; tex=next(n for n in nt.nodes if n.type=='TEX_IMAGE')
+tone=nt.nodes.new('ShaderNodeMixRGB');tone.blend_type='MULTIPLY';tone.inputs[0].default_value=.42;tone.inputs[2].default_value=(.55,.48,.37,1)
+nt.links.new(tex.outputs['Color'],tone.inputs[1]);nt.links.new(tone.outputs[0],nt.nodes.get('Principled BSDF').inputs['Base Color'])
 xs=sorted(set([float(x) for x in range(-180,181,3)]+[-161,161]))
 ys=sorted(set([float(y) for y in range(-170,171,2)]+[-91,-71,-15,2,70,86,-158,158]))
 v=[(x,y,terrain_z(x,y)) for y in ys for x in xs]
@@ -182,15 +192,15 @@ def rect(name,x0,x1,y0,y1):
     r=(x0,x1,y0,y1)
     assert all(not intersects(r,b) for b in bounds),(name,r)
     rects.append(dict(name=name,bounds=r))
-rect('south arrival avenue',-6,6,-170,-147)
+rect('south arrival avenue',-8,8,-170,-147)
 rect('southern cross road',-153,153,-162,-154)
-rect('west longitudinal service road',-87.5,-79.5,-158,154)
-rect('east longitudinal service road',79.5,87.5,-158,154)
+rect('west longitudinal service road',-86.5,-80.5,-158,154)
+rect('east longitudinal service road',80.5,86.5,-158,154)
 rect('lower transverse road',-152,152,-85.5,-77.5)
 rect('middle transverse road',-152,152,-12,-4)
 rect('upper transverse road',-152,152,74,82)
 rect('north perimeter promenade',-155,155,150,157)
-rect('main axis between gate and hall',-6,6,-93,2)
+rect('main axis between gate and hall',-8,8,-93,2)
 rect('rear hall approach',-5,5,70,150)
 for site in sites:
     if site['key'] in ('gate','main_hall'):continue
@@ -198,14 +208,21 @@ for site in sites:
     start=-154 if site['y']==-120 else -77.5 if site['y']==-44 else -4 if site['y']==36 else 82
     rect('entrance '+site['key'],site['x']-4,site['x']+4,start,low)
 # Central grand plaza, no overlap with guidance or adjacent road boundaries.
-plaza=(-16,16,-67,-23)
+plaza=(-18,18,-70,-16)
 assert all(not intersects(plaza,b) for b in bounds)
-# Garden connections on the east of the central arrival zone.
-rect('east garden approach',16,75,-51,-45)
-rect('east garden north walk',44,50,-45,-19)
-rect('east garden south walk',44,50,-69,-51)
-rect('east garden upper connector',44,83.5,-19,-15)
-rect('east garden lower connector',44,83.5,-73,-69)
+# The garden is a curved pedestrian link, not a rectangular road grid.
+curve_controls=[(18,-45),(26,-46),(35,-52),(44,-53),(55,-46),(65,-37),(74,-39),(80.5,-45)]
+def catmull(points):
+    pts=[]
+    for i in range(len(points)-1):
+        p0=Vector(points[max(0,i-1)]);p1=Vector(points[i]);p2=Vector(points[i+1]);p3=Vector(points[min(len(points)-1,i+2)])
+        for j in range(8):
+            t=j/8
+            pts.append(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t))
+    pts.append(Vector(points[-1]));return pts
+curve_points=catmull(curve_controls)
+garden_clearances=[(min(a.x,b.x)-2.8,max(a.x,b.x)+2.8,min(a.y,b.y)-2.8,max(a.y,b.y)+2.8) for a,b in zip(curve_points,curve_points[1:])]
+assert all(not intersects(r,b) for r in garden_clearances for b in bounds)
 # Include slope breakpoints and subdivide road cells along ramp directions.
 rb=[r['bounds'] for r in rects]
 xx=sorted({t for r in rb for t in r[:2]})
@@ -215,10 +232,39 @@ for a,b in zip(xx,xx[1:]):
     for c,d in zip(yy,yy[1:]):
         if any(l<=(a+b)/2<=r and lo<=(c+d)/2<=hi for l,r,lo,hi in rb):
             n=len(vertices);vertices.extend((x,y,terrain_z(x,y)+.25) for x,y in ((a,c),(b,c),(b,d),(a,d)));faces.append((n,n+1,n+2,n+3))
-road=geom('single connected FL02 road mesh',vertices,faces,roadmat,roads_col);uv(road,lambda x,y:(x/12,y/12))
+road=geom('hierarchical connected FL02 road mesh',vertices,faces,roadmat,roads_col);uv(road,lambda x,y:(x/12,y/12))
+road.data.materials.append(service_mat)
+for poly in road.data.polygons:
+    mx=sum(road.data.vertices[i].co.x for i in poly.vertices)/len(poly.vertices)
+    my=sum(road.data.vertices[i].co.y for i in poly.vertices)/len(poly.vertices)
+    primary=abs(mx)<=8.01 and (my<-147 or -93<=my<=2)
+    poly.material_index=0 if primary else 1
+# Continuous curved ribbon; slight height difference avoids z-fighting
+# at the two small intersections with the plaza and service road.
+cv=[];cf=[]
+for i,p in enumerate(curve_points):
+    t=curve_points[min(i+1,len(curve_points)-1)]-curve_points[max(0,i-1)]
+    t.normalize();n=Vector((-t.y,t.x))*2.2
+    for q in (p-n,p+n):
+        cv.append((q.x,q.y,terrain_z(q.x,q.y)+.27))
+for i in range(len(curve_points)-1):cf.append((2*i,2*i+2,2*i+3,2*i+1))
+garden_path=geom('curved garden pedestrian path',cv,cf,service_mat,roads_col)
+uv(garden_path,lambda x,y:(x/12,y/12))
+# Readable broad ceremonial stair surfaces follow the existing ramp. These
+# are assembly-only: no object inside a locked master is edited.
+def broad_stairs(y0,y1,n,width):
+    vs=[];fs=[]
+    for i in range(n):
+        a=y0+(y1-y0)*i/n;b=y0+(y1-y0)*(i+1)/n
+        z=level(b)+.065;prev=level(a)+.065
+        j=len(vs);vs.extend([(-width/2,a,prev),(width/2,a,prev),(-width/2,a,z),(width/2,a,z),(-width/2,b,z),(width/2,b,z)])
+        fs.extend([(j,j+1,j+3,j+2),(j+2,j+3,j+5,j+4)])
+    o=geom('ceremonial ascending stone stairs',vs,fs,roadmat,roads_col);uv(o,lambda x,y:(x/12,y/12))
+broad_stairs(-91,-71,7,12.8)
+broad_stairs(-15,2,10,12.8)
 # Broad inlaid ceremonial court drawn over real stone capture, no micro geometry.
-atlas=Image.new('RGB',(1024,1408))
-for iy,y in enumerate(range(0,1408,256)):
+atlas=Image.new('RGB',(1024,1536))
+for iy,y in enumerate(range(0,1536,256)):
     for ix,x in enumerate(range(0,1024,256)):
         t=stone.resize((256,256),Image.Resampling.LANCZOS)
         if ix%2:t=ImageOps.mirror(t)
@@ -227,8 +273,8 @@ for iy,y in enumerate(range(0,1408,256)):
 ov=Image.new('RGBA',atlas.size);d=ImageDraw.Draw(ov)
 dark=(39,66,55,220);gold=(184,151,82,235);jade=(53,101,83,145)
 for off,c,lw in [(24,dark,12),(49,gold,8),(72,dark,6)]:
-    d.rectangle((off,off,1024-off,1408-off),outline=c,width=lw)
-cx,cy=512,704
+    d.rectangle((off,off,1024-off,1536-off),outline=c,width=lw)
+cx,cy=512,768
 for r,c,lw in [(385,dark,20),(351,gold,10),(321,dark,12),(130,gold,9)]:
     d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=c,width=lw)
 for i in range(8):
@@ -237,15 +283,16 @@ for i in range(8):
     d.polygon(pts,fill=jade,outline=gold)
 plaza_path=out/'FL02_GRAND_PLAZA_ARTWORK.png';Image.alpha_composite(atlas.convert('RGBA'),ov).convert('RGB').save(plaza_path)
 pm=image_material('TSM01 ceremonial stone inlay',plaza_path,False)
-pl=geom('grand central plaza',[(x,y,.65) for x,y in ((-16,-67),(16,-67),(16,-23),(-16,-23))],[(0,1,2,3)],pm,roads_col)
-uv(pl,lambda x,y:((x+16)/32,(y+67)/44))
+pl=geom('grand central plaza',[(x,y,level(y)+.075) for x,y in ((-18,-70),(18,-70),(18,-16),(-18,-16))],[(0,1,2,3)],pm,roads_col)
+uv(pl,lambda x,y:((x+18)/36,(y+70)/54))
 # Common landscape only: real tree/garden/rock collections, outside all compounds.
 rng=random.Random(20261224);plant_records=[]
 def plant(asset,name,x,y,width,rot=0):
     c,a=asset;dx,dy,dz=a['size'];s=width/max(dx,dy)
     radius=width*.51
     if any(intersects((x-radius,x+radius,y-radius,y+radius),b) for b in bounds):return False
-    if any(intersects((x-radius,x+radius,y-radius,y+radius),b) for b in rb+[plaza]):return False
+    if any(intersects((x-radius,x+radius,y-radius,y+radius),b) for b in rb+[plaza]+garden_clearances):return False
+    if abs(x)+radius>W/2 or abs(y)+radius>H/2:return False
     ob=bpy.data.objects.new(name,None);land.objects.link(ob);ob.instance_type='COLLECTION';ob.instance_collection=c
     ob.location=(x,y,terrain_z(x,y)+.02);ob.scale=(s,)*3;ob.rotation_euler.z=math.radians(rot)
     plant_records.append({'name':name,'source':a['collection'],'xy':[x,y],'scale':s})
@@ -270,15 +317,34 @@ for x,y,w in [(-57,-132,12),(-57,-111,11),(57,-131,12),(57,-110,11),(-60,20,12),
     plant(blossom if y<0 else oak,'inner ceremonial grove',x,y,w,rng.randrange(360))
 for x,y in [(-64,-145),(64,-145),(-47,-99),(47,-99),(-56,14),(56,14),(-55,63),(55,63)]:
     plant(garden,'transition planting',x,y,8.0,rng.randrange(360))
+# Fill the broad negative space in TSM01 with clustered groves, rather
+# than a uniform tree grid. Keep clear circulation and all 13 footprints.
+cluster_centers=[(-57,-136),(-57,-108),(57,-137),(57,-108),(-56,19),(-56,52),(57,17),(57,52),
+                 (30,-64),(65,-62),(32,-25),(62,-24),(-15,154),(18,153)]
+for idx,(cx,cy) in enumerate(cluster_centers):
+    for j in range(18):
+        angle=rng.uniform(0,math.tau);r=rng.uniform(2,18)
+        x=cx+r*math.cos(angle);y=cy+r*math.sin(angle)
+        if any(math.hypot(x-q['xy'][0],y-q['xy'][1])<5.8 for q in plant_records if 'tree' in q['name'] or 'canopy' in q['name'] or 'grove' in q['name']):continue
+        if plant(blossom if (idx+j)%6==0 else oak if j%3 else maple,'cluster mature canopy',x,y,rng.uniform(9,14),rng.randrange(360)):
+            dx=rng.uniform(-3,3);dy=rng.uniform(-3,3)
+            plant(garden if j%2 else bamboo,'cluster understory',x+dx,y+dy,rng.uniform(4,6),rng.randrange(360))
+# Natural edge bands: irregular clustered rocks and canopy break the
+# rectangular model silhouette while preserving the boundary of the site.
+for side in (-1,1):
+    for y in range(-140,146,17):
+        x=side*(161+rng.uniform(3,10));yy=y+rng.uniform(-5,5)
+        plant(rock,'outer hill rock cluster',x,yy,rng.uniform(6,9),rng.randrange(360))
+        plant(oak if y%3 else maple,'outer mountain canopy',side*(165+rng.uniform(-2,5)),yy+5,rng.uniform(10,13),rng.randrange(360))
 # Unified lighting/cameras: do not inherit 13 different scene lights.
 world=bpy.data.worlds.new('TSM01 unified sky');world.use_nodes=True;scene.world=world
-bg=world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.62,.69,.76,1);bg.inputs[1].default_value=.62
-sun=bpy.data.lights.new('TSM01 broad daylight','SUN');sun.energy=2.7;sun.angle=math.radians(8)
+bg=world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.62,.69,.76,1);bg.inputs[1].default_value=.85
+sun=bpy.data.lights.new('TSM01 broad daylight','SUN');sun.energy=2.8;sun.angle=math.radians(5)
 so=bpy.data.objects.new('TSM01 broad daylight',sun);root.objects.link(so);so.rotation_euler=(math.radians(28),math.radians(-32),math.radians(-24))
 scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=True
 scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
-scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.05
+scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.25
 el=math.asin(13/25);direction=Vector((math.cos(el)/math.sqrt(2),-math.cos(el)/math.sqrt(2),math.sin(el)))
 def camera(name,target,scale,top=False):
     d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=1800
@@ -295,9 +361,9 @@ scene.camera=views[0][1];bpy.context.window.scene=scene
 # Save only the assembly scene and its actual dependencies. No changes to the
 # original input files. Source textures and new artwork are packed.
 bpy.ops.file.pack_all()
-master=out/'TSM01_TOTAL_SECT_MASTER.blend'
+master=out/'TSM02_TOTAL_SECT_MASTER.blend'
 bpy.data.libraries.write(str(master),{scene},fake_user=True,compress=True)
-rec={'revision':plan['revision'],'status':'CANDIDATE_NOT_BEAUTY_LOCKED','lock':plan['lock'],'extent':plan['extent'],'sites':input_receipts,'road_regions':rects,'road_quads':len(faces),'plaza_bounds':plaza,'terrain_levels':[0,.6,1.6,2.8],'common_planting':plant_records,'verified_landscape_libraries':sorted(verified),'ground_source_image':im.name,'ground_source_crop':best[2],'ground_artwork_sha256':sha(ground_path),'road_artwork_sha256':sha(road_path),'plaza_artwork_sha256':sha(plaza_path),'master_sha256':sha(master),'images':{},'note':'Offline assembly; original compounds immutable. Footprint nonoverlap checked at planned bounds, no Godot collision or runtime acceptance.'}
+rec={'revision':plan['revision'],'status':'CANDIDATE_NOT_BEAUTY_LOCKED','lock':plan['lock'],'extent':plan['extent'],'sites':input_receipts,'road_regions':rects,'road_quads':len(faces),'plaza_bounds':plaza,'terrain_levels':[0,2.8,6.8,11.5],'parent_run':51561447352,'garden_curve_points':[list(p) for p in curve_points],'ceremonial_stairs':2,'common_planting':plant_records,'verified_landscape_libraries':sorted(verified),'ground_source_image':im.name,'ground_source_crop':best[2],'ground_artwork_sha256':sha(ground_path),'road_artwork_sha256':sha(road_path),'plaza_artwork_sha256':sha(plaza_path),'master_sha256':sha(master),'images':{},'note':'Offline assembly; original compounds immutable. Footprint nonoverlap checked at planned bounds, no Godot collision or runtime acceptance.'}
 def write():(out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
 write()
 for n,c in views:
@@ -305,4 +371,4 @@ for n,c in views:
     bpy.ops.render.render(scene=scene.name,write_still=True)
     rec['images'][n+'.png']=sha(out/(n+'.png'));write()
 assert all(sha(next((masters/s['key']).glob('*.blend')))==s['sha256'] for s in sites)
-print('TSM01_REAL_RENDER',len(input_receipts),len(rec['images']),len(plant_records),flush=True)
+print('TSM02_REAL_RENDER',len(input_receipts),len(rec['images']),len(plant_records),flush=True)
