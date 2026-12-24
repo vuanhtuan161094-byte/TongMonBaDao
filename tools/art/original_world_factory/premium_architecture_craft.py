@@ -9,7 +9,7 @@ def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 source_hash=sha(src)
 bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False)
-scene=bpy.context.scene;scene.name='DAN_VIEN_R08_PREMIUM_CRAFT'
+scene=bpy.context.scene;scene.name='DAN_VIEN_R09_MATERIAL_AND_COMPOSITION'
 rng=random.Random(82026)
 M={};masters={};modules={};instances=[];hidden=[]
 def mat(name,col,rough,metal=0,scale=12,variation=.15,bump=.025):
@@ -100,6 +100,9 @@ for i in range(8):
 for i in range(6):
     x=-6.4+12.8*i/5
     place(c,'AK01_second_tier_%02d'%i,x,15.12,8.28,.58)
+for i in range(4):
+    x=-4.2+8.4*i/3
+    place(c,'AK01_third_tier_%02d'%i,x,16.13,12.35,.54)
 # AK02: cast ornamental ridge terminals; stylized cloud-beast rather than generic fin.
 family('AK02','ROOF_CREST');c=module('AK02','CLOUD_BEAST_RIDGE')
 box(c,'ridge saddle',(0,0,.10),(1.65,.48,.20),'teal',.05)
@@ -137,6 +140,11 @@ for i in range(7):
     if i==3:continue
     x=-18.5*.81/2+(i+.5)*18.5*.81/7
     place(c,'AK03_ground_panel_%02d'%i,x,15.09,1.38,.96)
+# Upper tiers receive the same ornamental vocabulary, fitted to their bays.
+for li,w,bays,cy,z,d,sc in [(2,12.8,5,18.1,6.36,5.8,.79),(3,8.4,3,18.1,10.68,3.9,.72)]:
+    for i in range(bays):
+        x=-w*.81/2+(i+.5)*w*.81/bays
+        place(c,'AK03_tier_%d_panel_%02d'%(li,i),x,cy-d*.68/2-.19,z,sc)
 pnl=module('AK03','CEREMONIAL_PLAQUE')
 box(pnl,'plaque bronze surround',(0,0,.36),(3.65,.21,.76),'gold',.09)
 box(pnl,'plaque lacquer field',(0,-.14,.36),(3.34,.10,.57),'darkwood',.06)
@@ -177,7 +185,7 @@ for ix in range(-38,38):
         x=(ix+.5)*step;y=(iy+.5)*step
         if not any(abs(x-a)<=w/2 and abs(y-b)<=d/2 for a,b,w,d in regions):continue
         k=rng.choices(range(5),[3,3,4,2,1])[0];v,f=batches[k];off=len(v)
-        r=.392;top=.045+rng.uniform(-.003,.003);bottom=-.035;bev=.016
+        r=.392;top=.045+rng.uniform(-.009,.009);bottom=-.035;bev=rng.uniform(.012,.027)
         # Closed slab, bevelled top edge, proper physical joints, no image plane.
         for zz,rr in [(bottom,r),(top-bev,r),(top,r-bev)]:
             v.extend([(x-rr,y-rr,zz),(x+rr,y-rr,zz),(x+rr,y+rr,zz),(x-rr,y+rr,zz)])
@@ -187,6 +195,33 @@ for ix in range(-38,38):
         f.append((off+8,off+9,off+10,off+11))
 for k,(v,f) in batches.items():
     if v:mesh(ground,'continuous flagstone palette %d'%k,v,f,'pave'+str(k))
+# R09 stone finish: real world-space multi-scale mineral variation rather
+# than each batch stretching one Generated-coordinate noise over 60 units.
+def stone_finish(m,base):
+    nt=m.node_tree;n=nt.nodes;links=nt.links;p=n.get('Principled BSDF')
+    coord=n.new('ShaderNodeTexCoord')
+    macro=n.new('ShaderNodeTexNoise');macro.inputs['Scale'].default_value=2.7;macro.inputs['Detail'].default_value=5;macro.inputs['Roughness'].default_value=.72
+    fine=n.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=34;fine.inputs['Detail'].default_value=3.5
+    for t in (macro,fine):links.new(coord.outputs['Object'],t.inputs['Vector'])
+    mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.53
+    links.new(macro.outputs['Fac'],mix.inputs[1]);links.new(fine.outputs['Fac'],mix.inputs[2])
+    ramp=n.new('ShaderNodeValToRGB')
+    for i,(pos,factor) in enumerate(((.05,.51),(.80,1.25))):
+        e=ramp.color_ramp.elements[i];e.position=pos;e.color=(*(min(1,v*factor) for v in base),1)
+    e=ramp.color_ramp.elements.new(.38);e.color=(*(v*.91 for v in base),1)
+    links.new(mix.outputs[0],ramp.inputs[0]);links.new(ramp.outputs[0],p.inputs['Base Color'])
+    bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.46;bump.inputs['Distance'].default_value=.027
+    links.new(fine.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs[0],p.inputs['Normal'])
+    rough=n.new('ShaderNodeMapRange');rough.inputs['To Min'].default_value=.68;rough.inputs['To Max'].default_value=.94
+    links.new(macro.outputs['Fac'],rough.inputs['Value']);links.new(rough.outputs[0],p.inputs['Roughness'])
+for i,base in enumerate([(.30,.30,.27),(.36,.35,.31),(.32,.33,.30),(.40,.38,.33),(.28,.29,.27)]):
+    stone_finish(M['pave'+str(i)],base)
+# No square gap between production wing and main court: transverse bridges
+# over the planted drainage verge, rather than covering the entire garden.
+for k,yy in enumerate((-8.8,0,8.8)):
+    for ix in range(3):
+        for iy in range(4):
+            box(ground,'service crossing %d'%k,(12.0+(ix+.5)*.8,yy+(iy-1.5)*.8,.005),(.786,.786,.09),'pave'+str((ix+iy+k)%5),.012)
 # AK05: real functional bronze stove with firebox, flanged chamber, vent,
 # raised cloud bands and sculpted lotus crown. Shared across all nine.
 family('AK05','ALCHEMY_VESSELS');c=module('AK05','LOTUS_CLOUD_FURNACE')
@@ -272,10 +307,74 @@ box(table,'herb sorting tray',(.55,-.26,1.09),(1.10,.38,.065),'darkwood')
 for k in range(9):
     x=.11+k*.106
     path(table,'root bundle',[(x,-.37,1.13),(x+.06,-.25,1.17),(x+.025,-.16,1.14)],.035,'herb_dry',2)
-place(cab,'AK06_cabinet_A',18.15,8.7,.055,1,90)
-place(cab,'AK06_cabinet_B',18.15,5.5,.055,1,90)
+place(cab,'AK06_cabinet_A',18.15,8.7,.055,1,-90)
+place(cab,'AK06_cabinet_B',18.15,5.5,.055,1,-90)
 for n,(x,y) in enumerate([(17.2,-8.2),(20.7,-8.2),(24.2,-8.2)],1):place(rack,'AK06_drying_rack_%02d'%n,x,y,.06,1)
 for n,(x,y) in enumerate([(16.3,-2.2),(16.3,1.2)],1):place(table,'AK06_prep_table_%02d'%n,x,y,.055,1,90)
+# R09 grain aligned along timber length; physically based weathered lacquer and wood.
+for key in ('timber','darkwood','lacquer'):
+    m=M[key];nt=m.node_tree;n=nt.nodes;l=nt.links;p=n.get('Principled BSDF')
+    coord=n.new('ShaderNodeTexCoord');scale=n.new('ShaderNodeVectorMath');scale.operation='MULTIPLY';scale.inputs[1].default_value=(5.0,42.0,3.0)
+    l.new(coord.outputs['Object'],scale.inputs[0])
+    noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=1.8;noise.inputs['Detail'].default_value=4
+    l.new(scale.outputs[0],noise.inputs['Vector'])
+    ramp=next(q for q in n if q.bl_idname=='ShaderNodeValToRGB')
+    l.new(noise.outputs['Fac'],ramp.inputs[0])
+    bump=next(q for q in n if q.bl_idname=='ShaderNodeBump');bump.inputs['Strength'].default_value=.33;bump.inputs['Distance'].default_value=.018
+    l.new(noise.outputs['Fac'],bump.inputs['Height'])
+# Tie the existing rural production wing to the hall with a real covered
+# preparation gallery, leaving its actual source building unchanged.
+gallery=module('AK06','COVERED_PREPARATION_GALLERY')
+box(gallery,'gallery stone threshold',(0,0,.09),(8.5,3.5,.18),'stone')
+for x in (-3.9,-1.3,1.3,3.9):
+    for y in (-1.34,1.34):
+        box(gallery,'stone foot',(x,y,.22),(.37,.37,.26),'stone_edge')
+        path(gallery,'lacquered gallery column',[(x,y,.34),(x,y,3.05)],.13,'lacquer',4)
+for y in (-1.34,1.34):
+    box(gallery,'gallery beam',(0,y,3.02),(8.3,.23,.25),'teal')
+    box(gallery,'gold beam fillet',(0,y,2.92),(8.3,.25,.035),'gold',.008)
+# Four hip roof panels with curved tile runs; no copied building or proxy cube.
+def gallery_pt(side,u,t):
+    w=4.65*(1-t)+2.45*t;d=2.05*(1-t)
+    x,y=(u*w,(1 if side==0 else -1)*d) if side<2 else ((1 if side==2 else -1)*w,u*d)
+    return (x,y,3.17+1.05*(.25*t+.75*t*t)+.19*abs(u)**6*(1-t)**2)
+for side in range(4):
+    nu=48 if side<2 else 24;nt=12
+    vv=[gallery_pt(side,-1+2*i/nu,j/nt) for j in range(nt+1) for i in range(nu+1)]
+    ff=[(j*(nu+1)+i,j*(nu+1)+i+1,(j+1)*(nu+1)+i+1,(j+1)*(nu+1)+i) for j in range(nt) for i in range(nu)]
+    if side in (0,3):ff=[tuple(reversed(f)) for f in ff]
+    roofob=mesh(gallery,'curved gallery roof deck',vv,ff,'teal',True)
+    solid=roofob.modifiers.new('roof thickness','SOLIDIFY');solid.thickness=.10;solid.offset=-1
+    for i in range(nu):
+        path(gallery,'glazed tile roll',[tuple(Vector(gallery_pt(side,-1+2*(i+.5)/nu,j/16))+Vector((0,0,.04))) for j in range(17)],.047,'teal',2)
+    path(gallery,'eave trim',[gallery_pt(side,-1+2*i/40,0) for i in range(41)],.065,'gold',2)
+path(gallery,'roof ridge',[(-2.45,0,4.27),(0,0,4.25),(2.45,0,4.27)],.10,'teal',3)
+# Shelter medicine cabinets and preparation tables along west edge of service
+# court. Preserve clear access from main courtyard.
+place(gallery,'AK06_working_gallery',17.0,3.1,.055,1,90)
+# Reposition cabinets to the gallery rear, faces looking west into aisle.
+for name,y in [('AK06_cabinet_A',5.3),('AK06_cabinet_B',2.1)]:
+    ob=bpy.data.objects.get(name);ob.location=(18.02,y,.24)
+    next(r for r in instances if r['name']==name)['position']=list(ob.location)
+for name,y in [('AK06_prep_table_01',-2.6),('AK06_prep_table_02',.0)]:
+    ob=bpy.data.objects.get(name);ob.location=(15.5,y,.055)
+    next(r for r in instances if r['name']==name)['position']=list(ob.location)
+# Refine the existing furnace silhouette, not a new unrelated design.
+c=modules['AK05_LOTUS_CLOUD_FURNACE']
+for sgn in (-1,1):
+    # Cast beast-head cheek plates and brow, supporting scroll handles.
+    lathe(c,'handle boss',[(.01,0),(.18,0),(.20,.05),(.13,.10),(.01,.12)],'bronze',32,(sgn*.99,0,1.82))
+    path(c,'beast brow',[(sgn*(1.00+.16*math.cos(t)),-.16,1.94+.12*math.sin(t)) for t in [i*math.pi/24 for i in range(25)]],.031,'gold',3)
+for i in range(12):
+    a=i*math.tau/12
+    pts=[]
+    for j in range(42):
+        t=j*math.tau/41
+        ang=a+.12*math.sin(t)+.026*math.sin(3*t)
+        z=1.78+.083*math.cos(t)
+        rad=1.115+.015*math.cos(t)
+        pts.append((rad*math.cos(ang),rad*math.sin(ang),z))
+    path(c,'upper cast scroll band',pts,.018,'patina',2,True)
 # Use separate master asset collections, not modified locked sources.
 # Mark each module as an asset, save its local-origin master separately.
 for c in modules.values():
@@ -304,13 +403,13 @@ bpy.ops.file.pack_all()
 # Collection libraries are separate from site master; never overwrite originals.
 library=out/'AK01_AK06_CRAFT_MASTER.blend'
 bpy.data.libraries.write(str(library),set(masters.values()),fake_user=True,compress=True)
-dest=out/'DAN_VIEN_R08_MASTER.blend'
+dest=out/'DAN_VIEN_R09_MASTER.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
 rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','source_r07_sha256':source_hash,'site':[60,52],'court':[24,24],
      'family_collections':{k:{'collection':v.name,'modules':[c.name for c in v.children]} for k,v in masters.items()},
      'instances':instances,'hidden_R07_candidate_objects':hidden,'new_paving_slabs':sum(len(v)//12 for v,f in batches.values()),
      'materials':list(M),'master_sha256':sha(dest),'library_sha256':sha(library),'images':{},
-     'notes':['Independent Blender procedural craft informed by previous ACA/JX3D work; not native ACA addon output','R07 original file not modified','No gameplay or Godot changes','Visual quality pending owner review']}
+     'revision':'R09_MATERIAL_AND_COMPOSITION','parent_beauty_run':51491852720,'notes':['Independent Blender procedural craft informed by previous ACA/JX3D work; not native ACA addon output','R07 original file not modified','No gameplay or Godot changes','Visual quality pending owner review']}
 def write(): (out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
 write()
 for name,camera in views:
@@ -318,4 +417,4 @@ for name,camera in views:
     bpy.ops.render.render(write_still=True)
     rec['images'][name+'.png']=sha(out/(name+'.png'));write()
 assert sha(src)==source_hash
-print('R08_CRAFT_RENDER',len(rec['images']),len(masters),len(modules),len(instances),flush=True)
+print('R09_CRAFT_RENDER',len(rec['images']),len(masters),len(modules),len(instances),flush=True)
