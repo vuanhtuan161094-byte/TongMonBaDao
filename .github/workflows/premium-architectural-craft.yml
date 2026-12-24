@@ -35,7 +35,7 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
           (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
           tar -xf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
-      - name: Derive AK01-AK06 and render R08
+      - name: Derive AK01-AK06 and render R09
         shell: bash
         run: |
           set -euo pipefail
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: R08-craft-beauty-${{ github.sha }}
+          name: R09-craft-beauty-${{ github.sha }}
           path: |
             ${{ runner.temp }}/craft-output/*.png
             ${{ runner.temp }}/craft-output/receipt.json
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: R08-craft-editable-${{ github.sha }}
+          name: R09-craft-editable-${{ github.sha }}
           path: |
             ${{ runner.temp }}/craft-output/*.blend
             ${{ runner.temp }}/craft-output/receipt.json
