@@ -168,3 +168,6 @@ Direct F19 pigment-derived isolated candidate, 72 actual composite frames 1280×
 
 ## F03 Spiritual Energy — Phi Yến candidate (2026-12-24 ICT)
 Actual new semi-transparent advected energy craft, 72 composited frames 1280×720/60fps, no solid blade or water simulation. Candidate visual REWORK / no expansion. [Scoped receipt and exact private source archive](../../../../tools/vfx/studio_v2/f03_spiritual_energy/README.md). No native, gameplay, Save, HOLD or main changes.
+
+## F03 Premium Spiritual Energy Material — 2026-12-24 ICT
+72 actual offline frames; new five-depth-layer density/flow and separate coverage/emission, same actor fixture and stage timeline. [Source receipt](../../../../tools/vfx/studio_v2/f03_premium_spiritual_material/README.md). Candidate visual REWORK/no expansion. Verified private archive. No native, gameplay, Save, HOLD or main change.
