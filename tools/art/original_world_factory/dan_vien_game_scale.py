@@ -115,6 +115,7 @@ for ob in list(old.all_objects):
 # Hide the derived paving collection itself as well: collection instances and
 # hidden view-layer objects must not leave the R09 floor visible.
 old.hide_render=True
+bpy.context.view_layer.update()
 regions=[(0,-1,24,24),(0,-19.4,9,13.2),(0,13.1,26,4.5),
  (-20,-13.7,16,3.2),(20,-13.7,16,3.2),(-20,12.4,16,3.2),(20,12.4,16,3.2),
  (-20.7,-.8,2.3,24),(20.4,-1,14.6,24)]
