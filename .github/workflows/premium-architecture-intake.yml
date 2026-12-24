@@ -1,0 +1,136 @@
+name: Premium architecture public source intake
+on:
+  push:
+    paths:
+      - '.github/workflows/premium-architecture-intake.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  intake:
+    if: contains(github.event.head_commit.message, '[premium-architecture-intake]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-library-index
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: locked-index
+      - name: Acquire only public free model files and record evidence
+        shell: bash
+        run: |
+          mkdir -p intake
+          python3 - <<'PY'
+          import concurrent.futures as cf
+          import hashlib,json,pathlib,re,struct,urllib.request,urllib.error
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin,urlparse
+          root=pathlib.Path('intake')
+          known=set()
+          for p in pathlib.Path('locked-index').rglob('*.json'):
+              j=json.loads(p.read_text())
+              if isinstance(j,dict):
+                  for k in ('source_sha256','library_sha256'):
+                      if j.get(k):known.add(j[k])
+          def fetch(url,limit=65*1024*1024):
+              req=urllib.request.Request(url,headers={'User-Agent':'TMB public source intake/1.0','Accept':'*/*'})
+              with urllib.request.urlopen(req,timeout=22) as r:
+                  b=r.read(limit+1)
+                  if len(b)>limit:raise ValueError('size cap')
+                  return b,r.geturl()
+          sources=[
+              ('P5','mint_chinese_pagoda','https://mint.gg/free-3d-models/chinese-pagoda','https://cdn.mint.gg/owned-artifacts/af8ec03abc23a9f32cf4c27dae08ec43584c1e825917d31374c17301acfbb48d','CC0; pre-existing AI-generated mesh; not JX3D'),
+              ('P5','mint_temple_of_heaven','https://mint.gg/free-3d-models/temple-of-heaven','https://cdn.mint.gg/owned-artifacts/a3644a41ed77cdf1bf168284216ceb9ceba65e3478015514124df8a51f93bf29','CC0; pre-existing AI-generated mesh; not JX3D'),
+              ('P5','mint_chinese_courtyard_house','https://mint.gg/free-3d-models/chinese-courtyard-house','https://cdn.mint.gg/owned-artifacts/3aad5b5fc08076c6942ab9db35edbede5a9332198c9f39623a251b33e0af3c2a','CC0; pre-existing AI-generated mesh; not JX3D'),
+              ('P2','zenodo_bronze_ding','https://zenodo.org/records/10244202','https://zenodo.org/records/10244202/files/300371f38b92494fbb2a5f1709db2104.glb?download=1','Photogrammetry; retain original provenance; review source license'),
+          ]
+          def inspect_glb(b):
+              magic,ver,total=struct.unpack_from('<4sII',b,0)
+              if magic!=b'glTF' or ver!=2 or total!=len(b):raise ValueError('not complete GLB 2.0')
+              n,typ=struct.unpack_from('<I4s',b,12)
+              if typ!=b'JSON':raise ValueError('missing JSON chunk')
+              d=json.loads(b[20:20+n])
+              if not d.get('meshes'):raise ValueError('no mesh')
+              images=d.get('images',[])
+              embedded=sum('bufferView' in i or str(i.get('uri','')).startswith('data:') for i in images)
+              if not images or embedded!=len(images) or not d.get('textures'):raise ValueError('missing embedded texture')
+              return {'meshes':len(d['meshes']),'materials':len(d.get('materials',[])),'images':len(images),'textures':len(d.get('textures',[]))}
+          def one(row):
+              group,name,page,url,provenance=row
+              r=dict(group=group,name=name,page=page,url=url,provenance=provenance)
+              try:
+                  b,final=fetch(url)
+                  if name.startswith('zenodo') and hashlib.md5(b).hexdigest()!='e04254d714ee93a9afd9a6eddf262a9c':raise ValueError('provider MD5 mismatch')
+                  info=inspect_glb(b);h=hashlib.sha256(b).hexdigest()
+                  r.update(info,sha256=h,bytes=len(b),resolved_url=final)
+                  if h in known:r['status']='SKIP_LOCKED_EXACT_SHA'
+                  else:
+                      (root/(name+'.glb')).write_bytes(b)
+                      r['status']='DOWNLOADED_TEXTURED_CANDIDATE'
+              except Exception as e:r.update(status='HOLD',error=str(e))
+              return r
+          # Chinese source pages: only inspect normal public download links.
+          # Never guess private CDN identifiers, use account credentials, or bypass authentication.
+          cg=[
+              ('P1',134752,'carved hall',2),('P1',123955,'carved palace lantern',4),
+              ('P2',108475,'alchemy furnace',3),('P3',133039,'medicine shop',27),
+              ('P4',133048,'Tang double tower gate',21),('P4',134885,'ornamented stone podium',2),
+              ('P4',124153,'stone lion',3),('P5',132759,'double storey pavilion',15),
+              ('P5',133211,'double eaved pavilion',2),('P5',115490,'floating fantasy palace',3),
+              ('P5',128592,'multi-court compound',31),
+          ]
+          class Links(HTMLParser):
+              def __init__(self):super().__init__();self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='a' and a.get('href'):self.links.append(a['href'])
+          def chinese(row):
+              group,id,name,tex=row;url=f'https://www.cgmszj.com/model/{id}.html'
+              r=dict(group=group,id=id,name=name,page=url,provider_texture_count=tex)
+              try:
+                  b,final=fetch(url,4*1024*1024)
+                  parser=Links();parser.feed(b.decode('utf-8',errors='replace'))
+                  candidates=[]
+                  for href in parser.links:
+                      link=urljoin(final,href);u=urlparse(link)
+                      if u.scheme=='https' and (u.hostname=='cgmszj.com' or str(u.hostname).endswith('.cgmszj.com')) and u.path.lower().endswith('.glb'):
+                          candidates.append(link)
+                  r['public_glb_links']=sorted(set(candidates))
+                  if not candidates:r['status']='HOLD_NO_PUBLIC_DIRECT_GLB_LINK'
+                  else:
+                      # Only explicit free listings and advertised textured GLB binaries.
+                      if '免费' not in b.decode('utf-8',errors='replace'):raise ValueError('free status not visible')
+                      for link in sorted(set(candidates))[:3]:
+                          try:
+                              model,res=fetch(link);info=inspect_glb(model);h=hashlib.sha256(model).hexdigest()
+                              r.update(info,sha256=h,bytes=len(model),resolved_url=res)
+                              if h in known:r['status']='SKIP_LOCKED_EXACT_SHA'
+                              else:
+                                  (root/f'cgmszj_{id}.glb').write_bytes(model);r['status']='DOWNLOADED_TEXTURED_CANDIDATE'
+                              break
+                          except Exception as e:r['error']=str(e)
+                      if 'status' not in r:r['status']='HOLD_NO_VERIFIED_TEXTURED_GLB'
+              except Exception as e:r.update(status='HOLD_PUBLIC_PAGE_UNAVAILABLE',error=str(e))
+              return r
+          with cf.ThreadPoolExecutor(max_workers=5) as pool:
+              records=list(pool.map(one,sources))+list(pool.map(chinese,cg))
+          seen=set(known)
+          for r in records:
+              if r.get('status')!='DOWNLOADED_TEXTURED_CANDIDATE':continue
+              h=r['sha256'];name=r.get('name') if 'id' not in r else 'cgmszj_'+str(r['id'])
+              if h in seen:
+                  (root/(name+'.glb')).unlink(missing_ok=True);r['status']='SKIP_DUPLICATE_SHA'
+              else:seen.add(h)
+          receipt={'scope':'public-source acquisition only, no beauty acceptance, no game changes','locked_sha_count':len(known),'dedup_limit':'exact source/library hashes from 26 manifests and within batch; other Drive archives name-screened, inner contents not exhaustively compared','records':records}
+          (root/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
+          print(json.dumps(receipt,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premium-architecture-source-intake-r1
+          path: intake/
+          if-no-files-found: error
+          retention-days: 30
