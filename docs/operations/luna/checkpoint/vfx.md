@@ -156,3 +156,6 @@ Owner A parallel F03 source art; exact R9 and SSC07 §31 selected design retaine
 
 ## F03 R1 owner rejection — 2026-12-24 ICT
 **REJECTED_ART — owner 2026-12-24 ICT.** Historical failed candidate only. Do not reuse R1 art, composition or adapter as production base. Thin pale trails, weak contact, absent actor choreography and premature multiplication violate Handbook P1–P4. Preserve source and private archive for history; F03 R9/SSC07 §31 unchanged. Strict production authorized, no gameplay, Save, HOLD or main change.
+
+## F03 strict Phi Yến — P3 REWORK (2026-12-24 ICT)
+Exact F19, Hàng Long R9.4, C15 R7.1, FX08 R2 recovered and verified; 360-frame actual isolated offline rehearsal. R1 remains REJECTED_ART; no expansion, no P4/P5 or art acceptance. [Scoped source receipt](../../../../tools/vfx/studio_v2/f03_strict_phi_yen/README.md) records exact source and verified private Drive delta. Other lanes, native VFX HOLD, gameplay, Save and main unchanged.
