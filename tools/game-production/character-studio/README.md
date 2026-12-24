@@ -16,6 +16,8 @@ Use the current [R11 art checkpoint](../../../docs/operations/luna/checkpoint/ar
 Current blocker is full-resolution anatomical source and reliable hand/foot/hip/shoulder fit; proceed with that specific dependency rather than repeating source survey or rendering another combat clip on a failed rig.
 
 ### Shared lineage and responsibilities
+**JX3-04 R15 · 24/12/2026.** [Godot review scene](r15/README.md) plays R14 plus transitions. Review the saddle, grip, takeoff and seated posture. Owner approval pending.
+
 **JX3-04 R14 · 24/12/2026.** [Sixteen offline motion ranges](r14/README.md) extend the R13 visual copy. Owner priority is full-body motion. Reuse the existing deer rig only for rider review. No new runtime, combat or VFX authorization.
 
 **JX3-04 R13 · 24/12/2026.** [R12–R13 comparison and editable rig](r13/README.md). Private offline candidate with twelve marked ranges and four detail replays. Owner review open. No runtime or batch authorization.
