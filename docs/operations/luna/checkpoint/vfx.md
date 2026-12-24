@@ -174,3 +174,6 @@ Actual new semi-transparent advected energy craft, 72 composited frames 1280×72
 
 ## F03 Celestial Energy — owner offline visual closure (2026-12-24 ICT)
 OWNER_ACCEPTED_OFFLINE_ART_LOCK for actual Phi Yen and energy material. Stop cosmetic iterations per owner. [Exact private archive and closure receipt](../../../../tools/vfx/studio_v2/f03_celestial_energy/README.md). Other realm/reserve/mastery outputs remain unrendered, no native/gameplay/Save/HOLD/main change. No new CI or rerender.
+
+## F03 Final Completion — offline variant review (2026-12-24 ICT)
+11 new 96-frame variant clips plus unchanged 72-frame Phi Yen LOCK in 1128-frame review; source delta and exact parent archived. [Scoped source receipt](../../../../tools/vfx/studio_v2/f03_final_completion/README.md). OFFLINE_VARIANT_REVIEW_OWNER_PENDING, no new owner visual lock, no native/gameplay/Save/HOLD/main changes. No cosmetic reopening of Phi Yen.
