@@ -1198,3 +1198,35 @@ jobs:
           path: ${{ runner.temp }}/wpf03/
           compression-level: 0
           retention-days: 7
+
+  r12-mpfb-exact-source:
+    if: ${{ contains(github.event.head_commit.message, 'r12 mpfb exact source recovery') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - name: Recover pinned public full-resolution anatomical source
+        run: |
+          set -euo pipefail
+          mkdir -p mpfb-source
+          B=https://raw.githubusercontent.com/makehumancommunity/mpfb2/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data
+          get() {
+            local path="$1" expected="$2" name="${1##*/}"
+            curl -fsSL --retry 2 --max-time 90 "$B/$path" -o "mpfb-source/$name"
+            test "$(git hash-object "mpfb-source/$name")" = "$expected"
+          }
+          get 3dobjs/base.obj d26635e9326e3cca30778fd7b9c00062b03cce09
+          get rigs/standard/rig.game_engine.json e0903a1bc1ed7aae1516b1a8d0fe3085bbc6e5f0
+          get rigs/standard/weights.game_engine.json c9366e4bfe5d1af69c66ebdf4065874b996af6b1
+          get targets/macrodetails/asian-female-young.target.gz cb90d8b5110752170f84dbff9e1ac4513edc3bbf
+          get targets/macrodetails/universal-female-young-averagemuscle-averageweight.target.gz 7a9c58f432236cd107ac935ebbe5a18ae2ef0ff4
+          get targets/macrodetails/universal-female-young-averagemuscle-minweight.target.gz f539b2fb3a1b837cafbae1dfac3496de0446229b
+          (cd mpfb-source && sha256sum * > SHA256SUMS)
+          printf '%s\n' 'MPFB2 public source, pinned commit 30c159e4632ce72a6c0c6ec9650987cf432608cc. Only public dependencies; no private art, secrets or source model uploaded.' > mpfb-source/PROVENANCE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r12-mpfb-exact-source
+          path: mpfb-source/
+          retention-days: 14
+          if-no-files-found: error
