@@ -1,4 +1,4 @@
-name: Dan Vien R10 game-scale art direction
+name: Dan Vien R11 game-scale art direction
 on:
   push:
     paths:
@@ -9,7 +9,7 @@ permissions:
   actions: read
 jobs:
   art:
-    if: contains(github.event.head_commit.message, '[dan-vien-game-scale]')
+    if: contains(github.event.head_commit.message, '[dan-vien-game-scale]') || contains(github.event.head_commit.message, '[game-scale-art]')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: R10-game-scale-beauty-${{ github.sha }}
+          name: R11-game-scale-beauty-${{ github.sha }}
           path: |
             ${{ runner.temp }}/game-scale-output/*.png
             ${{ runner.temp }}/game-scale-output/receipt.json
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: R10-game-scale-editable-${{ github.sha }}
+          name: R11-game-scale-editable-${{ github.sha }}
           path: |
             ${{ runner.temp }}/game-scale-output/DAN_VIEN_R10_MASTER.blend
             ${{ runner.temp }}/game-scale-output/FL02_R10_COURTYARD_ARTWORK.png
