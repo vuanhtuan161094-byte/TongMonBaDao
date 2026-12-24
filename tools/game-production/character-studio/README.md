@@ -16,6 +16,8 @@ Use the current [R11 art checkpoint](../../../docs/operations/luna/checkpoint/ar
 Current blocker is full-resolution anatomical source and reliable hand/foot/hip/shoulder fit; proceed with that specific dependency rather than repeating source survey or rendering another combat clip on a failed rig.
 
 ### Shared lineage and responsibilities
+**JX3-04 R18 · 24/12/2026.** [PvE desktop review OPEN](r18/README.md). Code 7787b194, opt-in only. MapBattleV2 6 vs 8 and 30 vs 40 at 28.20 / 18.77 FPS on llvmpipe. Separate scripted 16 × 8 sequence, 120 transitions. Keep rollout gated on crowd readability, target GPU/Web performance and owner review. Preserve gameplay, Save v5, VFX and all LOCKs.
+
 **JX3-04 R17 · 24/12/2026.** [Eight directions](r17/README.md). Preserve screen heading before art selection, exact grip side, ground anchor and animation event time. Verify all projections at full scale before extending to another rig.
 
 **JX3-04 R16 · 24/12/2026.** [PvE review and reusable motion checks](r16/README.md). Check silhouette at 100%, timing at 180% and grip, clothing and saddle at 240%. R16 remains a single-actor candidate.
