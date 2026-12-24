@@ -1,0 +1,56 @@
+name: R16 PvE Godot viewport
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/r16-motion.yml'
+      - 'tools/game-production/character-studio/r16/record.gd'
+      - 'godot/src/presentation/p3/r16_motion.gd'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            godot
+            tools/qa
+            tools/game-production/character-studio/r16
+      - run: |
+          mkdir -p review
+          cp tools/game-production/character-studio/r16/record.gd godot/r16_record.gd
+          zip -qr -1 review/scene.zip godot/project.godot godot/src godot/scenes godot/data godot/art/pve_direct_map godot/r16_record.gd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r16-pve-source
+          path: review/scene.zip
+          compression-level: 0
+          retention-days: 2
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb libgl1-mesa-dri ffmpeg
+          bash tools/qa/install_godot_linux.sh
+      - name: Native PvE cameras
+        run: |
+          set -eo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1 TMB_R16_ACTOR=r16_review R16_OUT="$PWD/frames"
+          mkdir -p frames
+          if test -f tools/game-production/character-studio/r16/sheets/0.webp; then
+            export TMB_R16_ATLAS="$PWD/tools/game-production/character-studio/r16/sheets"
+          fi
+          godot --headless --path godot --import >review/import.log 2>&1
+          timeout 1100 xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --script res://r16_record.gd 2>&1 | tee review/godot.log
+          grep 'R16 DONE' review/godot.log
+          ffmpeg -loglevel error -framerate 30 -i frames/%05d.jpg -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart review/viewport.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r16-viewport
+          path: |
+            review/*.log
+            review/*.mp4
+          retention-days: 3
