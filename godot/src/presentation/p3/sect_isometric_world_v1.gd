@@ -1,6 +1,8 @@
 class_name SectIsometricWorldV1
 extends Node2D
 
+const JX_DIRECT_PREVIEW = preload("res://src/presentation/p3/jx_direct_preview_v1.gd")
+
 # Actual main-scene 2.5D world surface: ENV-02A world geometry, not economy.
 # No persistence, construction, Hall levels, unlocked-region grants or new clock.
 # Artwork is opt-in ONLY after independently verified game-repo import.
@@ -4000,8 +4002,10 @@ func _draw_pve_actor(data: Dictionary) -> void:
         # No added gameplay events or duplicate legacy weapon attachment.
         if is_pve_open_field():
             var side_facing := Vector2.RIGHT if screen_facing.x >= 0.0 else Vector2.LEFT
-            drawn = PveASCharFrameRendererV1.draw_pvo03_actor(self,school,sex,
-                action,foot,side_facing,age,0.19*crowd_scale,visual)
+            drawn = JX_DIRECT_PREVIEW.draw_actor(self,id,sex,action,foot,screen_facing,age,crowd_scale,visual)
+            if not drawn:
+                drawn = PveASCharFrameRendererV1.draw_pvo03_actor(self,school,sex,
+                    action,foot,side_facing,age,0.19*crowd_scale,visual)
             if not drawn:
                 drawn = PveASCharFrameRendererV1.draw_live_v3_actor(self,school,sex,
                     action,foot,side_facing,age,0.19*crowd_scale,visual)
