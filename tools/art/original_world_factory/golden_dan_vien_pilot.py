@@ -222,7 +222,9 @@ for li,(z,w,d,h,bays) in enumerate(levels,1):
 # Move generated architectural geometry into its own candidate collection.
 grand=bpy.data.collections.new('R05_GRAND_ALCHEMY_HALL_3_STOREYS');scene.collection.children.link(grand)
 for o in set(bpy.data.objects)-before:
-    if o.type=='EMPTY' or o.name.startswith('tier_'):continue
+    # Only move geometry actually linked to the live construction collection.
+    # Appended source-library meshes are never unlinked from their template.
+    if o.type=='EMPTY' or o.name.startswith('tier_') or bpy.context.collection not in o.users_collection:continue
     for cc in list(o.users_collection):cc.objects.unlink(o)
     grand.objects.link(o)
 supplements.append({'role':'grand_hall','collection':grand.name,'status':'NEW_ARCHITECTURE_CANDIDATE','reason':'AM02 is one-storey; use existing factory.py roof craft and independent tiered structural cores','storeys':3,'height_approx':15.3,'footprint':[21.4,10.4]})
