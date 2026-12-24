@@ -3174,3 +3174,463 @@ Final JS aeab8c22, blob bf2f9668ad3a1f9f13f05e6bd17a787e1ac06cb9: 24 individual 
 
 
 **P-R07-01 — Vạn Độc Luyện Hóa full TEC01 acceptance:** [run 51544115139](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51544115139) 124/124 PASS, zero page errors; 21 prior card JSON and sampled snapshots exact, 22 authored/7 remaining. Exact tested blob bf2f9668ad3a1f9f13f05e6bd17a787e1ac06cb9 SHA256 e64718c1f824c435ebadbbe2fde4a0c90d1e8bb1fcbd76b85dacb6e4cccd8563; artifact 17751425187 ZIP SHA256 3df2b8347d891d17d31f3e69286706f1b5da8fd46083ab77993d20c95fa378c6 verified and extracted, 5 Canvas images and full UI. Nhân boss50→61.667 while total100→95; Tiên F11 missing Thủy 176→191, zero Thủy contribution, spent25 F02 material; failure151. Thần F12 actual new join 130→185, original raw80 final cap, spent25, failure105. Team six independent liquid owners1056→1146, crystal780→1110, 150 total material, same12 casts, single shared target displacement. Neutral/full chamber/stationary F12 unchanged. Ground F02 comparator not every optimized rotation; dual-F native permission and arbitration, public displacement warning authority OPEN. Model-only concept, overlapping labels/figures, no engine, VFX, Save, coefficient lock, or main merge. Metadata-only acceptance 1fa385a5. SK08 HOLD.
+
+
+## TOTAL PASSIVE COMPLETION — 7 original research lanes · batch 01 · SK02–SK06
+
+Baseline abf5d501, final model 8c427724 / blob 6d029e33ab1f55cac49f4f3760ddc8285e87b801. Exact 22 old card JSON and sampled model snapshots retained, 29/29 research cards (1 E,15 F,13 P), seven new cards each 12 sections/18 checks. Research IDs not native IDs. 90 direct JS comparator cases including neutral, permanent immune, teams and explicit alternative element/gate cases. No final coefficients. SK08 HOLD. Chromium final pending. First consolidated browser run 51554472237 superseded by R08 correction, not final acceptance. Second run 51555014688 targets final exact model. All phase/affinity/cleanse/hostile events are labelled fixtures, not native authority. Sources below historical official game documents plus literary handbook/secondary witness; no copied coefficient or claim of matching actual native mechanics.
+
+### P-R03 — Phá Độc Huyền Kinh
+
+SK02–SK04 research and concrete transfer: Official VLTK Phá Mộc https://volam.vnggames.com/tin-tuc/tin-nong/tin-nong-chuyen-phai-trung-sinh-7-duoc-chon-lai-ky-nang.html and Ngũ Độc Đoạn Cân Hủ Cốt https://volamm.vnggames.com/tuyet-hoc/ngu-doc/ngu-doc-dao-phap-va-he-thong-vo-cong-noi-bat.html establish resistance as distinct from direct damage; TLBB official meridians https://www.tl.changyou.com/data/faction/jm.shtml illustrates skill-specific resistance effects. Phàm Nhân handbook https://www.readnovel.com/chapter/22305390000123802/9734063464188192 gives spiritual arts and finite method imagery, not literal poison penetration. Reject global ignore-resist stat and blanket DEF reduction. Actual prior low HP/raw receipt, same owner/host, at most 1/2/3 later portions per E root, sacrifice 20% per modified part; current typed factor candidate +.35 capped1, example12→9.6 raw after2.4 cost and .40→.75 factor gives7.2 HP versus4.8. No immunity bypass, no alternate poison affinity (P-R02), no direct change, no permanent debuff. Public resistance and CF02 settlement OPEN.
+
+1. **Nhận diện:** Nhân: đọc một kỳ độc đã thực nhận thấp, chi 20% của một kỳ sau để khai trở. Tiên: tối đa hai kỳ mỗi root. Thần: tối đa ba kỳ; chỉ khi lợi ích thực đo dự kiến dương, không miễn độc.
+
+2. **Học:** Research lane P-R03; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN.
+
+3. **Thông số:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock.
+
+4. **Kích hoạt / vòng đời:** Same Mộc poison; direct unchanged. Observed own owner/host receipt ≤3s; 20% neutralized, residual resolves with candidate +.35 rate bounded1. No application to immune or dead host. No P-R02 type swap.
+
+5. **Biến cố:** N/A no rare proc
+
+6. **Thành thạo:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75.
+
+7. **Chuyên tinh:** N/A
+
+8. **Tương tác:** Scope Độc tính / kháng độc only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN.
+
+9. **AI / PvE:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required.
+
+10. **Trình bày:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only.
+
+11. **Bằng chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R03","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":376,"boss":376,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":400,"boss":400,"hp":100,"cast":7,"actions":6,"cost":24,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R03","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":376,"boss":376,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":424,"boss":424,"hp":100,"cast":7,"actions":12,"cost":48,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":384,"boss":384,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":427.2,"boss":427.2,"hp":100,"cast":7,"actions":18,"cost":43.19999999999999,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":2284.8,"boss":2284.8,"hp":100,"cast":42,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":2544,"boss":2544,"hp":100,"cast":42,"actions":108,"cost":259.2000000000004,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,3,5,2,4,6],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN.
+
+12. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN.
+
+#### 18-check review
+1. **Định danh:** Nhân: đọc một kỳ độc đã thực nhận thấp, chi 20% của một kỳ sau để khai trở. Tiên: tối đa hai kỳ mỗi root. Thần: tối đa ba kỳ; chỉ khi lợi ích thực đo dự kiến dương, không miễn độc. (PROPOSED / OPEN)
+
+2. **Nguồn:** VLTK Phá Mộc/Đoạn Cân Hủ Cốt, TLBB kinh mạch, Phàm Nhân thần niệm. (PROPOSED / OPEN)
+
+3. **Phản biện:** Original role lane; reject free damage and duplicated rights. (PROPOSED / OPEN)
+
+4. **Sáng tạo:** Nhân: đọc một kỳ độc đã thực nhận thấp, chi 20% của một kỳ sau để khai trở. Tiên: tối đa hai kỳ mỗi root. Thần: tối đa ba kỳ; chỉ khi lợi ích thực đo dự kiến dương, không miễn độc. (PROPOSED / OPEN)
+
+5. **Payoff:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+6. **Học:** Research lane P-R03; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN. (PROPOSED / OPEN)
+
+7. **Tiến hóa:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75. (PROPOSED / OPEN)
+
+8. **Chuyên hóa:** N/A (PROPOSED / OPEN)
+
+9. **Biến cố:** N/A (PROPOSED / OPEN)
+
+10. **Không gian/thời gian:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+11. **Quyền/tương tác:** Scope Độc tính / kháng độc only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN. (PROPOSED / OPEN)
+
+12. **AI/thất bại:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. (PROPOSED / OPEN)
+
+13. **Mỹ thuật:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only. (PROPOSED / OPEN)
+
+14. **Moving concept:** Model only; Chromium OPEN (MODEL / CHROMIUM OPEN)
+
+15. **Phản chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R03","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":376,"boss":376,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":400,"boss":400,"hp":100,"cast":7,"actions":6,"cost":24,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R03","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":376,"boss":376,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":424,"boss":424,"hp":100,"cast":7,"actions":12,"cost":48,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":384,"boss":384,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":427.2,"boss":427.2,"hp":100,"cast":7,"actions":18,"cost":43.19999999999999,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":2284.8,"boss":2284.8,"hp":100,"cast":42,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":2544,"boss":2544,"hp":100,"cast":42,"actions":108,"cost":259.2000000000004,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,3,5,2,4,6],"ledger":true},{"family":"P-R03","age":2,"variant":"off","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R03","age":2,"variant":"auto","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN. (JS / NATIVE OPEN)
+
+16. **Giữ/loại:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+17. **Câu hỏi:** Native settlement and acquisition OPEN (PROPOSED / OPEN)
+
+18. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+### P-R04 — Tàng Liên Hộ Mạch
+
+SK02–SK04 research and concrete transfer: Official TLBB Tinh Túc self-removal and conditional immunity https://tl.changyou.com/data/equip/xszd.shtml and meridian arts https://www.tl.changyou.com/data/faction/jm.shtml show conditional state removal; JX3 official-hosted historical Poison Scripture guide https://jx3.xoyo.com/show-3820-299-1.html provides actual DoT maintenance context, not a source for anti-cleanse immunity; Phàm Nhân handbook above provides external artifact containment motif. Original choice: protect new material outside the body until original due, not resurrect removed poison. Public cleanse fixture .55/3.05/5.55, .45s window and sweep .40s after opening; 1/2/3 new portions eligible if due after window. Contact position fixed, owner alive, host alive/nonimmune within .45 and LOS, no reapplication of lost old parts, no extension or extra root. Example 20 portion remains outside through sweep, enters at original due, otherwise lost; no general cleanse resistance. External casing spatial representation is abstract concept, native admission OPEN.
+
+1. **Nhận diện:** Nhân bọc một phần liều E mới ngoài thân trong cửa sổ thanh tẩy đã công bố. Tiên hai, Thần ba phần; nhập đúng hạn phát tác gốc nếu đã hết thanh tẩy, không phục hồi liều cũ.
+
+2. **Học:** Research lane P-R04; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN.
+
+3. **Thông số:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock.
+
+4. **Kích hoạt / vòng đời:** Cleanse removes actual local old parts; cased parts are new external carrier, not admitted until original due. No refresh, no extra hit, no bypass immunity, expiry or owner death rules; no benefit without window. External casing at contact position; original owner alive, host within .45 and clear LOS at original due. Public sweep fixture occurs within announced window. Recurring cleanse every 2.5s; new casing selects earliest eligible original due, not necessarily latest.
+
+5. **Biến cố:** N/A no rare proc
+
+6. **Thành thạo:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75.
+
+7. **Chuyên tinh:** N/A
+
+8. **Tương tác:** Scope Đối thanh tẩy / liều mới only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN.
+
+9. **AI / PvE:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required.
+
+10. **Trình bày:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only.
+
+11. **Bằng chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R04","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":400,"boss":400,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":460,"boss":460,"hp":100,"cast":7,"actions":6,"cost":0,"heal":0,"cased":3,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R04","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":400,"boss":400,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":520,"boss":520,"hp":100,"cast":7,"actions":12,"cost":0,"heal":0,"cased":6,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":432,"boss":432,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":540,"boss":540,"hp":100,"cast":7,"actions":18,"cost":0,"heal":0,"cased":9,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":2496,"boss":2496,"hp":100,"cast":42,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":3144,"boss":3144,"hp":100,"cast":42,"actions":108,"cost":0,"heal":0,"cased":54,"pair":0,"dormant":0,"saved":0,"owners":[1,3,5,2,4,6],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN.
+
+12. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN.
+
+#### 18-check review
+1. **Định danh:** Nhân bọc một phần liều E mới ngoài thân trong cửa sổ thanh tẩy đã công bố. Tiên hai, Thần ba phần; nhập đúng hạn phát tác gốc nếu đã hết thanh tẩy, không phục hồi liều cũ. (PROPOSED / OPEN)
+
+2. **Nguồn:** JX3 Độc Kinh maintenance, TLBB kinh mạch hóa giải, Phàm Nhân pháp bảo thông bảo quyết. (PROPOSED / OPEN)
+
+3. **Phản biện:** Original role lane; reject free damage and duplicated rights. (PROPOSED / OPEN)
+
+4. **Sáng tạo:** Nhân bọc một phần liều E mới ngoài thân trong cửa sổ thanh tẩy đã công bố. Tiên hai, Thần ba phần; nhập đúng hạn phát tác gốc nếu đã hết thanh tẩy, không phục hồi liều cũ. (PROPOSED / OPEN)
+
+5. **Payoff:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+6. **Học:** Research lane P-R04; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN. (PROPOSED / OPEN)
+
+7. **Tiến hóa:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75. (PROPOSED / OPEN)
+
+8. **Chuyên hóa:** N/A (PROPOSED / OPEN)
+
+9. **Biến cố:** N/A (PROPOSED / OPEN)
+
+10. **Không gian/thời gian:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+11. **Quyền/tương tác:** Scope Đối thanh tẩy / liều mới only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN. (PROPOSED / OPEN)
+
+12. **AI/thất bại:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. (PROPOSED / OPEN)
+
+13. **Mỹ thuật:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only. (PROPOSED / OPEN)
+
+14. **Moving concept:** Model only; Chromium OPEN (MODEL / CHROMIUM OPEN)
+
+15. **Phản chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R04","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":400,"boss":400,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":460,"boss":460,"hp":100,"cast":7,"actions":6,"cost":0,"heal":0,"cased":3,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R04","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":400,"boss":400,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":520,"boss":520,"hp":100,"cast":7,"actions":12,"cost":0,"heal":0,"cased":6,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":432,"boss":432,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":540,"boss":540,"hp":100,"cast":7,"actions":18,"cost":0,"heal":0,"cased":9,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":2496,"boss":2496,"hp":100,"cast":42,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":3144,"boss":3144,"hp":100,"cast":42,"actions":108,"cost":0,"heal":0,"cased":54,"pair":0,"dormant":0,"saved":0,"owners":[1,3,5,2,4,6],"ledger":true},{"family":"P-R04","age":2,"variant":"off","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R04","age":2,"variant":"auto","source":"batchImmune","team":false,"level":75,"damage":240,"boss":240,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN. (JS / NATIVE OPEN)
+
+16. **Giữ/loại:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+17. **Câu hỏi:** Native settlement and acquisition OPEN (PROPOSED / OPEN)
+
+18. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+### P-R08 — Ngũ Hành Độc Diễn
+
+SK02–SK04 research and concrete transfer: Official VLTK five-element system https://volam.vnggames.com/cam-nang-chi-tiet/tan-thu/he-thong-ngu-hanh.html and Ngũ Độc Đao https://volamm.vnggames.com/tuyet-hoc/ngu-doc/ngu-doc-dao-phap-va-he-thong-vo-cong-noi-bat.html show meaningful elemental interaction; Phàm Nhân handbook gives Nguyên Từ Thần Quang and lawful spiritual-root theme, reject unlocking new elemental roots. F09 actual Mộc direct38, Mộc/Hỏa phase36, Thổ54 existing rights; only learned options. Nhân target score Mộc; Tiên evaluates learned fire or wood; Thần compares fire+earth vs wood and keeps inherited favourable Mộc Boss priority, L75 Ly Hỏa existing. Boss-only suppression fixture public Hỏa/Thổ .20 vs Mộc1: F09 direct38 plus18 vs direct38 plus36. Team default Boss damage82.8→444 but total859.2→444, deliberate target concentration, not universal DPS advantage. Alternate batchFire divine counterexample Boss112.5→86.2 because simple single-body score does not estimate incidental AOE; owner review/geometry heuristic OPEN. No new element/phase, no native public factor authority claim.
+
+1. **Nhận diện:** Nhân chọn đích theo Mộc công khai. Tiên50 so sánh tổng Mộc đầu + hình thái Mộc/Hỏa đã học, chọn đích và hình thái hợp lý. Thần50 xét thêm chuỗi Hỏa/Thổ đã học so với Mộc; L75 giữ quyền Ly Hỏa gốc. Không cấp nguyên tố mới.
+
+2. **Học:** Research lane P-R08; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN.
+
+3. **Thông số:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock.
+
+4. **Kích hoạt / vòng đời:** Uses actual F09 root, no new element or phase. Compare existing palmFactor; ordinary legal targeting; no hidden affinity, no mixed element duplicate. F09 original timings and raw. Public fixture per-element factor models suppression of Hỏa/Thổ; same for both modes, not verified native. Solo stationary Boss suppression fixture demonstrates actual divine choice of original Mộc form rather than Hỏa/Thổ sequence, no new grant.
+
+5. **Biến cố:** N/A no rare proc
+
+6. **Thành thạo:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75.
+
+7. **Chuyên tinh:** N/A
+
+8. **Tương tác:** Scope Ngũ hành / hình thái F09 only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN.
+
+9. **AI / PvE:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. Preserve inherited favorable Mộc Boss choice when competing body has higher aggregate attack potential; new learned branches may make Boss eligible, actual contact still required.
+
+10. **Trình bày:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only.
+
+11. **Bằng chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R08","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":59.2,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":82.6,"boss":7.2,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":147.4,"boss":18,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":2,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":128,"boss":128,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":859.2,"boss":82.8,"hp":100,"cast":6,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":128,"boss":128,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":444,"boss":444,"hp":100,"cast":6,"actions":12,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,2,3,4,5,6],"ledger":true},{"family":"P-R08","age":0,"variant":"off","source":"batchFire","team":false,"level":75,"damage":74,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":0,"variant":"auto","source":"batchFire","team":false,"level":75,"damage":74,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":1,"variant":"off","source":"batchFire","team":false,"level":75,"damage":74,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":1,"variant":"auto","source":"batchFire","team":false,"level":75,"damage":75.4,"boss":75.4,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"batchFire","team":false,"level":75,"damage":172.1,"boss":112.5,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"batchFire","team":false,"level":75,"damage":86.2,"boss":86.2,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"batchSolo","team":false,"level":75,"damage":56,"boss":56,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"batchSolo","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true}]. Chromium OPEN.
+
+12. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN.
+
+#### 18-check review
+1. **Định danh:** Nhân chọn đích theo Mộc công khai. Tiên50 so sánh tổng Mộc đầu + hình thái Mộc/Hỏa đã học, chọn đích và hình thái hợp lý. Thần50 xét thêm chuỗi Hỏa/Thổ đã học so với Mộc; L75 giữ quyền Ly Hỏa gốc. Không cấp nguyên tố mới. (PROPOSED / OPEN)
+
+2. **Nguồn:** VLTK ngũ hành sinh khắc, Phàm Nhân Nguyên Từ Thần Quang, JX3 Độc Kinh. (PROPOSED / OPEN)
+
+3. **Phản biện:** Original role lane; reject free damage and duplicated rights. (PROPOSED / OPEN)
+
+4. **Sáng tạo:** Nhân chọn đích theo Mộc công khai. Tiên50 so sánh tổng Mộc đầu + hình thái Mộc/Hỏa đã học, chọn đích và hình thái hợp lý. Thần50 xét thêm chuỗi Hỏa/Thổ đã học so với Mộc; L75 giữ quyền Ly Hỏa gốc. Không cấp nguyên tố mới. (PROPOSED / OPEN)
+
+5. **Payoff:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+6. **Học:** Research lane P-R08; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN. (PROPOSED / OPEN)
+
+7. **Tiến hóa:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75. (PROPOSED / OPEN)
+
+8. **Chuyên hóa:** N/A (PROPOSED / OPEN)
+
+9. **Biến cố:** N/A (PROPOSED / OPEN)
+
+10. **Không gian/thời gian:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+11. **Quyền/tương tác:** Scope Ngũ hành / hình thái F09 only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN. (PROPOSED / OPEN)
+
+12. **AI/thất bại:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. Preserve inherited favorable Mộc Boss choice when competing body has higher aggregate attack potential; new learned branches may make Boss eligible, actual contact still required. (PROPOSED / OPEN)
+
+13. **Mỹ thuật:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only. (PROPOSED / OPEN)
+
+14. **Moving concept:** Model only; Chromium OPEN (MODEL / CHROMIUM OPEN)
+
+15. **Phản chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R08","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":59.2,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":82.6,"boss":7.2,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":147.4,"boss":18,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":2,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":128,"boss":128,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":859.2,"boss":82.8,"hp":100,"cast":6,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":128,"boss":128,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":444,"boss":444,"hp":100,"cast":6,"actions":12,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,2,3,4,5,6],"ledger":true},{"family":"P-R08","age":0,"variant":"off","source":"batchFire","team":false,"level":75,"damage":74,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":0,"variant":"auto","source":"batchFire","team":false,"level":75,"damage":74,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":1,"variant":"off","source":"batchFire","team":false,"level":75,"damage":74,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":1,"variant":"auto","source":"batchFire","team":false,"level":75,"damage":75.4,"boss":75.4,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"batchFire","team":false,"level":75,"damage":172.1,"boss":112.5,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"batchFire","team":false,"level":75,"damage":86.2,"boss":86.2,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R08","age":2,"variant":"off","source":"batchSolo","team":false,"level":75,"damage":56,"boss":56,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R08","age":2,"variant":"auto","source":"batchSolo","team":false,"level":75,"damage":74,"boss":74,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true}]. Chromium OPEN. (JS / NATIVE OPEN)
+
+16. **Giữ/loại:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+17. **Câu hỏi:** Native settlement and acquisition OPEN (PROPOSED / OPEN)
+
+18. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+### P-R09 — Thiên Cơ Ngự Khí
+
+SK02–SK04 research and concrete transfer: VLTK2 official Đường Môn https://volam2.vnggames.com/cam-nang/mon-phai/duong-mon.html class emphasis on mechanism and ranged martial arts; Phàm Nhân handbook describes specific thông bảo quyết per artifact and spiritual control. Transfer artifact geometry before release; not an extra projectile, not P-R05 E steering, F10 retry or F14 shadow. Nhân front gate ±.9, Tiên may use existing side gates when wide screen blocks front offsets, Thần entire three-gate translated arrangement ±.75; actual flight carrier speed9 deadline1.2, legal placement/LOS and first body. F10 same Boss preference for P-on/off first volley; original subsequent volley rules. Example 3×32 moves damage from guard to Boss, no extra grant. At Thần75 total168 unchanged, Boss112→124. Actual target changes later may erase benefit. Native collision and equipped F10 OPEN.
+
+1. **Nhận diện:** Nhân chỉnh vị trí cửa đầu trước phóng theo tuyến hợp lệ. Tiên xem thêm hai vị trí cửa bên đã có. Thần định thế ba cửa trước phóng, chọn bố cục có đường thực tiếp cận mục tiêu tốt hơn.
+
+2. **Học:** Research lane P-R09; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN.
+
+3. **Thông số:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock.
+
+4. **Kích hoạt / vòng đời:** Actual existing F10 carrier flight and first-body; no extra aperture, no replay or rare retry. Max .9 shift for initial candidates, .75 whole formation. Owner living at release, same roots and cadence. Wide screen fixture demonstrates Tiên side gate when two .9 offset paths blocked; Thần uses same Boss priority for both comparator modes.
+
+5. **Biến cố:** N/A no rare proc
+
+6. **Thành thạo:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75.
+
+7. **Chuyên tinh:** N/A
+
+8. **Tương tác:** Scope Pháp khí / vị trí cửa F10 only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN.
+
+9. **AI / PvE:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required.
+
+10. **Trình bày:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only.
+
+11. **Bằng chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R09","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":96,"boss":96,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":96,"boss":96,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":168,"boss":112,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":168,"boss":124,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":168,"boss":168,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":1008,"boss":708,"hp":100,"cast":6,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":168,"boss":168,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":1008,"boss":744,"hp":100,"cast":6,"actions":3,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,2,3],"ledger":true},{"family":"P-R09","age":0,"variant":"off","source":"batchSide","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":0,"variant":"auto","source":"batchSide","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":1,"variant":"off","source":"batchSide","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":1,"variant":"auto","source":"batchSide","team":false,"level":75,"damage":96,"boss":96,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"batchSide","team":false,"level":75,"damage":168,"boss":112,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"batchSide","team":false,"level":75,"damage":168,"boss":112,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN.
+
+12. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN.
+
+#### 18-check review
+1. **Định danh:** Nhân chỉnh vị trí cửa đầu trước phóng theo tuyến hợp lệ. Tiên xem thêm hai vị trí cửa bên đã có. Thần định thế ba cửa trước phóng, chọn bố cục có đường thực tiếp cận mục tiêu tốt hơn. (PROPOSED / OPEN)
+
+2. **Nguồn:** VLTK2 Đường Môn cơ quan, Phàm Nhân thông bảo quyết, Ngũ Độc Đao Pháp. (PROPOSED / OPEN)
+
+3. **Phản biện:** Original role lane; reject free damage and duplicated rights. (PROPOSED / OPEN)
+
+4. **Sáng tạo:** Nhân chỉnh vị trí cửa đầu trước phóng theo tuyến hợp lệ. Tiên xem thêm hai vị trí cửa bên đã có. Thần định thế ba cửa trước phóng, chọn bố cục có đường thực tiếp cận mục tiêu tốt hơn. (PROPOSED / OPEN)
+
+5. **Payoff:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+6. **Học:** Research lane P-R09; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN. (PROPOSED / OPEN)
+
+7. **Tiến hóa:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75. (PROPOSED / OPEN)
+
+8. **Chuyên hóa:** N/A (PROPOSED / OPEN)
+
+9. **Biến cố:** N/A (PROPOSED / OPEN)
+
+10. **Không gian/thời gian:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+11. **Quyền/tương tác:** Scope Pháp khí / vị trí cửa F10 only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN. (PROPOSED / OPEN)
+
+12. **AI/thất bại:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. (PROPOSED / OPEN)
+
+13. **Mỹ thuật:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only. (PROPOSED / OPEN)
+
+14. **Moving concept:** Model only; Chromium OPEN (MODEL / CHROMIUM OPEN)
+
+15. **Phản chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R09","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":96,"boss":96,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":96,"boss":96,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":168,"boss":112,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":168,"boss":124,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":168,"boss":168,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":1008,"boss":708,"hp":100,"cast":6,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":168,"boss":168,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":1008,"boss":744,"hp":100,"cast":6,"actions":3,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,2,3],"ledger":true},{"family":"P-R09","age":0,"variant":"off","source":"batchSide","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":0,"variant":"auto","source":"batchSide","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":1,"variant":"off","source":"batchSide","team":false,"level":75,"damage":96,"boss":0,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":1,"variant":"auto","source":"batchSide","team":false,"level":75,"damage":96,"boss":96,"hp":100,"cast":1,"actions":1,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R09","age":2,"variant":"off","source":"batchSide","team":false,"level":75,"damage":168,"boss":112,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R09","age":2,"variant":"auto","source":"batchSide","team":false,"level":75,"damage":168,"boss":112,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN. (JS / NATIVE OPEN)
+
+16. **Giữ/loại:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+17. **Câu hỏi:** Native settlement and acquisition OPEN (PROPOSED / OPEN)
+
+18. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+### P-R11 — Dược Độc Dưỡng Sinh
+
+SK02–SK04 research and concrete transfer: VLTK2 Ngũ Độc official https://volam2.vnggames.com/cam-nang/mon-phai/ngu-doc.html includes Yêu Cổ self recovery via existing entity, Bách Cổ Tâm Kinh recovery of internal power; TLBB Tinh Túc official https://tl.changyou.com/data/equip/xszd.shtml has explicit health/resource trade in Kinh Mạch Nghịch Hành; Đấu Phá secondary text https://www.99csw.com/book/3227/106318.htm shows containment of poisonous power and material cost. Reject free lifesteal, invulnerability, self-sacrifice to incoming attack, and F03 ally healing. Own actual positive natural E poison receipt then neutralize 1/2 pending local portions, actual heal min(missing HP,.65×cost), once/root. Thần may wait for actual nonlethal received injury or HP≤50 rather than immediate heal, preserves more offense but may recover less total HP. Example20 raw→up to13 HP; no heal on death, no overheal, no paid poison reused. Only 8s repeated-pressure fixture, long hunt/economy/native heal contract OPEN.
+
+1. **Nhận diện:** Nhân sau kỳ E gây HP thật hy sinh một phần chưa phát tác để tự hồi HP. Tiên tối đa hai phần một root. Thần giữ quyền đến khi chịu thương thực tế hoặc HP thấp, không cứu đòn chí tử.
+
+2. **Học:** Research lane P-R11; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN.
+
+3. **Thông số:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock.
+
+4. **Kích hoạt / vòng đời:** Actual outgoing poison contribution required; same owner root; neutralize pending parts, heal min(missing HP, .65×cost), once/root, no heal on dead/full owner. No incoming poison debt, no F03 support, no revival.
+
+5. **Biến cố:** N/A no rare proc
+
+6. **Thành thạo:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75.
+
+7. **Chuyên tinh:** N/A
+
+8. **Tương tác:** Scope Trường chiến / tự hồi phục only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN.
+
+9. **AI / PvE:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required.
+
+10. **Trình bày:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only.
+
+11. **Bằng chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R11","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":580,"boss":580,"hp":4,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":460,"boss":460,"hp":82,"cast":7,"actions":6,"cost":120,"heal":78,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R11","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":580,"boss":580,"hp":4,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":420,"boss":420,"hp":100,"cast":7,"actions":4,"cost":160,"heal":96,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R11","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":600,"boss":600,"hp":4,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":528,"boss":528,"hp":50.8,"cast":7,"actions":3,"cost":72,"heal":46.800000000000004,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R11","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":3552,"boss":3552,"hp":4,"cast":42,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":3120,"boss":3120,"hp":50.8,"cast":42,"actions":18,"cost":432,"heal":280.79999999999995,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,3,5,2,4,6],"ledger":true}]. Chromium OPEN.
+
+12. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN.
+
+#### 18-check review
+1. **Định danh:** Nhân sau kỳ E gây HP thật hy sinh một phần chưa phát tác để tự hồi HP. Tiên tối đa hai phần một root. Thần giữ quyền đến khi chịu thương thực tế hoặc HP thấp, không cứu đòn chí tử. (PROPOSED / OPEN)
+
+2. **Nguồn:** VLTK2 Bách Cổ Tâm Kinh, Tinh Túc Hóa Công, Đấu Phá Độc Đan chi pháp. (PROPOSED / OPEN)
+
+3. **Phản biện:** Original role lane; reject free damage and duplicated rights. (PROPOSED / OPEN)
+
+4. **Sáng tạo:** Nhân sau kỳ E gây HP thật hy sinh một phần chưa phát tác để tự hồi HP. Tiên tối đa hai phần một root. Thần giữ quyền đến khi chịu thương thực tế hoặc HP thấp, không cứu đòn chí tử. (PROPOSED / OPEN)
+
+5. **Payoff:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+6. **Học:** Research lane P-R11; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN. (PROPOSED / OPEN)
+
+7. **Tiến hóa:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75. (PROPOSED / OPEN)
+
+8. **Chuyên hóa:** N/A (PROPOSED / OPEN)
+
+9. **Biến cố:** N/A (PROPOSED / OPEN)
+
+10. **Không gian/thời gian:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+11. **Quyền/tương tác:** Scope Trường chiến / tự hồi phục only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN. (PROPOSED / OPEN)
+
+12. **AI/thất bại:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. (PROPOSED / OPEN)
+
+13. **Mỹ thuật:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only. (PROPOSED / OPEN)
+
+14. **Moving concept:** Model only; Chromium OPEN (MODEL / CHROMIUM OPEN)
+
+15. **Phản chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R11","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":580,"boss":580,"hp":4,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":460,"boss":460,"hp":82,"cast":7,"actions":6,"cost":120,"heal":78,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R11","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":580,"boss":580,"hp":4,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":420,"boss":420,"hp":100,"cast":7,"actions":4,"cost":160,"heal":96,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R11","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":600,"boss":600,"hp":4,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":528,"boss":528,"hp":50.8,"cast":7,"actions":3,"cost":72,"heal":46.800000000000004,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R11","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":3552,"boss":3552,"hp":4,"cast":42,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":600,"boss":600,"hp":100,"cast":7,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R11","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":3120,"boss":3120,"hp":50.8,"cast":42,"actions":18,"cost":432,"heal":280.79999999999995,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[1,3,5,2,4,6],"ledger":true}]. Chromium OPEN. (JS / NATIVE OPEN)
+
+16. **Giữ/loại:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+17. **Câu hỏi:** Native settlement and acquisition OPEN (PROPOSED / OPEN)
+
+18. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+### P-R12 — Song Nguyên Hợp Độc
+
+SK02–SK04 research and concrete transfer: JX3 official-hosted PvE guide https://jx3.xoyo.com/show-3820-299-1.html gives maintenance and sacrifice tradeoffs, VLTK2 Ngũ Độc https://volam2.vnggames.com/cam-nang/mon-phai/ngu-doc.html distinguishes ways of delivering poison, Phàm Nhân handbook describes thần niệm phụ linh. Original dual-root relation: separately committed E and ground F02, prior actual positive E receipt ≤1.1s, same owner, target outside field but ≤3.6 cells, LOS, one unpaid E portion sacrificed to carry one existing25 F02 pulse, speed8/.50s, initial source collider skipped for exit only. Nhân one pair, Tiên two distinct E roots, Thần third distinct receipt allowed from already paired root if another pending part remains. Example E20 sacrificed to redirect25 from guard to Boss gives +5 Boss HP loss and -20 total. No extra F, no R07 gas cone, no R02 type choice, no R01 timing. Six-team natural fixture 5/6 owners actually eligible, no forced sixth. Ground F02/E-only mixed mini-rotation, not proof of all four F or optimized Long Châu arbitration.
+
+1. **Nhận diện:** Nhân: dùng một phần E chưa phát tác của chủ đã có kỳ gây HP thật để dẫn một kỳ F02 tới host ngoài độc vực. Tiên: tối đa hai kỳ với hai E root riêng. Thần: tối đa ba kỳ nếu có thêm receipt dương độc lập, mỗi receipt một lần, có thể từ một E root còn phần hợp lệ.
+
+2. **Học:** Research lane P-R12; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN.
+
+3. **Thông số:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock.
+
+4. **Kích hoạt / vòng đời:** Actual two separately committed own E/F02 roots. One fresh receipt per pairing, E part neutralized, F02 one original pulse physically flies to off-field host, first-body, poison, no extra raw. Ground F02 comparator; no reuse marks. F02 actual initial anchor ignored only for exit of carrier; reach3.6, .50 deadline. E-first rotation to allow genuine overlapping E/F02; each paired E receipt consumed once, Tiên two distinct roots, Thần additional distinct positive receipt if eligible. No new F cast.
+
+5. **Biến cố:** N/A no rare proc
+
+6. **Thành thạo:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75.
+
+7. **Chuyên tinh:** N/A
+
+8. **Tương tác:** Scope Hiệp đồng E/F02 only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN.
+
+9. **AI / PvE:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required.
+
+10. **Trình bày:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only.
+
+11. **Bằng chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R12","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":680,"boss":580,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":660,"boss":585,"hp":100,"cast":8,"actions":1,"cost":20,"heal":0,"cased":0,"pair":1,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R12","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":680,"boss":580,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":640,"boss":590,"hp":100,"cast":8,"actions":2,"cost":40,"heal":0,"cased":0,"pair":2,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R12","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":700,"boss":600,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":664,"boss":639,"hp":100,"cast":8,"actions":3,"cost":36,"heal":0,"cased":0,"pair":3,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R12","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":700,"boss":700,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":4204,"boss":3036,"hp":100,"cast":48,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":700,"boss":700,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":4072,"boss":3179,"hp":100,"cast":48,"actions":11,"cost":132,"heal":0,"cased":0,"pair":11,"dormant":0,"saved":0,"owners":[1,2,6,3,5],"ledger":true}]. Chromium OPEN.
+
+12. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN.
+
+#### 18-check review
+1. **Định danh:** Nhân: dùng một phần E chưa phát tác của chủ đã có kỳ gây HP thật để dẫn một kỳ F02 tới host ngoài độc vực. Tiên: tối đa hai kỳ với hai E root riêng. Thần: tối đa ba kỳ nếu có thêm receipt dương độc lập, mỗi receipt một lần, có thể từ một E root còn phần hợp lệ. (PROPOSED / OPEN)
+
+2. **Nguồn:** JX3 poison maintenance / sacrifice, VLTK2 độc cổ, Phàm Nhân thần niệm phụ linh. (PROPOSED / OPEN)
+
+3. **Phản biện:** Original role lane; reject free damage and duplicated rights. (PROPOSED / OPEN)
+
+4. **Sáng tạo:** Nhân: dùng một phần E chưa phát tác của chủ đã có kỳ gây HP thật để dẫn một kỳ F02 tới host ngoài độc vực. Tiên: tối đa hai kỳ với hai E root riêng. Thần: tối đa ba kỳ nếu có thêm receipt dương độc lập, mỗi receipt một lần, có thể từ một E root còn phần hợp lệ. (PROPOSED / OPEN)
+
+5. **Payoff:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+6. **Học:** Research lane P-R12; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN. (PROPOSED / OPEN)
+
+7. **Tiến hóa:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75. (PROPOSED / OPEN)
+
+8. **Chuyên hóa:** N/A (PROPOSED / OPEN)
+
+9. **Biến cố:** N/A (PROPOSED / OPEN)
+
+10. **Không gian/thời gian:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+11. **Quyền/tương tác:** Scope Hiệp đồng E/F02 only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN. (PROPOSED / OPEN)
+
+12. **AI/thất bại:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. (PROPOSED / OPEN)
+
+13. **Mỹ thuật:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only. (PROPOSED / OPEN)
+
+14. **Moving concept:** Model only; Chromium OPEN (MODEL / CHROMIUM OPEN)
+
+15. **Phản chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R12","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":680,"boss":580,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":660,"boss":585,"hp":100,"cast":8,"actions":1,"cost":20,"heal":0,"cased":0,"pair":1,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R12","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":680,"boss":580,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":640,"boss":590,"hp":100,"cast":8,"actions":2,"cost":40,"heal":0,"cased":0,"pair":2,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R12","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":700,"boss":600,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":664,"boss":639,"hp":100,"cast":8,"actions":3,"cost":36,"heal":0,"cased":0,"pair":3,"dormant":0,"saved":0,"owners":[1],"ledger":true},{"family":"P-R12","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":700,"boss":700,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":4204,"boss":3036,"hp":100,"cast":48,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":700,"boss":700,"hp":100,"cast":8,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R12","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":4072,"boss":3179,"hp":100,"cast":48,"actions":11,"cost":132,"heal":0,"cased":0,"pair":11,"dormant":0,"saved":0,"owners":[1,2,6,3,5],"ledger":true}]. Chromium OPEN. (JS / NATIVE OPEN)
+
+16. **Giữ/loại:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+17. **Câu hỏi:** Native settlement and acquisition OPEN (PROPOSED / OPEN)
+
+18. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+### P-R13 — Vạn Độc Quy Tịch
+
+SK02–SK04 research and concrete transfer: VLTK element relations official https://volam.vnggames.com/cam-nang-chi-tiet/tan-thu/he-thong-ngu-hanh.html distinguishes resistance from complete immunity; Phàm Nhân handbook spatial thần thông and finite pháp bảo motif; Đấu Phá Độc Đan secondary text https://www.99csw.com/book/3227/106318.htm gives bounded preservation of latent force. Original capstone: when due F02 field pulse would fail on a Boss with publicly finite immune phase and no other susceptible body in field, preserve remainder as dormant material at existing ground position, pay20% nonoffensive, original part consumed once. Nhân one portion with ≤.70s wait, Tiên two ≤1.00, Thần three ≤1.30. Reopen at announced phase end+.05 only if same living Boss no longer immune, actual within original field and LOS; else discard. Example25→20 potential, not immunity penetration. Permanent/unknown immunity no activation. No E07 schedule rewrite (R01), no hostile immunity removal, no extra AoE or universal ultimate. Native public phase authority and allowed lifetime extension OPEN.
+
+1. **Nhận diện:** Nhân một kỳ F02 đang đến hạn gặp Boss miễn độc có pha mở công khai thì chi 20% để quy tịch. Tiên tối đa hai kỳ, cửa sổ dài hơn. Thần tối đa ba kỳ, chỉ tái khai khi đúng Boss còn trong vùng và hết miễn độc.
+
+2. **Học:** Research lane P-R13; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN.
+
+3. **Thông số:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock.
+
+4. **Kích hoạt / vòng đời:** No bypass: original due becomes dormant, deadline public phase end+.05 within .70/1/1.30s bound, one use/portion, cost20%, actual target still susceptible/in radius/LOS. Permanent immunity or unknown end no benefit. No E timing, no restore paid damage. Preserve ordinary pulse when any susceptible body remains in field; dormant field closes after last obligation.
+
+5. **Biến cố:** N/A no rare proc
+
+6. **Thành thạo:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75.
+
+7. **Chuyên tinh:** N/A
+
+8. **Tương tác:** Scope Thần thông / pha miễn độc only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN.
+
+9. **AI / PvE:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required.
+
+10. **Trình bày:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only.
+
+11. **Bằng chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R13","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":45,"boss":45,"hp":100,"cast":1,"actions":2,"cost":5,"heal":0,"cased":0,"pair":0,"dormant":1,"saved":20,"owners":[1],"ledger":true},{"family":"P-R13","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":65,"boss":65,"hp":100,"cast":1,"actions":4,"cost":10,"heal":0,"cased":0,"pair":0,"dormant":2,"saved":40,"owners":[1],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":85,"boss":85,"hp":100,"cast":1,"actions":6,"cost":15,"heal":0,"cased":0,"pair":0,"dormant":3,"saved":60,"owners":[1],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":100,"boss":100,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":250,"boss":250,"hp":100,"cast":6,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":100,"boss":100,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":530,"boss":530,"hp":100,"cast":6,"actions":28,"cost":70,"heal":0,"cased":0,"pair":0,"dormant":14,"saved":280,"owners":[1,3,5,2,4,6],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"batchImmune","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"batchImmune","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN.
+
+12. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN.
+
+#### 18-check review
+1. **Định danh:** Nhân một kỳ F02 đang đến hạn gặp Boss miễn độc có pha mở công khai thì chi 20% để quy tịch. Tiên tối đa hai kỳ, cửa sổ dài hơn. Thần tối đa ba kỳ, chỉ tái khai khi đúng Boss còn trong vùng và hết miễn độc. (PROPOSED / OPEN)
+
+2. **Nguồn:** Phàm Nhân Huyễn Diệu Thiên Tượng / thần thông không gian, Đấu Phá Độc Đan hữu hạn, VLTK ngũ hành. (PROPOSED / OPEN)
+
+3. **Phản biện:** Original role lane; reject free damage and duplicated rights. (PROPOSED / OPEN)
+
+4. **Sáng tạo:** Nhân một kỳ F02 đang đến hạn gặp Boss miễn độc có pha mở công khai thì chi 20% để quy tịch. Tiên tối đa hai kỳ, cửa sổ dài hơn. Thần tối đa ba kỳ, chỉ tái khai khi đúng Boss còn trong vùng và hết miễn độc. (PROPOSED / OPEN)
+
+5. **Payoff:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+6. **Học:** Research lane P-R13; not native ID. FD08 lawful source/realm, prior100, independent learned/equipped E/F as applicable; XP and slots OPEN. (PROPOSED / OPEN)
+
+7. **Tiến hóa:** Nhân1 as above; Tiên1 inherits, Tiên50 opens second right; Thần1 inherits, Thần50 opens divine right. L25/75/100 refinements and numbers OPEN; F09 Ly Hỏa only at existing L75. (PROPOSED / OPEN)
+
+8. **Chuyên hóa:** N/A (PROPOSED / OPEN)
+
+9. **Biến cố:** N/A (PROPOSED / OPEN)
+
+10. **Không gian/thời gian:** Illustrative fixture only, original carrier geometry, actual contact and bounded source as stated in lifecycle. No native coefficient lock. (PROPOSED / OPEN)
+
+11. **Quyền/tương tác:** Scope Thần thông / pha miễn độc only; no P-R02 affinity conversion, P-R07 material conversion, no F03 group heal, F05 shield or F12 shield-only bypass. Native mixed kit arbitration OPEN. (PROPOSED / OPEN)
+
+12. **AI/thất bại:** Automatic stationary-first decision using public/actual events, no manual rotation, no hidden prediction. Owner-private grants. Neutral and failure comparators required. (PROPOSED / OPEN)
+
+13. **Mỹ thuật:** TEC01 existing camera, actors, carrier art and contextual receipt HUD; concept only. (PROPOSED / OPEN)
+
+14. **Moving concept:** Model only; Chromium OPEN (MODEL / CHROMIUM OPEN)
+
+15. **Phản chứng:** Direct JS 22 prior snapshots exact. [{"family":"P-R13","age":0,"variant":"off","source":"natural","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":0,"variant":"auto","source":"natural","team":false,"level":75,"damage":45,"boss":45,"hp":100,"cast":1,"actions":2,"cost":5,"heal":0,"cased":0,"pair":0,"dormant":1,"saved":20,"owners":[1],"ledger":true},{"family":"P-R13","age":1,"variant":"off","source":"natural","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":1,"variant":"auto","source":"natural","team":false,"level":75,"damage":65,"boss":65,"hp":100,"cast":1,"actions":4,"cost":10,"heal":0,"cased":0,"pair":0,"dormant":2,"saved":40,"owners":[1],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"natural","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"natural","team":false,"level":75,"damage":85,"boss":85,"hp":100,"cast":1,"actions":6,"cost":15,"heal":0,"cased":0,"pair":0,"dormant":3,"saved":60,"owners":[1],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"batchNeutral","team":false,"level":75,"damage":100,"boss":100,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"natural","team":true,"level":75,"damage":250,"boss":250,"hp":100,"cast":6,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"batchNeutral","team":false,"level":75,"damage":100,"boss":100,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"natural","team":true,"level":75,"damage":530,"boss":530,"hp":100,"cast":6,"actions":28,"cost":70,"heal":0,"cased":0,"pair":0,"dormant":14,"saved":280,"owners":[1,3,5,2,4,6],"ledger":true},{"family":"P-R13","age":2,"variant":"off","source":"batchImmune","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true},{"family":"P-R13","age":2,"variant":"auto","source":"batchImmune","team":false,"level":75,"damage":25,"boss":25,"hp":100,"cast":1,"actions":0,"cost":0,"heal":0,"cased":0,"pair":0,"dormant":0,"saved":0,"owners":[],"ledger":true}]. Chromium OPEN. (JS / NATIVE OPEN)
+
+16. **Giữ/loại:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
+
+17. **Câu hỏi:** Native settlement and acquisition OPEN (PROPOSED / OPEN)
+
+18. **Quyết định:** Candidate; original R-lane retained, 22 previous cards immutable. No VFX, engine, Save, coefficients or main merge. Owner creative review OPEN. (PROPOSED / OPEN)
