@@ -15,6 +15,39 @@ Use the current [R11 art checkpoint](../../../docs/operations/luna/checkpoint/ar
 
 Current blocker is full-resolution anatomical source and reliable hand/foot/hip/shoulder fit; proceed with that specific dependency rather than repeating source survey or rendering another combat clip on a failed rig.
 
+### Motion resume
+
+**Điểm vào cho chat mới.** Đọc [Q06](../../../docs/operations/luna/checkpoint/q06.md) và [bàn giao mỹ thuật](../../../docs/operations/luna/checkpoint/art.md) tại HEAD thật của PR72. Chọn mục mới nhất đúng nhân vật, đúng công việc. Tách bản gốc đã duyệt, bản thử mới nhất và bản đang bật trong game. Các mốc R7–R17 dưới đây là lịch sử cho JX3-04. Mốc thử PvE hiện tại là [R18](r18/README.md), mã 7787b194, bàn giao 4c8325dc, OPEN. Nếu có bản mới hơn, ưu tiên checkpoint và bằng chứng của bản đó. Không áp rig hay trang phục JX3 cho nhân vật khác.
+
+Từ thư mục gốc với HEAD đã đối chiếu PR72, dùng đúng yêu cầu có tên đối tượng. Ví dụ sau chỉ chọn phương pháp, không cấp quyền sửa game.
+
+```bash
+node tools/luna/tmb_skill_router.cjs --expected-head "$(git rev-parse HEAD)" --task "Đưa nhân vật vào combat PvE, chuyển động liên tục giữa 16 animation đủ 8 hướng" --recover
+```
+
+1. **Xác định phần cần sửa.** Ghi ID, phiên bản cha, file được sửa, người ghi duy nhất, điều kiện dừng và LOCK. Đọc các mục CA được chọn trong [Animation Mastery](ANIMATION_MASTERY.md) cùng CA12. Ghi AI thực hiện thực tế, tách lượt xem lại khỏi lượt làm. Không giả định có AI thứ hai. Tận dụng nguồn đã xác minh. Nếu thiếu dữ liệu rig thì vẫn có thể kiểm tra playback, không suy ra đã sửa xương từ sprite.
+2. **Làm mẫu trước khi nhân rộng.** Nhân vật mới đi theo CP01–CP12 bên dưới. Với bản kế thừa chỉ mở lại công đoạn bị ảnh hưởng. Kiểm tra cùng góc, sáng và tỷ lệ, lấy chân trụ làm mốc. Thử đứng → chạy → chém → hồi thế và trúng đòn giữa lúc chém. Xem chuyển trọng tâm hông, vai dẫn tay, chuôi kiếm bám lòng bàn tay, tóc và tà áo theo sau. Sửa chuyển động lớn trước chi tiết ngón. Không lật ảnh đổi tay. Ngự kiếm giữ kiếm về sau, tay kia kết ấn. Khi cưỡi kiểm tra lên, ngồi đúng yên và xuống. Tọa thiền kiểm tra hạ trọng tâm và đứng dậy.
+3. **Chuyển sang nhân vật khác.** Ghi riêng tỷ lệ xương, rest pose, trục, điểm bám vũ khí, chân, yên, giới hạn áo/tóc và kích thước hiển thị. Dùng chung tên hành động, hướng, thời điểm tiếp xúc và sự kiện. Không chép trọng số, tọa độ khớp hay kích thước ảnh giữa cơ thể khác nhau. Kiểm tra phá vòng lặp, đổi hướng sát biên, ngắt đòn và gục. Ghi rõ cạnh nào cắt thẳng. Pilot có 35 cặp nối có hướng, video chỉ đi qua 15 cặp × 8. Không suy ra mọi cặp đều mượt.
+4. **Đo đúng việc.** Chỉ chạy native trong phạm vi được phép. Tách chuỗi tư thế 16 × 8, trận MapBattleV2 và đo FPS tắt quay. Đối chiếu cùng seed, camera, thiết bị và tải. Xem ở tốc độ thật và tua chậm đoạn lỗi. Với thử nghiệm mở rộng kiểm tra 100/180/240%, độ nét, chân trượt, thanh máu che người và p95. Không dùng cache nền cố định khi camera di chuyển. Ghi chưa đo nếu thiếu GPU/Web. Chỉ số kỹ thuật không duyệt mỹ thuật.
+5. **Sửa và bàn giao.** Chọn mốc giây lỗi → truy sự kiện, clip, hướng, khung → sửa đúng nguồn → thử lại lỗi và đoạn liền kề. Không bake lại phần không đổi. Cập nhật mục hiện có tại art/Q06 với ID, SHA mã chạy, nguồn riêng và hash, lệnh, thiết bị, FPS/p95, video, lỗi còn mở, bước kế tiếp và cách quay lui. Kiểm HEAD ngay trước ghi, không force, không merge. Giữ pack riêng, chỉ trình video Godot cho chủ dự án. Quay lui thử nghiệm bằng cách bỏ bật lớp hình ảnh và trở về pack cha, giữ Save v5, gameplay, VFX HOLD và mọi LOCK.
+
+#### Khôi phục đúng pilot R18
+
+Lấy hai ZIP riêng theo ID trong [art](../../../docs/operations/luna/checkpoint/art.md#jx3-04-r18--2026-12-24), giải nén riêng ngoài Git. Dùng thư mục chứa pages.sha256 và thư mục chứa bridge.sha256. Dùng script từ PR72 mới, không dùng script cũ đóng trong ZIP. Chỉ khi cần tái hiện, dùng Godot desktop có màn hình, Python 3, Pillow, ffmpeg và ffprobe. Đặt ROOT là checkout PR72 sạch có đủ asset, A và B là hai đường dẫn tuyệt đối trên.
+
+```bash
+set -eu
+S="$ROOT/tools/game-production/character-studio/r18"
+python3 "$S/review.py" --source "$A" "$B"
+OUT=$(mktemp -d)
+echo "$OUT"
+(cd "$OUT" && bash "$S/replay.sh" "$ROOT" "$A" "$B")
+```
+
+Nếu đã có log và ba MP4 gốc, chạy riêng `python3 "$S/review.py" --review "$OUT"`. Hai video trình duyệt đã ghép không thay thế ba bản gốc. Lưu review.json cùng bằng chứng riêng. Mã thoát 0 chỉ xác nhận bằng chứng đọc được và khớp mẫu. Xem fps_below_30, p95 và kiểm tra hình ảnh thủ công. Sai hash, thiếu log, sai lượt trúng, giảm tải hoặc video hỏng thì dò nguyên nhân trước khi so sánh. Không đổi kỳ vọng để ép đạt. Bộ kiểm tra số liệu này chỉ áp dụng R18. Khi đổi nhân vật hoặc kịch bản, giữ bản gốc và xác lập mẫu đo riêng.
+
+**Việc còn mở của R18.** Tách thanh máu khi cận chiến, kiểm tra ngắt đòn và cắt thẳng, đo lại 70 tác nhân trên GPU/Web mục tiêu. Chưa bật mặc định hay nhân rộng.
+
 ### Shared lineage and responsibilities
 **JX3-04 R18 · 24/12/2026.** [PvE desktop review OPEN](r18/README.md). Code 7787b194, opt-in only. MapBattleV2 6 vs 8 and 30 vs 40 at 28.20 / 18.77 FPS on llvmpipe. Separate scripted 16 × 8 sequence, 120 transitions. Keep rollout gated on crowd readability, target GPU/Web performance and owner review. Preserve gameplay, Save v5, VFX and all LOCKs.
 

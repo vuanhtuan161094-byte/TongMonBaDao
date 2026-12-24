@@ -960,6 +960,9 @@
           "combat animation",
           "animation chien dau",
           "kiem tu animation",
+          "combat pve nhan vat",
+          "nhan vat vao combat pve",
+          "chuyen dong chien dau",
           "weapon grip",
           "cam kiem",
           "weapon socket",
@@ -972,11 +975,21 @@
           "character animation",
           "animation nhan vat",
           "chuyen dong nhan vat",
+          "chuyen dong lien tuc",
+          "chuyen tu the",
           "motion qa",
           "kiem tra animation",
           "nghiem thu animation",
           "jx3 r6",
-          "jx3 r7"
+          "jx3 r7",
+          "jx3 r18",
+          "r18 pve",
+          "pve nhan vat",
+          "nhan vat pve",
+          "16 animation",
+          "animation 8 huong",
+          "quy trinh nhan vat",
+          "character studio"
         ]
       },
       {
@@ -1781,6 +1794,7 @@
       }
     },
     "character_motion": {
+      "resume": "tools/game-production/character-studio/README.md#motion-resume",
       "document": "tools/game-production/character-studio/ANIMATION_MASTERY.md",
       "lead": "GPT-6 via Codex (preferred, record actual executor)",
       "review": "Separate visual review pass. Record same-model review honestly. Owner decides acceptance.",
@@ -1830,7 +1844,10 @@
         "CA08": [
           "combat animation",
           "animation chien dau",
-          "kiem tu animation"
+          "kiem tu animation",
+          "combat pve nhan vat",
+          "nhan vat vao combat pve",
+          "chuyen dong chien dau"
         ],
         "CA09": [
           "weapon grip",
@@ -1848,14 +1865,24 @@
           "animation polish",
           "character animation",
           "animation nhan vat",
-          "chuyen dong nhan vat"
+          "chuyen dong nhan vat",
+          "chuyen dong lien tuc",
+          "chuyen tu the"
         ],
         "CA12": [
           "motion qa",
           "kiem tra animation",
           "nghiem thu animation",
           "jx3 r6",
-          "jx3 r7"
+          "jx3 r7",
+          "jx3 r18",
+          "r18 pve",
+          "pve nhan vat",
+          "nhan vat pve",
+          "16 animation",
+          "animation 8 huong",
+          "quy trinh nhan vat",
+          "character studio"
         ]
       }
     }

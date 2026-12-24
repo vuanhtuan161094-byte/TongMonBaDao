@@ -127,6 +127,8 @@ Owner authorizes PR01–PR15 methods within existing CP01–CP12 Factory, exact 
 
 ### JX3-04 R18 — 2026-12-24
 
+[Cross-chat procedure](../../../../tools/game-production/character-studio/README.md#motion-resume). Rechecked 408 pinned pages, five logs and three original MP4s locally. Both loads below 30 FPS. Archive scripts predate the verifier. Use PR scripts. Next isolate bar occlusion and cuts, then profile target hardware. No change in acceptance.
+
 [PvE desktop review OPEN](../../../../tools/game-production/character-studio/r18/README.md). Code 7787b194, opt-in only. MapBattleV2 6 vs 8 and 30 vs 40 at 28.20 / 18.77 FPS on llvmpipe. Separate scripted 16 × 8 sequence, 120 transitions. Keep rollout gated on crowd readability, target GPU/Web performance and owner review. Preserve gameplay, Save v5, VFX and all LOCKs.
 
 Private Library recovery IDs for the owner (no media in Git). R17-Motion-Pack.zip libfile_0476b95fdaa48191b0f75f4f47348894 + R18-Transitions.zip libfile_a16aed663ed081919f3a76e1a66c8a02. R18-PvE.mp4 libfile_83887edb229c8191ba0920a1514923a5 (18 s + 10 s, 132 + 424 changes). R18-8-Huong.mp4 libfile_ad6bb153b0cc8191a065ce6ad58e9fcd (1540 frames, 600 bridge samples). No missing frames reported. Smoke 51545095997 stopped before Godot on nine workflow trigger declarations. No workflow edits. Local captures only.

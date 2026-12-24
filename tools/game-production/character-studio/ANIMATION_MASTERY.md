@@ -1,6 +1,6 @@
 # Offline character motion | CP01–CP12
 
-Start at the [Studio](README.md) and check the [art receipt](../../../docs/operations/luna/checkpoint/art.md) and [Q06](../../../docs/operations/luna/checkpoint/q06.md). The CA references describe techniques within CP. They neither unlock scope nor create a second Studio. Use the IDs in the router's character_motion packet. Always perform CA12. Preserve immutable masters and one writer per candidate.
+Start at [Motion resume](README.md#motion-resume) and check the [art receipt](../../../docs/operations/luna/checkpoint/art.md) and [Q06](../../../docs/operations/luna/checkpoint/q06.md). The CA references describe techniques within CP. They neither unlock scope nor create a second Studio. Use the IDs in the router's character_motion packet. Always perform CA12. Preserve immutable masters and one writer per candidate.
 
 ## Responsibilities
 

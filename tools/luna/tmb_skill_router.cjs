@@ -22,7 +22,7 @@ function routeTask(index,task,explicit){
  const motion=reg.character_motion;
  const selected=skill==="tmb-character-studio" && motion ? Object.entries(motion.modules)
   .filter(([,terms])=>terms.some(t=>input.includes(" "+normalize(t)+" "))).map(([id])=>id) : [];
- const assignment=selected.length ? {document:motion.document,lead:motion.lead,review:motion.review,scope:motion.scope,modules:[...new Set([...selected,"CA12"])]} : null;
+ const assignment=selected.length ? {resume:motion.resume,document:motion.document,lead:motion.lead,review:motion.review,scope:motion.scope,modules:[...new Set([...selected,"CA12"])]} : null;
  return {status:"routed",domain,skills,...(assignment?{character_motion:assignment}:{}),matched:best?.matched||[],other_domains:[...new Set(hits.map(r=>r.domain).filter(d=>d!==domain))],read_first:index.read_first,documents:index.domains[domain].documents,source_roots:index.domains[domain].roots,detail_paths:index.checkpoint_sections?.[domain]||[],method_sources:index.skill_routing.method_sources?.[domain]||null,note:"Metadata only. Read selected skill and exact scoped authority; other domains are hints, not authorization."};
 }
 
@@ -60,6 +60,10 @@ function selfTest(index,checkpoint,head,branch){
  }
  check(routeTask(index,"VFX kiếm và rigging").domain==="vfx","VFX precedence");
  check(routeTask(index,"Sửa rig, skinning và gắn animation nhân vật").character_motion.modules.join(",")==="CA03,CA04,CA06,CA11,CA12","motion routing");
+ for(const ask of ["Tiếp tục R18 PvE","16 animation đủ 8 hướng","quy trình nhân vật","Character Studio"]){
+  const m=routeTask(index,ask).character_motion;
+  check(m?.resume?.endsWith("#motion-resume")&&m.modules.includes("CA12"),"motion resume "+ask);
+ }
  check(!routeTask(index,"kiểm kê asset animation").character_motion,"generic catalog");
  check(routeTask(index,"animation quái boss rigging").skills.some(x=>x.includes("monster-art")),"monster precedence");
  check(routeTask(index,"unmapped quantum compiler").status==="capability_gap","gap");
