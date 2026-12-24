@@ -4,6 +4,17 @@
 
 Owner requests one system across all character chats after R3.1 damaged static JX3 art. This is the common route for explicitly authorized offline candidate work, not new production authority, new Studio, Q06 expansion, gameplay, or runtime acceptance. Preserve all applicable locks and explicit scope decisions. Historical rejected examples are evidence only.
 
+### R11 source-derived rigging route — owner 2026-12-24
+
+Use the current [R11 art checkpoint](../../../docs/operations/luna/checkpoint/art.md#professional-open-source-rig--animation-transfer--r11-2026-12-24) and exact private [diagnostic package](https://drive.google.com/file/d/1o_cw3Ccd8bTxvw4Ab3ikntam-_4Tdrkg/view). R4 beauty remains locked; R7 rejected; R11 is G1 REWORK, not an accepted rig. This supersedes historical repair order for the scoped JX3 candidate, not the Q06 pause or product/runtime permission. PR01–PR15 methods map onto existing CP stages; no new Studio or QA layer. Reuse actual Rigify execution and semantic topology/weight-inpainting implementation from R11; do not reuse its rejected armored TC or 417-vertex MPFB proxy as production anatomy.
+
+- CP01–CP03 (PR01–PR03): exact R4 visual master, observed skin topology and full-resolution anatomical body reference; reduced proxy allowed only after suitable anatomy is fitted. Preserve visual geometry, corner normals, UVs and packed material bytes. No inferred hidden-body completeness.
+- CP04–CP07 (PR04–PR08): fit verified source joint landmarks and axes in XYZ, Rigify control generation, semantic weight transfer/inpainting with confidence gates and isolated bends. G1 anatomy before G2 actual deformation. No automatic approval from residual/bone count, no R7 weights or global amplitude attenuation. AI inference optional only when runnable on exact source; not a prerequisite.
+- CP08 and CP11 (PR09–PR12): independently anchored garment layers and collision, cloth proxy/Surface Deform, hair and rigid accessories, authentic separate weapon grip. G3 actual motion/collision review; no fabric simulation on an unaccepted anatomical collider.
+- CP09–CP10 and CP12 (PR13–PR15): proven source clip/rest adapter (Rokoko or equivalent verified transfer), whole-body/contact polish and same-beauty real 60fps render G4. No bulk production before acceptance.
+
+Current blocker is full-resolution anatomical source and reliable hand/foot/hip/shoulder fit; proceed with that specific dependency rather than repeating source survey or rendering another combat clip on a failed rig.
+
 ### Shared lineage and responsibilities
 **JX3 update 24/12/2026.** The [R8 anatomy gate](r8/README.md) supersedes the R7 repair order below. R7 and R7.2 rejected for production. Keep native source recovery as the next gate. The fit is diagnostic only. No motion retarget until owner acceptance. Historical lineage follows.
 
