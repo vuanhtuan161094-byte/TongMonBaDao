@@ -19,7 +19,11 @@ function routeTask(index,task,explicit){
  if(tied)return {status:"ambiguous",candidates:[...new Set(hits.filter(r=>r.priority===best.priority&&r.matched.length===best.matched.length).map(r=>r.domain))],skills:[],note:"Use explicit domain after inspecting task; no automatic writes."};
  const skill=best?.skill||reg.domain_defaults[domain];
  const skills=[...new Set([reg.coordinator,skill])].map(n=>`.agents/skills/${n}/SKILL.md`);
- return {status:"routed",domain,skills,matched:best?.matched||[],other_domains:[...new Set(hits.map(r=>r.domain).filter(d=>d!==domain))],read_first:index.read_first,documents:index.domains[domain].documents,source_roots:index.domains[domain].roots,detail_paths:index.checkpoint_sections?.[domain]||[],method_sources:index.skill_routing.method_sources?.[domain]||null,note:"Metadata only. Read selected skill and exact scoped authority; other domains are hints, not authorization."};
+ const motion=reg.character_motion;
+ const selected=skill==="tmb-character-studio" && motion ? Object.entries(motion.modules)
+  .filter(([,terms])=>terms.some(t=>input.includes(" "+normalize(t)+" "))).map(([id])=>id) : [];
+ const assignment=selected.length ? {document:motion.document,lead:motion.lead,review:motion.review,scope:motion.scope,modules:[...new Set([...selected,"CA12"])]} : null;
+ return {status:"routed",domain,skills,...(assignment?{character_motion:assignment}:{}),matched:best?.matched||[],other_domains:[...new Set(hits.map(r=>r.domain).filter(d=>d!==domain))],read_first:index.read_first,documents:index.domains[domain].documents,source_roots:index.domains[domain].roots,detail_paths:index.checkpoint_sections?.[domain]||[],method_sources:index.skill_routing.method_sources?.[domain]||null,note:"Metadata only. Read selected skill and exact scoped authority; other domains are hints, not authorization."};
 }
 
 function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
@@ -30,7 +34,7 @@ function recoveryPacket(index,checkpoint,route,head,branch,cap=12000){
  const qmap={save:"Q01",economy:"Q02",pve:"Q03",sect_map:"Q04",uiux:"Q04",skills:"Q05",combat:"Q05",art:"Q06",vfx:"Q06"};
  const queue=qmap[domain];
  const candidates=lines.map((s,i)=>({s,i:i+1})).filter(({s,i})=>i<=6&&s.length||domain&&s.startsWith("| "+domain+" |")||queue&&new RegExp("^\\d+\\. \\*\\*"+queue+"\\b").test(s));
- const out={head,branch,canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],...(["skills","combat"].includes(domain)?{documents:route.documents}:{}),...(["vfx","skills"].includes(domain)?{method_sources:route.method_sources}:{}),checkpoint_chars:checkpoint.length,detail_paths:index.checkpoint_sections?.[domain]||[],excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Open detail_paths and read omitted relevant ranges and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
+ const out={head,branch,...(route.character_motion?{character_motion:route.character_motion}:{}),canonical:"CURRENT_CHECKPOINT.md",route_status:route.status,domain:domain||null,skills:route.skills||[],...(["skills","combat"].includes(domain)?{documents:route.documents}:{}),...(["vfx","skills"].includes(domain)?{method_sources:route.method_sources}:{}),checkpoint_chars:checkpoint.length,detail_paths:index.checkpoint_sections?.[domain]||[],excerpts:[],omitted:true,note:"Exact committed excerpts only, not a complete status or latest remote proof. Check live PR72 HEAD. Open detail_paths and read omitted relevant ranges and source evidence before writes; never infer acceptance from preview. NEXT_CHAT_HANDOFF.md is pointer only."};
  const size=()=>JSON.stringify(out).length;
  for(const {s,i} of candidates){
   const limit=i<=6?1000:2400;
@@ -49,6 +53,15 @@ function selfTest(index,checkpoint,head,branch){
  let checks=0;
  function check(ok,label){checks++;if(!ok)throw Error(label);}
  for(const [task,domain,skill] of cases){const r=routeTask(index,task);check(r.status==="routed"&&r.domain===domain&&r.skills.includes(`.agents/skills/${skill}/SKILL.md`)&&r.skills.length<=2,task);}
+ for(const [id,terms] of Object.entries(index.skill_routing.character_motion.modules)){
+  const result=routeTask(index,terms[0]);
+  const packet=recoveryPacket(index,checkpoint,result,head,branch);
+  check(result.skills.includes(".agents/skills/tmb-character-studio/SKILL.md")&&packet.character_motion?.modules.includes(id)&&packet.character_motion.modules.includes("CA12")&&JSON.stringify(packet).length<=12000,id+" motion recovery");
+ }
+ check(routeTask(index,"VFX kiếm và rigging").domain==="vfx","VFX precedence");
+ check(routeTask(index,"Sửa rig, skinning và gắn animation nhân vật").character_motion.modules.join(",")==="CA03,CA04,CA06,CA11,CA12","motion routing");
+ check(!routeTask(index,"kiểm kê asset animation").character_motion,"generic catalog");
+ check(routeTask(index,"animation quái boss rigging").skills.some(x=>x.includes("monster-art")),"monster precedence");
  check(routeTask(index,"unmapped quantum compiler").status==="capability_gap","gap");
  check(routeTask(index,"VFX","uiux").status==="scope_conflict","conflict");
  check(routeTask(index,"","combat").domain==="combat","explicit");

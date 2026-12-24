@@ -1,0 +1,25 @@
+{
+  "units": "mm at 1 BU = 1 m. Sole drift is XY displacement relative to first frame of each selected support interval.",
+  "R6": {
+    "R1-9": 29.122,
+    "R43-80": 327.009,
+    "L61-80": 214.798,
+    "cloth_below_zero_frames": 80,
+    "cloth_lowest_mm": -143.09
+  },
+  "R7": {
+    "R1-9": 0.002,
+    "R43-80": 0.01,
+    "L61-80": 0.001,
+    "cloth_below_zero_frames": 0,
+    "cloth_lowest_mm": 9.0,
+    "R_lowest_mm": -0.0,
+    "L_lowest_mm": -0.0
+  },
+  "cloth_vertices": 679,
+  "bones": 42,
+  "reweighted": 1194,
+  "hilt_socket_max_mm": 0.0,
+  "frames": 80,
+  "fps": 60
+}

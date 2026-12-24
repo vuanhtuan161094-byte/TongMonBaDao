@@ -223,7 +223,9 @@
         "docs/WORLD_ART_PRODUCTION_STANDARD.md",
         "docs/asset-catalogue/20261206/README.md",
         "docs/operations/luna/checkpoint/art.md",
-        "docs/operations/luna/checkpoint/q06.md"
+        "docs/operations/luna/checkpoint/q06.md",
+        "tools/game-production/character-studio/README.md",
+        "tools/game-production/character-studio/ANIMATION_MASTERY.md"
       ],
       "depends": [
         "sect_map",
@@ -885,7 +887,12 @@
           "quai vat art",
           "monster art",
           "sprite quai",
-          "ve quai"
+          "ve quai",
+          "animation quai",
+          "monster animation",
+          "creature rigging",
+          "rig quai",
+          "boss animation"
         ],
         "priority": 90
       },
@@ -917,6 +924,60 @@
           "thanh tri"
         ],
         "priority": 65
+      },
+      {
+        "domain": "art",
+        "skill": "tmb-character-studio",
+        "priority": 75,
+        "terms": [
+          "character anatomy",
+          "giai phau nhan vat",
+          "ty le khop",
+          "character topology",
+          "luoi nhan vat",
+          "topology nhan vat",
+          "rigging",
+          "gan xuong",
+          "sua rig",
+          "control rig",
+          "rig nhan vat",
+          "skinning",
+          "skin weights",
+          "trong so da",
+          "weight paint",
+          "corrective deformation",
+          "pose corrective",
+          "sua bien dang nhan vat",
+          "retarget",
+          "retargeting",
+          "gan animation",
+          "chuyen animation",
+          "rest pose",
+          "foot lock",
+          "khoa chan",
+          "truot chan",
+          "character locomotion",
+          "combat animation",
+          "animation chien dau",
+          "kiem tu animation",
+          "weapon grip",
+          "cam kiem",
+          "weapon socket",
+          "nam chuoi kiem",
+          "cloth simulation",
+          "ta ao",
+          "hair physics",
+          "xu ly toc ao",
+          "animation polish",
+          "character animation",
+          "animation nhan vat",
+          "chuyen dong nhan vat",
+          "motion qa",
+          "kiem tra animation",
+          "nghiem thu animation",
+          "jx3 r6",
+          "jx3 r7"
+        ]
       },
       {
         "domain": "art",
@@ -1345,11 +1406,6 @@
     "rollback": "Non-force revert this scoped harness commit after verifying current HEAD and overlapping edits. No runtime/Save changes. Update registry and actual specialist path in same reviewed commit.",
     "support_only": [
       {
-        "name": "tmb-character-studio",
-        "path": ".agents/skills/tmb-character-studio/SKILL.md",
-        "reason": "Mandatory method reference for explicitly authorized character Creation/Factory work; active reset in existing Skill/README. Q06 locks otherwise unchanged; no runtime rig or automatic replacement."
-      },
-      {
         "name": "tmb-luna-delivery",
         "path": ".agents/skills/tmb-luna-delivery/SKILL.md",
         "reason": "Existing delivery reference; Luna Final and Director are active routing, not parallel agent."
@@ -1722,6 +1778,85 @@
           "baseline_byte_identical": true
         },
         "disposition": "Owner delegates closure; director freezes exact CI589 visual target, defers known art debt, no further art iterations. Canonical unchanged; cross-system production remains BLOCKED, no auto activation. Next authorized work is one R01-only technical integration batch, not new art."
+      }
+    },
+    "character_motion": {
+      "document": "tools/game-production/character-studio/ANIMATION_MASTERY.md",
+      "lead": "GPT-6 via Codex (preferred, record actual executor)",
+      "review": "Separate visual review pass. Record same-model review honestly. Owner decides acceptance.",
+      "scope": "Offline CP01-CP12 within current authorization. No native, Q06 expansion or implicit approval.",
+      "modules": {
+        "CA01": [
+          "character anatomy",
+          "giai phau nhan vat",
+          "ty le khop"
+        ],
+        "CA02": [
+          "character topology",
+          "luoi nhan vat",
+          "topology nhan vat"
+        ],
+        "CA03": [
+          "rigging",
+          "gan xuong",
+          "sua rig",
+          "control rig",
+          "rig nhan vat"
+        ],
+        "CA04": [
+          "skinning",
+          "skin weights",
+          "trong so da",
+          "weight paint"
+        ],
+        "CA05": [
+          "corrective deformation",
+          "pose corrective",
+          "sua bien dang nhan vat"
+        ],
+        "CA06": [
+          "retarget",
+          "retargeting",
+          "gan animation",
+          "chuyen animation",
+          "rest pose"
+        ],
+        "CA07": [
+          "foot lock",
+          "khoa chan",
+          "truot chan",
+          "character locomotion"
+        ],
+        "CA08": [
+          "combat animation",
+          "animation chien dau",
+          "kiem tu animation"
+        ],
+        "CA09": [
+          "weapon grip",
+          "cam kiem",
+          "weapon socket",
+          "nam chuoi kiem"
+        ],
+        "CA10": [
+          "cloth simulation",
+          "ta ao",
+          "hair physics",
+          "xu ly toc ao"
+        ],
+        "CA11": [
+          "animation polish",
+          "character animation",
+          "animation nhan vat",
+          "chuyen dong nhan vat"
+        ],
+        "CA12": [
+          "motion qa",
+          "kiem tra animation",
+          "nghiem thu animation",
+          "jx3 r6",
+          "jx3 r7"
+        ]
       }
     }
   },
