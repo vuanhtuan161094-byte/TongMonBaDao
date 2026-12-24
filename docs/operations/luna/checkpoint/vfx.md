@@ -162,3 +162,6 @@ Exact F19, Hàng Long R9.4, C15 R7.1, FX08 R2 recovered and verified; 360-frame 
 
 ## F03 hybrid water — Phi Yến Blender candidate (2026-12-24 ICT)
 Actual new 3D water surfaces/material/wake and original Wuxia source motion, 72 unique Blender Cycles frames at 1280x720/60Hz. CANDIDATE_VISUAL_REWORK_NO_EXPANSION. [Scoped source and private archive receipt](../../../../tools/vfx/studio_v2/f03_hybrid_water/README.md). R1 and prior strict P3 excluded; no native activation, art lock, gameplay, Save or main change.
+
+## F03 Handbook direct Phi Yến — 2026-12-24 ICT
+Direct F19 pigment-derived isolated candidate, 72 actual composite frames 1280×720 at 60fps with cached Wuxia actor-only fixture. All failed F03 art excluded from production. [Source receipt](../../../../tools/vfx/studio_v2/f03_direct_phi_yen/README.md) and verified private source archive. Visual REWORK / NO EXPANSION; no native, gameplay, Save, HOLD or main changes.
