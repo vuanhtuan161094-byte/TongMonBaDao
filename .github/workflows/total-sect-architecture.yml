@@ -1,4 +1,4 @@
-name: TSA01 total sect architecture production
+name: TSA03 final five compounds
 on:
   push:
     paths:
@@ -9,27 +9,15 @@ permissions:
   actions: read
 jobs:
   production:
-    if: contains(github.event.head_commit.message, '[tsa01-production]')
+    if: contains(github.event.head_commit.message, '[tsa03-production]')
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
         include:
           - group: A
-            b1: gate
-            b2: main_hall
-            b3: cultivation
-            b4: ren_than_duong
           - group: B
-            b1: forge
-            b2: spirit_field
-            b3: linh_forest
-            b4: mine
           - group: C
-            b1: warehouse
-            b2: residence
-            b3: medicine
-            b4: guidance
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -73,7 +61,7 @@ jobs:
           PYVER=$("$DIR/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
           test -n "$PYVER"
           python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsa-deps" 'Pillow==11.3.0'
-      - name: Assemble four functional compounds and render game-scale
+      - name: Assemble HOLD compounds and render game-scale
         shell: bash
         run: |
           set -euo pipefail
@@ -85,7 +73,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: TSA01-beauty-${{ matrix.group }}-${{ github.sha }}
+          name: TSA03-beauty-${{ matrix.group }}-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsa-output/**/*.png
             ${{ runner.temp }}/tsa-output/**/receipt.json
@@ -94,42 +82,52 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.group == 'A'
         with:
-          name: TSA01-editable-${{ matrix.b1 }}-${{ github.sha }}
+          name: TSA03-editable-gate-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/tsa-output/${{ matrix.b1 }}/*.blend
-            ${{ runner.temp }}/tsa-output/${{ matrix.b1 }}/FL02_SITE_ARTWORK.png
-            ${{ runner.temp }}/tsa-output/${{ matrix.b1 }}/receipt.json
+            ${{ runner.temp }}/tsa-output/gate/*.blend
+            ${{ runner.temp }}/tsa-output/gate/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/gate/receipt.json
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.group == 'B'
         with:
-          name: TSA01-editable-${{ matrix.b2 }}-${{ github.sha }}
+          name: TSA03-editable-forge-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/tsa-output/${{ matrix.b2 }}/*.blend
-            ${{ runner.temp }}/tsa-output/${{ matrix.b2 }}/FL02_SITE_ARTWORK.png
-            ${{ runner.temp }}/tsa-output/${{ matrix.b2 }}/receipt.json
+            ${{ runner.temp }}/tsa-output/forge/*.blend
+            ${{ runner.temp }}/tsa-output/forge/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/forge/receipt.json
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.group == 'B'
         with:
-          name: TSA01-editable-${{ matrix.b3 }}-${{ github.sha }}
+          name: TSA03-editable-linh_forest-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/tsa-output/${{ matrix.b3 }}/*.blend
-            ${{ runner.temp }}/tsa-output/${{ matrix.b3 }}/FL02_SITE_ARTWORK.png
-            ${{ runner.temp }}/tsa-output/${{ matrix.b3 }}/receipt.json
+            ${{ runner.temp }}/tsa-output/linh_forest/*.blend
+            ${{ runner.temp }}/tsa-output/linh_forest/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/linh_forest/receipt.json
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.group == 'B'
         with:
-          name: TSA01-editable-${{ matrix.b4 }}-${{ github.sha }}
+          name: TSA03-editable-mine-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/tsa-output/${{ matrix.b4 }}/*.blend
-            ${{ runner.temp }}/tsa-output/${{ matrix.b4 }}/FL02_SITE_ARTWORK.png
-            ${{ runner.temp }}/tsa-output/${{ matrix.b4 }}/receipt.json
+            ${{ runner.temp }}/tsa-output/mine/*.blend
+            ${{ runner.temp }}/tsa-output/mine/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/mine/receipt.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.group == 'C'
+        with:
+          name: TSA03-editable-guidance-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/guidance/*.blend
+            ${{ runner.temp }}/tsa-output/guidance/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/guidance/receipt.json
           if-no-files-found: warn
           retention-days: 30
