@@ -1,0 +1,117 @@
+name: TEC01 P-R10 poison body acceptance
+on:
+  push:
+    branches: [qa/pr10-body-acceptance-20261224]
+    paths: [.github/workflows/tec01-pr10-body-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='fd2b806d262969b1bf4f1e657a68b536b334de89'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          baseline=out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','36a3ed2d753f238eef44866429d61033f3253143:docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html']))
+          checks=[];errors=[];cases=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed: print('FAIL',name,details,flush=True)
+          def ledger(a):
+              st=a['stats']
+              return abs(st['bodyAdmitted']-st['bodyImmediate']-st['bodySettled']-st['bodyPending']-st['bodyNeutral']-st['bodyDiscard'])<1e-6 and all(abs(v['admitted']-v['remaining']-v['settled']-v['neutral']-v['discard'])<1e-6 for v in a['bodyDebts']) and all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 for r in a['roots'])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              old=context.new_page()
+              old.on('pageerror',lambda e:errors.append('baseline '+str(e)))
+              old.goto(baseline.as_uri());old.wait_for_function('!!window.TEC01')
+              ids=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02','P-R01','P-R05','P-R10']
+              for family in ids:
+                  check('UI selects '+family,page.evaluate('(f)=>{TEC01.selectFamily(f);return TEC01.run(.5).family}',family)==family)
+              for family in ids[:-1]:
+                  o=dict(family=family,age=2,level=75,scene='boss',source='natureStable' if family=='P-R02' else 'tempoDivine' if family=='P-R01' else 'needleDuelLate' if family=='P-R05' else 'natural')
+                  js='o=>JSON.stringify(createModel(o).run(6))'
+                  check('prior exact '+family,page.evaluate(js,o)==old.evaluate(js,o))
+              check('Canvas size',page.locator('#tecCanvas').evaluate('c=>[c.width,c.height]')==[1280,720])
+              def model(source,age=2,level=50,variant='auto',seconds=8,team=False,wall=False):
+                  return page.evaluate('o=>createModel(o).run(o.seconds)',dict(family='P-R10',source=source,age=age,level=level,variant=variant,seconds=seconds,scene='boss',team=team,wall=wall,bossHp=100000 if team else 10000))
+              for source,age,level,seconds in [('bodyBurst',0,50,1.5),('bodyBurst',0,50,3),('bodyRefine',1,50,8),('bodyDivine',2,50,8),('bodyInterrupt',2,50,8),('bodyOverflow',2,50,3),('bodyDirect',2,50,8),('bodyZero',2,50,8),('bodyCleanse',2,50,8),('bodyDeath',2,50,8),('bodyEnd',2,50,3),('bodyNeutral',2,50,8)]:
+                  for variant in ['off','inherit','auto']:
+                      a=model(source,age,level,variant,seconds)
+                      st=a['stats']
+                      check(source+' '+variant+' '+str(seconds)+' conservation',ledger(a) and len(a['roots'])==st['cast'])
+                      check(source+' '+variant+' '+str(seconds)+' channel bound',all(len(v['ids'])<=2 and v['neutral']<=20+1e-6 and (v['state']=='complete' or v['neutral']==0) and all(any(d['id']==i and d['owner']==v['owner'] for d in a['bodyDebts']) for i in v['ids']) for v in a['bodyChannels']))
+                      cases.append(dict(source=source,seconds=seconds,variant=variant,hp=a['actors'][0]['hp'],damage=round(st['damage'],3),cast=st['cast'],admit=st['bodyAdmitted'],paid=st['bodyImmediate']+st['bodySettled'],pending=st['bodyPending'],neutral=st['bodyNeutral'],discard=st['bodyDiscard'],skipped=st['bodySkipped'],complete=st['bodyComplete'],interrupt=st['bodyInterrupt'],captured=st['bodyCaptured'],direct=st['bodyDirect']))
+              def c(s,v,t=8):return next(x for x in cases if x['source']==s and x['variant']==v and x['seconds']==t)
+              check('Nhan temporary survival but actual debt',c('bodyBurst','auto',1.5)['hp']==14 and c('bodyBurst','off',1.5)['hp']==0 and c('bodyBurst','auto',1.5)['pending']==21 and c('bodyBurst','auto',3)['hp']==0 and c('bodyBurst','auto',3)['pending']==0)
+              check('Tien cultivation consumes real E opportunity',c('bodyRefine','auto')['hp']==34 and c('bodyRefine','auto')['skipped']==3 and c('bodyRefine','auto')['neutral']==60 and c('bodyRefine','auto')['damage']<c('bodyRefine','off')['damage'])
+              check('Than same slot count and shared cap, real survival',c('bodyDivine','auto')['hp']==28 and c('bodyDivine','inherit')['hp']==0 and c('bodyDivine','auto')['neutral']==60 and c('bodyDivine','inherit')['neutral']==30 and c('bodyDivine','auto')['skipped']==c('bodyDivine','inherit')['skipped']==3 and c('bodyDivine','auto')['captured']==3)
+              check('interrupt does not erase debt or refund',c('bodyInterrupt','auto')['interrupt']>0 and c('bodyInterrupt','auto')['neutral']==0 and c('bodyInterrupt','auto')['skipped']==c('bodyInterrupt','auto')['interrupt'])
+              check('overload not immune',c('bodyOverflow','auto',3)['hp']==0 and c('bodyOverflow','auto',3)['neutral']==0)
+              check('direct unchanged',c('bodyDirect','auto')['hp']==c('bodyDirect','off')['hp']==10 and c('bodyDirect','auto')['skipped']==0)
+              check('zero admission and neutral boss unchanged',all(c(s,'auto')['damage']==c(s,'off')['damage'] and c(s,'auto')['skipped']==0 and c(s,'auto')['admit']==0 for s in ['bodyZero','bodyNeutral']))
+              check('external cleanse stops future poison not admitted liability',c('bodyCleanse','auto')['admit']==44 and c('bodyCleanse','auto')['paid']==24 and c('bodyCleanse','auto')['neutral']==20)
+              check('owner death closes debt without revival',c('bodyDeath','auto')['hp']==0 and c('bodyDeath','auto')['pending']==0 and c('bodyDeath','auto')['neutral']==0)
+              check('dead Boss does not erase debt',c('bodyEnd','auto',3)['admit']==44 and c('bodyEnd','auto',3)['pending']==0 and c('bodyEnd','auto',3)['paid']==24)
+              check('wall no offensive bypass',model('bodyNeutral',wall=True)['stats']['damage']==0)
+              check('below Tien threshold',model('bodyRefine',age=1,level=49)['stats']['bodyNeutral']==0)
+              check('below Than threshold',model('bodyDivine',level=49)['stats']['bodyCaptured']==0)
+              team=model('bodyDivine',team=True); lower=model('bodyDivine',variant='inherit',team=True)
+              check('six independent owners',len(team['actors'])==6 and all(a['hp']==28 for a in team['actors']) and all(a['hp']==0 for a in lower['actors']) and ledger(team) and len({q['owner'] for q in team['bodyChannels'] if q['state']=='complete'})==6 and team['stats']['bodySkipped']==18,dict(hp=[a['hp'] for a in team['actors']],stats=team['stats']))
+              def cfg(age,level,source,team=False):
+                  page.evaluate("""o=>{TEC01.selectFamily('P-R10');let e=id=>document.getElementById(id);e('tecAge').value=o.age;e('tecMastery').value=o.level;e('indSource').value=o.source;e('tecScene').value='boss';TEC01.reset();if(o.team)e('indTeamMode').click()}""",dict(age=age,level=level,source=source,team=team))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for age,source,t,name,field in [(0,'bodyBurst',1.10,'01-nhan-tang-doc','bodyPending'),(1,'bodyRefine',1.40,'02-tien-noi-luyen','bodyChannels'),(2,'bodyDivine',1.65,'03-than-doc-dan','bodyCaptured')]:
+                  cfg(age,50,source)
+                  a=page.evaluate('t=>TEC01.run(t)',t)
+                  check('UI '+name,a['stats'][field]>0)
+                  snap(name)
+                  if age==2:
+                      page.screenshot(path=str(out/'04-full-ui.png'))
+                      a=page.evaluate('TEC01.run(.3)')
+                      check('UI divine completion',a['stats']['bodyNeutral']>0)
+                      snap('05-than-luyen-hoa')
+              cfg(2,50,'bodyDivine',True)
+              a=page.evaluate('TEC01.run(1.65)')
+              check('UI team',len(a['actors'])==6 and a['stats']['bodyCaptured']==6)
+              snap('06-six-disciples')
+              check('no page errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-pr10-body-evidence
+          path: evidence/
+          if-no-files-found: error
