@@ -1,0 +1,123 @@
+name: TEC01 P-R07 cross-F material acceptance
+on:
+  push:
+    branches: [qa/pr07-refine-acceptance-20261224]
+    paths: [.github/workflows/tec01-pr07-refine-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='bf2f9668ad3a1f9f13f05e6bd17a787e1ac06cb9'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          baseline=out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','9c6ee3b2f674d8373fa11ba11b1864c6ed9c1ae1:docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html']))
+          checks=[];errors=[];cases=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed: print('FAIL',name,details,flush=True)
+          def ledger(a):
+              return all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 for r in a['roots'])
+          def material(a):
+              roots={r['id']:r for r in a['roots']}
+              ms=[m for m in a['refineMaterials'] if m['kind']!='gas']
+              return all(roots[m['root']]['owner']==m['owner']==roots[m['targetRoot']]['owner'] and roots[m['root']]['refineKind']=='F02' and m['n']==25 for m in ms) and len({m['root'] for m in ms})==len(ms) and abs(a['stats']['refineCommitted']-a['stats']['refineUsed']-a['stats']['refineLost']-sum(m['n'] for m in ms if m['state'] in ['flight','stored','placing']))<1e-6
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              old=context.new_page()
+              old.on('pageerror',lambda e:errors.append('baseline '+str(e)))
+              old.goto(baseline.as_uri());old.wait_for_function('!!window.TEC01')
+              ids=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02','P-R01','P-R05','P-R10','P-R06','P-R07']
+              for family in ids:
+                  check('UI selects '+family,page.evaluate('(f)=>{TEC01.selectFamily(f);return TEC01.run(.5).family}',family)==family)
+              for family in ids[:-1]:
+                  o=dict(family=family,age=2,level=75,scene='boss',source={'P-R02':'natureStable','P-R01':'tempoDivine','P-R05':'needleDuelLate','P-R10':'bodyDivine','P-R06':'cultKing'}.get(family,'natural'))
+                  js='o=>JSON.stringify(createModel(o).run(6))'
+                  check('prior exact '+family,page.evaluate(js,o)==old.evaluate(js,o))
+              check('Canvas size',page.locator('#tecCanvas').evaluate('c=>[c.width,c.height]')==[1280,720])
+              def model(source,age=2,level=50,variant='auto',seconds=8,team=False,wall=False):
+                  return page.evaluate('o=>createModel(o).run(o.seconds)',dict(family='P-R07',source=source,age=age,level=level,variant=variant,seconds=seconds,scene='boss',team=team,wall=wall,bossHp=100000 if team else 10000))
+              for source,age in [('refineGas',0),('refineLiquid',1),('refineLiquidLost',1),('refineLiquidNeutral',1),('refineCrystal',2),('refineCrystalLost',2),('refineCrystalNoMove',2),('refineNeutral',2)]:
+                  for variant in ['off','inherit','auto']:
+                      a=model(source,age=age,variant=variant)
+                      st=a['stats']; b=a['enemies'][0]
+                      check(source+' '+variant+' conservation',ledger(a) and material(a))
+                      check(source+' '+variant+' no free cast',len(a['roots'])==st['cast']==st['refineF02']+st['refineF11']+st['refineF12'])
+                      cases.append(dict(source=source,variant=variant,boss=round(b['maxHp']-b['hp'],3),**st))
+              def c(s,v):return next(x for x in cases if x['source']==s and x['variant']==v)
+              check('Nhan actual focus trade',c('refineGas','auto')['boss']>c('refineGas','off')['boss'] and abs(c('refineGas','auto')['damage']-95)<1e-6 and c('refineGas','auto')['refineGasCost']==5)
+              check('Tien no fake Thuy',c('refineLiquid','auto')['damage']==191 and c('refineLiquid','off')['damage']==176 and c('refineLiquid','auto')['refineUsed']==25 and c('refineLiquid','auto')['elementDamage']['Thủy']==0)
+              check('liquid failure loses material',c('refineLiquidLost','auto')['damage']==151 and c('refineLiquidLost','auto')['refineLost']==25)
+              check('Than real join',c('refineCrystal','auto')['damage']==185 and c('refineCrystal','inherit')['damage']==130 and c('refineCrystal','auto')['refineUsed']==25 and c('refineCrystal','auto')['reforms']==1)
+              check('crystal failure loses material',c('refineCrystalLost','auto')['damage']==105 and c('refineCrystalLost','auto')['refineLost']==25)
+              for s in ['refineLiquidNeutral','refineCrystalNoMove','refineNeutral']:
+                  check(s+' no waste',c(s,'auto')['damage']==c(s,'off')['damage'] and c(s,'auto')['refineCommitted']==0)
+              check('below Tien threshold',model('refineLiquid',age=1,level=49)['stats']['refineUsed']==0)
+              check('below Than threshold',model('refineCrystal',level=49)['stats']['refineUsed']==0)
+              check('wall no bypass',model('refineNeutral',wall=True)['stats']['damage']==0)
+              for source,age in [('refineLiquid',1),('refineCrystal',2),('refineCrystalLost',2)]:
+                  for variant in ['off','inherit','auto']:
+                      a=model(source,age=age,variant=variant,team=True)
+                      st=a['stats'];check(source+' '+variant+' team ledger',ledger(a) and material(a) and len(a['actors'])==6 and len(a['roots'])==12)
+                      if source=='refineCrystal':check(source+' '+variant+' one shared move',len([q for q in a['log'] if q['kind']=='F12 · đích rời điểm tái tinh (fixture)'])==1)
+                      if variant=='auto' and source!='refineCrystalLost':
+                          check(source+' six independent owners',len({m['owner'] for m in a['refineMaterials'] if m['state']=='used'})==6 and st['refineUsed']==150 and st['damage']==(1146 if age==1 else 1110))
+                      if variant=='auto' and source=='refineCrystalLost':check('team failure no refund',st['refineLost']==150 and st['refineUsed']==0)
+              def cfg(age,source,team=False):
+                  page.evaluate("""o=>{TEC01.selectFamily('P-R07');let e=id=>document.getElementById(id);e('tecAge').value=o.age;e('tecMastery').value=50;e('indSource').value=o.source;e('tecScene').value='boss';TEC01.reset();if(o.team)e('indTeamMode').click()}""",dict(age=age,source=source,team=team))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for age,source,t,name,field in [(0,'refineGas',1.60,'01-nhan-hoa-khi','refineGas'),(1,'refineLiquid',2.15,'02-tien-on-lo','refineLiquid'),(2,'refineCrystal',3.40,'03-than-di-lo','refineCrystal')]:
+                  cfg(age,source)
+                  a=page.evaluate('t=>TEC01.run(t)',t)
+                  check('UI '+name,a['stats'][field]>0)
+                  snap(name)
+                  if age==2:
+                      page.screenshot(path=str(out/'04-full-ui.png'))
+                      a=page.evaluate('TEC01.run(.35)')
+                      check('UI actual material arrival',a['stats']['refineUsed']==25)
+                      snap('05-than-tai-tinh')
+              cfg(2,'refineCrystal',True)
+              a=page.evaluate('TEC01.run(3.90)')
+              check('UI team actual material',len(a['actors'])==6 and a['stats']['refineUsed']==150)
+              snap('06-six-disciples')
+              check('no page errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-pr07-refine-evidence
+          path: evidence/
+          if-no-files-found: error
