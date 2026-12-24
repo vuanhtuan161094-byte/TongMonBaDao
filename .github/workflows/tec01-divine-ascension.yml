@@ -1,0 +1,100 @@
+name: TEC01 DA01 five divine passives
+on:
+  push:
+    branches: [qa/doc-divine-ascension-20261225]
+    paths: [.github/workflows/tec01-divine-ascension.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual DA01 model and TEC01 UI
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib, collections
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='71c87d13c7ec42b419108bfa3cd23595815a69c2'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed:print('FAIL',name,details,flush=True)
+          def run(page,name,opts,duration,on):
+              z=page.evaluate('o=>createCombatSandbox(o.opts).run(o.duration)',dict(opts=opts,duration=duration))
+              st=z['stats'];log=z['log'];roots={r['id']:r for r in z['roots']}
+              check(name+' budget '+str(on),len(roots)==len(z['roots']) and all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 and min(r['remaining'],r['paid'],r['discard'],r['neutralized'])>=-1e-6 for r in roots.values()))
+              check(name+' HP '+str(on),abs(st['damage']-sum(b['maxHp']-b['hp'] for b in z['enemies']))<1e-5)
+              med=[x for x in log if x['kind']=='R11 · Luyện Dược Đan']
+              check(name+' medicine cap '+str(on),all(sum(x['n'] for x in log if x['kind']=='R11 · Dược Đan Hồi Tức' and x['root']==q['root'])<=q['medicine']+1e-7 and abs(q['medicine']-.65*q['cost'])<1e-7 for q in med))
+              shield=[x for x in log if x['kind']=='R07 · Tinh Tủy thực thuẫn']
+              check(name+' shield only '+str(on),all(x['actual']==0 and x['absorbed']<=25 and roots[x['root']]['skill']=='F02' and roots[x['root']]['owner']==roots[x['targetRoot']]['owner'] for x in shield))
+              pair=[x for x in log if x['kind']=='R12 · Song Nguyên Đồng Tức']
+              check(name+' pair same owner '+str(on),all(x['t']<x['phase']<=x['fDue'] and roots[x['root']]['skill']=='F02' and roots[x['eRoot']]['skill']=='E' and roots[x['root']]['owner']==roots[x['eRoot']]['owner'] for x in pair) and len({x['root'] for x in pair})==len(pair))
+              tomb=[x for x in log if x['kind']=='R13 · Vạn Độc Quy Nhất']
+              check(name+' tomb bound '+str(on),all(1<=x['parts']<=2 and x['n']<=40 and roots[x['root']]['skill']=='F02' for x in tomb))
+              counts=dict(collections.Counter(x['kind'] for x in log if x['kind'].startswith(('R04 ·','R07 ·','R11 ·','R12 ·','R13 ·'))))
+              row=dict(id=name,on=on,damage=st['damage'],hp=[a['hp'] for a in z['actors']],heal=st.get('batchHeal',0),shield=st.get('shieldOnly',0),refine=st.get('refineUsed',0),saved=st.get('batchSaved',0),roots=len(roots),counts=counts)
+              cases.append(row);return row
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1,record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              lanes=[('R04',dict(synergy='shell',pressure=True,long=True,castPhase=True),12),('R07',dict(synergy='shield'),8),('R11',dict(pressure=True,long=True,castPhase=True),60),('R12',dict(synergy='sync'),8),('R13',dict(synergy='tomb'),8),('neutral',{},20),('pack',dict(scene='pack',pressure=True,packHp=1000),20)]
+              results={}
+              for id,opts,duration in lanes:
+                  for on in [False,True]:
+                      o=dict(opts,bossHp=100000)
+                      if id in ['neutral','pack']:o['ascension']=on
+                      else:o['ascensionOff']=[] if on else ['P-'+id]
+                      results[id,on]=run(page,id,o,duration,on)
+              a,b=results['R04',False],results['R04',True]
+              check('R04 actual six external carriers and 12 arrivals',b['counts'].get('R04 · Ngoại Liên Độ Kiếp xuất kén')==6 and b['counts'].get('R04 · Ngoại Liên đến vị')==12)
+              for id,k in [('R07','R07 · Tinh Tủy thực thuẫn'),('R12','R12 · Song Nguyên Đồng Tức'),('R13','R13 · Vạn Độc Quy Nhất')]:
+                  a,b=results[id,False],results[id,True]
+                  check(id+' actual payoff',b['counts'].get(k,0)>0 and a['counts'].get(k,0)==0 and b['damage']>a['damage'])
+              a,b=results['R11',False],results['R11',True]
+              check('R11 finite reserve and survival payoff',b['heal']>a['heal'] and sum(b['hp'])>sum(a['hp']) and b['counts'].get('R11 · dược lực tán',0)>0)
+              check('neutral no free damage',results['neutral',True]['damage']==results['neutral',False]['damage'])
+              for mode,marker in [('ascShell','R04 · Ngoại Liên đến vị'),('ascShield','R07 · Tinh Tủy thực thuẫn'),('long','R11 · Dược Đan Hồi Tức'),('ascSync','R12 · Song Nguyên Đồng Tức'),('ascTomb','R13 · Vạn Độc Quy Nhất')]:
+                  page.evaluate("""m=>{TEC01.selectFamily('E');let e=id=>document.getElementById(id);e('tecAge').value='2';e('tecMastery').value='75';e('tecScene').value='boss';e('teamBuildMode').value=m;TEC01.reset()}""",mode)
+                  check(mode+' UI actual mixed',page.evaluate('TEC01.observe().family')=='SANDBOX')
+                  found=False
+                  for i in range(120):
+                      z=page.evaluate('TEC01.run(.1)')
+                      if any(x['kind']==marker for x in z['log']):found=True;break
+                  check(mode+' actual UI event',found,{'t':z['t'],'marker':marker})
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(mode+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+                  for i in range(12):page.evaluate('TEC01.run(.1)')
+              page.screenshot(path=str(out/'full-ui.png'))
+              check('no page errors',not errors,errors)
+              video=page.video;context.close();video.save_as(str(out/'runtime.webm'))
+              p=Path(video.path())
+              if p.name!='runtime.webm':p.unlink(missing_ok=True)
+              browser.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-divine-ascension-evidence
+          path: evidence/
+          if-no-files-found: error
