@@ -127,7 +127,7 @@ Owner authorizes PR01–PR15 methods within existing CP01–CP12 Factory, exact 
 
 ### JX3 R12 — dressed sword reel, 2026-12-24
 
-Owner requested all 12 moves on the dressed character in one private review. [R12 production scripts and verified video receipt](../../../../tools/game-production/character-studio/r12/README.md). Restored TC sword motion from Drive. R4 visual copy, R11B landmarks, constrained grip, added lining and delayed panels. Native binding remains open. Owner review pending. No replacement of R4, reversal of rejections, engine change, VFX release or new LOCK.
+Owner requested all 12 moves on the dressed character in one private review. [R12 production scripts and verified video receipt](../../../../tools/game-production/character-studio/r12/README.md). Restored TC sword motion from Drive. R4 visual copy, R11B landmarks, constrained grip, added lining and delayed panels. [Bàn giao và kế hoạch sau R12](../../../../tools/game-production/character-studio/r12/README.md#bàn-giao-r12-và-kế-hoạch-tiếp-theo) records source 9b2262e9, loop measurements and the proposed shoulder, grip and stance checks before clip export. Native binding remains open. Owner review pending. No replacement of R4, reversal of rejections, engine change, VFX release or new LOCK.
 
 ### JX3 R11B — body-only review, 2026-12-24
 
