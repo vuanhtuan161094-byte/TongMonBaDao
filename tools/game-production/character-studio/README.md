@@ -22,8 +22,10 @@ Current blocker is full-resolution anatomical source and reliable hand/foot/hip/
 Từ thư mục gốc với HEAD đã đối chiếu PR72, dùng đúng yêu cầu có tên đối tượng. Ví dụ sau chỉ chọn phương pháp, không cấp quyền sửa game.
 
 ```bash
-node tools/luna/tmb_skill_router.cjs --expected-head "$(git rev-parse HEAD)" --task "Đưa nhân vật vào combat PvE, chuyển động liên tục giữa 16 animation đủ 8 hướng" --recover
+node tools/luna/tmb_skill_router.cjs --expected-head "$(git rev-parse HEAD)" --task "Đưa nhân vật vào combat PvE, chuyển động liên tục giữa 16 animation đủ 8 hướng" --recover --visual-intent reference
 ```
+
+Lệnh trên chỉ đọc tài liệu và phục hồi ngữ cảnh. Kiểm tra visual_sync ngay cả khi lệnh trả 0. Khi xin đánh giá sản xuất, chạy lại với --visual-intent production và --baseline-sha là SHA thật đã quay, không lấy HEAD thay thế. Mã 2 báo BLOCKED. Đọc lý do, giữ HOLD và chỉ làm phần đã được cấp quyền. Không đổi pin hoặc dùng kết quả reference để duyệt production.
 
 1. **Xác định phần cần sửa.** Ghi ID, phiên bản cha, file được sửa, người ghi duy nhất, điều kiện dừng và LOCK. Đọc các mục CA được chọn trong [Animation Mastery](ANIMATION_MASTERY.md) cùng CA12. Ghi AI thực hiện thực tế, tách lượt xem lại khỏi lượt làm. Không giả định có AI thứ hai. Tận dụng nguồn đã xác minh. Nếu thiếu dữ liệu rig thì vẫn có thể kiểm tra playback, không suy ra đã sửa xương từ sprite.
 2. **Làm mẫu trước khi nhân rộng.** Nhân vật mới đi theo CP01–CP12 bên dưới. Với bản kế thừa chỉ mở lại công đoạn bị ảnh hưởng. Kiểm tra cùng góc, sáng và tỷ lệ, lấy chân trụ làm mốc. Thử đứng → chạy → chém → hồi thế và trúng đòn giữa lúc chém. Xem chuyển trọng tâm hông, vai dẫn tay, chuôi kiếm bám lòng bàn tay, tóc và tà áo theo sau. Sửa chuyển động lớn trước chi tiết ngón. Không lật ảnh đổi tay. Ngự kiếm giữ kiếm về sau, tay kia kết ấn. Khi cưỡi kiểm tra lên, ngồi đúng yên và xuống. Tọa thiền kiểm tra hạ trọng tâm và đứng dậy.
