@@ -6,7 +6,7 @@ root,out=map(Path,sys.argv[sys.argv.index('--')+1:])
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.name='DAN_VIEN_R06_PALACE_CRAFT'
+scene.name='DAN_VIEN_R07_EXPANSIVE_SECT_COURTYARD'
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 index=next(root.rglob('archive-index.json'))
@@ -126,18 +126,27 @@ if not wall:
 rack=find_prop('drying_rack',[r'\bdrying rack\b',r'\bherb rack\b',r'\bherb drying\b'],[r'leg|board|roof|support|pole'])
 cabinet=find_prop('medicine_cabinet',[r'\bmedicine cabinet\b',r'\bherb cabinet\b',r'\bapothecary\b'],[r'door|drawer|handle|roof'])
 furnace=find_prop('alchemy_furnace',[r'\balchemy furnace\b',r'\bpill furnace\b',r'\bdan furnace\b',r'\balchemy cauldron\b',r'\bmedicine furnace\b',r'\bdan lu\b'],[r'lid|leg|handle|base|roof|support'])
-# R03: retain R05 footprint; open arrival, connected paths and inward production.
-inst('courtyard_ground',earth,0,0,-.12,37,33,planar=True)
-inst('main_court',paving,0,-.6,.025,15.2,14.0,planar=True)
-inst('axis_inner',paving,0,-8.7,.018,6.9,6.6,planar=True)
-inst('axis_entry',paving,0,-13.5,.009,6.9,6.0,planar=True)
-inst('hall_forecourt',paving,0,6.5,.018,21.0,3.8,planar=True)
-inst('herb_walk_south',paving,-12.2,-4.4,.008,1.5,7.5,planar=True)
-inst('herb_walk_north',paving,-12.2,2.6,.014,1.5,7.5,planar=True)
-inst('west_cross_walk',paving,-8.9,-8.8,.016,12.1,2.8,planar=True)
-inst('east_cross_walk',paving,9.6,-8.8,.016,12.9,2.8,planar=True)
-inst('west_hall_walk',paving,-10.4,6.4,.009,9.1,3.0,planar=True)
-inst('east_hall_walk',paving,10.0,6.4,.009,9.2,3.0,planar=True)
+# R07: deliberately expand the OFFLINE site from R05 37x33 to 60x52.
+# No game-map footprint, placement system or source mesh changes.
+# Preserve paving texel density by repeating source panels, not one stretched slab.
+for ix,x in enumerate((-15,15)):
+    for iy,y in enumerate((-13,13)):
+        inst('terrain_panel_%d_%d'%(ix,iy),earth,x,y,-.12-iy*.001,30.12,26.12,planar=True)
+def paved(role,x,y,w,d,nx=1,ny=1,z=.025):
+    for ix in range(nx):
+        for iy in range(ny):
+            px=x-w/2+(ix+.5)*w/nx;py=y-d/2+(iy+.5)*d/ny
+            inst(role+'_%d_%d'%(ix,iy),paving,px,py,z+.001*(ix*ny+iy),w/nx+.12,d/ny+.12,planar=True)
+# 24x24 open ceremonial and working court, with unobstructed approach.
+paved('main_court',0,-1,24,24,3,3,.025)
+paved('arrival_axis',0,-19.4,9,13.2,1,2,.018)
+paved('hall_forecourt',0,13.1,26,4.5,3,1,.018)
+paved('west_cross_walk',-20,-13.7,16,3.2,2,1,.014)
+paved('east_cross_walk',20,-13.7,16,3.2,2,1,.014)
+paved('west_hall_walk',-20,12.4,16,3.2,2,1,.012)
+paved('east_hall_walk',20,12.4,16,3.2,2,1,.012)
+paved('herb_central_walk',-20.7,-.8,2.3,24.0,1,3,.013)
+# Side garden and working wings have their own contiguous walking surfaces.
 # R05: replace one-storey reading hall only; reuse original roof craftsmanship.
 # The existing factory contains a validated curved-tile roof generator.
 import ast
@@ -167,7 +176,7 @@ ridge_fin=select(J,['upturned ridge fin'],'source_ridge_fin',False)
 ridge_pearl=select(J,['bronze ridge pearl'],'source_ridge_pearl',False)
 bridge_post=select(J,['bridge post'],'source_fence_post',False)
 before=set(bpy.data.objects)
-cy=10.7
+cy=18.1
 # True stepped volumes, plinth, front stair and connected core. Coordinates local to hall.
 def block(name,x,y,z,w,d,h,m,bev=.035):
     return cube(name,(x,cy+y,z),(w,d,h),m,bev)
@@ -362,12 +371,12 @@ for o in set(bpy.data.objects)-before:
     grand.objects.link(o)
 supplements.append({'role':'grand_hall','collection':grand.name,'status':'NEW_ARCHITECTURE_CANDIDATE','reason':'R05 craft upgrade: segmented cap/pan tiles, JX3D crest pieces, layered dougong, stone balustrades, thick lacquer posts; ACA Builder principles implemented independently','storeys':3,'height_approx':15.3,'footprint':[21.4,10.4]})
 
-inst('medicine_store',store,14.4,12.2,.08,6.7,6.6,max_height=5.7)
-inst('small_annex',cottage,-14.4,12.0,.08,6.7,6.6,max_height=5.2)
+inst('medicine_store',store,21.7,18.0,.08,9.2,8.1,max_height=6.4)
+inst('small_annex',cottage,-21.7,18.0,.08,9.2,8.1,max_height=6.0)
 # Build an actual through-gate candidate, as the original matching gate
 # is still unresolved. Preserve the clear axis and matching hall palette.
 gate_before=set(bpy.data.objects)
-gy=-14.0
+gy=-23.5
 for x in (-3.40,3.40):
     cube('gate carved stone foot',(x,gy,.16),(.68,.68,.32),'carved_stone',.06)
     rod((x,gy,.32),(x,gy,2.95),.20,'wood','gate lacquer pillar',20)
@@ -399,36 +408,36 @@ def boundary(role,x1,y1,x2,y2):
     for dz,rr in ((.25,.044),(.53,.065)):
         rod(a+Vector((0,0,dz)),b+Vector((0,0,dz)),rr,'wood','straight timber rail',12)
 
-for n,(x,y) in enumerate([(-14.6,-5.0),(-9.8,-5.0),(-14.6,1.25),(-9.8,1.25)],1):
-    inst('herb_bed_%02d'%n,herb,x,y,.05,4.2,5.2)
-inst('water_well',well,-13.9,-11.3,.05,3.0,2.7,max_height=2)
-inst('service_court',paving,10.9,-.7,.014,9.6,12.3,planar=True)
-inst('production_workshop',production,13.1,1.7,.10,8.1,12.4,-90,max_height=4.8)
-inst('logistics_assembly',logistics,12.3,-11.8,.05,8.0,4.4,max_height=1.6)
-inst('working_yard',yard,10.3,-5.3,.06,4.5,4.0,max_height=1.5)
-inst('sorting_workbench',bench,8.4,1.8,.10,2.2,1.5,max_height=1.6)
-inst('preparation_workbench',bench,8.4,-2.0,.10,2.2,1.5,max_height=1.6)
-inst('drying_rack',rack,15.5,-5.1,.10,2.4,2.4,max_height=2.4)
-inst('medicine_cabinet',cabinet,13.2,6.1,.10,2.8,1.4,max_height=2.6)
-# Low railing is genuine source geometry, not a mislabeled wall.
-for side in [-1,1]:
-    boundary('entry_rail_%s'%side,side*4.0,-15.2,side*17.5,-15.2)
-    boundary('outer_rail_%s'%side,side*17.5,-15.2,side*17.5,15.5)
-    boundary('rear_rail_%s'%side,side*11.1,15.5,side*17.5,15.5)
-    inst('covered_walk_%s'%side,cloister,side*12.4,7.1,.08,5.3,2.5,max_height=3.7)
-    inst('entry_plant_%s'%side,garden,side*7.8,-12.3,.035,5.8,3.7,max_height=1.6)
-    inst('blossom_%s'%side,bloom,side*15.0,13.4,.035,4.6,4.6,max_height=5.6)
-    inst('hall_silk_lantern_%s'%side,lantern,side*4.7,6.1,3.3,.55,.55,max_height=.65)
-    inst('side_garden_rock_%s'%side,garden_rock,side*15.5,-13.5,.04,3.8,2.0,max_height=.8)
-    # Leave the working aisle around the two furnace rows clear.
-    inst('front_groundcover_%s'%side,groundcover,side*10.9,-14.1,.025,5.3,2.6,max_height=.35)
-for i,(x,y,a,w) in enumerate([(-16.5,-10,bamboo,3.2),(-16.4,5.8,bamboo_lean,3.3),(16.2,-7.2,bamboo,3.0),(16.3,7.0,bamboo_lean,3.0),(-15.5,8.4,bamboo_young,2.3),(15.8,-15.0,bamboo_young,2.2)]):
-    inst('bamboo_%d'%i,a,x,y,.035,w,w,max_height=4.6)
-inst('maple_accent',maple,-15.8,7.8,.04,4.5,4.5,max_height=5.2)
-for i,(x,y,w,h) in enumerate([(-15.7,-.5,2.9,4.1),(-16.0,3.1,2.6,3.7),(-11.0,4.8,4.1,1.8),(16.1,3.2,2.4,4.2),(-5.3,-13.2,2.3,3.6),(5.3,-13.2,2.3,3.6),(-9.4,14.4,3.2,2.7),(9.2,14.5,3.2,2.7)]):
-    inst('grass_margin_%02d'%i,grass,x,y,.035,w,h,max_height=.32)
-for i,(x,y) in enumerate([(-16.5,-7.8),(-16,4.8),(-5.1,-12.4),(5.1,-12.4),(16.7,-4.2),(16.7,5.9)]):
-    inst('moss_rock_%02d'%i,mossrock,x,y,.045,.8,.8,max_height=.38)
+# Six full-sized herb beds, a central aisle and clear distribution route.
+for n,(x,y) in enumerate([(x,y) for y in (-9,-1.4,6.2) for x in (-24.1,-17.3)],1):
+    inst('herb_bed_%02d'%n,herb,x,y,.05,5.7,5.6)
+inst('water_well',well,-24.0,-17.9,.05,3.5,3.5,max_height=2.8)
+paved('service_court',20.4,-1.0,14.6,24.0,2,3,.014)
+inst('production_workshop',production,22.9,2.8,.10,9.8,13.5,-90,max_height=5.7)
+inst('logistics_assembly',logistics,22.3,-18.8,.05,10.0,5.8,max_height=2.0)
+inst('working_yard',yard,17.5,-7.5,.06,5.2,5.0,max_height=1.8)
+inst('sorting_workbench',bench,16.3,1.8,.10,2.7,1.8,max_height=1.8)
+inst('preparation_workbench',bench,16.3,-2.6,.10,2.7,1.8,max_height=1.8)
+inst('drying_rack',rack,24.4,-9.3,.10,3.0,3.0,max_height=2.6)
+inst('medicine_cabinet',cabinet,22.2,9.7,.10,3.0,1.6,max_height=2.8)
+for side in (-1,1):
+    boundary('entry_rail_%s'%side,side*4.0,-24.7,side*28.8,-24.7)
+    boundary('outer_rail_%s'%side,side*28.8,-24.7,side*28.8,24.7)
+    boundary('rear_rail_%s'%side,side*11.1,24.7,side*28.8,24.7)
+    inst('covered_walk_%s'%side,cloister,side*16.1,13.9,.08,7.4,3.4,max_height=4.1)
+    inst('entry_plant_%s'%side,garden,side*11.5,-20.6,.035,8.2,5.0,max_height=1.9)
+    inst('blossom_%s'%side,bloom,side*25.8,21.4,.035,5.7,5.7,max_height=6.3)
+    inst('hall_silk_lantern_%s'%side,lantern,side*4.7,13.5,3.3,.55,.55,max_height=.65)
+    inst('side_garden_rock_%s'%side,garden_rock,side*25.6,-22.3,.04,4.7,3.0,max_height=1.0)
+    inst('front_groundcover_%s'%side,groundcover,side*19.4,-23.1,.025,6.0,2.6,max_height=.40)
+    inst('front_blossom_%s'%side,bloom,side*12.6,-22.4,.035,4.8,4.8,max_height=5.1)
+for i,(x,y,a,w) in enumerate([(-27,-16,bamboo,3.8),(-27,2,bamboo_lean,3.8),(-27,10,bamboo_young,3.1),(27,-12,bamboo,3.8),(27,10,bamboo_lean,3.8),(27,-23,bamboo_young,3.1),(-25,23,bamboo,3.3),(25,14,bamboo_lean,3.3)]):
+    inst('bamboo_%d'%i,a,x,y,.035,w,w,max_height=5.2)
+inst('maple_accent',maple,-25.3,11.6,.04,5.3,5.3,max_height=6)
+for i,(x,y,w,h) in enumerate([(-26.5,-4,3,5),(-26.5,6,3,5),(-20,10,5,2), (26,-7,3,5),(-7.5,-21,3.2,4.5),(7.5,-21,3.2,4.5),(-16,22.5,5,3),(16,22.5,5,3)]):
+    inst('grass_margin_%02d'%i,grass,x,y,.035,w,h,max_height=.35)
+for i,(x,y) in enumerate([(-27,-8),(-27,7),(-8,-22),(8,-22),(27,-6),(27,9)]):
+    inst('moss_rock_%02d'%i,mossrock,x,y,.045,1.0,1.0,max_height=.45)
 # A furnace is identity-critical. Search all 26 original manifest inventories
 # including held objects first; only supplement if there is no identifiable source.
 terms=re.compile(r'alchemy.{0,12}(furnace|cauldron)|pill.{0,8}furnace|dan[ _-]?lu|炼丹炉|炼丹|丹炉',re.I)
@@ -539,16 +548,16 @@ def camera(name,target,direction,scale):
     d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=500
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=Vector(target)+Vector(direction).normalized()*65;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
 views=[
- ('01_BEAUTY',camera('Beauty',(0,1.0,5.6),(.43,-1.0,.82),55)),
- ('02_TOP',camera('Top',(0,0,0),(0,0,1),50)),
- ('03_ALCHEMY_COURT',camera('Main court',(0,4.3,5.8),(.38,-1,.70),36)),
- ('04_HERB_GARDEN',camera('Herbs',(-11.5,0,1),(.45,-1,.85),18)),
- ('05_PREPARATION_STORAGE',camera('Service wing',(10.8,0,1.6),(-.80,-1,.76),22)),
+ ('01_BEAUTY',camera('Beauty',(0,0.5,4.2),(.43,-1.0,.89),84)),
+ ('02_TOP',camera('Top',(0,0,0),(0,0,1),76)),
+ ('03_ALCHEMY_COURT',camera('Main court',(0,7.0,5.8),(.32,-1,.70),47)),
+ ('04_HERB_GARDEN',camera('Herbs',(-20.5,-.8,1.0),(.45,-1,.85),31)),
+ ('05_PREPARATION_STORAGE',camera('Service wing',(20.5,-1,1.6),(-.80,-1,.76),34)),
 ]
 # R04 appearance only: the existing game has 2+floor(level/10)
 # worker slots (2..12); 8 shown working furnaces are an illustrative
 # production-stage layout, not an alteration to worker/job capacity.
-station_xy=[(side*5.85,y) for side in (-1,1) for y in (-6.0,-2.6,.8,4.2)]
+station_xy=[(side*8.5,y) for side in (-1,1) for y in (-9.0,-3.5,2.0,7.5)]
 station_records=[]
 if furnace:
     # If a verified original furnace is found, use its unchanged collection.
@@ -584,7 +593,7 @@ scene.camera=views[0][1]
 bpy.ops.file.pack_all()
 dest=out/'PILOT_DAN_VIEN_MASTER.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
-rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'architecture_revision':'R06_PALACE_CRAFT','parent_render_run':51486447150,'visual_production_stations':station_records,'gameplay_reference':{'file':'godot/src/simulation/building/building_system.gd','base_worker_slots':2,'worker_slot_every':10,'max_level':100,'note':'visual layout only; no worker, job, save or gameplay changes'},'images':{}}
+rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'r07_candidate_footprint':[60,52],'main_court':[24,24],'scope':'offline expanded design candidate; original game map remains unchanged','coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'architecture_revision':'R07_EXPANSIVE_SECT_COURTYARD','parent_render_run':51488485192,'visual_production_stations':station_records,'gameplay_reference':{'file':'godot/src/simulation/building/building_system.gd','base_worker_slots':2,'worker_slot_every':10,'max_level':100,'note':'visual layout only; no worker, job, save or gameplay changes'},'images':{}}
 def write(): (out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
 write()
 for name,cam in views:
