@@ -21,3 +21,12 @@ Use Python and Pillow to run verify.py /absolute/path/to/godot/src/presentation/
 ## Limits
 
 The focused captures are visual playback. Riding, sword flight and meditation are explicit presentation cues in the recording, with no new gameplay abilities. Grid actors demonstrate actions in place. The solo camera follows scripted movement. Eight camera projections share a pose timeline. No new AI combat, eight distinct choreography sets, Web performance claim or system-wide activation.
+
+## Receipt
+
+Adapter and capture source c133065d. Native desktop Godot 4.8 stable, OpenGL Compatibility llvmpipe, controlled playback on the focused R16 PvE export with the R17 world adapter. Both native recordings completed at 30 Hz fixed time and passed full decode. This does not measure real-time FPS.
+
+- R17-Kiem-Tu.mp4 · 1280×720 · 1465 frames · libfile_f7bd6f484b488191bb187a8e8557e3f9 · SHA256 2d88f087351b3133765dcf04ce8a1e859eb0d8a678d46f3a2113d2682d7f3392
+- R17-8-Huong.mp4 · 1920×1080 · 1465 frames × 8 actors · libfile_ce517d33f2048191a274a967e65bc2ea · SHA256 2f7f265e4a8a340588e056a8be176e4c6cf707af97133bed6b3c64bf1fdf0450
+
+[PR72 smoke 51541334007](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51541334007) stopped before Godot at check_lean_workflow_triggers.py with the same nine unrelated missing manual-trigger findings as R16. No validation rule or unrelated workflow was changed.
