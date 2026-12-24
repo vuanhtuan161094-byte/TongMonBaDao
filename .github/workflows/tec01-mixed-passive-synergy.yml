@@ -1,0 +1,107 @@
+name: TEC01 mixed passive synergy closure
+on:
+  push:
+    branches: [qa/doc-passive-synergy-20261224]
+    paths: [.github/workflows/tec01-mixed-passive-synergy.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exact mixed source and actual UI
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='069c703777687e52ef7fecb9b61805a70b07a5c1'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[];coverage=set()
+          markers={'R01':['P-R01 · hold','P-R01 · early','P-R01 · divine'],'R02':['P · nghịch mạch','P · nhập mạch','P · Vô Tướng Hóa Độc'],'R03':['P · Hiến một kỳ khai độc lộ','P · Phá độc trở có đánh đổi'],'R04':['P · Tái nhập liều mới'],'R05':['Boss · đòn vùng hụt','P-R05 · Ngự Châm đổi hướng'],'R06':['P-R06 · Bản Mệnh Đồng Sinh'],'R07':['P-R07 · hóa khí','P-R07 · Độc Dịch Ổn Lô','P-R07 · tinh đài nhập vị'],'R08':['P · Chọn đích theo hành công khai','P · Đổi nhánh Hỏa/Thổ theo hình học'],'R09':['P · Định thế tam môn','P · Định vị cửa phóng'],'R10':['P-R10 · luyện hóa hoàn tất'],'R11':['P · Dược độc dưỡng thân'],'R12':['P-R12 · độc lưu hiệp đồng'],'R13':['P-R13 · độc giới tái khai']}
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed:print('FAIL',name,details,flush=True)
+          def run(page,name,opts,duration):
+              z=page.evaluate('o=>createCombatSandbox(o.opts).run(o.duration)',dict(opts=opts,duration=duration))
+              roots={r['id']:r for r in z['roots']};st=z['stats'];log=z['log']
+              check(name+' budget',len(roots)==len(z['roots']) and all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 and min(r['paid'],r['remaining'],r['discard'],r['neutralized'])>=-1e-6 for r in roots.values()))
+              check(name+' actual HP',abs(st['damage']-sum(b['maxHp']-b['hp'] for b in z['enemies']))<1e-5)
+              paths={x['root'] for x in log if x['kind'] in ['P · Hiến một kỳ khai độc lộ','P · Độc lộ dẫn lưu','P · Phá độc trở có đánh đổi']}
+              nature={x['root'] for x in log if x['kind']=='P · Vô Tướng Hóa Độc'}
+              check(name+' exclusive R02/R03 settlement',not(paths&nature) and all(roots[r]['poisonPolicy']=='path' for r in paths) and all(roots[r]['poisonPolicy']=='nature' for r in nature))
+              exports=[x for x in log if x['kind'].startswith('P-R07 · xuất vật liệu')]
+              check(name+' same owner material source',all(roots[x['root']]['skill']=='F02' and roots[x['root']]['owner']==roots[x['targetRoot']]['owner'] and x['n']==25 for x in exports) and len({x['root'] for x in exports})==len(exports))
+              stop=[x['action'] for x in log if x['kind']=='F04 · Trấn Ấn ngắt thi pháp']
+              done={x['action'] for x in log if x['kind']=='Địch hoàn tất hành động (fixture)'}
+              check(name+' interrupted action does not complete',len(stop)==len(set(stop)) and not(set(stop)&done))
+              keys={x['kind'] for x in log};found={p for p,ks in markers.items() if any(k in keys for k in ks)};coverage.update(found)
+              row=dict(name=name,t=z['t'],boss=z['enemies'][0]['maxHp']-z['enemies'][0]['hp'],damage=st['damage'],hp=[a['hp'] for a in z['actors']],roots=len(roots),enemies=len(z['enemies']),interrupt=st.get('interrupts',0),evade=st.get('needleEvaded',0),concurrent=st.get('needleConcurrent',0),pair=st.get('batchPair',0),gas=st.get('refineGas',0),liquid=st.get('refineLiquid',0),crystal=st.get('refineCrystal',0),material=st.get('refineUsed',0),nature=st.get('natureTrials',0),path=len(paths),coverage=sorted(found))
+              cases.append(row);return row
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1,record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              boss=run(page,'ordinary stationary',dict(bossHp=100000),20)
+              long=run(page,'long actual actions',dict(bossHp=100000,pressure=True,long=True,castPhase=True),60)
+              low=run(page,'inner no better',dict(bossHp=100000,pressure=True,long=True,castPhase=True,innerRate=.6),60)
+              pair=run(page,'pair',dict(bossHp=100000,synergy='pair'),20)
+              pair0=run(page,'pair off',dict(bossHp=100000,synergy='pair',pairEnabled=False),20)
+              gas=run(page,'gas',dict(bossHp=100000,synergy='gas'),20)
+              gas0=run(page,'gas off',dict(bossHp=100000,synergy='gas',refineEnabled=False),20)
+              liquid=run(page,'liquid',dict(bossHp=100000,synergy='liquid'),20)
+              liquid0=run(page,'liquid off',dict(bossHp=100000,synergy='liquid',refineEnabled=False),20)
+              crystal=run(page,'crystal',dict(bossHp=100000,synergy='crystal'),8)
+              crystal0=run(page,'crystal off',dict(bossHp=100000,synergy='crystal',refineEnabled=False),8)
+              pack=run(page,'hostile pack',dict(scene='pack',pressure=True,packHp=1000),20)
+              check('stationary one target no fake synergy',boss['enemies']==1 and boss['pair']==boss['gas']==boss['liquid']==boss['crystal']==0)
+              check('long survival and genuine dodge/interruption',all(x>0 for x in long['hp']) and long['interrupt']>0 and long['evade']>0 and long['concurrent']>0)
+              check('adaptive observed decisions both paths',long['nature']>0 and long['path']>0 and low['path']>long['path'])
+              check('pair tradeoff',pair['pair']>0 and pair0['pair']==0 and pair['boss']>pair0['boss'] and pair['damage']<pair0['damage'])
+              check('gas tradeoff',gas['gas']>0 and gas0['gas']==0 and gas['boss']>gas0['boss'] and gas['damage']<gas0['damage'])
+              check('liquid real material',liquid['liquid']==1 and liquid['material']==25 and liquid['boss']>liquid0['boss'])
+              check('crystal real material',crystal['crystal']==1 and crystal['material']==25 and crystal['boss']>crystal0['boss'])
+              check('13 passive union actual receipts',len(coverage)==13,sorted(coverage))
+              for mode,marker in [('long','F04 · Trấn Ấn ngắt thi pháp'),('synergyPair','P-R12 · độc lưu hiệp đồng'),('synergyGas','P-R07 · hóa khí'),('synergyLiquid','P-R07 · Độc Dịch Ổn Lô'),('synergyCrystal','P-R07 · tinh đài nhập vị')]:
+                  page.evaluate("""m=>{TEC01.selectFamily('E');let e=id=>document.getElementById(id);e('tecAge').value='2';e('tecMastery').value='75';e('tecScene').value='boss';e('teamBuildMode').value=m;TEC01.reset()}""",mode)
+                  check(mode+' actual UI selector',page.evaluate('TEC01.observe().family')=='SANDBOX')
+                  found=False
+                  for i in range(160):
+                      z=page.evaluate('TEC01.run(.05)')
+                      if any(x['kind']==marker for x in z['log']):found=True;break
+                  check(mode+' actual UI event',found,{'t':z['t'],'marker':marker})
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(mode+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+                  for i in range(20):page.evaluate('TEC01.run(.1)')
+              page.screenshot(path=str(out/'full-ui.png'))
+              check('no page errors',not errors,errors)
+              video=page.video;context.close();video.save_as(str(out/'runtime.webm'))
+              p=Path(video.path())
+              if p.name!='runtime.webm':p.unlink(missing_ok=True)
+              browser.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,coverage=sorted(coverage),page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-mixed-passive-synergy
+          path: evidence/
+          if-no-files-found: error
