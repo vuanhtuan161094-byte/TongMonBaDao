@@ -83,7 +83,7 @@ G=['GOLDEN_A_GOLDEN_A','GOLDEN_B_GOLDEN_B','GOLDEN_C_GOLDEN_C']
 def em(n,role,names=['SOURCE_ASSEMBLY'],required=True):return select(EM(n),names,role,required)
 def j(role,names,required=True):return choose(role,[(J,names)]+[(g,names) for g in G],required)
 # Architecture: preserve named original assemblies; prefer specific workshop collection.
-hall=choose('main_alchemy_hall',[(J,['AG05_JX_WORKSHOP']),(AM(1),['SOURCE_ASSEMBLY'])])
+hall=select(AM(2),['JX3D academy reading hall'],'main_alchemy_hall'); production=select(AM(1),['SOURCE_ASSEMBLY'],'production_workshop'); logistics=em(12,'logistics_assembly')
 store=choose('medicine_store',[(J,['AG05_JX_STOREHOUSE']),(EM(6),['Storehouse','SOURCE_ASSEMBLY'])])
 cottage=choose('service_annex',[(J,['AG05_JX_DWELLING']),(EM(8),['Cottage','SOURCE_ASSEMBLY'])])
 gate=choose('entry_architecture',[(J,['AG05_JX_GATE','AG05_GATE_PXT06']),(EM(7),['Minh Duc Thu Vien · entrance'])])
@@ -96,7 +96,7 @@ garden=em(4,'planting',['Garden','SOURCE_ASSEMBLY'])
 bloom=em(3,'blossom',['Blossom'])
 maple=em(3,'maple',['Maple'])
 bamboo=j('bamboo',['AG03_BAMBOO_FULL','AG03_BAMBOO_LEAN','AG03_BAMBOO_YOUNG'],False)
-lantern=j('lantern',['AG05_LANTERN'],False)
+lantern=select(J,['silk lantern'],'lantern',False)
 bench=choose('workbench',[(J,['workbench','AG05_JX_WORKBENCH']),(EM(10),['workbench','Cartwright · workbench'])],False)
 # Find a full, named working prop without treating a piece of roof as equipment.
 def find_prop(role, include, reject=()):
@@ -114,46 +114,46 @@ cart=find_prop('handcart',[r'\bcart\b',r'\bhandcart\b'],[r'wheel|axle|shaft|barn
 if not bench:bench=find_prop('workbench',[r'\bworkbench\b',r'\bwork table\b'],[r'leg|top|plank|roof'])
 wall=find_prop('courtyard_wall',[r'\bboundary wall\b',r'\bcourtyard wall\b',r'\bwall segment\b',r'\bgarden wall\b'],[r'roof|corner|trim|foundation|window|interior'])
 if not wall:
-    wall=choose('courtyard_boundary',[(EM(7),['Minh Duc Thu Vien · cloister'])],False)
+    holds.append({'role':'courtyard_boundary','reason':'no exact wall source; use genuine covered walk as spatial enclosure, not mislabeled wall'})
 rack=find_prop('drying_rack',[r'\bdrying rack\b',r'\bherb rack\b',r'\bherb drying\b'],[r'leg|board|roof|support|pole'])
 cabinet=find_prop('medicine_cabinet',[r'\bmedicine cabinet\b',r'\bherb cabinet\b',r'\bapothecary\b'],[r'door|drawer|handle|roof'])
 furnace=find_prop('alchemy_furnace',[r'\balchemy furnace\b',r'\bpill furnace\b',r'\bdan furnace\b',r'\balchemy cauldron\b',r'\bmedicine furnace\b',r'\bdan lu\b'],[r'lid|leg|handle|base|roof|support'])
 # 37x33 planning-unit courtyard, local origin center, entrance south.
 inst('courtyard_ground',earth,0,0,-.13,37,33,planar=True)
 # Use continuous source stone paving; retain plants/production soil as distinct plots.
-inst('axis_south',paving,0,-11,0,9,10,planar=True)
-inst('main_court',paving,0,-1.2,0,11,12,planar=True)
-inst('hall_forecourt',paving,0,7,0,15,5,planar=True)
-inst('herb_walk',paving,-12,-1,0,2.6,19,planar=True)
-inst('service_walk',paving,12,-1,0,3.0,19,planar=True)
-inst('south_cross_walk',paving,0,-9.0,.015,28,2.4,planar=True)
-inst('north_cross_walk',paving,0,9.0,.015,28,2.4,planar=True)
-inst('main_hall',hall,0,11,.10,15,8.8,max_height=9.5)
+inst('axis_south',paving,0,-10.9,0,5.2,8.2,planar=True)
+inst('main_court',paving,0,-1.0,0,10,11.6,planar=True)
+inst('hall_forecourt',paving,0,6.5,0,14,3.4,planar=True)
+inst('herb_walk',paving,-10.8,-1,0,1.9,16,planar=True)
+inst('service_walk',paving,7.1,-1,0,2.0,16,planar=True)
+inst('south_cross_walk',paving,0,-7.8,.015,24,2.1,planar=True)
+inst('north_cross_walk',paving,0,7.9,.015,25,2.0,planar=True)
+inst('main_hall',hall,0,11,.10,16,8.6,max_height=8.0)
 inst('medicine_store',store,12.1,10,.08,8,8,max_height=6)
 inst('small_annex',cottage,-12.3,10,.08,8,7,max_height=5.5)
-inst('entry',gate,0,-14.7,.08,8,3.5,max_height=5.5)
+inst('entry',gate,0,-14.1,.08,9.2,4.2,90,max_height=5.5)
 # Herb plots have own soil and source geometry, no scale distortion.
 for n,(x,y) in enumerate([(-13.5,-5.0),(-8.3,-5.0),(-13.5,1.3),(-8.3,1.3)],1):
     inst('herb_bed_%02d'%n,herb,x,y,.05,4.7,5.0)
 inst('water_well',well,-14.0,-10.7,.05,2.7,2.7,max_height=3)
 # Connected working wing, shared paving under equipment.
-inst('service_court',paving,11.0,0,.02,8.2,12,planar=True)
+inst('service_court',paving,11.5,-1,.02,8.4,11.2,planar=True)
+inst('production_workshop',production,12.7,0.7,.10,8.6,12.6,90,max_height=5.0)
+inst('logistics_assembly',logistics,12.1,-10.5,.06,7.2,4.5,max_height=1.6)
 inst('sorting_workbench',bench,10.2,2.0,.10,3.0,2.0,max_height=2)
 inst('preparation_workbench',bench,10.2,-2.7,.10,3.0,2.0,max_height=2)
 inst('drying_rack',rack,15.4,2.0,.10,2.8,3.2,max_height=3)
 inst('medicine_cabinet',cabinet,13.2,5.2,.10,3.1,1.6,max_height=2.8)
-for n,(x,y) in enumerate([(15.0,-3),(14.8,-4.5),(8.0,5.2),(8.5,6.6)],1):
-    inst('storage_vessel_%d'%n,jar,x,y,.10,1.1,1.1,max_height=1.3)
-inst('delivery_cart',cart,13.1,-10.8,.05,3.5,2.4,max_height=2.2)
+# R01 selected fused pottery/cart geometry and shrank it to near invisibility.
+# R02 retains the actual full EM12 logistics assembly above. No false individual prop claims.
 # Building framing and courtyard edge, not a repetitive full closed perimeter.
 for side in [-1,1]:
-    inst('outer_boundary_%s'%side,wall,side*17,1,.08,1.8,17,90,max_height=3.2)
-    inst('north_boundary_%s'%side,wall,side*11,15.2,.08,9,1.8,0,max_height=3.2)
-    inst('walkway_%s'%side,cloister,side*8.5,6.8,.08,5.8,2.8,max_height=3.8)
+    if wall:
+        inst('outer_boundary_%s'%side,wall,side*17,1,.08,1.8,17,90,max_height=3.2)
+    inst('covered_walk_%s'%side,cloister,side*8.6,7.1,.08,6.5,3.6,max_height=4.0)
     inst('entry_plant_%s'%side,garden,side*7.5,-13.0,.03,5.3,3.5,max_height=1.5)
     inst('blossom_%s'%side,bloom,side*14.5,13.5,.03,4.2,4.2,max_height=5.5)
-    for n,y in enumerate([-11,-6,5]):
-        inst('lantern_%s_%s'%(side,n),lantern,side*4.7,y,.08,.75,.75,max_height=1.9)
+    inst('hall_silk_lantern_%s'%side,lantern,side*3.9,7.3,2.65,.45,.45,max_height=.55)
 for i,(x,y) in enumerate([(-16,-12),(-16,6),(16,-7),(16,7)]):
     inst('bamboo_%d'%i,bamboo,x,y,.03,2.7,3.0,max_height=4.6)
 inst('maple_accent',maple,-15,6.5,.04,4.5,4.5,max_height=5)
@@ -224,10 +224,13 @@ if hall is None or paving is None or earth is None or herb is None:
 # Soft directional daylight, physically lit original materials, close actual game-like viewing angle.
 scene.world=bpy.data.worlds.new('Dan Vien daylight');scene.world.use_nodes=True
 wn=scene.world.node_tree.nodes;wn.clear();wo=wn.new('ShaderNodeOutputWorld');bg=wn.new('ShaderNodeBackground');sky=wn.new('ShaderNodeTexSky');sky.sky_type='MULTIPLE_SCATTERING';sky.sun_elevation=math.radians(40);sky.sun_rotation=math.radians(135);sky.altitude=.1
-bg.inputs['Strength'].default_value=.32;scene.world.node_tree.links.new(sky.outputs['Color'],bg.inputs['Color']);scene.world.node_tree.links.new(bg.outputs[0],wo.inputs[0])
-sun=bpy.data.lights.new('Sun key','SUN');sun.energy=2.0;sun.angle=math.radians(9);ob=bpy.data.objects.new('Sun key',sun);scene.collection.objects.link(ob);ob.rotation_euler=(math.radians(28),math.radians(-31),math.radians(-38))
+bg.inputs['Strength'].default_value=.16
+if hasattr(sky,'sun_disc'):sky.sun_disc=False
+scene.world.node_tree.links.new(sky.outputs['Color'],bg.inputs['Color']);scene.world.node_tree.links.new(bg.outputs[0],wo.inputs[0])
+sun=bpy.data.lights.new('Sun key','SUN');sun.energy=1.3;sun.angle=math.radians(12);ob=bpy.data.objects.new('Sun key',sun);scene.collection.objects.link(ob);ob.rotation_euler=(math.radians(28),math.radians(-31),math.radians(-38))
 scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=True
 scene.view_settings.view_transform='AgX'
+scene.view_settings.exposure=-1.0
 scene.render.image_settings.file_format='PNG'
 scene.render.resolution_x=1440;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
 scene.render.film_transparent=False
@@ -235,11 +238,11 @@ def camera(name,target,direction,scale):
     d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=500
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=Vector(target)+Vector(direction).normalized()*65;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
 views=[
- ('01_BEAUTY',camera('Beauty',(0,0,2.2),(0.62,-1.0,.88),47)),
- ('02_TOP',camera('Top',(0,0,0),(0,0,1),41)),
+ ('01_BEAUTY',camera('Beauty',(0,0,2.2),(0.50,-1.0,.90),51)),
+ ('02_TOP',camera('Top',(0,0,0),(0,0,1),50)),
  ('03_ALCHEMY_COURT',camera('Main court',(0,3,2.0),(.42,-1,.7),23)),
  ('04_HERB_GARDEN',camera('Herbs',(-11.5,0,1),(.45,-1,.85),18)),
- ('05_PREPARATION_STORAGE',camera('Service wing',(11,1,1.6),(.45,-1,.8),19)),
+ ('05_PREPARATION_STORAGE',camera('Service wing',(11,1,1.6),(-.45,-1,.8),23)),
 ]
 scene.camera=views[0][1]
 bpy.ops.file.pack_all()
