@@ -13,9 +13,9 @@ out.mkdir(parents=True,exist_ok=True)
 plan=json.loads(Path(__file__).with_name('total_sect_masterplan_tsm01.json').read_text())
 # TSM02 is a derivative of TSM01 only. Keep the original plan JSON and all
 # thirteen binary masters untouched; alter their world placement Z only.
-plan['revision']='TSM03_GRAND_MOUNTAIN_SECT'
+plan['revision']='TSM04_PLAINS_SECT'
 plan['parent_run']=51565359010
-height_map={0:0,.6:2.8,1.6:6.8,2.8:11.5}
+height_map={0:0,.6:.8,1.6:1.8,2.8:3.0}
 sites=[dict(v,z=height_map[v['z']]) for v in plan['sites']]
 W,H=plan['extent']; assert len(sites)==13
 def sha(p):
@@ -23,7 +23,7 @@ def sha(p):
 # Start with a clean assembly scene. All original scene dependencies stay
 # untouched; filter only lights/cameras and render-hidden objects when wrapping.
 bpy.ops.wm.read_factory_settings(use_empty=True)
-scene=bpy.context.scene;scene.name='TSM03_TOTAL_SECT'
+scene=bpy.context.scene;scene.name='TSM04_PLAINS_SECT'
 root=scene.collection
 compound=bpy.data.collections.new('TSM01_LOCKED_COMPOUND_INSTANCES');root.children.link(compound)
 land=bpy.data.collections.new('TSM01_COMMON_LANDSCAPE');root.children.link(land)
@@ -99,27 +99,15 @@ B=lambda name:source('GOLDEN_A_GOLDEN_A',name)
 # Four horizontal terraces. Full site footprints remain on their corresponding
 # flat level. Only common lanes slope, never alter source geometry.
 def level(y):
-    for start,end,a,b in [(-91,-71,0,2.8),(-15,2,2.8,6.8),(70,86,6.8,11.5)]:
+    for start,end,a,b in [(-91,-71,0,.8),(-15,2,.8,1.8),(70,86,1.8,3.0)]:
         if y<start:return a
         if y<=end:return a+(b-a)*(y-start)/(end-start)
-    return 11.5
-# Keep the 360x340 functional core. Extend scenery to 460x440.
-# High north/west ridges and lower eastern foothills protect game-camera readability.
-def river_center(x):return -190+4.5*math.sin(x*.025)+2.2*math.sin(x*.061+1.3)
-def river_halfwidth(x):return 9.2+1.5*math.sin(x*.037+.8)
-def smooth(t):
-    t=max(0.,min(1.,t));return t*t*(3-2*t)
-peaks=[(-204,-105,19,27,46),(-206,-31,29,28,45),(-205,48,38,27,45),(-195,121,43,28,37),(-150,190,47,40,30),(-65,200,57,39,28),(22,200,46,39,31),(108,195,54,40,30),(192,155,39,27,37),(210,66,23,25,43),(208,-30,15,25,44)]
+    return 3.0
 def terrain_z(x,y):
-    base=level(y)-.23
-    if y<-170:
-        d=abs(y-river_center(x));hw=river_halfwidth(x)
-        return -.23-4.6*(1-smooth((d-hw+3)/7))
-    fade=max(smooth((abs(x)-176)/18),smooth((y-158)/24))
-    if fade<=0:return base
-    high=max(h*math.exp(-((x-cx)/rx)**2-((y-cy)/ry)**2) for cx,cy,h,rx,ry in peaks)
-    noise=1+.10*math.sin(x*.16+y*.07)+.07*math.sin(y*.29-x*.08)+.035*math.cos(x*.43+y*.32)
-    return base+fade*high*noise
+    z=level(y)-.23
+    # Low rounded outer banks, outside all site and road footprints.
+    edge=max(0,abs(x)-161,abs(y)-158)
+    return z+min(.85,(edge/16)**2*.65)*(0.8+.2*math.sin(x*.11+y*.07))
 def geom(name,vertices,faces,material,col=land):
     m=bpy.data.meshes.new(name);m.from_pydata(vertices,[],faces);m.update()
     o=bpy.data.objects.new(name,m);col.objects.link(o);m.materials.append(material);return o
@@ -162,6 +150,9 @@ for ix in range(7):
         score=sum((g-r)*.65+(g-b)*.5 for r,g,b in small.getdata())
         if best is None or score>best[0]:best=(score,crop,(x,y,side,side))
 g=best[1].resize((512,512),Image.Resampling.LANCZOS)
+# Preserve the actual EM02 artwork, gently correct the dry brown palette.
+g=ImageEnhance.Color(g).enhance(1.10)
+g=Image.blend(g,Image.new('RGB',g.size,(102,125,76)),.16)
 tile=Image.new('RGB',(1024,1024))
 for iy in range(2):
     for ix in range(2):
@@ -184,49 +175,26 @@ for iy in range(2):
         if iy:t=ImageOps.flip(t)
         tile.paste(t,(ix*512,iy*512))
 road_path=out/'FL02_COMMON_ROAD_TILE.png';tile.save(road_path)
-groundmat=image_material('TSM01 genuine EM02 common ground',ground_path)
+groundmat=image_material('TSM04 genuine EM02 meadow ground',ground_path)
+# Broad, smooth color variation breaks the mirrored tile repetition.
+nt=groundmat.node_tree;p=nt.nodes.get('Principled BSDF');t=next(n for n in nt.nodes if n.type=='TEX_IMAGE')
+co=nt.nodes.new('ShaderNodeTexCoord');noise=nt.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=7;noise.inputs['Detail'].default_value=2
+nt.links.new(co.outputs['Generated'],noise.inputs['Vector'])
+ramp=nt.nodes.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.58,.72,.48,1);ramp.color_ramp.elements[1].color=(1,.96,.83,1)
+nt.links.new(noise.outputs['Fac'],ramp.inputs['Fac']);mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.24
+nt.links.new(t.outputs['Color'],mix.inputs[1]);nt.links.new(ramp.outputs['Color'],mix.inputs[2]);nt.links.new(mix.outputs[0],p.inputs['Base Color'])
 roadmat=image_material('TSM02 axial EM01 FL02 stone',road_path)
 service_mat=image_material('TSM02 weathered side road',road_path)
 nt=service_mat.node_tree; tex=next(n for n in nt.nodes if n.type=='TEX_IMAGE')
-tone=nt.nodes.new('ShaderNodeMixRGB');tone.blend_type='MULTIPLY';tone.inputs[0].default_value=.42;tone.inputs[2].default_value=(.55,.48,.37,1)
+tone=nt.nodes.new('ShaderNodeMixRGB');tone.blend_type='MULTIPLY';tone.inputs[0].default_value=.50;tone.inputs[2].default_value=(.76,.62,.45,1)
 nt.links.new(tex.outputs['Color'],tone.inputs[1]);nt.links.new(tone.outputs[0],nt.nodes.get('Principled BSDF').inputs['Base Color'])
-xs=sorted(set([float(x) for x in range(-230,231,2)]+[-180,-176,176,180]))
-ys=sorted(set([float(y) for y in range(-220,221,2)]+[-170,-91,-71,-15,2,70,86,158,170]))
+xs=sorted(set([float(x) for x in range(-180,181,3)]+[-161,161]))
+ys=sorted(set([float(y) for y in range(-170,171,2)]+[-91,-71,-15,2,70,86,-158,158]))
 v=[(x,y,terrain_z(x,y)) for y in ys for x in xs]
 f=[(j*len(xs)+i,j*len(xs)+i+1,(j+1)*len(xs)+i+1,(j+1)*len(xs)+i) for j in range(len(ys)-1) for i in range(len(xs)-1)]
 groundobj=geom('continuous terraced common terrain',v,f,groundmat)
 uv(groundobj,lambda x,y:(x/24,y/24))
 for p in groundobj.data.polygons:p.use_smooth=True
-# Exact source rock material (copy only) on the mountain's exposed slopes.
-rock_col,rock_info=G(4,'Reused rock_moss_set_01.003')
-rock_material=next(ma for ob in rock_col.all_objects if ob.type=='MESH' for ma in ob.data.materials if ma and ma.use_nodes and any(n.type=='TEX_IMAGE' and n.image for n in ma.node_tree.nodes))
-cliffmat=rock_material.copy();cliffmat.name='TSM03 source rock slope material'
-nt=cliffmat.node_tree
-tc=nt.nodes.new('ShaderNodeTexCoord');vs=nt.nodes.new('ShaderNodeVectorMath');vs.operation='SCALE';vs.inputs[3].default_value=.12
-nt.links.new(tc.outputs['Object'],vs.inputs[0])
-for node in list(nt.nodes):
-    if node.type=='TEX_IMAGE' and node.image:
-        node.projection='BOX';node.projection_blend=.24;node.extension='REPEAT'
-        nt.links.new(vs.outputs[0],node.inputs['Vector'])
-groundobj.data.materials.append(cliffmat)
-for poly in groundobj.data.polygons:
-    c=poly.center
-    if (abs(c.x)>181 or c.y>162) and (poly.normal.z<.80 or c.z>level(c.y)+26):poly.material_index=1
-# Actual Golden B water material on the new lowered, meandering channel.
-wc,wa=source('GOLDEN_B_GOLDEN_B','GOLDEN B shallow curved river')
-wm0=next(ma for ob in wc.all_objects if ob.type=='MESH' for ma in ob.data.materials if ma and ma.use_nodes)
-watermat=wm0.copy();watermat.name='TSM03 Golden B river material'
-wp=next((n for n in watermat.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
-if wp:
-    wp.inputs['Base Color'].default_value=(.035,.23,.19,1);wp.inputs['Roughness'].default_value=.27
-rv=[];rf=[]
-for x in range(-230,231,2):
-    yy=river_center(x);hw=river_halfwidth(x)+1.1
-    rv.extend([(x,yy-hw,-1.95),(x,yy+hw,-1.95)])
-for i in range(len(rv)//2-1):rf.append((2*i,2*i+2,2*i+3,2*i+1))
-river=geom('Golden B material meandering river',rv,rf,watermat)
-uv(river,lambda x,y:(x/32,y/32))
-
 # Road union, no duplicate coplanar surfaces. Preserve all compound footprints.
 rects=[]
 def rect(name,x0,x1,y0,y1):
@@ -235,21 +203,20 @@ def rect(name,x0,x1,y0,y1):
     assert all(not intersects(r,b) for b in bounds),(name,r)
     rects.append(dict(name=name,bounds=r))
 rect('south arrival avenue',-8,8,-170,-147)
-rect('south approach landing',-8,8,-220,-208)
-rect('southern cross road',-153,153,-161,-155)
+rect('southern cross road',-153,153,-160,-154)
 rect('west longitudinal service road',-86.5,-80.5,-158,154)
 rect('east longitudinal service road',80.5,86.5,-158,154)
-rect('lower transverse road',-152,152,-84.5,-78.5)
-rect('middle transverse road',-152,152,-11,-5)
-rect('upper transverse road',-152,152,75,81)
-rect('north perimeter promenade',-155,155,151,155)
+rect('lower transverse road',-152,152,-83.5,-77.5)
+rect('middle transverse road',-152,152,-10,-4)
+rect('upper transverse road',-152,152,76,82)
+rect('north perimeter promenade',-155,155,150,157)
 rect('main axis between gate and hall',-8,8,-93,2)
 rect('rear hall approach',-5,5,70,150)
 for site in sites:
     if site['key'] in ('gate','main_hall'):continue
     low=site['y']-site['h']/2
     start=-154 if site['y']==-120 else -77.5 if site['y']==-44 else -4 if site['y']==36 else 82
-    rect('entrance '+site['key'],site['x']-3,site['x']+3,start,low)
+    rect('entrance '+site['key'],site['x']-4,site['x']+4,start,low)
 # Central grand plaza, no overlap with guidance or adjacent road boundaries.
 plaza=(-18,18,-70,-16)
 assert all(not intersects(plaza,b) for b in bounds)
@@ -303,8 +270,8 @@ def broad_stairs(y0,y1,n,width):
         j=len(vs);vs.extend([(-width/2,a,prev),(width/2,a,prev),(-width/2,a,z),(width/2,a,z),(-width/2,b,z),(width/2,b,z)])
         fs.extend([(j,j+1,j+3,j+2),(j+2,j+3,j+5,j+4)])
     o=geom('ceremonial ascending stone stairs',vs,fs,roadmat,roads_col);uv(o,lambda x,y:(x/12,y/12))
-broad_stairs(-91,-71,7,12.8)
-broad_stairs(-15,2,10,12.8)
+broad_stairs(-91,-71,3,12.8)
+broad_stairs(-15,2,4,12.8)
 # Broad inlaid ceremonial court drawn over real stone capture, no micro geometry.
 atlas=Image.new('RGB',(1024,1536))
 for iy,y in enumerate(range(0,1536,256)):
@@ -328,38 +295,6 @@ plaza_path=out/'FL02_GRAND_PLAZA_ARTWORK.png';Image.alpha_composite(atlas.conver
 pm=image_material('TSM01 ceremonial stone inlay',plaza_path,False)
 pl=geom('grand central plaza',[(x,y,level(y)+.075) for x,y in ((-18,-70),(18,-70),(18,-16),(-18,-16))],[(0,1,2,3)],pm,roads_col)
 uv(pl,lambda x,y:((x+18)/36,(y+70)/54))
-# New common stone bridge. Real opening below the arch and continuous
-# top walking surface from the exterior landing to the gate approach.
-def bridge_surface(y):
-    t=(y+208)/38
-    return .035+3.5*math.sin(math.pi*max(0,min(1,t)))
-bv=[];bf=[]
-for y in range(-208,-169):
-    z=bridge_surface(y)
-    underside=-2.7+4.9*math.sin(math.pi*(y+208)/38)
-    bv.extend([(-8,y,z),(8,y,z),(-8,y,underside),(8,y,underside)])
-for i in range(38):
-    j=4*i;k=j+4
-    bf.extend([(j,j+1,k+1,k),(j+2,k+2,k+3,j+3),(j,k,k+2,j+2),(j+1,j+3,k+3,k+1)])
-bf.extend([(0,2,3,1),(152,153,155,154)])
-bridge=geom('grand open arch stone bridge',bv,bf,roadmat,roads_col);uv(bridge,lambda x,y:(x/12,y/12))
-for side in (-1,1):
-    v=[];f=[]
-    for y in range(-208,-169):
-        z=bridge_surface(y)
-        v.extend([(side*7.65-.35,y,z+.1),(side*7.65+.35,y,z+.1),(side*7.65-.35,y,z+1.35),(side*7.65+.35,y,z+1.35)])
-    for i in range(38):
-        j=4*i;k=j+4;f.extend([(j,k,k+2,j+2),(j+1,j+3,k+3,k+1),(j+2,k+2,k+3,j+3)])
-    rail=geom('bridge stone parapet',v,f,roadmat,roads_col);uv(rail,lambda x,y:(x/6,y/6))
-post,post_meta=source('JX3D_SECT_GOLDEN_R12','bridge post')
-for side in (-1,1):
-    for y in range(-207,-170,5):
-        o=bpy.data.objects.new('JX3D source bridge post',None);roads_col.objects.link(o)
-        o.instance_type='COLLECTION';o.instance_collection=post
-        scale=1.65/post_meta['size'][2];o.scale=(scale,)*3
-        o.location=(side*7.65,y,bridge_surface(y))
-# A common approach, not decorative bridges inside locked sites.
-
 # Common landscape only: real tree/garden/rock collections, outside all compounds.
 rng=random.Random(20261224);plant_records=[]
 def plant(asset,name,x,y,width,rot=0):
@@ -411,54 +346,34 @@ for side in (-1,1):
         x=side*(161+rng.uniform(3,10));yy=y+rng.uniform(-5,5)
         plant(rock,'outer hill rock cluster',x,yy,rng.uniform(6,9),rng.randrange(360))
         plant(oak if y%3 else maple,'outer mountain canopy',side*(165+rng.uniform(-2,5)),yy+5,rng.uniform(10,13),rng.randrange(360))
-# Rock masses and source canopies anchor the new mountain silhouettes.
-# Existing 13 compound instances are untouched. Avoid the southern river.
-rock_variants=[G(4,'Reused rock_moss_set_01'+('.%03d'%i if i else '')) for i in range(4)]
-for i,(cx,cy,h,rx,ry) in enumerate(peaks):
-    for j in range(11):
-        a=rng.uniform(0,math.tau);dist=rng.uniform(.35,.85)
-        x=cx+rx*dist*math.cos(a);y=cy+ry*dist*math.sin(a)
-        if abs(x)>220 or y>210 or y<-156:continue
-        if abs(x)<188 and y<174:continue
-        plant(rock_variants[(i+j)%4],'mountain exposed source rock',x,y,rng.uniform(13,22),rng.randrange(360))
-        if j%2==0:plant(oak,'mountain woodland canopy',x+2,y-2,rng.uniform(8,13),rng.randrange(360))
-# Source rocks at the actual banks, not a white artificial ring.
-for x in range(-215,216,12):
-    if abs(x)<17:continue
-    for side in (-1,1):
-        y=river_center(x)+side*(river_halfwidth(x)+4.2)
-        plant(rock_variants[rng.randrange(4)],'riverbank source rock',x,y,rng.uniform(3.5,6.5),rng.randrange(360))
-        if rng.random()<.55:
-            plant(oak if side>0 else bamboo,'riverbank woodland',x+3,y+side*4.2,rng.uniform(6,10),rng.randrange(360))
 # Unified lighting/cameras: do not inherit 13 different scene lights.
 world=bpy.data.worlds.new('TSM01 unified sky');world.use_nodes=True;scene.world=world
-bg=world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.62,.69,.76,1);bg.inputs[1].default_value=.85
+bg=world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.62,.69,.76,1);bg.inputs[1].default_value=.95
 sun=bpy.data.lights.new('TSM01 broad daylight','SUN');sun.energy=2.8;sun.angle=math.radians(5)
 so=bpy.data.objects.new('TSM01 broad daylight',sun);root.objects.link(so);so.rotation_euler=(math.radians(28),math.radians(-32),math.radians(-24))
 scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=True
 scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
-scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.25
+scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.35
 el=math.asin(13/25);direction=Vector((math.cos(el)/math.sqrt(2),-math.cos(el)/math.sqrt(2),math.sin(el)))
 def camera(name,target,scale,top=False):
     d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=1800
     o=bpy.data.objects.new(name,d);root.objects.link(o)
     t=Vector(target);o.location=t+(Vector((0,0,1)) if top else direction)*850
     o.rotation_euler=(t-o.location).to_track_quat('-Z','Y').to_euler();return o
-views=[('01_TOTAL_OVERVIEW',camera('whole sect game projection',(0,0,15),755)),
-       ('02_TOTAL_MASTERPLAN',camera('north-up site plan',(0,0,0),815,True)),
-       ('03_CENTRAL_AXIS',camera('central axis',(0,-100,6),365)),
+views=[('01_TOTAL_OVERVIEW',camera('whole sect game projection',(0,0,7),585)),
+       ('02_TOTAL_MASTERPLAN',camera('north-up site plan',(0,0,0),640,True)),
+       ('03_CENTRAL_AXIS',camera('central axis',(0,-46,5),280)),
        ('04_WEST_PRODUCTION',camera('west production',(-105,20,5),240)),
        ('05_EAST_PRODUCTION',camera('east production',(105,24,6),240)),
-       ('06_NORTH_TRAINING',camera('north training',(0,122,15),235)),
-       ('07_RIVER_GATE_APPROACH',camera('river gate approach',(0,-178,5),145))]
+       ('06_NORTH_TRAINING',camera('north training',(0,105,6),190))]
 scene.camera=views[0][1];bpy.context.window.scene=scene
 # Save only the assembly scene and its actual dependencies. No changes to the
 # original input files. Source textures and new artwork are packed.
 bpy.ops.file.pack_all()
-master=out/'TSM03_TOTAL_SECT_MASTER.blend'
+master=out/'TSM04_PLAINS_SECT_MASTER.blend'
 bpy.data.libraries.write(str(master),{scene},fake_user=True,compress=True)
-rec={'revision':plan['revision'],'status':'CANDIDATE_NOT_BEAUTY_LOCKED','lock':plan['lock'],'extent':plan['extent'],'sites':input_receipts,'road_regions':rects,'road_quads':len(faces),'plaza_bounds':plaza,'terrain_levels':[0,2.8,6.8,11.5],'parent_run':51565359010,'scenery_extent':[460,440],'mountain_peaks':peaks,'water_source':wa['collection'],'bridge_post_source':post_meta['collection'],'bridge_span':38,'garden_curve_points':[list(p) for p in curve_points],'ceremonial_stairs':2,'common_planting':plant_records,'verified_landscape_libraries':sorted(verified),'ground_source_image':im.name,'ground_source_crop':best[2],'ground_artwork_sha256':sha(ground_path),'road_artwork_sha256':sha(road_path),'plaza_artwork_sha256':sha(plaza_path),'master_sha256':sha(master),'images':{},'note':'Offline assembly; original compounds immutable. Footprint nonoverlap checked at planned bounds, no Godot collision or runtime acceptance.'}
+rec={'revision':plan['revision'],'status':'CANDIDATE_NOT_BEAUTY_LOCKED','lock':plan['lock'],'extent':plan['extent'],'sites':input_receipts,'road_regions':rects,'road_quads':len(faces),'plaza_bounds':plaza,'terrain_levels':[0,.8,1.8,3.0],'parent_run':51565359010,'rejected_mountain_run':51567682918,'landscape_direction':'plains; no outer mountain or added river','garden_curve_points':[list(p) for p in curve_points],'ceremonial_stairs':2,'common_planting':plant_records,'verified_landscape_libraries':sorted(verified),'ground_source_image':im.name,'ground_source_crop':best[2],'ground_artwork_sha256':sha(ground_path),'road_artwork_sha256':sha(road_path),'plaza_artwork_sha256':sha(plaza_path),'master_sha256':sha(master),'images':{},'note':'Offline assembly; original compounds immutable. Footprint nonoverlap checked at planned bounds, no Godot collision or runtime acceptance.'}
 def write():(out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
 write()
 for n,c in views:
@@ -466,4 +381,4 @@ for n,c in views:
     bpy.ops.render.render(scene=scene.name,write_still=True)
     rec['images'][n+'.png']=sha(out/(n+'.png'));write()
 assert all(sha(next((masters/s['key']).glob('*.blend')))==s['sha256'] for s in sites)
-print('TSM03_REAL_RENDER',len(input_receipts),len(rec['images']),len(plant_records),flush=True)
+print('TSM04_REAL_RENDER',len(input_receipts),len(rec['images']),len(plant_records),flush=True)
