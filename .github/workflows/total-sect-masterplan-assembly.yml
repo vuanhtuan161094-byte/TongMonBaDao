@@ -6,6 +6,11 @@ on:
         description: 'Explicit art scope tag: [tsm04-assembly] or [tsm04-toolchain53]'
         required: true
         type: string
+      legacy_toolchain:
+        description: 'Explicit rollback to Blender 5.0.1 for assembly only'
+        required: false
+        default: false
+        type: boolean
   push:
     branches:
       - integration/pve-p0-playable-ui-20261103
@@ -152,21 +157,50 @@ jobs:
           run-id: 51507277054
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/r11-beauty
-      - name: Install pinned Blender and Pillow
+      # World Factory environment pin: CI51673542966, actual TSM04 Cycles render.
+      # Do not upgrade immutable source masters or globally migrate other factories.
+      - name: Cache verified World Factory Blender archive
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender53-archive
+          key: tmb-blender-5.3.0-linux-x64-official-v1
+      - name: Install World Factory pinned Blender 5.3.0 and Python dependencies
         shell: bash
+        env:
+          LEGACY_TOOLCHAIN: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_toolchain }}
         run: |
           set -euo pipefail
           DIR="$RUNNER_TEMP/tsm-blender"
-          RELEASE=https://download.blender.org/release/Blender5.0
-          ARCHIVE=blender-5.0.1-linux-x64.tar.xz
-          mkdir -p "$DIR"
-          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
-          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
-          (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
-          tar -xf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
+          mkdir -p "$DIR" "$RUNNER_TEMP/tsm-output"
+          if [ "$LEGACY_TOOLCHAIN" = "true" ]; then
+            C="$RUNNER_TEMP/blender50-archive"
+            RELEASE=https://download.blender.org/release/Blender5.0
+            ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+            mkdir -p "$C"
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/$ARCHIVE" -o "$C/$ARCHIVE"
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/blender-5.0.1.sha256" -o "$C/blender-5.0.1.sha256"
+            (cd "$C" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+            PILLOW=11.3.0
+            EXPECTED=5.0.1
+          else
+            C="$RUNNER_TEMP/blender53-archive"
+            RELEASE=https://download.blender.org/release/Blender5.3
+            ARCHIVE=blender-5.3.0-linux-x64.tar.xz
+            mkdir -p "$C"
+            if [ ! -f "$C/$ARCHIVE" ]; then
+              curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/$ARCHIVE" -o "$C/$ARCHIVE"
+            fi
+            (cd "$C" && printf '%s  %s\n' 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05' "$ARCHIVE" | sha256sum -c -)
+            PILLOW=13.0.0
+            EXPECTED=5.3.0
+          fi
+          sha256sum "$C/$ARCHIVE" > "$RUNNER_TEMP/tsm-output/blender_archive.sha256"
+          tar -xf "$C/$ARCHIVE" -C "$DIR" --strip-components=1
+          "$DIR/blender" --version | tee "$RUNNER_TEMP/tsm-output/blender_version.txt"
+          grep -F "Blender $EXPECTED" "$RUNNER_TEMP/tsm-output/blender_version.txt"
           PYVER=$("$DIR/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
           test -n "$PYVER"
-          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm-deps" 'Pillow==11.3.0'
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm-deps" "Pillow==$PILLOW"
       - name: Assemble 13 exact master scenes and render
         shell: bash
         run: |
@@ -184,6 +218,8 @@ jobs:
             ${{ runner.temp }}/tsm-output/*.png
             ${{ runner.temp }}/tsm-output/receipt.json
             ${{ runner.temp }}/tsm-output/blender.log
+            ${{ runner.temp }}/tsm-output/blender_archive.sha256
+            ${{ runner.temp }}/tsm-output/blender_version.txt
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
