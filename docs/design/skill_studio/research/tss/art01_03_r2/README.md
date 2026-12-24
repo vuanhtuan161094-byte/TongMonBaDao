@@ -1,0 +1,9 @@
+# ART01–03 R2 • Võ học
+
+Phạm vi duyệt hình ảnh của Skill Studio, dữ liệu dựa trên 832350b7. Chờ chủ dự án duyệt. Giữ nguyên mọi LOCK. Không chạy trong game chính, không thay Save, không thay combat. Mở project.godot tại đây bằng Godot và chạy VoHoc.tscn. Bản xem thử dùng Image, TextServer và TextureRect chung cho tương tác và ghi hình CPU.
+
+- Chọn phái và thẻ. Số sau mã là mốc dự kiến. Chọn Nhân, Tiên, Thần để xem cuối mỗi giới. Dùng +, − hoặc con lăn để đổi từng cảnh giới. Các nút bên phải nhảy tới đúng mốc học của thẻ. Đường vàng nối tham chiếu cùng phái, đường nền chỉ sắp xếp theo mốc. Không suy ra điều kiện tiên quyết.
+- Chọn tối đa sáu chiêu chủ động mỗi phái. Gỡ bằng cách chọn lại và bấm Gỡ. Thanh HUD dùng chuột hoặc 1–6, Tự động và Esc. Số ô, tự động, sinh lực, linh lực, hồi chiêu 4 giây và sân tập chỉ là dữ liệu thử. Không có nhân vật hay sát thương thật. Tải lại sẽ đặt lại lựa chọn.
+- cards.json lấy thứ tự, mốc và mô tả từ cards.csv, gợi ý E/F từ rebuild và các mục 03–05 nội tại từ mastery. 102 lượt nhắc mã trong mô tả. Mốc mở đầu cộng 10 nếu không vượt R30. Xác nhận lại số liệu trước khi nối runtime.
+- audit.csv đối chiếu 348 thẻ. Atlas 00–11 theo thứ tự JSON, 6×5, ô 29 huy hiệu. F01 thay bằng tier.webp, 3 ô liên tiếp mỗi phái. revised.webp dùng 35 ô bổ sung đánh số từ 0 theo bảng REVISED. Có 61 hình thay riêng ngoài F01. Các chiêu khác giữ hình qua các mốc và đổi khung, góc, vương miện theo số lần tiến cấp. Dấu hiệu hình ảnh chỉ để duyệt, chưa chứng minh mọi cơ chế dễ nhận biết ở cỡ nhỏ.
+- Kiểm thử cục bộ Godot 4.8 bằng godot --headless -s verify.gd. Đã kiểm tra 348 thẻ, 757 mốc, giới hạn ô, gắn và gỡ, khóa, hồi chiêu. Chưa xác nhận trên Web 4.7.2. Ghi hình bằng capture.gd sau khi tạo /tmp/frames và /mnt/data trên máy ghi. 600 khung, 15 fps cố định. Đây là tốc độ xuất, không đo hiệu năng.

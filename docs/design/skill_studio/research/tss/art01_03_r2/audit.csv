@@ -1,0 +1,349 @@
+﻿Phái,Mã,Tên,Ô từ 0,Dấu hiệu đối chiếu,Xử lý,Cần duyệt kỹ,Mốc
+Kiếm Tu,E,Thường thức Kiếm Tu,0,đường kiếm,Đổi hình,,1/11/21
+Kiếm Tu,F01,Liên Kiếm Phá Giới,1,phá kết giới,Ba hình F01,,1/11/21
+Kiếm Tu,P02,Kiếm Huyệt,2,kinh mạch,Giữ tạm,,2/12/22
+Kiếm Tu,F03,Yến Hồi Kiếm Bộ,3,yến lướt,Giữ tạm,,3/13/23
+Kiếm Tu,P04,Kiếm Tâm Thông Minh,4,kiếm tâm vàng,Đổi hình,,4/14/24
+Kiếm Tu,F05,Hoành Kiếm Hộ Thể,5,khiên kiếm,Giữ tạm,,5/15/25
+Kiếm Tu,F06,Trảm Pháp Kiếm,6,phá pháp trận,Đổi hình,,6/16/26
+Kiếm Tu,F07,Hỏa Kiếm Nhập Thân,7,lửa nhập thân,Giữ tạm,,7/17/27
+Kiếm Tu,P07,Hỏa Tâm Tàng Kiếm,8,lõi lửa,Giữ tạm,,7/17/27
+Kiếm Tu,F08,Phi Kiếm Hồi Quang,9,kiếm hồi,Giữ tạm,,8/18/28
+Kiếm Tu,P09,Lưu Ảnh Kiếm Bộ · Thừa Hư Kiếm Ý,10,dư ảnh,Giữ tạm,,9/19/29
+Kiếm Tu,F10,Bách Kiếm Quy Tông · Vạn Kiếm Ngự Lệnh,11,tay điều kiếm,Đổi hình,,10/20/30
+Kiếm Tu,F11,Cự Kiếm Trấn Sơn,12,kiếm trấn sơn,Đổi hình,,11/21
+Kiếm Tu,P12,Ngự Kiếm Thức,13,ngự kiếm,Giữ tạm,,12/22
+Kiếm Tu,F13,Thiên Cương Kiếm Luân,14,kiếm luân,Giữ tạm,,13/23
+Kiếm Tu,P14,Lưu Quang Chuyển Kiếm,15,lưu quang,Giữ tạm,,14/24
+Kiếm Tu,F15,Thiên Hà Kiếm Vũ,16,kiếm vũ,Giữ tạm,,15/25
+Kiếm Tu,P16,Lôi Ấn Dự Kiếm,17,lôi kiếm,Đổi hình,,16/26
+Kiếm Tu,P18,Hộ Chủ Tiên Kiếm,18,hộ chủ,Đổi hình,,18/28
+Kiếm Tu,F19,Vạn Kiếm Thiên La,19,lưới kiếm,Giữ tạm,,19/29
+Kiếm Tu,F20,Nhất Kiếm Đoạn Thiên,20,trảm thiên,Giữ tạm,,20/30
+Kiếm Tu,F21,Vạn Kiếm Lao,21,mưa kiếm,Đổi hình bổ sung 0,Cần duyệt lại sau thay hình,21
+Kiếm Tu,P22,Kiếm Tâm Phản Kiếp,22,phản kiếp,Đổi hình bổ sung 1,Cần duyệt lại sau thay hình,22
+Kiếm Tu,P24,Vô Tướng Kiếm Linh,23,kiếm linh,Giữ tạm,,24
+Kiếm Tu,P26,Trảm Phúc Kiếm Ấn,24,phá ấn,Đổi hình,,26
+Kiếm Tu,F27,Hư Không Vạn Kiếm,25,hư không,Giữ tạm,,27
+Kiếm Tu,P28,Kiếm Tôn Thế Mệnh,26,thế mệnh,Đổi hình bổ sung 2,Cần duyệt lại sau thay hình,28
+Kiếm Tu,F29,Vạn Cổ Kiếm Vực,27,kiếm vực,Giữ tạm,,29
+Kiếm Tu,P30,Vạn Kiếm Tuyệt Mệnh,28,tuyệt mệnh,Giữ tạm,,30
+Đao Tu,E,Đoạn Nhạc,0,đao xẻ núi,Đổi hình,,1/11/21
+Đao Tu,F01,Khai Sơn,1,khai sơn,Ba hình F01,,1/11/21
+Đao Tu,P02,Đao Bất Tận,2,vòng đao,Đổi hình,,2/12/22
+Đao Tu,F03,Hoành Bộ,3,lướt ngang,Giữ tạm,,3/13/23
+Đao Tu,P04,Nghe Gió,4,nghe gió,Giữ tạm,,4/14/24
+Đao Tu,F05,Thiết Tích,5,xích sắt,Giữ tạm,,5/15/25
+Đao Tu,F07,Hồi Phong Trảm,6,xoáy đao,Giữ tạm,,6/16/26
+Đao Tu,F08,Toái Giáp,7,giáp vỡ,Giữ tạm,,7/17/27
+Đao Tu,P07,Định Cước,8,chân trụ,Đổi hình,,7/17/27
+Đao Tu,F19,Phá Niệm,9,phá niệm,Đổi hình bổ sung 3,Cần duyệt lại sau thay hình,8/18/28
+Đao Tu,F10,Cửu Trùng Cuồng Đao,10,loạt trảm,Giữ tạm,,9/19/29
+Đao Tu,P09,Khắc Oán,11,oán khí,Giữ tạm,,9/19/29
+Đao Tu,F06,Dứt Đà,12,ngắt đà,Đổi hình bổ sung 4,Cần duyệt lại sau thay hình,10/20/30
+Đao Tu,F11,Tận Phong,13,gió cuốn,Giữ tạm,,11/21
+Đao Tu,P12,Đạp Sóng,14,đạp sóng,Giữ tạm,,12/22
+Đao Tu,F13,Trấn Môn,15,cổng trận,Giữ tạm,,13/23
+Đao Tu,P14,Liệt Tích,16,đá nứt,Giữ tạm,,14/24
+Đao Tu,F15,Bàn Sơn,17,núi,Giữ tạm,,15/25
+Đao Tu,P16,Thủ Quan,18,khiên,Giữ tạm,,16/26
+Đao Tu,P18,Đoạt Thế,19,phá quan,Đổi hình bổ sung 5,Cần duyệt lại sau thay hình,18/28
+Đao Tu,F20,Trảm Phách Đoạn Thiên,20,trảm thiên,Giữ tạm,,20/30
+Đao Tu,F21,Trảm Lưu,21,lưỡi nước,Giữ tạm,,21
+Đao Tu,P22,Kiên Nhẫn,22,tĩnh tọa,Giữ tạm,,22
+Đao Tu,P24,Dư Chấn,23,sóng chấn,Giữ tạm,,24
+Đao Tu,P26,Đoạn Hậu,24,hậu vệ,Giữ tạm,,26
+Đao Tu,F27,Xích Triều,25,triều đỏ,Giữ tạm,,27
+Đao Tu,P28,Dưỡng Đao,26,mài đao,Giữ tạm,,28
+Đao Tu,F29,Thiên Sơn Trấn Đao,27,đao núi,Giữ tạm,,29
+Đao Tu,P30,Gánh Núi,28,gánh núi,Giữ tạm,,30
+Song Đao,E,Song Yến,0,song yến,Đổi hình bổ sung 6,Cần duyệt lại sau thay hình,1/11/21
+Song Đao,F01,Liên Nha,1,song đao,Ba hình F01,,1/11/21
+Song Đao,P02,Hợp Phách,2,song ảnh,Giữ tạm,,2/12/22
+Song Đao,F03,Đảo Bộ,3,đảo bộ,Giữ tạm,,3/13/23
+Song Đao,F13,Tơ Máu,4,tơ đỏ,Giữ tạm,,4/14/24
+Song Đao,P04,Chiết Ảnh,5,tàn ảnh,Giữ tạm,,4/14/24
+Song Đao,F05,Thập Tự Giá,6,đao chéo,Đổi hình,,5/15/25
+Song Đao,F06,Thu Nhận,7,bắt lưỡi,Đổi hình,,6/16/26
+Song Đao,F07,Phá Tiết,8,phá vỡ,Đổi hình bổ sung 7,Cần duyệt lại sau thay hình,7/17/27
+Song Đao,P07,Mài Nhận,9,mài đao,Giữ tạm,,7/17/27
+Song Đao,F08,Thám Ảnh,10,ẩn ảnh,Giữ tạm,,8/18/28
+Song Đao,F11,Lướt Nguyệt,11,trăng khuyết,Giữ tạm,,9/19/29
+Song Đao,P09,Mượn Lực,12,chuyển lực,Giữ tạm,,9/19/29
+Song Đao,F10,Thập Nhị Liên Hoàn Trảm,13,liên trảm,Giữ tạm,,10/20/30
+Song Đao,F15,Vặn Nguyệt,14,vầng trăng,Giữ tạm,,11/21
+Song Đao,P12,Săn Đôi,15,song đích,Giữ tạm,,12/22
+Song Đao,P14,Đổi Mạch,16,kinh mạch,Giữ tạm,,14/24
+Song Đao,F19,Song Tiễn,17,hai lưỡi,Giữ tạm,,15/25
+Song Đao,P16,Phúc Thủ,18,bàn tay,Giữ tạm,,16/26
+Song Đao,P18,Giao Điểm,19,giao điểm,Giữ tạm,,18/28
+Song Đao,F20,Thiên Ảnh Phân Sát,20,phân thân,Giữ tạm,,20/30
+Song Đao,F21,Ẩn Bộ,21,ẩn thân,Giữ tạm,,21
+Song Đao,P22,Lỡ Nhịp,22,vết cắt,Đổi hình bổ sung 8,Cần duyệt lại sau thay hình,22
+Song Đao,P24,Đối Ảnh,23,song ảnh,Giữ tạm,,24
+Song Đao,P26,Ngân Tuyến,24,ngân tuyến,Giữ tạm,,26
+Song Đao,F27,Vô Thanh,25,im lặng,Giữ tạm,,27
+Song Đao,P28,Tuyệt Tức,26,ngắt thở,Giữ tạm,,28
+Song Đao,F29,Huyết Nguyệt Táng Thiên,27,trăng máu,Giữ tạm,,29
+Song Đao,P30,Đồng Sinh,28,đồng sinh,Giữ tạm,,30
+Thương Tu,E,Điểm Tinh,0,tinh điểm,Giữ tạm,,1/11/21
+Thương Tu,F01,Khai Lộ,1,lao xuyên,Ba hình F01,,1/11/21
+Thương Tu,P02,Phá Hàng,2,hàng khiên,Đổi hình,,2/12/22
+Thương Tu,F03,Chống Sào,3,chống thương,Đổi hình,,3/13/23
+Thương Tu,F13,Hộ Quân,4,bảo hộ,Giữ tạm,,4/14/24
+Thương Tu,P04,Thốn Trường,5,mũi thương,Đổi hình bổ sung 9,Cần duyệt lại sau thay hình,4/14/24
+Thương Tu,F05,Bạt Vân,6,mây,Giữ tạm,,5/15/25
+Thương Tu,F06,Đoản Thương,7,đoản thương,Giữ tạm,,6/16/26
+Thương Tu,F07,Xuyên Vân,8,xuyên mây,Đổi hình,,7/17/27
+Thương Tu,P07,Trụ Kình,9,trụ sáng,Giữ tạm,,7/17/27
+Thương Tu,F08,Du Long,10,long ảnh,Giữ tạm,,8/18/28
+Thương Tu,F11,Hồi Mã Thương,11,hồi thương,Giữ tạm,,9/19/29
+Thương Tu,P09,Nhạn Trận,12,đàn nhạn,Giữ tạm,,9/19/29
+Thương Tu,F10,Nhất Thương Phá Vạn Quân,13,xung trận,Giữ tạm,,10/20/30
+Thương Tu,F15,Chặn Kỵ,14,chặn kỵ,Giữ tạm,,11/21
+Thương Tu,P12,Bạch Xà,15,bạch xà,Giữ tạm,,12/22
+Thương Tu,P14,Chuyển Kỳ,16,cờ,Đổi hình bổ sung 10,Cần duyệt lại sau thay hình,14/24
+Thương Tu,F19,Tước Binh,17,tước khí,Giữ tạm,,15/25
+Thương Tu,P16,Tảo Trần,18,quét đất,Giữ tạm,,16/26
+Thương Tu,P18,Phản Kỵ,19,kỵ binh,Giữ tạm,,18/28
+Thương Tu,F20,Cửu Long Liệt Không,20,long hải,Giữ tạm,,20/30
+Thương Tu,F21,Lôi Đài,21,đài,Giữ tạm,,21
+Thương Tu,P22,Thiết Lộ,22,đường,Đổi hình bổ sung 11,Cần duyệt lại sau thay hình,22
+Thương Tu,P24,Lưu Vân,23,mây,Giữ tạm,,24
+Thương Tu,P26,Song Quan,24,song khí,Giữ tạm,,26
+Thương Tu,F27,Tinh Tú,25,tinh tú,Giữ tạm,,27
+Thương Tu,P28,Xung Tiêu,26,xuyên trời,Giữ tạm,,28
+Thương Tu,F29,Vạn Quân Thương Bích,27,hàng thương,Giữ tạm,,29
+Thương Tu,P30,Vô Khuyết,28,vòng tròn,Giữ tạm,,30
+Cung Tu,E,Truy Vũ,0,cung truy,Đổi hình,,1/11/21
+Cung Tu,F01,Liệp Ấn,1,liệp ấn,Ba hình F01,,1/11/21
+Cung Tu,P02,Tĩnh Nhãn,2,mắt,Giữ tạm,,2/12/22
+Cung Tu,F03,Tà Bộ,3,lướt chéo,Giữ tạm,,3/13/23
+Cung Tu,P04,Tá Hành,4,bước chân,Giữ tạm,,4/14/24
+Cung Tu,F05,Chiết Tiễn,5,tên gãy,Đổi hình,,5/15/25
+Cung Tu,F06,Hạ Huyền,6,dây cung,Đổi hình bổ sung 12,Cần duyệt lại sau thay hình,6/16/26
+Cung Tu,F07,Đón Gió,7,đón gió,Giữ tạm,,7/17/27
+Cung Tu,P07,Thính Phong,8,tai,Giữ tạm,,7/17/27
+Cung Tu,F08,Thám Lộ,9,dấu chân,Giữ tạm,,8/18/28
+Cung Tu,F13,Lạc Tinh,10,sao rơi,Giữ tạm,,9/19/29
+Cung Tu,P09,Cô Tinh,11,sao đơn,Giữ tạm,,9/19/29
+Cung Tu,F10,Nhất Tiễn Phá Tinh,12,xạ tinh,Giữ tạm,,10/20/30
+Cung Tu,F11,Phân Vũ,13,mưa tên,Giữ tạm,,11/21
+Cung Tu,P12,Xuyên Diệp,14,lá,Giữ tạm,,12/22
+Cung Tu,F19,Tước Dực,15,lông vũ,Giữ tạm,,13/23
+Cung Tu,P14,Dấu Chân,16,dấu vết,Giữ tạm,,14/24
+Cung Tu,F15,Hoành Vũ,17,gió ngang,Đổi hình bổ sung 13,Cần duyệt lại sau thay hình,15/25
+Cung Tu,P16,Tàn Vũ,18,lông tàn,Giữ tạm,,16/26
+Cung Tu,P18,Lùi Dây,19,kéo cung,Giữ tạm,,18/28
+Cung Tu,F20,Tam Hành Phá Không,20,ba tên,Giữ tạm,,20/30
+Cung Tu,F21,Phần Thảo,21,cháy cỏ,Giữ tạm,,21
+Cung Tu,P22,Địa Nhãn,22,mắt đất,Giữ tạm,,22
+Cung Tu,P24,Thiên Trục,23,trục trời,Đổi hình bổ sung 14,Cần duyệt lại sau thay hình,24
+Cung Tu,P26,Hỏa Vĩ,24,đuôi lửa,Giữ tạm,,26
+Cung Tu,F27,Lưu Tinh,25,sao băng,Giữ tạm,,27
+Cung Tu,P28,Tụ Vũ,26,gió tụ,Giữ tạm,,28
+Cung Tu,F29,Thiên Vũ Phúc Thiên,27,thiên vũ,Giữ tạm,,29
+Cung Tu,P30,Tuyệt Xạ,28,xạ thủ,Giữ tạm,,30
+Quyền Tu,E,Thám Quyền,0,quyền,Giữ tạm,,1/11/21
+Quyền Tu,F01,Hạ Mã,1,hạ quyền,Ba hình F01,,1/11/21
+Quyền Tu,P02,Thính Kình,2,thính kình,Giữ tạm,,2/12/22
+Quyền Tu,F03,Bôn Lôi Bộ,3,lôi bộ,Giữ tạm,,3/13/23
+Quyền Tu,P04,Phá Tĩnh,4,đá vỡ,Giữ tạm,,4/14/24
+Quyền Tu,F05,Khép Sơn,5,vách núi,Giữ tạm,,5/15/25
+Quyền Tu,F06,Trụ Tấn,6,trụ tấn,Giữ tạm,,6/16/26
+Quyền Tu,F07,Thốn Kình,7,cận quyền,Giữ tạm,,7/17/27
+Quyền Tu,P07,Luyện Cốt,8,xương,Giữ tạm,,7/17/27
+Quyền Tu,F08,Tá Thương,9,gạt thương,Đổi hình,,8/18/28
+Quyền Tu,F11,Điều Tức,10,điều tức,Giữ tạm,,9/19/29
+Quyền Tu,P09,Hoán Khí,11,hai luồng,Giữ tạm,,9/19/29
+Quyền Tu,F10,Sơn Hà Chấn Thiên,12,sơn hà,Giữ tạm,,10/20/30
+Quyền Tu,F13,Nhiên Huyết,13,huyết khí,Giữ tạm,,11/21
+Quyền Tu,P12,Nhẫn Đau,14,nhẫn đau,Đổi hình bổ sung 15,Cần duyệt lại sau thay hình,12/22
+Quyền Tu,F15,Hoạt Huyết Quyền,15,huyết quyền,Giữ tạm,,13/23
+Quyền Tu,P14,Truy Bộ,16,truy bộ,Giữ tạm,,14/24
+Quyền Tu,F19,Liên Hoàn Trửu,17,liên kích,Đổi hình bổ sung 16,Cần duyệt lại sau thay hình,15/25
+Quyền Tu,P16,Thủ Huyết,18,giữ máu,Giữ tạm,,16/26
+Quyền Tu,P18,Tiềm Long,19,rồng,Giữ tạm,,18/28
+Quyền Tu,F20,Bất Động Kim Chung,20,chuông,Giữ tạm,,20/30
+Quyền Tu,F21,Phá Trụ,21,vỡ trụ,Đổi hình,,21
+Quyền Tu,P22,Song Thủ,22,hai tay,Giữ tạm,,22
+Quyền Tu,P24,Hồi Sơn,23,hồi lực,Giữ tạm,,24
+Quyền Tu,P26,Bế Khí,24,nín thở,Giữ tạm,,26
+Quyền Tu,F27,Phục Hổ,25,hổ,Giữ tạm,,27
+Quyền Tu,P28,Kim Thân,26,kim thân,Giữ tạm,,28
+Quyền Tu,F29,Huyết Hải Quyền Vực,27,huyết vực,Giữ tạm,,29
+Quyền Tu,P30,Huyết Lộ,28,huyết lộ,Giữ tạm,,30
+Chưởng Tu,E,Khai Bi,0,chưởng phá bia,Đổi hình,,1/11/21
+Chưởng Tu,F01,Quy Phong,1,gió tụ,Ba hình F01,,1/11/21
+Chưởng Tu,P02,Tàng Phong,2,rừng trúc,Giữ tạm,,2/12/22
+Chưởng Tu,F03,Tùy Phong,3,lướt,Giữ tạm,,3/13/23
+Chưởng Tu,P04,Thừa Thế,4,mượn thế,Đổi hình bổ sung 17,Cần duyệt lại sau thay hình,4/14/24
+Chưởng Tu,F05,Nhu Chưởng,5,nhu chưởng,Giữ tạm,,5/15/25
+Chưởng Tu,F06,Đảo Lưu,6,nước xoáy,Giữ tạm,,6/16/26
+Chưởng Tu,F07,Toàn Cơ,7,cơ quan,Đổi hình bổ sung 18,Cần duyệt lại sau thay hình,7/17/27
+Chưởng Tu,P07,Thu Ba,8,sóng,Giữ tạm,,7/17/27
+Chưởng Tu,F08,Hàn Tức,9,hơi lạnh,Giữ tạm,,8/18/28
+Chưởng Tu,F11,Băng Tuyến,10,băng,Giữ tạm,,9/19/29
+Chưởng Tu,P09,Hộ Tâm Chưởng,11,hộ tâm,Đổi hình,,9/19/29
+Chưởng Tu,F10,Thái Thanh Hồi Thiên Chưởng,12,xoáy khí,Giữ tạm,,10/20/30
+Chưởng Tu,F13,Dương Kình,13,dương hỏa,Giữ tạm,,11/21
+Chưởng Tu,P12,Chiết Hàn,14,băng vỡ,Giữ tạm,,12/22
+Chưởng Tu,F15,Cách Sơn,15,xuyên núi,Giữ tạm,,13/23
+Chưởng Tu,P14,Sương Tích,16,sương,Giữ tạm,,14/24
+Chưởng Tu,F19,Không Minh,17,sen,Giữ tạm,,15/25
+Chưởng Tu,P16,Tụ Dương,18,mặt trời,Giữ tạm,,16/26
+Chưởng Tu,P18,Dẫn Khí,19,dẫn khí,Giữ tạm,,18/28
+Chưởng Tu,F20,Cửu Hàn Phong Nguyệt,20,trăng lạnh,Giữ tạm,,20/30
+Chưởng Tu,F21,Hồi Hải,21,sóng lớn,Giữ tạm,,21
+Chưởng Tu,P22,Nghịch Thủy,22,ngược dòng,Giữ tạm,,22
+Chưởng Tu,P24,Cốt Hỏa,23,xương lửa,Giữ tạm,,24
+Chưởng Tu,P26,Tĩnh Hải,24,biển tĩnh,Giữ tạm,,26
+Chưởng Tu,F27,Liệt Nhật,25,nhật,Giữ tạm,,27
+Chưởng Tu,F29,Thái Dương Phần Thiên,26,thiên hỏa,Giữ tạm,,29
+Chưởng Tu,P28,Tản Nhiệt,27,tản nhiệt,Giữ tạm,,29
+Chưởng Tu,P30,Vạn Lưu,28,dòng nước,Giữ tạm,,30
+Độc Tu,E,Thám Độc Châm,0,độc xà,Đổi hình bổ sung 19,Cần duyệt lại sau thay hình,1/11/21
+Độc Tu,F01,Ký Cổ,1,cổ trùng,Ba hình F01,,1/11/21
+Độc Tu,P02,Đọc Mạch,2,bắt mạch,Giữ tạm,,2/12/22
+Độc Tu,F03,Tị Phong,3,né,Giữ tạm,,3/13/23
+Độc Tu,P04,Ủ Men,4,bình,Giữ tạm,,4/14/24
+Độc Tu,F05,Tịnh Thân,5,tịnh thân,Giữ tạm,,5/15/25
+Độc Tu,F06,Rút Mẫu,6,lấy mẫu,Giữ tạm,,6/16/26
+Độc Tu,F07,Dưỡng Cổ,7,ấu trùng,Giữ tạm,,7/17/27
+Độc Tu,P07,Thanh Lộ,8,giọt,Giữ tạm,,7/17/27
+Độc Tu,F08,Dẫn Dược,9,rót thuốc,Giữ tạm,,8/18/28
+Độc Tu,F11,Phúc Độc,10,đầu lâu,Giữ tạm,,9/19/29
+Độc Tu,F10,Vạn Cổ Phệ Giới,11,rắn,Đổi hình bổ sung 20,Cần duyệt lại sau thay hình,10/20/30
+Độc Tu,F13,Huyền Y,12,hắc y,Giữ tạm,,11/21
+Độc Tu,P09,Di Chủ,13,chuyển chủ,Đổi hình bổ sung 21,Cần duyệt lại sau thay hình,11/21
+Độc Tu,P12,Bảo Dược,14,bao thuốc,Giữ tạm,,12/22
+Độc Tu,F15,Chiết Dịch,15,chiết dịch,Giữ tạm,,13/23
+Độc Tu,P14,Tiên Giải,16,giải độc,Giữ tạm,,14/24
+Độc Tu,F19,Chướng Khí,17,khí tím,Giữ tạm,,15/25
+Độc Tu,P16,Hộ Dược,18,khiên,Giữ tạm,,16/26
+Độc Tu,P18,Tiết Châm,19,kim,Giữ tạm,,18/28
+Độc Tu,F20,Vạn Độc Xuyên Tâm,20,xuyên tim,Giữ tạm,,20/30
+Độc Tu,F21,Đoạt Hương,21,hương,Giữ tạm,,21
+Độc Tu,P22,Lưu Hương,22,hoa,Giữ tạm,,22
+Độc Tu,P24,Ngưng Tán,23,tụ khí,Giữ tạm,,24
+Độc Tu,P26,Tuyệt Mầm,24,mầm,Giữ tạm,,26
+Độc Tu,F27,Đổi Kén,25,kén,Giữ tạm,,27
+Độc Tu,P28,Bách Thảo,26,thảo mộc,Giữ tạm,,28
+Độc Tu,F29,Vạn Linh Giải Ách,27,giải ách,Giữ tạm,,29
+Độc Tu,P30,Dư Dược,28,dược,Giữ tạm,,30
+Phù Tu,E,Phi Phù,0,bút phù,Đổi hình,,1/11/21
+Phù Tu,F01,Hỏa Thiếp,1,phù lửa,Ba hình F01,,1/11/21
+Phù Tu,P02,Thu Tro,2,tro,Giữ tạm,,2/12/22
+Phù Tu,F03,Quy Chỉ,3,giấy,Đổi hình bổ sung 22,Cần duyệt lại sau thay hình,3/13/23
+Phù Tu,P04,Khô Mực,4,mực,Giữ tạm,,4/14/24
+Phù Tu,F05,Hộ Phù,5,hộ phù,Giữ tạm,,5/15/25
+Phù Tu,F06,Đảo Bút,6,bút,Giữ tạm,,6/16/26
+Phù Tu,F07,Dẫn Hỏa,7,hỏa,Giữ tạm,,7/17/27
+Phù Tu,P07,Mặc Giáp,8,giáp,Giữ tạm,,7/17/27
+Phù Tu,F08,Lôi Cực,9,sét,Giữ tạm,,8/18/28
+Phù Tu,F11,Song Cực,10,song cực,Giữ tạm,,9/19/29
+Phù Tu,P09,Tinh Bút,11,bút,Đổi hình bổ sung 23,Cần duyệt lại sau thay hình,9/19/29
+Phù Tu,F10,Vạn Phù Phần Thiên,12,phù trận,Giữ tạm,,10/20/30
+Phù Tu,F13,Dự Cấm,13,cấm,Giữ tạm,,11/21
+Phù Tu,P12,Dư Điện,14,điện,Giữ tạm,,12/22
+Phù Tu,F15,Tỏa Ngôn,15,khóa miệng,Đổi hình bổ sung 24,Cần duyệt lại sau thay hình,13/23
+Phù Tu,P14,Liền Nét,16,liền nét,Giữ tạm,,14/24
+Phù Tu,F19,Thổ Ấn,17,thổ,Giữ tạm,,15/25
+Phù Tu,P16,Quy Sách,18,sách,Giữ tạm,,16/26
+Phù Tu,P18,Liên Hỏa,19,hỏa liên,Giữ tạm,,18/28
+Phù Tu,F20,Cửu Thiên Vạn Lôi Phù,20,lôi phù,Giữ tạm,,20/30
+Phù Tu,F21,Bút Xuyên,21,xuyên,Giữ tạm,,21
+Phù Tu,P22,Hoàn Chỉ,22,giấy xoay,Giữ tạm,,22
+Phù Tu,P24,Bắc Cầu,23,cầu,Giữ tạm,,24
+Phù Tu,P26,Tĩnh Chú,24,tịnh,Giữ tạm,,26
+Phù Tu,F27,Sao Phù,25,sao,Giữ tạm,,27
+Phù Tu,P28,Hồi Văn,26,hồi văn,Giữ tạm,,28
+Phù Tu,F29,Thái Huyền Phong Giới Phù,27,kết giới,Giữ tạm,,29
+Phù Tu,P30,Phù Tâm,28,tâm,Giữ tạm,,30
+Chú Tu,E,Vấn Danh,0,truy danh,Giữ tạm,,1/11/21
+Chú Tu,F01,Trưng Linh,1,linh hồn,Ba hình F01,,1/11/21
+Chú Tu,P02,Dư Âm,2,dư ảnh,Đổi hình bổ sung 25,Cần duyệt lại sau thay hình,2/12/22
+Chú Tu,F03,Tương Tùy,3,theo bóng,Giữ tạm,,3/13/23
+Chú Tu,F13,Đồng Mệnh,4,song mệnh,Giữ tạm,,4/14/24
+Chú Tu,P04,Minh Sổ,5,sổ,Giữ tạm,,4/14/24
+Chú Tu,F05,Giải Khế,6,khế vỡ,Giữ tạm,,5/15/25
+Chú Tu,F06,Hoán Vị,7,đổi chỗ,Giữ tạm,,6/16/26
+Chú Tu,F07,Tổn Chú,8,chú,Đổi hình bổ sung 26,Cần duyệt lại sau thay hình,7/17/27
+Chú Tu,P07,Phản Yểm,9,phản,Giữ tạm,,7/17/27
+Chú Tu,F08,Thính Chú,10,nghe,Giữ tạm,,8/18/28
+Chú Tu,F15,Phân Thương,11,phân thương,Đổi hình bổ sung 27,Cần duyệt lại sau thay hình,9/19/29
+Chú Tu,P09,Mảnh Khế,12,mảnh,Giữ tạm,,9/19/29
+Chú Tu,F10,Vạn Hồn Phệ Linh,13,hồn,Giữ tạm,,10/20/30
+Chú Tu,F11,Trầm Ngôn,14,im lặng,Giữ tạm,,11/21
+Chú Tu,P12,Đồng Tâm,15,song tâm,Giữ tạm,,12/22
+Chú Tu,P14,Tri Mệnh,16,quỹ đạo,Giữ tạm,,14/24
+Chú Tu,F19,Tuyệt Tức Chú,17,bịt miệng,Giữ tạm,,15/25
+Chú Tu,P16,Tiết Linh,18,lửa hồn,Giữ tạm,,16/26
+Chú Tu,P18,Hồi Đáp,19,chim,Giữ tạm,,18/28
+Chú Tu,F20,Cửu U Trấn Hồn Đại Chú,20,tháp,Giữ tạm,,20/30
+Chú Tu,F21,Câm Phong,21,câm,Giữ tạm,,21
+Chú Tu,P22,Cố Kết,22,kết,Giữ tạm,,22
+Chú Tu,P24,Sám Ngôn,23,sám,Đổi hình bổ sung 28,Cần duyệt lại sau thay hình,24
+Chú Tu,P26,Tán Ấn,24,ấn tan,Giữ tạm,,26
+Chú Tu,F27,Tịnh Khế,25,khế,Giữ tạm,,27
+Chú Tu,P28,Lặng Thinh,26,tĩnh,Giữ tạm,,28
+Chú Tu,F29,Thái Thượng Hộ Mệnh Chú,27,bảo hộ,Giữ tạm,,29
+Chú Tu,P30,Thế Nguyện,28,cầu nguyện,Giữ tạm,,30
+Trận Tu,E,Điểm Tinh Bút,0,điểm bút,Giữ tạm,,1/11/21
+Trận Tu,F01,Sát Nhãn,1,mắt đỏ,Ba hình F01,,1/11/21
+Trận Tu,P02,Địa Lợi,2,địa hình,Giữ tạm,,2/12/22
+Trận Tu,F03,Di Tinh,3,di tinh,Giữ tạm,,3/13/23
+Trận Tu,P04,Lưu Đồ,4,bản đồ,Giữ tạm,,4/14/24
+Trận Tu,F05,Thu Nhãn,5,mắt khép,Giữ tạm,,5/15/25
+Trận Tu,F06,Tái Nối,6,liên kết,Đổi hình bổ sung 29,Cần duyệt lại sau thay hình,6/16/26
+Trận Tu,F07,Đoạn Mạch,7,đứt mạch,Giữ tạm,,7/17/27
+Trận Tu,P07,Hồi Cục,8,cờ,Giữ tạm,,7/17/27
+Trận Tu,F08,Giới Tuyến,9,biên,Giữ tạm,,8/18/28
+Trận Tu,F11,Phược Địa,10,xích,Giữ tạm,,9/19/29
+Trận Tu,P09,Định Biên,11,cổng,Đổi hình bổ sung 30,Cần duyệt lại sau thay hình,9/19/29
+Trận Tu,F10,Vạn Tượng Tru Tiên Trận,12,trận,Giữ tạm,,10/20/30
+Trận Tu,F13,Sinh Nhãn,13,mắt,Giữ tạm,,11/21
+Trận Tu,F19,Tụ Sinh,14,sen,Giữ tạm,,12/22
+Trận Tu,P12,Thiên Cơ,15,thiên cơ,Giữ tạm,,12/22
+Trận Tu,F15,Dẫn Mạch,16,kinh mạch,Giữ tạm,,13/23
+Trận Tu,P14,Huyền Môn,17,môn,Giữ tạm,,14/24
+Trận Tu,P16,Hữu Ích,18,mầm,Đổi hình bổ sung 31,Cần duyệt lại sau thay hình,16/26
+Trận Tu,P18,Mộc Tủy,19,cây,Giữ tạm,,18/28
+Trận Tu,F20,Cửu Cung Phong Tuyệt Trận,20,cửu cung,Giữ tạm,,20/30
+Trận Tu,F21,Phản Chiếu,21,gương,Giữ tạm,,21
+Trận Tu,P22,Cân Bằng,22,cân,Giữ tạm,,22
+Trận Tu,P24,Bế Trận,23,cổng,Giữ tạm,,24
+Trận Tu,P26,Tam Tài,24,tam tài,Giữ tạm,,26
+Trận Tu,F27,Tinh Hà,25,tinh vân,Giữ tạm,,27
+Trận Tu,P28,Ngược Dòng,26,ngược dòng,Giữ tạm,,28
+Trận Tu,F29,Thái Sơ Vạn Linh Trận,27,trận pháp,Giữ tạm,,29
+Trận Tu,P30,Nhãn Tâm,28,nhãn,Giữ tạm,,30
+Triệu Hoán,E,Điểm Tướng,0,triệu gọi,Giữ tạm,,1/11/21
+Triệu Hoán,F01,Triệu Lang,1,sói,Ba hình F01,,1/11/21
+Triệu Hoán,P02,Ngửi Dấu,2,dấu thú,Đổi hình,,2/12/22
+Triệu Hoán,F03,Quy Quần,3,bầy sói,Giữ tạm,,3/13/23
+Triệu Hoán,P04,Song Liệp,4,song kích,Giữ tạm,,4/14/24
+Triệu Hoán,F05,Bảo Linh,5,bảo hộ,Giữ tạm,,5/15/25
+Triệu Hoán,F07,Giáp Công,6,giáp,Đổi hình bổ sung 32,Cần duyệt lại sau thay hình,7/17/27
+Triệu Hoán,P07,Định Chủ,7,chủ,Giữ tạm,,7/17/27
+Triệu Hoán,F08,Kiếm Linh,8,kiếm linh,Đổi hình,,8/18/28
+Triệu Hoán,F06,Thế Vai,9,thay chỗ,Đổi hình bổ sung 33,Cần duyệt lại sau thay hình,9/19/29
+Triệu Hoán,F11,Đỡ Thay,10,khôi lỗi chắn,Đổi hình,,9/19/29
+Triệu Hoán,P09,Hợp Âm,11,hợp âm,Đổi hình bổ sung 34,Cần duyệt lại sau thay hình,9/19/29
+Triệu Hoán,F10,Vạn Thú Linh Khế,12,thú,Giữ tạm,,10/20/30
+Triệu Hoán,F13,Hộ Pháp,13,hộ pháp,Giữ tạm,,11/21
+Triệu Hoán,P12,Dư Kiếm,14,kiếm,Giữ tạm,,12/22
+Triệu Hoán,F15,Chuyển Diện,15,mặt nạ,Giữ tạm,,13/23
+Triệu Hoán,P14,Cơ Quan,16,bánh răng,Giữ tạm,,14/24
+Triệu Hoán,F19,Linh Dẫn,17,linh,Giữ tạm,,15/25
+Triệu Hoán,P16,Tái Hợp,18,tái hợp,Giữ tạm,,16/26
+Triệu Hoán,P18,Dẫn Bầy,19,đàn,Giữ tạm,,18/28
+Triệu Hoán,F20,Thần Kiếm Linh Hợp Nhất,20,hợp kiếm,Giữ tạm,,20/30
+Triệu Hoán,F21,Hồi Trảo,21,móng,Giữ tạm,,21
+Triệu Hoán,P22,Hộ Ấn,22,ấn,Giữ tạm,,22
+Triệu Hoán,P24,Thú Tâm,23,tim,Giữ tạm,,24
+Triệu Hoán,P26,Hồi Linh,24,hồi linh,Giữ tạm,,26
+Triệu Hoán,F27,Hộ Tống,25,hộ tống,Giữ tạm,,27
+Triệu Hoán,P28,Cự Môn,26,cổng,Giữ tạm,,28
+Triệu Hoán,F29,Đại Thiên Cơ Hộ Pháp,27,khôi lỗi,Giữ tạm,,29
+Triệu Hoán,P30,Vạn Linh Đồng Quy,28,quy tụ,Giữ tạm,,30
