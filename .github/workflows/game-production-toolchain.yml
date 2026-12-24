@@ -6,6 +6,8 @@ on:
       - integration/pve-p0-playable-ui-20261103
     paths:
       - 'tools/luna/tmb_skill_router.cjs'
+      - 'tools/game-production/blender-install.sh'
+      - 'tools/game-production/blender-engine-probe.py'
       - '.github/workflows/game-production-toolchain.yml'
 permissions:
   contents: read
@@ -121,3 +123,50 @@ jobs:
           assert(x.candidates.some(c=>c.state==='REVIEW_REQUIRED'&&/^[a-f0-9]{40}$/.test(c.revision)&&/^[a-f0-9]{40}$/.test(c.skill_blob)));
           console.log('LIVE_DISCOVERY_REVIEW_CANDIDATE_PASS');
           NODE
+
+  blender-candidate:
+    # One explicit owner-authorized engine candidate run in this existing workflow.
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[blender-candidate]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+      GAME_TOOLCHAIN_HOME: ${{ runner.temp }}/tmb-blender-candidate
+      TMB_BLENDER_PROOF: ${{ runner.temp }}/tmb-blender-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/game-production/blender-install.sh
+            /tools/game-production/blender-engine-probe.py
+      - name: Install exact official release and run bpy
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libgl1
+          mkdir -p "$TMB_BLENDER_PROOF"
+          bash tools/game-production/blender-install.sh 2>&1 | tee "$TMB_BLENDER_PROOF/install.log"
+          env -u LD_PRELOAD "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec --python-exit-code 1 -P tools/game-production/blender-engine-probe.py 2>&1 | tee "$TMB_BLENDER_PROOF/render.log"
+          test -s "$TMB_BLENDER_PROOF/engine_probe.png"
+          test -s "$TMB_BLENDER_PROOF/engine_probe.blend"
+          cp "$GAME_TOOLCHAIN_HOME/downloads/blender-5.3.1.sha256" "$TMB_BLENDER_PROOF/official.sha256"
+          (cd "$TMB_BLENDER_PROOF" && sha256sum engine_probe.* > proof.sha256)
+      - name: Preserve verified toolchain for private local recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$TMB_BLENDER_PROOF"
+          split -b 95M -d -a 2 "$GAME_TOOLCHAIN_HOME/downloads/blender-5.3.1-linux-x64.tar.xz" blender-5.3.1-linux-x64.tar.xz.part
+          sha256sum blender-5.3.1-linux-x64.tar.xz.part* > chunks.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blender-531-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/tmb-blender-proof
+          retention-days: 7
+          if-no-files-found: warn

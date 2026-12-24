@@ -10,23 +10,7 @@ sudo apt-get install -y -qq python3-venv ffmpeg imagemagick webp pngquant optipn
 "$root/venv/bin/python" -m playwright install --with-deps chromium
 if [[ "$profile" != core ]]; then
   sudo apt-get install -y -qq tiled inkscape xvfb xauth libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libgl1
-  version=5.3.0
-  release=https://download.blender.org/release/Blender5.3
-  archive="blender-$version-linux-x64.tar.xz"
-  dest="$root/blender-$version"
-  mkdir -p "$root/downloads" "$root/bin"
-  curl -fsSL --retry 3 "$release/blender-$version.sha256" -o "$root/downloads/blender-$version.sha256"
-  if ! test -s "$root/downloads/$archive"; then
-    curl -fsSL --retry 3 "$release/$archive" -o "$root/downloads/$archive.part"
-    mv "$root/downloads/$archive.part" "$root/downloads/$archive"
-  fi
-  (cd "$root/downloads" && awk -v name="$archive" '$2 == name || $2 == "*" name {print}' "blender-$version.sha256" | sha256sum --check --strict)
-  if ! test -x "$dest/blender"; then
-    mkdir -p "$dest"
-    tar -xf "$root/downloads/$archive" -C "$dest" --strip-components=1
-  fi
-  ln -sfn "$dest/blender" "$root/bin/blender"
-  "$root/bin/blender" --version | sed -n '1p'
+  bash "$(dirname "$0")/blender-install.sh"
 fi
 if [[ "$profile" == all ]]; then
   mkdir -p "$root/web"

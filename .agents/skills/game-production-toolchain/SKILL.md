@@ -34,3 +34,6 @@ After CI588 visual REWORK, freeze props; reuse PXT08 registry and hashes, region
 
 ## Blender environment learning route — BWF01 (19/12/2026)
 For explicitly Blender map/landscape/terrain or Blender Procedural World Factory tasks, use existing sect_map route with [tmb-blender-world-art](../tmb-blender-world-art/SKILL.md) as specialist. Ordinary 2D map work still routes here. No map replacement by learning alone; no new Factory, runtime or workflow.
+
+## Blender 5.3.1 and cross-Factory skill transfer (2026-12-25)
+For explicitly authorized Blender work, read the shared [Blender skill transfer](../../../tools/game-production/BLENDER_SKILL_TRANSFER.md) and select its bounded discovery ID for the existing specialist. Use the exact versioned executable, actual bpy evidence, derivative copies and existing Beauty/LOCK/Visual Sync gates. 5.3.1 is the candidate target, 4.5.3 remains for exact historical reproduction. Do not auto-install upstream plugins or declare art/engine acceptance from a pin.

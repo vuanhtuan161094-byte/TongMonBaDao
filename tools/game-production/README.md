@@ -36,3 +36,6 @@ Use the actual source archive linked in the existing art direction, not screensh
 - New isolated toolkit v2: Python 3.15.3 (CI), Node 26.15.1 LTS, Pillow 13.0.0, NumPy 2.5.5, OpenCV 5.1.0.95, Playwright 1.66.1, official Blender 5.3.0 with upstream checksum. Installation and compatibility validation are pending actual CI execution; no old cache reuse.
 - Effekseer editor target 1.80.8; installed Godot extension must be validated against 4.8 and Web before replacement. Keep existing accepted assets and renderer versions for exact historical reproduction.
 - Research-only Phaser/PixiJS and historical workflow tool pins remain unchanged until scoped validation; do not treat a new package version as visual acceptance.
+
+## 2026-12-25 — Blender 5.3.1 candidate
+See [Blender skill transfer](BLENDER_SKILL_TRANSFER.md) for the eight pinned source packs and per-Factory routes. Shared art/all installer now targets 5.3.1 via blender-install.sh; set TMB_BLENDER_VERSION to an exact earlier release for reproducibility in an isolated toolchain root. The executable link changes only after official SHA-256, exact version and background bpy pass. One explicitly tagged existing toolchain workflow performs candidate render and archive recovery. Native result remains OPEN until run evidence is inspected; no new runtime, asset conversion or gameplay authorization.
