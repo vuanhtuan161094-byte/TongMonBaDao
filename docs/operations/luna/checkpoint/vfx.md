@@ -186,3 +186,6 @@ Five new painted-pigment derived masters and 11 offline variant clips, 924 new f
 
 ## F03 Targeted Rebuild — five atlas owner rejection
 **REJECTED_ART — owner 2026-12-24 ICT.** Five Fan/Focus/Anchor/Counter/Recall atlas derivatives and dependent targeted variant visuals rejected as production art; preserve historical source/archive only. Do not reuse or warp these or use F19 atlas remapping as the main source-authoring method. Phi Yen Celestial e8f4da7f remains owner LOCK. Owner authorizes P1–P3 independent source-art production only, no actor composition or skill multiplication; exact R9/SSC07 unchanged. No gameplay/Save/HOLD/main change.
+
+## F03 Void Slash — concept-anchored offline source master
+Actual Blender geometry/material and 60 RGBA16 animated source frames; 1280x720/60fps dual-ground review. OFFLINE_SOURCE_CANDIDATE_OWNER_PENDING. [Exact source and verified private archive](../../../../tools/vfx/studio_v2/f03_void_slash_master/README.md). Phi Yen owner LOCK unchanged; no actor, variants, gameplay, Save, HOLD, main or native integration.
