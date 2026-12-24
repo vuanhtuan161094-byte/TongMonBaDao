@@ -189,44 +189,50 @@ def label(im,title,sub):
  d=ImageDraw.Draw(im);d.text((40,24),title,font=font(28),fill=(231,237,241));d.text((40,62),sub,font=font(16),fill=(151,172,190));return im
 def main():
  master=GLB("Player/player.glb"); sword=GLB("Item/Sword19.glb"); sw=parts(sword)
- sets={}
- for i in (47,52,54):
-  ps=[]
-  for p in ("Helm","Armor","Pant","Glove","Boot"):
-   g=GLB(f"Player/{p}Male{i}.glb");ps+=parts(g,master)
-  sets[i]=ps
-  META["sets"][str(i)]={"body_triangles":sum(len(a[3]) for a in ps),"weapon_triangles":sum(len(a[3]) for a in sw),"components":5}
- # Uniform fixed camera and scale across sets, no per-pose rescale.
- dur=master.action(4)[0]; M=master.pose(4,dur*.25)
- vs=np.concatenate([v for ps in sets.values() for v,*_ in evalparts(ps,M)])
- print("Source rest animated bounds",vs.min(0),vs.max(0),flush=True)
- scale=450/max(vs[:,2].max()-vs[:,2].min(),1e-6)
- # Ground offset shared, based on idle source bounds.
- center=(640,610+float(vs[:,2].min())*scale)
- sheet=Image.new("RGB",(1536,720),(17,23,31))
- for j,(i,ps) in enumerate(sets.items()):
-  full=label(scene(master,ps,sword,sw,4,dur*.25,30,scale,center),f"MU / Set {i:02d}","Original GLB textures | native action 04")
-  full.save(OUT/f"MU_set_{i:02d}.png")
-  crop=scene(master,ps,sword,sw,4,dur*.25,30,scale,(256,center[1]),(512,720))
-  label(crop,f"SET {i:02d}",f"{META['sets'][str(i)]['body_triangles']:,} body triangles")
-  sheet.paste(crop,(j*512,0))
- sheet.save(OUT/"MU_comparison.png")
- # Set 52 selected from actual three-set stills; native long Sword19.
- for i in (52,):
-  proc=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),"-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-an","-c:v","libx264","-preset","fast","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",str(OUT/f"MU_set_{i:02d}_native.mp4")],stdin=subprocess.PIPE)
-  try:
-   for action,name in [(4,"Sword idle"),(17,"Sword walk"),(26,"Sword run"),(39,"Sword attack 1"),(40,"Sword attack 2")]:
-    duration=master.action(action)[0]
-    META["clips"][str(action)]={"name":name,"source_duration_s":duration,"fps":30}
-    assert duration>0 and duration<20
-    repeat=2 if action in (4,17,26) else 1
-    for k in range(max(1,math.ceil(duration*30))*repeat):
-     t=(k/30)%duration
-     im=scene(master,sets[i],sword,sw,action,t,30,scale,center)
-     label(im,f"MU / Set {i:02d} | {name}",f"Native action {action:02d}   {t:.2f} s   30 fps | no retarget")
-     proc.stdin.write(np.asarray(im).tobytes())
-  finally:proc.stdin.close()
-  assert proc.wait()==0
-  subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-v","error","-i",str(OUT/f"MU_set_{i:02d}_native.mp4"),"-f","null","-"],check=True)
+ ps=[]
+ for p in ("Helm","Armor","Pant","Glove","Boot"):
+  ps+=parts(GLB(f"Player/{p}Male52.glb"),master)
+ META["sets"]["52"]={"body_triangles":sum(len(a[3]) for a in ps),"weapon_triangles":sum(len(a[3]) for a in sw),"components":5}
+ # Baseline client rates (zero attack-speed stat, no debuff).
+ # OpenMU modelObject.speedRatioFor = PlaySpeed * 25 * bakedKeyDt.
+ CLIPS=[(4,"Sword idle",.26,2),(17,"Sword walk",.33,2),(26,"Sword run",.34,2),(39,"Sword attack 1",.25,1),(40,"Sword attack 2",.25,1)]
+ theta=math.radians(30);el=math.radians(12)
+ cam=np.array([math.sin(theta)*math.cos(el),-math.cos(theta)*math.cos(el),math.sin(el)])
+ right=np.array([math.cos(theta),math.sin(theta),0]);up=np.cross(right,cam)
+ if up[2]<0:up=-up
+ samples=[]
+ for act,name,speed,rep in CLIPS:
+  dur,chs=master.action(act)
+  dt=min(float(t[1]-t[0]) for _,_,t,_,_ in chs if len(t)>1)
+  ratio=speed*25*dt
+  META["clips"][str(act)]={"name":name,"source_duration_s":dur,"baked_key_dt":dt,"client_play_speed":speed,"speed_ratio":ratio,"playback_seconds":dur/ratio,"fps":30,"repeat":rep}
+  for t in np.linspace(0,dur,25):
+   M=master.pose(act,float(t))
+   P=evalparts(ps,M)
+   SM=np.einsum("ij,njk->nik",M[master.names["bone_33_knife_gdf"]],sword.pose())
+   P+=evalparts(sw,SM)
+   vs=np.concatenate([x[0] for x in P])
+   samples.append(np.column_stack((vs@right,vs@up)))
+ b=np.concatenate(samples);lo=b.min(0);hi=b.max(0)
+ scale=min(1080/(hi[0]-lo[0]),560/(hi[1]-lo[1]))
+ center=(640-(lo[0]+hi[0])*.5*scale,388+(lo[1]+hi[1])*.5*scale)
+ META["camera"]={"scale":scale,"origin":list(center),"fit_all_native_poses":True}
+ print("Fixed camera fit",lo,hi,scale,center,flush=True)
+ path=OUT/"MU_set_52_native_game_speed.mp4"
+ exe=imageio_ffmpeg.get_ffmpeg_exe()
+ proc=subprocess.Popen([exe,"-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-an","-c:v","libx264","-preset","fast","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",str(path)],stdin=subprocess.PIPE)
+ try:
+  for act,name,speed,rep in CLIPS:
+   info=META["clips"][str(act)];dur=info["source_duration_s"];ratio=info["speed_ratio"]
+   frames=math.ceil(dur/ratio*30*rep)
+   print(name,frames,flush=True)
+   for k in range(frames):
+    t=(k*ratio/30)%dur
+    im=scene(master,ps,sword,sw,act,t,30,scale,center)
+    label(im,f"MU / Set 52 | {name}",f"Native action {act:02d}  |  original base playback rate  |  30 fps")
+    proc.stdin.write(np.asarray(im).tobytes())
+ finally:proc.stdin.close()
+ assert proc.wait()==0
+ subprocess.run([exe,"-v","error","-i",str(path),"-f","null","-"],check=True)
  (OUT/"source_receipt.json").write_text(json.dumps(META,indent=2))
 if __name__=="__main__":main()
