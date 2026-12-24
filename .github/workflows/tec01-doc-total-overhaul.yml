@@ -1,0 +1,127 @@
+name: TEC01 Độc Tu targeted creative overhaul
+on:
+  push:
+    branches: [qa/doc-total-overhaul-20261224]
+    paths: [.github/workflows/tec01-doc-total-overhaul.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          rel='docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html'
+          src=Path(rel).resolve()
+          blob='8edd6968e2804833278ab3008b3eef449d20f04c'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          baseline=out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','0e84910fb6e98fde3dfd6c49224f72c016149cf8:'+rel]))
+          checks=[];errors=[];cases=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed: print('FAIL',name,details,flush=True)
+          def ledger(a):
+              return all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 and min(r['remaining'],r['paid'],r['discard'],r['neutralized'])>=-1e-6 for r in a['roots'])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              old=context.new_page()
+              old.on('pageerror',lambda e:errors.append('baseline '+str(e)))
+              old.goto(baseline.as_uri());old.wait_for_function('!!window.TEC01')
+              changed=['P-R03','P-R06','P-R08']
+              ids=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02','P-R01','P-R05','P-R10','P-R06','P-R07','P-R03','P-R04','P-R08','P-R09','P-R11','P-R12','P-R13']
+              for family in ids:
+                  check('UI selects '+family,page.evaluate('(f)=>{TEC01.selectFamily(f);return TEC01.run(.5).family}',family)==family)
+              for family in ids:
+                  if family in changed:continue
+                  o=dict(family=family,age=2,level=75,scene='boss',source={'P-R02':'natureStable','P-R01':'tempoDivine','P-R05':'needleDuelLate','P-R10':'bodyDivine','P-R07':'refineCrystal'}.get(family,'natural'))
+                  js='o=>JSON.stringify(createModel(o).run(6))'
+                  check('unchanged sampled snapshot '+family,page.evaluate(js,o)==old.evaluate(js,o))
+              check('Canvas size',page.locator('#tecCanvas').evaluate('c=>[c.width,c.height]')==[1280,720])
+              def model(family,source,variant,team=False,age=2,level=75,which=page):
+                  return which.evaluate('o=>createModel(o).run(8)',dict(family=family,age=age,level=level,source=source,variant=variant,scene='boss',bossHp=100000 if team else 10000,team=team))
+              lanes={'P-R03':['natural','batchNeutral','batchImmune','batchResistPhase'],'P-R06':['cultBond','cultBondFar','cultKing','cultNeutral'],'P-R08':['natural','batchFire','batchSolo','batchNeutral']}
+              for family,sources in lanes.items():
+                  for source in sources:
+                      for variant in ['off','inherit','auto']:
+                          for team in [False,True]:
+                              a=model(family,source,variant,team);b=model(family,source,variant,team,which=old)
+                              st=a['stats']; path=[x for x in a['log'] if x['kind']=='P · Hiến một kỳ khai độc lộ'];flow=[x for x in a['log'] if x['kind']=='P · Độc lộ dẫn lưu'];bond=[x for x in a['log'] if x['kind']=='P-R06 · Bản Mệnh Đồng Sinh']
+                              roots={r['id']:r for r in a['roots']}
+                              check(f'{family}/{source}/{variant}/{team} ledger',ledger(a) and len(roots)==st['cast'] and all(roots[x['root']]['owner']==x['owner'] for x in path+flow+bond))
+                              cases.append(dict(family=family,source=source,variant=variant,team=team,boss=round(a['enemies'][0]['maxHp']-a['enemies'][0]['hp'],6),oldBoss=round(b['enemies'][0]['maxHp']-b['enemies'][0]['hp'],6),damage=st['damage'],oldDamage=b['stats']['damage'],hp=a['actors'][0]['hp'],hps=[x['hp'] for x in a['actors']],path=len(path),flow=len(flow),bond=st.get('cultBondHP',0),cost=st.get('batchCost',0),owners=sorted({x['owner'] for x in path+bond}),**{'cast':st['cast']}))
+                              if family=='P-R03':
+                                  check('finite path '+source+variant+str(team),all(sum(q['root']==p['root'] for q in flow)<=3 for p in path) and len({p['root'] for p in path})==len(path))
+                              if family=='P-R06' and source.startswith('cultBond'):
+                                  hits=[x for x in a['log'] if x['kind']=='Boss · trực thương chủ (fixture)']
+                                  check('bond HP conservation '+source+variant+str(team),all(x['ownerLoss']+x['kingLoss']==x['incoming'] for x in hits) and len({q['root'] for q in bond})==len(bond))
+              def c(f,s,v='auto',team=False):
+                  return next(x for x in cases if x['family']==f and x['source']==s and x['variant']==v and x['team']==team)
+              check('R03 path replaces repeated etching',c('P-R03','natural')['path']==6 and c('P-R03','natural')['flow']==18 and abs(c('P-R03','natural')['boss']-430.8)<1e-6 and c('P-R03','natural')['boss']>c('P-R03','natural','inherit')['boss'])
+              check('R03 six private pathways',c('P-R03','natural',team=True)['owners']==[1,2,3,4,5,6])
+              check('R03 phase invalidation',c('P-R03','batchResistPhase')['path']>0 and c('P-R03','batchResistPhase')['flow']==0)
+              for source in ['batchNeutral','batchImmune']:
+                  check('R03 no free path '+source,c('P-R03',source)['path']==0 and c('P-R03',source)['cost']==0 and c('P-R03',source)['boss']==c('P-R03',source,'off')['boss'])
+              for age in [0,1]:
+                  a=model('P-R03','natural','auto',age=age);b=model('P-R03','natural','auto',age=age,which=old)
+                  check('R03 lower parity '+str(age),a['stats']['damage']==b['stats']['damage'] and a['stats']['batchCost']==b['stats']['batchCost'])
+              check('R06 normal direct pressure',c('P-R06','cultBond')['hp']==75 and c('P-R06','cultBond','inherit')['hp']==45 and c('P-R06','cultBond')['bond']==30 and c('P-R06','cultBond')['damage']==c('P-R06','cultBond','inherit')['damage'])
+              check('R06 six source-private HP transfers',c('P-R06','cultBond',team=True)['owners']==[1,2,3,4,5,6] and c('P-R06','cultBond',team=True)['bond']==180 and c('P-R06','cultBond',team=True)['hps']==[75]*6)
+              check('R06 broken connection',c('P-R06','cultBondFar')['hp']==45 and c('P-R06','cultBondFar')['bond']==0)
+              for source in ['cultKing','cultNeutral']:
+                  check('R06 existing lifecycle '+source,c('P-R06',source)['damage']==c('P-R06',source)['oldDamage'] and c('P-R06',source)['bond']==0)
+              check('R08 actual adverse geometry corrected',c('P-R08','batchFire')['boss']==112.5 and c('P-R08','batchFire')['oldBoss']==86.2 and abs(c('P-R08','batchFire')['damage']-172.1)<1e-6)
+              check('R08 team geometry improvement',c('P-R08','batchFire',team=True)['boss']>c('P-R08','batchFire',team=True)['oldBoss'] and c('P-R08','batchFire',team=True)['damage']>c('P-R08','batchFire',team=True)['oldDamage'])
+              for source in ['natural','batchSolo','batchNeutral']:
+                  check('R08 stationary previous benefit preserved '+source,c('P-R08',source)['boss']==c('P-R08',source)['oldBoss'])
+              def cfg(family,source,team=False,age=2):
+                  page.evaluate("""o=>{TEC01.selectFamily(o.family);let e=id=>document.getElementById(id);e('tecAge').value=o.age;e('tecMastery').value=75;e('indSource').value=o.source;e('tecScene').value='boss';TEC01.reset();if(o.team)e('indTeamMode').click()}""",dict(family=family,source=source,team=team,age=age))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for family,source,marker,name in [('P-R03','natural','Hiến một kỳ khai độc lộ','01-R03-path'),('P-R06','cultBond','Bản Mệnh Đồng Sinh','02-R06-bond'),('P-R08','batchFire','F09 · Hỏa Mạch','03-R08-geometry')]:
+                  for team in [False,True]:
+                      cfg(family,source,team)
+                      found=False
+                      for i in range(100):
+                          a=page.evaluate('TEC01.run(.05)')
+                          if any(marker in q['kind'] for q in a['log']):
+                              found=True;break
+                      check('actual UI event '+family+str(team),found,{'t':a['t'],'family':a['family']})
+                      snap(name+('-team' if team else ''))
+                      if family=='P-R08' and not team:page.screenshot(path=str(out/'full-ui.png'))
+              check('no page errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-doc-total-overhaul-evidence
+          path: evidence/
+          if-no-files-found: error
