@@ -192,3 +192,6 @@ Actual Blender geometry/material and 60 RGBA16 animated source frames; 1280x720/
 
 ## F03 Void Slash Premium Finish — offline owner review
 Parent `6cc29794` preserved; exact original topology/shape keys retained. Actual Blender 60 RGBA16 frames, UV traveling light and membrane grade; independent scene-color displacement, residue, contact module. 180 decoded review frames at 1280x720/60fps. OFFLINE_PREMIUM_FINISH_OWNER_REVIEW_PENDING. [Source receipt](../../../../tools/vfx/studio_v2/f03_void_slash_finish/README.md); private archive [Drive](https://drive.google.com/file/d/1y4MYCET-9RPY-oNGmd5G1Ritz_yXx_pB/view?usp=drivesdk), 63,285,108 bytes SHA256 `0d648076d18e552a7634cab3ae63478162508984bd0342172d3225887296744c` verified. No actor, gameplay, Save, HOLD, Studio, Handbook or main changes. Distortion offline only; no native runtime approval.
+
+## F03 Void Slash — 3D master candidate
+Parent 982b8e04 preserved; Blender spatial mesh/volume and 60 real 3D draft renders, 3 native 1280x720 angle stills. OFFLINE_3D_OWNER_REVIEW_PENDING. [Source receipt](../../../../tools/vfx/studio_v2/f03_void_slash_3d/README.md). Private verified source archive 1LcKV9WjgW-8O4t1xDEQb-Nzsy6mOJKJe. Animation source 640x360, review upscaled to 720p/60fps. No native refraction/impact/gameplay/Save/HOLD/main change.

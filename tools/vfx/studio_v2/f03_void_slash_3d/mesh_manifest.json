@@ -1,0 +1,232 @@
+[
+  {
+    "name": "3D | condensed qi spine",
+    "vertices": 3220,
+    "faces": 3202,
+    "bounds_xyz": [
+      6.398,
+      6.032,
+      2.001
+    ]
+  },
+  {
+    "name": "3D | genuine emissive volume",
+    "vertices": 3220,
+    "faces": 3202,
+    "bounds_xyz": [
+      6.554,
+      6.035,
+      2.304
+    ]
+  },
+  {
+    "name": "3D | rear torn membrane",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      4.835,
+      6.42,
+      1.488
+    ]
+  },
+  {
+    "name": "body",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      6.641,
+      5.98,
+      2.196
+    ]
+  },
+  {
+    "name": "core",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      6.374,
+      6.03,
+      1.872
+    ]
+  },
+  {
+    "name": "Detached rift shard 00",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.194,
+      0.165,
+      0.177
+    ]
+  },
+  {
+    "name": "Detached rift shard 01",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.146,
+      0.113,
+      0.134
+    ]
+  },
+  {
+    "name": "Detached rift shard 02",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.09,
+      0.282,
+      0.079
+    ]
+  },
+  {
+    "name": "Detached rift shard 03",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.429,
+      0.388,
+      0.147
+    ]
+  },
+  {
+    "name": "Detached rift shard 04",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.219,
+      0.21,
+      0.138
+    ]
+  },
+  {
+    "name": "Detached rift shard 05",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.231,
+      0.105,
+      0.117
+    ]
+  },
+  {
+    "name": "Detached rift shard 06",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.199,
+      0.079,
+      0.058
+    ]
+  },
+  {
+    "name": "Detached rift shard 07",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.253,
+      0.199,
+      0.182
+    ]
+  },
+  {
+    "name": "Detached rift shard 08",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.24,
+      0.217,
+      0.223
+    ]
+  },
+  {
+    "name": "Detached rift shard 09",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.347,
+      0.244,
+      0.298
+    ]
+  },
+  {
+    "name": "Detached rift shard 10",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.401,
+      0.149,
+      0.058
+    ]
+  },
+  {
+    "name": "Detached rift shard 11",
+    "vertices": 3,
+    "faces": 1,
+    "bounds_xyz": [
+      0.369,
+      0.12,
+      0.116
+    ]
+  },
+  {
+    "name": "inner_seam",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      3.88,
+      2.45,
+      2.045
+    ]
+  },
+  {
+    "name": "inner_split",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      4.72,
+      1.601,
+      1.783
+    ]
+  },
+  {
+    "name": "inner_tear",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      5.954,
+      5.209,
+      1.855
+    ]
+  },
+  {
+    "name": "lower_split",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      3.92,
+      0.844,
+      1.911
+    ]
+  },
+  {
+    "name": "outer_seam",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      4.884,
+      4.94,
+      2.07
+    ]
+  },
+  {
+    "name": "outer_tear",
+    "vertices": 4025,
+    "faces": 3840,
+    "bounds_xyz": [
+      4.917,
+      6.42,
+      1.9
+    ]
+  }
+]
