@@ -1,0 +1,135 @@
+name: TSA01 total sect architecture production
+on:
+  push:
+    paths:
+      - '.github/workflows/total-sect-architecture.yml'
+      - 'tools/art/original_world_factory/total_sect_architecture.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  production:
+    if: contains(github.event.head_commit.message, '[tsa01-production]')
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - group: A
+            b1: gate
+            b2: main_hall
+            b3: cultivation
+            b4: ren_than_duong
+          - group: B
+            b1: forge
+            b2: spirit_field
+            b3: linh_forest
+            b4: mine
+          - group: C
+            b1: warehouse
+            b2: residence
+            b3: medicine
+            b4: guidance
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore exact locked R11 master
+        uses: actions/download-artifact@v4
+        with:
+          name: R11-game-scale-editable-4b3880e8fb2b93439bed4f5f5cc14644360a4b97
+          run-id: 51507277054
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/r11
+      - name: Restore actual source capture
+        uses: actions/download-artifact@v4
+        with:
+          name: R11-game-scale-beauty-4b3880e8fb2b93439bed4f5f5cc14644360a4b97
+          run-id: 51507277054
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/r11-beauty
+      - name: Restore all 26 immutable source libraries and index
+        uses: actions/download-artifact@v4
+        with:
+          pattern: source-library-*
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-library
+          merge-multiple: false
+      - name: Install pinned Blender and Pillow
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="$RUNNER_TEMP/tsa-blender"
+          RELEASE=https://download.blender.org/release/Blender5.0
+          ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+          mkdir -p "$DIR"
+          curl --fail --silent --show-error --location --retry 3 "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
+          curl --fail --silent --show-error --location --retry 3 "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
+          (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+          tar -xf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
+          PYVER=$("$DIR/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
+          test -n "$PYVER"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsa-deps" 'Pillow==11.3.0'
+      - name: Assemble four functional compounds and render game-scale
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/tsa-output"
+          mkdir -p "$OUT"
+          SCRIPT=tools/art/original_world_factory/total_sect_architecture.py
+          python3 -m py_compile "$SCRIPT"
+          "$RUNNER_TEMP/tsa-blender/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/r11/DAN_VIEN_R10_MASTER.blend" "$RUNNER_TEMP/r11-beauty" "$RUNNER_TEMP/source-library" "$OUT" "$RUNNER_TEMP/tsa-deps" "${{ matrix.group }}" 2>&1 | tee "$OUT/blender.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSA01-beauty-${{ matrix.group }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/**/*.png
+            ${{ runner.temp }}/tsa-output/**/receipt.json
+            ${{ runner.temp }}/tsa-output/batch_receipt.json
+            ${{ runner.temp }}/tsa-output/blender.log
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSA01-editable-${{ matrix.b1 }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/${{ matrix.b1 }}/*.blend
+            ${{ runner.temp }}/tsa-output/${{ matrix.b1 }}/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/${{ matrix.b1 }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSA01-editable-${{ matrix.b2 }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/${{ matrix.b2 }}/*.blend
+            ${{ runner.temp }}/tsa-output/${{ matrix.b2 }}/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/${{ matrix.b2 }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSA01-editable-${{ matrix.b3 }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/${{ matrix.b3 }}/*.blend
+            ${{ runner.temp }}/tsa-output/${{ matrix.b3 }}/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/${{ matrix.b3 }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSA01-editable-${{ matrix.b4 }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/${{ matrix.b4 }}/*.blend
+            ${{ runner.temp }}/tsa-output/${{ matrix.b4 }}/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/${{ matrix.b4 }}/receipt.json
+          if-no-files-found: warn
+          retention-days: 30
