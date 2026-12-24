@@ -4214,6 +4214,8 @@ func _draw_pve_nameplates() -> void:
                 var art_id: int = PveASCharFrameRendererV1.BRIDGE.actor_id(str(identity.get("aschar_school","")),str(identity.get("aschar_sex","male")))
                 if art_id in [48,49]:
                     offset = 76.0
+        if ally and has_meta(&"r16_bar") and id == OS.get_environment("TMB_R16_ACTOR"):
+            offset = float(get_meta(&"r16_bar"))
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
         var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,17.0+height if show_name else height+4.0))

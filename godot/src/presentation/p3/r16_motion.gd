@@ -29,5 +29,11 @@ static func paint(canvas: CanvasItem, id: String, action: String, foot: Vector2,
     var dest := Rect2(foot-Vector2(cell.x*0.5,cell.y-32)*px,cell*px)
     if facing.x > 0: dest.size.x *= -1
     canvas.draw_texture_rect_region(page,dest,Rect2(Vector2(i%12,floori(i/12.0))*cell,cell))
+    # Keep bars clear of saddle, airborne head and seated figure.
+    var height := 73.0
+    if n==13: height += 24.0*smoothstep(0.,22.,minf(i,count-1-i))
+    if n==14: height += 39.0*smoothstep(0.,26.,minf(i,count-1-i))
+    if n==12: height -= 24.0*smoothstep(0.,36.,minf(i,count-1-i))
+    canvas.set_meta(&"r16_bar",height*scale)
     drawn[n] = i
     return true
