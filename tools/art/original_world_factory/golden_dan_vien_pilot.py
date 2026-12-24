@@ -1,0 +1,256 @@
+"""MAP01 Golden Architecture Pilot: Dan Vien. Offline only; immutable locked source libraries."""
+import bpy, json, hashlib, math, re, sys
+from pathlib import Path
+from mathutils import Vector, Matrix
+root,out=map(Path,sys.argv[sys.argv.index('--')+1:])
+out.mkdir(parents=True,exist_ok=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene=bpy.context.scene
+scene.name='DAN_VIEN_R05_PILOT'
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+index=next(root.rglob('archive-index.json'))
+idx=json.loads(index.read_text())
+assert idx['asset_collections']==2058
+catalog=[]
+files={}
+for p in sorted(root.rglob('*.blend')):
+    assert p.name not in files,p.name
+    files[p.name]=p
+manifests={}
+for p in index.parent.glob('*.json'):
+    r=json.loads(p.read_text())
+    if not isinstance(r,dict) or 'source_id' not in r or 'assets' not in r:continue
+    sid=r['source_id']; manifests[sid]=r
+    for a in r['assets']:catalog.append(dict(a,source_id=sid))
+assert len(manifests)==26 and len(catalog)==2058
+verified=set();loaded={};placements=[];holds=[];supplements=[];roles={}
+def norm(s):return re.sub(r'[^a-z0-9]+',' ',s.lower()).strip()
+def select(sid, names, role, required=True):
+    # Exact suffix match only; no generic substitution if named asset absent.
+    for name in names:
+        for a in catalog:
+            if a['source_id']==sid and norm(a['collection'].split('__',1)[-1])==norm(name):
+                roles[role]=a['collection'];return a
+    if required:holds.append({'role':role,'reason':'named source collection missing','source':sid,'names':names})
+    return None
+def choose(role, choices, required=True):
+    for sid,names in choices:
+        a=select(sid,names,role,False)
+        if a:return a
+    if required:holds.append({'role':role,'reason':'none of exact source alternatives found','choices':choices})
+    return None
+def load(a):
+    name=a['collection'];sid=a['source_id']
+    if name in loaded:return loaded[name]
+    p=files[sid+'.blend']
+    if sid not in verified:
+        assert sha(p)==manifests[sid]['library_sha256'],sid
+        verified.add(sid)
+    with bpy.data.libraries.load(str(p),link=False) as (src,dst):
+        assert name in src.collections,(sid,name)
+        dst.collections=[name]
+    c=dst.collections[0]
+    assert c and any(o.type=='MESH' for o in c.all_objects),name
+    c.use_fake_user=True
+    # Locked library already contains base-centered geometry. Never modify its mesh/materials.
+    loaded[name]=c
+    return c
+def inst(role,a,x,y,z,w,h=None,rot=0,planar=False,max_height=None):
+    if a is None:return None
+    c=load(a)
+    dim=Vector(a['size'])
+    assert min(dim.x,dim.y)>1e-5 and max(dim)<10000,a['collection']
+    h=w if h is None else h
+    t=math.radians(rot);co=abs(math.cos(t));si=abs(math.sin(t))
+    dx=co*dim.x+si*dim.y;dy=si*dim.x+co*dim.y
+    f=min(w/dx,h/dy)
+    if max_height is not None and dim.z>0:f=min(f,max_height/dim.z)
+    o=bpy.data.objects.new(role,None);scene.collection.objects.link(o)
+    o.instance_type='COLLECTION';o.instance_collection=c
+    o.location=(x,y,z);o.rotation_euler.z=t
+    if planar and rot==0:
+        # Only source paving/ground is allowed independent XY fit.
+        o.scale=(w/dim.x,h/dim.y,min(w/dim.x,h/dim.y,1.0))
+    else:o.scale=(f,f,f)
+    placements.append({'role':role,'collection':a['collection'],'source_id':a['source_id'],'library_sha256':manifests[a['source_id']]['library_sha256'],'position':[x,y,z],'scale':list(o.scale),'rotation_degrees':rot,'source_size':list(dim),'source_pivot':a['source_pivot']})
+    return o
+EM=lambda n:'EM_GLB_EM%02d'%n
+AM=lambda n:'AM_EDITABLE_AM%02d'%n
+GV=lambda n:'GV_EDITABLE_GV%02d'%n
+J='JX3D_SECT_GOLDEN_R12'
+G=['GOLDEN_A_GOLDEN_A','GOLDEN_B_GOLDEN_B','GOLDEN_C_GOLDEN_C']
+def em(n,role,names=['SOURCE_ASSEMBLY'],required=True):return select(EM(n),names,role,required)
+def j(role,names,required=True):return choose(role,[(J,names)]+[(g,names) for g in G],required)
+# Architecture: preserve named original assemblies; prefer specific workshop collection.
+hall=choose('main_alchemy_hall',[(J,['AG05_JX_WORKSHOP']),(AM(1),['SOURCE_ASSEMBLY'])])
+store=choose('medicine_store',[(J,['AG05_JX_STOREHOUSE']),(EM(6),['Storehouse','SOURCE_ASSEMBLY'])])
+cottage=choose('service_annex',[(J,['AG05_JX_DWELLING']),(EM(8),['Cottage','SOURCE_ASSEMBLY'])])
+gate=choose('entry_architecture',[(J,['AG05_JX_GATE','AG05_GATE_PXT06']),(EM(7),['Minh Duc Thu Vien · entrance'])])
+cloister=em(7,'covered_walk',['Minh Duc Thu Vien · cloister'],False)
+herb=j('medicinal_herb_bed',['AG05_JX_HERB_PLOT'])
+paving=em(1,'stone_paving',['Flagstones','SOURCE_ASSEMBLY'])
+earth=em(2,'earth_base',['Source dry ground — static color bake','SOURCE_ASSEMBLY'])
+well=em(9,'well')
+garden=em(4,'planting',['Garden','SOURCE_ASSEMBLY'])
+bloom=em(3,'blossom',['Blossom'])
+maple=em(3,'maple',['Maple'])
+bamboo=j('bamboo',['AG03_BAMBOO_FULL','AG03_BAMBOO_LEAN','AG03_BAMBOO_YOUNG'],False)
+lantern=j('lantern',['AG05_LANTERN'],False)
+bench=choose('workbench',[(J,['workbench','AG05_JX_WORKBENCH']),(EM(10),['workbench','Cartwright · workbench'])],False)
+# Find a full, named working prop without treating a piece of roof as equipment.
+def find_prop(role, include, reject=()):
+    ranked=[]
+    for a in catalog:
+        s=norm(a['collection'].split('__',1)[-1])
+        if not any(re.search(p,s) for p in include) or any(re.search(p,s) for p in reject):continue
+        if max(a['size'])>20 or min(a['size'][:2])<.02:continue
+        ranked.append((0 if a['kind']=='SOURCE_NAMED_COLLECTION' else 1, len(s),a['collection'],a))
+    if ranked:
+        a=min(ranked,key=lambda r:r[:3])[3];roles[role]=a['collection'];return a
+    return None
+jar=find_prop('storage_vessel',[r'\bjar\b',r'\bpottery\b',r'\bceramic\b'],[r'roof|flower|lid|base|ground|fragment'])
+cart=find_prop('handcart',[r'\bcart\b',r'\bhandcart\b'],[r'wheel|axle|shaft|barn|workshop|roof|handle'])
+if not bench:bench=find_prop('workbench',[r'\bworkbench\b',r'\bwork table\b'],[r'leg|top|plank|roof'])
+wall=find_prop('courtyard_wall',[r'\bboundary wall\b',r'\bcourtyard wall\b',r'\bwall segment\b',r'\bgarden wall\b'],[r'roof|corner|trim|foundation|window|interior'])
+if not wall:
+    wall=choose('courtyard_boundary',[(EM(7),['Minh Duc Thu Vien · cloister'])],False)
+rack=find_prop('drying_rack',[r'\bdrying rack\b',r'\bherb rack\b',r'\bherb drying\b'],[r'leg|board|roof|support|pole'])
+cabinet=find_prop('medicine_cabinet',[r'\bmedicine cabinet\b',r'\bherb cabinet\b',r'\bapothecary\b'],[r'door|drawer|handle|roof'])
+furnace=find_prop('alchemy_furnace',[r'\balchemy furnace\b',r'\bpill furnace\b',r'\bdan furnace\b',r'\balchemy cauldron\b',r'\bmedicine furnace\b',r'\bdan lu\b'],[r'lid|leg|handle|base|roof|support'])
+# 37x33 planning-unit courtyard, local origin center, entrance south.
+inst('courtyard_ground',earth,0,0,-.13,37,33,planar=True)
+# Use continuous source stone paving; retain plants/production soil as distinct plots.
+inst('axis_south',paving,0,-11,0,9,10,planar=True)
+inst('main_court',paving,0,-1.2,0,11,12,planar=True)
+inst('hall_forecourt',paving,0,7,0,15,5,planar=True)
+inst('herb_walk',paving,-12,-1,0,2.6,19,planar=True)
+inst('service_walk',paving,12,-1,0,3.0,19,planar=True)
+inst('south_cross_walk',paving,0,-9.0,.015,28,2.4,planar=True)
+inst('north_cross_walk',paving,0,9.0,.015,28,2.4,planar=True)
+inst('main_hall',hall,0,11,.10,15,8.8,max_height=9.5)
+inst('medicine_store',store,12.1,10,.08,8,8,max_height=6)
+inst('small_annex',cottage,-12.3,10,.08,8,7,max_height=5.5)
+inst('entry',gate,0,-14.7,.08,8,3.5,max_height=5.5)
+# Herb plots have own soil and source geometry, no scale distortion.
+for n,(x,y) in enumerate([(-13.5,-5.0),(-8.3,-5.0),(-13.5,1.3),(-8.3,1.3)],1):
+    inst('herb_bed_%02d'%n,herb,x,y,.05,4.7,5.0)
+inst('water_well',well,-14.0,-10.7,.05,2.7,2.7,max_height=3)
+# Connected working wing, shared paving under equipment.
+inst('service_court',paving,11.0,0,.02,8.2,12,planar=True)
+inst('sorting_workbench',bench,10.2,2.0,.10,3.0,2.0,max_height=2)
+inst('preparation_workbench',bench,10.2,-2.7,.10,3.0,2.0,max_height=2)
+inst('drying_rack',rack,15.4,2.0,.10,2.8,3.2,max_height=3)
+inst('medicine_cabinet',cabinet,13.2,5.2,.10,3.1,1.6,max_height=2.8)
+for n,(x,y) in enumerate([(15.0,-3),(14.8,-4.5),(8.0,5.2),(8.5,6.6)],1):
+    inst('storage_vessel_%d'%n,jar,x,y,.10,1.1,1.1,max_height=1.3)
+inst('delivery_cart',cart,13.1,-10.8,.05,3.5,2.4,max_height=2.2)
+# Building framing and courtyard edge, not a repetitive full closed perimeter.
+for side in [-1,1]:
+    inst('outer_boundary_%s'%side,wall,side*17,1,.08,1.8,17,90,max_height=3.2)
+    inst('north_boundary_%s'%side,wall,side*11,15.2,.08,9,1.8,0,max_height=3.2)
+    inst('walkway_%s'%side,cloister,side*8.5,6.8,.08,5.8,2.8,max_height=3.8)
+    inst('entry_plant_%s'%side,garden,side*7.5,-13.0,.03,5.3,3.5,max_height=1.5)
+    inst('blossom_%s'%side,bloom,side*14.5,13.5,.03,4.2,4.2,max_height=5.5)
+    for n,y in enumerate([-11,-6,5]):
+        inst('lantern_%s_%s'%(side,n),lantern,side*4.7,y,.08,.75,.75,max_height=1.9)
+for i,(x,y) in enumerate([(-16,-12),(-16,6),(16,-7),(16,7)]):
+    inst('bamboo_%d'%i,bamboo,x,y,.03,2.7,3.0,max_height=4.6)
+inst('maple_accent',maple,-15,6.5,.04,4.5,4.5,max_height=5)
+# A furnace is identity-critical. Search all 26 original manifest inventories
+# including held objects first; only supplement if there is no identifiable source.
+terms=re.compile(r'alchemy.{0,12}(furnace|cauldron)|pill.{0,8}furnace|dan[ _-]?lu|炼丹炉|炼丹|丹炉',re.I)
+possible=[]
+for sid,m in manifests.items():
+    for r in m.get('source_inventory',[])+m.get('holds',[])+m.get('source_collections',[]):
+        label=' '.join(str(r.get(k,'')) for k in ('name','object','group','collection'))
+        if terms.search(label):possible.append({'source_id':sid,'name':label.strip()})
+if furnace:
+    inst('hero_furnace',furnace,0,-1,.09,3.5,3.5,max_height=3.8)
+elif possible:
+    holds.append({'role':'hero_furnace','reason':'possible original source in inventory; do not recreate until identified','matches':possible})
+else:
+    # One proposed new missing functional component, sculpted as traditional
+    # bronze tripod vessel with lathed profile, lid, ring handles and banding.
+    # It is a separate candidate, never part of the locked source libraries.
+    c=bpy.data.collections.new('SUPPLEMENT_ALCHEMY_FURNACE_CANDIDATE')
+    scene.collection.children.link(c)
+    def mat(name,rgba,metal,rough):
+        m=bpy.data.materials.new(name);m.diffuse_color=(*rgba,1);m.use_nodes=True
+        p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*rgba,1);p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough
+        return m
+    bronze=mat('Furnace bronze',(.22,.13,.055),.78,.33)
+    gild=mat('Furnace raised brass',(.49,.29,.085),.74,.27)
+    dark=mat('Furnace darkened recess',(.035,.045,.037),.5,.43)
+    stone=mat('Furnace stone plinth',(.25,.25,.22),.05,.65)
+    def move(o,material):
+        for cl in list(o.users_collection):cl.objects.unlink(o)
+        c.objects.link(o);o.data.materials.append(material)
+        for poly in o.data.polygons:poly.use_smooth=True
+        return o
+    def lathe(name,profile,material,segments=96):
+        vs=[(r*math.cos(2*math.pi*j/segments),-1+r*math.sin(2*math.pi*j/segments),z) for r,z in profile for j in range(segments)]
+        faces=[(i*segments+j,i*segments+(j+1)%segments,(i+1)*segments+(j+1)%segments,(i+1)*segments+j) for i in range(len(profile)-1) for j in range(segments)]
+        mesh=bpy.data.meshes.new(name);mesh.from_pydata(vs,[],faces);mesh.update()
+        ob=bpy.data.objects.new(name,mesh);c.objects.link(ob);mesh.materials.append(material)
+        for p in mesh.polygons:p.use_smooth=True
+        return ob
+    # Plinth and cauldron silhouette are complete, with physically modeled layered rims.
+    lathe('octagonal heat-resistant plinth',[(.01,.07),(1.48,.07),(1.48,.19),(1.30,.28),(.01,.28)],stone,8)
+    lathe('bronze vessel',[(.01,.72),(.58,.70),(.86,.85),(1.05,1.12),(1.10,1.40),(1.04,1.63),(.88,1.84),(.82,1.95),(.90,2.00),(.90,2.09),(.77,2.09),(.76,1.94),(.01,1.94)],bronze)
+    lathe('domed lid',[(.79,2.10),(.87,2.16),(.74,2.26),(.63,2.42),(.39,2.54),(.16,2.58),(.09,2.68),(.20,2.70),(.20,2.79),(.01,2.83)],bronze)
+    for r,z in [(1.05,1.15),(1.095,1.43),(.91,2.05),(.78,2.20)]:
+        lathe('raised engraved band',[(r-.04,z-.045),(r+.015,z-.035),(r+.025,z+.035),(r-.04,z+.045)],gild)
+    for i in range(3):
+        angle=2*math.pi*i/3+math.pi/2
+        # Beveled, tapered curved feet follow the actual vessel shape.
+        curve=bpy.data.curves.new('tripod foot','CURVE');curve.dimensions='3D';curve.bevel_depth=.14;curve.bevel_resolution=5
+        sp=curve.splines.new('BEZIER');sp.bezier_points.add(3)
+        for bp,(r,z) in zip(sp.bezier_points,[(.92,1.20),(.78,.86),(.94,.52),(1.13,.29)]):
+            bp.co=(r*math.cos(angle),-1+r*math.sin(angle),z);bp.handle_left_type=bp.handle_right_type='AUTO'
+        ob=bpy.data.objects.new('ornate tripod foot',curve);c.objects.link(ob);curve.materials.append(bronze)
+    for x in [-1.08,1.08]:
+        bpy.ops.mesh.primitive_torus_add(major_segments=48,minor_segments=16,location=(x,-1,1.78),major_radius=.26,minor_radius=.065,rotation=(math.pi/2,0,0))
+        move(bpy.context.object,gild)
+    for i in range(12):
+        t=i*math.tau/12
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.09,location=(1.075*math.cos(t),-1+1.075*math.sin(t),1.35))
+        move(bpy.context.object,gild)
+    supplements.append({'role':'hero_furnace','collection':c.name,'status':'NEW_CANDIDATE_ONLY','reason':'No identifiable alchemy furnace in 2058 collections or source inventory/holds; unnamed merged geometry cannot be ruled out','position':[0,-1,0]})
+for role,a in [('workbench',bench),('drying_rack',rack),('medicine_cabinet',cabinet),('jar',jar),('cart',cart),('courtyard_wall',wall),('lantern',lantern),('bamboo',bamboo)]:
+    if a is None:holds.append({'role':role,'reason':'no verified identifiable source match; no proxy created'})
+if hall is None or paving is None or earth is None or herb is None:
+    raise RuntimeError('Core Dan Vien source binding missing: '+json.dumps(holds,ensure_ascii=False))
+# Soft directional daylight, physically lit original materials, close actual game-like viewing angle.
+scene.world=bpy.data.worlds.new('Dan Vien daylight');scene.world.use_nodes=True
+wn=scene.world.node_tree.nodes;wn.clear();wo=wn.new('ShaderNodeOutputWorld');bg=wn.new('ShaderNodeBackground');sky=wn.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_elevation=math.radians(40);sky.sun_rotation=math.radians(135);sky.altitude=.1
+bg.inputs['Strength'].default_value=.32;scene.world.node_tree.links.new(sky.outputs['Color'],bg.inputs['Color']);scene.world.node_tree.links.new(bg.outputs[0],wo.inputs[0])
+sun=bpy.data.lights.new('Sun key','SUN');sun.energy=2.0;sun.angle=math.radians(9);ob=bpy.data.objects.new('Sun key',sun);scene.collection.objects.link(ob);ob.rotation_euler=(math.radians(28),math.radians(-31),math.radians(-38))
+scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=True
+scene.view_settings.view_transform='AgX'
+scene.render.image_settings.file_format='PNG'
+scene.render.resolution_x=1440;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
+scene.render.film_transparent=False
+def camera(name,target,direction,scale):
+    d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=500
+    o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=Vector(target)+Vector(direction).normalized()*65;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
+views=[
+ ('01_BEAUTY',camera('Beauty',(0,0,2.2),(0.62,-1.0,.88),47)),
+ ('02_TOP',camera('Top',(0,0,0),(0,0,1),41)),
+ ('03_ALCHEMY_COURT',camera('Main court',(0,3,2.0),(.42,-1,.7),23)),
+ ('04_HERB_GARDEN',camera('Herbs',(-11.5,0,1),(.45,-1,.85),18)),
+ ('05_PREPARATION_STORAGE',camera('Service wing',(11,1,1.6),(.45,-1,.8),19)),
+]
+scene.camera=views[0][1]
+bpy.ops.file.pack_all()
+dest=out/'PILOT_DAN_VIEN_MASTER.blend'
+bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
+rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'images':{}}
+def write(): (out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
+write()
+for name,cam in views:
+    scene.camera=cam
+    scene.render.filepath=str(out/(name+'.png'))
+    bpy.ops.render.render(write_still=True)
+    rec['images'][name+'.png']=sha(out/(name+'.png'));write()
+print('DAN_VIEN_REAL_RENDER',len(rec['images']),len(placements),len(holds),len(supplements),flush=True)
