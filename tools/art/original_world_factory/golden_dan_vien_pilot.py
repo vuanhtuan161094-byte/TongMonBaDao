@@ -6,7 +6,7 @@ root,out=map(Path,sys.argv[sys.argv.index('--')+1:])
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.name='DAN_VIEN_R03_ART_DIRECTION'
+scene.name='DAN_VIEN_R04_GRAND_ALCHEMY_HALL'
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 index=next(root.rglob('archive-index.json'))
@@ -128,22 +128,22 @@ cabinet=find_prop('medicine_cabinet',[r'\bmedicine cabinet\b',r'\bherb cabinet\b
 furnace=find_prop('alchemy_furnace',[r'\balchemy furnace\b',r'\bpill furnace\b',r'\bdan furnace\b',r'\balchemy cauldron\b',r'\bmedicine furnace\b',r'\bdan lu\b'],[r'lid|leg|handle|base|roof|support'])
 # R03: retain R05 footprint; open arrival, connected paths and inward production.
 inst('courtyard_ground',earth,0,0,-.12,37,33,planar=True)
-inst('main_court',paving,0,-1.0,.025,11.6,10.3,planar=True)
+inst('main_court',paving,0,-.6,.025,15.2,14.0,planar=True)
 inst('axis_inner',paving,0,-8.7,.018,6.9,6.6,planar=True)
 inst('axis_entry',paving,0,-13.5,.009,6.9,6.0,planar=True)
-inst('hall_forecourt',paving,0,5.9,.018,14.8,4.8,planar=True)
-inst('herb_walk_south',paving,-10.8,-4.4,.008,2.4,7.5,planar=True)
-inst('herb_walk_north',paving,-10.8,2.6,.014,2.4,7.5,planar=True)
+inst('hall_forecourt',paving,0,6.5,.018,21.0,3.8,planar=True)
+inst('herb_walk_south',paving,-12.2,-4.4,.008,1.5,7.5,planar=True)
+inst('herb_walk_north',paving,-12.2,2.6,.014,1.5,7.5,planar=True)
 inst('west_cross_walk',paving,-8.9,-8.8,.016,12.1,2.8,planar=True)
 inst('east_cross_walk',paving,9.6,-8.8,.016,12.9,2.8,planar=True)
 inst('west_hall_walk',paving,-10.4,6.4,.009,9.1,3.0,planar=True)
 inst('east_hall_walk',paving,10.0,6.4,.009,9.2,3.0,planar=True)
-inst('main_hall',hall,0,11.1,.10,16.8,8.7,max_height=8.4)
-inst('medicine_store',store,12.8,11.9,.08,7.7,6.8,max_height=5.7)
-inst('small_annex',cottage,-12.7,11.7,.08,7.5,6.8,max_height=5.2)
+inst('main_hall',hall,0,11.0,.10,21.0,10.4,max_height=10.6)
+inst('medicine_store',store,14.4,12.2,.08,6.7,6.6,max_height=5.7)
+inst('small_annex',cottage,-14.4,12.0,.08,6.7,6.6,max_height=5.2)
 holds.append({'role':'entry_gate','reason':'R02 entrance building obstructed axis; use open arrival and real railing until authentic gate recovered'})
-for n,(x,y) in enumerate([(-14.0,-5.1),(-7.7,-5.1),(-14.0,1.35),(-7.7,1.35)],1):
-    inst('herb_bed_%02d'%n,herb,x,y,.05,5.6,5.2)
+for n,(x,y) in enumerate([(-14.6,-5.0),(-9.8,-5.0),(-14.6,1.25),(-9.8,1.25)],1):
+    inst('herb_bed_%02d'%n,herb,x,y,.05,4.2,5.2)
 inst('water_well',well,-13.9,-11.3,.05,3.0,2.7,max_height=2)
 inst('service_court',paving,10.9,-.7,.014,9.6,12.3,planar=True)
 inst('production_workshop',production,13.1,1.7,.10,8.1,12.4,-90,max_height=4.8)
@@ -159,12 +159,12 @@ for side in [-1,1]:
     for n,y in enumerate([-9.3,-1.4,6.5]):
         inst('outer_rail_%s_%s'%(side,n),rail,side*17.6,y,.05,.3,7.2,90,max_height=1.2)
     inst('rear_rail_%s'%side,rail,side*11.9,15.5,.05,7.0,.3,max_height=1.2)
-    inst('covered_walk_%s'%side,cloister,side*8.8,7.3,.08,6.1,3.0,max_height=3.7)
+    inst('covered_walk_%s'%side,cloister,side*12.4,7.1,.08,5.3,2.5,max_height=3.7)
     inst('entry_plant_%s'%side,garden,side*7.8,-12.3,.035,5.8,3.7,max_height=1.6)
     inst('blossom_%s'%side,bloom,side*15.0,13.4,.035,4.6,4.6,max_height=5.6)
-    inst('hall_silk_lantern_%s'%side,lantern,side*3.9,7.3,2.65,.45,.45,max_height=.55)
+    inst('hall_silk_lantern_%s'%side,lantern,side*4.7,6.1,3.3,.55,.55,max_height=.65)
     inst('side_garden_rock_%s'%side,garden_rock,side*15.5,-13.5,.04,3.8,2.0,max_height=.8)
-    inst('court_rail_%s'%side,rail,side*5.2,1.5,.05,.23,4.0,90,max_height=.8)
+    # Leave the working aisle around the two furnace rows clear.
     inst('front_groundcover_%s'%side,groundcover,side*10.9,-14.1,.025,5.3,2.6,max_height=.35)
 for i,(x,y,a,w) in enumerate([(-16.5,-10,bamboo,3.2),(-16.4,5.8,bamboo_lean,3.3),(16.2,-7.2,bamboo,3.0),(16.3,7.0,bamboo_lean,3.0),(-15.5,8.4,bamboo_young,2.3),(15.8,-15.0,bamboo_young,2.2)]):
     inst('bamboo_%d'%i,a,x,y,.035,w,w,max_height=4.6)
@@ -182,7 +182,7 @@ for sid,m in manifests.items():
         label=' '.join(str(r.get(k,'')) for k in ('name','object','group','collection'))
         if terms.search(label):possible.append({'source_id':sid,'name':label.strip()})
 if furnace:
-    inst('hero_furnace',furnace,0,-1,.09,3.5,3.5,max_height=3.8)
+    inst('hero_furnace',furnace,0,-1,.09,5.9,5.9,max_height=5.8)
 elif possible:
     holds.append({'role':'hero_furnace','reason':'possible original source in inventory; do not recreate until identified','matches':possible})
 else:
@@ -254,24 +254,51 @@ def camera(name,target,direction,scale):
     d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=500
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=Vector(target)+Vector(direction).normalized()*65;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
 views=[
- ('01_BEAUTY',camera('Beauty',(0,0,2.2),(.52,-1.0,.92),49)),
+ ('01_BEAUTY',camera('Beauty',(0,0,2.8),(.43,-1.0,.91),50)),
  ('02_TOP',camera('Top',(0,0,0),(0,0,1),50)),
- ('03_ALCHEMY_COURT',camera('Main court',(0,3,2.0),(.42,-1,.7),23)),
+ ('03_ALCHEMY_COURT',camera('Main court',(0,2.7,2.7),(.38,-1,.76),29)),
  ('04_HERB_GARDEN',camera('Herbs',(-11.5,0,1),(.45,-1,.85),18)),
  ('05_PREPARATION_STORAGE',camera('Service wing',(10.8,0,1.6),(-.80,-1,.76),22)),
 ]
-if supplements:
+# R04 appearance only: the existing game has 2+floor(level/10)
+# worker slots (2..12); 8 shown working furnaces are an illustrative
+# production-stage layout, not an alteration to worker/job capacity.
+station_xy=[(side*5.45,y) for side in (-1,1) for y in (-6.0,-2.15,1.70,5.55)]
+station_records=[]
+if furnace:
+    # If a verified original furnace is found, use its unchanged collection.
+    for n,(x,y) in enumerate(station_xy,1):
+        o=inst('production_furnace_%02d'%n,furnace,x,y,.09,2.05,2.05,max_height=1.9)
+        if o:station_records.append({'id':o.name,'position':[x,y,.09],'source':furnace['collection'],'scale':list(o.scale)})
+elif supplements:
     c=bpy.data.collections.get('SUPPLEMENT_ALCHEMY_FURNACE_CANDIDATE')
     if c:
+        # Reuse precisely the existing R01 candidate geometry/materials.
+        # One detached template shared by all 8 instances, no new mesh data.
         center=Vector((0,-1,.07))
-        scale_mat=Matrix.Translation(center)@Matrix.Diagonal((1.17,1.17,1.17,1.0))@Matrix.Translation(-center)
-        for o in c.objects:o.matrix_world=scale_mat@o.matrix_world
-        supplements[0]['revision']='R03 existing furnace silhouette scale 1.17'
+        template=bpy.data.collections.new('R04_SHARED_FURNACE_SOURCE')
+        template.use_fake_user=True
+        for ob in list(c.objects):
+            dup=ob.copy()
+            dup.parent=None
+            dup.matrix_world=Matrix.Translation(-center)@ob.matrix_world
+            template.objects.link(dup)
+        for n,(x,y) in enumerate(station_xy,1):
+            o=bpy.data.objects.new('production_furnace_%02d'%n,None)
+            scene.collection.objects.link(o)
+            o.instance_type='COLLECTION';o.instance_collection=template
+            o.location=(x,y,.09);o.scale=(.58,.58,.58)
+            station_records.append({'id':o.name,'position':list(o.location),'source':template.name,'scale':list(o.scale)})
+        # 1.90x R01 hero, cauldron height ~5.3 and plinth width ~5.6.
+        transform=Matrix.Translation(center)@Matrix.Diagonal((1.90,1.90,1.90,1.0))@Matrix.Translation(-center)
+        for ob in c.objects:ob.matrix_world=transform@ob.matrix_world
+        supplements[0]['revision']='R04 grand furnace 1.90x and 8 shared-source production furnaces 0.58x'
+        supplements[0]['production_instances']=station_records
 scene.camera=views[0][1]
 bpy.ops.file.pack_all()
 dest=out/'PILOT_DAN_VIEN_MASTER.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
-rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'images':{}}
+rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'architecture_revision':'R04_GRAND_ALCHEMY_HALL','visual_production_stations':station_records,'gameplay_reference':{'file':'godot/src/simulation/building/building_system.gd','base_worker_slots':2,'worker_slot_every':10,'max_level':100,'note':'visual layout only; no worker, job, save or gameplay changes'},'images':{}}
 def write(): (out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
 write()
 for name,cam in views:
