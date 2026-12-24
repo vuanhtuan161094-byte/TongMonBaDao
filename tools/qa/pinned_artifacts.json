@@ -150,5 +150,12 @@
       "bytes": 59455710,
       "sha256": "2b06429fcb59e83080b5a911a30966e008ff00111a69b97eba3900030326add9"
     }
+  },
+  "private_sources": {
+    "field-v9-runtime": {
+      "map_key": "Huyen_Ngoc_Linh_Vien_Imperial_Living_V9",
+      "bytes": 45276846,
+      "sha256": "6920a9713901015164245fb77fe90ea7b3391f6a2bb4c05a829f5458f9132464"
+    }
   }
 }

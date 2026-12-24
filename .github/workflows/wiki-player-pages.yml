@@ -322,11 +322,11 @@ jobs:
 
       - name: Stage accepted Linh Dien V9 painterly source for canonical Web
         shell: bash
+        env:
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
         run: |
           set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/field-v9-runtime-fetch"
-          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/pip" install --disable-pip-version-check gdown==5.2.0
-          "$RUNNER_TEMP/field-v9-runtime-fetch/bin/gdown" 1AQCjD3pS5kNLLsMqXMAzBo-7o-Nfdo5c -O "$RUNNER_TEMP/field-v9-runtime.zip"
+          python3 tools/qa/restore_pinned_artifact.py --private-source field-v9-runtime --raw-output "$RUNNER_TEMP/field-v9-runtime.zip"
           /usr/bin/python3 tools/art/original_world_factory/stage_field_v9_runtime.py --render "$RUNNER_TEMP/field-v9-ci377" --archive "$RUNNER_TEMP/field-v9-runtime.zip" --native godot/art/map01/imperial_native
           V9=godot/art/map01/imperial_native/field_v9
           PROOF="$RUNNER_TEMP/one-game-export-proof"
