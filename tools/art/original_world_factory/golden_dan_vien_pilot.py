@@ -6,7 +6,7 @@ root,out=map(Path,sys.argv[sys.argv.index('--')+1:])
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.name='DAN_VIEN_R04_GRAND_ALCHEMY_HALL'
+scene.name='DAN_VIEN_R05_THREE_STOREY_GRAND_HALL'
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 index=next(root.rglob('archive-index.json'))
@@ -138,7 +138,95 @@ inst('west_cross_walk',paving,-8.9,-8.8,.016,12.1,2.8,planar=True)
 inst('east_cross_walk',paving,9.6,-8.8,.016,12.9,2.8,planar=True)
 inst('west_hall_walk',paving,-10.4,6.4,.009,9.1,3.0,planar=True)
 inst('east_hall_walk',paving,10.0,6.4,.009,9.2,3.0,planar=True)
-inst('main_hall',hall,0,11.0,.10,21.0,10.4,max_height=10.6)
+# R05: replace one-storey reading hall only; reuse original roof craftsmanship.
+# The existing factory contains a validated curved-tile roof generator.
+import ast
+from math import sin,cos,pi,sqrt
+factory_path=Path(__file__).with_name('factory.py')
+tree=ast.parse(factory_path.read_text())
+wanted={'mat','palette','mesh','cube','rod','sphere','tube_batch','rail','post','lantern','roof'}
+ns={'bpy':bpy,'math':math,'Vector':Vector,'Matrix':Matrix,'sin':sin,'cos':cos,'pi':pi,'sqrt':sqrt,'M':{}}
+exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in wanted],type_ignores=[]),str(factory_path),'exec'),ns)
+ns['palette']('indigo')
+# Keep new architecture candidate isolated. Existing JX3D/AM/EM/GV source geometry is untouched.
+for name,color,rough,metal,grain in [
+    ('wood',(.27,.048,.025),.48,0,.16),('wood_light',(.44,.19,.065),.48,0,.13),
+    ('tile',(.045,.14,.16),.39,.08,.15),('rib',(.075,.22,.23),.36,.08,.12),
+    ('ridge',(.075,.11,.11),.38,.1,.1),('stone',(.44,.43,.38),.68,0,.12),
+    ('ivory',(.74,.67,.49),.63,0,.1),('bronze',(.55,.31,.085),.3,.65,.12)]:
+    ns['mat'](name,color,rough,metal,grain)
+cube,rod,post,roof,tube,mesh=[ns[k] for k in ('cube','rod','post','roof','tube_batch','mesh')]
+before=set(bpy.data.objects)
+cy=10.7
+# True stepped volumes, plinth, front stair and connected core. Coordinates local to hall.
+def block(name,x,y,z,w,d,h,m,bev=.035):
+    return cube(name,(x,cy+y,z),(w,d,h),m,bev)
+block('grand stone platform',0,0,.38,21.4,10.4,.76,'stone',.11)
+block('platform upper course',0,0,.84,20.5,9.6,.20,'ivory',.05)
+for k in range(5):
+    block('central ceremonial stair %d'%k,0,-5.7+k*.22,.09+k*.085,6.2,1.58-k*.21,.18+k*.17,'stone',.025)
+# Lower roof rings have real open inner boundaries; upper floors do not
+# sit on or intersect a closed pitched roof. Each core rises from beams.
+def eave_ring(w,d,iw,idd,z,rise):
+    for side in range(4):
+        def pt(u,t):
+            xw=w/2+(iw-w)/2*t;yd=d/2+(idd-d)/2*t
+            x,y=(u*xw,(1 if side==0 else -1)*yd) if side<2 else ((1 if side==2 else -1)*xw,u*yd)
+            return (x,cy+y,z+rise*(.22*t+.78*t*t)+.38*abs(u)**6*(1-t)**2)
+        nu=max(24,int((w if side<2 else d)*6));nt=12
+        v=[pt(-1+2*i/nu,j/nt) for j in range(nt+1) for i in range(nu+1)]
+        fs=[(j*(nu+1)+i,j*(nu+1)+i+1,(j+1)*(nu+1)+i+1,(j+1)*(nu+1)+i) for j in range(nt) for i in range(nu)]
+        if side in (0,3):fs=[tuple(reversed(a)) for a in fs]
+        o=mesh('open-core curved glazed eave',v,fs,'tile',True)
+        mod=o.modifiers.new('Eave thickness','SOLIDIFY');mod.thickness=.12;mod.offset=-1
+        n=max(18,round((w if side<2 else d)/.22))
+        tube('ceramic tile runs',[[(x,y,z0+.05) for x,y,z0 in [pt(-1+2*i/n,j/16) for j in range(17)]] for i in range(n+1)],.043,'rib')
+        tube('bronze capped eave edge',[[pt(-1+2*i/48,0) for i in range(49)]],.073,'bronze',8)
+        for u in (-1,1):tube('hip ridge',[[pt(u,j/20) for j in range(21)]],.084,'ridge',8)
+levels=[(0.94,18.5,8.2,3.65,7),(6.05,12.8,5.8,2.95,5),(10.45,8.4,3.9,2.65,3)]
+for li,(z,w,d,h,bays) in enumerate(levels,1):
+    block('storey %d floor beam'%li,0,0,z+.07,w+.34,d+.34,.14,'wood_light')
+    # Enclosed interior set back from the column line, open front porch.
+    corew=w*.81;cored=d*.68
+    block('storey %d rear wall'%li,0,cored/2,z+h*.48,corew,.17,h*.90,'ivory')
+    for side in (-1,1):
+        block('side enclosure',side*corew/2,0,z+h*.48,.15,cored,h*.90,'ivory')
+    for i in range(bays+1):
+        x=-w/2+w*i/bays
+        for y in (-d/2,d/2):
+            post(x,cy+y,z+.10,h-.10)
+            block('capital bracket',x,y,z+h-.20,.65,.60,.26,'wood_light')
+            block('gold bracket seat',x,y,z+h-.43,.40,.43,.15,'bronze',.02)
+    for y in (-d/2,d/2):
+        block('long lintel',0,y,z+h-.08,w+.55,.32,.31,'wood')
+        block('painted fascia',0,y,z+h+.10,w+.72,.24,.15,'bronze')
+    for side in (-1,1):
+        block('cross lintel',side*w/2,0,z+h-.08,.30,d+.55,.31,'wood')
+    # Symmetric lattice panels on upper floors; leave central ground portal open.
+    for i in range(bays):
+        if li==1 and i==bays//2:continue
+        x=-corew/2+(i+.5)*corew/bays;ww=corew/bays*.78
+        block('lattice recessed panel',x,-cored/2,z+h*.49,ww,.13,h*.73,'ink')
+        for j in range(5):
+            block('lattice vertical',x-ww*.44+j*ww*.22,-cored/2-.085,z+h*.49,.05,.075,h*.73,'wood_light',.005)
+        for j in range(4):
+            block('lattice horizontal',x,-cored/2-.085,z+h*.20+j*h*.18,ww,.075,.05,'wood_light',.005)
+    if li<3:
+        nz,nw,nd,_,_=levels[li]
+        eave_ring(w+2.25,d+1.75,nw-.12,nd-.12,z+h+.16,nz-(z+h+.16))
+    else:
+        roof(w+1.9,d+1.7,z+h+.18,1.95,ridge_ratio=.56,corner=.48,cx=0,cy=cy)
+    # genuine JX3D silk lantern geometry, in the existing source library
+    for side in (-1,1):
+        inst('tier_%d_lantern_%s'%(li,side),lantern,side*w*.32,cy-d/2-.12,z+h-.83,.58,.58,max_height=.72)
+# Move generated architectural geometry into its own candidate collection.
+grand=bpy.data.collections.new('R05_GRAND_ALCHEMY_HALL_3_STOREYS');scene.collection.children.link(grand)
+for o in set(bpy.data.objects)-before:
+    if o.type=='EMPTY' or o.name.startswith('tier_'):continue
+    for cc in list(o.users_collection):cc.objects.unlink(o)
+    grand.objects.link(o)
+supplements.append({'role':'grand_hall','collection':grand.name,'status':'NEW_ARCHITECTURE_CANDIDATE','reason':'AM02 is one-storey; use existing factory.py roof craft and independent tiered structural cores','storeys':3,'height_approx':15.3,'footprint':[21.4,10.4]})
+
 inst('medicine_store',store,14.4,12.2,.08,6.7,6.6,max_height=5.7)
 inst('small_annex',cottage,-14.4,12.0,.08,6.7,6.6,max_height=5.2)
 holds.append({'role':'entry_gate','reason':'R02 entrance building obstructed axis; use open arrival and real railing until authentic gate recovered'})
@@ -254,23 +342,23 @@ def camera(name,target,direction,scale):
     d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=500
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=Vector(target)+Vector(direction).normalized()*65;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
 views=[
- ('01_BEAUTY',camera('Beauty',(0,0,2.8),(.43,-1.0,.91),50)),
+ ('01_BEAUTY',camera('Beauty',(0,1.0,5.6),(.43,-1.0,.82),55)),
  ('02_TOP',camera('Top',(0,0,0),(0,0,1),50)),
- ('03_ALCHEMY_COURT',camera('Main court',(0,2.7,2.7),(.38,-1,.76),29)),
+ ('03_ALCHEMY_COURT',camera('Main court',(0,4.3,5.8),(.38,-1,.70),36)),
  ('04_HERB_GARDEN',camera('Herbs',(-11.5,0,1),(.45,-1,.85),18)),
  ('05_PREPARATION_STORAGE',camera('Service wing',(10.8,0,1.6),(-.80,-1,.76),22)),
 ]
 # R04 appearance only: the existing game has 2+floor(level/10)
 # worker slots (2..12); 8 shown working furnaces are an illustrative
 # production-stage layout, not an alteration to worker/job capacity.
-station_xy=[(side*5.45,y) for side in (-1,1) for y in (-6.0,-2.15,1.70,5.55)]
+station_xy=[(side*5.85,y) for side in (-1,1) for y in (-6.0,-2.6,.8,4.2)]
 station_records=[]
 if furnace:
     # If a verified original furnace is found, use its unchanged collection.
     for n,(x,y) in enumerate(station_xy,1):
         o=inst('production_furnace_%02d'%n,furnace,x,y,.09,2.05,2.05,max_height=1.9)
         if o:station_records.append({'id':o.name,'position':[x,y,.09],'source':furnace['collection'],'scale':list(o.scale)})
-elif supplements:
+elif any(a['role']=='hero_furnace' for a in supplements):
     c=bpy.data.collections.get('SUPPLEMENT_ALCHEMY_FURNACE_CANDIDATE')
     if c:
         # Reuse precisely the existing R01 candidate geometry/materials.
@@ -292,13 +380,14 @@ elif supplements:
         # 1.90x R01 hero, cauldron height ~5.3 and plinth width ~5.6.
         transform=Matrix.Translation(center)@Matrix.Diagonal((1.90,1.90,1.90,1.0))@Matrix.Translation(-center)
         for ob in c.objects:ob.matrix_world=transform@ob.matrix_world
-        supplements[0]['revision']='R04 grand furnace 1.90x and 8 shared-source production furnaces 0.58x'
-        supplements[0]['production_instances']=station_records
+        furnace_record=next(a for a in supplements if a['role']=='hero_furnace')
+        furnace_record['revision']='R05 retains R04 grand furnace 1.90x and 8 shared-source production furnaces 0.58x'
+        furnace_record['production_instances']=station_records
 scene.camera=views[0][1]
 bpy.ops.file.pack_all()
 dest=out/'PILOT_DAN_VIEN_MASTER.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
-rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'architecture_revision':'R04_GRAND_ALCHEMY_HALL','visual_production_stations':station_records,'gameplay_reference':{'file':'godot/src/simulation/building/building_system.gd','base_worker_slots':2,'worker_slot_every':10,'max_level':100,'note':'visual layout only; no worker, job, save or gameplay changes'},'images':{}}
+rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'architecture_revision':'R05_THREE_STOREY_GRAND_HALL','visual_production_stations':station_records,'gameplay_reference':{'file':'godot/src/simulation/building/building_system.gd','base_worker_slots':2,'worker_slot_every':10,'max_level':100,'note':'visual layout only; no worker, job, save or gameplay changes'},'images':{}}
 def write(): (out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
 write()
 for name,cam in views:
