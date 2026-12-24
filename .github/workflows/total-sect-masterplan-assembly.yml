@@ -1,4 +1,4 @@
-name: TSM01 total sect masterplan assembly
+name: TSM02 landscape and ceremonial axis
 on:
   push:
     paths:
@@ -10,7 +10,7 @@ permissions:
   actions: read
 jobs:
   assemble:
-    if: contains(github.event.head_commit.message, '[tsm01-assembly]')
+    if: contains(github.event.head_commit.message, '[tsm02-assembly]')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -170,7 +170,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: TSM01-beauty-${{ github.sha }}
+          name: TSM02-beauty-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsm-output/*.png
             ${{ runner.temp }}/tsm-output/receipt.json
@@ -180,7 +180,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: TSM01-editable-${{ github.sha }}
+          name: TSM02-editable-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsm-output/*.blend
             ${{ runner.temp }}/tsm-output/receipt.json
