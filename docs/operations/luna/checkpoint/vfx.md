@@ -165,3 +165,6 @@ Actual new 3D water surfaces/material/wake and original Wuxia source motion, 72 
 
 ## F03 Handbook direct Phi Yến — 2026-12-24 ICT
 Direct F19 pigment-derived isolated candidate, 72 actual composite frames 1280×720 at 60fps with cached Wuxia actor-only fixture. All failed F03 art excluded from production. [Source receipt](../../../../tools/vfx/studio_v2/f03_direct_phi_yen/README.md) and verified private source archive. Visual REWORK / NO EXPANSION; no native, gameplay, Save, HOLD or main changes.
+
+## F03 Spiritual Energy — Phi Yến candidate (2026-12-24 ICT)
+Actual new semi-transparent advected energy craft, 72 composited frames 1280×720/60fps, no solid blade or water simulation. Candidate visual REWORK / no expansion. [Scoped receipt and exact private source archive](../../../../tools/vfx/studio_v2/f03_spiritual_energy/README.md). No native, gameplay, Save, HOLD or main changes.
