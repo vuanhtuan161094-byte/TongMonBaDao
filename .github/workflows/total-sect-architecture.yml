@@ -1,4 +1,4 @@
-name: TSA03 final five compounds
+name: TSA04 terrain closure
 on:
   push:
     paths:
@@ -9,15 +9,13 @@ permissions:
   actions: read
 jobs:
   production:
-    if: contains(github.event.head_commit.message, '[tsa03-production]')
+    if: contains(github.event.head_commit.message, '[tsa04-production]')
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
         include:
-          - group: A
           - group: B
-          - group: C
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -54,8 +52,8 @@ jobs:
           RELEASE=https://download.blender.org/release/Blender5.0
           ARCHIVE=blender-5.0.1-linux-x64.tar.xz
           mkdir -p "$DIR"
-          curl --fail --silent --show-error --location --retry 3 "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
-          curl --fail --silent --show-error --location --retry 3 "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
           (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
           tar -xf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
           PYVER=$("$DIR/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
@@ -73,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: TSA03-beauty-${{ matrix.group }}-${{ github.sha }}
+          name: TSA04-beauty-${{ matrix.group }}-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsa-output/**/*.png
             ${{ runner.temp }}/tsa-output/**/receipt.json
@@ -82,29 +80,9 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.group == 'A'
+        if: always()
         with:
-          name: TSA03-editable-gate-${{ github.sha }}
-          path: |
-            ${{ runner.temp }}/tsa-output/gate/*.blend
-            ${{ runner.temp }}/tsa-output/gate/FL02_SITE_ARTWORK.png
-            ${{ runner.temp }}/tsa-output/gate/receipt.json
-          if-no-files-found: warn
-          retention-days: 30
-      - uses: actions/upload-artifact@v4
-        if: always() && matrix.group == 'B'
-        with:
-          name: TSA03-editable-forge-${{ github.sha }}
-          path: |
-            ${{ runner.temp }}/tsa-output/forge/*.blend
-            ${{ runner.temp }}/tsa-output/forge/FL02_SITE_ARTWORK.png
-            ${{ runner.temp }}/tsa-output/forge/receipt.json
-          if-no-files-found: warn
-          retention-days: 30
-      - uses: actions/upload-artifact@v4
-        if: always() && matrix.group == 'B'
-        with:
-          name: TSA03-editable-linh_forest-${{ github.sha }}
+          name: TSA04-editable-linh_forest-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsa-output/linh_forest/*.blend
             ${{ runner.temp }}/tsa-output/linh_forest/FL02_SITE_ARTWORK.png
@@ -112,22 +90,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.group == 'B'
+        if: always()
         with:
-          name: TSA03-editable-mine-${{ github.sha }}
+          name: TSA04-editable-mine-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsa-output/mine/*.blend
             ${{ runner.temp }}/tsa-output/mine/FL02_SITE_ARTWORK.png
             ${{ runner.temp }}/tsa-output/mine/receipt.json
-          if-no-files-found: warn
-          retention-days: 30
-      - uses: actions/upload-artifact@v4
-        if: always() && matrix.group == 'C'
-        with:
-          name: TSA03-editable-guidance-${{ github.sha }}
-          path: |
-            ${{ runner.temp }}/tsa-output/guidance/*.blend
-            ${{ runner.temp }}/tsa-output/guidance/FL02_SITE_ARTWORK.png
-            ${{ runner.temp }}/tsa-output/guidance/receipt.json
           if-no-files-found: warn
           retention-days: 30
