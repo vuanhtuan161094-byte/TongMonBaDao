@@ -171,3 +171,6 @@ Actual new semi-transparent advected energy craft, 72 composited frames 1280×72
 
 ## F03 Premium Spiritual Energy Material — 2026-12-24 ICT
 72 actual offline frames; new five-depth-layer density/flow and separate coverage/emission, same actor fixture and stage timeline. [Source receipt](../../../../tools/vfx/studio_v2/f03_premium_spiritual_material/README.md). Candidate visual REWORK/no expansion. Verified private archive. No native, gameplay, Save, HOLD or main change.
+
+## F03 Celestial Energy — owner offline visual closure (2026-12-24 ICT)
+OWNER_ACCEPTED_OFFLINE_ART_LOCK for actual Phi Yen and energy material. Stop cosmetic iterations per owner. [Exact private archive and closure receipt](../../../../tools/vfx/studio_v2/f03_celestial_energy/README.md). Other realm/reserve/mastery outputs remain unrendered, no native/gameplay/Save/HOLD/main change. No new CI or rerender.
