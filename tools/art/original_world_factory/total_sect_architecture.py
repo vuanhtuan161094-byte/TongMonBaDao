@@ -62,7 +62,7 @@ def source(sid,name):
         with bpy.data.libraries.load(str(path),link=False) as (inp,dst):
             assert key in inp.collections,key
             dst.collections=[key]
-        c=dst.collections[0];assert c and any(o.type=='MESH' for o in c.all_objects),key
+        c=dst.collections[0];assert c and any(o is not None and o.type=='MESH' for o in c.all_objects),key
         c.use_fake_user=True;loaded[key]=c
     return loaded[key],a
 E=lambda n,name:source('EM_GLB_EM%02d'%n,name)
@@ -71,7 +71,45 @@ G=lambda n,name:source('GV_EDITABLE_GV%02d'%n,name)
 J=lambda name:source('JX3D_SECT_GOLDEN_R12',name)
 B=lambda name:source('GOLDEN_A_GOLDEN_A',name)
 # Shared PBR from approved R11. New worksite objects remain separate candidates.
-M={k:bpy.data.materials['AK_'+k] for k in ('stone','stone_edge','timber','darkwood','lacquer','teal','gold','iron','bronze','recess','ember','herb','cream')}
+# Retain every surviving R11 material. Blender can omit unused material
+# datablocks when saving a scene; restore only missing entries by the exact
+# existing premium_architecture_craft.py shader recipe, never edit R11.
+M={}
+restored_materials=[]
+def mat(name,col,rough,metal=0,scale=12,variation=.15,bump=.025):
+    m=bpy.data.materials.new('AK_'+name);m.use_nodes=True;m.diffuse_color=(*col,1)
+    nt=m.node_tree;n=nt.nodes;p=n.get('Principled BSDF')
+    p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough
+    tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=scale;tex.inputs['Detail'].default_value=3
+    ramp=n.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color=(*(max(0,v*(1-variation)) for v in col),1)
+    ramp.color_ramp.elements[1].color=(*(min(1,v*(1+variation)) for v in col),1)
+    nt.links.new(tex.outputs['Fac'],ramp.inputs[0]);nt.links.new(ramp.outputs[0],p.inputs['Base Color'])
+    bn=n.new('ShaderNodeBump');bn.inputs['Strength'].default_value=.22;bn.inputs['Distance'].default_value=bump
+    nt.links.new(tex.outputs['Fac'],bn.inputs['Height']);nt.links.new(bn.outputs['Normal'],p.inputs['Normal'])
+    M[name]=m;return m
+
+recipes=[
+ ('lacquer',(.29,.042,.021),.39,0,7,.19,.018),('timber',(.30,.14,.055),.59,0,8,.27,.03),
+ ('teal',(.032,.165,.135),.43,0,10,.22,.012),('gold',(.58,.30,.067),.32,.76,13,.19,.018),
+ ('bronze',(.19,.115,.055),.39,.80,18,.30,.03),('iron',(.037,.034,.028),.56,.63,15,.21,.022),
+ ('stone',(.37,.39,.385),.75,0,16,.19,.035),('stone_edge',(.46,.46,.415),.73,0,15,.15,.025),
+ ('recess',(.10,.12,.115),.78,0,14,.20,.018),('darkwood',(.105,.045,.021),.56,0,9,.2,.02),
+ ('cream',(.68,.59,.40),.43,0,10,.15,.01),('herb',(.19,.28,.07),.83,0,15,.28,.015),
+ ('ember',(.38,.045,.007),.42,0,15,.3,.02)]
+for args in recipes:
+    key=args[0]
+    existing=bpy.data.materials.get('AK_'+key)
+    if existing is not None:
+        M[key]=existing
+        continue
+    m=mat(*args)
+    restored_materials.append(m.name)
+    if key=='ember':
+        p=m.node_tree.nodes.get('Principled BSDF')
+        p.inputs['Emission Color'].default_value=(1,.12,.012,1)
+        p.inputs['Emission Strength'].default_value=1.9
+print('TSA01_RESTORED_AK_MATERIALS',restored_materials,flush=True)
 def material(name,color,rough=.8,metal=0):
     m=bpy.data.materials.new('TSA_'+name);m.use_nodes=True;m.diffuse_color=(*color,1)
     p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*color,1);p.inputs['Roughness'].default_value=rough;p.inputs['Metallic'].default_value=metal
@@ -399,7 +437,7 @@ def build(key):
     bpy.ops.file.pack_all()
     master=target/(key+'_TSA01_MASTER.blend')
     bpy.data.libraries.write(str(master),{scene},fake_user=True,compress=True)
-    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
+    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
     def write():(target/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for name,cam in views:
@@ -410,4 +448,4 @@ def build(key):
     return rec
 results=[build(key) for key in groups[group]]
 assert sha(src)==r11['master_sha256']
-(out/'batch_receipt.json').write_text(json.dumps({'group':group,'sites':[r['key'] for r in results],'verified_source_libraries':sorted(verified),'images':sum(len(r['images']) for r in results),'status':'CANDIDATE_NOT_BEAUTY_LOCKED'},indent=2))
+(out/'batch_receipt.json').write_text(json.dumps({'group':group,'sites':[r['key'] for r in results],'verified_source_libraries':sorted(verified),'restored_materials':restored_materials,'images':sum(len(r['images']) for r in results),'status':'CANDIDATE_NOT_BEAUTY_LOCKED'},indent=2))
