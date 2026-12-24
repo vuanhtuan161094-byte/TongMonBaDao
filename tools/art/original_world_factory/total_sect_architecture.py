@@ -120,7 +120,7 @@ M['ore']=material('ore dark mineral',(.14,.18,.19),.58,.35)
 M['cloth']=material('pale woven bedding',(.48,.44,.29),.87)
 M['green']=material('garden inset',(.12,.22,.09),.9)
 groups={'A':['gate','main_hall','cultivation','ren_than_duong'],
-        'B':['forge','spirit_field','linh_forest','mine'],
+        'B':['forge','linh_forest','mine'],
         'C':['warehouse','residence','medicine','guidance']}
 sizes={'gate':(72,54),'main_hall':(80,68),'cultivation':(60,52),'ren_than_duong':(64,54),
        'forge':(64,54),'spirit_field':(66,54),'linh_forest':(66,60),'mine':(68,58),
@@ -131,7 +131,7 @@ def build(key):
     scene=bpy.data.scenes.new('TSA01_'+key);scene.world=world
     site=bpy.data.collections.new('TSA01_SITE_'+key);scene.collection.children.link(site)
     rng=random.Random(20261224+sum(ord(q) for q in key))
-    placements=[];regions=[];new=[];features=[]
+    placements=[];regions=[];new=[];features=[];r2_notes=[]
     def instance(c,name,x,y,z=0,scale=1,rot=0,provenance='R11 approved pilot module'):
         ob=bpy.data.objects.new(name,None);site.objects.link(ob)
         ob.instance_type='COLLECTION';ob.instance_collection=c
@@ -199,19 +199,31 @@ def build(key):
     # No shared alchemy court: each compound has an individual production plan.
     if key=='gate':
         pave(0,0,18,H-2,'axis');pave(0,-10,W-12,17,'court');pave(0,17,W-12,12,'court')
-        instance(gate,'central sect entrance',0,1,.25,(1.8,1.7,1.75))
+        # The R1 gate reads as a lone shelter. Create a single connected mountain gate composition.
+        instance(gate,'central sect entrance',0,1,.25,(2.15,2.05,2.10))
+        for side in (-1,1):
+            box('ceremonial gate stone pier',side*9,1,1.55,2.9,5.8,3.1,'stone_edge',.10)
+            box('gate connecting wing base',side*20,1,.55,17.4,5.2,1.0,'stone')
+            instance(gallery,'gate covered connecting wing',side*20,1,1.0,(1.5,1.1,1.1))
+        r2_notes.append('readable connected gate silhouette')
         for s in (-1,1):
-            instance(gate,'secondary gate',s*16,1,.20,(1.05,1.1,1.15))
-            instance(hall,'flanking watch tower',s*23,14,.1,(.53,.65,.82))
+            instance(gate,'secondary gate',s*17,-6,.20,(1.12,1.1,1.15))
+            instance(hall,'flanking watch tower',s*24,14,.25,(.72,.86,.94))
             arcade(s*22,-10,1.15);garden(s*25,-20,7);tree(s*26,-19,7,'Blossom')
             tree(s*29,9,7);bamboo(s*31,22,4)
         features=['three open entrance portals','twin elevated guard towers','wide ceremonial approach']
     elif key=='main_hall':
         pave(0,-2,44,36,'ceremony');pave(0,-26,14,14,'axis');pave(0,23,68,9,'court')
-        instance(hall,'grand sect palace',0,22,.40,(1.52,1.22,1.22))
+        instance(hall,'grand sect palace',0,22,.40,(1.68,1.40,1.43))
+        # Two low broad raised terraces frame the central stair; keep central approach open.
+        for side in (-1,1):
+            box('palace forecourt terrace',side*13.4,12.6,.28,17.2,6.0,.52,'stone_edge',.08)
+            for i in range(3):
+                box('palace broad stair tread',side*13.4,8.7+i*.65,.08+i*.08,15.8,.76,.15+i*.12,'stone',.03)
+        r2_notes.append('grand hall silhouette and terraced approach')
         instance(gate,'ceremonial entrance',0,-30,.05,1.35)
         for s in (-1,1):
-            instance(hall,'side council hall',s*28,20,.1,(.63,.8,.82))
+            instance(hall,'side council hall',s*30,19,.1,(.65,.80,.72))
             arcade(s*28,5,1.22,90);garden(s*30,-12,8);tree(s*31,-15,8,'Blossom')
             bamboo(s*36,26,5);tree(s*30,-27,7)
         features=['grand central palace','two subordinate council halls','large ceremonial inlay court']
@@ -223,19 +235,29 @@ def build(key):
             for y in (-9,0,9):
                 x=s*9;cyl('raised meditation platform',x,y,.19,2.25,.28,'stone_edge',8)
                 cyl('jade meditation inset',x,y,.355,1.68,.055,'teal',32)
+                cyl('raised meditation seat',x,y,.57,.95,.38,'stone_edge',8)
+                cyl('meditation cushion',x,y,.81,.79,.14,'cloth',32)
+                for ox in (-1,1):
+                    box('meditation terrace border',x+ox*2.05,y,.28,.22,3.7,.48,'stone_edge')
             garden(s*22,-3,6)
         cyl('central formation dais',0,-3,.26,3.9,.44,'stone_edge',12)
         cyl('central jade seal',0,-3,.50,3.1,.06,'teal',48)
+        cyl('central raised cultivation seat',0,-3,.81,1.85,.56,'stone_edge',12)
+        cyl('central cushion',0,-3,1.18,1.5,.18,'cloth',32)
+        r2_notes.append('raised readable meditation seats rather than basins')
         features=['six cultivation platforms','central formation dais','quiet garden and meditation hall']
     elif key=='ren_than_duong':
         pave(0,-2,35,31,'training');pave(0,-22,10,10,'axis');pave(0,17,50,10,'court')
-        asset(A(2,'JX3D academy reading hall'),'training hall',0,18,23,10,maxh=10)
+        instance(hall,'training martial hall',0,18,.1,(1.05,1.0,.84))
+        r2_notes.append('larger martial hall, distinct training courts')
         for s in (-1,1):
             arcade(s*24,10,1.18,90);tree(s*26,-19,6);garden(s*25,18,6)
             for y in (-10,-2,6):
                 x=s*11;cyl('training post stone base',x,y,.17,.65,.26,'stone',12)
-                cyl('solid wooden practice post',x,y,1.45,.25,2.5,'timber')
-                box('cross arm',x,y,1.65,1.28,.16,.18,'darkwood')
+                cyl('solid wooden practice post',x,y,1.75,.42,3.1,'timber')
+                box('cross arm',x,y,1.92,1.8,.24,.26,'darkwood')
+                box('striking target pad',x,y-.39,1.9,.78,.22,1.1,'lacquer')
+                box('training station timber platform',x,y,.095,4.3,4.0,.12,'timber')
             for y in (-7,1,9):
                 x=s*19;box('weapon rack feet',x,y,.25,.8,2.2,.5,'timber')
                 box('weapon rack top',x,y,1.15,.32,2.2,.12,'timber')
@@ -243,15 +265,18 @@ def build(key):
         features=['open training arena','six striking posts','practice weapon racks and covered rest areas']
     elif key=='forge':
         pave(0,0,31,32,'work');pave(0,-22,10,10,'axis');pave(0,19,52,9,'court')
-        asset(A(1,'SOURCE_ASSEMBLY'),'main forge workshop',0,17,23,13,maxh=8)
+        asset(A(1,'SOURCE_ASSEMBLY'),'main forge workshop',0,17,28,13,maxh=10)
+        r2_notes.append('forge silhouettes with masonry bases, domed hearths and chimneys')
         for s in (-1,1):
             arcade(s*22,10,1.30,90);house(s*25,20,10,8);tree(s*28,-20,5)
             for y in (-10,1,11):
                 x=s*8.4;box('forge stone base',x,y,.35,3.3,2.4,.6,'stone')
-                box('forge body',x,y+.25,1.15,2.8,1.9,1.0,'iron')
-                box('recessed hearth',x,y-.73,1.13,1.85,.09,.55,'ember')
-                box('forge hood',x,y+.3,1.95,3.1,2.1,.5,'stone')
-                box('chimney',x,y+.55,2.9,1.05,1.0,1.6,'stone')
+                cyl('round refractory furnace body',x,y+.25,1.30,1.40,1.4,'stone',16,r2=1.27)
+                cyl('iron reinforcing band',x,y+.25,1.5,1.43,.22,'iron',24)
+                box('dark hearth surround',x,y-1.13,1.21,1.74,.22,1.02,'iron')
+                box('recessed hearth',x,y-1.27,1.21,1.28,.07,.72,'ember')
+                cyl('tapered kiln hood',x,y+.25,2.35,1.40,.78,'stone',20,r2=.57)
+                cyl('furnace chimney',x,y+.25,3.20,.57,1.4,'iron',16)
                 box('anvil support',x+s*3.4,y,.45,.8,.8,.8,'darkwood')
                 box('anvil working face',x+s*3.4,y,.96,1.55,.62,.32,'iron',.12)
             asset(E(12,'SOURCE_ASSEMBLY'),'materials staging',s*22,-17,12,6,maxh=2.5)
@@ -288,6 +313,21 @@ def build(key):
         asset(E(5,'SOURCE_ASSEMBLY'),'source orchard',-19,17,13,12,maxh=5)
         arcade(17,16,1.0);house(18,-20,10,7,kind='workshop')
         asset(E(12,'SOURCE_ASSEMBLY'),'forestry supplies',23,-19,8,5)
+        # Fill broad forest groves while preserving the main entrance/pond clearing.
+        for side in (-1,1):
+            for i in range(4):
+                for j in range(3):
+                    x=side*(10.7+i*5.0)+rng.uniform(-1.25,1.25)
+                    y=-7+j*9.4+rng.uniform(-1.5,1.5)
+                    if abs(x)<13 and y>9:continue
+                    if side<0 and x<-12 and y>9:continue
+                    if side>0 and 12<x<23 and y>9:continue
+                    tree(x,y,rng.uniform(5.8,8.4),'Oak' if (i+j)%3 else 'Maple',rot=rng.randint(0,359))
+            for i in range(5):
+                x=side*(10+i*4.1);y=-25+rng.uniform(-1.2,1.2)
+                if side>0 and x>12:continue
+                bamboo(x,y,4.8)
+        r2_notes.append('dense broad tree canopy, not sparse decorative trees')
         features=['dense tree groves','spirit pond and forest clearing','orchard and forestry service point']
     elif key=='mine':
         pave(0,-12,25,23,'work');pave(0,-24,10,8,'axis')
@@ -306,6 +346,15 @@ def build(key):
                 cyl('ore stockpile marker',xx,yy,.37,.8,.64,'ore',7,r2=.46)
             tree(s*29,4,5);bamboo(s*30,-22,4)
         box('mine rear recess',0,21,2.3,7.4,.55,4.6,'recess')
+        # Dark portal behind timber entry; large layered source rock forms roof and connected ridge.
+        box('mine entrance shadow ceiling',0,17.4,4.65,7.2,8.6,.6,'recess')
+        for side in (-1,1):
+            for i in range(5):
+                rock(side*(7.5+i*4.7),19.2,11.5,z=3.0+rng.uniform(-.4,.4),h=6.3)
+                rock(side*(10.0+i*4.7),24.1,10.0,z=4.1,h=5.6)
+            for i in range(3):
+                rock(side*(6.4+i*2.8),12.6,6.5,z=.05,h=4.5)
+        r2_notes.append('connected layered rock ridge and deep shaded entrance facade')
         for x in (-4.2,4.2):
             box('timber entrance pier',x,13,2.5,.85,.9,5.0,'darkwood')
             rock(x*1.6,15,8,h=5)
@@ -319,8 +368,8 @@ def build(key):
         asset(A(2,'JX3D academy reading hall'),'warehouse administration',0,19,22,9,maxh=9)
         for s in (-1,1):
             for y in (-9,7):
-                house(s*23,y,12,10,rot=90)
-                arcade(s*15,y,.88,90)
+                house(s*23,y,15,12,rot=90)
+                arcade(s*15,y,1.10,90)
                 for j in range(3):
                     x=s*(7+j*2.5)
                     box('timber shipping chest',x,y,.65,1.8,1.35,1.3,'timber',.08)
@@ -333,25 +382,30 @@ def build(key):
         for y in (-17,0,17):pave(0,y,W-8,5,'plain')
         for s in (-1,1):
             for y in (-9,9,23):
-                house(s*19,y,14,10,kind='cottage' if y<0 else 'store')
-                arcade(s*9.5,y,.68,90)
+                house(s*19,y,14,10,kind='store')
+                # Attached roofed porch rather than standalone empty canopy.
+                arcade(s*19,y-5.0,.84,0)
+                garden(s*9.2,y,3.7)
                 garden(s*28,y,5);tree(s*28,y+2,5.8,'Blossom' if y==9 else 'Oak')
             asset(E(9,'SOURCE_ASSEMBLY'),'residential well',s*12,-22,3,3)
         features=['six residential courts','shared paths and covered resting areas','garden/well amenities']
     elif key=='medicine':
         pave(0,0,27,26,'court');pave(0,-19,8,12,'axis');pave(0,16,49,8,'court')
-        asset(A(2,'JX3D academy reading hall'),'medicine clinic',0,17,22,10,maxh=9)
+        asset(A(2,'JX3D academy reading hall'),'medicine clinic',0,17,26,11,maxh=10)
         for s in (-1,1):
             arcade(s*18,8,1.25,90);house(s*22,18,10,8)
             for y in (-9,-1,7):
-                x=s*8.8;box('recovery couch',x,y,.53,1.4,2.8,.8,'timber')
+                x=s*8.8
+                # Actual shelter over each treatment bay; leave viewing side open.
+                arcade(x,y,.62,90)
+                box('recovery couch',x,y,.53,1.4,2.8,.8,'timber')
                 box('woven recovery mat',x,y,.98,1.26,2.6,.12,'cloth')
                 box('head rest',x,y+1.0,1.12,1.12,.55,.16,'cream')
             instance(cabinet,'apothecary storage',s*17,10,.08,1,90 if s<0 else -90)
             instance(prep,'medical preparation',s*17,2,.06,1,90)
             asset(J('AG05_JX_HERB_PLOT'),'clinic medicinal plot',s*22,-10,8,7)
             garden(s*23,-19,6);tree(s*23,-19,6.2,'Blossom')
-        features=['clinic and covered treatment wings','six recovery couches','medicine preparation and herb plots']
+        features=['clinic and covered treatment wings','six sheltered recovery couches','medicine preparation and herb plots'];r2_notes.append('six beds placed beneath treatment roofs')
     elif key=='guidance':
         pave(0,-3,30,27,'ceremony');pave(0,-20,10,10,'axis');pave(0,15,49,8,'court')
         instance(hall,'reception and induction hall',0,17,.07,(.85,.85,.87))
@@ -362,7 +416,22 @@ def build(key):
                 x=s*8;box('waiting stone seat',x,y,.43,3.0,.75,.7,'stone_edge')
             garden(s*22,-12,7);tree(s*23,-15,6.8,'Blossom');bamboo(s*27,9,4)
         cyl('reception oath platform',0,1,.2,3.4,.33,'stone_edge',8)
+        cyl('raised induction dais',0,1,.52,2.45,.35,'teal',8)
+        for side in (-1,1):
+            cyl('induction pillar plinth',side*2.9,1,.55,.70,.95,'stone_edge',8)
+            box('induction stone monument',side*2.9,1,2.05,.65,.65,2.65,'stone',.10)
+        r2_notes.append('recognizable raised induction monument')
         features=['induction and reception hall','open oath platform','waiting areas and approach garden']
+    # Large-scale landscape: fill bare side margins and frame the approach.
+    # Keep working lanes, field rows, beds, ore hauling and gate portals clear.
+    if key in ('gate','main_hall','cultivation','ren_than_duong','forge','warehouse','medicine','guidance'):
+        for side in (-1,1):
+            for i,yy in enumerate((-hh+7,-hh+15,0,hh-12)):
+                xx=side*(hw-4.0)
+                tree(xx,yy,5.7 if i%2 else 6.4,'Blossom' if i%3==0 else 'Oak',rot=side*(21+i*17))
+                if i%2==0:bamboo(side*(hw-2.8),yy+3,3.6)
+            garden(side*(hw-9),-hh+5,5.8)
+        r2_notes.append('edge groves and entry gardens; functional routes retained')
     # FL02 raster mapping per actual footprint and function. Source texture
     # remains unaltered; no hundreds of tiny modeled flagstones.
     target=out/key;target.mkdir(exist_ok=True)
@@ -375,7 +444,7 @@ def build(key):
             if iy%2:t=ImageOps.flip(t)
             atlas.paste(t,(x,y))
     ov=Image.new('RGBA',atlas.size);d=ImageDraw.Draw(ov)
-    dark=(44,67,59,196);gold=(182,151,87,198);jade=(49,100,80,104);light=(206,194,160,155)
+    dark=(35,58,50,224);gold=(192,157,88,235);jade=(46,91,72,144);light=(206,194,160,190)
     def xy(x,y):return ((x+hw)*iw/W,(hh-y)*ih/H)
     def rect(x,y,w,h,col,stroke):
         d.rectangle([xy(x-w/2,y+h/2),xy(x+w/2,y-h/2)],outline=col,width=max(1,round(stroke*iw/W)))
@@ -387,7 +456,7 @@ def build(key):
             rect(x,y,w-.85,h-.85,gold,.14)
         if style in ('ceremony','formation'):
             r=min(w,h)*.37
-            ellipse(x,y,r,dark,.42);ellipse(x,y,r-.65,gold,.24);ellipse(x,y,r-1.3,jade,.30)
+            ellipse(x,y,r,dark,.65);ellipse(x,y,r-.65,gold,.40);ellipse(x,y,r-1.3,jade,.40)
             ellipse(x,y,r*.36,gold,.25,fill=jade)
             for i in range(8):
                 a=i*math.tau/8
@@ -437,7 +506,7 @@ def build(key):
     bpy.ops.file.pack_all()
     master=target/(key+'_TSA01_MASTER.blend')
     bpy.data.libraries.write(str(master),{scene},fake_user=True,compress=True)
-    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
+    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','revision':'TSA02_GAME_SCALE_CLOSURE','parent_run':51528589553,'r2_notes':r2_notes,'key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
     def write():(target/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for name,cam in views:
