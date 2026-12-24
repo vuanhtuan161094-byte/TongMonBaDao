@@ -39,3 +39,5 @@ Use the actual source archive linked in the existing art direction, not screensh
 
 ## 2026-12-25 — Blender 5.3.1 candidate
 See [Blender skill transfer](BLENDER_SKILL_TRANSFER.md) for the eight pinned source packs and per-Factory routes. Shared art/all installer now targets 5.3.1 via blender-install.sh; set TMB_BLENDER_VERSION to an exact earlier release for reproducibility in an isolated toolchain root. The executable link changes only after official SHA-256, exact version and background bpy pass. One explicitly tagged existing toolchain workflow performs candidate render and archive recovery. Native result remains OPEN until run evidence is inspected; no new runtime, asset conversion or gameplay authorization.
+
+Blender 5.3.1 local activation verified: see [shared transfer receipt](BLENDER_SKILL_TRANSFER.md#2026-12-25--blender-531-local-activation-01). Four actual upstream scripts in blender-reviewed/ are available for scoped derivative production; other packs remain candidates.

@@ -37,3 +37,5 @@ For explicitly Blender map/landscape/terrain or Blender Procedural World Factory
 
 ## Blender 5.3.1 and cross-Factory skill transfer (2026-12-25)
 For explicitly authorized Blender work, read the shared [Blender skill transfer](../../../tools/game-production/BLENDER_SKILL_TRANSFER.md) and select its bounded discovery ID for the existing specialist. Use the exact versioned executable, actual bpy evidence, derivative copies and existing Beauty/LOCK/Visual Sync gates. 5.3.1 is the candidate target, 4.5.3 remains for exact historical reproduction. Do not auto-install upstream plugins or declare art/engine acceptance from a pin.
+
+Use the [verified local activation receipt](../../../tools/game-production/BLENDER_SKILL_TRANSFER.md#2026-12-25--blender-531-local-activation-01) for 5.3.1 recovery and four executed scripts, selecting only relevant modules through existing Factory scope. Other upstream scripts remain candidates. No blanket QA or automatic installation.
