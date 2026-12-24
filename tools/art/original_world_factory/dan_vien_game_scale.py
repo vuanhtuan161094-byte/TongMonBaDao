@@ -54,10 +54,10 @@ bpy.data.scenes.remove(sample)
 W,H=3072,2662
 stone=ImageEnhance.Color(patch).enhance(.65)
 stone=Image.blend(stone,Image.new('RGB',stone.size,(143,135,115)),.17)
-tile=stone.resize((288,288),Image.Resampling.LANCZOS)
+tile=stone.resize((432,432),Image.Resampling.LANCZOS)
 atlas=Image.new('RGB',(W,H))
-for iy,y in enumerate(range(0,H,288)):
-    for ix,x in enumerate(range(0,W,288)):
+for iy,y in enumerate(range(0,H,432)):
+    for ix,x in enumerate(range(0,W,432)):
         t=ImageOps.mirror(tile) if ix%2 else tile
         if iy%2:t=ImageOps.flip(t)
         atlas.paste(t,(x,y))
@@ -71,7 +71,7 @@ def rect(x,y,w,h,fill=None,outline=None,stroke=.1):
 def line(pts,color,w):draw.line([xy(*p) for p in pts],fill=color,width=max(1,round(w*W/60)),joint='curve')
 def circle(x,y,r,color,w,fill=None):
     draw.ellipse([xy(x-r,y+r),xy(x+r,y-r)],fill=fill,outline=color,width=max(1,round(w*W/60)))
-dark=(49,58,48,165);warm=(172,143,82,165);light=(214,193,145,110);jade=(48,82,70,110)
+dark=(40,53,48,205);warm=(190,158,88,215);light=(220,199,146,175);jade=(54,91,77,165)
 rect(0,-1,23.7,23.7,outline=dark,stroke=.45)
 rect(0,-1,22.65,22.65,outline=warm,stroke=.20)
 rect(0,-1,21.9,21.9,outline=dark,stroke=.13)
@@ -81,16 +81,17 @@ for x in (-4.1,4.1):
 for yy in (-22,-18,-14.5):
     line([(-3.55,yy),(3.55,yy)],light,.18)
 # Central 18-unit diameter formation, readable at overview scale.
-circle(0,-1,9.45,dark,.30);circle(0,-1,9.05,warm,.23)
-circle(0,-1,8.45,dark,.18);circle(0,-1,6.4,jade,.17)
-circle(0,-1,3.8,warm,.28);circle(0,-1,3.35,dark,.15)
+circle(0,-1,9.45,dark,.46);circle(0,-1,9.05,warm,.34)
+circle(0,-1,8.45,dark,.25);circle(0,-1,6.4,jade,.26)
+circle(0,-1,3.8,warm,.38);circle(0,-1,3.35,dark,.24)
 for i in range(8):
     a=i*math.tau/8
     pts=[]
     for j in range(65):
         t=j/64;rad=3.6+4.1*math.sin(math.pi*t);ang=a+.22*math.sin(math.tau*t)
         pts.append((rad*math.cos(ang),-1+rad*math.sin(ang)))
-    line(pts,warm,.23)
+    line(pts,dark,.49)
+    line(pts,warm,.30)
     # Four-point stone inlay at each outer sector, sized for game camera.
     ca,sa=math.cos(a),math.sin(a)
     def rot(r,d):return (r*ca-d*sa,-1+r*sa+d*ca)
@@ -105,9 +106,15 @@ atlas_path=out/'FL02_R10_COURTYARD_ARTWORK.png';atlas.save(atlas_path,optimize=T
 # hidden placements. Replace with one union mesh, non-overlapping UV quads.
 old=bpy.data.collections.get('AK04_R08_CONTINUOUS_SITE_PAVING');assert old
 hidden=[];old_faces=0
-for ob in old.all_objects:
+for ob in list(old.all_objects):
+    if ob is None:continue
     if ob.type=='MESH':old_faces+=len(ob.data.polygons)
-    ob.hide_render=True;ob.hide_set(True);hidden.append(ob.name)
+    ob.hide_render=True
+    if ob.name in bpy.context.view_layer.objects:ob.hide_set(True)
+    hidden.append(ob.name)
+# Hide the derived paving collection itself as well: collection instances and
+# hidden view-layer objects must not leave the R09 floor visible.
+old.hide_render=True
 regions=[(0,-1,24,24),(0,-19.4,9,13.2),(0,13.1,26,4.5),
  (-20,-13.7,16,3.2),(20,-13.7,16,3.2),(-20,12.4,16,3.2),(20,12.4,16,3.2),
  (-20.7,-.8,2.3,24),(20.4,-1,14.6,24)]
@@ -134,10 +141,10 @@ floor.data.materials.append(mat)
 # Monumental silhouette: enlarge hall as a whole, including its decorative
 # instance transforms, without scaling the whole site or modifying source data.
 grand=bpy.data.collections.get('R06_GRAND_ALCHEMY_HALL_3_STOREYS');assert grand
-targets=set(grand.all_objects)
+targets={ob for ob in grand.all_objects if ob is not None}
 prefix=('AK01_main_column_','AK01_second_tier_','AK01_third_tier_','AK02_top_ridge_','AK02_corner_','AK03_ground_panel_','AK03_tier_','AK03_','AK04_palace_rail_','tier_','roof_corner_fin_','top_ridge_fin_','top_ridge_pearl_','hall_silk_lantern_')
 for ob in scene.objects:
-    if ob.name.startswith(prefix):targets.add(ob)
+    if ob is not None and ob.name.startswith(prefix):targets.add(ob)
 pivot=Vector((0,18.1,0))
 T=Matrix.Translation(pivot)@Matrix.Diagonal((1.13,1.06,1.05,1))@Matrix.Translation(-pivot)
 for ob in targets:ob.matrix_world=T@ob.matrix_world
@@ -158,13 +165,18 @@ def duplicate_instance(source,name,location,scale=None,rotation=None):
     return ob
 annex=bpy.data.objects.get('small_annex')
 if annex:
-    annex.hide_render=True;annex.hide_set(True);hidden.append(annex.name)
+    annex.hide_render=True
+    if annex.name in bpy.context.view_layer.objects:annex.hide_set(True)
+    hidden.append(annex.name)
 duplicate_instance(gallery,'R10 matching west medicinal pavilion',(-21.7,18,.06),(1.13,1.13,1.13),0)
 # Add matching covered walks on the rear side wings, using a common existing
 # roof palette; retain the actual AM01 production workshop and storehouse.
 for side in (-1,1):
     ob=bpy.data.objects.get('covered_walk_%s'%side)
-    if ob:ob.hide_render=True;ob.hide_set(True);hidden.append(ob.name)
+    if ob:
+        ob.hide_render=True
+        if ob.name in bpy.context.view_layer.objects:ob.hide_set(True)
+        hidden.append(ob.name)
     duplicate_instance(gallery,'R10 matching rear gallery %s'%side,(side*16.6,13.8,.06),(.79,.79,.79),0)
 # Larger foliage groups, positioned in open edge gardens, not on walking lanes.
 for n,source,pos,scale,rot in [
