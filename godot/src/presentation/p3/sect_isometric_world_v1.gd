@@ -4002,7 +4002,9 @@ func _draw_pve_actor(data: Dictionary) -> void:
         # No added gameplay events or duplicate legacy weapon attachment.
         if is_pve_open_field():
             var side_facing := Vector2.RIGHT if screen_facing.x >= 0.0 else Vector2.LEFT
-            drawn = preload("res://src/presentation/p3/r16_motion.gd").paint(self,id,action,foot,screen_facing,age,crowd_scale,visual)
+            drawn = preload("res://src/presentation/p3/r17_motion.gd").paint(self,id,action,foot,screen_facing,age,crowd_scale,visual)
+            if not drawn:
+                drawn = preload("res://src/presentation/p3/r16_motion.gd").paint(self,id,action,foot,screen_facing,age,crowd_scale,visual)
             if not drawn:
                 drawn = JX_DIRECT_PREVIEW.draw_actor(self,id,sex,action,foot,screen_facing,age,crowd_scale,visual)
             if not drawn:
@@ -4216,6 +4218,8 @@ func _draw_pve_nameplates() -> void:
                     offset = 76.0
         if ally and has_meta(&"r16_bar") and id == OS.get_environment("TMB_R16_ACTOR"):
             offset = float(get_meta(&"r16_bar"))
+        if ally and not OS.get_environment("TMB_R17_PACK").is_empty():
+            offset = float(preload("res://src/presentation/p3/r17_motion.gd").bars.get(id,offset))
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
         var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,17.0+height if show_name else height+4.0))
