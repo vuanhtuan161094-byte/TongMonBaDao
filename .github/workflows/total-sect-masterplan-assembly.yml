@@ -1,0 +1,190 @@
+name: TSM01 total sect masterplan assembly
+on:
+  push:
+    paths:
+      - '.github/workflows/total-sect-masterplan-assembly.yml'
+      - 'tools/art/original_world_factory/total_sect_masterplan_assembly.py'
+      - 'tools/art/original_world_factory/total_sect_masterplan_tsm01.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    if: contains(github.event.head_commit.message, '[tsm01-assembly]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore locked gate
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA03-editable-gate-0cefa9144da3a46ceda543127319e741c1ffbfad
+          run-id: 51542858640
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/gate
+      - name: Restore locked main_hall
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA01-editable-main_hall-c04f779cbfd4d1e946bd6c4235eb101460509443
+          run-id: 51532660371
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/main_hall
+      - name: Restore locked cultivation
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA01-editable-cultivation-c04f779cbfd4d1e946bd6c4235eb101460509443
+          run-id: 51532660371
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/cultivation
+      - name: Restore locked ren_than_duong
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA01-editable-ren_than_duong-c04f779cbfd4d1e946bd6c4235eb101460509443
+          run-id: 51532660371
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/ren_than_duong
+      - name: Restore locked alchemy_hall
+        uses: actions/download-artifact@v4
+        with:
+          name: R11-game-scale-editable-4b3880e8fb2b93439bed4f5f5cc14644360a4b97
+          run-id: 51507277054
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/alchemy_hall
+      - name: Restore locked forge
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA03-editable-forge-0cefa9144da3a46ceda543127319e741c1ffbfad
+          run-id: 51542858640
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/forge
+      - name: Restore locked spirit_field
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA01-editable-spirit_field-705ad781e8e926567a668efe98cc4416dd7c31ef
+          run-id: 51528589553
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/spirit_field
+      - name: Restore locked linh_forest
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA04-editable-linh_forest-cd8cfb4ee622b2d79fc933eaa1b34d0409310645
+          run-id: 51553918901
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/linh_forest
+      - name: Restore locked mine
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA04-editable-mine-cd8cfb4ee622b2d79fc933eaa1b34d0409310645
+          run-id: 51553918901
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/mine
+      - name: Restore locked warehouse
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA01-editable-warehouse-c04f779cbfd4d1e946bd6c4235eb101460509443
+          run-id: 51532660371
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/warehouse
+      - name: Restore locked residence
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA01-editable-residence-c04f779cbfd4d1e946bd6c4235eb101460509443
+          run-id: 51532660371
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/residence
+      - name: Restore locked medicine
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA01-editable-medicine-c04f779cbfd4d1e946bd6c4235eb101460509443
+          run-id: 51532660371
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/medicine
+      - name: Restore locked guidance
+        uses: actions/download-artifact@v4
+        with:
+          name: TSA03-editable-guidance-0cefa9144da3a46ceda543127319e741c1ffbfad
+          run-id: 51542858640
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/masters/guidance
+      - name: Restore source-library-index
+        uses: actions/download-artifact@v4
+        with:
+          name: source-library-index
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-library/source-library-index
+      - name: Restore source-library-em-am
+        uses: actions/download-artifact@v4
+        with:
+          name: source-library-em-am
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-library/source-library-em-am
+      - name: Restore source-library-golden-a
+        uses: actions/download-artifact@v4
+        with:
+          name: source-library-golden-a
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-library/source-library-golden-a
+      - name: Restore source-library-gv03-04
+        uses: actions/download-artifact@v4
+        with:
+          name: source-library-gv03-04
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-library/source-library-gv03-04
+      - name: Restore actual EM01 capture used in R11
+        uses: actions/download-artifact@v4
+        with:
+          name: R11-game-scale-beauty-4b3880e8fb2b93439bed4f5f5cc14644360a4b97
+          run-id: 51507277054
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/r11-beauty
+      - name: Install pinned Blender and Pillow
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR="$RUNNER_TEMP/tsm-blender"
+          RELEASE=https://download.blender.org/release/Blender5.0
+          ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+          mkdir -p "$DIR"
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/$ARCHIVE" -o "$DIR/$ARCHIVE"
+          curl --fail --silent --show-error --location --retry 4 --retry-all-errors "$RELEASE/blender-5.0.1.sha256" -o "$DIR/blender-5.0.1.sha256"
+          (cd "$DIR" && awk -v name="$ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+          tar -xf "$DIR/$ARCHIVE" -C "$DIR" --strip-components=1
+          PYVER=$("$DIR/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
+          test -n "$PYVER"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm-deps" 'Pillow==11.3.0'
+      - name: Assemble 13 exact master scenes and render
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/tsm-output"
+          mkdir -p "$OUT"
+          SCRIPT=tools/art/original_world_factory/total_sect_masterplan_assembly.py
+          python3 -m py_compile "$SCRIPT"
+          "$RUNNER_TEMP/tsm-blender/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/masters" "$RUNNER_TEMP/source-library" "$RUNNER_TEMP/r11-beauty" "$OUT" "$RUNNER_TEMP/tsm-deps" 2>&1 | tee "$OUT/blender.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSM01-beauty-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsm-output/*.png
+            ${{ runner.temp }}/tsm-output/receipt.json
+            ${{ runner.temp }}/tsm-output/blender.log
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSM01-editable-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsm-output/*.blend
+            ${{ runner.temp }}/tsm-output/receipt.json
+            ${{ runner.temp }}/tsm-output/*ARTWORK.png
+            ${{ runner.temp }}/tsm-output/*TILE.png
+          if-no-files-found: warn
+          retention-days: 30
