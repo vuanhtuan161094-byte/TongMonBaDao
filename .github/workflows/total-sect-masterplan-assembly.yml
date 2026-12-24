@@ -1,4 +1,4 @@
-name: TSM03 grand mountain sect
+name: TSM04 plains sect
 on:
   push:
     paths:
@@ -10,7 +10,7 @@ permissions:
   actions: read
 jobs:
   assemble:
-    if: contains(github.event.head_commit.message, '[tsm03-assembly]')
+    if: contains(github.event.head_commit.message, '[tsm04-assembly]')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -136,20 +136,6 @@ jobs:
           run-id: 51393491171
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/source-library/source-library-gv03-04
-      - name: Restore source-library-golden-b
-        uses: actions/download-artifact@v4
-        with:
-          name: source-library-golden-b
-          run-id: 51393491171
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/source-library/source-library-golden-b
-      - name: Restore source-library-jx3d-sect
-        uses: actions/download-artifact@v4
-        with:
-          name: source-library-jx3d-sect
-          run-id: 51393491171
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/source-library/source-library-jx3d-sect
       - name: Restore actual EM01 capture used in R11
         uses: actions/download-artifact@v4
         with:
@@ -184,7 +170,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: TSM03-beauty-${{ github.sha }}
+          name: TSM04-beauty-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsm-output/*.png
             ${{ runner.temp }}/tsm-output/receipt.json
@@ -194,7 +180,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: TSM03-editable-${{ github.sha }}
+          name: TSM04-editable-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsm-output/*.blend
             ${{ runner.temp }}/tsm-output/receipt.json
