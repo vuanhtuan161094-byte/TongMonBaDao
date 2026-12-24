@@ -101,6 +101,10 @@ Owner reuploaded both exact original #108102 archives. **Original acquisition PA
 - Attempted private Drive backup of both exact uploaded snapshots via Files upload; returned source_file_inaccessible for both. No durable Drive copy claimed. User uploads remain current source evidence.
 - Next: one native HD actor export with original skeleton, weights, physical bones and actual animation from official JX3 tooling or an already-rigged native source; validate identity/compatibility before transfer to R4. No additional speculative rig reconstruction on static #108102.
 
+### JX3 R9.2 — isolated deformation evidence, 2026-12-24
+
+[Source, 50-bone measurements, renders and replay](../../../../tools/game-production/character-studio/r9_2/README.md). Independent Drive ZIP reads match both R9.1 pins. Native data absent from those files. R8-Fit **fails** isolated shoulder elevation. Both arms separate while 148/148 R and 120/120 L outer shoulder samples stay fixed. Left fingers absent. Verify left elbow and ankle against anatomical landmarks. Separate R8 strike relies on 80 keyed hem corrections, peak on/off difference 364.032 mm at frame 80. Diagnostic evidence only. Preserve R4, R7.2 rejection, R10 investigation and all LOCK/HOLD. No asset replacement, new rig, runtime change, CI or merge.
+
 ### JX3 NATIVE CHARACTER ACQUISITION — R10, 2026-12-24
 
 Owner authorizes original archive Drive persistence repair and native rigged JX3 source investigation; asks whether professional custom rigging is viable if native unavailable. **Original source persistence PASS; native JX3 rig acquisition remains OPEN; existing rigged donor reference inspection executed.** No R4 material/geometry/LOCK change, R7.2 remains rejected, no new target rig, retarget, runtime or main merge.
