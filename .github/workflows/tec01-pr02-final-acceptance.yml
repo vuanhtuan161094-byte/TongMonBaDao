@@ -1,0 +1,118 @@
+name: TEC01 P-R02 V3 final acceptance
+on:
+  push:
+    branches: [qa/pr02-v3-final-acceptance-20261224]
+    paths: [.github/workflows/tec01-pr02-final-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium harness
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01 HTML in Chromium
+        shell: bash
+        run: |
+          mkdir -p tec01-evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          source = Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          assert subprocess.check_output(['git','hash-object',str(source)], text=True).strip() == '2807258ab6626b339ff3610c80c079e5e9cea44e'
+          out = Path('tec01-evidence').resolve()
+          baseline = out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','a2012fd7a6ab69d1a1627bf2b8d08803f5f67109:docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html']))
+          errors, checks = [], []
+          def check(name, ok, details=None):
+              checks.append(dict(name=name, passed=bool(ok), details=details))
+              if not ok:
+                  print('FAIL',name,details,flush=True)
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda err:errors.append(str(err)))
+              page.goto(source.as_uri())
+              page.wait_for_function('!!window.TEC01 && !!window.TEC01.observe()')
+              page.wait_for_timeout(150)
+              old=context.new_page()
+              old.on('pageerror',lambda err:errors.append('baseline: '+str(err)))
+              old.goto(baseline.as_uri())
+              old.wait_for_function('!!window.TEC01')
+              check('full page boots',page.locator('#tecCanvas').count()==1)
+              check('canvas native size',page.locator('#tecCanvas').evaluate('(c)=>[c.width,c.height]')==[1280,720])
+              families=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02']
+              for family in families:
+                  v=page.evaluate('(family)=>{TEC01.selectFamily(family);return TEC01.run(1.5).family}',family)
+                  check('full UI selects '+family,v==family)
+              cases=[dict(family=f,age=2,level=75,scene='boss') for f in families[:-1]]
+              cases += [dict(family='P-R02',age=a,level=l,source=s,scene='boss') for a,l in [(0,1),(0,50),(0,100),(1,1),(1,49),(1,50),(1,100),(2,1),(2,49)] for s in ['linkArmorE','linkResist','linkFinish','linkFlip','natural']]
+              js='o=>JSON.stringify(createModel(o).run(6))'
+              for o in cases:
+                  check('prior parity '+json.dumps(o,sort_keys=True),page.evaluate(js,o)==old.evaluate(js,o))
+              def cfg(source,variant='auto',team=False,age=2,level=50,wall=False):
+                  page.evaluate('''o=>{TEC01.selectFamily('P-R02');const el=id=>document.getElementById(id);el('tecAge').value=o.age;el('tecMastery').value=o.level;el('tecScene').value='boss';el('indSource').value=o.source;el('tecWall').checked=o.wall;TEC01.reset();el('indVariant').value=o.variant;TEC01.reset();if(o.team)el('indTeamMode').click();}''',dict(source=source,variant=variant,team=team,age=age,level=level,wall=wall))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              cfg('natureStable')
+              page.evaluate('TEC01.run(1.0)')
+              snap('01-bieu-mach')
+              page.evaluate('TEC01.run(1.0)')
+              snap('02-hoa-tuy')
+              page.evaluate('TEC01.run(1.0)')
+              snap('03-duy-tri-tuy-mach')
+              page.screenshot(path=str(out/'04-full-ui.png'))
+              page.evaluate('TEC01.run(9)')
+              stable=page.evaluate('TEC01.observe()')
+              check('stationary E-only transforms',stable['stats']['natureInner']>0 and stable['stats']['linkF']==0,stable['stats'])
+              cfg('natureStable','inherit')
+              inherited=page.evaluate('TEC01.run(12)')
+              check('new divine improves stable boss',stable['stats']['damage']>inherited['stats']['damage'],[stable['stats']['damage'],inherited['stats']['damage']])
+              cfg('natureZero')
+              zero=page.evaluate('TEC01.run(12)')
+              check('reject zero rate exactly once',zero['stats']['natureTrials']==1 and zero['stats']['natureRejected']==1)
+              cfg('natureNeutral')
+              neutral=page.evaluate('TEC01.run(12)')
+              check('neutral no trial',neutral['stats']['natureTrials']==0)
+              cfg('natureImmune')
+              immune=page.evaluate('TEC01.run(12)')
+              check('immune no conversion',immune['stats']['natureInner']==0)
+              cfg('naturePhase')
+              phase=page.evaluate('TEC01.run(12)')
+              check('phase changes preserve ledger',all(abs(r['grant']-r['remaining']-r['paid']-r['discard']-r['neutralized'])<1e-6 for r in phase['roots']))
+              cfg('natureStable',team=True)
+              page.evaluate('TEC01.run(1.8)')
+              snap('05-six-disciples')
+              page.screenshot(path=str(out/'06-team-ui.png'))
+              check('six disciple UI',len(page.evaluate('TEC01.observe().actors'))==6)
+              team=page.evaluate("createModel({family:'P-R02',source:'natureStable',age:2,level:50,team:true,bossHp:100000}).run(12)")
+              check('six independent memories',len(set(m['owner'] for m in team['natureMemory']))==6)
+              cfg('natureStable',wall=True)
+              check('wall no damage',page.evaluate('TEC01.run(8).stats.damage')==0)
+              check('no browser errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob='2807258ab6626b339ff3610c80c079e5e9cea44e',sha256=hashlib.sha256(source.read_bytes()).hexdigest(),checks=checks,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks), 'Acceptance gate failed'
+          PY
+      - name: Upload runtime proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tec01-pr02-v3-browser-evidence
+          path: tec01-evidence/
+          if-no-files-found: error
