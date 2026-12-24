@@ -6,7 +6,7 @@ root,out=map(Path,sys.argv[sys.argv.index('--')+1:])
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.name='DAN_VIEN_R05_THREE_STOREY_GRAND_HALL'
+scene.name='DAN_VIEN_R06_PALACE_CRAFT'
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 index=next(root.rglob('archive-index.json'))
@@ -151,38 +151,137 @@ ns['palette']('indigo')
 # Keep new architecture candidate isolated. Existing JX3D/AM/EM/GV source geometry is untouched.
 for name,color,rough,metal,grain in [
     ('wood',(.27,.048,.025),.48,0,.16),('wood_light',(.44,.19,.065),.48,0,.13),
-    ('tile',(.045,.14,.16),.39,.08,.15),('rib',(.075,.22,.23),.36,.08,.12),
-    ('ridge',(.075,.11,.11),.38,.1,.1),('stone',(.44,.43,.38),.68,0,.12),
+    ('tile',(.032,.075,.061),.52,.04,.24),('rib',(.055,.14,.107),.44,.07,.21),
+    ('ridge',(.045,.085,.070),.44,.10,.16),('stone',(.38,.36,.31),.77,0,.25),
     ('ivory',(.74,.67,.49),.63,0,.1),('bronze',(.55,.31,.085),.3,.65,.12)]:
     ns['mat'](name,color,rough,metal,grain)
 cube,rod,post,roof,tube,mesh=[ns[k] for k in ('cube','rod','post','roof','tube_batch','mesh')]
+# ACA Builder principles: separated pan/cap tiles, drip edge, ridge, beam
+# and dougong hierarchy. Independent offline implementation, not ACA native output.
+for n,col,r,m,g in [
+    ('tile_light',(.071,.17,.12),.43,.06,.20),('tile_dark',(.033,.092,.073),.48,.04,.20),
+    ('paint_teal',(.047,.19,.16),.52,0,.18),('paint_red',(.30,.055,.035),.50,0,.16),
+    ('carved_stone',(.54,.50,.43),.76,0,.22),('stone_dark',(.25,.24,.21),.81,0,.20)]:
+    ns['mat'](n,col,r,m,g)
+ridge_fin=select(J,['upturned ridge fin'],'source_ridge_fin',False)
+ridge_pearl=select(J,['bronze ridge pearl'],'source_ridge_pearl',False)
+bridge_post=select(J,['bridge post'],'source_fence_post',False)
 before=set(bpy.data.objects)
 cy=10.7
 # True stepped volumes, plinth, front stair and connected core. Coordinates local to hall.
 def block(name,x,y,z,w,d,h,m,bev=.035):
     return cube(name,(x,cy+y,z),(w,d,h),m,bev)
 block('grand stone platform',0,0,.38,21.4,10.4,.76,'stone',.11)
-block('platform upper course',0,0,.84,20.5,9.6,.20,'ivory',.05)
+block('platform upper course',0,0,.84,20.5,9.6,.20,'carved_stone',.05)
+block('platform lower moulding',0,0,.16,21.55,10.52,.17,'carved_stone',.045)
+block('platform cornice',0,0,.68,21.60,10.56,.15,'carved_stone',.045)
+for side in (-1,1):
+    for i in range(11):
+        x=side*(3.65+i*.61)
+        block('stone plinth recessed panel',x,-5.22,.42,.53,.065,.34,'stone_dark',.025)
+        block('stone plinth raised tablet',x,-5.27,.42,.41,.045,.24,'carved_stone',.025)
+    for i in range(8):
+        y=-4.65+i*1.28
+        block('side stone recessed panel',side*10.73,y,.41,.06,1.08,.34,'stone_dark',.025)
+        block('side stone relief panel',side*10.78,y,.41,.05,.92,.24,'carved_stone',.02)
+# Stone balustrade: leave the central stair aperture unobstructed.
+def stone_rail(x1,y1,x2,y2,z):
+    a=Vector((x1,cy+y1,z));b=Vector((x2,cy+y2,z));length=(b-a).length
+    count=max(1,round(length/1.24));along=(b-a).normalized()
+    for i in range(count+1):
+        pos=a+(b-a)*(i/count);x,y=pos.x,pos.y-cy
+        block('stone balustrade pier',x,y,z+.39,.23,.23,.78,'carved_stone',.045)
+        block('stone pier cap',x,y,z+.82,.31,.31,.13,'carved_stone',.045)
+    for i in range(count):
+        A=a+(b-a)*(i/count);B=a+(b-a)*((i+1)/count)
+        for dz,r in [(.15,.075),(.60,.09)]:
+            rod(A+Vector((0,0,dz)),B+Vector((0,0,dz)),r,'carved_stone','stone handrail',12)
+        for j in (.27,.50,.73):
+            pos=A+(B-A)*j
+            rod(pos+Vector((0,0,.19)),pos+Vector((0,0,.55)),.055,'carved_stone','stone baluster',10)
+for side in (-1,1):
+    stone_rail(side*3.45,-4.72,side*10.10,-4.72,.94)
+    stone_rail(side*10.10,-4.72,side*10.10,4.65,.94)
 for k in range(5):
     block('central ceremonial stair %d'%k,0,-5.7+k*.22,.09+k*.085,6.2,1.58-k*.21,.18+k*.17,'stone',.025)
 # Lower roof rings have real open inner boundaries; upper floors do not
 # sit on or intersect a closed pitched roof. Each core rises from beams.
-def eave_ring(w,d,iw,idd,z,rise):
+def eave_ring(w,d,iw,idd,z,rise,top=False):
+    # Each roof panel has its own solid roof deck, alternating pan and cap
+    # strips, discrete overlapping tiles, individual end disks and hip trim.
     for side in range(4):
         def pt(u,t):
             xw=w/2+(iw-w)/2*t;yd=d/2+(idd-d)/2*t
             x,y=(u*xw,(1 if side==0 else -1)*yd) if side<2 else ((1 if side==2 else -1)*xw,u*yd)
             return (x,cy+y,z+rise*(.22*t+.78*t*t)+.38*abs(u)**6*(1-t)**2)
-        nu=max(24,int((w if side<2 else d)*6));nt=12
+        nu=max(24,int((w if side<2 else d)*6));nt=14
         v=[pt(-1+2*i/nu,j/nt) for j in range(nt+1) for i in range(nu+1)]
         fs=[(j*(nu+1)+i,j*(nu+1)+i+1,(j+1)*(nu+1)+i+1,(j+1)*(nu+1)+i) for j in range(nt) for i in range(nu)]
         if side in (0,3):fs=[tuple(reversed(a)) for a in fs]
-        o=mesh('open-core curved glazed eave',v,fs,'tile',True)
-        mod=o.modifiers.new('Eave thickness','SOLIDIFY');mod.thickness=.12;mod.offset=-1
-        n=max(18,round((w if side<2 else d)/.22))
-        tube('ceramic tile runs',[[(x,y,z0+.05) for x,y,z0 in [pt(-1+2*i/n,j/16) for j in range(17)]] for i in range(n+1)],.043,'rib')
-        tube('bronze capped eave edge',[[pt(-1+2*i/48,0) for i in range(49)]],.073,'bronze',8)
-        for u in (-1,1):tube('hip ridge',[[pt(u,j/20) for j in range(21)]],.084,'ridge',8)
+        o=mesh('curved glazed roof deck',v,fs,'tile',True)
+        mod=o.modifiers.new('Eave thickness','SOLIDIFY');mod.thickness=.14;mod.offset=-1
+        n=max(14,round((w if side<2 else d)/.29))
+        rows=max(5,round((Vector(pt(0,0))-Vector(pt(0,1))).length/.36))
+        batches={m:([],[]) for m in ('rib','tile_light','tile_dark')}
+        def add_tile(u,ta,tb,material,cap):
+            vv,ff=batches[material];off=len(vv)
+            # Arc across tile, with a small overlap along the slope.
+            for t in (ta,(ta+tb)/2,tb):
+                P=Vector(pt(u,t))
+                A=Vector(pt(max(-1,u-.002),t));B=Vector(pt(min(1,u+.002),t))
+                axis=B-A
+                if axis.length<1e-7:axis=Vector((1,0,0)) if side<2 else Vector((0,1,0))
+                axis.normalize()
+                radius=max(.015,min(.12,(Vector(pt(min(1,u+1/n),t))-P).length*.83))
+                for k in range(7):
+                    q=math.pi*k/6
+                    vv.append(tuple(P+axis*(math.cos(q)*radius)+Vector((0,0,.045+math.sin(q)*(.10 if cap else .027)))))
+            for k in range(2):
+                for j in range(6):
+                    ff.append((off+k*7+j,off+k*7+j+1,off+(k+1)*7+j+1,off+(k+1)*7+j))
+            ff.append(tuple(off+j for j in range(7)))
+        for col in range(n):
+            u=-1+(2*col+1)/n
+            for row in range(rows):
+                ta=row/rows;tb=min(.999,(row+1.12)/rows)
+                if tb<=ta:continue
+                add_tile(u,ta,tb,('rib','tile_light','tile_dark')[(col*13+row*7)%3],True)
+                if col<n-1:add_tile(u+1/n,ta,tb,'tile_dark' if (col+row)%3 else 'rib',False)
+        for matname,(vv,ff) in batches.items():
+            if vv:mesh('individual overlapping ceramic tiles '+matname,vv,ff,matname,False)
+        tube('dark eave fascia',[[pt(-1+2*i/48,0) for i in range(49)]],.12,'ridge',10)
+        tube('gold eave fillet',[[tuple(Vector(pt(-1+2*i/48,0))+Vector((0,0,-.10))) for i in range(49)]],.035,'bronze',8)
+        for u in (-1,1):
+            tube('raised hip ridge',[[tuple(Vector(pt(u,j/24))+Vector((0,0,.10))) for j in range(25)]],.14,'ridge',10)
+        # End discs at exposed caps, one merged mesh, facing outside.
+        vv=[];ff=[]
+        for col in range(n):
+            u=-1+(2*col+1)/n;P=Vector(pt(u,0))+Vector((0,0,.065))
+            axis=Vector(pt(min(1,u+.002),0))-Vector(pt(max(-1,u-.002),0));axis.normalize()
+            off=len(vv)
+            for k in range(12):
+                q=math.tau*k/12;vv.append(tuple(P+axis*(.105*math.cos(q))+Vector((0,0,.105*math.sin(q)))))
+            ff.append(tuple(range(off,off+12)))
+        mesh('decorative roof tile end discs',vv,ff,'tile_light',False)
+    # Recover genuine small JX3D crest components; separate from generated roof.
+    for sx in (-1,1):
+        for sy in (-1,1):
+            inst('roof_corner_fin_%s_%s_%s'%(round(z,2),sx,sy),ridge_fin,sx*(w/2-.20),cy+sy*(d/2-.18),z+.30,.68,.40,0 if sx>0 else 180,max_height=.72)
+    if top:
+        tube('top roof ridge cap',[[(iw*(-.5+i/40),cy,z+rise+.13+.15*abs(-1+2*i/40)**6) for i in range(41)]],.18,'ridge',12)
+        for sx in (-1,1):
+            inst('top_ridge_fin_%s'%sx,ridge_fin,sx*(iw/2-.10),cy,z+rise+.08,1.1,.38,0 if sx>0 else 180,max_height=1.12)
+            inst('top_ridge_pearl_%s'%sx,ridge_pearl,sx*(iw/2-.63),cy,z+rise+.18,.32,.32,max_height=.32)
+# Layered bracket arms and blocks. Visual timber hierarchy, not structural certification.
+def dougong(x,y,z,scale):
+    for k in range(3):
+        zz=z+k*.15*scale;ww=(.48+k*.29)*scale
+        block('dougong bearing block',x,y,zz,.34*scale,.34*scale,.17*scale,'paint_teal',.018)
+        block('dougong transverse arm',x,y,zz+.075*scale,ww,.20*scale,.13*scale,'paint_red',.025)
+        block('dougong projecting arm',x,y,zz+.10*scale,.20*scale,ww,.14*scale,'paint_teal',.025)
+        for side in (-1,1):
+            block('dougong end seat',x+side*(ww*.42),y,zz+.14*scale,.20*scale,.25*scale,.13*scale,'wood_light',.018)
+            block('dougong gold end',x,y+side*(ww*.42),zz+.14*scale,.23*scale,.11*scale,.11*scale,'bronze',.015)
 levels=[(0.94,18.5,8.2,3.65,7),(6.05,12.8,5.8,2.95,5),(10.45,8.4,3.9,2.65,3)]
 for li,(z,w,d,h,bays) in enumerate(levels,1):
     block('storey %d floor beam'%li,0,0,z+.07,w+.34,d+.34,.14,'wood_light')
@@ -194,12 +293,24 @@ for li,(z,w,d,h,bays) in enumerate(levels,1):
     for i in range(bays+1):
         x=-w/2+w*i/bays
         for y in (-d/2,d/2):
-            post(x,cy+y,z+.10,h-.10)
-            block('capital bracket',x,y,z+h-.20,.65,.60,.26,'wood_light')
-            block('gold bracket seat',x,y,z+h-.43,.40,.43,.15,'bronze',.02)
+            # Thicker lacquered column, separate foot, collar and capitals.
+            rr=.205 if li==1 else (.17 if li==2 else .145)
+            block('carved column foot',x,y,z+.09,.52,.52,.18,'carved_stone',.055)
+            rod((x,cy+y,z+.18),(x,cy+y,z+h-.44),rr,'wood','main lacquer column',24)
+            for dz in (.20,.33,h-.57):
+                rod((x,cy+y,z+dz),(x,cy+y,z+dz+.065),rr*1.13,'bronze','column collar',20)
+            dougong(x,y,z+h-.50,1.0 if li==1 else .82)
     for y in (-d/2,d/2):
         block('long lintel',0,y,z+h-.08,w+.55,.32,.31,'wood')
-        block('painted fascia',0,y,z+h+.10,w+.72,.24,.15,'bronze')
+        block('painted fascia',0,y,z+h+.10,w+.72,.24,.20,'paint_teal')
+        # Colored beam panels with gold framing and repeated geometric medallions.
+        for i in range(bays):
+            x=-w/2+(i+.5)*w/bays
+            face_y=y+(.20 if y>0 else -.20)
+            block('painted beam inset',x,face_y,z+h-.06,w/bays*.78,.055,.27,'paint_teal',.025)
+            block('gold framed beam medallion',x,face_y+(.04 if y>0 else -.04),z+h-.06,.40,.05,.20,'bronze',.035)
+            block('red medallion core',x,face_y+(.07 if y>0 else -.07),z+h-.06,.22,.05,.12,'paint_red',.025)
+            dougong(x,y,z+h-.43,.71 if li==1 else .62)
     for side in (-1,1):
         block('cross lintel',side*w/2,0,z+h-.08,.30,d+.55,.31,'wood')
     # Symmetric lattice panels on upper floors; leave central ground portal open.
@@ -211,27 +322,83 @@ for li,(z,w,d,h,bays) in enumerate(levels,1):
             block('lattice vertical',x-ww*.44+j*ww*.22,-cored/2-.085,z+h*.49,.05,.075,h*.73,'wood_light',.005)
         for j in range(4):
             block('lattice horizontal',x,-cored/2-.085,z+h*.20+j*h*.18,ww,.075,.05,'wood_light',.005)
+    # Lower central entrance has its own door frame, lintel and plaque.
+    if li==1:
+        yy=-cored/2-.16
+        for x in (-1.20,1.20):
+            block('central portal frame',x,yy,z+1.35,.19,.22,2.65,'wood_light',.035)
+        block('central portal lintel',0,yy,z+2.73,2.75,.24,.25,'wood_light',.03)
+        block('ceremonial plaque frame',0,-d/2-.23,z+h-.68,3.25,.23,.66,'bronze',.045)
+        block('ceremonial plaque dark inset',0,-d/2-.37,z+h-.68,2.98,.10,.47,'ink',.025)
+        # Abstract seal relief, no unsupported glyph or font dependency.
+        for side in (-1,1):
+            block('plaque border ornament',side*1.23,-d/2-.45,z+h-.68,.20,.06,.33,'bronze',.025)
+        for j in range(3):
+            block('plaque central seal',0,-d/2-.45,z+h-.80+j*.12,.67-.10*j,.06,.058,'bronze',.012)
+    else:
+        # Open upper gallery front rails with posts anchored on floor beam.
+        for i in range(bays):
+            a=-w/2+w*i/bays;b=-w/2+w*(i+1)/bays
+            for dz,rr in ((.15,.045),(.65,.062)):
+                rod((a,cy-d/2,z+dz),(b,cy-d/2,z+dz),rr,'wood_light','upper gallery rail',10)
+            for j in (.22,.43,.65,.83):
+                x=a+(b-a)*j
+                rod((x,cy-d/2,z+.16),(x,cy-d/2,z+.64),.033,'wood','upper gallery spindle',10)
     if li<3:
         nz,nw,nd,_,_=levels[li]
         eave_ring(w+2.25,d+1.75,nw-.12,nd-.12,z+h+.16,nz-(z+h+.16))
     else:
-        roof(w+1.9,d+1.7,z+h+.18,1.95,ridge_ratio=.56,corner=.48,cx=0,cy=cy)
+        eave_ring(w+1.9,d+1.7,(w+1.9)*.56,.035,z+h+.18,1.95,top=True)
     # genuine JX3D silk lantern geometry, in the existing source library
     for side in (-1,1):
         inst('tier_%d_lantern_%s'%(li,side),lantern,side*w*.32,cy-d/2-.12,z+h-.83,.58,.58,max_height=.72)
 # Move generated architectural geometry into its own candidate collection.
-grand=bpy.data.collections.new('R05_GRAND_ALCHEMY_HALL_3_STOREYS');scene.collection.children.link(grand)
+grand=bpy.data.collections.new('R06_GRAND_ALCHEMY_HALL_3_STOREYS');scene.collection.children.link(grand)
 for o in set(bpy.data.objects)-before:
     # Only move geometry actually linked to the live construction collection.
     # Appended source-library meshes are never unlinked from their template.
     if o.type=='EMPTY' or o.name.startswith('tier_') or bpy.context.collection not in o.users_collection:continue
     for cc in list(o.users_collection):cc.objects.unlink(o)
     grand.objects.link(o)
-supplements.append({'role':'grand_hall','collection':grand.name,'status':'NEW_ARCHITECTURE_CANDIDATE','reason':'AM02 is one-storey; use existing factory.py roof craft and independent tiered structural cores','storeys':3,'height_approx':15.3,'footprint':[21.4,10.4]})
+supplements.append({'role':'grand_hall','collection':grand.name,'status':'NEW_ARCHITECTURE_CANDIDATE','reason':'R05 craft upgrade: segmented cap/pan tiles, JX3D crest pieces, layered dougong, stone balustrades, thick lacquer posts; ACA Builder principles implemented independently','storeys':3,'height_approx':15.3,'footprint':[21.4,10.4]})
 
 inst('medicine_store',store,14.4,12.2,.08,6.7,6.6,max_height=5.7)
 inst('small_annex',cottage,-14.4,12.0,.08,6.7,6.6,max_height=5.2)
-holds.append({'role':'entry_gate','reason':'R02 entrance building obstructed axis; use open arrival and real railing until authentic gate recovered'})
+# Build an actual through-gate candidate, as the original matching gate
+# is still unresolved. Preserve the clear axis and matching hall palette.
+gate_before=set(bpy.data.objects)
+gy=-14.0
+for x in (-3.40,3.40):
+    cube('gate carved stone foot',(x,gy,.16),(.68,.68,.32),'carved_stone',.06)
+    rod((x,gy,.32),(x,gy,2.95),.20,'wood','gate lacquer pillar',20)
+    rod((x,gy,2.66),(x,gy,2.80),.24,'bronze','gate collar',20)
+    for k in range(3):
+        cube('gate bracket arm',(x,gy,2.75+k*.15),(.65+k*.24,.33,.14),'paint_teal' if k%2 else 'wood_light',.025)
+        cube('gate projecting bracket',(x,gy,2.80+k*.15),(.30,.62+k*.25,.13),'paint_red',.025)
+cube('gate main cross beam',(0,gy,3.12),(7.4,.38,.30),'wood',.045)
+cube('gate plaque frame',(0,gy-.26,2.77),(2.7,.18,.44),'bronze',.035)
+cube('gate plaque inset',(0,gy-.37,2.77),(2.44,.09,.31),'ink',.02)
+roof(8.2,2.25,3.36,1.03,ridge_ratio=.58,corner=.33,cx=0,cy=gy)
+for side in (-1,1):
+    inst('gate_silk_lantern_%s'%side,lantern,side*2.58,gy-.36,2.00,.50,.50,max_height=.55)
+entry_col=bpy.data.collections.new('R06_THROUGH_GATE_CANDIDATE');scene.collection.children.link(entry_col)
+for ob in set(bpy.data.objects)-gate_before:
+    if ob.type=='EMPTY' or bpy.context.collection not in ob.users_collection:continue
+    for cc in list(ob.users_collection):cc.objects.unlink(ob)
+    entry_col.objects.link(ob)
+supplements.append({'role':'entry_gate','collection':entry_col.name,'status':'NEW_CANDIDATE_ONLY','reason':'R05 open entry lacks true gate; reuse factory roof and JX3D lantern, clear central passage'})
+# Use real straight timber boundaries rather than R05 curved bridge rails.
+def boundary(role,x1,y1,x2,y2):
+    a=Vector((x1,y1,.03));b=Vector((x2,y2,.03));n=max(1,math.ceil((b-a).length/1.75))
+    for i in range(n+1):
+        q=a+(b-a)*i/n
+        if bridge_post:
+            inst(role+'_post_%d'%i,bridge_post,q.x,q.y,q.z,.19,.19,max_height=.74)
+        else:
+            rod(q,q+Vector((0,0,.70)),.075,'wood','boundary post',12)
+    for dz,rr in ((.25,.044),(.53,.065)):
+        rod(a+Vector((0,0,dz)),b+Vector((0,0,dz)),rr,'wood','straight timber rail',12)
+
 for n,(x,y) in enumerate([(-14.6,-5.0),(-9.8,-5.0),(-14.6,1.25),(-9.8,1.25)],1):
     inst('herb_bed_%02d'%n,herb,x,y,.05,4.2,5.2)
 inst('water_well',well,-13.9,-11.3,.05,3.0,2.7,max_height=2)
@@ -245,10 +412,9 @@ inst('drying_rack',rack,15.5,-5.1,.10,2.4,2.4,max_height=2.4)
 inst('medicine_cabinet',cabinet,13.2,6.1,.10,2.8,1.4,max_height=2.6)
 # Low railing is genuine source geometry, not a mislabeled wall.
 for side in [-1,1]:
-    inst('entry_rail_%s'%side,rail,side*7.0,-15.2,.05,6.6,.30,max_height=1.2)
-    for n,y in enumerate([-9.3,-1.4,6.5]):
-        inst('outer_rail_%s_%s'%(side,n),rail,side*17.6,y,.05,.3,7.2,90,max_height=1.2)
-    inst('rear_rail_%s'%side,rail,side*11.9,15.5,.05,7.0,.3,max_height=1.2)
+    boundary('entry_rail_%s'%side,side*4.0,-15.2,side*17.5,-15.2)
+    boundary('outer_rail_%s'%side,side*17.5,-15.2,side*17.5,15.5)
+    boundary('rear_rail_%s'%side,side*11.1,15.5,side*17.5,15.5)
     inst('covered_walk_%s'%side,cloister,side*12.4,7.1,.08,5.3,2.5,max_height=3.7)
     inst('entry_plant_%s'%side,garden,side*7.8,-12.3,.035,5.8,3.7,max_height=1.6)
     inst('blossom_%s'%side,bloom,side*15.0,13.4,.035,4.6,4.6,max_height=5.6)
@@ -322,6 +488,35 @@ else:
         t=i*math.tau/12
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.09,location=(1.075*math.cos(t),-1+1.075*math.sin(t),1.35))
         move(bpy.context.object,gild)
+    # Raised cloud-scroll belt on bronze, petal collar and octagonal base trim.
+    # Original R01 candidate geometry remains the foundation for all nine.
+    relief_before=set(bpy.data.objects)
+    ns['M']['furnace_relief']=gild;ns['M']['furnace_dark']=dark
+    paths=[]
+    for i in range(12):
+        mid=math.tau*(i+.5)/12
+        for mirror in (-1,1):
+            path=[]
+            for j in range(25):
+                t=j/24;ang=mid+mirror*(.015+.22*t)
+                zz=1.28+.105*math.sin(math.tau*t)*(.45+.55*t)
+                rr=1.094-.06*max(0,(1.40-zz)/.3)
+                path.append((rr*math.cos(ang),-1+rr*math.sin(ang),zz))
+            paths.append(path)
+    tube('cast cloud scroll relief',paths,.021,'furnace_relief',8)
+    lid_paths=[]
+    for i in range(12):
+        ang=math.tau*i/12
+        for side in (-1,1):
+            lid_paths.append([((.77-.51*t)*math.cos(ang+side*.12*math.sin(math.pi*t)),-1+(.77-.51*t)*math.sin(ang+side*.12*math.sin(math.pi*t)),2.16+.44*t) for t in [j/16 for j in range(17)]])
+    tube('lotus petal lid relief',lid_paths,.025,'furnace_relief',8)
+    lathe('plinth dark inset course',[(1.42,.12),(1.49,.12),(1.49,.16),(1.42,.16)],dark,8)
+    lathe('plinth bronze perimeter',[(1.27,.255),(1.32,.255),(1.32,.285),(1.27,.285)],gild,8)
+    lathe('upper vent crown',[(.14,2.75),(.26,2.75),(.29,2.83),(.18,2.90),(.10,2.92)],gild,32)
+    for ob in set(bpy.data.objects)-relief_before:
+        if c in ob.users_collection:continue
+        for cc in list(ob.users_collection):cc.objects.unlink(ob)
+        c.objects.link(ob)
     supplements.append({'role':'hero_furnace','collection':c.name,'status':'NEW_CANDIDATE_ONLY','reason':'No identifiable alchemy furnace in 2058 collections or source inventory/holds; unnamed merged geometry cannot be ruled out','position':[0,-1,0]})
 for role,a in [('workbench',bench),('drying_rack',rack),('medicine_cabinet',cabinet),('jar',jar),('cart',cart),('courtyard_wall',wall),('lantern',lantern),('bamboo',bamboo)]:
     if a is None:holds.append({'role':role,'reason':'no verified identifiable source match; no proxy created'})
@@ -383,13 +578,13 @@ elif any(a['role']=='hero_furnace' for a in supplements):
         transform=Matrix.Translation(center)@Matrix.Diagonal((1.90,1.90,1.90,1.0))@Matrix.Translation(-center)
         for ob in c.objects:ob.matrix_world=transform@ob.matrix_world
         furnace_record=next(a for a in supplements if a['role']=='hero_furnace')
-        furnace_record['revision']='R05 retains R04 grand furnace 1.90x and 8 shared-source production furnaces 0.58x'
+        furnace_record['revision']='R06 raised cloud relief, lid petals and base trim; retains 1.90x hero and 8 linked 0.58x production furnaces'
         furnace_record['production_instances']=station_records
 scene.camera=views[0][1]
 bpy.ops.file.pack_all()
 dest=out/'PILOT_DAN_VIEN_MASTER.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
-rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'architecture_revision':'R05_THREE_STOREY_GRAND_HALL','visual_production_stations':station_records,'gameplay_reference':{'file':'godot/src/simulation/building/building_system.gd','base_worker_slots':2,'worker_slot_every':10,'max_level':100,'note':'visual layout only; no worker, job, save or gameplay changes'},'images':{}}
+rec={'status':'BEAUTY_CANDIDATE_NOT_LOCKED','source_index_sha256':sha(index),'source_catalogue_count':len(catalog),'source_library_count':len(manifests),'used_libraries':sorted(verified),'layout':{'r05_footprint':[37,33],'coordinate_system':'local centered, north +Y, entrance south','units':'planning units, not real metres'},'placements':placements,'holds':holds,'supplements':supplements,'master_sha256':sha(dest),'architecture_revision':'R06_PALACE_CRAFT','parent_render_run':51486447150,'visual_production_stations':station_records,'gameplay_reference':{'file':'godot/src/simulation/building/building_system.gd','base_worker_slots':2,'worker_slot_every':10,'max_level':100,'note':'visual layout only; no worker, job, save or gameplay changes'},'images':{}}
 def write(): (out/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
 write()
 for name,cam in views:
