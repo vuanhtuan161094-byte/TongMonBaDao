@@ -467,6 +467,16 @@ const PVE_SCHOOL_CONTACT := {
     "dual_blade":preload("res://art/pve_v8/dual_blade_contact_6cel.svg")
 }
 var pve_clock := 0.0
+var r18_player = preload("res://src/presentation/p3/r18_motion.gd").new()
+var r18_ids: Dictionary = {}
+func enable_r18_visuals(directory: String, ids: Array) -> void:
+    r18_player = preload("res://src/presentation/p3/r18_motion.gd").new()
+    r18_player.pack = directory
+    r18_player.links = OS.get_environment("TMB_R18_LINKS")
+    r18_ids.clear()
+    for actor_id in ids:
+        r18_ids[str(actor_id)] = true
+
 var _pve_last_visual_encounter_id := ""
 var pve_source_atlas := CombatV5SourceAAtlas.new()
 const PVE_MONSTER_ANIMATION_ATLAS_SCRIPT := preload("res://src/presentation/p3/monster_animation_atlas_v1.gd")
@@ -1806,7 +1816,7 @@ func _draw_pve_stone_details() -> void:
 
 # Ground decals are independent regions of the ground page, beneath actors.
 # Sparse deterministic placement is cached per visible chunk.
-func _draw_pve_atlas_decals() -> void:
+func _draw_pve_atlas_decals(target:CanvasItem) -> void:
     # The new source contains tiles and props, not legacy bamboo decals.
     # Biome ground detail is delivered by the authored material layers.
     if pve_world_atlas_entries.is_empty() or not pve_realm_art_profile.is_empty():
@@ -1840,7 +1850,7 @@ func _draw_pve_atlas_decals() -> void:
             var rect: Rect2=row["rect"]
             if _visible_world(rect.get_center()):
                 var tex: Texture2D=row["texture"]
-                draw_texture_rect(tex,rect,false,Color(1,1,1,0.78))
+                target.draw_texture_rect(tex,rect,false,Color(1,1,1,0.78))
                 pve_world_atlas_used[str(row["id"])]=true
 
 # P04: cached noninteractive forest-floor fringe outside the original 192x192
@@ -3550,6 +3560,70 @@ func _draw_master_roads() -> void:
         if mesh.get_surface_count() > 0:
             draw_mesh(mesh,paving)
 
+var r18_ground:SubViewport
+var r18_transform:Transform2D
+var r18_ground_ready:=false
+# Explicit fixed-camera review only. Moving the camera returns to the live base.
+func r18_cache_fixed_ground() -> void:
+    if r18_ids.is_empty() or not pve_landscape or not is_pve_open_field() or r18_ground!=null: return
+    r18_transform=get_global_transform_with_canvas()
+    r18_ground=SubViewport.new()
+    r18_ground.size=Vector2i(_view_size())
+    r18_ground.render_target_update_mode=SubViewport.UPDATE_ONCE
+    add_child(r18_ground)
+    r18_ground.canvas_transform=r18_transform
+    var ground:=Node2D.new()
+    ground.draw.connect(_paint_world_base.bind(ground))
+    r18_ground.add_child(ground)
+    await RenderingServer.frame_post_draw
+    r18_ground_ready=true
+    queue_redraw()
+
+func _paint_world_base(target:CanvasItem) -> void:
+    # Ground layer first: cached meshes remain valid for all camera positions.
+    # Visibility still uses the original active_chunks and the existing camera.
+    var stone_field := pve_landscape and is_pve_open_field()
+    if stone_field and pve_world_atlas_entries.has(_pve_fringe_ground_id()):
+        target.draw_mesh(_pve_polish_fringe(),pve_open_field_ground_texture)
+        if not pve_realm_art_profile.is_empty():
+            pve_world_atlas_used[_pve_fringe_ground_id()]=true
+    for chunk_id in active_chunks:
+        var ground := (pve_open_field_ground_texture if pve_open_field_ground_texture != null else PVE_STONE_CLEARING) if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
+        if _master_active():
+            ground = master_art.material_texture("meadow")
+        target.draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
+    if stone_field:
+        # All seven ground materials are regions of the same atlas texture.
+        pve_world_atlas_used[_pve_base_ground_id()]=true
+        # R02 terrain contains the route, shoulders and vegetation materials
+        # already. Skip the old six texture overlays to preserve sharpness.
+        if _pve_uses_natural_basin():
+            # Separate original biome texture page; do not sample atlas UVs
+            # against the 3072px land page. Bank below water, deep above shallow.
+            var water_page: Texture2D=pve_world_atlas_pages["biome_ground"]
+            for layer in [4,0,2]:
+                for chunk_id in active_chunks:
+                    var basin_mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                    if basin_mesh.get_surface_count()>0:
+                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+                        target.draw_mesh(basin_mesh,water_page)
+        elif _pve_uses_natural_cave() and not _pve_uses_premium_cave():
+            var cave_page: Texture2D=pve_world_atlas_pages["biome_ground"]
+            for layer in [0,3,2,1]:
+                for chunk_id in active_chunks:
+                    var cave_mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                    if cave_mesh.get_surface_count()>0:
+                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+                        target.draw_mesh(cave_mesh,cave_page)
+        elif not _pve_uses_natural_ground():
+            for chunk_id in active_chunks:
+                for layer in [0,2,3,4,5,1]:
+                    var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
+                    if mesh.get_surface_count()>0:
+                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
+                        target.draw_mesh(mesh,pve_open_field_ground_texture)
+            _draw_pve_atlas_decals(target)
+
 func _draw() -> void:
     if imperial_native_active:
         _draw_native_view()
@@ -3565,49 +3639,11 @@ func _draw() -> void:
             draw_rect(Rect2(at-Vector2(300,40),Vector2(600,80)),Color("17342f"))
             draw_string(font,at-Vector2(290,-4),"MAP01 MASTER: "+master_art.status,HORIZONTAL_ALIGNMENT_CENTER,580,18,Color("e7c879"))
         return
-    # Ground layer first: cached meshes remain valid for all camera positions.
-    # Visibility still uses the original active_chunks and the existing camera.
-    var stone_field := pve_landscape and is_pve_open_field()
-    if stone_field and pve_world_atlas_entries.has(_pve_fringe_ground_id()):
-        draw_mesh(_pve_polish_fringe(),pve_open_field_ground_texture)
-        if not pve_realm_art_profile.is_empty():
-            pve_world_atlas_used[_pve_fringe_ground_id()]=true
-    for chunk_id in active_chunks:
-        var ground := (pve_open_field_ground_texture if pve_open_field_ground_texture != null else PVE_STONE_CLEARING) if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
-        if _master_active():
-            ground = master_art.material_texture("meadow")
-        draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
-    if stone_field:
-        # All seven ground materials are regions of the same atlas texture.
-        pve_world_atlas_used[_pve_base_ground_id()]=true
-        # R02 terrain contains the route, shoulders and vegetation materials
-        # already. Skip the old six texture overlays to preserve sharpness.
-        if _pve_uses_natural_basin():
-            # Separate original biome texture page; do not sample atlas UVs
-            # against the 3072px land page. Bank below water, deep above shallow.
-            var water_page: Texture2D=pve_world_atlas_pages["biome_ground"]
-            for layer in [4,0,2]:
-                for chunk_id in active_chunks:
-                    var basin_mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
-                    if basin_mesh.get_surface_count()>0:
-                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
-                        draw_mesh(basin_mesh,water_page)
-        elif _pve_uses_natural_cave() and not _pve_uses_premium_cave():
-            var cave_page: Texture2D=pve_world_atlas_pages["biome_ground"]
-            for layer in [0,3,2,1]:
-                for chunk_id in active_chunks:
-                    var cave_mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
-                    if cave_mesh.get_surface_count()>0:
-                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
-                        draw_mesh(cave_mesh,cave_page)
-        elif not _pve_uses_natural_ground():
-            for chunk_id in active_chunks:
-                for layer in [0,2,3,4,5,1]:
-                    var mesh:=_pve_painterly_edge_mesh(chunk_id,layer)
-                    if mesh.get_surface_count()>0:
-                        pve_world_atlas_used[_pve_layer_ground_id(layer)]=true
-                        draw_mesh(mesh,pve_open_field_ground_texture)
-            _draw_pve_atlas_decals()
+    if r18_ground_ready and is_instance_valid(r18_ground) and get_global_transform_with_canvas()==r18_transform and Vector2(r18_ground.size)==_view_size() and pve_landscape and is_pve_open_field():
+        var inv:=r18_transform.affine_inverse()
+        draw_texture_rect(r18_ground.get_texture(),Rect2(inv*Vector2.ZERO,inv*_view_size()-inv*Vector2.ZERO),false)
+    else:
+        _paint_world_base(self)
     if _master_active():
         _draw_master_roads()
         _draw_sect_estate_border()
@@ -4002,7 +4038,10 @@ func _draw_pve_actor(data: Dictionary) -> void:
         # No added gameplay events or duplicate legacy weapon attachment.
         if is_pve_open_field():
             var side_facing := Vector2.RIGHT if screen_facing.x >= 0.0 else Vector2.LEFT
-            drawn = preload("res://src/presentation/p3/r17_motion.gd").paint(self,id,action,foot,screen_facing,age,crowd_scale,visual)
+            if r18_ids.has(id) and pve_battle != null:
+                drawn = r18_player.paint(self,id,action,foot,screen_facing,age,crowd_scale,visual,pve_clock,pve_battle.encounter_id)
+            if not drawn:
+                drawn = preload("res://src/presentation/p3/r17_motion.gd").paint(self,id,action,foot,screen_facing,age,crowd_scale,visual)
             if not drawn:
                 drawn = preload("res://src/presentation/p3/r16_motion.gd").paint(self,id,action,foot,screen_facing,age,crowd_scale,visual)
             if not drawn:
@@ -4025,6 +4064,7 @@ func _draw_pve_actor(data: Dictionary) -> void:
             var source: Rect2 = monster_frame["source"]
             var anchor: Vector2 = monster_frame["anchor"]
             var scale_factor := float(monster_frame["scale"])*crowd_scale
+            if not r18_ids.is_empty(): scale_factor *= 1.36
             var flip_h := bool(monster_frame.get("flip_h",false))
             var transform_scale := Vector2(-scale_factor if flip_h else scale_factor,scale_factor)
             var tint := Color.WHITE
@@ -4220,6 +4260,8 @@ func _draw_pve_nameplates() -> void:
             offset = float(get_meta(&"r16_bar"))
         if ally and not OS.get_environment("TMB_R17_PACK").is_empty():
             offset = float(preload("res://src/presentation/p3/r17_motion.gd").bars.get(id,offset))
+        if ally and r18_ids.has(id) and r18_player.states.has(id):
+            offset = float(r18_player.states[id].offset)
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
         var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,17.0+height if show_name else height+4.0))
