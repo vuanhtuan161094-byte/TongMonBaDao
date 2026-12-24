@@ -112,46 +112,48 @@ jobs:
           printf '%s\n' '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=play/"><title>Tông Môn Bá Đạo — Chơi Game</title></head><body><a href="play/">Chơi Tông Môn Bá Đạo</a></body></html>' > _site/index.html
           touch _site/.nojekyll
 
-      - name: Cache verified Godot 4.7.2 Web no-threads template
+      - name: Cache verified Godot 4.8 Web no-threads template
         id: godot-template-cache
         uses: actions/cache@v4
         with:
           path: |
-            ~/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip
-            ~/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_debug.zip
-          key: tmb-godot-4.7.2-web-nothreads-release-debug-f298490b-v2
+            ~/.local/share/godot/export_templates/4.8.stable/web_nothreads_release.zip
+            ~/.local/share/godot/export_templates/4.8.stable/web_nothreads_debug.zip
+          key: tmb-godot-4.8-web-nothreads-release-debug-b8469c09-v1
 
       - name: Cache official Godot Linux editor archive
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/tmb-godot/godot.zip
-          key: tmb-godot-linux-4.7.2-cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+          key: tmb-godot-linux-4.8-df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
 
-      - name: Download verified official Godot 4.7.2 Linux editor
+      - name: Download verified official Godot 4.8 Linux editor
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/tmb-godot"
           if ! test -s "$RUNNER_TEMP/tmb-godot/godot.zip"; then
             curl -fL --retry 3 --connect-timeout 30 -o "$RUNNER_TEMP/tmb-godot/godot.zip" \
-              "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+              "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
           fi
-          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/tmb-godot/godot.zip" | sha256sum -c -
+          echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  $RUNNER_TEMP/tmb-godot/godot.zip" | sha256sum -c -
           unzip -oq "$RUNNER_TEMP/tmb-godot/godot.zip" -d "$RUNNER_TEMP/tmb-godot"
-          chmod +x "$RUNNER_TEMP/tmb-godot/Godot_v4.7.2-stable_linux.x86_64"
-          "$RUNNER_TEMP/tmb-godot/Godot_v4.7.2-stable_linux.x86_64" --headless --version
+          chmod +x "$RUNNER_TEMP/tmb-godot/Godot_v4.8-stable_linux.x86_64"
+          version="$("$RUNNER_TEMP/tmb-godot/Godot_v4.8-stable_linux.x86_64" --headless --version)"
+          echo "$version"
+          [[ "$version" == 4.8.stable.official.* ]]
 
-      - name: Download verified official 4.7.2 release and debug Web templates when not cached
+      - name: Download verified official 4.8 release and debug Web templates when not cached
         if: steps.godot-template-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail
           curl -fL --retry 3 --connect-timeout 30 -o "$RUNNER_TEMP/tmb-godot/templates.tpz" \
-            "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz"
-          echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  $RUNNER_TEMP/tmb-godot/templates.tpz" | sha256sum -c -
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+            "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz"
+          echo "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  $RUNNER_TEMP/tmb-godot/templates.tpz" | sha256sum -c -
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
           for variant in release debug; do
-            template="$HOME/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_${variant}.zip"
+            template="$HOME/.local/share/godot/export_templates/4.8.stable/web_nothreads_${variant}.zip"
             unzip -p "$RUNNER_TEMP/tmb-godot/templates.tpz" "templates/web_nothreads_${variant}.zip" > "$template"
             test -s "$template"
             unzip -tq "$template" | tail -n 1
@@ -162,7 +164,7 @@ jobs:
         run: |
           set -euo pipefail
           for variant in release debug; do
-            test -s "$HOME/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_${variant}.zip"
+            test -s "$HOME/.local/share/godot/export_templates/4.8.stable/web_nothreads_${variant}.zip"
           done
 
       - name: Stage Vietnamese facility fonts (Noto, system package)
@@ -398,7 +400,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.7.2-stable_linux.x86_64"
+          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.8-stable_linux.x86_64"
           test -s godot/export_presets.cfg
           test -s godot/scenes/p3/p3_2_landscape_sect.tscn
           mkdir -p "$RUNNER_TEMP/one-game-export-proof"
@@ -443,7 +445,7 @@ jobs:
           fi
           # Keep the exported Godot files together, not as copy-by-commit releases.
           printf '%s\n' "Source PR #72 HEAD: $GITHUB_SHA" > _site/play/build-info.txt
-          printf '%s\n' "Godot 4.7.2 / WebGL2 / single-thread" >> _site/play/build-info.txt
+          printf '%s\n' "Godot 4.8 / WebGL2 / single-thread" >> _site/play/build-info.txt
           # Measure actual shipped core files; do not infer size from the Git tree.
           total_bytes=0
           for file in index.html index.js index.wasm index.pck; do
@@ -517,7 +519,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s _site/play/index.pck
-          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.7.2-stable_linux.x86_64"
+          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.8-stable_linux.x86_64"
           command -v xvfb-run >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1; }
           DATA="$(mktemp -d "$RUNNER_TEMP/production-ux-audit.XXXXXX")"
           trap 'rm -rf "$DATA"' EXIT
@@ -544,7 +546,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s _site/play/index.pck
-          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.7.2-stable_linux.x86_64"
+          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.8-stable_linux.x86_64"
           command -v xvfb-run >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1; }
           DATA="$(mktemp -d "$RUNNER_TEMP/imperial-ui-full.XXXXXX")"
           trap 'rm -rf "$DATA"' EXIT
@@ -582,7 +584,7 @@ jobs:
           python3 -m pip install Pillow==11.3.0
           python3 tools/vfx/stage_vfx_web_review.py \
             --source godot --destination "$RUNNER_TEMP/tmb-vfx-web-stage"
-          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.7.2-stable_linux.x86_64"
+          GODOT="$RUNNER_TEMP/tmb-godot/Godot_v4.8-stable_linux.x86_64"
           STAGE="$RUNNER_TEMP/tmb-vfx-web-stage"
           "$GODOT" --headless --path "$STAGE" --editor --import 2>&1 | tee "$RUNNER_TEMP/vfx-web-import.log"
           if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load script|Failed to load resource' "$RUNNER_TEMP/vfx-web-import.log"; then exit 1; fi

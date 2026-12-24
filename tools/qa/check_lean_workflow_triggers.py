@@ -76,14 +76,14 @@ def main() -> int:
     if (
         "actions/cache@v4" not in smoke_text
         or "path: godot/.godot" not in smoke_text
-        or "key: godot-import-${{ runner.os }}-4.7.2-" not in smoke_text
+        or "key: godot-import-${{ runner.os }}-4.8-" not in smoke_text
         or manual_only not in smoke_text
     ):
         errors.append("ci-smoke.yml: full import cache must stay Godot-version scoped and manual-only")
-    if "4.7.2" not in smoke_text or "Strict project import and script scan" not in smoke_text:
+    if "4.8" not in smoke_text or "Strict project import and script scan" not in smoke_text:
         errors.append("ci-smoke.yml: pinned Godot strict project/script scan must remain available")
     if smoke_text.count(manual_only) != 2 or "strict_project_scan" in smoke_text:
-        errors.append("ci-smoke.yml: strict scan and its cache must be limited to manual acceptance runs")
+        errors.append("ci-smoke.yml: manual strict scan and its cache must remain limited to manual acceptance runs")
     if "'godot/src/**'" not in smoke_text or "'godot/scenes/**'" not in smoke_text:
         errors.append("ci-smoke.yml: automatic smoke must stay scoped to product code and scenes")
     if "'!godot/tests/**'" not in smoke_text or "'!godot/outputs/**'" not in smoke_text:
@@ -97,15 +97,15 @@ def main() -> int:
         errors.append("ci-smoke.yml: experimental Labs must stay out of automatic smoke paths")
     if "Canonical save and warehouse smoke" not in smoke_text or "safe_02_warehouse_migration_test.gd" not in smoke_text:
         errors.append("ci-smoke.yml: canonical Save/Warehouse smoke must stay enabled")
-    seed_script = ROOT / "tools/qa/seed_godot_global_class_registry.py"
-    seed_registry = ROOT / "tools/qa/cache/godot_4_7_2/global_script_class_cache.cfg"
+    registry_verifier = ROOT / "tools/qa/verify_godot_48_registry.py"
     if (
-        "Seed validated Godot 4.7.2 class registry for push smoke" not in smoke_text
+        "Generate Godot 4.8 class registry by strict import for push smoke" not in smoke_text
         or "if: ${{ github.event_name == 'push' }}" not in smoke_text
-        or not seed_script.is_file()
-        or not seed_registry.is_file()
+        or not registry_verifier.is_file()
+        or "python3 tools/qa/verify_godot_48_registry.py" not in smoke_text
+        or "test -s godot/.godot/global_script_class_cache.cfg" not in smoke_text
     ):
-        errors.append("ci-smoke.yml: push smoke must bootstrap the validated, pinned Godot class registry")
+        errors.append("ci-smoke.yml: push smoke must generate and verify a fresh Godot 4.8 class registry")
 
     if errors:
         print("LEAN_CI FAIL", file=sys.stderr)

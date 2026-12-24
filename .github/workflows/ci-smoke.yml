@@ -69,8 +69,7 @@ on:
       - 'tools/art/original_world_factory/compose_imperial_workers_gif.py'
       - 'tools/qa/check_lean_workflow_triggers.py'
       - 'tools/qa/install_godot_linux.sh'
-      - 'tools/qa/seed_godot_global_class_registry.py'
-      - 'tools/qa/cache/godot_4_7_2/**'
+      - 'tools/qa/verify_godot_48_registry.py'
 
 permissions:
   contents: read
@@ -317,7 +316,6 @@ jobs:
           for p in source_art outputs .vfx_transfer labs; do test ! -e "$p"; done
           test -f godot/project.godot
           test -f tools/qa/check_lean_workflow_triggers.py
-          test -f tools/qa/cache/godot_4_7_2/global_script_class_cache.cfg
           python3 - <<'PY'
           import json, pathlib, subprocess
           root=pathlib.Path.cwd()
@@ -332,23 +330,29 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/tmb-godot/godot.zip
-          key: tmb-godot-linux-4.7.2-cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
-      - name: Install pinned Godot 4.7.2
+          key: tmb-godot-linux-4.8-df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+      - name: Install pinned Godot 4.8
         shell: bash
         env:
           TMB_GODOT_ARCHIVE: ${{ runner.temp }}/tmb-godot/godot.zip
         run: bash tools/qa/install_godot_linux.sh
-      - name: Restore Godot 4.7.2 project import cache
+      - name: Restore Godot 4.8 project import cache
         if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/cache@v4
         with:
           path: godot/.godot
-          key: godot-import-${{ runner.os }}-4.7.2-${{ hashFiles('godot/project.godot', 'godot/**/*.import') }}
+          key: godot-import-${{ runner.os }}-4.8-${{ hashFiles('godot/project.godot', 'godot/**/*.import') }}
           restore-keys: |
-            godot-import-${{ runner.os }}-4.7.2-
-      - name: Seed validated Godot 4.7.2 class registry for push smoke
+            godot-import-${{ runner.os }}-4.8-
+      - name: Generate Godot 4.8 class registry by strict import for push smoke
         if: ${{ github.event_name == 'push' }}
-        run: python3 tools/qa/seed_godot_global_class_registry.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(godot --headless --version | cut -d. -f1-3)" = "4.8.stable"
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --quit
+          test -s godot/.godot/global_script_class_cache.cfg
+          python3 tools/qa/verify_godot_48_registry.py
       - name: Strict project import and script scan
         if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
@@ -707,7 +711,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: godot/.godot/imported
-          key: tmb-earned-import-${{ runner.os }}-4.7.2-${{ steps.late_game_cache_key.outputs.asset_key }}
+          key: tmb-earned-import-${{ runner.os }}-4.8-${{ steps.late_game_cache_key.outputs.asset_key }}
       - name: Late-game QA — full Source A assets import
         id: late_game_import
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]') || contains(github.event.head_commit.message, '[paid-prep-qa]') || contains(github.event.head_commit.message, '[pvf02-world-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
@@ -1135,7 +1139,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install official Godot 4.7.2 binary
+      - name: Install official Godot 4.8 binary
         shell: bash
         run: bash tools/qa/install_godot_linux.sh
 

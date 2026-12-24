@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root="${GAME_TOOLCHAIN_HOME:-$HOME/.cache/game-production-v1}"
+root="${GAME_TOOLCHAIN_HOME:-$HOME/.cache/game-production-v2}"
 py="$root/venv/bin/python"
+export PATH="$root/bin:$PATH"
 out="${1:?output directory required}"
 mkdir -p "$out"
 export TOOL_PROOF="$out" QT_QPA_PLATFORM=offscreen

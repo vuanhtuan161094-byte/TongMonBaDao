@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Shared pinned Linux installer; optional archive cache is verified on every use.
 set -euo pipefail
-url="https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
-sha="cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+url="https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+sha="df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 archive="${TMB_GODOT_ARCHIVE:-$tmp/godot.zip}"
@@ -18,4 +18,8 @@ else
 fi
 verify "$archive"
 unzip -q "$archive" -d "$tmp"
-sudo install -m 0755 "$tmp/Godot_v4.7.2-stable_linux.x86_64" /usr/local/bin/godot
+sudo install -m 0755 "$tmp/Godot_v4.8-stable_linux.x86_64" /usr/local/bin/godot
+
+version="$(godot --headless --version)"
+[[ "$version" == 4.8.stable.official.* ]] || { echo "Unexpected Godot version: $version" >&2; exit 1; }
+echo "GODOT_VERSION=$version"

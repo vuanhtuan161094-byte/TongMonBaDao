@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Official Godot 4.7.2 can return exit 0 while emitting script errors.
+# Godot may return exit 0 while emitting script errors; preserve strict rejection.
 # Any GDScript, engine or renderer RID error is fatal, even on exit code 0.
 set -euo pipefail
 log_dir="${RUNNER_TEMP:-/tmp}/tmb_godot_strict"

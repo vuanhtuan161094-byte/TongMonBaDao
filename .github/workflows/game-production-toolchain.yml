@@ -23,8 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26.15.1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15.3'
       - name: Install isolated tools
+        env:
+          GAME_TOOLCHAIN_PYTHON: python
         run: bash tools/game-production/install.sh all
       - name: Verify tools
         run: bash tools/game-production/smoke.sh "$RUNNER_TEMP/game-toolchain-evidence"
@@ -58,7 +63,7 @@ jobs:
             /tools/luna/
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26.15.1'
       - name: Exact HEAD and committed router syntax
         shell: bash
         run: |

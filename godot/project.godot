@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Tong Mon Ba Dao"
 run/main_scene="res://scenes/p3/p3_2_landscape_sect.tscn"
-config/features=PackedStringArray("4.7")
+config/features=PackedStringArray("4.8")
 
 [display]
 
