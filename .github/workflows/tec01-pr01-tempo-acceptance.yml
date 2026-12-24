@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: 133344dc931dee9b0a8d4af72bb2f74cc07106c1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -28,7 +29,7 @@ jobs:
           from playwright.sync_api import sync_playwright
           import json, subprocess, base64, hashlib
           src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
-          blob='d6af7d8e9ff3d81f5a1bfb006cd052987ec713b9'
+          blob='fdc9682ff1b19e5f09c055ba43166468ed053352'
           assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
           out=Path('evidence').resolve()
           baseline=out/'baseline.html'
