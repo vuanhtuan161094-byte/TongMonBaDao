@@ -53,7 +53,7 @@ for site in sites:
     obj=bpy.data.objects.new('SITE_'+k,None);compound.objects.link(obj)
     obj.instance_type='COLLECTION';obj.instance_collection=wrapper
     obj.location=(site['x'],site['y'],site['z'])
-    obj['input_sha256']=site['sha256'];obj['source_artifact_id']=site['artifact_id']
+    obj['input_sha256']=site['sha256'];obj['source_artifact_id']=str(site['artifact_id'])  # External GitHub identifier; Blender IDProperty integer width is limited
     box=(site['x']-site['w']/2,site['x']+site['w']/2,site['y']-site['h']/2,site['y']+site['h']/2)
     assert all(not intersects(box,b) for b in bounds),k
     assert box[0]>=-W/2 and box[1]<=W/2 and box[2]>=-H/2 and box[3]<=H/2,k
