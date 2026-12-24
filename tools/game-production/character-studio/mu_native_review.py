@@ -6,11 +6,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from numba import njit
+import imageio_ffmpeg
 
 PIN="39bced3e44f2c1232501c71abf0b18d318d390ad"
 BASE="https://raw.githubusercontent.com/Ignies/OpenMu-Client-Babylon/"+PIN+"/public/game-assets/"
 HASHES={
-"Item/Sword34.glb":"5135be26c60c84d3dc9c5d74dc5cbe2f85399119",
+"Item/Sword19.glb":"5c33adc7881c81c8d87d2c2315865cb691c403cc",
 "Player/player.glb":"31e051fd76f0e43e61df08dddc1b7ff5dee42399",
 "Player/ArmorMale47.glb":"7d658f82e5f9a0b791af6656c0efc41cf9fcc371",
 "Player/ArmorMale52.glb":"409b2f0decc673dc251a9881e4371e597eb4b78e",
@@ -187,7 +188,7 @@ def scene(master,ps,sword,sword_parts,idx,t,angle,scale,center=(640,625),size=(W
 def label(im,title,sub):
  d=ImageDraw.Draw(im);d.text((40,24),title,font=font(28),fill=(231,237,241));d.text((40,62),sub,font=font(16),fill=(151,172,190));return im
 def main():
- master=GLB("Player/player.glb"); sword=GLB("Item/Sword34.glb"); sw=parts(sword)
+ master=GLB("Player/player.glb"); sword=GLB("Item/Sword19.glb"); sw=parts(sword)
  sets={}
  for i in (47,52,54):
   ps=[]
@@ -199,9 +200,9 @@ def main():
  dur=master.action(4)[0]; M=master.pose(4,dur*.25)
  vs=np.concatenate([v for ps in sets.values() for v,*_ in evalparts(ps,M)])
  print("Source rest animated bounds",vs.min(0),vs.max(0),flush=True)
- scale=510/max(vs[:,2].max()-vs[:,2].min(),1e-6)
+ scale=450/max(vs[:,2].max()-vs[:,2].min(),1e-6)
  # Ground offset shared, based on idle source bounds.
- center=(640,625+float(vs[:,2].min())*scale)
+ center=(640,610+float(vs[:,2].min())*scale)
  sheet=Image.new("RGB",(1536,720),(17,23,31))
  for j,(i,ps) in enumerate(sets.items()):
   full=label(scene(master,ps,sword,sw,4,dur*.25,30,scale,center),f"MU / Set {i:02d}","Original GLB textures | native action 04")
@@ -210,16 +211,15 @@ def main():
   label(crop,f"SET {i:02d}",f"{META['sets'][str(i)]['body_triangles']:,} body triangles")
   sheet.paste(crop,(j*512,0))
  sheet.save(OUT/"MU_comparison.png")
- # Video of both best on source completeness/recency: 47 and 54, at actual GLB time.
- # The art selection remains owner/visual review, not file-size proof.
- for i in (47,54):
-  proc=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-an","-c:v","libx264","-preset","fast","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",str(OUT/f"MU_set_{i:02d}_native.mp4")],stdin=subprocess.PIPE)
+ # Set 52 selected from actual three-set stills; native long Sword19.
+ for i in (52,):
+  proc=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),"-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-an","-c:v","libx264","-preset","fast","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",str(OUT/f"MU_set_{i:02d}_native.mp4")],stdin=subprocess.PIPE)
   try:
-   for action,name in [(4,"Sword idle"),(26,"Sword run"),(39,"Sword attack 1"),(40,"Sword attack 2")]:
+   for action,name in [(4,"Sword idle"),(17,"Sword walk"),(26,"Sword run"),(39,"Sword attack 1"),(40,"Sword attack 2")]:
     duration=master.action(action)[0]
     META["clips"][str(action)]={"name":name,"source_duration_s":duration,"fps":30}
     assert duration>0 and duration<20
-    repeat=2 if action in (4,26) else 1
+    repeat=2 if action in (4,17,26) else 1
     for k in range(max(1,math.ceil(duration*30))*repeat):
      t=(k/30)%duration
      im=scene(master,sets[i],sword,sw,action,t,30,scale,center)
@@ -227,5 +227,6 @@ def main():
      proc.stdin.write(np.asarray(im).tobytes())
   finally:proc.stdin.close()
   assert proc.wait()==0
+  subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),"-v","error","-i",str(OUT/f"MU_set_{i:02d}_native.mp4"),"-f","null","-"],check=True)
  (OUT/"source_receipt.json").write_text(json.dumps(META,indent=2))
 if __name__=="__main__":main()

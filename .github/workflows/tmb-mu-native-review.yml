@@ -23,9 +23,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv /tmp/mu-venv
-          /tmp/mu-venv/bin/pip -q install numpy pillow numba
+          /tmp/mu-venv/bin/pip -q install numpy pillow numba imageio-ffmpeg
           /tmp/mu-venv/bin/python tools/game-production/character-studio/mu_native_review.py "$RUNNER_TEMP/mu-review"
-          for f in "$RUNNER_TEMP"/mu-review/*.mp4; do ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$f"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
