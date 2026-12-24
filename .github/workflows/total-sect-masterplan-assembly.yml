@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       authorization_tag:
-        description: 'Explicit existing art scope tag: [tsm04-assembly]'
+        description: 'Explicit art scope tag: [tsm04-assembly] or [tsm04-toolchain53]'
         required: true
         type: string
   push:
@@ -12,6 +12,7 @@ on:
     paths:
       - '.github/workflows/total-sect-masterplan-assembly.yml'
       - 'tools/art/original_world_factory/total_sect_masterplan_assembly.py'
+      - 'tools/art/original_world_factory/tsm04_toolchain_lookdev.py'
       - 'tools/art/original_world_factory/total_sect_masterplan_tsm01.json'
 permissions:
   contents: read
@@ -195,4 +196,79 @@ jobs:
             ${{ runner.temp }}/tsm-output/*ARTWORK.png
             ${{ runner.temp }}/tsm-output/*TILE.png
           if-no-files-found: warn
+          retention-days: 30
+
+  toolchain53:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm04-toolchain53]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm04-toolchain53]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore exact TSM04 assembly (avoid rebuilding thirteen masters)
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM04-editable-832350b79594c5d74fabd6c003e9e31165ade314
+          run-id: 51590030193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm04-input
+      - name: Restore prior visual evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM04-beauty-832350b79594c5d74fabd6c003e9e31165ade314
+          run-id: 51590030193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm04-prior
+      - name: Cache official Blender archive
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender53-archive
+          key: tmb-blender-5.3.0-linux-x64-official-v1
+      - name: Install isolated Blender 5.3 and ABI-matched Pillow
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/blender53-archive"
+          D="$RUNNER_TEMP/blender53"
+          REL=https://download.blender.org/release/Blender5.3
+          A=blender-5.3.0-linux-x64.tar.xz
+          mkdir -p "$C" "$D" "$RUNNER_TEMP/toolchain-output"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors "$REL/blender-5.3.0.sha256" -o "$C/blender-5.3.0.sha256"
+          if [ ! -f "$C/$A" ]; then
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors "$REL/$A" -o "$C/$A"
+          fi
+          (cd "$C" && awk -v name="$A" '$2 == name || $2 == "*" name {print}' blender-5.3.0.sha256 | sha256sum -c -)
+          sha256sum "$C/$A" > "$RUNNER_TEMP/toolchain-output/blender_archive.sha256"
+          tar -xf "$C/$A" -C "$D" --strip-components=1
+          "$D/blender" --version
+          PYVER=$("$D/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
+          test -n "$PYVER"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm53-deps" 'Pillow==13.0.0'
+      - name: Render actual TSM04 baseline and material derivative
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/toolchain-output"
+          SCRIPT=tools/art/original_world_factory/tsm04_toolchain_lookdev.py
+          python3 -m py_compile "$SCRIPT"
+          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/tsm04-input/TSM04_PLAINS_SECT_MASTER.blend" "$RUNNER_TEMP/tsm04-prior" "$OUT" "$RUNNER_TEMP/tsm53-deps" 2>&1 | tee "$OUT/blender.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSM04-toolchain53-beauty-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/toolchain-output/*.png
+            ${{ runner.temp }}/toolchain-output/*.json
+            ${{ runner.temp }}/toolchain-output/*.sha256
+            ${{ runner.temp }}/toolchain-output/blender.log
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: TSM04-toolchain53-editable-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/toolchain-output/*.blend
+            ${{ runner.temp }}/toolchain-output/toolchain_receipt.json
           retention-days: 30
