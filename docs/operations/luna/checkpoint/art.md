@@ -125,6 +125,10 @@ Owner authorizes PR01–PR15 methods within existing CP01–CP12 Factory, exact 
 - Actual 3-view R4/TC/MPFB Blender renders, 640 square (front 16 spp, remaining 8 spp); projected actual metarig/fit chain overlay and isolated weight render. No video fabricated. All 5 original DrawCall mesh coordinates, UVs, corner normals, material node/link/socket values and packed texture digests match R4 exactly. G1 REWORK; G2 target deformation, G3 actual garment pin/collision/Surface Deform, G4 retarget and real 60fps video NOT RUN. PR01–PR07/CP01–CP07 partial diagnostic only; no CP08–CP12 acceptance. Next narrow blocker is full-resolution anatomical source fitting, not another broad repo survey or lowering beauty.
 - Durable private [R11 diagnostics](https://drive.google.com/file/d/1o_cw3Ccd8bTxvw4Ab3ikntam-_4Tdrkg/view), 8,622,637 bytes, SHA256 cbb7272eac67427452c453b78a6479d464bcf35f48178694033cc54d5c1ac91a. CRC/39 manifest payload hashes verified, complete raw Drive readback exact SHA256. Includes editable diagnostic BLEND, actual renders, reproducible local scripts, source-derived proxy and fit/solver/preservation receipts. Do not treat this archive as new character master. Preserve R4 and rejected R7 status.
 
+### JX3-04 R14 — cultivation motion review, 2026-12-24
+
+[Private scene, comparison baseline and review](../../../../tools/game-production/character-studio/r14/README.md). Owner prioritizes large movements over finger detail and requested meditation, sword flight and riding on this actor. Four new offline ranges include remote sword command. Existing stag run reused for rider study. Keep mount production parked and preserve all existing masters, gameplay and holds.
+
 ### JX3-04 R13 — owner video review open, 2026-12-24
 
 [Editable study, R12 comparison and checks](../../../../tools/game-production/character-studio/r13/README.md). Owner requested an offline rig and motion revision on the existing actor. Eighteen FK bones, weighted skin and a synchronized corrective cache. Native anatomy, independent fingers and G1–G4 acceptance remain open. Preserve the R4 master, earlier rejections and all holds.
