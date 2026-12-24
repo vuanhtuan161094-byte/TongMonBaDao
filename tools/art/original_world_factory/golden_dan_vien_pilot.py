@@ -223,7 +223,7 @@ if hall is None or paving is None or earth is None or herb is None:
     raise RuntimeError('Core Dan Vien source binding missing: '+json.dumps(holds,ensure_ascii=False))
 # Soft directional daylight, physically lit original materials, close actual game-like viewing angle.
 scene.world=bpy.data.worlds.new('Dan Vien daylight');scene.world.use_nodes=True
-wn=scene.world.node_tree.nodes;wn.clear();wo=wn.new('ShaderNodeOutputWorld');bg=wn.new('ShaderNodeBackground');sky=wn.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_elevation=math.radians(40);sky.sun_rotation=math.radians(135);sky.altitude=.1
+wn=scene.world.node_tree.nodes;wn.clear();wo=wn.new('ShaderNodeOutputWorld');bg=wn.new('ShaderNodeBackground');sky=wn.new('ShaderNodeTexSky');sky.sky_type='MULTIPLE_SCATTERING';sky.sun_elevation=math.radians(40);sky.sun_rotation=math.radians(135);sky.altitude=.1
 bg.inputs['Strength'].default_value=.32;scene.world.node_tree.links.new(sky.outputs['Color'],bg.inputs['Color']);scene.world.node_tree.links.new(bg.outputs[0],wo.inputs[0])
 sun=bpy.data.lights.new('Sun key','SUN');sun.energy=2.0;sun.angle=math.radians(9);ob=bpy.data.objects.new('Sun key',sun);scene.collection.objects.link(ob);ob.rotation_euler=(math.radians(28),math.radians(-31),math.radians(-38))
 scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=True
