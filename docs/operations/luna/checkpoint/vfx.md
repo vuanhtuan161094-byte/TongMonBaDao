@@ -159,3 +159,6 @@ Owner A parallel F03 source art; exact R9 and SSC07 §31 selected design retaine
 
 ## F03 strict Phi Yến — P3 REWORK (2026-12-24 ICT)
 Exact F19, Hàng Long R9.4, C15 R7.1, FX08 R2 recovered and verified; 360-frame actual isolated offline rehearsal. R1 remains REJECTED_ART; no expansion, no P4/P5 or art acceptance. [Scoped source receipt](../../../../tools/vfx/studio_v2/f03_strict_phi_yen/README.md) records exact source and verified private Drive delta. Other lanes, native VFX HOLD, gameplay, Save and main unchanged.
+
+## F03 hybrid water — Phi Yến Blender candidate (2026-12-24 ICT)
+Actual new 3D water surfaces/material/wake and original Wuxia source motion, 72 unique Blender Cycles frames at 1280x720/60Hz. CANDIDATE_VISUAL_REWORK_NO_EXPANSION. [Scoped source and private archive receipt](../../../../tools/vfx/studio_v2/f03_hybrid_water/README.md). R1 and prior strict P3 excluded; no native activation, art lock, gameplay, Save or main change.
