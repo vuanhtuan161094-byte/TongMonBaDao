@@ -3637,3 +3637,76 @@ SK02–SK04 research and concrete transfer: VLTK element relations official http
 
 
 **TOTAL PASSIVE COMPLETION — 29/29 Độc Tu creative inventory:** 1 E, 15 F, 13 P research cards; seven original remaining R03/R04/R08/R09/R11/R12/R13 authored, 22 previous card JSON and sampled snapshots exact. Seven new 12-part /18-check records (84 sections/126 entries; whole inventory 348/522 structural, not native PASS). Final model 8c427724, tested blob 6d029e33ab1f55cac49f4f3760ddc8285e87b801 SHA256 452f313a08d817ecd78bfcfc0b81c84f87d359b42e5d7fa8d2e8a3457e750dd2, [Chromium final run 51555014688](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51555014688) 217/217 PASS, zero page errors, 90 comparator cases, all 29 selectable, 28 actual 1280x720 Canvas PNGs and full UI. Artifact 17753654659 ZIP SHA256 39adeed61ddd6e721c81a5a225c2c30466caec2bfdb9899627fbf8b42ab88964 verified and extracted. Initial run 51554472237 superseded by actual R08 correction; no repeated QA without source change. Metadata-only evidence update dbfee0fa, model unchanged. R03 costs raw to improve resisted settlement; R04 protects newly admitted external material not removed old doses; R08 learned F09 elemental selection, team Boss82.8→444 while total859.2→444 and alternate divine fixture Boss112.5→86.2 (heuristic/geometry limitation); R09 F10 legal gates, 3/6 actual improved owners; R11 paid own heal, divine trades heal for retained offense, long hunt OPEN; R12 actual E/F02 pair, 5/6 owners eligible, ground comparator only; R13 finite public immune phase, no bypass, neutral unaffected. All are proposed design fixtures, not verified native arbitration, ID/learning/XP/coefficients or full-kit long hunt. SK08–SK10 HOLD/OPEN, F04 rare HOLD. No VFX production, engine, Save, coefficient lock, main merge. Next: owner creative review, then one integrated school-level role/compatibility audit, especially shared E portions and immunity/cleanse admission; no automatically granted native skills.
+
+## ĐỘC TU — TOTAL CREATIVE DESIGN OVERHAUL · OV01 · 24/12/2026
+
+Baseline PR72 0e84910fb6e98fde3dfd6c49224f72c016149cf8, exact prior HTML blob fbbaad3273d66538b4f33b88260ad6953fa8a4c3. Read 29 current cards and existing evidence (not repeat all historical QA). 29/29 inventory unchanged. Model revision 7a06cec7b009ff4c1ee9abccbfb03115dd1f9376, blob 8edd6968e2804833278ab3008b3eef449d20f04c. Three direct revisions R03/R06/R08, 26 cards and sampled model snapshots exact. No claim of all 29 final owner approvals.
+
+### Source transfer and rejection
+- JX2 official 2019 school history https://jx2.xoyo.com/show-4930-13549-1.html describes feeding with internal power and differentiated gu deployment. Historical JX3 official-hosted PvE guide https://jx3.xoyo.com/show-3820-299-1.html distinguishes pet sacrifice from real pet vulnerability, opportunity cost of DoT consumption, group vs single target and priority-based rotation. Community PvP guide https://jx3.17173.com/content/05272025/172319683.shtml describes pet taking a share of damage: creative transfer to finite actual same-king HP, no copied ratio, revive, permanent shield or PvP control.
+- VLTK official elemental system https://volam.vnggames.com/cam-nang-chi-tiet/tan-thu/he-thong-ngu-hanh.html and official Ngũ Độc Đao https://volamm.vnggames.com/tuyet-hoc/ngu-doc/ngu-doc-dao-phap-va-he-thong-vo-cong-noi-bat.html (existing SK02 references) distinguish elemental relation and martial art; actual geometry and per-body useful HP now part of R08 evaluation, not global stat bonus. F09 original palm branches, no new root gate.
+- Đấu Phá Thương Khung literary secondary witness https://www.hetushu.com/book/17/13427.html (Độc Đan Chi Pháp; chapter numbering differs across versions) distinguishes controlling accumulated poison as bounded material rather than merely making poison stronger. R03 creative use of sacrificing a complete unpaid dose portion as a temporary private pathway, not reproducing fictional toxic-body power; R02 remains affinity/allocation. No real chemistry or medicinal claim.
+
+### Whole-school Nhân / Tiên / Thần decisions (29 rows)
+| ID | Nhân role | Tiên evolution | Thần evolution | OV01 decision / unresolved |
+|---|---|---|---|---|
+| E | finite direct + poison dose | genuine transfer | self-only lethal direct exchange | KEEP E07; PvE carrier and mixed pending portions need arbitration. |
+| F01 | cocoon, antiheal, focused wing | corpse-origin hatch / silk DEF trade | alternate wing allocation | KEEP; native DEF/antiheal admission and AI opportunity OPEN. |
+| F02 | field pulses | solid or ground recovery | dragon/return | KEEP; own unpaid pool is contested by R07/R12/R13. |
+| F03 | damage vs self/ally heal | mirror relay | actual-arrival allocation / cleanse | KEEP; actual missing HP only; distinguish R11 self heal. |
+| F04 | finite timed seals | actual interrupt trade | DEF-stage judgement | KEEP main; rare HOLD inherited; native telegraph/interrupt authority. |
+| F05 | finite layer shield / return attack | real layer transfer | reactive layer use | KEEP; compare against E lethal mitigation/R06 HP sharing; no overlapping credit. |
+| F06 | three real nests | six via real arrivals | living king and command | KEEP; R06 alone gains life-sharing; original birth gate unchanged. |
+| F07 | sector wave | two actual center arrivals | inward rim / focused convergence | KEEP; no repeated convergence by a passive. |
+| F08 | living host organ | real sweeping organ | paired jaws / external grip | KEEP; distinguish F06 independent summon. |
+| F09 | Mộc five fingers | Hỏa actual routes | Thổ ash / Ly Hỏa | KEEP; only R08 decision layer changes. |
+| F10 | actual aperture | physical aperture shift | three gates + conditional volley | KEEP; R09 is pre-release placement not postflight retry. |
+| F11 | finite fusion chamber | gather/anchor | pressure seal | KEEP; R07 liquid cannot invent Thủy. |
+| F12 | crystal shatter | physical obstacle | shield-only segments + rejoin | KEEP; native shield and terrain contract OPEN. |
+| F13 | delayed internal force | exchange damage for recovery delay | partial exchange / return to injured ally | KEEP specialist; inert Boss still gets basic attack, no forced proc. |
+| F14 | finite blade teeth | reflow unspent teeth | shadow and detached blade | KEEP; do not duplicate R05/R09 trajectory rights. |
+| F15 | actual ordinary carrier | two tokens | actual two-tool convergence | KEEP; full mixed root identity and one carrier per ordinary event OPEN. |
+| R01 | E timing | hold after actual reduction | tail schedule rewrite | KEEP niche; no rewriting F02 or extending existing E deadline. |
+| R02 | E direct/poison allocation | reverse allocation | trial alternate affinity | KEEP; no native affinity confirmed; distinct R03 typed mitigation. |
+| R03 | paid etch | two paid etches | sacrifice one full part to open private finite path | REVISE divine; path closes on public epoch change. |
+| R04 | case new dose | two new parts | three new parts | KEEP specialist provisionally; count-based divine still weak, not pretend a qualitative overhaul. Requires actual cleanse gate; consider alternate path only after mixed admission. |
+| R05 | long range | legal two-leg path | simultaneous real evade and E | KEEP; neutral normal range unchanged, movement fixture not native. |
+| R06 | owner HP to injured nest | trade brood attack for care | same king molt + life-sharing | REVISE divine; ordinary Boss hitting owner is now meaningful. |
+| R07 | F02 directional gas | F11 liquid containment | F12 material rejoin | KEEP candidate, priority later creative review: too dependent on missing Thủy or displacement; no fabricated neutral advantage. |
+| R08 | Mộc target aim | learned Mộc/Hỏa | learned Hỏa→Thổ/Ly Hỏa | REVISE AI all realms: current geometry and HP clipping. |
+| R09 | front gate | legal side gate | translated three-gate arrangement | KEEP; 3/6 only actually needed. |
+| R10 | incoming poison debt | surrender E to cultivate | combine actual admitted debts | KEEP defensive specialist; no direct immunity, no fictitious offense; native settlement OPEN. |
+| R11 | self heal from sacrificed outgoing poison | two portions | wait for real injury | KEEP candidate; divine lower total healing is deliberate offense trade but long hunt must verify. |
+| R12 | actual E/F02 pair | distinct roots | third distinct receipt | KEEP candidate; count-based divine not full qualitative capstone, prioritize after shared claim model. |
+| R13 | one finite immune-phase dormancy | two periods | three periods | KEEP candidate; explicitly conditional and count-based; not final capstone acceptance. Distinct R01 E schedule within original deadline vs F02 preserved field at cost. |
+
+### Cross-family interaction matrix — explicit producer / consumer / conflict
+| Resource or event | Authorized proposals | Exclusions / arbiter requirement |
+|---|---|---|
+| E actual ordinary root, direct hit | E07/R02 allocation; R05 transport; F13 ordinary contact and F15 ordinary payload | Once per actual event; no F child masquerading as ordinary E. |
+| E natural unpaid local dose | E Ly/Nghịch Mạch; R01 time, R03 full/partial etch, R04 external casing, R11 paid heal, R12 material | A single unique portion state local→reserved→converted/paid/lost; one exclusive claim. No double charge or refund after commitment. R02 allocation before seed, does not mint extra grant. |
+| E actual poison HP receipt | F01 own hatch acceleration; R02 sample; R03 sample; R11 heal qualification; R12 mark | Observation may be read by multiple systems, material exclusive; source ownership; no proc from neutralized or shield-only damage. |
+| F02 unpaid ground pool | F02 Phân Đan/Long Châu; R07 material; R12 redirected pulse; R13 dormancy | One part state/owner; mutually exclusive choice for same part; no P action grant. Existing R07/R12 ground comparator, not automatic simultaneous access with dragon. |
+| F06 living nest, brood, king | R06 heal/transport/molt/bond | Entity HP conserved, no new summon, no same nest material twice; no ownership across disciples. |
+| F09 lawful elemental root/geometry | R08 before commit and at actual impact/ash | No free elemental root, no duplicate phase; no hidden future position. |
+| F10 aperture | R09 pre-release placement | Keep F10 later shift/retry only when its actual rights exist. |
+| F11 chamber / F12 crystal | R07 real material arrival | No fake element; no shield-to-HP bypass; use actual F02 remaining material. |
+| Incoming direct packet | native mitigation → proposed F05 capacity → R06 finite same-king share → E lethal rescue where legal | Design candidate ordering for later mixed simulation, not native lock. One packet, actual remaining amount; no second settlement of transferred HP; R06 nonlethal-only, no E emergency double credit. |
+| Incoming poison packet | R10 admitted debt; F03 legal cleanse | No delayed debt removal by outgoing R04; no immune bypass; end battle settle admitted debt before reward. |
+| F03/R11 healing | own/ally actual missing HP; R11 self only | Re-check missing HP at actual arrival, no overheal, no resurrection; R06 redistributes damage, not healing. |
+| Shared shield/DEF/status | F01 DEF, F02 Hắc Sa, F12 shield-only, R03 typed poison | Each reads actual remaining capacity, no duplicate credit; public status version and per-source ownership. |
+| Cleanse/phase change | R04 new external admission; R03 invalidate path; R02 invalidate affinity; R13 finite future open | No resurrection of removed parts; permanent immunity cannot be bypassed. |
+
+### E + four F candidate loadouts, six disciples (design audit, not executed full-kit)
+- A Độc Kinh: E + F01/F02/F04/F13; P R01/R02/R03/R04. Sustained single Boss poison, debuff/interrupt only on actual enemy action. Shared E timing and paid etching need claim policy. 
+- B Cổ Tu: E + F01/F06/F08/F03; P R06/R11. Distinct independent pet and attached organ; self/ally survivability; ordinary boss striking owner can now exercise R06 even if no pet targeting. 
+- C Ám Khí: E + F10/F14/F15/F07; P R05/R09. Different transport/edge/ordinary tool paths, avoid treating F15 child as new ordinary root.
+- D Luyện Độc: E + F02/F09/F11/F12; P R07/R08/R12/R13. Shared F02 field material means real build tradeoffs, not simultaneous full use of all passives.
+- E Hộ Mệnh: E + F03/F05/F06/F13; P R06/R10/R11. Actual incoming typed packet and finite HP, distinguish shield, debt, self heal, life-sharing.
+- F Phá Trận: E + F04/F07/F10/F12; P R03/R09/R05. Interrupt, geometry, shield-only and lawful path; stationary ordinary Boss always retains base attack.
+Passive count and learning slots not assumed; these are research candidate synergies, not native equipped builds. Six disciples may use different legal builds; current TEC01 six-owner fixtures are same-family independent, NOT these six builds jointly executed. Full sandbox must enforce one real E+4F action scheduler per owner, exact cooldowns, shared target HP and status state, root/part single writer and proposed precedence only after observation. No need to rerun 29 standalone simulations again before that mixed adapter exists.
+
+### Changed-path results and limits
+R03 V2 430.8 HP vs V1 427.2 (8s), six pathways and 18 routed existing parts; 72 raw sacrificed vs V1 43.2, more costly if phase changes. Public phase fixture path1/flow0; compare V2 off/inherit within same fixture rather than V1 lacking that fixture. No benefit on neutral/permanent immune. Nhân/Tiên underlying settlement retained. R06 normal stationary Boss direct55 on owner: off/inherit HP45 vs auto75, same outgoing274, king pays30 of actual injury; six owners total180 HP transfer, no additional total HP; old baseline lacks direct-pressure fixture. Broken bond fixture explicitly severs connection; not native collision proof. Same older molt damage retained. R08 prior adverse batchFire Boss86.2→112.5, total86.2→172.1, same learned phase rights; team Boss517.2→622.4, total517.2→860.8. Boss-neutral and suppression fixture benefit preserved. Geometry predictor approximates current positions, first contact and rays; not universal optimal AI or future motion oracle. 
+72 direct JS cases root-ledger balanced; 26 previous sampled snapshots exact. One focused Chromium workflow on exact changed blob pending. 
+No VFX production, engine, Save, coefficient lock, ID mapping or merge main. SK08–10 HOLD/OPEN. Remaining candidate weaknesses explicitly retained: R04/R12/R13 divine mostly count-based; R07 conditional utility; R11 long hunt. Full mixed-kit and long hunt are distinct deliverables, not marked PASS.
