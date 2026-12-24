@@ -1,0 +1,34 @@
+name: F11 original-source native playback and transfer
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/f11-source-mastery.yml'
+      - 'tools/vfx/studio_v2/craft/f11/source_mastery/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-execution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/vfx/studio_v2/craft/f11/source_mastery
+      - name: Prepare capture runtime
+        run: |
+          python -m pip install playwright==1.51.0 Pillow==11.1.0
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          command -v google-chrome || command -v chromium || python -m playwright install chromium
+      - name: Replay actual original source and F11 native source-layer choreography
+        run: python tools/vfx/studio_v2/craft/f11/source_mastery/capture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f11-native-source-execution
+          path: f11-source-evidence/
+          retention-days: 14
+          if-no-files-found: warn
