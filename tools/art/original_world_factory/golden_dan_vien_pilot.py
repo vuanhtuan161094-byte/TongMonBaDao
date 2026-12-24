@@ -6,7 +6,7 @@ root,out=map(Path,sys.argv[sys.argv.index('--')+1:])
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
-scene.name='DAN_VIEN_R05_PILOT'
+scene.name='DAN_VIEN_R03_ART_DIRECTION'
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 index=next(root.rglob('archive-index.json'))
@@ -97,6 +97,14 @@ bloom=em(3,'blossom',['Blossom'])
 maple=em(3,'maple',['Maple'])
 bamboo=j('bamboo',['AG03_BAMBOO_FULL','AG03_BAMBOO_LEAN','AG03_BAMBOO_YOUNG'],False)
 lantern=select(J,['silk lantern'],'lantern',False)
+bamboo_lean=j('bamboo_lean',['AG03_BAMBOO_LEAN'],False)
+bamboo_young=j('bamboo_young',['AG03_BAMBOO_YOUNG'],False)
+rail=select(J,['arched lacquer rails'],'source_low_rail')
+grass=select(GV(3),['New multi-segment tapered grass meadow'],'source_grass_meadow')
+groundcover=select(GV(5),['Root-zone and path-margin groundcover'],'source_groundcover')
+mossrock=select(GV(4),['Reused rock_moss_set_01.006'],'source_moss_rock')
+yard=em(10,'working_yard',['Cartwright · hurdles and handcart'])
+garden_rock=em(4,'garden_rocks',['Garden rock group'])
 bench=choose('workbench',[(J,['workbench','AG05_JX_WORKBENCH']),(EM(10),['workbench','Cartwright · workbench'])],False)
 # Find a full, named working prop without treating a piece of roof as equipment.
 def find_prop(role, include, reject=()):
@@ -118,45 +126,53 @@ if not wall:
 rack=find_prop('drying_rack',[r'\bdrying rack\b',r'\bherb rack\b',r'\bherb drying\b'],[r'leg|board|roof|support|pole'])
 cabinet=find_prop('medicine_cabinet',[r'\bmedicine cabinet\b',r'\bherb cabinet\b',r'\bapothecary\b'],[r'door|drawer|handle|roof'])
 furnace=find_prop('alchemy_furnace',[r'\balchemy furnace\b',r'\bpill furnace\b',r'\bdan furnace\b',r'\balchemy cauldron\b',r'\bmedicine furnace\b',r'\bdan lu\b'],[r'lid|leg|handle|base|roof|support'])
-# 37x33 planning-unit courtyard, local origin center, entrance south.
-inst('courtyard_ground',earth,0,0,-.13,37,33,planar=True)
-# Use continuous source stone paving; retain plants/production soil as distinct plots.
-inst('axis_south',paving,0,-10.9,0,5.2,8.2,planar=True)
-inst('main_court',paving,0,-1.0,0,10,11.6,planar=True)
-inst('hall_forecourt',paving,0,6.5,0,14,3.4,planar=True)
-inst('herb_walk',paving,-10.8,-1,0,1.9,16,planar=True)
-inst('service_walk',paving,7.1,-1,0,2.0,16,planar=True)
-inst('south_cross_walk',paving,0,-7.8,.015,24,2.1,planar=True)
-inst('north_cross_walk',paving,0,7.9,.015,25,2.0,planar=True)
-inst('main_hall',hall,0,11,.10,16,8.6,max_height=8.0)
-inst('medicine_store',store,12.1,10,.08,8,8,max_height=6)
-inst('small_annex',cottage,-12.3,10,.08,8,7,max_height=5.5)
-inst('entry',gate,0,-14.1,.08,9.2,4.2,90,max_height=5.5)
-# Herb plots have own soil and source geometry, no scale distortion.
-for n,(x,y) in enumerate([(-13.5,-5.0),(-8.3,-5.0),(-13.5,1.3),(-8.3,1.3)],1):
-    inst('herb_bed_%02d'%n,herb,x,y,.05,4.7,5.0)
-inst('water_well',well,-14.0,-10.7,.05,2.7,2.7,max_height=3)
-# Connected working wing, shared paving under equipment.
-inst('service_court',paving,11.5,-1,.02,8.4,11.2,planar=True)
-inst('production_workshop',production,12.7,0.7,.10,8.6,12.6,90,max_height=5.0)
-inst('logistics_assembly',logistics,12.1,-10.5,.06,7.2,4.5,max_height=1.6)
-inst('sorting_workbench',bench,10.2,2.0,.10,3.0,2.0,max_height=2)
-inst('preparation_workbench',bench,10.2,-2.7,.10,3.0,2.0,max_height=2)
-inst('drying_rack',rack,15.4,2.0,.10,2.8,3.2,max_height=3)
-inst('medicine_cabinet',cabinet,13.2,5.2,.10,3.1,1.6,max_height=2.8)
-# R01 selected fused pottery/cart geometry and shrank it to near invisibility.
-# R02 retains the actual full EM12 logistics assembly above. No false individual prop claims.
-# Building framing and courtyard edge, not a repetitive full closed perimeter.
+# R03: retain R05 footprint; open arrival, connected paths and inward production.
+inst('courtyard_ground',earth,0,0,-.12,37,33,planar=True)
+inst('main_court',paving,0,-1.0,.025,11.6,10.3,planar=True)
+inst('axis_inner',paving,0,-8.7,.018,6.9,6.6,planar=True)
+inst('axis_entry',paving,0,-13.5,.009,6.9,6.0,planar=True)
+inst('hall_forecourt',paving,0,5.9,.018,14.8,4.8,planar=True)
+inst('herb_walk_south',paving,-10.8,-4.4,.008,2.4,7.5,planar=True)
+inst('herb_walk_north',paving,-10.8,2.6,.014,2.4,7.5,planar=True)
+inst('west_cross_walk',paving,-8.9,-8.8,.016,12.1,2.8,planar=True)
+inst('east_cross_walk',paving,9.6,-8.8,.016,12.9,2.8,planar=True)
+inst('west_hall_walk',paving,-10.4,6.4,.009,9.1,3.0,planar=True)
+inst('east_hall_walk',paving,10.0,6.4,.009,9.2,3.0,planar=True)
+inst('main_hall',hall,0,11.1,.10,16.8,8.7,max_height=8.4)
+inst('medicine_store',store,12.8,11.9,.08,7.7,6.8,max_height=5.7)
+inst('small_annex',cottage,-12.7,11.7,.08,7.5,6.8,max_height=5.2)
+holds.append({'role':'entry_gate','reason':'R02 entrance building obstructed axis; use open arrival and real railing until authentic gate recovered'})
+for n,(x,y) in enumerate([(-14.0,-5.1),(-7.7,-5.1),(-14.0,1.35),(-7.7,1.35)],1):
+    inst('herb_bed_%02d'%n,herb,x,y,.05,5.6,5.2)
+inst('water_well',well,-13.9,-11.3,.05,3.0,2.7,max_height=2)
+inst('service_court',paving,10.9,-.7,.014,9.6,12.3,planar=True)
+inst('production_workshop',production,13.1,1.7,.10,8.1,12.4,-90,max_height=4.8)
+inst('logistics_assembly',logistics,12.3,-11.8,.05,8.0,4.4,max_height=1.6)
+inst('working_yard',yard,10.3,-5.3,.06,4.5,4.0,max_height=1.5)
+inst('sorting_workbench',bench,8.4,1.8,.10,2.2,1.5,max_height=1.6)
+inst('preparation_workbench',bench,8.4,-2.0,.10,2.2,1.5,max_height=1.6)
+inst('drying_rack',rack,15.5,-5.1,.10,2.4,2.4,max_height=2.4)
+inst('medicine_cabinet',cabinet,13.2,6.1,.10,2.8,1.4,max_height=2.6)
+# Low railing is genuine source geometry, not a mislabeled wall.
 for side in [-1,1]:
-    if wall:
-        inst('outer_boundary_%s'%side,wall,side*17,1,.08,1.8,17,90,max_height=3.2)
-    inst('covered_walk_%s'%side,cloister,side*8.6,7.1,.08,6.5,3.6,max_height=4.0)
-    inst('entry_plant_%s'%side,garden,side*7.5,-13.0,.03,5.3,3.5,max_height=1.5)
-    inst('blossom_%s'%side,bloom,side*14.5,13.5,.03,4.2,4.2,max_height=5.5)
+    inst('entry_rail_%s'%side,rail,side*7.0,-15.2,.05,6.6,.30,max_height=1.2)
+    for n,y in enumerate([-9.3,-1.4,6.5]):
+        inst('outer_rail_%s_%s'%(side,n),rail,side*17.6,y,.05,.3,7.2,90,max_height=1.2)
+    inst('rear_rail_%s'%side,rail,side*11.9,15.5,.05,7.0,.3,max_height=1.2)
+    inst('covered_walk_%s'%side,cloister,side*8.8,7.3,.08,6.1,3.0,max_height=3.7)
+    inst('entry_plant_%s'%side,garden,side*7.8,-12.3,.035,5.8,3.7,max_height=1.6)
+    inst('blossom_%s'%side,bloom,side*15.0,13.4,.035,4.6,4.6,max_height=5.6)
     inst('hall_silk_lantern_%s'%side,lantern,side*3.9,7.3,2.65,.45,.45,max_height=.55)
-for i,(x,y) in enumerate([(-16,-12),(-16,6),(16,-7),(16,7)]):
-    inst('bamboo_%d'%i,bamboo,x,y,.03,2.7,3.0,max_height=4.6)
-inst('maple_accent',maple,-15,6.5,.04,4.5,4.5,max_height=5)
+    inst('side_garden_rock_%s'%side,garden_rock,side*15.5,-13.5,.04,3.8,2.0,max_height=.8)
+    inst('court_rail_%s'%side,rail,side*5.2,1.5,.05,.23,4.0,90,max_height=.8)
+    inst('front_groundcover_%s'%side,groundcover,side*10.9,-14.1,.025,5.3,2.6,max_height=.35)
+for i,(x,y,a,w) in enumerate([(-16.5,-10,bamboo,3.2),(-16.4,5.8,bamboo_lean,3.3),(16.2,-7.2,bamboo,3.0),(16.3,7.0,bamboo_lean,3.0),(-15.5,8.4,bamboo_young,2.3),(15.8,-15.0,bamboo_young,2.2)]):
+    inst('bamboo_%d'%i,a,x,y,.035,w,w,max_height=4.6)
+inst('maple_accent',maple,-15.8,7.8,.04,4.5,4.5,max_height=5.2)
+for i,(x,y,w,h) in enumerate([(-15.7,-.5,2.9,4.1),(-16.0,3.1,2.6,3.7),(-11.0,4.8,4.1,1.8),(16.1,3.2,2.4,4.2),(-5.3,-13.2,2.3,3.6),(5.3,-13.2,2.3,3.6),(-9.4,14.4,3.2,2.7),(9.2,14.5,3.2,2.7)]):
+    inst('grass_margin_%02d'%i,grass,x,y,.035,w,h,max_height=.32)
+for i,(x,y) in enumerate([(-16.5,-7.8),(-16,4.8),(-5.1,-12.4),(5.1,-12.4),(16.7,-4.2),(16.7,5.9)]):
+    inst('moss_rock_%02d'%i,mossrock,x,y,.045,.8,.8,max_height=.38)
 # A furnace is identity-critical. Search all 26 original manifest inventories
 # including held objects first; only supplement if there is no identifiable source.
 terms=re.compile(r'alchemy.{0,12}(furnace|cauldron)|pill.{0,8}furnace|dan[ _-]?lu|炼丹炉|炼丹|丹炉',re.I)
@@ -224,13 +240,13 @@ if hall is None or paving is None or earth is None or herb is None:
 # Soft directional daylight, physically lit original materials, close actual game-like viewing angle.
 scene.world=bpy.data.worlds.new('Dan Vien daylight');scene.world.use_nodes=True
 wn=scene.world.node_tree.nodes;wn.clear();wo=wn.new('ShaderNodeOutputWorld');bg=wn.new('ShaderNodeBackground');sky=wn.new('ShaderNodeTexSky');sky.sky_type='MULTIPLE_SCATTERING';sky.sun_elevation=math.radians(40);sky.sun_rotation=math.radians(135);sky.altitude=.1
-bg.inputs['Strength'].default_value=.16
+bg.inputs['Strength'].default_value=.23
 if hasattr(sky,'sun_disc'):sky.sun_disc=False
 scene.world.node_tree.links.new(sky.outputs['Color'],bg.inputs['Color']);scene.world.node_tree.links.new(bg.outputs[0],wo.inputs[0])
-sun=bpy.data.lights.new('Sun key','SUN');sun.energy=1.3;sun.angle=math.radians(12);ob=bpy.data.objects.new('Sun key',sun);scene.collection.objects.link(ob);ob.rotation_euler=(math.radians(28),math.radians(-31),math.radians(-38))
-scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=True
+sun=bpy.data.lights.new('Sun key','SUN');sun.energy=1.9;sun.angle=math.radians(8);ob=bpy.data.objects.new('Sun key',sun);scene.collection.objects.link(ob);ob.rotation_euler=(math.radians(28),math.radians(-31),math.radians(-38))
+scene.render.engine='CYCLES';scene.cycles.samples=40;scene.cycles.use_denoising=True
 scene.view_settings.view_transform='AgX'
-scene.view_settings.exposure=-1.0
+scene.view_settings.exposure=-.12
 scene.render.image_settings.file_format='PNG'
 scene.render.resolution_x=1440;scene.render.resolution_y=1080;scene.render.resolution_percentage=100
 scene.render.film_transparent=False
@@ -238,12 +254,19 @@ def camera(name,target,direction,scale):
     d=bpy.data.cameras.new(name);d.type='ORTHO';d.ortho_scale=scale;d.clip_end=500
     o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=Vector(target)+Vector(direction).normalized()*65;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
 views=[
- ('01_BEAUTY',camera('Beauty',(0,0,2.2),(0.50,-1.0,.90),51)),
+ ('01_BEAUTY',camera('Beauty',(0,0,2.2),(.52,-1.0,.92),49)),
  ('02_TOP',camera('Top',(0,0,0),(0,0,1),50)),
  ('03_ALCHEMY_COURT',camera('Main court',(0,3,2.0),(.42,-1,.7),23)),
  ('04_HERB_GARDEN',camera('Herbs',(-11.5,0,1),(.45,-1,.85),18)),
- ('05_PREPARATION_STORAGE',camera('Service wing',(11,1,1.6),(-.45,-1,.8),23)),
+ ('05_PREPARATION_STORAGE',camera('Service wing',(10.8,0,1.6),(-.80,-1,.76),22)),
 ]
+if supplements:
+    c=bpy.data.collections.get('SUPPLEMENT_ALCHEMY_FURNACE_CANDIDATE')
+    if c:
+        center=Vector((0,-1,.07))
+        scale_mat=Matrix.Translation(center)@Matrix.Diagonal((1.17,1.17,1.17,1.0))@Matrix.Translation(-center)
+        for o in c.objects:o.matrix_world=scale_mat@o.matrix_world
+        supplements[0]['revision']='R03 existing furnace silhouette scale 1.17'
 scene.camera=views[0][1]
 bpy.ops.file.pack_all()
 dest=out/'PILOT_DAN_VIEN_MASTER.blend'
