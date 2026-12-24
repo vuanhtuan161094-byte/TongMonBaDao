@@ -131,9 +131,12 @@ jobs:
     timeout-minutes: 25
     env:
       TMB_BLENDER_VERSION: '5.3.1'
-      GAME_TOOLCHAIN_HOME: ${{ runner.temp }}/tmb-blender-candidate
-      TMB_BLENDER_PROOF: ${{ runner.temp }}/tmb-blender-proof
     steps:
+      - name: Resolve runner-local directories
+        shell: bash
+        run: |
+          echo "GAME_TOOLCHAIN_HOME=$RUNNER_TEMP/tmb-blender-candidate" >> "$GITHUB_ENV"
+          echo "TMB_BLENDER_PROOF=$RUNNER_TEMP/tmb-blender-proof" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
