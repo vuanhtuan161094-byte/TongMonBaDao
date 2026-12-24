@@ -177,3 +177,6 @@ OWNER_ACCEPTED_OFFLINE_ART_LOCK for actual Phi Yen and energy material. Stop cos
 
 ## F03 Final Completion — offline variant review (2026-12-24 ICT)
 11 new 96-frame variant clips plus unchanged 72-frame Phi Yen LOCK in 1128-frame review; source delta and exact parent archived. [Scoped source receipt](../../../../tools/vfx/studio_v2/f03_final_completion/README.md). OFFLINE_VARIANT_REVIEW_OWNER_PENDING, no new owner visual lock, no native/gameplay/Save/HOLD/main changes. No cosmetic reopening of Phi Yen.
+
+## F03 Final Completion variants — owner rejection
+**REJECTED_ART — owner 2026-12-24 ICT.** All 11 new variants in this offline batch are rejected for production art. Retain exact archive and scripts as history only. Do not reuse this batch's fan, focused, reserve, mastery shapes or choreography as production art. The separately accepted Phi Yen Celestial master at e8f4da7f remains immutable. Targeted art rebuild authorized; exact R9/SSC07 unchanged. No gameplay, Save, HOLD or main changes.
