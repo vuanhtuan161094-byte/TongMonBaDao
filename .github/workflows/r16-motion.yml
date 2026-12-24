@@ -5,7 +5,7 @@ on:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths:
       - '.github/workflows/r16-motion.yml'
-      - 'tools/game-production/character-studio/r16/record.gd'
+      - 'tools/game-production/character-studio/r16/**'
       - 'godot/src/presentation/p3/r16_motion.gd'
 permissions:
   contents: read
@@ -40,24 +40,17 @@ jobs:
           set -eo pipefail
           export LIBGL_ALWAYS_SOFTWARE=1 TMB_R16_ACTOR=r16_review R16_OUT="$PWD/frames"
           mkdir -p frames
-          if test -f tools/game-production/character-studio/r16/sheets/0.webp; then
-            export TMB_R16_ATLAS="$PWD/tools/game-production/character-studio/r16/sheets"
-          fi
+          (cd tools/game-production/character-studio/r16 && sha256sum -c pages.sha256)
+          export TMB_R16_ATLAS="$PWD/tools/game-production/character-studio/r16/sheets"
           mkdir -p camera-run
           unzip -qo review/scene.zip -d camera-run
           godot --headless --path camera-run/godot --import >review/import.log 2>&1
           timeout 1100 xvfb-run -a -s "-screen 0 1280x720x24" godot --path camera-run/godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --script res://r16_record.gd 2>&1 | tee review/godot.log
           test "$(grep -c 'R16 CAMERA' review/godot.log)" = 3
           if grep -q 'SCRIPT ERROR' review/godot.log; then exit 1; fi
-          if test -n "${TMB_R16_ATLAS:-}"; then
-            grep 'R16 DONE 4395$' review/godot.log
-            bash tools/game-production/character-studio/r16/combine.sh
-            mv R16-PvE.mp4 review/viewport.mp4
-            exit 0
-          fi
-          grep 'R16 DONE 6$' review/godot.log
-          echo 'Camera smoke only. No private motion pages on runner.' >> "$GITHUB_STEP_SUMMARY" 
-          ffmpeg -loglevel error -framerate 30 -i frames/%05d.jpg -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart review/viewport.mp4
+          grep 'R16 DONE 4395$' review/godot.log
+          bash tools/game-production/character-studio/r16/combine.sh
+          mv R16-PvE.mp4 review/viewport.mp4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
