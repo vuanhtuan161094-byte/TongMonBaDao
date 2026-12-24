@@ -153,3 +153,6 @@ Motion diagnostics: 324 sampled poses, 0 arc reversals, max segment error 7.5495
 
 ## F03 R1 — offline source craft candidate (2026-12-24 ICT)
 Owner A parallel F03 source art; exact R9 and SSC07 §31 selected design retained. See [F03 R1 source receipt](../../../../tools/vfx/studio_v2/f03_offline_r1/README.md) for 1080-frame actual offline preview, exact Git adapter and private Drive SHA-verified delta. CANDIDATE / VISUAL REWORK, not beauty or native approval. No gameplay/Save/HOLD/main changes; preserve other masters and active parallel lanes.
+
+## F03 R1 owner rejection — 2026-12-24 ICT
+**REJECTED_ART — owner 2026-12-24 ICT.** Historical failed candidate only. Do not reuse R1 art, composition or adapter as production base. Thin pale trails, weak contact, absent actor choreography and premature multiplication violate Handbook P1–P4. Preserve source and private archive for history; F03 R9/SSC07 §31 unchanged. Strict production authorized, no gameplay, Save, HOLD or main change.

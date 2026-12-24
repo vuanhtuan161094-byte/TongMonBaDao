@@ -1,3 +1,5 @@
+**REJECTED_ART — owner 2026-12-24 ICT.** Historical failed candidate only. Do not reuse R1 art, composition or adapter as production base. Thin pale trails, weak contact, absent actor choreography and premature multiplication violate Handbook P1–P4. Preserve source and private archive for history; F03 R9/SSC07 §31 unchanged. Strict production authorized, no gameplay, Save, HOLD or main change.
+
 # F03 R1 — offline art candidate (2026-12-24 ICT)
 Owner A — F03 PREMIUM VFX PRODUCTION; parallel scoped source art, no native activation.
 Source read PR72 b7152ed39ebdf8274409f78406926990ee443a94. F03 R9 blob ab6be05b6edf46110c756b676da4f1a42a3916ff; SSC07 §31 blob 6235ef4e6c82d753c3166f8b2a390cf8319cccc8; Handbook blob 610aaf6c284e439f84665cc9640c8e7635c15fd5. The selected Tam Thức concept uses 1/2/3 paid phases, distinct narrow/fan shapes, mutually exclusive anchor return/shot and pursuit/qualified spatial-escape counter; no rejected Alpha. Exact numerical and event timings OPEN.
