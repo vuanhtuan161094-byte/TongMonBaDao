@@ -175,44 +175,49 @@ jobs:
       # exact pinned R1 sources; commit labels no longer select an old map.
       # Missing/expired artifacts fail closed, never fall back or rebake.
       - name: Reuse exact CI282 closed runtime modules
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: godot/art/map01/imperial
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16045176946 --destination "godot/art/map01/imperial"
 
       - name: Reuse exact CI282 native source
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
-          run-id: 47784733352
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/imperial-native-source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16043614847 --destination "$RUNNER_TEMP/imperial-native-source"
 
       - name: Reuse exact CI285 completed R1 source (no rebake)
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
-          run-id: 47791142987
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/imperial-living-source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16046799898 --destination "$RUNNER_TEMP/imperial-living-source"
 
       - name: Reuse exact CI291 evaluated 58-route receipt (no repeat evaluation)
-        uses: actions/download-artifact@v4
-        with:
-          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
-          run-id: 47868804332
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci291-route-proof
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16080549972 --destination "$RUNNER_TEMP/ci291-route-proof"
 
       - name: Reuse exact CI278 worker evidence
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-workers-b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b
-          run-id: 47769976771
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci278-workers
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16037857681 --destination "$RUNNER_TEMP/ci278-workers"
 
       - name: H08 exact CI252 restore on actual runner
         if: ${{ inputs.h08_candidate && !inputs.publish }}
@@ -235,12 +240,13 @@ jobs:
           fi
 
       - name: Verify immutable CI272 R1 source
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
-          run-id: 47763750605
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci272-runtime-source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16034958930 --destination "$RUNNER_TEMP/ci272-runtime-source"
 
       - name: Stage and verify R1 closed runtime modules
         shell: bash
@@ -281,12 +287,13 @@ jobs:
       # Owner 14/12: CI462 native mining accepted. CI450 is mandatory in
       # the canonical Web pack, not an opt-in preview or a new map.
       - name: Retrieve exact CI450 connected mining runtime
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-mining-architecture-2d4bba4f0b921a5cbe1f62dde023f1ab69c943b4
-          run-id: 49199738549
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/mining-ci450
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16712042623 --destination "$RUNNER_TEMP/mining-ci450"
 
       - name: Stage locked CI450 mining source for canonical Web
         shell: bash
@@ -305,12 +312,13 @@ jobs:
       # transfer as the accepted native visual gate, never bake again or
       # omit the sidecar from the canonical Web export.
       - name: Retrieve exact CI377 V9 Blender runtime layers
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-field-v9-blender-bef59f98f94ad8cea1c3f61fbb8c9ab702df56f0
-          run-id: 48747201240
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/field-v9-ci377
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16501936214 --destination "$RUNNER_TEMP/field-v9-ci377"
 
       - name: Stage accepted Linh Dien V9 painterly source for canonical Web
         shell: bash
@@ -356,20 +364,22 @@ jobs:
       # VEG-R4 owner-approved exact source integration. No repeat Blender
       # bake and no old-geometry ENV scenery mixed with CI399.
       - name: Retrieve exact CI399 complete VEG-R4 source
-        uses: actions/download-artifact@v4
-        with:
-          name: imperial-vegetation-coverage-29addd80968ab55a47eaba3417908820f6fbeeae
-          run-id: 48948522907
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/veg-r4-coverage
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16606642992 --destination "$RUNNER_TEMP/veg-r4-coverage"
 
       - name: Retrieve exact CI393 ENV-R1 source (ground and hall)
-        uses: actions/download-artifact@v4
-        with:
-          name: map01-environment-r1-bfdcc8e16977eeb547517331db627a288c7a75be
-          run-id: 48935081754
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/env-r1-accepted
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          python3 tools/qa/restore_pinned_artifact.py --artifact-id 16599864811 --destination "$RUNNER_TEMP/env-r1-accepted"
 
       - name: Stage 20 exact CI399 scenery LODs and verified ENV-R1 detail
         shell: bash

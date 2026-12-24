@@ -1,6 +1,14 @@
 name: Golden architecture pilot - Dan Vien
 on:
+  workflow_dispatch:
+    inputs:
+      authorization_tag:
+        description: 'Explicit existing art scope tag: [dan-vien-pilot]'
+        required: true
+        type: string
   push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
     paths:
       - '.github/workflows/golden-dan-vien-pilot.yml'
       - 'tools/art/original_world_factory/golden_dan_vien_pilot.py'
@@ -9,7 +17,7 @@ permissions:
   actions: read
 jobs:
   dan-vien:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[dan-vien-pilot]') }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (github.event_name == 'push' && contains(github.event.head_commit.message, '[dan-vien-pilot]'))) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[dan-vien-pilot]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

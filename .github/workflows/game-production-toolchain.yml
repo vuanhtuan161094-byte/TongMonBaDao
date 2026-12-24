@@ -80,7 +80,7 @@ jobs:
           set -euo pipefail
           R=tools/luna/tmb_skill_router.cjs
           node "$R" --expected-head "$GITHUB_SHA" --self-test
-          node "$R" --expected-head "$GITHUB_SHA" --domain vfx --recover > "$RUNNER_TEMP/recovery.json"
+          node "$R" --expected-head "$GITHUB_SHA" --domain vfx --recover --visual-intent reference > "$RUNNER_TEMP/recovery.json"
           node "$R" --expected-head "$GITHUB_SHA" --slice docs/operations/luna/checkpoint/vfx.md --offset 0 --length 2000 > "$RUNNER_TEMP/slice.json"
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
@@ -88,6 +88,8 @@ jobs:
           const packet=read('recovery.json'),slice=read('slice.json'),head=process.env.GITHUB_SHA;
           assert.equal(packet.head,head);
           assert.equal(packet.domain,'vfx');
+          assert.equal(packet.visual_sync.intent,'reference');
+          assert.equal(packet.visual_sync.integrated_visual_production_allowed,false);
           assert(packet.skills.includes('.agents/skills/tmb-vfx-art-director/SKILL.md'));
           assert(packet.detail_paths.includes('docs/operations/luna/checkpoint/vfx.md'));
           assert(JSON.stringify(packet).length<=12000);

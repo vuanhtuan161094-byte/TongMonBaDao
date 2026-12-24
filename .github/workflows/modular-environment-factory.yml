@@ -1,6 +1,14 @@
 name: Modular environment factory (offline)
 on:
+  workflow_dispatch:
+    inputs:
+      authorization_tag:
+        description: 'Explicit existing art scope tag: [modular-factory]'
+        required: true
+        type: string
   push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
     paths:
       - '.github/workflows/modular-environment-factory.yml'
       - 'tools/art/original_world_factory/modular_environment_factory.py'
@@ -9,7 +17,7 @@ permissions:
   actions: read
 jobs:
   offline-prefab-review:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[modular-factory]') }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (github.event_name == 'push' && contains(github.event.head_commit.message, '[modular-factory]'))) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[modular-factory]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

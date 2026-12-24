@@ -1,6 +1,14 @@
 name: Premium architectural craft - AK01 AK06
 on:
+  workflow_dispatch:
+    inputs:
+      authorization_tag:
+        description: 'Explicit existing art scope tag: [premium-craft]'
+        required: true
+        type: string
   push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
     paths:
       - '.github/workflows/premium-architectural-craft.yml'
       - 'tools/art/original_world_factory/premium_architecture_craft.py'
@@ -9,7 +17,7 @@ permissions:
   actions: read
 jobs:
   craft:
-    if: contains(github.event.head_commit.message, '[premium-craft]')
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[premium-craft]'))) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[premium-craft]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

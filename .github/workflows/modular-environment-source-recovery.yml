@@ -1,6 +1,14 @@
 name: Modular environment source recovery (offline)
 on:
+  workflow_dispatch:
+    inputs:
+      authorization_tag:
+        description: 'Explicit existing art scope tag: [environment-source-recovery]'
+        required: true
+        type: string
   push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
     paths:
       - '.github/workflows/modular-environment-source-recovery.yml'
       - 'tools/art/original_world_factory/recover_environment_components.py'
@@ -9,7 +17,7 @@ permissions:
   actions: read
 jobs:
   source-only:
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[environment-source-recovery]') }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (github.event_name == 'push' && contains(github.event.head_commit.message, '[environment-source-recovery]'))) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[environment-source-recovery]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:

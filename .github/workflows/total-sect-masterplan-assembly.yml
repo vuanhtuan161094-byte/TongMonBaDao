@@ -1,6 +1,14 @@
 name: TSM04 plains sect
 on:
+  workflow_dispatch:
+    inputs:
+      authorization_tag:
+        description: 'Explicit existing art scope tag: [tsm04-assembly]'
+        required: true
+        type: string
   push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
     paths:
       - '.github/workflows/total-sect-masterplan-assembly.yml'
       - 'tools/art/original_world_factory/total_sect_masterplan_assembly.py'
@@ -10,7 +18,7 @@ permissions:
   actions: read
 jobs:
   assemble:
-    if: contains(github.event.head_commit.message, '[tsm04-assembly]')
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm04-assembly]'))) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm04-assembly]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

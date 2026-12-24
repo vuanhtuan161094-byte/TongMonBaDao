@@ -1,6 +1,14 @@
 name: GV library transfer split
 on:
+  workflow_dispatch:
+    inputs:
+      authorization_tag:
+        description: 'Explicit existing art scope tag: [gv-transfer-only]'
+        required: true
+        type: string
   push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
     paths:
       - '.github/workflows/gv-library-transfer.yml'
 permissions:
@@ -8,7 +16,7 @@ permissions:
   actions: read
 jobs:
   package-only:
-    if: ${{ contains(github.event.head_commit.message, '[gv-transfer-only]') }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[gv-transfer-only]'))) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[gv-transfer-only]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Shared pinned Linux installer; optional archive cache is verified on every use.
 set -euo pipefail
-url="https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+url="https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
 sha="df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
