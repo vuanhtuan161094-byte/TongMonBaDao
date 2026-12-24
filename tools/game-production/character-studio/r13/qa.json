@@ -1,0 +1,222 @@
+{
+ "0": {
+  "join_max_mm": [
+   32.62919616699219,
+   2.0998775959014893
+  ],
+  "join_vertex1125_mm": [
+   20.653549194335938,
+   0.41971471905708313
+  ],
+  "period_error_mm": null,
+  "contacts": {
+   "Right0": {
+    "frames": 156,
+    "centroid_span_mm": 4.335238456726074,
+    "sole_height_range_mm": [
+     24.035869166254997,
+     25.03224089741707
+    ]
+   },
+   "Right1": {
+    "frames": 156,
+    "centroid_span_mm": 0.0,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   },
+   "Left0": {
+    "frames": 156,
+    "centroid_span_mm": 2.7467989921569824,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   },
+   "Left1": {
+    "frames": 156,
+    "centroid_span_mm": 0.0,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   }
+  },
+  "grip_variation_mm": 0.00014901161193847656,
+  "blade_min_mm": 442.8466796875
+ },
+ "1": {
+  "join_max_mm": [
+   31.146745681762695,
+   3.459280490875244
+  ],
+  "join_vertex1125_mm": [
+   7.7640533447265625,
+   0.8292306065559387
+  ],
+  "period_error_mm": null,
+  "contacts": {
+   "Right0": {
+    "frames": 180,
+    "centroid_span_mm": 5.014573574066162,
+    "sole_height_range_mm": [
+     24.037133902311325,
+     25.032224133610725
+    ]
+   },
+   "Right1": {
+    "frames": 180,
+    "centroid_span_mm": 0.0,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   },
+   "Left0": {
+    "frames": 180,
+    "centroid_span_mm": 2.976691246032715,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   },
+   "Left1": {
+    "frames": 180,
+    "centroid_span_mm": 0.0,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   }
+  },
+  "grip_variation_mm": 0.00014901161193847656,
+  "blade_min_mm": 776.9110717773438
+ },
+ "2": {
+  "join_max_mm": [
+   43.39131164550781,
+   47.80626678466797
+  ],
+  "join_vertex1125_mm": [
+   20.028751373291016,
+   8.618193626403809
+  ],
+  "period_error_mm": 0.0,
+  "contacts": {
+   "Right0": {
+    "frames": 66,
+    "centroid_span_mm": 181.34498596191406,
+    "sole_height_range_mm": [
+     12.029404751956463,
+     34.42249447107315
+    ]
+   },
+   "Right1": {
+    "frames": 66,
+    "centroid_span_mm": 7.450580596923828e-06,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   },
+   "Left0": {
+    "frames": 66,
+    "centroid_span_mm": 98.21134185791016,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     21.760595962405205
+    ]
+   },
+   "Left1": {
+    "frames": 66,
+    "centroid_span_mm": 1.4901161193847656e-05,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   }
+  },
+  "grip_variation_mm": 0.00014901161193847656,
+  "blade_min_mm": 750.87451171875
+ },
+ "3": {
+  "join_max_mm": [
+   83.8683853149414,
+   65.39789581298828
+  ],
+  "join_vertex1125_mm": [
+   83.8683853149414,
+   19.829753875732422
+  ],
+  "period_error_mm": 0.0,
+  "contacts": {
+   "Right0": {
+    "frames": 33,
+    "centroid_span_mm": 221.0625457763672,
+    "sole_height_range_mm": [
+     9.365218691527843,
+     50.13156682252884
+    ]
+   },
+   "Right1": {
+    "frames": 33,
+    "centroid_span_mm": 7.450580596923828e-06,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   },
+   "Left0": {
+    "frames": 33,
+    "centroid_span_mm": 124.16313934326172,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     36.43153980374336
+    ]
+   },
+   "Left1": {
+    "frames": 33,
+    "centroid_span_mm": 1.1175870895385742e-05,
+    "sole_height_range_mm": [
+     3.000000026077032,
+     3.000000026077032
+    ]
+   }
+  },
+  "grip_variation_mm": 0.00014901161193847656,
+  "blade_min_mm": 732.97509765625
+ },
+ "4": {
+  "grip_variation_mm": 0.00014901161193847656,
+  "blade_min_mm": 276.2300109863281
+ },
+ "5": {
+  "grip_variation_mm": 0.00011920928955078125,
+  "blade_min_mm": 675.1266479492188
+ },
+ "6": {
+  "grip_variation_mm": 0.00011920928955078125,
+  "blade_min_mm": 271.4300231933594
+ },
+ "7": {
+  "grip_variation_mm": 0.00017881393432617188,
+  "blade_min_mm": 453.1240234375
+ },
+ "8": {
+  "grip_variation_mm": 0.00017881393432617188,
+  "blade_min_mm": 158.5096893310547
+ },
+ "9": {
+  "grip_variation_mm": 0.00014901161193847656,
+  "blade_min_mm": 666.0726318359375
+ },
+ "10": {
+  "grip_variation_mm": 0.00011920928955078125,
+  "blade_min_mm": 498.5718994140625
+ },
+ "11": {
+  "grip_variation_mm": 0.00014901161193847656,
+  "blade_min_mm": 9.0
+ }
+}

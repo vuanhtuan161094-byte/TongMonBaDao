@@ -16,6 +16,8 @@ Use the current [R11 art checkpoint](../../../docs/operations/luna/checkpoint/ar
 Current blocker is full-resolution anatomical source and reliable hand/foot/hip/shoulder fit; proceed with that specific dependency rather than repeating source survey or rendering another combat clip on a failed rig.
 
 ### Shared lineage and responsibilities
+**JX3-04 R13 · 24/12/2026.** [R12–R13 comparison and editable rig](r13/README.md). Private offline candidate with twelve marked ranges and four detail replays. Owner review open. No runtime or batch authorization.
+
 **JX3 R12 video review 24/12/2026.** [Production scripts and private reel](r12/README.md) cover 12 moves on the dressed R4 copy using TC sword motion and R11B joint anchors. Owner approval pending. Previous holds on runtime, batch and VFX remain in force.
 
 **JX3 body review 24/12/2026.** [R11B](r11b/README.md) is the isolated anatomy candidate after R9.2 and R10. Native export remains open. Review shoulder alignment, individual bends and the hip crease before clothing. No batch or runtime approval. Earlier receipts follow.
