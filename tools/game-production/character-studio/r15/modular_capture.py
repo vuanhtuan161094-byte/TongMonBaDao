@@ -41,7 +41,10 @@ def main():
             assert digest.hexdigest()==sha(path),"Captured geometry mismatch"
     os.chdir(workspace)
     sys.path.insert(0,str(workspace));sys.path.insert(1,str(workspace.parent/"r14"))
+    # Use identical source initialization as R15/capture.py, including sleeve/lining materials.
+    from build import sizes,src
     from render import render,ct,lib
+    assert tuple(sizes[:9])==SIZES and len(src)>=9
     from PIL import Image,ImageDraw,ImageFont
     font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",23)
     movie=out/"TMB_R15_module_visibility_motion.mp4"
