@@ -1,0 +1,168 @@
+{
+  "revision": "TSM01_TOTAL_SECT_ASSEMBLY",
+  "lock": "f16e3a4dfa0173b1add0baa038020b405f1e3d36",
+  "extent": [
+    360,
+    340
+  ],
+  "units": "planning units; north +Y",
+  "note": "R05 topology retained, expanded to actual pilot footprints; guidance moved into inner western arrival court. No game change.",
+  "sites": [
+    {
+      "key": "gate",
+      "run": 51542858640,
+      "artifact_name": "TSA03-editable-gate-0cefa9144da3a46ceda543127319e741c1ffbfad",
+      "artifact_id": 17750321385,
+      "sha256": "e45175822928177e51482fefcda3ce99742b8c971e4666a15188e7a7b4e8b546",
+      "w": 72,
+      "h": 54,
+      "x": 0,
+      "y": -120,
+      "z": 0
+    },
+    {
+      "key": "main_hall",
+      "run": 51532660371,
+      "artifact_name": "TSA01-editable-main_hall-c04f779cbfd4d1e946bd6c4235eb101460509443",
+      "artifact_id": 17747060100,
+      "sha256": "eccbdcf1de1d664ef7d0a152fc09312ac90dc104de38c2bdc12c48754b9229b3",
+      "w": 80,
+      "h": 68,
+      "x": 0,
+      "y": 36,
+      "z": 1.6
+    },
+    {
+      "key": "cultivation",
+      "run": 51532660371,
+      "artifact_name": "TSA01-editable-cultivation-c04f779cbfd4d1e946bd6c4235eb101460509443",
+      "artifact_id": 17745289891,
+      "sha256": "db7797838314885c4b32297b8886d77646f5878c970b524421fe0f862add0c8d",
+      "w": 60,
+      "h": 52,
+      "x": -42,
+      "y": 116,
+      "z": 2.8
+    },
+    {
+      "key": "ren_than_duong",
+      "run": 51532660371,
+      "artifact_name": "TSA01-editable-ren_than_duong-c04f779cbfd4d1e946bd6c4235eb101460509443",
+      "artifact_id": 17746597832,
+      "sha256": "ca3dcffb9a9e8ef3c72efdcd74151a561811a19436a0689fb279a519cd78d2d9",
+      "w": 64,
+      "h": 54,
+      "x": 42,
+      "y": 116,
+      "z": 2.8
+    },
+    {
+      "key": "alchemy_hall",
+      "run": 51507277054,
+      "artifact_name": "R11-game-scale-editable-4b3880e8fb2b93439bed4f5f5cc14644360a4b97",
+      "artifact_id": 17734769539,
+      "sha256": "dbad30c47cbc67fe00f41ea998e8d46c0a2a189ea2afd69cf16fbcac251ee4f1",
+      "w": 60,
+      "h": 52,
+      "x": -123,
+      "y": -44,
+      "z": 0.6
+    },
+    {
+      "key": "forge",
+      "run": 51542858640,
+      "artifact_name": "TSA03-editable-forge-0cefa9144da3a46ceda543127319e741c1ffbfad",
+      "artifact_id": 17749867951,
+      "sha256": "56a5140e1d71c99c7c30ad9521a49effc09adbd995776fb46a59ca28fc20bcfa",
+      "w": 64,
+      "h": 54,
+      "x": 123,
+      "y": 36,
+      "z": 1.6
+    },
+    {
+      "key": "spirit_field",
+      "run": 51528589553,
+      "artifact_name": "TSA01-editable-spirit_field-705ad781e8e926567a668efe98cc4416dd7c31ef",
+      "artifact_id": 17744407537,
+      "sha256": "3a827383a492fd7f7662ed47f3a32b61cf1bfb11035a61de6ab51597d0a00747",
+      "w": 66,
+      "h": 54,
+      "x": -123,
+      "y": 36,
+      "z": 1.6
+    },
+    {
+      "key": "linh_forest",
+      "run": 51553918901,
+      "artifact_name": "TSA04-editable-linh_forest-cd8cfb4ee622b2d79fc933eaa1b34d0409310645",
+      "artifact_id": 17755076375,
+      "sha256": "3b5a63e570075df4fa6699bb89a11f13455a6e24711a8af0de3066a5b1492afe",
+      "w": 66,
+      "h": 60,
+      "x": -123,
+      "y": 116,
+      "z": 2.8
+    },
+    {
+      "key": "mine",
+      "run": 51553918901,
+      "artifact_name": "TSA04-editable-mine-cd8cfb4ee622b2d79fc933eaa1b34d0409310645",
+      "artifact_id": 17754724193,
+      "sha256": "8d998a2eea3ac8917dc8f0e32c2e96c8f81cce241423741e767473b349d806ee",
+      "w": 68,
+      "h": 58,
+      "x": 123,
+      "y": 116,
+      "z": 2.8
+    },
+    {
+      "key": "warehouse",
+      "run": 51532660371,
+      "artifact_name": "TSA01-editable-warehouse-c04f779cbfd4d1e946bd6c4235eb101460509443",
+      "artifact_id": 17745933348,
+      "sha256": "c0e230600dd4a59f5567b135ea4f1bb285f3510f36e3019610b2bc8fbe51c719",
+      "w": 62,
+      "h": 50,
+      "x": 123,
+      "y": -44,
+      "z": 0.6
+    },
+    {
+      "key": "residence",
+      "run": 51532660371,
+      "artifact_name": "TSA01-editable-residence-c04f779cbfd4d1e946bd6c4235eb101460509443",
+      "artifact_id": 17745923394,
+      "sha256": "4a32579c65c55c021c15b973fa9e93a7c1fb10feadd0de6ad8e43ad367425fe8",
+      "w": 70,
+      "h": 58,
+      "x": -123,
+      "y": -120,
+      "z": 0
+    },
+    {
+      "key": "medicine",
+      "run": 51532660371,
+      "artifact_name": "TSA01-editable-medicine-c04f779cbfd4d1e946bd6c4235eb101460509443",
+      "artifact_id": 17747001233,
+      "sha256": "c134280a527ec973f4b53cf05355cf499063ea5efe4e9cb5855bb120550a5c03",
+      "w": 60,
+      "h": 50,
+      "x": 123,
+      "y": -120,
+      "z": 0
+    },
+    {
+      "key": "guidance",
+      "run": 51542858640,
+      "artifact_name": "TSA03-editable-guidance-0cefa9144da3a46ceda543127319e741c1ffbfad",
+      "artifact_id": 17753652687,
+      "sha256": "c4e0498b307bad658f39fbd9c3ad6df9cea59f4e86146ab72fe5858da704887d",
+      "w": 60,
+      "h": 50,
+      "x": -49,
+      "y": -44,
+      "z": 0.6
+    }
+  ]
+}
