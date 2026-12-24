@@ -1,0 +1,111 @@
+name: TEC01 P-R01 temporal poison acceptance
+on:
+  push:
+    branches: [qa/pr01-tempo-acceptance-20261224]
+    paths: [.github/workflows/tec01-pr01-tempo-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium harness
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01 HTML
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='d6af7d8e9ff3d81f5a1bfb006cd052987ec713b9'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          baseline=out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','83cb11fd58ee2918750e6616ca9d106e6de98699:docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html']))
+          checks=[]; errors=[]; cases=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed: print('FAIL',name,details,flush=True)
+          def ledger(a):
+              return all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 for r in a['roots'])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda e: errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              old=context.new_page()
+              old.on('pageerror',lambda e: errors.append('baseline '+str(e)))
+              old.goto(baseline.as_uri());old.wait_for_function('!!window.TEC01')
+              ids=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02','P-R01']
+              for family in ids:
+                  check('UI selects '+family,page.evaluate('(f)=>{TEC01.selectFamily(f);return TEC01.run(.5).family}',family)==family)
+              js='o=>JSON.stringify(createModel(o).run(6))'
+              for family in ids[:-1]:
+                  o=dict(family=family,age=2,level=75,scene='boss',source='natureStable' if family=='P-R02' else 'natural')
+                  check('prior exact '+family,page.evaluate(js,o)==old.evaluate(js,o))
+              check('Canvas size',page.locator('#tecCanvas').evaluate('c=>[c.width,c.height]')==[1280,720])
+              def model(source,age,level,variant,seconds,team=False,wall=False):
+                  return page.evaluate('o=>createModel(o).run(o.seconds)',dict(family='P-R01',source=source,age=age,level=level,variant=variant,seconds=seconds,scene='boss',team=team,wall=wall,bossHp=100000 if team else 10000))
+              for source,age,level,seconds in [('tempoEarly',0,50,6),('tempoEarlyOne',0,1,6),('tempoHold',1,50,6),('tempoDivine',2,50,8),('tempoNeutral',2,50,8),('tempoHidden',2,50,8),('tempoMiss',2,50,8),('tempoDeadline',2,50,3),('tempoCleanse',2,50,3),('tempoDeath',2,50,3),('tempoOwnerDead',2,50,3),('tempoImmune',2,50,6),('tempoFinish',2,50,4)]:
+                  for variant in ['off','inherit','auto']:
+                      a=model(source,age,level,variant,seconds)
+                      st=a['stats']; moves=a['tempoMoves']
+                      check(source+' '+variant+' ledger',ledger(a))
+                      check(source+' '+variant+' no duplicate or out of deadline',len(set(q['root'] for q in moves))==len(moves) and all(c['to']<=q['expiry']-.05+1e-6 for q in moves for c in q['changes']))
+                      cases.append(dict(source=source,variant=variant,damage=round(st['damage'],3),paid=st['tempoPaid'],early=st['tempoEarly'],hold=st['tempoHold'],divine=st['tempoDivine'],moves=st['tempoMoved']))
+              def c(s,v):return next(x for x in cases if x['source']==s and x['variant']==v)
+              for source,shape in [('tempoEarly','early'),('tempoEarlyOne','early'),('tempoHold','hold'),('tempoDivine','divine')]:
+                  check(source+' useful',c(source,'auto')[shape]>0 and c(source,'auto')['damage']>c(source,'off')['damage'] and c(source,'auto')['paid']==c(source,'off')['paid'])
+              check('divine beats inherited',c('tempoDivine','auto')['damage']>c('tempoDivine','inherit')['damage'])
+              for source in ['tempoNeutral','tempoHidden','tempoDeadline','tempoImmune']:
+                  check(source+' no rewrite',c(source,'auto')['moves']==0 and c(source,'auto')['damage']==c(source,'off')['damage'])
+              check('cleanse risk real',c('tempoCleanse','auto')['damage']<c('tempoCleanse','off')['damage'])
+              check('death risk real',c('tempoDeath','auto')['damage']<c('tempoDeath','off')['damage'])
+              team=model('tempoDivine',2,50,'auto',8,team=True)
+              check('team 6 and ledger',len(team['actors'])==6 and ledger(team))
+              check('team owner right',all(any(r['id']==q['root'] and r['owner']==q['owner'] for r in team['roots']) for q in team['tempoMoves']))
+              check('wall no damage',model('tempoDivine',2,50,'auto',8,wall=True)['stats']['damage']==0)
+              def cfg(age,level,source,team=False):
+                  page.evaluate("""o=>{TEC01.selectFamily('P-R01');let e=id=>document.getElementById(id);e('tecAge').value=o.age;e('tecMastery').value=o.level;e('indSource').value=o.source;e('tecScene').value='boss';TEC01.reset();if(o.team)e('indTeamMode').click()}""",dict(age=age,level=level,source=source,team=team))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for age,level,source,t,name,shape in [(0,50,'tempoEarly',2.2,'01-nhan-doat-tuc','tempoEarly'),(1,50,'tempoHold',1.15,'02-tien-tang-tuc','tempoHold'),(2,50,'tempoDivine',1.05,'03-than-chu-thien','tempoDivine')]:
+                  cfg(age,level,source)
+                  a=page.evaluate('t=>TEC01.run(t)',t)
+                  check('UI '+name,a['stats'][shape]>0)
+                  snap(name)
+                  if age==2:
+                      page.screenshot(path=str(out/'04-full-ui.png'))
+                      page.evaluate('TEC01.run(.5)')
+                      snap('05-phat-tac-sau-mo-mach')
+              cfg(2,50,'tempoDivine',True)
+              a=page.evaluate('TEC01.run(1.15)')
+              check('UI team',len(a['actors'])==6)
+              snap('06-six-disciples')
+              check('no page errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-pr01-tempo-evidence
+          path: evidence/
+          if-no-files-found: error
