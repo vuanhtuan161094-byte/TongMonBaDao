@@ -1,0 +1,116 @@
+name: TEC01 P-R05 shape carrier acceptance
+on:
+  push:
+    branches: [qa/pr05-needle-acceptance-20261224]
+    paths: [.github/workflows/tec01-pr05-needle-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='a1d03b9c97ac208ffd95546063e842de5fb0ee53'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          baseline=out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','09974caaab915baa7982c032b288dd2da7a6e676:docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html']))
+          checks=[];errors=[];cases=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed: print('FAIL',name,details,flush=True)
+          def ledger(a):
+              return all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 for r in a['roots'])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              old=context.new_page()
+              old.on('pageerror',lambda e:errors.append('baseline '+str(e)))
+              old.goto(baseline.as_uri());old.wait_for_function('!!window.TEC01')
+              ids=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02','P-R01','P-R05']
+              for family in ids:
+                  check('UI selects '+family,page.evaluate('(f)=>{TEC01.selectFamily(f);return TEC01.run(.5).family}',family)==family)
+              for family in ids[:-1]:
+                  o=dict(family=family,age=2,level=75,scene='boss',source='natureStable' if family=='P-R02' else 'tempoDivine' if family=='P-R01' else 'natural')
+                  js='o=>JSON.stringify(createModel(o).run(6))'
+                  check('prior exact '+family,page.evaluate(js,o)==old.evaluate(js,o))
+              check('Canvas size',page.locator('#tecCanvas').evaluate('c=>[c.width,c.height]')==[1280,720])
+              def model(source,age=2,level=50,variant='auto',seconds=8,team=False,wall=False,scene='boss'):
+                  return page.evaluate('o=>createModel(o).run(o.seconds)',dict(family='P-R05',source=source,age=age,level=level,variant=variant,seconds=seconds,scene=scene,team=team,wall=wall,bossHp=100000 if team else 10000))
+              for source,age,level in [('needleNarrow',0,50),('needleHollow',1,50),('needleDual',2,50),('needleReverse',2,50),('needleClear',2,50),('needleSolid',2,50),('needleHidden',2,50),('needleShift',2,50),('needleImmune',2,50),('needleDeath',2,50)]:
+                  for variant in ['off','inherit','auto']:
+                      a=model(source,age,level,variant)
+                      st=a['stats']; roots=a['roots']
+                      check(source+' '+variant+' ledger',ledger(a))
+                      receipts=[q for q in a['log'] if q['kind']=='P-R05 · Hư Thực Chuyển Hình']
+                      check(source+' '+variant+' single morph/root',len({q['root'] for q in receipts})==len(receipts))
+                      check(source+' '+variant+' root100 only',all(r['grant']==100 for r in roots) and len(roots)==st['cast'])
+                      cases.append(dict(source=source,variant=variant,damage=round(st['damage'],3),cast=st['cast'],contact=st['needleContact'],thread=st['needleThread'],ring=st['needleRing'],morph=st['needleMorph'],passes=st['needlePass'],blocks=st['needleBlock']))
+              def c(s,v):return next(x for x in cases if x['source']==s and x['variant']==v)
+              check('Nhan needle opens narrow',c('needleNarrow','auto')['damage']>c('needleNarrow','off')['damage'])
+              check('Tien ring opens hollow',c('needleHollow','auto')['damage']>c('needleHollow','off')['damage'])
+              for s in ['needleDual','needleReverse']:
+                  check(s+' divine distinct',c(s,'auto')['damage']>c(s,'inherit')['damage'] and c(s,'auto')['morph']>0)
+              check('neutral unchanged',c('needleClear','auto')['damage']==c('needleClear','off')['damage'] and c('needleClear','auto')['morph']==0)
+              for s in ['needleSolid','needleHidden','needleShift','needleDeath']:
+                  check(s+' failure preserved',c(s,'auto')['damage']==0)
+              check('immune direct only',c('needleImmune','auto')['damage']==40*c('needleImmune','auto')['contact'])
+              check('wall no bypass',model('needleDual',wall=True)['stats']['damage']==0)
+              team=model('needleDual',team=True)
+              owners=sorted({x['owner'] for x in team['log'] if x['kind']=='E · phi châm'})
+              check('six team legal geometry',len(team['actors'])==6 and len(owners)>=4 and ledger(team),dict(owners=owners,stats=team['stats']))
+              check('team owner preserved',all(any(r['id']==q['root'] and r['owner']==q['owner'] for r in team['roots']) for q in team['needleAttempts']))
+              check('below Thần50 no morph',model('needleDual',level=49)['stats']['needleMorph']==0)
+              def cfg(age,level,source,team=False):
+                  page.evaluate("""o=>{TEC01.selectFamily('P-R05');let e=id=>document.getElementById(id);e('tecAge').value=o.age;e('tecMastery').value=o.level;e('indSource').value=o.source;e('tecScene').value='boss';TEC01.reset();if(o.team)e('indTeamMode').click()}""",dict(age=age,level=level,source=source,team=team))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for age,source,t,name,shape in [(0,'needleNarrow',.45,'01-nhan-ngung-ty','needleThread'),(1,'needleHollow',.45,'02-tien-khong-tam','needleRing'),(2,'needleDual',.65,'03-than-chuyen-hinh','needleMorph')]:
+                  cfg(age,50,source)
+                  a=page.evaluate('t=>TEC01.run(t)',t)
+                  check('UI '+name,a['stats'][shape]>0)
+                  snap(name)
+                  if age==2:
+                      page.screenshot(path=str(out/'04-full-ui.png'))
+                      page.evaluate('TEC01.run(.25)')
+                      snap('05-than-nhap-doc')
+              cfg(2,50,'needleDual',True)
+              a=page.evaluate('TEC01.run(.7)')
+              check('UI team',len(a['actors'])==6 and a['stats']['needleMorph']>0)
+              snap('06-six-disciples')
+              check('no page errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-pr05-needle-evidence
+          path: evidence/
+          if-no-files-found: error
