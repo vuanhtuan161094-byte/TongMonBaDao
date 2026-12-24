@@ -189,3 +189,6 @@ Five new painted-pigment derived masters and 11 offline variant clips, 924 new f
 
 ## F03 Void Slash — concept-anchored offline source master
 Actual Blender geometry/material and 60 RGBA16 animated source frames; 1280x720/60fps dual-ground review. OFFLINE_SOURCE_CANDIDATE_OWNER_PENDING. [Exact source and verified private archive](../../../../tools/vfx/studio_v2/f03_void_slash_master/README.md). Phi Yen owner LOCK unchanged; no actor, variants, gameplay, Save, HOLD, main or native integration.
+
+## F03 Void Slash Premium Finish — offline owner review
+Parent `6cc29794` preserved; exact original topology/shape keys retained. Actual Blender 60 RGBA16 frames, UV traveling light and membrane grade; independent scene-color displacement, residue, contact module. 180 decoded review frames at 1280x720/60fps. OFFLINE_PREMIUM_FINISH_OWNER_REVIEW_PENDING. [Source receipt](../../../../tools/vfx/studio_v2/f03_void_slash_finish/README.md); private archive [Drive](https://drive.google.com/file/d/1y4MYCET-9RPY-oNGmd5G1Ritz_yXx_pB/view?usp=drivesdk), 63,285,108 bytes SHA256 `0d648076d18e552a7634cab3ae63478162508984bd0342172d3225887296744c` verified. No actor, gameplay, Save, HOLD, Studio, Handbook or main changes. Distortion offline only; no native runtime approval.
