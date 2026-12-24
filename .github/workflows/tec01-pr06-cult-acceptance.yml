@@ -1,0 +1,119 @@
+name: TEC01 P-R06 cult symbiosis acceptance
+on:
+  push:
+    branches: [qa/pr06-cult-acceptance-20261224]
+    paths: [.github/workflows/tec01-pr06-cult-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run exact TEC01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='c9648b49861d52ad05bcda7ac44baecce599fbe3'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          baseline=out/'baseline.html'
+          baseline.write_bytes(subprocess.check_output(['git','show','2160aca982fa4c3b25b2f918b2a169e007544602:docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html']))
+          checks=[];errors=[];cases=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed: print('FAIL',name,details,flush=True)
+          def ledger(a):
+              return all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 for r in a['roots'])
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
+              page=context.new_page()
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              old=context.new_page()
+              old.on('pageerror',lambda e:errors.append('baseline '+str(e)))
+              old.goto(baseline.as_uri());old.wait_for_function('!!window.TEC01')
+              ids=['E']+[f'F{i:02}' for i in range(1,16)]+['P-R02','P-R01','P-R05','P-R10','P-R06']
+              for family in ids:
+                  check('UI selects '+family,page.evaluate('(f)=>{TEC01.selectFamily(f);return TEC01.run(.5).family}',family)==family)
+              for family in ids[:-1]:
+                  o=dict(family=family,age=2,level=75,scene='boss',source={'P-R02':'natureStable','P-R01':'tempoDivine','P-R05':'needleDuelLate','P-R10':'bodyDivine'}.get(family,'natural'))
+                  js='o=>JSON.stringify(createModel(o).run(6))'
+                  check('prior exact '+family,page.evaluate(js,o)==old.evaluate(js,o))
+              check('Canvas size',page.locator('#tecCanvas').evaluate('c=>[c.width,c.height]')==[1280,720])
+              def model(source,age=2,level=50,variant='auto',seconds=8,team=False,wall=False):
+                  return page.evaluate('o=>createModel(o).run(o.seconds)',dict(family='P-R06',source=source,age=age,level=level,variant=variant,seconds=seconds,scene='boss',team=team,wall=wall,bossHp=100000 if team else 10000))
+              for source,age,level in [('cultNest',0,50),('cultPair',1,50),('cultKing',2,50),('cultKing',2,75),('cultNestLost',0,50),('cultFeedLost',1,50),('cultKingLost',2,50),('cultOwnerDead',0,50),('cultNeutral',0,50),('cultNeutral',1,50),('cultNeutral',2,50),('cultPair',2,50)]:
+                  for variant in ['off','inherit','auto']:
+                      a=model(source,age,level,variant)
+                      st=a['stats']; roots=a['roots']
+                      check(source+' '+variant+' '+str(age)+' '+str(level)+' root conservation',ledger(a) and len(roots)==st['cast'])
+                      check(source+' '+variant+' '+str(age)+' '+str(level)+' finite nurture',abs(st['cultDonated']-st['cultReceived']-st['cultLost'])<1e-6 and st['cultFeedPaid']<=30*st['cast'] and st['cultKingHP']<=30*st['cast'] and st['kings']<=st['cast'])
+                      cases.append(dict(source=source,age=age,level=level,variant=variant,hp=a['actors'][0]['hp'],grant=sum(r['grant'] for r in roots),**st))
+              def c(s,v,a=2,l=50):return next(x for x in cases if x['source']==s and x['variant']==v and x['age']==a and x['level']==l)
+              check('Nhan real owner HP trade',c('cultNest','auto',0)['hp']==80 and c('cultNest','auto',0)['damage']==90 and c('cultNest','off',0)['damage']==60)
+              check('Tien actual feed and circuit, no new root',c('cultPair','auto',1)['cultFeedPaid']==30 and c('cultPair','auto',1)['cultNestHP']==20 and c('cultPair','auto',1)['circuits']==1 and c('cultPair','off',1)['circuits']==0 and c('cultPair','auto',1)['damage']<c('cultPair','off',1)['damage'])
+              check('Than original birth gate preserved by feed',c('cultPair','auto')['kings']==1 and c('cultPair','off')['kings']==0)
+              for level in [50,75]:
+                  x,y=c('cultKing','auto',2,level),c('cultKing','inherit',2,level)
+                  check('Than actual molt '+str(level),x['cultMoltDone']==1 and x['cultKingHP']==30 and x['cultDonated']==0 and x['kings']==y['kings']==1 and x['grant']==y['grant'] and x['damage']>y['damage'] and x['bites']==2 and x['kingsBroken']==0 and y['kingsBroken']==1)
+              check('dead nest no refund',c('cultNestLost','auto',0)['cultLost']==20 and c('cultNestLost','auto',0)['cultReceived']==0)
+              check('dead destination no repair',c('cultFeedLost','auto',1)['cultNestHP']==0 and c('cultFeedLost','auto',1)['cultFeedPaid']==0 and c('cultFeedLost','auto',1)['circuits']==0)
+              check('king dies while retreating',c('cultKingLost','auto')['cultMoltLost']==1 and c('cultKingLost','auto')['cultMoltDone']==0 and c('cultKingLost','auto')['kingsBroken']==1 and c('cultKingLost','auto')['damage']<c('cultKingLost','inherit')['damage'])
+              check('dead owner cannot feed',c('cultOwnerDead','auto',0)['hp']==0 and c('cultOwnerDead','auto',0)['cultReceived']==0 and c('cultOwnerDead','auto',0)['cultLost']==20)
+              for age in [0,1,2]:
+                  check('neutral unchanged '+str(age),c('cultNeutral','auto',age)['damage']==c('cultNeutral','off',age)['damage'] and c('cultNeutral','auto',age)['cultMolt']==0 and c('cultNeutral','auto',age)['cultDonated']==0)
+              check('wall no bypass',model('cultNeutral',wall=True)['stats']['damage']==0)
+              check('below Tien threshold',model('cultPair',age=1,level=49)['stats']['cultFeed']==0)
+              check('below Than threshold',model('cultKing',level=49)['stats']['cultMolt']==0)
+              team=model('cultKing',team=True);lower=model('cultKing',team=True,variant='inherit')
+              owners={q['owner'] for q in team['log'] if q['kind']=='P-R06 · Cổ Vương thoát xác'}
+              check('six independent formations',len(team['actors'])==6 and len(owners)==6 and ledger(team) and team['stats']['kings']==6 and team['stats']['cultMoltDone']==6 and team['stats']['damage']==1356 and lower['stats']['damage']==1146,dict(owners=sorted(owners),stats=team['stats']))
+              def cfg(age,level,source,team=False):
+                  page.evaluate("""o=>{TEC01.selectFamily('P-R06');let e=id=>document.getElementById(id);e('tecAge').value=o.age;e('tecMastery').value=o.level;e('indSource').value=o.source;e('tecScene').value='boss';TEC01.reset();if(o.team)e('indTeamMode').click()}""",dict(age=age,level=level,source=source,team=team))
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for age,source,t,name,field in [(0,'cultNest',.95,'01-nhan-huyet-duong','cultDonated'),(1,'cultPair',1.20,'02-tien-van-duong','cultFeed'),(2,'cultKing',3.75,'03-than-hoi-sao','cultMolt')]:
+                  cfg(age,50,source)
+                  a=page.evaluate('t=>TEC01.run(t)',t)
+                  check('UI '+name,a['stats'][field]>0)
+                  snap(name)
+                  if age==2:
+                      page.screenshot(path=str(out/'04-full-ui.png'))
+                      a=page.evaluate('TEC01.run(.35)')
+                      check('UI same king molt',a['stats']['cultMoltDone']==1)
+                      snap('05-than-thoat-xac')
+              cfg(2,50,'cultKing',True)
+              a=page.evaluate('TEC01.run(4.1)')
+              check('UI team',len(a['actors'])==6 and a['stats']['cultMoltDone']==6)
+              snap('06-six-disciples')
+              check('no page errors',not errors,errors)
+              browser.close()
+          baseline.unlink()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-pr06-cult-evidence
+          path: evidence/
+          if-no-files-found: error
