@@ -2726,6 +2726,80 @@ func _capture_tsm05_source(out: String) -> void:
     if selector==null or selector.item_count!=9:
         _fail("TSM05: existing weather control missing.")
         return
+    if OS.get_environment("TMB_TSM06_WEATHER")=="1":
+        # Targeted winter/storm production evidence, no replay of old states.
+        env.call("_set_ambient_audio",true)
+        selector.select(7)
+        selector.item_selected.emit(7)
+        for _i in range(35):
+            await process_frame
+        if not await _capture(out.path_join("14_TSM06_storm.png")):
+            return
+        var strike_seen := false
+        for _i in range(180):
+            await process_frame
+            var state: Dictionary=env.call("living_world_receipt")
+            if float(state.get("lightning",0.0))>0.40:
+                strike_seen=true
+                if not await _capture(out.path_join("15_TSM06_lightning.png")):
+                    return
+                break
+        if not strike_seen:
+            _fail("TSM06: no visible lightning event")
+            return
+        for _i in range(155):
+            await process_frame
+        var storm_proof: Dictionary=env.call("living_world_receipt")
+        if int(storm_proof.get("thunder_count",0))<1:
+            _fail("TSM06: no delayed thunder playback event")
+            return
+        selector.select(8)
+        selector.item_selected.emit(8)
+        for _i in range(165):
+            await process_frame
+        var winter_proof: Dictionary=env.call("living_world_receipt")
+        if float(winter_proof.get("snow_cover",0.0))<0.72:
+            _fail("TSM06: snow accumulation insufficient")
+            return
+        if not await _capture(out.path_join("16_TSM06_snow_core.png")):
+            return
+        layer.call("focus_feature","gate",0.30)
+        for _i in range(30):
+            await process_frame
+        if not await _capture(out.path_join("17_TSM06_snow_roofs.png")):
+            return
+        layer.call("set_view",space.project_native(Vector2(-104,-192),3.0),0.13)
+        for _i in range(45):
+            await process_frame
+        if not await _capture(out.path_join("18_TSM06_snow_groves.png")):
+            return
+        layer.call("set_view",space.project_native(Vector2.ZERO,0.0),0.049)
+        for _i in range(30):
+            await process_frame
+        if not await _capture(out.path_join("19_TSM06_snow_overview.png")):
+            return
+        selector.select(2)
+        selector.item_selected.emit(2)
+        for _i in range(150):
+            await process_frame
+        var melt_proof: Dictionary=env.call("living_world_receipt")
+        if float(melt_proof.get("snow_cover",1.0))>=float(winter_proof.get("snow_cover",0.0))-0.15:
+            _fail("TSM06: snow did not melt after weather transition")
+            return
+        if not await _capture(out.path_join("20_TSM06_snow_melt.png")):
+            return
+        var file:=FileAccess.open(out.path_join("tsm05_source_runtime_receipt.json"),FileAccess.WRITE)
+        if file==null:
+            _fail("TSM06: weather receipt missing")
+            return
+        file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"mode":"TSM06_TARGETED_WEATHER_REVIEW","gameplay_active":false,"save_migration":false,"storm":storm_proof,"winter":winter_proof,"melt":melt_proof,"native_final":layer.call("visual_receipt")},"  "))
+        file.close()
+        host.queue_free()
+        for _i in range(5):
+            await process_frame
+        print("TSM06_WEATHER_REVIEW_COMPLETE")
+        quit(0)
+        return
     var names:=["dawn","noon","sunset","moon","mist","rain","storm","snow"]
     var receipts: Array[Dictionary]=[]
     for i in range(1,9):
