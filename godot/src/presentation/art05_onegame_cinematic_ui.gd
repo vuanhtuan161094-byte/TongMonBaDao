@@ -737,6 +737,10 @@ func _facility_apply_tab() -> void:
             button.remove_meta("pu_nav_icon")
         if _neo_alchemy_active():
             _neo_review_button(button,false,active,true)
+            if _cj01_active() and index < 3:
+                var glyph := _cj01_texture(["icon_alchemy","icon_recipe","icon_worker"][index])
+                if glyph != null:
+                    button.icon = glyph
     var overview := _facility_tab_index == 0
     var actions := _facility_tab_index == 1
     var dashboard := _facility_dashboard_enabled()
@@ -1104,6 +1108,11 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         building_operation_title.add_theme_color_override("font_color",Color("edf3f1"))
         building_operation_title.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
     surface.add_theme_stylebox_override("panel",surface_style)
+    if _cj01_active():
+        _cj01_panel(building_operation_panel,"panel_jade",Color(1,1,1,0.98))
+        _cj01_panel(surface,"panel_ivory")
+        building_operation_title.add_theme_color_override("font_color",Color("fff0d0"))
+        building_operation_title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     var corner := surface.get_node_or_null("Facility04Cloud") as TextureRect
     if corner == null:
         corner = _facility04_picture(surface,IMPERIAL_UI02.texture("ui/cloud_corner"),Vector2(126,126))
@@ -1296,7 +1305,12 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
         key="facilities/warehouse"
     elif title=="LÀM / ĐƠN":
         key="facilities/forge"
-    var metric_icon := _facility04_picture(row,IMPERIAL_UI02.texture(key),Vector2(32,32))
+    var metric_texture := IMPERIAL_UI02.texture(key)
+    if _cj01_active():
+        var art_key := str({"worker":"icon_worker","timer":"icon_alchemy","resource":"icon_warehouse"}.get(kind,""))
+        if not art_key.is_empty() and _cj01_texture(art_key) != null:
+            metric_texture = _cj01_texture(art_key)
+    var metric_icon := _facility04_picture(row,metric_texture,Vector2(32,32))
     metric_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     panel.tooltip_text = title+" · "+amount
     if _neo_alchemy_active():
@@ -1305,6 +1319,9 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
         style.border_width_right = 1
         style.border_color = Color("607781")
         style.set_corner_radius_all(0)
+        if _cj01_active():
+            style.bg_color = Color("3e666b")
+            style.border_color = Color("a8c2be")
     var col := VBoxContainer.new()
     col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     col.add_theme_constant_override("separation",0)
@@ -2357,6 +2374,8 @@ func _alchemy_pilot_recipe_action(parent: Node) -> void:
         controls.custom_minimum_size = Vector2(166,44)
         controls.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         _neo_review_button(controls,true,false,false)
+        if _cj01_active() and _cj01_texture("icon_recipe") != null:
+            controls.icon = _cj01_texture("icon_recipe")
     controls.pressed.connect(_ir04_open_recipe_controls)
     parent.add_child(controls)
 
@@ -2366,11 +2385,84 @@ func _alchemy_review_direction() -> String:
     if not OS.is_debug_build():
         return ""
     var direction := OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower()
+    if direction == "celestial":
+        return "neo" # Retain the existing compact review layout.
     return direction if direction in ["imperial","ink","modern","cinematic","ethereal","neo"] else ""
 
 # Isolated art review, never a replacement of the approved Imperial master.
 func _neo_alchemy_active() -> bool:
     return selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and _alchemy_review_direction() == "neo"
+
+# CJ01 isolated owner-selected skin; no baked gameplay text or values.
+const CJ01_ROOT := "res://art/uiux/celestial_jade_r1/"
+var _cj01_textures: Dictionary = {}
+var _cj01_styles: Dictionary = {}
+var _cj01_tooltip_theme: Theme
+
+func _cj01_active() -> bool:
+    return OS.is_debug_build() and selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower() == "celestial"
+
+func _cj01_texture(key: String) -> Texture2D:
+    if not _cj01_textures.has(key):
+        var path := CJ01_ROOT+key+".png"
+        _cj01_textures[key] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+    return _cj01_textures[key] as Texture2D
+
+func _cj01_style(key: String, margins: Vector4, tint: Color = Color.WHITE) -> StyleBoxTexture:
+    var cache_key := key+"|"+str(margins)+"|"+str(tint)
+    if _cj01_styles.has(cache_key):
+        return _cj01_styles[cache_key] as StyleBoxTexture
+    var texture := _cj01_texture(key)
+    if texture == null:
+        return null
+    var style := StyleBoxTexture.new()
+    style.texture = texture
+    style.modulate_color = tint
+    for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+        style.set_texture_margin(side,margins[side])
+        style.set_content_margin(side,12.0 if side in [SIDE_LEFT,SIDE_RIGHT] else 6.0)
+    _cj01_styles[cache_key] = style
+    return style
+
+func _cj01_panel(control: Control, key: String, tint: Color = Color.WHITE) -> void:
+    var style := _cj01_style(key,Vector4(48,48,48,48),tint)
+    if style != null:
+        control.add_theme_stylebox_override("panel",style)
+
+func _cj01_button(button: Button, primary: bool, active: bool) -> void:
+    # Native focus overlay retained; glow derivatives pending alpha cleanup.
+    var bright := primary or active
+    for mode in ["normal","hover","pressed","disabled"]:
+        var key := "button_normal" if bright else "tab_normal"
+        var margin := Vector4(40,20,40,20) if bright else Vector4(34,20,34,12)
+        var tint := Color.WHITE
+        if mode == "disabled":
+            key = "button_disabled"
+            margin = Vector4(40,20,40,20)
+        elif mode == "pressed" and bright:
+            key = "button_pressed"
+        elif mode == "pressed":
+            tint = Color(0.80,0.86,0.86)
+        elif mode == "hover":
+            tint = Color(1.08,1.08,1.06)
+        var skin := _cj01_style(key,margin,tint)
+        if skin != null:
+            button.add_theme_stylebox_override(mode,skin)
+    for state_key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
+        button.add_theme_color_override(state_key,Color("263b37") if bright else Color("f5f4e5"))
+    button.add_theme_color_override("font_disabled_color",Color("435c60"))
+
+func _cj01_tooltip(control: Control) -> void:
+    if _cj01_tooltip_theme == null:
+        var style := _cj01_style("tooltip",Vector4(35,26,35,26))
+        if style == null:
+            return
+        _cj01_tooltip_theme = Theme.new()
+        _cj01_tooltip_theme.default_font = SECT_UI_THEME.font_face("body")
+        _cj01_tooltip_theme.set_stylebox("panel","TooltipPanel",style)
+        _cj01_tooltip_theme.set_color("font_color","TooltipLabel",Color("173a36"))
+        _cj01_tooltip_theme.set_font_size("font_size","TooltipLabel",14)
+    control.theme = _cj01_tooltip_theme
 
 func _neo_review_button(button: Button, primary: bool, active: bool, dark_surface: bool) -> void:
     var normal := Color("d2e7e3") if primary else (Color("48616a") if active else (Color("293a42") if dark_surface else Color("e0eae7")))
@@ -2400,6 +2492,8 @@ func _neo_review_button(button: Button, primary: bool, active: bool, dark_surfac
     button.add_theme_color_override("font_disabled_color",Color("c5d2d2") if dark_surface else Color("43575b"))
     button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
     button.add_theme_font_size_override("font_size",maxi(14,button.get_theme_font_size("font_size")))
+    if _cj01_active():
+        _cj01_button(button,primary,active)
 
 # Unboxed item line. Retain existing art, exact amounts and classification.
 func _neo_alchemy_material(parent: Node, id: StringName, available: int, needed: int, detail: String) -> void:
@@ -2412,6 +2506,8 @@ func _neo_alchemy_material(parent: Node, id: StringName, available: int, needed:
     var name_text := ResourceRegistry.new().display_name(id)
     var full_detail := name_text+"\n%d / %d\n" % [available,needed]+detail
     row.tooltip_text = full_detail
+    if _cj01_active():
+        _cj01_tooltip(row)
     var picture := _facility04_picture(row,_production_raster_texture(id),Vector2(44,44))
     picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     var names := VBoxContainer.new()
@@ -2490,6 +2586,9 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
         hero_style.set_border_width_all(0)
         hero_style.set_corner_radius_all(6)
     product_frame.add_theme_stylebox_override("panel",hero_style)
+    if _cj01_active():
+        _cj01_panel(product_frame,"panel_jade")
+        _cj01_tooltip(product_frame)
     if direction == "ink":
         # Existing painted parchment only, no new art or fabricated values.
         IMPERIAL_UI02.skin_panel(product_frame,true)
@@ -2514,9 +2613,14 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
         title_ink = Color("253c42") if pale else Color("edf3f1")
         data_ink = Color("345f60") if pale else Color("d4e4dd")
         secondary_ink = Color("4e6264") if pale else Color("bfd2cf")
+    if _cj01_active():
+        accent = Color("294d50")
+        title_ink = Color("173a36")
+        data_ink = Color("244c4d")
+        secondary_ink = Color("345657")
     _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,accent)
     var title := _facility_dash_label(description,output_name,26 if direction == "modern" or contemporary else 22,title_ink)
-    if ink:
+    if ink or _cj01_active():
         title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var forecast := _facility_dash_label(description,"Dự kiến %d viên / mẻ · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],14,data_ink)
@@ -2678,7 +2782,7 @@ func _facility_dash_crew(site: BuildingState) -> void:
         var remaining := _facility_dash_label(header,"+%d" % (ids.size()-shown),15,Color("f1d18b"))
         remaining.tooltip_text = "Số đệ tử còn lại trong đội"
     if _neo_alchemy_active():
-        var crew_surface := _art05_style(Color("30434b"),Color.TRANSPARENT,0,6)
+        var crew_surface := _art05_style(Color("3e666b") if _cj01_active() else Color("30434b"),Color.TRANSPARENT,0,6)
         crew_surface.shadow_size = 0
         panel.add_theme_stylebox_override("panel",crew_surface)
         panel.size.y = 96.0 if shown == 0 else 150.0

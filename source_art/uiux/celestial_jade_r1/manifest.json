@@ -1,0 +1,121 @@
+{
+  "status": "SOURCE_CANDIDATE",
+  "owner_reference": "image(20261225-082445).webp",
+  "owner_reference_sha256": "169041152acfdfc2a2386300ff141f18b32c59fec69b9a889d8d0f8b08619417",
+  "source_gen": "db67b02e-14dc-4a0a-a4eb-f2947b625fad",
+  "source_sha256": "98e71c7f206e738c80bf77d2e977063c2ef0825842d3ac9498cd6f65f0537847",
+  "master_drive_id": "1I-1OYsZoc7GG255fKbgv96kKjcPgHGdR",
+  "master_sha256": "ca26b509a78fb9f9d199bd6d25a3728c8fb496ea1fc2007866e05a21b511bba8",
+  "master_size": 3561931,
+  "alpha": "Derived RGBA from generated RGB checkerboard; candidate only",
+  "assets": [
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/panel_jade.png",
+      "git_sha1": "5d5cc71162207bd20901ccb21197ea40e147989a",
+      "sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92",
+      "size": [
+        251,
+        249
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/panel_ivory.png",
+      "git_sha1": "e3749c77079c8bab7b8a77f977e8ede0d2f50f44",
+      "sha256": "294895660566d247f598797cf5ee16a3a90dc013c9910660e7387958fd41fd4a",
+      "size": [
+        250,
+        239
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/button_normal.png",
+      "git_sha1": "406236e010b7cf2195566a1f2fb387343d7dfcaa",
+      "sha256": "19b2af1ac6fc4f5c59af75758bda77b0163e618b2141505bce8e6fb7a610bb30",
+      "size": [
+        291,
+        88
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/button_pressed.png",
+      "git_sha1": "d8e540045290ef6dab8029f760c3469899ed6e94",
+      "sha256": "ee8a78fe9abcd3eb93d5de90aa99e1531499843696a7e194cee0fe75b0d32c4a",
+      "size": [
+        290,
+        89
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/button_disabled.png",
+      "git_sha1": "575dd266a8ed011784f88756b1c5148717955c76",
+      "sha256": "b94cc96fe0cba91f98d9b8d436fc02532b4649c6df60d0fe65b74170e2163a68",
+      "size": [
+        290,
+        88
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/tab_normal.png",
+      "git_sha1": "8c3043d886f09cb6c496a83613ad8a550bd5e0a4",
+      "sha256": "13a0e1413d1931b4f2243449b21034cd8ffb727fd86448ad9238044f89959673",
+      "size": [
+        286,
+        78
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/tooltip.png",
+      "git_sha1": "a42201cc829ee76fc947f7679e170360bfa3f198",
+      "sha256": "e5f5c635d1659f9f4e5f52118ac1cf0d818cfa4f275272329a84c1ea74ae62b7",
+      "size": [
+        291,
+        126
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/icon_alchemy.png",
+      "git_sha1": "e327bc9ac3ee56ac4d28703ef7bff8a7d323bdad",
+      "sha256": "e4aa00d9a1735efe6697f48ed2dcfd4a9a30e315cba1cbcd4558bd3eaa5b2753",
+      "size": [
+        212,
+        240
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/icon_worker.png",
+      "git_sha1": "2d855c8e64098438cad83d9a83c736c5d5903385",
+      "sha256": "2d1116cd54cfdba1b0b8a935169a977d19d8077054edd3205f931f8063c3d23b",
+      "size": [
+        256,
+        179
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/icon_recipe.png",
+      "git_sha1": "b1b1d8473446810b5c9cc1608d5954330c69586a",
+      "sha256": "a9d094820388909604989c06f4f7efe0289900ae1b67b7574ed89d1b1005d108",
+      "size": [
+        231,
+        171
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r1/icon_warehouse.png",
+      "git_sha1": "c054a0c804c310cb30d45129b95bb205880e3f2d",
+      "sha256": "95a0c333761c4a455f1444358ce1494d7966742f2b2cf49d4015a2803f77fb90",
+      "size": [
+        215,
+        172
+      ]
+    }
+  ],
+  "withheld": [
+    "header",
+    "ornament_magnolia",
+    "portrait_frame",
+    "button_hover",
+    "tab_selected"
+  ],
+  "activation": "debug TMB_ALCHEMY_UI_DIRECTION=celestial, alchemy skin only; Neo compact layout alias",
+  "notes": "Existing item art and identities reused. Native/Web acceptance OPEN. Drive master checksum verified; Git blob SHA1 verified."
+}
