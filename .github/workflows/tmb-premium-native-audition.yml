@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -720,5 +720,60 @@ jobs:
         with:
           name: wk-lookdev-editable-${{ github.sha }}
           path: ${{ runner.temp }}/wk-lookdev/*.blend
+          retention-days: 5
+          if-no-files-found: warn
+
+  blackmyth-wk-polish:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[blackmyth-wk-polish]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio/blackmyth_wukong_polish.py
+            tools/game-production/blender-install.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: wk-lookdev-editable-f6693119cc20bfaf4e5ced2f7ac1512b1669ff64
+          run-id: 51719102615
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/wk-r1
+      - name: Restore exact existing Blender
+        run: |
+          set -euo pipefail
+          export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain"
+          echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libegl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6
+          bash tools/game-production/blender-install.sh
+          echo '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe  blender-5.3.1-linux-x64.tar.xz' | (cd "$GAME_TOOLCHAIN_HOME/downloads" && sha256sum --check --strict)
+      - name: Refine packed master and render 3 beauty stills
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/wk-r2"
+          "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P tools/game-production/character-studio/blackmyth_wukong_polish.py -- "$RUNNER_TEMP/wk-r1/WK_lookdev_review.blend" "$RUNNER_TEMP/wk-r2" 2>&1 | tee "$RUNNER_TEMP/wk-r2/blender.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wk-r2-stills-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/wk-r2/*.png
+            ${{ runner.temp }}/wk-r2/*.json
+            ${{ runner.temp }}/wk-r2/*.log
+          retention-days: 5
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wk-r2-editable-${{ github.sha }}
+          path: ${{ runner.temp }}/wk-r2/*.blend
           retention-days: 5
           if-no-files-found: warn
