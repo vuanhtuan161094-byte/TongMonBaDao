@@ -1,0 +1,104 @@
+name: TEC01 FC01 creative closure
+on:
+  push:
+    branches: [qa/doc-final-closure-20261225]
+    paths: [.github/workflows/tec01-final-closure.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Focused FC01 model and actual UI
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,subprocess,hashlib,base64,collections,math
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='b26e3f43531569ff644cd39ebc34a15bbc07fea6'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(name,passed,detail=None):
+              checks.append(dict(name=name,passed=bool(passed),detail=detail))
+              if not passed: print('FAIL',name,detail,flush=True)
+          def run(page,name,opts,duration):
+              z=page.evaluate('o=>createCombatSandbox(o.opts).run(o.duration)',dict(opts=opts,duration=duration))
+              st=z['stats'];roots={r['id']:r for r in z['roots']}
+              check(name+' conserved sources',len(roots)==len(z['roots']) and all(abs(r['grant']-r['paid']-r['remaining']-r['neutralized']-r['discard'])<1e-6 and min(r['paid'],r['remaining'],r['neutralized'],r['discard'])>=-1e-6 for r in roots.values()))
+              check(name+' actual HP',abs(st['damage']-sum(b['maxHp']-b['hp'] for b in z['enemies']))<1e-5)
+              check(name+' valid E+4F roots',all(r['skill'] in z['actors'][r['owner']-1]['kit'] for r in roots.values()))
+              log=z['log']; counts=dict(collections.Counter(x['kind'] for x in log))
+              es=[x for x in log if x['kind']=='Địch kết toán cổ thể']
+              check(name+' entity packet bound',all(0<=x['actual']<=x['raw'] for x in es))
+              r12=[x for x in log if x['kind']=='R12 · Song Nguyên Đồng Tức']
+              check(name+' same owner phase exchange',all(x['t']<x['phase']<=x['fDue'] and roots[x['root']]['skill']=='F02' and roots[x['eRoot']]['skill']=='E' and roots[x['root']]['owner']==roots[x['eRoot']]['owner'] for x in r12))
+              row=dict(name=name,t=z['t'],damage=st['damage'],hp=[a['hp'] for a in z['actors']],kills=sum(b['hp']<=0 for b in z['enemies']),enemyCount=len(z['enemies']),wave=z['wave'],waveHistory=z['waveHistory'],metrics=z['aiMetrics'],events={k:v for k,v in counts.items() if any(p in k for p in ['Di Lân','dệt lân','Huyết Dưỡng','Vận Dưỡng','sào nhận sinh lực','cổ đàn nhập dưỡng','Hồi Sào','Cổ Vương thoát xác','đánh cổ sào','đánh Cổ Vương','Tinh Tủy thực thuẫn','Đồng Tức','dự trữ vật liệu','giữ liều tự cứu','corrected embedded spawn','đợt mới'])})
+              cases.append(row)
+              return z,row
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1,record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              cards=page.evaluate('DATA.map(c=>({id:c.id,s:c.s.length,ck:c.ck.length,m:c.masteryGrid.flat().length}))')
+              check('29 cards / 522 checks / 435 milestone fields',len(cards)==29 and all(c['s']==12 and c['ck']==18 and c['m']==15 for c in cards))
+              results={}
+              for name,opts,duration in [('guard',dict(pressure=True,long=True,castPhase=True),60),('rootNest',dict(scene='pack',pressure=True,packHp=1600,entityPressure='rootNest'),60),('pairNest',dict(scene='pack',pressure=True,packHp=1600,entityPressure='pairNest'),60),('king',dict(scene='pack',pressure=True,packHp=1600,entityPressure='king'),60),('shieldAI',dict(synergy='shield',utilityScenario=True,bossHp=100000),8),('syncAI',dict(synergy='sync',utilityScenario=True,bossHp=100000),8),('wall',dict(scene='pack',pressure=True,packHp=1000,wall=True),120),('wallBoss',dict(pressure=True,long=True,wall=True),60),('hunt3',dict(scene='pack',pressure=True,packHp=650,waves=3),200),('hunt5',dict(scene='pack',pressure=True,packHp=650,waves=5),300)]:
+                  results[name]=run(page,name,opts,duration)
+              def events(name,k):return results[name][1]['events'].get(k,0)
+              check('guard actual transfer and weave',events('guard','F05 · Di Lân nhập giáp')>0 and events('guard','F05 · dệt lân thành giáp')>0)
+              check('root nest actual nourishment',events('rootNest','P-R06 · Huyết Dưỡng')>0 and events('rootNest','P-R06 · sào nhận sinh lực')>0)
+              check('paired nest actual material arrival',events('pairNest','P-R06 · Vận Dưỡng thay công kích')>0 and events('pairNest','P-R06 · cổ đàn nhập dưỡng sào')>0)
+              check('king actual molt',events('king','P-R06 · Cổ Vương thoát xác')>0 and events('king','Boss · đánh Cổ Vương (shared)')>0)
+              check('AI material actual shield absorption',results['shieldAI'][1]['metrics']['materialHolds']>0 and events('shieldAI','R07 · Tinh Tủy thực thuẫn')>0)
+              check('AI actual phase advance',events('syncAI','R12 · Song Nguyên Đồng Tức')==2)
+              check('wall spawn and path not victory claim',events('wall','Fixture · corrected embedded spawn')>0 and results['wall'][1]['metrics']['moves']>0 and results['wall'][1]['kills']<10)
+              check('wall boss all six alive',all(h>0 for h in results['wallBoss'][1]['hp']))
+              check('rescue reservation occurred',results['wall'][1]['metrics']['rescueHolds']>0)
+              z,r=results['hunt3'];check('three real waves unique enemies and total HP',r['wave']==3 and r['kills']==30 and len({b['id'] for b in z['enemies']})==30 and abs(r['damage']-19500)<1e-6)
+              check('five wave failure disclosed',results['hunt5'][1]['kills']<50)
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              modes=[('long','guard',dict(pressure=True,long=True,castPhase=True),12),('cultPressure','rootNest',dict(scene='pack',pressure=True,packHp=1600,entityPressure='rootNest'),4),('cultPair','pairNest',dict(scene='pack',pressure=True,packHp=1600,entityPressure='pairNest'),4),('cultKing','king',dict(scene='pack',pressure=True,packHp=1600,entityPressure='king'),8),('shieldAI','shieldAI',dict(synergy='shield',utilityScenario=True,bossHp=100000),4),('syncAI','syncAI',dict(synergy='sync',utilityScenario=True,bossHp=100000),4),('hunt3','hunt3',dict(scene='pack',pressure=True,packHp=650,waves=3),25)]
+              for mode,name,opts,duration in modes:
+                  page.evaluate("""o=>{TEC01.selectFamily('E');let e=id=>document.getElementById(id);e('tecAge').value='2';e('tecMastery').value='75';e('tecScene').value=o.scene||'boss';e('teamBuildMode').value=o.mode;e('tecAI').value='utility';e('tecFocus').checked=true;TEC01.reset()}""",dict(mode=mode,scene=opts.get('scene','boss')))
+                  check(mode+' actual UI selector',page.evaluate('TEC01.observe().family')=='SANDBOX')
+                  if name=='hunt3':
+                      page.evaluate('TEC01.run(20)')
+                      duration=5
+                  for i in range(int(duration*5)):
+                      page.evaluate('TEC01.run(.2)')
+                      if i%3==0:page.wait_for_timeout(35)
+                  snap(name)
+                  if name=='hunt3':
+                      check('actual UI wave two',page.evaluate('TEC01.observe().wave')>=2)
+                      page.screenshot(path=str(out/'full-ui.png'))
+              check('zero page errors',not errors,errors)
+              video=page.video;context.close();video.save_as(str(out/'runtime.webm'))
+              p=Path(video.path())
+              if p.name!='runtime.webm':p.unlink(missing_ok=True)
+              browser.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-fc01-evidence
+          path: evidence/
+          if-no-files-found: error
