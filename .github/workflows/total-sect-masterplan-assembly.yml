@@ -587,6 +587,7 @@ jobs:
           assert doc["source_sha256"]=="4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334"
           assert doc["native_manifest_sha256"]==sha(native/"manifest.json")
           assert doc["projection_max_error_px"]<0.05
+          assert doc["coverage"]>0.995
           assert doc["locked_compounds_rendered"]==0 and not doc["full_map_rerender"]
           assert doc["core_extent"]==[360,340]
           assert doc["file"]=="tsm06_exterior_rgb.png"
@@ -615,6 +616,7 @@ jobs:
             ${{ runner.temp }}/tsm06-exterior/tsm06_exterior_rgb.png
             ${{ runner.temp }}/tsm06-exterior/tsm06_exterior.json
             ${{ runner.temp }}/tsm06-exterior/exterior.log
+            ${{ runner.temp }}/tsm06-exterior/tsm06_exterior.png
           compression-level: 0
           retention-days: 30
           if-no-files-found: warn
