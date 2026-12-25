@@ -480,7 +480,7 @@ jobs:
 
   tsm05_native_review:
     needs: [tsm05_native_export]
-    if: ${{ needs.tsm05_native_export.result == 'success' }}
+    if: ${{ always() && !cancelled() && (needs.tsm05_native_export.result == 'success' || (needs.tsm05_native_export.result == 'skipped' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-runtime-review]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-runtime-review]')))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -488,9 +488,18 @@ jobs:
         with:
           persist-credentials: false
       - name: Restore actual TSM05 native asset pack from this successful export
+        if: ${{ needs.tsm05_native_export.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: TSM05-native-source-${{ github.sha }}
+          path: godot/art/map01/tsm05_native
+      - name: Reuse exact already exported TSM05 asset pack for repair only
+        if: ${{ needs.tsm05_native_export.result == 'skipped' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-native-source-55c4acb606865f480ae293b98aea8b2e2680d0df
+          run-id: 51703236884
+          github-token: ${{ github.token }}
           path: godot/art/map01/tsm05_native
       - name: Install pinned native Godot and import source
         run: |
@@ -507,6 +516,7 @@ jobs:
           mkdir -p "$OUT"
           DATA="$(mktemp -d "$RUNNER_TEMP/tsm05-review.XXXXXX")"
           trap 'rm -rf "$DATA"' EXIT
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/presentation/p3/tsm05_native_source.gd
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
           set +e
           XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
