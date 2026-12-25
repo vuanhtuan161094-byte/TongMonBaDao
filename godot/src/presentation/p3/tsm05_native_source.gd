@@ -1,0 +1,175 @@
+extends Node2D
+## TSM05 source consumer for native 2.5D rendering. Review-only until the
+## canonical spatial binding is complete. Never fall back to MAP01 art.
+const SPACE = preload("res://src/presentation/p3/map01_imperial_space.gd")
+const ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
+const SOURCE_ROOT := "res://art/map01/tsm05_native"
+const SOURCE_SHA := "4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334"
+var space = SPACE.new()
+var manifest: Dictionary = {}
+var _source_root := SOURCE_ROOT
+var _ground: Array[Dictionary] = []
+var _features: Array[Dictionary] = []
+var _cache: Dictionary = {}
+var _origin := Vector2.ZERO
+var _factor := 1.0
+var _camera: Camera2D
+var environment: Node2D
+var _extent := Vector2(1280,720)
+var _view := Rect2()
+var _acc := 0.0
+var _missing := 0
+var ready := false
+
+func _vec(raw: Array) -> Vector2:
+    return Vector2(float(raw[0]),float(raw[1]))
+
+func _rect(raw: Array) -> Rect2:
+    return Rect2(Vector2(float(raw[0]),float(raw[1])),Vector2(float(raw[2]),float(raw[3])))
+
+func _verify(row: Dictionary) -> bool:
+    var name := str(row.get("file",""))
+    if name.is_empty() or name!=name.get_file():
+        return false
+    var path := _source_root.path_join(name)
+    if FileAccess.file_exists(path):
+        return FileAccess.get_sha256(path)==str(row.get("sha256",""))
+    return ResourceLoader.exists(path,"Texture2D")
+
+func _entry(row: Dictionary) -> Dictionary:
+    var r := row.duplicate(true)
+    var rect := _rect(row["rect"])
+    r["world_rect"]=Rect2((rect.position-_origin)*_factor,rect.size*_factor)
+    return r
+
+func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
+    _source_root=source_root
+    var path := source_root.path_join("manifest.json")
+    if not FileAccess.file_exists(path):
+        return false
+    var parsed: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not parsed is Dictionary:
+        return false
+    manifest=parsed
+    if manifest.get("schema")!="tmb.map01.tsm05.native_candidate.v1" or manifest.get("source_sha256")!=SOURCE_SHA or manifest.get("activation")!="HOLD_CANONICAL_SPATIAL_BINDING" or manifest.get("status")!="EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE":
+        return false
+    var compounds: Array=manifest.get("compounds",[])
+    var ground: Array=manifest.get("ground",[])
+    if compounds.size()!=13 or ground.is_empty() or manifest.get("extent")!=[360,340]:
+        return false
+    var field: Dictionary=manifest["heightfield"]
+    if not _verify(field):
+        return false
+    var axes: Array=manifest["axes_px"]
+    var shape: Array=field["shape"]
+    _origin=_vec(manifest["origin_px"])
+    _factor=float(manifest["pixel_to_world"])
+    if not space.configure_grid(_vec(field["origin"]),Vector2i(int(shape[0]),int(shape[1])),float(field["step"]),FileAccess.get_file_as_bytes(source_root.path_join(str(field["file"]))).to_float32_array(),_vec(axes[0])*_factor,_vec(axes[1])*_factor,_vec(axes[2])*_factor):
+        return false
+    var seen: Dictionary={}
+    for row: Dictionary in ground:
+        if not _verify(row):
+            return false
+        _ground.append(_entry(row))
+    for row: Dictionary in compounds:
+        var key := str(row["key"])
+        if seen.has(key) or not _verify(row):
+            return false
+        seen[key]=true
+        var e := _entry(row)
+        _features.append(e)
+        var xyz: Array=row["xyz"]
+        space.native_feature_rows[key]={"rect":e["world_rect"],"world":space.project_native(_vec(xyz),float(xyz[2]))}
+    _features.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return float(a["depth"])<float(b["depth"]))
+    space.roads=manifest.get("roads",[])
+    space.water=manifest.get("water",[])
+    space.bridges=manifest.get("bridges",[])
+    for row: Dictionary in manifest.get("lanterns",[]):
+        var xyz: Array=row["xyz"]
+        space.imperial_fx_lanterns.append({"id":row["id"],"center":space.project_native(_vec(xyz),float(xyz[2]))})
+    for row: Dictionary in manifest.get("blossoms",[]):
+        var xyz: Array=row["xyz"]
+        var center: Vector2=space.project_native(_vec(xyz),float(xyz[2]))
+        var extent:=Vector2(float(row["radius"])*65.0,maxf(36.0,float(row["height"])*28.0))
+        space.imperial_fx_blossoms.append({"id":row["id"],"rect":Rect2(center-extent*0.5,extent)})
+    space.ready=true
+    _extent=host.size
+    _camera=Camera2D.new()
+    _camera.enabled=false
+    add_child(_camera)
+    environment=ENV.new()
+    environment.name="TSM05LivingWorld"
+    host.add_child(environment)
+    environment.call("configure",space)
+    ready=true
+    set_view(space.project_native(Vector2.ZERO,0.0),0.085)
+    return true
+
+func set_view(center: Vector2, zoom: float) -> void:
+    if not ready:
+        return
+    _camera.position=center
+    _camera.zoom=Vector2.ONE*zoom
+    var half:=_extent*0.5/zoom
+    _view=Rect2(center-half,half*2.0)
+    transform=Transform2D(0.0,Vector2.ONE*zoom,0.0,_extent*0.5-center*zoom)
+    environment.transform=transform
+    queue_redraw()
+
+func focus_feature(key: String, zoom: float=0.32) -> bool:
+    if not space.native_feature_rows.has(key):
+        return false
+    var row: Dictionary=space.native_feature_rows[key]
+    var rect: Rect2=row["rect"]
+    set_view(rect.get_center(),zoom)
+    return true
+
+func _texture(row: Dictionary) -> Texture2D:
+    var name:=str(row["file"])
+    if not _cache.has(name):
+        var path := _source_root.path_join(name)
+        var texture: Texture2D
+        if ResourceLoader.exists(path,"Texture2D"):
+            texture=load(path) as Texture2D
+        elif FileAccess.file_exists(path):
+            var image:=Image.load_from_file(path)
+            if image!=null and not image.is_empty():
+                texture=ImageTexture.create_from_image(image)
+        if texture==null:
+            _missing+=1
+            return null
+        _cache[name]=texture
+    return _cache[name] as Texture2D
+
+func _draw() -> void:
+    if not ready:
+        return
+    var visible_files: Dictionary={}
+    _missing=0
+    draw_rect(_view,Color("233b31"))
+    for rows: Array in [_ground,_features]:
+        for row: Dictionary in rows:
+            var rect: Rect2=row["world_rect"]
+            if not rect.intersects(_view):
+                continue
+            var texture:=_texture(row)
+            if texture==null:
+                continue
+            visible_files[str(row["file"])]=true
+            draw_texture_rect(texture,rect,false)
+    for key: String in _cache.keys():
+        if not visible_files.has(key):
+            _cache.erase(key)
+
+func _process(delta: float) -> void:
+    if not ready or not is_visible_in_tree():
+        return
+    _acc+=delta
+    if _acc>=0.125:
+        environment.call("sync",_camera,_extent,_acc,true)
+        _acc=0.0
+
+func visual_receipt() -> Dictionary:
+    return {"source_sha":SOURCE_SHA,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
+        "weather":environment.call("living_world_receipt"),"canonical_gameplay_active":false,"activation":manifest["activation"],
+        "hold":manifest["hold"]}
