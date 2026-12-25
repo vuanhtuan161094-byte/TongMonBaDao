@@ -221,3 +221,6 @@ Owner rejects native Void Slash visual direction; chooses B, source-method trans
 
 ## F03 Classic Wuxia — isolated owner review
 Actual sword action samples with original restored texture, source hand socket and projected tip/base, short swept blade history, F19 renderer and one local contact cue. 48 frames 1280x720/60fps; 29 evaluated actor samples and final pose hold. Generic sword-sweep study, not exact Hoi Yen or gameplay; frozen target, approximate camera, no audio. Source archive [Drive](https://drive.google.com/file/d/1h4AXRYv2IOmn1fCyQm7tBYJYgllgVycK/view) 1,959,302 bytes SHA256 `6384ce72dd35a117bee9ea2aa44fb6458d3cf690f1b5ef6774e964b9c3b41044` verified. OFFLINE_CLASSIC_WUXIA_REVIEW_PENDING; preserve Phi Yen LOCK, prior masters, gameplay/Save/HOLD/Studio/Handbook and main. No visual lock or native approval.
+
+## Total Creative Liberation — ten forms and E01 candidate (2026-12-25 ICT)
+Owner C. Ten distinct independent VFX forms plus E01 Nhân/Tiên/Thần candidates; wind R2 density integration improvement, 1201 real 1280x720 60Hz frames. [Existing Studio receipt](../../../../tools/vfx/studio_v2/sword_production/E01_CREATIVE_LIBERATION_RECEIPT.md). Private archive verified. OFFLINE_CREATIVE_FORM_EXPLORATION_OWNER_REVIEW_PENDING. No gameplay/Save/native HOLD/master LOCK/main changes.
