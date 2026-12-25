@@ -1,0 +1,85 @@
+name: TEC01 F08 Toai Giap DT11
+on:
+  push:
+    branches: [qa/dao-f08-dt11-20261225]
+    paths: [.github/workflows/tec01-dao-f08-dt11.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Focused F08 actual shield and internal force
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,hashlib,subprocess,base64
+          src=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          blob='b9b13a8ce1234ee3d8bbbee68b158d2b26567f37'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(n,v):
+              checks.append(dict(name=n,passed=bool(v)))
+              if not v:print('FAIL',n,flush=True)
+          def run(p,name,o,sec=.6):
+              z=p.evaluate('q=>createBladeE(q.o).run(q.sec)',dict(o=dict(level=75,f08=True,**o),sec=sec));st=z['stats'];rs=z['roots'];fr=[r for r in rs if r.get('skill')=='F08']
+              check(name+' exact grant and actual HP',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 and min(r['paid'],r['remaining'],r['discard'])>=-1e-5 for r in rs) and abs(sum(r['paid'] for r in rs)-st['damage']-st['shield'])<1e-5 and abs(sum(b['maxHp']-b['hp'] for b in z['enemies'])-st['damage'])<1e-5 and abs(sum(r['paid'] for r in fr)-st['f08Paid'])<1e-5)
+              check(name+' one Thế and mark use',len({x['root'] for x in z['log'] if x['kind']=='Đao Thế · nhập'})==sum(x['kind']=='Đao Thế · nhập' for x in z['log']) and len({r['f08MarkUsed'] for r in rs if 'f08MarkUsed' in r})==st['f08Consume'])
+              cases.append(dict(name=name,stats=st,roots=fr,shields=[b['shield'] for b in z['enemies']]))
+              return z
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              c=b.new_context(viewport={'width':1440,'height':900},record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              p=c.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.goto(src.as_uri());p.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              n=run(p,'Nhân',dict(age=0),.55);ti=run(p,'Tiên',dict(age=1));th=run(p,'Thần',dict(age=2))
+              check('independent stationary boss',all(q['stats']['moves']==0 and q['stats']['f08Cast']==1 and q['stats']['f08Paid']>0 for q in [n,ti,th]) and n['stats']['f08Paid']<ti['stats']['f08Paid']<th['stats']['f08Paid'])
+              check('actual second phase',n['stats']['f08Inner']==0 and ti['stats']['f08Inner']==th['stats']['f08Inner']==1)
+              sn=run(p,'shield Nhân',dict(age=0,shield=500),1.3);st=run(p,'shield Tiên',dict(age=1,shield=500),1.5);ss=run(p,'shield Thần',dict(age=2,shield=500),1.5)
+              check('physical shield conservation',all(abs(500-q['enemies'][0]['shield']-q['stats']['shield'])<1e-5 for q in [sn,st,ss]))
+              check('same owner mark single use',all(q['stats']['f08Mark']==q['stats']['f08Consume']==1 for q in [sn,st,ss]))
+              check('divine shield-only bypass real',sn['stats']['damage']==st['stats']['damage']==0 and abs(ss['stats']['damage']-73.3091)<1e-5 and ss['enemies'][0]['shield']>0 and ss['stats']['f08Pierce']==ss['stats']['damage'])
+              over=run(p,'shield bonus overflow',dict(age=2,shield=200),.35);r=over['roots'][0]
+              check('no bonus overflow to HP',r['paid']==200 and abs(r['discard']-47.6218)<1e-5 and over['stats']['damage']==0 and over['stats']['f08Mark']==0)
+              small=run(p,'small shield',dict(age=2,shield=40));check('base overflow lawful',small['stats']['shield']==40 and abs(small['stats']['damage']-236.9454)<1e-5 and small['stats']['f08Pierce']==small['stats']['f08Bonus']==0)
+              renew=run(p,'renew',dict(age=2,shield=500,scene='f08Renew'),2);check('new shield no old mark',renew['stats']['f08Mark']==1 and renew['stats']['f08Consume']==0 and abs(renew['enemies'][0]['shield']-416.32)<1e-5)
+              mv=run(p,'lost contact',dict(age=2,scene='f08Move',move=False),1);im=run(p,'mid immune',dict(age=2,scene='f08Immune'),1)
+              check('no deferred hit on lost or immune target',all(q['stats']['f08Lost']==1 and q['stats']['f08Inner']==q['stats']['f08Pierce']==0 and abs(q['stats']['f08Paid']-154.7636)<1e-5 for q in [mv,im]))
+              dead=run(p,'owner down',dict(age=2,shield=500,intentCounter='ownerDown'),1);check('dead owner no inner force',dead['stats']['f08Inner']==dead['stats']['damage']==0 and dead['stats']['f08Lost']==1)
+              imm=run(p,'immune',dict(age=2,immune=True),2);wall=run(p,'wall',dict(age=2,wall=True,move=False),2);check('no immunity/wall bypass',all(q['stats']['f08Cast']==q['stats']['damage']==q['stats']['theGain']==0 for q in [imm,wall]))
+              team=run(p,'six E+4F',dict(age=2,shield=1600,team=True,f01=True,f03=True,f07=True),12)
+              check('six separate owners no shared inflation',len({r['owner'] for r in team['roots'] if r.get('skill')=='F08'})==6 and team['stats']['f08Cast']==12 and abs(team['stats']['shield']-1600)<1e-5 and team['stats']['f08Consume']==0)
+              check('reject fifth F',p.evaluate("()=>{try{createBladeE({f01:true,f03:true,f05:true,f07:true,f08:true});return false}catch(e){return String(e).includes('4 F')}}"))
+              for name,age,scene,team,mixed,at in [('nhan',0,'f08Shield',False,False,.35),('tien',1,'f08Shield',False,False,.60),('than',2,'f08Shield',False,False,.60),('neutral',2,'boss',False,False,.60),('overflow',2,'f08Small',False,False,.35),('mark',0,'f08Shield',False,False,1.05),('six',2,'f08Shield',True,True,1.50)]:
+                  p.evaluate("""o=>{let e=id=>document.getElementById(id);e('tecAge').value=String(o.age);e('tecMastery').value='75';e('tecF08').checked=true;e('tecF07').checked=o.mixed;e('tecF05').checked=false;e('tecF03').checked=o.mixed;e('tecF01').checked=o.mixed;e('tecF06').checked=false;e('tecLegacy').checked=false;e('indTeamMode').checked=o.team;e('tecScene').value=o.scene;e('indDistance').value='2.3';e('indVariant').value='auto';TEC01.reset()}""",dict(age=age,scene=scene,team=team,mixed=mixed))
+                  for i in range(round(at/.05)):
+                      p.evaluate('TEC01.run(.05)');p.wait_for_timeout(30)
+                  z=p.evaluate('TEC01.observe()');check(name+' actual UI',z['age']==age and 'F08' in z['family'] and z['stats']['f08Cast']>0)
+                  data=p.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')");(out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+                  if name=='than':p.screenshot(path=str(out/'full-ui.png'))
+                  for i in range(13):p.evaluate('TEC01.run(.05)');p.wait_for_timeout(30)
+              check('UI rejects fifth F',p.evaluate("()=>{let e=document.getElementById('tecF06');e.checked=true;e.dispatchEvent(new Event('change'));return !e.checked}"))
+              check('no JS errors',not errors)
+              v=p.video;c.close();v.save_as(str(out/'runtime.webm'));vp=Path(v.path())
+              if vp.name!='runtime.webm':vp.unlink(missing_ok=True)
+              b.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-dao-f08-dt11-evidence
+          path: evidence/
