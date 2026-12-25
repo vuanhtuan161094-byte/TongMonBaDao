@@ -154,92 +154,116 @@ def g1_imperial_grid():
     rect('G1 GRID planar formal pool',pond,.073,water)
     # Level stone crossing, with no gameplay ramp and no extra raised terrain.
     rect('G1 GRID flat pool crossing',(47.5,51.5,-58,-30),.089,sv)
-    # Owner: additional exterior fishpond-shaped water surfaces only.
-    # No fish, animals, lotus objects, farm simulation, new navigation cells,
-    # excavated terrain or elevation. Six independent ponds in spare exterior.
-    # Each rectangle has a broad rounded shoreline, shallow-color edge and
-    # open reflective water. All layers are coplanar visual overlays.
-    exterior_ponds=[
-        {'key':'west_south','center':(-208,-77),'size':(27,41),'radius':5.2,'phase':.7},
-        {'key':'west_north','center':(-212,71),'size':(34,46),'radius':7.0,'phase':2.1},
-        {'key':'east_south','center':(210,-81),'size':(32,48),'radius':5.8,'phase':3.4},
-        {'key':'east_north','center':(210,78),'size':(29,40),'radius':5.0,'phase':4.8},
-        {'key':'north_west','center':(-66,195),'size':(46,26),'radius':6.0,'phase':1.5},
-        {'key':'south_east','center':(75,-195),'size':(44,27),'radius':6.2,'phase':2.8},
-    ]
-    # All dimensions are horizontal. Slight edge irregularity is planar,
-    # not excavation, and bounded by the conservative extra margin below.
-    def pond_bounds(q,extra=0):
-        x,y=q['center'];w,h=q['size']
-        return (x-w/2-extra,x+w/2+extra,y-h/2-extra,y+h/2+extra)
-    for i,pd in enumerate(exterior_ponds):
-        bounds=pond_bounds(pd,4.6)
-        assert not intersects(bounds,(-180,180,-170,170)),(pd,'core')
-        assert not intersects(bounds,(-12,12,-280,-170)),(pd,'gate approach')
-        assert all(not intersects(bounds,pond_bounds(x,4.6)) for x in exterior_ponds[:i])
+    # Owner: replace six disconnected decorative ponds with one simple
+    # connected U-shaped river, three straight reaches, open south entry.
+    # This is an artwork transfer on the existing flat exterior plane.
+    # JX3D exact source study: waterfront.ts water(), ground.ts minerals(),
+    # masonry.ts rng(), coast.ts shore(). Preserve the source noise scales,
+    # palette, ridges, shallows and surf equation, adapt only shoreline.
+    # No source coast elevation, water mesh simulation, animals or props.
+    river_center=210.0
+    river_north=200.0
+    river_half=13.0
+    def river_distance(x,y):
+        west=np.hypot(x+river_center,np.maximum(y-river_north,0))
+        east=np.hypot(x-river_center,np.maximum(y-river_north,0))
+        north=np.hypot(np.maximum(np.abs(x)-river_center,0),y-river_north)
+        return np.minimum(np.minimum(west,east),north)
+    assert river_center-river_half-5>180 and river_north-river_half-5>170
     def pond_clear(x,y,margin=0):
-        return all(not (b[0]<=x<=b[1] and b[2]<=y<=b[3]) for b in (pond_bounds(p,max(4.6,margin)) for p in exterior_ponds))
-    # Broad color gradients interpolate across actual horizontal mesh rings.
-    # No new objects within the water. Smaller ripple noise affects normals
-    # only, avoiding the predecessor's opaque repeated turquoise pattern.
-    def graded_material(name,rough,noise_scale,noise_fac,water_surface=False):
-        m=bpy.data.materials.new(name);m.use_nodes=True
-        n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
-        p.inputs['Roughness'].default_value=rough
-        p.inputs['Metallic'].default_value=0
-        attr=n.new('ShaderNodeVertexColor');attr.layer_name='POND_PLANAR_COLOR'
-        coord=n.new('ShaderNodeTexCoord')
-        noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=noise_scale;noise.inputs['Detail'].default_value=2
-        l.new(coord.outputs['Object'],noise.inputs['Vector'])
-        rr=n.new('ShaderNodeValToRGB')
-        rr.color_ramp.elements[0].color=(.74,.77,.70,1)
-        rr.color_ramp.elements[1].color=(1.0,1.0,.98,1)
-        l.new(noise.outputs['Fac'],rr.inputs[0])
-        mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=noise_fac
-        l.new(attr.outputs['Color'],mix.inputs[1]);l.new(rr.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
-        if water_surface:
-            p.inputs['IOR'].default_value=1.333
-            detail=n.new('ShaderNodeTexNoise');detail.inputs['Scale'].default_value=1.6;detail.inputs['Detail'].default_value=2
-            stretch=n.new('ShaderNodeVectorMath');stretch.operation='MULTIPLY';stretch.inputs[1].default_value=(1.,3.4,1.)
-            l.new(coord.outputs['Object'],stretch.inputs[0]);l.new(stretch.outputs[0],detail.inputs['Vector'])
-            bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.085;bump.inputs['Distance'].default_value=.045
-            l.new(detail.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs['Normal'],p.inputs['Normal'])
-        return m
-    bankmat=graded_material('G1 GRID R2 planar graded earthen shore',.9,.55,.48)
-    watermat=graded_material('G1 GRID R2 still water subtle ripple',.22,.18,.14,True)
-    def outline(pd,pad,z):
-        cx,cy=pd['center'];w,h=pd['size']
-        # Inner rings shrink the rectangular extent and keep positive radii.
-        r=max(1.8,pd['radius']+pad);a=w/2+pad;b=h/2+pad
-        r=min(r,a-.1,b-.1);assert r>0
-        v=[]
-        for sx,sy,ang in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)):
-            for k in range(13):
-                th=math.radians(ang+90*k/12)
-                wave=.36*math.sin(3*th+pd['phase'])+.15*math.sin(7*th+pd['phase'])
-                v.append((cx+sx*(a-r)+(r+wave)*math.cos(th),cy+sy*(b-r)+(r+wave)*math.sin(th),z))
-        return v
-    def ringmesh(pd,rings,z,mat,role,cap):
-        verts=[];colors=[];faces=[]
-        for pad,color in rings:
-            v=outline(pd,pad,z)
-            verts.extend(v);colors.extend([(*color,1)]*len(v))
-        n=len(outline(pd,rings[0][0],z))
-        for j in range(len(rings)-1):
-            for i in range(n):
-                a=j*n+i;b=j*n+(i+1)%n;c=(j+1)*n+(i+1)%n;d=(j+1)*n+i
-                faces.append((a,b,c,d))
-        if cap:faces.append(tuple(range((len(rings)-1)*n,len(rings)*n)))
-        ob=mesh('G1 GRID pond '+pd['key']+' '+role,verts,faces,mat)
-        at=ob.data.color_attributes.new(name='POND_PLANAR_COLOR',type='FLOAT_COLOR',domain='POINT')
-        for i,c in enumerate(colors):at.data[i].color=c
-        return ob
-    for pd in exterior_ponds:
-        # Outer green-earth fringe blends into meadow; darker damp bank is
-        # narrower than the outer earth transition. Water has a light shallow
-        # edge and a subdued deeper center, no painted wave pattern.
-        ringmesh(pd,[(3.6,(.16,.22,.104)),(2.25,(.21,.19,.104)),(.8,(.127,.118,.058)),(-.12,(.055,.081,.047))],-.184,bankmat,'graded shore',False)
-        ringmesh(pd,[(0.,(.055,.134,.098)),(-1.15,(.032,.103,.086)),(-3.7,(.022,.075,.069)),(-6.2,(.018,.059,.059))],-.155,watermat,'open water only',True)
+        return float(river_distance(x,y))>river_half+max(5.,margin)
+    # Exact seeded source mineral noise, translated to NumPy for a static
+    # FL02 color bake. The source uses three independent multiscale channels.
+    def source_minerals():
+        size=512;state=88;layers=[]
+        for layer,levels in enumerate(((16,32,64,128,256,512),(4,8,16,32,64,128,256),(64,128,256,512))):
+            field=np.zeros((size,size),np.float32)
+            for octave,n in enumerate(levels):
+                samples=np.empty(n*n,np.float32)
+                for i in range(n*n):
+                    state=(state*1664525+1013904223)&0xffffffff
+                    samples[i]=state/4294967296.0-.5
+                samples=samples.reshape(n,n)
+                uv=np.arange(size,dtype=np.float32)*n/size
+                lo=np.floor(uv).astype(np.int32);hi=(lo+1)%n
+                frac=uv-lo;f=frac*frac*(3-2*frac)
+                x=f[None,:];y=f[:,None]
+                v=(1-y)*((1-x)*samples[lo[:,None],lo[None,:]]+x*samples[lo[:,None],hi[None,:]])+y*((1-x)*samples[hi[:,None],lo[None,:]]+x*samples[hi[:,None],hi[None,:]])
+                field+=np.float32((.83 if layer==0 else .72)**octave)*v.astype(np.float32)
+            layers.append(np.clip(128+field*117,0,255).astype(np.uint8))
+        return np.stack(layers,axis=-1)
+    minerals=source_minerals()
+    mineral_path=texdir/'G1_GRID_JX3D_MINERALS_RGB.png'
+    Image.fromarray(minerals,'RGB').save(mineral_path)
+    def sample_noise(u,v):
+        size=minerals.shape[0]
+        px=u*size-.5;py=v*size-.5
+        x0=np.floor(px).astype(np.int64);y0=np.floor(py).astype(np.int64)
+        fx=(px-x0)[:,None];fy=(py-y0)[:,None]
+        x1=(x0+1)%size;y1=(y0+1)%size;x0%=size;y0%=size
+        return ((1-fy)*((1-fx)*minerals[y0,x0]+fx*minerals[y0,x1])+fy*((1-fx)*minerals[y1,x0]+fx*minerals[y1,x1]))/255.
+    def ss(lo,hi,v):
+        t=np.clip((v-lo)/(hi-lo),0,1);return t*t*(3-2*t)
+    def srgb_linear(c):
+        c=np.asarray(c,dtype=np.float32)
+        return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
+    def linear_srgb(c):
+        c=np.maximum(c,0)
+        return np.where(c<=.0031308,12.92*c,1.055*c**(1/2.4)-.055)
+    def rgbhex(h):
+        return srgb_linear(np.array([(h>>16)&255,(h>>8)&255,h&255],dtype=np.float32)/255)
+    def mixc(a,b,t):
+        return a*(1-t[:,None])+b*t[:,None]
+    # Same map UV as the previous flat exterior texture, no terrain change.
+    base=np.array(Image.open(exterior).convert('RGB'))
+    height,width=base.shape[:2]
+    X=-E+(np.arange(width,dtype=np.float32)+.5)*(2*E/width)
+    Y= E-(np.arange(height,dtype=np.float32)+.5)*(2*E/height)
+    river_pixels=0
+    for row in range(0,height,128):
+        end=min(row+128,height)
+        xx,yy=np.meshgrid(X,Y[row:end])
+        # Tiny shoreline variation only; straight river reaches remain.
+        signed=river_half-river_distance(xx,yy)+.24*np.sin(xx*.64+yy*.41)+.18*np.sin(yy*1.1-xx*.29)
+        mask=signed>-4.8
+        if not np.any(mask):continue
+        xp=xx[mask].astype(np.float64);yp=yy[mask].astype(np.float64)
+        dep=signed[mask].astype(np.float64)
+        wind=sample_noise(xp*.031,yp*.116)
+        chop=sample_noise(xp*.061,yp*.22)
+        swell=sample_noise(xp*.016,yp*.016)[:,1]
+        # Original source soundings encode shore distance in one byte.
+        dist=(np.clip(np.floor(16+dep*14+.5),0,255)-16)/14
+        ridges=wind[:,1]*.49+chop[:,0]*.31+wind[:,2]*.2
+        wave=np.sin(dist*5.5+wind[:,1]*11)
+        sand=mixc(rgbhex(0x457669),rgbhex(0x23656a),ss(.35,4.4,dist+wind[:,0]))
+        sea=mixc(sand,rgbhex(0x1e4856),ss(2,15,dist+swell*5))
+        foam=ss(.55,.85,ridges+wave*.21)*ss(-2.35,-.32,-dist+(chop[:,0]-.5)*2.2)
+        flecks=ss(.67,.853,ridges+(wind[:,0]-.5)*.24)
+        color=sea*(ridges*.89+swell*.42+.39)[:,None]+rgbhex(0xc8e2db)*(foam*.82+flecks*.59)[:,None]
+        # The source color equation is translated at time=0. Only a subtle
+        # earth verge adaptation blends it into the existing R1 meadow.
+        c=np.clip(linear_srgb(color)*255,0,255)
+        orig=base[row:end][mask].astype(np.float64)
+        bank=ss(-4.8,-1.25,dep)*(1-ss(-.8,.7,dep))
+        bankrgb=np.array([119,117,79],np.float64)+(wind[:,0]-.5)[:,None]*18
+        land=mixc(orig,bankrgb,bank*.57)
+        result=mixc(land,c,ss(-.65,.65,dep))
+        base[row:end][mask]=np.uint8(np.clip(result,0,255))
+        river_pixels+=int(np.count_nonzero(dep>0))
+    assert river_pixels>10000
+    river_art=texdir/'G1_GRID_JX3D_RIVER_BC.png'
+    Image.fromarray(base,'RGB').save(river_art)
+    ri=bpy.data.images.load(str(river_art),check_existing=False)
+    ri.colorspace_settings.name=en.image.colorspace_settings.name;ri.pack()
+    en.image=ri
+    del base,minerals
+    river_source={'repo':'https://github.com/tranviethaidn/jx3d','tree':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08',
+        'waterfront.ts':'086e3e55e708fccf5e2b8101c073d0d49538051c',
+        'ground.ts':'d0db318418ad4bfa4078e152db52497f2514d0f4',
+        'masonry.ts':'66767b1fe357751b3ca9c9cd0718c22b6ec63904',
+        'coast.ts':'b5c275a3ecd9caedb20b263dd17136cf1873dcb7',
+        'transfer':'static Python translation of mineral texture and water color formula; planar U shoreline adaptation; no native shader parity or permission claim'}
     # Level existing trees and garden instances; retain curated placement
     # except for the new formal garden clearances.
     protos={};existing=[];hidden=0
@@ -304,32 +328,33 @@ def g1_imperial_grid():
     after=locks()
     assert set(after)==set(before) and all(after[k]['sha']==before[k]['sha'] and after[k]['collection']==before[k]['collection'] and after[k]['matrix'][0][3]==before[k]['matrix'][0][3] and after[k]['matrix'][1][3]==before[k]['matrix'][1][3] and abs(after[k]['matrix'][2][3])<1e-6 for k in before)
     assert sha(src)==pin
-    rec={'revision':'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_R2_SOURCE_CANDIDATE','status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
+    rec={'revision':'TSM_G1_IMPERIAL_GRID_JX3D_RIVER_SOURCE_CANDIDATE','status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
          'source_sha256':pin,'parent_run':51745875882,'parent_artifact':17833048404,
          'rejected_flat_run':51751225775,'rejected_flat_master_sha256':'f12f26ac6763bf18417221456e23f292129603b0b7971e0bed8f6a7018f8292c',
          'locked_sites_original':before,'locked_sites_candidate':after,'r1_xy_restored':True,'terrain_z':-.23,'site_base_z':0.0,'height_rework':False,
          'candidate_placement_not_authority':True,'gameplay_mapping':'UNVERIFIED_DO_NOT_PROMOTE',
          'site_bounds':boxes,'pond_bounds':pond,'garden_paths':gardenpaths,'hidden_garden_instances':hidden,
          'predecessor_grid_run':51752923659,'predecessor_grid_master_sha256':'14bccfea3434f0b37c588a2ea63b993a43f03a076d1697b43bbdf7c34983635a',
-         'exterior_ponds':exterior_ponds,'ponds_visual_only':True,'pond_organisms_added':0,
-         'predecessor_water_run':51756393685,'predecessor_water_master_sha256':'b9d6f55bd86b80eb78d1bb00c2a64ffe51541dcb1363405274ac2269afeaaf13',
-         'shore_model':'planar graded mesh rings; no terrain elevation','water_model':'muted depth gradient with subtle normal ripples; no entities',
+         'exterior_ponds':[],'river_visual_only':True,'pond_organisms_added':0,
+         'predecessor_water_run':51760627668,'predecessor_water_master_sha256':'a872d16e0b2d61930b629bdbcae2becaf5370a853f05809526d485a0803c2463',
+         'river':{'connected_reaches':3,'centerline':[[-210,-E],[-210,200],[210,200],[210,-E]],'width':26,'water_pixels':river_pixels,'ground_z':-.23,'entrance_open':True},
+         'jx3d_water_source':river_source,'water_model':'source-derived flat color artwork; static frame; no new entities',
          'exterior_tree_instances':len(placed),'source_tree_collections':sorted(protos),
-         'texture_sha256':{exterior.name:sha(exterior)},'renders':{}}
+         'texture_sha256':{x.name:sha(x) for x in (exterior,river_art,mineral_path)},'renders':{}}
     def write():(out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for i,camera in enumerate(('whole sect game projection','central axis','west production','east production'),1):
         sc.camera=sc.objects[camera]
-        file=out/('%02d_G1_GRID_PONDS_R2_%s.png'%(i,camera.upper().replace(' ','_')))
+        file=out/('%02d_G1_GRID_RIVER_%s.png'%(i,camera.upper().replace(' ','_')))
         result=render_batch.run(engine='CYCLES',preset='preview',res=[1280,720],percent=100,samples=24,out=str(file),format='PNG',frames=str(sc.frame_current),device='CPU')
         assert result.get('ok',True),result
         with Image.open(file) as im:assert im.size==(1280,720)
         rec['renders'][file.name]={'sha256':sha(file),'camera':camera};write()
     sc.camera=sc.objects['central axis'];bpy.ops.file.pack_all()
-    target=out/'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_R2_CANDIDATE.blend'
+    target=out/'TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
     rec['master_sha256']=sha(target);write()
-    print('G1_GRID_PONDS_REAL_RENDER',len(rec['renders']),len(after),len(placed),flush=True)
+    print('G1_GRID_RIVER_REAL_RENDER',len(rec['renders']),len(after),len(placed),flush=True)
 
 if src.name=='TSM_G1_CORE_CANDIDATE.blend':
     g1_imperial_grid()
