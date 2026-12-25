@@ -133,6 +133,8 @@ const MATERIAL_IDS := ["thanh_linh_thao","linh_moc","thanh_thiet","linh_coc","tu
 static var _native_textures: Dictionary = {}
 static var _native_styles: Dictionary = {}
 static var _native_theme: Theme
+const BUTTON_STYLE_STATES := ["normal","hover","pressed","hover_pressed","disabled","focus"]
+const BUTTON_INK_STATES := ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color","font_disabled_color"]
 
 static func native_texture(key: String) -> Texture2D:
     if not _native_textures.has(key):
@@ -153,6 +155,10 @@ static func native_style(key: String, tint: Color = Color.WHITE) -> StyleBoxText
     if art == null or not NATIVE_SLICES.has(key):
         return null
     var margin: Vector4 = NATIVE_SLICES[key]
+    # Reject malformed slice metadata rather than stretch an invalid center.
+    if margin.x+margin.z >= art.get_width() or margin.y+margin.w >= art.get_height():
+        push_warning("CJ native invalid nine-patch: "+key)
+        return null
     var style := StyleBoxTexture.new()
     style.texture = art
     style.modulate_color = tint
@@ -194,7 +200,9 @@ static func native_component_theme(body: Font, strong: Font) -> Theme:
         var press := native_style("button_pressed" if primary else base,Color.WHITE if primary else Color(0.86,0.91,0.90))
         if press != null:
             theme.set_stylebox("pressed",role,press)
-        var disabled := native_style("button_disabled")
+            theme.set_stylebox("hover_pressed",role,press)
+        # Keep the 39px tab artwork in disabled tabs, not the 44px action skin.
+        var disabled := native_style("button_disabled" if primary else base,Color.WHITE if primary else Color(0.72,0.76,0.75,0.82))
         if disabled != null:
             theme.set_stylebox("disabled",role,disabled)
         var focus := flat(Color.TRANSPARENT,Color("b4eee5"),8)
@@ -204,7 +212,7 @@ static func native_component_theme(body: Font, strong: Font) -> Theme:
         var ink := Color("263b37") if primary or selected else Color("f5f4e5")
         for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
             theme.set_color(key,role,ink)
-        theme.set_color("font_disabled_color",role,Color("435c60"))
+        theme.set_color("font_disabled_color",role,Color("435c60") if primary or selected else Color("d3e0dc"))
         theme.set_font("font",role,strong)
         theme.set_font_size("font_size",role,16)
         theme.set_constant("icon_max_width",role,24)
@@ -224,14 +232,69 @@ static func native_button(button: Button, primary: bool, active: bool, body: Fon
     button.theme_type_variation = StringName(role)
     # ART05 has previous local overrides. Replace only visual keys, keeping
     # existing text, icon, sizing, signal connections, disabled and toggle state.
-    for key in ["normal","hover","pressed","disabled","focus"]:
+    for key in BUTTON_STYLE_STATES:
         if theme.has_stylebox(key,role):
             button.add_theme_stylebox_override(key,theme.get_stylebox(key,role))
-    for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color","font_disabled_color"]:
+    for key in BUTTON_INK_STATES:
         button.add_theme_color_override(key,theme.get_color(key,role))
     button.add_theme_font_override("font",strong)
     button.add_theme_font_size_override("font_size",maxi(14,button.get_theme_font_size("font_size")))
     button.add_theme_constant_override("icon_max_width",24)
+
+# Shared navigation controls outlive their review skin. A Theme swap alone
+# does not remove Control-local overrides. Snapshot only presentation keys
+# owned by this skin; never capture or restore text, signals or game state.
+static func remember_button_skin(button: Button) -> void:
+    if button.has_meta("cj06_original_theme"):
+        return
+    var styles: Dictionary = {}
+    var colors: Dictionary = {}
+    for key in BUTTON_STYLE_STATES:
+        if button.has_theme_stylebox_override(key):
+            styles[key] = button.get_theme_stylebox(key)
+    for key in BUTTON_INK_STATES:
+        if button.has_theme_color_override(key):
+            colors[key] = button.get_theme_color(key)
+    var saved := {"theme":button.theme,"variation":button.theme_type_variation,"styles":styles,"colors":colors}
+    if button.has_theme_font_override("font"):
+        saved["font"] = button.get_theme_font("font")
+    if button.has_theme_font_size_override("font_size"):
+        saved["font_size"] = button.get_theme_font_size("font_size")
+    if button.has_theme_constant_override("icon_max_width"):
+        saved["icon_max_width"] = button.get_theme_constant("icon_max_width")
+    button.set_meta("cj06_original_theme",saved)
+
+static func restore_button_skin(button: Button) -> void:
+    if not button.has_meta("cj06_original_theme"):
+        return
+    var saved: Dictionary = button.get_meta("cj06_original_theme")
+    button.theme = saved.get("theme") as Theme
+    button.theme_type_variation = StringName(saved.get("variation",""))
+    var styles: Dictionary = saved.get("styles",{})
+    var colors: Dictionary = saved.get("colors",{})
+    for key in BUTTON_STYLE_STATES:
+        if styles.has(key):
+            button.add_theme_stylebox_override(key,styles[key])
+        elif button.has_theme_stylebox_override(key):
+            button.remove_theme_stylebox_override(key)
+    for key in BUTTON_INK_STATES:
+        if colors.has(key):
+            button.add_theme_color_override(key,colors[key])
+        elif button.has_theme_color_override(key):
+            button.remove_theme_color_override(key)
+    if saved.has("font"):
+        button.add_theme_font_override("font",saved["font"])
+    elif button.has_theme_font_override("font"):
+        button.remove_theme_font_override("font")
+    if saved.has("font_size"):
+        button.add_theme_font_size_override("font_size",int(saved["font_size"]))
+    elif button.has_theme_font_size_override("font_size"):
+        button.remove_theme_font_size_override("font_size")
+    if saved.has("icon_max_width"):
+        button.add_theme_constant_override("icon_max_width",int(saved["icon_max_width"]))
+    elif button.has_theme_constant_override("icon_max_width"):
+        button.remove_theme_constant_override("icon_max_width")
+    button.remove_meta("cj06_original_theme")
 
 static func native_tooltip(control: Control, body: Font, strong: Font) -> void:
     # Existing tooltip text remains the sole authority for exact quantities.

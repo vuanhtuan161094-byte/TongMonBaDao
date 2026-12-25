@@ -710,13 +710,9 @@ func _facility_apply_tab() -> void:
         var button := nav.get_child(index) as Button
         var active := index == _facility_tab_index
         # Shared navigation must not keep the isolated review Theme on another facility.
-        if button.has_meta("cj06_original_theme"):
-            var previous: Dictionary = button.get_meta("cj06_original_theme")
-            button.theme = previous.get("theme") as Theme
-            button.theme_type_variation = StringName(previous.get("variation",""))
-            button.remove_meta("cj06_original_theme")
+        CJ02_LIVING.restore_button_skin(button)
         if _cj01_active():
-            button.set_meta("cj06_original_theme",{"theme":button.theme,"variation":button.theme_type_variation})
+            CJ02_LIVING.remember_button_skin(button)
         button.text = ["Tổng quan","Giao dịch","Kho vật phẩm"][index] if selected_building == SectMapPresentation.DEST_WAREHOUSE else ["Tổng quan","Điều hành","Tình trạng"][index]
         IMPERIAL_UI02.skin_navigation(button,active)
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
