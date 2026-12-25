@@ -3,6 +3,7 @@ extends Node2D
 ## canonical spatial binding is complete. Never fall back to MAP01 art.
 const SPACE = preload("res://src/presentation/p3/map01_imperial_space.gd")
 const ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
+const ATMOSPHERE = preload("res://src/presentation/uiux/shaders/tsm05_atmosphere.gdshader")
 const SOURCE_ROOT := "res://art/map01/tsm05_native"
 const SOURCE_SHA := "4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334"
 var space = SPACE.new()
@@ -19,6 +20,8 @@ var _extent := Vector2(1280,720)
 var _view := Rect2()
 var _acc := 0.0
 var _missing := 0
+var _optical_material: ShaderMaterial
+var _optical_receipt: Dictionary={}
 var source_ready := false
 var source_error := "not_configured"
 
@@ -125,6 +128,8 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
     environment.name="TSM05LivingWorld"
     host.add_child(environment)
     environment.call("configure",space)
+    if FileAccess.file_exists(_source_root.path_join("atmosphere_manifest.json")) and not _load_atmosphere():
+        return _reject_source("premium_atmosphere_source_invalid")
     source_ready=true
     source_error=""
     print("TSM05_SOURCE_READY ",_features.size()," compounds; ",_ground.size()," tiles")
@@ -257,6 +262,54 @@ func source_feature_at_world(point: Vector2) -> Dictionary:
             return {"key":key,"source_sha256":row["source_sha256"],"world_rect":rect}
     return {}
 
+func _load_atmosphere() -> bool:
+    var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(_source_root.path_join("atmosphere_manifest.json")))
+    if not raw is Dictionary:
+        return false
+    var doc: Dictionary=raw
+    if doc.get("schema")!="tmb.tsm05.atmosphere.v1" or doc.get("source_sha256")!=SOURCE_SHA or doc.get("geometry_sha256")!=GEOMETRY_SHA:
+        return false
+    if FileAccess.get_sha256(_source_root.path_join("manifest.json"))!=doc.get("native_manifest_sha256"):
+        return false
+    if doc.get("corrected_compounds",[]).size()!=5:
+        return false
+    var files: Dictionary=doc.get("files",{})
+    var textures: Dictionary={}
+    for name: String in ["atmosphere_fields.png","atmosphere_reflection.png","atmosphere_noise.png","atmosphere_road.png"]:
+        var row := {"file":name,"sha256":files.get(name,"")}
+        if not _verify(row):
+            return false
+        var tex:=_texture(row)
+        if tex==null:
+            return false
+        textures[name]=tex
+    var span:=_vec(manifest["size"])*_factor
+    var origin: Vector2=-_origin*_factor
+    _optical_material=ShaderMaterial.new()
+    _optical_material.shader=ATMOSPHERE
+    _optical_material.set_shader_parameter("fields",textures["atmosphere_fields.png"])
+    _optical_material.set_shader_parameter("road_mask",textures["atmosphere_road.png"])
+    _optical_material.set_shader_parameter("optical_noise",textures["atmosphere_noise.png"])
+    _optical_material.set_shader_parameter("atlas_origin",origin)
+    _optical_material.set_shader_parameter("atlas_span",span)
+    _optical_material.set_shader_parameter("field_texel",Vector2.ONE/_vec(doc["size"]))
+    material=_optical_material
+    environment.call("enable_premium_atmosphere",textures["atmosphere_reflection.png"],textures["atmosphere_noise.png"],origin,span)
+    _optical_receipt=doc
+    return true
+
+func _sync_atmosphere() -> void:
+    if _optical_material==null:
+        return
+    var proof: Dictionary=environment.call("living_world_receipt")
+    var weather: Dictionary=proof.get("weather",{})
+    _optical_material.set_shader_parameter("effect_on",1.0 if bool(proof.get("effects_enabled",false)) else 0.0)
+    for key: String in ["daylight","warmth","overcast","mist","rain","wind","sun_side"]:
+        _optical_material.set_shader_parameter(key,float(weather.get(key,1.0 if key=="daylight" else 0.0)))
+    _optical_material.set_shader_parameter("wetness",float(proof.get("wetness",0.0)))
+    _optical_material.set_shader_parameter("snow_cover",float(proof.get("snow_cover",0.0)))
+    _optical_material.set_shader_parameter("motion",0.0 if bool(proof.get("reduced_motion",false)) else 1.0)
+
 func set_view(center: Vector2, zoom: float) -> void:
     if not source_ready:
         return
@@ -319,13 +372,14 @@ func _process(delta: float) -> void:
     _acc+=delta
     if _acc>=0.125:
         environment.call("sync",_camera,_extent,_acc,true)
+        _sync_atmosphere()
         _acc=0.0
 
 func visual_receipt() -> Dictionary:
     var count := 0
     for rows: Array in _fixtures.values():
         count+=rows.size()
-    return {"measured_fixture_count":count,"measured_housing_candidates":measured_fixtures("residence","housing_fixture").size(),
+    return {"premium_atmosphere":_optical_receipt,"measured_fixture_count":count,"measured_housing_candidates":measured_fixtures("residence","housing_fixture").size(),
         "binding_holds":_binding_holds,"source_sha":SOURCE_SHA,"source_error":source_error,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
         "weather":environment.call("living_world_receipt"),"canonical_gameplay_active":false,"activation":manifest["activation"],
         "exterior_approach_count":_exterior_routes.size(),"exterior_route_status":_exterior_route_status,
