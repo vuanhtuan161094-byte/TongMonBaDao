@@ -35,7 +35,7 @@ jobs:
           def run(p,name,o,sec=2):
               z=p.evaluate('q=>createBladeE(q.o).run(q.sec)',dict(o=dict(level=75,**o),sec=sec));st=z['stats'];rs=z['roots'];ls=z.get('guardLedger',[])
               check(name+' HP and source accounting',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 and min(r['paid'],r['remaining'],r['discard'])>=-1e-5 for r in rs) and abs(sum(r['paid'] for r in rs)-st['damage']-st['shield'])<1e-5 and abs(sum(b['maxHp']-b['hp'] for b in z['enemies'])-st['damage'])<1e-5)
-              check(name+' guard allocation',all(abs(q['absorbed']-q['allocated']-q['available']-q['expired'])<1e-6 and q['paid']+q['discard']<=q['allocated']+1e-6 for q in ls) and all(r['blocked']<=r['capacity']+1e-6 and not r['theAwarded'] for r in rs if r.get('skill')=='F05'))
+              check(name+' guard allocation',all(abs(q['absorbed']-q['allocated']-q['available']-q['expired'])<1e-6 and q['paid']+q['discard']<=q['allocated']+1e-6 for q in ls) and all(r['blocked']<=r['capacity']+1e-6 and not r.get('theAwarded',False) for r in rs if r.get('skill')=='F05') and not any(x.get('root') in {r['id'] for r in rs if r.get('skill')=='F05'} for x in z['log'] if x['kind']=='Đao Thế · nhập'))
               if 'hostileRaw' in st:check(name+' actual incoming accounting',abs(st['hostileRaw']-st['f05Blocked']-st['incoming']-st['hostileOverkill'])<1e-6 and abs(sum(a['maxHp']-a['hp'] for a in z['actors'])-st['incoming'])<1e-6)
               cases.append(dict(name=name,stats=st,hp=[a['hp'] for a in z['actors']],ledger=ls))
               return z
