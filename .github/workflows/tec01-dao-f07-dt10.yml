@@ -1,0 +1,85 @@
+name: TEC01 F07 Hoi Phong DT10
+on:
+  push:
+    branches: [qa/dao-f07-dt10-20261225]
+    paths: [.github/workflows/tec01-dao-f07-dt10.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Focused F07 actual wheel
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,hashlib,subprocess,base64
+          src=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          blob='fc2cafd87c8e3fc35ed5f04a90771e0985ac2e52'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(n,v):
+              checks.append(dict(name=n,passed=bool(v)))
+              if not v: print('FAIL',n,flush=True)
+          def run(p,name,o,sec=1.4):
+              z=p.evaluate('q=>createBladeE(q.o).run(q.sec)',dict(o=dict(level=75,f07=True,**o),sec=sec));st=z['stats'];rs=z['roots'];fr=[r for r in rs if r.get('skill')=='F07']
+              check(name+' exact ledger',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 and min(r['paid'],r['remaining'],r['discard'])>=-1e-5 for r in rs) and abs(sum(r['paid'] for r in rs)-st['damage']-st['shield'])<1e-5 and abs(sum(r['paid'] for r in fr)-st['f07Paid'])<1e-5)
+              check(name+' actual HP and unique phase targets',abs(sum(b['maxHp']-b['hp'] for b in z['enemies'])-st['damage'])<1e-5 and all(len(v)==len(set(v)) for r in fr for v in r['seen'].values()))
+              g=[x for x in z['log'] if x['kind']=='Đao Thế · nhập'];check(name+' one Thế per root',len({x['root'] for x in g})==len(g))
+              cases.append(dict(name=name,stats=st,roots=fr,hp=[a['hp'] for a in z['actors']],targets=[dict(id=b['id'],loss=b['maxHp']-b['hp']) for b in z['enemies']]))
+              return z
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              c=b.new_context(viewport={'width':1440,'height':900},record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              p=c.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.goto(src.as_uri());p.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              n=run(p,'Nhân',dict(age=0));ti=run(p,'Tiên',dict(age=1));th=run(p,'Thần',dict(age=2))
+              check('stationary boss complete cast',all(z['stats']['f07Cast']==1 and z['stats']['moves']==0 for z in [n,ti,th]) and n['stats']['f07Paid']<ti['stats']['f07Paid']<th['stats']['f07Paid'])
+              check('realm phase distinction',n['stats']['f07Sweep']==1 and n['stats']['f07Return']==n['stats']['f07Out']==0 and ti['stats']['f07Return']==1 and ti['stats']['f07Out']==0 and th['stats']['f07Out']==th['stats']['f07In']==1)
+              pn=run(p,'eight Nhân',dict(age=0,scene='ringPack'));pt=run(p,'eight Tiên',dict(age=1,scene='ringPack'));ps=run(p,'eight Thần',dict(age=2,scene='ringPack'))
+              check('360 degree unique contacts',pn['stats']['f07Sweep']==8 and pt['stats']['f07Sweep']==pt['stats']['f07Return']==8 and ps['stats']['f07Sweep']==ps['stats']['f07Out']==ps['stats']['f07In']==8)
+              check('independent splash grants',ps['stats']['f07Paid']>8*th['stats']['f07Paid']*.8)
+              near=run(p,'near',dict(age=2,distance=1.3));far=run(p,'far',dict(age=2,distance=3.8,move=False))
+              check('range falloff and remote ring only',near['stats']['f07Paid']==370 and 0<far['stats']['f07Paid']<th['stats']['f07Paid'] and far['stats']['f07Sweep']==0 and far['stats']['f07Out']==far['stats']['f07In']==1)
+              ws=run(p,'side wall',dict(age=2,scene='ringWall',move=False));check('actual blocked and short arc',ws['stats']['f07Short']>0 and ws['stats']['f07Sweep']==3 and ws['stats']['f07Out']==ws['stats']['f07In']==5 and all(q['hp']==q['maxHp'] for q in ws['enemies'] if q['id'] in [104,105,106]))
+              leave=run(p,'leave',dict(age=2,scene='ringMove',move=False));check('no chase after escape',leave['stats']['f07Sweep']==1 and leave['stats']['f07Out']==leave['stats']['f07In']==0)
+              late=run(p,'late entrant',dict(age=2,scene='ringLate',move=False));r=next(r for r in late['roots'] if r.get('skill')=='F07');check('only actual inward contact for late entrant',101 not in r['seen']['sweep'] and 101 not in r['seen']['out'] and 101 in r['seen']['in'])
+              dead=run(p,'owner down',dict(age=2,intentCounter='ownerDown'));check('owner death stops future phases',dead['stats']['f07Sweep']==1 and dead['stats']['f07Out']==dead['stats']['f07In']==0)
+              sh=run(p,'shield',dict(age=2,shield=200));check('shield first actual',sh['stats']['shield']==200 and abs(sh['stats']['damage']-(sh['stats']['f07Paid']-200))<1e-5)
+              im=run(p,'immune',dict(age=2,immune=True),2);check('immune no phantom cast',im['stats']['f07Cast']==im['stats']['f07Paid']==im['stats']['theGain']==0)
+              wall=run(p,'wall',dict(age=2,wall=True,move=False),2);check('no through wall',wall['stats']['f07Cast']==wall['stats']['damage']==0)
+              team=run(p,'six E+4F',dict(age=2,team=True,f01=True,f03=True,f05=True),12);check('independent full loadout',len({r['owner'] for r in team['roots'] if r.get('skill')=='F07'})==6 and team['stats']['f07Cast']==12 and team['stats']['f01Cast']>0 and team['stats']['f03Cast']>0)
+              check('model rejects fifth F',p.evaluate("()=>{try{createBladeE({f01:true,f03:true,f05:true,f06:true,f07:true});return false}catch(e){return String(e).includes('4 F')}}"))
+              for name,age,scene,team,mixed,at in [('nhan',0,'ringPack',False,False,.35),('tien',1,'ringPack',False,False,.80),('than-out',2,'ringPack',False,False,.80),('than-in',2,'ringPack',False,False,1.15),('wall',2,'ringWall',False,False,.80),('boss',2,'boss',False,False,.80),('six',2,'boss',True,True,2.20)]:
+                  p.evaluate("""o=>{let e=id=>document.getElementById(id);e('tecAge').value=String(o.age);e('tecMastery').value='75';e('tecF07').checked=true;e('tecF05').checked=o.mixed;e('tecF03').checked=o.mixed;e('tecF01').checked=o.mixed;e('tecF06').checked=false;e('tecLegacy').checked=false;e('indTeamMode').checked=o.team;e('tecScene').value=o.scene;e('indDistance').value='2.3';e('indVariant').value='auto';TEC01.reset()}""",dict(age=age,scene=scene,team=team,mixed=mixed))
+                  for i in range(round(at/.05)):
+                      p.evaluate('TEC01.run(.05)');p.wait_for_timeout(30)
+                  z=p.evaluate('TEC01.observe()');check(name+' actual UI',z['age']==age and 'F07' in z['family'] and z['stats']['f07Cast']>0)
+                  data=p.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')");(out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+                  if name=='than-out':p.screenshot(path=str(out/'full-ui.png'))
+                  for i in range(10):p.evaluate('TEC01.run(.05)');p.wait_for_timeout(30)
+              check('UI rejects fifth F',p.evaluate("()=>{let e=document.getElementById('tecF06');e.checked=true;e.dispatchEvent(new Event('change'));return !e.checked}"))
+              check('no JS errors',not errors)
+              v=p.video;c.close();v.save_as(str(out/'runtime.webm'));vp=Path(v.path())
+              if vp.name!='runtime.webm':vp.unlink(missing_ok=True)
+              b.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-dao-f07-dt10-evidence
+          path: evidence/
