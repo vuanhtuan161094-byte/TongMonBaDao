@@ -17,6 +17,10 @@ uniform float wind=0.12;
 uniform float sun_side=0.5;
 uniform float motion=1.0;
 uniform float effect_on=1.0;
+// Same directional scattering response as the TSM05 optical shader.
+float phase_mie(float mu,float g){
+    return (1.0-g*g)/max(pow(1.0+g*g-2.0*g*mu,1.5),0.001);
+}
 void fragment(){
     vec4 src=COLOR;
     vec2 world=exterior_origin+UV*exterior_span;
@@ -57,8 +61,11 @@ void fragment(){
     far_air+=outer*(far_extinction*(0.14+mist*0.16+night*0.07)+middle_bank*(0.025+mist*0.06));
     vec3 warm_air=mix(vec3(0.91,0.77,0.51),vec3(0.94,0.40,0.17),evening);
     vec3 air_day=mix(vec3(0.55,0.68,0.74),warm_air,warmth);
-    vec3 air=mix(vec3(0.20,0.37,0.64),air_day,daylight)*(0.72+beam*0.16);
-    lit=mix(lit,air,clamp(1.0-exp(-tau)+far_air,0.0,0.65));
+    vec2 light_dir=normalize(vec2(mix(-0.85,0.85,sun_side),-0.55));
+    float mu=clamp(dot(normalize(p-vec2(0.5)+vec2(0.001)),light_dir)*0.50+0.38,-0.95,0.93);
+    float scatter=clamp(phase_mie(mu,0.48)*0.32,0.15,0.90);
+    vec3 air=mix(vec3(0.20,0.37,0.64),air_day,daylight)*(0.52+scatter*0.61)*beam;
+    lit=mix(lit,air,clamp(1.0-exp(-tau)+far_air,0.0,0.62));
     vec3 result=pow(clamp(lit,vec3(0.0),vec3(1.0)),vec3(1.0/2.2));
     COLOR=vec4(mix(src.rgb,result,effect_on),src.a);
 }
