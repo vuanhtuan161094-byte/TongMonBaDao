@@ -549,3 +549,57 @@ Candidate names/values and shape choices coordinator proposal. No final owner ac
 
 
 **DT10 verified F07 receipt — 2026-12-25:** [CI51723453336](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51723453336) SUCCESS 71/71 focused checks, zero page errors,16 actual cases,7 Canvas captures/full UI, exact HTML blobfc2cafd87c8e3fc35ed5f04a90771e0985ac2e52 SHA256 2301cfe76faa88352415275ad2ebe708b5d5fbff0896c8a34cae20a8268c7306. Artifact17824790537 ZIP SHA256 4673698736c2102688f1df953dcd2ab9fb3a2c0428f9f51d88d6153b7dd54363 verified CRC, actual video1440x900 11.12s MP4 transcode. Stationary complete cast 136.2/220.4333/326.1187 HP, zero movement; eight directions1035/1684.1668/2508.2812 and8/16/24 contacts; near370, far137.775 (out/in only), side wall 3/5/5 phase contacts with three occluded targets untouched. Leaving/death stop future contacts; late entrant only inward79.05, shield200 then126.1187 HP, immune/wall zero. Six owners E+F01+F03+F05+F07 actual12s F07 12 casts3913.4248 HP, no phantom F05 on neutral. Model/UI reject fifth F. Old18/18 direct snapshots at first implementation, later changes F07-specific. Inspected actual than-out and wall frames: rings and separate positions readable, wall-clipped outline shows occlusion but still simple vector curves and placeholder sprites, no Beauty First approval. Note interval sampling and LOS approximation are research model, not native collision. Full12/18/15 card42262167576f6bf50525b789c48ff0a5d2e3159c; source09a619edd728c7ba657b9ae51aed74f845faaa8d andd7af490a3215c084d2a0f6d6a2bf67658cfd3012. Names/geometry/coefficients coordinator candidates; SK02–05 individual verified, whole-school SK06/SK07 OPEN. 6/29 implemented,23 remaining. Next F08 Toái Giáp. No engine, VFX production, new Studio, coefficient lock or merge main.
+
+
+## DT11 — F08 Toái Giáp · CREATIVE PRODUCTION · 2026-12-25
+Owner A; baseline HEAD d9bcf77366fff54c9c3dc126d901d071034b18e1, DT10 exact HTML fc2cafd87c8e3fc35ed5f04a90771e0985ac2e52, Chromium71/71. Original F08/R7/R17/R27 active Kim candidate, shield indentation4s and later edge strike60% shield-only; F1115-degree pivot old proposed, still OPEN. **Individual SK02–05 candidate actual implementation, direct model verified; focused Chromium pending, whole-school SK06 and SK07 OPEN.**
+### 01 Identity
+Nhân Phá Giáp Trảm; Tiên Liệt Cương Chấn Kình; Thần Đoạn Cương Xuyên Ý. Single-body external shield break, finite same-owner shield crack and internal force. Distinct F01 wide/forward heavy impact, F06 self withdrawal, F07 wheel, F10 future layered burst, F11 precision. No generic armor-stat reduction, universal true damage, or forced movement/collection.
+### 02 Learning
+Original sparse ID preserved. Source/teacher/cost/time/XP/native learning and gear OPEN. Existing tier gate and previous-realm inheritance, E+4F cap maintained.
+### 03 Numerical fixture
+CD7s, first contact +.25, recovery .55/.80/.80, focus halfwidth .28 plus target radius, hull range2.0. Base first hit150/165/190 at gap<=.9, linear falloff to70% at2.0. On actual first hit with shield remaining, extra60% of first hit raw shield-only, cap at actual shield; unused discarded, never overflow HP. Mark if shield remains after extra, owner+target+shield epoch,4s. Next actual owner E shield contact with same epoch and residual shield consumes one mark, extra60% of that E phase raw shield-only, no overflow, no separate Thế. Tiên second95 at +.25 after initial, ordinary shield-first. Thần second150, split60% direct HP through ordinary absorb shield and40% normal shield-first (ordinary HP overflow if shield depleted). No bypass immune, walls or actual target validation; no armor/DEF native model, shield type policy OPEN. All values tentative.
+### 04 Lifecycle
+Choose legal first-body target in reach/LOS, prioritize actual shielded target. Commit origin/angle/target, initial contact must match first body, owner live/within .08 origin, target live/nonimmune and focus geometry. Base settlement uses existing actual shield then HP. Shield-only bonus only issued when residual shield; discard unused, no fabricated hit/Thế. Mark ties to same shield epoch; epoch increments on depletion or explicit replacement fixture. No carry to replacement or another target/owner; expire on death, depletion, epoch mismatch or 4s. F08 second phase requires same legal body and movement <=.45 from contact anchor; no new phase issued if lost, immune or owner dead. Thần internal phase issues total once, separately settles HP share and ordinary share, discard overkill. No unconditional delayed strike, no refund, no new hit on different body.
+### 05 Chance and rare
+Deterministic candidate; no random proc, optional future meaningful rare specialization OPEN. No fake crit, evasion, shield dispel or immunity.
+### 06 Mastery (15 milestones)
+|Realm|L1|L25|L50|L75|L100|
+|---|---|---|---|---|---|
+|Nhân|Phá Giáp Trảm|Tinh luyện OPEN|Liệt Ngân retained|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Tiên|Kế thừa Nhân100|Tinh luyện OPEN|Liệt Cương Chấn Kình|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Thần|Kế thừa Tiên100|Tinh luyện OPEN|Đoạn Cương Xuyên Ý|Tinh luyện OPEN|Viên mãn curve OPEN|
+Existing actual tier50 gate; 15 documented cells not fabricated growth.
+### 07 Specialization
+Automatic shield priority and E mark consumption, no added equipped slot. F11/P14 future precision synergy candidate, not implemented. No manual fracture positioning.
+### 08 Interactions
+Per-root exact grant=paid+remaining+discard+neutralized. Shield-only receipts counted as shield depletion, not HP; F08 root total excludes later E-root mark bonus. Mark sourceRoot links E consumer exactly once, no duplicate Thế. Each F08 cast at most one Thế on actual contact. F01/F03/F05/F06/F07 unchanged when F08 disabled; no extra F29 reflection or F06 cancellation rights. F11 pivot/P14 later adapter must preserve shield epoch; not granted now. General typed armor/DEF, damage reduction, non-pierceable shield tags, equipment, LS OPEN. Ordinary shield penetration only in research.
+### 09 AI/PvE
+Shielded first-body target F08 prioritized after F03 avoidance/F05 guard; otherwise existing attack priority then F08 then E. No artificial shield on neutral Boss; standalone F08 complete cast HP122.1818/211.7818/276.9454 with zero motion. Against shield500, F08 direct-root shield195.4909/292.4218/296.4945; Thần HP73.3091 through remaining shield, later E consumes mark once per owner. Shield200 initial phase grants247.6218, actual shield200/discard47.6218, HP0. Shield40 normal hit may overflow to HP; no fake extra shield-only grant. Replaced shield500 at .90 loses old mark, later E ordinary83.68, residual416.32; replacement is fixture, not enemy production AI. Lost or immune target after first contact cancels second, actual154.7636. Owner death prevents second; wall/immune no F08 cast. Six E+F01+F03+F07+F08 12s actual 12 F08, shield1600 fully consumed, 3848.1451 combined F08 shield/HP, no obsolete mark use; distinct clocks. General utility and full P OPEN.
+### 10 Presentation
+Same TEC01 renderer, camera and atlas; F08 selector, shield500/200 presets, move/immune/renew scenes, gold strike, fractured shield and inner pulse, remaining shield and Liệt Ngân labels, actual HP/absorbed/mark/pierce counters. Four-F limit includes F08. Concept not production art, animation or VFX.
+### 11 Research/evidence
+Checked [Miao Dao](https://www.gjwushuxh.com/nd.jsp?fromColId=2&id=156), [Da Dao technique](https://shaoerwushu.org/article/1322.html), [blade force](https://shaoerwushu.org/index.php?s=article%2F1343.html); physical whole-body coordination and clear force distinction, not proof of fictional penetration. [JX3 official Ba Dao](https://jx3.xoyo.com/show-3850-124-1.html) and [JX2 official balance notes](https://jx2xz.xoyo.com/gg.html?id=1333298) Ba Wang Xie Jia armor penetration reference, reject mere copied stat. Fictional [Cach Son Da Ngu motif](https://xj.cnr.cn/2014xjfw/tyyl/20150115/t20150115_517439485.shtml), [Nhan Toc Tran Thu Su](https://www.anpingbuxiugang.com/html/70107/37951928.html) finite guard fracture, [Zongheng fictional blade aura](https://read.zongheng.com/chapter/1571868/95257127.html) concentrated break-power; original split-phase adaptation, not real martial ability. Direct JS18 old snapshot parity at initial implementation; final edits only F08/new scenes. Source96d589d140a5f47e1b5f8fcd1bf574c0673ad171 +0f2138fd2ea22576dd0aa60fad507d92a6c6ff8b exact blob b9b13a8ce1234ee3d8bbbee68b158d2b26567f37. Focused actual browser workflow2bbd03edee3cb3c324eec447515c6edabb546e64, run51725129395 pending at note.
+### 12 Decision
+Candidate names, shapes, ordinary-shield bypass and values coordinator proposal not owner lock. Next F10 Cửu Trùng Cuồng Đao, connect F06 only to actual future pending F10 phases. No engine/VFX/Studio/new coefficient lock/main merge.
+### 18 checklist
+|#|Item|Disposition|
+|---|---|---|
+|01|Identity|Original F08, distinct break/inner force|
+|02|Research|Sources above, fiction vs physical|
+|03|Critique|Reject generic DEF debuff-only and shield dependency|
+|04|Creation|Actual fracture, chấn, split inner/outer|
+|05|Combat value|Real shield and HP, neutral Boss|
+|06|Learning|Native OPEN|
+|07|Evolution|15 cells, actual gates, curve OPEN|
+|08|Specialization|Contextual shield priority, F11/P14 OPEN|
+|09|Rare/chance|Deterministic, optional OPEN|
+|10|Geometry/time|First body/locked target and finite phases|
+|11|Interactions|Owner/target/epoch and exact source receipt|
+|12|AI/PvE|Neutral/shield/six actual; general AI OPEN|
+|13|Art/readability|Concept, Beauty First OPEN|
+|14|Motion|TEC01, actual browser pending|
+|15|Counterproof|Overflow, renewal, move, immune, death, wall|
+|16|Keep/reject|Retain crack, reject universal bypass|
+|17|Open|Typed shield/DEF/native/F11/P14/XP/art|
+|18|Owner|SK07 OPEN; whole-school SK06 later|
