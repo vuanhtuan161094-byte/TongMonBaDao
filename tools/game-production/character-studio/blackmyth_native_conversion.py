@@ -49,15 +49,14 @@ def inventory():
  return [{"path":str(p.relative_to(output)),"bytes":p.stat().st_size} for p in output.rglob("*") if p.is_file()]
 def main():
  for actor,kind,p,sha,n in rows:fetch(prefix+p,sha,n)
- tool=root/"cli.zip"
- transfer("https://github.com/joric/CUE4Parse.CLI/releases/download/cli-0.2.0/CUE4Parse.CLI-0.2.0-Win64-bin.zip",tool,17133627,"547f3c584fafb9ea0e0628eceb6a680f9ef0d71814605f4a8896612adaf8347e")
- with zipfile.ZipFile(tool) as z:z.extractall(root/"cli")
- exes=[p for p in (root/"cli").rglob("*.exe") if "cue4parse" in p.name.lower()]
- if len(exes)!=1:raise RuntimeError("unexpected executable inventory "+str(exes))
- exe=exes[0]
+ exe=pathlib.Path(os.environ["BLACKMYTH_PATCHED_CLI"])
+ if not exe.is_file():raise RuntimeError("patched converter missing")
+ report["converter"]="CUE4Parse.CLI ab447bbc with source-section vertex fix"
+ report["converter_sha256"]=hashlib.sha256(exe.read_bytes()).hexdigest()
+ save()
  run(exe,["--version"],"version",30)
  run(exe,["--help"],"help",30)
- args=["-i",str(source),"-g","GAME_UE5_4"]
+ args=["-i",str(source/"BlackMyth"),"-g","GAME_UE5_4"]
  run(exe,args+["-l"],"list",90)
  for actor in ("Wukong","Erlang"):
   for a,kind,p,sha,n in rows:
@@ -66,12 +65,32 @@ def main():
    # Select one exact basename; the provider's canonical mount prefix can differ.
    cmd=args+["-p","*/"+name,"-o",str(output/actor),"--mesh-format","ActorX","--texture-format","Png","-v"]
    run(exe,cmd,actor+"-"+kind,150)
-  # Export glTF independently; avoid claiming motions without skin and animation data.
-  p=next(x[2] for x in rows if x[0]==actor and x[1]=="mesh")
-  run(exe,args+["-p","*/"+pathlib.PurePosixPath(p).name,"-o",str(output/actor/"gltf"),"--mesh-format","Gltf2","--texture-format","Png","-v"],actor+"-gltf",180)
  report["exports"]=inventory()
- # Only download the additional texture dependencies if actual mesh output exists.
- mesh_ok=any(pathlib.Path(x["path"]).suffix.lower() in (".psk",".pskx",".glb",".uemodel") and x["bytes"]>1024 for x in report["exports"])
+ def chunks(p):
+  import struct
+  b=p.read_bytes();o=0;res={}
+  while o+32<=len(b):
+   name,flag,size,count=struct.unpack_from("<20siii",b,o)
+   if size<0 or count<0 or o+32+size*count>len(b):return {}
+   res[name.rstrip(b"\0").decode("ascii","replace")]=count
+   o+=32+size*count
+  return res if o==len(b) else {}
+ def inspect():
+  result={}
+  for actor in ("Wukong","Erlang"):
+   files=[]
+   for p in (output/actor).rglob("*"):
+    if not p.is_file() or p.suffix.lower() not in (".psk",".pskx",".psa",".png"):continue
+    c=chunks(p) if p.suffix.lower()!=".png" else {}
+    valid_mesh=(c.get("PNTS0000",0)>0 and sum(v for k,v in c.items() if k.startswith("FACE"))>0 and c.get("RAWWEIGHTS",0)>0 and c.get("REFSKELT",0)>0)
+    valid_motion=(c.get("ANIMKEYS",0)>0 and c.get("ANIMINFO",0)>0 and c.get("BONENAMES",0)>0)
+    with p.open("rb") as f:valid_texture=p.suffix.lower()==".png" and f.read(8)==b"\x89PNG\r\n\x1a\n"
+    files.append({"path":str(p.relative_to(output)),"chunks":c,"weighted_mesh":valid_mesh,"motion":valid_motion,"texture_png":valid_texture})
+   result[actor]={"files":files,"weighted_mesh":any(x["weighted_mesh"] for x in files),"motion":any(x["motion"] for x in files),"texture_png":any(x["texture_png"] for x in files)}
+  return result
+ report["validation"]=inspect()
+ mesh_ok=any(x["weighted_mesh"] for x in report["validation"].values())
+ save()
  if mesh_ok:
   for path,blob in texture_candidates:
    try:
@@ -87,9 +106,12 @@ def main():
   for actor,pat in [("Wukong","*/悟空人物/CZ/*"),("Erlang","*/杨戬/CZ/*")]:
    run(exe,args+["-p",pat,"-o",str(output/actor/"textures"),"--texture-format","Png"],actor+"-textures",240)
  report["exports"]=inventory()
- report["status"]="CONVERTED_PENDING_VALIDATION" if mesh_ok else "BLOCKED_NO_CONVERTED_MESH"
+ report["validation"]=inspect()
+ report["status"]="PARTIAL_CONVERSION_PENDING_BLENDER" if mesh_ok else "BLOCKED_NO_WEIGHTED_MESH"
+ full=all(x["weighted_mesh"] and x["motion"] and x["texture_png"] for x in report["validation"].values())
+ report["all_core_components_present"]=full
  save()
- return 0 if mesh_ok else 1
+ return 0 if full else 1
 try:sys.exit(main())
 except Exception as e:
  report["status"]="BLOCKED";report["error"]=str(e);traceback.print_exc();save();sys.exit(1)
