@@ -1,0 +1,37 @@
+{
+  "status": "SOURCE_CANDIDATE_OWNER_REVIEW_PENDING",
+  "scope": "Golden Pilot Luyện Đan only",
+  "parent_commit": "1634c6e1969031fd116f95f0845f4d5736f4b34a",
+  "intake_head": "2ffbf69ead0a47f8ba6b2f7d5dee1e8ba03c6e41",
+  "drive_id": "1ndS7kHj6tYS7dGN6ld4LPFHQqcoc1vnf",
+  "bytes": 10397307,
+  "sha256": "25f96851b5d05b2ea39eab367d5e42ecfe46b2b922a061f84f8a5f877a3f6f94",
+  "parent_drive_id": "1SLSyKFuacNWmS2lI7W4cG4Mf89y_K7RC",
+  "parent_sha256": "5c2f4337caa2ad1fbd62ff20085f1f8f4c7c9831674ff60609106eb36d5e57c0",
+  "previews": {
+    "golden_pilot": "1_3-24DZHf8aCrkdOO813_M_yUQfzaO2X",
+    "asset_scale": "1aydoQuRiu9_z5xmM9qtyFnaC7NqbyS0-"
+  },
+  "asset_count": 111,
+  "alpha_derivative_count": 10,
+  "material_ids_checked": 11,
+  "candidate_recipe_ids_checked": 48,
+  "material_registry_blob": "b0bcb8c28ebf8850c87c10bbd25d2993928b6484",
+  "medicine_registry_blob": "65559afc775cc55943a2225c18001ab17168ed45",
+  "sources": [
+    {
+      "drive_id": "1gw-OJGpN48PkDNIJLs8itJkpFbkV-Vel",
+      "sha256": "ef672cf6431a9488bff6c0a1bce6d6e6d7513371d11c11cd193504bf4b190a7a"
+    },
+    {
+      "drive_id": "1z9r5Vkp454qwHFb5ZLdpPDutWHgjQQ79",
+      "sha256": "057af17fd252be6c9a54c774699ef7927106413bf14ac191109d419dc979a3c0"
+    },
+    {
+      "drive_id": "1WqN29SFK7eIEb9xYt1ROrSG1_KsDQN_E",
+      "sha256": "ae4f39ebb16f936b88b796b93228c86e251072f6a0e1f089ee7544acbd7a810f"
+    }
+  ],
+  "runtime_status": "not_integrated",
+  "note": "Original painted assets retained, 10 separate alpha derivatives; exact 48 candidate recipe IDs normalized, not activated. Other IDs source-labelled; verify against runtime registry before binding. Preview uses no gameplay counts, sample material slots not complete BOM. No vector item placeholders. No map or native capture; custom calligraphy and archive gate remain open."
+}
