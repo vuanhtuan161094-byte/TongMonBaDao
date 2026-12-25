@@ -149,6 +149,13 @@ jobs:
           echo "53eac75ba764ec6d8e61db9f98cb6d7220f7f580de69973ebc2b9f684584ea5b  $D/public/source/eastern-dragon.glb" | sha256sum -c -
           printf '%s\n' '"Eastern Dragon" by vinish.dev (https://vinish.dev/free-3d-models/dragons), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Original PBR textures and normal maps retained; spectral material is a derived authoring layer.' > "$D/public/source/CREDITS.txt"
 
+      - name: Restore shared pinned Chromium and npm cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm
+          key: tmb-preview-linux-playwright-1.49.1-three-0.170.0-v1
       - name: Install pinned Three.js authoring dependencies
         working-directory: tools/vfx/studio_v2/creature_dragon
         run: |

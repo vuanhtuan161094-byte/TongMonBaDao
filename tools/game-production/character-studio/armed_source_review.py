@@ -3,12 +3,14 @@ Uses original FBX/PSK meshes, skeletons, skin weights and textures. No runtime.
 R2: source color and grasp refinement; three authored native-rig motion pilots.
 No original game clips are claimed; no owner acceptance or release.
 """
-import bpy, sys, pathlib, urllib.request, urllib.parse, hashlib, json, math, zipfile, subprocess, shutil
+import bpy, sys, pathlib, urllib.request, urllib.parse, hashlib, json, math, zipfile, subprocess, shutil, os, time
 from concurrent.futures import ThreadPoolExecutor
 from mathutils import Vector, Matrix
 import numpy as np
 
 actor,out_name,addon_dir=sys.argv[sys.argv.index("--")+1:]
+MODE=os.environ.get("TMB_CAPTURE_MODE","final");assert MODE in ("final","fast","benchmark")
+timing={};t_acquire=time.perf_counter()
 OUT=pathlib.Path(out_name).resolve();OUT.mkdir(parents=True,exist_ok=True)
 SRC=OUT.parent/("source-"+actor);SRC.mkdir(exist_ok=True)
 entry=json.loads(pathlib.Path(__file__).with_name("armed_source_roster.json").read_text())[actor]
@@ -20,10 +22,13 @@ def save():
 def acquire(row):
     p=SRC/row["path"];p.parent.mkdir(parents=True,exist_ok=True)
     url="https://raw.githubusercontent.com/"+entry["repo"]+"/"+entry["pin"]+"/"+urllib.parse.quote(row["path"],safe="/")
-    with urllib.request.urlopen(url,timeout=120) as response: raw=response.read()
+    if p.is_file():raw=p.read_bytes()
+    else:
+        with urllib.request.urlopen(url,timeout=120) as response: raw=response.read()
     assert len(raw)==row["bytes"] and hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==row["blob"],row["path"]
     p.write_bytes(raw);return {"path":row["path"],"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"git_blob":row["blob"]}
 with ThreadPoolExecutor(max_workers=5) as pool: receipt["files"]=list(pool.map(acquire,entry["files"]))
+timing["source_acquire_s"]=time.perf_counter()-t_acquire
 save()
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
@@ -188,8 +193,10 @@ def palm_basis(side):
     assert hand and i and p and m
     along=(world(m)-world(hand)).normalized()
     across=world(i)-world(p);across-=along*across.dot(along);across.normalize()
-    inward=along.cross(across)*(1 if side=="R" else -1);inward.normalize()
-    pos=(world(i)+world(p))*.5-along*h*.012+inward*h*.008
+    inward=along.cross(across);inward.normalize()
+    thumb=bone(side+"Finger01");mid=(world(i)+world(p))*.5
+    if thumb and (world(thumb)-mid).dot(inward)<0:inward.negate()
+    pos=mid+along*h*.006+inward*h*.009
     return hand,pos,across,along,inward
 def wrist_roll(side,wanted):
     hand,pos,across,along,inward=palm_basis(side)
@@ -205,14 +212,14 @@ def close_hand(side,amount=1):
         chain=[bone(side+"Finger"+str(k)+suffix) for suffix in ("","1","2")]
         if any(b is None for b in chain):continue
         for j in (0,1):
-            q=(.65,1.38)[j]*amount
+            q=(.96,2.06)[j]*amount
             aim_mark(chain[j],chain[j+1],along*math.cos(q)+inward*math.sin(q))
         # Distal phalanx uses existing joint's local longitudinal axis.
-        rotate_joint(chain[2],across,(-.48 if side=="R" else .48)*amount)
+        rotate_joint(chain[2],across,(1 if across.dot(along.cross(inward))>0 else -1)*.72*amount)
     thumb=[bone(side+"Finger0"+suffix) for suffix in ("","1","2")]
     if all(thumb):
-        aim_mark(thumb[0],thumb[1],along*.50-across*.62+inward*.52)
-        aim_mark(thumb[1],thumb[2],along*.15-across*.72+inward*.70)
+        aim_mark(thumb[0],thumb[1],along*.36-across*.78+inward*.52)
+        aim_mark(thumb[1],thumb[2],along*.05-across*.88+inward*.42)
 rest_feet={side:world(bone(side+"Foot")).copy() for side in ("R","L")}
 def ease(x):x=max(0.,min(1.,x));return x*x*(3-2*x)
 def pose(clip,t):
@@ -294,17 +301,45 @@ for index,rel in enumerate(entry["weapons"]):
     axis=Vector(vh[0]);proj=(source_xyz-mean)@vh[0]
     length=float(proj.max()-proj.min())
     assert length>1e-6
-    # Geometry-based preview grip: weapon origin only if consistent with shaft.
-    # Sword grip is near the end closest to native origin; spear grip near center.
+    # Derive the actual handle using cross sections of native mesh edges,
+    # not fixed length fractions or global weapon centroid.
     origin=Vector((0,0,0));origin_proj=(origin-Vector(mean)).dot(axis)
+    radius=None;section_count=0;method="SOURCE_MESH_EDGE_SECTION"
     if entry["type"]=="gauntlet":
-        grip=Vector(mean);target=along;frac=.5
+        wa=next((o for o in objs if o.type=="ARMATURE"),None)
+        rb=next((b for b in wa.data.bones if b.name.lower().startswith("root")),None) if wa else None
+        assert rb,"native gauntlet root missing"
+        grip=wa.matrix_world@rb.head_local
+        cb=next(iter(rb.children),None)
+        if cb:
+            d=(wa.matrix_world@cb.head_local)-grip
+            if d.length>length*.03:axis=d.normalized()
+        pos=world(hand);target=along;frac=None;method="NATIVE_GAUNTLET_ROOT_TO_WRIST"
     else:
         if abs(origin_proj-proj.max())<abs(origin_proj-proj.min()):axis.negate();proj=-proj;origin_proj=-origin_proj
-        if entry["type"]=="pole":frac=.43
-        else:frac=.12
-        grip=Vector(mean)+axis*float(proj.min()+frac*(proj.max()-proj.min()))
-        target=across
+        lo0=float(proj.min());av=np.array(axis)
+        ea=[];eb=[]
+        for o in physical:
+            xyz=np.array([list(o.matrix_world@v.co) for v in o.data.vertices])
+            edges=np.array([list(e.vertices) for e in o.data.edges],dtype=int)
+            if len(edges):ea.extend(xyz[edges[:,0]]);eb.extend(xyz[edges[:,1]])
+        ea=np.array(ea);eb=np.array(eb);pa=(ea-mean)@av;pb=(eb-mean)@av
+        domain=(.32,.62) if entry["type"]=="pole" else (.055,.27)
+        candidates=[]
+        for f in np.linspace(*domain,49):
+            q=lo0+float(f)*length;mask=((pa-q)*(pb-q)<=0)&(np.abs(pb-pa)>1e-9)
+            if np.count_nonzero(mask)<4:continue
+            x=ea[mask]+((q-pa[mask])/(pb[mask]-pa[mask]))[:,None]*(eb[mask]-ea[mask])
+            c=np.median(x,axis=0);d=x-c;rad=float(np.quantile(np.linalg.norm(d,axis=1),.80))
+            if rad<length*.001:continue
+            preferred=.45 if entry["type"]=="pole" else max(.085,min(.20,(origin_proj-lo0)/length))
+            candidates.append((rad/length+.10*abs(f-preferred),float(f),c,rad,len(x)))
+        assert candidates,"no supported handle cross section"
+        _,frac,c,radius,section_count=min(candidates,key=lambda x:x[0]);grip=Vector(c);target=across
+        i=bone(side+"Finger1");m=bone(side+"Finger2");p=bone(side+"Finger4");m1=bone(side+"Finger21")
+        phalanx=(world(m1)-world(m)).length
+        pos=(world(i)+world(p))*.5+along*phalanx*.45+inward*(radius+phalanx*.14)
+        if radius>phalanx*.8:method="OVERSIZE_HANDLE_REVIEW"
     q=axis.rotation_difference(target)
     root=bpy.data.objects.new("ResearchGrip_"+side+"_"+path.stem,None);scene.collection.objects.link(root)
     for o in objs:
@@ -317,7 +352,7 @@ for index,rel in enumerate(entry["weapons"]):
     attach_local=(arm.matrix_world@hand.matrix).inverted()@root.matrix_world
     attachments.append((root,hand.name,attach_local))
     receipt["grips"].append({"weapon":rel,"hand":hand.name,"shaft_to_body_height":length/h,"position_fraction":frac,
-          "status":"ARTICULATED_GRASP_PREVIEW; mesh contact pending visual review"})
+          "anchor_method":method,"handle_radius_body_height":radius/h if radius is not None else None,"section_vertices":section_count,"status":"R3_GRASP_CANDIDATE; actual surface contact not approved"})
     weapon_meshes.extend(physical)
 # Render true imported geometry. Neutral materials approximate game shaders.
 scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
@@ -346,20 +381,57 @@ def render(name):
     scene.render.filepath=str(OUT/(name+".png"));bpy.ops.render.render(write_still=True)
 # Render front/angle and detail, then pilot animation on three named actors.
 allpts=points(weighted+weapon_meshes)
-view(12,allpts);render("armed_front")
-view(65,allpts);render("armed_angle")
-# Additional camera focused on actual right hand and nearby weapon grip.
+views=[]
+view(12,allpts);bpy.context.view_layer.update();views.append(("armed_front",cam.matrix_world.copy(),camd.ortho_scale))
+view(65,allpts);bpy.context.view_layer.update();views.append(("armed_angle",cam.matrix_world.copy(),camd.ortho_scale))
 hand,p0,_,_,_=palm_basis("R")
 cam.location=p0+(front*.85+right*.52+up*.10)*h;aim(cam,p0);camd.ortho_scale=h*.38
-render("grip_detail")
-receipt["status"]="BEAUTY_GRIP_RENDERED_PENDING_VISUAL"
+bpy.context.view_layer.update();views.append(("grip_detail",cam.matrix_world.copy(),camd.ortho_scale))
+if MODE in ("fast","benchmark"):
+    t0=time.perf_counter()
+    dg=bpy.context.evaluated_depsgraph_get();dups=[];mats={}
+    for o in mesh+weapon_meshes:
+        if o.hide_render:continue
+        e=o.evaluated_get(dg)
+        data=bpy.data.meshes.new_from_object(e,preserve_all_data_layers=True,depsgraph=dg)
+        dup=bpy.data.objects.new("Preview_"+o.name,data);scene.collection.objects.link(dup);dup.matrix_world=e.matrix_world.copy();dups.append(dup)
+        for i,mat in enumerate(data.materials):
+            if not mat:continue
+            if mat.name not in mats:
+                nm=bpy.data.materials.new("Preview_"+mat.name);nm.use_nodes=True
+                bs=nm.node_tree.nodes.get("Principled BSDF")
+                src_tex=next((n for n in mat.node_tree.nodes if n.type=="TEX_IMAGE" and n.image),None) if mat.use_nodes else None
+                if src_tex:
+                    tx=nm.node_tree.nodes.new("ShaderNodeTexImage");tx.image=src_tex.image;nm.node_tree.links.new(tx.outputs["Color"],bs.inputs["Base Color"])
+                else:bs.inputs["Base Color"].default_value=mat.diffuse_color
+                bs.inputs["Roughness"].default_value=.78;mats[mat.name]=nm
+            data.materials[i]=mats[mat.name]
+    for name,m,scale in views:
+        cd=camd.copy();cd.ortho_scale=scale
+        co=bpy.data.objects.new(name,cd);scene.collection.objects.link(co);co.matrix_world=m;dups.append(co)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in dups:o.select_set(True)
+    bpy.context.view_layer.objects.active=dups[0]
+    preview_dir=pathlib.Path(os.environ["TMB_PREVIEW_DIR"]);preview_dir.mkdir(parents=True,exist_ok=True)
+    glb=preview_dir/(actor+".glb")
+    bpy.ops.export_scene.gltf(filepath=str(glb),export_format="GLB",use_selection=True,export_cameras=True,export_animations=False)
+    for o in dups:bpy.data.objects.remove(o,do_unlink=True)
+    timing["preview_export_s"]=time.perf_counter()-t0
+    receipt["preview_glb_sha256"]=hashlib.sha256(glb.read_bytes()).hexdigest()
+    receipt["preview_views"]=[n for n,_,_ in views]
+if MODE in ("final","benchmark"):
+    t0=time.perf_counter()
+    for name,m,scale in views:
+        cam.matrix_world=m;camd.ortho_scale=scale;render(name)
+    timing["eevee_three_views_s"]=time.perf_counter()-t0
+receipt["status"]="BEAUTY_GRIP_RENDERED_PENDING_VISUAL" if MODE!="fast" else "FAST_PREVIEW_EXPORTED_PENDING_CAPTURE"
 receipt["rig_weight_signature_before"]=rig_before
 receipt["rig_weight_signature_after"]=rig_signature()
-assert receipt["rig_weight_signature_after"]==rig_before,"native rig/weights changed"
+assert receipt["rig_weight_signature_after"]==rig_before
 receipt["renders"]=[p.name for p in OUT.glob("*.png")]
-receipt["motion"]="PILOT_NOT_SELECTED"
+receipt["motion"]="PILOT_NOT_SELECTED";receipt["capture_mode"]=MODE;receipt["timing_s"]=timing
 save()
-if actor in ("Shenhe","Jiyan","Jinxi"):
+if MODE=="final" and actor in ("Shenhe","Jiyan","Jinxi"):
     receipt["motion"]="AUTHORED_NATIVE_RIG_PILOT_PENDING_VISUAL"
     receipt["clips"]={}
     ad=arm.animation_data_create()

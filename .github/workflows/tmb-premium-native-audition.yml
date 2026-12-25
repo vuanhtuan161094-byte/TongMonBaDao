@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -911,3 +911,97 @@ jobs:
           name: wk-dasheng-editable-${{ github.sha }}
           path: ${{ runner.temp }}/wk-dasheng/*.blend
           retention-days: 5
+
+  render-opt-r3:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[render-opt-r3]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+      TMB_BLENDER_PIN_SHA256: '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      TMB_CAPTURE_MODE: benchmark
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/blender-install.sh
+            tools/game-production/fast_capture.mjs
+            tools/game-production/character-studio/armed_source_review.py
+            tools/game-production/character-studio/armed_source_roster.json
+          sparse-checkout-cone-mode: false
+      - name: Restore shared verified Blender archive
+        id: bc
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shared-blender-531
+          key: tmb-blender-linux-x64-5.3.1-32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe-v1
+      - name: Recover existing verified release if cold
+        if: steps.bc.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: blender-531-candidate-8ba81cb611a8bf8f7de99fad6fd8611c4ffbc0c8
+          run-id: 51670079540
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior-blender
+      - name: Reuse pinned browser dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm
+          key: tmb-preview-linux-playwright-1.49.1-three-0.170.0-v1
+      - name: Shared setup and measured warm toolchain
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/render-opt"; mkdir -p "$O" "$RUNNER_TEMP/shared-blender-531"
+          export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain"
+          export TMB_BLENDER_ARCHIVE_DIR="$RUNNER_TEMP/shared-blender-531"
+          echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
+          echo "TMB_BLENDER_ARCHIVE_DIR=$TMB_BLENDER_ARCHIVE_DIR" >> "$GITHUB_ENV"
+          if [ ! -s "$TMB_BLENDER_ARCHIVE_DIR/blender-5.3.1-linux-x64.tar.xz" ] && [ -s "$RUNNER_TEMP/prior-blender/chunks.sha256" ]; then
+            (cd "$RUNNER_TEMP/prior-blender" && sha256sum --check --strict chunks.sha256)
+            cat "$RUNNER_TEMP/prior-blender"/blender-5.3.1-linux-x64.tar.xz.part* > "$TMB_BLENDER_ARCHIVE_DIR/archive.part"
+            echo "$TMB_BLENDER_PIN_SHA256  $TMB_BLENDER_ARCHIVE_DIR/archive.part" | sha256sum --check --strict
+            mv "$TMB_BLENDER_ARCHIVE_DIR/archive.part" "$TMB_BLENDER_ARCHIVE_DIR/blender-5.3.1-linux-x64.tar.xz"
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1
+          bash tools/game-production/blender-install.sh | tee "$O/toolchain_first.log"
+          bash tools/game-production/blender-install.sh | tee "$O/toolchain_warm.log"
+          git init -q "$RUNNER_TEMP/psk-addon"
+          git -C "$RUNNER_TEMP/psk-addon" fetch --depth 1 https://github.com/DarklightGames/io_scene_psk_psa.git f2625b0839143f3064bea0adfd33b5ab56f0e798
+          git -C "$RUNNER_TEMP/psk-addon" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/psk-addon" rev-parse HEAD)" = f2625b0839143f3064bea0adfd33b5ab56f0e798
+          mkdir -p "$RUNNER_TEMP/fast-preview"
+          cp tools/game-production/fast_capture.mjs "$RUNNER_TEMP/fast-preview/"
+          cd "$RUNNER_TEMP/fast-preview"
+          npm install --no-save --no-package-lock --no-audit --no-fund three@0.170.0 playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Same scene spear sword gauntlet comparison
+        run: |
+          set -euo pipefail
+          export TMB_PREVIEW_DIR="$RUNNER_TEMP/private-evaluated-glb"
+          O="$RUNNER_TEMP/render-opt"; fail=0
+          for actor in Shenhe Ayato Jianxin; do
+            mkdir -p "$O/$actor"
+            if ! xvfb-run -a -s '-screen 0 1280x720x24' env -u LD_PRELOAD "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P tools/game-production/character-studio/armed_source_review.py -- "$actor" "$O/$actor" "$RUNNER_TEMP/psk-addon" 2>&1 | tee "$O/$actor/blender.log"; then fail=1; continue; fi
+            if ! (cd "$RUNNER_TEMP/fast-preview" && node fast_capture.mjs "$TMB_PREVIEW_DIR/$actor.glb" "$O/$actor" "$O/$actor/receipt.json"); then fail=1; fi
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render-opt-r3-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/render-opt/*/*.png
+            ${{ runner.temp }}/render-opt/*/receipt.json
+            ${{ runner.temp }}/render-opt/*/blender.log
+            ${{ runner.temp }}/render-opt/toolchain*.log
+          retention-days: 3
+          if-no-files-found: warn
