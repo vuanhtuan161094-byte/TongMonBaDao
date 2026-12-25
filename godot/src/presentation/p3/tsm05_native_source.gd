@@ -4,6 +4,7 @@ extends Node2D
 const SPACE = preload("res://src/presentation/p3/map01_imperial_space.gd")
 const ENV = preload("res://src/presentation/uiux/imperial_ui02_environment.gd")
 const ATMOSPHERE = preload("res://src/presentation/uiux/shaders/tsm05_atmosphere.gdshader")
+const EXTERIOR = preload("res://src/presentation/uiux/shaders/tsm06_exterior.gdshader")
 const SOURCE_ROOT := "res://art/map01/tsm05_native"
 const SOURCE_SHA := "4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334"
 var space = SPACE.new()
@@ -22,6 +23,10 @@ var _acc := 0.0
 var _missing := 0
 var _optical_material: ShaderMaterial
 var _optical_receipt: Dictionary={}
+var _exterior_material: ShaderMaterial
+var _exterior_sprite: Sprite2D
+var _exterior_rect := Rect2()
+var _exterior_receipt: Dictionary={}
 var source_ready := false
 var source_error := "not_configured"
 
@@ -130,6 +135,8 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
     environment.call("configure",space)
     if FileAccess.file_exists(_source_root.path_join("atmosphere_manifest.json")) and not _load_atmosphere():
         return _reject_source("premium_atmosphere_source_invalid")
+    if FileAccess.file_exists(_source_root.path_join("tsm06_exterior.json")) and not _load_exterior():
+        return _reject_source("tsm06_exterior_invalid")
     source_ready=true
     source_error=""
     print("TSM05_SOURCE_READY ",_features.size()," compounds; ",_ground.size()," tiles")
@@ -298,6 +305,42 @@ func _load_atmosphere() -> bool:
     _optical_receipt=doc
     return true
 
+func _load_exterior() -> bool:
+    var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(_source_root.path_join("tsm06_exterior.json")))
+    if not raw is Dictionary or _optical_material==null:
+        return false
+    var doc: Dictionary=raw
+    if doc.get("schema")!="tmb.tsm06.exterior.v1" or doc.get("source_sha256")!=SOURCE_SHA or bool(doc.get("full_map_rerender",true)):
+        return false
+    if FileAccess.get_sha256(_source_root.path_join("manifest.json"))!=doc.get("native_manifest_sha256") or not _verify(doc):
+        return false
+    var tex:=_texture(doc)
+    if tex==null or Vector2(tex.get_size())!=_vec(doc["size"]):
+        return false
+    var row:=_entry(doc)
+    _exterior_rect=row["world_rect"]
+    if _exterior_rect.size.x<=0.0 or _exterior_rect.size.y<=0.0:
+        return false
+    _exterior_material=ShaderMaterial.new()
+    _exterior_material.shader=EXTERIOR
+    _exterior_material.set_shader_parameter("optical_noise",_optical_material.get_shader_parameter("optical_noise"))
+    _exterior_material.set_shader_parameter("atlas_origin",-_origin*_factor)
+    _exterior_material.set_shader_parameter("atlas_span",_vec(manifest["size"])*_factor)
+    _exterior_material.set_shader_parameter("exterior_origin",_exterior_rect.position)
+    _exterior_material.set_shader_parameter("exterior_span",_exterior_rect.size)
+    _exterior_sprite=Sprite2D.new()
+    _exterior_sprite.name="TSM06SourceExterior"
+    _exterior_sprite.texture=tex
+    _exterior_sprite.centered=false
+    _exterior_sprite.position=_exterior_rect.position
+    _exterior_sprite.scale=_exterior_rect.size/Vector2(tex.get_size())
+    _exterior_sprite.show_behind_parent=true
+    _exterior_sprite.material=_exterior_material
+    add_child(_exterior_sprite)
+    _exterior_receipt=doc
+    _optical_material.set_shader_parameter("depth_enabled",1.0)
+    return true
+
 func _sync_atmosphere() -> void:
     if _optical_material==null:
         return
@@ -309,10 +352,19 @@ func _sync_atmosphere() -> void:
     _optical_material.set_shader_parameter("wetness",float(proof.get("wetness",0.0)))
     _optical_material.set_shader_parameter("snow_cover",float(proof.get("snow_cover",0.0)))
     _optical_material.set_shader_parameter("motion",0.0 if bool(proof.get("reduced_motion",false)) else 1.0)
+    if _exterior_material!=null:
+        for key: String in ["daylight","warmth","overcast","mist","rain","wind","sun_side","motion","effect_on"]:
+            _exterior_material.set_shader_parameter(key,_optical_material.get_shader_parameter(key))
+        _exterior_material.set_shader_parameter("camera_center",_camera.position)
+        _optical_material.set_shader_parameter("camera_center",_camera.position)
 
 func set_view(center: Vector2, zoom: float) -> void:
     if not source_ready:
         return
+    if _exterior_sprite!=null:
+        zoom=maxf(zoom,maxf(_extent.x/_exterior_rect.size.x,_extent.y/_exterior_rect.size.y)*1.01)
+        var margin:=_extent*0.5/zoom
+        center=center.clamp(_exterior_rect.position+margin,_exterior_rect.end-margin)
     _camera.position=center
     _camera.zoom=Vector2.ONE*zoom
     var half:=_extent*0.5/zoom
@@ -351,7 +403,8 @@ func _draw() -> void:
         return
     var visible_files: Dictionary={}
     _missing=0
-    draw_rect(_view,Color("233b31"))
+    if _exterior_sprite==null:
+        draw_rect(_view,Color("233b31"))
     for rows: Array in [_ground,_features]:
         for row: Dictionary in rows:
             var rect: Rect2=row["world_rect"]
@@ -379,7 +432,7 @@ func visual_receipt() -> Dictionary:
     var count := 0
     for rows: Array in _fixtures.values():
         count+=rows.size()
-    return {"premium_atmosphere":_optical_receipt,"measured_fixture_count":count,"measured_housing_candidates":measured_fixtures("residence","housing_fixture").size(),
+    return {"natural_world_depth":_exterior_receipt,"premium_atmosphere":_optical_receipt,"measured_fixture_count":count,"measured_housing_candidates":measured_fixtures("residence","housing_fixture").size(),
         "binding_holds":_binding_holds,"source_sha":SOURCE_SHA,"source_error":source_error,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
         "weather":environment.call("living_world_receipt"),"canonical_gameplay_active":false,"activation":manifest["activation"],
         "exterior_approach_count":_exterior_routes.size(),"exterior_route_status":_exterior_route_status,
