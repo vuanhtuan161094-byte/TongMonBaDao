@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -1493,6 +1493,103 @@ jobs:
         if: always()
         with:
           name: dasheng-ingame-r1-sealed-${{ github.sha }}
+          path: ${{ runner.temp }}/dasheng-ingame.cms
+          retention-days: 5
+          if-no-files-found: error
+
+  dasheng-motion-r3:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[dasheng-motion-r3]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /godot/
+            /tools/game-production/
+            /tools/qa/
+      - uses: actions/download-artifact@v4
+        with:
+          name: wk-dasheng-r3-editable-cd3d2f7b016c5b965f7b4492febf09a485c72a83
+          run-id: 51727165192
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/dasheng-master
+      - uses: actions/download-artifact@v4
+        with:
+          name: blackmyth-wk-nlt-motion-eceb6c672584f17b5eafb6da07ba6d18336ddc1f
+          run-id: 51713860220
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/wk-r2-motion
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shared-blender-531
+          key: tmb-blender-linux-x64-5.3.1-32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe-v1
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tmb-godot/godot.zip
+          key: tmb-godot-linux-4.8-df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+      - name: Restore pinned existing render and game tools
+        run: |
+          set -euo pipefail
+          export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain"
+          export TMB_BLENDER_ARCHIVE_DIR="$RUNNER_TEMP/shared-blender-531"
+          export TMB_GODOT_ARCHIVE="$RUNNER_TEMP/tmb-godot/godot.zip"
+          echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libgl1 libegl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 python3-pil ffmpeg
+          bash tools/game-production/blender-install.sh
+          echo '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe  blender-5.3.1-linux-x64.tar.xz' | (cd "$GAME_TOOLCHAIN_HOME/downloads" && sha256sum --check --strict)
+          bash tools/qa/install_godot_linux.sh
+      - name: Render one native RGBA pose from exact Dasheng R3
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-ingame"
+          mkdir -p "$O"
+          "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P tools/game-production/character-studio/blackmyth_dasheng_ingame_r1.py -- "$RUNNER_TEMP/dasheng-master/WK_Dasheng_R3_review.blend" "$O"
+          /usr/bin/python3 tools/game-production/character-studio/blackmyth_dasheng_ingame_crop.py "$O"
+      - name: Capture exact existing PvE renderer with static candidate and real enemy
+        run: |
+          set -euo pipefail
+          export DASHENG_REVIEW_OUT="$RUNNER_TEMP/dasheng-ingame"
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --quit
+          timeout --kill-after=10s 240s xvfb-run -a -s '-screen 0 1280x720x24' godot --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --disable-vsync --script "$GITHUB_WORKSPACE/tools/game-production/character-studio/blackmyth_dasheng_boss_scale_r3.gd" >"$DASHENG_REVIEW_OUT/godot.log" 2>&1
+          test -s "$DASHENG_REVIEW_OUT/dasheng_pve_boss_static.png"
+          test -s "$DASHENG_REVIEW_OUT/godot_receipt.json"
+      - name: Controlled retarget geometry gate and bounded sprite bake
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-ingame"
+          "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P tools/game-production/character-studio/blackmyth_dasheng_motion_r3.py -- "$RUNNER_TEMP/dasheng-master/WK_Dasheng_R3_review.blend" "$RUNNER_TEMP/wk-r2-motion" "$O"
+      - name: Validate sprite alpha and phone aspect-fit preview
+        if: always()
+        run: |
+          /usr/bin/python3 tools/game-production/character-studio/blackmyth_dasheng_motion_review.py "$RUNNER_TEMP/dasheng-ingame"
+      - name: Capture event-driven Godot pilot only if bake is complete
+        run: |
+          set -euo pipefail
+          export DASHENG_REVIEW_OUT="$RUNNER_TEMP/dasheng-ingame"
+          if ! test -s "$DASHENG_REVIEW_OUT/motion_manifest.json"; then echo "Motion gate not met; no video"; exit 0; fi
+          timeout --kill-after=10s 300s xvfb-run -a -s '-screen 0 1280x720x24' godot --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --disable-vsync --script "$GITHUB_WORKSPACE/tools/game-production/character-studio/blackmyth_dasheng_motion_r3.gd" >"$DASHENG_REVIEW_OUT/motion_godot.log" 2>&1
+          test -s "$DASHENG_REVIEW_OUT/motion_godot_receipt.json"
+          ffmpeg -y -v error -framerate 60 -start_number 0 -i "$DASHENG_REVIEW_OUT/game_frames/%05d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "$DASHENG_REVIEW_OUT/Dasheng_R3_Godot_review.mp4"
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -of json "$DASHENG_REVIEW_OUT/Dasheng_R3_Godot_review.mp4"
+          rm -rf "$DASHENG_REVIEW_OUT/game_frames"
+      - name: Seal private research evidence
+        if: always()
+        run: |
+          python3 tools/game-production/character-studio/blackmyth_native_recovery_r2.py seal "$RUNNER_TEMP/dasheng-ingame" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/dasheng-ingame.cms"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dasheng-motion-r3-sealed-${{ github.sha }}
           path: ${{ runner.temp }}/dasheng-ingame.cms
           retention-days: 5
           if-no-files-found: error
