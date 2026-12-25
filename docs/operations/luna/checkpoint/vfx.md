@@ -226,4 +226,7 @@ Actual sword action samples with original restored texture, source hand socket a
 Owner C. Ten distinct independent VFX forms plus E01 Nhân/Tiên/Thần candidates; wind R2 density integration improvement, 1201 real 1280x720 60Hz frames. [Existing Studio receipt](../../../../tools/vfx/studio_v2/sword_production/E01_CREATIVE_LIBERATION_RECEIPT.md). Private archive verified. OFFLINE_CREATIVE_FORM_EXPLORATION_OWNER_REVIEW_PENDING. No gameplay/Save/native HOLD/master LOCK/main changes.
 
 ## E01 Final Art R1 — focused normal-attack review (2026-12-25 ICT)
-Three selected realm visuals refined, 301 actual 1280x720 60fps decoded frames, private source verified. [Receipt](../../../../tools/vfx/studio_v2/sword_production/E01_FINAL_ART_R1_RECEIPT.md). OFFLINE_E01_FINAL_ART_CANDIDATE_OWNER_REVIEW_PENDING. No native approval or gameplay/Save/LOCK/HOLD/main changes.
+Three selected realm visuals refined, 301 actual 1280x720 60fps decoded frames, private source verified. [Receipt](../../../../tools/vfx/studio_v2/sword_production/E01_FINAL_ART_R1_RECEIPT.md). OWNER_REJECTED / HISTORY_ONLY / NOT_PRODUCTION_ART. No native approval or gameplay/Save/LOCK/HOLD/main changes.
+
+## E01 Total JX Beauty Reset — 2026-12-25 ICT
+E01 Final Art R1 explicitly OWNER_REJECTED / HISTORY_ONLY / NOT_PRODUCTION_ART. Actual F19/F10 renderer and artwork inherited; three distinct palettes, forms and motions; 301 decoded 1280x720/60fps frames, seven separate coverage/emission samples. [New receipt](../../../../tools/vfx/studio_v2/sword_production/E01_JX_BEAUTY_RESET_RECEIPT.md). Private archive hash verified. OFFLINE_E01_JX_BEAUTY_RESET_OWNER_REVIEW_PENDING. No native or beauty approval, gameplay/Save/LOCK/HOLD/main changes.

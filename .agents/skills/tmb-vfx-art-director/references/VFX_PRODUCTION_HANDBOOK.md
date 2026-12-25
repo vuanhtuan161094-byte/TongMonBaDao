@@ -66,6 +66,9 @@ Spatial anchor (weapon/projectile/target/area/autonomous) and motion/presentatio
 
 For E01 next art scope, abandon compulsory sword/slash motif and do not multiply previously weak ribbons. Compare distinct motion archetypes and beautiful high-tier visual motifs at true game scale and on bright textured terrain; a small fast moving vortex is an explicitly suggested candidate, not mandatory final art. Judge silhouette, material behavior, timing and readability; aesthetic choice can be fantastical/nonphysical. Do not force all realms into one visual family or force new mechanics. Preserve .4I primary and .64I projection reference, nominal reach, existing LOCK/HOLD, Save, gameplay, and P0–P6. This clarification is a method update only, no new Studio, QA, render or native activation.
 
+### E01 Final Art R1 owner rejection — 2026-12-25 ICT
+Owner rejects Final Art R1 and requests distinct color/form/material/motion identities. Treat that candidate as HISTORY_ONLY / NOT_PRODUCTION_ART, retain private archive for comparison only, not as production artwork. The new source-first F19/F10-derived E01 JX Beauty Reset is an offline owner-review candidate, not a replacement LOCK. [Exact receipt](../../../../tools/vfx/studio_v2/sword_production/E01_JX_BEAUTY_RESET_RECEIPT.md). No implied changes to game elements, timing, range, hit count or other approved assets.
+
 ## Proven craft selection and execution recovery
 
 Owner 2026-12-23 ICT: complete the existing VFX Handbook after F19 visual rejection and repeated incorrect claims of unavailable GitHub. This is the controlling P0–P6 interpretation, not a new process, checklist, gate, tool, Studio or authorization to rerender accepted work. Existing exact skill cards, owner visual choices and all LOCK/HOLD remain binding.
