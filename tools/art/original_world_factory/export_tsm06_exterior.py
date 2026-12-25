@@ -39,7 +39,25 @@ probes=[(0,0,0),(180,-170,0),(-180,170,3),(0,-170,0),(180,170,0),(-180,-170,3)]
 old_pixels=[pixel(v) for v in probes]
 cam.data=cam.data.copy();cam.data.ortho_scale*=2.6
 sc.render.resolution_x=4096;sc.render.resolution_y=2304
+# Orthographic projection does not depend on camera distance. The original
+# 850-unit camera can clip a large plain on both ends. Fit the full derivative
+# terrain volume BEFORE art work; do not relax the final alpha coverage gate.
+E=1000
+corners=[Vector((x,y,z)) for x in (-E,E) for y in (-E,E) for z in (-5,100)]
 vl.update()
+def depths():
+    inv=cam.matrix_world.inverted()
+    return [-(inv@v).z for v in corners]
+before=depths()
+back=max(0.0,20.0-min(before))
+cam.location+=cam.matrix_world.to_quaternion()@Vector((0,0,back))
+vl.update()
+after=depths()
+cam.data.clip_start=0.1
+cam.data.clip_end=max(cam.data.clip_end,max(after)+100.0)
+assert min(after)>cam.data.clip_start and max(after)<cam.data.clip_end
+print('TSM06_CLIP_PREFLIGHT',json.dumps({'before':before,'after':after,'camera_back':back,'clip_end':cam.data.clip_end}),flush=True)
+
 origin=pixel((0,0,0))
 ratio=W*2.6/sc.render.resolution_x
 rect=[m['origin_px'][0]-origin[0]*ratio,m['origin_px'][1]-origin[1]*ratio,4096*ratio,2304*ratio]
@@ -85,7 +103,7 @@ def road_center(y):
 def mirror(v):return 1-np.abs(np.mod(v,2)-1)
 # Continuous source texture: no cloned building imagery or artificially
 # generated terrain color. Broad variation is a restrained material modulation.
-E=1000;N=4096
+N=4096
 xx=np.linspace(-E,E,N,dtype=np.float32)[None,:]
 atlas=np.empty((N,N,3),np.uint8)
 for start in range(0,N,128):
@@ -184,7 +202,9 @@ bpy.ops.render.render(write_still=True)
 with Image.open(p) as q:
     assert q.size==(4096,2304)
     alpha=np.asarray(q.getchannel('A'))
-    assert np.mean(alpha>250)>.995,'exterior camera uncovered'
+    coverage=float(np.mean(alpha>250))
+    print('TSM06_ALPHA_COVERAGE',coverage,flush=True)
+    assert coverage>.995,('exterior camera uncovered',coverage)
     q.convert('RGB').save(out/'tsm06_exterior_rgb.png')
 p.unlink();p=out/'tsm06_exterior_rgb.png'
 assert sha(src)==PIN
@@ -192,7 +212,7 @@ doc={'schema':'tmb.tsm06.exterior.v1','source_sha256':PIN,'native_manifest_sha25
      'status':'VISUAL_EXTERIOR_ONLY_NO_GAMEPLAY_EXPANSION','file':p.name,'sha256':sha(p),'rect':rect,
      'size':[4096,2304],'core_extent':[360,340],'source_texture':node.image.name,'source_texture_derivative_sha256':sha(tex),
      'source_tree_collections':sorted(protos),'trees':placed,'gate_approach':True,
-     'projection_max_error_px':projection_error,'full_map_rerender':False,'locked_compounds_rendered':0,'terrain_bounds':[-E,E,-E,E],
+     'projection_max_error_px':projection_error,'coverage':coverage,'camera_clip_end':cam.data.clip_end,'full_map_rerender':False,'locked_compounds_rendered':0,'terrain_bounds':[-E,E,-E,E],
      'references':{'jx3d':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','blender_skills':'04fbfe6f4e93a9c9df623144e4ba64e43645a58b'}}
 (out/'tsm06_exterior.json').write_text(json.dumps(doc,indent=2,ensure_ascii=False)+'\n')
 print('TSM06_EXTERIOR_EXPORTED',len(placed),p.name,sha(p),rect,flush=True)
