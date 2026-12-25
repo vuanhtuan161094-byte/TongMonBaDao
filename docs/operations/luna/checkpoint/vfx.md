@@ -233,3 +233,6 @@ E01 Final Art R1 explicitly OWNER_REJECTED / HISTORY_ONLY / NOT_PRODUCTION_ART. 
 
 ## E01 JX Artwork Production R1 — 2026-12-25 ICT
 Owner C. 363 JX SPR frames decoded, six original derivative RGBA modules, 182 sprite samples, 9 atlases, 301 real 1280x720/60fps video frames. [Exact receipt](../../../../tools/vfx/studio_v2/sword_production/E01_JX_ARTWORK_R1_RECEIPT.md). Private source verified. OFFLINE_E01_JX_ARTWORK_R1_OWNER_REVIEW_PENDING; no gameplay/native/LOCK/HOLD/Save/main change.
+
+## Bát Quái visual review (2026-12-25 ICT)
+Owner requires full actor-target choreography, charge, release, impact, depth and aftermath. Added isolated opt-in existing Lab scene/source for exact locally supplied SPR; native untested. Actual browser derivative reference 144 frames 1280x720/60fps. [Receipt](../../../../tools/vfx/studio_v2/sword_production/BAT_QUAI_REFERENCE_RECEIPT.md). No canonical skill registration, gameplay, Save, master LOCK or main change.
