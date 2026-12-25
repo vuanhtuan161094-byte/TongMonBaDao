@@ -7,6 +7,9 @@ render_mode unshaded, blend_mix;
 uniform sampler2D fields : filter_linear, repeat_disable;
 uniform sampler2D optical_noise : filter_linear, repeat_enable;
 uniform sampler2D road_mask : filter_linear, repeat_disable;
+uniform sampler2D snow_mask : filter_linear, repeat_disable;
+uniform float lightning=0.0;
+uniform float lightning_side=0.5;
 uniform vec2 atlas_origin=vec2(0.0);
 uniform vec2 atlas_span=vec2(1.0);
 uniform vec2 field_texel=vec2(0.00065104,0.00115741);
@@ -71,7 +74,16 @@ void fragment(){
     float glint=pow(max(0.0,0.5+0.5*sin(dot(p,vec2(142.0,254.0))-t*0.9)),10.0);
     vec3 celestial=mix(vec3(0.38,0.59,0.96),mix(vec3(0.86,0.91,1.0),vec3(1.0,0.64,0.27),warmth),daylight);
     lit+=celestial*wet*pool*(0.055+glint*0.08)*beam;
-    lit=mix(lit,vec3(0.58,0.67,0.74)*(ambient+key),snow_cover*road*(0.12+pool*0.52));
+    // Stationary catchment: no moving noise on settled powder.
+    vec3 catchment=texture(snow_mask,p).rgb;
+    vec3 grain=texture(optical_noise,p*vec2(34.0,24.0)).rgb;
+    float depth=snow_cover+grain.r*0.25-0.11-road*0.25;
+    float catch_amount=max(catchment.r*0.96,max(catchment.g,catchment.b*0.85));
+    float powder=smoothstep(0.08,0.73,depth)*catch_amount;
+    vec3 winter=vec3(0.82,0.89,0.96)*(0.80+grain.b*0.16+dot(linear_src,vec3(0.21,0.72,0.07))*0.13);
+    lit=mix(lit,winter*(ambient+key),powder);
+    float flash_local=lightning*exp(-pow((p.x-lightning_side)*1.55,2.0));
+    lit+=linear_src*vec3(0.36,0.48,0.65)*flash_local;
     float lamp=f.b*smoothstep(0.15,0.85,night);
     lit+=vec3(1.0,0.40,0.085)*lamp*(0.07+0.37*dot(linear_src,vec3(0.30,0.59,0.11)));
     // A low bank and a finer moving wisp layer. Extinction falls off with
