@@ -6,6 +6,7 @@ const FX = preload("res://src/presentation/uiux/imperial_ui02_fx.gd")
 const QUALITY = preload("res://src/presentation/uiux/sect_quality_visual_v1.gd")
 const LIVING_SKY = preload("res://src/presentation/uiux/shaders/imperial_living_sky_v1.gdshader")
 const LIVING_WATER = preload("res://src/presentation/uiux/shaders/imperial_living_water_v1.gdshader")
+const LIVING_ROAD = preload("res://src/presentation/uiux/shaders/imperial_living_road_v2.gdshader")
 const WATER_PATH := "res://art/uiux/imperial_ui02/vfx/water_reflection.png"
 const PETAL_POOL := 4
 # At 12% core overview CI348 repeatedly paid the native terrain redraw
@@ -26,6 +27,137 @@ var _weather_preview := -1.0
 var _weather_surface: ColorRect
 var _weather_material: ShaderMaterial
 var _weather_last: Dictionary = {}
+var _weather_anim := 0.0
+var _weather_preset := 0
+var _weather_panel: PanelContainer
+var _weather_select: OptionButton
+var _weather_label: Label
+var _road_patches: Array[Dictionary] = []
+var _wetness := 0.0
+var _snow_cover := 0.0
+const WEATHER_NAMES := ["Tự động","Bình minh","Trưa nắng","Hoàng hôn","Đêm trăng","Sương sớm","Mưa","Giông","Tuyết"]
+const WEATHER_KEYS := ["daylight","warmth","overcast","mist","rain","snow","wind","sun_side","storm"]
+
+func set_living_weather_preset(index: int) -> void:
+    _weather_preset = clampi(index,0,WEATHER_NAMES.size()-1)
+    _weather_preview = -1.0
+    if is_instance_valid(_weather_select):
+        _weather_select.select(_weather_preset)
+
+func show_weather_review(enabled: bool = true) -> void:
+    if is_instance_valid(_weather_panel):
+        _weather_panel.visible = enabled
+
+func _unhandled_key_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F7:
+        if is_instance_valid(_weather_panel) and _weather_panel.is_inside_tree() and get_parent().is_visible_in_tree():
+            show_weather_review(not _weather_panel.visible)
+            get_viewport().set_input_as_handled()
+
+func _preset_weather(index: int) -> Dictionary:
+    # Independent solar and precipitation states: no accidental rain at
+    # dawn/sunset because unrelated clocks happen to have the same phase.
+    var r := {"daylight":1.0,"warmth":0.08,"overcast":0.0,"mist":0.0,"rain":0.0,
+        "snow":0.0,"wind":0.12,"sun_side":0.5,"storm":0.0,"label":WEATHER_NAMES[index]}
+    match index:
+        1:
+            r.merge({"daylight":0.60,"warmth":0.92,"sun_side":0.05,"mist":0.18},true)
+        3:
+            r.merge({"daylight":0.68,"warmth":1.0,"sun_side":0.95},true)
+        4:
+            r.merge({"daylight":0.08,"warmth":0.0,"sun_side":0.75},true)
+        5:
+            r.merge({"daylight":0.72,"warmth":0.22,"mist":0.88,"overcast":0.22},true)
+        6:
+            r.merge({"daylight":0.78,"warmth":0.0,"rain":0.76,"overcast":0.78,"wind":0.42,"mist":0.20},true)
+        7:
+            r.merge({"daylight":0.60,"warmth":0.0,"rain":1.0,"overcast":1.0,"wind":0.92,"mist":0.35,"storm":1.0},true)
+        8:
+            r.merge({"daylight":0.88,"warmth":0.0,"snow":0.86,"overcast":0.55,"wind":0.25,"mist":0.24},true)
+    return r
+
+func _configure_review(host: Control) -> void:
+    _weather_panel = PanelContainer.new()
+    _weather_panel.name = "LivingWorldReview"
+    _weather_panel.position = Vector2(16,92)
+    _weather_panel.z_index = 6
+    host.add_child(_weather_panel)
+    var box := VBoxContainer.new()
+    _weather_panel.add_child(box)
+    _weather_label = Label.new()
+    _weather_label.text = "Môi trường · F7"
+    box.add_child(_weather_label)
+    _weather_select = OptionButton.new()
+    _weather_select.name = "LivingWeatherSelect"
+    _weather_select.custom_minimum_size = Vector2(168,34)
+    for label: String in WEATHER_NAMES:
+        _weather_select.add_item(label)
+    _weather_select.item_selected.connect(set_living_weather_preset)
+    box.add_child(_weather_select)
+    _weather_panel.hide()
+
+func _register_road_patches(space: SPACE) -> void:
+    # Small inset patches only, sampled against source surface and flatness.
+    # Skip any projected feature/bridge occluder rectangle; never alter base art.
+    for row: Dictionary in space.roads:
+        var raw: Array = row.get("rect",[])
+        if raw.size()!=4:
+            continue
+        var rect := Rect2(float(raw[0]),float(raw[1]),float(raw[2]),float(raw[3])).grow(-0.6)
+        if rect.size.x<1.2 or rect.size.y<1.2:
+            continue
+        var nx := maxi(1,ceili(rect.size.x/7.0))
+        var ny := maxi(1,ceili(rect.size.y/7.0))
+        for iy in range(ny):
+            for ix in range(nx):
+                if _road_patches.size()>=48:
+                    return
+                var step := rect.size/Vector2(nx,ny)
+                var patch := Rect2(rect.position+Vector2(ix,iy)*step,step).grow(-0.12)
+                if patch.size.x<=0.0 or patch.size.y<=0.0:
+                    continue
+                var points := PackedVector2Array()
+                var safe := space.source_surface(patch.get_center())=="road"
+                var z0 := space.height_at(patch.get_center())
+                for xy: Vector2 in [patch.position,Vector2(patch.end.x,patch.position.y),patch.end,Vector2(patch.position.x,patch.end.y)]:
+                    var z := space.height_at(xy)
+                    if not is_finite(z) or absf(z-z0)>0.30 or space.source_surface(xy)!="road":
+                        safe = false
+                        break
+                    points.append(space.project_native(xy,z+0.025))
+                if not safe or points.size()!=4:
+                    continue
+                var bounds := Rect2(points[0],Vector2.ZERO)
+                for point: Vector2 in points:
+                    bounds = bounds.expand(point)
+                for feature: Dictionary in space.native_feature_rows.values():
+                    var occupied: Rect2 = feature.get("rect",Rect2())
+                    if occupied.intersects(bounds):
+                        safe=false
+                        break
+                if not safe:
+                    continue
+                var node := Polygon2D.new()
+                node.name = "LivingRoadSurface"
+                node.polygon = points
+                # Polygon2D UV requires a texture; one shared white pixel.
+                var img := Image.create(2,2,false,Image.FORMAT_RGBA8)
+                img.fill(Color.WHITE)
+                node.texture = ImageTexture.create_from_image(img)
+                node.uv = PackedVector2Array([Vector2.ZERO,Vector2(2,0),Vector2(2,2),Vector2(0,2)])
+                var mat := ShaderMaterial.new()
+                mat.shader = LIVING_ROAD
+                node.material = mat
+                add_child(node,true)
+                move_child(node,0)
+                node.hide()
+                _road_patches.append({"node":node,"material":mat,"rect":bounds})
+
+func living_world_receipt() -> Dictionary:
+    return {"weather":living_weather_snapshot(),"preset":_weather_preset,
+        "water_polygons":_water.size(),"road_patches":_road_patches.size(),
+        "wetness":_wetness,"snow_cover":_snow_cover,"reduced_motion":QUALITY.reduced_motion}
+
 
 static func living_weather_at(seconds: float) -> Dictionary:
     var elapsed := maxf(0.0,seconds)
@@ -44,7 +176,7 @@ static func living_weather_at(seconds: float) -> Dictionary:
     var label := "Giông" if storm>0.45 else ("Mưa" if rain>0.3 else ("Sương" if fog>0.3 else "Trời quang"))
     var period := "Đêm" if daylight<0.22 else ("Bình minh" if day<0.32 else ("Hoàng hôn" if day>0.67 else "Ban ngày"))
     return {"daylight":daylight,"warmth":warmth,"overcast":overcast,"mist":fog+rain*0.15,
-        "rain":rain,"snow":snow,"wind":wind,"sun_side":clampf((day-0.18)/0.64,0.0,1.0),
+        "rain":rain,"snow":snow,"wind":wind,"storm":storm,"sun_side":clampf((day-0.18)/0.64,0.0,1.0),
         "label":label+" · "+period}
 
 func set_living_weather_preview(seconds: float = -1.0) -> void:
@@ -69,10 +201,13 @@ func _configure_weather_surface() -> void:
     host.add_child(_weather_surface)
     _weather_surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     _weather_surface.hide()
+    _configure_review(host)
 
 func _exit_tree() -> void:
     if is_instance_valid(_weather_surface) and not _weather_surface.is_queued_for_deletion():
         _weather_surface.queue_free()
+    if is_instance_valid(_weather_panel) and not _weather_panel.is_queued_for_deletion():
+        _weather_panel.queue_free()
 
 func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector2) -> void:
     if not is_instance_valid(_weather_surface):
@@ -83,7 +218,7 @@ func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector
     if not QUALITY.reduced_motion and _weather_preview < 0.0:
         _weather_clock = fposmod(_weather_clock+maxf(0.0,delta),8400.0)
     var seconds := _weather_preview if _weather_preview>=0.0 else _weather_clock
-    var snapshot := living_weather_at(seconds)
+    var snapshot := _preset_weather(_weather_preset) if _weather_preset>0 else living_weather_at(seconds)
     # Explicit snow proof preset, not automatic seasonal simulation.
     if _weather_preview>=8400.0:
         snapshot["snow"]=0.85
@@ -91,17 +226,25 @@ func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector
         snapshot["overcast"]=0.68
         snapshot["mist"]=0.28
         snapshot["label"]="Tuyết · Xem thử"
+    _weather_anim = fposmod(_weather_anim+maxf(0.0,delta),3600.0) if not QUALITY.reduced_motion else _weather_anim
+    if not _weather_last.is_empty():
+        for key: String in WEATHER_KEYS:
+            snapshot[key] = lerpf(float(_weather_last.get(key,snapshot[key])),float(snapshot[key]),minf(1.0,delta*2.8))
     _weather_last = snapshot
-    for key: String in ["daylight","warmth","overcast","mist","rain","snow","wind","sun_side"]:
+    _wetness = move_toward(_wetness,float(snapshot["rain"]),delta*(0.45 if float(snapshot["rain"])>_wetness else 0.09))
+    _snow_cover = move_toward(_snow_cover,float(snapshot["snow"]),delta*0.24)
+    if is_instance_valid(_weather_label) and _weather_panel.visible:
+        _weather_label.text = str(snapshot["label"])
+    for key: String in WEATHER_KEYS:
         _weather_material.set_shader_parameter(key,float(snapshot[key]))
-    _weather_material.set_shader_parameter("phase",seconds)
+    _weather_material.set_shader_parameter("phase",_weather_anim)
     _weather_material.set_shader_parameter("motion",0.0 if QUALITY.reduced_motion else 1.0)
     _weather_material.set_shader_parameter("viewport_extent",viewport_extent)
     for row in _water:
         var mat: ShaderMaterial = row["material"]
         for key: String in ["daylight","warmth","rain","wind","sun_side"]:
             mat.set_shader_parameter(key,float(snapshot[key]))
-        mat.set_shader_parameter("phase",seconds)
+        mat.set_shader_parameter("phase",_weather_anim)
         mat.set_shader_parameter("motion",0.0 if QUALITY.reduced_motion else 1.0)
 
 
@@ -147,6 +290,7 @@ func configure(space: SPACE) -> void:
         _ridges.append({"node":_node_fx("clouds",0.40),"mode":"clouds",
             "rect":Rect2(center-Vector2(180,165),Vector2(360,130))})
     _register_water(space)
+    _register_road_patches(space)
     _configure_weather_surface()
 
 func _level(row: Dictionary, y: float) -> float:
@@ -250,6 +394,9 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
         for row in _water:
             var node: Polygon2D = row["node"]
             node.hide()
+        for row in _road_patches:
+            var node: Polygon2D = row["node"]
+            node.hide()
         hide()
         return dirty
     show()
@@ -263,16 +410,33 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
             var rect: Rect2 = anchor["rect"]
             if not view.intersects(rect):
                 continue
+            if float(_weather_last.get("snow",0.0))>0.5:
+                break
             dirty = _set_fx(_petals[visible_count],"petals",rect,true) or dirty
+            _petals[visible_count].modulate.a = 0.75*(1.0-float(_weather_last.get("rain",0.0))*0.65)
             visible_count += 1
             if visible_count == _petals.size():
                 break
     for i in range(visible_count,_petals.size()):
         dirty = _set_fx(_petals[i],"petals",Rect2(),false) or dirty
     var any := visible_count > 0
+    for row in _road_patches:
+        var node: Polygon2D = row["node"]
+        var rect: Rect2 = row["rect"]
+        var mat: ShaderMaterial = row["material"]
+        var visible_now := view.intersects(rect) and maxf(_wetness,_snow_cover)>0.015
+        dirty = dirty or node.visible!=visible_now
+        node.visible=visible_now
+        if visible_now:
+            mat.set_shader_parameter("wetness",_wetness)
+            mat.set_shader_parameter("snow_cover",_snow_cover)
+            mat.set_shader_parameter("daylight",float(_weather_last.get("daylight",1.0)))
+            mat.set_shader_parameter("phase",_weather_anim)
+            mat.set_shader_parameter("motion",0.0 if QUALITY.reduced_motion else 1.0)
+        any = any or visible_now
     for row in _ridges:
         var rect: Rect2 = row["rect"]
-        var visible_now := zoom >= 0.10 and view.intersects(rect)
+        var visible_now := zoom >= 0.10 and view.intersects(rect) and float(_weather_last.get("snow",0.0))<0.5
         dirty = _set_fx(row["node"],str(row["mode"]),rect,visible_now) or dirty
         any = any or visible_now
     for row in _water:
