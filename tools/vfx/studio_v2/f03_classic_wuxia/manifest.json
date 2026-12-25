@@ -1,0 +1,25 @@
+{
+  "status": "OFFLINE_CLASSIC_WUXIA_REVIEW_PENDING",
+  "head": "5f1d18e40fa011f8935938ba4ba3e49a0a274e63",
+  "frames": 48,
+  "actor_samples": 29,
+  "fps": 60,
+  "resolution": [
+    1280,
+    720
+  ],
+  "sha256": {
+    "classic.cpp": "ef166802a7e2a0b09869a5dc278cdc7d8d08c114a72a402d49ce2305aaf89498",
+    "anchors.hpp": "ead17ec99e0347d966da07e482fd3c8019fca842e28b6fb3d0765d4c64c93762",
+    "prepare_actor.py": "4fadbd8c900ccbbbab1c49b3c692813eadc6810889a29f2b4a303ecbaabe4773",
+    "render_actor_textured.py": "28a1523671064a5410ea36bd6cd8cf0667b7121ed40889048c083956638a58fa",
+    "render_finish.cpp": "f52373df7354fca806766c659b50edc2144c6e0b8aa8c3edd3b0e906477772db",
+    "core.hpp": "56df9fce5f93225d6f0412673b789e9957e726e32f745edaa1681c60e618313a",
+    "craft_layered.hpp": "10a754925e2cf8879aa3eff845526fb6161eb9af6c152ec1a9f39fe9ea6ea5f4",
+    "README.md": "7aa20d0f5f9cb4cef6a6ba00bb55b24fb28b95a533ce28e09f2d17b21a83946b",
+    "anchors_textured.json": "1318ccda6989bfb9857e6e2217a6fdbcddcaca35bbf089a3d51e1f7f5c29d12a",
+    "F03_Classic_Wuxia_Review.mp4": "46b0416df68787c695e0f5771256d74fa4b41433aea97c6789e74bb466a61b99",
+    "F03_Classic_Wuxia_Motion.jpg": "c544fc6bfe79ea499d86c04968316ae82294d12b2e3881b07400f7fda219fde4",
+    "F03_Classic_Wuxia_Peak.png": "a01c563c8af020bda9b9c8e767b0487536be89e173127bc35a42988ecad9508f"
+  }
+}
