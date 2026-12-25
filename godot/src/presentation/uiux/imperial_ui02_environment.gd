@@ -35,6 +35,132 @@ var _weather_label: Label
 var _road_patches: Array[Dictionary] = []
 var _wetness := 0.0
 var _snow_cover := 0.0
+var _night_lights: Array[Sprite2D] = []
+var _night_fireflies: Array[Sprite2D] = []
+var _ambient_audio: Array[AudioStreamPlayer] = []
+var _audio_enabled := false
+var _glow_texture: Texture2D
+
+func _configure_night_life() -> void:
+    var gradient := Gradient.new()
+    gradient.set_color(0,Color(1,1,1,0.94))
+    gradient.set_color(1,Color(1,1,1,0))
+    gradient.add_point(0.26,Color(1,1,1,0.42))
+    var texture := GradientTexture2D.new()
+    texture.gradient = gradient
+    texture.width = 64
+    texture.height = 64
+    texture.fill = GradientTexture2D.FILL_RADIAL
+    texture.fill_from = Vector2(0.5,0.5)
+    texture.fill_to = Vector2(1.0,0.5)
+    _glow_texture=texture
+    for i in range(16):
+        var light := Sprite2D.new()
+        light.texture=_glow_texture
+        var mat := CanvasItemMaterial.new()
+        mat.blend_mode=CanvasItemMaterial.BLEND_MODE_ADD
+        light.material=mat
+        add_child(light,true)
+        light.hide()
+        _night_lights.append(light)
+    for i in range(12):
+        var mote := Sprite2D.new()
+        mote.texture=_glow_texture
+        add_child(mote,true)
+        mote.hide()
+        _night_fireflies.append(mote)
+
+func _sync_night_life(view: Rect2, zoom: float) -> void:
+    var night := 1.0-float(_weather_last.get("daylight",1.0))
+    var visible_lamps := 0
+    if night>0.15:
+        for anchor: Dictionary in _space.imperial_fx_lanterns:
+            var at: Vector2=anchor["center"]
+            if not view.has_point(at):
+                continue
+            if visible_lamps>=_night_lights.size():
+                break
+            var node := _night_lights[visible_lamps]
+            node.position=at
+            node.scale=Vector2.ONE*0.85
+            node.modulate=Color(1.0,0.55,0.17,night*0.72)
+            node.show()
+            visible_lamps+=1
+    for i in range(visible_lamps,_night_lights.size()):
+        _night_lights[i].hide()
+    var count := 0
+    if night>0.45 and float(_weather_last.get("rain",0.0))<0.3 and float(_weather_last.get("snow",0.0))<0.3 and not QUALITY.reduced_motion:
+        for anchor: Dictionary in _space.imperial_fx_blossoms:
+            var bounds: Rect2=anchor["rect"]
+            if not view.intersects(bounds):
+                continue
+            for j in range(3):
+                if count>=_night_fireflies.size():
+                    break
+                var mote := _night_fireflies[count]
+                var phase := _weather_anim*0.7+float(count)*2.39996
+                mote.position=bounds.get_center()+Vector2(cos(phase)*bounds.size.x*0.26,sin(phase*0.77)*bounds.size.y*0.22)
+                mote.scale=Vector2.ONE*clampf(0.10/maxf(zoom,0.18),0.16,0.45)
+                mote.modulate=Color(0.86,1.0,0.38,night*(0.30+0.48*pow(0.5+0.5*sin(phase*2.1),2.0)))
+                mote.show()
+                count+=1
+            if count>=_night_fireflies.size():
+                break
+    for i in range(count,_night_fireflies.size()):
+        _night_fireflies[i].hide()
+
+# Optional original synthetic ambience, not field-recorded sound. Generate
+# three short bounded seamless-ish loops only on user opt-in. A Web browser
+# can require the same click to unlock playback.
+func _ambient_loop(kind: int) -> AudioStreamWAV:
+    var rate := 12000
+    var frames := rate*4
+    var samples := PackedByteArray()
+    samples.resize(frames*2)
+    var rng := RandomNumberGenerator.new()
+    rng.seed=27491+kind*129
+    var slow := 0.0
+    var medium := 0.0
+    for i in range(frames):
+        var white := rng.randf_range(-1.0,1.0)
+        slow=lerpf(slow,white,0.009 if kind==0 else 0.024)
+        medium=lerpf(medium,white,0.18)
+        var t := float(i)/float(frames)
+        var env := smoothstep(0.0,0.04,t)*(1.0-smoothstep(0.96,1.0,t))
+        var value := slow*1.8 if kind==0 else (medium*0.38+white*0.14 if kind==1 else medium*(0.26+0.15*sin(t*TAU*3.0))+slow*0.8)
+        samples.encode_s16(i*2,roundi(clampf(value*env,-0.75,0.75)*32767.0))
+    var stream := AudioStreamWAV.new()
+    stream.format=AudioStreamWAV.FORMAT_16_BITS
+    stream.mix_rate=rate
+    stream.stereo=false
+    stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+    stream.loop_begin=0
+    stream.loop_end=frames
+    stream.data=samples
+    return stream
+
+func _set_ambient_audio(enabled: bool) -> void:
+    _audio_enabled=enabled
+    if enabled and _ambient_audio.is_empty():
+        for i in range(3):
+            var player := AudioStreamPlayer.new()
+            player.stream=_ambient_loop(i)
+            player.volume_db=-70.0
+            add_child(player)
+            _ambient_audio.append(player)
+    for player in _ambient_audio:
+        if enabled and not player.playing:
+            player.play()
+        elif not enabled:
+            player.stop()
+
+func _mix_ambient(permitted: bool, water_visible: bool = false) -> void:
+    if not _audio_enabled:
+        return
+    var gains := [float(_weather_last.get("wind",0.0))*0.10,float(_weather_last.get("rain",0.0))*0.15,0.085 if water_visible else 0.0]
+    for i in range(_ambient_audio.size()):
+        _ambient_audio[i].volume_db=linear_to_db(maxf(0.0001,float(gains[i]) if permitted else 0.0001))
+
 const WEATHER_NAMES := ["Tự động","Bình minh","Trưa nắng","Hoàng hôn","Đêm trăng","Sương sớm","Mưa","Giông","Tuyết"]
 const WEATHER_KEYS := ["daylight","warmth","overcast","mist","rain","snow","wind","sun_side","storm"]
 
@@ -50,7 +176,7 @@ func show_weather_review(enabled: bool = true) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F7:
-        if is_instance_valid(_weather_panel) and _weather_panel.is_inside_tree() and get_parent().is_visible_in_tree():
+        if is_instance_valid(_weather_panel) and _weather_panel.is_inside_tree() and (get_parent() as Control).is_visible_in_tree():
             show_weather_review(not _weather_panel.visible)
             get_viewport().set_input_as_handled()
 
@@ -94,6 +220,14 @@ func _configure_review(host: Control) -> void:
         _weather_select.add_item(label)
     _weather_select.item_selected.connect(set_living_weather_preset)
     box.add_child(_weather_select)
+    var audio := CheckButton.new()
+    audio.text="Âm thanh thử"
+    audio.toggled.connect(_set_ambient_audio)
+    box.add_child(audio)
+    var quality := Button.new()
+    quality.text="Hiệu ứng: "+QUALITY.mode_label()
+    quality.pressed.connect(func(): QUALITY.cycle_mode(); quality.text="Hiệu ứng: "+QUALITY.mode_label())
+    box.add_child(quality)
     _weather_panel.hide()
 
 func _register_road_patches(space: SPACE) -> void:
@@ -120,8 +254,8 @@ func _register_road_patches(space: SPACE) -> void:
                 if patch.size.x<=0.0 or patch.size.y<=0.0:
                     continue
                 var points := PackedVector2Array()
-                var safe := space.source_surface(patch.get_center())=="road"
                 var z0 := space.height_at(patch.get_center())
+                var safe := is_finite(z0) and space.source_surface(patch.get_center())=="road"
                 for xy: Vector2 in [patch.position,Vector2(patch.end.x,patch.position.y),patch.end,Vector2(patch.position.x,patch.end.y)]:
                     var z := space.height_at(xy)
                     if not is_finite(z) or absf(z-z0)>0.30 or space.source_surface(xy)!="road":
@@ -157,6 +291,7 @@ func _register_road_patches(space: SPACE) -> void:
 func living_world_receipt() -> Dictionary:
     return {"weather":living_weather_snapshot(),"preset":_weather_preset,
         "water_polygons":_water.size(),"road_patches":_road_patches.size(),
+        "source_lantern_anchors":_space.imperial_fx_lanterns.size(),"audio_opt_in":_audio_enabled,
         "wetness":_wetness,"snow_cover":_snow_cover,"reduced_motion":QUALITY.reduced_motion}
 
 
@@ -215,6 +350,7 @@ func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector
         return
     _weather_surface.visible = permitted
     if not permitted:
+        _mix_ambient(false)
         return
     if not QUALITY.reduced_motion and _weather_preview < 0.0:
         _weather_clock = fposmod(_weather_clock+maxf(0.0,delta),8400.0)
@@ -292,6 +428,7 @@ func configure(space: SPACE) -> void:
             "rect":Rect2(center-Vector2(180,165),Vector2(360,130))})
     _register_water(space)
     _register_road_patches(space)
+    _configure_night_life()
     _configure_weather_surface()
 
 func _level(row: Dictionary, y: float) -> float:
@@ -416,6 +553,11 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
         for row in _road_patches:
             var node: Polygon2D = row["node"]
             node.hide()
+        for node in _night_lights:
+            node.hide()
+        for node in _night_fireflies:
+            node.hide()
+        _mix_ambient(false)
         hide()
         return dirty
     show()
@@ -423,6 +565,8 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
     var zoom := maxf(0.025,camera.zoom.x)
     var half := viewport_extent*0.5/zoom
     var view := Rect2(camera.position-half,half*2.0)
+    _sync_night_life(view,zoom)
+    var water_visible := false
     var visible_count := 0
     if zoom >= 0.14:
         for anchor: Dictionary in _space.imperial_fx_blossoms:
@@ -465,6 +609,8 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
         dirty = dirty or node.visible != visible_now
         node.visible = visible_now
         any = any or visible_now
+        water_visible = water_visible or visible_now
+    _mix_ambient(true,water_visible)
     # Camera movement has its own viewport invalidation. Static reduced-mode
     # overlays need a redraw only when their actual visibility/anchor changes.
     return dirty or (any and not QUALITY.reduced_motion)
