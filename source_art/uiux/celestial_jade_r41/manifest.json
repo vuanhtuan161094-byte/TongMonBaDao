@@ -1,0 +1,41 @@
+{
+  "id": "ui.skin.celestial_jade.cj04_r41",
+  "status": "SOURCE_CANDIDATE_OWNER_REVIEW_PENDING",
+  "parent_review_commit": "434e6a24432e561c9ff4babd6e0822678122441a",
+  "intake_head": "63b13e001102aea5ff8fe9ad58bef1be9efdb5ad",
+  "scope": "Golden Pilot Luyện Đan",
+  "master": {
+    "drive_id": "1Uye2FkIMiekgS-B28R4czc93CysgE7Fy",
+    "bytes": 6194375,
+    "sha256": "9489afcf277b2554cb9e484a95cf6405206b1208e1270467726a2774e5ad71b8",
+    "files": 42,
+    "editable_layers": 13
+  },
+  "parent_r4": {
+    "drive_id": "17W1pVASIrmlyTQGy2_vFq4Dtbz4pgMFS",
+    "sha256": "a05d61973cb69a50a93a6adad817adb7027bbcf08bc67e8fdeb6741f0590a0e2"
+  },
+  "preview": {
+    "drive_id": "1D75_NCRaRAC2znlJtwDaJqUBvvtdz9rT",
+    "sha256": "0d371862403ae43d7487a325b4385f64120e453c4b94d3dd879a66b09fa1e903",
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "font_board": {
+    "drive_id": "1ff-HIbdzHWB0X2XFz1P4oiL51gN6VzjY",
+    "sha256": "e0fb173703b70906f2259e7df737f46f29ec35ac43b2256697d5b5dbd0c33218"
+  },
+  "type_roles": [
+    "Noto Serif SemiBold Italic",
+    "Noto Serif SemiBold",
+    "Noto Sans Regular",
+    "Noto Sans SemiBold"
+  ],
+  "font_audit": "Local font cmap: no missing checked precomposed Vietnamese characters; actual rendered title crop reviewed, NFC. No font binaries bundled; exact repo runtime font audit outstanding.",
+  "art": "New editable continuous curved crest and gold ribbon SVG; painted jade grain; manually masked lower-right cloud ornament from owner reference; unchanged existing Song48 raster art. Fixed-size composition, adaptive Godot implementation not complete.",
+  "runtime": "not_integrated",
+  "owner_approval": "OPEN",
+  "archive_gate": "unchanged"
+}
