@@ -195,3 +195,6 @@ Parent `6cc29794` preserved; exact original topology/shape keys retained. Actual
 
 ## F03 Void Slash — 3D master candidate
 Parent 982b8e04 preserved; Blender spatial mesh/volume and 60 real 3D draft renders, 3 native 1280x720 angle stills. OFFLINE_3D_OWNER_REVIEW_PENDING. [Source receipt](../../../../tools/vfx/studio_v2/f03_void_slash_3d/README.md). Private verified source archive 1LcKV9WjgW-8O4t1xDEQb-Nzsy6mOJKJe. Animation source 640x360, review upscaled to 720p/60fps. No native refraction/impact/gameplay/Save/HOLD/main change.
+
+## F03 Void Slash Premium 3D Finish R2 — 2026-12-25 ICT
+OFFLINE_3D_R2_OWNER_REVIEW_PENDING. Actual Cycles 3D refraction, volume, corrected axial contact, spatial decay. 60 rendered 512x288 source samples encoded at 1280x720/60fps; full-size peak. [Source receipt](../../../../tools/vfx/studio_v2/f03_void_slash_3d_premium_r2/README.md). Exact private archive verified; parent and existing LOCKs unchanged. No native/gameplay/Save/HOLD/main changes.
