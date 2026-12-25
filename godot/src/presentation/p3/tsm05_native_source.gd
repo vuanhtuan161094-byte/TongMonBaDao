@@ -7,6 +7,13 @@ const ATMOSPHERE = preload("res://src/presentation/uiux/shaders/tsm05_atmosphere
 const EXTERIOR = preload("res://src/presentation/uiux/shaders/tsm06_exterior.gdshader")
 const SOURCE_ROOT := "res://art/map01/tsm05_native"
 const SOURCE_SHA := "4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334"
+const RIVER_SHA := "172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb"
+var _active_source_sha := SOURCE_SHA
+var _river_review := false
+var _review_pick: Dictionary={}
+var _review_center := Vector2.ZERO
+var _review_zoom := 0.085
+var _review_drag := false
 var space = SPACE.new()
 var manifest: Dictionary = {}
 var _source_root := SOURCE_ROOT
@@ -64,13 +71,15 @@ func _entry(row: Dictionary) -> Dictionary:
     r["world_rect"]=Rect2((rect.position-_origin)*_factor,rect.size*_factor)
     return r
 
-func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
+func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: bool=false) -> bool:
     source_ready=false
     source_error="configuring"
     _ground.clear()
     _features.clear()
     _cache.clear()
     _source_root=source_root
+    _river_review=river_review
+    _active_source_sha=RIVER_SHA if river_review else SOURCE_SHA
     var path := source_root.path_join("manifest.json")
     if not FileAccess.file_exists(path):
         return _reject_source("manifest_missing: "+path)
@@ -78,8 +87,10 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
     if not parsed is Dictionary:
         return _reject_source("manifest_json_invalid")
     manifest=parsed
-    if manifest.get("schema")!="tmb.map01.tsm05.native_candidate.v1" or manifest.get("source_sha256")!=SOURCE_SHA or manifest.get("activation")!="HOLD_CANONICAL_SPATIAL_BINDING" or manifest.get("status")!="EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE":
+    if manifest.get("schema")!="tmb.map01.tsm05.native_candidate.v1" or manifest.get("source_sha256")!=_active_source_sha or manifest.get("activation")!="HOLD_CANONICAL_SPATIAL_BINDING" or manifest.get("status")!="EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE":
         return _reject_source("manifest_schema_or_source_identity")
+    if _river_review and manifest.get("review_scope")!="G1_RIVER_PRESENTATION_ONLY":
+        return _reject_source("river_scope_missing")
     var compounds: Array=manifest.get("compounds",[])
     var ground: Array=manifest.get("ground",[])
     var source_extent: Array=manifest.get("extent",[])
@@ -154,7 +165,7 @@ func _load_exterior_routes() -> void:
     if not parsed is Dictionary:
         return
     var doc: Dictionary=parsed
-    if doc.get("schema")!="tmb.tsm05.public_approach_candidate.v1" or doc.get("source_sha256")!=SOURCE_SHA:
+    if doc.get("schema")!="tmb.tsm05.public_approach_candidate.v1" or doc.get("source_sha256")!=_active_source_sha:
         return
     var routes: Dictionary=doc.get("routes",{})
     if routes.size()!=13:
@@ -206,7 +217,7 @@ func _load_measured_fixtures() -> bool:
     if not parsed is Dictionary:
         return false
     var doc: Dictionary=parsed
-    if doc.get("schema")!="tmb.tsm05.measured_fixture_index.v1" or doc.get("source_sha256")!=SOURCE_SHA or doc.get("geometry_sha256")!=GEOMETRY_SHA:
+    if doc.get("schema")!="tmb.tsm05.measured_fixture_index.v1" or doc.get("source_sha256")!=_active_source_sha or doc.get("geometry_sha256")!=GEOMETRY_SHA:
         return false
     var sites: Dictionary=doc.get("sites",{})
     if sites.size()!=13:
@@ -274,7 +285,7 @@ func _load_atmosphere() -> bool:
     if not raw is Dictionary:
         return false
     var doc: Dictionary=raw
-    if doc.get("schema")!="tmb.tsm05.atmosphere.v1" or doc.get("source_sha256")!=SOURCE_SHA or doc.get("geometry_sha256")!=GEOMETRY_SHA:
+    if doc.get("schema")!="tmb.tsm05.atmosphere.v1" or doc.get("source_sha256")!=_active_source_sha or doc.get("geometry_sha256")!=GEOMETRY_SHA:
         return false
     if FileAccess.get_sha256(_source_root.path_join("manifest.json"))!=doc.get("native_manifest_sha256"):
         return false
@@ -311,7 +322,7 @@ func _load_exterior() -> bool:
     if not raw is Dictionary or _optical_material==null:
         return false
     var doc: Dictionary=raw
-    if doc.get("schema")!="tmb.tsm06.exterior.v1" or doc.get("source_sha256")!=SOURCE_SHA or bool(doc.get("full_map_rerender",true)):
+    if doc.get("schema")!="tmb.tsm06.exterior.v1" or doc.get("source_sha256")!=_active_source_sha or bool(doc.get("full_map_rerender",true)):
         return false
     if FileAccess.get_sha256(_source_root.path_join("manifest.json"))!=doc.get("native_manifest_sha256") or not _verify(doc):
         return false
@@ -368,6 +379,8 @@ func set_view(center: Vector2, zoom: float) -> void:
         zoom=maxf(zoom,maxf(_extent.x/_exterior_rect.size.x,_extent.y/_exterior_rect.size.y)*1.01)
         var margin:=_extent*0.5/zoom
         center=center.clamp(_exterior_rect.position+margin,_exterior_rect.end-margin)
+    _review_center=center
+    _review_zoom=zoom
     _camera.position=center
     _camera.zoom=Vector2.ONE*zoom
     var half:=_extent*0.5/zoom
@@ -375,6 +388,27 @@ func set_view(center: Vector2, zoom: float) -> void:
     transform=Transform2D(0.0,Vector2.ONE*zoom,0.0,_extent*0.5-center*zoom)
     environment.transform=transform
     queue_redraw()
+
+# Input is scoped to the explicitly selected isolated River source fixture.
+# It never invokes the canonical construction, work or Save controllers.
+func _input(event: InputEvent) -> void:
+    if not _river_review or not source_ready:
+        return
+    if event is InputEventMouseButton:
+        var mouse := event as InputEventMouseButton
+        if mouse.button_index==MOUSE_BUTTON_MIDDLE:
+            _review_drag=mouse.pressed
+        elif mouse.pressed and mouse.button_index==MOUSE_BUTTON_LEFT:
+            _review_pick=source_feature_at_world(to_local(mouse.position))
+        elif mouse.pressed and mouse.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+            var multiplier := 1.15 if mouse.button_index==MOUSE_BUTTON_WHEEL_UP else 1.0/1.15
+            set_view(_review_center,clampf(_review_zoom*multiplier,0.085,0.36))
+    elif event is InputEventMouseMotion and _review_drag:
+        var motion := event as InputEventMouseMotion
+        set_view(_review_center-motion.relative/_review_zoom,_review_zoom)
+
+func river_review_input_receipt() -> Dictionary:
+    return {"picked":_review_pick,"center":_review_center,"zoom":_review_zoom,"review_only":_river_review}
 
 func focus_feature(key: String, zoom: float=0.32) -> bool:
     if not space.native_feature_rows.has(key):
@@ -436,7 +470,7 @@ func visual_receipt() -> Dictionary:
     for rows: Array in _fixtures.values():
         count+=rows.size()
     return {"natural_world_depth":_exterior_receipt,"premium_atmosphere":_optical_receipt,"measured_fixture_count":count,"measured_housing_candidates":measured_fixtures("residence","housing_fixture").size(),
-        "binding_holds":_binding_holds,"source_sha":SOURCE_SHA,"source_error":source_error,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
+        "binding_holds":_binding_holds,"source_sha":_active_source_sha,"source_error":source_error,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
         "weather":environment.call("living_world_receipt"),"canonical_gameplay_active":false,"activation":manifest["activation"],
         "exterior_approach_count":_exterior_routes.size(),"exterior_route_status":_exterior_route_status,
         "hold":manifest["hold"]}

@@ -15,16 +15,27 @@ def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 receipt=json.loads((src.parent/'craft_receipt.json').read_text())
 base=json.loads((assembly/'receipt.json').read_text())
-assert receipt['master_sha256']==sha(src)=='4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334'
-assert base['master_sha256']==receipt['source_sha256']=='918a165e8f6c02c9f7412711b87c3c28ca19332bbfa19af8d6bfd511f3c4a13d'
+RIVER='172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb'
+river=src.name=='TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend'
+assert receipt['master_sha256']==sha(src)==(RIVER if river else '4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334')
+assert base['master_sha256']=='918a165e8f6c02c9f7412711b87c3c28ca19332bbfa19af8d6bfd511f3c4a13d'
+if river:
+    assert receipt['revision']=='TSM_G1_IMPERIAL_GRID_JX3D_RIVER_SOURCE_CANDIDATE' and receipt['r1_xy_restored'] and receipt['candidate_placement_not_authority']
+    assert receipt['site_base_z']==0 and not receipt['height_rework'] and receipt['river_visual_only'] and not receipt['exterior_ponds']
+else:
+    assert base['master_sha256']==receipt['source_sha256']
 assert bpy.app.version[:3]==(5,3,0)
 bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
 sc=bpy.context.scene;vl=bpy.context.view_layer;vl.update()
 sites={o.name:o for o in sc.objects if o.name.startswith('SITE_')}
 assert len(sites)==13
 for name,o in sites.items():
-    lock=receipt['locked_sites'][name]
+    lock=receipt['locked_sites_candidate' if river else 'locked_sites'][name]
     assert o['input_sha256']==lock['sha'] and [list(r) for r in o.matrix_world]==lock['matrix']
+    if river:
+        original=receipt['locked_sites_original'][name]
+        assert original['sha']==lock['sha'] and original['collection']==lock['collection']==o.instance_collection.name
+        assert original['matrix'][:2]==lock['matrix'][:2] and abs(o.location.z)<1e-6
 plan=json.loads(Path(__file__).with_name('total_sect_masterplan_tsm01.json').read_text())
 assert len(plan['sites'])==13
 cam=sc.objects['whole sect game projection'];sc.camera=cam
@@ -47,11 +58,17 @@ def native(p):
     return [(p[0]-origin.x)*factor,(p[1]-origin.y)*factor]
 def file_rec(p,rect):
     return {'file':p.name,'sha256':sha(p),'rect':list(rect)}
-manifest={'schema':'tmb.map01.tsm05.native_candidate.v1','activation':'HOLD_CANONICAL_SPATIAL_BINDING','source_run':51694734502,
+manifest={'schema':'tmb.map01.tsm05.native_candidate.v1','activation':'HOLD_CANONICAL_SPATIAL_BINDING','source_run':51763803785 if river else 51694734502,
  'source_sha256':sha(src),'source_lock':base['lock'],'blender':bpy.app.version_string,
  'extent':[360,340],'size':[W,H],'origin_px':list(origin),'axes_px':[list(ax),list(ay),list(az)],'pixel_to_world':factor,
  'ground':[],'compounds':[],'roads':[],'water':[],'lanterns':[],'blossoms':[],'bridges':[],
  'hold':['paid_residence_and_expansion','canonical_gate_to_door_routes','producer_worker_slots','forge_open_roof_and_field_states','actor_occlusion_and_save_placement_parity']}
+if river:
+    manifest['review_scope']='G1_RIVER_PRESENTATION_ONLY'
+    manifest['source_receipt_sha256']=sha(src.parent/'craft_receipt.json')
+    manifest['river_artwork']=receipt['river']
+    manifest['locked_site_matrices']={k.removeprefix('SITE_'):v['matrix'] for k,v in receipt['locked_sites_candidate'].items()}
+    manifest['hold']+=['canonical_528_residence_plot_mapping','canonical_188_producer_geometry_mapping','five_existing_route_holds','release_rights_unverified']
 def write():
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False))
 def render(path,box=None):
@@ -86,19 +103,27 @@ def tile(image,kind):
 # Exact common roads from assembly receipt, coordinates use native y=-Blender y.
 for row in base['road_regions']+[{'name':'central plaza','bounds':base['plaza_bounds']}]:
     x0,x1,y0,y1=row['bounds']
+    if river and row['name']=='central plaza':x0,x1,y0,y1=-18.4,18.4,-75,-12
     manifest['roads'].append({'id':row['name'],'rect':[x0,-y1,x1-x0,y1-y0]})
 # Sample the actual common ground (including GN modifier input mesh, no plant
 # raycasts). Native heightfield is terrain support only, NOT a walkability grid.
 ground=next(o for o in sc.objects if o.name.startswith('continuous terraced common terrain'))
-g=ground.evaluated_get(bpy.context.evaluated_depsgraph_get())
-inv=g.matrix_world.inverted();ray=inv.to_3x3()@Vector((0,0,-1))
-heights=array.array('f')
-for j in range(341):
-    for i in range(361):
-        x=max(-179.999,min(179.999,i-180));y=max(-169.999,min(169.999,170-j))
-        hit,co,normal,index=g.ray_cast(inv@Vector((x,y,80)),ray)
-        assert hit,(x,y)
-        heights.append((g.matrix_world@co).z)
+if river:
+    # Actual flattened source mesh, not vegetation GN ray hits. This is
+    # visual support only; original canonical terrain stays untouched.
+    zs=[(ground.matrix_world@v.co).z for v in ground.data.vertices]
+    assert zs and max(zs)-min(zs)<1e-5 and abs(zs[0]-receipt['terrain_z'])<1e-5
+    heights=array.array('f',[zs[0]])*(361*341)
+else:
+    g=ground.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    inv=g.matrix_world.inverted();ray=inv.to_3x3()@Vector((0,0,-1))
+    heights=array.array('f')
+    for j in range(341):
+        for i in range(361):
+            x=max(-179.999,min(179.999,i-180));y=max(-169.999,min(169.999,170-j))
+            hit,co,normal,index=g.ray_cast(inv@Vector((x,y,80)),ray)
+            assert hit,(x,y)
+            heights.append((g.matrix_world@co).z)
 if sys.byteorder!='little':heights.byteswap()
 hp=out/'terrain.f32';hp.write_bytes(heights.tobytes())
 manifest['heightfield']={'file':hp.name,'sha256':sha(hp),'shape':[361,341],'origin':[-180,-170],'step':1.0}
@@ -194,6 +219,7 @@ for name,site in sites.items():
         assert im.getchannel('A').getbbox(),name
     q=next(x for x in plan['sites'] if x['key']==key)
     xy=site.matrix_world.translation
+    if river:assert abs(xy.x-q['x'])<1e-5 and abs(xy.y-q['y'])<1e-5 and abs(xy.z)<1e-5
     manifest['compounds'].append({'key':key,'source_sha256':site['input_sha256'],'file':p.name,'sha256':sha(p),
       'rect':[x0,y0,x1-x0,y1-y0],'xyz':[xy.x,-xy.y,xy.z],'footprint':[q['w'],q['h']],
       'south_boundary':[xy.x,-xy.y+q['h']/2],'depth':xy.x-xy.y})

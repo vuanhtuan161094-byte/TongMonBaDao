@@ -2692,10 +2692,14 @@ func _capture_tsm05_source(out: String) -> void:
         return
     var layer: Node2D=source_script.new()
     host.add_child(layer)
-    if not bool(layer.call("configure",host)):
+    var river: bool=OS.get_environment("TMB_G1_RIVER_CAPTURE")=="1"
+    if not bool(layer.call("configure",host,"res://art/map01/tsm05_native",river)):
         _fail("TSM05 source manifest or native assets missing; no old map fallback.")
         return
     var env: Node2D=layer.get("environment")
+    if river:
+        await _capture_g1_river_views(out,host,layer,env)
+        return
     var premium: bool=OS.get_environment("TMB_TSM05_PREMIUM_ATMOSPHERE")=="1"
     var depth: bool=OS.get_environment("TMB_TSM06_DEPTH")=="1"
     if depth and (layer.call("visual_receipt") as Dictionary).get("natural_world_depth",{}).is_empty():
@@ -2879,6 +2883,100 @@ func _capture_tsm05_source(out: String) -> void:
     for _i in range(5):
         await process_frame
     print("TSM05_NATIVE_SOURCE_REVIEW_COMPLETE")
+    quit(0)
+
+# Same native capture runner, bounded four views and actual InputEvents.
+# No game scene initialized; no fake workers or Save state.
+func _capture_g1_river_views(out: String, host: Control, layer: Node2D, env: Node2D) -> void:
+    var space=layer.get("space")
+    env.call("set_living_weather_preset",2)
+    var views: Array=[["01_G1_RIVER_NATIVE_overview",Vector2.ZERO,0.085],["02_G1_RIVER_NATIVE_axis",Vector2(0,20),0.18],["03_G1_RIVER_NATIVE_west",Vector2(-123,-20),0.20],["04_G1_RIVER_NATIVE_east",Vector2(123,-20),0.20]]
+    for row: Array in views:
+        layer.call("set_view",space.project_native(row[1],0.0),row[2])
+        for _i in range(35):
+            await process_frame
+        if not await _capture(out.path_join(str(row[0])+".png")):
+            return
+    if not bool(layer.call("focus_feature","main_hall",0.25)):
+        _fail("G1 River hall source feature missing.")
+        return
+    for _i in range(20):
+        await process_frame
+    var picked_at:=Vector2.ZERO
+    var found:=false
+    for y in range(100,620,16):
+        for x in range(100,1180,16):
+            var at:=Vector2(x,y)
+            var hit: Dictionary=layer.call("source_feature_at_world",layer.to_local(at))
+            if hit.get("key","")=="main_hall":
+                picked_at=at
+                found=true
+                break
+        if found:
+            break
+    if not found:
+        _fail("G1 River hall alpha pick absent.")
+        return
+    var click:=InputEventMouseButton.new()
+    click.button_index=MOUSE_BUTTON_LEFT
+    click.position=picked_at
+    click.pressed=true
+    Input.parse_input_event(click)
+    await process_frame
+    click=click.duplicate() as InputEventMouseButton
+    click.pressed=false
+    Input.parse_input_event(click)
+    var before: Dictionary=layer.call("river_review_input_receipt")
+    if before["picked"].get("key","")!="main_hall":
+        _fail("G1 River physical input alpha pick failed.")
+        return
+    var wheel:=InputEventMouseButton.new()
+    wheel.button_index=MOUSE_BUTTON_WHEEL_UP
+    wheel.position=picked_at
+    wheel.pressed=true
+    Input.parse_input_event(wheel)
+    await process_frame
+    var zoomed: Dictionary=layer.call("river_review_input_receipt")
+    if float(zoomed["zoom"])<=float(before["zoom"]):
+        _fail("G1 River wheel zoom failed.")
+        return
+    var drag:=InputEventMouseButton.new()
+    drag.button_index=MOUSE_BUTTON_MIDDLE
+    drag.position=picked_at
+    drag.pressed=true
+    Input.parse_input_event(drag)
+    await process_frame
+    for _i in range(30):
+        var motion:=InputEventMouseMotion.new()
+        motion.position=picked_at+Vector2(4.0*float(_i),0)
+        motion.relative=Vector2(4,0)
+        motion.button_mask=MOUSE_BUTTON_MASK_MIDDLE
+        Input.parse_input_event(motion)
+        await process_frame
+    drag=drag.duplicate() as InputEventMouseButton
+    drag.pressed=false
+    Input.parse_input_event(drag)
+    await process_frame
+    var moved: Dictionary=layer.call("river_review_input_receipt")
+    if moved["center"]==zoomed["center"]:
+        _fail("G1 River pan input failed.")
+        return
+    var proof: Dictionary=layer.call("visual_receipt")
+    if proof.get("missing_visible",-1)!=0 or proof.get("compounds",0)!=13 or proof.get("measured_fixture_count",0)!=231:
+        _fail("G1 River source layers or measured fixtures incomplete.")
+        return
+    if not await _capture(out.path_join("05_G1_RIVER_NATIVE_input.png")):
+        return
+    var file:=FileAccess.open(out.path_join("tsm05_source_runtime_receipt.json"),FileAccess.WRITE)
+    if file==null:
+        _fail("G1 River receipt missing.")
+        return
+    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"mode":"G1_RIVER_NATIVE_FIXTURE_ONLY","gameplay_active":false,"save_migration":false,"physical_input":{"pick":before,"zoom":zoomed,"pan":moved},"native_final":proof},"  "))
+    file.close()
+    host.queue_free()
+    for _i in range(5):
+        await process_frame
+    print("G1_RIVER_NATIVE_FIXTURE_COMPLETE")
     quit(0)
 
 func _capture_living_weather(out: String) -> bool:
