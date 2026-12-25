@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       authorization_tag:
-        description: 'Explicit existing art scope tag: [source-archive-split]'
+        description: 'Explicit existing art scope tag: [source-archive-split] or [jx3d-harvest]'
         required: true
         type: string
   push:
@@ -132,3 +132,119 @@ jobs:
           name: source-library-imperial-runtime
           path: ${{ runner.temp }}/source-parts/imperial-runtime/
           retention-days: 30
+
+  jx3d-harvest-package-only:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-harvest]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[jx3d-harvest]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Recover verified River ZIP and existing library index
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/jx3d-archive"
+          mkdir -p "$ROOT/parts" "$ROOT/research" "$ROOT/index"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17840691040/zip" > "$ROOT/river.zip"
+          echo '27a3435e73a3dc9806e8dddbbf1a5bfc1d03f1769de5ad2802dc287a9bf765a8  river.zip' | (cd "$ROOT" && sha256sum -c -)
+          unzip -tq "$ROOT/river.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17689425295/zip" > "$ROOT/index.zip"
+          echo '2d67d44d8428a8311088908558053c0b9a6beba4dac0fc6277252796115a4954  index.zip' | (cd "$ROOT" && sha256sum -c -)
+          unzip -tq "$ROOT/index.zip"
+          unzip -q "$ROOT/index.zip" -d "$ROOT/index"
+          python3 - "$ROOT" <<'PY'
+          import json,sys,hashlib,zipfile
+          from pathlib import Path
+          root=Path(sys.argv[1]);source=root/'river.zip'
+          H=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+          with zipfile.ZipFile(source) as z:
+              receipt=json.loads(z.read('craft_receipt.json'))
+              with z.open('TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend') as f:
+                  assert hashlib.file_digest(f,'sha256').hexdigest()==receipt['master_sha256']=='172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb'
+          parts=[];joined=hashlib.sha256()
+          with source.open('rb') as f:
+              for i in range(1,10):
+                  data=f.read(75*1024*1024)
+                  if not data:break
+                  p=root/'parts'/f'G1_River_EDITABLE_17840691040.zip.part{i:02d}'
+                  p.write_bytes(data);joined.update(data)
+                  parts.append({'filename':p.name,'bytes':len(data),'sha256':H(p)})
+          assert len(parts)==3 and joined.hexdigest()==H(source)
+          (root/'research'/'G1_River_MASTER_MANIFEST.json').write_text(json.dumps({'status':'SOURCE_BEAUTY_SELF_REVIEWED_NOT_OWNER_OR_NATIVE_LOCK','source_run':51763803785,'artifact':17840691040,'master_sha256':receipt['master_sha256'],'original_zip_sha256':H(source),'original_zip_bytes':source.stat().st_size,'parts':parts,'beauty_artifact':17840471013,'beauty_zip_sha256':'fc4208f970db309090dff108c20dd56110d7b5046f98ef6d1af6b79c30a1743b','beauty_drive_id':'18MQCOklg4L-iigNYARqH9X2pyHsbxQL2','reconstruct':'Extract each outer Actions ZIP, concatenate raw part01, part02, part03 in order, verify original ZIP SHA256.'},indent=2))
+          (root/'research'/'river-craft_receipt.json').write_text(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G1-river-editable-part01
+          path: ${{ runner.temp }}/jx3d-archive/parts/G1_River_EDITABLE_17840691040.zip.part01
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G1-river-editable-part02
+          path: ${{ runner.temp }}/jx3d-archive/parts/G1_River_EDITABLE_17840691040.zip.part02
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G1-river-editable-part03
+          path: ${{ runner.temp }}/jx3d-archive/parts/G1_River_EDITABLE_17840691040.zip.part03
+          compression-level: 0
+          if-no-files-found: error
+      - name: Harvest exact JX3D source with dependency provenance and library crosswalk
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/jx3d-archive"
+          PIN=3882274d58905ed8f01ed8d6dd57eb2c1db53c08
+          git clone --no-checkout --filter=blob:none https://github.com/tranviethaidn/jx3d.git "$ROOT/jx3d"
+          test "$(git -C "$ROOT/jx3d" cat-file -t "$PIN")" = tree
+          git -C "$ROOT/jx3d" archive --format=zip --prefix=jx3d/ "$PIN" > "$ROOT/research/JX3D_PINNED_SOURCE_RESEARCH.zip"
+          unzip -tq "$ROOT/research/JX3D_PINNED_SOURCE_RESEARCH.zip"
+          git -C "$ROOT/jx3d" ls-tree -r "$PIN" > "$ROOT/research/jx3d-git-tree.tsv"
+          python3 - "$ROOT" <<'PY'
+          import json,hashlib,zipfile,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]);out=root/'research'
+          idx=json.loads((root/'index'/'archive-index.json').read_text())
+          assert idx['source_libraries']==26 and idx['asset_collections']==2058
+          records=[]
+          source=out/'JX3D_PINNED_SOURCE_RESEARCH.zip'
+          with zipfile.ZipFile(source) as z:
+              for line in (out/'jx3d-git-tree.tsv').read_text().splitlines():
+                  meta,p=line.split('\t',1);mode,typ,oid=meta.split()
+                  assert typ=='blob'
+                  b=z.read('jx3d/'+p)
+                  assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==oid,p
+                  env=(p.startswith('src/village/') and '/fauna/' not in p) or p.startswith('src/house/') or p in ['src/architecture.ts','src/botany-atlas.ts','src/finish.ts','src/foliage.ts','src/gate.ts','src/ground.ts','src/market.ts','src/masonry.ts','src/paifang-relief.ts','src/precipitation.ts','src/runoff.ts','src/season.ts','src/weather.ts','src/wet-ground.ts','src/space.ts','src/display.ts','src/viewer.ts']
+                  dep=p in ['package.json','package-lock.json','tsconfig.json','src/main.ts','src/npc/positions.ts','src/village/fauna/forest.ts','src/village/types.ts'] or p.startswith('.skill/')
+                  records.append({'path':p,'git_blob':oid,'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'category':'environment_source' if env else 'dependency_or_guidance' if dep else 'retained_provenance_only_no_game_use'})
+          unique={}
+          for r in records:unique.setdefault(r['sha256'],[]).append(r['path'])
+          libs=[]
+          for p in sorted((root/'index').glob('*.json')):
+              j=json.loads(p.read_text())
+              if 'assets' in j and 'library_sha256' in j:libs.append({'source_id':j['source_id'],'sha256':j['library_sha256'],'collection_count':len(j['assets'])})
+          assert len(libs)==26 and sum(x['collection_count'] for x in libs)==2058
+          coverage={
+            'water_shore':{'source':['src/village/waterfront.ts','src/village/coast.ts','src/ground.ts','src/masonry.ts'],'existing':'G1 River static bake; EM11 bridge','action':'reuse G1 River, native source adaptation only in G6'},
+            'ground_plaza':{'source':['src/ground.ts','src/village/terrain.ts','src/village/plaza.ts','src/village/paths.ts'],'existing':'EM01/02, JX3D_SECT/PVE, FL02','action':'reuse meshes; retain original masks and mineral algorithm'},
+            'foliage_orchard':{'source':['src/village/foliage-kit.ts','src/botany-atlas.ts','src/village/trees.ts','src/foliage.ts','src/village/orchard.ts'],'existing':'EM03/04/05 and JX3D_SECT/PVE','action':'reuse derivatives; archive generators'},
+            'buildings_props':{'source':['src/village/buildings.ts','src/architecture.ts','src/village/fixtures.ts','src/village/landings.ts','src/village/roofs.ts','src/village/perimeter.ts','src/village/ruin.ts','src/village/training-site.ts','src/village/training-gear.ts','src/village/training.ts','src/village/bays.ts','src/gate.ts','src/house/model.ts','src/house/materials.ts','src/house/roof.ts'],'existing':'EM06-12, AM, JX3D_SECT/PVE; no per-mesh provenance identity asserted','action':'reuse confirmed modules; new derivative only with G2/G4 need'},
+            'weather_surface':{'source':['src/weather.ts','src/precipitation.ts','src/runoff.ts','src/season.ts','src/wet-ground.ts','src/finish.ts','src/display.ts'],'existing':'G6 existing shader/native pipeline','action':'prioritize later G6, no new engine'},
+            'living_sect_reference':{'source':['src/npc/choreography.ts','src/npc/schedule.ts','src/npc/routine-runtime.ts','src/npc/work-props.ts'],'existing':'G3 real job binding','action':'study only; no NPC/animal additions or fake runtime jobs'}}
+          paths={x['path'] for x in records}
+          assert all(p in paths for x in coverage.values() for p in x['source'])
+          summary={'status':'INTERNAL_RESEARCH_SOURCE_ONLY_NO_DISTRIBUTION_PERMISSION_ASSUMED','repo':'https://github.com/tranviethaidn/jx3d','tree':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','source_archive_sha256':hashlib.file_digest(source.open('rb'),'sha256').hexdigest(),'source_archive_bytes':source.stat().st_size,'source_files':len(records),'environment_files':sum(x['category']=='environment_source' for x in records),'dependencies_or_guidance':sum(x['category']=='dependency_or_guidance' for x in records),'unique_sha256':len(unique),'same_byte_paths':[v for v in unique.values() if len(v)>1],'records':records,'existing_library_index_artifact':17689425295,'existing_libraries':libs,'existing_collection_count':2058,'coverage':coverage,'dedup_limit':'Byte equality within source archive and existing whole library hashes; TS generators and Blender derivatives cannot be matched by equal hashes. Do not regenerate existing assets.','license':'README fan-made non-commercial; .skill MIT notices cover guidance only. Keep research private, verify distribution rights.','dependencies':'Exact package.json, package-lock.json and internal source imports retained; npm binaries not installed in archive-only pass.'}
+          (out/'JX3D_SOURCE_MANIFEST.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+          print(json.dumps({k:summary[k] for k in ('source_files','environment_files','dependencies_or_guidance','unique_sha256','source_archive_bytes','source_archive_sha256','existing_collection_count')},indent=2))
+          PY
+          (cd "$ROOT/research" && sha256sum JX3D_PINNED_SOURCE_RESEARCH.zip JX3D_SOURCE_MANIFEST.json G1_River_MASTER_MANIFEST.json river-craft_receipt.json jx3d-git-tree.tsv > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: JX3D-source-harvest-and-river-manifest
+          path: ${{ runner.temp }}/jx3d-archive/research/
+          compression-level: 0
+          if-no-files-found: error
