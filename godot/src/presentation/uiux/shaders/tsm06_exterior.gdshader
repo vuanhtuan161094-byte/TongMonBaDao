@@ -44,9 +44,17 @@ void fragment(){
     float wisps=smoothstep(0.48,0.76,n2.b)*0.38;
     float density=(mist*0.92+night*0.38+morning*0.30+evening*0.065+rain*0.10)*0.58;
     float tau=density*(0.22+bank*1.5+wisps);
-    float distance_haze=smoothstep(0.06,0.80,(camera_center.y-world.y)/atlas_span.y);
+    // Camera-relative aerial perspective. Preserve the near core light
+    // contract; add extinction only beyond the old projected landscape.
+    // Orthographic ground depth proxy, not a claim of volumetric depth.
+    float projected_depth=max(0.0,(camera_center.y-world.y)/atlas_span.y);
+    float distance_haze=smoothstep(0.06,0.80,projected_depth);
     float peripheral=smoothstep(0.40,1.15,length(p-vec2(0.5)));
+    float outer=smoothstep(0.64,1.50,length(p-vec2(0.5)));
+    float far_extinction=1.0-exp(-max(projected_depth-0.34,0.0)*0.95);
+    float middle_bank=smoothstep(0.38,0.77,texture(optical_noise,p*vec2(1.35,0.82)-drift*0.24+vec2(0.13,0.29)).b);
     float far_air=distance_haze*(0.19+mist*0.16+night*0.12)+peripheral*0.09;
+    far_air+=outer*(far_extinction*(0.14+mist*0.16+night*0.07)+middle_bank*(0.025+mist*0.06));
     vec3 warm_air=mix(vec3(0.91,0.77,0.51),vec3(0.94,0.40,0.17),evening);
     vec3 air_day=mix(vec3(0.55,0.68,0.74),warm_air,warmth);
     vec3 air=mix(vec3(0.20,0.37,0.64),air_day,daylight)*(0.72+beam*0.16);
