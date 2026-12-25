@@ -1090,6 +1090,17 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     var mine := selected_building == SectMapPresentation.DEST_MINE
     var surface_style := _art05_style(Color("e9e2cf"),Color("b1aa91"),1,8)
     surface_style.shadow_size = 0
+    # Explicit debug review only; other facilities keep the existing material.
+    var review_direction := _alchemy_review_direction() if selected_building == SectMapPresentation.DEST_ALCHEMY_HALL else ""
+    if review_direction in ["cinematic","ethereal","neo"]:
+        surface_style.bg_color = Color("e3e9e8") if review_direction == "ethereal" else Color("dbe3e2")
+        surface_style.set_border_width_all(0)
+        surface_style.set_corner_radius_all(6)
+        var review_shell := _art05_style(Color("222b31") if review_direction == "cinematic" else Color("263a43"),Color.TRANSPARENT,0,0)
+        review_shell.shadow_size = 0
+        building_operation_panel.add_theme_stylebox_override("panel",review_shell)
+        building_operation_title.add_theme_color_override("font_color",Color("edf3f1"))
+        building_operation_title.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
     surface.add_theme_stylebox_override("panel",surface_style)
     var corner := surface.get_node_or_null("Facility04Cloud") as TextureRect
     if corner == null:
@@ -2340,7 +2351,7 @@ func _alchemy_review_direction() -> String:
     if not OS.is_debug_build():
         return ""
     var direction := OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower()
-    return direction if direction in ["imperial","ink","modern"] else ""
+    return direction if direction in ["imperial","ink","modern","cinematic","ethereal","neo"] else ""
 
 func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node = null, direction: String = "") -> void:
     var system := BuildingSystem.new()
@@ -2380,6 +2391,11 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
         # Quiet full material plane: reserve gold for the actual primary action.
         hero_style.bg_color = Color("153b34")
         hero_style.set_border_width_all(0)
+    var contemporary := direction in ["cinematic","ethereal","neo"]
+    if contemporary:
+        hero_style.bg_color = Color("263139") if direction == "cinematic" else (Color("e3eeeb") if direction == "ethereal" else Color("293e48"))
+        hero_style.set_border_width_all(0)
+        hero_style.set_corner_radius_all(6)
     product_frame.add_theme_stylebox_override("panel",hero_style)
     if direction == "ink":
         # Existing painted parchment only, no new art or fabricated values.
@@ -2387,7 +2403,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     var reveal := HBoxContainer.new()
     reveal.add_theme_constant_override("separation",18 if direction == "modern" else 14)
     product.add_child(reveal)
-    var icon_extent := Vector2(112,112) if direction == "modern" else (Vector2(84,84) if direction == "ink" else Vector2(96,96))
+    var icon_extent := Vector2(112,112) if direction == "modern" or contemporary else (Vector2(84,84) if direction == "ink" else Vector2(96,96))
     var image := _facility04_picture(reveal,_production_raster_texture(output),icon_extent)
     image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     var description := VBoxContainer.new()
@@ -2399,8 +2415,14 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     var title_ink := Color("263a32") if ink else Color("f7f1e3")
     var data_ink := Color("35534b") if ink else Color("ead09a")
     var secondary_ink := Color("615b4d") if ink else Color("d8c9a5")
+    if contemporary:
+        var pale := direction == "ethereal"
+        accent = Color("3b6265") if pale else Color("accac8")
+        title_ink = Color("253c42") if pale else Color("edf3f1")
+        data_ink = Color("345f60") if pale else Color("d4e4dd")
+        secondary_ink = Color("4e6264") if pale else Color("bfd2cf")
     _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,accent)
-    var title := _facility_dash_label(description,output_name,26 if direction == "modern" else 22,title_ink)
+    var title := _facility_dash_label(description,output_name,26 if direction == "modern" or contemporary else 22,title_ink)
     if ink:
         title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -5478,6 +5500,7 @@ func _art05_build_sect_master_dock() -> void:
         Vector2(14,82),Vector2(236,48),14,ART05_WHITE)
     var section1 := _art05_dock_label(_art05_dock_panel,"CHỨC NĂNG",
         Vector2(14,137),Vector2(236,19),13,ART05_GOLD)
+    section1.name = "SectMasterDockFunctionHeading"
     section1.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
     _art05_dock_body = _art05_dock_label(_art05_dock_panel,"",
         Vector2(14,158),Vector2(236,62),12,ART05_WHITE)
@@ -5559,6 +5582,47 @@ func _art05_refresh_district_links(destination: String) -> void:
             shortcut.text = str(entry[1])
             shortcut.set_meta("destination",str(entry[0]))
             shortcut.disabled = false
+
+# Content-sized opt-in review of the existing quick-info dock.
+# Retain all visible controls, their input bounds and original commands.
+func _neo_compact_dock_layout() -> void:
+    var heading := _art05_dock_panel.get_node_or_null("SectMasterDockFunctionHeading") as Label
+    if heading == null:
+        return
+    var status_height := maxf(22.0,_art05_dock_status.get_minimum_size().y+2.0)
+    var body_height := maxf(18.0,_art05_dock_body.get_minimum_size().y+2.0)
+    var heading_y := 82.0+status_height+5.0
+    var body_y := heading_y+heading.size.y+2.0
+    var shortcut_y := body_y+body_height+7.0
+    var visible_count := 0
+    for shortcut in _art05_district_links:
+        if shortcut.visible:
+            visible_count += 1
+    var action_y := shortcut_y+float(ceili(float(visible_count)/2.0))*28.0
+    if action_y+52.0 > 502.0:
+        _art05_dock_status.size.y = 48.0
+        heading.position.y = 137.0
+        _art05_dock_body.position.y = 158.0
+        _art05_dock_body.size.y = 62.0
+        for index in range(_art05_district_links.size()):
+            _art05_district_links[index].position.y = 224.0+floorf(float(index)/2.0)*28.0
+        return
+    _art05_dock_status.size.y = status_height
+    heading.position.y = heading_y
+    _art05_dock_body.position.y = body_y
+    _art05_dock_body.size.y = body_height
+    var visible_index := 0
+    for shortcut in _art05_district_links:
+        if shortcut.visible:
+            shortcut.position.y = shortcut_y+floorf(float(visible_index)/2.0)*28.0
+            visible_index += 1
+    _art05_dock_manage.position.y = action_y
+    _art05_dock_panel.size.y = action_y+52.0
+    if not _art05_dock_panel.has_meta("neo_review_surface"):
+        var finish := _art05_style(Color("253941"),Color("628087"),1,8)
+        finish.shadow_size = 2
+        _art05_dock_panel.add_theme_stylebox_override("panel",finish)
+        _art05_dock_panel.set_meta("neo_review_surface",true)
 
 func _art05_collapse_dock() -> void:
     _art05_dock_collapsed = true
@@ -5659,6 +5723,8 @@ func _art05_refresh_sect_master_dock() -> void:
         description += "\nĐệ Tử Xá: %d nhà" % SectResidenceSystemV1.all_houses(state).size()
     _art05_dock_body.text = description
     _art05_refresh_district_links(dest)
+    if _alchemy_review_direction() == "neo":
+        _neo_compact_dock_layout()
     _art05_dock_manage.text = str({"gate":"RA THẾ GIỚI","guidance":"CHIÊU MỘ","mine":"ĐIỀU PHỐI MỎ","linh_forest":"ĐIỀU PHỐI RỪNG","spirit_field":"ĐIỀU PHỐI RUỘNG","warehouse":"MỞ KHO","cultivation":"TU LUYỆN"}.get(dest,"QUẢN LÝ"))
     if _art05_dock_portrait != null:
         var source: Texture2D = _master_facility_texture(dest,str(live.id) if live != null else "")
