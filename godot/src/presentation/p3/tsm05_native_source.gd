@@ -30,6 +30,10 @@ func _reject_source(reason: String) -> bool:
 const APPROACH_PATH := "res://data/tsm05_public_approach_routes.json"
 var _exterior_routes: Dictionary = {}
 var _exterior_route_status := "HOLD_NOT_LOADED"
+const GEOMETRY_SHA := "d43d757419e2f701f276467493243dcd72a301743ef5a4248acc457c10bb268a"
+var _fixtures: Dictionary = {}
+var _pick_masks: Dictionary = {}
+var _binding_holds: Array = []
 
 func _vec(raw: Array) -> Vector2:
     return Vector2(float(raw[0]),float(raw[1]))
@@ -111,6 +115,8 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
         space.imperial_fx_blossoms.append({"id":row["id"],"rect":Rect2(center-extent*0.5,extent)})
     space.ready=true
     _load_exterior_routes()
+    if not _load_measured_fixtures():
+        return _reject_source("measured_fixture_index_missing_or_invalid")
     _extent=host.size
     _camera=Camera2D.new()
     _camera.enabled=false
@@ -177,6 +183,80 @@ func exterior_approach_candidate(key: String) -> PackedVector2Array:
     var path: PackedVector2Array=_exterior_routes.get(key,PackedVector2Array())
     return path.duplicate()
 
+# Native fixture queries are a read-only bridge for existing gameplay
+# consumers. A fixture center is NOT a door/contact point or paid slot.
+func _load_measured_fixtures() -> bool:
+    _fixtures.clear()
+    var path := _source_root.path_join("measured_fixture_index.json")
+    if not FileAccess.file_exists(path):
+        return false
+    var parsed: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not parsed is Dictionary:
+        return false
+    var doc: Dictionary=parsed
+    if doc.get("schema")!="tmb.tsm05.measured_fixture_index.v1" or doc.get("source_sha256")!=SOURCE_SHA or doc.get("geometry_sha256")!=GEOMETRY_SHA:
+        return false
+    var sites: Dictionary=doc.get("sites",{})
+    if sites.size()!=13:
+        return false
+    var count := 0
+    for feature: Dictionary in manifest["compounds"]:
+        var key := str(feature["key"])
+        var site: Dictionary=sites.get(key,{})
+        if site.get("lock_sha256")!=feature["source_sha256"]:
+            return false
+        var items: Array[Dictionary]=[]
+        for raw: Dictionary in site.get("fixtures",[]):
+            var xyz: Array=raw.get("center_xyz",[])
+            if xyz.size()!=3:
+                return false
+            var projected: Vector2=space.project_native(_vec(xyz),float(xyz[2]))
+            if not projected.is_finite():
+                return false
+            var item := raw.duplicate(true)
+            item["world"]=projected
+            items.append(item)
+        _fixtures[key]=items
+        count+=items.size()
+    if count!=231:
+        return false
+    _binding_holds=doc.get("holds",[])
+    return true
+
+func measured_fixtures(key: String, role: String="") -> Array[Dictionary]:
+    var items: Array[Dictionary]=[]
+    for row: Dictionary in _fixtures.get(key,[]):
+        if role.is_empty() or role in row["roles"]:
+            items.append(row.duplicate(true))
+    return items
+
+# Reuse actual raster alpha for compound hit testing, never rectangle-only
+# picking across transparent sky. This returns source feature identity only;
+# canonical building IDs and paid ownership remain with the existing ledger.
+func source_feature_at_world(point: Vector2) -> Dictionary:
+    for i in range(_features.size()-1,-1,-1):
+        var row: Dictionary=_features[i]
+        var rect: Rect2=row["world_rect"]
+        if not rect.has_point(point):
+            continue
+        var key := str(row["key"])
+        if not _pick_masks.has(key):
+            var tex := _texture(row)
+            if tex==null:
+                continue
+            var image := tex.get_image()
+            if image==null or image.is_empty():
+                continue
+            if image.is_compressed() and image.decompress()!=OK:
+                continue
+            _pick_masks[key]=image
+        var mask: Image=_pick_masks[key]
+        var uv := (point-rect.position)/rect.size
+        var pixel := Vector2i((uv*Vector2(mask.get_size())).clamp(Vector2.ZERO,Vector2(mask.get_size()-Vector2i.ONE)))
+        if mask.get_pixelv(pixel).a>=0.2:
+            return {"key":key,"source_sha256":row["source_sha256"],"world_rect":rect}
+    return {}
+
 func set_view(center: Vector2, zoom: float) -> void:
     if not source_ready:
         return
@@ -242,7 +322,11 @@ func _process(delta: float) -> void:
         _acc=0.0
 
 func visual_receipt() -> Dictionary:
-    return {"source_sha":SOURCE_SHA,"source_error":source_error,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
+    var count := 0
+    for rows: Array in _fixtures.values():
+        count+=rows.size()
+    return {"measured_fixture_count":count,"measured_housing_candidates":measured_fixtures("residence","housing_fixture").size(),
+        "binding_holds":_binding_holds,"source_sha":SOURCE_SHA,"source_error":source_error,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
         "weather":environment.call("living_world_receipt"),"canonical_gameplay_active":false,"activation":manifest["activation"],
         "exterior_approach_count":_exterior_routes.size(),"exterior_route_status":_exterior_route_status,
         "hold":manifest["hold"]}
