@@ -1359,3 +1359,76 @@ Existing P02/P04/P16/P22/P26/P28 retain DT14 actual transformations, distinct ma
 - 60s scene: six actors, E+F03/F10/F19/F29, all13 P, natural seed73, move from 4.2, high-HP stationary boss, controlled low hostile pressure; 1045 roots, 292893.27 HP damage, 165612.70 independent P child HP, 283 actual DT15 ward absorption, 78 E morph, 34 earth chains, 34 domains, six movement wakes, six actors alive100HP. This is a deterministic long-hunt model fixture, not actual native PvE survival/balance proof. No VFX production. Four kit HP totals 24031.21 / 52150.01 / 67628.51 / 23128.77 are different scenarios and not apples-to-apples build ranking.
 - Candidate open: actual typed displacement and projectile interception laws beyond packet geometry, P09 autonomous mobile judge if desired, P12 continuous curved swept collision, exact final F11 scar and P14 shield branch behavior in every configuration, P28 optional F06 entry, skill-specific mastery behavior beyond common curve, independent true six heterogeneous loadouts/actual native learning and all rare variants; SK07 owner review not bypassed. Long-hunt high HP and low pressure are fixtures; no final balance. VFX production SK08 deferred by owner. Actual 29/29 modeled, not 29/29 owner approved or native.
 
+
+
+## DT16 — THREE SCHOOL BENCHMARK & ĐAO TU EXCELLENCE (owner 2026-12-25)
+
+Owner explicitly authorizes scoped Đao Tu creative/model improvement after DT15; keep Kiếm/Độc unchanged, Skill First, no final balance/contract/native, no SK08 art, no new Studio, no main merge. Start live PR72 c28305f7b27f394c20b7c6fdcdea38be4200d833; exact DT15 model blob d808e0f76986480fac3f87d8ba9361356d32d5f5; dossier b7ee6065, checkpoint c79951b6, CI51763289281. DT16 remains a selectable candidate in the one HTML; DT15-off/DT16-off historical comparators are not authority overrides.
+
+### Three-school benchmark, actual differences (read-only)
+
+|Benchmark|Actual established evidence|Transfer to Đao, not direct import|
+|---|---|---|
+|Kiếm TEC01|Exact blob625a8178c94a097c7e3b6bc2d8b8d79fcdfd58d2; 29 isolated family Boss/pack cases at S100 cast/proc/contact, 522-field ledger and explicit grouped creative direction with unresolved lower gates. Source code includes family-specific mastery curves, lawful E/F/P replacements, geometry-based target/insight choices. Existing F19/P28/F03/P12 final storyboard deltas not all actual combat changes.|Separate progression dimensions, preserve one replacement root, real useful stationary-Boss forms, review actual consumer/failed admission; do not import old sword budget restrictions.|
+|Độc FC02|Exact blob b26e3f43531569ff644cd39ebc34a15bbc07fea6; 29 cards/348 sections/522 checklist/435 candidate mastery fields, FC01 71/71 scoped expectations and 10 mixed cases, earlier actual AI utility/target arbitration. Three waves30/30 kills at58.9s,5/6 alive; five-wave stress34/50 wipe; wall pack4/10; poison-specific E rescue not actually settled in FC01. Creative scope frozen, not all approved.|Owner-specific legal action utility, actual hostile pressure, bounded path and LOS, shared support and carry-over without reset, preserve failures. No direct DPS or survivability ranking: these are different fixtures and coefficients.|
+|Đao DT15|All29 implemented, actual activation, 60s six homogeneous owners all13; candidate common growth; limited terrain and sustained encounter AI.|Close heterogeneous entitlement/action gap, unique advancement axes, real multi-wave + pressure failure, focus on weak mechanics. Do not merely add bigger damage or cosmetic WOW.|
+
+### DT16 controlled receipts
+
+|Batch|Commit|Actual delta|
+|---|---|---|
+|B1|cff8a4249cf628f30afa0a34b15e07c15dfceae8|Six independent E+4F/legal learned-P profiles, one shared world and actual owner/target/packet rights; utility choice from current observable geometry/health/shield/threat/finisher/momentum/omen, finite defensive reservation.|
+|B2|6017ab0553a03ad00ded86db6c35e21463a27077|Real enemies approach/attack, source and target LOS/range at settlement, heavy telegraph and displacement, multi-wave no resurrection/no HP reset, unique IDs and queue drain, wall approach.|
+|B3|152f284a0e2bf7dd7b2e685cb015397ef420e55f|29 family progression axes integrated into behavior, mobile source-bound P09 judge, P12 recorded segment sweep, P26 reverse anchor, P28 optional sacrifice on real F06 cancellation.|
+|B4|ee99119bb72604687ff6fd26f56d7e46639c746e|Ward eligibility and typed line warnings read by AI; actual P28 sacrifice, matched P07 displacement, F08/F11/P14 shield branch, mixed and wave fixtures. Exact HTML blob5657623a611b1bfc1f8f6a3d83a9757c32933403.|
+|Chromium|ff682f35bb5f65c912b1d8c5bd5a8e7653733b6e|Reused existing targeted browser workflow path, final receipt in checkpoint; no duplicate broad suite.|
+
+### SK06 review of all 29 family identities and current candidate dispositions
+
+All forms retain actual DT15 Nhân/Tiên/Thần rights unless stated; individual family advancement below is additional to inherited common multiplier. Global model age/mastery selects an assessment point, not native independent learning state. DT16 continuous progress p=age+(level-1)/99, range 0..3. Retained prior-age100 at new age1; inherited tier before L50, same existing form rule. Axes are actual candidate consumers, not mandatory new gimmick at every milestone. Rates are illustrative and not final. Power/ward/heal/range use 1+rate*p; cooldown uses 1-rate*p; momentum/lifetime add seconds. In F10 preissued raw uses the family scale once; transferred F05 credit never rescaled. Existing actual form evolution separate from progression axis. No invented source/XP or fixed sub-class grant.
+
+|ID|Review disposition / actual identity|Individual axis (rate per progress)|Critical interaction / remaining limit|
+|---|---|---|---|
+|E|KEEP/REFINE: meaningful body-linked saber, close linked force or wide/focus + divine plane; E remains valid ordinary attack|power .09|One E replacement if P02/P28; actual HP receipt; no independent duplicate E.|
+|F01|KEEP: mountain sweep, forward momentum and twin ridge paths|momentum +.08s|E consumes real Nối Đà; AI values consumption before repeating; no free action.|
+|F03|REFINE: real body step and distinct origin echo, stationary alternative|cooldown .06|Reads actual pending line warning, path must arrive before deadline; no fictitious dodge; sampled step, not native navigation.|
+|F05|KEEP: directed guard with transferable residual credit|ward .12|Actual directional admission; F29 same owner/source debit; no second reflected payment.|
+|F06|REFINE: cancellation and separate substitute ward|cooldown .06|Only legal unspent portion discarded; P28 optional HP sacrifice after actual cancellation, no refund.|
+|F07|KEEP: autonomous finite orbit and actual return sweep|power .10|Separate phase dedup, body may resume attack, moving foes checked at contact; not full swept physical collider.|
+|F08|KEEP: typed shield crack and internal/outer split|power .12|Shield epoch and shield-only extra; F11 scar/P14 branch actual; no fictitious HP from shield-only.|
+|F10|KEEP: nine allocated parts, lawful convergence and aftermath|power .10|Cancel unreleased parts via F06; no completion procs from cancelled F10; no preissue double.|
+|F11|KEEP/VERIFY: precision lateral anchor, genuine ordinary use|power .12|F08 same owner/target/epoch valid branch tested with shield100000; second path remains independently authored.|
+|F13|KEEP: defensive gate(s), actual path interception|ward .10|AI assesses actual ward geometry and lifetime; protection conditional, no mandate to hit neutral boss.|
+|F15|KEEP: personal armor, divine break consequence|ward .13|Uses actual threat/Thế if selected, separate ally fragment or offensive tremor; no carry unused armor into damage.|
+|F19|KEEP: cut actual pending hostile action, immune retains damage|cooldown .055|Packet reservation avoids repeated defensive commitment, P18 only valid source-linked admission; not native animation interrupt.|
+|F20|KEEP: major divine rift line and independent collapse|power .11|Stationary boss useful; optional actual Thế for wide group, no dependency.|
+|F21|KEEP: initial line plus finite crossing and closure|power .08|Crossing measured from prior actual positions, one admission; no global time lock.|
+|F27|KEEP: lawful independent two arrivals and fusion|power .10|Separate path grants; no fusion if path cannot arrive; exact moving flight remains later contract.|
+|F29|KEEP: avatar sweep and separate lawful follow-through|power .09|F05 unused source credit transferred at most once, optional not required.|
+|P02|KEEP: E combo/bridge and transformed finisher|power .10|One E root; P28 compatible composite shape, no extra passive cast slot.|
+|P04|KEEP: seed and actual wind paths/convergence|power .08|Stored next E rights, forced branches explicit; natural seed not rarity estimate.|
+|P07|REFINE: planted divine avatar + actual resistance to displacement|ward .12|Matched Tiên75 raw90 with/without P: one prevented vs one applied displacement, owner HP72.02 vs10; bounded stance, not immunity to HP damage.|
+|P09|REBUILD consequence: source-bound judge now mobile independent finite manifestation|cooldown .065|Mark source from actual incoming/blocked packet, move toward only that source within LOS/leash, actual strike then expire; no arbitrary retarget.|
+|P12|REFINE: recorded path sweep plus endpoint crest|range .11|Actual per-segment sweep, dedup victim in wave, forced displacement does not farm voluntary movement; continuous projectile interception still OPEN.|
+|P14|KEEP/VERIFY: distinct roots/families on same victim produce formation|power .09|Actual shield-epoch branch uses shield-only grant tested; cross plane otherwise.|
+|P16|KEEP: autonomous guardian forms/one entity per owner|lifetime +.25s|Existing finite owner-bound attacks/intercepts/expiry; no free owner action.|
+|P18|KEEP: typed pending packet hold or actual linked interrupt|cooldown .055|Interrupt-immune retains original timing; actual line ward where appropriate.|
+|P22|KEEP: omen, jackpot, independent delayed phases|power .10|No per-hit re-roll or recursive child.|
+|P24|KEEP: paid predecessor gates next ground stage/dragon breath|power .09|No chain after failed stage; actual completed heavy root contact.|
+|P26|REFINE: return shadow from legal second anchor beyond contact|power .08|Stationary Boss reverse forced variant now actual paid210.056; no duplicate parent grant; forced fixture not natural odds.|
+|P28|REFINE: low HP / completed contact transformation and F06 sacrifice entry|heal .12|Actual optional candidate at HP<=55, >12, lawful cancellation and cooldown; pay12 actual HP once; heal actual missing HP only. No resurrection.|
+|P30|KEEP: finite mountain domain + independent closure|ward .12|Shared protection pool within actual geometry; no unused ward-to-HP conversion.|
+
+Disposition is creative/model candidate recommendation, not 29 owner decisions, not blanket checklist PASS. Existing 12/18 dossier and earlier cards remain the authority; this is scoped delta in existing dossier, not a new checklist. No VFX asset creation. Later scripts retain actual cast/release/contact/expiry anchors, add P09 actual moving source path and P12 actual polyline, P26 second anchor, P07 ground anchor and P28 explicit sacrifice cue.
+
+### Actual mixed loadouts, AI and long hunt
+
+Six optional comparison profiles: Cuồng Đao F01/F10/F20/F29 + P02/P22/P24/P28; Phong Đao F03/F07/F21/F27 + P04/P12/P26; Hộ Sơn F05/F06/F13/F15 + P07/P16/P30; Phá Cương F01/F08/F11/F19 + P09/P14/P18; Huyết Ảnh F03/F06/F11/F27 + P02/P09/P26/P28; Thiên Mệnh F13/F19/F20/F29 + P04/P16/P18/P22/P24/P30. All six may learn all13 P; learning fixture not equipped P slots or fixed school branches. Explicit legal per-owner F/P lists, distinct action roots, one world. DT16 AI uses visible current target positions/LOS/HP/shield, actual pending source/target telegraph, ward geometry and expiry, Nối Đà/finisher/omen, legal range and step plan. Finite defense reservation is scheduling hint, never intercept/interrupt receipt. No future-position oracle. Passive source and state owner-specific. Current utility weights remain candidates; no universal optimal policy or exact reservation of all incoming packets claimed.
+
+Final direct JS B4: mixed 60s natural seed73 high-HP boss, pressure fixture, 547 roots, 307 AI choices, 217597.03 HP damage, owners HP100/78/100/92/100/72. Same six F profiles all13 learned: 1016 roots,282 AI choices,367832.47 HP damage, all HP100. Not direct comparison with Độc or Kiếm damage. Same wave world (10 foes/wave): mixed three waves HP950 raw12 clears30/30 at10.95s; all13 five waves HP1500 raw20 clears50/50 at22.60s; wall HP950 raw12 clears10/10 at6.95s. These fast clear cases show transition and behavior, not strong survival test. Strong pressure HP15000 raw32, mixed partial P: 1/10 kills, wipe first wave at10.20s, no artificial retry/reset. Distinct pressure/health/entitlements intentionally disclosed, not comparable balance. No HP reset at spawn; legitimate queued healing may settle between waves, dead remain dead and unique IDs, previous wave empty before spawn. Real hostile target approach/telegraph and reciprocal range/LOS, simplified sampled portal path (not native NavMesh).
+
+Targeted actual receipts: F10/F06 cancellation DT16 unit112.112, paid112.112, discard896.896, P28 optional HP cost12 after legitimate cancel; P07 matched actual displacement on/off above; F11 scar raw/absorbed324.632 actualHP0 and P14 shield-only234.696 actualHP0 in fixture; P26 forced back paid210.056 on stationary Boss; P09 one paid source-follow judge; P12 one actual sampled-segment sweep in moving test; E Nhân L1 502.08 vs L100 645.7752 HP damage in matched8s. At 18 representative age/mastery points all29 axis values monotonic by direction; sampled axes not proof every branch at all milestones. Three exact DT15 snapshots per final patch (three realms, dt16 disabled) retained; B1–B4 scoped checks only. Final Chromium status from checkpoint, no invented evidence.
+
+### SK07 proposal and explicit remaining gates
+
+Recommend grouped owner creative closure **candidate**, retaining 29 implemented families, six optional style profiles and DT16 scope. Do not infer owner approval. Remaining creative/model risk: exact P07 projectile interception (not implemented, typed displacement proven), native physical/continuous trajectories and line/collision/terrain contracts, P16/P09 movement simplified and source entitlement, rare exhaustive combinations/shield expiry/LOS corners not fully sampled, AI tactical survival against strong mobs still OPEN, full per-family independent mastery storage/learning/practice/economy not modeled, no numerical power lock. No forced equal DPS. VFX scripts only, final assets/animation and native art/contract separate. No reopen Kiếm/Độc or Save/CF02/HOLD. If owner closes creative scope, keep these explicit downstream items and transfer to Song Đao only with explicit scope. No production of Song Đao now.
