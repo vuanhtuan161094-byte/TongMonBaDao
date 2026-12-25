@@ -118,6 +118,16 @@ for row in m['lanterns']:
 lamp=np.clip(lamp,0,1)
 atlas=np.stack((height,fog,lamp,coverage),axis=-1)
 Image.fromarray(np.uint8(np.clip(atlas,0,1)*255),'RGBA').save(n/'atmosphere_fields.png')
+# Source road mask via inverse projection of the measured terrain.
+# Roof/fixture heights reject non-ground pixels; a soft edge avoids patch seams.
+road=np.zeros((h,w),np.float32)
+for row in m['roads']:
+    x,y,ww,hh=row['rect']
+    dx=np.minimum(xy[...,0]-x,x+ww-xy[...,0])
+    dy=np.minimum(xy[...,1]-y,y+hh-xy[...,1])
+    road=np.maximum(road,np.clip(np.minimum(dx,dy)/0.75,0,1))
+road*=np.clip(1-height*9,0,1)*coverage*(1-wet)
+Image.fromarray(np.uint8(road*255),'L').save(n/'atmosphere_road.png')
 # Mirror upper shoreline along projected water boundary. Art proxy, not a
 # physical reflected camera: only use inside exact water polygon.
 rgb=np.asarray(art.convert('RGB')); refl=np.zeros((h,w,4),np.uint8)
@@ -137,6 +147,6 @@ def noise(k):
 def fbm():
     return sum(noise(k)*a for k,a in [(4,.50),(8,.27),(16,.15),(32,.08)])
 Image.fromarray(np.uint8(np.stack((fbm(),fbm(),fbm()),axis=-1)*255),'RGB').save(n/'atmosphere_noise.png')
-doc={'schema':'tmb.tsm05.atmosphere.v1','source_sha256':pin,'base_manifest_sha256':base,'native_manifest_sha256':sha(n/'manifest.json'),'geometry_sha256':r['geometry_sha256'],'corrected_compounds':[q['key'] for q in r['repaired']],'size':[w,h],'files':{name:sha(n/name) for name in ['atmosphere_fields.png','atmosphere_reflection.png','atmosphere_noise.png']},'water_polygons':len(m['water']),'lantern_anchors':len(m['lanterns']),'method':'source AABB height proxy + terrain/water fog + source lantern field + shoreline art mirror; not physical depth or planar reflection'}
+doc={'schema':'tmb.tsm05.atmosphere.v1','source_sha256':pin,'base_manifest_sha256':base,'native_manifest_sha256':sha(n/'manifest.json'),'geometry_sha256':r['geometry_sha256'],'corrected_compounds':[q['key'] for q in r['repaired']],'size':[w,h],'files':{name:sha(n/name) for name in ['atmosphere_fields.png','atmosphere_reflection.png','atmosphere_noise.png','atmosphere_road.png']},'water_polygons':len(m['water']),'lantern_anchors':len(m['lanterns']),'method':'source AABB height proxy + terrain/water fog + source lantern field + shoreline art mirror; not physical depth or planar reflection'}
 write(n/'atmosphere_manifest.json',doc)
 print('TSM05_ATMOSPHERE_SOURCE',json.dumps(doc),flush=True)
