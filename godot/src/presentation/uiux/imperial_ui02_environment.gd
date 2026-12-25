@@ -42,9 +42,75 @@ var _ambient_audio: Array[AudioStreamPlayer] = []
 var _audio_enabled := false
 var _glow_texture: Texture2D
 var _premium_atmosphere := false
+var _storm_wait := 1.7
+var _bolt_age := 99.0
+var _lightning := 0.0
+var _lightning_side := 0.5
+var _strike_count := 0
+var _thunder_wait := -1.0
+var _thunder_count := 0
+var _thunder_player: AudioStreamPlayer
+var _storm_rng := RandomNumberGenerator.new()
+
+# One original, finite rumble sample; no external recording or loop.
+func _thunder_sample() -> AudioStreamWAV:
+    var rate := 22050
+    var count := rate*4
+    var bytes := PackedByteArray()
+    bytes.resize(count*2)
+    var rng := RandomNumberGenerator.new()
+    rng.seed=260517
+    var bass := 0.0
+    var rumble := 0.0
+    for i in range(count):
+        var t := float(i)/float(rate)
+        var white := rng.randf_range(-1.0,1.0)
+        bass=lerpf(bass,white,0.014)
+        rumble=lerpf(rumble,white,0.085)
+        var attack := smoothstep(0.0,0.07,t)
+        var tail := exp(-t*1.35)*(1.0-smoothstep(3.1,4.0,t))
+        var crack := rumble*exp(-t*9.0)*0.28
+        var low := bass*1.9+sin(t*TAU*43.0)*0.09
+        var wave := (low*(0.75+0.25*sin(t*4.7))+crack)*attack*tail
+        bytes.encode_s16(i*2,roundi(clampf(wave,-0.64,0.64)*32767.0))
+    var clip := AudioStreamWAV.new()
+    clip.format=AudioStreamWAV.FORMAT_16_BITS
+    clip.mix_rate=rate
+    clip.data=bytes
+    return clip
+
+func _sync_storm(delta: float, strength: float) -> void:
+    _lightning=0.0
+    if not _premium_atmosphere or strength<0.55 or QUALITY.reduced_motion:
+        _storm_wait=1.7
+        _bolt_age=99.0
+        _thunder_wait=-1.0
+        if is_instance_valid(_thunder_player):
+            _thunder_player.stop()
+        return
+    _storm_wait-=maxf(delta,0.0)
+    _bolt_age+=maxf(delta,0.0)
+    if _storm_wait<=0.0:
+        _bolt_age=0.0
+        _strike_count+=1
+        _lightning_side=_storm_rng.randf_range(0.22,0.78)
+        _storm_wait=_storm_rng.randf_range(8.0,14.0)
+        _thunder_wait=_storm_rng.randf_range(0.8,1.6)
+    # Single soft flash, no rapid flicker. Reduced-motion disables both
+    # the bolt and flash; thunder follows the existing audio opt-in.
+    _lightning=(1.0-smoothstep(0.05,0.48,_bolt_age))*strength*0.78
+    if _thunder_wait>=0.0:
+        _thunder_wait-=maxf(delta,0.0)
+        if _thunder_wait<=0.0:
+            _thunder_wait=-1.0
+            if _audio_enabled and is_instance_valid(_thunder_player):
+                _thunder_player.play()
+                _thunder_count+=1
+
 
 func enable_premium_atmosphere(reflection: Texture2D, noise: Texture2D, origin: Vector2, span: Vector2) -> void:
     _premium_atmosphere=true
+    _storm_rng.seed=260525
     _weather_material.set_shader_parameter("precipitation_only",true)
     for row: Dictionary in _water:
         var mat: ShaderMaterial=row["material"]
@@ -155,6 +221,13 @@ func _ambient_loop(kind: int) -> AudioStreamWAV:
 
 func _set_ambient_audio(enabled: bool) -> void:
     _audio_enabled=enabled
+    if enabled and not is_instance_valid(_thunder_player):
+        _thunder_player=AudioStreamPlayer.new()
+        _thunder_player.stream=_thunder_sample()
+        _thunder_player.volume_db=-12.0
+        add_child(_thunder_player)
+    if not enabled and is_instance_valid(_thunder_player):
+        _thunder_player.stop()
     if enabled and _ambient_audio.is_empty():
         for i in range(3):
             var player := AudioStreamPlayer.new()
@@ -316,7 +389,8 @@ func living_world_receipt() -> Dictionary:
         "water_polygons":_water.size(),"road_patches":_road_patches.size(),
         "source_lantern_anchors":_space.imperial_fx_lanterns.size(),"audio_opt_in":_audio_enabled,
         "wetness":_wetness,"snow_cover":_snow_cover,"reduced_motion":QUALITY.reduced_motion,
-        "premium_atmosphere":_premium_atmosphere,"effects_enabled":QUALITY.effects_enabled}
+        "premium_atmosphere":_premium_atmosphere,"effects_enabled":QUALITY.effects_enabled,
+        "lightning":_lightning,"lightning_side":_lightning_side,"strike_count":_strike_count,"thunder_count":_thunder_count}
 
 
 static func living_weather_at(seconds: float) -> Dictionary:
@@ -374,6 +448,7 @@ func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector
         return
     _weather_surface.visible = permitted
     if not permitted:
+        _sync_storm(0.0,0.0)
         _mix_ambient(false)
         return
     if not QUALITY.reduced_motion and _weather_preview < 0.0:
@@ -393,7 +468,16 @@ func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector
             snapshot[key] = lerpf(float(_weather_last.get(key,snapshot[key])),float(snapshot[key]),minf(1.0,delta*2.8))
     _weather_last = snapshot
     _wetness = move_toward(_wetness,float(snapshot["rain"]),delta*(0.45 if float(snapshot["rain"])>_wetness else 0.09))
-    _snow_cover = move_toward(_snow_cover,float(snapshot["snow"]),delta*0.24)
+    var snow_target := float(snapshot["snow"])
+    # Falling snow and settled coverage are independent; melt more slowly
+    # after precipitation ends. No seasonal simulation or Save mutations.
+    var melt_rate := 0.11+float(snapshot["rain"])*0.07
+    _snow_cover = move_toward(_snow_cover,snow_target,delta*(0.24 if snow_target>_snow_cover else melt_rate))
+    _sync_storm(delta,float(snapshot["storm"]))
+    if _premium_atmosphere:
+        _weather_material.set_shader_parameter("lightning",_lightning)
+        _weather_material.set_shader_parameter("lightning_side",_lightning_side)
+        _weather_material.set_shader_parameter("lightning_bolt",1.0-smoothstep(0.08,0.30,_bolt_age) if _lightning>0.0 else 0.0)
     if is_instance_valid(_weather_label) and _weather_panel.visible:
         _weather_label.text = str(snapshot["label"])
     for key: String in WEATHER_KEYS:
