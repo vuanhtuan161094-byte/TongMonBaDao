@@ -2686,7 +2686,11 @@ func _capture_tsm05_source(out: String) -> void:
     host.size=Vector2(1280,720)
     host.clip_contents=true
     root.add_child(host)
-    var layer: Node2D=load("res://src/presentation/p3/tsm05_native_source.gd").new()
+    var source_script := load("res://src/presentation/p3/tsm05_native_source.gd") as Script
+    if source_script==null or not source_script.can_instantiate():
+        _fail("TSM05 source consumer cannot instantiate; stop capture immediately.")
+        return
+    var layer: Node2D=source_script.new()
     host.add_child(layer)
     if not bool(layer.call("configure",host)):
         _fail("TSM05 source manifest or native assets missing; no old map fallback.")
