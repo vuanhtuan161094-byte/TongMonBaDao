@@ -202,7 +202,40 @@ jobs:
           sparse-checkout: |
             tools/game-production/character-studio/blackmyth_native_conversion.py
           sparse-checkout-cone-mode: false
-      - name: Convert verified native packages using pinned CUE4Parse release
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build pinned CUE4Parse with editor section correction
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = Join-Path $env:RUNNER_TEMP cue-source
+          git init -q $src
+          git -C $src fetch --depth 1 https://github.com/joric/CUE4Parse.CLI.git ab447bbcd4e11f426c41c417cacd937fab71c789
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src checkout -q --detach FETCH_HEAD
+          if ((git -C $src rev-parse HEAD) -ne 'ab447bbcd4e11f426c41c417cacd937fab71c789') { throw 'Converter pin mismatch' }
+          git -C $src submodule update --init --recursive --depth 1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          @'
+          import pathlib,os
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"cue-source/CUE4Parse-Conversion/Dto/MeshLodDto.SkeletalMesh.cs"
+          s=p.read_text(encoding="utf-8-sig")
+          for a,b in [
+           ("var vertexCount = lod.VertexBufferGPUSkin.GetVertexCount();","var vertexCount = lod.VertexBufferGPUSkin?.GetVertexCount() ?? 0;"),
+           ("var v = lod.Sections[chunkIndex].SoftVertices[chunkVertexIndex++];","var v = lod.Sections[chunkIndex - 1].SoftVertices[chunkVertexIndex++];"),
+           ("var extraUvs = new FMeshUVFloat[Math.Max(0, lod.NumTexCoords - 1)][];","if (vertexCount == 0) throw new InvalidOperationException(\"No source vertices or GPU vertex buffer\");\n        if (bUseVerticesFromSections && lod.Sections.Any(s => s.NumVertices != s.SoftVertices.Length)) throw new InvalidOperationException(\"Editor section vertex count mismatch\");\n        var extraUvs = new FMeshUVFloat[Math.Max(0, lod.NumTexCoords - 1)][];")
+          ]:
+           assert s.count(a)==1,a
+           s=s.replace(a,b)
+          p.write_text(s,encoding="utf-8")
+          '@ | python -X utf8 -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src diff --stat
+          dotnet publish "$src/CUE4Parse.CLI/CUE4Parse.CLI.csproj" -c Release -p:CliVersion=0.2.0 -o "$env:RUNNER_TEMP/cue-patched"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "BLACKMYTH_PATCHED_CLI=$env:RUNNER_TEMP/cue-patched/CUE4Parse.CLI.exe" >> $env:GITHUB_ENV
+      - name: Convert verified native packages using corrected converter
         shell: pwsh
         run: |
           python -X utf8 tools/game-production/character-studio/blackmyth_native_conversion.py
