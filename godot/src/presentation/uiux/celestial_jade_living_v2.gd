@@ -182,8 +182,8 @@ static func native_component_theme(body: Font, strong: Font) -> Theme:
     var theme := component_theme(body).duplicate() as Theme
     for role in ["CJNativePrimary","CJNativeTab","CJNativeTabSelected"]:
         theme.set_type_variation(role,"Button")
-        var primary := role == "CJNativePrimary"
-        var selected := role == "CJNativeTabSelected"
+        var primary: bool = role == "CJNativePrimary"
+        var selected: bool = role == "CJNativeTabSelected"
         var base := "button_normal" if primary else ("tab_selected" if selected else "tab_normal")
         var normal := native_style(base)
         if normal != null:
