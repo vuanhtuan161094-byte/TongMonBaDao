@@ -1,0 +1,97 @@
+name: TEC01 AI01 focused combat utility
+on:
+  push:
+    branches: [qa/doc-utility-ai-20261225]
+    paths: [.github/workflows/tec01-utility-ai.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual model and AI selector
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json, subprocess, base64, hashlib, math
+          src=Path('docs/design/skill_studio/research/Doc_Tu_Total_Creative_Design_DT02.html').resolve()
+          blob='8932850863733de68e59769e010e992d24aa9cbe'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(name,passed,details=None):
+              checks.append(dict(name=name,passed=bool(passed),details=details))
+              if not passed:print('FAIL',name,details,flush=True)
+          def run(page,name,opts,duration,ai):
+              z=page.evaluate('o=>createCombatSandbox(o.opts).run(o.duration)',dict(opts=dict(opts,ai=ai),duration=duration))
+              initial=page.evaluate('o=>createCombatSandbox(o).snapshot()',dict(opts,ai=ai))
+              roots=z['roots'];st=z['stats'];acts=z['actions']
+              check(name+' '+ai+' conservation',len({r['id'] for r in roots})==len(roots) and all(abs(r['grant']-r['paid']-r['remaining']-r['neutralized']-r['discard'])<1e-6 and min(r['remaining'],r['paid'],r['neutralized'],r['discard'])>=-1e-6 for r in roots))
+              check(name+' '+ai+' actual HP',abs(st['damage']-sum(b['maxHp']-b['hp'] for b in z['enemies']))<1e-5)
+              check(name+' '+ai+' legal actions',all(r['skill'] in z['actors'][r['owner']-1]['kit'] for r in roots) and all(all(b['t']+1e-7>=a['free'] for a,b in zip(xs,xs[1:])) for i in range(1,7) for xs in [[a for a in acts if a['owner']==i]]))
+              moves=[x for x in z['aiTrace'] if x['kind']=='move']
+              check(name+' '+ai+' movement step budget',all(math.hypot(x['from']['x']-x['to']['x'],x['from']['y']-x['to']['y'])<=.070001 for x in moves) and len({(x['owner'],x['t']) for x in moves})==len(moves))
+              sig=[(b['id'],b['x'],b['y'],b['hp'],b['gongBase']) for b in initial['enemies']]
+              row=dict(name=name,ai=ai,t=z['t'],damage=st['damage'],hp=[a['hp'] for a in z['actors']],kills=sum(b['hp']<=0 for b in z['enemies']),actions=len(acts),metrics=z['aiMetrics'],incoming=len(z['incoming']),enemyStart=sig)
+              cases.append(row);return row
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1,record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              inputs=[('neutral',dict(bossHp=100000),20),('boss120',dict(pressure=True,long=True,castPhase=True),120),('pack1000',dict(scene='pack',pressure=True,packHp=1000),60),('pack650',dict(scene='pack',pressure=True,packHp=650),60),('pack1600',dict(scene='pack',pressure=True,packHp=1600),60),('human',dict(scene='pack',pressure=True,packHp=1000,age=0,level=75),60),('immortal',dict(scene='pack',pressure=True,packHp=1000,age=1,level=75),60),('wall',dict(scene='pack',pressure=True,packHp=1000,wall=True),60)]
+              rows={}
+              for name,o,duration in inputs:
+                  for ai in ['legacy','utility']:rows[name,ai]=run(page,name,o,duration,ai)
+                  check(name+' identical enemy start',rows[name,'legacy']['enemyStart']==rows[name,'utility']['enemyStart'])
+              check('neutral exact',rows['neutral','legacy']['damage']==rows['neutral','utility']['damage'])
+              a,b=rows['boss120','legacy'],rows['boss120','utility'];check('boss120 no regression total damage and survival',b['damage']>=a['damage'] and all(x>0 for x in b['hp']))
+              for name in ['pack1000','pack650','human','immortal']:
+                  a,b=rows[name,'legacy'],rows[name,'utility'];check(name+' full clear six alive and faster',b['kills']==10 and all(x>0 for x in b['hp']) and b['t']<a['t'])
+              a,b=rows['pack1600','legacy'],rows['pack1600','utility'];check('strong pack improves without full survival claim',b['kills']==10 and sum(x>0 for x in b['hp'])==5 and a['kills']<10)
+              check('wall partial improvement only',rows['wall','utility']['damage']>rows['wall','legacy']['damage'])
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for ai in ['legacy','utility']:
+                  page.evaluate("""a=>{TEC01.selectFamily('E');let e=id=>document.getElementById(id);e('tecAge').value='2';e('tecMastery').value='75';e('tecScene').value='pack';e('teamBuildMode').value='long';e('tecAI').value=a;TEC01.reset()}""",ai)
+                  check(ai+' actual selector',page.evaluate('TEC01.observe().aiMode')==ai)
+                  for i in range(100):
+                      page.evaluate('TEC01.run(.2)')
+                      if i%4==0:page.wait_for_timeout(30)
+                  snap(ai+'-pack')
+                  if ai=='utility':
+                      check('actual UI utility decisions',page.evaluate('TEC01.observe().aiMetrics.casts')>0)
+                      page.screenshot(path=str(out/'full-ui.png'))
+              page.evaluate("""()=>{TEC01.selectFamily('E');let e=id=>document.getElementById(id);e('tecAge').value='2';e('tecMastery').value='75';e('tecScene').value='boss';e('teamBuildMode').value='long';e('tecAI').value='utility';TEC01.reset()}""")
+              for i in range(80):
+                  page.evaluate('TEC01.run(.2)')
+                  if i%4==0:page.wait_for_timeout(20)
+              snap('utility-boss')
+              check('no JS page errors',not errors,errors)
+              video=page.video;context.close();video.save_as(str(out/'runtime.webm'))
+              p=Path(video.path())
+              if p.name!='runtime.webm':p.unlink(missing_ok=True)
+              browser.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-utility-ai-evidence
+          path: evidence/
+          if-no-files-found: error
