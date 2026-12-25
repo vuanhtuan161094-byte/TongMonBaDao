@@ -34,7 +34,7 @@ void fragment(){
     float t=TIME*motion;
     float night=1.0-daylight;
     vec2 wind_dir=vec2(1.0,0.38);
-    vec2 drift=wind_dir*t*(0.003+wind*0.007);
+    vec2 drift=wind_dir*t*(0.012+wind*0.016);
     vec3 n=texture(optical_noise,p*vec2(2.3,1.65)-drift).rgb;
     vec3 n2=texture(optical_noise,p*vec2(5.8,2.8)-drift*0.42+vec2(0.27,0.63)).rgb;
     // Two drifting cloud scales attenuate the direct light on the ground.
@@ -42,14 +42,20 @@ void fragment(){
     float cloud=smoothstep(0.45-overcast*0.16,0.72-overcast*0.08,n.r);
     float high_cloud=smoothstep(0.52,0.79,n2.b);
     float cloud_cover=clamp(cloud*0.74+high_cloud*0.26,0.0,1.0);
-    float beam=1.0-cloud_cover*(0.22+overcast*0.35);
+    float beam=1.0-cloud_cover*(0.38+overcast*0.26);
     vec2 light_dir=normalize(vec2(mix(-0.85,0.85,sun_side),-0.55));
     float ha=texture(fields,p+light_dir*field_texel*2.5).r;
     float hb=texture(fields,p-light_dir*field_texel*2.5).r;
     // Low amplitude height relief: avoids inventing hard 3D cast shadows.
     float relief=clamp((hb-ha)*2.4,-0.22,0.24);
-    vec3 ambient=mix(vec3(0.20,0.28,0.44),vec3(0.67,0.72,0.76),daylight);
-    vec3 day_key=mix(vec3(0.43,0.40,0.34),vec3(0.82,0.43,0.15),warmth);
+    // Dawn: pale honey light and cool humid fill. Sunset: low amber key
+    // and cooler, dimmer indirect illumination. Driven by solar side.
+    float evening=smoothstep(0.55,0.94,sun_side)*warmth;
+    float morning=(1.0-smoothstep(0.06,0.45,sun_side))*warmth;
+    vec3 day_fill=mix(vec3(0.67,0.72,0.76),vec3(0.43,0.47,0.61),evening*0.82);
+    vec3 ambient=mix(vec3(0.14,0.23,0.40),day_fill,daylight);
+    vec3 warm_key=mix(vec3(0.90,0.65,0.31),vec3(1.18,0.39,0.09),evening);
+    vec3 day_key=mix(vec3(0.43,0.40,0.34),warm_key,warmth);
     vec3 moon_key=vec3(0.10,0.19,0.37)*(1.0-overcast*0.65);
     vec3 key=mix(moon_key,day_key,daylight)*(1.0-overcast*0.66)*beam;
     vec3 linear_src=pow(max(src.rgb,vec3(0.0)),vec3(2.2));
@@ -71,13 +77,14 @@ void fragment(){
     float low=exp(-f.r*7.5);
     float bank=smoothstep(0.37,0.72,n.g*0.67+n2.r*0.33);
     float wisps=smoothstep(0.48,0.76,n2.b)*0.38;
-    float density=(mist*0.92+night*0.37+warmth*0.19+rain*0.10)*f.g;
+    float density=(mist*0.92+night*0.38+morning*0.30+evening*0.065+rain*0.10)*f.g;
     float tau=density*(0.22+bank*1.5+wisps)*low;
     float extinction=clamp(1.0-exp(-tau),0.0,0.57);
     float mu=clamp(dot(normalize(p-vec2(0.5)+vec2(0.001)),light_dir)*0.50+0.38,-0.95,0.93);
     float scatter=clamp(phase_mie(mu,0.48)*0.32,0.15,0.90);
-    vec3 air_day=mix(vec3(0.55,0.68,0.74),vec3(0.96,0.57,0.26),warmth);
-    vec3 air_night=vec3(0.24,0.40,0.64);
+    vec3 warm_air=mix(vec3(0.91,0.77,0.51),vec3(0.94,0.40,0.17),evening);
+    vec3 air_day=mix(vec3(0.55,0.68,0.74),warm_air,warmth);
+    vec3 air_night=vec3(0.20,0.37,0.64);
     vec3 air=mix(air_night,air_day,daylight)*(0.52+scatter*0.61)*beam;
     air+=vec3(1.0,0.42,0.10)*lamp*0.20;
     lit=mix(lit,air,extinction);
