@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       authorization_tag:
-        description: 'Explicit art scope tag: [tsm04-assembly], [tsm04-toolchain53] or [tsm05-craft-transfer], [tsm05-runtime-source]'
+        description: 'Explicit art scope tag: [tsm04-assembly], [tsm04-toolchain53] or [tsm05-craft-transfer], [tsm05-runtime-source] or [tsm05-runtime-review]'
         required: true
         type: string
       legacy_toolchain:
@@ -477,3 +477,72 @@ jobs:
           name: TSM05-native-source-${{ github.sha }}
           path: ${{ runner.temp }}/tsm05-native/
           retention-days: 30
+
+  tsm05_native_review:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-runtime-review]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-runtime-review]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require exact TSM05 source export, never restore old MAP01
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          upstream=51700005302
+          expected=c2b1d95bfd9db40b1864b2c1b94da660df0cba78
+          for i in $(seq 1 120); do
+            row="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$upstream")"
+            test "$(jq -r .head_sha <<< "$row")" = "$expected"
+            if test "$(jq -r .status <<< "$row")" = completed; then
+              test "$(jq -r .conclusion <<< "$row")" = success
+              break
+            fi
+            if test "$i" -eq 120; then exit 1; fi
+            sleep 30
+          done
+      - name: Restore actual TSM05 native asset pack
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-native-source-c2b1d95bfd9db40b1864b2c1b94da660df0cba78
+          run-id: 51700005302
+          github-token: ${{ github.token }}
+          path: godot/art/map01/tsm05_native
+      - name: Install pinned native Godot and import source
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 ffmpeg
+          bash tools/qa/install_godot_linux.sh
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+      - name: Actual TSM05 native source review with existing Living World and weather selector
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/tsm05-runtime-review"
+          mkdir -p "$OUT"
+          DATA="$(mktemp -d "$RUNNER_TEMP/tsm05-review.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
+          set +e
+          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if test -s "$RUNNER_TEMP/tsm05.avi"; then
+            ffmpeg -y -loglevel error -i "$RUNNER_TEMP/tsm05.avi" -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart "$OUT/TSM05_LivingWorld_NativeSource.mp4"
+            ffprobe -v error -show_entries stream=width,height,nb_frames,r_frame_rate,duration -of json "$OUT/TSM05_LivingWorld_NativeSource.mp4" > "$OUT/movie_metadata.json"
+          fi
+          test "$status" -eq 0
+          test -s "$OUT/tsm05_source_runtime_receipt.json"
+          test -s "$OUT/TSM05_LivingWorld_NativeSource.mp4"
+          test "$(find "$OUT" -maxdepth 1 -name '*.png' | wc -l)" -ge 9
+          (cd "$OUT" && sha256sum *.png *.mp4 *.json > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSM05-living-world-native-review-${{ github.sha }}
+          path: ${{ runner.temp }}/tsm05-runtime-review/
+          if-no-files-found: warn
+          retention-days: 14
