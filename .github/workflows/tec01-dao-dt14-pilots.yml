@@ -1,0 +1,101 @@
+name: DT14 Blade passive pilot browser
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - '.github/workflows/tec01-dao-dt14-pilots.yml'
+      - 'docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dao-dt14-browser]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused Chromium evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/dt14"
+          python - <<'PY'
+          import os, json, pathlib, hashlib
+          from playwright.sync_api import sync_playwright
+          p=pathlib.Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'dt14'
+          report={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'cases':[],'errors':[]}
+          allp=['P02','P04','P16','P22','P26','P28']
+          kit=dict(f01=True,f03=True,f07=True,f10=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True)
+              page=browser.new_page(viewport={'width':1440,'height':900})
+              page.on('pageerror',lambda e:report['errors'].append(str(e)))
+              page.goto(p.as_uri())
+              def run(name,options,seconds,predicate,shot=False):
+                  args={'age':2,'level':100,'move':False,'seed':73,**options}
+                  s=page.evaluate('([o,n])=>{TEC01.reset(o);return TEC01.run(n)}',[args,seconds])
+                  assert all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 for r in s['roots']),name+' grant'
+                  assert predicate(s),name
+                  report['cases'].append({'name':name,'stats':s['stats'],'hp':[a['hp'] for a in s['actors']],'forms':[{'skill':r.get('skill'),'form':r.get('form'),'sourceRoot':r.get('sourceRoot')} for r in s['roots'] if str(r.get('skill','')).startswith('P')]})
+                  if shot: page.locator('#tecCanvas').screenshot(path=str(out/(name+'.png')))
+                  return s
+              off=run('off',kit,25,lambda s:'learned' not in s)
+              for age in range(3):
+                  run('age'+str(age),{'age':age,'learned':allp,**kit},25,lambda s:s['stats']['pMorph']>0 and s['stats']['pSummon']>0 and s['stats']['pEcho']>0)
+              run('guardian_actual',{'learned':['P16'],'forceP':{'P16':'general'},'f01':True,'scene':'pilotThreat'},12,lambda s:s['stats']['pIntercept']>0 and s['stats']['pSpiritAttacks']>0)
+              run('blood_healing',{'learned':['P28'],'scene':'pilotThreat'},14,lambda s:s['stats']['pHeal']>0 and s['stats']['pMorph']>0)
+              run('wind_fusion',{'learned':['P04'],'forceP':{'P04':'converge'}},14,lambda s:any('hợp lưu' in q['kind'] for q in s['log']))
+              run('heaven_jackpot',{'learned':['P22'],'forceP':{'P22':'heaven'},'f01':True,'f10':True},25,lambda s:s['stats']['pJackpot']>0)
+              run('echo_triple',{'learned':['P26'],'forceP':{'P26':'triple'},'f01':True,'f10':True},20,lambda s:any(r.get('skill')=='P26' and r.get('form')=='triple' for r in s['roots']))
+              run('six_all',{'learned':allp,'team':True,**kit},25,lambda s:len({r['owner'] for r in s['roots'] if r.get('skill')=='P16'})==6,True)
+              run('immune',{'learned':allp,'immune':True,**kit},12,lambda s:s['stats']['damage']==0)
+              run('wall',{'learned':allp,'wall':True,**kit},12,lambda s:s['stats']['damage']==0)
+              run('owner_down',{'learned':['P16'],'scene':'pilotDown','f01':True},12,lambda s:s['actors'][0]['hp']==0 and all(z.get('expired') for z in s['spirits']))
+              # Capture the first actual drawn effect at its active phase rather than an idle end frame.
+              for label,opts,skill,form in [
+                ('wind',{'learned':['P04'],'forceP':{'P04':'converge'}},'P04','fusion'),
+                ('guardian',{'learned':['P16'],'forceP':{'P16':'general'},'f01':True},'P16','general-pillar'),
+                ('jackpot',{'learned':['P22'],'forceP':{'P22':'heaven'},'f01':True,'f10':True},'P22','heaven'),
+                ('echo',{'learned':['P26'],'forceP':{'P26':'triple'},'f01':True,'f10':True},'P26','triple'),
+                ('avatar',{'learned':['P28'],'scene':'pilotThreat'},'P28','avatar-cleave'),
+                ('combo',{'learned':['P02'],**kit},'P02','finisher')]:
+                  args={'age':2,'level':100,'seed':73,'move':False,**opts}
+                  hit=page.evaluate('([o,id,form])=>{TEC01.reset(o);for(let i=0;i<600;i++){let s=TEC01.run(.05);if(s.fx.some(x=>x.kind==="pilot"&&x.id===id&&x.form===form))return s.t;if(s.ended)break}return null}',[args,skill,form])
+                  if hit is not None:
+                      page.locator('#tecCanvas').screenshot(path=str(out/(label+'.png')))
+                  report['cases'].append({'capture':label,'time':hit,'forced':bool(opts.get('forceP'))})
+              page.close()
+              ctx=browser.new_context(viewport={'width':1440,'height':900},record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              page=ctx.new_page()
+              page.on('pageerror',lambda e:report['errors'].append(str(e)))
+              page.goto(p.as_uri())
+              page.evaluate('()=>{document.getElementById("tecAge").value="2";document.getElementById("tecMastery").value="100";for(let id of ["tecF01","tecF03","tecF07","tecF10","learnP02","learnP04","learnP16","learnP22","learnP26","learnP28"]){let e=document.getElementById(id);e.checked=true;e.dispatchEvent(new Event("change"))}document.getElementById("tecSpeed").value="2";document.getElementById("tecPlay").click()}')
+              page.wait_for_timeout(11500)
+              page.screenshot(path=str(out/'runtime-ui.png'),full_page=True)
+              report['video_state']=page.evaluate('()=>TEC01.observe().stats')
+              page.close()
+              ctx.close()
+              browser.close()
+          (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          assert not report['errors'],report['errors']
+          print(json.dumps({'cases':len(report['cases']),'errors':report['errors'],'sha256':report['sha256'],'captures':list(x.name for x in out.glob('*.png'))},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dao-dt14-pilot-runtime
+          path: ${{ runner.temp }}/dt14
+          retention-days: 7
+          if-no-files-found: warn
