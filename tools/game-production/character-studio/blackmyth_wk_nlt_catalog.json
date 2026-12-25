@@ -1,0 +1,3673 @@
+{
+  "source": "wendaining/BlackMyth_Wukong",
+  "pin": "8af668bc9c1f0f6302520570de29cd619cd753e2",
+  "scope": "WK_NLT_ONLY",
+  "files": [
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_HGS_WuKong_JGB_01_D.uasset",
+      "git_blob": "2a941ecc13b1a6e63496058c471fae063bd1907a",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_HGS_WuKong_JGB_01_DCZ.uasset",
+      "git_blob": "131a6253e7a6a870a71256f1e509db329c87d67e",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_HGS_WuKong_JGB_01_N.uasset",
+      "git_blob": "49e2d27c5eb369d220be1bd3a4f6b349bfbb7ede",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_HGS_WuKong_JGB_01_P.uasset",
+      "git_blob": "8a3d694d4ed79c87fa585495dceceeeec3e5aaa9",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Cloth_01_D.uasset",
+      "git_blob": "1c790f4154ca91494c915727c566a429871591be",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Cloth_01_DCZ.uasset",
+      "git_blob": "b7a2672472a1f7f43f1036266a0341ce8295f596",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Cloth_01_N.uasset",
+      "git_blob": "bc29136a9acbbc2306689d5281405d823bc92ee7",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Cloth_01_P.uasset",
+      "git_blob": "64f854bce9f4722bb7945599a81a549d51ac0ca1",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Leather_01_D.uasset",
+      "git_blob": "4b9bb2f6c9b6413f8a69f3a7db42a5143b232dc8",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Leather_01_DCZ.uasset",
+      "git_blob": "4cfda2cc6907679548632aa1ac985a89d533ff0a",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Leather_01_N.uasset",
+      "git_blob": "92f05b4b03ce0ff2ef9e0816ebef61e190656bf7",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Leather_01_P.uasset",
+      "git_blob": "188f0d7032436cd5b4511036f3c529910dcd1303",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Metal_01_D.uasset",
+      "git_blob": "cc547b55b195064d4ac2a1d2f80e71a9be0be549",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Metal_01_DCZ.uasset",
+      "git_blob": "0e561b3b86a0434cd47c0060fc7f957ade188d8c",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Metal_01_N.uasset",
+      "git_blob": "c2df4113eeab787f4abd5994266adcecde02b557",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Metal_01_P.uasset",
+      "git_blob": "14761b3f8af954febc2e8cee3884747fb4c60b3c",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Object_01_D.uasset",
+      "git_blob": "9233238fb7f6c7321da160791551f8d70abe0278",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Object_01_DCZ.uasset",
+      "git_blob": "2fff69fb31e00ee702f798199cf3c1ee0917a749",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Object_01_N.uasset",
+      "git_blob": "557d1477f3d38cef024824275ea7c65acb91c0d4",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Object_01_P.uasset",
+      "git_blob": "b8dfe242a18fd5e38964c8fbc876a952b1d73357",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Rope_01_D.uasset",
+      "git_blob": "a88ac2f3e17b0cde41d6506f24700b2a6b178272",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Rope_01_DCZ.uasset",
+      "git_blob": "603e5daa41bc42d58ffd93f05660d1365bb4b6cf",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Rope_01_N.uasset",
+      "git_blob": "3b92d2a67952769f43549b070f6625f26cd7aac8",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_WuKong_Rope_01_P.uasset",
+      "git_blob": "d0a44c9a81e8d175c06cff309fe9c179d7c70066",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_body_d.uasset",
+      "git_blob": "019a959b8069806a1c2f5fb4a4fd99b6ca77d888",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_body_dCZ.uasset",
+      "git_blob": "e5e8e877c7229146f48e013955d9ec850aa9ce75",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_body_n.uasset",
+      "git_blob": "72907750d5518055a27c11bbde9721cc60b40ac0",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_body_rsat.uasset",
+      "git_blob": "8d13ec30dc6b7c3acec6d5c7a78fd666d7623352",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_head_d.uasset",
+      "git_blob": "552320377195eb743d772f774c688492cb396554",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_head_dCZ.uasset",
+      "git_blob": "926224ef9e9cbee22036e8a1adac7a82009a56b5",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_head_n.uasset",
+      "git_blob": "23630387f4b4082f75709febcea2b1a968cd511f",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_head_rsat.uasset",
+      "git_blob": "80f19728d5dd3adb17b70c04c80ce1a039f2ed71",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_mouth_d.uasset",
+      "git_blob": "70aded4e47cc92580f4255d4ce9f6205c60bb8dc",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_mouth_dCZ.uasset",
+      "git_blob": "3d221c7fc2365e5b82c847f61445a6bb09cd65cc",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_mouth_n.uasset",
+      "git_blob": "8d44652e84aa1ad2d0cb80af5a1c04994f3aad5e",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/T_wukong_mouth_rsat.uasset",
+      "git_blob": "8ac314787c175f604f035646d8bdc7a7cde4a654",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/HairTexture_ambientocclusion.uasset",
+      "git_blob": "18c4ef0ea70815cfd23bd2afd5d35e9d2772c88b",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/HairTexture_basecolor.uasset",
+      "git_blob": "93bace377f3a338b3e975b14e31125214fa777a0",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/HairTexture_normal.uasset",
+      "git_blob": "7f2373843276074421320b4922fd2e15ffbd6433",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/T_WuKong_HuPi_haircards_Alpha.uasset",
+      "git_blob": "6e90769720b18962732e6032ff23d9d34664096e",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/T_wukong_hair_alpha.uasset",
+      "git_blob": "473ec41cf9c4a1148e7a71d959c4031541ad84d1",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/eyelashes_color_map_2k.uasset",
+      "git_blob": "341994a3fe980fd269f5f3ae37b2e3399d60ba6f",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/不透明头发CZ.uasset",
+      "git_blob": "de2954b6875ab3e1a64f397798566648f0639507",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/不透明头发CZ_2.uasset",
+      "git_blob": "019ec9fe7595daacbd24906ee00bf9fa3ac8e667",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/发CZ.uasset",
+      "git_blob": "ef6219ebc972fa18e6ee5fe75845e6c9e5b8d839",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/发CZ_2.uasset",
+      "git_blob": "48fa059fe3e7767dc7c8187f3b286b14973a966f",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/发CZ_Inst.uasset",
+      "git_blob": "2ad0f25e464e82e2aa4412055da124cc2d49f716",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/眉毛CZ.uasset",
+      "git_blob": "4dfde43f1a0a26580d2df9368972212a4dc1912e",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/透明CZ.uasset",
+      "git_blob": "32f47182547d4dd0990d2acb963eda05861f3601",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/发CZ/透明头发CZ.uasset",
+      "git_blob": "7d379004870a5442ebb989d1aa1d729c411cc58a",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/T_EyeIrisBaseColor.uasset",
+      "git_blob": "bb1c402098329c5339454157d178be825d63b0f2",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/T_EyeSclera_D.uasset",
+      "git_blob": "ae9062c26619c9e34f3ce2c7e73eebc71cbdbc4d",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/T_EyeSclera_N.uasset",
+      "git_blob": "d90bda6eb4739ca877a58a65e964bfe4b59b0f66",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/T_PSD_ZhiZhu_03_Eye_D.uasset",
+      "git_blob": "883b9d7247a9d10c4dd8a4abe808bd9a34702ef8",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/T_PSD_ZhiZhu_03_Eye_DCZ.uasset",
+      "git_blob": "7ff0a061e8aabb319e5a36aa22183603619ce490",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/T_PSD_ZhiZhu_03_Eye_N.uasset",
+      "git_blob": "35915bc62b4331a37c6af6a4f344fe6e5f1e1e00",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/T_PSD_ZhiZhu_03_Eye_P.uasset",
+      "git_blob": "6cd7ead9658b4f158571e1e4a192c2ebe083e6bd",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/眼睛CZ/眼睛01CZ.uasset",
+      "git_blob": "795bbab9210c356ce9214612feb2151424890971",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/CZ/透明眉毛.uasset",
+      "git_blob": "870ea54686618955fcc9da141ee1e76b35851dec",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/AM_Wukong_Resting.uasset",
+      "git_blob": "ffe59a16984db939741bd52e503adf3bf0186be3",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/AS_Wukong_V4_huaquan.uasset",
+      "git_blob": "5166bd6137e58bd68bcfcb8c2025bb5342dc409f",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V2/AM_Wukong_V2_potiangun_01.uasset",
+      "git_blob": "380ff7ede3f8a73908615e1f61c18b338f9ac177",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V2/AM_Wukong_V2_z4_STANCE.uasset",
+      "git_blob": "2db9b18349f5bd58e6add6fcd221ec14cfd5bbbe",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V2/AS_Wukong_V2_potiangun_01.uasset",
+      "git_blob": "6f674fed84359a7c137ec4db2a05c9f7230a75e4",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V2/AS_Wukong_V2_z4.uasset",
+      "git_blob": "8f2e431221e54c097c15c38cd89150182af044c0",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V3/AM_Wukong_V3_q1.uasset",
+      "git_blob": "34d0af8c4226c1cd825bf99298995f9e70bbbc4d",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V3/AM_Wukong_V3_q2.uasset",
+      "git_blob": "c9a9a9ae6a1c85d88ff5ba4fd21a8bebf61a502c",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V3/AM_Wukong_V3_q3.uasset",
+      "git_blob": "dd465ebb9c085fe0f2f202af973a683b84fd29ff",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V3/AS_Wukong_V3_q1.uasset",
+      "git_blob": "7ea72317274a1cb486daa5db85f5442fbcbe4493",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V3/AS_Wukong_V3_q2.uasset",
+      "git_blob": "f7e10c4a44033d2b4e9ca62889796c402f563502",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V3/AS_Wukong_V3_q3.uasset",
+      "git_blob": "da0625050184901fd449fcaf21d4e02847937209",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V6/AM_Wukong_V6_q3_loop_hana.uasset",
+      "git_blob": "992f01d89cd627bb244f6d41359c4c7d01ec9134",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Attack/V6/AS_Wukong_V6_q3_loop.uasset",
+      "git_blob": "2ba43b0963d8575afb43f4049d2640c736d6757b",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Behit/AS_Wukong_V4_hit_l.uasset",
+      "git_blob": "e70bcc73278ff0de6814c5477b3160842f028473",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Behit/AS_Wukong_V4_hit_r.uasset",
+      "git_blob": "976ae6680c3bd3402f5fb212aa920768627c864c",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Behit/AS_Wukong_die.uasset",
+      "git_blob": "19386929b3e4eeaff6732f1f9c30e7c6d9d0520f",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Behit/AS_Wukong_hurt01.uasset",
+      "git_blob": "7213b24fb0cf160201047c440ca262074351c237",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AM_Wukong_V2_dodge_B.uasset",
+      "git_blob": "4eb475ce8781073e87c777b3081ddd360ebbb9f9",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AM_Wukong_V2_dodge_L.uasset",
+      "git_blob": "c23b819d05ebe6178a1fa4747187f8b9ef020b1f",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AM_Wukong_V2_dodge_R.uasset",
+      "git_blob": "ed538d5e2fc7642da68d6454e0b32d8ec55601fc",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AM_Wukong_dodge01.uasset",
+      "git_blob": "42c54f7672b15eaa13a6b72efb2be6b07715de48",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_bwalk_bwd.uasset",
+      "git_blob": "a9a7c03d6e0fcac609b57122a5a9f5ee07cef18f",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_bwalk_fwd.uasset",
+      "git_blob": "0b354fcb90fa78e7fcdfa4df4c8eb516af2822e2",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_bwalk_left.uasset",
+      "git_blob": "36243e59d8ff1e4edd85a7cd21bd01f1766d9a2d",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_bwalk_right.uasset",
+      "git_blob": "6e0d7944756852ae9df42d29964c7c74a2b7f585",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_dash.uasset",
+      "git_blob": "9952c3519e74d172ef70805c0d7898d6792141d9",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_dodge_B.uasset",
+      "git_blob": "3493c28f154dbc7969a6852c99e61ec8ed531408",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_dodge_L.uasset",
+      "git_blob": "a01c1a1b0c594277b46233424f56117a38cc5650",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_dodge_R.uasset",
+      "git_blob": "383065ee6b35990631db6ff79a7f9de45a959617",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V4_stand.uasset",
+      "git_blob": "46962434f4180deb138e4bc6acf528478da3d7fe",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_dodge01.uasset",
+      "git_blob": "ad7e0b5e5bef37cb248d00b92eca72d26aacb00c",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_stand01.uasset",
+      "git_blob": "93431eba32ed677e570e789aeb13e65820710b50",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Jump/AS_Wukong_V4_Fall_Loop.uasset",
+      "git_blob": "b130d9ae7dd66e91fb3117608929c2118537a11d",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/Montage/AM_Wukong_hurt02.uasset",
+      "git_blob": "273090e2f6b12fd4551524835217b26fecd5bc55",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/fashu/AM_WuKong_V2_heyao.uasset",
+      "git_blob": "a8a3b48597f4f1cc72437f54bf2de9cf52ed5019",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/fashu/AM_Wukong_chuimaoshu_01.uasset",
+      "git_blob": "c421b0d21260a3b0c95a5cdb508648e4bad099ca",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/fashu/AM_Wukong_dingshenshu_01_start.uasset",
+      "git_blob": "61bb4011e31cdbb882908b842088c3bcf68c834a",
+      "kind": "montage"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/fashu/AS_WuKong_V2_heyao.uasset",
+      "git_blob": "e6f7bf98932b425418de32e8a4e666e50d69c881",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/fashu/AS_Wukong_chuimaoshu_01.uasset",
+      "git_blob": "0edb3fb35b7b39c0fb7bdad9c16256aa2f4cb02e",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/动作/fashu/AS_Wukong_dingshenshu_01_start.uasset",
+      "git_blob": "d5c351a6d8c1833856efdc1ab3d7a70f1e83ca22",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/悟空_SK_Wukong_LOD0_001.uasset",
+      "git_blob": "8a3704af31bb568c1d82eb8ae08d1f13b457fd4d",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/悟空_SK_Wukong_LOD0_001_PhysicsAsset.uasset",
+      "git_blob": "c4e2061d71f262a6101f20536b61450f96150849",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空人/悟空_SK_Wukong_LOD0_001_Skeleton.uasset",
+      "git_blob": "30756cbc3e0d371687f90507a9f2e4ae6caba7bf",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/头/悟空头_SK_Wukong_head_born_mo.uasset",
+      "git_blob": "eeb4bca1222e480902e017cbecd3898abf26bdd0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/头/悟空头_SK_Wukong_head_born_mo_PhysicsAsset.uasset",
+      "git_blob": "8a2ecab145636f2d8bf068e5d1809ae3de91339f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/头/悟空头_SK_Wukong_head_born_mo_Skeleton.uasset",
+      "git_blob": "ff06ed7a150f84d1aac10ea6b8562578bc581864",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/头/悟空头发.uasset",
+      "git_blob": "f437d9ed63beb278ce4310f670f6f046d760b2c5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/NewBlueprint.uasset",
+      "git_blob": "8c26f2fb02f7ad8a620e6367fe8fc50c5a23bb08",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_pants_born_mo.uasset",
+      "git_blob": "47b4495ce0bb76ceccacad6d631590bee76b195b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_pants_born_mo_PhysicsAsset.uasset",
+      "git_blob": "cc8071fd9b9bf7de1aed3c895e35a669cbf2a316",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_pants_born_mo_Skeleton.uasset",
+      "git_blob": "1ba6bee0721b75930c766a1d043801599f346519",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_shoulder_born_mo.uasset",
+      "git_blob": "d0c721aee23ee064c5a070730ca48877e544ce24",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_shoulder_born_mo_Skeleton.uasset",
+      "git_blob": "6cb4789d416fd0cc8e9cc9542b6ecb8c2d417d2c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_upwear_born_mo.uasset",
+      "git_blob": "927fa1b41b6a1de9f2363f535e7d6dd284611cec",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_upwear_born_mo_PhysicsAsset.uasset",
+      "git_blob": "f30a1291dd2be956bfc39f0791a8f23da22aa9d9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_upwear_born_mo_Skeleton.uasset",
+      "git_blob": "95b8f80a651c9258e7162bac302655693f976c01",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_waist_born_mo.uasset",
+      "git_blob": "dcd1325da79ea70b2536a352846e82d97907d19c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_waist_born_mo_PhysicsAsset.uasset",
+      "git_blob": "ab41de2f0bec3aa757cb847b72336f7e860b7b7c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/悟空人体1_SK_Wukong_waist_born_mo_Skeleton.uasset",
+      "git_blob": "fc3624b2656fdae7120762386fea707daaf664bc",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/手_SK_Wukong_arm_born_mo.uasset",
+      "git_blob": "c50b73dc3aa2719919bcb5dec1a8ac1e57d0446d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/手_SK_Wukong_arm_born_mo_PhysicsAsset.uasset",
+      "git_blob": "39a4120a1741b6850154f192d216f43b0506792a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣1/手_SK_Wukong_arm_born_mo_Skeleton.uasset",
+      "git_blob": "1628109f49f7f087ca2d9118ca85ac4a6bf0beeb",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_01_D.uasset",
+      "git_blob": "a5f63066bd327f94781f72005e619aaef049d25a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_01_DCZ.uasset",
+      "git_blob": "fda82c34a9a80d899dfcc64048dd4612970a0ff5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_01_N.uasset",
+      "git_blob": "fdf6eb492ff939141f61f2a871506d3e91d86768",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_01_P.uasset",
+      "git_blob": "edcab888f4a75346aa74a5681d1cb252ee0c15bb",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_02_D.uasset",
+      "git_blob": "85a5cab9a1117efda188366315ab553363316f51",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_02_DCZ.uasset",
+      "git_blob": "fb181693617a87106c98b70f2f71d7c362b357c1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_02_N.uasset",
+      "git_blob": "0e39bbf7236adca423a24ca17ff0a3247c32df15",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_02_P.uasset",
+      "git_blob": "0ac48caca1f2cb896d9341450874138a0b428414",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_03_D.uasset",
+      "git_blob": "445fba6352df215d9c84b73fe4ab2bc4868180ec",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_03_DCZ.uasset",
+      "git_blob": "f9c0bd78f8bfdf1ad9881a318a3db73ca7bfdcbc",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_03_N.uasset",
+      "git_blob": "3dca1d202086e82736230ba5a92d5cb117ecac8b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_03_P.uasset",
+      "git_blob": "0ff2323e1e1caf7295597ea206313f3c64247399",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_04_D.uasset",
+      "git_blob": "6c333da01110afb542aa33f3e8ffe518d096d6f6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_04_DCZ.uasset",
+      "git_blob": "b1597a90dd6c03572ba9e4a947b9d6a5a432ab75",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_04_N.uasset",
+      "git_blob": "38e32212c52be89be7eef7ad91094c49c8c6ae03",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_04_P.uasset",
+      "git_blob": "d01bec15224b0743fe241a8b10ee2bae324f1438",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_05_D.uasset",
+      "git_blob": "b384230bad8d96131e5e5bedb0da2faad39207f1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_05_DCZ.uasset",
+      "git_blob": "18abdf76f8255cfcf2e67eebe783986f5c654cba",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_05_N.uasset",
+      "git_blob": "d8aa9a97ea250b00ac4dc47590abc3d664718d19",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/CZ/T_WuKong_MaXi_Cloth_05_P.uasset",
+      "git_blob": "b65f6e5032d4b2ab0f357ee6fdd5e155146b6d92",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/NewBlueprint.uasset",
+      "git_blob": "fa531076441e75c8f83274657eef2bfc731f73b9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_arm_MaXi_mo.uasset",
+      "git_blob": "c66afe501726efa4cc043c8dc478f4524d1d0afc",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_arm_MaXi_mo_PhysicsAsset.uasset",
+      "git_blob": "08b22b4e3bbbf3aeb7c2be144a651339616dbff1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_arm_MaXi_mo_Skeleton.uasset",
+      "git_blob": "a3d9b01c38dd195fa9eff895fc94a50a2c9e13db",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_body_MaXi_mo.uasset",
+      "git_blob": "3edd8448aa080bf1db88852f1bc13af1f87aa6f7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_body_MaXi_mo_PhysicsAsset.uasset",
+      "git_blob": "925630ce820b9312eb9d528474ce84dfcc4a4113",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_body_MaXi_mo_Skeleton.uasset",
+      "git_blob": "0a5492240c8bc5b0dfe370c4f222103e1a0c4b18",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_foot_MaXi_mo.uasset",
+      "git_blob": "4497b4cfc37de61e689ee0546cf6a07de4a25e70",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_foot_MaXi_mo_PhysicsAsset.uasset",
+      "git_blob": "c54286a31ae616214d25e1a563aedcf75de75728",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_foot_MaXi_mo_Skeleton.uasset",
+      "git_blob": "0a4c1a14d6deaa492b01e67bbb7c234cce6af68e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_head_MaXi_mo.uasset",
+      "git_blob": "6e30d885a12c7b83980256d796db1e14e1a3107c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣10/衣10_SK_WuKong_head_MaXi_mo_Skeleton.uasset",
+      "git_blob": "70af1a7b62e8cb5f7619af7eeae94c27d1d36951",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_01_D.uasset",
+      "git_blob": "142b246b161421f15a47f394a18139745b3f5dc0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_01_DCZ.uasset",
+      "git_blob": "e0111ed3a4c42c17cdb27e8c0a958e0126124903",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_01_N.uasset",
+      "git_blob": "6bc248cd7b2c771b051a4c53c2d001f99073dce6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_01_P.uasset",
+      "git_blob": "96b61864e39b17862702dd03c5d657076f561e7e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_02_D.uasset",
+      "git_blob": "62a8fa3f89414532a259f388067cc397d20a3a16",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_02_DCZ.uasset",
+      "git_blob": "3ac0ed2ef80fa1438a67c98a9ef9d81964234d1f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_02_N.uasset",
+      "git_blob": "5daacf7000b51a3b72574cfdf7b6f5db9badc36e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_02_P.uasset",
+      "git_blob": "5b2042b2fe8ac772164f4ec625fe29f43624ef83",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_03_D.uasset",
+      "git_blob": "ec4b974c05bedcad7f6088afd76c01045e261922",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_03_DCZ.uasset",
+      "git_blob": "ee7aaa290d9fa31d584de8e61327bcc045acd176",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_03_N.uasset",
+      "git_blob": "3f9a2e71819cd2c1082cc6216e3ad8bc107e5e4b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_03_P.uasset",
+      "git_blob": "d2e2bde37374cf2fce74c25baa54c65ceb395d61",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_04_D.uasset",
+      "git_blob": "742d67eff10fec160b749f17babcdadd6acc1a7d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_04_DCZ.uasset",
+      "git_blob": "ef908a5647d529ba012b271e5276d9cfb4bc2fee",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_04_N.uasset",
+      "git_blob": "427160d67e2457aa46c78c61abcd5602dfb23968",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/CZ/T_WuKong_MiLe_Cloth_04_P.uasset",
+      "git_blob": "6aafd9972f89bd238db042e8f5893626e720f3b3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/NewBlueprint.uasset",
+      "git_blob": "026da44d537b22844b48923b6295eaabdc5895b4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_arm_MiLe_mo.uasset",
+      "git_blob": "547880044b29498dbfb325c025f655e7fcd3d65c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_arm_MiLe_mo_PhysicsAsset.uasset",
+      "git_blob": "cbf60a86db61feabde465791ec4e4b167ae85a2c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_arm_MiLe_mo_Skeleton.uasset",
+      "git_blob": "e89cbf53a503fd939d0ca351636ae9b261c74e82",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_body_MiLe_mo.uasset",
+      "git_blob": "12cca954858bfd3adf3c4779eb0be10fb25d12ac",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_body_MiLe_mo_PhysicsAsset.uasset",
+      "git_blob": "8d6f5655af581c3501745945ff608378cb5b4c36",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_body_MiLe_mo_Skeleton.uasset",
+      "git_blob": "430136ccf9439746d28e31e0da08b1e83eda8887",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_foot_MiLe_mo.uasset",
+      "git_blob": "9a79e200bd2c6c83872dbbb67f2d4c9906e96c1c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_foot_MiLe_mo_PhysicsAsset.uasset",
+      "git_blob": "d85bd991dfab91faca418191b69a79a7a213e7a9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_foot_MiLe_mo_Skeleton.uasset",
+      "git_blob": "db25a346239dba36e347718787f81fc2a55aa410",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_head_MiLe_mo.uasset",
+      "git_blob": "9148a725c46eeb7c5ac189038da240702a70d617",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_head_MiLe_mo_PhysicsAsset.uasset",
+      "git_blob": "d88935fd069c823599c41a4775ff439a8e5ce39b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣11/衣11_SK_WuKong_head_MiLe_mo_Skeleton.uasset",
+      "git_blob": "223d13b2d29ff7427440a1630723245c75b17ff8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Bianzi_D.uasset",
+      "git_blob": "1bc6d363eb122315be84af8cf16a846cd717e327",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Bianzi_DCZ.uasset",
+      "git_blob": "30b23f531e27dba4b321bca870eec8a9928d806d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Bianzi_N.uasset",
+      "git_blob": "58522f641f99299bec569ae92ad669a17ce700c4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Bianzi_P.uasset",
+      "git_blob": "feb4fa498fb1f442cffe867bd3fd03c0d99fc079",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_01_D.uasset",
+      "git_blob": "285cf2e5f619d680d54d9fd3f4064f188953fb5d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_01_DCZ.uasset",
+      "git_blob": "2c2a28ec395d5eae54be26ee5eee3801349f3951",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_01_N.uasset",
+      "git_blob": "a39dd3f7b335986f70964482e7c70ef2394135b5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_01_P.uasset",
+      "git_blob": "ef37beb13bdebb73578757d78ba16420db9d6f56",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_02_D.uasset",
+      "git_blob": "c9a43d6fc26687c0c059d6b2ba757eafec7c1db7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_02_DCZ.uasset",
+      "git_blob": "67fd579937c9f92828f5b3891eca55e2ab7edf50",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_02_N.uasset",
+      "git_blob": "05605bea7009dfd74ca81333ab2038bdf6259afd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_02_P.uasset",
+      "git_blob": "92305b081e576e77b2541b31d421740bc0de7f77",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_03_D.uasset",
+      "git_blob": "ef884f5be985ae7cf49d89f5bb1f762e1442cfaa",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_03_DCZ.uasset",
+      "git_blob": "2bc4dba8fbde7eb47ee729a3a7791efe24f6168f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_03_N.uasset",
+      "git_blob": "bcbe27bca91d79ac8d6a83e5b3ed2543c23e08a2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_03_P.uasset",
+      "git_blob": "537a4737fd595d13b8f46aca77eca7957088c5cb",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_04_D.uasset",
+      "git_blob": "83a94f644f16e4f6d92c0e99f15ca484442b9a72",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_04_DCZ.uasset",
+      "git_blob": "b1eaf345d080a5379beecdf3e7691ce40eea3ab9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_04_N.uasset",
+      "git_blob": "b5bfe7fe66b6de612d9644e7ac3ffbbe1b5edde9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/CZ/T_WuKong_WuGong_Cloth_04_P.uasset",
+      "git_blob": "7d49f64358d9613553d581190e1abb3b182b582f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/NewBlueprint.uasset",
+      "git_blob": "99a27f30fc8242d90ba323286fcbac26376b3ced",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_arm_WuGong_mo.uasset",
+      "git_blob": "2d78f36cd3ea0058e7eaf7df4d98f5dc43251f40",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_arm_WuGong_mo_PhysicsAsset.uasset",
+      "git_blob": "c6004f024b71d4131d219e739101de7affd6f96d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_arm_WuGong_mo_Skeleton.uasset",
+      "git_blob": "61e1014d5c5d23706fb59691513204ba3c6d9806",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_body_WuGong_mo.uasset",
+      "git_blob": "538f0019d2750ccbba1b789ef0090c1dc3d78720",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_body_WuGong_mo_PhysicsAsset.uasset",
+      "git_blob": "838f79b35d627cf73621b3422f7d54ff5e6e9a80",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_body_WuGong_mo_Skeleton.uasset",
+      "git_blob": "c5cb5a4730bab02dc3f0fa73149043300d5d573e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_foot_WuGong_mo.uasset",
+      "git_blob": "13831351b3d83dc2f2d5a938e0fa5f9028e5c649",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_foot_WuGong_mo_PhysicsAsset.uasset",
+      "git_blob": "37147c0dcc9b87ec4eaa124fd100eaba0021d303",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_foot_WuGong_mo_Skeleton.uasset",
+      "git_blob": "27bc9526f86f6ad83f15901f518c72d9d400ff66",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_head_WuGong_mo.uasset",
+      "git_blob": "db3894436d645410ad2dbb7c7f75943870dcd537",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_head_WuGong_mo_PhysicsAsset.uasset",
+      "git_blob": "ae2b816a7fe828273275a841808a48d8f1da96d5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣12/衣12_SK_WuKong_head_WuGong_mo_Skeleton.uasset",
+      "git_blob": "2b62b577332aaed3605f19a3cc87877aac6e5689",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_01_D.uasset",
+      "git_blob": "d59635c45873992614055542e0708f14ae71d8f5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_01_DCZ.uasset",
+      "git_blob": "03f1e96c685180e459a093ad627a131a47e22292",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_01_N.uasset",
+      "git_blob": "23f1c02afca8f9af92d24dff0bd403909bbd2441",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_01_P.uasset",
+      "git_blob": "2ecd1b287f15c134c3c07d952d158b0b652734f2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_02_D.uasset",
+      "git_blob": "3aff0af8d65bf98801527c19e321eb2578f99115",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_02_DCZ.uasset",
+      "git_blob": "f3a80dcf608f55364b7c54b9c45c8d336c40e13b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_02_N.uasset",
+      "git_blob": "5bd61e1edbd39f95fe9f7aa024a8dd979189d235",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_02_P.uasset",
+      "git_blob": "f4c8358e2925fbdce30bafb135a281b2dff3d850",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_03_D.uasset",
+      "git_blob": "54065d4538238730904fb762f3347cc77ba88a41",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_03_DCZ.uasset",
+      "git_blob": "b2fc53ca3e4e9bcbb731d255662e868d47c27e77",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_03_N.uasset",
+      "git_blob": "bc8d2b63ddde801b324779fc6939b1a1a3dbd0bc",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_03_P.uasset",
+      "git_blob": "15666fc98d5f3d52ada583c48b231b33560346e0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_04_D.uasset",
+      "git_blob": "7bc92d51b85f97c9225876b8730e6e1a1f3dec09",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_04_DCZ.uasset",
+      "git_blob": "a1b5679e2a88e969d5923667b479e788e883975f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_04_N.uasset",
+      "git_blob": "26dbdd124c7e3b0bf4aef1bc33500fa32058cf69",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_04_P.uasset",
+      "git_blob": "23fe12e8d60d011c89cafa92083fbcde3d257275",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_05_D.uasset",
+      "git_blob": "9d644665f026a6e1e796862079d9904f665ec7ec",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_05_DCZ.uasset",
+      "git_blob": "f7f6975b88d8170f3706f8124e118d6241b75be8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_05_N.uasset",
+      "git_blob": "d9bf59f69e1015c97103da763a43128be7241267",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/CZ/T_WuKong_NiGou_Cloth_05_P.uasset",
+      "git_blob": "a0e1859c4b2c61419221ea6c1740b63aa8ab1c99",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/NewBlueprint.uasset",
+      "git_blob": "186f859b89a868820550f88de9c3c6c7c6f44ec1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_arm_NiGou_mo.uasset",
+      "git_blob": "96f50768dd8043de715a4caf14e098f10fe53d4d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_arm_NiGou_mo_PhysicsAsset.uasset",
+      "git_blob": "d2189421d30fb746dc9d9968cf029c4547a08fbd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_arm_NiGou_mo_Skeleton.uasset",
+      "git_blob": "0040f362184ffd9ae8f530c838e60f497f94ac6a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_body_NiGou_mo.uasset",
+      "git_blob": "91d3cf8f869804fcc323e647c41fcdb280a31c92",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_body_NiGou_mo_PhysicsAsset.uasset",
+      "git_blob": "538270e6cb123795bf9f70127d6042deefee682a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_body_NiGou_mo_Skeleton.uasset",
+      "git_blob": "2f518e53c24e3c3487d81ead8ad2f9459eb188da",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_foot_NiGou_mo.uasset",
+      "git_blob": "7eeaf7dca6f5adc52110131a3756c90370d88395",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_foot_NiGou_mo_PhysicsAsset.uasset",
+      "git_blob": "3af64d2412fd168fd987dbc21b816e2f53a85662",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_foot_NiGou_mo_Skeleton.uasset",
+      "git_blob": "16b7525a52bbf8114fc34622fe652c5fa03a7be2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_head_NiGou_mo.uasset",
+      "git_blob": "956e79a3e4d1a1625128d4bfc774e0af8d014b99",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_head_NiGou_mo_PhysicsAsset.uasset",
+      "git_blob": "d47fe96da67cd77e36288d8bc206e4559c954f81",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣13/衣服13_SK_WuKong_head_NiGou_mo_Skeleton.uasset",
+      "git_blob": "b184464708a54da6f70afcf7a048fc7e10bcf187",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_01_D.uasset",
+      "git_blob": "99e417de97b015eb60e33b74b525d56dd4854cd5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_01_DCZ.uasset",
+      "git_blob": "9510173fa15561459924aa2f56dee7a06b1b6cf8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_01_N.uasset",
+      "git_blob": "85768580b0c200eca0943089429dcc0d89a31d53",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_01_P.uasset",
+      "git_blob": "6304b68b3c4faf1522f68cc8fe9f186d920fbe8d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_02_D.uasset",
+      "git_blob": "c7ced47acc7f7eb1f0dce29340fd5cc53cfb7e67",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_02_DCZ.uasset",
+      "git_blob": "68d8c45b2c14a5d22e805e5ad09c8f0836f10956",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_02_N.uasset",
+      "git_blob": "7aee086e90aa6709bd05f41628a2f74b6b426968",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_02_P.uasset",
+      "git_blob": "68fa3978a0e2ff39ea202cbdb8b29698c76fcfbf",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_03_D.uasset",
+      "git_blob": "089d8fbde35b8504b4d5e9f09d5a20cc8857ae06",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_03_DCZ.uasset",
+      "git_blob": "14cd7adcd5a79f09a46b66f34fbbb852ffbad2f3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_03_N.uasset",
+      "git_blob": "ee32fb1f3331b8961f0023f2ed0c432b95347533",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_03_P.uasset",
+      "git_blob": "90b474dda2a962e32d2fe93cb406db1d7a83b5d6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_04_D.uasset",
+      "git_blob": "a1cd99a39eb3a92ac4d482343f1b688c537ebeb1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_04_DCZ.uasset",
+      "git_blob": "3bbb6f12a6d04cfe53ea13034d4ed74e5211500d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_04_N.uasset",
+      "git_blob": "d9891874f25b1f97be217cb4b67d49aacd8d42d8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/CZ/T_WuKong_ShaLi_Cloth_04_P.uasset",
+      "git_blob": "9d7cf4c90d653d84a9435d28cb2439fee1be79fe",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/NewBlueprint.uasset",
+      "git_blob": "42b0c48485e779091aeb6aaadba689be94826eb9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_arm_ShaLi_mo.uasset",
+      "git_blob": "9d22fee48a42134c851e0b2e180777637e81a6ea",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_arm_ShaLi_mo_PhysicsAsset.uasset",
+      "git_blob": "399b523c26f7b75845fed99537527460045ee1ac",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_arm_ShaLi_mo_Skeleton.uasset",
+      "git_blob": "5e5c32499533fcc601510b8f4475fc9a290e749c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_body_ShaLi_mo.uasset",
+      "git_blob": "9573abab3bad2f127ba5dbebeac0706c3b3b9b22",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_body_ShaLi_mo_PhysicsAsset.uasset",
+      "git_blob": "45e6599536a8c963136e092ada8610fddaa58830",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_body_ShaLi_mo_Skeleton.uasset",
+      "git_blob": "66e4fce28fde87af6ba2b6e5bc96ed1e72a781d4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_foot_ShaLi_mo.uasset",
+      "git_blob": "ffc16e49923a6ca710d2d12522272b1c4f5a0129",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_foot_ShaLi_mo_PhysicsAsset.uasset",
+      "git_blob": "44e7e4348d5ac926ba0dd1563e071f26d03a0fe5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_foot_ShaLi_mo_Skeleton.uasset",
+      "git_blob": "ac51e80f635e3d86c2c29565110bff226d2ad6ca",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_head_ShaLi_mo.uasset",
+      "git_blob": "5c20eba5b0914bd3cc3d9d9bde97a058025e2a1c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_head_ShaLi_mo_PhysicsAsset.uasset",
+      "git_blob": "534e022f7309c68d0e9ddcb206537bd90004604c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣14/衣14_SK_WuKong_head_ShaLi_mo_Skeleton.uasset",
+      "git_blob": "519ddb4f74774a074b1724fead906ba0aa157405",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_01_d.uasset",
+      "git_blob": "22a66b6948700b92ed3ed5ed47f0137ced2df739",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_01_dCZ.uasset",
+      "git_blob": "fa6b60b01c413b629354ea020ead748b99afd469",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_01_n.uasset",
+      "git_blob": "18b7004fde34aba6833983bd0b524a846335933f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_01_p.uasset",
+      "git_blob": "78949df76a73ddcebf4bfef31c9e1dec04f2b100",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_02_d.uasset",
+      "git_blob": "61cb9b6a9b48696f5e5289f94aed9c59e0ff3e68",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_02_dCZ.uasset",
+      "git_blob": "ecc5e5bc63dd6c33f2a172c92e8a622310c7a2f4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_02_n.uasset",
+      "git_blob": "d43103931e439012953b3388748e289fbcdbc4f3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_cloth_02_p.uasset",
+      "git_blob": "5125e7e735264ce2031b24f159a9450df1206885",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_leather_d.uasset",
+      "git_blob": "64e6ca5fc468317a1fe6310b7cbf59c0da2bd2ee",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_leather_dCZ.uasset",
+      "git_blob": "00a2244cdcc9de06347e644369a22297963863c4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_leather_n.uasset",
+      "git_blob": "b6fb3885c8a5272d83dabd7bd7e1c63fdf6492c3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_leather_p.uasset",
+      "git_blob": "b26a79b47f26ac177642fd1a7e35f69badb98aac",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_metal_d.uasset",
+      "git_blob": "987cfb0a2ef345607650639a5e5b92133d15d04d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_metal_dCZ.uasset",
+      "git_blob": "a009c17edb79bad64fcb41a48698c9d2f71cd39a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_metal_n.uasset",
+      "git_blob": "90ceca6d5ed97e15c3b50c6b9f1a739f090cc19a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/CZ/T_wukong_wujin_metal_p.uasset",
+      "git_blob": "e576132f50c0bc8325f5bfc37ee04a43db677853",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/NewBlueprint.uasset",
+      "git_blob": "8b228f9a94c56c6c72cf5dced155b39972cea538",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_arm_wujin_mo.uasset",
+      "git_blob": "47cfc54d9b3426f07560acfb841826c1f05479fe",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_arm_wujin_mo_PhysicsAsset.uasset",
+      "git_blob": "f5c9287f1f9dbebb4413eac21c9b2ef49afe3312",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_arm_wujin_mo_Skeleton.uasset",
+      "git_blob": "be2a6e8ecf83c5dbfa6cc8fcc0239bf4eda50073",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_body_wujin_mo.uasset",
+      "git_blob": "62e869009e0fd6fce2509b327bdc462f726afab0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_body_wujin_mo_PhysicsAsset.uasset",
+      "git_blob": "d5bffd9be50ece0e8446fde0122e0ada6ce3d7ac",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_body_wujin_mo_Skeleton.uasset",
+      "git_blob": "e503ec824ffedc3a8ae7a5fbae120b6bd6b4df5d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_foot_wujin_mo.uasset",
+      "git_blob": "0e186df9459a17ea6933d3236f8b14d0c41ee72c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_foot_wujin_mo_PhysicsAsset.uasset",
+      "git_blob": "1b510c8122fdb69591ddc4a1f23c4a354fac1745",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣15/衣15_SK_wukong_foot_wujin_mo_Skeleton.uasset",
+      "git_blob": "3adfe0f1b95fcb024670685b47a733ddf805c64b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_01_d.uasset",
+      "git_blob": "6b53021e9f6b5b67c7aae83d45ba5697a92f908f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_01_dCZZ.uasset",
+      "git_blob": "3526164d9d8cf58f05546b71dd576dcce44bdbc0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_01_n.uasset",
+      "git_blob": "5af7e2f0ffc8ffc710db3869d095b168b70719bf",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_01_p.uasset",
+      "git_blob": "c5510b5310d1ef1167d931e88368c6f079cbc3dd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_02_d.uasset",
+      "git_blob": "0f9d1daa1d138686bd776eb881caa20e0dfa495f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_02_dC.uasset",
+      "git_blob": "881f13981f3161aec6294b71d2240dd4b6d350ae",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_02_n.uasset",
+      "git_blob": "800342d1b35612af3fbd2191a0042a06fe059a12",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_02_p.uasset",
+      "git_blob": "70265c738c34104a3494a2f7f920240618da4995",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_03_d.uasset",
+      "git_blob": "cf43861b244c2af1b98a8e1d637c4c6ff0057cbe",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_03_dCZ.uasset",
+      "git_blob": "a657fd6c6b4ed9ea8d8bece1c34c247475d69481",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_03_n.uasset",
+      "git_blob": "69862a2eb517b6769dcdf075012fa540f2ba701f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/CZ/T_wukong_huangfeng_02_cloth_03_p.uasset",
+      "git_blob": "2357a13c93bbadc2a5bc13a584e56b69bdb8e1ac",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/NewBlueprint.uasset",
+      "git_blob": "7bac852086ce94bf4196de9c66da1032cf5df287",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_arm_huangfeng_02_mo.uasset",
+      "git_blob": "2a21c5d140564854e5526dd435ade87ee9485c78",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_arm_huangfeng_02_mo_PhysicsAsset.uasset",
+      "git_blob": "90787a7cac096cda7023a6f6531b0aebf21a224f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_arm_huangfeng_02_mo_Skeleton.uasset",
+      "git_blob": "6332da7b1b653fb0a907516cc3ffb80cd84308f3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_body_huangfeng_02_mo.uasset",
+      "git_blob": "329d9eb0598324b057452a700b025056e4df6909",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_body_huangfeng_02_mo_PhysicsAsset.uasset",
+      "git_blob": "c8d4c3121112a72818883a6cf446fdbba1f99f70",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_body_huangfeng_02_mo_Skeleton.uasset",
+      "git_blob": "a823ded8c6207eb24be28ebceec4493e6ebcff50",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_foot_huangfeng_02_mo.uasset",
+      "git_blob": "0ef9d53f6c28e240755bc3ee1a1280f2a4fec73e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_foot_huangfeng_02_mo_PhysicsAsset.uasset",
+      "git_blob": "1821d19985ffe66d9cb8ed49ad3d5e2647056242",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣16/衣16_SK_wukong_foot_huangfeng_02_mo_Skeleton.uasset",
+      "git_blob": "fa41cc6469ab5274ade7979c12140e0f5ab13f34",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_kuijia_D.uasset",
+      "git_blob": "2e83e01ff71d96a33b9c0843ecd35addb427a9d9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_kuijia_DCZ.uasset",
+      "git_blob": "5e151224d139d401b5e1b4a7f9bf99faad7658f3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_kuijia_N.uasset",
+      "git_blob": "06cab49d7da7e0f36ce9cc535232947b0eaa8cc3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_kuijia_P.uasset",
+      "git_blob": "1f4760f29573f9c5341704d8d2be986f02ef733b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_mianju_D.uasset",
+      "git_blob": "68dd80b2b5bfb2e2536012f61e943a065a50b36a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_mianju_DCZ.uasset",
+      "git_blob": "b1162108455650aa9a73e3c7a58fc4db9151f9f7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_mianju_N.uasset",
+      "git_blob": "bb9bef72acf5a6bc9660a77275804ac9a0471001",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_mianju_RSAT.uasset",
+      "git_blob": "0973df0bed280b5a905a5865e9ec60bc1519878a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shengzi_D.uasset",
+      "git_blob": "012906362de581d7ac18442e2d36b16fad6e5644",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shengzi_DCZ.uasset",
+      "git_blob": "3d33c426a93df8959c7cc14c86d3b0bf830b65f7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shengzi_N.uasset",
+      "git_blob": "2717f263438d6692860ec6066d2e623d34eda229",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shengzi_P.uasset",
+      "git_blob": "f622d69779a4c506259bce061eae471b1bd06e66",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shoutao_D.uasset",
+      "git_blob": "5998d09a5b94ed8a948bf98bda15874315ab0508",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shoutao_DCZ.uasset",
+      "git_blob": "69b8c316b113a61c5c34e9bb64a99dd3524dbee2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shoutao_N.uasset",
+      "git_blob": "164be869da4020a443c214965559c7f30de26fb4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_shoutao_RSAT.uasset",
+      "git_blob": "7292e35127ce7e2876cdd5edd0febb5a83548470",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_tuijia_D.uasset",
+      "git_blob": "9ba2fa118c71e74735a6e8ec256fd1475768123a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_tuijia_DCZ.uasset",
+      "git_blob": "c251428a7fa4beaca05a7347978900720f856714",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_tuijia_N.uasset",
+      "git_blob": "d4971e1e5eb782d9d4676ab5e719f4a68aead9c3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_tuijia_RSAT.uasset",
+      "git_blob": "aaeea3a457796c40125cf5a3b7b9db4aa63c6040",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_yifu_D.uasset",
+      "git_blob": "16b32dd421eb1886044c817215b1c0f7f329d9ea",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_yifu_DCZ.uasset",
+      "git_blob": "4519c16365f79c450ed9f1417085d3dba49b91eb",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_yifu_N.uasset",
+      "git_blob": "7d41a7c324c2c21a8719d12f20c0877d86442a08",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/CZ/T_WuKong_YeChaWang_yifu_P.uasset",
+      "git_blob": "594d775eea67512d0478b2adbb087f2b7f7d8a6e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/NewBlueprint.uasset",
+      "git_blob": "621deead731fe23a878cfb8004f6adc6584e4c00",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_arm_YeChaWang_mo.uasset",
+      "git_blob": "71cace395607e159785b23b08fcf1f7bed6743ab",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_arm_YeChaWang_mo_PhysicsAsset.uasset",
+      "git_blob": "1b08d5e351163aaee4b4243c7b6ccf463b2adb48",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_arm_YeChaWang_mo_Skeleton.uasset",
+      "git_blob": "fa7921d3cb287bd65f10d8ba379ddedf585943df",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_body_YeChaWang_mo.uasset",
+      "git_blob": "832c88374a0e6aad0446349143ddc25b4a01056e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_body_YeChaWang_mo_PhysicsAsset.uasset",
+      "git_blob": "9305c1ee6908564cd3cf85478d2436d4a5757a5b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_body_YeChaWang_mo_Skeleton.uasset",
+      "git_blob": "b522e88c72537d9a2cf81c93dee77476b5baf024",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_foot_YeChaWang_mo.uasset",
+      "git_blob": "1ec5b85af51b7ab6a3e04eaa76479a04dbc11a5f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_foot_YeChaWang_mo_PhysicsAsset.uasset",
+      "git_blob": "f78523315279ff163f4115e2ab4e9f3c91d167c9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_foot_YeChaWang_mo_Skeleton.uasset",
+      "git_blob": "e4a00c2501cb00ea6ee81518b7d7241a269a5586",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_head_YeChaWang_mo.uasset",
+      "git_blob": "69a03dd9657c849c8fb4deaa6a43709def85b323",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣17/衣17_SK_WuKong_head_YeChaWang_mo_Skeleton.uasset",
+      "git_blob": "e863c5ac0c658872238c0f80d583410ade843f6b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_footarmor_d.uasset",
+      "git_blob": "7faffbc5d4d30b57eebdd474ee9f6587b961c0d2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_footarmor_dCZ.uasset",
+      "git_blob": "4e04d40dc33103be8bf6c954c212abe340cfd341",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_footarmor_n.uasset",
+      "git_blob": "b8bf74988e13dad6e24ed51d07ffd8b659206b82",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_footarmor_p.uasset",
+      "git_blob": "c68f3d37c0141106ed5688ceb4bb4487b6f99105",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_helmet_d.uasset",
+      "git_blob": "ac1dc3aae81150f66344e5f5aca12c60fa795412",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_helmet_dCZ.uasset",
+      "git_blob": "1d79b700ab70d7b8e86ce6234e341431cf7dd785",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_helmet_n.uasset",
+      "git_blob": "e39363abcd7b0cdd63b46ac8391b619c00b2f93c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_helmet_p.uasset",
+      "git_blob": "34518f7628b67c538ce7cfe98a1b580fbfbc5532",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_lowerclothes_d.uasset",
+      "git_blob": "b071d26fa6f1446871b6602415c0067560547301",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_lowerclothes_dCZ.uasset",
+      "git_blob": "c1b931564f340f1f81730d121396f05bc670e8ef",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_lowerclothes_n.uasset",
+      "git_blob": "2e5684523763ca3f3dc57ebb05b0fdee916c469d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_lowerclothes_p.uasset",
+      "git_blob": "9cee0a8660cea6815a97d04ba0ba9c78ad768f14",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperarmor_d.uasset",
+      "git_blob": "7bfc674a27cd8f3f31f99166cc1763bbbf9b9cb3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperarmor_dCZ.uasset",
+      "git_blob": "e8945e1ab0e5a3ba1c536c5197751619ac4d263e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperarmor_n.uasset",
+      "git_blob": "be7001f5b1bb97c0b31de7c9429f126e0a4faf58",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperarmor_p.uasset",
+      "git_blob": "b3b3ab2c501506c5b4ddfd94c5d7c2e4b9686f41",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperclothes_d.uasset",
+      "git_blob": "fe76166c76a1845c20ec021b995cd1307be1047c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperclothes_dCZ.uasset",
+      "git_blob": "160973a02646e6c3230e3f92c3b619689871ac2c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperclothes_n.uasset",
+      "git_blob": "826c2d6313b72839fb8c263eceabfd5e982baa49",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_upperclothes_p.uasset",
+      "git_blob": "ac35aa21b60966d8aeae94a0e4bbc5f86335caa3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_waist_d.uasset",
+      "git_blob": "15411919beb022053bca1c2b7aa879bb5ed0b135",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_waist_dCZZ.uasset",
+      "git_blob": "d1f92f1e48d8e3a8277d657846aa311926987c2b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_waist_n.uasset",
+      "git_blob": "497dbc2633615ec1eba4284ecdb247b658afc1b6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/CZ/T_wukong_cibei_waist_p.uasset",
+      "git_blob": "5ed65e201fa3333fd7336f09513a8f046865827b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/NewBlueprint.uasset",
+      "git_blob": "310e63061a4173ee83c4cc33ddd39e5a99df2bf3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_arm_cibei_mo.uasset",
+      "git_blob": "5099dd853c7ab86223df68729ebd1383d838b891",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_arm_cibei_mo_PhysicsAsset.uasset",
+      "git_blob": "107e2d7595a2a98126536d2ce0892a8a1209450f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_arm_cibei_mo_Skeleton.uasset",
+      "git_blob": "bc8a1bb1cac4c488e7e6ba14b63b86412cce8c20",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_body_cibei_mo.uasset",
+      "git_blob": "4ec39858264d8002f248468ec11d81af35fc5da4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_body_cibei_mo_PhysicsAsset.uasset",
+      "git_blob": "5fb96c3e6044582932a1c2f58aa826bdf83f7bd8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_body_cibei_mo_Skeleton.uasset",
+      "git_blob": "343c67eb88f5a2a296bf0fc200cf67269c3a16ee",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_foot_cibei_mo.uasset",
+      "git_blob": "31a246cac3424358fc5d9b5ddc29a369f0582e0e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_foot_cibei_mo_PhysicsAsset.uasset",
+      "git_blob": "47e69875ab9effb084babacd67868848df835754",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_foot_cibei_mo_Skeleton.uasset",
+      "git_blob": "982b36933c5ff115f534f0a770cda837378b501b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_head_cibei_mo.uasset",
+      "git_blob": "17ea7861b6e7b3cb6c1349f0da2a413840bdff9b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣18/衣18_SK_wukong_head_cibei_mo_Skeleton.uasset",
+      "git_blob": "0604bf7479ed92e1dde07ea940c3bbe0fd27ef55",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/1122.uasset",
+      "git_blob": "447855583da4557fd084a026d72db712c301a353",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_jianjia_d.uasset",
+      "git_blob": "9a90d0aeec92e23fa82edf3d7cb022012de03574",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_jianjia_dCZ.uasset",
+      "git_blob": "21b0edee3c47f325505ba60453f175d75db9304c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_jianjia_n.uasset",
+      "git_blob": "1123eac39e1146e2e1624579b24a73716812adec",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_jianjia_p.uasset",
+      "git_blob": "71db24446fbca3e06af30c52bed27cd8920556b2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_qunjia_d.uasset",
+      "git_blob": "4ef86597ebb7e10c5d9b21253b3ccf43f433391f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_qunjia_dCZ.uasset",
+      "git_blob": "feb86cbbfb4f622e90b8b6fb301f7524a3350770",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_qunjia_n.uasset",
+      "git_blob": "e49468cc7729ef09354b406f1166634d15643352",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_qunjia_p.uasset",
+      "git_blob": "6e1e0c697c96bde8f0fe2e28102b313a5e3f442d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shengzi_d.uasset",
+      "git_blob": "df9691496ac34fa4a0ad7b5c6a57edcc5c063d80",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shengzi_dCZ.uasset",
+      "git_blob": "7c85d76202ce59773874a02631c2401c797a5e54",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shengzi_n.uasset",
+      "git_blob": "3ca4252054e1639bb770b03cf1145c649a5cbadf",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shengzi_p.uasset",
+      "git_blob": "d0832f936ed4e6d052b908f0bd924ac18e66ec43",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shoujiao_d.uasset",
+      "git_blob": "2682ddbd352918abc80fe99fe4094191e627a47d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shoujiao_dCZ.uasset",
+      "git_blob": "8bae43edb18a930b9d2571a7302c618711ba037e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shoujiao_n.uasset",
+      "git_blob": "862d04344c56c5ad417616b8cf4ea7fdcbef2dd0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_shoujiao_p.uasset",
+      "git_blob": "e8ca79c0a1b37f0931bef2c01e052662e6b8007e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguan_d.uasset",
+      "git_blob": "d8b4f535d0a22b2ec8c288e0bf2103d592babee6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguan_dCZ.uasset",
+      "git_blob": "73be9cd882d5bca013e94fe385314bd04be9fe28",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguan_n.uasset",
+      "git_blob": "3b087fbd9e78e98e672ccad3ca19bfa65b4309ea",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguan_p.uasset",
+      "git_blob": "d85570853725ccccf5c68ec4a3a6ae7ea5f22ee7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguanmao_d.uasset",
+      "git_blob": "8cf0e16299e3d70c900fd385becca4f11d1a7357",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguanmao_dCZ.uasset",
+      "git_blob": "adc2db06882bf1c0ddf55ffdb899132ba79e8af3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguanmao_n.uasset",
+      "git_blob": "26dd53705ad62989e641434dd2de06bc3e3d437b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_touguanmao_p.uasset",
+      "git_blob": "ea338c02dda22e5221d747c96d04aac46b0e0d52",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_xiongjia_d.uasset",
+      "git_blob": "389636fb37a5e8be0023dad76dc2dfc28ac326e0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_xiongjia_dCZZ.uasset",
+      "git_blob": "c0c234d40bb05eab942d5fec785ee167f3f2e871",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_xiongjia_n.uasset",
+      "git_blob": "9475567ab1557eff795b827a98215d3650b9ec28",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_xiongjia_p.uasset",
+      "git_blob": "396853bebd7ee4a143d5cd31534d14d03565d457",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yaojia_d.uasset",
+      "git_blob": "b4de0dbda885e8535610aa1312ab2f1d92adde55",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yaojia_dCZ.uasset",
+      "git_blob": "005dc9364fe7b001a80f650b843d5a0d5c9afe4e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yaojia_n.uasset",
+      "git_blob": "1173c9d684a8d3466607cd9e8108f081b195e191",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yaojia_p.uasset",
+      "git_blob": "b8f0b7ca10f6b7b70e90428a99c6ff5c8119ca22",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yifu_d.uasset",
+      "git_blob": "0e27f984c37684900a0f865e3e82bef5adfa0230",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yifu_dCXZ.uasset",
+      "git_blob": "9b64845ab7628309eabee7bdcc53535c539269c0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yifu_n.uasset",
+      "git_blob": "2e1438e1270a9c4ffb558b1813ad3e273adeefa8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/CZ/T_wukong_dashengtao_yifu_p.uasset",
+      "git_blob": "46134ca335b99e26b87d6ef29a43e34892b44305",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/悟空头发.uasset",
+      "git_blob": "1d89b39c798f138e2fce823e85eb3194feeaf56a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_arm_dashengtao_mo.uasset",
+      "git_blob": "312871dcdcc08a18d8b61007c37d95f7fc1f24fc",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_arm_dashengtao_mo_PhysicsAsset.uasset",
+      "git_blob": "a37ea09d44cfc3a65f6930386bf66b1526036c64",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_arm_dashengtao_mo_Skeleton.uasset",
+      "git_blob": "c6a5cac7755cbfffda6b05f7c3df9bd363fc2ab3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_body_dashengtao_mo.uasset",
+      "git_blob": "6a5b48a5d2dead70aeab6453301df162a64b5da7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_body_dashengtao_mo_PhysicsAsset.uasset",
+      "git_blob": "468be68aa01d9f5fd3eaeca741055ce8c2fd9ff9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_body_dashengtao_mo_Skeleton.uasset",
+      "git_blob": "db3a3765f767a75dd9f82f81298ab8ee4c0abebd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_foot_dashengtao_mo.uasset",
+      "git_blob": "a14402d1f97663538d9ce65c24496714c5a28370",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_foot_dashengtao_mo_PhysicsAsset.uasset",
+      "git_blob": "0818642cfa091034f93b922eb11114c2377f42af",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_foot_dashengtao_mo_Skeleton.uasset",
+      "git_blob": "bd929f5031c95831992a7b2e39d09d3065ee2faa",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_head_dashengtao_mo.uasset",
+      "git_blob": "9b7872d884c3bd8b07f3e4899b9b1690587fbf2c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_head_dashengtao_mo_PhysicsAsset.uasset",
+      "git_blob": "538a2127308b0cefc2d50e7965af68880e90feb9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣19/衣19_SK_wukong_head_dashengtao_mo_Skeleton.uasset",
+      "git_blob": "73ee1097d20666fde83a3424b5d8989d1b30ee18",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_01_D.uasset",
+      "git_blob": "8482eca66504ac092bb664abe9d91b66e3255020",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_01_DCZ.uasset",
+      "git_blob": "1f098687ab51d107b7cc7e662347ddc19ab2fe65",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_01_N.uasset",
+      "git_blob": "49c1320d71396676e33c5c71a7db2189fb4eb1ad",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_01_P.uasset",
+      "git_blob": "f9d5f66d495de447630af2c0e93a2794ec49aa4e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_02_D.uasset",
+      "git_blob": "6674d826d641cd779f087e9ce2fce57b42a3286e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_02_DCZ.uasset",
+      "git_blob": "0816f713b4d516e520a9430b0c5631a5bfac8753",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_02_N.uasset",
+      "git_blob": "df220c9c66d2ae957c00129599af39039c64ace1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_02_P.uasset",
+      "git_blob": "9c07e6dc331a422cdafb2f876eef1c935ed131d9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_03_D.uasset",
+      "git_blob": "20fb39dc5934662356875f20f9ab25abec2083fa",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_Ring_D.uasset",
+      "git_blob": "d8aca5207bb221de79be148a89797136712b0111",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_Ring_DCZ.uasset",
+      "git_blob": "b0eb677dd9748edac23edb3300f823ddf939b3d5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_Ring_N.uasset",
+      "git_blob": "9422195fc0abfdff2e9e724671449b2b54bca1d9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/CZ/T_WuKong_HuPi_Cloth_Ring_P.uasset",
+      "git_blob": "a7830afea038e69737f631c951759606fc80f3c6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/NewBlueprint.uasset",
+      "git_blob": "f69acaf83dda0a010f25e3529db14a2d5769befd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_arm_HuPi_mo.uasset",
+      "git_blob": "a0db1bd2922d71c472896caca1706110840bf3a9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_arm_HuPi_mo_PhysicsAsset.uasset",
+      "git_blob": "55548deb97ec40da726fcedeab90bf0c4a2d0a13",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_arm_HuPi_mo_Skeleton.uasset",
+      "git_blob": "7fbbcefeac88a4fd479b17d5497c105cfdeed495",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_body_HuPi_mo.uasset",
+      "git_blob": "1237dff1ab846f7157d013ac0293c6b5d05a3845",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_body_HuPi_mo_PhysicsAsset.uasset",
+      "git_blob": "b5853b8035b9cbc4ffcd6af07322f77ed9a1606d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_body_HuPi_mo_Skeleton.uasset",
+      "git_blob": "15d319c6af43d0efe2be81d5fde208ce778c296b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_foot_HuPi_mo.uasset",
+      "git_blob": "e84fe352b24387d6d17cfb3a5b524c552f6d0da7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_foot_HuPi_mo_PhysicsAsset.uasset",
+      "git_blob": "1bcab3adcf28fa28f5c66a1ef1f06c3ef9c62d03",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣2/悟空衣2_SK_WuKong_foot_HuPi_mo_Skeleton.uasset",
+      "git_blob": "e4bb8caa87fc6335e295d7f2c9fe32f0eb7074e7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_GYCY_QTDS_Cloth_LY_D.uasset",
+      "git_blob": "e103ef4a7f3edd3f318a187a62ec56d732cbb513",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_01_D.uasset",
+      "git_blob": "72893e4b1058fd0f7b2963632810500694a20f17",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_01_DCZ.uasset",
+      "git_blob": "b8bb5a0ceeaa17785903a81eda063360cb2a5d4b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_01_N.uasset",
+      "git_blob": "c84b55f23d8eff4bf32b63c175236e3d00683bf9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_01_P.uasset",
+      "git_blob": "86fa2809b61c3a77b8f6972e9069066d25f7a619",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_02_D.uasset",
+      "git_blob": "b4e1f96ff2ae09dd73b12ea7aa18bd7f293026fe",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_02_DCZ.uasset",
+      "git_blob": "7890082cc60853aeeae603ddbbc470a4d980e95b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_02_N.uasset",
+      "git_blob": "6a304d78da16027b075c8c8371423d5dc1609a4a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_02_P.uasset",
+      "git_blob": "8183512d5856dc709e72b553ace59a6af7dab2d7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_03_D.uasset",
+      "git_blob": "7caf58bfb37a4c77be64a3d4fb0de85a2d65d784",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_03_DCZ.uasset",
+      "git_blob": "8da51d139c6d416484daa5a71847dc0f3829aebc",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_03_N.uasset",
+      "git_blob": "e2a2ccbb079aa342d76798125fb95d440d57f7f0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_03_P.uasset",
+      "git_blob": "86605763b4c8af140b752f701f78da1665f23ecf",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_04_D.uasset",
+      "git_blob": "8193b96e57c1ef11ff8cb342b34828c5646f900d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_04_DCZ.uasset",
+      "git_blob": "7290dea2e5dcedd59aa01c4a8fd71645a2d4e732",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_04_N.uasset",
+      "git_blob": "04015fd16d018f6a3ab18d7add9295c85db23dae",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_04_P.uasset",
+      "git_blob": "7ce02722691c410db415adfc70aed544f70cb5bd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_05_D.uasset",
+      "git_blob": "edde16bae3f388ec2f452449b71b7d69169c467b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_05_DCZ.uasset",
+      "git_blob": "8d8604b61f75b3bf1e5f4ccd8bb4f0ba6cdc528e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_05_N.uasset",
+      "git_blob": "d9c2c07ecfeca0239cbc57724a1dea76f06b6a90",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_05_P.uasset",
+      "git_blob": "a95bea8a9ebf4a7e743f7ecf6fbc36e6768bb625",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_Ring_D.uasset",
+      "git_blob": "aee3cbe4c612c10285abdc1c43469c0338ffe7e3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_Ring_DCZ.uasset",
+      "git_blob": "e4d7b187e005c2eb9de2554987fd4e8b868e0392",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_Ring_N.uasset",
+      "git_blob": "be1b19fca1a30dab2694a24c451d7d8f4e354cf3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/T_WuKong_DaShengKuiJia_Cloth_Ring_P.uasset",
+      "git_blob": "81758a8a114aa4b47d1347fad971c838110caf13",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/CZ/发CZ_Inst_3.uasset",
+      "git_blob": "8b81d0045def44cc8635ad1dc2f046fdbec7b724",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/NewBlueprint.uasset",
+      "git_blob": "cb1279c886057b0da4b431ff14e01b344f410f10",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_arm_DaShengKuiJia_mo.uasset",
+      "git_blob": "3bd88d16bb4fc096dc97c06d946239b2598289d5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_arm_DaShengKuiJia_mo_PhysicsAsset.uasset",
+      "git_blob": "9d8bb532618546c340bb8ade3c1093f284bbf8dc",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_arm_DaShengKuiJia_mo_Skeleton.uasset",
+      "git_blob": "df38e28195695a901e392841a910bca6b4d8ede3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_body_DaShengKuiJia_mo.uasset",
+      "git_blob": "d6582fb924ed48817f0a76d7860e0b870d117917",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_body_DaShengKuiJia_mo_PhysicsAsset.uasset",
+      "git_blob": "8eedb9958a5fbfe155603ebb7807b31c4d04a0ab",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_body_DaShengKuiJia_mo_Skeleton.uasset",
+      "git_blob": "a1f53eb9f2e82a9cd51bfc7484fc55e9fa600709",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_foot_DaShengKuiJia_mo.uasset",
+      "git_blob": "25e03162a5b8dbae0a13581af14678720b5bcfb2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_foot_DaShengKuiJia_mo_PhysicsAsset.uasset",
+      "git_blob": "5e29f78355ead4834b676d81ebb2927d75bc2d91",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_foot_DaShengKuiJia_mo_Skeleton.uasset",
+      "git_blob": "cd07b6c4df318c186daa41ed8dc8fd6d2fab2400",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_head_DaShengKuiJia_mo.uasset",
+      "git_blob": "0167ad628b323fddf6fcc5fe5ba73cb2317c1b01",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_head_DaShengKuiJia_mo_PhysicsAsset.uasset",
+      "git_blob": "30ebefb6ae775925c8240f243f7ee946f1fe1705",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣20/_衣20_SK_WuKong_head_DaShengKuiJia_mo_Skeleton.uasset",
+      "git_blob": "96122ba0a97c539a5f30e159dae25a41d8d36eec",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_01_D.uasset",
+      "git_blob": "dab28a0f41ab0666be61847b65831ea786b3fc44",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_01_DCZ.uasset",
+      "git_blob": "9fb4eac2bb6dcd6d50df6a8378485084b7333dc7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_01_N.uasset",
+      "git_blob": "37c249a6e6dcc90d3d0498e8a300b9ff0d5759d1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_01_P.uasset",
+      "git_blob": "d60404641e16cd32cb9e001ff8cb81541a67f014",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_02_D.uasset",
+      "git_blob": "4d825fb25ce142ac6c80aa9e73d3c45c5a37d29f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_02_DCZ.uasset",
+      "git_blob": "961c1194f0e538d83d51d84fe87d04e69c62e17e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_02_N.uasset",
+      "git_blob": "85ecd204282b97a3c8d58a7609e5b50e3edcf737",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_02_P.uasset",
+      "git_blob": "838370669a011d5ae1cfd27c401ef457111c7b57",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_03_D.uasset",
+      "git_blob": "e48f6ad248d1e4c21302b5c5c78de699de8a11e6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_03_DCZ.uasset",
+      "git_blob": "296eca80cbfb4e8b577be8625798ed98b394abac",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_03_N.uasset",
+      "git_blob": "b1909155ecc013b0097fc44dcb5bf6d511b053f5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_03_P.uasset",
+      "git_blob": "8927726a996fafb28fd3d80b2052346094303454",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_04_D.uasset",
+      "git_blob": "ecdec19c9f77fe501827cfec3b93f5eb324c1fb6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_04_DCZ.uasset",
+      "git_blob": "7851fe188083cbf70f64e18002415de06daa8394",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_04_N.uasset",
+      "git_blob": "7eab1177415e056895153f990f0b2a99090447c6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/CZ/T_WuKong_KangJinLong_Cloth_04_P.uasset",
+      "git_blob": "55f3dcf6c9988b6686f1d313358f8c3d449b030b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/NewBlueprint.uasset",
+      "git_blob": "37a792c83c1e0c7dd7a13c479af3e2c7555a4962",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_arm_KangJinLong_mo.uasset",
+      "git_blob": "c923b456da62198ef2d1b1f172ac259106b8251f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_arm_KangJinLong_mo_PhysicsAsset.uasset",
+      "git_blob": "c6693a8692b3f2eb3ea3ef6593ec88b29615161a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_arm_KangJinLong_mo_Skeleton.uasset",
+      "git_blob": "375cd81d2f5be7a9fa135186bc4a659493842d1f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_body_KangJinLong_mo.uasset",
+      "git_blob": "cab22c9e9f1ef6b8e7cff225cd9269e3d9f7cb16",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_body_KangJinLong_mo_PhysicsAsset.uasset",
+      "git_blob": "04828f9712dab0f9092172b08e2d1be653f8c36f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_body_KangJinLong_mo_Skeleton.uasset",
+      "git_blob": "be86b958fca49b62380cbb0fbad4f25eb37e83cd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_foot_KangJinLong_mo.uasset",
+      "git_blob": "edc0736a3b0006ba142e03dcb4e1cebfa3e2ff27",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_foot_KangJinLong_mo_PhysicsAsset.uasset",
+      "git_blob": "91aef0ae2ebb1575280ac8061f3e16ec214f92cb",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣21/_衣21_SK_WuKong_foot_KangJinLong_mo_Skeleton.uasset",
+      "git_blob": "98843a7f1a359ca6b2e3538f0bcd3b65b802a4ee",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_01_D.uasset",
+      "git_blob": "826528ab361f482742939848b1bf842f19ac02a2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_01_DCZ.uasset",
+      "git_blob": "907dc230d0eda76f9854ea001d634193507d5935",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_01_N.uasset",
+      "git_blob": "d553869eacdb4d4198c445bac8132b5b145a4b54",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_01_P.uasset",
+      "git_blob": "c8d219c6745d07bfeaa729079524e53faedc5e70",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_02_D.uasset",
+      "git_blob": "92c2ade7d6e96bc94cb77ed2f8a460bf3d9a75d0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_02_DCZ.uasset",
+      "git_blob": "2f60b2e15d08f715591d66912c13b16124b6e787",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_02_N.uasset",
+      "git_blob": "7b5b568d580a1577ef64c26e41e33c87a4bcfafd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_02_P.uasset",
+      "git_blob": "47e54519a97135553a4564c6acfa3aa84c6b875f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_03_D.uasset",
+      "git_blob": "8c3df30b0eda1bf321e943431b7249e9aa4d9e6c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_03_DCZ.uasset",
+      "git_blob": "fc8448b89654cb998e29f47ff54876b46b02244f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_03_N.uasset",
+      "git_blob": "aaf5e6dd5a4fa93eaf6b42d2837df37fd30af682",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_03_P.uasset",
+      "git_blob": "a53a5cebad0ddd94690cc63fae428b565250fd87",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_Ring_D.uasset",
+      "git_blob": "bb6ee719ed4b5cd9146ad6bbf9a812aedfdc7e33",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_Ring_DCZ.uasset",
+      "git_blob": "1fa39222983d10c215bc63cd239f1671c5104ca3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_Ring_N.uasset",
+      "git_blob": "a475eb9057a460d06ab4953250e627492444fca9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/CZ/T_WuKong_XingZhe_Cloth_Ring_P.uasset",
+      "git_blob": "918e322ec0293d9a3f6718a3bebfc5f95cf04c97",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/NewBlueprint.uasset",
+      "git_blob": "887c81211c3bea26f3d549a0a5f1f54955541c68",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_arm_XingZhe_mo.uasset",
+      "git_blob": "017b290bc52e358d01f729a4c469325a4e0dae4c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_arm_XingZhe_mo_PhysicsAsset.uasset",
+      "git_blob": "2e28cfa7643d915ca512ac75942c947cc06ad8bd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_arm_XingZhe_mo_Skeleton.uasset",
+      "git_blob": "4c625c935f5c5abd5679da603356c896ab89ea1b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_body_XingZhe_mo.uasset",
+      "git_blob": "0f6ac47b1efec0bb8953081fa98e5047e14ada12",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_body_XingZhe_mo_PhysicsAsset.uasset",
+      "git_blob": "43020419ee39018cc9ce60450611dd1d9d05a42f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_body_XingZhe_mo_Skeleton.uasset",
+      "git_blob": "b51547efd2023e2414d12151be21e0b2ec649c00",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_foot_XingZhe_mo.uasset",
+      "git_blob": "a21d968ce8b5c59e86b8424737bfb38f436afb2b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_foot_XingZhe_mo_PhysicsAsset.uasset",
+      "git_blob": "3ac6d43ce5eefabc83b278d3675e921a42127376",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_foot_XingZhe_mo_Skeleton.uasset",
+      "git_blob": "f471a2f7b0da94eb807371289ed3aff5bac789a8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_head_XingZhe_mo.uasset",
+      "git_blob": "7ed98793a7455e67a578a95ea5a5c07ce9157c33",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_head_XingZhe_mo_PhysicsAsset.uasset",
+      "git_blob": "f40da504aff43b2359c3a47c8f73ed6d6bd9b71a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣3/悟空衣3_SK_WuKong_head_XingZhe_mo_Skeleton.uasset",
+      "git_blob": "4b466cc2d47e2cfb691ad5823cd5d999f215f0b1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_01_D.uasset",
+      "git_blob": "eb6119e0c59e5d0fbf5d6df1f681b0a5a4ac4e73",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_01_DCZ.uasset",
+      "git_blob": "6f8c52d3726074b12ac08da35e6fd0f4b29b5c01",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_01_N.uasset",
+      "git_blob": "0ea9181b346192ed1adf4eee27c7d53fc7225d75",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_01_P.uasset",
+      "git_blob": "f673b2e88e40e398d2aecd7c4c4aee215c8ca844",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_02_D.uasset",
+      "git_blob": "051caf6251897ef9891785fc6c3a431f07b8d605",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_02_DCZ.uasset",
+      "git_blob": "f1788187b0d932618a9d060b1bf731a01775e5ec",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_02_N.uasset",
+      "git_blob": "595540064563e8025dedb1b1fa7b3f156befce96",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_02_P.uasset",
+      "git_blob": "1af63a25e65eb8287cdfd82c87d63d2e8ac4602e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_03_D.uasset",
+      "git_blob": "06d18e76e073e3631cff55b68716be99eaf75f67",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_03_DC.uasset",
+      "git_blob": "27654e90e388d2260648bc5931f159f96e27ecad",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_03_N.uasset",
+      "git_blob": "d7294c7e061041a19da3b6a83c1590d024140734",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_03_P.uasset",
+      "git_blob": "c1185f929c12aee875d0cc5cfce7bd64a63e03b5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_Ring_MTL_D.uasset",
+      "git_blob": "b4e03bccb20fbc2d3bf217fc11568a978a36e480",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_Ring_MTL_DCZ.uasset",
+      "git_blob": "dad4c65a4ccbb918da850f4548608021ef775de1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_Ring_MTL_N.uasset",
+      "git_blob": "f2956a0edd39265234ae126459f3a18a01583273",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/CZ/T_WuKong_BaiYi_Cloth_Ring_MTL_P.uasset",
+      "git_blob": "5b31f742fde719a0fb037100c7afd9f3537943a4",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/NewBlueprint.uasset",
+      "git_blob": "816ef375c2efeb8e97018a9cc9baab3ba2a56b13",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_arm_BaiYi_mo.uasset",
+      "git_blob": "6be4930a7f2539033413d6178f62d0b19f79a2b8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_arm_BaiYi_mo_PhysicsAsset.uasset",
+      "git_blob": "2d21c8aed3b898abb5c7ba932fa9fe2c22a88793",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_arm_BaiYi_mo_Skeleton.uasset",
+      "git_blob": "6272e438ec9e8ac6028d73f2f3bfa982e949ae84",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_body_BaiYi_mo.uasset",
+      "git_blob": "d27c55b6379cf127d99f5fa97698e8b176f3e98d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_body_BaiYi_mo_PhysicsAsset.uasset",
+      "git_blob": "f4a5709015ea657d65ae4248a4715b7b4dfa0b6e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_body_BaiYi_mo_Skeleton.uasset",
+      "git_blob": "52bc11838b7cecef912c74be1b058cbcf60524b5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_foot_BaiYi_mo.uasset",
+      "git_blob": "578657cac49b909753a28ab155a8e312eb748e5d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_foot_BaiYi_mo_PhysicsAsset.uasset",
+      "git_blob": "fd4f88403f9af2fac1f247935cc7fb69fd5cc88b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣4/衣4_SK_WuKong_foot_BaiYi_mo_Skeleton.uasset",
+      "git_blob": "1d09527481a30e37521bbf15560348e0dea38dee",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_01_D.uasset",
+      "git_blob": "49427203c139984a6a82e4dc5a62ef355a0209bf",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_01_DCZ.uasset",
+      "git_blob": "49414057050d3351a8d92cae4e361a1f3d34ef55",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_01_N.uasset",
+      "git_blob": "a7be88cd6adf25655454c9209e13bf8a337f20ff",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_01_P.uasset",
+      "git_blob": "4764cf4e44963c5724c92653d4b4c7dce757ca57",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_02_D.uasset",
+      "git_blob": "7233b170013ee5b8785f6bc282ed4beaa6752849",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_02_DCZ.uasset",
+      "git_blob": "178e4181b10e9e1fd0da9abb0ee1a99d8acd7de5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_02_N.uasset",
+      "git_blob": "251c149c401f0a1c6d0b4f3ad3aa29f410d9b9a2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_02_P.uasset",
+      "git_blob": "9ae7add8ea604963872eb252a4e9a3ab486cba12",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_03_D.uasset",
+      "git_blob": "bbeb08eea4e4e066c79416e9e5b1bbfd97a6dbaa",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_03_DCZ.uasset",
+      "git_blob": "74866fc5e1dbd6a953f8d20f3bec9da7505dcb8f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_03_N.uasset",
+      "git_blob": "93f0fbc95cc6854d7a234b9a549901d30e76ee54",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_03_P.uasset",
+      "git_blob": "63bf2107c47ee5f30e7e438a4ef7dfa464bfed55",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_04_D.uasset",
+      "git_blob": "4101409d2add699a38973f22eff8a441bce70c38",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_04_DCZ.uasset",
+      "git_blob": "fbc635dbb772732aef967b39b41ec660cf826e6b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_04_N.uasset",
+      "git_blob": "330c23ecee1e38ed7e9b999e47fea3c99d8627bd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/CZ/T_WuKong_HeiFeng_Cloth_04_P.uasset",
+      "git_blob": "6be8eb5395fdbb56760925a2df06c543020ddaf3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/NewBlueprint.uasset",
+      "git_blob": "74ec343632f58c5b96d3f1f32695e7e893ea193f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_arm_HeiFeng_mo.uasset",
+      "git_blob": "86d5b259b0f01a5f31de2da9366b168d665a4854",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_arm_HeiFeng_mo_PhysicsAsset.uasset",
+      "git_blob": "b46a794f4d260c17eab1ae5d83086cbdd06af28e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_arm_HeiFeng_mo_Skeleton.uasset",
+      "git_blob": "c3c87516da9e963c0659e4401e740a98edb62b2d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_body_HeiFeng_clean_mo.uasset",
+      "git_blob": "2b18e8aac9e3c21967e913edb065e6855b96f4c7",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_body_HeiFeng_clean_mo_PhysicsAsset.uasset",
+      "git_blob": "5feb5d2a82b4bde35057b9ffeca7a59bf9aee5f9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_body_HeiFeng_clean_mo_Skeleton.uasset",
+      "git_blob": "709033a098cf51ded73c83579cc12a60d850e26f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_foot_HeiFeng_mo.uasset",
+      "git_blob": "5ba84ffc5ffc16cdf8813c5e465a09c350b1642c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_foot_HeiFeng_mo_PhysicsAsset.uasset",
+      "git_blob": "b429e635e6701c878cbd9f0962fca37c5ea08c9b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣6/衣6_SK_WuKong_foot_HeiFeng_mo_Skeleton.uasset",
+      "git_blob": "23ec08f282844b711fd60aac5b02b08e7752235c",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_01_d.uasset",
+      "git_blob": "6f40ffc5e654d6d1bbcc69eff9e7ec6693ab5b38",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_01_dCZ.uasset",
+      "git_blob": "86ac34cff62c8c3c8dcd75196e755c37730262e3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_01_n.uasset",
+      "git_blob": "38daf96789646ef02d2c3f640966cac951ebec92",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_01_p.uasset",
+      "git_blob": "36d39f34c7f5adaeda53f7dea1c75f52c595d452",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_02_d.uasset",
+      "git_blob": "b935a80ce6b74eae05d9527a46153f4efb0acf2f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_02_dCZ.uasset",
+      "git_blob": "fb59192bea097d93b974b7e8e8d3d4bde09d18a2",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_02_n.uasset",
+      "git_blob": "649432a7b8a7a1174ef954a5906c220d46930a9e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_02_p.uasset",
+      "git_blob": "2d4961cddf4391fb58e91b1fedd4b1e1a6c4d726",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_03_d.uasset",
+      "git_blob": "cd23854901893b6c4be61ed3c3bc4102f8a49c17",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_03_dCZ.uasset",
+      "git_blob": "bc9b479bdab05049e70f11d2e6f20d0448a43dfa",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_03_n.uasset",
+      "git_blob": "2465454100b19f4d4399f2bc3d8373ca95598c7a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_cloth_03_p.uasset",
+      "git_blob": "4d55e250af55aac667d06427bd551e1a4f8fdf9a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_haircards_alpha.uasset",
+      "git_blob": "4f284f06c680080fa738386c346530e30f64b721",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_haircards_d.uasset",
+      "git_blob": "2bf5de6a44f09d3da553d003b309ed389ebd8b12",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/T_wukong_heitie_haircards_n.uasset",
+      "git_blob": "3fe3003c339c970d2182edd2d481403ea99ef907",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/CZ/发CZ_Inst_2.uasset",
+      "git_blob": "c574a851ee5d46dd18cbd4d24a2535221e3ddca1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/NewBlueprint.uasset",
+      "git_blob": "44b6228a0aed45aae8e9aed5f10833658e26f772",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_arm_heitie_mo.uasset",
+      "git_blob": "432ab874c33ee205d9f9ac14231071c4a7230527",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_arm_heitie_mo_PhysicsAsset.uasset",
+      "git_blob": "506e3090cd1cec959b5b02cf499e10908913a2b6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_arm_heitie_mo_Skeleton.uasset",
+      "git_blob": "0909018d4924aeddc028c28e61415f7c9ca8a1b6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_body_heitie_mo.uasset",
+      "git_blob": "5bf73bde517c271638a8c0d7909ad72a1c207e03",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_body_heitie_mo_PhysicsAsset.uasset",
+      "git_blob": "8044d5d62debb76abb7281dfa400ac93c8110e38",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_body_heitie_mo_Skeleton.uasset",
+      "git_blob": "b281cca159e277418c22793e88776f88bf6c88d0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_foot_heitie_mo.uasset",
+      "git_blob": "9550fd02a99a81c290a62b9ec8e714fe3ce79f8d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_foot_heitie_mo_PhysicsAsset.uasset",
+      "git_blob": "f34d8bdd2e9efa28d60f1f93a3b7522b484e2244",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_foot_heitie_mo_Skeleton.uasset",
+      "git_blob": "2fa13269787e2cf0ce97683d48941b5ffecaf2e6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_head_heitie_mo.uasset",
+      "git_blob": "e1cc6fcca770e7b755a67553e5b38fbc79d45ca9",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_head_heitie_mo_PhysicsAsset.uasset",
+      "git_blob": "0f125638f03d38948215512f94b97bc4c46cac03",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣7/衣7_SK_wukong_head_heitie_mo_Skeleton.uasset",
+      "git_blob": "3221af6272554b115da3d1af29633376d96545e8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_01_d.uasset",
+      "git_blob": "13020fff1b6df84c504ad089677605a02a4e545e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_01_dCZ.uasset",
+      "git_blob": "b9f95635ade77b83baefb941ad66470f12f7fa7b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_01_n.uasset",
+      "git_blob": "483ebe43a5e19d6389a0e434c57a87849acf089e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_01_p.uasset",
+      "git_blob": "1d6e46d2d97b596206775da1f59d2e5d823e893d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_02_d.uasset",
+      "git_blob": "3ebc40cba76bf54cfd1d0647b4cdd18eaf92d89b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_02_dCZ.uasset",
+      "git_blob": "c2bbb2373a53d34786bbe9cf0d6bd4bcc3028e51",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_02_n.uasset",
+      "git_blob": "1067db2cf51ec7e3e0df245103003b7572e2741a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_02_p.uasset",
+      "git_blob": "bdd1b6402471d8baf2d4a4f106c987f07e4f3624",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_03_d.uasset",
+      "git_blob": "70d7dc5704c2337338690c1a076c532951e77809",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_03_dCZ.uasset",
+      "git_blob": "876ba225747eeb76288ad6feb0dedb71a30f54d3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_03_n.uasset",
+      "git_blob": "6745fdb939be276bdaedeef872b1fefd82ac03a6",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/CZ/T_wukong_huangfeng_02_cloth_03_p.uasset",
+      "git_blob": "d965259e762fe3e01fde55fcd08030d391bfab33",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/NewBlueprint.uasset",
+      "git_blob": "aeb13e147d564c9bf031a2da848901fc4c95116f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_arm_huangfeng_02_mo.uasset",
+      "git_blob": "27fb7d4de244d63b0c8a87707cfb44ed58acaefd",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_arm_huangfeng_02_mo_PhysicsAsset.uasset",
+      "git_blob": "d463fcc89a08edcebc7a137811948880f5c1c265",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_arm_huangfeng_02_mo_Skeleton.uasset",
+      "git_blob": "0387e3f45e4c71917624177eb897dc2c4412ac2e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_body_huangfeng_02_mo.uasset",
+      "git_blob": "256cfd53f3c2679027c411f1035078abf15e7fff",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_body_huangfeng_02_mo_PhysicsAsset.uasset",
+      "git_blob": "cba592ddb13439e9d088a6f201ed635bfc71bc94",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_body_huangfeng_02_mo_Skeleton.uasset",
+      "git_blob": "e15647b601c0f6c8d9e4c900e65e254a39b289ef",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_foot_huangfeng_02_mo.uasset",
+      "git_blob": "eb06f7d685a62c313092a0635a05379a28f0d4ac",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_foot_huangfeng_02_mo_PhysicsAsset.uasset",
+      "git_blob": "cd61f56500d3acac52adad5d64da3b7b2e61538f",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣8/衣8_SK_wukong_foot_huangfeng_02_mo_Skeleton.uasset",
+      "git_blob": "df961686b9a92b2bb93331b58e39a3dfcb6cf8db",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_01_d.uasset",
+      "git_blob": "612fcdb52a00ff943dabbd38a7d521dc82f95d86",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_01_dCZ.uasset",
+      "git_blob": "f180cc706e944d60b41d12cc43dc232e978ae9c5",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_01_n.uasset",
+      "git_blob": "09068e71fce134db3949b7089b3136e88e21091e",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_01_p.uasset",
+      "git_blob": "56f086011d7536af86a848c8917008d0d781f53a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_02_d.uasset",
+      "git_blob": "a0f766ca97056473fc5e2586cbb0fb2106481d46",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_02_dCZ.uasset",
+      "git_blob": "2bff0be712eef0574ed82779d8ac05cb9da6357d",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_02_n.uasset",
+      "git_blob": "687f81f1cd722f812f0f688b00a927d916f34093",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_cloth_02_p.uasset",
+      "git_blob": "dc30711832a26cc23e244f47484415b4b54f99b0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_02_d.uasset",
+      "git_blob": "427f09071ad5b3107733c02263c0918a8ca9cb58",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_02_dCZZ.uasset",
+      "git_blob": "30281e44790e613930fdc029e614d30db3a27d69",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_02_n.uasset",
+      "git_blob": "c8fe3f21085211518bd1aba3b1c8cf1fbe03f6bf",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_02_p.uasset",
+      "git_blob": "a6a43a1a9725411c5c9e8a20c391ca67ae3dba44",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_d.uasset",
+      "git_blob": "823df114605458e0549b58b9412984d7fee25f2b",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_dCZZ.uasset",
+      "git_blob": "8e6fd4ad4da85b644fb50d329d2966007934a986",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_n.uasset",
+      "git_blob": "463eaa8e2fe471643ecbfcb45c030ade0e101114",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/CZ/T_wukong_jinlin_metal_p.uasset",
+      "git_blob": "703abc579bf8c48633a0ec793ca357986b4541b8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/NewBlueprint.uasset",
+      "git_blob": "cc595dbddd1de56bce9d2cb687e567e9e7260675",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_arm_jinlin_mo.uasset",
+      "git_blob": "60b7062b63f5b03011d8bc54aa1392f53755bef3",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_arm_jinlin_mo_PhysicsAsset.uasset",
+      "git_blob": "23fb09381e169d6f2856180418a795ec6fe011be",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_arm_jinlin_mo_Skeleton.uasset",
+      "git_blob": "a89efd7eabb268507e5f307b185fb93119829d82",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_body_jinlin_mo.uasset",
+      "git_blob": "d767ce8f7607f447112d23a6ea20bd5f6aa2cbb8",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_body_jinlin_mo_PhysicsAsset.uasset",
+      "git_blob": "3d5ec97a2d9cb1fd252cefac9b897fe6bc3284d0",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_body_jinlin_mo_Skeleton.uasset",
+      "git_blob": "8b66d1a4d1192a107104f77bd6bc4b660737d130",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_foot_jinlin_mo.uasset",
+      "git_blob": "7e01b9575208a2bb5231fe414957026b7dc9343a",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_foot_jinlin_mo_PhysicsAsset.uasset",
+      "git_blob": "02d9d70d9e9da1cedde7346153ba445818cfab45",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/悟空衣服/衣/衣9/衣9_SK_wukong_foot_jinlin_mo_Skeleton.uasset",
+      "git_blob": "119d9406883306990398de49be5099b005cbd4b1",
+      "kind": "equipment"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/武器/长枪1/CZ/T_lys_zhebaiqiang_weapon_01_weapon_d.uasset",
+      "git_blob": "c4438dcccdb367e7392cb2c297ebacc122b39b38",
+      "kind": "weapon"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/武器/长枪1/CZ/T_lys_zhebaiqiang_weapon_01_weapon_dCZ.uasset",
+      "git_blob": "6a8b3e8eafc3cea9e9d8c3fbaad8cbf28f6bb923",
+      "kind": "weapon"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/武器/长枪1/CZ/T_lys_zhebaiqiang_weapon_01_weapon_n.uasset",
+      "git_blob": "aba080092b7d6ff3f9928f8000c91b1bc13ecb28",
+      "kind": "weapon"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/武器/长枪1/CZ/T_lys_zhebaiqiang_weapon_01_weapon_p.uasset",
+      "git_blob": "37f6e14462536d38f64aff67b11a71de765c0efb",
+      "kind": "weapon"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/武器/长枪1/长枪1.uasset",
+      "git_blob": "ba572823c50a97c2eabd7235244e790be0437beb",
+      "kind": "weapon"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/武器/长枪1/长枪1_SK_wukong_zhebaiqiang_mo_PhysicsAsset.uasset",
+      "git_blob": "622db4b6b0d399560ff375fc038369cb4a20a7c1",
+      "kind": "weapon"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/悟空人物/武器/长枪1/长枪1_SK_wukong_zhebaiqiang_mo_Skeleton.uasset",
+      "git_blob": "461d5ba92257b1ede3ac06035b0f08b98786b92b",
+      "kind": "weapon"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes1_d.uasset",
+      "git_blob": "0bfc94358b1db665748f0fcc7f31a502c1e992e2",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes1_dCZ.uasset",
+      "git_blob": "090e0021e88607bca58041512b3e0f4afef319a9",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes1_n.uasset",
+      "git_blob": "761863797995163a961d5fccf038b1c6af02bc2b",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes1_p.uasset",
+      "git_blob": "86ebf2dea02b9a0d87dae1ba608807188f0e98b8",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes2_d.uasset",
+      "git_blob": "0e286d6ce6c0cd721a30af64e09b108648d529a6",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes2_dCZ.uasset",
+      "git_blob": "2810c47216ae4fda92000f88cc4736a63c5ab2fa",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes2_n.uasset",
+      "git_blob": "965a71af3ce5a8075289d8d05d8578074e0c2cba",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_clothes2_p.uasset",
+      "git_blob": "673a5e4a7c2a3c8e6dba4745e5cecfcec336d6b3",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_hand_d.uasset",
+      "git_blob": "bcdadf5eb6c0a5108670644f294db95c7f7f470f",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_hand_dCZ.uasset",
+      "git_blob": "48cbd7adcf7dbb44da991f71d58e89935164d791",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_hand_n.uasset",
+      "git_blob": "b985d384c2bed6748dac8bb735339fe356d990f8",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_hand_rsat.uasset",
+      "git_blob": "20bb90102e012227b56ceeec2d3bec17715792e6",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_head_d.uasset",
+      "git_blob": "059a6ec7397db4436e9f2712f08021eaa6b2c347",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_head_dCZ.uasset",
+      "git_blob": "776150cf5155e7888f04b3daf394fd0af1dd5807",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_head_n.uasset",
+      "git_blob": "e61a46f8e1908187d9b44919c981cfbc8b638a67",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_head_rsat.uasset",
+      "git_blob": "af31d62fa1e66fb2eff2f9808ba40c5aef9f8893",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_tuijia_d.uasset",
+      "git_blob": "98128550c7d59219cdc0667de50b70aae9ca2ffc",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_tuijia_dCZ.uasset",
+      "git_blob": "d5a177384b7bc64170119e0a96ff24c15a66953f",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_tuijia_n.uasset",
+      "git_blob": "e24ee978ce4ffbca918f74a0cdd007bfefda022a",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_tuijia_p.uasset",
+      "git_blob": "a57c2a3923a8c4ca89299f28b329aa4278d811f1",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_xiongjia_d.uasset",
+      "git_blob": "765c223fb3f5bb519b1a35b5876b0da24e092a59",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_xiongjia_dCZ.uasset",
+      "git_blob": "9f893bffb2c2fb86327df337d5269c5a9e9e155c",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_xiongjia_n.uasset",
+      "git_blob": "961716a2ed58810b7781b937d6b9fa8784a4ebcc",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/CZ/T_mgd_yangjian_01_xiongjia_p.uasset",
+      "git_blob": "e08014d9d24fbe3b7b8493f3dfc8bedf440ee7c8",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/动作/AS_mgd_yangjian_01_Bati.uasset",
+      "git_blob": "183db2f035767a62980d44651d1b54e0d3a083a2",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/动作/AS_mgd_yangjian_01_Buff.uasset",
+      "git_blob": "20ac3bb0ca74ba863e5e6286ffe09fa6b0d3345c",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/动作/AS_mgd_yangjian_01_bstd_01.uasset",
+      "git_blob": "398344c7af5ab1ed7e502aec57ce23e9e4f28fd0",
+      "kind": "sequence"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/头发/002.uasset",
+      "git_blob": "2523d49a10a875e3b553982637342fa63c0451a4",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/杨戬.uasset",
+      "git_blob": "a74989bf18ed4a164ef06767de095dd30d8a4f06",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/杨戬_PhysicsAsset.uasset",
+      "git_blob": "cc50e97344c2481bf40e5839df99c615dcf35677",
+      "kind": "actor"
+    },
+    {
+      "path": "BlackMyth/Content/BlackMythWukong/人物/杨戬/杨戬_Skeleton.uasset",
+      "git_blob": "638ee43fbdb123c6aa5c51f2a24a2da7faaf75bb",
+      "kind": "actor"
+    }
+  ],
+  "prior_sequences": [
+    "AS_Wukong_V4_stand",
+    "AS_Wukong_V2_dash",
+    "AS_Wukong_V3_q1",
+    "AS_mgd_yangjian_01_bstd_01"
+  ]
+}
