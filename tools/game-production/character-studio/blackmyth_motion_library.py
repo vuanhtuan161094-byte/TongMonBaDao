@@ -126,13 +126,36 @@ for info in report["rows"]:
    (target/"parse.log").write_bytes(rr.stdout+b"\n"+rr.stderr)
    jpath=next(target.rglob(clip+".json"))
   info["json_sha256"]=hashlib.sha256(jpath.read_bytes()).hexdigest()
-  if info["kind"]=="sequence":info.update(convert(jpath,actor,clip))
-  else:
-   d=json.loads(jpath.read_bytes());m=[x for x in d if x.get("Type")=="AnimMontage"];assert m
+  d=json.loads(jpath.read_bytes())
+  classes={x.get("Type") for x in d}
+  if "AnimSequence" in classes:
+   info["kind"]="sequence";info.update(convert(jpath,actor,clip))
+  elif "AnimMontage" in classes:
+   info["kind"]="montage"
    info["status"]="MONTAGE_METADATA_RECOVERED_PENDING_SEQUENCE_BIND"
    info["montage_json"]=str(jpath.relative_to(out))
+  else:raise ValueError("missing native animation class")
  except Exception as e:info.update(status="CONVERSION_BLOCKED",error=str(e))
  save()
+clips={x["clip"]:x for x in report["rows"] if x.get("psa")}
+schedules={}
+for row in report["rows"]:
+ if row.get("status")!="MONTAGE_METADATA_RECOVERED_PENDING_SEQUENCE_BIND":continue
+ try:
+  m=next(x for x in json.loads((out/row["montage_json"]).read_bytes()) if x["Type"]=="AnimMontage")["Properties"]
+  tracks=[]
+  for tr in m["SlotAnimTracks"]:
+   segs=[]
+   for seg in tr["AnimTrack"]["AnimSegments"]:
+    clip=seg["AnimReference"]["ObjectName"].split("'")[1]
+    assert clip in clips,clip
+    assert seg["AnimEndTime"]<=(clips[clip]["source_frames"]-1)/30+1e-4
+    segs.append({"sequence":clip,"start_position_seconds":seg["StartPos"],"source_start_seconds":seg["AnimStartTime"],"source_end_seconds":seg["AnimEndTime"],"play_rate":seg["AnimPlayRate"],"loops":seg["LoopingCount"]})
+   tracks.append({"slot":tr["SlotName"],"segments":segs})
+  schedules[row["clip"]]={"source_length_seconds":m["SequenceLength"],"rate_scale":m.get("RateScale",1.0),"tracks":tracks,"source_sections":m.get("CompositeSections",[]),"source_notifies":m.get("Notifies",[]),"runtime_playback_verified":False}
+  row["status"]="MONTAGE_REFERENCES_RESOLVED_PENDING_PLAYBACK"
+ except Exception as e:row.update(status="CONVERSION_BLOCKED",error=repr(e))
+(out/"montage_schedules.json").write_text(json.dumps(schedules,ensure_ascii=False,indent=2),encoding="utf-8")
 report["status"]="INTAKE_COMPLETE_PENDING_PLAYBACK"
 save()
 # A blocked clip is visible in the receipt and is never treated as a completed action.
