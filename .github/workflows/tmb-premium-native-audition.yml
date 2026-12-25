@@ -10,6 +10,7 @@ permissions:
   contents: read
 jobs:
   audition:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[premium-formats]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -58,4 +59,62 @@ jobs:
         with:
           name: premium-native-${{ matrix.actor }}-${{ github.sha }}
           path: ${{ runner.temp }}/premium/${{ matrix.actor }}/
+          retention-days: 3
+
+  formats:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[premium-formats]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+      GAME_TOOLCHAIN_HOME: ${{ runner.temp }}/tmb-toolchain
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio/premium_native_formats.py
+            tools/game-production/blender-install.sh
+          sparse-checkout-cone-mode: false
+      - name: Restore existing exact Blender and pinned PSK importer once
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1
+          bash tools/game-production/blender-install.sh
+          echo '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe  blender-5.3.1-linux-x64.tar.xz' | (cd "$GAME_TOOLCHAIN_HOME/downloads" && sha256sum --check --strict)
+          "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import bpy,numpy;print('AUDITION_IMPORT_ENV',bpy.app.version_string,numpy.__version__)"
+          git init -q "$RUNNER_TEMP/psk-addon"
+          git -C "$RUNNER_TEMP/psk-addon" fetch --depth 1 https://github.com/DarklightGames/io_scene_psk_psa.git f2625b0839143f3064bea0adfd33b5ab56f0e798
+          git -C "$RUNNER_TEMP/psk-addon" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/psk-addon" rev-parse HEAD)" = f2625b0839143f3064bea0adfd33b5ab56f0e798
+      - name: Import and render source characters in existing Character Studio
+        run: |
+          set -euo pipefail
+          fail=0
+          for actor in Jiyan Jianxin Jinxi Sekiro; do
+            O="$RUNNER_TEMP/formats/$actor"; mkdir -p "$O"
+            if ! xvfb-run -a -s '-screen 0 1280x720x24' env -u LD_PRELOAD "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P tools/game-production/character-studio/premium_native_formats.py -- "$actor" "$O" "$RUNNER_TEMP/psk-addon" 2>&1 | tee "$O/blender.log"; then
+              fail=1; continue
+            fi
+            if ! python3 - "$O" <<'PY'
+          import json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          j=json.loads((p/'receipt.json').read_text())
+          assert j['status']=='STATIC_RENDERED_PENDING_VISUAL'
+          assert all((p/f'view_{v:03}.png').stat().st_size>1000 for v in (0,90,180,270))
+          print(j['actor'],j['armatures'],j['motion_status'])
+          PY
+            then fail=1; fi
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premium-formats-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/formats/*/receipt.json
+            ${{ runner.temp }}/formats/*/view_*.png
+            ${{ runner.temp }}/formats/*/blender.log
           retention-days: 3
