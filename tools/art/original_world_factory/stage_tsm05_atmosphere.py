@@ -131,6 +131,25 @@ Image.fromarray(np.uint8(road*255),'L').save(n/'atmosphere_road.png')
 # Mirror upper shoreline along projected water boundary. Art proxy, not a
 # physical reflected camera: only use inside exact water polygon.
 rgb=np.asarray(art.convert('RGB')); refl=np.zeros((h,w,4),np.uint8)
+# Snow catchment proxy for the baked isometric artwork: source height
+# and pigment classify likely exposed surfaces, not true mesh normals.
+# Water is explicitly excluded; warm vertical plaster/wood retains colour.
+pig=rgb.astype(np.float32)/255
+red,green,blue=np.moveaxis(pig,-1,0)
+lum=pig@np.array([.2126,.7152,.0722],np.float32)
+raised=np.clip((height-.045)/.15,0,1)
+cool=np.clip((np.minimum(green,blue)-red+.025)/.12,0,1)
+dark_neutral=np.clip((.48-lum)/.26,0,1)*np.clip((.13-(pig.max(axis=-1)-pig.min(axis=-1)))/.09,0,1)
+roof=raised*np.maximum(cool,dark_neutral*.85)
+leaf=np.clip((green-blue+.015)/.15,0,1)*np.clip((green-red+.02)/.14,0,1)
+autumn=np.clip((red-green-.04)/.18,0,1)*np.clip((green-blue+.015)/.15,0,1)
+canopy=raised*np.maximum(leaf,autumn*.75)
+ground=np.clip(1-height*6,0,1)*np.clip((lum-.14)/.24,0,1)
+# Roof/foliage are separate from roads so wear affects only the latter.
+snowmask=np.stack((ground,roof,canopy),axis=-1)*coverage[...,None]*(1-wet[...,None])
+snowmask=np.clip(snowmask,0,1)
+assert np.all(snowmask.max(axis=(0,1))>.4)
+Image.fromarray(np.uint8(snowmask*255),'RGB').save(n/'atmosphere_snow.png')
 for x in range(w):
     ys=np.flatnonzero(wet[:,x]>.5)
     if len(ys)<2:continue
@@ -147,6 +166,6 @@ def noise(k):
 def fbm():
     return sum(noise(k)*a for k,a in [(4,.50),(8,.27),(16,.15),(32,.08)])
 Image.fromarray(np.uint8(np.stack((fbm(),fbm(),fbm()),axis=-1)*255),'RGB').save(n/'atmosphere_noise.png')
-doc={'schema':'tmb.tsm05.atmosphere.v1','source_sha256':pin,'base_manifest_sha256':base,'native_manifest_sha256':sha(n/'manifest.json'),'geometry_sha256':r['geometry_sha256'],'corrected_compounds':[q['key'] for q in r['repaired']],'size':[w,h],'files':{name:sha(n/name) for name in ['atmosphere_fields.png','atmosphere_reflection.png','atmosphere_noise.png','atmosphere_road.png']},'water_polygons':len(m['water']),'lantern_anchors':len(m['lanterns']),'method':'source AABB height proxy + terrain/water fog + source lantern field + shoreline art mirror; not physical depth or planar reflection'}
+doc={'schema':'tmb.tsm05.atmosphere.v1','source_sha256':pin,'base_manifest_sha256':base,'native_manifest_sha256':sha(n/'manifest.json'),'geometry_sha256':r['geometry_sha256'],'corrected_compounds':[q['key'] for q in r['repaired']],'size':[w,h],'files':{name:sha(n/name) for name in ['atmosphere_fields.png','atmosphere_reflection.png','atmosphere_noise.png','atmosphere_road.png','atmosphere_snow.png']},'water_polygons':len(m['water']),'lantern_anchors':len(m['lanterns']),'method':'source AABB height proxy + terrain/water fog + source lantern field + shoreline art mirror; not physical depth or planar reflection'}
 write(n/'atmosphere_manifest.json',doc)
 print('TSM05_ATMOSPHERE_SOURCE',json.dumps(doc),flush=True)
