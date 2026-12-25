@@ -12,6 +12,140 @@ import scatter,gn_builder,build_pbr_material,bake_maps,turntable,render_batch
 out.mkdir(parents=True,exist_ok=True);texdir=out/'textures';texdir.mkdir(exist_ok=True)
 def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+# G1 derivative: exact TSM05 master, common-world art only.
+def g1_core():
+    old=json.loads((src.parent/'craft_receipt.json').read_text())
+    pin='4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334'
+    assert sha(src)==old['master_sha256']==pin and bpy.app.version[:3]==(5,3,0)
+    bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
+    sc=bpy.context.scene
+    bpy.context.view_layer.update()
+    def site_lock():
+        return {o.name:{'sha':o['input_sha256'],'matrix':[list(row) for row in o.matrix_world],
+                        'collection':o.instance_collection.name}
+                for o in sc.objects if o.name.startswith('SITE_')}
+    locked=site_lock()
+    assert len(locked)==13 and locked==old['locked_sites']
+    land=bpy.data.collections['TSM01_COMMON_LANDSCAPE']
+    roads=bpy.data.collections['TSM01_COMMON_ROADS_AND_PLAZA']
+    ground=next(o for o in land.objects if o.name.startswith('continuous terraced common terrain'))
+    road=next(o for o in roads.objects if o.name.startswith('hierarchical connected FL02 road mesh'))
+    plaza=next(o for o in roads.objects if o.name.startswith('grand central plaza'))
+    path=next(o for o in roads.objects if o.name.startswith('curved garden pedestrian path'))
+    def color_node(mat,keyword):
+        nodes=[n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE' and n.image and
+               n.image.packed_file and keyword.lower() in (n.image.name+' '+n.image.filepath).lower()]
+        assert len(nodes)==1,(mat.name,keyword)
+        return nodes[0]
+    def packed_color(mat,keyword):
+        return Image.open(io.BytesIO(bytes(color_node(mat,keyword).image.packed_file.data))).convert('RGB')
+    def independent_texture(obj,slot,keyword,file):
+        obj.data=obj.data.copy()
+        mat=obj.material_slots[slot].material.copy()
+        node=color_node(mat,keyword)
+        new=bpy.data.images.load(str(file),check_existing=False)
+        new.colorspace_settings.name=node.image.colorspace_settings.name
+        new.pack()
+        node.image=new
+        obj.material_slots[slot].material=mat
+    # Coherent district palettes on the exact terrain atlas: west cultivation,
+    # east production, cool northern ceremonial space and southern arrival.
+    meadow=packed_color(ground.material_slots[0].material,'Meadow_BC')
+    ww,hh=meadow.size
+    xx=np.linspace(-1,1,ww,dtype=np.float32)[None,:]
+    yy=np.linspace(1,-1,hh,dtype=np.float32)[:,None]
+    rgb=np.array(meadow,dtype=np.float32)
+    for cx,cy,sx,sy,tone in [
+        (-.57,.15,.28,.46,(-.08,.055,-.035)),
+        (.57,.20,.30,.46,(.11,.015,-.085)),
+        (0,.57,.28,.42,(-.055,.025,.08)),
+        (0,-.68,.27,.25,(.055,.015,-.04))]:
+        field=np.exp(-((xx-cx)/sx)**2-((yy-cy)/sy)**2)
+        for i,t in enumerate(tone):
+            rgb[:,:,i]*=1+t*field
+    meadow_file=texdir/'G1_Regional_Meadow_BC.png'
+    Image.fromarray(np.uint8(np.clip(rgb,0,255))).save(meadow_file)
+    del rgb
+    independent_texture(ground,0,'Meadow_BC',meadow_file)
+    # Service paving recedes behind the main ceremonial axis.
+    service=road.material_slots[1].material.copy()
+    service.name='G1 subdued warm service paving'
+    nt=service.node_tree
+    p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
+    socket=p.inputs['Base Color'].links[0].from_socket
+    mix=nt.nodes.new('ShaderNodeMixRGB')
+    mix.blend_type='MULTIPLY'
+    mix.inputs[0].default_value=.38
+    mix.inputs[2].default_value=(.60,.54,.43,1)
+    nt.links.new(socket,mix.inputs[1])
+    nt.links.new(mix.outputs[0],p.inputs['Base Color'])
+    for obj,slot in ((road,1),(path,0)):
+        obj.data=obj.data.copy()
+        obj.material_slots[slot].material=service
+    # FL02 ceremonial court: original stone, axial jade inlay instead of
+    # another circular medallion. No new raised geometry.
+    stone=packed_color(road.material_slots[0].material,'BakedStone_BC')
+    tile=stone.resize((512,512),Image.Resampling.LANCZOS)
+    atlas=Image.new('RGB',(1024,1536))
+    for j in range(3):
+        for i in range(2):
+            atlas.paste(ImageOps.mirror(tile) if (i+j)%2 else tile,(i*512,j*512))
+    art=Image.new('RGBA',atlas.size)
+    a=ImageDraw.Draw(art)
+    jade=(32,73,60,155);dark=(37,58,48,220);gold=(173,143,85,220)
+    for off,col,width in [(32,dark,16),(58,gold,9),(85,dark,7)]:
+        a.rectangle((off,off,1024-off,1536-off),outline=col,width=width)
+    a.polygon([(512,186),(742,768),(512,1350),(282,768)],fill=jade,outline=gold,width=10)
+    a.polygon([(512,306),(656,768),(512,1230),(368,768)],outline=dark,width=14)
+    a.line((512,205,512,1331),fill=gold,width=9)
+    for cy in (320,1216):
+        for sign in (-1,1):
+            pts=[(512+sign*x,cy+y) for x,y in [(100,0),(170,-45),(236,-45),(282,0),(238,45),(170,45),(125,17)]]
+            a.line(pts,fill=dark,width=13,joint='curve')
+    plaza_file=texdir/'G1_Ceremonial_Axis_FL02.png'
+    Image.alpha_composite(atlas.convert('RGBA'),art).convert('RGB').save(plaza_file)
+    independent_texture(plaza,0,'GRAND_PLAZA_ARTWORK',plaza_file)
+    # Existing perimeter collection instances: vary canopy scale downward
+    # to break regimented repetition without adding new obstructions.
+    varied=0
+    for obj in land.objects:
+        if obj.instance_type!='COLLECTION' or not obj.name.startswith(('outer mature tree','north and south border grove')):
+            continue
+        x,y,_=obj.location
+        scale=.72+.28*(.5+.5*math.sin(.071*x+.093*y+.9*math.sin(.052*y)))
+        obj.scale=tuple(v*scale for v in obj.scale)
+        varied+=1
+    assert varied>0
+    bpy.context.view_layer.update()
+    assert site_lock()==locked and sha(src)==pin
+    rec={'revision':'TSM_G1_CORE_SOURCE_CANDIDATE','status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
+         'parent_run':51694734502,'parent_artifact':17811279871,'source_sha256':pin,
+         'locked_sites':locked,'varied_perimeter_instances':varied,'road_and_site_transforms_unchanged':True,
+         'renders':{},'texture_sha256':{q.name:sha(q) for q in (meadow_file,plaza_file)}}
+    def write():
+        (out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
+    write()
+    for i,camera in enumerate(('central axis','whole sect game projection','west production','east production'),1):
+        sc.camera=sc.objects[camera]
+        file=out/('%02d_G1_%s.png'%(i,camera.upper().replace(' ','_')))
+        res=render_batch.run(engine='CYCLES',preset='preview',res=[1280,720],percent=100,samples=24,out=str(file),format='PNG',frames=str(sc.frame_current),device='CPU')
+        assert res.get('ok',True),res
+        with Image.open(file) as im:assert im.size==(1280,720)
+        rec['renders'][file.name]={'sha256':sha(file),'camera':camera}
+        write()
+    sc.camera=sc.objects['central axis']
+    bpy.ops.file.pack_all()
+    assert site_lock()==locked and sha(src)==pin
+    target=out/'TSM_G1_CORE_CANDIDATE.blend'
+    bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
+    rec['master_sha256']=sha(target)
+    write()
+    print('TSM_G1_CORE_REAL_RENDER',len(rec['renders']),len(locked),flush=True)
+
+if src.name=='TSM05_CRAFT_TRANSFER_CANDIDATE.blend':
+    g1_core()
+    sys.exit(0)
+
 r=json.loads((src.parent/'receipt.json').read_text())
 assert r['revision']=='TSM04_PLAINS_SECT'
 assert sha(src)==r['master_sha256']=='918a165e8f6c02c9f7412711b87c3c28ca19332bbfa19af8d6bfd511f3c4a13d'

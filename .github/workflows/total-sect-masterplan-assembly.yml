@@ -318,14 +318,23 @@ jobs:
           retention-days: 30
 
   craft_transfer:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-craft-transfer]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-craft-transfer]')) }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-craft-transfer]') || contains(github.event.head_commit.message, '[tsm-g1-core]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-craft-transfer]' || inputs.authorization_tag == '[tsm-g1-core]'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Restore exact TSM05 editable master for G1 only
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm-g1-core]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm-g1-core]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-craft-editable-f5bb78e819ba957bf46d365686265e189cdfe0eb
+          run-id: 51694734502
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/g1-input
       - name: Restore exact TSM04 assembly (avoid rebuilding thirteen masters)
+        if: ${{ !((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm-g1-core]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm-g1-core]')) }}
         uses: actions/download-artifact@v4
         with:
           name: TSM04-editable-832350b79594c5d74fabd6c003e9e31165ade314
@@ -333,6 +342,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/tsm04-input
       - name: Restore prior visual evidence
+        if: ${{ !((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm-g1-core]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm-g1-core]')) }}
         uses: actions/download-artifact@v4
         with:
           name: TSM04-beauty-832350b79594c5d74fabd6c003e9e31165ade314
@@ -391,7 +401,13 @@ jobs:
           OUT="$RUNNER_TEMP/craft-output"
           SCRIPT=tools/art/original_world_factory/tsm04_professional_craft_transfer.py
           python3 -m py_compile "$SCRIPT"
-          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/tsm04-input/TSM04_PLAINS_SECT_MASTER.blend" "$RUNNER_TEMP/tsm04-prior" "$OUT" "$RUNNER_TEMP/tsm53-deps" "$RUNNER_TEMP/tsm-craft-skills" 2>&1 | tee "$OUT/blender.log"
+          INPUT="$RUNNER_TEMP/tsm04-input/TSM04_PLAINS_SECT_MASTER.blend"
+          PRIOR="$RUNNER_TEMP/tsm04-prior"
+          if [ -f "$RUNNER_TEMP/g1-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" ]; then
+            INPUT="$RUNNER_TEMP/g1-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend"
+            PRIOR="$RUNNER_TEMP/g1-input"
+          fi
+          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$INPUT" "$PRIOR" "$OUT" "$RUNNER_TEMP/tsm53-deps" "$RUNNER_TEMP/tsm-craft-skills" 2>&1 | tee "$OUT/blender.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
