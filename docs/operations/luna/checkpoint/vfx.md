@@ -230,3 +230,6 @@ Three selected realm visuals refined, 301 actual 1280x720 60fps decoded frames, 
 
 ## E01 Total JX Beauty Reset — 2026-12-25 ICT
 E01 Final Art R1 explicitly OWNER_REJECTED / HISTORY_ONLY / NOT_PRODUCTION_ART. Actual F19/F10 renderer and artwork inherited; three distinct palettes, forms and motions; 301 decoded 1280x720/60fps frames, seven separate coverage/emission samples. [New receipt](../../../../tools/vfx/studio_v2/sword_production/E01_JX_BEAUTY_RESET_RECEIPT.md). Private archive hash verified. OFFLINE_E01_JX_BEAUTY_RESET_OWNER_REVIEW_PENDING. No native or beauty approval, gameplay/Save/LOCK/HOLD/main changes.
+
+## E01 JX Artwork Production R1 — 2026-12-25 ICT
+Owner C. 363 JX SPR frames decoded, six original derivative RGBA modules, 182 sprite samples, 9 atlases, 301 real 1280x720/60fps video frames. [Exact receipt](../../../../tools/vfx/studio_v2/sword_production/E01_JX_ARTWORK_R1_RECEIPT.md). Private source verified. OFFLINE_E01_JX_ARTWORK_R1_OWNER_REVIEW_PENDING; no gameplay/native/LOCK/HOLD/Save/main change.
