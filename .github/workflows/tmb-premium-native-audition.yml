@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[premium-formats]') }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -119,3 +119,74 @@ jobs:
             ${{ runner.temp }}/formats/*/view_*.png
             ${{ runner.temp }}/formats/*/blender.log
           retention-days: 3
+
+  blackmyth-lfs:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[blackmyth-lfs]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Bounded source LFS recovery and package signature verification
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, json, hashlib, urllib.request, urllib.parse, urllib.error, struct
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"blackmyth-lfs"
+          out.mkdir(exist_ok=True)
+          repo="wendaining/BlackMyth_Wukong"
+          pin="8af668bc9c1f0f6302520570de29cd619cd753e2"
+          prefix="BlackMyth/Content/BlackMythWukong/人物/"
+          rows=[["Wukong","skeleton","悟空人物/悟空人/悟空_SK_Wukong_LOD0_001_Skeleton.uasset","e91adeefcb2d93c64b2b1315a8accc6d865982ea1ad2daecdcf044e159bde5d7",69186],["Erlang","skeleton","杨戬/杨戬_Skeleton.uasset","53f2d89a1bf4ef943a0b815f20fc8f0207f63e890f9911b8874499919d2582af",60843],["Zengzhang","skeleton","4大天王/增长天王/增长天王_Skeleton.uasset","8817a8623bd84cfc3309b9c2abc4b2fda1a3224ea2b7afc017ba408978e1d7f3",74055],["Wukong","idle","悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V4_stand.uasset","bfeda28894086681b1679dae5d5b3d373af54fce9b502daac102019844da269c",1781413],["Wukong","dash","悟空人物/悟空人/动作/IdleWalkRun/AS_Wukong_V2_dash.uasset","9cf5705157143a333dd5744cc6f6a4ad91bbc02d4686cd996b6ee20adc3cec8f",551462],["Wukong","strike","悟空人物/悟空人/动作/Attack/V3/AS_Wukong_V3_q1.uasset","208efca79f97afe00cd2590d8d454cf3a1795aa8e8f4a4c5dcbba4da4c58c170",1376198],["Erlang","stance","杨戬/动作/AS_mgd_yangjian_01_bstd_01.uasset","5d79e198215dc28c002f84f2c24196f0835c7bfaef3bd678a33f8bdcdc7c5e73",3635170],["Wukong","head_texture","悟空人物/CZ/T_wukong_head_d.uasset","686eec09954b45348aede1f1a2454ce725712316bcf31e37cd68bf599f2b41f8",4473924],["Erlang","head_texture","杨戬/CZ/T_mgd_yangjian_01_head_d.uasset","92c11a8c5cc101c9129aa6a53fea3c8cff9fc484a61ae5b471f4593703d74cf4",8524866],["Wukong","mesh","悟空人物/悟空人/悟空_SK_Wukong_LOD0_001.uasset","2706d4667d7ec53ce759db20a605469d527f7bac77a354a94b5b7958422441a5",138193860],["Erlang","mesh","杨戬/杨戬.uasset","efcfacfa9a49453353c87acd2e68cb047f64c5293e872aedc427014ceb5a171a",141095317]]
+          receipt={"repo":repo,"pin":pin,"budget_bytes":sum(r[4] for r in rows),"files":[],"rendered":False,"stage":"LFS_BINARY_INTAKE"}
+          def save():
+           (out/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2))
+          def fetch(row):
+           actor,kind,path,sha,size=row
+           info={"actor":actor,"kind":kind,"path":prefix+path,"expected_sha256":sha,"expected_bytes":size}
+           receipt["files"].append(info)
+           try:
+            url="https://media.githubusercontent.com/media/"+repo+"/"+pin+"/"+urllib.parse.quote(prefix+path,safe="/")
+            req=urllib.request.Request(url,headers={"User-Agent":"TMB-bounded-source-intake"})
+            target=out/(actor+"-"+kind+".uasset")
+            h=hashlib.sha256();n=0
+            with urllib.request.urlopen(req,timeout=60) as f:
+             info["http_status"]=f.status
+             with target.open("wb") as dst:
+              while chunk:=f.read(1024*1024):
+               n+=len(chunk)
+               if n>size:raise ValueError("response exceeds pinned LFS size")
+               h.update(chunk);dst.write(chunk)
+            info["actual_bytes"]=n;info["actual_sha256"]=h.hexdigest()
+            with target.open("rb") as f:header=f.read(32)
+            info["header_hex"]=header.hex()
+            if n!=size or h.hexdigest()!=sha:raise ValueError("LFS size or hash mismatch")
+            if header[:4]!=bytes.fromhex("c1832a9e"):raise ValueError("not verified UE package tag")
+            info["status"]="HASH_AND_PACKAGE_TAG_PASS"
+            # Header is not a parsed skeletal mesh. Do not call this a render or weight proof.
+           except Exception as e:
+            info["status"]="BLOCKED";info["error"]=str(e)
+            if isinstance(e,urllib.error.HTTPError):info["http_status"]=e.code
+            if 'target' in locals():target.unlink(missing_ok=True)
+           finally:
+            save(); print(json.dumps(info,ensure_ascii=False),flush=True)
+           return info["status"]=="HASH_AND_PACKAGE_TAG_PASS"
+          # The small skeleton probes determine whether access works; never bulk clone.
+          access={}
+          for row in rows[:3]: access[row[0]]=fetch(row)
+          for row in rows[3:]:
+           if not access.get(row[0]):
+            receipt["files"].append({"actor":row[0],"kind":row[1],"path":prefix+row[2],"status":"SKIPPED_SKELETON_ACCESS_FAILED"})
+            continue
+           if row[1]=="mesh" and any(x.get("actor")==row[0] and x.get("status")!="HASH_AND_PACKAGE_TAG_PASS" for x in receipt["files"]):
+            receipt["files"].append({"actor":row[0],"kind":row[1],"path":prefix+row[2],"status":"SKIPPED_DEPENDENCY_FAILED"})
+            continue
+           fetch(row)
+          receipt["stage"]="LFS_PROBE_COMPLETE";save()
+          if not any(x.get("status")=="HASH_AND_PACKAGE_TAG_PASS" for x in receipt["files"]):raise SystemExit(1)
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blackmyth-lfs-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/blackmyth-lfs/receipt.json
+          retention-days: 3
+          if-no-files-found: warn
