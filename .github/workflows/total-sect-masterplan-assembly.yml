@@ -20,6 +20,7 @@ on:
       - 'tools/art/original_world_factory/tsm04_toolchain_lookdev.py'
       - 'tools/art/original_world_factory/tsm04_professional_craft_transfer.py'
       - 'tools/art/original_world_factory/export_tsm05_native_runtime.py'
+      - 'tools/art/original_world_factory/extract_tsm05_spatial_bindings.py'
       - 'tools/art/original_world_factory/total_sect_masterplan_tsm01.json'
 permissions:
   contents: read
@@ -538,3 +539,55 @@ jobs:
           path: ${{ runner.temp }}/tsm05-runtime-review/
           if-no-files-found: warn
           retention-days: 14
+
+  tsm05_binding_source:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-binding-source]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-binding-source]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore exact new TSM05 editable source
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-craft-editable-f5bb78e819ba957bf46d365686265e189cdfe0eb
+          run-id: 51694734502
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm05-input
+      - name: Cache official Blender archive
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender53-archive
+          key: tmb-blender-5.3.0-linux-x64-official-v1
+      - name: Install isolated Blender 5.3 and ABI-matched Pillow
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/blender53-archive"
+          D="$RUNNER_TEMP/blender53"
+          REL=https://download.blender.org/release/Blender5.3
+          A=blender-5.3.0-linux-x64.tar.xz
+          mkdir -p "$C" "$D" "$RUNNER_TEMP/native-export-log"
+          if [ ! -f "$C/$A" ]; then
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors "$REL/$A" -o "$C/$A"
+          fi
+          (cd "$C" && printf '%s  %s\n' 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05' "$A" | sha256sum -c -)
+          sha256sum "$C/$A" > "$RUNNER_TEMP/native-export-log/blender_archive.sha256"
+          tar -xf "$C/$A" -C "$D" --strip-components=1
+          "$D/blender" --version
+      - name: Extract physical compound and fixture geometry without rendering
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/tsm05-spatial"
+          mkdir -p "$OUT"
+          SCRIPT=tools/art/original_world_factory/extract_tsm05_spatial_bindings.py
+          python3 -m py_compile "$SCRIPT"
+          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/tsm05-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" "$OUT" 2>&1 | tee "$OUT/extraction.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSM05-spatial-source-${{ github.sha }}
+          path: ${{ runner.temp }}/tsm05-spatial/
+          if-no-files-found: warn
+          retention-days: 30
