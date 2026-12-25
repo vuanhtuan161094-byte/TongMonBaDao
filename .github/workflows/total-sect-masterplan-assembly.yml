@@ -509,6 +509,20 @@ jobs:
           run-id: 51708777241
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/tsm05-spatial-input
+      - name: Restore corrected five TSM05 layers (CI51712746428)
+        if: ${{ needs.tsm05_native_export.result == 'skipped' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-physical-repair-07026dc1e03804c994cc0f3d0f30ac80dd9e9171
+          run-id: 51712746428
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm05-repair
+      - name: Prepare source-registered atmosphere fields without Blender rerender
+        if: ${{ needs.tsm05_native_export.result == 'skipped' }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/atmosphere-deps" 'Pillow==13.0.0' 'numpy==2.3.4'
+          PYTHONPATH="$RUNNER_TEMP/atmosphere-deps" python3 tools/art/original_world_factory/stage_tsm05_atmosphere.py --native godot/art/map01/tsm05_native --geometry "$RUNNER_TEMP/tsm05-spatial-input/spatial_binding_source.json" --repair "$RUNNER_TEMP/tsm05-repair"
       - name: Build actual measured fixture index; do not rerender Blender
         run: |
           set -euo pipefail
@@ -531,7 +545,7 @@ jobs:
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/presentation/p3/tsm05_native_source.gd
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
           set +e
-          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 TMB_TSM05_PREMIUM_ATMOSPHERE="${{ needs.tsm05_native_export.result == 'skipped' && '1' || '0' }}" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
           status=${PIPESTATUS[0]}
           set -e
           if test -s "$RUNNER_TEMP/tsm05.avi"; then
@@ -542,6 +556,11 @@ jobs:
           test -s "$OUT/tsm05_source_runtime_receipt.json"
           test -s "$OUT/TSM05_LivingWorld_NativeSource.mp4"
           test "$(find "$OUT" -maxdepth 1 -name '*.png' | wc -l)" -ge 9
+          if test "${{ needs.tsm05_native_export.result }}" = skipped; then
+            test -s "$OUT/10_TSM05_water_moon.png"
+            test -s "$OUT/11_TSM05_gate_moon.png"
+            cp godot/art/map01/tsm05_native/atmosphere_manifest.json "$OUT/"
+          fi
           (cd "$OUT" && sha256sum *.png *.mp4 *.json > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         if: always()
