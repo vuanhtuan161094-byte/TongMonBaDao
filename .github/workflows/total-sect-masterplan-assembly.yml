@@ -22,6 +22,9 @@ on:
       - 'tools/art/original_world_factory/export_tsm05_native_runtime.py'
       - 'tools/art/original_world_factory/extract_tsm05_spatial_bindings.py'
       - 'tools/art/original_world_factory/total_sect_masterplan_tsm01.json'
+      - 'tools/art/original_world_factory/stage_tsm05_atmosphere.py'
+      - 'godot/src/presentation/uiux/shaders/tsm05_atmosphere.gdshader'
+      - 'godot/src/presentation/uiux/shaders/tsm05_celestial_water.gdshader'
 permissions:
   contents: read
   actions: read
