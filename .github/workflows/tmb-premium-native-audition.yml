@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -1591,5 +1591,70 @@ jobs:
         with:
           name: dasheng-motion-r3-sealed-${{ github.sha }}
           path: ${{ runner.temp }}/dasheng-ingame.cms
+          retention-days: 5
+          if-no-files-found: error
+
+
+  dasheng-readability-r4:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[dasheng-readability-r4]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /godot/
+            /tools/game-production/
+            /tools/qa/
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tmb-godot/godot.zip
+          key: tmb-godot-linux-4.8-df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+      - name: Restore exact private R3 sprite evidence (no Blender render)
+        env:
+          TMB_ARCHIVE_DRIVE_AUTH: ${{ secrets.TMB_ARCHIVE_DRIVE_AUTH }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dasheng-r4"
+          echo '{"status":"R4_STARTED_PENDING_REVIEW"}' > "$RUNNER_TEMP/dasheng-r4/receipt.json"
+          python3 tools/game-production/character-studio/blackmyth_dasheng_readability_r4_prepare.py "$RUNNER_TEMP/dasheng-r3-input"
+      - name: Restore pinned Godot
+        run: |
+          set -euo pipefail
+          export TMB_GODOT_ARCHIVE="$RUNNER_TEMP/tmb-godot/godot.zip"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libgl1 libegl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 python3-pil ffmpeg
+          bash tools/qa/install_godot_linux.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --quit
+      - name: Compare identical six-disciple encounters at 360/180 and 300/150
+        run: |
+          set -euo pipefail
+          export DASHENG_R4_SOURCE="$RUNNER_TEMP/dasheng-r3-input"
+          for B in 360 300; do
+            export DASHENG_R4_BOSS="$B" DASHENG_R4_DISCIPLE="$((B/2))"
+            export DASHENG_R4_OUT="$RUNNER_TEMP/dasheng-r4/${B}_$((B/2))"
+            mkdir -p "$DASHENG_R4_OUT"
+            timeout --kill-after=10s 360s xvfb-run -a -s '-screen 0 1280x720x24' godot --path godot --audio-driver Dummy --rendering-method gl_compatibility --resolution 1280x720 --disable-vsync --script "$GITHUB_WORKSPACE/tools/game-production/character-studio/blackmyth_dasheng_readability_r4.gd" > "$DASHENG_R4_OUT/godot.log" 2>&1
+            test -s "$DASHENG_R4_OUT/receipt.json"
+            ffmpeg -y -v error -framerate 60 -start_number 0 -i "$DASHENG_R4_OUT/frames/%05d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "$DASHENG_R4_OUT/review.mp4"
+            ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -of json "$DASHENG_R4_OUT/review.mp4"
+            rm -rf "$DASHENG_R4_OUT/frames"
+          done
+          /usr/bin/python3 tools/game-production/character-studio/blackmyth_dasheng_readability_r4_review.py "$RUNNER_TEMP/dasheng-r4"
+      - name: Seal private review evidence
+        if: always()
+        run: |
+          python3 tools/game-production/character-studio/blackmyth_native_recovery_r2.py seal "$RUNNER_TEMP/dasheng-r4" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/dasheng-r4.cms"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dasheng-readability-r4-sealed-${{ github.sha }}
+          path: ${{ runner.temp }}/dasheng-r4.cms
           retention-days: 5
           if-no-files-found: error
