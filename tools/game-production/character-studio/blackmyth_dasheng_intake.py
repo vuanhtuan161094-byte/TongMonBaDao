@@ -48,9 +48,9 @@ for part in ("arm","body","foot","head"):
  try:
   p=subprocess.run([str(exe),"-i",str(source/"BlackMyth"),"-g","GAME_UE5_4","-p","*/"+name,"-o",str(dest),"--mesh-format","ActorX","-v"],capture_output=True,timeout=240)
   (out/(part+".log")).write_bytes(p.stdout+b"\n"+p.stderr)
-  mesh=max(dest.rglob("*.pskx"),key=lambda x:x.stat().st_size);c=chunks(mesh)
+  mesh=max((x for x in dest.rglob("*") if x.suffix.lower() in (".psk",".pskx")),key=lambda x:x.stat().st_size);c=chunks(mesh)
   assert c.get("PNTS0000",0)>0 and c.get("RAWWEIGHTS",0)>0 and c.get("REFSKELT",0)>0 and sum(v for k,v in c.items() if k.startswith("FACE"))>0
-  receipt["mesh_exports"].append({"part":part,"path":str(mesh.relative_to(out)),"sha256":hashlib.sha256(mesh.read_bytes()).hexdigest(),"chunks":c})
+  receipt["mesh_exports"].append({"part":part,"path":mesh.relative_to(out).as_posix(),"sha256":hashlib.sha256(mesh.read_bytes()).hexdigest(),"chunks":c})
  except Exception as e:receipt.setdefault("errors",[]).append({"part":part,"error":repr(e)})
  save()
 # Reuse the established Oodle editor decoder; only change the texture search scope.
