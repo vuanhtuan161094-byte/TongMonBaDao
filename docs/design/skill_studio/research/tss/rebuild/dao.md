@@ -378,3 +378,57 @@ Candidate creative design, user acceptance OPEN. Preserve E/F01 and frozen earli
 
 
 **DT07 verified F03 receipt — 2026-12-25:** [CI51717205454](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51717205454) SUCCESS 46/46 focused checks, zero JavaScript page errors,13 actual model cases and7 UI captures; exact HTML blob633997be134c776ff3867ed9a5bca8e8b8b1d43d SHA256 7ddd464814e2ee83413a95e284d7e9b2d4740fcf263760d5f797a45eeb5a876d; artifact17822245695 ZIP SHA256 43be9bf1b01f0cf9e2a6713f94fa0fa94faa921b807c89177819ce712d62aecf verified CRC, seven Canvas PNGs/full UI and1440x900 runtime9.84s MP4 transcode. Direct prior E/F01 parity24/24 snapshots when F03 off (final addition only lineBlocked/new presentation). Neutral 8s F03 contributions241.92/356.32/473.36, E+F03744/774.72/891.76, zero movement, two F03 casts per realm. Line Nhân actual four .18 steps / .72 total,100 HP vs no-move70; blocked Thần70, legal sidestep Thần100 and two actual origins; approach1.26, no phantom echo; shield180 then HP56.68; immune/wall0. Six actual mixed E+F01+F03 owners, F01 and F03 each12 casts, Nối Đà12 used, total9020.28; no full E+4F/P or general Utility AI. Supplemental xuanhuan comparison: Đấu Phá Thương Khung Tam Thiên Lôi Động / Tam Thiên Lôi Huyễn Thân, https://www.52shuku.net/wuxia/hqOE_1681.html and https://www.tianyabooks.com/net/tctd01/63079.html ; fictional evolution from motion traces to substantial shadows motivates distinction, reject independent clone system for this skill. Screenshots sidestep/divine-line inspected, current water-green arcs still simple vector concept, old-origin effect not a full visual silhouette; no art lock. Names, mechanics and fixture values coordinator choices not owner acceptance. Individual full12/18/15 card commit367bb3c34599a96d14565345bcca0d4e4b54b8a9, SK02–05 individual candidate verified, whole-school SK06 and SK07 OPEN. 3/29 implemented,26 remaining, next F05 Thiết Tích. No QA repetition, Studio new, native engine, coefficient/XP lock, VFX production or main merge.
+
+
+## DT08 — F05 Thiết Tích · CREATIVE PRODUCTION · 2026-12-25
+Owner A, baseline PR72 8d2b810294355a6d612427d7485e472a73330a36 and DT07 exact HTML633997be134c776ff3867ed9a5bca8e8b8b1d43d, Chromium46/46. **Individual SK02–05 candidate implemented / direct model verified / focused Chromium pending / whole-school SK06 and owner SK07 OPEN.** Preserve E/F01/F03; 18 sampled old snapshots exact on first implementation (age0/1/2, E+F01+F03, six old scenes), later changes guard-only/new fixtures. No new Studio, engine, art or coefficient lock.
+### 01 — Identity
+F05 Thiết Tích, original active Thổ candidate, R5/R15/R25 historical only. Nhân Thiết Tích Hoành Đao; Tiên Tá Kình Phản Trảm; Thần Đao Cương Hộ Thể. Directional finite guard from living source, actual guard credit and source-specific counter, divine ally intercept. Distinct F03 avoids via actual path; F15 creates personal shield from Thế; F13 projected group defense anchor and P16/P30 rights not implemented. No mandatory attack on peaceful neutral Boss; save defensive cooldown and continue E/F01/F03.
+### 02 — Learning
+Lawful native skill source/teacher, XP/cost/time, rare, gear, lineage mapping OPEN. Research selector equips F05 only; no new passive slot. Previous realm inheritance and tier50 gates as existing TEC01. Old numeric R5/R15/R25 unapproved.
+### 03 — Numerical research fixture
+CD10s; .10 activation, nominal 1.50s guard window after activation; .30 initial recovery. Capacity45/55/70 in normalized actor HP100 fixture, front full angle110/110/150 degrees. Tiên/Thần one pre-contact turn at most35 degrees when observed source outside current cone but within expanded angle. No direction reset for free. Counter 0/50/70% of actual absorption; settle +.15s, same source, hull range3.8, actual LOS/living/nonimmune. Divine ally within1.8 center distance, guarder between source and victim (strict segment projection), lateral tolerance.55, source and ally LOS, same directional cone and finite capacity. Per-packet actual absorption limited by remaining raw/capacity; no general damage immunity. No coefficient, cooldown, shape, capacity or XP lock.
+### 04 — Activation and lifecycle
+Hostile board actual source/target/raw/due, threat admission while actor available, due within1.4s and >.099s. Explicit fixtures schedule source-fixed packets with actual HP settlement; existing line warning feeds board only F05-enabled. If F03 legal sidestep available, chooses that first; otherwise available F05 responds. No fake threat on neutral Boss. Nhân/Tiên physically hold guard while relevant known pending impacts remain; release before next action when none or capacity depleted, expire unused guard/credit. Thần persistent projected bích after initial recovery can coexist with ordinary actions. At packet impact reevaluate living source/target, LOS, actual line collision, guard active, actual direction and ally segment; consume remaining packet only, self guard before other eligible guarders; residual HP loss and overkill accounted separately. If source outside direction/expired/wall, no absorption. Counter grant issued once per absorbed packet, no new Thế, no reflect-of-reflect, same source rechecked at actual due. Remaining unallocated absorption credit has explicit expiry, no current P09/F29 consumer. Dead owner cannot block/return, unused expires. No teleport, taunt, automatic omnidirectional aura or guard source duplication.
+### 05 — Chance and rare
+Deterministic concept. No random parry, free immunity, rare pickup. Future rare transformations allowed if meaningful; native RNG/crit/typed guard OPEN.
+### 06 — Mastery 15 milestones
+|Realm|L1|L25|L50|L75|L100|
+|---|---|---|---|---|---|
+|Nhân|Thiết Tích Hoành Đao|Tinh luyện OPEN|Giữ cung thủ|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Tiên|Kế thừa Nhân100|Tinh luyện OPEN|Tá Kình Phản Trảm + chỉnh hướng|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Thần|Kế thừa Tiên100|Tinh luyện OPEN|Đao Cương Hộ Thể + hộ bạn|Tinh luyện OPEN|Viên mãn curve OPEN|
+Actual tier gate reused; numeric curve, native practice XP OPEN.
+### 07 — Specialization
+Self/ally guard and pre-contact adjustment are AI contextual choices, not extra equip slots. No compulsory input/collection. Future optional specialization not decided.
+### 08 — Interactions
+Actual source credit records packet, owner, guard root, attacker, victim, absorbed, allocated, paid/discard, available/expired. absorbed=allocated+available+expired; counter allocation <= actual absorption; counter root grant=paid+remaining+discard+neutralized; hostile admitted raw=blocked+HP+overkill. No duplicate Thế on F05 or reflection, no consuming F01 Nối Đà, no new F29/P09 rights; later ledger consumers must arbitrate unallocated valid credit only and cannot reuse allocated part. F03 choice takes precedence only if real route, F05 fallback if blocked. F13/P16/P24 and F15/P30 remain separate. Guard itself not a raw damage cap for other skills. Native typed shields/armor, elements, LS, gear and source generation not mapped (stable fixture IDs only).
+### 09 — AI and combat
+Stationary nonattacking Boss keeps E6 casts, F05 zero; no artificial proc. Stationary attacking Boss two actual front packets35+40: no F05 HP25; Nhân70/Tiên80/Thần95, blocked45/55/70, return0/27.5/49. Nhân/Tiên trade one early E cast for guard; Thần separate bích can keep E2. Turn75deg Nhân HP65, Tiên HP100 and one turn; rear180deg Thần HP65, no return. Ally fixture team6 with actor1 in front, actor2 behind, only actor1 equipped F05 in this named scenario; no guard actor2 HP25 vs divine HP95, actual70 intercepted. Explicit fixture positions, not proof of general team formation. Late after expiry25 HP taken, source moves after absorption allocated24.5 discarded; immune no return/Thế. Open line F03 dodges, no F05; blocked line F05 absorbs30, returns21, F01/F03 still execute. Existing full utility, enemy attacks beyond scripted scenarios, arbitrary navigation/hostile types OPEN.
+### 10 — Presentation
+Same TEC01 HTML, renderer/camera and existing art; directed gold guard arc with actual angle/left, announced incoming lines, hit pulse and returned force line; new F05 toggle and guard/turn/rear/ally/late/source-lost scenario controls. UI counters actual protection/return/ally. Concepts only, not production animation/VFX, no Beauty First lock. 
+### 11 — Research/evidence
+Verified [IWUF Taolu](https://www.iwuf.org/en/sport-wushu/competitive-wushu/taolu/) defensive broadsword/body coordination; [New TLBB official Shaolin](https://tl.changyou.com/data/equip/school05.shtml) and [official skills](https://tl.changyou.com/data/equip/slzd.shtml) hard-body defense, protection and reflected force; [Yanyu Jianghu Iron Shirt](https://wiki.biligame.com/yanyu/铁布衫), [Golden Bell](https://wiki.biligame.com/yanyu/金钟罩), [Perfect World Yitian official shield](https://yt.games.wanmei.com/201605/204212.html) finite protection vs passive defense; fictional [Yitian ch19](https://www.99csw.com/book/4675/167439.htm) redirecting opposing force, not real invulnerability. Adapt to blade stance -> redirection -> projected bích, no copying coefficients, no automatic immunity or unlimited reflect. Direct JS outcomes above, original18 snapshots exact. Implementation54d55da9b217d4b7e1974918ce7f60b62cfce793,75bcd08ff7967b8af32580747aba1045e22eafc5,a42dcec69f587912f4881b249c20fd65a73dcebd; candidate blob e553f57a433066e3f7044632d5f32cfd0c798dee. Focused browser workflow26ff66a88ea95a44ff1ef11066cbed5be56a1a18 on separate QA branch, pending at note. 
+### 12 — Decision
+Candidate only, names/forms/values coordinator choices. No native, no final coefficients, no VFX, no merge main. Next F06 Dứt Đà; F05 counter/guard ownership becomes reference for later lawful P/F29 interactions. SK06 school-level review later, SK07 owner OPEN.
+### 18 checklist
+|#|Item|State|
+|---|---|---|
+|01|Identity|Original F05, directional defense|
+|02|Research|Verified sources above|
+|03|Critique|No fake reflect, no automatic neutral attack|
+|04|Creation|Physical guard, adjust/return, projected ally bích|
+|05|Combat value|Real HP and finite guard receipts|
+|06|Learning|Native OPEN|
+|07|Evolution|15 cells, tier gates, numeric curve OPEN|
+|08|Specialization|Automatic contextual choice, optional OPEN|
+|09|Rare/chance|Deterministic candidate, future OPEN|
+|10|Geometry/time|Direction, deadlines, LOS, finite budget, tuning OPEN|
+|11|Interaction|Packet and source accounting; F03 priority/fallback|
+|12|AI/PvE|Actual neutral/attacking/ally/line cases; full AI OPEN|
+|13|Art/readability|Concept, art approval OPEN|
+|14|Motion|Actual TEC01, focused Chromium pending|
+|15|Counterproof|Rear/turn/late/immune/source loss/ally|
+|16|Keep/reject|Keep guard, reject free return or overlap|
+|17|Open|Native, full combat AI, coefficients, source mapping, art|
+|18|Owner|SK07 OPEN; no school lock|
