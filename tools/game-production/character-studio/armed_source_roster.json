@@ -1,0 +1,1368 @@
+{
+  "Shenhe": {
+    "kind": "Genshin",
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "body": "Models/Characters/Shenhe/NPC_Avatar_Lady_Pole_Shenhe_Edit (merge).fbx",
+    "weapons": [
+      "Models/Weapons/Pole/Santika/Equip_Pole_Santika.fbx"
+    ],
+    "type": "pole",
+    "label": "Tuc Tai / Santika",
+    "files": [
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Body_Diffuse.png",
+        "blob": "080010b70e3078ae300d197fcbd4b372d91da304",
+        "bytes": 2650810
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Body_Lightmap.png",
+        "blob": "d0074f8af1bd2f150605e499bf0a44c73a171316",
+        "bytes": 1014159
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Body_Shadow_Ramp.png",
+        "blob": "d3a4deb73791f9cc763c6c7112bba9dc7fe7e980",
+        "bytes": 748
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Face_Diffuse.png",
+        "blob": "b1506d46092b4a13ee7f9a1e1a292a74c85a4999",
+        "bytes": 996838
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Hair_Diffuse.png",
+        "blob": "55b45890803cd2b1b7b9f2d108b2c86ff9888d30",
+        "bytes": 2001459
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Hair_Lightmap.png",
+        "blob": "68a43bca98cc1754cd379e67259639d2b6efc8af",
+        "bytes": 1719837
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Hair_Shadow_Ramp.png",
+        "blob": "45f43a6aaffe7039f1de482bf466bad874ea2a28",
+        "bytes": 408
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Lady_Tex_FaceLightmap.png",
+        "blob": "64089ffdf13fcb191e441b27aa12bdf528813544",
+        "bytes": 105314
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Tex_Face_Shadow.png",
+        "blob": "178e0bb2261e189cbe911e511ddd6b3c670fe478",
+        "bytes": 14136
+      },
+      {
+        "path": "Models/Characters/Shenhe/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Body.json",
+        "blob": "3e8bb5c7d4424dd7632e2d062d76c5b38f66ca14",
+        "bytes": 12187
+      },
+      {
+        "path": "Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Dress.json",
+        "blob": "6c19aa16dcfc06d9a89606fed4596ad758260db6",
+        "bytes": 12153
+      },
+      {
+        "path": "Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Face.json",
+        "blob": "5ea0f1376e4aaca1b266ed59883fe08ac5ca57c0",
+        "bytes": 11837
+      },
+      {
+        "path": "Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Hair.json",
+        "blob": "9f0f7ade6a667ed785a97e48e2ac2a19826daefd",
+        "bytes": 12166
+      },
+      {
+        "path": "Models/Characters/Shenhe/NPC_Avatar_Lady_Pole_Shenhe_Edit (merge).fbx",
+        "blob": "f570ddd8891d791bfe629302c2746c09b8250ce2",
+        "bytes": 1385824
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Eff_Gradient_Repeat_01.png",
+        "blob": "c586de76ae0d84bdb81baef27040361df3af48bb",
+        "bytes": 1090
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Eff_WeaponsTotem_Dissolve_00.png",
+        "blob": "57d8ee50ed0d16277e8e64f173a40aa4fcacba34",
+        "bytes": 338
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Eff_WeaponsTotem_Grain_00.png",
+        "blob": "c862f47f22884ddf3209a9015639deb9597062cc",
+        "bytes": 65449
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Equip_Pole_Santika.fbx",
+        "blob": "3895255476f3e045cb3c225d7fed04cddd522222",
+        "bytes": 89296
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Equip_Pole_Santika_01_Tex_Diffuse.png",
+        "blob": "f8de625b5041cf7f8b63e46c3f70dd48b28faefc",
+        "bytes": 368836
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Equip_Pole_Santika_01_Tex_Lightmap.png",
+        "blob": "5370b54b911f9c752e9cbe4facdfe7feea7db469",
+        "bytes": 119050
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Equip_Pole_Santika_02_Tex_Diffuse.png",
+        "blob": "c60b4ba74c23efd4563201130ddad46038fad131",
+        "bytes": 460611
+      },
+      {
+        "path": "Models/Weapons/Pole/Santika/Material/Equip_Pole_Santika_Mat.json",
+        "blob": "5c6effb2b9ee0c94cd0402b68d1015950bffbb2a",
+        "bytes": 10973
+      }
+    ]
+  },
+  "Zhongli": {
+    "kind": "Genshin",
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "body": "Models/Characters/Zhongli/NPC_Avatar_Male_Pole_Zhongli_Edit (merge).fbx",
+    "weapons": [
+      "Models/Weapons/Pole/Kunwu/Equip_Pole_Kunwu.fbx"
+    ],
+    "type": "pole",
+    "label": "Vortex Vanquisher / Kunwu",
+    "files": [
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Pole_Zhongli_Tex_Body_Diffuse.png",
+        "blob": "a4ce7a6392e936c38e9aad65d58d9df617b74b53",
+        "bytes": 1907550
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Pole_Zhongli_Tex_Body_Lightmap.png",
+        "blob": "8c3aa682ce23031de6b0bb9e9e1cd840df43fdb5",
+        "bytes": 1745066
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Pole_Zhongli_Tex_Body_Shadow_Ramp.png",
+        "blob": "c2228144197c033033df26892d2c540c328a81c2",
+        "bytes": 428
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Pole_Zhongli_Tex_Face_Diffuse.png",
+        "blob": "d3e4e66bcd741fca0bc395679aff3a8bc5fe1a01",
+        "bytes": 1440072
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Pole_Zhongli_Tex_Hair_Diffuse.png",
+        "blob": "772a409ee8e0fa4cec8ad6869cf5e23a023411ff",
+        "bytes": 1487945
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Pole_Zhongli_Tex_Hair_Lightmap.png",
+        "blob": "f55ee7bec46debed78863c9290e70eb908f0f93f",
+        "bytes": 1816807
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Pole_Zhongli_Tex_Hair_Shadow_Ramp.png",
+        "blob": "bd2e1607dafeb22e23a16f4c103013ee6d8953f2",
+        "bytes": 408
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Male_Tex_FaceLightmap.png",
+        "blob": "26379ed5715bbe5ac3ddb6031c34420dab043dbc",
+        "bytes": 107677
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Tex_Face_Shadow.png",
+        "blob": "023343ce16e7eb25a25161f7905ab476ab5345c4",
+        "bytes": 13027
+      },
+      {
+        "path": "Models/Characters/Zhongli/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Characters/Zhongli/Materials/Avatar_Male_Pole_Zhongli_Mat_Body.json",
+        "blob": "f135c50809e00f2d05472293c0393b2fd6b172a1",
+        "bytes": 10235
+      },
+      {
+        "path": "Models/Characters/Zhongli/Materials/Avatar_Male_Pole_Zhongli_Mat_Dress.json",
+        "blob": "5d3367a594361d08f9a78ce611486ea89da298c6",
+        "bytes": 10409
+      },
+      {
+        "path": "Models/Characters/Zhongli/Materials/Avatar_Male_Pole_Zhongli_Mat_Face.json",
+        "blob": "9dce5d0265f1c7ee63ec082b68a3afddee47b03d",
+        "bytes": 10142
+      },
+      {
+        "path": "Models/Characters/Zhongli/Materials/Avatar_Male_Pole_Zhongli_Mat_Hair.json",
+        "blob": "a0ac5cd4760e3d26d11f686a989bd6f2fc80e7b9",
+        "bytes": 10290
+      },
+      {
+        "path": "Models/Characters/Zhongli/NPC_Avatar_Male_Pole_Zhongli_Edit (merge).fbx",
+        "blob": "01a462d1295b105a69e1184fca22199968928a38",
+        "bytes": 1165328
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Eff_Gradient_Repeat_01.png",
+        "blob": "c586de76ae0d84bdb81baef27040361df3af48bb",
+        "bytes": 1090
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Eff_WeaponsTotem_Dissolve_00.png",
+        "blob": "57d8ee50ed0d16277e8e64f173a40aa4fcacba34",
+        "bytes": 338
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Eff_WeaponsTotem_Grain_00.png",
+        "blob": "c862f47f22884ddf3209a9015639deb9597062cc",
+        "bytes": 65449
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Equip_Pole_Kunwu.fbx",
+        "blob": "6a33594b95f56f7c638b0ea1c90192eea2598a82",
+        "bytes": 129552
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Equip_Pole_Kunwu_01_Tex_Diffuse.png",
+        "blob": "b2b817439c0bf8f1d0a6d74c90be2721b929cc0e",
+        "bytes": 349817
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Equip_Pole_Kunwu_01_Tex_Lightmap.png",
+        "blob": "327bf0680c740cb140dfa5cac5bad1567fd35fdc",
+        "bytes": 437100
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Equip_Pole_Kunwu_02_Tex_Diffuse.png",
+        "blob": "da354155cf6f973cdd705bdfad626a0aec0d91d0",
+        "bytes": 347203
+      },
+      {
+        "path": "Models/Weapons/Pole/Kunwu/Material/Equip_Pole_Kunwu_Mat.json",
+        "blob": "ba233f93eb1d1640cfdac69656814b7fee77f011",
+        "bytes": 11026
+      }
+    ]
+  },
+  "Xiao": {
+    "kind": "Genshin",
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "body": "Models/Characters/Xiao/Cs_Avatar_Boy_Pole_Xiao #1.fbx",
+    "weapons": [
+      "Models/Weapons/Pole/Morax/Equip_Pole_Morax.fbx"
+    ],
+    "type": "pole",
+    "label": "Morax polearm (source ID; exact display name pending)",
+    "files": [
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Pole_Xiao_Tex_Body_Diffuse.png",
+        "blob": "9c881763627652715422f3c238b35347de10df19",
+        "bytes": 2170631
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Pole_Xiao_Tex_Body_Lightmap.png",
+        "blob": "d3782e171db20de5784ca00b2d5c555dcba7b58d",
+        "bytes": 1677612
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Pole_Xiao_Tex_Body_Shadow_Ramp.png",
+        "blob": "356a269272d79f71c0f6ab6a7d7947823ffd624a",
+        "bytes": 315
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Pole_Xiao_Tex_Face_Diffuse.png",
+        "blob": "d4c2794dde31d7f6557e733e25f7d0b627d1087f",
+        "bytes": 870875
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Pole_Xiao_Tex_Hair_Diffuse.png",
+        "blob": "c592ecaf7b63b29b9ec8203385b455ab83513ebb",
+        "bytes": 1387880
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Pole_Xiao_Tex_Hair_Lightmap.png",
+        "blob": "157313be699aa5ce4c4365cedf7c1905be54099a",
+        "bytes": 902345
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Pole_Xiao_Tex_Hair_Shadow_Ramp.png",
+        "blob": "dff8d4db9fcedf2c70f7f7acfcbd6fde3b8113e6",
+        "bytes": 287
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Boy_Tex_FaceLightmap.png",
+        "blob": "2deb9fe787f0955fa21846439ca8495be99091d8",
+        "bytes": 105671
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Tex_Face_Shadow.png",
+        "blob": "178e0bb2261e189cbe911e511ddd6b3c670fe478",
+        "bytes": 14136
+      },
+      {
+        "path": "Models/Characters/Xiao/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Characters/Xiao/Cs_Avatar_Boy_Pole_Xiao #1.fbx",
+        "blob": "652cb8f875eaf0143f49a22509a03a276c26bf46",
+        "bytes": 1348576
+      },
+      {
+        "path": "Models/Characters/Xiao/Eff_FireNoise_01.png",
+        "blob": "2317df5a830464b11f35692d573f6a8dac13b725",
+        "bytes": 648692
+      },
+      {
+        "path": "Models/Characters/Xiao/Eff_Noise_13_RGB.png",
+        "blob": "8b7b81f84d6b8251cddf759f1be220716f04165f",
+        "bytes": 101082
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm#0.json",
+        "blob": "891f7dc930a7a9accdcbf5fd81ef79da4e3b1bd1",
+        "bytes": 10309
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm#15.json",
+        "blob": "3aad5de0a2e23c03792468b0a3f8c094433de314",
+        "bytes": 10309
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm#33.json",
+        "blob": "3aad5de0a2e23c03792468b0a3f8c094433de314",
+        "bytes": 10309
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm#4.json",
+        "blob": "527c641a9291f7e982478bd67d2f61e512d13c52",
+        "bytes": 10089
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm#5.json",
+        "blob": "3aad5de0a2e23c03792468b0a3f8c094433de314",
+        "bytes": 10309
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm#54.json",
+        "blob": "3aad5de0a2e23c03792468b0a3f8c094433de314",
+        "bytes": 10309
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm#63.json",
+        "blob": "3aad5de0a2e23c03792468b0a3f8c094433de314",
+        "bytes": 10309
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Arm.json",
+        "blob": "3aad5de0a2e23c03792468b0a3f8c094433de314",
+        "bytes": 10309
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Body.json",
+        "blob": "a1b0a64aa04c45e40f6644a0e813ba55a198ec8e",
+        "bytes": 11825
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Dress.json",
+        "blob": "175513eaffe451dd5bd587477fd1620b5a768e60",
+        "bytes": 11835
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Face.json",
+        "blob": "fe7ab5ad06346ca4102eae1ea5a75d530481aae4",
+        "bytes": 11808
+      },
+      {
+        "path": "Models/Characters/Xiao/Materials/Avatar_Boy_Pole_Xiao_Mat_Hair.json",
+        "blob": "844ec85512c65d34d564b2a479b1b777f2b37843",
+        "bytes": 10245
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Eff_Gradient_Repeat_01.png",
+        "blob": "c586de76ae0d84bdb81baef27040361df3af48bb",
+        "bytes": 1090
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Eff_WeaponsTotem_Dissolve_00.png",
+        "blob": "57d8ee50ed0d16277e8e64f173a40aa4fcacba34",
+        "bytes": 338
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Eff_WeaponsTotem_Grain_00.png",
+        "blob": "c862f47f22884ddf3209a9015639deb9597062cc",
+        "bytes": 65449
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Equip_Pole_Morax.fbx",
+        "blob": "341bfc063aa3631ff8b717a0aa98a99bb00e6aa9",
+        "bytes": 118768
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Equip_Pole_Morax_01_Tex_Diffuse.png",
+        "blob": "3e2bd90bd334fc861ee8c1e8ae7f4900b08b0a78",
+        "bytes": 611004
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Equip_Pole_Morax_01_Tex_Lightmap.png",
+        "blob": "d933f4840469d568d8ffcb8622484e4393757c65",
+        "bytes": 243762
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Equip_Pole_Morax_02_Tex_Diffuse.png",
+        "blob": "6677d0fbe53982a617631ed5340399e73a5c5af3",
+        "bytes": 739113
+      },
+      {
+        "path": "Models/Weapons/Pole/Morax/Material/Equip_Pole_Morax_Mat.json",
+        "blob": "90be4755f1acfb67c1db8ef18484b8e5def5b341",
+        "bytes": 11357
+      }
+    ]
+  },
+  "Raiden": {
+    "kind": "Genshin",
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "body": "Models/Characters/Raiden Shogun/Cs_Avatar_Lady_Pole_Shougun (merge).fbx",
+    "weapons": [
+      "Models/Weapons/Pole/Narukami/Equip_Pole_Narukami.fbx"
+    ],
+    "type": "pole",
+    "label": "Narukami polearm",
+    "files": [
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Pole_Shougun_Tex_Body_Diffuse.png",
+        "blob": "5467f15b7e2633d63f3fc952344b87cbc895899e",
+        "bytes": 2767908
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Pole_Shougun_Tex_Body_Lightmap.png",
+        "blob": "6aa173376b7bbf3a8a93c4d1878bcd49f5d636c0",
+        "bytes": 1340939
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Pole_Shougun_Tex_Body_Shadow_Ramp.png",
+        "blob": "18d540be5435c3bade86a32e37da52e029f4c0ba",
+        "bytes": 735
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Pole_Shougun_Tex_Face_Diffuse.png",
+        "blob": "4fce9d52cfb6170bee1569ca2132f22e6e79a732",
+        "bytes": 1017611
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Pole_Shougun_Tex_Hair_Diffuse.png",
+        "blob": "27bed24d3e98f2e53271f77749691b75603fc539",
+        "bytes": 1725900
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Pole_Shougun_Tex_Hair_Lightmap.png",
+        "blob": "b463111d927fb474be714efce5b652bedafeafa4",
+        "bytes": 727024
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Pole_Shougun_Tex_Hair_Shadow_Ramp.png",
+        "blob": "09066e2823a83a81c31a2145d3a073ee725b7778",
+        "bytes": 521
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Lady_Tex_FaceLightmap.png",
+        "blob": "64089ffdf13fcb191e441b27aa12bdf528813544",
+        "bytes": 105314
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Tex_Face_Shadow.png",
+        "blob": "178e0bb2261e189cbe911e511ddd6b3c670fe478",
+        "bytes": 14136
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Cs_Avatar_Lady_Pole_Shougun (merge).fbx",
+        "blob": "076db172722109bc2b87bce13e9f9f071780799a",
+        "bytes": 1493216
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Materials/Avatar_Lady_Pole_Shougun_Mat_Body.json",
+        "blob": "0d7f3bdbf6a374f69416fe1f29272d78ab306f1d",
+        "bytes": 12324
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Materials/Avatar_Lady_Pole_Shougun_Mat_Dress.json",
+        "blob": "895237d823bb2d3df4e1b6a31a5d0669f7faebfb",
+        "bytes": 9917
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Materials/Avatar_Lady_Pole_Shougun_Mat_Face.json",
+        "blob": "b77becbaecc9ec725381b7d8f042ae6d87086fa1",
+        "bytes": 12234
+      },
+      {
+        "path": "Models/Characters/Raiden Shogun/Materials/Avatar_Lady_Pole_Shougun_Mat_Hair.json",
+        "blob": "1e368813d84832f06d94480e4ac6472df42b73ba",
+        "bytes": 12279
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Eff_Gradient_Repeat_01.png",
+        "blob": "c586de76ae0d84bdb81baef27040361df3af48bb",
+        "bytes": 1090
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Eff_WeaponsTotem_Dissolve_00.png",
+        "blob": "57d8ee50ed0d16277e8e64f173a40aa4fcacba34",
+        "bytes": 338
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Eff_WeaponsTotem_Grain_00.png",
+        "blob": "c862f47f22884ddf3209a9015639deb9597062cc",
+        "bytes": 65449
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Equip_Pole_Narukami.fbx",
+        "blob": "edc6f79eff3af49a025c2754e70e1caf467fc718",
+        "bytes": 131488
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Equip_Pole_Narukami_01_Tex_Diffuse.png",
+        "blob": "4d2588755010f39ce7747e694f14c2c42ec328ae",
+        "bytes": 575230
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Equip_Pole_Narukami_01_Tex_Lightmap.png",
+        "blob": "448887d56dca7d20da4d5f2604f23b60f55bf554",
+        "bytes": 224427
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Equip_Pole_Narukami_02_Tex_Diffuse.png",
+        "blob": "b64536f6db420aedb5079c90398dc159a6238d39",
+        "bytes": 635200
+      },
+      {
+        "path": "Models/Weapons/Pole/Narukami/Material/Equip_Pole_Narukami_Mat.json",
+        "blob": "4647992f0a57ccb77c2d12d6ed9bbed8b7572574",
+        "bytes": 11356
+      }
+    ]
+  },
+  "Keqing": {
+    "kind": "Genshin",
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "body": "Models/Characters/Keqing/Feather/NPC_Avatar_Girl_Sword_KeqingCostumeFeather_Edit (merge).fbx",
+    "weapons": [
+      "Models/Weapons/Sword/Narukami/Equip_Sword_Narukami.fbx"
+    ],
+    "type": "sword",
+    "label": "Narukami sword",
+    "files": [
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Sword_KeqingCostumeFeather_Tex_Body_Diffuse.png",
+        "blob": "8c60fd827a13c935d406bbf274e705c60266e806",
+        "bytes": 1964815
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Sword_KeqingCostumeFeather_Tex_Body_Lightmap.png",
+        "blob": "5e99f0e26812205d38b109168653c0745b2f7597",
+        "bytes": 1427333
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Sword_KeqingCostumeFeather_Tex_Body_Shadow_Ramp.png",
+        "blob": "d26b301648b1d8810d3fe17df7d1bc33814d07c5",
+        "bytes": 700
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Sword_KeqingCostumeFeather_Tex_Face_Diffuse.png",
+        "blob": "7634b6e8ca99d8466672b78d83f6564757ce03cb",
+        "bytes": 965330
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Sword_KeqingCostumeFeather_Tex_Hair_Diffuse.png",
+        "blob": "776a2b5dce290839486d26747a11973be41044c9",
+        "bytes": 3762559
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Sword_KeqingCostumeFeather_Tex_Hair_Lightmap.png",
+        "blob": "5015e5380c79c0cbf825ded399e2594c6d2d04e5",
+        "bytes": 1731776
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Sword_KeqingCostumeFeather_Tex_Hair_Shadow_Ramp.png",
+        "blob": "a976c6fb6cb7a6a688337012831ed945162b9915",
+        "bytes": 851
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Girl_Tex_FaceLightmap.png",
+        "blob": "4d5ce7b41d0c66b16cd3028f5b59ffed4d880a98",
+        "bytes": 104748
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Tex_Face_Shadow.png",
+        "blob": "023343ce16e7eb25a25161f7905ab476ab5345c4",
+        "bytes": 13027
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Characters/Keqing/Feather/NPC_Avatar_Girl_Sword_KeqingCostumeFeather_Edit (merge).fbx",
+        "blob": "9868d4ce1ba4464da2c7c1e3610ef95ea75e2614",
+        "bytes": 1539328
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Eff_Gradient_Repeat_01.png",
+        "blob": "c586de76ae0d84bdb81baef27040361df3af48bb",
+        "bytes": 1090
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Eff_WeaponsTotem_Dissolve_00.png",
+        "blob": "57d8ee50ed0d16277e8e64f173a40aa4fcacba34",
+        "bytes": 338
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Eff_WeaponsTotem_Grain_00.png",
+        "blob": "c862f47f22884ddf3209a9015639deb9597062cc",
+        "bytes": 65449
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Equip_Sword_Narukami.fbx",
+        "blob": "4fa50adc1b07c7da1acb76722f2ca13c271ea8a4",
+        "bytes": 133904
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Equip_Sword_Narukami_01_Tex_Diffuse.png",
+        "blob": "b0fa2dab8223b6872788d567f2a71eeb16510f84",
+        "bytes": 459231
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Equip_Sword_Narukami_01_Tex_Lightmap.png",
+        "blob": "d65aa5faa0e328bf9c94782100df8b886eeabf55",
+        "bytes": 182666
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Equip_Sword_Narukami_02_Tex_Diffuse.png",
+        "blob": "85a7e302c56852456812af5e869fda1d76337a02",
+        "bytes": 569591
+      },
+      {
+        "path": "Models/Weapons/Sword/Narukami/Material/Equip_Sword_Narukami_Mat.json",
+        "blob": "1193d89b7f00954c43efd89d9db6827c168b94cc",
+        "bytes": 10717
+      }
+    ]
+  },
+  "Ayato": {
+    "kind": "Genshin",
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "body": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato.fbx",
+    "weapons": [
+      "Models/Weapons/Sword/Mitsurugi/Equip_Sword_Mitsurugi.fbx"
+    ],
+    "type": "sword",
+    "label": "Mitsurugi sword (visual candidate)",
+    "files": [
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato.fbx",
+        "blob": "3c70ed59cfd6508311770c4d21c90e79ee0a0374",
+        "bytes": 1632160
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato_Tex_Body_Diffuse.png",
+        "blob": "998747a1a62e094cccc588eee22dda69dc5002dc",
+        "bytes": 2756969
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato_Tex_Body_Lightmap.png",
+        "blob": "d65de90cce0380c1a8bb7166052c5cae9f2de503",
+        "bytes": 1509437
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato_Tex_Body_Shadow_Ramp.png",
+        "blob": "b7a5c8f9a91f3165f0691671b1e4f20acea6b2f9",
+        "bytes": 691
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato_Tex_Face_Diffuse.png",
+        "blob": "45896c60881e2f6c42b1be2305408726fc576d6d",
+        "bytes": 1016441
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato_Tex_Hair_Diffuse.png",
+        "blob": "b0462fc254601534b2435d597e41df135df197db",
+        "bytes": 1855229
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato_Tex_Hair_Lightmap.png",
+        "blob": "ea8ccc80bfd75c81aef6587c3cf6c87f5dc93734",
+        "bytes": 1110560
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato_Tex_Hair_Shadow_Ramp.png",
+        "blob": "ad7b1d9550ee53ef0940962e5ce6b60a8496d14d",
+        "bytes": 636
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Male_Tex_FaceLightmap.png",
+        "blob": "26379ed5715bbe5ac3ddb6031c34420dab043dbc",
+        "bytes": 107677
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Tex_Face_Shadow.png",
+        "blob": "023343ce16e7eb25a25161f7905ab476ab5345c4",
+        "bytes": 13027
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Materials/Avatar_Male_Sword_Ayato_Mat_Body.json",
+        "blob": "e9ba6010b5f71c47a179ebc0456406e4c6ffbc94",
+        "bytes": 11876
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Materials/Avatar_Male_Sword_Ayato_Mat_Dress.json",
+        "blob": "7165f32b65de6a780f0f5d069cac2453ae90f467",
+        "bytes": 11892
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Materials/Avatar_Male_Sword_Ayato_Mat_Face.json",
+        "blob": "e2a0f521c832289a6433b4eb3182490d41cd0d22",
+        "bytes": 11808
+      },
+      {
+        "path": "Models/Characters/Kamisato Ayato/Materials/Avatar_Male_Sword_Ayato_Mat_Hair.json",
+        "blob": "034567c0aaa23bb8248e8b9d923f3dd22a2d0217",
+        "bytes": 11794
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Eff_Gradient_Repeat_01.png",
+        "blob": "c586de76ae0d84bdb81baef27040361df3af48bb",
+        "bytes": 1090
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Eff_WeaponsTotem_Dissolve_00.png",
+        "blob": "57d8ee50ed0d16277e8e64f173a40aa4fcacba34",
+        "bytes": 338
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Eff_WeaponsTotem_Grain_00.png",
+        "blob": "c862f47f22884ddf3209a9015639deb9597062cc",
+        "bytes": 65449
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Equip_Sword_Mitsurugi.fbx",
+        "blob": "d629fef49e70b5f1bb46ad4b17af6391a491bf16",
+        "bytes": 48816
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Equip_Sword_Mitsurugi_01_Tex_Diffuse.png",
+        "blob": "5e68000fce55a8fe3ff15c2d9eb91adbb21ee5eb",
+        "bytes": 287709
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Equip_Sword_Mitsurugi_01_Tex_Lightmap.png",
+        "blob": "64e5a6b3952a920753f3581017cd846af3a437fe",
+        "bytes": 651435
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Equip_Sword_Mitsurugi_02_Tex_Diffuse.png",
+        "blob": "0493423260634d54f889bdcd5b1962080de9de5c",
+        "bytes": 380445
+      },
+      {
+        "path": "Models/Weapons/Sword/Mitsurugi/Material/Equip_Sword_Mitsurugi_Mat.json",
+        "blob": "ae88bfc88ac64c10f6c63d52ddc2d8b40209d119",
+        "bytes": 10598
+      }
+    ]
+  },
+  "Beidou": {
+    "kind": "Genshin",
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "body": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Remote (merge).fbx",
+    "weapons": [
+      "Models/Weapons/Claymore/Wolfmound/Equip_Claymore_Wolfmound.fbx"
+    ],
+    "type": "sword",
+    "label": "Wolfmound claymore",
+    "files": [
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Remote (merge).fbx",
+        "blob": "6877eb5351257c53129cf77b816e93a8d71a38ea",
+        "bytes": 1450032
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Tex_Body_Diffuse.png",
+        "blob": "fcd11488616416507c6fc116d962e4a60e101b13",
+        "bytes": 1623975
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Tex_Body_Lightmap.png",
+        "blob": "8eb95a7ed60d799e745c629c9064a89b6e326afe",
+        "bytes": 1521475
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Tex_Body_Shadow_Ramp.png",
+        "blob": "264913911a53993a38e1de0f56b4e4049343759f",
+        "bytes": 697
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Tex_Face_Diffuse.png",
+        "blob": "6a1a7ee9c91a76a2a35dc936d9178348344ff090",
+        "bytes": 1472840
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Tex_Hair_Diffuse.png",
+        "blob": "67308fe5a0e48b57bca857fba6c24eeaa089238a",
+        "bytes": 1232669
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Tex_Hair_Lightmap.png",
+        "blob": "5f475f6d12e45185a63a023976f8271993cb80ca",
+        "bytes": 2178317
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Tex_Hair_Shadow_Ramp.png",
+        "blob": "55a2c5b667cb7f43ec4adaf8ab16d2c1b491dad4",
+        "bytes": 291
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Lady_Tex_FaceLightmap.png",
+        "blob": "64089ffdf13fcb191e441b27aa12bdf528813544",
+        "bytes": 105314
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Tex_Face_Shadow.png",
+        "blob": "023343ce16e7eb25a25161f7905ab476ab5345c4",
+        "bytes": 13027
+      },
+      {
+        "path": "Models/Characters/Beidou/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Characters/Beidou/Materials/Avatar_Lady_Claymore_Beidou_Mat_Body.json",
+        "blob": "bca68f6decb549ae76ea9feaf501a2c38cde4dd6",
+        "bytes": 9767
+      },
+      {
+        "path": "Models/Characters/Beidou/Materials/Avatar_Lady_Claymore_Beidou_Mat_Dress.json",
+        "blob": "b75b3fd4f5e6269e8a2bc727c9e795e703a21726",
+        "bytes": 9736
+      },
+      {
+        "path": "Models/Characters/Beidou/Materials/Avatar_Lady_Claymore_Beidou_Mat_Face.json",
+        "blob": "7fce09c0b0690a5db0f19af7cdedca7a6875def4",
+        "bytes": 9711
+      },
+      {
+        "path": "Models/Characters/Beidou/Materials/Avatar_Lady_Claymore_Beidou_Mat_Hair.json",
+        "blob": "18deed8e2793fe9334ea8fcec814fd2bbc88e7bc",
+        "bytes": 9580
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Avatar_Tex_MetalMap.png",
+        "blob": "48be26b6250dd9c0d40c39a6168ffef8e19d7fc8",
+        "bytes": 14599
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Eff_Gradient_Repeat_01.png",
+        "blob": "c586de76ae0d84bdb81baef27040361df3af48bb",
+        "bytes": 1090
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Eff_WeaponsTotem_Dissolve_00.png",
+        "blob": "57d8ee50ed0d16277e8e64f173a40aa4fcacba34",
+        "bytes": 338
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Eff_WeaponsTotem_Grain_00.png",
+        "blob": "c862f47f22884ddf3209a9015639deb9597062cc",
+        "bytes": 65449
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Equip_Claymore_Wolfmound.fbx",
+        "blob": "ceddbe7db014f4e3fe267df219ce0ebbf5143155",
+        "bytes": 143440
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Equip_Claymore_Wolfmound_01_Tex_Diffuse.png",
+        "blob": "2d8e26a0f3ae86eb1614ab0c910dfd4a14b7d892",
+        "bytes": 303211
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Equip_Claymore_Wolfmound_01_Tex_Lightmap.png",
+        "blob": "3bca1785d636cb10d015b2b29c5d1c4b11d6a32e",
+        "bytes": 309170
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Equip_Claymore_Wolfmound_02_Tex_Diffuse.png",
+        "blob": "7df3a299490e13f245589b3774d4ca7fd1ce1849",
+        "bytes": 597846
+      },
+      {
+        "path": "Models/Weapons/Claymore/Wolfmound/Material/Equip_Claymore_Wolfmound_Mat.json",
+        "blob": "2bdd9ead4a70a62728c444f852f3036aca1bdfeb",
+        "bytes": 11446
+      }
+    ]
+  },
+  "Jiyan": {
+    "kind": "Wuwa",
+    "repo": "peroperoroooo/wuwa-assets",
+    "pin": "0d0990927a95f310951448d104b325099833745b",
+    "body": "Character/Jiyan/R2T1JiyanMd10011/Model/R2T1JiyanMd10011.psk",
+    "weapons": [
+      "Weapon/Prop/Role/JiyanProp/R2T1JiyanQiangMd10011/Model/R2T1JiyanQiangMd10011.psk"
+    ],
+    "type": "pole",
+    "label": "Jiyan original spear prop",
+    "files": [
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/MI_R2T1JiyanMd10011Bangs.json",
+        "blob": "7d4ffcaf9e189d6321c535df9834069fe91fd9cf",
+        "bytes": 2787
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/MI_R2T1JiyanMd10011Down.json",
+        "blob": "05c5dff8e71f4a578edf4bf2426174189ab0f1bc",
+        "bytes": 3100
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/MI_R2T1JiyanMd10011Face.json",
+        "blob": "4235bd702294fcd8c1f42b22e2bb22f205486cbb",
+        "bytes": 2769
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/MI_R2T1JiyanMd10011Hair.json",
+        "blob": "306b9c5494004345f8ef1dc350fe1d34263821d4",
+        "bytes": 2711
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/MI_R2T1JiyanMd10011Up.json",
+        "blob": "18101a1ddb029c1d71e418e91047e781e8473708",
+        "bytes": 4417
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/MI_R2T1JiyanMd1001Eye.json",
+        "blob": "767a9833e12f3a6f1c81fca18bc6cdc06e843b30",
+        "bytes": 2821
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/R2T1JiyanMd10011.psk",
+        "blob": "41912fd356d1df7fd9ccb3d852a99f60688f105d",
+        "bytes": 4032152
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Bangs_D.png",
+        "blob": "219419486691d83ecf4ae116bc904800e0ff60f7",
+        "bytes": 1857675
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Bangs_HM.png",
+        "blob": "164940dcb39e3a1c7bf2e7ae5bf4f42273adccfb",
+        "bytes": 1429638
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Down_D.png",
+        "blob": "30cb002e99b5c09e2873a8a1a662b17fa0a2075c",
+        "bytes": 3200397
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Down_N.png",
+        "blob": "d1037574eff4e1dd39be4925f28a5cb5d68fcbd0",
+        "bytes": 3808246
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Eye_D.png",
+        "blob": "bd3e53afcc59d0edc971741be4e0cbd7892f94b2",
+        "bytes": 1219076
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Face_D.png",
+        "blob": "b6f2aa111a24441d813d72a80549a02a140ef442",
+        "bytes": 857275
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Hair_D.png",
+        "blob": "0103f4694df96fbdda991a54496ac1e8954c623b",
+        "bytes": 1434713
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Hair_HM.png",
+        "blob": "b4dc41792484b841c991146366b26dcf8a837a46",
+        "bytes": 1171268
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Up_D.png",
+        "blob": "4f4c0df1fb5f06cdc2c848046fd1bdb7da09f7e3",
+        "bytes": 4100767
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Up_FX.png",
+        "blob": "9a2772d5b6b845561d55314a49069d7c0009903b",
+        "bytes": 19836
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Up_ID.png",
+        "blob": "d221e874d07ce1f11ddda78f16c85f21107ca5bf",
+        "bytes": 127590
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011Up_N.png",
+        "blob": "234adb962d0fc0e6864626c9a0e46b14b4a9ba6c",
+        "bytes": 4180323
+      },
+      {
+        "path": "Character/Jiyan/R2T1JiyanMd10011/Model/T_R2T1JiyanMd10011_Skin.png",
+        "blob": "968d85e99324eb74bcff607ad63004ee96281bca",
+        "bytes": 1559
+      },
+      {
+        "path": "Weapon/Prop/Role/JiyanProp/R2T1JiyanQiangMd10011/Model/MI_R2T1JiyanQiangMd10011.json",
+        "blob": "1c3f2e2850e5e6930a24580e3e392d697d549f84",
+        "bytes": 4357
+      },
+      {
+        "path": "Weapon/Prop/Role/JiyanProp/R2T1JiyanQiangMd10011/Model/R2T1JiyanQiangMd10011.psk",
+        "blob": "5dbbe5045a54b594806bd8a8fda80883212d1b01",
+        "bytes": 375544
+      },
+      {
+        "path": "Weapon/Prop/Role/JiyanProp/R2T1JiyanQiangMd10011/Model/T_R2T1JiyanQiangMd10011_D.png",
+        "blob": "e1331e789d10ad60f2b84e361cee33875ed3dc49",
+        "bytes": 1030691
+      },
+      {
+        "path": "Weapon/Prop/Role/JiyanProp/R2T1JiyanQiangMd10011/Model/T_R2T1JiyanQiangMd10011_M.png",
+        "blob": "2f46ef349b9f61d03cd25bd7e1bc977e9afcf398",
+        "bytes": 82880
+      },
+      {
+        "path": "Weapon/Prop/Role/JiyanProp/R2T1JiyanQiangMd10011/Model/T_R2T1JiyanQiangMd10011_N.png",
+        "blob": "a08cbd6e66fd34f8ae88c50567c2c90a9f13de89",
+        "bytes": 1922708
+      }
+    ]
+  },
+  "Jinxi": {
+    "kind": "Wuwa",
+    "repo": "peroperoroooo/wuwa-assets",
+    "pin": "0d0990927a95f310951448d104b325099833745b",
+    "body": "Character/Jinxi/R2T1JinxiMd10011/Model/R2T1JinxiMd10011.psk",
+    "weapons": [
+      "Weapon/Knife/R5Knife004/R5Knife004Md20001/Model/R5Knife004Md20001.psk"
+    ],
+    "type": "sword",
+    "label": "R5Knife004 five-star broadblade candidate",
+    "files": [
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/MI_R2T1JinxiMd10011Bangs.json",
+        "blob": "9ab8ef27cc3f75d2eef1e5f9fb98745a0f1ebc37",
+        "bytes": 2871
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/MI_R2T1JinxiMd10011Down.json",
+        "blob": "e22fab373921bbafdade20f7cd5418c38cee3b4e",
+        "bytes": 4045
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/MI_R2T1JinxiMd10011Eye.json",
+        "blob": "5cc2bfc76c6756f29dfc7e8d7199e723e5934fb2",
+        "bytes": 3342
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/MI_R2T1JinxiMd10011Face.json",
+        "blob": "05f272a0270eb677fc4a2b4c2726bdc91cf397bd",
+        "bytes": 2806
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/MI_R2T1JinxiMd10011Hair.json",
+        "blob": "ed3b102cf052f0a2783f4847313fa30deb7fcbdd",
+        "bytes": 3031
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/MI_R2T1JinxiMd10011Skirt.json",
+        "blob": "982afe25141fbc099acf047616bb4fc0e3724fc6",
+        "bytes": 3212
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/R2T1JinxiMd10011.psk",
+        "blob": "ea9c154ec8e10434c8b5366b36b848c3daee37fc",
+        "bytes": 5813336
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Bangs_D.png",
+        "blob": "cf4405d9bf9330560c694b32749fff3d33cac13a",
+        "bytes": 1183625
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Bangs_HM.png",
+        "blob": "f6fa57df1f25f48637fc8b73ea06477800faff59",
+        "bytes": 448258
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Down_D.png",
+        "blob": "a293c9caa5f631f9c02f581f234199cb679f3927",
+        "bytes": 3990996
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Down_ID.png",
+        "blob": "db1378b33fc7b69009365405cb9f895b068a2984",
+        "bytes": 43776
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Down_N.png",
+        "blob": "349447a3a9cf7c76eaf1e901d8927b5874d6ca83",
+        "bytes": 4419131
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Eye_D.png",
+        "blob": "6301026b4c1ff3de01fd6ab3858138bc217fef1c",
+        "bytes": 1605086
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Face_D.png",
+        "blob": "c99953b9a874b995a9ae7872bf59ccfdc4bcc817",
+        "bytes": 642859
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Hair_D.png",
+        "blob": "47e67503150b2983d049593bc863d89422ecbb7c",
+        "bytes": 532273
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Hair_HM.png",
+        "blob": "50eb9f06d90d61e29b2c86a54260d1c6f5d78228",
+        "bytes": 1007155
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Skirt_D.png",
+        "blob": "fa2014c0a10ac6b4ace75a73cd82edc5bca929ac",
+        "bytes": 4087649
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011Skirt_N.png",
+        "blob": "7a8c1ffdbd50a7c90bde303f93c85132169cfe0a",
+        "bytes": 4892927
+      },
+      {
+        "path": "Character/Jinxi/R2T1JinxiMd10011/Model/T_R2T1JinxiMd10011_Skin.png",
+        "blob": "216e80538599b84191b86224e13fc6ebcd55f63d",
+        "bytes": 1387
+      },
+      {
+        "path": "Weapon/Knife/R5Knife004/R5Knife004Md20001/Model/MI_R5Knife004Md20001.json",
+        "blob": "f6f7ba0e0acd15427fd94fa41fc52175ce994c7e",
+        "bytes": 3442
+      },
+      {
+        "path": "Weapon/Knife/R5Knife004/R5Knife004Md20001/Model/R5Knife004Md20001.psk",
+        "blob": "4151e84cae4d409e043a0276bb887f5da675e748",
+        "bytes": 1339832
+      },
+      {
+        "path": "Weapon/Knife/R5Knife004/R5Knife004Md20001/Model/T_R5Knife004Md20001_D.png",
+        "blob": "2a168ef88df440c46aae24df8adb191895a4d389",
+        "bytes": 2848376
+      },
+      {
+        "path": "Weapon/Knife/R5Knife004/R5Knife004Md20001/Model/T_R5Knife004Md20001_N.png",
+        "blob": "f987cc34033251d64ae8aae49e71fcffc551637b",
+        "bytes": 385507
+      }
+    ]
+  },
+  "Jianxin": {
+    "kind": "Wuwa",
+    "repo": "peroperoroooo/wuwa-assets",
+    "pin": "0d0990927a95f310951448d104b325099833745b",
+    "body": "Character/Jianxin/R2T1JianxinMd10011/Model/R2T1JianxinMd10011.psk",
+    "weapons": [
+      "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_L/Model/R5Knuckles004Md20001_L.psk",
+      "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_R/Model/R5Knuckles004Md20001_R.psk"
+    ],
+    "type": "gauntlet",
+    "label": "R5Knuckles004 pair",
+    "files": [
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/MI_R2T1JianxinMd10011Bangs.json",
+        "blob": "f317e1163678e79c45b42ef655173c63ad93d2cd",
+        "bytes": 2733
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/MI_R2T1JianxinMd10011Down.json",
+        "blob": "395d27f649f73c71d0f5c511dc51cdaf4f47b1d2",
+        "bytes": 3726
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/MI_R2T1JianxinMd10011Eye.json",
+        "blob": "e023b6b2d629a2ee78d2ef01b3bfc9c0507d8d94",
+        "bytes": 3496
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/MI_R2T1JianxinMd10011Face.json",
+        "blob": "d9e52a2555cf91640f97e5dde09e93e6b56a6fd0",
+        "bytes": 2372
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/MI_R2T1JianxinMd10011Hair.json",
+        "blob": "c05078b5621e9fc514f803575db09c0b1c6c3ac3",
+        "bytes": 2814
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/MI_R2T1JianxinMd10011Up.json",
+        "blob": "cb37506f8557450152962c34b29215643203fc1f",
+        "bytes": 3924
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/R2T1JianxinMd10011.psk",
+        "blob": "411767ae83aecf263d0bfd0c8ef13bc8e424eb73",
+        "bytes": 4405172
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Bangs_D.png",
+        "blob": "3b63fb9a7ce00f4476a58a261c8566e9aa7f8f70",
+        "bytes": 1276586
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Bangs_HM.png",
+        "blob": "3df977a2bfeac9f6bc41ba9f17e34216903d5386",
+        "bytes": 628743
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Down_D.png",
+        "blob": "c33cf4694ccf53fb61a1c4873d37353b3cb3070a",
+        "bytes": 2626268
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Down_ID.png",
+        "blob": "963d30dce6e095c6638e1c5a970192d1b1cf169f",
+        "bytes": 38758
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Down_N.png",
+        "blob": "d00f5961ff7e40bcc0fb7cd5a5db0963580072a9",
+        "bytes": 3652480
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Eye_D.png",
+        "blob": "46fd850b69cd36a6b0649b037a6e0da946b9785c",
+        "bytes": 846234
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Face_D.png",
+        "blob": "8c5f4c0c0b60f8b6ba8382cfc471a2831422d267",
+        "bytes": 1198327
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Hair_D.png",
+        "blob": "ec18819b860a11d10cea8fa0783fc2ef61a39e1c",
+        "bytes": 1587865
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Hair_HM.png",
+        "blob": "0b0db6ffb1fd401b4463c8d3631924a95d2247a2",
+        "bytes": 733542
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Up_D.png",
+        "blob": "7fc3d4290ade12afb38a6560d6628728a9a30803",
+        "bytes": 2126662
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Up_ID.png",
+        "blob": "6ec26df6c50d8196ec0a53f42b0c515b2cafe3bf",
+        "bytes": 22847
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011Up_N.png",
+        "blob": "10180884439e5290760332c313cb71049f53a690",
+        "bytes": 3339937
+      },
+      {
+        "path": "Character/Jianxin/R2T1JianxinMd10011/Model/T_R2T1JianxinMd10011_Skin.png",
+        "blob": "2a3cd902d9ae79b46c446635ece3261693e833e2",
+        "bytes": 1350
+      },
+      {
+        "path": "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_L/Model/MI_R5Knuckles004Md20001.json",
+        "blob": "d7356566be55b0de7cb21b9e47fe42e8ec30cbf2",
+        "bytes": 3650
+      },
+      {
+        "path": "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_L/Model/R5Knuckles004Md20001_L.psk",
+        "blob": "262f3c3f7f9328571128e9365613da9d644c70f8",
+        "bytes": 1057324
+      },
+      {
+        "path": "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_L/Model/T_R5Knuckles004Md20001_D.png",
+        "blob": "0580562912ce531ea9dbca662027e9c6bb12c93e",
+        "bytes": 3447613
+      },
+      {
+        "path": "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_L/Model/T_R5Knuckles004Md20001_N.png",
+        "blob": "af3f05f6224ebf8816a767e1a6f39ce069a0a593",
+        "bytes": 2104364
+      },
+      {
+        "path": "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_R/Model/R5Knuckles004Md20001_R.psk",
+        "blob": "a437b145830a28eff9ba0bcb4896932233f03b00",
+        "bytes": 1057324
+      }
+    ]
+  }
+}
