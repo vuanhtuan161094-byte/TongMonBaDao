@@ -1,0 +1,20 @@
+{
+  "upstream_repository": "google/fonts",
+  "revision": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+  "status": "binary_cmap_verified_visual_pending",
+  "license": "SIL OFL 1.1",
+  "coverage": {"nfc_characters":196,"combining_marks":8,"missing":0},
+  "sizes_px": [24,32,44],
+  "titles": ["Luyện Đan", "Luyện Khí", "Tàng Kinh Các", "Đệ tử", "Công pháp", "Nhiệm vụ", "Bất Chu Sơn", "Tông Môn", "Trang bị", "Kho hàng", "Tu luyện", "Linh Điền", "Linh Mộc", "Khai Khoáng", "Luyện Thể", "Đan phương", "Pháp bảo", "Đột phá", "Trận pháp", "Bách nghệ"],
+  "provisional_display_candidate": "charm",
+  "fonts": [
+    {"id":"charm","file":"Charm-Bold.ttf","blob":"975aa923642c830f2fddfd9d5d7ba7e4f80659ed","license_blob":"d5578cb38ede47b23ad26b9dbfb82274fead74cf","bytes":139104,"gpos":["kern","mark","mkmk"]},
+    {"id":"srisakdi","file":"Srisakdi-Bold.ttf","blob":"327d7865c20e61583bf26fa403786731269d3b29","license_blob":"4e4cf905345d608caabe38dbcf10cc030e6b87ae","bytes":102088,"gpos":["kern","mark","mkmk"]},
+    {"id":"greatvibes","file":"GreatVibes-Regular.ttf","blob":"a1327ff3b862246f1f253639040edcc473e5f3a9","license_blob":"70025926f5684ebed9d119424b178faa4e0a5cc6","bytes":457588,"gpos":["kern","mark","mkmk"]},
+    {"id":"dancingscript","file":"DancingScript[wght].ttf","blob":"9f521e7fb357ec9ea9820ebd36a9d7b1f72f2935","license_blob":"07ff8df965f089a2b89071b3d46cfd15777634a6","bytes":133636,"gpos":["kern","mark"],"weight":600},
+    {"id":"italianno","file":"Italianno-Regular.ttf","blob":"dd0c5fc04ee97228e65872a1fc590ef313428426","license_blob":"d0e0f7b4d071efd650d12d009f7dea59b8a2c81a","bytes":223708,"gpos":["kern","mark","mkmk"]},
+    {"id":"allura","file":"Allura-Regular.ttf","blob":"dd197a26fb5d836bedb73aead3c6fc6f4c9ca864","license_blob":"e5f81cefd10af098bb6739e165d30a4a85455629","bytes":246632,"gpos":["kern","mark","mkmk"]},
+    {"id":"pattaya","file":"Pattaya-Regular.ttf","blob":"dc55eebc0247730c37cdfe9d799d3892c98cf983","license_blob":"9c6fb5b43f43304a22857d993b0a188b1fb2a4fb","bytes":420092,"gpos":["kern","mark","mkmk"]},
+    {"id":"pacifico","file":"Pacifico-Regular.ttf","blob":"27765d02ac13f241b1e207dbda7b2dd1b68280da","license_blob":"33864cc8de4dd3ea8f3daab1154be28577918bae","bytes":329380,"gpos":["kern","mark","mkmk"]}
+  ]
+}

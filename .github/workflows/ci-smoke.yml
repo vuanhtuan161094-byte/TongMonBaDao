@@ -326,6 +326,23 @@ jobs:
           git count-objects -v
       - name: Validate CI safety and canonical smoke
         run: python3 tools/qa/check_lean_workflow_triggers.py
+      # Font production evidence only; no map/save or native acceptance claim.
+      - name: CJ09 explicit upstream font audition
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[cj09-font-audition]') }}
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m venv "$RUNNER_TEMP/cj09-font-venv"
+          "$RUNNER_TEMP/cj09-font-venv/bin/python" -m pip install --only-binary=:all: Pillow==11.3.0 fonttools==4.59.0
+          "$RUNNER_TEMP/cj09-font-venv/bin/python" tools/ui/audition_fonts.py --out "$RUNNER_TEMP/cj09-font-review"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[cj09-font-audition]') }}
+        with:
+          name: cj09-font-audition-${{ github.sha }}
+          path: ${{ runner.temp }}/cj09-font-review/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Restore shared checksum-pinned Godot editor archive
         uses: actions/cache@v4
         with:
@@ -636,6 +653,7 @@ jobs:
         timeout-minutes: 12
         env:
           TMB_ALCHEMY_UI_DIRECTION: ${{ contains(github.event.head_commit.message, '[cj06-native]') && 'celestial' || '' }}
+          TMB_CJ09_FONT_CANDIDATE: ${{ contains(github.event.head_commit.message, '[cj06-native]') && contains(github.event.head_commit.message, '[cj09-display]') && 'charm' || '' }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

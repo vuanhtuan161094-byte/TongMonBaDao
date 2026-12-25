@@ -26,6 +26,16 @@ static var _fonts: Dictionary = {}
 static func font_face(role: String = "body") -> Font:
 	if _fonts.has(role):
 		return _fonts[role]
+	# CJ09 candidate: one shared Unicode display face. Never fetch at runtime.
+	# Until the owner approves, only the debug Celestial review requests it.
+	if role == "display":
+		var display_path := "res://art/uiux/fonts/Charm-Bold.ttf"
+		if ResourceLoader.exists(display_path,"FontFile"):
+			var display_face := ResourceLoader.load(display_path,"FontFile") as Font
+			if display_face != null:
+				_fonts[role] = display_face
+				return display_face
+		return font_face("title")
 	var file := "NotoSerif-Bold.ttf" if role == "title" else ("NotoSans-Bold.ttf" if role == "strong" else "NotoSans-Regular.ttf")
 	var path := "res://art/uiux/fonts/" + file
 	var face: Font

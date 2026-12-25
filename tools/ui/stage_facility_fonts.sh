@@ -16,4 +16,16 @@ done
 if [[ -f /usr/share/doc/fonts-noto-core/copyright ]]; then
   cp /usr/share/doc/fonts-noto-core/copyright "$target/NOTICES.txt"
 fi
+# Opt-in build-time candidate only; the Web runtime has no network font fetch.
+if [[ "${TMB_CJ09_FONT_CANDIDATE:-}" == charm ]]; then
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  base=https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/charm
+  curl --fail --silent --show-error --location "$base/Charm-Bold.ttf" -o "$tmp/Charm-Bold.ttf"
+  curl --fail --silent --show-error --location "$base/OFL.txt" -o "$tmp/OFL.txt"
+  test "$(git hash-object "$tmp/Charm-Bold.ttf")" = 975aa923642c830f2fddfd9d5d7ba7e4f80659ed
+  test "$(git hash-object "$tmp/OFL.txt")" = d5578cb38ede47b23ad26b9dbfb82274fead74cf
+  install -m 0644 "$tmp/Charm-Bold.ttf" "$target/Charm-Bold.ttf"
+  install -m 0644 "$tmp/OFL.txt" "$target/Charm-OFL.txt"
+fi
 sha256sum "$target"/*.ttf
