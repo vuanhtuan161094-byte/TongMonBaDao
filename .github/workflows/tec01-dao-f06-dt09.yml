@@ -1,0 +1,84 @@
+name: TEC01 F06 Dut Da DT09
+on:
+  push:
+    branches: [qa/dao-f06-dt09-20261225]
+    paths: [.github/workflows/tec01-dao-f06-dt09.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual F06 focused
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,hashlib,subprocess,base64
+          src=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          blob='3ceb06f5a073bcbd83d8f516963dbb6e50f08b27'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(n,v):
+              checks.append(dict(name=n,passed=bool(v)))
+              if not v:print('FAIL',n,flush=True)
+          def run(p,name,o,sec=2):
+              z=p.evaluate('q=>createBladeE(q.o).run(q.sec)',dict(o=dict(level=75,f06=True,**o),sec=sec));st=z['stats'];rs=z['roots']
+              check(name+' exact source ledger',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 and min(r['paid'],r['remaining'],r['discard'])>=-1e-5 for r in rs) and abs(sum(r['paid'] for r in rs)-st['damage']-st['shield'])<1e-5 and abs(sum(b['maxHp']-b['hp'] for b in z['enemies'])-st['damage'])<1e-5)
+              check(name+' actual incoming',abs(st['f06HostileRaw']-st.get('f05Blocked',0)-st['f06Mitigated']-st['incoming']-st['f06Overkill'])<1e-5 and abs(sum(a['maxHp']-a['hp'] for a in z['actors'])-st['incoming'])<1e-5)
+              g=[x for x in z['log'] if x['kind']=='Đao Thế · nhập'];c=[r for r in rs if r.get('cancelledAt') is not None]
+              check(name+' unique Thế and cancel cost',len({x['root'] for x in g})==len(g) and len(c)==st['f06Spent']==st['f06Cancel'] and all(sum(q.get('cancelledRoot')==r['id'] for q in rs)==1 for r in c))
+              cases.append(dict(name=name,stats=st,hp=[a['hp'] for a in z['actors']],roots=[r for r in rs if r.get('skill')=='F06' or r.get('cancelledAt') is not None]))
+              return z
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              c=b.new_context(viewport={'width':1440,'height':900},record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              p=c.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.goto(src.as_uri());p.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              n=run(p,'Nhân',dict(age=0),8);ti=run(p,'Tiên',dict(age=1),8);th=run(p,'Thần',dict(age=2),8)
+              check('independent stationary boss',all(q['stats']['f06Cast']==1 and q['stats']['f06Paid']>0 and q['stats']['f06Spent']==0 and q['stats']['moves']==0 for q in [n,ti,th]) and n['stats']['f06Paid']<ti['stats']['f06Paid']<th['stats']['f06Paid'])
+              gn=run(p,'guard Nhân',dict(age=0,scene='guard'));gt=run(p,'guard Tiên',dict(age=1,scene='guard'));gs=run(p,'guard Thần',dict(age=2,scene='guard'))
+              check('self mitigation actual distinct', [q['actors'][0]['hp'] for q in [gn,gt,gs]]==[25,33.75,51.25] and [q['stats']['f06MitigationHits'] for q in [gn,gt,gs]]==[0,1,2])
+              swap=run(p,'swap',dict(age=2,scene='f06Swap'));off=run(p,'swap off',dict(age=2,scene='f06Swap',f06Cancel=False))
+              old=next(r for r in swap['roots'] if r.get('cancelled'))
+              new=next(r for r in swap['roots'] if r.get('skill')=='F06')
+              check('actual cancellation and reaim',old['paid']==old['grant']==0 and new['target']==199 and new['paid']>0 and swap['stats']['f06Spent']==1 and off['stats']['f06Cancel']==0 and off['stats']['miss']==1)
+              early=run(p,'no Thế',dict(age=2,scene='f06Early'),.5);check('no free cancellation',early['stats']['f06Cancel']==early['stats']['f06Spent']==early['stats']['f06Cast']==0)
+              danger=run(p,'threat',dict(age=2,scene='f06Threat'));dangerOff=run(p,'threat off',dict(age=2,scene='f06Threat',f06Cancel=False));check('actual danger response',danger['actors'][0]['hp']==74 and dangerOff['actors'][0]['hp']==60 and danger['stats']['f06Spent']==1)
+              a=run(p,'divine after',dict(age=2,scene='f06After',distance=1.3),1);d=run(p,'divine after off',dict(age=2,scene='f06After',distance=1.3,f06Cancel=False),1);lo=run(p,'Tiên after',dict(age=1,scene='f06After',distance=1.3),1)
+              r=a['roots'][0];check('after contact no replay or refund',r['paid']==100 and r['grant']==135 and r['discard']==35 and r['remaining']==0 and a['stats']['f06After']==1 and a['stats']['intentResolved']==0 and d['roots'][0]['paid']==135 and d['stats']['intentResolved']==1 and lo['stats']['f06After']==0 and a['actors'][0]['hp']==74)
+              both=run(p,'F05 and F06',dict(age=2,scene='guard',f05=True));check('no double defense or reflect',both['stats']['f05Blocked']==70 and both['stats']['f05Reflect']==49 and both['stats']['f06Mitigated']==1.75 and both['actors'][0]['hp']==96.75)
+              team=run(p,'six full E+4F',dict(age=2,team=True,f01=True,f03=True,f05=True),12);check('six actual owner clocks',len({r['owner'] for r in team['roots'] if r.get('skill')=='F06'})==6 and team['stats']['f06Cast']==12 and team['stats']['f01Cast']>0 and team['stats']['f03Cast']>0 and team['stats']['f05Cast']==0)
+              im=run(p,'immune',dict(age=2,immune=True),3);check('immune no fake contact',im['stats']['damage']==im['stats']['theGain']==im['stats']['f06Paid']==0)
+              w=run(p,'wall',dict(age=2,wall=True,move=False));check('no wall bypass',w['stats']['f06Cast']==w['stats']['damage']==0)
+              for name,age,scene,team,mixed,at in [('nhan',0,'boss',False,False,.25),('tien',1,'guard',False,False,.50),('than',2,'guard',False,False,.85),('swap',2,'f06Swap',False,False,1.70),('after',2,'f06After',False,False,.60),('six',2,'boss',True,True,1.65)]:
+                  p.evaluate("""o=>{let e=id=>document.getElementById(id);e('tecAge').value=String(o.age);e('tecMastery').value='75';e('tecF06').checked=true;e('tecF05').checked=o.mixed;e('tecF03').checked=o.mixed;e('tecF01').checked=o.mixed;e('tecLegacy').checked=false;e('indTeamMode').checked=o.team;e('tecScene').value=o.scene;e('indDistance').value=o.scene==='f06After'?'1.3':'2.3';e('indVariant').value='auto';TEC01.reset()}""",dict(age=age,scene=scene,team=team,mixed=mixed))
+                  for i in range(round(at/.05)):
+                      p.evaluate('TEC01.run(.05)');p.wait_for_timeout(35)
+                  z=p.evaluate('TEC01.observe()');check(name+' actual UI',z['age']==age and 'F06' in z['family'] and z['stats']['f06Cast']>0)
+                  data=p.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')");(out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+                  if name=='after':p.screenshot(path=str(out/'full-ui.png'))
+                  for i in range(15):p.evaluate('TEC01.run(.05)');p.wait_for_timeout(35)
+              check('no JS errors',not errors)
+              v=p.video;c.close();v.save_as(str(out/'runtime.webm'));vp=Path(v.path())
+              if vp.name!='runtime.webm':vp.unlink(missing_ok=True)
+              b.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-dao-f06-dt09-evidence
+          path: evidence/
