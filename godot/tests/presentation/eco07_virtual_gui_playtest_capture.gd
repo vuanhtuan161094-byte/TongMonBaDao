@@ -3164,6 +3164,12 @@ func _capture_ui_foundation(out: String) -> bool:
     var recipe_button := screen.find_child("AlchemyPilotChooseRecipe",true,false) as Button
     if alchemy_panel == null or not alchemy_panel.is_visible_in_tree() or recipe_button == null or not recipe_button.is_visible_in_tree():
         return _fail("Alchemy Golden Pilot: real built facility and recipe action required")
+    if OS.get_environment("TMB_ALCHEMY_UI_DIRECTION") == "celestial":
+        if not OS.is_debug_build() or recipe_button.theme_type_variation != &"CJNativePrimary":
+            return _fail("CJ06 requested but native Celestial primary theme is not active")
+        if not alchemy_panel.get_theme_stylebox("panel") is StyleBoxTexture:
+            return _fail("CJ06 requested but native jade raster frame is not active")
+        print("CJ06_CELESTIAL_NATIVE_ACTIVE shell=%s recipe=%s" % [str(alchemy_panel.size),str(recipe_button.size)])
     if not await _capture(out.path_join("04_foundation_alchemy_overview.png")):
         return false
     await _v9_click_roof(recipe_button)
