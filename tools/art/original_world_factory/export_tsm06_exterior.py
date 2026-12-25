@@ -24,6 +24,33 @@ for row in m['ground']+m['compounds']+[m['heightfield']]:
     assert sha(native/row['file'])==row['sha256']
 bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
 sc=bpy.context.scene;vl=bpy.context.view_layer
+# Fail fast BEFORE texture synthesis, tree scatter and rendering.
+# Compare actual projections at both camera scales. A unit-length difference
+# in Blender float32 screen coordinates is ill-conditioned for extrapolation.
+cam=sc.objects['whole sect game projection'];sc.camera=cam
+W,H=m['size'];sc.render.resolution_x=W;sc.render.resolution_y=H;sc.render.resolution_percentage=100
+vl.update()
+def pixel(v):
+    q=world_to_camera_view(sc,cam,Vector(v))
+    return (float(q.x)*sc.render.resolution_x,(1.0-float(q.y))*sc.render.resolution_y)
+assert math.dist(pixel((0,0,0)),m['origin_px'])<.02
+assert math.dist(np.subtract(pixel((1,0,0)),pixel((0,0,0))),m['axes_px'][0])<.02
+probes=[(0,0,0),(180,-170,0),(-180,170,3),(0,-170,0),(180,170,0),(-180,-170,3)]
+old_pixels=[pixel(v) for v in probes]
+cam.data=cam.data.copy();cam.data.ortho_scale*=2.6
+sc.render.resolution_x=4096;sc.render.resolution_y=2304
+vl.update()
+origin=pixel((0,0,0))
+ratio=W*2.6/sc.render.resolution_x
+rect=[m['origin_px'][0]-origin[0]*ratio,m['origin_px'][1]-origin[1]*ratio,4096*ratio,2304*ratio]
+errors=[]
+for v,old in zip(probes,old_pixels):
+    q=pixel(v)
+    errors.append(math.dist((rect[0]+q[0]*ratio,rect[1]+q[1]*ratio),old))
+projection_error=max(errors)
+print('TSM06_PROJECTION_PREFLIGHT',json.dumps({'source_pixel_errors':errors,'ratio':ratio,'rect':rect}),flush=True)
+# Both projections must agree to a small fraction of one source pixel.
+assert projection_error<.05,errors
 land=bpy.data.collections['TSM01_COMMON_LANDSCAPE']
 core=next(o for o in land.objects if o.name.startswith('continuous terraced common terrain'))
 road=next(o for o in sc.objects if o.name.startswith('hierarchical connected FL02 road mesh'))
@@ -149,26 +176,6 @@ for cx,cy in centers:
 for j in range(90):
     plant(rng.uniform(-540,540),rng.uniform(-490,490))
 assert len(placed)>=60
-cam=sc.objects['whole sect game projection'];sc.camera=cam
-W,H=m['size'];sc.render.resolution_x=W;sc.render.resolution_y=H;sc.render.resolution_percentage=100
-vl.update()
-def pixel(v):
-    q=world_to_camera_view(sc,cam,Vector(v))
-    return Vector((q.x*sc.render.resolution_x,(1-q.y)*sc.render.resolution_y))
-assert math.dist(pixel((0,0,0)),m['origin_px'])<.02
-assert math.dist(pixel((1,0,0))-pixel((0,0,0)),m['axes_px'][0])<.02
-# Same camera center/orientation, expanded frame at reduced pixels per unit.
-# Rect is expressed in the ORIGINAL TSM05 pixel registration.
-cam.data=cam.data.copy();cam.data.ortho_scale*=2.6
-sc.render.resolution_x=4096;sc.render.resolution_y=2304
-vl.update()
-origin=pixel((0,0,0));ax=pixel((1,0,0))-origin
-ratio=m['axes_px'][0][0]/ax.x
-assert abs(ratio-3.9)<.02
-rect=[m['origin_px'][0]-origin.x*ratio,m['origin_px'][1]-origin.y*ratio,4096*ratio,2304*ratio]
-for v in [(180,-170,0),(-180,170,3),(0,-170,0)]:
-    p=pixel(v);old=Vector(m['origin_px'])+Vector(m['axes_px'][0])*v[0]-Vector(m['axes_px'][1])*v[1]+Vector(m['axes_px'][2])*v[2]
-    assert math.dist((rect[0]+p.x*ratio,rect[1]+p.y*ratio),old)<.05
 sc.render.film_transparent=True;sc.render.use_border=False;sc.render.use_crop_to_border=False
 sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
 sc.cycles.samples=16;sc.cycles.device='CPU';sc.cycles.use_denoising=True
@@ -185,7 +192,7 @@ doc={'schema':'tmb.tsm06.exterior.v1','source_sha256':PIN,'native_manifest_sha25
      'status':'VISUAL_EXTERIOR_ONLY_NO_GAMEPLAY_EXPANSION','file':p.name,'sha256':sha(p),'rect':rect,
      'size':[4096,2304],'core_extent':[360,340],'source_texture':node.image.name,'source_texture_derivative_sha256':sha(tex),
      'source_tree_collections':sorted(protos),'trees':placed,'gate_approach':True,
-     'full_map_rerender':False,'locked_compounds_rendered':0,'terrain_bounds':[-E,E,-E,E],
+     'projection_max_error_px':projection_error,'full_map_rerender':False,'locked_compounds_rendered':0,'terrain_bounds':[-E,E,-E,E],
      'references':{'jx3d':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','blender_skills':'04fbfe6f4e93a9c9df623144e4ba64e43645a58b'}}
 (out/'tsm06_exterior.json').write_text(json.dumps(doc,indent=2,ensure_ascii=False)+'\n')
 print('TSM06_EXTERIOR_EXPORTED',len(placed),p.name,sha(p),rect,flush=True)
