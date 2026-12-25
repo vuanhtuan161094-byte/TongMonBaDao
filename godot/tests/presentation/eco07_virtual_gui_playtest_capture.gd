@@ -2696,8 +2696,12 @@ func _capture_tsm05_source(out: String) -> void:
         _fail("TSM05 source manifest or native assets missing; no old map fallback.")
         return
     var env: Node2D=layer.get("environment")
+    var premium: bool=OS.get_environment("TMB_TSM05_PREMIUM_ATMOSPHERE")=="1"
+    if premium and (layer.call("visual_receipt") as Dictionary).get("premium_atmosphere",{}).is_empty():
+        _fail("TSM05 premium optical fields missing; do not use legacy filter.")
+        return
     var label:=Label.new()
-    label.text="TSM05 · NATIVE SOURCE · GAMEPLAY BINDING HOLD"
+    label.text="TSM05 · ATMOSPHERE V3 · GAMEPLAY HOLD" if premium else "TSM05 · NATIVE SOURCE · GAMEPLAY BINDING HOLD"
     label.position=Vector2(16,12)
     label.z_index=20
     label.add_theme_color_override("font_color",Color("fff2ca"))
@@ -2749,6 +2753,20 @@ func _capture_tsm05_source(out: String) -> void:
             await process_frame
         if not await _capture(out.path_join("09_TSM05_water_rain.png")):
             return
+        if premium:
+            # Existing F7 control and actual lake view; demonstrate retained
+            # wetness and moon reflection as rain transitions into night.
+            selector.select(4)
+            selector.item_selected.emit(4)
+            for _i in range(120):
+                await process_frame
+            if not await _capture(out.path_join("10_TSM05_water_moon.png")):
+                return
+            layer.call("focus_feature","gate",0.30)
+            for _i in range(90):
+                await process_frame
+            if not await _capture(out.path_join("11_TSM05_gate_moon.png")):
+                return
         wet_view=true
         break
     var file:=FileAccess.open(out.path_join("tsm05_source_runtime_receipt.json"),FileAccess.WRITE)
