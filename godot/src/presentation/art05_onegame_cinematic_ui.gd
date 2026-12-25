@@ -735,6 +735,8 @@ func _facility_apply_tab() -> void:
             button.icon=null
             button.tooltip_text=""
             button.remove_meta("pu_nav_icon")
+        if _neo_alchemy_active():
+            _neo_review_button(button,false,active,true)
     var overview := _facility_tab_index == 0
     var actions := _facility_tab_index == 1
     var dashboard := _facility_dashboard_enabled()
@@ -1297,6 +1299,12 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     var metric_icon := _facility04_picture(row,IMPERIAL_UI02.texture(key),Vector2(32,32))
     metric_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     panel.tooltip_text = title+" · "+amount
+    if _neo_alchemy_active():
+        style.bg_color = Color("30434b")
+        style.set_border_width_all(0)
+        style.border_width_right = 1
+        style.border_color = Color("607781")
+        style.set_corner_radius_all(0)
     var col := VBoxContainer.new()
     col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     col.add_theme_constant_override("separation",0)
@@ -1310,6 +1318,9 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     value.clip_text = true
     value.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
     value.tooltip_text = amount
+    if _neo_alchemy_active():
+        caption.add_theme_color_override("font_color",Color("bdd0d1"))
+        value.add_theme_color_override("font_color",Color("edf4f2"))
 
 func _facility04_jobs(site: BuildingState) -> Array:
     if site == null:
@@ -2342,6 +2353,10 @@ func _alchemy_pilot_recipe_action(parent: Node) -> void:
     controls.add_theme_constant_override("icon_max_width",26)
     controls.tooltip_text = "Chọn công thức, phẩm chất và thiết lập luyện đan"
     _facility04_action_skin(controls,true)
+    if _neo_alchemy_active():
+        controls.custom_minimum_size = Vector2(166,44)
+        controls.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        _neo_review_button(controls,true,false,false)
     controls.pressed.connect(_ir04_open_recipe_controls)
     parent.add_child(controls)
 
@@ -2353,6 +2368,76 @@ func _alchemy_review_direction() -> String:
     var direction := OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower()
     return direction if direction in ["imperial","ink","modern","cinematic","ethereal","neo"] else ""
 
+# Isolated art review, never a replacement of the approved Imperial master.
+func _neo_alchemy_active() -> bool:
+    return selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and _alchemy_review_direction() == "neo"
+
+func _neo_review_button(button: Button, primary: bool, active: bool, dark_surface: bool) -> void:
+    var normal := Color("d2e7e3") if primary else (Color("48616a") if active else (Color("293a42") if dark_surface else Color("e0eae7")))
+    var foreground := Color("19343b") if primary or not dark_surface else Color("e6f0ed")
+    for mode in ["normal","hover","pressed","disabled","focus"]:
+        var background := normal
+        if mode == "hover":
+            background = normal.lightened(0.09)
+        elif mode == "pressed":
+            background = normal.darkened(0.12)
+        elif mode == "disabled":
+            background = Color("526066") if dark_surface else Color("c4d0ce")
+        var frame := _art05_style(background,Color("8bbab9"),0,5)
+        frame.shadow_size = 0
+        frame.content_margin_left = 10
+        frame.content_margin_right = 10
+        frame.content_margin_top = 5
+        frame.content_margin_bottom = 5
+        if mode == "focus":
+            frame.draw_center = false
+            frame.set_border_width_all(2)
+        elif active:
+            frame.border_width_bottom = 2
+        button.add_theme_stylebox_override(mode,frame)
+    for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
+        button.add_theme_color_override(key,foreground)
+    button.add_theme_color_override("font_disabled_color",Color("c5d2d2") if dark_surface else Color("43575b"))
+    button.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
+    button.add_theme_font_size_override("font_size",maxi(14,button.get_theme_font_size("font_size")))
+
+# Unboxed item line. Retain existing art, exact amounts and classification.
+func _neo_alchemy_material(parent: Node, id: StringName, available: int, needed: int, detail: String) -> void:
+    var row := HBoxContainer.new()
+    row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    row.custom_minimum_size.y = 48
+    row.add_theme_constant_override("separation",10)
+    row.mouse_filter = Control.MOUSE_FILTER_PASS
+    parent.add_child(row)
+    var name_text := ResourceRegistry.new().display_name(id)
+    var full_detail := name_text+"\n%d / %d\n" % [available,needed]+detail
+    row.tooltip_text = full_detail
+    var picture := _facility04_picture(row,_production_raster_texture(id),Vector2(44,44))
+    picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    var names := VBoxContainer.new()
+    names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    names.add_theme_constant_override("separation",1)
+    row.add_child(names)
+    var name_label := _facility_dash_label(names,name_text,15,Color("253e43"))
+    name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var subtitle := _facility_dash_label(names,detail,12,Color("50676a"))
+    subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var amount_text := "%s / %s" % [_compact_number(available),_compact_number(needed)]
+    var amount := _facility_dash_label(row,amount_text,18,Color("254c4a") if available >= needed else Color("9a403d"))
+    amount.custom_minimum_size.x = 106
+    amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    amount.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    amount.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    for label in [name_label,subtitle,amount]:
+        label.tooltip_text = full_detail
+        label.mouse_filter = Control.MOUSE_FILTER_PASS
+    var rule := HSeparator.new()
+    var divider_style := StyleBoxLine.new()
+    divider_style.color = Color("b8ccca")
+    divider_style.thickness = 1
+    rule.add_theme_stylebox_override("separator",divider_style)
+    parent.add_child(rule)
+
 func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node = null, direction: String = "") -> void:
     var system := BuildingSystem.new()
     var registry := AlchemyRecipeRegistry.new()
@@ -2361,7 +2446,11 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     if demand:
         recipe = SX01PillPolicy.planned_recipe(state,site)
     if recipe == &"" or not registry.has(recipe):
-        _facility_dash_empty_state(parent,"resources/manual","Chưa chọn đan phương","Chọn công thức phù hợp trong Điều hành.")
+        if direction == "neo" and hero_parent != null:
+            _alchemy_pilot_recipe_action(hero_parent)
+            _facility_dash_empty_state(hero_parent,"resources/manual","Chưa chọn đan phương","Chọn công thức phù hợp trong Điều hành.")
+        else:
+            _facility_dash_empty_state(parent,"resources/manual","Chưa chọn đan phương","Chọn công thức phù hợp trong Điều hành.")
         return
     var level := 0
     var sample := "Chưa có đệ tử"
@@ -2373,7 +2462,11 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
             break
     var plan := system._v57_alchemy_plan(state,site,recipe,level)
     if not bool(plan.get("ok",false)):
-        _facility_dash_empty_state(parent,"resources/manual","Chưa đủ điều kiện",str(plan.get("reason",""))+" · "+sample)
+        if direction == "neo" and hero_parent != null:
+            _alchemy_pilot_recipe_action(hero_parent)
+            _facility_dash_empty_state(hero_parent,"resources/manual","Chưa đủ điều kiện",str(plan.get("reason",""))+" · "+sample)
+        else:
+            _facility_dash_empty_state(parent,"resources/manual","Chưa đủ điều kiện",str(plan.get("reason",""))+" · "+sample)
         return
     var output := StringName(plan.get("output_resource_id",""))
     var output_name := ResourceRegistry.new().display_name(output)
@@ -2435,7 +2528,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     var inputs: Dictionary = plan.get("requirements_v3",{}) if exact else plan.get("requirements",{})
     var ids: Array = inputs.keys()
     ids.sort()
-    var grid := _facility_dash_grid(parent,2)
+    var materials: Node = parent if direction == "neo" else _facility_dash_grid(parent,2)
     var warehouse := WarehouseSystem.new()
     var base_herbs: Dictionary = plan.get("v3_base_herbs",{})
     var missing := 0
@@ -2450,11 +2543,23 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
             var herb := int(base_herbs.get(raw_id,0))
             var catalyst := needed-herb
             detail += " · Dược %d / Phụ %d" % [herb,catalyst] if herb>0 and catalyst>0 else (" · Dược liệu" if herb>0 else " · Phụ liệu")
-        _facility_dash_resource(grid,id,"%d / %d" % [available,needed],detail,available >= needed)
+        if direction == "neo":
+            _neo_alchemy_material(materials,id,available,needed,detail)
+        else:
+            _facility_dash_resource(materials,id,"%d / %d" % [available,needed],detail,available >= needed)
     if output != &"":
         var stock := warehouse.v3_available_quantity(state,output) if exact else warehouse.available_quantity(state,output)
         _facility_dash_label(description,"Trong kho: %d viên" % stock,13,title_ink)
         product_frame.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
+        if direction == "neo":
+            product_frame.mouse_filter = Control.MOUSE_FILTER_PASS
+            title.tooltip_text = product_frame.tooltip_text
+            title.mouse_filter = Control.MOUSE_FILTER_PASS
+    if direction == "neo" and hero_parent != null:
+        var action_rail := VBoxContainer.new()
+        action_rail.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        reveal.add_child(action_rail)
+        _alchemy_pilot_recipe_action(action_rail)
     var summary := _facility_dash_card(parent)
     var summary_frame := summary.get_parent() as PanelContainer
     summary_frame.name = "AlchemyPilotMaterialStatus"
@@ -2463,7 +2568,11 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     summary_frame.add_theme_stylebox_override("panel",summary_style)
     _facility_dash_label(summary,"Đủ vật liệu tham chiếu" if missing==0 else "Thiếu %d loại vật liệu"%missing,15,Color("235b4d") if missing==0 else Color("a33d32"))
     var quality := int(plan.get("selected_quality",0))
-    _facility_dash_label(summary,("Q%d · "%quality if quality>0 else "")+"%d phút danh định · chưa nhận mẻ" % int(plan.get("cycle_ticks",0)),13)
+    if direction == "neo":
+        var quality_label := _facility_dash_label(summary,("Phẩm Q%d · "%quality if quality>0 else "")+"Dự kiến · chưa nhận mẻ",13,Color("38565b"))
+        quality_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    else:
+        _facility_dash_label(summary,("Q%d · "%quality if quality>0 else "")+"%d phút danh định · chưa nhận mẻ" % int(plan.get("cycle_ticks",0)),13)
     if exact:
         var premium := bool(site.production_state.get("v3_use_graded_herbs",false))
         _facility_dash_label(summary,"Ưu tiên dược phẩm cao" if premium else "Tiết kiệm dược liệu",13)
@@ -2532,6 +2641,9 @@ func _facility_dash_crew(site: BuildingState) -> void:
     manage.text = "Phân công ›"
     manage.custom_minimum_size = Vector2(106,28)
     IMPERIAL_UI02.skin_navigation(manage,false)
+    if _neo_alchemy_active():
+        _neo_review_button(manage,false,false,true)
+        manage.custom_minimum_size.y = 36
     manage.pressed.connect(_facility04_open_crew.bind(""))
     header.add_child(manage)
     var row := HBoxContainer.new()
@@ -2565,6 +2677,12 @@ func _facility_dash_crew(site: BuildingState) -> void:
     if ids.size() > shown:
         var remaining := _facility_dash_label(header,"+%d" % (ids.size()-shown),15,Color("f1d18b"))
         remaining.tooltip_text = "Số đệ tử còn lại trong đội"
+    if _neo_alchemy_active():
+        var crew_surface := _art05_style(Color("30434b"),Color.TRANSPARENT,0,6)
+        crew_surface.shadow_size = 0
+        panel.add_theme_stylebox_override("panel",crew_surface)
+        panel.size.y = 96.0 if shown == 0 else 150.0
+        box.size.y = panel.size.y-12.0
     panel.show()
 
 func _facility_dashboard_refresh() -> void:
@@ -2660,16 +2778,17 @@ func _facility_dashboard_refresh() -> void:
             # Only the explicit debug flag changes layout; production remains IR04.
             var direction := _alchemy_review_direction()
             var hero_parent: VBoxContainer
-            if direction == "ink":
+            if direction in ["ink","neo"]:
                 hero_parent = VBoxContainer.new()
                 hero_parent.name = "AlchemyPilotScrollHero"
                 hero_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
                 column.add_child(hero_parent)
-                _alchemy_pilot_recipe_action(hero_parent)
+                if direction == "ink":
+                    _alchemy_pilot_recipe_action(hero_parent)
             var split := HBoxContainer.new()
             split.name = "AlchemyGoldenPilotLayout"
             split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            split.add_theme_constant_override("separation",16 if direction == "modern" else 12)
+            split.add_theme_constant_override("separation",16 if direction in ["modern","neo"] else 12)
             column.add_child(split)
             var recipe_column := VBoxContainer.new()
             recipe_column.name = "AlchemyPilotRecipeColumn"
@@ -2690,10 +2809,12 @@ func _facility_dashboard_refresh() -> void:
             var state_card := _facility_dash_card(activity_column)
             var state_frame := state_card.get_parent() as PanelContainer
             state_frame.name = "AlchemyPilotWorkStatus"
-            if direction == "modern":
+            if direction in ["modern","neo"]:
                 var quiet_style := IMPERIAL_UI02.surface_style("quiet")
                 quiet_style.set_border_width_all(0)
                 quiet_style.shadow_size = 0
+                if direction == "neo":
+                    quiet_style.bg_color = Color("cbdcda")
                 state_frame.add_theme_stylebox_override("panel",quiet_style)
             var alchemy_jobs := system.alchemy_jobs(state,site)
             var assigned_alchemists := system.assigned_worker_ids(state,site)
