@@ -4,6 +4,95 @@
 
 **S01–S06 TOOLING FREEZE · W01–W04 DESIGN FREEZE · Q05 PARKED (owner 2026-12-09).** S06 closes the S01–S05 tooling implementation with compact paired editing, dependency visualization and a focused integrated acceptance fixture. Derived canonical design views remain read-only, NOT a second Atlas, another game, an owner approval or runtime authority.
 
+## MASTER SKILL PRODUCTION HANDBOOK — OWNER LOCK 2026-12-25
+
+**Authority:** owner explicitly selects A — MASTER SKILL PRODUCTION HANDBOOK LOCK (25/12/2026 ICT), against live PR72 `6a2cb2972eb110c4ac1ef4a60bd0d793d0b93cf1`. This is the single current **skill-production workflow authority**, not approval of every skill, coefficient, art, runtime or release. Read [Combat RESET and post-reset decisions](../../decisions/README.md#combat-decision-reset--owner-2026-12-12), [CF02 FD01–08](../TMB_COMBAT_FOUNDATION_DESIGN_CF02.md#12-owner-acceptance--2026-12-12-0957-ict), [skills checkpoint](../../operations/luna/checkpoint/skills.md) and exact family authority first. This section consolidates the existing SK01–10, 12-part/18-check form, P28 correction, risk-based verification, SDC01, cinematic cadence, checklist self-critique, school transfer, and 25/12 creative-depth clarification. When older workflow text conflicts, apply this section; older anchors and receipts remain for retrieval/history. Exact post-reset owner-selected family mechanics remain controlling for that family. No pre-reset mechanic revival, no inferred approval, no new queue, Studio, Harness or QA layer.
+
+### HB — school scope and common contract
+
+| Scope | Current treatment |
+|---|---|
+| Kiếm Tu | Retain exact post-reset owner-selected TEC01 directions/cards, including later explicit deltas. No automatic redesign; outstanding art, numeric, source/native gates remain OPEN. |
+| Độc Tu | FC02 Creative Freeze; preserve 29-family master, 13 P interactions and AI work; no automatic reopening. SK07_FINAL_HOLD and downstream limitations remain as recorded. |
+| Đao Tu | Continue current creative production from DT11 (E/F01/F03/F05/F06/F07/F08; next F10 per checkpoint). Do not restart the school. |
+| Nine remaining schools | Song Đao, Thương, Cung, Quyền, Chưởng, Phù, Chú, Trận, Triệu Hoán: owner permits complete creative redesign of each. Proceed one scoped school at a time after preceding creative closure and explicit next-school execution scope; do not treat this workflow lock as runtime activation. TSS proposals are inspiration, not mandatory names/mechanics. |
+| Legacy | 420 families / 2,196 IDs in 12 candidate catalogues and atlas retained for historical/source/compatibility evidence. No automatic name/ordinal mapping, fixed branch/A/B restoration, deletion, ownership migration, mastery reset or new grant. |
+
+Standard per school: **1 E + 15 F + 13 P = 29 families**; 12 schools = 348 planned families. This is the approved production target, not an engine cap; changes in inventory require owner decision. One free school pool, no fixed legacy branch/loadout A/B topology. Combat loadout E + up to four learned legal F; learned P operate automatically under their authored conditions, exclusions and source rights (not 13 simultaneous guaranteed procs or additional cast slots). Three ages Nhân–Tiên–Thần, local mastery 1–100 per age, meaningful progression and prior-age mastery100/non-regression as selected in CF02; exact earned source/realm/floor, learning fees, rates, XP and migration remain separately governed. No auto-grant on breakthrough. Record each L1/25/50/75/100 or meaningful continuous curve, with actual behavioral transitions and retained lawful earlier form. R1/R11/R21 are internal anchors only, not forced global unlocks. Exact selected family exceptions remain intact.
+
+### HB01–HB12 — creative principles (owner selected)
+
+1. HB01 Creative First: choose compelling original mechanics before final balance; illustrative numbers stay candidate unless separately accepted.
+2. HB02 School identity: distinct martial/immortal fantasy, play pattern, silhouette and role; not another school's recolor/name.
+3. HB03 E matters throughout progression: useful ordinary cadence and payoff, meaningful interactions with F/P.
+4. HB04 Powerful lawful synergy may be genuinely powerful; evaluate full kit, opportunity cost and counters rather than forcing equal DPS.
+5. HB05 Nhân–Tiên–Thần may refine or transform the underlying power; meaningful growth, not compulsory new mechanics at each milestone.
+6. HB06 Multiple effects, phases, mechanics, autonomous interactions and spatial falloff allowed; no one-mechanic rule.
+7. HB07 No compulsory rarity, secondary/extreme form, resource meter or stack system. Define actual condition, rights and payoff where useful; otherwise reasoned N/A. Combat randomness is not a mandate for acquisition gacha.
+8. HB08 Autonomous PvE: six disciples self-fight; avoid manual pickup, micro-timing or repeated positioning. Production/performance cost matters, not artificial limits on creativity.
+9. HB09 Actual role-specific utility in the relevant context, including stationary Boss for sustained offensive skills; conditional defense/control/support can have a valid niche without universal DPS gain.
+10. HB10 A passive must have an actual eligible producer, consequence and measurable benefit/tradeoff. Proc count, cosmetic hits and forced triggers alone are not proof. No accidental duplicate payment.
+11. HB11 Beauty First: recognizable full-body/caster/target sequence, anticipation, release, contact and aftermath, readable VFX. Visual scale is not damage scale or distance; no arbitrary low-scale restriction, no vector prototype as final art.
+12. HB12 Reuse shared engine capabilities and existing proven production tools, not school-specific mechanical constraints. No engine-per-family, universal AoE cap3, forced shared splash pool, universal equal raw/DPS, invented gameplay or unnecessary full-engine prototype.
+
+### SK01–SK10 — execution and stop rules
+
+| Existing stage | Required outcome |
+|---|---|
+| SK01 | Live PR72 HEAD, authority, school scope, source/consumer, prior exact evidence, relevant existing Studio/Harness route; reuse work. |
+| SK02 | Whole-school identity and 29-family role matrix: KEEP/REFINE/REBUILD by actual value, novelty, overlap and failure. For redesign schools use relevant old research, not compulsory old skills. |
+| SK03 | Individual grounded inspiration and synthesis. Reuse the existing 390-reference library and research where valid; seek additional actual sources only when necessary. Explain transfer/rejection and signature. Internal critical questions expose real uncertainty, not extra ballots or quotas. |
+| SK04 | Complete first card in the existing 12-part form and 18 review fields; later edits exact deltas. Spatial, time, activation, mastery and interactions explicit; unknowns OPEN, reasoned N/A. |
+| SK05 | Individually inspectable moving concept in the existing ONE HTML per school. Common battle-cell reference, caster/target, event model when a conditional/interaction claim needs it; label schematic/forced cases. Do not implement the full eventual engine in HTML to prove an idea. |
+| SK06 | Integrated school review: E+4F presets, learned P, overlaps, actual interactions, autonomous stationary Boss, packs, six-member concurrency and long hunt where relevant. Fix material creative faults in focused batch, reuse exact unaffected evidence. |
+| SK07 | One grouped school review/explicit owner creative decision. Material creative blocker remains OPEN; no automatic blanket PASS or next-school execution. Existing approved cards stay unless explicitly reopened. |
+| SK08 | Separate authorized art production using existing VFX P0–P6 internally, accepted masters and Character/UI contracts; actual motion/render evidence, source and provenance. No separate vote per component, no final art required to close creative design. |
+| SK09 | Separate authorized combat/learning contract and balance: actual typed events, source/ID, stats, costs, cooldown, probabilities, mastery, interactions, numeric and Save compatibility; no illustrative coefficient promoted. |
+| SK10 | Separate authorized native integration in existing MapBattleV2/Combat Core and one Web game; exact native/runtime receipts, PvE/source/Save validation; no feature or release activation by implication. |
+
+One school-level owner packet and one existing review HTML (update it, do not create competing versions/Studios); internal model variants may be selectable. Preserve original accepted moving art and evidence. Workflow advances through scoped gates, not a count of PASS badges. Five separately reported progress dimensions: CREATIVE DESIGN (SK02–04/07), COMBAT MODEL (SK05–06), VISUAL ART (SK08), COMBAT CONTRACT (SK09), NATIVE ACCEPTANCE (SK10). Each dimension records exact revision, scope, status and blockers. A model PASS is not Godot or owner acceptance; creative freeze is not final numeric/art/native approval. A school may transfer after legitimate creative closure without waiting for downstream work; downstream production requires its own existing permission. No new parallel acceptance pipeline.
+
+### Existing 12-part form and 18 checks — risk-based interpretation
+
+Use [the exact existing standard form](research/SWORD_SKILL_REVIEW_STANDARD_FORM.md), including identity/role; learning/prerequisites; numerical card; activation/lifecycle; randomness; mastery/evolution; specialization; combat/stat interactions; AI/roles/counterplay; presentation; evidence/blockers; decision. At creative scope specify meaningful proposed geometry/timing/payoff and lawful progression intent, not invented source IDs/rates or final coefficients. Keep all 18 traceable fields; 02/16/17 support substantive critique rather than independent test quotas.
+
+| Check | Creative exit question |
+|---|---|
+| 01 | Correct school/family/E-F-P identity and role? |
+| 02 | Relevant grounded inspiration, transfer and rejection? Reuse prior exact source. |
+| 03 | Genuine weakness, tradeoff and failure understood? |
+| 04 | Original coherent mechanic, useful normal form, signature fantasy? |
+| 05 | Actual payoff after trigger and opportunity cost compared to lawful alternative? |
+| 06 | Age, prerequisite and acquisition intent lawful; exact source/XP/fee/migration downstream? |
+| 07 | Meaningful local mastery progression, transitions and prior-form continuity? |
+| 08 | Meaningful specialization/build tradeoff when present, otherwise N/A? |
+| 09 | Main and conditional/rare forms, exclusive rights and explicit absent forms? |
+| 10 | Distinct world-cell reach, geometry, path, timing and AI band? |
+| 11 | Correct event/state ownership, spend/payoff, E/F/P interactions, no double grant? |
+| 12 | Autonomous choice, no-trigger fallback and material cancellation/failure? |
+| 13 | Recognizable pose, silhouette, timing and readable actual vs visual effect? |
+| 14 | Moving concept individually inspectable; model/forced limits labeled? |
+| 15 | Minimum decisive role-specific positive and negative/counterfactual evidence? |
+| 16 | Reason for retain/reject/change, reused where already recorded? |
+| 17 | Critical internal questions answered or real unknown exposed; no automatic PASS? |
+| 18 | Exact authority, current decision, unresolved creative/downstream gates and owner review? |
+
+Use READY FOR OWNER REVIEW, CREATIVE BLOCKER, DOWNSTREAM OPEN, scoped PASS or justified N/A as appropriate in existing records. No new scoring engine, mandatory all-17 count, 18 separate runs or fabricated PASS. An applicable creative claim must have substantive evidence; unresolved material creative gaps stop creative lock. Exact native scheduler, source/Save, final art and final tuning are downstream unless they invalidate the concept itself. One evidence receipt may satisfy multiple fields.
+
+### Spatial, timing, ownership and minimum decisive cases
+
+Keep SDC01 five spatial fields: E reach/cadence; independent F aim/placement or P source eligibility; actual effect shape/anchor/radius/full width/angle/core-vs-outer versus visual extent; projectile/movement path/speed/time/endpoint/bends/leash/LOS/terrain/body contact or N/A; AI stand-off and CD fallback. Never conflate cast range, footprint, travel or visual length. Define windup, release, contact, body occupation, recovery, effect lifetime, CD start, E interval/AS, cast speed, P ICD/expiry and finite entity rights. No new E commitment during actual F body action, no idle lock for autonomous detached effects, no disguised independently cast P. AI uses legal ready F/E, safe approach/support/wait; no permanent maximum-F-distance idle or forced dodge/movement. Separate actor/source/stat owner/target generation/root/phase/packet and permitted hit/crit/proc/XP rights, actual HP/guard/shield, death/miss/expiry/cancel, dedup and bounded recursion. Do not impose cap3 on genuine area/line/zone; distinct authored single-target, finite chain or projectile rules remain valid. Do not mistake current native caps for design authority.
+
+Select smallest actual test exposing role and material risk: stationary Boss for sustained offensive payoff; pack for area distribution; weak mob only for kill/overkill/transfer; hostile timed source for guard/interrupt/cleanse/lethal/heal; moving/LOS for geometry-dependent cases; shield/immune for applicable interactions. Same initial kit/HP/seed/scenario and allowed source, remove only evaluated family or switch lawful form (E compare profiles); do not suppress parent actions or change enemy pressure. Controlled source fixtures allowed and explicitly labeled; no invented natural Boss behavior. Compare actual role metric (useful HP loss, damage prevented, uptime/action restored, valid coverage, material saved), cost and failure. Test relevant endpoints and meaningful transitions; no Cartesian product of ages × mastery × rarity × scenarios × actors. Two actors usually sufficient for shared ownership/dedup; six autonomous disciples at SK06/SK10 school integration or a scale-dependent defect; long hunt school-level where applicable. Reuse exact evidence on unchanged dependencies; one focused recheck for a material change. No generic repeated CI, rerender or full 522-check rerun. Stop when criteria met.
+
+### School handoff and shared improvement
+
+Deliver school identity and role matrix; complete E/F/P cards with 12/18 traceability and mastery; differentiated legal E+4F builds and learned-P synergy; one existing review HTML, actual decisive model evidence, AI/failure outcomes; exact retained/changed/OPEN list and grouped owner verdict. Handoff to VFX (motion intent, event anchors, geometry vs appearance, actual caster/target and variants), Character (pose/action, weapon/socket, occupancy), UI/UX (icon, name, actual effect/condition/status/timer), and Game Director/Engine (design family key, explicit ID crosswalk status, timing/geometry, source rights, packet/trigger contract, dependencies and blockers). Retain editable masters and verified Drive manifest/checksum for new authorized art as existing policy requires; no new artifact in this docs-only task. After each school capture proven reusable lessons in this existing workflow/checkpoint; do not reopen frozen schools or add new rubrics for minor improvements.
+
+### Native gap and protected boundaries
+
+The read-only TOTAL SKILL–COMBAT NATIVE GAP AUDIT at 4a64f3d7 found 2,196 unique catalogue IDs matching atlas; 183 palm node_id aliases point outside their own identity; historical bow/fist parent alarm not reproduced at catalogue layer; TSS 348 structural keys not a semantic crosswalk; current cap3, old branch/passive slots, 1.125s world ordinary minimum and same-release repeated hits are actual runtime observations, not current design approval. Keep 31 historical exact name matches as unapproved candidates only; all redesign cards need actual semantic/source review before migration. Reconcile against live source if implementation is later authorized. Reuse MapBattleV2, CombatStatsV2, actual scheduler, existing contact kernels, learning/mastery receipts and event consumers; shared geometry, phase lifecycle, settlement, AI, state/entity and crosswalk remain separate implementation scopes (proposed NC01–07, no new queue). Keep CF02, Combat RESET, Q05 and applicable HOLD; preserve canonical Save v5, existing economy/EXP/+25, PvE admission and exact-once settlement, VFX/asset permissions, Web-only, one branch/one game, no main merge or CI cancellation. Do not change data, runtime, numeric values, feature flags or Save in Handbook update. Historical recipes, approvals, fixtures and old status counters cannot override this Handbook or exact current owner authority.
+
 ## Production handoff — mandatory AI workflow
 **Current candidate:** unified Kiếm Tu V4, no retired three-branch topology. All older Combat choices are reference-only; no skill implementation before the complete reviewed design and separate scope approval.
 S06 is the final platform implementation. [AGENTS](../../../AGENTS.md#skill-studio--production-handoff--owner-2026-12-09) governs every later skill/build task; [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md) skills/Q05 is the sole current status/queue. No S07, new workspace, broad re-review or habitual full QA. Only proven tooling blockers may be fixed in place; no automatic W01–W04 reopening.

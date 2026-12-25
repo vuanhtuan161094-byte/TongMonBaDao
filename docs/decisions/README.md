@@ -1,4 +1,6 @@
 # TMB — Decision Register / ADR index
+
+**Owner 2026-12-25 — MASTER SKILL PRODUCTION HANDBOOK LOCK.** Explicit option A: [single active skill-production workflow](../design/skill_studio/README.md#master-skill-production-handbook--owner-lock-2026-12-25). Retain approved Kiếm/Độc directions, continue Đao, permit creative redesign of nine remaining schools under scoped sequential work. E+15F+13P standard, E+4F loadout, lawful learned-P automatic activation, Nhân–Tiên–Thần/mastery1–100; existing SK01–10, 12/18 risk-based evidence and separate creative/model/art/contract/native status. This is workflow/design-production scope only; prior exact post-reset family authority, CF02, existing Save/ID/source/economy, Q05/HOLD and separate implementation/art/numeric approval remain intact. No runtime, activation or main merge.
 07/12/2026 | source pin `cb0a850f90427a13db265ad943e086d66fce331d`. This is an index of existing authority, not a new design or runtime database. [Master](../GAME_SYSTEM_ARCHITECTURE.md) · [Dependencies](../operations/luna/GAMEPLAY_INDEX.json) · [Current implementation](../../CURRENT_CHECKPOINT.md#tmb-current-status).
 
 ## Owner CI policy — parallel workflows permitted (2026-12-12 22:55 ICT)

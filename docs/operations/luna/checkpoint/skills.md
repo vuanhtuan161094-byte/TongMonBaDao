@@ -1,5 +1,7 @@
 # CURRENT_CHECKPOINT — skills
 
+**Current workflow — owner 25/12/2026: [MASTER SKILL PRODUCTION HANDBOOK LOCK](../../../design/skill_studio/README.md#master-skill-production-handbook--owner-lock-2026-12-25).** Existing SK01–10/12/18 consolidated; preserve Kiếm selected cards, Độc FC02 Creative Freeze, Đao DT11 next F10; nine remaining schools may be fully creatively redesigned under scoped sequential execution. Historical records retained below; no status promotion, numeric/art/native approval, HOLD activation or gameplay change.
+
 Active scoped extension of [CURRENT_CHECKPOINT](../../../../CURRENT_CHECKPOINT.md#tmb-current-status). This is the detailed status authority for this row, not a new queue. Exact pre-compaction record: [original row](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/df51af8d030c34ce1e020e03bc15864c65084e59/CURRENT_CHECKPOINT.md#L26). Formatting and relative link locations only; all statuses, evidence and next gates retained. Later explicit owner decisions still supersede earlier ones.
 
 ## Implementation
