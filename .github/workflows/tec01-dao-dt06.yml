@@ -1,0 +1,82 @@
+name: TEC01 Đao Tu creative correction
+on:
+  push:
+    branches: [qa/dao-creative-dt06-20261225]
+    paths: [.github/workflows/tec01-dao-dt06.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Targeted actual E and F01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,hashlib,subprocess,base64
+          src=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          blob='0b43924242d7323d6922f6894847f259d91bb943'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(n,v):
+              checks.append(dict(name=n,passed=bool(v)))
+              if not v: print('FAIL',n,flush=True)
+          def run(page,name,o,sec=8):
+              z=page.evaluate('q=>createBladeE(q.o).run(q.sec)',dict(o=dict(level=75,**o),sec=sec)); st=z['stats'];rs=z['roots']
+              check(name+' actual source accounting',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 and min(r['paid'],r['remaining'],r['discard'])>=-1e-5 for r in rs) and abs(sum(r['paid'] for r in rs)-st['damage']-st['shield'])<1e-5 and abs(sum(b['maxHp']-b['hp'] for b in z['enemies'])-st['damage'])<1e-5)
+              g=[x for x in z['log'] if x['kind']=='Đao Thế · nhập'];check(name+' unique Thế',len({x['root'] for x in g})==len(g))
+              cases.append(dict(name=name,damage=st['damage'],stats=st,hp=[a['hp'] for a in z['actors']],targets=[b['maxHp']-b['hp'] for b in z['enemies']]))
+              return z
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              c=b.new_context(viewport={'width':1440,'height':900},record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              p=c.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.goto(src.as_uri());p.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              near=run(p,'E near',dict(age=0,distance=1.3));far=run(p,'E farther',dict(age=0));pack=run(p,'E pack',dict(age=0,scene='pack'))
+              check('near stronger than farther',near['stats']['damage']==600 and abs(far['stats']['damage']-502.08)<1e-5)
+              check('independent AoE',pack['roots'][0]['grant']>100 and sum(b['hp']<b['maxHp'] for b in pack['enemies'])>=2)
+              ti=run(p,'E Tiên',dict(age=1));check('return actual preserved',ti['stats']['returns']==6 and abs(ti['stats']['damage']-far['stats']['damage'])<1e-5)
+              dv=run(p,'E divine',dict(age=2,distance=1.3));check('divine actual extra declared',dv['stats']['damage']==810 and dv['stats']['intentPaid']==210 and dv['roots'][0]['grant']==135)
+              br=run(p,'E broken',dict(age=2,distance=1.3,scene='moving',move=False),.9);check('broken only initial',br['roots'][0]['paid']==100 and br['roots'][0]['discard']==35)
+              f0=run(p,'F01 Nhân',dict(age=0,f01=True));f1=run(p,'F01 Tiên',dict(age=1,f01=True));f2=run(p,'F01 Thần',dict(age=2,f01=True))
+              check('distinct actual phases',f0['stats']['wave']==f0['stats']['shock']==0 and f1['stats']['wave']==2 and f2['stats']['shock']==2 and f0['stats']['f01Paid']<f1['stats']['f01Paid']<f2['stats']['f01Paid'])
+              for q in [f0,f1,f2]:
+                  check('Nối Đà single use',q['stats']['momentumUsed']<=q['stats']['momentumGranted']<=q['stats']['f01Cast'] and len({r['momentumRoot'] for r in q['roots'] if 'momentumRoot' in r})==q['stats']['momentumUsed'])
+              fw=run(p,'F01 wave far',dict(age=1,f01=True,distance=4.6,move=False),2);check('far wave alone',fw['stats']['wave']==1 and fw['stats']['cast']==0 and 0<fw['stats']['f01Paid']<80)
+              fp=run(p,'F01 pack',dict(age=2,f01=True,scene='pack'));check('divine area distinct actual targets',fp['stats']['shock']>2 and fp['roots'][0]['grant']>360)
+              im=run(p,'immune',dict(age=2,f01=True,immune=True),3);check('no fake proc',im['stats']['damage']==im['stats']['momentumGranted']==im['stats']['theGain']==0)
+              w=run(p,'wall',dict(age=2,f01=True,wall=True,move=False),3);check('blocked no cast',not w['roots'])
+              team=run(p,'six',dict(age=2,f01=True,team=True));check('independent owners',len({r['owner'] for r in team['roots']})==6)
+              legacy=run(p,'DT05 comparator',dict(age=2,f01=True,creative=False));check('legacy available',not legacy.get('creative') and legacy['stats']['f01Paid']==400)
+              for name,age,f,scene,dist,at in [('E-near',0,False,'boss',1.3,.40),('E-pack',0,False,'pack',2.3,.40),('E-divine',2,False,'boss',1.3,.45),('F01-nhan',0,True,'boss',2.3,.35),('F01-tien',1,True,'boss',2.3,.55),('F01-than',2,True,'boss',2.3,.50),('F01-pack',2,True,'pack',2.3,.50)]:
+                  p.evaluate("""o=>{let e=id=>document.getElementById(id);e('tecAge').value=String(o.age);e('tecMastery').value='75';e('tecF01').checked=o.f;e('tecLegacy').checked=false;e('indTeamMode').checked=false;e('tecScene').value=o.scene;e('indDistance').value=String(o.dist);e('indVariant').value='auto';TEC01.reset()}""",dict(age=age,f=f,scene=scene,dist=dist))
+                  for i in range(round(at/.05)):
+                      p.evaluate('TEC01.run(.05)');p.wait_for_timeout(35)
+                  z=p.evaluate('TEC01.observe()');check(name+' UI',z['creative'] and z['age']==age and z['family']==('E+F01' if f else 'E'))
+                  data=p.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')");(out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+                  if name=='F01-than':p.screenshot(path=str(out/'full-ui.png'))
+                  for i in range(18):p.evaluate('TEC01.run(.05)');p.wait_for_timeout(35)
+              check('no JS errors',not errors)
+              v=p.video;c.close();v.save_as(str(out/'runtime.webm'));vp=Path(v.path())
+              if vp.name!='runtime.webm':vp.unlink(missing_ok=True)
+              b.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-dao-dt06-evidence
+          path: evidence/
