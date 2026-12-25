@@ -2334,7 +2334,15 @@ func _alchemy_pilot_recipe_action(parent: Node) -> void:
     controls.pressed.connect(_ir04_open_recipe_controls)
     parent.add_child(controls)
 
-func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
+# G1 creative review: explicit debug-only choice; default/release keeps IR04.
+# No save field, command, asset variant, second scene or gameplay authority.
+func _alchemy_review_direction() -> String:
+    if not OS.is_debug_build():
+        return ""
+    var direction := OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower()
+    return direction if direction in ["imperial","ink","modern"] else ""
+
+func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node = null, direction: String = "") -> void:
     var system := BuildingSystem.new()
     var registry := AlchemyRecipeRegistry.new()
     var recipe := StringName(site.production_state.get("recipe_id","hoi_xuan_dan"))
@@ -2359,7 +2367,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     var output := StringName(plan.get("output_resource_id",""))
     var output_name := ResourceRegistry.new().display_name(output)
     var exact := int(plan.get("unit_schema",0)) == 3
-    var product := _facility_dash_card(parent)
+    var product := _facility_dash_card(hero_parent if hero_parent != null else parent)
     var product_frame := product.get_parent() as PanelContainer
     product_frame.name = "AlchemyPilotProductHero"
     var hero_style := IMPERIAL_UI02.surface_style("shell")
@@ -2368,22 +2376,37 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
     hero_style.content_margin_top = 12
     hero_style.content_margin_bottom = 12
     hero_style.shadow_size = 0
+    if direction == "modern":
+        # Quiet full material plane: reserve gold for the actual primary action.
+        hero_style.bg_color = Color("153b34")
+        hero_style.set_border_width_all(0)
     product_frame.add_theme_stylebox_override("panel",hero_style)
+    if direction == "ink":
+        # Existing painted parchment only, no new art or fabricated values.
+        IMPERIAL_UI02.skin_panel(product_frame,true)
     var reveal := HBoxContainer.new()
-    reveal.add_theme_constant_override("separation",14)
+    reveal.add_theme_constant_override("separation",18 if direction == "modern" else 14)
     product.add_child(reveal)
-    var image := _facility04_picture(reveal,_production_raster_texture(output),Vector2(96,96))
+    var icon_extent := Vector2(112,112) if direction == "modern" else (Vector2(84,84) if direction == "ink" else Vector2(96,96))
+    var image := _facility04_picture(reveal,_production_raster_texture(output),icon_extent)
     image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     var description := VBoxContainer.new()
     description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     description.add_theme_constant_override("separation",3)
     reveal.add_child(description)
-    _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,Color("c9a96a"))
-    var title := _facility_dash_label(description,output_name,22,Color("f7f1e3"))
+    var ink := direction == "ink"
+    var accent := Color("655132") if ink else Color("c9a96a")
+    var title_ink := Color("263a32") if ink else Color("f7f1e3")
+    var data_ink := Color("35534b") if ink else Color("ead09a")
+    var secondary_ink := Color("615b4d") if ink else Color("d8c9a5")
+    _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,accent)
+    var title := _facility_dash_label(description,output_name,26 if direction == "modern" else 22,title_ink)
+    if ink:
+        title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var forecast := _facility_dash_label(description,"Dự kiến %d viên / mẻ · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],14,Color("ead09a"))
+    var forecast := _facility_dash_label(description,"Dự kiến %d viên / mẻ · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],14,data_ink)
     forecast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var note := _facility_dash_label(description,sample+(" · Theo nhu cầu" if demand else ""),13,Color("d8c9a5"))
+    var note := _facility_dash_label(description,sample+(" · Theo nhu cầu" if demand else ""),13,secondary_ink)
     note.clip_text = true
     note.tooltip_text = note.text
     _facility_dash_label(parent,"Nguyên liệu   ·   Có / cần",16)
@@ -2408,7 +2431,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState) -> void:
         _facility_dash_resource(grid,id,"%d / %d" % [available,needed],detail,available >= needed)
     if output != &"":
         var stock := warehouse.v3_available_quantity(state,output) if exact else warehouse.available_quantity(state,output)
-        _facility_dash_label(description,"Trong kho: %d viên" % stock,13,Color("f7f1e3"))
+        _facility_dash_label(description,"Trong kho: %d viên" % stock,13,title_ink)
         product_frame.tooltip_text = output_name+" · "+_alchemy_product_effect_text(recipe,output)
     var summary := _facility_dash_card(parent)
     var summary_frame := summary.get_parent() as PanelContainer
@@ -2611,18 +2634,26 @@ func _facility_dashboard_refresh() -> void:
                 for id in ResourceRegistry.V3_SPECIAL_HERBS:
                     _facility_dash_stock(special_grid,StringName(id))
         elif selected_building == SectMapPresentation.DEST_ALCHEMY_HALL:
-            # Decision first: always-visible recipe action, large product art,
-            # compact materials, and one distinct live activity column.
+            # Decision first: actual recipe/material/job controls, three review compositions.
+            # Only the explicit debug flag changes layout; production remains IR04.
+            var direction := _alchemy_review_direction()
+            var hero_parent: VBoxContainer
+            if direction == "ink":
+                hero_parent = VBoxContainer.new()
+                hero_parent.name = "AlchemyPilotScrollHero"
+                hero_parent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                column.add_child(hero_parent)
+                _alchemy_pilot_recipe_action(hero_parent)
             var split := HBoxContainer.new()
             split.name = "AlchemyGoldenPilotLayout"
             split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            split.add_theme_constant_override("separation",12)
+            split.add_theme_constant_override("separation",16 if direction == "modern" else 12)
             column.add_child(split)
             var recipe_column := VBoxContainer.new()
             recipe_column.name = "AlchemyPilotRecipeColumn"
             recipe_column.custom_minimum_size.x = 422
             recipe_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-            recipe_column.size_flags_stretch_ratio = 1.55
+            recipe_column.size_flags_stretch_ratio = 1.70 if direction == "modern" else (1.25 if direction == "ink" else 1.55)
             recipe_column.add_theme_constant_override("separation",8)
             var activity_column := VBoxContainer.new()
             activity_column.name = "AlchemyPilotActivityColumn"
@@ -2631,11 +2662,17 @@ func _facility_dashboard_refresh() -> void:
             activity_column.add_theme_constant_override("separation",8)
             split.add_child(recipe_column)
             split.add_child(activity_column)
-            _alchemy_pilot_recipe_action(recipe_column)
-            _facility_dash_recipe(recipe_column,site)
+            if hero_parent == null:
+                _alchemy_pilot_recipe_action(recipe_column)
+            _facility_dash_recipe(recipe_column,site,hero_parent,direction)
             var state_card := _facility_dash_card(activity_column)
             var state_frame := state_card.get_parent() as PanelContainer
             state_frame.name = "AlchemyPilotWorkStatus"
+            if direction == "modern":
+                var quiet_style := IMPERIAL_UI02.surface_style("quiet")
+                quiet_style.set_border_width_all(0)
+                quiet_style.shadow_size = 0
+                state_frame.add_theme_stylebox_override("panel",quiet_style)
             var alchemy_jobs := system.alchemy_jobs(state,site)
             var assigned_alchemists := system.assigned_worker_ids(state,site)
             _facility_dash_label(state_card,"Lò đan",17,Color("263a32"))

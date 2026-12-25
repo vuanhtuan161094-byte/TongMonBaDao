@@ -198,3 +198,22 @@ Tông Môn Bá Đạo khác ở chỗ AI đệ tử sâu hơn; UI phải thể h
 - Quick actions use real simulation authority.
 - Red dots only for actionable/new content; không spam chấm đỏ mọi nơi.
 - When scale grows, mass actions/templates are mandatory.
+
+## 8. G1 creative direction — sect-first reference, 25/12/2026 ICT (candidate only)
+
+Scope: compare one actual IR04 alchemy screen, same canonical state, commands, scene and 1280x720; no new artwork or system. Preserve historical IR01/FG10/P1a and Imperial UI02 master. Latest owner asks to prioritize xianxia/sect management rather than merely character-centric ARPG. Exact title “Tiên Môn Ẩn Thế” not identified by public search or project context; do not silently rename it to 最强祖师.
+
+| Reference | Observed/relevant design | Independent adaptation |
+|---|---|---|
+| [最强祖师 official listing](https://apps.apple.com/cn/app/%E6%9C%80%E5%BC%BA%E7%A5%96%E5%B8%88/id6468993345), [actual alchemy screenshots](https://shouyou.3dmgame.com/gl/526630.html) | Furnace, assigned disciple, order queue, recipe + material icons and amounts | Core UX: worker, current batch and recipe separated, no generic dashboard |
+| [山门与幻境](https://store.steampowered.com/app/1963040/The_Lost_Village/), [developer building screenshot](https://steamcommunity.com/games/1963040/announcements/detail/4151826831546878939?l=schinese) | Contextual building panel over world | Map-first, defer final HUD until new world master |
+| [了不起的修仙模拟器](https://store.steampowered.com/app/955900/Amazing_Cultivation_Simulator/) | Sect simulation and rich cultivation data | Progressive detail; no wall of numbers |
+| [觅长生 alchemy screenshot](https://steamdb.info/app/1189490/screenshots/) | Central furnace, ingredients surrounding focal subject | Use own large art, semantic material slots |
+| [一念逍遥 alchemy screenshot](https://www.taptap.cn/moment/311797041674061874) | Ink painting, restrained controls, distinct ingredient icons | Ivory/ink variation, avoid mobile vertical layout |
+| [鬼谷八荒 alchemy](https://www.gamersky.com/handbook/202103/1369386.shtml) | Recipe and alchemy identity | Learn icon semantics, not minigame mechanics |
+| [鸣潮 synthesis screenshot](https://www.sportskeeda.com/esports/wuthering-waves-synthesizer-guide-how-synthesize-materials-potions-items) | Strong selected item and concise materials | Restrained modern hierarchy; no sci-fi visual language |
+| [逆水寒 medicine UI](https://www.9game.cn/nishuihan1/8669848.html) | Recipe list, ingredients, profession information | Contextual recipe chooser, not a new command |
+
+Read the existing private ZQZS-Source-Knowledge README, SYSTEM_INDEX, SOURCE_TO_GODOT_MAP and SOURCE_EVIDENCE_POLICY. Client metadata/preview is not server authority. Existing P3 structural reference stays; no third-party graphics copied into runtime.
+
+Three native review candidates in the existing ART05 controller, with the same real state/registry and callbacks. **A Imperial** = exact current IR04 baseline dark jade, recipe left/activity right. **B Celestial Ink** = existing painted parchment product header above two columns, serif title, ink text, same real recipe button. **C Modern Xianxia** = quieter borderless jade hero, larger actual pill art and title, expanded recipe rail, subdued live job header. Provisional preference C using sect-first UX; not visual acceptance. Explicit debug-only environment TMB_ALCHEMY_UI_DIRECTION=imperial|ink|modern; unset/invalid/release retains existing IR04; no player setting, new scene, pipeline or Save field. No new art creation or master replacement. Existing current visual_sync remains blocked; isolated candidate source only. Exact native Starter/MAX capture and recipe click comparison required before selecting a master. No invented scores, no new CI while archive authorization blocker persists. Do not use legacy map to accept HUD.
