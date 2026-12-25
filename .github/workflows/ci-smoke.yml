@@ -2175,7 +2175,7 @@ jobs:
 
   golden_sect_runtime:
     name: Golden Production Sect / durable Git source and native visual capture
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[golden-sect-runtime]') }}
+    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[golden-sect-runtime]') || contains(github.event.head_commit.message, '[living-world-v2]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -2191,6 +2191,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 tools/art/original_world_factory/restore_imperial_repo_runtime.py
       - name: Prepare exact FL02 review overlay only from existing pinned public renders
+        if: ${{ contains(github.event.head_commit.message, '[golden-sect-runtime]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -2205,11 +2206,12 @@ jobs:
       - name: Install pinned Godot and import exact source
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 ffmpeg
           bash tools/qa/install_godot_linux.sh
           bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
       - name: Actual native map and hall candidate comparison
+        if: ${{ contains(github.event.head_commit.message, '[golden-sect-runtime]') }}
         run: |
           set -euo pipefail
           OUT="$RUNNER_TEMP/golden-sect-visual"
@@ -2219,11 +2221,41 @@ jobs:
           XDG_DATA_HOME="$DATA" TMB_GOLDEN_SECT_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 300s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT"
           test -s "$OUT/golden_sect_receipt.json"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && contains(github.event.head_commit.message, '[golden-sect-runtime]') }}
         with:
           name: golden-sect-native-visual-${{ github.sha }}
           path: |
             ${{ runner.temp }}/golden-sect-visual/*.png
             ${{ runner.temp }}/golden-sect-visual/golden_sect_receipt.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Actual OneGame living weather runtime movie and preset captures
+        if: ${{ contains(github.event.head_commit.message, '[living-world-v2]') }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/living-world-visual"
+          mkdir -p "$OUT"
+          DATA="$(mktemp -d "$RUNNER_TEMP/living-world-data.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
+          set +e
+          XDG_DATA_HOME="$DATA" TMB_LIVING_WORLD_CAPTURE=1 LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/living-world.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if test -s "$RUNNER_TEMP/living-world.avi"; then
+            ffmpeg -y -loglevel error -i "$RUNNER_TEMP/living-world.avi" -an -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart "$OUT/LIVING_WORLD_V2_OneGame.mp4"
+            ffprobe -v error -show_entries stream=width,height,nb_frames,r_frame_rate,duration -of json "$OUT/LIVING_WORLD_V2_OneGame.mp4" > "$OUT/movie_metadata.json"
+          fi
+          test "$status" -eq 0
+          test -s "$OUT/living_world_receipt.json"
+          test "$(find "$OUT" -maxdepth 1 -name '*.png' | wc -l)" -eq 9
+          test -s "$OUT/LIVING_WORLD_V2_OneGame.mp4"
+          (cd "$OUT" && sha256sum *.png *.mp4 *.json > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && contains(github.event.head_commit.message, '[living-world-v2]') }}
+        with:
+          name: living-world-native-visual-${{ github.sha }}
+          path: ${{ runner.temp }}/living-world-visual/
           if-no-files-found: warn
           retention-days: 14
