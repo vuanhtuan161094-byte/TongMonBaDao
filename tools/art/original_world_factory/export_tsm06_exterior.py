@@ -182,16 +182,23 @@ def meadow(x,y):
     return result
 # Continuous, art-directed grass/dry meadow/bare-earth masks at three
 # spatial scales. No periodic macro waves or duplicated original road grid.
+# Sample a reflected strip of the genuine source meadow rather than
+# extending the last texel into directional smears. Broader colour matching
+# uses a low-pass copy; detailed exterior grass remains stochastic.
+edge_low=np.asarray(Image.fromarray(source).filter(ImageFilter.GaussianBlur(11)),dtype=np.float32)
 N=4096
 xx=np.linspace(-E,E,N,dtype=np.float32)[None,:]
 atlas=np.empty((N,N,3),np.uint8)
 for start in range(0,N,64):
     stop=min(start+64,N);yy=np.linspace(E,-E,N,dtype=np.float32)[start:stop,None]
     d=np.maximum(np.maximum(np.abs(xx)-180,np.abs(yy)-170),0)
-    t=fade(d/12)
-    ox=np.int32(np.clip((xx+180)/360,0,1)*(sw-1))
-    oy=np.int32(np.clip((170-yy)/340,0,1)*(sh-1))
+    t=fade(d/29)
+    ox=np.int32(mirror((xx+180)/360)*(sw-1))
+    oy=np.int32(mirror((170-yy)/340)*(sh-1))
     orig=source[oy,ox].astype(np.float32)
+    edge=edge_low[oy,ox]
+    softness=fade(d/4.0)[...,None]
+    orig=orig*(1-softness)+edge*softness
     grass=meadow(xx,yy)
     large=field_noise(xx,yy,235,9721)
     medium=field_noise(xx,yy,82,17319)
@@ -210,16 +217,21 @@ for start in range(0,N,64):
     # Gate paving continues into a worn, curved soil lane with soft shoulders.
     v=np.maximum(0,-yy-186)
     cx=26*np.sin(v*.009)+8*np.sin(v*.019)
-    width=6.6-2.4*fade(v/460)+small*.8
-    path=fade((width+3.5-np.abs(xx-cx))/3.5)*fade((-yy-188)/16)
+    width=7.6-3.4*fade(v/460)+small*.8
+    path=fade((width+3.5-np.abs(xx-cx))/3.5)*fade((-yy-174)/18)
     path*=fade((890+yy)/130)
     track=fade((width*.72+1-np.abs(xx-cx))/1.8)*path
     soil=grass*.38+np.array([154,135,104],np.float32)*.62
     grass=grass*(1-path[...,None]*.72)+soil*path[...,None]*.72
     grass*=1-track[...,None]*.075
-    atlas[start:stop]=np.uint8(np.clip(orig*(1-t[...,None])+grass*t[...,None],0,255))
+    joined=orig*(1-t[...,None])+grass*t[...,None]
+    # Dirt underlay must be present beneath the fading paving even within
+    # the transition strip. Never paint over the original gameplay art.
+    join=path*fade(d/3)*.74
+    joined=joined*(1-join[...,None])+soil*join[...,None]
+    atlas[start:stop]=np.uint8(np.clip(joined,0,255))
 tex=out/'TSM06_meadow_source_derivative.png';Image.fromarray(atlas).save(tex)
-del atlas,source,bank
+del atlas,source,bank,edge_low
 # Keep master untouched: hide the original scene, then render only exterior
 # derivatives with its original lights. Terrain underlap is just a backing plane.
 for o in list(sc.objects):
@@ -253,7 +265,26 @@ for i,y in enumerate(range(-168,-206,-2)):
     t=smooth((-y-170)/35);cx=road_center(y);width=8-3*t
     vr.extend([(cx-width,y,z(cx-width,y)+.37),(cx+width,y,z(cx+width,y)+.37)])
     if i:fr.append((i*2-2,i*2-1,i*2+1,i*2))
-mesh('TSM06 gate approach continuation',vr,fr,road.material_slots[0].material,lambda x,y:(x/12,y/12))
+# Fade the final paving into the already authored dirt underlay.
+# Copy the material: the original FL02 material and the master remain intact.
+paving_mat=road.material_slots[0].material.copy()
+paving_mat.name='TSM06 independent weathered gate paving'
+paving=mesh('TSM06 gate approach continuation',vr,fr,paving_mat,lambda x,y:(x/12,y/12))
+fade_attr=paving.data.attributes.new(name='TSM06_PAVING_BLEND',type='FLOAT',domain='POINT')
+for vertex in paving.data.vertices:
+    fade_attr.data[vertex.index].value=1.0-smooth((-vertex.co.y-177.0)/25.0)
+nt=paving_mat.node_tree
+output=next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output)
+surface=output.inputs['Surface']
+assert surface.is_linked
+original=surface.links[0].from_socket
+attr=nt.nodes.new('ShaderNodeAttribute');attr.attribute_name='TSM06_PAVING_BLEND'
+transparent=nt.nodes.new('ShaderNodeBsdfTransparent')
+blend=nt.nodes.new('ShaderNodeMixShader')
+nt.links.new(attr.outputs['Fac'],blend.inputs[0])
+nt.links.new(transparent.outputs[0],blend.inputs[1])
+nt.links.new(original,blend.inputs[2])
+nt.links.new(blend.outputs[0],surface)
 # Select actual source tree collections; preserve original proportions, vary
 # yaw/scale and use clustered Poisson-like placement outside the core.
 protos={}
@@ -326,7 +357,7 @@ doc={'schema':'tmb.tsm06.exterior.v1','source_sha256':PIN,'native_manifest_sha25
      'status':'VISUAL_EXTERIOR_ONLY_NO_GAMEPLAY_EXPANSION','file':p.name,'sha256':sha(p),'rect':rect,
      'size':[4096,2304],'core_extent':[360,340],'source_texture':node.image.name,'source_texture_derivative_sha256':sha(tex),
      'source_tree_collections':sorted(set(protos)|set(understory)),'trees':placed,'gate_approach':True,
-     'art_revision':'PREMIUM_STOCHASTIC_R2','source_patch_origins':patch_origins,'source_patch_size':patchsize,'frustum_required_extent':required,
+     'art_revision':'PREMIUM_STOCHASTIC_R2_1','parent_exterior_artifact':17826226575,'seam_transition_units':29,'paving_fade_units':25,'source_patch_origins':patch_origins,'source_patch_size':patchsize,'frustum_required_extent':required,
      'projection_max_error_px':projection_error,'coverage':coverage,'camera_clip_end':cam.data.clip_end,'full_map_rerender':False,'locked_compounds_rendered':0,'terrain_bounds':[-E,E,-E,E],
      'references':{'jx3d':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','blender_skills':'04fbfe6f4e93a9c9df623144e4ba64e43645a58b','terrain3d':'ea9067bfcecf8f91d2db0cf96697b4ff7010f5a7'}}
 (out/'tsm06_exterior.json').write_text(json.dumps(doc,indent=2,ensure_ascii=False)+'\n')
