@@ -24,6 +24,7 @@ var roads: Array = []
 var water: Array = []
 # Read-only measured canopy envelopes, not placement authority.
 var imperial_fx_blossoms: Array[Dictionary] = []
+var imperial_fx_lanterns: Array[Dictionary] = []
 var bridges: Array = []
 var approaches: Array = []
 var residence_extent := Vector2.ZERO
@@ -180,6 +181,7 @@ func load_source(root: String = ROOT) -> bool:
     native_visual_ready = false
     native_sites.clear()
     imperial_fx_blossoms.clear()
+    imperial_fx_lanterns.clear()
     residence_chart_ready = false
     residence_extension_ready = false
     residence_extension_meshes.clear()
@@ -290,6 +292,7 @@ func load_source(root: String = ROOT) -> bool:
     roads = next_roads
     water = next_water
     _collect_imperial_fx_blossoms(scenery)
+    _collect_imperial_fx_lanterns(scenery)
     bridges = next_bridges
     approaches = next_approaches
     residence_extent = extent
@@ -321,6 +324,25 @@ func _collect_imperial_fx_blossoms(scenery_rows: Array) -> void:
         var canopy_center: Vector2 = project_native(xy,z+canopy_height*0.65)
         var canopy_extent: Vector2 = Vector2(radius*65.0,maxf(36.0,canopy_height*28.0))
         imperial_fx_blossoms.append({"id":str(row.get("id","")),"rect":Rect2(canopy_center-canopy_extent*0.5,canopy_extent)})
+
+# Original source generator places the lantern glass at local z=1.27;
+# source bounds supply scale. Visual-only anchors, not placement authority.
+func _collect_imperial_fx_lanterns(scenery_rows: Array) -> void:
+    imperial_fx_lanterns.clear()
+    for row: Dictionary in scenery_rows:
+        if not str(row.get("template","")).begins_with("IMPERIAL_TEMPLATE_lantern_"):
+            continue
+        var matrix: Array = row.get("matrix_world",[])
+        var source: Dictionary = row.get("source",{})
+        if matrix.size()!=4 or float(source.get("height",0.0))<=0.0:
+            continue
+        if not matrix[0] is Array or not matrix[1] is Array or not matrix[2] is Array or matrix[0].size()!=4 or matrix[1].size()!=4 or matrix[2].size()!=4:
+            continue
+        var xy := Vector2(float(matrix[0][3]),-float(matrix[1][3]))
+        var z := float(matrix[2][3])+float(source["height"])*0.65
+        if not xy.is_finite() or not is_finite(z):
+            continue
+        imperial_fx_lanterns.append({"id":str(row.get("id","")),"center":project_native(xy,z)})
 
 func project_native(xy: Vector2, z: float) -> Vector2:
     return plane*xy + height_axis*z
