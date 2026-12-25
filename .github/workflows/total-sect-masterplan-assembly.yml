@@ -502,6 +502,17 @@ jobs:
           run-id: 51703236884
           github-token: ${{ github.token }}
           path: godot/art/map01/tsm05_native
+      - name: Restore pinned measured TSM05 physical source
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-spatial-source-425cd128f5a7fd16a670d1f8bc4f7521e741b767
+          run-id: 51708777241
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm05-spatial-input
+      - name: Build actual measured fixture index; do not rerender Blender
+        run: |
+          set -euo pipefail
+          python3 tools/art/original_world_factory/stage_tsm05_measured_bindings.py --native godot/art/map01/tsm05_native --geometry "$RUNNER_TEMP/tsm05-spatial-input/spatial_binding_source.json"
       - name: Install pinned native Godot and import source
         run: |
           set -euo pipefail
