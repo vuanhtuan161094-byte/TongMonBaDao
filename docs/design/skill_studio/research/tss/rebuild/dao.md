@@ -320,3 +320,58 @@ SK06 integrated review remains after all individual models. No blanket same-tota
 
 
 **DT06 verified evidence — 2026-12-25:** [CI51710870988](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51710870988) SUCCESS 53/53 targeted checks, zero JavaScript page errors,15 focused model scenarios and7 actual UI captures. Exact tested blob0b43924242d7323d6922f6894847f259d91bb943 SHA256 c5a8d1092bb28885f8e55c6bc39308848f5aef674c508c75f64f0ea1d0508e68; artifact17819496391 ZIP SHA256 90cc3fc038fa27ae072b3206abaaec10b702ad59ee0666330f6658d1a88ca6f1 verified, CRC pass,7 actual Canvas PNGs/full UI/video1440x900 10.08s MP4 transcode. F01 Tiên and Thần screenshots inspected: actual wave/chấn and damage readable but vector concept only, no Beauty First. E near600/farther502.08, pack840.4218, divine near810, broken100 and discard35. F01 contribution374.6666/526.3756/695.3 HP over8s, combined E+F01876.7466/1003.3516/1113.7. Far Tiên wave50.7636 only; divine pack2256.2833 total; immune and wall zero, six owners independent. DT05 comparator available; 24 prior direct sampled legacy snapshots unchanged, final Tiên fix isolated to perTarget. Current dossier commit588a99e5b32e965a420ab8c6c3eb0ba21e6aba12 includes 27 remaining identities audited individually as candidate directions, not produced. E/F01 new provisional shapes and coefficients were coordinator design choices subject to owner acceptance. SK03–05 corrected candidate + targeted evidence; school SK06/SK07 open, 27 skills not implemented; full Utility AI/native/learning/balance/art OPEN. Next F03 after review; no automatic reopening or main merge.
+
+
+## DT07 — F03 Hoành Bộ · CREATIVE PRODUCTION · 2026-12-25
+Owner A; exact baseline PR72 de84dc51b88218b1c8cafb20743135253fe7e9a2, DT06 tested HTML blob0b43924242d7323d6922f6894847f259d91bb943. Original F03 sparse ID, Thủy candidate, R3/R13/R23 legacy comparator only. **SK02–05 individual candidate implemented / focused direct JS verified / SK06 whole-school review and SK07 owner acceptance OPEN.** Corrected process: multiple mechanics, distinct phases and range falloff allowed; avoid forced manual movement/collection, not creativity. Existing E/F01 unchanged in no-F03 mode (24 exact snapshot comparisons from baseline, eight seconds at age0/1/2, f01 on/off, boss/pack/moving/warning; final added lineBlocked fixture isolated).
+### 01 — Identity
+F03 Hoành Bộ, active Thủy candidate, mobile blade offense and actual directional avoidance. Nhân Hoành Bộ Trảm; Tiên Du Long Hoán Bộ; Thần Hoành Không Đao Ảnh. Distinct from F01 heavy front strike and momentum, F05 dedicated guard, F06 cancellation, F07 circular coverage, F21 persistent field, P12 inherited footwork. No obligatory displacement to produce damage; no separate resource.
+### 02 — Learning
+Native source/teacher, skill ID lineage, costs/time and XP, rarity, authorized E+4F loading remain OPEN. Research selector only, no automatic passive grants. Prior realm100 inherited at next local1; actual Tiên50 and Thần50 shape gates inherited from DT06. R3/R13/R23 old cooldowns not approved.
+### 03 — Numerical fixture (not balance)
+CD6s; use existing .05 simulation step. Standing action first impact .15 after commit, recovery .45 Nhân/.65 Tiên-Thần. Moving adds actual path duration before contact. Up to8 .18-maximum steps, candidate distances .54/.90/1.26 for approach; .72/.90/1.08/1.26 for lateral avoidance. Nhân/Tiên initial base140 per target, Thần170; hull range2.4, cone80deg; Tiên second65, range2.6, cone120deg at +.20; Thần echo100 at original position, range2.9, cone70deg at +.20. Falloff starts hull gap .9, ends70% at each phase's maximum range. No global target count cap and no fixed shared damage pool. All values/cooldown/rate/element still OPEN. Candidate line warning at .05, actual fixed strip halfwidth .35, length max(4, distance+1), due .45,30 HP damage to living bodies intersecting strip (includes hull). Explicit test environment, not actual native enemy or boss behavior.
+### 04 — Lifecycle and activation
+Scheduler checks known line danger while owner ready, prioritizes F03 over F01 if legal route. If no danger and target already in E range, stand; if beyond, consider legal forward/oblique short path that ends within ordinary range; if no path but within F03 reach, stand and slash; else existing ordinary approach. Predicted endpoint must be outside warned strip and arrive before due, retain target access. Path sampled at bounded <=.18 intervals, verify map bounds, solid/body occupancy and LOS at planning and each actual step. No teleport, no immunity flag, no dodge by animation, no forced movement to proc. If blocked mid-route stop, resolve at actual location. Commit owner root/target/origin/angle; physical sweep at actual position with legal aim at pre-impact, Tiên second independently chooses closest legal living target before new phase; Thần echo stays at initial origin/angle, no target redirection after echo lock. If no legal target in original echo range no echo hit. Owner dead cancels unpaid phases. Per-phase per-target authored grants settle actual guard then HP, overkill/immune discarded; one Thế/root maximum. No new action from echo, no separate clone HP or AI.
+### 05 — Chance and rare events
+Deterministic concept; no random dodge or rare object. Future rare Hoành Ảnh form can be explored if distinct and useful, no blanket ban or forced addition. Native crit/evade stats, RNG policy OPEN.
+### 06 — 15 mastery milestones
+|Realm|L1|L25|L50|L75|L100|
+|---|---|---|---|---|---|
+|Nhân|Hoành Bộ Trảm|Tinh luyện OPEN|Giữ quyền trụ/chuyển bộ|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Tiên|Kế thừa Nhân100|Tinh luyện OPEN|Du Long Hoán Bộ / Hồi Trảm|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Thần|Kế thừa Tiên100|Tinh luyện OPEN|Hoành Không Đao Ảnh|Tinh luyện OPEN|Viên mãn curve OPEN|
+No invented numeric mastery curve or practice XP. Shape gate actual; exact 15 slots documented, not 15 distinct mechanics.
+### 07 — Specialization
+Standing, sidestep, approach are automatic situational choices, not separate equipped options. No manual rotation, optional future specialization OPEN. Research no-move toggle in model for counterfactual only.
+### 08 — Interactions
+E/F01 preserve original source. F03 does not spend/refresh F01 Nối Đà (next E can consume, naturally expires). F03 grants at most one Thế/root on real HP/guard contact; no separate echo resource. P12 would read actual F03 path receipt, not yet granted/implemented; F05 distinct defense authority, F06 cannot be assumed to cancel path, no F/P effects beyond E/F01/F03. Native typed defense, crit/LS, equipment, elemental coefficients OPEN.
+### 09 — AI / combat
+Stationary boss: 0 movement, two F03 roots in8s all realms; standing independent attack useful. Actual lateral threat: .72 displacement four .18 steps, avoids30 HP incoming; no-move and side-blocked receive30; actual geometry, no invulnerability. Thần two origins after step, both contacts if legal. At center distance3.8 F03 approaches1.26, old echo range insufficient so only direct phase pays; no phantom. Pack per-target AoE. Wall prevents illegal cast, existing navigation not solved. Six agents coexist E+F01+F03 with independent clocks and resources; not full E+4F/P Utility AI.
+### 10 — Presentation
+Same [TEC01](../../Dao_Tu_Total_Creative_Design_DT03.html), pinned existing renderer/camera/atlas, new F03 checkbox, line and blocked side scenes, actual strip, legal step trail, water-green slash/follow/echo, physical slash pose and separate echo anchored origin. No production asset, animation, shader/VFX or new Studio. Visual readability remains concept; no Beauty First approval. 
+### 11 — Research and evidence
+Verified this turn: IWUF Taolu https://www.iwuf.org/en/sport-wushu/competitive-wushu/taolu/ (stance, balance, whole-body coordination), JX3 official https://jx3.xoyo.com/show-3850-124-1.html (Ba Dao movement, fan attack, retained aura), JX3 historical https://jx3.17173.com/content/2016-11-16/20161116114905759.shtml (San Liu Xia movement/virtual shadow and Feng Yuan Zhen Sha original-position wall); fictional Lingbo Weibu in Jin Yong Tian Long Ba Bu ch5 https://www.gulongbbs.com/jinyong/tlbb/16303_3.html (oblique footwork, adaptive direction, avoid harm; do not copy complex sequence or fictional invulnerability). Original synthesis, not exact original game effect; fiction not real capability. 
+Direct JS: neutral8s F03 paid241.92/356.32/473.36, E+F03 total744/774.72/891.76, zero steps; Nhân line2s 100 self HP vs same F03 stationary70; Thần line100 with actual origin vs contact difference; blocked70; approach1.26 and no echo; shield180 absorbed then56.68 HP within .8s; immune no damage/Thế; wall no illegal cast; Thần pack total1383.4303 F03 739.7188; six mixed8s F01 12 and F03 12 casts, 12 Nối Đà used, total9020.28. Accounting conserved, no coefficient lock. Implementation224f1d3e18bd8d601683599fcfaa970fc4c65867 and8b3d10ae8777e49d77ce5d272d1a3bdb4f644ec8, exact candidate blob633997be134c776ff3867ed9a5bca8e8b8b1d43d. Focused actual Chromium workflow commit e1e1f203b9a6c099f503f819539414f9745afff1 pending at note; no duplicated historical QA.
+### 12 — Decision
+Candidate creative design, user acceptance OPEN. Preserve E/F01 and frozen earlier schools. Next F05 Thiết Tích after review. No engine, VFX production, coefficient lock, native mapping, main merge. 
+### 18 checklist
+|#|Item|Disposition|
+|---|---|---|
+|01|Identity|F03 original sparse ID; distinct mobility/attack|
+|02|Research|Four grounded sources above; prior DT02 references retained|
+|03|Critique|Reject mandatory side movement / PvP-only escape|
+|04|Creation|Three actual forms, stationary and conditional path|
+|05|Combat value|Real HP, actual avoided line with damage comparator|
+|06|Learning|OPEN source and native|
+|07|Evolution|15 milestones; actual shape gates, numeric curve OPEN|
+|08|Specialization|Auto contextual, optional future OPEN|
+|09|Rare/chance|Deterministic current, future meaningful options OPEN|
+|10|Range/timing|Actual bounded path, separate hit geometry, tuning OPEN|
+|11|Interactions|Real roots/phase grants, one Thế, F01 Nối Đà unchanged|
+|12|AI/PvE|Stationary/approach/line/blocked/pack/6; full AI OPEN|
+|13|Beauty/readability|Existing concept, no production approval|
+|14|Motion|TEC01 actual, targeted browser pending|
+|15|Counterproof|JS exact old snapshots and actual line/blocked/immune/wall|
+|16|Keep/reject|Keep footwork, reject forced motion/invulnerability/clone|
+|17|Open|General hostile AI, pathfinding, native, art, coefficient/mastery|
+|18|Owner|SK07 OPEN; SK06 school review later|
