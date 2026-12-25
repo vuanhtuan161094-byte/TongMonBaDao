@@ -10,7 +10,7 @@ from bpy_extras.object_utils import world_to_camera_view
 src,native,out,deps=map(Path,sys.argv[sys.argv.index('--')+1:])
 sys.path.insert(0,str(deps))
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 out.mkdir(parents=True,exist_ok=True)
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -42,7 +42,23 @@ sc.render.resolution_x=4096;sc.render.resolution_y=2304
 # Orthographic projection does not depend on camera distance. The original
 # 850-unit camera can clip a large plain on both ends. Fit the full derivative
 # terrain volume BEFORE art work; do not relax the final alpha coverage gate.
-E=1000
+# Invert the measured orthographic projection at both terrain elevation
+# limits. All four image corners must land inside the derivative mesh.
+vl.update()
+o=np.asarray(pixel((0,0,0)),dtype=np.float64)
+basis=np.column_stack(((np.asarray(pixel((100,0,0)))-o)/100,
+                       (np.asarray(pixel((0,100,0)))-o)/100))
+inverse=np.linalg.inv(basis)
+footprint=[]
+for h in (-5.0,8.0):
+    origin_h=np.asarray(pixel((0,0,h)))
+    for px in (0.0,float(sc.render.resolution_x)):
+        for py in (0.0,float(sc.render.resolution_y)):
+            footprint.append((inverse@(np.array([px,py])-origin_h)).tolist())
+required=max(abs(v) for q in footprint for v in q)
+E=int(math.ceil((required+80)/20)*20)
+assert E>=required+60
+print('TSM06_FRUSTUM_GROUND',json.dumps({'corners_xy':footprint,'required_extent':required,'chosen_extent':E}),flush=True)
 corners=[Vector((x,y,z)) for x in (-E,E) for y in (-E,E) for z in (-5,100)]
 vl.update()
 def depths():
@@ -76,17 +92,36 @@ groundmat=core.material_slots[0].material
 node=next(n for n in groundmat.node_tree.nodes if n.type=='TEX_IMAGE' and n.image and n.image.packed_file and ('BC' in n.image.name or 'BC' in n.image.filepath))
 source=np.array(Image.open(io.BytesIO(bytes(node.image.packed_file.data))).convert('RGB'))
 sh,sw=source.shape[:2]
-# Select a genuinely grassy source patch, away from the painted internal roads.
-# Mirror-repeat this patch; blend to the original atlas over the first 20 units.
+# A bank of genuine source meadow crops. Rank for vegetated colour,
+# avoid baked road patches, and retain independent crop origins. The
+# stochastic rotation/shift approach is informed by Terrain3D; this is a
+# separate offline NumPy implementation, not its shader copied into Blender.
 patchsize=round(sw*24/360)
 candidates=[]
-for x in range(0,sw-patchsize+1,patchsize):
-    for y in range(0,sh-patchsize+1,patchsize):
-        if not (x<patchsize or x>sw-2*patchsize or y<patchsize or y>sh-2*patchsize):continue
+for x in range(0,sw-patchsize+1,max(1,patchsize//2)):
+    for y in range(0,sh-patchsize+1,max(1,patchsize//2)):
         q=source[y:y+patchsize,x:x+patchsize].astype(np.float32)
-        candidates.append((float((q[:,:,1]-q[:,:,0]).mean()),x,y))
-_,sx,sy=max(candidates)
-patch=source[sy:sy+patchsize,sx:sx+patchsize]
+        green=q[:,:,1]-q[:,:,0]
+        score=float(green.mean()-.22*green.std()-.04*q.mean())
+        candidates.append((score,x,y))
+selected=[]
+for score,x,y in sorted(candidates,reverse=True):
+    if all(math.hypot(x-a,y-b)>patchsize*1.4 for _,a,b in selected):
+        selected.append((score,x,y))
+    if len(selected)==10:break
+assert len(selected)>=6
+crops=[Image.fromarray(source[y:y+patchsize,x:x+patchsize]).resize((128,128),Image.Resampling.LANCZOS) for _,x,y in selected]
+base_color=np.mean([np.asarray(c,dtype=np.float32).mean(axis=(0,1)) for c in crops],axis=0)
+# Remove baked broad shading from each crop so it cannot become a repeated
+# diagonal stripe. Retain real source detail at moderate contrast.
+bank=[]
+for c in crops:
+    q=np.asarray(c,dtype=np.float32)
+    low=np.asarray(c.filter(ImageFilter.GaussianBlur(12)),dtype=np.float32)
+    bank.append(np.clip(base_color+(q-low)*.82,0,255))
+bank=np.stack(bank).astype(np.float32)
+patch_origins=[[x,y] for _,x,y in selected]
+print('TSM06_SOURCE_PATCH_BANK',json.dumps({'origins':patch_origins,'patch_size':patchsize,'base_color':base_color.tolist()}),flush=True)
 # Actual boundary heights from the previously exported native field, not a
 # new heightfield for gameplay. Only exterior elevations gently settle to plains.
 field=m['heightfield'];elev=np.fromfile(native/field['file'],dtype='<f4').reshape(341,361)
@@ -101,33 +136,90 @@ def road_center(y):
     d=max(0,-y-186)
     return 26*math.sin(d*.009)+8*math.sin(d*.019)
 def mirror(v):return 1-np.abs(np.mod(v,2)-1)
-# Continuous source texture: no cloned building imagery or artificially
-# generated terrain color. Broad variation is a restrained material modulation.
+def fade(v):
+    t=np.clip(v,0,1)
+    return t*t*(3-2*t)
+def hash2(x,y,salt):
+    # Stable uint32 lattice hash (no periodic sine pattern or global RNG).
+    a=np.asarray(x,dtype=np.int64).astype(np.uint32)
+    b=np.asarray(y,dtype=np.int64).astype(np.uint32)
+    h=(a*np.uint32(374761393))^(b*np.uint32(668265263))^np.uint32(salt)
+    h=(h^(h>>np.uint32(13)))*np.uint32(1274126177)
+    h=h^(h>>np.uint32(16))
+    return (h&np.uint32(16777215)).astype(np.float32)/16777216.0
+def field_noise(x,y,scale,salt):
+    gx=x/scale;gy=y/scale
+    ix=np.floor(gx).astype(np.int64);iy=np.floor(gy).astype(np.int64)
+    u=fade(gx-ix);v=fade(gy-iy)
+    a=hash2(ix,iy,salt)*(1-u)+hash2(ix+1,iy,salt)*u
+    b=hash2(ix,iy+1,salt)*(1-u)+hash2(ix+1,iy+1,salt)*u
+    return (a*(1-v)+b*v).astype(np.float32)
+def meadow(x,y):
+    # Four independently transformed source samples blend continuously.
+    # Random orientation, scale, offset and crop index break UV repetition.
+    step=38.0;gx=x/step;gy=y/step
+    ix=np.floor(gx).astype(np.int64);iy=np.floor(gy).astype(np.int64)
+    u=fade(gx-ix).astype(np.float32);v=fade(gy-iy).astype(np.float32)
+    shape=np.broadcast_shapes(x.shape,y.shape)
+    result=np.zeros((*shape,3),dtype=np.float32)
+    for dx,dy in ((0,0),(1,0),(0,1),(1,1)):
+        cx=ix+dx;cy=iy+dy
+        angle=hash2(cx,cy,173)*math.tau
+        cs=np.cos(angle);sn=np.sin(angle)
+        scale=19.0+18.0*hash2(cx,cy,619)
+        lx=x-cx*step;ly=y-cy*step
+        pu=mirror((lx*cs-ly*sn)/scale+hash2(cx,cy,1921)*2)
+        pv=mirror((lx*sn+ly*cs)/scale+hash2(cx,cy,2521)*2)
+        # Bilinear lookup in real patch bank, without hard tile boundaries.
+        a=pu*127;b=pv*127
+        ax=np.floor(a).astype(np.int32);by=np.floor(b).astype(np.int32)
+        fx=(a-ax)[...,None];fy=(b-by)[...,None]
+        k=np.minimum(len(bank)-1,(hash2(cx,cy,4103)*len(bank)).astype(np.int32))
+        bx=np.minimum(ax+1,127);ey=np.minimum(by+1,127)
+        rgb=(bank[k,by,ax]*(1-fx)+bank[k,by,bx]*fx)*(1-fy)+(bank[k,ey,ax]*(1-fx)+bank[k,ey,bx]*fx)*fy
+        w=(u if dx else 1-u)*(v if dy else 1-v)
+        result+=rgb.astype(np.float32)*w[...,None]
+    return result
+# Continuous, art-directed grass/dry meadow/bare-earth masks at three
+# spatial scales. No periodic macro waves or duplicated original road grid.
 N=4096
 xx=np.linspace(-E,E,N,dtype=np.float32)[None,:]
 atlas=np.empty((N,N,3),np.uint8)
-for start in range(0,N,128):
-    stop=min(start+128,N);yy=np.linspace(E,-E,N,dtype=np.float32)[start:stop,None]
+for start in range(0,N,64):
+    stop=min(start+64,N);yy=np.linspace(E,-E,N,dtype=np.float32)[start:stop,None]
     d=np.maximum(np.maximum(np.abs(xx)-180,np.abs(yy)-170),0)
-    t=np.clip(d/22,0,1);t=t*t*(3-2*t)
-    ox=np.minimum(sw-1,np.int32(mirror((xx+180)/360)*(sw-1)))
-    oy=np.minimum(sh-1,np.int32(mirror((170-yy)/340)*(sh-1)))
+    t=fade(d/12)
+    ox=np.int32(np.clip((xx+180)/360,0,1)*(sw-1))
+    oy=np.int32(np.clip((170-yy)/340,0,1)*(sh-1))
     orig=source[oy,ox].astype(np.float32)
-    px=np.int32(mirror((xx+55)/24)*(patchsize-1))
-    py=np.int32(mirror((yy-31)/24)*(patchsize-1))
-    grass=patch[py,px].astype(np.float32)
-    macro=.92+.08*np.sin(xx*.019+yy*.011)+.055*np.cos(yy*.031-xx*.017)
-    grass*=macro[...,None]
-    # A continuation of the entrance lane gradually becomes a dirt path.
-    v=np.maximum(0,-yy-186);cx=26*np.sin(v*.009)+8*np.sin(v*.019)
-    width=5.2-1.3*np.clip(v/350,0,1)
-    dirt=np.clip((width+2-np.abs(xx-cx))/2.4,0,1)*np.clip((-yy-184)/16,0,1)
-    dirt*=np.clip((720+yy)/90,0,1)
-    soil=grass*.68+np.array([146,127,91],np.float32)*.32
-    grass=grass*(1-dirt[...,None]*.80)+soil*dirt[...,None]*.80
+    grass=meadow(xx,yy)
+    large=field_noise(xx,yy,235,9721)
+    medium=field_noise(xx,yy,82,17319)
+    small=field_noise(xx,yy,24,25913)
+    moisture=large*.58+medium*.31+small*.11
+    dry=fade((.51-moisture)/.25)
+    lush=fade((moisture-.48)/.30)
+    worn=fade((medium*.67+small*.33-.68)/.24)*dry*.52
+    gray=grass.mean(axis=-1,keepdims=True)
+    grass=grass*(1-dry[...,None]*.24)+gray*dry[...,None]*.24
+    grass+=dry[...,None]*np.array([12,5,-8],np.float32)
+    grass+=lush[...,None]*np.array([-10,2,-5],np.float32)
+    grass*= (.91+.16*large+.08*medium)[...,None]
+    soil=grass*.44+np.array([143,125,93],np.float32)*.56
+    grass=grass*(1-worn[...,None])+soil*worn[...,None]
+    # Gate paving continues into a worn, curved soil lane with soft shoulders.
+    v=np.maximum(0,-yy-186)
+    cx=26*np.sin(v*.009)+8*np.sin(v*.019)
+    width=6.6-2.4*fade(v/460)+small*.8
+    path=fade((width+3.5-np.abs(xx-cx))/3.5)*fade((-yy-188)/16)
+    path*=fade((890+yy)/130)
+    track=fade((width*.72+1-np.abs(xx-cx))/1.8)*path
+    soil=grass*.38+np.array([154,135,104],np.float32)*.62
+    grass=grass*(1-path[...,None]*.72)+soil*path[...,None]*.72
+    grass*=1-track[...,None]*.075
     atlas[start:stop]=np.uint8(np.clip(orig*(1-t[...,None])+grass*t[...,None],0,255))
 tex=out/'TSM06_meadow_source_derivative.png';Image.fromarray(atlas).save(tex)
-del atlas,source
+del atlas,source,bank
 # Keep master untouched: hide the original scene, then render only exterior
 # derivatives with its original lights. Terrain underlap is just a backing plane.
 for o in list(sc.objects):
@@ -165,35 +257,57 @@ mesh('TSM06 gate approach continuation',vr,fr,road.material_slots[0].material,la
 # Select actual source tree collections; preserve original proportions, vary
 # yaw/scale and use clustered Poisson-like placement outside the core.
 protos={}
+understory={}
 for ob in land.objects:
     if ob.instance_type!='COLLECTION' or not ob.instance_collection:continue
-    if not any(k in ob.name.lower() for k in ('outer mature tree','border grove','cluster mature canopy','bamboo transition')):continue
-    protos.setdefault(ob.instance_collection.name,ob)
-assert len(protos)>=2, list(protos)
-pool=list(protos.values())
+    label=ob.name.lower()
+    if 'bamboo transition' in label:
+        understory.setdefault(ob.instance_collection.name,ob)
+    elif any(k in label for k in ('outer mature tree','border grove','cluster mature canopy')):
+        protos.setdefault(ob.instance_collection.name,ob)
+assert len(protos)>=2,list(protos)
+pool=list(protos.values());small_pool=list(understory.values())
 rng=random.Random(261225);points=[];placed=[]
-def plant(x,y):
+def plant(x,y,kind='canopy'):
     d=dz(x,y)
-    if d<18 or d>530 or (y<-168 and abs(x-road_center(y))<15):return False
-    if any(math.hypot(x-a,y-b)<12 for a,b in points):return False
-    p=rng.choice(pool);o=bpy.data.objects.new('TSM06 source canopy',None);col.objects.link(o)
+    # Keep actual core, and the approach corridor, entirely clear.
+    if d<13 or d>710 or (y<-168 and abs(x-road_center(y))<19):return False
+    if len(placed)>=330:return False
+    gap=10.5 if kind=='canopy' else 7.5
+    if any(math.hypot(x-a,y-b)<max(gap,r) for a,b,r in points):return False
+    p=rng.choice(small_pool if kind=='understory' and small_pool else pool)
+    o=bpy.data.objects.new('TSM06 source '+kind,None);col.objects.link(o)
     o.instance_type='COLLECTION';o.instance_collection=p.instance_collection
-    o.location=(x,y,z(x,y)+.02);o.scale=tuple(v*rng.uniform(.80,1.08) for v in [p.scale.x]*3)
-    # Uniform scale, never squash the source tree.
-    o.scale=(o.scale.x,)*3;o.rotation_euler.z=rng.uniform(0,math.tau)
-    points.append((x,y));placed.append({'collection':p.instance_collection.name,'xyz':[x,-y,z(x,y)],'scale':o.scale.x})
+    o.location=(x,y,z(x,y)+.02)
+    # Preserve true proportions; vary scale only uniformly.
+    factor=rng.uniform(.84,1.16) if kind=='canopy' else rng.uniform(.78,1.02)
+    o.scale=(p.scale.x*factor,)*3;o.rotation_euler.z=rng.uniform(0,math.tau)
+    points.append((x,y,gap))
+    placed.append({'collection':p.instance_collection.name,'xyz':[x,-y,z(x,y)],'scale':o.scale.x,'kind':kind})
     return True
-# Near irregular shelter belts and distant small groves, with wide open fields.
-centers=[(-213,-125),(-227,56),(-223,163),(222,-142),(228,24),(239,157),
-         (-129,218),(8,230),(140,226),(-142,-226),(115,-236),
-         (-340,300),(330,300),(-330,-300),(340,-320),(20,380),(-250,400),(240,420)]
-for cx,cy in centers:
-    for j in range(20):
-        a=rng.uniform(0,math.tau);rr=rng.uniform(3,42)
-        plant(cx+math.cos(a)*rr,cy+math.sin(a)*rr)
-for j in range(90):
-    plant(rng.uniform(-540,540),rng.uniform(-490,490))
-assert len(placed)>=60
+# Asymmetric shelter belts and irregular groves, varying extent/density.
+# Long axis follows natural field margins, not a rectangular plantation.
+groves=[(-226,-103,47,94,.23),(-253,104,54,112,-.42),
+        (229,78,47,121,.18),(252,-137,68,58,-.6),
+        (-118,239,105,41,.22),(116,253,76,53,-.4),
+        (-128,-248,74,48,.55),(142,-285,62,91,-.34),
+        (-403,323,109,63,.70),(352,379,139,58,-.24),
+        (-396,-386,119,67,-.42),(405,-414,88,68,.72),
+        (32,468,126,43,.15),(-587,102,89,110,.5),
+        (590,192,100,63,-.4)]
+for idx,(cx,cy,rx,ry,angle) in enumerate(groves):
+    c=math.cos(angle);ss=math.sin(angle)
+    for j in range(36 if idx<8 else 23):
+        a=rng.uniform(0,math.tau);r=math.sqrt(rng.random())
+        dx=rx*r*math.cos(a);dy=ry*r*math.sin(a)
+        x=cx+dx*c-dy*ss;y=cy+dx*ss+dy*c
+        plant(x,y,'understory' if j%7==0 and small_pool else 'canopy')
+# Solitary trees in field margins, not uniform noise across the plain.
+for j in range(60):
+    x=rng.uniform(-650,650);y=rng.uniform(-650,650)
+    if rng.random()<.37:plant(x,y)
+assert len(placed)>=100
+print('TSM06_VEGETATION',json.dumps({'count':len(placed),'collections':sorted(set(p['collection'] for p in placed))}),flush=True)
 sc.render.film_transparent=True;sc.render.use_border=False;sc.render.use_crop_to_border=False
 sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
 sc.cycles.samples=16;sc.cycles.device='CPU';sc.cycles.use_denoising=True
@@ -211,8 +325,9 @@ assert sha(src)==PIN
 doc={'schema':'tmb.tsm06.exterior.v1','source_sha256':PIN,'native_manifest_sha256':sha(native/'manifest.json'),
      'status':'VISUAL_EXTERIOR_ONLY_NO_GAMEPLAY_EXPANSION','file':p.name,'sha256':sha(p),'rect':rect,
      'size':[4096,2304],'core_extent':[360,340],'source_texture':node.image.name,'source_texture_derivative_sha256':sha(tex),
-     'source_tree_collections':sorted(protos),'trees':placed,'gate_approach':True,
+     'source_tree_collections':sorted(set(protos)|set(understory)),'trees':placed,'gate_approach':True,
+     'art_revision':'PREMIUM_STOCHASTIC_R2','source_patch_origins':patch_origins,'source_patch_size':patchsize,'frustum_required_extent':required,
      'projection_max_error_px':projection_error,'coverage':coverage,'camera_clip_end':cam.data.clip_end,'full_map_rerender':False,'locked_compounds_rendered':0,'terrain_bounds':[-E,E,-E,E],
-     'references':{'jx3d':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','blender_skills':'04fbfe6f4e93a9c9df623144e4ba64e43645a58b'}}
+     'references':{'jx3d':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','blender_skills':'04fbfe6f4e93a9c9df623144e4ba64e43645a58b','terrain3d':'ea9067bfcecf8f91d2db0cf96697b4ff7010f5a7'}}
 (out/'tsm06_exterior.json').write_text(json.dumps(doc,indent=2,ensure_ascii=False)+'\n')
 print('TSM06_EXTERIOR_EXPORTED',len(placed),p.name,sha(p),rect,flush=True)
