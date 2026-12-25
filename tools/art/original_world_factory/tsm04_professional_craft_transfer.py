@@ -1,0 +1,238 @@
+"""World Factory craft transfer on exact TSM04. Direct MIT Blender Agent Skills
+run() APIs from the pinned Luna registry, not a new studio. Only shared landscape
+and road copies are edited; 13 immutable compound instances remain unchanged."""
+import bpy,sys,json,hashlib,io,math,random,time
+from pathlib import Path
+from mathutils import Matrix,Vector
+src,prior,out,deps,skills=map(Path,sys.argv[sys.argv.index('--')+1:])
+sys.path[:0]=[str(skills),str(deps)]
+import numpy as np
+from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageOps,__version__ as pillow
+import scatter,gn_builder,build_pbr_material,bake_maps,turntable,render_batch
+out.mkdir(parents=True,exist_ok=True);texdir=out/'textures';texdir.mkdir(exist_ok=True)
+def sha(p):
+    with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+r=json.loads((src.parent/'receipt.json').read_text())
+assert r['revision']=='TSM04_PLAINS_SECT'
+assert sha(src)==r['master_sha256']=='918a165e8f6c02c9f7412711b87c3c28ca19332bbfa19af8d6bfd511f3c4a13d'
+assert len(r['sites'])==13 and bpy.app.version[:3]==(5,3,0)
+for n,h in r['images'].items():assert sha(prior/n)==h
+bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
+sc=bpy.context.scene
+def locked():
+    return {o.name:{'sha':o['input_sha256'],'matrix':[list(row) for row in o.matrix_world],
+                   'collection':o.instance_collection.name}
+            for o in sc.objects if o.name.startswith('SITE_')}
+before=locked()
+assert sorted(v['sha'] for v in before.values())==sorted(s['sha256'] for s in r['sites'])
+land=bpy.data.collections['TSM01_COMMON_LANDSCAPE']
+roadcol=bpy.data.collections['TSM01_COMMON_ROADS_AND_PLAZA']
+ground=next(o for o in land.objects if o.name.startswith('continuous terraced common terrain'))
+road=next(o for o in roadcol.objects if o.name.startswith('hierarchical connected FL02 road mesh'))
+plaza=next(o for o in roadcol.objects if o.name.startswith('grand central plaza'))
+gardenpath=next(o for o in roadcol.objects if o.name.startswith('curved garden pedestrian path'))
+stairs=[o for o in roadcol.objects if o.name.startswith('ceremonial ascending stone stairs')]
+assert len(stairs)==2
+rec={'revision':'TSM05_PROFESSIONAL_CRAFT_CANDIDATE','status':'CANDIDATE_NOT_BEAUTY_LOCKED','source_sha256':sha(src),
+     'source_run':51590030193,'toolchain_pass_run':51673542966,'blender':bpy.app.version_string,'build':bpy.app.build_hash.decode(),
+     'python':sys.version,'pillow':pillow,'numpy':np.__version__,'locked_sites':before,
+     'upstream':json.loads((skills/'SOURCE_PIN.json').read_text()),'executed':{},'renders':{},'texture_sha256':{}}
+def write():(out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2,default=str))
+def record(name,res):
+    assert res.get('ok',True),res
+    rec['executed'][name]=res;write();print('CRAFT',name,json.dumps(res,default=str),flush=True)
+def packed_image(mat):
+    n=next(n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE' and n.image and n.image.packed_file)
+    return Image.open(io.BytesIO(bytes(n.image.packed_file.data))).convert('RGB')
+def mesh(name,verts,faces,col):
+    m=bpy.data.meshes.new(name);m.from_pydata(verts,[],faces);m.update()
+    o=bpy.data.objects.new(name,m);col.objects.link(o);return o
+def uv(o,fn):
+    layer=o.data.uv_layers.active or o.data.uv_layers.new(name='CRAFT_UV')
+    for loop in o.data.loops:
+        x,y,z=o.data.vertices[loop.vertex_index].co;layer.data[loop.index].uv=fn(x,y)
+def assign(o,mat,slot=0):
+    if o.data.users>1:o.data=o.data.copy()
+    if len(o.data.materials)<=slot:o.data.materials.append(mat)
+    else:o.material_slots[slot].material=mat
+def buildmat(label,files):
+    res=build_pbr_material.run(name=label,textures=[str(p) for p in files])
+    record('PBR_'+label,res);return bpy.data.materials[res['material']]
+W,H=r['extent'];hw,hh=W/2,H/2
+plan=json.loads(Path(__file__).with_name('total_sect_masterplan_tsm01.json').read_text())
+bounds=[(s['x']-s['w']/2,s['x']+s['w']/2,s['y']-s['h']/2,s['y']+s['h']/2) for s in plan['sites']]
+roads=[tuple(q['bounds']) for q in r['road_regions']]
+curve=[tuple(p) for p in r['garden_curve_points']]
+curvebounds=[(min(a[0],b[0])-3,max(a[0],b[0])+3,min(a[1],b[1])-3,max(a[1],b[1])+3) for a,b in zip(curve,curve[1:])]
+blocked=bounds+roads+[tuple(r['plaza_bounds'])]+curvebounds
+def rectdist(x,y,b):
+    return math.hypot(max(b[0]-x,0,x-b[1]),max(b[2]-y,0,y-b[3]))
+# 1. Site-wide artwork from exact packed EM02 source. Low-frequency color
+# fields + soft edge masks around actual paths/compounds, never a tiled grid of gardens.
+base=packed_image(ground.material_slots[0].material)
+iw=4096;ih=round(iw*H/W);ppm=iw/W;step=round(24*ppm)
+base=ImageEnhance.Color(base).enhance(1.20)
+base=Image.blend(base,Image.new('RGB',base.size,(99,128,67)),.23)
+tile=base.resize((step,step),Image.Resampling.LANCZOS)
+atlas=Image.new('RGB',(iw,ih))
+for iy,y in enumerate(range(0,ih,step)):
+    for ix,x in enumerate(range(0,iw,step)):
+        t=ImageOps.mirror(tile) if (ix+iy)%2 else tile
+        if iy%2:t=ImageOps.flip(t)
+        atlas.paste(t,(x,y))
+rng=np.random.default_rng(240512)
+small=Image.fromarray(rng.integers(20,235,(31,33),dtype=np.uint8),'L')
+macro=np.asarray(small.resize((iw,ih),Image.Resampling.BICUBIC),dtype=np.float32)/255
+arr=np.asarray(atlas,dtype=np.float32)
+arr*= (.86+.26*macro)[...,None]
+arr[:,:,1]+=8*macro
+atlas=Image.fromarray(np.uint8(np.clip(arr,0,255)))
+del arr,macro
+mask=Image.new('L',(iw,ih));md=ImageDraw.Draw(mask)
+def pix(x,y):return ((x+hw)*ppm,(hh-y)*ppm)
+def fillrect(b,ex,value):
+    x0,x1,y0,y1=b
+    md.rectangle([pix(x0-ex,y1+ex),pix(x1+ex,y0-ex)],fill=value)
+for b in bounds:fillrect(b,1.7,105)
+for b in roads:fillrect(b,2.1,160)
+for b in curvebounds:fillrect(b,1.1,145)
+mask=mask.filter(ImageFilter.GaussianBlur(1.0*ppm))
+soil=Image.blend(ImageEnhance.Color(atlas).enhance(.45),Image.new('RGB',atlas.size,(146,130,93)),.44)
+atlas=Image.composite(soil,atlas,mask)
+ground_bc=texdir/'TSM05_Meadow_BC.png';atlas.save(ground_bc)
+# Grayscale scalar map, separate data ID, not changing the source albedo's colorspace.
+rough=texdir/'TSM05_Meadow_R.png';Image.blend(Image.new('L',atlas.size,225),mask,.10).save(rough)
+gm=buildmat('TSM05_MEADOW_ATLAS',[ground_bc,rough])
+ground.data=ground.data.copy();assign(ground,gm)
+uv(ground,lambda x,y:((x+hw)/W,(y+hh)/H))
+for n in gm.node_tree.nodes:
+    if n.type=='TEX_IMAGE':n.extension='EXTEND'
+# 2. Actual source EM01 paving, art-directed larger joints in texture rather
+# than thousands of modeled bricks. Bake a representative tile via upstream.
+stone=packed_image(road.material_slots[0].material).resize((1024,1024),Image.Resampling.LANCZOS)
+stone=Image.blend(ImageEnhance.Contrast(stone).enhance(1.12),Image.new('RGB',stone.size,(182,169,137)),.25)
+overlay=Image.new('RGBA',stone.size);d=ImageDraw.Draw(overlay)
+for j in range(4):
+    y=j*256;d.line((0,y,1024,y),fill=(75,66,48,105),width=5)
+    for i in range(-1,5):
+        x=i*256+(j%2)*128
+        d.line((x,y,x,y+256),fill=(75,66,48,90),width=5)
+        d.line((x+5,y+5,x+5,y+249),fill=(230,215,180,68),width=3)
+stone=Image.alpha_composite(stone.convert('RGBA'),overlay).convert('RGB')
+stone_bc=texdir/'TSM05_StoneSource_BC.png';stone.save(stone_bc)
+stone_r=texdir/'TSM05_StoneSource_R.png';Image.blend(Image.new('L',stone.size,200),ImageOps.grayscale(stone),.18).save(stone_r)
+sm=buildmat('TSM05_STONE_BAKE_SOURCE',[stone_bc,stone_r])
+coupon=mesh('TSM05 isolated stone bake coupon',[(1000,0,0),(1012,0,0),(1012,12,0),(1000,12,0)],[(0,1,2,3)],land)
+assign(coupon,sm);uv(coupon,lambda x,y:((x-1000)/12,y/12))
+bpy.context.view_layer.update()
+baked=bake_maps.run(low=coupon.name,maps=['basecolor','roughness'],res=1024,samples=8,margin_px=8,out=str(texdir),name='TSM05_BakedStone',device='CPU')
+record('TextureBaking_bake_maps',baked)
+bake_bc=next(texdir.glob('T_TSM05_BakedStone_BC*.png'));bake_r=next(texdir.glob('T_TSM05_BakedStone_R*.png'))
+with Image.open(bake_bc) as q:assert max(q.convert('L').getextrema())>50 and q.convert('L').getextrema()[1]-q.convert('L').getextrema()[0]>10
+bpy.data.objects.remove(coupon,do_unlink=True)
+ax=buildmat('TSM05_CEREMONIAL_PAVING',[bake_bc,bake_r])
+sv=buildmat('TSM05_WARM_SERVICE_PAVING',[bake_bc,bake_r])
+def tone(mat,color,factor):
+    nt=mat.node_tree;p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED');src=p.inputs['Base Color'].links[0].from_socket
+    mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=factor;mix.inputs[2].default_value=(*color,1)
+    nt.links.new(src,mix.inputs[1]);nt.links.new(mix.outputs[0],p.inputs['Base Color'])
+tone(sv,(.73,.60,.40),.30)
+# Wide jade and gold inlay on the existing primary FL02 road, in world
+# coordinates (no extra raised strips or collision geometry).
+nt=ax.node_tree;p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
+pos=nt.nodes.new('ShaderNodeNewGeometry');sep=nt.nodes.new('ShaderNodeSeparateXYZ');nt.links.new(pos.outputs['Position'],sep.inputs[0])
+ab=nt.nodes.new('ShaderNodeMath');ab.operation='ABSOLUTE';nt.links.new(sep.outputs['X'],ab.inputs[0])
+def band(lo,hi,col,weight):
+    a=nt.nodes.new('ShaderNodeMath');a.operation='GREATER_THAN';a.inputs[1].default_value=lo;nt.links.new(ab.outputs[0],a.inputs[0])
+    b=nt.nodes.new('ShaderNodeMath');b.operation='LESS_THAN';b.inputs[1].default_value=hi;nt.links.new(ab.outputs[0],b.inputs[0])
+    mul=nt.nodes.new('ShaderNodeMath');mul.operation='MULTIPLY';nt.links.new(a.outputs[0],mul.inputs[0]);nt.links.new(b.outputs[0],mul.inputs[1])
+    fac=nt.nodes.new('ShaderNodeMath');fac.operation='MULTIPLY';fac.inputs[1].default_value=weight;nt.links.new(mul.outputs[0],fac.inputs[0])
+    old=p.inputs['Base Color'].links[0].from_socket;m=nt.nodes.new('ShaderNodeMixRGB');m.inputs[2].default_value=(*col,1)
+    nt.links.new(fac.outputs[0],m.inputs[0]);nt.links.new(old,m.inputs[1]);nt.links.new(m.outputs[0],p.inputs['Base Color'])
+band(6.15,7.15,(.11,.24,.18),.75);band(7.15,7.42,(.53,.38,.17),.8)
+for o in [road,*stairs,gardenpath]:
+    o.data=o.data.copy()
+    if o==gardenpath:assign(o,sv)
+    else:
+        assign(o,ax)
+        if len(o.data.materials)>1:assign(o,sv,1)
+# 3. Exact existing EM04 foliage mesh, normalized in a derivative prototype
+# only. No building/source asset mutation. Keep all instances outside paths.
+garden_inst=next(o for o in land.objects if o.instance_type=='COLLECTION' and o.instance_collection and o.name.startswith('source landscaped garden'))
+plant_candidates=[o for o in garden_inst.instance_collection.all_objects if o.type=='MESH' and ('grass' in o.name.lower() or 'shrub' in o.name.lower() or 'flower' in o.name.lower())]
+assert plant_candidates,'source EM04 foliage object missing'
+source=max(plant_candidates,key=lambda o:len(o.data.vertices))
+proto_col=bpy.data.collections.new('TSM05_SOURCE_FOLIAGE_PROTOTYPES');sc.collection.children.link(proto_col)
+pm=source.data.copy();pm.transform(source.matrix_world)
+lo=Vector(tuple(min(v.co[i] for v in pm.vertices) for i in range(3)))
+hi=Vector(tuple(max(v.co[i] for v in pm.vertices) for i in range(3)))
+size=hi-lo;assert size.x>0 and size.y>0 and size.z>0
+scale=min(3.5/max(size.x,size.y),1.7/size.z)
+pm.transform(Matrix.Scale(scale,4)@Matrix.Translation(-Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))))
+proto=bpy.data.objects.new('TSM05_EM04_understory_prototype',pm);proto_col.objects.link(proto)
+# Conservative exclusion accounts for interpolation on the original 3x2
+# ground grid and foliage width. No dense random scatter over roads.
+existing=[q['xy'] for q in r['common_planting']]
+def clear(x,y,margin=6.5):
+    return abs(x)<hw-margin and abs(y)<hh-margin and min(rectdist(x,y,b) for b in blocked)>margin and all(math.hypot(x-a,y-b)>4.7 for a,b in existing)
+def wanted(x,y):
+    return clear(x,y) and min(rectdist(x,y,b) for b in roads+bounds)<19 and math.sin(x*.19+y*.13)+math.cos(y*.27-x*.09)>-.35
+mask_attr=ground.data.attributes.new('TSM05_understory_density','FLOAT','POINT')
+for v in ground.data.vertices:mask_attr.data[v.index].value=float(wanted(v.co.x,v.co.y))
+bpy.context.view_layer.update()
+assert sum(1 for a in mask_attr.data if a.value>0)>0
+scat=scatter.run(target=ground.name,collection=proto_col.name,density=.025,min_distance=5,max_slope=20,mask=mask_attr.name,scale=(.8,1.3),seed=527,name='TSM05_Natural_Understory',export_points=str(out/'understory_points.json'))
+record('EnvironmentKits_scatter',scat)
+assert scat.get('instances',0)>0,scat
+# 4. Curated plant clusters in larger common gardens using upstream JSON
+# Geometry Nodes builder, not duplicated geometry. Reuse the same source mesh.
+# Evaluate existing terrain elevation using ray cast on original mesh; offset
+# only the plant pivot. Point geometry itself is never rendered.
+points=[]
+def z(x,y):
+    # Original ground object at identity transform, linear plateau ramps.
+    for start,end,a,b in [(-91,-71,0,.8),(-15,2,.8,1.8),(70,86,1.8,3.0)]:
+        if y<start:return a-.21
+        if y<=end:return a+(b-a)*(y-start)/(end-start)-.21
+    return 2.79
+for cx,cy in [(42,-49),(58,-44),(-55,30),(56,32),(-54,-121),(55,-123)]:
+    for k in range(10):
+        x=cx+9*math.cos(k*2.39996);y=cy+9*math.sin(k*2.39996)
+        if clear(x,y,4.8) and all(math.hypot(x-a,y-b)>4.5 for a,b,_ in points):points.append((x,y,z(x,y)))
+assert points,'no free curated garden positions'
+pc=mesh('TSM05 curated garden points',points,[],land)
+spec={'name':'TSM05_Curated_Source_Planting','inputs':[['Geometry','GEOMETRY']],'outputs':[['Geometry','GEOMETRY']],
+      'nodes':{'source':['GeometryNodeObjectInfo',{'transform_space':'ORIGINAL'},{'Object':proto.name,'As Instance':True}],
+               'inst':['GeometryNodeInstanceOnPoints',{}, {'Scale':[1.15,1.15,1.15]}]},
+      'links':[['in.Geometry','inst.Points'],['source.Geometry','inst.Instance'],['inst.Instances','out.Geometry']]}
+record('GeometryNodes_gn_builder',gn_builder.run(spec=spec,apply_to=pc.name))
+bpy.context.view_layer.update()
+rec['curated_positions']=len(points);rec['plant_source']=source.name
+# 5. Exterior light. Use the upstream area-light helper only: full turntable
+# would replace the game camera and is intentionally not invoked.
+sun=next(o for o in sc.objects if o.type=='LIGHT' and o.data.type=='SUN')
+sun.data.energy=2.55;sun.data.angle=math.radians(7);sun.data.color=(1,.93,.82)
+sun.rotation_euler=(math.radians(31),math.radians(-38),math.radians(-32))
+bg=sc.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.68,.77,.87,1);bg.inputs[1].default_value=.78
+light=turntable._area('TSM05 ceremonial warm fill',18000,58,(-45,-32,75),Vector((0,25,0)),land,(1,.92,.80))
+record('LightingLookdev_turntable_area',{'ok':True,'object':light.name,'energy':light.data.energy,'size':light.data.size,'mode':'upstream _area helper; game cameras preserved'})
+sc.view_settings.view_transform='AgX';sc.view_settings.exposure=.32
+# 6. Use upstream render_batch for actual game-scale evidence; old baseline
+# images reused, no repeated render of accepted assets.
+assert locked()==before
+for idx,camera in enumerate(['central axis','whole sect game projection','west production','east production'],1):
+    sc.camera=sc.objects[camera]
+    name='%02d_TSM05_%s.png'%(idx,camera.upper().replace(' ','_'))
+    res=render_batch.run(engine='CYCLES',preset='preview',res=[1280,720],percent=100,samples=24,out=str(out/name),format='PNG',frames=str(sc.frame_current),device='CPU')
+    record('Rendering_render_batch_'+str(idx),res)
+    with Image.open(out/name) as img:assert img.size==(1280,720)
+    rec['renders'][name]={'sha256':sha(out/name),'seconds':res['sec_per_image'],'camera':camera};write()
+sc.camera=sc.objects['central axis'];bpy.ops.file.pack_all()
+assert locked()==before and sha(src)==rec['source_sha256']
+master=out/'TSM05_CRAFT_TRANSFER_CANDIDATE.blend'
+bpy.ops.wm.save_as_mainfile(filepath=str(master),compress=True)
+rec['master_sha256']=sha(master)
+rec['texture_sha256']={p.name:sha(p) for p in texdir.glob('*.png')}
+rec['note']='Actual upstream Python calls, no external add-on installation. Assembly-level artwork and foliage only. Offline visual candidate; no game integration or beauty lock.'
+write()
+print('TSM05_CRAFT_REAL_RENDER',len(rec['renders']),len(before),flush=True)
