@@ -673,7 +673,14 @@ if actor=="Sekiro":
  receipt["motion_status"]="BLOCKED_NATIVE_BIND_COMPATIBILITY_NOT_PROVEN"
 else:
  sys.path.insert(0,str(pathlib.Path(addon_dir)))
- wheel=next(pathlib.Path(addon_dir).glob("io_scene_psk_psa/wheels/*.whl"));sys.path.insert(0,str(wheel))
+ # Wheel contains an implicit namespace (psk_psa_py/shared); zipimport cannot resolve it.
+ import zipfile
+ wheel=next(pathlib.Path(addon_dir).glob("io_scene_psk_psa/wheels/*.whl"))
+ wheel_dir=cache/"wheel-unpacked"
+ with zipfile.ZipFile(wheel) as z:
+  z.extractall(wheel_dir)
+ assert (wheel_dir/"psk_psa_py/shared/data.py").is_file()
+ sys.path.insert(0,str(wheel_dir))
  import io_scene_psk_psa as addon
  addon.register()
  from psk_psa_py.psk.reader import read_psk_from_file
