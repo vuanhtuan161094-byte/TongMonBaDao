@@ -530,8 +530,17 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/art/original_world_factory/stage_tsm05_measured_bindings.py --native godot/art/map01/tsm05_native --geometry "$RUNNER_TEMP/tsm05-spatial-input/spatial_binding_source.json"
-      - name: Restore exact TSM05 editable source for exterior only
+      - name: Restore content-addressed TSM06 exterior derivative
         if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        id: exterior_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/tsm06-exterior/tsm06_exterior_rgb.png
+            ${{ runner.temp }}/tsm06-exterior/tsm06_exterior.json
+          key: tsm06-exterior-v2-${{ runner.os }}-${{ hashFiles('tools/art/original_world_factory/export_tsm06_exterior.py', 'godot/art/map01/tsm05_native/manifest.json') }}
+      - name: Restore exact TSM05 editable source for exterior only
+        if: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && steps.exterior_cache.outputs.cache-hit != 'true' }}
         uses: actions/download-artifact@v4
         with:
           name: TSM05-craft-editable-f5bb78e819ba957bf46d365686265e189cdfe0eb
@@ -539,13 +548,13 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/tsm06-input
       - name: Reuse official Blender 5.3 archive
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        if: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && steps.exterior_cache.outputs.cache-hit != 'true' }}
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/blender53-archive
           key: tmb-blender-5.3.0-linux-x64-official-v1
       - name: Render TSM06 exterior derivative only using exact source vegetation and material
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        if: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && steps.exterior_cache.outputs.cache-hit != 'true' }}
         run: |
           set -euo pipefail
           C="$RUNNER_TEMP/blender53-archive"
@@ -562,22 +571,67 @@ jobs:
           python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm06-deps" 'Pillow==13.0.0' 'numpy==2.3.4'
           OUT="$RUNNER_TEMP/tsm06-exterior"
           "$D/blender" -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/export_tsm06_exterior.py -- "$RUNNER_TEMP/tsm06-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" godot/art/map01/tsm05_native "$OUT" "$RUNNER_TEMP/tsm06-deps" 2>&1 | tee "$OUT/exterior.log"
-          cp "$OUT/tsm06_exterior_rgb.png" "$OUT/tsm06_exterior.json" godot/art/map01/tsm05_native/
-      - uses: actions/upload-artifact@v4
+      - name: Verify and stage TSM06 exterior (cache or fresh render)
         if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$RUNNER_TEMP/atmosphere-deps" python3 - <<'PY'
+          import hashlib,json,os,shutil
+          from pathlib import Path
+          from PIL import Image
+          out=Path(os.environ["RUNNER_TEMP"])/"tsm06-exterior"
+          native=Path("godot/art/map01/tsm05_native")
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          doc=json.loads((out/"tsm06_exterior.json").read_bytes())
+          assert doc["schema"]=="tmb.tsm06.exterior.v1"
+          assert doc["source_sha256"]=="4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334"
+          assert doc["native_manifest_sha256"]==sha(native/"manifest.json")
+          assert doc["projection_max_error_px"]<0.05
+          assert doc["locked_compounds_rendered"]==0 and not doc["full_map_rerender"]
+          assert doc["core_extent"]==[360,340]
+          assert doc["file"]=="tsm06_exterior_rgb.png"
+          assert sha(out/doc["file"])==doc["sha256"]
+          with Image.open(out/doc["file"]) as im:
+              assert im.size==(4096,2304)
+              im.verify()
+          for name in (doc["file"],"tsm06_exterior.json"):
+              shutil.copyfile(out/name,native/name)
+          print("TSM06_EXTERIOR_VERIFIED",doc["sha256"],"projection",doc["projection_max_error_px"])
+          PY
+      - name: Persist verified exterior before Godot (even if later capture fails)
+        if: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && steps.exterior_cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}/tsm06-exterior/tsm06_exterior_rgb.png
+            ${{ runner.temp }}/tsm06-exterior/tsm06_exterior.json
+          key: ${{ steps.exterior_cache.outputs.cache-primary-key }}
+      - name: Retain exterior evidence and failure log
+        if: ${{ always() && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) }}
+        uses: actions/upload-artifact@v4
         with:
           name: TSM06-exterior-source-${{ github.sha }}
-          path: ${{ runner.temp }}/tsm06-exterior/
+          path: |
+            ${{ runner.temp }}/tsm06-exterior/tsm06_exterior_rgb.png
+            ${{ runner.temp }}/tsm06-exterior/tsm06_exterior.json
+            ${{ runner.temp }}/tsm06-exterior/exterior.log
+          compression-level: 0
           retention-days: 30
-          if-no-files-found: error
+          if-no-files-found: warn
+      - name: Restore verified Godot archive cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot48-archive
+          key: tmb-godot-4.8-stable-linux-x86_64-df6cc1aa1dab73ae6
       - name: Install pinned native Godot and import source
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 ffmpeg
-          bash tools/qa/install_godot_linux.sh
+          TMB_GODOT_ARCHIVE="$RUNNER_TEMP/godot48-archive/godot.zip" bash tools/qa/install_godot_linux.sh
           bash tools/ui/stage_facility_fonts.sh
-          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          /usr/bin/time -f "TSM_IMPORT wall=%e max_rss_kb=%M" bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          du -sh godot/.godot/imported || true
       - name: Actual TSM05 native source review with existing Living World and weather selector
         run: |
           set -euo pipefail
@@ -615,6 +669,7 @@ jobs:
         with:
           name: TSM05-living-world-native-review-${{ github.sha }}
           path: ${{ runner.temp }}/tsm05-runtime-review/
+          compression-level: 0
           if-no-files-found: warn
           retention-days: 14
 
