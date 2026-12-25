@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -188,5 +188,32 @@ jobs:
         with:
           name: blackmyth-lfs-receipt-${{ github.sha }}
           path: ${{ runner.temp }}/blackmyth-lfs/receipt.json
+          retention-days: 3
+          if-no-files-found: warn
+
+  blackmyth-conversion:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[blackmyth-convert]') }}
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio/blackmyth_native_conversion.py
+          sparse-checkout-cone-mode: false
+      - name: Convert verified native packages using pinned CUE4Parse release
+        shell: pwsh
+        run: |
+          python -X utf8 tools/game-production/character-studio/blackmyth_native_conversion.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blackmyth-conversion-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/blackmyth-conversion/receipt.json
+            ${{ runner.temp }}/blackmyth-conversion/*.log
+            ${{ runner.temp }}/blackmyth-conversion/export/
           retention-days: 3
           if-no-files-found: warn
