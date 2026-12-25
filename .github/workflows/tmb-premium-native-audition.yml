@@ -503,7 +503,6 @@ jobs:
     env:
       TMB_BLENDER_VERSION: '5.3.1'
       LIBGL_ALWAYS_SOFTWARE: '1'
-      GAME_TOOLCHAIN_HOME: ${{ runner.temp }}/tmb-toolchain
     steps:
       - uses: actions/checkout@v4
         with:
@@ -515,6 +514,8 @@ jobs:
       - name: Reuse existing pinned Blender toolchain
         run: |
           set -euo pipefail
+          export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain"
+          echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1
           bash tools/game-production/blender-install.sh
