@@ -32,7 +32,7 @@ def signature():
     return h.hexdigest()
 before=signature()
 assert before==prior["rig_geometry_weight_after"],"R3 source signature mismatch"
-rec={"status":"FINAL_WORKING","source_run":51727165192,"source_blend_sha256":sha(src),"source_meshes":prior["parts"],"verified_textures":27,"pose":prior["pose"],"original_shader_restored":False,"rig_geometry_weight_before":before,"materials":[]}
+rec={"status":"FINAL_WORKING","source_run":51727165192,"source_blend_sha256":sha(src),"source_meshes":prior["source_meshes"],"verified_textures":27,"pose":prior["pose"],"original_shader_restored":False,"rig_geometry_weight_before":before,"materials":[]}
 def save(): (out/"receipt.json").write_text(json.dumps(rec,ensure_ascii=False,indent=2),encoding="utf8")
 def rgb(h):
     def l(x):return x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4
