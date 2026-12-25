@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -782,3 +782,132 @@ jobs:
           path: ${{ runner.temp }}/wk-r2/*.blend
           retention-days: 5
           if-no-files-found: warn
+
+  blackmyth-dasheng-intake:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[blackmyth-dasheng]') }}
+    runs-on: windows-2022
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio/blackmyth_dasheng_intake.py
+            tools/game-production/character-studio/blackmyth_wk_nlt_catalog.json
+            tools/game-production/character-studio/blackmyth_editor_source_review.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build pinned CUE4Parse with editor section correction
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = Join-Path $env:RUNNER_TEMP cue-source
+          git init -q $src
+          git -C $src fetch --depth 1 https://github.com/joric/CUE4Parse.CLI.git ab447bbcd4e11f426c41c417cacd937fab71c789
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src checkout -q --detach FETCH_HEAD
+          if ((git -C $src rev-parse HEAD) -ne 'ab447bbcd4e11f426c41c417cacd937fab71c789') { throw 'Converter pin mismatch' }
+          git -C $src submodule update --init --recursive --depth 1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          @'
+          import pathlib,os
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"cue-source/CUE4Parse-Conversion/Dto/MeshLodDto.SkeletalMesh.cs"
+          s=p.read_text(encoding="utf-8-sig")
+          for a,b in [
+           ("var vertexCount = lod.VertexBufferGPUSkin.GetVertexCount();","var vertexCount = lod.VertexBufferGPUSkin?.GetVertexCount() ?? 0;"),
+           ("var v = lod.Sections[chunkIndex].SoftVertices[chunkVertexIndex++];","var v = lod.Sections[chunkIndex - 1].SoftVertices[chunkVertexIndex++];"),
+           ("var extraUvs = new FMeshUVFloat[Math.Max(0, lod.NumTexCoords - 1)][];","if (vertexCount == 0) throw new InvalidOperationException(\"No source vertices or GPU vertex buffer\");\n        if (bUseVerticesFromSections && lod.Sections.Any(s => s.NumVertices != s.SoftVertices.Length)) throw new InvalidOperationException(\"Editor section vertex count mismatch\");\n        var extraUvs = new FMeshUVFloat[Math.Max(0, lod.NumTexCoords - 1)][];")
+          ]:
+           assert s.count(a)==1,a
+           s=s.replace(a,b)
+          p.write_text(s,encoding="utf-8")
+          '@ | python -X utf8 -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C $src diff --stat
+          dotnet publish "$src/CUE4Parse.CLI/CUE4Parse.CLI.csproj" -c Release -p:CliVersion=0.2.0 -o "$env:RUNNER_TEMP/cue-patched"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "BLACKMYTH_PATCHED_CLI=$env:RUNNER_TEMP/cue-patched/CUE4Parse.CLI.exe" >> $env:GITHUB_ENV
+      - name: Recover native Great Sage outfit meshes and textures only
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check pillow==11.3.0 lz4==4.4.4 blake3==1.0.8
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -X utf8 tools/game-production/character-studio/blackmyth_dasheng_intake.py "$env:RUNNER_TEMP/dasheng-intake"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wk-dasheng-intake-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/dasheng-intake/intake_receipt.json
+            ${{ runner.temp }}/dasheng-intake/*.log
+            ${{ runner.temp }}/dasheng-intake/mesh/
+            ${{ runner.temp }}/dasheng-intake/decoded/textures/
+            ${{ runner.temp }}/dasheng-intake/decoded/receipt.json
+          retention-days: 5
+  blackmyth-dasheng-lookdev:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[blackmyth-dasheng]') }}
+    needs: blackmyth-dasheng-intake
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio/blackmyth_dasheng_lookdev.py
+            tools/game-production/blender-install.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: wk-dasheng-intake-${{ github.sha }}
+          path: ${{ runner.temp }}/dasheng-intake
+      - uses: actions/download-artifact@v4
+        with:
+          name: wk-r2-editable-40607166aac0b599ebcc33e82d642bfd5b126a5b
+          run-id: 51719780071
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/wk-r2
+      - name: Restore existing exact Blender and importer
+        run: |
+          set -euo pipefail
+          export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain"
+          echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libegl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6
+          bash tools/game-production/blender-install.sh
+          echo '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe  blender-5.3.1-linux-x64.tar.xz' | (cd "$GAME_TOOLCHAIN_HOME/downloads" && sha256sum --check --strict)
+          git init -q "$RUNNER_TEMP/psk-addon"
+          git -C "$RUNNER_TEMP/psk-addon" fetch --depth 1 https://github.com/DarklightGames/io_scene_psk_psa.git f2625b0839143f3064bea0adfd33b5ab56f0e798
+          git -C "$RUNNER_TEMP/psk-addon" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/psk-addon" rev-parse HEAD)" = f2625b0839143f3064bea0adfd33b5ab56f0e798
+      - name: Assemble only Great Sage and render premium color
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/wk-dasheng"
+          mkdir -p "$O"
+          "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P tools/game-production/character-studio/blackmyth_dasheng_lookdev.py -- "$RUNNER_TEMP/wk-r2/WK_R2_lookdev.blend" "$RUNNER_TEMP/dasheng-intake" "$RUNNER_TEMP/psk-addon" "$O" 2>&1 | tee "$O/blender.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wk-dasheng-stills-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/wk-dasheng/*.png
+            ${{ runner.temp }}/wk-dasheng/*.json
+            ${{ runner.temp }}/wk-dasheng/*.log
+          retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wk-dasheng-editable-${{ github.sha }}
+          path: ${{ runner.temp }}/wk-dasheng/*.blend
+          retention-days: 5
