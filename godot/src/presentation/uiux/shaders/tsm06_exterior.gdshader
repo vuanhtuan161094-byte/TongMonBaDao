@@ -17,6 +17,9 @@ uniform float wind=0.12;
 uniform float sun_side=0.5;
 uniform float motion=1.0;
 uniform float effect_on=1.0;
+uniform float snow_cover=0.0;
+uniform float lightning=0.0;
+uniform float lightning_side=0.5;
 // Same directional scattering response as the TSM05 optical shader.
 float phase_mie(float mu,float g){
     return (1.0-g*g)/max(pow(1.0+g*g-2.0*g*mu,1.5),0.001);
@@ -42,6 +45,14 @@ void fragment(){
     vec3 moon_key=vec3(0.10,0.19,0.37)*(1.0-overcast*0.65);
     vec3 key=mix(moon_key,day_key,daylight)*(1.0-overcast*0.66)*beam;
     vec3 lit=pow(max(src.rgb,vec3(0.0)),vec3(2.2))*(ambient+key);
+    // Baked meadow and canopy pigment retain detail under stationary snow.
+    vec3 grain=texture(optical_noise,p*vec2(34.0,24.0)).rgb;
+    float bright=dot(src.rgb,vec3(0.21,0.72,0.07));
+    float catchment=smoothstep(0.15,0.38,bright);
+    float powder=smoothstep(0.10,0.73,snow_cover+grain.r*0.25-0.11)*catchment;
+    vec3 winter=vec3(0.82,0.89,0.96)*(0.80+grain.b*0.16+bright*0.13);
+    lit=mix(lit,winter*(ambient+key),powder);
+    lit+=pow(max(src.rgb,vec3(0.0)),vec3(2.2))*vec3(0.36,0.48,0.65)*lightning*exp(-pow((p.x-lightning_side)*1.55,2.0));
     // Low, drifting banks and a separate broad distant veil. The near
     // foreground stays legible; far groves merge softly into atmospheric air.
     float bank=smoothstep(0.37,0.72,n.g*0.67+n2.r*0.33);
