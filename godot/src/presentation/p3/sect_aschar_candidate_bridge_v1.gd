@@ -98,6 +98,15 @@ static func scene_for(school: String,sex: String) -> PackedScene:
     var source_path := str(SOURCE_PATHS.get(id,""))
     if source_path.is_empty() or not ResourceLoader.exists(source_path,"SpriteFrames"):
         return null
+    # A candidate .tres can be tracked while its optional image payload
+    # is still held in an external art archive. exists(tres) is not a
+    # dependency check. Fail closed to the existing modular visual before
+    # invoking ResourceLoader, preserving the strict engine error gate.
+    for dependency: String in ResourceLoader.get_dependencies(source_path):
+        var parts := dependency.split("::",false)
+        var dependency_path := parts[parts.size()-1] if not parts.is_empty() else dependency
+        if not ResourceLoader.exists(dependency_path):
+            return null
     var source := ResourceLoader.load(source_path,"SpriteFrames") as SpriteFrames
     if source == null:
         return null
