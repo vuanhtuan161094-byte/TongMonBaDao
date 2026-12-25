@@ -200,3 +200,56 @@ Owner authorized production research, not final coefficients or individual SK07 
 
 
 **DT03 actual Chromium receipt — 2026-12-25:** [CI 51704833104](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51704833104) SUCCESS 73/73 focused checks, zero page errors,13 model cases,15 realm/milestone gates,6 actual UI states, exact HTML blob8c957febd50c2e3ed9bdc97debb33ee5046acb7c SHA256 d7bb397d64ecb061640a8215823c78a941b90d7c5efc4a1991aa7e4b2945ee1e. Artifact17816806147 ZIP SHA256 a3ac916951362efaf8b02ebcc5ce1e6f25cbf216dfede71c6833c85724e606e5 verified, six Canvas PNGs, full UI, actual 1440x900 video8.12s (MP4 transcode). Neutral6 casts/600 HP each realm; six owners36 roots/3600 HP; Tiên 12 contacts not extra grants, actual recall5 bounded steps vs forced return 170HP damage/100 self HP vs 200/82; Thần broad 300+300 vs focus600 on one body, same total budget. 15 form gates only, not numeric curve PASS. Concept art inspected: blade attached hand, silhouettes still vector, same neutral Boss DPS, divine visual not yet strongly distinct, no Beauty First lock. E only, other28 OPEN, no full Utility AI or E+4F/P integration. SK02–06 candidate implemented and scoped browser verified; SK07 OWNER OPEN, no native learning or coefficient lock. Prior Kiếm/Độc sources must remain unchanged. Next either targeted Thần qualitative improvement or F01 Khai Sơn after owner review.
+
+
+## DT04 — E Đoạn Nhạc · Divine Blade Intent Overhaul · 2026-12-25
+
+Owner selects A, supersedes ONLY DT03 Thần50+ proposed divine mode. **DESIGN CANDIDATE / SK05 REAL CONCEPT / SK06 DIRECT JS VERIFIED, CHROMIUM PENDING / SK07 OWNER OPEN**. Baseline HEAD 0229feb2da4210da90c6b7169c4dc60d26b194de, DT03 exact HTML 8c957febd50c2e3ed9bdc97debb33ee5046acb7c, prior browser 51704833104 73/73. Implementation f2275ff9c25dafddc32ed144565adf4c767c627f, counterfactual/render 3e748e63f4c1712a3a912e76c60dfd271fbc08fb, exact candidate HTML f9b714c40900d1e728104ce73898589f44612228. No new Studio, 28 remaining skills OPEN. DT03 12 sections are retained except precise deltas below; all original numerical values fixture-only.
+
+### 01–02 Identity/learning
+E ordinary Kim candidate. Nhân Trầm Phách, Tiên Hồi Kình Thu Đao unchanged; Thần **Trọng Đao Vô Phong** (重刀无锋). Human-blade unity, invisible intent as a finite held part, condensing actual force at the same contact, not remote blade, extra E, attack-speed, bonus raw, automatic shield or defense bypass. Original learning/XP/native still OPEN.
+
+### 03 Numerical card
+Same root100, same nominal cycle1.35s, same existing max center-to-hull2.15, same focus geometry halfwidth.28 plus radius, existing wide alternative. When auto selects a legal near-inner target (gap<.9), at original .30 impact settle65 to that exact first-body target, then hold35 in same root for .20s. Continuous tick .05s validation: same living owner at locked origin (tolerance .08), same living target within .30 of contact anchor and still gap<.9, first body in locked focus line, actual LOS and not immune. At due pay only actual remaining35, same guard-first then HP. If outside inner on initial contact, use original focus payment. No gain of raw, radius, cadence or resource per root. Distances and timings are fixtures, not locked. DT03 outer focus and wide unchanged.
+
+### 04 Activation and lifecycle
+Auto uses current target geometry at commit; close -> intent, ordinary outer group -> wide, single outer -> focus. Locked target cannot change after commit; no legal first body -> discard. Positive actual initial HP or actual shield absorption and living target opens held state (Nhân Đao Hợp Nhất); Vô Hình Đao Ý is state of actual unspent part. At due, Đao Cương Ngưng Thực is same root pressure settlement, not second swing; lost link breaks irreversibly, discard remaining once. No rebound, tracking through wall, paid-part revival, redirect to another host, extra resource grant, P proc or passive equip. Same owner-local Thế admission at most one per root. Early kill/overkill discards unspent force. Counter scenarios ownerDown/immuneOn/otherBody are explicit public research fixture events .40, not new gameplay powers or inferred actual enemy AI.
+
+### 05–06 Chance and mastery
+Deterministic; no new chance, crit or rare rights. Inheritance and original L1/25/50/75/100 structure retained. Thần1/25 inherit Tiên100; Thần50 unlocks new intent path plus existing alternatives; Thần75 and100 refinement/XP curve OPEN. Nhân and Tiên rows exactly DT03; no fake numeric changes. 48 sampled snapshots (all 12 lower/inherited age-level combinations × boss/pack/moving/warning, 3s) JSON identical to pinned DT03 before counterfixture addition; counterfixture changes only tier2. No replay of old browser suite.
+
+### 07–08 Specialization and interactions
+Contextual choice, not permanent specialization. Legacy comparator and forced intent/focus/wide research controls. Near force is not internal-defense bypass or DoT; both parts settle through actual current shield, no guard credit created. E Thế cannot duplicate on held settlement. No F05/F08/F15/F20/P consumer, no actual full E+4F, native typed HP/DEF/crit/LS, gear and learning OPEN.
+
+### 09 AI and counterplay
+Stationary-first. Close ordinary Boss center1.3, no add, shield or forced movement: six grants in8s, DT03 390 HP vs DT04 600, recovered210 of original lost force. Optimal center2.3 remains600 both; not universal DPS upgrade. Pack retains wide, 600 total over two targets. Six owners close36 independent roots,3600 damage,36 completed holds, no extra Thế. Moving boss at .40 breaks held35; ownerDown, immuneOn and intervening first body likewise each65 paid/35 discarded, zero transferred. Shield150 test3s: 150 absorbed then50 HP. Immune no contact/Thế, host40 HP pays40/discards60, wall no contact. No forced stepping, no remote target, no extra shield or interruption. Limited scripted fixture, not general boss attack behavior or full Utility AI.
+
+### 10 Presentation
+Same TEC01 file and camera/renderer; blade pauses at contact, translucent compression lens drawn between owner and actual held target; visible 35 held and settlement, six owner HUD and logs. This is concept visualization, not production shader/VFX or final art. No new detached weapon. Note body sprite overlap at close remains a concept-art risk; camera is not modified to fabricate separation.
+
+### 11 Research and evidence
+Checked sources in this turn: [IWUF Taolu](https://www.iwuf.org/en/sport-wushu/competitive-wushu/taolu/) physical saber vocabulary; [Thần Điêu Hiệp Lữ ch26](https://www.jinyongwx.com/nshen/166_9.html) fictional heavy bladeless sword principle; [Cửu Vực Thần Hoàng ch39](https://www.readnovel.com/chapter/22116247000926702/107082575606744518) fictional human-blade unity. Fiction adapted into original game abstraction, not real physical claims. Reject raw multiplier, true damage, independent flying blade, universal perfect leverage. Direct JS cases above conserve grant=paid+remaining+discard+neutralized; actual root ownership. Browser run51706772711 pending when writing. Scope limits: no native, no final coefficient or mastery curve, no full E+4F/P, no full utility or long hunt, no art approval. 
+### 12 Decision
+Candidate Vô Phong direction implemented; review owner acceptance of close-range leverage recovery vs maintaining old focus/wide only. DT03 remains immutable comparator via pinned commit; no further overhaul without actual design conflict or owner decision. Next F01 if E direction accepted. 
+
+### 18 checklist delta (DT03 full form retained)
+|#|Item|DT04|
+|---|---|---|
+|01|Identity|Thần new, Nhân/Tiên unchanged|
+|02|Research|3 sources checked and cited above|
+|03|Critique|DT03 area-only divine rejected as sole evolution|
+|04|Original synthesis|Finite sustained contact|
+|05|Battle payoff|Close Boss 390→600, outer600 exact, conditional|
+|06|Learning|OPEN, unchanged|
+|07|Evolution|15 original cells, Thần50 new, curve OPEN|
+|08|Specialization|Contextual choice; optional unlock OPEN|
+|09|Chance/rare|No new random rights|
+|10|Geometry/time|Actual locked same-body contact and .20 hold, fixture values OPEN|
+|11|Interaction|Source ledger and Thế dedup, F/P OPEN|
+|12|AI/PvE|Close/outer/pack/6 actual E only|
+|13|Art|Existing concept adapted, Beauty First OPEN|
+|14|Motion|TEC01 actual, browser pending|
+|15|Counterproof|JS parity, 4 broken-link fixtures, shield/immune/death/wall|
+|16|Keep/reject|Keep physical contact, reject free extra hits|
+|17|Open|Native, mastery curve, art, full combat utility|
+|18|Owner decision|SK07 OPEN|
