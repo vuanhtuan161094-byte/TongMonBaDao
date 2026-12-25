@@ -6,6 +6,7 @@ const FX = preload("res://src/presentation/uiux/imperial_ui02_fx.gd")
 const QUALITY = preload("res://src/presentation/uiux/sect_quality_visual_v1.gd")
 const LIVING_SKY = preload("res://src/presentation/uiux/shaders/imperial_living_sky_v1.gdshader")
 const LIVING_WATER = preload("res://src/presentation/uiux/shaders/imperial_living_water_v1.gdshader")
+const PREMIUM_WATER = preload("res://src/presentation/uiux/shaders/tsm05_celestial_water.gdshader")
 const LIVING_ROAD = preload("res://src/presentation/uiux/shaders/imperial_living_road_v2.gdshader")
 const WATER_PATH := "res://art/uiux/imperial_ui02/vfx/water_reflection.png"
 const PETAL_POOL := 4
@@ -40,6 +41,19 @@ var _night_fireflies: Array[Sprite2D] = []
 var _ambient_audio: Array[AudioStreamPlayer] = []
 var _audio_enabled := false
 var _glow_texture: Texture2D
+var _premium_atmosphere := false
+
+func enable_premium_atmosphere(reflection: Texture2D, noise: Texture2D, origin: Vector2, span: Vector2) -> void:
+    _premium_atmosphere=true
+    _weather_material.set_shader_parameter("precipitation_only",true)
+    for row: Dictionary in _water:
+        var mat: ShaderMaterial=row["material"]
+        mat.shader=PREMIUM_WATER
+        mat.set_shader_parameter("reflection_art",reflection)
+        mat.set_shader_parameter("optical_noise",noise)
+        mat.set_shader_parameter("atlas_origin",origin)
+        mat.set_shader_parameter("atlas_span",span)
+
 
 func _configure_night_life() -> void:
     var gradient := Gradient.new()
@@ -82,8 +96,8 @@ func _sync_night_life(view: Rect2, zoom: float) -> void:
                 break
             var node := _night_lights[visible_lamps]
             node.position=at
-            node.scale=Vector2.ONE*0.85
-            node.modulate=Color(1.0,0.55,0.17,night*0.72)
+            node.scale=Vector2.ONE*(1.40 if _premium_atmosphere else 0.85)
+            node.modulate=Color(1.0,0.60,0.22,night*(0.92 if _premium_atmosphere else 0.72))
             node.show()
             visible_lamps+=1
     for i in range(visible_lamps,_night_lights.size()):
@@ -301,7 +315,8 @@ func living_world_receipt() -> Dictionary:
     return {"weather":living_weather_snapshot(),"preset":_weather_preset,
         "water_polygons":_water.size(),"road_patches":_road_patches.size(),
         "source_lantern_anchors":_space.imperial_fx_lanterns.size(),"audio_opt_in":_audio_enabled,
-        "wetness":_wetness,"snow_cover":_snow_cover,"reduced_motion":QUALITY.reduced_motion}
+        "wetness":_wetness,"snow_cover":_snow_cover,"reduced_motion":QUALITY.reduced_motion,
+        "premium_atmosphere":_premium_atmosphere,"effects_enabled":QUALITY.effects_enabled}
 
 
 static func living_weather_at(seconds: float) -> Dictionary:
@@ -392,6 +407,8 @@ func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector
             mat.set_shader_parameter(key,float(snapshot[key]))
         mat.set_shader_parameter("phase",_weather_anim)
         mat.set_shader_parameter("motion",0.0 if QUALITY.reduced_motion else 1.0)
+        if _premium_atmosphere:
+            mat.set_shader_parameter("overcast",float(snapshot["overcast"]))
 
 
 func _node_fx(kind: String, opacity: float) -> Control:
@@ -596,7 +613,7 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
         var node: Polygon2D = row["node"]
         var rect: Rect2 = row["rect"]
         var mat: ShaderMaterial = row["material"]
-        var visible_now := view.intersects(rect) and maxf(_wetness,_snow_cover)>0.015
+        var visible_now := not _premium_atmosphere and view.intersects(rect) and maxf(_wetness,_snow_cover)>0.015
         dirty = dirty or node.visible!=visible_now
         node.visible=visible_now
         if visible_now:
