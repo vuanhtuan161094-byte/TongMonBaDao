@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-04",
+  "updated": "2026-12-25",
   "purpose": "Machine-readable presentation asset status. Detail lives in authority docs; this file tracks identity, source availability, visual evidence and runtime state without duplicating art specs.",
   "static_validator": "tools/validate_p3_presentation.py",
   "source_recovery_manifest": "docs/P3_SOURCE_RECOVERY_MANIFEST.md",
@@ -456,6 +456,25 @@
         "godot/art/uiux/imperial_ui02/fg10_golden/ornament.png"
       ],
       "recovery_action": "Exact source stage PNG, 19 SVG masters and 20 raster derivatives preserved by manifest SHA256; candidate only, owner and native/Web gate pending."
+    },
+    {
+      "id": "ui.skin.celestial_jade.cj03_alchemy_pilot",
+      "category": "ui_skin",
+      "display_name": "Celestial Jade CJ03 Golden Pilot Luyện Đan",
+      "authority_doc": "docs/P3_UI_SKIN_AND_ICONOGRAPHY.md",
+      "design_status": "approved",
+      "source_status": "external_pack",
+      "source_evidence_class": "S1",
+      "source_ref": "TMB_Celestial_Jade_R3_Master.zip",
+      "source_size_bytes": 5543136,
+      "source_sha256": "5c2f4337caa2ad1fbd62ff20085f1f8f4c7c9831674ff60609106eb36d5e57c0",
+      "visual_status": "pending",
+      "runtime_status": "not_integrated",
+      "approved_on": "2026-12-25",
+      "approval_evidence": "Owner explicitly selected concept 1 and authorized CJ03 creative production. This records design direction and exact source pack only; owner visual acceptance of the produced assets is still pending.",
+      "recovery_action": "Review the exact R3 Drive asset board and then the native Godot Web pilot after the existing CI252 archive restore is available. Do not roll out beyond Golden Pilot Luyện Đan before owner visual acceptance.",
+      "runtime_management": "repo_future",
+      "runtime_paths": []
     }
   ]
 }

@@ -1,6 +1,6 @@
 # P3 — PRESENTATION SOURCE RECOVERY MANIFEST
 
-Date: 2026-10-03
+Date: 2026-12-25
 Status: CANONICAL SOURCE-AVAILABILITY INVENTORY
 
 ## 0. Mục đích
@@ -88,6 +88,7 @@ Exact image ID/file locator hiện chưa durable/recover được.
 |---|---|---|---|---|
 | `ui.main_map.v3_mood` | V3 main-map mood reference | Approved mood | S3 | Exact generated image chưa được ingest; giữ conversation locator + written mood authority |
 | `ui.skin.production_set` | Panel/button/tab/icon runtime family | Pending | S4 | Sản xuất mới theo `P3_UI_SKIN_AND_ICONOGRAPHY.md` sau plan |
+| `ui.skin.celestial_jade.cj03_alchemy_pilot` | Celestial Jade CJ03 Golden Pilot Luyện Đan | Concept 1 selected; source candidate, visual acceptance pending | **S1** | `TMB_Celestial_Jade_R3_Master.zip`, Drive file `1SLSyKFuacNWmS2lI7W4cG4Mf89y_K7RC`, 5,543,136 bytes, SHA-256 `5c2f4337caa2ad1fbd62ff20085f1f8f4c7c9831674ff60609106eb36d5e57c0` | Keep as source candidate; native/Web visual acceptance after existing CI252 archive restore; no rollout |
 
 V3 chỉ là **mood/layout reference**, không thay building source và không phải bộ runtime 9-slice/icon hoàn chỉnh.
 
@@ -186,3 +187,6 @@ Bước 1 được coi là **hoàn thành về inventory/authority** khi:
 
 ## FG10 Trang Bị Golden Sample — exact candidate source (2026-12-18)
 S0 exact repo source availability, **not visual approval**: [manifest](../source_art/uiux/imperial_ui02/fg10_golden/manifest.json), original 1402×1122 PNG (2,452,627 bytes; SHA256 34c4deeb42975cdc23ebee60b0180f2b7c773699b05dfa35a24ae514dd7e9e2c; Git blob 55f48e199995de5fdd9332513ba3a02a21316590), 19 separate editable SVG masters, 20 raster runtime paths (18 unique blobs, 134,708 bytes), with per-asset hashes/alpha/margins. Original ImageGen generation 04b75575-faa8-435b-ab75-4fcd8c064594; 568×472 WebP Q90 aspect crop. No copied proprietary art; preserve current approved Imperial UI02 and actor identities. UI07 progress art source only; no new progress in equipment. Owner visual and exact native/Web evidence OPEN. See existing registry and uiux checkpoint.
+
+
+CJ03 R3 is a newly produced exact external pack, not a recovered historical asset. The ZIP includes the immutable CJ02 R2 parent, editable SVG frame/title/ornament/quality/fallback sources, two local shader candidates, procedural sound source and three original WAV auditions, typography/material/registry specs and non-runtime previews. Existing owner-attached Imperial UI02 CG crops are reused with their original provenance; new SVG fallback/ornament assets are explicitly vector, not CG. Owner visual acceptance remains pending and the pack is not integrated into runtime.
