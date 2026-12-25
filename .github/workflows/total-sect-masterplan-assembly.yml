@@ -588,7 +588,7 @@ jobs:
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/presentation/p3/tsm05_native_source.gd
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
           set +e
-          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 TMB_TSM06_DEPTH="${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') && '1' || '0' }}" TMB_TSM05_PREMIUM_ATMOSPHERE="${{ needs.tsm05_native_export.result == 'skipped' && '1' || '0' }}" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 TMB_TSM06_DEPTH="${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && '1' || '0' }}" TMB_TSM05_PREMIUM_ATMOSPHERE="${{ needs.tsm05_native_export.result == 'skipped' && '1' || '0' }}" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
           status=${PIPESTATUS[0]}
           set -e
           if test -s "$RUNNER_TEMP/tsm05.avi"; then
@@ -604,7 +604,7 @@ jobs:
             test -s "$OUT/11_TSM05_gate_moon.png"
             cp godot/art/map01/tsm05_native/atmosphere_manifest.json "$OUT/"
           fi
-          if test "${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') && '1' || '0' }}" = 1; then
+          if test "${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && '1' || '0' }}" = 1; then
             test -s "$OUT/12_TSM06_south_approach.png"
             test -s "$OUT/13_TSM06_outer_groves.png"
             cp godot/art/map01/tsm05_native/tsm06_exterior.json "$OUT/"
