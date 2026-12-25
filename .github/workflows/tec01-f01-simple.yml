@@ -1,0 +1,71 @@
+name: TEC01 F01 simple momentum
+on:
+  push:
+    branches: [qa/dao-f01-simple-dt05-20261225]
+    paths: [.github/workflows/tec01-f01-simple.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Focused actual F01
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,subprocess,base64
+          p=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='605043082261398d33042dac925171438f9a0842'
+          checks=[];errors=[];rows=[]
+          def check(n,b):
+              checks.append([n,bool(b)])
+          with sync_playwright() as w:
+              browser=w.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},record_video_dir='evidence')
+              page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(p.as_uri());page.wait_for_function('!!window.TEC01')
+              for age in range(3):
+                  a=page.evaluate('o=>createBladeE(o).run(1.5)',dict(f01=True,age=age,level=75))
+                  b=page.evaluate('o=>createBladeE(o).run(1.5)',dict(f01=True,age=age,level=75,momentum=False))
+                  e=a['roots'][1];f=a['roots'][0]
+                  check(str(age)+' same budget and actual F01 E',a['stats']['damage']==b['stats']['damage']==300 and f['skill']=='F01' and e['skill']=='E' and e['momentumRoot']==f['id'])
+                  check(str(age)+' one momentum',a['stats']['momentumGranted']==a['stats']['momentumUsed']==1 and abs(a['stats']['timeSaved']-[.1,.15,.25][age])<1e-8)
+                  check(str(age)+' conservation',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 for r in a['roots']))
+                  rows.append(dict(age=age,stats=a['stats']))
+              for name,opts in [('immune',dict(immune=True)),('wall',dict(wall=True,move=False)),('pack',dict(scene='pack')),('six',dict(team=True))]:
+                  z=page.evaluate('o=>createBladeE(o).run(10)',dict(f01=True,age=2,level=75,**opts))
+                  check(name+' ledger',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 for r in z['roots']))
+                  if name in ['immune','wall']:check(name+' no momentum',z['stats']['momentumGranted']==0)
+                  if name=='six':check('six actual sources',len({r['owner'] for r in z['roots']})==6 and z['stats']['momentumUsed']==12)
+                  if name=='pack':check('actual broad hits',z['stats']['f01Hit']>z['stats']['f01Cast'])
+              page.evaluate("""()=>{let e=id=>document.getElementById(id);e('tecAge').value='2';e('tecMastery').value='75';e('tecF01').checked=true;e('tecScene').value='boss';TEC01.reset()}""")
+              for i in range(7):
+                  page.evaluate('TEC01.run(.05)');page.wait_for_timeout(80)
+              check('actual UI F01 hit',page.evaluate('TEC01.observe().stats.f01Paid')==200)
+              page.locator('#tecCanvas').screenshot(path='evidence/f01.png')
+              for i in range(13):
+                  page.evaluate('TEC01.run(.05)');page.wait_for_timeout(80)
+              check('actual UI next E',page.evaluate('TEC01.observe().stats.momentumUsed')==1)
+              page.locator('#tecCanvas').screenshot(path='evidence/next-e.png')
+              check('no page errors',not errors)
+              v=page.video;context.close();v.save_as('evidence/runtime.webm')
+              browser.close()
+          result=dict(checks=checks,passed=sum(x[1] for x in checks),total=len(checks),errors=errors,rows=rows)
+          Path('evidence/result.json').write_text(json.dumps(result,ensure_ascii=False));print(json.dumps(result,ensure_ascii=False))
+          assert all(x[1] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-f01-simple
+          path: evidence/
