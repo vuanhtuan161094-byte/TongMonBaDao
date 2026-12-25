@@ -52,11 +52,20 @@ def bone_order(a,b):
     while b.parent:n+=1;b=b.parent
     return n
 def set_world_rotation(b,q):
-    # A pose matrix rotation is in armature object coordinates. Preserve
-    # current evaluated head and scale so original segment lengths are intact.
-    m=b.matrix.copy();r=(arm.matrix_world.to_quaternion().inverted()@q).to_matrix().to_4x4()
-    r.translation=m.translation
-    b.matrix=r
+    # Convert desired world rotation into the native local basis without
+    # writing an artificial unit-scale pose matrix. This matters for PSK
+    # rigs imported with object scale 0.01 and intermediate twist bones.
+    # Never allow the active target action to overwrite the evaluated sample.
+    assert arm.animation_data.action is None,"target action bound during source sampling"
+    pose=b.matrix.copy()
+    rot=(arm.matrix_world.to_quaternion().inverted()@q).normalized()
+    desired=Matrix.LocRotScale(pose.translation,rot,pose.to_scale())
+    kwargs={}
+    if b.parent:
+        kwargs={"parent_matrix":b.parent.matrix,"parent_matrix_local":b.parent.bone.matrix_local}
+    local=b.bone.convert_local_to_pose(desired,b.bone.matrix_local,invert=True,**kwargs)
+    b.rotation_mode="QUATERNION"
+    b.rotation_quaternion=local.to_quaternion().normalized()
     bpy.context.view_layer.update()
 # Actual anatomical palm frames, derived from joint positions rather than
 # importer-local axes. Preserve the original hand bone and weight data.
@@ -190,6 +199,7 @@ for clip in ("guard","run","attack"):
     arm.animation_data_create();arm.animation_data.action=None
     results=[];first_hips=None;last_q={};motion_points=[]
     contact_records=[];leg_direction_records=[]
+    source_samples=[];expected_joints=[];sample_alignment=[]
     feet=["foot.R","foot.L"]
     target_palm_rest={side:palm_frame(arm,targets,side,True)[0] for side in ("L","R")}
     limb_next={k+"."+side:v+"."+side for side in ("L","R") for k,v in (("thigh","shin"),("shin","foot"),("foot","toe"))}
@@ -201,7 +211,10 @@ for clip in ("guard","run","attack"):
         f=f0+(f1-f0)*i/n
         scene.frame_set(math.floor(f),subframe=f-math.floor(f))
         bpy.context.view_layer.update()
-        # Remove previous target action while calculating fresh source frame.
+        # The target action MUST remain detached for the entire donor sampling pass.
+        # Previously keyframe_insert created an action here while scene.frame_set
+        # advanced donor time, re-evaluating target at the wrong clock.
+        assert arm.animation_data.action is None
         for b in arm.pose.bones:b.matrix_basis=rest[b.name]
         bpy.context.view_layer.update()
         hp=world_pose(donor,keys["hips"]).translation
@@ -221,6 +234,8 @@ for clip in ("guard","run","attack"):
                 d=world_pose(donor,keys[nxt]).translation-world_pose(donor,sb).translation
                 set_world_rotation(b,q)
                 align_segment(b,targets[nxt],C@d)
+                e=world(targets[nxt])-world(b)
+                if e.length>1e-7 and d.length>1e-7:sample_alignment.append(math.degrees(e.angle(C@d)))
             elif actor in ("Shenhe","Jinxi") and k.startswith("hand."):
                 side=k[-1];donor_palm,_=palm_frame(donor,keys,side)
                 set_world_rotation(b,C@donor_palm@target_palm_rest[side].inverted()@tr[k])
@@ -242,8 +257,7 @@ for clip in ("guard","run","attack"):
             q0=b.rotation_quaternion.copy()
             if k in last_q and q0.dot(last_q[k])<0:q0.negate();b.rotation_quaternion=q0
             last_q[k]=q0
-            b.keyframe_insert(data_path="rotation_quaternion",frame=i+1,group=b.name)
-            if k=="hips":b.keyframe_insert(data_path="location",frame=i+1,group=b.name)
+            # Store transforms in the second pass, after source evaluation.
         # Source-driven stance alignment. Preserve the donor's foot timing,
         # including treadmill travel in an in-place run. Correct only the
         # shared pelvis displacement toward the lower source ankle(s).
@@ -259,7 +273,7 @@ for clip in ("guard","run","attack"):
         if delta_foot.length>h*.075:delta_foot=delta_foot.normalized()*h*.075
         if delta_foot.length>h*.0001:
             hm=hip.matrix.copy();hm.translation+=arm.matrix_world.to_3x3().inverted()@delta_foot;hip.matrix=hm
-            bpy.context.view_layer.update();hip.keyframe_insert(data_path="location",frame=i+1,group=hip.name)
+            bpy.context.view_layer.update()
         after={k:(world(targets[k])-goals[k]).length/h for k in support}
         # Compare anatomical segment direction as well as historical
         # rest-offset ankle residual (the latter includes proportions).
@@ -271,19 +285,42 @@ for clip in ("guard","run","attack"):
         leg_direction_records.append(angle_err)
         if actor in ("Shenhe","Jinxi") and clip=="guard" and i==0:grip_calibrate()
         contact_records.append({"frame":i+1,"support":support,"before":before,"after":after,"pelvis_correction_h":delta_foot.length/h})
+        source_samples.append({b.name:(b.location.copy(),b.rotation_quaternion.copy(),b.scale.copy()) for b in targets.values() if b is not None})
+        expected_joints.append({k:world(targets[k]).copy() for k in mapped})
         if i in (0,n//2,n):results.append({"sample":i,"source_frame":f,"right_hand":list(world(targets["hand.R"])),"left_foot":list(world(targets["foot.L"]))})
-    baked=arm.animation_data.action;assert baked
-    baked.name=actor+"_Kevin_"+clip;baked.use_fake_user=True
-    # Donor source action must not be exported with the target.
+    # End source evaluation before creating or binding the output action.
+    donor_action_name=action.name
     remove_donor(objs)
+    assert arm.animation_data.action is None
     scene.render.fps=60;scene.render.fps_base=1
     scene.frame_start=1;scene.frame_end=n
+    # Bake every mapped transform including pelvis location. Non-pelvis
+    # location and scale are the unchanged rest values. No frame_set in
+    # this write phase, so playback cannot contaminate sampled transforms.
+    for i,row in enumerate(source_samples,1):
+        for name,(loc,rot,sc) in row.items():
+            b=arm.pose.bones[name];b.rotation_mode="QUATERNION"
+            b.location=loc;b.rotation_quaternion=rot;b.scale=sc
+            for prop in ("location","rotation_quaternion","scale"):
+                b.keyframe_insert(data_path=prop,frame=i,group=name)
+    baked=arm.animation_data.action;assert baked
+    baked.name=actor+"_Kevin_"+clip;baked.use_fake_user=True
+    replay_errors=[];replay_pts=[];replay_ankles=[]
+    for i,expected in enumerate(expected_joints,1):
+        scene.frame_set(i);bpy.context.view_layer.update()
+        replay_errors.append(max((world(targets[k])-pos).length/h for k,pos in expected.items()))
+        replay_ankles.append(max((world(targets[k])-expected[k]).length/h for k in feet))
+        replay_pts.extend(points(weighted+weapon_meshes))
+    replay_max=max(replay_errors);replay_ankle_max=max(replay_ankles)
+    # Fail closed if Blender replay differs from the actual retarget sample.
+    # Numerical tolerance is body-height relative, not a visual pass.
+    receipt.setdefault("replay_checks",{})[clip]={"max_joint_error_h":replay_max,"max_ankle_error_h":replay_ankle_max,"samples":len(expected_joints),"sampling_action_detached":True,"immediate_segment_alignment_max_deg":max(sample_alignment,default=0)}
+    save()
+    assert replay_max<.002,(clip,"bake replay mismatch",replay_max)
     # Avoid repeated five-pose exports; continuous video is already available.
     frames=[1,max(1,n//2),n] if clip=="guard" else [max(1,n//2)]
-    # Camera uses union of actual evaluated sample bounds, same scale all frames.
-    pts=[]
-    for i in frames:scene.frame_set(i);bpy.context.view_layer.update();pts.extend(points(weighted+weapon_meshes))
-    view(22,pts);bpy.context.view_layer.update();main_cam=cam.matrix_world.copy();main_scale=camd.ortho_scale
+    # Camera covers every replayed frame, not just the midpoint of attack.
+    view(22,replay_pts);bpy.context.view_layer.update();main_cam=cam.matrix_world.copy();main_scale=camd.ortho_scale
     for i in frames:
         scene.frame_set(i);bpy.context.view_layer.update()
         vn=[("motion",main_cam,main_scale)]
@@ -291,7 +328,7 @@ for clip in ("guard","run","attack"):
             p0=world(targets["hand.R"]);cam.location=p0+(front*.85+right*.52+up*.1)*h;aim(cam,p0);camd.ortho_scale=h*.38;bpy.context.view_layer.update();vn.append(("grip",cam.matrix_world.copy(),camd.ortho_scale))
             cam.location=p0+(front*.25-right*.95+up*.12)*h;aim(cam,p0);bpy.context.view_layer.update();vn.append(("grip_other",cam.matrix_world.copy(),camd.ortho_scale))
         nm=clip+"_"+str(i).zfill(4);receipt["fast_samples"].append(capture_pose(nm,i,vn,pv))
-    receipt["clips"][clip]={"source_action":action.name,"source_stance_residual_max_before_h":max(max(x["before"].values()) for x in contact_records),"source_stance_residual_max_after_h":max(max(x["after"].values()) for x in contact_records),"stance_records":contact_records,"leg_direction_error_max_deg":max(max(x.values()) for x in leg_direction_records),"source_sha256":sha,"source_frames":[f0,f1],"source_fps":fps,"duration_s":duration,"target_action":baked.name,"frames_60fps":n,"mapped_bones":len(mapped),"samples":results,"status":"BAKED_PENDING_FAST_VISUAL"}
+    receipt["clips"][clip]={"source_action":donor_action_name,"bake_replay_max_error_h":replay_max,"bake_replay_ankle_max_error_h":replay_ankle_max,"source_stance_residual_max_before_h":max(max(x["before"].values()) for x in contact_records),"source_stance_residual_max_after_h":max(max(x["after"].values()) for x in contact_records),"stance_records":contact_records,"leg_direction_error_max_deg":max(max(x.values()) for x in leg_direction_records),"source_sha256":sha,"source_frames":[f0,f1],"source_fps":fps,"duration_s":duration,"target_action":baked.name,"frames_60fps":n,"mapped_bones":len(mapped),"samples":results,"status":"BAKED_PENDING_FAST_VISUAL"}
     save()
     # Export real animated target GLB privately for continuous fast preview.
     # Temporarily adapt materials for glTF, restore the original scene
@@ -344,5 +381,5 @@ for clip in ("guard","run","attack"):
 receipt["rig_weight_signature_after"]=rig_signature();receipt["rig_weight_signature_before"]=rig_before
 assert receipt["rig_weight_signature_after"]==rig_before
 receipt["status"]="TRANSFER_BAKED_FAST_SAMPLES_PENDING_VISUAL"
-receipt["video_status"]="NOT_RENDERED; R3 acceptance requires visual grip and source stance review"
+receipt["video_status"]="NOT_RENDERED; R4 requires source-sample replay integrity and visual approval"
 save()

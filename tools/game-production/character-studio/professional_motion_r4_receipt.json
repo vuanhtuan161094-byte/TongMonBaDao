@@ -1,0 +1,32 @@
+{
+  "scope": "R4 actual bake isolation blocker",
+  "prior_commit": "9c89b89abd82763c6c3da1ea63ea2a8c70d381aa",
+  "ci": 51728419587,
+  "artifact": 17826327208,
+  "verified_video_count": 9,
+  "verified_rig_weight_unchanged": 3,
+  "visual": "HOLD",
+  "max_stance_residual_h": {
+    "Shenhe": 0.0519637517,
+    "Jiyan": 0.3091092025,
+    "Jinxi": 0.3157301446
+  },
+  "max_leg_angle_deg": {
+    "Shenhe": 32.4733,
+    "Jiyan": 120.8245,
+    "Jinxi": 120.6377
+  },
+  "observed": [
+    "Jinxi attack camera cuts off head/weapon",
+    "Jinxi grip near guard; Shenhe shaft can intersect outfit",
+    "Jiyan grip preserved"
+  ],
+  "root_cause_candidate": "Original target keyframe_insert binds target action during donor sample loop at different frame clocks; pose assignment also replaced matrix scale. Correct deterministic execution first; effect must be measured.",
+  "changes": [
+    "Detach target action for all source sampling, store native local transforms, bake separately",
+    "Convert desired rotation to bone local basis with original location/scale preserved",
+    "Verify every baked frame against pre-bake joints; max error < 0.002 body height",
+    "Camera bounds across full baked sequence"
+  ],
+  "decision": "No HD 60 FPS release or Drive master until R4 preview is verified. Do not introduce extra motion or new rig. No cancellation or unrelated changes."
+}
