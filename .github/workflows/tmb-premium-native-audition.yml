@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -543,3 +543,47 @@ jobs:
             ${{ runner.temp }}/shenhe-review/*.png
           retention-days: 3
           if-no-files-found: warn
+
+  blackmyth-color-contact:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[blackmyth-color-contact]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: blackmyth-oodle-texture-c49a66ef2d287b82808babafe4a4017754a375db
+          run-id: 51711360880
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/recovered
+      - name: Extract compact exact diffuse references from existing recovered texture artifact
+        run: |
+          python3 -m pip -q install pillow==11.3.0
+          python3 - <<'PY'
+          import os,pathlib,json,hashlib,shutil
+          from PIL import Image
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          src=root/'recovered';out=root/'color-contact';out.mkdir()
+          rec=json.loads((src/'receipt.json').read_text())
+          rows=[]
+          for row in rec['files']:
+            for d in row.get('payloads',[]):
+              if not d.get('image'):continue
+              name=d['image'].replace('\\','/')
+              file=src/name
+              if not (file.stem.lower().endswith('_d') or 'basecolor' in file.stem.lower() or 'alpha' in file.stem.lower()):continue
+              assert hashlib.sha256(file.read_bytes()).hexdigest()==d['png_sha256']
+              im=Image.open(file);im.thumbnail((1024,1024),Image.Resampling.LANCZOS)
+              dest=out/name;dest.parent.mkdir(parents=True,exist_ok=True);im.save(dest)
+              rows.append({'path':name,'source_sha256':d['png_sha256'],'review_sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'review_size':im.size})
+          shutil.copytree(src/'texture-meta',out/'texture-meta')
+          (out/'receipt.json').write_text(json.dumps({'source_run':51711360880,'status':'DOWNSAMPLED_DIFFUSE_REVIEW_ONLY','files':rows},indent=2))
+          assert rows
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blackmyth-color-contact-${{ github.sha }}
+          path: ${{ runner.temp }}/color-contact/
+          retention-days: 3
