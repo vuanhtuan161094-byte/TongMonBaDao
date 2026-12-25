@@ -20,6 +20,12 @@ var _view := Rect2()
 var _acc := 0.0
 var _missing := 0
 var source_ready := false
+var source_error := "not_configured"
+
+func _reject_source(reason: String) -> bool:
+    source_error=reason
+    print("TSM05_SOURCE_REJECT ",reason)
+    return false
 # Exterior visual routes only. Never used as canonical AStar or Save authority.
 const APPROACH_PATH := "res://data/tsm05_public_approach_routes.json"
 var _exterior_routes: Dictionary = {}
@@ -47,38 +53,45 @@ func _entry(row: Dictionary) -> Dictionary:
     return r
 
 func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
+    source_ready=false
+    source_error="configuring"
+    _ground.clear()
+    _features.clear()
+    _cache.clear()
     _source_root=source_root
     var path := source_root.path_join("manifest.json")
     if not FileAccess.file_exists(path):
-        return false
+        return _reject_source("manifest_missing: "+path)
     var parsed: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
     if not parsed is Dictionary:
-        return false
+        return _reject_source("manifest_json_invalid")
     manifest=parsed
     if manifest.get("schema")!="tmb.map01.tsm05.native_candidate.v1" or manifest.get("source_sha256")!=SOURCE_SHA or manifest.get("activation")!="HOLD_CANONICAL_SPATIAL_BINDING" or manifest.get("status")!="EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE":
-        return false
+        return _reject_source("manifest_schema_or_source_identity")
     var compounds: Array=manifest.get("compounds",[])
     var ground: Array=manifest.get("ground",[])
-    if compounds.size()!=13 or ground.is_empty() or manifest.get("extent")!=[360,340]:
-        return false
+    var extent: Array=manifest.get("extent",[])
+    # JSON numbers decode as floats; compare dimensions numerically, not Array identity.
+    if compounds.size()!=13 or ground.is_empty() or extent.size()!=2 or float(extent[0])!=360.0 or float(extent[1])!=340.0:
+        return _reject_source("inventory_or_extent: "+str([compounds.size(),ground.size(),extent]))
     var field: Dictionary=manifest["heightfield"]
     if not _verify(field):
-        return false
+        return _reject_source("heightfield_digest_or_file: "+str(field.get("file","")))
     var axes: Array=manifest["axes_px"]
     var shape: Array=field["shape"]
     _origin=_vec(manifest["origin_px"])
     _factor=float(manifest["pixel_to_world"])
     if not space.configure_grid(_vec(field["origin"]),Vector2i(int(shape[0]),int(shape[1])),float(field["step"]),FileAccess.get_file_as_bytes(source_root.path_join(str(field["file"]))).to_float32_array(),_vec(axes[0])*_factor,_vec(axes[1])*_factor,_vec(axes[2])*_factor):
-        return false
+        return _reject_source("heightfield_projection: "+str(space.status))
     var seen: Dictionary={}
     for row: Dictionary in ground:
         if not _verify(row):
-            return false
+            return _reject_source("ground_digest_or_file: "+str(row.get("file","")))
         _ground.append(_entry(row))
     for row: Dictionary in compounds:
         var key := str(row["key"])
         if seen.has(key) or not _verify(row):
-            return false
+            return _reject_source("compound_duplicate_or_digest: "+key)
         seen[key]=true
         var e := _entry(row)
         _features.append(e)
@@ -107,6 +120,8 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
     host.add_child(environment)
     environment.call("configure",space)
     source_ready=true
+    source_error=""
+    print("TSM05_SOURCE_READY ",_features.size()," compounds; ",_ground.size()," tiles")
     set_view(space.project_native(Vector2.ZERO,0.0),0.085)
     return true
 
@@ -227,7 +242,7 @@ func _process(delta: float) -> void:
         _acc=0.0
 
 func visual_receipt() -> Dictionary:
-    return {"source_sha":SOURCE_SHA,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
+    return {"source_sha":SOURCE_SHA,"source_error":source_error,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
         "weather":environment.call("living_world_receipt"),"canonical_gameplay_active":false,"activation":manifest["activation"],
         "exterior_approach_count":_exterior_routes.size(),"exterior_route_status":_exterior_route_status,
         "hold":manifest["hold"]}
