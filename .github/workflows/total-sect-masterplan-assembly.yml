@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       authorization_tag:
-        description: 'Explicit art scope tag: [tsm04-assembly], [tsm04-toolchain53] or [tsm05-craft-transfer]'
+        description: 'Explicit art scope tag: [tsm04-assembly], [tsm04-toolchain53] or [tsm05-craft-transfer], [tsm05-runtime-source]'
         required: true
         type: string
       legacy_toolchain:
@@ -19,6 +19,7 @@ on:
       - 'tools/art/original_world_factory/total_sect_masterplan_assembly.py'
       - 'tools/art/original_world_factory/tsm04_toolchain_lookdev.py'
       - 'tools/art/original_world_factory/tsm04_professional_craft_transfer.py'
+      - 'tools/art/original_world_factory/export_tsm05_native_runtime.py'
       - 'tools/art/original_world_factory/total_sect_masterplan_tsm01.json'
 permissions:
   contents: read
@@ -407,4 +408,72 @@ jobs:
             ${{ runner.temp }}/craft-output/craft_receipt.json
             ${{ runner.temp }}/craft-output/SOURCE_PIN.json
             ${{ runner.temp }}/craft-output/LICENSE
+          retention-days: 30
+
+  tsm05_native_export:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-runtime-source]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-runtime-source]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore exact new TSM05 editable source
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-craft-editable-f5bb78e819ba957bf46d365686265e189cdfe0eb
+          run-id: 51694734502
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm05-input
+      - name: Restore exact assembly road metadata
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM04-editable-832350b79594c5d74fabd6c003e9e31165ade314
+          run-id: 51590030193
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm04-input
+      - name: Cache official Blender archive
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender53-archive
+          key: tmb-blender-5.3.0-linux-x64-official-v1
+      - name: Install isolated Blender 5.3 and ABI-matched Pillow
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/blender53-archive"
+          D="$RUNNER_TEMP/blender53"
+          REL=https://download.blender.org/release/Blender5.3
+          A=blender-5.3.0-linux-x64.tar.xz
+          mkdir -p "$C" "$D" "$RUNNER_TEMP/native-export-log"
+          if [ ! -f "$C/$A" ]; then
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors "$REL/$A" -o "$C/$A"
+          fi
+          (cd "$C" && printf '%s  %s\n' 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05' "$A" | sha256sum -c -)
+          sha256sum "$C/$A" > "$RUNNER_TEMP/native-export-log/blender_archive.sha256"
+          tar -xf "$C/$A" -C "$D" --strip-components=1
+          "$D/blender" --version
+          PYVER=$("$D/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
+          test -n "$PYVER"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm53-deps" 'Pillow==13.0.0'
+      - name: Export actual new TSM05 native projection and 13 compound layers
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/tsm05-native"
+          mkdir -p "$OUT"
+          SCRIPT=tools/art/original_world_factory/export_tsm05_native_runtime.py
+          python3 -m py_compile "$SCRIPT"
+          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/tsm05-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" "$RUNNER_TEMP/tsm04-input" "$OUT" "$RUNNER_TEMP/tsm53-deps" 2>&1 | tee "$RUNNER_TEMP/native-export-log/blender.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TSM05-native-export-log-${{ github.sha }}
+          path: ${{ runner.temp }}/native-export-log/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: TSM05-native-source-${{ github.sha }}
+          path: ${{ runner.temp }}/tsm05-native/
           retention-days: 30
