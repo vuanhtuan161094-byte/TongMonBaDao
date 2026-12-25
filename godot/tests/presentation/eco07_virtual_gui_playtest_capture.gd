@@ -106,6 +106,12 @@ func _run() -> void:
         print("KK MINING NATIVE CAPTURE PASS" if not mine_source.is_empty() else "V3 FIELD NATIVE CAPTURE PASS")
         quit(0)
         return
+    if OS.get_environment("TMB_LIVING_WORLD_CAPTURE")=="1":
+        if not await _capture_living_weather(out):
+            return
+        screen.set("runtime_ready",false)
+        call_deferred("_dispose_forge_capture",0)
+        return
     if OS.get_environment("TMB_GOLDEN_SECT_CAPTURE")=="1":
         if not await _capture_golden_sect_art(out):
             return
@@ -2666,6 +2672,74 @@ func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expect
 
 # Scoped native review: existing actual buttons, physical mouse input, no
 # production transaction or earned Save. Other ECO07 modes are unchanged.
+# Same canonical game scene, same native camera and isolated Save as ECO07.
+# No independent demo or rendered mockup. Eight presets via actual UI signal.
+func _capture_living_weather(out: String) -> bool:
+    var world := screen.get("iso_world") as SectIsometricWorldV1
+    if world==null or not world.imperial_native_active:
+        return _fail("LIVING_WORLD: native MAP01 required, no fallback.")
+    var deadline := Time.get_ticks_msec()+30000
+    var env: Node2D
+    while Time.get_ticks_msec()<deadline:
+        env=screen.get("_imperial_ui02_env") as Node2D
+        if world.imperial_native_draw_logged and is_instance_valid(env):
+            break
+        await process_frame
+    if env==null or not world.imperial_native_draw_logged:
+        return _fail("LIVING_WORLD: environment or real native draw unavailable.")
+    screen.call("_art05_collapse_dock")
+    var plaza := world.imperial_space.project_native(Vector2(106,39),1.535)
+    screen.call("_apply_camera",0.78,SectMapCamera.VIEW_RECT.get_center()-plaza*0.78,false)
+    env.call("show_weather_review",true)
+    var selector := screen.find_child("LivingWeatherSelect",true,false) as OptionButton
+    if selector==null or selector.item_count!=9:
+        return _fail("LIVING_WORLD: actual preset control missing.")
+    var receipts: Array[Dictionary]=[]
+    var labels := ["dawn","noon","sunset","moon","mist","rain","storm","snow"]
+    for i in range(1,9):
+        selector.select(i)
+        selector.item_selected.emit(i)
+        # Three seconds of native playback at fixed 30fps, then real PNG.
+        for _j in range(105):
+            await process_frame
+        var proof: Dictionary=env.call("living_world_receipt")
+        if int(proof.get("preset",-1))!=i:
+            return _fail("LIVING_WORLD: selected preset mismatch.")
+        receipts.append(proof)
+        if not await _capture(out.path_join("%02d_%s.png"%[i,labels[i-1]])):
+            return false
+    # Actual lake/river at the same camera projection and source anchor.
+    var water_rows: Array=world.imperial_space.water
+    var found := false
+    for row: Dictionary in water_rows:
+        var polygon: Array=row.get("polygon",[])
+        var levels: Array=row.get("levels",[])
+        if polygon.size()<3 or levels.is_empty():
+            continue
+        var at := Vector2.ZERO
+        for raw: Array in polygon:
+            at+=Vector2(float(raw[0]),float(raw[1]))
+        at/=float(polygon.size())
+        var center := world.imperial_space.project_native(at,float(levels[0][1]))
+        screen.call("_apply_camera",0.88,SectMapCamera.VIEW_RECT.get_center()-center*0.88,false)
+        selector.select(6)
+        selector.item_selected.emit(6)
+        for _j in range(120):
+            await process_frame
+        if not await _capture(out.path_join("09_water_rain.png")):
+            return false
+        found=true
+        break
+    if not found:
+        return _fail("LIVING_WORLD: source lake unavailable.")
+    var file := FileAccess.open(out.path_join("living_world_receipt.json"),FileAccess.WRITE)
+    if file==null:
+        return _fail("LIVING_WORLD: receipt unavailable.")
+    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"native_map":true,"preset_receipts":receipts,"water_capture":found,"water_receipt":env.call("living_world_receipt"),"audio":"not evaluated in Dummy audio capture","art_status":"CANDIDATE_ONLY","resolution":[1280,720],"movie_fixed_fps":30},"  "))
+    file.close()
+    print("LIVING_WORLD_NATIVE_CAPTURE_COMPLETE")
+    return true
+
 func _capture_golden_sect_art(out: String) -> bool:
     var world := screen.get("iso_world") as SectIsometricWorldV1
     if world==null or not world.imperial_native_active or not world.imperial_space.living_source_ready:
