@@ -23,6 +23,8 @@ on:
       - 'tools/art/original_world_factory/extract_tsm05_spatial_bindings.py'
       - 'tools/art/original_world_factory/total_sect_masterplan_tsm01.json'
       - 'tools/art/original_world_factory/stage_tsm05_atmosphere.py'
+      - 'tools/art/original_world_factory/export_tsm06_exterior.py'
+      - 'godot/src/presentation/uiux/shaders/tsm06_exterior.gdshader'
       - 'godot/src/presentation/uiux/shaders/tsm05_atmosphere.gdshader'
       - 'godot/src/presentation/uiux/shaders/tsm05_celestial_water.gdshader'
 permissions:
@@ -588,6 +590,9 @@ jobs:
           assert doc["native_manifest_sha256"]==sha(native/"manifest.json")
           assert doc["projection_max_error_px"]<0.05
           assert doc["coverage"]>0.995
+          assert doc["art_revision"]=="PREMIUM_STOCHASTIC_R2"
+          assert len(doc["source_patch_origins"])>=6 and len(doc["trees"])>=100
+          assert doc["terrain_bounds"][1]>=doc["frustum_required_extent"]+60
           assert doc["locked_compounds_rendered"]==0 and not doc["full_map_rerender"]
           assert doc["core_extent"]==[360,340]
           assert doc["file"]=="tsm06_exterior_rgb.png"
