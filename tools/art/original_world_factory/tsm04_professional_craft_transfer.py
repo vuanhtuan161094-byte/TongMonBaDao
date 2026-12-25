@@ -247,8 +247,8 @@ def g1_imperial_grid():
         orig=base[row:end][mask].astype(np.float64)
         bank=ss(-4.8,-1.25,dep)*(1-ss(-.8,.7,dep))
         bankrgb=np.array([119,117,79],np.float64)+(wind[:,0]-.5)[:,None]*18
-        land=mixc(orig,bankrgb,bank*.57)
-        result=mixc(land,c,ss(-.65,.65,dep))
+        bank_color=mixc(orig,bankrgb,bank*.57)
+        result=mixc(bank_color,c,ss(-.65,.65,dep))
         base[row:end][mask]=np.uint8(np.clip(result,0,255))
         river_pixels+=int(np.count_nonzero(dep>0))
     assert river_pixels>10000
@@ -267,6 +267,7 @@ def g1_imperial_grid():
     # Level existing trees and garden instances; retain curated placement
     # except for the new formal garden clearances.
     protos={};existing=[];hidden=0
+    assert isinstance(land,bpy.types.Collection), 'Expected original landscape collection after river bake'
     for ob in list(land.objects):
         if ob.instance_type=='COLLECTION' and ob.instance_collection:
             x,y=ob.location.x,ob.location.y
