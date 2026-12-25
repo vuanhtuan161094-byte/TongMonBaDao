@@ -198,3 +198,6 @@ Parent 982b8e04 preserved; Blender spatial mesh/volume and 60 real 3D draft rend
 
 ## F03 Void Slash Premium 3D Finish R2 — 2026-12-25 ICT
 OFFLINE_3D_R2_OWNER_REVIEW_PENDING. Actual Cycles 3D refraction, volume, corrected axial contact, spatial decay. 60 rendered 512x288 source samples encoded at 1280x720/60fps; full-size peak. [Source receipt](../../../../tools/vfx/studio_v2/f03_void_slash_3d_premium_r2/README.md). Exact private archive verified; parent and existing LOCKs unchanged. No native/gameplay/Save/HOLD/main changes.
+
+## E01 Nhân Total Completion R2 — offline review candidate (2026-12-25 ICT)
+Owner C. Actual 108-frame 1280x720/60fps isolated attack, source Wuxia skeleton/weapon socket, B1 six maps plus path-history shader, original C15 keyframe/texture replay and local receiver lighting. [Exact source receipt](../../../../tools/vfx/studio_v2/sword_production/E01_NHAN_TOTAL_R2_RECEIPT.md); private Drive SHA256 verified. OFFLINE_FULL_ATTACK_CANDIDATE_OWNER_REVIEW_PENDING; native Godot 4.8 untested for this candidate, Wuxia proxy not approved game actor. Prior E01/C15 LOCK unchanged; no gameplay, Save, HOLD, CI or main changes.
