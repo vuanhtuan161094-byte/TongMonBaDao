@@ -4,7 +4,8 @@ extends Node2D
 const SPACE = preload("res://src/presentation/p3/map01_imperial_space.gd")
 const FX = preload("res://src/presentation/uiux/imperial_ui02_fx.gd")
 const QUALITY = preload("res://src/presentation/uiux/sect_quality_visual_v1.gd")
-const FLOW = preload("res://src/presentation/uiux/shaders/imperial_ui02_flow.gdshader")
+const LIVING_SKY = preload("res://src/presentation/uiux/shaders/imperial_living_sky_v1.gdshader")
+const LIVING_WATER = preload("res://src/presentation/uiux/shaders/imperial_living_water_v1.gdshader")
 const WATER_PATH := "res://art/uiux/imperial_ui02/vfx/water_reflection.png"
 const PETAL_POOL := 4
 # At 12% core overview CI348 repeatedly paid the native terrain redraw
@@ -17,6 +18,92 @@ var _water: Array[Dictionary] = []
 var _clock := 0.0
 var _enabled_last := false
 var _reduced_last := false
+# Presentation-local cycle only; no Save or canonical economy clock changes.
+# Default starts at a bright clear day. Preview is an explicit test seam,
+# not a second map or gameplay state machine.
+var _weather_clock := 0.0
+var _weather_preview := -1.0
+var _weather_surface: ColorRect
+var _weather_material: ShaderMaterial
+var _weather_last: Dictionary = {}
+
+static func living_weather_at(seconds: float) -> Dictionary:
+    var elapsed := maxf(0.0,seconds)
+    var day := fposmod(elapsed/1200.0+0.42,1.0)
+    var daylight := smoothstep(0.16,0.32,day)*(1.0-smoothstep(0.67,0.83,day))
+    var warmth := maxf(1.0-smoothstep(0.0,0.14,absf(day-0.25)),1.0-smoothstep(0.0,0.14,absf(day-0.75)))
+    var w := fposmod(elapsed,420.0)
+    var fog := smoothstep(68.0,82.0,w)*(1.0-smoothstep(112.0,126.0,w))
+    var rain := smoothstep(120.0,142.0,w)*(1.0-smoothstep(242.0,265.0,w))
+    var storm := smoothstep(176.0,195.0,w)*(1.0-smoothstep(214.0,235.0,w))
+    # Snow is a distinct visual preview; normal plains do not snow on
+    # every cycle. The caller may select it through the preview seam.
+    var snow := 0.0
+    var overcast := clampf(rain*0.72+storm*0.26+fog*0.22,0.0,1.0)
+    var wind := clampf(0.12+rain*0.28+storm*0.56,0.0,1.0)
+    var label := "Giông" if storm>0.45 else ("Mưa" if rain>0.3 else ("Sương" if fog>0.3 else "Trời quang"))
+    var period := "Đêm" if daylight<0.22 else ("Bình minh" if day<0.32 else ("Hoàng hôn" if day>0.67 else "Ban ngày"))
+    return {"daylight":daylight,"warmth":warmth,"overcast":overcast,"mist":fog+rain*0.15,
+        "rain":rain,"snow":snow,"wind":wind,"sun_side":clampf((day-0.18)/0.64,0.0,1.0),
+        "label":label+" · "+period}
+
+func set_living_weather_preview(seconds: float = -1.0) -> void:
+    _weather_preview = seconds
+
+func living_weather_snapshot() -> Dictionary:
+    return _weather_last.duplicate(true)
+
+func _configure_weather_surface() -> void:
+    # Screen-local sibling shares the EXISTING clipped map host, not the
+    # moving world transform; the HUD/actor overlay stays in its old order.
+    var host := get_parent() as Control
+    if host == null:
+        return
+    _weather_surface = ColorRect.new()
+    _weather_surface.name = "ImperialLivingWeather"
+    _weather_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    _weather_surface.color = Color.WHITE
+    _weather_material = ShaderMaterial.new()
+    _weather_material.shader = LIVING_SKY
+    _weather_surface.material = _weather_material
+    host.add_child(_weather_surface)
+    _weather_surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    _weather_surface.hide()
+
+func _exit_tree() -> void:
+    if is_instance_valid(_weather_surface) and not _weather_surface.is_queued_for_deletion():
+        _weather_surface.queue_free()
+
+func _sync_living_weather(delta: float, permitted: bool, viewport_extent: Vector2) -> void:
+    if not is_instance_valid(_weather_surface):
+        return
+    _weather_surface.visible = permitted
+    if not permitted:
+        return
+    if not QUALITY.reduced_motion and _weather_preview < 0.0:
+        _weather_clock = fposmod(_weather_clock+maxf(0.0,delta),8400.0)
+    var seconds := _weather_preview if _weather_preview>=0.0 else _weather_clock
+    var snapshot := living_weather_at(seconds)
+    # Explicit snow proof preset, not automatic seasonal simulation.
+    if _weather_preview>=8400.0:
+        snapshot["snow"]=0.85
+        snapshot["rain"]=0.0
+        snapshot["overcast"]=0.68
+        snapshot["mist"]=0.28
+        snapshot["label"]="Tuyết · Xem thử"
+    _weather_last = snapshot
+    for key: String in ["daylight","warmth","overcast","mist","rain","snow","wind","sun_side"]:
+        _weather_material.set_shader_parameter(key,float(snapshot[key]))
+    _weather_material.set_shader_parameter("phase",seconds)
+    _weather_material.set_shader_parameter("motion",0.0 if QUALITY.reduced_motion else 1.0)
+    _weather_material.set_shader_parameter("viewport_extent",viewport_extent)
+    for row in _water:
+        var mat: ShaderMaterial = row["material"]
+        for key: String in ["daylight","warmth","rain","wind","sun_side"]:
+            mat.set_shader_parameter(key,float(snapshot[key]))
+        mat.set_shader_parameter("phase",seconds)
+        mat.set_shader_parameter("motion",0.0 if QUALITY.reduced_motion else 1.0)
+
 
 func _node_fx(kind: String, opacity: float) -> Control:
     var node: Control = FX.new()
@@ -60,6 +147,7 @@ func configure(space: SPACE) -> void:
         _ridges.append({"node":_node_fx("clouds",0.40),"mode":"clouds",
             "rect":Rect2(center-Vector2(180,165),Vector2(360,130))})
     _register_water(space)
+    _configure_weather_surface()
 
 func _level(row: Dictionary, y: float) -> float:
     var levels: Array = row.get("levels",[])
@@ -127,9 +215,7 @@ func _register_water(space: SPACE) -> void:
             mesh.texture = texture
             mesh.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
             var mat := ShaderMaterial.new()
-            mat.shader = FLOW
-            mat.set_shader_parameter("motion_mode",2)
-            mat.set_shader_parameter("opacity",0.22)
+            mat.shader = LIVING_WATER
             mesh.material = mat
             add_child(mesh,true)
             move_child(mesh,0)
@@ -147,7 +233,9 @@ func _set_fx(node: Control, mode: String, rect: Rect2, active: bool) -> bool:
     return changed
 
 func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: bool) -> bool:
-    var active: bool = permitted and QUALITY.effects_enabled and camera != null and is_instance_valid(_space) and camera.zoom.x >= DETAIL_FX_MIN_ZOOM
+    var allowed: bool = permitted and QUALITY.effects_enabled and camera != null and is_instance_valid(_space)
+    _sync_living_weather(delta,allowed,viewport_extent)
+    var active: bool = allowed and camera.zoom.x >= DETAIL_FX_MIN_ZOOM
     var dirty: bool = _enabled_last != active or _reduced_last != QUALITY.reduced_motion
     _enabled_last = active
     _reduced_last = QUALITY.reduced_motion
@@ -190,13 +278,9 @@ func sync(camera: Camera2D, viewport_extent: Vector2, delta: float, permitted: b
     for row in _water:
         var node: Polygon2D = row["node"]
         var rect: Rect2 = row["rect"]
-        var mat: ShaderMaterial = row["material"]
         var visible_now: bool = view.intersects(rect)
         dirty = dirty or node.visible != visible_now
         node.visible = visible_now
-        if visible_now:
-            mat.set_shader_parameter("phase",0.0 if QUALITY.reduced_motion else _clock)
-            mat.set_shader_parameter("amplitude",0.0 if QUALITY.reduced_motion else 0.009)
         any = any or visible_now
     # Camera movement has its own viewport invalidation. Static reduced-mode
     # overlays need a redraw only when their actual visibility/anchor changes.
