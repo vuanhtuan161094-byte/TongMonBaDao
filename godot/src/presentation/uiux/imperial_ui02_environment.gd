@@ -99,6 +99,9 @@ func _configure_review(host: Control) -> void:
 func _register_road_patches(space: SPACE) -> void:
     # Small inset patches only, sampled against source surface and flatness.
     # Skip any projected feature/bridge occluder rectangle; never alter base art.
+    var white_image := Image.create(2,2,false,Image.FORMAT_RGBA8)
+    white_image.fill(Color.WHITE)
+    var white_texture := ImageTexture.create_from_image(white_image)
     for row: Dictionary in space.roads:
         var raw: Array = row.get("rect",[])
         if raw.size()!=4:
@@ -141,9 +144,7 @@ func _register_road_patches(space: SPACE) -> void:
                 node.name = "LivingRoadSurface"
                 node.polygon = points
                 # Polygon2D UV requires a texture; one shared white pixel.
-                var img := Image.create(2,2,false,Image.FORMAT_RGBA8)
-                img.fill(Color.WHITE)
-                node.texture = ImageTexture.create_from_image(img)
+                node.texture = white_texture
                 node.uv = PackedVector2Array([Vector2.ZERO,Vector2(2,0),Vector2(2,2),Vector2(0,2)])
                 var mat := ShaderMaterial.new()
                 mat.shader = LIVING_ROAD
@@ -312,18 +313,36 @@ func _register_water(space: SPACE) -> void:
     var texture := load(WATER_PATH) as Texture2D
     if texture == null:
         return
-    # True polygon lakes only. Inset source XY protects banks; reject
-    # intersection with expanded source bridge rectangles. No stream overlay.
+    # Lakes retain their verified inset masks. Streams use short sections
+    # of the actual source centerline; bridge intersections are skipped.
     for row: Dictionary in space.water:
-        if not row.has("polygon"):
-            continue
-        var polygon := PackedVector2Array()
-        for raw: Array in row["polygon"]:
-            polygon.append(Vector2(float(raw[0]),float(raw[1])))
-        if polygon.size() < 3:
-            continue
-        for inner: PackedVector2Array in Geometry2D.offset_polygon(polygon,-1.0):
-            if inner.size() < 3:
+        var candidates: Array[PackedVector2Array] = []
+        if row.has("polygon"):
+            var polygon := PackedVector2Array()
+            for raw: Array in row["polygon"]:
+                polygon.append(Vector2(float(raw[0]),float(raw[1])))
+            if polygon.size()>=3:
+                candidates.assign(Geometry2D.offset_polygon(polygon,-1.0))
+        elif row.has("line"):
+            var line: Array = row["line"]
+            var radius := float(row.get("width",0.0))*0.5-0.4
+            if radius<=0.25:
+                continue
+            for i in range(line.size()-1):
+                var a := Vector2(float(line[i][0]),float(line[i][1]))
+                var b := Vector2(float(line[i+1][0]),float(line[i+1][1]))
+                var direction := (b-a).normalized()
+                if direction.is_zero_approx():
+                    continue
+                var side := direction.orthogonal()*radius
+                var count := maxi(1,ceili(a.distance_to(b)/4.0))
+                for j in range(count):
+                    var u := a.lerp(b,float(j)/float(count))+direction*0.015
+                    var v := a.lerp(b,float(j+1)/float(count))-direction*0.015
+                    if u.distance_to(v)>0.04:
+                        candidates.append(PackedVector2Array([u-side,v-side,v+side,u+side]))
+        for inner: PackedVector2Array in candidates:
+            if inner.size()<3 or _water.size()>=120:
                 continue
             var safe := true
             for bridge: Dictionary in space.bridges:
@@ -331,36 +350,36 @@ func _register_water(space: SPACE) -> void:
                 var rect := Rect2(float(b[0]),float(b[1]),float(b[2]),float(b[3])).grow(1.0)
                 var mask := PackedVector2Array([rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)])
                 if not Geometry2D.intersect_polygons(inner,mask).is_empty():
-                    safe = false
+                    safe=false
                     break
             if not safe:
                 continue
             var points := PackedVector2Array()
-            for xy in inner:
+            for xy: Vector2 in inner:
                 var z := _level(row,xy.y)
                 if not is_finite(z):
-                    safe = false
+                    safe=false
                     break
                 points.append(space.project_native(xy,z))
             if not safe or Geometry2D.triangulate_polygon(points).is_empty():
                 continue
             var bounds := Rect2(points[0],Vector2.ZERO)
-            for point in points:
-                bounds = bounds.expand(point)
-            if bounds.size.x < 2.0 or bounds.size.y < 2.0:
+            for point: Vector2 in points:
+                bounds=bounds.expand(point)
+            if bounds.size.x<2.0 or bounds.size.y<2.0:
                 continue
             var uv := PackedVector2Array()
-            for point in points:
+            for point: Vector2 in points:
                 uv.append((point-bounds.position)/bounds.size*texture.get_size())
             var mesh := Polygon2D.new()
-            mesh.name = "ImperialWater_"+str(row.get("id","lake"))
-            mesh.polygon = points
-            mesh.uv = uv
-            mesh.texture = texture
-            mesh.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
+            mesh.name="ImperialWater_"+str(row.get("id","water"))
+            mesh.polygon=points
+            mesh.uv=uv
+            mesh.texture=texture
+            mesh.texture_repeat=CanvasItem.TEXTURE_REPEAT_DISABLED
             var mat := ShaderMaterial.new()
-            mat.shader = LIVING_WATER
-            mesh.material = mat
+            mat.shader=LIVING_WATER
+            mesh.material=mat
             add_child(mesh,true)
             move_child(mesh,0)
             mesh.hide()
