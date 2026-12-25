@@ -1,0 +1,53 @@
+name: TMB Character Studio | Premium native audition
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'tools/game-production/character-studio/premium_native_audition.py'
+      - '.github/workflows/tmb-premium-native-audition.yml'
+permissions:
+  contents: read
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        actor: [C01, C02, C03, C04, C05, C06]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio/premium_native_audition.py
+          sparse-checkout-cone-mode: false
+      - name: Install existing Blender-compatible render tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg xvfb xauth libgl1-mesa-dri
+          blender --version
+      - name: Render exact native model and motion
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ACTOR: ${{ matrix.actor }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/premium/$ACTOR"
+          xvfb-run -a -s '-screen 0 1280x720x24' blender -b -t 4 --python-exit-code 1 -P tools/game-production/character-studio/premium_native_audition.py -- "$ACTOR" "$RUNNER_TEMP/premium/$ACTOR" 2>&1 | tee "$RUNNER_TEMP/premium/$ACTOR/blender.log"
+          python3 - "$RUNNER_TEMP/premium/$ACTOR" <<'PY'
+          import sys,json,pathlib
+          p=pathlib.Path(sys.argv[1]);j=json.loads((p/'receipt.json').read_text())
+          assert j['status']=='RENDERED_PENDING_VISUAL'
+          assert (p/'front.png').stat().st_size>1000 and (p/'side.png').stat().st_size>1000
+          assert any(v['status']=='RENDERED_PENDING_VISUAL' for v in j['clips'].values())
+          print(json.dumps(j,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: premium-native-${{ matrix.actor }}-${{ github.sha }}
+          path: ${{ runner.temp }}/premium/${{ matrix.actor }}/
+          retention-days: 3
