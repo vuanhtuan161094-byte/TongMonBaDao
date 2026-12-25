@@ -13,12 +13,19 @@ uniform float wind = 0.0;
 uniform float sun_side = 0.0;
 uniform float motion = 1.0;
 uniform float storm = 0.0;
+uniform float lightning = 0.0;
+uniform float lightning_side = 0.5;
+uniform float lightning_bolt = 0.0;
 uniform bool precipitation_only = false;
 uniform vec2 viewport_extent = vec2(1280.0,720.0);
 float hash(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 vec4 over(vec4 a,vec4 b) {
     float alpha=b.a+a.a*(1.0-b.a);
     return vec4((b.rgb*b.a+a.rgb*a.a*(1.0-b.a))/max(alpha,0.0001),alpha);
+}
+float segment_dist(vec2 p, vec2 a, vec2 b){
+    vec2 d=b-a;
+    return length(p-a-d*clamp(dot(p-a,d)/max(dot(d,d),0.001),0.0,1.0));
 }
 void fragment() {
     vec2 uv=UV;
@@ -40,7 +47,22 @@ void fragment() {
     // shader pass. Roof catchment and true puddles are separate follow-ups.
     // Very gentle intermittent distant lightning; no high-contrast strobe.
     float flash=pow(max(0.0,sin(t*0.37)),48.0)*storm*motion*0.10;
-    result=over(result,vec4(0.78,0.86,0.98,flash));
+    result=over(result,vec4(0.78,0.86,0.98,precipitation_only?0.0:flash));
+    // Distant fork visible through the upper cloud bank. A single short
+    // pulse with a soft halo; actual map illumination is world registered.
+    if (precipitation_only && lightning_bolt>0.0 && motion>0.0) {
+        vec2 v=(uv-vec2(lightning_side,-0.04))*vec2(viewport_extent.x/viewport_extent.y,1.0);
+        float d0=segment_dist(v,vec2(-0.033,0.00),vec2(0.012,0.077));
+        d0=min(d0,segment_dist(v,vec2(0.012,0.077),vec2(-0.013,0.138)));
+        d0=min(d0,segment_dist(v,vec2(-0.013,0.138),vec2(0.025,0.194)));
+        d0=min(d0,segment_dist(v,vec2(0.025,0.194),vec2(0.008,0.251)));
+        float fork=segment_dist(v,vec2(-0.013,0.138),vec2(-0.054,0.191));
+        fork=min(fork,segment_dist(v,vec2(-0.054,0.191),vec2(-0.075,0.222)));
+        float halo=exp(-min(d0,fork)*78.0)*0.29;
+        float core=(1.0-smoothstep(0.0012,0.0045,d0))*0.92;
+        float branch=(1.0-smoothstep(0.0007,0.0028,fork))*0.65;
+        result=over(result,vec4(0.72,0.84,1.0,clamp(halo+core+branch,0.0,0.92)*lightning_bolt*storm));
+    }
     vec2 px=uv*viewport_extent;
     vec2 q=vec2(px.x+px.y*(0.22+wind*0.18),px.y);
     q+=vec2(t*wind*27.0,-t*(330.0+wind*90.0));
