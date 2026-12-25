@@ -1,8 +1,9 @@
 """Existing Character Studio: research-only armed source audition, 10 candidates.
 Uses original FBX/PSK meshes, skeletons, skin weights and textures. No runtime.
-Pose and grip are diagnostics, not native animation or owner acceptance.
+R2: source color and grasp refinement; three authored native-rig motion pilots.
+No original game clips are claimed; no owner acceptance or release.
 """
-import bpy, sys, pathlib, urllib.request, urllib.parse, hashlib, json, math, zipfile
+import bpy, sys, pathlib, urllib.request, urllib.parse, hashlib, json, math, zipfile, subprocess, shutil
 from concurrent.futures import ThreadPoolExecutor
 from mathutils import Vector, Matrix
 import numpy as np
@@ -55,19 +56,22 @@ def mat_preview(mat,path):
     t.image.alpha_mode="CHANNEL_PACKED"
     bs=nt.nodes.new("ShaderNodeBsdfPrincipled")
     nt.links.new(t.outputs["Color"],bs.inputs["Base Color"])
-    nt.links.new(t.outputs["Color"],bs.inputs["Emission Color"])
-    bs.inputs["Emission Strength"].default_value=.35
+    # Color fidelity: source RGB with restrained diffuse shaping, not additive overexposure.
+    em=nt.nodes.new("ShaderNodeEmission");nt.links.new(t.outputs["Color"],em.inputs["Color"]);em.inputs["Strength"].default_value=.85
+    mix=nt.nodes.new("ShaderNodeMixShader");mix.inputs[0].default_value=.30
+    nt.links.new(em.outputs[0],mix.inputs[1]);nt.links.new(bs.outputs[0],mix.inputs[2])
     bs.inputs["Roughness"].default_value=.78;bs.inputs["Alpha"].default_value=1.0
-    out=nt.nodes.new("ShaderNodeOutputMaterial");nt.links.new(bs.outputs["BSDF"],out.inputs["Surface"])
+    out=nt.nodes.new("ShaderNodeOutputMaterial");nt.links.new(mix.outputs[0],out.inputs["Surface"])
     receipt["materials"].append({"material":mat.name,"diffuse":str(path.relative_to(SRC)),"alpha":"OPAQUE_DIAGNOSTIC"})
     return True
 def resolve_wuwa(mat,folder):
     meta=next((p for p in folder.glob("*.json") if normalized(p.stem)==normalized(mat.name)),None)
+    if meta is None:meta=next((p for p in SRC.rglob("*.json") if normalized(p.stem)==normalized(mat.name.split(".")[0])),None)
     if meta is None:return None
     tex=json.loads(meta.read_text()).get("Textures",{})
     val=next((tex[k] for k in ("MainTex","PM_Diffuse","Diffuse","BaseColor","BaseColorTexture") if isinstance(tex.get(k),str)),None)
     if not val:val=next((v for v in tex.values() if isinstance(v,str) and v.split(".")[-1].endswith("_D")),None)
-    return next((p for p in folder.glob("*.png") if val and p.name.lower()==(val.split(".")[-1]+".png").lower()),None)
+    return next((p for p in folder.glob("*.png") if val and p.name.lower()==(val.split(".")[-1]+".png").lower()),None) or next((p for p in SRC.rglob("*.png") if val and p.name.lower()==(val.split(".")[-1]+".png").lower()),None)
 def materials(objs,folder,is_weapon=False):
     for o in objs:
         if o.type!="MESH":continue
@@ -76,6 +80,10 @@ def materials(objs,folder,is_weapon=False):
         if "effectmesh" in n or "eyestar" in n:o.hide_render=True;continue
         for mat in o.data.materials:
             if mat is None:continue
+            if entry["kind"]=="Wuwa" and "xingstar" in mat.name.lower():
+                # Nonphysical eye/effect overlay; source texture not shipped in this repository.
+                mat.use_nodes=True;nt=mat.node_tree;nt.nodes.clear();tr=nt.nodes.new("ShaderNodeBsdfTransparent");o0=nt.nodes.new("ShaderNodeOutputMaterial");nt.links.new(tr.outputs[0],o0.inputs["Surface"])
+                receipt["materials"].append({"material":mat.name,"status":"UNAVAILABLE_EFFECT_OVERLAY_HIDDEN"});continue
             if entry["kind"]=="Wuwa":
                 path=resolve_wuwa(mat,folder)
             elif is_weapon:
@@ -125,25 +133,161 @@ def aim_joint(b,child,desired):
     loc=b.head.copy()
     b.matrix=Matrix.Translation(loc)@q.to_matrix().to_4x4()@Matrix.Translation(-loc)@b.matrix
     bpy.context.view_layer.update()
-for side,sign in (("R",1),("L",-1)):
-    upper=bone(side+"UpperArm");lower=bone(side+"Forearm") or bone(side+"LowerArm");hand=bone(side+"Hand")
-    assert upper and lower and hand,(side,arm.name)
-    aim_joint(upper,lower,right*sign*.28+front*.13-up*.94)
-    aim_joint(lower,hand,front*(.85 if side=="R" or entry["type"]=="gauntlet" else .32)+up*(.20 if side=="R" or entry["type"]=="gauntlet" else -.90)+right*sign*.16)
-# Find hand and finger bases after the native pose; keep weapon independent.
+# R2 actual authored pose on the original skeleton. World-space anatomical
+# targets are derived from measured native joints. No rest/skin edits.
+def rig_signature():
+    j=[(b.name,b.parent.name if b.parent else None,[float(x) for row in b.matrix_local for x in row]) for b in arm.data.bones]
+    g=[(o.name,len(o.data.vertices),len(o.data.polygons),[(v.index,[(w.group,round(w.weight,7)) for w in v.groups]) for v in o.data.vertices]) for o in weighted]
+    return hashlib.sha256(json.dumps([j,g],separators=(",",":")).encode()).hexdigest()
+rig_before=rig_signature()
+rest={b.name:b.matrix_basis.copy() for b in arm.pose.bones}
+rest_world={b.name:arm.matrix_world@b.matrix.copy() for b in arm.pose.bones}
+changed=set()
+for b in arm.pose.bones:b.rotation_mode="QUATERNION"
+def reset_pose():
+    for b in arm.pose.bones:b.matrix_basis=rest[b.name]
+    bpy.context.view_layer.update()
+def mark(b):
+    if b:changed.add(b.name)
+def shift_joint(b,delta):
+    if not b:return
+    m=b.matrix.copy();m.translation+=arm.matrix_world.to_3x3().inverted()@delta;b.matrix=m;mark(b)
+    bpy.context.view_layer.update()
+def rotate_joint(b,axis,angle):
+    if not b or abs(angle)<1e-7:return
+    a=arm.matrix_world.to_3x3().inverted()@axis
+    if a.length<1e-8:return
+    loc=b.head.copy()
+    b.matrix=Matrix.Translation(loc)@Matrix.Rotation(angle,4,a.normalized())@Matrix.Translation(-loc)@b.matrix
+    mark(b);bpy.context.view_layer.update()
+def aim_mark(b,c,d):
+    if b and c:aim_joint(b,c,d);mark(b)
+def solve_chain(a,b,c,target,pole):
+    # Analytic 2-link IK, no extra bones or constraints.
+    assert a and b and c
+    A,B,C=world(a),world(b),world(c);la=(B-A).length;lb=(C-B).length
+    assert min(la,lb)>h*.005
+    v=target-A;dist=v.length
+    if dist<1e-8:return None
+    d=max(abs(la-lb)+h*.0002,min(la+lb-h*.0002,dist));v.normalize()
+    p=pole-v*pole.dot(v)
+    if p.length<1e-6:p=right-v*right.dot(v)
+    if p.length<1e-6:p=up-v*up.dot(v)
+    p.normalize();x=(la*la+d*d-lb*lb)/(2*d)
+    joint=A+v*x+p*math.sqrt(max(0,la*la-x*x))
+    aim_mark(a,b,joint-A);aim_mark(b,c,(A+v*d)-world(b))
+    return (world(c)-target).length/h
+def leg(side,target):
+    a,b,c=[bone(side+x) for x in ("Thigh","Calf","Foot")]
+    err=solve_chain(a,b,c,target,front)
+    m=arm.matrix_world.inverted()@rest_world[c.name]
+    m.translation=c.head.copy();c.matrix=m;mark(c);bpy.context.view_layer.update()
+    return err
 def palm_basis(side):
     hand=bone(side+"Hand");i=bone(side+"Finger1");p=bone(side+"Finger4");m=bone(side+"Finger2")
     assert hand and i and p and m
-    across=(world(i)-world(p)).normalized()
     along=(world(m)-world(hand)).normalized()
-    pos=(world(i)+world(p))*.5-along*h*.008
-    return hand,pos,across,along
+    across=world(i)-world(p);across-=along*across.dot(along);across.normalize()
+    inward=along.cross(across)*(1 if side=="R" else -1);inward.normalize()
+    pos=(world(i)+world(p))*.5-along*h*.012+inward*h*.008
+    return hand,pos,across,along,inward
+def wrist_roll(side,wanted):
+    hand,pos,across,along,inward=palm_basis(side)
+    d=wanted-along*wanted.dot(along)
+    if d.length<1e-6:return
+    d.normalize()
+    angle=math.atan2(along.dot(across.cross(d)),across.dot(d))
+    # Limit twist, keep hand aligned with forearm.
+    rotate_joint(hand,along,max(-1.45,min(1.45,angle)))
+def close_hand(side,amount=1):
+    hand,pos,across,along,inward=palm_basis(side)
+    for k in (1,2,3,4):
+        chain=[bone(side+"Finger"+str(k)+suffix) for suffix in ("","1","2")]
+        if any(b is None for b in chain):continue
+        for j in (0,1):
+            q=(.65,1.38)[j]*amount
+            aim_mark(chain[j],chain[j+1],along*math.cos(q)+inward*math.sin(q))
+        # Distal phalanx uses existing joint's local longitudinal axis.
+        rotate_joint(chain[2],across,(-.48 if side=="R" else .48)*amount)
+    thumb=[bone(side+"Finger0"+suffix) for suffix in ("","1","2")]
+    if all(thumb):
+        aim_mark(thumb[0],thumb[1],along*.50-across*.62+inward*.52)
+        aim_mark(thumb[1],thumb[2],along*.15-across*.72+inward*.70)
+rest_feet={side:world(bone(side+"Foot")).copy() for side in ("R","L")}
+def ease(x):x=max(0.,min(1.,x));return x*x*(3-2*x)
+def pose(clip,t):
+    reset_pose()
+    phase=2*math.pi*t
+    attack=0
+    if clip=="run":
+        dip=.043+.025*(.5+.5*math.cos(phase*2));twist=.13*math.sin(phase)
+        stride=.14;lift=.082;lean=.14
+    elif clip=="attack":
+        # authored anticipation, acceleration, strike and recovery, no game motion claim
+        keys=[(0,0),(.24,-.65),(.38,-.9),(.51,1),(.65,.73),(1,0)]
+        attack=0
+        for (x,a),(y,b) in zip(keys,keys[1:]):
+            if x<=t<=y:attack=a+(b-a)*ease((t-x)/(y-x));break
+        dip=.040+.025*abs(attack);twist=.36*attack;lean=.08+.08*max(attack,0)
+    else:
+        attack=0;dip=.040+.003*math.sin(phase);twist=.035*math.sin(phase);lean=.045
+    pelvis=bone("Pelvis");assert pelvis
+    shift_joint(pelvis,-up*h*dip+front*h*(.022*math.sin(phase) if clip=="run" else .018*max(attack,0)))
+    rotate_joint(pelvis,up,twist*.45)
+    rotate_joint(bone("Spine"),up,twist*.55);rotate_joint(bone("Spine1"),right,-lean)
+    err={}
+    for side,sign in (("R",1),("L",-1)):
+        if clip=="run":
+            u=(t+(0 if side=="R" else .5))%1
+            if u<.58:offset=stride*(1-2*u/.58);height=0.
+            else:
+                v=(u-.58)/.42;offset=stride*(-1+2*ease(v));height=lift*math.sin(math.pi*v)
+        elif clip=="attack":offset=(.045 if side=="R" else -.035)+(.09*max(attack,0) if side=="R" else 0);height=0.
+        else:offset=.045 if side=="R" else -.035;height=0.
+        target=rest_feet[side]+front*h*offset+right*h*sign*.018+up*h*height
+        err[side]=leg(side,target)
+    for side,sign in (("R",1),("L",-1)):
+        a=bone(side+"UpperArm");b=bone(side+"Forearm") or bone(side+"LowerArm");c=bone(side+"Hand")
+        assert a and b and c
+        shoulder=world(a)
+        if side=="R":
+            out=.10;fwd=.095;drop=.205
+            if entry["type"]=="gauntlet":out=.04;fwd=.16;drop=.145
+            if clip=="run":fwd+=.06*math.sin(phase);drop+=.025*math.cos(phase)
+            if clip=="attack":out+=.05*max(attack,0);fwd+=.13*attack;drop-=.04*max(attack,0)
+        else:
+            out=.06;fwd=.065;drop=.225
+            if entry["type"]=="gauntlet":out=.04;fwd=.16;drop=.145
+            if clip=="run":fwd-=.09*math.sin(phase);drop-=.025*math.cos(phase)
+            if clip=="attack":fwd-=.05*attack
+        solve_chain(a,b,c,shoulder+right*h*sign*out+front*h*fwd-up*h*drop,right*sign-up*.55)
+    # Weapon's long axis stays outside the facial silhouette, except natural
+    # travel during strike. The attachment itself remains fixed in hand space.
+    wanted=right*.85+front*.38+up*(.20 if entry["type"]=="pole" else -.32)
+    if clip=="run":wanted=right*.42-front*.75-up*.38
+    if clip=="attack":
+        wanted=(right*(.85-.35*max(attack,0))+front*(.30+.80*attack)+up*(.22-.45*max(attack,0)))
+    if entry["type"]!="gauntlet":
+        wrist_roll("R",wanted);close_hand("R")
+    else:
+        close_hand("R",.75);close_hand("L",.75)
+    # Small delayed secondary motion on existing cloth/hair roots only;
+    # not physics or collision simulation.
+    if clip!="guard":
+        for b in arm.pose.bones:
+            n=b.name.lower()
+            if any(k in n for k in ("hair","skirt","hem","sleeve")) and (b.parent is None or not any(k in b.parent.name.lower() for k in ("hair","skirt","hem","sleeve"))):
+                rotate_joint(b,right,.045*math.sin(phase-.55) if clip=="run" else -.035*math.sin(math.pi*t))
+    bpy.context.view_layer.update()
+    return err
+pose("guard",0)
 weapon_meshes=[]
+attachments=[]
 for index,rel in enumerate(entry["weapons"]):
     path=SRC/rel;objs=import_source(path);physical=materials(objs,path.parent,True);assert physical
     bpy.context.view_layer.update()
     side="L" if entry["type"]=="gauntlet" and "_L." in path.name else "R"
-    hand,pos,across,along=palm_basis(side)
+    hand,pos,across,along,inward=palm_basis(side)
     source_xyz=np.array([list(o.matrix_world@v.co) for o in physical for v in o.data.vertices])
     assert len(source_xyz)>10
     mean=source_xyz.mean(0);_,_,vh=np.linalg.svd(source_xyz-mean,full_matrices=False)
@@ -170,8 +314,10 @@ for index,rel in enumerate(entry["weapons"]):
     bpy.context.view_layer.update();mw=root.matrix_world.copy()
     root.parent=arm;root.parent_type="BONE";root.parent_bone=hand.name;root.matrix_world=mw
     bpy.context.view_layer.update()
+    attach_local=(arm.matrix_world@hand.matrix).inverted()@root.matrix_world
+    attachments.append((root,hand.name,attach_local))
     receipt["grips"].append({"weapon":rel,"hand":hand.name,"shaft_to_body_height":length/h,"position_fraction":frac,
-          "status":"GEOMETRIC_PREVIEW; finger contact and final orientation not approved"})
+          "status":"ARTICULATED_GRASP_PREVIEW; mesh contact pending visual review"})
     weapon_meshes.extend(physical)
 # Render true imported geometry. Neutral materials approximate game shaders.
 scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
@@ -180,13 +326,14 @@ try:scene.render.engine="BLENDER_EEVEE_NEXT"
 except:scene.render.engine="BLENDER_EEVEE"
 scene.render.image_settings.file_format="PNG";scene.render.image_settings.color_mode="RGB"
 scene.world=bpy.data.worlds.new("Studio neutral");scene.world.use_nodes=True
-bg=scene.world.node_tree.nodes["Background"];bg.inputs[0].default_value=(.17,.19,.23,1);bg.inputs[1].default_value=.65
-try:scene.view_settings.view_transform="Standard"
+bg=scene.world.node_tree.nodes["Background"];bg.inputs[0].default_value=(.17,.19,.23,1);bg.inputs[1].default_value=.30
+try:scene.view_settings.view_transform="Standard";scene.view_settings.exposure=-.25
 except:pass
+if hasattr(scene,"eevee") and hasattr(scene.eevee,"taa_render_samples"):scene.eevee.taa_render_samples=8
 center=(lo+hi)*.5
 camd=bpy.data.cameras.new("Armed research");cam=bpy.data.objects.new("Armed research",camd);scene.collection.objects.link(cam);scene.camera=cam;camd.type="ORTHO";camd.clip_start=max(.00001,h*.0001);camd.clip_end=max(100,h*30)
 def aim(o,t):o.rotation_euler=(t-o.location).to_track_quat("-Z","Y").to_euler()
-for name,pos,power in [("Key",front*1.8-right+up*1.6,500),("Fill",front*.7+right+up*.8,220),("Rim",-front*1.5+up*1.4,350)]:
+for name,pos,power in [("Key",front*1.8-right+up*1.6,170),("Fill",front*.7+right+up*.8,85),("Rim",-front*1.5+up*1.4,130)]:
     d=bpy.data.lights.new(name,"AREA");o=bpy.data.objects.new(name,d);scene.collection.objects.link(o);o.location=center+pos*h;aim(o,center);d.energy=power*(h/1.75)**2;d.size=h*.9
 def view(angle,pts):
     a=math.radians(angle)
@@ -197,9 +344,78 @@ def view(angle,pts):
     camd.ortho_scale=1.15*max(max(xs)-min(xs),(max(ys)-min(ys))*1280/720)
 def render(name):
     scene.render.filepath=str(OUT/(name+".png"));bpy.ops.render.render(write_still=True)
+# Render front/angle and detail, then pilot animation on three named actors.
 allpts=points(weighted+weapon_meshes)
 view(12,allpts);render("armed_front")
 view(65,allpts);render("armed_angle")
-receipt["status"]="ARMED_RENDERED_PENDING_VISUAL"
+# Additional camera focused on actual right hand and nearby weapon grip.
+hand,p0,_,_,_=palm_basis("R")
+cam.location=p0+(front*.85+right*.52+up*.10)*h;aim(cam,p0);camd.ortho_scale=h*.38
+render("grip_detail")
+receipt["status"]="BEAUTY_GRIP_RENDERED_PENDING_VISUAL"
+receipt["rig_weight_signature_before"]=rig_before
+receipt["rig_weight_signature_after"]=rig_signature()
+assert receipt["rig_weight_signature_after"]==rig_before,"native rig/weights changed"
 receipt["renders"]=[p.name for p in OUT.glob("*.png")]
+receipt["motion"]="PILOT_NOT_SELECTED"
 save()
+if actor in ("Shenhe","Jiyan","Jinxi"):
+    receipt["motion"]="AUTHORED_NATIVE_RIG_PILOT_PENDING_VISUAL"
+    receipt["clips"]={}
+    ad=arm.animation_data_create()
+    samples=[]
+    clip_specs=[("guard",60),("run",48),("attack",72)]
+    # Fixed camera, frame bounds across all three clips; avoid weapon crop.
+    for name,n in clip_specs:
+        for i in range(0,n+1,6):
+            pose(name,i/n);samples.extend(points(weighted+weapon_meshes))
+    view(22,samples)
+    fixed_camera=cam.matrix_world.copy();fixed_scale=camd.ortho_scale
+    private=SRC/"motion_work";private.mkdir(exist_ok=True)
+    actions=[]
+    for name,n in clip_specs:
+        ad.action=None
+        changed.clear()
+        records=[];grip_errors=[];ankle_errors=[]
+        # Real keyframes on source deform bones, each sample at 60 fps.
+        for i in range(n+1):
+            scene.frame_set(i+1)
+            errors=pose(name,i/n)
+            ankle_errors.extend(x for x in errors.values() if x is not None)
+            for root,bname,local in attachments:
+                expected=(arm.matrix_world@arm.pose.bones[bname].matrix)@local
+                grip_errors.append((expected.translation-root.matrix_world.translation).length/h)
+            for bname in changed:
+                b=arm.pose.bones[bname]
+                b.keyframe_insert(data_path="location",frame=i+1,group=b.name)
+                b.keyframe_insert(data_path="rotation_quaternion",frame=i+1,group=b.name)
+                b.keyframe_insert(data_path="scale",frame=i+1,group=b.name)
+        action=ad.action;assert action
+        action.name=actor+"_R2_"+name;action.use_fake_user=True;actions.append(action)
+        assert max(grip_errors,default=0)<.002,"weapon socket drift"
+        scene.frame_start=1;scene.frame_end=n
+        scene.frame_set(1);bpy.context.view_layer.update()
+        before={b.name:list(world(b)) for b in (bone("RHand"),bone("RFoot"),bone("LFoot"))}
+        cam.matrix_world=fixed_camera;camd.ortho_scale=fixed_scale
+        # Save source derivative privately for reload/round-trip check, never
+        # include copyrighted model bytes in public Actions artifact.
+        bpy.ops.wm.save_as_mainfile(filepath=str(private/(name+".blend")),compress=True)
+        scene.render.filepath=str(private/(name+"_"))
+        bpy.ops.render.render(animation=True)
+        mp4=OUT/(name+".mp4")
+        subprocess.run(["ffmpeg","-y","-v","error","-framerate","60","-start_number","1","-i",str(private/(name+"_%04d.png")),"-frames:v",str(n),"-c:v","libx264","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",str(mp4)],check=True)
+        subprocess.run(["ffmpeg","-v","error","-i",str(mp4),"-f","null","-"],check=True)
+        probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-count_frames","-select_streams","v:0","-show_entries","stream=width,height,r_frame_rate,nb_read_frames","-of","json",str(mp4)]))
+        st=probe["streams"][0];assert st["width"]==1280 and st["height"]==720 and st["r_frame_rate"]=="60/1" and int(st["nb_read_frames"])==n,st
+        receipt["clips"][name]={"frames":n,"fps":60,"seconds":n/60,"action":action.name,
+            "source":"new authored motion; not original Genshin/Wuwa clips",
+            "max_socket_translation_error_body_height":max(grip_errors,default=0),
+            "max_ankle_target_error_body_height":max(ankle_errors,default=0),
+            "root_mode":"in-place; treadmill stance travel" if name=="run" else "in-place",
+            "decode":"PASS","bake_start_joints":before,"visual":"PENDING"}
+        for f in private.glob(name+"_*.png"):f.unlink()
+        save()
+    receipt["status"]="BEAUTY_GRIP_AND_MOTION_RENDERED_PENDING_VISUAL"
+    receipt["rig_weight_signature_after"]=rig_signature()
+    assert receipt["rig_weight_signature_after"]==rig_before
+    save()

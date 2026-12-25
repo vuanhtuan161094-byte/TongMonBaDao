@@ -593,7 +593,7 @@ jobs:
   armed-roster:
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[armed-roster]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -618,7 +618,7 @@ jobs:
           export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain"
           echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1
+          sudo apt-get install -y -qq ffmpeg xvfb xauth libgl1-mesa-dri libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1
           bash tools/game-production/blender-install.sh
           echo '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe  blender-5.3.1-linux-x64.tar.xz' | (cd "$GAME_TOOLCHAIN_HOME/downloads" && sha256sum --check --strict)
           if [[ "$ACTOR" == Jiyan || "$ACTOR" == Jinxi || "$ACTOR" == Jianxin ]]; then
@@ -636,9 +636,13 @@ jobs:
           python3 - "$O" <<'PY'
           import json,pathlib,sys
           p=pathlib.Path(sys.argv[1]);j=json.loads((p/'receipt.json').read_text())
-          assert j['status']=='ARMED_RENDERED_PENDING_VISUAL'
+          assert j['status'] in ('BEAUTY_GRIP_RENDERED_PENDING_VISUAL','BEAUTY_GRIP_AND_MOTION_RENDERED_PENDING_VISUAL')
+          assert j['rig_weight_signature_after']==j['rig_weight_signature_before']
+          if j['actor'] in ('Shenhe','Jiyan','Jinxi'):
+              assert set(j['clips'])=={'guard','run','attack'}
+              assert all((p/(n+'.mp4')).stat().st_size>1000 for n in j['clips'])
           assert len(j['grips']) in (1,2)
-          assert all((p/n).stat().st_size>1000 for n in ('armed_front.png','armed_angle.png'))
+          assert all((p/n).stat().st_size>1000 for n in ('armed_front.png','armed_angle.png','grip_detail.png'))
           print(j['actor'],j['bones'],j['grips'])
           PY
       - uses: actions/upload-artifact@v4
@@ -649,6 +653,7 @@ jobs:
             ${{ runner.temp }}/armed/${{ matrix.actor }}/receipt.json
             ${{ runner.temp }}/armed/${{ matrix.actor }}/blender.log
             ${{ runner.temp }}/armed/${{ matrix.actor }}/*.png
+            ${{ runner.temp }}/armed/${{ matrix.actor }}/*.mp4
           retention-days: 3
           if-no-files-found: warn
 
