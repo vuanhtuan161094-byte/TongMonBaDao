@@ -1,0 +1,83 @@
+name: TEC01 F05 Thiet Tich DT08
+on:
+  push:
+    branches: [qa/dao-f05-dt08-20261225]
+    paths: [.github/workflows/tec01-dao-f05-dt08.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Focused F05 real guard and counter
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,hashlib,subprocess,base64,math
+          src=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          blob='e553f57a433066e3f7044632d5f32cfd0c798dee'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(n,v):
+              checks.append(dict(name=n,passed=bool(v)))
+              if not v:print('FAIL',n,flush=True)
+          def run(p,name,o,sec=2):
+              z=p.evaluate('q=>createBladeE(q.o).run(q.sec)',dict(o=dict(level=75,**o),sec=sec));st=z['stats'];rs=z['roots'];ls=z.get('guardLedger',[])
+              check(name+' HP and source accounting',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 and min(r['paid'],r['remaining'],r['discard'])>=-1e-5 for r in rs) and abs(sum(r['paid'] for r in rs)-st['damage']-st['shield'])<1e-5 and abs(sum(b['maxHp']-b['hp'] for b in z['enemies'])-st['damage'])<1e-5)
+              check(name+' guard allocation',all(abs(q['absorbed']-q['allocated']-q['available']-q['expired'])<1e-6 and q['paid']+q['discard']<=q['allocated']+1e-6 for q in ls) and all(r['blocked']<=r['capacity']+1e-6 and not r['theAwarded'] for r in rs if r.get('skill')=='F05'))
+              if 'hostileRaw' in st:check(name+' actual incoming accounting',abs(st['hostileRaw']-st['f05Blocked']-st['incoming']-st['hostileOverkill'])<1e-6 and abs(sum(a['maxHp']-a['hp'] for a in z['actors'])-st['incoming'])<1e-6)
+              cases.append(dict(name=name,stats=st,hp=[a['hp'] for a in z['actors']],ledger=ls))
+              return z
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              c=b.new_context(viewport={'width':1440,'height':900},record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              p=c.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.goto(src.as_uri());p.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              base=run(p,'no guard',dict(age=2,scene='guard'))
+              n=run(p,'Nhân',dict(age=0,f05=True,scene='guard'));ti=run(p,'Tiên',dict(age=1,f05=True,scene='guard'));th=run(p,'Thần',dict(age=2,f05=True,scene='guard'))
+              check('actual defense across realms',base['actors'][0]['hp']==25 and [q['actors'][0]['hp'] for q in [n,ti,th]]==[70,80,95] and [q['stats']['f05Reflect'] for q in [n,ti,th]]==[0,27.5,49])
+              check('physical guard holds through both hits',all(min(r['commit'] for r in q['roots'] if r.get('skill')!='F05')>=.8 for q in [n,ti]) and any(r['commit']<.45 for r in th['roots'] if r.get('skill')!='F05'))
+              tn=run(p,'Nhân turned source',dict(age=0,f05=True,scene='guardTurn'));tt=run(p,'Tiên turned source',dict(age=1,f05=True,scene='guardTurn'))
+              check('actual angle adjustment',tn['actors'][0]['hp']==65 and tt['actors'][0]['hp']==100 and tt['stats']['f05Turn']==1)
+              rear=run(p,'rear',dict(age=2,f05=True,scene='guardRear'));check('rear exposed',rear['stats']['f05Blocked']==0 and rear['actors'][0]['hp']==65)
+              a=run(p,'ally no guard',dict(age=2,scene='guardAlly',team=True));d=run(p,'ally divine',dict(age=2,f05=True,scene='guardAlly',team=True))
+              check('real ally interception',a['actors'][1]['hp']==25 and d['actors'][1]['hp']==95 and d['stats']['f05Ally']==70 and all(q['owner']==1 and q['target']==2 and q['source']==101 for q in d['guardLedger']))
+              late=run(p,'late',dict(age=2,f05=True,scene='guardLate'),3);check('expiry not shield',late['actors'][0]['hp']==75 and late['stats']['f05Expired']==35 and all(q['available']==0 for q in late['guardLedger']))
+              lost=run(p,'source lost',dict(age=2,f05=True,scene='guardSourceLost'),2);check('no remote return',lost['stats']['f05Blocked']==35 and lost['stats']['f05Reflect']==0 and lost['guardLedger'][0]['discard']==24.5)
+              im=run(p,'immune',dict(age=2,f05=True,scene='guard',immune=True));check('no immune return',im['stats']['damage']==im['stats']['f05Reflect']==im['stats']['theGain']==0)
+              neut=run(p,'neutral',dict(age=2,f05=True),8);check('no artificial threat',neut['stats']['f05Cast']==0 and neut['stats']['cast']==6)
+              mix=run(p,'mixed open',dict(age=2,f05=True,f03=True,f01=True,scene='line'));block=run(p,'mixed blocked',dict(age=2,f05=True,f03=True,f01=True,scene='lineBlocked'))
+              check('F03 dodge before guard',mix['stats']['f03Step']==1 and mix['stats']['f05Cast']==0 and mix['actors'][0]['hp']==100)
+              check('F05 fallback',block['stats']['f05Blocked']==30 and block['stats']['f03Stay']==1 and block['stats']['f01Cast']==1 and block['actors'][0]['hp']==100)
+              for name,age,scene,team,at in [('nhan',0,'guard',False,.50),('tien',1,'guard',False,.65),('than',2,'guard',False,.65),('turn',1,'guardTurn',False,.40),('ally',2,'guardAlly',True,.65),('rear',2,'guardRear',False,.50)]:
+                  p.evaluate("""o=>{let e=id=>document.getElementById(id);e('tecAge').value=String(o.age);e('tecMastery').value='75';e('tecF05').checked=true;e('tecF03').checked=false;e('tecF01').checked=false;e('tecLegacy').checked=false;e('indTeamMode').checked=o.team;e('tecScene').value=o.scene;e('indDistance').value='2.3';e('indVariant').value='auto';TEC01.reset()}""",dict(age=age,scene=scene,team=team))
+                  for i in range(round(at/.05)):
+                      p.evaluate('TEC01.run(.05)');p.wait_for_timeout(35)
+                  z=p.evaluate('TEC01.observe()');check(name+' UI',z['age']==age and 'F05' in z['family'] and z['stats']['f05Cast']==1)
+                  data=p.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')");(out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+                  if name=='ally':p.screenshot(path=str(out/'full-ui.png'))
+                  for i in range(18):p.evaluate('TEC01.run(.05)');p.wait_for_timeout(35)
+              check('no JS errors',not errors)
+              v=p.video;c.close();v.save_as(str(out/'runtime.webm'));vp=Path(v.path())
+              if vp.name!='runtime.webm':vp.unlink(missing_ok=True)
+              b.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-dao-f05-dt08-evidence
+          path: evidence/
