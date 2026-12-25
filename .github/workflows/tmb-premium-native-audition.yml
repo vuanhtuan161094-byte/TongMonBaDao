@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -639,8 +639,9 @@ jobs:
           assert j['status'] in ('BEAUTY_GRIP_RENDERED_PENDING_VISUAL','BEAUTY_GRIP_AND_MOTION_RENDERED_PENDING_VISUAL')
           assert j['rig_weight_signature_after']==j['rig_weight_signature_before']
           if j['actor'] in ('Shenhe','Jiyan','Jinxi'):
-              assert set(j['clips'])=={'guard','run','attack'}
-              assert all((p/(n+'.mp4')).stat().st_size>1000 for n in j['clips'])
+              assert j['motion']=='BLOCKED_NATIVE_CLIP_PAYLOAD_MISSING'
+              assert j['procedural_r2_disabled'] is True
+              assert not list(p.glob('*.mp4'))
           assert len(j['grips']) in (1,2)
           assert all((p/n).stat().st_size>1000 for n in ('armed_front.png','armed_angle.png','grip_detail.png'))
           print(j['actor'],j['bones'],j['grips'])

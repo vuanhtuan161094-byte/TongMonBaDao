@@ -431,63 +431,12 @@ assert receipt["rig_weight_signature_after"]==rig_before
 receipt["renders"]=[p.name for p in OUT.glob("*.png")]
 receipt["motion"]="PILOT_NOT_SELECTED";receipt["capture_mode"]=MODE;receipt["timing_s"]=timing
 save()
-if MODE=="final" and actor in ("Shenhe","Jiyan","Jinxi"):
-    receipt["motion"]="AUTHORED_NATIVE_RIG_PILOT_PENDING_VISUAL"
-    receipt["clips"]={}
-    ad=arm.animation_data_create()
-    samples=[]
-    clip_specs=[("guard",60),("run",48),("attack",72)]
-    # Fixed camera, frame bounds across all three clips; avoid weapon crop.
-    for name,n in clip_specs:
-        for i in range(0,n+1,6):
-            pose(name,i/n);samples.extend(points(weighted+weapon_meshes))
-    view(22,samples)
-    fixed_camera=cam.matrix_world.copy();fixed_scale=camd.ortho_scale
-    private=SRC/"motion_work";private.mkdir(exist_ok=True)
-    actions=[]
-    for name,n in clip_specs:
-        ad.action=None
-        changed.clear()
-        records=[];grip_errors=[];ankle_errors=[]
-        # Real keyframes on source deform bones, each sample at 60 fps.
-        for i in range(n+1):
-            scene.frame_set(i+1)
-            errors=pose(name,i/n)
-            ankle_errors.extend(x for x in errors.values() if x is not None)
-            for root,bname,local in attachments:
-                expected=(arm.matrix_world@arm.pose.bones[bname].matrix)@local
-                grip_errors.append((expected.translation-root.matrix_world.translation).length/h)
-            for bname in changed:
-                b=arm.pose.bones[bname]
-                b.keyframe_insert(data_path="location",frame=i+1,group=b.name)
-                b.keyframe_insert(data_path="rotation_quaternion",frame=i+1,group=b.name)
-                b.keyframe_insert(data_path="scale",frame=i+1,group=b.name)
-        action=ad.action;assert action
-        action.name=actor+"_R2_"+name;action.use_fake_user=True;actions.append(action)
-        assert max(grip_errors,default=0)<.002,"weapon socket drift"
-        scene.frame_start=1;scene.frame_end=n
-        scene.frame_set(1);bpy.context.view_layer.update()
-        before={b.name:list(world(b)) for b in (bone("RHand"),bone("RFoot"),bone("LFoot"))}
-        cam.matrix_world=fixed_camera;camd.ortho_scale=fixed_scale
-        # Save source derivative privately for reload/round-trip check, never
-        # include copyrighted model bytes in public Actions artifact.
-        bpy.ops.wm.save_as_mainfile(filepath=str(private/(name+".blend")),compress=True)
-        scene.render.filepath=str(private/(name+"_"))
-        bpy.ops.render.render(animation=True)
-        mp4=OUT/(name+".mp4")
-        subprocess.run(["ffmpeg","-y","-v","error","-framerate","60","-start_number","1","-i",str(private/(name+"_%04d.png")),"-frames:v",str(n),"-c:v","libx264","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",str(mp4)],check=True)
-        subprocess.run(["ffmpeg","-v","error","-i",str(mp4),"-f","null","-"],check=True)
-        probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-count_frames","-select_streams","v:0","-show_entries","stream=width,height,r_frame_rate,nb_read_frames","-of","json",str(mp4)]))
-        st=probe["streams"][0];assert st["width"]==1280 and st["height"]==720 and st["r_frame_rate"]=="60/1" and int(st["nb_read_frames"])==n,st
-        receipt["clips"][name]={"frames":n,"fps":60,"seconds":n/60,"action":action.name,
-            "source":"new authored motion; not original Genshin/Wuwa clips",
-            "max_socket_translation_error_body_height":max(grip_errors,default=0),
-            "max_ankle_target_error_body_height":max(ankle_errors,default=0),
-            "root_mode":"in-place; treadmill stance travel" if name=="run" else "in-place",
-            "decode":"PASS","bake_start_joints":before,"visual":"PENDING"}
-        for f in private.glob(name+"_*.png"):f.unlink()
-        save()
-    receipt["status"]="BEAUTY_GRIP_AND_MOTION_RENDERED_PENDING_VISUAL"
-    receipt["rig_weight_signature_after"]=rig_signature()
-    assert receipt["rig_weight_signature_after"]==rig_before
+# Owner rejected the R2 procedural motion. Preserve historical implementation
+# in Git history, not in the active renderer. Static grip previews are only
+# diagnostics until real skeletal clips and matching weapon transforms arrive.
+if actor in ("Shenhe","Jiyan","Jinxi"):
+    receipt["motion"]="BLOCKED_NATIVE_CLIP_PAYLOAD_MISSING"
+    receipt["procedural_r2_disabled"]=True
+    receipt["native_socket_candidates"]={"right":"WeaponR","left":"WeaponL"} if actor=="Shenhe" else {"right":"WeaponProp02","left":"WeaponProp01"}
+    receipt["native_socket_note"]="Source bone names and parent relation verified; grip animation and weapon-side transform not validated."
     save()

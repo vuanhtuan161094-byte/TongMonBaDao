@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "date": "2026-12-25",
+  "status": "BLOCKED_NATIVE_CLIP_PAYLOAD_MISSING",
+  "scope": "research only; no redistribution clearance; no runtime activation",
+  "procedure": "R2 authored motion disabled; no generated motion substituted; native source sockets are evidence, not grip approval",
+  "source_checks": [
+    {
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "tree_blobs": 13053,
+      "fbx": 642,
+      "native_target_clips_verified": 0
+    },
+    {
+      "repo": "zeroruka/GI-Assets",
+      "pin": "dc6c777d94070023edce9ede0d5ef3a86b009f4a",
+      "tree_blobs": 7718,
+      "fbx": 649,
+      "inspection": "six target FBX binaries; all AnimationStack=0 and AnimationCurve=0; no LFS pointer used as proof"
+    },
+    {
+      "repo": "vibra-studio/genshin-assets",
+      "pin": "8acf2f653c6841431b39968a0b0498334eb1dae1",
+      "tree_blobs": 7632,
+      "fbx": 645
+    },
+    {
+      "repo": "zhengskty/genshin-impact-Assets",
+      "pin": "a85304fa12c7f63535177c5d86ccb85c017e8d34",
+      "tree_blobs": 6435,
+      "fbx": 566
+    },
+    {
+      "repo": "peroperoroooo/wuwa-assets",
+      "pin": "0d0990927a95f310951448d104b325099833745b",
+      "psk": 160,
+      "pskx": 9,
+      "psa": 0
+    },
+    {
+      "repo": "zzanggu/wuwa-assets",
+      "pin": "01614f1f505c3263d561d33e21eaa41cc6dbe1aa",
+      "psk": 180,
+      "pskx": 10,
+      "psa": 0
+    },
+    {
+      "repo": "AKRTR465/Wuwa-Poser",
+      "pin": "13e0c5b3e580f9dab600cfdd6458ed72fe14d851",
+      "inspection": "profiles and native physics graph metadata; no motion payload; external VMD supplied by user"
+    },
+    {
+      "repo": "m6023m/GenshinSurvivor",
+      "pin": "598cca470fb9382cc1a9c21b3cc4c3e4d8d8380b",
+      "anim": 555,
+      "inspection": "Run_Shenhe.anim has empty rotation/position/euler curves, m_Sprite pointer curves and 12fps; reject as native 3D motion"
+    }
+  ],
+  "actors": {
+    "Shenhe": {
+      "model": "Avatar_Lady_Pole_Shenhe",
+      "fbx_limb_nodes": 122,
+      "body_animation_stacks": 0,
+      "body_animation_curves": 0,
+      "sockets": [
+        {
+          "name": "WeaponR",
+          "parent": "Bip001 R Hand"
+        },
+        {
+          "name": "WeaponL",
+          "parent": "Bip001 L Hand"
+        },
+        {
+          "name": "PRIVATE_WeaponRootPole",
+          "parent": "Bip001 Spine1"
+        }
+      ],
+      "config": {
+        "repo": "DimbreathBot/AnimeGameData",
+        "pin": "660786898272e87b5c80560aa4b1e0f6b7cd908c",
+        "path": "BinOutput/Avatar/ConfigAvatar_Shenhe.json",
+        "equip": {
+          "equip01": "WeaponR",
+          "equip02": "WeaponL",
+          "equip03": "WeaponL"
+        },
+        "states": [
+          "Shenhe_Attack03",
+          "Shenhe_Attack04",
+          "Shenhe_Attack05",
+          "Shenhe_ExtraAttack",
+          "Standby",
+          "RunPutaway"
+        ]
+      }
+    },
+    "Jiyan": {
+      "model": "R2T1JiyanMd10011",
+      "psk_bones": 196,
+      "raw_weights": 57691,
+      "profile_bones": 188,
+      "sockets": [
+        {
+          "name": "WeaponProp01",
+          "parent": "Bip001LHand",
+          "local_position": [
+            5.763771057,
+            8.184700012,
+            -2.53185463
+          ],
+          "raw_psk_quaternion_xyzw": [
+            0.441285551,
+            -0.357801616,
+            0.579476058,
+            -0.58433944
+          ]
+        },
+        {
+          "name": "WeaponProp02",
+          "parent": "Bip001RHand",
+          "local_position": [
+            5.68093872,
+            8.01739502,
+            1.570513725
+          ],
+          "raw_psk_quaternion_xyzw": [
+            0.698707461,
+            -0.383351177,
+            0.546264708,
+            -0.257768422
+          ]
+        }
+      ]
+    },
+    "Jinxi": {
+      "model": "R2T1JinxiMd10011",
+      "psk_bones": 203,
+      "raw_weights": 89098,
+      "profile_bones": 196,
+      "sockets": [
+        {
+          "name": "WeaponProp01",
+          "parent": "Bip001LHand",
+          "local_position": [
+            9.294643402,
+            3.857841492,
+            -1.574687004
+          ],
+          "raw_psk_quaternion_xyzw": [
+            0.370655746,
+            -0.394291729,
+            0.631083727,
+            -0.555771232
+          ]
+        },
+        {
+          "name": "WeaponProp02",
+          "parent": "Bip001RHand",
+          "local_position": [
+            8.830631256,
+            0.981948853,
+            5.736545563
+          ],
+          "raw_psk_quaternion_xyzw": [
+            0.756056249,
+            -0.367388338,
+            0.468454301,
+            -0.271947205
+          ]
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Raw PSK transforms in source coordinates; do not paste directly into Blender without importer basis conversion.",
+    "Wuwa profile and exported mesh skeleton counts differ; require name/parent/rest mapping before binding any clip.",
+    "No actual native motion clip recovered; no motion rendered or accepted.",
+    "Native socket metadata is not proof of weapon-specific attachment offset or finger contact."
+  ],
+  "next": "Use legitimately available complete skeletal motion payload and verify bind compatibility, keyframes, weapon transforms and rights; then existing Studio/Chromium fast preview. Otherwise use explicitly selected professional motion transfer."
+}
