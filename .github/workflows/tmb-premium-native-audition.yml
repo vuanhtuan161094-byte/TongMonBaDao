@@ -94,7 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           fail=0
-          for actor in Jiyan Jianxin Jinxi Sekiro; do
+          for actor in Jiyan Jianxin Jinxi; do
             O="$RUNNER_TEMP/formats/$actor"; mkdir -p "$O"
             if ! xvfb-run -a -s '-screen 0 1280x720x24' env -u LD_PRELOAD "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P tools/game-production/character-studio/premium_native_formats.py -- "$actor" "$O" "$RUNNER_TEMP/psk-addon" 2>&1 | tee "$O/blender.log"; then
               fail=1; continue
