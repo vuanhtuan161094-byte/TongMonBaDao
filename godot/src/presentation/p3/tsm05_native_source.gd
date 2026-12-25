@@ -20,6 +20,10 @@ var _view := Rect2()
 var _acc := 0.0
 var _missing := 0
 var ready := false
+# Exterior visual routes only. Never used as canonical AStar or Save authority.
+const APPROACH_PATH := "res://data/tsm05_public_approach_routes.json"
+var _exterior_routes: Dictionary = {}
+var _exterior_route_status := "HOLD_NOT_LOADED"
 
 func _vec(raw: Array) -> Vector2:
     return Vector2(float(raw[0]),float(raw[1]))
@@ -93,6 +97,7 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
         var extent:=Vector2(float(row["radius"])*65.0,maxf(36.0,float(row["height"])*28.0))
         space.imperial_fx_blossoms.append({"id":row["id"],"rect":Rect2(center-extent*0.5,extent)})
     space.ready=true
+    _load_exterior_routes()
     _extent=host.size
     _camera=Camera2D.new()
     _camera.enabled=false
@@ -104,6 +109,58 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
     ready=true
     set_view(space.project_native(Vector2.ZERO,0.0),0.085)
     return true
+
+# Project the actual road-rectangle graph onto the exported heightfield.
+# Do not substitute this for collision-checked doors, stairs or work slots.
+func _load_exterior_routes() -> void:
+    _exterior_routes.clear()
+    _exterior_route_status="HOLD_SOURCE_OR_HEIGHTFIELD"
+    if not FileAccess.file_exists(APPROACH_PATH):
+        return
+    var parsed: Variant=JSON.parse_string(FileAccess.get_file_as_string(APPROACH_PATH))
+    if not parsed is Dictionary:
+        return
+    var doc: Dictionary=parsed
+    if doc.get("schema")!="tmb.tsm05.public_approach_candidate.v1" or doc.get("source_sha256")!=SOURCE_SHA:
+        return
+    var routes: Dictionary=doc.get("routes",{})
+    if routes.size()!=13:
+        return
+    var staged: Dictionary={}
+    for feature: Dictionary in manifest["compounds"]:
+        var key := str(feature["key"])
+        var rec: Dictionary=routes.get(key,{})
+        var xy: Array=rec.get("xy",[])
+        if xy.size()<2:
+            return
+        if not _vec(xy.back()).is_equal_approx(_vec(feature["south_boundary"])):
+            return
+        var projected := PackedVector2Array()
+        for i in range(xy.size()-1):
+            var a := _vec(xy[i])
+            var b := _vec(xy[i+1])
+            var count := maxi(1,ceili(a.distance_to(b)))
+            for j in range(count+1):
+                var at := a.lerp(b,float(j)/float(count))
+                var on_road := false
+                for road: Dictionary in space.roads:
+                    if _rect(road["rect"]).grow(0.001).has_point(at):
+                        on_road=true
+                        break
+                var z: float=space.height_at(at)
+                if not on_road or not is_finite(z):
+                    return
+                var point: Vector2=space.project_native(at,z)
+                if projected.is_empty() or not projected[-1].is_equal_approx(point):
+                    projected.append(point)
+        staged[key]=projected
+    if staged.size()==13:
+        _exterior_routes=staged
+        _exterior_route_status="PROJECTED_EXTERIOR_ONLY_PHYSICAL_BINDING_HOLD"
+
+func exterior_approach_candidate(key: String) -> PackedVector2Array:
+    var path: PackedVector2Array=_exterior_routes.get(key,PackedVector2Array())
+    return path.duplicate()
 
 func set_view(center: Vector2, zoom: float) -> void:
     if not ready:
@@ -172,4 +229,5 @@ func _process(delta: float) -> void:
 func visual_receipt() -> Dictionary:
     return {"source_sha":SOURCE_SHA,"compounds":_features.size(),"ground_tiles":_ground.size(),"missing_visible":_missing,
         "weather":environment.call("living_world_receipt"),"canonical_gameplay_active":false,"activation":manifest["activation"],
+        "exterior_approach_count":_exterior_routes.size(),"exterior_route_status":_exterior_route_status,
         "hold":manifest["hold"]}
