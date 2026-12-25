@@ -131,15 +131,19 @@ wn=M['water'].node_tree.nodes.new('ShaderNodeTexNoise');wn.inputs['Scale'].defau
 wb=M['water'].node_tree.nodes.new('ShaderNodeBump');wb.inputs['Strength'].default_value=.26;wb.inputs['Distance'].default_value=.045
 M['water'].node_tree.links.new(wn.outputs['Fac'],wb.inputs['Height'])
 M['water'].node_tree.links.new(wb.outputs['Normal'],wp.inputs['Normal'])
-groups={'B':['linh_forest','mine']}
+groups={'B':['linh_forest','mine'],'G2':['talisman_study','formation_study']}
+G2=group=='G2'
+revision='G2_WORKSPACE_SOURCE_CANDIDATE' if G2 else 'TSA04_TERRAIN_CLOSURE'
 sizes={'gate':(72,54),'main_hall':(80,68),'cultivation':(60,52),'ren_than_duong':(64,54),
        'forge':(64,54),'spirit_field':(66,54),'linh_forest':(66,60),'mine':(68,58),
-       'warehouse':(62,50),'residence':(70,58),'medicine':(60,50),'guidance':(60,50)}
+       'warehouse':(62,50),'residence':(70,58),'medicine':(60,50),'guidance':(60,50),
+       'talisman_study':(46,40),'formation_study':(46,40)}
 assert group in groups
 def build(key):
     W,H=sizes[key]; hw,hh=W/2,H/2
-    scene=bpy.data.scenes.new('TSA04_'+key);scene.world=world
-    site=bpy.data.collections.new('TSA04_SITE_'+key);scene.collection.children.link(site)
+    prefix='G2' if G2 else 'TSA04'
+    scene=bpy.data.scenes.new(prefix+'_'+key);scene.world=world
+    site=bpy.data.collections.new(prefix+'_SITE_'+key);scene.collection.children.link(site)
     rng=random.Random(20261224+sum(ord(q) for q in key))
     placements=[];regions=[];new=[];features=[];r2_notes=[]
     def instance(c,name,x,y,z=0,scale=1,rot=0,provenance='R11 approved pilot module'):
@@ -412,6 +416,61 @@ def build(key):
         for y in range(-21,23,2):box('rail sleeper',0,y,.09,2.6,.30,.17,'timber',0)
         features=['continuous mountain mass with embedded real rock assets','shaded open timber mine facade','ore yard and connected haul rails']
         r2_notes.append('TSA04 no proxy core: overlapping textured source rock ridge; exterior only')
+    elif key=='talisman_study':
+        # Art-only study of the canonical shared forge workshop profession.
+        # Broad open court; real R11 preparation modules, AM/EM architecture.
+        # No actual seats, job slots, building IDs or new paid capacity.
+        pave(0,-2,30,27,'work');pave(0,-15,8,8,'axis');pave(0,13,36,9,'court')
+        asset(A(2,'JX3D academy reading hall'),'scripture preparation hall',0,13,25,11,maxh=8.5)
+        instance(gallery,'writing hall portico',0,7,.06,(1.25,1.0,1.0))
+        for side in (-1,1):
+            arcade(side*16,0,.94,90)
+            house(side*16,13,8,7)
+            # Two visually readable writing worktables under each wing.
+            # The existing R11 preparation table is reused without editing.
+            for y in (-8,1):
+                x=side*8.0
+                instance(prep,'reused ink and paper preparation table',x,y,.06,1.0)
+                # A separate large sample paper surface, not a gameplay item.
+                # Rest on an independent low display stand instead of guessing
+                # the height of the reused table's top.
+                dx=x+side*3.1
+                box('sample paper display stand',dx,y,.56,2.25,1.8,1.08,'darkwood',.06)
+                box('broad ivory paper sample',dx,y,1.115,1.85,1.30,.045,'cream',0)
+                for dy in (-.35,0,.35):
+                    box('painted cinnabar glyph stroke',dx,y+dy,1.143,1.20,.10,.012,'lacquer',0)
+                box('paper rack base',side*17,y,.42,1.4,2.9,.78,'timber',.05)
+                for z in (1.0,1.65,2.3):
+                    box('paper rack shelf',side*17,y,z,1.45,2.95,.12,'darkwood')
+                    box('stacked paper bundles',side*17,y,z+.16,1.05,2.15,.18,'cream')
+                for yy in (-1.28,1.28):
+                    box('rack upright',side*17,y+yy,1.35,.18,.18,2.65,'darkwood')
+            garden(side*18,-13,4.8);tree(side*19,-15,6,'Blossom')
+        features=['AM reading hall and R11 covered preparation modules','large paper and cinnabar sample surfaces','open central delivery aisle']
+        r2_notes.append('G2 art-only talisman workstation study; actual orders belong to primary r24_forge')
+    elif key=='formation_study':
+        # Art-only reusable formation courtyard. Actual life formation orders
+        # remain at the existing forge and install at authorized targets.
+        # No activation effects, pillars as gameplay emitters or raised ground.
+        pave(0,-1,30,29,'formation');pave(0,-16,8,8,'axis');pave(0,14,36,8,'court')
+        asset(A(2,'JX3D academy reading hall'),'array study hall',0,14,24,9,maxh=8)
+        for side in (-1,1):
+            arcade(side*17,3,.96,90)
+            instance(prep,'array instrument preparation',side*16,8,.06,.9)
+            house(side*17,14,8,6)
+            garden(side*18,-12,4.8);tree(side*19,-14,6,'Oak')
+        # The existing FL02 formation artwork is the primary silhouette:
+        # large flat rings, radial motifs, open center, no tiny tile mesh.
+        # Simple short engraved-marker silhouettes at the perimeter only.
+        for i in range(8):
+            a=math.tau*i/8;x=12.0*math.cos(a);y=-1+12.0*math.sin(a)
+            # Leave the south and north center approach free.
+            if i in (2,6):continue
+            box('stone array marker base',x,y,.14,1.85,1.85,.28,'stone_edge',.07)
+            cyl('octagonal array marker',x,y,.84,.58,1.15,'stone',8,r2=.48)
+            cyl('jade marker inset',x,y,1.46,.43,.12,'teal',8)
+        features=['flat broad eight-direction FL02 formation motif','six perimeter marker specimens; open front and rear access','reused reading hall and preparation modules']
+        r2_notes.append('G2 art-only formation study; no capacity or new life-formation destination')
     elif key=='warehouse':
         pave(0,-1,26,30,'work');pave(0,-19,10,10,'axis');pave(0,17,W-8,8,'court')
         asset(A(2,'JX3D academy reading hall'),'warehouse administration',0,19,22,9,maxh=9)
@@ -583,9 +642,11 @@ def build(key):
     scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.15
     scene.camera=views[0][1]
     bpy.ops.file.pack_all()
-    master=target/(key+'_TSA04_MASTER.blend')
+    master=target/(key+('_G2_CANDIDATE.blend' if G2 else '_TSA04_MASTER.blend'))
     bpy.data.libraries.write(str(master),{scene},fake_user=True,compress=True)
-    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','revision':'TSA04_TERRAIN_CLOSURE','parent_run':51542858640,'r2_notes':r2_notes,'key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
+    rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','revision':revision,'parent_run':51542858640,'r2_notes':r2_notes,'key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
+    if G2:
+        rec.update({'runtime_type':None,'canonical_workshop':'r24_forge','planning_only':True,'g1_master_unchanged':'172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb','new_paid_capacity':False,'new_map_placement':False,'distribution_rights':'UNVERIFIED_SOURCE_STUDY_ONLY','existing_production_master_keys':['alchemy_hall','forge','spirit_field','mine','linh_forest','warehouse']})
     def write():(target/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for name,cam in views:

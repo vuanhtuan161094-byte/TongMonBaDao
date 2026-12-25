@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       authorization_tag:
-        description: 'Explicit existing art scope tag: [tsa04-production]'
+        description: 'Explicit existing art scope tag: [tsa04-production] or [g2-production-art]'
         required: true
         type: string
   push:
@@ -17,13 +17,12 @@ permissions:
   actions: read
 jobs:
   production:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsa04-production]'))) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsa04-production]')) }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsa04-production]') || contains(github.event.head_commit.message, '[g2-production-art]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsa04-production]' || inputs.authorization_tag == '[g2-production-art]'))) }}
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
-        include:
-          - group: B
+        group: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-production-art]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g2-production-art]')) && fromJSON('["G2"]') || fromJSON('["B"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -45,6 +44,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/r11-beauty
       - name: Restore all 26 immutable source libraries and index
+        if: ${{ matrix.group == 'B' }}
         uses: actions/download-artifact@v4
         with:
           pattern: source-library-*
@@ -52,6 +52,22 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/source-library
           merge-multiple: false
+      - name: Restore exact full source index only for G2
+        if: ${{ matrix.group == 'G2' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: source-library-index
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-library/source-library-index
+      - name: Restore only EM-AM component bytes needed for G2
+        if: ${{ matrix.group == 'G2' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: source-library-em-am
+          run-id: 51393491171
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/source-library/source-library-em-am
       - name: Install pinned Blender and Pillow
         shell: bash
         run: |
@@ -79,7 +95,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: TSA04-beauty-${{ matrix.group }}-${{ github.sha }}
+          name: ${{ matrix.group == 'G2' && 'G2-production-beauty' || 'TSA04-beauty' }}-${{ matrix.group }}-${{ github.sha }}
           path: |
             ${{ runner.temp }}/tsa-output/**/*.png
             ${{ runner.temp }}/tsa-output/**/receipt.json
@@ -88,7 +104,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && matrix.group == 'B' }}
         with:
           name: TSA04-editable-linh_forest-${{ github.sha }}
           path: |
@@ -98,7 +114,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && matrix.group == 'B' }}
         with:
           name: TSA04-editable-mine-${{ github.sha }}
           path: |
@@ -106,4 +122,24 @@ jobs:
             ${{ runner.temp }}/tsa-output/mine/FL02_SITE_ARTWORK.png
             ${{ runner.temp }}/tsa-output/mine/receipt.json
           if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && matrix.group == 'G2' }}
+        with:
+          name: G2-editable-talisman_study-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/talisman_study/*.blend
+            ${{ runner.temp }}/tsa-output/talisman_study/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/talisman_study/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && matrix.group == 'G2' }}
+        with:
+          name: G2-editable-formation_study-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/tsa-output/formation_study/*.blend
+            ${{ runner.temp }}/tsa-output/formation_study/FL02_SITE_ARTWORK.png
+            ${{ runner.temp }}/tsa-output/formation_study/receipt.json
+          if-no-files-found: error
           retention-days: 30
