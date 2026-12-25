@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -450,5 +450,47 @@ jobs:
         with:
           name: blackmyth-native-beauty-${{ matrix.actor }}-${{ github.sha }}
           path: ${{ runner.temp }}/blackmyth-beauty/${{ matrix.actor }}/
+          retention-days: 5
+          if-no-files-found: warn
+
+  blackmyth-motion-library:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[blackmyth-game-motion]') }}
+    runs-on: windows-2022
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/game-production/character-studio/blackmyth_wk_nlt_catalog.json
+            tools/game-production/character-studio/blackmyth_motion_library.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: blackmyth-conversion-efa5063d7fc808e89187f8961810ad8571d73d7b
+          run-id: 51708430931
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/blackmyth-prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: blackmyth-editor-source-d1c4336600db159de99755dc6bb959cc3d73f4a3
+          run-id: 51710002799
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/blackmyth-motion-source
+      - name: Extend exact native motion library; reuse recovered skeletons and source JSON
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -X utf8 tools/game-production/character-studio/blackmyth_motion_library.py "$env:RUNNER_TEMP/blackmyth-prior" "$env:RUNNER_TEMP/blackmyth-motion-source" "$env:RUNNER_TEMP/blackmyth-motion-library"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blackmyth-wk-nlt-motion-${{ github.sha }}
+          path: ${{ runner.temp }}/blackmyth-motion-library/
           retention-days: 5
           if-no-files-found: warn
