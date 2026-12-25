@@ -205,9 +205,15 @@ func _preset_weather(index: int) -> Dictionary:
 func _configure_review(host: Control) -> void:
     _weather_panel = PanelContainer.new()
     _weather_panel.name = "LivingWorldReview"
-    _weather_panel.position = Vector2(16,92)
     _weather_panel.z_index = 6
     host.add_child(_weather_panel)
+    # Right-hand lower map corner, below the onboarding card and away
+    # from the district rail. Keep the host's existing modal clipping.
+    _weather_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+    _weather_panel.offset_left = -208.0
+    _weather_panel.offset_top = -190.0
+    _weather_panel.offset_right = -16.0
+    _weather_panel.offset_bottom = -16.0
     var box := VBoxContainer.new()
     _weather_panel.add_child(box)
     _weather_label = Label.new()
