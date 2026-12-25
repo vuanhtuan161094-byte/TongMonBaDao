@@ -2697,11 +2697,15 @@ func _capture_tsm05_source(out: String) -> void:
         return
     var env: Node2D=layer.get("environment")
     var premium: bool=OS.get_environment("TMB_TSM05_PREMIUM_ATMOSPHERE")=="1"
+    var depth: bool=OS.get_environment("TMB_TSM06_DEPTH")=="1"
+    if depth and (layer.call("visual_receipt") as Dictionary).get("natural_world_depth",{}).is_empty():
+        _fail("TSM06: registered exterior source unavailable.")
+        return
     if premium and (layer.call("visual_receipt") as Dictionary).get("premium_atmosphere",{}).is_empty():
         _fail("TSM05 premium optical fields missing; do not use legacy filter.")
         return
     var label:=Label.new()
-    label.text="TSM05 · ATMOSPHERE V3 · GAMEPLAY HOLD" if premium else "TSM05 · NATIVE SOURCE · GAMEPLAY BINDING HOLD"
+    label.text="TSM06 · NATURAL WORLD DEPTH · GAMEPLAY HOLD" if depth else ("TSM05 · ATMOSPHERE V3 · GAMEPLAY HOLD" if premium else "TSM05 · NATIVE SOURCE · GAMEPLAY BINDING HOLD")
     label.position=Vector2(16,12)
     label.z_index=20
     label.add_theme_color_override("font_color",Color("fff2ca"))
@@ -2710,7 +2714,7 @@ func _capture_tsm05_source(out: String) -> void:
     label.add_theme_constant_override("shadow_offset_y",2)
     host.add_child(label)
     var space=layer.get("space")
-    layer.call("set_view",space.project_native(Vector2.ZERO,0.0),0.065)
+    layer.call("set_view",space.project_native(Vector2.ZERO,0.0),0.049 if depth else 0.065)
     env.call("set_living_weather_preset",2)
     for _i in range(45):
         await process_frame
@@ -2725,6 +2729,8 @@ func _capture_tsm05_source(out: String) -> void:
     var names:=["dawn","noon","sunset","moon","mist","rain","storm","snow"]
     var receipts: Array[Dictionary]=[]
     for i in range(1,9):
+        if depth and i not in [1,2,4,5,6]:
+            continue
         selector.select(i)
         selector.item_selected.emit(i)
         for _j in range(105):
@@ -2769,6 +2775,26 @@ func _capture_tsm05_source(out: String) -> void:
                 return
         wet_view=true
         break
+    if depth:
+        selector.select(2)
+        selector.item_selected.emit(2)
+        layer.call("set_view",space.project_native(Vector2(0,184),0.0),0.19)
+        for _i in range(105):
+            await process_frame
+        if not await _capture(out.path_join("12_TSM06_south_approach.png")):
+            return
+        var start: Vector2=space.project_native(Vector2(0,184),0.0)
+        var finish: Vector2=space.project_native(Vector2(-104,-192),3.0)
+        for k in range(100):
+            var t:=smoothstep(0.0,1.0,float(k)/99.0)
+            layer.call("set_view",start.lerp(finish,t),lerpf(0.19,0.13,t))
+            await process_frame
+        selector.select(5)
+        selector.item_selected.emit(5)
+        for _i in range(105):
+            await process_frame
+        if not await _capture(out.path_join("13_TSM06_outer_groves.png")):
+            return
     var file:=FileAccess.open(out.path_join("tsm05_source_runtime_receipt.json"),FileAccess.WRITE)
     if file==null:
         _fail("TSM05 source receipt missing.")
