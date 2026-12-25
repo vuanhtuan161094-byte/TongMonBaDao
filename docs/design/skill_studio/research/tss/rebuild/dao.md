@@ -138,3 +138,62 @@ All use E and four F, P rights automatic only when actually learned; no loadout 
 6. P02/P04/P26 rewritten to avoid kill/miss/rear-only dependency; P12/P18 situational by identity, do not give free proc on standing Boss. Each individual form must prove value in ordinary encounters or explicit specialized niche; no universal optimality. 
 ### Evidence gate and next step
 Read 29 original sections, matched ID coverage 29/29; six distinct four-F sets, union15/15 F. This is a structural check, not simulation. All named prior coefficients, exact cooldown, range, cap, typed defense/learning mapping, skill source, 15 milestone detail and numbers OPEN. No browser, engine or VFX execution in this scope. Keep TEC01/DT02 unchanged, reuse existing framework for individual SK05–06, actual six actors and Utility AI only when implemented. Next E Đoạn Nhạc SK02–06, use body/blade vs intent/edge tradeoff; then prioritize F05/F08/F15/F20/F29 to verify two contested resource systems, review each with full card. No Studio new, duplicate QA, Save, native coefficients or main merge.
+
+
+## DT03 — E ĐOẠN NHẠC · CREATIVE PRODUCTION — 2026-12-25
+**SK02–04 CANDIDATE / SK05 IMPLEMENTED TEC01 CONCEPT / SK06 DIRECT JS PASS, BROWSER PENDING / SK07 OWNER OPEN.** Owner selects A from DT02. Baseline PR72 400118c5c17e420d12b1898c3ba4e320381dfeb2; DT02 source 973d349351df02de1de2c79463e90097dc1f8d26. Original E comparator in review/dao.md bb0387d0b4cbf656623e47c2b990db88e474cc76. No old numerical lock revived.
+
+### 01 — Identity and role
+E · Đoạn Nhạc · Đao Tu · ordinary · Kim candidate · direct close-range slash. Nhân Đoạn Nhạc Trầm Phách, Tiên Hồi Kình Thu Đao, Thần Đao Cương Hợp Thân. Establish actual blade contact, finite Đao Thế, meaningful inward/outer blade and bounded choice. E available without accrued Thế; no separate resource bar for Ý or Cương. No remotely flying sword, poison or extra hidden damage. Only E implemented; other 28 identities remain DT02 candidates.
+
+### 02 — Learning and prerequisites
+Original R1/R11/R21 are comparison labels, not native admission. Lawful ordinary E source and realm lineage must be mapped in actual engine; teacher/source ID, paid study, rarity, XP threshold/rate, gear, actual realm cap OPEN. Prior age100 inherited at next age local1; no duplicate unlocked form. E-only solo/six review assumes learned E; no fabricated learning, no passive slot.
+
+### 03 — Numerical card (all numbers research fixtures, NOT balance)
+One root illustrative 100 budget (not actual attack coefficient). Original 1.35s nominal cycle retained for comparison; first contact .30 after commit, Tiên second .55, remainder30; recall can end at start+1.05 with actual movement right during telegraphed window. Nominal 2-cell candidate; geometry max center-to-hull reach2.15, target circle admission, separate aim distance and no projectile. Chop half-angle32.5°, return53°, divine wide52°, focus narrow line halfwidth.28 plus actual target radius, same radial admission; focus first living body along nearest-distance ordering among valid line candidates, including immune blocker; broad divide same part among valid bodies. Inner effective gap <.9 pays .65 share, remainder discarded; outer pays full eligible share. No global cap3 targets. Move candidate .07/50ms, real LOS, body collision. No tuning of original old R1/R11/R21 coefficients; exact range/cycle/weight all OPEN. Mastery all 15 slots below, no invented growth. 
+### 04 — Activation and lifecycle
+Owner selects nearest lawful target within reach/LOS, locks origin+angle at commit; time and shape fixed except explicit Tiên recall of unpaid return. At impact independently intersect actual target circle with geometry, not previously assumed hit. Root grant100 split or whole; per-part share pays actual shield then actual HP, overkill/inner loss/immune/no-contact goes discard once. Death prior to payment discards. No retargeting after lock, no free follow-up, no extra root. At most one positive HP or actual shield contact grants one owner-local Đao Thế per root under candidate cap3 and expiry4.5s; no shield-unused/immune/hit animation gain, independent owner stacks. No spent-resource consumer yet; cap/rate/expiry not locked. 
+Nhân: one committed cut 100. Tiên50: 70 chop at .30, 30 held until .55 for broader reverse contact, actual position rechecked. If legal target missing or public warning intersects current position, abandon unpaid part for lawful thu đao; warning permits bounded .07 steps until actual hit time, no invulnerability/teleport. Thần50: chooses 100 first-body focus or shared wider arc based on actual bodies at commit, one contact; no simultaneous inherited return. Prior-age form selectable for research, not a new equipment slot. Both forms retain body-anchored cương, same nominal range/cycle/budget. 
+### 05 — Random effects / rare
+No random proc or crit/LS in fixture, no synthetic dodge. Immunity explicit comparator. Rare events and mastery rarity unapproved. Deterministic test target motion and warning are named scenario inputs, not claimed game AI. No actual enemy attack loop outside single warning case; don't infer long-farm survival.
+### 06 — Mastery and evolution
+|Age|L1|L25|L50|L75|L100|
+|---|---|---|---|---|---|
+|Nhân|Trầm Phách|Tinh luyện OPEN|Giữ đường bổ|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Tiên|Kế thừa Nhân100|Tinh luyện OPEN|Hồi Kình Thu Đao|Tinh luyện/Trọng Nhận choice OPEN|Viên mãn curve OPEN|
+|Thần|Kế thừa Tiên100|Tinh luyện OPEN|Đao Cương Hợp Thân|Tinh luyện OPEN|Viên mãn curve OPEN|
+Level gates implemented for inherited forms at 50; numeric growth and other milestone changes deliberately OPEN, not 15 unique mechanisms. Practice XP actual lawful receipt policy OPEN. 
+### 07 — Specialization
+Automatic contextual focus/wide is a shape decision, NOT separately equipped specializations. Research forced focus/wide/return/inherit controls only. Old L75 Trọng Nhận longer-cycle wider arc not selected; would overlap wide authority and needs distinct tradeoff first. Optional specialization unlock/switch/cost OPEN. No user micromanagement.
+### 08 — Combat / stat interactions
+Kim candidate, no native elemental coefficients, DEF, crit, LS, equipment, +25, Pháp bảo, Phù, Chân văn consumer lock. Actual shield-only receipt and HP distinct. E Thế root admission future F01/F19/P18 dedup; F15/F20/F06 consumers not implemented. P02 sustain, P04 prelock aim, P07 stance, P12 movement, P26 source ledger all still DT02 directions. Do not grant their effects or reflection artificially. Root budget invariant grant=paid+remaining+discard+neutralized. No universal raw bonus or ignored wall. 
+### 09 — AI / roles / counterplay
+Default stand and cut stationary Boss; no forced step to create proc. Actual eligible range/LOS; stand-off not yet full utility engine, approach only if no lawful contact. Tiên abandon only if no target or public zone currently intersects, use same actual movement and pay tradeoff; Thần evaluates current wide count, choose focus if only one. Six autonomous owners separate clocks, Thế, HP, root and contact. Pack fixtures use actual flanking bodies; not balanced full E+4F or 13 P. Enemy movement invalidates old angle; wall blocks, immune first body cannot be bypassed by focus. Real general enemy navigation, threat board, long-hunt and full Utility AI remain OPEN. 
+### 10 — Presentation
+[TEC01 Đao Tu E entry](../../Dao_Tu_Total_Creative_Design_DT03.html): school adapter of existing FC01 canvas renderer, copy exact atlas/ground/projection code from pinned poison blob b26e3f43531569ff644cd39ebc34a15bbc07fea6 with saber hand socket and camera fit adaptation. Existing school sources untouched. Same 1280x720, 50:26 projection, actual step/commit/swing/hit log, realm/mastery selector, 1/6 mode, camera/grid/hitmask and speed. Saber attached to hand, swing phase tied to actual contact times, visible owner Thế, actual HP/guard. Concept vectors only; no production VFX/3D/animation, SFX, owner Beauty First acceptance. Entry page is school-specific adapter, not new Studio/engine. 
+### 11 — Evidence and blockers
+Research source links verified in this turn: IWUF Daoshu / Taolu https://www.iwuf.org/en/sport-wushu/competitive-wushu/taolu/ and World Games https://www.theworldgames.org/nh/en/News/SportBackground?rsc=WUS ; JX3 official Bá Đao guide https://jx3.xoyo.com/show-3850-124-1.html ; VLTK2 Minh Giáo https://volam2.vnggames.com/cam-nang/mon-phai/minh-giao.html ; VLTK1 Mobile Thiếu Lâm Đao https://volamm.vnggames.com/tuyet-hoc/thieu-lam/chieu-thuc-vo-hoc-he-phai-thieu-lam-dao-phap.html ; fictional layered force in Thôn Phệ Tinh Không https://hetushu.com/book/15/10418.html ; fictional blade intent condensed into cương https://read.zongheng.com/chapter/1593084/111446745.html . Original synthesis: actual blade chop/return and commitment, finite remaining force not fictional multiplicative stacking, no stance-switch complexity or unlimited rage; focus/wide uses same grant. PC VLTK1 not independently verified. 
+Source commits 4fda3be6dc37883d8f5106e5dcd56938d4190ab2 and 70176dfc4eb243bd113d2b1acdebfbe7a04e8266, candidate exact blob 8c957febd50c2e3ed9bdc97debb33ee5046acb7c. Direct JS results: neutral 8s 6 roots and 600 HP for each realm; Tiên12 receipts / 6 returns; Thần6 focus, one root one grant; six owners36 roots3600 HP. Broad pack 8s 300+300 across two bodies vs focus600 on one, same total. Inner case130 HP vs outer200 at3s, shield60 plus HP140, immune no damage/Thế, static wall no cast; actual moving target after first chop70 paid/30 discard, one recall. Warning 2s auto170 damage/100 HP vs forced return200 damage/82 HP; five actual .07 steps. All tested source ledger balances. Targeted browser workflow51704833104 pending at this note, not PASS yet. E-only candidate; F/P, full utility, navigation, native typed defense, source, curves, Save and art OPEN. 
+### 12 — Decision
+Owner authorized production research, not final coefficients or individual SK07 approval. Preserve DT02 boundaries. Candidate names/geometry/Thế and two tradeoffs proposed; review whether divine needs stronger qualitative identity without creating a free proc, and whether recall remains appropriately rare rather than mandatory movement. Next F01 Khai Sơn or deepen E based on owner. No engine, Studio new, VFX production, native activation, coefficient lock, merge main.
+### 18-item checklist (scoped DT03, no false final PASS)
+|#|Item|State / receipt|
+|---|---|---|
+|01|Identity/role|DESIGN CANDIDATE E ordinary, Kim candidate|
+|02|Research|VERIFIED listed martial/game/fiction references, PC VLTK1 OPEN|
+|03|Critique|DONE old range/rage/kill-independent constraints; no copied multipliers|
+|04|Original synthesis|CANDIDATE three distinct committed shapes|
+|05|Battle payoff|JS actual HP/guard/recall and distribution examples|
+|06|Learning|OPEN native authorized source, XP/cost/time|
+|07|Evolution|15 cells documented; actual 50 gates, growth OPEN|
+|08|Specialization|Contextual shape only; optional mode OPEN|
+|09|Chance/rare|No extra random rights in fixture; native crit/rare OPEN|
+|10|Range/timing|Implemented fixture geometry and event clocks, balance OPEN|
+|11|Lifecycle/interaction|Actual finite root/Thế, other skills OPEN|
+|12|AI/PvE|Stand Boss, pack, 1/6 E-only; full AI OPEN|
+|13|Art/readability|Concept adapter, native production HOLD|
+|14|Movement preview|Actual TEC01 adapter, Chromium pending|
+|15|Counterfactual|JS source budget and matched warning/shape, native OPEN|
+|16|Keep/reject|Keep grounded blade/finite Thế, reject free extra hits/stacks|
+|17|Open questions|Geometry, divine depth, optional specialization, native, mastery|
+|18|Owner decision|SK07 OPEN; no native/art lock|
