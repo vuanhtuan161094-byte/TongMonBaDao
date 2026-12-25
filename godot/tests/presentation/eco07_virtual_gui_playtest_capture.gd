@@ -22,6 +22,11 @@ func _run() -> void:
     if DirAccess.make_dir_recursive_absolute(out) != OK:
         _fail("Cannot create QA output directory: " + out)
         return
+    # TSM05 uses the existing native capture runner, not a new studio.
+    # This source-only gate deliberately does not initialize old map gameplay.
+    if OS.get_environment("TMB_TSM05_SOURCE_CAPTURE")=="1":
+        await _capture_tsm05_source(out)
+        return
     _cleanup()
     var living_sect_source := OS.get_environment("TMB_LIVING_SECT_SAVE")
     var field_source := OS.get_environment("TMB_FIELD_VISUAL_SOURCE")
@@ -2674,6 +2679,86 @@ func _living_sect_p1a_frame(out: String,actor: DiscipleState,name: String,expect
 # production transaction or earned Save. Other ECO07 modes are unchanged.
 # Same canonical game scene, same native camera and isolated Save as ECO07.
 # No independent demo or rendered mockup. Eight presets via actual UI signal.
+func _capture_tsm05_source(out: String) -> void:
+    DisplayServer.window_set_size(Vector2i(1280,720))
+    var host:=Control.new()
+    host.name="TSM05NativeSourceReview"
+    host.size=Vector2(1280,720)
+    host.clip_contents=true
+    root.add_child(host)
+    var layer: Node2D=load("res://src/presentation/p3/tsm05_native_source.gd").new()
+    host.add_child(layer)
+    if not bool(layer.call("configure",host)):
+        _fail("TSM05 source manifest or native assets missing; no old map fallback.")
+        return
+    var env: Node2D=layer.get("environment")
+    var label:=Label.new()
+    label.text="TSM05 · NATIVE SOURCE · GAMEPLAY BINDING HOLD"
+    label.position=Vector2(16,12)
+    label.z_index=20
+    label.add_theme_color_override("font_color",Color("fff2ca"))
+    label.add_theme_color_override("font_shadow_color",Color.BLACK)
+    label.add_theme_constant_override("shadow_offset_x",2)
+    label.add_theme_constant_override("shadow_offset_y",2)
+    host.add_child(label)
+    var space=layer.get("space")
+    layer.call("set_view",space.project_native(Vector2.ZERO,0.0),0.065)
+    env.call("set_living_weather_preset",2)
+    for _i in range(45):
+        await process_frame
+    if not await _capture(out.path_join("00_TSM05_overview.png")):
+        return
+    layer.call("set_view",space.project_native(Vector2(0,30),0.8),0.23)
+    env.call("show_weather_review",true)
+    var selector:=host.find_child("LivingWeatherSelect",true,false) as OptionButton
+    if selector==null or selector.item_count!=9:
+        _fail("TSM05: existing weather control missing.")
+        return
+    var names:=["dawn","noon","sunset","moon","mist","rain","storm","snow"]
+    var receipts: Array[Dictionary]=[]
+    for i in range(1,9):
+        selector.select(i)
+        selector.item_selected.emit(i)
+        for _j in range(105):
+            await process_frame
+        var proof: Dictionary=layer.call("visual_receipt")
+        if int(proof.get("missing_visible",-1))!=0 or int(proof.get("compounds",0))!=13:
+            _fail("TSM05 visual layers missing.")
+            return
+        receipts.append(proof)
+        if not await _capture(out.path_join("%02d_TSM05_%s.png"%[i,names[i-1]])):
+            return
+    var wet_view:=false
+    for row: Dictionary in space.water:
+        var polygon: Array=row.get("polygon",[])
+        var levels: Array=row.get("levels",[])
+        if polygon.size()<3 or levels.is_empty():
+            continue
+        var center:=Vector2.ZERO
+        for point: Array in polygon:
+            center+=Vector2(float(point[0]),float(point[1]))
+        center/=float(polygon.size())
+        layer.call("set_view",space.project_native(center,float(levels[0][1])),0.36)
+        selector.select(6)
+        selector.item_selected.emit(6)
+        for _i in range(105):
+            await process_frame
+        if not await _capture(out.path_join("09_TSM05_water_rain.png")):
+            return
+        wet_view=true
+        break
+    var file:=FileAccess.open(out.path_join("tsm05_source_runtime_receipt.json"),FileAccess.WRITE)
+    if file==null:
+        _fail("TSM05 source receipt missing.")
+        return
+    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"mode":"NATIVE_SOURCE_REVIEW_NOT_ONEGAME_ACTIVATION","weather_receipts":receipts,"source_water_view":wet_view,"gameplay_active":false,"save_migration":false,"native_final":layer.call("visual_receipt")},"  "))
+    file.close()
+    host.queue_free()
+    for _i in range(5):
+        await process_frame
+    print("TSM05_NATIVE_SOURCE_REVIEW_COMPLETE")
+    quit(0)
+
 func _capture_living_weather(out: String) -> bool:
     var world := screen.get("iso_world") as SectIsometricWorldV1
     if world==null or not world.imperial_native_active:
