@@ -552,7 +552,7 @@ jobs:
           retention-days: 14
 
   tsm05_binding_source:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-binding-source]') || contains(github.event.head_commit.message, '[tsm05-residence-split]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-binding-source]' || inputs.authorization_tag == '[tsm05-residence-split]'))) }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-binding-source]') || (contains(github.event.head_commit.message, '[tsm05-residence-split]') || contains(github.event.head_commit.message, '[tsm05-physical-repair]')))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-binding-source]' || (inputs.authorization_tag == '[tsm05-residence-split]' || inputs.authorization_tag == '[tsm05-physical-repair]')))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -588,7 +588,7 @@ jobs:
           tar -xf "$C/$A" -C "$D" --strip-components=1
           "$D/blender" --version
       - name: Extract physical compound and fixture geometry without rendering
-        if: ${{ !((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-residence-split]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-residence-split]')) }}
+        if: ${{ !((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-residence-split]') || contains(github.event.head_commit.message, '[tsm05-physical-repair]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-residence-split]' || inputs.authorization_tag == '[tsm05-physical-repair]'))) }}
         run: |
           set -euo pipefail
           OUT="$RUNNER_TEMP/tsm05-spatial"
@@ -597,7 +597,7 @@ jobs:
           python3 -m py_compile "$SCRIPT"
           "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/tsm05-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" "$OUT" 2>&1 | tee "$OUT/extraction.log"
       - uses: actions/upload-artifact@v4
-        if: ${{ always() && !contains(github.event.head_commit.message, '[tsm05-residence-split]') && inputs.authorization_tag != '[tsm05-residence-split]' }}
+        if: ${{ always() && !contains(github.event.head_commit.message, '[tsm05-residence-split]') && !contains(github.event.head_commit.message, '[tsm05-physical-repair]') && inputs.authorization_tag != '[tsm05-residence-split]' && inputs.authorization_tag != '[tsm05-physical-repair]' }}
         with:
           name: TSM05-spatial-source-${{ github.sha }}
           path: ${{ runner.temp }}/tsm05-spatial/
@@ -605,7 +605,7 @@ jobs:
           retention-days: 30
 
       - name: Restore exact native registration and geometry for residence split
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-residence-split]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-residence-split]') }}
+        if: ${{ (github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-residence-split]') || contains(github.event.head_commit.message, '[tsm05-physical-repair]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-residence-split]' || inputs.authorization_tag == '[tsm05-physical-repair]')) }}
         uses: actions/download-artifact@v4
         with:
           name: TSM05-native-source-55c4acb606865f480ae293b98aea8b2e2680d0df
@@ -613,7 +613,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/residence-native
       - name: Restore measured residence geometry
-        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-residence-split]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-residence-split]') }}
+        if: ${{ (github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-residence-split]') || contains(github.event.head_commit.message, '[tsm05-physical-repair]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-residence-split]' || inputs.authorization_tag == '[tsm05-physical-repair]')) }}
         uses: actions/download-artifact@v4
         with:
           name: TSM05-spatial-source-425cd128f5a7fd16a670d1f8bc4f7521e741b767
@@ -636,5 +636,24 @@ jobs:
         with:
           name: TSM05-residence-split-${{ github.sha }}
           path: ${{ runner.temp }}/tsm05-residence/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Repair only clipped compound layers and derive actual source-bound contacts
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-physical-repair]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-physical-repair]') }}
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/blender53"
+          PYVER=$("$D/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
+          test -n "$PYVER"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm53-deps" 'Pillow==13.0.0'
+          OUT="$RUNNER_TEMP/tsm05-physical"
+          mkdir -p "$OUT"
+          "$D/blender" -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/repair_tsm05_layers_and_contacts.py -- "$RUNNER_TEMP/tsm05-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" "$RUNNER_TEMP/residence-native" "$RUNNER_TEMP/residence-geometry/spatial_binding_source.json" "$OUT" "$RUNNER_TEMP/tsm53-deps" 2>&1 | tee "$OUT/physical.log"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-physical-repair]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-physical-repair]')) }}
+        with:
+          name: TSM05-physical-repair-${{ github.sha }}
+          path: ${{ runner.temp }}/tsm05-physical/
           if-no-files-found: warn
           retention-days: 30
