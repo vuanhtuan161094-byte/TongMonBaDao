@@ -479,36 +479,18 @@ jobs:
           retention-days: 30
 
   tsm05_native_review:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-runtime-review]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-runtime-review]')) }}
+    needs: [tsm05_native_export]
+    if: ${{ needs.tsm05_native_export.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Require exact TSM05 source export, never restore old MAP01
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          upstream=51700005302
-          expected=c2b1d95bfd9db40b1864b2c1b94da660df0cba78
-          for i in $(seq 1 120); do
-            row="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$upstream")"
-            test "$(jq -r .head_sha <<< "$row")" = "$expected"
-            if test "$(jq -r .status <<< "$row")" = completed; then
-              test "$(jq -r .conclusion <<< "$row")" = success
-              break
-            fi
-            if test "$i" -eq 120; then exit 1; fi
-            sleep 30
-          done
-      - name: Restore actual TSM05 native asset pack
+      - name: Restore actual TSM05 native asset pack from this successful export
         uses: actions/download-artifact@v4
         with:
-          name: TSM05-native-source-c2b1d95bfd9db40b1864b2c1b94da660df0cba78
-          run-id: 51700005302
-          github-token: ${{ github.token }}
+          name: TSM05-native-source-${{ github.sha }}
           path: godot/art/map01/tsm05_native
       - name: Install pinned native Godot and import source
         run: |
