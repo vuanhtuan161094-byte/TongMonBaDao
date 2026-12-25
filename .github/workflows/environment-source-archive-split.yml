@@ -141,6 +141,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Recover verified River ZIP and existing library index
+        if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-source-only]')) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -175,23 +176,41 @@ jobs:
           (root/'research'/'river-craft_receipt.json').write_text(json.dumps(receipt,indent=2))
           PY
       - uses: actions/upload-artifact@v4
+        if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-source-only]')) }}
         with:
           name: G1-river-editable-part01
           path: ${{ runner.temp }}/jx3d-archive/parts/G1_River_EDITABLE_17840691040.zip.part01
           compression-level: 0
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
+        if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-source-only]')) }}
         with:
           name: G1-river-editable-part02
           path: ${{ runner.temp }}/jx3d-archive/parts/G1_River_EDITABLE_17840691040.zip.part02
           compression-level: 0
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
+        if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-source-only]')) }}
         with:
           name: G1-river-editable-part03
           path: ${{ runner.temp }}/jx3d-archive/parts/G1_River_EDITABLE_17840691040.zip.part03
           compression-level: 0
           if-no-files-found: error
+      - name: Reuse verified index and existing master receipt only
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-source-only]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/jx3d-archive"
+          mkdir -p "$ROOT/index" "$ROOT/research"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17689425295/zip" > "$ROOT/index.zip"
+          echo '2d67d44d8428a8311088908558053c0b9a6beba4dac0fc6277252796115a4954  index.zip' | (cd "$ROOT" && sha256sum -c -)
+          unzip -tq "$ROOT/index.zip"
+          unzip -q "$ROOT/index.zip" -d "$ROOT/index"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17840531879/zip" > "$ROOT/manifest.zip"
+          echo 'c452381b29bded33af5888d1924ace6d0962bfafb8acc7fb34693fe1f46c9488  manifest.zip' | (cd "$ROOT" && sha256sum -c -)
+          unzip -tq "$ROOT/manifest.zip"
+          unzip -q "$ROOT/manifest.zip" -d "$ROOT/research"
       - name: Harvest exact JX3D source with dependency provenance and library crosswalk
         shell: bash
         run: |
@@ -199,7 +218,9 @@ jobs:
           ROOT="$RUNNER_TEMP/jx3d-archive"
           PIN=3882274d58905ed8f01ed8d6dd57eb2c1db53c08
           git clone --no-checkout --filter=blob:none https://github.com/tranviethaidn/jx3d.git "$ROOT/jx3d"
-          test "$(git -C "$ROOT/jx3d" cat-file -t "$PIN")" = tree
+          test "$(git -C "$ROOT/jx3d" cat-file -t "$PIN")" = commit
+          TREE="$(git -C "$ROOT/jx3d" rev-parse "$PIN^{tree}")"
+          test "$TREE" = 0fa06433693d9f48f2ceb6b42c03202cecc9057f
           git -C "$ROOT/jx3d" archive --format=zip --prefix=jx3d/ "$PIN" > "$ROOT/research/JX3D_PINNED_SOURCE_RESEARCH.zip"
           unzip -tq "$ROOT/research/JX3D_PINNED_SOURCE_RESEARCH.zip"
           git -C "$ROOT/jx3d" ls-tree -r "$PIN" > "$ROOT/research/jx3d-git-tree.tsv"
@@ -236,7 +257,7 @@ jobs:
             'living_sect_reference':{'source':['src/npc/choreography.ts','src/npc/schedule.ts','src/npc/routine-runtime.ts','src/npc/work-props.ts'],'existing':'G3 real job binding','action':'study only; no NPC/animal additions or fake runtime jobs'}}
           paths={x['path'] for x in records}
           assert all(p in paths for x in coverage.values() for p in x['source'])
-          summary={'status':'INTERNAL_RESEARCH_SOURCE_ONLY_NO_DISTRIBUTION_PERMISSION_ASSUMED','repo':'https://github.com/tranviethaidn/jx3d','tree':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','source_archive_sha256':hashlib.file_digest(source.open('rb'),'sha256').hexdigest(),'source_archive_bytes':source.stat().st_size,'source_files':len(records),'environment_files':sum(x['category']=='environment_source' for x in records),'dependencies_or_guidance':sum(x['category']=='dependency_or_guidance' for x in records),'unique_sha256':len(unique),'same_byte_paths':[v for v in unique.values() if len(v)>1],'records':records,'existing_library_index_artifact':17689425295,'existing_libraries':libs,'existing_collection_count':2058,'coverage':coverage,'dedup_limit':'Byte equality within source archive and existing whole library hashes; TS generators and Blender derivatives cannot be matched by equal hashes. Do not regenerate existing assets.','license':'README fan-made non-commercial; .skill MIT notices cover guidance only. Keep research private, verify distribution rights.','dependencies':'Exact package.json, package-lock.json and internal source imports retained; npm binaries not installed in archive-only pass.'}
+          summary={'status':'INTERNAL_RESEARCH_SOURCE_ONLY_NO_DISTRIBUTION_PERMISSION_ASSUMED','repo':'https://github.com/tranviethaidn/jx3d','commit':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','tree':'0fa06433693d9f48f2ceb6b42c03202cecc9057f','source_archive_sha256':hashlib.file_digest(source.open('rb'),'sha256').hexdigest(),'source_archive_bytes':source.stat().st_size,'source_files':len(records),'environment_files':sum(x['category']=='environment_source' for x in records),'dependencies_or_guidance':sum(x['category']=='dependency_or_guidance' for x in records),'unique_sha256':len(unique),'same_byte_paths':[v for v in unique.values() if len(v)>1],'records':records,'existing_library_index_artifact':17689425295,'existing_libraries':libs,'existing_collection_count':2058,'coverage':coverage,'dedup_limit':'Byte equality within source archive and existing whole library hashes; TS generators and Blender derivatives cannot be matched by equal hashes. Do not regenerate existing assets.','license':'README fan-made non-commercial; .skill MIT notices cover guidance only. Keep research private, verify distribution rights.','dependencies':'Exact package.json, package-lock.json and internal source imports retained; npm binaries not installed in archive-only pass.'}
           (out/'JX3D_SOURCE_MANIFEST.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
           print(json.dumps({k:summary[k] for k in ('source_files','environment_files','dependencies_or_guidance','unique_sha256','source_archive_bytes','source_archive_sha256','existing_collection_count')},indent=2))
           PY
