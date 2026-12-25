@@ -11,6 +11,8 @@ uniform vec2 atlas_origin=vec2(0.0);
 uniform vec2 atlas_span=vec2(1.0);
 uniform vec2 field_texel=vec2(0.00065104,0.00115741);
 uniform float effect_on=1.0;
+uniform float depth_enabled=0.0;
+uniform vec2 camera_center=vec2(0.0);
 uniform float daylight=1.0;
 uniform float warmth=0.0;
 uniform float overcast=0.0;
@@ -87,7 +89,12 @@ void fragment(){
     vec3 air_night=vec3(0.20,0.37,0.64);
     vec3 air=mix(air_night,air_day,daylight)*(0.52+scatter*0.61)*beam;
     air+=vec3(1.0,0.42,0.10)*lamp*0.20;
-    lit=mix(lit,air,extinction);
+    // The core and the exterior share one aerial-depth direction. Distant
+    // buildings retain readability; roofs are never made transparent.
+    float distant=smoothstep(0.06,0.80,(camera_center.y-map_pos.y)/atlas_span.y);
+    float peripheral=smoothstep(0.40,1.15,length(p-vec2(0.5)));
+    float depth_air=depth_enabled*(distant*(0.19+mist*0.16+night*0.12)+peripheral*0.09);
+    lit=mix(lit,air,clamp(extinction+depth_air*(1.0-0.48*f.r),0.0,0.62));
     vec3 result=pow(clamp(lit,vec3(0.0),vec3(1.0)),vec3(1.0/2.2));
     COLOR=vec4(mix(src.rgb,result,inside*effect_on),src.a);
 }
