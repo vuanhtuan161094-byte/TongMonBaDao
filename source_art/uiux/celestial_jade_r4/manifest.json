@@ -1,0 +1,52 @@
+{
+  "id": "ui.skin.celestial_jade.cj04_r4",
+  "status": "source_candidate_owner_review_pending",
+  "scope": "Golden Pilot Luyện Đan only",
+  "parent_review_commit": "b6b8514ab8c2a2eb17ee3c845204a4932c6126b5",
+  "intake_head": "cff8a4249cf628f30afa0a34b15e07c15dfceae8",
+  "master": {
+    "drive_id": "17W1pVASIrmlyTQGy2_vFq4Dtbz4pgMFS",
+    "bytes": 6504422,
+    "sha256": "a05d61973cb69a50a93a6adad817adb7027bbcf08bc67e8fdeb6741f0590a0e2",
+    "files": 35,
+    "editable_layers": 13,
+    "recovered_source_assets": 15
+  },
+  "parent": {
+    "drive_id": "1ndS7kHj6tYS7dGN6ld4LPFHQqcoc1vnf",
+    "sha256": "25f96851b5d05b2ea39eab367d5e42ecfe46b2b922a061f84f8a5f877a3f6f94"
+  },
+  "context": {
+    "drive_id": "1rInZ6pxzpjPmaQXaCI0XBBABltaHPsMS",
+    "zip_sha256": "60a5b527dc79ef0ecd0b3120a6967f163ab12d4a0bb0bf0888230300859f9f2f",
+    "member": "02_GAME_SCALE_COURT.png",
+    "role": "Blender R11 visual context only; not map or runtime evidence"
+  },
+  "preview": {
+    "drive_id": "17z-Jer4kfEDSKVSvoTovyBp2X6WAMsey",
+    "sha256": "f55c1bf5b5737cbe4bbe98b85303266b4a317b0939d0efef905547e2db908bcd",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  "ui_only": {
+    "drive_id": "14DAOhBBivC9zbeXTm9M0-O6BEWRcEI5L",
+    "sha256": "3278267a37c9a4ff43b8198c2d457319ba5ed435d07c2e5e41f27111fc24c671"
+  },
+  "panel": {
+    "rect": [
+      352,
+      91,
+      870,
+      552
+    ],
+    "area_fraction": 0.52109375,
+    "source_margin": 48,
+    "corner_preview": 55
+  },
+  "art_notes": "No ImageGen; original Song48 painted pill and material art plus CJ02 9-slice, magnolia, header, tabs, buttons, functional icons. Soft jade color mix, optical glow layer, reduced cards. EB Garamond Italic title sample, not new brush font. Values blank, materials illustrative not BOM. Full per-file hashes and exact asset mapping inside ZIP; no font binaries. Rights and native approval remain open.",
+  "runtime": "not_integrated",
+  "gate": "CI252 archive restoration still not verified; no bypass",
+  "owner_approval": "OPEN"
+}
