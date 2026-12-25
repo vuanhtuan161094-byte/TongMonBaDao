@@ -484,7 +484,7 @@ jobs:
 
   tsm05_native_review:
     needs: [tsm05_native_export]
-    if: ${{ always() && !cancelled() && (needs.tsm05_native_export.result == 'success' || (needs.tsm05_native_export.result == 'skipped' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm05-runtime-review]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm05-runtime-review]')))) }}
+    if: ${{ always() && !cancelled() && (needs.tsm05_native_export.result == 'success' || (needs.tsm05_native_export.result == 'skipped' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-runtime-review]') || contains(github.event.head_commit.message, '[tsm06-depth]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-runtime-review]' || inputs.authorization_tag == '[tsm06-depth]'))))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -530,6 +530,46 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/art/original_world_factory/stage_tsm05_measured_bindings.py --native godot/art/map01/tsm05_native --geometry "$RUNNER_TEMP/tsm05-spatial-input/spatial_binding_source.json"
+      - name: Restore exact TSM05 editable source for exterior only
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-craft-editable-f5bb78e819ba957bf46d365686265e189cdfe0eb
+          run-id: 51694734502
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm06-input
+      - name: Reuse official Blender 5.3 archive
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender53-archive
+          key: tmb-blender-5.3.0-linux-x64-official-v1
+      - name: Render TSM06 exterior derivative only using exact source vegetation and material
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/blender53-archive"
+          D="$RUNNER_TEMP/blender53"
+          A=blender-5.3.0-linux-x64.tar.xz
+          mkdir -p "$C" "$D" "$RUNNER_TEMP/tsm06-exterior"
+          if [ ! -f "$C/$A" ]; then
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors "https://download.blender.org/release/Blender5.3/$A" -o "$C/$A"
+          fi
+          (cd "$C" && printf '%s  %s\n' 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05' "$A" | sha256sum -c -)
+          tar -xf "$C/$A" -C "$D" --strip-components=1
+          PYVER=$("$D/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
+          test -n "$PYVER"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm06-deps" 'Pillow==13.0.0' 'numpy==2.3.4'
+          OUT="$RUNNER_TEMP/tsm06-exterior"
+          "$D/blender" -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/export_tsm06_exterior.py -- "$RUNNER_TEMP/tsm06-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" godot/art/map01/tsm05_native "$OUT" "$RUNNER_TEMP/tsm06-deps" 2>&1 | tee "$OUT/exterior.log"
+          cp "$OUT/tsm06_exterior_rgb.png" "$OUT/tsm06_exterior.json" godot/art/map01/tsm05_native/
+      - uses: actions/upload-artifact@v4
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') }}
+        with:
+          name: TSM06-exterior-source-${{ github.sha }}
+          path: ${{ runner.temp }}/tsm06-exterior/
+          retention-days: 30
+          if-no-files-found: error
       - name: Install pinned native Godot and import source
         run: |
           set -euo pipefail
@@ -548,7 +588,7 @@ jobs:
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/presentation/p3/tsm05_native_source.gd
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
           set +e
-          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 TMB_TSM05_PREMIUM_ATMOSPHERE="${{ needs.tsm05_native_export.result == 'skipped' && '1' || '0' }}" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 TMB_TSM06_DEPTH="${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') && '1' || '0' }}" TMB_TSM05_PREMIUM_ATMOSPHERE="${{ needs.tsm05_native_export.result == 'skipped' && '1' || '0' }}" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
           status=${PIPESTATUS[0]}
           set -e
           if test -s "$RUNNER_TEMP/tsm05.avi"; then
@@ -563,6 +603,11 @@ jobs:
             test -s "$OUT/10_TSM05_water_moon.png"
             test -s "$OUT/11_TSM05_gate_moon.png"
             cp godot/art/map01/tsm05_native/atmosphere_manifest.json "$OUT/"
+          fi
+          if test "${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]') && '1' || '0' }}" = 1; then
+            test -s "$OUT/12_TSM06_south_approach.png"
+            test -s "$OUT/13_TSM06_outer_groves.png"
+            cp godot/art/map01/tsm05_native/tsm06_exterior.json "$OUT/"
           fi
           (cd "$OUT" && sha256sum *.png *.mp4 *.json > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
