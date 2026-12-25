@@ -590,7 +590,9 @@ jobs:
           assert doc["native_manifest_sha256"]==sha(native/"manifest.json")
           assert doc["projection_max_error_px"]<0.05
           assert doc["coverage"]>0.995
-          assert doc["art_revision"]=="PREMIUM_STOCHASTIC_R2"
+          assert doc["art_revision"]=="PREMIUM_STOCHASTIC_R2_1"
+          assert doc["parent_exterior_artifact"]==17826226575
+          assert doc["seam_transition_units"]==29 and doc["paving_fade_units"]==25
           assert len(doc["source_patch_origins"])>=6 and len(doc["trees"])>=100
           assert doc["terrain_bounds"][1]>=doc["frustum_required_extent"]+60
           assert doc["locked_compounds_rendered"]==0 and not doc["full_map_rerender"]
