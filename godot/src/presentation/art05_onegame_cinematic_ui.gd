@@ -3681,6 +3681,51 @@ func _refresh_disciple_summary_content() -> void:
     var quality := str(actor.disciple_quality)
     VIS_QUALITY.apply_name(disciple_summary_name, quality)
     VIS_QUALITY.apply_edge(disciple_summary_panel, quality)
+    if _alchemy_review_direction() == "neo" and _disciple_summary_is_open():
+        _neo_fit_disciple_summary()
+
+# Measure real wrapped text at its existing readable width, not scaled text.
+func _neo_label_height(label: Label, floor_height: float = 18.0) -> float:
+    return maxf(floor_height,maxf(label.get_combined_minimum_size().y,float(label.get_line_count()*label.get_line_height())+4.0))
+
+func _neo_fit_disciple_summary() -> void:
+    var scroll := disciple_summary_panel.get_node_or_null("DiscipleSummaryBodyScroll") as ScrollContainer
+    if scroll == null:
+        return
+    var buttons: Array[Button] = []
+    for node in disciple_summary_panel.get_children():
+        if node is Button and node.name != "CloseSummary":
+            var button := node as Button
+            if not button.has_meta("neo_original_y"):
+                button.set_meta("neo_original_y",button.position.y)
+            if button.visible:
+                buttons.append(button)
+    # Group buttons by their original row, preserving all enabled/disabled actions.
+    var groups: Dictionary = {}
+    var row_keys: Array[float] = []
+    for button in buttons:
+        var key := float(button.get_meta("neo_original_y"))
+        if not groups.has(key):
+            groups[key] = []
+            row_keys.append(key)
+        groups[key].append(button)
+    row_keys.sort()
+    var footer_height := 8.0
+    for key in row_keys:
+        var height := 0.0
+        for button in groups[key]:
+            height = maxf(height,button.size.y)
+        footer_height += height+4.0
+    var available := maxf(80.0,570.0-scroll.position.y-footer_height-8.0)
+    scroll.size.y = clampf(_neo_label_height(disciple_summary_body,56.0)+4.0,56.0,available)
+    var cursor := scroll.position.y+scroll.size.y+8.0
+    for key in row_keys:
+        var height := 0.0
+        for button in groups[key]:
+            button.position.y = cursor
+            height = maxf(height,button.size.y)
+        cursor += height+4.0
+    disciple_summary_panel.size.y = cursor+8.0
 
 func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "Tổng Quan", preserve_feedback: bool = false) -> void:
     super._open_disciple_deep_screen(disciple_id, tab_name, preserve_feedback)
@@ -3923,7 +3968,50 @@ func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_o
     var panel := popup_layer.get_node_or_null("DiscipleQuickAssignment") as Control
     if panel != null:
         _art05_skin_quick_assignment(panel as Panel)
+        if _alchemy_review_direction() == "neo":
+            _neo_fit_quick_assignment(panel)
         _art05_reveal_popup(panel)
+
+# Reflow the actual rows after ART05 adds portrait icons. No hidden commands.
+func _neo_fit_quick_assignment(panel: Control) -> void:
+    var scroll := panel.get_node_or_null("DiscipleQuickAssignmentScroll") as ScrollContainer
+    if scroll == null:
+        return
+    var rows := scroll.get_node_or_null("DiscipleQuickAssignmentRows") as VBoxContainer
+    if rows == null:
+        return
+    # Preserve the header and any withdrawal warning at the original width.
+    # Only the list/height changes; long content remains scrollable.
+    rows.custom_minimum_size.x = 588.0
+    rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var total := 0.0
+    for node in rows.get_children():
+        if not node is Control:
+            continue
+        var row := node as Control
+        if row is HBoxContainer:
+            for child in row.get_children():
+                if child is Label:
+                    var info := child as Label
+                    info.custom_minimum_size.x = 0.0
+                    info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+            row.custom_minimum_size.x = 0.0
+        total += row.get_combined_minimum_size().y
+    total += maxf(0.0,float(rows.get_child_count()-1))*float(rows.get_theme_constant("separation"))
+    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    panel.size.y = clampf(scroll.position.y+total+24.0,220.0,546.0)
+    scroll.size.y = panel.size.y-scroll.position.y-18.0
+    panel.position.y = (720.0-panel.size.y)*0.5
+    # Container layout settles next frame; remeasure without creating a second window.
+    _neo_refit_assignment_height.call_deferred(panel,scroll,rows)
+
+func _neo_refit_assignment_height(panel: Control, scroll: ScrollContainer, rows: VBoxContainer) -> void:
+    if not is_instance_valid(panel) or not is_instance_valid(scroll) or not is_instance_valid(rows) or panel.is_queued_for_deletion():
+        return
+    panel.size.y = clampf(scroll.position.y+rows.get_combined_minimum_size().y+24.0,220.0,546.0)
+    scroll.size.y = panel.size.y-scroll.position.y-18.0
+    panel.position.y = (720.0-panel.size.y)*0.5
+    panel.pivot_offset = panel.size*0.5
 
 # FG01: non-production presentation. Keep existing production palette and commands.
 const FG_DEEP := Color("0d2829")
@@ -6631,6 +6719,82 @@ func _populate_pve_party_picker() -> void:
             hp.offset_right = -10
             hp.offset_top = -9
             hp.offset_bottom = -4
+    if _alchemy_review_direction() == "neo":
+        _neo_fit_party_picker()
+
+# Join-one is a distinct existing mode. Boss/new-world/history controls
+# are not applicable there; full picker and its history are restored intact.
+func _neo_fit_party_picker() -> void:
+    var panel := pve_party_picker_panel
+    if panel == null:
+        return
+    var scroll := panel.get_node_or_null("PvePartyEligibleListScroll") as ScrollContainer
+    if scroll == null:
+        return
+    if not pve_party_picker_join_mode:
+        if not panel.has_meta("neo_join_layout"):
+            return
+        panel.remove_meta("neo_join_layout")
+        panel.position = Vector2(80,45)
+        panel.size = Vector2(1120,630)
+        pve_party_picker_list.columns = 3
+        for node in panel.get_children():
+            if node is Control and node.has_meta("neo_join_rect"):
+                var rect: Rect2 = node.get_meta("neo_join_rect")
+                node.position = rect.position
+                node.size = rect.size
+                node.remove_meta("neo_join_rect")
+            if node is Control and node.has_meta("neo_join_visible"):
+                node.visible = bool(node.get_meta("neo_join_visible"))
+                node.remove_meta("neo_join_visible")
+            if node is Label and node.has_meta("neo_join_text"):
+                node.text = str(node.get_meta("neo_join_text"))
+                node.remove_meta("neo_join_text")
+        return
+    panel.set_meta("neo_join_layout",true)
+    var hidden_names := ["R24RegionPicker","PvePartyPickerBossBriefing","PvePartyPickerBossSelector","PvePartyPickerBossStart","PveExternalVfxStatus"]
+    for node in panel.get_children():
+        if not node is Control:
+            continue
+        var control := node as Control
+        if not control.has_meta("neo_join_rect"):
+            control.set_meta("neo_join_rect",Rect2(control.position,control.size))
+        if str(control.name) in hidden_names:
+            if not control.has_meta("neo_join_visible"):
+                control.set_meta("neo_join_visible",control.visible)
+            control.hide()
+        if control is Label:
+            var label := control as Label
+            if label.text.begins_with("CHỌN ĐỘI") or label.has_meta("neo_join_text") and label.name != "PvePartyEligibilityReasons":
+                if not label.has_meta("neo_join_text"):
+                    label.set_meta("neo_join_text",label.text)
+                label.text = "THÊM ĐỆ TỬ VÀO BÃI SĂN" if label.position.y < 40.0 else "Chọn một đệ tử khỏe, rảnh."
+                label.size.x = 620.0
+            elif label.text.begins_with("Săn tự do 1–30"):
+                label.set_meta("neo_join_text",label.text)
+                label.text = "Chọn một đệ tử khỏe, rảnh."
+                label.size.x = 620.0
+    pve_party_picker_count.size.x = 620.0
+    pve_party_picker_list.columns = 2
+    for check in pve_party_picker_checks.values():
+        if check is CheckBox:
+            check.custom_minimum_size.x = 286.0
+    scroll.position = Vector2(24,134)
+    var list_height := clampf(float(ceili(float(pve_party_picker_checks.size())/2.0))*78.0,78.0,260.0)
+    scroll.size = Vector2(632,list_height)
+    pve_party_picker_reasons.position = Vector2(24,scroll.position.y+list_height+8.0)
+    pve_party_picker_reasons.size.x = 632.0
+    pve_party_picker_reasons.size.y = maxf(50.0,_neo_label_height(pve_party_picker_reasons,50.0))
+    pve_party_picker_feedback.position = Vector2(24,pve_party_picker_reasons.position.y+pve_party_picker_reasons.size.y+4.0)
+    pve_party_picker_feedback.size = Vector2(632,42)
+    pve_party_picker_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    var footer_y := pve_party_picker_feedback.position.y+46.0
+    var cancel := panel.get_node_or_null("PvePartyPickerCancel") as Button
+    if cancel != null:
+        cancel.position = Vector2(360,footer_y)
+    pve_party_picker_start.position = Vector2(490,footer_y)
+    panel.size = Vector2(680,footer_y+50.0)
+    panel.position = (Vector2(1280,720)-panel.size)*0.5
 
 func _refresh_pve_result_history() -> void:
     super._refresh_pve_result_history()
