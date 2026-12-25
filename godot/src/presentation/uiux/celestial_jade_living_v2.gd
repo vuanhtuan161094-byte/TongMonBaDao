@@ -120,6 +120,8 @@ static func _sync_strip(panel: Panel, strip: ColorRect, side: int) -> void:
 const NATIVE_ROOT := "res://art/uiux/celestial_jade_native/"
 const NATIVE_SLICES := {
     "panel_jade": Vector4(95,78,95,91),
+    "cj08_jade_body": Vector4(95,78,95,91),
+    "cj08_jade_trim": Vector4(95,78,95,91),
     "panel_ivory": Vector4(23,23,23,23),
     "button_normal": Vector4(30,18,30,18),
     "button_hover": Vector4(30,18,30,18),
@@ -130,6 +132,9 @@ const NATIVE_SLICES := {
     "tooltip": Vector4(19,15,19,15)
 }
 const MATERIAL_IDS := ["thanh_linh_thao","linh_moc","thanh_thiet","linh_coc","tu_van_thao","forest_r01_wood2","forest_r02_wood","forest_r02_wood2","ore_r01_c2","ore_r02_c2","huyen_thiet"]
+# Exact ResourceRegistry literals and MedicineCatalogueV2 item_id outputs.
+# This list is art lookup only, never recipe availability.
+const CJ08_PILL_IDS := ["hoi_xuan_dan","tu_khi_dan","sx02_heal_r01_q1","sx02_heal_r01_q2","sx02_heal_r01_q3","sx02_heal_r01_q4","sx02_tuvi_r01_q1","sx02_tuvi_r01_q2","sx02_tuvi_r01_q3","sx02_tuvi_r01_q4","sx02_body_r01_q1","sx02_body_r01_q2","sx02_body_r01_q3","sx02_body_r01_q4","sx02_break_r01_q1","sx02_break_r01_q2","sx02_break_r01_q3","sx02_break_r01_q4"]
 static var _native_textures: Dictionary = {}
 static var _native_styles: Dictionary = {}
 static var _native_theme: Theme
@@ -143,9 +148,9 @@ static func native_texture(key: String) -> Texture2D:
     return _native_textures[key] as Texture2D
 
 static func native_item(id: StringName) -> Texture2D:
-    # Only exact source registry materials; no guessed recipe or grade alias.
+    # Exact source material and pill IDs only; no recipe or grade aliases.
     var key := str(id)
-    return native_texture("item_"+key) if key in MATERIAL_IDS else null
+    return native_texture("item_"+key) if key in MATERIAL_IDS or key in CJ08_PILL_IDS else null
 
 static func native_style(key: String, tint: Color = Color.WHITE) -> StyleBoxTexture:
     var cache_key := key+"|"+str(tint)
@@ -171,9 +176,88 @@ static func native_style(key: String, tint: Color = Color.WHITE) -> StyleBoxText
 static func native_frame(control: Control, large_shell: bool, tint: Color = Color.WHITE) -> void:
     # The elaborate source corners require at least 190 x 169; compact
     # controls use a separate quiet ivory texture rather than crushed corners.
+    if large_shell:
+        var body := native_style("cj08_jade_body",tint)
+        var trim_style := native_style("cj08_jade_trim",tint)
+        if body != null and trim_style != null:
+            control.add_theme_stylebox_override("panel",body)
+            var trim := control.get_node_or_null("CJ08PaintedTrim") as Panel
+            if trim == null:
+                trim = Panel.new()
+                trim.name = "CJ08PaintedTrim"
+                trim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+                trim.focus_mode = Control.FOCUS_NONE
+                control.add_child(trim)
+                control.move_child(trim,0)
+            trim.add_theme_stylebox_override("panel",trim_style)
+            trim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+            trim.show()
+            return
+    clear_native_frame(control)
     var style := native_style("panel_jade" if large_shell else "panel_ivory",tint)
     if style != null:
         control.add_theme_stylebox_override("panel",style)
+
+static func clear_native_frame(control: Control) -> void:
+    var trim := control.get_node_or_null("CJ08PaintedTrim") as Panel
+    if trim != null:
+        trim.hide()
+
+# Lettering is artwork only for the two exact static Vietnamese headings.
+# Keep the native label and its text; no dynamic item or value baked into art.
+static func native_title_art(label: Label, enabled: bool) -> void:
+    var art := label.get_node_or_null("CJ08FixedTitle") as TextureRect
+    var key := ""
+    if enabled:
+        match label.text.strip_edges():
+            "Luyện Đan": key = "cj08_title_luyen_dan"
+            "Luyện Đan Điện": key = "cj08_title_luyen_dan_dien"
+    var tex := native_texture(key) if not key.is_empty() else null
+    if tex == null:
+        if art != null:
+            art.hide()
+        if label.has_meta("cj08_title_modulate"):
+            var saved: Color = label.get_meta("cj08_title_modulate")
+            label.self_modulate = saved
+            label.remove_meta("cj08_title_modulate")
+        return
+    if art == null:
+        art = TextureRect.new()
+        art.name = "CJ08FixedTitle"
+        art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        label.add_child(art)
+    if not label.has_meta("cj08_title_modulate"):
+        label.set_meta("cj08_title_modulate",label.self_modulate)
+    label.self_modulate.a = 0.0
+    art.texture = tex
+    var height := minf(52.0,maxf(32.0,label.size.y))
+    art.size = Vector2(minf(320.0,height*float(tex.get_width())/float(tex.get_height())),height)
+    art.position = Vector2(0,maxf(0.0,(label.size.y-height)*0.5))
+    art.show()
+
+# Use the existing exact output Q, not a newly assigned rarity.
+static func native_quality_frame(icon: TextureRect, quality: int) -> void:
+    if quality < 1 or quality > 4:
+        return
+    var art := native_texture("cj08_quality_frame")
+    if art == null:
+        return
+    var rim := icon.get_node_or_null("CJ08QualityRim") as TextureRect
+    if rim == null:
+        rim = TextureRect.new()
+        rim.name = "CJ08QualityRim"
+        rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        rim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        rim.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        icon.add_child(rim)
+    rim.texture = art
+    rim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    var tints := [Color("a6c8ba"),Color("a5ded3"),Color("d1c1ee"),Color("fff0bf")]
+    rim.modulate = tints[quality-1]
+    rim.modulate.a = 0.70
+    rim.show()
 
 static func native_title(label: Label, face: Font, title_size: int) -> void:
     # Native text, no image of a dynamic name. Exact bundled font selection

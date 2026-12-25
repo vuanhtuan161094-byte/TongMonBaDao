@@ -1,0 +1,691 @@
+{
+  "status": "SOURCE_CANDIDATE",
+  "prior_cj06_sha256": "1577af57ea782d1cf17817ec59286eb66a7bfc5ea5a7b41d1485167394c48480",
+  "prior_r31_sha256": "25f96851b5d05b2ea39eab367d5e42ecfe46b2b922a061f84f8a5f877a3f6f94",
+  "assets": [
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_jade_body.png",
+      "sha256": "f33eb806926a6f3e7bda4241268b51a89b5470f4906ff5af40a4171be4db6f01",
+      "size": [
+        251,
+        249
+      ],
+      "alpha_extrema": [
+        0,
+        224
+      ],
+      "role": "painted jade pigment layer",
+      "source": {
+        "archive": "CJ06 master",
+        "path": "sources/cj01/panel_jade.png",
+        "sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92"
+      },
+      "slice_margins_ltrb": [
+        95,
+        78,
+        95,
+        91
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_jade_trim.png",
+      "sha256": "e0e5a958ca58cac1e66ca3066a950603c4c8de551601d1f9388469c85cce6513",
+      "size": [
+        251,
+        249
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "independent painted gold/cloud trim",
+      "source": {
+        "archive": "CJ06 master",
+        "path": "sources/cj01/panel_jade.png",
+        "sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92"
+      },
+      "slice_margins_ltrb": [
+        95,
+        78,
+        95,
+        91
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_quality_frame.png",
+      "sha256": "4a9b78cbbea7de3f7964210ddabdc9f483ae631f1b67389aa8a45c310d07023d",
+      "size": [
+        112,
+        112
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "transparent painted quality rim, host supplies Q1-Q4",
+      "source": {
+        "archive": "CJ06 master",
+        "path": "sources/cj01/panel_jade.png",
+        "sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92"
+      }
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_magnolia.png",
+      "sha256": "49a3d62c75e28ff62741179c5ce29ccf69efaff4d7a021a1f95e1fae9769a2a5",
+      "size": [
+        167,
+        130
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "fixed-ratio painted ornament",
+      "source": {
+        "archive": "CJ02",
+        "sha256": "967426a5ff11a3231d21f582610a4f5a2ac85d4adb985e1e8610087502cad6ca"
+      }
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_title_luyen_dan.png",
+      "sha256": "49ae12016156e04ffaf112d5657f01eda3006e17444e1d3edd40038bd7d02434",
+      "size": [
+        557,
+        120
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "static Vietnamese title artwork",
+      "source": {
+        "family": "Noto Serif Display SemiBold Italic",
+        "license": "SIL OFL 1.1",
+        "sha256": "a526accf800873339a9568f16a30229a05070cb9a31825011c3819e99c98532a",
+        "source": "installed Noto Project font; https://github.com/notofonts/latin-greek-cyrillic",
+        "scope": "static outline lettering composition; no font binaries"
+      },
+      "text_nfc": "Luyện Đan",
+      "glyphs_verified": true,
+      "editable_svg": "editable/luyen_dan.svg"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_title_luyen_dan_dien.png",
+      "sha256": "900bbae4b35914bf3d52358afde081e740651947babfc29b381aacd441fc0864",
+      "size": [
+        814,
+        120
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "static Vietnamese title artwork",
+      "source": {
+        "family": "Noto Serif Display SemiBold Italic",
+        "license": "SIL OFL 1.1",
+        "sha256": "a526accf800873339a9568f16a30229a05070cb9a31825011c3819e99c98532a",
+        "source": "installed Noto Project font; https://github.com/notofonts/latin-greek-cyrillic",
+        "scope": "static outline lettering composition; no font binaries"
+      },
+      "text_nfc": "Luyện Đan Điện",
+      "glyphs_verified": true,
+      "editable_svg": "editable/luyen_dan_dien.svg"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_hoi_xuan_dan.png",
+      "sha256": "a99d5977b1f9573b9575efd0a5277e796df63075e20c82d9e36b3f6c4bd5d22e",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "f7d140fcca69b2a7cc43c72c189c3ae89b033b37232cefd1f11f38ac93c939eb",
+        "source_pack": "Song-48-PNG.zip",
+        "member": "PNG48/18_Hoi_Xuan_Dan.png",
+        "used_member": "art/hoi_xuan_dan.png",
+        "used_sha256": "f7d140fcca69b2a7cc43c72c189c3ae89b033b37232cefd1f11f38ac93c939eb"
+      },
+      "resource_id": "hoi_xuan_dan",
+      "registry": "ResourceRegistry literal",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_tu_khi_dan.png",
+      "sha256": "2a01d4372f09573ea41b4bf409629972d99d00a1f5bd6ae9930d161871a89494",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "6a1e9651b18647e9e1048b4db68e7c39b8d3b08b6a718931b76e7e5ac1da2914",
+        "source_pack": "Song-48-PNG.zip",
+        "member": "PNG48/17_Tu_Khi_Dan.png",
+        "used_member": "art/tu_khi_dan.png",
+        "used_sha256": "6a1e9651b18647e9e1048b4db68e7c39b8d3b08b6a718931b76e7e5ac1da2914"
+      },
+      "resource_id": "tu_khi_dan",
+      "registry": "ResourceRegistry literal",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q1.png",
+      "sha256": "0e718249fbf37e423720ad3af31f8ab81b3e224a9d6f0c7d9d44f60dcbea33f8",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "54891812815898c4ad48058a7da62722479d54bf1bbf5dfd5b0ad8bb08dc449b",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_heal_r01_q1.png",
+        "used_member": "art/sx02_heal_r01_q1.png",
+        "used_sha256": "54891812815898c4ad48058a7da62722479d54bf1bbf5dfd5b0ad8bb08dc449b"
+      },
+      "resource_id": "sx02_heal_r01_q1",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q2.png",
+      "sha256": "69140c6d70fc5a54bcbb753fe00d68e54c3d49e5eabc50589de95dc89cea0e6a",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "de4ace29839f8bfeeba58c97fcaa93bed94ac2eb585bb4b638f21d2ab38c999c",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_heal_r01_q2.png",
+        "used_member": "art/sx02_heal_r01_q2.png",
+        "used_sha256": "de4ace29839f8bfeeba58c97fcaa93bed94ac2eb585bb4b638f21d2ab38c999c"
+      },
+      "resource_id": "sx02_heal_r01_q2",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q3.png",
+      "sha256": "5bd36ca754f67d0c130a4e116a13d2d9ec70402a7338d1d11a698432e40c5317",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "e802e563303b605a75c2fbb59d0af307aa7bab0308bd16240b296fb4a97b4987",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_heal_r01_q3.png",
+        "used_member": "derived/sx02_heal_r01_q3.png",
+        "used_sha256": "97d9a58ca67533f931e4ef2b519c889620a1e11bfe0960dd0a94e86c6dffdcf3"
+      },
+      "resource_id": "sx02_heal_r01_q3",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q4.png",
+      "sha256": "46c18963938ff1a3a307b47e496bd575fa42e273ec19ceff758d23e79b8cde64",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "39ad30095e035d9afd94ff291e1b89766919123f41b11285335cd0a1bb9943a8",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_heal_r01_q4.png",
+        "used_member": "art/sx02_heal_r01_q4.png",
+        "used_sha256": "39ad30095e035d9afd94ff291e1b89766919123f41b11285335cd0a1bb9943a8"
+      },
+      "resource_id": "sx02_heal_r01_q4",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q1.png",
+      "sha256": "5a223d560c1ca04819b4198a2b96f7dc48db620251ee540a0ca6bb5ca4f16a9b",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "8f73c708067f91774069a35415de5cb8091e9fec33b6a9fd20c937c86cb169d7",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_tuvi_r01_q1.png",
+        "used_member": "art/sx02_tuvi_r01_q1.png",
+        "used_sha256": "8f73c708067f91774069a35415de5cb8091e9fec33b6a9fd20c937c86cb169d7"
+      },
+      "resource_id": "sx02_tuvi_r01_q1",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q2.png",
+      "sha256": "5bf7389796486f46d464d1baf9966facf08bc3b71ebc81e15d920578730c3fff",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "350aa20d75f5945d869b89370b19964d71d1b8d9f78ac3b12c6238219dd8a7df",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_tuvi_r01_q2.png",
+        "used_member": "art/sx02_tuvi_r01_q2.png",
+        "used_sha256": "350aa20d75f5945d869b89370b19964d71d1b8d9f78ac3b12c6238219dd8a7df"
+      },
+      "resource_id": "sx02_tuvi_r01_q2",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q3.png",
+      "sha256": "2d737c47d6199ded8d186fa56eb96bf91b7fb6c457988aecb49fcb622a4d1c10",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "30944571bf2480df560ebd824da5e08f9ad6054c82852c71a65eb3232493e8f0",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_tuvi_r01_q3.png",
+        "used_member": "derived/sx02_tuvi_r01_q3.png",
+        "used_sha256": "02ded38ef56c17ed5e41e61c8bf0e1bb5ab95bc972229ac4475d5d06da830550"
+      },
+      "resource_id": "sx02_tuvi_r01_q3",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q4.png",
+      "sha256": "21a687ab3a10a45e6ffcf9537bfb4a0f6ee22c99e85b94dfc26fbf24203eb48f",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "7ddcae21a37262f04eb6005bf7a0b4861d7993521bbbb9d8c54bb4d38bde1980",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_tuvi_r01_q4.png",
+        "used_member": "art/sx02_tuvi_r01_q4.png",
+        "used_sha256": "7ddcae21a37262f04eb6005bf7a0b4861d7993521bbbb9d8c54bb4d38bde1980"
+      },
+      "resource_id": "sx02_tuvi_r01_q4",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q1.png",
+      "sha256": "9a3f6645f0e646fa39a7c3429ccb630653dd7318c195f34cc72d99cf9c0e2c71",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "a0494510250b8df99cf948545a46a27ea1237c54f05fd0bc3d3615b01de7843e",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_body_r01_q1.png",
+        "used_member": "art/sx02_body_r01_q1.png",
+        "used_sha256": "a0494510250b8df99cf948545a46a27ea1237c54f05fd0bc3d3615b01de7843e"
+      },
+      "resource_id": "sx02_body_r01_q1",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q2.png",
+      "sha256": "c962699b9f21fe6611e3fe218b0a80b1fb0290d3ac0b28b61441398d947bf824",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "23b0751626b06b68dd18cccea1f2158742fe2998a321a9637d8d7d13e4ddb17f",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_body_r01_q2.png",
+        "used_member": "art/sx02_body_r01_q2.png",
+        "used_sha256": "23b0751626b06b68dd18cccea1f2158742fe2998a321a9637d8d7d13e4ddb17f"
+      },
+      "resource_id": "sx02_body_r01_q2",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q3.png",
+      "sha256": "6a040f999f10624ef07188f0be6c17746f5e1b6bf7425f627f538578463e38ac",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "5301fe9fa6b2219b2a85f169baf03f98987f732b4fcecc5b609472566b3bcbfd",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_body_r01_q3.png",
+        "used_member": "derived/sx02_body_r01_q3.png",
+        "used_sha256": "c498e2b4d3b48afd6704e36ba8469bc38d930a3d029cc0cdda2bd6e0c8faa478"
+      },
+      "resource_id": "sx02_body_r01_q3",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q4.png",
+      "sha256": "1d2bc9dad848a4fc1a6329265d3bf900b760ad58810581680793145cb49f5383",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "4f1c6055901fc7bf0782b788d8b86f77d4b377c6bca7af04d59e266e64f550f1",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_body_r01_q4.png",
+        "used_member": "art/sx02_body_r01_q4.png",
+        "used_sha256": "4f1c6055901fc7bf0782b788d8b86f77d4b377c6bca7af04d59e266e64f550f1"
+      },
+      "resource_id": "sx02_body_r01_q4",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q1.png",
+      "sha256": "1416147df40a57bb35a5d322f0aa91896c2d37ceab23bf15f5c25aabc10858a3",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "4204a9bd7595a48ef966eadd77f208f60c844b1de77c12bef51dec71a94261cd",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_break_r01_q1.png",
+        "used_member": "art/sx02_break_r01_q1.png",
+        "used_sha256": "4204a9bd7595a48ef966eadd77f208f60c844b1de77c12bef51dec71a94261cd"
+      },
+      "resource_id": "sx02_break_r01_q1",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q2.png",
+      "sha256": "9a637f4ed8737fd66b793206923f37da81b0da8a559e70701469734685ab13cd",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "7af1a03ad10c28eb302b4073704eb7161290614f5ced8e2fe0534abdcca021b8",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_break_r01_q2.png",
+        "used_member": "art/sx02_break_r01_q2.png",
+        "used_sha256": "7af1a03ad10c28eb302b4073704eb7161290614f5ced8e2fe0534abdcca021b8"
+      },
+      "resource_id": "sx02_break_r01_q2",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q3.png",
+      "sha256": "01103e64439839cf2c7cfc7118cbd0a935e23ac1b18eece8bfe5615b5850c681",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "f954f7d375f3282544a9ea39b8017d58d77b64f898c0232207ac3423996ebc12",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_break_r01_q3.png",
+        "used_member": "derived/sx02_break_r01_q3.png",
+        "used_sha256": "b9e9bfc0fc56270e3f1606d8bc517c95f74e5696c0365567747dc3f615804dcf"
+      },
+      "resource_id": "sx02_break_r01_q3",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q4.png",
+      "sha256": "9c1b2d19d188d554c34758db7387a0c7421bbc1d5426988a8e1f215ad955833a",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "exact ID CG artwork",
+      "source": {
+        "archive": "R3.1",
+        "original_sha256": "f35504ea06b14e13583cec6aa3955dbf5ac17a4bedc0d3a764fa163ac03b83d6",
+        "source_pack": "Song48-DanDuoc-R01-R10.zip",
+        "member": "items/sx02_break_r01_q4.png",
+        "used_member": "art/sx02_break_r01_q4.png",
+        "used_sha256": "f35504ea06b14e13583cec6aa3955dbf5ac17a4bedc0d3a764fa163ac03b83d6"
+      },
+      "resource_id": "sx02_break_r01_q4",
+      "registry": "MedicineCatalogueV2.item_id/definition",
+      "not_recipe_activation": true
+    }
+  ],
+  "font_audit": {
+    "family": "Noto Serif Display SemiBold Italic",
+    "license": "SIL OFL 1.1",
+    "sha256": "a526accf800873339a9568f16a30229a05070cb9a31825011c3819e99c98532a",
+    "source": "installed Noto Project font; https://github.com/notofonts/latin-greek-cyrillic",
+    "scope": "static outline lettering composition; no font binaries"
+  },
+  "limitations": [
+    "ImageGen failed; no new CG synthesis",
+    "No Krita or Blender executable; OpenRaster is editable compatible source, not native Krita/Blender render",
+    "Fixed static lettering from verified Noto glyph outlines, not a new brush font",
+    "Runtime and native visual acceptance pending OAuth",
+    "Button/tab CJ06 assets retained; no gratuitous recolor"
+  ],
+  "medicine_catalogue_blob": "44a93e0f85d124fecbfa289c26dc51e96aaeceb5",
+  "resource_registry_blob": "f52241dedf04bb8638df416e273c8867a2667f0b",
+  "master": {
+    "drive_id": "1SAUfJkoGobp1orhrooqY2tQ-KJXHbvQq",
+    "sha256": "ebfea539d9f1a7dcb430786756ccceedc6bd406c179735a3cc4e8f5f4b90e995",
+    "bytes": 3208057,
+    "files": 55,
+    "preview_drive_id": "1DoIDE6sJQAFpjxXi8-ZrUL5BZcLF0DIp",
+    "preview_sha256": "753eb26570d606f61f01a01bc28237866631dd75ff757f57ecae72b6da067457"
+  },
+  "intake_head": "acee12102357bb960f909396bf10b57eae79f1f9",
+  "git_blobs": [
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_jade_body.png",
+      "sha": "a6ce727dbe60b8d05fa208642f0ea2bba018fe38"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_jade_trim.png",
+      "sha": "0cfd3be756d72c27cdaeb28d5225489a71733f43"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_quality_frame.png",
+      "sha": "4c68e1dd7e5a7816b439eeaa3cabfdd7c617f79a"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_magnolia.png",
+      "sha": "2d30e9f7f7902569bc3cb34c503942a8982f3425"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_title_luyen_dan.png",
+      "sha": "7b2e3487d9aa73f3a3efaa28c352a8402773f32d"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj08_title_luyen_dan_dien.png",
+      "sha": "36866472f82587f91a06d9ccbc49e789b23265ad"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_hoi_xuan_dan.png",
+      "sha": "2a874cd8ae1233e36d372ae4cf54f03e079bf7bd"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_tu_khi_dan.png",
+      "sha": "48e57dc6c79e5189fe246383cac106d1f365972f"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q1.png",
+      "sha": "c609d169d181fba1064466788ad5a9c366555ae6"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q2.png",
+      "sha": "e5da9f66abaadf4a8849e39dfe67a66db9265823"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q3.png",
+      "sha": "22ccf86186fa5441a1717d84d3911bdfb7be765d"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_heal_r01_q4.png",
+      "sha": "0f13bfc9303dd86a88a2160c28e6c519714ee524"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q1.png",
+      "sha": "8412295b1557fb17d9f3e4f56d4bd6522da3be05"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q2.png",
+      "sha": "81e11d08981a5d86452ca5e086c9434485c1e472"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q3.png",
+      "sha": "c65962325d0d1e4c3be73ac96b642fd3162a960c"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q4.png",
+      "sha": "6cf7cc150dd8515c784615bf397d4feea4d1b551"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q1.png",
+      "sha": "4059ee13b9a16e64473c9a1cf1c4322060d80ca1"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q2.png",
+      "sha": "f0247b0b4ca78c7037e12da92f142578d1890ef4"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q3.png",
+      "sha": "20b102444fb6a8e40ecda68268cbc3eaf76fd206"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_body_r01_q4.png",
+      "sha": "cc4c0bb2729048261923f37fc4ec2f9a99406773"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q1.png",
+      "sha": "76d209a109146459b1e5c61e132c3a3bf0491abc"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q2.png",
+      "sha": "2191aa2f3b19594bbe9755dea9dad4f20ed57d83"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q3.png",
+      "sha": "bbd60efb428b6d1340e9d7e908944af29c21450d"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_sx02_break_r01_q4.png",
+      "sha": "f5966d2069fab0dcb52dcd68eedb73475fa7a8fc"
+    }
+  ]
+}

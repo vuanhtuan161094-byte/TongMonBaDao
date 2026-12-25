@@ -886,6 +886,9 @@ func _facility_fullscreen_reflow() -> void:
     # Common 1280x720 foundation: no floating 832px modal, no map bleed
     # through the worksite. Hero artwork and commands remain separate.
     CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
+    CJ02_LIVING.clear_native_frame(building_operation_panel)
+    if building_operation_title != null:
+        CJ02_LIVING.native_title_art(building_operation_title,false)
     var cj02_ornament := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
     if cj02_ornament != null:
         cj02_ornament.hide()
@@ -1123,16 +1126,23 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         CJ02_LIVING.native_title(building_operation_title,SECT_UI_THEME.font_face("title"),32)
         CJ02_LIVING.set_frame_motion(building_operation_panel,VIS_QUALITY.effects_enabled,not VIS_QUALITY.reduced_motion,Vector2(96,92))
         var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
+        var flower_art := _cj01_texture("cj08_magnolia")
+        if flower_art == null:
+            flower_art = _cj01_texture("ornament_magnolia")
         if floral == null:
-            floral = _facility04_picture(building_operation_panel,_cj01_texture("ornament_magnolia"),Vector2.ZERO)
+            floral = _facility04_picture(building_operation_panel,flower_art,Vector2.ZERO)
             floral.name = "CJ02TitleOrnament"
+        floral.texture = flower_art
         floral.position = Vector2(21,8)
         floral.size = Vector2(64,50)
         floral.show()
         building_operation_title.position.x = 92.0
         building_operation_title.size.x = 930.0
+        CJ02_LIVING.native_title_art(building_operation_title,true)
     else:
         CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
+        CJ02_LIVING.clear_native_frame(building_operation_panel)
+        CJ02_LIVING.native_title_art(building_operation_title,false)
         var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
         if floral != null:
             floral.hide()
@@ -2592,6 +2602,10 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     var icon_extent := Vector2(112,112) if direction == "modern" or contemporary else (Vector2(84,84) if direction == "ink" else Vector2(96,96))
     var image := _facility04_picture(reveal,_production_raster_texture(output),icon_extent)
     image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    if _cj01_active():
+        var actual_pill: Dictionary = MedicineCatalogueV2.parse_item(output)
+        if not actual_pill.is_empty():
+            CJ02_LIVING.native_quality_frame(image,int(actual_pill.get("quality",0)))
     var description := VBoxContainer.new()
     description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     description.add_theme_constant_override("separation",3)
