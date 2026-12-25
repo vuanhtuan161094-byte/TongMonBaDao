@@ -1,0 +1,937 @@
+{
+  "status": "SOURCE_COMPONENT_CANDIDATE",
+  "scope": "isolated existing Celestial review only",
+  "base_CJ02_sha": "5eae09612d355a1992044c21d0233ad7b65dd207",
+  "sources": {
+    "TMB-Kho-R1.zip": {
+      "drive_id": "1gw-OJGpN48PkDNIJLs8itJkpFbkV-Vel",
+      "sha256": "ef672cf6431a9488bff6c0a1bce6d6e6d7513371d11c11cd193504bf4b190a7a",
+      "bytes": 4473437
+    },
+    "Song-48-PNG.zip": {
+      "drive_id": "1z9r5Vkp454qwHFb5ZLdpPDutWHgjQQ79",
+      "sha256": "057af17fd252be6c9a54c774699ef7927106413bf14ac191109d419dc979a3c0",
+      "bytes": 4833816
+    },
+    "Song48-DanDuoc-R01-R10.zip": {
+      "drive_id": "1WqN29SFK7eIEb9xYt1ROrSG1_KsDQN_E",
+      "sha256": "ae4f39ebb16f936b88b796b93228c86e251072f6a0e1f089ee7544acbd7a810f",
+      "bytes": 31011858
+    },
+    "TMB_Celestial_Jade_R2_Master.zip": {
+      "drive_id": "19UypY8v6ujOS7IJURTlPY7pkn_rlNCKB",
+      "sha256": "1381d4b89a8cfac5cfc14d3193a4ae4f0a5314f7836f715fbcd81e33a8581ff1",
+      "bytes": 3805668
+    }
+  },
+  "assets": [
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_normal.png",
+      "role": "button state, 44px source",
+      "source": "button_normal.png",
+      "source_sha256": "19b2af1ac6fc4f5c59af75758bda77b0163e618b2141505bce8e6fb7a610bb30",
+      "sha256": "5c6696fbe516f1eb98b5df2fbd184c18f1819d4a7b2c91016c2b233073ec24ac",
+      "source_size": [
+        291,
+        88
+      ],
+      "size": [
+        146,
+        44
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        30,
+        18,
+        30,
+        18
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_hover.png",
+      "role": "button state, 44px source",
+      "source": "button_hover.png",
+      "source_sha256": "5f682d0108d11218a5cd4cab2d7043534b532a6880adf22bd12798e68468f292",
+      "sha256": "cc1813771e56bcda9d194268bd5e699c51d081e22b712ad5e779c04e56ff7b32",
+      "source_size": [
+        291,
+        88
+      ],
+      "size": [
+        146,
+        44
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        30,
+        18,
+        30,
+        18
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_pressed.png",
+      "role": "button state, 44px source",
+      "source": "button_pressed.png",
+      "source_sha256": "ee8a78fe9abcd3eb93d5de90aa99e1531499843696a7e194cee0fe75b0d32c4a",
+      "sha256": "ea9b4b67bb8fe3fa7ee3f205b8f20fbac269ab8986c00758bc39f59b48e736a1",
+      "source_size": [
+        290,
+        89
+      ],
+      "size": [
+        146,
+        44
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        30,
+        18,
+        30,
+        18
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_disabled.png",
+      "role": "button state, 44px source",
+      "source": "button_disabled.png",
+      "source_sha256": "b94cc96fe0cba91f98d9b8d436fc02532b4649c6df60d0fe65b74170e2163a68",
+      "sha256": "3a9e59b05dc20079fea7230a70a741ffaab0f7caaec9ab19e45b994719cdebb9",
+      "source_size": [
+        290,
+        88
+      ],
+      "size": [
+        146,
+        44
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        30,
+        18,
+        30,
+        18
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tab_normal.png",
+      "role": "tab state, 39px source",
+      "source": "tab_normal.png",
+      "source_sha256": "13a0e1413d1931b4f2243449b21034cd8ffb727fd86448ad9238044f89959673",
+      "sha256": "8e4da4512efbcf474777bf4c476eb3ab6df216dc9f344d44ffd5706f0462351d",
+      "source_size": [
+        286,
+        78
+      ],
+      "size": [
+        143,
+        39
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        30,
+        16,
+        30,
+        13
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tab_selected.png",
+      "role": "tab state, 39px source",
+      "source": "tab_selected.png",
+      "source_sha256": "40cbaf5867b7b0aaa9c47c03e32cb1d746015eeec051366e99da28695a3a4596",
+      "sha256": "da1cc58c974501ea6eaaeec46d354f7d3c2e090c65a50677615e175119f1aa6e",
+      "source_size": [
+        286,
+        78
+      ],
+      "size": [
+        143,
+        39
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        30,
+        16,
+        30,
+        13
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tooltip.png",
+      "role": "compact tooltip",
+      "source": "tooltip.png",
+      "source_sha256": "e5f5c635d1659f9f4e5f52118ac1cf0d818cfa4f275272329a84c1ea74ae62b7",
+      "sha256": "86ae1796a0437eff96f26705652f6bae56a8ed26464cb04907bdca0a05036e03",
+      "source_size": [
+        291,
+        126
+      ],
+      "size": [
+        146,
+        63
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        19,
+        15,
+        19,
+        15
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/panel_jade.png",
+      "role": "large adaptive painted frame",
+      "source": "panel_jade.png",
+      "source_sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92",
+      "sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92",
+      "source_size": [
+        251,
+        249
+      ],
+      "size": [
+        251,
+        249
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        95,
+        78,
+        95,
+        91
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/panel_ivory.png",
+      "role": "quiet compact reading plane",
+      "source": "panel_ivory.png",
+      "source_sha256": "294895660566d247f598797cf5ee16a3a90dc013c9910660e7387958fd41fd4a",
+      "sha256": "0295a50e1263daab6a069e835cb2d85e39f2e08e277c415f19073bc026bbd3a2",
+      "source_size": [
+        250,
+        239
+      ],
+      "size": [
+        125,
+        120
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "slice_margins_ltrb": [
+        23,
+        23,
+        23,
+        23
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/ornament_magnolia.png",
+      "role": "fixed ratio independent ornament",
+      "source": "ornament_magnolia.png",
+      "source_sha256": "967426a5ff11a3231d21f582610a4f5a2ac85d4adb985e1e8610087502cad6ca",
+      "sha256": "287f1f0be74116c0b9ee158d8683af52a3da05e8bca047ea65a81b1bb6ee1858",
+      "source_size": [
+        280,
+        218
+      ],
+      "size": [
+        84,
+        65
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_thanh_linh_thao.png",
+      "role": "registry material raster, original resolution",
+      "source": "thanh_linh_thao.png",
+      "source_sha256": "b6f6728483c33894bc4e98767b52a0341cbe3e5034fef75bcd036f1b7b66845b",
+      "sha256": "94d560f0c5040dbde994453e24364f42594b631eaf78557e53f85569a469493b",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        252
+      ],
+      "resource_id": "thanh_linh_thao",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/thanh_linh_thao.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_linh_moc.png",
+      "role": "registry material raster, original resolution",
+      "source": "linh_moc.png",
+      "source_sha256": "03dd8fc15ead26ca231d13a4c46434ba403e6ba1e8971dbc1a9a2858be38d37c",
+      "sha256": "5966d22461a2d9fcd2458b2a9002c81db4c391fc62e1c1e2b8e34fdf941f4eb8",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        253
+      ],
+      "resource_id": "linh_moc",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/linh_moc.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_thanh_thiet.png",
+      "role": "registry material raster, original resolution",
+      "source": "thanh_thiet.png",
+      "source_sha256": "fbc38cd61092bf429a69ed9f1913d13887ae45be1225effe7341ecfc163eff61",
+      "sha256": "64c34af1832d9fae0a1c1db6d474cc0191854d8e5765c326b78b771b5a2b83ef",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "resource_id": "thanh_thiet",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/thanh_thiet.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_linh_coc.png",
+      "role": "registry material raster, original resolution",
+      "source": "linh_coc.png",
+      "source_sha256": "981dccdd51efc86c44f14f96ae5660de6e6abe39ac030f3b18d1a091353c4c60",
+      "sha256": "c042ee555eed9f3569f6738c5d6e52703960df4f809bc9fda342b92d76c6d4c0",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        252
+      ],
+      "resource_id": "linh_coc",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/linh_coc.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_tu_van_thao.png",
+      "role": "registry material raster, original resolution",
+      "source": "tu_van_thao.png",
+      "source_sha256": "adc8c3871267d0ab02492948f1cb1911d2ded28e2c54f97805bf578ce6c497fb",
+      "sha256": "b610aaaef11cc76eb6f4b646401581a2fdd70882550524696a8c8336b9dd6cbb",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        252
+      ],
+      "resource_id": "tu_van_thao",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/tu_van_thao.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r01_wood2.png",
+      "role": "registry material raster, original resolution",
+      "source": "forest_r01_wood2.png",
+      "source_sha256": "c1b734f9596e3f2170b6922984db9da6b6e941bd14c3ca06cd7169f52f7fdcdd",
+      "sha256": "040b6b81e83a12a6db67da4611897fbd372dddb5216eb34b9d5e2dd3cb48d58c",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        250
+      ],
+      "resource_id": "forest_r01_wood2",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/forest_r01_wood2.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r02_wood.png",
+      "role": "registry material raster, original resolution",
+      "source": "forest_r02_wood.png",
+      "source_sha256": "5be7bee76cd100c5dd90e6ad96754ff1c8988c6a13c5850358d704eb4a0a9e39",
+      "sha256": "533b518739c295046273d1640bc1ee0481d200507a7e2ebec4b230f57fb58137",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        253
+      ],
+      "resource_id": "forest_r02_wood",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/forest_r02_wood.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r02_wood2.png",
+      "role": "registry material raster, original resolution",
+      "source": "forest_r02_wood2.png",
+      "source_sha256": "7aaf9217d49b47b9501f167179be47345aaacdf0953bd08fe312eace958bf106",
+      "sha256": "de0cdb071a0a6a7aae9f38dcca3f0f654023c6cc0ce5fd4864ccfceb7aa12ccc",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        253
+      ],
+      "resource_id": "forest_r02_wood2",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/forest_r02_wood2.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_ore_r01_c2.png",
+      "role": "registry material raster, original resolution",
+      "source": "ore_r01_c2.png",
+      "source_sha256": "303b1bb67ba101a08968c5d5b7f382b7fed7b188742f65774288d3185b134a22",
+      "sha256": "733af0140d1c5fb22d88b23e845e1c1c8e6ec8fc9b85fb92e3f2959ff7cdf627",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        253
+      ],
+      "resource_id": "ore_r01_c2",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/ore_r01_c2.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_ore_r02_c2.png",
+      "role": "registry material raster, original resolution",
+      "source": "ore_r02_c2.png",
+      "source_sha256": "75c1251db54ed5c6a0c72619599522d6420580f703d5c769481a232e6339a09c",
+      "sha256": "a79d94b8d89c765f773074c0da1d65d0b008873c869fa274b54c80db9e578564",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        253
+      ],
+      "resource_id": "ore_r02_c2",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/ore_r02_c2.png"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_huyen_thiet.png",
+      "role": "registry material raster, original resolution",
+      "source": "huyen_thiet.png",
+      "source_sha256": "928ef92cac0d7444f857e5e74bfe1db5499835d06e8098608859abba4d5114d9",
+      "sha256": "6bfb4a2d575bf67fbc218a4c55eb1b6b4f60619b500d598fd8ad42737a211773",
+      "source_size": [
+        256,
+        256
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "alpha_extrema": [
+        0,
+        253
+      ],
+      "resource_id": "huyen_thiet",
+      "source_pack": "TMB-Kho-R1.zip",
+      "source_member": "icons/huyen_thiet.png"
+    }
+  ],
+  "files": [
+    {
+      "path": "Component_Asset_Inspection.png",
+      "sha256": "1d7518f34a576bbe7e6e91f410a47e6fda22fc7e17c6f41cc9a3984d18cdaf97",
+      "bytes": 325312
+    },
+    {
+      "path": "README.md",
+      "sha256": "1e11d471a76dfc971908918c394d18d0a777ee98b08f0b7fce78a8b42dde3c58",
+      "bytes": 1588
+    },
+    {
+      "path": "assets.json",
+      "sha256": "30481a8e01d6546a735de12cead9dbaa06170cd96adfbe664e1cab37ddd3dde1",
+      "bytes": 11954
+    },
+    {
+      "path": "build_assets.py",
+      "sha256": "c208f5c620a0ae33ca69d0cf7ae72848e7cb5d81871526b1fc490b210968ce40",
+      "bytes": 6185
+    },
+    {
+      "path": "font_audit.json",
+      "sha256": "fa118e707a173aeab9c81fa84c62a412fe4defcbf58bae07e519fa4ec39c7a6e",
+      "bytes": 759
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_disabled.png",
+      "sha256": "3a9e59b05dc20079fea7230a70a741ffaab0f7caaec9ab19e45b994719cdebb9",
+      "bytes": 10365
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_hover.png",
+      "sha256": "cc1813771e56bcda9d194268bd5e699c51d081e22b712ad5e779c04e56ff7b32",
+      "bytes": 9877
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_normal.png",
+      "sha256": "5c6696fbe516f1eb98b5df2fbd184c18f1819d4a7b2c91016c2b233073ec24ac",
+      "bytes": 10398
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_pressed.png",
+      "sha256": "ea9b4b67bb8fe3fa7ee3f205b8f20fbac269ab8986c00758bc39f59b48e736a1",
+      "bytes": 10871
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r01_wood2.png",
+      "sha256": "040b6b81e83a12a6db67da4611897fbd372dddb5216eb34b9d5e2dd3cb48d58c",
+      "bytes": 109954
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r02_wood.png",
+      "sha256": "533b518739c295046273d1640bc1ee0481d200507a7e2ebec4b230f57fb58137",
+      "bytes": 78993
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r02_wood2.png",
+      "sha256": "de0cdb071a0a6a7aae9f38dcca3f0f654023c6cc0ce5fd4864ccfceb7aa12ccc",
+      "bytes": 96041
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_huyen_thiet.png",
+      "sha256": "6bfb4a2d575bf67fbc218a4c55eb1b6b4f60619b500d598fd8ad42737a211773",
+      "bytes": 92012
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_linh_coc.png",
+      "sha256": "c042ee555eed9f3569f6738c5d6e52703960df4f809bc9fda342b92d76c6d4c0",
+      "bytes": 100909
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_linh_moc.png",
+      "sha256": "5966d22461a2d9fcd2458b2a9002c81db4c391fc62e1c1e2b8e34fdf941f4eb8",
+      "bytes": 90710
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_ore_r01_c2.png",
+      "sha256": "733af0140d1c5fb22d88b23e845e1c1c8e6ec8fc9b85fb92e3f2959ff7cdf627",
+      "bytes": 87810
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_ore_r02_c2.png",
+      "sha256": "a79d94b8d89c765f773074c0da1d65d0b008873c869fa274b54c80db9e578564",
+      "bytes": 104697
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_thanh_linh_thao.png",
+      "sha256": "94d560f0c5040dbde994453e24364f42594b631eaf78557e53f85569a469493b",
+      "bytes": 100748
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_thanh_thiet.png",
+      "sha256": "64c34af1832d9fae0a1c1db6d474cc0191854d8e5765c326b78b771b5a2b83ef",
+      "bytes": 79337
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_tu_van_thao.png",
+      "sha256": "b610aaaef11cc76eb6f4b646401581a2fdd70882550524696a8c8336b9dd6cbb",
+      "bytes": 96043
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/ornament_magnolia.png",
+      "sha256": "287f1f0be74116c0b9ee158d8683af52a3da05e8bca047ea65a81b1bb6ee1858",
+      "bytes": 9686
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/panel_ivory.png",
+      "sha256": "0295a50e1263daab6a069e835cb2d85e39f2e08e277c415f19073bc026bbd3a2",
+      "bytes": 21309
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/panel_jade.png",
+      "sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92",
+      "bytes": 82274
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tab_normal.png",
+      "sha256": "8e4da4512efbcf474777bf4c476eb3ab6df216dc9f344d44ffd5706f0462351d",
+      "bytes": 8702
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tab_selected.png",
+      "sha256": "da1cc58c974501ea6eaaeec46d354f7d3c2e090c65a50677615e175119f1aa6e",
+      "bytes": 8138
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tooltip.png",
+      "sha256": "86ae1796a0437eff96f26705652f6bae56a8ed26464cb04907bdca0a05036e03",
+      "bytes": 14202
+    },
+    {
+      "path": "godot/src/presentation/uiux/celestial_jade_living_v2.gd",
+      "sha256": "eeb9e20adcd507f0fecb57f0f9737de9df0a5a1ebe98bedf314863fbff9dee4b",
+      "bytes": 12406
+    },
+    {
+      "path": "godot/src/presentation/uiux/celestial_jade_living_v2.gdshader",
+      "sha256": "7f40ff83208b00ff3c7be57c51c5fe993ded19e45f1a2ca4ed8fcd26c5b03a9e",
+      "bytes": 937
+    },
+    {
+      "path": "review_only/hoi_xuan_dan.png",
+      "sha256": "f7d140fcca69b2a7cc43c72c189c3ae89b033b37232cefd1f11f38ac93c939eb",
+      "bytes": 121535
+    },
+    {
+      "path": "review_only/sx02_heal_r01_q1.png",
+      "sha256": "54891812815898c4ad48058a7da62722479d54bf1bbf5dfd5b0ad8bb08dc449b",
+      "bytes": 51980
+    },
+    {
+      "path": "review_only/sx02_heal_r01_q2.png",
+      "sha256": "de4ace29839f8bfeeba58c97fcaa93bed94ac2eb585bb4b638f21d2ab38c999c",
+      "bytes": 58192
+    },
+    {
+      "path": "review_only/sx02_heal_r01_q4.png",
+      "sha256": "39ad30095e035d9afd94ff291e1b89766919123f41b11285335cd0a1bb9943a8",
+      "bytes": 83327
+    },
+    {
+      "path": "review_only/tu_khi_dan.png",
+      "sha256": "6a1e9651b18647e9e1048b4db68e7c39b8d3b08b6a718931b76e7e5ac1da2914",
+      "bytes": 90025
+    },
+    {
+      "path": "sources/cj01/button_disabled.png",
+      "sha256": "b94cc96fe0cba91f98d9b8d436fc02532b4649c6df60d0fe65b74170e2163a68",
+      "bytes": 34176
+    },
+    {
+      "path": "sources/cj01/button_normal.png",
+      "sha256": "19b2af1ac6fc4f5c59af75758bda77b0163e618b2141505bce8e6fb7a610bb30",
+      "bytes": 34378
+    },
+    {
+      "path": "sources/cj01/button_pressed.png",
+      "sha256": "ee8a78fe9abcd3eb93d5de90aa99e1531499843696a7e194cee0fe75b0d32c4a",
+      "bytes": 36384
+    },
+    {
+      "path": "sources/cj01/panel_ivory.png",
+      "sha256": "294895660566d247f598797cf5ee16a3a90dc013c9910660e7387958fd41fd4a",
+      "bytes": 72838
+    },
+    {
+      "path": "sources/cj01/panel_jade.png",
+      "sha256": "ab4b93d69dac2b1c95835459434e8443923bfeb133f3e04cc5a43f6356dedf92",
+      "bytes": 82274
+    },
+    {
+      "path": "sources/cj01/tab_normal.png",
+      "sha256": "13a0e1413d1931b4f2243449b21034cd8ffb727fd86448ad9238044f89959673",
+      "bytes": 28313
+    },
+    {
+      "path": "sources/cj01/tooltip.png",
+      "sha256": "e5f5c635d1659f9f4e5f52118ac1cf0d818cfa4f275272329a84c1ea74ae62b7",
+      "bytes": 47015
+    },
+    {
+      "path": "sources/cj02/button_hover.png",
+      "sha256": "5f682d0108d11218a5cd4cab2d7043534b532a6880adf22bd12798e68468f292",
+      "bytes": 37281
+    },
+    {
+      "path": "sources/cj02/ornament_magnolia.png",
+      "sha256": "967426a5ff11a3231d21f582610a4f5a2ac85d4adb985e1e8610087502cad6ca",
+      "bytes": 102427
+    },
+    {
+      "path": "sources/cj02/tab_selected.png",
+      "sha256": "40cbaf5867b7b0aaa9c47c03e32cb1d746015eeec051366e99da28695a3a4596",
+      "bytes": 29945
+    },
+    {
+      "path": "sources/r31/art/forest_r01_wood2.png",
+      "sha256": "c1b734f9596e3f2170b6922984db9da6b6e941bd14c3ca06cd7169f52f7fdcdd",
+      "bytes": 110974
+    },
+    {
+      "path": "sources/r31/art/forest_r02_wood.png",
+      "sha256": "5be7bee76cd100c5dd90e6ad96754ff1c8988c6a13c5850358d704eb4a0a9e39",
+      "bytes": 80130
+    },
+    {
+      "path": "sources/r31/art/forest_r02_wood2.png",
+      "sha256": "7aaf9217d49b47b9501f167179be47345aaacdf0953bd08fe312eace958bf106",
+      "bytes": 97060
+    },
+    {
+      "path": "sources/r31/art/hoi_xuan_dan.png",
+      "sha256": "f7d140fcca69b2a7cc43c72c189c3ae89b033b37232cefd1f11f38ac93c939eb",
+      "bytes": 121535
+    },
+    {
+      "path": "sources/r31/art/huyen_thiet.png",
+      "sha256": "928ef92cac0d7444f857e5e74bfe1db5499835d06e8098608859abba4d5114d9",
+      "bytes": 92897
+    },
+    {
+      "path": "sources/r31/art/linh_coc.png",
+      "sha256": "981dccdd51efc86c44f14f96ae5660de6e6abe39ac030f3b18d1a091353c4c60",
+      "bytes": 101993
+    },
+    {
+      "path": "sources/r31/art/linh_moc.png",
+      "sha256": "03dd8fc15ead26ca231d13a4c46434ba403e6ba1e8971dbc1a9a2858be38d37c",
+      "bytes": 91758
+    },
+    {
+      "path": "sources/r31/art/ore_r01_c2.png",
+      "sha256": "303b1bb67ba101a08968c5d5b7f382b7fed7b188742f65774288d3185b134a22",
+      "bytes": 89047
+    },
+    {
+      "path": "sources/r31/art/ore_r02_c2.png",
+      "sha256": "75c1251db54ed5c6a0c72619599522d6420580f703d5c769481a232e6339a09c",
+      "bytes": 105699
+    },
+    {
+      "path": "sources/r31/art/sx02_heal_r01_q1.png",
+      "sha256": "54891812815898c4ad48058a7da62722479d54bf1bbf5dfd5b0ad8bb08dc449b",
+      "bytes": 51980
+    },
+    {
+      "path": "sources/r31/art/sx02_heal_r01_q2.png",
+      "sha256": "de4ace29839f8bfeeba58c97fcaa93bed94ac2eb585bb4b638f21d2ab38c999c",
+      "bytes": 58192
+    },
+    {
+      "path": "sources/r31/art/sx02_heal_r01_q4.png",
+      "sha256": "39ad30095e035d9afd94ff291e1b89766919123f41b11285335cd0a1bb9943a8",
+      "bytes": 83327
+    },
+    {
+      "path": "sources/r31/art/thanh_linh_thao.png",
+      "sha256": "b6f6728483c33894bc4e98767b52a0341cbe3e5034fef75bcd036f1b7b66845b",
+      "bytes": 101832
+    },
+    {
+      "path": "sources/r31/art/thanh_thiet.png",
+      "sha256": "fbc38cd61092bf429a69ed9f1913d13887ae45be1225effe7341ecfc163eff61",
+      "bytes": 80379
+    },
+    {
+      "path": "sources/r31/art/tu_khi_dan.png",
+      "sha256": "6a1e9651b18647e9e1048b4db68e7c39b8d3b08b6a718931b76e7e5ac1da2914",
+      "bytes": 90025
+    },
+    {
+      "path": "sources/r31/art/tu_van_thao.png",
+      "sha256": "adc8c3871267d0ab02492948f1cb1911d2ded28e2c54f97805bf578ce6c497fb",
+      "bytes": 97139
+    },
+    {
+      "path": "sources/r31/registry.json",
+      "sha256": "6bdbc7d9ba89921c185da470e9565ec76f39cea441980169721e490c9d3d5196",
+      "bytes": 7746
+    }
+  ],
+  "font_audit": [
+    {
+      "role": "NotoSerif-Bold.ttf",
+      "sha256": "0af0ff2be8f84910fb21ec5fe1b6b7395e3073250502a334baf6ca2f860c88fe",
+      "tested_chars": 174,
+      "missing": [],
+      "scope": "local staged-font-equivalent audit; not runner runtime verification"
+    },
+    {
+      "role": "NotoSans-Regular.ttf",
+      "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d",
+      "tested_chars": 174,
+      "missing": [],
+      "scope": "local staged-font-equivalent audit; not runner runtime verification"
+    },
+    {
+      "role": "NotoSans-Bold.ttf",
+      "sha256": "e83493c945848ecd4a9ad0f6d19164541a0d3e23a9c952304a00a46e00272ac5",
+      "tested_chars": 174,
+      "missing": [],
+      "scope": "local staged-font-equivalent audit; not runner runtime verification"
+    }
+  ],
+  "runtime": "not rendered; no Godot local; no bypass",
+  "withheld": "custom lettering, exact pill binding, final native UI visual acceptance",
+  "master": {
+    "drive_id": "1IT-eC3e6aqC1raIQQvIZu5jDkcvMa-Z8",
+    "sha256": "1577af57ea782d1cf17817ec59286eb66a7bfc5ea5a7b41d1485167394c48480",
+    "bytes": 3932538,
+    "files": 61,
+    "preview_drive_id": "1fWIyS__ZPOuX-uQOuz_CP4g-G63xAIUl",
+    "preview_sha256": "1d7518f34a576bbe7e6e91f410a47e6fda22fc7e17c6f41cc9a3984d18cdaf97"
+  },
+  "git_blobs": [
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_disabled.png",
+      "sha": "3c33b203740da7729b4c85f51cf7b5348c15afe3"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_hover.png",
+      "sha": "afdb3a5153c327b58fc9b0507b1ed9aa285c2aa3"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_normal.png",
+      "sha": "3987692971679874385167f0837f7b4e7285e377"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/button_pressed.png",
+      "sha": "1332aa77ac9094d3a941571889351d5541590425"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r01_wood2.png",
+      "sha": "6feb44ec15a5936a11d971fcb6b118bab0f7d7b6"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r02_wood.png",
+      "sha": "51b928c96bc399b8052b36b7dcf6129d21ce55af"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_forest_r02_wood2.png",
+      "sha": "7d4e44ed3a5efc32809107fa2eb30c0927f0dcb1"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_huyen_thiet.png",
+      "sha": "61fd69fde93987452b31aaf0b68b2cdece8a91e9"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_linh_coc.png",
+      "sha": "7adf8ec92098aff4655e05562abec57fbfba84c2"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_linh_moc.png",
+      "sha": "c96645efc8e9e141989b3042ca7612a2fe1a86bc"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_ore_r01_c2.png",
+      "sha": "852e6a073ad3ac76303432727252840fc54f1cb7"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_ore_r02_c2.png",
+      "sha": "4f3bc619c420df66d8fd540c52669456edaa3d84"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_thanh_linh_thao.png",
+      "sha": "c694083de4017ae028e49abd6e818aa79b61df2d"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_thanh_thiet.png",
+      "sha": "f900072a695078337640165a2f82b20f909b60f1"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/item_tu_van_thao.png",
+      "sha": "01a752c53e2bb7b27edc2f6bd2ea3f9903a32758"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/ornament_magnolia.png",
+      "sha": "bf683c766759d3370dcd39b0481272ce1fd7af78"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/panel_ivory.png",
+      "sha": "0956991c98b58d1b370c2aa12ac742af19871686"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/panel_jade.png",
+      "sha": "5d5cc71162207bd20901ccb21197ea40e147989a"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tab_normal.png",
+      "sha": "c3cbb62f893ac8a0edcd7ba566988897fb91fc17"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tab_selected.png",
+      "sha": "448d9dd65c8d24c241939c59bafebcffc04e5a3d"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/tooltip.png",
+      "sha": "bffdaf3e30e5f3144616d32feba1da9f138a1eb2"
+    }
+  ],
+  "intake_head": "3735d9214931ff0fbe9fceeac89eb8beedf5e62a"
+}

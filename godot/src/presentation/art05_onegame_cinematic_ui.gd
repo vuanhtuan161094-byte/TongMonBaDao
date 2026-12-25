@@ -709,6 +709,14 @@ func _facility_apply_tab() -> void:
     for index in range(nav.get_child_count()):
         var button := nav.get_child(index) as Button
         var active := index == _facility_tab_index
+        # Shared navigation must not keep the isolated review Theme on another facility.
+        if button.has_meta("cj06_original_theme"):
+            var previous: Dictionary = button.get_meta("cj06_original_theme")
+            button.theme = previous.get("theme") as Theme
+            button.theme_type_variation = StringName(previous.get("variation",""))
+            button.remove_meta("cj06_original_theme")
+        if _cj01_active():
+            button.set_meta("cj06_original_theme",{"theme":button.theme,"variation":button.theme_type_variation})
         button.text = ["Tổng quan","Giao dịch","Kho vật phẩm"][index] if selected_building == SectMapPresentation.DEST_WAREHOUSE else ["Tổng quan","Điều hành","Tình trạng"][index]
         IMPERIAL_UI02.skin_navigation(button,active)
         button.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1116,16 +1124,16 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         _cj01_panel(building_operation_panel,"panel_jade",Color(1,1,1,0.98))
         _cj01_panel(surface,"panel_ivory")
         building_operation_title.add_theme_color_override("font_color",Color("fff0d0"))
-        building_operation_title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
-        CJ02_LIVING.set_frame_motion(building_operation_panel,VIS_QUALITY.effects_enabled,not VIS_QUALITY.reduced_motion)
+        CJ02_LIVING.native_title(building_operation_title,SECT_UI_THEME.font_face("title"),32)
+        CJ02_LIVING.set_frame_motion(building_operation_panel,VIS_QUALITY.effects_enabled,not VIS_QUALITY.reduced_motion,Vector2(96,92))
         var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
         if floral == null:
             floral = _facility04_picture(building_operation_panel,_cj01_texture("ornament_magnolia"),Vector2.ZERO)
             floral.name = "CJ02TitleOrnament"
         floral.position = Vector2(21,8)
-        floral.size = Vector2(52,46)
+        floral.size = Vector2(64,50)
         floral.show()
-        building_operation_title.position.x = 79.0
+        building_operation_title.position.x = 92.0
         building_operation_title.size.x = 930.0
     else:
         CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
@@ -1248,6 +1256,10 @@ func _facility04_picture(parent: Node, texture: Texture2D, extent: Vector2) -> T
     return picture
 
 func _production_raster_texture(id: StringName) -> Texture2D:
+    if _cj01_active():
+        var native := CJ02_LIVING.native_item(id)
+        if native != null:
+            return native
     var painted: Texture2D = IMPERIAL_UI02.item(id)
     if painted == null:
         var medicine := MedicineCatalogueV2.definition(id)
@@ -2425,13 +2437,14 @@ const CJ01_ROOT := "res://art/uiux/celestial_jade_r1/"
 const CJ02_ROOT := "res://art/uiux/celestial_jade_r2/"
 const CJ02_LIVING = preload("res://src/presentation/uiux/celestial_jade_living_v2.gd")
 var _cj01_textures: Dictionary = {}
-var _cj01_styles: Dictionary = {}
-var _cj01_tooltip_theme: Theme
 
 func _cj01_active() -> bool:
     return OS.is_debug_build() and selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower() == "celestial"
 
 func _cj01_texture(key: String) -> Texture2D:
+    var native := CJ02_LIVING.native_texture(key)
+    if native != null:
+        return native
     if not _cj01_textures.has(key):
         var path := CJ02_ROOT+key+".png"
         if not ResourceLoader.exists(path):
@@ -2439,62 +2452,15 @@ func _cj01_texture(key: String) -> Texture2D:
         _cj01_textures[key] = load(path) as Texture2D if ResourceLoader.exists(path) else null
     return _cj01_textures[key] as Texture2D
 
-func _cj01_style(key: String, margins: Vector4, tint: Color = Color.WHITE) -> StyleBoxTexture:
-    var cache_key := key+"|"+str(margins)+"|"+str(tint)
-    if _cj01_styles.has(cache_key):
-        return _cj01_styles[cache_key] as StyleBoxTexture
-    var texture := _cj01_texture(key)
-    if texture == null:
-        return null
-    var style := StyleBoxTexture.new()
-    style.texture = texture
-    style.modulate_color = tint
-    for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-        style.set_texture_margin(side,margins[side])
-        style.set_content_margin(side,12.0 if side in [SIDE_LEFT,SIDE_RIGHT] else 6.0)
-    _cj01_styles[cache_key] = style
-    return style
-
 func _cj01_panel(control: Control, key: String, tint: Color = Color.WHITE) -> void:
-    var style := _cj01_style(key,Vector4(48,48,48,48),tint)
-    if style != null:
-        control.add_theme_stylebox_override("panel",style)
+    # Existing review only. Compact inner surfaces have their own raster density.
+    CJ02_LIVING.native_frame(control,key == "panel_jade" and control == building_operation_panel,tint)
 
 func _cj01_button(button: Button, primary: bool, active: bool) -> void:
-    # Native focus overlay retained; registered R2 hover and selected textures.
-    var bright := primary or active
-    for mode in ["normal","hover","pressed","disabled"]:
-        var key := "button_normal" if primary else ("tab_selected" if active else "tab_normal")
-        var margin := Vector4(40,20,40,20) if primary else Vector4(34,20,34,12)
-        var tint := Color.WHITE
-        if mode == "disabled":
-            key = "button_disabled"
-            margin = Vector4(40,20,40,20)
-        elif mode == "pressed" and primary:
-            key = "button_pressed"
-        elif mode == "pressed":
-            tint = Color(0.88,0.92,0.92)
-        elif mode == "hover" and primary:
-            key = "button_hover"
-        elif mode == "hover":
-            tint = Color(1.08,1.08,1.06)
-        var skin := _cj01_style(key,margin,tint)
-        if skin != null:
-            button.add_theme_stylebox_override(mode,skin)
-    for state_key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
-        button.add_theme_color_override(state_key,Color("263b37") if bright else Color("f5f4e5"))
-    button.add_theme_color_override("font_disabled_color",Color("435c60"))
+    CJ02_LIVING.native_button(button,primary,active,SECT_UI_THEME.font_face("body"),SECT_UI_THEME.font_face("strong"))
 
 func _cj01_tooltip(control: Control) -> void:
-    if _cj01_tooltip_theme == null:
-        var style := _cj01_style("tooltip",Vector4(35,26,35,26))
-        if style == null:
-            return
-        _cj01_tooltip_theme = CJ02_LIVING.component_theme(SECT_UI_THEME.font_face("body"))
-        _cj01_tooltip_theme.set_stylebox("panel","TooltipPanel",style)
-        _cj01_tooltip_theme.set_color("font_color","TooltipLabel",Color("173a36"))
-        _cj01_tooltip_theme.set_font_size("font_size","TooltipLabel",14)
-    control.theme = _cj01_tooltip_theme
+    CJ02_LIVING.native_tooltip(control,SECT_UI_THEME.font_face("body"),SECT_UI_THEME.font_face("strong"))
 
 func _neo_review_button(button: Button, primary: bool, active: bool, dark_surface: bool) -> void:
     var normal := Color("d2e7e3") if primary else (Color("48616a") if active else (Color("293a42") if dark_surface else Color("e0eae7")))
@@ -2652,7 +2618,9 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
         secondary_ink = Color("345657")
     _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,accent)
     var title := _facility_dash_label(description,output_name,26 if direction == "modern" or contemporary else 22,title_ink)
-    if ink or _cj01_active():
+    if _cj01_active():
+        CJ02_LIVING.native_title(title,SECT_UI_THEME.font_face("title"),26)
+    elif ink:
         title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var forecast := _facility_dash_label(description,"Dự kiến %d viên / mẻ · %d phút" % [int(plan.get("output_quantity",0)),int(plan.get("cycle_ticks",0))],14,data_ink)
@@ -2707,6 +2675,8 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     if direction == "neo":
         var quality_label := _facility_dash_label(summary,("Phẩm Q%d · "%quality if quality>0 else "")+"Dự kiến · chưa nhận mẻ",13,Color("38565b"))
         quality_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        if _cj01_active():
+            CJ02_LIVING.native_quality_label(quality_label,quality,SECT_UI_THEME.font_face("strong"))
     else:
         _facility_dash_label(summary,("Q%d · "%quality if quality>0 else "")+"%d phút danh định · chưa nhận mẻ" % int(plan.get("cycle_ticks",0)),13)
     if exact:
