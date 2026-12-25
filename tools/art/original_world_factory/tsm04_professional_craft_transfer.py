@@ -154,6 +154,66 @@ def g1_imperial_grid():
     rect('G1 GRID planar formal pool',pond,.073,water)
     # Level stone crossing, with no gameplay ramp and no extra raised terrain.
     rect('G1 GRID flat pool crossing',(47.5,51.5,-58,-30),.089,sv)
+    # Owner: additional exterior fishpond-shaped water surfaces only.
+    # No fish, animals, lotus objects, farm simulation, new navigation cells,
+    # excavated terrain or elevation. Six independent ponds in spare exterior.
+    # Each rectangle has a broad rounded shoreline, shallow-color edge and
+    # open reflective water. All layers are coplanar visual overlays.
+    exterior_ponds=[
+        {'key':'west_south','center':(-208,-77),'size':(28,44),'radius':5.0},
+        {'key':'west_north','center':(-212,71),'size':(34,46),'radius':6.0},
+        {'key':'east_south','center':(210,-81),'size':(32,48),'radius':5.0},
+        {'key':'east_north','center':(210,78),'size':(30,42),'radius':5.0},
+        {'key':'north_west','center':(-66,195),'size':(48,26),'radius':5.0},
+        {'key':'south_east','center':(75,-195),'size':(46,28),'radius':5.0},
+    ]
+    def pond_bounds(q,extra=0):
+        x,y=q['center'];w,h=q['size']
+        return (x-w/2-extra,x+w/2+extra,y-h/2-extra,y+h/2+extra)
+    for i,pd in enumerate(exterior_ponds):
+        bounds=pond_bounds(pd,3)
+        assert not intersects(bounds,(-180,180,-170,170)),(pd,'core')
+        assert not intersects(bounds,(-12,12,-280,-170)),(pd,'gate approach')
+        assert all(not intersects(bounds,pond_bounds(x,3)) for x in exterior_ponds[:i])
+    def pond_clear(x,y,margin=0):
+        return all(not (b[0]<=x<=b[1] and b[2]<=y<=b[3]) for b in (pond_bounds(p,margin) for p in exterior_ponds))
+    def earthy(name,low,high):
+        m=bpy.data.materials.new(name);m.use_nodes=True
+        n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+        p.inputs['Roughness'].default_value=.87
+        coord=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise')
+        noise.inputs['Scale'].default_value=.65;noise.inputs['Detail'].default_value=2
+        l.new(coord.outputs['Object'],noise.inputs['Vector'])
+        r=n.new('ShaderNodeValToRGB')
+        r.color_ramp.elements[0].color=(*low,1);r.color_ramp.elements[1].color=(*high,1)
+        l.new(noise.outputs['Fac'],r.inputs[0]);l.new(r.outputs[0],p.inputs['Base Color'])
+        return m
+    drybank=earthy('G1 GRID pond bank warm earth',(.105,.080,.043),(.26,.225,.13))
+    wetbank=earthy('G1 GRID pond wet margin',(.036,.074,.047),(.10,.17,.085))
+    # Reuse the grid pool shader but tint peripheral water slightly darker,
+    # to distinguish farm ponds from the ceremonial courtyard pool.
+    outerwater=water.copy();outerwater.name='G1 GRID exterior still pond water'
+    nt=outerwater.node_tree
+    ramp=next(n for n in nt.nodes if n.type=='VALTORGB')
+    ramp.color_ramp.elements[0].color=(.014,.060,.050,1)
+    ramp.color_ramp.elements[1].color=(.053,.205,.142,1)
+    p=nt.nodes.get('Principled BSDF');p.inputs['Roughness'].default_value=.28
+    def outline(pd,pad,z):
+        cx,cy=pd['center'];w,h=pd['size'];r=pd['radius']+pad
+        a=w/2+pad;b=h/2+pad
+        v=[]
+        for sx,sy,ang in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)):
+            for k in range(9):
+                th=math.radians(ang+90*k/8)
+                v.append((cx+sx*(a-r)+r*math.cos(th),cy+sy*(b-r)+r*math.sin(th),z))
+        return v
+    def pond_layer(pd,pad,z,mat,role):
+        v=outline(pd,pad,z)
+        return mesh('G1 GRID pond '+pd['key']+' '+role,v,[tuple(range(len(v)))],mat)
+    for pd in exterior_ponds:
+        pond_layer(pd,2.5,-.195,drybank,'earthen shoreline')
+        pond_layer(pd,1.0,-.175,wetbank,'shallow shore')
+        pond_layer(pd,0.0,-.155,outerwater,'open water only')
     # Level existing trees and garden instances; retain curated placement
     # except for the new formal garden clearances.
     protos={};existing=[];hidden=0
@@ -163,7 +223,7 @@ def g1_imperial_grid():
             if any(k in ob.name.lower() for k in ('outer mature tree','border grove','cluster mature canopy','outer mountain canopy')):
                 protos.setdefault(ob.instance_collection.name,ob)
             ob.location.z=-.21
-            if blocked(x,y,4.5):
+            if blocked(x,y,4.5) or not pond_clear(x,y,5.0):
                 ob.hide_render=True;ob.hide_set(True);hidden+=1
             elif not ob.hide_render:existing.append((x,y))
         elif ob.type=='MESH' and ob.name.startswith('TSM05 curated garden points'):
@@ -190,6 +250,7 @@ def g1_imperial_grid():
     def add_tree(x,y):
         if abs(x)<21 and y<-165:return False
         if abs(x)<185 and abs(y)<175:return False
+        if not pond_clear(x,y,5.0):return False
         if any((x-a)**2+(y-b)**2<8.0**2 for a,b in existing+placed):return False
         p=rnd.choice(list(protos.values()))
         o=bpy.data.objects.new('G1 GRID source exterior canopy',None);col.objects.link(o)
@@ -217,28 +278,30 @@ def g1_imperial_grid():
     after=locks()
     assert set(after)==set(before) and all(after[k]['sha']==before[k]['sha'] and after[k]['collection']==before[k]['collection'] and after[k]['matrix'][0][3]==before[k]['matrix'][0][3] and after[k]['matrix'][1][3]==before[k]['matrix'][1][3] and abs(after[k]['matrix'][2][3])<1e-6 for k in before)
     assert sha(src)==pin
-    rec={'revision':'TSM_G1_IMPERIAL_GRID_FLAT_SOURCE_CANDIDATE','status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
+    rec={'revision':'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_SOURCE_CANDIDATE','status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
          'source_sha256':pin,'parent_run':51745875882,'parent_artifact':17833048404,
          'rejected_flat_run':51751225775,'rejected_flat_master_sha256':'f12f26ac6763bf18417221456e23f292129603b0b7971e0bed8f6a7018f8292c',
          'locked_sites_original':before,'locked_sites_candidate':after,'r1_xy_restored':True,'terrain_z':-.23,'site_base_z':0.0,'height_rework':False,
          'candidate_placement_not_authority':True,'gameplay_mapping':'UNVERIFIED_DO_NOT_PROMOTE',
          'site_bounds':boxes,'pond_bounds':pond,'garden_paths':gardenpaths,'hidden_garden_instances':hidden,
+         'predecessor_grid_run':51752923659,'predecessor_grid_master_sha256':'14bccfea3434f0b37c588a2ea63b993a43f03a076d1697b43bbdf7c34983635a',
+         'exterior_ponds':exterior_ponds,'ponds_visual_only':True,'pond_organisms_added':0,
          'exterior_tree_instances':len(placed),'source_tree_collections':sorted(protos),
          'texture_sha256':{exterior.name:sha(exterior)},'renders':{}}
     def write():(out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for i,camera in enumerate(('whole sect game projection','central axis','west production','east production'),1):
         sc.camera=sc.objects[camera]
-        file=out/('%02d_G1_GRID_%s.png'%(i,camera.upper().replace(' ','_')))
+        file=out/('%02d_G1_GRID_PONDS_%s.png'%(i,camera.upper().replace(' ','_')))
         result=render_batch.run(engine='CYCLES',preset='preview',res=[1280,720],percent=100,samples=24,out=str(file),format='PNG',frames=str(sc.frame_current),device='CPU')
         assert result.get('ok',True),result
         with Image.open(file) as im:assert im.size==(1280,720)
         rec['renders'][file.name]={'sha256':sha(file),'camera':camera};write()
     sc.camera=sc.objects['central axis'];bpy.ops.file.pack_all()
-    target=out/'TSM_G1_IMPERIAL_GRID_FLAT_CANDIDATE.blend'
+    target=out/'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_CANDIDATE.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
     rec['master_sha256']=sha(target);write()
-    print('G1_GRID_REAL_RENDER',len(rec['renders']),len(after),len(placed),flush=True)
+    print('G1_GRID_PONDS_REAL_RENDER',len(rec['renders']),len(after),len(placed),flush=True)
 
 if src.name=='TSM_G1_CORE_CANDIDATE.blend':
     g1_imperial_grid()
