@@ -9,7 +9,7 @@ from mathutils import Vector, Matrix
 import numpy as np
 
 actor,out_name,addon_dir=sys.argv[sys.argv.index("--")+1:]
-MODE=os.environ.get("TMB_CAPTURE_MODE","final");assert MODE in ("final","fast","benchmark")
+MODE=os.environ.get("TMB_CAPTURE_MODE","final");assert MODE in ("final","fast","benchmark","transfer")
 timing={};t_acquire=time.perf_counter()
 OUT=pathlib.Path(out_name).resolve();OUT.mkdir(parents=True,exist_ok=True)
 SRC=OUT.parent/("source-"+actor);SRC.mkdir(exist_ok=True)
@@ -287,73 +287,104 @@ def pose(clip,t):
                 rotate_joint(b,right,.045*math.sin(phase-.55) if clip=="run" else -.035*math.sin(math.pi*t))
     bpy.context.view_layer.update()
     return err
-pose("guard",0)
+if MODE!="transfer":pose("guard",0)
 weapon_meshes=[]
 attachments=[]
-for index,rel in enumerate(entry["weapons"]):
-    path=SRC/rel;objs=import_source(path);physical=materials(objs,path.parent,True);assert physical
-    bpy.context.view_layer.update()
-    side="L" if entry["type"]=="gauntlet" and "_L." in path.name else "R"
-    hand,pos,across,along,inward=palm_basis(side)
-    source_xyz=np.array([list(o.matrix_world@v.co) for o in physical for v in o.data.vertices])
-    assert len(source_xyz)>10
-    mean=source_xyz.mean(0);_,_,vh=np.linalg.svd(source_xyz-mean,full_matrices=False)
-    axis=Vector(vh[0]);proj=(source_xyz-mean)@vh[0]
-    length=float(proj.max()-proj.min())
-    assert length>1e-6
-    # Derive the actual handle using cross sections of native mesh edges,
-    # not fixed length fractions or global weapon centroid.
-    origin=Vector((0,0,0));origin_proj=(origin-Vector(mean)).dot(axis)
-    radius=None;section_count=0;method="SOURCE_MESH_EDGE_SECTION"
-    if entry["type"]=="gauntlet":
+if MODE=="transfer":
+    # Source socket is evaluated through the importer basis. Preserve source
+    # weapon transforms; no center/PCA grip guess. Final contact still visual.
+    for rel in entry["weapons"]:
+        path=SRC/rel;objs=import_source(path);physical=materials(objs,path.parent,True);assert physical
+        bpy.context.view_layer.update()
+        socket_name="WeaponR" if actor=="Shenhe" else "WeaponProp02"
+        socket=bone_map.get(normalized(socket_name));assert socket,socket_name
+        root=bpy.data.objects.new("NativeSocket_"+path.stem,None);scene.collection.objects.link(root)
+        for o in objs:
+            if o.parent not in objs:
+                mw=o.matrix_world.copy();o.parent=root;o.matrix_world=mw
         wa=next((o for o in objs if o.type=="ARMATURE"),None)
-        rb=next((b for b in wa.data.bones if b.name.lower().startswith("root")),None) if wa else None
-        assert rb,"native gauntlet root missing"
-        grip=wa.matrix_world@rb.head_local
-        cb=next(iter(rb.children),None)
-        if cb:
-            d=(wa.matrix_world@cb.head_local)-grip
-            if d.length>length*.03:axis=d.normalized()
-        pos=world(hand);target=along;frac=None;method="NATIVE_GAUNTLET_ROOT_TO_WRIST"
-    else:
-        if abs(origin_proj-proj.max())<abs(origin_proj-proj.min()):axis.negate();proj=-proj;origin_proj=-origin_proj
-        lo0=float(proj.min());av=np.array(axis)
-        ea=[];eb=[]
-        for o in physical:
-            xyz=np.array([list(o.matrix_world@v.co) for v in o.data.vertices])
-            edges=np.array([list(e.vertices) for e in o.data.edges],dtype=int)
-            if len(edges):ea.extend(xyz[edges[:,0]]);eb.extend(xyz[edges[:,1]])
-        ea=np.array(ea);eb=np.array(eb);pa=(ea-mean)@av;pb=(eb-mean)@av
-        domain=(.32,.62) if entry["type"]=="pole" else (.055,.27)
-        candidates=[]
-        for f in np.linspace(*domain,49):
-            q=lo0+float(f)*length;mask=((pa-q)*(pb-q)<=0)&(np.abs(pb-pa)>1e-9)
-            if np.count_nonzero(mask)<4:continue
-            x=ea[mask]+((q-pa[mask])/(pb[mask]-pa[mask]))[:,None]*(eb[mask]-ea[mask])
-            c=np.median(x,axis=0);d=x-c;rad=float(np.quantile(np.linalg.norm(d,axis=1),.80))
-            if rad<length*.001:continue
-            preferred=.45 if entry["type"]=="pole" else max(.085,min(.20,(origin_proj-lo0)/length))
-            candidates.append((rad/length+.10*abs(f-preferred),float(f),c,rad,len(x)))
-        assert candidates,"no supported handle cross section"
-        _,frac,c,radius,section_count=min(candidates,key=lambda x:x[0]);grip=Vector(c);target=across
-        i=bone(side+"Finger1");m=bone(side+"Finger2");p=bone(side+"Finger4");m1=bone(side+"Finger21")
-        phalanx=(world(m1)-world(m)).length
-        pos=(world(i)+world(p))*.5+along*phalanx*.45+inward*(radius+phalanx*.14)
-        if radius>phalanx*.8:method="OVERSIZE_HANDLE_REVIEW"
-    q=axis.rotation_difference(target)
-    root=bpy.data.objects.new("ResearchGrip_"+side+"_"+path.stem,None);scene.collection.objects.link(root)
-    for o in objs:
-        if o.parent not in objs:
-            mw=o.matrix_world.copy();o.parent=root;o.matrix_world=mw
-    root.matrix_world=Matrix.Translation(pos)@q.to_matrix().to_4x4()@Matrix.Translation(-grip)
-    bpy.context.view_layer.update();mw=root.matrix_world.copy()
-    root.parent=arm;root.parent_type="BONE";root.parent_bone=hand.name;root.matrix_world=mw
-    bpy.context.view_layer.update()
-    attach_local=(arm.matrix_world@hand.matrix).inverted()@root.matrix_world
-    attachments.append((root,hand.name,attach_local))
-    receipt["grips"].append({"weapon":rel,"hand":hand.name,"shaft_to_body_height":length/h,"position_fraction":frac,
-          "anchor_method":method,"handle_radius_body_height":radius/h if radius is not None else None,"section_vertices":section_count,"status":"R3_GRASP_CANDIDATE; actual surface contact not approved"})
-    weapon_meshes.extend(physical)
+        # Align native weapon root in its imported world basis; mesh-only
+        # weapons retain author origin and axes. No rescaling of weapon.
+        source_anchor=Matrix.Identity(4)
+        if wa:
+            rb=next((b for b in wa.data.bones if b.parent is None),None)
+            if rb:source_anchor=wa.matrix_world@rb.matrix_local
+        else:
+            source_anchor=physical[0].matrix_world.copy()
+        q=source_anchor.to_quaternion().to_matrix().to_4x4();q.translation=source_anchor.translation
+        sm=arm.matrix_world@socket.matrix;target=sm.to_quaternion().to_matrix().to_4x4();target.translation=sm.translation
+        root.matrix_world=target@q.inverted()
+        bpy.context.view_layer.update();mw=root.matrix_world.copy()
+        root.parent=arm;root.parent_type="BONE";root.parent_bone=socket.name;root.matrix_world=mw
+        bpy.context.view_layer.update()
+        attachments.append((root,socket.name,(arm.matrix_world@socket.matrix).inverted()@root.matrix_world))
+        receipt["grips"].append({"weapon":rel,"socket":socket.name,"parent":socket.parent.name if socket.parent else None,"status":"NATIVE_SOCKET_CANDIDATE; weapon author origin/axes; contact pending visual"})
+        weapon_meshes.extend(physical)
+else:
+    for index,rel in enumerate(entry["weapons"]):
+        path=SRC/rel;objs=import_source(path);physical=materials(objs,path.parent,True);assert physical
+        bpy.context.view_layer.update()
+        side="L" if entry["type"]=="gauntlet" and "_L." in path.name else "R"
+        hand,pos,across,along,inward=palm_basis(side)
+        source_xyz=np.array([list(o.matrix_world@v.co) for o in physical for v in o.data.vertices])
+        assert len(source_xyz)>10
+        mean=source_xyz.mean(0);_,_,vh=np.linalg.svd(source_xyz-mean,full_matrices=False)
+        axis=Vector(vh[0]);proj=(source_xyz-mean)@vh[0]
+        length=float(proj.max()-proj.min())
+        assert length>1e-6
+        # Derive the actual handle using cross sections of native mesh edges,
+        # not fixed length fractions or global weapon centroid.
+        origin=Vector((0,0,0));origin_proj=(origin-Vector(mean)).dot(axis)
+        radius=None;section_count=0;method="SOURCE_MESH_EDGE_SECTION"
+        if entry["type"]=="gauntlet":
+            wa=next((o for o in objs if o.type=="ARMATURE"),None)
+            rb=next((b for b in wa.data.bones if b.name.lower().startswith("root")),None) if wa else None
+            assert rb,"native gauntlet root missing"
+            grip=wa.matrix_world@rb.head_local
+            cb=next(iter(rb.children),None)
+            if cb:
+                d=(wa.matrix_world@cb.head_local)-grip
+                if d.length>length*.03:axis=d.normalized()
+            pos=world(hand);target=along;frac=None;method="NATIVE_GAUNTLET_ROOT_TO_WRIST"
+        else:
+            if abs(origin_proj-proj.max())<abs(origin_proj-proj.min()):axis.negate();proj=-proj;origin_proj=-origin_proj
+            lo0=float(proj.min());av=np.array(axis)
+            ea=[];eb=[]
+            for o in physical:
+                xyz=np.array([list(o.matrix_world@v.co) for v in o.data.vertices])
+                edges=np.array([list(e.vertices) for e in o.data.edges],dtype=int)
+                if len(edges):ea.extend(xyz[edges[:,0]]);eb.extend(xyz[edges[:,1]])
+            ea=np.array(ea);eb=np.array(eb);pa=(ea-mean)@av;pb=(eb-mean)@av
+            domain=(.32,.62) if entry["type"]=="pole" else (.055,.27)
+            candidates=[]
+            for f in np.linspace(*domain,49):
+                q=lo0+float(f)*length;mask=((pa-q)*(pb-q)<=0)&(np.abs(pb-pa)>1e-9)
+                if np.count_nonzero(mask)<4:continue
+                x=ea[mask]+((q-pa[mask])/(pb[mask]-pa[mask]))[:,None]*(eb[mask]-ea[mask])
+                c=np.median(x,axis=0);d=x-c;rad=float(np.quantile(np.linalg.norm(d,axis=1),.80))
+                if rad<length*.001:continue
+                preferred=.45 if entry["type"]=="pole" else max(.085,min(.20,(origin_proj-lo0)/length))
+                candidates.append((rad/length+.10*abs(f-preferred),float(f),c,rad,len(x)))
+            assert candidates,"no supported handle cross section"
+            _,frac,c,radius,section_count=min(candidates,key=lambda x:x[0]);grip=Vector(c);target=across
+            i=bone(side+"Finger1");m=bone(side+"Finger2");p=bone(side+"Finger4");m1=bone(side+"Finger21")
+            phalanx=(world(m1)-world(m)).length
+            pos=(world(i)+world(p))*.5+along*phalanx*.45+inward*(radius+phalanx*.14)
+            if radius>phalanx*.8:method="OVERSIZE_HANDLE_REVIEW"
+        q=axis.rotation_difference(target)
+        root=bpy.data.objects.new("ResearchGrip_"+side+"_"+path.stem,None);scene.collection.objects.link(root)
+        for o in objs:
+            if o.parent not in objs:
+                mw=o.matrix_world.copy();o.parent=root;o.matrix_world=mw
+        root.matrix_world=Matrix.Translation(pos)@q.to_matrix().to_4x4()@Matrix.Translation(-grip)
+        bpy.context.view_layer.update();mw=root.matrix_world.copy()
+        root.parent=arm;root.parent_type="BONE";root.parent_bone=hand.name;root.matrix_world=mw
+        bpy.context.view_layer.update()
+        attach_local=(arm.matrix_world@hand.matrix).inverted()@root.matrix_world
+        attachments.append((root,hand.name,attach_local))
+        receipt["grips"].append({"weapon":rel,"hand":hand.name,"shaft_to_body_height":length/h,"position_fraction":frac,
+              "anchor_method":method,"handle_radius_body_height":radius/h if radius is not None else None,"section_vertices":section_count,"status":"R3_GRASP_CANDIDATE; actual surface contact not approved"})
+        weapon_meshes.extend(physical)
 # Render true imported geometry. Neutral materials approximate game shaders.
 scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
 scene.render.fps=60
@@ -380,6 +411,11 @@ def view(angle,pts):
 def render(name):
     scene.render.filepath=str(OUT/(name+".png"));bpy.ops.render.render(write_still=True)
 # Render front/angle and detail, then pilot animation on three named actors.
+if MODE=="transfer":
+    # Reuse the same Studio intake, material and camera code. Source action
+    # transfer is isolated from the rejected procedural pose path.
+    exec(compile(pathlib.Path(__file__).with_name("professional_motion_transfer.py").read_text(), "professional_motion_transfer.py", "exec"),globals())
+    sys.exit(0)
 allpts=points(weighted+weapon_meshes)
 views=[]
 view(12,allpts);bpy.context.view_layer.update();views.append(("armed_front",cam.matrix_world.copy(),camd.ortho_scale))

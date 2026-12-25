@@ -1,0 +1,90 @@
+{
+  "repo": "pashaydev/Metamorph",
+  "pin": "9231afc7fadd8c25b7d6cabc761f3878995ff903",
+  "publisher": "Kevin Iglesias Human Melee Animations FREE",
+  "publisher_url": "https://kevdev.itch.io/human-melee-animatons-free",
+  "drive_archive": "Human Melee Animations FREE.zip (owner's private library; separately inspected; GitHub copy differs in Git blob)",
+  "actors": {
+    "Shenhe": {
+      "guard": {
+        "path": "assets/models/characters/human_animations/Animations/Female/Combat/Polearm/HumanF@CombatIdlePolearm01.fbx",
+        "blob": "186ecae59b5a818b626a3bff83d2039d5096cd8d",
+        "bytes": 853296
+      },
+      "run": {
+        "path": "assets/models/characters/human_animations/Animations/Female/Movement/Run/HumanF@Run01_Forward.fbx",
+        "blob": "57d910dbab1f13fd76dcc240ab873333f09c8460",
+        "bytes": 720208
+      },
+      "attack": {
+        "path": "assets/models/characters/human_animations/Animations/Female/Combat/Polearm/HumanF@AttackPolearm01.fbx",
+        "blob": "249c3afa9cadf21df4d45f109ad87d3ececa8634",
+        "bytes": 859328
+      },
+      "grip": {
+        "path": "assets/models/characters/human_animations/Animations/Masked Poses/HumanF@WeaponHoldPolearm01.fbx",
+        "blob": "2824c9075980cf79ee53911683e658308e39aabd",
+        "bytes": 611376
+      },
+      "rest": {
+        "path": "assets/models/characters/human_animations/Models/HumanF_Model.fbx",
+        "blob": "ebe1284548c1969f4bc909a97cb829f4a5bb0c13",
+        "bytes": 1670592
+      }
+    },
+    "Jiyan": {
+      "guard": {
+        "path": "assets/models/characters/human_animations/Animations/Male/Combat/Polearm/HumanM@CombatIdlePolearm01.fbx",
+        "blob": "5473902e586f51fd7a26d26582b804853430f29c",
+        "bytes": 853296
+      },
+      "run": {
+        "path": "assets/models/characters/human_animations/Animations/Male/Movement/Run/HumanM@Run01_Forward.fbx",
+        "blob": "d4f0811378708f8c847cdb5cc62c28a51c333e02",
+        "bytes": 720208
+      },
+      "attack": {
+        "path": "assets/models/characters/human_animations/Animations/Male/Combat/Polearm/HumanM@AttackPolearm01.fbx",
+        "blob": "6b9235c589bd0e5e1be1f2939dbbb4582c6b47b1",
+        "bytes": 859328
+      },
+      "grip": {
+        "path": "assets/models/characters/human_animations/Animations/Masked Poses/HumanM@WeaponHoldPolearm01.fbx",
+        "blob": "802f2f64f584decae94d56d00ac775263e5d71a4",
+        "bytes": 611376
+      },
+      "rest": {
+        "path": "assets/models/characters/human_animations/Models/HumanM_Model.fbx",
+        "blob": "e2584ef0ce5367a9880adb9b97f185945a384f8a",
+        "bytes": 1031168
+      }
+    },
+    "Jinxi": {
+      "guard": {
+        "path": "assets/models/characters/human_animations/Animations/Female/Combat/2H/HumanF@CombatIdle2H01.fbx",
+        "blob": "852b22ade5ec930dfc5a5416b7809efd96a87c6a",
+        "bytes": 853264
+      },
+      "run": {
+        "path": "assets/models/characters/human_animations/Animations/Female/Movement/Run/HumanF@Run01_Forward.fbx",
+        "blob": "57d910dbab1f13fd76dcc240ab873333f09c8460",
+        "bytes": 720208
+      },
+      "attack": {
+        "path": "assets/models/characters/human_animations/Animations/Female/Combat/2H/HumanF@Attack2H01.fbx",
+        "blob": "95c99b865bc42b2923a8f2163a63a626408e273f",
+        "bytes": 901632
+      },
+      "grip": {
+        "path": "assets/models/characters/human_animations/Animations/Masked Poses/HumanF@WeaponHold2H01.fbx",
+        "blob": "4c7b5b3c8b205dcee09f8b042968e588d914612f",
+        "bytes": 611344
+      },
+      "rest": {
+        "path": "assets/models/characters/human_animations/Models/HumanF_Model.fbx",
+        "blob": "ebe1284548c1969f4bc909a97cb829f4a5bb0c13",
+        "bytes": 1670592
+      }
+    }
+  }
+}
