@@ -19,7 +19,7 @@ var _extent := Vector2(1280,720)
 var _view := Rect2()
 var _acc := 0.0
 var _missing := 0
-var ready := false
+var source_ready := false
 # Exterior visual routes only. Never used as canonical AStar or Save authority.
 const APPROACH_PATH := "res://data/tsm05_public_approach_routes.json"
 var _exterior_routes: Dictionary = {}
@@ -106,7 +106,7 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
     environment.name="TSM05LivingWorld"
     host.add_child(environment)
     environment.call("configure",space)
-    ready=true
+    source_ready=true
     set_view(space.project_native(Vector2.ZERO,0.0),0.085)
     return true
 
@@ -163,7 +163,7 @@ func exterior_approach_candidate(key: String) -> PackedVector2Array:
     return path.duplicate()
 
 func set_view(center: Vector2, zoom: float) -> void:
-    if not ready:
+    if not source_ready:
         return
     _camera.position=center
     _camera.zoom=Vector2.ONE*zoom
@@ -199,7 +199,7 @@ func _texture(row: Dictionary) -> Texture2D:
     return _cache[name] as Texture2D
 
 func _draw() -> void:
-    if not ready:
+    if not source_ready:
         return
     var visible_files: Dictionary={}
     _missing=0
@@ -219,7 +219,7 @@ func _draw() -> void:
             _cache.erase(key)
 
 func _process(delta: float) -> void:
-    if not ready or not is_visible_in_tree():
+    if not source_ready or not is_visible_in_tree():
         return
     _acc+=delta
     if _acc>=0.125:
