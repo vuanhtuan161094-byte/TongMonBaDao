@@ -1,0 +1,19 @@
+{
+  "status": "REVIEW_EXPERIMENT_NOT_APPROVED",
+  "scope": "Golden Pilot Luyện Đan only",
+  "parent_review_commit": "19e47988ab73937fc97dd3578a5c8022b5b80bc9",
+  "intake_head": "5e8f014c2e4bc3e03b90d290ac745622208dd223",
+  "drive_id": "14IgLQ_8h499oUsL44PZ8on2p_TcP3fp5",
+  "bytes": 20371870,
+  "sha256": "2cd3df779e8742156ff5b78a53cac80ed1a543ec2c054abc1845d83a3de296a1",
+  "files": 48,
+  "preview": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "sha256": "e5ffe9a3afb0fe9372d2714a7ab939c0fb4b0df8b04b1644e0df0396e38282b2"
+  },
+  "comparison_sha256": "32f033452d24d9f0f416d47719217701577b60cea113e8488dcb3a09905ce96b",
+  "notes": "Fixed-size review composition, not a production skin. Concept-derived crest, lettering, edges and hero contain residual background/alpha contamination; imperfect inpainted reference context. Existing R11 context and recovered item artwork alternate are visual references, not runtime or item authority. Native integration and owner acceptance OPEN. No font binaries. Do not import these review images as adaptive components."
+}
