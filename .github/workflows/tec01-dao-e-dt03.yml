@@ -1,0 +1,109 @@
+name: TEC01 Đao Tu E DT03
+on:
+  push:
+    branches: [qa/dao-e-dt03-20261225]
+    paths: [.github/workflows/tec01-dao-e-dt03.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exact DT03 HTML and event-driven motion
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,subprocess,hashlib,base64,math
+          src=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          blob='8c957febd50c2e3ed9bdc97debb33ee5046acb7c'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[]; cases=[]; errors=[]
+          def check(name,passed):
+              checks.append(dict(name=name,passed=bool(passed)))
+              if not passed: print('FAIL',name,flush=True)
+          def run(page,name,o,duration):
+              z=page.evaluate('q=>createBladeE(q.o).run(q.duration)',dict(o=o,duration=duration))
+              st=z['stats'];roots=z['roots'];log=z['log']
+              check(name+' source conservation',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 and min(r['paid'],r['remaining'],r['discard'],r['neutralized'])>=-1e-6 for r in roots))
+              check(name+' actual HP and shield',abs(st['damage']-sum(b['maxHp']-b['hp'] for b in z['enemies']))<1e-6 and abs(st['damage']+st['shield']-sum(r['paid'] for r in roots))<1e-6)
+              g=[x for x in log if x['kind']=='Đao Thế · nhập']
+              check(name+' one Thế per root',len({x['root'] for x in g})==len(g) and all(len(a['stacks'])<=3 for a in z['actors']))
+              cases.append(dict(name=name,t=z['t'],tier=z['tier'],stats=st,actors=[a['hp'] for a in z['actors']],enemyHP=[b['maxHp']-b['hp'] for b in z['enemies']]))
+              return z
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1,record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              a=run(page,'Nhân',dict(age=0,level=75),8)
+              b=run(page,'Tiên',dict(age=1,level=75),8)
+              c=run(page,'Thần',dict(age=2,level=75),8)
+              check('neutral same raw and cadence',a['stats']['damage']==b['stats']['damage']==c['stats']['damage']==600 and a['stats']['cast']==b['stats']['cast']==c['stats']['cast']==6)
+              check('Tiên actual return',b['stats']['returns']==6 and b['stats']['hit']==12)
+              check('Thần focus single target',c['stats']['focus']==6 and c['stats']['hit']==6)
+              pack=run(page,'wide pack',dict(age=2,level=75,scene='pack'),8)
+              focus=run(page,'focus pack',dict(age=2,level=75,scene='pack',variant='focus'),8)
+              check('wide same budget actual distribution',pack['stats']['wide']==6 and pack['stats']['hit']>focus['stats']['hit'] and pack['stats']['damage']==focus['stats']['damage'])
+              team=run(page,'six owners',dict(age=2,level=75,team=True),8)
+              check('six actual owners',len({r['owner'] for r in team['roots']})==6 and team['stats']['damage']==3600)
+              inner=run(page,'inner',dict(age=0,distance=1.3),3)
+              check('inner edge loss',inner['stats']['inner']==2 and inner['stats']['damage']==130)
+              shield=run(page,'shield',dict(age=0,shield=60),3)
+              check('shield actual payment',shield['stats']['shield']==60 and shield['stats']['damage']==140)
+              immune=run(page,'immune',dict(age=2,level=75,immune=True),3)
+              check('immunity no Thế',immune['stats']['damage']==immune['stats']['theGain']==0)
+              wall=run(page,'wall',dict(age=2,level=75,wall=True,move=False),3)
+              check('wall no cast',wall['stats']['cast']==0 and wall['stats']['damage']==0)
+              moving=run(page,'moving',dict(age=1,level=75,scene='moving',move=False),2)
+              check('moving return lost',moving['stats']['damage']==70 and moving['stats']['recall']==1 and moving['roots'][0]['discard']==30)
+              warn=run(page,'warning recall',dict(age=1,level=75,scene='warning'),2)
+              forced=run(page,'warning return',dict(age=1,level=75,scene='warning',variant='return'),2)
+              moves=[x for x in warn['log'] if x['kind']=='Tiên · thoái bộ thực']
+              check('actual retreat tradeoff',warn['stats']['damage']==170 and forced['stats']['damage']==200 and warn['actors'][0]['hp']==100 and forced['actors'][0]['hp']==82 and len(moves)==5)
+              check('bounded movement',all(math.hypot(x['to']['x']-x['from']['x'],x['to']['y']-x['from']['y'])<=.070001 for x in moves))
+              for age in range(3):
+                  for level in [1,25,50,75,100]:
+                      z=page.evaluate('q=>createBladeE(q).run(1)',dict(age=age,level=level))
+                      expected=0 if age==0 or age==1 and level<50 else 1 if age==1 or level<50 else 2
+                      check('realm '+str(age)+' L'+str(level),z['tier']==expected)
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for name,age,scene,team,at in [('nhan',0,'boss',False,.4),('tien',1,'boss',False,.65),('than',2,'boss',False,.4),('wide',2,'pack',False,.4),('six',2,'boss',True,.65),('retreat',1,'warning',False,.75)]:
+                  page.evaluate("""o=>{let e=id=>document.getElementById(id);e('tecAge').value=String(o.age);e('tecMastery').value='75';e('tecScene').value=o.scene;e('indTeamMode').checked=o.team;e('indVariant').value='auto';TEC01.reset()}""",dict(age=age,scene=scene,team=team))
+                  for i in range(round(at/.05)):
+                      page.evaluate('TEC01.run(.05)');page.wait_for_timeout(25)
+                  z=page.evaluate('TEC01.observe()')
+                  check(name+' actual UI state',z['age']==age and z['scene']==scene and len(z['actors'])==(6 if team else 1) and z['stats']['cast']>0)
+                  snap(name)
+                  if name=='six':page.screenshot(path=str(out/'full-ui.png'))
+                  for i in range(25):
+                      page.evaluate('TEC01.run(.05)');page.wait_for_timeout(25)
+              check('zero page errors',not errors)
+              video=page.video;context.close();video.save_as(str(out/'runtime.webm'))
+              p=Path(video.path())
+              if p.name!='runtime.webm':p.unlink(missing_ok=True)
+              browser.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-dao-e-dt03-evidence
+          path: evidence/
+          if-no-files-found: error
