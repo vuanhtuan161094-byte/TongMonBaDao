@@ -290,6 +290,7 @@ def pose(clip,t):
 if MODE!="transfer":pose("guard",0)
 weapon_meshes=[]
 attachments=[]
+transfer_grip_data=[]
 if MODE=="transfer":
     # Source socket is evaluated through the importer basis. Preserve source
     # weapon transforms; no center/PCA grip guess. Final contact still visual.
@@ -336,12 +337,40 @@ if MODE=="transfer":
             # the actual mid-hilt, not blade root, to the native socket.
             grip_offset=av*(lo0*.52)
             q.translation+=grip_offset
+        # Record the real source shaft axis and grip anchor before attaching.
+        # Shenhe's FBX null coincides with the wrist, not the grasp pocket.
+        # Keep the native socket, calibrate a constant weapon-side offset
+        # after source grip pose has actually been transferred.
+        xyz=np.array([list(o.matrix_world@v.co) for o in physical for v in o.data.vertices])
+        ctr=np.mean(xyz,axis=0);_,_,axes=np.linalg.svd(xyz-ctr,full_matrices=False)
+        av=Vector(axes[0]);pr=(xyz-np.array(q.translation))@np.array(av)
+        if actor=="Shenhe":
+            # Near the author pivot, fit the center of the narrow shaft
+            # instead of using the weapon origin or the whole mesh centroid.
+            pairs_a=[];pairs_b=[]
+            for o in physical:
+                vv=np.array([list(o.matrix_world@v.co) for v in o.data.vertices])
+                ee=np.array([list(e.vertices) for e in o.data.edges],dtype=int)
+                if len(ee):pairs_a.extend(vv[ee[:,0]]);pairs_b.extend(vv[ee[:,1]])
+            ea=np.array(pairs_a);eb=np.array(pairs_b);ax=np.array(av);qa=np.array(q.translation)
+            pa=(ea-qa)@ax;pb=(eb-qa)@ax
+            extent=float(pr.max()-pr.min());choices=[]
+            for t in np.linspace(max(float(pr.min())+.10*extent,-.15*extent),min(float(pr.max())-.10*extent,.15*extent),41):
+                mk=((pa-t)*(pb-t)<=0)&(np.abs(pb-pa)>1e-9)
+                if np.count_nonzero(mk)<4:continue
+                xs=ea[mk]+((t-pa[mk])/(pb[mk]-pa[mk]))[:,None]*(eb[mk]-ea[mk])
+                med=np.median(xs,axis=0);rad=float(np.quantile(np.linalg.norm(xs-med,axis=1),.8))
+                if rad<extent*.001:continue
+                choices.append((rad/extent+.10*abs(t)/extent,med,rad))
+            assert choices,"Shenhe shaft section near native pivot missing"
+            _,med,rad=min(choices,key=lambda x:x[0]);q.translation=Vector(med)
         root.matrix_world=target@q.inverted()
         bpy.context.view_layer.update();mw=root.matrix_world.copy()
         root.parent=arm;root.parent_type="BONE";root.parent_bone=socket.name if socket else hand.name;root.matrix_world=mw
         bpy.context.view_layer.update()
         bind=socket if socket else hand
         attachments.append((root,bind.name,(arm.matrix_world@bind.matrix).inverted()@root.matrix_world))
+        transfer_grip_data.append({"root":root,"bind":bind,"source_anchor":q.translation.copy(),"source_axis":av.copy(),"initial_root":root.matrix_world.copy(),"grip_calibrated":False})
         receipt["grips"].append({"weapon":rel,"socket":socket_name,"socket_representation":"POSE_BONE" if socket else "FBX_NULL_REST_OFFSET","socket_rest_local_to_hand":[list(row) for row in socket_local],"parent":bind.name,"hilt_offset_world":list(grip_offset) if grip_offset is not None else None,"status":"NATIVE_SOCKET_AND_HILT_CORRECTION_PENDING_VISUAL"})
         weapon_meshes.extend(physical)
 else:

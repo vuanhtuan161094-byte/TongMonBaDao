@@ -1,0 +1,24 @@
+{
+  "scope": "R3 targeted correction",
+  "previous_ci": 51727106885,
+  "previous_artifact": 17825239888,
+  "decision": "R2 technical PASS, visual hold. No final HD or master release.",
+  "observations": {
+    "Shenhe": "shaft passes hip; null socket recovered but wrist origin is not grasp center",
+    "Jiyan": "right grasp visually close; preserve native weapon bind; source ankle residual max 0.26638 body height",
+    "Jinxi": "hilt moved to hand but finger contact incomplete; source ankle residual max 0.28448 body height"
+  },
+  "changes": [
+    "Retarget leg segment directions for PSK characters using actual source joint directions (source timing preserved)",
+    "Transfer donor mask finger segment directions in anatomical palm frame for Shenhe and Jinxi",
+    "Calibrate a fixed weapon-side offset at source guard pose, retain native socket",
+    "Keep Jiyan weapon/finger bind unchanged",
+    "Reuse continuous Chromium previews; reduced static captures, added opposite grip view"
+  ],
+  "gates": [
+    "original rig/weight signatures equal",
+    "actual 12fps video review and two grip views",
+    "compare R2 historical ankle residual and new angular diagnostic; no automatic visual pass",
+    "HD 60fps only after visual pass; private master only with rights/access"
+  ]
+}

@@ -58,6 +58,51 @@ def set_world_rotation(b,q):
     r.translation=m.translation
     b.matrix=r
     bpy.context.view_layer.update()
+# Actual anatomical palm frames, derived from joint positions rather than
+# importer-local axes. Preserve the original hand bone and weight data.
+def palm_frame(a,keys,side,is_rest=False):
+    fn=world_rest if is_rest else world_pose
+    get=lambda k:fn(a,keys[k+"."+side]).translation
+    origin=get("hand")
+    along=(get("middleFinger01")-origin).normalized()
+    across=get("indexFinger01")-get("pinky01");across-=along*along.dot(across);across.normalize()
+    normal=along.cross(across).normalized()
+    return Matrix((along,across,normal)).transposed().to_quaternion(),origin
+def align_segment(b,child,desired):
+    # Swing only, retain existing twist from donor orientation transfer.
+    d=world(child)-world(b)
+    if d.length<1e-7 or desired.length<1e-7:return
+    swing=d.normalized().rotation_difference(desired.normalized())
+    set_world_rotation(b,swing@(arm.matrix_world@b.matrix).to_quaternion())
+def grip_calibrate():
+    # One constant weapon-side calibration in the actual transferred guard
+    # pose; no per-frame procedural weapon movement or guessed rig.
+    for gd in transfer_grip_data:
+        if gd["grip_calibrated"]:continue
+        root=gd["root"];bind=gd["bind"]
+        # Use the same pocket measured from the actual bent finger chain.
+        hand=bone("RHand");m0=bone("RFinger2");m1=bone("RFinger21");m2=bone("RFinger22")
+        ix=bone("RFinger1");pk=bone("RFinger4")
+        assert all((hand,m0,m1,m2,ix,pk))
+        palm=(world(ix)+world(pk))*.5
+        v0=world(m1)-world(m0);v1=world(m2)-world(m1)
+        # Midpoint of the first and second flexed phalanx, offset from the
+        # back of hand towards the actual donor-defined curl pocket.
+        pocket=palm+(v0*.58+v1*.24)
+        across=(world(ix)-world(pk)).normalized()
+        old_anchor=root.matrix_world@gd["source_anchor"]
+        old_axis=(root.matrix_world.to_3x3()@gd["source_axis"]).normalized()
+        if across.dot(old_axis)<0:across.negate()
+        if actor=="Shenhe":rotation=old_axis.rotation_difference(across)
+        else:rotation=Quaternion((0,0,1),0)  # Jinxi: keep reviewed blade orientation
+        # Root and children use original mesh transforms, socket unchanged.
+        # Constant offset is calculated in the current native socket space.
+        mw=Matrix.Translation(pocket)@rotation.to_matrix().to_4x4()@Matrix.Translation(-old_anchor)@root.matrix_world
+        root.matrix_world=mw;bpy.context.view_layer.update()
+        gd["grip_calibrated"]=True
+        local=(arm.matrix_world@bind.matrix).inverted()@root.matrix_world
+        receipt["grips"][0]["calibration"]={"method":"DONOR_GRIP_POCKET_NATIVE_SOCKET_OFFSET","translation_h":(pocket-old_anchor).length/h,"rotation_deg":math.degrees(rotation.angle),"socket_local_matrix":[list(row) for row in local],"visual":"PENDING"}
+        assert (root.matrix_world@gd["source_anchor"]-pocket).length<h*.001
 def donor_duration(action):
     f0,f1=map(float,action.frame_range)
     assert f1-f0>1,(action.name,f0,f1)
@@ -96,7 +141,9 @@ def capture_pose(name,frame_no,views_list,output):
 # source pose, never invented finger rotation. Locomotion keeps source legs.
 mask,mask_action,mask_objs,mask_sha=load_donor("grip")
 scene.frame_set(int(mask_action.frame_range[0]));bpy.context.view_layer.update()
-finger_delta={}
+finger_delta={};mask_segments={}
+mask_keys={k:donor_bone(mask,k) for k in map_pairs}
+mask_palms={side:palm_frame(mask,mask_keys,side)[0] for side in ("L","R")}
 for sk,tk in map_pairs.items():
     if not any(q in sk for q in ("Finger","thumb","pinky")):continue
     b=donor_bone(mask,sk)
@@ -104,6 +151,13 @@ for sk,tk in map_pairs.items():
         restq=world_rest(mask,b).to_quaternion();poseq=world_pose(mask,b).to_quaternion()
         # local rest-frame relative motion, independent of parent pose.
         finger_delta[sk]=b.matrix_basis.to_quaternion().copy()
+        stem,side=sk.rsplit(".",1)
+        j=int(stem[-2:])
+        if j<3:
+            nxt=mask_keys.get(stem[:-2]+f"{j+1:02d}."+side)
+            if nxt:
+                d=world_pose(mask,nxt).translation-world_pose(mask,b).translation
+                if d.length>1e-8:mask_segments[sk]=mask_palms[side].inverted()@d.normalized()
 remove_donor(mask_objs)
 receipt["motion"]="PROFESSIONAL_SOURCE_TRANSFER_PILOT_PENDING_VISUAL"
 receipt["donor"]={"publisher":manifest["publisher"],"repo":manifest["repo"],"pin":manifest["pin"],"grip_sha256":mask_sha,"mask_fingers":len(finger_delta),"origin":"source FBX; not native game motion"}
@@ -135,8 +189,10 @@ for clip in ("guard","run","attack"):
     target_h0=world_rest(arm,targets["hips"]).translation
     arm.animation_data_create();arm.animation_data.action=None
     results=[];first_hips=None;last_q={};motion_points=[]
-    contact_records=[]
+    contact_records=[];leg_direction_records=[]
     feet=["foot.R","foot.L"]
+    target_palm_rest={side:palm_frame(arm,targets,side,True)[0] for side in ("L","R")}
+    limb_next={k+"."+side:v+"."+side for side in ("L","R") for k,v in (("thigh","shin"),("shin","foot"),("foot","toe"))}
     src_foot_rest={k:world_rest(donor,keys[k]).translation.copy() for k in feet}
     tgt_foot_rest={k:world_rest(arm,targets[k]).translation.copy() for k in feet}
     # Full source interpolation sampled into target skeleton at 60fps.
@@ -157,13 +213,31 @@ for clip in ("guard","run","attack"):
         for k in mapped:
             b=targets[k];sb=keys[k]
             q=C@world_pose(donor,sb).to_quaternion()@sr[k].inverted()@C.inverted()@tr[k]
-            set_world_rotation(b,q)
+            # Source world-delta retarget alone leaves large rest-axis errors
+            # on the PSK legs. Align actual hip/knee/ankle segment directions
+            # to the donor at this exact sample, retaining source timing/twist.
+            if actor!="Shenhe" and k in limb_next:
+                nxt=limb_next[k]
+                d=world_pose(donor,keys[nxt]).translation-world_pose(donor,sb).translation
+                set_world_rotation(b,q)
+                align_segment(b,targets[nxt],C@d)
+            elif actor in ("Shenhe","Jinxi") and k.startswith("hand."):
+                side=k[-1];donor_palm,_=palm_frame(donor,keys,side)
+                set_world_rotation(b,C@donor_palm@target_palm_rest[side].inverted()@tr[k])
+            else:set_world_rotation(b,q)
             if k in finger_delta:
                 # Source grip pose local rotations calibrated by source rest
                 # and target rest bone orientations; not an authored curl.
                 sp=sr[k];tp=tr[k];a=tp.inverted()@C@sp
                 b.rotation_mode="QUATERNION";b.rotation_quaternion=a@finger_delta[k]@a.inverted()
                 bpy.context.view_layer.update()
+                if actor in ("Shenhe","Jinxi") and k in mask_segments:
+                    stem,side=k.rsplit(".",1);j=int(stem[-2:]);nxt=stem[:-2]+f"{j+1:02d}."+side
+                    if targets.get(nxt):
+                        # Use the donor grip pose's actual joint directions
+                        # in anatomical palm coordinates; no invented curl.
+                        target_palm,_=palm_frame(arm,targets,side)
+                        align_segment(b,targets[nxt],target_palm@mask_segments[k])
             b.rotation_mode="QUATERNION"
             q0=b.rotation_quaternion.copy()
             if k in last_q and q0.dot(last_q[k])<0:q0.negate();b.rotation_quaternion=q0
@@ -187,6 +261,15 @@ for clip in ("guard","run","attack"):
             hm=hip.matrix.copy();hm.translation+=arm.matrix_world.to_3x3().inverted()@delta_foot;hip.matrix=hm
             bpy.context.view_layer.update();hip.keyframe_insert(data_path="location",frame=i+1,group=hip.name)
         after={k:(world(targets[k])-goals[k]).length/h for k in support}
+        # Compare anatomical segment direction as well as historical
+        # rest-offset ankle residual (the latter includes proportions).
+        angle_err={}
+        for k,nxt in limb_next.items():
+            srcd=C@(world_pose(donor,keys[nxt]).translation-world_pose(donor,keys[k]).translation)
+            tgtd=world(targets[nxt])-world(targets[k])
+            if srcd.length>1e-7 and tgtd.length>1e-7:angle_err[k]=math.degrees(srcd.angle(tgtd))
+        leg_direction_records.append(angle_err)
+        if actor in ("Shenhe","Jinxi") and clip=="guard" and i==0:grip_calibrate()
         contact_records.append({"frame":i+1,"support":support,"before":before,"after":after,"pelvis_correction_h":delta_foot.length/h})
         if i in (0,n//2,n):results.append({"sample":i,"source_frame":f,"right_hand":list(world(targets["hand.R"])),"left_foot":list(world(targets["foot.L"]))})
     baked=arm.animation_data.action;assert baked
@@ -195,7 +278,8 @@ for clip in ("guard","run","attack"):
     remove_donor(objs)
     scene.render.fps=60;scene.render.fps_base=1
     scene.frame_start=1;scene.frame_end=n
-    frames=sorted(set([1,max(1,n//4),max(1,n//2),max(1,3*n//4),n]))
+    # Avoid repeated five-pose exports; continuous video is already available.
+    frames=[1,max(1,n//2),n] if clip=="guard" else [max(1,n//2)]
     # Camera uses union of actual evaluated sample bounds, same scale all frames.
     pts=[]
     for i in frames:scene.frame_set(i);bpy.context.view_layer.update();pts.extend(points(weighted+weapon_meshes))
@@ -205,8 +289,9 @@ for clip in ("guard","run","attack"):
         vn=[("motion",main_cam,main_scale)]
         if clip=="guard" and i==1:
             p0=world(targets["hand.R"]);cam.location=p0+(front*.85+right*.52+up*.1)*h;aim(cam,p0);camd.ortho_scale=h*.38;bpy.context.view_layer.update();vn.append(("grip",cam.matrix_world.copy(),camd.ortho_scale))
+            cam.location=p0+(front*.25-right*.95+up*.12)*h;aim(cam,p0);bpy.context.view_layer.update();vn.append(("grip_other",cam.matrix_world.copy(),camd.ortho_scale))
         nm=clip+"_"+str(i).zfill(4);receipt["fast_samples"].append(capture_pose(nm,i,vn,pv))
-    receipt["clips"][clip]={"source_action":action.name,"source_stance_residual_max_before_h":max(max(x["before"].values()) for x in contact_records),"source_stance_residual_max_after_h":max(max(x["after"].values()) for x in contact_records),"stance_records":contact_records,"source_sha256":sha,"source_frames":[f0,f1],"source_fps":fps,"duration_s":duration,"target_action":baked.name,"frames_60fps":n,"mapped_bones":len(mapped),"samples":results,"status":"BAKED_PENDING_FAST_VISUAL"}
+    receipt["clips"][clip]={"source_action":action.name,"source_stance_residual_max_before_h":max(max(x["before"].values()) for x in contact_records),"source_stance_residual_max_after_h":max(max(x["after"].values()) for x in contact_records),"stance_records":contact_records,"leg_direction_error_max_deg":max(max(x.values()) for x in leg_direction_records),"source_sha256":sha,"source_frames":[f0,f1],"source_fps":fps,"duration_s":duration,"target_action":baked.name,"frames_60fps":n,"mapped_bones":len(mapped),"samples":results,"status":"BAKED_PENDING_FAST_VISUAL"}
     save()
     # Export real animated target GLB privately for continuous fast preview.
     # Temporarily adapt materials for glTF, restore the original scene
@@ -259,5 +344,5 @@ for clip in ("guard","run","attack"):
 receipt["rig_weight_signature_after"]=rig_signature();receipt["rig_weight_signature_before"]=rig_before
 assert receipt["rig_weight_signature_after"]==rig_before
 receipt["status"]="TRANSFER_BAKED_FAST_SAMPLES_PENDING_VISUAL"
-receipt["video_status"]="NOT_RENDERED; visual pilot first"
+receipt["video_status"]="NOT_RENDERED; R3 acceptance requires visual grip and source stance review"
 save()
