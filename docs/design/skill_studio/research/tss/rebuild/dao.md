@@ -435,3 +435,57 @@ Candidate only, names/forms/values coordinator choices. No native, no final coef
 
 
 **DT08 verified F05 receipt — 2026-12-25:** [CI51719210097](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51719210097) SUCCESS 61/61 focused checks, zero page errors,15 actual cases,6 PNG captures plus full UI; exact HTML blob e553f57a433066e3f7044632d5f32cfd0c798dee SHA256 da080bde46de8fcedc1dce29f540943dd0259bbc3b6a88817678ea9228b169b7. Artifact17822461719 ZIP SHA256 0739eff5e2c428c426594f9fbea6374248ce441146e96056280bbd33fd9d0dbd verified CRC, runtime1440x900 9.20s MP4 transcode. First run51718855539 stopped on test KeyError optional theAwarded; fixed test only via3bc16367c051aef27263d13c5dc477448bc5d553, additionally check actual no F05 Thế log; no product changes between browser runs. Final source parity 18/18 DT07 snapshots with F05 off across three realms and six old scenes, E+F01+F03. Two front packets75: no guard HP25; Nhân70/45 blocked/0 return, Tiên80/55/27.5, Thần95/70/49. Nhân/Tiên hold real guard until pending impacts done then E at .8; divine can E at .35. Turn75 Nhân65 vs Tiên100; rear divine65 and no credit; ally fixture matched divine without guard vs with guard actor2 HP25→95, actor1 alone equipped F05,70 actual intercepted; late25 damage, source lost discards24.5, immune0 return. Neutral boss F05 zero casts (defensive specialization). F03 open line dodges, F05 idle; blocked line F05 absorbs30, returns21, F01/F03 both execute,100 HP. Receipt ledger source/target/owner/packet, allocated and expired, no F05 Thế. P09/F29 not implemented. Inspect actual ally/Thần frames: readable directed arc, remaining capacity and return line; labels and crossing lines still cluttered in six-team scene, simple vector art, no Beauty First/native acceptance. Individual full12/18/15 card13a6062e88e702889347c33bea92a3f4094326ff, implementation54d55da9b217d4b7e1974918ce7f60b62cfce793,75bcd08ff7967b8af32580747aba1045e22eafc5,a42dcec69f587912f4881b249c20fd65a73dcebd. SK02–05 candidate verified, SK06 whole school and SK07 owner OPEN; 4/29 implemented,25 remaining. Next F06 Dứt Đà. No native/engine, VFX production, new Studio, final coefficients, merge main.
+
+
+## DT09 — F06 Dứt Đà · CREATIVE PRODUCTION · 2026-12-25
+Owner A, baseline PR72 40607166aac0b599ebcc33e82d642bfd5b126a5b, DT08 exact HTML e553f57a433066e3f7044632d5f32cfd0c798dee, Chromium61/61. **Individual creative candidate implemented / direct model verified / focused Chromium pending / whole-school SK06 and SK07 OPEN.** Original F06 R10/R20/R30 legacy comparator: one Thế to cancel F10/F20; no native or CD lock. Preserve four earlier skills, corrected creative scope. 
+### 01 — Identity
+F06 Dứt Đà, active Kim candidate; Nhân Hãm Kình Đoạn Trảm; Tiên Hóa Kình Thu Thân; Thần Đao Ý Vô Trệ. A short draw-cut with independent offense, self control over unlaunched attack, transient recovery stance. Distinct F01 speeds next E, F03 moves, F05 guards and reflects actual absorbed force, F19 interrupts enemy, P28 future healing. No shield pool, healing, enemy interruption, reflection, teleport or clone.
+### 02 — Learning
+Lawful source, teacher, admission, XP/time/cost, mastery curve, rare and native lineage OPEN. Existing local tier50 shape gates and inheritance. No extra equip or passive.
+### 03 — Numerical fixture
+CD8s, impact+.15, recovery+.45. Single locked body using focus geometry halfwidth.28 plus radius, hull range2.15, near base130/155/190, linear falloff from .9 to70% at max range. Standalone no Thế cost; successful actual contact grants at most one existing Thế per root. Optional interruption consumes one unexpired owner-local Thế at commit, no refund and no old CD reset; new F06 own root and CD. Tiên after impact enters .60s recovery stance, reduces25% of one admitted residual packet; Thần .90s reduces35% of up to2 packets. No guarantee of contact needed for recovery posture once action reaches impact alive. All coefficients/durations tentative.
+### 04 — Lifecycle
+Ready F06 targets nearest living nonimmune in lawful range/LOS. Commit target/origin/angle; at impact same body must satisfy contact geometry, actual shield then HP. No retarget mid-cut. If target lost no damage but completed thu thân stance can exist. Auto cancellation only actual current E windup before first impact, F06 ready and owner has valid Thế; if no eligible target in original shape or Tiên/Thần know actual threatening packet due within .15–.50s, may abandon E, choose newly legal F06 target or defensive empty thu đao. If no alternative, no threat and movement forbidden, retain E. Cancelled E callback exits; no payment/Thế for unlaunched root. Thần additionally may end own active E held intent before its due when a known threatening packet exists. Preserve already paid100, discard remaining35, mark held intent lost, no later replay; F06 separately declares own hit. No generalized F10/F20 cancellation claimed: these skills still unimplemented, future adapter must register actual pending phases. No cancellation of F01/F03/F05, no forced generic cancellation.
+### 05 — Chance and rare
+Deterministic current concept. Optional rare/chuyên tinh can be researched later; no obligatory new proc. No native crit/rare/evade values.
+### 06 — 15 mastery milestones
+|Realm|L1|L25|L50|L75|L100|
+|---|---|---|---|---|---|
+|Nhân|Hãm Kình Đoạn Trảm|Tinh luyện OPEN|Giữ quyền thu trước phát|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Tiên|Kế thừa Nhân100|Tinh luyện OPEN|Hóa Kình Thu Thân / 1 packet|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Thần|Kế thừa Tiên100|Tinh luyện OPEN|Đao Ý Vô Trệ / hậu phát +2 packets|Tinh luyện OPEN|Viên mãn curve OPEN|
+Existing actual tier gate reused; numerical 15-point growth OPEN.
+### 07 — Specialization
+Normal cut and reactive cancellation use same equipped F06. Contextual AI; forced comparator f06Cancel:false research only. No additional resource bar or manual timing.
+### 08 — Interactions
+Actual spent Thế owner source, old root/new root ID linked, existing gain dedup. F06 new independent authored hit may earn one Thế; no automatic refund of spent Thế. E paid and remaining explicitly separate. Hostile admitted packet first F05 absorption, then F06 own transient residual mitigation, then HP and overkill. No F05 credit for F06 mitigation, no duplicate reflection, no protection of ally by F06. Future P28 may consume abandoned portions only if explicit lawful right, not currently implemented. Native damage types, gear, healing, stats OPEN.
+### 09 — AI / combat
+Normal priority existing F03 actual danger then F05 threat then F01/F03 then F06 then E; F06 active own-E cancellation before ordinary ready gate only with legal rights. Neutral stationary boss8s F06 paid108.784/129.704/158.992 and combined610.864/631.784/661.072, no movement and no Thế cost. Two hostile packets35+40: Nhân HP25, Tiên33.75 and mitigated8.75 once, Thần51.25 and mitigated26.25 twice. F05+F06 actual guard70, reflection49, then residual5 mitigated1.75, HP96.75. Swap fixture starts F06 on remaining CD1.50; E first contact earned Thế, target old moves at1.50 before second E hit, new body available; old root grant/paid0 and actual F06 new target199 pays166.0035. With cancel disabled old E misses and damage83.68 vs249.6835 combined at2s. Early no-Thế comparator has no cancellation. Threat before release: HP60 without cancel vs74 with. Divine after contact fixture starts F06 CD remaining.40, distance1.3, E pays100 at.35, holds35, threat40 at.65 announced.40; cancel discards35 and F06 pays190, HP74 vs60 with no cancellation, E would pay135 otherwise. Lower tier cannot end held divine intent. Six autonomous E+F01+F03+F05+F06 builds, 12s 12 F06 casts, F01/F03 actual, F05 idle on neutral; all five equipped active/ordinary slots present; 13 P not yet implemented. General utility, unscripted combat threats and existing warning-area packet path not fully integrated; no native game evidence.
+### 10 — Presentation
+Same TEC01 HTML/renderer/atlas/camera. F06 checkbox, swap/early/threat/after fixtures, actual draw-cut light line, transient own-body ring, log and counters. Same 1280x720 canvas. Concept only; production animation, VFX, shader, sound and Beauty First OPEN. After-contact scene uses close distance1.3 in UI. No new Studio.
+### 11 — Research and evidence
+Verified sources: Henan Normal University martial arts text https://www.htu.edu.cn/wushu/2017/0620/c9423a98782/pagem.htm (Tai Chi saber, force transformation); digital martial arts book https://szzy.7lue.cn/read/8e0f32b318a53e199ed947cd87629596/Text-chapter10.xhtml (body and weapon continuity); Chen Zhenglei school https://www.zltjsy.com/tjsp/dsfc/223.html (13 saber methods); JX3 official https://jx3.xoyo.com/show-3850-124-1.html (commitment and different stances; no direct copy); fictional Cang Yuan Tu secondary synopsis https://bkso.baidu.com/item/%E5%BF%83%E6%84%8F%E5%88%80/56627639?fromModule=lemma_inlink (reserve pullback idea, not verified original full chapter); publisher listing excerpt of Wen Rui'an novel https://search.megbook.com.tw/mall/detail.jsp?proID=4082189 (mastering own blade). Fiction not physical claims. Direct model18 exact prior snapshots with F06 off first implementation (three realms, six old scenes, E+F01+F03+F05), new final post-contact changes isolated to F06. Model cases above conserved source ledger, no Thế duplication; immune/wall zero. Implementation85ddc0992cd3ef34fa0b241ae661c727924bc4fd and6891da9e361d42575c7bc8e8f76c5c9dc7c3e09d, candidate blob3ceb06f5a073bcbd83d8f516963dbb6e50f08b27. Focused browser workflow20a3cd37d48f48d93378021dcbc3cd8ed4c97ed7 on separate QA branch pending at note. 
+### 12 — Decision
+Candidate, names and mechanics coordinator choices, not owner acceptance. Keep prior four skills; next F07 Hồi Phong Trảm. F10/F20 future cancellation rights OPEN. No engine, VFX production, final coefficient, new Studio or main merge.
+### 18 checklist
+|#|Item|State|
+|---|---|---|
+|01|Identity|F06 original sparse ID, self force|
+|02|Research|6 sources above, secondary fiction caveat|
+|03|Critique|Not just cancel F10/F20; independent stationary damage|
+|04|Creation|Draw cut, mitigation stance, pre/post-contact cancellation|
+|05|Combat value|Actual HP, phase and target comparator|
+|06|Learning|Native OPEN|
+|07|Evolution|15 milestones, actual tier gate, curve OPEN|
+|08|Specialization|Contextual normal/cancel, no extra slot|
+|09|Rare/chance|Deterministic candidate, optional OPEN|
+|10|Range/time|Actual same-body locked hit and timed stance, tuning OPEN|
+|11|Interactions|Exact old/new roots, one Thế spent, no double defense|
+|12|AI/PvE|Neutral, target change, threats and six E+4F actual, general AI OPEN|
+|13|Art/readability|Concept only, Beauty First OPEN|
+|14|Motion|TEC01, actual Chromium pending|
+|15|Counterproof|No Thế, disabled cancel, held part, immune, wall, F05 residual|
+|16|Keep/reject|Keep thu lực, reject free replay, fake cancellation, reflect|
+|17|Open|F10/F20, P28, hostile type coverage, native, mastery, art|
+|18|Owner|SK07 OPEN; SK06 whole school later|
