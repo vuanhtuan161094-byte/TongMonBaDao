@@ -282,7 +282,7 @@ func _load_atmosphere() -> bool:
         return false
     var files: Dictionary=doc.get("files",{})
     var textures: Dictionary={}
-    for name: String in ["atmosphere_fields.png","atmosphere_reflection.png","atmosphere_noise.png","atmosphere_road.png"]:
+    for name: String in ["atmosphere_fields.png","atmosphere_reflection.png","atmosphere_noise.png","atmosphere_road.png","atmosphere_snow.png"]:
         var row := {"file":name,"sha256":files.get(name,"")}
         if not _verify(row):
             return false
@@ -296,6 +296,7 @@ func _load_atmosphere() -> bool:
     _optical_material.shader=ATMOSPHERE
     _optical_material.set_shader_parameter("fields",textures["atmosphere_fields.png"])
     _optical_material.set_shader_parameter("road_mask",textures["atmosphere_road.png"])
+    _optical_material.set_shader_parameter("snow_mask",textures["atmosphere_snow.png"])
     _optical_material.set_shader_parameter("optical_noise",textures["atmosphere_noise.png"])
     _optical_material.set_shader_parameter("atlas_origin",origin)
     _optical_material.set_shader_parameter("atlas_span",span)
@@ -351,9 +352,11 @@ func _sync_atmosphere() -> void:
         _optical_material.set_shader_parameter(key,float(weather.get(key,1.0 if key=="daylight" else 0.0)))
     _optical_material.set_shader_parameter("wetness",float(proof.get("wetness",0.0)))
     _optical_material.set_shader_parameter("snow_cover",float(proof.get("snow_cover",0.0)))
+    _optical_material.set_shader_parameter("lightning",float(proof.get("lightning",0.0)))
+    _optical_material.set_shader_parameter("lightning_side",float(proof.get("lightning_side",0.5)))
     _optical_material.set_shader_parameter("motion",0.0 if bool(proof.get("reduced_motion",false)) else 1.0)
     if _exterior_material!=null:
-        for key: String in ["daylight","warmth","overcast","mist","rain","wind","sun_side","motion","effect_on"]:
+        for key: String in ["daylight","warmth","overcast","mist","rain","wind","sun_side","motion","effect_on","snow_cover","lightning","lightning_side"]:
             _exterior_material.set_shader_parameter(key,_optical_material.get_shader_parameter(key))
         _exterior_material.set_shader_parameter("camera_center",_camera.position)
         _optical_material.set_shader_parameter("camera_center",_camera.position)
