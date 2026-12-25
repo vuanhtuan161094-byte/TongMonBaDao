@@ -160,60 +160,86 @@ def g1_imperial_grid():
     # Each rectangle has a broad rounded shoreline, shallow-color edge and
     # open reflective water. All layers are coplanar visual overlays.
     exterior_ponds=[
-        {'key':'west_south','center':(-208,-77),'size':(28,44),'radius':5.0},
-        {'key':'west_north','center':(-212,71),'size':(34,46),'radius':6.0},
-        {'key':'east_south','center':(210,-81),'size':(32,48),'radius':5.0},
-        {'key':'east_north','center':(210,78),'size':(30,42),'radius':5.0},
-        {'key':'north_west','center':(-66,195),'size':(48,26),'radius':5.0},
-        {'key':'south_east','center':(75,-195),'size':(46,28),'radius':5.0},
+        {'key':'west_south','center':(-208,-77),'size':(27,41),'radius':5.2,'phase':.7},
+        {'key':'west_north','center':(-212,71),'size':(34,46),'radius':7.0,'phase':2.1},
+        {'key':'east_south','center':(210,-81),'size':(32,48),'radius':5.8,'phase':3.4},
+        {'key':'east_north','center':(210,78),'size':(29,40),'radius':5.0,'phase':4.8},
+        {'key':'north_west','center':(-66,195),'size':(46,26),'radius':6.0,'phase':1.5},
+        {'key':'south_east','center':(75,-195),'size':(44,27),'radius':6.2,'phase':2.8},
     ]
+    # All dimensions are horizontal. Slight edge irregularity is planar,
+    # not excavation, and bounded by the conservative extra margin below.
     def pond_bounds(q,extra=0):
         x,y=q['center'];w,h=q['size']
         return (x-w/2-extra,x+w/2+extra,y-h/2-extra,y+h/2+extra)
     for i,pd in enumerate(exterior_ponds):
-        bounds=pond_bounds(pd,3)
+        bounds=pond_bounds(pd,4.6)
         assert not intersects(bounds,(-180,180,-170,170)),(pd,'core')
         assert not intersects(bounds,(-12,12,-280,-170)),(pd,'gate approach')
-        assert all(not intersects(bounds,pond_bounds(x,3)) for x in exterior_ponds[:i])
+        assert all(not intersects(bounds,pond_bounds(x,4.6)) for x in exterior_ponds[:i])
     def pond_clear(x,y,margin=0):
-        return all(not (b[0]<=x<=b[1] and b[2]<=y<=b[3]) for b in (pond_bounds(p,margin) for p in exterior_ponds))
-    def earthy(name,low,high):
+        return all(not (b[0]<=x<=b[1] and b[2]<=y<=b[3]) for b in (pond_bounds(p,max(4.6,margin)) for p in exterior_ponds))
+    # Broad color gradients interpolate across actual horizontal mesh rings.
+    # No new objects within the water. Smaller ripple noise affects normals
+    # only, avoiding the predecessor's opaque repeated turquoise pattern.
+    def graded_material(name,rough,noise_scale,noise_fac,water_surface=False):
         m=bpy.data.materials.new(name);m.use_nodes=True
         n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
-        p.inputs['Roughness'].default_value=.87
-        coord=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise')
-        noise.inputs['Scale'].default_value=.65;noise.inputs['Detail'].default_value=2
+        p.inputs['Roughness'].default_value=rough
+        p.inputs['Metallic'].default_value=0
+        attr=n.new('ShaderNodeVertexColor');attr.layer_name='POND_PLANAR_COLOR'
+        coord=n.new('ShaderNodeTexCoord')
+        noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=noise_scale;noise.inputs['Detail'].default_value=2
         l.new(coord.outputs['Object'],noise.inputs['Vector'])
-        r=n.new('ShaderNodeValToRGB')
-        r.color_ramp.elements[0].color=(*low,1);r.color_ramp.elements[1].color=(*high,1)
-        l.new(noise.outputs['Fac'],r.inputs[0]);l.new(r.outputs[0],p.inputs['Base Color'])
+        rr=n.new('ShaderNodeValToRGB')
+        rr.color_ramp.elements[0].color=(.74,.77,.70,1)
+        rr.color_ramp.elements[1].color=(1.0,1.0,.98,1)
+        l.new(noise.outputs['Fac'],rr.inputs[0])
+        mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=noise_fac
+        l.new(attr.outputs['Color'],mix.inputs[1]);l.new(rr.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
+        if water_surface:
+            p.inputs['IOR'].default_value=1.333
+            detail=n.new('ShaderNodeTexNoise');detail.inputs['Scale'].default_value=1.6;detail.inputs['Detail'].default_value=2
+            stretch=n.new('ShaderNodeVectorMath');stretch.operation='MULTIPLY';stretch.inputs[1].default_value=(1.,3.4,1.)
+            l.new(coord.outputs['Object'],stretch.inputs[0]);l.new(stretch.outputs[0],detail.inputs['Vector'])
+            bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.085;bump.inputs['Distance'].default_value=.045
+            l.new(detail.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs['Normal'],p.inputs['Normal'])
         return m
-    drybank=earthy('G1 GRID pond bank warm earth',(.105,.080,.043),(.26,.225,.13))
-    wetbank=earthy('G1 GRID pond wet margin',(.036,.074,.047),(.10,.17,.085))
-    # Reuse the grid pool shader but tint peripheral water slightly darker,
-    # to distinguish farm ponds from the ceremonial courtyard pool.
-    outerwater=water.copy();outerwater.name='G1 GRID exterior still pond water'
-    nt=outerwater.node_tree
-    ramp=next(n for n in nt.nodes if n.type=='VALTORGB')
-    ramp.color_ramp.elements[0].color=(.014,.060,.050,1)
-    ramp.color_ramp.elements[1].color=(.053,.205,.142,1)
-    p=nt.nodes.get('Principled BSDF');p.inputs['Roughness'].default_value=.28
+    bankmat=graded_material('G1 GRID R2 planar graded earthen shore',.9,.55,.48)
+    watermat=graded_material('G1 GRID R2 still water subtle ripple',.22,.18,.14,True)
     def outline(pd,pad,z):
-        cx,cy=pd['center'];w,h=pd['size'];r=pd['radius']+pad
-        a=w/2+pad;b=h/2+pad
+        cx,cy=pd['center'];w,h=pd['size']
+        # Inner rings shrink the rectangular extent and keep positive radii.
+        r=max(1.8,pd['radius']+pad);a=w/2+pad;b=h/2+pad
+        r=min(r,a-.1,b-.1);assert r>0
         v=[]
         for sx,sy,ang in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)):
-            for k in range(9):
-                th=math.radians(ang+90*k/8)
-                v.append((cx+sx*(a-r)+r*math.cos(th),cy+sy*(b-r)+r*math.sin(th),z))
+            for k in range(13):
+                th=math.radians(ang+90*k/12)
+                wave=.36*math.sin(3*th+pd['phase'])+.15*math.sin(7*th+pd['phase'])
+                v.append((cx+sx*(a-r)+(r+wave)*math.cos(th),cy+sy*(b-r)+(r+wave)*math.sin(th),z))
         return v
-    def pond_layer(pd,pad,z,mat,role):
-        v=outline(pd,pad,z)
-        return mesh('G1 GRID pond '+pd['key']+' '+role,v,[tuple(range(len(v)))],mat)
+    def ringmesh(pd,rings,z,mat,role,cap):
+        verts=[];colors=[];faces=[]
+        for pad,color in rings:
+            v=outline(pd,pad,z)
+            verts.extend(v);colors.extend([(*color,1)]*len(v))
+        n=len(outline(pd,rings[0][0],z))
+        for j in range(len(rings)-1):
+            for i in range(n):
+                a=j*n+i;b=j*n+(i+1)%n;c=(j+1)*n+(i+1)%n;d=(j+1)*n+i
+                faces.append((a,b,c,d))
+        if cap:faces.append(tuple(range((len(rings)-1)*n,len(rings)*n)))
+        ob=mesh('G1 GRID pond '+pd['key']+' '+role,verts,faces,mat)
+        at=ob.data.color_attributes.new(name='POND_PLANAR_COLOR',type='FLOAT_COLOR',domain='POINT')
+        for i,c in enumerate(colors):at.data[i].color=c
+        return ob
     for pd in exterior_ponds:
-        pond_layer(pd,2.5,-.195,drybank,'earthen shoreline')
-        pond_layer(pd,1.0,-.175,wetbank,'shallow shore')
-        pond_layer(pd,0.0,-.155,outerwater,'open water only')
+        # Outer green-earth fringe blends into meadow; darker damp bank is
+        # narrower than the outer earth transition. Water has a light shallow
+        # edge and a subdued deeper center, no painted wave pattern.
+        ringmesh(pd,[(3.6,(.16,.22,.104)),(2.25,(.21,.19,.104)),(.8,(.127,.118,.058)),(-.12,(.055,.081,.047))],-.184,bankmat,'graded shore',False)
+        ringmesh(pd,[(0.,(.055,.134,.098)),(-1.15,(.032,.103,.086)),(-3.7,(.022,.075,.069)),(-6.2,(.018,.059,.059))],-.155,watermat,'open water only',True)
     # Level existing trees and garden instances; retain curated placement
     # except for the new formal garden clearances.
     protos={};existing=[];hidden=0
@@ -278,7 +304,7 @@ def g1_imperial_grid():
     after=locks()
     assert set(after)==set(before) and all(after[k]['sha']==before[k]['sha'] and after[k]['collection']==before[k]['collection'] and after[k]['matrix'][0][3]==before[k]['matrix'][0][3] and after[k]['matrix'][1][3]==before[k]['matrix'][1][3] and abs(after[k]['matrix'][2][3])<1e-6 for k in before)
     assert sha(src)==pin
-    rec={'revision':'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_SOURCE_CANDIDATE','status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
+    rec={'revision':'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_R2_SOURCE_CANDIDATE','status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
          'source_sha256':pin,'parent_run':51745875882,'parent_artifact':17833048404,
          'rejected_flat_run':51751225775,'rejected_flat_master_sha256':'f12f26ac6763bf18417221456e23f292129603b0b7971e0bed8f6a7018f8292c',
          'locked_sites_original':before,'locked_sites_candidate':after,'r1_xy_restored':True,'terrain_z':-.23,'site_base_z':0.0,'height_rework':False,
@@ -286,19 +312,21 @@ def g1_imperial_grid():
          'site_bounds':boxes,'pond_bounds':pond,'garden_paths':gardenpaths,'hidden_garden_instances':hidden,
          'predecessor_grid_run':51752923659,'predecessor_grid_master_sha256':'14bccfea3434f0b37c588a2ea63b993a43f03a076d1697b43bbdf7c34983635a',
          'exterior_ponds':exterior_ponds,'ponds_visual_only':True,'pond_organisms_added':0,
+         'predecessor_water_run':51756393685,'predecessor_water_master_sha256':'b9d6f55bd86b80eb78d1bb00c2a64ffe51541dcb1363405274ac2269afeaaf13',
+         'shore_model':'planar graded mesh rings; no terrain elevation','water_model':'muted depth gradient with subtle normal ripples; no entities',
          'exterior_tree_instances':len(placed),'source_tree_collections':sorted(protos),
          'texture_sha256':{exterior.name:sha(exterior)},'renders':{}}
     def write():(out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for i,camera in enumerate(('whole sect game projection','central axis','west production','east production'),1):
         sc.camera=sc.objects[camera]
-        file=out/('%02d_G1_GRID_PONDS_%s.png'%(i,camera.upper().replace(' ','_')))
+        file=out/('%02d_G1_GRID_PONDS_R2_%s.png'%(i,camera.upper().replace(' ','_')))
         result=render_batch.run(engine='CYCLES',preset='preview',res=[1280,720],percent=100,samples=24,out=str(file),format='PNG',frames=str(sc.frame_current),device='CPU')
         assert result.get('ok',True),result
         with Image.open(file) as im:assert im.size==(1280,720)
         rec['renders'][file.name]={'sha256':sha(file),'camera':camera};write()
     sc.camera=sc.objects['central axis'];bpy.ops.file.pack_all()
-    target=out/'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_CANDIDATE.blend'
+    target=out/'TSM_G1_IMPERIAL_GRID_WATER_GARDENS_R2_CANDIDATE.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
     rec['master_sha256']=sha(target);write()
     print('G1_GRID_PONDS_REAL_RENDER',len(rec['renders']),len(after),len(placed),flush=True)
