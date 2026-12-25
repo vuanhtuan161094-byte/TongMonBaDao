@@ -57,14 +57,22 @@ def write():
 def render(path,box=None):
     if box:
         x0,y0,x1,y1=box
-        sc.render.use_border=True;sc.render.use_crop_to_border=True
-        sc.render.border_min_x=x0/W;sc.render.border_max_x=x1/W
-        sc.render.border_min_y=1-y1/H;sc.render.border_max_y=1-y0/H
+        # Keep full-frame pixel origin; Blender internally rounds normalized borders.
+        # Render a padded region and crop exact integer pixels with Pillow afterwards.
+        sc.render.use_border=True;sc.render.use_crop_to_border=False
+        sc.render.border_min_x=max(0,x0-2)/W;sc.render.border_max_x=min(W,x1+2)/W
+        sc.render.border_min_y=1-min(H,y1+2)/H;sc.render.border_max_y=1-max(0,y0-2)/H
     else:
         sc.render.use_border=False;sc.render.use_crop_to_border=False
     sc.render.filepath=str(path)
     bpy.ops.render.render(write_still=True)
     assert path.exists()
+    if box:
+        # Do not pad a rounded cropped render (would shift source registration).
+        with Image.open(path) as im:
+            assert im.size==(W,H),(path.name,im.size)
+            exact=im.convert('RGBA').crop(box)
+        exact.save(path)
 def tile(image,kind):
     rows=[]
     for y in range(0,H,1024):
