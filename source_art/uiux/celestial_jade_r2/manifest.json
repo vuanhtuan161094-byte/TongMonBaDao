@@ -1,0 +1,93 @@
+{
+  "status": "SOURCE_CANDIDATE_NOT_RUNTIME_APPROVED",
+  "parent_master_sha256": "ca26b509a78fb9f9d199bd6d25a3728c8fb496ea1fc2007866e05a21b511bba8",
+  "source_sha256": "98e71c7f206e738c80bf77d2e977063c2ef0825842d3ac9498cd6f65f0537847",
+  "reference_sha256": "169041152acfdfc2a2386300ff141f18b32c59fec69b9a889d8d0f8b08619417",
+  "files": [
+    {
+      "path": "godot/art/uiux/celestial_jade_r2/button_hover.png",
+      "sha256": "5f682d0108d11218a5cd4cab2d7043534b532a6880adf22bd12798e68468f292",
+      "git_sha1": "b2bd0f828a7fd088f4919bd9a2a77f34184954b9",
+      "bytes": 37281
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r2/header.png",
+      "sha256": "e066a281d42a4bb28066d60455c15f91f6ddab8be112d221b8a572928097ea26",
+      "git_sha1": "6cade7b2710933a99187ca27a2df7f4ed76871b8",
+      "bytes": 64721
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r2/jade_select.wav",
+      "sha256": "4ddb69c414340a78cb768b6a0c4825db75e7687af7b862ecc1025c3d6eb37c86",
+      "git_sha1": "e75754dbc4e586283cb16616be584b17821fd9f7",
+      "bytes": 31796
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r2/ornament_magnolia.png",
+      "sha256": "967426a5ff11a3231d21f582610a4f5a2ac85d4adb985e1e8610087502cad6ca",
+      "git_sha1": "c4563a4cdb40d9fd1af59569a04df8867d3c65c2",
+      "bytes": 102427
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r2/portrait_frame.png",
+      "sha256": "d8021b6ffc00bac87780df2cea3e6b52504c22da0c0a3a697bdc26c109d4bec7",
+      "git_sha1": "f1732184a409fd1244156ba64c920ee8310d8b3b",
+      "bytes": 128310
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_r2/tab_selected.png",
+      "sha256": "40cbaf5867b7b0aaa9c47c03e32cb1d746015eeec051366e99da28695a3a4596",
+      "git_sha1": "0e18e5349d930952958be7abf948875b227a3b49",
+      "bytes": 29945
+    },
+    {
+      "path": "godot/src/presentation/uiux/celestial_jade_living_v2.gd",
+      "sha256": "beafc42f359f5f6e96edc7ca0234aa04254451334703c09c6e92b8207bc70976",
+      "git_sha1": "5eae09612d355a1992044c21d0233ad7b65dd207",
+      "bytes": 4949
+    },
+    {
+      "path": "godot/src/presentation/uiux/celestial_jade_living_v2.gdshader",
+      "sha256": "7f40ff83208b00ff3c7be57c51c5fe993ded19e45f1a2ca4ed8fcd26c5b03a9e",
+      "git_sha1": "643222561ded9702d66496b3ea4ff7786c1dfb59",
+      "bytes": 937
+    }
+  ],
+  "font_audit": {
+    "Noto Serif Italic": {
+      "missing": "",
+      "local_sample": true,
+      "file_sha256": "bc25600aa27cd409e1e5b3d86340df3a329bb860fcfbe57a03a95070b229e1b0"
+    },
+    "Noto Serif Bold": {
+      "missing": "",
+      "local_sample": true,
+      "file_sha256": "0af0ff2be8f84910fb21ec5fe1b6b7395e3073250502a334baf6ca2f860c88fe"
+    },
+    "Noto Sans": {
+      "missing": "",
+      "local_sample": true,
+      "file_sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+    },
+    "Inter": {
+      "missing": "",
+      "local_sample": true,
+      "file_sha256": "d4f2b9e148059a15f014cb0f0b8fea8cd11bfa447dd483bedf1b0adc0e2ba799"
+    }
+  },
+  "font_license_reference": "https://github.com/notofonts/latin-greek-cyrillic (OFL-1.1); local audition only; no font binaries transferred; Inter licence check pending",
+  "sound": "original synthesized sine chime by build_r2.py; audition only, not installed in game",
+  "alpha": "manual source-coordinate interior repair, remove gap checker; glow states registered to existing silhouette; small residual edges possible, validate 1x",
+  "native": "shader and component theme source not runtime-tested; same CJ01 debug candidate; no Save or gameplay change",
+  "open": [
+    "true custom lettering",
+    "additional CG item icons",
+    "rarity and portrait data integration",
+    "sound binding with existing settings",
+    "complete all component states and motion",
+    "native/Web runtime and owner approval"
+  ],
+  "master_drive_id": "19UypY8v6ujOS7IJURTlPY7pkn_rlNCKB",
+  "master_sha256": "1381d4b89a8cfac5cfc14d3193a4ae4f0a5314f7836f715fbcd81e33a8581ff1",
+  "master_bytes": 3805668
+}

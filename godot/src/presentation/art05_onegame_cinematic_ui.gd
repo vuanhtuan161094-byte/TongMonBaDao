@@ -881,6 +881,10 @@ func _facility_fullscreen_reflow() -> void:
         return
     # Common 1280x720 foundation: no floating 832px modal, no map bleed
     # through the worksite. Hero artwork and commands remain separate.
+    CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
+    var cj02_ornament := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
+    if cj02_ornament != null:
+        cj02_ornament.hide()
     building_operation_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
     building_operation_panel.position = Vector2.ZERO
     building_operation_panel.size = Vector2(1280,720)
@@ -1113,6 +1117,21 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         _cj01_panel(surface,"panel_ivory")
         building_operation_title.add_theme_color_override("font_color",Color("fff0d0"))
         building_operation_title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
+        CJ02_LIVING.set_frame_motion(building_operation_panel,VIS_QUALITY.effects_enabled,not VIS_QUALITY.reduced_motion)
+        var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
+        if floral == null:
+            floral = _facility04_picture(building_operation_panel,_cj01_texture("ornament_magnolia"),Vector2.ZERO)
+            floral.name = "CJ02TitleOrnament"
+        floral.position = Vector2(21,8)
+        floral.size = Vector2(52,46)
+        floral.show()
+        building_operation_title.position.x = 79.0
+        building_operation_title.size.x = 930.0
+    else:
+        CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
+        var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
+        if floral != null:
+            floral.hide()
     var corner := surface.get_node_or_null("Facility04Cloud") as TextureRect
     if corner == null:
         corner = _facility04_picture(surface,IMPERIAL_UI02.texture("ui/cloud_corner"),Vector2(126,126))
@@ -1805,6 +1824,14 @@ func _facility04_portrait(parent: Node, actor: DiscipleState, site: BuildingStat
     avatar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     avatar.offset_top = 1
     avatar.offset_bottom = -1
+    if _cj01_active() and _cj01_texture("portrait_frame") != null:
+        ring.texture = _cj01_texture("portrait_frame")
+        ring.modulate.a = 1.0 if selected else 0.9
+        avatar.offset_left = 5
+        avatar.offset_right = -5
+        avatar.offset_top = 6
+        avatar.offset_bottom = -6
+        stage.move_child(ring,stage.get_child_count()-1)
     var name := _facility_dash_label(col,actor.display_name,13,Color("f4e6c6"))
     name.clip_text = not mine
     name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2395,6 +2422,8 @@ func _neo_alchemy_active() -> bool:
 
 # CJ01 isolated owner-selected skin; no baked gameplay text or values.
 const CJ01_ROOT := "res://art/uiux/celestial_jade_r1/"
+const CJ02_ROOT := "res://art/uiux/celestial_jade_r2/"
+const CJ02_LIVING = preload("res://src/presentation/uiux/celestial_jade_living_v2.gd")
 var _cj01_textures: Dictionary = {}
 var _cj01_styles: Dictionary = {}
 var _cj01_tooltip_theme: Theme
@@ -2404,7 +2433,9 @@ func _cj01_active() -> bool:
 
 func _cj01_texture(key: String) -> Texture2D:
     if not _cj01_textures.has(key):
-        var path := CJ01_ROOT+key+".png"
+        var path := CJ02_ROOT+key+".png"
+        if not ResourceLoader.exists(path):
+            path = CJ01_ROOT+key+".png"
         _cj01_textures[key] = load(path) as Texture2D if ResourceLoader.exists(path) else null
     return _cj01_textures[key] as Texture2D
 
@@ -2430,19 +2461,21 @@ func _cj01_panel(control: Control, key: String, tint: Color = Color.WHITE) -> vo
         control.add_theme_stylebox_override("panel",style)
 
 func _cj01_button(button: Button, primary: bool, active: bool) -> void:
-    # Native focus overlay retained; glow derivatives pending alpha cleanup.
+    # Native focus overlay retained; registered R2 hover and selected textures.
     var bright := primary or active
     for mode in ["normal","hover","pressed","disabled"]:
-        var key := "button_normal" if bright else "tab_normal"
-        var margin := Vector4(40,20,40,20) if bright else Vector4(34,20,34,12)
+        var key := "button_normal" if primary else ("tab_selected" if active else "tab_normal")
+        var margin := Vector4(40,20,40,20) if primary else Vector4(34,20,34,12)
         var tint := Color.WHITE
         if mode == "disabled":
             key = "button_disabled"
             margin = Vector4(40,20,40,20)
-        elif mode == "pressed" and bright:
+        elif mode == "pressed" and primary:
             key = "button_pressed"
         elif mode == "pressed":
-            tint = Color(0.80,0.86,0.86)
+            tint = Color(0.88,0.92,0.92)
+        elif mode == "hover" and primary:
+            key = "button_hover"
         elif mode == "hover":
             tint = Color(1.08,1.08,1.06)
         var skin := _cj01_style(key,margin,tint)
@@ -2457,8 +2490,7 @@ func _cj01_tooltip(control: Control) -> void:
         var style := _cj01_style("tooltip",Vector4(35,26,35,26))
         if style == null:
             return
-        _cj01_tooltip_theme = Theme.new()
-        _cj01_tooltip_theme.default_font = SECT_UI_THEME.font_face("body")
+        _cj01_tooltip_theme = CJ02_LIVING.component_theme(SECT_UI_THEME.font_face("body"))
         _cj01_tooltip_theme.set_stylebox("panel","TooltipPanel",style)
         _cj01_tooltip_theme.set_color("font_color","TooltipLabel",Color("173a36"))
         _cj01_tooltip_theme.set_font_size("font_size","TooltipLabel",14)
