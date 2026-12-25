@@ -13,6 +13,7 @@ uniform float wind = 0.0;
 uniform float sun_side = 0.0;
 uniform float motion = 1.0;
 uniform float storm = 0.0;
+uniform bool precipitation_only = false;
 uniform vec2 viewport_extent = vec2(1280.0,720.0);
 float hash(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 vec4 over(vec4 a,vec4 b) {
@@ -34,6 +35,7 @@ void fragment() {
     result=over(result,vec4(0.58,0.72,1.0,moon*0.13));
     float cloud=0.5+0.5*sin(uv.x*8.0+uv.y*4.0+t*0.035)*sin(uv.y*11.0-uv.x*3.0+t*0.027);
     result=over(result,vec4(0.67,0.77,0.80,mist*(0.055+cloud*0.16)));
+    if (precipitation_only) { result=vec4(0.0); }
     // Screen-density precipitation: constant projected scale, bounded one
     // shader pass. Roof catchment and true puddles are separate follow-ups.
     // Very gentle intermittent distant lightning; no high-contrast strobe.
