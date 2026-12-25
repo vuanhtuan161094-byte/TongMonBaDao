@@ -492,3 +492,57 @@ Candidate, names and mechanics coordinator choices, not owner acceptance. Keep p
 
 
 **DT09 verified F06 receipt — 2026-12-25:** [CI51721022599](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/51721022599) SUCCESS 71/71 focused checks, zero JavaScript page errors,18 actual model cases and6 UI captures; exact HTML blob3ceb06f5a073bcbd83d8f516963dbb6e50f08b27 SHA256 8421912ce930b7a24803e16377b5ac8dc8fbb38c0f4238bcb283aa7eb86d7cb5. Artifact17823670282 ZIP SHA256 a37950d5a5e8a03fb39a9bf55c0f33b5a4205bbb475e2e4a4745a09de02fa51c verified CRC,6 actual Canvas PNGs/full UI/video1440x900 10.04s MP4 transcode. Neutral8s F06 contributions108.784/129.704/158.992, no steps or cancellation; two hostile packets75 leaves HP25/33.75/51.25. Actual pre-impact E cancellation costs one Thế, old root0, new target199 pays166.0035; no-Thế disallows. Divine held E100 paid +35 discarded, separate F06 190, HP74 vs60 without cancellation. F05 first blocks70, reflects49, F06 reduces remaining5 by1.75, HP96.75; no duplicated guard credit. Six E+4F actual neutral12s, F06 12 independent casts, F01/F03 active, F05 appropriately idle, 13 P not integrated. E/F01/F03/F05 legacy18/18 direct sampled parity at first implementation; final added post-contact isolated F06. Screenshots after/swap inspected, actual cut and stance label visible, vector placeholders and effects simple, close overlap still possible; no Beauty First. F10/F20 still not implemented; only actual E cancellation covered, generic hostile AoE pipeline and full Utility AI/native OPEN. Full12/18/15 card224382d6e3b220635b288df74b3ccb8ee8dd75bc; implementation85ddc0992cd3ef34fa0b241ae661c727924bc4fd,6891da9e361d42575c7bc8e8f76c5c9dc7c3e09d. Names/values candidate; SK02–05 individual verified, whole-school SK06 and SK07 OPEN. 5/29 implemented,24 remaining. Next F07 Hồi Phong Trảm. No engine/VFX production/new Studio/coefficients/merge main.
+
+
+## DT10 — F07 Hồi Phong Trảm · CREATIVE PRODUCTION · 2026-12-25
+Owner A, baseline PR72 e42e555ac1623bac69b74067a25a58ba9768f53a, DT09 exact HTML3ceb06f5a073bcbd83d8f516963dbb6e50f08b27, Chromium71/71. **Individual SK02–05 creative candidate implemented, direct JS verified; focused Chromium pending; whole-school SK06 and owner SK07 OPEN.** Preserve E/F01/F03/F05/F06; initial 18 old snapshots equal (all3 realms ×6 old scenes E+4F), final changes restricted to F07 visuals/timing. Original sparse F07/R6/R16/R26 historical rear150-degree attack and short90-degree fallback, not final coefficient.
+### 01 — Identity
+F07 Hồi Phong Trảm, active Thủy candidate. Nhân Hồi Phong Luân Trảm; Tiên Nghịch Phong Song Luân; Thần Bát Phương Đao Luân. Self-centered finite multidirectional blade attack. Distinct F01 forward heavy strike/wave/shock at target; F03 movement and old-origin echo; F10 forward layered burst; F21 persistent field. No forced movement, no independent clone, no pickup or passive slot.
+### 02 — Learning
+Native teacher/source, admission, cost/time/XP, rare, skill ID lineage OPEN; existing tier gate and inherited previous realm. No numerical lock. Actual E+4F cap enforced in UI and model when F07 enabled; fifth F rejected, no silently granted skill. 
+### 03 — Numerical fixture
+CD7s. Nhân four successive90-degree quadrants centered initially toward selected target, .15/.25/.35/.45 after commit; hull reach2.5, base160 per target. Tiên keeps sweep and reverses at .60/.70/.80/.90, reach3.0 base95. Thần sweep base175 then four outward bands at .55/.65/.75/.85 and four inward at .95/1.05/1.15/1.25, radius3.5, width.875, base110/85. Contact when actual target hull overlaps band; angle check includes hull tolerance for physical sweep. Per-phase target dedup at boundaries. Linear falloff from full at hull gap<=.9 to65% at phase outer radius. Recover .60/1.05/1.30 respectively. Physical sector near solid obstruction (.65 sampled directions) shortens to1.25; all phases still require actual LOS. No hard global cap on enemies. Numeric values, angle, timings, CD, elemental coefficients OPEN.
+### 04 — Lifecycle
+While ready, legal target in current realm reach selects initial angle and locked origin. At least3 legal targets prioritize F07 over F01/F03 offense, after actual F03 avoidance/F05 guard. Otherwise normal F01/F03/F06 then F07 then E. No forced orbit around target or repeated movement. Each quadrant evaluates current geometry, owner alive and LOS; each target can receive one sweep and one return in Tiên or one sweep/out/in in Thần. Immune target may be recorded as admitted phase but no HP, guard or Thế gain. Settlement uses existing exact per-target issued grant, actual shield then HP and overkill discard. Owner death stops unissued phases. Entering ring after first phase only takes actual future contact; leaving avoids later phases. No homing, no repeated ticks while stationary in band, no duplicate Thế. Ring fixed at cast origin for finite duration; not persistent terrain field. 
+### 05 — Chance/rare
+Deterministic concept, no random movement, dodge or proc. Rare optional wind form remains OPEN, not arbitrarily banned. Native crit and rare policy OPEN.
+### 06 — 15 mastery milestones
+|Realm|L1|L25|L50|L75|L100|
+|---|---|---|---|---|---|
+|Nhân|Hồi Phong Luân Trảm|Tinh luyện OPEN|Củng cố luân trảm|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Tiên|Kế thừa Nhân100|Tinh luyện OPEN|Nghịch Phong Song Luân|Tinh luyện OPEN|Viên mãn curve OPEN|
+|Thần|Kế thừa Tiên100|Tinh luyện OPEN|Bát Phương Đao Luân|Tinh luyện OPEN|Viên mãn curve OPEN|
+Actual tier50 gates inherited; no fabricated 15 coefficient curve or practice XP.
+### 07 — Specialization
+Auto contextual target/priority; short arc by actual obstruction, no additional equipped stance. Future optional specialty OPEN, no forced manual direction or pickup.
+### 08 — Interactions
+Each F07 cast root has distinct phase-target receipts; raw per target and per phase declared, not equal split pool. One Thế at most per root on lawful HP/shield contact; no F01 Nối Đà refresh, no F05 reflection, no F06 cancel right for F07 (F06 actual E-only pending). No P/other F effects assumed. Actual shield and HP separated. Native typed damage, DEF, gear, LS, cooldowns and growth OPEN.
+### 09 — AI and combat
+Stationary boss one completed cast at1.4s: F07 HP136.2/220.4333/326.1187, zero movement; compare complete cast rather than truncated8s where divine second cast may not complete. Eight enemy fixture alternating near1.6 and far2.55 center: one F07 pays1035/1684.1668/2508.2812, 8/16/24 positive contacts, same target at most once per phase. Divine near center1.3 pays370, center3.8 only outer/inward137.775. Side wall three enemies behind untouched, 3 physical contacts,5 outward/5 inward, short sectors count3. Escape after initial hit no further hit; late entrant101 after outward wave only inward79.05. Owner death cancels remaining phases. Immune/wall zero. Six mixed E+F01+F03+F05+F07 actual12s, 12 F07 roots, 3913.4248 F07 HP; F05 idle on neutral, not full 29/P/Utility AI. Fixtures new named scenes; no arbitrary enemy power reduction.
+### 10 — Presentation
+Existing TEC01 renderer/camera/atlas. F07 toggle, eight-direction, wall, departure and late-entry scenarios, full radial range, four chronological arc masks, reverse swing, actual outward/inward bands, LOS-clipped arcs. Drawn by existing Canvas helpers. UI rejects fifth F. Visual concept, not production animation, shaders, VFX or Beauty First approval; body renderer still simple silhouette facing. 
+### 11 — Research/evidence
+Checked [Wushu Academy](https://internationalwushuacademy.com/2019/02/13/wushu-tutorial-wushubasic-movements-%E7%BC%A0%E5%A4%B4-chan-tou-%E8%A3%B9%E8%84%91-guo-nao/) and [weapon technique rules](https://www.iwdahq.com/nd.jsp?id=433&m12pageno=8) wrap/return blade; [Night Battle Eight Directions Bagua saber course](https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_fromV2_=&_from_=&courseId=204063611&knowledgeId=152221423&rtag=) named routine, not literal 360 game hit; [Jin Yong martial arts secondary index](https://s.bailushuyuan.org/novel/traditional/chapters/119717) fictional Eight Directions hidden blade in Xiake Xing; [JX3 skill preview](https://jx3.17173.com/content/2016-09-23/20160923143505217.shtml) Xiang Wang Ji Ding spin attack; [JX3 official guide](https://jx3.xoyo.com/show-3850-124-1.html); [JX1 official 150 skills](https://jx.xoyo.com/zt/2011/08zlp/hd08.shtml) fan/multi-direction blade examples; [Tou Tian ch55](https://www.readnovel.com/chapter/22408823000288102/96245243533921121) fictional blade aura from multiple directions. Original synthesis of reverse wheel and expanding/returning bands; not asserted historical martial technique. Direct JS outcomes above, source invariants exact. Implementation09a619edd728c7ba657b9ae51aed74f845faaa8d and d7af490a3215c084d2a0f6d6a2bf67658cfd3012; candidate blobfc2cafd87c8e3fc35ed5f04a90771e0985ac2e52. Focused Chromium workflow3446fef6a353f41ef66a6d335a6962b6f6196214 separate QA branch pending at note.
+### 12 — Decision
+Candidate names/values and shape choices coordinator proposal. No final owner acceptance; next F08 Toái Giáp. No engine, new Studio, VFX production, coefficient lock or merge main.
+### 18 checklist
+|#|Item|State|
+|---|---|---|
+|01|Identity|F07 original sparse ID, self-centered rotation|
+|02|Research|8 sources above, actual and fictional distinguished|
+|03|Critique|Rear-only dependent on placement, replace with full rotation|
+|04|Creation|Sweep/reverse/radial out-in|
+|05|Combat value|Stationary boss and actual eight-direction contacts|
+|06|Learning|Native OPEN|
+|07|Evolution|15 cells, actual tier gates, curve OPEN|
+|08|Specialization|Contextual priority and short arc, optional OPEN|
+|09|Rare/chance|Deterministic candidate, future OPEN|
+|10|Geometry/time|Actual sector and annular hull contacts, tuning OPEN|
+|11|Interactions|Per-phase per-target grant, unique Thế, four F cap|
+|12|AI/PvE|Boss, group, obstruction, six actual; general AI OPEN|
+|13|Art/readability|Concept only, Beauty First OPEN|
+|14|Motion|TEC01 actual, browser pending|
+|15|Counterproof|Wall, moving, late, owner down, immune, shield|
+|16|Keep/reject|Keep return blade and cramped fallback, reject forced orbit|
+|17|Open|Native, skill interactions, general AI, coefficient, mastery, art|
+|18|Owner|SK07 OPEN; whole-school SK06 later|
