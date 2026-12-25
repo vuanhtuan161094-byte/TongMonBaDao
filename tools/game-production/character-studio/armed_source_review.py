@@ -297,7 +297,14 @@ if MODE=="transfer":
         path=SRC/rel;objs=import_source(path);physical=materials(objs,path.parent,True);assert physical
         bpy.context.view_layer.update()
         socket_name="WeaponR" if actor=="Shenhe" else "WeaponProp02"
-        socket=bone_map.get(normalized(socket_name));assert socket,socket_name
+        socket=bone_map.get(normalized(socket_name))
+        socket_obj=next((o for o in body if normalized(o.name.split(".")[0])==normalized(socket_name)),None) if not socket else None
+        assert socket or socket_obj,(socket_name,[o.name for o in body if "weapon" in o.name.lower()],[b.name for b in arm.pose.bones if "weapon" in b.name.lower()])
+        # FBX null sockets can be imported as objects; preserve the original
+        # hierarchy, or bind the unchanged local rest offset to its known hand.
+        hand=bone("RHand");assert hand
+        socket_rest=(arm.matrix_world@socket.matrix) if socket else socket_obj.matrix_world.copy()
+        socket_local=(arm.matrix_world@hand.matrix).inverted()@socket_rest
         root=bpy.data.objects.new("NativeSocket_"+path.stem,None);scene.collection.objects.link(root)
         for o in objs:
             if o.parent not in objs:
@@ -312,13 +319,30 @@ if MODE=="transfer":
         else:
             source_anchor=physical[0].matrix_world.copy()
         q=source_anchor.to_quaternion().to_matrix().to_4x4();q.translation=source_anchor.translation
-        sm=arm.matrix_world@socket.matrix;target=sm.to_quaternion().to_matrix().to_4x4();target.translation=sm.translation
+        sm=socket_rest;target=sm.to_quaternion().to_matrix().to_4x4();target.translation=sm.translation
+        grip_offset=None
+        if actor=="Jinxi":
+            # R5Knife004 PSK raw X range [-20.6463,133.0586]; root dao1
+            # at zero (blade/guard side), actual handle on negative-X side.
+            # Determine its corresponding imported axis from actual geometry,
+            # orient toward the short pommel end, and center the handle.
+            xyz=np.array([list(o.matrix_world@v.co) for o in physical for v in o.data.vertices])
+            center=np.mean(xyz,axis=0);_,_,vv=np.linalg.svd(xyz-center,full_matrices=False)
+            av=Vector(vv[0]);p0=(xyz-np.array(source_anchor.translation))@np.array(av)
+            lo0,hi0=float(p0.min()),float(p0.max())
+            if abs(lo0)>abs(hi0):av.negate();lo0,hi0=-hi0,-lo0
+            assert lo0<0<hi0 and abs(lo0)<.30*hi0,(lo0,hi0)
+            # Source mesh hilt occupies the short side of the root; move
+            # the actual mid-hilt, not blade root, to the native socket.
+            grip_offset=av*(lo0*.52)
+            q.translation+=grip_offset
         root.matrix_world=target@q.inverted()
         bpy.context.view_layer.update();mw=root.matrix_world.copy()
-        root.parent=arm;root.parent_type="BONE";root.parent_bone=socket.name;root.matrix_world=mw
+        root.parent=arm;root.parent_type="BONE";root.parent_bone=socket.name if socket else hand.name;root.matrix_world=mw
         bpy.context.view_layer.update()
-        attachments.append((root,socket.name,(arm.matrix_world@socket.matrix).inverted()@root.matrix_world))
-        receipt["grips"].append({"weapon":rel,"socket":socket.name,"parent":socket.parent.name if socket.parent else None,"status":"NATIVE_SOCKET_CANDIDATE; weapon author origin/axes; contact pending visual"})
+        bind=socket if socket else hand
+        attachments.append((root,bind.name,(arm.matrix_world@bind.matrix).inverted()@root.matrix_world))
+        receipt["grips"].append({"weapon":rel,"socket":socket_name,"socket_representation":"POSE_BONE" if socket else "FBX_NULL_REST_OFFSET","socket_rest_local_to_hand":[list(row) for row in socket_local],"parent":bind.name,"hilt_offset_world":list(grip_offset) if grip_offset is not None else None,"status":"NATIVE_SOCKET_AND_HILT_CORRECTION_PENDING_VISUAL"})
         weapon_meshes.extend(physical)
 else:
     for index,rel in enumerate(entry["weapons"]):

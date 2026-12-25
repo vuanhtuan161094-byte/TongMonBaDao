@@ -135,6 +135,10 @@ for clip in ("guard","run","attack"):
     target_h0=world_rest(arm,targets["hips"]).translation
     arm.animation_data_create();arm.animation_data.action=None
     results=[];first_hips=None;last_q={};motion_points=[]
+    contact_records=[]
+    feet=["foot.R","foot.L"]
+    src_foot_rest={k:world_rest(donor,keys[k]).translation.copy() for k in feet}
+    tgt_foot_rest={k:world_rest(arm,targets[k]).translation.copy() for k in feet}
     # Full source interpolation sampled into target skeleton at 60fps.
     # Bake rotations and pelvis displacement; no IK or artificial gait.
     for i in range(n+1):
@@ -166,6 +170,24 @@ for clip in ("guard","run","attack"):
             last_q[k]=q0
             b.keyframe_insert(data_path="rotation_quaternion",frame=i+1,group=b.name)
             if k=="hips":b.keyframe_insert(data_path="location",frame=i+1,group=b.name)
+        # Source-driven stance alignment. Preserve the donor's foot timing,
+        # including treadmill travel in an in-place run. Correct only the
+        # shared pelvis displacement toward the lower source ankle(s).
+        src_feet={k:world_pose(donor,keys[k]).translation for k in feet}
+        dz={k:(src_feet[k]-src_foot_rest[k]).z for k in feet}
+        low=min(dz.values());support=[k for k in feet if dz[k]<=low+.025*s_height]
+        goals={k:tgt_foot_rest[k]+C@(src_feet[k]-src_foot_rest[k])*ratio for k in feet}
+        before={k:(world(targets[k])-goals[k]).length/h for k in support}
+        delta_foot=sum((goals[k]-world(targets[k]) for k in support),Vector())/len(support)
+        # No forced horizontal lock during in-place running. Avoid large
+        # retarget translations and report residual rather than hiding it.
+        if clip=="run":delta_foot=up*delta_foot.dot(up)
+        if delta_foot.length>h*.075:delta_foot=delta_foot.normalized()*h*.075
+        if delta_foot.length>h*.0001:
+            hm=hip.matrix.copy();hm.translation+=arm.matrix_world.to_3x3().inverted()@delta_foot;hip.matrix=hm
+            bpy.context.view_layer.update();hip.keyframe_insert(data_path="location",frame=i+1,group=hip.name)
+        after={k:(world(targets[k])-goals[k]).length/h for k in support}
+        contact_records.append({"frame":i+1,"support":support,"before":before,"after":after,"pelvis_correction_h":delta_foot.length/h})
         if i in (0,n//2,n):results.append({"sample":i,"source_frame":f,"right_hand":list(world(targets["hand.R"])),"left_foot":list(world(targets["foot.L"]))})
     baked=arm.animation_data.action;assert baked
     baked.name=actor+"_Kevin_"+clip;baked.use_fake_user=True
@@ -173,7 +195,7 @@ for clip in ("guard","run","attack"):
     remove_donor(objs)
     scene.render.fps=60;scene.render.fps_base=1
     scene.frame_start=1;scene.frame_end=n
-    frames=sorted(set([1,max(1,n//2),n]))
+    frames=sorted(set([1,max(1,n//4),max(1,n//2),max(1,3*n//4),n]))
     # Camera uses union of actual evaluated sample bounds, same scale all frames.
     pts=[]
     for i in frames:scene.frame_set(i);bpy.context.view_layer.update();pts.extend(points(weighted+weapon_meshes))
@@ -184,7 +206,53 @@ for clip in ("guard","run","attack"):
         if clip=="guard" and i==1:
             p0=world(targets["hand.R"]);cam.location=p0+(front*.85+right*.52+up*.1)*h;aim(cam,p0);camd.ortho_scale=h*.38;bpy.context.view_layer.update();vn.append(("grip",cam.matrix_world.copy(),camd.ortho_scale))
         nm=clip+"_"+str(i).zfill(4);receipt["fast_samples"].append(capture_pose(nm,i,vn,pv))
-    receipt["clips"][clip]={"source_action":action.name,"source_sha256":sha,"source_frames":[f0,f1],"source_fps":fps,"duration_s":duration,"target_action":baked.name,"frames_60fps":n,"mapped_bones":len(mapped),"samples":results,"status":"BAKED_PENDING_FAST_VISUAL"}
+    receipt["clips"][clip]={"source_action":action.name,"source_stance_residual_max_before_h":max(max(x["before"].values()) for x in contact_records),"source_stance_residual_max_after_h":max(max(x["after"].values()) for x in contact_records),"stance_records":contact_records,"source_sha256":sha,"source_frames":[f0,f1],"source_fps":fps,"duration_s":duration,"target_action":baked.name,"frames_60fps":n,"mapped_bones":len(mapped),"samples":results,"status":"BAKED_PENDING_FAST_VISUAL"}
+    save()
+    # Export real animated target GLB privately for continuous fast preview.
+    # Temporarily adapt materials for glTF, restore the original scene
+    # afterwards. Export only active action and selected actor hierarchy.
+    scene.frame_set(1);bpy.context.view_layer.update()
+    cd=camd.copy();cd.ortho_scale=main_scale
+    co=bpy.data.objects.new("motion_camera",cd);scene.collection.objects.link(co);co.matrix_world=main_cam
+    include=set([arm,co]+mesh+weapon_meshes)
+    for obj in list(include):
+        p=obj.parent
+        while p:include.add(p);p=p.parent
+    swaps=[];temp_mats={}
+    for obj in mesh+weapon_meshes:
+        if obj.type!="MESH":continue
+        for mi,mat in enumerate(obj.data.materials):
+            if not mat:continue
+            if mat.name not in temp_mats:
+                nm=bpy.data.materials.new("MotionGLTF_"+mat.name);nm.use_nodes=True
+                bs=nm.node_tree.nodes.get("Principled BSDF")
+                tx=next((x for x in mat.node_tree.nodes if x.type=="TEX_IMAGE" and x.image),None) if mat.use_nodes else None
+                if tx:
+                    t=nm.node_tree.nodes.new("ShaderNodeTexImage");t.image=tx.image;nm.node_tree.links.new(t.outputs["Color"],bs.inputs["Base Color"])
+                else:bs.inputs["Base Color"].default_value=mat.diffuse_color
+                temp_mats[mat.name]=nm
+            swaps.append((obj,mi,mat));obj.data.materials[mi]=temp_mats[mat.name]
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in include:
+        if not obj.hide_render or obj.type!="MESH":obj.select_set(True)
+    bpy.context.view_layer.objects.active=arm
+    nm=clip+"_continuous";glb=pv/(nm+".glb")
+    try:
+        props=bpy.ops.export_scene.gltf.get_rna_type().properties
+        opts={"filepath":str(glb),"export_format":"GLB","use_selection":True,"export_cameras":True,"export_animations":True,"export_frame_range":True,"export_force_sampling":True}
+        if "export_animation_mode" in props:
+            modes=[x.identifier for x in props["export_animation_mode"].enum_items]
+            opts["export_animation_mode"]="ACTIVE_ACTIONS" if "ACTIVE_ACTIONS" in modes else "SCENE"
+        bpy.ops.export_scene.gltf(**opts)
+    finally:
+        for obj,mi,mat in swaps:obj.data.materials[mi]=mat
+        bpy.data.objects.remove(co,do_unlink=True)
+    # Inspect GLB JSON before browser evaluation: tracks and channels must exist.
+    import struct
+    data=glb.read_bytes();size,typ=struct.unpack_from("<II",data,12);g=json.loads(data[20:20+size])
+    assert g.get("animations") and any(x.get("channels") for x in g["animations"])
+    (pv/(nm+".json")).write_text(json.dumps({"preview_glb_sha256":hashlib.sha256(data).hexdigest(),"preview_views":["motion_camera"],"preview_motion":{"action":baked.name,"duration_s":duration,"fps":12}}))
+    receipt["clips"][clip]["continuous_glb_animations"]=[{"name":x.get("name"),"channels":len(x.get("channels",[]))} for x in g["animations"]]
     save()
     # Keep clip actions in memory only. A full HD render is a later scoped
     # action after fast grip review, not another premature R2 batch.
