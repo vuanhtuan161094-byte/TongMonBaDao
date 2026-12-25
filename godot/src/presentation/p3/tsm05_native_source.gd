@@ -74,10 +74,10 @@ func configure(host: Control, source_root: String=SOURCE_ROOT) -> bool:
         return _reject_source("manifest_schema_or_source_identity")
     var compounds: Array=manifest.get("compounds",[])
     var ground: Array=manifest.get("ground",[])
-    var extent: Array=manifest.get("extent",[])
+    var source_extent: Array=manifest.get("extent",[])
     # JSON numbers decode as floats; compare dimensions numerically, not Array identity.
-    if compounds.size()!=13 or ground.is_empty() or extent.size()!=2 or float(extent[0])!=360.0 or float(extent[1])!=340.0:
-        return _reject_source("inventory_or_extent: "+str([compounds.size(),ground.size(),extent]))
+    if compounds.size()!=13 or ground.is_empty() or source_extent.size()!=2 or float(source_extent[0])!=360.0 or float(source_extent[1])!=340.0:
+        return _reject_source("inventory_or_extent: "+str([compounds.size(),ground.size(),source_extent]))
     var field: Dictionary=manifest["heightfield"]
     if not _verify(field):
         return _reject_source("heightfield_digest_or_file: "+str(field.get("file","")))
