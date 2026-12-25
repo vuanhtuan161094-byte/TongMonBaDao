@@ -1,0 +1,102 @@
+name: TEC01 Đao Tu E divine DT04
+on:
+  push:
+    branches: [qa/dao-e-divine-dt04-20261225]
+    paths: [.github/workflows/tec01-dao-e-divine.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual DT04 browser
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          import json,subprocess,hashlib,base64
+          src=Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          blob='f9b714c40900d1e728104ce73898589f44612228'
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()==blob
+          out=Path('evidence').resolve()
+          checks=[];cases=[];errors=[]
+          def check(name,ok):
+              checks.append(dict(name=name,passed=bool(ok)))
+              if not ok:print('FAIL',name,flush=True)
+          def run(page,name,o,duration):
+              z=page.evaluate('q=>createBladeE(q.o).run(q.duration)',dict(o=dict(age=2,level=75,**o),duration=duration))
+              st=z['stats'];roots=z['roots'];g=[x for x in z['log'] if x['kind']=='Đao Thế · nhập']
+              check(name+' source conservation',all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-6 and min(r['paid'],r['remaining'],r['discard'],r['neutralized'])>=-1e-6 for r in roots))
+              check(name+' HP/guard actual',abs(st['damage']-sum(b['maxHp']-b['hp'] for b in z['enemies']))<1e-6 and abs(st['damage']+st['shield']-sum(r['paid'] for r in roots))<1e-6)
+              check(name+' one Thế/root',len({x['root'] for x in g})==len(g) and all(len(a['stacks'])<=3 for a in z['actors']))
+              check(name+' same target and owner',all(r['intent']['target']==r['target'] for r in roots if 'intent' in r))
+              cases.append(dict(name=name,stats=st,actors=[a['hp'] for a in z['actors']],enemyHP=[b['maxHp']-b['hp'] for b in z['enemies']]))
+              return z
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              context=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1,record_video_dir=str(out),record_video_size={'width':1440,'height':900})
+              page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+              page.goto(src.as_uri());page.wait_for_function('!!window.TEC01 && !!TEC01.observe()')
+              a=run(page,'close legacy',dict(distance=1.3,variant='legacy'),8)
+              b=run(page,'close divine',dict(distance=1.3),8)
+              check('close no raw/cadence increase',a['stats']['damage']==390 and b['stats']['damage']==600 and a['stats']['cast']==b['stats']['cast']==6 and b['stats']['intentPaid']==210 and a['stats']['theGain']==b['stats']['theGain'])
+              a=run(page,'outer legacy',dict(variant='legacy'),8);b=run(page,'outer divine',dict(),8)
+              check('outer baseline retained',a['stats']['damage']==b['stats']['damage']==600 and b['stats']['intentCast']==0)
+              a=run(page,'hold before settlement',dict(distance=1.3),.45)
+              check('held actual 35',a['roots'][0]['paid']==65 and a['roots'][0]['remaining']==35 and a['roots'][0]['intent']['state']=='held')
+              for name,o in [('moving',dict(scene='moving',move=False)),('ownerDown',dict(intentCounter='ownerDown')),('immuneOn',dict(intentCounter='immuneOn')),('otherBody',dict(intentCounter='otherBody'))]:
+                  z=run(page,name,dict(distance=1.3,**o),.9)
+                  check(name+' irrevocable broken link',z['roots'][0]['paid']==65 and z['roots'][0]['discard']==35 and z['stats']['intentResolved']==0 and z['stats']['intentLost']==35 and z['stats']['theGain']==1)
+              z=run(page,'shield',dict(distance=1.3,shield=150),3)
+              check('shield no bypass',z['stats']['shield']==150 and z['stats']['damage']==50)
+              z=run(page,'immune',dict(distance=1.3,immune=True),3)
+              check('immune no gain',z['stats']['damage']==z['stats']['theGain']==z['stats']['intentLinked']==0)
+              z=run(page,'overkill',dict(distance=1.3,hp=40),3)
+              check('dead host no link',z['stats']['damage']==40 and z['stats']['intentLinked']==0 and z['roots'][0]['discard']==60)
+              z=run(page,'six',dict(distance=1.3,team=True),8)
+              check('six independent sources',len({r['owner'] for r in z['roots']})==6 and z['stats']['intentResolved']==36 and z['stats']['damage']==3600)
+              z=run(page,'pack',dict(scene='pack'),8)
+              check('wide remains useful',z['stats']['wide']==6 and z['stats']['damage']==600)
+              z=run(page,'wall',dict(distance=1.3,wall=True,move=False),3)
+              check('wall no contact',z['stats']['cast']==0 and z['stats']['intentLinked']==0)
+              def snap(name):
+                  data=page.locator('#tecCanvas').evaluate("c=>c.toDataURL('image/png')")
+                  (out/(name+'.png')).write_bytes(base64.b64decode(data.split(',')[1]))
+              for name,variant,scene,team,distance,at in [('legacy','legacy','boss',False,1.3,.45),('held','auto','boss',False,1.3,.45),('resolved','auto','boss',False,1.3,.60),('broken','auto','moving',False,1.3,.60),('six','auto','boss',True,1.3,.65),('outer','auto','boss',False,2.3,.40)]:
+                  page.evaluate("""o=>{let e=id=>document.getElementById(id);e('tecAge').value='2';e('tecMastery').value='75';e('tecScene').value=o.scene;e('indTeamMode').checked=o.team;e('indVariant').value=o.variant;e('indDistance').value=String(o.distance);TEC01.reset()}""",dict(variant=variant,scene=scene,team=team,distance=distance))
+                  for i in range(round(at/.05)):
+                      page.evaluate('TEC01.run(.05)');page.wait_for_timeout(45)
+                  snap(name)
+                  z=page.evaluate('TEC01.observe()')
+                  check(name+' actual UI',z['tier']==2 and len(z['actors'])==(6 if team else 1) and z['stats']['cast']>0)
+                  if name=='held':
+                      check('actual UI held',z['roots'][0]['intent']['state']=='held')
+                      page.screenshot(path=str(out/'full-ui.png'))
+                  for i in range(22):
+                      page.evaluate('TEC01.run(.05)');page.wait_for_timeout(45)
+              check('zero page errors',not errors)
+              video=page.video;context.close();video.save_as(str(out/'runtime.webm'))
+              p=Path(video.path())
+              if p.name!='runtime.webm':p.unlink(missing_ok=True)
+              browser.close()
+          result=dict(blob=blob,sha256=hashlib.sha256(src.read_bytes()).hexdigest(),checks=checks,cases=cases,page_errors=errors,passed=sum(x['passed'] for x in checks),total=len(checks))
+          (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False),flush=True)
+          assert all(x['passed'] for x in checks)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tec01-dao-e-divine-dt04-evidence
+          path: evidence/
+          if-no-files-found: error
