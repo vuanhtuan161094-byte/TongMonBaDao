@@ -318,13 +318,21 @@ jobs:
           retention-days: 30
 
   craft_transfer:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-craft-transfer]') || contains(github.event.head_commit.message, '[tsm-g1-core]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-craft-transfer]' || inputs.authorization_tag == '[tsm-g1-core]'))) }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-craft-transfer]') || contains(github.event.head_commit.message, '[tsm-g1-core]') || contains(github.event.head_commit.message, '[tsm-g1-r2]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-craft-transfer]' || inputs.authorization_tag == '[tsm-g1-core]' || inputs.authorization_tag == '[tsm-g1-r2]'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Restore exact G1 R1 editable master for R2
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm-g1-r2]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm-g1-r2]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-craft-editable-4a64f3d785d2404f4f9f54459404f92416bb46b7
+          run-id: 51745875882
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/g1-r2-input
       - name: Restore exact TSM05 editable master for G1 only
         if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm-g1-core]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm-g1-core]') }}
         uses: actions/download-artifact@v4
@@ -334,7 +342,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/g1-input
       - name: Restore exact TSM04 assembly (avoid rebuilding thirteen masters)
-        if: ${{ !((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm-g1-core]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm-g1-core]')) }}
+        if: ${{ !((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm-g1-core]') || contains(github.event.head_commit.message, '[tsm-g1-r2]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm-g1-core]' || inputs.authorization_tag == '[tsm-g1-r2]'))) }}
         uses: actions/download-artifact@v4
         with:
           name: TSM04-editable-832350b79594c5d74fabd6c003e9e31165ade314
@@ -342,7 +350,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/tsm04-input
       - name: Restore prior visual evidence
-        if: ${{ !((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm-g1-core]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm-g1-core]')) }}
+        if: ${{ !((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm-g1-core]') || contains(github.event.head_commit.message, '[tsm-g1-r2]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm-g1-core]' || inputs.authorization_tag == '[tsm-g1-r2]'))) }}
         uses: actions/download-artifact@v4
         with:
           name: TSM04-beauty-832350b79594c5d74fabd6c003e9e31165ade314
@@ -403,7 +411,10 @@ jobs:
           python3 -m py_compile "$SCRIPT"
           INPUT="$RUNNER_TEMP/tsm04-input/TSM04_PLAINS_SECT_MASTER.blend"
           PRIOR="$RUNNER_TEMP/tsm04-prior"
-          if [ -f "$RUNNER_TEMP/g1-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" ]; then
+          if [ -f "$RUNNER_TEMP/g1-r2-input/TSM_G1_CORE_CANDIDATE.blend" ]; then
+            INPUT="$RUNNER_TEMP/g1-r2-input/TSM_G1_CORE_CANDIDATE.blend"
+            PRIOR="$RUNNER_TEMP/g1-r2-input"
+          elif [ -f "$RUNNER_TEMP/g1-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend" ]; then
             INPUT="$RUNNER_TEMP/g1-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend"
             PRIOR="$RUNNER_TEMP/g1-input"
           fi

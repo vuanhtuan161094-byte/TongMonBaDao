@@ -12,6 +12,302 @@ import scatter,gn_builder,build_pbr_material,bake_maps,turntable,render_batch
 out.mkdir(parents=True,exist_ok=True);texdir=out/'textures';texdir.mkdir(exist_ok=True)
 def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+# R2 creative world assembly, source candidate only; canonical map untouched.
+def g1_total_reconstruction():
+    old=json.loads((src.parent/'craft_receipt.json').read_text())
+    pin='d5e870cbb65823977bc2902b73b28eb8b8112e2c896a624d56014713e2d5c6e7'
+    assert old['revision']=='TSM_G1_CORE_SOURCE_CANDIDATE' and sha(src)==old['master_sha256']==pin
+    assert bpy.app.version[:3]==(5,3,0)
+    bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
+    sc=bpy.context.scene
+    bpy.context.view_layer.update()
+    def locks():
+        return {o.name:{'sha':o['input_sha256'],'matrix':[list(row) for row in o.matrix_world],
+                        'collection':o.instance_collection.name}
+                for o in sc.objects if o.name.startswith('SITE_')}
+    before=locks()
+    assert len(before)==13 and before==old['locked_sites']
+    plan=json.loads(Path(__file__).with_name('total_sect_masterplan_tsm01.json').read_text())
+    # A raised ceremonial terrace, irregular production districts and lake garden.
+    layout={'gate':(0,-158,0),'main_hall':(0,48,11),
+            'cultivation':(-73,138,12),'ren_than_duong':(65,139,12),
+            'alchemy_hall':(-145,-24,2.5),'forge':(139,42,3.5),
+            'spirit_field':(-151,52,2.7),'linh_forest':(-162,132,5),
+            'mine':(178,132,6),'warehouse':(170,-44,1.6),
+            'residence':(-157,-110,.7),'medicine':(110,-132,.7),
+            'guidance':(-65,-100,1.2)}
+    assert set(layout)=={q['key'] for q in plan['sites']}
+    boxes={}
+    for q in plan['sites']:
+        k=q['key'];x,y,z=layout[k];w,h=q['w'],q['h']
+        boxes[k]=(x-w/2,x+w/2,y-h/2,y+h/2,z)
+    def distance(x,y,b):
+        return math.hypot(max(b[0]-x,0,x-b[1]),max(b[2]-y,0,y-b[3]))
+    for k,b in boxes.items():
+        for j,c in boxes.items():
+            if j!=k:assert min(b[1],c[1])<=max(b[0],c[0]) or min(b[3],c[3])<=max(b[2],c[2]),(k,j)
+    for k,xyz in layout.items():
+        ob=sc.objects['SITE_'+k]
+        assert ob.instance_collection.name==before[ob.name]['collection']
+        ob.location=xyz
+    land=bpy.data.collections['TSM01_COMMON_LANDSCAPE']
+    roadcol=bpy.data.collections['TSM01_COMMON_ROADS_AND_PLAZA']
+    ground=next(o for o in land.objects if o.name.startswith('continuous terraced common terrain'))
+    road=next(o for o in roadcol.objects if o.name.startswith('hierarchical connected FL02 road mesh'))
+    plaza=next(o for o in roadcol.objects if o.name.startswith('grand central plaza'))
+    protos={};rocks={}
+    for o in land.objects:
+        if o.instance_type!='COLLECTION' or not o.instance_collection:continue
+        label=o.name.lower()
+        if any(k in label for k in ('outer mature tree','border grove','cluster mature canopy','outer mountain canopy')):
+            protos.setdefault(o.instance_collection.name,o)
+        elif 'rock' in label:rocks.setdefault(o.instance_collection.name,o)
+    assert len(protos)>=2 and rocks
+    for collection in (land,roadcol):
+        for o in collection.objects:
+            if o.type not in ('LIGHT','CAMERA'):o.hide_render=True
+    col=bpy.data.collections.new('G1_R2_CREATIVE_WORLD_CANDIDATE')
+    sc.collection.children.link(col)
+    def mesh(name,v,f,mat,uv_fn=None,smooth=False):
+        m=bpy.data.meshes.new(name);m.from_pydata(v,[],f);m.update()
+        o=bpy.data.objects.new(name,m);col.objects.link(o);m.materials.append(mat)
+        if uv_fn:
+            uv=m.uv_layers.new(name='G1_R2_WORLD_UV')
+            for loop in m.loops:
+                x,y,z=m.vertices[loop.vertex_index].co
+                uv.data[loop.index].uv=uv_fn(x,y,z)
+        for p in m.polygons:p.use_smooth=smooth
+        return o
+    def simple_mat(name,c,rough=.8,metal=0):
+        m=bpy.data.materials.new(name);m.use_nodes=True
+        p=m.node_tree.nodes.get('Principled BSDF')
+        p.inputs['Base Color'].default_value=(*c,1)
+        p.inputs['Roughness'].default_value=rough
+        p.inputs['Metallic'].default_value=metal
+        return m
+    def smoothstep(t):
+        t=max(0.,min(1.,t));return t*t*(3-2*t)
+    def lake_r(x,y):
+        dx=(x-72)/30;dy=(y+32)/35
+        a=math.atan2(dy,dx)
+        return math.hypot(dx,dy)/(1+.075*math.sin(3*a+.8)+.04*math.sin(5*a))
+    def creek_center(y):return 72+7*math.sin((y+66)*.028)+.035*(-y-66)
+    def creek_width(y):return 5.5+1.4*math.sin(y*.11)
+    def height(x,y):
+        z=.6+1.2*math.sin(.017*x+.6*math.sin(.019*y))+1.0*math.cos(.021*y)
+        z+=8*math.exp(-((x/110)**2+((y-72)/105)**2))
+        for cx,cy,rx,ry,amp in [(-235,235,76,84,74),(-110,292,96,62,90),
+                               (35,310,76,75,76),(165,275,77,62,64),
+                               (-278,70,54,106,37),(-355,345,103,106,116),
+                               (180,415,110,87,107),(-95,455,120,100,124)]:
+            q=math.exp(-((x-cx)/rx)**2-((y-cy)/ry)**2)
+            z+=amp*q*(1+.10*math.sin(x*.075+y*.041)+.07*math.sin(x*.15-y*.06))
+        wet=1-smoothstep((lake_r(x,y)-.77)/.39)
+        if y<-63:
+            cr=abs(x-creek_center(y))/creek_width(y)
+            wet=max(wet,(1-smoothstep((cr-.68)/1.05))*smoothstep((-y-60)/10))
+        z=z*(1-wet)+(-3.0)*wet
+        # Nearest compound plateau dominates. Exact pad takes priority over
+        # a neighboring pad's feather; do not slope a locked foundation.
+        b=min(boxes.values(),key=lambda b:distance(x,y,b))
+        t=1-smoothstep((distance(x,y,b)-1.2)/17)
+        return z*(1-t)+(b[4]-.23)*t
+    gm=ground.material_slots[0].material.copy()
+    gm.name='G1 R2 source meadow with distance and ridge tint'
+    nt=gm.node_tree;bs=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
+    for n in nt.nodes:
+        if n.type=='TEX_IMAGE':n.extension='REPEAT'
+    oldcolor=bs.inputs['Base Color'].links[0].from_socket
+    vc=nt.nodes.new('ShaderNodeVertexColor');vc.layer_name='G1_R2_LAND_TINT'
+    mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[0].default_value=.44
+    nt.links.new(oldcolor,mix.inputs[1]);nt.links.new(vc.outputs['Color'],mix.inputs[2])
+    nt.links.new(mix.outputs[0],bs.inputs['Base Color'])
+    xs=sorted(set(range(-680,681,12))|set(range(-228,229,3))|
+              {v for b in boxes.values() for v in b[:2]})
+    ys=sorted(set(range(-680,721,12))|set(range(-192,193,3))|
+              {v for b in boxes.values() for v in b[2:4]})
+    v=[(x,y,height(x,y)) for y in ys for x in xs]
+    f=[(j*len(xs)+i,j*len(xs)+i+1,(j+1)*len(xs)+i+1,(j+1)*len(xs)+i)
+       for j in range(len(ys)-1) for i in range(len(xs)-1)]
+    earth=mesh('G1 R2 continuous valley and mountain terrain',v,f,gm,lambda x,y,z:((x+180)/360,(y+170)/340),True)
+    tint=earth.data.color_attributes.new(name='G1_R2_LAND_TINT',type='FLOAT_COLOR',domain='POINT')
+    for i,(x,y,z) in enumerate(v):
+        dist=smoothstep((math.hypot(x,y)-190)/290)
+        high=smoothstep((z-14)/70)
+        wave=.5+.5*math.sin(x*.032+math.sin(y*.052))
+        c=np.array((.18+.05*wave,.30+.05*wave,.125+.025*wave))
+        c=c*(1-high)+np.array((.20,.27,.23))*high
+        c=c*(1-dist*.76)+np.array((.29,.40,.45))*dist*.76
+        tint.data[i].color=(*c,1)
+    axial=road.material_slots[0].material
+    service=road.material_slots[1].material
+    def smooth_points(points,rounds=2):
+        q=[Vector(p) for p in points]
+        for _ in range(rounds):
+            r=[q[0]]
+            for a,b in zip(q,q[1:]):r.extend((a.lerp(b,.25),a.lerp(b,.75)))
+            r.append(q[-1]);q=r
+        outpts=[q[0]]
+        for a,b in zip(q,q[1:]):
+            n=max(1,math.ceil((b-a).length/2))
+            outpts.extend(a.lerp(b,i/n) for i in range(1,n+1))
+        return outpts
+    roads=[]
+    def ribbon(name,points,width,mat,end_site=None,straight=False):
+        p=smooth_points(points,0 if straight else 2)
+        verts=[]
+        for i,q in enumerate(p):
+            t=p[min(i+1,len(p)-1)]-p[max(i-1,0)]
+            if t.length<1e-6:continue
+            t.normalize();normal=Vector((-t.y,t.x))
+            for k in (-1,1):
+                a=q+normal*(k*width/2)
+                verts.append((a.x,a.y,height(a.x,a.y)+.34))
+        faces=[(i,i+1,i+3,i+2) for i in range(0,len(verts)-2,2)]
+        assert faces
+        for q in p[1:-1]:
+            for key,b in boxes.items():
+                if key==end_site:continue
+                assert not (b[0]+.2<q.x<b[1]-.2 and b[2]+.2<q.y<b[3]-.2),(name,key,list(q))
+        mesh(name,verts,faces,mat,lambda x,y,z:(x/12,y/12))
+        roads.append({'name':name,'width':width,'points':[[float(q.x),float(q.y)] for q in p],'end_site':end_site})
+    ribbon('G1 R2 south approach',[(0,-280),(0,-185)],13,axial,'gate',True)
+    ribbon('G1 R2 ceremonial axis',[(0,-131),(0,14)],16,axial,'main_hall',True)
+    branches=[
+      ('western arrival',[(0,-131),(-38,-130),(-65,-125)],7,'guidance'),
+      ('residence access',[(0,-131),(-45,-143),(-112,-154),(-157,-139)],7,'residence'),
+      ('alchemy approach',[(0,-62),(-44,-60),(-102,-59),(-145,-50)],8,'alchemy_hall'),
+      ('spirit field',[(0,3),(-55,7),(-108,10),(-151,25)],7,'spirit_field'),
+      ('forest', [(-55,7),(-93,24),(-102,85),(-162,102)],7,'linh_forest'),
+      ('west training',[(0,3),(-56,6),(-53,86),(-73,112)],7,'cultivation'),
+      ('east training',[(0,3),(49,11),(53,86),(65,112)],7,'ren_than_duong'),
+      ('east forge',[(49,11),(100,7),(139,15)],8,'forge'),
+      ('eastern mine',[(100,7),(194,5),(208,78),(178,103)],8,'mine'),
+      ('lake bridge west',[(0,-79),(52,-79)],8,None),
+      ('east trade',[(88,-79),(134,-82),(170,-69)],8,'warehouse'),
+      ('medicine',[(134,-82),(148,-101),(148,-166),(110,-157)],7,'medicine')]
+    # The two arrival branches start above the gate and travel east/west
+    # before turning south, avoiding the gate footprint.
+    branches[0]=('western arrival',[(0,-131),(0,-124),(-40,-124),(-44,-132),(-65,-125)],7,'guidance')
+    branches[1]=('residence access',[(0,-131),(0,-122),(-46,-122),(-100,-147),(-157,-139)],7,'residence')
+    # Residence detour must not cross guidance; use a common south route
+    # from the approach below the gate instead.
+    branches[1]=('residence access',[(0,-188),(-48,-187),(-111,-167),(-157,-139)],7,'residence')
+    for name,pts,ww,key in branches:ribbon('G1 R2 '+name,pts,ww,service,key)
+    pv=[(x,y,height(x,y)+.54) for y in range(-53,-9,2) for x in range(-18,19,2)]
+    nx=len(range(-18,19,2));ny=len(range(-53,-9,2))
+    pf=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]
+    mesh('G1 R2 ceremonial forecourt FL02',pv,pf,plaza.material_slots[0].material,lambda x,y,z:((x+18)/36,(y+53)/42))
+    water=simple_mat('G1 R2 jade water',(.045,.22,.20),.23,.14)
+    nt=water.node_tree;p=nt.nodes.get('Principled BSDF')
+    noise=nt.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=1.5;noise.inputs['Detail'].default_value=2
+    co=nt.nodes.new('ShaderNodeTexCoord');nt.links.new(co.outputs['Object'],noise.inputs['Vector'])
+    bump=nt.nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.17;bump.inputs['Distance'].default_value=.13
+    nt.links.new(noise.outputs['Fac'],bump.inputs['Height']);nt.links.new(bump.outputs['Normal'],p.inputs['Normal'])
+    wz=-1.15
+    lake=[]
+    for i in range(128):
+        a=math.tau*i/128;t=.93*(1+.075*math.sin(3*a+.8)+.04*math.sin(5*a))
+        lake.append((72+30*t*math.cos(a),-32+35*t*math.sin(a),wz))
+    mesh('G1 R2 natural jade lake',lake,[tuple(range(len(lake)))],water)
+    cv=[]
+    for y in range(-65,-341,-3):
+        x=creek_center(y);w=creek_width(y)*.84
+        cv.extend([(x-w,y,wz-.015),(x+w,y,wz-.015)])
+    mesh('G1 R2 lake outflow',cv,[(i,i+1,i+3,i+2) for i in range(0,len(cv)-2,2)],water)
+    # World Factory rain_bridge principle; original FL02 stone material.
+    bx0,bx1=52,88;by=-79
+    z0=height(bx0,by)+.34;z1=height(bx1,by)+.34
+    def deck(x):
+        t=(x-bx0)/(bx1-bx0)
+        return z0*(1-t)+z1*t+3.6*math.sin(math.pi*t)
+    bv=[]
+    for i in range(25):
+        x=bx0+(bx1-bx0)*i/24
+        bv.extend([(x,by-4.,deck(x)),(x,by+4.,deck(x))])
+    mesh('G1 R2 arched bridge',bv,[(i,i+1,i+3,i+2) for i in range(0,len(bv)-2,2)],axial,lambda x,y,z:(x/12,y/12))
+    rail=simple_mat('G1 R2 bridge weathered stone',(.32,.29,.23),.83)
+    for side in (-1,1):
+        vv=[]
+        for i in range(25):
+            x=bx0+(bx1-bx0)*i/24;y=by+side*3.95
+            vv.extend([(x,y,deck(x)-.75),(x,y,deck(x)+.85)])
+        mesh('G1 R2 bridge parapet '+str(side),vv,[(i,i+1,i+3,i+2) for i in range(0,len(vv)-2,2)],rail)
+    rng=random.Random(26122502);placed=[]
+    def road_clear(x,y):
+        return all((x-a)**2+(y-b)**2>(q['width']/2+5)**2 for q in roads for a,b in q['points'])
+    def add_plant(x,y,rock=False):
+        if any(distance(x,y,b)<8 for b in boxes.values()):return False
+        if lake_r(x,y)<1.13 or (y<-63 and abs(x-creek_center(y))<creek_width(y)+8):return False
+        if not road_clear(x,y) or any((x-a)**2+(y-b)**2<49 for a,b in placed):return False
+        if abs(x)<24 and -185<y<18:return False
+        p=rng.choice(list((rocks if rock else protos).values()))
+        o=bpy.data.objects.new('G1 R2 source '+('rock' if rock else 'canopy'),None)
+        col.objects.link(o);o.instance_type='COLLECTION';o.instance_collection=p.instance_collection
+        o.location=(x,y,height(x,y)+.04)
+        scale=rng.uniform(.78,1.32)*(1.12 if rock else 1.)
+        o.scale=tuple(float(v)*scale for v in p.scale)
+        o.rotation_euler.z=rng.uniform(0,math.tau)
+        placed.append((x,y));return True
+    groves=[(-212,-90,37,67),(-210,65,35,84),(-130,197,72,26),(-24,202,58,26),
+            (113,193,45,27),(219,90,35,68),(202,-128,45,40),(-75,-192,49,28),
+            (105,-192,41,30),(115,-30,12,19),(42,-20,10,16),
+            (-235,240,55,60),(0,264,77,36),(220,244,48,54),(-295,20,45,89)]
+    for idx,(cx,cy,rx,ry) in enumerate(groves):
+        for j in range(32 if idx<11 else 24):
+            a=rng.uniform(0,math.tau);t=math.sqrt(rng.random())
+            add_plant(cx+rx*t*math.cos(a),cy+ry*t*math.sin(a),j%8==0)
+            if len(placed)>=220:break
+        if len(placed)>=220:break
+    assert len(placed)>=70
+    sun=next(o for o in sc.objects if o.type=='LIGHT' and o.data.type=='SUN')
+    sun.data.energy=2.8;sun.data.angle=math.radians(6);sun.data.color=(1,.94,.83)
+    sun.rotation_euler=(math.radians(29),math.radians(-35),math.radians(-26))
+    bg=sc.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.68,.78,.91,1);bg.inputs[1].default_value=.92
+    sc.view_settings.exposure=.44
+    def reframe(name,target,scale):
+        o=sc.objects[name];t=Vector(target);direction=o.rotation_euler.to_matrix()@Vector((0,0,1))
+        o.location=t+direction*850
+        o.rotation_euler=(t-o.location).to_track_quat('-Z','Y').to_euler()
+        o.data.ortho_scale=scale;o.data.clip_end=2400
+    views=[('whole sect game projection',(0,20,12),665),
+           ('central axis',(9,-35,12),310),('west production',(-113,30,9),265),
+           ('east production',(125,18,9),265)]
+    for name,target,scale in views:reframe(name,target,scale)
+    bpy.context.view_layer.update()
+    after=locks()
+    assert set(after)==set(before) and all(after[k]['sha']==before[k]['sha'] and after[k]['collection']==before[k]['collection'] for k in before)
+    assert sha(src)==pin
+    rec={'revision':'TSM_G1_R2_TOTAL_CREATIVE_SOURCE_CANDIDATE',
+         'status':'SOURCE_CANDIDATE_NOT_NATIVE_OR_OWNER_ACCEPTED',
+         'source_sha256':pin,'parent_run':51745875882,'parent_artifact':17833048404,
+         'locked_sites_original':before,'locked_sites_candidate':after,
+         'candidate_placement_not_authority':True,'gameplay_mapping':'UNVERIFIED_DO_NOT_PROMOTE',
+         'site_bounds':boxes,'roads':roads,'source_tree_rock_collections':sorted(set(protos)|set(rocks)),
+         'plant_instances':len(placed),'terrain_vertices':len(v),'terrain_faces':len(f),
+         'water':'sculpted lake/outflow; static render only','bridge':'existing rain_bridge principle; FL02 stone',
+         'renders':{}}
+    def write():(out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
+    write()
+    for i,(camera,_,_) in enumerate(views,1):
+        sc.camera=sc.objects[camera]
+        file=out/('%02d_G1_R2_%s.png'%(i,camera.upper().replace(' ','_')))
+        res=render_batch.run(engine='CYCLES',preset='preview',res=[1280,720],percent=100,samples=24,out=str(file),format='PNG',frames=str(sc.frame_current),device='CPU')
+        assert res.get('ok',True),res
+        with Image.open(file) as im:assert im.size==(1280,720)
+        rec['renders'][file.name]={'sha256':sha(file),'camera':camera}
+        write()
+    sc.camera=sc.objects['central axis']
+    bpy.ops.file.pack_all()
+    target=out/'TSM_G1_R2_TOTAL_CREATIVE_CANDIDATE.blend'
+    bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
+    rec['master_sha256']=sha(target);write()
+    print('G1_R2_REAL_RENDER',len(rec['renders']),len(after),len(placed),flush=True)
+
+if src.name=='TSM_G1_CORE_CANDIDATE.blend':
+    g1_total_reconstruction()
+    sys.exit(0)
+
 # G1 derivative: exact TSM05 master, common-world art only.
 def g1_core():
     old=json.loads((src.parent/'craft_receipt.json').read_text())
