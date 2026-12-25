@@ -226,7 +226,10 @@ func _configure_review(host: Control) -> void:
     box.add_child(audio)
     var quality := Button.new()
     quality.text="Hiệu ứng: "+QUALITY.mode_label()
-    quality.pressed.connect(func(): QUALITY.cycle_mode(); quality.text="Hiệu ứng: "+QUALITY.mode_label())
+    quality.pressed.connect(func():
+        QUALITY.cycle_mode()
+        quality.text="Hiệu ứng: "+QUALITY.mode_label()
+    )
     box.add_child(quality)
     _weather_panel.hide()
 
