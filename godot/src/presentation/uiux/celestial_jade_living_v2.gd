@@ -205,37 +205,16 @@ static func clear_native_frame(control: Control) -> void:
 
 # Lettering is artwork only for the two exact static Vietnamese headings.
 # Keep the native label and its text; no dynamic item or value baked into art.
-static func native_title_art(label: Label, enabled: bool) -> void:
+static func clear_legacy_title_art(label: Label) -> void:
+    # CJ09: all headings are native Unicode labels. Static CJ08 artwork is
+    # retained as review evidence only, never selected by title string.
     var art := label.get_node_or_null("CJ08FixedTitle") as TextureRect
-    var key := ""
-    if enabled:
-        match label.text.strip_edges():
-            "Luyện Đan": key = "cj08_title_luyen_dan"
-            "Luyện Đan Điện": key = "cj08_title_luyen_dan_dien"
-    var tex := native_texture(key) if not key.is_empty() else null
-    if tex == null:
-        if art != null:
-            art.hide()
-        if label.has_meta("cj08_title_modulate"):
-            var saved: Color = label.get_meta("cj08_title_modulate")
-            label.self_modulate = saved
-            label.remove_meta("cj08_title_modulate")
-        return
-    if art == null:
-        art = TextureRect.new()
-        art.name = "CJ08FixedTitle"
-        art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-        art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-        label.add_child(art)
-    if not label.has_meta("cj08_title_modulate"):
-        label.set_meta("cj08_title_modulate",label.self_modulate)
-    label.self_modulate.a = 0.0
-    art.texture = tex
-    var height := minf(52.0,maxf(32.0,label.size.y))
-    art.size = Vector2(minf(320.0,height*float(tex.get_width())/float(tex.get_height())),height)
-    art.position = Vector2(0,maxf(0.0,(label.size.y-height)*0.5))
-    art.show()
+    if art != null:
+        art.hide()
+    if label.has_meta("cj08_title_modulate"):
+        var saved: Color = label.get_meta("cj08_title_modulate")
+        label.self_modulate = saved
+        label.remove_meta("cj08_title_modulate")
 
 # Use the existing exact output Q, not a newly assigned rarity.
 static func native_quality_frame(icon: TextureRect, quality: int) -> void:

@@ -888,7 +888,7 @@ func _facility_fullscreen_reflow() -> void:
     CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
     CJ02_LIVING.clear_native_frame(building_operation_panel)
     if building_operation_title != null:
-        CJ02_LIVING.native_title_art(building_operation_title,false)
+        CJ02_LIVING.clear_legacy_title_art(building_operation_title)
     var cj02_ornament := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
     if cj02_ornament != null:
         cj02_ornament.hide()
@@ -1138,11 +1138,10 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         floral.show()
         building_operation_title.position.x = 92.0
         building_operation_title.size.x = 930.0
-        CJ02_LIVING.native_title_art(building_operation_title,true)
     else:
         CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
         CJ02_LIVING.clear_native_frame(building_operation_panel)
-        CJ02_LIVING.native_title_art(building_operation_title,false)
+        CJ02_LIVING.clear_legacy_title_art(building_operation_title)
         var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
         if floral != null:
             floral.hide()
