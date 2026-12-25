@@ -19,6 +19,7 @@ assert len(r['sites'])==13 and bpy.app.version[:3]==(5,3,0)
 for n,h in r['images'].items():assert sha(prior/n)==h
 bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
 sc=bpy.context.scene
+bpy.context.view_layer.update()
 def locked():
     return {o.name:{'sha':o['input_sha256'],'matrix':[list(row) for row in o.matrix_world],
                    'collection':o.instance_collection.name}
@@ -199,6 +200,12 @@ for cx,cy in [(42,-49),(58,-44),(-55,30),(56,32),(-54,-121),(55,-123)]:
     for k in range(10):
         x=cx+9*math.cos(k*2.39996);y=cy+9*math.sin(k*2.39996)
         if clear(x,y,4.8) and all(math.hypot(x-a,y-b)>4.5 for a,b,_ in points):points.append((x,y,z(x,y)))
+if len(points)<8:
+    for y in range(-140,149,7):
+        for x in range(-145,146,7):
+            if len(points)>=16:break
+            if clear(x,y,5.0) and min(rectdist(x,y,b) for b in roads)<20 and all(math.hypot(x-a,y-b)>5 for a,b,_ in points):points.append((x,y,z(x,y)))
+        if len(points)>=16:break
 assert points,'no free curated garden positions'
 pc=mesh('TSM05 curated garden points',points,[],land)
 spec={'name':'TSM05_Curated_Source_Planting','inputs':[['Geometry','GEOMETRY']],'outputs':[['Geometry','GEOMETRY']],
