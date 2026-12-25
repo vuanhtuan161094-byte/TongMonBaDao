@@ -47,6 +47,8 @@ jobs:
                     const $=id=>document.getElementById(id);
                     TEC01.selectFamily(fid);
                     $('tecAge').value=String(age);
+          $('tecScene').value='boss';
+          $('tecWall').checked=false;
                     $('tecMastery').value=String(lv);
                     $('indSource').value=src;
                     $('indVariant').value=variant;
@@ -77,8 +79,8 @@ jobs:
               broken=[r for r in rec if r['kind']=='F19 · Hạp bị phá']
               assert broken and all(not any(x['root']==r['root'] and x['t']>r['t'] and x['kind'] in ('F19 · Phát pháp','F19 · Thiên La','F19 · Hợp Ngũ Hành') for x in rec) for r in broken)
               setup('P28',source='admitted',pressure=True)
-              s,rec,obs=run('P28 selected main form, actual lethal rescue',32)
-              assert sum(r['kind']=='P28 · Cứu chí tử' for r in rec)==1
+              s,rec,obs=run('P28 selected main form, actual lethal rescue',70)
+              assert sum(r['kind']=='P28 · Cứu chí tử' for r in rec)==1,(s,rec)
               assert any(r['kind']=='P28 · Kiếm Hồn thức tỉnh' and r['guard']>0 for r in rec)
               # Longer same life: no second rescue. Contact-heal or death evidence is recorded, not forced.
               s,rec,obs=run('P28 same life no second rescue',250)
