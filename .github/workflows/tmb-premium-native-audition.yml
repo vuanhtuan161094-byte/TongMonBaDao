@@ -2388,26 +2388,45 @@ jobs:
           if test -s "$O/motion_manifest_raw.json"; then
             /usr/bin/python3 "tools/game-production/character-studio/blackmyth_dasheng_premium_codec_r5.py" "$O"
           fi
-      - name: Seal delta and editable master separately
+      - name: Seal delta first (independent of master)
         if: always()
         run: |
           set -euo pipefail
           O="$RUNNER_TEMP/dasheng-r6"
-          mkdir -p "$O" "$RUNNER_TEMP/r6-master"
+          M="$RUNNER_TEMP/r6-master"
+          mkdir -p "$O" "$M"
           if test -s "$O/Dasheng_R6_delta_staff_candidate.blend"; then
-            mv "$O/Dasheng_R6_delta_staff_candidate.blend" "$RUNNER_TEMP/r6-master/"
-            cp -r "$O/weapon_cache" "$RUNNER_TEMP/r6-master/"
-            cp "$O/motion_receipt.json" "$RUNNER_TEMP/r6-master/"
-            python3 "tools/game-production/character-studio/blackmyth_native_recovery_r2.py" seal "$RUNNER_TEMP/r6-master" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/r6-master.cms"
+            mv "$O/Dasheng_R6_delta_staff_candidate.blend" "$M/"
           fi
+          if test -s "$O/motion_receipt.json"; then
+            cp "$O/motion_receipt.json" "$O/receipt.json"
+          fi
+          test -s "$O/receipt.json" || printf '%s\n' '{"status":"R6_INPUT_OR_BAKE_FAILED"}' > "$O/receipt.json"
           python3 "tools/game-production/character-studio/blackmyth_native_recovery_r2.py" seal "$O" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/dasheng-r6.cms"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dasheng-r6-delta-sealed-${{ github.sha }}
+          name: dasheng-r6-delta-sealed-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/dasheng-r6.cms
           retention-days: 5
           if-no-files-found: error
+      - name: Seal editable master after delta upload
+        if: always()
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-r6"
+          M="$RUNNER_TEMP/r6-master"
+          if test -s "$M/Dasheng_R6_delta_staff_candidate.blend"; then
+            cp "$O/receipt.json" "$M/receipt.json"
+            if test -s "$O/motion_receipt.json"; then
+              cp "$O/motion_receipt.json" "$M/motion_receipt.json"
+            fi
+            if test -d "$O/weapon_cache"; then
+              cp -r "$O/weapon_cache" "$M/"
+            fi
+            test -s "$M/receipt.json"
+            python3 "tools/game-production/character-studio/blackmyth_native_recovery_r2.py" seal "$M" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/r6-master.cms"
+          fi
       - name: Split sealed master into verified bounded parts
         if: always()
         id: splitmaster
