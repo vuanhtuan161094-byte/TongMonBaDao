@@ -13,7 +13,7 @@ const ranges={flow_speed:['UV / giây',-3,3,.05],body_opacity:['Độ đậm',0,
 let cfg=nativeDefaults(), doc, idx=0, clock=0, running=false, bridge, events=[], sockets=[], data, pilot, sha
 let originalAtlas
 const images=new Map()
-const tabs=['Timeline','Godot Web','Đối chiếu']
+const tabs=['Timeline','Godot Web','Đối chiếu','Kiếm Tu']
 const note=msg=>$('log').textContent=msg
 const guard=fn=>async e=>{try{await fn(e)}catch(err){note('⚠ '+err.message)}}
 const options=items=>items.map(t=>`<option>${t}</option>`).join('')
@@ -78,12 +78,28 @@ ${Object.keys(ranges).map(k=>`<label>${ranges[k][0]}   <output id="o${k}"></outp
 <div class="masks">${['shape','flow','erosion','halo','spark'].map(n=>`<img src="${n}.png" title="${n}" alt="${n}">`).join('')}</div></div>
 <div class="bar"><button id="default">Khôi phục</button><button id="saveSettings">Xuất thông số</button></div>
 <small id="boundary"></small></section></div>
-<div id="qa" hidden></div>`
+<div id="qa" hidden></div>
+<section id="swordReview" hidden>
+<label>Bản duyệt Kiếm Tu · Chọn KiemTu.html đã xuất bằng sword_production/tec01/export.py
+<input type="file" id="swordFile" accept=".html"></label>
+<iframe title="Kiếm Tu · TEC01" id="swordFrame" sandbox="allow-scripts allow-downloads" allowfullscreen style="aspect-ratio: 4/3"></iframe>
+</section>`
 new ResizeObserver(()=>{$('web').style.transform='scale('+($('viewport').clientWidth/1280)+')'}).observe($('viewport'))
 $('fullscreen').onclick=guard(()=>$('web').requestFullscreen())
+$('swordFile').onchange=guard(async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  const html=await file.text()
+  if(!html.includes('id="inkEnable"'))throw Error('Cần bản xuất Kiếm Tu của VFX Studio V2')
+  $('swordFrame').srcdoc=html
+})
 function tab(n){
   document.querySelectorAll('[data-tab]').forEach((b,i)=>b.classList.toggle('on',i===n))
-  ;['timeline','native','qa'].forEach((id,i)=>$(id).hidden=i!==n)
+  ;['timeline','native','qa','swordReview'].forEach((id,i)=>$(id).hidden=i!==n)
+  if(n!==3 && $('swordFrame').hasAttribute('srcdoc')){
+    $('swordFrame').removeAttribute('srcdoc')
+    $('swordFile').value=''
+  }
   if(n!==0){running=false;draw()}
   if(n!==1 && bridge)send({play:false})
   if(n!==2 && $('old'))$('old').pause()
