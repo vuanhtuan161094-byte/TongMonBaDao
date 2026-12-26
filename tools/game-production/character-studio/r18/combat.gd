@@ -94,10 +94,12 @@ func start():
     lab.text="Kiếm Tu   /   PvE     ·     %s"%("30 × 40" if crowd else ("1 × 1" if solo else "6 × 8"))
     await RenderingServer.frame_post_draw
     var elapsed:=0.
+    # Preserve legacy 30 Hz replay unless a private capture explicitly selects 60 Hz.
+    var hz:=60.0 if OS.get_environment("TMB_R18_FPS")=="60" else 30.0
     var stop:=4. if trial else (16. if bench else (10. if crowd else 18.))
     prev=Time.get_ticks_usec()
-    while (elapsed<stop if bench else frames<roundi(stop*30.)):
-        var dt:=1./30. if not bench else 0.000001*(Time.get_ticks_usec()-prev)
+    while (elapsed<stop if bench else frames<roundi(stop*hz)):
+        var dt:=1./hz if not bench else 0.000001*(Time.get_ticks_usec()-prev)
         if bench:
             if elapsed>=2.: intervals.append(dt*1000.)
             prev=Time.get_ticks_usec()
@@ -129,6 +131,17 @@ func start():
     if bench and intervals.size()>0:
         intervals.sort()
         print("FPS ",1000.*intervals.size()/intervals.reduce(func(a,b):return a+b)," P50 ",intervals[intervals.size()/2]," P95 ",intervals[int(intervals.size()*.95)]," MAX ",intervals.back()," N ",intervals.size()," ALIVE IN VIEW ",visible_min,"-",visible_max)
+        if not out.is_empty():
+            var metrics:=FileAccess.open(out.path_join("benchmark.json"),FileAccess.WRITE)
+            if metrics==null:
+                fail("Cannot write benchmark")
+                return
+            var report:={"zoom":z,"actors":sim.actors.size(),"visible_min":visible_min,"visible_max":visible_max,
+                "samples":intervals.size(),"warmup_seconds":2,"misses":world.r18_player.misses,
+                "mean_fps":1000.*intervals.size()/intervals.reduce(func(a,b):return a+b),
+                "p95_ms":intervals[int(intervals.size()*.95)],"renderer":RenderingServer.get_video_adapter_name()}
+            metrics.store_string(JSON.stringify(report))
+            metrics.close()
     finish()
 func save():
     if root.get_texture().get_image().save_jpg(out.path_join("%05d.jpg"%frames),.98)!=OK: fail("write")
