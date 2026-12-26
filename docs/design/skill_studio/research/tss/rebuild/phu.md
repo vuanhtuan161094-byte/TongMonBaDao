@@ -40,3 +40,536 @@
 |[P26 Tĩnh Chú](../review/phu.md#p26)|K35 · Phản chế xen giữa và tiếp tục|F15 ngắt thật cho E kế lên nguồn bỏ 50% DEF.|
 |[P28 Hồi Văn](../review/phu.md#p28)|K41 · Hồi chuyển trạng thái cục bộ|Tẩy lá cuối rút 1s hồi giấy nếu đang hết.|
 |[P30 Phù Tâm](../review/phu.md#p30)|K22 · Ally link and role support|Dùng ba loại lá trong 6s mở một lần in bóng chắc chắn thay lần bốc P02, tiêu bộ.|
+
+
+## PT01 — PHÙ TU TOTAL CREATIVE PRODUCTION · 26/12/2026 ICT
+
+Owner Q8-LOCK checkpointc3f23ad87dd1f0c9524c8b25db8d8ce88bc74cc5, Handbook49ca5472275d727c16bcc1010d890b3d9f5f4216, start live97ac00e55b6f0313a2d03c425650a270198369ce. Eight exact master pins and Q8 documents verified. TSS10/review/refine/mastery and legacy four shards/README read, TAL02 da5c8256a3b4777c08bde58a5344dc21f821ef1f and TAL03 82c13bd407d3ee0ee426a193cc9ecd4c27427397 recovered: historical source gate OFF/HOLD, prior A/B labels and old three-target cap not revived. 183 IDs/35 legacy families REFERENCE_ONLY, no migration, no forced paper/ink/thermal pool. 
+**Research and synthesis:** [Daoist Culture Centre, Talismans](https://en.daoinfo.org/wiki/Talismans) authority represented by writ/register; [Thông Thiên Lục reference](https://bkso.baidu.com/item/%E9%80%9A%E5%A4%A9%E7%AE%93/62445950?fromModule=lemma_inlink) air-writing and varied composition; [RMJI episode11/ch164 recap](https://rmji.wiki/zh/recaps/11/) limited stored treasure talisman; [Perfect World ch1996](https://lite.wuxiaworld.com/novel/perfect-world/pw-chapter-1996) bone text interweaving as actual power, [ch245](https://www.pawread.com/novel/perfect-world/88753.html) symbol rearrangement. Secondary/translated sources limited, no full canonical audit, fictional original transfer not religious practice or copied technique. Distinguish Phù (authored carrier/command) from Chú (direct law), Trận (spatial relation/topology), Triệu Hoán (entity agency) and eight martial masters. No summon AI or formation network invented.
+**Batches:** B1 9db93a7a9a4e38990701aa642180c657b384d7b3 actual carrier lifecycle29; B2 99b48315d0056eeacd6283fe71aed3a10041c04e dispel/predicate rights/typed cleanse and fixtures; B3 f7f8f68d91a722e26e6b0134bc0605c01f60b235 source/holder/mastery and174 direct audit; B4 4d025ca4c347e3f000fc17786720a56a3bd82a6e final delegated page, host revalidation, rare actual recipient, UI and truthful cards. [ONE HTML](../../Phu_Tu_Total_Creative_Design_PT01.html) blobf8bfa6d69f0fecd34a4f387aa380434f6c586e3b.
+**Final direct audit:** 174 cases (29×3 realms×L1/L100), discrepancies 0, no cast/proc []. Root conservation, actual damage, settled packets, owner rights and live carrier/flight allocation; scope activation not all qualitative branches or full learning/mastery. B4 direct: F29 same root F08 380.8 rewritten host→ground, T same host timed, foreign owner denied; F08 target leaves release range, no write; F10 652.8 including delegated217.6, dead delegate discards217.6; F21 first shield50, rear261.12, discard124.08, no shield no rear authority; P30 seed1972 rare actual recipient warning204 vs no warning0. B2/B3 targeted P02 transfer176.8, P12 distinct entrant136, P28 restore353.6, P22 actual erase certificate, P26 guard admission (isolated fixture), P07 typed slow clear. 
+**Integrated B4 direct:** Boss60s partial/all-P all6 HP[100,52,76,28,100,64]; three30/30 six29s; all-P five seeds1/17/73/99/2026 all50/50 times65.65/71.4/64.15/64.35/64.95, survivors6/5/6/6/6; partial50/50 five75.7s; wall10/10 six9.7s; strong0/10 wipe25.45s. B1 five seed73 5 alive, partial2 alive; B4 partial improves but real losses retained. No final balance claim. No scaling HP/enemy to force PASS between batches. Browser evidence recorded separately.
+
+### E — Phi Phù Khai Văn
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · đánh thường · carrier/inscription origin. Phóng phù độc lập tới thân đầu hợp lệ, đọc lệnh khi chạm.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate110, range6, CD/ICD1.15; Fixed 12-speed release, first sampled legal body, N contact. T actual contact sets witness2.6s, S same host in reach/LOS may direct inscribe without flight; consume witness, new actual E contact can grant next. No witness via miss. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phóng phù độc lập tới thân đầu hợp lệ, đọc lệnh khi chạm. Tiên: Để lại chứng văn ngắn trên thân thực trúng. Thần: Chứng văn thật còn hạn trên đúng thân cho phép E kế trực khắc tại thân trong tầm/LOS; không cần bay, tiêu chứng; thân chắn khác không nhận E này. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Fixed 12-speed release, first sampled legal body, N contact. T actual contact sets witness2.6s, S same host in reach/LOS may direct inscribe without flight; consume witness, new actual E contact can grant next. No witness via miss.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Chứng văn thật còn hạn trên đúng thân cho phép E kế trực khắc tại thân trong tầm/LOS; không cần bay, tiêu chứng; thân chắn khác không nhận E này. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":[],"packetFixture":true,"pressure":true}: cast15, proc0, paid2244.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F01 — Hỏa Thiếp Địa Thư
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Đặt phù đất, đọc một lần khi thân vào bán kính.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate260, range6, CD/ICD6; Ground radius1.45; T/S attach first occupant, read after.35; S dead host returns to ground once if unused, no extension. 3×life expiry. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Đặt phù đất, đọc một lần khi thân vào bán kính. Tiên: Phù chưa đọc có thể theo thân đầu khi nó chạm mép, rồi đọc sau trễ. Thần: Thân chết trước đọc chuyển về điểm đã ghi; thân khác vào mới đọc, không bám đích vô hạn. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Ground radius1.45; T/S attach first occupant, read after.35; S dead host returns to ground once if unused, no extension. 3×life expiry.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thân chết trước đọc chuyển về điểm đã ghi; thân khác vào mới đọc, không bám đích vô hạn. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F01"],"packetFixture":true,"pressure":true}: cast2, proc0, paid707.200, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F03 — Quy Chỉ Độ Phù
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Viết phù hành lộ vào đồng môn có cảnh báo trong tầm, thử một bước thoát điểm khóa hợp lệ; không có đồng môn thì phù công cố định.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate160, range6, CD/ICD8; Actual in-range/LOS ally carrier, at delivery try legal .85 step out of locked tolerance for matching pending packet; action cost .35. T/S legal source within5 of recipient gets .25 delayed command; S delegate alive at read; N unused offensive force discarded for support. No ally uses fixed attack. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Viết phù hành lộ vào đồng môn có cảnh báo trong tầm, thử một bước thoát điểm khóa hợp lệ; không có đồng môn thì phù công cố định. Tiên: Sau khi nhận phù, nếu nguồn đòn còn hợp lệ, ghi phù công tại nguồn từ vị trí người nhận. Thần: Giữ người nhận làm chủ thể ủy đọc của phù công, không đổi chủ sở hữu; người nhận chết trước đọc thì mất. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual in-range/LOS ally carrier, at delivery try legal .85 step out of locked tolerance for matching pending packet; action cost .35. T/S legal source within5 of recipient gets .25 delayed command; S delegate alive at read; N unused offensive force discarded for support. No ally uses fixed attack.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Giữ người nhận làm chủ thể ủy đọc của phù công, không đổi chủ sở hữu; người nhận chết trước đọc thì mất. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F03"],"packetFixture":true,"pressure":true}: cast2, proc0, paid435.200, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F05 — Hộ Phù Kim Sắc
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Viết phù hộ thân cho đúng đồng môn và gói đòn đã cảnh báo.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate65, range6, CD/ICD8; Protect carrier on exact recipient/packet, grant65×power, duration2.8×life. N terminal after first block even if remainder; T after original packet settled may spend residual on next actual packet on same host. S transfer once to legal living ally within3 on host death; no spent force recovery. Root neutralized tracks block, not HP damage. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Viết phù hộ thân cho đúng đồng môn và gói đòn đã cảnh báo. Tiên: Sau gói đã khóa kết toán, còn quỹ thì chặn gói thực kế trên cùng vật mang trong hạn. Thần: Chuyển phần chưa dùng sang đồng môn khác gần khi vật mang chết, giữ cùng root và thời hạn. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Protect carrier on exact recipient/packet, grant65×power, duration2.8×life. N terminal after first block even if remainder; T after original packet settled may spend residual on next actual packet on same host. S transfer once to legal living ally within3 on host death; no spent force recovery. Root neutralized tracks block, not HP damage.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Chuyển phần chưa dùng sang đồng môn khác gần khi vật mang chết, giữ cùng root và thời hạn. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F05"],"packetFixture":true,"pressure":true}: cast2, proc0, paid0.000, block98.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F06 — Đảo Bút Cải Mệnh
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Đổi điều kiện một phù chưa dùng của mình thành đọc theo thời điểm, phát thêm phù công bằng quỹ F06.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate180, range6, CD/ICD7; Only active own nonP unedited ground/action/timed glyph in reach; N timed, T e-contact host, S relocates to committed point when legal; same ID/root/quota/deadline, no repeat. Separate timed attack180 raw. P28 may record old predicate. Release host gate. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Đổi điều kiện một phù chưa dùng của mình thành đọc theo thời điểm, phát thêm phù công bằng quỹ F06. Tiên: Đổi điều kiện thành lần E của chủ chạm thân hợp lệ. Thần: Chuyển vật mang tới thân ở điểm khóa, giữ quỹ và hạn; không hồi quyền đã tiêu. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Only active own nonP unedited ground/action/timed glyph in reach; N timed, T e-contact host, S relocates to committed point when legal; same ID/root/quota/deadline, no repeat. Separate timed attack180 raw. P28 may record old predicate. Release host gate.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Chuyển vật mang tới thân ở điểm khóa, giữ quỹ và hạn; không hồi quyền đã tiêu. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F06"],"packetFixture":true,"pressure":true}: cast2, proc0, paid489.600, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F07 — Dẫn Hỏa Tuyên Lệnh
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Đọc phù đất còn lực của chủ trong 2,5 đơn vị nếu có thân hợp lệ, rồi viết phù công riêng.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate270, range6, CD/ICD6; Read active own nonP ground within2.5 N, reach T/S; S attached foe eligible. Must have legal recipient, sets ready to current t intentionally; separate timed270 raw at committed point. No spent glyph. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Đọc phù đất còn lực của chủ trong 2,5 đơn vị nếu có thân hợp lệ, rồi viết phù công riêng. Tiên: Đọc từ xa trong tầm thực, cần có thân tại phù. Thần: Có thể đọc phù gắn trên thân địch; không đọc lại phù đã tiêu. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Read active own nonP ground within2.5 N, reach T/S; S attached foe eligible. Must have legal recipient, sets ready to current t intentionally; separate timed270 raw at committed point. No spent glyph.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Có thể đọc phù gắn trên thân địch; không đọc lại phù đã tiêu. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F07"],"packetFixture":true,"pressure":true}: cast3, proc0, paid1101.600, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F08 — Lôi Cực Vô Chỉ
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Khắc một lệnh sét trên thân; khi thân bắt đầu hành động, sét đọc tại vật mang.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate280, range7, CD/ICD7; Actual living host within release reach/LOS, action predicate, 1.8×life deadline; T/S deadline read if host live. S host death returns once to last ground point; immunity respected for damage. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Khắc một lệnh sét trên thân; khi thân bắt đầu hành động, sét đọc tại vật mang. Tiên: Nếu không có hành động trước hạn, phù tự đọc vào thân còn hợp lệ ở cuối hạn. Thần: Thần ghi vào dấu đất khi thân chết, chờ thân mới bước vào trước hạn; không tự đuổi. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual living host within release reach/LOS, action predicate, 1.8×life deadline; T/S deadline read if host live. S host death returns once to last ground point; immunity respected for damage.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần ghi vào dấu đất khi thân chết, chờ thân mới bước vào trước hạn; không tự đuổi. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F08"],"packetFixture":true,"pressure":true}: cast2, proc0, paid761.600, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F10 — Vạn Phù Phần Thiên
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Mở pháp quyển ba trang có ngân sách chia sẵn, mỗi trang đọc tại một thời điểm.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate480, range7, CD/ICD11; Three pages each n/3 at .35/.8/1.25 after wind, N fixed location, T legal distinct targets when available; S third page assigned living legal ally within4 with actual nearby target, reads from recipient position to nearest legal body within4.5, death/denial loses only that page. No additional root or shared ownership. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Mở pháp quyển ba trang có ngân sách chia sẵn, mỗi trang đọc tại một thời điểm. Tiên: Ba trang có thể gắn vào các thân hợp lệ khác nhau trong phạm vi đã chọn. Thần: Trang thứ ba có thể giao cho đồng môn đủ điều kiện, đọc vào thân gần người nhận tại thời điểm đọc; người nhận chết thì mất trang. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Three pages each n/3 at .35/.8/1.25 after wind, N fixed location, T legal distinct targets when available; S third page assigned living legal ally within4 with actual nearby target, reads from recipient position to nearest legal body within4.5, death/denial loses only that page. No additional root or shared ownership.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Trang thứ ba có thể giao cho đồng môn đủ điều kiện, đọc vào thân gần người nhận tại thời điểm đọc; người nhận chết thì mất trang. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F10"],"packetFixture":true,"pressure":true}: cast2, proc0, paid1305.600, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F11 — Song Cực Đối Văn
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Viết hai nửa chứng văn tại chủ và thân, chỉ hợp pháp khi cả hai còn hợp lệ khi đọc.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate300, range7, CD/ICD7; One paired carrier on valid enemy; original or T/S legal ally delegate, read only when delegate can see/reach actual host; N/T host still in caster reach, S may extend via holder. Delegate death denies; two halves not two grants. Single-carrier representation, not separate independently destroyable physical halves yet. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Viết hai nửa chứng văn tại chủ và thân, chỉ hợp pháp khi cả hai còn hợp lệ khi đọc. Tiên: Nửa chứng chủ giao đồng môn; người nhận xác thực đường tới thân, thân vẫn trong tầm chủ. Thần: Nửa chủ có thể đọc qua người nhận hợp lệ ngoài tầm trực tiếp của chủ; không nhân bản quyền. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|One paired carrier on valid enemy; original or T/S legal ally delegate, read only when delegate can see/reach actual host; N/T host still in caster reach, S may extend via holder. Delegate death denies; two halves not two grants. Single-carrier representation, not separate independently destroyable physical halves yet.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Nửa chủ có thể đọc qua người nhận hợp lệ ngoài tầm trực tiếp của chủ; không nhân bản quyền. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F11"],"packetFixture":true,"pressure":true}: cast2, proc0, paid816.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F13 — Dự Cấm Pháp Thiếp
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Khắc phù cấm trước lúc địch phát động, chặn một cảnh báo thật nếu không miễn; cuối hạn đọc lực vào thân sống.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate260, range6, CD/ICD8; Attach before warning, actual nonimmune nonBoss warning can be interrupted once; N deadline reads on living host, T/S immune warning reads damage without false interrupt. S distinct second reserved command not implemented; OPEN. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Khắc phù cấm trước lúc địch phát động, chặn một cảnh báo thật nếu không miễn; cuối hạn đọc lực vào thân sống. Tiên: Nếu địch miễn ngắt, chữ tự đọc thành đòn tại lần phát động. Thần: Giữ luật cấm hữu hạn; nhánh riêng giữ nửa lệnh chưa được sản xuất, còn OPEN. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Attach before warning, actual nonimmune nonBoss warning can be interrupted once; N deadline reads on living host, T/S immune warning reads damage without false interrupt. S distinct second reserved command not implemented; OPEN.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Giữ luật cấm hữu hạn; nhánh riêng giữ nửa lệnh chưa được sản xuất, còn OPEN. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F13"],"packetFixture":true,"pressure":true}: cast2, proc0, paid707.200, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F15 — Tỏa Ngôn Bế Lục
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Dán phù lên cảnh báo chưa phát lực của đúng nguồn; không có cửa ngắt thì ghi đòn trực tiếp.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate300, range7, CD/ICD7; If exact pending warning of valid nonimmune nonBoss, interrupt once before due, damage glyph; otherwise N timed, T/S waiting silence with deadline read. S actual interrupt prohibits one subsequent erase attempt of own glyph by that source for3s. No cancellation of settled packet. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Dán phù lên cảnh báo chưa phát lực của đúng nguồn; không có cửa ngắt thì ghi đòn trực tiếp. Tiên: Có thể chờ cảnh báo kế trên vật mang sống, cuối hạn đọc lực nếu chưa dùng. Thần: Ngắt thật khóa một lần xóa phù của đúng nguồn trong cửa sổ, không cấm toàn bộ hành động. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|If exact pending warning of valid nonimmune nonBoss, interrupt once before due, damage glyph; otherwise N timed, T/S waiting silence with deadline read. S actual interrupt prohibits one subsequent erase attempt of own glyph by that source for3s. No cancellation of settled packet.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Ngắt thật khóa một lần xóa phù của đúng nguồn trong cửa sổ, không cấm toàn bộ hành động. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F15"],"packetFixture":true,"pressure":true}: cast2, proc0, paid816.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F19 — Thổ Ấn Tàng Pháp
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Khắc phù vào mặt đất; thân vào đọc một phần, phần còn lại giữ dưới đất.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate300, range6, CD/ICD8; Fixed earth vault radius1.5, 50% first occupant band, 50% final near deadline or T/S actual re-entry. S one relocation to sampled actual body position if >.5 and LOS. First stage event and later actual contact distinct; no repeat first quanta. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Khắc phù vào mặt đất; thân vào đọc một phần, phần còn lại giữ dưới đất. Tiên: Phần chìm chỉ đọc khi thân rời khỏi rồi nhập lại hoặc đến hạn với thân trong vùng. Thần: Thần đổi vị trí phần chìm một lần theo dấu chân thực của thân, trong LOS, không đổi quỹ. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Fixed earth vault radius1.5, 50% first occupant band, 50% final near deadline or T/S actual re-entry. S one relocation to sampled actual body position if >.5 and LOS. First stage event and later actual contact distinct; no repeat first quanta.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần đổi vị trí phần chìm một lần theo dấu chân thực của thân, trong LOS, không đổi quỹ. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F19"],"packetFixture":true,"pressure":true}: cast2, proc0, paid816.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F20 — Cửu Thiên Vạn Lôi Phù
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Đọc lôi lệnh tại một thân có phù gốc hợp lệ hoặc một thân được chọn.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate440, range8, CD/ICD11; Select actual legal host carrying own live glyph; N first host or eligible selected target; T/S partition among distinct legal host IDs, fallback fixed position if none legal. S70% host share+30% sky-action at fixed point, reads actual warning source within2.4; no warning expires. No three-target cap. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Đọc lôi lệnh tại một thân có phù gốc hợp lệ hoặc một thân được chọn. Tiên: Phân quỹ cho các thân có phù gốc khác nhau còn sống trong tầm, nếu thiếu thì viết tại thân hợp lệ. Thần: 70% cho các thân; 30% khắc lôi lệnh trên không tại điểm khóa, chỉ đọc khi nguồn cảnh báo vào vùng. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Select actual legal host carrying own live glyph; N first host or eligible selected target; T/S partition among distinct legal host IDs, fallback fixed position if none legal. S70% host share+30% sky-action at fixed point, reads actual warning source within2.4; no warning expires. No three-target cap.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. 70% cho các thân; 30% khắc lôi lệnh trên không tại điểm khóa, chỉ đọc khi nguồn cảnh báo vào vùng. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F20"],"packetFixture":true,"pressure":true}: cast2, proc0, paid1196.800, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F21 — Bút Xuyên Phá Ấn
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Phù tới thân đầu, 40% phá chắn nếu có, phần thừa của ngăn này hủy; 60% ghi lên thân còn sống.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate320, range7, CD/ICD8; Sampled first body,40% initial, shield-only if shield present (unused allocation discarded), remaining60% delayed on same live body except T/S actual shield break→distinct rear within3×range-axis angular/LOS; S no rear same living original, T no rear discard. N no rear authority; no piercing HP surplus. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù tới thân đầu, 40% phá chắn nếu có, phần thừa của ngăn này hủy; 60% ghi lên thân còn sống. Tiên: Nếu chắn thực vỡ, ghi 60% trên thân sau khác đúng trục, thiếu thân sau thì mất. Thần: Nếu chắn vỡ mà không có thân sau, ghi vào thân trước còn sống; không nhân quỹ. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Sampled first body,40% initial, shield-only if shield present (unused allocation discarded), remaining60% delayed on same live body except T/S actual shield break→distinct rear within3×range-axis angular/LOS; S no rear same living original, T no rear discard. N no rear authority; no piercing HP surplus.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Nếu chắn vỡ mà không có thân sau, ghi vào thân trước còn sống; không nhân quỹ. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F21"],"packetFixture":true,"pressure":true}: cast2, proc0, paid870.400, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F27 — Sao Phù Hóa Bảo
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Khắc phù bảo tại điểm chọn, đọc lực riêng khi đủ thời gian.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate430, range7, CD/ICD10; Own separate grant430 raw; T can copy live own nonP noncopy ground/action/timed predicate, not parent's force; S may place independent treasure on live ally in range and read actual enemies nearby. Fallback fixed timed attack. Does not clone source IDs, no automatic new F learn. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Khắc phù bảo tại điểm chọn, đọc lực riêng khi đủ thời gian. Tiên: Sao chép hình thức lệnh của một phù gốc còn sống vào phù bảo, nhưng dùng quỹ F27 riêng; không sao nguồn P hay bản sao. Thần: Thần có thể giữ bản sao thành vật mang trên đồng môn, khi địch tiếp cận sẽ đọc từ vật mang thực. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Own separate grant430 raw; T can copy live own nonP noncopy ground/action/timed predicate, not parent's force; S may place independent treasure on live ally in range and read actual enemies nearby. Fallback fixed timed attack. Does not clone source IDs, no automatic new F learn.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần có thể giữ bản sao thành vật mang trên đồng môn, khi địch tiếp cận sẽ đọc từ vật mang thực. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F27"],"packetFixture":true,"pressure":true}: cast2, proc0, paid1169.600, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F29 — Thái Huyền Thiên Lục
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · chủ động · carrier/inscription origin. Khắc thiên lục cố định, chia 60% mở ấn và 40% cuối hạn nếu có thân.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate550, range8, CD/ICD14; Independent law glyph radius2.4 duration2.7×life,60% first legal occupancy/40% late read, actual finite grant. T one rewrite on eligible own live nonP nearby (mode timed, same host); S transfer host↔ground with changed predicate, same original root/left/until, once, no foreign/spent or duplicate grant. P28 may restore original rule; no full native world-law engine. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Khắc thiên lục cố định, chia 60% mở ấn và 40% cuối hạn nếu có thân. Tiên: Một lần sửa điều kiện của phù chưa đọc cùng chủ trong vùng thành đọc theo thời điểm, không đổi vật mang. Thần: Một lần chuyển phù còn nguyên từ thân sang đất hoặc đất sang thân, giữ root/quỹ/hạn, không sửa pháp địch. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Independent law glyph radius2.4 duration2.7×life,60% first legal occupancy/40% late read, actual finite grant. T one rewrite on eligible own live nonP nearby (mode timed, same host); S transfer host↔ground with changed predicate, same original root/left/until, once, no foreign/spent or duplicate grant. P28 may restore original rule; no full native world-law engine.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Một lần chuyển phù còn nguyên từ thân sang đất hoặc đất sang thân, giữ root/quỹ/hạn, không sửa pháp địch. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"f":["F29"],"packetFixture":true,"pressure":true}: cast2, proc0, paid1196.800, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P02 — Thu Tro Tàn Văn
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Phù gốc hết hạn chưa đọc: lấy nửa quỹ còn lại viết tro văn ở điểm cuối.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD6; Expiry of nonP with positive remainder: transfer50% via parent neutralized to child ash (not independent raw bonus), N timed/T/S ground, expiry2×life. Cannot trigger from P or erase. S distinct new action OPEN. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù gốc hết hạn chưa đọc: lấy nửa quỹ còn lại viết tro văn ở điểm cuối. Tiên: Tro văn chờ thân bước vào thay vì thời điểm cố định; hết hạn hủy. Thần: Kế thừa tro văn hữu hạn, tăng thời gian theo thành thạo; chưa có biến hóa Thần riêng. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Expiry of nonP with positive remainder: transfer50% via parent neutralized to child ash (not independent raw bonus), N timed/T/S ground, expiry2×life. Cannot trigger from P or erase. S distinct new action OPEN.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Kế thừa tro văn hữu hạn, tăng thời gian theo thành thạo; chưa có biến hóa Thần riêng. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P02"],"f":["F01"],"ashFixture":true}: cast0, proc1, paid176.800, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P04 — Khô Mực Bất Diệt
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Phù đất bị địch xóa thật, viết một phù khô mực tại điểm cũ bằng quyền P riêng.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate95, range0, CD/ICD7; Actual erase of own nonP ground glyph (enemy within1.2 and LOS) creates separate95 raw dry-ink; T/S one erase guard, S only actual eraser eligible. Does not restore parent force. No proc on merely attempted/denied erase. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù đất bị địch xóa thật, viết một phù khô mực tại điểm cũ bằng quyền P riêng. Tiên: Chữ khô mực không bị lần xóa đầu kế tiếp. Thần: Thần đọc khi chính kẻ xóa còn trong vùng, không theo đuổi. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual erase of own nonP ground glyph (enemy within1.2 and LOS) creates separate95 raw dry-ink; T/S one erase guard, S only actual eraser eligible. Does not restore parent force. No proc on merely attempted/denied erase.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần đọc khi chính kẻ xóa còn trong vùng, không theo đuổi. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P04"],"f":["F01"],"eraseFixture":true}: cast0, proc1, paid129.200, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P07 — Mặc Giáp Tịnh Văn
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Phù hộ chặn thật: khắc chữ giải một hiệu ứng chậm kế trên vật mang.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD6; Actual protect block grants typed clean-word on recipient,3×life; only actual slow applied on a later damaging packet consumes, no immunity to damage. S dead recipient transfers once to legal nearby ally if original producer live; natural transfer frequency OPEN. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù hộ chặn thật: khắc chữ giải một hiệu ứng chậm kế trên vật mang. Tiên: Chữ chờ đúng hiệu ứng đã được áp, không chặn sát thương. Thần: Thần nếu vật mang chết trước dùng, chuyển chữ cho đồng môn gần hợp lệ một lần. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual protect block grants typed clean-word on recipient,3×life; only actual slow applied on a later damaging packet consumes, no immunity to damage. S dead recipient transfers once to legal nearby ally if original producer live; natural transfer frequency OPEN.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần nếu vật mang chết trước dùng, chuyển chữ cho đồng môn gần hợp lệ một lần. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P07"],"f":["F05"],"packetFixture":true,"slowPackets":true,"cleanFixture":true}: cast0, proc1, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P09 — Tinh Bút Chứng Thân
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Phù chủ động gốc thực trả lên một thân: khắc chứng riêng chờ E chủ chạm thân ấy.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate90, range0, CD/ICD5; Actual paid single-body nonE/nonP read creates separate proof90 raw on same host,3×life; same-owner E actual contact within carrier radius and LOS reads, no ally E; direct E witness path also valid. N/T and S mostly refinement, more divine distinction OPEN. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù chủ động gốc thực trả lên một thân: khắc chứng riêng chờ E chủ chạm thân ấy. Tiên: E chạm mới đọc chứng, không theo lần đánh của đồng môn. Thần: Thần chứng theo thân đến hết hạn, có thể đọc tại thân qua E trực khắc, giữ quỹ P. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual paid single-body nonE/nonP read creates separate proof90 raw on same host,3×life; same-owner E actual contact within carrier radius and LOS reads, no ally E; direct E witness path also valid. N/T and S mostly refinement, more divine distinction OPEN.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần chứng theo thân đến hết hạn, có thể đọc tại thân qua E trực khắc, giữ quỹ P. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P09"],"f":["F01"]}: cast0, proc3, paid367.200, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P12 — Dư Điện Phá Khiên
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Phù thực phá hết chắn: viết một điện văn cố định trên vị trí chắn vỡ.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate100, range0, CD/ICD6; Actual positive shield→zero transition on paid contact produces100 raw fixed residue, excludes original host,2×life; distinct new entrant reads. No entrant expires. No fake break on zero shield. T/S mainly same law; OPEN distinct progression. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù thực phá hết chắn: viết một điện văn cố định trên vị trí chắn vỡ. Tiên: Thân khác bước vào mới đọc, loại thân gốc. Thần: Thần nếu không có thân khác trước hạn thì chữ hủy, không đuổi. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual positive shield→zero transition on paid contact produces100 raw fixed residue, excludes original host,2×life; distinct new entrant reads. No entrant expires. No fake break on zero shield. T/S mainly same law; OPEN distinct progression.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần nếu không có thân khác trước hạn thì chữ hủy, không đuổi. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P12"],"f":["F21"],"shield":50,"lineFixture":true,"shieldEntryFixture":true}: cast0, proc1, paid136.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P14 — Liền Nét Tiếp Thư
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Khi phù gốc chạm thân gần phù gốc khác cùng chủ, đổi điều kiện thành E chạm đúng thân trong bán kính của phù.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD6; Actual paid nonP hit near another live same-owner nonP unedited ground/action/timed glyph, range1.6×axis, same or no host. Rewrite to e-contact (N/T original holder, S host transfer) with actual readHost; no grant/extension. P28 may restore. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Khi phù gốc chạm thân gần phù gốc khác cùng chủ, đổi điều kiện thành E chạm đúng thân trong bán kính của phù. Tiên: Giữ vật mang và quỹ/hạn, không sinh lực; bán kính xét tăng theo thành thạo. Thần: Có thể chuyển vật mang phù đã sửa lên thân được chạm. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual paid nonP hit near another live same-owner nonP unedited ground/action/timed glyph, range1.6×axis, same or no host. Rewrite to e-contact (N/T original holder, S host transfer) with actual readHost; no grant/extension. P28 may restore.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Có thể chuyển vật mang phù đã sửa lên thân được chạm. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P14"],"f":["F08"]}: cast0, proc2, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P16 — Quy Sách Tái Ký
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Vật mang địch chết khi phù chưa đọc: chuyển cùng phù tới thân gần hợp lệ.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD7; NonP enemy host dead before read, one actual transfer to legal near3×reach axis different living host; T/S if absent return to ground at death point. Same root/quota/deadline, no revival or automatic read. Deny if already transferred. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Vật mang địch chết khi phù chưa đọc: chuyển cùng phù tới thân gần hợp lệ. Tiên: Nếu thiếu thân mới, chuyển thành phù đất tại điểm chết. Thần: Thần giữ điều kiện đã viết, cho phép một lần chuyển; không tăng hạn/quỹ. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|NonP enemy host dead before read, one actual transfer to legal near3×reach axis different living host; T/S if absent return to ground at death point. Same root/quota/deadline, no revival or automatic read. Deny if already transferred.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần giữ điều kiện đã viết, cho phép một lần chuyển; không tăng hạn/quỹ. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P16"],"f":["F08"],"deathFixture":true}: cast0, proc1, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P18 — Liên Văn Hợp Sắc
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Hai lệnh khác họ và khác loại cùng chủ thực đọc vào cùng thân trong 4s: ghi chứng thứ ba chờ hành động.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate125, range0, CD/ICD6; Actual nonP paid distinct family+kind roots on same host within4s; separate125 raw action glyph, N action-only/T/S deadline read if host live,1.8×life. E-only alternate modes cannot count. More qualitative S OPEN. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Hai lệnh khác họ và khác loại cùng chủ thực đọc vào cùng thân trong 4s: ghi chứng thứ ba chờ hành động. Tiên: Nếu thân không hành động trước hạn, đọc vào thân còn sống ở cuối hạn. Thần: Kế thừa quyền đọc ở cuối hạn và thời gian theo thành thạo; nhánh Thần riêng còn OPEN. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual nonP paid distinct family+kind roots on same host within4s; separate125 raw action glyph, N action-only/T/S deadline read if host live,1.8×life. E-only alternate modes cannot count. More qualitative S OPEN.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Kế thừa quyền đọc ở cuối hạn và thời gian theo thành thạo; nhánh Thần riêng còn OPEN. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P18"],"f":["F01"]}: cast0, proc3, paid340.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P22 — Hoàn Chỉ Chứng Lục
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Sau khi phù gốc đọc hết, giữ chứng xác nhận một lần chống xóa phù mới.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD6; Terminal read of nonP grants one certificate for3×life; actual erase attempt within7 and same owner consumes, no charge refund or duplicate. Later grants can replace expired or unspent token, not stack. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Sau khi phù gốc đọc hết, giữ chứng xác nhận một lần chống xóa phù mới. Tiên: Chứng chỉ dùng khi thực có địch xóa phù của chủ. Thần: Dùng một lần khi chủ còn sống và phù bị xóa nằm trong 7 đơn vị; không giữ vô hạn. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Terminal read of nonP grants one certificate for3×life; actual erase attempt within7 and same owner consumes, no charge refund or duplicate. Later grants can replace expired or unspent token, not stack.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Dùng một lần khi chủ còn sống và phù bị xóa nằm trong 7 đơn vị; không giữ vô hạn. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P22"],"f":["F01"],"certFixture":true}: cast0, proc3, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P24 — Bắc Cầu Truyền Lục
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Phù hành lộ thực đến đồng môn: cấp một quyền phát E từ vị trí người nhận.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD6; Actual courier delivery grants bridge to producer for2.5×life; next E if live ally holder, reachable/LOS target from holder with range axis uses holder actual origin, consumes once. No F cast for recipient. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù hành lộ thực đến đồng môn: cấp một quyền phát E từ vị trí người nhận. Tiên: Quyền chỉ dùng khi người nhận sống và có đường tới đích. Thần: Thần nếu đồng môn di chuyển, dùng vị trí thực lúc nhả; không cấp quyền cho đồng môn tự cast F. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual courier delivery grants bridge to producer for2.5×life; next E if live ally holder, reachable/LOS target from holder with range axis uses holder actual origin, consumes once. No F cast for recipient.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần nếu đồng môn di chuyển, dùng vị trí thực lúc nhả; không cấp quyền cho đồng môn tự cast F. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P24"],"f":["F03"],"team":true,"allyFixture":true}: cast0, proc12, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P26 — Tĩnh Văn Cấm Tẩy
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Phù ngắt cảnh báo thật: viết chữ chống xóa một lần trên phù kế gắn đúng nguồn.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD6; Actual valid interrupt grants3×life anti-erase token for next nonP glyph attached to exact source; actual glyph consumes token, one actual erase denied. No free block of damage. Test fixture removes separate F15 erase-ban to isolate guard; no claim natural frequency. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Phù ngắt cảnh báo thật: viết chữ chống xóa một lần trên phù kế gắn đúng nguồn. Tiên: Không bảo hộ các phù khác hoặc gói sát thương. Thần: Thần chữ chỉ hết khi tiêu hoặc hết hạn; không nhân quyền khi nguồn niệm lại. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual valid interrupt grants3×life anti-erase token for next nonP glyph attached to exact source; actual glyph consumes token, one actual erase denied. No free block of damage. Test fixture removes separate F15 erase-ban to isolate guard; no claim natural frequency.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Thần chữ chỉ hết khi tiêu hoặc hết hạn; không nhân quyền khi nguồn niệm lại. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P26"],"f":["F15"],"packetFixture":true,"nonBoss":true,"sealEraseFixture":true}: cast0, proc1, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P28 — Hồi Văn Phục Bản
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Sửa chữ thật tạo bản ghi điều kiện cũ, không tăng lực.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate0, range0, CD/ICD6; Actual successful rewrite stores original mode/host/position/fallback, delayed .7×life check; if still unspent e-contact or empty timed/ground, restore old legal predicate, S holder/position; same root/left/until, cannot extend. Restoration can be denied by dead old host/wall. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|No compulsory RNG; native crit/resist/rare OPEN.|
+|06 Thành thạo|Nhân: Sửa chữ thật tạo bản ghi điều kiện cũ, không tăng lực. Tiên: Nếu cửa đọc mới chưa dùng sau thời gian chờ, điều kiện cũ được phục hồi trong hạn gốc. Thần: Phục hồi cả vật mang cũ nếu còn hợp lệ, không hồi lực đã đọc. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Actual successful rewrite stores original mode/host/position/fallback, delayed .7×life check; if still unspent e-contact or empty timed/ground, restore old legal predicate, S holder/position; same root/left/until, cannot extend. Restoration can be denied by dead old host/wall.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Phục hồi cả vật mang cũ nếu còn hợp lệ, không hồi lực đã đọc. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P28"],"f":["F01","F06"],"rewriteFixture":true}: cast0, proc1, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P30 — Phù Tâm Thiên Sắc
+|Mục|PT01 candidate|
+|---|---|
+|01 Nhận diện|Phù Tu · nội tại học tự động · carrier/inscription origin. Hai lệnh khác họ/loại đã thực đọc trên cùng thân mở thiên sắc độc lập ở điểm ghi; đọc khi thân vào vùng.|
+|02 Học|E+4F, independent learned P. Actual learning/source/XP/cost OPEN, no auto grant, no mandatory paper pool.|
+|03 Thông số|Raw candidate150, range0, CD/ICD8; Same distinct-family+kind same-host actual read predicate as P18 (overlap noted). Separate150 raw decree. N ground, T sky-action on actual warning within2; S seeded rare .22 chooses low-HP legal ally carrier, only actual warning targeting that ally and source within6/LOS triggers. If no warning expires; no extra hit grant or auto follow enemy. Candidate odds. No final balance.|
+|04 Kích hoạt và kết thúc|Actual event/host/geometry and ownership per03; finite grant, terminal read/erase/expiry/death, invalid release/holder denies.|
+|05 Ngẫu nhiên|Seeded rare .22 candidate; different action, same grant, not accepted odds.|
+|06 Thành thạo|Nhân: Hai lệnh khác họ/loại đã thực đọc trên cùng thân mở thiên sắc độc lập ở điểm ghi; đọc khi thân vào vùng. Tiên: Thiên sắc chờ nguồn phát động trong vùng; thiếu cảnh báo trước hạn thì hủy. Thần: Nhánh hiếm khắc thiên sắc lên đồng môn ít HP hợp lệ: chỉ cảnh báo nhắm đúng người này mới đọc vào nguồn trong 6 đơn vị/LOS; không thêm quỹ. Model p=age+(L-1)/99, power1+.12p, reach1+.06p or life1+.12p axis where consumed; below L50 retains prior qualitative tier. Full individual mastery/persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, no forced elemental branch or common resource; no additional selected mastery specialization.|
+|08 Tương tác|Same distinct-family+kind same-host actual read predicate as P18 (overlap noted). Separate150 raw decree. N ground, T sky-action on actual warning within2; S seeded rare .22 chooses low-HP legal ally carrier, only actual warning targeting that ally and source within6/LOS triggers. If no warning expires; no extra hit grant or auto follow enemy. Candidate odds.|
+|09 AI/khắc chế|Actual release gate, warning priority, carrier lifecycle, sampled LOS, erase attempt, holder/source death. No guaranteed hit or equivalent DPS.|
+|10 Dấu hiệu|Storyboard only: visible written strokes and owner label→paper/virtual glyph/host or terrain→legal reading/denial→spent seal fades. Nhánh hiếm khắc thiên sắc lên đồng môn ít HP hợp lệ: chỉ cảnh báo nhắm đúng người này mới đọc vào nguồn trong 6 đơn vị/LOS; không thêm quỹ. No final art.|
+|11 Kiểm chứng|S100 direct16s labeled setup {"p":["P30"],"f":["F01"]}: cast0, proc2, paid0.000, block0.000. Activation only not every consumer/tier.|
+|12 Quyết định|Candidate, grouped SK07 pending. All native/learning/number/art gates OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, ownership/ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+### SK07 disposition
+29 modeled candidates, grouped owner decision OPEN. PT02 selective closure recommended, not automatic LOCK: F13 distinct divine second command, P02/P12/P18 progression, P18/P30 admission similarity, P09/P22/P26 repeated proof/anti-erase motifs, F11 two-half physical agency and F27 independent copying distinction, F29 additional truly remarkable but bounded law actions, F03/F05/P07/P24 actual natural support, P28 restoration conditions and ownership, high-pressure tactics/partial-P casualties. Some higher forms inherited refinements rather than distinct rights. Sampled movement/LOS/collision, natural dispel frequency, actual independent mastery/learning/source/XP/persistence, rare odds, final numeric, native and animation/VFX/art OPEN. No Chú production; no232 master edits, no Save/CF02/HOLD/native/new Studio/main merge.
