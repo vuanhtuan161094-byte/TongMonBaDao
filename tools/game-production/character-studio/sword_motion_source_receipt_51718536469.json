@@ -1,0 +1,171 @@
+{
+  "ci": 51718536469,
+  "reviewed_head": "8c646c6e88b4423efcd7480022de9359c642070b",
+  "status": "HOLD",
+  "scope": "Existing review images and independent motion sources. No character retarget, animation video, sprite export or release clearance.",
+  "sheet_sha256": "76c35feb8f09f06dae83e4338b45ac4a3978887ebffdf64e7c25a51185b0c3e8",
+  "godot": "4.8 stable headless: all four PNGs 1280x720 RGB, detect_alpha NONE, full canvas occupied. Not transparent sprites.",
+  "reviews": {
+    "Keqing": {
+      "artifact": 17822666433,
+      "sha256": "cc31cdb23b346d930e64e18a313732ad6385a740fca55416f7882d76b17181f5",
+      "files": [
+        "armed_angle.png",
+        "armed_front.png",
+        "receipt.json",
+        "blender.log"
+      ],
+      "reported_bones": 109,
+      "weighted_meshes": 4,
+      "imported_actions": [],
+      "grip": "Geometric preview, finger contact and orientation unapproved"
+    },
+    "Ayato": {
+      "artifact": 17821563829,
+      "sha256": "0bca6c9621ade6c38bfd52b5943dcb5cd7ac476da486961a83a7f8a1170cb5be",
+      "files": [
+        "armed_angle.png",
+        "armed_front.png",
+        "receipt.json",
+        "blender.log"
+      ],
+      "reported_bones": 132,
+      "weighted_meshes": 4,
+      "imported_actions": [],
+      "grip": "Geometric preview, finger contact and orientation unapproved"
+    }
+  },
+  "blender": "4.3.2. FBX SHA-256 matched motion_catalogue.csv. Native frames and half frames inclusive. Finite pose bone heads, displacement over 1e-5 Blender units from first sample. No visual acceptance.",
+  "sources": [
+    {
+      "source_id": "M-26e16e29d552",
+      "clip": "magic_sword_slash",
+      "archive": "motifect_fantasy_and_magic_v1_0_fbx.zip",
+      "member": "Animations/magic_sword_slash.fbx",
+      "sha256": "26e16e29d55222ff09d697b66e6b58a602b4adf6acfe84d582f2510d6e286ab9",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 239,
+      "seconds": 3.9667
+    },
+    {
+      "source_id": "M-70010dd149dd",
+      "clip": "run_jog",
+      "archive": "motifect_locomotion_complete_v1_0_fbx.zip",
+      "member": "Animations/run_jog.fbx",
+      "sha256": "70010dd149ddc8563f4416598bf6564e3443c58c6f87cd44da5e011ec9929b53",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 359,
+      "seconds": 5.9667
+    },
+    {
+      "source_id": "M-27dcbe0596e0",
+      "clip": "walk_forward",
+      "archive": "motifect_locomotion_complete_v1_0_fbx.zip",
+      "member": "Animations/walk_forward.fbx",
+      "sha256": "27dcbe0596e05db37dac09742e2433b521c37a3be57e9fb03e608dfde987b2b5",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 359,
+      "seconds": 5.9667
+    },
+    {
+      "source_id": "M-3ec5f2836975",
+      "clip": "sword_combo_slash_thrust",
+      "archive": "motifect_martial_arts_v1_0_fbx.zip",
+      "member": "Animations/sword_combo_slash_thrust.fbx",
+      "sha256": "3ec5f283697579324b20ef0198fac652867ba22547cae05ca3c81dfc4352301e",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 419,
+      "seconds": 6.9667
+    },
+    {
+      "source_id": "M-6a257038d97e",
+      "clip": "sword_draw_stance",
+      "archive": "motifect_martial_arts_v1_0_fbx.zip",
+      "member": "Animations/sword_draw_stance.fbx",
+      "sha256": "6a257038d97e422fc6d2f5d24aa62d1e6cce75ea8e010ec45991aae7e91ce58a",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 299,
+      "seconds": 4.9667
+    },
+    {
+      "source_id": "M-2eae2e187149",
+      "clip": "sword_overhead_strike",
+      "archive": "motifect_martial_arts_v1_0_fbx.zip",
+      "member": "Animations/sword_overhead_strike.fbx",
+      "sha256": "2eae2e187149471a6839b9a153a2fdf7a4ff7fd6f2fde6b1f515920bac039079",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 239,
+      "seconds": 3.9667
+    },
+    {
+      "source_id": "M-e63c315c58ec",
+      "clip": "sword_parry_and_riposte",
+      "archive": "motifect_martial_arts_v1_0_fbx.zip",
+      "member": "Animations/sword_parry_and_riposte.fbx",
+      "sha256": "e63c315c58ecadf180bae243db8bbdfcc3961f992569b04a3f30fc5f741e3520",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 299,
+      "seconds": 4.9667
+    },
+    {
+      "source_id": "M-7080338668fd",
+      "clip": "sword_slash_diagonal_down",
+      "archive": "motifect_martial_arts_v1_0_fbx.zip",
+      "member": "Animations/sword_slash_diagonal_down.fbx",
+      "sha256": "7080338668fd536a98894f989b09a546360e24bdcbdb497d14e8578eacb906c2",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 239,
+      "seconds": 3.9667
+    },
+    {
+      "source_id": "M-561ffaeec41a",
+      "clip": "sword_slash_horizontal",
+      "archive": "motifect_martial_arts_v1_0_fbx.zip",
+      "member": "Animations/sword_slash_horizontal.fbx",
+      "sha256": "561ffaeec41ae03cae8ba27ce9d599407052edeac5217ec000ac1a26f9b1b076",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 239,
+      "seconds": 3.9667
+    },
+    {
+      "source_id": "M-c28d131031ea",
+      "clip": "sword_thrust_forward",
+      "archive": "motifect_martial_arts_v1_0_fbx.zip",
+      "member": "Animations/sword_thrust_forward.fbx",
+      "sha256": "c28d131031ea658b8a9fcf46ef407626429befb34210426398c528f49c859630",
+      "bones": 76,
+      "moving_bone_heads": 73,
+      "source_fps": 30,
+      "sample_hz": 60,
+      "samples": 239,
+      "seconds": 3.9667
+    }
+  ]
+}
