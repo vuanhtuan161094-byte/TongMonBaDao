@@ -1,16 +1,16 @@
-name: CHT01 Palm school focused browser
+name: DT16 Blade school excellence browser
 on:
   push:
     branches: [integration/pve-p0-playable-ui-20261103]
     paths:
       - '.github/workflows/tec01-dao-dt14-pilots.yml'
-      - 'docs/design/skill_studio/research/Chuong_Tu_Total_Creative_Design_CHT01.html'
+      - 'docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[chuong-cht01-browser]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dao-dt16-browser]')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            docs/design/skill_studio/research/Chuong_Tu_Total_Creative_Design_CHT01.html
+            docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -29,98 +29,108 @@ jobs:
           set -euo pipefail
           python -m pip install --quiet playwright
           python -m playwright install --with-deps chromium
-          mkdir -p "$RUNNER_TEMP/cht01"
+          mkdir -p "$RUNNER_TEMP/dt16"
           python - <<'PY'
-          import os,json,pathlib,hashlib,shutil
+          import os,json,pathlib,hashlib
           from playwright.sync_api import sync_playwright
-          p=pathlib.Path('docs/design/skill_studio/research/Chuong_Tu_Total_Creative_Design_CHT01.html').resolve()
-          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'cht01'
+          p=pathlib.Path('docs/design/skill_studio/research/Dao_Tu_Total_Creative_Design_DT03.html').resolve()
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'dt16'
           report={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'cases':[],'errors':[]}
-          shutil.copyfile(p,out/p.name)
           with sync_playwright() as pw:
               browser=pw.chromium.launch(headless=True)
               page=browser.new_page(viewport={'width':1440,'height':900})
               page.on('pageerror',lambda e:report['errors'].append(str(e)))
               page.goto(p.as_uri())
               def run(name,opts,sec):
-                  s=page.evaluate('([o,n])=>{TEC01.reset(o);return TEC01.run(n)}',[{'age':2,'level':100,'duration':sec,**opts},sec])
-                  assert all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 and r['remaining']>=-1e-6 for r in s['roots']),name+' root'
-                  assert abs(sum(r['paid'] for r in s['roots'])-s['stats']['damage']-s['stats']['shield'])<1e-4,name+' total'
-                  assert all(abs(w['grant']-w['left']-w['expired']-w['absorbed']-w['converted'])<1e-6 for w in s['wards']),name+' ward'
-                  assert all(abs(h['raw']-h['actual']-h['blocked']-h['overkill']-h['interrupted']-h['discard'])<1e-6 for h in s['packets'] if h['done']),name+' packet'
-                  for r in s['roots']:
-                      a=next(a for a in s['actors'] if a['id']==r['owner'])
-                      assert not r['skill'].startswith('F') or r['skill'] in a['f'],name+' F'
-                      assert not r['skill'].startswith('P') or r['skill'] in a['p'],name+' P'
-                  report['cases'].append({'name':name,'t':s['t'],'hp':[a['hp'] for a in s['actors']],'kills':s['wave']['killed'],'stats':s['stats'],'roots':len(s['roots']),'receipts':[q for q in s['log'] if q['kind'] in ['shield-residual-route','confluence','breath-use','breath-grant','absorb','pressure-boundary','zone-open','radial-open','palm-fate','front-end']][:60]})
+                  s=page.evaluate('([o,n])=>{TEC01.reset(o);return TEC01.run(n)}',[{'age':2,'level':100,'dt16':True,'seed':73,'move':False,**opts},sec])
+                  assert all(abs(r['grant']-r['paid']-r['remaining']-r['discard']-r['neutralized'])<1e-5 for r in s['roots']),name+' root ledger'
+                  assert abs(sum(r['paid'] for r in s['roots'])-s['stats']['damage']-s['stats']['shield'])<1e-4,name+' total ledger'
+                  assert all(abs(w['grant']-w['left']-w['absorbed']-w['expired']-w['transferred'])<1e-6 for w in s['dWards']),name+' ward ledger'
+                  assert all(abs(z['wardGrant']-z['ward']-z['wardBlocked']-z['wardExpired'])<1e-6 for z in s.get('spirits',[])),name+' spirit ward'
+                  assert all(abs(c['absorbed']-c['allocated']-c['available']-c['expired']-c.get('transferred',0))<1e-6 for c in s.get('guardLedger',[])),name+' guard credit'
+                  if s.get('profiles'):
+                      owner={a['id']:a for a in s['actors']}
+                      for r in s['roots']:
+                          sid=r.get('skill','E')
+                          if sid.startswith('F'): assert sid in owner[r['owner']]['loadout'],name+' F rights'
+                          if sid.startswith('P'): assert sid in owner[r['owner']]['learned'] and r['noThe'],name+' P rights'
+                          if r.get('pMorph') and r['pMorph']!='blood': assert 'P02' in owner[r['owner']]['learned']
+                          if r.get('pBlood'): assert 'P28' in owner[r['owner']]['learned']
+                  for q in s['log']:
+                      if q['kind']=='Địch · kết toán công kích':
+                          assert sum(q.get(k,0) or 0 for k in ['actual','blocked','mitigated','dIntercept','pilotIntercept'])<=q['raw']+1e-6,name+' packet'
+                  if s.get('waves'):
+                      records=s['waves']['records']; ids=[]
+                      for i,x in enumerate(records):
+                          if x['kind']=='spawn':
+                              ids.extend(x['ids'])
+                              if i:
+                                  prev=records[i-1]
+                                  assert prev['kind']=='clear' and prev['remaining']==0
+                                  assert all(not(old==0 and new>0) for old,new in zip(prev['hp'],x['hp']))
+                                  # Legitimate queued healing is allowed; wave spawn itself never resets HP.
+                      assert len(ids)==len(set(ids))
+                  per=[]
+                  for a in s['actors']:
+                      rs=[r for r in s['roots'] if r['owner']==a['id']]
+                      per.append({'id':a['id'],'name':a['name'],'hp':a['hp'],'f':a.get('loadout'),'p':a.get('learned'),'used':sorted({r.get('skill','E') for r in rs}),'paid':sum(r['paid'] for r in rs)})
+                  report['cases'].append({'name':name,'t':s['t'],'stats':s['stats'],'owners':per,'roots':len(s['roots']),'waves':s.get('waves')})
                   return s
-              def root(s,id): return next(r for r in s['roots'] if r['skill']==id)
-              s=run('E shield residual',{'shield':50,'lineFixture':True},1)
-              q=root(s,'E')
-              assert [(c['target'],round(c['paid'],2)) for c in q['contacts']]==[(1100,50),(9999,92.8)]
-              s=run('F15 two bodies',{'f':['F15'],'lineFixture':True},2)
-              assert [(c['target'],round(c['paid'],2)) for c in root(s,'F15')['contacts']]==[(1100,251.94),(9999,135.66)]
-              s=run('F03 around gate',{'f':['F03'],'wall':True,'wallFixture':True},3)
-              assert root(s,'F03')['paid']>0
-              s=run('F10 blocked union',{'f':['F10'],'wall':True,'wallFixture':True},5)
-              assert root(s,'F10')['paid']==0 and abs(root(s,'F10')['discard']-557.6)<1e-6
-              s=run('F10 stationary union',{'f':['F10']},4)
-              assert abs(root(s,'F10')['paid']-557.6)<1e-6
-              for exit in [False,True]:
-                  s=run('F29 palm '+str(exit),{'f':['F29'],'palmExitFixture':exit},4)
-                  q=root(s,'F29')
-                  assert abs(q['grant']-707.2)<1e-6 and abs(q['paid']-(424.32 if exit else 707.2))<1e-6
-              s=run('F05 exact packet',{'f':['F05'],'doublePacketFixture':True},3)
-              assert [(h['blocked'],h['actual']) for h in s['packets']]==[(25,0),(0,12)]
-              s=run('P07 conversion',{'f':['F05'],'p':['P07'],'packetFixture':True,'convertFixture':True},3)
-              assert s['stats']['by']['P07']['paid']==25 and s['wards'][0]['converted']==25
-              s=run('P18 convergence fixture',{'p':['P18'],'crossFixture':True},4)
-              assert abs(s['stats']['by']['P18']['paid']-149.6)<1e-6
-              s=run('P18 no crossing',{'p':['P18']},4)
-              assert s['stats']['by']['P18']['proc']==0
-              for side in [False,True]:
-                  s=run('P22 distinct side '+str(side),{'p':['P22'],'f':['F06'],'sideFixture':side},4)
-                  assert abs(s['stats']['by']['P22']['paid']-(122.4 if side else 0))<1e-6
-              profiles=[['A',[],['P28']],['B',['F11'],[]]]+[['C'+str(i),[],[]] for i in range(4)]
-              s=run('P28 recipient',{'team':True,'profiles':profiles,'allyReadyFixture':True},5)
-              q=next(q for q in s['log'] if q['kind']=='breath-use')
-              assert q['target']==2 and q['owner']==1 and q['wind']==.12
-              for allp in [False,True]:
-                  s=run('Boss '+str(allp),{'mixed':True,'allP':allp,'pressure':True,'hp':1000000,'enemyRaw':12},60)
-                  assert sum(a['hp']>0 for a in s['actors'])==5
-              page.screenshot(path=str(out/'CHT01_boss.png'),full_page=True)
-              s=run('three',{'mixed':True,'scene':'waves3','hp':950,'enemyRaw':12},120)
-              assert s['wave']['killed']==30 and all(a['hp']>0 for a in s['actors'])
-              for seed in [1,17,73,99,2026]:
-                  s=run('five '+str(seed),{'mixed':True,'allP':True,'scene':'waves5','hp':1500,'enemyRaw':20,'seed':seed},120)
-                  assert s['wave']['killed']==50 and all(a['hp']>0 for a in s['actors'])
-              page.screenshot(path=str(out/'CHT01_waves.png'),full_page=True)
-              s=run('partial',{'mixed':True,'scene':'waves5','hp':1500,'enemyRaw':20},120)
-              assert s['wave']['killed']==50 and all(a['hp']>0 for a in s['actors'])
-              s=run('wall',{'mixed':True,'scene':'pack','wall':True,'hp':950,'enemyRaw':12},120)
-              assert s['wave']['killed']==10 and all(a['hp']>0 for a in s['actors'])
-              s=run('stress retained',{'mixed':True,'scene':'waves5','hp':15000,'enemyRaw':32},120)
-              assert s['wave']['killed']==0 and not any(a['hp']>0 for a in s['actors'])
+              base={'mixed':True,'scene':'dt15Long','duration':60,'hp':1000000,'move':True,'distance':4.2}
+              s=run('mixed 60s',base,60)
+              assert s['t']==60 and len({tuple(a['loadout']) for a in s['actors']})==6
+              page.screenshot(path=str(out/'DT16_six_styles.png'),full_page=True)
+              s=run('mixed all13',dict(base,allP=True),60)
+              assert all(len(a['learned'])==13 for a in s['actors'])
+              s=run('hunt3',{'mixed':True,'scene':'dt16Hunt3','hp':950,'enemyRaw':12,'duration':120,'move':True},120)
+              assert s['waves']['cleared']==3 and s['waves']['killed']==30
+              page.screenshot(path=str(out/'DT16_three_waves.png'),full_page=True)
+              s=run('hunt5',{'mixed':True,'allP':True,'scene':'dt16Hunt5','hp':1500,'enemyRaw':20,'duration':120,'move':True},120)
+              assert s['waves']['cleared']==5 and s['waves']['killed']==50
+              s=run('stress failure',{'mixed':True,'scene':'dt16Hunt5','hp':15000,'enemyRaw':32,'duration':120,'move':True},120)
+              assert s['waves']['cleared']==0 and all(a['hp']==0 for a in s['actors'])
+              s=run('wall',{'mixed':True,'scene':'dt16Wall','wall':True,'hp':950,'enemyRaw':12,'duration':120,'move':True,'distance':4.2},120)
+              assert s['waves']['killed']==10
+              s=run('blood sacrifice',{'scene':'dt16Blood','f10':True,'f06':True,'learned':['P28']},4)
+              q=next(r for r in s['roots'] if r.get('skill')=='F10')
+              assert s['stats']['d16BloodEntry']==1 and s['stats']['d16BloodCost']==12 and q['cancelledRemainder']
+              assert abs(q['paid']-q['unit'])<1e-6 and abs(q['discard']-8*q['unit'])<1e-6
+              assert not any(r.get('sourceRoot')==q['id'] for r in s['roots'])
+              s=run('anchor on',{'age':1,'level':75,'scene':'dt16Anchor','anchorRaw':90,'learned':['P07']},3)
+              assert s['stats']['d16Anchored']==1 and s['stats']['d16Displaced']==0
+              s=run('anchor off',{'age':1,'level':75,'scene':'dt16Anchor','anchorRaw':90},3)
+              assert s['stats']['d16Displaced']==1 and s['stats']['d16Anchored']==0
+              s=run('shield branch',{'f08':True,'f11':True,'f01':True,'learned':['P14'],'shield':100000},20)
+              assert any('theo Liệt ngân' in x['kind'] and x.get('absorbed',0)>0 for x in s['log'])
+              assert any('đao văn phá thuẫn riêng' in x['kind'] and x.get('absorbed',0)>0 and x.get('actual')==0 for x in s['log'])
+              s=run('reverse echo',{'f20':True,'learned':['P26'],'forceP':{'P26':'back'}},12)
+              assert any(r.get('skill')=='P26' and r.get('form')=='back' and r['paid']>0 for r in s['roots'])
+              s=run('source judge',{'scene':'dt15Oath','f10':True,'learned':['P09']},10)
+              assert s['stats']['d16Judged']>0
+              s=run('path wake',{'learned':['P12'],'move':True,'distance':4.2},10)
+              assert s['stats']['d16Sweeps']>0
+              report['mastery']=page.evaluate("""()=>[0,1,2].flatMap(age=>[1,25,49,50,75,100].map(level=>{let s=TEC01.reset({age,level,dt16:true});return {age,level,tier:s.tier,axes:s.familyMastery}}))""")
+              assert all(len(q['axes'])==29 for q in report['mastery'])
+              for a,b in zip(report['mastery'],report['mastery'][1:]):
+                  for id,x in a['axes'].items():
+                      y=b['axes'][id]
+                      assert (y['value']<=x['value']+1e-9 if x['axis']=='cooldown' else y['value']>=x['value']-1e-9)
               page.reload()
-              page.locator('#skill').select_option('P07')
-              page.locator('#pressure').uncheck()
-              s=page.evaluate('()=>TEC01.run(3)')
-              assert s['stats']['by']['P07']['paid']==25
-              page.screenshot(path=str(out/'CHT01_palm.png'),full_page=True)
-              page.locator('#mixed').check()
-              page.locator('#allP').check()
+              page.locator('#dt16Mixed').check()
+              page.locator('#dt16AllP').check()
               s=page.evaluate('()=>TEC01.run(2)')
-              assert len(s['actors'])==6 and all(len(a['p'])==13 for a in s['actors'])
-              report['ui']='actual P07 and mixed controls'
+              assert len(s['actors'])==6 and all(len(a['learned'])==13 for a in s['actors'])
+              page.screenshot(path=str(out/'DT16_controls.png'),full_page=True)
+              report['ui']={'mixed':True,'allP':True}
               browser.close()
           (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           assert not report['errors'],report['errors']
-          print(json.dumps({'cases':len(report['cases']),'errors':report['errors'],'sha256':report['sha256'],'summary':[{k:q[k] for k in ['name','t','hp','kills','roots']} for q in report['cases']]},ensure_ascii=False))
+          print(json.dumps({'cases':len(report['cases']),'mastery':len(report['mastery']),'familyAxes':29,'errors':report['errors'],'ui':report['ui'],'sha256':report['sha256'],'summary':[{'name':x['name'],'t':x['t'],'hp':[a['hp'] for a in x['owners']],'kills':x['waves']['killed'] if x['waves'] else None,'damage':x['stats']['damage']} for x in report['cases']]},ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cht01-palm-runtime
-          path: ${{ runner.temp }}/cht01
+          name: dao-dt16-school-runtime
+          path: ${{ runner.temp }}/dt16
           retention-days: 7
           if-no-files-found: warn
