@@ -41,6 +41,17 @@ loader=r'''<script>
  window.__tmbAsset=name=>files.get(name)||name;
 })();
 </script>'''
+# A local file has an opaque origin. This isolated authoring tool has no
+# audio requirement or PWA/update service. Use Godot's built-in dummy audio
+# fallback on file:// and skip only unsupported service-worker calls.
+# Keep the normal multi-file Web export and every actual renderer/input check.
+for old,new in [
+    ('function _godot_audio_is_available(){','function _godot_audio_is_available(){if(location.protocol==="file:"){return 0}'),
+    ('function _godot_js_pwa_cb(p_update_cb){','function _godot_js_pwa_cb(p_update_cb){if(location.protocol==="file:"){return}'),
+    ('function _godot_js_pwa_update(){','function _godot_js_pwa_update(){if(location.protocol==="file:"){return 1}'),
+]:
+    assert js.count(old)==1, old
+    js=js.replace(old,new)
 for suffix in ("audio.worklet.js","audio.position.worklet.js"):
     old="return "+chr(96)+"$"+"{loadPath}."+suffix+chr(96)+";"
     new="return window.__tmbAsset("+chr(96)+"$"+"{loadPath}."+suffix+chr(96)+");"
