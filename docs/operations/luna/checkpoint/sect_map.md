@@ -122,3 +122,5 @@ G2 CI51771540193 SUCCESS. Recovered CRC/SHA verified beauty17843450609 8311705 b
 **G4 PvE30 owner-authorized review (26/12).** See scoped [PvE checkpoint](pve.md) for exact 30 locked scenic art/23 native images/7 retained routes, verified Golden A/B/C masters and Drive evidence, targeted R02 presentation recovery. No G1/G2/G3 or canonical authority change, no Blender rerender or broad QA. G4 scenic art preserved; gameplay visual closure remains OPEN.
 
 **G4 PK scene art** — owner redirects to PK map visual revision. See [PvE checkpoint](pve.md) for R02/R05/R09 dedicated review-only derivatives; preserve G1 final LOCK and prior all-30 arrival art, existing geometry and authority. No new factory or Blender rerender. Actual native evidence pending.
+
+**G4 PK beauty readback** — see [PvE checkpoint](pve.md) for CI51926529489 artifact17903234132: three actual native frames present despite strict AS48 missing-resource failure, art REWORK all three. No promotion, no rerender/retry, G1 and 30 approved arrival art untouched.
