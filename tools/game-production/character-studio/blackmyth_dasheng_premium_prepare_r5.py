@@ -10,5 +10,10 @@ s=s[:a]+part.replace(old,new)+s[b:]
 old='        if ally and r18_ids.has(id) and r18_player.states.has(id):\n'
 assert s.count(old)==1
 s=s.replace(old,'        if (ally or has_meta(&"dasheng_r4_review")) and r18_ids.has(id) and r18_player.states.has(id):\n')
+# R5.4: optional nameplate adapter in the disposable review checkout only.
+old='func _draw_pve_nameplates() -> void:\n    if pve_battle == null or camera == null:\n        return\n'
+new=old+'    if has_meta(&"dasheng_r54_readability") and r18_player != null:\n        r18_player.draw_readability(self,pve_battle.actors)\n        return\n'
+assert s.count(old)==1
+s=s.replace(old,new)
 p.write_text(s)
 print("R5 transient review-only hook installed")
