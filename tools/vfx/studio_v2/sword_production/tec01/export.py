@@ -68,6 +68,7 @@ def build(out):
 
     # Presentation-only edits to the disposable export. All combat code comes from TEC01.
     js = (HERE / "ink.js").read_text().replace("@STAGE@", stage())
+    js = js.replace("/* artwork */", (HERE / "art.js").read_text())
     inject(
         "function paint(){camUpdate();",
         js + "\nfunction paint(){camUpdate();if(ink.draw())return;",
@@ -76,7 +77,7 @@ def build(out):
     inject(
         "reset();requestAnimationFrame(loop);for(const id of",
         """$('closureMode').checked=true;
-    $('camZoom').value='1.65';
+    $('camZoom').value='1.15';
     for(const k of ['camMask','camCoord','tecDebug','tecRanges'])$(k).checked=false;
     $('tecFocus').checked=true;
     reset();playing=true;requestAnimationFrame(loop);for(const id of""",

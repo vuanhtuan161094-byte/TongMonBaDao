@@ -54,13 +54,14 @@ const ink = (() => {
         enemies: enemies.map(pt),
       }
     },
-    frame(n, pass = 'both') {
+    frame(n, pass = 'both', raw = false) {
       layer = pass
       while (t + DT <= n / 60 + 1e-7 && !TEC01.reviewState().finished) step()
       camUpdate()
       const rendered = draw(n / 60)
       layer = 'both'
       if (!rendered) throw Error('Diagnostic view only: ' + focusId)
+      if (raw) return cv
       if (pass !== 'both') return cv.toDataURL().split(',')[1]
       return cv.toDataURL('image/jpeg', 0.95).split(',')[1]
     },
@@ -332,15 +333,6 @@ const ink = (() => {
     }
     light(p, k, size, 0.6 * (1 - u))
   }
-  function wing(p, k, u, side, L) {
-    const beat = sin(5 * u + time * 3) * 0.32
-    for (let i = 0; i < 10; i++) {
-      const a = -1.47 + i * 0.21 + beat * (1 - i / 13)
-      const l = L * (0.51 + sin(i * 0.52 + 0.27) * 0.46 + 0.4 * noise(i)) * (0.52 + 0.48 * ease(u * 4))
-      const org = move(p, side * (9 + sin(i * 0.3) * 22), -i * 2)
-      print('plume', i % 4 ? k : 'sun', org, side === 1 ? a : Math.PI - a, l, side * 0.85, 1 - u ** 4)
-    }
-  }
   function bladeAt(tip, a, L, k, alpha = 1, width = 1) {
     print('jian', k, polar(tip, a, -L), a, L, width, alpha)
   }
@@ -355,11 +347,7 @@ const ink = (() => {
       p = move(foot, 0, -46 * zoom)
     const behind = (q) => q[1] < foot[1]
     if (back) {
-      if (a.fire > t) {
-        const u = clamp((time - a.fire + [4, 5, 6][age]) / [4, 5, 6][age], 0, 1)
-        for (const side of [-1, 1])
-          wing(p, 'cinnabar', u, side, zoom * (a.fireMode === 'wide' ? 154 : 96 + age * 14))
-      }
+      if (a.fire > t) phoenix(p, foot, a)
       if (a.guardUntil > t && a.guard > 0) {
         const n = 3 + age * 3
         for (let i = 0; i < n; i++) {
@@ -492,6 +480,7 @@ const ink = (() => {
     }
     ctx.restore()
   }
+  /* artwork */
   function discharge(f) {
     const { id, kind, r } = f
     if (f.maskOnly || id === 'F19' || !id) return
@@ -501,13 +490,76 @@ const ink = (() => {
     const k = pigment(id),
       p = project(f.a),
       q = project(f.b)
-    const o = move(p, 0, -38 * zoom),
-      z = move(q, 0, -38 * zoom)
+    const height = (point) => (enemies.some((e) => e.r >= 0.9 && d(point, e) < 0.1) ? 78 : 44)
+    const o = move(p, 0, -height(f.a) * zoom),
+      z = move(q, 0, -height(f.b) * zoom)
     const a = bearing(o, z),
       L = len(o, z),
       s = zoom
+    if (id === 'F11') {
+      if (kind === 'charge') return light(o, k, 76 * s, fade * 0.55)
+      if (kind === 'area' || kind === 'giant') {
+        if (
+          kind === 'area' &&
+          fx.some((x) => x.id === id && x.start === f.start && (x.kind === 'giant' || (x.mask && !f.mask)))
+        )
+          return
+        const merge = chooseForm('F11', 'rare')
+        const hero = actors.find((x) => x.action === id)
+        const phase = hero ? Math.round((f.start - hero.poseStart - 0.5) / 0.25) : 0
+        if (!slopes.has(f)) slopes.set(f, merge ? 0 : [0, -0.38, 0.38][phase] || 0)
+        const angle = slopes.get(f)
+        quake(p, u, Math.min(175, r * 58))
+        mountain(move(p, 0, -26 * u ** 4), angle, s * (merge ? 1.5 : 1.15), (1 - u) ** 1.24, merge, 0)
+        return
+      }
+    }
+    if (id === 'F10') {
+      if (kind === 'group') return cohort(o, z, u, f)
+      if (kind === 'line') return
+      if (kind === 'area') return verdict(p, k, u, r)
+      if (kind === 'impact') return glint(o, time * 2, k, 31 * s, fade ** 4)
+      if (kind === 'giant') return decree(p, 1.57, 180 * s, fade, k, 1.5)
+    }
+    if (id === 'F07') {
+      if (kind === 'charge' || kind === 'area') return light(p, k, 124 * s, fade * 0.64, 0.45)
+      if (kind === 'feather') {
+        firePlume(o, a, L, s * fade, 12 * sin(u * 5), time * 16, true)
+        light(mix(o, z, u), k, 40 * s, fade)
+        return
+      }
+      if (kind === 'lotus') {
+        for (let j = 0; j < 7; j++)
+          firePlume(
+            o,
+            -2.82 + j * 0.42,
+            (43 + 26 * sin(j * 0.54)) * s * ease(u * 5),
+            s * fade,
+            (j - 3) * 4,
+            time * 10,
+            true,
+          )
+        light(o, 'sun', 76 * s, fade)
+        return
+      }
+    }
+    if (id === 'F03') {
+      if (kind === 'dash') return slip(o, z, a, u)
+      if (kind === 'charge') return light(o, k, 68 * s, fade * 0.66)
+      if (kind === 'line') {
+        echoArt(o, z, k, u)
+        glint(mix(o, z, u), a, k, 42 * s, fade)
+        return
+      }
+    }
+    if (id === 'E') {
+      if (kind === 'line') return current(o, z, k, u, !!f.mask, f.r < 0.7)
+      if (kind === 'flight')
+        return current(mix(o, z, Math.max(0, u - 0.52)), mix(o, z, u), k, 0.08, true, false)
+      if (kind === 'impact') return spray(o, k, u, f)
+    }
     if (kind === 'impact') {
-      const size = (id === 'E' ? 56 : id === 'P07' ? 37 : 84) * s
+      const size = (id === 'P07' ? 37 : 84) * s
       light(o, k, size, fade ** 3 * 0.96)
       light(o, 'moon', size * 1.35, fade ** 5, 0.065)
       scatter(o, k, u, size, 21)
@@ -517,12 +569,6 @@ const ink = (() => {
       if (id === 'P28') {
         light(p, 'jade', 90 * s, fade * 0.6, 0.53)
         return
-      }
-      const hero = actors.find((x) => x.action === id && d(x, f.a) < 0.05)
-      const dst = hero && targets(hero)[0]
-      if (dst && id === 'F11') {
-        const tip = project(dst)
-        stand(move(tip, 0, -(180 - u * 42) * s), 'sun', 130 * s, u * 0.75)
       }
       if (id === 'F20' || id === 'F27') {
         for (let i = 0; i < 5; i++) print('plume', k, o, -2.8 + i * 0.48 + u * 0.28, 105 * s, 1, fade)
@@ -538,8 +584,8 @@ const ink = (() => {
       const tip = mix(o, z, u),
         tail = mix(o, z, Math.max(0, u - 0.48))
       const l = id === 'P12' && focusId === 'P14' ? 65 * s : Math.min(91 * s, L * 0.87)
-      if (id === 'E' || id === 'P07') {
-        print(id === 'E' ? 'surge' : 'plume', k, tail, a, len(tail, tip), 1.2, 0.95)
+      if (id === 'P07') {
+        print('plume', k, tail, a, len(tail, tip), 1.2, 0.95)
       } else {
         print('silk', k, polar(tip, a, -l * 1.45), a, l * 1.27, 0.85, 0.74)
         bladeAt(tip, a, l, k, 1, 1.24)
@@ -608,7 +654,6 @@ const ink = (() => {
         print('silk', 'ice', o, a, L, 0.42, fade * 0.8)
         return
       }
-      if (id === 'F03') print('swallow', k, mix(o, z, u * 0.56), a, 72 * s, 1, fade)
       if (id === 'F21') {
         print('plume', 'plum', o, a, Math.min(L, 110 * s), 1, fade)
         light(p, k, 59, fade, 0.5)
@@ -626,25 +671,11 @@ const ink = (() => {
         print('silk', k, o, a, L, 0.28, 0.81 * fade)
         return
       }
-      if (id === 'E' && age === 0) print('plume', 'jade', o, a, L, 1.25, fade)
-      else strike(o, z, k, u, id === 'E' ? 0.7 : id === 'F01' ? 1.1 : 0.62)
+      strike(o, z, k, u, id === 'F01' ? 1.1 : 0.62)
       return
     }
-    if (
-      kind === 'giant' ||
-      (kind === 'area' &&
-        id === 'F11' &&
-        !fx.some((x) => x.kind === 'giant' && x.id === id && x.start === f.start))
-    ) {
-      const h = (id === 'F11' ? 201 : 109) * s
-      // TEC01 emits the area at contact. Anchor the tip now. The blade
-      // disperses upward and never descends for an unearned second hit.
-      const tip = move(p, 0, -(u ** 3) * 59)
-      light(tip, k, 146 * s, fade, 0.34)
-      stand(tip, k, h, 1 - u)
-      scatter(p, k, u, 165 * s, 38, -Math.PI / 2, 2.8)
-      for (const side of [-1, 1])
-        print('plume', k, tip, -Math.PI / 2 + side * (0.86 + u * 0.55), h * 0.6, side, fade)
+    if (kind === 'giant') {
+      stand(p, k, 109 * s, fade)
       return
     }
     if (kind === 'area') {
@@ -786,7 +817,15 @@ const ink = (() => {
     ctx.fillText('VFX STUDIO   /   02', 54, 668)
     ctx.font = '15px system-ui'
     ctx.fillStyle = '#b7c9d2'
-    ctx.fillText('Bản duyệt   ·   TEC01   /   Nhân vật mô phỏng   ·   Zoom ' + camZoom + '×', 229, 668)
+    ctx.fillText(
+      (layer === 'solo'
+        ? 'VFX riêng   ·   Zoom '
+        : 'Bản duyệt   ·   TEC01   /   Nhân vật mô phỏng   ·   Zoom ') +
+        camZoom +
+        '×',
+      229,
+      668,
+    )
     ctx.textAlign = 'right'
     ctx.fillText(
       sourceCase === 'natural' ? 'Nguồn tự nhiên' : $('indSource').selectedOptions[0].textContent,
@@ -817,10 +856,17 @@ const ink = (() => {
       .filter(alive)
       .sort((a, b) => project(a)[1] - project(b)[1])
     if (layer === 'both') landscape()
-    else ctx.clearRect(0, 0, 1280, 720)
+    else if (layer === 'solo' || layer === 'paper') {
+      ctx.fillStyle = layer === 'solo' ? '#0a1524' : '#cec2aa'
+      ctx.fillRect(0, 0, 1280, 720)
+    } else ctx.clearRect(0, 0, 1280, 720)
     for (const a of actors.filter(alive)) stateArt(a, true)
     if (layer === 'both') for (const a of people) pose(a)
-    for (const a of actors.filter(alive)) stateArt(a, false)
+    for (const a of actors.filter(alive)) {
+      if (a.action === 'F11' && a.free > t) mountainCast(a)
+      if (a.fire > t) light(move(project(a), 0, -40 * zoom), 'cinnabar', 58 * zoom, 0.42)
+      stateArt(a, false)
+    }
     for (const e of enemies.filter(alive)) {
       const loc = project(e)
       for (const m of Object.values(e.markLedger || {}))
@@ -860,7 +906,7 @@ const ink = (() => {
       }
     }
     for (const f of fx) discharge(f)
-    if (layer === 'both') caption()
+    if (layer === 'both' || layer === 'solo') caption()
     return true
   }
   $('inkEnable').onchange = () => paint()
@@ -869,7 +915,7 @@ const ink = (() => {
     for (const id of ['tecFocus', 'closureMode', 'inkEnable', 'tecPressure', 'presentationMode'])
       $(id).checked = true
     $('tecSeed').value = $('tecSeed').defaultValue
-    $('camZoom').value = '1.65'
+    $('camZoom').value = '1.15'
     $('reviewParent').value = 'F11'
     const admitted = ['P02', 'P04', 'P09', 'P14', 'P22', 'P24', 'P26', 'P28', 'F06']
     window.swordPreview.setup(focusId, 2, 100, 'normal', admitted.includes(focusId) ? 'admitted' : 'natural')

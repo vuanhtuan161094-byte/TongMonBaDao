@@ -6,6 +6,7 @@ render_mode unshaded, blend_premul_alpha;
 // The caller owns the clip clock. No TIME-driven activation or repeat.
 uniform sampler2D pigment : source_color, filter_linear, repeat_disable;
 uniform sampler2D radiance : source_color, filter_linear, repeat_disable;
+uniform bool full_plate = false;
 uniform int cel : hint_range(0, 27, 1) = 0;
 uniform float intensity : hint_range(0.0, 2.0) = 0.72;
 varying vec4 tint;
@@ -19,6 +20,10 @@ void fragment() {
     vec2 px = vec2(320.0, 192.0);
     vec2 local = clamp(UV * px, vec2(0.5), px - 0.5);
     vec2 uv = (tile + local / px) / vec2(4.0, 7.0);
+    if (full_plate) {
+        vec2 border = vec2(0.5) / vec2(textureSize(pigment, 0));
+        uv = clamp(UV, border, vec2(1.0) - border);
+    }
     vec4 body = texture(pigment, uv);
     vec4 light = texture(radiance, uv);
     vec3 ink = body.rgb * body.a + intensity * light.rgb * light.a;

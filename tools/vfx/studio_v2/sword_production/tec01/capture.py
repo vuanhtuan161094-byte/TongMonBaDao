@@ -59,7 +59,35 @@ LATE = {
 }
 
 
-def capture(page, out, family, minimum, mode="normal", span=None):
+# Chromium WebCodecs on an intercepted loopback document. The fixture
+# never leaves the browser. Encode exact presentation timestamps offline.
+ENCODE = """async ([first,last,peak,layer])=>{
+ let chunks=[],error, cues=new Map(), plates=[], sample;
+ const enc=new VideoEncoder({output:c=>{let x=new Uint8Array(c.byteLength);c.copyTo(x);chunks.push(x)},error:e=>error=e})
+ enc.configure({codec:"avc1.42002A",width:1280,height:720,framerate:60,bitrate:12500000,
+ avc:{format:"annexb"},latencyMode:"realtime"})
+ const s=swordPreview
+ for(let n=first;n<last;n++){
+   const canvas=s.frame(n,layer,true)
+   const frame=new VideoFrame(canvas,{timestamp:Math.round((n-first)*1e6/60)})
+   enc.encode(frame,{keyFrame:(n-first)%120===0})
+   frame.close()
+   if(n%3===0)for(const f of s.snapshot().fx)cues.set(JSON.stringify(f),f)
+   if(n===peak && layer==='both'){
+     sample=s.snapshot()
+     plates=['body','light'].map(k=>s.frame(n,k))
+   }
+   if(enc.encodeQueueSize>6)await new Promise(r=>enc.addEventListener('dequeue',r,{once:true}))
+   if(error)throw error
+ }
+ await enc.flush();enc.close()
+ if(chunks.length!==last-first)throw Error('Missing frames '+chunks.length)
+ const data=await new Promise(r=>{const reader=new FileReader();reader.onload=()=>r(reader.result.split(',')[1]);reader.readAsDataURL(new Blob(chunks))})
+ return [data,{cues:Array.from(cues.values()),sample,end:s.snapshot()},plates]
+}"""
+
+
+def capture(page, out, family, minimum, mode="normal", span=None, layer="both"):
     out.mkdir(exist_ok=True, parents=True)
     path = out / f"{family}.mp4"
     begin, end, peak = span or CUTS[family]
@@ -70,24 +98,14 @@ def capture(page, out, family, minimum, mode="normal", span=None):
         "error",
         "-y",
         "-f",
-        "image2pipe",
-        "-framerate",
+        "h264",
+        "-r",
         "60",
-        "-c:v",
-        "mjpeg",
         "-i",
         "-",
         "-an",
         "-c:v",
-        "libx264",
-        "-threads",
-        "2",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "16",
-        "-pix_fmt",
-        "yuv420p",
+        "copy",
         "-movflags",
         "+faststart",
         str(path),
@@ -97,38 +115,26 @@ def capture(page, out, family, minimum, mode="normal", span=None):
             src = "admitted" if family in ADMITTED else "natural"
             args = [family, realm, 100, mode, src]
             page.evaluate("(args)=>swordPreview.setup(...args)", args)
-            row = {
-                "setup": args,
-                "frames": [round(begin * 60), round(end * 60)],
-                "cues": [],
-            }
-            seen = set()
-            for n in range(*row["frames"]):
-                data = page.evaluate(
-                    """n=>{
-                    const photo=swordPreview.frame(n)
-                    return [photo,n%3===0?swordPreview.snapshot().fx:[]]
-                }""",
-                    n,
+            frames = [round(begin * 60), round(end * 60)]
+            point = round(
+                (
+                    0.84
+                    if family == "E" and realm == 0
+                    else 0.81
+                    if family == "E" and realm == 1
+                    else peak
                 )
-                enc.stdin.write(base64.b64decode(data[0]))
-                for cue in data[1]:
-                    key = json.dumps(cue, sort_keys=True)
-                    if key not in seen:
-                        seen.add(key)
-                        row["cues"].append(cue)
-                if n == round((0.83 if family == "E" and realm == 1 else peak) * 60):
-                    row["sample"] = page.evaluate("swordPreview.snapshot()")
-                    for kind in ["body", "light"]:
-                        png = page.evaluate(
-                            "([n,k])=>swordPreview.frame(n,k)", [n, kind]
-                        )
-                        (out / f"{family}-{realm}-{kind}.png").write_bytes(
-                            base64.b64decode(png)
-                        )
-            row["end"] = page.evaluate("swordPreview.snapshot()")
+                * 60
+            )
+            data, row, plates = page.evaluate(ENCODE, [*frames, point, layer])
+            enc.stdin.write(base64.b64decode(data))
+            for kind, png in zip(["body", "light"], plates):
+                (out / f"{family}-{realm}-{kind}.png").write_bytes(
+                    base64.b64decode(png)
+                )
+            row.update(setup=args, frames=frames, layer=layer)
             log.append(row)
-            print(family, realm, len(seen), flush=True)
+            print(family, realm, len(row["cues"]), layer, flush=True)
     if enc.returncode or not all(item["cues"] for item in log):
         raise RuntimeError(f"Missing encode or focused event in {family}")
     (out / f"{family}.json").write_text(
@@ -138,7 +144,7 @@ def capture(page, out, family, minimum, mode="normal", span=None):
     )
 
 
-def export(out, names, variants=False, late=False):
+def export(out, names, variants=False, late=False, solo=False):
     page_path = build(out)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
@@ -147,6 +153,11 @@ def export(out, names, variants=False, late=False):
         page = browser.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route(
+            "http://localhost/**",
+            lambda route: route.fulfill(body="<html></html>", content_type="text/html"),
+        )
+        page.goto("http://localhost/preview")
         page.evaluate("window.requestAnimationFrame = () => 0")
         page.set_content(page_path.read_text())
         page.evaluate("swordPreview.ready")
@@ -154,7 +165,9 @@ def export(out, names, variants=False, late=False):
         for item in cards:
             if item["id"] in names:
                 family = item["id"]
-                if variants:
+                if solo:
+                    capture(page, out / "solo", family, 2, layer="solo")
+                elif variants:
                     page.evaluate("id=>swordPreview.setup(id)", family)
                     for form in page.evaluate("swordPreview.forms()"):
                         span = (3.7, 5.65, 4.55) if family == "P14" else CUTS[family]
@@ -172,6 +185,7 @@ def export(out, names, variants=False, late=False):
             ATLAS / "atlas.json",
             ATLAS / "R04_premium_ground_v3.webp",
             HERE / "ink.js",
+            HERE / "art.js",
             HERE / "export.py",
             HERE / "capture.py",
         ]
@@ -196,5 +210,6 @@ if __name__ == "__main__":
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--forms", action="store_true")
     group.add_argument("--late", action="store_true")
+    group.add_argument("--solo", action="store_true")
     args = ap.parse_args()
-    export(args.out, args.skills or CUTS, args.forms, args.late)
+    export(args.out, args.skills or CUTS, args.forms, args.late, args.solo)

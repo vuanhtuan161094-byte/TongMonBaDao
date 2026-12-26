@@ -91,11 +91,92 @@ def mix(take):
     return (np.tanh(result * 1.8) * 29000).astype("<i2").tobytes()
 
 
-def reel(root, bonus):
+BATCHES = [
+    ["E", "F03", "F07", "F10", "F11"],
+    ["F01", "F05", "F06", "F08", "F13", "F15", "F20", "F21", "F27", "F29"],
+    [key for key in CUTS if key.startswith("P")],
+]
+
+
+def compare(root, before, batch):
+    # Same scale, setup and simulation frames. Crop only the margins.
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        listing = work / "clips.txt"
+        with listing.open("w") as fp:
+            for key in BATCHES[batch - 1]:
+                records = []
+                for base in (before, root):
+                    meta = json.loads((base / f"{key}.json").read_text())
+                    video = base / f"{key}.mp4"
+                    if sha(video) != meta["video"]:
+                        raise ValueError(video)
+                    records.append(meta["takes"][-1])
+                old, new = records
+                for field in ["frames", "setup", "cues"]:
+                    if old[field] != new[field]:
+                        raise ValueError((key, field))
+                if any(take["end"]["zoom"] != 1.15 for take in records):
+                    raise ValueError("zoom")
+                n = old["frames"][1] - old["frames"][0]
+                label = f"drawtext=text='{key}    /    Thần   ·   1.15x':x=34:y=56:fontsize=23:fontcolor=white"
+                filt = f"[0:v]crop=640:720:320:0,setpts=PTS-STARTPTS,{label},drawtext=text='bbca1b250':x=34:y=105:fontsize=18:fontcolor=wheat[l];[1:v]trim=start_frame={n * (len(meta['takes']) - 1)},setpts=PTS-STARTPTS,crop=640:720:320:0,{label},drawtext=text='R2':x=34:y=105:fontsize=18:fontcolor=wheat[r];[l][r]hstack=shortest=1"
+                clip = work / f"{key}.mp4"
+                subprocess.run(
+                    [
+                        "ffmpeg",
+                        "-v",
+                        "error",
+                        "-i",
+                        before / f"{key}.mp4",
+                        "-i",
+                        root / f"{key}.mp4",
+                        "-filter_complex",
+                        filt,
+                        "-c:v",
+                        "libx264",
+                        "-threads",
+                        "2",
+                        "-crf",
+                        "16",
+                        "-preset",
+                        "veryfast",
+                        "-pix_fmt",
+                        "yuv420p",
+                        clip,
+                    ],
+                    check=True,
+                )
+                fp.write(f"file '{clip}'\n")
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                listing,
+                "-c",
+                "copy",
+                "-movflags",
+                "+faststart",
+                root / f"Compare{batch}.mp4",
+            ],
+            check=True,
+        )
+
+
+def reel(root, bonus, batch=None):
     root = root.resolve()
     output = root / ("BienThe.mp4" if bonus else "KiemTu.mp4")
+    if batch:
+        output = output.with_stem(output.stem + str(batch))
     paths = []
-    for key in CUTS:
+    for key in BATCHES[batch - 1] if batch else CUTS:
         if bonus:
             paths.extend(
                 root / mode / key
@@ -175,5 +256,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("out", type=Path)
     ap.add_argument("--forms", action="store_true")
+    ap.add_argument("--batch", type=int, choices=[1, 2, 3])
+    ap.add_argument("--before", type=Path)
     args = ap.parse_args()
-    reel(args.out, args.forms)
+    reel(args.out, args.forms, args.batch)
+    if args.before and args.batch:
+        compare(args.out, args.before, args.batch)
