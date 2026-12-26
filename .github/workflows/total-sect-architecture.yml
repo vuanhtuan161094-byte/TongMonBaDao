@@ -244,3 +244,131 @@ jobs:
           path: ${{ runner.temp }}/premium-review/
           if-no-files-found: warn
           retention-days: 30
+
+  jx3d-original-beauty:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-original-beauty]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover exact archived JX3D source and verify every original byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/jx3d-original"
+          mkdir -p "$P/source" "$P/original" "$P/transfer"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17840579540/zip" > "$P/archive.zip"
+          (cd "$P"; echo '770cadef390be72e7df03f8cfb684b94a8c31ca62b17b8d3cd4166021a277463  archive.zip' | sha256sum -c -)
+          unzip -tq "$P/archive.zip"
+          unzip -q "$P/archive.zip" -d "$P"
+          (cd "$P"; sha256sum -c SHA256SUMS)
+          unzip -tq "$P/JX3D_PINNED_SOURCE_RESEARCH.zip"
+          unzip -q "$P/JX3D_PINNED_SOURCE_RESEARCH.zip" -d "$P/source"
+          python3 - "$P" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);m=json.loads((p/'JX3D_SOURCE_MANIFEST.json').read_text());s=p/'source'/'jx3d'
+          assert m['commit']=='3882274d58905ed8f01ed8d6dd57eb2c1db53c08'
+          assert m['tree']=='0fa06433693d9f48f2ceb6b42c03202cecc9057f' and len(m['records'])==177
+          for r in m['records']:
+              b=(s/r['path']).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==r['sha256']
+              assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==r['git_blob']
+          print('EXACT_JX3D_SOURCE_177_FILES_VERIFIED')
+          PY
+          cp tools/art/original_world_factory/capture_jx3d_original.mjs "$P/source/jx3d/scripts/tmb-source-capture.mjs"
+          cp "$P/JX3D_SOURCE_MANIFEST.json" "$P/original/"
+      - name: Install only exact upstream package-lock dependencies
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/jx3d-original/source/jx3d"
+          node --version
+          npm --version
+          google-chrome --version
+          npm ci --no-audit --no-fund
+          npm ls --depth=0 > "$RUNNER_TEMP/jx3d-original/original/npm-tree.txt"
+      - name: Capture actual original High renderer and upstream camera presets
+        id: original_views
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/jx3d-original"
+          cd "$P/source/jx3d"
+          node scripts/tmb-source-capture.mjs "$P/original" original 2>&1 | tee "$P/original/capture.log"
+          (cd "$P/original"; sha256sum *.png *.json npm-tree.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: JX3D-original-High-views-${{ github.sha }}
+          path: ${{ runner.temp }}/jx3d-original/original/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Extract direct central scene layers and original runtime geometry/texture samples
+        if: ${{ steps.original_views.outcome == 'success' }}
+        id: original_layers
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/jx3d-original"
+          cd "$P/source/jx3d"
+          node scripts/tmb-source-capture.mjs "$P/transfer" transfer 2>&1 | tee "$P/transfer/capture.log"
+          python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/jx3d-pillow" 'Pillow==11.3.0'
+          PYTHONPATH="$RUNNER_TEMP/jx3d-pillow" python3 - "$P/transfer" <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageChops,ImageOps,ImageStat
+          import sys,hashlib,json
+          p=Path(sys.argv[1]);H=lambda n:hashlib.sha256((p/n).read_bytes()).hexdigest()
+          full=Image.open(p/'01_central_static_beauty.png').convert('RGBA')
+          g,a,f=[Image.open(p/n).convert('RGBA') for n in ('GROUND_RGBA.png','COMPOUND_RGBA.png','FOREGROUND_RGBA.png')]
+          assert full.size==g.size==a.size==f.size==(1280,720)
+          # True source layer pixels. Ground residual has visible-ground
+          # lighting from the exact beauty. This is static and not a shadow map.
+          mask=ImageChops.lighter(a.getchannel('A'),f.getchannel('A'))
+          visible=ImageChops.multiply(ImageOps.invert(mask),g.getchannel('A')).point(lambda v:255 if v>=250 else 0)
+          residual=full.copy();residual.putalpha(visible);residual.save(p/'GROUND_LIGHTING_RGBA.png')
+          comp=g
+          for im in (residual,a,f):comp=Image.alpha_composite(comp,im)
+          comp.save(p/'02_SOURCE_LAYER_COMPOSITE.png')
+          names=['GROUND_RGBA.png','GROUND_LIGHTING_RGBA.png','COMPOUND_RGBA.png','FOREGROUND_RGBA.png']
+          data={'schema':'tmb.g2.premium.layers.v1','size':[1280,720],'source_master_sha256':'315a5d41b0850ce3b1fa799bccf2661e93adc3cfac03a694d490ad50a07322b0','source_master_kind':'editable_original_TS_source_archive_NOT_BLENDER','gameplay_active':False,'source_commit':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','files':[{'file':n,'sha256':H(n)} for n in names],'rgb_mae':ImageStat.Stat(ImageChops.difference(full.convert('RGB'),comp.convert('RGB'))).mean,'transparent_pixels':sum(1 for v in comp.getchannel('A').getdata() if v<250),'status':'SOURCE_STUDY_ONLY_NOT_OWNER_ACCEPTED','limits':'Original alpha layers direct rendering excludes opaque GTAO post; source grouped foliage is not depth-sorted foreground; no gameplay or canonical footprint mapping.'}
+          (p/'layer_manifest.json').write_text(json.dumps(data,indent=2))
+          print('SOURCE_LAYER_COMPOSITE_MEASURED',data['rgb_mae'])
+          PY
+          (cd "$P/transfer"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: JX3D-direct-central-source-study-${{ github.sha }}
+          path: ${{ runner.temp }}/jx3d-original/transfer/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Existing Godot registered texture fixture (no canonical map)
+        if: ${{ steps.original_layers.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/jx3d-original/transfer"
+          OUT="$RUNNER_TEMP/jx3d-native-review"
+          mkdir -p "$OUT"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          bash tools/qa/install_godot_linux.sh
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
+          DATA="$(mktemp -d "$RUNNER_TEMP/jx3d-native-data.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          XDG_DATA_HOME="$DATA" TMB_G2_PREMIUM_LAYER_ROOT="$P" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 300s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/native-layer.log"
+          grep 'G2_PREMIUM_LAYER_CAPTURE_PASS' "$OUT/native-layer.log"
+          cp "$P/layer_manifest.json" "$OUT/"
+          (cd "$OUT"; sha256sum *.png *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: JX3D-direct-native-preview-${{ github.sha }}
+          path: ${{ runner.temp }}/jx3d-native-review/
+          if-no-files-found: warn
+          retention-days: 30
