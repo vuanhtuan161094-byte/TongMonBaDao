@@ -1123,7 +1123,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         _cj01_panel(building_operation_panel,"panel_jade",Color(1,1,1,0.98))
         _cj01_panel(surface,"panel_ivory")
         building_operation_title.add_theme_color_override("font_color",Color("fff0d0"))
-        CJ02_LIVING.native_title(building_operation_title,SECT_UI_THEME.font_face("display"),32)
+        CJ02_LIVING.native_title(building_operation_title,SECT_UI_THEME.font_face("display"),SECT_UI_THEME.DISPLAY_WINDOW_SIZE)
         CJ02_LIVING.set_frame_motion(building_operation_panel,VIS_QUALITY.effects_enabled,not VIS_QUALITY.reduced_motion,Vector2(96,92))
         var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
         var flower_art := _cj01_texture("cj08_magnolia")
@@ -1135,9 +1135,11 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         floral.texture = flower_art
         floral.position = Vector2(21,8)
         floral.size = Vector2(64,50)
-        floral.show()
-        building_operation_title.position.x = 92.0
-        building_operation_title.size.x = 930.0
+        var painted_header := CJ02_LIVING.native_header(building_operation_panel,building_operation_title)
+        floral.visible = not painted_header
+        if not painted_header:
+            building_operation_title.position.x = 92.0
+            building_operation_title.size.x = 930.0
     else:
         CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
         CJ02_LIVING.clear_native_frame(building_operation_panel)

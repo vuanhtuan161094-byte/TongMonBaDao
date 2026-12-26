@@ -22,12 +22,14 @@ const ILLUSTRATION_SCRIPT = preload("res://src/presentation/uiux/sect_facility_a
 
 # A bundled, Vietnamese-capable font family is staged for native evidence
 # and the Web export. Local checkout without the staged assets remains usable.
+const DISPLAY_WINDOW_SIZE := 32
+const DISPLAY_HALL_SIZE := 44
 static var _fonts: Dictionary = {}
 static func font_face(role: String = "body") -> Font:
 	if _fonts.has(role):
 		return _fonts[role]
-	# CJ09 candidate: one shared Unicode display face. Never fetch at runtime.
-	# Until the owner approves, only the debug Celestial review requests it.
+	# CJ10 owner-approved Charm Bold display identity. Never fetch at runtime.
+	# Native acceptance is still open; only the debug Celestial review requests it.
 	if role == "display":
 		var display_path := "res://art/uiux/fonts/Charm-Bold.ttf"
 		if ResourceLoader.exists(display_path,"FontFile"):

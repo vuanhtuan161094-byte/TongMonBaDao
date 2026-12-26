@@ -1,0 +1,58 @@
+{
+  "status": "OWNER_APPROVED_DISPLAY_NATIVE_VISUAL_OPEN",
+  "intake_head": "2f33fb9641f268e75eca43c15474905972e980a5",
+  "master": {
+    "drive_id": "1aeL3UlyTr3ktFq3YPYJrfv4LHufWAyG2",
+    "sha256": "7f9c5f134d8786824721075e975f8c4352bd8d10b717a6850c962a442ee0e854",
+    "bytes": 849976,
+    "files": 15,
+    "preview_drive_id": "1quTkbOk2xrRIsL_kZ3gF-b6jQTgnaO56",
+    "preview_sha256": "eadb4a7e60b8504a18807bea83ec8c84591755447697bb0c1fe146154e1367c4"
+  },
+  "header": {
+    "height": 76,
+    "caps": [
+      80,
+      55
+    ],
+    "center": 45,
+    "width_inspections": [
+      240,
+      320,
+      440,
+      620,
+      900
+    ],
+    "no_baked_text": true
+  },
+  "font": {
+    "name": "Charm Bold",
+    "source_sha256": "6e1fa92fda7ab74fcce8ed5d7a9de10a0fb43d777590e8ef9f6931da6e932481",
+    "window_px": 32,
+    "hall_px": 44
+  },
+  "sources": [
+    {
+      "drive_id": "19UypY8v6ujOS7IJURTlPY7pkn_rlNCKB",
+      "sha256": "1381d4b89a8cfac5cfc14d3193a4ae4f0a5314f7836f715fbcd81e33a8581ff1"
+    },
+    {
+      "drive_id": "1SAUfJkoGobp1orhrooqY2tQ-KJXHbvQq",
+      "sha256": "ebfea539d9f1a7dcb430786756ccceedc6bd406c179735a3cc4e8f5f4b90e995"
+    }
+  ],
+  "git_blobs": [
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj10_header_cloud_cap.png",
+      "sha": "b05dff8560cca3cdf788f5a576b208af73284553"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj10_header_flower_cap.png",
+      "sha": "9c3fc0909f8a6afb4b2f8c950c0637a3a830e4b6"
+    },
+    {
+      "path": "godot/art/uiux/celestial_jade_native/cj10_header_jade_center.png",
+      "sha": "dd091a4e9235e3823aada2c35b62af825d8a645e"
+    }
+  ]
+}

@@ -176,7 +176,8 @@ static func native_style(key: String, tint: Color = Color.WHITE) -> StyleBoxText
 static func native_frame(control: Control, large_shell: bool, tint: Color = Color.WHITE) -> void:
     # The elaborate source corners require at least 190 x 169; compact
     # controls use a separate quiet ivory texture rather than crushed corners.
-    if large_shell:
+    var use_large := large_shell and control.size.x >= 191.0 and control.size.y >= 170.0
+    if use_large:
         var body := native_style("cj08_jade_body",tint)
         var trim_style := native_style("cj08_jade_trim",tint)
         if body != null and trim_style != null:
@@ -194,7 +195,7 @@ static func native_frame(control: Control, large_shell: bool, tint: Color = Colo
             trim.show()
             return
     clear_native_frame(control)
-    var style := native_style("panel_jade" if large_shell else "panel_ivory",tint)
+    var style := native_style("panel_jade" if use_large else "panel_ivory",tint)
     if style != null:
         control.add_theme_stylebox_override("panel",style)
 
@@ -202,9 +203,103 @@ static func clear_native_frame(control: Control) -> void:
     var trim := control.get_node_or_null("CJ08PaintedTrim") as Panel
     if trim != null:
         trim.hide()
+    clear_native_header(control)
 
-# Lettering is artwork only for the two exact static Vietnamese headings.
-# Keep the native label and its text; no dynamic item or value baked into art.
+# CJ10: fixed painted end caps and stretchable jade center, no lettering
+# baked into art. Host retains the actual Unicode Label and its commands.
+const HEADER_CAP_LEFT := 80.0
+const HEADER_CAP_RIGHT := 55.0
+const HEADER_HEIGHT := 76.0
+const HEADER_KEYS := ["cj10_header_flower_cap","cj10_header_jade_center","cj10_header_cloud_cap"]
+
+static func clear_native_header(panel: Control) -> void:
+    var header := panel.get_node_or_null("CJ10PaintedHeader") as Control
+    if header != null:
+        header.hide()
+    if not panel.has_meta("cj10_header_layout"):
+        return
+    var saved: Dictionary = panel.get_meta("cj10_header_layout")
+    var title := saved.get("title") as Label
+    if is_instance_valid(title):
+        title.position = saved["title_position"]
+        title.size = saved["title_size"]
+    var caption := saved.get("caption") as Label
+    if is_instance_valid(caption):
+        caption.position = saved["caption_position"]
+        caption.size = saved["caption_size"]
+    panel.remove_meta("cj10_header_layout")
+
+static func native_header(panel: Control, title: Label) -> bool:
+    clear_native_header(panel)
+    if panel.size.y < 82.0 or title.text.is_empty():
+        return false
+    var face := title.get_theme_font("font")
+    var px := title.get_theme_font_size("font_size")
+    if face == null or px != 32:
+        return false
+    var text_width := ceilf(face.get_string_size(title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x)
+    var text_height := ceilf(face.get_height(px))
+    var width := maxf(260.0,text_width+160.0)
+    if width > minf(900.0,panel.size.x-280.0) or text_height > 66.0:
+        return false
+    var caption: Label
+    for child in panel.get_children():
+        var other := child as Label
+        if other != null and other != title and other.visible and absf(other.position.y-57.0)<1.0 and absf(other.position.x-30.0)<1.0:
+            if caption != null:
+                return false
+            caption = other
+    var caption_x := 24.0+width+14.0
+    var caption_width := minf(1048.0,panel.size.x-230.0)-caption_x
+    if caption != null:
+        var caption_face := caption.get_theme_font("font")
+        if caption_width <= 0.0 or caption_face == null or caption_face.get_string_size(caption.text,HORIZONTAL_ALIGNMENT_LEFT,-1,caption.get_theme_font_size("font_size")).x > caption_width:
+            return false
+    var textures: Array[Texture2D] = []
+    for key in HEADER_KEYS:
+        var texture := native_texture(str(key))
+        if texture == null:
+            return false
+        textures.append(texture)
+    var header := panel.get_node_or_null("CJ10PaintedHeader") as Control
+    if header == null:
+        header = Control.new()
+        header.name = "CJ10PaintedHeader"
+        header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        header.focus_mode = Control.FOCUS_NONE
+        panel.add_child(header)
+        panel.move_child(header,title.get_index())
+    header.position = Vector2(24,0)
+    header.size = Vector2(width,HEADER_HEIGHT)
+    var widths := [HEADER_CAP_LEFT,width-HEADER_CAP_LEFT-HEADER_CAP_RIGHT,HEADER_CAP_RIGHT]
+    var x := 0.0
+    for i in range(3):
+        var part := header.get_node_or_null("PaintedPart%d" % i) as TextureRect
+        if part == null:
+            part = TextureRect.new()
+            part.name = "PaintedPart%d" % i
+            part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+            part.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+            part.stretch_mode = TextureRect.STRETCH_SCALE
+            header.add_child(part)
+        part.texture = textures[i]
+        part.position = Vector2(x,0)
+        part.size = Vector2(float(widths[i]),HEADER_HEIGHT)
+        x += float(widths[i])
+    var saved := {"title":title,"title_position":title.position,"title_size":title.size}
+    if caption != null:
+        saved["caption"] = caption
+        saved["caption_position"] = caption.position
+        saved["caption_size"] = caption.size
+        caption.position = Vector2(caption_x,42)
+        caption.size.x = caption_width
+    panel.set_meta("cj10_header_layout",saved)
+    title.position = Vector2(24.0+HEADER_CAP_LEFT,48.0-text_height*0.5)
+    title.size = Vector2(width-HEADER_CAP_LEFT-HEADER_CAP_RIGHT,text_height)
+    header.show()
+    return true
+
+# Retire old title images; the actual native Label remains the authority.
 static func clear_legacy_title_art(label: Label) -> void:
     # CJ09: all headings are native Unicode labels. Static CJ08 artwork is
     # retained as review evidence only, never selected by title string.

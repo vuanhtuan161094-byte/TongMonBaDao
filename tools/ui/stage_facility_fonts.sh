@@ -16,7 +16,8 @@ done
 if [[ -f /usr/share/doc/fonts-noto-core/copyright ]]; then
   cp /usr/share/doc/fonts-noto-core/copyright "$target/NOTICES.txt"
 fi
-# Opt-in build-time candidate only; the Web runtime has no network font fetch.
+# Owner-approved display face, opt-in review build staging until native acceptance.
+# The Web runtime has no network font fetch.
 if [[ "${TMB_CJ09_FONT_CANDIDATE:-}" == charm ]]; then
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT

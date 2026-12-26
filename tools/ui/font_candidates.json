@@ -1,7 +1,7 @@
 {
   "upstream_repository": "google/fonts",
   "revision": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
-  "status": "source_audition_complete_owner_approval_open",
+  "status": "owner_approved_charm_display_native_acceptance_open",
   "license": "SIL OFL 1.1",
   "coverage": {
     "nfc_characters": 196,
@@ -219,6 +219,16 @@
     "max_nfd_advance_delta": 0,
     "render_engine": "Pillow RAQM/FreeType/HarfBuzz",
     "native_review": "OPEN",
-    "owner_approval": "OPEN"
+    "owner_approval": "APPROVED_CHARM_BOLD"
+  },
+  "selected_display": {
+    "id": "charm",
+    "approved": "2026-12-26",
+    "window_px": 32,
+    "hall_px": 44,
+    "body": "Noto Sans",
+    "secondary": "Noto Serif Bold",
+    "rollout": "celestial_debug_only",
+    "runtime_acceptance": "OPEN"
   }
 }
