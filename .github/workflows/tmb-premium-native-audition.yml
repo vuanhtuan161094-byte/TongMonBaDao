@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -2086,5 +2086,210 @@ jobs:
         with:
           name: dasheng-r52-runtime-sealed-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: ${{ runner.temp }}/dasheng-r52.cms
+          retention-days: 5
+          if-no-files-found: error
+
+  dasheng-r53-public-runtime-kit:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /godot/
+            /tools/qa/
+            /tools/game-production/character-studio/
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tmb-godot/godot.zip
+          key: tmb-godot-linux-4.8-df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+      - name: Restore pinned public engine (no Drive, no private credentials)
+        run: |
+          set -euo pipefail
+          export TMB_GODOT_ARCHIVE="$RUNNER_TEMP/tmb-godot/godot.zip"
+          bash tools/qa/install_godot_linux.sh
+      - name: Package tracked public game and exact engine for private offline execution
+        id: pack
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/r53-kit"
+          mkdir -p "$O/stage/project" "$O/stage/engine" "$O/parts"
+          # Only files already tracked in the public repository; no .git, private
+          # inputs, Actions secret, cache directory, or rendered source-derived assets.
+          git archive HEAD godot tools/qa tools/game-production/character-studio | tar -xf - -C "$O/stage/project"
+          cp "$RUNNER_TEMP/tmb-godot/godot.zip" "$O/stage/engine/godot.zip"
+          export O
+          godot --headless --version > "$O/stage/engine/version.txt"
+          git rev-parse HEAD > "$O/stage/project/checkout_commit.txt"
+          tar -C "$O/stage" -cf - engine project | gzip -1 > "$O/runtime-kit.tar.gz"
+          python3 - <<'PY'
+          import os,pathlib,hashlib,json
+          o=pathlib.Path(os.environ["O"]);p=o/"runtime-kit.tar.gz"
+          sha=lambda p:hashlib.file_digest(p.open("rb"),"sha256").hexdigest()
+          parts=[]
+          with p.open("rb") as f:
+              while b:=f.read(48*1024*1024):
+                  name="part-%02d.bin"%(len(parts)+1);q=o/"parts"/name
+                  q.write_bytes(b)
+                  parts.append({"name":name,"bytes":len(b),"sha256":sha(q)})
+          assert 1<=len(parts)<=18
+          manifest={"source_commit":os.environ["GITHUB_SHA"],"archive_bytes":p.stat().st_size,"archive_sha256":sha(p),"engine_sha256":"df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893","parts":parts,"private_assets_included":False}
+          (o/"manifest.json").write_text(json.dumps(manifest,indent=2))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("parts="+str(len(parts))+"\n")
+          print("R53_PUBLIC_RUNTIME_KIT",len(parts),p.stat().st_size,manifest["archive_sha256"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r53-public-kit-manifest-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/manifest.json
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 1 }}
+        with:
+          name: dasheng-r53-public-kit-01-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-01.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 2 }}
+        with:
+          name: dasheng-r53-public-kit-02-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-02.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 3 }}
+        with:
+          name: dasheng-r53-public-kit-03-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-03.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 4 }}
+        with:
+          name: dasheng-r53-public-kit-04-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-04.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 5 }}
+        with:
+          name: dasheng-r53-public-kit-05-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-05.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 6 }}
+        with:
+          name: dasheng-r53-public-kit-06-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-06.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 7 }}
+        with:
+          name: dasheng-r53-public-kit-07-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-07.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 8 }}
+        with:
+          name: dasheng-r53-public-kit-08-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-08.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 9 }}
+        with:
+          name: dasheng-r53-public-kit-09-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-09.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 10 }}
+        with:
+          name: dasheng-r53-public-kit-10-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-10.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 11 }}
+        with:
+          name: dasheng-r53-public-kit-11-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-11.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 12 }}
+        with:
+          name: dasheng-r53-public-kit-12-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-12.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 13 }}
+        with:
+          name: dasheng-r53-public-kit-13-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-13.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 14 }}
+        with:
+          name: dasheng-r53-public-kit-14-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-14.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 15 }}
+        with:
+          name: dasheng-r53-public-kit-15-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-15.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 16 }}
+        with:
+          name: dasheng-r53-public-kit-16-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-16.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 17 }}
+        with:
+          name: dasheng-r53-public-kit-17-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-17.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ fromJSON(steps.pack.outputs.parts) >= 18 }}
+        with:
+          name: dasheng-r53-public-kit-18-${{ github.sha }}
+          path: ${{ runner.temp }}/r53-kit/parts/part-18.bin
+          compression-level: 0
           retention-days: 5
           if-no-files-found: error
