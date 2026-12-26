@@ -90,6 +90,10 @@ func _run() -> void:
     if DirAccess.make_dir_recursive_absolute(out) != OK:
         _fail("Cannot create QA output directory: " + out)
         return
+    if OS.get_environment("TMB_MC01_FEASIBILITY") == "1":
+        var probe: RefCounted = load("res://tests/presentation/eco07_mc01_component_probe.gd").new()
+        await probe.call("run",self,out)
+        return
     # TSM05 uses the existing native capture runner, not a new studio.
     # This source-only gate deliberately does not initialize old map gameplay.
     if OS.get_environment("TMB_TSM05_SOURCE_CAPTURE")=="1":

@@ -719,6 +719,31 @@ jobs:
           path: ${{ runner.temp }}/ui-alchemy-review/
           if-no-files-found: warn
           retention-days: 14
+      - name: MC01 native component feasibility via existing ECO07
+        if: ${{ success() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-mc01-feasibility]') }}
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          OUT="$RUNNER_TEMP/ui-mc01-feasibility"
+          mkdir -p "$OUT"
+          printf 'source_sha=%s\n' "$GITHUB_SHA" > "$OUT/source-sha.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          DATA="$(mktemp -d "$RUNNER_TEMP/ui-mc01.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          XDG_DATA_HOME="$DATA" TMB_MC01_FEASIBILITY=1 LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 120s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          grep -F 'MC01_NATIVE_COMPONENT_FEASIBILITY_COMPLETE' "$OUT/capture.log"
+          test -s "$OUT/mc01-feasibility.json"
+          test "$(find "$OUT" -maxdepth 1 -name '*.png' | wc -l)" -eq 8
+          (cd "$OUT" && sha256sum *.png *.tres *.tscn mc01-feasibility.json source-sha.txt > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-mc01-feasibility]') }}
+        with:
+          name: ui-mc01-feasibility-${{ github.sha }}
+          path: ${{ runner.temp }}/ui-mc01-feasibility/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Explicit Imperial native spatial numerical contract
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-spatial-qa]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_space_test.gd

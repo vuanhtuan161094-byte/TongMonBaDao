@@ -214,6 +214,19 @@ static func native_item(id: StringName, profile: Resource = null) -> Texture2D:
     # Exact resource-ID mapping only; no gameplay or grade aliases.
     return native_texture("item_"+str(id),profile)
 
+# Explicit refresh of one preview profile; no global cache reset.
+static func invalidate_profile(profile: Resource) -> void:
+    if profile == null:
+        return
+    var id := str(profile.get_instance_id())
+    for key in _native_styles.keys():
+        if str(key).begins_with(id+"|"):
+            _native_styles.erase(key)
+    for cache: Dictionary in [_themes,_native_themes]:
+        for key in cache.keys():
+            if str(key).begins_with(id+"/"):
+                cache.erase(key)
+
 static func native_style(key: String, tint: Color = Color.WHITE, profile: Resource = null) -> StyleBox:
     var p: ArtProfile = _profile(profile)
     var cache_key := str(p.get_instance_id())+"|"+key+"|"+str(tint)
