@@ -10,6 +10,41 @@ var forge_disposal_pending: bool=false
 func _init() -> void:
     call_deferred("_run")
 
+# Registered 2.5D layer preview only: never initialize simulation, Save,
+# or canonical map. Reuse this existing native capture runner.
+func _capture_g2_premium_layers(out: String, source: String) -> void:
+    var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(source.path_join("layer_manifest.json")))
+    if not raw is Dictionary or raw.get("schema")!="tmb.g2.premium.layers.v1" or raw.get("gameplay_active",true):
+        _fail("G2 premium layer manifest invalid.")
+        return
+    var files: Array=raw.get("files",[])
+    if files.size()!=4:
+        _fail("G2 premium layer count invalid.")
+        return
+    DisplayServer.window_set_size(Vector2i(1280,720))
+    root.size=Vector2i(1280,720)
+    var host:=Node2D.new()
+    root.add_child(host)
+    for row: Dictionary in files:
+        var path:=source.path_join(str(row["file"]))
+        if FileAccess.get_sha256(path)!=str(row["sha256"]):
+            _fail("G2 premium layer digest mismatch.")
+            return
+        var im:=Image.load_from_file(path)
+        if im==null or im.get_size()!=Vector2i(1280,720):
+            _fail("G2 premium layer size invalid.")
+            return
+        var sprite:=Sprite2D.new()
+        sprite.texture=ImageTexture.create_from_image(im)
+        sprite.centered=false
+        host.add_child(sprite)
+    for _i in range(15):
+        await process_frame
+    if not await _capture(out.path_join("05_GODOT_LAYER_COMPOSITE.png")):
+        return
+    print("G2_PREMIUM_LAYER_CAPTURE_PASS four actual textures; review only")
+    quit(0)
+
 func _run() -> void:
     if DisplayServer.get_name() == "headless":
         _fail("Xvfb display absent: headless is NOT valid rasterized GUI evidence.")
@@ -26,6 +61,10 @@ func _run() -> void:
     # This source-only gate deliberately does not initialize old map gameplay.
     if OS.get_environment("TMB_TSM05_SOURCE_CAPTURE")=="1":
         await _capture_tsm05_source(out)
+        return
+    var premium_root := OS.get_environment("TMB_G2_PREMIUM_LAYER_ROOT")
+    if not premium_root.is_empty():
+        await _capture_g2_premium_layers(out,premium_root)
         return
     _cleanup()
     var living_sect_source := OS.get_environment("TMB_LIVING_SECT_SAVE")

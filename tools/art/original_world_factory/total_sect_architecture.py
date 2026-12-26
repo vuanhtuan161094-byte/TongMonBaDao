@@ -7,7 +7,7 @@ from mathutils import Vector, Matrix
 src,beauty,root,out,deps,group=sys.argv[sys.argv.index('--')+1:]
 src,beauty,root,out,deps=map(Path,(src,beauty,root,out,deps))
 sys.path.insert(0,str(deps))
-from PIL import Image,ImageDraw,ImageOps,ImageEnhance
+from PIL import Image,ImageDraw,ImageOps,ImageEnhance,ImageChops,ImageStat
 out.mkdir(parents=True,exist_ok=True)
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -133,9 +133,20 @@ M['water'].node_tree.links.new(wn.outputs['Fac'],wb.inputs['Height'])
 M['water'].node_tree.links.new(wb.outputs['Normal'],wp.inputs['Normal'])
 groups={'B':['linh_forest','mine'],'G2':['talisman_study','formation_study']}
 G2=group=='G2'
-G2T=G2 and os.environ.get('TMB_G2_TALISMAN_REFINE')=='1'
+G2P=G2 and os.environ.get('TMB_G2_PREMIUM')=='1'
+G2T=G2 and (G2P or os.environ.get('TMB_G2_TALISMAN_REFINE')=='1')
 if G2T:groups['G2']=['talisman_study']
-revision='G2_TALISMAN_R2_SOURCE_CANDIDATE' if G2T else ('G2_WORKSPACE_SOURCE_CANDIDATE' if G2 else 'TSA04_TERRAIN_CLOSURE')
+revision='G2_JX3D_PREMIUM_R3_SOURCE_CANDIDATE' if G2P else ('G2_TALISMAN_R2_SOURCE_CANDIDATE' if G2T else ('G2_WORKSPACE_SOURCE_CANDIDATE' if G2 else 'TSA04_TERRAIN_CLOSURE'))
+if G2P:
+    premium=Path(os.environ['TMB_G2_PREMIUM_INPUT'])
+    prior=json.loads((premium/'r2'/'receipt.json').read_text())
+    assert sha(next((premium/'r2').glob('*.blend')))==prior['master_sha256']=='448ab3308d736dce6851fcd2dd449557dc6565778a4f930e211fd48156d2b125'
+    minerals=premium/'G1_GRID_JX3D_MINERALS_RGB.png'
+    assert sha(minerals)=='78ee652a93fd71fbc06477b5971eef3b09d9025bb64573e24acd62905857e205'
+    srcman=json.loads((premium/'JX3D_SOURCE_MANIFEST.json').read_text())
+    assert srcman['commit']=='3882274d58905ed8f01ed8d6dd57eb2c1db53c08' and srcman['tree']=='0fa06433693d9f48f2ceb6b42c03202cecc9057f'
+    source_pins={r['path']:r['sha256'] for r in srcman['records']}
+    assert len(source_pins)==177
 sizes={'gate':(72,54),'main_hall':(80,68),'cultivation':(60,52),'ren_than_duong':(64,54),
        'forge':(64,54),'spirit_field':(66,54),'linh_forest':(66,60),'mine':(68,58),
        'warehouse':(62,50),'residence':(70,58),'medicine':(60,50),'guidance':(60,50),
@@ -424,9 +435,13 @@ def build(key):
         # No actual seats, job slots, building IDs or new paid capacity.
         pave(0,-2,30,27,'work');pave(0,-15,8,8,'axis');pave(0,13,36,9,'court')
         asset(A(2,'JX3D academy reading hall'),'scripture preparation hall',0,13,25,11,maxh=8.5)
-        instance(gallery,'writing hall portico',0,7,.06,(1.25,1.0,1.0))
+        if G2P:
+            for side in (-1,1):
+                asset(E(7,'Minh Duc Thu Vien · cloister'),'source tiled writing portico',side*6.0,7,11.6,4.7,maxh=4.5)
+        else:instance(gallery,'writing hall portico',0,7,.06,(1.25,1.0,1.0))
         for side in (-1,1):
-            arcade(side*16,0,.94,90)
+            if G2P:asset(E(7,'Minh Duc Thu Vien · cloister.001'),'source tiled side writing shelter',side*16,0,4.7,12.5,rot=90,maxh=4.2)
+            else:arcade(side*16,0,.94,90)
             house(side*16,13,8,7)
             # Two visually readable writing worktables under each wing.
             # The existing R11 preparation table is reused without editing.
@@ -476,6 +491,23 @@ def build(key):
                 box('brush handle',x,cy-.48,1.18,.16,1.1,.13,'darkwood')
             r2_notes.append('R2 visible focal writing bench and scroll; preserve roof and side modules, no new game station or map placement')
         features=['AM reading hall and R11 covered preparation modules','large paper and cinnabar sample surfaces','open access around central working area' if G2T else 'open central delivery aisle']
+        if G2P:
+            # Reuse actual JX3D-derived source modules, not proxy shapes.
+            # Context is a noninteractive preview, not additional G1 plots.
+            for side in (-1,1):
+                for yy in (-16,-4,9,17):
+                    tree(side*20.0,yy,5.6 if yy<0 else 6.9,'Maple' if yy==9 else 'Oak',rot=side*(23+yy))
+                    garden(side*20.7,yy+1,4.2)
+                for yy in (-22,-9,5,19,28):
+                    tree(side*(29+2*rng.random()),yy,7.8,'Maple' if yy==5 else 'Oak',rot=rng.uniform(0,360))
+                    asset(E(4,'Grass, shrubs and flowers'),'source understorey',side*26.5,yy,7.4,5.6,maxh=1.9)
+            for xx in (-23,-12,0,12,23):
+                tree(xx,28,8.0,'Oak' if xx!=12 else 'Maple',rot=rng.uniform(0,360))
+            for ix in (-1,0,1):
+                for iy in (-1,0,1):
+                    if ix==iy==0:continue
+                    asset(E(2,'Source dry ground — static color bake'),'premium context ground',ix*W,iy*H,W+.06,H+.06,z=-.108,flat=True)
+            r2_notes.append('Real JX3D tiled cloisters and clustered EM foliage; flat context only, no gameplay geometry')
         r2_notes.append('G2 art-only talisman workstation study; actual orders belong to primary r24_forge')
     elif key=='formation_study':
         # Art-only reusable formation courtyard. Actual life formation orders
@@ -586,9 +618,47 @@ def build(key):
     target=out/key;target.mkdir(exist_ok=True)
     iw=2048;ih=round(iw*H/W)
     tile=patch.resize((352,352),Image.Resampling.LANCZOS)
+    if G2P:
+        # Actual original EM01 color bake. Transfer authored material base
+        # color to emission for a neutral top-view raster, no baked shadows
+        # or second lighting pass in the albedo.
+        c,_=E(1,'Flagstones')
+        bake=bpy.data.scenes.new('G2_PREMIUM_SOURCE_FLAGSTONE_BAKE')
+        inst=bpy.data.objects.new('EM01 exact source flagstones',None);bake.collection.objects.link(inst)
+        inst.instance_type='COLLECTION';inst.instance_collection=c
+        swapped=[]
+        for ob in c.all_objects:
+            if ob.type!='MESH':continue
+            for slot in ob.material_slots:
+                old=slot.material
+                if old is None:continue
+                mc=old.copy();mc.use_nodes=True;nt=mc.node_tree
+                bs=next((n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'),None)
+                if bs is None:continue
+                em=nt.nodes.new('ShaderNodeEmission');base=bs.inputs['Base Color']
+                if base.is_linked:nt.links.new(base.links[0].from_socket,em.inputs['Color'])
+                else:em.inputs['Color'].default_value=base.default_value
+                nt.links.new(em.outputs[0],next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL').inputs['Surface'])
+                swapped.append((slot,old));slot.material=mc
+        cd=bpy.data.cameras.new('G2 source top');cd.type='ORTHO';cd.ortho_scale=25.2
+        co=bpy.data.objects.new('G2 source top',cd);bake.collection.objects.link(co)
+        co.location=(0,0,45);co.rotation_euler=(0,0,0);bake.camera=co
+        bake.render.engine='CYCLES';bake.cycles.samples=8
+        bake.render.resolution_x=2048;bake.render.resolution_y=1704;bake.render.resolution_percentage=100
+        bake.render.film_transparent=True;bake.render.image_settings.file_format='PNG';bake.render.image_settings.color_mode='RGBA'
+        bake.view_settings.view_transform='Standard'
+        source_tile=target/'EM01_SOURCE_FLAGSTONE_COLOR.png'
+        bake.render.filepath=str(source_tile);bpy.ops.render.render(scene=bake.name,write_still=True)
+        for slot,old in reversed(swapped):slot.material=old
+        bpy.data.scenes.remove(bake)
+        stone=Image.open(source_tile).convert('RGBA').crop((350,300,1698,1404))
+        assert ImageStat.Stat(stone.getchannel('A')).mean[0]>200,'source flagstone coverage'
+        tile=Image.new('RGB',stone.size,(119,110,101));tile.paste(stone,(0,0),stone)
+        tile=tile.resize((1120,920),Image.Resampling.LANCZOS)
     atlas=Image.new('RGB',(iw,ih))
-    for iy,y in enumerate(range(0,ih,352)):
-        for ix,x in enumerate(range(0,iw,352)):
+    tw,th=tile.size
+    for iy,y in enumerate(range(0,ih,th)):
+        for ix,x in enumerate(range(0,iw,tw)):
             t=ImageOps.mirror(tile) if ix%2 else tile
             if iy%2:t=ImageOps.flip(t)
             atlas.paste(t,(x,y))
@@ -600,6 +670,7 @@ def build(key):
     def ellipse(x,y,r,col,stroke,fill=None):
         d.ellipse([xy(x-r,y+r),xy(x+r,y-r)],outline=col,width=max(1,round(stroke*iw/W)),fill=fill)
     for x,y,w,h,style in regions:
+        if G2P:continue # source stone/grout instead of graphic board outlines
         rect(x,y,w-.25,h-.25,dark,.18 if style=='plain' else .28)
         if style in ('axis','court','ceremony','formation'):
             rect(x,y,w-.85,h-.85,gold,.14)
@@ -652,9 +723,63 @@ def build(key):
         for loop in path_mesh.data.loops:
             x,y,z=path_mesh.data.vertices[loop.vertex_index].co
             puv.data[loop.index].uv=((x+hw)/W,(y+hh)/H)
-    for ob in original.objects:
-        if ob.type=='LIGHT' and not ob.hide_render:
-            dup=ob.copy();dup.parent=None;dup.matrix_world=ob.matrix_world;site.objects.link(dup)
+    if G2P:
+        # Reuse exact source-derived mineral texture from verified G1 River.
+        # Blender-space equivalent of finish.ts skew and three scales. Keep
+        # authored maps/vertex colors, add only material variation and relief.
+        grain=bpy.data.images.load(str(minerals),check_existing=False)
+        grain.colorspace_settings.name='Non-Color';grain.pack()
+        material_names=[]
+        materials=set()
+        for ob in site.objects:
+            objs=ob.instance_collection.all_objects if ob.instance_type=='COLLECTION' and ob.instance_collection else [ob]
+            for child in objs:
+                if child.type=='MESH' and not any(k in child.name.lower() for k in ('canopy','foliage','leaf','grass','flowers')):
+                    materials.update(m for m in child.data.materials if m and m.use_nodes)
+        for m in sorted(materials,key=lambda m:m.name):
+            nt=m.node_tree;bs=next((n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'),None)
+            if bs is None or bs.inputs['Alpha'].is_linked or bs.inputs['Alpha'].default_value<.99:continue
+            # Existing authored textures and normals are retained, as in JX3D.
+            base=bs.inputs['Base Color'];old=base.links[0].from_socket if base.is_linked else None
+            geo=nt.nodes.new('ShaderNodeTexCoord')
+            sep=nt.nodes.new('ShaderNodeSeparateXYZ');nt.links.new(geo.outputs['Object'],sep.inputs[0])
+            def f(op,a,b):
+                n=nt.nodes.new('ShaderNodeMath');n.operation=op
+                for i,v in enumerate((a,b)):
+                    if isinstance(v,(int,float)):n.inputs[i].default_value=v
+                    else:nt.links.new(v,n.inputs[i])
+                return n.outputs[0]
+            u=f('ADD',sep.outputs['X'],f('MULTIPLY',sep.outputs['Z'],.75))
+            v=f('SUBTRACT',sep.outputs['Y'],f('MULTIPLY',sep.outputs['Z'],.87))
+            uv=nt.nodes.new('ShaderNodeCombineXYZ');nt.links.new(u,uv.inputs[0]);nt.links.new(v,uv.inputs[1])
+            samples=[]
+            for scale in (.043,.171,.322):
+                sca=nt.nodes.new('ShaderNodeVectorMath');sca.operation='SCALE';sca.inputs['Scale'].default_value=scale;nt.links.new(uv.outputs[0],sca.inputs[0])
+                im=nt.nodes.new('ShaderNodeTexImage');im.image=grain;im.extension='REPEAT';nt.links.new(sca.outputs[0],im.inputs['Vector'])
+                ch=nt.nodes.new('ShaderNodeSeparateColor');nt.links.new(im.outputs['Color'],ch.inputs[0]);samples.append(ch)
+            variation=.96
+            for channel,weight in [(samples[0].outputs['Red'],.37),(samples[1].outputs['Red'],.55),(samples[1].outputs['Blue'],.53),(samples[2].outputs['Red'],.36)]:
+                variation=f('ADD',variation,f('MULTIPLY',f('SUBTRACT',channel,.5),weight))
+            mul=nt.nodes.new('ShaderNodeMixRGB');mul.blend_type='MULTIPLY';mul.inputs[0].default_value=1
+            if old:nt.links.new(old,mul.inputs[1])
+            else:mul.inputs[1].default_value=base.default_value
+            nt.links.new(variation,mul.inputs[2]);nt.links.new(mul.outputs[0],base)
+            if not bs.inputs['Normal'].is_linked:
+                bump=nt.nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.20;bump.inputs['Distance'].default_value=.035
+                nt.links.new(samples[1].outputs['Red'],bump.inputs['Height']);nt.links.new(bump.outputs[0],bs.inputs['Normal'])
+            material_names.append(m.name)
+        # Source afternoon sun direction (-100,91.25,43.5), converted Y-up
+        # to Blender Z-up. Intensities adapted to Cycles, not WebGPU parity.
+        scene.world=bpy.data.worlds.new('G2 warm daylight sky');scene.world.use_nodes=True
+        bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.69,.79,1,1);bg.inputs[1].default_value=.40
+        light=bpy.data.lights.new('JX3D afternoon sunlight','SUN');light.energy=3.0;light.color=(1,.90,.72);light.angle=math.radians(5)
+        sun=bpy.data.objects.new(light.name,light);site.objects.link(sun);sun.location=(-100,-43.5,91.25)
+        sun.rotation_euler=(-sun.location).to_track_quat('-Z','Y').to_euler()
+        r2_notes.append('Direct mineral texture; source-derived three-scale material variation, warm sun and cool sky; Cycles indirect/contact shadow, not exact GTAO')
+    else:
+        for ob in original.objects:
+            if ob.type=='LIGHT' and not ob.hide_render:
+                dup=ob.copy();dup.parent=None;dup.matrix_world=ob.matrix_world;site.objects.link(dup)
     el=math.asin(13/25);direction=Vector((math.cos(el)/math.sqrt(2),-math.cos(el)/math.sqrt(2),math.sin(el)))
     def camera(name,top=False):
         d=bpy.data.cameras.new(name);d.type='ORTHO';d.clip_end=600
@@ -665,10 +790,15 @@ def build(key):
         ob.rotation_euler=(target-ob.location).to_track_quat('-Z','Y').to_euler()
         return ob
     views=[('01_GAME_SCALE',camera(key+' game scale')),('02_TOP',camera(key+' top',True))]
-    scene.render.engine='CYCLES';scene.cycles.samples=28;scene.cycles.use_denoising=True
+    if G2P:
+        jc=camera(key+' JX3D preview');target_point=Vector((0,0,4.8));pitch=math.radians(28.35);yaw=math.radians(46)
+        jc.location=target_point+Vector((math.sin(yaw)*math.cos(pitch),-math.cos(yaw)*math.cos(pitch),math.sin(pitch)))*160
+        jc.rotation_euler=(target_point-jc.location).to_track_quat('-Z','Y').to_euler()
+        views.append(('03_JX3D_CAMERA',jc))
+    scene.render.engine='CYCLES';scene.cycles.samples=64 if G2P else 28;scene.cycles.use_denoising=True
     scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
-    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.15
+    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.25 if G2P else .15
     scene.camera=views[0][1]
     bpy.ops.file.pack_all()
     master=target/(key+('_G2_CANDIDATE.blend' if G2 else '_TSA04_MASTER.blend'))
@@ -676,12 +806,50 @@ def build(key):
     rec={'status':'CANDIDATE_NOT_BEAUTY_LOCKED','revision':revision,'parent_run':51542858640,'r2_notes':r2_notes,'key':key,'site':[W,H],'planning_units':True,'features':features,'source_r11_sha256':sha(src),'source_index_sha256':sha(index),'indexed_libraries':26,'indexed_collections':2058,'restored_materials':restored_materials,'placements':placements,'new_candidate_geometry':new,'floor_quads':len(faces),'artwork_sha256':sha(atlasfile),'master_sha256':sha(master),'images':{},'note':'Independent offline composition, not integrated game or confirmed gameplay station counts; mine is exterior only.'}
     if G2:
         rec.update({'runtime_type':None,'canonical_workshop':'r24_forge','planning_only':True,'g1_master_unchanged':'172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb','new_paid_capacity':False,'new_map_placement':False,'distribution_rights':'UNVERIFIED_SOURCE_STUDY_ONLY','existing_production_master_keys':['alchemy_hall','forge','spirit_field','mine','linh_forest','warehouse']})
+    if G2P:
+        rec.update({'prior_r2_master_sha256':prior['master_sha256'],'source_commit':srcman['commit'],'source_tree':srcman['tree'],'source_pins':source_pins,'source_flagstone_color_sha256':sha(source_tile),'source_mineral_sha256':sha(minerals),'enhanced_materials':material_names,'context_visual_only':True,'camera_jx3d':[28.35,46],'lighting':'Cycles physical indirect and contact shadow; adapted source sun/sky, AgX grade; not direct WebGPU GTAO','art_scope':'isolated premium pilot; no master replacement'})
     def write():(target/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for name,cam in views:
         scene.camera=cam;scene.render.filepath=str(target/(name+'.png'))
         bpy.ops.render.render(scene=scene.name,write_still=True)
         rec['images'][name+'.png']=sha(target/(name+'.png'));write()
+    if G2P:
+        # Same game camera, actual independently rendered ground, structures,
+        # and front vegetation. Rear vegetation stays with compound to retain
+        # static ordering. Compute a visible-ground lighting residual from
+        # the actual beauty pass; not a runtime shadow map or actor occlusion.
+        scene.camera=views[0][1];scene.render.image_settings.color_mode='RGBA';scene.render.film_transparent=True
+        scene.cycles.samples=32
+        visible=[o for o in site.objects if o.type not in ('LIGHT','CAMERA') and not o.hide_render]
+        ground=[o for o in visible if o==floor or 'ground' in o.name.lower()]
+        front=[o for o in visible if o not in ground and o.instance_type=='COLLECTION' and ('EM_GLB_EM03' in o.instance_collection.name or 'EM_GLB_EM04' in o.instance_collection.name) and o.location.x-o.location.y>18]
+        architecture=[o for o in visible if o not in ground and o not in front]
+        assert ground and front and architecture
+        layers={}
+        for name,obs in [('GROUND_RGBA',ground),('COMPOUND_RGBA',architecture),('FOREGROUND_RGBA',front)]:
+            keep=set(obs)
+            for ob in visible:ob.hide_render=ob not in keep
+            f=target/(name+'.png');scene.render.filepath=str(f);bpy.ops.render.render(scene=scene.name,write_still=True)
+            layers[name]=Image.open(f).convert('RGBA')
+            rec['images'][f.name]=sha(f)
+        for ob in visible:ob.hide_render=False
+        full=Image.open(target/'01_GAME_SCALE.png').convert('RGBA')
+        mask=ImageChops.lighter(layers['COMPOUND_RGBA'].getchannel('A'),layers['FOREGROUND_RGBA'].getchannel('A'))
+        # Only fully visible ground pixels receive the observed shadow/color
+        # residual. Edge mismatch remains measurable in the native composite.
+        a=ImageChops.multiply(ImageOps.invert(mask),layers['GROUND_RGBA'].getchannel('A')).point(lambda v:255 if v>=250 else 0)
+        residual=full.copy();residual.putalpha(a);residual.save(target/'GROUND_LIGHTING_RGBA.png')
+        rec['images']['GROUND_LIGHTING_RGBA.png']=sha(target/'GROUND_LIGHTING_RGBA.png')
+        comp=layers['GROUND_RGBA']
+        for im in (residual,layers['COMPOUND_RGBA'],layers['FOREGROUND_RGBA']):comp=Image.alpha_composite(comp,im)
+        comp.save(target/'04_LAYER_COMPOSITE.png')
+        rec['images']['04_LAYER_COMPOSITE.png']=sha(target/'04_LAYER_COMPOSITE.png')
+        rec['layer_mean_abs_rgb_error']=ImageStat.Stat(ImageChops.difference(full.convert('RGB'),comp.convert('RGB'))).mean
+        rec['layer_order']=['GROUND_RGBA.png','GROUND_LIGHTING_RGBA.png','COMPOUND_RGBA.png','FOREGROUND_RGBA.png']
+        rec['layer_scope']='static registered camera; lighting residual derived from real render, no actor depth acceptance'
+        write()
+        (target/'layer_manifest.json').write_text(json.dumps({'schema':'tmb.g2.premium.layers.v1','size':[1280,720],'source_master_sha256':rec['master_sha256'],'files':[{'file':n,'sha256':rec['images'][n]} for n in rec['layer_order']],'gameplay_active':False},indent=2))
     print('TSA04_REAL_RENDER',key,len(rec['images']),len(placements),len(faces),flush=True)
     return rec
 results=[build(key) for key in groups[group]]

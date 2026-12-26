@@ -68,6 +68,21 @@ jobs:
           run-id: 51393491171
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/source-library/source-library-em-am
+      - name: Restore exact premium pilot inputs (no original renderer rerun)
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-premium]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/g2-premium"
+          mkdir -p "$P/r2"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17884351815/zip" > "$P/r2.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17840471013/zip" > "$P/river.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17840579540/zip" > "$P/jx3d.zip"
+          (cd "$P"; printf '%s\n' 'aa727e9e15869d23393baa594e9b95b6701bf748f2f2ed0b4f23127ec369c048  r2.zip' 'fc4208f970db309090dff108c20dd56110d7b5046f98ef6d1af6b79c30a1743b  river.zip' '770cadef390be72e7df03f8cfb684b94a8c31ca62b17b8d3cd4166021a277463  jx3d.zip' | sha256sum -c -)
+          unzip -tq "$P/r2.zip"; unzip -jq "$P/r2.zip" '*.blend' 'receipt.json' -d "$P/r2"
+          unzip -jq "$P/river.zip" 'textures/G1_GRID_JX3D_MINERALS_RGB.png' -d "$P"
+          unzip -jq "$P/jx3d.zip" 'JX3D_SOURCE_MANIFEST.json' -d "$P"
       - name: Install pinned Blender and Pillow
         shell: bash
         run: |
@@ -86,6 +101,8 @@ jobs:
       - name: Assemble HOLD compounds and render game-scale
         env:
           TMB_G2_TALISMAN_REFINE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-talisman-refine]') && '1' || '0' }}
+          TMB_G2_PREMIUM: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-premium]') && '1' || '0' }}
+          TMB_G2_PREMIUM_INPUT: ${{ runner.temp }}/g2-premium
         shell: bash
         run: |
           set -euo pipefail
@@ -94,6 +111,18 @@ jobs:
           SCRIPT=tools/art/original_world_factory/total_sect_architecture.py
           python3 -m py_compile "$SCRIPT"
           "$RUNNER_TEMP/tsa-blender/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$RUNNER_TEMP/r11/DAN_VIEN_R10_MASTER.blend" "$RUNNER_TEMP/r11-beauty" "$RUNNER_TEMP/source-library" "$OUT" "$RUNNER_TEMP/tsa-deps" "${{ matrix.group }}" 2>&1 | tee "$OUT/blender.log"
+      - name: Isolated Godot layer assembly evidence (no gameplay)
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-premium]') }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          bash tools/qa/install_godot_linux.sh
+          P="$RUNNER_TEMP/tsa-output/talisman_study"
+          TMB_G2_PREMIUM_LAYER_ROOT="$P" LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$P" 2>&1 | tee "$P/native-layer.log"
+          grep 'G2_PREMIUM_LAYER_CAPTURE_PASS' "$P/native-layer.log"
+          test -s "$P/05_GODOT_LAYER_COMPOSITE.png"
+          (cd "$P"; sha256sum *.png *.blend receipt.json layer_manifest.json > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -101,6 +130,9 @@ jobs:
           path: |
             ${{ runner.temp }}/tsa-output/**/*.png
             ${{ runner.temp }}/tsa-output/**/receipt.json
+            ${{ runner.temp }}/tsa-output/**/layer_manifest.json
+            ${{ runner.temp }}/tsa-output/**/SHA256SUMS
+            ${{ runner.temp }}/tsa-output/**/native-layer.log
             ${{ runner.temp }}/tsa-output/batch_receipt.json
             ${{ runner.temp }}/tsa-output/blender.log
           if-no-files-found: warn
@@ -133,10 +165,11 @@ jobs:
             ${{ runner.temp }}/tsa-output/talisman_study/*.blend
             ${{ runner.temp }}/tsa-output/talisman_study/FL02_SITE_ARTWORK.png
             ${{ runner.temp }}/tsa-output/talisman_study/receipt.json
+            ${{ runner.temp }}/tsa-output/talisman_study/layer_manifest.json
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: ${{ success() && matrix.group == 'G2' && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-talisman-refine]')) }}
+        if: ${{ success() && matrix.group == 'G2' && !(github.event_name == 'push' && (contains(github.event.head_commit.message, '[g2-talisman-refine]') || contains(github.event.head_commit.message, '[g2-premium]'))) }}
         with:
           name: G2-editable-formation_study-${{ github.sha }}
           path: |
