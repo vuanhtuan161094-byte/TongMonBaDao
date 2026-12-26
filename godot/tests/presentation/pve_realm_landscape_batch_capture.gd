@@ -23,7 +23,8 @@ func _run() -> void:
     var message: String="\n".join(git_output)
     var six_only:=git_ok==0 and "[pve-six-map]" in message
     var camera_focus: bool="--camera-six" in OS.get_cmdline_user_args()
-    var approved_only: bool=camera_focus or "--approved-geometry" in OS.get_cmdline_user_args()
+    var pk_beauty: bool="--pk-beauty" in OS.get_cmdline_user_args()
+    var approved_only: bool=pk_beauty or camera_focus or "--approved-geometry" in OS.get_cmdline_user_args()
     var realm30_runtime:=approved_only or (git_ok==0 and "[pve-map-runtime]" in message)
     if "--prepare-r01-runtime" in OS.get_cmdline_user_args():
         if not six_only or not _capture_v4_depth(out,godot_dir,true):
@@ -286,7 +287,13 @@ func _run() -> void:
         # legacy landscape captures or Blender. Explicitly retain the
         # original continuous R01 topology and validate the source-UV candidate
         # remains separate from its canonical navigation identity.
-        finite_realms=[2] if camera_focus else eligible.duplicate()
+        finite_realms=[2,5,9] if pk_beauty else ([2] if camera_focus else eligible.duplicate())
+        if pk_beauty:
+            for realm in finite_realms:
+                if not eligible.has(realm):
+                    push_error("PK visual review requires existing certified arena "+str(realm))
+                    quit(1)
+                    return
         if camera_focus and not eligible.has(2):
             push_error("R02 approved geometry is unavailable")
             quit(1)
@@ -376,6 +383,10 @@ func _run() -> void:
             await process_frame
             await RenderingServer.frame_post_draw
         var actual:=presenter.biome_draw_receipt()
+        if pk_beauty and str(actual.get("pk_beauty_review_sha256","")).length()!=64:
+            push_error("PK review artwork did not load "+route)
+            quit(1)
+            return
         if approved_only and (str(actual.get("camera_mode",""))!="normal" or absf(float(actual.get("actor_native_draw_scale",0.0))-1.50)>0.01 or absf(float(actual.get("visible_source_fraction",0.0))-1.0/2.25)>0.01):
             push_error("REALM30_NORMAL_CAMERA_FAIL "+route+" "+str(actual.get("visible_source_fraction",0.0)))
             quit(1)
@@ -403,7 +414,7 @@ func _run() -> void:
             push_error("Finite encounter renderer gate failed "+route)
             quit(1)
             return
-        if approved_only and realm==2:
+        if approved_only and realm==2 and not pk_beauty:
             # One actual overview and close frame, using existing fixture.
             # Validate modes without modifying the authority.
             for mode in [{"zoom":1.0,"name":"overview"},{"zoom":2.10,"name":"close"}]:

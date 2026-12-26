@@ -114,7 +114,7 @@ jobs:
 
   realm30_art_transport:
     name: One-time verified Realm30 approved scenic binary transport
-    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[realm30-transport]') || contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]') || contains(github.event.head_commit.message, '[realm30-camera-focus]')) }}
+    if: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[realm30-transport]') || contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]') || contains(github.event.head_commit.message, '[realm30-camera-focus]') || contains(github.event.head_commit.message, '[realm30-pk-beauty]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -189,8 +189,20 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/realm30-spacing-venv"
           "$RUNNER_TEMP/realm30-spacing-venv/bin/python" -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
           "$RUNNER_TEMP/realm30-spacing-venv/bin/python" tools/art/original_world_factory/stage_realm30_finite_geometry.py --r02-spacing-review
+      - uses: actions/setup-python@v5
+        if: ${{ contains(github.event.head_commit.message, '[realm30-pk-beauty]') }}
+        with:
+          python-version: '3.12'
+      - name: Compose three PK-only beauty derivatives using exact source depth and existing art
+        if: ${{ contains(github.event.head_commit.message, '[realm30-pk-beauty]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.2.6 Pillow==11.3.0
+          python tools/art/original_world_factory/stage_realm30_finite_geometry.py --pk-beauty-review
       - name: Existing native Godot scoped capture
-        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]') || contains(github.event.head_commit.message, '[realm30-camera-focus]') }}
+        if: ${{ contains(github.event.head_commit.message, '[realm30-geometry-bind]') || contains(github.event.head_commit.message, '[realm30-geometry-restore]') || contains(github.event.head_commit.message, '[realm30-camera-focus]') || contains(github.event.head_commit.message, '[realm30-pk-beauty]') }}
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
@@ -204,6 +216,7 @@ jobs:
           script=res://tests/presentation/pve_realm_landscape_batch_capture.gd
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$script"
           mode=--approved-geometry
+          if [[ "${{ contains(github.event.head_commit.message, '[realm30-pk-beauty]') }}" == true ]]; then mode=--pk-beauty; export TMB_PK_BEAUTY_REVIEW=1; fi
           if [[ "${{ contains(github.event.head_commit.message, '[realm30-camera-focus]') }}" == true ]]; then mode=--camera-six; fi
           xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s "$script" -- "$GITHUB_WORKSPACE/realm30-native" "$mode"
       - uses: actions/upload-artifact@v4
@@ -260,6 +273,15 @@ jobs:
           path: |
             realm30-native/
             realm30-spacing-review/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && contains(github.event.head_commit.message, '[realm30-pk-beauty]') }}
+        with:
+          name: realm30-pk-beauty-review-${{ github.sha }}
+          path: |
+            godot/art/pve_direct_map/pk_review/
+            realm30-native/
           if-no-files-found: warn
           retention-days: 30
 

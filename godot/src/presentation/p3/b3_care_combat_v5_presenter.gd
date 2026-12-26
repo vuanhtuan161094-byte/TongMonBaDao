@@ -66,8 +66,35 @@ var _biome_intro_encounter_id := ""
 var _biome_spawn_positions: Dictionary = {"disciple": [], "monster": []}
 var _biome_foreground_count := 0
 var _approved_arrival_texture: Texture2D
+var _pk_review_texture: Texture2D
+var _pk_review_sha := ""
 var _approved_arrival_row: Dictionary = {}
 var _approved_finite = APPROVED_FINITE_GEOMETRY.new()
+
+# Scoped visual candidate. The canonical arrival card and geometry remain exact.
+func _load_pk_beauty_review(route_id: String) -> void:
+    var folder := "res://art/pve_direct_map/pk_review/"
+    var path := folder+"registry.json"
+    if not FileAccess.file_exists(path):
+        return
+    var parsed: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not parsed is Dictionary or parsed.get("schema")!="tmb.realm30.pk_beauty_review.v1" or not bool(parsed.get("review_only",false)):
+        return
+    var rows: Dictionary=parsed.get("maps",{})
+    var rec: Dictionary=rows.get(route_id,{})
+    if rec.get("source_png_sha256")!=_approved_arrival_row.get("png_sha256") or rec.get("geometry_sha256")!=_approved_finite.row.get("source_geometry_sha256") or rec.get("depth_sha256")!=_approved_finite.row.get("depth_sha256"):
+        return
+    var name:=str(rec.get("file",""))
+    if name!=str(rec.get("id",""))+".png" or name!=name.get_file():
+        return
+    var png:=folder+name
+    if not FileAccess.file_exists(png) or FileAccess.get_sha256(png)!=str(rec.get("sha256","")):
+        return
+    var tex:=load(png) as Texture2D
+    if tex==null or tex.get_size()!=Vector2(1280,720):
+        return
+    _pk_review_texture=tex
+    _pk_review_sha=str(rec["sha256"])
 
 func _uses_approved_finite() -> bool:
     if jxqy2.active or _approved_arrival_texture==null or not _approved_finite.ready() or battle==null or battle.world_mode or _grid_size()!=Vector2(36,20):
@@ -97,6 +124,8 @@ func set_biome_region(route_id: String) -> void:
     _biome_route_id=""
     _biome_profile.clear()
     _approved_arrival_texture=null
+    _pk_review_texture=null
+    _pk_review_sha=""
     _approved_arrival_row.clear()
     _approved_finite=APPROVED_FINITE_GEOMETRY.new()
     _biome_runtime_receipt.clear()
@@ -123,6 +152,8 @@ func set_biome_region(route_id: String) -> void:
     _approved_arrival_row=APPROVED_REALM_ART.entry_for_route(route_id)
     _approved_arrival_texture=APPROVED_REALM_ART.load_route(route_id)
     _approved_finite.configure(route_id,_approved_arrival_row)
+    if OS.get_environment("TMB_PK_BEAUTY_REVIEW")=="1" and _approved_finite.ready():
+        _load_pk_beauty_review(route_id)
     _biome_runtime_receipt=configured.duplicate(true)
     _biome_viewport=SubViewport.new()
     _biome_viewport.name="Realm30BattlefieldViewport"
@@ -216,6 +247,7 @@ func biome_draw_receipt() -> Dictionary:
     receipt["approved_scenic_arrival_png_sha256"]=str(_approved_arrival_row.get("png_sha256","")) if _approved_arrival_texture!=null else ""
     receipt["approved_scenic_art_is_physical_terrain"]=_uses_approved_finite()
     receipt["approved_finite_geometry_active"]=_uses_approved_finite()
+    receipt["pk_beauty_review_sha256"]=_pk_review_sha if _uses_approved_finite() else ""
     receipt["legacy_atlas_surface_drawn"]=not _uses_approved_finite()
     if _uses_approved_finite():
         receipt["camera_projection"]="approved_blender_source_grid"
@@ -1541,7 +1573,7 @@ func _draw() -> void:
             return int(a["layer"]) < int(b["layer"])
         )
     elif _uses_approved_finite():
-        _approved_finite.draw_surface(self,stage_rect,_approved_arrival_texture,_approved_view())
+        _approved_finite.draw_surface(self,stage_rect,_pk_review_texture if _pk_review_texture!=null else _approved_arrival_texture,_approved_view())
         _draw_biome_arena_boundary()
         _draw_biome_atmosphere()
     elif _biome_viewport!=null and _biome_world!=null:

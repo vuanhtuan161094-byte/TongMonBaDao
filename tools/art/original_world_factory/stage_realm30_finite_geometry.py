@@ -306,9 +306,149 @@ def r02_spacing_review():
     if changed:
         (output/"R02_candidate_arena_registry.json").write_bytes(path.read_bytes())
     print("REALM30_R02_SPACING",json.dumps(report),flush=True)
+
+def pk_beauty_review():
+    """Dedicated combat art derivatives, actual source projection, no new arena."""
+    from PIL import ImageFilter, ImageDraw
+    out=ART.parent/"pk_review";out.mkdir(exist_ok=True)
+    atlas_root=ART.parent/"atlas"
+    atlas=json.loads((atlas_root/"biome_atlas.json").read_text())
+    reg=json.loads((DEST/"arena_registry.json").read_text())["maps"]
+    locked=json.loads((ART/"registry.json").read_text())["maps"]
+    sp=json.loads((D/"pve_pxt06_realm30_geometry_pins.json").read_text())["maps"]
+    pages={}
+    def sprite(key):
+        e=atlas["entries"][key];page=e["page"]
+        if page not in pages:
+            rec=atlas["pages"][page];p=atlas_root/rec["file"]
+            require(sha(p.read_bytes())==rec["sha256"],"atlas digest "+page)
+            pages[page]=Image.open(p).convert("RGBA")
+        x,y,w,h=e["rect"]
+        return pages[page].crop((x,y,x+w,y+h)),e
+    # Individually authored visual masses, NOT a common rectangular arena skin.
+    # Anchors below are relative to the already-certified encounter center,
+    # in source-image pixels. They are not movement nodes or game objects.
+    specs={
+      "R02":{"floor":"BG_moss_rock","secondary":"BG_mountain_soil","style":"pine_glade",
+             "tint":[.92,1.02,.87],"strength":.58,"period":5.8,
+             "props":[("BP_pine_cluster",-320,-138,125),("BP_ledge",-242,-96,67),("BP_fern",-178,-72,38),("BP_alpine",-271,118,38),("BP_fern",-208,148,43),("BP_pine_cluster",300,170,116),("BP_fern",236,158,42),("BP_ledge",316,-20,65)]},
+      "R05":{"floor":"BG_ash","secondary":"BG_basalt","style":"volcanic_basin",
+             "tint":[.94,.89,.82],"strength":.59,"period":6.1,
+             "props":[("BP_obsidian_cluster",-303,-105,96),("BP_lava_rock",-220,-73,50),("BP_lava_rock",-305,141,72),("BP_obsidian_cluster",305,114,83),("BP_lava_rock",233,154,52),("BP_burnt_tree",302,-148,88)]},
+      "R09":{"floor":"BG_city_paving","secondary":"BG_waste","style":"ruined_stone_court",
+             "tint":[.98,.98,.91],"strength":.64,"period":5.3,
+             "props":[("BP_wall_old",-290,-132,98),("BP_rubble",-214,-84,42),("BP_broken_monument",-304,130,82),("BP_rubble",-223,142,43),("BP_wall_old",306,-132,88),("BP_rubble",247,-91,45),("BP_rubble",294,146,46)]}
+    }
+    yy,xx=np.mgrid[0:720,0:1280].astype(np.float64)
+    results={}
+    for k,cfg in specs.items():
+        route="hunt_r"+k[1:];row=locked[route];binding=reg[route]
+        require(binding["activation"]=="verified_finite_projection" and binding["png_sha256"]==row["png_sha256"],"unverified arena "+k)
+        with zipfile.ZipFile(ARCHIVE/(k+".zip")) as z:raw=member(z,"source_geometry.json")
+        require(sha(raw)==binding["source_geometry_sha256"],"geometry identity "+k)
+        geo=json.loads(raw)
+        with tempfile.TemporaryDirectory(prefix="pk-beauty-") as t:
+            tmp=pathlib.Path(t)
+            pin={"id":row["artifact_id"],"bytes":row["archive_bytes"],"sha256":row["archive_sha256"]}
+            with zipfile.ZipFile(exact_zip(pin,tmp/"review.zip")) as z:
+                pack=json.loads(member(z,k+"_pack.json"));src=member(z,k+".png")
+            require(sha(src)==row["png_sha256"]==sha((ART/(k+".png")).read_bytes()),"locked art identity "+k)
+            require(pack["camera"]==geo["camera"] and pack["depth"]["sha256"]==binding["depth_sha256"],"camera/depth identity "+k)
+            prop,depth,transfer,nbytes=exact_depth(sp[k],pack,tmp)
+        original=np.asarray(Image.open(io.BytesIO(src)).convert("RGB"),dtype=np.float32)/255
+        cam=geo["camera"];rot=rotation(cam["rotation"]);scale=1280/float(cam["ortho_scale"])
+        # Actual camera depth unprojects the rendered surface. Check it against
+        # the existing 192 lattice; water/foreground/steep terrain stay exact.
+        local=np.stack(((xx+.5-640)/scale,(360-yy-.5)/scale,-depth),axis=-1)
+        world=local@rot.T+np.asarray(cam["location"])
+        wx,wy,wz=np.moveaxis(world,-1,0)
+        u=(wx+wy)*25;v=(wx-wy)*13
+        lo=np.asarray(geo["source_uv_min"]);step=np.asarray(geo["source_uv_cell_size"])
+        ii=np.floor((u-lo[0])/step[0]).astype(int);jj=np.floor((v-lo[1])/step[1]).astype(int)
+        inside=(ii>=0)&(ii<192)&(jj>=0)&(jj<192);ii=np.clip(ii,0,191);jj=np.clip(jj,0,191)
+        z=np.asarray(geo["height"],dtype=float)[jj,ii]
+        dry=inside&~prop&np.isfinite(z)&(abs(wz-z)<.28)&(np.asarray(geo["water"])[jj,ii]==0)&(np.asarray(geo["camera_visible"])[jj,ii]==1)
+        safe=dry&(np.asarray(geo["conservative_mesh_overlap"])[jj,ii]==0)&(np.asarray(geo["slope_degrees"],dtype=float)[jj,ii]<20)
+        require(safe.sum()>20000,"insufficient visible clear surface "+k)
+        # Soft transitions only on actual ground. Preserve source shadows and
+        # broad color values; projected source texture avoids a screen-space grid.
+        def texture(key):
+            im,_=sprite(key);rgb=np.asarray(im.convert("RGB"),dtype=np.float32)/255
+            # Tile is already periodic. Use continuous world XY at ground scale.
+            sx=np.mod(wx/cfg["period"],1)*rgb.shape[1];sy=np.mod(wy/cfg["period"],1)*rgb.shape[0]
+            x0=np.floor(sx).astype(int);y0=np.floor(sy).astype(int)
+            fx=(sx-x0)[...,None];fy=(sy-y0)[...,None]
+            return ((1-fx)*rgb[y0,x0]+fx*rgb[y0,(x0+1)%rgb.shape[1]])*(1-fy)+((1-fx)*rgb[(y0+1)%rgb.shape[0],x0]+fx*rgb[(y0+1)%rgb.shape[0],(x0+1)%rgb.shape[1]])*fy
+        a=texture(cfg["floor"]);b=texture(cfg["secondary"])
+        arena=np.asarray(binding["arena"]["projected_vertices"]).reshape(21,37,2)
+        cx,cy=arena[10,18]
+        dx=(xx-cx);dy=(yy-cy)
+        # Distinct natural masses: forest patches / eroded ash shelves /
+        # irregular stone court. No hard diamond or fake obstacle boundary.
+        if k=="R02":
+            field=np.clip(.48+.30*np.sin(wx*.24+wy*.17)+.19*np.sin(wy*.63-wx*.38),.08,.88)
+            field=np.clip(field+.21*np.exp(-((dx+130)/165)**2-((dy-80)/65)**2),0,1)
+        elif k=="R05":
+            field=np.clip(.33+.32*np.sin(wx*.31-wy*.22)+.15*np.sin(wy*.72),.04,.85)
+        else:
+            radial=np.sqrt(((dx+40)/290)**2+((dy+15)/170)**2)
+            field=np.clip((radial-.62)*2.0+.14*np.sin(wx*.6+wy*.31),.05,.93)
+        tex=a*(1-field[...,None])+b*field[...,None]
+        lum=original@np.array([.2126,.7152,.0722])
+        tl=tex@np.array([.2126,.7152,.0722])
+        tmean=max(.1,float(np.median(tl[safe])));omean=max(.1,float(np.median(lum[safe])))
+        # Preserve large-scale existing shading without flattening texture.
+        smooth=np.asarray(Image.fromarray(np.uint8(np.clip(lum,0,1)*255)).filter(ImageFilter.GaussianBlur(12)),dtype=np.float32)/255
+        lighting=np.clip(smooth/omean,.55,1.28)
+        target=np.clip(tex*(omean/tmean)*lighting[...,None]*np.asarray(cfg["tint"]),0,1)
+        mask=np.asarray(Image.fromarray(np.uint8(safe)*255).filter(ImageFilter.GaussianBlur(3)),dtype=np.float32)/255
+        alpha=(mask*dry*cfg["strength"])[...,None]
+        edited=original*(1-alpha)+target*alpha
+        if k=="R05":
+            # Tone down the existing intense lava only where actual wet
+            # source geometry matches, retaining its shape and highlights.
+            wet=inside&~prop&(np.asarray(geo["water"])[jj,ii]>0)
+            hot=wet&(original[:,:,0]>original[:,:,2]*1.35)&(original[:,:,0]>.55)
+            edited[hot]=edited[hot]*np.array([.82,.70,.68])+np.array([.025,.012,.009])
+        canvas=Image.fromarray(np.uint8(np.clip(edited,0,1)*255+.5),"RGB").convert("RGBA")
+        # Use only existing atlas props in the non-playable visual fringe.
+        # Bounding rectangles never intersect the conservative actor envelope.
+        # No gameplay collider, depth, new navigation or occlusion claim.
+        minx,miny=arena.reshape(-1,2).min(0);maxx,maxy=arena.reshape(-1,2).max(0)
+        protected=(minx-60,miny-180,maxx+60,maxy+40)
+        occupied=[];placed=[]
+        for key,ox,oy,h in sorted(cfg["props"],key=lambda p:p[2]):
+            im,e=sprite(key);w=max(1,round(im.width*h/im.height));im=im.resize((w,h),Image.Resampling.LANCZOS)
+            for ddx,ddy in [(0,0),(-30,0),(30,0),(0,30),(0,-30),(-55,25),(55,25),(-70,0),(70,0)]:
+                x=int(round(cx+ox+ddx));y=int(round(cy+oy+ddy))
+                if not (0<=x<1280 and 0<=y<720) or not safe[y,x]:continue
+                left=round(x-w*e["anchor"][0]);top=round(y-h*e["anchor"][1]);right=left+w;bottom=top+h
+                if left<0 or top<0 or right>1280 or bottom>720:continue
+                box=(left-10,top-6,right+10,bottom+12)
+                def intersects(a,b):return a[0]<b[2] and a[2]>b[0] and a[1]<b[3] and a[3]>b[1]
+                if intersects(box,protected) or any(intersects(box,b) for b in occupied):continue
+                # Don't paint over original silhouettes or water, including
+                # transparency edges of the placed source sprite.
+                opaque=np.asarray(im.getchannel("A"))>12
+                if (opaque&~dry[top:bottom,left:right]).any():continue
+                shadow=Image.new("RGBA",(1280,720));dr=ImageDraw.Draw(shadow)
+                dr.ellipse((x-w*.28,y-h*.08,x+w*.28,y+h*.055),fill=(24,20,15,80))
+                canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(3)))
+                canvas.alpha_composite(im,(left,top))
+                occupied.append(box);placed.append({"asset":key,"foot_pixel":[x,y],"height":h});break
+        path=out/(k+".png");canvas.convert("RGB").save(path,optimize=True)
+        results[route]={"id":k,"file":path.name,"sha256":sha(path.read_bytes()),"source_png_sha256":row["png_sha256"],
+            "geometry_sha256":binding["source_geometry_sha256"],"depth_sha256":binding["depth_sha256"],
+            "style":cfg["style"],"ground_materials":[cfg["floor"],cfg["secondary"]],"ground_pixels":int((alpha[:,:,0]>.05).sum()),
+            "placed_fringe":placed,"arena_unchanged":True,"depth_transport":transfer,"depth_bytes":nbytes}
+        print("PK_BEAUTY",k,results[route]["ground_pixels"],len(placed),flush=True)
+    (out/"registry.json").write_text(json.dumps({"schema":"tmb.realm30.pk_beauty_review.v1","review_only":True,"maps":results},indent=2)+"\n")
+
 if __name__=="__main__":
     import sys
-    if "--r02-spacing-review" in sys.argv:
+    if "--pk-beauty-review" in sys.argv:
+        pk_beauty_review()
+    elif "--r02-spacing-review" in sys.argv:
         r02_spacing_review()
     else:
         main()
