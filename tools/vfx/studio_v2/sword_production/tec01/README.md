@@ -89,3 +89,19 @@ Mỗi bản trong solo dùng cảnh Thần, tắt nhân vật và địa hình. 
 - Dùng `python -B atlas.py "$out" --motion` để xuất chuyển động mẫu ở Thần cấp 100. Mỗi cặp trong motion có 15 ô, 30 FPS, xếp 3×5 từ trái sang phải, mỗi ô 1280×720, gốc trái trên. Xem first_tick_60 trong JSON để biết thời điểm bắt đầu theo đơn vị 1/60 giây. Tọa độ chân các chủ thể được ghi cho từng ô. Dùng motion_sheet trên shader, cel 0–14. Với một ảnh mẫu cả sân khấu, dùng full_plate. Khi dùng atlas nét vẽ 4×7, tắt cả hai tùy chọn. Godot 4.8 GL Compatibility trên llvmpipe đã hiển thị riêng ô F07 số 5 tại 1280×720. Chuỗi ngắn này dùng để duyệt lớp. Bản hoạt ảnh đầy đủ do art.js và ink.js dựng từ cue.
 - Dùng `python -B capture.py "$out" --scenes` rồi `python -B reel.py "$out" --scenes` để xuất TinhHuong.mp4 với các mốc thành thạo 1, 25, 50, 75 và 100. Bao gồm đám đông, mục tiêu di chuyển, phá nút và hợp kiếm. Không suy diễn độ bao phủ mọi nhánh từ những trích đoạn này.
 - Để tái tạo thư mục đối chứng, dùng `python -B capture.py "$out" --baseline /workspace/KiemTu/KiemTu.html` rồi `python -B reel.py "$out" --batch 1 --before "$out/before"`. Bộ xuất chỉ đọc đúng SHA-256 của bản cũ, giữ nguyên mỹ thuật, đổi zoom khi vào trận và lấy canvas trực tiếp cho bộ mã hóa.
+
+## F15 R3 · Thiên Hà Kiếm Mộ
+
+Bản thử riêng trong Studio V2. Xem F15 ở Tiên, Thần và Thần hiếm. Tham chiếu chuyển động từ hai video riêng 6252 và 6531 do chủ dự án cung cấp. Không nhập hình hay tiếng từ hai video vào game. SMD01 §17 và TEC01 chi phối 4 đợt với 6, 12 hoặc 18 hình kiếm mỗi đợt và vị trí cắm hợp lệ từ stock.plants. Sương sáng là mỹ thuật, không cấp trạng thái băng. Đường rơi dự báo quanh tâm ban đầu của kho. Trong trường hợp đổi tâm hoặc chuyển hóa P16, điểm rơi minh họa có thể lệch. Vùng sương lấy từ cue thật. Chưa kiểm chứng toàn bộ trường hợp mất quyền, vật cản, P16 và P30. HOLD tích hợp và chờ duyệt mỹ thuật.
+
+Dùng NumPy và SciPy khi xuất HTML. galaxy.py tạo ba lớp nguồn. galaxy.js dựng mưa, kiếm găm, sương và dòng đảo lưu. Chạy trong thư mục này với biến out chỉ tới thư mục riêng.
+
+```sh
+mkdir -p "$out"
+python -B galaxy.py "$out"
+python -B capture.py "$out" --f15
+python -B atlas.py "$out" --motion F15
+python -B reel.py "$out" --f15
+```
+
+Hoàn tác bằng cách hoàn nguyên riêng commit F15 R3. Giữ nguyên master, Save, F19 và các họ khác.

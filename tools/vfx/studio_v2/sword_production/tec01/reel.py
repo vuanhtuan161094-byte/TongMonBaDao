@@ -172,7 +172,7 @@ def compare(root, before, batch):
         )
 
 
-def reel(root, bonus, batch=None, scenes=False):
+def reel(root, bonus, batch=None, scenes=False, f15=False):
     root = root.resolve()
     output = root / ("BienThe.mp4" if bonus else "KiemTu.mp4")
     if batch:
@@ -194,6 +194,9 @@ def reel(root, bonus, batch=None, scenes=False):
             paths.append(root / key)
             if key in LATE:
                 paths.append(root / "late" / key)
+    if f15:
+        paths = [root / k / "F15" for k in ("", "rare", "scenes")]
+        output = root / "ThienHaKiemMo.mp4"
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         frames = 0
@@ -266,7 +269,8 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, choices=[1, 2, 3])
     ap.add_argument("--before", type=Path)
     ap.add_argument("--scenes", action="store_true")
+    ap.add_argument("--f15", action="store_true")
     args = ap.parse_args()
-    reel(args.out, args.forms, args.batch, args.scenes)
+    reel(args.out, args.forms, args.batch, args.scenes, args.f15)
     if args.before and args.batch:
         compare(args.out, args.before, args.batch)

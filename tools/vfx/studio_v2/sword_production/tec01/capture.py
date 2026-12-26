@@ -234,6 +234,8 @@ def export(
             ATLAS / "R04_premium_ground_v3.webp",
             HERE / "ink.js",
             HERE / "art.js",
+            HERE / "galaxy.js",
+            HERE / "galaxy.py",
             HERE / "export.py",
             HERE / "capture.py",
         ]
@@ -256,12 +258,21 @@ if __name__ == "__main__":
     ap.add_argument("out", type=Path)
     ap.add_argument("skills", nargs="*")
     group = ap.add_mutually_exclusive_group()
+    group.add_argument("--f15", action="store_true")
     group.add_argument("--forms", action="store_true")
     group.add_argument("--late", action="store_true")
     group.add_argument("--solo", action="store_true")
     group.add_argument("--scenes", action="store_true")
     group.add_argument("--baseline", type=Path)
     args = ap.parse_args()
+    if args.f15:
+        CUTS["F15"] = (0, 6.6, 0.41)
+        SCENES["F15"] = (100, "pack", "natural", CUTS["F15"])
+        for setting in ("normal", "solo", "variants", "scenes"):
+            export(
+                args.out, ["F15"], **({} if setting == "normal" else {setting: True})
+            )
+        raise SystemExit
     export(
         args.out,
         args.skills or CUTS,

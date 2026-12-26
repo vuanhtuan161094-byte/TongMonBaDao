@@ -714,34 +714,6 @@ function wheel(p, b, ring, tip, dir) {
   decree(tip, dir + (ring ? 0 : 0.05), 51 * zoom, 0.96, k, 1.57)
   light(tip, k, 25 * zoom, 0.56)
 }
-function shower(p, u, r) {
-  const s = zoom,
-    v = 1 - u
-  local(p, 0, s, s, v, () => {
-    for (let j = 0; j < 27; j++) {
-      const b = j * 2.4,
-        rho = r * sqrtNoise(j) * 53,
-        L = (0.3 + noise(j + 3)) * 116
-      const q = [cos(b) * rho, sin(b) * rho * 0.52]
-      local(q, -1.33, 1, 1, 0.81, () => {
-        const y = (x) => 4 * sin(x * 0.046 + u * 8 + j)
-        strand(
-          0,
-          L,
-          y,
-          (x, g) => sin(g * Math.PI) * 4.4,
-          gradient(ctx, [0, 0], [L, 0], ['#d1ffff', '#369ee8', '#1157b100']),
-        )
-        strand(0, L * 0.9, y, (x, g) => sin(g * Math.PI) * 1.2, '#86fff8')
-      })
-      local(q, 0, 1, 0.52, v, () => {
-        inkPath('M-22 7 Q0 0 12 1 Q5 -1 8 -12 Q2 -3 -2 -1 L-13 -19 L-3 0Z', '#a1edff')
-      })
-    }
-  })
-  light(p, 'tide', 170 * s, 0.45 * v, 0.52)
-}
-const sqrtNoise = (i) => Math.sqrt(noise(i))
 function horizon(o, z, u) {
   const L = len(o, z),
     a = bearing(o, z),

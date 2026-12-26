@@ -2,9 +2,12 @@
 const ink = (() => {
   const stage = new Image()
   stage.src = '@STAGE@'
+  const sky = Object.fromEntries(
+    Object.entries(/* sky */).map(([k, src]) => [k, Object.assign(new Image(), { src })]),
+  )
   // Capture uses the same 50ms simulation ticks as interactive playback.
   window.swordPreview = {
-    ready: stage.decode(),
+    ready: Promise.all([stage, ...Object.values(sky)].map((im) => im.decode())).then(() => true),
     setup(id, realm = 2, level = 100, mode = 'normal', source = 'natural', map = 'boss') {
       $('tecAge').value = realm
       $('tecMastery').value = level
@@ -393,6 +396,7 @@ const ink = (() => {
         }
     }
     for (const s of a.stock) {
+      if (!back && s.id === 'F15' && s.expiry > t) descend(s)
       if (!s.n || s.expiry <= t) continue
       for (const v of s.orbit || []) {
         if (v.ready > t) continue
@@ -406,7 +410,15 @@ const ink = (() => {
       for (const blade of s.plants || []) {
         const q = project(blade.p)
         if (behind(q) === back) {
-          decree(q, 1.7, 62 * zoom, 0.94, 'tide', 1.48)
+          starSword(
+            q,
+            0.88 +
+              0.065 * cos((tau * blade.i) / s.total) +
+              ease((time - s.ready) * 4) * (0.46 + 0.08 * cos(blade.i)),
+            82 * zoom,
+            0.93,
+            blade.i + time * 2,
+          )
           light(q, 'tide', 26 * zoom, 0.58, 0.32)
         }
       }
@@ -473,7 +485,8 @@ const ink = (() => {
     ctx.restore()
   }
   /* artwork */
-  function discharge(f) {
+  /* galaxy */
+  function discharge(f, ground = false) {
     const { id, kind, r } = f
     if (f.maskOnly || id === 'F19' || !id) return
     const u = clamp((time - f.start) / f.life, 0, 1),
@@ -488,6 +501,20 @@ const ink = (() => {
     const a = bearing(o, z),
       L = len(o, z),
       s = zoom
+    if (
+      id === 'F15' &&
+      kind === 'impact' &&
+      fx.some((g) => g !== f && g.id === id && g.kind === 'impact' && g.start === f.start)
+    ) {
+      glint(o, -0.68, k, 27 * s, fade ** 4 * 0.8)
+      scatter(o, k, u, 41 * s, 6, -1.48, 2.5)
+      return
+    }
+    if (id === 'F15' && kind === 'area' && !ground) {
+      deposit(sky.cloud, p, 0, 260 * s, 101 * s, fade * 0.54)
+      return
+    }
+    if (id === 'F15' && (kind === 'flight' || kind === 'group')) return returnRain(f, o, z, u)
     if (id === 'F27' || id === 'F29') {
       if (kind === 'group') return storm(f, o, z, u, id === 'F29')
       if (kind === 'giant') {
@@ -544,7 +571,7 @@ const ink = (() => {
       if (kind === 'giant') return decree(p, 1.57, 180 * s, fade, k, 1.5)
     }
     if (id === 'F07') {
-      if (kind === 'charge' || kind === 'area') return light(p, k, 124 * s, fade * 0.64, 0.45)
+      if (kind === 'charge' || kind === 'area') return light(p, k, 117 * s, fade * 0.45, 0.45)
       if (kind === 'feather') {
         firePlume(o, a, L, s * fade * 0.83, 12 * sin(u * 5), time * 16, chooseForm('F07', 'extreme'))
         light(mix(o, z, u), k, 34 * s, fade * 0.58)
@@ -680,12 +707,12 @@ const ink = (() => {
       return
     }
     if (kind === 'blade' && id === 'F15') {
-      glint(p, -1.26, k, 24 * s, fade * 0.64)
+      glint(p, -1.26, k, 17 * s, fade * 0.45)
       return
     }
     if (kind === 'area') {
       if (id === 'F15') {
-        shower(p, u, r)
+        frost(p, u, r)
       } else if (id === 'P30') {
         if (
           fx.some(
@@ -854,6 +881,7 @@ const ink = (() => {
       ctx.fillStyle = layer === 'solo' ? '#0a1524' : '#cec2aa'
       ctx.fillRect(0, 0, 1280, 720)
     } else ctx.clearRect(0, 0, 1280, 720)
+    for (const f of fx) if (f.id === 'F15' && f.kind === 'area') discharge(f, true)
     for (const a of actors.filter(alive)) stateArt(a, true)
     if (layer === 'both') for (const a of people) pose(a)
     for (const a of actors.filter(alive)) {

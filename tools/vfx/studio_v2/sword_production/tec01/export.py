@@ -68,6 +68,11 @@ def build(out):
 
     # Presentation-only edits to the disposable export. All combat code comes from TEC01.
     js = (HERE / "ink.js").read_text().replace("@STAGE@", stage())
+    from galaxy import encoded
+
+    js = js.replace("/* sky */", encoded()).replace(
+        "/* galaxy */", (HERE / "galaxy.js").read_text()
+    )
     js = js.replace("/* artwork */", (HERE / "art.js").read_text())
     inject(
         "function paint(){camUpdate();",
