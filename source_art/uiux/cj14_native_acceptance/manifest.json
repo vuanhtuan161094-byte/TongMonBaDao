@@ -1,0 +1,55 @@
+{
+  "status": "CJ13_SMOKE_PASS_CJ14_NATIVE_BLOCKED",
+  "intake_head": "89e89995711138c7928e6fe1b8c43cf843f316dd",
+  "prior_ci": {
+    "source": "e0d56371da3d05c6d4b4f73a281e6bb7d1783ed1",
+    "run": 51881267776,
+    "job": 160400913435,
+    "conclusion": "success",
+    "strict_import": "success",
+    "direct_parser": "success",
+    "canonical_smoke": "success"
+  },
+  "source_blob_comparison": {
+    "identical": true,
+    "files": [
+      {
+        "path": "godot/src/presentation/uiux/celestial_jade_living_v2.gd",
+        "blob": "85deb228748483d87d7c8dadedd6465fb7c7f861"
+      },
+      {
+        "path": "godot/src/presentation/art05_onegame_cinematic_ui.gd",
+        "blob": "adbeaec755a4ec74eff1dddb792c67c1eb03494c"
+      },
+      {
+        "path": "godot/tests/presentation/eco07_virtual_gui_playtest_capture.gd",
+        "blob": "82f55e17c5bc856ca8c224d2007b9b3d2a59a0ce"
+      }
+    ]
+  },
+  "archive_gate": {
+    "state": "BLOCKED",
+    "foundation_run": 51804072515,
+    "foundation_job": 160153725406,
+    "stage": "oauth_token",
+    "code": "HTTP_401_invalid_client",
+    "corroborating_run": 51881546684,
+    "corroborating_job": 160401799709,
+    "prior_private_pin_handoff": 8068623802,
+    "new_handoff": 8082080057
+  },
+  "masters": [
+    {
+      "id": "1Vd5cXIiUXPpi2gk-rtXOYnBW6xfPr9Fk",
+      "sha256": "64b6c6714b26ff6c2ec0ae3ba995249cc5933304e4581afec272425c9a085cd6"
+    },
+    {
+      "id": "1tXCXTvkHnSJG98vN9P1uSLNfwf28jJY8",
+      "sha256": "e317485b546fae31bf92fd30083e40e22bbe9f437af2669f9f064f2707525f67"
+    }
+  ],
+  "native_run_started": false,
+  "native_visual": "OPEN",
+  "master_changed": false,
+  "rollout": false
+}
