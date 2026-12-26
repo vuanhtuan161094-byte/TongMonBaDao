@@ -287,8 +287,26 @@ func _run() -> void:
         # legacy landscape captures or Blender. Explicitly retain the
         # original continuous R01 topology and validate the source-UV candidate
         # remains separate from its canonical navigation identity.
-        finite_realms=[2,5,9] if pk_beauty else ([2] if camera_focus else eligible.duplicate())
+        finite_realms=[2] if camera_focus else eligible.duplicate()
         if pk_beauty:
+            var pk_registry: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://art/pve_direct_map/pk_review/registry.json"))
+            if not pk_registry is Dictionary or pk_registry.get("schema")!="tmb.realm30.pk_beauty_review.v1" or not bool(pk_registry.get("review_only",false)):
+                push_error("PK review registry missing")
+                quit(1)
+                return
+            finite_realms=[]
+            for raw_realm in pk_registry.get("capture_realms",[]):
+                var requested:=int(raw_realm)
+                var record: Dictionary=pk_registry.get("maps",{}).get("hunt_r%02d"%requested,{})
+                if requested in [2,5,9] or bool(record.get("owner_art_lock",true)) or finite_realms.has(requested):
+                    push_error("PK capture attempted locked/duplicate map "+str(requested))
+                    quit(1)
+                    return
+                finite_realms.append(requested)
+            if finite_realms.is_empty():
+                push_error("No new PK review map")
+                quit(1)
+                return
             for realm in finite_realms:
                 if not eligible.has(realm):
                     push_error("PK visual review requires existing certified arena "+str(realm))

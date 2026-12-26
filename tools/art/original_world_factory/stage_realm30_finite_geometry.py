@@ -328,29 +328,57 @@ def pk_beauty_review():
     # Individually authored visual masses, NOT a common rectangular arena skin.
     # Anchors below are relative to the already-certified encounter center,
     # in source-image pixels. They are not movement nodes or game objects.
+    # Owner-approved three plates are restored byte-for-byte below; only
+    # nine visually weak finite arenas are authored/captured this batch.
     specs={
-      "R02":{"floor":"BG_mountain_soil","secondary":"BG_moss_rock","style":"pine_glade",
-             "tint":[.93,1.01,.91],"strength":.30,"period":7.8,
-             "groups":[
-                [(-365,-112),[("BP_pine_cluster",0,0,160),("BP_pine",57,20,132),("BP_twisted_pine",-39,40,107),("BP_ledge",28,48,55),("BP_fern",64,55,31)]],
-                [(300,150),[("BP_pine_cluster",0,0,152),("BP_pine",45,9,126),("BP_fern",-27,24,40),("BP_alpine",13,28,32)]],
-                [(-325,158),[("BP_pine",0,0,146),("BP_twisted_pine",-47,20,120),("BP_ledge",44,27,58),("BP_fern",3,37,36)]],
-                [(280,-155),[("BP_pine_cluster",0,0,130),("BP_pine",-46,19,108),("BP_fern",19,35,32)]]]},
-      "R05":{"floor":"BG_ash","secondary":"BG_basalt","style":"volcanic_basin",
-             "tint":[.97,.94,.89],"strength":.27,"period":8.2,
-             "groups":[
-                [(-330,-105),[("BP_volcanic_cliff",0,0,144),("BP_basalt_spire",54,21,105),("BP_volcanic_cliff",-65,30,128),("BP_lava_rock",77,50,48)]],
-                [(-312,160),[("BP_volcanic_cliff",0,0,155),("BP_basalt_spire",-49,16,119),("BP_lava_rock",58,35,54)]],
-                [(315,-148),[("BP_volcanic_cliff",0,0,125),("BP_basalt_spire",47,22,95),("BP_burnt_tree",-37,34,88)]]]},
-      "R09":{"floor":"BG_city_paving","secondary":"BG_waste","style":"ruined_stone_court",
-             "tint":[.97,.96,.91],"strength":.45,"period":6.7,
-             "groups":[
-                [(-350,-105),[("BP_wall_ne_sw",0,0,130),("BP_wall_ne_sw",62,32,130),("BP_wall_corner",-35,52,112),("BP_rubble",32,59,38)]],
-                [(322,-112),[("BP_wall_nw_se",0,0,128),("BP_wall_nw_se",-59,30,128),("BP_corner_old",40,46,96),("BP_rubble",-23,59,37)]],
-                [(-360,160),[("BP_corner_old",0,0,106),("BP_wall_old",40,29,98),("BP_rubble",70,44,42)]]]}
+      "R04":{"floor":"BG_slate","secondary":"BG_obsidian","style":"cavern_ledge","tint":[.94,.95,.97],"strength":.26,"period":7.2,
+             "groups":[[(-335,-105),[("BP_cliff",0,0,155),("BP_cliff",67,-18,138),("BP_ledge",41,43,64),("BP_eroded_rock",-38,27,55)]],
+                        [(335,105),[("BP_cliff",0,0,146),("BP_scholar_rock",-48,28,88),("BP_ledge",24,38,60)]]]},
+      "R06":{"floor":"BG_cracked_earth","secondary":"BG_waste","style":"desolate_scrub","tint":[.96,.94,.88],"strength":.25,"period":8.3,
+             "groups":[[(-318,155),[("BP_dead_tree",0,0,123),("BP_eroded_rock",-49,28,68),("BP_thorn",30,37,42)]],
+                        [(285,-136),[("BP_broken_monument",0,0,112),("BP_dead_tree",57,13,91),("BP_rubble",15,40,38)]],
+                        [(-350,-132),[("BP_eroded_rock",0,0,86),("BP_thorn",37,20,47)]]]},
+      "R08":{"floor":"BG_mountain_soil","secondary":"BG_slate","style":"windswept_ridge","tint":[.93,.98,.92],"strength":.24,"period":8.6,
+             "groups":[[(-355,-115),[("BP_cliff",0,0,137),("BP_twisted_pine",52,22,133),("BP_ledge",-26,38,61),("BP_alpine",72,50,35)]],
+                        [(306,151),[("BP_twisted_pine",0,0,154),("BP_scholar_rock",-53,29,90),("BP_fern",31,39,38)]]]},
+      "R10":{"floor":"BG_ash","secondary":"BG_basalt","style":"thunder_waste","tint":[.94,.91,.88],"strength":.25,"period":8.7,
+             "groups":[[(-336,-125),[("BP_broken_monument",0,0,145),("BP_basalt_spire",-54,19,112),("BP_rubble",38,45,46)]],
+                        [(320,130),[("BP_burnt_tree",0,0,112),("BP_basalt_spire",42,24,93),("BP_eroded_rock",-32,34,57)]]]},
+      "R11":{"floor":"BG_spirit_meadow","secondary":"BG_moss_rock","style":"spirit_wood","tint":[.91,1.01,.96],"strength":.26,"period":8.4,
+             "groups":[[(-348,143),[("BP_spirit_tree",0,0,169),("BP_pine",50,22,119),("BP_fern",-32,42,38),("BP_jade_cluster",25,46,49)]],
+                        [(305,-142),[("BP_spirit_tree",0,0,151),("BP_jade_mountain",58,18,108),("BP_alpine",-24,36,31)]],
+                        [(-330,-151),[("BP_pine",0,0,118),("BP_fern",35,29,42)]]]},
+      "R18":{"floor":"BG_cracked_earth","secondary":"BG_ash","style":"ancient_bone_basin","tint":[.98,.96,.93],"strength":.23,"period":9.1,
+             "groups":[[(-345,-108),[("BP_ribs",0,0,149),("BP_skull",55,32,93),("BP_eroded_rock",-48,35,63)]],
+                        [(315,150),[("BP_ribs",0,0,123),("BP_dead_tree",56,22,105),("BP_rubble",-34,38,41)]]]},
+      "R19":{"floor":"BG_city_paving","secondary":"BG_waste","style":"ruined_battle_terrace","tint":[.98,.96,.91],"strength":.40,"period":7.4,"court":[-35,-12,315,170],
+             "groups":[[(-346,-135),[("BP_ruined_temple",0,0,144),("BP_wall_ne_sw",70,34,105),("BP_rubble",-40,50,46)]],
+                        [(316,150),[("BP_wall_corner",0,0,116),("BP_wall_old",-56,25,101),("BP_rubble",32,43,40)]]]},
+      "R25":{"floor":"BG_slate","secondary":"BG_obsidian","style":"fallen_divine_monoliths","tint":[.95,.94,.96],"strength":.25,"period":8.8,
+             "groups":[[(-337,-130),[("BP_divine_monolith",0,0,163),("BP_broken_monument",61,28,109),("BP_obsidian_cluster",-37,42,63)]],
+                        [(326,115),[("BP_divine_monolith",0,0,146),("BP_eroded_rock",-50,34,68),("BP_rubble",36,45,44)]]]},
+      "R29":{"floor":"BG_ash","secondary":"BG_basalt","style":"chaos_volcanic_border","tint":[.96,.92,.87],"strength":.24,"period":9.2,
+             "groups":[[(-351,125),[("BP_volcanic_cliff",0,0,161),("BP_basalt_spire",-62,15,120),("BP_eroded_rock",53,42,75)]],
+                        [(324,-142),[("BP_basalt_spire",0,0,144),("BP_volcanic_cliff",57,20,123),("BP_lava_rock",-35,40,53)]]]}
     }
     yy,xx=np.mgrid[0:720,0:1280].astype(np.float64)
+    # Exact owner LOCK transport, never regenerate approved images.
+    lock_pin={"id":17904743982,"bytes":9463254,"sha256":"845bd27d3e93f7c1c7c4eac69beb54c6d9f6473d450f4784fe9353c8ba263790"}
+    lock_shas={"R02":"3c1a64a31eead94f9f4aadcd7daf4b36ce994a7dbabb7d0f30a4dea068f339dc",
+               "R05":"6e896fbfe8c0d11a0b3c3b513d11400cfce87369dc0b1facfd8bcbe9c8bfc362",
+               "R09":"da02dfd2cf4f5fbef098c73b96179a57c75512a98ee682e2d61ea01a66dd6675"}
     results={}
+    with tempfile.TemporaryDirectory(prefix="pk-owner-lock-") as td:
+        with zipfile.ZipFile(exact_zip(lock_pin,pathlib.Path(td)/"lock.zip")) as z:
+            prefix="godot/art/pve_direct_map/pk_review/"
+            old=json.loads(z.read(prefix+"registry.json"))
+            require(old["schema"]=="tmb.realm30.pk_beauty_review.v1" and old["review_only"],"PK LOCK registry")
+            for k,digest in lock_shas.items():
+                route="hunt_r"+k[1:];rec=old["maps"][route];raw=z.read(prefix+k+".png")
+                require(sha(raw)==digest==rec["sha256"],"PK LOCK bytes "+k)
+                require(reg[route]["activation"]=="verified_finite_projection" and rec["source_png_sha256"]==locked[route]["png_sha256"] and rec["geometry_sha256"]==reg[route]["source_geometry_sha256"] and rec["depth_sha256"]==reg[route]["depth_sha256"],"PK LOCK source mismatch "+k)
+                (out/(k+".png")).write_bytes(raw)
+                results[route]=dict(rec,owner_art_lock=True,lock_source_artifact=17904743982)
     for k,cfg in specs.items():
         route="hunt_r"+k[1:];row=locked[route];binding=reg[route]
         require(binding["activation"]=="verified_finite_projection" and binding["png_sha256"]==row["png_sha256"],"unverified arena "+k)
@@ -396,15 +424,14 @@ def pk_beauty_review():
         # Broad, quiet ground zones retain the original path, terrain shading,
         # and silhouettes. Existing atlas supplies only restrained surface detail.
         radial=np.sqrt(((dx+12)/340)**2+((dy+12)/205)**2)
-        if k=="R02":
+        if "court" in cfg:
+            ox,oy,rx,ry=cfg["court"]
+            radius=np.maximum(abs(dx-ox)/rx,abs(dy-oy)/ry)
+            field=np.clip((radius-.76)*2.3+.055*np.sin(wx*.29+wy*.22),0,1)
+        elif k in ("R08","R11"):
             field=np.clip((radial-.58)*.70+.10*np.sin(wx*.24+wy*.17),.05,.68)
-        elif k=="R05":
-            field=np.clip(.30+.24*np.sin(wx*.18-wy*.12)+.12*np.sin(wy*.29),.04,.72)
         else:
-            # A coherent central paved court, irregular softened perimeter,
-            # with existing beige road/architecture paving retained beyond it.
-            radius=np.maximum(abs(dx+25)/320,abs(dy+18)/195)
-            field=np.clip((radius-.76)*2.3+.055*np.sin(wx*.29+wy*.22),.0,1)
+            field=np.clip(.30+.24*np.sin(wx*.18-wy*.12)+.12*np.sin(wy*.29),.04,.72)
         tex=a*(1-field[...,None])+b*field[...,None]
         lum=original@np.array([.2126,.7152,.0722])
         tl=tex@np.array([.2126,.7152,.0722])
@@ -412,7 +439,7 @@ def pk_beauty_review():
         detail=np.clip(tl-broad,-.12,.12)
         # Material hue variation is deliberately low amplitude; preserve
         # the natural large-value masses of the approved source.
-        if k=="R09":
+        if "court" in cfg:
             base=original*.69+np.array([.63,.60,.51])*.31
             quiet=np.clip(base+detail[...,None]*.52,0,1)
             court=np.clip(1-field,0,1)
@@ -422,18 +449,18 @@ def pk_beauty_review():
             target=quiet*(1-court[...,None])+paving*court[...,None]
         else:
             target=np.clip(original*np.asarray(cfg["tint"])+detail[...,None]*.55,0,1)
-            if k=="R05":
+            if k=="R29":
                 target=np.clip(target*.88+np.array([.30,.28,.26])*.12,0,1)
         mask=np.asarray(Image.fromarray(np.uint8(safe)*255).filter(ImageFilter.GaussianBlur(5)),dtype=np.float32)/255
         # Keep tan trails in R02, do not paint a texture over the entire field.
-        if k=="R02":
+        if k in ("R08","R11"):
             trail=np.clip((original[:,:,0]-original[:,:,1]+.015)/.075,0,1)
             mask=mask*(1-.85*trail)
         alpha=(mask*dry*cfg["strength"])[...,None]
-        if k=="R09":
+        if "court" in cfg:
             alpha=(mask*dry*(.18+.42*court))[...,None]
         edited=original*(1-alpha)+target*alpha
-        if k=="R05":
+        if k=="R29":
             # Tone down the existing intense lava only where actual wet
             # source geometry matches, retaining its shape and highlights.
             wet=inside&~prop&(np.asarray(geo["water"])[jj,ii]>0)
@@ -493,9 +520,9 @@ def pk_beauty_review():
         results[route]={"id":k,"file":path.name,"sha256":sha(path.read_bytes()),"source_png_sha256":row["png_sha256"],
             "geometry_sha256":binding["source_geometry_sha256"],"depth_sha256":binding["depth_sha256"],
             "style":cfg["style"],"ground_materials":[cfg["floor"],cfg["secondary"]],"ground_pixels":int((alpha[:,:,0]>.05).sum()),
-            "placed_fringe":placed,"connected_groups":groups,"art_revision":"PK_NATURAL_LANDSCAPE_CREATIVE_RESET","arena_unchanged":True,"depth_transport":transfer,"depth_bytes":nbytes}
+            "placed_fringe":placed,"connected_groups":groups,"art_revision":"PK_TOTAL_PRODUCTION_R1","owner_art_lock":False,"arena_unchanged":True,"depth_transport":transfer,"depth_bytes":nbytes}
         print("PK_BEAUTY",k,results[route]["ground_pixels"],len(placed),flush=True)
-    (out/"registry.json").write_text(json.dumps({"schema":"tmb.realm30.pk_beauty_review.v1","review_only":True,"maps":results},indent=2)+"\n")
+    (out/"registry.json").write_text(json.dumps({"schema":"tmb.realm30.pk_beauty_review.v1","review_only":True,"capture_realms":[int(k[1:]) for k in specs],"retained_realms":[7,12,13,16,17,22,23,24,27,28,30],"hold_realms":[1,3,14,15,20,21,26],"maps":results},indent=2)+"\n")
 
 if __name__=="__main__":
     import sys

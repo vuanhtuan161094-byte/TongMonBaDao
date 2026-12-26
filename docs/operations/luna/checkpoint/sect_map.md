@@ -128,3 +128,5 @@ G2 CI51771540193 SUCCESS. Recovered CRC/SHA verified beauty17843450609 8311705 b
 **PK Natural Landscape Creative Reset** — scoped PvE checkpoint, three map-only derivatives R02/R05/R09; quieter surfaces and connected scenery groups; no art LOCK until actual owner review. G1 and all 30 arrival masters preserved.
 
 **PK Creative Reset closure:** three actual Godot map-only frames CI51929520762 SUCCESS, artifact17904743982 private Drive1B0ZU_ltEoMmJbtR8s1nI9zOOzxOu0dG8 verified. R09 strongest candidate; R02/R05 still mixed-style scenery. See PvE scoped checkpoint. No art promotion or rerun, G1 and arrival LOCK unchanged.
+
+**PK LOCK & TOTAL PRODUCTION (owner 26/12)** — R02/R05/R09 art LOCK exact artifact17904743982 already verified Drive; nine targeted weak finite routes R04/R06/R08/R10/R11/R18/R19/R25/R29 in existing PK review lane, eleven retain, seven HOLD. No G1/arrival/geometry/authority change or recapture locked maps. See PvE checkpoint for exact scope and hashes. New review evidence pending.
