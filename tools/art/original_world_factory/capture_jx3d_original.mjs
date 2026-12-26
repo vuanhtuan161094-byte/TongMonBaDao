@@ -19,10 +19,11 @@ const original=await readFile('src/main.ts','utf8')
 const report={phase,source_commit:pin,source_tree:tree,source_archive_sha256:sourceSha,original_main_sha256:sha(original),original_package_lock_sha256:sha(await readFile('package-lock.json')),capture_scope:'INTERNAL_RESEARCH_ONLY_NOT_GAMEPLAY_OR_RELEASE',viewport:[1280,720],attempts:[],frames:[],errors:[]}
 async function reportSave(){await writeFile(join(out,phase+'_receipt.json'),JSON.stringify(report,null,2))}
 function checkedReplace(s,a,b){if(s.split(a).length!==2)throw Error('Upstream extraction anchor mismatch: '+a);return s.replace(a,b)}
-if(phase==='transfer'){
+if((phase==='transfer'||phase==='exact')){
   // Only the TEMPORARY extracted source copy is altered; exact source archive
   // remains intact. Capture root identities as the original generators run.
   let s=original
+  if(phase==='exact')s="import { pass as tmbPass, vec4 as tmbVec4 } from 'three/tsl'\n"+s
   s=checkedReplace(s,"antialias:!low, forceWebGL:opts.has('webgl')","antialias:!low, alpha:true, forceWebGL:opts.has('webgl')")
   s=checkedReplace(s,"  ground(scene)\n","  const addedRoots=(before:Set<T.Object3D>)=>scene.children.filter(o=>!before.has(o))\n  const beforeGround=new Set(scene.children)\n  ground(scene)\n  const tmbGround=addedRoots(beforeGround)\n")
   s=checkedReplace(s,"  gate(scene)\n  architecture(scene)","  const beforeArchitecture=new Set(scene.children)\n  gate(scene)\n  architecture(scene)\n  const tmbArchitecture=addedRoots(beforeArchitecture)")
@@ -89,7 +90,58 @@ if(phase==='transfer'){
     }
   }})
 `
-  s=checkedReplace(s,"  shadow.autoUpdate=false\n",hook+"\n  shadow.autoUpdate=false\n")
+  const exactHook=`
+  if(opts.has('tmb-exact'))Object.assign(window,{tmbExact:{
+    async depth(kind:string){
+      const roots=kind==='ground'?tmbGround:kind==='architecture'?tmbArchitecture:[...tmbGround,...tmbArchitecture,...tmbFoliage]
+      const keep=new Set<T.Object3D>([sun,sun.target,sky,...roots])
+      for(const o of scene.children)o.visible=keep.has(o)
+      scene.updateMatrixWorld(true);camera.updateMatrixWorld(true)
+      // Actual depth attachment from the original scene/material/alpha-test,
+      // including animated node position at the same still-frame time.
+      // No override material, no hand-painted or inferred depth.
+      shadow.autoUpdate=false;shadow.needsUpdate=false
+      const sourcePass=tmbPass(scene,camera,{samples:0})
+      const q=sourcePass.getTextureNode('depth').r.clamp(0,1).mul(65535).add(.5).floor()
+      const hi=q.div(256).floor()
+      const lo=q.sub(hi.mul(256))
+      const encoded=new T.RenderPipeline(renderer,tmbVec4(hi.div(255),lo.div(255),173/255,1))
+      encoded.outputColorTransform=false
+      const target=new T.RenderTarget(1280,720,{type:T.UnsignedByteType,depthBuffer:false})
+      renderer.setRenderTarget(target)
+      try{
+        encoded.render()
+        const raw=await renderer.readRenderTargetPixelsAsync(target,0,0,1280,720)
+        // WebGL readPixels starts at bottom left. Return top-left PNG bytes.
+        const rgba=new Uint8Array(1280*720*4)
+        for(let y=0;y<720;y++)rgba.set(raw.subarray((719-y)*1280*4,(720-y)*1280*4),y*1280*4)
+        let binary=''
+        for(let i=0;i<rgba.length;i+=8192)binary+=String.fromCharCode(...rgba.subarray(i,i+8192))
+        return btoa(binary)
+      }finally{
+        renderer.setRenderTarget(null);target.dispose();encoded.dispose();sourcePass.dispose()
+      }
+    },
+    async ortho(){
+      const keep=new Set<T.Object3D>([sun,sun.target,sky,...tmbGround])
+      for(const o of scene.children)o.visible=keep.has(o)
+      const c=sun.target.position.clone()
+      const spanZ=52,spanX=52*1280/720
+      const tc=new T.OrthographicCamera(-spanX/2,spanX/2,spanZ/2,-spanZ/2,.1,2600)
+      tc.position.set(c.x,1250,c.z);tc.up.set(0,0,-1);tc.lookAt(c.x,0,c.z)
+      tc.updateMatrixWorld(true);tc.updateProjectionMatrix()
+      scene.background=null;renderer.setClearColor(0x000000,0)
+      shadow.autoUpdate=true;shadow.needsUpdate=true
+      if(typeof renderer.renderAsync==='function')await renderer.renderAsync(scene,tc)
+      else renderer.render(scene,tc)
+      return {center:[c.x,c.z],bounds:[c.x-spanX/2,c.z-spanZ/2,c.x+spanX/2,c.z+spanZ/2],span:[spanX,spanZ],pixelsPerWorldUnit:[1280/spanX,720/spanZ],matrix:tc.matrixWorld.toArray(),projection:tc.projectionMatrix.toArray(),axis:'x increases right; z increases down; top-down source world units; not canonical TMB coordinates'}
+    },
+    camera(){
+      return {matrix:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),near:camera.near,far:camera.far,coordinateSystem:camera.coordinateSystem,webgl:camera.coordinateSystem===T.WebGLCoordinateSystem,orthographic:camera.isOrthographicCamera}
+    }
+  }})
+`
+  s=checkedReplace(s,"  shadow.autoUpdate=false\n",hook+(phase==='exact'?exactHook:'')+"\n  shadow.autoUpdate=false\n")
   await writeFile('src/main.ts',s)
   report.scratch_instrumented_main_sha256=sha(s)
   await writeFile(join(out,'scratch_capture_main.ts'),s)
@@ -119,7 +171,8 @@ try{
     try{
       const q=new URL(url);q.searchParams.set('quality','high');q.searchParams.set('still','') // original upstream one-frame mode
       if(forceWebGL)q.searchParams.set('webgl','')
-      if(phase==='transfer')q.searchParams.set('tmb-harvest','1')
+      if((phase==='transfer'||phase==='exact'))q.searchParams.set('tmb-harvest','1')
+      if(phase==='exact')q.searchParams.set('tmb-exact','1')
       await page.goto(q.href,{waitUntil:'domcontentloaded',timeout:120000})
       await page.waitForFunction(()=>window.metrics?.frame>=1&&!document.querySelector('#status'),null,{timeout:300000})
       const m=await metrics()
@@ -183,6 +236,22 @@ try{
       await capture(name)
     }
     report.status='ORIGINAL_SOURCE_CAPTURES_COMPLETE'
+  }else if(phase==='exact'){
+    report.static_study=await page.evaluate(()=>window.tmbSourceCapture.prepare())
+    report.camera=await page.evaluate(()=>window.tmbExact.camera())
+    await capture('REGISTRATION_BEAUTY')
+    for(const kind of ['full','ground','architecture']){
+      const raw=Buffer.from(await page.evaluate(kind=>window.tmbExact.depth(kind),kind),'base64')
+      if(raw.length!==1280*720*4)throw Error('Invalid depth readback size')
+      const png=new PNG({width:1280,height:720});raw.copy(png.data)
+      const bytes=PNG.sync.write(png)
+      await writeFile(join(out,'DEPTH_'+kind.toUpperCase()+'.png'),bytes)
+      report.frames.push({name:'DEPTH_'+kind.toUpperCase()+'.png',sha256:sha(bytes),size:bytes.length,width:1280,height:720,encoding:'linear device depth uint16 big endian RG, B=173, A=255; actual source depth attachment'})
+      await reportSave()
+    }
+    report.ortho=await page.evaluate(()=>window.tmbExact.ortho())
+    await capture('FL02_CALIBRATED',true)
+    report.status='EXACT_SOURCE_DEPTH_CAPTURE_COMPLETE'
   }else{
     report.static_study=await page.evaluate(()=>window.tmbSourceCapture.prepare())
     await capture('01_central_static_beauty')
@@ -230,7 +299,7 @@ try{
     if(!closed){report.cleanup_warning='browser close timeout; original render status retained';await reportSave();console.warn(report.cleanup_warning)}
   }finally{
     try{process.kill(-server.pid,'SIGKILL')}catch{}
-    if(phase==='transfer')await writeFile('src/main.ts',original)
+    if((phase==='transfer'||phase==='exact'))await writeFile('src/main.ts',original)
   }
   // Preserve the capture failure, never replace it with browser cleanup error.
   if(!closed)process.exit(failed?1:0)

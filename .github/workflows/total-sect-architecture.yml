@@ -13,6 +13,7 @@ on:
       - '.github/workflows/total-sect-architecture.yml'
       - 'tools/art/original_world_factory/total_sect_architecture.py'
       - 'tools/art/original_world_factory/capture_jx3d_original.mjs'
+      - 'tools/art/original_world_factory/derive_jx3d_exact_beauty.py'
 permissions:
   contents: read
   actions: read
@@ -371,5 +372,127 @@ jobs:
         with:
           name: JX3D-direct-native-preview-${{ github.sha }}
           path: ${{ runner.temp }}/jx3d-native-review/
+          if-no-files-found: warn
+          retention-days: 30
+
+  jx3d-exact-beauty:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-exact-beauty]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover exact archived JX3D source and verify every original byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/jx3d-original"
+          mkdir -p "$P/source" "$P/original" "$P/transfer"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17840579540/zip" > "$P/archive.zip"
+          (cd "$P"; echo '770cadef390be72e7df03f8cfb684b94a8c31ca62b17b8d3cd4166021a277463  archive.zip' | sha256sum -c -)
+          unzip -tq "$P/archive.zip"
+          unzip -q "$P/archive.zip" -d "$P"
+          (cd "$P"; sha256sum -c SHA256SUMS)
+          unzip -tq "$P/JX3D_PINNED_SOURCE_RESEARCH.zip"
+          unzip -q "$P/JX3D_PINNED_SOURCE_RESEARCH.zip" -d "$P/source"
+          python3 - "$P" <<'PY'
+          import json,hashlib,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);m=json.loads((p/'JX3D_SOURCE_MANIFEST.json').read_text());s=p/'source'/'jx3d'
+          assert m['commit']=='3882274d58905ed8f01ed8d6dd57eb2c1db53c08'
+          assert m['tree']=='0fa06433693d9f48f2ceb6b42c03202cecc9057f' and len(m['records'])==177
+          for r in m['records']:
+              b=(s/r['path']).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==r['sha256']
+              assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==r['git_blob']
+          print('EXACT_JX3D_SOURCE_177_FILES_VERIFIED')
+          PY
+          cp tools/art/original_world_factory/capture_jx3d_original.mjs "$P/source/jx3d/scripts/tmb-source-capture.mjs"
+          cp "$P/JX3D_SOURCE_MANIFEST.json" "$P/original/"
+      - name: Install only exact upstream package-lock dependencies
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/jx3d-original/source/jx3d"
+          node --version
+          npm --version
+          google-chrome --version
+          npm ci --no-audit --no-fund
+          npm ls --depth=0 > "$RUNNER_TEMP/jx3d-original/original/npm-tree.txt"
+      - name: Restore exact prior beauty and capture only source depth and calibrated ground
+        env:
+          GH_TOKEN: ${{ github.token }}
+        id: exact_source
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/jx3d-original"
+          mkdir -p "$P/prior" "$P/exact"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17891028002/zip" > "$P/prior.zip"
+          (cd "$P"; echo '3780fb05f53fc59b5bd7ce52ddb2f368917a5359e766d4f84c12b05479a080b4  prior.zip' | sha256sum -c -)
+          unzip -tq "$P/prior.zip"
+          unzip -q "$P/prior.zip" -d "$P/prior"
+          (cd "$P/prior"; sha256sum -c SHA256SUMS)
+          cp "$P/prior/01_central_static_beauty.png" "$P/exact/GOLDEN_EXACT_BEAUTY.png"
+          cd "$P/source/jx3d"
+          timeout --kill-after=10s 900s node scripts/tmb-source-capture.mjs "$P/exact" exact 2>&1 | tee "$P/exact/capture.log"
+          python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/jx3d-python" 'Pillow==11.3.0' 'numpy==2.3.4'
+          PYTHONPATH="$RUNNER_TEMP/jx3d-python" python3 "$GITHUB_WORKSPACE/tools/art/original_world_factory/derive_jx3d_exact_beauty.py" "$P/exact" "$P/prior"
+          (cd "$P/exact"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: JX3D-exact-beauty-source-${{ github.sha }}
+          path: ${{ runner.temp }}/jx3d-original/exact/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Existing Godot exact beauty and depth probe native capture
+        if: ${{ steps.exact_source.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/jx3d-original/exact"
+          OUT="$RUNNER_TEMP/jx3d-exact-native"
+          mkdir -p "$OUT"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          bash tools/qa/install_godot_linux.sh
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
+          DATA="$(mktemp -d "$RUNNER_TEMP/jx3d-exact-data.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          XDG_DATA_HOME="$DATA" TMB_JX3D_EXACT_BEAUTY_ROOT="$P" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 300s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/native.log"
+          grep 'JX3D_EXACT_BEAUTY_NATIVE_PASS' "$OUT/native.log"
+          cp "$P/exact_manifest.json" "$OUT/"
+          PYTHONPATH="$RUNNER_TEMP/jx3d-python" python3 - "$P" "$OUT" <<'PY'
+          from PIL import Image
+          import numpy as np,json,sys
+          from pathlib import Path
+          p,o=map(Path,sys.argv[1:])
+          b=Image.open(p/'GOLDEN_EXACT_BEAUTY.png').convert('RGBA')
+          a=np.array(b.convert('RGB')).astype('int16')
+          def measure(name,expected):
+              e=np.abs(np.array(expected.convert('RGB')).astype('int16')-np.array(Image.open(o/name).convert('RGB')).astype('int16'))
+              return {'mae':float(e.mean()),'max_channel_delta':int(e.max())}
+          m=json.loads((p/'exact_manifest.json').read_text())
+          report={'base':measure('01_GODOT_EXACT_BEAUTY.png',b),'probes':{}}
+          assert report['base']['max_channel_delta']<=1,report
+          for probe in m['probes']:
+              for key in ('unclipped','clipped'):
+                  name='PROBE_'+probe['name']+'_'+key+'.png'
+                  report['probes'][name]=measure(name,Image.alpha_composite(b,Image.open(p/probe[key]).convert('RGBA')))
+                  assert report['probes'][name]['max_channel_delta']<=2,report
+          (o/'native_parity.json').write_text(json.dumps(report,indent=2))
+          print('JX3D_EXACT_NATIVE_PARITY_PASS',report)
+          PY
+          (cd "$OUT"; sha256sum *.png *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: JX3D-exact-beauty-native-${{ github.sha }}
+          path: ${{ runner.temp }}/jx3d-exact-native/
           if-no-files-found: warn
           retention-days: 30

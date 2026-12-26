@@ -12,6 +12,39 @@ func _init() -> void:
 
 # Registered 2.5D layer preview only: never initialize simulation, Save,
 # or canonical map. Reuse this existing native capture runner.
+func _capture_jx3d_exact_beauty(out: String, source: String) -> void:
+    var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(source.path_join("exact_manifest.json")))
+    if not raw is Dictionary or raw.get("schema")!="tmb.jx3d.exact.beauty.v1" or raw.get("gameplay_active",true):
+        _fail("JX3D exact beauty manifest invalid.")
+        return
+    for row: Dictionary in raw.get("files",[]):
+        if FileAccess.get_sha256(source.path_join(str(row["file"])))!=str(row["sha256"]):
+            _fail("JX3D exact beauty input digest mismatch.")
+            return
+    DisplayServer.window_set_size(Vector2i(1280,720))
+    root.size=Vector2i(1280,720)
+    var host:=Node2D.new()
+    root.add_child(host)
+    host.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+    var base:=Sprite2D.new()
+    base.centered=false
+    base.texture=ImageTexture.create_from_image(Image.load_from_file(source.path_join("GOLDEN_EXACT_BEAUTY.png")))
+    host.add_child(base)
+    for _i in range(15):
+        await process_frame
+    if not await _capture(out.path_join("01_GODOT_EXACT_BEAUTY.png")):
+        return
+    var probe:=Sprite2D.new()
+    probe.centered=false
+    host.add_child(probe)
+    for item: Dictionary in raw.get("probes",[]):
+        for key: String in ["unclipped","clipped"]:
+            probe.texture=ImageTexture.create_from_image(Image.load_from_file(source.path_join(str(item[key]))))
+            if not await _capture(out.path_join("PROBE_"+str(item["name"])+"_"+key+".png")):
+                return
+    print("JX3D_EXACT_BEAUTY_NATIVE_PASS actual source depth-clipped diagnostic probes; review only")
+    quit(0)
+
 func _capture_g2_premium_layers(out: String, source: String) -> void:
     var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(source.path_join("layer_manifest.json")))
     if not raw is Dictionary or raw.get("schema")!="tmb.g2.premium.layers.v1" or raw.get("gameplay_active",true):
@@ -61,6 +94,10 @@ func _run() -> void:
     # This source-only gate deliberately does not initialize old map gameplay.
     if OS.get_environment("TMB_TSM05_SOURCE_CAPTURE")=="1":
         await _capture_tsm05_source(out)
+        return
+    var exact_root := OS.get_environment("TMB_JX3D_EXACT_BEAUTY_ROOT")
+    if not exact_root.is_empty():
+        await _capture_jx3d_exact_beauty(out,exact_root)
         return
     var premium_root := OS.get_environment("TMB_G2_PREMIUM_LAYER_ROOT")
     if not premium_root.is_empty():
