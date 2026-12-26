@@ -14,61 +14,144 @@ function starSword(p, a, l, alpha, roll) {
   if (layer !== 'light' && sky.steel.naturalWidth) {
     ctx.save()
     ctx.translate(...p)
-    ctx.rotate(a - Math.PI / 2)
-    const width = l * (0.34 + 0.074 * cos(roll))
+    ctx.rotate(a)
+    const k = Math.round(3.5 + 3.5 * cos(roll))
     ctx.globalAlpha = sat(alpha)
-    ctx.drawImage(sky.steel, -width / 2, -l, width, l)
+    ctx.drawImage(
+      sky.steel,
+      512 * (k % 4),
+      192 * Math.floor(k / 4),
+      512,
+      192,
+      (-l * 486) / 512,
+      (-l * 96) / 512,
+      l,
+      (l * 192) / 512,
+    )
     ctx.restore()
   }
   const jewel = polar(p, a, -l * 0.75)
   light(jewel, 'tide', l * 0.28, alpha * 0.56)
   deposit(sky.stream, p, a, l, l * 0.14, alpha * 0.36, true, 1)
 }
-function meteor(p, a, l, alpha, i) {
-  const k = i % 4 ? 'tide' : 'ice'
-  const length = l * (2.35 + 0.87 * cos(i * 6 + time * 9))
-  deposit(sky.stream, p, a, length, l * 1.17, alpha * 0.62, false, 1)
-  deposit(sky.stream, p, a, length * 0.91, l * 0.69, alpha * 0.49, true, 1)
-  starSword(p, a, l, alpha, time * 11 + i)
-  for (let j = 0; j < 3; j++) {
-    const t = (noise(29 * i + j) + time * 2.1) % 1
-    const q = polar(polar(p, a, -t * length), a + 1.57, (noise(i + j) - 0.5) * l * 0.34 * t)
-    deposit(sky.stream, q, a + 0.025 * sin(i + j), l * 0.55, l * 0.09, alpha * (1 - t), true, 1)
+// F19 history technique, evaluated from the F15 clock so seeks are deterministic.
+// Arc distance drives UV, never the frame index. Each strip follows the previous tip.
+function wake(path, v, life, l, alpha, seed) {
+  const t = Math.min(1, v),
+    lo = Math.max(0, v - life)
+  if (lo >= t || alpha <= 0) return
+  const pts = [path(t)],
+    dist = [0]
+  for (let n = 1; n <= 16; n++) {
+    const p = path(t - ((t - lo) * n) / 16),
+      q = pts[n - 1]
+    pts.push(p)
+    dist.push(dist[n - 1] + Math.hypot(p[0] - q[0], p[1] - q[1]))
   }
-  light(p, k, l * 0.31, alpha * 0.67)
+  const span = dist[16]
+  if (span < 2) return
+  const fade = alpha * sat(span / (l * 1.5))
+  for (let n = 1; n <= 16; n++) {
+    const p = pts[n],
+      q = pts[n - 1],
+      a = bearing(p, q),
+      len = dist[n] - dist[n - 1]
+    const u = dist[n] / span,
+      x = 768 * (1 - u),
+      w = (768 * len) / span
+    if (len < 0.01) continue
+    ctx.save()
+    ctx.translate(...p)
+    ctx.rotate(a)
+    const width = l * (0.4 + 0.36 * u) * (0.9 + 0.1 * cos(seed + u * 9 - time * 14))
+    if (layer !== 'light') {
+      ctx.globalAlpha = sat(fade * (0.38 + 0.42 * noise(seed + 9)))
+      ctx.drawImage(sky.current, x, 0, w, 128, 0, -width / 2, len + 0.6, width)
+    }
+    if (layer !== 'body') {
+      ctx.globalCompositeOperation = 'lighter'
+      ctx.globalAlpha = sat(fade * (0.36 + 0.19 * cos(seed + u * 8 + time * 18)))
+      ctx.drawImage(sky.current, x, 0, w, 128, 0, -width * 0.31, len + 0.6, width * 0.62)
+      ctx.globalAlpha = sat(fade * 0.73 * (1 - u) ** 0.63)
+      ctx.drawImage(sky.stream, 152, 0, 18, 192, 0, -width * 0.14, len + 0.45, width * 0.28)
+    }
+    ctx.restore()
+  }
+  for (let n = 0; n < 15; n++) {
+    const d = noise(seed * 37 + n),
+      z = (d + time * (0.66 + 0.19 * d)) % 1
+    const k = 1 + Math.floor(z * 15),
+      a = bearing(pts[k], pts[k - 1])
+    const p = polar(
+      mix(pts[k - 1], pts[k], z * 15 + 1 - k),
+      a + 1.57,
+      l * (noise(seed * 13 + n) - 0.5) * (0.28 + z * 0.78),
+    )
+    deposit(
+      sky.stream,
+      p,
+      a,
+      l * (0.11 + 0.7 * d),
+      l * (0.028 + 0.11 * d),
+      fade * sin(z * Math.PI) * 0.94,
+      true,
+    )
+  }
 }
 function descend(stock) {
   const s = zoom,
     center = project(stock.origin)
   for (let wave = 0; wave < 4; wave++) {
     const dt = time - stock.ready - 0.55 * wave
-    if (dt < -0.54 || dt > 0.16) continue
-    // SMD01 §17. Four waves of 6/12/18, never extra paid contacts.
+    if (dt < -(wave ? 0.55 : 0.3) || dt > 0.325) continue
     const count = stock.total || (stock.inv ? 18 : age === 1 ? 6 : 12)
     for (let i = 0; i < count; i++) {
       const j = i + wave * 113,
-        b = wave === 0 ? (tau * i) / count : j * 2.39996
-      const r = wave === 0 ? (mastery >= 50 ? 3.2 : 2) : 3.92 * Math.sqrt((i + 0.5) / count)
+        b = wave ? j * 2.39996 : (tau * i) / count
+      const r = wave ? 3.92 * Math.sqrt((i + 0.5) / count) : mastery >= 50 ? 3.2 : 2
       const end = project(add(stock.origin, { x: cos(b), y: sin(b) }, r))
       const a = 0.88 + 0.065 * cos(b) + 0.1 * sin(wave * 2)
-      const depth = 0.89 + (end[1] - center[1]) * 0.0015
-      const duration = 0.25 + (wave ? 0.25 : 0.05) * noise(j + 6)
-      const progress = 1 + (dt - (wave && i % 3 ? 0.083 * noise(j + 11) : 0)) / duration
-      if (progress <= 0) continue
-      const v = sat(progress)
-      const h = (1 - v ** 1.86) * s * (470 + 145 * noise(j))
-      const q = polar(end, a, -h)
-      const alpha =
-        sat(progress * 4) *
-        sat(1 - Math.max(0, dt - (wave && i % 3 ? 0.083 * noise(j + 11) : 0)) * 13) *
-        (0.69 + 0.29 * noise(j + 41))
-      if (!wave && dt >= 0) continue
-      meteor(q, a, s * depth * (76 + 47 * noise(j + 5)), alpha, j)
+      const depth = 0.94 + (end[1] - center[1]) * 0.0015
+      const duration = wave ? 0.38 + 0.16 * noise(j + 6) : 0.26 + 0.04 * noise(j + 6)
+      const v = (1 + dt / duration) ** (0.78 + 0.61 * noise(j + 17))
+      if (dt < -duration) continue
+      if (v <= 0) continue
+      const l = s * depth * (115 + 49 * noise(j + 5)),
+        bend = s * (noise(j + 2) - 0.5) * 225
+      const path = (t) => {
+        const h = (1 - t ** 1.38) * s * (570 + 245 * noise(j))
+        return polar(polar(end, a, -h), a + 1.57, bend * (1 - t) ** 2)
+      }
+      const alpha = sat(v * 6) * (0.72 + 0.27 * noise(j + 41)),
+        p = path(Math.min(1, v))
+      wake(path, v, 0.79, l, alpha * sat(1 - Math.max(0, dt) / 0.325) ** 1.45, j)
+      if (dt >= -1e-7) continue
+      const dir = bearing(path(Math.max(0, v - 0.008)), p)
+      starSword(p, dir, l, alpha, time * 9 + j)
+      light(p, 'ice', l * 0.34, alpha * 0.8)
     }
   }
 }
 function frost(p, u, r) {
   const size = r * camZoom * 35.355
+  // Ground cue only. Short sheets break away from the incoming direction.
+  for (let i = 0; i < 13; i++) {
+    const b = i * 2.4,
+      v = sat(u * (1.25 + 0.64 * noise(i + 33)))
+    const q = polar(p, b, size * (0.24 + 0.55 * noise(i + 17)), 0.52)
+    const a = -1.57 + cos(b) * 1.17
+    const l = zoom * (48 + 105 * noise(i + 14))
+    print(
+      'surge',
+      i % 4 ? 'tide' : 'ice',
+      polar(q, a, l * v * 0.52),
+      a,
+      l * (0.33 + 0.85 * ease(v)),
+      0.5,
+      (1 - v) ** 1.7 * 0.84,
+      i,
+    )
+  }
   for (let i = 0; i < 17; i++) {
     const a = i * 2.4,
       span = size * (0.13 + 0.76 * noise(i + 81))
@@ -98,21 +181,22 @@ function frost(p, u, r) {
   }
 }
 function returnRain(f, o, z, u) {
-  const a = bearing(o, z)
-  if (f.kind === 'flight') {
-    const v = mix(project(f.a), z, u)
-    meteor(move(v, 0, -sin(u * Math.PI) * 26 * zoom), a - 0.42 * cos(u * Math.PI), 87 * zoom, 1, f.start)
-  } else {
-    for (let i = 0; i < f.n; i++) {
-      const b = (tau * i) / f.n
-      const start = project(add(f.a, { x: cos(b), y: sin(b) }, mastery >= 50 ? 3.2 : 2))
-      const tip = mix(start, z, ease(u))
-      const height = zoom * (85 + noise(i) * 136)
-      const angle = atan2(
-        3 * (1 - u) ** 2 * (z[1] - start[1]) - Math.PI * height * cos(Math.PI * u),
-        3 * (1 - u) ** 2 * (z[0] - start[0]),
-      )
-      meteor(move(tip, 0, -sin(u * Math.PI) * height), angle, 81 * zoom, 1 - u ** 2, i)
+  const lift = f.kind === 'group',
+    count = lift ? f.n : 1
+  for (let i = 0; i < count; i++) {
+    const b = (tau * i) / count
+    const start = lift ? project(add(f.a, { x: cos(b), y: sin(b) }, mastery >= 50 ? 3.2 : 2)) : project(f.a)
+    const height = zoom * (lift ? 135 + noise(i) * 182 : 26)
+    // The cue supplies the actual destination and lifetime. No new impacts.
+    const path = (t) => {
+      const h = sin(t * Math.PI)
+      return move(mix(start, z, t * t * (3 - 2 * t)), lift ? zoom * 65 * cos(b) * h : 0, -height * h)
     }
+    const tip = path(u),
+      a = bearing(path(Math.max(0, u - 0.01)), path(Math.min(1, u + 0.01)))
+    const alpha = sat((1 - u) * 5),
+      l = (lift ? 99 : 78) * zoom
+    wake(path, u, 0.43, l, alpha * (lift ? 0.65 : 1), i + 23)
+    starSword(tip, a, l, alpha, time * 10 + i)
   }
 }

@@ -105,3 +105,13 @@ python -B reel.py "$out" --f15
 ```
 
 Hoàn tác bằng cách hoàn nguyên riêng commit F15 R3. Giữ nguyên master, Save, F19 và các họ khác.
+
+## F15 R4 · thử nghiệm offline trong Studio V2
+
+Dùng lại bốn lệnh xuất của R3. Giữ TEC01 f4a37a57a8fa30b35c1b74fdf72c0817ecd27842 và SMD01 §17. Chỉ đánh giá hình ảnh, P2–P6 của master và native vẫn HOLD. Chờ owner xem.
+
+- river.py gọi trực tiếp bộ dựng mesh của source_art/vfx/sword_postreset_batch10/f10_single_sword_method/bake_mesh.py. Thay hình học bằng lưỡi sống nổi và hộ thủ hai cánh. Atlas 4×2, ô 512×192, mũi tại (486,96). Kế thừa kỹ thuật, không dùng lại mẫu F10 bị loại.
+- galaxy.js áp dụng cách lấy lịch sử từ craft/f19/render_f19.cpp cho quỹ đạo riêng F15. UV chạy theo chiều dài cung. Dư âm tối đa 325 ms. Các đợt theo stock.ready + 0/0.55/1.10/1.65 giây. Phản ứng mặt đất theo cue area. Không đổi F19.
+- Xem lại 5 mẫu riêng, dùng 6252 và 6531 để đối chiếu độ liên tục của mưa. Không sao chép pixel hoặc âm thanh. Chưa xác minh được gói F10 private. Đối chiếu takes R3 và R4 trùng nhau cho Tiên, Thần, solo, hiếm và pack.
+- Giới hạn còn lại của R3 về đổi tâm và P16 vẫn áp dụng. Cue group cung cấp số lượng, thiếu tọa độ từng kiếm đã tiêu nên đảo lưu minh họa phân bố đều. Chưa xác minh P30, mất quyền hay vật cản. Tia ở đợt dày có thể chồng lên tên nhân vật.
+- Hoàn tác bằng git revert riêng commit R4. Không đưa binary tham khảo vào repo.

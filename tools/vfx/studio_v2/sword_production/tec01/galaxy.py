@@ -130,7 +130,8 @@ def field(mist):
 
 
 def maps():
-    return dict(steel=sword(), cloud=field(True), stream=field(False))
+    from river import wings, current
+    return dict(steel=wings(), current=current(), cloud=field(True), stream=field(False))
 
 
 def encoded():

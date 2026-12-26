@@ -415,7 +415,7 @@ const ink = (() => {
             0.88 +
               0.065 * cos((tau * blade.i) / s.total) +
               ease((time - s.ready) * 4) * (0.46 + 0.08 * cos(blade.i)),
-            82 * zoom,
+            (94+32*(1-ease((time-s.ready)*5))) * zoom,
             0.93,
             blade.i + time * 2,
           )

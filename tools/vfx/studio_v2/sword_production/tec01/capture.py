@@ -236,6 +236,8 @@ def export(
             HERE / "art.js",
             HERE / "galaxy.js",
             HERE / "galaxy.py",
+            HERE / "river.py",
+            HERE.parents[4] / "source_art/vfx/sword_postreset_batch10/f10_single_sword_method/bake_mesh.py",
             HERE / "export.py",
             HERE / "capture.py",
         ]
