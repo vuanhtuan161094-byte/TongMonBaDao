@@ -53,5 +53,27 @@
     "png_count": 0
   },
   "closure_intake": "787b457a99ac55423f35f53300505dc7742451ff",
-  "consumer_identical_to_tested": true
+  "consumer_identical_to_tested": true,
+  "local_recovery": {
+    "status": "LOCAL_EXECUTION_BLOCKED",
+    "inspected_head": "3abec2913f35e6919075474505b6792eddb8c907",
+    "closure_head": "3abec2913f35e6919075474505b6792eddb8c907",
+    "source_and_pins_unchanged": true,
+    "drive_id": "1X96SoTRDBaXTkl4m7mmWNVJUv5fXFT5L",
+    "sha256": "557972d19cef988f688003ac48b6ecc4be9cbb90a1a2449cf821f3db3de061f6",
+    "bytes": 3809,
+    "archives": 10,
+    "parts": 11,
+    "archive_bytes": 270442302,
+    "pins_blob": "aa4001f76ef3b3724cb551008df846ccb15bf9c8",
+    "godot_editor_sha256": "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893",
+    "blockers": [
+      "no pinned Godot executable",
+      "no complete checkout; github.com DNS unavailable locally",
+      "no authorized private runner execution interface"
+    ],
+    "local_part_started": false,
+    "native_capture": "NOT_RUN",
+    "new_ci": false
+  }
 }
