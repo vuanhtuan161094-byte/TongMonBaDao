@@ -1,0 +1,57 @@
+{
+  "status": "MATERIAL_LIBRARY_TECHNICAL_EXECUTED__MA_STD_BLOCKED",
+  "pr72_head_verified": "93bec328280030be2db2958386ef598aa643e5cc",
+  "previous_branch_commit": "9f3f1f8fd684f9feffeb206cd5dec6c4fd7ff5f4",
+  "engine": {
+    "version": "5.3.1",
+    "build": "6dba84d904e6",
+    "archive_bytes": 405880728,
+    "archive_sha256": "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe",
+    "chunks_verified": 5,
+    "background_bpy": "PASS",
+    "cycles_shader_diagnostic": "PASS",
+    "note": "Initial extraction interrupted; re-extracted truncated executable; --version and background bpy then succeeded."
+  },
+  "artifact": {
+    "folder": "1H1ZI0Q4zyTHqDoXLHO9JlS9KRjXP1imi",
+    "drive_id": "1la2yscJjClTChf8DSJXnqAkPqHYKASQG",
+    "size": 222968,
+    "sha256": "025b0c08d25b9da852cf060a42111f2abd5d45a3acb31cfa28dd0fa6264ac00b",
+    "private": true,
+    "drive_metadata_sha256_verified": true,
+    "blend_sha256": "2d3e8d900bc7cd25e20ec21190f042be800fb11178f907329a9def0ae0e40ff0",
+    "source_py_sha256": "d8a22e8f0d3e1affa5a3855540043a5cace351b48dfdc21d2fe5f9e0eebdadae",
+    "shader_test_sha256": "479a30b0e3f5b3ba238bb18afb13c344778ab544d1ecefa4328bb750a10f5845"
+  },
+  "material_roles": [
+    "Skin",
+    "Hair",
+    "Silk",
+    "Metal",
+    "Leather"
+  ],
+  "node_graph_reopen": "PASS, five groups, 6 nodes/20 links per group; no character objects in library",
+  "source_audit": {
+    "cf01_html_id": "1l_c37CEav6SsfaUHZNYmj6xNb2QT56d_",
+    "cf01_html_type": "baked sprite-sheet animation; not source master",
+    "cf02_zip_id": "1aZXbbiBMLIc9cJAdUjhDWOtTA8OZkgGx",
+    "cf02_zip_sha256": "6b3929750d3c13f67cb34cd1ea62cdf186ffa1c3ba77ce4275b1c624b5650190",
+    "cf02_dependencies": {
+      "MA_STD_R1": "MISSING",
+      "skeleton_contract_chat01": "MISSING"
+    },
+    "cf02_meshes": 36,
+    "cf02_materials": 36,
+    "cf02_textures": 37,
+    "exact_CR02_archive": "NOT_RECOVERED"
+  },
+  "unverified": [
+    "MA_STD exact mesh, UV, weights, skeleton, source animations, original/HD/premium and source camera",
+    "Role mapping and HD texture upgrades",
+    "Character render, native 60fps MP4, offline HTML"
+  ],
+  "character_render": false,
+  "master_approved": false,
+  "runtime_activation": false,
+  "no_third_party_bytes_in_produced_library": true
+}
