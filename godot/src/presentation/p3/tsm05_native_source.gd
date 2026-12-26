@@ -10,6 +10,8 @@ const SOURCE_SHA := "4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab34
 const RIVER_SHA := "172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb"
 const FINAL_SHA := "3495e5c6b39578d3e83ddf09054a459ce4c26457e1bcafc55b40d6ef5729dfe2"
 var _final_review := false
+var _jx2_review := false
+const JX2_MAP102_MANIFEST_SHA := "774ca7c38209ea6741bfc9916ec60787d2dde9c5cc564b7f41d0ef8a66c2bb75"
 var _min_zoom := 0.085
 var _atlas_rect := Rect2()
 var _active_source_sha := SOURCE_SHA
@@ -82,6 +84,7 @@ func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: boo
     _features.clear()
     _cache.clear()
     _source_root=source_root
+    _jx2_review=false
     _river_review=river_review
     _final_review=river_review and final_review
     _active_source_sha=FINAL_SHA if _final_review else (RIVER_SHA if river_review else SOURCE_SHA)
@@ -163,6 +166,80 @@ func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: boo
     source_error=""
     print("TSM05_SOURCE_READY ",_features.size()," compounds; ",_ground.size()," tiles")
     set_view(_atlas_rect.get_center() if _final_review else space.project_native(Vector2.ZERO,0.0),_min_zoom)
+    return true
+
+# Explicit private local research path. Reuses native draw/camera/input, not
+# the TSM05 geometry or fixture authority. No packaged assets or Web activation.
+func configure_jx2_review(host: Control, source_root: String) -> bool:
+    source_ready=false
+    if OS.has_feature("web") or not source_root.is_absolute_path() or source_root!=OS.get_environment("TMB_JX2_MAP_REVIEW_ROOT"):
+        return _reject_source("jx2_local_review_only")
+    _jx2_review=true
+    _river_review=false
+    _final_review=false
+    _ground.clear()
+    _features.clear()
+    _cache.clear()
+    _pick_masks.clear()
+    _source_root=source_root
+    var path:=source_root.path_join("manifest.json")
+    if not FileAccess.file_exists(path) or FileAccess.get_sha256(path)!=JX2_MAP102_MANIFEST_SHA:
+        return _reject_source("jx2_manifest_pin")
+    var parsed: Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not parsed is Dictionary:
+        return _reject_source("jx2_manifest_format")
+    manifest=parsed
+    if manifest.get("schema")!="tmb.jx2.map102.source_review.v1" or manifest.get("activation")!="HOLD_RESEARCH_ONLY" or not bool(manifest.get("review_only",false)):
+        return _reject_source("jx2_review_scope")
+    if int(manifest.get("map_id",0))!=102 or manifest.get("source_sha256")!="50fc43168410cd82695379ddb5d2466116939a07bd5349b98697acca574b2087":
+        return _reject_source("jx2_source_identity")
+    var tiles: Array=manifest.get("ground",[])
+    var overlays: Array=manifest.get("overlays",[])
+    var objects: Array=manifest.get("compounds",[])
+    if tiles.size()!=1280 or overlays.size()!=111 or objects.size()!=174:
+        return _reject_source("jx2_source_inventory")
+    _origin=Vector2.ZERO
+    _factor=1.0
+    var verified: Dictionary={}
+    var keys: Dictionary={}
+    for rows: Array in [tiles,overlays,objects]:
+        for row: Dictionary in rows:
+            var name:=str(row.get("file",""))
+            var key:=str(row.get("key",""))
+            if name.is_empty() or name!=name.get_file() or key.is_empty() or keys.has(key):
+                return _reject_source("jx2_source_record")
+            keys[key]=true
+            var digest:=str(row.get("sha256",""))
+            if not verified.has(name):
+                if not _verify(row):
+                    return _reject_source("jx2_frame_digest: "+name)
+                verified[name]=digest
+            elif verified[name]!=digest:
+                return _reject_source("jx2_frame_identity_conflict")
+            var entry:=_entry(row)
+            if rows==tiles:
+                _ground.append(entry)
+            else:
+                _features.append(entry)
+    if verified.size()!=295:
+        return _reject_source("jx2_frame_inventory")
+    # One-region guard around visible window; no claim of complete boundary
+    # occlusion for objects from outside the selected twenty regions.
+    _extent=host.size
+    _atlas_rect=Rect2(512.0,512.0,1536.0,1024.0)
+    _min_zoom=maxf(_extent.x/_atlas_rect.size.x,_extent.y/_atlas_rect.size.y)
+    _active_source_sha=manifest["source_sha256"]
+    _camera=Camera2D.new()
+    _camera.enabled=false
+    add_child(_camera)
+    environment=Node2D.new()
+    environment.name="JX2ReviewTransformOnly"
+    host.add_child(environment)
+    environment.hide()
+    source_ready=true
+    source_error=""
+    set_view(Vector2(1280,1024),1.0)
+    print("JX2_MAP102_SOURCE_READY ",_ground.size()," tiles; ",_features.size()," overlays/objects; ",verified.size()," frames")
     return true
 
 # Project the actual road-rectangle graph onto the exported heightfield.
@@ -386,7 +463,7 @@ func _sync_atmosphere() -> void:
 func set_view(center: Vector2, zoom: float) -> void:
     if not source_ready:
         return
-    if _final_review:
+    if _final_review or _jx2_review:
         zoom=maxf(zoom,_min_zoom)
         var bound_margin:=_extent*0.5/zoom
         center=center.clamp(_atlas_rect.position+bound_margin,_atlas_rect.end-bound_margin)
@@ -407,7 +484,7 @@ func set_view(center: Vector2, zoom: float) -> void:
 # Input is scoped to the explicitly selected isolated River source fixture.
 # It never invokes the canonical construction, work or Save controllers.
 func _input(event: InputEvent) -> void:
-    if not _river_review or not source_ready:
+    if (not _river_review and not _jx2_review) or not source_ready:
         return
     if event is InputEventMouseButton:
         var mouse := event as InputEventMouseButton
@@ -417,13 +494,13 @@ func _input(event: InputEvent) -> void:
             _review_pick=source_feature_at_world(to_local(mouse.position))
         elif mouse.pressed and mouse.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
             var multiplier := 1.15 if mouse.button_index==MOUSE_BUTTON_WHEEL_UP else 1.0/1.15
-            set_view(_review_center,clampf(_review_zoom*multiplier,_min_zoom,0.36))
+            set_view(_review_center,clampf(_review_zoom*multiplier,_min_zoom,1.6 if _jx2_review else 0.36))
     elif event is InputEventMouseMotion and _review_drag:
         var motion := event as InputEventMouseMotion
         set_view(_review_center-motion.relative/_review_zoom,_review_zoom)
 
 func river_review_input_receipt() -> Dictionary:
-    return {"picked":_review_pick,"center":_review_center,"zoom":_review_zoom,"review_only":_river_review}
+    return {"picked":_review_pick,"center":_review_center,"zoom":_review_zoom,"review_only":_river_review or _jx2_review}
 
 func focus_feature(key: String, zoom: float=0.32) -> bool:
     if not space.native_feature_rows.has(key):
@@ -473,7 +550,7 @@ func _draw() -> void:
             _cache.erase(key)
 
 func _process(delta: float) -> void:
-    if not source_ready or not is_visible_in_tree() or _final_review:
+    if not source_ready or not is_visible_in_tree() or _final_review or _jx2_review:
         return
     _acc+=delta
     if _acc>=0.125:
@@ -482,6 +559,11 @@ func _process(delta: float) -> void:
         _acc=0.0
 
 func visual_receipt() -> Dictionary:
+    if _jx2_review:
+        return {"mode":"JX2_MAP102_PRIVATE_REVIEW","source_sha":_active_source_sha,"source_error":source_error,
+                "ground_tiles":_ground.size(),"overlays_and_objects":_features.size(),"missing_visible":_missing,
+                "canonical_gameplay_active":false,"activation":"HOLD_RESEARCH_ONLY","hold":manifest.get("hold",[]),
+                "depth_candidate_only":true}
     var count := 0
     for rows: Array in _fixtures.values():
         count+=rows.size()

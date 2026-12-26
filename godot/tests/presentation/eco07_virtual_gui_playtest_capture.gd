@@ -2784,6 +2784,13 @@ func _capture_tsm05_source(out: String) -> void:
         return
     var layer: Node2D=source_script.new()
     host.add_child(layer)
+    var jx2_root:=OS.get_environment("TMB_JX2_MAP_REVIEW_ROOT")
+    if not jx2_root.is_empty():
+        if not bool(layer.call("configure_jx2_review",host,jx2_root)):
+            _fail("JX2 map102 exact private source unavailable.")
+            return
+        await _capture_jx2_map102_views(out,host,layer)
+        return
     var river: bool=OS.get_environment("TMB_G1_RIVER_CAPTURE")=="1"
     var final_beauty: bool=OS.get_environment("TMB_G1_FINAL_NATIVE")=="1"
     if not bool(layer.call("configure",host,"res://art/map01/tsm05_native",river,final_beauty)):
@@ -2980,6 +2987,61 @@ func _capture_tsm05_source(out: String) -> void:
 
 # Same native capture runner, bounded four views and actual InputEvents.
 # No game scene initialized; no fake workers or Save state.
+# Reuse the existing native fixture and movie maker; explicit private
+# path only, no canonical world, actor or Save construction.
+func _capture_jx2_map102_views(out: String, host: Control, layer: Node2D) -> void:
+    for _i in range(30):
+        await process_frame
+    if not await _capture(out.path_join("01_JX2_MAP102_NATIVE.png")):
+        return
+    var before: Dictionary=layer.call("river_review_input_receipt")
+    var wheel:=InputEventMouseButton.new()
+    wheel.button_index=MOUSE_BUTTON_WHEEL_UP
+    wheel.position=Vector2(640,360)
+    wheel.pressed=true
+    Input.parse_input_event(wheel)
+    for _i in range(20):
+        await process_frame
+    var zoomed: Dictionary=layer.call("river_review_input_receipt")
+    if float(zoomed["zoom"])<=float(before["zoom"]):
+        _fail("JX2 review wheel zoom failed.")
+        return
+    var drag:=InputEventMouseButton.new()
+    drag.button_index=MOUSE_BUTTON_MIDDLE
+    drag.position=Vector2(640,360)
+    drag.pressed=true
+    Input.parse_input_event(drag)
+    await process_frame
+    for i in range(45):
+        var motion:=InputEventMouseMotion.new()
+        motion.position=Vector2(640+3*i,360+2*i)
+        motion.relative=Vector2(3,2)
+        motion.button_mask=MOUSE_BUTTON_MASK_MIDDLE
+        Input.parse_input_event(motion)
+        await process_frame
+    drag=drag.duplicate() as InputEventMouseButton
+    drag.pressed=false
+    Input.parse_input_event(drag)
+    for _i in range(25):
+        await process_frame
+    var moved: Dictionary=layer.call("river_review_input_receipt")
+    var proof: Dictionary=layer.call("visual_receipt")
+    if moved["center"]==zoomed["center"] or int(proof.get("missing_visible",-1))!=0:
+        _fail("JX2 native pan or source frame failure.")
+        return
+    if not await _capture(out.path_join("02_JX2_MAP102_NATIVE_PAN_ZOOM.png")):
+        return
+    var receipt:=FileAccess.open(out.path_join("jx2_map102_runtime_receipt.json"),FileAccess.WRITE)
+    if receipt==null:
+        _fail("JX2 native receipt missing.")
+        return
+    receipt.store_string(JSON.stringify({"mode":"JX2_MAP102_PRIVATE_REVIEW","gameplay_active":false,
+        "camera_before":before,"camera_zoomed":zoomed,"camera_moved":moved,"native":proof},"  "))
+    receipt.close()
+    host.queue_free()
+    await process_frame
+    quit(0)
+
 func _capture_g1_river_views(out: String, host: Control, layer: Node2D, env: Node2D) -> void:
     var space=layer.get("space")
     env.call("set_living_weather_preset",2)
