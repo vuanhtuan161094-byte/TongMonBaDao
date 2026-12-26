@@ -1,0 +1,133 @@
+{
+  "status": "R1_REVIEW_ONLY",
+  "source": "User supplied TMB_Keqing_Ayato_FULL_SOURCE.zip, 44/44 source checks passed. No release clearance.",
+  "reference": "a6af27736f52b84f084b63143ebe7bbcd765bc3a",
+  "donors": "sword_motion_source_receipt_51718536469.json",
+  "method": "Blender 4.3.2 local. Existing offline master recovery plus adapted professional motion transfer for Motifect Hips. Mirrored horizontal slash and thrust to right hand. Wrist direction keyed for review. Separate grip parent. 10 actions per rig at 60 fps.",
+  "actors": [
+    {
+      "actor": "Ayato",
+      "bones": 132,
+      "weighted_meshes": 4,
+      "rig_sha256": "59c3070a0842e04f5d35ca08f8a2034447a2e96b37e6afeabd112986851ca7df",
+      "packed_images": 4,
+      "hand": "Bip001 R Hand",
+      "samples": 294,
+      "max_grip_local_translation_delta": 3.6910935013389524e-7,
+      "action_frames": {
+        "TMB_magic_sword_slash": 239,
+        "TMB_run_jog": 359,
+        "TMB_sword_combo_slash_thrust": 419,
+        "TMB_sword_draw_stance": 299,
+        "TMB_sword_overhead_strike": 239,
+        "TMB_sword_parry_and_riposte": 299,
+        "TMB_sword_slash_diagonal_down": 239,
+        "TMB_sword_slash_horizontal": 239,
+        "TMB_sword_thrust_forward": 239,
+        "TMB_walk_forward": 359
+      },
+      "acceptance": "technical review only; finger contact, clothing and foot sliding not cleared"
+    },
+    {
+      "actor": "Keqing",
+      "bones": 109,
+      "weighted_meshes": 4,
+      "rig_sha256": "90f776b89131d9d8379273ca53053ca50da2d9e81615b5b702d9d818e5b22906",
+      "packed_images": 4,
+      "hand": "Bip001 R Hand",
+      "samples": 294,
+      "max_grip_local_translation_delta": 2.4674951785126955e-7,
+      "action_frames": {
+        "TMB_magic_sword_slash": 239,
+        "TMB_run_jog": 359,
+        "TMB_sword_combo_slash_thrust": 419,
+        "TMB_sword_draw_stance": 299,
+        "TMB_sword_overhead_strike": 239,
+        "TMB_sword_parry_and_riposte": 299,
+        "TMB_sword_slash_diagonal_down": 239,
+        "TMB_sword_slash_horizontal": 239,
+        "TMB_sword_thrust_forward": 239,
+        "TMB_walk_forward": 359
+      },
+      "acceptance": "technical review only; finger contact, clothing and foot sliding not cleared"
+    }
+  ],
+  "input_sha256": "1defae1bf804b7bb5cce041943c9a147f40459c2e6d2b2d8d09d54ccabf846a1",
+  "master_files": [
+    "aedfa072b1678aad4f8f1e72ef1ccfb8cf5b59ac990ba286c8195edb05966157  master-Ayato/Ayato_Armed_Master.blend",
+    "44cba73c3ce4b29db900389f0dc008aec0bf1f3c1b24d399eb6f011b6ce228fb  master-Ayato/Ayato_Motion.blend",
+    "7904b61eca5bb41d22e242d0b3ef17364a72a1501c3439ef5b234541e33cca0f  master-Keqing/Keqing_Armed_Master.blend",
+    "962e2656d1d2ed89f729b88f9b8f3d902eefacca9b477fedf9397b035b862d20  master-Keqing/Keqing_Motion.blend",
+    "ab7e336822276a19edf8a6ed248229ee8b49db4ef64f65e627242fd9d584b40a  master-Ayato/receipt.json",
+    "86ca32a75501d39dd05258084c3ca5acaa46c6d5ce81a687048ce07ee0bcd4dc  master-Ayato/verified.json",
+    "5fd3d15ee6d802674f46fd6bc4d5ce500e81f47d70a97701b16f68e623c20d51  master-Keqing/receipt.json",
+    "b989e4c819db7c12ea9b368bebfa8c9cdd7126453668b2f29ff2610181c179d2  master-Keqing/verified.json",
+    "25784468be5fe956275837abef1717858c83bed6b70fb4a029a7e6a9b20a76ab  motion_check.json",
+    "537ecedae136750fb2a6b92dd971e1d74c635887d02da852ef0d91b83cfc7719  SOURCE_MANIFEST.json"
+  ],
+  "video": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 60,
+    "frames": 396,
+    "clips": [
+      "guard",
+      "run",
+      "slash",
+      "thrust"
+    ],
+    "start_frame_1_based": [
+      1,
+      214,
+      1,
+      1
+    ],
+    "duration_frames": [
+      72,
+      96,
+      114,
+      114
+    ]
+  },
+  "sprites": {
+    "engine": "Godot 4.8 headless",
+    "resource": "SpriteFrames .res, embedded RGBA",
+    "directions": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+    ],
+    "fps": 12,
+    "per_actor": 648,
+    "reopened": 1296,
+    "minimum_margin_px": {
+      "Keqing": 11,
+      "Ayato": 5
+    },
+    "loop": false
+  },
+  "open": [
+    "Finger contact and weapon/cloth collision",
+    "Foot plant and loop continuity",
+    "Hair and garment dynamics",
+    "Weapon swap test",
+    "Art review of remaining actions",
+    "No game integration or runtime approval"
+  ],
+  "private_drive_sha256": {
+    "TMB_Sword_R1_Masters.zip": "550036d4f2bc32350d8c8859b914133b0d996aff63543491528cba1b0c17d662",
+    "TMB_Sword_R1_Tools.zip": "62afa27c1c4a829445d02cbaa8a3d021ceb4cde3789bbf47fde02dd79a943a60",
+    "TMB_Ayato_Godot_R1.zip": "1ebc0630aa9c06da2ed10a43824d5ccfabafffb2f5fdf0947136f954b1afad3b",
+    "TMB_Keqing_Godot_R1.zip": "2f0a11794d90e4b0b53d1efa50fdf9e6245e165cb380b2d7bdb0d5c14a441ce0",
+    "TMB_Sword_R1.mp4": "bad97869d757a33bb8043bfebd639f57a0f02b311738b337b091410d5b1c981a",
+    "TMB_Sword_R1.jpg": "7f72a6b08de6f4f99267bfa69d2d4e436dfe3b339beede626f9ebc7d36311469",
+    "TMB_Sword_8D.jpg": "cf6520f63ca38fafcb3b6f95455139f310e346424bd6501295e4f6f5fe0a84fa"
+  }
+}
