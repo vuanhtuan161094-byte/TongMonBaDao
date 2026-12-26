@@ -1,0 +1,42 @@
+{
+  "status": "RASTER_CANDIDATE_NATIVE_OPEN",
+  "intake_head": "7eddc2a856b84edf97fbbe894b93a772c7e156d7",
+  "master": {
+    "drive_id": "1cWmJy8EwooEKEewikSu-fzeawUcVqMB2",
+    "sha256": "1df486ac5eea97c5fbb8d16f6a81fe5426017ec08e660bfe92995fec6abfe07e",
+    "bytes": 4589241,
+    "files": 61
+  },
+  "source_count": 8,
+  "candidate_pngs": 29,
+  "integrated_pngs": 27,
+  "inherited_cg_items": 18,
+  "component_roles": [
+    "frame",
+    "material",
+    "header",
+    "button",
+    "tab",
+    "rarity",
+    "slot",
+    "hud_metric",
+    "vfx",
+    "motion"
+  ],
+  "frame_slices": [
+    112,
+    110,
+    112,
+    112
+  ],
+  "header_caps": [
+    80,
+    55
+  ],
+  "native": "NOT_RUN",
+  "source_review": "modest improvement; concept cloud seam rejected; no new CG claims",
+  "profile": "celestial debug existing",
+  "rollback": "previous immutable CJ15/CJ12/CJ10 assets and profile",
+  "transfer_sha256": "592c3a227aab4a87122561c51839e14cc9b5faaf5d816b84d8126dc80290b7fe",
+  "rollout": false
+}

@@ -395,7 +395,10 @@ static func native_quality_frame(icon: TextureRect, quality: int, profile: Resou
             previous.hide()
         return
     var p: ArtProfile = _profile(profile)
-    var art := native_texture("quality_frame",p)
+    var art: Texture2D = native_texture("quality_q%d" % quality,p)
+    var dedicated: bool = art != null
+    if art == null:
+        art = native_texture("quality_frame",p)
     if art == null:
         var old := icon.get_node_or_null("CJ08QualityRim") as TextureRect
         if old != null:
@@ -412,10 +415,10 @@ static func native_quality_frame(icon: TextureRect, quality: int, profile: Resou
     rim.texture = art
     rim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     var tints: Array = p.section("item_presentation").get("quality_tints",[])
-    if tints.size() != 4:
+    if not dedicated and tints.size() != 4:
         rim.hide()
         return
-    rim.modulate = Color(str(tints[quality-1]))
+    rim.modulate = Color.WHITE if dedicated else Color(str(tints[quality-1]))
     rim.modulate.a = float(p.section("item_presentation").get("rim_alpha",0.7))
     rim.show()
 
@@ -441,15 +444,21 @@ static func native_component_theme(body: Font, strong: Font, profile: Resource =
         var normal := native_style(base,Color.WHITE,p)
         if normal != null:
             theme.set_stylebox("normal",role,normal)
-        var hover := native_style("button_hover" if primary else base,_rgba(controls.get("primary_hover_tint" if primary else "tab_hover_tint",[1,1,1,1])),p)
+        var hover: StyleBox = native_style(base+"_hover",Color.WHITE,p) if not primary else null
+        if hover == null:
+            hover = native_style("button_hover" if primary else base,_rgba(controls.get("primary_hover_tint" if primary else "tab_hover_tint",[1,1,1,1])),p)
         if hover != null:
             theme.set_stylebox("hover",role,hover)
-        var press := native_style("button_pressed" if primary else base,_rgba(controls.get("primary_pressed_tint" if primary else "tab_pressed_tint",[1,1,1,1])),p)
+        var press: StyleBox = native_style(base+"_pressed",Color.WHITE,p) if not primary else null
+        if press == null:
+            press = native_style("button_pressed" if primary else base,_rgba(controls.get("primary_pressed_tint" if primary else "tab_pressed_tint",[1,1,1,1])),p)
         if press != null:
             theme.set_stylebox("pressed",role,press)
             theme.set_stylebox("hover_pressed",role,press)
         # Keep the 39px tab artwork in disabled tabs, not the 44px action skin.
-        var disabled := native_style("button_disabled" if primary else base,_rgba(controls.get("primary_disabled_tint" if primary else "tab_disabled_tint",[1,1,1,1])),p)
+        var disabled: StyleBox = native_style(base+"_disabled",Color.WHITE,p) if not primary else null
+        if disabled == null:
+            disabled = native_style("button_disabled" if primary else base,_rgba(controls.get("primary_disabled_tint" if primary else "tab_disabled_tint",[1,1,1,1])),p)
         if disabled != null:
             theme.set_stylebox("disabled",role,disabled)
         var focus := flat(Color.TRANSPARENT,p.tint("focus"),int(controls.get("focus_radius",8)))
@@ -577,9 +586,14 @@ static func native_progress(bar: ProgressBar, body: Font, profile: Resource) -> 
     bar.add_theme_color_override("font_color",p.tint("ink"))
     bar.custom_minimum_size.y = maxf(bar.custom_minimum_size.y,float(p.section("controls").get("progress_min_height",9)))
 
-static func native_metric_style(profile: Resource) -> StyleBoxFlat:
+static func native_metric_style(profile: Resource) -> StyleBox:
     var p: ArtProfile = _profile(profile)
     var spec: Dictionary = p.section("hud")
+    var raster_key: String = str(spec.get("metric_raster_key",""))
+    if not raster_key.is_empty():
+        var art: StyleBox = native_style(raster_key,Color.WHITE,p)
+        if art != null:
+            return art
     var m: Array = spec.get("margins",[10,5,8,5])
     return _compact_flat(p.tint("metric_fill"),p.tint("metric_edge"),int(spec.get("metric_radius",5)),Vector4(float(m[0]),float(m[1]),float(m[2]),float(m[3])))
 
