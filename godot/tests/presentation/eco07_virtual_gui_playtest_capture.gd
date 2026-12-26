@@ -42,7 +42,7 @@ func _capture_jx3d_exact_beauty(out: String, source: String) -> void:
             probe.texture=ImageTexture.create_from_image(Image.load_from_file(source.path_join(str(item[key]))))
             if not await _capture(out.path_join("PROBE_"+str(item["name"])+"_"+key+".png")):
                 return
-    print("JX3D_EXACT_BEAUTY_NATIVE_PASS actual source depth-clipped diagnostic probes; review only")
+    print("JX3D_EXACT_BEAUTY_NATIVE_PASS review only; diagnostic probe count=",raw.get("probes",[]).size())
     quit(0)
 
 func _capture_g2_premium_layers(out: String, source: String) -> void:

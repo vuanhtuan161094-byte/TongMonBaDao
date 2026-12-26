@@ -1,7 +1,7 @@
 """TSA01: twelve independent offline game-scale compounds. Exact R11 and 26
 source libraries are immutable. New functional modules are explicitly candidates.
 Render two 1280x720 views per compound; retain editable scene and floor artwork."""
-import bpy, math, sys, json, hashlib, random, os
+import bpy, math, sys, json, hashlib, random, os, gzip
 from pathlib import Path
 from mathutils import Vector, Matrix
 src,beauty,root,out,deps,group=sys.argv[sys.argv.index('--')+1:]
@@ -133,10 +133,25 @@ M['water'].node_tree.links.new(wn.outputs['Fac'],wb.inputs['Height'])
 M['water'].node_tree.links.new(wb.outputs['Normal'],wp.inputs['Normal'])
 groups={'B':['linh_forest','mine'],'G2':['talisman_study','formation_study']}
 G2=group=='G2'
-G2P=G2 and os.environ.get('TMB_G2_PREMIUM')=='1'
-G2T=G2 and (G2P or os.environ.get('TMB_G2_TALISMAN_REFINE')=='1')
+G2G=G2 and os.environ.get('TMB_G2_GOLDEN_SECT')=='1'
+G2P=G2 and os.environ.get('TMB_G2_PREMIUM')=='1' and not G2G
+G2T=G2 and (G2G or G2P or os.environ.get('TMB_G2_TALISMAN_REFINE')=='1')
 if G2T:groups['G2']=['talisman_study']
 revision='G2_JX3D_PREMIUM_R3_SOURCE_CANDIDATE' if G2P else ('G2_TALISMAN_R2_SOURCE_CANDIDATE' if G2T else ('G2_WORKSPACE_SOURCE_CANDIDATE' if G2 else 'TSA04_TERRAIN_CLOSURE'))
+if G2G:
+    revision='G2_GOLDEN_PREMIUM_TALISMAN_ACADEMY_CANDIDATE'
+    golden=Path(os.environ['TMB_G2_GOLDEN_INPUT'])
+    study=golden/'study'
+    gm=json.loads((golden/'exact'/'exact_manifest.json').read_text())
+    assert gm['beauty_sha256']=='21a4b97b54b4244aeba2cb6ea53e45e75fa9c479297f4353272c093e2220d7e3'
+    assert sha(golden/'exact'/'GOLDEN_EXACT_BEAUTY.png')==gm['beauty_sha256']
+    assert sha(golden/'EM01_SOURCE_FLAGSTONE_COLOR.png')=='8db7be5fb8925087757ea43804d41691a2827331e00ee7f5de9a107d4905e66c'
+    texrows=json.loads((study/'source_texture_index.json').read_text())
+    assert len(texrows)==5
+    for row in texrows:assert sha(study/row['file'])==row['sha256']
+    assert json.loads((study/'transfer_receipt.json').read_text())['source_commit']=='3882274d58905ed8f01ed8d6dd57eb2c1db53c08'
+    # Keep one source-based derivative per collection; do not import a second
+    # copy of the existing academy or vegetation libraries.
 if G2P:
     premium=Path(os.environ['TMB_G2_PREMIUM_INPUT'])
     prior=json.loads((premium/'r2'/'receipt.json').read_text())
@@ -222,7 +237,7 @@ def build(key):
     for ix,x in enumerate((-W/4,W/4)):
         for iy,y in enumerate((-H/4,H/4)):
             asset(E(2,'Source dry ground — static color bake'),'source ground panel',x,y,W/2+.08,H/2+.08,z=-.10-iy*.001,flat=True)
-    if key not in ('linh_forest','mine'):boundary()
+    if key not in ('linh_forest','mine') and not G2G:boundary()
     # No shared alchemy court: each compound has an individual production plan.
     if key=='gate':
         # One joined fortified ceremonial gate, not several disconnected shelters.
@@ -429,6 +444,77 @@ def build(key):
         for y in range(-21,23,2):box('rail sleeper',0,y,.09,2.6,.30,.17,'timber',0)
         features=['continuous mountain mass with embedded real rock assets','shaded open timber mine facade','ore yard and connected haul rails']
         r2_notes.append('TSA04 no proxy core: overlapping textured source rock ridge; exterior only')
+    elif key=='talisman_study' and G2G:
+        # One 46x40 planning-unit module, no new construction authority.
+        # Monumental focal reading hall, actual stone relief gateway, two
+        # deep eaved wings, open paved courtyard and edge planting pockets.
+        pave(0,-2,32,25,'court');pave(0,-16,12,8,'axis');pave(0,13,34,10,'court')
+        asset(A(2,'JX3D academy reading hall'),'Golden main scripture hall',0,13.1,25.2,12.5,maxh=11.5)
+        for side in (-1,1):
+            for i,y in enumerate((-4.8,4.2)):
+                asset(E(7,'Minh Duc Thu Vien · cloister' if i==0 else 'Minh Duc Thu Vien · cloister.001'),
+                      'original tiled study wing',side*16.7,y,5.4,10.8,rot=90 if side<0 else -90,maxh=5.7)
+            # Real existing preparation furniture, not oversized glyph blocks.
+            instance(prep,'reused writing preparation bench',side*10.5,2,.08,1.05,0)
+            instance(prep,'reused paper preparation bench',side*10.5,-5,.08,1.05,0)
+            garden(side*19.3,13,5.4)
+            tree(side*19.3,14.5,7.0,'Oak',rot=side*22)
+            tree(side*19,-14.3,6.4,'Maple',rot=side*53)
+            asset(E(4,'Garden'),'entry planting pocket',side*19.0,-14.0,6,5,maxh=1.6)
+            asset(E(4,'Grass, shrubs and flowers'),'side layered planting',side*20.4,0,4.8,6.6,maxh=1.5)
+        # Direct actual BufferGeometry recovered from the original renderer,
+        # not a simplified gate made of boxes. Convert Three Y-up to Blender Z-up,
+        # recenter and uniformly fit. Preserve authored normals and vertex colors.
+        packed=study/'source_paifang_geometry.json.gz'
+        payload=json.loads(gzip.decompress(packed.read_bytes()))
+        assert payload['name']=='Paifang · limestone tracery'
+        raw=payload['geometry']['data'];a=raw['attributes']
+        pp=a['position']['array'];nn=a['normal']['array'];cc=a['color']['array'];ii=raw['index']['array']
+        assert len(pp)//3==173176 and len(ii)==248412 and len(nn)==len(cc)==len(pp)
+        mw=Matrix([payload['matrix'][i::4] for i in range(4)])
+        coords=[mw@Vector(pp[i:i+3]) for i in range(0,len(pp),3)]
+        xyz=[Vector((v.x,-v.z,v.y)) for v in coords]
+        lo=Vector(tuple(min(v[k] for v in xyz) for k in range(3)))
+        hi=Vector(tuple(max(v[k] for v in xyz) for k in range(3)))
+        origin=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
+        factor=12.6/(hi.x-lo.x)
+        gateverts=[tuple((v-origin)*factor+Vector((0,-13.3,.05))) for v in xyz]
+        meshdata=bpy.data.meshes.new('JX3D original limestone tracery exact topology')
+        meshdata.from_pydata(gateverts,[],[tuple(ii[i:i+3]) for i in range(0,len(ii),3)])
+        meshdata.update()
+        color=meshdata.color_attributes.new(name='JX3D_Source_VertexColor',type='FLOAT_COLOR',domain='POINT')
+        color.data.foreach_set('color',[c for i in range(0,len(cc),3) for c in (*cc[i:i+3],1.0)])
+        normals=[]
+        nm=mw.to_3x3().inverted().transposed()
+        for i in range(0,len(nn),3):
+            v=nm@Vector(nn[i:i+3]);normals.append(tuple(Vector((v.x,-v.z,v.y)).normalized()))
+        for poly in meshdata.polygons:poly.use_smooth=True
+        meshdata.normals_split_custom_set_from_vertices(normals)
+        gateob=bpy.data.objects.new('Paifang original limestone tracery',meshdata);site.objects.link(gateob)
+        # Vertex color is the actual source; source house-stone canvas is an
+        # adapted microvariation, not a claim of original gate UV/material parity.
+        gmstone=material('Golden direct limestone vertex color',(.50,.48,.42),.83)
+        nt=gmstone.node_tree;bs=nt.nodes.get('Principled BSDF')
+        vc=nt.nodes.new('ShaderNodeVertexColor');vc.layer_name=color.name
+        stone=next(row for row in texrows if row['label'].endswith('/stone/map'))
+        tex=nt.nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(study/stone['file']),check_existing=False);tex.image.pack()
+        tex.projection='BOX';tex.projection_blend=.25;tex.extension='REPEAT'
+        tc=nt.nodes.new('ShaderNodeTexCoord');sc=nt.nodes.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.7
+        nt.links.new(tc.outputs['Object'],sc.inputs[0]);nt.links.new(sc.outputs[0],tex.inputs['Vector'])
+        blend=nt.nodes.new('ShaderNodeMixRGB');blend.blend_type='MULTIPLY';blend.inputs[0].default_value=.22
+        nt.links.new(vc.outputs['Color'],blend.inputs[1]);nt.links.new(tex.outputs['Color'],blend.inputs[2]);nt.links.new(blend.outputs[0],bs.inputs['Base Color'])
+        meshdata.materials.append(gmstone)
+        placements.append({'name':gateob.name,'source_geometry_sha256':sha(packed),'source_vertices':len(pp)//3,'source_triangles':len(ii)//3,'position':[0,-13.3,.05],'uniform_scale':factor,'source_to_blender':'x,-z,y; recenter base','material':'original linear vertex colors plus adapted source stone canvas'})
+        # Outer scenery is a visual framing zone only, not additional parcels.
+        for ix in (-1,0,1):
+            for iy in (-1,0,1):
+                if ix==iy==0:continue
+                asset(E(2,'Source dry ground — static color bake'),'Golden context ground',ix*W,iy*H,W+.08,H+.08,z=-.112,flat=True)
+        for x,y,ww,kind in [(-27,15,8.0,'Oak'),(-25,3,7.0,'Maple'),(-28,-12,7.8,'Oak'),(27,10,8.1,'Oak'),(26,-6,7.4,'Maple'),(-10,25,8.5,'Oak'),(9,25,7.6,'Maple'),(24,26,7.0,'Oak')]:
+            tree(x,y,ww,kind,rot=rng.uniform(0,360))
+            asset(E(4,'Grass, shrubs and flowers'),'context understorey',x,y-1,7.2,5.8,maxh=1.8)
+        features=['grand source academy hall and four authentic tile-roof study wings','direct original limestone tracery entrance; original topology and colors','wide quiet open court and reused writing furniture','asymmetric layered gardens and perimeter groves']
+        r2_notes.append('New Golden source-based composition, not R3 polish; 46x40 candidate envelope retained; no canonical plot allocation')
     elif key=='talisman_study':
         # Art-only study of the canonical shared forge workshop profession.
         # Broad open court; real R11 preparation modules, AM/EM architecture.
@@ -618,6 +704,14 @@ def build(key):
     target=out/key;target.mkdir(exist_ok=True)
     iw=2048;ih=round(iw*H/W)
     tile=patch.resize((352,352),Image.Resampling.LANCZOS)
+    if G2G:
+        # Reuse the verified neutral actual EM01 source bake; no re-render of
+        # R3 or the 14 original source views. Crop world extents are known.
+        stone=Image.open(golden/'EM01_SOURCE_FLAGSTONE_COLOR.png').convert('RGBA').crop((350,300,1698,1404))
+        assert ImageStat.Stat(stone.getchannel('A')).mean[0]>200
+        tile=Image.new('RGB',stone.size,(119,110,101));tile.paste(stone,(0,0),stone)
+        source_ppu=2048/25.2
+        tile=tile.resize((round(stone.width/source_ppu*iw/W),round(stone.height/source_ppu*ih/H)),Image.Resampling.LANCZOS)
     if G2P:
         # Actual original EM01 color bake. Transfer authored material base
         # color to emission for a neutral top-view raster, no baked shadows
@@ -670,7 +764,7 @@ def build(key):
     def ellipse(x,y,r,col,stroke,fill=None):
         d.ellipse([xy(x-r,y+r),xy(x+r,y-r)],outline=col,width=max(1,round(stroke*iw/W)),fill=fill)
     for x,y,w,h,style in regions:
-        if G2P:continue # source stone/grout instead of graphic board outlines
+        if G2P or G2G:continue # source stone/grout instead of graphic board outlines
         rect(x,y,w-.25,h-.25,dark,.18 if style=='plain' else .28)
         if style in ('axis','court','ceremony','formation'):
             rect(x,y,w-.85,h-.85,gold,.14)
@@ -776,6 +870,12 @@ def build(key):
         sun=bpy.data.objects.new(light.name,light);site.objects.link(sun);sun.location=(-100,-43.5,91.25)
         sun.rotation_euler=(-sun.location).to_track_quat('-Z','Y').to_euler()
         r2_notes.append('Direct mineral texture; source-derived three-scale material variation, warm sun and cool sky; Cycles indirect/contact shadow, not exact GTAO')
+    elif G2G:
+        scene.world=bpy.data.worlds.new('Golden warm daylight sky');scene.world.use_nodes=True
+        bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.69,.79,1,1);bg.inputs[1].default_value=.48
+        light=bpy.data.lights.new('Golden source afternoon direction','SUN');light.energy=3.0;light.color=(1,.90,.72);light.angle=math.radians(3.5)
+        sun=bpy.data.objects.new(light.name,light);site.objects.link(sun);sun.location=(-100,-43.5,91.25)
+        sun.rotation_euler=(-sun.location).to_track_quat('-Z','Y').to_euler()
     else:
         for ob in original.objects:
             if ob.type=='LIGHT' and not ob.hide_render:
@@ -783,7 +883,7 @@ def build(key):
     el=math.asin(13/25);direction=Vector((math.cos(el)/math.sqrt(2),-math.cos(el)/math.sqrt(2),math.sin(el)))
     def camera(name,top=False):
         d=bpy.data.cameras.new(name);d.type='ORTHO';d.clip_end=600
-        d.ortho_scale=max(W,H*16/9)*1.12 if top else (W+H)/math.sqrt(2)*1.16
+        d.ortho_scale=max(W,H*16/9)*1.08 if top else ((W+H)/math.sqrt(2)*(1.12 if G2G else 1.16))
         ob=bpy.data.objects.new(name,d);site.objects.link(ob)
         target=Vector((0,0,0 if top else 4.8))
         ob.location=target+(Vector((0,0,1)) if top else direction)*160
@@ -795,10 +895,10 @@ def build(key):
         jc.location=target_point+Vector((math.sin(yaw)*math.cos(pitch),-math.cos(yaw)*math.cos(pitch),math.sin(pitch)))*160
         jc.rotation_euler=(target_point-jc.location).to_track_quat('-Z','Y').to_euler()
         views.append(('03_JX3D_CAMERA',jc))
-    scene.render.engine='CYCLES';scene.cycles.samples=64 if G2P else 28;scene.cycles.use_denoising=True
+    scene.render.engine='CYCLES';scene.cycles.samples=64 if (G2P or G2G) else 28;scene.cycles.use_denoising=True
     scene.render.resolution_x=1280;scene.render.resolution_y=720;scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
-    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.25 if G2P else .15
+    scene.view_settings.view_transform='AgX';scene.view_settings.exposure=.25 if (G2P or G2G) else .15
     scene.camera=views[0][1]
     bpy.ops.file.pack_all()
     master=target/(key+('_G2_CANDIDATE.blend' if G2 else '_TSA04_MASTER.blend'))
@@ -808,12 +908,37 @@ def build(key):
         rec.update({'runtime_type':None,'canonical_workshop':'r24_forge','planning_only':True,'g1_master_unchanged':'172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb','new_paid_capacity':False,'new_map_placement':False,'distribution_rights':'UNVERIFIED_SOURCE_STUDY_ONLY','existing_production_master_keys':['alchemy_hall','forge','spirit_field','mine','linh_forest','warehouse']})
     if G2P:
         rec.update({'prior_r2_master_sha256':prior['master_sha256'],'source_commit':srcman['commit'],'source_tree':srcman['tree'],'source_pins':source_pins,'source_flagstone_color_sha256':sha(source_tile),'source_mineral_sha256':sha(minerals),'enhanced_materials':material_names,'context_visual_only':True,'camera_jx3d':[28.35,46],'lighting':'Cycles physical indirect and contact shadow; adapted source sun/sky, AgX grade; not direct WebGPU GTAO','art_scope':'isolated premium pilot; no master replacement'})
+    if G2G:
+        rec.update({'source_commit':'3882274d58905ed8f01ed8d6dd57eb2c1db53c08','source_study_artifact':17891028002,'golden_depth_reference_artifact':17892303129,'source_ground_tile_sha256':sha(golden/'EM01_SOURCE_FLAGSTONE_COLOR.png'),'source_texture_index_sha256':sha(study/'source_texture_index.json'),'source_geometry_sha256':sha(packed),'beauty_pipeline':'One new full Cycles beauty, exact native transport, separately baked actual same-camera depth; no recomposition of foliage','blender_version':bpy.app.version_string,'art_scope':'single review-only modular parcel, no canonical placement'})
     def write():(target/'receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
     write()
     for name,cam in views:
         scene.camera=cam;scene.render.filepath=str(target/(name+'.png'))
         bpy.ops.render.render(scene=scene.name,write_still=True)
         rec['images'][name+'.png']=sha(target/(name+'.png'));write()
+    if G2G:
+        # Proven PXT06 EXR pass recipe; the new full PNG is immutable for the
+        # native review. Actual scene distance, not guessed foliage mask.
+        scene.camera=views[0][1]
+        cam=scene.camera
+        rec['camera']={'location':list(cam.location),'rotation':list(cam.rotation_euler),'matrix_world':[[float(v) for v in row] for row in cam.matrix_world],'ortho_scale':cam.data.ortho_scale,'clip':[cam.data.clip_start,cam.data.clip_end],'size':[1280,720],'unit_per_pixel':cam.data.ortho_scale/1280}
+        rec['fl02']={'size':[iw,ih],'bounds':[-hw,-hh,hw,hh],'density':[iw/W,ih/H],'source':'neutral EM01 actual bake, no double baked shadows','planning_units':True}
+        for layer in scene.view_layers:layer.use_pass_z=True;layer.use_pass_object_index=True
+        visible=[o for o in site.objects if o.type not in ('LIGHT','CAMERA') and not o.hide_render]
+        ground=[o for o in visible if o==floor or 'ground' in o.name.lower()]
+        assert floor in ground and len(ground)>1
+        fmt=scene.render.image_settings
+        if hasattr(fmt,'media_type'):fmt.media_type='MULTI_LAYER_IMAGE'
+        fmt.file_format='OPEN_EXR_MULTILAYER'
+        if hasattr(fmt,'use_exr_interleave'):fmt.use_exr_interleave=True
+        fmt.color_depth='32';fmt.exr_codec='ZIP';scene.cycles.samples=12
+        scene.render.filepath=str(target/'full_depth.exr');bpy.ops.render.render(scene=scene.name,write_still=True)
+        for ob in visible:ob.hide_render=ob not in ground
+        scene.render.filepath=str(target/'surface_depth.exr');bpy.ops.render.render(scene=scene.name,write_still=True)
+        for ob in visible:ob.hide_render=False
+        rec['depth_passes']={n:sha(target/n) for n in ('full_depth.exr','surface_depth.exr')}
+        rec['depth_scope']='actual Cycles Z, new scene same camera; no dynamic actor claim'
+        write()
     if G2P:
         # Same game camera, actual independently rendered ground, structures,
         # and front vegetation. Rear vegetation stays with compound to retain
