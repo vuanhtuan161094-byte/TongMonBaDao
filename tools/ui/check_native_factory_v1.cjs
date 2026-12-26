@@ -18,6 +18,33 @@ const {PNG}=require('pngjs');
  const state=()=>page.evaluate(()=>{window.TMBFactory('state');return window.TMBFactoryState});
  const call=(...args)=>page.evaluate(args=>window.TMBFactory(...args),args);
  const layer=(s,id)=>s.layers.find(r=>r.id===id);
+ // A bridge edit rebuilds the native node tree; wait until Container layout
+ // is settled before sending an actual browser pointer event.
+ const waitTabLayout=async(count)=>{
+   await page.waitForFunction(count=>{
+     window.TMBFactory('state');
+     const s=window.TMBFactoryState;
+     const row=s.layers.find(r=>r.id==='tabs');
+     return row&&row.count===count&&s.tab_widths.length===count&&s.tab_widths.every(w=>w>30)&&(count!==3||s.tab_widths.every(w=>w>200));
+   },count,{timeout:10000});
+   await page.waitForTimeout(350);
+ };
+ const clickTab=async(index,count)=>{
+   await waitTabLayout(count);
+   const s=await state(),row=layer(s,'tabs');
+   const cx=row.x+s.tab_widths.slice(0,index).reduce((sum,w)=>sum+w+8,0)+s.tab_widths[index]/2;
+   const cy=row.y+row.h/2;
+   const x=241+0.58*cx,y=123+0.58*cy;
+   await page.mouse.move(x,y);
+   await page.mouse.click(x,y,{delay:80});
+   try{
+     await page.waitForFunction(index=>{window.TMBFactory('state');return window.TMBFactoryState.tab_selected===index;},index,{timeout:5000});
+   }catch(e){
+     await page.screenshot({path:path.join(out,'tab_pointer_failure.png')});
+     console.error('TAB_POINTER_FAILURE',JSON.stringify({index,count,x,y,state:await state()}));
+     throw e;
+   }
+ };
  const click=async(x,y)=>{await page.mouse.click(x,y);await page.waitForTimeout(200)};
  const shot=async(name)=>{await page.waitForTimeout(400);const b=await page.screenshot({path:path.join(out,name)});const p=PNG.sync.read(b);assert.equal(p.width,1280);assert.equal(p.height,720);const colors=new Set();for(let y=0;y<720;y+=9)for(let x=0;x<1280;x+=9){const i=(y*1280+x)*4;colors.add(p.data.subarray(i,i+3).toString('hex'))}assert(colors.size>40,'blank render');};
  await page.goto(url,{waitUntil:'domcontentloaded'});await ready();
@@ -41,13 +68,13 @@ const {PNG}=require('pngjs');
  await shot('02_factory_edit_native_web.png');
  await call('edit','count',7);await page.waitForTimeout(250);assert.equal((await state()).tab_widths.length,7);
  await call('edit','count',3);
- await click(622,215);s=await state();assert.equal(s.tab_selected,1,'native preview pointer did not select tab');
+ await clickTab(1,3);s=await state();assert.equal(s.tab_selected,1,'native preview pointer did not select tab');
  await click(777,34);assert.match((await state()).status,/Đã lưu/);
  const saved=await state();
  await page.reload({waitUntil:'domcontentloaded'});await ready();
  await click(852,34);
  s=await state();assert.deepEqual(s.layers,saved.layers);assert.deepEqual(s.slices,saved.slices);assert.equal(s.tab_selected,saved.tab_selected);
- await click(775,215);s=await state();assert.equal(s.tab_selected,2,'native pointer failed after reload');
+ await clickTab(2,3);s=await state();assert.equal(s.tab_selected,2,'native pointer failed after reload');
  await shot('03_factory_reloaded_native_web.png');
  const [download]=await Promise.all([page.waitForEvent('download',{timeout:15000}),page.mouse.click(1170,34)]);
  await download.saveAs(path.join(out,'native_export.zip'));
