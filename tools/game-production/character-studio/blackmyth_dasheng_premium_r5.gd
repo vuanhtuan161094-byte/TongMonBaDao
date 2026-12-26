@@ -90,7 +90,7 @@ class ReviewPlayer extends RefCounted:
             var sex:="female" if int(id.substr(1))%2==1 else "male"
             var ref:Rect2=disciple_ref[sex]
             var scale:=disciple_h/(ref.size.y*zoom)
-            var ok:=PveASCharFrameRendererV1.draw_pvo03_actor(canvas,"kiem",sex,action,foot,facing,age,scale/PveASCharFrameRendererV1.PVO03_GAIN,cue)
+            var ok:=PveASCharFrameRendererV1.draw_pvo03_actor(canvas,"sword",sex,action,foot,facing,age,scale/PveASCharFrameRendererV1.PVO03_GAIN,cue)
             if not ok:
                 missing+=1
                 return false
@@ -161,7 +161,7 @@ func start():
         var local:=Vector2(-155.0-float(j/3)*75.0,float(j%3-1)*90.0+float(j/3)*25.0)
         var pos:=origin+world.inverse(local)
         ids.append(id)
-        rows[id]={"aschar_school":"kiem","aschar_sex":"female" if j%2==1 else "male","display_name":"Disciple %d"%(j+1)}
+        rows[id]={"aschar_school":"sword","aschar_sex":"female" if j%2==1 else "male","display_name":"Disciple %d"%(j+1)}
         party.append({"id":id,"party_id":"review","position":pos,"stats":{"max_hp":1000.,"attack":27.,"defense":8.},"basic_range":2.05,"basic_interval":1.05+.1*(j%3),"skill_loadout":["ngu_kiem_thuat"] if j>=4 else (["thanh_phong_tram"] if j==2 else [])})
     var boss_pos:=origin+world.inverse(Vector2(120,45))
     var enemies:=[{"id":"BOSS","position":boss_pos,"tier":"boss","species_id":"thanh_lang","spawn_slot_id":"BOSS","slot_generation":1,"aggro_range":14.,"stats":{"max_hp":5000.,"attack":15.,"defense":5.}}]
