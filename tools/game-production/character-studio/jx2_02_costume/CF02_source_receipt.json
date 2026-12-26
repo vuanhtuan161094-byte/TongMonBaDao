@@ -1,0 +1,75 @@
+{
+  "status": "PARTIAL_SOURCE_INVENTORY_ONLY",
+  "base": "93bec328280030be2db2958386ef598aa643e5cc",
+  "branch": "jx2/02-costume-equipment",
+  "scope": "JX2 costume and equipment only; source tables and material data; no rig changes",
+  "drive_folder": "1VyPG0nYs83RFH_v8vkb6rr_9GMuW7wwF",
+  "source_folder": "1Qvi9kx_FRRwR62-YkzToQtrQ_dbaNZVD",
+  "source_sha256": {
+    "image": "1cc78bb524b15da5365ab064d6ba06c852abef6d9fb0aa18238964ebcb8511de",
+    "Update_c": "2ae0d4f84ef318c2443270e1aed70703136f09d2c0e74a5ed52df1bf84c3ab1d"
+  },
+  "source_tables": 12,
+  "summary": {
+    "MA_STD": {
+      "rows": 532,
+      "unique_pairs": 503,
+      "mesh_material_headers": 481,
+      "texture_complete": 241
+    },
+    "MA_SUP": {
+      "rows": 518,
+      "unique_pairs": 488,
+      "mesh_material_headers": 466,
+      "texture_complete": 246
+    },
+    "FM_SEX": {
+      "rows": 589,
+      "unique_pairs": 558,
+      "mesh_material_headers": 539,
+      "texture_complete": 238
+    },
+    "FM_EFF": {
+      "rows": 529,
+      "unique_pairs": 497,
+      "mesh_material_headers": 480,
+      "texture_complete": 241
+    }
+  },
+  "totals": {
+    "rows": 2168,
+    "unique_pairs": 2046,
+    "mesh_material_headers": 1966,
+    "texture_complete": 966,
+    "MA_STD_source_triplets": 47,
+    "pilot_triplets": 12,
+    "pilot_slot_count": 36,
+    "pilot_texture_references": 48
+  },
+  "prior_R2": {
+    "configurations": 891,
+    "texture_linked": 722,
+    "reconciled": false,
+    "transfer_zip": "not available in this session"
+  },
+  "local_manifest_sha256": "0038dacd0225bdb4791980ffe3b0ed06fd10250d74025c03b51d29bd58285756",
+  "local_html_sha256": "2eed9d5d1b99f82ef5fdbc206af2d8e3d3bb3ef111232175179defb81ef196e8",
+  "source_method": "Read only PAK indexes; NRV2B and raw entries; update precedence; exact mesh/material header and TGA decoded via Pillow; match unambiguous display-name stem for head/body/legs; rank by unique material map count, not aesthetics. Unsupported flags and unmatched refs remain excluded. No animation evidence.",
+  "dependencies": {
+    "MA_STD_R1": "unavailable",
+    "chat01_skeleton_contract": "unavailable",
+    "local": "Python, gcc, Pillow",
+    "blender": "not installed locally",
+    "godot": "not installed locally"
+  },
+  "acceptance": {
+    "fit": "NOT_RUN",
+    "seam": "NOT_RUN",
+    "clipping": "NOT_RUN",
+    "native_animation": "NOT_RUN",
+    "render": "NOT_RUN",
+    "rights": "NOT_VERIFIED_PRIVATE_ONLY",
+    "runtime_promotion": "HOLD"
+  },
+  "asset_bytes_in_git": false
+}
