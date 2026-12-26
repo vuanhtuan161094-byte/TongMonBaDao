@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -2608,4 +2608,116 @@ jobs:
           assert set(m["clips"])=={"attack_q3","hair_spell"}
           assert r["geometry_rig_uv_weight_before"]==r["geometry_rig_uv_weight_after"]
           assert all(x["visible_rgba_exact"] for v in m["clips"].values() for x in v["frames"])
+          PY
+
+  shenhe-fast-integration:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[shenhe-fast-integration]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    env:
+      TMB_BLENDER_VERSION: '5.3.1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      TMB_CAPTURE_MODE: transfer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/game-production/
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shared-blender-531
+          key: tmb-blender-linux-x64-5.3.1-32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe-v1
+      - name: Restore existing pinned Blender
+        run: |
+          set -euo pipefail
+          export GAME_TOOLCHAIN_HOME="$RUNNER_TEMP/tmb-toolchain" TMB_BLENDER_ARCHIVE_DIR="$RUNNER_TEMP/shared-blender-531"
+          echo "GAME_TOOLCHAIN_HOME=$GAME_TOOLCHAIN_HOME" >> "$GITHUB_ENV"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth libgl1-mesa-dri libgl1 libegl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 python3-pil python3-numpy
+          bash tools/game-production/blender-install.sh
+          echo '32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe  blender-5.3.1-linux-x64.tar.xz' | (cd "$GAME_TOOLCHAIN_HOME/downloads" && sha256sum --check --strict)
+      - name: Source transfer and 30 FPS Shenhe only
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/shenhe-delta";mkdir -p "$O" "$RUNNER_TEMP/private-preview"
+          echo '{"status":"SHENHE_STARTED"}' > "$O/receipt.json"
+          export TMB_PREVIEW_DIR="$RUNNER_TEMP/private-preview"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("tools/game-production/character-studio/professional_motion_transfer.py")
+          s=p.read_text()
+          needle='for clip in ("guard","run","attack"):'
+          assert s.count(needle)==1
+          s=s.replace(needle,'actions={}\n'+needle)
+          a=s.index("    # Avoid repeated five-pose exports")
+          b=s.index('receipt["rig_weight_signature_after"]=rig_signature()',a)
+          assert b>a
+          s=s[:a]+'''    key="idle" if clip=="guard" else clip
+              actions[key]=(baked,n)
+              receipt["clips"][clip]={"source_action":donor_action_name,"source_sha256":sha,"duration_s":duration,"frames_60fps":n,"bake_replay_max_error_h":replay_max}
+              save()
+          '''+"from mathutils.bvhtree import BVHTree\nfrom bpy_extras.object_utils import world_to_camera_view\nassert actor==\"Shenhe\"\ngd=transfer_grip_data[0];root=gd[\"root\"];grip=gd[\"source_anchor\"];axis=gd[\"source_axis\"].normalized()\n# Fixed grip offset: evaluate actual posed mesh, excluding immediate hand contact.\nsamples=[]\nfor key,(act,n) in actions.items():\n    arm.animation_data.action=act\n    for i in sorted(set([1,max(1,n//2),n])):\n        scene.frame_set(i);bpy.context.view_layer.update()\n        dg=bpy.context.evaluated_depsgraph_get();verts=[];faces=[]\n        for obj in mesh:\n            if obj.hide_render:continue\n            e=obj.evaluated_get(dg);m=e.to_mesh();base=len(verts)\n            verts.extend(e.matrix_world@v.co for v in m.vertices)\n            faces.extend(tuple(base+j for j in p.vertices) for p in m.polygons);e.to_mesh_clear()\n        tree=BVHTree.FromPolygons(verts,faces)\n        mw=root.matrix_world.copy();proj=[(mw.inverted()@p-grip).dot(axis) for p in points(weapon_meshes)]\n        samples.append((tree,mw,min(proj),max(proj)))\ndef shift(a,b):\n    rot=Quaternion((0,0,1),math.radians(a))@Quaternion((1,0,0),math.radians(b))\n    return Matrix.Translation(grip)@rot.to_matrix().to_4x4()@Matrix.Translation(-grip)\ndef score(a,b):\n    hits=0\n    for tree,mw,low,high in samples:\n        M=mw@shift(a,b);p=M@grip;v=M.to_3x3()@axis;scale=v.length;v.normalize()\n        for sign,length in ((1,high*scale),(-1,-low*scale)):\n            skip=h*.12\n            if length>skip and tree.ray_cast(p+v*sign*skip,v*sign,length-skip)[0] is not None:hits+=1\n    return hits\nbest=min((score(a,b),abs(a)+abs(b),a,b) for a in (-20,-10,0,10,20) for b in (-20,0,20))\nroot.matrix_world=root.matrix_world@shift(best[2],best[3]);bpy.context.view_layer.update()\nreceipt[\"shaft_clearance\"]={\"baseline_ray_hits\":score(0,0),\"candidate_ray_hits\":best[0],\"rotation_deg\":[best[2],best[3]],\"sample_count\":len(samples),\"method\":\"centerline ray proxy, visual acceptance pending\"}\npts=[]\nfor key,(act,n) in actions.items():\n    arm.animation_data.action=act\n    for i in range(1,n+1,2):\n        scene.frame_set(i);bpy.context.view_layer.update();pts.extend(points(weighted+weapon_meshes))\narm.animation_data.action=actions[\"idle\"][0];scene.frame_set(1);bpy.context.view_layer.update()\ncam.location=center+(front*.91+right*.42+up*.38)*h*4;aim(cam,center)\nq=cam.rotation_euler.to_matrix();rr=q@Vector((1,0,0));uu=q@Vector((0,1,0))\nxs=[v.dot(rr) for v in pts];ys=[v.dot(uu) for v in pts]\ncam.location+=rr*((min(xs)+max(xs))/2-cam.location.dot(rr))+uu*((min(ys)+max(ys))/2-cam.location.dot(uu))\ncamd.ortho_scale=1.18*max(max(xs)-min(xs),max(ys)-min(ys))\nscene.render.resolution_x=512;scene.render.resolution_y=512;scene.render.resolution_percentage=100\nscene.render.film_transparent=True;scene.render.image_settings.color_mode=\"RGBA\"\nscene.render.engine=\"CYCLES\";scene.cycles.samples=4;scene.cycles.use_denoising=True\nscene.render.threads_mode=\"FIXED\";scene.render.threads=4\nbpy.context.view_layer.update()\nground=Vector(((lo.x+hi.x)*.5,(lo.y+hi.y)*.5,lo.z))\npp=world_to_camera_view(scene,cam,ground);pivot=[pp.x*512,(1-pp.y)*512]\nbp=[world_to_camera_view(scene,cam,v) for v in points(weighted)]\nraw={\"actor\":\"Shenhe\",\"fps\":30,\"source_fps\":60,\"body_reference_px\":(max(v.y for v in bp)-min(v.y for v in bp))*512,\"clips\":{},\"native_motion\":False,\"cast_policy\":\"reuse idle guard on actual cast cue\"}\nassert 1<raw[\"body_reference_px\"]<512\nreceipt[\"rig_weight_signature_after\"]=rig_signature();receipt[\"rig_weight_signature_before\"]=rig_before\nassert receipt[\"rig_weight_signature_after\"]==rig_before\nreceipt[\"status\"]=\"SHENHE_BAKED_RENDER_PENDING\";save()\nM=OUT.parent/\"shenhe-master\";M.mkdir(exist_ok=True)\nbpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(M/\"Shenhe_fast.blend\"))\n(M/\"receipt.json\").write_text(json.dumps(receipt,indent=2))\nfor key,(act,n) in actions.items():\n    arm.animation_data.action=act;frames=[];folder=OUT/\"motion\"/key;folder.mkdir(parents=True,exist_ok=True)\n    for idx,i in enumerate(range(1,n+1,2)):\n        scene.frame_set(i);bpy.context.view_layer.update()\n        dest=folder/(\"%04d.png\"%idx);scene.render.filepath=str(dest);bpy.ops.render.render(write_still=True)\n        frames.append({\"file\":dest.relative_to(OUT).as_posix(),\"sha256\":hashlib.sha256(dest.read_bytes()).hexdigest(),\"anchor\":pivot,\"source_frame\":i})\n    raw[\"clips\"][key]={\"frames\":frames,\"source_action\":act.name}\n    (OUT/\"motion_manifest_raw.json\").write_text(json.dumps(raw,indent=2))\nreceipt[\"status\"]=\"SHENHE_SOURCE_TRANSFER_SPRITES_PENDING_VISUAL\";save()\n"
+          compile(s,str(p),"exec");p.write_text(s)
+          PY
+          xvfb-run -a -s '-screen 0 1280x720x24' "$GAME_TOOLCHAIN_HOME/bin/blender" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 1 -P "tools/game-production/character-studio/armed_source_review.py" -- Shenhe "$O" "$RUNNER_TEMP/no-psk"
+      - name: Lossless crop; cast references guard
+        if: always()
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/shenhe-delta"
+          if test -s "$O/motion_manifest_raw.json"; then
+            /usr/bin/python3 "tools/game-production/character-studio/blackmyth_dasheng_premium_codec_r5.py" "$O"
+            python3 - "$O" <<'PY'
+          import json,sys,pathlib
+          p=pathlib.Path(sys.argv[1]);f=p/"motion_manifest.json";m=json.loads(f.read_text())
+          if all(k in m["clips"] for k in ("idle","run","attack")):
+              m["clips"]["cast"]={**m["clips"]["idle"],"alias_of":"idle"}
+              f.write_text(json.dumps(m,indent=2))
+          PY
+          fi
+      - name: Seal delta first
+        if: always()
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/shenhe-delta";mkdir -p "$O"
+          test -s "$O/receipt.json" || echo '{"status":"SHENHE_INPUT_BLOCKED"}' > "$O/receipt.json"
+          python3 "tools/game-production/character-studio/blackmyth_native_recovery_r2.py" seal "$O" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/shenhe-delta.cms"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shenhe-fast-delta-sealed-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/shenhe-delta.cms
+          retention-days: 5
+          if-no-files-found: error
+      - name: Seal master independently
+        if: always()
+        run: |
+          set -euo pipefail
+          M="$RUNNER_TEMP/shenhe-master"
+          if test -s "$M/Shenhe_fast.blend"; then
+            cp "$RUNNER_TEMP/shenhe-delta/receipt.json" "$M/receipt.json"
+            python3 "tools/game-production/character-studio/blackmyth_native_recovery_r2.py" seal "$M" "tools/game-production/character-studio/wk_r2_review_public.pem" "$RUNNER_TEMP/shenhe-master.cms"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shenhe-fast-master-sealed-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/shenhe-master.cms
+          retention-days: 5
+          if-no-files-found: warn
+      - name: Check delta only, not final visual acceptance
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"shenhe-delta"
+          r=json.loads((p/"receipt.json").read_text());m=json.loads((p/"motion_manifest.json").read_text())
+          assert r["rig_weight_signature_before"]==r["rig_weight_signature_after"]
+          assert set(m["clips"])=={"idle","run","attack","cast"}
+          assert all(f["visible_rgba_exact"] for v in m["clips"].values() for f in v["frames"])
+          print("SHENHE_DELTA",r["status"],{k:len(v["frames"]) for k,v in m["clips"].items()},r["shaft_clearance"])
           PY
