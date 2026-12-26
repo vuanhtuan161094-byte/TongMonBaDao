@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -1886,3 +1886,134 @@ jobs:
           assert (p/"game/review.mp4").is_file() and (p/"game/receipt.json").is_file(), "Production review incomplete; diagnostic artifact retained"
           PY
 
+  dasheng-r51-archive-transport:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Restore exact existing sealed R51 ZIP, verify and split (no rendering or decryption)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/dasheng-r51-transport"
+          mkdir -p "$O"
+          curl --fail --silent --show-error --location --retry 2 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17843926995/zip" \
+            --output "$RUNNER_TEMP/r51-original.zip"
+          echo "9194a09aa3e7bcde57e0350599266a10ff88cb3029c3cb1d5b5a52250693299c  $RUNNER_TEMP/r51-original.zip" | sha256sum -c
+          python3 - <<'PY'
+          import os,pathlib,zipfile,hashlib,json
+          t=pathlib.Path(os.environ["RUNNER_TEMP"]);p=t/"r51-original.zip";o=t/"dasheng-r51-transport"
+          assert p.stat().st_size==566806467
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==1 and z.namelist()[0].endswith(".cms")
+          rows=[]
+          with p.open("rb") as f:
+              i=0
+              while b:=f.read(48*1024*1024):
+                  i+=1; name=f"part-{i:02d}"; d=o/name;d.mkdir()
+                  q=d/(name+".bin");q.write_bytes(b)
+                  rows.append({"name":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+          assert len(rows)==12
+          (o/"manifest.json").write_text(json.dumps({"source_artifact":17843926995,"source_run":51771247554,"sha256":"9194a09aa3e7bcde57e0350599266a10ff88cb3029c3cb1d5b5a52250693299c","bytes":p.stat().st_size,"crc":"PASS","sealed":True,"parts":rows},indent=2))
+          print("R51_TRANSPORT_SPLIT",len(rows),"sealed original verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-01
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-01/part-01.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-02
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-02/part-02.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-03
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-03/part-03.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-04
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-04/part-04.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-05
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-05/part-05.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-06
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-06/part-06.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-07
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-07/part-07.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-08
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-08/part-08.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-09
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-09/part-09.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-10
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-10/part-10.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-11
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-11/part-11.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-part-12
+          path: ${{ runner.temp }}/dasheng-r51-transport/part-12/part-12.bin
+          compression-level: 0
+          retention-days: 5
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dasheng-r51-transport-manifest
+          path: ${{ runner.temp }}/dasheng-r51-transport/manifest.json
+          retention-days: 5
+          if-no-files-found: error
