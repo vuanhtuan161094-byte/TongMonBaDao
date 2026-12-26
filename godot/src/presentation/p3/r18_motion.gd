@@ -19,6 +19,35 @@ var links:=""
 var fast:=""
 var pack:=""
 var encounter:=""
+# Optional private Blender pages use the existing R17 binary format and R18 LRU.
+# A missing manifest preserves all legacy timings, transition pages and combo cuts.
+const ARMED_MAP := {"idle":0,"ready":1,"walk":2,"run":3,"attack":4,"slash":5,
+    "counter":4,"spin":5,"slam":4,"thrust":6,"dodge":9,"hit":10,"die":11,
+    "meditate":12,"sword_flight":13,"ride":14,"direct":15,"cast":16}
+var armed_counts:Array=[]
+var armed_ticks:Array=[]
+var inspected:=false
+var invalid_pack:=false
+func is_armed()->bool:
+    if inspected: return not armed_counts.is_empty()
+    inspected=true
+    var path:=pack.path_join("r18_armed.json")
+    if pack.is_empty() or not FileAccess.file_exists(path): return false
+    invalid_pack=true
+    var meta=JSON.parse_string(FileAccess.get_file_as_string(path))
+    if not meta is Dictionary or meta.get("schema")!="r18-armed-1" or meta.get("density")!=176: return false
+    var counts=meta.get("counts")
+    var ticks=meta.get("ticks")
+    if not counts is Array or not ticks is Array or counts.size()!=17 or ticks.size()!=17: return false
+    for n in ARMED_MAP.values():
+        if not (counts[n] is float or counts[n] is int) or not (ticks[n] is float or ticks[n] is int): return false
+        if counts[n]<2 or counts[n]>255 or ticks[n]<2 or ticks[n]>3600: return false
+        if int(counts[n])!=counts[n] or int(ticks[n])!=ticks[n]: return false
+    armed_counts=counts
+    armed_ticks=ticks
+    invalid_pack=false
+    return true
+
 func frame_data(n:int,k:int,i:int)->Dictionary:
     var key:=(n*8+k)*256+i
     if textures.has(key):
@@ -29,9 +58,9 @@ func frame_data(n:int,k:int,i:int)->Dictionary:
     var page_id:=n*8+k
     if not streams.has(page_id):
         var name:="%02d_%d.bin"%[n,k]
-        var quick:=not fast.is_empty() and FileAccess.file_exists(fast.path_join(name))
+        var quick:=armed_counts.is_empty() and not fast.is_empty() and FileAccess.file_exists(fast.path_join(name))
         var src:=fast if quick else (links if n>=20 else pack)
-        var page:=Base.load_page(src.path_join(name),5 if n>=20 else FRAMES[n])
+        var page:=Base.load_page(src.path_join(name),int(armed_counts[n]) if not armed_counts.is_empty() else (5 if n>=20 else FRAMES[n]))
         if not page.is_empty(): page.quick=quick
         if page.is_empty(): return {}
         streams[page_id]=page
@@ -67,13 +96,15 @@ func blit(canvas:CanvasItem,frame:Dictionary,foot:Vector2,scale:float,alpha:floa
     var px:=scale*Base.PX_PER_M/176.
     canvas.draw_texture_rect(tex,Rect2(foot+Vector2(frame.offset)*px,Vector2(frame.full)*px),false,Color(1,1,1,alpha))
 func paint(canvas:CanvasItem,id:String,action:String,foot:Vector2,facing:Vector2,age:float,scale:float,visual:Dictionary,clock:float,battle_id:String)->bool:
-    if not ACTION.has(action): return false
+    var armed:=is_armed()
+    var mapping:=ARMED_MAP if armed else ACTION
+    if invalid_pack or not mapping.has(action): return false
     if battle_id!=encounter:
         states.clear()
         encounter=battle_id
     var s:Dictionary=states.get(id,{})
     var k:=Base.direction(facing)
-    var n:=int(ACTION[action])
+    var n:=int(mapping[action])
     var old:=int(s.get("clip",-1))
     var since:=float(s.get("start",clock))
     var elapsed:=clock-since
@@ -82,7 +113,7 @@ func paint(canvas:CanvasItem,id:String,action:String,foot:Vector2,facing:Vector2
     var test:=canvas.has_meta(&"r18_sequence")
     if not test:
         if n==0: n=1
-        if n==4:
+        if n==4 and not armed:
             if old not in CUTS or (cue>float(s.get("cue",cue))+.15 and elapsed>.48):
                 s.combo=(int(s.get("combo",abs(id.hash())%5))+1)%5
             n=CUTS[int(s.combo)]
@@ -93,16 +124,28 @@ func paint(canvas:CanvasItem,id:String,action:String,foot:Vector2,facing:Vector2
     var turned:=k!=int(s.get("dir",k))
     if changed or turned:
         if s.has("frame"):
-            s.edge=EDGES.find(old*16+n) if changed else -1
+            s.edge=EDGES.find(old*16+n) if changed and not armed else -1
             s.fade=clock
             s.span=5./30. if test else .105
             if changed: changes+=1
             if turned: turns+=1
         if changed: since=clock
-    var count:=int(FRAMES[n])
+    var count:=int(armed_counts[n] if armed else FRAMES[n])
     var t:=maxf(0.,clock-since)
     var i:=floori(t*30.+.001)
     if test: i=maxi(0,int(visual.get("pose",0)))
+    elif armed:
+        var phase:=t*60./float(armed_ticks[n])
+        if n in [0,1,2,3,12,13,14]:
+            phase=fposmod(phase,1.)
+        elif duration>0 and is_finite(duration) and n in [4,5,6,9,10,15,16]:
+            var wind:=clampf(float(visual.get("windup",duration*.55)),0.,duration)
+            var at:=.56 if n!=16 else .68
+            if n in [4,5,6,16]:
+                phase=at*age/maxf(.001,wind) if age<wind else at+(1.-at)*(age-wind)/maxf(.001,duration-wind)
+            else:
+                phase=age/duration
+        i=roundi(clampf(phase,0.,1.)*(count-1))
     elif n<4: i%=count
     elif n in CUTS and duration>0 and is_finite(duration):
         var wind:=maxf(.01,float(visual.get("windup",duration*.5)))
@@ -125,6 +168,8 @@ func paint(canvas:CanvasItem,id:String,action:String,foot:Vector2,facing:Vector2
     if n==13: height+=.68*smoothstep(0.,20.,phase)
     if n==14: height+=1.12*smoothstep(0.,24.,phase)
     if n==12: height-=.60*smoothstep(0.,36.,phase)
+    if armed:
+        height=float({11:1.66-1.24*smoothstep(0.25,.82,float(i)/(count-1)),12:.98,13:1.98,14:2.10}.get(n,1.68))
     s.bar=lerpf(float(s.get("bar",height)),height,.38)
     s.frame=fr
     s.link=link

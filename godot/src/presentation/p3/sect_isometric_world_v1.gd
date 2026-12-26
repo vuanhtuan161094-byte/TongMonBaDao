@@ -2446,6 +2446,12 @@ func set_pve_snapshot(snapshot: MapBattleV2, view_rows: Dictionary,
         # Actor IDs can be reused across PvE runs. Do not interpolate or
         # continue a one-shot animation from the previous encounter.
         _pve_last_visual_encounter_id = snapshot.encounter_id
+        # Private desktop art review. An explicit actor ID and external pack are both required.
+        if OS.has_feature("pc") and r18_ids.is_empty():
+            var review_id:=OS.get_environment("TMB_R18_ACTOR")
+            var directory:=OS.get_environment("TMB_R18_PACK")
+            if not review_id.is_empty() and directory.is_absolute_path() and FileAccess.file_exists(directory.path_join("r18_armed.json")):
+                enable_r18_visuals(directory,[review_id])
         pve_dust.clear()
         pve_dust_last.clear()
         pve_damage_feedback.clear()

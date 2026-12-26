@@ -6,6 +6,7 @@ var sim:=MapBattleV2.new(18024)
 var rows:={}
 var origin:=Vector2(95,72)
 var ids:=[]
+var solo:=OS.get_environment("TMB_R18_SOLO")=="1"
 var crowd:=OS.get_environment("CROWD")=="1"
 var bench:=OS.get_environment("BENCH")=="1"
 var trial:=OS.get_environment("TRIAL")=="1"
@@ -34,14 +35,14 @@ func spawn():
     for g in teams:
         var center:=Vector2((g%3-1)*386.,(g/3-.5)*315.) if crowd else Vector2.ZERO
         if crowd and g>2: center.x+=193.
-        for j in 6:
+        for j in (1 if solo else 6):
             var id:="D%02d"%(g*6+j)
             var local:=center+Vector2(-74-(j/3)*66,(j%3-1)*85+(j/3)*26)
             var pos:=actor_pos(local.x,local.y)
             ids.append(id)
             rows[id]={"aschar_school":"kiem","aschar_sex":"female","display_name":"Kiếm Tu"}
-            party.append({"id":id,"party_id":"p%d"%g,"position":pos,"stats":{"max_hp":550. if crowd else (65. if j==1 else 390.),"attack":27.,"defense":8.},"basic_range":2.05,"basic_interval":1.05+.1*(j%3),"skill_loadout":["ngu_kiem_thuat"] if j>=4 else (["thanh_phong_tram"] if j==2 else [])})
-        for j in 8:
+            party.append({"id":id,"party_id":"p%d"%g,"position":pos,"stats":{"max_hp":550. if crowd else (65. if j==1 else 390.),"attack":27.,"defense":8.},"basic_range":2.05,"basic_interval":1.05+.1*(j%3),"skill_loadout":["ngu_kiem_thuat"] if j>=4 or solo else (["thanh_phong_tram"] if j==2 else [])})
+        for j in (1 if solo else 8):
             var id:="M%02d"%(g*8+j)
             var local:=center+Vector2(67+(j/4)*74,(j%4-1.5)*70+(j/4)*19)
             var pos:=actor_pos(local.x,local.y)
@@ -83,12 +84,14 @@ func start():
     world.set_pve_snapshot(sim,rows,[])
     world.set_pve_camera(origin,1.)
     var z:=.91 if crowd else 1.67
+    if OS.get_environment("TMB_R18_ZOOM") in ["100","180","240"]:
+        z=float(OS.get_environment("TMB_R18_ZOOM"))/100.
     world.camera.zoom=Vector2.ONE*z
     world.camera.position=world.project(origin)-Vector2(0,49)
     world.camera.force_update_scroll()
     world._update_chunks()
     await world.r18_cache_fixed_ground()
-    lab.text="Kiếm Tu   /   PvE     ·     %s"%("30 × 40" if crowd else "6 × 8")
+    lab.text="Kiếm Tu   /   PvE     ·     %s"%("30 × 40" if crowd else ("1 × 1" if solo else "6 × 8"))
     await RenderingServer.frame_post_draw
     var elapsed:=0.
     var stop:=4. if trial else (16. if bench else (10. if crowd else 18.))
@@ -162,12 +165,21 @@ func exercise():
     await world.r18_cache_fixed_ground()
     subtitle.text="R18    /    Kiểm tra chuyển tư thế    ·    8 hướng"
     for k in 8: world.pve_actor_facings[ids[k]]=world.inverse(Vector2(sin(k*PI/4),cos(k*PI/4))*100.).normalized()
+    var armed:bool=world.r18_player.is_armed()
+    if armed:
+        order.assign([0,1,2,3,4,5,6,9,10,15,16,12,13,14,11])
+        titles[6]="Đâm kiếm"
+        titles[14]="Tư thế cưỡi"
+        titles[15]="Chỉ kiếm"
+        titles.append("Xuất chiêu")
     for n in order:
         lab.text=titles[n]
-        for i in range(0 if n==0 else -5,Motion.FRAMES[n]):
+        var count:=int(world.r18_player.armed_counts[n] if armed else Motion.FRAMES[n])
+        var action:String=Motion.ARMED_MAP.find_key(n) if armed else Motion.ACTION.find_key(n)
+        for i in range(0 if n==0 or armed else -5,count):
             world.pve_clock=frames/30.
             for id in ids:
-                world.pve_actor_actions[id]={"action":Motion.ACTION.find_key(n),"pose":i,"started":0.,"until":INF}
+                world.pve_actor_actions[id]={"action":action,"pose":i,"started":0.,"until":INF}
             world.queue_redraw()
             await RenderingServer.frame_post_draw
             for k in 8:
@@ -178,7 +190,7 @@ func exercise():
             save()
             frames+=1
         print("POSE ",n," ",frames)
-    if world.r18_player.seen.size()!=128 or world.r18_player.joined!=600:
+    if world.r18_player.seen.size()!=(120 if armed else 128) or world.r18_player.joined!=(0 if armed else 600):
         fail("coverage")
         return
     finish()
