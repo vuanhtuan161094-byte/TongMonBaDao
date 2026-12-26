@@ -2837,12 +2837,14 @@ jobs:
               (root/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding="utf-8")
           save()
           base="https://autopatchhk.yuanshen.com/client_app/download/pc_zip/"+build+"/ScatteredFiles/GenshinImpact_Data/StreamingAssets/AssetBundles/blocks/"
+          expected_hashes={"16302347":"dd846329f09fbeb7c520252297cddcb390676a000a0f187a8eef52d05a558ab1","02698897":"ddab5cd6e4a62f7b00ce1fd2d3e1c83fc9c328aa17cc1d06614f5b76c68ae647","05175827":"fe8d44c4de53b8b822bb3b30479a72fcb4a79dcfdc89222ff9f79219324f3aa4","05289294":"47fe7e403acf0434f17b5433eeae9c7bc4a9222cf436abbb96fc6a48f46efabb","00328229":"52acfeafa7261904343509ab393114f096f817245f5968b88c47f5eb94ea573c","03413169":"a5a4f71a11abbf83174dfbeb28bb3bf7e9f6346cbf87aace57238e043141c68a","03470272":"192cb39a105e85d1d1b7557f8138f44703a35121a3522be7b2d4aa655409a1f2","04060484":"bfb37eceba384b0eb3b9a4a598520e9cd9b119b4973e7d9774a6197f6ca3e0c1"}
           def acquire(s):
               url=base+s["folder"]+"/"+s["block"]+".blk"
               row={**s,"source_url":url}
               try:
                   data=read_url(url,s["size"])
                   if len(data)!=s["size"]:raise ValueError("size mismatch: "+str(len(data)))
+                  assert hashlib.sha256(data).hexdigest()==expected_hashes[s["block"]], "native block digest mismatch"
                   (blocks_dir/(s["block"]+".blk")).write_bytes(data)
                   row.update(status="DOWNLOADED_SIZE_VERIFIED",sha256=hashlib.sha256(data).hexdigest())
               except Exception as e:row.update(status="DOWNLOAD_FAILED",error=str(e)[:400])
@@ -2871,28 +2873,57 @@ jobs:
               for row in downloaded:
                   name=row["block"]
                   out=export_dir/name;out.mkdir(exist_ok=True)
-                  filt="Shenhe" if any(r["source"]["block"]==name for r in rows) else "Ani_Avatar_Lady_"
-                  for typ,mode in [("AnimationClip","Dump"),("Animator","Dump"),("Avatar","Dump"),("AnimatorController","Dump")]:
+                  filt="^Ani_Avatar_Lady_Pole_Shenhe_" if any(r["source"]["block"]==name for r in rows) else "^(?:"+"|".join(re.escape(r["name"]) for r in shared if r["source"]["block"]==name)+")$"
+                  tasks=[("AnimationClip",m,filt) for m in ("Raw","JSON","Convert")]
+                  if name in ("05175827","05289294"):
+                      tasks += [("Animator",m,"^Avatar_Lady_Pole_Shenhe") for m in ("Raw","JSON")]
+                      tasks += [(t,m,None) for t in ("Avatar","AnimatorController","AnimatorOverrideController") for m in ("Raw","JSON")]
+                  for typ,mode,name_filter in tasks:
                       dest=out/(typ+"-"+mode);dest.mkdir(exist_ok=True)
-                      args=[str(exe),str(blocks_dir/(name+".blk")),str(dest),"--game","GI","--types",typ,"--names",filt,"--group_assets","None","--export_type",mode]
+                      args=[str(exe),str(blocks_dir/(name+".blk")),str(dest),"--game","GI","--types",typ,"--group_assets","None","--export_type",mode]
+                      if name_filter:args+=["--names",name_filter]
                       try:
-                          rr=subprocess.run(args,cwd=str(exe.parent),env=env,capture_output=True,text=True,errors="replace",timeout=60)
+                          rr=subprocess.run(args,cwd=str(exe.parent),env=env,capture_output=True,text=True,errors="replace",timeout=70)
                           log=(rr.stdout+"\n"+rr.stderr)
                           files=[p for p in dest.rglob("*") if p.is_file()]
                           entry={"block":name,"type":typ,"mode":mode,"returncode":rr.returncode,"files":len(files),"bytes":sum(p.stat().st_size for p in files),"log_tail":log[-1500:]}
                           receipt["exports"].append(entry)
-                      except Exception as e:receipt["exports"].append({"block":name,"type":typ,"mode":mode,"error":str(e)[:300]})
+                          print("EXPORT",name,typ,mode,len(files),entry["bytes"],rr.returncode)
+                      except Exception as e:receipt["exports"].append({"block":name,"type":typ,"mode":mode,"error":str(e)[:300]});print("EXPORT_ERROR",name,typ,mode,str(e)[:150])
                       save()
               evidence=[]
+              curve_names={"m_MuscleClip","m_StreamedClip","m_DenseClip","m_ConstantClip","m_RotationCurves","m_PositionCurves","m_FloatCurves","m_ClipBindingConstant","m_AnimatorLayers","m_Curve","m_Clip"}
+              def arrays(node,trail="",depth=0):
+                  if depth>30:return []
+                  hits=[]
+                  if isinstance(node,dict):
+                      for k,v in node.items():
+                          pp=trail+"/"+k
+                          if isinstance(v,list) and len(v)>0 and re.search(r"curve|clip|sample|key|data|binding|layer|frame",pp,re.I):
+                              hits.append({"path":pp,"length":len(v)})
+                          if isinstance(v,(dict,list)):hits+=arrays(v,pp,depth+1)
+                          if len(hits)>150:break
+                  elif isinstance(node,list):
+                      for i,v in enumerate(node[:8]):
+                          if isinstance(v,(dict,list)):hits+=arrays(v,trail+f"/{i}",depth+1)
+                  return hits[:150]
               for p in export_dir.rglob("*"):
                   if not p.is_file() or p.stat().st_size>50000000:continue
                   data=p.read_bytes()
-                  # Structural markers are evidence of serialized curves, not proof of reconstructed poses.
-                  marks=[m for m in ["m_MuscleClip","m_StreamedClip","m_DenseClip","m_ConstantClip","m_RotationCurves","m_PositionCurves","m_FloatCurves","m_ClipBindingConstant","m_AnimatorLayers"] if m.encode() in data]
-                  evidence.append({"path":str(p.relative_to(root)).replace("\\","/"),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"serialized_markers":marks})
+                  entry={"path":str(p.relative_to(root)).replace("\\","/"),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"serialized_markers":[m for m in curve_names if m.encode() in data]}
+                  if p.suffix.lower()==".json":
+                      try:
+                          j=json.loads(data);entry["arrays"]=arrays(j)
+                      except Exception:pass
+                  if p.suffix.lower()==".anim":
+                      entry["time_keys"]=len(re.findall(rb"(?m)^\s*-?\s*time\s*:\s*[-+0-9.eE]+",data))
+                      entry["value_keys"]=len(re.findall(rb"(?m)^\s*value\s*:",data))
+                  evidence.append(entry)
               receipt["files"]=evidence
-              receipt["status"]="SERIALIZED_DUMP_CANDIDATES" if any(x["serialized_markers"] for x in evidence) else "NATIVE_BLOCKS_ONLY"
-              receipt["curve_verification"]="SERIALIZED_MARKERS_ONLY_NOT_DECOMPRESSED" if any(x["serialized_markers"] for x in evidence) else "NOT_YET_DECODED"
+              receipt["status"]="NATIVE_EXPORTS_RECOVERED" if evidence else "NATIVE_BLOCKS_ONLY"
+              receipt["curve_verification"]="REQUIRES_SEMANTIC_CURVE_AUDIT"
+              receipt["summary"]={"raw":sum(x["path"].endswith(".dat") for x in evidence),"json":sum(x["path"].endswith(".json") for x in evidence),"anim":sum(x["path"].endswith(".anim") for x in evidence),"anim_time_keys":sum(x.get("time_keys",0) for x in evidence),"json_nonempty_arrays":sum(bool(x.get("arrays")) for x in evidence)}
+              print("SUMMARY",json.dumps(receipt["summary"]))
           except Exception as e:
               receipt["extractor_error"]=str(e)[:800]
               receipt["status"]="NATIVE_BLOCKS_ONLY"
@@ -2909,7 +2940,7 @@ jobs:
           dest=root.parent/"shenhe-native-24.zip"
           with zipfile.ZipFile(dest,"w",zipfile.ZIP_DEFLATED) as z:
               for p in root.rglob("*"):
-                  if p.is_file():z.write(p,p.relative_to(root))
+                  if p.is_file() and p.suffix.lower()!=".blk":z.write(p,p.relative_to(root))
           cert=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"tools/game-production/character-studio/wk_r2_review_public.pem"
           exe=shutil.which("openssl") or r"C:\Program Files\Git\usr\bin\openssl.exe"
           subprocess.run([exe,"cms","-encrypt","-binary","-aes256","-in",str(dest),"-outform","DER","-out",str(root.parent/"shenhe-native-24.cms"),str(cert)],check=True)
@@ -2917,7 +2948,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shenhe-native-24-sealed-${{ github.sha }}
+          name: shenhe-native-24-curves-sealed-${{ github.sha }}
           path: ${{ runner.temp }}/shenhe-native-24.cms
           retention-days: 5
           if-no-files-found: error
