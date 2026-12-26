@@ -1,0 +1,118 @@
+{
+  "schema": "JX2_CF01_HANDOFF_V1",
+  "status": "RENDERED_PENDING_OWNER_REVIEW",
+  "base_pr": 72,
+  "base_sha": "93bec328280030be2db2958386ef598aa643e5cc",
+  "branch": "jx2/01-character-animation",
+  "scope": "character and source native animation only; no runtime integration or shared registry modifications",
+  "rights": "private research only; no public release",
+  "source": {
+    "pak_folder": "1Qvi9kx_FRRwR62-YkzToQtrQ_dbaNZVD",
+    "image_pak": {
+      "size": 580897553,
+      "sha256": "1cc78bb524b15da5365ab064d6ba06c852abef6d9fb0aa18238964ebcb8511de"
+    },
+    "update_c_pak": {
+      "size": 817582428,
+      "sha256": "2ae0d4f84ef318c2443270e1aed70703136f09d2c0e74a5ed52df1bf84c3ab1d"
+    },
+    "prior_R2_zip": "not recovered as exact inherited archive; original pinned PAK restored instead"
+  },
+  "private_drive": {
+    "folder": "1OmMAPSVDd8TaUbfHCgGILamjbIsGSNgt",
+    "master": {
+      "id": "18t3OkVrVslK7n4GLVPoFFCYRhgnyuIPR",
+      "sha256": "2b3e49aceffd8dfeaf03395fd48614d60cee1b61986f860f956b8ac535711f83",
+      "size": 29921492
+    },
+    "html": {
+      "id": "1l_c37CEav6SsfaUHZNYmj6xNb2QT56d_",
+      "sha256": "279acf1488831004d4b5963a8fce05350afa8b6bce3272940d4c7424548f433f"
+    },
+    "mp4": {
+      "id": "19He_PwqoTXI9K90mgyxsSyxNbqlnaIV4",
+      "sha256": "2ed8901ff5f2e35df486d9131f2ce5f4f227592a8d55644867ed78bf614b3d4c"
+    },
+    "contact": {
+      "id": "1t7TiOUOHjANY3XHE-aWKby9IsXyMsqRf",
+      "sha256": "007b289890978b615b704bb62231f27efa9ba6268f775cbdfa05f50fb55ef261"
+    }
+  },
+  "families": [
+    "MA_STD",
+    "MA_SUP",
+    "FM_SEX",
+    "FM_EFF"
+  ],
+  "actions": [
+    "guard",
+    "walk",
+    "run",
+    "attack",
+    "cast",
+    "hit",
+    "death"
+  ],
+  "outputs": {
+    "source_clips": 28,
+    "source_frame_samples": 474,
+    "directions": 8,
+    "rgba_frames": 3792,
+    "atlases": 28,
+    "edge_clips": 0,
+    "video": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "frames": 700
+    },
+    "canvas": {
+      "width": 320,
+      "height": 320,
+      "pivot": [
+        160,
+        262.4
+      ],
+      "scale": 0.82,
+      "elevation_deg": 20,
+      "yaw_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ]
+    }
+  },
+  "renderer": "Private Python numpy Pillow Numba CPU z-buffer, source inverse-bind and animation frame matrix row-vector skinning, original textures, no retarget/new rig; 60fps video samples native timing, no fake interpolation",
+  "contract": "Full manifest inside private master, per-part skeleton signatures with raw bone names, matrices and source SHA, socket tail preserved",
+  "dependencies": [
+    "Python",
+    "numpy",
+    "Pillow",
+    "numba",
+    "FFmpeg"
+  ],
+  "blockers": [
+    "Original client lighting/material/animation parity not verified",
+    "Socket semantics unresolved",
+    "Blender and Godot not installed locally; existing CI not dispatched",
+    "Headless Chromium failed GPU process and retry timed out; HTML generated but browser runtime not confirmed",
+    "Owner visual acceptance and rights not cleared"
+  ],
+  "handoff_to": [
+    "02",
+    "03",
+    "05"
+  ],
+  "prohibitions": [
+    "no shared registry edits",
+    "no merge main",
+    "no Codex Cloud",
+    "no ImageGen",
+    "no publication of game assets"
+  ]
+}
