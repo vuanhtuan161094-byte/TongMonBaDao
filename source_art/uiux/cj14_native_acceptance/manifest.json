@@ -51,5 +51,21 @@
   "native_run_started": false,
   "native_visual": "OPEN",
   "master_changed": false,
-  "rollout": false
+  "rollout": false,
+  "archive_byte_verification": {
+    "drive_id": "1A5clB7GrPMQEseakKhBnPG1TrrOQf5cD",
+    "sha256": "2f2fcb547e49f6cd89dfe05301edf5a6c5bb5b83308b497872da743f027b89df",
+    "bytes": 3915,
+    "archives_verified": 10,
+    "parts_verified": 11,
+    "archive_bytes_verified": 270442302,
+    "crc_failures": 0,
+    "inner_pins_verified": 4,
+    "source_map_sha256": "e32f50e04319f4fd33ba7809dca8b7b7d7f00416a7fc8096dad706c2143578b2",
+    "verified_at": "2026-12-26",
+    "live_pin_comparison": "identical",
+    "handoff": 8082452083,
+    "runner_auth": "BLOCKED_HTTP_401_invalid_client",
+    "native_started": false
+  }
 }
