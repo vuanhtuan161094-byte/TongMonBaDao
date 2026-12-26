@@ -19,11 +19,11 @@ const original=await readFile('src/main.ts','utf8')
 const report={phase,source_commit:pin,source_tree:tree,source_archive_sha256:sourceSha,original_main_sha256:sha(original),original_package_lock_sha256:sha(await readFile('package-lock.json')),capture_scope:'INTERNAL_RESEARCH_ONLY_NOT_GAMEPLAY_OR_RELEASE',viewport:[1280,720],attempts:[],frames:[],errors:[]}
 async function reportSave(){await writeFile(join(out,phase+'_receipt.json'),JSON.stringify(report,null,2))}
 function checkedReplace(s,a,b){if(s.split(a).length!==2)throw Error('Upstream extraction anchor mismatch: '+a);return s.replace(a,b)}
-if((phase==='transfer'||phase==='exact')){
+if((phase==='transfer'||phase==='exact'||phase==='academy')){
   // Only the TEMPORARY extracted source copy is altered; exact source archive
   // remains intact. Capture root identities as the original generators run.
   let s=original
-  if(phase==='exact')s="import { pass as tmbPass, vec4 as tmbVec4 } from 'three/tsl'\n"+s
+  if(phase==='exact'||phase==='academy')s="import { pass as tmbPass, vec4 as tmbVec4 } from 'three/tsl'\n"+s
   s=checkedReplace(s,"antialias:!low, forceWebGL:opts.has('webgl')","antialias:!low, alpha:true, forceWebGL:opts.has('webgl')")
   s=checkedReplace(s,"  ground(scene)\n","  const addedRoots=(before:Set<T.Object3D>)=>scene.children.filter(o=>!before.has(o))\n  const beforeGround=new Set(scene.children)\n  ground(scene)\n  const tmbGround=addedRoots(beforeGround)\n")
   s=checkedReplace(s,"  gate(scene)\n  architecture(scene)","  const beforeArchitecture=new Set(scene.children)\n  gate(scene)\n  architecture(scene)\n  const tmbArchitecture=addedRoots(beforeArchitecture)")
@@ -141,7 +141,41 @@ if((phase==='transfer'||phase==='exact')){
     }
   }})
 `
-  s=checkedReplace(s,"  shadow.autoUpdate=false\n",hook+(phase==='exact'?exactHook:'')+"\n  shadow.autoUpdate=false\n")
+  if(phase==='academy'){
+    s="import { buildAcademy } from './tmb_academy_composition'\nimport { setView as tmbSetView } from './space'\n"+s
+    const first=s.indexOf("  const addedRoots="),last=s.indexOf("  await loading('Đang lên đèn…',89)",first)
+    if(first<0||last<0)throw Error('Academy source construction anchors missing')
+    s=s.slice(0,first)+`  const academy=buildAcademy(scene)
+  const tmbGround=academy.ground,tmbArchitecture=academy.architecture,tmbFoliage=academy.foliage
+  const idle=(_seconds:number)=>{},wind=academy.setTime
+  camera.left=-39;camera.right=39;camera.top=39*720/1280;camera.bottom=-camera.top
+  tmbSetView(camera,new T.Vector3(0,1.0,0),Math.PI/4,Math.PI/5)
+  await loading('Đang dựng học viện…',67)
+`+s.slice(last)
+    s=checkedReplace(s,"  const residents=await buildVillageNpcs(scene,seed)\n  village.addLayer(residents)\n  weather.prepare()\n  village.wildlife.prepareFollow()","  weather.prepare()")
+    const m0=s.indexOf("  const move=viewer("),m1=s.indexOf("  shadow.autoUpdate=false",m0)
+    if(m0<0||m1<0)throw Error('Academy viewer anchor missing')
+    s=s.slice(0,m0)+`  const move={step:(_dt:number)=>false}
+  const metrics={weather:weather.options,backend:gpu?'WebGPU':'WebGL2',tier,shadowSize:shadow.mapSize.x}
+`+s.slice(m1)
+    s=checkedReplace(s,"    if(!paused||count===0)village.update(seconds)\n    if(inspection){inspection();inspection=undefined}\n","")
+    s=checkedReplace(s,"        panel=controls(canvas,weather.options,move.action,()=>paused,()=>{refresh=true},quality)\n","")
+    // The review is a fixed source camera, not a second viewer.
+  }
+  s=checkedReplace(s,"  shadow.autoUpdate=false\n",hook+((phase==='exact'||phase==='academy')?exactHook:'')+(phase==='academy'?`
+  if(opts.has('tmb-exact'))Object.assign(window,{tmbAcademy:{
+    layout:()=>({parcel:academy.parcel,scope:academy.scope,records:academy.records,trees:academy.treeCount}),
+    async top(){
+      const keep=new Set<T.Object3D>([sun,sun.target,sky,...tmbGround,...tmbArchitecture,...tmbFoliage])
+      for(const o of scene.children)o.visible=keep.has(o)
+      const tc=new T.OrthographicCamera(-39,39,39*720/1280,-39*720/1280,.1,2600)
+      tc.position.set(0,1250,0);tc.up.set(0,0,-1);tc.lookAt(0,0,0);tc.updateMatrixWorld(true);tc.updateProjectionMatrix()
+      shadow.autoUpdate=true;shadow.needsUpdate=true
+      const topPipeline=compositor(renderer,scene,tc,false)
+      topPipeline.render()
+    }
+  }})
+`:'')+"\n  shadow.autoUpdate=false\n")
   await writeFile('src/main.ts',s)
   report.scratch_instrumented_main_sha256=sha(s)
   await writeFile(join(out,'scratch_capture_main.ts'),s)
@@ -171,8 +205,8 @@ try{
     try{
       const q=new URL(url);q.searchParams.set('quality','high');q.searchParams.set('still','') // original upstream one-frame mode
       if(forceWebGL)q.searchParams.set('webgl','')
-      if((phase==='transfer'||phase==='exact'))q.searchParams.set('tmb-harvest','1')
-      if(phase==='exact')q.searchParams.set('tmb-exact','1')
+      if((phase==='transfer'||phase==='exact'||phase==='academy'))q.searchParams.set('tmb-harvest','1')
+      if(phase==='exact'||phase==='academy')q.searchParams.set('tmb-exact','1')
       await page.goto(q.href,{waitUntil:'domcontentloaded',timeout:120000})
       await page.waitForFunction(()=>window.metrics?.frame>=1&&!document.querySelector('#status'),null,{timeout:300000})
       const m=await metrics()
@@ -183,7 +217,7 @@ try{
       await page.keyboard.press('H')
       let visible=false,lastProbe
       for(let attempt=0;attempt<2;attempt++){
-        if(attempt){const before=await metrics();await page.keyboard.press('Home');await page.waitForFunction(n=>window.metrics?.frame>n,before.frame,{timeout:120000})}
+        if(attempt&&phase!=='academy'){const before=await metrics();await page.keyboard.press('Home');await page.waitForFunction(n=>window.metrics?.frame>n,before.frame,{timeout:120000})}
         const bytes=await page.screenshot({type:'png',timeout:150000})
         const p=PNG.sync.read(bytes)
         let sum=0,squares=0
@@ -236,10 +270,11 @@ try{
       await capture(name)
     }
     report.status='ORIGINAL_SOURCE_CAPTURES_COMPLETE'
-  }else if(phase==='exact'){
+  }else if(phase==='exact'||phase==='academy'){
     report.static_study=await page.evaluate(()=>window.tmbSourceCapture.prepare())
     report.camera=await page.evaluate(()=>window.tmbExact.camera())
-    await capture('REGISTRATION_BEAUTY')
+    if(phase==='academy'){report.layout=await page.evaluate(()=>window.tmbAcademy.layout());await capture('GOLDEN_EXACT_BEAUTY')}
+    else await capture('REGISTRATION_BEAUTY')
     for(const kind of ['full','ground','architecture']){
       const raw=Buffer.from(await page.evaluate(kind=>window.tmbExact.depth(kind),kind),'base64')
       if(raw.length!==1280*720*4)throw Error('Invalid depth readback size')
@@ -249,9 +284,10 @@ try{
       report.frames.push({name:'DEPTH_'+kind.toUpperCase()+'.png',sha256:sha(bytes),size:bytes.length,width:1280,height:720,encoding:'linear device depth uint16 big endian RG, B=173, A=255; actual source depth attachment'})
       await reportSave()
     }
+    if(phase==='academy'){await page.evaluate(()=>window.tmbAcademy.top());await capture('02_TOP')}
     report.ortho=await page.evaluate(()=>window.tmbExact.ortho())
     await capture('FL02_CALIBRATED',true)
-    report.status='EXACT_SOURCE_DEPTH_CAPTURE_COMPLETE'
+    report.status=phase==='academy'?'ACADEMY_DIRECT_SOURCE_CAPTURE_COMPLETE':'EXACT_SOURCE_DEPTH_CAPTURE_COMPLETE'
   }else{
     report.static_study=await page.evaluate(()=>window.tmbSourceCapture.prepare())
     await capture('01_central_static_beauty')
@@ -299,7 +335,7 @@ try{
     if(!closed){report.cleanup_warning='browser close timeout; original render status retained';await reportSave();console.warn(report.cleanup_warning)}
   }finally{
     try{process.kill(-server.pid,'SIGKILL')}catch{}
-    if((phase==='transfer'||phase==='exact'))await writeFile('src/main.ts',original)
+    if((phase==='transfer'||phase==='exact'||phase==='academy'))await writeFile('src/main.ts',original)
   }
   // Preserve the capture failure, never replace it with browser cleanup error.
   if(!closed)process.exit(failed?1:0)
