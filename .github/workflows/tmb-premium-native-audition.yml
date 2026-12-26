@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]') && !contains(github.event.head_commit.message, '[shenhe-material-source-transport]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -2721,3 +2721,46 @@ jobs:
           assert all(f["visible_rgba_exact"] for v in m["clips"].values() for f in v["frames"])
           print("SHENHE_DELTA",r["status"],{k:len(v["frames"]) for k,v in m["clips"].items()},r["shaft_clearance"])
           PY
+
+  shenhe-material-source-transport:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[shenhe-material-source-transport]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/game-production/character-studio/wk_r2_review_public.pem
+      - name: Verify source maps and metadata from pinned repository
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,urllib.request,urllib.parse,concurrent.futures
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"shenhe-material"
+          root.mkdir(exist_ok=True)
+          rows=[{"path":"Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Body_Lightmap.png","sha":"d0074f8af1bd2f150605e499bf0a44c73a171316","size":1014159},{"path":"Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Body_Shadow_Ramp.png","sha":"d3a4deb73791f9cc763c6c7112bba9dc7fe7e980","size":748},{"path":"Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Hair_Lightmap.png","sha":"68a43bca98cc1754cd379e67259639d2b6efc8af","size":1719837},{"path":"Models/Characters/Shenhe/Avatar_Lady_Pole_Shenhe_Tex_Hair_Shadow_Ramp.png","sha":"45f43a6aaffe7039f1de482bf466bad874ea2a28","size":408},{"path":"Models/Characters/Shenhe/Avatar_Lady_Tex_FaceLightmap.png","sha":"64089ffdf13fcb191e441b27aa12bdf528813544","size":105314},{"path":"Models/Characters/Shenhe/Avatar_Tex_Face_Shadow.png","sha":"178e0bb2261e189cbe911e511ddd6b3c670fe478","size":14136},{"path":"Models/Characters/Shenhe/Avatar_Tex_MetalMap.png","sha":"48be26b6250dd9c0d40c39a6168ffef8e19d7fc8","size":14599},{"path":"Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Body.json","sha":"3e8bb5c7d4424dd7632e2d062d76c5b38f66ca14","size":12187},{"path":"Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Dress.json","sha":"6c19aa16dcfc06d9a89606fed4596ad758260db6","size":12153},{"path":"Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Face.json","sha":"5ea0f1376e4aaca1b266ed59883fe08ac5ca57c0","size":11837},{"path":"Models/Characters/Shenhe/Materials/Avatar_Lady_Pole_Shenhe_Mat_Hair.json","sha":"9f0f7ade6a667ed785a97e48e2ac2a19826daefd","size":12166}]
+          pin="6a778708787b5c7abb0c2536f14a39b2f7f500ba"
+          def acquire(r):
+              u="https://raw.githubusercontent.com/rayshire/GI_Assets/"+pin+"/"+urllib.parse.quote(r["path"])
+              with urllib.request.urlopen(u,timeout=60) as f: data=f.read()
+              assert len(data)==r["size"] and hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==r["sha"],r["path"]
+              (root/pathlib.Path(r["path"]).name).write_bytes(data)
+              return {**r,"sha256":hashlib.sha256(data).hexdigest()}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool: checked=list(pool.map(acquire,rows))
+          (root/"receipt.json").write_text(json.dumps({"repo":"rayshire/GI_Assets","pin":pin,"files":checked,"status":"VERIFIED_SOURCE_MAPS_PRIVATE"},indent=2))
+          print("VERIFIED_MAPS",len(checked))
+          PY
+      - name: Seal private material input
+        run: |
+          cd "$RUNNER_TEMP/shenhe-material"
+          zip -q "$RUNNER_TEMP/shenhe-material.zip" ./*
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/shenhe-material.zip" -outform DER -out "$RUNNER_TEMP/shenhe-material.cms" "$GITHUB_WORKSPACE/tools/game-production/character-studio/wk_r2_review_public.pem"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shenhe-material-source-sealed-${{ github.sha }}
+          path: ${{ runner.temp }}/shenhe-material.cms
+          retention-days: 5
+          if-no-files-found: error
