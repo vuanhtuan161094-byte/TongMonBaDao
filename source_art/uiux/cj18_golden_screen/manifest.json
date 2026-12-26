@@ -1,0 +1,32 @@
+{
+  "status": "GOLDEN_PILOT_SOURCE_CANDIDATE_NATIVE_PENDING",
+  "intake_head": "889b66926d8d1350a046e3b3a053fd300d1b1e47",
+  "prior_commit": "9298244a50ca582f839b368f0fe4e152619d3951",
+  "prior_ci": {
+    "run": 51889860008,
+    "job": 160428503716,
+    "conclusion": "success",
+    "native_restore": "skipped",
+    "native_capture": "skipped"
+  },
+  "master": {
+    "drive_id": "19WHVnp8UKR7R5ReuEi_p02_gkOIT_NhH",
+    "sha256": "28dc8b23c22cc8710a23ec267264427e50d98b66cfe5ddb34be341d66f34b155",
+    "bytes": 4434737
+  },
+  "archive_receipt": {
+    "drive_id": "1A5clB7GrPMQEseakKhBnPG1TrrOQf5cD",
+    "sha256": "2f2fcb547e49f6cd89dfe05301edf5a6c5bb5b83308b497872da743f027b89df"
+  },
+  "patch": [
+    "native material slot",
+    "remove repeated count label while preserving tooltip and units",
+    "retain work status profile surface"
+  ],
+  "artwork_new": 0,
+  "cj18": "concept only, not integrated",
+  "native_route": "existing ECO07 Foundation starter with existing fail-closed canonical map restore, Celestial and Charm selected; no extra profile roundtrip requested",
+  "runner_auth": "unverified, last relevant attempt HTTP_401_invalid_client",
+  "native_visual": "OPEN",
+  "rollout": false
+}

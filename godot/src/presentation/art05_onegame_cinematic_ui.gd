@@ -2562,15 +2562,24 @@ func _neo_alchemy_material(parent: Node, id: StringName, available: int, needed:
     row.tooltip_text = full_detail
     if _cj01_active():
         _cj01_tooltip(row)
-    var picture := _facility04_picture(row,_production_raster_texture(id),Vector2(44,44))
-    picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    # Golden Pilot: consume the same item-slot art and sizing as the inventory rows.
+    # The row and its labels retain the full native tooltip.
+    if _cj01_active():
+        var slot := CJ02_LIVING.native_item_slot(_production_raster_texture(id),_review_art_profile())
+        row.add_child(slot)
+    else:
+        var picture := _facility04_picture(row,_production_raster_texture(id),Vector2(44,44))
+        picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
     var names := VBoxContainer.new()
     names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     names.add_theme_constant_override("separation",1)
     row.add_child(names)
     var name_label := _facility_dash_label(names,name_text,15,Color("253e43"))
     name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    var subtitle := _facility_dash_label(names,detail,12,Color("50676a"))
+    # Column header and the right-hand counts already explain "Có / cần".
+    # Keep the unit and herb/catalyst breakdown; never truncate quantity data.
+    var visible_detail: String = detail.trim_prefix("Có / cần · ") if _cj01_active() else detail
+    var subtitle := _facility_dash_label(names,visible_detail,12,Color("50676a"))
     subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     var amount_text := "%s / %s" % [_compact_number(available),_compact_number(needed)]
     var amount := _facility_dash_label(row,amount_text,18,Color("254c4a") if available >= needed else Color("9a403d"))
@@ -2975,7 +2984,9 @@ func _facility_dashboard_refresh() -> void:
             var state_card := _facility_dash_card(activity_column)
             var state_frame := state_card.get_parent() as PanelContainer
             state_frame.name = "AlchemyPilotWorkStatus"
-            if direction in ["modern","neo"]:
+            # _facility_dash_card already binds the selected native profile.
+            # Avoid replacing that surface with the old review palette.
+            if direction in ["modern","neo"] and not _cj01_active():
                 var quiet_style := IMPERIAL_UI02.surface_style("quiet")
                 quiet_style.set_border_width_all(0)
                 quiet_style.shadow_size = 0
