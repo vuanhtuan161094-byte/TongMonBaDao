@@ -147,7 +147,9 @@ def compare(root, before, batch):
                     ],
                     check=True,
                 )
-                fp.write(f"file '{clip}'\n")
+                # B-frame container duration can be one frame short. Carry
+                # the exact number of source frames into the concat timeline.
+                fp.write(f"file '{clip}'\nduration {n / 60:.9f}\n")
         subprocess.run(
             [
                 "ffmpeg",
