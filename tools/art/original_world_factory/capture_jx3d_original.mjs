@@ -94,7 +94,7 @@ if(phase==='transfer'){
   report.scratch_instrumented_main_sha256=sha(s)
   await writeFile(join(out,'scratch_capture_main.ts'),s)
 }
-const server=spawn('npm',['run','dev'],{stdio:['ignore','inherit','inherit'],env:process.env})
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5188'],{stdio:['ignore','inherit','inherit'],env:process.env,detached:true})
 const url='http://127.0.0.1:5188/'
 let browser
 try{
@@ -105,7 +105,7 @@ try{
   }
   browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--ignore-gpu-blocklist','--enable-unsafe-webgpu','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']})
   report.chrome=browser.version();report.node=process.version
-  const context=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'})
+  const context=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'no-preference'})
   let page
   const metrics=()=>page.evaluate(()=>{const m=window.metrics;return {backend:m.backend,tier:m.tier,shadowSize:m.shadowSize,frame:m.frame,drawCalls:m.drawCalls,triangles:m.triangles,width:m.width,height:m.height,x:m.x,z:m.z,yaw:m.yaw,zoom:m.zoom,paused:m.paused,time:m.time}})
   for(const forceWebGL of [false,true]){
@@ -114,19 +114,37 @@ try{
     page.on('pageerror',e=>err.push(String(e).slice(0,1500)))
     page.on('console',m=>{if(m.type()==='error')err.push(m.text().slice(0,1500))})
     try{
-      const q=new URL(url);q.searchParams.set('quality','high');q.searchParams.set('still','')
+      const q=new URL(url);q.searchParams.set('quality','high') // continuous source frames prevent discarded paused canvas
       if(forceWebGL)q.searchParams.set('webgl','')
       if(phase==='transfer')q.searchParams.set('tmb-harvest','1')
       await page.goto(q.href,{waitUntil:'domcontentloaded',timeout:120000})
       await page.waitForFunction(()=>window.metrics?.frame>=1&&!document.querySelector('#status'),null,{timeout:300000})
       const m=await metrics()
       if(m.tier!=='high'||m.shadowSize!==4096)throw Error('Source High tier not applied: '+JSON.stringify(m))
-      report.attempts.push({url:q.href,forceWebGL,metrics:m,errors:err.slice(0,30)})
+      // Initialization metrics alone did not prove a visible frame in CI51886681124.
+      // Probe original canvas pixels BEFORE accepting backend. Preserve failed
+      // attempts separately; do not substitute the historical hero screenshot.
+      await page.keyboard.press('H')
+      let visible=false,lastProbe
+      for(let attempt=0;attempt<4;attempt++){
+        await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+        const bytes=await page.screenshot({type:'png',timeout:30000})
+        const p=PNG.sync.read(bytes)
+        let sum=0,squares=0
+        for(let i=0;i<p.data.length;i+=4){
+          const y=.2126*p.data[i]+.7152*p.data[i+1]+.0722*p.data[i+2]
+          sum+=y;squares+=y*y
+        }
+        const n=p.width*p.height,mean=sum/n,sd=Math.sqrt(Math.max(0,squares/n-mean*mean))
+        lastProbe={width:p.width,height:p.height,mean,sd,metrics:await metrics()}
+        if(p.width===1280&&p.height===720&&sd>=8&&mean>=2){visible=true;break}
+        await writeFile(join(out,'diagnostic_'+(forceWebGL?'forced_webgl':'auto')+'_blank_'+attempt+'.png'),bytes)
+      }
+      if(!visible)throw Error('No nonuniform original canvas on backend '+m.backend+': '+JSON.stringify(lastProbe))
+      report.attempts.push({url:q.href,forceWebGL,metrics:m,visible_probe:lastProbe,errors:err.slice(0,30)})
       report.backend=m.backend
       report.post_GTAO=m.backend==='WebGPU'
-      // Hide UI via original viewer control; do not hide any scene geometry.
-      await page.keyboard.press('H')
-      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+      await reportSave()
       break
     }catch(e){
       report.attempts.push({forceWebGL,error:String(e),errors:err.slice(0,30)})
@@ -199,7 +217,13 @@ try{
 }catch(e){
   report.errors.push(e.stack||String(e));report.status='INCOMPLETE';await reportSave();throw e
 }finally{
-  if(browser)await browser.close()
-  server.kill('SIGTERM')
-  if(phase==='transfer')await writeFile('src/main.ts',original)
+  // Terminate Vite directly, including its process group. The old npm
+  // wrapper left the Vite child holding tee's pipe open for 49 minutes.
+  try{process.kill(-server.pid,'SIGTERM')}catch{}
+  try{
+    if(browser)await Promise.race([browser.close(),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('browser close timeout')),8000);t.unref()})])
+  }finally{
+    try{process.kill(-server.pid,'SIGKILL')}catch{}
+    if(phase==='transfer')await writeFile('src/main.ts',original)
+  }
 }

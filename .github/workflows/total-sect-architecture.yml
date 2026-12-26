@@ -299,7 +299,7 @@ jobs:
           set -euo pipefail
           P="$RUNNER_TEMP/jx3d-original"
           cd "$P/source/jx3d"
-          node scripts/tmb-source-capture.mjs "$P/original" original 2>&1 | tee "$P/original/capture.log"
+          timeout --kill-after=10s 900s node scripts/tmb-source-capture.mjs "$P/original" original 2>&1 | tee "$P/original/capture.log"
           (cd "$P/original"; sha256sum *.png *.json npm-tree.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -315,7 +315,7 @@ jobs:
           set -euo pipefail
           P="$RUNNER_TEMP/jx3d-original"
           cd "$P/source/jx3d"
-          node scripts/tmb-source-capture.mjs "$P/transfer" transfer 2>&1 | tee "$P/transfer/capture.log"
+          timeout --kill-after=10s 900s node scripts/tmb-source-capture.mjs "$P/transfer" transfer 2>&1 | tee "$P/transfer/capture.log"
           python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/jx3d-pillow" 'Pillow==11.3.0'
           PYTHONPATH="$RUNNER_TEMP/jx3d-pillow" python3 - "$P/transfer" <<'PY'
           from pathlib import Path
