@@ -1,5 +1,5 @@
 {
-  "status": "GOLDEN_PILOT_SOURCE_CANDIDATE_NATIVE_PENDING",
+  "status": "GOLDEN_PILOT_COMPILE_PASS_NATIVE_BLOCKED",
   "intake_head": "889b66926d8d1350a046e3b3a053fd300d1b1e47",
   "prior_commit": "9298244a50ca582f839b368f0fe4e152619d3951",
   "prior_ci": {
@@ -26,7 +26,32 @@
   "artwork_new": 0,
   "cj18": "concept only, not integrated",
   "native_route": "existing ECO07 Foundation starter with existing fail-closed canonical map restore, Celestial and Charm selected; no extra profile roundtrip requested",
-  "runner_auth": "unverified, last relevant attempt HTTP_401_invalid_client",
-  "native_visual": "OPEN",
-  "rollout": false
+  "runner_auth": "BLOCKED_HTTP_401_invalid_client",
+  "native_visual": "NOT_RUN",
+  "rollout": false,
+  "evidence": {
+    "run": 51891318636,
+    "job": 160433183239,
+    "source": "503a9a97f5dbc251f0ac94d185adad3c00dd9e0f",
+    "conclusion": "failure",
+    "strict_import": "success",
+    "parser": "success",
+    "canonical_smoke": "success",
+    "map_restore": "failure",
+    "github_artifact_error": "HTTP_404",
+    "oauth_error": "HTTP_401_invalid_client",
+    "native_capture": "skipped",
+    "artifact": 17889913335,
+    "drive_id": "15rScWM0bH67rQfzFkHKULLLm79qAav4I",
+    "sha256": "d2523530b484d7621d3c172cd86718d1547dda30af5f58609bf027b6257dad9f",
+    "bytes": 418,
+    "zip_crc": "clean",
+    "files": [
+      "map-restore.log",
+      "source-sha.txt"
+    ],
+    "png_count": 0
+  },
+  "closure_intake": "787b457a99ac55423f35f53300505dc7742451ff",
+  "consumer_identical_to_tested": true
 }
