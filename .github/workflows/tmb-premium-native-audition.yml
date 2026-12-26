@@ -2360,7 +2360,7 @@ jobs:
               global s
               assert s.count(a)==1,a
               s=s.replace(a,b)
-          rep(next(l for l in s.splitlines() if l.startswith("clips={")),'clips={"attack_q3":("AS_Wukong_V3_q3",None),"staff_skill":("AS_Wukong_V2_potiangun_01",None),"hair_spell":("AS_Wukong_chuimaoshu_01",None)}')
+          rep(next(l for l in s.splitlines() if l.startswith("clips={")),'clips={"attack_q3":("AS_Wukong_V3_q3",None),"hair_spell":("AS_Wukong_chuimaoshu_01",None)}')
           rep('first=motion/"Wukong"/(clips["idle"][0]+".psa")','first=motion/"Wukong"/"AS_Wukong_stand01.psa"')
           a=s.index("# Retain each fully passing clip;")
           b=s.index("# Build editable original-rig action candidates",a)
@@ -2604,6 +2604,8 @@ jobs:
           m=json.loads((p/"motion_manifest.json").read_text())
           print("R6_DELTA_STATUS",r["status"],{k:len(v["frames"]) for k,v in m["clips"].items()})
           assert len(m["clips"]["attack_q3"]["frames"])==62
+          assert len(m["clips"]["hair_spell"]["frames"])==51
+          assert set(m["clips"])=={"attack_q3","hair_spell"}
           assert r["geometry_rig_uv_weight_before"]==r["geometry_rig_uv_weight_after"]
           assert all(x["visible_rgba_exact"] for v in m["clips"].values() for x in v["frames"])
           PY
