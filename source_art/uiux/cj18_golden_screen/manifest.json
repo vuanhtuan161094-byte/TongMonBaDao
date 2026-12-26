@@ -150,7 +150,7 @@
     "rollout": false
   },
   "premium_composition": {
-    "status": "SOURCE_CANDIDATE_NATIVE_PENDING",
+    "status": "CAPTURE_RECT_CONTRACT_CORRECTED_PENDING",
     "intake_head": "82c606c4ea269159777d9d0fbcfd0728263824be",
     "baseline": {
       "run": 51898443581,
@@ -197,6 +197,40 @@
       "sha256": "de6af0783ff543940fabfdd6391cb7fd9869246116f293aac78bda9dc935e9c6",
       "bytes": 4626376,
       "contents": "unchanged editable CJ17 and CJ18 correction archives, geometry receipt; canonical editable GDScript in GitHub commit, not copied"
+    },
+    "first_capture_attempt": {
+      "run": 51899955948,
+      "job": 160460892176,
+      "artifact": 17892969811,
+      "source": "f5b8ba598f7ee2ff33e5b669499406ae395dcefe",
+      "drive_id": "1Wwwk511gzWcSwpYNaYau75Gqe2eGltRQ",
+      "sha256": "c5fd380420f00c6ff5066a322f61264d7b2ad318d9e8c2aad9b7a27be5f5da8a",
+      "png_count": 0,
+      "strict_import": "success",
+      "parser": "success",
+      "capture": "failed on legacy fullscreen contract",
+      "error": "Facility is not full-screen: alchemy"
+    },
+    "capture_contract": {
+      "scope": "existing focused Celestial facility route only",
+      "window_rect": [
+        48,
+        28,
+        1184,
+        664
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "required_visible_cards": [
+        "AlchemyMetricRail",
+        "AlchemyPilotWorkStatus",
+        "FacilityDashboardCrew",
+        "AlchemyPilotBatchStatus"
+      ],
+      "canonical_gate": "unchanged",
+      "other_facilities": "1280x720 fullscreen requirement unchanged"
     }
   }
 }

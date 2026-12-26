@@ -4128,7 +4128,14 @@ func _capture_all_facilities(out: String, include_ir02_motion: bool = true) -> b
         for _i in range(3):
             await process_frame
         var panel := screen.find_child("BuildingOperationPanel",true,false) as Control
-        if panel == null or not panel.is_visible_in_tree() or panel.size.distance_to(Vector2(1280,720)) > 2.0:
+        if panel == null or not panel.is_visible_in_tree():
+            return _fail("Facility is not visible: "+str(item[1]))
+        if focus_alchemy:
+            # The explicit Celestial composition intentionally has map margins.
+            # Require its exact centered geometry; full-game routes below retain XL.
+            if panel.size.distance_to(Vector2(1184,664)) > 2.0 or panel.position.distance_to(Vector2(48,28)) > 2.0 or not Rect2(Vector2.ZERO,Vector2(1280,720)).grow(1).encloses(panel.get_global_rect()):
+                return _fail("Alchemy focused review wrong window rect: "+str(panel.get_global_rect()))
+        elif panel.size.distance_to(Vector2(1280,720)) > 2.0:
             return _fail("Facility is not full-screen: "+str(item[1]))
         for tab_index in range(3):
             var button := panel.find_child("FacilityTab_%d" % tab_index,true,false) as Button
@@ -4153,6 +4160,10 @@ func _capture_all_facilities(out: String, include_ir02_motion: bool = true) -> b
                     return _fail("Alchemy focused review: actual Celestial native theme missing")
                 if title == null or title.get_theme_font("font").resource_path != "res://art/uiux/fonts/Charm-Bold.ttf":
                     return _fail("Alchemy focused review: approved Charm display font missing")
+                for key in ["AlchemyMetricRail","AlchemyPilotWorkStatus","FacilityDashboardCrew","AlchemyPilotBatchStatus"]:
+                    var component := panel.find_child(key,true,false) as Control
+                    if component == null or not component.is_visible_in_tree() or not panel.get_global_rect().grow(1).encloses(component.get_global_rect()):
+                        return _fail("Alchemy focused review missing or out-of-window component: "+key)
             if StringName(item[0]) in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_SPIRIT_FIELD] and tab_index == 1:
                 var status_name := "MineUpgradeStatus" if StringName(item[0]) == SectMapPresentation.DEST_MINE else "UpgradeStatus_spirit_field_001"
                 var upgrade_status := screen.find_child(status_name,true,false) as Label
@@ -4176,7 +4187,7 @@ func _capture_all_facilities(out: String, include_ir02_motion: bool = true) -> b
         var receipt := FileAccess.open(out.path_join("alchemy-review-scope.json"),FileAccess.WRITE)
         if receipt == null:
             return _fail("Alchemy focused review receipt unavailable")
-        receipt.store_string(JSON.stringify({"scope":"native_facility_ui_review_only","canonical_map_acceptance":false,"web_acceptance":false,"save":"isolated starter fixture","map_native_active":world != null and world.imperial_native_active,"profile":"celestial","display_font":"Charm-Bold.ttf","viewport":[1280,720],"recipe_command":"production tab via actual pointer input","files":["facility_alchemy_0.png","facility_alchemy_1.png","facility_alchemy_2.png"]}))
+        receipt.store_string(JSON.stringify({"scope":"native_facility_ui_review_only","canonical_map_acceptance":false,"web_acceptance":false,"save":"isolated starter fixture","map_native_active":world != null and world.imperial_native_active,"profile":"celestial","display_font":"Charm-Bold.ttf","viewport":[1280,720],"window_rect":[48,28,1184,664],"composition":"product-first","recipe_command":"production tab via actual pointer input","files":["facility_alchemy_0.png","facility_alchemy_1.png","facility_alchemy_2.png"]}))
         receipt.close()
         return true
     for special in [[SectMapPresentation.DEST_RESIDENCE,"residence","DaiDienScreenV1"],
