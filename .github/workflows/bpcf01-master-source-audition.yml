@@ -1237,3 +1237,72 @@ jobs:
           path: mpfb-source/
           retention-days: 14
           if-no-files-found: error
+
+  jx2-client-acquisition:
+    # Owner-selected A2: publisher ZIP inventory only. Repository is public.
+    # No client bytes, extracted commercial assets, or renders are uploaded.
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[jx2-client-inventory]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Download publisher client without executing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/jx2-receipt"
+          URL=https://download.sabay.com.kh/jx2/client/JXII-V.16.0-Client.zip
+          printf '%s\n' "$URL" > "$RUNNER_TEMP/jx2-receipt/source-url.txt"
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 900 --max-filesize 1800000000 --proto '=https' --proto-redir '=https' "$URL" -o "$RUNNER_TEMP/jx2-client.zip"
+          test "$(stat -c %s "$RUNNER_TEMP/jx2-client.zip")" = 1761466923
+          sha256sum "$RUNNER_TEMP/jx2-client.zip" > "$RUNNER_TEMP/jx2-receipt/client.sha256"
+      - name: Verify ZIP CRC and inventory native resource containers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import collections, json, os, pathlib, struct, zipfile
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          source = root / "jx2-client.zip"
+          dest = root / "jx2-receipt"
+          with zipfile.ZipFile(source) as z:
+              bad = z.testzip()
+              if bad is not None:
+                  raise RuntimeError("ZIP CRC verification failed")
+              items = [i for i in z.infolist() if not i.is_dir()]
+              counts = collections.Counter(pathlib.PurePosixPath(i.filename.replace(chr(92), "/")).suffix.lower() for i in items)
+              containers = []
+              for i in items:
+                  if not i.filename.lower().endswith(".pak"):
+                      continue
+                  with z.open(i) as f:
+                      raw = f.read(32)
+                  row = {"name": i.filename, "bytes": i.file_size, "header_hex": raw.hex()}
+                  if len(raw) == 32 and raw[:4] == b"PACK":
+                      _, count, index, data, crc, _ = struct.unpack("<4sIIII12s", raw)
+                      row.update(entries=count, index_offset=index, data_offset=data,
+                                 index_bounds_ok=index + count * 16 <= i.file_size)
+                  containers.append(row)
+              report = {"status": "CLIENT_CRC_VERIFIED_INVENTORY_ONLY",
+                        "head": os.environ["GITHUB_SHA"], "archive_bytes": source.stat().st_size,
+                        "zip_entries": len(items), "extension_counts": dict(counts),
+                        "pak_containers": containers,
+                        "native_playback": "NOT_RUN",
+                        "private_source_persistence": "NOT_CONFIGURED",
+                        "distribution_rights": "NOT_VERIFIED"}
+              (dest / "inventory.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+              print("JX2_CLIENT_CRC_VERIFIED", len(items), len(containers))
+          PY
+      - name: Upload only provenance and inventory metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jx2-client-inventory-${{ github.sha }}
+          path: ${{ runner.temp }}/jx2-receipt/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Remove unlicensed client bytes from ephemeral runner
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/jx2-client.zip"
