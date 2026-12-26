@@ -8,6 +8,10 @@ const EXTERIOR = preload("res://src/presentation/uiux/shaders/tsm06_exterior.gds
 const SOURCE_ROOT := "res://art/map01/tsm05_native"
 const SOURCE_SHA := "4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334"
 const RIVER_SHA := "172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb"
+const FINAL_SHA := "3495e5c6b39578d3e83ddf09054a459ce4c26457e1bcafc55b40d6ef5729dfe2"
+var _final_review := false
+var _min_zoom := 0.085
+var _atlas_rect := Rect2()
 var _active_source_sha := SOURCE_SHA
 var _river_review := false
 var _review_pick: Dictionary={}
@@ -71,7 +75,7 @@ func _entry(row: Dictionary) -> Dictionary:
     r["world_rect"]=Rect2((rect.position-_origin)*_factor,rect.size*_factor)
     return r
 
-func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: bool=false) -> bool:
+func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: bool=false, final_review: bool=false) -> bool:
     source_ready=false
     source_error="configuring"
     _ground.clear()
@@ -79,7 +83,8 @@ func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: boo
     _cache.clear()
     _source_root=source_root
     _river_review=river_review
-    _active_source_sha=RIVER_SHA if river_review else SOURCE_SHA
+    _final_review=river_review and final_review
+    _active_source_sha=FINAL_SHA if _final_review else (RIVER_SHA if river_review else SOURCE_SHA)
     var path := source_root.path_join("manifest.json")
     if not FileAccess.file_exists(path):
         return _reject_source("manifest_missing: "+path)
@@ -89,7 +94,7 @@ func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: boo
     manifest=parsed
     if manifest.get("schema")!="tmb.map01.tsm05.native_candidate.v1" or manifest.get("source_sha256")!=_active_source_sha or manifest.get("activation")!="HOLD_CANONICAL_SPATIAL_BINDING" or manifest.get("status")!="EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE":
         return _reject_source("manifest_schema_or_source_identity")
-    if _river_review and manifest.get("review_scope")!="G1_RIVER_PRESENTATION_ONLY":
+    if _river_review and manifest.get("review_scope")!=("G1_FINAL_BEAUTY_PRESENTATION_ONLY" if _final_review else "G1_RIVER_PRESENTATION_ONLY"):
         return _reject_source("river_scope_missing")
     var compounds: Array=manifest.get("compounds",[])
     var ground: Array=manifest.get("ground",[])
@@ -104,6 +109,10 @@ func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: boo
     var shape: Array=field["shape"]
     _origin=_vec(manifest["origin_px"])
     _factor=float(manifest["pixel_to_world"])
+    _atlas_rect=Rect2(-_origin*_factor,_vec(manifest["size"])*_factor)
+    _min_zoom=maxf(host.size.x/_atlas_rect.size.x,host.size.y/_atlas_rect.size.y) if _final_review else 0.085
+    if _final_review and manifest.get("render_mode")!="EXACT_BEAUTY_ATLAS_WITH_REGISTERED_PICK_MASKS":
+        return _reject_source("final_beauty_atlas_missing")
     if not space.configure_grid(_vec(field["origin"]),Vector2i(int(shape[0]),int(shape[1])),float(field["step"]),FileAccess.get_file_as_bytes(source_root.path_join(str(field["file"]))).to_float32_array(),_vec(axes[0])*_factor,_vec(axes[1])*_factor,_vec(axes[2])*_factor):
         return _reject_source("heightfield_projection: "+str(space.status))
     var seen: Dictionary={}
@@ -144,6 +153,8 @@ func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: boo
     environment.name="TSM05LivingWorld"
     host.add_child(environment)
     environment.call("configure",space)
+    if _final_review:
+        environment.hide() # locked daylight already baked; no overlay modifies beauty
     if FileAccess.file_exists(_source_root.path_join("atmosphere_manifest.json")) and not _load_atmosphere():
         return _reject_source("premium_atmosphere_source_invalid")
     if FileAccess.file_exists(_source_root.path_join("tsm06_exterior.json")) and not _load_exterior():
@@ -151,7 +162,7 @@ func configure(host: Control, source_root: String=SOURCE_ROOT, river_review: boo
     source_ready=true
     source_error=""
     print("TSM05_SOURCE_READY ",_features.size()," compounds; ",_ground.size()," tiles")
-    set_view(space.project_native(Vector2.ZERO,0.0),0.085)
+    set_view(_atlas_rect.get_center() if _final_review else space.project_native(Vector2.ZERO,0.0),_min_zoom)
     return true
 
 # Project the actual road-rectangle graph onto the exported heightfield.
@@ -375,6 +386,10 @@ func _sync_atmosphere() -> void:
 func set_view(center: Vector2, zoom: float) -> void:
     if not source_ready:
         return
+    if _final_review:
+        zoom=maxf(zoom,_min_zoom)
+        var bound_margin:=_extent*0.5/zoom
+        center=center.clamp(_atlas_rect.position+bound_margin,_atlas_rect.end-bound_margin)
     if _exterior_sprite!=null:
         zoom=maxf(zoom,maxf(_extent.x/_exterior_rect.size.x,_extent.y/_exterior_rect.size.y)*1.01)
         var margin:=_extent*0.5/zoom
@@ -402,7 +417,7 @@ func _input(event: InputEvent) -> void:
             _review_pick=source_feature_at_world(to_local(mouse.position))
         elif mouse.pressed and mouse.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
             var multiplier := 1.15 if mouse.button_index==MOUSE_BUTTON_WHEEL_UP else 1.0/1.15
-            set_view(_review_center,clampf(_review_zoom*multiplier,0.085,0.36))
+            set_view(_review_center,clampf(_review_zoom*multiplier,_min_zoom,0.36))
     elif event is InputEventMouseMotion and _review_drag:
         var motion := event as InputEventMouseMotion
         set_view(_review_center-motion.relative/_review_zoom,_review_zoom)
@@ -442,7 +457,8 @@ func _draw() -> void:
     _missing=0
     if _exterior_sprite==null:
         draw_rect(_view,Color("233b31"))
-    for rows: Array in [_ground,_features]:
+    var draw_rows: Array=[_ground] if _final_review else [_ground,_features]
+    for rows: Array in draw_rows:
         for row: Dictionary in rows:
             var rect: Rect2=row["world_rect"]
             if not rect.intersects(_view):
@@ -457,7 +473,7 @@ func _draw() -> void:
             _cache.erase(key)
 
 func _process(delta: float) -> void:
-    if not source_ready or not is_visible_in_tree():
+    if not source_ready or not is_visible_in_tree() or _final_review:
         return
     _acc+=delta
     if _acc>=0.125:

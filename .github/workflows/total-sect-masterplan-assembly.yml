@@ -444,7 +444,7 @@ jobs:
           retention-days: 30
 
   tsm05_native_export:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-runtime-source]') || contains(github.event.head_commit.message, '[g1-river-native]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-runtime-source]' || inputs.authorization_tag == '[g1-river-native]'))) }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[tsm05-runtime-source]') || contains(github.event.head_commit.message, '[g1-river-native]') || contains(github.event.head_commit.message, '[g1-final-native]'))) || (github.event_name == 'workflow_dispatch' && (inputs.authorization_tag == '[tsm05-runtime-source]' || inputs.authorization_tag == '[g1-river-native]'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -452,7 +452,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Restore exact new TSM05 editable source
-        if: ${{ !(((github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-river-native]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g1-river-native]'))) }}
+        if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]')) && !(((github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-river-native]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g1-river-native]'))) }}
         uses: actions/download-artifact@v4
         with:
           name: TSM05-craft-editable-f5bb78e819ba957bf46d365686265e189cdfe0eb
@@ -467,6 +467,62 @@ jobs:
           run-id: 51763803785
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/tsm05-input
+      - name: Restore approved final editable source
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: G1-final-editable-666146df149ea4f870a3a4b30d0c20be5fa2d371
+          run-id: 51918848457
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/tsm05-input
+      - name: Restore previous registered thirteen pick layers
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-native-source-63b13e001102aea5ff8fe9ad58bef1be9efdb5ad
+          run-id: 51768021277
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/g1-previous-native
+      - name: Split approved original editable archive for private Drive backup
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/g1-lock-backup"
+          mkdir -p "$P"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17900966352/zip" > "$P/original.zip"
+          (cd "$P"; echo '360ed258fbf459f0b9d1f6cccf97b54fb4f87dc192096b42bf253c5d6228102f  original.zip' | sha256sum -c -; split -b 80M -d -a 2 original.zip G1_FINAL_EDITABLE.part; sha256sum G1_FINAL_EDITABLE.part* > SHA256SUMS; echo '360ed258fbf459f0b9d1f6cccf97b54fb4f87dc192096b42bf253c5d6228102f  original.zip' > ORIGINAL_SHA256.txt; rm original.zip; cp "$RUNNER_TEMP/tsm05-input/craft_receipt.json" .)
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') }}
+        with:
+          name: G1-final-lock-backup-part00-${{ github.sha }}
+          path: ${{ runner.temp }}/g1-lock-backup/G1_FINAL_EDITABLE.part00
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') }}
+        with:
+          name: G1-final-lock-backup-part01-${{ github.sha }}
+          path: ${{ runner.temp }}/g1-lock-backup/G1_FINAL_EDITABLE.part01
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') }}
+        with:
+          name: G1-final-lock-backup-part02-${{ github.sha }}
+          path: ${{ runner.temp }}/g1-lock-backup/G1_FINAL_EDITABLE.part02
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') }}
+        with:
+          name: G1-final-lock-backup-manifest-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/g1-lock-backup/SHA256SUMS
+            ${{ runner.temp }}/g1-lock-backup/ORIGINAL_SHA256.txt
+            ${{ runner.temp }}/g1-lock-backup/craft_receipt.json
+          retention-days: 30
       - name: Restore exact assembly road metadata
         uses: actions/download-artifact@v4
         with:
@@ -508,6 +564,10 @@ jobs:
           SRC="$RUNNER_TEMP/tsm05-input/TSM05_CRAFT_TRANSFER_CANDIDATE.blend"
           if test "${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-river-native]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g1-river-native]')) && '1' || '0' }}" = 1; then
             SRC="$RUNNER_TEMP/tsm05-input/TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend"
+          fi
+          if test "${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') && '1' || '0' }}" = 1; then
+            SRC="$RUNNER_TEMP/tsm05-input/TSM_G1_FINAL_BEAUTY_CANDIDATE.blend"
+            export TMB_G1_PREVIOUS_NATIVE="$RUNNER_TEMP/g1-previous-native"
           fi
           "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python "$SCRIPT" -- "$SRC" "$RUNNER_TEMP/tsm04-input" "$OUT" "$RUNNER_TEMP/tsm53-deps" 2>&1 | tee "$RUNNER_TEMP/native-export-log/blender.log"
       - uses: actions/upload-artifact@v4
@@ -699,7 +759,7 @@ jobs:
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/presentation/p3/tsm05_native_source.gd
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
           set +e
-          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 TMB_G1_RIVER_CAPTURE="${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-river-native]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g1-river-native]')) && '1' || '0' }}" TMB_TSM06_WEATHER="${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-weather]')) && '1' || '0' }}" TMB_TSM06_DEPTH="${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && '1' || '0' }}" TMB_TSM05_PREMIUM_ATMOSPHERE="${{ needs.tsm05_native_export.result == 'skipped' && '1' || '0' }}" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          XDG_DATA_HOME="$DATA" TMB_TSM05_SOURCE_CAPTURE=1 TMB_G1_FINAL_NATIVE="${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]') && '1' || '0' }}" TMB_G1_RIVER_CAPTURE="${{ (((github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-river-native]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g1-river-native]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]'))) && '1' || '0' }}" TMB_TSM06_WEATHER="${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-weather]')) && '1' || '0' }}" TMB_TSM06_DEPTH="${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[tsm06-depth]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[tsm06-depth]')) && '1' || '0' }}" TMB_TSM05_PREMIUM_ATMOSPHERE="${{ needs.tsm05_native_export.result == 'skipped' && '1' || '0' }}" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 900s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$RUNNER_TEMP/tsm05.avi" -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
           status=${PIPESTATUS[0]}
           set -e
           if test -s "$RUNNER_TEMP/tsm05.avi"; then
@@ -713,7 +773,7 @@ jobs:
           test "$status" -eq 0
           test -s "$OUT/tsm05_source_runtime_receipt.json"
           test -s "$OUT/TSM05_LivingWorld_NativeSource.mp4"
-          if test "${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-river-native]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g1-river-native]')) && '1' || '0' }}" = 1; then
+          if test "${{ (((github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-river-native]')) || (github.event_name == 'workflow_dispatch' && inputs.authorization_tag == '[g1-river-native]')) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-native]'))) && '1' || '0' }}" = 1; then
             for f in 01_G1_RIVER_NATIVE_overview 02_G1_RIVER_NATIVE_axis 03_G1_RIVER_NATIVE_west 04_G1_RIVER_NATIVE_east 05_G1_RIVER_NATIVE_input; do
               test -s "$OUT/$f.png"
             done

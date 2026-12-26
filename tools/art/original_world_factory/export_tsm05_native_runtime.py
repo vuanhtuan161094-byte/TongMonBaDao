@@ -3,7 +3,7 @@ No edits to source .blend or gameplay; native projection, tiled ground,
 separate compound alpha layers, sampled terrain and measured weather anchors.
 Release remains HOLD until canonical routes, dynamic housing and work slots bind.
 """
-import bpy,sys,math,json,hashlib,array,re
+import bpy,sys,math,json,hashlib,array,re,os,shutil
 from pathlib import Path
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -16,10 +16,15 @@ def sha(p):
 receipt=json.loads((src.parent/'craft_receipt.json').read_text())
 base=json.loads((assembly/'receipt.json').read_text())
 RIVER='172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb'
-river=src.name=='TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend'
-assert receipt['master_sha256']==sha(src)==(RIVER if river else '4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334')
+FINAL='3495e5c6b39578d3e83ddf09054a459ce4c26457e1bcafc55b40d6ef5729dfe2'
+final=src.name=='TSM_G1_FINAL_BEAUTY_CANDIDATE.blend'
+river=final or src.name=='TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend'
+assert receipt['master_sha256']==sha(src)==(FINAL if final else RIVER if river else '4fdf90f717686f1dc69b181955f12c4b4f622ed1740be68c1f21f8aab345a334')
 assert base['master_sha256']=='918a165e8f6c02c9f7412711b87c3c28ca19332bbfa19af8d6bfd511f3c4a13d'
-if river:
+if final:
+    assert receipt['revision']=='G1_FINAL_BEAUTY_REVIEW' and receipt['source_artifact']==17899783254
+    assert receipt['river']['width']==26 and receipt['terrain_z']==-.23
+elif river:
     assert receipt['revision']=='TSM_G1_IMPERIAL_GRID_JX3D_RIVER_SOURCE_CANDIDATE' and receipt['r1_xy_restored'] and receipt['candidate_placement_not_authority']
     assert receipt['site_base_z']==0 and not receipt['height_rework'] and receipt['river_visual_only'] and not receipt['exterior_ponds']
 else:
@@ -32,7 +37,7 @@ assert len(sites)==13
 for name,o in sites.items():
     lock=receipt['locked_sites_candidate' if river else 'locked_sites'][name]
     assert o['input_sha256']==lock['sha'] and [list(r) for r in o.matrix_world]==lock['matrix']
-    if river:
+    if river and not final:
         original=receipt['locked_sites_original'][name]
         assert original['sha']==lock['sha'] and original['collection']==lock['collection']==o.instance_collection.name
         assert original['matrix'][:2]==lock['matrix'][:2] and abs(o.location.z)<1e-6
@@ -44,9 +49,9 @@ cam=sc.objects['whole sect game projection'];sc.camera=cam
 W,H=6144,3456
 sc.render.resolution_x=W;sc.render.resolution_y=H;sc.render.resolution_percentage=100
 sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
-sc.render.film_transparent=True
+sc.render.film_transparent=not final
 sc.render.use_border=False;sc.render.use_crop_to_border=False
-sc.cycles.samples=24;sc.cycles.device='CPU';sc.cycles.use_denoising=True
+sc.cycles.samples=16 if final else 24;sc.cycles.device='CPU';sc.cycles.use_denoising=True
 vl.update()
 def pixel(v):
     p=world_to_camera_view(sc,cam,Vector(v))
@@ -58,13 +63,13 @@ def native(p):
     return [(p[0]-origin.x)*factor,(p[1]-origin.y)*factor]
 def file_rec(p,rect):
     return {'file':p.name,'sha256':sha(p),'rect':list(rect)}
-manifest={'schema':'tmb.map01.tsm05.native_candidate.v1','activation':'HOLD_CANONICAL_SPATIAL_BINDING','source_run':51763803785 if river else 51694734502,
+manifest={'schema':'tmb.map01.tsm05.native_candidate.v1','activation':'HOLD_CANONICAL_SPATIAL_BINDING','source_run':51918848457 if final else 51763803785 if river else 51694734502,
  'source_sha256':sha(src),'source_lock':base['lock'],'blender':bpy.app.version_string,
  'extent':[360,340],'size':[W,H],'origin_px':list(origin),'axes_px':[list(ax),list(ay),list(az)],'pixel_to_world':factor,
  'ground':[],'compounds':[],'roads':[],'water':[],'lanterns':[],'blossoms':[],'bridges':[],
  'hold':['paid_residence_and_expansion','canonical_gate_to_door_routes','producer_worker_slots','forge_open_roof_and_field_states','actor_occlusion_and_save_placement_parity']}
 if river:
-    manifest['review_scope']='G1_RIVER_PRESENTATION_ONLY'
+    manifest['review_scope']='G1_FINAL_BEAUTY_PRESENTATION_ONLY' if final else 'G1_RIVER_PRESENTATION_ONLY'
     manifest['source_receipt_sha256']=sha(src.parent/'craft_receipt.json')
     manifest['river_artwork']=receipt['river']
     manifest['locked_site_matrices']={k.removeprefix('SITE_'):v['matrix'] for k,v in receipt['locked_sites_candidate'].items()}
@@ -181,6 +186,46 @@ for inst in depsgraph.object_instances:
 # occluders before activating rain, foliage or light overlays.
 manifest['water']=manifest['water'][:120];manifest['lanterns']=manifest['lanterns'][:160];manifest['blossoms']=manifest['blossoms'][:160]
 write()
+# Final LOCK is a single full-resolution source bake, with original shadows.
+# Reuse the existing thirteen source-registered alpha pick layers, no
+# material re-render per compound, no old scenery painted into the atlas.
+if final:
+    prior_root=Path(os.environ['TMB_G1_PREVIOUS_NATIVE'])
+    prior_path=prior_root/'manifest.json'
+    assert sha(prior_path)=='be288a3949b24233199d50e3907661a2ba0512a6c583798c6a8706f91966a2a5'
+    prior=json.loads(prior_path.read_text())
+    assert prior['source_sha256']==RIVER and prior['review_scope']=='G1_RIVER_PRESENTATION_ONLY'
+    assert prior['locked_site_matrices']==manifest['locked_site_matrices']
+    old_origin=Vector(prior['origin_px'])
+    ratio=ax.x/prior['axes_px'][0][0]
+    for current,previous in zip((ax,ay,az),prior['axes_px']):
+        assert (current-Vector(previous)*ratio).length<.012
+    for row in prior['compounds']:
+        key=row['key'];site=sites['SITE_'+key]
+        assert row['source_sha256']==site['input_sha256']
+        p=prior_root/row['file'];assert sha(p)==row['sha256']
+        shutil.copyfile(p,out/p.name)
+        x,y,w,h=row['rect']
+        rect=[origin.x+(x-old_origin.x)*ratio,origin.y+(y-old_origin.y)*ratio,w*ratio,h*ratio]
+        manifest['compounds'].append(dict(row,rect=rect))
+    assert len(manifest['compounds'])==13
+    manifest['render_mode']='EXACT_BEAUTY_ATLAS_WITH_REGISTERED_PICK_MASKS'
+    manifest['approved_beauty_sha256']=receipt['render_sha256']
+    manifest['pick_mask_source_artifact']=17843495026
+    manifest['pick_mask_projection_ratio']=ratio
+    manifest['pick_mask_projection_max_error_px']=max((current-Vector(previous)*ratio).length for current,previous in zip((ax,ay,az),prior['axes_px']))
+    manifest['approved_camera_overview']={'center_world':[(W/2-origin.x)*factor,(H/2-origin.y)*factor],'zoom':1280/(W*factor)}
+    tmp=out/'_final_full.png';render(tmp)
+    with Image.open(tmp) as im:
+        assert im.size==(W,H)
+        manifest['parity']=tile(im.convert('RGBA'),'parity')
+    tmp.unlink()
+    manifest['ground']=manifest['parity']
+    manifest['status']='EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE'
+    write()
+    print('G1_FINAL_NATIVE_ATLAS_EXPORTED',len(manifest['ground']),len(manifest['compounds']),flush=True)
+    sys.exit(0)
+
 # Render full high-resolution parity image once and ground/common layer once.
 # Preserve native master appearance; no stretching of the 1280 beauty image.
 tmp=out/'_full.png';render(tmp)

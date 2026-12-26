@@ -2785,7 +2785,8 @@ func _capture_tsm05_source(out: String) -> void:
     var layer: Node2D=source_script.new()
     host.add_child(layer)
     var river: bool=OS.get_environment("TMB_G1_RIVER_CAPTURE")=="1"
-    if not bool(layer.call("configure",host,"res://art/map01/tsm05_native",river)):
+    var final_beauty: bool=OS.get_environment("TMB_G1_FINAL_NATIVE")=="1"
+    if not bool(layer.call("configure",host,"res://art/map01/tsm05_native",river,final_beauty)):
         _fail("TSM05 source manifest or native assets missing; no old map fallback.")
         return
     var env: Node2D=layer.get("environment")
@@ -2983,8 +2984,14 @@ func _capture_g1_river_views(out: String, host: Control, layer: Node2D, env: Nod
     var space=layer.get("space")
     env.call("set_living_weather_preset",2)
     var views: Array=[["01_G1_RIVER_NATIVE_overview",Vector2.ZERO,0.085],["02_G1_RIVER_NATIVE_axis",Vector2(0,20),0.18],["03_G1_RIVER_NATIVE_west",Vector2(-123,-20),0.20],["04_G1_RIVER_NATIVE_east",Vector2(123,-20),0.20]]
+    var final_beauty: bool=OS.get_environment("TMB_G1_FINAL_NATIVE")=="1"
     for row: Array in views:
-        layer.call("set_view",space.project_native(row[1],0.0),row[2])
+        if final_beauty and row[0]=="01_G1_RIVER_NATIVE_overview":
+            var overview: Dictionary=layer.get("manifest").get("approved_camera_overview",{})
+            var at: Array=overview["center_world"]
+            layer.call("set_view",Vector2(float(at[0]),float(at[1])),float(overview["zoom"]))
+        else:
+            layer.call("set_view",space.project_native(row[1],0.0),row[2])
         for _i in range(35):
             await process_frame
         if not await _capture(out.path_join(str(row[0])+".png")):
@@ -3063,7 +3070,7 @@ func _capture_g1_river_views(out: String, host: Control, layer: Node2D, env: Nod
     if file==null:
         _fail("G1 River receipt missing.")
         return
-    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"mode":"G1_RIVER_NATIVE_FIXTURE_ONLY","gameplay_active":false,"save_migration":false,"physical_input":{"pick":before,"zoom":zoomed,"pan":moved},"native_final":proof},"  "))
+    file.store_string(JSON.stringify({"source_sha":OS.get_environment("GITHUB_SHA"),"mode":"G1_FINAL_BEAUTY_NATIVE_FIXTURE_ONLY" if final_beauty else "G1_RIVER_NATIVE_FIXTURE_ONLY","gameplay_active":false,"save_migration":false,"physical_input":{"pick":before,"zoom":zoomed,"pan":moved},"native_final":proof},"  "))
     file.close()
     host.queue_free()
     for _i in range(5):

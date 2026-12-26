@@ -20,9 +20,11 @@ p.add_argument('--native',type=Path,required=True)
 p.add_argument('--geometry',type=Path,required=True)
 a=p.parse_args()
 m=read(a.native/'manifest.json')
-river=m['source_sha256']==RIVER
-assert m['source_sha256'] in (MASTER,RIVER) and m['status']=='EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE'
-if river:assert m['review_scope']=='G1_RIVER_PRESENTATION_ONLY'
+FINAL='3495e5c6b39578d3e83ddf09054a459ce4c26457e1bcafc55b40d6ef5729dfe2'
+final=m['source_sha256']==FINAL
+river=m['source_sha256'] in (RIVER,FINAL)
+assert m['source_sha256'] in (MASTER,RIVER,FINAL) and m['status']=='EXPORTED_CANDIDATE_NOT_GAMEPLAY_ACTIVE'
+if river:assert m['review_scope']==('G1_FINAL_BEAUTY_PRESENTATION_ONLY' if final else 'G1_RIVER_PRESENTATION_ONLY')
 assert sha(a.geometry)==GEOMETRY_SHA
 g=read(a.geometry)
 assert g['source_sha256']==MASTER and g['schema']=='tmb.tsm05.spatial_binding_source.v1'
