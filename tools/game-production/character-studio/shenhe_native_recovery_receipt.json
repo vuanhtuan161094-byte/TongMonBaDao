@@ -1,0 +1,77 @@
+{
+  "status": "NATIVE_CLIPS_NOT_FOUND_IN_VERIFIED_INPUTS",
+  "scope": "source inventory only; no native animation or new render claimed",
+  "prior_commit": "a9d455fab486e691a6cf1a1cb376dffc0e3f5c08",
+  "prior_ci": 51893667121,
+  "retained_artifacts": {
+    "unique_webp": 99,
+    "delta": 17890679349,
+    "delta_zip_sha256": "e725344eaa85c3bd6a5f95c42787e40d2d22afadebc1a9db10bb3a2dcf7f6bd8",
+    "master": 17891455488,
+    "master_zip_sha256": "5e9ffb1f05a5df8368822f83521b289a818ecb3513b0e9b387f9de52ced62177",
+    "visual": "HOLD"
+  },
+  "source": {
+    "repo": "rayshire/GI_Assets",
+    "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+    "tree_entries": 14022,
+    "tree_truncated": false,
+    "binary_fbx_version": 7300,
+    "checked": [
+      {
+        "path": "Models/Characters/Shenhe/NPC_Avatar_Lady_Pole_Shenhe_Edit (merge).fbx",
+        "blob": "f570ddd8891d791bfe629302c2746c09b8250ce2",
+        "bytes": 1385824,
+        "animation_stacks": 0,
+        "animation_layers": 0,
+        "animation_curve_nodes": 0,
+        "animation_curves": 0
+      },
+      {
+        "path": "SkillObj/Characters/Shenhe/Shenhe Show 01 Fubody/Ani_SkillObj_Shenhe_Show_01_Fubody.fbx",
+        "blob": "9ec82f2e82eb66febed7f4da0eba93f7b2a3f461",
+        "bytes": 79728,
+        "animation_stacks": 0,
+        "animation_layers": 0,
+        "animation_curve_nodes": 0,
+        "animation_curves": 0
+      },
+      {
+        "path": "SkillObj/Characters/Shenhe/Shenhe Shadow/SkillObj_Shenhe_Shadow_Model.fbx",
+        "blob": "fa452cdd8ac7488c0a21154d63a52c18e554a32f",
+        "bytes": 480656,
+        "animation_stacks": 0,
+        "animation_layers": 0,
+        "animation_curve_nodes": 0,
+        "animation_curves": 0
+      }
+    ]
+  },
+  "rig": {
+    "bones": 122,
+    "source_rig_weight_unchanged_in_prior_transfer": true,
+    "hair_and_skirt_bones_present": true,
+    "secondary_animation_not_proven": true
+  },
+  "public_research": [
+    {
+      "repo": "Escartem/AnimeStudio",
+      "url": "https://github.com/Escartem/AnimeStudio",
+      "role": "export tool, not motion payload",
+      "known_limitations": [
+        "https://github.com/Escartem/AnimeStudio/issues/124",
+        "https://github.com/Escartem/AnimeStudio/issues/150"
+      ]
+    },
+    {
+      "repo": "omame-omame/GenshinStudio",
+      "url": "https://github.com/omame-omame/GenshinStudio",
+      "role": "export tool, not motion payload"
+    },
+    {
+      "repo": "Wafflus/unity-genshin-impact-movement-system",
+      "role": "Mixamo motion, not native"
+    }
+  ],
+  "decision": "Preserve 99 cels and master, do not promote. Need legitimately accessible already exported body+animation clips or compatible rig binding data; no batch bake or new native claim until tested. No source asset publication."
+}
