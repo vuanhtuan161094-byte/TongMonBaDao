@@ -1,7 +1,7 @@
 """TSA01: twelve independent offline game-scale compounds. Exact R11 and 26
 source libraries are immutable. New functional modules are explicitly candidates.
 Render two 1280x720 views per compound; retain editable scene and floor artwork."""
-import bpy, math, sys, json, hashlib, random
+import bpy, math, sys, json, hashlib, random, os
 from pathlib import Path
 from mathutils import Vector, Matrix
 src,beauty,root,out,deps,group=sys.argv[sys.argv.index('--')+1:]
@@ -133,7 +133,9 @@ M['water'].node_tree.links.new(wn.outputs['Fac'],wb.inputs['Height'])
 M['water'].node_tree.links.new(wb.outputs['Normal'],wp.inputs['Normal'])
 groups={'B':['linh_forest','mine'],'G2':['talisman_study','formation_study']}
 G2=group=='G2'
-revision='G2_WORKSPACE_SOURCE_CANDIDATE' if G2 else 'TSA04_TERRAIN_CLOSURE'
+G2T=G2 and os.environ.get('TMB_G2_TALISMAN_REFINE')=='1'
+if G2T:groups['G2']=['talisman_study']
+revision='G2_TALISMAN_R2_SOURCE_CANDIDATE' if G2T else ('G2_WORKSPACE_SOURCE_CANDIDATE' if G2 else 'TSA04_TERRAIN_CLOSURE')
 sizes={'gate':(72,54),'main_hall':(80,68),'cultivation':(60,52),'ren_than_duong':(64,54),
        'forge':(64,54),'spirit_field':(66,54),'linh_forest':(66,60),'mine':(68,58),
        'warehouse':(62,50),'residence':(70,58),'medicine':(60,50),'guidance':(60,50),
@@ -446,7 +448,34 @@ def build(key):
                 for yy in (-1.28,1.28):
                     box('rack upright',side*17,y+yy,1.35,.18,.18,2.65,'darkwood')
             garden(side*18,-13,4.8);tree(side*19,-15,6,'Blossom')
-        features=['AM reading hall and R11 covered preparation modules','large paper and cinnabar sample surfaces','open central delivery aisle']
+        if G2T:
+            # R1 image review: sparse generic storage courtyard, no readable
+            # talisman silhouette. One prominent scroll-writing bench, broad
+            # crimson sample and a clearly visible oversized ink/brush stand.
+            # Keep the shared hall, roof, site boundary and four existing tables.
+            # Large specimens are visual examples, NOT inventory or capacity.
+            cy=-3.0
+            box('central writing bench left support',-2.8,cy,.59,.65,2.8,1.14,'darkwood',.08)
+            box('central writing bench right support',2.8,cy,.59,.65,2.8,1.14,'darkwood',.08)
+            box('central broad writing bench',0,cy,1.22,7.4,3.25,.30,'timber',.09)
+            box('central gold framed parchment',0,cy,1.405,6.45,2.60,.065,'gold',.04)
+            box('central ivory scroll surface',0,cy,1.451,6.10,2.30,.035,'cream',0)
+            for x in (-3.15,3.15):
+                roller=cyl('scroll roller',0,0,0,.23,2.85,'darkwood',20)
+                roller.location=(x,cy,1.57);roller.rotation_euler.x=math.pi/2
+            # Large abstract seal strokes, not pseudo-Chinese text or emissive VFX.
+            box('cinnabar central spine',0,cy,1.475,.19,1.83,.012,'lacquer',0)
+            for x in (-1.85,0,1.85):
+                box('cinnabar seal crossbar',x,cy-.46,1.477,1.24,.18,.012,'lacquer',0)
+                box('cinnabar seal crossbar',x,cy+.46,1.477,1.24,.18,.012,'lacquer',0)
+                box('cinnabar seal upright',x,cy,1.477,.18,1.1,.012,'lacquer',0)
+            for side in (-1,1):
+                x=side*4.7
+                box('ink tool low stand',x,cy,.53,1.45,1.6,1.02,'timber',.06)
+                cyl('large dark inkstone',x,cy,1.12,.49,.17,'recess',12)
+                box('brush handle',x,cy-.48,1.18,.16,1.1,.13,'darkwood')
+            r2_notes.append('R2 visible focal writing bench and scroll; preserve roof and side modules, no new game station or map placement')
+        features=['AM reading hall and R11 covered preparation modules','large paper and cinnabar sample surfaces','open access around central working area' if G2T else 'open central delivery aisle']
         r2_notes.append('G2 art-only talisman workstation study; actual orders belong to primary r24_forge')
     elif key=='formation_study':
         # Art-only reusable formation courtyard. Actual life formation orders

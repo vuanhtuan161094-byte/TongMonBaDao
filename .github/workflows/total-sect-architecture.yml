@@ -84,6 +84,8 @@ jobs:
           test -n "$PYVER"
           python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsa-deps" 'Pillow==11.3.0'
       - name: Assemble HOLD compounds and render game-scale
+        env:
+          TMB_G2_TALISMAN_REFINE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-talisman-refine]') && '1' || '0' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -134,7 +136,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: ${{ success() && matrix.group == 'G2' }}
+        if: ${{ success() && matrix.group == 'G2' && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-talisman-refine]')) }}
         with:
           name: G2-editable-formation_study-${{ github.sha }}
           path: |
