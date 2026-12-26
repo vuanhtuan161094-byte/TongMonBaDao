@@ -91,21 +91,21 @@ modules = {
       "frame_body": "res://art/uiux/celestial_jade_cj16/frame_body.png",
       "frame_trim": "res://art/uiux/celestial_jade_cj16/frame_trim.png",
       "panel_ivory": "res://art/uiux/celestial_jade_cj16/panel_ivory.png",
-      "button_normal": "res://art/uiux/celestial_jade_cj16/button_normal.png",
-      "button_hover": "res://art/uiux/celestial_jade_cj16/button_hover.png",
-      "button_pressed": "res://art/uiux/celestial_jade_cj16/button_pressed.png",
-      "button_disabled": "res://art/uiux/celestial_jade_cj16/button_disabled.png",
-      "tab_normal": "res://art/uiux/celestial_jade_cj16/tab_normal.png",
-      "tab_selected": "res://art/uiux/celestial_jade_cj16/tab_selected.png",
+      "button_normal": "res://art/uiux/celestial_jade_cj17/button_normal.png",
+      "button_hover": "res://art/uiux/celestial_jade_cj17/button_hover.png",
+      "button_pressed": "res://art/uiux/celestial_jade_cj17/button_pressed.png",
+      "button_disabled": "res://art/uiux/celestial_jade_cj17/button_disabled.png",
+      "tab_normal": "res://art/uiux/celestial_jade_cj17/tab_normal.png",
+      "tab_selected": "res://art/uiux/celestial_jade_cj17/tab_selected.png",
       "tooltip": "res://art/uiux/celestial_jade_cj16/tooltip.png",
-      "item_slot": "res://art/uiux/celestial_jade_cj16/item_slot.png",
-      "hud_metric": "res://art/uiux/celestial_jade_cj16/hud_metric.png",
-      "tab_normal_hover": "res://art/uiux/celestial_jade_cj16/tab_normal_hover.png",
-      "tab_normal_pressed": "res://art/uiux/celestial_jade_cj16/tab_normal_pressed.png",
-      "tab_normal_disabled": "res://art/uiux/celestial_jade_cj16/tab_normal_disabled.png",
-      "tab_selected_hover": "res://art/uiux/celestial_jade_cj16/tab_selected_hover.png",
-      "tab_selected_pressed": "res://art/uiux/celestial_jade_cj16/tab_selected_pressed.png",
-      "tab_selected_disabled": "res://art/uiux/celestial_jade_cj16/tab_selected_disabled.png"
+      "item_slot": "res://art/uiux/celestial_jade_cj17/item_slot.png",
+      "hud_metric": "res://art/uiux/celestial_jade_cj17/hud_metric.png",
+      "tab_normal_hover": "res://art/uiux/celestial_jade_cj17/tab_normal_hover.png",
+      "tab_normal_pressed": "res://art/uiux/celestial_jade_cj17/tab_normal_pressed.png",
+      "tab_normal_disabled": "res://art/uiux/celestial_jade_cj17/tab_normal_disabled.png",
+      "tab_selected_hover": "res://art/uiux/celestial_jade_cj17/tab_selected_hover.png",
+      "tab_selected_pressed": "res://art/uiux/celestial_jade_cj17/tab_selected_pressed.png",
+      "tab_selected_disabled": "res://art/uiux/celestial_jade_cj17/tab_selected_disabled.png"
     },
     "slices": {
       "panel_jade": [
@@ -133,39 +133,39 @@ modules = {
         23
       ],
       "button_normal": [
-        30,
+        42,
         18,
-        30,
+        42,
         18
       ],
       "button_hover": [
-        30,
+        42,
         18,
-        30,
+        42,
         18
       ],
       "button_pressed": [
-        30,
+        42,
         18,
-        30,
+        42,
         18
       ],
       "button_disabled": [
-        30,
+        42,
         18,
-        30,
+        42,
         18
       ],
       "tab_normal": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ],
       "tab_selected": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ],
       "tooltip": [
@@ -181,45 +181,45 @@ modules = {
         12
       ],
       "hud_metric": [
-        19,
-        15,
-        19,
-        15
+        56,
+        29,
+        56,
+        27
       ],
       "tab_normal_hover": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ],
       "tab_normal_pressed": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ],
       "tab_normal_disabled": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ],
       "tab_selected_hover": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ],
       "tab_selected_pressed": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ],
       "tab_selected_disabled": [
-        30,
+        42,
         16,
-        30,
+        42,
         13
       ]
     },
@@ -358,7 +358,7 @@ modules = {
       "icon_recipe": "res://art/uiux/celestial_jade_r1/icon_recipe.png",
       "icon_worker": "res://art/uiux/celestial_jade_r1/icon_worker.png",
       "icon_warehouse": "res://art/uiux/celestial_jade_r1/icon_warehouse.png",
-      "portrait_frame": "res://art/uiux/celestial_jade_r2/portrait_frame.png"
+      "portrait_frame": "res://art/uiux/celestial_jade_cj17/portrait_frame.png"
     }
   },
   "item_presentation": {
@@ -376,27 +376,27 @@ modules = {
       "item_huyen_thiet": "res://art/uiux/celestial_jade_native/item_huyen_thiet.png",
       "item_hoi_xuan_dan": "res://art/uiux/celestial_jade_native/item_hoi_xuan_dan.png",
       "item_tu_khi_dan": "res://art/uiux/celestial_jade_native/item_tu_khi_dan.png",
-      "item_sx02_heal_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q1.png",
-      "item_sx02_heal_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q2.png",
-      "item_sx02_heal_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q3.png",
-      "item_sx02_heal_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q4.png",
-      "item_sx02_tuvi_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q1.png",
-      "item_sx02_tuvi_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q2.png",
-      "item_sx02_tuvi_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q3.png",
-      "item_sx02_tuvi_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q4.png",
-      "item_sx02_body_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q1.png",
-      "item_sx02_body_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q2.png",
-      "item_sx02_body_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q3.png",
-      "item_sx02_body_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q4.png",
-      "item_sx02_break_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q1.png",
-      "item_sx02_break_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q2.png",
-      "item_sx02_break_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q3.png",
-      "item_sx02_break_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q4.png",
+      "item_sx02_heal_r01_q1": "res://art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q1.png",
+      "item_sx02_heal_r01_q2": "res://art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q2.png",
+      "item_sx02_heal_r01_q3": "res://art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q3.png",
+      "item_sx02_heal_r01_q4": "res://art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q4.png",
+      "item_sx02_tuvi_r01_q1": "res://art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q1.png",
+      "item_sx02_tuvi_r01_q2": "res://art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q2.png",
+      "item_sx02_tuvi_r01_q3": "res://art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q3.png",
+      "item_sx02_tuvi_r01_q4": "res://art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q4.png",
+      "item_sx02_body_r01_q1": "res://art/uiux/celestial_jade_cj17/item_sx02_body_r01_q1.png",
+      "item_sx02_body_r01_q2": "res://art/uiux/celestial_jade_cj17/item_sx02_body_r01_q2.png",
+      "item_sx02_body_r01_q3": "res://art/uiux/celestial_jade_cj17/item_sx02_body_r01_q3.png",
+      "item_sx02_body_r01_q4": "res://art/uiux/celestial_jade_cj17/item_sx02_body_r01_q4.png",
+      "item_sx02_break_r01_q1": "res://art/uiux/celestial_jade_cj17/item_sx02_break_r01_q1.png",
+      "item_sx02_break_r01_q2": "res://art/uiux/celestial_jade_cj17/item_sx02_break_r01_q2.png",
+      "item_sx02_break_r01_q3": "res://art/uiux/celestial_jade_cj17/item_sx02_break_r01_q3.png",
+      "item_sx02_break_r01_q4": "res://art/uiux/celestial_jade_cj17/item_sx02_break_r01_q4.png",
       "quality_frame": "res://art/uiux/celestial_jade_cj16/quality_frame.png",
-      "quality_q1": "res://art/uiux/celestial_jade_cj16/quality_q1.png",
-      "quality_q2": "res://art/uiux/celestial_jade_cj16/quality_q2.png",
-      "quality_q3": "res://art/uiux/celestial_jade_cj16/quality_q3.png",
-      "quality_q4": "res://art/uiux/celestial_jade_cj16/quality_q4.png"
+      "quality_q1": "res://art/uiux/celestial_jade_cj17/quality_q1.png",
+      "quality_q2": "res://art/uiux/celestial_jade_cj17/quality_q2.png",
+      "quality_q3": "res://art/uiux/celestial_jade_cj17/quality_q3.png",
+      "quality_q4": "res://art/uiux/celestial_jade_cj17/quality_q4.png"
     },
     "quality_tints": [
       "a6c8ba",

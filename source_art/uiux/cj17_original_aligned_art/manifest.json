@@ -1,0 +1,736 @@
+{
+  "status": "ART_CANDIDATE_NATIVE_OPEN",
+  "intake_head": "052758425b5222c98432836201dd87ffa7d0177c",
+  "parent": "13f10df77b6c73ad7608aaf60cca1c815af0ee20",
+  "parent_ci": 51888413970,
+  "parent_ci_status": "success",
+  "master": {
+    "drive_id": "19WHVnp8UKR7R5ReuEi_p02_gkOIT_NhH",
+    "sha256": "28dc8b23c22cc8710a23ec267264427e50d98b66cfe5ddb34be341d66f34b155",
+    "bytes": 4434737,
+    "files": 47
+  },
+  "source": "new original generated raster sheet and exact Song48 source crop; no baked text",
+  "png_count": 35,
+  "art_count": 19,
+  "corrected_icon_count": 16,
+  "geometry": {
+    "button_alpha_identical": true,
+    "tab_alpha_identical": true,
+    "rarity_alpha_identical": true,
+    "max_core_center_deviation_px": 1,
+    "max_core_baseline_deviation_px": 1,
+    "master_icon_size": 192
+  },
+  "assets": [
+    {
+      "role": "button_normal",
+      "path": "godot/art/uiux/celestial_jade_cj17/button_normal.png",
+      "size": [
+        164,
+        44
+      ],
+      "slices": [
+        42,
+        18,
+        42,
+        18
+      ],
+      "sha256": "27f0a999fe0b19d1215758e2090040c67708a26501cc0c0cf1e9bb444a8ce438",
+      "git_sha": "5d28359fd69e42c5b8b9ebdfcbb81584470a148b",
+      "alpha_bbox": [
+        2,
+        3,
+        162,
+        42
+      ],
+      "source": "new original sheet, common silhouette"
+    },
+    {
+      "role": "button_hover",
+      "path": "godot/art/uiux/celestial_jade_cj17/button_hover.png",
+      "size": [
+        164,
+        44
+      ],
+      "slices": [
+        42,
+        18,
+        42,
+        18
+      ],
+      "sha256": "2254a606b257f011aba5800d7a5177f95f7242908e00ce4ce5a676ae6a24093b",
+      "git_sha": "031683f27ad2ca94f876e6de5604ecb59db8df89",
+      "alpha_bbox": [
+        2,
+        3,
+        162,
+        42
+      ],
+      "source": ""
+    },
+    {
+      "role": "button_pressed",
+      "path": "godot/art/uiux/celestial_jade_cj17/button_pressed.png",
+      "size": [
+        164,
+        44
+      ],
+      "slices": [
+        42,
+        18,
+        42,
+        18
+      ],
+      "sha256": "a7e23e4d7a6a7d8642356c32b0983f1e28c19c7892a26b2efa8addc0cc4ea26b",
+      "git_sha": "8cc79e57c872dbda4255a27cd965a3d2123abb0e",
+      "alpha_bbox": [
+        2,
+        3,
+        162,
+        42
+      ],
+      "source": ""
+    },
+    {
+      "role": "button_disabled",
+      "path": "godot/art/uiux/celestial_jade_cj17/button_disabled.png",
+      "size": [
+        164,
+        44
+      ],
+      "slices": [
+        42,
+        18,
+        42,
+        18
+      ],
+      "sha256": "c8b5718d79ec8da83fbd3773ded2206f6b6b6eb262e42c065e57d47822e8b35c",
+      "git_sha": "e93c9ab9e3268945735ab01594402259912c848b",
+      "alpha_bbox": [
+        2,
+        3,
+        162,
+        42
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_normal",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_normal.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "afacb368f6421f55511f584540801c03cb46ccb5f6fc73906db74d19a8c22960",
+      "git_sha": "b89dc710b3b0125d47748bcfa92342d96e3b0853",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_selected",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_selected.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "d228df4372021c5859b1cb9cb437d2a14c70e69cef9100bd8a15f717eb3c6238",
+      "git_sha": "570ecdafb559c4cfb33e3bc2c2f293b9cae6bafa",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_normal_hover",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_normal_hover.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "911d639c7f7d2ef0d41e12107713a866d1f4baba73ba2b668de967817b583f05",
+      "git_sha": "fc30ebdc0a98f21d2c5c7193e8d45debb07c65d8",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_normal_pressed",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_normal_pressed.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "50aa811051615750e5456cdf7796d8f78c26ee377e653b8f4c4c592db475b958",
+      "git_sha": "7bf5d4e7aa62e9fb9f08f6e9e42b3afe059b5dad",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_normal_disabled",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_normal_disabled.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "45e236a65c28fdbd3328525430a27f06a795c440c9ec156b9d7f17adfd08a7db",
+      "git_sha": "0ec56d0f03e9f606b136677fbb558ebdffc96242",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_selected_hover",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_selected_hover.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "0c855cae33277befc2bbabe4d74f7387dd5b711c64b0bbd8e65e98befc9c01b0",
+      "git_sha": "4185c23ff2897cda86d145875f2881297539fa52",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_selected_pressed",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_selected_pressed.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "8955781be0e79bf8ebecee542873bcbb748cffda2fe83d1cce32d101dedccd2d",
+      "git_sha": "a63212cddb429126d267b5bbc6da4765b0e4c112",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "tab_selected_disabled",
+      "path": "godot/art/uiux/celestial_jade_cj17/tab_selected_disabled.png",
+      "size": [
+        160,
+        39
+      ],
+      "slices": [
+        42,
+        16,
+        42,
+        13
+      ],
+      "sha256": "07c84270994cc61330e968b26f6c1f46e2950f8082229adbb723774b86062d8e",
+      "git_sha": "87ab147698ad2fa34d63c065398f6c888990301a",
+      "alpha_bbox": [
+        2,
+        2,
+        158,
+        37
+      ],
+      "source": ""
+    },
+    {
+      "role": "quality_q2",
+      "path": "godot/art/uiux/celestial_jade_cj17/quality_q2.png",
+      "size": [
+        112,
+        112
+      ],
+      "slices": null,
+      "sha256": "0ffb735b2f87020794d8e0a533d4333fa6105c13ae9c437694fdbf4cafd411bb",
+      "git_sha": "813ad21d1013808fb2566c8c580dd115b350e00f",
+      "alpha_bbox": [
+        5,
+        6,
+        106,
+        105
+      ],
+      "source": ""
+    },
+    {
+      "role": "quality_q1",
+      "path": "godot/art/uiux/celestial_jade_cj17/quality_q1.png",
+      "size": [
+        112,
+        112
+      ],
+      "slices": null,
+      "sha256": "dd6242009039fb612590125cf5b2e322cf3f4224932729a68b8ec35442fddab0",
+      "git_sha": "fc36adf39cf154d4663f284cb194dc0669b42d33",
+      "alpha_bbox": [
+        5,
+        6,
+        106,
+        105
+      ],
+      "source": ""
+    },
+    {
+      "role": "quality_q3",
+      "path": "godot/art/uiux/celestial_jade_cj17/quality_q3.png",
+      "size": [
+        112,
+        112
+      ],
+      "slices": null,
+      "sha256": "6324b36bcca36254322b33f1f17d0ecaa22ac2d0ebc5d3279e4de2cc23acd88e",
+      "git_sha": "2814031ede6287dffb6228bdca51088202bc9344",
+      "alpha_bbox": [
+        5,
+        6,
+        106,
+        105
+      ],
+      "source": ""
+    },
+    {
+      "role": "quality_q4",
+      "path": "godot/art/uiux/celestial_jade_cj17/quality_q4.png",
+      "size": [
+        112,
+        112
+      ],
+      "slices": null,
+      "sha256": "4c1d2f8ee5b6834fb3fa6a9a12eaecd0ed1fba18df4dbfaa4cc62df9c71fff8d",
+      "git_sha": "6ceac5e959ca45e2f8ed3b1c674f6b0477545ee3",
+      "alpha_bbox": [
+        5,
+        6,
+        106,
+        105
+      ],
+      "source": ""
+    },
+    {
+      "role": "item_slot",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_slot.png",
+      "size": [
+        64,
+        64
+      ],
+      "slices": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "sha256": "781dae930845c21b0651a8fb9d6d0fe43519fb849465947b1b6d161f1f7acb5c",
+      "git_sha": "b3bfe1e82c55d35337b2957581533172baf1e45e",
+      "alpha_bbox": [
+        3,
+        3,
+        61,
+        60
+      ],
+      "source": ""
+    },
+    {
+      "role": "hud_metric",
+      "path": "godot/art/uiux/celestial_jade_cj17/hud_metric.png",
+      "size": [
+        240,
+        68
+      ],
+      "slices": [
+        56,
+        29,
+        56,
+        27
+      ],
+      "sha256": "7a13dcc30b13839a39082b2b0325e7c372d32d99e7535937ac4e61df46f2d7fc",
+      "git_sha": "cd253372cc95f0fef6b2dfad56d5d540efa9a51b",
+      "alpha_bbox": [
+        2,
+        2,
+        238,
+        66
+      ],
+      "source": ""
+    },
+    {
+      "role": "portrait_frame",
+      "path": "godot/art/uiux/celestial_jade_cj17/portrait_frame.png",
+      "size": [
+        144,
+        144
+      ],
+      "slices": null,
+      "sha256": "242a34e113d7055759b5636c940ff14d6ef82cfe2a4c490705d438b39bcfd712",
+      "git_sha": "1e214c4791ae456a5f5e65df91f08f00cc4e36c7",
+      "alpha_bbox": [
+        8,
+        3,
+        136,
+        140
+      ],
+      "source": ""
+    },
+    {
+      "role": "item_sx02_heal_r01_q1",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q1.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "b84261f9b6b458b6446418e285a19138d57ded64070b714cf3a8476c7f215e68",
+      "git_sha": "e11e8dd96a658aa2496cbfc444e429272468fbf6",
+      "alpha_bbox": [
+        23,
+        61,
+        170,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_heal_r01_q2",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q2.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "d58eff47ca69c6fa4f1bdca34417e3012b83a7939ffa488f1308e9492d017d7c",
+      "git_sha": "29c1e2f06f848e130db6c20d79578ca8317d9d8c",
+      "alpha_bbox": [
+        23,
+        54,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_heal_r01_q3",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q3.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "c4f3faa42167845deea2efbe58dddbb824cd94cec169a3a9dae1073591944083",
+      "git_sha": "39f5e6a82b6f363717b42c8221bba2e932040c1c",
+      "alpha_bbox": [
+        23,
+        54,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_heal_r01_q4",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_heal_r01_q4.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "719315431791e4a7ce4e4d306e088f6ed8afbad8249c8551c7a41b7a70c3030b",
+      "git_sha": "d42117f5f6464be5349c5bb49e74e747b59bd44d",
+      "alpha_bbox": [
+        23,
+        26,
+        170,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_tuvi_r01_q1",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q1.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "9bf432f6ac52573f7e42d0dc23822397ea4562cd38a935d7029c184563847b95",
+      "git_sha": "d17b249d024a6fd3834116d6e72974daf6260fbf",
+      "alpha_bbox": [
+        23,
+        60,
+        170,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_tuvi_r01_q2",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q2.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "abf76bb64db349262c880bb86ae1882b5f08daafc629d7c34455dee5cb7c9b2a",
+      "git_sha": "5b7af5bcd195d39fd5050da2e74128233a925a71",
+      "alpha_bbox": [
+        23,
+        53,
+        170,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_tuvi_r01_q3",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q3.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "4d196779dc2c2b6a48c2a7f55510efa34867d4354c6f29df03c018b8913b4b55",
+      "git_sha": "d0e7b90f1dbd8e75f7f7f81e60c6a9520a4555db",
+      "alpha_bbox": [
+        23,
+        53,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_tuvi_r01_q4",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_tuvi_r01_q4.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "a89902b5d090c9d1933d713f9b0dfedf36bf323e458baf433c79601743bc0ac4",
+      "git_sha": "fbb641f7e1809fa8385aa3f554c95011d04d7056",
+      "alpha_bbox": [
+        23,
+        26,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_body_r01_q1",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_body_r01_q1.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "53531e17a838affc536735902e518fb33aaa2a61e5c1c3877e88d4d9cb831b60",
+      "git_sha": "9ca71ab325b72e02a7396725305e9b02fc09542b",
+      "alpha_bbox": [
+        23,
+        60,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_body_r01_q2",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_body_r01_q2.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "c66084bea89c022dfbe98d8c6f68fbecfbdbe000a7f974424928beef4aad3016",
+      "git_sha": "11b5f76f4aeecf7fee2899d7ebafba6184785dc2",
+      "alpha_bbox": [
+        23,
+        54,
+        168,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_body_r01_q3",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_body_r01_q3.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "7375a2793b4b9e2735af028afed4a998ae7ec451a2dca10ea89d9ba9f07c652a",
+      "git_sha": "628f8e3f6dcc5029f8870660b59dc522da4f59b1",
+      "alpha_bbox": [
+        23,
+        54,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_body_r01_q4",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_body_r01_q4.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "55bdd64932c648e13a99413a29aec5f01e211c8a4dece85474861f8d29b7e6c3",
+      "git_sha": "0c73c4cf03852ea3fd18a79ad3fc4c1cfaea9d05",
+      "alpha_bbox": [
+        21,
+        24,
+        170,
+        158
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_break_r01_q1",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_break_r01_q1.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "ee41d3295aea01f16b5bac960839cf168485f916515d1c8202831ac259043a47",
+      "git_sha": "e2730ccc2ac37f67d2fc9af4843e6be678fa7a23",
+      "alpha_bbox": [
+        23,
+        59,
+        168,
+        158
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_break_r01_q2",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_break_r01_q2.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "d2b33fa75d7abb323ebae103b823691405d7e901f67a8486e1c0c78286963072",
+      "git_sha": "e35c138a44de302497e934fed62c273fd36de893",
+      "alpha_bbox": [
+        23,
+        53,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_break_r01_q3",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_break_r01_q3.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "e286994ece55aebbb5180e4c8f11ff39cb630a530e62badf844380924e158cf8",
+      "git_sha": "72c517d504ff1609abb3de1b5e50171d3fbebb7d",
+      "alpha_bbox": [
+        23,
+        53,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    },
+    {
+      "role": "item_sx02_break_r01_q4",
+      "path": "godot/art/uiux/celestial_jade_cj17/item_sx02_break_r01_q4.png",
+      "size": [
+        192,
+        192
+      ],
+      "slices": null,
+      "sha256": "9ba7330669575d084c115c31b2e8da3e117d72203f9ee5fc3947620274453381",
+      "git_sha": "0b8ddd1aed7c021724e3c364a4941a37a28e3cf8",
+      "alpha_bbox": [
+        22,
+        24,
+        169,
+        159
+      ],
+      "source": "Song48 R01 source sheet measured component; exact existing ID"
+    }
+  ],
+  "retained": [
+    "CJ16 large window and header",
+    "Charm Bold",
+    "Imperial profile",
+    "existing focus native style",
+    "existing VFX"
+  ],
+  "native": "NOT_RUN",
+  "rollout": false
+}
