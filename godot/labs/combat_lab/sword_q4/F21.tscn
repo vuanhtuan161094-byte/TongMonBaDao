@@ -1,0 +1,21 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="sword.gd" id="1"]
+[ext_resource type="Texture2D" path="art/seal.webp" id="seal"]
+[ext_resource type="Texture2D" path="art/luna.webp" id="luna"]
+[ext_resource type="Texture2D" path="art/sol.webp" id="sol"]
+[ext_resource type="Texture2D" path="art/pulse.webp" id="pulse"]
+[ext_resource type="Texture2D" path="art/fold.webp" id="fold"]
+[ext_resource type="Texture2D" path="art/burst.webp" id="burst"]
+
+[node name="F21" type="Node2D"]
+script = ExtResource("1")
+family = "F21"
+textures = {
+"seal": ExtResource("seal"),
+"luna": ExtResource("luna"),
+"sol": ExtResource("sol"),
+"pulse": ExtResource("pulse"),
+"fold": ExtResource("fold"),
+"burst": ExtResource("burst")
+}

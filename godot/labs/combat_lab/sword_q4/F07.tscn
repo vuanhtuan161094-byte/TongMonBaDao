@@ -1,0 +1,17 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="sword.gd" id="1"]
+[ext_resource type="Texture2D" path="art/quill.webp" id="quill"]
+[ext_resource type="Texture2D" path="art/mantle.webp" id="mantle"]
+[ext_resource type="Texture2D" path="art/cinder.webp" id="cinder"]
+[ext_resource type="Texture2D" path="art/burst.webp" id="burst"]
+
+[node name="F07" type="Node2D"]
+script = ExtResource("1")
+family = "F07"
+textures = {
+"quill": ExtResource("quill"),
+"mantle": ExtResource("mantle"),
+"cinder": ExtResource("cinder"),
+"burst": ExtResource("burst")
+}

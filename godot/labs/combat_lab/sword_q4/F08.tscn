@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="sword.gd" id="1"]
+[ext_resource type="Texture2D" path="art/seed.webp" id="seed"]
+[ext_resource type="Texture2D" path="art/spray.webp" id="spray"]
+[ext_resource type="Texture2D" path="art/river.webp" id="river"]
+
+[node name="F08" type="Node2D"]
+script = ExtResource("1")
+family = "F08"
+textures = {
+"seed": ExtResource("seed"),
+"spray": ExtResource("spray"),
+"river": ExtResource("river")
+}

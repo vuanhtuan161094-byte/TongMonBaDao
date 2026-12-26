@@ -1,0 +1,17 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="sword.gd" id="1"]
+[ext_resource type="Texture2D" path="art/seed.webp" id="seed"]
+[ext_resource type="Texture2D" path="art/rift.webp" id="rift"]
+[ext_resource type="Texture2D" path="art/fold.webp" id="fold"]
+[ext_resource type="Texture2D" path="art/burst.webp" id="burst"]
+
+[node name="F20" type="Node2D"]
+script = ExtResource("1")
+family = "F20"
+textures = {
+"seed": ExtResource("seed"),
+"rift": ExtResource("rift"),
+"fold": ExtResource("fold"),
+"burst": ExtResource("burst")
+}
