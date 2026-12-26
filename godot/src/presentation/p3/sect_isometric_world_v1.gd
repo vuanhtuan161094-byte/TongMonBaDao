@@ -468,6 +468,12 @@ const PVE_SCHOOL_CONTACT := {
 }
 var pve_clock := 0.0
 var r18_player = preload("res://src/presentation/p3/r18_motion.gd").new()
+var dasheng_visual = preload("res://src/presentation/p3/dasheng_boss_visual_v1.gd").new()
+var dasheng_visual_enabled := false
+func enable_private_dasheng_visual(directory: String) -> bool:
+    dasheng_visual_enabled = dasheng_visual.prepare(directory)
+    return dasheng_visual_enabled
+
 var r18_ids: Dictionary = {}
 func enable_r18_visuals(directory: String, ids: Array) -> void:
     r18_player = preload("res://src/presentation/p3/r18_motion.gd").new()
@@ -2614,6 +2620,11 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
                 else:
                     current_cue["until"] = pve_clock+0.3
                     pve_actor_actions[source_id] = current_cue
+        elif kind == "telegraph" and dasheng_visual_enabled and snapshot.actors.has(source_id) and str((pve_view_rows.get(source_id,{}) as Dictionary).get("boss_visual_key",""))=="dasheng":
+            var cast_age := maxf(0.0,snapshot.now-float(event.get("time",snapshot.now)))
+            var windup := maxf(0.05,float(event.get("release_at",snapshot.now))-float(event.get("time",snapshot.now)))
+            if cast_age < windup:
+                pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_age,"until":pve_clock+windup-cast_age,"windup":windup}
         elif kind == "basic_windup" and snapshot.actors.has(source_id):
             var windup := float(event.get("windup_seconds",0.25))
             var duration := float(event.get("animation_seconds",0.5))
@@ -4029,7 +4040,9 @@ func _draw_pve_actor(data: Dictionary) -> void:
             draw_circle(Vector2.ZERO,shadow_radius*(1.0-float(layer)*0.17),Color(0.035,0.045,0.025,0.08))
         draw_set_transform(Vector2.ZERO)
     var drawn := false
-    if side == "disciple" and row.has("aschar_school"):
+    if dasheng_visual_enabled and side=="monster" and tier=="boss" and str(row.get("boss_visual_key",""))=="dasheng":
+        drawn = dasheng_visual.paint(self,action,foot,age,visual,camera.zoom.x if camera != null else 1.0,300.0)
+    if not drawn and side == "disciple" and row.has("aschar_school"):
         var school := str(row.get("aschar_school",""))
         var sex := str(row.get("aschar_sex","male"))
         var screen_facing := project(facing)

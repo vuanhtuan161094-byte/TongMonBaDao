@@ -119,6 +119,21 @@ class ReviewPlayer extends RefCounted:
         order.append(id)
         return true
 
+    func observe_native_boss(id:String,action:String,foot:Vector2,adapter:RefCounted)->void:
+        feet[id]=foot
+        verbs[id]=action
+        actor_draws[id]=int(actor_draws.get(id,0))+1
+        rects[id]=adapter.last_box
+        order.append(id)
+        states[id]={"offset":adapter.last_offset}
+        var key: String="boss_"+str(adapter.last_key)
+        if action in ["hit","die"]: key="boss_"+action
+        seen[key]=int(seen.get(key,0))+1
+        peak_cache_count=adapter.peak_cache_count
+        peak_cache_rgba_bytes=adapter.peak_cache_rgba_bytes
+        cache_hits=adapter.cache_hits
+        cache_misses=adapter.cache_misses
+
     # Presentation-only callouts. Exact foot points; never move the actors.
     var feet:Dictionary={}
     var verbs:Dictionary={}
@@ -285,6 +300,9 @@ func start():
         return
     world=Factory.make_live_world()
     world.configure_pve_landscape()
+    if not world.enable_private_dasheng_visual(source):
+        fail("private boss adapter input unavailable")
+        return
     root.add_child(world)
     await process_frame
     world.set_process(false)
@@ -307,7 +325,7 @@ func start():
         party.append({"id":id,"party_id":"review","position":pos,"stats":{"max_hp":1000.,"attack":27.,"defense":8.},"basic_range":2.05,"basic_interval":1.05+.1*(j%3),"skill_loadout":["ngu_kiem_thuat"] if j>=4 else (["thanh_phong_tram"] if j==2 else [])})
     var boss_pos:=origin+world.inverse(Vector2(120,45))
     var enemies:=[{"id":"BOSS","position":boss_pos,"tier":"boss","species_id":"thanh_lang","spawn_slot_id":"BOSS","slot_generation":1,"aggro_range":14.,"stats":{"max_hp":5000.,"attack":15.,"defense":5.}}]
-    rows["BOSS"]={"display_name":"Dai Thanh R5"}
+    rows["BOSS"]={"display_name":"Dai Thanh","boss_visual_key":"dasheng"}
     ids.append("BOSS")
     var r:=sim.setup_open_world("DASHENG_R5_REVIEW",party,enemies,{"navigation":nav,"bounds":Rect2(0,0,nav.width,nav.height)})
     if not r.ok:
@@ -329,13 +347,13 @@ func start():
     title.position=Vector2(24,15)
     title.add_theme_font_size_override("font_size",20)
     title.add_theme_constant_override("outline_size",6)
-    title.text="DAI THANH R5.4 | %d / %d px | 6 vs 1"%[int(boss_h),int(disciple_h)]
+    title.text="DAI THANH | SIMPLE BOSS | %d / %d px | 6 vs 1"%[int(boss_h),int(disciple_h)]
     var label:=Label.new()
     layer.add_child(label)
     label.position=Vector2(24,44)
     label.add_theme_font_size_override("font_size",15)
     label.add_theme_constant_override("outline_size",5)
-    label.text="Combat readability | 30 source cels/s | private review"
+    label.text="Native PvE adapter | private review"
     var dir:=out.path_join("frames")
     DirAccess.make_dir_recursive_absolute(dir)
     var elapsed:=0.0
@@ -379,7 +397,13 @@ func start():
     var bins:={}
     for e in sim.events: bins[e.type]=int(bins.get(e.type,0))+1
     var report:={"status":"R4_GODOT_READABILITY_CAPTURED_PENDING_VISUAL","boss_target_px":boss_h,"disciple_target_px":disciple_h,"boss_reference_crown_px_estimate":player.boss_reference_height,"disciple_reference_rects":str(player.disciple_ref),"frames":480,"output_fps":60,"sprite_fps":30,"source_fps":30,"coverage":player.seen,"fallback":player.fallback,"missing":player.missing,"combat_events":bins,"native_motion":false,"boss_gameplay_implementation":false,"fixed_camera":true,"map_source_sha":r.get("navigation_source_sha",""),"overlap_method":"conservative bounding rectangle proxy; disciple reference idle rect, not pixel-perfect occlusion","samples":samples}
-    report["status"]="R54_GODOT_CAPTURED_PENDING_VISUAL"
+    report["status"]="DASHENG_PRIVATE_BOSS_CAPTURED_PENDING_VISUAL"
+    report["native_pve_visual_adapter"]=true
+    report["boss_clip_count"]=world.dasheng_visual.clips.size()
+    report["boss_sprite_count"]=0
+    for clip in world.dasheng_visual.clips.values(): report["boss_sprite_count"]+=clip.frames.size()
+    report["boss_cast_binding"]="actual area_slam telegraph; hair spell pose only, no clone gameplay"
+    report["source_release_clearance"]=false
     report["label_pass_frames"]=player.label_pass_frames
     report["label_overlap_frames"]=player.label_overlap_frames
     report["label_clip_frames"]=player.label_clip_frames
@@ -396,7 +420,7 @@ func start():
     var f:=FileAccess.open(out.path_join("receipt.json"),FileAccess.WRITE)
     f.store_string(JSON.stringify(report));f.close()
     print("DASHENG_R5 ",JSON.stringify(report))
-    if player.missing>0 or not player.seen.has("boss_attack") or not bins.has("hit") or player.actor_draws.size()!=7 or player.peak_cache_count>12:
+    if player.missing>0 or not (player.seen.has("boss_attack") or player.seen.has("boss_attack_q3")) or not bins.has("hit") or player.actor_draws.size()!=7 or player.peak_cache_count>12:
         fail("missing visual or combat coverage")
         return
     for sample in samples:
