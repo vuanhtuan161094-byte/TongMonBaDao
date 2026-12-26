@@ -413,7 +413,6 @@ const ink = (() => {
           starSword(
             q,
             0.88 +
-              0.065 * cos((tau * blade.i) / s.total) +
               ease((time - s.ready) * 4) * (0.46 + 0.08 * cos(blade.i)),
             (94+32*(1-ease((time-s.ready)*5))) * zoom,
             0.93,
@@ -707,6 +706,7 @@ const ink = (() => {
       return
     }
     if (kind === 'blade' && id === 'F15') {
+      pierce(p,u,s)
       glint(p, -1.26, k, 17 * s, fade * 0.45)
       return
     }

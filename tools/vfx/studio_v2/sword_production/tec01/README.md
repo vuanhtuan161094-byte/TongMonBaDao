@@ -115,3 +115,9 @@ Dùng lại bốn lệnh xuất của R3. Giữ TEC01 f4a37a57a8fa30b35c1b74fdf7
 - Xem lại 5 mẫu riêng, dùng 6252 và 6531 để đối chiếu độ liên tục của mưa. Không sao chép pixel hoặc âm thanh. Chưa xác minh được gói F10 private. Đối chiếu takes R3 và R4 trùng nhau cho Tiên, Thần, solo, hiếm và pack.
 - Giới hạn còn lại của R3 về đổi tâm và P16 vẫn áp dụng. Cue group cung cấp số lượng, thiếu tọa độ từng kiếm đã tiêu nên đảo lưu minh họa phân bố đều. Chưa xác minh P30, mất quyền hay vật cản. Tia ở đợt dày có thể chồng lên tên nhân vật.
 - Hoàn tác bằng git revert riêng commit R4. Không đưa binary tham khảo vào repo.
+
+## F15 R5 · nghiên cứu chuyển động và va chạm offline
+
+Giữ nguyên atlas đối chứng R4, SHA256 b96d911132d067de83137e236a2f6fe346189bb1b92bfd74296d1660d84bdad2. Chưa xác định được bản kiếm Blender owner chỉ định. Không chế tác lại kiếm. Đặt `export F15_ROLL_ATLAS=/path/to/steel.png` trước các lệnh R3 để dùng cache, không gọi wings(). Atlas 2048×384, pivot và bố cục như R4. Không dùng file .blend trực tiếp làm atlas.
+
+Mưa đi theo trục cố định 0.88 radian. Phóng đơn đi thẳng đến mục tiêu. Chỉ đảo lưu nhóm giữ chuyển động nâng lên. Vệt khí ngược bám cue blade, mặt áp lực, sương và mảnh văng bám cue area. Đây là lớp hình ảnh thử, chưa phục hồi master riêng C15 hoặc FX08. Giữ giới hạn về P16, P30 và vị trí thu hồi R4. Chờ owner, native HOLD. Revert riêng commit R5 để quay về R4.

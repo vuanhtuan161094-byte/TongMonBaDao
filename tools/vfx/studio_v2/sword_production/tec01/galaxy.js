@@ -110,17 +110,16 @@ function descend(stock) {
         b = wave ? j * 2.39996 : (tau * i) / count
       const r = wave ? 3.92 * Math.sqrt((i + 0.5) / count) : mastery >= 50 ? 3.2 : 2
       const end = project(add(stock.origin, { x: cos(b), y: sin(b) }, r))
-      const a = 0.88 + 0.065 * cos(b) + 0.1 * sin(wave * 2)
+      const a = 0.88
       const depth = 0.94 + (end[1] - center[1]) * 0.0015
       const duration = wave ? 0.38 + 0.16 * noise(j + 6) : 0.26 + 0.04 * noise(j + 6)
       const v = (1 + dt / duration) ** (0.78 + 0.61 * noise(j + 17))
       if (dt < -duration) continue
       if (v <= 0) continue
-      const l = s * depth * (115 + 49 * noise(j + 5)),
-        bend = s * (noise(j + 2) - 0.5) * 225
+      const l = s * depth * (115 + 49 * noise(j + 5))
       const path = (t) => {
         const h = (1 - t ** 1.38) * s * (570 + 245 * noise(j))
-        return polar(polar(end, a, -h), a + 1.57, bend * (1 - t) ** 2)
+        return polar(end, a, -h)
       }
       const alpha = sat(v * 6) * (0.72 + 0.27 * noise(j + 41)),
         p = path(Math.min(1, v))
@@ -134,6 +133,7 @@ function descend(stock) {
 }
 function frost(p, u, r) {
   const size = r * camZoom * 35.355
+  pressure(p, u, size)
   // Ground cue only. Short sheets break away from the incoming direction.
   for (let i = 0; i < 13; i++) {
     const b = i * 2.4,
@@ -158,7 +158,7 @@ function frost(p, u, r) {
     const q = polar(p, a, span * (0.43 + 0.68 * ease(u)), 0.52)
     const w = size * (0.55 + 0.65 * noise(i + 7)) * (0.44 + 0.75 * ease(u * 2))
     const density = (1 - u) ** 1.2
-    deposit(sky.cloud, q, sin(i) * 0.24 + 0.16 * u, w, w * 0.47, density * 0.41)
+    deposit(sky.cloud, q, sin(i) * 0.24 + 0.16 * u, w, w * 0.47, density * 0.24)
     deposit(
       sky.cloud,
       move(q, 0, -u * 35 * zoom),
@@ -186,11 +186,11 @@ function returnRain(f, o, z, u) {
   for (let i = 0; i < count; i++) {
     const b = (tau * i) / count
     const start = lift ? project(add(f.a, { x: cos(b), y: sin(b) }, mastery >= 50 ? 3.2 : 2)) : project(f.a)
-    const height = zoom * (lift ? 135 + noise(i) * 182 : 26)
+    const height = lift ? zoom * (135 + noise(i) * 182) : 0
     // The cue supplies the actual destination and lifetime. No new impacts.
     const path = (t) => {
       const h = sin(t * Math.PI)
-      return move(mix(start, z, t * t * (3 - 2 * t)), lift ? zoom * 65 * cos(b) * h : 0, -height * h)
+      return move(mix(start, z, t * t * (3 - 2 * t)), 0, -height * h)
     }
     const tip = path(u),
       a = bearing(path(Math.max(0, u - 0.01)), path(Math.min(1, u + 0.01)))
@@ -198,5 +198,39 @@ function returnRain(f, o, z, u) {
       l = (lift ? 99 : 78) * zoom
     wake(path, u, 0.43, l, alpha * (lift ? 0.65 : 1), i + 23)
     starSword(tip, a, l, alpha, time * 10 + i)
+  }
+}
+// Only the real area cue owns the pressure front and the displaced earth.
+function pressure(p, u, size) {
+  const front = ease(u * 1.75),
+    tail = (1 - u) ** 2
+  for (let i = 0; i < 28; i++) {
+    const b = i * 2.39996,
+      d = noise(i + 76),
+      r = size * (0.25 + front * (0.53 + 0.39 * d))
+    const q = polar(p, b, r, 0.52)
+    const a = atan2(0.52 * cos(b), -sin(b))
+    deposit(sky.cloud, q, a, size * (0.29 + d * 0.51), size * (0.09 + 0.16 * d), tail * 0.55)
+    deposit(sky.current, q, a, size * (0.56 + 0.54 * d), size * 0.25, tail * (0.12 + 0.51 * d), true)
+    const v = sat(u * (1.09 + d * 0.86))
+    const base = polar(p, b, size * (0.16 + v * (0.69 + d * 0.45)), 0.52)
+    const h = (42 + 115 * noise(i + 147)) * zoom * 4 * v * (1 - v)
+    const w = zoom * (7 + 18 * noise(i + 40))
+    deposit(sky.chip, move(base, 0, -h), b + v * (4 + d * 7), w, w * (0.5 + d * 0.43), sat(5 * (1 - v)))
+    deposit(sky.stream, move(base, 0, -h), b + v * 4, w * 1.6, w * 0.6, tail * 0.87, true)
+  }
+}
+// A pressure jet travels back up the entry axis at the actual planted point.
+function pierce(p, u, s) {
+  const seed = Math.floor(p[0] + 7 * p[1])
+  const f = (1 - u) ** 3 * (0.24 + 0.26 * noise(seed))
+  light(p, 'ice', 76 * s, f, 0.46)
+  for (let i = 0; i < 7; i++) {
+    const d = noise(seed + i + 55),
+      a = 0.88 + Math.PI + (d - 0.5) * 1.46
+    const l = (53 + 104 * noise(seed + i + 8)) * s
+    const q = polar(p, a, l * ease(u) * 0.68)
+    deposit(sky.current, q, a, l * (0.47 + 0.53 * ease(u)), l * 0.37, f * 0.8, true, 0.14)
+    deposit(sky.stream, q, a, l * 0.76, l * 0.19, f, true, 0.18)
   }
 }

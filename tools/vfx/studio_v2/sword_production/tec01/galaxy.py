@@ -131,7 +131,19 @@ def field(mist):
 
 def maps():
     from river import wings, current
-    return dict(steel=wings(), current=current(), cloud=field(True), stream=field(False))
+    import os
+    atlas = os.getenv("F15_ROLL_ATLAS")
+    steel = Image.open(atlas).convert("RGBA") if atlas else wings()
+    if steel.size != (2048, 384):
+        raise ValueError("Expected 4x2 fixed-tip atlas")
+    from PIL import ImageDraw
+    chip = Image.new("RGBA", (64, 64))
+    pen = ImageDraw.Draw(chip)
+    pen.polygon([(4,39),(22,10),(48,15),(60,29),(33,57),(14,51)], "#202835")
+    pen.polygon([(4,39),(22,10),(48,15),(31,34)], "#9ba9ae")
+    pen.polygon([(31,34),(48,15),(60,29),(33,57)], "#52545a")
+    pen.line([(4,39),(22,10),(48,15)], "#dafbff", 4)
+    return dict(steel=steel, chip=chip, current=current(), cloud=field(True), stream=field(False))
 
 
 def encoded():
