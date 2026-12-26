@@ -1,0 +1,243 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/uiux/ui_art_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+style_id = "imperial_reference"
+modules = {
+  "hud": {
+    "status": "existing host consumer; not migrated",
+    "owner": "ART05/Imperial HUD"
+  },
+  "audio": {
+    "status": "inherit host; no new sound binding",
+    "enabled": false
+  },
+  "motion": {
+    "respect_reduced_motion": true,
+    "status": "existing edge animation only"
+  },
+  "typography": {
+    "faces": {
+      "display": "res://art/uiux/fonts/NotoSerif-Bold.ttf",
+      "title": "res://art/uiux/fonts/NotoSerif-Bold.ttf",
+      "body": "res://art/uiux/fonts/NotoSans-Regular.ttf",
+      "strong": "res://art/uiux/fonts/NotoSans-Bold.ttf"
+    },
+    "window_px": 28,
+    "hall_px": 34
+  },
+  "materials": {
+    "colors": {
+      "jade": "153b34",
+      "ink": "263a32",
+      "ivory": "eee6d3",
+      "gold": "c9a96a",
+      "quiet_edge": "c7b991",
+      "selected": "f7f1e3",
+      "dark_edge": "587568",
+      "scroll_track": "d8cdb4",
+      "title_ink": "ead09a",
+      "button_ink": "263a32",
+      "tab_ink": "f7f1e3",
+      "disabled_ink": "77715f",
+      "disabled_tab_ink": "c7c5ad",
+      "focus": "ead09a"
+    }
+  },
+  "frames": {
+    "textures": {
+      "panel_jade": "res://art/uiux/imperial_ui02/ui/jade_panel.png",
+      "panel_ivory": "res://art/uiux/imperial_ui02/ui/parchment_panel.png",
+      "button_normal": "res://art/uiux/imperial_ui02/ui/gold_button.png",
+      "button_hover": "res://art/uiux/imperial_ui02/ui/gold_button.png",
+      "button_pressed": "res://art/uiux/imperial_ui02/ui/gold_button.png",
+      "button_disabled": "res://art/uiux/imperial_ui02/ui/gold_button.png",
+      "tooltip": "res://art/uiux/imperial_ui02/ui/tooltip.png"
+    },
+    "slices": {
+      "panel_jade": [
+        34,
+        60,
+        34,
+        35
+      ],
+      "panel_ivory": [
+        34,
+        60,
+        34,
+        35
+      ],
+      "button_normal": [
+        28,
+        14,
+        28,
+        14
+      ],
+      "button_hover": [
+        28,
+        14,
+        28,
+        14
+      ],
+      "button_pressed": [
+        28,
+        14,
+        28,
+        14
+      ],
+      "button_disabled": [
+        28,
+        14,
+        28,
+        14
+      ],
+      "tooltip": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "large_min": [
+      200,
+      120
+    ],
+    "layered": false
+  },
+  "ornaments": {
+    "textures": {
+      "title_ornament": "res://art/uiux/imperial_ui02/ui/gold_corner.png"
+    },
+    "header_enabled": false
+  },
+  "controls": {
+    "button_size": 16,
+    "tooltip_size": 14,
+    "icon_width": 24,
+    "flat_radius": 5,
+    "focus_radius": 6,
+    "focus_width": 2,
+    "content_margins": [
+      10,
+      8,
+      10,
+      8
+    ],
+    "tab_hover_tint": [
+      1.07,
+      1.07,
+      1.05,
+      1
+    ],
+    "tab_pressed_tint": [
+      0.86,
+      0.91,
+      0.9,
+      1
+    ],
+    "tab_disabled_tint": [
+      0.72,
+      0.76,
+      0.75,
+      0.82
+    ],
+    "primary_hover_tint": [
+      1.12,
+      1.12,
+      1.12,
+      1
+    ],
+    "primary_pressed_tint": [
+      0.82,
+      0.87,
+      0.84,
+      1
+    ],
+    "primary_disabled_tint": [
+      0.72,
+      0.74,
+      0.68,
+      0.82
+    ],
+    "flat_roles": {
+      "tab_normal": [
+        "0c2827",
+        "587568",
+        5
+      ],
+      "tab_selected": [
+        "234a3f",
+        "c9a96a",
+        5
+      ]
+    },
+    "selected_uses_light_ink": true
+  },
+  "iconography": {
+    "textures": {
+      "icon_alchemy": "res://art/uiux/imperial_ui02/facilities/alchemy.png",
+      "icon_recipe": "res://art/uiux/imperial_ui02/resources/manual.png",
+      "icon_worker": "res://art/uiux/imperial_ui02/facilities/disciple.png",
+      "icon_warehouse": "res://art/uiux/imperial_ui02/facilities/warehouse.png",
+      "portrait_frame": "res://art/uiux/imperial_ui02/ui/portrait_ring.png"
+    }
+  },
+  "item_presentation": {
+    "textures": {
+      "item_thanh_linh_thao": "res://art/uiux/imperial_ui02/resources/herb.png",
+      "item_linh_moc": "res://art/uiux/imperial_ui02/resources/spirit_wood.png",
+      "item_thanh_thiet": "res://art/uiux/imperial_ui02/resources/ore.png",
+      "item_huyen_thiet": "res://art/uiux/imperial_ui02/resources/dark_ore.png",
+      "item_hoi_xuan_dan": "res://art/uiux/imperial_ui02/resources/jade_pills.png",
+      "item_tu_khi_dan": "res://art/uiux/imperial_ui02/resources/blue_orb.png"
+    },
+    "quality_ink": [
+      "415f56",
+      "28635d",
+      "635184",
+      "785b25"
+    ]
+  },
+  "ui_vfx": {
+    "enabled": false,
+    "edge_shader": "",
+    "clearance": [
+      8,
+      8
+    ]
+  },
+  "layout": {
+    "family": "neo_compact_existing",
+    "header_origin": [
+      24,
+      0
+    ],
+    "header_min_panel_height": 82,
+    "header_min_width": 260,
+    "header_max_width": 900,
+    "header_reserved_width": 280,
+    "header_text_padding": 160,
+    "header_max_text_height": 66,
+    "header_text_center_y": 48,
+    "caption_origin": [
+      30,
+      57
+    ],
+    "caption_gap": 14,
+    "caption_right_limit": 1048,
+    "caption_reserve": 230,
+    "caption_y": 42,
+    "fallback_title_x": 54,
+    "fallback_title_width": 960,
+    "fallback_ornament_position": [
+      24,
+      21
+    ],
+    "fallback_ornament_size": [
+      22,
+      22
+    ]
+  }
+}

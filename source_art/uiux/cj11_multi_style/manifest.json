@@ -1,0 +1,45 @@
+{
+  "status": "profile_source_candidate",
+  "parent_master": "1aeL3UlyTr3ktFq3YPYJrfv4LHufWAyG2",
+  "parent_sha256": "7f9c5f134d8786824721075e975f8c4352bd8d10b717a6850c962a442ee0e854",
+  "profiles": [
+    "celestial_jade",
+    "imperial_reference"
+  ],
+  "modules": [
+    "hud",
+    "audio",
+    "motion",
+    "typography",
+    "materials",
+    "frames",
+    "ornaments",
+    "controls",
+    "iconography",
+    "item_presentation",
+    "ui_vfx",
+    "layout"
+  ],
+  "contract_checks": "static shape and distinct asset/geometry checks PASS",
+  "files": {
+    "README.md": "283fb3938572746266bf1ce68d197c1000f0c6fd90de657cde787afb4e15455d",
+    "godot/src/presentation/uiux/ui_art_profile.gd": "da0ca1518c2546c08060603c4d366865802cbb6fe3cc8e44d723f2911a38c4fe",
+    "godot/src/presentation/uiux/profiles/celestial_jade.tres": "628dfab25927e7c41076d39ecc402563bd6a632245bf27fe92fddeb794793de1",
+    "godot/src/presentation/uiux/profiles/imperial_reference.tres": "fda8649e7af2c8355c4889b30ceeb4525fad90a225528c8a38536819ca8ed2bd",
+    "build_profiles.py": "2b72f1887df653dfcc0d060b873fcda4ea9fcc652a0672b3a8798912e0d39bd6"
+  },
+  "native_visual": "OPEN",
+  "existing_assets_referenced_not_duplicated": true,
+  "master": {
+    "drive_id": "13ysJTNx9mVik7Rp1P6O28bKFLIFod-fK",
+    "sha256": "4398fbd285318c057486e5427582ab5e5b5dacdcfe6efbdd89acad85dceb83c5",
+    "bytes": 9721
+  },
+  "intake_head": "370bd5cd3c893382b98d696bbfb8147259b7814d",
+  "consumers": [
+    "celestial_jade_living_v2.gd",
+    "sect_ui_theme_v1.gd",
+    "art05_onegame_cinematic_ui.gd"
+  ],
+  "profile_debug": "imperial_profile"
+}

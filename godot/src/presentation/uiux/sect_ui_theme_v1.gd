@@ -24,7 +24,22 @@ const ILLUSTRATION_SCRIPT = preload("res://src/presentation/uiux/sect_facility_a
 # and the Web export. Local checkout without the staged assets remains usable.
 const DISPLAY_WINDOW_SIZE := 32
 const DISPLAY_HALL_SIZE := 44
+const UI_ART_PROFILE = preload("res://src/presentation/uiux/ui_art_profile.gd")
 static var _fonts: Dictionary = {}
+
+# Same native loader/cache for every style. Missing optional staged font
+# falls back to the existing role; never downloads at runtime.
+static func profile_font(profile: UI_ART_PROFILE, role: String) -> Font:
+	var path := profile.font_path(role)
+	var key := "profile:"+path
+	if _fonts.has(key):
+		return _fonts[key] as Font
+	if not path.is_empty() and ResourceLoader.exists(path,"FontFile"):
+		var face := ResourceLoader.load(path,"FontFile") as Font
+		if face != null:
+			_fonts[key] = face
+			return face
+	return font_face("title" if role == "display" else role)
 static func font_face(role: String = "body") -> Font:
 	if _fonts.has(role):
 		return _fonts[role]

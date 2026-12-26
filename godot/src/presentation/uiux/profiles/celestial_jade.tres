@@ -1,0 +1,300 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/uiux/ui_art_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+style_id = "celestial_jade"
+modules = {
+  "hud": {
+    "status": "existing host consumer; not migrated",
+    "owner": "ART05/Imperial HUD"
+  },
+  "audio": {
+    "status": "inherit host; no new sound binding",
+    "enabled": false
+  },
+  "motion": {
+    "respect_reduced_motion": true,
+    "status": "existing edge animation only"
+  },
+  "typography": {
+    "faces": {
+      "display": "res://art/uiux/fonts/Charm-Bold.ttf",
+      "title": "res://art/uiux/fonts/NotoSerif-Bold.ttf",
+      "body": "res://art/uiux/fonts/NotoSans-Regular.ttf",
+      "strong": "res://art/uiux/fonts/NotoSans-Bold.ttf"
+    },
+    "window_px": 32,
+    "hall_px": 44
+  },
+  "materials": {
+    "colors": {
+      "jade": "48787c",
+      "ink": "173a36",
+      "ivory": "e5efea",
+      "gold": "d5bb82",
+      "quiet_edge": "a4c2bd",
+      "selected": "c9e0d8",
+      "dark_edge": "83ada7",
+      "scroll_track": "d6e5df",
+      "title_ink": "fff0d0",
+      "button_ink": "263b37",
+      "tab_ink": "f5f4e5",
+      "disabled_ink": "435c60",
+      "disabled_tab_ink": "d3e0dc",
+      "focus": "b4eee5"
+    }
+  },
+  "frames": {
+    "textures": {
+      "panel_jade": "res://art/uiux/celestial_jade_native/panel_jade.png",
+      "frame_body": "res://art/uiux/celestial_jade_native/cj08_jade_body.png",
+      "frame_trim": "res://art/uiux/celestial_jade_native/cj08_jade_trim.png",
+      "panel_ivory": "res://art/uiux/celestial_jade_native/panel_ivory.png",
+      "button_normal": "res://art/uiux/celestial_jade_native/button_normal.png",
+      "button_hover": "res://art/uiux/celestial_jade_native/button_hover.png",
+      "button_pressed": "res://art/uiux/celestial_jade_native/button_pressed.png",
+      "button_disabled": "res://art/uiux/celestial_jade_native/button_disabled.png",
+      "tab_normal": "res://art/uiux/celestial_jade_native/tab_normal.png",
+      "tab_selected": "res://art/uiux/celestial_jade_native/tab_selected.png",
+      "tooltip": "res://art/uiux/celestial_jade_native/tooltip.png"
+    },
+    "slices": {
+      "panel_jade": [
+        95,
+        78,
+        95,
+        91
+      ],
+      "frame_body": [
+        95,
+        78,
+        95,
+        91
+      ],
+      "frame_trim": [
+        95,
+        78,
+        95,
+        91
+      ],
+      "panel_ivory": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "button_normal": [
+        30,
+        18,
+        30,
+        18
+      ],
+      "button_hover": [
+        30,
+        18,
+        30,
+        18
+      ],
+      "button_pressed": [
+        30,
+        18,
+        30,
+        18
+      ],
+      "button_disabled": [
+        30,
+        18,
+        30,
+        18
+      ],
+      "tab_normal": [
+        30,
+        16,
+        30,
+        13
+      ],
+      "tab_selected": [
+        30,
+        16,
+        30,
+        13
+      ],
+      "tooltip": [
+        19,
+        15,
+        19,
+        15
+      ]
+    },
+    "large_min": [
+      191,
+      170
+    ],
+    "layered": true
+  },
+  "ornaments": {
+    "textures": {
+      "header_left": "res://art/uiux/celestial_jade_native/cj10_header_flower_cap.png",
+      "header_center": "res://art/uiux/celestial_jade_native/cj10_header_jade_center.png",
+      "header_right": "res://art/uiux/celestial_jade_native/cj10_header_cloud_cap.png",
+      "title_ornament": "res://art/uiux/celestial_jade_native/cj08_magnolia.png",
+      "ornament_magnolia": "res://art/uiux/celestial_jade_native/ornament_magnolia.png"
+    },
+    "header_enabled": true,
+    "cap_widths": [
+      80,
+      55
+    ],
+    "height": 76
+  },
+  "controls": {
+    "button_size": 16,
+    "tooltip_size": 14,
+    "icon_width": 24,
+    "flat_radius": 5,
+    "focus_radius": 8,
+    "focus_width": 2,
+    "content_margins": [
+      12,
+      7,
+      12,
+      7
+    ],
+    "tab_hover_tint": [
+      1.07,
+      1.07,
+      1.05,
+      1
+    ],
+    "tab_pressed_tint": [
+      0.86,
+      0.91,
+      0.9,
+      1
+    ],
+    "tab_disabled_tint": [
+      0.72,
+      0.76,
+      0.75,
+      0.82
+    ],
+    "primary_hover_tint": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "primary_pressed_tint": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "primary_disabled_tint": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "iconography": {
+    "textures": {
+      "icon_alchemy": "res://art/uiux/celestial_jade_r1/icon_alchemy.png",
+      "icon_recipe": "res://art/uiux/celestial_jade_r1/icon_recipe.png",
+      "icon_worker": "res://art/uiux/celestial_jade_r1/icon_worker.png",
+      "icon_warehouse": "res://art/uiux/celestial_jade_r1/icon_warehouse.png",
+      "portrait_frame": "res://art/uiux/celestial_jade_r2/portrait_frame.png"
+    }
+  },
+  "item_presentation": {
+    "textures": {
+      "item_thanh_linh_thao": "res://art/uiux/celestial_jade_native/item_thanh_linh_thao.png",
+      "item_linh_moc": "res://art/uiux/celestial_jade_native/item_linh_moc.png",
+      "item_thanh_thiet": "res://art/uiux/celestial_jade_native/item_thanh_thiet.png",
+      "item_linh_coc": "res://art/uiux/celestial_jade_native/item_linh_coc.png",
+      "item_tu_van_thao": "res://art/uiux/celestial_jade_native/item_tu_van_thao.png",
+      "item_forest_r01_wood2": "res://art/uiux/celestial_jade_native/item_forest_r01_wood2.png",
+      "item_forest_r02_wood": "res://art/uiux/celestial_jade_native/item_forest_r02_wood.png",
+      "item_forest_r02_wood2": "res://art/uiux/celestial_jade_native/item_forest_r02_wood2.png",
+      "item_ore_r01_c2": "res://art/uiux/celestial_jade_native/item_ore_r01_c2.png",
+      "item_ore_r02_c2": "res://art/uiux/celestial_jade_native/item_ore_r02_c2.png",
+      "item_huyen_thiet": "res://art/uiux/celestial_jade_native/item_huyen_thiet.png",
+      "item_hoi_xuan_dan": "res://art/uiux/celestial_jade_native/item_hoi_xuan_dan.png",
+      "item_tu_khi_dan": "res://art/uiux/celestial_jade_native/item_tu_khi_dan.png",
+      "item_sx02_heal_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q1.png",
+      "item_sx02_heal_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q2.png",
+      "item_sx02_heal_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q3.png",
+      "item_sx02_heal_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_heal_r01_q4.png",
+      "item_sx02_tuvi_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q1.png",
+      "item_sx02_tuvi_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q2.png",
+      "item_sx02_tuvi_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q3.png",
+      "item_sx02_tuvi_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_tuvi_r01_q4.png",
+      "item_sx02_body_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q1.png",
+      "item_sx02_body_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q2.png",
+      "item_sx02_body_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q3.png",
+      "item_sx02_body_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_body_r01_q4.png",
+      "item_sx02_break_r01_q1": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q1.png",
+      "item_sx02_break_r01_q2": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q2.png",
+      "item_sx02_break_r01_q3": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q3.png",
+      "item_sx02_break_r01_q4": "res://art/uiux/celestial_jade_native/item_sx02_break_r01_q4.png",
+      "quality_frame": "res://art/uiux/celestial_jade_native/cj08_quality_frame.png"
+    },
+    "quality_tints": [
+      "a6c8ba",
+      "a5ded3",
+      "d1c1ee",
+      "fff0bf"
+    ],
+    "quality_ink": [
+      "415f56",
+      "28635d",
+      "635184",
+      "785b25"
+    ],
+    "rim_alpha": 0.7
+  },
+  "ui_vfx": {
+    "edge_shader": "res://src/presentation/uiux/celestial_jade_living_v2.gdshader",
+    "enabled": true,
+    "clearance": [
+      96,
+      92
+    ],
+    "inset": 8,
+    "thickness": 3
+  },
+  "layout": {
+    "family": "neo_compact_existing",
+    "header_origin": [
+      24,
+      0
+    ],
+    "header_min_panel_height": 82,
+    "header_min_width": 260,
+    "header_max_width": 900,
+    "header_reserved_width": 280,
+    "header_text_padding": 160,
+    "header_max_text_height": 66,
+    "header_text_center_y": 48,
+    "caption_origin": [
+      30,
+      57
+    ],
+    "caption_gap": 14,
+    "caption_right_limit": 1048,
+    "caption_reserve": 230,
+    "caption_y": 42,
+    "fallback_title_x": 92,
+    "fallback_title_width": 930,
+    "fallback_ornament_position": [
+      21,
+      8
+    ],
+    "fallback_ornament_size": [
+      64,
+      50
+    ]
+  }
+}

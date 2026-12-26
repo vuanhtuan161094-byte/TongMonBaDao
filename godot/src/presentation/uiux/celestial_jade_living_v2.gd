@@ -1,12 +1,29 @@
 extends RefCounted
 ## CJ02 presentation-only reusable components. Host owns state and commands.
-const EDGE_SHADER = preload("res://src/presentation/uiux/celestial_jade_living_v2.gdshader")
-const JADE := Color("48787c")
-const INK := Color("173a36")
-const IVORY := Color("e5efea")
-const GOLD := Color("d5bb82")
+# Existing component implementation; the immutable data Resource owns style.
+const ArtProfile = preload("res://src/presentation/uiux/ui_art_profile.gd")
+const CELESTIAL_PROFILE = preload("res://src/presentation/uiux/profiles/celestial_jade.tres")
+const IMPERIAL_PROFILE = preload("res://src/presentation/uiux/profiles/imperial_reference.tres")
 const EDGE_NAME := "CJ02LivingEdge"
-static var _theme: Theme
+static var _themes: Dictionary = {}
+
+static func review_profile(direction: String) -> ArtProfile:
+    if direction == "imperial_profile":
+        return IMPERIAL_PROFILE
+    return CELESTIAL_PROFILE
+
+static func _profile(value: Resource) -> ArtProfile:
+    var chosen := value as ArtProfile
+    return chosen if chosen != null else CELESTIAL_PROFILE
+
+static func _rgba(values: Array) -> Color:
+    return Color(float(values[0]),float(values[1]),float(values[2]),float(values[3]))
+
+static func _vec(values: Array) -> Vector2:
+    return Vector2(float(values[0]),float(values[1]))
+
+static func _theme_key(p: ArtProfile, body: Font, strong: Font = null) -> String:
+    return "%s/%s/%s" % [str(p.get_instance_id()),str(body.get_instance_id()) if body != null else "0",str(strong.get_instance_id()) if strong != null else "0"]
 
 static func flat(fill: Color, stroke: Color = Color.TRANSPARENT, radius: int = 5) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
@@ -22,23 +39,25 @@ static func flat(fill: Color, stroke: Color = Color.TRANSPARENT, radius: int = 5
 
 # Candidate resource: native controls retain their native semantics/signals.
 # No controls created merely to showcase a feature absent from the game.
-static func component_theme(body: Font) -> Theme:
-    if _theme != null:
-        return _theme
+static func component_theme(body: Font, profile: Resource = null) -> Theme:
+    var p := _profile(profile)
+    var key := _theme_key(p,body)
+    if _themes.has(key):
+        return _themes[key] as Theme
     var theme := Theme.new()
     theme.default_font = body
     theme.default_font_size = 16
-    var quiet := flat(IVORY,Color("a4c2bd"))
-    var selected := flat(Color("c9e0d8"),GOLD)
-    var dark := flat(JADE,Color("83ada7"))
+    var quiet := flat(p.tint("ivory"),p.tint("quiet_edge"),int(p.section("controls").get("flat_radius",5)))
+    var selected := flat(p.tint("selected"),p.tint("gold"))
+    var dark := flat(p.tint("jade"),p.tint("dark_edge"))
     for type_name in ["LineEdit","TextEdit"]:
         theme.set_stylebox("normal",type_name,quiet)
         theme.set_stylebox("focus",type_name,selected)
-        theme.set_color("font_color",type_name,INK)
-        theme.set_color("caret_color",type_name,INK)
-        theme.set_color("selection_color",type_name,Color("c0dad3"))
+        theme.set_color("font_color",type_name,p.tint("ink"))
+        theme.set_color("caret_color",type_name,p.tint("ink"))
+        theme.set_color("selection_color",type_name,p.tint("selected"))
     for type_name in ["HScrollBar","VScrollBar"]:
-        theme.set_stylebox("scroll",type_name,flat(Color("d6e5df")))
+        theme.set_stylebox("scroll",type_name,flat(p.tint("scroll_track")))
         theme.set_stylebox("grabber",type_name,dark)
         theme.set_stylebox("grabber_highlight",type_name,selected)
         theme.set_stylebox("grabber_pressed",type_name,dark)
@@ -48,27 +67,33 @@ static func component_theme(body: Font) -> Theme:
         theme.set_stylebox("grabber_area_highlight",type_name,selected)
     theme.set_stylebox("background","ProgressBar",quiet)
     theme.set_stylebox("fill","ProgressBar",dark)
-    theme.set_color("font_color","ProgressBar",INK)
+    theme.set_color("font_color","ProgressBar",p.tint("ink"))
     theme.set_stylebox("panel","PopupMenu",quiet)
     theme.set_stylebox("hover","PopupMenu",selected)
-    theme.set_color("font_color","PopupMenu",INK)
-    theme.set_color("font_hover_color","PopupMenu",INK)
+    theme.set_color("font_color","PopupMenu",p.tint("ink"))
+    theme.set_color("font_hover_color","PopupMenu",p.tint("ink"))
     theme.set_stylebox("normal","OptionButton",quiet)
     theme.set_stylebox("hover","OptionButton",selected)
     theme.set_stylebox("pressed","OptionButton",dark)
-    theme.set_color("font_color","OptionButton",INK)
-    theme.set_color("font_hover_color","OptionButton",INK)
+    theme.set_color("font_color","OptionButton",p.tint("ink"))
+    theme.set_color("font_hover_color","OptionButton",p.tint("ink"))
     theme.set_color("font_pressed_color","OptionButton",Color.WHITE)
-    theme.set_color("font_color","CheckBox",INK)
-    theme.set_color("font_hover_color","CheckBox",INK)
-    theme.set_color("font_pressed_color","CheckBox",INK)
-    _theme = theme
+    theme.set_color("font_color","CheckBox",p.tint("ink"))
+    theme.set_color("font_hover_color","CheckBox",p.tint("ink"))
+    theme.set_color("font_pressed_color","CheckBox",p.tint("ink"))
+    _themes[key] = theme
     return theme
 
 # Four strips are anchored to the actual Panel, not the content Container.
 # Fixed thickness (3 px) and no mouse/input interception. Hidden panels do not draw.
-static func set_frame_motion(panel: Panel, enabled: bool, animate: bool, clearance: Vector2 = Vector2(8,8)) -> void:
+static func set_frame_motion(panel: Panel, enabled: bool, animate: bool, clearance: Vector2 = Vector2(8,8), profile: Resource = null) -> void:
+    var p := _profile(profile)
+    var fx := p.section("ui_vfx")
+    var shader_path: String = str(fx.get("edge_shader",""))
+    enabled = enabled and bool(fx.get("enabled",false)) and ResourceLoader.exists(shader_path,"Shader")
     panel.set_meta("cj_edge_clearance",clearance)
+    panel.set_meta("cj_edge_inset",float(fx.get("inset",8)))
+    panel.set_meta("cj_edge_thickness",float(fx.get("thickness",3)))
     for i in range(4):
         var name := EDGE_NAME + str(i)
         var strip := panel.get_node_or_null(name) as ColorRect
@@ -83,11 +108,12 @@ static func set_frame_motion(panel: Panel, enabled: bool, animate: bool, clearan
             strip.focus_mode = Control.FOCUS_NONE
             strip.z_index = 1
             var material := ShaderMaterial.new()
-            material.shader = EDGE_SHADER
+            material.shader = ResourceLoader.load(shader_path,"Shader") as Shader
             strip.material = material
             panel.add_child(strip)
             panel.resized.connect(_sync_strip.bind(panel,strip,i))
         var shader_material := strip.material as ShaderMaterial
+        shader_material.shader = ResourceLoader.load(shader_path,"Shader") as Shader
         shader_material.set_shader_parameter("animate",animate)
         _sync_strip(panel,strip,i)
         strip.show()
@@ -95,19 +121,21 @@ static func set_frame_motion(panel: Panel, enabled: bool, animate: bool, clearan
 static func _sync_strip(panel: Panel, strip: ColorRect, side: int) -> void:
     if not is_instance_valid(strip):
         return
-    var w := maxf(1.0,panel.size.x - 16.0)
-    var h := maxf(1.0,panel.size.y - 16.0)
+    var inset: float = float(panel.get_meta("cj_edge_inset",8.0))
+    var thickness: float = float(panel.get_meta("cj_edge_thickness",3.0))
+    var w := maxf(1.0,panel.size.x - 2.0*inset)
+    var h := maxf(1.0,panel.size.y - 2.0*inset)
     var clear: Vector2 = panel.get_meta("cj_edge_clearance",Vector2(8,8))
-    var inset_x := clampf(clear.x-8.0,0.0,maxf(0.0,(w-1.0)*0.5))
-    var inset_y := clampf(clear.y-8.0,0.0,maxf(0.0,(h-1.0)*0.5))
+    var inset_x := clampf(clear.x-inset,0.0,maxf(0.0,(w-1.0)*0.5))
+    var inset_y := clampf(clear.y-inset,0.0,maxf(0.0,(h-1.0)*0.5))
     var horizontal_span := maxf(1.0,w-2.0*inset_x)
     var vertical_span := maxf(1.0,h-2.0*inset_y)
-    var positions := [Vector2(8+inset_x,8),Vector2(8+w-3,8+inset_y),Vector2(8+inset_x,8+h-3),Vector2(8,8+inset_y)]
+    var positions := [Vector2(inset+inset_x,inset),Vector2(inset+w-thickness,inset+inset_y),Vector2(inset+inset_x,inset+h-thickness),Vector2(inset,inset+inset_y)]
     var spans := [horizontal_span,vertical_span,horizontal_span,vertical_span]
     var starts := [inset_x,w+inset_y,w+h+inset_x,2.0*w+h+inset_y]
     var is_vertical := side % 2 == 1
     strip.position = positions[side]
-    strip.size = Vector2(3,vertical_span) if is_vertical else Vector2(horizontal_span,3)
+    strip.size = Vector2(thickness,vertical_span) if is_vertical else Vector2(horizontal_span,thickness)
     var mat := strip.material as ShaderMaterial
     mat.set_shader_parameter("span_px",spans[side])
     mat.set_shader_parameter("start_px",starts[side])
@@ -117,69 +145,67 @@ static func _sync_strip(panel: Panel, strip: ColorRect, side: int) -> void:
 
 # CJ06: independent native components for the existing isolated celestial review.
 # Never owns simulation values, actions, recipe activation or global theme.
-const NATIVE_ROOT := "res://art/uiux/celestial_jade_native/"
-const NATIVE_SLICES := {
-    "panel_jade": Vector4(95,78,95,91),
-    "cj08_jade_body": Vector4(95,78,95,91),
-    "cj08_jade_trim": Vector4(95,78,95,91),
-    "panel_ivory": Vector4(23,23,23,23),
-    "button_normal": Vector4(30,18,30,18),
-    "button_hover": Vector4(30,18,30,18),
-    "button_pressed": Vector4(30,18,30,18),
-    "button_disabled": Vector4(30,18,30,18),
-    "tab_normal": Vector4(30,16,30,13),
-    "tab_selected": Vector4(30,16,30,13),
-    "tooltip": Vector4(19,15,19,15)
-}
-const MATERIAL_IDS := ["thanh_linh_thao","linh_moc","thanh_thiet","linh_coc","tu_van_thao","forest_r01_wood2","forest_r02_wood","forest_r02_wood2","ore_r01_c2","ore_r02_c2","huyen_thiet"]
-# Exact ResourceRegistry literals and MedicineCatalogueV2 item_id outputs.
-# This list is art lookup only, never recipe availability.
-const CJ08_PILL_IDS := ["hoi_xuan_dan","tu_khi_dan","sx02_heal_r01_q1","sx02_heal_r01_q2","sx02_heal_r01_q3","sx02_heal_r01_q4","sx02_tuvi_r01_q1","sx02_tuvi_r01_q2","sx02_tuvi_r01_q3","sx02_tuvi_r01_q4","sx02_body_r01_q1","sx02_body_r01_q2","sx02_body_r01_q3","sx02_body_r01_q4","sx02_break_r01_q1","sx02_break_r01_q2","sx02_break_r01_q3","sx02_break_r01_q4"]
 static var _native_textures: Dictionary = {}
 static var _native_styles: Dictionary = {}
-static var _native_theme: Theme
+static var _native_themes: Dictionary = {}
 const BUTTON_STYLE_STATES := ["normal","hover","pressed","hover_pressed","disabled","focus"]
 const BUTTON_INK_STATES := ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color","font_disabled_color"]
 
-static func native_texture(key: String) -> Texture2D:
-    if not _native_textures.has(key):
-        var path := NATIVE_ROOT+key+".png"
-        _native_textures[key] = ResourceLoader.load(path,"Texture2D") if ResourceLoader.exists(path,"Texture2D") else null
-    return _native_textures[key] as Texture2D
-
-static func native_item(id: StringName) -> Texture2D:
-    # Exact source material and pill IDs only; no recipe or grade aliases.
-    var key := str(id)
-    return native_texture("item_"+key) if key in MATERIAL_IDS or key in CJ08_PILL_IDS else null
-
-static func native_style(key: String, tint: Color = Color.WHITE) -> StyleBoxTexture:
-    var cache_key := key+"|"+str(tint)
-    if _native_styles.has(cache_key):
-        return _native_styles[cache_key] as StyleBoxTexture
-    var art := native_texture(key)
-    if art == null or not NATIVE_SLICES.has(key):
+static func native_texture(key: String, profile: Resource = null) -> Texture2D:
+    var p := _profile(profile)
+    var path := p.texture_path(key)
+    if path.is_empty():
         return null
-    var margin: Vector4 = NATIVE_SLICES[key]
-    # Reject malformed slice metadata rather than stretch an invalid center.
-    if margin.x+margin.z >= art.get_width() or margin.y+margin.w >= art.get_height():
-        push_warning("CJ native invalid nine-patch: "+key)
+    if not _native_textures.has(path):
+        _native_textures[path] = ResourceLoader.load(path,"Texture2D") if ResourceLoader.exists(path,"Texture2D") else null
+    return _native_textures[path] as Texture2D
+
+static func native_item(id: StringName, profile: Resource = null) -> Texture2D:
+    # Exact resource-ID mapping only; no gameplay or grade aliases.
+    return native_texture("item_"+str(id),profile)
+
+static func native_style(key: String, tint: Color = Color.WHITE, profile: Resource = null) -> StyleBox:
+    var p := _profile(profile)
+    var cache_key := str(p.get_instance_id())+"|"+key+"|"+str(tint)
+    if _native_styles.has(cache_key):
+        return _native_styles[cache_key] as StyleBox
+    var controls := p.section("controls")
+    var content: Array = controls.get("content_margins",[12,7,12,7])
+    var flat_roles: Dictionary = controls.get("flat_roles",{})
+    if flat_roles.has(key):
+        var spec: Array = flat_roles[key]
+        var solid := flat(Color(str(spec[0]))*tint,Color(str(spec[1]))*tint,int(spec[2]))
+        for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+            solid.set_content_margin(side,float(content[side]))
+        _native_styles[cache_key] = solid
+        return solid
+    var art := native_texture(key,p)
+    var slices: Dictionary = p.section("frames").get("slices",{})
+    if art == null or not slices.has(key):
+        return null
+    var margin: Array = slices[key]
+    if margin.size() != 4 or float(margin[0])+float(margin[2]) >= art.get_width() or float(margin[1])+float(margin[3]) >= art.get_height():
+        push_warning("UI profile invalid nine-patch: "+p.style_id+"/"+key)
         return null
     var style := StyleBoxTexture.new()
     style.texture = art
     style.modulate_color = tint
     for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-        style.set_texture_margin(side,margin[side])
-        style.set_content_margin(side,12.0 if side in [SIDE_LEFT,SIDE_RIGHT] else 7.0)
+        style.set_texture_margin(side,float(margin[side]))
+        style.set_content_margin(side,float(content[side]))
     _native_styles[cache_key] = style
     return style
 
-static func native_frame(control: Control, large_shell: bool, tint: Color = Color.WHITE) -> void:
+static func native_frame(control: Control, large_shell: bool, tint: Color = Color.WHITE, profile: Resource = null) -> void:
     # The elaborate source corners require at least 190 x 169; compact
     # controls use a separate quiet ivory texture rather than crushed corners.
-    var use_large := large_shell and control.size.x >= 191.0 and control.size.y >= 170.0
-    if use_large:
-        var body := native_style("cj08_jade_body",tint)
-        var trim_style := native_style("cj08_jade_trim",tint)
+    var p := _profile(profile)
+    var frames := p.section("frames")
+    var minimum := _vec(frames.get("large_min",[191,170]))
+    var use_large := large_shell and control.size.x >= minimum.x and control.size.y >= minimum.y
+    if use_large and bool(frames.get("layered",false)):
+        var body := native_style("frame_body",tint,p)
+        var trim_style := native_style("frame_trim",tint,p)
         if body != null and trim_style != null:
             control.add_theme_stylebox_override("panel",body)
             var trim := control.get_node_or_null("CJ08PaintedTrim") as Panel
@@ -195,7 +221,7 @@ static func native_frame(control: Control, large_shell: bool, tint: Color = Colo
             trim.show()
             return
     clear_native_frame(control)
-    var style := native_style("panel_jade" if use_large else "panel_ivory",tint)
+    var style := native_style("panel_jade" if use_large else "panel_ivory",tint,p)
     if style != null:
         control.add_theme_stylebox_override("panel",style)
 
@@ -207,10 +233,7 @@ static func clear_native_frame(control: Control) -> void:
 
 # CJ10: fixed painted end caps and stretchable jade center, no lettering
 # baked into art. Host retains the actual Unicode Label and its commands.
-const HEADER_CAP_LEFT := 80.0
-const HEADER_CAP_RIGHT := 55.0
-const HEADER_HEIGHT := 76.0
-const HEADER_KEYS := ["cj10_header_flower_cap","cj10_header_jade_center","cj10_header_cloud_cap"]
+const HEADER_KEYS := ["header_left","header_center","header_right"]
 
 static func clear_native_header(panel: Control) -> void:
     var header := panel.get_node_or_null("CJ10PaintedHeader") as Control
@@ -229,35 +252,44 @@ static func clear_native_header(panel: Control) -> void:
         caption.size = saved["caption_size"]
     panel.remove_meta("cj10_header_layout")
 
-static func native_header(panel: Control, title: Label) -> bool:
+static func native_header(panel: Control, title: Label, profile: Resource = null) -> bool:
     clear_native_header(panel)
-    if panel.size.y < 82.0 or title.text.is_empty():
+    var p := _profile(profile)
+    var layout := p.section("layout")
+    var ornament := p.section("ornaments")
+    if not bool(ornament.get("header_enabled",false)):
+        return false
+    var caps := _vec(ornament.get("cap_widths",[80,55]))
+    var height: float = float(ornament.get("height",76))
+    var origin := _vec(layout.get("header_origin",[24,0]))
+    var caption_origin := _vec(layout.get("caption_origin",[30,57]))
+    if panel.size.y < float(layout.get("header_min_panel_height",82)) or title.text.is_empty():
         return false
     var face := title.get_theme_font("font")
     var px := title.get_theme_font_size("font_size")
-    if face == null or px != 32:
+    if face == null or px != int(p.section("typography").get("window_px",32)):
         return false
     var text_width := ceilf(face.get_string_size(title.text,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x)
     var text_height := ceilf(face.get_height(px))
-    var width := maxf(260.0,text_width+160.0)
-    if width > minf(900.0,panel.size.x-280.0) or text_height > 66.0:
+    var width := maxf(float(layout.get("header_min_width",260)),text_width+float(layout.get("header_text_padding",160)))
+    if width > minf(float(layout.get("header_max_width",900)),panel.size.x-float(layout.get("header_reserved_width",280))) or text_height > float(layout.get("header_max_text_height",66)):
         return false
     var caption: Label
     for child in panel.get_children():
         var other := child as Label
-        if other != null and other != title and other.visible and absf(other.position.y-57.0)<1.0 and absf(other.position.x-30.0)<1.0:
+        if other != null and other != title and other.visible and absf(other.position.y-caption_origin.y)<1.0 and absf(other.position.x-caption_origin.x)<1.0:
             if caption != null:
                 return false
             caption = other
-    var caption_x := 24.0+width+14.0
-    var caption_width := minf(1048.0,panel.size.x-230.0)-caption_x
+    var caption_x := origin.x+width+float(layout.get("caption_gap",14))
+    var caption_width := minf(float(layout.get("caption_right_limit",1048)),panel.size.x-float(layout.get("caption_reserve",230)))-caption_x
     if caption != null:
         var caption_face := caption.get_theme_font("font")
         if caption_width <= 0.0 or caption_face == null or caption_face.get_string_size(caption.text,HORIZONTAL_ALIGNMENT_LEFT,-1,caption.get_theme_font_size("font_size")).x > caption_width:
             return false
     var textures: Array[Texture2D] = []
     for key in HEADER_KEYS:
-        var texture := native_texture(str(key))
+        var texture := native_texture(str(key),p)
         if texture == null:
             return false
         textures.append(texture)
@@ -269,9 +301,9 @@ static func native_header(panel: Control, title: Label) -> bool:
         header.focus_mode = Control.FOCUS_NONE
         panel.add_child(header)
         panel.move_child(header,title.get_index())
-    header.position = Vector2(24,0)
-    header.size = Vector2(width,HEADER_HEIGHT)
-    var widths := [HEADER_CAP_LEFT,width-HEADER_CAP_LEFT-HEADER_CAP_RIGHT,HEADER_CAP_RIGHT]
+    header.position = origin
+    header.size = Vector2(width,height)
+    var widths := [caps.x,width-caps.x-caps.y,caps.y]
     var x := 0.0
     for i in range(3):
         var part := header.get_node_or_null("PaintedPart%d" % i) as TextureRect
@@ -284,18 +316,18 @@ static func native_header(panel: Control, title: Label) -> bool:
             header.add_child(part)
         part.texture = textures[i]
         part.position = Vector2(x,0)
-        part.size = Vector2(float(widths[i]),HEADER_HEIGHT)
+        part.size = Vector2(float(widths[i]),height)
         x += float(widths[i])
     var saved := {"title":title,"title_position":title.position,"title_size":title.size}
     if caption != null:
         saved["caption"] = caption
         saved["caption_position"] = caption.position
         saved["caption_size"] = caption.size
-        caption.position = Vector2(caption_x,42)
+        caption.position = Vector2(caption_x,float(layout.get("caption_y",42)))
         caption.size.x = caption_width
     panel.set_meta("cj10_header_layout",saved)
-    title.position = Vector2(24.0+HEADER_CAP_LEFT,48.0-text_height*0.5)
-    title.size = Vector2(width-HEADER_CAP_LEFT-HEADER_CAP_RIGHT,text_height)
+    title.position = Vector2(origin.x+caps.x,origin.y+float(layout.get("header_text_center_y",48))-text_height*0.5)
+    title.size = Vector2(width-caps.x-caps.y,text_height)
     header.show()
     return true
 
@@ -312,11 +344,15 @@ static func clear_legacy_title_art(label: Label) -> void:
         label.remove_meta("cj08_title_modulate")
 
 # Use the existing exact output Q, not a newly assigned rarity.
-static func native_quality_frame(icon: TextureRect, quality: int) -> void:
+static func native_quality_frame(icon: TextureRect, quality: int, profile: Resource = null) -> void:
     if quality < 1 or quality > 4:
         return
-    var art := native_texture("cj08_quality_frame")
+    var p := _profile(profile)
+    var art := native_texture("quality_frame",p)
     if art == null:
+        var old := icon.get_node_or_null("CJ08QualityRim") as TextureRect
+        if old != null:
+            old.hide()
         return
     var rim := icon.get_node_or_null("CJ08QualityRim") as TextureRect
     if rim == null:
@@ -328,9 +364,12 @@ static func native_quality_frame(icon: TextureRect, quality: int) -> void:
         icon.add_child(rim)
     rim.texture = art
     rim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    var tints := [Color("a6c8ba"),Color("a5ded3"),Color("d1c1ee"),Color("fff0bf")]
-    rim.modulate = tints[quality-1]
-    rim.modulate.a = 0.70
+    var tints: Array = p.section("item_presentation").get("quality_tints",[])
+    if tints.size() != 4:
+        rim.hide()
+        return
+    rim.modulate = Color(str(tints[quality-1]))
+    rim.modulate.a = float(p.section("item_presentation").get("rim_alpha",0.7))
     rim.show()
 
 static func native_title(label: Label, face: Font, title_size: int) -> void:
@@ -340,51 +379,56 @@ static func native_title(label: Label, face: Font, title_size: int) -> void:
     label.add_theme_font_size_override("font_size",title_size)
     label.add_theme_constant_override("outline_size",0)
 
-static func native_component_theme(body: Font, strong: Font) -> Theme:
-    if _native_theme != null:
-        return _native_theme
-    var theme := component_theme(body).duplicate() as Theme
+static func native_component_theme(body: Font, strong: Font, profile: Resource = null) -> Theme:
+    var p := _profile(profile)
+    var controls := p.section("controls")
+    var key := _theme_key(p,body,strong)
+    if _native_themes.has(key):
+        return _native_themes[key] as Theme
+    var theme := component_theme(body,p).duplicate() as Theme
     for role in ["CJNativePrimary","CJNativeTab","CJNativeTabSelected"]:
         theme.set_type_variation(role,"Button")
         var primary: bool = role == "CJNativePrimary"
         var selected: bool = role == "CJNativeTabSelected"
         var base := "button_normal" if primary else ("tab_selected" if selected else "tab_normal")
-        var normal := native_style(base)
+        var normal := native_style(base,Color.WHITE,p)
         if normal != null:
             theme.set_stylebox("normal",role,normal)
-        var hover := native_style("button_hover" if primary else base,Color.WHITE if primary else Color(1.07,1.07,1.05))
+        var hover := native_style("button_hover" if primary else base,_rgba(controls.get("primary_hover_tint" if primary else "tab_hover_tint",[1,1,1,1])),p)
         if hover != null:
             theme.set_stylebox("hover",role,hover)
-        var press := native_style("button_pressed" if primary else base,Color.WHITE if primary else Color(0.86,0.91,0.90))
+        var press := native_style("button_pressed" if primary else base,_rgba(controls.get("primary_pressed_tint" if primary else "tab_pressed_tint",[1,1,1,1])),p)
         if press != null:
             theme.set_stylebox("pressed",role,press)
             theme.set_stylebox("hover_pressed",role,press)
         # Keep the 39px tab artwork in disabled tabs, not the 44px action skin.
-        var disabled := native_style("button_disabled" if primary else base,Color.WHITE if primary else Color(0.72,0.76,0.75,0.82))
+        var disabled := native_style("button_disabled" if primary else base,_rgba(controls.get("primary_disabled_tint" if primary else "tab_disabled_tint",[1,1,1,1])),p)
         if disabled != null:
             theme.set_stylebox("disabled",role,disabled)
-        var focus := flat(Color.TRANSPARENT,Color("b4eee5"),8)
+        var focus := flat(Color.TRANSPARENT,p.tint("focus"),int(controls.get("focus_radius",8)))
         focus.draw_center = false
-        focus.set_border_width_all(2)
+        focus.set_border_width_all(int(controls.get("focus_width",2)))
         theme.set_stylebox("focus",role,focus)
-        var ink := Color("263b37") if primary or selected else Color("f5f4e5")
+        var dark_ink: bool = primary or (selected and not bool(controls.get("selected_uses_light_ink",false)))
+        var ink := p.tint("button_ink" if dark_ink else "tab_ink")
         for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
             theme.set_color(key,role,ink)
-        theme.set_color("font_disabled_color",role,Color("435c60") if primary or selected else Color("d3e0dc"))
+        theme.set_color("font_disabled_color",role,p.tint("disabled_ink" if dark_ink else "disabled_tab_ink"))
         theme.set_font("font",role,strong)
-        theme.set_font_size("font_size",role,16)
-        theme.set_constant("icon_max_width",role,24)
-    var tooltip := native_style("tooltip")
+        theme.set_font_size("font_size",role,int(controls.get("button_size",16)))
+        theme.set_constant("icon_max_width",role,int(controls.get("icon_width",24)))
+    var tooltip := native_style("tooltip",Color.WHITE,p)
     if tooltip != null:
         theme.set_stylebox("panel","TooltipPanel",tooltip)
-    theme.set_color("font_color","TooltipLabel",INK)
+    theme.set_color("font_color","TooltipLabel",p.tint("ink"))
     theme.set_font("font","TooltipLabel",body)
-    theme.set_font_size("font_size","TooltipLabel",14)
-    _native_theme = theme
+    theme.set_font_size("font_size","TooltipLabel",int(controls.get("tooltip_size",14)))
+    _native_themes[key] = theme
     return theme
 
-static func native_button(button: Button, primary: bool, active: bool, body: Font, strong: Font) -> void:
-    var theme := native_component_theme(body,strong)
+static func native_button(button: Button, primary: bool, active: bool, body: Font, strong: Font, profile: Resource = null) -> void:
+    var p := _profile(profile)
+    var theme := native_component_theme(body,strong,p)
     var role := "CJNativePrimary" if primary else ("CJNativeTabSelected" if active else "CJNativeTab")
     button.theme = theme
     button.theme_type_variation = StringName(role)
@@ -397,7 +441,7 @@ static func native_button(button: Button, primary: bool, active: bool, body: Fon
         button.add_theme_color_override(key,theme.get_color(key,role))
     button.add_theme_font_override("font",strong)
     button.add_theme_font_size_override("font_size",maxi(14,button.get_theme_font_size("font_size")))
-    button.add_theme_constant_override("icon_max_width",24)
+    button.add_theme_constant_override("icon_max_width",int(p.section("controls").get("icon_width",24)))
 
 # Shared navigation controls outlive their review skin. A Theme swap alone
 # does not remove Control-local overrides. Snapshot only presentation keys
@@ -454,15 +498,17 @@ static func restore_button_skin(button: Button) -> void:
         button.remove_theme_constant_override("icon_max_width")
     button.remove_meta("cj06_original_theme")
 
-static func native_tooltip(control: Control, body: Font, strong: Font) -> void:
+static func native_tooltip(control: Control, body: Font, strong: Font, profile: Resource = null) -> void:
     # Existing tooltip text remains the sole authority for exact quantities.
-    control.theme = native_component_theme(body,strong)
+    control.theme = native_component_theme(body,strong,profile)
 
-static func native_quality_label(label: Label, quality: int, strong: Font) -> void:
+static func native_quality_label(label: Label, quality: int, strong: Font, profile: Resource = null) -> void:
     # The host supplies its existing medicine Q value. No cross-mapping into
     # disciple rarity tiers, no invented tier or change to the label text.
     if quality < 1 or quality > 4:
         return
-    var colors := [Color("415f56"),Color("28635d"),Color("635184"),Color("785b25")]
-    label.add_theme_color_override("font_color",colors[quality-1])
+    var colors: Array = _profile(profile).section("item_presentation").get("quality_ink",[])
+    if colors.size() != 4:
+        return
+    label.add_theme_color_override("font_color",Color(str(colors[quality-1])))
     label.add_theme_font_override("font",strong)

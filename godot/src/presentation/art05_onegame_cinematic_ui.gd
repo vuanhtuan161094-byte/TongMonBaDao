@@ -1122,24 +1122,29 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     if _cj01_active():
         _cj01_panel(building_operation_panel,"panel_jade",Color(1,1,1,0.98))
         _cj01_panel(surface,"panel_ivory")
-        building_operation_title.add_theme_color_override("font_color",Color("fff0d0"))
-        CJ02_LIVING.native_title(building_operation_title,SECT_UI_THEME.font_face("display"),SECT_UI_THEME.DISPLAY_WINDOW_SIZE)
-        CJ02_LIVING.set_frame_motion(building_operation_panel,VIS_QUALITY.effects_enabled,not VIS_QUALITY.reduced_motion,Vector2(96,92))
+        var profile := _review_art_profile()
+        var layout := profile.section("layout")
+        var clearance: Array = profile.section("ui_vfx").get("clearance",[8,8])
+        building_operation_title.add_theme_color_override("font_color",profile.tint("title_ink"))
+        CJ02_LIVING.native_title(building_operation_title,SECT_UI_THEME.profile_font(profile,"display"),int(profile.section("typography").get("window_px",32)))
+        CJ02_LIVING.set_frame_motion(building_operation_panel,VIS_QUALITY.effects_enabled,not VIS_QUALITY.reduced_motion,Vector2(float(clearance[0]),float(clearance[1])),profile)
         var floral := building_operation_panel.get_node_or_null("CJ02TitleOrnament") as TextureRect
-        var flower_art := _cj01_texture("cj08_magnolia")
+        var flower_art := _cj01_texture("title_ornament")
         if flower_art == null:
             flower_art = _cj01_texture("ornament_magnolia")
         if floral == null:
             floral = _facility04_picture(building_operation_panel,flower_art,Vector2.ZERO)
             floral.name = "CJ02TitleOrnament"
         floral.texture = flower_art
-        floral.position = Vector2(21,8)
-        floral.size = Vector2(64,50)
-        var painted_header := CJ02_LIVING.native_header(building_operation_panel,building_operation_title)
-        floral.visible = not painted_header
+        var art_position: Array = layout.get("fallback_ornament_position",[21,8])
+        var art_size: Array = layout.get("fallback_ornament_size",[64,50])
+        floral.position = Vector2(float(art_position[0]),float(art_position[1]))
+        floral.size = Vector2(float(art_size[0]),float(art_size[1]))
+        var painted_header := CJ02_LIVING.native_header(building_operation_panel,building_operation_title,profile)
+        floral.visible = not painted_header and flower_art != null
         if not painted_header:
-            building_operation_title.position.x = 92.0
-            building_operation_title.size.x = 930.0
+            building_operation_title.position.x = float(layout.get("fallback_title_x",92))
+            building_operation_title.size.x = float(layout.get("fallback_title_width",930))
     else:
         CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
         CJ02_LIVING.clear_native_frame(building_operation_panel)
@@ -1264,7 +1269,7 @@ func _facility04_picture(parent: Node, texture: Texture2D, extent: Vector2) -> T
 
 func _production_raster_texture(id: StringName) -> Texture2D:
     if _cj01_active():
-        var native := CJ02_LIVING.native_item(id)
+        var native := CJ02_LIVING.native_item(id,_review_art_profile())
         if native != null:
             return native
     var painted: Texture2D = IMPERIAL_UI02.item(id)
@@ -2431,7 +2436,7 @@ func _alchemy_review_direction() -> String:
     if not OS.is_debug_build():
         return ""
     var direction := OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower()
-    if direction == "celestial":
+    if direction in ["celestial","imperial_profile"]:
         return "neo" # Retain the existing compact review layout.
     return direction if direction in ["imperial","ink","modern","cinematic","ethereal","neo"] else ""
 
@@ -2440,34 +2445,28 @@ func _neo_alchemy_active() -> bool:
     return selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and _alchemy_review_direction() == "neo"
 
 # CJ01 isolated owner-selected skin; no baked gameplay text or values.
-const CJ01_ROOT := "res://art/uiux/celestial_jade_r1/"
-const CJ02_ROOT := "res://art/uiux/celestial_jade_r2/"
 const CJ02_LIVING = preload("res://src/presentation/uiux/celestial_jade_living_v2.gd")
-var _cj01_textures: Dictionary = {}
+const UI_ART_PROFILE = preload("res://src/presentation/uiux/ui_art_profile.gd")
 
 func _cj01_active() -> bool:
-    return OS.is_debug_build() and selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower() == "celestial"
+    return OS.is_debug_build() and selected_building == SectMapPresentation.DEST_ALCHEMY_HALL and OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower() in ["celestial","imperial_profile"]
+
+func _review_art_profile() -> UI_ART_PROFILE:
+    return CJ02_LIVING.review_profile(OS.get_environment("TMB_ALCHEMY_UI_DIRECTION").strip_edges().to_lower())
 
 func _cj01_texture(key: String) -> Texture2D:
-    var native := CJ02_LIVING.native_texture(key)
-    if native != null:
-        return native
-    if not _cj01_textures.has(key):
-        var path := CJ02_ROOT+key+".png"
-        if not ResourceLoader.exists(path):
-            path = CJ01_ROOT+key+".png"
-        _cj01_textures[key] = load(path) as Texture2D if ResourceLoader.exists(path) else null
-    return _cj01_textures[key] as Texture2D
+    return CJ02_LIVING.native_texture(key,_review_art_profile())
 
 func _cj01_panel(control: Control, key: String, tint: Color = Color.WHITE) -> void:
-    # Existing review only. Compact inner surfaces have their own raster density.
-    CJ02_LIVING.native_frame(control,key == "panel_jade" and control == building_operation_panel,tint)
+    CJ02_LIVING.native_frame(control,key == "panel_jade" and control == building_operation_panel,tint,_review_art_profile())
 
 func _cj01_button(button: Button, primary: bool, active: bool) -> void:
-    CJ02_LIVING.native_button(button,primary,active,SECT_UI_THEME.font_face("body"),SECT_UI_THEME.font_face("strong"))
+    var profile := _review_art_profile()
+    CJ02_LIVING.native_button(button,primary,active,SECT_UI_THEME.profile_font(profile,"body"),SECT_UI_THEME.profile_font(profile,"strong"),profile)
 
 func _cj01_tooltip(control: Control) -> void:
-    CJ02_LIVING.native_tooltip(control,SECT_UI_THEME.font_face("body"),SECT_UI_THEME.font_face("strong"))
+    var profile := _review_art_profile()
+    CJ02_LIVING.native_tooltip(control,SECT_UI_THEME.profile_font(profile,"body"),SECT_UI_THEME.profile_font(profile,"strong"),profile)
 
 func _neo_review_button(button: Button, primary: bool, active: bool, dark_surface: bool) -> void:
     var normal := Color("d2e7e3") if primary else (Color("48616a") if active else (Color("293a42") if dark_surface else Color("e0eae7")))
@@ -2606,7 +2605,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     if _cj01_active():
         var actual_pill: Dictionary = MedicineCatalogueV2.parse_item(output)
         if not actual_pill.is_empty():
-            CJ02_LIVING.native_quality_frame(image,int(actual_pill.get("quality",0)))
+            CJ02_LIVING.native_quality_frame(image,int(actual_pill.get("quality",0)),_review_art_profile())
     var description := VBoxContainer.new()
     description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     description.add_theme_constant_override("separation",3)
@@ -2630,7 +2629,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
     _facility_dash_label(description,"ĐAN PHƯƠNG ĐANG CHỌN",12,accent)
     var title := _facility_dash_label(description,output_name,26 if direction == "modern" or contemporary else 22,title_ink)
     if _cj01_active():
-        CJ02_LIVING.native_title(title,SECT_UI_THEME.font_face("title"),26)
+        CJ02_LIVING.native_title(title,SECT_UI_THEME.profile_font(_review_art_profile(),"title"),26)
     elif ink:
         title.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -2687,7 +2686,7 @@ func _facility_dash_recipe(parent: Node, site: BuildingState, hero_parent: Node 
         var quality_label := _facility_dash_label(summary,("Phẩm Q%d · "%quality if quality>0 else "")+"Dự kiến · chưa nhận mẻ",13,Color("38565b"))
         quality_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         if _cj01_active():
-            CJ02_LIVING.native_quality_label(quality_label,quality,SECT_UI_THEME.font_face("strong"))
+            CJ02_LIVING.native_quality_label(quality_label,quality,SECT_UI_THEME.profile_font(_review_art_profile(),"strong"),_review_art_profile())
     else:
         _facility_dash_label(summary,("Q%d · "%quality if quality>0 else "")+"%d phút danh định · chưa nhận mẻ" % int(plan.get("cycle_ticks",0)),13)
     if exact:
