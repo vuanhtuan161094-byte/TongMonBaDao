@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[r18-review-inputs]') && !contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]') && !contains(github.event.head_commit.message, '[shenhe-material-source-transport]') && !contains(github.event.head_commit.message, '[shenhe-native-source-recovery]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[r18-native-r4]') && !contains(github.event.head_commit.message, '[r18-review-inputs]') && !contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]') && !contains(github.event.head_commit.message, '[shenhe-material-source-transport]') && !contains(github.event.head_commit.message, '[shenhe-native-source-recovery]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -2952,3 +2952,75 @@ jobs:
           path: ${{ runner.temp }}/shenhe-native-24.cms
           retention-days: 5
           if-no-files-found: error
+
+  r18-native-r4:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[r18-native-r4]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        zoom: [100, 180, 240]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      TMB_R18_FPS: "60"
+      TMB_R18_ZOOM: ${{ matrix.zoom }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore shared checksum-pinned Godot editor archive
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tmb-godot/godot.zip
+          key: tmb-godot-linux-4.8-df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+      - name: Install pinned Godot 4.8
+        shell: bash
+        env:
+          TMB_GODOT_ARCHIVE: ${{ runner.temp }}/tmb-godot/godot.zip
+        run: bash tools/qa/install_godot_linux.sh
+      - name: Import actual game and verify approved sprite pages
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          echo "TMB_R18_PACK=$PWD/tools/game-production/character-studio/r18/keqing-r4" >> "$GITHUB_ENV"
+          (cd tools/game-production/character-studio/r18/keqing-r4 && python3 - <<'PY'
+          import hashlib,json,pathlib
+          pages=json.load(open("r18_armed.json"))["sha256"]
+          assert len(pages)==120
+          for name,sha in pages.items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==sha,name
+          PY
+          )
+          if ! command -v xvfb-run || ! command -v ffmpeg || ! command -v xauth; then
+            sudo apt-get update -qq
+            sudo apt-get install -y xvfb xauth ffmpeg libgl1-mesa-dri
+          fi
+          bash tools/ui/stage_facility_fonts.sh
+          godot --headless --path godot --import > "$RUNNER_TEMP/import.log" 2>&1
+          godot --headless --path godot --check-only -s "$PWD/tools/game-production/character-studio/r18/combat.gd" 2>&1 | tee evidence/check.log
+      - name: Capture native R18 open-field PvE with the existing battle and world
+        run: |
+          set -euo pipefail
+          capture() {
+            export R18_OUT="$RUNNER_TEMP/$1"
+            mkdir -p "$R18_OUT"
+            timeout 480s xvfb-run -a -s '-screen 0 1280x720x24' godot --path godot --audio-driver Dummy --rendering-method gl_compatibility --disable-vsync --resolution 1280x720 --script "$PWD/tools/game-production/character-studio/r18/combat.gd" 2>&1 | tee "evidence/$1.log"
+            grep -q 'R18 .*misses 0' "evidence/$1.log"
+            ffmpeg -v error -framerate 60 -i "$R18_OUT/%05d.jpg" -an -c:v libx264 -preset veryfast -crf 15 -pix_fmt yuv420p -movflags +faststart "evidence/$1.mp4"
+          }
+          capture "party-$TMB_R18_ZOOM"
+          if [[ "$TMB_R18_ZOOM" == 100 ]]; then CROWD=1 capture crowd; fi
+      - name: Measure 30 vs 40 separately without video IO at full field of view
+        if: ${{ always() && matrix.zoom == 100 }}
+        run: |
+          set -euo pipefail
+          export R18_OUT="$PWD/evidence" CROWD=1 BENCH=1
+          timeout 150s xvfb-run -a -s '-screen 0 1280x720x24' godot --path godot --audio-driver Dummy --rendering-method gl_compatibility --disable-vsync --resolution 1280x720 --script "$PWD/tools/game-production/character-studio/r18/combat.gd" 2>&1 | tee evidence/benchmark.log
+          test -s evidence/benchmark.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r18-r4-${{ matrix.zoom }}
+          path: evidence/
+          retention-days: 7
