@@ -855,18 +855,18 @@ jobs:
           retention-days: 30
 
   g1_natural_beauty:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-natural-beauty]') }}
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-final-beauty]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Restore original G1 River master only
+      - name: Restore latest natural whole-sect master only
         uses: actions/download-artifact@v4
         with:
-          name: TSM05-craft-editable-f18f5c52f21a4e43e04bda7b523e9e675e7ab916
-          run-id: 51763803785
+          name: G1-natural-whole-sect-editable-35459026c4ab8b81ed7a78a670331370d7548816
+          run-id: 51918007550
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/g1-natural-input
       - name: Cache official Blender archive
@@ -898,13 +898,13 @@ jobs:
           set -euo pipefail
           P="$RUNNER_TEMP/g1-natural-input"
           OUT="$RUNNER_TEMP/craft-output"
-          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/tsm04_professional_craft_transfer.py -- "$P/TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend" "$P" "$OUT" "$RUNNER_TEMP/tsm53-deps" "$RUNNER_TEMP/unused" 2>&1 | tee "$OUT/blender.log"
+          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/tsm04_professional_craft_transfer.py -- "$P/TSM_G1_NATURAL_WHOLE_SECT_CANDIDATE.blend" "$P" "$OUT" "$RUNNER_TEMP/tsm53-deps" "$RUNNER_TEMP/unused" 2>&1 | tee "$OUT/blender.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: G1-natural-whole-sect-beauty-${{ github.sha }}
+          name: G1-final-beauty-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/craft-output/01_G1_NATURAL_WHOLE_SECT.png
+            ${{ runner.temp }}/craft-output/01_G1_FINAL_BEAUTY.png
             ${{ runner.temp }}/craft-output/craft_receipt.json
             ${{ runner.temp }}/craft-output/blender.log
           if-no-files-found: warn
@@ -912,8 +912,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: G1-natural-whole-sect-editable-${{ github.sha }}
+          name: G1-final-editable-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/craft-output/TSM_G1_NATURAL_WHOLE_SECT_CANDIDATE.blend
+            ${{ runner.temp }}/craft-output/TSM_G1_FINAL_BEAUTY_CANDIDATE.blend
             ${{ runner.temp }}/craft-output/craft_receipt.json
           retention-days: 30

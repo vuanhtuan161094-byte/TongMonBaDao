@@ -139,6 +139,137 @@ if src.name=='TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend':
     g1_natural_beauty()
     sys.exit(0)
 
+
+# Final visual pass: edit the existing natural G1 master, not its predecessor.
+def g1_final_beauty():
+    from mathutils.bvhtree import BVHTree
+    old=json.loads((src.parent/'craft_receipt.json').read_text())
+    pin='892e809e8d8305f8197088c21a8966bad76c67e372610772c13da7d5c252861e'
+    assert sha(src)==old['master_sha256']==pin
+    bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
+    sc=bpy.context.scene
+    bpy.context.view_layer.update()
+    def locks():
+        return {o.name:{'sha':o['input_sha256'],'matrix':[list(row) for row in o.matrix_world],
+                        'collection':o.instance_collection.name}
+                for o in sc.objects if o.name.startswith('SITE_')}
+    before=locks()
+    assert before==old['locked_sites_candidate'] and len(before)==13
+    plan=json.loads(Path(__file__).with_name('total_sect_masterplan_tsm01.json').read_text())
+    boxes=[(q['x']-q['w']/2,q['x']+q['w']/2,q['y']-q['h']/2,q['y']+q['h']/2) for q in plan['sites']]
+    land=bpy.data.collections['TSM01_COMMON_LANDSCAPE']
+    roads=bpy.data.collections['TSM01_COMMON_ROADS_AND_PLAZA']
+    outer=[o for o in sc.objects if o.name.startswith('G1 GRID source exterior canopy') and o.instance_type=='COLLECTION']
+    assert len(outer)>100
+    # Reuse existing native tree collections; green foliage dominates, red
+    # and flowering specimens are accents. Distinct scale tiers within groves.
+    def green(o):
+        label=o.instance_collection.name.lower()
+        return not any(k in label for k in ('maple','blossom','pink','red','cherry'))
+    protos=[o for o in outer if green(o)] or outer
+    proto_scales=[(o.instance_collection,tuple(o.scale)) for o in protos]
+    rng=random.Random(261226)
+    for i,o in enumerate(outer):
+        if i%5!=0 and not green(o):
+            p,scale=rng.choice(proto_scales);o.instance_collection=p;o.scale=scale
+        f=rng.uniform(1.35,1.95) if i%3!=0 else rng.uniform(.95,1.25)
+        o.scale=tuple(v*f for v in o.scale)
+    # Existing common-land tree rows retain their positions, but break their
+    # uniform scale. Do not edit anything inside a locked compound.
+    common=[o for o in land.objects if o.instance_type=='COLLECTION' and o.instance_collection and not o.hide_render
+            and any(k in o.name.lower() for k in ('mature tree','border grove','canopy','ceremonial grove'))]
+    # Actual road meshes supply exclusion, not a new navigation definition.
+    dg=bpy.context.evaluated_depsgraph_get()
+    obstacles=[]
+    for o in list(roads.objects)+[o for o in sc.objects if o.name.startswith(('G1 GRID formal garden path','G1 GRID FL02 pool surround','G1 GRID planar formal pool','G1 GRID flat pool crossing','G1 GRID external gate avenue'))]:
+        if o.type!='MESH' or o.hide_render:continue
+        e=o.evaluated_get(dg);m=e.to_mesh()
+        if m and len(m.polygons):
+            pts=[tuple(e.matrix_world@v.co) for v in m.vertices]
+            faces=[tuple(p.vertices) for p in m.polygons]
+            obstacles.append(BVHTree.FromPolygons(pts,faces))
+        e.to_mesh_clear()
+    assert obstacles
+    def clear_core(x,y,r):
+        if abs(x)>190-r or abs(y)>181-r:return False
+        if any(a-r<=x<=b+r and c-r<=y<=d+r for a,b,c,d in boxes):return False
+        if abs(x)<22 and y<-93:return False
+        for dx,dy in [(0,0),(r,0),(-r,0),(0,r),(0,-r),(r*.707,r*.707),(-r*.707,r*.707),(r*.707,-r*.707),(-r*.707,-r*.707)]:
+            for tree in obstacles:
+                if tree.ray_cast(Vector((x+dx,y+dy,100)),Vector((0,0,-1)),200)[0] is not None:return False
+        return True
+    for o in common:
+        if clear_core(o.location.x,o.location.y,6.0):
+            f=rng.uniform(1.06,1.25);o.scale=tuple(v*f for v in o.scale)
+    # Fill selected quiet common gaps and irregular river-side groves, not
+    # the roads/working parcels. Forest has a few mature crowns over younger
+    # trees and open clearings. Use linked instances only.
+    col=bpy.data.collections.new('G1 final shared landscape groves');sc.collection.children.link(col)
+    occupied=[(o.location.x,o.location.y) for o in sc.objects if o.instance_type=='COLLECTION' and o.instance_collection and not o.hide_render and not o.name.startswith('SITE_')]
+    added=[]
+    def add(x,y,f,core):
+        r=6.0 if core else 9.0
+        if core:
+            if not clear_core(x,y,r):return False
+        else:
+            # preserve original 26-wide river plus bank clearance
+            dist=min(math.hypot(abs(x)-210,max(y-200,0)),math.hypot(max(abs(x)-210,0),y-200))
+            if dist<24 or (abs(x)<26 and y<-150) or (abs(x)<192 and abs(y)<183):return False
+        if any((x-a)**2+(y-b)**2<(5.7 if core else 7.0)**2 for a,b in occupied):return False
+        p,scale=rng.choice(proto_scales)
+        o=bpy.data.objects.new('G1 final linked grove canopy',None);col.objects.link(o)
+        o.instance_type='COLLECTION';o.instance_collection=p;o.location=(x,y,-.21)
+        o.scale=tuple(v*f for v in scale);o.rotation_euler.z=rng.random()*math.tau
+        occupied.append((x,y));added.append({'xy':[x,y],'scale':f,'core':core});return True
+    # Deliberately use asymmetric natural corridors between existing sites,
+    # with placement rejection against the actual road meshes.
+    for cx,cy,rx,ry in [(-171,72,11,70),(169,73,13,65),(-170,-52,12,57),(169,-78,13,54),(-48,-113,22,22),(51,-113,22,21),(-49,82,20,12),(45,81,18,13),(-50,0,20,8),(52,8,21,12),(-50,-68,19,11),(54,-67,19,12),(-94,160,52,10),(96,161,48,9)]:
+        for _ in range(22):
+            if sum(v['core'] for v in added)>=52:break
+            t=math.sqrt(rng.random());a=rng.random()*math.tau
+            add(cx+rx*t*math.cos(a),cy+ry*t*math.sin(a),rng.uniform(.70,1.10),True)
+    for cx,cy,rx,ry in [(-253,-116,28,40),(-266,-10,37,44),(-252,112,27,49),(-156,245,49,20),(-25,257,44,25),(100,251,55,22),(260,134,28,48),(265,26,34,42),(254,-101,29,39),(-106,-220,43,28),(108,-224,41,28)]:
+        for _ in range(34):
+            if sum(not v['core'] for v in added)>=125:break
+            t=math.sqrt(rng.random());a=rng.random()*math.tau
+            add(cx+rx*t*math.cos(a),cy+ry*t*math.sin(a),rng.uniform(.85,1.70),False)
+    # Green meadow with richer, finer contrast. Edit only the two existing
+    # natural common-land materials; their original river blend is untouched.
+    for mat in [m for m in bpy.data.materials if m.name.startswith('G1 Natural shared meadow')]:
+        for node in mat.node_tree.nodes:
+            if node.type!='VALTORGB':continue
+            e=node.color_ramp.elements
+            if len(e)==4 and abs(e[0].position-.22)<.001 and abs(e[1].position-.44)<.001:
+                for stop,c in zip(e,[(.075,.080,.026),(.103,.145,.038),(.158,.235,.060),(.065,.142,.036)]):stop.color=(*c,1)
+    sun=next(o for o in sc.objects if o.type=='LIGHT' and o.data.type=='SUN')
+    sun.data.energy=3.35;sun.data.angle=math.radians(4.0);sun.data.color=(1,.94,.80)
+    bg=sc.world.node_tree.nodes.get('Background')
+    bg.inputs[0].default_value=(.76,.85,1,1);bg.inputs[1].default_value=.52
+    sc.view_settings.exposure=.60
+    sc.camera=sc.objects['whole sect game projection']
+    # Slightly tighter crop while retaining all thirteen compounds and the
+    # defining river. Existing azimuth and isometric view are preserved.
+    sc.camera.data.ortho_scale=525
+    bpy.context.view_layer.update()
+    assert locks()==before
+    sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True
+    sc.render.resolution_x=1280;sc.render.resolution_y=720;sc.render.resolution_percentage=100
+    if hasattr(sc.render.image_settings,'media_type'):sc.render.image_settings.media_type='IMAGE'
+    sc.render.image_settings.file_format='PNG'
+    sc.render.filepath=str(out/'01_G1_FINAL_BEAUTY.png')
+    bpy.ops.render.render(write_still=True)
+    rec={'revision':'G1_FINAL_BEAUTY_REVIEW','source_sha256':pin,'source_artifact':17899783254,'locked_sites_candidate':before,
+         'river':old['river'],'terrain_z':old['terrain_z'],'added_common_groves':added,
+         'render_sha256':sha(out/'01_G1_FINAL_BEAUTY.png'),'status':'REVIEW_ONLY_NOT_OWNER_LOCKED'}
+    target=out/'TSM_G1_FINAL_BEAUTY_CANDIDATE.blend'
+    bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
+    rec['master_sha256']=sha(target);(out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
+    print('G1_FINAL_BEAUTY_RENDER',len(added),flush=True)
+
+if src.name=='TSM_G1_NATURAL_WHOLE_SECT_CANDIDATE.blend':
+    g1_final_beauty()
+    sys.exit(0)
+
 import scatter,gn_builder,build_pbr_material,bake_maps,turntable,render_batch
 # G1 Imperial Grid — exact R1 planar layout; source-only, no gameplay promotion.
 def g1_imperial_grid():
