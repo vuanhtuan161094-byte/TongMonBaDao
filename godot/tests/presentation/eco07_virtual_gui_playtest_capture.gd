@@ -3090,6 +3090,88 @@ func _capture_golden_sect_art(out: String) -> bool:
     proof.close()
     return true
 
+# Optional extension of the existing real-scene native evidence route.
+# Runs only after canonical MAP01 restore, never fabricates controls or state.
+func _cj13_profile_roundtrip(out: String, panel: Control, recipe: Button) -> bool:
+    var living = load("res://src/presentation/uiux/celestial_jade_living_v2.gd")
+    var fonts = load("res://src/presentation/uiux/sect_ui_theme_v1.gd")
+    var celestial = living.review_profile("celestial")
+    var imperial = living.review_profile("imperial_profile")
+    if celestial.style_id != "celestial_jade" or imperial.style_id != "imperial_reference" or celestial == imperial:
+        return _fail("CJ13 missing independent style resources")
+    var presets := {"XS":Vector2(260,180),"S":Vector2(420,300),"M":Vector2(640,460),"L":Vector2(900,590),"XL":Vector2(1280,720)}
+    for profile in [celestial,imperial]:
+        if profile.modules.size() != 12:
+            return _fail("CJ13 incomplete style contract")
+        for id in presets:
+            if living.window_size(profile,id) != presets[id]:
+                return _fail("CJ13 window preset mismatch: "+str(id))
+        if living.window_size(profile,"assignment") != presets["M"]:
+            return _fail("CJ13 assignment family mismatch")
+    var cj_theme: Theme = living.native_component_theme(fonts.profile_font(celestial,"body"),fonts.profile_font(celestial,"strong"),celestial)
+    var imp_theme: Theme = living.native_component_theme(fonts.profile_font(imperial,"body"),fonts.profile_font(imperial,"strong"),imperial)
+    if cj_theme == imp_theme or recipe.theme != cj_theme:
+        return _fail("CJ13 profile theme cache or native recipe binding mismatch")
+    for theme in [cj_theme,imp_theme]:
+        for role in ["CJNativePrimary","CJNativeTab","CJNativeTabSelected"]:
+            for state_key in ["normal","hover","pressed","hover_pressed","disabled","focus"]:
+                if not theme.has_stylebox(state_key,role):
+                    return _fail("CJ13 missing button visual state: "+role+"/"+state_key)
+        for role in ["OptionButton","CheckButton","CheckBox"]:
+            for state_key in ["normal","hover","pressed","disabled","focus"]:
+                if not theme.has_stylebox(state_key,role):
+                    return _fail("CJ13 missing native control style: "+role+"/"+state_key)
+    var cj_shell: StyleBox = panel.get_theme_stylebox("panel")
+    var old_audio: String = OS.get_environment("TMB_UI_AUDIO")
+    OS.set_environment("TMB_UI_AUDIO","1")
+    living.bind_native_audio(recipe,celestial)
+    var count: int = recipe.pressed.get_connections().size()
+    living.bind_native_audio(recipe,celestial)
+    if not recipe.has_meta("cj12_audio_callback") or recipe.pressed.get_connections().size() != count:
+        OS.set_environment("TMB_UI_AUDIO",old_audio)
+        return _fail("CJ13 audio opt-in missing or duplicate callback")
+    living.clear_native_audio(recipe)
+    OS.set_environment("TMB_UI_AUDIO",old_audio)
+    if recipe.has_meta("cj12_audio_callback"):
+        return _fail("CJ13 audio binding not restored")
+    # Switch via existing host route and native screen. Restore Celestial before
+    # continuing the original recipe action and hunt capture.
+    OS.set_environment("TMB_ALCHEMY_UI_DIRECTION","imperial_profile")
+    screen.call("_close_top_management_screen")
+    screen.call("_bottom_action","home")
+    for i in range(5):
+        await process_frame
+    screen.call("_open_player_building",SectMapPresentation.DEST_ALCHEMY_HALL)
+    for i in range(5):
+        await process_frame
+    var imp_recipe := screen.find_child("AlchemyPilotChooseRecipe",true,false) as Button
+    var imp_panel := screen.find_child("BuildingOperationPanel",true,false) as Control
+    if imp_recipe == null or imp_panel == null or imp_recipe.theme != imp_theme or imp_panel.get_theme_stylebox("panel") == cj_shell:
+        OS.set_environment("TMB_ALCHEMY_UI_DIRECTION","celestial")
+        return _fail("CJ13 Imperial native binding or frame isolation failed")
+    if imp_recipe.has_meta("cj12_audio_callback"):
+        OS.set_environment("TMB_ALCHEMY_UI_DIRECTION","celestial")
+        return _fail("CJ13 Imperial must remain silent")
+    var captured: bool = await _capture(out.path_join("04b_cj13_imperial.png"))
+    OS.set_environment("TMB_ALCHEMY_UI_DIRECTION","celestial")
+    if not captured:
+        return false
+    screen.call("_close_top_management_screen")
+    screen.call("_bottom_action","home")
+    for i in range(5):
+        await process_frame
+    screen.call("_open_player_building",SectMapPresentation.DEST_ALCHEMY_HALL)
+    for i in range(5):
+        await process_frame
+    var returned := screen.find_child("AlchemyPilotChooseRecipe",true,false) as Button
+    var returned_panel := screen.find_child("BuildingOperationPanel",true,false) as Control
+    if returned == null or returned_panel == null or returned.theme != cj_theme or returned_panel.get_theme_stylebox("panel") != cj_shell:
+        return _fail("CJ13 Celestial roundtrip cache/skin restore failed")
+    if not await _capture(out.path_join("04c_cj13_celestial_return.png")):
+        return false
+    print("CJ13_PROFILE_ROUNDTRIP_PASS: native frame, cache, states, sizes, audio binding")
+    return true
+
 func _capture_ui_foundation(out: String) -> bool:
     # Real rendered native scene is mandatory, not merely imported artwork.
     var world := screen.get("iso_world") as SectIsometricWorldV1
@@ -3172,6 +3254,12 @@ func _capture_ui_foundation(out: String) -> bool:
         print("CJ06_CELESTIAL_NATIVE_ACTIVE shell=%s recipe=%s" % [str(alchemy_panel.size),str(recipe_button.size)])
     if not await _capture(out.path_join("04_foundation_alchemy_overview.png")):
         return false
+    if OS.get_environment("TMB_CJ13_PROFILE_REVIEW") == "1":
+        if not await _cj13_profile_roundtrip(out,alchemy_panel,recipe_button):
+            return false
+        recipe_button = screen.find_child("AlchemyPilotChooseRecipe",true,false) as Button
+        if recipe_button == null or not recipe_button.is_visible_in_tree():
+            return _fail("CJ13 Celestial recipe action missing after roundtrip")
     await _v9_click_roof(recipe_button)
     for i in range(5):
         await process_frame

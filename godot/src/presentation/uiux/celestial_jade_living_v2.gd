@@ -70,9 +70,12 @@ static func component_theme(body: Font, profile: Resource = null) -> Theme:
         track.content_margin_top = breadth*0.5 if type_name == "HScrollBar" else 1.0
         track.content_margin_bottom = track.content_margin_top
         theme.set_stylebox("scroll",type_name,track)
-        theme.set_stylebox("grabber",type_name,dark)
-        theme.set_stylebox("grabber_highlight",type_name,selected)
-        theme.set_stylebox("grabber_pressed",type_name,dark)
+        var margins := Vector4(breadth*0.5,1,breadth*0.5,1) if type_name == "VScrollBar" else Vector4(1,breadth*0.5,1,breadth*0.5)
+        var thumb: StyleBoxFlat = _compact_flat(p.tint("jade"),p.tint("dark_edge"),4,margins)
+        var thumb_hover: StyleBoxFlat = _compact_flat(p.tint("selected"),p.tint("gold"),4,margins)
+        theme.set_stylebox("grabber",type_name,thumb)
+        theme.set_stylebox("grabber_highlight",type_name,thumb_hover)
+        theme.set_stylebox("grabber_pressed",type_name,thumb)
     for type_name in ["HSlider","VSlider"]:
         theme.set_stylebox("slider",type_name,quiet)
         theme.set_stylebox("grabber_area",type_name,dark)
@@ -387,6 +390,9 @@ static func clear_legacy_title_art(label: Label) -> void:
 # Use the existing exact output Q, not a newly assigned rarity.
 static func native_quality_frame(icon: TextureRect, quality: int, profile: Resource = null) -> void:
     if quality < 1 or quality > 4:
+        var previous := icon.get_node_or_null("CJ08QualityRim") as TextureRect
+        if previous != null:
+            previous.hide()
         return
     var p: ArtProfile = _profile(profile)
     var art := native_texture("quality_frame",p)
@@ -657,14 +663,20 @@ static func window_size(profile: Resource, family: String) -> Vector2:
     var layout: Dictionary = _profile(profile).section("layout")
     var families: Dictionary = layout.get("families",{})
     var sizes: Dictionary = layout.get("window_sizes",{})
-    return _vec(sizes.get(str(families.get(family,"M")),[640,460]))
+    var size_id: String = family if sizes.has(family) else str(families.get(family,"M"))
+    return _vec(sizes.get(size_id,[640,460]))
 
 static func native_popup_motion(control: Control, reduced: bool, profile: Resource) -> void:
     var p: ArtProfile = _profile(profile)
     var spec: Dictionary = p.section("motion")
+    var old_tween := control.get_meta("cj13_popup_tween",null) as Tween if control.has_meta("cj13_popup_tween") else null
+    if old_tween != null and old_tween.is_valid():
+        old_tween.kill()
     control.pivot_offset = control.size*0.5
+    control.scale = Vector2.ONE
     control.modulate.a = 0.0
     var tween := control.create_tween()
+    control.set_meta("cj13_popup_tween",tween)
     tween.set_trans(Tween.TRANS_QUAD)
     tween.set_ease(Tween.EASE_OUT)
     if reduced:
@@ -679,14 +691,21 @@ static func native_popup_motion(control: Control, reduced: bool, profile: Resour
 # Explicit debug-only audition of original CJ02 selection audio. No new
 # command handler, global mixer, or default sound. Reversible on shared buttons.
 static func bind_native_audio(button: Button, profile: Resource) -> void:
-    clear_native_audio(button)
     var p: ArtProfile = _profile(profile)
     var spec: Dictionary = p.section("audio")
     if not OS.is_debug_build() or OS.get_environment("TMB_UI_AUDIO") != "1" or not bool(spec.get("enabled",false)):
+        clear_native_audio(button)
         return
     var path: String = str(spec.get("selection_stream",""))
     if path.is_empty() or not ResourceLoader.exists(path,"AudioStream"):
+        clear_native_audio(button)
         return
+    var binding_key: String = p.style_id+"|"+path+"|"+str(spec.get("volume_db",-18.0))
+    if button.get_meta("cj13_audio_key","") == binding_key and button.has_meta("cj12_audio_callback"):
+        var previous: Callable = button.get_meta("cj12_audio_callback")
+        if button.pressed.is_connected(previous):
+            return
+    clear_native_audio(button)
     var stream: AudioStream = ResourceLoader.load(path,"AudioStream") as AudioStream
     if stream == null:
         return
@@ -700,12 +719,15 @@ static func bind_native_audio(button: Button, profile: Resource) -> void:
     var callback: Callable = _play_selection.bind(button,player)
     button.pressed.connect(callback)
     button.set_meta("cj12_audio_callback",callback)
+    button.set_meta("cj13_audio_key",binding_key)
 
 static func _play_selection(button: Button, player: AudioStreamPlayer) -> void:
     if is_instance_valid(button) and is_instance_valid(player) and button.is_visible_in_tree() and not button.disabled:
         player.play()
 
 static func clear_native_audio(button: Button) -> void:
+    if button.has_meta("cj13_audio_key"):
+        button.remove_meta("cj13_audio_key")
     if button.has_meta("cj12_audio_callback"):
         var callback: Callable = button.get_meta("cj12_audio_callback")
         if button.pressed.is_connected(callback):

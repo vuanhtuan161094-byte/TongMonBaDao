@@ -1226,14 +1226,16 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         CJ02_LIVING.native_scroll(building_operation_live_scroll,body,profile)
     if building_operation_metrics != null:
         building_operation_metrics.position = Vector2(24,132)
-        building_operation_metrics.size = Vector2(1224,68)
+        var hud: Dictionary = _review_art_profile().section("hud") if _cj01_active() else {}
+        var metric_height: float = float(hud.get("metric_height",68))
+        building_operation_metrics.size = Vector2(1224,metric_height)
         for metric in building_operation_metrics.get_children():
             if metric is Control:
-                metric.custom_minimum_size.y = 68
+                metric.custom_minimum_size.y = metric_height
             var value := metric.find_child("MetricValue",true,false) as Label
             if value != null:
                 value.autowrap_mode = TextServer.AUTOWRAP_OFF
-                value.add_theme_font_size_override("font_size",23)
+                value.add_theme_font_size_override("font_size",int(hud.get("value_px",23)))
 
 # UI04 PREMIUM FACILITY. Read-only projection from the one selected BuildingState.
 # All selection/commands use the inherited scene controls; no new job or recipe authority.
@@ -1909,6 +1911,8 @@ func _facility04_portrait(parent: Node, actor: DiscipleState, site: BuildingStat
         note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     if extent.y > 100 and (not mine or extent.y >= 145):
         var level := _facility_dash_label(col,"Nghề Lv%d" % _facility04_prof_level(actor,site),11,Color("b8caba"))
+        if _cj01_active():
+            level.add_theme_color_override("font_color",_review_art_profile().tint("portrait_level"))
         level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     button.tooltip_text = "%s · Nghề Lv%d · Thể lực %.0f\n%s" % [actor.display_name,_facility04_prof_level(actor,site),actor.stamina,status]
     return button
@@ -2221,7 +2225,8 @@ func _facility_dash_label(parent: Node, content: String, font_size: int, color: 
     label.custom_minimum_size.y = font_size+5
     label.autowrap_mode = TextServer.AUTOWRAP_OFF
     label.add_theme_font_size_override("font_size",font_size)
-    label.add_theme_font_override("font",SECT_UI_THEME.font_face("strong" if font_size >= 18 else "body"))
+    var role: String = "strong" if font_size >= 18 else "body"
+    label.add_theme_font_override("font",SECT_UI_THEME.profile_font(_review_art_profile(),role) if _cj01_active() else SECT_UI_THEME.font_face(role))
     label.add_theme_color_override("font_color",color)
     label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     parent.add_child(label)

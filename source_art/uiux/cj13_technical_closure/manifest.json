@@ -1,0 +1,32 @@
+{
+  "status": "CJ12_COMPILE_PASS_CJ13_NATIVE_OPEN",
+  "intake_head": "192d1c502be24857427a0d860d01dbf8aa497927",
+  "prior": {
+    "run": 51880482027,
+    "job": 160398421111,
+    "conclusion": "success",
+    "strict_import": "success",
+    "direct_parser": "success",
+    "master_drive": "1tXCXTvkHnSJG98vN9P1uSLNfwf28jJY8",
+    "master_sha256": "e317485b546fae31bf92fd30083e40e22bbe9f437af2669f9f064f2707525f67"
+  },
+  "source_checks": {
+    "profiles": 2,
+    "modules_each": 12,
+    "window_sizes_each": 5,
+    "missing_non_font_references": 0,
+    "fonts": "existing build staging required"
+  },
+  "patch": [
+    "direct size IDs",
+    "quality rim cleanup",
+    "scroll thumb margins",
+    "popup tween reuse/reduced motion",
+    "idempotent audio binding",
+    "HUD size/portrait/font consumers",
+    "existing native roundtrip"
+  ],
+  "native_gate": "not verified: CI51798812878 native restore and capture skipped",
+  "native_review": "opt-in existing [ui-foundation-native] [cj06-native] [cj09-display] [cj13-profile], only after archive auth verified",
+  "rollout": false
+}

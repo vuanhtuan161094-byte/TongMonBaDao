@@ -657,6 +657,7 @@ jobs:
         env:
           TMB_ALCHEMY_UI_DIRECTION: ${{ contains(github.event.head_commit.message, '[cj06-native]') && 'celestial' || '' }}
           TMB_CJ09_FONT_CANDIDATE: ${{ contains(github.event.head_commit.message, '[cj06-native]') && contains(github.event.head_commit.message, '[cj09-display]') && 'charm' || '' }}
+          TMB_CJ13_PROFILE_REVIEW: ${{ contains(github.event.head_commit.message, '[cj13-profile]') && contains(github.event.head_commit.message, '[cj06-native]') && '1' || '' }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -674,6 +675,11 @@ jobs:
           test -s "$OUT/map-runtime-proof.json"
           grep -F 'FOUNDATION_CANONICAL_MAP_DRAWN' "$OUT/capture.log"
           test "$(find "$OUT" -maxdepth 1 -name '*foundation*.png' | wc -l)" -eq 6
+          if [[ "$TMB_CJ13_PROFILE_REVIEW" == "1" ]]; then
+            grep -F 'CJ13_PROFILE_ROUNDTRIP_PASS' "$OUT/capture.log"
+            test -s "$OUT/04b_cj13_imperial.png"
+            test -s "$OUT/04c_cj13_celestial_return.png"
+          fi
       - uses: actions/upload-artifact@v4
         if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-foundation-native]') }}
         with:
