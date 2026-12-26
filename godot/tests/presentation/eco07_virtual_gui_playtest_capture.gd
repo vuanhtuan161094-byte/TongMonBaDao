@@ -190,6 +190,18 @@ func _run() -> void:
         print("IMPERIAL_UI_FULL_DATA_CAPTURE PASS (synthetic fixture; visual only)")
         quit(0)
         return
+    # Existing facility review, focused on alchemy only. This is not the
+    # canonical Foundation/map acceptance mode above. No map evidence emitted.
+    if OS.get_environment("TMB_FACILITIES_ONLY") == "1" and OS.get_environment("TMB_FACILITY_FOCUS") == "alchemy":
+        if not await _capture_all_facilities(out,false):
+            return
+        screen.set("runtime_ready",false)
+        screen.queue_free()
+        await process_frame
+        _cleanup()
+        print("ALCHEMY_NATIVE_FACILITY_REVIEW_COMPLETE; canonical MAP01 and Web acceptance not tested")
+        quit(0)
+        return
     var cap := await _capture(out.path_join("00_map_1280x720.png"))
     if not cap:
         return
@@ -4068,6 +4080,9 @@ func _capture_all_facilities(out: String, include_ir02_motion: bool = true) -> b
         [SectMapPresentation.DEST_MEDICINE,"medicine"],
         [SectMapPresentation.DEST_GATE,"gate"]
     ]
+    var focus_alchemy: bool = OS.get_environment("TMB_FACILITIES_ONLY") == "1" and OS.get_environment("TMB_FACILITY_FOCUS") == "alchemy"
+    if focus_alchemy:
+        destinations = [[SectMapPresentation.DEST_ALCHEMY_HALL,"alchemy"]]
     for item in destinations:
         screen.call("_open_player_building",StringName(item[0]))
         if include_ir02_motion and str(item[1]) in ["mine","forest"] and OS.get_environment("TMB_UI_AUDIT") == "1":
@@ -4082,8 +4097,25 @@ func _capture_all_facilities(out: String, include_ir02_motion: bool = true) -> b
             var button := panel.find_child("FacilityTab_%d" % tab_index,true,false) as Button
             if button == null:
                 return _fail("Missing common facility tab: "+str(item[1]))
-            button.pressed.emit()
-            await process_frame
+            if focus_alchemy and tab_index == 1:
+                var recipe := screen.find_child("AlchemyPilotChooseRecipe",true,false) as Button
+                if recipe == null or not recipe.is_visible_in_tree() or recipe.disabled:
+                    return _fail("Alchemy focused review requires actual recipe button")
+                await _v9_click_roof(recipe)
+                for _frame in range(5):
+                    await process_frame
+                if int(screen.get("_facility_tab_index")) != 1 or str(screen.get("_facility_action_section")) != "production":
+                    return _fail("Alchemy focused review recipe click did not open production")
+            else:
+                button.pressed.emit()
+                await process_frame
+            if focus_alchemy and tab_index == 0:
+                var recipe := screen.find_child("AlchemyPilotChooseRecipe",true,false) as Button
+                var title := screen.get("building_operation_title") as Label
+                if recipe == null or not recipe.is_visible_in_tree() or recipe.theme_type_variation != &"CJNativePrimary" or not panel.get_theme_stylebox("panel") is StyleBoxTexture:
+                    return _fail("Alchemy focused review: actual Celestial native theme missing")
+                if title == null or title.get_theme_font("font").resource_path != "res://art/uiux/fonts/Charm-Bold.ttf":
+                    return _fail("Alchemy focused review: approved Charm display font missing")
             if StringName(item[0]) in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_SPIRIT_FIELD] and tab_index == 1:
                 var status_name := "MineUpgradeStatus" if StringName(item[0]) == SectMapPresentation.DEST_MINE else "UpgradeStatus_spirit_field_001"
                 var upgrade_status := screen.find_child(status_name,true,false) as Label
@@ -4102,6 +4134,14 @@ func _capture_all_facilities(out: String, include_ir02_motion: bool = true) -> b
                     return _fail("FG06 utility summary outside viewport: "+str(item[1]))
             if not await _capture(out.path_join("facility_%s_%d.png" % [str(item[1]),tab_index])):
                 return false
+    if focus_alchemy:
+        var world := screen.get("iso_world") as SectIsometricWorldV1
+        var receipt := FileAccess.open(out.path_join("alchemy-review-scope.json"),FileAccess.WRITE)
+        if receipt == null:
+            return _fail("Alchemy focused review receipt unavailable")
+        receipt.store_string(JSON.stringify({"scope":"native_facility_ui_review_only","canonical_map_acceptance":false,"web_acceptance":false,"save":"isolated starter fixture","map_native_active":world != null and world.imperial_native_active,"profile":"celestial","display_font":"Charm-Bold.ttf","viewport":[1280,720],"recipe_command":"production tab via actual pointer input","files":["facility_alchemy_0.png","facility_alchemy_1.png","facility_alchemy_2.png"]}))
+        receipt.close()
+        return true
     for special in [[SectMapPresentation.DEST_RESIDENCE,"residence","DaiDienScreenV1"],
             [SectMapPresentation.DEST_GUIDANCE,"guidance","DanTienScreenV2"]]:
         screen.call("_open_player_building",StringName(special[0]))

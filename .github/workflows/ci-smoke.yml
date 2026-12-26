@@ -687,6 +687,38 @@ jobs:
           path: ${{ runner.temp }}/ui-foundation-evidence/
           if-no-files-found: warn
           retention-days: 14
+      # Scoped reuse of the historical TMB_FACILITIES_ONLY native route.
+      # UI-only evidence; never replaces Foundation canonical MAP01 or Web gates.
+      - name: Existing native facility capture focused on Alchemy
+        if: ${{ success() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-alchemy-review]') && !contains(github.event.head_commit.message, '[ui-foundation-native]') }}
+        timeout-minutes: 10
+        env:
+          TMB_ALCHEMY_UI_DIRECTION: celestial
+          TMB_CJ09_FONT_CANDIDATE: charm
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          OUT="$RUNNER_TEMP/ui-alchemy-review"
+          mkdir -p "$OUT"
+          printf 'source_sha=%s\n' "$GITHUB_SHA" > "$OUT/source-sha.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          DATA="$(mktemp -d "$RUNNER_TEMP/ui-alchemy.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          XDG_DATA_HOME="$DATA" TMB_FACILITIES_ONLY=1 TMB_FACILITY_FOCUS=alchemy LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 180s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/capture.log"
+          grep -F 'ALCHEMY_NATIVE_FACILITY_REVIEW_COMPLETE' "$OUT/capture.log"
+          test -s "$OUT/alchemy-review-scope.json"
+          test "$(find "$OUT" -maxdepth 1 -name 'facility_alchemy_*.png' | wc -l)" -eq 3
+          (cd "$OUT" && sha256sum facility_alchemy_*.png alchemy-review-scope.json source-sha.txt > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-alchemy-review]') && !contains(github.event.head_commit.message, '[ui-foundation-native]') }}
+        with:
+          name: ui-alchemy-review-${{ github.sha }}
+          path: ${{ runner.temp }}/ui-alchemy-review/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Explicit Imperial native spatial numerical contract
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-spatial-qa]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_space_test.gd

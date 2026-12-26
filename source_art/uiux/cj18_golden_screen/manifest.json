@@ -75,5 +75,16 @@
     "local_part_started": false,
     "native_capture": "NOT_RUN",
     "new_ci": false
+  },
+  "facility_review": {
+    "status": "SOURCE_PREPARED_NATIVE_PENDING",
+    "intake_head": "f6e16b91a3f318a76030c4950bdd4b54d128e21a",
+    "prior_local_receipt": "1X96SoTRDBaXTkl4m7mmWNVJUv5fXFT5L",
+    "mode": "existing TMB_FACILITIES_ONLY with alchemy focus",
+    "tag": "[ui-alchemy-review]",
+    "scope": "real isolated starter OneGame facility UI; map provenance recorded; not canonical MAP01 or Web acceptance",
+    "foundation_gate": "unchanged",
+    "new_framework": false,
+    "source_artwork_changed": false
   }
 }
