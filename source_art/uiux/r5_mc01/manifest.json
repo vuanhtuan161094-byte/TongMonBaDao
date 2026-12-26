@@ -1,0 +1,38 @@
+{
+  "status": "SOURCE_CANDIDATE_ONLY",
+  "intake_head": "91a2319761d8105b10cced87e00ccdbacc5f6184",
+  "source_zip_drive_id": "1Y58VckdVNXP6aMey9cruaqtPkFoKeVOg",
+  "source_zip_sha256": "80ffbf094456e9bae7db70caf13eb0ce77f909f0426c5a99b319c524ce83efd7",
+  "source_art_drive_id": "1AtTgUxbmcQBZcJ543GUfy2QNEhHC18vX",
+  "source_art_sha256": "d82ab780681ba8f94da33c49be890c4c5a86c461b95dfc4536659a7561348cec",
+  "texture_sha256": "e05c59e5ab1365981fab1dedc9c620e7e84bf52f963dde00f26a30eb631c89a2",
+  "logical_rect": [
+    200,
+    54,
+    910,
+    561
+  ],
+  "texture_dimensions": [
+    963,
+    567
+  ],
+  "overflow_ltrb": [
+    25,
+    0,
+    28,
+    6
+  ],
+  "nine_slice_ltrb": [
+    220,
+    171,
+    220,
+    167
+  ],
+  "source_blobs": {
+    "godot/art/uiux/r5_mc01/frame.png": "1a2f5d151e25558654bdadc578758cc6ed5271c8",
+    "godot/src/presentation/uiux/r5_mc01_frame.gd": "2f2f51b627d4d99843d8296dde47863739e1afb4",
+    "godot/src/presentation/uiux/profiles/r5_mc01_frame.tres": "acc569713762f05c9f33736b2429031f19aac5cd",
+    "godot/scenes/uiux/r5_mc01_window_frame.tscn": "6f7acabad9137e77ae32434a4032fbc7dad6313b"
+  },
+  "limitations": "Existing factory reused. No ART05 host changes; no native/Web render; Visual Sync and CI252 gates unchanged. Owner visual approval OPEN. Editable source in private ZIP is partitioned flattened artwork, not independent hidden layers."
+}

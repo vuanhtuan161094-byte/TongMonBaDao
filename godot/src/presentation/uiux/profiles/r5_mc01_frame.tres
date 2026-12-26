@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/uiux/ui_art_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+style_id = "r5_mc01_frame_candidate"
+modules = {
+"frames": {
+"layered": false,
+"large_min": [440, 338],
+"textures": {"panel_jade": "res://art/uiux/r5_mc01/frame.png"},
+"slices": {"panel_jade": [220, 171, 220, 167]}
+},
+"controls": {"style_content_margins": {"panel_jade": [0, 0, 0, 0]}}
+}
