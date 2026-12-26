@@ -189,6 +189,14 @@
     "new_artwork": 0,
     "canonical_map": false,
     "web": false,
-    "beauty": "OPEN"
+    "beauty": "OPEN",
+    "candidate_commit": "f5b8ba598f7ee2ff33e5b669499406ae395dcefe",
+    "candidate_ci": 51899955948,
+    "master": {
+      "drive_id": "1anKUo2X6VZLmkCYQS91yKDKn9IYY36cM",
+      "sha256": "de6af0783ff543940fabfdd6391cb7fd9869246116f293aac78bda9dc935e9c6",
+      "bytes": 4626376,
+      "contents": "unchanged editable CJ17 and CJ18 correction archives, geometry receipt; canonical editable GDScript in GitHub commit, not copied"
+    }
   }
 }
