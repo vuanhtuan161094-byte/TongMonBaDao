@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[r18-review-inputs]') && !contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]') && !contains(github.event.head_commit.message, '[shenhe-material-source-transport]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[r18-review-inputs]') && !contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]') && !contains(github.event.head_commit.message, '[shenhe-material-source-transport]') && !contains(github.event.head_commit.message, '[shenhe-native-source-recovery]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -2794,4 +2794,157 @@ jobs:
             r18-scripts.tar.gz
             r18-scripts.sha256
           retention-days: 3
+          if-no-files-found: error
+
+  shenhe-native-source-recovery:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[shenhe-native-source-recovery]') }}
+    runs-on: windows-2022
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            tools/game-production/character-studio/wk_r2_review_public.pem
+      - name: Resolve pinned playable index and recover exact native blocks
+        run: |
+          python - <<'PY'
+          import os, json, pathlib, urllib.request, hashlib, subprocess, re, zipfile, shutil, concurrent.futures
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"shenhe-native-24"
+          root.mkdir(exist_ok=True)
+          blocks_dir=root/"blocks"; blocks_dir.mkdir(exist_ok=True)
+          export_dir=root/"exports"; export_dir.mkdir(exist_ok=True)
+          idx_pin="d279c54b0d4edbffa13e971eceab12d8962b3bd1"
+          tool_pin="d09a810416efc301c32ee335233203f6c5de90c9"
+          idx_url="https://raw.githubusercontent.com/Escartem/GIAssetLibIndexes/"+idx_pin+"/hk4e24.index"
+          def read_url(url, limit):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"TMB-native-research/1.0"}),timeout=35) as f:
+                  data=f.read(limit+1)
+              if len(data)>limit: raise ValueError("download exceeded bound")
+              return data
+          b=read_url(idx_url,12000000)
+          assert len(b)==11693600 and hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()=="5ac68d78d573135f8f94c6642241b92ce3dc8850"
+          assert b[:4]==b"GIAL" and b[6:8]==b"10"
+          pos=10
+          def val(n):
+              global pos
+              v=int.from_bytes(b[pos:pos+n],"little");pos+=n;return v
+          def raw(n):
+              global pos
+              v=b[pos:pos+n].rstrip(b"\0").decode("utf-8");pos+=n;return v
+          game=raw(4);version=raw(4);build=raw(val(1));assert game=="hk4e" and version=="2.4" and build=="20211225051318_JHACtHpvJ2yRaZH0"
+          n,w=val(1),val(1);types={}
+          for _ in range(n):
+              i=val(3);types[i]=raw(w)
+          n,w=val(3),val(1);sources={}
+          for _ in range(n):
+              i=val(3);folder=val(1);name=raw(w);size=val(4);sources[i]={"folder":str(folder).zfill(2),"block":name,"size":size}
+          n,w=val(3),val(1);containers={}
+          for _ in range(n):
+              i=val(3);containers[i]=raw(w)
+          n=val(3);rows=[];shared=[];npc=[]
+          for _ in range(n):
+              name=raw(val(1));kind=types[val(3)];source=sources[val(3)];container=containers[val(3)]
+              if kind not in ("AnimationClip","Animator","Avatar","AnimatorController","AnimatorOverrideController"):continue
+              row={"name":name,"type":kind,"container":container,"source":source}
+              if name.startswith(("Ani_Avatar_Lady_Pole_Shenhe","Avatar_Lady_Pole_Shenhe")):rows.append(row)
+              elif re.match(r"Ani_Avatar_Lady_(?:Standby|WeaponStandby|WalkCycle|RunCycle|SprintCycle|RunBS|SprintBS)(?:\+Mirror)?$",name):shared.append(row)
+              elif "shenhe" in name.lower():npc.append(row)
+          assert pos==len(b) and len(rows)==189
+          selected={r["source"]["block"]:r["source"] for r in rows+shared}
+          assert sum(s["size"] for s in selected.values())<80000000
+          receipt={"status":"INDEX_READ","version":version,"index":{"repo":"Escartem/GIAssetLibIndexes","pin":idx_pin,"sha256":hashlib.sha256(b).hexdigest(),"entries":n},"extractor":{"repo":"Escartem/GIAssetLib","pin":tool_pin},"playable":rows,"body_candidates":shared,"other_shenhe":npc,"blocks":[],"exports":[],"curve_verification":"NOT_YET_DECODED"}
+          def save():
+              (root/"receipt.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding="utf-8")
+          save()
+          base="https://autopatchhk.yuanshen.com/client_app/download/pc_zip/"+build+"/ScatteredFiles/GenshinImpact_Data/StreamingAssets/AssetBundles/blocks/"
+          def acquire(s):
+              url=base+s["folder"]+"/"+s["block"]+".blk"
+              row={**s,"source_url":url}
+              try:
+                  data=read_url(url,s["size"])
+                  if len(data)!=s["size"]:raise ValueError("size mismatch: "+str(len(data)))
+                  (blocks_dir/(s["block"]+".blk")).write_bytes(data)
+                  row.update(status="DOWNLOADED_SIZE_VERIFIED",sha256=hashlib.sha256(data).hexdigest())
+              except Exception as e:row.update(status="DOWNLOAD_FAILED",error=str(e)[:400])
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:receipt["blocks"]=list(pool.map(acquire,selected.values()))
+          save()
+          downloaded=[x for x in receipt["blocks"] if x["status"]=="DOWNLOADED_SIZE_VERIFIED"]
+          print("INDEX",n,"PLAYABLE",len(rows),"BODY_CANDIDATES",len(shared),"DOWNLOADED",len(downloaded),"/",len(selected))
+          if not downloaded:
+              receipt["status"]="SOURCE_UNAVAILABLE";save();raise SystemExit(0)
+          receipt["status"]="NATIVE_BLOCKS_RECOVERED";save()
+          tool_dir=pathlib.Path(os.environ["RUNNER_TEMP"])/"GIAssetLib-pinned"
+          tool_dir.mkdir(exist_ok=True)
+          try:
+              subprocess.run(["git","init",str(tool_dir)],check=True,capture_output=True,timeout=30)
+              subprocess.run(["git","-C",str(tool_dir),"-c","credential.helper=","fetch","--depth=1","https://github.com/Escartem/GIAssetLib.git",tool_pin],check=True,capture_output=True,timeout=100)
+              subprocess.run(["git","-C",str(tool_dir),"checkout","--detach","FETCH_HEAD"],check=True,capture_output=True,timeout=30)
+              assert subprocess.check_output(["git","-C",str(tool_dir),"rev-parse","HEAD"],text=True).strip()==tool_pin
+              exe=tool_dir/"studio"/"AssetStudio.CLI.exe"
+              assert exe.is_file()
+              env={k:v for k,v in os.environ.items() if k.upper() in ("PATH","PATHEXT","SYSTEMROOT","WINDIR","TEMP","TMP","USERPROFILE","LOCALAPPDATA","APPDATA","PROGRAMFILES","PROGRAMFILES(X86)","PROGRAMDATA","SYSTEMDRIVE","COMSPEC","DOTNET_ROOT")}
+              h=subprocess.run([str(exe),"--help"],cwd=str(exe.parent),env=env,capture_output=True,text=True,errors="replace",timeout=30)
+              helptext=h.stdout+"\n"+h.stderr
+              (root/"cli-help.txt").write_text(helptext,encoding="utf-8")
+              if "--export_type" not in helptext:raise RuntimeError("bundled CLI does not expose verified export mode")
+              for row in downloaded:
+                  name=row["block"]
+                  out=export_dir/name;out.mkdir(exist_ok=True)
+                  filt="Shenhe" if any(r["source"]["block"]==name for r in rows) else "Ani_Avatar_Lady_"
+                  for typ,mode in [("AnimationClip","Dump"),("Animator","Dump"),("Avatar","Dump"),("AnimatorController","Dump")]:
+                      dest=out/(typ+"-"+mode);dest.mkdir(exist_ok=True)
+                      args=[str(exe),str(blocks_dir/(name+".blk")),str(dest),"--game","GI","--types",typ,"--names",filt,"--group_assets","None","--export_type",mode]
+                      try:
+                          rr=subprocess.run(args,cwd=str(exe.parent),env=env,capture_output=True,text=True,errors="replace",timeout=60)
+                          log=(rr.stdout+"\n"+rr.stderr)
+                          files=[p for p in dest.rglob("*") if p.is_file()]
+                          entry={"block":name,"type":typ,"mode":mode,"returncode":rr.returncode,"files":len(files),"bytes":sum(p.stat().st_size for p in files),"log_tail":log[-1500:]}
+                          receipt["exports"].append(entry)
+                      except Exception as e:receipt["exports"].append({"block":name,"type":typ,"mode":mode,"error":str(e)[:300]})
+                      save()
+              evidence=[]
+              for p in export_dir.rglob("*"):
+                  if not p.is_file() or p.stat().st_size>50000000:continue
+                  data=p.read_bytes()
+                  # Structural markers are evidence of serialized curves, not proof of reconstructed poses.
+                  marks=[m for m in ["m_MuscleClip","m_StreamedClip","m_DenseClip","m_ConstantClip","m_RotationCurves","m_PositionCurves","m_FloatCurves","m_ClipBindingConstant","m_AnimatorLayers"] if m.encode() in data]
+                  evidence.append({"path":str(p.relative_to(root)).replace("\\","/"),"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"serialized_markers":marks})
+              receipt["files"]=evidence
+              receipt["status"]="SERIALIZED_DUMP_CANDIDATES" if any(x["serialized_markers"] for x in evidence) else "NATIVE_BLOCKS_ONLY"
+              receipt["curve_verification"]="SERIALIZED_MARKERS_ONLY_NOT_DECOMPRESSED" if any(x["serialized_markers"] for x in evidence) else "NOT_YET_DECODED"
+          except Exception as e:
+              receipt["extractor_error"]=str(e)[:800]
+              receipt["status"]="NATIVE_BLOCKS_ONLY"
+          save()
+          print("RESULT",receipt["status"],"CURVES",receipt["curve_verification"],"EXPORTED_FILES",len(receipt.get("files",[])))
+          PY
+      - name: Seal recovery evidence for private archive
+        if: always()
+        run: |
+          python - <<'PY'
+          import os,pathlib,zipfile,subprocess,shutil
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"shenhe-native-24"
+          assert (root/"receipt.json").is_file()
+          dest=root.parent/"shenhe-native-24.zip"
+          with zipfile.ZipFile(dest,"w",zipfile.ZIP_DEFLATED) as z:
+              for p in root.rglob("*"):
+                  if p.is_file():z.write(p,p.relative_to(root))
+          cert=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"tools/game-production/character-studio/wk_r2_review_public.pem"
+          exe=shutil.which("openssl") or r"C:\Program Files\Git\usr\bin\openssl.exe"
+          subprocess.run([exe,"cms","-encrypt","-binary","-aes256","-in",str(dest),"-outform","DER","-out",str(root.parent/"shenhe-native-24.cms"),str(cert)],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shenhe-native-24-sealed-${{ github.sha }}
+          path: ${{ runner.temp }}/shenhe-native-24.cms
+          retention-days: 5
           if-no-files-found: error
