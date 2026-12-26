@@ -9,6 +9,12 @@ r=json.loads((p/'receipt.json').read_text())
 assert r['revision']=='G2_GOLDEN_PREMIUM_TALISMAN_ACADEMY_CANDIDATE' and r['planning_only'] and not r['new_map_placement']
 assert H(p/'01_GAME_SCALE.png')==r['images']['01_GAME_SCALE.png']
 assert H(next(p.glob('*.blend')))==r['master_sha256']
+# Refuse stale identity/non-rigid world matrices before a future depth consumer.
+cam=r['camera'];cm=np.asarray(cam['matrix_world'],dtype=np.float64)
+assert cm.shape==(4,4) and np.isfinite(cm).all()
+assert np.allclose(cm[:3,3],cam['location'],atol=1e-5,rtol=0), 'stale camera translation'
+assert np.allclose(cm[3],[0,0,0,1],atol=1e-6) and np.allclose(cm[:3,:3].T@cm[:3,:3],np.eye(3),atol=1e-5), 'non-rigid camera matrix'
+assert np.linalg.det(cm[:3,:3])>.9999, 'invalid camera rotation'
 def depth(name):
     f=OpenEXR.InputFile(str(p/name))
     try:

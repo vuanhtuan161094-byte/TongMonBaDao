@@ -922,7 +922,13 @@ def build(key):
         # native review. Actual scene distance, not guessed foliage mask.
         scene.camera=views[0][1]
         cam=scene.camera
-        rec['camera']={'location':list(cam.location),'rotation':list(cam.rotation_euler),'matrix_world':[[float(v) for v in row] for row in cam.matrix_world],'ortho_scale':cam.data.ortho_scale,'clip':[cam.data.clip_start,cam.data.clip_end],'size':[1280,720],'unit_per_pixel':cam.data.ortho_scale/1280}
+        # This scene is authored off the active context. matrix_world can be stale
+        # until its dependency graph is evaluated. These cameras are unparented,
+        # unconstrained and use authored Euler transforms; construct the exact TRS.
+        assert cam.parent is None and not cam.constraints and cam.rotation_mode=='XYZ'
+        camera_world=Matrix.LocRotScale(cam.location,cam.rotation_euler.to_quaternion(),cam.scale)
+        assert (camera_world.translation-cam.location).length<1e-6
+        rec['camera']={'location':list(cam.location),'rotation':list(cam.rotation_euler),'matrix_world':[[float(v) for v in row] for row in camera_world],'ortho_scale':cam.data.ortho_scale,'clip':[cam.data.clip_start,cam.data.clip_end],'size':[1280,720],'unit_per_pixel':cam.data.ortho_scale/1280}
         rec['fl02']={'size':[iw,ih],'bounds':[-hw,-hh,hw,hh],'density':[iw/W,ih/H],'source':'neutral EM01 actual bake, no double baked shadows','planning_units':True}
         for layer in scene.view_layers:layer.use_pass_z=True;layer.use_pass_object_index=True
         visible=[o for o in site.objects if o.type not in ('LIGHT','CAMERA') and not o.hide_render]
