@@ -1,0 +1,171 @@
+{
+  "reviewed_head": "fb40d7567b70a0bcc6aebb893fe1111fc4a01872",
+  "ci": 51718536469,
+  "checkpoint": "a02e8df29bdab546a002d8d00f94fc6e0064d340",
+  "scope": "Review archives only. No editable masters or independent weapon meshes verified. Research only, no commercial clearance. Blender/Godot acceptance pending.",
+  "motion_history": {
+    "scope": "R4 actual bake isolation blocker",
+    "prior_commit": "9c89b89abd82763c6c3da1ea63ea2a8c70d381aa",
+    "ci": 51728419587,
+    "artifact": 17826327208,
+    "verified_video_count": 9,
+    "verified_rig_weight_unchanged": 3,
+    "visual": "HOLD",
+    "max_stance_residual_h": {
+      "Shenhe": 0.0519637517,
+      "Jiyan": 0.3091092025,
+      "Jinxi": 0.3157301446
+    },
+    "max_leg_angle_deg": {
+      "Shenhe": 32.4733,
+      "Jiyan": 120.8245,
+      "Jinxi": 120.6377
+    },
+    "observed": [
+      "Jinxi attack camera cuts off head/weapon",
+      "Jinxi grip near guard; Shenhe shaft can intersect outfit",
+      "Jiyan grip preserved"
+    ],
+    "root_cause_candidate": "Original target keyframe_insert binds target action during donor sample loop at different frame clocks; pose assignment also replaced matrix scale. Correct deterministic execution first; effect must be measured.",
+    "changes": [
+      "Detach target action for all source sampling, store native local transforms, bake separately",
+      "Convert desired rotation to bone local basis with original location/scale preserved",
+      "Verify every baked frame against pre-bake joints; max error < 0.002 body height",
+      "Camera bounds across full baked sequence"
+    ],
+    "decision": "No HD 60 FPS release or Drive master until R4 preview is verified. Do not introduce extra motion or new rig. No cancellation or unrelated changes."
+  },
+  "archives": [
+    {
+      "actor": "Beidou",
+      "artifact": 17823065090,
+      "drive_name": "TMB_ARMED_Beidou_17823065090.zip",
+      "sha256": "a8b532109fe6f6e68ae4f2d18dad02595e7d2c962839cdb7115070823b68e689",
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "body": "Models/Characters/Beidou/Avatar_Lady_Claymore_Beidou_Remote (merge).fbx",
+      "weapons": [
+        "Models/Weapons/Claymore/Wolfmound/Equip_Claymore_Wolfmound.fbx"
+      ],
+      "label": "Wolfmound claymore"
+    },
+    {
+      "actor": "Keqing",
+      "artifact": 17822666433,
+      "drive_name": "TMB_ARMED_Keqing_17822666433.zip",
+      "sha256": "cc31cdb23b346d930e64e18a313732ad6385a740fca55416f7882d76b17181f5",
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "body": "Models/Characters/Keqing/Feather/NPC_Avatar_Girl_Sword_KeqingCostumeFeather_Edit (merge).fbx",
+      "weapons": [
+        "Models/Weapons/Sword/Narukami/Equip_Sword_Narukami.fbx"
+      ],
+      "label": "Narukami sword"
+    },
+    {
+      "actor": "Raiden",
+      "artifact": 17822582016,
+      "drive_name": "TMB_ARMED_Raiden_17822582016.zip",
+      "sha256": "f42b4665230abe5d6375fa19fb922b16fe88b34e341117e160b48408e38f036d",
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "body": "Models/Characters/Raiden Shogun/Cs_Avatar_Lady_Pole_Shougun (merge).fbx",
+      "weapons": [
+        "Models/Weapons/Pole/Narukami/Equip_Pole_Narukami.fbx"
+      ],
+      "label": "Narukami polearm"
+    },
+    {
+      "actor": "Jianxin",
+      "artifact": 17822428413,
+      "drive_name": "TMB_ARMED_Jianxin_17822428413.zip",
+      "sha256": "8eca6a8eeec3425ed4c58ed419715513f8152f452cfe8130623d76ba4901be4d",
+      "repo": "peroperoroooo/wuwa-assets",
+      "pin": "0d0990927a95f310951448d104b325099833745b",
+      "body": "Character/Jianxin/R2T1JianxinMd10011/Model/R2T1JianxinMd10011.psk",
+      "weapons": [
+        "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_L/Model/R5Knuckles004Md20001_L.psk",
+        "Weapon/Knuckles/R5Knuckles004/R5Knuckles004Md20001_R/Model/R5Knuckles004Md20001_R.psk"
+      ],
+      "label": "R5Knuckles004 pair"
+    },
+    {
+      "actor": "Shenhe",
+      "artifact": 17822376803,
+      "drive_name": "TMB_ARMED_Shenhe_17822376803.zip",
+      "sha256": "0be7c959f8f7cfb3b31d739abfc559ca172871549badb37ec2c0249c7b0e8418",
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "body": "Models/Characters/Shenhe/NPC_Avatar_Lady_Pole_Shenhe_Edit (merge).fbx",
+      "weapons": [
+        "Models/Weapons/Pole/Santika/Equip_Pole_Santika.fbx"
+      ],
+      "label": "Tuc Tai / Santika"
+    },
+    {
+      "actor": "Jinxi",
+      "artifact": 17822323099,
+      "drive_name": "TMB_ARMED_Jinxi_17822323099.zip",
+      "sha256": "41170c45025ff6d57769f99593fb337a65d82ed4e8fa689ae514702e5b6585cd",
+      "repo": "peroperoroooo/wuwa-assets",
+      "pin": "0d0990927a95f310951448d104b325099833745b",
+      "body": "Character/Jinxi/R2T1JinxiMd10011/Model/R2T1JinxiMd10011.psk",
+      "weapons": [
+        "Weapon/Knife/R5Knife004/R5Knife004Md20001/Model/R5Knife004Md20001.psk"
+      ],
+      "label": "R5Knife004 five-star broadblade candidate"
+    },
+    {
+      "actor": "Xiao",
+      "artifact": 17821703066,
+      "drive_name": "TMB_ARMED_Xiao_17821703066.zip",
+      "sha256": "667430bfd0f26009d663be24ad3fe27b7c711d46c56015782a96674ee6534e6f",
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "body": "Models/Characters/Xiao/Cs_Avatar_Boy_Pole_Xiao #1.fbx",
+      "weapons": [
+        "Models/Weapons/Pole/Morax/Equip_Pole_Morax.fbx"
+      ],
+      "label": "Morax polearm (source ID; exact display name pending)"
+    },
+    {
+      "actor": "Ayato",
+      "artifact": 17821563829,
+      "drive_name": "TMB_ARMED_Ayato_17821563829.zip",
+      "sha256": "0bca6c9621ade6c38bfd52b5943dcb5cd7ac476da486961a83a7f8a1170cb5be",
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "body": "Models/Characters/Kamisato Ayato/Avatar_Male_Sword_Ayato.fbx",
+      "weapons": [
+        "Models/Weapons/Sword/Mitsurugi/Equip_Sword_Mitsurugi.fbx"
+      ],
+      "label": "Mitsurugi sword (visual candidate)"
+    },
+    {
+      "actor": "Jiyan",
+      "artifact": 17821554491,
+      "drive_name": "TMB_ARMED_Jiyan_17821554491.zip",
+      "sha256": "0b762ca11e2ed010c5715bff6cb5fd8be02ed0735318488ce9f2b2948234b94f",
+      "repo": "peroperoroooo/wuwa-assets",
+      "pin": "0d0990927a95f310951448d104b325099833745b",
+      "body": "Character/Jiyan/R2T1JiyanMd10011/Model/R2T1JiyanMd10011.psk",
+      "weapons": [
+        "Weapon/Prop/Role/JiyanProp/R2T1JiyanQiangMd10011/Model/R2T1JiyanQiangMd10011.psk"
+      ],
+      "label": "Jiyan original spear prop"
+    },
+    {
+      "actor": "Zhongli",
+      "artifact": 17821254282,
+      "drive_name": "TMB_ARMED_Zhongli_17821254282.zip",
+      "sha256": "30e4923b2cb1ab9d7dcaa97a0db1f90551a38d9c22ec08946b5232b26006e50c",
+      "repo": "rayshire/GI_Assets",
+      "pin": "6a778708787b5c7abb0c2536f14a39b2f7f500ba",
+      "body": "Models/Characters/Zhongli/NPC_Avatar_Male_Pole_Zhongli_Edit (merge).fbx",
+      "weapons": [
+        "Models/Weapons/Pole/Kunwu/Equip_Pole_Kunwu.fbx"
+      ],
+      "label": "Vortex Vanquisher / Kunwu"
+    }
+  ]
+}
