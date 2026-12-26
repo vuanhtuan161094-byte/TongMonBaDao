@@ -99,6 +99,7 @@ jobs:
           test -n "$PYVER"
           python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsa-deps" 'Pillow==11.3.0'
       - name: Assemble HOLD compounds and render game-scale
+        id: blender_render
         env:
           TMB_G2_TALISMAN_REFINE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-talisman-refine]') && '1' || '0' }}
           TMB_G2_PREMIUM: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-premium]') && '1' || '0' }}
@@ -118,6 +119,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
           bash tools/qa/install_godot_linux.sh
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
           P="$RUNNER_TEMP/tsa-output/talisman_study"
           TMB_G2_PREMIUM_LAYER_ROOT="$P" LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$P" 2>&1 | tee "$P/native-layer.log"
           grep 'G2_PREMIUM_LAYER_CAPTURE_PASS' "$P/native-layer.log"
@@ -158,7 +162,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: ${{ success() && matrix.group == 'G2' }}
+        if: ${{ always() && steps.blender_render.outcome == 'success' && matrix.group == 'G2' }}
         with:
           name: G2-editable-talisman_study-${{ github.sha }}
           path: |
@@ -177,4 +181,66 @@ jobs:
             ${{ runner.temp }}/tsa-output/formation_study/FL02_SITE_ARTWORK.png
             ${{ runner.temp }}/tsa-output/formation_study/receipt.json
           if-no-files-found: error
+          retention-days: 30
+
+  premium-native-retry:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && github.event_name == 'push' && contains(github.event.head_commit.message, '[g2-premium-native-retry]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore exact already rendered R3 beauty, no Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/premium-r3"
+          mkdir -p "$P"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17886044671/zip" > "$P/source.zip"
+          (cd "$P"; echo '11cf8968d9b13c6e6ba6663a11a6efa43b5a1c5ab54784cadadad6ea84c0856c  source.zip' | sha256sum -c -)
+          unzip -tq "$P/source.zip"
+          unzip -q "$P/source.zip" -d "$P"
+          python3 - "$P/talisman_study" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          r=json.loads((p/'receipt.json').read_text())
+          m=json.loads((p/'layer_manifest.json').read_text())
+          assert r['revision']=='G2_JX3D_PREMIUM_R3_SOURCE_CANDIDATE'
+          assert r['master_sha256']==m['source_master_sha256']=='7e059e7c57dd796b841defd6e992ee82d0c758e23e9e814244a7a977194d47e5'
+          assert [x['file'] for x in m['files']]==r['layer_order']
+          assert len(m['files'])==4 and not m['gameplay_active']
+          for x in m['files']:
+              assert hashlib.sha256((p/x['file']).read_bytes()).hexdigest()==x['sha256']==r['images'][x['file']]
+          PY
+      - name: Install and import existing Godot project before capture
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          bash tools/qa/install_godot_linux.sh
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/eco07_virtual_gui_playtest_capture.gd
+      - name: Actual native registered layer capture only
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/premium-r3/talisman_study"
+          OUT="$RUNNER_TEMP/premium-review"
+          mkdir -p "$OUT"
+          DATA="$(mktemp -d "$RUNNER_TEMP/premium-data.XXXXXX")"
+          trap 'rm -rf "$DATA"' EXIT
+          XDG_DATA_HOME="$DATA" TMB_G2_PREMIUM_LAYER_ROOT="$P" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=10s 300s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/eco07_virtual_gui_playtest_capture.gd -- "$OUT" 2>&1 | tee "$OUT/native-layer.log"
+          grep 'G2_PREMIUM_LAYER_CAPTURE_PASS' "$OUT/native-layer.log"
+          test -s "$OUT/05_GODOT_LAYER_COMPOSITE.png"
+          cp "$P/receipt.json" "$P/layer_manifest.json" "$OUT/"
+          (cd "$OUT"; sha256sum *.png *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: G2-premium-R3-native-retry-${{ github.sha }}
+          path: ${{ runner.temp }}/premium-review/
+          if-no-files-found: warn
           retention-days: 30
