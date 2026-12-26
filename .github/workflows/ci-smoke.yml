@@ -770,6 +770,45 @@ jobs:
           path: ${{ runner.temp }}/ui-mc01-feasibility/
           if-no-files-found: warn
           retention-days: 14
+      # Authoring-only Web export, distinct from canonical ONE GAME Web acceptance.
+      - name: Reuse pinned Godot Web templates for explicit native UI factory
+        if: ${{ success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-factory-v1]') }}
+        id: ui_factory_template_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/godot/export_templates/4.8.stable/web_nothreads_release.zip
+            ~/.local/share/godot/export_templates/4.8.stable/web_nothreads_debug.zip
+          key: tmb-godot-4.8-web-nothreads-release-debug-b8469c09-v1
+      - name: Native UI Factory V1 — actual private Web and Chromium authoring proof
+        if: ${{ success() && steps.foundation_parser.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-factory-v1]') }}
+        timeout-minutes: 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          OUT="$RUNNER_TEMP/ui-factory-v1"
+          mkdir -p "$OUT"
+          templates="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$templates"
+          if ! test -s "$templates/web_nothreads_release.zip" || ! test -s "$templates/web_nothreads_debug.zip"; then
+            curl -fL --retry 3 --connect-timeout 30 -o "$RUNNER_TEMP/tmb-godot/templates.tpz" "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz"
+            echo "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  $RUNNER_TEMP/tmb-godot/templates.tpz" | sha256sum -c -
+            for variant in release debug; do
+              unzip -p "$RUNNER_TEMP/tmb-godot/templates.tpz" "templates/web_nothreads_${variant}.zip" > "$templates/web_nothreads_${variant}.zip"
+            done
+          fi
+          unzip -tq "$templates/web_nothreads_release.zip" | tail -n 1
+          test -s "$templates/web_nothreads_debug.zip"
+          bash tools/ui/build_native_factory_v1.sh "$OUT" 2>&1 | tee "$OUT/build.log"
+          grep -F 'UI_FACTORY_WEB_REVIEW_COMPLETE' "$OUT/build.log"
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[ui-factory-v1]') }}
+        with:
+          name: ui-factory-v1-${{ github.sha }}
+          path: ${{ runner.temp }}/ui-factory-v1/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Explicit Imperial native spatial numerical contract
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-spatial-qa]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_space_test.gd
