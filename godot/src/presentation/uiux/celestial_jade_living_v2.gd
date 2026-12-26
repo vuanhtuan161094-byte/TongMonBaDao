@@ -150,12 +150,23 @@ static func set_frame_motion(panel: Panel, enabled: bool, animate: bool, clearan
             material.shader = ResourceLoader.load(shader_path,"Shader") as Shader
             strip.material = material
             panel.add_child(strip)
-            panel.resized.connect(_sync_strip.bind(panel,strip,i))
         var shader_material := strip.material as ShaderMaterial
         shader_material.shader = ResourceLoader.load(shader_path,"Shader") as Shader
         shader_material.set_shader_parameter("animate",animate)
         _sync_strip(panel,strip,i)
         strip.show()
+    # Godot identifies bound calls by the underlying callable; use one
+    # connection per panel rather than four bindings of the same method.
+    if enabled:
+        var resize_callback := _sync_frame_strips.bind(panel)
+        if not panel.resized.is_connected(resize_callback):
+            panel.resized.connect(resize_callback)
+
+static func _sync_frame_strips(panel: Panel) -> void:
+    for side in range(4):
+        var strip := panel.get_node_or_null(EDGE_NAME+str(side)) as ColorRect
+        if strip != null and strip.visible:
+            _sync_strip(panel,strip,side)
 
 static func _sync_strip(panel: Panel, strip: ColorRect, side: int) -> void:
     if not is_instance_valid(strip):

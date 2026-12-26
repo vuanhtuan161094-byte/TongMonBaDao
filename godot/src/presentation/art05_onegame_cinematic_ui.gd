@@ -591,6 +591,10 @@ func _facility_apply_light_controls(node: Node) -> void:
     for child in node.get_children():
         if child is Label:
             var label := child as Label
+            # The scoped profile has already assigned its display face and
+            # matching header metrics during dashboard layout.
+            if label == building_operation_title and _cj01_active():
+                continue
             if bool(label.get_meta("ui03_owned_label",false)):
                 continue
             label.add_theme_color_override("font_color",SECT_UI_THEME.GOLD if label == building_operation_title else SECT_UI_THEME.TEXT)

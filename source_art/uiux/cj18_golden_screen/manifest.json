@@ -77,7 +77,7 @@
     "new_ci": false
   },
   "facility_review": {
-    "status": "SOURCE_PREPARED_NATIVE_PENDING",
+    "status": "FIRST_NATIVE_ATTEMPT_FAIL_FIX_PENDING",
     "intake_head": "f6e16b91a3f318a76030c4950bdd4b54d128e21a",
     "prior_local_receipt": "1X96SoTRDBaXTkl4m7mmWNVJUv5fXFT5L",
     "mode": "existing TMB_FACILITIES_ONLY with alchemy focus",
@@ -85,6 +85,27 @@
     "scope": "real isolated starter OneGame facility UI; map provenance recorded; not canonical MAP01 or Web acceptance",
     "foundation_gate": "unchanged",
     "new_framework": false,
-    "source_artwork_changed": false
+    "source_artwork_changed": false,
+    "first_attempt": {
+      "source": "9914304f4f81e9618c6cd0d429d0a0b7729ad393",
+      "run": 51895053308,
+      "job": 160445158754,
+      "artifact": 17891139698,
+      "drive_id": "1irgVc2TTRx-uCY-5O9LO-1j2YKBE1UN3",
+      "sha256": "9f83547dc6832eb069fe6c60ddae5346b10a6873feba7a5593e1e268d1080622",
+      "bytes": 1377,
+      "png_count": 0,
+      "godot_gl": "started",
+      "errors": [
+        "duplicate resized signal bound callable in set_frame_motion",
+        "Charm display font overwritten by _facility_apply_light_controls"
+      ],
+      "map_status": "MAP01 MASTER ACTIVE; legacy fallback for missing pre-baked pack; no canonical acceptance"
+    },
+    "fix": [
+      "one guarded resize callback per panel, synchronize all four visible strips",
+      "preserve profile-owned window title in scoped light-control restyling"
+    ],
+    "native_visual": "OPEN"
   }
 }
