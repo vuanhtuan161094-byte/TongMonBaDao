@@ -1,0 +1,13 @@
+# WP03 — Premium Weapon Remaster / RENDERED CANDIDATE
+
+Parent weapon HEAD 9970d8635dc3b7ce39e0c9450a8bb9412e39dc6f. Observed PR72 9e61d46dede8784fc3b20f8838ffbb02f617ce2c; no integration merge or shared asset changes.
+
+Verified WP01 005dd0b2437c2d49a51db42d09097bffae3e755fcd3f9cf87552b4fee6e03bda, WP02 2f010b4ec2771e077a5c9f5c4c7d0ed7b8b4e1205bb095c399382838cf433aed and CF01 2b3e49aceffd8dfeaf03395fd48614d60cee1b61986f860f956b8ac535711f83 with CRC. Restored verified Blender 5.3.1 build 6dba84d904e6 from five pinned Drive chunks; actual bpy and Cycles executed. 12 configurations / 14 meshes / 9 unique texture sets, 4x Lanczos and unsharp HD. Derived chroma/luminance metallic and roughness masks, bounded height gradient normal maps, original color identity. No recovered material semantics claimed. Original compared under common Blender studio lighting, not original engine shader. Source geometry/UV retained in NPZ; Blender review coordinate conversion x,-z,y ×0.01 and V flip, smooth shading. WP02 sockets/offsets unchanged; CF01 pose samples read-only.
+
+72 Cycles images (36 posed/36 close-ups), common camera per weapon across three variants. Native lookdev BLEND reopens with 14 weapon mesh objects, 28 materials, 54 packed images. Motion review separately rendered via existing WP02 CPU raster adaptation with derived material approximation, 357 native critical samples held at ANI cadence, 864 encoded motion frames. Combined review 1280x720 60fps, 2304 frames, 38.4s (24s still comparison +14.4s motion), decode exit 0. Not a native Cycles movie or 60 distinct poses/sec. ONE HTML actual WP02 geometry/motion and three base-color tiers plus Cycles stills, JS syntax checked, browser runtime not verified. No new engine integration, collision closure, visual lock, publication or CI claimed.
+
+Private Drive JX2_03_WEAPON 10CC1StfNvz9NgJKJ5MoaWRrhwK6yj10T:
+- editable master 1EXV5cRee_l-m47AFTKTUfX9hqLa8U0M- (64,535,487 B, SHA256 02dccd429856652e38debcac6f493ca6e769eb89bb33282d5b6b5499f125f09e); 193 members, CRC clean. Contains two BLENDs, source/pose NPZ, texture maps, scripts, manifest, render stills/logs.
+- ONE HTML 1ij918-YV944ZTt0Cwp1RiChfWSbwRtBH (40,552,891 B, SHA256 b279151a7c3e9b065664ac4596252024a078ac4048adb36e9372db21419e7243)
+- MP4 1unSDXlXvz0mmu_lDq3e7WfKkfzu9qMi7 (12,748,361 B, SHA256 480b603bc8919de57aad9d3cc0156b213785bfc6bbbfddd3ee67e4b5f4368548).
+All Drive metadata digests matched, unshared. Full 105MB ZIP rejected by upload limit; split evidence into standalone HTML/MP4, preserved editable master and manifest linking all members. No private assets committed to GitHub. Owner review pending.
