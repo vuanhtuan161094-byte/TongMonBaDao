@@ -1,0 +1,35 @@
+{
+  "status": "CJ12 profile and source candidate",
+  "parent_cj11_drive": "13ysJTNx9mVik7Rp1P6O28bKFLIFod-fK",
+  "parent_sha256": "4398fbd285318c057486e5427582ab5e5b5dacdcfe6efbdd89acad85dceb83c5",
+  "parent_cj10_drive": "1aeL3UlyTr3ktFq3YPYJrfv4LHufWAyG2",
+  "audio_source": {
+    "drive_id": "19UypY8v6ujOS7IJURTlPY7pkn_rlNCKB",
+    "archive_sha256": "1381d4b89a8cfac5cfc14d3193a4ae4f0a5314f7836f715fbcd81e33a8581ff1",
+    "path": "godot/art/uiux/celestial_jade_r2/jade_select.wav",
+    "sha256": "4ddb69c414340a78cb768b6a0c4825db75e7687af7b862ecc1025c3d6eb37c86",
+    "channels": 1,
+    "rate": 44100,
+    "seconds": 0.36
+  },
+  "scope": "Existing CJ02 helpers and isolated alchemy review; global HUD, warehouse and combat remain existing; audio explicit opt-in debug only; no native visual acceptance",
+  "files": {
+    "godot/src/presentation/uiux/profiles/celestial_jade.tres": "02141ddeb64a41273d7b7c6e7f7fa518dbea49c2b3e74c78877d5f8e984ad136",
+    "godot/src/presentation/uiux/profiles/imperial_reference.tres": "89a332b00f2680b475be24e423bb1d9a859fbda5c0bc37e6312323f187b4dc2f",
+    "godot/art/uiux/celestial_jade_r2/jade_select.wav": "4ddb69c414340a78cb768b6a0c4825db75e7687af7b862ecc1025c3d6eb37c86"
+  },
+  "master": {
+    "drive_id": "1tXCXTvkHnSJG98vN9P1uSLNfwf28jJY8",
+    "sha256": "e317485b546fae31bf92fd30083e40e22bbe9f437af2669f9f064f2707525f67",
+    "bytes": 34304
+  },
+  "intake_head": "f05cc105a9e9ca1d536eb84514f62c1a26234261",
+  "audio_git_blob": "e75754dbc4e586283cb16616be584b17821fd9f7",
+  "prior_ci": {
+    "run": 51879250583,
+    "job": 160395964333,
+    "conclusion": "failure",
+    "root": "CJ02 preload dependency unresolved"
+  },
+  "native": "OPEN"
+}

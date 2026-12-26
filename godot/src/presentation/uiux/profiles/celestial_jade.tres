@@ -7,16 +7,37 @@ script = ExtResource("1")
 style_id = "celestial_jade"
 modules = {
   "hud": {
-    "status": "existing host consumer; not migrated",
-    "owner": "ART05/Imperial HUD"
+    "status": "facility metrics bound; global and combat HUD inherited",
+    "metric_height": 68,
+    "icon_px": 32,
+    "caption_px": 12,
+    "value_px": 23,
+    "metric_radius": 0,
+    "margins": [
+      10,
+      5,
+      8,
+      5
+    ],
+    "gap": 8,
+    "metric_icon_keys": {
+      "worker": "icon_worker",
+      "timer": "icon_alchemy",
+      "resource": "icon_warehouse"
+    }
   },
   "audio": {
-    "status": "inherit host; no new sound binding",
-    "enabled": false
+    "status": "explicit debug opt-in only",
+    "enabled": true,
+    "selection_stream": "res://art/uiux/celestial_jade_r2/jade_select.wav",
+    "volume_db": -18.0
   },
   "motion": {
+    "status": "edge plus popup reveal parameters",
     "respect_reduced_motion": true,
-    "status": "existing edge animation only"
+    "popup_duration": 0.18,
+    "reduced_fade": 0.1,
+    "popup_start_scale": 0.985
   },
   "typography": {
     "faces": {
@@ -43,7 +64,24 @@ modules = {
       "tab_ink": "f5f4e5",
       "disabled_ink": "435c60",
       "disabled_tab_ink": "d3e0dc",
-      "focus": "b4eee5"
+      "focus": "b4eee5",
+      "metric_fill": "3e666b",
+      "metric_edge": "a8c2be",
+      "metric_caption": "bdd0d1",
+      "metric_value": "edf4f2",
+      "card_fill": "e5efea",
+      "card_edge": "a4c2bd",
+      "portrait_fill": "345d60",
+      "portrait_selected": "48787c",
+      "portrait_edge": "83ada7",
+      "portrait_name": "fff0d0",
+      "portrait_work": "a7e0b5",
+      "portrait_idle": "e3be7d",
+      "portrait_level": "b8caba",
+      "slot_fill": "dbe9e3",
+      "slot_edge": "83ada7",
+      "disabled_fill": "c5d2cc",
+      "placeholder": "526b61"
     }
   },
   "frames": {
@@ -132,7 +170,33 @@ modules = {
       191,
       170
     ],
-    "layered": true
+    "layered": true,
+    "compact_min": [
+      47,
+      47
+    ],
+    "window_sizes": {
+      "XS": [
+        260,
+        180
+      ],
+      "S": [
+        420,
+        300
+      ],
+      "M": [
+        640,
+        460
+      ],
+      "L": [
+        900,
+        590
+      ],
+      "XL": [
+        1280,
+        720
+      ]
+    }
   },
   "ornaments": {
     "textures": {
@@ -197,7 +261,25 @@ modules = {
       1,
       1,
       1
-    ]
+    ],
+    "default_font_px": 16,
+    "progress_min_height": 9,
+    "scrollbar_min_width": 10,
+    "dropdown_radius": 5,
+    "toggle_radius": 5,
+    "portrait_radius": 7,
+    "portrait_border": 2,
+    "card_radius": 6,
+    "card_margins": [
+      10,
+      6,
+      10,
+      6
+    ],
+    "card_gap": 3,
+    "slot_radius": 6,
+    "slot_inset": 4,
+    "slot_px": 48
   },
   "iconography": {
     "textures": {
@@ -253,7 +335,24 @@ modules = {
       "635184",
       "785b25"
     ],
-    "rim_alpha": 0.7
+    "rim_alpha": 0.7,
+    "slot": {
+      "extent": 48,
+      "inset": 4,
+      "radius": 6,
+      "raster_key": ""
+    },
+    "portrait": {
+      "selected_alpha": 1.0,
+      "normal_alpha": 0.9,
+      "avatar_inset": [
+        5,
+        6,
+        5,
+        6
+      ],
+      "ring_above_avatar": true
+    }
   },
   "ui_vfx": {
     "edge_shader": "res://src/presentation/uiux/celestial_jade_living_v2.gdshader",
@@ -295,6 +394,44 @@ modules = {
     "fallback_ornament_size": [
       64,
       50
-    ]
+    ],
+    "window_sizes": {
+      "XS": [
+        260,
+        180
+      ],
+      "S": [
+        420,
+        300
+      ],
+      "M": [
+        640,
+        460
+      ],
+      "L": [
+        900,
+        590
+      ],
+      "XL": [
+        1280,
+        720
+      ]
+    },
+    "families": {
+      "contextual": "S",
+      "assignment": "M",
+      "production": "XL",
+      "inventory": "L",
+      "character": "L",
+      "combat_hud": "XL"
+    },
+    "assignment": {
+      "min_height": 220,
+      "max_height": 546,
+      "bottom_padding": 24,
+      "scroll_bottom": 18,
+      "viewport_height": 720
+    },
+    "status": "production geometry inherited; compact assignment and size policy consumed; other families contracts only"
   }
 }

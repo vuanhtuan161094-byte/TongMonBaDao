@@ -885,6 +885,8 @@ func _facility_fullscreen_reflow() -> void:
         return
     # Common 1280x720 foundation: no floating 832px modal, no map bleed
     # through the worksite. Hero artwork and commands remain separate.
+    CJ02_LIVING.clear_native_scroll(building_operation_scroll)
+    CJ02_LIVING.clear_native_scroll(building_operation_live_scroll)
     CJ02_LIVING.set_frame_motion(building_operation_panel,false,false)
     CJ02_LIVING.clear_native_frame(building_operation_panel)
     if building_operation_title != null:
@@ -1140,7 +1142,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         var art_size: Array = layout.get("fallback_ornament_size",[64,50])
         floral.position = Vector2(float(art_position[0]),float(art_position[1]))
         floral.size = Vector2(float(art_size[0]),float(art_size[1]))
-        var painted_header := CJ02_LIVING.native_header(building_operation_panel,building_operation_title,profile)
+        var painted_header: bool = CJ02_LIVING.native_header(building_operation_panel,building_operation_title,profile)
         floral.visible = not painted_header and flower_art != null
         if not painted_header:
             building_operation_title.position.x = float(layout.get("fallback_title_x",92))
@@ -1217,6 +1219,11 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
     building_operation_live_scroll.position = Vector2(2,4)
     building_operation_live_scroll.size = Vector2(764,422)
     building_operation_live_content.custom_minimum_size.x = 724
+    if _cj01_active():
+        var profile := _review_art_profile()
+        var body: Font = SECT_UI_THEME.profile_font(profile,"body")
+        CJ02_LIVING.native_scroll(building_operation_scroll,body,profile)
+        CJ02_LIVING.native_scroll(building_operation_live_scroll,body,profile)
     if building_operation_metrics != null:
         building_operation_metrics.position = Vector2(24,132)
         building_operation_metrics.size = Vector2(1224,68)
@@ -1269,7 +1276,7 @@ func _facility04_picture(parent: Node, texture: Texture2D, extent: Vector2) -> T
 
 func _production_raster_texture(id: StringName) -> Texture2D:
     if _cj01_active():
-        var native := CJ02_LIVING.native_item(id,_review_art_profile())
+        var native: Texture2D = CJ02_LIVING.native_item(id,_review_art_profile())
         if native != null:
             return native
     var painted: Texture2D = IMPERIAL_UI02.item(id)
@@ -1350,7 +1357,8 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
         key="facilities/forge"
     var metric_texture := IMPERIAL_UI02.texture(key)
     if _cj01_active():
-        var art_key := str({"worker":"icon_worker","timer":"icon_alchemy","resource":"icon_warehouse"}.get(kind,""))
+        var icon_keys: Dictionary = _review_art_profile().section("hud").get("metric_icon_keys",{})
+        var art_key := str(icon_keys.get(kind,""))
         if not art_key.is_empty() and _cj01_texture(art_key) != null:
             metric_texture = _cj01_texture(art_key)
     var metric_icon := _facility04_picture(row,metric_texture,Vector2(32,32))
@@ -1381,6 +1389,18 @@ func _facility04_metric(title: String, amount: String, kind: String) -> void:
     if _neo_alchemy_active():
         caption.add_theme_color_override("font_color",Color("bdd0d1"))
         value.add_theme_color_override("font_color",Color("edf4f2"))
+    if _cj01_active():
+        var profile := _review_art_profile()
+        var hud: Dictionary = profile.section("hud")
+        panel.add_theme_stylebox_override("panel",CJ02_LIVING.native_metric_style(profile))
+        panel.custom_minimum_size.y = float(hud.get("metric_height",68))
+        row.add_theme_constant_override("separation",int(hud.get("gap",8)))
+        metric_icon.custom_minimum_size = Vector2.ONE*float(hud.get("icon_px",32))
+        caption.add_theme_color_override("font_color",profile.tint("metric_caption"))
+        caption.add_theme_font_size_override("font_size",int(hud.get("caption_px",12)))
+        value.add_theme_color_override("font_color",profile.tint("metric_value"))
+        value.add_theme_font_size_override("font_size",int(hud.get("value_px",23)))
+        _cj01_tooltip(panel)
 
 func _facility04_jobs(site: BuildingState) -> Array:
     if site == null:
@@ -1417,6 +1437,13 @@ func _facility04_job_fraction(job: Dictionary) -> float:
     var finish := int(job["finish_tick"])
     return clampf(float(state.tick-start)/float(maxi(1,finish-start)),0.0,1.0)
 
+func _review_progress_skin(bar: ProgressBar) -> void:
+    if _cj01_active():
+        var profile := _review_art_profile()
+        CJ02_LIVING.native_progress(bar,SECT_UI_THEME.profile_font(profile,"body"),profile)
+    else:
+        IMPERIAL_UI02.skin_progress(bar)
+
 func _facility04_bar(parent: Node, fraction: float) -> ProgressBar:
     var bar := ProgressBar.new()
     bar.min_value = 0.0
@@ -1424,7 +1451,7 @@ func _facility04_bar(parent: Node, fraction: float) -> ProgressBar:
     bar.value = clampf(fraction,0.0,1.0)*100.0
     bar.custom_minimum_size.y = 9
     bar.show_percentage = false
-    IMPERIAL_UI02.skin_progress(bar)
+    _review_progress_skin(bar)
     parent.add_child(bar)
     return bar
 
@@ -1811,6 +1838,9 @@ func _facility04_action_skin(button: Button, primary: bool) -> void:
     button.custom_minimum_size.y = maxi(36,int(button.custom_minimum_size.y))
 
 func _facility04_portrait_style(button: Button, selected: bool) -> void:
+    if _cj01_active():
+        CJ02_LIVING.native_portrait(button,selected,_review_art_profile())
+        return
     for mode in ["normal","hover","pressed","focus"]:
         var style := _art05_style(Color("294b40") if selected else Color("12322e"),Color("e3c078") if selected or mode == "hover" else Color("668c74"),2 if selected else 1,7)
         if mode == "focus":
@@ -1849,14 +1879,19 @@ func _facility04_portrait(parent: Node, actor: DiscipleState, site: BuildingStat
     avatar.offset_top = 1
     avatar.offset_bottom = -1
     if _cj01_active() and _cj01_texture("portrait_frame") != null:
+        var portrait: Dictionary = _review_art_profile().section("item_presentation").get("portrait",{})
         ring.texture = _cj01_texture("portrait_frame")
-        ring.modulate.a = 1.0 if selected else 0.9
-        avatar.offset_left = 5
-        avatar.offset_right = -5
-        avatar.offset_top = 6
-        avatar.offset_bottom = -6
-        stage.move_child(ring,stage.get_child_count()-1)
+        ring.modulate.a = float(portrait.get("selected_alpha" if selected else "normal_alpha",0.9))
+        var margins: Array = portrait.get("avatar_inset",[5,6,5,6])
+        avatar.offset_left = float(margins[0])
+        avatar.offset_top = float(margins[1])
+        avatar.offset_right = -float(margins[2])
+        avatar.offset_bottom = -float(margins[3])
+        if bool(portrait.get("ring_above_avatar",false)):
+            stage.move_child(ring,stage.get_child_count()-1)
     var name := _facility_dash_label(col,actor.display_name,13,Color("f4e6c6"))
+    if _cj01_active():
+        name.add_theme_color_override("font_color",_review_art_profile().tint("portrait_name"))
     name.clip_text = not mine
     name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     if mine:
@@ -1866,6 +1901,8 @@ func _facility04_portrait(parent: Node, actor: DiscipleState, site: BuildingStat
         name.tooltip_text = actor.display_name
     var status := _facility04_worker_status(actor,site,work)
     var note := _facility_dash_label(col,status,11,Color("a7e0b5") if work.has(str(actor.id)) else Color("e3be7d"))
+    if _cj01_active():
+        note.add_theme_color_override("font_color",_review_art_profile().tint("portrait_work" if work.has(str(actor.id)) else "portrait_idle"))
     note.clip_text = not mine
     note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     if mine:
@@ -2207,9 +2244,14 @@ func _facility_dash_card(parent: Node) -> VBoxContainer:
     if selected_building == SectMapPresentation.DEST_MINE:
         PREMIUM_MINE_PILOT.apply_card(card)
         card.add_theme_stylebox_override("panel",style)
+    if _cj01_active():
+        card.add_theme_stylebox_override("panel",CJ02_LIVING.native_card_style(_review_art_profile()))
+        _cj01_tooltip(card)
     parent.add_child(card)
     var box := VBoxContainer.new()
     box.add_theme_constant_override("separation",4 if selected_building == SectMapPresentation.DEST_MINE else 3)
+    if _cj01_active():
+        box.add_theme_constant_override("separation",int(_review_art_profile().section("controls").get("card_gap",3)))
     card.add_child(box)
     return box
 
@@ -2258,6 +2300,8 @@ func _facility_dash_resource(parent: Node, id: StringName, value: String, detail
     card.add_child(row)
     if selected_building==SectMapPresentation.DEST_MINE:
         row.add_child(PREMIUM_MINE_PILOT.item_slot(id,52))
+    elif _cj01_active():
+        row.add_child(CJ02_LIVING.native_item_slot(_production_raster_texture(id),_review_art_profile()))
     elif selected_building in [SectMapPresentation.DEST_SPIRIT_FIELD,SectMapPresentation.DEST_FORGE] or not ResourceRegistry.v3_refined_base(id).is_empty() or ResourceRegistry.v3_crop_grade(id)>0 or ResourceRegistry.V3_SPECIAL_HERBS.has(str(id)):
         _facility04_picture(row,_production_raster_texture(id),Vector2(42,42))
     else:
@@ -2364,7 +2408,7 @@ func _facility_dash_progress(parent: Node, title: String, detail: String, progre
         bar.value = clampf(progress,0.0,100.0)
         bar.show_percentage = false
         bar.custom_minimum_size.y = 13
-        IMPERIAL_UI02.skin_progress(bar)
+        _review_progress_skin(bar)
         card.add_child(bar)
     var info := _facility_dash_label(card,detail,13)
     info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -2463,6 +2507,7 @@ func _cj01_panel(control: Control, key: String, tint: Color = Color.WHITE) -> vo
 func _cj01_button(button: Button, primary: bool, active: bool) -> void:
     var profile := _review_art_profile()
     CJ02_LIVING.native_button(button,primary,active,SECT_UI_THEME.profile_font(profile,"body"),SECT_UI_THEME.profile_font(profile,"strong"),profile)
+    CJ02_LIVING.bind_native_audio(button,profile)
 
 func _cj01_tooltip(control: Control) -> void:
     var profile := _review_art_profile()
@@ -3558,6 +3603,11 @@ func _facility_actions_roster() -> void:
     all.button_pressed = _facility_action_all
     all.toggled.connect(_facility_actions_all)
     toolbar.add_child(all)
+    if _cj01_active():
+        var profile := _review_art_profile()
+        var theme: Theme = CJ02_LIVING.component_theme(SECT_UI_THEME.profile_font(profile,"body"),profile)
+        search.theme = theme
+        all.theme = theme
     var grid := GridContainer.new()
     grid.name = "FacilityPortraitGrid"
     grid.columns = _facility_portrait_page_size()
@@ -3840,7 +3890,7 @@ func _art05_style_content_tree(node: Node) -> void:
         elif child is ProgressBar:
             var bar := child as ProgressBar
             bar.custom_minimum_size.y = 7
-            IMPERIAL_UI02.skin_progress(bar)
+            _review_progress_skin(bar)
         _art05_style_content_tree(child)
 
 
@@ -3850,6 +3900,9 @@ const VIS_EQUIPMENT = preload("res://src/presentation/uiux/sect_equipment_materi
 
 func _art05_reveal_popup(control: Control) -> void:
     if not is_instance_valid(control) or not VIS_QUALITY.effects_enabled:
+        return
+    if _cj01_active():
+        CJ02_LIVING.native_popup_motion(control,VIS_QUALITY.reduced_motion,_review_art_profile())
         return
     control.pivot_offset = control.size * 0.5
     control.modulate.a = 0.0
@@ -4245,9 +4298,19 @@ func _neo_fit_quick_assignment(panel: Control) -> void:
 func _neo_refit_assignment_height(panel: Control, scroll: ScrollContainer, rows: VBoxContainer) -> void:
     if not is_instance_valid(panel) or not is_instance_valid(scroll) or not is_instance_valid(rows) or panel.is_queued_for_deletion():
         return
-    panel.size.y = clampf(scroll.position.y+rows.get_combined_minimum_size().y+24.0,220.0,546.0)
-    scroll.size.y = panel.size.y-scroll.position.y-18.0
-    panel.position.y = (720.0-panel.size.y)*0.5
+    if _cj01_active():
+        var profile := _review_art_profile()
+        var policy: Dictionary = profile.section("layout").get("assignment",{})
+        var extent: Vector2 = CJ02_LIVING.window_size(profile,"assignment")
+        # Existing assignment is content-fit, never forcibly expand to a preset.
+        var maximum: float = minf(float(policy.get("max_height",546)),maxf(extent.y,float(policy.get("min_height",220))))
+        panel.size.y = clampf(scroll.position.y+rows.get_combined_minimum_size().y+float(policy.get("bottom_padding",24)),float(policy.get("min_height",220)),maximum)
+        scroll.size.y = panel.size.y-scroll.position.y-float(policy.get("scroll_bottom",18))
+        panel.position.y = (float(policy.get("viewport_height",720))-panel.size.y)*0.5
+    else:
+        panel.size.y = clampf(scroll.position.y+rows.get_combined_minimum_size().y+24.0,220.0,546.0)
+        scroll.size.y = panel.size.y-scroll.position.y-18.0
+        panel.position.y = (720.0-panel.size.y)*0.5
     panel.pivot_offset = panel.size*0.5
 
 # FG01: non-production presentation. Keep existing production palette and commands.

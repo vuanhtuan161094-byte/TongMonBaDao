@@ -390,6 +390,9 @@ jobs:
             bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "res://src/simulation/$script" || status=1
             echo "::endgroup::"
           done
+          echo "::group::Direct compile CJ02 UI profile consumer"
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/presentation/uiux/celestial_jade_living_v2.gd || status=1
+          echo "::endgroup::"
           exit "$status"
       - name: Canonical save and warehouse smoke
         id: foundation_save

@@ -7,16 +7,37 @@ script = ExtResource("1")
 style_id = "imperial_reference"
 modules = {
   "hud": {
-    "status": "existing host consumer; not migrated",
-    "owner": "ART05/Imperial HUD"
+    "status": "facility metrics bound; global and combat HUD inherited",
+    "metric_height": 68,
+    "icon_px": 32,
+    "caption_px": 12,
+    "value_px": 23,
+    "metric_radius": 5,
+    "margins": [
+      10,
+      5,
+      8,
+      5
+    ],
+    "gap": 8,
+    "metric_icon_keys": {
+      "worker": "icon_worker",
+      "timer": "icon_alchemy",
+      "resource": "icon_warehouse"
+    }
   },
   "audio": {
-    "status": "inherit host; no new sound binding",
-    "enabled": false
+    "status": "inherit silent reference; no approved separate sound",
+    "enabled": false,
+    "selection_stream": "",
+    "volume_db": -18.0
   },
   "motion": {
+    "status": "edge plus popup reveal parameters",
     "respect_reduced_motion": true,
-    "status": "existing edge animation only"
+    "popup_duration": 0.14,
+    "reduced_fade": 0.1,
+    "popup_start_scale": 1.0
   },
   "typography": {
     "faces": {
@@ -43,7 +64,24 @@ modules = {
       "tab_ink": "f7f1e3",
       "disabled_ink": "77715f",
       "disabled_tab_ink": "c7c5ad",
-      "focus": "ead09a"
+      "focus": "ead09a",
+      "metric_fill": "153b34",
+      "metric_edge": "587568",
+      "metric_caption": "c7c5ad",
+      "metric_value": "ead09a",
+      "card_fill": "f7f1e3",
+      "card_edge": "d1c6aa",
+      "portrait_fill": "12322e",
+      "portrait_selected": "294b40",
+      "portrait_edge": "668c74",
+      "portrait_name": "f4e6c6",
+      "portrait_work": "a7e0b5",
+      "portrait_idle": "e3be7d",
+      "portrait_level": "b8caba",
+      "slot_fill": "eee6d3",
+      "slot_edge": "c9a96a",
+      "disabled_fill": "d8cdb4",
+      "placeholder": "526b61"
     }
   },
   "frames": {
@@ -54,7 +92,9 @@ modules = {
       "button_hover": "res://art/uiux/imperial_ui02/ui/gold_button.png",
       "button_pressed": "res://art/uiux/imperial_ui02/ui/gold_button.png",
       "button_disabled": "res://art/uiux/imperial_ui02/ui/gold_button.png",
-      "tooltip": "res://art/uiux/imperial_ui02/ui/tooltip.png"
+      "tooltip": "res://art/uiux/imperial_ui02/ui/tooltip.png",
+      "progress_track": "res://art/uiux/imperial_ui02/layers/progress_track.png",
+      "progress_fill": "res://art/uiux/imperial_ui02/layers/progress_fill_strip.png"
     },
     "slices": {
       "panel_jade": [
@@ -98,13 +138,57 @@ modules = {
         12,
         12,
         12
+      ],
+      "progress_track": [
+        6,
+        2,
+        6,
+        2
+      ],
+      "progress_fill": [
+        3,
+        2,
+        3,
+        2
+      ],
+      "item_slot": [
+        8,
+        8,
+        8,
+        8
       ]
     },
     "large_min": [
       200,
       120
     ],
-    "layered": false
+    "layered": false,
+    "compact_min": [
+      69,
+      96
+    ],
+    "window_sizes": {
+      "XS": [
+        260,
+        180
+      ],
+      "S": [
+        420,
+        300
+      ],
+      "M": [
+        640,
+        460
+      ],
+      "L": [
+        900,
+        590
+      ],
+      "XL": [
+        1280,
+        720
+      ]
+    }
   },
   "ornaments": {
     "textures": {
@@ -173,7 +257,45 @@ modules = {
         5
       ]
     },
-    "selected_uses_light_ink": true
+    "selected_uses_light_ink": true,
+    "default_font_px": 16,
+    "progress_min_height": 9,
+    "scrollbar_min_width": 10,
+    "dropdown_radius": 6,
+    "toggle_radius": 6,
+    "portrait_radius": 7,
+    "portrait_border": 2,
+    "card_radius": 8,
+    "card_margins": [
+      10,
+      6,
+      10,
+      6
+    ],
+    "card_gap": 3,
+    "slot_radius": 4,
+    "slot_inset": 4,
+    "slot_px": 48,
+    "style_content_margins": {
+      "progress_track": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "progress_fill": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "item_slot": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
   },
   "iconography": {
     "textures": {
@@ -191,14 +313,32 @@ modules = {
       "item_thanh_thiet": "res://art/uiux/imperial_ui02/resources/ore.png",
       "item_huyen_thiet": "res://art/uiux/imperial_ui02/resources/dark_ore.png",
       "item_hoi_xuan_dan": "res://art/uiux/imperial_ui02/resources/jade_pills.png",
-      "item_tu_khi_dan": "res://art/uiux/imperial_ui02/resources/blue_orb.png"
+      "item_tu_khi_dan": "res://art/uiux/imperial_ui02/resources/blue_orb.png",
+      "item_slot": "res://art/uiux/imperial_ui02/ui/square_slot.png"
     },
     "quality_ink": [
       "415f56",
       "28635d",
       "635184",
       "785b25"
-    ]
+    ],
+    "slot": {
+      "extent": 48,
+      "inset": 4,
+      "radius": 4,
+      "raster_key": "item_slot"
+    },
+    "portrait": {
+      "selected_alpha": 0.78,
+      "normal_alpha": 0.45,
+      "avatar_inset": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "ring_above_avatar": false
+    }
   },
   "ui_vfx": {
     "enabled": false,
@@ -238,6 +378,44 @@ modules = {
     "fallback_ornament_size": [
       22,
       22
-    ]
+    ],
+    "window_sizes": {
+      "XS": [
+        260,
+        180
+      ],
+      "S": [
+        420,
+        300
+      ],
+      "M": [
+        640,
+        460
+      ],
+      "L": [
+        900,
+        590
+      ],
+      "XL": [
+        1280,
+        720
+      ]
+    },
+    "families": {
+      "contextual": "S",
+      "assignment": "M",
+      "production": "XL",
+      "inventory": "L",
+      "character": "L",
+      "combat_hud": "XL"
+    },
+    "assignment": {
+      "min_height": 220,
+      "max_height": 546,
+      "bottom_padding": 24,
+      "scroll_bottom": 18,
+      "viewport_height": 720
+    },
+    "status": "production geometry inherited; compact assignment and size policy consumed; other families contracts only"
   }
 }
