@@ -853,3 +853,67 @@ jobs:
           path: ${{ runner.temp }}/tsm05-physical/
           if-no-files-found: warn
           retention-days: 30
+
+  g1_natural_beauty:
+    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && github.event_name == 'push' && contains(github.event.head_commit.message, '[g1-natural-beauty]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore original G1 River master only
+        uses: actions/download-artifact@v4
+        with:
+          name: TSM05-craft-editable-f18f5c52f21a4e43e04bda7b523e9e675e7ab916
+          run-id: 51763803785
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/g1-natural-input
+      - name: Cache official Blender archive
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender53-archive
+          key: tmb-blender-5.3.0-linux-x64-official-v1
+      - name: Install isolated Blender 5.3 and ABI-matched Pillow
+        shell: bash
+        run: |
+          set -euo pipefail
+          C="$RUNNER_TEMP/blender53-archive"
+          D="$RUNNER_TEMP/blender53"
+          REL=https://download.blender.org/release/Blender5.3
+          A=blender-5.3.0-linux-x64.tar.xz
+          mkdir -p "$C" "$D" "$RUNNER_TEMP/craft-output"
+          if [ ! -f "$C/$A" ]; then
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors "$REL/$A" -o "$C/$A"
+          fi
+          (cd "$C" && printf '%s  %s\n' 'dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05' "$A" | sha256sum -c -)
+          sha256sum "$C/$A" > "$RUNNER_TEMP/craft-output/blender_archive.sha256"
+          tar -xf "$C/$A" -C "$D" --strip-components=1
+          "$D/blender" --version
+          PYVER=$("$D/blender" -b --python-expr 'import sys;print("PYVER="+str(sys.version_info.major)+"."+str(sys.version_info.minor))' | sed -n 's/^PYVER=//p' | tail -1)
+          test -n "$PYVER"
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --python-version "$PYVER" --target "$RUNNER_TEMP/tsm53-deps" 'Pillow==13.0.0'
+      - name: One whole-sect beauty render
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/g1-natural-input"
+          OUT="$RUNNER_TEMP/craft-output"
+          "$RUNNER_TEMP/blender53/blender" -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/tsm04_professional_craft_transfer.py -- "$P/TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend" "$P" "$OUT" "$RUNNER_TEMP/tsm53-deps" "$RUNNER_TEMP/unused" 2>&1 | tee "$OUT/blender.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: G1-natural-whole-sect-beauty-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/craft-output/01_G1_NATURAL_WHOLE_SECT.png
+            ${{ runner.temp }}/craft-output/craft_receipt.json
+            ${{ runner.temp }}/craft-output/blender.log
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: G1-natural-whole-sect-editable-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/craft-output/TSM_G1_NATURAL_WHOLE_SECT_CANDIDATE.blend
+            ${{ runner.temp }}/craft-output/craft_receipt.json
+          retention-days: 30

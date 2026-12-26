@@ -8,10 +8,138 @@ src,prior,out,deps,skills=map(Path,sys.argv[sys.argv.index('--')+1:])
 sys.path[:0]=[str(skills),str(deps)]
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageOps,__version__ as pillow
-import scatter,gn_builder,build_pbr_material,bake_maps,turntable,render_batch
 out.mkdir(parents=True,exist_ok=True);texdir=out/'textures';texdir.mkdir(exist_ok=True)
 def sha(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+# Owner-directed whole-map visual pass. One overview, no asset factory,
+# no source rerender, no depth or technical acceptance loops.
+def g1_natural_beauty():
+    old=json.loads((src.parent/'craft_receipt.json').read_text())
+    pin='172354aa6ed6b689fec6f46a45fc5f5e625fb71cc28613135940925a016a34fb'
+    assert sha(src)==old['master_sha256']==pin
+    bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
+    sc=bpy.context.scene
+    bpy.context.view_layer.update()
+    def locks():
+        return {o.name:{'sha':o['input_sha256'],'matrix':[list(row) for row in o.matrix_world],
+                        'collection':o.instance_collection.name}
+                for o in sc.objects if o.name.startswith('SITE_')}
+    before=locks()
+    assert before==old['locked_sites_candidate'] and len(before)==13
+    land=bpy.data.collections['TSM01_COMMON_LANDSCAPE']
+    ground=next(o for o in land.objects if o.name.startswith('continuous terraced common terrain'))
+    outer=[o for o in sc.objects if o.name.startswith('G1 GRID exterior ') and o.type=='MESH']
+    assert len(outer)==4
+    # Learn the original source method, not its village: independent
+    # world-space coarse/medium/fine mineral fields and wear. One continuous
+    # land material across core/exterior. Preserve exact old river pixels.
+    def material_for(original,exterior):
+        mat=original.copy();mat.name='G1 Natural shared meadow'+(' river edge' if exterior else '')
+        nt=mat.node_tree;n=nt.nodes;link=nt.links.new
+        p=next(v for v in n if v.type=='BSDF_PRINCIPLED')
+        old_color=p.inputs['Base Color'].links[0].from_socket
+        pos=n.new('ShaderNodeNewGeometry').outputs['Position']
+        def noise(scale,detail):
+            q=n.new('ShaderNodeTexNoise');q.inputs['Scale'].default_value=scale;q.inputs['Detail'].default_value=detail
+            q.inputs['Roughness'].default_value=.68;link(pos,q.inputs['Vector']);return q.outputs['Fac']
+        def ramp(v,stops):
+            q=n.new('ShaderNodeValToRGB');c=q.color_ramp
+            c.elements[0].position=stops[0][0];c.elements[0].color=(*stops[0][1],1)
+            c.elements[1].position=stops[-1][0];c.elements[1].color=(*stops[-1][1],1)
+            for t,col in stops[1:-1]:c.elements.new(t).color=(*col,1)
+            link(v,q.inputs[0]);return q.outputs[0]
+        def mix(a,b,f,mode='MIX'):
+            q=n.new('ShaderNodeMixRGB');q.blend_type=mode
+            if isinstance(f,(float,int)):q.inputs[0].default_value=f
+            else:link(f,q.inputs[0])
+            link(a,q.inputs[1]);link(b,q.inputs[2]);return q.outputs[0]
+        c=ramp(noise(.043,2.2),[(.22,(.115,.095,.043)),(.44,(.153,.149,.066)),(.64,(.19,.215,.087)),(.82,(.10,.145,.052))])
+        medium=ramp(noise(.171,2),[(.15,(.54,.47,.35)),(.52,(.88,.88,.72)),(.88,(1,1,.94))])
+        c=mix(c,medium,.55,'MULTIPLY')
+        fine=ramp(noise(.322,2),[(.15,(.58,.56,.47)),(.5,(.88,.86,.75)),(.86,(1,1,.91))])
+        c=mix(c,fine,.28,'MULTIPLY')
+        if exterior:
+            # U-shaped original river, same world coordinates/width.
+            # Smooth transition leaves existing water + its bank untouched.
+            sep=n.new('ShaderNodeSeparateXYZ');link(pos,sep.inputs[0])
+            def mathn(op,a,b=None):
+                q=n.new('ShaderNodeMath');q.operation=op
+                for i,v in enumerate([a,b]):
+                    if v is None:continue
+                    if isinstance(v,(float,int)):q.inputs[i].default_value=v
+                    else:link(v,q.inputs[i])
+                return q.outputs[0]
+            ax=mathn('ABSOLUTE',sep.outputs['X'])
+            dx=mathn('ABSOLUTE',mathn('SUBTRACT',ax,210))
+            dy=mathn('SUBTRACT',sep.outputs['Y'],200)
+            outside_y=mathn('MAXIMUM',dy,0);outside_x=mathn('MAXIMUM',mathn('SUBTRACT',ax,210),0)
+            side=mathn('SQRT',mathn('ADD',mathn('MULTIPLY',dx,dx),mathn('MULTIPLY',outside_y,outside_y)))
+            north=mathn('SQRT',mathn('ADD',mathn('MULTIPLY',dy,dy),mathn('MULTIPLY',outside_x,outside_x)))
+            distance=mathn('MINIMUM',side,north)
+            blend=n.new('ShaderNodeMapRange');blend.clamp=True;blend.interpolation_type='SMOOTHSTEP'
+            blend.inputs['From Min'].default_value=17.8;blend.inputs['From Max'].default_value=24
+            blend.inputs['To Min'].default_value=0;blend.inputs['To Max'].default_value=1
+            link(distance,blend.inputs['Value']);c=mix(old_color,c,blend.outputs[0])
+        link(c,p.inputs['Base Color'])
+        p.inputs['Roughness'].default_value=.9
+        return mat
+    ground.material_slots[0].material=material_for(ground.material_slots[0].material,False)
+    exterior=material_for(outer[0].material_slots[0].material,True)
+    for o in outer:o.material_slots[0].material=exterior
+    # Rearrange existing exterior trees into uneven groves with quiet gaps,
+    # rather than spread one repeated border evenly. No added instances,
+    # no trees inside the original core/road or within water.
+    trees=[o for o in sc.objects if o.name.startswith('G1 GRID source exterior canopy') and o.instance_type=='COLLECTION']
+    assert len(trees)==old['exterior_tree_instances']
+    rng=random.Random(262026)
+    centers=[(-253,-115,23,30),(-270,-12,35,28),(-246,105,23,43),(-160,242,46,18),(-35,252,32,23),(102,248,42,24),(258,138,28,45),(265,30,29,34),(252,-96,21,35),(-102,-214,38,21),(100,-220,35,26)]
+    placed=[]
+    def clear(x,y):
+        if abs(x)<185 and abs(y)<175:return False
+        if abs(x)<27 and y<-160:return False
+        dist=min(math.hypot(abs(x)-210,max(y-200,0)),math.hypot(max(abs(x)-210,0),y-200))
+        return dist>21 and all((x-a)**2+(y-b)**2>5.5**2 for a,b in placed)
+    for idx,o in enumerate(trees):
+        for _ in range(200):
+            cx,cy,rx,ry=centers[idx%len(centers)]
+            t=math.sqrt(rng.random());a=rng.random()*math.tau
+            x=cx+rx*t*math.cos(a);y=cy+ry*t*math.sin(a)
+            if clear(x,y):
+                o.location.x=x;o.location.y=y
+                f=rng.uniform(.83,1.12);o.scale=tuple(v*f for v in o.scale)
+                o.rotation_euler.z=rng.random()*math.tau;placed.append((x,y));break
+    # Warm directional daylight and cooler ambient shadows. Keep all original
+    # buildings, roofs, pathways and camera; don't recolor the locked masters.
+    sun=next(o for o in sc.objects if o.type=='LIGHT' and o.data.type=='SUN')
+    sun.data.energy=3.0;sun.data.angle=math.radians(3.5);sun.data.color=(1,.91,.76)
+    bg=sc.world.node_tree.nodes.get('Background')
+    bg.inputs[0].default_value=(.72,.81,1,1);bg.inputs[1].default_value=.45
+    sc.view_settings.exposure=.30
+    sc.camera=sc.objects['whole sect game projection']
+    bpy.context.view_layer.update()
+    assert locks()==before
+    sc.render.engine='CYCLES';sc.cycles.samples=16;sc.cycles.use_denoising=True
+    sc.render.resolution_x=1280;sc.render.resolution_y=720;sc.render.resolution_percentage=100
+    sc.render.image_settings.file_format='PNG'
+    if hasattr(sc.render.image_settings,'media_type'):sc.render.image_settings.media_type='IMAGE'
+    sc.render.filepath=str(out/'01_G1_NATURAL_WHOLE_SECT.png')
+    bpy.ops.render.render(write_still=True)
+    rec={'revision':'G1_NATURAL_WHOLE_SECT_REVIEW','source_sha256':pin,'source_artifact':17840691040,'locked_sites_candidate':before,
+         'river':old['river'],'terrain_z':old['terrain_z'],'relocated_exterior_trees':len(placed),'added_trees':0,
+         'art_changes':'world-space continuous meadow, uneven exterior groves, warm directional light; original compounds and roads unchanged',
+         'render_sha256':sha(out/'01_G1_NATURAL_WHOLE_SECT.png'),'status':'REVIEW_ONLY_NOT_OWNER_LOCKED'}
+    # Save only the new derivative, never overwrite the source.
+    target=out/'TSM_G1_NATURAL_WHOLE_SECT_CANDIDATE.blend'
+    bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
+    rec['master_sha256']=sha(target);(out/'craft_receipt.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2))
+    print('G1_NATURAL_WHOLE_SECT_RENDER',len(placed),flush=True)
+
+if src.name=='TSM_G1_IMPERIAL_GRID_JX3D_RIVER_CANDIDATE.blend':
+    g1_natural_beauty()
+    sys.exit(0)
+
+import scatter,gn_builder,build_pbr_material,bake_maps,turntable,render_batch
 # G1 Imperial Grid — exact R1 planar layout; source-only, no gameplay promotion.
 def g1_imperial_grid():
     old=json.loads((src.parent/'craft_receipt.json').read_text())

@@ -701,7 +701,8 @@ jobs:
           retention-days: 30
 
   jx3d-direct-facilities:
-    if: ${{ github.ref == 'refs/heads/integration/pve-p0-playable-ui-20261103' && github.event_name == 'push' && contains(github.event.head_commit.message, '[jx3d-direct-facilities]') }}
+    # Owner rejected repetitive composition; historical source retained, no further runs.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
