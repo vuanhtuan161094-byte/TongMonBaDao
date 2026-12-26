@@ -1,0 +1,118 @@
+{
+  "schema": "tmb.jx2.lookdev.candidate.v1",
+  "owner_lane": "05-premium-lookdev",
+  "status": "UNAPPLIED_UNRENDERED",
+  "baseline": {
+    "pr": 72,
+    "sha": "93bec328280030be2db2958386ef598aa643e5cc",
+    "asset": "MA_STD R1 / CR02 Original-HD-Premium",
+    "asset_sha256": null,
+    "source_archive": "JX2_R2_Private_Asset_Transfer.zip",
+    "source_archive_id": null
+  },
+  "private_output_folder": "1H1ZI0Q4zyTHqDoXLHO9JlS9KRjXP1imi",
+  "material_policy": {
+    "binding": "Explicit reviewed source material slot and texture-role mapping only; no guessed masks or automatic replacement.",
+    "color_space": "Base color and tint in sRGB; normal, roughness, metallic and AO in Non-Color. Convert sRGB tint to scene-linear before shader evaluation.",
+    "retain": [
+      "original texture color variation",
+      "alpha/cutout",
+      "UV",
+      "normal links",
+      "mesh geometry",
+      "rig",
+      "skin weights",
+      "animation",
+      "costume and socket design"
+    ],
+    "missing_maps": "Never invent an HD texture or claim derived normal/AO is native. Review authored or baked derivatives separately.",
+    "linked_input_policy": "Use role-specific texture-derived maps where available; numeric values below are fallback start values, not a command to remove existing links."
+  },
+  "material_presets": {
+    "skin": {
+      "base_color_tint_srgb": [
+        1,
+        0.92,
+        0.94
+      ],
+      "tint_mix": 0.18,
+      "metallic": 0,
+      "roughness": 0.48,
+      "ior": 1.4,
+      "subsurface_weight": 0.08,
+      "specular_ior_level": 0.28,
+      "normal_strength": 0.25,
+      "notes": "Retain facial detail and local skin-tone variation; pale pink without whitening eyes, hair, clothes or lips."
+    },
+    "hair": {
+      "metallic": 0,
+      "roughness": 0.48,
+      "anisotropic_ior_level": 0.38,
+      "specular_ior_level": 0.3,
+      "notes": "Preserve strand texture and alpha; anisotropy only if suitable tangent data exists."
+    },
+    "silk": {
+      "metallic": 0,
+      "roughness": 0.43,
+      "sheen_weight": 0.24,
+      "sheen_roughness": 0.5,
+      "anisotropic_ior_level": 0.3,
+      "notes": "Preserve embroidery, weave, color and opacity. No plastic clearcoat."
+    },
+    "metal": {
+      "metallic": 0.92,
+      "roughness": 0.32,
+      "notes": "Apply only to confirmed bare metal; painted or oxidized parts use reviewed masks."
+    },
+    "leather": {
+      "metallic": 0,
+      "roughness": 0.62,
+      "notes": "Preserve surface grain."
+    }
+  },
+  "renderer": {
+    "engine_candidate": "CYCLES",
+    "version_target": "5.3.1",
+    "historical_engine_evidence": {
+      "run": 51670079540,
+      "artifact": 17803085011,
+      "archive_sha256": "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe"
+    },
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 60,
+    "view_transform": "AgX",
+    "samples_start": 64,
+    "denoise": true,
+    "lighting": {
+      "key_fill_ratio_start": 2.5,
+      "rim_to_key_start": 0.65,
+      "soft_area_lights": true,
+      "ground_contact_shadow": true
+    },
+    "camera": "Copy verified CR02 source camera and gameplay pixel scale; do not guess projected character size. Same camera, pose, animation time, output, color transform and lights across material-only A/B. Separate lighting A/B if needed.",
+    "video": "Render unique native frame samples at 60 fps; no repeated/interpolated frames presented as native."
+  },
+  "delivery": {
+    "required": [
+      "source hash and provenance",
+      "exact material mapping",
+      "immutable source and derivative blend",
+      "same-camera original/HD/premium actual renders",
+      "gameplay-scale comparison",
+      "1280x720 60FPS MP4",
+      "single offline HTML with actual evidence",
+      "private Drive readback"
+    ],
+    "runtime_activation": false,
+    "master_approved": false,
+    "rights_verified": false
+  },
+  "blockers": [
+    "Exact CR02 source archive and MA_STD mesh/rig/animation bytes not recovered in current session.",
+    "Blender/Godot absent in current local container; historical successful Blender artifact is not current execution.",
+    "No render or art approval claimed."
+  ]
+}
