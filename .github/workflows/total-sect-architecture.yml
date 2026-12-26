@@ -12,6 +12,7 @@ on:
     paths:
       - '.github/workflows/total-sect-architecture.yml'
       - 'tools/art/original_world_factory/total_sect_architecture.py'
+      - 'tools/art/original_world_factory/capture_jx3d_original.mjs'
 permissions:
   contents: read
   actions: read
