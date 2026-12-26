@@ -1,0 +1,55 @@
+{
+  "status": "47_SOURCE_SETS_STAGED_NATIVE_FIT_NOT_RUN",
+  "parent": "d92625f4d70936bb02c03175ed74fe69a2777a66",
+  "pr72": "93bec328280030be2db2958386ef598aa643e5cc",
+  "source_inventory_drive": "1BGoCqmdcdJEZR0NiBt1a2y-csGFzv2Ks",
+  "source_inventory_sha256": "0038dacd0225bdb4791980ffe3b0ed06fd10250d74025c03b51d29bd58285756",
+  "master": {
+    "drive_id": "12x0PELpvDIpTSUzvXiYvHi6zcBQHHkT4",
+    "sha256": "6f4b1be47d8ec42f47fd8fbbccef221ffb27a1da01331a1a6124ff37054f2e93",
+    "bytes": 14510365
+  },
+  "catalogue": {
+    "drive_id": "10h2Kweynms7EzQvMGhUaozCnD3XEq564",
+    "sha256": "d5024c1ff9279697d3be27b65acf8461e31b4d0c709800c0cc38ff4f9d3cd54a",
+    "bytes": 12605889
+  },
+  "manifest_sha256": "2adeec8c12ffff4368230088111ff9d459a2694498bf0d78d515409daf277d1d",
+  "outfits": 47,
+  "slots": 141,
+  "path_counts": {
+    "mesh": 138,
+    "material": 141,
+    "texture": 122
+  },
+  "sha_unique": {
+    "mesh": 132,
+    "material": 123,
+    "texture": 122
+  },
+  "unique_blobs": 377,
+  "paths": 401,
+  "duplicate_aliases": 24,
+  "pilot_preserved_assets": 109,
+  "pak_redownload_bytes": 0,
+  "acceptance": {
+    "source_hash": "PASS",
+    "zip_crc": "PASS",
+    "restore_original_paths": "401/401 exact",
+    "pilot_preservation": "PASS",
+    "catalogue": "Chromium set_content 47/47 views, all textures loaded, filters and search pass, zero JS errors and external requests; file:// navigation blocked by environment",
+    "native_fit": "NOT_RUN",
+    "clipping": "NOT_RUN",
+    "seam": "NOT_RUN",
+    "native_motion": "NOT_RUN",
+    "render": "NOT_RUN"
+  },
+  "chat01_master_candidate": {
+    "drive_id": "18t3OkVrVslK7n4GLVPoFFCYRhgnyuIPR",
+    "sha256": "2b3e49aceffd8dfeaf03395fd48614d60cee1b61986f860f956b8ac535711f83",
+    "status": "METADATA_VERIFIED_ONLY_NOT_INSPECTED"
+  },
+  "rights": "PRIVATE_ONLY_NOT_VERIFIED",
+  "shared_registry_modified": false,
+  "asset_bytes_in_git": false
+}
