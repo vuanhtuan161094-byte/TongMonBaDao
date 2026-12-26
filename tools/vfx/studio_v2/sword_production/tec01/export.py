@@ -86,7 +86,12 @@ def build(out):
         '<div class="view-controls">',
         """<div class="view-controls">
     <div><label><input type="checkbox" checked id="inkEnable"> VFX Studio V2</label>
-    <button id="inkTake">Xem ca mẫu</button><small id="inkNote"></small></div>""",
+    <button id="inkTake">Xem ca mẫu</button>
+    <label>Nền duyệt <select id="inkGround">
+    <option value="both">Địa hình và nhân vật</option>
+    <option value="solo">VFX riêng · mực</option>
+    <option value="paper">VFX riêng · lụa</option>
+    </select></label><small id="inkNote"></small></div>""",
     )
     inject(
         '<div class="stage-frame" id="studioStage">',

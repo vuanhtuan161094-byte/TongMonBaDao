@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import butter, sosfilt
 
-from capture import CUTS, LATE, sha
+from capture import CUTS, LATE, SCENES, sha
 
 SR = 48000
 SPF = SR // 60
@@ -170,14 +170,19 @@ def compare(root, before, batch):
         )
 
 
-def reel(root, bonus, batch=None):
+def reel(root, bonus, batch=None, scenes=False):
     root = root.resolve()
     output = root / ("BienThe.mp4" if bonus else "KiemTu.mp4")
     if batch:
         output = output.with_stem(output.stem + str(batch))
     paths = []
+    if scenes:
+        output = root / "TinhHuong.mp4"
     for key in BATCHES[batch - 1] if batch else CUTS:
-        if bonus:
+        if scenes:
+            if key in SCENES:
+                paths.append(root / "scenes" / key)
+        elif bonus:
             paths.extend(
                 root / mode / key
                 for mode in ("rare", "extreme")
@@ -258,7 +263,8 @@ if __name__ == "__main__":
     ap.add_argument("--forms", action="store_true")
     ap.add_argument("--batch", type=int, choices=[1, 2, 3])
     ap.add_argument("--before", type=Path)
+    ap.add_argument("--scenes", action="store_true")
     args = ap.parse_args()
-    reel(args.out, args.forms, args.batch)
+    reel(args.out, args.forms, args.batch, args.scenes)
     if args.before and args.batch:
         compare(args.out, args.before, args.batch)

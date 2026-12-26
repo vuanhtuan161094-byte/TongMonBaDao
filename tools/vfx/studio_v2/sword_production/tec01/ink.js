@@ -36,6 +36,9 @@ const ink = (() => {
       }
       return [rows, stats[focusId]]
     },
+    anchors() {
+      return { t, actors: actors.map((a) => project(a)), enemies: enemies.map((e) => project(e)) }
+    },
     snapshot() {
       return {
         focusId,
@@ -352,12 +355,8 @@ const ink = (() => {
         guardArt(p, 3 + age * 3)
       }
       if (a.soulUntil > t) {
-        stand(move(p, 0, -42 + sin(time * 5) * 5), 'jade', 128 * zoom, 0.85)
-        ctx.save()
-        ctx.translate(...foot)
-        ctx.scale(1, 0.52)
-        flower([0, 0], 'jade', 0.45, 78 * zoom, 9)
-        ctx.restore()
+        decree(move(p, 0, -42 + sin(time * 5) * 5), 1.57, 123 * zoom, 0.91, 'jade', 1.48)
+        soulBloom(foot, zoom, time)
       }
       if (a.action === 'E' && a.free > t) {
         const u = (time - a.poseStart) / Math.max(0.01, (a.free - a.poseStart) * 0.4)
@@ -501,6 +500,18 @@ const ink = (() => {
         return verdict(p, k, u, r)
       }
     }
+    if (id === 'F21' && kind === 'fracture') {
+      // The broken ward loses its tassels at the node, with no target flash.
+      for (let j = 0; j < 6; j++) {
+        const b = j * 2.4
+        const loc = polar(o, b, 53 * s * ease(u))
+        local(move(loc, 0, 32 * s * u * u), b + u * 5, s, s, fade, () => {
+          inkPath('M-12 -3 L7 -5 L1 3 L-4 12Z', j % 2 ? '#6c367e' : '#b375e8', '#ffdfaf', 1.6)
+        })
+      }
+      light(o, k, 32 * s, fade * 0.54)
+      return
+    }
     if (id === 'F21' && kind === 'line') {
       const tip = mix(o, z, ease(u * 2))
       decree(tip, a, 56 * s, fade, k, 1.52)
@@ -535,8 +546,8 @@ const ink = (() => {
     if (id === 'F07') {
       if (kind === 'charge' || kind === 'area') return light(p, k, 124 * s, fade * 0.64, 0.45)
       if (kind === 'feather') {
-        firePlume(o, a, L, s * fade, 12 * sin(u * 5), time * 16, true)
-        light(mix(o, z, u), k, 40 * s, fade)
+        firePlume(o, a, L, s * fade * 0.83, 12 * sin(u * 5), time * 16, chooseForm('F07', 'extreme'))
+        light(mix(o, z, u), k, 34 * s, fade * 0.58)
         return
       }
       if (kind === 'lotus') {
@@ -576,6 +587,7 @@ const ink = (() => {
       return
     }
     if (id === 'F01' && kind === 'impact') return glint(o, -0.7, k, 44 * s, fade ** 4)
+    if (kind === 'impact' && ['P18', 'P30'].includes(id)) return glint(o, -0.45, k, 36 * s, fade ** 3)
     if (kind === 'impact') {
       const size = (id === 'P07' ? 37 : 84) * s
       light(o, k, size, fade ** 3 * 0.96)
@@ -598,23 +610,26 @@ const ink = (() => {
       }
       return
     }
+    if (id === 'P22' && kind === 'flight') return thunder(o, z, u)
+    if (id === 'P26' && kind === 'fracture') return breakSeal(o, u)
+    if (id === 'P30' && kind === 'group') return confluence(o, z, u, f.n)
     if (id === 'F08' && kind === 'flight') return koi(o, z, u)
+    if (kind === 'flight' && id === 'P12') return wanderer(o, z, u)
+    if (kind === 'lotus' && id === 'P07') return lotusFire(o, u)
+    if (kind === 'flight' && id === 'P04') {
+      decree(mix(o, z, u), a, 57 * s, 0.96, 'moon', 1.4)
+      light(mix(o, z, u), 'moon', 30 * s, 0.61)
+      return
+    }
     if (kind === 'flight') {
       const tip = mix(o, z, u),
         tail = mix(o, z, Math.max(0, u - 0.48))
-      const l = id === 'P12' && focusId === 'P14' ? 65 * s : Math.min(91 * s, L * 0.87)
+      const l = Math.min(91 * s, L * 0.87)
       if (id === 'P07') {
         print('plume', k, tail, a, len(tail, tip), 1.2, 0.95)
       } else {
         print('silk', k, polar(tip, a, -l * 1.45), a, l * 1.27, 0.85, 0.74)
         bladeAt(tip, a, l, k, 1, 1.24)
-        if (id === 'P12') {
-          for (const side of [-1, 1]) {
-            const angle = a + Math.PI + side * (0.25 + sin(u * tau) * 0.09)
-            print('silk', 'jade', polar(tip, a, -l * 0.72), angle, l * 0.8, side * 0.63, 0.85)
-          }
-        }
-        if (id === 'P22') cleave(tail, tip, k, u)
       }
       light(tip, k, 30 * s, 0.6)
       return
@@ -623,18 +638,11 @@ const ink = (() => {
       // Cohorts are one visual packet. No per-sword hit or terminal burst.
       const n = f.n
       for (let i = 0; i < n; i++) {
-        const y = i - (n - 1) / 2,
-          v = (i + 0.5) / n
-        if (id === 'P30') {
-          const b = tau * v + u * 1.5
-          const point = polar(mix(o, z, ease(u)), b, 86 * fade * s, 0.62)
-          bladeAt(point, b + Math.PI, 54 * s * fade, i % 2 ? 'sun' : 'tide', fade)
-        } else {
-          const dir = a + y * (id === 'F27' ? 0.045 : 0.085)
-          const source = polar(o, a + tau / 4, y * (id === 'F10' ? 9 : 6) * s)
-          const tip = mix(source, z, 0.68 + 0.32 * ease(u))
-          bladeAt(tip, dir, Math.min(L || 83, 73 * s) * (1 - 0.28 * noise(i)), i % 4 ? k : 'moon', fade)
-        }
+        const y = i - (n - 1) / 2
+        const dir = a + y * 0.085
+        const source = polar(o, a + tau / 4, y * 6 * s)
+        const tip = mix(source, z, 0.68 + 0.32 * ease(u))
+        bladeAt(tip, dir, Math.min(L || 83, 73 * s) * (1 - 0.28 * noise(i)), i % 4 ? k : 'moon', fade)
       }
       return
     }
@@ -647,26 +655,19 @@ const ink = (() => {
     }
     if (kind === 'echo') {
       if (id === 'P18') {
-        print('swallow', 'plum', o, a, 60 * s, 0.88, fade)
-        bladeAt(mix(o, z, ease(u)), a, 82 * s, 'plum', fade)
+        revenant(o, z, u)
       } else echoArt(o, z, k, u)
       return
     }
     if (kind === 'line') {
-      if (id === 'P14') {
-        const b = a + Math.PI * 0.5
-        for (const side of [-1, 1]) {
-          const y = side * (4 + sin(time * 7) * 3 + u * 22)
-          const rear = polar(polar(o, b, y), a, -24 * s * fade)
-          print('plume', k, rear, a + side * u * 0.51, (L + 30 * s) * fade, side * 1.35, fade)
-          print('silk', 'tide', rear, a, L + 36 * s, 0.74, fade * 0.71)
-        }
-        light(z, k, 23, fade * 0.48)
-        return
-      }
+      if (id === 'P14') return backwash(o, z, u)
       if (id === 'F01') return giltScar(o, z, u)
       if (id === 'F06') return voidCut(o, z, u)
       if (id === 'F20') return horizon(o, z, u)
+      if (id === 'P24') {
+        decree(mix(o, z, ease(u * 2)), a, 62 * s, fade, 'jade', 1.17)
+        return
+      }
       if (id === 'F10' || id === 'F27' || id === 'P18' || id === 'F29') {
         print('silk', k, o, a, L, 0.28, 0.81 * fade)
         return
@@ -686,8 +687,16 @@ const ink = (() => {
       if (id === 'F15') {
         shower(p, u, r)
       } else if (id === 'P30') {
-        bladeAt(o, -0.72, 149 * s, k, fade, 1.4)
-        light(o, 'sun', 125 * s, fade, 0.25)
+        if (
+          fx.some(
+            (x) =>
+              x.id === id && x.kind === 'area' && x.start === f.start && (x.r > f.r || (!f.mask && x.mask)),
+          )
+        )
+          return
+        decree(o, -0.72, 167 * s, fade, 'tide', 1.63)
+        glint(o, 0.74, 'sun', 54 * s, fade ** 3)
+        light(o, 'sun', 98 * s, fade * 0.5, 0.23)
       } else if (id === 'F07' || id === 'F05') {
         scatter(o, k, u, 109 * s, 36, -Math.PI / 2, 4.3)
       } else {
@@ -724,7 +733,7 @@ const ink = (() => {
     if (kind === 'evasion') {
       for (const side of [-1, 1]) {
         const delta = side * ease(u) * 74 * s
-        print('swallow', 'plum', move(o, delta, -u * 36), -1.4 + side * 0.8, 58 * s, 1, fade)
+        yan(move(o, delta, -u * 46), -1.57 + side * 1.17, u, side, 0.64 * s, fade)
         print('silk', 'ice', o, side > 0 ? -0.35 : -2.79, abs(delta), 2, fade * 0.75)
       }
       return
@@ -748,21 +757,10 @@ const ink = (() => {
       return
     }
     if (kind === 'proc' || kind === 'script') {
-      if (id === 'P02') {
-        const vein = move(p, 0, -100 * s)
-        for (let j = 0; j < 3; j++) {
-          const b = (j * tau) / 3 + u * 1.6
-          print('petal', k, polar(vein, b, 12 * fade), b, (28 + 19 * fade) * s, 0.89, fade)
-        }
-        light(vein, k, 50 * s, 0.75 * fade)
-      } else if (id === 'P04') {
-        for (let j = 0; j < 5; j++) print('plume', k, o, -2.85 + j * 0.64, 74 * s * ease(u * 5), 0.7, fade)
-      } else if (id === 'P16') {
-        for (let j = 0; j < 3; j++) {
-          const b = -1.57 + (j - 1) * 0.64
-          print('plume', 'sun', move(o, 0, -30), b, s * (j === 1 ? 108 : 69), 1.66, fade)
-        }
-      } else if (id === 'P26') {
+      if (id === 'P02') return meridian(move(o, 0, -30 * s), u)
+      if (id === 'P04') return foldingFan(move(o, 0, -32 * s), u)
+      if (id === 'P16') return sutra(o, u)
+      if (id === 'P26') {
         for (let j = 0; j < 4; j++)
           print('petal', 'peony', o, (j * tau) / 4 + 0.8 + u * 0.24, 70 * s * fade, 1.2, fade)
       } else if (id === 'P22') {
@@ -878,7 +876,7 @@ const ink = (() => {
               0.86,
             )
         }
-      if (e.burn?.left > 0)
+      if (e.burn?.left > 0 && !fx.some((f) => f.id === 'P07' && f.kind === 'lotus' && d(e, f.a) < 0.3))
         flower(
           move(loc, 0, -29 * zoom),
           'peony',
@@ -890,12 +888,7 @@ const ink = (() => {
     for (const g of summons.filter((s) => s.until > t && alive(s) && alive(s.owner))) {
       const q = move(project(g), 0, -32 * zoom)
       // The spirit persists independently of remaining sword rights.
-      for (const side of [-1, 1]) {
-        for (let j = 0; j < 3; j++) {
-          const a = -1.57 + side * (0.52 + j * 0.42 + sin(time * 6 - j * 0.51) * 0.19)
-          print('plume', j === 1 ? 'moon' : 'jade', q, a, (68 - j * 8) * zoom, side, 0.82)
-        }
-      }
+      familiar(q)
       for (let j = 0; j < g.rights; j++) {
         const b = (tau * j) / g.rights + time
         bladeAt(polar(q, b, 52 * zoom, 0.58), b, 38 * zoom, 'moon', 1)
@@ -905,6 +898,7 @@ const ink = (() => {
     if (layer === 'both' || layer === 'solo') caption()
     return true
   }
+  $('inkGround').onchange = () => paint()
   $('inkEnable').onchange = () => paint()
   $('inkTake').onclick = () => {
     for (const id of ['camMask', 'camCoord', 'tecDebug', 'tecRanges', 'tecWall']) $(id).checked = false
@@ -942,5 +936,14 @@ const ink = (() => {
     player.src = URL.createObjectURL(file)
     player.hidden = false
   }
-  return { draw }
+  return {
+    draw() {
+      layer = $('inkGround').value
+      try {
+        return draw()
+      } finally {
+        layer = 'both'
+      }
+    },
+  }
 })()

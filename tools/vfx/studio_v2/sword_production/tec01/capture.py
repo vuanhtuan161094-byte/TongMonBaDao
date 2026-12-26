@@ -87,7 +87,23 @@ ENCODE = """async ([first,last,peak,layer])=>{
 }"""
 
 
-def capture(page, out, family, minimum, mode="normal", span=None, layer="both"):
+# Alternate master-approved fixtures, including a flying feather instead of
+# folded wings, a broken ward, and the moving P14 control.
+SCENES = {
+    "E": (1, "pack", "natural", (0, 2.1, 1.2)),
+    "F03": (50, "mixed", "natural", (3.55, 6.95, 4.11)),
+    "F07": (75, "pack", "natural", (0.55, 2.1, 1.46)),
+    "F13": (25, "mixed", "natural", (0, 2.55, 0.46)),
+    "F21": (50, "boss", "break", (0, 2.15, 0.42)),
+    "P14": (1, "boss", "moving", (0, 2.25, 1.1)),
+    "P28": (75, "boss", "admitted", (1.25, 4.6, 2.2)),
+    "P30": (100, "boss", "ringfusion", (0, 2.15, 0.62)),
+}
+
+
+def capture(
+    page, out, family, minimum, mode="normal", span=None, layer="both", alternate=False
+):
     out.mkdir(exist_ok=True, parents=True)
     path = out / f"{family}.mp4"
     begin, end, peak = span or CUTS[family]
@@ -114,6 +130,9 @@ def capture(page, out, family, minimum, mode="normal", span=None, layer="both"):
         for realm in range(minimum, 3):
             src = "admitted" if family in ADMITTED else "natural"
             args = [family, realm, 100, mode, src]
+            if alternate:
+                lv, scene, source, _ = SCENES[family]
+                args = [family, realm, lv, mode, source, scene]
             page.evaluate("(args)=>swordPreview.setup(...args)", args)
             frames = [round(begin * 60), round(end * 60)]
             point = round(
@@ -144,8 +163,23 @@ def capture(page, out, family, minimum, mode="normal", span=None, layer="both"):
     )
 
 
-def export(out, names, variants=False, late=False, solo=False):
-    page_path = build(out)
+def export(
+    out, names, variants=False, late=False, solo=False, scenes=False, baseline=None
+):
+    if baseline:
+        if (
+            sha(baseline)
+            != "7e3531b62cffd2f67181e39fdbea2b6d280c2aed7aa5492d3c9ffc6b807b2de3"
+        ):
+            raise ValueError("Expected bbca1b250 offline export")
+        html = (
+            baseline.read_text()
+            .replace(".value='1.65'", ".value='1.15'")
+            .replace("frame(n, pass = 'both')", "frame(n, pass = 'both', raw=false)")
+            .replace("if (pass !== 'both')", "if(raw)return cv; if (pass !== 'both')")
+        )
+    else:
+        html = build(out).read_text()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
             executable_path="/usr/bin/chromium", args=["--disable-gpu"]
@@ -159,13 +193,25 @@ def export(out, names, variants=False, late=False, solo=False):
         )
         page.goto("http://localhost/preview")
         page.evaluate("window.requestAnimationFrame = () => 0")
-        page.set_content(page_path.read_text())
+        page.set_content(html)
         page.evaluate("swordPreview.ready")
         cards = page.evaluate("META")
         for item in cards:
             if item["id"] in names:
                 family = item["id"]
-                if solo:
+                if baseline:
+                    capture(page, out / "before", family, 2)
+                elif scenes:
+                    if family in SCENES:
+                        capture(
+                            page,
+                            out / "scenes",
+                            family,
+                            2,
+                            span=SCENES[family][3],
+                            alternate=True,
+                        )
+                elif solo:
                     capture(page, out / "solo", family, 2, layer="solo")
                 elif variants:
                     page.evaluate("id=>swordPreview.setup(id)", family)
@@ -179,6 +225,8 @@ def export(out, names, variants=False, late=False, solo=False):
                     capture(page, out, family, item["age"])
                 if errors:
                     raise RuntimeError(errors)
+        if baseline:
+            return
         sources = [
             MASTER,
             ATLAS / "trees.png",
@@ -211,5 +259,15 @@ if __name__ == "__main__":
     group.add_argument("--forms", action="store_true")
     group.add_argument("--late", action="store_true")
     group.add_argument("--solo", action="store_true")
+    group.add_argument("--scenes", action="store_true")
+    group.add_argument("--baseline", type=Path)
     args = ap.parse_args()
-    export(args.out, args.skills or CUTS, args.forms, args.late, args.solo)
+    export(
+        args.out,
+        args.skills or CUTS,
+        args.forms,
+        args.late,
+        args.solo,
+        args.scenes,
+        args.baseline,
+    )

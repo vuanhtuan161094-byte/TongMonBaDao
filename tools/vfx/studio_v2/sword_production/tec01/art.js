@@ -857,3 +857,244 @@ function storm(f, o, z, u, law) {
     decree(tip, dir, (38 + 16 * sin(x * 3.14)) * s, v, k, 1.38)
   }
 }
+
+// No timers below grant an action. Mark, echo, counter and evasion are
+// rendered only in response to the matching TEC01 cue or a live ledger.
+function meridian(p, u) {
+  const s = zoom,
+    v = 1 - u
+  local(p, 0, s, s, v, () => {
+    for (let j = 0; j < 3; j++) {
+      const a = (tau * j) / 3 + u * 0.81
+      local([0, 0], a, 1, 1, 1, () => {
+        const r = 65 - 49 * ease(u)
+        const y = (x) => sin(x * 0.058) * 11
+        strand(
+          0,
+          r,
+          y,
+          (_, t) => sin(Math.PI * t) * 5,
+          gradient(ctx, [0, 0], [r, 0], ['#ffe89e', '#ff491e', '#66112b']),
+        )
+        for (let i = 0; i < 4; i++) {
+          const x = r * (1 - i * 0.21)
+          local([x, y(x)], cos(x * 0.058), 1, 1, 1, () => {
+            inkPath('M-4 0 Q3 -8 15 -3 Q3 -4 -4 0 M-7 0 Q0 6 4 0 Q0 -5 -7 0', '#ffdb81')
+          })
+        }
+      })
+    }
+  })
+  glint(p, 1.2, 'cinnabar', s * 39, u * v * 3)
+}
+function foldingFan(p, u) {
+  const s = zoom,
+    v = 1 - u,
+    open = ease(u * 4)
+  local(p, -1.57, s, s, v, () => {
+    for (let j = -5; j <= 5; j++)
+      local([0, 0], j * 0.24 * open, 1, open, 1, () => {
+        const g = gradient(ctx, [22, 0], [85, 0], ['#12283c', '#2b7783', '#fcf3c8', '#477a88'])
+        inkPath('M12 0 L78 -11 Q92 0 79 11Z', g, '#ffdf99')
+        inkPath('M23 0 Q43 -13 56 2 Q41 -6 30 1 Q66 6 82 -1 L80 2 Q73 5 24 2', '#fffbdd')
+      })
+  })
+  light(move(p, 0, -47 * s), 'moon', 59 * s, 0.59 * v)
+}
+function lotusFire(o, u) {
+  const s = zoom,
+    v = 1 - u,
+    b = ease(u * 4)
+  local(o, 0, s, s, sat(v * 2.1), () => {
+    for (let row = 0; row < 2; row++) {
+      for (let i = -4; i <= 4; i++) {
+        const a = i * 0.37 * b + sin(i + time * 5) * 0.11
+        local([0, 6], a, 1 - row * 0.21, (1 - row * 0.36) * (0.8 + 0.17 * cos(i * 2 + time * 6)), 1, () => {
+          const g = gradient(ctx, [0, 0], [0, -84], ['#ffeda1', '#ff6217', '#d71352', '#710948'])
+          inkPath('M0 0 C-31 -28 -5 -46 1 -84 C3 -56 33 -37 0 0', g, '#ffd2a6', 1.6)
+          inkPath('M0 -7 C-19 -31 -6 -41 0 -64 Q-12 -22 0 -7 Q11 -31 6 -44 Q17 -28 0 -7', '#ffbc66')
+          inkPath('M0 -2 Q-9 -22 1 -41 Q7 -23 0 -2', '#fff6ae')
+        })
+      }
+    }
+  })
+  light(o, 'peony', 68 * s, 0.72 * v)
+}
+function wanderer(o, z, u) {
+  const tip = mix(o, z, u),
+    a = bearing(o, z),
+    s = zoom
+  local(tip, a, s, s, 1, () => {
+    for (let sign of [-1, 1]) {
+      const y = (x) => sign * (18 + 7 * sin(x * 0.06 - time * 13)) * sin((x + 43) * 0.031 + sign * 0.32)
+      const g = gradient(ctx, [-154, 0], [-35, 0], ['#44a58800', '#29c4ba', '#93ffeb', '#eee3aa'])
+      strand(-154, -43, y, (_, t) => sin(Math.PI * t) * 6, g)
+      strand(
+        -137,
+        -43,
+        (x) => y(x) + sign * 5,
+        (_, t) => sin(Math.PI * t) * 1.4,
+        '#e7fff4',
+      )
+      local([-52, 0], 0, 1, sign, 1, () =>
+        inkPath('M0 0 Q-25 8 -43 37 Q-35 14 -18 8 L-24 7 L-15 2Z', g, '#f2efd0'),
+      )
+    }
+  })
+  decree(tip, a, 76 * s, 1, 'moon', 1.22)
+  light(tip, 'jade', 36 * s, 0.63)
+}
+function backwash(o, z, u) {
+  const a = bearing(o, z),
+    s = zoom,
+    L = len(o, z)
+  local(o, a, 1, s, 1 - u, () => {
+    for (let side of [1, -1]) {
+      const y = (x) => side * (6 + u * 34 + 5 * sin(x * 0.071 - time * 10))
+      strand(
+        -12,
+        L + 7,
+        y,
+        (_, t) => sin(t * Math.PI) * 6,
+        gradient(ctx, [-12, 0], [L + 7, 0], ['#48e8da00', '#337a9e', '#acffdc', '#18f3ff00']),
+      )
+      local([L * u, y(L * u)], 0, 1, side, 0.86, () => {
+        inkPath('M-27 -4 C-6 -17 16 -4 5 8 Q-1 13 -5 5 Q3 10 1 4 Q-5 -4 -27 -4', '#c6fff4')
+      })
+    }
+  })
+  light(mix(o, z, u), 'jade', 34 * s, 0.46 * (1 - u))
+}
+
+function sutra(o, u) {
+  const p = move(o, 0, -(56 + 24 * u) * zoom),
+    v = 1 - u,
+    w = ease(u * 4)
+  local(p, 0, zoom, zoom, sat(v * 2), () => {
+    for (const side of [-1, 1]) {
+      local([0, 0], 0, side * w, 1, 1, () => {
+        const g = gradient(ctx, [0, 0], [59, 0], ['#ce7d30', '#fff1af', '#fffad2', '#ffa23a', '#642626'])
+        inkPath('M0 1 Q27 -11 59 -6 L59 -47 Q18 -56 0 -42Z', g, '#ffea92')
+        inkPath('M55 -54 L61 -54 L61 1 L55 1Z', g, '#fff0ad')
+        for (let i = 0; i < 4; i++)
+          for (let j = 0; j < 3; j++) {
+            local([10 + i * 11, -37 + j * 10 + 3 * cos(i)], 0, 1, 1, 0.71, () => {
+              inkPath(
+                (i + j) % 2 ? 'M-3 -2 L3 -3 L-3 2 L3 1 M0 -5 L1 4' : 'M-2 -4 L1 2 L3 -3 M-4 0 L4 2',
+                null,
+                '#84391f',
+                1.6,
+              )
+            })
+          }
+        for (let j = 0; j < 4; j++) {
+          const x = 8 + 13 * j
+          local([x, -51], -1.12, sat(1 - u), 0.7, 1, () =>
+            strand(
+              0,
+              47,
+              (t) => sin(t * 0.13 + u * 8 + j) * 4,
+              (_, f) => sin(f * 3.14) * 2,
+              '#ffd777',
+            ),
+          )
+        }
+      })
+    }
+  })
+  light(p, 'sun', 58 * zoom, v)
+}
+function revenant(o, z, u) {
+  const a = bearing(o, z),
+    s = zoom
+  for (let i = 2; i >= 0; i--) {
+    const v = ease(sat(u * 1.6 - 0.12 * i)),
+      q = mix(o, z, v)
+    const tip = polar(q, a + 1.57, i * 9 * s * (1 - u))
+    decree(tip, a - 0.33 * i * (1 - u), 65 * s, (1 - u) * (1 - 0.32 * i), i ? 'plum' : 'moon', 1.22)
+  }
+  light(o, 'plum', 34 * s, 1 - u)
+}
+function thunder(o, z, u) {
+  const tip = mix(o, z, u),
+    a = bearing(o, z),
+    s = zoom
+  local(tip, a, s, s, 1, () => {
+    for (let sign of [-1, 1])
+      local([0, 0], 0, 1, sign, 1, () => {
+        const g = gradient(ctx, [-100, 0], [0, 0], ['#3b48e900', '#6356fa', '#87e7ff', '#ffffff'])
+        inkPath('M0 0 L-36 -18 L-33 -10 L-98 -27 L-72 -12 L-111 -17 L-54 -4 L-66 -12 L-20 -4 L-25 -11Z', g)
+      })
+  })
+  cleave(o, tip, 'ice', u * 0.77)
+  decree(tip, a, 89 * s, 1, 'ice', 1.36)
+  light(tip, 'ice', 36 * s, 0.81)
+}
+function familiar(q) {
+  const p = move(q, 0, -89 * zoom + 4 * sin(time * 3)),
+    w = sin(time * 6)
+  local(p, w * 0.09, zoom, zoom, 1, () => {
+    for (let side of [-1, 1]) {
+      local([0, 0], 0, side, 1, 1, () => {
+        const g = gradient(ctx, [0, -41], [32, 19], ['#d5ffef', '#079582', '#0c4260', '#64e8dc'])
+        local([8, -9], w * 0.44, 1, 1, 1, () => {
+          inkPath(
+            'M0 0 Q14 -30 43 -33 Q33 -23 29 -9 Q16 1 0 0 M7 3 Q28 -6 49 8 Q24 7 9 13Z',
+            g,
+            '#c1fff5',
+            1.4,
+          )
+          inkPath('M5 -3 Q19 -16 31 -26 Q24 -14 5 -3', '#9ef8f4')
+        })
+        inkPath('M0 -29 Q12 -30 17 -43 L18 -18 Q30 -1 15 10 L0 24Z', g, '#caffe1')
+        inkPath('M4 -10 Q12 -9 15 -15 Q13 4 4 -10 M0 -21 L6 -17 L0 -11Z', '#fff1ab')
+        strand(
+          0,
+          48,
+          (x) => x * 0.7 + 7 * sin(x * 0.12 - time * 6),
+          (_, t) => sin(Math.PI * t) * 2,
+          '#b3ffef',
+        )
+      })
+    }
+  })
+  light(p, 'jade', 47 * zoom, 0.48)
+}
+function breakSeal(o, u) {
+  local(o, 0, zoom, zoom, 1 - u, () => {
+    for (let j = 0; j < 4; j++) {
+      const a = 0.785 + j * 1.57,
+        drift = 51 * ease(u)
+      local(polar([0, 0], a, drift), a + u * 1.25, 1, 1, 1, () => {
+        const g = gradient(ctx, [0, 0], [41, 0], ['#621044', '#d42852', '#7e0c33'])
+        inkPath('M5 0 L15 -8 L17 -4 L38 -32 L39 34 L16 6 L14 10Z', g, '#ffb899', 1.8)
+        inkPath('M35 -20 L35 23 M27 -11 L26 12 M21 5 L17 0 L29 -2 M30 6 L20 6', null, '#ffdc8e', 2.3)
+      })
+    }
+  })
+  scatter(o, 'peony', u, 87 * zoom, 19)
+  light(o, 'peony', 54 * zoom, (1 - u) ** 2)
+}
+function soulBloom(p, s, u) {
+  local(p, 0, s, s, 1, () => {
+    for (let i = -5; i <= 5; i++) {
+      const angle = i * 0.293 + 0.045 * sin(time * 3 + i)
+      local([0, 0], angle, 1, 0.68 + 0.25 * cos(i * 2) + 0.12 * sin(i + u * 6), 0.95, () => {
+        const g = gradient(ctx, [0, 0], [0, -88], ['#55dabb', '#034864', '#00a780', '#d3fff6'])
+        inkPath('M0 0 Q-38 -24 0 -90 Q35 -23 0 0Z', g, '#abf4d1', 1.3)
+        inkPath('M0 -85 Q-16 -26 1 -13 Q-11 -30 0 -85 Q8 -35 0 -21 Q14 -25 0 -85', '#e3ffca')
+      })
+    }
+  })
+  light(p, 'jade', 82 * s, 0.67, 0.52)
+}
+function confluence(o, z, u, n) {
+  const t = sat((u * 0.65) / 0.2),
+    s = zoom
+  for (let j = 0; j < n; j++) {
+    const b = (tau * j) / n + 2.2 * t
+    const tip = polar(mix(o, z, t * t), b, s * 104 * (1 - t * t), 0.6)
+    decree(tip, b + Math.PI, 69 * s, sat((1 - t) * 3), j % 2 ? 'sun' : 'ice', 1.4)
+    light(tip, 'tide', 28 * s, (1 - t) * 0.8)
+  }
+}
