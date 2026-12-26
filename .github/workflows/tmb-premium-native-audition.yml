@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   audition:
-    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]') && !contains(github.event.head_commit.message, '[shenhe-material-source-transport]')) }}
+    if: ${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[r18-review-inputs]') && !contains(github.event.head_commit.message, '[professional-motion-transfer]') && !contains(github.event.head_commit.message, '[native-motion-hold]') && !contains(github.event.head_commit.message, '[render-opt-r3]') && !contains(github.event.head_commit.message, '[armed-roster]') && !contains(github.event.head_commit.message, '[shenhe-research]') && !contains(github.event.head_commit.message, '[premium-formats]') && !contains(github.event.head_commit.message, '[blackmyth-lfs]') && !contains(github.event.head_commit.message, '[blackmyth-convert]') && !contains(github.event.head_commit.message, '[blackmyth-source-review]') && !contains(github.event.head_commit.message, '[blackmyth-beauty]') && !contains(github.event.head_commit.message, '[blackmyth-game-motion]') && !contains(github.event.head_commit.message, '[blackmyth-color-contact]') && !contains(github.event.head_commit.message, '[blackmyth-wk-lookdev]') && !contains(github.event.head_commit.message, '[blackmyth-wk-polish]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r2]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-r3]') && !contains(github.event.head_commit.message, '[blackmyth-dasheng-final]') && !contains(github.event.head_commit.message, '[wk-native-recovery-r2]') && !contains(github.event.head_commit.message, '[dasheng-ingame-r1]') && !contains(github.event.head_commit.message, '[dasheng-motion-r3]') && !contains(github.event.head_commit.message, '[dasheng-readability-r4]') && !contains(github.event.head_commit.message, '[dasheng-premium-r5]') && !contains(github.event.head_commit.message, '[dasheng-premium-r51]') && !contains(github.event.head_commit.message, '[dasheng-r51-archive-transport]') && !contains(github.event.head_commit.message, '[dasheng-r51-runtime-fix]') && !contains(github.event.head_commit.message, '[dasheng-r52-runtime-only]') && !contains(github.event.head_commit.message, '[dasheng-r53-public-runtime-kit]') && !contains(github.event.head_commit.message, '[dasheng-premium-r6]') && !contains(github.event.head_commit.message, '[shenhe-fast-integration]') && !contains(github.event.head_commit.message, '[shenhe-material-source-transport]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -2763,4 +2763,35 @@ jobs:
           name: shenhe-material-source-sealed-${{ github.sha }}
           path: ${{ runner.temp }}/shenhe-material.cms
           retention-days: 5
+          if-no-files-found: error
+
+  r18-review-inputs:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[r18-review-inputs]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            godot/src
+            godot/data
+            tools/luna
+            tools/game-production/character-studio/r18
+            docs/operations/luna
+            .agents/skills
+      - name: Resolve current visual references and package public combat scripts for private R18 playback
+        run: |
+          set -euo pipefail
+          node tools/luna/tmb_skill_router.cjs --expected-head "$GITHUB_SHA" --task 'Character studio animation R18 PvE' --recover --visual-intent reference --baseline-sha "$GITHUB_SHA" > route.json
+          git ls-files -z 'godot/src/*.gd' 'godot/data/*.json' 'tools/game-production/character-studio/r18/*' | tar -czf r18-scripts.tar.gz --null -T -
+          sha256sum r18-scripts.tar.gz > r18-scripts.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r18-public-scripts
+          path: |
+            route.json
+            r18-scripts.tar.gz
+            r18-scripts.sha256
+          retention-days: 3
           if-no-files-found: error
