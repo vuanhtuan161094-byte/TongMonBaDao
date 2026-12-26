@@ -77,7 +77,7 @@
     "new_ci": false
   },
   "facility_review": {
-    "status": "FIRST_NATIVE_ATTEMPT_FAIL_FIX_PENDING",
+    "status": "NATIVE_CAPTURE_PASS_BEAUTY_OPEN_FIX_PENDING",
     "intake_head": "f6e16b91a3f318a76030c4950bdd4b54d128e21a",
     "prior_local_receipt": "1X96SoTRDBaXTkl4m7mmWNVJUv5fXFT5L",
     "mode": "existing TMB_FACILITIES_ONLY with alchemy focus",
@@ -106,6 +106,47 @@
       "one guarded resize callback per panel, synchronize all four visible strips",
       "preserve profile-owned window title in scoped light-control restyling"
     ],
-    "native_visual": "OPEN"
+    "native_visual": "OPEN",
+    "verified_native": {
+      "run": 51897059601,
+      "job": 160451578800,
+      "artifact": 17892322739,
+      "source": "cddd1e776c068b21d4d0d692ea9be5bf4a9f5f01",
+      "drive_id": "1BjoPMXXgBbZVFhjuWV4aV4iEvjJhGJdc",
+      "sha256": "4b1a240615ff27e41c88fd215a2dc4191d3a095428b66a72ec62918031961656",
+      "png_count": 3,
+      "viewport": [
+        1280,
+        720
+      ],
+      "font": "Charm Bold",
+      "recipe_pointer_click": "PASS",
+      "canonical_map": false,
+      "web": false
+    },
+    "observed": [
+      "ghosted underlying HUD",
+      "low contrast gold heading",
+      "metric captions touch trim",
+      "crew empty text wraps one character per line",
+      "selected action controls collapse into thin ornaments"
+    ],
+    "correction": {
+      "master_drive_id": "1FmWE2UfiCi3f7L_gtf-NVCVLsxUg4gWc",
+      "master_sha256": "d8a49f77f869a786e01f74c4ee07e9aab5f67474a0409ed65090013d39b90474",
+      "asset_sha256": "41366e43447e2ff1b2483f14bbaa8ca807145d96e07620e262d84f613790b0d3",
+      "asset_git_sha": "a427c4190457c37832f092953d1226f73c998bff",
+      "source_asset_git_sha": "348a0a8535f6a357bc83e0bc1cb91440900531d2",
+      "scope": "opacity only, original geometry/colors retained; no new art design",
+      "fixes": [
+        "opaque frame body",
+        "dark title contrast retained after generic update",
+        "metric inset and value size",
+        "crew fill/empty label",
+        "review action controls native skin, min height, adjusted scroll offset, restore old skin outside review"
+      ]
+    },
+    "beauty": "OPEN",
+    "rollout": false
   }
 }

@@ -11,13 +11,13 @@ modules = {
     "metric_height": 68,
     "icon_px": 32,
     "caption_px": 12,
-    "value_px": 23,
+    "value_px": 21,
     "metric_radius": 0,
     "margins": [
+      12,
+      12,
       10,
-      5,
-      8,
-      5
+      8
     ],
     "gap": 8,
     "metric_icon_keys": {
@@ -60,7 +60,7 @@ modules = {
       "selected": "c9e0d8",
       "dark_edge": "83ada7",
       "scroll_track": "d6e5df",
-      "title_ink": "fff0d0",
+      "title_ink": "173a36",
       "button_ink": "263b37",
       "tab_ink": "f5f4e5",
       "disabled_ink": "435c60",
@@ -88,7 +88,7 @@ modules = {
   "frames": {
     "textures": {
       "panel_jade": "res://art/uiux/celestial_jade_cj16/panel_jade.png",
-      "frame_body": "res://art/uiux/celestial_jade_cj16/frame_body.png",
+      "frame_body": "res://art/uiux/celestial_jade_cj18/frame_body_opaque.png",
       "frame_trim": "res://art/uiux/celestial_jade_cj16/frame_trim.png",
       "panel_ivory": "res://art/uiux/celestial_jade_cj16/panel_ivory.png",
       "button_normal": "res://art/uiux/celestial_jade_cj17/button_normal.png",
@@ -345,10 +345,10 @@ modules = {
         0
       ],
       "hud_metric": [
+        12,
+        12,
         10,
-        5,
-        8,
-        5
+        8
       ]
     }
   },

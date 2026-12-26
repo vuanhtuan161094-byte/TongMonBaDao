@@ -873,10 +873,15 @@ func _facility_update() -> void:
             &"FacilitySectionTitle",&"FacilitySectionHint",&"R2ActionCaption",&"R2LiveCaption"
         ]:
             child.add_theme_color_override("font_color",Color("e7dec6"))
-    building_operation_title.add_theme_color_override("font_color",Color("f1d18b"))
+    building_operation_title.add_theme_color_override("font_color",_review_art_profile().tint("title_ink") if _cj01_active() else Color("f1d18b"))
     var close := building_operation_panel.get_node_or_null("CloseBuildingOperation") as Button
     if close != null:
+        CJ02_LIVING.restore_button_skin(close)
+        if _cj01_active():
+            CJ02_LIVING.remember_button_skin(close)
         IMPERIAL_UI02.skin_navigation(close,false)
+        if _cj01_active():
+            _cj01_button(close,false,false)
         close.alignment = HORIZONTAL_ALIGNMENT_CENTER
     var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
     if caption != null:
@@ -1126,7 +1131,7 @@ func _facility_dashboard_layout(has_picker: bool) -> void:
         building_operation_title.add_theme_font_override("font",SECT_UI_THEME.font_face("strong"))
     surface.add_theme_stylebox_override("panel",surface_style)
     if _cj01_active():
-        _cj01_panel(building_operation_panel,"panel_jade",Color(1,1,1,0.98))
+        _cj01_panel(building_operation_panel,"panel_jade",Color.WHITE)
         _cj01_panel(surface,"panel_ivory")
         var profile := _review_art_profile()
         var layout := profile.section("layout")
@@ -1835,6 +1840,16 @@ func _facility04_prof_level(actor: DiscipleState, site: BuildingState) -> int:
 # readable filled control at 36px. Keep the approved painted icons/frames,
 # and use a solid antique-gold interaction surface with a visible focus ring.
 func _facility04_action_skin(button: Button, primary: bool) -> void:
+    CJ02_LIVING.restore_button_skin(button)
+    if _cj01_active():
+        CJ02_LIVING.remember_button_skin(button)
+        # Avoid the legacy ornate button whose minimum slice exceeds the row.
+        _cj01_button(button,primary,false)
+        button.custom_minimum_size.y = maxf(48.0,button.custom_minimum_size.y)
+        button.clip_text = true
+        if button.tooltip_text.is_empty():
+            button.tooltip_text = button.text
+        return
     if primary:
         IMPERIAL_UI02.skin_button(button,true)
     else:
@@ -2827,6 +2842,7 @@ func _facility_dash_crew(site: BuildingState) -> void:
     header.add_child(manage)
     var row := HBoxContainer.new()
     row.add_theme_constant_override("separation",5)
+    row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     box.add_child(row)
     var work := _facility04_worker_jobs(site)
     var shown := 0
@@ -2842,6 +2858,7 @@ func _facility_dash_crew(site: BuildingState) -> void:
     if shown == 0:
         var empty := HBoxContainer.new()
         empty.add_theme_constant_override("separation",8)
+        empty.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         row.add_child(empty)
         var empty_icon := TextureRect.new()
         empty_icon.texture = IMPERIAL_UI02.texture("facilities/disciple")
@@ -2853,6 +2870,10 @@ func _facility_dash_crew(site: BuildingState) -> void:
         var empty_label := _facility_dash_label(empty,"Chưa phân công đệ tử\nChọn Phân công để bố trí nhân lực.",13,Color("e7dec6"))
         empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         empty_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        if _cj01_active():
+            empty_label.custom_minimum_size.x = 260.0
+            empty_label.text = "Chưa phân công đệ tử."
+            empty_label.tooltip_text = "Chọn Phân công để bố trí nhân lực."
     if ids.size() > shown:
         var remaining := _facility_dash_label(header,"+%d" % (ids.size()-shown),15,Color("f1d18b"))
         remaining.tooltip_text = "Số đệ tử còn lại trong đội"
@@ -2860,7 +2881,7 @@ func _facility_dash_crew(site: BuildingState) -> void:
         var crew_surface := _art05_style(Color("3e666b") if _cj01_active() else Color("30434b"),Color.TRANSPARENT,0,6)
         crew_surface.shadow_size = 0
         panel.add_theme_stylebox_override("panel",crew_surface)
-        panel.size.y = 96.0 if shown == 0 else 150.0
+        panel.size.y = 110.0 if shown == 0 and _cj01_active() else (96.0 if shown == 0 else 150.0)
         box.size.y = panel.size.y-12.0
     panel.show()
 
@@ -3770,11 +3791,13 @@ func _facility_actions_sync() -> void:
     var picker := building_operation_panel.get_node_or_null("MineOreHero") as Control
     var top := 334 if picker != null and picker.visible else 254
     nav.position = Vector2(466,top)
-    nav.size = Vector2(764,38)
+    var nav_height: float = 48.0 if _cj01_active() else 38.0
+    var nav_gap: float = nav_height+6.0
+    nav.size = Vector2(764,nav_height)
     nav.show()
-    building_operation_scroll.position = Vector2(466,top+44)
+    building_operation_scroll.position = Vector2(466,top+nav_gap)
     var bottom := 646 if not building_management_feedback.is_empty() else 684
-    building_operation_scroll.size = Vector2(764,bottom-top-44)
+    building_operation_scroll.size = Vector2(764,bottom-top-nav_gap)
     for child in nav.get_children():
         var button := child as Button
         var active := str(button.name) == "FacilityAction_"+_facility_action_section
