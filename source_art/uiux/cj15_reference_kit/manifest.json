@@ -1,0 +1,46 @@
+{
+  "status": "REFERENCE_KIT_NATIVE_OPEN",
+  "intake_head": "5cc23ead82dfeb65cb4e6cbe80b3e10bf0fab794",
+  "source_anchor": "24ef9f5868de34df2c1bcddbea7569c2b06d6ba5",
+  "source_blobs": [
+    {
+      "path": "godot/src/presentation/uiux/ui_art_profile.gd",
+      "sha": "8235cbf86ad4aef817d4bbf23f25a02881f5f696"
+    },
+    {
+      "path": "godot/src/presentation/uiux/celestial_jade_living_v2.gd",
+      "sha": "85deb228748483d87d7c8dadedd6465fb7c7f861"
+    },
+    {
+      "path": "godot/src/presentation/uiux/sect_ui_theme_v1.gd",
+      "sha": "10ebdd4470a270e329b40008b7699b973ea70381"
+    },
+    {
+      "path": "godot/src/presentation/uiux/profiles/celestial_jade.tres",
+      "sha": "7750a88133cd31196d157b27377eec8b9d16750c"
+    },
+    {
+      "path": "godot/src/presentation/uiux/profiles/imperial_reference.tres",
+      "sha": "aa1b96a9d3ac38cd8f82fee2e0cfbc93ed3f5d1a"
+    }
+  ],
+  "master": {
+    "drive_id": "1lJkqybJ8xanT5tLWX-sXxBL8zAciIDfZ",
+    "sha256": "87a2140552d0df7e3418a51fe073663c8d42bb68b1e8534e6ff2416c4c33390a",
+    "bytes": 12690,
+    "files": 6
+  },
+  "scope": "Reference handbook, exact two profile resources, existing Resource script and module field contract; original assets and consumer source referenced not copied. Not a standalone game or new runtime framework.",
+  "evidence": {
+    "cj13_smoke": 51881267776,
+    "map_native_only": 51885066910,
+    "ordinary_smoke": 51885066940,
+    "foundation_restore_and_capture": "skipped",
+    "local_restore_supported": "existing --local-part exact pin",
+    "local_execution": "blocked: no Godot or direct GitHub source network",
+    "native": "OPEN"
+  },
+  "no_runtime_change": true,
+  "no_new_ci": true,
+  "rollout": false
+}
