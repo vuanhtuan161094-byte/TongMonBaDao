@@ -49,13 +49,14 @@ bash tools/qa/run_godot_strict.sh --headless --path "$STAGE" --export-release We
 for ext in html js wasm pck; do test -s "$OUT/web/index.$ext"; done
 printf '%s\n' 'TMB UI Factory V1 — isolated authoring preview only. Serve this directory locally; no Internet after extraction. python3 -m http.server 8765 --bind 127.0.0.1' > "$OUT/web/START.txt"
 printf 'source_sha=%s\n' "$GITHUB_SHA" > "$OUT/proof/source-sha.txt"
+python3 tools/ui/pack_native_factory_v1.py "$OUT/web" "$OUT/TMB_UI_FACTORY_V1.html"
 npm install --silent --no-fund --no-audit --prefix "$RUNNER_TEMP/ui-factory-browser" playwright-core@1.56.1 pngjs@7.0.0
 CHROME_EXECUTABLE="$(command -v google-chrome || command -v chromium || true)"
 test -n "$CHROME_EXECUTABLE"
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$OUT/web" > "$OUT/proof/server.log" 2>&1 &
 SERVER=$!
 trap 'kill "$SERVER" 2>/dev/null || true; rm -rf "$STAGE"' EXIT
-NODE_PATH="$RUNNER_TEMP/ui-factory-browser/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" node tools/ui/check_native_factory_v1.cjs "$OUT/proof"
+NODE_PATH="$RUNNER_TEMP/ui-factory-browser/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" node tools/ui/check_native_factory_v1.cjs "$OUT/proof" "$OUT/TMB_UI_FACTORY_V1.html"
 python3 - "$OUT" <<'PY'
 import pathlib,zipfile,sys,json
 out=pathlib.Path(sys.argv[1])
@@ -70,5 +71,5 @@ with zipfile.ZipFile(out/'proof'/'native_export.zip') as z:
     assert preset['schema']==1
 print("UI_FACTORY_NATIVE_EXPORT_CRC_PASS")
 PY
-(cd "$OUT" && find web proof -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+(cd "$OUT" && find web proof TMB_UI_FACTORY_V1.html -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
 echo UI_FACTORY_WEB_REVIEW_COMPLETE

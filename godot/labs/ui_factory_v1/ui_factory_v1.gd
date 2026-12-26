@@ -62,7 +62,7 @@ func _ready() -> void:
     print("UI_FACTORY_V1_READY approved_fonts=true")
 
 func _layer(kind: String) -> Dictionary:
-    var r: Array = {"frame":[200,54,910,561],"title":[255,76,460,44],"tabs":[250,137,810,45],"action":[830,523,220,48],"card":[254,217,470,96],"slot":[760,219,88,88],"progress":[255,420,480,22]}[kind]
+    var r: Array = {"frame":[200,54,910,561],"title":[335,80,460,44],"tabs":[250,137,810,45],"action":[830,523,220,48],"card":[254,217,470,96],"slot":[760,219,88,88],"progress":[255,420,480,22]}[kind]
     return {"id":kind,"kind":kind,"x":r[0],"y":r[1],"w":r[2],"h":r[3],"alpha":1.0,"visible":true,"text":"Luyện Đan" if kind=="title" else ("Luyện đan" if kind=="action" else "Thông tin"),"count":3}
 
 func _state() -> Dictionary:
@@ -184,9 +184,9 @@ func _chrome() -> void:
     tree.columns=1
     tree.item_selected.connect(_select_tree)
     _place(tree,self,Rect2(24,399,177,190))
-    _button(self,"↑",Rect2(24,597,48,30),_move.bind(1))
-    _button(self,"↓",Rect2(77,597,48,30),_move.bind(-1))
-    _button(self,"Xóa",Rect2(130,597,71,30),_remove)
+    _button(self,"Lên",Rect2(24,597,51,30),_move.bind(1))
+    _button(self,"Xuống",Rect2(80,597,64,30),_move.bind(-1))
+    _button(self,"Xóa",Rect2(149,597,52,30),_remove)
     _surface(self,Rect2(225,70,780,606),Color("18272a"),Color("405655"))
     _label(self,"NATIVE PREVIEW  /  1280 × 720",Rect2(241,83,750,27),15,Color("e5d5a8"))
     var holder := SubViewportContainer.new()
@@ -201,7 +201,7 @@ func _chrome() -> void:
     viewport.add_child(canvas)
     canvas.size=Vector2(1280,720)
     _label(self,"Preview độc lập · Component thật · Không dữ liệu gameplay",Rect2(241,555,750,28),14)
-    _label(self,"Chọn layer → chỉnh thuộc tính → lưu A/B hoặc xuất native",Rect2(241,586,750,28),14)
+    _label(self,"Chọn layer, chỉnh thuộc tính, lưu A/B hoặc xuất native",Rect2(241,586,750,28),14)
     _surface(self,Rect2(1016,70,252,606),Color("1d2b2e"),Color("405655"))
     _label(self,"THUỘC TÍNH",Rect2(1031,78,222,26),16,Color("e5d5a8"))
     visible_edit=CheckBox.new()
@@ -343,7 +343,7 @@ func _refresh(rebuild_tree: bool=true) -> void:
         for i in range(layers.size()-1,-1,-1):
             var row: Dictionary=layers[i]
             var item := tree.create_item(root_item)
-            item.set_text(0,("◉  " if row["visible"] else "○  ")+str(NAMES[row["kind"]]))
+            item.set_text(0,("" if row["visible"] else "[Ẩn] ")+str(NAMES[row["kind"]]))
             item.set_metadata(0,row["id"])
             if row["id"]==selected:
                 item.select(0)
@@ -397,7 +397,9 @@ func _draw_preview() -> void:
                 var label := Label.new()
                 label.text=str(row["text"])
                 CJ.native_title(label,display_face,32)
-                label.add_theme_color_override("font_color",profile.call("tint","title_ink"))
+                label.add_theme_color_override("font_color",Color("eee4c6"))
+                label.add_theme_color_override("font_outline_color",Color("183b3b"))
+                label.add_theme_constant_override("outline_size",3)
                 node=label
             "tabs":
                 var scroll := ScrollContainer.new()
