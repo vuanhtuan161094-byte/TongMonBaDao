@@ -20,6 +20,11 @@ class ReviewPlayer extends RefCounted:
     var rects:={}
     var order:=[]
     var missing:=0
+    var peak_cache_count:=0
+    var peak_cache_rgba_bytes:=0
+    var actor_draws:={}
+    var cache_misses:=0
+    var cache_hits:=0
     func prepare(path:String)->bool:
         var data:Variant=JSON.parse_string(FileAccess.get_file_as_string(path.path_join("motion_manifest.json")))
         if not data is Dictionary: return false
@@ -44,15 +49,23 @@ class ReviewPlayer extends RefCounted:
     func cel(row:Dictionary)->Texture2D:
         var key:=str(row.file)
         if cache.has(key):
+            cache_hits+=1
             lru.erase(key)
             lru.append(key)
             return cache[key] as Texture2D
+        cache_misses+=1
         var im:=Image.load_from_file(source_dir.path_join(key))
         if im==null or im.is_empty(): return null
         var tex:=ImageTexture.create_from_image(im)
         if lru.size()>=12: cache.erase(lru.pop_front())
         cache[key]=tex
         lru.append(key)
+        peak_cache_count=maxi(peak_cache_count,cache.size())
+        var resident:=0
+        for item in cache.values():
+            var t:Texture2D=item
+            resident+=t.get_width()*t.get_height()*4
+        peak_cache_rgba_bytes=maxi(peak_cache_rgba_bytes,resident)
         return tex
     func paint(canvas:CanvasItem,id:String,action:String,foot:Vector2,facing:Vector2,age:float,_crowd:float,cue:Dictionary,_clock:float,_battle:String)->bool:
         var screen_foot:=canvas.get_canvas_transform()*foot
@@ -99,6 +112,7 @@ class ReviewPlayer extends RefCounted:
             box=Rect2(screen_foot+offset*scale*zoom,ref.size*scale*zoom)
             states[id]={"offset":(PveASCharFrameRendererV1.PVO03_ANCHOR.y-ref.position.y)*scale+6.0}
             seen["disciple_"+action]=int(seen.get("disciple_"+action,0))+1
+        actor_draws[id]=int(actor_draws.get(id,0))+1
         rects[id]=box
         order.append(id)
         return true
@@ -176,7 +190,7 @@ func start():
     world.set_pve_snapshot(sim,rows,["BOSS"])
     world.set_pve_camera(origin,1.0)
     world.camera.zoom=Vector2.ONE
-    world.camera.position=world.project(origin)-Vector2(0,110)
+    world.camera.position=world.project(origin)-Vector2(0,170)
     world.camera.force_update_scroll()
     world._update_chunks()
     await world.r18_cache_fixed_ground()
@@ -187,7 +201,7 @@ func start():
     title.position=Vector2(24,15)
     title.add_theme_font_size_override("font_size",20)
     title.add_theme_constant_override("outline_size",6)
-    title.text="DAI THANH R5 | %d / %d px | 6 vs 1 | RETARGET REVIEW"%[int(boss_h),int(disciple_h)]
+    title.text="DAI THANH R5.2 | %d / %d px | 6 vs 1 | RETARGET REVIEW"%[int(boss_h),int(disciple_h)]
     var label:=Label.new()
     layer.add_child(label)
     label.position=Vector2(24,44)
@@ -223,14 +237,34 @@ func start():
             m["frame"]=frame
             m["seconds"]=float(frame)/60.0
             m["actors_drawn"]=player.rects.size()
+            m["actor_ids"]=player.rects.keys()
+            if player.rects.has("BOSS"):
+                var boss_rect:Rect2=player.rects["BOSS"]
+                m["boss_top_px"]=boss_rect.position.y
+                m["boss_bottom_px"]=boss_rect.end.y
             samples.append(m)
     var bins:={}
     for e in sim.events: bins[e.type]=int(bins.get(e.type,0))+1
     var report:={"status":"R4_GODOT_READABILITY_CAPTURED_PENDING_VISUAL","boss_target_px":boss_h,"disciple_target_px":disciple_h,"boss_reference_crown_px_estimate":player.boss_reference_height,"disciple_reference_rects":str(player.disciple_ref),"frames":480,"output_fps":60,"sprite_fps":30,"source_fps":30,"coverage":player.seen,"fallback":player.fallback,"missing":player.missing,"combat_events":bins,"native_motion":false,"boss_gameplay_implementation":false,"fixed_camera":true,"map_source_sha":r.get("navigation_source_sha",""),"overlap_method":"conservative bounding rectangle proxy; disciple reference idle rect, not pixel-perfect occlusion","samples":samples}
+    report["status"]="R52_GODOT_CAPTURED_PENDING_VISUAL"
+    report["actor_draws"]=player.actor_draws
+    report["peak_cache_count"]=player.peak_cache_count
+    report["peak_cache_rgba_bytes"]=player.peak_cache_rgba_bytes
+    report["cache_hits"]=player.cache_hits
+    report["cache_misses"]=player.cache_misses
+    report["cache_measurement"]="actual resident texture dimensions times 4; not driver VRAM"
+    report["capture_is_not_realtime_benchmark"]=true
     var f:=FileAccess.open(out.path_join("receipt.json"),FileAccess.WRITE)
     f.store_string(JSON.stringify(report));f.close()
     print("DASHENG_R5 ",JSON.stringify(report))
-    if player.missing>0 or not player.seen.has("boss_attack") or not bins.has("hit"):
+    if player.missing>0 or not player.seen.has("boss_attack") or not bins.has("hit") or player.actor_draws.size()!=7 or player.peak_cache_count>12:
+        fail("missing visual or combat coverage")
+        return
+    for sample in samples:
+        if int(sample["actors_drawn"])!=7:
+            fail("incomplete seven actor sample")
+            return
+    if player.peak_cache_count>12:
         fail("missing visual or combat coverage")
         return
     quit()
