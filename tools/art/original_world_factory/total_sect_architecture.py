@@ -496,7 +496,8 @@ def build(key):
         gmstone=material('Golden direct limestone vertex color',(.50,.48,.42),.83)
         nt=gmstone.node_tree;bs=nt.nodes.get('Principled BSDF')
         vc=nt.nodes.new('ShaderNodeVertexColor');vc.layer_name=color.name
-        stone=next(row for row in texrows if row['label'].endswith('/stone/map'))
+        stone=next(row for row in texrows if row['sha256']=='b58700c27777a80eeccc6a5c7c742042aa9e0d5a30a7602960f245861ef01024')
+        assert stone['label']=='Western market · L-shaped rural house/Foundation and working apron / stone/map' and stone['file']=='source_textures/texture_b58700c27777a80e.png'
         tex=nt.nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(study/stone['file']),check_existing=False);tex.image.pack()
         tex.projection='BOX';tex.projection_blend=.25;tex.extension='REPEAT'
         tc=nt.nodes.new('ShaderNodeTexCoord');sc=nt.nodes.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.7
