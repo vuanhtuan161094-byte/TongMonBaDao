@@ -40,3 +40,536 @@
 |[P26 Tĩnh Hải](../review/chuong.md#p26)|K15 · Finite typed blocks|Đứng yên hết co vành giảm 20% lực trực tiếp 2s.|
 |[P28 Tản Nhiệt](../review/chuong.md#p28)|K163 · Một skill dùng chiêu đã phá giáp như tài nguyên tiêu thụ|Tiêu một nhiệt phá 150% công lên chắn, bỏ nếu đang giữ F29.|
 |[P30 Vạn Lưu](../review/chuong.md#p30)|K24 · Formation interaction|Qua cả gió và lạnh trong 2s khiến chưởng kế đổi 40% lực thành chuẩn bỏ DEF, không cộng với P04.|
+
+
+## CHT01 — CHƯỞNG TU TOTAL CREATIVE PRODUCTION · 26/12/2026 ICT
+
+Owner Q7-LOCK bece23dc14d89286a35970de0b6f9b208b65882e, Handbooka62f69f6e2988c9b397e0a7f85a6bd1a2b53a8b0, start live7c8a1118fb1e23709e7a96df4bb257accc6c8772; seven masters and all eight source pins matched. Legacy Hàn Ngọc/Hồi Phong/Liệt Dương/shared 183 IDs/35 historical families REFERENCE_ONLY, no alias migration. research/palm/README.md not found at expected path. Original chưởng origin and propagation rather than ranged Quyền, arrow reskin or heat/wind/cold meter.
+**Research motifs and original transfer:** [Hàng Long cương nhu](https://wapbaike.baidu.com/item/%E9%99%8D%E9%BE%99%E5%8D%81%E5%85%AB%E6%8E%8C/135875) retained force/late release; [Bài Vân](https://bkso.baidu.com/item/%E6%8E%92%E4%BA%91%E6%8E%8C/0) fluid changing force; [Thiên Sơn Lục Dương](https://bkso.baidu.com/item/%E5%A4%A9%E5%B1%B1%E5%85%AD%E9%98%B3%E6%8E%8C/8615640) complementary energies/relief; [Như Lai comic](https://bkso.baidu.com/item/%E5%A6%82%E6%9D%A5%E7%A5%9E%E6%8E%8C/6693640) divine palm manifestation; [Cổ Long chapter108](https://gulongbbs.com/book/jdsj/1321.htm) directional actual borrowed force with denial when no force; [Perfect World ch506](https://inkeast.com/novel/perfect-world/pw-chapter-506/) space in palm, finite five-finger boundary; [BTTH ch649](https://spa-prod.wuxiaworld.com/novel/battle-through-the-heavens/btth-chapter-649) cultivated seal and [ch1213](https://inkeast.com/novel/battle-through-the-heavens/btth-chapter-1213/) union of seals; [Già Thiên ch169](https://www.mangguoshufang.com/3/2659/read/434031.html) void handprint (unofficial mirror). Secondary references and translated mirrors vary in confidence; motif research not full canonical source audit. Original actions, no copied exact technique or asset. Finite grants used where authored; no compulsory common energy/heat meter.
+**Batches:** B1 78c80a3d8ff609559fdd29d66d5e72ae927f78da candidate29; B2 907faa9903c848358d1995ff1d16371cf6b32ac7 fixed P16 missing grant; B3 04a640684a785d554b406f631d80de94112c2a56 real radial wave, dual paths, shield-only residue, no P22 source rehit, spacing; B4 a1fa97444ad81eac1384a33702636d4a4e51f4bf truthful cards and actual crossing/recipient fixtures; B5 88857190195f77314b6675f1cf8e7653e38d129c final source exclusion, bounded residual path, gate choice and pressure entry. [ONE HTML](../../Chuong_Tu_Total_Creative_Design_CHT01.html) blobb6d9d33fad89a4503129c0a46d35c8087165f37c.
+**Actual evidence:** final174 direct activation cases (29×3 realms×L1/L100), every family cast/proc, zero root/ward/settled packet/owner and total damage discrepancies. Not all609 or696 realm behaviors exhaustively tested. E S142.8 splits shield50 and rear92.8; F15 387.6 =251.94 first+135.66 distinct second, no source rehit; F03 lawful gate route vs F10 blocked union discarded557.6; F29 stationary707.2 vs exit after fingers424.32 paid/282.88 discarded; F05 exact packet25 blocked, another12 received; P07 25 absorbed→25 distinct converted front; P18 crossing fixture extra E labelled,149.6 paid vs natural isolated no crossing; P22 side122.4 vs no side0; P28 owner1 producer at.4, recipient2 F11 consumes at.5 wind.12. Direct fixture not natural frequency proof. 
+**Integrated final:** Boss60s all13 HP[100,64,64,0,64,64], partial[100,64,76,0,64,64], one casualty each; B2 all13 four alive before spacing/radial corrections. Three30/30 six23.4s. Five all13 seeds1/17/73/99/2026 all50/50 six alive, times48.85/49.05/48.25/48.3/47.5s. Partial50/50 six56.15s (B2 partial five alive57.6s). Wall10/10 six6.7s. Strong0/10 wipe36.7s retained. Enemy HP/raw and player HP unchanged across comparisons, no balance claim. All seeds sample same tactical fixture, not statistical proof. Browser receipt separately recorded after verification.
+
+### E — Khai Bi Chưởng
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · đánh thường · palm-force origin. Sóng mặt chưởng cố định theo hướng nhả, thân đầu nhận lực|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 105, range 5.2, CD/ICD 1.15; Fixed path, width .6 × width-axis factor; S shield-only first payment then residual extends same line to finite range; first body without shield uses entire amount; no HP overkill piercing. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Sóng mặt chưởng cố định theo hướng nhả, thân đầu nhận lực; Tiên: Lát sóng chia quỹ cho các thân cùng mặt chạm; Thần: Khi thân có chắn, chỉ dùng đúng phần phá chắn; phần dư tiếp tục theo hướng cũ, không tự xuyên HP. p=age+(L-1)/99; power1+.12p, axis width reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Fixed path, width .6 × width-axis factor; S shield-only first payment then residual extends same line to finite range; first body without shield uses entire amount; no HP overkill piercing.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Khi thân có chắn, chỉ dùng đúng phần phá chắn; phần dư tiếp tục theo hướng cũ, không tự xuyên HP. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":[],"pressure":true,"packetFixture":true}. Cast10, proc0, paid1428.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F01 — Quy Phong Tụ Hải
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Mặt chưởng tới tâm rồi mở vùng áp lực nếu đường hợp lệ|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 230, range 6, CD/ICD 6; 55% front,45% zone1.6 radius/1.5×life, three finite ticks; S two lateral waypoints each27.5%, zone conditional both actual arrivals. T/S sampled inward movement .08; no boss pull. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt chưởng tới tâm rồi mở vùng áp lực nếu đường hợp lệ; Tiên: Vùng hút thân thường theo đoạn hợp lệ, Boss miễn vẫn chịu áp lực; Thần: Hai mặt đi qua hai điểm sườn rồi về tâm, chỉ cả hai tới mới mở vùng với phần quỹ dự trữ. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|55% front,45% zone1.6 radius/1.5×life, three finite ticks; S two lateral waypoints each27.5%, zone conditional both actual arrivals. T/S sampled inward movement .08; no boss pull.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Hai mặt đi qua hai điểm sườn rồi về tâm, chỉ cả hai tới mới mở vùng với phần quỹ dự trữ. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F01"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid625.600, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F03 — Lưu Vân Tam Chiết
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Sóng thẳng theo điểm cam kết|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 205, range 7, CD/ICD 5; N straight; T gate y6.8; S shortest legal of y5.5/6.8/8; fixed route at release, bounded travel 1.55×reach, all other direct front rules. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Sóng thẳng theo điểm cam kết; Tiên: Khi đường thẳng bị tường chắn, chọn lối vòng qua cửa nếu toàn đường hợp lệ; Thần: Chọn lối cửa ngắn nhất trong ba tuyến hợp lệ trước nhả; tầm đường vòng hữu hạn, không tự tìm đích. p=age+(L-1)/99; power1+.12p, axis reach reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|N straight; T gate y6.8; S shortest legal of y5.5/6.8/8; fixed route at release, bounded travel 1.55×reach, all other direct front rules.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Chọn lối cửa ngắn nhất trong ba tuyến hợp lệ trước nhả; tầm đường vòng hữu hạn, không tự tìm đích. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F03"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid557.600, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F05 — Nhu Chưởng Hóa Ba
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Chưởng trực tiếp; có cảnh báo hợp lệ đặt mặt nhu đón đúng gói|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 100, range 6, CD/ICD 7; Independent100 raw attack; exact packet/source ward min(raw,35×power) at source→locked target .65 fraction if caster LOS/range, expires due+.04. S convert actual absorb into sideways force, or P07 instead if learned. N/T retains absorbed portion. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Chưởng trực tiếp; có cảnh báo hợp lệ đặt mặt nhu đón đúng gói; Tiên: Có thể đặt mặt đón cho đồng môn trong tầm; Thần: Thần chuyển phần lực thực chặn thành sóng ngang; P07 nếu học sẽ sở hữu phần chuyển thay cho F05. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Independent100 raw attack; exact packet/source ward min(raw,35×power) at source→locked target .65 fraction if caster LOS/range, expires due+.04. S convert actual absorb into sideways force, or P07 instead if learned. N/T retains absorbed portion.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Thần chuyển phần lực thực chặn thành sóng ngang; P07 nếu học sẽ sở hữu phần chuyển thay cho F05. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F05"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid272.000, block37.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F06 — Đảo Lưu Phản Hải
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Mặt sóng đi tới điểm và dành 40% cho mặt quay về nếu tới nơi|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 240, range 6, CD/ICD 6; 60% outbound,40% return if outbound reaches endpoint. Return origin fixed; S .65 displacement using signed push on return path, immunity preserved. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt sóng đi tới điểm và dành 40% cho mặt quay về nếu tới nơi; Tiên: Mặt về chia lực giữa các thân cùng lát; Thần: Thần mặt về dịch thân thường hướng về điểm quay về hoặc theo chiều hút, không kéo Boss miễn. p=age+(L-1)/99; power1+.12p, axis width reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|60% outbound,40% return if outbound reaches endpoint. Return origin fixed; S .65 displacement using signed push on return path, immunity preserved.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Thần mặt về dịch thân thường hướng về điểm quay về hoặc theo chiều hút, không kéo Boss miễn. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F06"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid652.800, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F07 — Toàn Cơ Vô Tướng
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Vành sóng lan từ chủ, lát đầu có thân chia quỹ|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 240, range 5, CD/ICD 7; Radial expansion from caster N or valid target center T/S. First contacted band divides grant; S70% radial,30% fixed closing area delayed .85×life. Radius N reach, T/S2.2; no repeated hit from whole ring grant. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Vành sóng lan từ chủ, lát đầu có thân chia quỹ; Tiên: Vành xuất phát tại tâm đã chọn nếu có đường hợp lệ; Thần: 70% cho vành lan; 30% giáng tại tâm sau khi vành mở, cùng quỹ, thân rời tâm có thể hụt. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Radial expansion from caster N or valid target center T/S. First contacted band divides grant; S70% radial,30% fixed closing area delayed .85×life. Radius N reach, T/S2.2; no repeated hit from whole ring grant.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; 70% cho vành lan; 30% giáng tại tâm sau khi vành mở, cùng quỹ, thân rời tâm có thể hụt. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F07"],"pressure":true,"packetFixture":true}. Cast1, proc0, paid326.400, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F08 — Hàn Tức Định Lưu
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Sóng làm chậm bước thân thường; phần dự trữ kết toán ở cuối tuyến|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 190, range 6, CD/ICD 7; 65% direct,35% at reached endpoint; T/S slow zone1.5 radius/1.5×life. S denies one attempted autonomous step crossing into zone per body, then normal step logic; not guaranteed stop of full charge. Actual pressure-boundary receipts integrated. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Sóng làm chậm bước thân thường; phần dự trữ kết toán ở cuối tuyến; Tiên: Phần dự trữ mở vùng áp lực, làm chậm bước khi ở trong vùng; Thần: Lưu vực có thể ngăn một bước nhập biên tự hành của mỗi thân thường; bước sau vẫn có thể vào, Boss miễn. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|65% direct,35% at reached endpoint; T/S slow zone1.5 radius/1.5×life. S denies one attempted autonomous step crossing into zone per body, then normal step logic; not guaranteed stop of full charge. Actual pressure-boundary receipts integrated.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Lưu vực có thể ngăn một bước nhập biên tự hành của mỗi thân thường; bước sau vẫn có thể vào, Boss miễn. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F08"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid516.800, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F10 — Thái Thanh Hồi Thiên Chưởng
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Hai mặt độc lập đi qua hai sườn tới tâm, chia 50/50|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 410, range 6.5, CD/ICD 11; Two fronts via lateral points ±1.6; N/T50/50, S38/38 with24% union if both reach fixed endpoint. Paths terrain checked; already paid front can continue as zero-force presence for arrival receipt. T distinct transformation OPEN. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Hai mặt độc lập đi qua hai sườn tới tâm, chia 50/50; Tiên: Giữ hình học hai mặt; chưa có hành động Tiên riêng; Thần: 38/38% cho hai mặt, 24% hợp ấn chỉ khi cả hai thật tới tâm. p=age+(L-1)/99; power1+.12p, axis width reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Two fronts via lateral points ±1.6; N/T50/50, S38/38 with24% union if both reach fixed endpoint. Paths terrain checked; already paid front can continue as zero-force presence for arrival receipt. T distinct transformation OPEN.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; 38/38% cho hai mặt, 24% hợp ấn chỉ khi cả hai thật tới tâm. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F10"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid557.600, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F11 — Bạch Hồng Quán Nhật
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Chưởng mảnh, nhanh, hướng cố định|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 255, range 8, CD/ICD 7; N narrow .28 front, speed axis. T gate route; S shield-only residual continuation bounded by route range. No overkill-pierce; width and direction sampled. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Chưởng mảnh, nhanh, hướng cố định; Tiên: Đường gấp qua cửa tường nếu từng đoạn hợp lệ; Thần: Chắn nhận đúng phần phá chắn, phần dư theo đường cũ; không xuyên HP vô điều kiện. p=age+(L-1)/99; power1+.12p, axis speed reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|N narrow .28 front, speed axis. T gate route; S shield-only residual continuation bounded by route range. No overkill-pierce; width and direction sampled.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Chắn nhận đúng phần phá chắn, phần dư theo đường cũ; không xuyên HP vô điều kiện. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F11"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid693.600, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F13 — Âm Dương Hợp Ấn
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Hai ấn cương nhu cách nhau .25s tới cùng điểm|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 300, range 6, CD/ICD 8; Two phases .25 apart, N/T50/50, S40/40+20 conditional union. T/S first actual arrival clears slow of legal ally in1.8. No universal cleanse or heal. Third grant canceled if either path fails. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Hai ấn cương nhu cách nhau .25s tới cùng điểm; Tiên: Ấn nhu tới thật thì giải chậm cho đồng môn gần tâm; Thần: 40/40% hai ấn, 20% hợp ấn tại tâm nếu cả hai đến, không cấp đòn thứ ba nếu thất bại. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Two phases .25 apart, N/T50/50, S40/40+20 conditional union. T/S first actual arrival clears slow of legal ally in1.8. No universal cleanse or heal. Third grant canceled if either path fails.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; 40/40% hai ấn, 20% hợp ấn tại tâm nếu cả hai đến, không cấp đòn thứ ba nếu thất bại. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F13"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid816.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F15 — Cách Sơn Truyền Kình
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Mặt trước nhận65%, còn35% giữ cho truyền kình|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 285, range 7, CD/ICD 7; Full grant,65% first,35% reserve; actual first payment may launch second along forward axis to distinct body within sampled LOS/range; excludes source from relay. S absent second can spend reserve on surviving shield only. Other cases discard. N also has relay; separate T evolution OPEN. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt trước nhận65%, còn35% giữ cho truyền kình; Tiên: Thân sau phải nằm đúng trục và có đường hợp lệ; Nhân cũng có quyền này; Thần: Không có thân sau nhưng chắn còn tồn tại thì phần dự trữ chỉ trả lên chắn, nếu không hủy. p=age+(L-1)/99; power1+.12p, axis reach reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Full grant,65% first,35% reserve; actual first payment may launch second along forward axis to distinct body within sampled LOS/range; excludes source from relay. S absent second can spend reserve on surviving shield only. Other cases discard. N also has relay; separate T evolution OPEN.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Không có thân sau nhưng chắn còn tồn tại thì phần dự trữ chỉ trả lên chắn, nếu không hủy. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F15"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid503.880, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F19 — Không Minh Tiệt Mạch
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Chưởng tới đúng nguồn trước cảnh báo, địch thường có thể bị ngắt|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 260, range 7, CD/ICD 7; Fast fixed front; actual contact can interrupt pending packet from nonBoss nonimmune source. S failed interrupt slows eligible nonBoss only. No false Boss interrupt. T specific transformation OPEN. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Chưởng tới đúng nguồn trước cảnh báo, địch thường có thể bị ngắt; Tiên: AI chọn nguồn cảnh báo trong tầm, tốc truyền theo thành thạo; Thần: Nếu ngắt không được, thân thường không miễn chậm có thể bị chậm; Boss không báo ngắt giả. p=age+(L-1)/99; power1+.12p, axis speed reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Fast fixed front; actual contact can interrupt pending packet from nonBoss nonimmune source. S failed interrupt slows eligible nonBoss only. No false Boss interrupt. T specific transformation OPEN.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Nếu ngắt không được, thân thường không miễn chậm có thể bị chậm; Boss không báo ngắt giả. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F19"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid707.200, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F20 — Cửu Thiên Chưởng Vực
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Chưởng ấn cố định, ba kỳ chia một quỹ|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 350, range 7, CD/ICD 11; Fixed zone radius1.8, three finite ticks over2×life; S converge through real steps, boss no move. N/T same action refinement. New realm law OPEN. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Chưởng ấn cố định, ba kỳ chia một quỹ; Tiên: Vùng tồn tại theo thành thạo; chưa có luật Tiên riêng; Thần: Thân thường trong vùng bị dẫn về tâm qua bước thật, Boss miễn nhưng vẫn chịu lực. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Fixed zone radius1.8, three finite ticks over2×life; S converge through real steps, boss no move. N/T same action refinement. New realm law OPEN.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Thân thường trong vùng bị dẫn về tâm qua bước thật, Boss miễn nhưng vẫn chịu lực. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F20"],"pressure":true,"packetFixture":true}. Cast1, proc0, paid476.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F21 — Hồi Hải Dẫn Khí
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Chưởng trực tiếp theo mặt sóng|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 100, range 6, CD/ICD 8; Independent100 direct attack. T/S if warning on ally in range/LOS, attempt .85 side movement, action cost. S after .5 check for another already pending packet same source and ally, optional finite25×power ward. Natural second-warning admission and intended avoidance not guaranteed; specialist proof OPEN. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Chưởng trực tiếp theo mặt sóng; Tiên: Khi cảnh báo nhắm đồng môn, dịch ngang bằng bước hợp lệ có chi phí thời gian; Thần: Sau bước thực, có thể đặt mặt đón đúng gói tiếp cùng nguồn trong cửa sổ kiểm tra; chưa nghiệm thu tự nhiên. p=age+(L-1)/99; power1+.12p, axis reach reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Independent100 direct attack. T/S if warning on ally in range/LOS, attempt .85 side movement, action cost. S after .5 check for another already pending packet same source and ally, optional finite25×power ward. Natural second-warning admission and intended avoidance not guaranteed; specialist proof OPEN.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Sau bước thực, có thể đặt mặt đón đúng gói tiếp cùng nguồn trong cửa sổ kiểm tra; chưa nghiệm thu tự nhiên. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F21"],"pressure":true,"packetFixture":true}. Cast2, proc0, paid272.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F27 — Long Tượng Phiên Hải
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Mặt chưởng long hình rộng theo tuyến cố định|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 430, range 8, CD/ICD 12; Wide dragon-shaped front, T/S legal .7 push, S70% front and30% fixed head at actual endpoint, invalid arrival cancels second. Width axis actually affects collision. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt chưởng long hình rộng theo tuyến cố định; Tiên: Đẩy thân thường khi mặt chạm; Thần: 70% theo mặt dài, 30% giáng tại điểm cuối chỉ nếu mặt tới nơi. p=age+(L-1)/99; power1+.12p, axis width reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Wide dragon-shaped front, T/S legal .7 push, S70% front and30% fixed head at actual endpoint, invalid arrival cancels second. Width axis actually affects collision.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; 70% theo mặt dài, 30% giáng tại điểm cuối chỉ nếu mặt tới nơi. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F27"],"pressure":true,"packetFixture":true}. Cast1, proc0, paid584.800, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### F29 — Chưởng Trung Càn Khôn
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · chủ động · palm-force origin. Đại chưởng ấn giáng sau cảnh báo vào tâm cố định|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 520, range 8, CD/ICD 15; N fixed radius2 after .45, T same fixed radius3 finite ticks over1.7×life; S five legal radial paths each12% from edge radius2 toward center,40% fixed center after .8×life, radius1.25. Distinct route geometry; can leave zone, no automatic trap or teleport. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Đại chưởng ấn giáng sau cảnh báo vào tâm cố định; Tiên: Lòng chưởng chia ba kỳ trong vùng, địch rời có thể hụt; Thần: Năm mặt ngón mỗi 12% khép từ biên hợp lệ, 40% tâm chưởng sau trễ; vật cản hoặc rời vùng làm mất phần tương ứng. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|N fixed radius2 after .45, T same fixed radius3 finite ticks over1.7×life; S five legal radial paths each12% from edge radius2 toward center,40% fixed center after .8×life, radius1.25. Distinct route geometry; can leave zone, no automatic trap or teleport.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Năm mặt ngón mỗi 12% khép từ biên hợp lệ, 40% tâm chưởng sau trễ; vật cản hoặc rời vùng làm mất phần tương ứng. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"f":["F29"],"pressure":true,"packetFixture":true}. Cast1, proc0, paid707.200, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P02 — Tàng Kình
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Mặt chưởng hết đường còn lực: chuyển nửa quỹ dư sang quyền giữ có hạn|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 0, range 0, CD/ICD 5; On actual end of nonP front with unused grant, transfer50% remainder from parent neutralized to P reserve for2×life; next valid cast launches from caster toward target or S other valid body. Expiry discards. No extra pool. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt chưởng hết đường còn lực: chuyển nửa quỹ dư sang quyền giữ có hạn; Tiên: Quyền giữ phát một mặt riêng ở lần nhả kế; Thần: Có thể chọn thân khác hợp lệ; giữ nguyên lực đã chuyển và hủy khi hết hạn. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|On actual end of nonP front with unused grant, transfer50% remainder from parent neutralized to P reserve for2×life; next valid cast launches from caster toward target or S other valid body. Expiry discards. No extra pool.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Có thể chọn thân khác hợp lệ; giữ nguyên lực đã chuyển và hủy khi hết hạn. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P02"],"shiftFixture":true}. Cast0, proc1, paid71.400, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P04 — Thừa Thế
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Sau đẩy hợp lệ từ chưởng, phát áp lực tại điểm chân mới|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 85, range 0, CD/ICD 5; Actual nonP legal enemy displacement. Fixed after-push area N/T or S cross-pressure line from new point, finite85 raw. ICD5. Boss cannot be force-moved. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Sau đẩy hợp lệ từ chưởng, phát áp lực tại điểm chân mới; Tiên: Điểm cố định, địch rời thì hụt; Thần: Thần áp lực hướng ngang theo trục đẩy thay vì đuổi vật chủ. p=age+(L-1)/99; power1+.12p, axis width reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Actual nonP legal enemy displacement. Fixed after-push area N/T or S cross-pressure line from new point, finite85 raw. ICD5. Boss cannot be force-moved.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Thần áp lực hướng ngang theo trục đẩy thay vì đuổi vật chủ. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P04"],"nonBoss":true}. Cast0, proc3, paid346.800, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P07 — Thu Ba
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Thực chặn từ F05: chuyển đúng phần hấp thu thành dòng ngang riêng|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 0, range 0, CD/ICD 6; F05 actual absorption transfers same x to P root instead of F05 conversion; exact source ward converted partition, fixed lateral path or S distinct nearby valid body. No second damage from same force. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Thực chặn từ F05: chuyển đúng phần hấp thu thành dòng ngang riêng; Tiên: Cùng quỹ, không nhận thêm lực nếu thiếu gói đòn; Thần: Chọn thân khác hợp lệ gần điểm đón; không đánh nếu tuyến không gặp thân. p=age+(L-1)/99; power1+.12p, axis reach reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|F05 actual absorption transfers same x to P root instead of F05 conversion; exact source ward converted partition, fixed lateral path or S distinct nearby valid body. No second damage from same force.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Chọn thân khác hợp lệ gần điểm đón; không đánh nếu tuyến không gặp thân. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P07"],"f":["F05"],"packetFixture":true,"convertFixture":true}. Cast0, proc1, paid25.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P09 — Hộ Tâm Chưởng
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Mặt sóng đi qua đồng môn đang bị chậm mới giải chậm|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 0, range 0, CD/ICD 6; NonP front passes living ally with actual slow>t; clears slow; S with pending warning tries .8 lateral move, cost .4. Ally movement consumes slow. No all-debuff cleanse. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt sóng đi qua đồng môn đang bị chậm mới giải chậm; Tiên: Giữ điều kiện chạm thật; không thanh tẩy mọi loại hiệu ứng; Thần: Có cảnh báo thực thì thử một bước ngang hợp lệ, có chi phí thời gian. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|NonP front passes living ally with actual slow>t; clears slow; S with pending warning tries .8 lateral move, cost .4. Ally movement consumes slow. No all-debuff cleanse.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Có cảnh báo thực thì thử một bước ngang hợp lệ, có chi phí thời gian. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P09"],"team":true,"allyFixture":true}. Cast0, proc1, paid0.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P12 — Chiết Hàn
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Mặt chưởng chạm thân đang chậm, kéo dài thời gian chậm|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 75, range 0, CD/ICD 5; Paid contact on slowed target, N/T extends slow by .8×life; S separate75 fixed pressure radius.8/.2 delay. Does not invent slow on immune target. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt chưởng chạm thân đang chậm, kéo dài thời gian chậm; Tiên: Kế thừa thời gian theo thành thạo; Thần: Chưởng áp lực cố định tại điểm chạm; không bắt buộc dịch chuyển. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Paid contact on slowed target, N/T extends slow by .8×life; S separate75 fixed pressure radius.8/.2 delay. Does not invent slow on immune target.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Chưởng áp lực cố định tại điểm chạm; không bắt buộc dịch chuyển. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P12"],"f":["F08"],"nonBoss":true}. Cast0, proc2, paid204.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P14 — Vân Tích
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Mặt chưởng thật chạm tường mới có quyền Vân Tích|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 90, range 0, CD/ICD 6; NonP front encounters invalid wall step; source last legal position, directional edge candidate within3.6×(1+.06p) and LOS. Distinct raw90 grant, if no legal body discard. No genuine wall traversal. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt chưởng thật chạm tường mới có quyền Vân Tích; Tiên: Chọn thân gần theo hướng mép và đường nhìn hợp lệ; Thần: Kế thừa quyền theo mép, tầm tăng theo thành thạo; không xuyên tường. p=age+(L-1)/99; power1+.12p, axis reach reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|NonP front encounters invalid wall step; source last legal position, directional edge candidate within3.6×(1+.06p) and LOS. Distinct raw90 grant, if no legal body discard. No genuine wall traversal.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Kế thừa quyền theo mép, tầm tăng theo thành thạo; không xuyên tường. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P14"],"wall":true,"wallFixture":true,"edgeFixture":true,"f":["F11"]}. Cast0, proc2, paid244.800, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P16 — Tụ Dương
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Mặt chưởng thật trả lực lên chắn, mở quyền riêng|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 90, range 0, CD/ICD 6; Paid shield contact gives separate90 raw grant; shield-only remaining or S no shield distinct rear body, excludes original, otherwise discard. Trigger not strictly shield break; not duplicate original grant. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt chưởng thật trả lực lên chắn, mở quyền riêng; Tiên: Quyền chỉ phá chắn còn lại; Thần: Nếu chắn hết, có thể truyền mặt phụ tới thân sau hợp lệ, không có thân sau thì hủy. p=age+(L-1)/99; power1+.12p, axis reach reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Paid shield contact gives separate90 raw grant; shield-only remaining or S no shield distinct rear body, excludes original, otherwise discard. Trigger not strictly shield break; not duplicate original grant.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Nếu chắn hết, có thể truyền mặt phụ tới thân sau hợp lệ, không có thân sau thì hủy. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P16"],"shield":500}. Cast0, proc1, paid122.400, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P18 — Dẫn Khí
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Hai mặt chưởng thuộc hai root độc lập của cùng chủ gặp nhau thật|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 110, range 0, CD/ICD 6; Two live fronts from distinct roots same owner within .5 sampled crossing; separate110 raw grant launches near target or S two targets with equal partition. Forced cross fixture extra E explicitly labelled, not natural trigger frequency proof. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Hai mặt chưởng thuộc hai root độc lập của cùng chủ gặp nhau thật; Tiên: Điểm gặp mở mặt riêng tới thân gần có đường hợp lệ; Thần: Chia quỹ cho hai thân nếu có hai thân hợp lệ. p=age+(L-1)/99; power1+.12p, axis width reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Two live fronts from distinct roots same owner within .5 sampled crossing; separate110 raw grant launches near target or S two targets with equal partition. Forced cross fixture extra E explicitly labelled, not natural trigger frequency proof.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Chia quỹ cho hai thân nếu có hai thân hợp lệ. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P18"],"crossFixture":true}. Cast0, proc1, paid149.600, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P22 — Nghịch Thủy
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Mặt hồi lưu thật chạm thân, mở dòng ngang loại thân gốc|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 90, range 0, CD/ICD 6; Paid return contact grants separate90 raw, fixed sideways path excludes original; S valid alternate within angular/LOS criteria, no side target can miss. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt hồi lưu thật chạm thân, mở dòng ngang loại thân gốc; Tiên: Dòng ngang từ điểm chạm, không theo vật chủ; Thần: Có thể chọn thân khác theo hướng ngang hợp lệ; thiếu thân thì hụt. p=age+(L-1)/99; power1+.12p, axis width reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Paid return contact grants separate90 raw, fixed sideways path excludes original; S valid alternate within angular/LOS criteria, no side target can miss.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Có thể chọn thân khác theo hướng ngang hợp lệ; thiếu thân thì hụt. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P22"],"f":["F06"],"sideFixture":true}. Cast0, proc2, paid244.800, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P24 — Ấn Hỏa
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Thân đã vào vùng, rời rồi nhập lại mới mở quyền|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 100, range 0, CD/ICD 6; Actual zone history inside→outside→inside, ICD6; raw100 fixed edge area N/T, S front toward center. Entry fixture movement explicitly forced. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Thân đã vào vùng, rời rồi nhập lại mới mở quyền; Tiên: Ấn biên trả tại điểm cố định; Thần: Mặt sóng hướng tâm từ điểm nhập, không tự theo thân. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Actual zone history inside→outside→inside, ICD6; raw100 fixed edge area N/T, S front toward center. Entry fixture movement explicitly forced.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Mặt sóng hướng tâm từ điểm nhập, không tự theo thân. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P24"],"f":["F20"],"entryFixture":true}. Cast0, proc1, paid136.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P26 — Tĩnh Hải
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Sau đứng yên >1.2s, tiếp xúc thật mở điểm áp lực cố định|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 90, range 0, CD/ICD 6; After no movement>1.2, actual paid contact; raw90 area N/T or short fixed pressure front S. No compulsory idle meter. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Sau đứng yên >1.2s, tiếp xúc thật mở điểm áp lực cố định; Tiên: Kỳ áp lực có trễ theo thành thạo; Thần: Mặt nén từ trước điểm chạm tới tâm đã ghi, không buộc dịch vị. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|After no movement>1.2, actual paid contact; raw90 area N/T or short fixed pressure front S. No compulsory idle meter.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Mặt nén từ trước điểm chạm tới tâm đã ghi, không buộc dịch vị. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P26"]}. Cast0, proc2, paid244.800, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P28 — Thông Thiên
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Mặt sóng đi qua đồng môn chưa vận công, mở nhịp nhả sớm một lần|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 0, range 0, CD/ICD 6; Actual nonP front passes ally near ready threshold; producer learned P, recipient receives one breath token2×life; next eligible cast wind-.18 floor.12; S F only. No new turn. Recipient rights distinct from producer. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|No mandatory RNG; native crit/rare/resist OPEN.|
+|06 Thành thạo|Nhân: Mặt sóng đi qua đồng môn chưa vận công, mở nhịp nhả sớm một lần; Tiên: Quyền có thời hạn theo thành thạo; Thần: Thần chỉ dùng cho F của người nhận; không cấp lượt mới. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Actual nonP front passes ally near ready threshold; producer learned P, recipient receives one breath token2×life; next eligible cast wind-.18 floor.12; S F only. No new turn. Recipient rights distinct from producer.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Thần chỉ dùng cho F của người nhận; không cấp lượt mới. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P28"],"team":true,"profiles":[["A",[],["P28"]],["B",["F11"],[]],["C0",[],[]],["C1",[],[]],["C2",[],[]],["C3",[],[]]],"allyReadyFixture":true}. Cast0, proc1, paid0.000, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+
+### P30 — Vạn Lưu Quy Tông
+|Mục|CHT01 candidate|
+|---|---|
+|01 Nhận diện|Chưởng Tu · nội tại học tự động · palm-force origin. Hai họ khác nhau trả lực lên cùng thân trong3s mở ấn cố định|
+|02 Học|E+4F, independent learned P per owner. Acquisition, fees, XP/source OPEN; no required thermal/wind meter.|
+|03 Thông số|Raw candidate 130, range 0, CD/ICD 8; Paid different skill families on same body within3s; raw130 fixed imprint .5. S seeded .22 rare opens same grant finite three ticks in palm-world over1.8×life. Odds candidate; rare not proved exhaustive. Not final balance.|
+|04 Kích hoạt/kết thúc|Actual event/geometry/owner in03; finite grant, paid/discard/neutralized ledger, invalid route/target/owner and expiry deny.|
+|05 Ngẫu nhiên|Seeded rare branch .22 provisional; same grant, not an extra multiplier.|
+|06 Thành thạo|Nhân: Hai họ khác nhau trả lực lên cùng thân trong3s mở ấn cố định; Tiên: Giữ điểm đã ghi, không tự theo thân; Thần: Nhánh hiếm theo seed đổi thành lòng chưởng ba kỳ trong vùng, cùng một quỹ, không nhân lực. p=age+(L-1)/99; power1+.12p, axis life reach1+.06p, width/speed/life1+.12p where defined. Below L50 inherits previous qualitative tier. Some axes partly consumed; independent persistence OPEN.|
+|07 Chuyên tinh|Flexible six profiles, E+4F, independent learned P, no compulsory subclass or manual pickup.|
+|08 Tương tác|Paid different skill families on same body within3s; raw130 fixed imprint .5. S seeded .22 rare opens same grant finite three ticks in palm-world over1.8×life. Odds candidate; rare not proved exhaustive.|
+|09 AI/khắc chế|Range/LOS, committed route, actual endpoint/warning/source, wall/immune/leave-zone/owner denial; warning-based spacing. No universal forced movement or balance guarantees.|
+|10 Hiển thị|Storyboard only: visible palm charge → actual wave/pressure/route → contact or denial → fade; Nhánh hiếm theo seed đổi thành lòng chưởng ba kỳ trong vùng, cùng một quỹ, không nhân lực. Use readable front and fixed imprint, no weapon projectile, no final art.|
+|11 Bằng chứng|S100 direct12s labelled setup: {"p":["P30"],"f":["F01"]}. Cast0, proc2, paid353.600, block0.000. Zero ledger errors in full174 activation sweep; proc alone not proof of every realm qualitative branch.|
+|12 Quyết định|Candidate, grouped SK07 pending. No LOCK or final coefficients; actual learning/mastery persistence/native physics/art OPEN.|
+18-item trace: identity, source motif, role, action, candidate numbers, learning OPEN, realm/mastery, specialization N/A, event/rare, geometry, owner ledger, AI, storyboard, one HTML, scoped evidence, legacy distinction, residuals, owner decision.
+
+### SK07 disposition
+29 candidates modeled, grouped creative owner review pending, not automatic LOCK. Original chưởng force pathways, radial, return, union, body-independent palm region and directional conversion are material. CHT02 targeted review recommended on F10/F15/F19/F20 distinct Tiên action, F21 second-warning/actual support and P09/P28 support differentiation, P18 natural convergence frequency, P30 rare branch distinctive geometry, F29 greater divine transformation beyond finite radial fronts. P07/P05 conversion similarity with prior schools, F13/F10 union similarity, P04/P26 fixed pressure overlap; retain if independently meaningful, do not overhaul. Some stated axes partly used, actual continuous front width and collision, route shape and pressure-boundary (one denied attempted step, not full movement lock), source permissions for release across walls, actual learning/XP/independent persisted mastery, rare odds, final coefficients, AI boss casualty/high pressure, animation/VFX/art/native remain OPEN. Schematic atlas still existing character/weapon silhouettes, not native art. No nine-school production, no203 master changes, no Save/CF02/HOLD/native/VFX/new Studio/main merge.
