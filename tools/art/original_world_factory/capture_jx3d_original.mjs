@@ -97,38 +97,41 @@ if(phase==='transfer'){
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','5188'],{stdio:['ignore','inherit','inherit'],env:process.env,detached:true})
 const url='http://127.0.0.1:5188/'
 let browser
+let failed=false
 try{
   for(let i=0;i<90;i++){
     try{if((await fetch(url)).ok)break}catch{}
     if(i===89)throw Error('Pinned Vite server did not start')
     await new Promise(r=>setTimeout(r,1000))
   }
-  browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--ignore-gpu-blocklist','--enable-unsafe-webgpu','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']})
+  browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-gpu','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']})
   report.chrome=browser.version();report.node=process.version
-  const context=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'no-preference'})
+  const context=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'})
   let page
   const metrics=()=>page.evaluate(()=>{const m=window.metrics;return {backend:m.backend,tier:m.tier,shadowSize:m.shadowSize,frame:m.frame,drawCalls:m.drawCalls,triangles:m.triangles,width:m.width,height:m.height,x:m.x,z:m.z,yaw:m.yaw,zoom:m.zoom,paused:m.paused,time:m.time}})
-  for(const forceWebGL of [false,true]){
+  // Two recorded WebGPU device-loss attempts on the same software runner.
+  // Test only the original WebGL2 High still-view path; no repeated GPU loss.
+  for(const forceWebGL of [true]){
     page=await context.newPage()
     const err=[]
     page.on('pageerror',e=>err.push(String(e).slice(0,1500)))
     page.on('console',m=>{if(m.type()==='error')err.push(m.text().slice(0,1500))})
     try{
-      const q=new URL(url);q.searchParams.set('quality','high') // continuous source frames prevent discarded paused canvas
+      const q=new URL(url);q.searchParams.set('quality','high');q.searchParams.set('still','') // original upstream one-frame mode
       if(forceWebGL)q.searchParams.set('webgl','')
       if(phase==='transfer')q.searchParams.set('tmb-harvest','1')
       await page.goto(q.href,{waitUntil:'domcontentloaded',timeout:120000})
       await page.waitForFunction(()=>window.metrics?.frame>=1&&!document.querySelector('#status'),null,{timeout:300000})
       const m=await metrics()
-      if(m.tier!=='high'||m.shadowSize!==4096)throw Error('Source High tier not applied: '+JSON.stringify(m))
+      if(m.backend!=='WebGL2'||m.tier!=='high'||m.shadowSize!==4096||!m.paused)throw Error('Source WebGL2 High still tier not applied: '+JSON.stringify(m))
       // Initialization metrics alone did not prove a visible frame in CI51886681124.
       // Probe original canvas pixels BEFORE accepting backend. Preserve failed
       // attempts separately; do not substitute the historical hero screenshot.
       await page.keyboard.press('H')
       let visible=false,lastProbe
-      for(let attempt=0;attempt<4;attempt++){
-        await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
-        const bytes=await page.screenshot({type:'png',timeout:30000})
+      for(let attempt=0;attempt<2;attempt++){
+        if(attempt){const before=await metrics();await page.keyboard.press('Home');await page.waitForFunction(n=>window.metrics?.frame>n,before.frame,{timeout:120000})}
+        const bytes=await page.screenshot({type:'png',timeout:150000})
         const p=PNG.sync.read(bytes)
         let sum=0,squares=0
         for(let i=0;i<p.data.length;i+=4){
@@ -149,12 +152,13 @@ try{
     }catch(e){
       report.attempts.push({forceWebGL,error:String(e),errors:err.slice(0,30)})
       await reportSave()
-      await page.close();page=null
+      // No second backend in this process. Avoid hanging page.close on a lost context.
+      page=null
     }
   }
-  if(!page)throw Error('Both original backend attempts failed')
+  if(!page)throw Error('Bounded original WebGL2 High still attempt failed; inspect receipt before changing runner or render approach')
   async function capture(name,alpha=false){
-    const bytes=await page.screenshot({path:join(out,name+'.png'),type:'png',omitBackground:alpha,timeout:90000})
+    const bytes=await page.screenshot({path:join(out,name+'.png'),type:'png',omitBackground:alpha,timeout:150000})
     const p=PNG.sync.read(bytes)
     let sum=0,squares=0,transparent=0,opaque=0
     for(let i=0;i<p.data.length;i+=4){
@@ -215,15 +219,19 @@ try{
   }
   await reportSave()
 }catch(e){
-  report.errors.push(e.stack||String(e));report.status='INCOMPLETE';await reportSave();throw e
+  failed=true;report.errors.push(e.stack||String(e));report.status='INCOMPLETE';await reportSave();throw e
 }finally{
   // Terminate Vite directly, including its process group. The old npm
   // wrapper left the Vite child holding tee's pipe open for 49 minutes.
   try{process.kill(-server.pid,'SIGTERM')}catch{}
+  let closed=true
   try{
-    if(browser)await Promise.race([browser.close(),new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('browser close timeout')),8000);t.unref()})])
+    if(browser){let timer;try{closed=await Promise.race([browser.close().then(()=>true,()=>false),new Promise(resolve=>{timer=setTimeout(()=>resolve(false),8000)})])}finally{clearTimeout(timer)}}
+    if(!closed){report.cleanup_warning='browser close timeout; original render status retained';await reportSave();console.warn(report.cleanup_warning)}
   }finally{
     try{process.kill(-server.pid,'SIGKILL')}catch{}
     if(phase==='transfer')await writeFile('src/main.ts',original)
   }
+  // Preserve the capture failure, never replace it with browser cleanup error.
+  if(!closed)process.exit(failed?1:0)
 }
